@@ -10790,6 +10790,25 @@ edifícios que solicitei e não estão construídos ainda". **Medido:** a ferram
   3. roteiro despausado: com uma obra recém posta e um prédio pronto ao lado, o arrasto do Desfazer sobre os dois tira
      a obra do estado e deixa o prédio pronto; captura aberta.
 
+#### I-OBRA-COMIDA-LIBERADA-DESDE-A-FASE-1 — roça de milho, canavial, moinho e padaria liberados em todas as fases
+Pedido do operador (2026-10-17, ajuste 2): "milho, canavial, moinho e padaria estão liberados em todas as campanhas; sem
+isso não tem como produzir comida. Pescador pode ser liberado a partir da campanha 4." **Medido**
+(`data/campanha/*.json: libera.predios`): `farm`, `mill` e `bakery` abriam na fase 2 e `wineyard` na 6; `fishermans` já
+abre na 4 (fica como está).
+- **Decisão:** só dado. Os quatro passam para o `libera` da fase 1 e saem do da 2 e do da 6. A árvore de desbloqueio
+  (`desbloqueadoPor`) continua valendo dentro da fase.
+- **Aceite:**
+  1. na fase 1, `farm`, `wineyard`, `mill` e `bakery` não são trancados pela campanha (o menu não mostra o cadeado da
+     campanha neles), e `fishermans` é trancado nas fases 1 a 3 e liberado da 4 em diante;
+  2. o exemplo de prédio trancado do teste da I-OBRA-FASE-LIBERA passa a ser o chiqueiro (`swine_farm`, fase 2), no
+     lugar da fazenda, que agora abre na 1. O teste continua afirmando o mesmo: plantar um prédio de fase futura é
+     recusado com `fase-trancada`.
+
+#### I-COMBATE-FASE-1-COM-12-CABRAS — o jogador começa a fase 1 com 12 cabras
+Pedido do operador (2026-10-17, ajuste 3). **Medido:** `data/campanha/fase-01-pianco.json` dá 4 `militia` ao jogador.
+- **Decisão:** só dado: `quantidade` 12. A IA da fase não muda.
+- **Aceite:** `criarFase('fase-01-pianco')` dá 12 `militia` do jogador, todas em tile andável e sem duas no mesmo tile.
+
 ## Backlog com gatilho
 
 Item que não está na fila. Ele entra na fila quando o gatilho escrito acontecer, e quem planeja a
