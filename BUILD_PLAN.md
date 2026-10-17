@@ -10775,6 +10775,21 @@ em `assets/base/units/serf-pixellab-v2/rotacoes/`.
     PixelLab é que sai ampliado (topo 12). O serf de hoje não agacha; a referência certa é a imagem em pé.
   3. o roteiro do serf parado na vila, despausado, passa por mais de um quadro do parado; captura aberta.
 
+#### I-TELA-DESFAZER-RUA-E-OBRA — a ferramenta "Desfazer" apaga rua e também obra que ainda não terminou
+Pedido do operador (2026-10-17, ajuste 1): "o menu desfazer rua deve se chamar Desfazer e também servir para apagar
+edifícios que solicitei e não estão construídos ainda". **Medido:** a ferramenta `demolir-estrada` só emite `DemolishRoad`
+(`src/input/colocar.ts:119`); o `DemolishBuilding` (F16a) já aceita prédio em obra e devolve o material entregue.
+- **Decisão:** só tela e entrada; a sim não muda. O arrasto do Desfazer emite o `DemolishRoad` de antes e, a mais, um
+  `DemolishBuilding` para cada prédio **do jogador em obra** cujo footprint toca um tile do arrasto. Prédio completo não
+  sai por esta ferramenta (ele tem o Demolir do painel). O rótulo curto vira "Desfazer" e o balão diz "rua e obra não
+  terminada; devolve parte do material".
+- **Aceite:**
+  1. regra pura: os tiles de um arrasto dão as obras do jogador tocadas, cada uma uma vez, na ordem de `predios.ordem`;
+     prédio completo, obra da IA e obra fora do arrasto não entram;
+  2. o rótulo do botão é "Desfazer";
+  3. roteiro despausado: com uma obra recém posta e um prédio pronto ao lado, o arrasto do Desfazer sobre os dois tira
+     a obra do estado e deixa o prédio pronto; captura aberta.
+
 ## Backlog com gatilho
 
 Item que não está na fila. Ele entra na fila quando o gatilho escrito acontecer, e quem planeja a
