@@ -10860,6 +10860,23 @@ raio). Quem bate num prédio longe de toda posição não aciona ninguém. **Des
   4. em paz, o ataque ao armazém não tira ninguém do lugar;
   5. a mesma corrida duas vezes dá o mesmo estado.
 
+#### I-TELA-MILITAR-VIRA-PARA-ONDE-ANDA — andando, o militar olha para onde vai; parado, para a formação
+Pedido do operador (2026-10-17, ajuste 6): "a cabra está com problema na animação ao caminhar para trás; os sprites não
+respeitam o movimento natural de virar o corpo para a direção em que vai caminhar". **Medido:** o militar é desenhado
+sempre na direção guardada na sim (`alvoDaDirecao`, `src/render/direcao-de-unidade.ts:11-13`, da D-TELA-05b), e a sim só
+muda essa direção ao parar (a `direcaoFinal` da marcha, `src/sim/systems/marcha.ts:206,335`) e ao lutar. Na marcha ele
+fica com a direção de antes: anda de costas ou de lado.
+- **Decisão:** só tela. Com passo (o deslocamento entre o tick anterior e o atual não é zero), o militar olha na direção
+  do passo, nos oito octantes, como o civil; parado, na direção da sim (a da formação e a da luta), como hoje. A sim não
+  muda. Isso substitui o caso "andando" do aceite da D-TELA-05b ("militar usa os oito octantes da sim, inclusive
+  parado"): o parado continua; andando, vale o passo.
+- **Aceite:**
+  1. regra pura: militar com passo olha na direção do passo, qualquer que seja a direção da sim; sem passo, na da sim;
+     o civil não muda;
+  2. o teste da D-TELA-05b passa a afirmar o caso andando pelo passo (e o parado pela sim, como antes);
+  3. roteiro despausado: cabras viradas para o sul recebem ordem de marchar para o norte; enquanto andam, a direção
+     desenhada é a do norte; ao parar, a da formação; captura aberta durante a marcha.
+
 ## Backlog com gatilho
 
 Item que não está na fila. Ele entra na fila quando o gatilho escrito acontecer, e quem planeja a
