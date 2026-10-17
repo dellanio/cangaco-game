@@ -21,12 +21,13 @@
  *   `porTempo` sobe sozinho ate o teto do tipo.
  */
 import { ticksParaAmadurecer } from './clima';
-import type { ColheitaDeRecurso, GameData, RegimeDeRecurso } from './data/types';
+import type { ChaoLimpoDoPlantio, ColheitaDeRecurso, GameData, RegimeDeRecurso } from './data/types';
 import { gameData } from './data';
 import type { GameState, PredioCompleto, RecursoNoTile } from './state';
 import { ehTarefaDeColheita } from './state';
 import { chaveDeTile, tileDeChave } from './estradas';
-import { especieColhivel } from './caatinga';
+import { especieColhivel, especieNoTile, especiesDoTipo } from './caatinga';
+import { tipoDoTile } from './mapa';
 import type { CaixaEmTiles } from './footprint';
 import { caixaDoPredio } from './footprint';
 import { plantaNoModo } from './modo';
@@ -304,6 +305,82 @@ export function tilePlantavel(
 }
 
 /**
+ * I-PRODUCAO-LENHADOR-PLANTA-EM-CHAO-LIMPO-SORTEADO: os tiles que a folga de predio, obra, rua e rua marcada fecha,
+ * todo tile a `folga` ou menos de um deles. Calculado uma vez por pergunta, e nao por tile.
+ */
+function tilesSemFolga(state: GameState, folga: number, dados: GameData): ReadonlySet<string> {
+  const fechados = new Set<string>();
+  for (const id of state.predios.ordem) {
+    const p = state.predios.porId[id];
+    const c = p === undefined ? null : caixaDoPredio(p, dados);
+    if (c === null) continue;
+    for (let gy = c.y0 - folga; gy < c.y1 + folga; gy += 1) for (let gx = c.x0 - folga; gx < c.x1 + folga; gx += 1) fechados.add(chave(gx, gy));
+  }
+  for (const k of [...Object.keys(state.estradas), ...Object.keys(state.estradasPlanejadas)]) {
+    const { gx, gy } = tileDeChave(k);
+    for (let dy = -folga; dy <= folga; dy += 1) for (let dx = -folga; dx <= folga; dx += 1) fechados.add(chave(gx + dx, gy + dy));
+  }
+  return fechados;
+}
+
+/** O tile e CHAO LIMPO para a muda: terreno aceito (nunca agua, rocha, montanha nem campo arado), sem recurso nenhum,
+ *  fora do rocado marcado, e fora da folga de predio, obra e rua (`fechados`, de `tilesSemFolga`). */
+function chaoLimpoNoTile(
+  state: GameState, chaveDoTile: string, chao: ChaoLimpoDoPlantio, fechados: ReadonlySet<string>, dados: GameData,
+): boolean {
+  if (state.recursos[chaveDoTile] !== undefined || state.camposPlanejados[chaveDoTile] !== undefined || fechados.has(chaveDoTile)) return false;
+  const { gx, gy } = tileDeChave(chaveDoTile);
+  const terreno = tipoDoTile(gx, gy, dados);
+  return terreno !== null && chao.terrenos.includes(terreno);
+}
+
+/** I-PRODUCAO-LENHADOR-PLANTA-EM-CHAO-LIMPO-SORTEADO: a pergunta de um tile so (para o teste). */
+export function chaoLimpoParaPlantio(
+  state: GameState, chaveDoTile: string, chao: ChaoLimpoDoPlantio, dados: GameData = gameData,
+): boolean {
+  return chaoLimpoNoTile(state, chaveDoTile, chao, tilesSemFolga(state, chao.folgaTiles, dados), dados);
+}
+
+/**
+ * I-PRODUCAO-LENHADOR-PLANTA-EM-CHAO-LIMPO-SORTEADO: os tiles entre os quais o plantio e sorteado, na ordem da moldura.
+ * Os tocos ao alcance (sempre) e o chao limpo ao alcance, este so enquanto houver menos de `limiteDeArvoresAoAlcance`
+ * arvores da especie plantada (em pe ou crescendo). Vazio para quem nao planta em chao limpo (o rocado).
+ */
+export function candidatosDoPlantio(
+  state: GameState, predio: PredioCompleto, colheita: ColheitaDeRecurso, dados: GameData, livre: TileElegivel,
+): readonly string[] {
+  const chao = dados.recursos.tipos[colheita.recurso]?.reposicao?.chaoLimpo ?? null;
+  const caixa = caixaDoPredio(predio, dados);
+  if (chao === null || caixa === null) return SEM_TILES;
+  const moldura = tilesDaMoldura(caixa, colheita.alcance, dados);
+  const plantada = especiesDoTipo(colheita.recurso, dados)?.plantada ?? null;
+  let daEspecie = 0;
+  for (const k of moldura) {
+    const r = state.recursos[k];
+    if (r === undefined || r.tipo !== colheita.recurso || r.quantidade <= 0) continue;
+    const { gx, gy } = tileDeChave(k);
+    if (plantada === null || especieNoTile(gx, gy, r, dados) === plantada) daEspecie += 1;
+  }
+  const abreChao = daEspecie < chao.limiteDeArvoresAoAlcance;
+  const fechados = abreChao ? tilesSemFolga(state, chao.folgaTiles, dados) : new Set<string>();
+  const candidatos: string[] = [];
+  for (const k of moldura) {
+    if (tilePlantavel(state, k, colheita, dados) || (abreChao && chaoLimpoNoTile(state, k, chao, fechados, dados))) {
+      if (livre(k)) candidatos.push(k);
+    }
+  }
+  return candidatos;
+}
+
+/** I-PRODUCAO-LENHADOR-PLANTA-EM-CHAO-LIMPO-SORTEADO: ainda da para plantar no tile na hora de semear (um predio, uma
+ *  rua ou um rocado pode ter chegado enquanto ele andava). Toco, ou chao limpo para quem planta nele. */
+export function aindaPlantavel(state: GameState, chaveDoTile: string, colheita: ColheitaDeRecurso, dados: GameData = gameData): boolean {
+  if (tilePlantavel(state, chaveDoTile, colheita, dados)) return true;
+  const chao = dados.recursos.tipos[colheita.recurso]?.reposicao?.chaoLimpo ?? null;
+  return chao !== null && chaoLimpoParaPlantio(state, chaveDoTile, chao, dados);
+}
+
+/**
  * F-T3 — o predicado de POSICAO entra por PARAMETRO, como `reservados`: quem
  * escolhe o tile nao conhece pathfinding (importar daqui seria ciclo — veja o
  * cabecalho de `sim/aproximacao.ts`), e quem conhece passa a pergunta pronta.
@@ -424,7 +501,8 @@ export function algumTileTrabalhavel(
     if (!elegivel(chaveDoTile)) continue;
     if (tileTrabalhavel(state, chaveDoTile, colheita, minimo, dados, planta)) return true;
   }
-  return false;
+  // I-PRODUCAO-LENHADOR-PLANTA-EM-CHAO-LIMPO-SORTEADO: o chao limpo ao alcance tambem e trabalho para quem planta nele
+  return planta && candidatosDoPlantio(state, predio, colheita, dados, elegivel).length > 0;
 }
 
 /**
@@ -468,8 +546,10 @@ export function semearNoTile(
   state: GameState, chaveDoTile: string, dados: GameData = gameData,
   /** I-PRODUCAO-ACUDE-IRRIGACAO — a fazenda que semeia esta irrigada pelo Acude. */
   irrigado = false,
+  /** I-PRODUCAO-LENHADOR-PLANTA-EM-CHAO-LIMPO-SORTEADO: o tipo da muda no chao limpo, onde o tile nao tem entrada. */
+  tipoNoChaoLimpo: string | null = null,
 ): Readonly<Record<string, RecursoNoTile>> {
-  const atual = state.recursos[chaveDoTile];
+  const atual = state.recursos[chaveDoTile] ?? (tipoNoChaoLimpo === null ? undefined : { tipo: tipoNoChaoLimpo, quantidade: 0 });
   if (atual === undefined) return state.recursos;
   const cheio = dados.recursos.tipos[atual.tipo]?.rendimentoPorTile;
   if (cheio === undefined || atual.quantidade >= cheio) return state.recursos;

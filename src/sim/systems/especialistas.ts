@@ -62,8 +62,10 @@ import {
   insumoDaSaida, receitaDoTipo, saidasDoCiclo, semRecursoAoAlcance, temInsumo, temInsumoPara, unidadesPorCiclo,
 } from '../producao';
 import {
-  colherDoTile, melhorTileDeColheita, proximoTrabalhoDoRodizio, semearNoTile, tilesReservadosParaColheita,
+  aindaPlantavel, candidatosDoPlantio, colherDoTile, melhorTileDeColheita, proximoTrabalhoDoRodizio, semearNoTile,
+  tilesReservadosParaColheita,
 } from '../recursos';
+import { nextInt } from '../rng';
 import { passoAndavel } from '../pathfinding';
 import { ehEstadoDeFome } from '../condicao';
 import { plantaNoModo } from '../modo';
@@ -499,7 +501,11 @@ function passoSemeando(state: GameState, u: Unidade, dados: GameData): Passo {
   }
   // I-PRODUCAO-ACUDE-IRRIGACAO: a fazenda irrigada pelo Acude marca o tile na semeadura
   const irrigado = acudeDaFazenda(state, predio, dados) !== null;
-  const semeado: GameState = { ...state, recursos: semearNoTile(state, chaveDeTile(plantio.tile), dados, irrigado) };
+  // I-PRODUCAO-LENHADOR-PLANTA-EM-CHAO-LIMPO-SORTEADO: um predio, uma rua ou um rocado pode ter chegado ao tile enquanto
+  // ele andava ou semeava: sem toco nem chao limpo, ele volta sem plantar
+  const colheitaDoPredio = receita?.colheita ?? null;
+  if (colheitaDoPredio === null || !aindaPlantavel(state, chaveDeTile(plantio.tile), colheitaDoPredio, dados)) return voltarSemTarefa(state, u, predio, dados);
+  const semeado: GameState = { ...state, recursos: semearNoTile(state, chaveDeTile(plantio.tile), dados, irrigado, colheitaDoPredio.recurso) };
   return voltarSemTarefa(semeado, u, predio, dados);
 }
 
@@ -523,10 +529,21 @@ function escolherNoCampo(
   if (prod.plantio !== null) return { passo: sairParaSemear(state, u, predio, prod.plantio, dados) };
   if (tarefaDeColheitaDoPredio(state, predio.id) !== null) return null;
   const quantidade = unidadesPorCiclo(receita);
-  const trabalho = proximoTrabalhoDoRodizio(
-    state, predio, colheita, quantidade, tilesReservadosParaColheita(state), dados,
-    (k) => tileAlcancavelParaColheita(state, k, dados),
-  );
+  const reservados = tilesReservadosParaColheita(state);
+  const livre = (k: string): boolean => !reservados.has(k) && tileAlcancavelParaColheita(state, k, dados);
+  const trabalho = proximoTrabalhoDoRodizio(state, predio, colheita, quantidade, reservados, dados, (k) => tileAlcancavelParaColheita(state, k, dados));
+  // I-PRODUCAO-LENHADOR-PLANTA-EM-CHAO-LIMPO-SORTEADO: quem planta em chao limpo (a arvore) sorteia o tile do plantio
+  // entre os tocos e o chao limpo ao alcance, no lugar do toco do rodizio; e, sem nada a cortar nem toco, planta no
+  // chao limpo ate o limite. O sorteio sai do state.rng.
+  if (trabalho === null || trabalho.acao === 'semear') {
+    const candidatos = candidatosDoPlantio(state, predio, colheita, dados, livre);
+    if (candidatos.length > 0) {
+      const sorteio = nextInt(state.rng, 0, candidatos.length);
+      const iniciado = iniciarPlantio(predio, receita, candidatos[sorteio.value] as string, dados);
+      if (iniciado === null) return { passo: comFsm(state, u, 'esperando_insumo') };
+      return { passo: sairParaSemear({ ...state, rng: sorteio.rng }, u, iniciado.predio, iniciado.plantio, dados) };
+    }
+  }
   if (trabalho === null) return { passo: comFsm(state, u, 'esperando_insumo') };
   if (trabalho.acao === 'semear') {
     const iniciado = iniciarPlantio(predio, receita, trabalho.tile, dados);

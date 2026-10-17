@@ -8,7 +8,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { mkdirSync, writeFileSync } from 'node:fs';
-import { gameData } from '../src/sim/data';
+import { gameData as dadosDoJogo } from '../src/sim/data';
 import type { GameState, RecursoNoTile } from '../src/sim/state';
 import { tileMaduro } from '../src/sim/recursos';
 import { salvar } from '../src/sim/save';
@@ -17,9 +17,12 @@ import {
   ESTADOS_DE_CRESCIMENTO, escalaDoPlaceholder, estadoDeCrescimento, especiesDaVegetacao,
 } from '../src/render/crescimento';
 import { recursosDeRender } from '../src/render/mapa';
-import { mataCurta } from './helpers/mata-curta';
+import { mataCurta, semChaoLimpo } from './helpers/mata-curta';
 import { comEspacoNaSaida } from './helpers/producao-cenario';
 import { gravarEvidencia } from './helpers/evidence';
+
+// I-PRODUCAO-LENHADOR-PLANTA-EM-CHAO-LIMPO-SORTEADO: este arquivo testa a mecanica do toco; o chao limpo tem o teste dele.
+const gameData = semChaoLimpo(dadosDoJogo);
 
 const crescer = recursosDeRender.ticksDeCrescer.tree ?? 0;
 

@@ -22,7 +22,7 @@
 import { describe, expect, it } from 'vitest';
 import { createInitialState } from '../src/sim/state';
 import { step } from '../src/sim/tick';
-import { gameData } from '../src/sim/data';
+import { gameData as dadosDoJogo } from '../src/sim/data';
 import { estoqueDosArmazens } from '../src/sim/selectors';
 import { chaveDeTile, ehEstrada, predioLigadoAoArmazem } from '../src/sim/estradas';
 import { bordaSul, caixaDeTipo, caixasSeSobrepoem } from '../src/sim/footprint';
@@ -31,6 +31,11 @@ import { TIPOS_DA_ABERTURA } from './helpers/abertura';
 import type { VilaDaCalibracao } from './helpers/cal-vila';
 import { TIPOS_DA_CADEIA_DA_COMIDA, comandosDaVilaNoTick, vilaDaCalibracao } from './helpers/cal-vila';
 import { gravarEvidencia } from './helpers/evidence';
+import { semChaoLimpo } from './helpers/mata-curta';
+
+// I-PRODUCAO-LENHADOR-PLANTA-EM-CHAO-LIMPO-SORTEADO: a vila de calibracao tem lotes fixos; o lenhador plantando em chao
+// limpo toma lote da padaria. A calibracao mede a economia, e roda sem o chao limpo (pergunta ao operador no PROGRESS).
+const gameData = semChaoLimpo(dadosDoJogo);
 
 /** Sonda de 2026-09-25: tudo de pe, ocupado e arado no tick 7148; +25% = 9000.
  *  REMEDIDO na F18g (2026-09-25): com a pedra viajando por tile — e a planta so
@@ -137,7 +142,7 @@ describe('F-CAL-a — a vila da cadeia da comida', () => {
 
     const comecou = Date.now();
     for (let i = 0; i < TETO; i += 1) {
-      s = step(s, comandosDaVilaNoTick(s, vila, i));
+      s = step(s, comandosDaVilaNoTick(s, vila, i, gameData), gameData);
       for (const ev of s.events) {
         if (ev.type === 'command-rejected' && recusas.length < 40) {
           recusas.push({ tick: s.tick, comando: ev.command, motivo: ev.motivo });

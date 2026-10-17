@@ -33,6 +33,15 @@ export function semEspecies(dados: GameData): GameData {
   return { ...dados, recursos: { ...dados.recursos, tipos: { ...dados.recursos.tipos, tree: { ...tree, especies: null } } } };
 }
 
+/** I-PRODUCAO-LENHADOR-PLANTA-EM-CHAO-LIMPO-SORTEADO: a arvore sem chao limpo, o lenhador so replanta o toco pelo
+ *  rodizio, como antes. Para os testes da MECANICA do toco (replantar o que cortou, esgotar sem arvore); o chao limpo
+ *  tem o teste dele. */
+export function semChaoLimpo(dados: GameData): GameData {
+  const tree = dados.recursos.tipos.tree;
+  if (tree === undefined || tree.reposicao === null) throw new Error('fixture');
+  return { ...dados, recursos: { ...dados.recursos, tipos: { ...dados.recursos.tipos, tree: { ...tree, reposicao: { ...tree.reposicao, chaoLimpo: null } } } } };
+}
+
 export const pausarW2: Command = { type: 'SetBuildingPaused', predio: 'w2', pausado: true };
 
 /** Os tiles de arvore ao alcance de `w1` no cenario montado. */

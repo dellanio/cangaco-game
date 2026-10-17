@@ -4,7 +4,8 @@
  */
 import { describe, expect, it } from 'vitest';
 import { mkdirSync, writeFileSync } from 'node:fs';
-import { gameData } from '../src/sim/data';
+import { gameData as dadosDoJogo } from '../src/sim/data';
+import { semChaoLimpo } from './helpers/mata-curta';
 import type { GameData } from '../src/sim/data/types';
 import type { GameState } from '../src/sim/state';
 import { salvar } from '../src/sim/save';
@@ -13,6 +14,9 @@ import { comandoDeModo, modosDoTipo, opcoesDeModo } from '../src/ui/modo-do-pred
 import temaSertao from '../data/theme-sertao.json';
 import { cenarioOraculo } from './helpers/producao-cenario';
 import { gravarEvidencia } from './helpers/evidence';
+
+// I-PRODUCAO-LENHADOR-PLANTA-EM-CHAO-LIMPO-SORTEADO: este arquivo testa a mecanica do toco; o chao limpo tem o teste dele.
+const gameData = semChaoLimpo(dadosDoJogo);
 
 const nomesDoLenhador = temaSertao.predios.woodcutters.modos;
 

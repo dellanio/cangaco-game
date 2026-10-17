@@ -24,11 +24,11 @@ import { createInitialState } from '../src/sim/state';
 import { step } from '../src/sim/tick';
 import { gravarEvidencia } from './helpers/evidence';
 import { cenarioOraculo, comEspacoNaSaida } from './helpers/producao-cenario';
-import { correr, mataCurta, semEspecies, semReposicao } from './helpers/mata-curta';
+import { correr, mataCurta, semChaoLimpo, semEspecies, semReposicao } from './helpers/mata-curta';
 
 // I-PRODUCAO-LENHADOR-SO-CORTA-JUAZEIRO-VERDE: este arquivo testa a mecanica do corte e do replantio numa mata fixa, e
-// nao a especie; o `gameData` dele e o do jogo sem as especies da arvore (`semEspecies`).
-const gameData = semEspecies(dadosDoJogo);
+// nao a especie nem o chao limpo; o `gameData` dele e o do jogo sem as especies da arvore e sem o chao limpo.
+const gameData = semChaoLimpo(semEspecies(dadosDoJogo));
 
 const JANELA = 12000;
 /** O `cenarioOraculo` nao tem comida: todo civil morre de fome em t12000 (sonda,

@@ -107,7 +107,9 @@ async function roteiro(ctx) {
   await esperarFrame();
   s = await estado();
   afirmar(s.crescimentoDasArvores[plano.tile] === undefined, `t${s.tick}: a adulta deveria sair do crescimento`);
-  afirmar(s.vegetacaoRenderizada === vegetacaoAntes, `t${s.tick}: a adulta continua em pe (${vegetacaoAntes} -> ${s.vegetacaoRenderizada} sprites)`);
+  // I-PRODUCAO-LENHADOR-PLANTA-EM-CHAO-LIMPO-SORTEADO: no jogo o lenhador pode plantar outra muda em chao limpo enquanto
+  // isto avanca; a conta e que nenhuma sumiu (a adulta continua em pe), e nao que nenhuma nasceu
+  afirmar(s.vegetacaoRenderizada >= vegetacaoAntes, `t${s.tick}: a adulta continua em pe (${vegetacaoAntes} -> ${s.vegetacaoRenderizada} sprites)`);
   await capturar('adulta');
 }
 

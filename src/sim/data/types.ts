@@ -270,6 +270,19 @@ export interface ReposicaoDeRecurso {
    *  o proximo (o lenhador "planta no toco o que cortou"). Sem isto, com toda a mata
    *  adulta no comeco, o toco so e replantado depois de uma volta inteira de cortes. */
   readonly replantaOQueCortou: boolean;
+  /** I-PRODUCAO-LENHADOR-PLANTA-EM-CHAO-LIMPO-SORTEADO — o tile do plantio e sorteado entre os tocos e o chao limpo ao
+   *  alcance; `null` para quem so replanta pelo rodizio (o rocado). */
+  readonly chaoLimpo: ChaoLimpoDoPlantio | null;
+}
+
+/** I-PRODUCAO-LENHADOR-PLANTA-EM-CHAO-LIMPO-SORTEADO — onde o plantio pode cair alem do toco. */
+export interface ChaoLimpoDoPlantio {
+  /** os terrenos aceitos (grama e areia: nunca agua, rocha, montanha nem campo arado) */
+  readonly terrenos: readonly string[];
+  /** tiles de distancia livre de todo predio ou obra e de toda rua ou rua marcada */
+  readonly folgaTiles: number;
+  /** o chao limpo so recebe muda enquanto houver menos que isto de arvores da especie plantada ao alcance */
+  readonly limiteDeArvoresAoAlcance: number;
 }
 
 export interface RecursosData {

@@ -11,12 +11,12 @@ import type { GameState } from '../src/sim/state';
 import { receitaDoTipo } from '../src/sim/producao';
 import { step } from '../src/sim/tick';
 import { cenarioOraculo } from './helpers/producao-cenario';
-import { correr, pausarW2, semEspecies, tilesDeW1 } from './helpers/mata-curta';
+import { correr, pausarW2, semChaoLimpo, semEspecies, tilesDeW1 } from './helpers/mata-curta';
 import { gravarEvidencia } from './helpers/evidence';
 
 // I-PRODUCAO-LENHADOR-SO-CORTA-JUAZEIRO-VERDE: este arquivo testa a mecanica do corte e do replantio numa mata fixa, e
-// nao a especie; o `gameData` dele e o do jogo sem as especies da arvore (`semEspecies`).
-const gameData = semEspecies(dadosDoJogo);
+// nao a especie nem o chao limpo; o `gameData` dele e o do jogo sem as especies da arvore e sem o chao limpo.
+const gameData = semChaoLimpo(semEspecies(dadosDoJogo));
 
 const JANELA = 11_500;
 

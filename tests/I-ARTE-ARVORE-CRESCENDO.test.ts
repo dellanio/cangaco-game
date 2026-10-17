@@ -7,15 +7,18 @@ import meta from '../assets/base/tree/crescimento/derivacao.json';
 import vento from '../data/vento.json';
 import { ESTADOS_DE_CRESCIMENTO, especiesDaVegetacao, estadoDeCrescimento, temArteJuvenilDaEspecie, especieDoVentoDaVegetacao } from '../src/render/crescimento';
 import { especieDoTile, transformacaoDoVento } from '../src/render/vento';
-import { gameData } from '../src/sim/data';
+import { gameData as dadosDoJogo } from '../src/sim/data';
 import { step } from '../src/sim/tick';
 import { salvar } from '../src/sim/save';
 import { tileDeChave } from '../src/sim/estradas';
-import { mataCurta } from './helpers/mata-curta';
+import { mataCurta, semChaoLimpo } from './helpers/mata-curta';
 import { comEspacoNaSaida } from './helpers/producao-cenario';
 import { lerPng, type Imagem } from './helpers/png';
 import { afirmarContratoDaArvore } from './helpers/contrato-estados-arvore';
 import { gravarEvidencia } from './helpers/evidence';
+
+// I-PRODUCAO-LENHADOR-PLANTA-EM-CHAO-LIMPO-SORTEADO: a cena do roteiro e o toco replantado; o dado e o sem chao limpo.
+const gameData = semChaoLimpo(dadosDoJogo);
 const tree = manifesto.assets.find(a => a.id === 'tree' && a.tipo === 'vegetacao')!;
 const estados: Readonly<Record<string, string | undefined>> = tree.estados;
 const sha = (arquivo: string): string => createHash('sha256').update(readFileSync(`assets/${arquivo}`)).digest('hex');

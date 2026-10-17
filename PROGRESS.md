@@ -22710,3 +22710,26 @@ Ressalvas (2026-10-17, os sete ajustes):
   isolado antes do ajuste 4 e 3,3 s depois (a espécie da árvore lida em cada tile varrido). O `timeout` dele foi a
   20 s, como o da D-TRANSPORTE-03 (§8: timeout não é asserção de tempo); a lentidão de +17% fica registrada aqui.
 - O fechamento do bloco (`verify` completo, `test:longo`, `shot:todos`) não rodou: espera o operador.
+- `I-PRODUCAO-LENHADOR-PLANTA-EM-CHAO-LIMPO-SORTEADO` (pedido do operador; **revoga o "só no toco" da F-REPL-a**): o
+  lenhador sorteia (`state.rng`) o tile do plantio entre os tocos e o chão limpo ao alcance: grama ou areia, sem
+  recurso, fora de rua, rua marcada e roçado marcado, e a mais de 1 tile de prédio, obra e rua. O chão limpo só recebe
+  muda enquanto houver menos de 20 juazeiros ao alcance (o toco vale sempre); sem nada a cortar, ele planta até o
+  limite. Na hora de semear ele confere de novo (se um prédio ou rua chegou, volta sem plantar). O alerta de "sem
+  trabalho" conta o chão limpo. Números em `data/resources.json: tipos.tree.reposicao.chaoLimpo` ([proposta]).
+  Verificado: teste (as cinco regras: o chão limpo por tile em todo o mapa; 17 mudas em 12 000 ticks, nenhuma fora do
+  chão limpo, espalhadas pelo sorteio, juazeiro adulto cortável; determinismo), roteiro e captura da mata nova (zoom 0,5).
+  Os cinco testes da mecânica do toco (D-PRODUCAO-02, F-REPL-a, -b, -d, -e) passaram a rodar com o dado sem chão limpo
+  (`semChaoLimpo`, `tests/helpers/mata-curta.ts`): a mecânica do toco continua no código para quem não planta em chão
+  limpo, e ela é o que eles afirmam.
+  O roteiro F-REPL-e afirmava que o número de sprites de vegetação não mudava enquanto a muda crescia; com o chão limpo o
+  lenhador planta outra no meio, e a asserção passou a "nenhuma sumiu" (>=).
+  A vila de calibração (F-CAL-a, F-CAL-b) e a cena do roteiro da muda (I-ARTE-ARVORE-CRESCENDO) também rodam sem o chão
+  limpo: na F-CAL, com lotes fixos, o lenhador plantou no lote da padaria e o comando foi recusado (a F-CAL-a passou a
+  dar o dado ao `step`, que antes usava o padrão).
+
+### Perguntas em aberto (2026-10-17, plantio em chão limpo)
+- **A mata pode tomar lote de construção.** A árvore em pé bloqueia prédio e rua, e o lenhador planta em todo chão
+  limpo a 12 tiles da casa (só com 1 tile de folga de prédio e rua que já existem). Medido na vila de calibração: a
+  padaria do roteiro foi recusada. Saídas: (a) deixar assim (o jogador põe o lenhador longe da vila, como no KaM);
+  (b) não plantar num raio em volta do armazém (como os enfeites, `raioDaVila`); (c) baixar o limite de 20 juazeiros
+  ou o alcance do plantio.
