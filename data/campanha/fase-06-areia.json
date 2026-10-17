@@ -14,8 +14,7 @@
   "libera": {
     "predios": [
       "iron_mine",
-      "iron_smithy",
-      "wineyard"
+      "iron_smithy"
     ],
     "tropas": []
   },

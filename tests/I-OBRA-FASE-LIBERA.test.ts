@@ -27,32 +27,33 @@ function loteParaO(s: GameState, tipo: string, dados: GameData): { gx: number; g
 }
 
 describe('I-OBRA-FASE-LIBERA', () => {
-  it('aceite 1: os liberados da fase 1 sao os sete da fase 1 mais o armazem e a escola', () => {
+  it('aceite 1: os liberados da fase 1 sao os da fase 1 mais o armazem e a escola', () => {
     const lib = liberadosNaFase(faseDaCampanha(ID, DADOS), DADOS);
-    expect([...lib.predios].sort()).toEqual(['barracks', 'inn', 'quarry', 'sawmill', 'schoolhouse', 'storehouse', 'weapons_workshop', 'woodcutters'].sort());
+    // I-OBRA-COMIDA-LIBERADA-DESDE-A-FASE-1: a cadeia da comida (roca, canavial, moinho, padaria) abre na fase 1
+    expect([...lib.predios].sort()).toEqual(['bakery', 'barracks', 'farm', 'inn', 'mill', 'quarry', 'sawmill', 'schoolhouse', 'storehouse', 'weapons_workshop', 'wineyard', 'woodcutters'].sort());
     expect(lib.tropas.has('militia')).toBe(true);
     expect(lib.tropas.has('axe_fighter')).toBe(false);
     // a fase 2 soma a dela
     const lib2 = liberadosNaFase(faseDaCampanha('fase-02-patos', DADOS), DADOS);
-    expect(lib2.predios.has('farm')).toBe(true);
+    expect(lib2.predios.has('swine_farm')).toBe(true);
     expect(lib2.predios.has('quarry')).toBe(true);
     gravarEvidencia('I-OBRA-FASE-LIBERA', { fase1: [...lib.predios], tropas1: [...lib.tropas] });
   });
 
-  it('aceite 2: na fase 1, plantar a fazenda e recusado com fase-trancada, e a pedreira e aceita; fora da campanha nada muda', () => {
+  it('aceite 2: na fase 1, plantar o chiqueiro (fase 2) e recusado com fase-trancada, e a pedreira e aceita; fora da campanha nada muda', () => {
     const s0 = criarFase(ID, DADOS);
     const lote = loteParaO(s0, 'quarry', DADOS);
-    expect(canPlace(s0, 'farm', lote.gx, lote.gy, DADOS)).toEqual({ ok: false, motivo: 'fase-trancada' });
-    const recusada = step(s0, [{ type: 'PlaceBlueprint', buildingId: 'farm', gx: lote.gx, gy: lote.gy }], DADOS);
+    expect(canPlace(s0, 'swine_farm', lote.gx, lote.gy, DADOS)).toEqual({ ok: false, motivo: 'fase-trancada' });
+    const recusada = step(s0, [{ type: 'PlaceBlueprint', buildingId: 'swine_farm', gx: lote.gx, gy: lote.gy }], DADOS);
     expect(recusada.events.some((e) => e.type === 'command-rejected' && 'motivo' in e && e.motivo === 'fase-trancada')).toBe(true);
     expect(recusada.predios.ordem.length).toBe(s0.predios.ordem.length);
     const aceita = step(s0, [{ type: 'PlaceBlueprint', buildingId: 'quarry', gx: lote.gx, gy: lote.gy }], DADOS);
     expect(aceita.predios.ordem.length).toBe(s0.predios.ordem.length + 1);
     expect(aceita.predios.porId[aceita.predios.ordem.at(-1) as string]?.tipo).toBe('quarry');
-    // fora da campanha a fazenda nao e trancada (pode ser bloqueada pela arvore, mas nunca pela fase)
+    // fora da campanha o chiqueiro nao e trancado (pode ser bloqueado pela arvore, mas nunca pela fase)
     const livre = createInitialState(1, gameData);
     for (let gy = 0; gy < 128; gy += 4) for (let gx = 0; gx < 128; gx += 4) {
-      const r = canPlace(livre, 'farm', gx, gy, gameData);
+      const r = canPlace(livre, 'swine_farm', gx, gy, gameData);
       if (!r.ok) expect(r.motivo).not.toBe('fase-trancada');
     }
   });
@@ -71,14 +72,25 @@ describe('I-OBRA-FASE-LIBERA', () => {
     expect(depois.events.some((e) => e.type === 'command-rejected' && 'motivo' in e && e.motivo === 'fase-trancada')).toBe(true);
   });
 
-  it('o menu Build da fase 1: a fazenda com o cadeado da campanha, a pedreira liberada pela arvore', () => {
+  it('o menu Build da fase 1: o chiqueiro com o cadeado da campanha, a pedreira liberada pela arvore', () => {
     const s0 = criarFase(ID, DADOS);
     const opcoes = opcoesDoMenuBuild(s0, DADOS);
-    const farm = opcoes.find((o) => o.id === 'farm');
+    const chiqueiro = opcoes.find((o) => o.id === 'swine_farm');
     const quarry = opcoes.find((o) => o.id === 'quarry');
-    expect(farm).toMatchObject({ desbloqueado: false, trancadoNaCampanha: true, requer: null });
+    expect(chiqueiro).toMatchObject({ desbloqueado: false, trancadoNaCampanha: true, requer: null });
     expect(quarry).toMatchObject({ desbloqueado: true, trancadoNaCampanha: false });
     // fora da campanha ninguem tem o cadeado da campanha
     expect(opcoesDoMenuBuild(createInitialState(1, gameData), gameData).some((o) => o.trancadoNaCampanha)).toBe(false);
+  });
+
+  it('I-OBRA-COMIDA-LIBERADA-DESDE-A-FASE-1: a cadeia da comida sem cadeado em todas as fases; o pescador da fase 4 em diante', () => {
+    for (const fase of DADOS.campanha.fases) {
+      const s0 = criarFase(fase.id, dadosDaFase(fase.id));
+      const opcoes = opcoesDoMenuBuild(s0, dadosDaFase(fase.id));
+      for (const id of ['farm', 'wineyard', 'mill', 'bakery']) {
+        expect(opcoes.find((o) => o.id === id)?.trancadoNaCampanha, `${fase.id} ${id}`).toBe(false);
+      }
+      expect(opcoes.find((o) => o.id === 'fishermans')?.trancadoNaCampanha, `${fase.id} fishermans`).toBe(fase.numero < 4);
+    }
   });
 });

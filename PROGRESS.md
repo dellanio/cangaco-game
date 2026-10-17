@@ -22650,3 +22650,9 @@ Verificado (teste, roteiro e captura aberta):
   um `DemolishBuilding` para cada obra do jogador que ele toca (`obrasNoArrasto`, `src/ui/desfazer.ts`; `input/` não pode ler o estado). Prédio pronto
   não sai por ele. Só entrada e tela. O tema tinha a chave `demolirEstradaDesc` duplicada (a segunda ganhava); ficou
   uma. Verificado: teste da regra, roteiro despausado (a obra sai, o armazém fica) e captura aberta.
+- `I-OBRA-COMIDA-LIBERADA-DESDE-A-FASE-1` (ajuste 2): roça de milho, canavial, moinho e padaria passam para o `libera`
+  da fase 1 (saem da 2 e da 6), no gerador `tools/gerar-fases.mjs`, regerado (o `--conferir` batia antes; só as linhas
+  do `libera` mudaram nos JSON e nos `.tmj`). O pescador já abria na fase 4. Na tela eles seguem com o cadeado **da árvore**
+  (`desbloqueadoPor`: roça e canavial pela serraria, moinho pela roça, padaria pelo moinho), como no jogo livre; o da
+  campanha saiu. O exemplo de prédio trancado do teste e do roteiro da I-OBRA-FASE-LIBERA virou o chiqueiro. Verificado:
+  teste (as 10 fases), roteiro do menu da campanha e captura aberta.

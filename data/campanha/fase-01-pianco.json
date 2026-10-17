@@ -19,7 +19,11 @@
       "sawmill",
       "inn",
       "barracks",
-      "weapons_workshop"
+      "weapons_workshop",
+      "farm",
+      "wineyard",
+      "mill",
+      "bakery"
     ],
     "tropas": [
       "militia"

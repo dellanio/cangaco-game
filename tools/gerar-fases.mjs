@@ -222,7 +222,7 @@ const FASES = [
     n: 1, slug: 'pianco', local: 'Piancó', titulo: 'O que é nosso', ato: 'I', modo: 'construir', semente: 101001,
     narrativa: 'Homens de lenço azul acamparam dentro do Olho d\'Água e estão represando a cacimba. Não vieram conversar.',
     desafio: 'Economia crua. Pedra é o gargalo: um lajedo só, e o jogador escolhe entre estrada e prédio. Três ondas pequenas, espaçadas para dar tempo de treinar.',
-    libera: { predios: ['schoolhouse', 'quarry', 'woodcutters', 'sawmill', 'inn', 'barracks', 'weapons_workshop'], tropas: ['militia'] },
+    libera: { predios: ['schoolhouse', 'quarry', 'woodcutters', 'sawmill', 'inn', 'barracks', 'weapons_workshop', 'farm', 'wineyard', 'mill', 'bakery'], tropas: ['militia'] },
     objetivos: { vitoria: [{ tipo: 'destruir', lado: 1, alvo: 'predios' }], derrota: [{ tipo: 'perder', lado: 0, predios: ['storehouse', 'schoolhouse'] }] },
     ondas: [
       { aos_segundos: 420, lado: 1, de: { gx: 124, gy: 64 }, tropas: [{ tipo: 'militia', quantidade: 3 }] },
@@ -252,7 +252,7 @@ const FASES = [
     n: 2, slug: 'patos', local: 'Patos', titulo: 'A aliança', ato: 'I', modo: 'construir', semente: 101002,
     narrativa: 'O bando marcha atrás dos que fugiram. Em Patos encontra um entreposto do Cabo Branco, e um emissário com uma proposta.',
     desafio: 'A primeira cadeia de comida inteira, com prazo. O riacho só se atravessa em dois vaus, e a terra boa fica na margem do jogador.',
-    libera: { predios: ['farm', 'mill', 'bakery', 'swine_farm', 'butchers', 'tannery', 'armory_workshop'], tropas: ['axe_fighter', 'bowman'] },
+    libera: { predios: ['swine_farm', 'butchers', 'tannery', 'armory_workshop'], tropas: ['axe_fighter', 'bowman'] },
     objetivos: {
       vitoria: [{ tipo: 'destruir', lado: 1, alvo: 'predios' }],
       derrota: [{ tipo: 'perder', lado: 0, predios: ['storehouse', 'schoolhouse'] }, { tipo: 'prazo', segundos: 2400 }],
@@ -416,7 +416,7 @@ const FASES = [
     n: 6, slug: 'areia', local: 'Areia', titulo: 'O brejo', ato: 'II', modo: 'construir', semente: 101006,
     narrativa: 'Areia é outro mundo: chove, tem verde, tem cana. E tem a primeira fábrica de verdade que o bando vê na vida.',
     desafio: 'O inimigo traz Valentes e dois Cabras de Fogo, e o jogador ainda não tem arma de ferro: vence pelo número, pelo terreno e pela investida.',
-    libera: { predios: ['iron_mine', 'iron_smithy', 'wineyard'], tropas: [] },
+    libera: { predios: ['iron_mine', 'iron_smithy'], tropas: [] },
     objetivos: { vitoria: [{ tipo: 'destruir', lado: 1, predios: ['metallurgists'] }], derrota: [{ tipo: 'perder', lado: 0, alvo: 'tropas' }] },
     ondas: [],
     desenhar(p) {

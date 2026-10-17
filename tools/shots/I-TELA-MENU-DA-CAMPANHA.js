@@ -92,14 +92,15 @@ async function roteiro({ page, capturar, afirmar }) {
   const objetivo = await page.evaluate(() => { const e = window.document.querySelector('#objetivo-da-fase'); return { hidden: e.hidden, texto: e.textContent }; });
   afirmar(!objetivo.hidden && objetivo.texto.includes('Cabo Branco'), `a linha do objetivo deveria falar do Cabo Branco: ${JSON.stringify(objetivo)}`);
   await capturar('partida');
-  // I-OBRA-FASE-LIBERA, aceite 4: a fazenda no cadeado da campanha (o wrapper abre a sub-aba dela)
-  const fazenda = '#menu-build [data-predio="farm"]';
+  // I-OBRA-FASE-LIBERA, aceite 4: um predio da fase 2 no cadeado da campanha (o wrapper abre a sub-aba dela). Era a
+  // fazenda; desde a I-OBRA-COMIDA-LIBERADA-DESDE-A-FASE-1 ela abre na fase 1, e o exemplo e o chiqueiro.
+  const fazenda = '#menu-build [data-predio="swine_farm"]';
   await page.hover(fazenda);
   await esperar();
   const trancada = await page.getAttribute(fazenda, 'aria-disabled');
-  afirmar(trancada === 'true', `a fazenda deveria estar trancada na fase 1: aria-disabled=${trancada}`);
-  const cartao = await page.evaluate(() => window.document.querySelector('#menu-build [data-planta="farm"]')?.textContent ?? '');
-  afirmar(cartao.includes(tema.menuBuild.trancadoNaCampanha), `o cartao da fazenda deveria dizer '${tema.menuBuild.trancadoNaCampanha}': ${cartao}`);
+  afirmar(trancada === 'true', `o chiqueiro deveria estar trancado na fase 1: aria-disabled=${trancada}`);
+  const cartao = await page.evaluate(() => window.document.querySelector('#menu-build [data-planta="swine_farm"]')?.textContent ?? '');
+  afirmar(cartao.includes(tema.menuBuild.trancadoNaCampanha), `o cartao do chiqueiro deveria dizer '${tema.menuBuild.trancadoNaCampanha}': ${cartao}`);
   await capturar('cadeado');
 
   // ---- 3. a partida gravada, a um tick da vitoria, pela gaveta ---------------------------------

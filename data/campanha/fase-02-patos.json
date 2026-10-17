@@ -13,9 +13,6 @@
   "desafio": "A primeira cadeia de comida inteira, com prazo. O riacho só se atravessa em dois vaus, e a terra boa fica na margem do jogador.",
   "libera": {
     "predios": [
-      "farm",
-      "mill",
-      "bakery",
       "swine_farm",
       "butchers",
       "tannery",
