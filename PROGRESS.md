@@ -22702,3 +22702,11 @@ Verificado (teste, roteiro e captura aberta):
   dos quatro aberta, roteiro na fase 1 (os quatro desenhados, os de sítio um por sítio, nenhum no jogo livre) e as duas
   capturas abertas; os três roteiros de enfeites antigos verdes. Homologação do operador: pendente. Os brutos ficam em
   `D:/projetos-pessoal/cangaco-game-candidatos/arte/sertao-mapa/<id>/`.
+
+Ressalvas (2026-10-17, os sete ajustes):
+- O commit a47de0dc saiu com o `verify:rapido` vermelho, de novo por encadear `| tail -1` (a saída do `tail` é a do
+  comando): o `LOTE3-fases-quatro` estourou o teto de 5 s sob carga. Isolado ele passa, e o `verify:rapido` seguinte, no
+  mesmo HEAD, saiu 0 (2 929 testes). Na corrida seguinte estourou de novo: medido, o teste do lenhador leva 2,8 s
+  isolado antes do ajuste 4 e 3,3 s depois (a espécie da árvore lida em cada tile varrido). O `timeout` dele foi a
+  20 s, como o da D-TRANSPORTE-03 (§8: timeout não é asserção de tempo); a lentidão de +17% fica registrada aqui.
+- O fechamento do bloco (`verify` completo, `test:longo`, `shot:todos`) não rodou: espera o operador.

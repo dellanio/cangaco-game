@@ -138,8 +138,10 @@ describe('LOTE3-b2 — os quatro colhem em fases', () => {
       expect(agora).toBeGreaterThan(0);
       expect(Math.abs(agora - deAntes)).toBeLessThanOrEqual(1);
       // `timeout` NAO e assercao de tempo (§8): existe para o caso travar. Medido: 0,27 a 0,94 s
-      // isolado, conforme o predio (2026-09-29); 5x daria menos, e o limite fica no piso, o padrao do Vitest.
-    }, 5_000);
+      // isolado, conforme o predio (2026-09-29). Remedido em 2026-10-17: o lenhador ja levava 2,8 s isolado
+      // (c71bdc40) e 3,3 s com a especie da arvore na colheita (I-PRODUCAO-LENHADOR-SO-CORTA-JUAZEIRO-VERDE); no
+      // `verify:rapido`, com os workers disputando, estourou os 5 s duas vezes seguidas. 20 s, como a D-TRANSPORTE-03.
+    }, 20_000);
   }
 
   it('evidencia: fases, vazao e a razao N:1 onde ha cenario de um tile', () => {
