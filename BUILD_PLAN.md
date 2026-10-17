@@ -10900,6 +10900,35 @@ enfeites de gente; todos vieram do gerador de imagem do Codex, pelo contrato de 
      padrão, nenhum dos quatro, e os enfeites de lá são os mesmos de antes, tile a tile;
   3. prancha dos quatro aberta, e roteiro na fase 1 sem névoa com captura de um sítio e de um cupinzeiro.
 
+#### I-PRODUCAO-LENHADOR-PLANTA-EM-CHAO-LIMPO-SORTEADO — o lenhador planta juazeiro em chão limpo sorteado ao alcance
+Pedido do operador (2026-10-17): "pode deixar ele plantando aleatório, dá mais realismo ao jogo" e "cuidado para ele não
+plantar em cima de pedreiras, água ou locais com prédios; precisa ser terreno limpo". **Revoga a decisão de 2026-09-27
+(F-REPL-a: "só no toco, nunca em tile virgem")**, por decisão do operador. **Medido:** hoje ele só planta no toco
+(`tilePlantavel`, `src/sim/recursos.ts`) e, com a I-PRODUCAO-LENHADOR-SO-CORTA-JUAZEIRO-VERDE, só há toco de juazeiro
+cortado: a mata não cresce.
+- **Decisão:**
+  - quando o lenhador vai plantar, o tile é **sorteado** (`state.rng`, `nextInt`) entre os candidatos ao alcance da casa:
+    os tocos de hoje e o **chão limpo**. Chão limpo: terreno `grama` ou `areia` (nunca água, rocha, montanha ou roçado),
+    sem recurso nenhum no tile (nem árvore, nem rocha, nem minério), fora de rua e de rua marcada, fora do roçado
+    marcado, e a mais de `folgaTiles` (1) de todo prédio ou obra e de toda rua ou rua marcada (a porta e o caminho ficam
+    livres); e alcançável, como o tile da colheita;
+  - ele só planta em chão limpo enquanto houver menos de `limiteDeJuazeirosAoAlcance` juazeiros (em pé ou crescendo) ao
+    alcance da casa; o toco continua valendo sempre. Sem árvore para cortar e sem toco, ele planta em chão limpo até o
+    limite (a mata cresce sozinha em volta da casa);
+  - o replantio no toco que acabou de cortar (`replantaOQueCortou`) dá lugar ao sorteio;
+  - os números em `data/resources.json: tipos.tree.reposicao.chaoLimpo` ([proposta]: limite 20, folga 1);
+  - a árvore plantada nasce juazeiro, cresce e é cortada como a do toco. A roça e o canavial não mudam.
+- **Aceite (pelo `step`, salvo o 1):**
+  1. regra pura: o chão limpo recusa água, rocha, montanha, campo arado, tile com recurso, rua, rua marcada, roçado
+     marcado, tile de prédio e tile colado a prédio ou a rua; aceita grama e areia livres;
+  2. um lenhador sem árvore e sem toco ao alcance planta em chão limpo, e a muda cresce até juazeiro adulto cortável;
+  3. em uma corrida longa (o lenhador sozinho), nenhuma árvore plantada cai em tile que reprove o aceite 1 no tick em
+     que foi plantada, e os juazeiros ao alcance não passam do limite;
+  4. os tiles plantados não seguem a ordem do rodízio (o sorteio espalha: na corrida do aceite 3, a sequência dos tiles
+     plantados não é a ordem da moldura);
+  5. a mesma corrida duas vezes dá o mesmo estado;
+  6. captura: a mata nova em volta de uma casa de lenhador.
+
 ## Backlog com gatilho
 
 Item que não está na fila. Ele entra na fila quando o gatilho escrito acontecer, e quem planeja a
