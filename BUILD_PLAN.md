@@ -10811,6 +10811,35 @@ Pedido do operador (2026-10-17, ajuste 3). **Medido:** `data/campanha/fase-01-pi
 - **Emenda (2026-10-17, antes do código; pela medida):** a regra de uma refeição por unidade no estoque inicial
   (I-TERRENO-PEDRA-EM-TODAS-AS-FASES, aceite 4) acusa 18 unidades contra 10 pães. O pão inicial da fase 1 sobe para 18.
 
+#### I-PRODUCAO-LENHADOR-SO-CORTA-JUAZEIRO-VERDE — o lenhador corta só o juazeiro verde; cacto não, e árvore seca não
+Pedido do operador (2026-10-17, ajuste 4): "o lenhador está cortando cactos para virar tronco, isso não faz sentido. Ele
+deve cortar apenas as árvores verdes desse tipo [o juazeiro]. Na seca, as árvores secas ele não deve escolher,
+justamente como forma de penalização da seca." **Medido:** a sim só conhece o recurso `tree`; a espécie (juazeiro,
+umbuzeiro, mandacaru, facheiro, xique-xique, macambira) sai de um hash do tile **só na tela**
+(`especieDoTile`, `src/render/vento.ts:64`), e a árvore seca também (`vegetacaoSeca`, `src/render/caatinga.ts:14`, com o
+peso do inverno de `src/render/clima-visual.ts:20`).
+- **Feature de integração (sim e render), escrito aqui antes do código, como pede o §10.** As duas regras passam para
+  `src/sim/caatinga.ts`, puras (tile e tick), e a tela passa a importá-las; nenhum campo novo no estado.
+- **Decisão:**
+  - `data/resources.json`, no `tree`: `especies` (a ordem do manifesto) e `especiesCortaveis: ["presente"]` (só o
+    juazeiro, a leitura conservadora de "desse tipo"; o umbuzeiro fica de fora e vira pergunta ao operador). Os
+    `degraus` e a `semente` da secagem saem de `data/caatinga-visual.json` para o mesmo bloco, porque a sim passa a lê-los.
+  - A árvore que o lenhador plantou (`semeadoEm`) é sempre juazeiro, na sim e na tela (antes, adulta, ela sorteava a
+    espécie pelo tile).
+  - `tileColhivelAgora` só aceita o `tree` de espécie cortável e não seco no tick.
+  - A tela desenha a espécie e a secagem pelas funções da sim; com as seis texturas carregadas, o desenho de cada tile
+    não muda (fora a árvore plantada).
+- **Aceite:**
+  1. regra pura: em todo tile de árvore do mapa padrão, a espécie da sim é a mesma que a tela sorteava com as seis
+     espécies, e a árvore plantada é juazeiro;
+  2. regra pura: a árvore seca da sim é a mesma da tela em todo tile de árvore do mapa padrão, num tick de cada fase do
+     clima (inverno, transição para a seca, seca, transição para a chuva);
+  3. pelo `step`: com um cacto e um juazeiro ao alcance, o lenhador corta o juazeiro e nunca o cacto; no pico da seca o
+     juazeiro seco não é escolhido; no inverno, é;
+  4. o número de tiles de árvore cortáveis no mapa padrão e na fase 1, no inverno e no pico da seca, vai para o PROGRESS
+     (número da corrida, não asserção);
+  5. os roteiros de vegetação e do lenhador seguem verdes; captura de um juazeiro plantado adulto.
+
 ## Backlog com gatilho
 
 Item que não está na fila. Ele entra na fila quando o gatilho escrito acontecer, e quem planeja a
