@@ -24,6 +24,15 @@ export function semReposicao(dados: GameData): GameData {
   return { ...dados, recursos: { ...dados.recursos, tipos: { ...dados.recursos.tipos, tree: { ...tree, reposicao: null } } } };
 }
 
+/** I-PRODUCAO-LENHADOR-SO-CORTA-JUAZEIRO-VERDE — a arvore sem especies: toda arvore e cortavel e nenhuma seca. Para os
+ *  testes da MECANICA de cortar e replantar, que montam uma mata fixa e nao falam de especie (a regra da especie tem
+ *  o teste dela). */
+export function semEspecies(dados: GameData): GameData {
+  const tree = dados.recursos.tipos.tree;
+  if (tree === undefined) throw new Error('fixture');
+  return { ...dados, recursos: { ...dados.recursos, tipos: { ...dados.recursos.tipos, tree: { ...tree, especies: null } } } };
+}
+
 export const pausarW2: Command = { type: 'SetBuildingPaused', predio: 'w2', pausado: true };
 
 /** Os tiles de arvore ao alcance de `w1` no cenario montado. */

@@ -230,6 +230,18 @@ export interface TipoDeRecurso {
    *  vem do mapa (rocha, arvore, cardume). A presenca deste bloco e a permissao:
    *  tipo sem `aradura` nao tem ferramenta no menu e `canPlowField` o recusa. */
   readonly aradura: AraduraDeRecurso | null;
+  /** I-PRODUCAO-LENHADOR-SO-CORTA-JUAZEIRO-VERDE — as especies do tipo (so a arvore), ou `null`. */
+  readonly especies: EspeciesDoRecurso | null;
+}
+
+/** I-PRODUCAO-LENHADOR-SO-CORTA-JUAZEIRO-VERDE — a especie de cada tile sai de um hash do tile sobre `lista`; o
+ *  tile plantado e `plantada`; so as `cortaveis`, e nao secas, sao colhidas. A secagem: cada tile seca numa ordem
+ *  fixa (`semente`), em `degraus` passos ao longo da transicao para a seca. */
+export interface EspeciesDoRecurso {
+  readonly lista: readonly string[];
+  readonly cortaveis: readonly string[];
+  readonly plantada: string;
+  readonly secagem: { readonly degraus: number; readonly semente: number };
 }
 
 /** F18h — o que o laborer precisa para arar UM tile deste recurso, ja em ticks.

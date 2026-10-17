@@ -25,7 +25,8 @@ import type { ColheitaDeRecurso, GameData, RegimeDeRecurso } from './data/types'
 import { gameData } from './data';
 import type { GameState, PredioCompleto, RecursoNoTile } from './state';
 import { ehTarefaDeColheita } from './state';
-import { chaveDeTile } from './estradas';
+import { chaveDeTile, tileDeChave } from './estradas';
+import { especieColhivel } from './caatinga';
 import type { CaixaEmTiles } from './footprint';
 import { caixaDoPredio } from './footprint';
 import { plantaNoModo } from './modo';
@@ -248,8 +249,10 @@ export function tileColhivelAgora(
   dados: GameData = gameData,
 ): boolean {
   const atual = state.recursos[chaveDoTile];
-  return atual !== undefined && atual.tipo === colheita.recurso && atual.quantidade >= minimo
-    && tileMaduro(state, atual, dados);
+  if (atual === undefined || atual.tipo !== colheita.recurso || atual.quantidade < minimo || !tileMaduro(state, atual, dados)) return false;
+  // I-PRODUCAO-LENHADOR-SO-CORTA-JUAZEIRO-VERDE: da arvore, so a especie cortavel e nao seca no tick
+  const { gx, gy } = tileDeChave(chaveDoTile);
+  return especieColhivel(gx, gy, atual, state.tick, dados);
 }
 
 /**

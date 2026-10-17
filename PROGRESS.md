@@ -22659,3 +22659,22 @@ Verificado (teste, roteiro e captura aberta):
 - `I-COMBATE-FASE-1-COM-12-CABRAS` (ajuste 3): a fase 1 dá 12 cabras ao jogador (eram 4), no gerador; a IA não muda.
   O pão inicial subiu de 10 para 18 (a regra de uma refeição por unidade do estoque inicial; emenda escrita antes).
   Verificado: teste (12, em tiles andáveis e distintos). A fase fica mais fácil; o balanceamento das ondas não foi mexido.
+- `I-PRODUCAO-LENHADOR-SO-CORTA-JUAZEIRO-VERDE` (ajuste 4; feature de integração, escrita antes no BUILD_PLAN): a espécie
+  da árvore e a árvore seca saíram da tela para `src/sim/caatinga.ts` (puras: tile e tick; nada no estado), com os números
+  em `data/resources.json: tipos.tree.especies` (o `data/caatinga-visual.json` saiu; o `pesoDoInverno` foi para
+  `sim/clima.ts`). O lenhador só corta espécie de `cortaveis` (`presente`, o juazeiro) e não seca no tick
+  (`tileColhivelAgora`). A árvore plantada é juazeiro na sim e na tela. Verificado: teste do aceite (a espécie e a secagem
+  da sim iguais às da tela em todo tile; o lenhador corta o juazeiro e nunca o cacto; no pico da seca não escolhe o
+  juazeiro), os roteiros de vegetação e do lenhador (7) e a captura do juazeiro plantado adulto (seco, na seca).
+  Três testes de mecânica de corte e replantio (D-PRODUCAO-02, F-REPL-a, F-REPL-b) montam uma mata fixa em que um tile
+  sorteia cacto, e o D-TRANSPORTE-03-T2 (que mede o transporte da tora): passaram a rodar com o dado sem espécies
+  (`semEspecies`, `tests/helpers/mata-curta.ts`). O `saves/teste-operador-vila-pronta.txt` foi regravado pela montagem
+  dele (`CANGACO_GRAVAR_SAVE_DO_OPERADOR=1`): só mudou a árvore que cada lenhador mira (o `cursor` e duas tarefas).
+  **Número da corrida** (`test-output/I-PRODUCAO-LENHADOR-SO-CORTA-JUAZEIRO-VERDE.json`): no mapa padrão, 58 de 350
+  árvores são cortáveis no inverno (eram todas) e 0 no pico da seca; na fase 1, 119 de 669 e 0.
+
+### Perguntas em aberto (2026-10-17, ajuste 4)
+- O umbuzeiro conta como "árvore verde desse tipo"? Hoje não (só o juazeiro). Pôr no corte é uma linha:
+  `data/resources.json: tipos.tree.especies.cortaveis`.
+- A madeira caiu para cerca de 1/6 das árvores, e para zero no pico da seca (que dura 720 s de 1 560 s do ciclo). As
+  suítes longas de economia não rodaram (fechamento do bloco); a calibração da madeira pode precisar de giro.

@@ -17,18 +17,10 @@ export interface ConfigDoClimaVisual {
   readonly calor: { readonly maximo: number; readonly velocidadePxPorTick: number; readonly raioPx: number; readonly cor: string; readonly alfa: number };
 }
 
-/** Quanto do inverno (0 a 1) a fase tem: 1 no inverno, 0 na seca, a rampa nas transicoes. */
-export function pesoDoInverno(fase: FaseDoClima | null): number {
-  if (fase === null) return 0;
-  const t = fase.decorrido / (fase.decorrido + fase.falta);
-  switch (fase.id) {
-    case 'inverno': return 1;
-    case 'seca': return 0;
-    case 'transicaoSeca': return 1 - t;
-    case 'transicaoChuva': return t;
-    default: return 0;
-  }
-}
+/** Quanto do inverno (0 a 1) a fase tem. Mora na sim desde a I-PRODUCAO-LENHADOR-SO-CORTA-JUAZEIRO-VERDE (a arvore
+ *  seca e regra de jogo); a tela le a mesma funcao. */
+import { pesoDoInverno } from '../sim/clima';
+export { pesoDoInverno };
 
 const hex = (c: string): [number, number, number] => [1, 3, 5].map((i) => Number.parseInt(c.slice(i, i + 2), 16)) as [number, number, number];
 const paraHex = (rgb: readonly number[]): string => `#${rgb.map((v) => Math.round(v).toString(16).padStart(2, '0')).join('')}`;

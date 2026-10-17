@@ -100,6 +100,12 @@ interface RawTipoDeRecurso {
     readonly segundos_base: number;
     readonly terrenoPermitido: readonly string[];
   };
+  readonly especies?: {
+    readonly lista: readonly string[];
+    readonly cortaveis: readonly string[];
+    readonly plantada: string;
+    readonly secagem: { readonly degraus: number; readonly semente: number };
+  };
 }
 
 /** As chaves `_doc*` sao comentario do arquivo de dado, nunca conteudo. */
@@ -902,6 +908,10 @@ export function loadGameData(raw: RawGameData): GameData {
       bloqueiaConstrucao: cru.bloqueiaConstrucao === true,
       terreno: cru.terreno ?? null,
       quantidadeInicial: cru.quantidadeInicial ?? null,
+      especies: cru.especies === undefined ? null : {
+        lista: cru.especies.lista, cortaveis: cru.especies.cortaveis, plantada: cru.especies.plantada,
+        secagem: { degraus: cru.especies.secagem.degraus, semente: cru.especies.secagem.semente },
+      },
       // F-CAMPO-a — dois tempos, dois caminhos registrados: semear (o roceiro no
       // tile) e crescer (o tile sozinho).
       reposicao: reposicao === undefined ? null : {

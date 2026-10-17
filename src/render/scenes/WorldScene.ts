@@ -24,6 +24,7 @@ import dadosDoPensamento from '../../../data/pensamento.json';
 import { CHAVE_DO_MARTELO } from '../pensamento';
 import { faseNoTick, ticksParaAmadurecer } from '../../sim/clima';
 import { degrauDaCaatinga, texturaDaCaatinga } from '../caatinga';
+import { especieNoTile } from '../../sim/caatinga';
 import dadosDoClimaVisualCru from '../../../data/clima-visual.json';
 import { gotasDaChuva, particulasDoCalor, veuDaEstacao } from '../clima-visual';
 import type { ConfigDoClimaVisual } from '../clima-visual';
@@ -2215,7 +2216,12 @@ export class WorldScene extends Phaser.Scene {
     const estados = this.especiesCarregadasDaVegetacao(desenho.entrada);
     if (estados.length === 0) return desenho.chave;
     const { gx, gy } = tileDeChave(chave);
-    const normal = especieDoTile(estados, gx, gy);
+    // I-PRODUCAO-LENHADOR-SO-CORTA-JUAZEIRO-VERDE: a especie da arvore e a da sim (a plantada e juazeiro); sem a
+    // textura dela carregada, o sorteio entre as carregadas, como antes
+    const recurso = this.ponte.atual?.recursos[chave];
+    const daSim = recurso === undefined ? null : especieNoTile(gx, gy, recurso);
+    const chaveDaSim = daSim === null ? null : chaveDeTextura('vegetacao', desenho.entrada.id, daSim);
+    const normal = chaveDaSim !== null && this.textures.exists(chaveDaSim) ? chaveDaSim : especieDoTile(estados, gx, gy);
     return desenho.entrada.id === 'tree'
       ? texturaDaCaatinga(normal, gx, gy, this.degrauSazonal, (textura) => this.textures.exists(textura))
       : normal;

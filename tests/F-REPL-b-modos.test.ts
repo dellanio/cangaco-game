@@ -13,7 +13,7 @@
  * Tudo pelo COMANDO REAL (`SetBuildingMode`), nunca escrevendo `modo` a mao.
  */
 import { describe, expect, it } from 'vitest';
-import { gameData } from '../src/sim/data';
+import { gameData as dadosDoJogo } from '../src/sim/data';
 import type { GameData } from '../src/sim/data/types';
 import type { Command } from '../src/sim/commands';
 import type { GameState } from '../src/sim/state';
@@ -24,7 +24,11 @@ import { createInitialState } from '../src/sim/state';
 import { step } from '../src/sim/tick';
 import { gravarEvidencia } from './helpers/evidence';
 import { cenarioOraculo, comEspacoNaSaida } from './helpers/producao-cenario';
-import { correr, mataCurta, semReposicao } from './helpers/mata-curta';
+import { correr, mataCurta, semEspecies, semReposicao } from './helpers/mata-curta';
+
+// I-PRODUCAO-LENHADOR-SO-CORTA-JUAZEIRO-VERDE: este arquivo testa a mecanica do corte e do replantio numa mata fixa, e
+// nao a especie; o `gameData` dele e o do jogo sem as especies da arvore (`semEspecies`).
+const gameData = semEspecies(dadosDoJogo);
 
 const JANELA = 12000;
 /** O `cenarioOraculo` nao tem comida: todo civil morre de fome em t12000 (sonda,

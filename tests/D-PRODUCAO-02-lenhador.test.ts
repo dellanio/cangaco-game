@@ -5,14 +5,18 @@
  */
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { gameData } from '../src/sim/data';
+import { gameData as dadosDoJogo } from '../src/sim/data';
 import type { GameData } from '../src/sim/data/types';
 import type { GameState } from '../src/sim/state';
 import { receitaDoTipo } from '../src/sim/producao';
 import { step } from '../src/sim/tick';
 import { cenarioOraculo } from './helpers/producao-cenario';
-import { correr, pausarW2, tilesDeW1 } from './helpers/mata-curta';
+import { correr, pausarW2, semEspecies, tilesDeW1 } from './helpers/mata-curta';
 import { gravarEvidencia } from './helpers/evidence';
+
+// I-PRODUCAO-LENHADOR-SO-CORTA-JUAZEIRO-VERDE: este arquivo testa a mecanica do corte e do replantio numa mata fixa, e
+// nao a especie; o `gameData` dele e o do jogo sem as especies da arvore (`semEspecies`).
+const gameData = semEspecies(dadosDoJogo);
 
 const JANELA = 11_500;
 

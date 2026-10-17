@@ -34,6 +34,20 @@ export function faseNoTick(tick: number, dados: GameData = gameData): FaseDoClim
   return null;
 }
 
+/** Quanto do inverno (0 a 1) a fase tem: 1 no inverno, 0 na seca, a rampa nas transicoes. Era da tela
+ *  (I-TELA-CLIMA-VISUAL); a sim passou a le-lo com a arvore seca (I-PRODUCAO-LENHADOR-SO-CORTA-JUAZEIRO-VERDE). */
+export function pesoDoInverno(fase: FaseDoClima | null): number {
+  if (fase === null) return 0;
+  const t = fase.decorrido / (fase.decorrido + fase.falta);
+  switch (fase.id) {
+    case 'inverno': return 1;
+    case 'seca': return 0;
+    case 'transicaoSeca': return 1 - t;
+    case 'transicaoChuva': return t;
+    default: return 0;
+  }
+}
+
 /** A estacao no tick (o id da fase), ou `null` com o clima desligado. */
 export function estacaoNoTick(tick: number, dados: GameData = gameData): string | null {
   return faseNoTick(tick, dados)?.id ?? null;

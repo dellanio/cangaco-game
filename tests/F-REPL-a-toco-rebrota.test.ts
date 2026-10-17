@@ -13,7 +13,7 @@
  * comando, para nao dividir os tiles de `w1`.
  */
 import { describe, expect, it } from 'vitest';
-import { gameData } from '../src/sim/data';
+import { gameData as dadosDoJogo } from '../src/sim/data';
 import type { GameData } from '../src/sim/data/types';
 import type { Command } from '../src/sim/commands';
 import type { GameState } from '../src/sim/state';
@@ -22,7 +22,11 @@ import { tileDeChave } from '../src/sim/estradas';
 import { step } from '../src/sim/tick';
 import { gravarEvidencia } from './helpers/evidence';
 import { cenarioOraculo, comEspacoNaSaida } from './helpers/producao-cenario';
-import { type Corrida, correr as correrComFinal, mataCurta, semReposicao, tilesDeW1 } from './helpers/mata-curta';
+import { type Corrida, correr as correrComFinal, mataCurta, semEspecies, semReposicao, tilesDeW1 } from './helpers/mata-curta';
+
+// I-PRODUCAO-LENHADOR-SO-CORTA-JUAZEIRO-VERDE: este arquivo testa a mecanica do corte e do replantio numa mata fixa, e
+// nao a especie; o `gameData` dele e o do jogo sem as especies da arvore (`semEspecies`).
+const gameData = semEspecies(dadosDoJogo);
 
 const JANELA = 12000;
 const RENDIMENTO = gameData.recursos.tipos.tree?.rendimentoPorTile ?? 0;

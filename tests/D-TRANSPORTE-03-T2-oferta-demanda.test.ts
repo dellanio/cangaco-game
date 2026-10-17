@@ -11,7 +11,8 @@
  */
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { gameData, loadGameData, rawGameData } from '../src/sim/data';
+import { gameData as dadosDoJogo, loadGameData, rawGameData } from '../src/sim/data';
+import { semEspecies } from './helpers/mata-curta';
 import type { GameData } from '../src/sim/data';
 import { createInitialState, ID_DO_ARMAZEM } from '../src/sim/state';
 import type { Command } from '../src/sim/commands';
@@ -26,6 +27,10 @@ import { violacoesDeInvariantes } from './helpers/jobs-invariantes';
 import { gravarEvidencia } from './helpers/evidence';
 import { comEscolasAbastecidas } from './helpers/escola-cenario';
 
+// I-PRODUCAO-LENHADOR-SO-CORTA-JUAZEIRO-VERDE: este arquivo mede o TRANSPORTE da tora, e nao a especie da arvore; o
+// dado dele e o do jogo sem as especies (toda arvore ao alcance e cortavel, como antes), para a vila produzir as toras
+// que a escolha do destino precisa.
+const gameData = semEspecies(dadosDoJogo);
 const TORA = 'tree_trunk';
 const SERRARIA = 'sawmill';
 const LENHADOR = 'woodcutters';
@@ -145,7 +150,7 @@ describe('D-TRANSPORTE-03 T2 — oferta x demanda, multa do armazem, +20 por uni
   const semLenhador = correr('sem-lenhador');
   const raw = JSON.parse(JSON.stringify(rawGameData)) as { delivery: { lance: { multaDoArmazem_tiles: number } } };
   raw.delivery.lance.multaDoArmazem_tiles = 0;
-  const semMulta = correr('real', loadGameData(raw as typeof rawGameData));
+  const semMulta = correr('real', semEspecies(loadGameData(raw as typeof rawGameData)));
 
   gravarEvidencia('D-TRANSPORTE-03-T2', {
     ticks: TICKS, real: semEstado(real), serrariaCheia: semEstado(cheia), semLenhador: semEstado(semLenhador),

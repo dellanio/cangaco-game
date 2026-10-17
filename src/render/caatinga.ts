@@ -1,18 +1,19 @@
-import dados from '../../data/caatinga-visual.json';
 import type { FaseDoClima } from '../sim/clima';
-import { pesoDoInverno } from './clima-visual';
-import { hashDoEnfeite } from './enfeites';
+import { degrauDaSecagem, especiesDoTipo, secoNoDegrau } from '../sim/caatinga';
 
-export const configDaCaatinga = dados;
+/** A secagem da arvore. Era `data/caatinga-visual.json`, so da tela; desde a I-PRODUCAO-LENHADOR-SO-CORTA-JUAZEIRO-VERDE
+ *  e regra de jogo (o lenhador nao corta a arvore seca) e mora em `data/resources.json: tipos.tree.especies.secagem`. */
+const secagem = especiesDoTipo('tree')?.secagem ?? { degraus: 1, semente: 0 };
+export const configDaCaatinga = secagem;
 
 /** Quantizacao de tela: nao usa relogio real e nao muda o GameState. */
 export function degrauDaCaatinga(fase: FaseDoClima | null): number {
-  return fase === null ? 0 : Math.floor((1 - pesoDoInverno(fase)) * dados.degraus);
+  return degrauDaSecagem(fase, secagem);
 }
 
-/** A ordem de cada tile e fixa em ambos os sentidos da transicao. */
+/** A ordem de cada tile e fixa em ambos os sentidos da transicao (a mesma regra da sim). */
 export function vegetacaoSeca(gx: number, gy: number, degrau: number): boolean {
-  return degrau > 0 && hashDoEnfeite(gx, gy, dados.semente) / 0x100000000 < degrau / dados.degraus;
+  return secoNoDegrau(gx, gy, degrau, secagem);
 }
 
 /** Sem PNG sazonal carregado, conserva o normal. */
