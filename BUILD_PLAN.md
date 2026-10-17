@@ -10877,6 +10877,29 @@ fica com a direção de antes: anda de costas ou de lado.
   3. roteiro despausado: cabras viradas para o sul recebem ordem de marchar para o norte; enquanto andam, a direção
      desenhada é a do norte; ao parar, a da formação; captura aberta durante a marcha.
 
+#### I-ARTE-ENFEITES-NOVOS-NA-FASE-1 — quatro enfeites novos do sertão, só na fase 1, para o operador verificar
+Pedido do operador (2026-10-17, ajuste 5): "precisamos de mais elementos decorativos nas campanhas; esse do boi [a
+ossada] ficou muito bom. Faça uma pesquisa sobre que outros itens poderíamos usar e adicione alguns na fase 1 para eu
+verificar". **Medido:** `data/enfeites.json` tem dois avulsos naturais (laje, ossada) e um sítio abandonado com sete
+enfeites de gente; todos vieram do gerador de imagem do Codex, pelo contrato de `assets/base/sertao-mapa-geracao.json`.
+- **Pesquisa (candidatos da caatinga paraibana de 1930, sem gente e sem texto):** naturais, que vão soltos no mapa:
+  cupinzeiro (o monte de barro do cupim, marca da caatinga), galhada seca caída, carcaça de bode, formigueiro de saúva,
+  toco queimado de coivara, pedras empilhadas de marco. De gente, que vão no sítio: potes e moringas de barro, caveira de
+  boi no mourão (o aviso na porteira), pilão de madeira, cocho de madeira, porteira de varas, oratório de beira de
+  estrada, jirau. **Escolhidos para a verificação:** dois naturais, `termite_mound` (cupinzeiro) e `dry_branches`
+  (galhada seca), e dois de sítio, `clay_pots` (potes de barro) e `ox_skull_post` (caveira de boi no mourão).
+- **Decisão:** a arte pelo Codex (image_gen), no mesmo contrato e com a ossada como referência de estilo; base em
+  `assets/base/props/<id>/`, derivado 64x64 em `assets/sprites/props/<id>/normal.png`, entrada `enfeite` no manifesto,
+  homologação do operador pendente. Só na fase 1: `data/enfeites.json` ganha `extras`, uma lista de `{ mapas, avulsos,
+  arranjo }` que soma pesos aos avulsos e peças ao arranjo do sítio nos mapas listados (`fase-01-pianco`). Os outros
+  mapas não mudam.
+- **Aceite:**
+  1. os quatro estão no manifesto como `enfeite` 1x1 de 64x64, com a base e o registro da geração (o teste dos enfeites
+     passa a contar 13);
+  2. regra pura: no mapa da fase 1 cada um dos quatro aparece ao menos uma vez (os de sítio em todo sítio); no mapa
+     padrão, nenhum dos quatro, e os enfeites de lá são os mesmos de antes, tile a tile;
+  3. prancha dos quatro aberta, e roteiro na fase 1 sem névoa com captura de um sítio e de um cupinzeiro.
+
 ## Backlog com gatilho
 
 Item que não está na fila. Ele entra na fila quando o gatilho escrito acontecer, e quem planeja a
