@@ -3,7 +3,9 @@ const manifesto = require('../../assets/manifest.json');
 const uri = rel => `data:image/png;base64,${readFileSync(`assets/${rel}`).toString('base64')}`;
 async function roteiro({ page, capturar, afirmar }) {
   // a prancha e dos oito enfeites 1x1; a tapera (2x2, I-TELA-ENFEITES-EM-SITIOS) tem a prova propria em base/props/tapera
-  const enfeites = manifesto.assets.filter(e => e.tipo === 'enfeite' && e.id !== 'tapera');
+  // I-ARTE-ENFEITES-NOVOS-NA-FASE-1: os quatro novos tem o roteiro proprio
+  const novos = ['termite_mound', 'dry_branches', 'clay_pots', 'ox_skull_post'];
+  const enfeites = manifesto.assets.filter(e => e.tipo === 'enfeite' && e.id !== 'tapera' && !novos.includes(e.id));
   afirmar(enfeites.length === 8, 'oito enfeites na prancha');
   const solo = manifesto.assets.find(e => e.tipo === 'terreno' && e.id === 'grama');
   const dados = { solo: uri(Object.values(solo.estados)[0]), sprites: enfeites.map(e => ({ id: e.id, uri: uri(e.estados.normal) })) };

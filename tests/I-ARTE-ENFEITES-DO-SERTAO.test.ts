@@ -6,8 +6,8 @@ import { TIPOS_DE_CAMADA } from '../src/render/manifesto';
 
 const enfeites = dados.assets.filter(e => e.tipo === 'enfeite');
 describe('I-ARTE-ENFEITES-DO-SERTAO', () => {
-  it('registra nove bases (oito 1x1 de ate 64px, e a tapera 2x2 de ate 128px) com os oito campos', () => {
-    expect(enfeites).toHaveLength(9); // I-TELA-ENFEITES-EM-SITIOS: a tapera, o centro do sitio
+  it('registra treze bases (doze 1x1 de ate 64px, e a tapera 2x2 de ate 128px) com os oito campos', () => {
+    expect(enfeites).toHaveLength(13); // I-TELA-ENFEITES-EM-SITIOS: a tapera; I-ARTE-ENFEITES-NOVOS-NA-FASE-1: mais quatro
     expect(TIPOS_DE_CAMADA).toContain('enfeite');
     for (const e of enfeites) {
       expect(errosDoEnfeite(e), e.id).toEqual([]);

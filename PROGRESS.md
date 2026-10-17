@@ -22694,3 +22694,11 @@ Verificado (teste, roteiro e captura aberta):
   de andar "para trás". O PNG da animação não mudou. O roteiro da D-TELA-05b afirmava o defeito (o piloto marchava
   para o sul já virado ao norte): agora afirma o sul na marcha e o norte depois do giro. Os roteiros C-COMBATE-01c,
   C-TELA-01 a 05 e D-TELA-05c/05d seguiram verdes.
+- `I-ARTE-ENFEITES-NOVOS-NA-FASE-1` (ajuste 5): pesquisa de enfeites da caatinga de 1930 no item do BUILD_PLAN; quatro
+  escolhidos e gerados pelo Codex (image_gen, uma geração cada, no contrato dos enfeites, com a ossada de referência):
+  cupinzeiro e galhada seca (avulsos naturais) e potes de barro e caveira de boi no mourão (no sítio). Só na fase 1:
+  `data/enfeites.json: extras` com `mapas`, somado pela `configDosEnfeitesNoMapa` (`src/render/enfeites.ts`); nos outros
+  mapas os enfeites são os de antes, tile a tile (teste). Verificado: teste do manifesto (13 enfeites) e da regra, prancha
+  dos quatro aberta, roteiro na fase 1 (os quatro desenhados, os de sítio um por sítio, nenhum no jogo livre) e as duas
+  capturas abertas; os três roteiros de enfeites antigos verdes. Homologação do operador: pendente. Os brutos ficam em
+  `D:/projetos-pessoal/cangaco-game-candidatos/arte/sertao-mapa/<id>/`.

@@ -10,10 +10,32 @@ export interface ConfigDosEnfeites {
   readonly avulsos: { readonly densidade: number; readonly pesos: Readonly<Record<string, number>> };
   /** I-TELA-ENFEITES-EM-SITIOS — os enfeites de gente, so juntos, em poucos sitios abandonados */
   readonly sitios: { readonly quantidadePorArea: number; readonly distanciaMinima: number; readonly arranjo: readonly PecaDoSitio[] };
+  /** I-ARTE-ENFEITES-NOVOS-NA-FASE-1 — enfeites a mais so nos mapas listados: pesos somados aos avulsos e pecas somadas
+   *  ao arranjo do sitio. */
+  readonly extras?: readonly ExtraDosEnfeites[];
+}
+export interface ExtraDosEnfeites {
+  readonly mapas: readonly string[];
+  readonly avulsos: Readonly<Record<string, number>>;
+  readonly arranjo: readonly PecaDoSitio[];
 }
 export interface Enfeite { readonly gx: number; readonly gy: number; readonly id: string }
 export interface CentroDaVila { readonly gx: number; readonly gy: number }
 export const configDosEnfeites: ConfigDosEnfeites = dados;
+
+/** I-ARTE-ENFEITES-NOVOS-NA-FASE-1 — a config que vale no mapa: a comum mais os `extras` que listam o mapa. Sem extra
+ *  do mapa, a propria config (os enfeites dele sao os de antes, tile a tile). */
+export function configDosEnfeitesNoMapa(idDoMapa: string, config: ConfigDosEnfeites = configDosEnfeites): ConfigDosEnfeites {
+  const extras = (config.extras ?? []).filter((e) => e.mapas.includes(idDoMapa));
+  if (extras.length === 0) return config;
+  const pesos: Record<string, number> = { ...config.avulsos.pesos };
+  for (const e of extras) for (const [id, peso] of Object.entries(e.avulsos)) pesos[id] = (pesos[id] ?? 0) + peso;
+  return {
+    ...config,
+    avulsos: { ...config.avulsos, pesos },
+    sitios: { ...config.sitios, arranjo: [...config.sitios.arranjo, ...extras.flatMap((e) => e.arranjo)] },
+  };
+}
 
 /** Inteiros de mistura sao constantes do hash, nunca numeros de jogo. */
 export function hashDoEnfeite(gx: number, gy: number, semente: number): number {

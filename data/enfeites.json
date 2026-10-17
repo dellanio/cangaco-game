@@ -59,5 +59,16 @@
         "dy": 3
       }
     ]
-  }
+  },
+  "extras": [
+    {
+      "_doc": "I-ARTE-ENFEITES-NOVOS-NA-FASE-1 (pedido do operador, 2026-10-17): quatro enfeites novos so na fase 1, para ele verificar. Os pesos somam aos avulsos naturais (o cupinzeiro e a galhada seca); as pecas somam ao arranjo do sitio (os potes de barro ao lado da casa, a caveira de boi no mourao na ponta esquerda da cerca).",
+      "mapas": ["fase-01-pianco"],
+      "avulsos": { "termite_mound": 2, "dry_branches": 2 },
+      "arranjo": [
+        { "id": "clay_pots", "dx": -3, "dy": 0 },
+        { "id": "ox_skull_post", "dx": -2, "dy": 2 }
+      ]
+    }
+  ]
 }

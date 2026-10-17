@@ -1,7 +1,7 @@
 import dadosDaBandeira from '../../../data/bandeira.json';
 import { recursoSubmerso } from '../recurso-submerso';
 import { transformacaoDoClima } from '../cobertura-clima';
-import { candidatosAEnfeite, MemoriaDosEnfeites } from '../enfeites';
+import { candidatosAEnfeite, configDosEnfeitesNoMapa, MemoriaDosEnfeites } from '../enfeites';
 import { sementeDoMapa, centroDaVilaInicial } from '../mapa';
 import { corComTom, panoDaBandeira, tonsDoPano } from '../bandeira';
 import { configDaSerra, MemoriaDaSerra, texturaDaSerra } from '../serra';
@@ -240,7 +240,7 @@ export class WorldScene extends Phaser.Scene {
   /** `?semArte=` (F17e/F17f): predios que o loader nao traz, lidos uma vez. */
   private readonly prediosSemArte = prediosSemArteDaBusca(window.location.search);
   private readonly recursosDesenhados = new Map<string, number>();
-  private readonly memoriaDosEnfeites = new MemoriaDosEnfeites(candidatosAEnfeite(terrenoDeRender, sementeDoMapa, centroDaVilaInicial));
+  private readonly memoriaDosEnfeites = new MemoriaDosEnfeites(candidatosAEnfeite(terrenoDeRender, sementeDoMapa, centroDaVilaInicial, configDosEnfeitesNoMapa(configDoMapa.idDoMapa)));
   private readonly enfeitesDesenhados = new Map<string, Phaser.GameObjects.Image>();
   private ultimoMapaDeEnfeites: object | null = null;
   private readonly chaoDaCanaNoMapa = new Map<string, number>();
