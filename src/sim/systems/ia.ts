@@ -33,14 +33,14 @@
 import type { GameEvent, GameState, IADoLado, PosicaoDeDefesa, Unidade } from '../state';
 import { ehQuartelCompleto } from '../quartel';
 import { caixaDoPredio } from '../footprint';
-import { FSM_INDO_ATACAR } from './cerco';
+import { FSM_ATACANDO, FSM_INDO_ATACAR } from './cerco';
 import { aplicarTrainSoldier, motivoParaFormar } from './quartel';
 import type { ResultadoDeSistema } from './jobs';
 import type { GameData } from '../data/types';
 import { classeDaUnidade } from '../condicao';
 import { aplicarFeedUnits, vaiPedirComida } from './alimentar';
 import { emPaz } from '../paz';
-import { direcaoEntre, distanciaEmTiles } from '../combate';
+import { direcaoEntre, distanciaEmTiles, ehADistancia, naoLuta } from '../combate';
 import { hpMaximoDoTipo } from '../vida';
 import { intrusos, numerosDaIA, posicaoDoMembro, tipoDeGrupo } from '../ia';
 import { comUnidade } from '../units/movimento';
@@ -95,7 +95,27 @@ function guarnecer(state: GameState, lado: number, ia: IADoLado, dados: GameData
   return { ...ia, posicoes };
 }
 
-/** O alvo da posicao: quem ataca um membro (retaliar), senao o intruso mais perto do ponto. */
+/**
+ * I-COMBATE-IA-DEFENDE-O-PREDIO-ATACADO — os inimigos que estao golpeando um predio do `lado` (`atacando`, com o
+ * `alvo` num predio dele), do mais perto ao mais longe de `de` (no empate, a ordem de `unidades.ordem`). Desvio
+ * consciente do KaM, que so defende do agressor dentro do raio (`src/ai/KM_AIGeneral.pas:733-748`): o pedido do
+ * operador e que a IA tente defender sempre que tiver tropa.
+ */
+function agressoresDosPredios(state: GameState, lado: number, de: { gx: number; gy: number }, dados: GameData): Unidade[] {
+  return state.unidades.ordem
+    .map((id) => state.unidades.porId[id])
+    .filter((u): u is Unidade => {
+      if (u === undefined || u.lado === lado || u.fsm !== FSM_ATACANDO || hpMaximoDoTipo(u.tipo, dados) === null) return false;
+      const alvo = u.fsmData.alvo;
+      return alvo !== undefined && state.predios.porId[alvo]?.lado === lado;
+    })
+    .map((u, i) => ({ u, i, d: distanciaEmTiles(de, u) }))
+    .sort((a, b) => a.d - b.d || a.i - b.i)
+    .map(({ u }) => u);
+}
+
+/** O alvo da posicao: quem ataca um membro (retaliar), senao o intruso mais perto do ponto, senao (I-COMBATE-IA-
+ *  DEFENDE-O-PREDIO-ATACADO) quem golpeia um predio do lado, em qualquer distancia. */
 function alvoDaPosicao(state: GameState, p: PosicaoDeDefesa, lado: number, dados: GameData): Unidade | null {
   const temHp = (u: Unidade): boolean => hpMaximoDoTipo(u.tipo, dados) !== null;
   const membros = new Set(p.membros);
@@ -105,7 +125,21 @@ function alvoDaPosicao(state: GameState, p: PosicaoDeDefesa, lado: number, dados
     const alvo = u.fsmData.alvoUnidade;
     if (alvo !== undefined && membros.has(alvo) && lutando(u)) return u;
   }
-  return intrusos(state, p, lado, temHp)[0] ?? null;
+  return intrusos(state, p, lado, temHp)[0] ?? agressoresDosPredios(state, lado, p.ponto, dados)[0] ?? null;
+}
+
+/** I-COMBATE-IA-DEFENDE-O-PREDIO-ATACADO — a sobra de corpo a corpo ociosa (os militares do lado sem posicao) sai
+ *  para o agressor de predio mais perto de cada um. O atirador, quem nao luta e o alvo de captura da fase ficam. */
+function defenderComASobra(state: GameState, lado: number, ia: IADoLado, dados: GameData): GameState {
+  let atual = state;
+  for (const id of state.unidades.ordem) {
+    const u = atual.unidades.porId[id];
+    if (u === undefined || u.lado !== lado || u.fsm !== 'ocioso' || classeDaUnidade(u.tipo, dados) !== 'militar') continue;
+    if (posicaoDoMembro(ia.posicoes, id) !== null || ehADistancia(u.tipo, dados) || naoLuta(u.tipo, dados) || ehAlvoDeCaptura(atual, u, dados)) continue;
+    const alvo = agressoresDosPredios(atual, lado, u, dados)[0];
+    if (alvo !== undefined) atual = comUnidade(atual, { ...u, fsm: FSM_INDO_LUTAR, fsmData: { alvoUnidade: alvo.id } });
+  }
+  return atual;
 }
 
 function defenderEPosicionar(state: GameState, p: PosicaoDeDefesa, lado: number, dados: GameData): GameState {
@@ -239,6 +273,7 @@ export function sistemaDaIA(state: GameState, dados: GameData, tick: number): Re
     // 331, 395). Guarnecer e alimentar continuam: nao sao ordem de combate.
     const paz = emPaz(atual);
     if (!paz) for (const p of guarnecida.posicoes) atual = defenderEPosicionar(atual, p, lado, dados);
+    if (!paz) atual = defenderComASobra(atual, lado, guarnecida, dados);
     const sobra = atual.unidades.ordem.filter((id) => {
       const u = atual.unidades.porId[id];
       return u !== undefined && u.lado === lado && classeDaUnidade(u.tipo, dados) === 'militar'

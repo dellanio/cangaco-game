@@ -22678,3 +22678,10 @@ Verificado (teste, roteiro e captura aberta):
   `data/resources.json: tipos.tree.especies.cortaveis`.
 - A madeira caiu para cerca de 1/6 das árvores, e para zero no pico da seca (que dura 720 s de 1 560 s do ciclo). As
   suítes longas de economia não rodaram (fechamento do bloco); a calibração da madeira pode precisar de giro.
+- `I-COMBATE-IA-DEFENDE-O-PREDIO-ATACADO` (ajuste 7): quem golpeia um prédio da IA vira o terceiro alvo da posição de
+  defesa (depois de retaliar e do intruso no raio), em qualquer distância; a sobra de corpo a corpo ociosa também sai
+  para ele. O atirador, quem não luta e o alvo de captura da fase ficam. Desvio consciente do KaM, que só defende do
+  agressor dentro do raio (`src/ai/KM_AIGeneral.pas:733-748`), por pedido do operador. Em paz nada muda. Verificado:
+  teste pelo `step` (os cinco aceites); sem a correção, o aceite 1/2 reprova (conferido). Só sim; sem captura de tela.
+  Hipótese não conferida: quando o agressor troca o prédio por um defensor que não é membro da posição, os membros que
+  corriam para ele voltam ao ponto (a regra de largar quem saiu do raio).
