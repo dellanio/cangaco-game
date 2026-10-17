@@ -33,9 +33,14 @@ async function roteiro({page,estado,afirmar,capturar}) {
     if(u.animacao==='andar') afirmar(u.quadro===Math.floor(u.distanciaAnimada/2*8)%8,'passada deve seguir distância');
     if(u.fsm==='ocioso') break;
   }
-  // A sim termina na direção final; a virada visual aprovada termina seus degraus.
-  await page.evaluate(()=>window.__cangaco.avancar(3));await page.waitForTimeout(150);
-  s=await estado();afirmar(s.unidadesRenderizadas.find((u)=>u.id==='piloto')?.direcao==='n','formação deve terminar olhando norte');
+  // I-TELA-MILITAR-VIRA-PARA-ONDE-ANDA: o piloto marcha para o SUL e para virado ao norte. Andando, ele olha para onde
+  // anda (antes este roteiro o aceitava marchando de costas, ja virado ao norte); parado, gira ate a direcao final.
+  const andando=passos.filter((p)=>p.fsm==='marchando').slice(2);
+  afirmar(andando.length>0&&andando.every((p)=>p.direcao==='s'),'marchando para o sul, olha para o sul: '+JSON.stringify(andando.map((p)=>p.direcao)));
+  // A sim termina na direção final; a virada visual aprovada termina seus degraus (um octante por quadro desenhado).
+  for(let i=0;i<12;i++){await page.evaluate(()=>window.__cangaco.avancar(1));await page.waitForTimeout(60);}
+  await page.waitForTimeout(150);
+  s=await estado();afirmar(s.unidadesRenderizadas.find((u)=>u.id==='piloto')?.direcao==='n','formação deve terminar olhando norte: agora '+s.unidadesRenderizadas.find((u)=>u.id==='piloto')?.direcao);
   await page.keyboard.press('p');await page.waitForTimeout(150);await page.keyboard.press('p');await page.waitForTimeout(150);
   s=await estado();afirmar(s.animacoesDeUnidadeTrabalhadas===0,'pausa deve dar zero trabalho de animação');
   await capturar('formacao-direcao-final');

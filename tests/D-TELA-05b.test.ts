@@ -13,10 +13,11 @@ import { salvar } from '../src/sim/save';
 import { naVila } from './helpers/ancoras';
 import { gravarEvidencia } from './helpers/evidence';
 describe('D-TELA-05b — direção e atlas militar', () => {
-  it('militar usa os oito octantes da sim, inclusive parado; civil mantém vetor do passo', () => {
+  it('militar parado usa os oito octantes da sim; andando, o passo (I-TELA-MILITAR-VIRA-PARA-ONDE-ANDA); civil mantém vetor do passo', () => {
     for (const [d, nome] of DIRECOES.entries()) {
       expect(direcaoMilitar(d)).toBe(nome);
-      expect(alvoDaDirecao('militia', d, -1, 0, 8)).toBe(nome);
+      // I-TELA-MILITAR-VIRA-PARA-ONDE-ANDA: andando para oeste, olha para oeste, qualquer que seja a direcao da sim
+      expect(alvoDaDirecao('militia', d, -1, 0, 8)).toBe('o');
       expect(alvoDaDirecao('warrior', d, 0, 0, 8)).toBe(nome);
     }
     expect(direcaoMilitar(undefined)).toBe('s');

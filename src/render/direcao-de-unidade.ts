@@ -8,6 +8,10 @@ export function direcaoMilitar(direcao: number | undefined): Direcao {
   if (!Number.isInteger(d) || d < 0 || d > 7) throw new Error(`Direção militar inválida: ${d}`);
   return DIRECOES[d]!;
 }
+/** I-TELA-MILITAR-VIRA-PARA-ONDE-ANDA: o militar com passo olha na direcao do passo (oito octantes); parado, na da sim
+ *  (a formacao e a luta), como na D-TELA-05b. A sim so muda a direcao dele ao parar e ao lutar: sem isto, na marcha ele
+ *  andava de costas. O civil segue o passo, como sempre. */
 export function alvoDaDirecao(tipo: string, direcao: number | undefined, dx: number, dy: number, direcoes: 4 | 8 | null): Direcao | null {
-  return tipoMilitar(tipo) ? direcaoMilitar(direcao) : direcoes === null ? null : direcaoDoPasso(dx, dy, direcoes);
+  if (tipoMilitar(tipo)) return direcaoDoPasso(dx, dy, direcoes ?? 8) ?? direcaoMilitar(direcao);
+  return direcoes === null ? null : direcaoDoPasso(dx, dy, direcoes);
 }

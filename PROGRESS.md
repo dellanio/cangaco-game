@@ -22685,3 +22685,12 @@ Verificado (teste, roteiro e captura aberta):
   teste pelo `step` (os cinco aceites); sem a correção, o aceite 1/2 reprova (conferido). Só sim; sem captura de tela.
   Hipótese não conferida: quando o agressor troca o prédio por um defensor que não é membro da posição, os membros que
   corriam para ele voltam ao ponto (a regra de largar quem saiu do raio).
+- `I-TELA-MILITAR-VIRA-PARA-ONDE-ANDA` (ajuste 6): andando, o militar é desenhado na direção do passo; parado, na da sim
+  (a formação e a luta), como antes. Só tela (`alvoDaDirecao`, `src/render/direcao-de-unidade.ts`). Substitui o caso
+  "andando" do aceite da D-TELA-05b (o teste dela foi atualizado). Verificado: teste da regra, roteiro despausado (27
+  cabras viradas para o sul marcham 6 tiles ao norte e param viradas para o sul) e captura aberta durante a marcha.
+  **Medido:** sem a correção, 6 de 692 amostras de cabra subindo saíam viradas para o sul (as que andam contra a
+  direção guardada na sim); com ela, 0 de 689. A sim já vira o militar na maior parte da marcha; o defeito era o caso
+  de andar "para trás". O PNG da animação não mudou. O roteiro da D-TELA-05b afirmava o defeito (o piloto marchava
+  para o sul já virado ao norte): agora afirma o sul na marcha e o norte depois do giro. Os roteiros C-COMBATE-01c,
+  C-TELA-01 a 05 e D-TELA-05c/05d seguiram verdes.
