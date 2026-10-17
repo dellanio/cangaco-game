@@ -22643,3 +22643,10 @@ Verificado (teste, roteiro e captura aberta):
 ### Perguntas em aberto (2026-10-17)
 - O operador analisa o serf no jogo. Se aprovar, o mesmo script vale para as 28 outras unidades sem gerar nada (as
   24 de 1 quadro e as 4 do PixelLab v2, que têm o mesmo template rápido). Isso substitui as saídas (a)–(c) acima.
+
+## 2026-10-17 — os sete ajustes do operador
+
+- `I-TELA-DESFAZER-RUA-E-OBRA` (ajuste 1): o botão se chama "Desfazer"; o arrasto dele emite o `DemolishRoad` de antes e
+  um `DemolishBuilding` para cada obra do jogador que ele toca (`obrasNoArrasto`, `src/ui/desfazer.ts`; `input/` não pode ler o estado). Prédio pronto
+  não sai por ele. Só entrada e tela. O tema tinha a chave `demolirEstradaDesc` duplicada (a segunda ganhava); ficou
+  uma. Verificado: teste da regra, roteiro despausado (a obra sai, o armazém fica) e captura aberta.

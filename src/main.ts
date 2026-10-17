@@ -55,6 +55,7 @@ import { criarArquivoDaPartida, mapaDaGaveta } from './arquivo-da-partida';
 import { criarFerramenta } from './input/ferramenta';
 import { criarSelecao } from './input/selecao';
 import { criarEntradaDoMapa } from './input/colocar';
+import { obrasNoArrasto } from './ui/desfazer';
 import { ligarTeclado } from './input/teclado';
 import { ligarTeclasDoTempo } from './input/teclas-do-tempo';
 import { ligarNavegacao } from './input/navegacao';
@@ -240,6 +241,10 @@ export function iniciarPartida(
     ferramenta,
     (comando) => {
       enviar(comando);
+      // I-TELA-DESFAZER-RUA-E-OBRA: o arrasto do Desfazer tambem apaga as obras do jogador que ele toca
+      if (comando.type === 'DemolishRoad') {
+        for (const predio of obrasNoArrasto(sessao.estado, comando.tiles, gameData)) enviar({ type: 'DemolishBuilding', predio });
+      }
     },
     (tile) => {
       selecao.selecionar(predioClicavel(sessao.estado, predioNoTile(sessao.estado, tile.gx, tile.gy)));
