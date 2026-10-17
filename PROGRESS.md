@@ -22656,3 +22656,6 @@ Verificado (teste, roteiro e captura aberta):
   (`desbloqueadoPor`: roça e canavial pela serraria, moinho pela roça, padaria pelo moinho), como no jogo livre; o da
   campanha saiu. O exemplo de prédio trancado do teste e do roteiro da I-OBRA-FASE-LIBERA virou o chiqueiro. Verificado:
   teste (as 10 fases), roteiro do menu da campanha e captura aberta.
+- `I-COMBATE-FASE-1-COM-12-CABRAS` (ajuste 3): a fase 1 dá 12 cabras ao jogador (eram 4), no gerador; a IA não muda.
+  O pão inicial subiu de 10 para 18 (a regra de uma refeição por unidade do estoque inicial; emenda escrita antes).
+  Verificado: teste (12, em tiles andáveis e distintos). A fase fica mais fácil; o balanceamento das ondas não foi mexido.

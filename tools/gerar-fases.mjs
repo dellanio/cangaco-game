@@ -241,8 +241,8 @@ const FASES = [
       const inimigo = [predio(p, 'barracks', 78, 54), predio(p, 'storehouse', 85, 56)];
       return {
         lados: [
-          { lado: 0, nome: BANDO_DO_JOGADOR, estoque: { gold: 10, timber: 60, stone: 60, loaves: 10 }, predios: jogador,
-            unidades: [tropa(p, 'serf', 4, 21, 27), tropa(p, 'laborer', 2, 25, 27), tropa(p, 'militia', 4, 30, 30)] },
+          { lado: 0, nome: BANDO_DO_JOGADOR, estoque: { gold: 10, timber: 60, stone: 60, loaves: 18 }, predios: jogador,
+            unidades: [tropa(p, 'serf', 4, 21, 27), tropa(p, 'laborer', 2, 25, 27), tropa(p, 'militia', 12, 30, 30)] },
           { lado: 1, nome: BANDO_INIMIGO, estoque: {}, predios: inimigo, unidades: [tropa(p, 'militia', 6, 82, 62)] },
         ],
       };

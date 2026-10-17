@@ -100,7 +100,7 @@
         "gold": 10,
         "timber": 60,
         "stone": 60,
-        "loaves": 10
+        "loaves": 18
       },
       "predios": [
         {
@@ -129,7 +129,7 @@
         },
         {
           "tipo": "militia",
-          "quantidade": 4,
+          "quantidade": 12,
           "gx": 30,
           "gy": 30
         }
