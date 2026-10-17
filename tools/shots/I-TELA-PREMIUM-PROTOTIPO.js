@@ -24,16 +24,16 @@ async function roteiro({ page, capturar, estado, afirmar }) {
     await esperarFrame();
   };
 
-  // 1. o jogo de hoje: nada do premium
-  await abrir('?pausado');
+  // 1. sem o premium (`?semPremium`; desde a I-TELA-PREMIUM-LIGADO-POR-PADRAO o padrao e o premium): nada nasce
+  await abrir('?pausado&semPremium');
   const s0 = await estado();
   const classe0 = await page.evaluate(() => window.document.body.classList.contains('premium'));
   afirmar(!s0.premium.ligado && s0.premium.sombras === 0 && !s0.premium.gradacao && !classe0,
-    `sem ?premium nada do premium deveria nascer: ${JSON.stringify(s0.premium)}, classe ${classe0}`);
+    `com ?semPremium nada do premium deveria nascer: ${JSON.stringify(s0.premium)}, classe ${classe0}`);
   await capturar('vila-hoje');
 
-  // 2. a mesma vista com o premium
-  await abrir('?pausado&premium');
+  // 2. a mesma vista no padrao, que e o premium
+  await abrir('?pausado');
   const s1 = await estado();
   const classe1 = await page.evaluate(() => window.document.body.classList.contains('premium'));
   afirmar(s1.premium.ligado && s1.premium.sombras > 0 && s1.premium.gradacao && classe1,

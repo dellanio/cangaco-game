@@ -2,9 +2,10 @@
  * I-TELA-PREMIUM-PROTOTIPO — as regras puras do visual premium (sem phaser, testaveis em Node): a chave da URL, quem
  * ganha sombra de contato e a elipse da sombra. A camada que desenha e `visual-premium.ts`.
  */
-/** O protótipo liga com `?premium`; o padrao continua o jogo de hoje. */
+/** I-TELA-PREMIUM-LIGADO-POR-PADRAO (pedido do operador, 2026-10-17): o premium e o padrao, no jogo livre e nas campanhas;
+ *  `?semPremium` desliga (para comparar com o jogo de antes). `?premium` continua ligando. */
 export function visualPremium(busca: string): boolean {
-  return new URLSearchParams(busca).has('premium');
+  return !new URLSearchParams(busca).has('semPremium');
 }
 
 /** O que ganha sombra, pelo prefixo da chave da textura: a largura da sombra em fracao da largura do objeto, e quanto

@@ -22733,3 +22733,12 @@ Ressalvas (2026-10-17, os sete ajustes):
   padaria do roteiro foi recusada. Saídas: (a) deixar assim (o jogador põe o lenhador longe da vila, como no KaM);
   (b) não plantar num raio em volta do armazém (como os enfeites, `raioDaVila`); (c) baixar o limite de 20 juazeiros
   ou o alcance do plantio.
+- `I-TELA-PREMIUM-LIGADO-POR-PADRAO` (pedido do operador): o visual premium (a barra de baixo da tropa, as sombras de
+  contato e a gradação de cor) passa a ser o padrão no jogo livre e nas campanhas; `?semPremium` desliga, `?premium`
+  continua ligando. Só tela (`visualPremium`, `src/render/visual-premium-regra.ts`). Verificado: teste da regra, o roteiro
+  do protótipo comparando `?semPremium` com o padrão, e o roteiro novo na fase 1 sem parâmetro (as 12 cabras
+  selecionadas, 12 retratos na barra), captura aberta. Regressão dos roteiros de tropa e interface (C-COMBATE-01c, C-TELA-01
+  a 05, D-TELA-05b, I-TELA-MILITAR-VIRA-PARA-ONDE-ANDA, I-TELA-DESFAZER-RUA-E-OBRA, I-TELA-PARTIDA-NAS-OPCOES): verdes. A
+  primeira corrida em lote foi encerrada pelo Claude Code por falta de memória na máquina, com C-COMBATE-01c e
+  I-TELA-PARTIDA-NAS-OPCOES falhando nela (erro de áudio do navegador antes do roteiro); rodados de novo, um de cada vez,
+  com 4,5 GB livres, os dois passaram. Os outros ~200 roteiros só rodam no `shot:todos` do fechamento.

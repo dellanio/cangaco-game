@@ -8,11 +8,13 @@ import { hpMaximoDoTipo } from '../src/sim/vida';
 import type { GameState } from '../src/sim/state';
 
 describe('I-TELA-PREMIUM-PROTOTIPO', () => {
-  it('liga so com ?premium', () => {
-    expect(visualPremium('')).toBe(false);
-    expect(visualPremium('?pausado')).toBe(false);
+  it('I-TELA-PREMIUM-LIGADO-POR-PADRAO: ligado por padrao; ?semPremium desliga; ?premium continua ligando', () => {
+    expect(visualPremium('')).toBe(true);
+    expect(visualPremium('?pausado')).toBe(true);
     expect(visualPremium('?premium')).toBe(true);
     expect(visualPremium('?pausado&premium')).toBe(true);
+    expect(visualPremium('?semPremium')).toBe(false);
+    expect(visualPremium('?pausado&semPremium')).toBe(false);
   });
 
   it('ganha sombra o que fica de pe no chao, pelo tipo da textura; chao, estrada e interface nao', () => {
