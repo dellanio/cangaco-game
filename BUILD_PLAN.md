@@ -10929,6 +10929,21 @@ cortado: a mata não cresce.
   5. a mesma corrida duas vezes dá o mesmo estado;
   6. captura: a mata nova em volta de uma casa de lenhador.
 
+#### I-TELA-PREMIUM-LIGADO-POR-PADRAO — o visual premium vale no jogo normal e nas campanhas, sem `?premium`
+Pedido do operador (2026-10-17): "não estou encontrando no game, nas campanhas, o novo menu premium dos soldados e
+unidades militares. Tudo que fizemos na versão premium pode liberar na versão normal e nas campanhas do jogo."
+**Medido:** o I-TELA-PREMIUM-PROTOTIPO liga três coisas só com `?premium` na URL (`visualPremium`,
+`src/render/visual-premium-regra.ts`): a barra de baixo da tropa selecionada (retratos, vida e comandos), as sombras de
+contato e a gradação de cor. O menu inicial e as campanhas abrem sem esse parâmetro, então nada disso aparece.
+- **Decisão:** só tela. O premium passa a ser o padrão; `?semPremium` desliga (para comparar e para os roteiros que medem
+  o jogo de antes). Nada do premium muda.
+- **Aceite:**
+  1. regra pura: sem parâmetro, ligado; com `?semPremium`, desligado; `?premium` continua ligando;
+  2. o roteiro da I-TELA-PREMIUM-PROTOTIPO compara `?semPremium` (nada nasce) com o padrão (sombras, gradação e a barra
+     da tropa);
+  3. roteiro numa fase da campanha aberta pelo menu (sem parâmetro): a tropa selecionada mostra a barra de baixo com um
+     retrato por soldado; captura aberta.
+
 ## Backlog com gatilho
 
 Item que não está na fila. Ele entra na fila quando o gatilho escrito acontecer, e quem planeja a
