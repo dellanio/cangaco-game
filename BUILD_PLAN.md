@@ -10840,6 +10840,26 @@ peso do inverno de `src/render/clima-visual.ts:20`).
      (número da corrida, não asserção);
   5. os roteiros de vegetação e do lenhador seguem verdes; captura de um juazeiro plantado adulto.
 
+#### I-COMBATE-IA-DEFENDE-O-PREDIO-ATACADO — quem bate num prédio da IA vira alvo da defesa dela, mesmo longe das posições
+Pedido do operador (2026-10-17, ajuste 7): "eu ataquei o storehouse da IA e isso não disparou nenhum alarme nas unidades
+de defesa da cidade. Sempre que o jogador atacar e a IA tiver unidades de guerra disponíveis, ela deve tentar defender."
+**Medido:** a posição de defesa só sai para quem ataca um membro dela ou para o inimigo dentro do raio do ponto
+(`alvoDaPosicao`, `src/sim/systems/ia.ts`), a regra do KaM (`src/ai/KM_AIGeneral.pas:733-748`: só o agressor dentro do
+raio). Quem bate num prédio longe de toda posição não aciona ninguém. **Desvio consciente do KaM, por pedido do operador.**
+- **Decisão:**
+  - o alvo da posição ganha um terceiro caso, depois dos dois de hoje: o inimigo que está golpeando um prédio do lado
+    (`atacando`, com o `alvo` num prédio dele), o mais perto do ponto da posição, em qualquer distância. Os membros de
+    corpo a corpo saem para ele, como saem para o intruso; o atirador continua como hoje (vira e atira se alcança);
+  - os militares de corpo a corpo da IA ociosos e sem posição (a sobra) também saem para o agressor mais perto deles;
+  - em paz nada muda (a IA não defende em paz, C-IA-03b).
+- **Aceite (pelo `step`):**
+  1. com a posição de defesa a mais que o raio do armazém da IA e uma cabra do jogador golpeando o armazém, em poucos
+     ticks os membros de corpo a corpo da posição estão indo lutar ou lutando contra ela;
+  2. a sobra ociosa de corpo a corpo também sai para ela;
+  3. a cabra do jogador parada longe, sem atacar nada, não tira ninguém do lugar (o teste de hoje continua);
+  4. em paz, o ataque ao armazém não tira ninguém do lugar;
+  5. a mesma corrida duas vezes dá o mesmo estado.
+
 ## Backlog com gatilho
 
 Item que não está na fila. Ele entra na fila quando o gatilho escrito acontecer, e quem planeja a
