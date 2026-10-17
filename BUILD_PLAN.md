@@ -10808,6 +10808,8 @@ abre na 4 (fica como está).
 Pedido do operador (2026-10-17, ajuste 3). **Medido:** `data/campanha/fase-01-pianco.json` dá 4 `militia` ao jogador.
 - **Decisão:** só dado: `quantidade` 12. A IA da fase não muda.
 - **Aceite:** `criarFase('fase-01-pianco')` dá 12 `militia` do jogador, todas em tile andável e sem duas no mesmo tile.
+- **Emenda (2026-10-17, antes do código; pela medida):** a regra de uma refeição por unidade no estoque inicial
+  (I-TERRENO-PEDRA-EM-TODAS-AS-FASES, aceite 4) acusa 18 unidades contra 10 pães. O pão inicial da fase 1 sobe para 18.
 
 ## Backlog com gatilho
 
