@@ -41,14 +41,15 @@ function centroDoPredio(s: GameState, id: string, dados: GameData): TileDeGrid |
   return { gx: Math.floor((caixa.x0 + caixa.x1 - 1) / 2), gy: Math.floor((caixa.y0 + caixa.y1 - 1) / 2) };
 }
 
-function casaComAlerta(s: GameState, causa: CausaDeAlerta, dados: GameData): DicaNaTela | null {
-  const alerta = alertasDoEstado(s, dados, LADO_DO_JOGADOR).find((a) => a.causa === causa);
+function casaComAlerta(s: GameState, causa: CausaDeAlerta, dados: GameData, lado: number): DicaNaTela | null {
+  const alerta = alertasDoEstado(s, dados, lado).find((a) => a.causa === causa);
   if (alerta === undefined) return null;
   return { id: causa as IdDaDica, tile: centroDoPredio(s, alerta.predio, dados), detalhe: null };
 }
 
 /** A dica `id` vale neste estado? Devolve onde e o detalhe, ou `null`. Pura: so le. */
-export function gatilhoDaDica(id: IdDaDica, s: GameState, dados: GameData): DicaNaTela | null {
+/** `lado` e o lado LOCAL da tela (J-SAVE-LADO-DO-COMANDO); padrao, o do jogador. */
+export function gatilhoDaDica(id: IdDaDica, s: GameState, dados: GameData, lado: number = LADO_DO_JOGADOR): DicaNaTela | null {
   switch (id) {
     case 'ordem-recusada': {
       const motivo = textoDaRecusa(s.events, segundosDePazRestantes(s, dados));
@@ -60,34 +61,34 @@ export function gatilhoDaDica(id: IdDaDica, s: GameState, dados: GameData): Dica
     case 'inimigo-a-vista': {
       for (const uid of s.unidades.ordem) {
         const u = s.unidades.porId[uid];
-        if (u !== undefined && u.lado !== LADO_DO_JOGADOR && unidadeNaVista(s, uid, dados)) return { id, tile: { gx: u.gx, gy: u.gy }, detalhe: null };
+        if (u !== undefined && u.lado !== lado && unidadeNaVista(s, uid, dados, lado)) return { id, tile: { gx: u.gx, gy: u.gy }, detalhe: null };
       }
       for (const pid of s.predios.ordem) {
         const p = s.predios.porId[pid];
-        if (p !== undefined && p.lado !== LADO_DO_JOGADOR && predioNaVista(s, pid, dados)) return { id, tile: centroDoPredio(s, pid, dados), detalhe: null };
+        if (p !== undefined && p.lado !== lado && predioNaVista(s, pid, dados, lado)) return { id, tile: centroDoPredio(s, pid, dados), detalhe: null };
       }
       return null;
     }
     case 'fome': {
       for (const uid of s.unidades.ordem) {
         const u = s.unidades.porId[uid];
-        if (u !== undefined && u.lado === LADO_DO_JOGADOR && emAlertaDeFome(u, dados)) return { id, tile: { gx: u.gx, gy: u.gy }, detalhe: null };
+        if (u !== undefined && u.lado === lado && emAlertaDeFome(u, dados)) return { id, tile: { gx: u.gx, gy: u.gy }, detalhe: null };
       }
       return null;
     }
     case 'sem-estrada':
     case 'sem-trabalhador':
-      return casaComAlerta(s, id, dados);
+      return casaComAlerta(s, id, dados, lado);
   }
 }
 
 /** A dica a mostrar AGORA: a primeira de `DICAS` que vale e ainda nao foi vista. Desligadas,
  *  nenhuma. Uma por vez; quem marca a vista e quem mostra. Pura. */
-export function dicaAMostrar(s: GameState, vistas: readonly string[], ligadas: boolean, dados: GameData): DicaNaTela | null {
+export function dicaAMostrar(s: GameState, vistas: readonly string[], ligadas: boolean, dados: GameData, lado: number = LADO_DO_JOGADOR): DicaNaTela | null {
   if (!ligadas) return null;
   for (const id of DICAS) {
     if (vistas.includes(id)) continue;
-    const dica = gatilhoDaDica(id, s, dados);
+    const dica = gatilhoDaDica(id, s, dados, lado);
     if (dica !== null) return dica;
   }
   return null;
@@ -108,7 +109,9 @@ export interface CaixaDeDica {
 /** Monta a caixa da dica em `<body>` uma vez; depois so troca texto e `hidden`. A dica que aparece
  *  e marcada como vista NA HORA (fechar a pagina com ela aberta nao a repete). Fica ate "Entendi";
  *  enquanto ela esta aberta, nenhuma outra aparece. "Ver onde" centra a camera no lugar. */
-export function montarCaixaDeDica(dados: GameData, preferencias: DicasVivas, centrarEm: (tile: TileDeGrid) => void): CaixaDeDica {
+export function montarCaixaDeDica(
+  dados: GameData, preferencias: DicasVivas, centrarEm: (tile: TileDeGrid) => void, lado: number = LADO_DO_JOGADOR,
+): CaixaDeDica {
   const tema = temaSertao.dicas;
   const caixa = document.createElement('aside');
   caixa.id = 'dica';
@@ -156,7 +159,7 @@ export function montarCaixaDeDica(dados: GameData, preferencias: DicasVivas, cen
         return;
       }
       if (aberta !== null) return;
-      const dica = dicaAMostrar(estado, preferencias.atual.vistas, true, dados);
+      const dica = dicaAMostrar(estado, preferencias.atual.vistas, true, dados, lado);
       if (dica === null) return;
       preferencias.marcar(dica.id);
       aberta = dica;

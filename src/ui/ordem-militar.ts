@@ -86,7 +86,7 @@ export function ordemDoBotaoDireito(
   }
 
   // F-TELA-NEVOA: o predio inimigo fora da vista nao e alvo — o clique no tile dele e marcha ate la
-  const idDoPredio = predioClicavel(estado, predioNoTile(estado, tile.gx, tile.gy));
+  const idDoPredio = predioClicavel(estado, predioNoTile(estado, tile.gx, tile.gy), lado);
   const predio = idDoPredio === null ? undefined : estado.predios.porId[idDoPredio];
   if (predio !== undefined && predio.lado !== lado) {
     // I-COMBATE-CONVERTER: o padre nao ataca predio; ele vai junto ate o tile

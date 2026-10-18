@@ -137,7 +137,9 @@ export function iniciarPartida(
   /** I-TELA-DICAS-NA-PRIMEIRA-VEZ — as dicas ligadas e as ja vistas (as mesmas das Opcoes). */
   dicas: DicasVivas | null = null,
 ): void {
-  const sessao = criarSessao(estadoInicial, { gravador: criarGravador(estadoInicial), novoGravador: (e) => criarGravador(e) });
+  // J-SAVE-LADO-DO-COMANDO (R7): o lado que esta maquina controla. No solo e o do jogador; numa sala (M3/M4), o da vaga
+  const ladoLocal = LADO_DO_JOGADOR;
+  const sessao = criarSessao(estadoInicial, { ladoLocal, gravador: criarGravador(estadoInicial), novoGravador: (e) => criarGravador(e) });
   const ponteDeGravacao = criarPonteDeGravacao(sessao);
   // I-TELA-JORNAL — o jornal das noticias importantes; le os eventos de cada passo
   const jornal = montarJornal(configDoJornal as ConfigDoJornal, gameData.tempo.tickMs);
@@ -236,7 +238,7 @@ export function iniciarPartida(
   function soldadosDoJogador(ids: readonly string[]): string[] {
     return ids.filter((id) => {
       const u = sessao.estado.unidades.porId[id];
-      return u !== undefined && u.lado === LADO_DO_JOGADOR && classeDaUnidade(u.tipo, gameData) === 'militar';
+      return u !== undefined && u.lado === ladoLocal && classeDaUnidade(u.tipo, gameData) === 'militar';
     });
   }
 
@@ -250,13 +252,13 @@ export function iniciarPartida(
       }
     },
     (tile) => {
-      selecao.selecionar(predioClicavel(sessao.estado, predioNoTile(sessao.estado, tile.gx, tile.gy)));
+      selecao.selecionar(predioClicavel(sessao.estado, predioNoTile(sessao.estado, tile.gx, tile.gy), ladoLocal));
     },
     {
       aoClicarVazio(tile, ponto, somar) {
         // I-COMBATE-PADRE-SEM-INVESTIDA: com o Converter armado, o clique escolhe o inimigo (fora dele, desarma)
         if (painelGrupo.mirandoConversao()) {
-          const comandos = ordemDeConversao(sessao.estado, gameData, LADO_DO_JOGADOR, soldadosDoJogador(selecaoMilitar.ids),
+          const comandos = ordemDeConversao(sessao.estado, gameData, ladoLocal, soldadosDoJogador(selecaoMilitar.ids),
             ponto === null ? [] : jogo.unidadesNoPonto(ponto));
           for (const comando of comandos) enviar(comando);
           painelGrupo.desarmarConversao();
@@ -272,7 +274,7 @@ export function iniciarPartida(
         }
         if (!somar) selecaoMilitar.limpar();
         // F-TELA-NEVOA: o predio inimigo fora da vista nao existe para o clique
-        selecao.selecionar(predioClicavel(sessao.estado, predioNoTile(sessao.estado, tile.gx, tile.gy)));
+        selecao.selecionar(predioClicavel(sessao.estado, predioNoTile(sessao.estado, tile.gx, tile.gy), ladoLocal));
       },
       aoCaixa(a, b, somar) {
         const soldados = soldadosDoJogador(jogo.unidadesNaCaixa(a, b));
@@ -287,7 +289,7 @@ export function iniciarPartida(
         const direcao = ponto === null ? null : direcaoDoArrasto(ponto, fim);
         const colunas = painelGrupo.colunas();
         const ordem = ordemDoBotaoDireito(
-          sessao.estado, gameData, LADO_DO_JOGADOR, soldadosDoJogador(selecaoMilitar.ids), tile,
+          sessao.estado, gameData, ladoLocal, soldadosDoJogador(selecaoMilitar.ids), tile,
           ponto === null ? [] : jogo.unidadesNoPonto(ponto),
           { ...(direcao === null ? {} : { direcao }), ...(colunas === null ? {} : { colunas }) },
         );
@@ -404,11 +406,11 @@ export function iniciarPartida(
   // e a chave das Opcoes moram no localStorage. Sem o `inicio.ts` (nunca, hoje), a gaveta e a mesma.
   const caixaDeDica = montarCaixaDeDica(gameData, dicas ?? criarDicasVivas(window.localStorage), (tile) => {
     jogo.centrarCameraEm(tile);
-  });
+  }, ladoLocal);
 
   function atualizar(s: GameState): void {
     // F-TELA-NEVOA: o predio inimigo que saiu da vista sai do painel (ele so existe a vista)
-    if (selecao.predio !== null && predioClicavel(s, selecao.predio) === null) selecao.selecionar(null);
+    if (selecao.predio !== null && predioClicavel(s, selecao.predio, ladoLocal) === null) selecao.selecionar(null);
     jogo.atualizar(s);
     minimapa.atualizar(s);
     hud.atualizar(s);

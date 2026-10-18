@@ -16,8 +16,9 @@
  * Consequencia: um comando enviado so e aplicado no proximo `passo()`. Com o jogo
  * pausado isso significa "so ao retomar" (BUILD_PLAN e PROGRESS, F11a).
  */
-import type { Command } from './sim/commands';
+import type { Command, ComandoComLado } from './sim/commands';
 import type { GameState } from './sim/state';
+import { LADO_DO_JOGADOR } from './sim/state';
 import { step } from './sim/tick';
 import type { Gravador } from './gravacao';
 
@@ -49,14 +50,17 @@ export interface Sessao {
  * essa fabrica; sem ela, nada e gravado.
  */
 export interface OpcoesDaSessao {
+  /** J-SAVE-LADO-DO-COMANDO (R7) — o lado que ESTA maquina controla: a sessao o carimba em todo comando que envia. Padrao: o do jogador. */
+  readonly ladoLocal?: number;
   readonly gravador?: Gravador;
   readonly novoGravador?: (estadoInicial: GameState) => Gravador;
 }
 
 export function criarSessao(estadoInicial: GameState, opcoes: OpcoesDaSessao = {}): Sessao {
   let gravador = opcoes.gravador;
+  const ladoLocal = opcoes.ladoLocal ?? LADO_DO_JOGADOR;
   let estado = estadoInicial;
-  const fila: Command[] = [];
+  const fila: ComandoComLado[] = [];
   const ouvintes = new Set<OuvinteDaSessao>();
 
   return {
@@ -64,7 +68,7 @@ export function criarSessao(estadoInicial: GameState, opcoes: OpcoesDaSessao = {
       return estado;
     },
     enviar(comando) {
-      fila.push(comando);
+      fila.push({ ...comando, lado: ladoLocal });
     },
     passo() {
       const comandos = fila.splice(0, fila.length);

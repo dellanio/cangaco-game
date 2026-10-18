@@ -19,39 +19,39 @@ import { LADO_DO_JOGADOR } from '../sim/state';
 import type { GameState } from '../sim/state';
 import { ehDescoberto, ehVisivel, predioNaVista, visaoDe } from '../sim/nevoa';
 
-/** O estado tem a nevoa do jogador. */
-export function temNevoa(state: GameState): boolean {
-  return state.descoberto?.[String(LADO_DO_JOGADOR)] !== undefined;
+/** O estado tem a nevoa do `lado` (J-SAVE-LADO-DO-COMANDO: o lado LOCAL da tela; padrao, o do jogador). */
+export function temNevoa(state: GameState, lado: number = LADO_DO_JOGADOR): boolean {
+  return state.descoberto?.[String(lado)] !== undefined;
 }
 
 /** As unidades de outro lado que o jogador nao ve agora. Vazio sem nevoa. */
-export function inimigosForaDaVista(state: GameState): ReadonlySet<string> {
+export function inimigosForaDaVista(state: GameState, lado: number = LADO_DO_JOGADOR): ReadonlySet<string> {
   const r = new Set<string>();
-  if (!temNevoa(state)) return r;
-  const v = visaoDe(state);
+  if (!temNevoa(state, lado)) return r;
+  const v = visaoDe(state, undefined, lado);
   for (const id of state.unidades.ordem) {
     const u = state.unidades.porId[id];
-    if (u !== undefined && u.lado !== LADO_DO_JOGADOR && !ehVisivel(v, u.gx, u.gy)) r.add(id);
+    if (u !== undefined && u.lado !== lado && !ehVisivel(v, u.gx, u.gy)) r.add(id);
   }
   return r;
 }
 
 /** Os predios de outro lado que o jogador nao ve agora (nenhum tile do footprint a vista). */
-export function prediosInimigosForaDaVista(state: GameState): ReadonlySet<string> {
+export function prediosInimigosForaDaVista(state: GameState, lado: number = LADO_DO_JOGADOR): ReadonlySet<string> {
   const r = new Set<string>();
-  if (!temNevoa(state)) return r;
+  if (!temNevoa(state, lado)) return r;
   for (const id of state.predios.ordem) {
     const p = state.predios.porId[id];
-    if (p !== undefined && p.lado !== LADO_DO_JOGADOR && !predioNaVista(state, id)) r.add(id);
+    if (p !== undefined && p.lado !== lado && !predioNaVista(state, id, undefined, lado)) r.add(id);
   }
   return r;
 }
 
 /** O predio (por id) que o clique pode pegar: o proprio sempre, o inimigo so a vista. `null` passa. */
-export function predioClicavel(state: GameState, id: string | null): string | null {
+export function predioClicavel(state: GameState, id: string | null, lado: number = LADO_DO_JOGADOR): string | null {
   const predio = id === null ? undefined : state.predios.porId[id];
-  if (id === null || predio === undefined || predio.lado === LADO_DO_JOGADOR || !temNevoa(state)) return id;
-  return predioNaVista(state, id) ? id : null;
+  if (id === null || predio === undefined || predio.lado === lado || !temNevoa(state, lado)) return id;
+  return predioNaVista(state, id, undefined, lado) ? id : null;
 }
 
 export interface CoresDaNevoa {
@@ -66,10 +66,11 @@ export interface CoresDaNevoa {
  */
 export function texturaDaNevoa(
   state: GameState, cores: CoresDaNevoa, mapa: { readonly largura: number; readonly altura: number }, destino?: Uint8ClampedArray,
+  lado: number = LADO_DO_JOGADOR,
 ): Uint8ClampedArray {
   const { largura, altura } = mapa;
   const px = destino !== undefined && destino.length === largura * altura * 4 ? destino : new Uint8ClampedArray(largura * altura * 4);
-  if (!temNevoa(state)) {
+  if (!temNevoa(state, lado)) {
     px.fill(0);
     return px;
   }
@@ -78,14 +79,14 @@ export function texturaDaNevoa(
   const b = Number.parseInt(cores.cor.slice(5, 7), 16);
   const escuro = Math.round(cores.alfaNaoDescoberto * 255);
   const esmaecido = Math.round(cores.alfaForaDaVista * 255);
-  const v = visaoDe(state);
+  const v = visaoDe(state, undefined, lado);
   for (let gy = 0; gy < altura; gy++) {
     for (let gx = 0; gx < largura; gx++) {
       const i = (gy * largura + gx) * 4;
       px[i] = r;
       px[i + 1] = g;
       px[i + 2] = b;
-      px[i + 3] = ehVisivel(v, gx, gy) ? 0 : ehDescoberto(state, LADO_DO_JOGADOR, gx, gy) ? esmaecido : escuro;
+      px[i + 3] = ehVisivel(v, gx, gy) ? 0 : ehDescoberto(state, lado, gx, gy) ? esmaecido : escuro;
     }
   }
   return px;
