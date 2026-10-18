@@ -499,6 +499,30 @@ serra produziam.
   worktree limpa. A suite normal passa inteira. Por isso a chave de `test-results.json` do item **nao** foi marcada
   (o portao pede o `verify` completo). Causa nao investigada (hipotese: o lenhador so no juazeiro verde, I-PRODUCAO-LENHADOR..., afeta as vilas transladadas).
 
+### J-SAVE-DETERMINISMO-ENTRE-NAVEGADORES (a mesma partida nos quatro motores) — M2
+
+- **Feito (verificado):** guarda do eslint em `src/sim/**` (`FUNCOES_DE_MATH_PROIBIDAS` no `eslint.config.mjs`: `no-restricted-properties`
+  para as 19 funcoes de Math nao exatas; `no-restricted-syntax` para `localeCompare` e para `**` com expoente nao literal inteiro);
+  as 5 ocorrencias que ela acusou foram trocadas: `Math.hypot` por `Math.sqrt(x*x+y*y)` (`combate.ts`, 3 usos), `Math.cos` pelo
+  literal `combat.json: aDistancia.cosMeioArco` (a regra `combate/arco` do `validate:data` confere a 1e-12) e `localeCompare` por `<`/`>`
+  (`insumo.ts`). `**` com expoente 2 segue (a regra so recusa o nao inteiro, como o R1 manda).
+- **Aceites:** 1 e 3 em `tests/J-SAVE-DETERMINISMO-ENTRE-NAVEGADORES.test.ts` (a guarda acusa por `ESLint.lintText` com caminho de `src/sim/`,
+  sem arquivo no disco; fora de `src/sim` nao acusa). 4 em `tests/J-SAVE-DETERMINISMO-harness.test.ts` (controle sai 0; `--sabotar-no-node` sai 1
+  e aponta o tick). 2: `npm run determinismo -- tests/fixtures/gravacao-combate-20min.json --ate 12000` saiu 0: **Node, Chromium 153, Firefox 155
+  e WebKit 26.6 iguais nos 24 checkpoints de 500 ticks** (evidencia aberta: `test-output/J-SAVE-DETERMINISMO-ENTRE-NAVEGADORES.json`;
+  tempo em ms: {'node': 9199, 'chromium': 5647, 'firefox': 8357, 'webkit': 6017}, numero da corrida). Hash do ultimo checkpoint (tick 12000): `a9af25a680d5866d`.
+- **Fixture de referencia do M0 NAO mudou** com hypot -> sqrt: os 30 hashes continuam os mesmos, nada foi regravado.
+- **Gravacao de 20 min:** `npm run gravar-combate` (`tools/gravar-combate.js`, `tests/helpers/roteiro-de-combate.ts`): escaramuca sem paz,
+  o jogador marcha, ataca unidade, predio e carrega; o roteiro reage ao estado vivo e grava comandos concretos. Na corrida: 115 projeteis,
+  773 golpes, 39 mortes. **Limite:** o jogador perde a tropa inteira antes do fim e nao treina arqueiros (a spec descrevia arqueiros do jogador); a IA
+  e que atira (os bodoqueiros dela), o que exercita `noArco`/`distanciaEmTiles` igual. Os 12 000 ticks rodam inteiros (economia, estacoes).
+- **Hipotese (nao confirmada):** `hypot` vs `sqrt` nunca divergiu no que rodei, entao nao mostrei que a troca era NECESSARIA, so que a guarda a exige
+  e que o resultado e igual nos quatro motores hoje.
+- **Registro (tarefa 4):** `CLAUDE.md` §13 ganhou `npm run determinismo` no bloco de comandos e na linha do fechamento. `tools/determinismo.js`
+  entrou no bloco de globais do eslint que ja dava `window` aos roteiros (fecha closure de `page.evaluate`).
+- **`verify` completo:** suite normal 3 122 testes verdes; `test:transladado` reprova os MESMOS 14 testes em 8 arquivos da pergunta em aberto
+  abaixo (anteriores ao multiplayer). `verify:rapido` do commit: 31 arquivos, 3 122 testes, 201 s.
+
 ## Perguntas em aberto
 
 - **(2026-10-18) `test:transladado` vermelho na `main` (`ffa7cbcb`).** 14 testes em 8 arquivos (lista acima), anteriores ao multiplayer. Bloqueia o `verify` completo e, portanto, marcar chaves em `test-results.json`. Saida recomendada: o operador ou a sessao dona do lenhador/vila conserta na `main`; o multiplayer segue com o selo rapido.
