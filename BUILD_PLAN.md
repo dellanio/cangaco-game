@@ -9230,6 +9230,12 @@ A ordem de execução é a desta lista. Cada item tem o aceite abaixo, escrito a
   7. o roteiro em jogo, com o jogo andando, aperta os controles (down, 150 ms, up): passar troca o nome
      e a faixa que toca; pausar deixa o áudio da trilha pausado e continuar o retoma; o deslizador do
      volume da música muda o volume do áudio da trilha. A captura do player é aberta.
+- **Emenda 3 (2026-10-18, antes do código):** a quarta faixa, `musica-pianco-04.mp3` (144 s, entregue pelo
+  operador), entra depois da terceira, pelo mesmo caminho: a base em `assets/base/trilha/music_pianco_04.mp3`, o derivado
+  reconvertido (128 kbps, 44,1 kHz, sem metadados) em `assets/sons/trilha/music-pianco-04.mp3`, a entrada no manifesto,
+  no `data/som.json` e o nome no tema ("Toada do Sertão", provisório: a faixa não tem título). A playlist passa a ter
+  as quatro, na ordem 01, 02, 03, 04. O aceite 8 é o teste da playlist com as quatro, mais o `validate:data` e o teste
+  do manifesto verdes.
 
 ### Pedido do operador de 2026-10-06 (manhã): o lote de correções e a Igreja e o clima
 
