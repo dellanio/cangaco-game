@@ -26,6 +26,8 @@
       "_doc": "O tipo de projetil de cada atirador esta em units.json (`projetil`). E por ele que o escudo defende mais ou menos."
     },
     "arcoDeTiro_graus_total": 90,
+    "cosMeioArco": 0.7071067811865476,
+    "_docCosMeioArco": "J-SAVE-DETERMINISMO-ENTRE-NAVEGADORES: cos(arcoDeTiro_graus_total / 2) como numero LITERAL. Math.cos nao e exata em todo motor, e este valor decide se o tiro acerta; o validate:data confere que bate com Math.cos a 1e-12 (o validador nao roda na partida). Mudar o arco muda este numero junto.",
     "_docArco": "TOTAL do setor, nao meio angulo: 45 graus para cada lado da direcao em que o arqueiro esta virado. Do KaM: KM_Terrain.pas:2021-2033 (+-45). O nome do campo carrega 'total' porque a ambiguidade entre meio angulo e total era o defeito (operador, 2026-09-28).",
     "_doc": "Arqueiro so atira na direcao em que esta virado. Posicionar e virar, nao mandar atacar.",
     "cadencia": {

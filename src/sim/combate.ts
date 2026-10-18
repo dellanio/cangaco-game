@@ -125,7 +125,9 @@ export function chanceDeAcerto(
 
 /** F28d — a distancia EUCLIDIANA entre dois tiles, em tiles (centro a centro). */
 export function distanciaEmTiles(a: { readonly gx: number; readonly gy: number }, b: { readonly gx: number; readonly gy: number }): number {
-  return Math.hypot(b.gx - a.gx, b.gy - a.gy);
+  const dx = b.gx - a.gx;
+  const dy = b.gy - a.gy;
+  return Math.sqrt(dx * dx + dy * dy); // sqrt e exato pelo IEEE 754; Math.hypot nao (J-SAVE-DETERMINISMO)
 }
 
 /** F28d — `b` esta no alcance do atirador em `a`: entre o minimo e o maximo do dado. */
@@ -150,10 +152,10 @@ export function noArco(u: Unidade, alvo: { readonly gx: number; readonly gy: num
   const [fx, fy] = PASSOS[direcaoDe(u)] as readonly [number, number];
   const vx = alvo.gx - u.gx;
   const vy = alvo.gy - u.gy;
-  const norma = Math.hypot(fx, fy) * Math.hypot(vx, vy);
+  const norma = Math.sqrt(fx * fx + fy * fy) * Math.sqrt(vx * vx + vy * vy);
   if (norma === 0) return false;
-  const meio = (dados.combate.aDistancia.arcoDeTiro_graus_total / 2) * (Math.PI / 180);
-  return (fx * vx + fy * vy) / norma >= Math.cos(meio) - FOLGA_DO_ARCO;
+  // o cosseno do meio-arco vem do dado como literal: Math.cos nao e exata em todo motor (J-SAVE-DETERMINISMO)
+  return (fx * vx + fy * vy) / norma >= dados.combate.aDistancia.cosMeioArco - FOLGA_DO_ARCO;
 }
 
 export function ehADistancia(tipo: string, dados: GameData = gameData): boolean {

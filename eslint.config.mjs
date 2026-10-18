@@ -1,6 +1,13 @@
 import js from '@eslint/js';
 import tseslint from 'typescript-eslint';
 
+// J-SAVE-DETERMINISMO-ENTRE-NAVEGADORES (R1): as funcoes de Math que o padrao NAO obriga a dar o mesmo bit em todo motor.
+// Permitidas em sim/: sqrt, abs, floor, ceil, round, trunc, sign, min, max, imul, fround.
+export const FUNCOES_DE_MATH_PROIBIDAS = [
+  'sin', 'cos', 'tan', 'asin', 'acos', 'atan', 'atan2', 'sinh', 'cosh', 'tanh', 'asinh', 'acosh', 'atanh',
+  'exp', 'expm1', 'log', 'log1p', 'log2', 'log10', 'pow', 'cbrt', 'hypot',
+];
+
 export default tseslint.config(
   { ignores: ['dist/**', 'node_modules/**', 'test-output/**', 'screenshots/**', '.claude/**'] },
   js.configs.recommended,
@@ -97,6 +104,24 @@ export default tseslint.config(
           message: 'Invariante 2: use o RNG semeado de sim/rng.ts.' },
         { object: 'Date', property: 'now',
           message: 'Invariante 2: use state.tick, nunca o relogio.' },
+        // J-SAVE-DETERMINISMO-ENTRE-NAVEGADORES (R1): so `+ - * /` e `sqrt` sao exatos pelo IEEE 754; o resto
+        // das funcoes de Math pode dar outro ultimo bit em outro motor, e a partida em rede se separa.
+        ...FUNCOES_DE_MATH_PROIBIDAS.map((property) => ({
+          object: 'Math', property,
+          message: 'J-SAVE-DETERMINISMO: Math.' + property + ' nao e exata em todo motor; use + - * / sqrt, ou um numero literal do dado.',
+        })),
+      ],
+      'no-restricted-syntax': ['error',
+        // R5: localeCompare depende da lingua do navegador; compare por < e > (unidade de codigo).
+        { selector: "CallExpression[callee.property.name='localeCompare']",
+          message: 'J-SAVE-DETERMINISMO: localeCompare depende da lingua do navegador; compare por < e >.' },
+        // R1: o operador ** so com expoente inteiro (literal).
+        { selector: "BinaryExpression[operator='**']:not([right.type='Literal'])",
+          message: 'J-SAVE-DETERMINISMO: ** so com expoente inteiro literal.' },
+        { selector: "BinaryExpression[operator='**'][right.type='Literal'][right.raw=/[.eE]/]",
+          message: 'J-SAVE-DETERMINISMO: ** so com expoente inteiro literal.' },
+        { selector: "AssignmentExpression[operator='**=']",
+          message: 'J-SAVE-DETERMINISMO: **= nao; use * .' },
       ],
     },
   },

@@ -974,6 +974,11 @@ function validarAtiradores(dados, erros) {
       erros.push(`combate/cadencia: '${projetil}' precisa de miraAleatoria > 0 e recarga > 0`);
     }
   }
+  // J-SAVE-DETERMINISMO-ENTRE-NAVEGADORES (R3): o cosseno do meio-arco e literal no dado e bate com Math.cos a 1e-12
+  if (typeof d.cosMeioArco !== 'number' || !Number.isFinite(d.cosMeioArco)
+    || !(Math.abs(d.cosMeioArco - Math.cos((d.arcoDeTiro_graus_total / 2) * (Math.PI / 180))) <= 1e-12)) {
+    erros.push('combate/arco: aDistancia.cosMeioArco precisa ser o cosseno de arcoDeTiro_graus_total / 2 (a 1e-12)');
+  }
   const torre = combate.watchtower || {};
   if (!(torre.recarga_segundos_base > 0)) erros.push('combate/torre: watchtower.recarga_segundos_base precisa ser > 0');
   if (!(d.alcanceMinimo_tiles >= 0 && d.alcanceMaximo_tiles > d.alcanceMinimo_tiles)) {

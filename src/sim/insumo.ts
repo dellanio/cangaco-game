@@ -42,7 +42,7 @@ function alvoDoProdutor(
   const parte = (m: string): number => Math.floor(((entra[m] ?? 0) * capacidade) / total);
   const sobra = capacidade - chaves.reduce((soma, m) => soma + parte(m), 0);
   const principal = [...chaves]
-    .sort((a, b) => (entra[b] ?? 0) - (entra[a] ?? 0) || a.localeCompare(b))[0];
+    .sort((a, b) => (entra[b] ?? 0) - (entra[a] ?? 0) || (a < b ? -1 : a > b ? 1 : 0))[0];
   return parte(mercadoria) + (mercadoria === principal ? sobra : 0);
 }
 
