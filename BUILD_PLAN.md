@@ -10957,6 +10957,27 @@ construir foi recusado (I-PRODUCAO-LENHADOR-PLANTA-EM-CHAO-LIMPO-SORTEADO).
      de um armazém;
   3. a vila de calibração (F-CAL-a) sobe com o chão limpo ligado, sem recusa de comando.
 
+#### I-PROCESSO-SUITE-MAIS-RAPIDA — os testes lentos na suíte longa e os roteiros de evidência única no arquivo
+Decisão do operador (2026-10-17): "a fase de testes está demorando muito", as propostas 1 e 2 de
+`docs/REVISAO-DOS-TESTES.md`. **Medido:** 19 arquivos de teste de 15 s ou mais somam 474 s de 891 s do `verify:rapido`;
+o último `shot:todos` (2026-10-15) levou 8 574 s (2h20) em 192 roteiros, hoje 219.
+- **Decisão:**
+  - os 19 arquivos lentos viram `*.longo.test.ts` (inteiros, sem irmão curto): saem do `verify` e rodam na
+    `test:longo`, no fechamento. Os cinco longos de antes continuam com o irmão curto. Nenhum teste é apagado nem muda o
+    que afirma;
+  - os roteiros de tela se dividem: ~55 de regressão ficam em `tools/shots/` (os gestos e as telas que o jogador usa:
+    menu, partida, construir, rua, Desfazer, painéis, tropa, campanha, mundo e as entregas de outubro); os outros vão
+    para `tools/shots/arquivo/`, fora do `shot:todos`, e continuam rodáveis com `npm run shot -- arquivo/<nome>`. Os
+    `require` entre roteiros são reescritos para o lugar novo, e o `shot.js` grava a captura com o nome sem a pasta.
+- **Aceite:**
+  1. `LONGO-lista` afirma os 24 longos (os cinco de antes com irmão curto, os 19 novos sem), e todo arquivo de teste
+     continua em exatamente uma suíte;
+  2. o `shot:todos` lista só os roteiros da raiz de `tools/shots/`, e o teste dele continua comparando com o disco;
+  3. todo roteiro arquivado carrega (o `require` de cada um resolve, conferido por teste), e um deles roda por
+     `npm run shot -- arquivo/<nome>` com captura em `screenshots/<nome>-*.png`;
+  4. o tempo do `verify:rapido` num commit que toca a sim e o tempo estimado do novo `shot:todos` (soma dos tempos da
+     última medição) vão para o PROGRESS, como número da corrida.
+
 ## Backlog com gatilho
 
 Item que não está na fila. Ele entra na fila quando o gatilho escrito acontecer, e quem planeja a
