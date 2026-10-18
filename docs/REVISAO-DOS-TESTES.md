@@ -1,7 +1,9 @@
 # Revisão dos testes (2026-10-17)
 
-Pedido do operador: "percebi a alta quantidade de testes do jogo; revise se todos são necessários". Este documento é
-**proposta**: nenhum teste foi apagado nem movido. Tirar teste da verificação é decisão do operador (CLAUDE.md §10 e §13).
+Pedido do operador: "percebi a alta quantidade de testes do jogo; revise se todos são necessários". Nenhum teste foi
+apagado. **As propostas 1 e 2 foram aprovadas e feitas** (2026-10-17, I-ENTREGA-SUITE-MAIS-RAPIDA): os 19 lentos estão
+na suíte longa, e 166 roteiros foram para `tools/shots/arquivo/` (53 de regressão ficam no `shot:todos`, ~33 min).
+As 3 e 4 esperam o operador.
 
 ## O que existe (medido)
 
@@ -9,7 +11,7 @@ Pedido do operador: "percebi a alta quantidade de testes do jogo; revise se todo
 |---|---|---|
 | Testes Vitest (`tests/*.test.ts`) | 411 arquivos, cerca de 2 900 testes | ~15 min somando os workers; ~2,5 min de relógio no `verify` completo |
 | Suíte longa (`*.longo.test.ts`) | 5 arquivos | roda só no fechamento |
-| Roteiros de tela (`tools/shots/*.js`, fora os `_`) | 219 | ~45 min no `shot:todos` |
+| Roteiros de tela (`tools/shots/*.js`, fora os `_`) | 219 | 8 574 s (2h20) no último `shot:todos` medido (2026-10-15, 192 roteiros) |
 
 Na última corrida do `verify:rapido` (311 arquivos, 2 718 testes):
 
@@ -43,7 +45,7 @@ simulação que o jogador sente. Eles são o que deixa o trabalho verificável s
 2. **Aposentar os roteiros de tela de evidência única.** Muitos dos 219 roteiros provaram uma feature uma vez (uma
    prancha, uma captura de arte) e hoje só repetem a mesma foto. Proposta: separar ~40 de regressão (os que exercitam
    gesto do jogador: construir, rua, Desfazer, painel, gaveta, tropa, campanha) e mover o resto para
-   `tools/shots/arquivo/`, fora do `shot:todos`. O `shot:todos` cai de ~45 min para ~10.
+   `tools/shots/arquivo/`, fora do `shot:todos`.
 3. **Fundir os testes de arte de manifesto.** Os 19 arquivos de arte conferem, cada um, o tamanho do PNG, o anchor e a
    origem de alguns assets. Um validador só do manifesto (todas as entradas, num laço) cobre o mesmo, e cada asset novo
    deixa de pedir um arquivo de teste.

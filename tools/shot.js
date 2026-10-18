@@ -139,8 +139,10 @@ function criarAfirmador() {
 }
 
 async function main() {
-  const nomeFeature = lerNomeDoRoteiro(process.argv.slice(2));
-  const roteiro = carregarRoteiro(nomeFeature);
+  // I-ENTREGA-SUITE-MAIS-RAPIDA: o roteiro arquivado roda como `arquivo/<nome>`; captura e relatorio levam so o nome
+  const caminhoDoRoteiro = lerNomeDoRoteiro(process.argv.slice(2));
+  const roteiro = carregarRoteiro(caminhoDoRoteiro);
+  const nomeFeature = path.basename(caminhoDoRoteiro);
 
   const url = `http://localhost:${PORTA}/`;
   if (await portaJaResponde(url)) {

@@ -2,7 +2,7 @@
 const { carregarGaveta } = require('./_partida');
 const {readFileSync}=require('node:fs');
 const {retanguloDoCanvas}=require('./_canvas');
-const {roteiro:regressao}=require('./F26b');
+const {roteiro:regressao}=require('./arquivo/F26b');
 const terreno=require('../../data/terrain.json');
 const medidas=require('../../data/pes-dos-militares.json');
 async function roteiro(ctx){
