@@ -69,7 +69,8 @@ Armadilhas já pagas:
 | `CLAUDE.md` | regras do projeto | 560 linhas, ler inteiro |
 | `docs/GDD.md` | mecânicas | 1 000 linhas |
 | `BUILD_PLAN.md` | a fila e o aceite de cada item; o fim do arquivo é o mais recente | 11 mil linhas: leia a partir de `I-TELA-ANIMACAO-FORA-DE-SINCRONIA` |
-| `PROGRESS.md` | o diário; o fim é o mais recente | 22 mil linhas: leia só as seções de 2026-10-16 e 2026-10-17 e `## Contratos vigentes` (topo) |
+| `PROGRESS.md` | os contratos vigentes, o estado e as perguntas abertas; cada sessão acrescenta no fim | ~470 linhas, ler inteiro |
+| `docs/historico/PROGRESS-2026-09-a-2026-10-17.md` | o diário antigo (22 mil linhas) | consultar por busca |
 | `BUGS.md`, `BALANCE_LOG.md`, `IDEIAS.md` | bugs abertos, números a girar, ideias congeladas | curtos |
 | `docs/REVISAO-DOS-TESTES.md` | a revisão dos testes, com as propostas | — |
 | `skills/pianco-*` | o contrato de arte: perspectiva, luz, proporção, prompts | ler antes de gerar arte |
@@ -77,7 +78,7 @@ Armadilhas já pagas:
 
 ## 5. O estado em 2026-10-17
 
-Entregue hoje (tudo com teste, roteiro e captura; detalhe no `PROGRESS.md`):
+Entregue hoje (tudo com teste, roteiro e captura; detalhe no fim do diário antigo, `docs/historico/`):
 - o botão **Desfazer** apaga rua e também obra não terminada;
 - roça de milho, canavial, moinho e padaria liberados desde a fase 1 em toda a campanha; o pescador na 4;
 - a fase 1 começa com 12 cabras (e 18 pães);
