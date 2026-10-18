@@ -52,6 +52,11 @@ function validarVento(vento, erros, manifesto = manifestoDeAssets) {
   if (!Number.isFinite(vento.variacaoPorArvore) || vento.variacaoPorArvore < 0 || vento.variacaoPorArvore >= 0.5) {
     e('variacaoPorArvore precisa estar em [0,0.5)');
   }
+  const calmaria = vento.calmaria;
+  const fracao = (n) => typeof n === 'number' && Number.isFinite(n) && n >= 0 && n < 1;
+  if (!calmaria || !fracao(calmaria.fracaoParada) || !fracao(calmaria.rajadaNaParada)) {
+    e('calmaria precisa de fracaoParada e rajadaNaParada em [0,1)');
+  }
   const positivo = (n) => typeof n === 'number' && Number.isFinite(n) && n > 0;
   const inteiro = (n) => Number.isInteger(n) && n > 0;
   const direcao = vento.direcao;

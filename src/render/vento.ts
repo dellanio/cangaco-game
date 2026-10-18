@@ -12,6 +12,8 @@ export interface DadosDoVento {
   readonly vegetacaoQueBalanca: readonly string[];
   readonly especies: Readonly<Record<string, { readonly amplitude: number; readonly velocidade: number }>>;
   readonly variacaoPorArvore: number;
+  /** I-TELA-ARVORES-BALANCAM-DIFERENTE: a fracao de arvores paradas e quanto a rajada ainda mexe a parada. */
+  readonly calmaria: { readonly fracaoParada: number; readonly rajadaNaParada: number };
 }
 
 export interface TransformacaoDoVento {
@@ -75,6 +77,10 @@ export function fatoresDaArvore(dados: DadosDoVento, especie: string, gx: number
     (1 + dados.variacaoPorArvore * (2 * faseDoTile(gy + 1, gx - 1) - 1));
   return { amplitude, periodoTicks: dados.periodoTicks / velocidade };
 }
+/** A arvore parada sai da posicao, por um sorteio independente da fase e do fator: a mesma em todo tick e especie. */
+export function arvoreParada(dados: DadosDoVento, gx: number, gy: number): boolean {
+  return faseDoTile(gx - 3, gy + 5) < dados.calmaria.fracaoParada;
+}
 export function balancaVegetacao(id: string, dados: DadosDoVento): boolean {
   return dados.vegetacaoQueBalanca.includes(id);
 }
@@ -94,8 +100,11 @@ export function transformacaoDoVento(
     ? 1 - Math.abs(posicaoDaRajada - meio) / meio : 0;
   const fase = faseDoTile(gx, gy) * Math.PI * 2;
   const oscilacao = Math.sin((tempo / fatores.periodoTicks) * Math.PI * 2 + fase);
+  // A parada so se mexe com a rajada, e so a fracao do dado: fora dela fica imovel.
+  const empurrao = arvoreParada(dados, gx, gy)
+    ? intensidadeDaRajada * dados.calmaria.rajadaNaParada : (1 + intensidadeDaRajada) / 2;
   const deslocamentoGraus = dados.forca === 0 ? 0
-    : dados.amplitudeMaximaGraus * fatores.amplitude * dados.forca * oscilacao * (1 + intensidadeDaRajada) / 2;
+    : dados.amplitudeMaximaGraus * fatores.amplitude * dados.forca * oscilacao * empurrao;
   return {
     xPe, yPe, origem: [0.5, 1], deslocamentoGraus,
     rotacao: deslocamentoGraus * Math.PI / 180, intensidadeDaRajada,

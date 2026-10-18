@@ -64,7 +64,12 @@
       "velocidade": 1
     }
   },
-  "variacaoPorArvore": 0.1,
+  "variacaoPorArvore": 0.4,
+  "calmaria": {
+    "fracaoParada": 0.4,
+    "rajadaNaParada": 0.35
+  },
+  "_docCalmaria": "I-TELA-ARVORES-BALANCAM-DIFERENTE (pedido do operador, 2026-10-18): a fracao de arvores que ficam paradas (escolhidas pela posicao, src/render/vento.ts arvoreParada) e quanto a rajada ainda mexe a parada. variacaoPorArvore e o desvio de forca e de ritmo entre as que balancam.",
   "copaQueBalanca": [
     "presente"
   ],

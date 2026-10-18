@@ -456,6 +456,19 @@ serra produziam.
 - Fechamento do bloco (`verify` completo, `test:longo`, `shot:todos`): **não rodou**.
 - Trabalho em curso fora da `main`: branch `codex-unidades-pintadas` (os civis pintados, ChatGPT).
 
+## 2026-10-18
+
+- **I-TELA-TRILHA-SONORA, emenda 3:** a quarta faixa do operador (`music-pianco-04`, 144 s) entrou na playlist depois
+  da terceira. O nome "Toada do Sertão" é provisório (a faixa não tem título); troca-se em `theme-sertao.json`. O teste
+  da trilha afirma 01 → 02 → 03 → 04 → 01. O roteiro arquivado da trilha só vai da 01 à 02: a 04 tocando não foi vista
+  em tela.
+- **I-TELA-ARVORES-BALANCAM-DIFERENTE:** cada árvore tira da posição se fica parada (`calmaria.fracaoParada` 0,4 no
+  `data/vento.json`) ou se balança; a parada só se mexe na rajada, a 0,35 do que balançaria. A variação de força e ritmo
+  entre as que balançam subiu de 0,1 para 0,4. **Verificado:** o teste novo (44% paradas num bloco de 20×20; a parada
+  com 0° fora da rajada e até 0,93° nela), os 11 testes de vento que já existiam e o roteiro arquivado
+  `D-TELA-VENTO-VEGETACAO` (no tick capturado, juazeiros de 0° a 1,2°, uns para cada lado). O movimento em si só se
+  julga no jogo andando: **espera o olho do operador**.
+
 ## Perguntas em aberto
 
 - **(2026-10-17) Umbuzeiro.** Conta como árvore cortável? Hoje não: `data/resources.json: tipos.tree.especies.cortaveis`
