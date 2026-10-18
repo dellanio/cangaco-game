@@ -22742,3 +22742,12 @@ Ressalvas (2026-10-17, os sete ajustes):
   primeira corrida em lote foi encerrada pelo Claude Code por falta de memória na máquina, com C-COMBATE-01c e
   I-TELA-PARTIDA-NAS-OPCOES falhando nela (erro de áudio do navegador antes do roteiro); rodados de novo, um de cada vez,
   com 4,5 GB livres, os dois passaram. Os outros ~200 roteiros só rodam no `shot:todos` do fechamento.
+
+## 2026-10-17 (fim do dia) — passagem para o ChatGPT
+- `docs/HANDOFF.md` (o resumo para o próximo agente) e `docs/REVISAO-DOS-TESTES.md` (a revisão pedida pelo operador:
+  proposta, nada apagado nem movido); `AGENTS.md` aponta para eles.
+- Worktrees: removidas `cangaco-game-3d` (a branch do piloto 3D revogado fica, só registro) e `cangaco-game-codex-correcoes`
+  (toda na `main`); apagadas as branches locais já mescladas (`codex-correcoes`, `dellanio/D-TELA-EFEITOS-TRABALHO`,
+  `-2`, `fix/feira-consultas-do-claim`, `serf-pixelart`). Ficam as duas do ChatGPT (`codex-unidades-pintadas` e
+  `verifica-base-pintados`).
+- O visual premium já era o padrão (`ba8ed667`); só a Fase 0 do plano premium foi feita, e nada mais fica atrás de opção.
