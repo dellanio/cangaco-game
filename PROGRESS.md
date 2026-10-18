@@ -523,6 +523,32 @@ serra produziam.
 - **`verify` completo:** suite normal 3 122 testes verdes; `test:transladado` reprova os MESMOS 14 testes em 8 arquivos da pergunta em aberto
   abaixo (anteriores ao multiplayer). `verify:rapido` do commit: 31 arquivos, 3 122 testes, 201 s.
 
+### J-SAVE-LADO-DO-COMANDO (o comando diz de quem e) — M1
+
+- **Feito (verificado):** `ComandoComLado`; `sim/posse.ts` (posse centralizada ANTES do despacho, em vez de em cada aplicador: lista com parte alheia
+  segue sem ela, so a que ficaria vazia e recusada com `motivo: 'nao-e-seu'`; evento proprio com `command: 'nao-e-seu'` e o tipo em `comando`); lado como
+  parametro obrigatorio so nos 5 aplicadores que dependem dele (PlaceBlueprint, PlaceRoad, PlowField, DemolishRoad, SetWareDistribution); `donoDoTile`
+  (so grava tile de lado != jogador, o solo fica byte a byte); `ladosHumanos`; nevoa por lado; `resultadoDaPartida(estado, lado)` (sobrecarga, a forma antiga
+  segue); save v5 com migracao do 4; guarda eslint do `LADO_DO_JOGADOR` (o ESLint aceitou `importNames` em `patterns`); lado local na sessao, `main.ts`,
+  `render/nevoa.ts`, `ui/dicas.ts`, `ui/ordem-militar.ts`.
+- **Aceites:** `tests/J-SAVE-LADO-DO-COMANDO.test.ts`, 66 casos verdes (os 23 tipos nos dois sentidos 0x2 e 2x0; dois humanos 2 000 ticks, com e sem tentativas
+  hostis, hash igual; nevoa; vitoria; guarda acusa; solo = base do M0 sem `ladosHumanos`/`donoDoTile`; save v4->v5). Roteiros de tela do aceite 6, todos saiu 0:
+  C-TELA-01 a 05, C-COMBATE-01c, F-TELA-NEVOA, I-TELA-SELECAO-NO-PE, I-TELA-MILITAR-VIRA-PARA-ONDE-ANDA, I-TELA-MENU-DA-CAMPANHA (vitoria de fase), J-SAVE-GRAVACAO-E-HASH.
+  Imagens nao abertas (regressao). `verify:rapido`: 63 arquivos, 3 190 testes, 242 s.
+- **Desvios da spec (decididos por falta de saida melhor; revisar):** (1) a posse e central e nao por aplicador; (2) `resultadoDaPartida` ganhou sobrecarga em vez de
+  mudar a assinatura (a do `step` e dezenas de testes usam `(estado, dados, tick)`); (3) o `.hashes.json` da fixture do M0 ficou como BASE pre-M1 e a CLI do
+  `replay` passou a ser comparada com `.hashes-atual.json` (o estado ganhou campo, a CLI imprime o hash dele); `npm run gravar-referencia` regrava so o `-atual`;
+  (4) testes antigos que mandavam em objeto de outro lado sem carimbar passaram a carimbar `lado`, e os casos `lados-diferentes` de F26a e C-COMIDA-01a
+  chamam o aplicador direto (pelo step a posse tira a unidade alheia antes); (5) `recusaNaPaz` roda ANTES da posse (o motivo `em-paz` continua o lido);
+  (6) `D-SAVE-VILA-PRONTA` regravado (`saves/teste-operador-vila-pronta.txt`, v5).
+- **Arquivos fora de `sim/` tocados (para o merge com `codex-unidades-pintadas`):** `src/main.ts` (import e uso de `criarGravador`/`criarPonteDeGravacao` do M0; `ladoLocal` em
+  ~141, sessao com `{ ladoLocal, ... }`; `soldadosDoJogador` ~241; `predioClicavel(..., ladoLocal)` ~255, ~277, ~413; `ordemDeConversao`/`ordemDoBotaoDireito` ~261, ~292; `montarCaixaDeDica(..., ladoLocal)` ~409),
+  `src/render/nevoa.ts` (parametro `lado` em 5 funcoes), `src/ui/dicas.ts` (parametro `lado`), `src/ui/ordem-militar.ts` (1 linha, ~89), `src/sessao.ts`.
+- **Hipoteses/limites (nao confirmados):** `tiposJaConstruidos` (desbloqueio do menu) e global: o que um humano constroi destrava para o outro; o reembolso de rua
+  ja vai para o armazem do autor, mas outros pontos que escolhem "o primeiro armazem" podem nao respeitar o lado; o fluxo de serfs/laborers de um lado 2 construindo nao foi exercitado ate o fim
+  (o teste afirma so que cada lado ganha o que pediu); `WorldScene`, `minimapa`, `unidades`, `som`, `alertas`, `jornal`, `fundo-sonoro` e outros ainda usam
+  `LADO_DO_JOGADOR` direto (fora do R7 listado).
+
 ## Perguntas em aberto
 
 - **(2026-10-18) `test:transladado` vermelho na `main` (`ffa7cbcb`).** 14 testes em 8 arquivos (lista acima), anteriores ao multiplayer. Bloqueia o `verify` completo e, portanto, marcar chaves em `test-results.json`. Saida recomendada: o operador ou a sessao dona do lenhador/vila conserta na `main`; o multiplayer segue com o selo rapido.
