@@ -269,6 +269,15 @@ o mesmo jogo, não estilos paralelos. Elas substituem a `pianco-art-pipeline` (i
   render desenha um retângulo com o `id` escrito. O jogo nunca quebra por asset
   faltando, e você nunca fica bloqueado esperando arte.
 - Não gere nem baixe arte por iniciativa própria. Arte entra por decisão humana.
+- **MCP do SpriteCook aceito (decisão do operador, 2026-10-18).** O plugin `spritecook@spritecook`
+  (servidor `https://mcp.spritecook.ai/mcp/claude`) é uma fonte de arte e animação permitida, ao lado
+  do PixelLab. A regra acima continua: só se gera quando o operador pede aquele asset. Valem as
+  mesmas exigências de qualquer arte: parte de uma imagem-base em `assets/base/` com o id ou a
+  semente do SpriteCook guardados, o derivado vai para `assets/sprites/`, entrada no
+  `assets/manifest.json` (`origem` = id do SpriteCook, `licença` conforme os termos dele) e a luz
+  única de cima. Passa pela skill `pianco-sprite-director` e pelos portões visuais dela. Cada geração
+  gasta crédito da conta do operador: registre quantas gastou em `PROGRESS.md`. Nenhum asset do jogo
+  de 1998 entra como referência.
 - **Base e derivado entram no git.** A base fica em `assets/base/<id-neutro>/` e o
   derivado que o jogo carrega em `assets/sprites/<id-neutro>/`; `*.png` é ignorado,
   com negação para `assets/**/*.png`. O jogo carrega **só** `assets/sprites/`: a base
