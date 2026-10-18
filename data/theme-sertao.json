@@ -1,0 +1,921 @@
+{
+  "_doc": "Camada temática. Mapeia os ids da simulação para nomes e descrições do sertão. A simulação NUNCA lê este arquivo para decidir regra: ele só alimenta a tela e o pipeline de arte. Trocar de tema é trocar este arquivo.",
+  "tema": {
+    "id": "sertao",
+    "nome": "Sertão de cordel",
+    "epoca": "atemporal, sem data — registro de literatura de cordel",
+    "conflito": "dois bandos rivais disputando o mesmo sertão",
+    "idioma": "português com termos regionais; toda palavra regional precisa de verbete no glossário",
+    "restricao": "nenhum nome, pessoa ou episódio histórico real"
+  },
+  "paleta": {
+    "terra": "#B5763A",
+    "terraQueimada": "#8C4A25",
+    "ocre": "#C9974B",
+    "telha": "#B4562F",
+    "cal": "#EDE3D0",
+    "algodaoCru": "#D9C9A8",
+    "verdeSeco": "#7C8B6A",
+    "verdeCaatinga": "#5E6B4F",
+    "madeira": "#5A3F2B",
+    "couro": "#8A5A32",
+    "ceu": "#4E86A8"
+  },
+  "terreno": {
+    "_doc": "F-T1 — desenho MINIMO: uma cor por tipo de terreno da camada base, e so. Sem textura, sem transicao, sem arte; o tratamento visual decente e item proprio depois da F-T2. A chave e o id NEUTRO do terreno (data/terrain.json e o mapa em data/maps/), porque sim/ nao le este arquivo: quem casa id com cor e o funil src/render/mapa.ts. Terreno sem cor aqui reprova no carregamento do funil — tela que mente por omissao e pior do que tela feia.",
+    "grama": "#5E6B4F",
+    "campoArado": "#6B4A2E",
+    "areia": "#C9974B",
+    "agua": "#3C6E8F",
+    "rocha": "#8A8175",
+    "montanha": "#5C544B"
+  },
+  "detalhesTerreno": {
+    "_doc": "Polimento visual do placeholder de terreno. Cores e densidade alimentam decalques procedurais deterministas no render; nao criam recurso, obstaculo nem regra de simulacao. Quando houver PNG proprio no manifesto, a arte continua com precedencia.",
+    "grama": { "claro": "#758064", "escuro": "#46513E", "densidade": 0.38, "padrao": "capim" },
+    "campoArado": { "claro": "#8A633E", "escuro": "#4D3424", "densidade": 0.72, "padrao": "sulco" },
+    "areia": { "claro": "#D5AE6B", "escuro": "#A97835", "densidade": 0.45, "padrao": "grao" },
+    "agua": { "claro": "#6497AE", "escuro": "#2D5874", "densidade": 0.55, "padrao": "onda" },
+    "rocha": { "claro": "#AAA195", "escuro": "#675F57", "densidade": 0.62, "padrao": "cascalho" },
+    "montanha": { "claro": "#776E64", "escuro": "#423C36", "densidade": 0.68, "padrao": "serra" }
+  },
+  "recursos": {
+    "_doc": "F-T2a — desenho MINIMO: um marcador por tipo de recurso sobre o tile, e so. Sem arte, sem silhueta; o tratamento decente e a F-TR. A chave e o id NEUTRO do recurso (data/resources.json), pelo mesmo motivo do bloco terreno: sim/ nao le este arquivo, e quem casa id com cor e o funil src/render/mapa.ts. Tipo sem cor aqui reprova no carregamento do funil.",
+    "rock": "#D8D2C4",
+    "tree": "#3E5D34",
+    "fish": "#7FB8C9",
+    "corn": "#C9A227",
+    "grapes": "#6E8B3D",
+    "coal": "#3B3A38",
+    "iron_ore": "#A0603C",
+    "gold_ore": "#E8C25A",
+    "esgotado": "#2A2622"
+  },
+  "pilhas": {
+    "_doc": "F-VIVO-a — o placeholder da pilha: um quadrado por unidade, com a cor da mercadoria, enquanto nao ha PNG `pilha` no manifesto. A chave e o id NEUTRO de economy.json `mercadorias`, pelo mesmo motivo dos blocos de cor acima: sim/ nao le este arquivo, e quem casa id com cor e o funil src/render/predios.ts. Mercadoria sem cor aqui reprova no carregamento do funil.",
+    "tree_trunk": "#6B4A2E",
+    "timber": "#C89B5E",
+    "stone": "#B9B2A4",
+    "gold_ore": "#C9A94A",
+    "gold": "#F2CF4A",
+    "coal": "#2E2C2A",
+    "iron_ore": "#9A5A3A",
+    "iron": "#7D8590",
+    "corn": "#E0B63A",
+    "flour": "#EFE6D2",
+    "pigs": "#D99A8C",
+    "skins": "#A57A55",
+    "leather": "#7A4B2A",
+    "horses": "#5C3B24",
+    "loaves": "#D08B3E",
+    "sausages": "#A8433A",
+    "wine": "#E7E1C8",
+    "fish": "#7FB8C9",
+    "hand_axe": "#8C6A45",
+    "sword": "#B7BDC4",
+    "lance": "#9C7B4F",
+    "pike": "#A3A9B0",
+    "longbow": "#7E5E36",
+    "crossbow": "#5F666E",
+    "leather_armor": "#8A5A34",
+    "iron_armor": "#6C737B",
+    "wooden_shield": "#B0864F",
+    "iron_shield": "#8E959C"
+  },
+  "plantaFantasma": {
+    "_doc": "F-TP. O rotulo da previa de colheita da planta fantasma. `{recurso}` sai de `recursos` aqui, `{n}` e quantos tiles ainda tem o que colher ao alcance e `{u}` e quanto isso da somado. A chave de `recursos` e o id NEUTRO de data/resources.json, pelo mesmo motivo do bloco `recursos` de cor: sim/ nao le este arquivo, e quem casa id com texto e o funil src/render/alcance-de-colheita.ts. Tipo sem nome aqui reprova no carregamento.",
+    "alcance": "{recurso}: {n} ao alcance ({u})",
+    "vazio": "{recurso}: nenhum ao alcance",
+    "recursos": {
+      "rock": "Lajedo",
+      "tree": "Mata",
+      "fish": "Pesca",
+      "corn": "Roçado",
+      "grapes": "Partido de cana",
+      "coal": "Carvoeira",
+      "iron_ore": "Veio de ferro",
+      "gold_ore": "Veio de ouro"
+    }
+  },
+  "predios": {
+    "storehouse": {
+      "nome": "Armazém",
+      "desc": "Depósito da fazenda. Guarda tudo que a vila produz."
+    },
+    "schoolhouse": {
+      "nome": "Casa do Coronel",
+      "desc": "Onde se engaja gente por dinheiro."
+    },
+    "inn": {
+      "nome": "Bodega",
+      "desc": "Venda e mesa. É onde o povo come e bebe."
+    },
+    "quarry": {
+      "nome": "Pedreira",
+      "desc": "Lascas de pedra tiradas do lajedo."
+    },
+    "woodcutters": {
+      "nome": "Casa do Lenhador",
+      "desc": "Corta e replanta a lenha da caatinga.",
+      "_docModos": "F-REPL-b: um rotulo por chave de production.json:predios.woodcutters.modos (interface/modo-rotulo). O painel escolhe pelo id; o nome e so tela.",
+      "modos": {
+        "cortar": { "nome": "Cortar", "desc": "Só corta; a mata acaba." },
+        "cortar_e_plantar": { "nome": "Cortar e plantar", "desc": "Planta no toco o que cortou." }
+      }
+    },
+    "watchtower": {
+      "nome": "Torre de Pedra",
+      "desc": "Torre de pedra seca. Dali se atira de cima."
+    },
+    "sawmill": {
+      "nome": "Serraria",
+      "desc": "Tora vira tábua."
+    },
+    "farm": {
+      "nome": "Roçado de Milho",
+      "desc": "O milho sustenta gente e bicho."
+    },
+    "wineyard": {
+      "nome": "Canavial",
+      "desc": "Cana que vira cachaça no engenho."
+    },
+    "fishermans": {
+      "nome": "Casa do Pescador",
+      "desc": "Pesca no açude."
+    },
+    "gold_mine": {
+      "nome": "Garimpo",
+      "desc": "Veio de ouro na serra. Esgota."
+    },
+    "coal_mine": {
+      "nome": "Jazida de Carvão",
+      "desc": "Carvão tirado da serra."
+    },
+    "iron_mine": {
+      "nome": "Mina de Ferro",
+      "desc": "Veio de ferro na serra. Esgota."
+    },
+    "weapons_workshop": {
+      "nome": "Casa de Armas de Madeira",
+      "desc": "Cabo de madeira: foice, aguilhada, bodoque."
+    },
+    "barracks": {
+      "nome": "Quartel do Bando",
+      "desc": "Esconderijo do bando. Onde se arma a gente."
+    },
+    "marketplace": {
+      "nome": "Feira",
+      "desc": "Troca de mercadoria a preço fixo."
+    },
+    "mill": {
+      "nome": "Moinho",
+      "desc": "Milho vira fubá."
+    },
+    "bakery": {
+      "nome": "Padaria",
+      "desc": "Fubá vira cuscuz e beiju."
+    },
+    "swine_farm": {
+      "nome": "Curral",
+      "desc": "Cercado do bode. Dá bode e couro cru."
+    },
+    "stables": {
+      "nome": "Cocheira",
+      "desc": "Cria e doma cavalo."
+    },
+    "butchers": {
+      "nome": "Casa de Carne",
+      "desc": "Bode vira carne de sol."
+    },
+    "tannery": {
+      "nome": "Curtume",
+      "desc": "Couro cru vira couro curtido."
+    },
+    "armory_workshop": {
+      "nome": "Casa do Gibão",
+      "desc": "Gibão de couro e chapéu de aba."
+    },
+    "metallurgists": {
+      "nome": "Fundição",
+      "desc": "Ouro bruto vira moeda."
+    },
+    "town_hall": {
+      "nome": "Mercenários",
+      "desc": "Aqui se contrata jagunço com dinheiro na mão."
+    },
+    "church": {
+      "nome": "Igreja",
+      "desc": "A capela da vila. Forma o padre, que abençoa a tropa e converte o inimigo."
+    },
+    "reservoir": {
+      "nome": "Açude",
+      "desc": "A barragem que junta a água das chuvas. Na seca, a roça perto dele cresce quase como no inverno."
+    },
+    "iron_smithy": {
+      "nome": "Forja",
+      "desc": "Minério vira ferro."
+    },
+    "weapon_smithy": {
+      "nome": "Ferraria",
+      "desc": "Ferro vira peixeira, ferrão e cano de fogo."
+    },
+    "armor_smithy": {
+      "nome": "Casa do Ferro",
+      "desc": "Gibão reforçado e peitoral."
+    }
+  },
+  "civis": {
+    "serf": {
+      "nome": "Carregador",
+      "item": "cesto ou saco nas costas"
+    },
+    "laborer": {
+      "nome": "Obreiro",
+      "item": "marreta de madeira"
+    },
+    "stonemason": {
+      "nome": "Cabra da Pedreira",
+      "curto": "Pedreiro",
+      "item": "ponteiro e marreta"
+    },
+    "woodcutter": {
+      "nome": "Lenhador",
+      "item": "machado"
+    },
+    "carpenter": {
+      "nome": "Carpina",
+      "item": "serrote"
+    },
+    "farmer": {
+      "nome": "Roceiro",
+      "item": "enxada"
+    },
+    "baker": {
+      "nome": "Forneiro",
+      "item": "pá de forno"
+    },
+    "animal_breeder": {
+      "nome": "Criador",
+      "item": "cambito"
+    },
+    "butcher": {
+      "nome": "Carneador",
+      "item": "faca de ponta"
+    },
+    "fisherman": {
+      "nome": "Pescador",
+      "item": "tarrafa"
+    },
+    "miner": {
+      "nome": "Mineiro",
+      "item": "picareta e candeeiro"
+    },
+    "metallurgist": {
+      "nome": "Fundidor",
+      "item": "tenaz"
+    },
+    "blacksmith": {
+      "nome": "Ferreiro",
+      "item": "martelo de forja"
+    },
+    "recruit": {
+      "nome": "Aprendiz",
+      "item": "mãos vazias, chapéu de couro novo"
+    }
+  },
+  "militares": {
+    "militia": {
+      "nome": "Cabra",
+      "arma": "facão",
+      "protecao": "nenhuma"
+    },
+    "axe_fighter": {
+      "nome": "Cabra de Gibão",
+      "arma": "facão",
+      "protecao": "gibão de couro e chapéu de aba"
+    },
+    "sword_fighter": {
+      "nome": "Valente",
+      "arma": "peixeira longa",
+      "protecao": "gibão reforçado e peitoral de couro cru"
+    },
+    "bowman": {
+      "nome": "Bodoqueiro",
+      "arma": "bodoque",
+      "protecao": "gibão de couro"
+    },
+    "crossbowman": {
+      "nome": "Cabra de Fogo",
+      "arma": "bacamarte",
+      "protecao": "gibão reforçado"
+    },
+    "lance_carrier": {
+      "nome": "Aguilhadeiro",
+      "arma": "aguilhada de vaqueiro",
+      "protecao": "gibão de couro"
+    },
+    "pikeman": {
+      "nome": "Ferrão",
+      "arma": "ferrão comprido",
+      "protecao": "gibão reforçado"
+    },
+    "scout": {
+      "nome": "Vaqueiro",
+      "arma": "facão",
+      "protecao": "gibão completo",
+      "montado": true
+    },
+    "knight": {
+      "nome": "Capitão do Bando",
+      "arma": "peixeira e cano de fogo",
+      "protecao": "gibão reforçado e peitoral",
+      "montado": true
+    }
+  },
+  "mercenarios": {
+    "rebel": {
+      "nome": "Retirante"
+    },
+    "rogue": {
+      "nome": "Emboscador"
+    },
+    "vagabond": {
+      "nome": "Andarilho"
+    },
+    "barbarian": {
+      "nome": "Bruto do Mato"
+    },
+    "warrior": {
+      "nome": "Jagunço"
+    },
+    "priest": {
+      "nome": "Padre"
+    }
+  },
+  "mercadorias": {
+    "tree_trunk": "Tora",
+    "timber": "Tábua",
+    "stone": "Pedra",
+    "gold_ore": "Ouro bruto",
+    "gold": "Dinheiro",
+    "coal": "Carvão",
+    "iron_ore": "Minério",
+    "iron": "Ferro",
+    "corn": "Milho",
+    "grapes": "Cana",
+    "flour": "Fubá",
+    "pigs": "Bode",
+    "skins": "Couro cru",
+    "leather": "Couro",
+    "horses": "Cavalo",
+    "loaves": "Cuscuz",
+    "sausages": "Carne de sol",
+    "wine": "Cachaça",
+    "fish": "Peixe",
+    "hand_axe": "Facão",
+    "sword": "Peixeira",
+    "lance": "Aguilhada",
+    "pike": "Ferrão",
+    "longbow": "Bodoque",
+    "crossbow": "Bacamarte",
+    "leather_armor": "Gibão de couro",
+    "iron_armor": "Gibão reforçado",
+    "wooden_shield": "Chapéu de aba",
+    "iron_shield": "Peitoral de couro cru"
+  },
+  "hud": {
+    "comida": "Comida",
+    "populacao": "Gente",
+    "pausado": "Pausado",
+    "arquivo": {
+      "titulo": "Partida",
+      "salvar": "Guardar",
+      "carregar": "Retomar",
+      "escaramuca": "Nova escaramuça",
+      "escaramucaIniciada": "Escaramuça começou: paz até o relógio zerar",
+      "salvou": "Partida guardada",
+      "carregou": "Partida retomada",
+      "semSave": "Nenhuma partida guardada",
+      "recusado": "Não retomou: {detalhe}",
+      "gaveta": "O navegador não guardou: {detalhe}",
+      "menuInicial": "Menu inicial",
+      "abrirSalvar": "Salvar",
+      "abrirCarregar": "Carregar",
+      "tituloSalvar": "Salvar a partida",
+      "tituloCarregar": "Carregar uma partida",
+      "fechar": "Fechar",
+      "reiniciar": "Reiniciar fase",
+      "confirmarReinicio": "Confirmar: reiniciar (o que não foi salvo se perde)",
+      "gavetas": {
+        "_doc": "E-SAVE-GAVETAS. Uma linha por gaveta (src/ui/arquivo.ts, textoDaGaveta), no jogo e no Carregar do menu. {tipo} vem de `tipos` (o tipo da partida guardada, o nome da gaveta); {data} e a data do indice, no fuso do jogador; save da F23b nao tem data. `fase` (I-TELA-GAVETA-MOSTRA-A-FASE) entra no lugar do {tipo} quando o save e de uma fase da campanha.",
+        "nome": "Gaveta {n}",
+        "vazia": "vazia",
+        "pronta": "{tipo}, tick {tick}",
+        "data": ", {data}",
+        "recusada": "não abre: {detalhe}",
+        "tipos": { "escaramuca": "Escaramuça", "livre": "Jogo livre" },
+        "fase": "Fase {numero} · {local}"
+      }
+    }
+  },
+  "menuBuild": {
+    "_doc": "Layout 2, fatia 2: o menu e uma grade de icones por grupo (data/menu-build.json) com um cartao fixo embaixo. As chaves de `grupos` SAO os ids de menu-build.json > grupos[].id — id sem rotulo, ou rotulo sem id, reprova o validate:data (interface/menu-build). `cartaoVazio` e o que o cartao diz quando nada esta sob o mouse nem na mao.",
+    "titulo": "Construir",
+    "requer": "requer",
+    "semRequisito": "ainda não disponível",
+    "trancadoNaCampanha": "Liberado mais adiante na campanha",
+    "estrada": "Estrada",
+    "porTile": "por tile",
+    "demolirEstrada": "Desfazer",
+    "demolirEstradaDesc": "rua e obra não terminada; devolve parte do material",
+    "campo": "Arar",
+    "campoDesc": "arraste para marcar a terra",
+    "apagarCampo": "Apagar roçado",
+    "apagarCampoDesc": "só o traçado; terra arada fica",
+    "cartaoVazio": "Passe o mouse num prédio para ver o que ele custa",
+    "_docProposta": "I-TELA-MENU-DA-PROPOSTA (2026-10-05). `rotulos`: o nome curto visivel embaixo de cada ferramenta (o nome inteiro continua no balao). `secoes`: o titulo e a linha de explicacao da secao das ferramentas e da secao de construcoes de cada sub-aba.",
+    "rotulos": { "estrada": "Rua", "demolirEstrada": "Desfazer", "apagarCampo": "Apagar roça" },
+    "secoes": {
+      "ferramentas": { "titulo": "Ruas e Roçados", "sub": "Abra caminho de pedra e prepare a terra do milho e da cana." },
+      "vila": { "titulo": "Construções da Vila", "sub": "Edifícios que organizam e fazem crescer a vila." },
+      "comida": { "titulo": "Construções de Comer", "sub": "O que planta, cria e cozinha o sustento do povo." },
+      "materia": { "titulo": "Mato e Pedra", "sub": "Madeira, pedra e os metais da serra." },
+      "guerra": { "titulo": "Construções de Guerra", "sub": "Armas, couro e a tropa que defende a vila." }
+    },
+    "grupos": { "vila": "Vila", "comida": "De Comer", "materia": "Mato e Pedra", "guerra": "Guerra" }
+  },
+  "painelEscola": {
+    "_doc": "F13b. Os três motivos de espera são específicos de propósito: cada um aponta a ação que resolve aquele caso. 'Sem estrada' é um arrasto de dez segundos; 'sem dinheiro' é garimpo e metalurgia. Um texto neutro para os dois esconderia justamente a diferença que importa.",
+    "titulo": "Casa do Coronel",
+    "fila": "Fila",
+    "vazio": "—",
+    "treinando": "treinando",
+    "naFila": "na fila",
+    "ouroACaminho": "Dinheiro a caminho",
+    "semEstrada": "Sem estrada até o armazém",
+    "semOuro": "Sem dinheiro no armazém",
+    "cancelarItem": "tirar da fila",
+    "custo": "custa",
+    "filaCheia": "Fila cheia",
+    "engajar": "Engajar"
+  },
+  "painelPredio": {
+    "_doc": "F16b. O NOME do prédio NÃO mora aqui: vem de predios.<id>.nome, que já existe. Só os rótulos fixos do painel. 'Sem trabalhador' e a ausência da linha são coisas diferentes: prédio que não pede trabalhador (armazém, Casa do Coronel) não ganha a linha nenhuma — dizer 'sem trabalhador' num armazém seria acusar falta onde não cabe ninguém.",
+    "hp": "Vida",
+    "emObra": "Em obra",
+    "nivelando": "Aplainando o chão",
+    "material": "Material",
+    "ocupante": "Quem trabalha",
+    "semTrabalhador": "Sem trabalhador",
+    "entrada": "Entra",
+    "saida": "Sai",
+    "gavetaVazia": "—",
+    "pausar": "Parar",
+    "retomar": "Voltar ao trabalho",
+    "pausado": "Parado",
+    "demolir": "Derrubar",
+    "demolirDesc": "devolve parte do material",
+    "pedrasDaTorre": "Pedras",
+    "aguaDoAcude": "Água",
+    "irrigada": "Irrigada pelo Açude",
+    "torreSemPedra": "Sem pedra: a torre não atira",
+    "torreSemRecruta": "Sem recruta: a torre não atira",
+    "troca": "Troca",
+    "feiraSemOrdem": "Sem ordem de troca",
+    "feiraCumprida": "Ordem cumprida",
+    "feiraSemMercadoria": "Sem {da} no armazém: a troca espera",
+    "feiraDar": "Dar",
+    "feiraReceber": "Receber",
+    "feiraQuanto": "Quanto",
+    "feiraMandar": "Mandar a troca",
+    "feiraCancelar": "Cancelar a troca",
+    "modo": "Trabalho",
+    "ouroDaPrefeitura": "Ouro",
+    "contratar": "Contratar",
+    "faltaOuro": "faltam {n} de ouro",
+    "recrutas": "Recrutas",
+    "formar": "Formar",
+    "faltaRequisito": "falta {itens}",
+    "semRecruta": "sem recruta",
+    "faseTrancada": "liberado mais adiante na campanha",
+    "portaBloqueada": "porta bloqueada",
+    "reparo": "Reparo",
+    "reparoLigado": "ligado",
+    "reparoDesligado": "desligado",
+    "reparoConsertando": "consertando ({n} obreiro(s))",
+    "ligarReparo": "Ligar reparo",
+    "desligarReparo": "Desligar reparo",
+    "armazemRecebe": "Recebe (clique para bloquear ou liberar)",
+    "armazemBloquear": "Recebe. Clique para não receber mais",
+    "armazemAceitar": "Não recebe. Clique para voltar a receber",
+    "_docEncomenda": "D-PRODUCAO-03b (src/ui/painel-predio.ts). A encomenda da oficina: uma linha por saida com o que falta fazer; encomendaEmCurso marca a peca do ciclo em andamento (ja descontada); semEncomenda e a oficina parada porque tudo esta em zero.",
+    "encomenda": "Encomenda",
+    "encomendaEmCurso": "fazendo",
+    "semEncomenda": "Sem encomenda: a oficina está parada",
+    "encomendaMenos": "Encomendar uma a menos (Shift: dez)",
+    "encomendaMais": "Encomendar uma a mais (Shift: dez)"
+  },
+  "partida": {
+    "_doc": "F34. O aviso do fim da escaramuca, sobre o jogo. So a tela: quem decide o fim e sim/partida.ts.",
+    "vitoria": "Vitória",
+    "derrota": "Derrota",
+    "vitoriaDesc": "O inimigo perdeu o armazém, a escola, o quartel e todas as tropas.",
+    "derrotaDesc": "Você perdeu o armazém, a escola, o quartel e todas as tropas."
+  },
+  "campanha": {
+    "_doc": "I-TELA-MENU-DA-CAMPANHA. A campanha na tela: a lista das fases no menu inicial (src/ui/menu-inicial.ts), o fim de uma fase (src/ui/fim-de-partida.ts) e a linha do objetivo no HUD (src/campanha.ts, objetivoEmTexto). {n} e o numero da fase, {local} o lugar, {bando} o nome do lado no dado da fase e {ondas} o numero de ondas.",
+    "titulo": "A campanha",
+    "fase": "Fase {n} — {local}",
+    "trancada": "Vença a fase anterior",
+    "comecar": "Começar",
+    "desafio": "O desafio",
+    "vitoria": "Vitória em {local}",
+    "vitoriaDesc": "A fase {n} está vencida, e a próxima já está aberta no menu.",
+    "fimDaCampanha": "A campanha acabou: o sertão é seu.",
+    "derrota": "Derrota em {local}",
+    "derrotaDesc": "O bando perdeu desta vez. A fase continua aberta.",
+    "proxima": "Próxima fase",
+    "tentarDeNovo": "Tentar de novo",
+    "menu": "Voltar ao menu",
+    "objetivo": "Objetivo",
+    "objetivos": {
+      "destruir": "Destrua os prédios de {bando}",
+      "destruirTropas": "Acabe com a tropa de {bando}",
+      "sobreviver": "Aguente as {ondas} investidas",
+      "manter": "Segure a Feira de pé até o fim do prazo",
+      "capturar": "Cerque e prenda o chefe de {bando}"
+    }
+  },
+  "clima": {
+    "_doc": "I-TELA-RELOGIO-DO-SOL e I-TELA-CLIMA-VISUAL. O nome de cada fase do ciclo (a chave e o id de data/clima.json), no relogio do sol.",
+    "titulo": "Relógio do sol",
+    "estacoes": { "inverno": "Inverno (as chuvas)", "transicaoSeca": "Fim das chuvas", "seca": "Seca", "transicaoChuva": "Volta das chuvas" }
+  },
+  "trilha": {
+    "_doc": "I-TELA-TRILHA-SONORA. O player da trilha na aba Opcoes (src/ui/player-da-trilha.ts): o nome de cada faixa (a chave e o id de data/som.json musica.playlist) e os rotulos.",
+    "titulo": "Trilha sonora",
+    "tocando": "Tocando",
+    "pausar": "Pausar a música",
+    "continuar": "Continuar a música",
+    "passar": "Próxima música",
+    "volumes": "Volumes",
+    "faixas": { "music-pianco-01": "Feira de Piancó", "music-pianco-02": "Arrasta-pé do Mandacaru", "music-pianco-03": "Lamento da Seca", "music-pianco-04": "Toada do Sertão" }
+  },
+  "jornal": {
+    "_doc": "I-TELA-JORNAL. O jornal das noticias importantes (src/ui/jornal.ts). `noticias` tem uma entrada por chave de data/jornal.json eventos; `{n}` vira o numero do evento (a contagem da tropa).",
+    "nome": "O Correio do Piancó",
+    "lema": "Notícias do sertão, fresquinhas como o cuscuz",
+    "abrir": "Abrir o jornal",
+    "fechar": "Fechar o jornal",
+    "noticias": {
+      "tropaComFome": {
+        "manchete": "Tropa passa fome!",
+        "texto": "{n} cabras estão com a barriga roncando. Sem comida chegando ao quartel, a fome derruba a tropa antes da luta."
+      },
+      "estacao:inverno": {
+        "manchete": "Chegou o inverno!",
+        "texto": "As chuvas caíram no sertão. O milho e a cana crescem mais ligeiro: é hora de semear."
+      },
+      "estacao:transicaoSeca": {
+        "manchete": "A seca vem aí",
+        "texto": "As últimas chuvas estão passando. Guarde comida: na seca as roças crescem devagar."
+      },
+      "estacao:seca": {
+        "manchete": "É seca no sertão",
+        "texto": "O sol racha o chão. O milho e a cana crescem bem mais devagar até as chuvas voltarem."
+      },
+      "estacao:transicaoChuva": {
+        "manchete": "Cheiro de chuva no ar",
+        "texto": "As nuvens voltam a se juntar no céu. O inverno está perto."
+      },
+      "predioSemTrabalhador": { "manchete": "Parado: {predio} sem {trabalhador}", "texto": "Faz {minutos} minutos que {predio} espera um {trabalhador} e não produz nada. Mande formar um na Casa do Coronel." },
+      "ondaChegou": {
+        "manchete": "O Cabo Branco ataca!",
+        "texto": "{n} cabras do Cabo Branco apontaram na estrada e vêm direto para a vila. Junte a tropa e defenda as casas."
+      },
+      "fimDaPaz": {
+        "manchete": "Acabou a trégua!",
+        "texto": "O tempo de paz chegou ao fim. O inimigo já pode marchar sobre a vila: guarneça as torres e junte a tropa."
+      }
+    }
+  },
+  "barraRapida": {
+    "_doc": "I-TELA-BARRA-RAPIDA-DE-RECURSOS. O nome de cada categoria da barra rapida (data/barra-rapida.json), no titulo e no texto alternativo do icone.",
+    "madeira": "Tábua", "pedra": "Pedra", "carvao": "Carvão", "ouro": "Ouro", "ferro": "Ferro",
+    "comida": "Comida", "armas": "Armas", "armaduras": "Armaduras"
+  },
+  "pensamentos": {
+    "_doc": "I-TELA-BALAO-DE-PENSAMENTO. O texto do balao de pensamento quando ele nao tem icone (src/render/unidades.ts): a obra e a casa nao sao mercadoria. A chave e o tipo do pensamento (src/render/pensamento.ts); comer so aparece se o icone de data/pensamento.json iconeDeComer faltar.",
+    "construir": "obra",
+    "casa": "casa",
+    "comer": "comer"
+  },
+  "marcadores": {
+    "_doc": "F20c. Marcador sobre a unidade no MUNDO (src/render/unidades.ts). Nao e o alerta do HUD (alertas, F22): aquele fala de predio parado, este de gente. `fome` acende a partir de limiares.alertaVisual (data/condition.json) — o limiar nunca e digitado em .ts.",
+    "fome": { "rotulo": "com fome", "cor": "telha" }
+  },
+  "alertas": {
+    "_doc": "F22. Uma chave por causa de alerta, e a chave E o id neutro de CAUSAS_DE_ALERTA (src/sim/selectors.ts). Causa sem rótulo aqui, ou rótulo sobrando sem causa, reprova o npm run verify — o guarda está em tests/F22-alertas.test.ts. O texto é o do JOGADOR: diz o que fazer, não o nome do campo que ficou nulo.",
+    "titulo": "Avisos",
+    "tropaComFome": "Tropa com fome",
+    "_docTropaComFome": "C-COMIDA-01f. Linha à parte das causas de prédio: conta os militares do jogador no alerta de fome (limiares.alertaVisual). O remédio é selecionar o grupo e apertar Alimentar.",
+    "causas": {
+      "sem-trabalhador": "Sem quem trabalhe",
+      "sem-estrada": "Sem estrada até o armazém",
+      "veio-esgotado": "O veio secou",
+      "sem-campo": "Sem terra de plantio ao alcance"
+    }
+  },
+  "obra": {
+    "marcacao": "marcação no chão",
+    "fundacao": "alicerce pronto",
+    "estrutura": "armação de madeira",
+    "paredes": "paredes subindo",
+    "cobertura": "telhado por fechar"
+  },
+  "vegetacao": [
+    "mandacaru",
+    "xique-xique",
+    "juazeiro",
+    "umbuzeiro",
+    "facheiro",
+    "macambira"
+  ],
+  "props": [
+    "cerca de vara",
+    "pilha de lenha",
+    "cacimba",
+    "carro de boi",
+    "jumento",
+    "varal de carne de sol",
+    "carcaça de boi",
+    "cruz de beira de estrada",
+    "lajedo baixo"
+  ],
+  "facoes": {
+    "_doc": "Dois bandos rivais. MESMA arquitetura e MESMOS sprites: mudam só a cor do lenço e da bandeira. Foi essa escolha que cortou a conta de arte quase pela metade.",
+    "bando_a": {
+      "nome": "Bando do Cabeça-Branca",
+      "corLenco": "#D64B3F",
+      "corBandeira": "#D64B3F"
+    },
+    "bando_b": {
+      "nome": "Bando do Vento-Leste",
+      "corLenco": "#3F72D6",
+      "corBandeira": "#3F72D6"
+    }
+  },
+  "audio": {
+    "instrumentos": [
+      "rabeca",
+      "zabumba",
+      "viola de dez cordas",
+      "triângulo",
+      "pífano"
+    ],
+    "ambiente": [
+      "vento seco",
+      "cigarra",
+      "sino da bodega",
+      "carro de boi rangendo"
+    ],
+    "efeitos": [
+      "martelada",
+      "machado na madeira",
+      "ponteiro na pedra",
+      "tiro de bacamarte",
+      "relincho",
+      "berro de bode"
+    ]
+  },
+  "ui": {
+    "estilo": "xilogravura de cordel: alto contraste, preto sobre papel, traço grosso",
+    "glossarioObrigatorio": true,
+    "_doc": "O mundo é colorido e detalhado; a interface é xilogravura. Os dois registros não competem."
+  },
+  "bandos": {
+    "_doc": "C-IA-03c. A cor de cada LADO na tela, do documento da campanha (pianco-campanha-10-missoes.md: Bando do Moita Seca, lenco vermelho #D64B3F; Bando do Cabo Branco, lenco azul #3F72D6). A chave e o lado da sim em texto (LADO_DO_JOGADOR 0, LADO_DA_IA 1). Pinta o rotulo da unidade e a bandeira do predio: sem arte nova.",
+    "0": { "nome": "Moita Seca", "cor": "#D64B3F" },
+    "1": { "nome": "Cabo Branco", "cor": "#3F72D6" }
+  },
+  "paz": {
+    "_doc": "C-IA-03c. O contador do peacetime (sim/paz.ts), no quadro do minimapa. {tempo} e mm:ss de JOGO restante.",
+    "rotulo": "Paz: {tempo}"
+  },
+  "ordem": {
+    "_doc": "C-TELA-01 (src/ui/aviso-de-ordem.ts). O porque da ordem militar recusada, sobre o mapa. emPaz: ataque em paz, {tempo} e mm:ss de JOGO que falta. A marcha em paz nao e recusada (C-COMBATE-02b: a cerca saiu). segundosNaTela e relogio de parede, dado de TELA: nao entra na sim.",
+    "emPaz": "Em paz — faltam {tempo}",
+    "_docMotivos": "C-COMBATE-01c. semInfantaria: a investida sem ninguem de corpo a corpo a pe. direcaoInvalida e colunasInvalidas: a formacao pedida fora do que a sim aceita (a tela manda sempre valido; o texto existe para o dia em que nao mandar).",
+    "semInfantaria": "Só a infantaria de corpo a corpo faz a investida",
+    "direcaoInvalida": "Direção da formação inválida",
+    "colunasInvalidas": "Número de colunas inválido",
+    "segundosNaTela": 3,
+    "_docMarcador": "C-TELA-02 (src/render/marcador-de-destino.ts). Quanto dura, em segundos de relogio de parede, a marca no tile do destino de uma ordem de mover. Dado de TELA.",
+    "segundosDoMarcador": 1,
+    "_docEncomenda": "D-PRODUCAO-03b (src/ui/aviso-de-ordem.ts). O aviso de encomenda cumprida de uma oficina do jogador ({predio} e o nome do tipo), no mesmo lugar e pelo mesmo tempo da ordem recusada.",
+    "encomendaCumprida": "Encomenda cumprida: {predio}"
+  },
+  "grupo": {
+    "_doc": "C-COMIDA-01d. O painel do grupo militar escolhido (src/ui/painel-grupo.ts). `condicao` e `esperando` levam {n}. `ninguemComFome` aparece quando o Alimentar volta recusado com `sem-fome` (ninguem do grupo abaixo do limiar do pedido).",
+    "titulo": "Tropa",
+    "condicao": "Condição do grupo: {n}%",
+    "esperando": "{n} esperando comida",
+    "alimentar": "Alimentar",
+    "ninguemComFome": "Ninguém com fome",
+    "_docFormacao": "C-COMBATE-01c. A linha das colunas da formacao (`colunas` leva {n}: homens por fileira) com os botoes de menos e mais, e o botao da investida (o storm attack da sim, StormAttack).",
+    "colunas": "{n} por fileira",
+    "menosColunas": "−",
+    "maisColunas": "+",
+    "investida": "Investida", "converter": "Converter", "mirandoConversao": "Clique no inimigo para converter (Esc cancela)"
+  },
+  "barra": {
+    "_doc": "UI-barra-a (docs/propostas/barra-lateral-unica.md). A barra lateral unica, a esquerda. As chaves de `abas` SAO os ids de ABAS (src/ui/barra.ts), na ida e na volta (tests/UI-barra-a.test.ts). `trancada` e o `title` da aba com cadeado; `logo` e `minimapa` sao o texto do placeholder ate a arte entrar (CLAUDE.md §9).",
+    "abas": {
+      "construir": "Construir",
+      "distribuicao": "Distribuição",
+      "estatisticas": "Estatísticas",
+      "opcoes": "Opções"
+    },
+    "trancada": "Em breve",
+    "lema": "Terra forte, gente valente",
+    "logo": "Piancó",
+    "minimapa": "minimapa",
+    "abrirAjuda": "Controles e partida",
+    "maisAlertas": "+{n}",
+    "distribuicao": {
+      "_doc": "D-TRANSPORTE-02b (docs/planos/2026-09-29-D-TRANSPORTE-02-menu-de-distribuicao.md). A aba Distribuicao: por mercadoria disputada, quanto cada casa guarda na entrada. `menos` e `mais` sao o `title` dos botoes.",
+      "titulo": "Distribuição",
+      "ajuda": "Quanto cada casa guarda de cada mercadoria disputada. Menos aqui sobra para as outras.",
+      "menos": "Guardar menos",
+      "mais": "Guardar mais"
+    },
+    "estatisticas": {
+      "_doc": "D-TELA-01 (docs/planos/2026-09-29-D-TELA-01-aba-de-estatisticas.md). Os titulos das duas listas da aba e o texto das linhas: {n} e o numero. `ociosos` e o destaque de quem esta parado (especialista sem posto, carregador e peao sem tarefa).",
+      "predios": "Prédios",
+      "gente": "Gente",
+      "emObra": "+{n} em obra",
+      "ociosos": "{n} parados"
+    }
+  },
+  "ajuda": {
+    "_doc": "F-D1. A tela de ajuda. As chaves de `rotulos` e `gestos` SÃO os ids de `ATALHOS` e `GESTOS` (src/input/atalhos.ts): id sem rótulo aqui, ou rótulo sobrando sem id, reprova o npm run verify — o guarda está em tests/F-D1-ajuda.test.ts, na ida e na volta, como o da F22. O nome da TECLA (Esc, H, F1) não sai daqui: é o que está escrito no teclado do jogador, não texto de tema.",
+    "titulo": "Os controles",
+    "rodape": "Esc ou H fecha este aviso",
+    "dica": "Aperte H para ver os controles",
+    "abas": { "controles": "Controles", "cadeias": "Cadeias" },
+    "cadeias": {
+      "_doc": "I-TELA-AJUDA-DAS-CADEIAS. A aba Cadeias (src/ui/cadeias.ts): uma linha por receita de data/production.json, derivada do dado. {mercadoria}, {de} e {para} sao nomes do tema.",
+      "titulo": "As cadeias",
+      "intro": "De onde vem cada coisa e para onde vai. Tudo passa pelo Armazém, nas costas dos carregadores.",
+      "entra": "Entra",
+      "sai": "Sai",
+      "colhe": "tira do mapa, ao alcance da casa",
+      "vemDe": "{mercadoria} (de {de})",
+      "vaiPara": "{mercadoria} (para {para})",
+      "vaiParaArmazem": "{mercadoria} (fica no Armazém)",
+      "obras": "as obras",
+      "separador": ", "
+    },
+    "grupos": {
+      "ferramenta": "Na mão",
+      "tempo": "O tempo",
+      "camera": "Andar pelo mapa",
+      "tropa": "A tropa",
+      "ajuda": "Este papel",
+      "casa": "Na casa aberta"
+    },
+    "rotulos": {
+      "ajuda": "Mostra e esconde este papel",
+      "cancelar": "Larga o que está na mão e fecha o que está aberto",
+      "estrada": "Pega a estrada para puxar",
+      "pausa": "Para e retoma o mundo",
+      "acelerar": "Apressa o tempo",
+      "desacelerar": "Afrouxa o tempo",
+      "camera-mover": "Anda com o mapa para o lado que a seta aponta",
+      "camera-arrastar": "Segure e arraste com o mouse para correr o mapa",
+      "arrastar-camera": "Corre o mapa de um lado para o outro",
+      "zoom": "Chega perto e afasta",
+      "selecionar-tropa": "Pega os cabras dentro da caixa (com Shift, soma)",
+      "ordenar-tropa": "Manda a tropa marchar, ou atacar a casa do inimigo",
+      "encomenda-dez": "No − e no + da encomenda, pede de dez em dez"
+    },
+    "gestos": {
+      "arrastar-camera": "Botão do meio, arrastando",
+      "zoom": "Roda do mouse",
+      "selecionar-tropa": "Botão esquerdo, arrastando",
+      "ordenar-tropa": "Botão direito",
+      "encomenda-dez": "Shift + clique"
+    }
+  },
+  "carregamento": {
+    "_doc": "E-ENTREGA-BUILD. A tela entre a escolha da partida e o primeiro quadro (src/ui/carregamento.ts). {pct} e o progresso do loader de assets, de 0 a 100.",
+    "titulo": "Preparando a partida",
+    "progresso": "Carregando: {pct}%"
+  },
+  "menuInicial": {
+    "_doc": "E-TELA-MENU-INICIAL. A porta do jogo, antes do Phaser: os botoes do menu (src/ui/menu-inicial.ts). As chaves sem-save, recusado e gaveta sao as causas de `lerUltimoSave` (src/arquivo-da-partida.ts), e o motivo do Continuar desabilitado.",
+    "titulo": "Piancó",
+    "aprender": "Aprender a jogar",
+    "novoJogo": "Novo jogo",
+    "livre": "Jogo livre",
+    "escaramuca": "Escaramuça",
+    "campanha": "Campanha",
+    "continuar": "Continuar",
+    "carregar": "Carregar",
+    "ajuda": "Ajuda",
+    "opcoes": "Opções",
+    "voltar": "Voltar",
+    "sem-save": "Nenhuma partida guardada ainda",
+    "recusado": "A partida guardada não abre: {detalhe}",
+    "gaveta": "O navegador não deixa ler a partida guardada",
+    "configurar": {
+      "_doc": "E-TELA-CONFIGURAR-PARTIDA. A tela antes da escaramuca. {min} e o tempo de JOGO (os ticks da opcao, nao os minutos base do dado); {rotulo} e o rotulo da opcao padrao.",
+      "titulo": "A escaramuça",
+      "paz": "Paz antes da guerra",
+      "semPaz": "Sem paz",
+      "minutos": "{min} min",
+      "padrao": "{rotulo} (padrão)",
+      "comecar": "Começar",
+      "nivel": "O adversário",
+      "niveis": { "facil": "Fácil", "normal": "Normal", "dificil": "Difícil" }
+    }
+  },
+  "som": {
+    "_doc": "H-TELA-OPCOES-E-VOLUME. A caixa de opcoes de som (src/ui/opcoes-de-som.ts), aberta pelo menu inicial e pela ajuda em jogo. As chaves de `canais` sao os canais de data/som.json.",
+    "titulo": "Som",
+    "abrirNaAjuda": "Opções de som",
+    "geral": "Volume geral",
+    "canais": { "efeitos": "Efeitos", "ambiente": "Ambiente", "musica": "Música" },
+    "mudo": "Sem som",
+    "fechar": "Fechar"
+  },
+  "dicas": {
+    "_doc": "I-TELA-DICAS-NA-PRIMEIRA-VEZ. A dica de primeira vez (src/ui/dicas.ts). As chaves de `textos` sao os ids de `DICAS`: dica sem texto, ou texto sem dica, reprova o verify (tests/I-TELA-DICAS-NA-PRIMEIRA-VEZ.test.ts). {motivo} e o texto que o aviso de ordem ja da. `opcao` e a chave da caixa de Opcoes.",
+    "titulo": "Dica",
+    "ver": "Ver onde",
+    "entendi": "Entendi",
+    "opcao": "Mostrar dicas",
+    "textos": {
+      "ordem-recusada": "A ordem não foi: {motivo}. O aviso no alto da tela sempre diz por quê.",
+      "fim-da-paz": "A paz acabou. Daqui em diante o outro bando pode atacar a sua vila, e você pode atacar a dele.",
+      "inimigo-a-vista": "Gente de outro bando à vista. Só se vê o que os seus enxergam: o resto do mapa fica na névoa.",
+      "fome": "Tem gente com fome. O povo come na Bodega, se houver comida no Armazém; a tropa come quando você manda Alimentar no painel do grupo.",
+      "sem-estrada": "Esta casa não tem estrada até o Armazém, e o carregador só leva e busca a mercadoria dela pela estrada. Puxe uma da porta (o lado de baixo da casa) até a rede.",
+      "sem-trabalhador": "Esta casa está pronta, mas ninguém trabalha nela. Clique na Casa do Coronel e peça o trabalhador dela: o treino gasta ouro, que o carregador leva do Armazém."
+    }
+  },
+  "relato": {
+    "_doc": "I-ENTREGA-PLAYTEST. O Enviar relato da ajuda em jogo (src/ui/relato.ts). As chaves de `campos` sao os de `CAMPOS_DO_RELATO` (src/relato.ts): campo sem rotulo, ou rotulo sem campo, reprova o verify (tests/I-ENTREGA-PLAYTEST.test.ts). A frase `leva` e montada da lista, e por isso a tela diz exatamente o que o arquivo leva.",
+    "titulo": "Relato para quem fez o jogo",
+    "leva": "O arquivo leva {campos}. Nada sai daqui sozinho: você baixa e manda o arquivo.",
+    "e": " e ",
+    "campos": { "save": "a partida como está agora", "commit": "a versão do jogo", "nivel": "o nível do adversário", "texto": "o que você escrever aqui" },
+    "placeholder": "O que deu certo, o que travou, o que você não entendeu",
+    "enviar": "Enviar relato",
+    "abrir": "Abrir relato",
+    "baixou": "Relato baixado: {arquivo}",
+    "abriu": "Relato aberto: partida no tick {tick}",
+    "recusado": "Não abriu o relato: {motivo}"
+  },
+  "partidaGuiada": {
+    "_doc": "I-TELA-PARTIDA-GUIADA. A faixa de passos do Aprender a jogar (src/ui/partida-guiada.ts). As chaves de `passos` sao os ids de `passosDaPartidaGuiada`: passo sem texto, ou texto sem passo, reprova o verify (tests/I-TELA-PARTIDA-GUIADA.test.ts). {predio} e o nome do tema do predio que o passo pede; {unidade}, o do civil; {n} e {total}, a contagem.",
+    "contagem": "Passo {n} de {total}",
+    "ou": " ou ",
+    "pular": "Esconder",
+    "reabrir": "Passos",
+    "passos": {
+      "estrada": {
+        "titulo": "Puxe a estrada",
+        "texto": "Pegue a estrada no menu (ou aperte R) e puxe da porta da {predio} até a porta do Armazém. A porta é o lado de baixo da casa. Os obreiros calçam depois."
+      },
+      "escola": {
+        "titulo": "Engaje um {unidade}",
+        "texto": "Clique na Casa do Coronel e peça um {unidade}. Ele custa ouro, e um carregador leva o ouro pela estrada."
+      },
+      "lenhador": {
+        "titulo": "Levante a {predio}",
+        "texto": "Escolha a {predio} no menu e ponha perto do mato. Puxe estrada da porta dela até a rede. Os obreiros levantam a obra; espere ficar pronta."
+      },
+      "pedreira": {
+        "titulo": "Levante a {predio}",
+        "texto": "Ponha a {predio} perto do lajedo, ligue a porta à estrada e peça um {unidade} na Casa do Coronel. Sem ele a casa fica parada. Pedra serve para casa e para calçar estrada."
+      },
+      "serraria": {
+        "titulo": "Levante a {predio}",
+        "texto": "Com o lenhador de pé, a {predio} aparece no menu. Ela faz tábua da tora. Ligue a porta à estrada e peça um {unidade}."
+      },
+      "comida": {
+        "titulo": "A primeira comida",
+        "texto": "Gente com fome para de trabalhar. Levante um {predio}, ligue à estrada e peça um {unidade}. Comida vai para a Bodega, onde o povo come."
+      },
+      "quartel": {
+        "titulo": "Levante o {predio}",
+        "texto": "O {predio} transforma recruta e arma em cabra de briga. Ponha e ligue à estrada."
+      },
+      "escaramuca": {
+        "titulo": "Pronto para a briga",
+        "texto": "A vila anda sozinha. Quando quiser enfrentar outro bando, volte ao menu e comece uma Escaramuça."
+      }
+    }
+  }
+}

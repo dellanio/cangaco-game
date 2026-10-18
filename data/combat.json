@@ -1,0 +1,149 @@
+{
+  "_doc": "Cada golpe bem sucedido tira 1 ponto. attack e chance de acerto, nao dano.",
+  "formula": "chanceAcerto = clamp( (attackEfetivo * multiplicadorDirecao) / (defence * 100), pisoAcerto, tetoAcerto )",
+  "attackEfetivo": "se o alvo for montado, attack + attackVsCavalo (soma, como no KaM: KM_UnitActionFight.pas:291-294); senao attack",
+  "pisoAcerto": 0.08,
+  "tetoAcerto": 0.92,
+  "multiplicadorDirecao": {
+    "frente": 1.0,
+    "flanco": 1.35,
+    "costas": 1.75
+  },
+  "multiplicadorHP": {
+    "valor": 2,
+    "_doc": "Dobra os golpes ate morrer de units.json. Junto com cadenciaDeAtaque dobrada, o tempo ate a morte fica igual e a variancia cai pela metade. E isso, nao o piso, que impede o miliciano de matar o cavaleiro por sorte."
+  },
+  "cadenciaDeAtaque_segundos_base": 0.5,
+  "escala": "combate",
+  "aDistancia": {
+    "alcanceMinimo_tiles": 4,
+    "alcanceMaximo_tiles": 11,
+    "_docAlcance": "F28d (decisao do operador, 2026-09-28): de 4 a 11 tiles, distancia EUCLIDIANA entre os centros dos tiles. O KaM atira de 4 a 10,99 (KM_UnitWarrior.pas:837-857): 'atira a 4, nao a 3'. Encostado, o arqueiro nao atira. Era alcance_tiles 8, sem minimo.",
+    "projetil": {
+      "flecha": "arco (bowman)",
+      "virote": "besta (crossbowman)",
+      "funda": "pedra de funda (rogue)",
+      "_doc": "O tipo de projetil de cada atirador esta em units.json (`projetil`). E por ele que o escudo defende mais ou menos."
+    },
+    "arcoDeTiro_graus_total": 90,
+    "_docArco": "TOTAL do setor, nao meio angulo: 45 graus para cada lado da direcao em que o arqueiro esta virado. Do KaM: KM_Terrain.pas:2021-2033 (+-45). O nome do campo carrega 'total' porque a ambiguidade entre meio angulo e total era o defeito (operador, 2026-09-28).",
+    "_doc": "Arqueiro so atira na direcao em que esta virado. Posicionar e virar, nao mandar atacar.",
+    "cadencia": {
+      "flecha": {
+        "recarga_segundos_base": 1.1,
+        "miraAleatoria_segundos_base": 0.6
+      },
+      "virote": {
+        "recarga_segundos_base": 1.3,
+        "miraAleatoria_segundos_base": 0.8
+      },
+      "funda": {
+        "recarga_segundos_base": 1.6,
+        "miraAleatoria_segundos_base": 0.4
+      },
+      "_doc": "C1 (operador, 2026-09-28: 'cadencia propria para projetil'). Ciclo do atirador = recarga + sorteio de 0 a miraAleatoria-1 (ticks), no RNG da sim. Do kam_remake (KM_UnitWarrior.pas:790-800, ticks de 100 ms): mira do arco 6+random(6), da besta 8+random(8), da funda 0+random(4). A recarga SOMA a mira minima e a animacao de luta: arco 0,6 + 0,5 = 1,1 s; besta 0,8 + 0,5 = 1,3 s; funda 0 + 1,6 = 1,6 s. A animacao do arco e da besta (0,5 s) e a MESMA do golpe, stand-in PARA REVISAO: o numero de quadros esta no unit.dat do original, nao no fonte. A da funda (1,6 s) e o piso que o fonte garante: a pedra sai no quadro 15 (KM_UnitWarrior.pas:774). A mira minima entra na recarga porque a da funda e zero e toda duracao convertida e >= 1 tick (F03)."
+    },
+    "velocidade_tilesPorSegundo_base": {
+      "flecha": 7.5,
+      "virote": 7.5,
+      "funda": 6.0,
+      "pedraDaTorre": 8.0,
+      "_doc": "C2 (operador, 2026-09-28: 'o projetil voa'). Do kam_remake: PROJECTILE_SPEED = (0,75; 0,75; 0,6; 0,8) tiles por tick de 100 ms (KM_Projectiles.pas:70), vezes 10. O sorteio de +-0,05 do KaM (:133) NAO foi adotado. O tempo de voo e max(1, round(distancia x milesimosDeTickPorTile / 1000)), convertido uma vez no loader."
+    }
+  },
+  "stormAttack": {
+    "multiplicadorVelocidade": 1.5,
+    "distancia_tiles": {
+      "min": 12,
+      "max": 13
+    },
+    "apenas": "infantariaCorpoACorpo",
+    "incontrolavel": true,
+    "_doc": "A carga acaba por DISTANCIA percorrida, nao por tempo: 12 a 13 tiles, sorteado no RNG da sim. So grupo de infantaria corpo a corpo carrega. Do KaM: STORM_SPEEDUP 1.5 (KM_ResUnits.pas:212), folego em tiles (KM_UnitActionStormAttack.pas:41-49), so grupo melee (KM_Defaults.pas:685-696). Correcao do operador, 2026-09-28: antes era duracao_segundos_base 8."
+  },
+  "watchtower": {
+    "municao_stone_max": 5,
+    "alcance_tiles": 7,
+    "recarga_segundos_base": 2.3,
+    "_docRecarga": "C1 (operador, 2026-09-28): a torre gastava 5 pedras em 1,5 s. No kam_remake cada pedra custa 2 ticks (pegar) + 1 (arremessar) + o voo + 20 parado (KM_UnitTaskThrowRock.pas:86-98): 23 ticks de 100 ms = 2,3 s, sem o voo (o voo entra com o projetil que voa).",
+    "_docAlcance": "F28b (decisao do operador, 2026-09-28): 7 tiles, fixo (era 6). Distancia euclidiana do tile mais perto do footprint ao alvo. A pedra NUNCA erra (simplificacao escrita do operador: no KaM erra se o alvo andou, KM_Projectiles.pas:305-306) e mata quem estiver no ponto, do proprio lado inclusive.",
+    "mataEmUmGolpe": true
+  },
+  "formacao": {
+    "colunasMin": 1,
+    "colunasMax": "tamanhoDoGrupo",
+    "_doc": "Homens por fileira vai de 1 ao tamanho do grupo, como no KaM (KM_UnitGroup.pas:661-666). Nao ha tamanho recomendado: o '9-15' saiu (operador, 2026-09-28). O padrao da IA do KaM, 9 homens em 3 por fileira (KM_AIDefensePos.pas:223-224), e da IA, nao regra."
+  },
+  "padre": {
+    "_doc": "I-COMBATE-BENCAO e I-COMBATE-CONVERTER (2026-10-06; pesquisa em docs/pesquisas/2026-10-05-igreja-e-padre.md), [proposta]. A bencao: o militar a ate `raioDaBencao_tiles` (euclidiano) de um padre do mesmo lado tem a defesa x (1 + `resistencia`) no acerto contra ele; nao acumula. A conversao: o padre reza a ate `alcance_tiles` do alvo, em intervalos de `intervalo_segundos_base`; do `intervaloMinimo` em diante sorteia `chancePorIntervalo`, e o `intervaloGarantido` converte sempre (o monge do AoE2: 1,2 s, do 5o ao 9o, 38 %). Depois de converter, o padre espera `recarga_segundos_base`.",
+    "raioDaBencao_tiles": 8,
+    "resistencia": 0.2,
+    "alcance_tiles": 7,
+    "intervalo_segundos_base": 1.2,
+    "intervaloMinimo": 5,
+    "intervaloGarantido": 9,
+    "chancePorIntervalo": 0.38,
+    "recarga_segundos_base": 30
+  },
+  "ataqueAPredio": {
+    "danoCorpoACorpo": 2,
+    "danoProjetil": 1,
+    "rolagem": false,
+    "cadencia_segundos_base": 1.2,
+    "_docCadencia": "DERIVADO, nao escolhido (operador, 2026-09-28): o golpe contra predio no KaM espera 6 + 6 ticks de 100 ms (KM_UnitTaskAttackHouse.pas:167, :189) = 1.2 s. Cadencia PROPRIA, separada de cadenciaDeAtaque_segundos_base: aquela e dobrada para compensar o multiplicadorHP das unidades, e o predio nao tem HP dobrado; aplicada ao predio, ele cairia 2.4x mais rapido que no KaM por acidente. Os 12 ticks sao LEITURA do fonte, nao medida (docs/varredura-kam.md, frente 4).",
+    "_doc": "Dano do KaM: corpo a corpo 2 por golpe sem rolagem (KM_UnitTaskAttackHouse.pas:191-192); projetil 1 (KM_Projectiles.pas:325-330). Sem leitor ate F-CERCO-a."
+  },
+  "regeneracao": {
+    "hp": 1,
+    "intervalo_segundos_base": 10,
+    "_doc": "F28c (decisao do operador, 2026-09-28): 1 HP a cada 10 s, INCLUSIVE em luta, como no KaM (1 a cada 100 ticks de 100 ms: common/KM_Defaults.pas:360, units/KM_Units.pas:2306-2314). Na escala `combate` deste arquivo. O efeito com o multiplicadorHP 2 esta medido em test-output/F28c.json: o tempo ate encher DOBRA contra o KaM. Numero fixado com a medida a vista, PARA REVISAO do operador."
+  },
+  "escudo": {
+    "mercadorias": [
+      "wooden_shield",
+      "iron_shield"
+    ],
+    "defesaContraProjetil": {
+      "flecha": 1,
+      "funda": 1,
+      "virote": 0.5
+    },
+    "_doc": "F28d (decisao do operador, 2026-09-28): a tropa com escudo ganha defesa extra contra projetil, SOMADA a `defence` na formula: +1 contra arco e funda, +0,5 contra besta (KM_ResUnits.pas:258-260). Quem tem escudo e quem leva um destes itens nos `requisitos` de units.json — derivado, sem campo por tropa."
+  },
+  "ia": {
+    "tamanhoDoGrupo": 9,
+    "alvosPrioritarios": [
+      "barracks",
+      "storehouse",
+      "schoolhouse",
+      "town_hall"
+    ],
+    "ordemDeTreino": {
+      "corpoACorpo": [
+        "sword_fighter",
+        "axe_fighter",
+        "militia"
+      ],
+      "antiCavalo": [
+        "pikeman",
+        "lance_carrier"
+      ],
+      "distancia": [
+        "crossbowman",
+        "bowman"
+      ],
+      "montado": [
+        "knight",
+        "scout"
+      ]
+    },
+    "_doc": "F28-IA (decisao do operador, 2026-09-28): o grupo de defesa da IA tem 9 homens, o padrao da IA do KaM (KM_AIDefensePos.pas:223-224). E da IA, nao regra do jogador. Os '3 por fileira' do KaM NAO estao aqui: a sim nao tem formacao em fileiras (a marcha usa `tilesDoGrupo`), e o campo que dizia 3 foi removido por nao ter leitor (operador, 2026-09-28).",
+    "niveis": {
+      "_doc": "F-IA-DIFICULDADE (BUILD_PLAN, Fase F). Tres niveis do adversario, escolhidos no configurar partida e guardados no save (`ia.<lado>.nivel`, ausente = normal). Cada nivel so troca numeros que a IA ja le, por cima do valor de hoje: `tamanhoDoGrupo` (combat.json ia.tamanhoDoGrupo: o tamanho da posicao e o minimo de soldados livres para atacar), `atacantes` (escaramuca.json atacantes.quantidade: a tropa que a IA manda ao ataque quando a paz acaba) e `revisaoDoPrefeito_fator` (multiplica economy.json prefeito.revisao_segundos_base: 2 = o prefeito revisa duas vezes mais devagar; vira tick inteiro uma vez, no carregamento). `normal` vazio E o jogo de hoje, sem mudar um numero. Facil e dificil sao primeira proposta (BALANCE_LOG.md, 2026-10-03): no facil a IA so defende (o grupo de 12 nunca se forma com 6 atacantes, porque a IA nao forma tropa nova com o quartel vazio), no dificil ela ataca com 12. O validate:data recusa nivel sem `normal` e campo que a IA nao le.",
+      "facil": { "tamanhoDoGrupo": 12, "atacantes": 6, "revisaoDoPrefeito_fator": 2.0 },
+      "normal": {},
+      "dificil": { "atacantes": 12, "revisaoDoPrefeito_fator": 0.5 }
+    },
+    "_docPrioridades": "C8 (operador, 2026-09-28: 'meca no kam_remake como eles escolhem'). Alvo: o da IA nova do KaM, primeiro o mais perto entre Quartel, Armazem, Escola e Prefeitura (TARGET_HOUSES, ai/newAI/KM_ArmyAttack.pas:155-160), e so sem nenhum deles qualquer predio. Tropa: AI_TROOP_TRAIN_ORDER (common/KM_Defaults.pas:701-705), o mais forte que o equipamento permite, caindo para o seguinte (KM_AIGeneral.pas:282-300)."
+  }
+}

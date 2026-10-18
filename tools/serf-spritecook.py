@@ -1,0 +1,121 @@
+"""Monta o serf pintado (SpriteCook, modo detalhado) no atlas do jogo.
+
+Teste da branch teste-spritecook. Le as folhas baixadas em assets/base/units/serf-spritecook/
+(walk_<dir>.png: 8 quadros de 640x640; prep_<dir>.png: a vista em pe) e substitui no atlas
+assets/sprites/units/serf/ os quadros de `andar` (8) e `parado` (4) nas 5 direcoes do jogo
+(s, se, l, ne, n). `carregando` e `morrer` ficam como estavam. O JSON do atlas nao muda: os
+retangulos dos quadros sao os mesmos (64x96).
+
+Escala: cada direcao e normalizada para a altura do serf de antes (cabeca ate o pe = 79 px), pela
+altura da uniao dos quadros do andar; o parado usa a mesma escala da direcao. Pe ancorado em y=91.
+A respiracao do parado e a de sempre: so o tronco sobe 1 px, a 1,5 fps (data no manifesto).
+
+Uso: python tools/serf-spritecook.py
+"""
+import json
+import shutil
+from pathlib import Path
+
+from PIL import Image, ImageFilter
+
+RAIZ = Path(__file__).resolve().parent.parent
+BASE = RAIZ / 'assets/base/units/serf-spritecook'
+ATLAS = RAIZ / 'assets/sprites/units/serf'
+LARGURA, ALTURA = 64, 96
+ALTURA_DO_SERF = 79      # cabeca ate o pe, no serf de antes (bbox 12..91)
+PE_Y = 91                # linha do pe no quadro
+QUADROS_ANDAR = 8
+FRACAO_DO_TRONCO = 0.55  # acima disto o corpo respira
+RESPIRACAO = [0, 1, 1, 0]  # px que o tronco sobe em cada um dos 4 quadros do parado
+
+# direcao do jogo -> (folha do andar, imagem em pe)
+DIRECOES = {
+    's': ('walk_s', 'base'),
+    'se': ('walk_se', 'prep_se'),
+    'l': ('walk_e', 'prep_e'),
+    'ne': ('walk_ne', 'prep_ne'),
+    'n': ('walk_n', 'prep_n'),
+}
+
+
+def quadros_da_folha(caminho):
+    folha = Image.open(caminho).convert('RGBA')
+    return [folha.crop((i * 640, 0, (i + 1) * 640, 640)) for i in range(QUADROS_ANDAR)]
+
+
+def uniao(caixas):
+    return (min(c[0] for c in caixas), min(c[1] for c in caixas),
+            max(c[2] for c in caixas), max(c[3] for c in caixas))
+
+
+def encaixar(img, escala, cx_origem, pe_origem):
+    """Reduz `img` pela escala e a poe num quadro 64x96, centro em x=32 e pe em PE_Y."""
+    w, h = img.size
+    reduzida = img.resize((max(1, round(w * escala)), max(1, round(h * escala))), Image.LANCZOS)
+    reduzida = reduzida.filter(ImageFilter.UnsharpMask(radius=0.6, percent=60, threshold=2))
+    margem = 400  # o quadro de origem e maior que o destino: compoe numa tela larga e recorta
+    tela = Image.new('RGBA', (LARGURA + 2 * margem, ALTURA + 2 * margem), (0, 0, 0, 0))
+    x = round(32 - cx_origem * escala)
+    y = round(PE_Y + 1 - pe_origem * escala)
+    tela.alpha_composite(reduzida, (margem + x, margem + y))
+    return tela.crop((margem, margem, margem + LARGURA, margem + ALTURA))
+
+
+def respirar(quadro, sobe):
+    """Sobe o tronco `sobe` px, de leve; da cintura para baixo nada se mexe."""
+    if sobe == 0:
+        return quadro
+    caixa = quadro.getbbox()
+    topo, pe = caixa[1], caixa[3]
+    corte = topo + round((pe - topo) * FRACAO_DO_TRONCO)
+    saida = quadro.copy()
+    tronco = quadro.crop((0, topo, LARGURA, corte))
+    saida.paste((0, 0, 0, 0), (0, topo, LARGURA, corte))
+    saida.alpha_composite(tronco, (0, topo - sobe))
+    # a fresta da cintura repete a linha de baixo, para nao abrir um buraco
+    linha = quadro.crop((0, corte, LARGURA, corte + 1))
+    for k in range(sobe):
+        saida.alpha_composite(linha, (0, corte - 1 - k + 0))
+    return saida
+
+
+def main():
+    antes = BASE / 'antes'
+    if not antes.exists():
+        antes.mkdir(parents=True)
+        shutil.copy(ATLAS / 'serf.png', antes / 'serf.png')
+        shutil.copy(ATLAS / 'serf.json', antes / 'serf.json')
+
+    atlas = Image.open(antes / 'serf.png').convert('RGBA')
+    quadros = json.load(open(antes / 'serf.json'))['frames']
+
+    def pintar(chave, novo):
+        r = quadros[chave]['frame']
+        atlas.paste((0, 0, 0, 0), (r['x'], r['y'], r['x'] + r['w'], r['y'] + r['h']))
+        atlas.paste(novo, (r['x'], r['y']), novo)
+
+    for direcao, (andar, em_pe) in DIRECOES.items():
+        frames = quadros_da_folha(BASE / (andar + '.png'))
+        caixas = [f.getbbox() for f in frames]
+        u = uniao(caixas)
+        escala = ALTURA_DO_SERF / (u[3] - u[1])
+        cx = (u[0] + u[2]) / 2
+        for i, f in enumerate(frames):
+            pintar(f'serf/andar/{direcao}/{i:04d}', encaixar(f, escala, cx, u[3]))
+        # parado: a vista em pe, na mesma escala da direcao (altura mediana dos quadros do andar)
+        pe_img = Image.open(BASE / (em_pe + '.png')).convert('RGBA')
+        cb = pe_img.getbbox()
+        pe_img = pe_img.crop(cb)
+        alturas = sorted(c[3] - c[1] for c in caixas)
+        altura_em_pe = alturas[len(alturas) // 2] * escala
+        esc_pe = altura_em_pe / pe_img.size[1]
+        base = encaixar(pe_img, esc_pe, pe_img.size[0] / 2, pe_img.size[1])
+        for i, sobe in enumerate(RESPIRACAO):
+            pintar(f'serf/parado/{direcao}/{i:04d}', respirar(base, sobe))
+
+    atlas.save(ATLAS / 'serf.png')
+    print('serf pintado montado em', ATLAS)
+
+
+if __name__ == '__main__':
+    main()

@@ -1,0 +1,23 @@
+{
+  "item": "TESTE-SPRITECOOK-SERF",
+  "data": "2026-10-18",
+  "fonte": "SpriteCook (plugin spritecook@spritecook, MCP https://mcp.spritecook.ai/mcp/claude), modo detalhado (pixel=false), pintado a mao, vista top-down",
+  "base": { "arquivo": "base.png", "asset_id": "d4c75408-cad1-4113-bb50-3449a4c8d160", "prompt": "Um servo para jogo de RTS representando um nordestino de chapeu de palha", "geracao": "feita pelo operador no site do SpriteCook" },
+  "vistas_em_pe": {
+    "n": { "arquivo": "prep_n.png", "asset_id": "0b1933db-7447-41a9-b1f8-03815a73577f", "feito_por": "operador (site)", "modelo": "gpt-image-2", "edit_asset_id": "d4c75408-cad1-4113-bb50-3449a4c8d160" },
+    "l": { "arquivo": "prep_e.png", "asset_id": "4ac72217-50b5-4c4e-a7c2-cf55bcf5e783", "creditos": 9, "modelo": "gpt-image-2" },
+    "se": { "arquivo": "prep_se.png", "asset_id": "68ba9e5a-8b6d-43e0-9c0f-0eac82ad5f7a", "creditos": 9, "modelo": "gpt-image-2" },
+    "ne": { "arquivo": "prep_ne.png", "asset_id": "47269616-3a8e-4422-baf3-96c49ac24d19", "creditos": 9, "modelo": "gpt-image-2" }
+  },
+  "animacoes": {
+    "andar_s": { "arquivo": "walk_s.png", "asset_id": "452720f2-5b4e-4884-8190-e6685383161b", "job": "5e5d138b-bd42-4cbd-b8c3-f78cc880ca86", "fonte": "base.png", "creditos": 20 },
+    "andar_n": { "arquivo": "walk_n.png", "asset_id": "8e1f35c1-e926-4a7c-a565-31d4fd42de18", "job": "5d2e379e-9e7e-4505-80b8-6049cdd0c0f8", "fonte": "prep_n.png", "creditos": 20 },
+    "andar_se": { "arquivo": "walk_se.png", "asset_id": "7f81921f-4ca3-485d-99fa-dcbbbf159e8c", "job": "80cb0cbe-303c-4b89-8ab3-be8d8b7ea20b", "fonte": "prep_se.png", "creditos": 20 },
+    "andar_l": { "arquivo": "walk_e.png", "asset_id": "e82d29c7-70bc-406f-bd71-3c679887ccc0", "job": "6b12b5ce-27c5-4b9e-a009-ac4b2fd25ad7", "fonte": "prep_e.png", "creditos": 20 },
+    "andar_ne": { "arquivo": "walk_ne.png", "asset_id": "5f3ba137-efef-4f9f-b42f-fb68f4f8e26a", "job": "3c5dd293-ae3c-4019-a1ae-5c45f38de9b9", "fonte": "prep_ne.png", "creditos": 20 },
+    "respiracao_n_do_site": { "arquivo": "idle_n.png", "asset_id": "fc1fa8d4-5d78-416c-b400-bd4f4f943e11", "feito_por": "operador (site)", "nota": "nao usada: o parado de todas as direcoes sai da vista em pe com o tronco subindo 1 px" }
+  },
+  "creditos_gastos_nesta_sessao": 127,
+  "montagem": "tools/serf-spritecook.py (andar 8 quadros e parado 4 quadros, 5 direcoes; altura 79 px; pe em y=91). O atlas de antes fica em antes/.",
+  "pendente": "carregando e morrer continuam do serf antigo (PixelLab/pixel art); as direcoes oeste, sudoeste e noroeste o desenho espelha"
+}
