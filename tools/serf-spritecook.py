@@ -23,6 +23,8 @@ BASE = RAIZ / 'assets/base/units/serf-spritecook'
 ATLAS = RAIZ / 'assets/sprites/units/serf'
 LARGURA, ALTURA = 64, 96
 ALTURA_DO_SERF = 90      # cabeca ate o pe; o obreiro tem 82 e as demais 70-75 (o de antes tinha 79 e parecia pequeno ao lado delas)
+# o corpo pintado de perfil e bem mais fino que o do pixel art (22 px contra 36); alarga so no eixo x, com teto
+ALARGA_X = {'s': 1.0, 'n': 1.0, 'se': 1.15, 'l': 1.4, 'ne': 1.35}
 PE_Y = 91                # linha do pe no quadro
 QUADROS_ANDAR = 8
 FRACAO_DO_TRONCO = 0.55  # acima disto o corpo respira
@@ -48,14 +50,14 @@ def uniao(caixas):
             max(c[2] for c in caixas), max(c[3] for c in caixas))
 
 
-def encaixar(img, escala, cx_origem, pe_origem):
+def encaixar(img, escala, cx_origem, pe_origem, esc_x=1.0):
     """Reduz `img` pela escala e a poe num quadro 64x96, centro em x=32 e pe em PE_Y."""
     w, h = img.size
-    reduzida = img.resize((max(1, round(w * escala)), max(1, round(h * escala))), Image.LANCZOS)
+    reduzida = img.resize((max(1, round(w * escala * esc_x)), max(1, round(h * escala))), Image.LANCZOS)
     reduzida = reduzida.filter(ImageFilter.UnsharpMask(radius=0.6, percent=60, threshold=2))
     margem = 400  # o quadro de origem e maior que o destino: compoe numa tela larga e recorta
     tela = Image.new('RGBA', (LARGURA + 2 * margem, ALTURA + 2 * margem), (0, 0, 0, 0))
-    x = round(32 - cx_origem * escala)
+    x = round(32 - cx_origem * escala * esc_x)
     y = round(PE_Y + 1 - pe_origem * escala)
     tela.alpha_composite(reduzida, (margem + x, margem + y))
     return tela.crop((margem, margem, margem + LARGURA, margem + ALTURA))
@@ -101,7 +103,7 @@ def main():
         escala = ALTURA_DO_SERF / (u[3] - u[1])
         cx = (u[0] + u[2]) / 2
         for i, f in enumerate(frames):
-            pintar(f'serf/andar/{direcao}/{i:04d}', encaixar(f, escala, cx, u[3]))
+            pintar(f'serf/andar/{direcao}/{i:04d}', encaixar(f, escala, cx, u[3], ALARGA_X[direcao]))
         # parado: a vista em pe, na mesma escala da direcao (altura mediana dos quadros do andar)
         pe_img = Image.open(BASE / (em_pe + '.png')).convert('RGBA')
         cb = pe_img.getbbox()
@@ -109,7 +111,7 @@ def main():
         alturas = sorted(c[3] - c[1] for c in caixas)
         altura_em_pe = alturas[len(alturas) // 2] * escala
         esc_pe = altura_em_pe / pe_img.size[1]
-        base = encaixar(pe_img, esc_pe, pe_img.size[0] / 2, pe_img.size[1])
+        base = encaixar(pe_img, esc_pe, pe_img.size[0] / 2, pe_img.size[1], ALARGA_X[direcao])
         for i, sobe in enumerate(RESPIRACAO):
             pintar(f'serf/parado/{direcao}/{i:04d}', respirar(base, sobe))
 
