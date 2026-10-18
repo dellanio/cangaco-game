@@ -15,6 +15,8 @@ import { LADO_DO_JOGADOR } from './sim/state';
 import type { GameState } from './sim/state';
 import { gameData } from './sim/data';
 import { criarSessao } from './sessao';
+import { criarGravador } from './gravacao';
+import { criarPonteDeGravacao } from './ponte-de-gravacao';
 import { acompanharFimDePartida, criarLaco, nascerPausadoPelaUrl, pausarAoOcultar } from './laco';
 import { iniciarJogo } from './render/game';
 import { montarHud } from './ui/hud';
@@ -135,7 +137,8 @@ export function iniciarPartida(
   /** I-TELA-DICAS-NA-PRIMEIRA-VEZ — as dicas ligadas e as ja vistas (as mesmas das Opcoes). */
   dicas: DicasVivas | null = null,
 ): void {
-  const sessao = criarSessao(estadoInicial);
+  const sessao = criarSessao(estadoInicial, { gravador: criarGravador(estadoInicial), novoGravador: (e) => criarGravador(e) });
+  const ponteDeGravacao = criarPonteDeGravacao(sessao);
   // I-TELA-JORNAL — o jornal das noticias importantes; le os eventos de cada passo
   const jornal = montarJornal(configDoJornal as ConfigDoJornal, gameData.tempo.tickMs);
   // H-TELA-CAMADA-DE-SOM — o som le os eventos de cada passo e toca no fim do quadro. O arquivo
@@ -529,6 +532,7 @@ export function iniciarPartida(
   // externo, nao do render (CLAUDE.md §10).
   function quadro(agoraMs: number): void {
     laco.tique(agoraMs);
+    ponteDeGravacao.tentar();
     const vista = vistaEmTiles();
     // H-TELA-SOM-DO-TRABALHO-NA-DISTANCIA: o som com lugar cai com a distancia ao centro da camera
     const centro = vista === null ? null : { gx: (vista.x0 + vista.x1) / 2, gy: (vista.y0 + vista.y1) / 2 };

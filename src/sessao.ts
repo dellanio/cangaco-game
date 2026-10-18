@@ -19,6 +19,7 @@
 import type { Command } from './sim/commands';
 import type { GameState } from './sim/state';
 import { step } from './sim/tick';
+import type { Gravador } from './gravacao';
 
 export type OuvinteDaSessao = (estado: GameState) => void;
 
@@ -36,11 +37,24 @@ export interface Sessao {
    * que o jogador nao pediu nela. Publica o estado novo como o `passo()` publica.
    */
   substituir(estado: GameState): void;
+  /** O gravador atual (refeito no `substituir`), ou `undefined` se a sessao nao grava. */
+  gravador(): Gravador | undefined;
   /** Devolve o desinscrever. */
   aoMudar(ouvinte: OuvinteDaSessao): () => void;
 }
 
-export function criarSessao(estadoInicial: GameState): Sessao {
+/**
+ * J-SAVE-GRAVACAO-E-HASH — `criarGravador` recebe o estado inicial. No `substituir()` (o load), o
+ * gravador e refeito com o estado carregado como inicial: quem passa `novoGravador` entrega
+ * essa fabrica; sem ela, nada e gravado.
+ */
+export interface OpcoesDaSessao {
+  readonly gravador?: Gravador;
+  readonly novoGravador?: (estadoInicial: GameState) => Gravador;
+}
+
+export function criarSessao(estadoInicial: GameState, opcoes: OpcoesDaSessao = {}): Sessao {
+  let gravador = opcoes.gravador;
   let estado = estadoInicial;
   const fila: Command[] = [];
   const ouvintes = new Set<OuvinteDaSessao>();
@@ -54,6 +68,7 @@ export function criarSessao(estadoInicial: GameState): Sessao {
     },
     passo() {
       const comandos = fila.splice(0, fila.length);
+      gravador?.registrar(estado.tick + 1, comandos);
       estado = step(estado, comandos);
       for (const ouvinte of ouvintes) ouvinte(estado);
       return estado;
@@ -61,7 +76,11 @@ export function criarSessao(estadoInicial: GameState): Sessao {
     substituir(novo) {
       fila.length = 0;
       estado = novo;
+      if (opcoes.novoGravador !== undefined) gravador = opcoes.novoGravador(novo);
       for (const ouvinte of ouvintes) ouvinte(estado);
+    },
+    gravador() {
+      return gravador;
     },
     aoMudar(ouvinte) {
       ouvintes.add(ouvinte);

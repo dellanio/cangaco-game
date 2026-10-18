@@ -2204,6 +2204,13 @@ function validarFontesNaturais(config, erros) {
   if (!Number.isFinite(config.escala) || config.escala <= 0) e('escala positiva');
 }
 
+// J-SAVE-GRAVACAO-E-HASH — data/multiplayer.json: o intervalo do checkpoint de hash. SO de sessao/rede; sim/ nao le.
+function validarMultiplayer(config, erros) {
+  const e = msg => erros.push(`interface/multiplayer: ${msg}`);
+  if (!config || typeof config !== 'object' || Array.isArray(config)) { e('data/multiplayer.json precisa existir e ser objeto'); return; }
+  if (!Number.isInteger(config.hashACadaTicks) || config.hashACadaTicks <= 0) e('hashACadaTicks precisa ser inteiro > 0');
+}
+
 function validarInterface(dados, interfaceUi) {
   const erros = [];
   const animacao = interfaceUi && interfaceUi['animacao-unidade'];
@@ -2235,6 +2242,7 @@ function validarInterface(dados, interfaceUi) {
   validarRelevo(dados, interfaceUi && interfaceUi.relevo, erros);
   validarSerra(interfaceUi && interfaceUi.serra, erros);
   validarFontesNaturais(interfaceUi && interfaceUi['fontes-naturais'], erros);
+  validarMultiplayer(interfaceUi && interfaceUi.multiplayer, erros);
   validarBandeira(interfaceUi && interfaceUi.bandeira, erros);
   validarVento(interfaceUi && interfaceUi.vento, erros);
   validarAguaPeixe(interfaceUi && interfaceUi['agua-peixe'], erros);
@@ -2483,4 +2491,4 @@ function validarCampanha(dados, fases) {
   }
   return erros;
 }
-module.exports = { validarCampanha, validarLajedoDaVila, validarFontesNaturais, validarSerra, validarSom, validarCargaNasMaos, validarBandeira, validarFumaca, validarTudo, validarInterface, validarVento, validarPoeira, getByPath };
+module.exports = { validarMultiplayer, validarCampanha, validarLajedoDaVila, validarFontesNaturais, validarSerra, validarSom, validarCargaNasMaos, validarBandeira, validarFumaca, validarTudo, validarInterface, validarVento, validarPoeira, getByPath };
