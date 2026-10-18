@@ -10957,8 +10957,9 @@ construir foi recusado (I-PRODUCAO-LENHADOR-PLANTA-EM-CHAO-LIMPO-SORTEADO).
      de um armazém;
   3. a vila de calibração (F-CAL-a) sobe com o chão limpo ligado, sem recusa de comando.
 
-#### I-PROCESSO-SUITE-MAIS-RAPIDA — os testes lentos na suíte longa e os roteiros de evidência única no arquivo
-Decisão do operador (2026-10-17): "a fase de testes está demorando muito", as propostas 1 e 2 de
+#### I-ENTREGA-SUITE-MAIS-RAPIDA — os testes lentos na suíte longa e os roteiros de evidência única no arquivo
+(O id saiu primeiro como I-PROCESSO-…, no 2ad2f7e7; PROCESSO não é um dos 12 módulos, e ENTREGA cobre build e
+verificação.) Decisão do operador (2026-10-17): "a fase de testes está demorando muito", as propostas 1 e 2 de
 `docs/REVISAO-DOS-TESTES.md`. **Medido:** 19 arquivos de teste de 15 s ou mais somam 474 s de 891 s do `verify:rapido`;
 o último `shot:todos` (2026-10-15) levou 8 574 s (2h20) em 192 roteiros, hoje 219.
 - **Decisão:**
