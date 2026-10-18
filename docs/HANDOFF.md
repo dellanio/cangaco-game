@@ -72,7 +72,8 @@ Armadilhas já pagas:
 | `PROGRESS.md` | os contratos vigentes, o estado e as perguntas abertas; cada sessão acrescenta no fim | ~470 linhas, ler inteiro |
 | `docs/historico/PROGRESS-2026-09-a-2026-10-17.md` | o diário antigo (22 mil linhas) | consultar por busca |
 | `BUGS.md`, `BALANCE_LOG.md`, `IDEIAS.md` | bugs abertos, números a girar, ideias congeladas | curtos |
-| `docs/REVISAO-DOS-TESTES.md` | a revisão dos testes, com as propostas | — |
+| `docs/REVISAO-DOS-TESTES.md` | a revisão dos testes; as propostas 1 e 2 já entraram | — |
+| `docs/REVISAO-DA-ARQUITETURA.md` | a sujeira do último mês: o que foi limpo e o que espera decisão | — |
 | `skills/pianco-*` | o contrato de arte: perspectiva, luz, proporção, prompts | ler antes de gerar arte |
 | `assets/base/<id>/geracao.json` ou `registro.json` | prompt e ferramenta de cada arte | — |
 
@@ -101,7 +102,7 @@ Esperando decisão do operador (perguntas em aberto no `PROGRESS.md`):
 2. A **madeira** caiu bastante (só juazeiro, nada na seca): pode pedir giro de números, em lote, no `BALANCE_LOG.md`.
 3. Homologar: os quatro enfeites novos, a árvore caída e o maciço com veios (arte do Codex), o chão natural da fase 1, a
    respiração sutil do serf.
-4. As propostas da `docs/REVISAO-DOS-TESTES.md`.
+4. As propostas 3 e 4 da `docs/REVISAO-DOS-TESTES.md` e a lista "Para decidir" da `docs/REVISAO-DA-ARQUITETURA.md`.
 
 Fila que ficou para trás (do pedido do operador de 2026-10-17):
 - respiração sutil nas outras 28 unidades: o script `tools/respiracao-sutil.mjs` já faz sem geração, se aprovada; com os
