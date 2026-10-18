@@ -174,7 +174,7 @@ describe('J-SAVE-GRAVACAO-E-HASH', () => {
 
   it('R7 — data/multiplayer.json: hashACadaTicks inteiro > 0', () => {
     const ok: string[] = [];
-    validarMultiplayer({ hashACadaTicks: 10 }, ok);
+    validarMultiplayer({ hashACadaTicks: 10, atrasoTicks: 2, esperaAvisoMs: 1000 }, ok);
     expect(ok).toEqual([]);
     for (const c of [{ hashACadaTicks: 0 }, { hashACadaTicks: -1 }, { hashACadaTicks: 1.5 }, {}, undefined]) {
       const erros: string[] = [];

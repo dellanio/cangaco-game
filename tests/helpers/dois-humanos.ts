@@ -33,3 +33,43 @@ export const prediosDe = (s: GameState, lado: number): string[] => s.predios.ord
 export const unidadesDe = (s: GameState, lado: number): string[] => s.unidades.ordem.filter((id) => s.unidades.porId[id]?.lado === lado);
 export const militaresDe = (s: GameState, lado: number): string[] =>
   unidadesDe(s, lado).filter((id) => ['militia', 'bowman'].includes(s.unidades.porId[id]?.tipo ?? ''));
+
+// ---- achados de lugar (usados pelos roteiros dos testes de rede) ----
+import { canPlaceRoad } from '../../src/sim/estradas';
+import { canPlace } from '../../src/sim/placement';
+import { centroDaVila } from '../../src/sim/selectors';
+
+/** O primeiro lugar livre para `tipo` em volta da vila de `lado`. */
+export function lugarLivre(s: GameState, tipo: string, lado: number, pulo = 0): { gx: number; gy: number } {
+  const c = centroDaVila(s, gameData, lado);
+  const cx = Math.round(c.gx);
+  const cy = Math.round(c.gy);
+  let achados = 0;
+  for (let raio = 3; raio < 30; raio += 1) {
+    for (let dy = -raio; dy <= raio; dy += 1) {
+      for (let dx = -raio; dx <= raio; dx += 1) {
+        if (Math.max(Math.abs(dx), Math.abs(dy)) !== raio) continue;
+        if (canPlace(s, tipo, cx + dx, cy + dy).ok) {
+          if (achados === pulo) return { gx: cx + dx, gy: cy + dy };
+          achados += 1;
+        }
+      }
+    }
+  }
+  throw new Error(`sem lugar para ${tipo} perto do lado ${lado}`);
+}
+
+/** Tres tiles em fila onde a rua e aceita, perto da vila de `lado`. */
+export function trechoDeRua(s: GameState, lado: number): Array<{ gx: number; gy: number }> {
+  const c = centroDaVila(s, gameData, lado);
+  const cx = Math.round(c.gx);
+  const cy = Math.round(c.gy);
+  for (let dy = 4; dy < 30; dy += 1) {
+    for (let dx = -10; dx < 10; dx += 1) {
+      const tiles = [0, 1, 2].map((i) => ({ gx: cx + dx + i, gy: cy + dy }));
+      const r = canPlaceRoad(s, tiles, gameData);
+      if (r.ok && r.novos.length === tiles.length) return tiles;
+    }
+  }
+  throw new Error(`sem trecho de rua perto do lado ${lado}`);
+}

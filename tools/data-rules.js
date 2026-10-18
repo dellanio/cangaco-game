@@ -2214,6 +2214,12 @@ function validarMultiplayer(config, erros) {
   const e = msg => erros.push(`interface/multiplayer: ${msg}`);
   if (!config || typeof config !== 'object' || Array.isArray(config)) { e('data/multiplayer.json precisa existir e ser objeto'); return; }
   if (!Number.isInteger(config.hashACadaTicks) || config.hashACadaTicks <= 0) e('hashACadaTicks precisa ser inteiro > 0');
+  // J-SAVE-DOIS-JOGADORES-SEM-REDE: o atraso de entrada (o comando dado no tick T vale no T + atrasoTicks) e a espera antes do aviso
+  if (!Number.isInteger(config.atrasoTicks) || config.atrasoTicks <= 0) e('atrasoTicks precisa ser inteiro > 0');
+  if (!Number.isInteger(config.esperaAvisoMs) || config.esperaAvisoMs <= 0) e('esperaAvisoMs precisa ser inteiro > 0');
+  // J-SAVE-DOIS-JOGADORES-SEM-REDE: o atraso de entrada (o comando dado no tick T vale no T + atrasoTicks) e a espera antes do aviso
+  if (!Number.isInteger(config.atrasoTicks) || config.atrasoTicks <= 0) e('atrasoTicks precisa ser inteiro > 0');
+  if (!Number.isInteger(config.esperaAvisoMs) || config.esperaAvisoMs <= 0) e('esperaAvisoMs precisa ser inteiro > 0');
 }
 
 function validarInterface(dados, interfaceUi) {

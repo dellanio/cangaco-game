@@ -1,3 +1,5 @@
 {
-  "hashACadaTicks": 10
+  "hashACadaTicks": 10,
+  "atrasoTicks": 2,
+  "esperaAvisoMs": 1000
 }
