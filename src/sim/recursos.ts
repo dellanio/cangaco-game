@@ -24,7 +24,7 @@ import { ticksParaAmadurecer } from './clima';
 import type { ChaoLimpoDoPlantio, ColheitaDeRecurso, GameData, RegimeDeRecurso } from './data/types';
 import { gameData } from './data';
 import type { GameState, PredioCompleto, RecursoNoTile } from './state';
-import { ehTarefaDeColheita } from './state';
+import { ehTarefaDeColheita, ID_DO_ARMAZEM } from './state';
 import { chaveDeTile, tileDeChave } from './estradas';
 import { especieColhivel, especieNoTile, especiesDoTipo } from './caatinga';
 import { tipoDoTile } from './mapa';
@@ -323,6 +323,23 @@ function tilesSemFolga(state: GameState, folga: number, dados: GameData): Readon
   return fechados;
 }
 
+/** I-PRODUCAO-LENHADOR-NAO-PLANTA-NA-VILA (decisao do operador, 2026-10-17): os tiles a `raio` ou menos do centro de um
+ *  armazem do `lado` (completo ou em obra). Ali a muda nunca nasce, nem no toco: e lote da vila. */
+function tilesDaVila(state: GameState, lado: number, raio: number, dados: GameData): ReadonlySet<string> {
+  const vila = new Set<string>();
+  for (const id of state.predios.ordem) {
+    const p = state.predios.porId[id];
+    if (p === undefined || p.tipo !== ID_DO_ARMAZEM || p.lado !== lado) continue;
+    const c = caixaDoPredio(p, dados);
+    if (c === null) continue;
+    const cx = (c.x0 + c.x1 - 1) / 2, cy = (c.y0 + c.y1 - 1) / 2;
+    for (let gy = Math.floor(cy - raio); gy <= Math.ceil(cy + raio); gy += 1) for (let gx = Math.floor(cx - raio); gx <= Math.ceil(cx + raio); gx += 1) {
+      if ((gx - cx) ** 2 + (gy - cy) ** 2 <= raio * raio) vila.add(chave(gx, gy));
+    }
+  }
+  return vila;
+}
+
 /** O tile e CHAO LIMPO para a muda: terreno aceito (nunca agua, rocha, montanha nem campo arado), sem recurso nenhum,
  *  fora do rocado marcado, e fora da folga de predio, obra e rua (`fechados`, de `tilesSemFolga`). */
 function chaoLimpoNoTile(
@@ -334,10 +351,11 @@ function chaoLimpoNoTile(
   return terreno !== null && chao.terrenos.includes(terreno);
 }
 
-/** I-PRODUCAO-LENHADOR-PLANTA-EM-CHAO-LIMPO-SORTEADO: a pergunta de um tile so (para o teste). */
+/** I-PRODUCAO-LENHADOR-PLANTA-EM-CHAO-LIMPO-SORTEADO: a pergunta de um tile so, para o lenhador do `lado`. */
 export function chaoLimpoParaPlantio(
-  state: GameState, chaveDoTile: string, chao: ChaoLimpoDoPlantio, dados: GameData = gameData,
+  state: GameState, chaveDoTile: string, chao: ChaoLimpoDoPlantio, lado: number, dados: GameData = gameData,
 ): boolean {
+  if (tilesDaVila(state, lado, chao.raioDaVilaTiles, dados).has(chaveDoTile)) return false;
   return chaoLimpoNoTile(state, chaveDoTile, chao, tilesSemFolga(state, chao.folgaTiles, dados), dados);
 }
 
@@ -363,8 +381,10 @@ export function candidatosDoPlantio(
   }
   const abreChao = daEspecie < chao.limiteDeArvoresAoAlcance;
   const fechados = abreChao ? tilesSemFolga(state, chao.folgaTiles, dados) : new Set<string>();
+  const vila = tilesDaVila(state, predio.lado, chao.raioDaVilaTiles, dados);
   const candidatos: string[] = [];
   for (const k of moldura) {
+    if (vila.has(k)) continue;
     if (tilePlantavel(state, k, colheita, dados) || (abreChao && chaoLimpoNoTile(state, k, chao, fechados, dados))) {
       if (livre(k)) candidatos.push(k);
     }
@@ -374,10 +394,14 @@ export function candidatosDoPlantio(
 
 /** I-PRODUCAO-LENHADOR-PLANTA-EM-CHAO-LIMPO-SORTEADO: ainda da para plantar no tile na hora de semear (um predio, uma
  *  rua ou um rocado pode ter chegado enquanto ele andava). Toco, ou chao limpo para quem planta nele. */
-export function aindaPlantavel(state: GameState, chaveDoTile: string, colheita: ColheitaDeRecurso, dados: GameData = gameData): boolean {
-  if (tilePlantavel(state, chaveDoTile, colheita, dados)) return true;
+export function aindaPlantavel(
+  state: GameState, chaveDoTile: string, colheita: ColheitaDeRecurso, lado: number, dados: GameData = gameData,
+): boolean {
   const chao = dados.recursos.tipos[colheita.recurso]?.reposicao?.chaoLimpo ?? null;
-  return chao !== null && chaoLimpoParaPlantio(state, chaveDoTile, chao, dados);
+  if (chao === null) return tilePlantavel(state, chaveDoTile, colheita, dados);
+  // I-PRODUCAO-LENHADOR-NAO-PLANTA-NA-VILA: dentro do raio do armazem, nem o toco
+  if (tilesDaVila(state, lado, chao.raioDaVilaTiles, dados).has(chaveDoTile)) return false;
+  return tilePlantavel(state, chaveDoTile, colheita, dados) || chaoLimpoParaPlantio(state, chaveDoTile, chao, lado, dados);
 }
 
 /**
@@ -497,9 +521,13 @@ export function algumTileTrabalhavel(
   elegivel: TileElegivel = SEMPRE,
 ): boolean {
   const planta = plantaNoModo(predio, dados);
+  // I-PRODUCAO-LENHADOR-NAO-PLANTA-NA-VILA: quem planta em chao limpo so planta onde o sorteio aceita (fora da vila),
+  // entao o toco conta pelo `candidatosDoPlantio`, abaixo, e nao aqui: um toco na vila contado aqui seria o lenhador
+  // esperando o que nunca chega sem alerta
+  const chao = dados.recursos.tipos[colheita.recurso]?.reposicao?.chaoLimpo ?? null;
   for (const chaveDoTile of tilesDeColheita(state, predio, colheita, dados)) {
     if (!elegivel(chaveDoTile)) continue;
-    if (tileTrabalhavel(state, chaveDoTile, colheita, minimo, dados, planta)) return true;
+    if (tileTrabalhavel(state, chaveDoTile, colheita, minimo, dados, planta && chao === null)) return true;
   }
   // I-PRODUCAO-LENHADOR-PLANTA-EM-CHAO-LIMPO-SORTEADO: o chao limpo ao alcance tambem e trabalho para quem planta nele
   return planta && candidatosDoPlantio(state, predio, colheita, dados, elegivel).length > 0;

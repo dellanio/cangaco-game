@@ -504,7 +504,7 @@ function passoSemeando(state: GameState, u: Unidade, dados: GameData): Passo {
   // I-PRODUCAO-LENHADOR-PLANTA-EM-CHAO-LIMPO-SORTEADO: um predio, uma rua ou um rocado pode ter chegado ao tile enquanto
   // ele andava ou semeava: sem toco nem chao limpo, ele volta sem plantar
   const colheitaDoPredio = receita?.colheita ?? null;
-  if (colheitaDoPredio === null || !aindaPlantavel(state, chaveDeTile(plantio.tile), colheitaDoPredio, dados)) return voltarSemTarefa(state, u, predio, dados);
+  if (colheitaDoPredio === null || !aindaPlantavel(state, chaveDeTile(plantio.tile), colheitaDoPredio, predio.lado, dados)) return voltarSemTarefa(state, u, predio, dados);
   const semeado: GameState = { ...state, recursos: semearNoTile(state, chaveDeTile(plantio.tile), dados, irrigado, colheitaDoPredio.recurso) };
   return voltarSemTarefa(semeado, u, predio, dados);
 }
@@ -543,6 +543,9 @@ function escolherNoCampo(
       if (iniciado === null) return { passo: comFsm(state, u, 'esperando_insumo') };
       return { passo: sairParaSemear({ ...state, rng: sorteio.rng }, u, iniciado.predio, iniciado.plantio, dados) };
     }
+    // I-PRODUCAO-LENHADOR-NAO-PLANTA-NA-VILA: sem candidato, quem planta em chao limpo nao cai no toco do rodizio (ele
+    // pode estar na vila); espera, como sem trabalho
+    if (dados.recursos.tipos[colheita.recurso]?.reposicao?.chaoLimpo != null) return { passo: comFsm(state, u, 'esperando_insumo') };
   }
   if (trabalho === null) return { passo: comFsm(state, u, 'esperando_insumo') };
   if (trabalho.acao === 'semear') {

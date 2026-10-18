@@ -283,6 +283,8 @@ export interface ChaoLimpoDoPlantio {
   readonly folgaTiles: number;
   /** o chao limpo so recebe muda enquanto houver menos que isto de arvores da especie plantada ao alcance */
   readonly limiteDeArvoresAoAlcance: number;
+  /** I-PRODUCAO-LENHADOR-NAO-PLANTA-NA-VILA — nada se planta a esta distancia (tiles) ou menos do centro de um armazem do lado */
+  readonly raioDaVilaTiles: number;
 }
 
 export interface RecursosData {

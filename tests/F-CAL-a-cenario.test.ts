@@ -31,11 +31,9 @@ import { TIPOS_DA_ABERTURA } from './helpers/abertura';
 import type { VilaDaCalibracao } from './helpers/cal-vila';
 import { TIPOS_DA_CADEIA_DA_COMIDA, comandosDaVilaNoTick, vilaDaCalibracao } from './helpers/cal-vila';
 import { gravarEvidencia } from './helpers/evidence';
-import { semChaoLimpo } from './helpers/mata-curta';
 
-// I-PRODUCAO-LENHADOR-PLANTA-EM-CHAO-LIMPO-SORTEADO: a vila de calibracao tem lotes fixos; o lenhador plantando em chao
-// limpo toma lote da padaria. A calibracao mede a economia, e roda sem o chao limpo (pergunta ao operador no PROGRESS).
-const gameData = semChaoLimpo(dadosDoJogo);
+// I-PRODUCAO-LENHADOR-NAO-PLANTA-NA-VILA: com o raio da vila, o chao limpo nao toma mais os lotes da calibracao
+const gameData = dadosDoJogo;
 
 /** Sonda de 2026-09-25: tudo de pe, ocupado e arado no tick 7148; +25% = 9000.
  *  REMEDIDO na F18g (2026-09-25): com a pedra viajando por tile — e a planta so

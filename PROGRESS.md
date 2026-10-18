@@ -22751,3 +22751,8 @@ Ressalvas (2026-10-17, os sete ajustes):
   `-2`, `fix/feira-consultas-do-claim`, `serf-pixelart`). Ficam as duas do ChatGPT (`codex-unidades-pintadas` e
   `verifica-base-pintados`).
 - O visual premium já era o padrão (`ba8ed667`); só a Fase 0 do plano premium foi feita, e nada mais fica atrás de opção.
+- `I-PRODUCAO-LENHADOR-NAO-PLANTA-NA-VILA` (decisão do operador, saída (b)): a muda nunca nasce a 10 tiles ou menos do
+  centro de um armazém do lado do lenhador, nem no toco (`raioDaVilaTiles`, [proposta]). Sem candidato, ele espera, e
+  não cai no toco do rodízio; o alerta de "sem trabalho" conta o toco pelo mesmo sorteio (sem esperar o que nunca vem).
+  Verificado: teste (a regra no mapa inteiro; 12 000 ticks sem muda dentro do raio) e a vila de calibração F-CAL-a/b, que
+  voltou a rodar com o chão limpo ligado e sobe sem recusa. A pergunta em aberto da mata tomar lote está respondida.

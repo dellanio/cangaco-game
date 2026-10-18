@@ -84,7 +84,7 @@ Entregue hoje (tudo com teste, roteiro e captura; detalhe no `PROGRESS.md`):
 - o lenhador só corta **juazeiro verde**: nunca cacto, e nunca árvore seca (no pico da seca, nada); a espécie e a seca
   viraram regra da sim (`src/sim/caatinga.ts`), e a tela lê as mesmas funções;
 - o lenhador **planta em chão limpo sorteado** ao alcance (grama ou areia, sem nada, longe de prédio e rua), até 20
-  juazeiros por casa (`data/resources.json: tipos.tree.reposicao.chaoLimpo`);
+  juazeiros por casa, e nunca a 10 tiles ou menos de um armazém, a vila (`data/resources.json: tipos.tree.reposicao.chaoLimpo`);
 - quatro enfeites novos só na fase 1 (cupinzeiro, galhada seca, potes de barro, caveira de boi no mourão);
 - o militar andando olha para onde vai;
 - a IA defende o prédio atacado mesmo longe das posições;
@@ -96,13 +96,11 @@ Entregue hoje (tudo com teste, roteiro e captura; detalhe no `PROGRESS.md`):
 ## 6. O que está aberto
 
 Esperando decisão do operador (perguntas em aberto no `PROGRESS.md`):
-1. **A mata do lenhador pode tomar lote de construção.** Saídas: (a) deixar; (b) não plantar num raio do armazém
-   (recomendada); (c) baixar o limite de 20 ou o alcance.
-2. O **umbuzeiro** conta como árvore cortável? Hoje não (`tipos.tree.especies.cortaveis`).
-3. A **madeira** caiu bastante (só juazeiro, nada na seca): pode pedir giro de números, em lote, no `BALANCE_LOG.md`.
-4. Homologar: os quatro enfeites novos, a árvore caída e o maciço com veios (arte do Codex), o chão natural da fase 1, a
+1. O **umbuzeiro** conta como árvore cortável? Hoje não (`tipos.tree.especies.cortaveis`).
+2. A **madeira** caiu bastante (só juazeiro, nada na seca): pode pedir giro de números, em lote, no `BALANCE_LOG.md`.
+3. Homologar: os quatro enfeites novos, a árvore caída e o maciço com veios (arte do Codex), o chão natural da fase 1, a
    respiração sutil do serf.
-5. As propostas da `docs/REVISAO-DOS-TESTES.md`.
+4. As propostas da `docs/REVISAO-DOS-TESTES.md`.
 
 Fila que ficou para trás (do pedido do operador de 2026-10-17):
 - respiração sutil nas outras 28 unidades: o script `tools/respiracao-sutil.mjs` já faz sem geração, se aprovada; com os

@@ -40,11 +40,9 @@ import { estoqueDosArmazens } from '../src/sim/selectors';
 import { filaDaEscola } from '../src/sim/escola';
 import { comandosDaVilaNoTick, vilaDaCalibracao } from './helpers/cal-vila';
 import { gravarEvidencia } from './helpers/evidence';
-import { semChaoLimpo } from './helpers/mata-curta';
 
-// I-PRODUCAO-LENHADOR-PLANTA-EM-CHAO-LIMPO-SORTEADO: a vila de calibracao tem lotes fixos; o lenhador plantando em chao
-// limpo toma lote da padaria. A calibracao mede a economia, e roda sem o chao limpo (pergunta ao operador no PROGRESS).
-const gameData = semChaoLimpo(dadosDoJogo);
+// I-PRODUCAO-LENHADOR-NAO-PLANTA-NA-VILA: com o raio da vila, o chao limpo nao toma mais os lotes da calibracao
+const gameData = dadosDoJogo;
 
 /** As duas janelas do criterio escrito: (a), (b) e (c) em >= 24 000; (d) em 36 000. */
 const JANELA_ABC = 24_000;

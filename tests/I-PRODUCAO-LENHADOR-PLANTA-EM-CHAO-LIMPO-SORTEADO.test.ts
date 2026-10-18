@@ -15,6 +15,7 @@ import { faseNoTick } from '../src/sim/clima';
 import { salvar } from '../src/sim/save';
 import { step } from '../src/sim/tick';
 import type { GameState, PredioCompleto, RecursoNoTile } from '../src/sim/state';
+import { LADO_DO_JOGADOR } from '../src/sim/state';
 import { cenarioOraculo, comEspacoNaSaida } from './helpers/producao-cenario';
 import { pausarW2 } from './helpers/mata-curta';
 import { gravarEvidencia } from './helpers/evidence';
@@ -44,7 +45,7 @@ function correrRegistrando(s0: GameState, ticks: number): { s: GameState; planta
       if (r.tipo !== 'tree' || r.semeadoEm === undefined || antes.recursos[k]?.semeadoEm === r.semeadoEm) continue;
       plantados.push(k);
       const eraToco = antes.recursos[k]?.tipo === 'tree' && antes.recursos[k]?.quantidade === 0;
-      if (!eraToco && !chaoLimpoParaPlantio(antes, k, chao, gameData)) ruins.push(k);
+      if (!eraToco && !chaoLimpoParaPlantio(antes, k, chao, LADO_DO_JOGADOR, gameData)) ruins.push(k);
     }
   }
   return { s, plantados, ruins };
@@ -61,7 +62,7 @@ describe('I-PRODUCAO-LENHADOR-PLANTA-EM-CHAO-LIMPO-SORTEADO', () => {
     for (let gy = 0; gy < 128; gy++) for (let gx = 0; gx < 128; gx++) {
       const k = chaveDeTile({ gx, gy });
       const terreno = tipoDoTile(gx, gy, gameData) ?? '';
-      const limpo = chaoLimpoParaPlantio(s, k, chao, gameData);
+      const limpo = chaoLimpoParaPlantio(s, k, chao, LADO_DO_JOGADOR, gameData);
       if (limpo) {
         expect(['grama', 'areia'], k).toContain(terreno);
         expect(s.recursos[k], k).toBeUndefined();
@@ -75,8 +76,8 @@ describe('I-PRODUCAO-LENHADOR-PLANTA-EM-CHAO-LIMPO-SORTEADO', () => {
     // rua: o tile dela e o colado nao servem
     const rua = Object.keys(s.estradas)[0]!;
     const { gx, gy } = tileDeChave(rua);
-    expect(chaoLimpoParaPlantio(s, rua, chao, gameData)).toBe(false);
-    expect(chaoLimpoParaPlantio(s, chaveDeTile({ gx: gx + 1, gy }), chao, gameData)).toBe(false);
+    expect(chaoLimpoParaPlantio(s, rua, chao, LADO_DO_JOGADOR, gameData)).toBe(false);
+    expect(chaoLimpoParaPlantio(s, chaveDeTile({ gx: gx + 1, gy }), chao, LADO_DO_JOGADOR, gameData)).toBe(false);
   });
 
   const corrida = correrRegistrando(semMata(), 12_000);

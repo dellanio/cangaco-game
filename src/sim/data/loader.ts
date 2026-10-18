@@ -95,7 +95,7 @@ interface RawTipoDeRecurso {
     readonly crescer_segundos_base: number;
     readonly custo: Readonly<Record<string, number>>;
     readonly replantaOQueCortou?: boolean;
-    readonly chaoLimpo?: { readonly terrenos: readonly string[]; readonly folgaTiles: number; readonly limiteDeArvoresAoAlcance: number };
+    readonly chaoLimpo?: { readonly terrenos: readonly string[]; readonly folgaTiles: number; readonly limiteDeArvoresAoAlcance: number; readonly raioDaVilaTiles: number };
   };
   readonly aradura?: {
     readonly segundos_base: number;
@@ -936,6 +936,7 @@ export function loadGameData(raw: RawGameData): GameData {
         chaoLimpo: reposicao.chaoLimpo === undefined ? null : {
           terrenos: reposicao.chaoLimpo.terrenos, folgaTiles: reposicao.chaoLimpo.folgaTiles,
           limiteDeArvoresAoAlcance: reposicao.chaoLimpo.limiteDeArvoresAoAlcance,
+          raioDaVilaTiles: reposicao.chaoLimpo.raioDaVilaTiles,
         },
       },
       // F18h — arar e a outra ponta do mesmo ciclo: `reposicao` diz o que custa

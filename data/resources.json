@@ -40,6 +40,8 @@
           "terrenos": ["grama", "areia"],
           "folgaTiles": 1,
           "limiteDeArvoresAoAlcance": 20,
+          "raioDaVilaTiles": 10,
+          "_docRaioDaVila": "I-PRODUCAO-LENHADOR-NAO-PLANTA-NA-VILA (decisao do operador, 2026-10-17, saida b): nada se planta, nem no toco, a esta distancia ou menos do centro de um armazem do lado do lenhador; e lote da vila. [proposta]",
           "_doc": "I-PRODUCAO-LENHADOR-PLANTA-EM-CHAO-LIMPO-SORTEADO (pedido do operador, 2026-10-17: plantar aleatorio, so em terreno limpo; revoga o so-no-toco da F-REPL-a). O tile do plantio e sorteado (state.rng) entre os tocos e o chao limpo ao alcance: terreno de `terrenos`, sem recurso, fora de rua, rua marcada e rocado marcado, e a mais de `folgaTiles` de predio, obra e rua. O chao limpo so recebe muda enquanto houver menos de `limiteDeArvoresAoAlcance` juazeiros (em pe ou crescendo) ao alcance; o toco vale sempre. O `replantaOQueCortou` deixa de valer para a arvore (o sorteio o substitui). Numeros [proposta]."
         },
         "_docReplantaOQueCortou": "D-PRODUCAO-02 (2026-09-29, PARA REVISAO): o lenhador planta no toco que acabou de cortar antes de seguir para a proxima arvore (o texto do jogo: 'Planta no toco o que cortou'). Sem isto o rodizio so voltava ao toco depois de cortar TODA a mata adulta ao alcance: 0 replantio em 11 500 ticks, com 5 tocos, na abertura. O milho e a uva nao declaram: o rocado segue o rodizio da F-CAMPO-a.",
