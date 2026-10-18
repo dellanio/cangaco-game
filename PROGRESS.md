@@ -469,8 +469,39 @@ serra produziam.
   `D-TELA-VENTO-VEGETACAO` (no tick capturado, juazeiros de 0° a 1,2°, uns para cada lado). O movimento em si só se
   julga no jogo andando: **espera o olho do operador**.
 
+## 2026-10-18 — multiplayer, branch `multiplayer`
+
+### J-SAVE-GRAVACAO-E-HASH (gravar a partida, reproduzir e conferir por hash) — M0
+
+- **Feito (verificado, testes e roteiro rodados):** `src/sim/hash-do-estado.ts` (`serializacaoCanonica`, `hashDoEstado`: FNV-1a de
+  64 bits, conferido contra BigInt no teste; recorte = o estado do `salvar()` sem `events`, `undefined` omitido);
+  `src/gravacao.ts` (`criarGravador`, `reproduzir`; recusa dados de outro `mapa.hash`); `criarSessao(estado, { gravador,
+  novoGravador })` grava `{tick: estado.tick+1, comandos}` antes do `step` e refaz o gravador no `substituir`;
+  `tools/replay.js` (`npm run replay`); `tools/gravar-referencia.js` (`npm run gravar-referencia`); `data/multiplayer.json`
+  (`hashACadaTicks` 10) com `validarMultiplayer` e entrada em `ARQUIVOS_DA_INTERFACE`; ponte
+  `window.__cangaco.gravacao()` / `.hashDoEstado()` em `src/ponte-de-gravacao.ts`.
+- **Aceites 1 a 5 e o dado (R7):** `tests/J-SAVE-GRAVACAO-E-HASH.test.ts`, verdes. **Aceite 6 (CLI):** `tests/J-SAVE-GRAVACAO-E-HASH-cli.test.ts`,
+  verde. **Aceite 7:** `npm run shot -- J-SAVE-GRAVACAO-E-HASH` saiu 0 (planta e rua pela UI, despausado, hash da
+  pagina = hash do Node no mesmo tick). Imagem do roteiro nao aberta (nao muda tela).
+- **Fixture de referencia:** `tests/fixtures/gravacao-solo-referencia.json` + `.hashes.json` (escaramuca de 3 000 ticks,
+  8 entradas, 30 checkpoints a cada 100). Roteiro em `tests/helpers/roteiro-de-gravacao.ts` (pontos de obra pelo `canPlace`).
+- **Medido (corrida, nao asserção):** `hashDoEstado` ~1,6 ms por chamada no estado da escaramuca (`test-output/J-SAVE-GRAVACAO-E-HASH.json`).
+  `verify:rapido` do commit: 17 arquivos alterados, 3 112 testes (a sessao e importada por quase tudo), 188 s.
+- **`src/main.ts` tocado (para quem fizer o merge com `codex-unidades-pintadas`):** 2 imports (linhas 18-19), a criacao da sessao
+  (`criarSessao(estadoInicial, { gravador..., novoGravador... })` + `criarPonteDeGravacao`, linhas ~140-141) e uma linha
+  `ponteDeGravacao.tentar();` no inicio de `quadro()` (~535). Nada em `src/render/` nem `src/ui/`.
+- **Hipotese (nao confirmada):** `hashDosDados` da gravacao e so o `mapa.hash` (`loader.ts:67`), como a spec indica; mudanca
+  em `data/*.json` que nao seja o mapa nao e detectada pela gravacao (a sim divergiria sem recusa). Coberto pelo hash dos
+  checkpoints, nao pela recusa.
+- **`npm run verify` completo NAO ficou verde, por falha anterior ao meu commit:** `test:transladado` reprova 14 testes em 8
+  arquivos (`D-SAVE-VILA-PRONTA`, `D-TELA-05c`, `F17-aceite`, `F-CAL-a-cenario`, `F-CAL-b-calibracao`, `F-REPL-e-arvore`,
+  `F-T4b-lenhador`, `I-TELA-ENFEITES-EM-SITIOS`). **Verificado:** os mesmos 14 falham no `ffa7cbcb` (a base, sem o meu codigo), numa
+  worktree limpa. A suite normal passa inteira. Por isso a chave de `test-results.json` do item **nao** foi marcada
+  (o portao pede o `verify` completo). Causa nao investigada (hipotese: o lenhador so no juazeiro verde, I-PRODUCAO-LENHADOR..., afeta as vilas transladadas).
+
 ## Perguntas em aberto
 
+- **(2026-10-18) `test:transladado` vermelho na `main` (`ffa7cbcb`).** 14 testes em 8 arquivos (lista acima), anteriores ao multiplayer. Bloqueia o `verify` completo e, portanto, marcar chaves em `test-results.json`. Saida recomendada: o operador ou a sessao dona do lenhador/vila conserta na `main`; o multiplayer segue com o selo rapido.
 - **(2026-10-17) Umbuzeiro.** Conta como árvore cortável? Hoje não: `data/resources.json: tipos.tree.especies.cortaveis`
   é só `presente` (o juazeiro).
 - **(2026-10-17) Madeira.** Com o lenhador só no juazeiro verde (nada no pico da seca), a madeira caiu (58 de 350
