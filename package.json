@@ -20,7 +20,9 @@
     "docs:mapa": "node tools/gerar-mapa-construcoes.js",
     "sim": "node tools/sim.js",
     "replay": "node tools/replay.js",
+    "determinismo": "node tools/trava-de-testes.js node tools/determinismo.js",
     "gravar-referencia": "node tools/gravar-referencia.js",
+    "gravar-combate": "node tools/gravar-combate.js",
     "verify:rapido": "node tools/trava-de-testes.js node scripts/verify-rapido.js",
     "verify": "node tools/trava-de-testes.js node scripts/verify.js",
     "hooks:instalar": "git config core.hooksPath .githooks"

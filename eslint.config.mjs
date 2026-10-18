@@ -41,7 +41,7 @@ export default tseslint.config(
     // e real, mesmo que o parser aqui nao saiba distinguir closure remota de
     // local. Escopo estreito: so estes arquivos, para nao esconder um erro de
     // `window` de verdade num script de Node comum.
-    files: ['tools/shot.js', 'tools/shots/**/*.js'],
+    files: ['tools/shot.js', 'tools/shots/**/*.js', 'tools/determinismo.js'],
     languageOptions: {
       // `getComputedStyle` entrou pelo mesmo motivo de `window`, e com o mesmo
       // escopo: o roteiro da F06 MEDE o destaque do item ativo dentro de um

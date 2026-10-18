@@ -354,6 +354,9 @@ npm run verify          # typecheck + lint + validate:data + test; cria .verify-
 npm run test            # Vitest, headless, sem browser
 npm run test:longo      # a suite longa: os arquivos *.longo.test.ts, normal e transladada; grava o selo
 npm run selo:longo      # confere o selo da suite longa: sai 1 se o commit dele nao e o HEAD
+npm run determinismo -- <gravacao>  # a mesma gravacao no Node, Chromium, Firefox e WebKit; sai 0 so se os hashes batem
+                        # (J-SAVE-DETERMINISMO-ENTRE-NAVEGADORES; leva minutos, so no fechamento de bloco; precisa de
+                        # `npx playwright install firefox webkit` na maquina local)
 npm run typecheck
 npm run lint
 npm run validate:data   # valida data/*.json contra o schema
@@ -421,7 +424,7 @@ no PROGRESS entra no commit seguinte à avaliação, com o hash que o selo mostr
 |---|---|---|
 | `npm run verify:rapido` | typecheck + lint + validate:data + `vitest related` nos arquivos alterados (staged, não staged e novos) | **cada commit** |
 | `npm run verify` (completo) | typecheck + lint + validate:data + a suíte inteira + a transladada | **só no fechamento de uma fase** (ver abaixo) |
-| `npm run test:longo` + `npm run shot:todos` | a suíte longa, sozinha, com o selo; todos os roteiros, um de cada vez | **fechamento: só ao fim de um grande bloco de entrega** |
+| `npm run test:longo` + `npm run shot:todos` + `npm run determinismo -- tests/fixtures/gravacao-combate-20min.json --ate 12000` | a suíte longa, sozinha, com o selo; todos os roteiros, um de cada vez; a mesma gravação em quatro motores | **fechamento: só ao fim de um grande bloco de entrega** |
 
 - **O `verify` é sempre o rápido; o completo só no fechamento de uma fase** (decisão do operador,
   2026-10-01, noite; substitui o "completo antes de todo push"). Quem precisar rodar verify, sessão
