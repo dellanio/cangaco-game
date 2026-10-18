@@ -10670,6 +10670,24 @@ Atualmente a árvore toda balança e não existe isso no mundo real."
      sem copa); a do mandacaru é vazia por espécie; o pivô fica na base da copa;
   2. no jogo: o sprite da árvore com rotação 0 em todo quadro; a copa girando com o ângulo publicado; capturas.
 
+#### I-TELA-ARVORES-BALANCAM-DIFERENTE — umas árvores paradas, outras balançando, cada uma no seu ritmo
+- **Pedido do operador (2026-10-18):** "Coloque aleatoriedade nas árvores balançando (juazeiros). Estão todos
+  balançando iguais. Deixe uns parados, outros balançam, dá mais realismo ao jogo."
+- **Como (só tela, `src/render/vento.ts`):** cada árvore tira da posição (`faseDoTile`, sem aleatório de verdade: o
+  desenho fica estável e o mesmo em toda corrida) se está **parada** ou **balança**. A fração de paradas e quanto a
+  rajada ainda mexe a parada ficam em `data/vento.json` (`calmaria.fracaoParada`, `calmaria.rajadaNaParada`). A
+  parada fica imóvel fora da rajada; quando a rajada passa, mexe só a fração do dado. A variação de força e de ritmo
+  entre as que balançam sobe de 10% para 40% (`variacaoPorArvore`).
+- **Aceite (escrito antes do código):**
+  1. a regra pura, por tabela: num bloco de 20×20 tiles, a fração de paradas fica a 0,1 do dado; a parada tem
+     deslocamento 0 em todo tick sem rajada, e na rajada não passa de `rajadaNaParada` do que ela teria balançando;
+     com `fracaoParada` 0, nenhuma é parada (o comportamento de antes, menos a variação);
+  2. a árvore parada é a mesma em todo tick (a escolha não muda com o tempo) e para toda espécie do tile;
+  3. a regra `interface/vento` reprova `fracaoParada` e `rajadaNaParada` fora de [0,1) e a `calmaria` ausente;
+  4. os testes do vento que já existem continuam verdes (o teto da amplitude, o cacto abaixo do juazeiro, a rajada
+     que atravessa o mapa);
+  5. o roteiro arquivado `D-TELA-VENTO-VEGETACAO` roda e a captura é aberta.
+
 #### I-TELA-PARTIDA-NAS-OPCOES — os controles da partida na aba Opções, o Salvar e o Carregar em popup, e o Reiniciar fase
 Pedido do operador (2026-10-17): "No controle da partida, deve ter uma opção chamada 'reiniciar fase' que reinicia aquele
 jogo. mova alguns controles da partida para o menu 'Opções' e faça já aparecer na tela como os menus Salvar que ao ser
