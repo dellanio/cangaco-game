@@ -4946,6 +4946,15 @@
       "duracao": 175.148,
       "recorte": null,
       "nota": "O derivado e o original reconvertido para mp3 128 kbps 44,1 kHz sem metadados (ffmpeg), para nao ser a base byte a byte (tools/conferir-dist recusa arquivo de assets/base no build)."
+    },
+    "music-pianco-04": {
+      "arquivo": "sons/trilha/music-pianco-04.mp3",
+      "base": "base/trilha/music_pianco_04.mp3",
+      "licenca": "arte propria do projeto: musica feita pelo operador com IA para o jogo (como as tres primeiras, confirmado em 2026-10-06)",
+      "origem": "entregue pelo operador em 2026-10-18: C:/Users/della/OneDrive/Desktop/musica-pianco-04.mp3",
+      "duracao": 144.173,
+      "recorte": null,
+      "nota": "O derivado e o original reconvertido para mp3 128 kbps 44,1 kHz sem metadados (ffmpeg), para nao ser a base byte a byte (tools/conferir-dist recusa arquivo de assets/base no build)."
     }
   },
   "sons": {

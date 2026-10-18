@@ -22,8 +22,8 @@ describe('I-TELA-TRILHA-SONORA', () => {
     expect(passarFaixa({ indice: 0, pausada: false }, 2)).toEqual({ indice: 1, pausada: false });
   });
 
-  it('a playlist do dado: as tres faixas do operador, na ordem, no canal musica', () => {
-    expect(som.musica.playlist).toEqual(['music-pianco-01', 'music-pianco-02', 'music-pianco-03']);
+  it('a playlist do dado: as quatro faixas do operador, na ordem, no canal musica', () => {
+    expect(som.musica.playlist).toEqual(['music-pianco-01', 'music-pianco-02', 'music-pianco-03', 'music-pianco-04']);
   });
 
   function montar() {
@@ -37,7 +37,7 @@ describe('I-TELA-TRILHA-SONORA', () => {
     };
     const lacos: TocadorDeLaco = { tocar: (id) => { log.push(`laco ${id}`); }, parar: (id) => { log.push(`parar-laco ${id}`); } };
     const dados: DadosDoFundo = { ...som, musica: { ...som.musica, transicaoSegundos: 1 } } as DadosDoFundo;
-    const disponiveis = new Set(['music-pianco-01', 'music-pianco-02', 'music-pianco-03', 'music-combat']);
+    const disponiveis = new Set(['music-pianco-01', 'music-pianco-02', 'music-pianco-03', 'music-pianco-04', 'music-combat']);
     const fundo = criarFundoSonoro({ dados, disponiveis, tocador: lacos, volume: () => 1, pedir: () => undefined, tickMs: 100, tocadorDaTrilha: trilha });
     const estado = createInitialState(1);
     let ms = 0;
@@ -60,6 +60,9 @@ describe('I-TELA-TRILHA-SONORA', () => {
     quadro();
     expect(trilhaDoLog().at(-1)).toBe('tocar music-pianco-03 1.00');
     terminar('music-pianco-03');
+    quadro();
+    expect(trilhaDoLog().at(-1)).toBe('tocar music-pianco-04 1.00');
+    terminar('music-pianco-04');
     quadro();
     expect(trilhaDoLog().at(-1)).toBe('tocar music-pianco-01 1.00');
     // o fim de uma faixa que nao e a da vez nao mexe
