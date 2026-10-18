@@ -18,6 +18,6 @@
     "respiracao_n_do_site": { "arquivo": "idle_n.png", "asset_id": "fc1fa8d4-5d78-416c-b400-bd4f4f943e11", "feito_por": "operador (site)", "nota": "nao usada: o parado de todas as direcoes sai da vista em pe com o tronco subindo 1 px" }
   },
   "creditos_gastos_nesta_sessao": 127,
-  "montagem": "tools/serf-spritecook.py (andar 8 quadros e parado 4 quadros, 5 direcoes; altura 79 px; pe em y=91). O atlas de antes fica em antes/.",
+  "montagem": "tools/serf-spritecook.py (andar 8 quadros e parado 4 quadros, 5 direcoes; altura 90 px (ajustada de 79, que ficava pequeno ao lado do obreiro de 82); pe em y=91). O atlas de antes fica em antes/.",
   "pendente": "carregando e morrer continuam do serf antigo (PixelLab/pixel art); as direcoes oeste, sudoeste e noroeste o desenho espelha"
 }
