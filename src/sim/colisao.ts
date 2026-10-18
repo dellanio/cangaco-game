@@ -508,19 +508,6 @@ export function comPassoComecadoTerminado(state: GameState, antes: Unidade, dado
   return { ...state, unidades: { ...state.unidades, porId: { ...state.unidades.porId, [u.id]: termina } } };
 }
 
-/** D-MOVIMENTO-01c (empilhamento de fora do passo) — contadores da porta, FORA do estado (o molde de `estatisticasDeBusca` do A*):
- *  medida da sessao, nunca regra. `saidas` e quem ganhou `saindo`; `somaDeEspera` e
- *  `maiorEspera` em ticks; `noTeto` e quem esperou ate o teto (e ganhou a prioridade). */
-const porta = { saidas: 0, somaDeEspera: 0, maiorEspera: 0, noTeto: 0 };
-export function estatisticasDaPorta(): Readonly<typeof porta> {
-  return { ...porta };
-}
-export function zerarEstatisticasDaPorta(): void {
-  porta.saidas = 0;
-  porta.somaDeEspera = 0;
-  porta.maiorEspera = 0;
-  porta.noTeto = 0;
-}
 
 /**
  * D-MOVIMENTO-01c (empilhamento de fora do passo) — a PORTA (o `GoInOut` do KaM: quem sai de casa espera a porta vagar). Roda depois
@@ -534,7 +521,6 @@ export function zerarEstatisticasDaPorta(): void {
 export function sistemaDaPorta(antes: GameState, depois: GameState, dados: GameData): GameState {
   if (!colisaoCivilLigada(dados)) return depois;
   let atual = depois;
-  const teto = dados.movimento.colisaoCivil.ticksPrioridadeDaPorta;
   for (const id of depois.unidades.ordem) {
     const u = atual.unidades.porId[id];
     if (u === undefined || classeDaUnidade(u.tipo, dados) !== 'civil') continue;
@@ -544,19 +530,12 @@ export function sistemaDaPorta(antes: GameState, depois: GameState, dados: GameD
       const espera = u.saindo + 1;
       // D-MOVIMENTO-01j — sem saida forcada: espera o tile vagar. No teto ganha a prioridade
       // (`portaTemPrioridade`): ninguem mais larga para ali, e o ocupante sai
-      if (ocupantes.length === 0) {
-        porta.somaDeEspera += u.saindo;
-        porta.maiorEspera = Math.max(porta.maiorEspera, u.saindo);
-        if (u.saindo >= teto) porta.noTeto += 1;
-        novo = semMarcas(u);
-      } else novo = { ...u, saindo: espera };
+      if (ocupantes.length === 0) novo = semMarcas(u);
+      else novo = { ...u, saindo: espera };
     } else {
       const eraAntes = antes.unidades.porId[id];
       const saiu = eraAntes === undefined || (POSICAO_DO_ESTADO[eraAntes.fsm] === 'dentro' && ocupaTile(u));
-      if (saiu && ocupaTile(u) && ocupantes.length > 0) {
-        porta.saidas += 1;
-        novo = { ...u, saindo: 0 };
-      }
+      if (saiu && ocupaTile(u) && ocupantes.length > 0) novo = { ...u, saindo: 0 };
     }
     if (novo !== null) atual = { ...atual, unidades: { ...atual.unidades, porId: { ...atual.unidades.porId, [id]: novo } } };
   }

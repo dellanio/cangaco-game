@@ -16,7 +16,6 @@ import { NIVEL_PADRAO } from './sim/ia';
 
 /** Os campos do relato, na ordem em que a tela os anuncia. Nenhum outro. */
 export const CAMPOS_DO_RELATO = ['save', 'commit', 'nivel', 'texto'] as const;
-export type CampoDoRelato = (typeof CAMPOS_DO_RELATO)[number];
 
 export interface Relato {
   /** O save de sempre (`salvar`). */

@@ -278,10 +278,6 @@ button[aria-disabled="true"] {
  content: ''; width: 25px; height: 25px; display: block;
  background: transparent center / contain no-repeat;
 }
-#abas button[data-aba="construir"]::before { background-image: url('../../assets/sprites/ui/tab-construir-premium.png'); }
-#abas button[data-aba="distribuicao"]::before { background-image: url('../../assets/sprites/ui/tab-distribuicao-premium.png'); }
-#abas button[data-aba="estatisticas"]::before { background-image: url('../../assets/sprites/ui/tab-estatisticas-premium.png'); }
-#abas button[data-aba="opcoes"]::before { background-image: url('../../assets/sprites/ui/tab-opcoes-premium.png'); }
 #abas button[aria-pressed="true"] {
   background: transparent url('../../assets/sprites/ui/tab-active.png') center / 100% 100% no-repeat;
   box-shadow: inset 0 -2px 0 var(--terracota);
@@ -785,10 +781,6 @@ body:not([data-corpo="opcoes"]) #opcoes { display: none; }
   height: 38px;
   background: transparent center / contain no-repeat;
 }
-#abas button[data-aba="construir"]::before { background-image: url('../../assets/sprites/ui/tab-construir-premium.png'); }
-#abas button[data-aba="distribuicao"]::before { background-image: url('../../assets/sprites/ui/tab-distribuicao-premium.png'); }
-#abas button[data-aba="estatisticas"]::before { background-image: url('../../assets/sprites/ui/tab-estatisticas-premium.png'); }
-#abas button[data-aba="opcoes"]::before { background-image: url('../../assets/sprites/ui/tab-opcoes-premium.png'); }
 #abas button:hover:not([aria-disabled="true"]) { border-color: #8c4a25; }
 #abas button[aria-pressed="true"] {
   background: var(--terracota);
@@ -796,7 +788,6 @@ body:not([data-corpo="opcoes"]) #opcoes { display: none; }
   box-shadow: inset 0 0 0 1px var(--tinta);
 }
 #abas button[aria-disabled="true"] { opacity: 1; background: var(--papel); }
-#abas button[aria-disabled="true"]::before { opacity: 0.35; }
 #abas button[aria-disabled="true"]:hover { border-color: transparent; }
 
 /* Estatísticas recebe a informação que antes disputava atenção com a grade. */
@@ -1279,7 +1270,7 @@ body.mirando-conversao #jogo canvas { cursor: crosshair; }
 #painel-predio .barra-da-agua > div { height: 100%; background: #4aa3df; }
 #painel-predio .linha.irrigada { color: #2e6f9e; font-weight: bold; }
 
-/* I-TELA-PREMIUM-PROTOTIPO (P1) — o visual premium, so com `?premium` (body.premium). A barra de baixo da tropa, escura,
+/* I-TELA-PREMIUM-PROTOTIPO (P1) — o visual premium (body.premium), ligado por padrao desde a I-TELA-PREMIUM-LIGADO-POR-PADRAO. A barra de baixo da tropa, escura,
    com os retratos e os comandos; a faixa de recursos do alto maior. Sem a classe, nada daqui vale. */
 #barra-da-tropa { display: none; }
 body.premium #barra-da-tropa:not([hidden]) {

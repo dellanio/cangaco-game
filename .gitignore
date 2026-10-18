@@ -10,7 +10,6 @@ STEER.md
 .serena
 .verify-ok
 AGENT_STOP
-STEER.md
 
 # --- Build e Execução (Vite / Node / TypeScript) ---
 node_modules/
@@ -25,10 +24,11 @@ dist/
 ms-playwright/
 
 # Renders, comparacoes e cenas descartaveis do pipeline Blender.
-/tmp/blender/
+/tmp/
 
 # Estado local do Codex e bytecode transitório do Blender/Python.
 /.codex/
+/.codex-remote-attachments/
 /tools/blender/__pycache__/
 .playwright/
 

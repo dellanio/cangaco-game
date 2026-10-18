@@ -44,9 +44,6 @@ export function ehPredioDeContratoCompleto(p: Predio | undefined, dados: GameDat
   return p !== undefined && p.estado === 'completo' && dados.unidades.mercenarios.tipos.some((t) => contratanteDoTipo(t) === p.tipo);
 }
 
-export const ehPrefeituraCompleta = (p: Predio | undefined): p is PredioCompleto =>
-  p !== undefined && p.estado === 'completo' && p.tipo === ID_DA_PREFEITURA;
-
 /** O ouro que o predio de contrato quer TER na entrada: o custo do mais caro que ele contrata, lido
  *  do dado (decisao do operador, 2026-09-27, para a Prefeitura). Com ele, qualquer tipo cabe. */
 export function alvoDeOuroDoContrato(tipoDoPredio: string, dados: GameData = gameData): number {

@@ -21,19 +21,6 @@ export function arvoreNaTela(quantidade: number, rendimento: number, aCaminho: n
   return { tipo: 'caida', troncos: Math.min(rendimento, naArvore) };
 }
 
-/** Quantos lenhadores voltam para casa com um tronco desta arvore (o tile em `gx,gy`). */
-export function troncosACaminho(estado: GameState, chave: string): number {
-  let n = 0;
-  for (const id of estado.unidades.ordem) {
-    const u = estado.unidades.porId[id];
-    if (u === undefined || u.fsm !== 'voltando' || u.fsmData.tarefa === undefined) continue;
-    const t = estado.jobs.tarefas.porId[u.fsmData.tarefa];
-    if (t?.tipo === 'colher' && 'origemTile' in t && `${t.origemTile.gx},${t.origemTile.gy}` === chave
-      && estado.recursos[chave]?.tipo === 'tree') n++;
-  }
-  return n;
-}
-
 /** O tile da arvore que o lenhador esta cortando, ou `null`. */
 export function arvoreQueCorta(estado: GameState, u: Pick<Unidade, 'tipo' | 'fsm' | 'fsmData'>): { readonly gx: number; readonly gy: number } | null {
   if (u.fsm !== 'colhendo' || u.fsmData.tarefa === undefined) return null;

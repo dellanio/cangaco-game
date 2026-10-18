@@ -108,9 +108,3 @@ export function refeicoesGarantidas(
   return maximo;
 }
 
-/** Se ha o que comer nesta Bodega. O predicado do gerador (F20b, D4). */
-export function temComidaNaBodega(
-  state: GameState, predioId: string, dados: GameData = gameData,
-): boolean {
-  return comidasNaBodega(state, predioId, dados).length > 0;
-}

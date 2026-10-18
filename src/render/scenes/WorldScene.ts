@@ -280,7 +280,7 @@ export class WorldScene extends Phaser.Scene {
   private vegetacaoNova = true;
   private readonly ultimoTickDaVegetacao = new Map<string, number>();
   private arvoresNaVista: Array<readonly [string, Phaser.GameObjects.Image]> = [];
-  /** I-TELA-PREMIUM-PROTOTIPO — as sombras de contato e a gradacao, so com `?premium`. */
+  /** I-TELA-PREMIUM-PROTOTIPO — as sombras de contato e a gradacao, ligadas por padrao (I-TELA-PREMIUM-LIGADO-POR-PADRAO; `?semPremium` desliga). */
   private sombrasDeContato: SombrasDeContato | null = null;
   private gradacaoDeCor = false;
   /** D-TELA-LUZ-RELEVO — a luz do relevo, ou `null` com ele desligado (o padrao): todo gancho e `luz?.`. */
@@ -552,7 +552,7 @@ export class WorldScene extends Phaser.Scene {
 
     const camera = this.cameras.main;
     camera.setBounds(0, 0, larguraPx, alturaPx);
-    // I-TELA-PREMIUM-PROTOTIPO: so com `?premium`; sem ele, nada nasce
+    // I-TELA-PREMIUM-PROTOTIPO: por padrao (I-TELA-PREMIUM-LIGADO-POR-PADRAO); com `?semPremium`, nada nasce
     if (visualPremium(window.location.search)) {
       this.sombrasDeContato = ligarSombrasDeContato(this);
       this.gradacaoDeCor = ligarGradacaoDeCor(camera);

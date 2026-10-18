@@ -1,4 +1,4 @@
-import type { Predio, PredioCompleto } from './state';
+import type { Predio } from './state';
 
 /**
  * F16c — os derivados puros de PAUSAR um predio. Nenhum estado muda aqui; quem
@@ -31,7 +31,3 @@ export function motivoDaRecusaDePausa(
   return null;
 }
 
-/** O predio esta pausado? Falso para obra, que nao tem o campo. */
-export function predioPausado(predio: Predio | undefined): predio is PredioCompleto {
-  return predio !== undefined && predio.estado === 'completo' && predio.pausado;
-}

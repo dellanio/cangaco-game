@@ -330,7 +330,7 @@ export function iniciarPartida(
   const painelGrupo = montarPainelGrupo(selecaoMilitar, (comando) => {
     enviar(comando);
   }, soldadosDoJogador, gameData);
-  // I-TELA-PREMIUM-PROTOTIPO: a barra de baixo da tropa, so com `?premium`
+  // I-TELA-PREMIUM-PROTOTIPO: a barra de baixo da tropa, ligada por padrao desde a I-TELA-PREMIUM-LIGADO-POR-PADRAO (`?semPremium` desliga)
   const premium = visualPremium(window.location.search);
   document.body.classList.toggle('premium', premium);
   const barraDaTropa = premium ? montarBarraDaTropa(selecaoMilitar, soldadosDoJogador, gameData, urlsDeSprites) : null;

@@ -1,7 +1,7 @@
 /**
  * I-TELA-PREMIUM-PROTOTIPO (P2, plano docs/planos/2026-10-16-migracao-visual-premium.md, Fase 0) — a luz do visual
- * premium, so com `?premium` na URL: uma sombra de contato sob cada objeto de pe no chao (predio, arvore,
- * animal, unidade) e a gradacao de cor quente com vinheta na camera. Sem `?premium`, nada daqui roda.
+ * premium, ligado por padrao (I-TELA-PREMIUM-LIGADO-POR-PADRAO; `?semPremium` desliga): uma sombra de contato sob cada objeto de pe no chao (predio, arvore,
+ * animal, unidade) e a gradacao de cor quente com vinheta na camera. Com `?semPremium`, nada daqui roda.
  *
  * A sombra e de contato (o objeto "assentado"), e nao projetada: a luz do projeto e de cima, levemente do sul
  * (decisao de 2026-10-01), e uma sombra longa lateral contrariaria a arte. Ela acompanha o objeto a cada quadro, e o
