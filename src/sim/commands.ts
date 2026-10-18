@@ -316,3 +316,10 @@ export type Command =
       readonly predio: string;
       readonly tipo: string;
     };
+
+/**
+ * J-SAVE-LADO-DO-COMANDO — o comando com o lado do AUTOR. Sem `lado`, vale o `LADO_DO_JOGADOR` (o padrao do
+ * solo: todo teste e todo codigo de antes continuam como estao). Quem carimba e a sessao (`src/sessao.ts`);
+ * a sim so deixa um lado mexer no que e dele (`sim/posse.ts`).
+ */
+export type ComandoComLado = Command & { readonly lado?: number };

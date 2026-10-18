@@ -58,7 +58,7 @@ describe('BUG-P — quem vai lutar revida o inimigo encostado', () => {
     s = step(s, [{ type: 'AttackBuilding', unidades: ['m'], predio: 'p1' }], gameData);
     expect(['indo_atacar', 'atacando']).toContain(s.unidades.porId['m']?.fsm);
     // o guarda encosta no atacante
-    s = step(s, [{ type: 'AttackUnit', unidades: ['g'], alvo: 'm' }], gameData);
+    s = step(s, [{ type: 'AttackUnit', unidades: ['g'], alvo: 'm', lado: IA }], gameData);
     let revidou = false;
     for (let t = 0; t < 300 && !revidou; t++) {
       s = step(s, [], gameData);

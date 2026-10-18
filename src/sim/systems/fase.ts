@@ -13,7 +13,6 @@
  */
 import type { GameData, ObjetivoDaFaseData } from '../data/types';
 import type { EstadoDaFase, GameEvent, GameState, Unidade } from '../state';
-import { LADO_DO_JOGADOR } from '../state';
 import { classeDaUnidade, condicaoCheiaDoTipo } from '../condicao';
 import { faseDaCampanha, tilesParaNascer } from '../fase';
 import { alvoDoAtaque } from './ia';
@@ -40,12 +39,19 @@ const militaresDoLado = (s: GameState, lado: number, dados: GameData): Unidade[]
 const cheb = (a: { gx: number; gy: number }, b: { gx: number; gy: number }): number =>
   Math.max(Math.abs(a.gx - b.gx), Math.abs(a.gy - b.gy));
 
+/** A campanha e de um jogador so: o lado dele e o primeiro lado humano do estado. */
+function ladoDoJogadorDaFase(s: GameState): number {
+  const lado = s.ladosHumanos[0];
+  if (lado === undefined) throw new Error('fase: a partida nao tem lado humano');
+  return lado;
+}
+
 /** O `capturar` vale NESTE tick: uma tropa do jogador a ate `raio_tiles` da unidade-alvo, e nenhum
  *  militar do lado dela (alem dela) a ate `raioDaEscolta_tiles`. */
 function capturandoAgora(s: GameState, o: ObjetivoDaFaseData, dados: GameData): boolean {
   const lado = o.lado ?? -1;
   const { raio_tiles, raioDaEscolta_tiles } = dados.campanha.captura;
-  const meus = militaresDoLado(s, LADO_DO_JOGADOR, dados);
+  const meus = s.ladosHumanos.flatMap((l) => militaresDoLado(s, l, dados));
   const escolta = militaresDoLado(s, lado, dados);
   return vivas(s).some((alvo) => alvo.lado === lado && alvo.tipo === o.unidade
     && meus.some((m) => cheb(m, alvo) <= raio_tiles)
@@ -54,7 +60,7 @@ function capturandoAgora(s: GameState, o: ObjetivoDaFaseData, dados: GameData): 
 
 /** O `manter` vale NESTE tick: todos os tipos listados de pe para o lado. */
 const mantendoAgora = (s: GameState, o: ObjetivoDaFaseData): boolean => {
-  const tipos = tiposDePe(s, o.lado ?? LADO_DO_JOGADOR);
+  const tipos = tiposDePe(s, o.lado ?? ladoDoJogadorDaFase(s));
   return (o.predios ?? []).every((t) => tipos.has(t));
 };
 
@@ -138,7 +144,7 @@ function vitoriaVale(s: GameState, o: ObjetivoDaFaseData, i: number, f: EstadoDa
 
 /** Um objetivo de DERROTA vale no estado, no tick `tick`. */
 function derrotaVale(s: GameState, o: ObjetivoDaFaseData, f: EstadoDaFase, tick: number, dados: GameData): boolean {
-  const lado = o.lado ?? LADO_DO_JOGADOR;
+  const lado = o.lado ?? ladoDoJogadorDaFase(s);
   switch (o.tipo) {
     case 'perder':
       if (o.alvo === 'tropas') return militaresDoLado(s, lado, dados).length === 0;

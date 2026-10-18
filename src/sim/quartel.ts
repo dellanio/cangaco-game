@@ -4,7 +4,7 @@
  * o alistamento do recruta e o comando perguntam AQUI.
  */
 import type { GameState, Predio, PredioCompleto } from './state';
-import { ID_DO_QUARTEL, LADO_DO_JOGADOR } from './state';
+import { ID_DO_QUARTEL } from './state';
 import { trancadoNaFase } from './fase';
 import type { GameData } from './data/types';
 import { gameData } from './data';
@@ -57,7 +57,7 @@ export function motivoDaRecusaDeSoldado(
   if (!ehQuartelCompleto(quartel)) return 'predio-nao-e-quartel';
   const requisitos = requisitosDoTipo(tipo, dados);
   if (requisitos === null) return 'tipo-desconhecido';
-  if (quartel.lado === LADO_DO_JOGADOR && trancadoNaFase(state, tipo, 'tropas', dados)) return 'fase-trancada';
+  if (state.ladosHumanos.includes(quartel.lado) && trancadoNaFase(state, tipo, 'tropas', dados)) return 'fase-trancada';
   if (requisitos.some((m) => (quartel.estoque.entrada[m] ?? 0) < 1)) return 'sem-requisito';
   if (recrutasNoQuartel(quartel) < 1) return 'sem-recruta';
   return null;

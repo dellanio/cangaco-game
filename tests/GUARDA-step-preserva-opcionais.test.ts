@@ -41,6 +41,8 @@ const OPCIONAIS_DO_ESTADO = {
   distribuicao: 'persiste',
   // F-TERRENO-NEVOA-DESCOBERTO: monotonico, nenhum tick o apaga
   descoberto: 'persiste',
+  // J-SAVE-LADO-DO-COMANDO: o dono de um tile de rua/rocado de outro lado; nenhum tick o apaga
+  donoDoTile: 'persiste',
 } as const satisfies Record<ChavesOpcionais<GameState>, Regime>;
 
 const OPCIONAIS_DO_PREDIO = {
@@ -122,6 +124,7 @@ function estadoCheio(): { readonly state: Required<GameState>; readonly ids: Rea
     avisoDaTropaComFome: { [String(LADO_DO_JOGADOR)]: comLimite.tick },
     distribuicao: comLimite.distribuicao,
     descoberto: base.descoberto,
+    donoDoTile: { '3,3': LADO_DO_JOGADOR + 2 },
     partida: { fim: 'vitoria', tick: comLimite.tick },
     projeteis: [{
       projetil: 'arrow',

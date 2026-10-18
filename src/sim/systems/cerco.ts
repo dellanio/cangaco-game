@@ -73,7 +73,7 @@ export function motivoDaRecusaDeAtaque(
     if (u.lado === predio.lado) return { motivo: 'predio-do-proprio-lado', unidade: id };
   }
   // F-COMBATE-ALVO-NA-VISTA: por ultimo, para as recusas de antes continuarem com o motivo delas
-  if (ordemDoJogadorSemVista(state, comando.unidades, () => predioNaVista(state, comando.predio, dados))) {
+  if (ordemDoJogadorSemVista(state, comando.unidades, (lado) => predioNaVista(state, comando.predio, dados, lado))) {
     return { motivo: 'alvo-fora-da-vista', unidade: null };
   }
   return null;

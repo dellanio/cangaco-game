@@ -1,5 +1,6 @@
 import type { Command } from '../commands';
 import type { GameEvent, GameState } from '../state';
+import { comDonoDoTile, semDonoDoTile } from '../state';
 import type { GameData } from '../data/types';
 import { canPlowField } from '../campos';
 import { chaveDeTile } from '../estradas';
@@ -24,7 +25,7 @@ interface Resultado {
  * nao tem `break` — todo tile novo sai daqui com a tarefa dele. O remendo do
  * `gerarTarefas` cobre so o que CAI depois.
  */
-export function aplicarPlowField(state: GameState, comando: PlowField, dados: GameData): Resultado {
+export function aplicarPlowField(state: GameState, comando: PlowField, lado: number, dados: GameData): Resultado {
   const resposta = canPlowField(state, comando.recurso, comando.tiles, dados);
   if (!resposta.ok) {
     return {
@@ -36,7 +37,8 @@ export function aplicarPlowField(state: GameState, comando: PlowField, dados: Ga
 
   const camposPlanejados: Record<string, string> = { ...state.camposPlanejados };
   for (const tile of resposta.novos) camposPlanejados[chaveDeTile(tile)] = comando.recurso;
-  let atual: GameState = { ...state, camposPlanejados };
+  // J-SAVE-LADO-DO-COMANDO (R3): o rocado desenhado guarda quem o pediu
+  let atual: GameState = comDonoDoTile({ ...state, camposPlanejados }, resposta.novos.map(chaveDeTile), lado);
   for (const tile of resposta.novos) {
     atual = criarTarefaDeAradura(atual, tile, comando.recurso).state;
   }
@@ -71,5 +73,5 @@ export function aplicarUnplanField(state: GameState, comando: UnplanField): Resu
   for (const [chave, recurso] of Object.entries(state.camposPlanejados)) {
     if (!apagados.has(chave)) camposPlanejados[chave] = recurso;
   }
-  return { state: { ...state, camposPlanejados }, events: [] };
+  return { state: semDonoDoTile({ ...state, camposPlanejados }, apagados), events: [] };
 }

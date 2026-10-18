@@ -44,8 +44,12 @@ import { gameData } from './data';
  * - 4: F-CERCO-b. `PredioCompleto.reparo` nasceu, obrigatorio e desligado. A versao 3
  *    e migrada (`migrarDaVersao3`: `reparo: false` em todo completo), e a 2 passa
  *    pela 3 antes — cada migracao conhece so a versao seguinte.
+ * - 5: J-SAVE-LADO-DO-COMANDO. `GameState.ladosHumanos` nasceu, obrigatorio (os lados que um humano controla;
+ *    a nevoa calcula visao por lado), e `donoDoTile` (opcional: ausente = do jogador). A versao 4 e migrada
+ *    (`migrarDaVersao4`: `ladosHumanos: [LADO_DO_JOGADOR]`; rua e rocado ficam sem dono = do jogador), e a 3 e a 2
+ *    passam pela 4 antes.
  */
-export const VERSAO_DO_SAVE = 4;
+export const VERSAO_DO_SAVE = 5;
 
 export interface Save {
   readonly versao: number;
@@ -139,7 +143,13 @@ function migrarDaVersao3(estado: GameState): GameState {
 
 /** Versao antiga que ainda se le, e o passo que a traz para `VERSAO_DO_SAVE`. A 2 passa
  *  pela 3: cada migracao conhece so a versao seguinte. */
+/** 4 -> 5 (J-SAVE-LADO-DO-COMANDO): o solo tem um lado humano, o do jogador. */
+function migrarDaVersao4(estado: GameState): GameState {
+  return { ...estado, ladosHumanos: [LADO_DO_JOGADOR] };
+}
+
 const MIGRACOES: Readonly<Record<string, (estado: GameState) => GameState>> = {
-  '2': (estado) => migrarDaVersao3(migrarDaVersao2(estado)),
-  '3': migrarDaVersao3,
+  '2': (estado) => migrarDaVersao4(migrarDaVersao3(migrarDaVersao2(estado))),
+  '3': (estado) => migrarDaVersao4(migrarDaVersao3(estado)),
+  '4': migrarDaVersao4,
 };

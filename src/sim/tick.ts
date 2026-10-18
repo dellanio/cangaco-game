@@ -1,5 +1,5 @@
 import { recusaNaPaz } from './paz';
-import type { Command } from './commands';
+import type { ComandoComLado } from './commands';
 import type { GameEvent, GameState } from './state';
 import { avisosDaTropaComFome } from './condicao';
 import { eventoDaEstacao } from './clima';
@@ -25,6 +25,8 @@ import { sistemaDaTorre } from './systems/torre';
 import { sistemaDaIA } from './systems/ia';
 import { sistemaDaFase } from './systems/fase';
 import { resultadoDaPartida } from './partida';
+import { verificarPosse } from './posse';
+import { LADO_DO_JOGADOR } from './state';
 import { avancarNevoa } from './nevoa';
 import { aplicarSetTrade, sistemaDaFeira } from './systems/feira';
 import { aplicarHireMercenary } from './systems/prefeitura';
@@ -55,34 +57,43 @@ import { sistemaDosSerfs } from './systems/serfs';
  * que nenhum numero foi digitado em `sim/` trocando o dado.
  */
 export function step(
-  state: GameState, commands: readonly Command[], dados: GameData = gameData,
+  state: GameState, commands: readonly ComandoComLado[], dados: GameData = gameData,
 ): GameState {
   const tick = state.tick + 1;
   const events: GameEvent[] = [{ type: 'tick-advanced', tick }];
 
   let atual = state;
-  for (const command of commands) {
-    // C-IA-03b: em paz, ordem de exercito e treino no quartel sao recusados (sim/paz.ts)
-    const naPaz = recusaNaPaz(atual, command);
+  for (const comandoCru of commands) {
+    // C-IA-03b: em paz, ordem de exercito e treino no quartel sao recusados (sim/paz.ts). Antes da posse, como
+    // sempre foi: a recusa por paz vale para qualquer autor, e o motivo dela e o que o jogador le.
+    const naPaz = recusaNaPaz(atual, comandoCru);
     if (naPaz !== null) {
       events.push(naPaz);
       continue;
     }
+    // J-SAVE-LADO-DO-COMANDO (R1): sem `lado`, vale o do jogador. A posse (R2) tira o que e de outro lado
+    const lado = comandoCru.lado ?? LADO_DO_JOGADOR;
+    const posse = verificarPosse(atual, comandoCru, lado);
+    if (!posse.ok) {
+      events.push(posse.evento);
+      continue;
+    }
+    const command = posse.comando;
     switch (command.type) {
       case 'PlaceBlueprint': {
-        const resultado = aplicarPlaceBlueprint(atual, command, dados);
+        const resultado = aplicarPlaceBlueprint(atual, command, lado, dados);
         atual = resultado.state;
         events.push(...resultado.events);
         break;
       }
       case 'PlaceRoad': {
-        const resultado = aplicarPlaceRoad(atual, command, dados);
+        const resultado = aplicarPlaceRoad(atual, command, lado, dados);
         atual = resultado.state;
         events.push(...resultado.events);
         break;
       }
       case 'PlowField': {
-        const resultado = aplicarPlowField(atual, command, dados);
+        const resultado = aplicarPlowField(atual, command, lado, dados);
         atual = resultado.state;
         events.push(...resultado.events);
         break;
@@ -94,7 +105,7 @@ export function step(
         break;
       }
       case 'DemolishRoad': {
-        const resultado = aplicarDemolishRoad(atual, command, dados);
+        const resultado = aplicarDemolishRoad(atual, command, lado, dados);
         atual = resultado.state;
         events.push(...resultado.events);
         break;
@@ -197,7 +208,7 @@ export function step(
         break;
       }
       case 'SetWareDistribution': {
-        const resultado = aplicarSetWareDistribution(atual, command, dados);
+        const resultado = aplicarSetWareDistribution(atual, command, lado, dados);
         atual = resultado.state;
         events.push(...resultado.events);
         break;
@@ -337,6 +348,9 @@ export function step(
     // F18h: o canteiro do campo. Ele muda em `PlowField` (comando) e na aradura
     // (sistema dos laborers); aqui so atravessa, como o da estrada.
     camposPlanejados: atual.camposPlanejados,
+    // J-SAVE-LADO-DO-COMANDO: os lados humanos atravessam; o dono do tile so quando ha algum de outro lado
+    ladosHumanos: atual.ladosHumanos,
+    ...(atual.donoDoTile === undefined ? {} : { donoDoTile: atual.donoDoTile }),
     jobs: atual.jobs,
     treino: atual.treino,
     // F-T2a: a colheita ja aconteceu dentro dos sistemas (quem colhe e o

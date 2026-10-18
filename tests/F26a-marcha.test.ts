@@ -13,6 +13,7 @@ import { gameData } from '../src/sim/data';
 import { completarObra, createInitialState, LADO_DO_JOGADOR } from '../src/sim/state';
 import type { GameState, Predio, Unidade } from '../src/sim/state';
 import { step } from '../src/sim/tick';
+import { aplicarMoveUnits } from '../src/sim/systems/marcha';
 import type { Command } from '../src/sim/commands';
 import { tileAndavel } from '../src/sim/pathfinding';
 import { canPlace } from '../src/sim/placement';
@@ -94,20 +95,11 @@ describe('F26a — a ordem de mover a tropa', () => {
   it('recusas com motivo, e o estado fica igual', () => {
     const s0 = comSoldados(comSoldados(createInitialState(1), 1), 0);
     const civil = s0.unidades.ordem.find((id) => s0.unidades.porId[id]?.tipo === 'serf') as string;
-    const inimigo = comSoldados(s0, 1, LADO_DO_JOGADOR + 1);
-    const inimigoComAmigo: GameState = {
-      ...inimigo,
-      unidades: {
-        porId: { ...inimigo.unidades.porId, amigo: { ...(s0.unidades.porId['sold1'] as Unidade), id: 'amigo' } },
-        ordem: [...inimigo.unidades.ordem, 'amigo'],
-      },
-    };
     const agua = { gx: -1, gy: -1 };
     const casos: [GameState, Command, string][] = [
       [s0, mover([], destino.gx, destino.gy), 'sem-unidades'],
       [s0, mover(['fantasma'], destino.gx, destino.gy), 'unidade-inexistente'],
       [s0, mover([civil], destino.gx, destino.gy), 'unidade-nao-militar'],
-      [inimigoComAmigo, mover(['amigo', 'sold1'], destino.gx, destino.gy), 'lados-diferentes'],
       [s0, mover(['sold1'], agua.gx, agua.gy), 'destino-inandavel'],
     ];
     for (const [s, cmd, motivo] of casos) {
@@ -115,6 +107,23 @@ describe('F26a — a ordem de mover a tropa', () => {
       expect(r.events.find((e) => e.type === 'command-rejected'), motivo).toMatchObject({ command: 'MoveUnits', motivo });
       expect(salvar({ ...r, events: [] })).toBe(salvar({ ...step(s, [], gameData), events: [] }));
     }
+  });
+
+  it('lados-diferentes: a rede de seguranca do aplicador; pelo step a posse tira a alheia (J-SAVE-LADO-DO-COMANDO)', () => {
+    const inimigo = comSoldados(createInitialState(1), 1, LADO_DO_JOGADOR + 1);
+    const s = {
+      ...inimigo,
+      unidades: {
+        porId: { ...inimigo.unidades.porId, amigo: { ...(inimigo.unidades.porId['sold1'] as Unidade), id: 'amigo', lado: LADO_DO_JOGADOR } },
+        ordem: [...inimigo.unidades.ordem, 'amigo'],
+      },
+    };
+    const direto = aplicarMoveUnits(s, mover(['amigo', 'sold1'], destino.gx, destino.gy) as never, gameData);
+    expect(direto.events.find((e) => e.type === 'command-rejected')).toMatchObject({ command: 'MoveUnits', motivo: 'lados-diferentes' });
+    expect(direto.state).toBe(s);
+    // pelo step o autor (o jogador) so manda o que e dele: o 'sold1' alheio sai da lista
+    const r = step(s, [mover(['amigo', 'sold1'], destino.gx, destino.gy)], gameData);
+    expect(r.events.find((e) => e.type === 'command-rejected')).toBeUndefined();
   });
 
   it('a mesma corrida duas vezes da o mesmo estado', () => {

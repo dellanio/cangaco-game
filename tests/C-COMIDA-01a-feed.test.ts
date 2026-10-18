@@ -14,6 +14,7 @@ import { gameData } from '../src/sim/data';
 import { createInitialState, LADO_DO_JOGADOR } from '../src/sim/state';
 import type { GameState, Unidade } from '../src/sim/state';
 import { step } from '../src/sim/tick';
+import { aplicarFeedUnits } from '../src/sim/systems/alimentar';
 import type { Command } from '../src/sim/commands';
 import { condicaoCheiaDoTipo } from '../src/sim/condicao';
 import { importanciaDoTipo } from '../src/sim/jobs';
@@ -74,7 +75,6 @@ describe('C-COMIDA-01a — o Feed marca o pedido de comida', () => {
       [feed(), 'sem-unidades'],
       [feed('a', 'fantasma'), 'unidade-inexistente'],
       [feed('a', serf), 'unidade-nao-militar'],
-      [feed('a', 'x'), 'lados-diferentes'],
       [feed('b'), 'sem-fome'],
     ];
     const semComando = salvar({ ...step(s0, [], gameData), events: [] });
@@ -83,6 +83,17 @@ describe('C-COMIDA-01a — o Feed marca o pedido de comida', () => {
       expect(r.events.find((e) => e.type === 'command-rejected'), motivo).toMatchObject({ command: 'FeedUnits', motivo });
       expect(salvar({ ...r, events: [] })).toBe(semComando);
     }
+  });
+
+  it('lados-diferentes: a rede de seguranca do aplicador; pelo step a posse tira a unidade alheia (J-SAVE-LADO-DO-COMANDO)', () => {
+    const s0 = com(soldado('a', 0.4), soldado('x', 0.4, 'militia', LADO_DO_JOGADOR + 1, 2));
+    const direto = aplicarFeedUnits(s0, feed('a', 'x') as never, gameData);
+    expect(direto.events.find((e) => e.type === 'command-rejected')).toMatchObject({ command: 'FeedUnits', motivo: 'lados-diferentes' });
+    expect(direto.state).toBe(s0);
+    // pelo step o autor so alimenta o que e dele: o 'x' alheio sai da lista e o pedido do 'a' passa
+    const r = step(s0, [feed('a', 'x')], gameData);
+    expect(r.unidades.porId['a']?.pedidoDeComida).toBe(true);
+    expect(r.unidades.porId['x']?.pedidoDeComida).toBeUndefined();
   });
 
   it('o resumo do grupo: por tipo, a condicao do mais faminto e quantos esperam comida', () => {

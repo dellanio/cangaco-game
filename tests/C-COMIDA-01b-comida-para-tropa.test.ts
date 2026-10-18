@@ -197,7 +197,7 @@ describe('C-COMIDA-01b — a comida vai ate a tropa', () => {
     });
 
     it('so ha armazem de OUTRO lado: nao cria tarefa', () => {
-      const s = step(com(soldado('x', 30, 38, 0.4, LADO_DO_JOGADOR + 1)), [feed('x')], gameData);
+      const s = step(com(soldado('x', 30, 38, 0.4, LADO_DO_JOGADOR + 1)), [{ ...feed('x'), lado: LADO_DO_JOGADOR + 1 }], gameData);
       expect(s.unidades.porId['x']?.pedidoDeComida).toBe(true);
       expect(tarefasDaTropa(step(s, [], gameData), 'x')).toEqual([]);
     });

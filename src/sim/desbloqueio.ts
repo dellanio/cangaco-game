@@ -1,5 +1,4 @@
 import type { GameEvent, GameState } from './state';
-import { LADO_DO_JOGADOR } from './state';
 import type { GameData } from './data/types';
 import { gameData } from './data';
 
@@ -62,8 +61,8 @@ export function registrarConclusoes(
     // jogador; o quartel da IA de pe nao libera o quartel no menu de quem nunca fez um.
     // Predio que nao esta no estado (o evento sobrevive a uma demolicao no mesmo tick) segue
     // a regra antiga e conta: so o predio PRESENTE de outro lado e que fica de fora.
-    const lado = atual.predios.porId[evento.type === 'building-completed' ? evento.predio : '']?.lado ?? LADO_DO_JOGADOR;
-    if (evento.type === 'building-completed' && lado === LADO_DO_JOGADOR) {
+    const predio = atual.predios.porId[evento.type === 'building-completed' ? evento.predio : ''];
+    if (evento.type === 'building-completed' && (predio === undefined || atual.ladosHumanos.includes(predio.lado))) {
       atual = registrarTipoConstruido(atual, evento.tipo);
     }
   }

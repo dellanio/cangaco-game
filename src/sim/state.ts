@@ -6,6 +6,7 @@ import { gameData } from './data';
 // nasce com condicao cheia, e o numero e do dado, nao deste arquivo.
 import { condicaoCheiaDoTipo } from './condicao';
 import type { GameData } from './data/types';
+import type { Command } from './commands';
 import type { MotivoDeRecusa } from './placement';
 import type { MotivoDeRecusaDeEstrada, TileDeGrid } from './estradas';
 // F18h: `import type` puro, como o de cima — nao ha aresta de runtime, e por isso
@@ -103,6 +104,18 @@ export type MotivoDeRecusaDeAtaque =
 
 export type GameEvent =
   | { readonly type: 'tick-advanced'; readonly tick: number }
+  /**
+   * J-SAVE-LADO-DO-COMANDO — o comando mexe no que e de OUTRO lado (`sim/posse.ts`). O estado nao
+   * mudou. `command` e o nome do tipo; `lado` e o do autor. Uma variante so para os 23 tipos: o motivo
+   * nao depende do tipo.
+   */
+  | {
+      readonly type: 'command-rejected';
+      readonly command: 'nao-e-seu';
+      readonly comando: Command['type'];
+      readonly lado: number;
+      readonly motivo: 'nao-e-seu';
+    }
   /**
    * Um comando foi recusado pela sim (ex.: `PlaceBlueprint` sobre outro predio).
    * O estado nao mudou. E o canal que a UI vai usar para dizer "por que nao"
@@ -535,6 +548,37 @@ export const LADO_DO_JOGADOR = 0;
 /** C-IA-03a — o lado da IA no cenario de escaramuca (`sim/cenario.ts`). Identificador, nao
  *  balanceamento: por isso mora aqui, ao lado do lado do jogador, e nao em `data/`. */
 export const LADO_DA_IA = LADO_DO_JOGADOR + 1;
+
+/** J-SAVE-LADO-DO-COMANDO (R3) — de quem e o tile de rua/rocado: o registrado em `donoDoTile`, ou o jogador. */
+export function ladoDoTile(state: Pick<GameState, 'donoDoTile'>, chave: string): number {
+  return state.donoDoTile?.[chave] ?? LADO_DO_JOGADOR;
+}
+
+/** Registra `lado` como dono de `chaves`. O dono padrao (o jogador) nao se grava: ausente ja diz isso. */
+export function comDonoDoTile(state: GameState, chaves: readonly string[], lado: number): GameState {
+  const resto: Record<string, number> = { ...state.donoDoTile };
+  for (const chave of chaves) {
+    if (lado === LADO_DO_JOGADOR) delete resto[chave];
+    else resto[chave] = lado;
+  }
+  if (Object.keys(resto).length === 0) {
+    const { donoDoTile: _fora, ...semDono } = state;
+    return semDono;
+  }
+  return { ...state, donoDoTile: resto };
+}
+
+/** Esquece o dono de `chaves` (o tile deixou de ter rua ou rocado planejado). */
+export function semDonoDoTile(state: GameState, chaves: Iterable<string>): GameState {
+  if (state.donoDoTile === undefined) return state;
+  const resto: Record<string, number> = { ...state.donoDoTile };
+  for (const chave of chaves) delete resto[chave];
+  if (Object.keys(resto).length === 0) {
+    const { donoDoTile: _fora, ...semDono } = state;
+    return semDono;
+  }
+  return { ...state, donoDoTile: resto };
+}
 
 interface PredioBase {
   readonly id: string;
@@ -1606,6 +1650,17 @@ export interface GameState {
    */
   readonly camposPlanejados: Readonly<Record<string, string>>;
   /**
+   * J-SAVE-LADO-DO-COMANDO (R4) — os lados que um HUMANO controla (no solo, `[LADO_DO_JOGADOR]`; numa sala, um por
+   * vaga humana). A nevoa calcula visao e `descoberto` para cada um. Obrigatorio: a partida sempre tem ao menos um.
+   */
+  readonly ladosHumanos: readonly number[];
+  /**
+   * J-SAVE-LADO-DO-COMANDO (R3) — o dono da rua e do rocado planejados, por tile (`chaveDeTile`). So existe para
+   * tile de lado DIFERENTE do `LADO_DO_JOGADOR`: ausente (o campo ou o tile) e do jogador, entao o solo continua
+   * byte a byte como era. Use `ladoDoTile`/`comDonoDoTile`/`semDonoDoTile`, nunca o `Record` cru.
+   */
+  readonly donoDoTile?: Readonly<Record<string, number>>;
+  /**
    * F-T2a — o que sobrou de recurso natural, por tile. Esparso: tile sem recurso
    * NAO tem entrada, e tile de regime `nunca` que zerou PERDE a sua (o tile
    * volta a ser so terreno). Tile de regime `porAcao` que zerou FICA com
@@ -1936,6 +1991,7 @@ export function createInitialState(seed: number, dados: GameData = gameData): Ga
     estradasPlanejadas: {},
     pedraNoCanteiro: {},
     camposPlanejados: {},
+    ladosHumanos: [LADO_DO_JOGADOR],
     recursos: recursosIniciais(dados),
     jobs: { tarefas: { porId: {}, ordem: [] } },
     treino: {},

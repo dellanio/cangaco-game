@@ -8,6 +8,23 @@ export const FUNCOES_DE_MATH_PROIBIDAS = [
   'exp', 'expm1', 'log', 'log1p', 'log2', 'log10', 'pow', 'cbrt', 'hypot',
 ];
 
+// Invariantes 1 e CLAUDE.md 9: o que src/sim/ nunca importa.
+const IMPORTS_PROIBIDOS_NA_SIM = [
+  { group: ['phaser', 'phaser/*'],
+    message: 'Invariante 1: src/sim/ nao pode importar phaser.' },
+  { group: ['**/render/**', '**/ui/**', '**/input/**'],
+    message: 'sim/ nao depende de engine, render ou UI.' },
+  { group: ['**/theme-*.json'],
+    message: 'CLAUDE.md 9: sim/ nunca le o arquivo de tema.' },
+];
+
+// J-SAVE-LADO-DO-COMANDO (R6): "o jogador" deixou de ser uma constante dentro das regras. O lado vem do comando ou
+// de um parametro; a constante so entra onde se monta o estado solo ou se define o padrao do R1.
+const IMPORT_DO_LADO_DO_JOGADOR = {
+  group: ['**/state'], importNames: ['LADO_DO_JOGADOR'],
+  message: 'J-SAVE-LADO-DO-COMANDO: use o lado do comando (ou um parametro), nao LADO_DO_JOGADOR; so state, selectors, tick, save, cenario e fase o importam.',
+};
+
 export default tseslint.config(
   { ignores: ['dist/**', 'node_modules/**', 'test-output/**', 'screenshots/**', '.claude/**'] },
   js.configs.recommended,
@@ -83,16 +100,7 @@ export default tseslint.config(
     files: ['src/sim/**/*.ts'],
     rules: {
       '@typescript-eslint/no-explicit-any': 'error',
-      'no-restricted-imports': ['error', {
-        patterns: [
-          { group: ['phaser', 'phaser/*'],
-            message: 'Invariante 1: src/sim/ nao pode importar phaser.' },
-          { group: ['**/render/**', '**/ui/**', '**/input/**'],
-            message: 'sim/ nao depende de engine, render ou UI.' },
-          { group: ['**/theme-*.json'],
-            message: 'CLAUDE.md 9: sim/ nunca le o arquivo de tema.' },
-        ],
-      }],
+      'no-restricted-imports': ['error', { patterns: [...IMPORTS_PROIBIDOS_NA_SIM, IMPORT_DO_LADO_DO_JOGADOR] }],
       'no-restricted-globals': ['error',
         { name: 'window', message: 'Invariante 1: sim/ roda em Node, sem DOM.' },
         { name: 'document', message: 'Invariante 1: sim/ roda em Node, sem DOM.' },
@@ -123,6 +131,16 @@ export default tseslint.config(
         { selector: "AssignmentExpression[operator='**=']",
           message: 'J-SAVE-DETERMINISMO: **= nao; use * .' },
       ],
+    },
+  },
+  {
+    // R6: os unicos arquivos de src/sim/ que podem importar LADO_DO_JOGADOR. Configurar a regra para o caso
+    // legitimo (CLAUDE.md §10), nao ampliar exclusao: as outras proibicoes de import continuam valendo.
+    files: [
+      'src/sim/state.ts', 'src/sim/selectors.ts', 'src/sim/tick.ts', 'src/sim/save.ts', 'src/sim/cenario.ts', 'src/sim/fase.ts',
+    ],
+    rules: {
+      'no-restricted-imports': ['error', { patterns: IMPORTS_PROIBIDOS_NA_SIM }],
     },
   },
   {

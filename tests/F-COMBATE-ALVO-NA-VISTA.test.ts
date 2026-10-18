@@ -71,7 +71,7 @@ describe('F-COMBATE-ALVO-NA-VISTA — (b) com um cabra do jogador perto, aceita'
 
   it('a IA nao passa pela regra: a ordem dada a tropa da IA, contra o jogador longe, e aceita', () => {
     const daIA = todas(s0).filter((u) => u.lado === LADO_DA_IA && u.tipo === 'militia').map((u) => u.id);
-    const r = step(s0, [{ type: 'AttackUnit', unidades: daIA, alvo: tropa[0] as string }], gameData);
+    const r = step(s0, [{ type: 'AttackUnit', unidades: daIA, alvo: tropa[0] as string, lado: LADO_DA_IA }], gameData);
     expect(recusas(r)).toEqual([]);
   });
 

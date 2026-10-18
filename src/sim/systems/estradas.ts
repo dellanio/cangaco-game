@@ -1,6 +1,6 @@
 import type { Command } from '../commands';
 import type { Colecao, GameEvent, GameState, Predio } from '../state';
-import { ID_DO_ARMAZEM } from '../state';
+import { comDonoDoTile, ID_DO_ARMAZEM, semDonoDoTile } from '../state';
 import type { GameData } from '../data/types';
 import { canPlaceRoad, chaveDeTile, MERCADORIA_DA_ESTRADA } from '../estradas';
 import { criarTarefaDeAssentamento } from '../jobs';
@@ -17,10 +17,10 @@ interface Resultado {
 /** O PRIMEIRO armazem completo de `predios.ordem` — o mesmo de onde o debito
  *  comecaria. E o destino da devolucao da estrada, que nao tem porta de onde medir
  *  distancia; o predio demolido (F16a) tem, e por isso mede (`armazemDeDestino`). */
-function primeiroArmazem(predios: Colecao<Predio>): string | null {
+function primeiroArmazem(predios: Colecao<Predio>, lado: number): string | null {
   for (const id of predios.ordem) {
     const predio = predios.porId[id];
-    if (predio && predio.estado === 'completo' && predio.tipo === ID_DO_ARMAZEM) return id;
+    if (predio && predio.estado === 'completo' && predio.tipo === ID_DO_ARMAZEM && predio.lado === lado) return id;
   }
   return null;
 }
@@ -40,7 +40,7 @@ function primeiroArmazem(predios: Colecao<Predio>): string | null {
  * houver pedra livre num armazem. Tile sem pagador fica desenhado esperando — o
  * canteiro e o pedido e o feedback; a tarefa e a execucao.
  */
-export function aplicarPlaceRoad(state: GameState, comando: PlaceRoad, dados: GameData): Resultado {
+export function aplicarPlaceRoad(state: GameState, comando: PlaceRoad, lado: number, dados: GameData): Resultado {
   const resposta = canPlaceRoad(state, comando.tiles, dados);
   if (!resposta.ok) {
     return {
@@ -52,7 +52,8 @@ export function aplicarPlaceRoad(state: GameState, comando: PlaceRoad, dados: Ga
 
   const estradasPlanejadas: Record<string, true> = { ...state.estradasPlanejadas };
   for (const tile of resposta.novos) estradasPlanejadas[chaveDeTile(tile)] = true;
-  let atual: GameState = { ...state, estradasPlanejadas };
+  // J-SAVE-LADO-DO-COMANDO (R3): a rua desenhada guarda quem a pediu
+  let atual: GameState = comDonoDoTile({ ...state, estradasPlanejadas }, resposta.novos.map(chaveDeTile), lado);
   for (const tile of resposta.novos) atual = criarTarefaDeAssentamento(atual, tile).state;
   return { state: atual, events: [] };
 }
@@ -96,7 +97,7 @@ function semAsChaves(conjunto: Readonly<Record<string, true>>, remover: Readonly
  * Nunca e recusado. Os predios que ficam sem ligacao NAO mudam (ver
  * `predioLigadoAoArmazem`).
  */
-export function aplicarDemolishRoad(state: GameState, comando: DemolishRoad, dados: GameData): Resultado {
+export function aplicarDemolishRoad(state: GameState, comando: DemolishRoad, lado: number, dados: GameData): Resultado {
   const dePe = new Set<string>();
   const desenhados = new Set<string>();
   for (const tile of comando.tiles) {
@@ -110,14 +111,15 @@ export function aplicarDemolishRoad(state: GameState, comando: DemolishRoad, dad
   for (const chave of desenhados) paradaNoCanteiro += state.pedraNoCanteiro[chave] ?? 0;
   const devolvida = Math.floor(dePe.size * dados.terreno.estrada.devolucaoAoDemolir) + paradaNoCanteiro;
   const predios = devolvida === 0 ? state.predios : devolverMercadorias(
-    state.predios, { [MERCADORIA_DA_ESTRADA]: devolvida }, primeiroArmazem(state.predios),
+    state.predios, { [MERCADORIA_DA_ESTRADA]: devolvida }, primeiroArmazem(state.predios, lado),
   );
   const pedraNoCanteiro: Record<string, number> = {};
   for (const [chave, quantidade] of Object.entries(state.pedraNoCanteiro)) {
     if (!desenhados.has(chave)) pedraNoCanteiro[chave] = quantidade;
   }
   return {
-    state: {
+    // J-SAVE-LADO-DO-COMANDO (R3): o tile apagado esquece o dono
+    state: semDonoDoTile({
       ...state,
       estradas: dePe.size === 0 ? state.estradas : semAsChaves(state.estradas, dePe),
       estradasPlanejadas: desenhados.size === 0
@@ -125,7 +127,7 @@ export function aplicarDemolishRoad(state: GameState, comando: DemolishRoad, dad
         : semAsChaves(state.estradasPlanejadas, desenhados),
       pedraNoCanteiro: paradaNoCanteiro === 0 ? state.pedraNoCanteiro : pedraNoCanteiro,
       predios,
-    },
+    }, [...dePe, ...desenhados]),
     events: [],
   };
 }

@@ -8,7 +8,7 @@
  * nunca acaba. A derrota vem antes da vitoria no mesmo tick: perda mutua e derrota.
  */
 import type { GameState } from './state';
-import { ID_DA_ESCOLA, ID_DO_ARMAZEM, ID_DO_QUARTEL, LADO_DO_JOGADOR } from './state';
+import { ID_DA_ESCOLA, ID_DO_ARMAZEM, ID_DO_QUARTEL } from './state';
 import type { GameData } from './data/types';
 import { gameData } from './data';
 import { classeDaUnidade } from './condicao';
@@ -33,12 +33,48 @@ export function ladoCaiu(state: GameState, lado: number, dados: GameData = gameD
   });
 }
 
-export function resultadoDaPartida(state: GameState, dados: GameData = gameData, tick: number = state.tick): FimDaPartida | null {
+/** J-SAVE-LADO-DO-COMANDO (R5) — o resultado PARA UM lado. */
+export type ResultadoDoLado = 'venceu' | 'perdeu' | 'em-curso';
+
+/** Todos os lados da partida: os humanos e os da IA, sem repetir, na ordem do numero. */
+function ladosDaPartida(state: GameState): number[] {
+  const lados = new Set<number>(state.ladosHumanos);
+  for (const l of Object.keys(state.ia ?? {})) lados.add(Number(l));
+  return [...lados].sort((a, b) => a - b);
+}
+
+function resultadoDoLado(state: GameState, lado: number, dados: GameData): ResultadoDoLado {
+  if (ladoCaiu(state, lado, dados)) return 'perdeu';
+  const outros = ladosDaPartida(state).filter((l) => l !== lado);
+  // sem adversario nao ha vitoria (o jogo livre nunca acaba); no M1 cada lado e o proprio time
+  return outros.length > 0 && outros.every((l) => ladoCaiu(state, l, dados)) ? 'venceu' : 'em-curso';
+}
+
+/**
+ * Duas formas:
+ *  - `resultadoDaPartida(estado, lado, dados?)` — J-SAVE-LADO-DO-COMANDO (R5): venceu / perdeu / em curso PARA o `lado`.
+ *    Um lado cai pela regra de sempre (`ladoCaiu`); a partida acaba quando so resta um lado de pe. A tela pergunta
+ *    pelo lado LOCAL.
+ *  - `resultadoDaPartida(estado, dados?, tick?)` — a do `step`: o fim da partida, do ponto de vista do primeiro lado
+ *    humano (`FimDaPartida`), ou `null` em curso. A derrota vem antes da vitoria: perda mutua e derrota. Fim = a
+ *    partida acabou para todos; quem pergunta "e eu?" usa a primeira forma.
+ */
+export function resultadoDaPartida(state: GameState, lado: number, dados?: GameData): ResultadoDoLado;
+export function resultadoDaPartida(state: GameState, dados?: GameData, tick?: number): FimDaPartida | null;
+export function resultadoDaPartida(
+  state: GameState, ladoOuDados: number | GameData = gameData, dadosOuTick?: GameData | number,
+): ResultadoDoLado | FimDaPartida | null {
+  if (typeof ladoOuDados === 'number') {
+    return resultadoDoLado(state, ladoOuDados, typeof dadosOuTick === 'object' ? dadosOuTick : gameData);
+  }
+  const dados = ladoOuDados;
+  const tick = typeof dadosOuTick === 'number' ? dadosOuTick : state.tick;
   // I-COMBATE-FASE-ONDAS-E-OBJETIVOS: a partida de campanha acaba pelos objetivos da fase
   if (state.fase !== undefined) return resultadoDaFase(state, dados, tick);
-  if (state.ia === undefined) return null;
-  const oponentes = Object.keys(state.ia).map(Number).filter((l) => l !== LADO_DO_JOGADOR);
-  if (oponentes.length === 0) return null;
-  if (ladoCaiu(state, LADO_DO_JOGADOR, dados)) return 'derrota';
-  return oponentes.every((l) => ladoCaiu(state, l, dados)) ? 'vitoria' : null;
+  if (state.ia === undefined && state.ladosHumanos.length < 2) return null;
+  const local = state.ladosHumanos[0];
+  if (local === undefined || ladosDaPartida(state).length < 2) return null;
+  const r = resultadoDoLado(state, local, dados);
+  if (r === 'perdeu') return 'derrota';
+  return r === 'venceu' ? 'vitoria' : null;
 }

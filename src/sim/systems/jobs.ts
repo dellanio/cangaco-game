@@ -17,7 +17,7 @@ import type {
 } from '../state';
 import {
   ehTarefaDeAradura, ehTarefaDeAssentamento, ehTarefaDeColheita, ehTarefaDeComidaParaTropa, ehTarefaDePedraParaCanteiro, ehTarefaDeTransporte,
-  ehTarefaDoSerf, ID_DO_ARMAZEM, LADO_DO_JOGADOR, MERCADORIA_DE_OURO, ORIGEM_ESPERADA_POR_TIPO, origemDaTarefaVale,
+  ehTarefaDoSerf, ID_DO_ARMAZEM, ladoDoTile, MERCADORIA_DE_OURO, ORIGEM_ESPERADA_POR_TIPO, origemDaTarefaVale,
 } from '../state';
 import type { GameData } from '../data/types';
 import { gameData } from '../data';
@@ -854,6 +854,8 @@ function armazemMaisPertoDoTile(
   livre: (armazemId: string) => number, dados: GameData,
 ): string | null {
   let melhor: { id: string; distancia: number } | null = null;
+  // J-SAVE-LADO-DO-COMANDO (R3): o armazem e do lado que PEDIU o canteiro (`donoDoTile`), nao mais sempre o do jogador
+  const ladoDoCanteiro = ladoDoTile(state, chaveDeTile(tile));
   // BUG-R: a pedra da estrada sai de armazem do JOGADOR (so ele planeja estrada, plano da
   // C7). Sem o lado, um canteiro perto da vila da IA pegava o armazem dela, e a tarefa ficava
   // aberta para sempre: o serf do jogador nao pode reclama-la (C7).
@@ -861,7 +863,7 @@ function armazemMaisPertoDoTile(
   // pedra livre na `saida` (a pedreira), como o insumo; o quartel nao e origem
   for (const id of state.predios.ordem) {
     const predio = state.predios.porId[id];
-    if (predio?.estado !== 'completo' || predio.lado !== LADO_DO_JOGADOR) continue;
+    if (predio?.estado !== 'completo' || predio.lado !== ladoDoCanteiro) continue;
     const armazem = predio.tipo === ID_DO_ARMAZEM;
     if (ehQuartelCompleto(predio)) continue;
     if (livre(id) < 1) continue;

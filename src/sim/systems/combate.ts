@@ -68,7 +68,7 @@ export function motivoDaRecusaDeLuta(
   // BUG-CAPTURADO-MORRE-NA-LUTA-AUTOMATICA: quem a fase manda capturar nao se ataca
   if (ehAlvoDeCaptura(state, alvo, dados)) return { motivo: 'alvo-de-captura', unidade: null };
   // F-COMBATE-ALVO-NA-VISTA: por ultimo, para as recusas de antes continuarem com o motivo delas
-  if (ordemDoJogadorSemVista(state, comando.unidades, () => unidadeNaVista(state, comando.alvo, dados))) {
+  if (ordemDoJogadorSemVista(state, comando.unidades, (lado) => unidadeNaVista(state, comando.alvo, dados, lado))) {
     return { motivo: 'alvo-fora-da-vista', unidade: null };
   }
   return null;

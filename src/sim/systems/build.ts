@@ -1,6 +1,5 @@
 import type { Command } from '../commands';
 import type { GameEvent, GameState, PredioEmObra } from '../state';
-import { LADO_DO_JOGADOR } from '../state';
 import type { GameData } from '../data/types';
 import { canPlace } from '../placement';
 import { custoDoPredio } from '../obra';
@@ -21,7 +20,7 @@ export type PlaceBlueprint = Extract<Command, { readonly type: 'PlaceBlueprint' 
  * `tests/F07-posicionar.test.ts` e no roteiro de screenshot da F07 quebram.
  */
 export function aplicarPlaceBlueprint(
-  state: GameState, comando: PlaceBlueprint, dados: GameData,
+  state: GameState, comando: PlaceBlueprint, lado: number, dados: GameData,
 ): { readonly state: GameState; readonly events: readonly GameEvent[] } {
   const resposta = canPlace(state, comando.buildingId, comando.gx, comando.gy, dados);
   if (!resposta.ok) {
@@ -47,8 +46,8 @@ export function aplicarPlaceBlueprint(
   const id = `p${state.proximoId}`;
   const obra: PredioEmObra = {
     id,
-    // F-CERCO-a1: o comando vem do jogador; o lado de quem mandou e o dele.
-    lado: LADO_DO_JOGADOR,
+    // F-CERCO-a1: o lado de quem mandou e o dono do predio (J-SAVE-LADO-DO-COMANDO: o do comando, nao o do jogador).
+    lado,
     tipo: comando.buildingId,
     gx: comando.gx,
     gy: comando.gy,

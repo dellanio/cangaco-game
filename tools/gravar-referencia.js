@@ -1,11 +1,14 @@
 #!/usr/bin/env node
 'use strict';
 
-// J-SAVE-GRAVACAO-E-HASH, tarefa 7 — regrava a dupla de referencia do multiplayer:
-//   tests/fixtures/gravacao-solo-referencia.json         (a gravacao: escaramuca de 3 000 ticks com comandos)
-//   tests/fixtures/gravacao-solo-referencia.hashes.json  (os checkpoints a cada 100 ticks, linhas `tick hash`)
-// So se regrava de proposito (mudanca de sim, ex.: hypot -> sqrt no M2). O M1 e o M2 usam a dupla como
-// prova de nao-regressao: hash que muda sem a sim ter mudado de proposito e bug.
+// J-SAVE-GRAVACAO-E-HASH, tarefa 7 — a referencia do multiplayer (escaramuca de 3 000 ticks, checkpoints a cada 100, linhas `tick hash`):
+//   tests/fixtures/gravacao-solo-referencia.json               a gravacao (o save inicial e da versao 4, de proposito: o M1 a usa de save v4)
+//   tests/fixtures/gravacao-solo-referencia.hashes.json        a BASE da fase M0. Desde o M1 o estado tem campos novos (`ladosHumanos`,
+//                                                              `donoDoTile`) e o hash da base e o do estado SEM eles: o teste do M1 compara contra ela
+//   tests/fixtures/gravacao-solo-referencia.hashes-atual.json  os hashes do estado de HOJE (o que `npm run replay` imprime)
+// Sem argumento: reproduz a gravacao que ja esta no disco e regrava so o `-atual`. `--regravar-tudo`: grava a partida de novo
+// (gravacao + base): so de proposito. A base e a prova de nao-regressao do M1 e do M2: hash que muda sem a sim ter mudado de
+// proposito e bug.
 
 const fs = require('node:fs');
 const { createServer } = require('vite');
@@ -15,22 +18,31 @@ async function main() {
   try {
     const { criarGravador, reproduzir } = await server.ssrLoadModule('/src/gravacao.ts');
     const { criarSessao } = await server.ssrLoadModule('/src/sessao.ts');
-    const roteiro = await server.ssrLoadModule('/tests/helpers/roteiro-de-gravacao.ts');
-    const s0 = roteiro.escaramucaDoRoteiro();
-    const mapa = roteiro.roteiroDaEscaramuca(s0);
-    const gravador = criarGravador(s0);
-    const sessao = criarSessao(s0, { gravador });
-    for (let t = 1; t <= roteiro.TICKS_DO_ROTEIRO; t += 1) {
-      for (const c of mapa.get(t) ?? []) sessao.enviar(c);
-      sessao.passo();
+    const tudo = process.argv.includes('--regravar-tudo');
+    const arquivo = 'tests/fixtures/gravacao-solo-referencia.json';
+    let gravacao;
+    if (tudo) {
+      const roteiro = await server.ssrLoadModule('/tests/helpers/roteiro-de-gravacao.ts');
+      const s0 = roteiro.escaramucaDoRoteiro();
+      const mapa = roteiro.roteiroDaEscaramuca(s0);
+      const gravador = criarGravador(s0);
+      const sessao = criarSessao(s0, { gravador });
+      for (let t = 1; t <= roteiro.TICKS_DO_ROTEIRO; t += 1) {
+        for (const c of mapa.get(t) ?? []) sessao.enviar(c);
+        sessao.passo();
+      }
+      gravacao = gravador.gravacao();
+      fs.mkdirSync('tests/fixtures', { recursive: true });
+      fs.writeFileSync(arquivo, JSON.stringify(gravacao));
+    } else {
+      gravacao = JSON.parse(fs.readFileSync(arquivo, 'utf8'));
     }
-    const gravacao = gravador.gravacao();
     const linhas = [];
-    reproduzir(gravacao, { ateTick: roteiro.TICKS_DO_ROTEIRO, aCadaTicks: 100, aoCheckpoint: (t, h) => linhas.push(`${t} ${h}`) });
-    fs.mkdirSync('tests/fixtures', { recursive: true });
-    fs.writeFileSync('tests/fixtures/gravacao-solo-referencia.json', JSON.stringify(gravacao));
-    fs.writeFileSync('tests/fixtures/gravacao-solo-referencia.hashes.json', `${JSON.stringify(linhas, null, 2)}\n`);
-    console.log(`gravar-referencia: ${gravacao.entradas.length} entradas, ${linhas.length} checkpoints`);
+    reproduzir(gravacao, { ateTick: 3000, aCadaTicks: 100, aoCheckpoint: (t, h) => linhas.push(`${t} ${h}`) });
+    const destino = tudo ? 'hashes' : 'hashes-atual';
+    fs.writeFileSync(`tests/fixtures/gravacao-solo-referencia.${destino}.json`, `${JSON.stringify(linhas, null, 2)}
+`);
+    console.log(`gravar-referencia: ${gravacao.entradas.length} entradas, ${linhas.length} checkpoints em ${destino}`);
   } finally {
     await server.close();
   }

@@ -62,7 +62,7 @@ describe('F-CERCO-a1 — o lado de predio e unidade', () => {
   it('a unidade formada herda o lado da escola que a formou', () => {
     const escola = escolaDoCenario(inicial).id;
     for (const lado of [LADO_DO_JOGADOR, LADO_ALHEIO]) {
-      const base = comOuroNaEscola(step(comEscolaDoLado(inicial, lado), [pedir(escola, 'stonemason')]), escola, CUSTO);
+      const base = comOuroNaEscola(step(comEscolaDoLado(inicial, lado), [{ ...pedir(escola, 'stonemason'), lado }]), escola, CUSTO);
       const novas = novasUnidades(inicial, avancar(base, TICKS + 1));
       expect(novas).toHaveLength(1);
       expect(novas[0]?.lado).toBe(lado);

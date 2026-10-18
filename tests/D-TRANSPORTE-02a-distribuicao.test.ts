@@ -29,7 +29,7 @@ const distribuir = (quantidade: number, mercadoria = 'corn', tipo = 'mill'): Com
   ({ type: 'SetWareDistribution', mercadoria, tipo, quantidade });
 const comando = (s: GameState, c: Command): GameState => {
   if (c.type !== 'SetWareDistribution') throw new Error('so SetWareDistribution');
-  return aplicarSetWareDistribution(s, c, gameData).state;
+  return aplicarSetWareDistribution(s, c, LADO_DO_JOGADOR, gameData).state;
 };
 
 function completo(s: GameState, id: string): PredioCompleto {
@@ -75,7 +75,7 @@ describe('D-TRANSPORTE-02a — o comando', () => {
     ];
     for (const [c, motivo] of casos) {
       if (c.type !== 'SetWareDistribution') throw new Error('so SetWareDistribution');
-      const r = aplicarSetWareDistribution(inicial, c, gameData);
+      const r = aplicarSetWareDistribution(inicial, c, LADO_DO_JOGADOR, gameData);
       expect(r.state).toBe(inicial);
       expect(r.events).toEqual([{ type: 'command-rejected', command: 'SetWareDistribution', mercadoria: c.mercadoria, tipo: c.tipo, motivo }]);
     }
