@@ -29,7 +29,6 @@ ms-playwright/
 # Estado local do Codex e bytecode transitório do Blender/Python.
 /.codex/
 /.codex-remote-attachments/
-/tools/blender/__pycache__/
 .playwright/
 
 # --- Ambiente e Logs ---

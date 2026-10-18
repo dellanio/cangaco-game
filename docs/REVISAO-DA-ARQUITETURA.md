@@ -22,21 +22,19 @@ de desenho.
 | Sondas locais | `screenshots/zz-sonda-*`, `test-output/*sonda*`, `docs/evidencias/` vazia | só no disco (ignoradas) |
 | O diário | `PROGRESS.md` de 22 mil linhas | foi para `docs/historico/`; o novo tem ~470 |
 
-## Para decidir (não mexi)
+## Para decidir (os itens 1 e 2 já foram feitos)
 
 Em ordem de ganho.
 
-1. **Arte e fontes sem referência, ~30 MB no repositório.** `assets/base/` tem `unit-atlas-a/b/c`,
-   `unit-atlas-mercenaries`, `building-atlas-b`, `resource-atlas` e `rocks-atlas` (~11 MB) que o manifesto, o código e os
-   dados não citam; os 5 arquivos `.blend` de `assets/source/` e os 17 scripts de `tools/blender/` (parados desde
-   2026-09-28); o vídeo da capa revogada (`assets/base/ui/menu-capa/video-original.mp4`, 5 MB); as três músicas em
-   dobro (`assets/base/trilha/` e `sons/trilha/`, ~8 MB); e `output/imagegen/` (3,8 MB versionados). Sugestão: mover
-   para fora do repositório (a pasta `cangaco-game-candidatos`) ou apagar. O pacote do git já tem 635 MB; apagar não
-   encolhe o histórico, só o checkout.
-2. **Scripts de arte de uma vez só** em `tools/` (22: `registrar-*`, `derivar-*`, `limpar-*`, `tools/arte/*.py`,
-   `comparar-capturas.js`, `trabalho-dentro.py`): nenhum é chamado pelo `package.json`, por teste ou por outro script.
-   Vários são citados como a origem de um asset (no `geracao.json` dele), por isso não movi: mover quebra o
-   registro. Sugestão: `tools/arte-feita/`, corrigindo o caminho nos registros.
+1. **Feito (2026-10-17, a pedido do operador).** A arte sem referência (os atlas antigos `unit-atlas-a/b/c`,
+   `unit-atlas-mercenaries`, `building-atlas-b`, `resource-atlas`, `rocks-atlas`; o vídeo da capa revogada;
+   `output/imagegen/`; os 5 `.blend` de `assets/source/` e os 17 scripts de `tools/blender/`, cerca de 21 MB) saiu do
+   repositório para `D:/projetos-pessoal/cangaco-game-candidatos/sem-uso-2026-10-17/`. As três músicas **não** eram
+   cópias: `assets/base/trilha/` é a base (registro, fora do bundle) e `assets/sons/trilha/` o derivado que o jogo
+   carrega (CLAUDE.md §9); ficaram.
+2. **Feito (2026-10-17).** Os 16 scripts de arte sem citação nenhuma foram para `tools/arte-feita/` (ver o LEIAME de lá).
+   Os 6 citados como origem de um asset ficam onde estão: `limpar-icones-do-menu`, `limpar-igreja`,
+   `limpar-relogio-do-sol`, `derivar-fontes-naturais`, `trabalho-dentro.py` e `respiracao-sutil`.
 3. **Dados que só a esteira de arte lê:** `data/piloto-conjunto.json`, os seis `*-obra-arte.json`,
    `corn-crescimento-arte.json`, `acude-arte.json`, `caatinga-arte.json`. O jogo nunca os carrega. Sugestão: para
    junto da arte, em `assets/base/<id>/`.
