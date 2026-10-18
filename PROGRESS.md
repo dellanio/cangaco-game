@@ -549,6 +549,23 @@ serra produziam.
   (o teste afirma so que cada lado ganha o que pediu); `WorldScene`, `minimapa`, `unidades`, `som`, `alertas`, `jornal`, `fundo-sonoro` e outros ainda usam
   `LADO_DO_JOGADOR` direto (fora do R7 listado).
 
+### J-SAVE-DOIS-JOGADORES-SEM-REDE (o lockstep num processo so) — M3
+
+- **Feito (verificado):** `src/rede/protocolo.ts`, `mesa-de-turnos.ts` (o servidor puro: turno do tick T quando chegam os pacotes de todos os lados, lado da
+  CONEXAO, ordem por lado e de envio, `esperando`, `desync` por hash e para de emitir; `inicio()` emite os turnos vazios 1..atraso), `sessao-em-rede.ts` (mesma
+  interface da `Sessao`; `step` so com o turno; pacote do tick `estado.tick + 1 + atraso`; hash a cada `hashACadaTicks`; `ladosParaAvisar` para o "Esperando..."
+  depois de `esperaAvisoMs`). `data/multiplayer.json`: `atrasoTicks` 2 e `esperaAvisoMs` 1000, com regra.
+- **Aceites:** `tests/J-SAVE-DOIS-JOGADORES-SEM-REDE.test.ts`, 12 casos verdes (tambem na suite transladada). 3: 6 000 ticks, duas sessoes + mesa, hashes iguais nos 60 checkpoints
+  e iguais aos de um `step` unico com os turnos da mesa; o comando dado no passo T entra em T+1+atraso, tambem em quem clicou. 4: latencia 0 a 400 ms (rng semeado), 3 000 ticks,
+  hashes iguais; evidencia em `test-output/J-SAVE-DOIS-JOGADORES-SEM-REDE.json` (numero da corrida): ~6 270 passos parados por lado, tempo simulado 927 s contra 300 s sem espera
+  (RTT medio de 400 ms contra 200 ms de folga: o lockstep com atraso 2 para o tempo todo nessa latencia; hipotese: o `atrasoTicks` 2 so aguenta RTT perto de 200 ms). 5: lado 2 some no 300,
+  lado 0 para no 302, `esperando [2]`. 6: estado alterado no 1 000, `desync` no tick 1 010, nenhum turno depois, as duas sessoes param.
+- **Desvios/limites:** (1) `mesa.inicio()` foi acrescentado a interface (a spec so tinha `receber`) porque os turnos vazios 1 e 2 precisam sair sem pacote; (2) a "perda" simulada
+  da tarefa 3 nao foi feita: o transporte e confiavel e ordenado por mensagem (como o WebSocket do M4), so ha atraso; (3) `substituir` na sessao em rede existe so para o teste de desync
+  alterar o estado (o load em sala e do M5); (4) `src/main.ts`, `src/render/` e `src/ui/` NAO foram tocados nesta fase.
+- **Fechamento do bloco:** `npm run verify` completo: suite normal 3 202 verdes; `test:transladado` com os MESMOS 14 testes vermelhos de antes (ver Perguntas em aberto) e mais um meu
+  (aceite 6 do M1 numa gravacao de outro mapa), ja corrigido (recusa pelo hash, como o `D-SAVE-VILA-PRONTA`).
+
 ## Perguntas em aberto
 
 - **(2026-10-18) `test:transladado` vermelho na `main` (`ffa7cbcb`).** 14 testes em 8 arquivos (lista acima), anteriores ao multiplayer. Bloqueia o `verify` completo e, portanto, marcar chaves em `test-results.json`. Saida recomendada: o operador ou a sessao dona do lenhador/vila conserta na `main`; o multiplayer segue com o selo rapido.

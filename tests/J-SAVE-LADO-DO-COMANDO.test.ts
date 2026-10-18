@@ -507,6 +507,11 @@ describe('J-SAVE-LADO-DO-COMANDO — aceite 6: o solo nao mudou', () => {
     const gravacao = JSON.parse(readFileSync('tests/fixtures/gravacao-solo-referencia.json', 'utf8')) as Gravacao;
     const esperado = (JSON.parse(readFileSync('tests/fixtures/gravacao-solo-referencia.hashes.json', 'utf8')) as string[]).map((l) => l.split(' ') as [string, string]);
     const porTick = new Map(gravacao.entradas.map((e) => [e.tick, e.comandos]));
+    // na suite transladada (outro mapa) a gravacao e de outro mundo: o jogo a recusa pelo hash, e e o certo (como o D-SAVE-VILA-PRONTA)
+    if (gravacao.hashDosDados !== gameData.mapa.hash) {
+      expect(() => carregar(gravacao.inicial)).toThrow(/mudou desde o save/);
+      return;
+    }
     let s = carregar(gravacao.inicial);
     expect(s.ladosHumanos).toEqual([LADO_DO_JOGADOR]);
     const obtido: Array<[string, string]> = [];
