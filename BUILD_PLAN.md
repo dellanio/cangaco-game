@@ -10944,6 +10944,19 @@ contato e a gradação de cor. O menu inicial e as campanhas abrem sem esse par�
   3. roteiro numa fase da campanha aberta pelo menu (sem parâmetro): a tropa selecionada mostra a barra de baixo com um
      retrato por soldado; captura aberta.
 
+#### I-PRODUCAO-LENHADOR-NAO-PLANTA-NA-VILA — a muda do lenhador nunca nasce perto do armazém
+Decisão do operador (2026-10-17), saída (b) da pergunta "a mata do lenhador pode tomar lote de construção": não plantar
+num raio em volta do armazém. **Medido:** na vila de calibração, o lenhador plantou no lote da padaria e o comando de
+construir foi recusado (I-PRODUCAO-LENHADOR-PLANTA-EM-CHAO-LIMPO-SORTEADO).
+- **Decisão:** o chão limpo recusa todo tile a `raioDaVilaTiles` ou menos (distância em tiles, euclidiana) do centro de
+  qualquer armazém do mesmo lado da casa do lenhador, completo ou em obra; o toco dentro do raio também não é replantado
+  pelo sorteio. Número em `data/resources.json: tipos.tree.reposicao.chaoLimpo.raioDaVilaTiles` ([proposta]: 10).
+- **Aceite:**
+  1. regra pura: tile a 10 tiles ou menos do centro de um armazém do lado não é chão limpo; a 11, se o resto vale, é;
+  2. pelo `step`: na corrida longa da I-PRODUCAO-LENHADOR-PLANTA-EM-CHAO-LIMPO-SORTEADO, nenhuma muda nasce dentro do raio
+     de um armazém;
+  3. a vila de calibração (F-CAL-a) sobe com o chão limpo ligado, sem recusa de comando.
+
 ## Backlog com gatilho
 
 Item que não está na fila. Ele entra na fila quando o gatilho escrito acontecer, e quem planeja a
