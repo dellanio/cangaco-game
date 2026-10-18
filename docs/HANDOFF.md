@@ -74,6 +74,7 @@ Armadilhas já pagas:
 | `BUGS.md`, `BALANCE_LOG.md`, `IDEIAS.md` | bugs abertos, números a girar, ideias congeladas | curtos |
 | `docs/REVISAO-DOS-TESTES.md` | a revisão dos testes; as propostas 1 e 2 já entraram | — |
 | `docs/REVISAO-DA-ARQUITETURA.md` | a sujeira do último mês: o que foi limpo e o que espera decisão | — |
+| `docs/specs/multiplayer/` | o multiplayer (fase J) especificado fase a fase, pronto para construir; comece pelo README de lá | — |
 | `skills/pianco-*` | o contrato de arte: perspectiva, luz, proporção, prompts | ler antes de gerar arte |
 | `assets/base/<id>/geracao.json` ou `registro.json` | prompt e ferramenta de cada arte | — |
 

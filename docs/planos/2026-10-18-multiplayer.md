@@ -3,7 +3,7 @@
 Pedido do operador (2026-10-18): "montar um planejamento para a construção do modo multiplayer. A ideia inicial é 1x1,
 mas futuramente, se não pesar muito, permitir até 4 jogadores."
 
-As decisões do operador estão na seção 6 (2026-10-18). Os itens entram no `BUILD_PLAN.md` quando ele mandar começar.
+As decisões do operador estão na seção 6 (2026-10-18). A especificação para construir está em `docs/specs/multiplayer/`, e os itens (fase J) já estão no `BUILD_PLAN.md`.
 
 ## 1. O modelo: lockstep de comandos
 

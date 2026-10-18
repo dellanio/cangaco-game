@@ -10688,6 +10688,52 @@ Atualmente a árvore toda balança e não existe isso no mundo real."
      que atravessa o mapa);
   5. o roteiro arquivado `D-TELA-VENTO-VEGETACAO` roda e a captura é aberta.
 
+### Fase J — multiplayer (pedido e decisões do operador, 2026-10-18)
+
+Plano: `docs/planos/2026-10-18-multiplayer.md`. **Especificação e aceite de cada item:** `docs/specs/multiplayer/`
+(o README de lá diz como usar, a ordem e as dependências). O aceite está na spec, commitada antes do código; aqui fica
+só a lista, na ordem de execução.
+
+#### J-SAVE-GRAVACAO-E-HASH — gravar a partida, reproduzir sem tela e conferir por hash do estado
+- Spec e aceite: `docs/specs/multiplayer/M0-gravacao-e-hash.md`.
+
+#### J-SAVE-DETERMINISMO-ENTRE-NAVEGADORES — a mesma partida dá o mesmo hash no Node, Chromium, Firefox e WebKit
+- Spec e aceite: `docs/specs/multiplayer/M2-determinismo-entre-navegadores.md`. Depois do M0; pode correr em paralelo
+  ao J-SAVE-LADO-DO-COMANDO.
+
+#### J-SAVE-LADO-DO-COMANDO — o comando diz de quem é; a sim aceita vários humanos
+- Spec e aceite: `docs/specs/multiplayer/M1-lado-do-comando.md`. **Feature de integração** (sim, tela, UI e
+  `src/main.ts`). Só depois de a branch `codex-unidades-pintadas` entrar na `main`.
+
+#### J-SAVE-DOIS-JOGADORES-SEM-REDE — o lockstep inteiro (turnos, atraso de 2 ticks, espera, desync) num processo
+- Spec e aceite: `docs/specs/multiplayer/M3-dois-jogadores-sem-rede.md`.
+
+#### J-ENTREGA-SERVIDOR-DE-SALA — o servidor Node com WebSocket, as salas e o protocolo
+- Spec e aceite: `docs/specs/multiplayer/M4-sala-e-servidor.md`.
+
+#### J-TELA-SALA-POR-LINK — criar sala, copiar o link, o saguão com vagas humano/IA, pronto e começar
+- Spec e aceite: `docs/specs/multiplayer/M4-sala-e-servidor.md`. **Feature de integração** (a sim ganha
+  `Surrender` e `criarPartidaEmRede`).
+
+#### J-ENTREGA-SERVIDOR-NA-OCI — o passo a passo da publicação na máquina do operador
+- Spec e aceite: `docs/specs/multiplayer/M4-sala-e-servidor.md`. O agente escreve e testa localmente; quem publica é
+  o operador.
+
+#### J-SAVE-JUIZ-NO-SERVIDOR — o servidor roda a própria cópia de cada partida e diz quem divergiu
+- Spec e aceite: `docs/specs/multiplayer/M5-robustez.md`.
+
+#### J-SAVE-VOLTAR-PARA-A-PARTIDA — quem cai abre o mesmo link e volta para a partida em curso
+- Spec e aceite: `docs/specs/multiplayer/M5-robustez.md`.
+
+#### J-TELA-PAUSA-E-DESISTENCIA — pausa por pedido, velocidade combinada no saguão, desistir pelo menu
+- Spec e aceite: `docs/specs/multiplayer/M5-robustez.md`.
+
+#### J-COMBATE-TIMES-E-QUATRO-LADOS — até 4 jogadores, times, névoa compartilhada e vitória por time
+- Spec e aceite: `docs/specs/multiplayer/M6-ate-quatro-jogadores.md`. Abre com uma medida que pode parar a fase.
+
+#### J-TERRENO-MAPAS-PARA-QUATRO — mapas de escaramuça para 3 a 4 vilas, com os inícios equilibrados
+- Spec e aceite: `docs/specs/multiplayer/M6-ate-quatro-jogadores.md`.
+
 #### I-TELA-PARTIDA-NAS-OPCOES — os controles da partida na aba Opções, o Salvar e o Carregar em popup, e o Reiniciar fase
 Pedido do operador (2026-10-17): "No controle da partida, deve ter uma opção chamada 'reiniciar fase' que reinicia aquele
 jogo. mova alguns controles da partida para o menu 'Opções' e faça já aparecer na tela como os menus Salvar que ao ser
