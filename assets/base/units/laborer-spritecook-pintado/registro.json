@@ -3,23 +3,66 @@
   "data": "2026-10-19",
   "fonte": "SpriteCook (plugin spritecook@spritecook), modo detalhado pintado a mao (pixel=false); imagens gpt-image-2, animacao frame-engine-v1.1",
   "motivo": "o builder em pixel art nao era o estilo do jogo (pintado a mao); o primeiro pintado saiu parecido com o serf (base_v1_parecida_com_serf.png, descartada). Prompt descreve o obreiro em pixel art: capacete de couro, torso nu musculoso, avental e tiras de couro, bolsa de ferramentas, munhequeiras, botas, martelo (a pedido do operador, no lugar da picareta).",
-  "referencia": { "asset_id": "1e9b4ba4-1fac-48a6-b60a-145e44fcf9ef", "nota": "obreiro em pixel art enviado antes, so como referencia de proporcao" },
-  "base": { "arquivo": "base.png", "asset_id": "b3d063f4-e420-4e4b-87d0-f465ae438a02", "edit_asset_id": "0070e0b6-57d2-43a0-95bf-12787410e6a0", "nota": "base_v2.png (0070e0b6) tinha picareta; base.png tem martelo" },
+  "referencia": {
+    "asset_id": "1e9b4ba4-1fac-48a6-b60a-145e44fcf9ef",
+    "nota": "obreiro em pixel art enviado antes, so como referencia de proporcao"
+  },
+  "base": {
+    "arquivo": "base.png",
+    "asset_id": "b3d063f4-e420-4e4b-87d0-f465ae438a02",
+    "edit_asset_id": "0070e0b6-57d2-43a0-95bf-12787410e6a0",
+    "nota": "base_v2.png (0070e0b6) tinha picareta; base.png tem martelo"
+  },
   "vistas_em_pe": {
-    "n": { "arquivo": "prep_n.png", "asset_id": "24ea8cf8-a508-4ecb-8299-61d5941136ca" },
-    "l": { "arquivo": "prep_e.png", "asset_id": "39dad158-faa2-4e8d-ab0e-de406298f956" },
-    "se": { "arquivo": "prep_se.png", "asset_id": "59add2f4-8616-4219-a32f-96424e7ab791" },
-    "ne": { "arquivo": "prep_ne.png", "asset_id": "325e2665-9934-481f-98ca-e3846eadbc3e" }
+    "n": {
+      "arquivo": "prep_n.png",
+      "asset_id": "24ea8cf8-a508-4ecb-8299-61d5941136ca"
+    },
+    "l": {
+      "arquivo": "prep_e.png",
+      "asset_id": "39dad158-faa2-4e8d-ab0e-de406298f956"
+    },
+    "se": {
+      "arquivo": "prep_se.png",
+      "asset_id": "59add2f4-8616-4219-a32f-96424e7ab791"
+    },
+    "ne": {
+      "arquivo": "prep_ne.png",
+      "asset_id": "325e2665-9934-481f-98ca-e3846eadbc3e"
+    }
   },
   "animacoes": {
-    "andar_s": { "arquivo": "walk_s.png", "asset_id": "28c7feb3-28f2-4b51-a470-2ad54729a883", "job": "ce7be783-4ebe-4ab3-8601-21cfbbbe50ae" },
-    "andar_n": { "arquivo": "walk_n.png", "asset_id": "cc2a7d76-5448-4cab-820f-fe6d7a676d98", "job": "7c2d1188-3dc7-40bc-aa99-c240f4a35066" },
-    "andar_l": { "arquivo": "walk_e.png", "asset_id": "d30dae8f-1156-43c8-ac21-05e1e7544266", "job": "468d8fc7-4702-43fb-b971-61c2c73c5faa" },
-    "andar_se": { "arquivo": "walk_se.png", "asset_id": "ca32f9aa-6b0e-49aa-9985-9633e3602a7d", "job": "e814d855-c70b-4df2-9afb-e445eac7a3ef" },
-    "andar_ne": { "arquivo": "walk_ne.png", "asset_id": "24d28f31-14ad-4194-9c5c-b3f5ac830ba0", "job": "192957f7-26ef-402c-9db1-ff523d524323" }
+    "andar_s": {
+      "arquivo": "walk_s.png",
+      "asset_id": "0078266d-eca2-4ac6-b4a3-203207979059",
+      "job": "21e14b3d-5330-4376-9e83-b757b6bf9924",
+      "creditos": 20,
+      "nota": "segunda geracao, passada estreita e pernas alternando; a primeira (walk_s_v1_pernas_abertas.png, 28c7feb3) tinha as pernas abertas e quase paradas"
+    },
+    "andar_n": {
+      "arquivo": "walk_n.png",
+      "asset_id": "cc2a7d76-5448-4cab-820f-fe6d7a676d98",
+      "job": "7c2d1188-3dc7-40bc-aa99-c240f4a35066"
+    },
+    "andar_l": {
+      "arquivo": "walk_e.png",
+      "asset_id": "d30dae8f-1156-43c8-ac21-05e1e7544266",
+      "job": "468d8fc7-4702-43fb-b971-61c2c73c5faa"
+    },
+    "andar_se": {
+      "arquivo": "walk_se.png",
+      "asset_id": "ca32f9aa-6b0e-49aa-9985-9633e3602a7d",
+      "job": "e814d855-c70b-4df2-9afb-e445eac7a3ef"
+    },
+    "andar_ne": {
+      "arquivo": "walk_ne.png",
+      "asset_id": "24d28f31-14ad-4194-9c5c-b3f5ac830ba0",
+      "job": "192957f7-26ef-402c-9db1-ff523d524323"
+    }
   },
-  "creditos_gastos_nesta_etapa": 181,
-  "saldo_depois": 348,
+  "creditos_gastos_nesta_etapa": 201,
+  "saldo_depois": 328,
   "montagem": "tools/laborer-pintado.py: andar 8 quadros e parado 4, 5 direcoes, altura 82 px, pe em y=91, SEM esticar no eixo x (o serf esticado virava folha de papel).",
-  "pendente": "morrer, trabalhar, martelar, assentar e arar continuam do obreiro antigo (pixel art); oeste, sudoeste e noroeste espelham. O serf ainda esta com o desenho esbelto e esticado."
+  "pendente": "morrer, trabalhar, martelar, assentar e arar continuam do obreiro antigo (pixel art); oeste, sudoeste e noroeste espelham. O serf ainda esta com o desenho esbelto e esticado.",
+  "ajustes": "altura 86 px (+5%); bonus de altura de 4% nas diagonais e 7% no perfil; nitidez 130% raio 0,8"
 }

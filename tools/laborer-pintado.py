@@ -22,7 +22,9 @@ RAIZ = Path(__file__).resolve().parent.parent
 BASE = RAIZ / 'assets/base/units/laborer-spritecook-pintado'
 ATLAS = RAIZ / 'assets/sprites/units/laborer'
 LARGURA, ALTURA = 64, 96
-ALTURA_DO_BUILDER = 82   # cabeca ate o pe: a do obreiro de antes (80-83)
+ALTURA_DO_BUILDER = 86   # cabeca ate o pe: 5% acima dos 82 do obreiro de antes (o operador achou pequeno)
+# de lado o corpo e mais estreito (30-50 px contra 60 de frente) e a mesma altura parece menor: um pouco mais alto nas vistas obliquas e no perfil
+BONUS_DIRECAO = {'s': 1.0, 'n': 1.0, 'se': 1.04, 'ne': 1.04, 'l': 1.07}
 # sem esticar no eixo x: o volume do perfil vem do desenho, nao de deformacao (o serf esticado virava folha de papel)
 ALARGA_X = {'s': 1.0, 'n': 1.0, 'se': 1.0, 'l': 1.0, 'ne': 1.0}
 PE_Y = 91                # linha do pe no quadro
@@ -55,7 +57,7 @@ def encaixar(img, escala, cx_origem, pe_origem, esc_x=1.0):
     """Reduz `img` pela escala e a poe num quadro 64x96, centro em x=32 e pe em PE_Y."""
     w, h = img.size
     reduzida = img.resize((max(1, round(w * escala * esc_x)), max(1, round(h * escala))), Image.LANCZOS)
-    reduzida = reduzida.filter(ImageFilter.UnsharpMask(radius=0.6, percent=60, threshold=2))
+    reduzida = reduzida.filter(ImageFilter.UnsharpMask(radius=0.8, percent=130, threshold=2))
     margem = 400  # o quadro de origem e maior que o destino: compoe numa tela larga e recorta
     tela = Image.new('RGBA', (LARGURA + 2 * margem, ALTURA + 2 * margem), (0, 0, 0, 0))
     x = round(32 - cx_origem * escala * esc_x)
@@ -97,7 +99,7 @@ def main():
         frames = quadros_da_folha(BASE / (andar + '.png'))
         caixas = [f.getbbox() for f in frames]
         u = uniao(caixas)
-        escala = ALTURA_DO_BUILDER / (u[3] - u[1])
+        escala = ALTURA_DO_BUILDER * BONUS_DIRECAO[direcao] / (u[3] - u[1])
         cx = (u[0] + u[2]) / 2
         for i, f in enumerate(frames):
             pintar(f'laborer/andar/{direcao}/{i:04d}', encaixar(f, escala, cx, u[3], ALARGA_X[direcao]))
