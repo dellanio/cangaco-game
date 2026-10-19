@@ -1,0 +1,31 @@
+{
+  "item": "TESTE-SPRITECOOK-BUILDER",
+  "data": "2026-10-19",
+  "fonte": "SpriteCook (plugin spritecook@spritecook, MCP https://mcp.spritecook.ai/mcp/claude), modo pixel art (pixel=true, gemini-nano-banana-2.1)",
+  "motivo": "o serf pintado (modo detalhado, TESTE-SPRITECOOK-SERF) nao agradou: o operador pediu as unidades em pixel art como modelo de tamanho e de estilo. O builder (laborer, o obreiro) e gerado em pixel art a partir do obreiro atual, para comparar com o serf.",
+  "referencia": {
+    "arquivo_local": "assets/base/units/laborer-pixellab/south.png",
+    "asset_id": "1e9b4ba4-1fac-48a6-b60a-145e44fcf9ef",
+    "nota": "o obreiro em pixel art (PixelLab) de frente, 84x84, enviado ao SpriteCook por create_asset_upload + PUT + finalize_asset_upload; sem terreno ao fundo"
+  },
+  "base": { "arquivo": "base.png", "asset_id": "a77732ae-ab1e-42a6-9112-c0d21d99193c", "job": "a055d3ad-9a6c-4b69-b531-40aba25d6770", "modelo": "gemini-nano-banana-2.1", "reference_asset_id": "1e9b4ba4-1fac-48a6-b60a-145e44fcf9ef", "creditos": 12, "tamanho": "82x82, figura de 81 px" },
+  "vistas_em_pe": {
+    "n": { "arquivo": "prep_n.png", "asset_id": "f2be6c34-e7e1-431d-9bce-d0a5160ac319", "edit_asset_id": "a77732ae-ab1e-42a6-9112-c0d21d99193c", "creditos": 12 },
+    "l": { "arquivo": "prep_e.png", "asset_id": "2012dc4d-0940-44c2-a312-2bb4d34e29bc", "edit_asset_id": "a77732ae-ab1e-42a6-9112-c0d21d99193c", "creditos": 12 },
+    "se": { "arquivo": "prep_se.png", "asset_id": "c6d02c5a-3988-4464-99b1-39c5ee3fa90a", "edit_asset_id": "a77732ae-ab1e-42a6-9112-c0d21d99193c", "creditos": 12 },
+    "ne": { "arquivo": "prep_ne.png", "asset_id": "7b1b16e6-9ff9-480b-9ee3-fa77ba405867", "edit_asset_id": "a77732ae-ab1e-42a6-9112-c0d21d99193c", "creditos": 12 }
+  },
+  "animacoes": {
+    "andar_s": { "arquivo": "walk_s.png", "asset_id": "54396b2f-31df-4f18-809c-793c3bb629c8", "job": "da6049ff-9b08-456f-ac85-12983011862d", "fonte": "base.png", "creditos": 20 },
+    "andar_n": { "arquivo": "walk_n.png", "asset_id": "da42c3c8-caab-4058-a014-87958de7c78a", "job": "4dfc751c-e9ff-4dde-896e-bb79e479fbe7", "fonte": "prep_n.png", "creditos": 20 },
+    "andar_l": { "arquivo": "walk_e.png", "asset_id": "90a43528-fe2e-42c6-90e4-8d5f7b979f51", "job": "561ca7ab-b012-4fd9-8d3f-4434c94e72a8", "fonte": "prep_e.png", "creditos": 20 },
+    "andar_ne": { "arquivo": "walk_ne.png", "asset_id": "814e85e9-6897-4bc1-a701-347d56a3e5c7", "job": "371fc6b6-4847-4399-bde4-dbd395993cb0", "fonte": "prep_ne.png", "creditos": 20 },
+    "andar_se": { "arquivo": "walk_se.png", "asset_id": "4162a2ee-2f06-4cd5-8f9f-4bd8a5e38cd5", "job": "5df5a52d-1321-4d6b-85df-e78e51658b9a", "fonte": "prep_se.png", "creditos": 20, "nota": "segunda geracao, com negative_prompt (fumaca, poeira, particulas, cabelo, rastro)" },
+    "andar_se_v1_descartada": { "arquivo": "walk_se_v1_com_manchas.png", "asset_id": "a3844cb2-7f52-4c88-9773-354a03417b2c", "job": "15fb9ccd-08f5-4aca-8568-7314fa205178", "fonte": "prep_se.png", "creditos": 20, "nota": "descartada: grumos marrons chapados (#632a18) colados ao capacete em 4 quadros; a cor e a mesma da sombra do capacete, entao nao saiam por filtro de cor" }
+  },
+  "creditos_gastos_nesta_sessao": 180,
+  "saldo_depois": 547,
+  "montagem": "tools/laborer-spritecook.py: andar 8 quadros e parado 4 quadros nas 5 direcoes; folhas de 94x94 e vistas de 82x82 reduzidas/ampliadas a 81 px de altura (a do obreiro de antes), pe em y=91, centro do tronco em x=32, paleta da folha reaplicada, alfa 0/255. O atlas de antes fica em antes/.",
+  "limpeza": "grumos soltos (componentes conexos < 40 px) e tudo acima do topo do capacete (laranja vivo, com 2 px de folga). Medido: o modelo 'aproxima a camera' no meio do passo (a figura vai de 80 a 90 px); cada quadro e normalizado para 81 px (escala entre 0,85 e 1,10).",
+  "pendente": "morrer, trabalhar, martelar, assentar e arar continuam do obreiro antigo (PixelLab); as direcoes oeste, sudoeste e noroeste o desenho espelha. Gerar essas animacoes custa cerca de 20 creditos por direcao e animacao (uns 400 para as quatro de oficio nas 5 direcoes), e o modelo precisa da ferramenta na mao."
+}

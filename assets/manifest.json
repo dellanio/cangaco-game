@@ -1088,8 +1088,8 @@
           "laco": false
         }
       },
-      "licenca": "arte gerada no PixelLab para o projeto, assinatura do operador, 2026-10-03",
-      "origem": {"base": "base/units/laborer-pixellab-v2/registro.json", "semente": null, "nota": "I-ARTE-UNIDADES-PIXELLAB-V2: o laborer de antes (de frente) girado em 8 direcoes no PixelLab v3 (personagem 0952e988-73f2-4b5d-96d8-916827de2b6c); parado v3 personalizado (respirar em pe) 4, andar walking-8-frames 8, morrer falling-back-death 7 + 1 parado + 4 esmaecendo, nas 5 direcoes canonicas; as animacoes de oficio e de ataque sao as de antes. O atlas de antes fica em base/units/laborer-pixellab-v2/antes/."}
+      "licenca": "parado e andar: gerado no SpriteCook (assinatura do operador, modo pixel art), 2026-10-19; morrer e os oficios: PixelLab (assinatura do operador), 2026-10-03",
+      "origem": {"base": "base/units/laborer-spritecook/registro.json", "semente": null, "nota": "TESTE-SPRITECOOK-BUILDER (branch teste-spritecook): parado e andar em pixel art no SpriteCook (registro.json), montados por tools/laborer-spritecook.py; o resto desta nota vale so para morrer e os oficios. I-ARTE-UNIDADES-PIXELLAB-V2: o laborer de antes (de frente) girado em 8 direcoes no PixelLab v3 (personagem 0952e988-73f2-4b5d-96d8-916827de2b6c); parado v3 personalizado (respirar em pe) 4, andar walking-8-frames 8, morrer falling-back-death 7 + 1 parado + 4 esmaecendo, nas 5 direcoes canonicas; as animacoes de oficio e de ataque sao as de antes. O atlas de antes fica em base/units/laborer-pixellab-v2/antes/."}
     },
     {
       "id": "stonemason",
