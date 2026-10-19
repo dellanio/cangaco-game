@@ -51,6 +51,12 @@ export function lerMensagem(texto: string, mensagemMaxBytes: number): LeituraDaM
       return typeof cru['sim'] === 'boolean' ? { ok: true, msg: { t: 'pronto', sim: cru['sim'] } } : invalida('pronto invalido');
     case 'iniciar':
       return { ok: true, msg: { t: 'iniciar' } };
+    case 'velocidade':
+      return typeof cru['valor'] === 'number' && Number.isInteger(cru['valor']) ? { ok: true, msg: { t: 'velocidade', valor: cru['valor'] } } : invalida('velocidade invalida');
+    case 'pausar':
+      return { ok: true, msg: { t: 'pausar' } };
+    case 'despausar':
+      return { ok: true, msg: { t: 'despausar' } };
     case 'sair':
       return { ok: true, msg: { t: 'sair' } };
     case 'pacote': {

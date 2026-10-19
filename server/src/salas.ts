@@ -9,6 +9,7 @@ import type {
   CodigoDeErro, DaSalaParaCliente, DaSalaParaServidor, LadoNoInicio, TipoDeVaga, VagaNaSala,
 } from '../../src/rede/protocolo-da-sala';
 import { NIVEL_DA_VAGA } from '../../src/rede/protocolo-da-sala';
+import { gameData } from '../../src/sim/data';
 
 export const ALFABETO_DO_CODIGO = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 export const TAMANHO_DO_CODIGO = 4;
@@ -35,6 +36,8 @@ export interface Sala {
   /** O indice da vaga do dono. */
   readonly dono: number;
   readonly mapa: string;
+  /** 1x, 2x ou 3x (`time.json: velocidadeDeJogo.opcoes`); o dono escolhe no saguao. */
+  readonly velocidade: number;
   readonly vagas: readonly VagaDaSala[];
   readonly comecou: boolean;
 }
@@ -75,7 +78,7 @@ export function criarSala(codigo: string, nomeDoDono: string, tokenDoDono: strin
       ? { indice, tipo: 'aberta', nome: nomeDoDono.trim(), faccao: FACCAO_PADRAO, pronto: false, conectado: true, token: tokenDoDono }
       : { indice, tipo: 'aberta', pronto: false, conectado: false }
   ));
-  return { codigo, dono: 0, mapa, vagas, comecou: false };
+  return { codigo, dono: 0, mapa, velocidade: gameData.tempo.velocidadeDeJogo.padrao, vagas, comecou: false };
 }
 
 function trocarVaga(sala: Sala, indice: number, vaga: VagaDaSala): Sala {
@@ -87,13 +90,14 @@ export function entrar(
   sala: Sala, nome: string, token: string | undefined, gerarToken: () => string,
 ): { readonly ok: true; readonly sala: Sala; readonly indice: number; readonly token: string } | { readonly ok: false; readonly erro: ErroDaSala } {
   if (!nomeValido(nome)) return erro('mensagem-invalida', 'o nome precisa ter de 1 a 24 caracteres');
-  if (sala.comecou) return erro('ja-comecou', 'a partida desta sala ja comecou');
+  // com o token de uma vaga, volta para ela (no saguao ou, J-SAVE-VOLTAR-PARA-A-PARTIDA, no meio da partida)
   if (token !== undefined) {
     const sua = sala.vagas.find((v) => v.token === token);
     if (sua !== undefined) {
       return { ok: true, sala: trocarVaga(sala, sua.indice, { ...sua, conectado: true }), indice: sua.indice, token };
     }
   }
+  if (sala.comecou) return erro('ja-comecou', 'a partida desta sala ja comecou');
   const livre = sala.vagas.find((v) => v.tipo === 'aberta' && !ocupadaPorHumano(v));
   if (livre === undefined) return erro('sala-cheia', 'a sala esta cheia');
   const novo = gerarToken();
@@ -136,7 +140,7 @@ export function podeIniciar(sala: Sala): { readonly ok: true } | { readonly ok: 
 
 /** As mensagens do saguao (as de lockstep nao passam aqui). `indice` e a vaga da CONEXAO que mandou. */
 export function aplicarMensagemDoSaguao(
-  sala: Sala, indice: number, msg: Exclude<DaSalaParaServidor, { t: 'criar' } | { t: 'entrar' }>,
+  sala: Sala, indice: number, msg: Exclude<DaSalaParaServidor, { t: 'criar' } | { t: 'entrar' } | { t: 'pausar' } | { t: 'despausar' }>,
 ): RespostaDoSaguao {
   if (sala.comecou && msg.t !== 'sair') return erro('ja-comecou', 'a partida desta sala ja comecou');
   const eu = sala.vagas[indice];
@@ -165,6 +169,10 @@ export function aplicarMensagemDoSaguao(
       const vagas = Array.from({ length: n }, (_, i): VagaDaSala => sala.vagas[i] ?? { indice: i, tipo: 'aberta', pronto: false, conectado: false });
       return { ok: true, sala: { ...sala, mapa: msg.id, vagas } };
     }
+    case 'velocidade':
+      if (!souDono) return erro('nao-e-o-dono', 'so o dono escolhe a velocidade');
+      if (!gameData.tempo.velocidadeDeJogo.opcoes.includes(msg.valor)) return erro('mensagem-invalida', 'velocidade invalida');
+      return { ok: true, sala: { ...sala, velocidade: msg.valor } };
     case 'faccao':
       if (typeof msg.id !== 'string' || msg.id.length === 0 || msg.id.length > 32) return erro('mensagem-invalida', 'faccao invalida');
       return { ok: true, sala: trocarVaga(sala, indice, { ...eu, faccao: msg.id }) };
@@ -192,5 +200,5 @@ export function visaoDaSala(sala: Sala, indice: number): Extract<DaSalaParaClien
     ...(v.nome === undefined ? {} : { nome: v.nome }),
     ...(v.faccao === undefined ? {} : { faccao: v.faccao }),
   }));
-  return { t: 'sala', codigo: sala.codigo, dono: sala.dono, mapa: sala.mapa, vagas, voceE: indice, token: sala.vagas[indice]?.token ?? '' };
+  return { t: 'sala', codigo: sala.codigo, dono: sala.dono, mapa: sala.mapa, velocidade: sala.velocidade, vagas, voceE: indice, token: sala.vagas[indice]?.token ?? '' };
 }

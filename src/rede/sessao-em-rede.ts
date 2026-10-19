@@ -29,6 +29,17 @@ export interface OpcoesDaSessaoEmRede {
   readonly atrasoTicks: number;
   readonly hashACadaTicks: number;
   readonly dados?: GameData;
+  /**
+   * J-SAVE-VOLTAR-PARA-A-PARTIDA — a sessao nasce de um save no meio da partida (`estado.tick > 0`). Os pacotes dos `atrasoTicks`
+   * ticks seguintes ao save nao foram mandados por ninguem (o passo que os mandaria aconteceu na vida anterior, e o que estava
+   * no socket quando ele caiu se perdeu): a sessao os manda vazios ja na criacao. O servidor ignora o que ja tinha chegado.
+   */
+  readonly retomando?: boolean;
+  /**
+   * J-SAVE-VOLTAR-PARA-A-PARTIDA — o ultimo tick que o servidor ja virou turno: pacote de tick ate esse e ignorado por ele, entao a
+   * sessao retomada nem o manda (o catch-up de dezenas de ticks passaria do limite de mensagens por segundo da conexao).
+   */
+  readonly naoMandarPacotesAte?: number;
 }
 
 export type SessaoEmRede = Sessao & {
@@ -54,6 +65,12 @@ export function criarSessaoEmRede(estadoInicial: GameState, opcoes: OpcoesDaSess
     else if (msg.t === 'esperando') esperando = msg.lados;
     else desync = msg.tick;
   });
+  const jaTurno = opcoes.naoMandarPacotesAte ?? 0;
+  if (opcoes.retomando === true) {
+    for (let k = 1; k <= atrasoTicks; k += 1) {
+      if (estado.tick + k > jaTurno) transporte.enviar({ t: 'pacote', tick: estado.tick + k, comandos: [] });
+    }
+  }
 
   return {
     get estado() {
@@ -81,7 +98,8 @@ export function criarSessaoEmRede(estadoInicial: GameState, opcoes: OpcoesDaSess
       const tickDoPacote = estado.tick + 1 + atrasoTicks;
       estado = step(estado, turno, dados);
       esperando = [];
-      transporte.enviar({ t: 'pacote', tick: tickDoPacote, comandos: fila.splice(0, fila.length) });
+      const comandos = fila.splice(0, fila.length);
+      if (tickDoPacote > jaTurno) transporte.enviar({ t: 'pacote', tick: tickDoPacote, comandos });
       if (estado.tick % hashACadaTicks === 0) transporte.enviar({ t: 'hash', tick: estado.tick, hash: hashDoEstado(estado) });
       for (const ouvinte of ouvintes) ouvinte(estado);
       return estado;

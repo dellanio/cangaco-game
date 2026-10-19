@@ -22,6 +22,18 @@ export interface MesaDeTurnos {
    * daqui em diante. Devolve os turnos que isso liberou. Repetir e inofensivo.
    */
   desistir(lado: number): DoServidor[];
+  /** J-SAVE-JUIZ-NO-SERVIDOR — o lado divergiu: a mesa deixa de esperar por ele (sem `Surrender`) e devolve o que isso liberou. */
+  afastar(lado: number): DoServidor[];
+  /** J-SAVE-VOLTAR-PARA-A-PARTIDA — o lado afastado voltou: a mesa volta a esperar pelo pacote dele. */
+  readmitir(lado: number): void;
+  /** A partida para para todos (nenhum turno novo sai depois). */
+  parar(): void;
+  /** J-TELA-PAUSA-E-DESISTENCIA — segura os turnos novos; os pacotes continuam chegando e ficam guardados. */
+  pausar(): void;
+  /** Solta o que ficou guardado, em ordem de tick. */
+  despausar(): DoServidor[];
+  /** O tick do ultimo turno emitido (0 antes do primeiro). */
+  ultimoTurno(): number;
 }
 
 export function criarMesaDeTurnos(lados: readonly number[], atrasoTicks: number): MesaDeTurnos {
@@ -30,13 +42,16 @@ export function criarMesaDeTurnos(lados: readonly number[], atrasoTicks: number)
   const hashes = new Map<number, Map<number, string>>();
   let proximo = atrasoTicks + 1;
   let parou = false;
+  let pausada = false;
   // os lados que desistiram; `devem` e a parte deles que ainda falta entrar num turno
   const ausentes = new Set<number>();
   const devem = new Set<number>();
+  // quem desistiu nunca volta a ser esperado
+  const desistidos = new Set<number>();
 
   function emitirProntos(): DoServidor[] {
     const saida: DoServidor[] = [];
-    while (!parou) {
+    while (!parou && !pausada) {
       const doTick = pacotes.get(proximo);
       if (doTick === undefined) break;
       const faltam = ordenados.filter((l) => !doTick.has(l) && !ausentes.has(l));
@@ -61,9 +76,29 @@ export function criarMesaDeTurnos(lados: readonly number[], atrasoTicks: number)
     inicio() {
       return Array.from({ length: atrasoTicks }, (_, i): DoServidor => ({ t: 'turno', tick: i + 1, comandos: [] }));
     },
+    afastar(lado) {
+      if (parou || !ordenados.includes(lado) || ausentes.has(lado)) return [];
+      ausentes.add(lado);
+      return emitirProntos();
+    },
+    readmitir(lado) {
+      if (!desistidos.has(lado)) ausentes.delete(lado);
+    },
+    parar() {
+      parou = true;
+    },
+    pausar() {
+      pausada = true;
+    },
+    despausar() {
+      pausada = false;
+      return emitirProntos();
+    },
+    ultimoTurno: () => proximo - 1,
     desistir(lado) {
       if (parou || !ordenados.includes(lado) || ausentes.has(lado)) return [];
       ausentes.add(lado);
+      desistidos.add(lado);
       devem.add(lado);
       return emitirProntos();
     },

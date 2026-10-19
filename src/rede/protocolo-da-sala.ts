@@ -23,6 +23,11 @@ export type DaSalaParaServidor =
   | { readonly t: 'faccao'; readonly id: string }
   | { readonly t: 'pronto'; readonly sim: boolean }
   | { readonly t: 'iniciar' }
+  /** So o dono, antes do inicio: a velocidade da partida (1x, 2x ou 3x), igual para todos e fixa. */
+  | { readonly t: 'velocidade'; readonly valor: number }
+  /** J-TELA-PAUSA-E-DESISTENCIA — na partida: pede a pausa, ou despausa (quem pausou, ou qualquer um depois do tempo maximo). */
+  | { readonly t: 'pausar' }
+  | { readonly t: 'despausar' }
   | { readonly t: 'sair' };
 
 /** Tudo o que um cliente pode mandar ao servidor. */
@@ -47,26 +52,47 @@ export interface LadoNoInicio {
 
 export type ResultadoPorLado = 'venceu' | 'perdeu';
 
+/** O que o servidor diz a quem entra na partida: a semente, o mapa, os lados e quem voce e. */
+export interface DadosDoInicio {
+  readonly semente: number;
+  readonly mapa: string;
+  readonly lados: readonly LadoNoInicio[];
+  readonly ladoLocal: number;
+  readonly atrasoTicks: number;
+  readonly hashACadaTicks: number;
+  /** A velocidade que o dono escolheu no saguao (todos os clientes usam `tickMs / velocidade`). */
+  readonly velocidade: number;
+}
+
 export type DaSalaParaCliente =
   | {
       readonly t: 'sala';
       readonly codigo: string;
       readonly dono: number;
       readonly mapa: string;
+      readonly velocidade: number;
       readonly vagas: readonly VagaNaSala[];
       readonly voceE: number;
       readonly token: string;
     }
-  | {
-      readonly t: 'inicio';
-      readonly semente: number;
-      readonly mapa: string;
-      readonly lados: readonly LadoNoInicio[];
-      readonly ladoLocal: number;
-      readonly atrasoTicks: number;
-      readonly hashACadaTicks: number;
-    }
+  | ({ readonly t: 'inicio' } & DadosDoInicio)
+  /**
+   * J-SAVE-VOLTAR-PARA-A-PARTIDA — quem volta com o token no meio da partida: o save do juiz (no `tick`) e os turnos ja
+   * emitidos depois dele. `inicio` e o mesmo do comeco (os lados e quem voce e), para a tela montar tudo igual.
+   */
+  | { readonly t: 'retomar'; readonly inicio: DadosDoInicio; readonly save: string; readonly tick: number; readonly turnos: readonly Extract<DoServidor, { t: 'turno' }>[] }
   | { readonly t: 'caiu'; readonly lado: number; readonly segundosParaDerrota: number }
+  /** A pausa mudou: quem pausou, ha quantos segundos, quantas pausas cada lado ja usou e o tempo maximo. */
+  | {
+      readonly t: 'pausa';
+      readonly pausado: boolean;
+      readonly por: number | null;
+      readonly desdeSegundos: number;
+      readonly usadas: Readonly<Record<string, number>>;
+      readonly maxSegundos: number;
+    }
+  /** O lado que tinha caido voltou: o aviso de queda some. */
+  | { readonly t: 'voltou'; readonly lado: number }
   | { readonly t: 'fim'; readonly resultado: Readonly<Record<string, ResultadoPorLado>> }
   | { readonly t: 'erro'; readonly codigo: CodigoDeErro; readonly texto: string };
 

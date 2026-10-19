@@ -615,7 +615,54 @@ serra produziam.
   dele; `avisoDeEspera` e a chamada `rede.aoPasso(...)` logo depois de `sessao.passo()` no laco; o 3o argumento `ladoLocal` em `montarFimDePartida(null, null, ladoLocal)`). `src/ui/fim-de-partida.ts`
   (`fimDoLado`, parametro `ladoLocal`), `src/ui/menu-inicial.ts` (botao `amigos` e o callback `aoAmigos`), `src/ui/estilo.css` (bloco novo no fim), novos `src/ui/saguao.ts` e `src/ui/aviso-de-espera.ts`; `src/inicio.ts`.
   `src/render/` nao foi tocado.
+- **Fechamento do M4:** `npm run verify` completo: suite normal 400 arquivos / 3 240 testes verdes; `test:transladado` com os MESMOS 14 testes vermelhos de antes (ver Perguntas em aberto), nenhum novo. Chave de `test-results.json` NAO marcada (o completo segue vermelho por causa deles).
 - **Numeros da corrida:** `verify:rapido` do commit do servidor: 81 arquivos / 3 230 testes / 194 s. O teste do servidor de verdade roda 2 000 ticks de dois clientes em ~5 s.
+
+### J-SAVE-JUIZ-NO-SERVIDOR, J-SAVE-VOLTAR-PARA-A-PARTIDA e J-TELA-PAUSA-E-DESISTENCIA (robustez) — M5
+
+**Pre-requisito da spec nao cumprido:** o M5 diz "M4 fechado e jogado pelo operador" (aceite 6 do M4, dois computadores em redes diferentes). Segui por pedido explicito do
+operador ("Prossiga para as 3 que faltam"); o aceite 6 do M4 e a medida da OCI do M5 continuam pendentes e nao sao do agente.
+
+- **Feito (verificado):**
+  - **Juiz** (`server/src/juiz-nucleo.ts` puro: `criarNucleoDoJuiz`, `decidirDesync`; `juiz.ts`: o mesmo nucleo em `worker_thread` ou em processo; `juiz-worker.ts`): cada sala em partida roda a PROPRIA copia
+    (estado de `criarPartidaEmRede`, `step` com os turnos da mesa, gravacao M0, hash a cada checkpoint, `fim` por lado quando a partida acaba). O servidor compara o hash de cada cliente com o do juiz
+    (R2): o lado que difere recebe `desync` e a mesa o afasta (`mesa.afastar`), os outros seguem se ainda ha 2 ou mais de acordo; senao `desync` para todos e `mesa.parar()`. A evidencia vai para
+    `server/desyncs/<codigo>-<tick>.json` (gravacao + hashes de cada lado). R3: o atraso do juiz e medido a cada turno (`/estatisticas` na propria maquina, `estatisticas()` no teste).
+  - **Voltar para a partida**: `entrar` com o token no meio da partida devolve o `retomar { inicio, save (do juiz), tick, turnos emitidos depois do save }`; o cliente carrega o save
+    (`montarPartidaRetomada`), roda os turnos pendentes sem desenhar (`alcancar`) e entra no ritmo; voltar dentro da tolerancia cancela a derrota por queda (`voltou`). A sessao retomada manda de cara os pacotes VAZIOS
+    dos `atrasoTicks` ticks seguintes ao save (`retomando`): os do socket que caiu se perdem (o teste achou isto: sem eles a mesa espera para sempre).
+  - **Pausa, velocidade e desistir**: `src/rede/pausa.ts` (regras puras: uma por vez, `pausasPorPartida`, `pausaMaxSegundos`), `pausar`/`despausar` no servidor (a mesa SEGURA os turnos novos: os dois param no mesmo tick;
+    o despausar solta os guardados em ordem), mensagem `pausa` (quem, ha quantos segundos, quantas usadas), aviso "<nome> pausou a partida (x s de y s)" e a tecla P pedindo ao servidor; velocidade 1x/2x/3x escolhida pelo dono no saguao
+    (`velocidade` em `sala`/`inicio`/`retomar`, o laco usa a do servidor, as teclas de acelerar nao fazem nada numa sala); o servidor recusa pacote para alem de `ultimoTurno + atraso + 10`;
+    botao "Desistir da partida" na aba Opcoes (confirmacao em duas etapas) que manda o `Surrender` do proprio lado, e o `fim` sai do juiz quando ele roda esse turno.
+  - Dados novos em `data/multiplayer.json`: `juizAtrasoMaxTicks` 50, `pausaMaxSegundos` 120, `pausasPorPartida` 3 (com regra no `validate:data`). `tools/carga-do-juiz.js` (a carga de N salas, para o teste e para medir a OCI).
+- **Aceites (verificados):**
+  - `tests/J-SAVE-JUIZ-NO-SERVIDOR.test.ts` (7 casos): a decisao do desync com TRES lados por tabela (so o que difere recebe, a partida segue com dois de acordo; com menos de dois para todos); no servidor real EMPACOTADO
+    (juiz numa `worker_thread` de verdade) o cliente B adulterado no tick 1 000 leva `desync` no 1 010 e o arquivo de desync reproduz o hash do juiz (`reproduzir` da gravacao, no tick 1 010); 20 salas simultaneas x 300 ticks sem desync nem erro.
+  - `tests/J-SAVE-VOLTAR-PARA-A-PARTIDA.test.ts` (3 casos, servidor empacotado): B fecha o socket no 1 500, volta com o token e os dois chegam ao 1 800 e ao 1 830 com o mesmo hash, sem `desync` nem `fim`; token errado e token de outra sala nao
+    recuperam vaga (`ja-comecou`); voltar antes da tolerancia (2 s no teste) cancela a derrota (sem `fim`, a partida segue e os hashes batem). Roteiro `tools/shots/J-SAVE-VOLTAR-PARA-A-PARTIDA.js`: F5 no B no meio da partida, volta para a mesma partida
+    (tick 118 -> 221 ao voltar, `retomar` + `alcancar`), 77 ticks em comum depois, 0 hashes diferentes.
+  - `tests/J-TELA-PAUSA-E-DESISTENCIA.test.ts` (9 casos): a regra da pausa por tabela; no servidor real, a pausa para os dois no mesmo tick (e continuam parados), so quem pausou despausa, o despausar retoma os dois com hash igual, a quarta pausa
+    e recusada, depois do tempo maximo (relogio injetado) o outro despausa; velocidade (so o dono, valor invalido recusado, 3x chega ao `inicio` dos dois, fixa depois de comecar); desistir (o `Surrender` do B: o juiz manda `fim` {0 venceu, 1 perdeu}).
+    Roteiro `tools/shots/J-TELA-PAUSA-E-DESISTENCIA.js`: P no A, as duas paginas param no mesmo tick com o aviso, P de novo e andam; o B desiste pelo menu e o A ve a tela de VITORIA, o B a de derrota (capturas abertas).
+- **Medida de carga (evidencia da sessao, nao asserção — CLAUDE.md §8):** `node tools/carga-do-juiz.js --salas 20 --ticks 6000 --ritmo 10` contra o bundle do servidor NESTA maquina (16 nucleos logicos, outras coisas abertas):
+  20 salas 1x1 em tempo real (655 s), **maior atraso do juiz 5 ticks**, 0 vezes acima de 50, 0 desyncs. **Falta medir na maquina da OCI** (a spec manda): rodar o mesmo comando contra o servidor publicado e ler
+  `curl http://localhost:8787/estatisticas` na propria maquina; aumentar `--salas` ate o atraso do juiz passar de `juizAtrasoMaxTicks`. No teste permanente (20 salas x 300 ticks, o mais rapido possivel) o atraso foi 28-34 ticks
+  (tambem evidencia: `test-output/J-SAVE-JUIZ-NO-SERVIDOR.json`).
+- **Desvios da spec / decisoes minhas (revisar):**
+  1. **Pausa nao e comando da sim.** A spec pede um `Pausar` "como o `Surrender`, aplicado pelo servidor, valendo no tick T+2". Fiz a pausa na mesa de turnos (segura os turnos novos): a sim fica intocada e o efeito (parar os dois no mesmo tick;
+     despausar retoma os dois) e o mesmo. O tick da pausa e o do ultimo turno emitido, nao T+2.
+  2. **"Tres clientes" do aceite 1 do juiz:** o unico mapa de escaramuca tem 2 vagas, entao nao ha sala de 3 lados antes do M6. O caso de tres lados e a funcao pura `decidirDesync` por tabela; o servidor real foi testado 1x1 (onde o desync para para todos).
+  3. **Atraso/CPU do juiz nao sao asserção** (CLAUDE.md §8 revoga teto de medida de relogio); a spec escreve "nenhum juiz passa do atraso maximo" como aceite. O teste afirma o determinístico (todas as salas chegam ao fim, sem desync nem erro) e grava o numero.
+     O aceite 2 com **6 000 ticks** nao esta no `verify` (20 salas x 6 000 ticks em tempo real levam ~11 min): ele roda por `tools/carga-do-juiz.js`. Mover para a suite longa e decisao do operador.
+  4. **`retomar` leva tambem o `inicio`** (lados, `ladoLocal`, velocidade...), alem de `{save, tick, turnos}` da spec, e ha mensagens que a spec nao lista: `voltou`, `pausa`, `pausar`/`despausar`, `velocidade`.
+  5. Quem diverge (e a mesa afasta) pode recarregar a pagina e voltar pelo mesmo `retomar`: ja funciona, mas nao testei esse caminho ponta a ponta (hipotese).
+  6. O `Caddyfile` do DEPLOY nao repassa `/estatisticas` (so `localhost:8787`); o worker do juiz exige `server/dist/juiz-worker.js` ao lado do `principal.js` (o `vite.config.mts` gera os dois).
+  7. `fim` de vitoria por destruicao agora tambem vem do servidor (o juiz roda a sim), alem do que cada cliente ve pelo proprio `state.partida`.
+- **Aberto/limites (nao verificado):** o aviso de espera cobre a barra de recursos no alto da tela; carregar save no meio de uma sala continua nao bloqueado; a sessao retomada nao manda os pacotes de ticks que o servidor ja virou turno
+  (`naoMandarPacotesAte`: ele os ignoraria e o catch-up passaria do limite de 40 mensagens por segundo), mas **nao medi um catch-up grande num navegador real** (o roteiro do F5 tem dezenas de ticks pendentes, nao milhares).
+- **Arquivos de `src/main.ts`, `src/render/` e `src/ui/` tocados no M5:** `src/main.ts` (import de `montarDesistir`; `velocidadePadrao: rede?.velocidade ?? ...`; `ligarTeclasDoTempo(rede === null ? laco : rede.controleDoTempo, window)`; `if (rede !== null) montarDesistir(...)` ao lado do `avisoDeEspera`).
+  `src/ui/saguao.ts` (seletor da velocidade), novo `src/ui/desistir.ts`. `src/render/` nao foi tocado.
 
 ## Perguntas em aberto
 

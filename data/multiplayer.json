@@ -6,5 +6,8 @@
   "salaDepoisDoFimMinutos": 10,
   "mensagemMaxBytes": 16384,
   "mensagensPorSegundoMax": 40,
-  "quedaToleradaSegundos": 60
+  "quedaToleradaSegundos": 60,
+  "juizAtrasoMaxTicks": 50,
+  "pausaMaxSegundos": 120,
+  "pausasPorPartida": 3
 }

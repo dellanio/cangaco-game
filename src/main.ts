@@ -39,6 +39,7 @@ import { montarAlertas } from './ui/alertas';
 import { montarAvisoDoTempo } from './ui/aviso-tempo';
 import { montarFimDePartida } from './ui/fim-de-partida';
 import { montarAvisoDeEspera } from './ui/aviso-de-espera';
+import { montarDesistir } from './ui/desistir';
 import type { PartidaDaSala } from './rede/partida-da-sala';
 import { montarObjetivoDaFase } from './ui/objetivo-da-fase';
 import { gravarVitoria, objetivoEmTexto, proximaFase, resumoDasFases } from './campanha';
@@ -145,6 +146,7 @@ export function iniciarPartida(
   const ladoLocal = rede?.ladoLocal ?? LADO_DO_JOGADOR;
   const sessao = rede?.sessao ?? criarSessao(estadoInicial, { ladoLocal, gravador: criarGravador(estadoInicial), novoGravador: (e) => criarGravador(e) });
   const avisoDeEspera = rede === null ? null : montarAvisoDeEspera();
+  if (rede !== null) montarDesistir(() => { rede.desistir(); });
   const ponteDeGravacao = criarPonteDeGravacao(sessao);
   // I-TELA-JORNAL — o jornal das noticias importantes; le os eventos de cada passo
   const jornal = montarJornal(configDoJornal as ConfigDoJornal, gameData.tempo.tickMs);
@@ -229,10 +231,12 @@ export function iniciarPartida(
     },
     tickMs: gameData.tempo.tickMs,
     velocidades: gameData.tempo.velocidadeDeJogo.opcoes,
-    velocidadePadrao: gameData.tempo.velocidadeDeJogo.padrao,
+    // J-TELA-PAUSA-E-DESISTENCIA: numa sala, a velocidade e a que o dono escolheu no saguao (fixa)
+    velocidadePadrao: rede?.velocidade ?? gameData.tempo.velocidadeDeJogo.padrao,
     nascerPausado: nascerPausadoPelaUrl(window.location.search),
   });
-  ligarTeclasDoTempo(laco, window);
+  // numa sala a pausa e do servidor (para os dois no mesmo tick) e a velocidade e fixa: so a tecla de pausa fica, pelo controle da sala
+  ligarTeclasDoTempo(rede === null ? laco : rede.controleDoTempo, window);
   // aba oculta pausa; voltar a aba NAO retoma (o jogador aperta P)
   pausarAoOcultar(laco, document);
 

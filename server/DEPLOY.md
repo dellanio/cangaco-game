@@ -113,6 +113,8 @@ Depois, o **aceite do operador** (fora do agente): dois computadores em redes di
 um cria a sala, o outro entra pelo link, e jogam uma partida 1x1 completa.
 
 ## Notas
+- O juiz de cada sala roda numa `worker_thread` (`server/dist/juiz-worker.js`, ao lado do `principal.js`: o `npm --prefix server run build` gera os dois). A evidencia de desync vai para `server/desyncs/<codigo>-<tick>.json` (dentro do `WorkingDirectory`).
+- **Medir quantas salas a maquina aguenta** (aceite do M5): `node tools/carga-do-juiz.js --url wss://<dominio>/ws --salas 20 --ticks 6000 --ritmo 10` (de qualquer maquina com o repo e `npm ci`), e na propria OCI `curl http://localhost:8787/estatisticas` para ler o `maiorAtrasoDoJuiz` (em ticks; o limite e `juizAtrasoMaxTicks`, 50). Suba `--salas` ate o atraso passar do limite. O `Caddyfile` nao repassa `/estatisticas`.
 - O servidor guarda tudo na memória: sem banco, sem arquivo. `salaOciosaMinutos`, `salaDepoisDoFimMinutos`, `mensagemMaxBytes`,
   `mensagensPorSegundoMax` e `quedaToleradaSegundos` estão em `data/multiplayer.json` (entram no build do servidor).
 - O servidor **não roda a simulação** (o juiz é o M5): só retransmite os turnos. Duas máquinas com hashes diferentes recebem

@@ -2218,7 +2218,7 @@ function validarMultiplayer(config, erros) {
   if (!Number.isInteger(config.atrasoTicks) || config.atrasoTicks <= 0) e('atrasoTicks precisa ser inteiro > 0');
   if (!Number.isInteger(config.esperaAvisoMs) || config.esperaAvisoMs <= 0) e('esperaAvisoMs precisa ser inteiro > 0');
   // J-ENTREGA-SERVIDOR-DE-SALA: os limites do servidor
-  for (const campo of ['salaOciosaMinutos', 'salaDepoisDoFimMinutos', 'mensagemMaxBytes', 'mensagensPorSegundoMax', 'quedaToleradaSegundos']) {
+  for (const campo of ['salaOciosaMinutos', 'salaDepoisDoFimMinutos', 'mensagemMaxBytes', 'mensagensPorSegundoMax', 'quedaToleradaSegundos', 'juizAtrasoMaxTicks', 'pausaMaxSegundos', 'pausasPorPartida']) {
     if (!Number.isInteger(config[campo]) || config[campo] <= 0) e(`${campo} precisa ser inteiro > 0`);
   }
 }

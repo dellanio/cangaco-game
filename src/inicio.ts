@@ -31,7 +31,7 @@ import { codigoDaSalaNoCaminho, enderecoDoServidor, pedeSalaNova } from './sala-
 import { criarCanal } from './rede/transporte-ws';
 import type { Canal } from './rede/transporte-ws';
 import { criarClienteDeSala } from './rede/cliente-de-sala';
-import { montarPartidaDaSala } from './rede/partida-da-sala';
+import { montarPartidaDaSala, montarPartidaRetomada } from './rede/partida-da-sala';
 import { montarSaguao } from './ui/saguao';
 import type { Saguao } from './ui/saguao';
 import type { DaSalaParaCliente } from './rede/protocolo-da-sala';
@@ -98,6 +98,7 @@ function abrirSala(codigo: string | null, ajuda: Ajuda | null = null): Promise<v
     let saguao: Saguao | null = null;
     saguao = montarSaguao(cliente, {
       codigoDoLink: codigo,
+      velocidades: gameData.tempo.velocidadeDeJogo.opcoes,
       nomeSalvo: () => { try { return gaveta?.getItem(CHAVE_DO_NOME) ?? null; } catch { return null; } },
       guardarNome: (nome) => { try { gaveta?.setItem(CHAVE_DO_NOME, nome); } catch { /* sem gaveta: pergunta de novo da proxima vez */ } },
       linkDaSala: (c) => `${window.location.origin}/sala/${c}`,
@@ -107,17 +108,20 @@ function abrirSala(codigo: string | null, ajuda: Ajuda | null = null): Promise<v
     });
     let comecou = false;
     cliente.aoMudar((s) => {
-      if (s.fase !== 'partida' || s.inicio === null || comecou) return;
+      const entrada = s.inicio ?? s.retomada;
+      if (s.fase !== 'partida' || entrada === null || comecou) return;
       comecou = true;
       saguao?.fechar();
-      void jogarEmSala(s.inicio, canal, ajuda).then(pronto);
+      void jogarEmSala(entrada, canal, ajuda).then(pronto);
     });
   });
 }
 
-async function jogarEmSala(inicio: Extract<DaSalaParaCliente, { t: 'inicio' }>, canal: Canal, ajuda: Ajuda | null): Promise<void> {
+async function jogarEmSala(entrada: Extract<DaSalaParaCliente, { t: 'inicio' | 'retomar' }>, canal: Canal, ajuda: Ajuda | null): Promise<void> {
   // a sessao nasce ANTES do import do jogo: o que o servidor mandar depois do `inicio` o canal guarda
-  const partida = montarPartidaDaSala(inicio, canal);
+  const partida = entrada.t === 'retomar' ? montarPartidaRetomada(entrada, canal) : montarPartidaDaSala(entrada, canal);
+  // J-SAVE-VOLTAR-PARA-A-PARTIDA: quem volta roda os turnos pendentes (sem desenhar) antes de a tela entrar no ritmo
+  if (entrada.t === 'retomar') await partida.alcancar();
   const carregamento = montarCarregamento();
   const modulo = await import('./main');
   const { preferencias, opcoes, dicas } = somDaPagina();

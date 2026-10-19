@@ -11,6 +11,7 @@ type Sala = Extract<DaSalaParaCliente, { t: 'sala' }>;
 type Inicio = Extract<DaSalaParaCliente, { t: 'inicio' }>;
 type Erro = Extract<DaSalaParaCliente, { t: 'erro' }>;
 type Fim = Extract<DaSalaParaCliente, { t: 'fim' }>;
+type Retomar = Extract<DaSalaParaCliente, { t: 'retomar' }>;
 type Caiu = Extract<DaSalaParaCliente, { t: 'caiu' }>;
 
 /** Onde o token fica: o `localStorage`, ou um mapa nos testes. */
@@ -26,6 +27,8 @@ export interface SituacaoDaSala {
   readonly sala: Sala | null;
   readonly erro: Erro | null;
   readonly inicio: Inicio | null;
+  /** J-SAVE-VOLTAR-PARA-A-PARTIDA: o save e os turnos de quem volta no meio da partida (no lugar do `inicio`). */
+  readonly retomada: Retomar | null;
   readonly fim: Fim | null;
   /** Quem caiu na partida (a tela diz "<nome> caiu"). */
   readonly caiu: Caiu | null;
@@ -40,6 +43,8 @@ export interface ClienteDeSala {
   entrar(codigo: string, nome: string): void;
   vaga(indice: number, tipo: TipoDeVaga): void;
   mapa(id: string): void;
+  /** So o dono, antes do inicio: 1x, 2x ou 3x para todos. */
+  velocidade(valor: number): void;
   faccao(id: string): void;
   pronto(sim: boolean): void;
   iniciar(): void;
@@ -49,7 +54,7 @@ export interface ClienteDeSala {
 }
 
 export function criarClienteDeSala(canal: Canal, gaveta: GavetaDeTokens | null): ClienteDeSala {
-  let s: SituacaoDaSala = { fase: 'conectando', sala: null, erro: null, inicio: null, fim: null, caiu: null };
+  let s: SituacaoDaSala = { fase: 'conectando', sala: null, erro: null, inicio: null, retomada: null, fim: null, caiu: null };
   const ouvintes: Array<(s: SituacaoDaSala) => void> = [];
   const mudar = (parcial: Partial<SituacaoDaSala>): void => {
     s = { ...s, ...parcial };
@@ -80,8 +85,14 @@ export function criarClienteDeSala(canal: Canal, gaveta: GavetaDeTokens | null):
       case 'inicio':
         mudar({ fase: 'partida', inicio: m, erro: null });
         break;
+      case 'retomar':
+        mudar({ fase: 'partida', retomada: m, erro: null });
+        break;
       case 'caiu':
         mudar({ caiu: m });
+        break;
+      case 'voltou':
+        if (s.caiu?.lado === m.lado) mudar({ caiu: null });
         break;
       case 'fim':
         mudar({ fim: m });
@@ -114,6 +125,7 @@ export function criarClienteDeSala(canal: Canal, gaveta: GavetaDeTokens | null):
     },
     vaga: (indice, tipo) => canal.enviar({ t: 'vaga', indice, tipo }),
     mapa: (id) => canal.enviar({ t: 'mapa', id }),
+    velocidade: (valor) => canal.enviar({ t: 'velocidade', valor }),
     faccao: (id) => canal.enviar({ t: 'faccao', id }),
     pronto: (sim) => canal.enviar({ t: 'pronto', sim }),
     iniciar: () => canal.enviar({ t: 'iniciar' }),

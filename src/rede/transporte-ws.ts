@@ -31,7 +31,7 @@ export interface Canal {
   fechar(): void;
 }
 
-const TIPOS_DO_SERVIDOR = new Set(['sala', 'inicio', 'turno', 'esperando', 'desync', 'caiu', 'fim', 'erro']);
+const TIPOS_DO_SERVIDOR = new Set(['sala', 'inicio', 'retomar', 'turno', 'esperando', 'desync', 'caiu', 'voltou', 'pausa', 'fim', 'erro']);
 
 export function criarCanal(socket: SocketMinimo): Canal {
   const ouvintes = new Set<(msg: MensagemDoServidor) => void>();

@@ -13,6 +13,8 @@ const TIPOS_DE_VAGA: readonly TipoDeVaga[] = ['aberta', 'ia-facil', 'ia-medio', 
 export interface OpcoesDoSaguao {
   /** O codigo do link `/sala/<CODIGO>` que abriu a pagina, ou `null` (veio do menu: vai criar uma sala). */
   readonly codigoDoLink: string | null;
+  /** As velocidades que o jogo oferece (`time.json`): o dono escolhe uma. */
+  readonly velocidades: readonly number[];
   nomeSalvo(): string | null;
   guardarNome(nome: string): void;
   /** O link completo de uma sala (origem da pagina + `/sala/<codigo>`). */
@@ -130,6 +132,18 @@ export function montarSaguao(cliente: ClienteDeSala, opcoes: OpcoesDoSaguao): Sa
   seletorDoMapa.dataset.campo = 'mapa';
   seletorDoMapa.addEventListener('change', () => { cliente.mapa(seletorDoMapa.value); });
   campoDoMapa.append(seletorDoMapa);
+  // a velocidade da partida: o dono escolhe, os outros veem; fixa durante o jogo
+  const campoDaVelocidade = elemento('label', 'campo');
+  campoDaVelocidade.append(elemento('span', '', textos.velocidade));
+  const seletorDaVelocidade = elemento('select');
+  seletorDaVelocidade.dataset.campo = 'velocidade';
+  for (const n of opcoes.velocidades) {
+    const o = elemento('option', '', textos.velocidadeValor.replace('{n}', String(n)));
+    o.value = String(n);
+    seletorDaVelocidade.append(o);
+  }
+  seletorDaVelocidade.addEventListener('change', () => { cliente.velocidade(Number(seletorDaVelocidade.value)); });
+  campoDaVelocidade.append(seletorDaVelocidade);
   const botaoPronto = botao('pronto', textos.pronto, () => {
     const s = cliente.situacao().sala;
     const eu = s?.vagas[s.voceE];
@@ -144,7 +158,7 @@ export function montarSaguao(cliente: ClienteDeSala, opcoes: OpcoesDoSaguao): Sa
   botaoSair.dataset.tamanho = 'pequeno';
   telaDoSaguao.append(
     elemento('p', 'lema', textos.link), linhaDoLink, avisoDeCopia,
-    elemento('h2', '', textos.jogadores), listaDeVagas, campoDoMapa, botaoPronto, linhaDoComecar, botaoSair,
+    elemento('h2', '', textos.jogadores), listaDeVagas, campoDoMapa, campoDaVelocidade, botaoPronto, linhaDoComecar, botaoSair,
   );
 
   // ---- a sala que nao existe mais ----
@@ -256,6 +270,8 @@ export function montarSaguao(cliente: ClienteDeSala, opcoes: OpcoesDoSaguao): Sa
     }
     if (seletorDoMapa.value !== sala.mapa) seletorDoMapa.value = sala.mapa;
     seletorDoMapa.disabled = !souDono;
+    if (seletorDaVelocidade.value !== String(sala.velocidade)) seletorDaVelocidade.value = String(sala.velocidade);
+    seletorDaVelocidade.disabled = !souDono;
 
     const eu = sala.vagas[sala.voceE];
     botaoPronto.textContent = eu?.pronto === true ? textos.naoPronto : textos.pronto;
