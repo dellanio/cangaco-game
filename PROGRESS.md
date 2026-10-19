@@ -711,6 +711,7 @@ operador ("Prossiga para as 3 que faltam"); o aceite 6 do M4 e a medida da OCI d
   7. **Telas ainda presas ao lado 0** (M1/M4): `ui/minimapa.ts:100`, `ui/alertas.ts:106`, `ui/jornal.ts`, `ui/encomenda.ts:51`, `ui/desfazer.ts:19`, `ui/partida-guiada.ts`, sons e `padre-visual`. Com ate 4 jogadores isto afeta 3 deles; nao medi o que aparece errado para cada um.
   8. **Nenhum teste de navegador com 4 HUMANOS** (o roteiro tem 2 humanos + 2 IA); o de 4 humanos e o do servidor (clientes sem tela, 3 000 ticks).
   9. `gerar-mapas-de-sala --conferir` compara texto cru e, num checkout com CRLF, acusaria diferenca; o teste do J-TERRENO normaliza as quebras de linha (corrigido: o `--conferir` tambem normaliza).
+- **Fechamento do M6:** `npm run verify` completo: suite normal 3 282 testes verdes (406 arquivos); `test:transladado` com os MESMOS 14 vermelhos de antes (nenhum novo: os testes de mapa de sala e de times passam tambem no mundo transladado). Chave de `test-results.json` NAO marcada (o completo segue vermelho por causa deles).
 - **Arquivos de `src/main.ts`, `src/render/` e `src/ui/` tocados no M6:** `src/ui/saguao.ts` (time por vaga, mapas que cabem), `src/ui/estilo.css` (a linha da vaga com tres colunas), `src/inicio.ts` (troca do `gameData` para o mapa de sala; os mapas do seletor). `src/main.ts` e `src/render/` nao foram tocados.
 
 ## Perguntas em aberto
