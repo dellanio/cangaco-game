@@ -31,6 +31,7 @@
     "@eslint/js": "^10.0.1",
     "@playwright/test": "1.63.0",
     "@types/node": "^26.6.2",
+    "@types/ws": "^8.18.2",
     "eslint": "^10.11.0",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.70.0",
@@ -38,6 +39,7 @@
     "vitest": "^5.0.1"
   },
   "dependencies": {
-    "phaser": "3.90.0"
+    "phaser": "3.90.0",
+    "ws": "^8.22.0"
   }
 }

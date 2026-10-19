@@ -331,3 +331,16 @@ export type Command =
  * a sim so deixa um lado mexer no que e dele (`sim/posse.ts`).
  */
 export type ComandoComLado = Command & { readonly lado?: number };
+
+/**
+ * J-ENTREGA-SERVIDOR-DE-SALA — os tipos de comando como lista de execucao (o servidor recusa o que nao esta aqui, antes
+ * de repassar a todos). O `Record` obriga a listar TODOS: comando novo em `Command` sem entrada aqui nao compila.
+ */
+const TIPOS_DE_COMANDO_POR_CHAVE: Record<Command['type'], true> = {
+  PlaceBlueprint: true, PlaceRoad: true, PlowField: true, UnplanField: true, DemolishRoad: true, DemolishBuilding: true,
+  EnqueueTraining: true, CancelTraining: true, SetBuildingPaused: true, SetBuildingMode: true, SetProductionQuota: true,
+  AttackUnit: true, MoveUnits: true, StormAttack: true, FeedUnits: true, SetTrade: true, HireMercenary: true,
+  ConvertUnit: true, TrainSoldier: true, SetBuildingRepair: true, SetStorehouseAccept: true, SetWareDistribution: true,
+  AttackBuilding: true, Surrender: true,
+};
+export const TIPOS_DE_COMANDO: ReadonlySet<string> = new Set(Object.keys(TIPOS_DE_COMANDO_POR_CHAVE));

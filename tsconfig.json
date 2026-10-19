@@ -16,5 +16,5 @@
     "skipLibCheck": true,
     "types": ["vitest/globals", "node"]
   },
-  "include": ["src", "tests", "vitest.config.mts"]
+  "include": ["src", "tests", "server/src", "vitest.config.mts"]
 }

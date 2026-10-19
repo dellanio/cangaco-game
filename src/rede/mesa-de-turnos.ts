@@ -16,6 +16,12 @@ export interface MesaDeTurnos {
   inicio(): DoServidor[];
   /** Processa uma mensagem do cliente do `lado` e devolve o que emitir a todos. */
   receber(lado: number, msg: DoCliente): DoServidor[];
+  /**
+   * J-ENTREGA-SERVIDOR-DE-SALA — o `lado` caiu e o tempo de espera acabou: a mesa deixa de esperar por ele (conta o
+   * pacote dele como vazio, em todo tick) e poe um `Surrender` carimbado com o lado dele no primeiro turno que sair
+   * daqui em diante. Devolve os turnos que isso liberou. Repetir e inofensivo.
+   */
+  desistir(lado: number): DoServidor[];
 }
 
 export function criarMesaDeTurnos(lados: readonly number[], atrasoTicks: number): MesaDeTurnos {
@@ -24,13 +30,16 @@ export function criarMesaDeTurnos(lados: readonly number[], atrasoTicks: number)
   const hashes = new Map<number, Map<number, string>>();
   let proximo = atrasoTicks + 1;
   let parou = false;
+  // os lados que desistiram; `devem` e a parte deles que ainda falta entrar num turno
+  const ausentes = new Set<number>();
+  const devem = new Set<number>();
 
   function emitirProntos(): DoServidor[] {
     const saida: DoServidor[] = [];
     while (!parou) {
       const doTick = pacotes.get(proximo);
       if (doTick === undefined) break;
-      const faltam = ordenados.filter((l) => !doTick.has(l));
+      const faltam = ordenados.filter((l) => !doTick.has(l) && !ausentes.has(l));
       if (faltam.length > 0) {
         // alguem ja mandou este tick e outro nao: avisa quem falta
         saida.push({ t: 'esperando', lados: faltam });
@@ -39,6 +48,7 @@ export function criarMesaDeTurnos(lados: readonly number[], atrasoTicks: number)
       const comandos: ComandoComLado[] = [];
       for (const lado of ordenados) {
         for (const c of doTick.get(lado) ?? []) comandos.push({ ...c, lado });
+        if (devem.delete(lado)) comandos.push({ type: 'Surrender', lado });
       }
       saida.push({ t: 'turno', tick: proximo, comandos });
       pacotes.delete(proximo);
@@ -51,8 +61,14 @@ export function criarMesaDeTurnos(lados: readonly number[], atrasoTicks: number)
     inicio() {
       return Array.from({ length: atrasoTicks }, (_, i): DoServidor => ({ t: 'turno', tick: i + 1, comandos: [] }));
     },
+    desistir(lado) {
+      if (parou || !ordenados.includes(lado) || ausentes.has(lado)) return [];
+      ausentes.add(lado);
+      devem.add(lado);
+      return emitirProntos();
+    },
     receber(lado, msg) {
-      if (parou || !ordenados.includes(lado)) return [];
+      if (parou || !ordenados.includes(lado) || ausentes.has(lado)) return [];
       if (msg.t === 'pacote') {
         // pacote de tick que ja virou turno, ou repetido do mesmo lado: ignorado
         if (msg.tick < proximo) return [];
@@ -65,7 +81,7 @@ export function criarMesaDeTurnos(lados: readonly number[], atrasoTicks: number)
       const doTick = hashes.get(msg.tick) ?? new Map<number, string>();
       doTick.set(lado, msg.hash);
       hashes.set(msg.tick, doTick);
-      if (ordenados.every((l) => doTick.has(l))) {
+      if (ordenados.every((l) => doTick.has(l) || ausentes.has(l))) {
         hashes.delete(msg.tick);
         if (new Set(doTick.values()).size > 1) {
           parou = true;

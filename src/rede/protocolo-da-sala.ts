@@ -1,0 +1,74 @@
+/**
+ * J-ENTREGA-SERVIDOR-DE-SALA — as mensagens da sala (o saguao e o inicio da partida), alem das do lockstep
+ * (`protocolo.ts`). TypeScript puro, sem DOM: o servidor (`server/`) e o cliente importam este arquivo.
+ * Na rede toda mensagem leva `v: VERSAO_DO_PROTOCOLO` (acrescentado e conferido na borda, em `transporte-ws.ts` e
+ * `server/src/conexao.ts`); aqui os tipos ficam sem ele.
+ */
+import type { DoCliente, DoServidor } from './protocolo';
+
+export const VERSAO_DO_PROTOCOLO = 1;
+
+export type TipoDeVaga = 'aberta' | 'ia-facil' | 'ia-medio' | 'ia-dificil' | 'fechada';
+
+/** O nivel da IA (`combat.json: ia.niveis`) de cada tipo de vaga de IA. */
+export const NIVEL_DA_VAGA: Readonly<Record<string, string>> = { 'ia-facil': 'facil', 'ia-medio': 'normal', 'ia-dificil': 'dificil' };
+
+export type CodigoDeErro = 'sala-inexistente' | 'sala-cheia' | 'ja-comecou' | 'nao-e-o-dono' | 'mensagem-invalida' | 'versao';
+
+export type DaSalaParaServidor =
+  | { readonly t: 'criar'; readonly nome: string }
+  | { readonly t: 'entrar'; readonly codigo: string; readonly nome: string; readonly token?: string }
+  | { readonly t: 'vaga'; readonly indice: number; readonly tipo: TipoDeVaga }
+  | { readonly t: 'mapa'; readonly id: string }
+  | { readonly t: 'faccao'; readonly id: string }
+  | { readonly t: 'pronto'; readonly sim: boolean }
+  | { readonly t: 'iniciar' }
+  | { readonly t: 'sair' };
+
+/** Tudo o que um cliente pode mandar ao servidor. */
+export type MensagemDoCliente = DaSalaParaServidor | DoCliente;
+
+export interface VagaNaSala {
+  readonly indice: number;
+  readonly tipo: TipoDeVaga;
+  readonly nome?: string;
+  readonly faccao?: string;
+  readonly pronto: boolean;
+  readonly conectado: boolean;
+}
+
+export interface LadoNoInicio {
+  readonly lado: number;
+  readonly tipo: 'humano' | 'ia';
+  readonly dificuldade?: string;
+  readonly nome: string;
+  readonly faccao: string;
+}
+
+export type ResultadoPorLado = 'venceu' | 'perdeu';
+
+export type DaSalaParaCliente =
+  | {
+      readonly t: 'sala';
+      readonly codigo: string;
+      readonly dono: number;
+      readonly mapa: string;
+      readonly vagas: readonly VagaNaSala[];
+      readonly voceE: number;
+      readonly token: string;
+    }
+  | {
+      readonly t: 'inicio';
+      readonly semente: number;
+      readonly mapa: string;
+      readonly lados: readonly LadoNoInicio[];
+      readonly ladoLocal: number;
+      readonly atrasoTicks: number;
+      readonly hashACadaTicks: number;
+    }
+  | { readonly t: 'caiu'; readonly lado: number; readonly segundosParaDerrota: number }
+  | { readonly t: 'fim'; readonly resultado: Readonly<Record<string, ResultadoPorLado>> }
+  | { readonly t: 'erro'; readonly codigo: CodigoDeErro; readonly texto: string };
+
+/** Tudo o que o servidor pode mandar a um cliente. */
+export type MensagemDoServidor = DaSalaParaCliente | DoServidor;
