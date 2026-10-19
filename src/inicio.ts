@@ -27,6 +27,14 @@ import type { PreferenciasVivas, VolumePadrao } from './preferencias-de-som';
 import { criarDicasVivas } from './preferencias-de-dicas';
 import type { DicasVivas } from './preferencias-de-dicas';
 import tabelaDeSom from '../data/som.json';
+import { codigoDaSalaNoCaminho, enderecoDoServidor, pedeSalaNova } from './sala-na-url';
+import { criarCanal } from './rede/transporte-ws';
+import type { Canal } from './rede/transporte-ws';
+import { criarClienteDeSala } from './rede/cliente-de-sala';
+import { montarPartidaDaSala } from './rede/partida-da-sala';
+import { montarSaguao } from './ui/saguao';
+import type { Saguao } from './ui/saguao';
+import type { DaSalaParaCliente } from './rede/protocolo-da-sala';
 
 /** O `localStorage`, ou `null` quando o navegador o bloqueia (o acesso pode lancar). */
 function gavetaDoNavegador(): Gaveta | null {
@@ -70,6 +78,53 @@ async function jogar(escolha: EscolhaDaPartida, ajuda: Ajuda | null): Promise<vo
   modulo.iniciarPartida(estado, ajuda, carregamento, preferencias, opcoes, escolha.modo === 'guiada', dicas);
 }
 
+/** J-TELA-SALA-POR-LINK — o nome do jogador, lembrado entre as visitas. */
+const CHAVE_DO_NOME = 'jogador:nome';
+
+/**
+ * J-TELA-SALA-POR-LINK — o saguao de uma sala (`codigo` do link, ou `null` para criar uma) e, no `inicio` do servidor,
+ * a partida em rede. Resolve quando a partida carregou.
+ */
+function abrirSala(codigo: string | null, ajuda: Ajuda | null = null): Promise<void> {
+  return new Promise((pronto) => {
+    // o `localStorage` inteiro (a `Gaveta` do arquivo da partida nao tem `removeItem`); bloqueado, fica sem token
+    let gaveta: Storage | null = null;
+    try { gaveta = window.localStorage; } catch { gaveta = null; }
+    const socket = new WebSocket(enderecoDoServidor(window.location));
+    const canal: Canal = criarCanal(socket);
+    const cliente = criarClienteDeSala(canal, gaveta);
+    socket.addEventListener('open', () => { cliente.aberto(); });
+    socket.addEventListener('error', () => { canal.fechar(); });
+    let saguao: Saguao | null = null;
+    saguao = montarSaguao(cliente, {
+      codigoDoLink: codigo,
+      nomeSalvo: () => { try { return gaveta?.getItem(CHAVE_DO_NOME) ?? null; } catch { return null; } },
+      guardarNome: (nome) => { try { gaveta?.setItem(CHAVE_DO_NOME, nome); } catch { /* sem gaveta: pergunta de novo da proxima vez */ } },
+      linkDaSala: (c) => `${window.location.origin}/sala/${c}`,
+      copiar: (texto) => navigator.clipboard.writeText(texto),
+      aoVoltarAoMenu: () => { canal.fechar(); window.location.assign('/?menu'); },
+      aoCriarOutra: () => { canal.fechar(); window.location.assign('/?sala=nova'); },
+    });
+    let comecou = false;
+    cliente.aoMudar((s) => {
+      if (s.fase !== 'partida' || s.inicio === null || comecou) return;
+      comecou = true;
+      saguao?.fechar();
+      void jogarEmSala(s.inicio, canal, ajuda).then(pronto);
+    });
+  });
+}
+
+async function jogarEmSala(inicio: Extract<DaSalaParaCliente, { t: 'inicio' }>, canal: Canal, ajuda: Ajuda | null): Promise<void> {
+  // a sessao nasce ANTES do import do jogo: o que o servidor mandar depois do `inicio` o canal guarda
+  const partida = montarPartidaDaSala(inicio, canal);
+  const carregamento = montarCarregamento();
+  const modulo = await import('./main');
+  const { preferencias, opcoes, dicas } = somDaPagina();
+  opcoes.fechar();
+  modulo.iniciarPartida(partida.estadoInicial, ajuda, carregamento, preferencias, opcoes, false, dicas, partida);
+}
+
 function situacaoDoSave(): SituacaoDoSave {
   const leitura = lerUltimoSave(gavetaDoNavegador());
   return leitura.ok ? { pronto: true, tick: leitura.estado.tick } : { pronto: false, causa: leitura.causa, detalhe: leitura.detalhe };
@@ -92,7 +147,12 @@ function abrirMenu(): Promise<void> {
       ajuda.alternar();
     }, () => {
       somDaPagina().opcoes.abrir();
-    }, { fases: resumoDasFases(), vencidas: lerProgresso(gavetaDoNavegador()) });
+    }, { fases: resumoDasFases(), vencidas: lerProgresso(gavetaDoNavegador()) }, () => {
+      window.removeEventListener('keydown', aoTeclar);
+      ajuda?.fechar();
+      menu.fechar();
+      void abrirSala(null, ajuda).then(pronto);
+    });
   });
 }
 
@@ -111,6 +171,10 @@ void iniciarSeHouverWebgl(document, async () => {
   if (import.meta.env.DEV && tiposDeDepuracao(window.location.search).includes(new URLSearchParams(window.location.search).get('vitrine') ?? '')) {
     return import('./render/vitrine-serf');
   }
+  // J-TELA-SALA-POR-LINK: /sala/<CODIGO> abre direto no saguao dessa sala; ?sala=nova, no pedido de nome para criar uma
+  const codigoDaSala = codigoDaSalaNoCaminho(window.location.pathname);
+  if (codigoDaSala !== null) return abrirSala(codigoDaSala);
+  if (pedeSalaNova(window.location.search)) return abrirSala(null);
   if (abreNoMenu(window.location.search)) return abrirMenu();
   return jogar(escolhaDaUrl(window.location.search), null);
 });

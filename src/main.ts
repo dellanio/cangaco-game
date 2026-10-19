@@ -38,6 +38,8 @@ import { modosDoTipo } from './ui/modo-do-predio';
 import { montarAlertas } from './ui/alertas';
 import { montarAvisoDoTempo } from './ui/aviso-tempo';
 import { montarFimDePartida } from './ui/fim-de-partida';
+import { montarAvisoDeEspera } from './ui/aviso-de-espera';
+import type { PartidaDaSala } from './rede/partida-da-sala';
 import { montarObjetivoDaFase } from './ui/objetivo-da-fase';
 import { gravarVitoria, objetivoEmTexto, proximaFase, resumoDasFases } from './campanha';
 import { montarFaixaDePassos } from './ui/partida-guiada';
@@ -136,10 +138,13 @@ export function iniciarPartida(
   guiada = false,
   /** I-TELA-DICAS-NA-PRIMEIRA-VEZ — as dicas ligadas e as ja vistas (as mesmas das Opcoes). */
   dicas: DicasVivas | null = null,
+  /** J-TELA-SALA-POR-LINK — a partida de uma sala (M4): a sessao em rede e o lado desta maquina. Ausente = solo. */
+  rede: PartidaDaSala | null = null,
 ): void {
   // J-SAVE-LADO-DO-COMANDO (R7): o lado que esta maquina controla. No solo e o do jogador; numa sala (M3/M4), o da vaga
-  const ladoLocal = LADO_DO_JOGADOR;
-  const sessao = criarSessao(estadoInicial, { ladoLocal, gravador: criarGravador(estadoInicial), novoGravador: (e) => criarGravador(e) });
+  const ladoLocal = rede?.ladoLocal ?? LADO_DO_JOGADOR;
+  const sessao = rede?.sessao ?? criarSessao(estadoInicial, { ladoLocal, gravador: criarGravador(estadoInicial), novoGravador: (e) => criarGravador(e) });
+  const avisoDeEspera = rede === null ? null : montarAvisoDeEspera();
   const ponteDeGravacao = criarPonteDeGravacao(sessao);
   // I-TELA-JORNAL — o jornal das noticias importantes; le os eventos de cada passo
   const jornal = montarJornal(configDoJornal as ConfigDoJornal, gameData.tempo.tickMs);
@@ -215,6 +220,8 @@ export function iniciarPartida(
       comandosDoJogador = 0;
       const antes = sessao.estado;
       const depois = sessao.passo();
+      // J-TELA-SALA-POR-LINK: o passo que nao andou e o jogo esperando o turno de alguem
+      if (rede !== null) { rede.aoPasso(antes, depois, performance.now()); avisoDeEspera?.atualizar(rede.aviso(performance.now())); }
       som.aoPasso(depois, doJogador);
       // I-TELA-JORNAL: as noticias do passo (le os eventos, como o som)
       jornal.aoPasso(depois);
@@ -359,7 +366,7 @@ export function iniciarPartida(
   // joga uma fase so (o mapa e da fase): seguir e recarregar com outro parametro.
   const faseDaPagina = estadoInicial.fase === undefined ? null : resumoDasFases().find((f) => f.id === estadoInicial.fase?.id) ?? null;
   const irPara = (busca: string): void => { window.location.assign(`${window.location.pathname}${busca}`); };
-  const fimDePartida = faseDaPagina === null ? montarFimDePartida() : montarFimDePartida(
+  const fimDePartida = faseDaPagina === null ? montarFimDePartida(null, null, ladoLocal) : montarFimDePartida(
     { numero: faseDaPagina.numero, local: faseDaPagina.local, proxima: proximaFase(faseDaPagina.id) },
     {
       aoProxima() { const proxima = proximaFase(faseDaPagina.id); if (proxima !== null) irPara(`?campanha=${proxima}`); },

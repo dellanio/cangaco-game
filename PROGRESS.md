@@ -566,6 +566,57 @@ serra produziam.
 - **Fechamento do bloco:** `npm run verify` completo: suite normal 3 202 verdes; `test:transladado` com os MESMOS 14 testes vermelhos de antes (ver Perguntas em aberto) e mais um meu
   (aceite 6 do M1 numa gravacao de outro mapa), ja corrigido (recusa pelo hash, como o `D-SAVE-VILA-PRONTA`).
 
+### J-ENTREGA-SERVIDOR-DE-SALA, J-TELA-SALA-POR-LINK e J-ENTREGA-SERVIDOR-NA-OCI (a sala por link e o servidor) — M4
+
+- **Dependencia nova (CLAUDE.md §4):** `ws` (servidor WebSocket; a spec do M4 manda) e `@types/ws`. Motivo: o Node nao traz servidor WebSocket; o
+  `WebSocket` do navegador cobre o cliente, e o teste usa o proprio `ws` como cliente no Node. Entram na raiz (`dependencies`/`devDependencies`) porque os testes da raiz
+  importam o servidor, e tambem em `server/package.json` (a OCI so precisa de `npm ci` na raiz). O `node_modules` do projeto e junction compartilhada: copiei `ws` e
+  `@types/ws` para ele a mao (sem `npm install`, para nao reconciliar a arvore) e atualizei so o `package-lock.json` (`--package-lock-only`).
+- **Feito (verificado):**
+  - Sim: `Surrender` (comando sem alvo; `state.desistiram`, opcional e persistente, `ladoCaiu` conta o lado que desistiu; `TIPOS_DE_COMANDO` com `Record` exaustivo para o
+    servidor recusar tipo desconhecido) e `criarPartidaEmRede(mapa, semente, lados, dados)` (reaproveita `criarEscaramuca`; lado 0 humano, lado 1 humano ou IA com a
+    dificuldade, `ladosHumanos` e `state.ia` batem; o unico mapa de escaramuca de hoje e o `sertao-128`, com 2 lados).
+  - Mesa de turnos: `desistir(lado)` (o lado caido deixa de ser esperado, o `Surrender` dele entra uma vez no primeiro turno, carimbado com o lado dele; o que ele mandar depois e ignorado).
+  - `server/`: `src/salas.ts` (regras do saguao PURAS: `criarSala`, `entrar`, `aplicarMensagemDoSaguao`, `podeIniciar`, `ladosDoInicio`, `gerarCodigo`, `visaoDaSala`),
+    `src/conexao.ts` (validacao do frame, `v`, forma de cada tipo, tipo de comando conhecido, `lado` escrito pelo cliente descartado, taxa e erros seguidos), `src/principal.ts`
+    (HTTP so `/saude`, WebSocket em `/ws`, mesa de turnos do M3 sem copia, queda com `quedaToleradaSegundos`, varredura de sala ociosa/acabada), `package.json`, `tsconfig.json`,
+    `vite.config.mts` (empacota em `server/dist/principal.js`, `ws` de fora), `DEPLOY.md`.
+  - Cliente: `src/rede/protocolo-da-sala.ts`, `transporte-ws.ts` (o `Canal`; guarda as mensagens do lockstep ate a sessao nascer), `cliente-de-sala.ts`, `partida-da-sala.ts`
+    (sessao em rede + aviso "Esperando <nome>…"/"<nome> caiu…"), `src/sala-na-url.ts`, `ui/saguao.ts`, `ui/aviso-de-espera.ts`; rotas `/sala/<CODIGO>` e `?sala=nova` em `inicio.ts`;
+    botao "Jogar com amigos" no menu; textos em `data/theme-sertao.json` (`sala`); limites do servidor em `data/multiplayer.json` (com regra no `validar-data`).
+  - `npm run build:servidor` (`vite build --base=/ --manifest && conferir-dist`).
+- **Aceites (verificados):**
+  - 1 (`tests/J-ENTREGA-SERVIDOR-DE-SALA.test.ts`, 17 casos): so o dono muda vaga/mapa e inicia; nao inicia com humano nao pronto nem com menos de 2 lados; IA conta como pronta;
+    sala cheia/comecada/inexistente (esta ultima, no servidor real) devolvem o erro certo; 10 000 codigos so do alfabeto, sem repetir vivo (gerador semeado); `Surrender` e `criarPartidaEmRede` (aceite 2).
+  - 3 (`tests/J-ENTREGA-SERVIDOR-DE-SALA-servidor.test.ts`, 9 casos): servidor de verdade numa porta livre, dois clientes `ws`, `criarSessaoEmRede` por 2 000 ticks, hashes iguais;
+    o cliente que escreve `lado: 1` sendo o lado 0 leva UMA recusa `nao-e-seu` e a tropa do lado 1 nao marcha; o cliente que cai e dado como derrotado depois do tempo (1 s no teste),
+    `fim` com `{0:'venceu',1:'perdeu'}` e o outro lado termina `venceu`; mais a borda (versao, formato, tamanho, taxa, tres erros seguidos fecham, tipo de comando desconhecido, sala varrida, `/saude`).
+  - 4 (`tools/shots/J-TELA-SALA-POR-LINK.js`, verde): A cria a sala pelo menu e le o link `.../sala/<4 letras>`; B abre o link, poe o nome e fica pronto; o Comecar do A fica desabilitado
+    com o motivo ate os dois ficarem prontos; os dois canvases mostram a partida; 30 s de jogo com uma rua pedida pela UI do A; **177 ticks em comum, 0 hashes diferentes**
+    (ponte `__cangaco.registrarHashesPorTick()`/`hashesPorTick()`); `/sala/ZZZZ` mostra "Esta sala não existe mais". Apertos com `mouse.down`/150 ms/`mouse.up`, jogo despausado.
+    **Parte do roteiro NAO feita:** "A poe a vaga 3 como IA media" — o unico mapa de escaramuca tem 2 vagas (o roteiro registra `parteDaIa: pulada`). Evidencia: `test-output/J-TELA-SALA-POR-LINK.json`.
+  - 5 (`tests/J-ENTREGA-SERVIDOR-DE-SALA-build.test.ts`): o `vite build` do script `build:servidor` (em pasta temporaria) escreve `src="/`/`href="/` (nada relativo); `tsc -p server/tsconfig.json` e o
+    `vite build` do servidor passam. Mais `tests/J-TELA-SALA-POR-LINK.test.ts` (URL, cliente da sala sobre canal de mentira, motivo do Comecar, fim visto por lado).
+- **Pendente (nao e do agente):** aceite 6, dois computadores em redes diferentes numa partida 1x1 inteira no dominio publicado; e o `DEPLOY.md` (DNS, security list, iptables, Caddy, systemd) e para o operador executar.
+- **Desvios da spec / decisoes minhas (revisar):**
+  1. **Caddyfile:** na spec o `try_files {path} /index.html` fica no mesmo nivel do `reverse_proxy /ws`; na ordem de diretivas do Caddy o `try_files` roda ANTES e reescreveria `/ws`
+     para `/index.html`. O `DEPLOY.md` usa blocos `handle` (`/ws`, `/saude`, o resto) e proxy tambem de `/saude` (a spec manda conferir `https://<dominio>/saude`). **Hipotese**: nao testei o
+     Caddyfile numa maquina (so li a ordem de diretivas da documentacao).
+  2. **`fim` do servidor** so existe para a queda/desistencia (o servidor nao roda a sim: o juiz e o M5). Vitoria por destruicao so os clientes veem, pelo `state.partida` da sim.
+  3. **Lado = indice da vaga** (0 dono, 1 convidado); a `faccao` e so texto (`sertao` por padrao): a sim ainda nao tem faccao. Nao inventei efeito nenhum.
+  4. **Taxa:** `mensagensPorSegundoMax` 40 com um pacote por tick (10/s) e um hash a cada 10 ticks fica folgado a 1x, e a 3x (33/s) ainda cabe; um cliente que "recupere o atraso" rodando varios passos num quadro
+     passaria do limite e levaria `mensagem-invalida` (**hipotese**, nao medida num navegador; o M5, com `retomar`, vai precisar desta conta). O teste usa o relogio injetado do servidor (100 ms por tick).
+  5. **Carregar um save no meio de uma sala** nao esta bloqueado (`substituir` da sessao em rede existe): desincroniza. O M5 trata o `retomar`; por enquanto o botao continua na aba Opcoes.
+  6. **Tela do lado local:** feito o fim de partida por lado (`ui/fim-de-partida.ts`, `fimDoLado`). **Ainda usam `LADO_DO_JOGADOR` direto** (o convidado, lado 1, ve a tela do jogo com a identidade do lado 0
+     nestes pontos; o jogo roda e os hashes batem, mas o que aparece pode estar errado para ele): `ui/minimapa.ts:100`, `ui/alertas.ts:106`, `ui/jornal.ts:47,84`, `ui/encomenda.ts:51`, `ui/desfazer.ts:19`,
+     `ui/partida-guiada.ts`, `render/fundo-sonoro.ts`, `render/padre-visual.ts`, `render/som.ts:112`, `relato.ts`. Nao medi quais deles aparecem na tela do convidado.
+  7. `.eslint` agora ignora `server/dist/**` (saida gerada do build, como o `dist/`).
+- **Arquivos de `src/main.ts`, `src/render/` e `src/ui/` tocados no M4 (para o merge com `codex-unidades-pintadas`):** `src/main.ts` (2 imports; o parametro `rede` no fim de `iniciarPartida`; `ladoLocal`/`sessao` a partir
+  dele; `avisoDeEspera` e a chamada `rede.aoPasso(...)` logo depois de `sessao.passo()` no laco; o 3o argumento `ladoLocal` em `montarFimDePartida(null, null, ladoLocal)`). `src/ui/fim-de-partida.ts`
+  (`fimDoLado`, parametro `ladoLocal`), `src/ui/menu-inicial.ts` (botao `amigos` e o callback `aoAmigos`), `src/ui/estilo.css` (bloco novo no fim), novos `src/ui/saguao.ts` e `src/ui/aviso-de-espera.ts`; `src/inicio.ts`.
+  `src/render/` nao foi tocado.
+- **Numeros da corrida:** `verify:rapido` do commit do servidor: 81 arquivos / 3 230 testes / 194 s. O teste do servidor de verdade roda 2 000 ticks de dois clientes em ~5 s.
+
 ## Perguntas em aberto
 
 - **(2026-10-18) `test:transladado` vermelho na `main` (`ffa7cbcb`).** 14 testes em 8 arquivos (lista acima), anteriores ao multiplayer. Bloqueia o `verify` completo e, portanto, marcar chaves em `test-results.json`. Saida recomendada: o operador ou a sessao dona do lenhador/vila conserta na `main`; o multiplayer segue com o selo rapido.

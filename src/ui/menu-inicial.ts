@@ -63,6 +63,8 @@ export function montarMenuInicial(
   aoOpcoes: () => void = () => undefined,
   /** I-TELA-MENU-DA-CAMPANHA — as fases (em ordem) e as ja vencidas: quais abrem e quais tem cadeado. */
   campanha: { readonly fases: readonly ResumoDaFase[]; readonly vencidas: readonly number[] } = { fases: [], vencidas: [] },
+  /** J-TELA-SALA-POR-LINK — "Jogar com amigos": o laco externo fecha o menu e abre o saguao. */
+  aoAmigos: () => void = () => undefined,
 ): MenuInicial {
   const raiz = document.createElement('section');
   raiz.id = 'menu-inicial';
@@ -151,6 +153,7 @@ export function montarMenuInicial(
     // I-TELA-PARTIDA-GUIADA: o primeiro botao, para quem nunca jogou
     botao('aprender', rotulos.aprender, () => { escolher({ modo: 'guiada' }); }),
     botao('novo', rotulos.novoJogo, () => { mostrar(novo); }),
+    botao('amigos', temaSertao.sala.jogarComAmigos, () => { escolheu = true; aoAmigos(); }),
     botao('continuar', rotulos.continuar, () => { escolher({ modo: 'continuar' }); }, motivo),
     botao('carregar', rotulos.carregar, () => { mostrar(carregar); }),
     botao('ajuda', rotulos.ajuda, aoAjuda),
