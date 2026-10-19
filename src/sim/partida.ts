@@ -7,7 +7,7 @@
  * dela. Sem IA, nao ha vitoria (seria vazia: nao ha inimigo) nem derrota — o jogo livre
  * nunca acaba. A derrota vem antes da vitoria no mesmo tick: perda mutua e derrota.
  */
-import { timeDe } from './times';
+import { mesmoTime } from './times';
 import type { GameState } from './state';
 import { ID_DA_ESCOLA, ID_DO_ARMAZEM, ID_DO_QUARTEL } from './state';
 import type { GameData } from './data/types';
@@ -49,9 +49,9 @@ function resultadoDoLado(state: GameState, lado: number, dados: GameData): Resul
   // J-COMBATE-TIMES-E-QUATRO-LADOS (R4): o time cai quando TODOS os lados dele caem; vence quem sobra quando restam lados de um so
   // time. Sem `state.times` cada lado e o proprio time e a conta e a de sempre (o lado caiu / os outros todos cairam)
   const todos = ladosDaPartida(state);
-  const doMeuTime = todos.filter((l) => timeDe(state, l) === timeDe(state, lado));
+  const doMeuTime = todos.filter((l) => mesmoTime(state, l, lado));
   if (doMeuTime.every((l) => ladoCaiu(state, l, dados))) return 'perdeu';
-  const dosOutros = todos.filter((l) => timeDe(state, l) !== timeDe(state, lado));
+  const dosOutros = todos.filter((l) => !mesmoTime(state, l, lado));
   // sem adversario nao ha vitoria (o jogo livre nunca acaba)
   return dosOutros.length > 0 && dosOutros.every((l) => ladoCaiu(state, l, dados)) ? 'venceu' : 'em-curso';
 }

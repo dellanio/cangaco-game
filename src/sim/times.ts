@@ -10,11 +10,20 @@ export function timeDe(state: Pick<GameState, 'times'>, lado: number): number {
   return state.times?.[String(lado)] ?? -(lado + 1);
 }
 
+/**
+ * Mesmo time (o mesmo lado conta). Sem `state.times` (o solo e a escaramuca de sempre) e so `a === b`, sem alocar: esta conta roda
+ * por unidade e por tick na luta, na IA e na nevoa.
+ */
+export function mesmoTime(state: Pick<GameState, 'times'>, a: number, b: number): boolean {
+  if (state.times === undefined) return a === b;
+  return timeDe(state, a) === timeDe(state, b);
+}
+
 export function saoAliados(state: Pick<GameState, 'times'>, a: number, b: number): boolean {
-  return a !== b && timeDe(state, a) === timeDe(state, b);
+  return a !== b && mesmoTime(state, a, b);
 }
 
 /** Lados diferentes e de times diferentes: pode atacar, pode ser alvo da IA, o projetil fere. */
 export function saoInimigos(state: Pick<GameState, 'times'>, a: number, b: number): boolean {
-  return a !== b && timeDe(state, a) !== timeDe(state, b);
+  return a !== b && !mesmoTime(state, a, b);
 }
