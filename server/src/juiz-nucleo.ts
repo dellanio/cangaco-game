@@ -9,6 +9,8 @@ import type { LadoNoInicio, ResultadoPorLado } from '../../src/rede/protocolo-da
 import { criarPartidaEmRede } from '../../src/sim/cenario';
 import type { ComandoComLado } from '../../src/sim/commands';
 import { gameData } from '../../src/sim/data';
+import type { GameData } from '../../src/sim/data/types';
+import { dadosDaSala, mapaDeSala } from '../../src/sim/mapas-de-sala';
 import { hashDoEstado } from '../../src/sim/hash-do-estado';
 import { resultadoDaPartida } from '../../src/sim/partida';
 import { salvar } from '../../src/sim/save';
@@ -38,26 +40,39 @@ export interface NucleoDoJuiz {
   gravacao(): Gravacao;
 }
 
+const dadosPorMapa = new Map<string, GameData>();
+/** Os dados do mapa da sala: o `gameData` no sertao, o `dadosDaSala` nos mapas de `data/salas/` (J-TERRENO-MAPAS-PARA-QUATRO). */
+export function dadosDoMapa(mapa: string): GameData {
+  if (mapaDeSala(mapa) === undefined) return gameData;
+  let dados = dadosPorMapa.get(mapa);
+  if (dados === undefined) {
+    dados = dadosDaSala(mapa);
+    dadosPorMapa.set(mapa, dados);
+  }
+  return dados;
+}
+
 export function criarNucleoDoJuiz(d: DadosDoJuiz): NucleoDoJuiz {
-  let estado = criarPartidaEmRede(d.mapa, d.semente, d.lados, gameData);
-  const gravador = criarGravador(estado, gameData);
+  const dados = dadosDoMapa(d.mapa);
+  let estado = criarPartidaEmRede(d.mapa, d.semente, d.lados, dados);
+  const gravador = criarGravador(estado, dados);
   let acabou = false;
   return {
     turno(tick, comandos) {
       if (tick !== estado.tick + 1) throw new Error(`juiz: esperava o turno ${estado.tick + 1}, veio o ${tick}`);
       gravador.registrar(tick, comandos);
-      estado = step(estado, comandos, gameData);
+      estado = step(estado, comandos, dados);
       const hash = tick % d.hashACadaTicks === 0 ? hashDoEstado(estado) : undefined;
       let fim: Record<string, ResultadoPorLado> | undefined;
       if (!acabou && estado.partida !== undefined) {
         acabou = true;
         fim = {};
-        for (const l of d.lados) fim[String(l.lado)] = resultadoDaPartida(estado, l.lado, gameData) === 'perdeu' ? 'perdeu' : 'venceu';
+        for (const l of d.lados) fim[String(l.lado)] = resultadoDaPartida(estado, l.lado, dados) === 'perdeu' ? 'perdeu' : 'venceu';
       }
       return { tick, ...(hash === undefined ? {} : { hash }), ...(fim === undefined ? {} : { fim }) };
     },
     tick: () => estado.tick,
-    salvar: () => ({ save: salvar(estado, gameData), tick: estado.tick }),
+    salvar: () => ({ save: salvar(estado, dados), tick: estado.tick }),
     gravacao: () => gravador.gravacao(),
   };
 }

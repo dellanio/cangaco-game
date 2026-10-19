@@ -17,6 +17,7 @@
  * (`semOPredio`); o saneamento do MESMO tick libera tarefas e ocupante, porque este
  * sistema roda antes dele (`tick.ts`).
  */
+import { saoInimigos } from '../times';
 import type { Command } from '../commands';
 import type { GameEvent, GameState, MotivoDeRecusaDeAtaque, Predio, Unidade } from '../state';
 import type { GameData } from '../data/types';
@@ -70,7 +71,7 @@ export function motivoDaRecusaDeAtaque(
     const u = state.unidades.porId[id];
     if (u === undefined) return { motivo: 'unidade-inexistente', unidade: id };
     if (classeDaUnidade(u.tipo, dados) !== 'militar') return { motivo: 'unidade-nao-militar', unidade: id };
-    if (u.lado === predio.lado) return { motivo: 'predio-do-proprio-lado', unidade: id };
+    if (!saoInimigos(state, u.lado, predio.lado)) return { motivo: 'predio-do-proprio-lado', unidade: id };
   }
   // F-COMBATE-ALVO-NA-VISTA: por ultimo, para as recusas de antes continuarem com o motivo delas
   if (ordemDoJogadorSemVista(state, comando.unidades, (lado) => predioNaVista(state, comando.predio, dados, lado))) {
@@ -144,7 +145,7 @@ function encostado(u: Unidade, predio: Predio, dados: GameData): boolean {
 function alvoDaOrdem(state: GameState, u: Unidade): Predio | null {
   const id = u.fsmData.alvo;
   const predio = id === undefined ? undefined : state.predios.porId[id];
-  return predio === undefined || predio.lado === u.lado ? null : predio;
+  return predio === undefined || !saoInimigos(state, u.lado, predio.lado) ? null : predio;
 }
 
 /** A recarga do proximo golpe em predio: a do golpe (`ataqueAPredio`) para quem luta de

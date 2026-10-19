@@ -30,6 +30,7 @@
  * mesmas ordens que o jogador daria — o estado da unidade e o mesmo de `MoveUnits` e
  * `AttackUnit` —, so que sem comando: e a IA, nao o jogador, quem as emite.
  */
+import { saoInimigos } from '../times';
 import type { GameEvent, GameState, IADoLado, PosicaoDeDefesa, Unidade } from '../state';
 import { ehQuartelCompleto } from '../quartel';
 import { caixaDoPredio } from '../footprint';
@@ -105,7 +106,7 @@ function agressoresDosPredios(state: GameState, lado: number, de: { gx: number; 
   return state.unidades.ordem
     .map((id) => state.unidades.porId[id])
     .filter((u): u is Unidade => {
-      if (u === undefined || u.lado === lado || u.fsm !== FSM_ATACANDO || hpMaximoDoTipo(u.tipo, dados) === null) return false;
+      if (u === undefined || !saoInimigos(state, lado, u.lado) || u.fsm !== FSM_ATACANDO || hpMaximoDoTipo(u.tipo, dados) === null) return false;
       const alvo = u.fsmData.alvo;
       return alvo !== undefined && state.predios.porId[alvo]?.lado === lado;
     })
@@ -121,7 +122,7 @@ function alvoDaPosicao(state: GameState, p: PosicaoDeDefesa, lado: number, dados
   const membros = new Set(p.membros);
   for (const id of state.unidades.ordem) {
     const u = state.unidades.porId[id];
-    if (u === undefined || u.lado === lado || !temHp(u)) continue;
+    if (u === undefined || !saoInimigos(state, lado, u.lado) || !temHp(u)) continue;
     const alvo = u.fsmData.alvoUnidade;
     if (alvo !== undefined && membros.has(alvo) && lutando(u)) return u;
   }
@@ -246,7 +247,7 @@ export function alvoDoAtaque(state: GameState, grupo: readonly Unidade[], lado: 
     let melhor: { id: string; d: number } | null = null;
     for (const id of state.predios.ordem) {
       const p = state.predios.porId[id];
-      if (p === undefined || p.lado === lado || !serve(p.tipo)) continue;
+      if (p === undefined || !saoInimigos(state, lado, p.lado) || !serve(p.tipo)) continue;
       const c = caixaDoPredio(p, dados);
       if (c === null) continue;
       const perto = { gx: Math.min(Math.max(centro.gx, c.x0), c.x1 - 1), gy: Math.min(Math.max(centro.gy, c.y0), c.y1 - 1) };

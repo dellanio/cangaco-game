@@ -20,6 +20,8 @@ export type DaSalaParaServidor =
   | { readonly t: 'entrar'; readonly codigo: string; readonly nome: string; readonly token?: string }
   | { readonly t: 'vaga'; readonly indice: number; readonly tipo: TipoDeVaga }
   | { readonly t: 'mapa'; readonly id: string }
+  /** J-COMBATE-TIMES-E-QUATRO-LADOS (R5) — so o dono, antes do inicio: o time da vaga (0 = A, 1 = B) ou `null` = cada um por si. */
+  | { readonly t: 'time'; readonly indice: number; readonly time: number | null }
   | { readonly t: 'faccao'; readonly id: string }
   | { readonly t: 'pronto'; readonly sim: boolean }
   | { readonly t: 'iniciar' }
@@ -36,6 +38,8 @@ export type MensagemDoCliente = DaSalaParaServidor | DoCliente;
 export interface VagaNaSala {
   readonly indice: number;
   readonly tipo: TipoDeVaga;
+  /** O time da vaga: 0 = A, 1 = B, `null` = cada um por si. */
+  readonly time: number | null;
   readonly nome?: string;
   readonly faccao?: string;
   readonly pronto: boolean;
@@ -44,6 +48,8 @@ export interface VagaNaSala {
 
 export interface LadoNoInicio {
   readonly lado: number;
+  /** O time do lado (0 = A, 1 = B); ausente = cada um por si. */
+  readonly time?: number;
   readonly tipo: 'humano' | 'ia';
   readonly dificuldade?: string;
   readonly nome: string;

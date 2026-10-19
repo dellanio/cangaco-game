@@ -12,7 +12,7 @@ import type { Canal } from '../../src/rede/transporte-ws';
 import type { DaSalaParaCliente, MensagemDoServidor } from '../../src/rede/protocolo-da-sala';
 import { criarPartidaEmRede } from '../../src/sim/cenario';
 import type { Command } from '../../src/sim/commands';
-import { gameData } from '../../src/sim/data';
+import { dadosDoMapa } from '../../server/src/juiz-nucleo';
 import type { GameEvent, GameState } from '../../src/sim/state';
 import { criarServidor } from '../../server/src/principal';
 import type { OpcoesDoServidor, ServidorEmExecucao } from '../../server/src/principal';
@@ -44,6 +44,11 @@ export interface Ambiente {
   /** Dono e convidado na sala, prontos, partida iniciada. */
   salaIniciada(): Promise<{ a: Cliente; b: Cliente; inicioA: Inicio; inicioB: Inicio; codigo: string }>;
   sessaoDoInicio(c: Cliente, inicio: Inicio, estadoInicial?: GameState): SessaoDeTeste;
+  /**
+   * Uma sala de `humanos` clientes e `ias` vagas de IA (nesta ordem de vaga), no mapa `mapa`, com o `time` de cada vaga; todos prontos,
+   * partida iniciada. O primeiro cliente e o dono.
+   */
+  salaComVagas(opcoes: { humanos: number; ias: number; mapa: string; times?: ReadonlyArray<number | null> }): Promise<{ clientes: Cliente[]; inicios: Inicio[]; codigo: string }>;
   /** Da passos enquanto houver turno e cede o laco quando nao ha; o relogio do servidor anda 100 ms por volta que andou. */
   jogar(sessoes: ReadonlyArray<{ sessao: SessaoEmRede; roteiro: (tick: number) => Command[] }>, ate: number, tetoMs?: number): Promise<void>;
   fechar(): Promise<void>;
@@ -112,9 +117,10 @@ export async function criarAmbiente(opcoes: Partial<OpcoesDoServidor> = {}, fabr
   }
 
   function sessaoDoInicio(c: Cliente, inicio: Inicio, estadoInicial?: GameState): SessaoDeTeste {
-    const estado = estadoInicial ?? criarPartidaEmRede(inicio.mapa, inicio.semente, inicio.lados, gameData);
+    const dados = dadosDoMapa(inicio.mapa);
+    const estado = estadoInicial ?? criarPartidaEmRede(inicio.mapa, inicio.semente, inicio.lados, dados);
     const sessao = criarSessaoEmRede(estado, {
-      ladoLocal: inicio.ladoLocal, transporte: transporteDoLockstep(c.canal), atrasoTicks: inicio.atrasoTicks, hashACadaTicks: inicio.hashACadaTicks,
+      ladoLocal: inicio.ladoLocal, transporte: transporteDoLockstep(c.canal), atrasoTicks: inicio.atrasoTicks, hashACadaTicks: inicio.hashACadaTicks, dados,
     });
     const eventos: GameEvent[] = [];
     const estados: GameState[] = [estado];
@@ -123,6 +129,40 @@ export async function criarAmbiente(opcoes: Partial<OpcoesDoServidor> = {}, fabr
       estados.push(s);
     });
     return { sessao, eventos, estados };
+  }
+
+  async function salaComVagas(
+    opcoes: { humanos: number; ias: number; mapa: string; times?: ReadonlyArray<number | null> },
+  ): Promise<{ clientes: Cliente[]; inicios: Inicio[]; codigo: string }> {
+    const dono = await conectar();
+    dono.canal.enviar({ t: 'criar', nome: 'H0' });
+    const sala = await dono.esperar('sala');
+    dono.canal.enviar({ t: 'mapa', id: opcoes.mapa });
+    const clientes = [dono];
+    for (let i = 1; i < opcoes.humanos; i += 1) {
+      const c = await conectar();
+      c.canal.enviar({ t: 'entrar', codigo: sala.codigo, nome: `H${i}` });
+      await c.esperar('sala');
+      clientes.push(c);
+    }
+    for (let k = 0; k < opcoes.ias; k += 1) dono.canal.enviar({ t: 'vaga', indice: opcoes.humanos + k, tipo: 'ia-facil' });
+    (opcoes.times ?? []).forEach((time, indice) => dono.canal.enviar({ t: 'time', indice, time }));
+    for (const c of clientes) c.canal.enviar({ t: 'pronto', sim: true });
+    const vagasEsperadas = opcoes.humanos + opcoes.ias;
+    await new Promise<void>((ok) => {
+      const v = setInterval(() => {
+        const ultima = [...dono.recebidas].reverse().find((m) => m.t === 'sala') as SalaVista | undefined;
+        if (ultima !== undefined && ultima.mapa === opcoes.mapa && ultima.vagas.filter((x) => x.pronto).length === vagasEsperadas
+          && (opcoes.times ?? []).every((t, i) => ultima.vagas[i]?.time === t)) {
+          clearInterval(v);
+          ok();
+        }
+      }, 10);
+    });
+    dono.canal.enviar({ t: 'iniciar' });
+    const inicios: Inicio[] = [];
+    for (const c of clientes) inicios.push(await c.esperar('inicio'));
+    return { clientes, inicios, codigo: sala.codigo };
   }
 
   async function jogar(
@@ -153,7 +193,7 @@ export async function criarAmbiente(opcoes: Partial<OpcoesDoServidor> = {}, fabr
     servidor,
     relogio: () => relogio,
     avancarRelogio: (ms) => { relogio += ms; },
-    conectar, salaIniciada, sessaoDoInicio, jogar,
+    conectar, salaIniciada, salaComVagas, sessaoDoInicio, jogar,
     fechar: async () => {
       for (const ws of abertos.splice(0)) ws.terminate();
       await servidor.fechar();

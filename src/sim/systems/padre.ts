@@ -10,6 +10,7 @@
  *   AoE2). Convertido, o alvo passa ao lado do padre, `ocioso`, fora das posicoes da IA, e a comida que
  *   vinha para ele cai. O padre fica em recarga (`Unidade.conversaoProntaEm`).
  */
+import { saoInimigos } from '../times';
 import type { Command } from '../commands';
 import type { GameData } from '../data/types';
 import { gameData } from '../data';
@@ -56,7 +57,7 @@ export function motivoDaRecusaDeConversao(state: GameState, comando: ConvertUnit
   if (padre.tipo !== ID_DO_PADRE) return 'nao-e-padre';
   const alvo = state.unidades.porId[comando.alvo];
   if (alvo === undefined) return 'alvo-inexistente';
-  if (alvo.lado === padre.lado) return 'alvo-do-proprio-lado';
+  if (!saoInimigos(state, padre.lado, alvo.lado)) return 'alvo-do-proprio-lado';
   if (classeDaUnidade(alvo.tipo, dados) !== 'militar' || alvo.tipo === ID_DO_PADRE) return 'alvo-nao-militar';
   // o comando vale para o tick `state.tick + 1` (o `step` grava o tick novo no fim)
   if ((padre.conversaoProntaEm ?? 0) > state.tick + 1) return 'em-recarga';
@@ -130,7 +131,7 @@ export function sistemaDoPadre(state: GameState, dados: GameData): ResultadoDeSi
     const u = atual.unidades.porId[id];
     if (u === undefined || (u.fsm !== FSM_INDO_CONVERTER && u.fsm !== FSM_CONVERTENDO)) continue;
     const alvo = u.fsmData.alvoUnidade === undefined ? undefined : atual.unidades.porId[u.fsmData.alvoUnidade];
-    if (alvo === undefined || alvo.lado === u.lado) {
+    if (alvo === undefined || !saoInimigos(atual, u.lado, alvo.lado)) {
       atual = comUnidade(atual, ocioso(u));
       continue;
     }

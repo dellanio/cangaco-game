@@ -694,9 +694,11 @@
     "_doc": "O mundo é colorido e detalhado; a interface é xilogravura. Os dois registros não competem."
   },
   "bandos": {
-    "_doc": "C-IA-03c. A cor de cada LADO na tela, do documento da campanha (pianco-campanha-10-missoes.md: Bando do Moita Seca, lenco vermelho #D64B3F; Bando do Cabo Branco, lenco azul #3F72D6). A chave e o lado da sim em texto (LADO_DO_JOGADOR 0, LADO_DA_IA 1). Pinta o rotulo da unidade e a bandeira do predio: sem arte nova.",
+    "_doc": "C-IA-03c. A cor de cada LADO na tela, do documento da campanha (pianco-campanha-10-missoes.md: Bando do Moita Seca, lenco vermelho #D64B3F; Bando do Cabo Branco, lenco azul #3F72D6). A chave e o lado da sim em texto (LADO_DO_JOGADOR 0, LADO_DA_IA 1). J-TERRENO-MAPAS-PARA-QUATRO: os lados 2 e 3 dos mapas para tres e quatro vilas (verde e amarelo, longe do vermelho e do azul). Pinta o rotulo da unidade e a bandeira do predio: sem arte nova.",
     "0": { "nome": "Moita Seca", "cor": "#D64B3F" },
-    "1": { "nome": "Cabo Branco", "cor": "#3F72D6" }
+    "1": { "nome": "Cabo Branco", "cor": "#3F72D6" },
+    "2": { "nome": "Serra Verde", "cor": "#3FA14A" },
+    "3": { "nome": "Poço Dourado", "cor": "#D6B43F" }
   },
   "paz": {
     "_doc": "C-IA-03c. O contador do peacetime (sim/paz.ts), no quadro do minimapa. {tempo} e mm:ss de JOGO restante.",
@@ -826,7 +828,7 @@
     "copiado": "Copiado!",
     "jogadores": "Jogadores",
     "mapa": "Mapa",
-    "mapas": { "sertao-128": "Sertão" },
+    "mapas": { "sertao-128": "Sertão", "quatro-cantos": "Quatro Cantos", "triangulo": "Triângulo" },
     "pronto": "Pronto",
     "naoPronto": "Não estou pronto",
     "comecar": "Começar",
@@ -835,6 +837,7 @@
     "vagaAberta": "Vaga aberta, esperando alguém",
     "vagaFechada": "Vaga fechada",
     "voce": "você",
+    "times": { "porSi": "Cada um por si", "0": "Time A", "1": "Time B" },
     "velocidade": "Velocidade",
     "velocidadeValor": "{n}x",
     "pausadoPor": "{nome} pausou a partida ({segundos} s de {max} s). Quem pausou aperta P para continuar.",

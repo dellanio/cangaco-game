@@ -1666,6 +1666,12 @@ export interface GameState {
    */
   readonly donoDoTile?: Readonly<Record<string, number>>;
   /**
+   * J-COMBATE-TIMES-E-QUATRO-LADOS (R1) — o time de cada lado (`sim/times.ts`). Ausente (o campo ou a chave) = cada lado e
+   * seu proprio time. Aliados nao se atacam, a IA nao os escolhe de alvo, o projetil nao os fere, a nevoa e dividida e a
+   * partida acaba quando restam lados de um so time.
+   */
+  readonly times?: Readonly<Record<string, number>>;
+  /**
    * F-T2a — o que sobrou de recurso natural, por tile. Esparso: tile sem recurso
    * NAO tem entrada, e tile de regime `nunca` que zerou PERDE a sua (o tile
    * volta a ser so terreno). Tile de regime `porAcao` que zerou FICA com

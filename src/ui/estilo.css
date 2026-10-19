@@ -1332,7 +1332,7 @@ body.premium #barra-rapida .valor { font-size: 16px; color: #f0dcae; }
 }
 #menu-inicial .saguao-vagas { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
 #menu-inicial .saguao-vaga {
-  display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px;
+  display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 8px;
   padding: 6px 8px; border: 2px solid var(--tinta);
 }
 #menu-inicial .saguao-vaga[data-pronto="true"] { background: rgba(120, 140, 60, 0.25); }

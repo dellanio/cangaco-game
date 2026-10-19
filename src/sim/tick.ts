@@ -356,6 +356,7 @@ export function step(
     ladosHumanos: atual.ladosHumanos,
     ...(atual.desistiram === undefined ? {} : { desistiram: atual.desistiram }),
     ...(atual.donoDoTile === undefined ? {} : { donoDoTile: atual.donoDoTile }),
+    ...(atual.times === undefined ? {} : { times: atual.times }),
     jobs: atual.jobs,
     treino: atual.treino,
     // F-T2a: a colheita ja aconteceu dentro dos sistemas (quem colhe e o

@@ -10,6 +10,7 @@
  *   (`state.rng`): acerta com a chance da formula (`sim/combate.ts`) e tira 1 HP. HP zero
  *   tira a unidade do estado (`unit-killed`); o atacante volta a `ocioso`.
  */
+import { saoInimigos } from '../times';
 import type { Command } from '../commands';
 import type { GameEvent, GameState, MotivoDeRecusaDeLuta, Projetil, Unidade } from '../state';
 import type { GameData } from '../data/types';
@@ -63,7 +64,7 @@ export function motivoDaRecusaDeLuta(
     if (classeDaUnidade(u.tipo, dados) !== 'militar') return { motivo: 'unidade-nao-militar', unidade: id };
     if (ehADistancia(u.tipo, dados)) return { motivo: 'unidade-a-distancia', unidade: id };
     if (naoLuta(u.tipo, dados)) return { motivo: 'unidade-nao-luta', unidade: id };
-    if (u.lado === alvo.lado) return { motivo: 'alvo-do-proprio-lado', unidade: id };
+    if (!saoInimigos(state, u.lado, alvo.lado)) return { motivo: 'alvo-do-proprio-lado', unidade: id };
   }
   // BUG-CAPTURADO-MORRE-NA-LUTA-AUTOMATICA: quem a fase manda capturar nao se ataca
   if (ehAlvoDeCaptura(state, alvo, dados)) return { motivo: 'alvo-de-captura', unidade: null };
@@ -117,7 +118,7 @@ function inimigoEncostado(state: GameState, u: Unidade, dados: GameData): Unidad
   if (ehAlvoDeCaptura(state, u, dados)) return null;
   for (const id of state.unidades.ordem) {
     const outro = state.unidades.porId[id];
-    if (outro === undefined || outro.lado === u.lado) continue;
+    if (outro === undefined || !saoInimigos(state, u.lado, outro.lado)) continue;
     if (ehAlvoDeCaptura(state, outro, dados)) continue;
     if (hpMaximoDoTipo(outro.tipo, dados) === null) continue;
     if (encostadas(u, outro)) return outro;
@@ -194,7 +195,7 @@ function alvoDoAtirador(state: GameState, u: Unidade, dados: GameData): Unidade 
   let melhor: { alvo: Unidade; d: number } | null = null;
   for (const id of state.unidades.ordem) {
     const outro = state.unidades.porId[id];
-    if (outro === undefined || outro.lado === u.lado || hpMaximoDoTipo(outro.tipo, dados) === null) continue;
+    if (outro === undefined || !saoInimigos(state, u.lado, outro.lado) || hpMaximoDoTipo(outro.tipo, dados) === null) continue;
     if (ehAlvoDeCaptura(state, outro, dados)) continue;
     if (!noAlcance(u, outro, dados) || !noArco(u, outro, dados)) continue;
     const d = distanciaEmTiles(u, outro);
@@ -229,7 +230,7 @@ function passoAtirando(
   state: GameState, u: Unidade, dados: GameData,
 ): { readonly state: GameState; readonly events: readonly GameEvent[] } {
   const marcado = u.fsmData.alvoUnidade === undefined ? undefined : state.unidades.porId[u.fsmData.alvoUnidade];
-  const valeOMarcado = marcado !== undefined && marcado.lado !== u.lado && noAlcance(u, marcado, dados) && noArco(u, marcado, dados);
+  const valeOMarcado = marcado !== undefined && saoInimigos(state, u.lado, marcado.lado) && noAlcance(u, marcado, dados) && noArco(u, marcado, dados);
   const alvo = valeOMarcado ? marcado : alvoDoAtirador(state, u, dados);
   if (alvo === null || alvo === undefined) return { state: comUnidade(state, ocioso(u)), events: [] };
   const recarga = (u.fsmData.recarga ?? dados.combate.ticksCadenciaDeAtaque) - 1;
@@ -312,7 +313,7 @@ export function sistemaDoCombate(state: GameState, dados: GameData): ResultadoDe
     if (u === undefined || (u.fsm !== FSM_INDO_LUTAR && u.fsm !== FSM_LUTANDO)) continue;
     const alvoId = u.fsmData.alvoUnidade;
     const alvo = alvoId === undefined ? undefined : atual.unidades.porId[alvoId];
-    if (alvo === undefined || alvo.lado === u.lado) {
+    if (alvo === undefined || !saoInimigos(atual, u.lado, alvo.lado)) {
       atual = comUnidade(atual, ocioso(u));
       continue;
     }

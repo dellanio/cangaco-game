@@ -45,6 +45,8 @@ const OPCIONAIS_DO_ESTADO = {
   donoDoTile: 'persiste',
   // J-ENTREGA-SERVIDOR-DE-SALA: so o comando Surrender escreve; nenhum tick o apaga
   desistiram: 'persiste',
+  // J-COMBATE-TIMES-E-QUATRO-LADOS: so a criacao da partida o escreve; nenhum tick o apaga
+  times: 'persiste',
 } as const satisfies Record<ChavesOpcionais<GameState>, Regime>;
 
 const OPCIONAIS_DO_PREDIO = {
@@ -128,6 +130,7 @@ function estadoCheio(): { readonly state: Required<GameState>; readonly ids: Rea
     descoberto: base.descoberto,
     donoDoTile: { '3,3': LADO_DO_JOGADOR + 2 },
     desistiram: [LADO_DO_JOGADOR + 2],
+    times: { '0': 0, '1': 0 },
     partida: { fim: 'vitoria', tick: comLimite.tick },
     projeteis: [{
       projetil: 'arrow',

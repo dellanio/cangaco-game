@@ -9,5 +9,9 @@
   "quedaToleradaSegundos": 60,
   "juizAtrasoMaxTicks": 50,
   "pausaMaxSegundos": 120,
-  "pausasPorPartida": 3
+  "pausasPorPartida": 3,
+  "equilibrio": {
+    "raioTiles": 26,
+    "tolerancia": 0.1
+  }
 }

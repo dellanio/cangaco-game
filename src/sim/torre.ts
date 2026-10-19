@@ -3,6 +3,7 @@
  * guarda, ate onde atira e por que nao atira. O gerador de insumo, o sistema de tiro e
  * o painel perguntam AQUI.
  */
+import { saoInimigos } from './times';
 import type { GameState, Predio, PredioCompleto, Unidade } from './state';
 import type { GameData } from './data/types';
 import { gameData } from './data';
@@ -47,7 +48,7 @@ export function alvoDaTorre(
   let melhor: { u: Unidade; d: number } | null = null;
   for (const id of state.unidades.ordem) {
     const u = state.unidades.porId[id];
-    if (u === undefined || u.lado === torre.lado || !temHp(u)) continue;
+    if (u === undefined || !saoInimigos(state, torre.lado, u.lado) || !temHp(u)) continue;
     const d = distanciaDaTorre(torre, u, dados);
     if (d > dados.combate.watchtower.alcance_tiles) continue;
     if (melhor === null || d < melhor.d || (d === melhor.d && u.id < melhor.u.id)) melhor = { u, d };

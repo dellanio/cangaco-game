@@ -15,6 +15,8 @@ export interface OpcoesDoSaguao {
   readonly codigoDoLink: string | null;
   /** As velocidades que o jogo oferece (`time.json`): o dono escolhe uma. */
   readonly velocidades: readonly number[];
+  /** Os mapas que o saguao pode oferecer e quantas vagas cada um tem (J-TERRENO-MAPAS-PARA-QUATRO, R2). */
+  readonly mapas: ReadonlyArray<{ readonly id: string; readonly vagas: number }>;
   nomeSalvo(): string | null;
   guardarNome(nome: string): void;
   /** O link completo de uma sala (origem da pagina + `/sala/<codigo>`). */
@@ -177,7 +179,7 @@ export function montarSaguao(cliente: ClienteDeSala, opcoes: OpcoesDoSaguao): Sa
   document.body.append(raiz);
 
   // as linhas das vagas, reaproveitadas entre as atualizacoes
-  interface Linha { li: HTMLLIElement; nome: HTMLElement; marca: HTMLElement; controle: HTMLElement; seletor: HTMLSelectElement | null }
+  interface Linha { li: HTMLLIElement; nome: HTMLElement; marca: HTMLElement; controle: HTMLElement; seletor: HTMLSelectElement | null; time: HTMLSelectElement | null }
   const linhas = new Map<number, Linha>();
 
   function linhaDaVaga(indice: number): Linha {
@@ -190,9 +192,18 @@ export function montarSaguao(cliente: ClienteDeSala, opcoes: OpcoesDoSaguao): Sa
     const marca = elemento('span', 'marca');
     quem.append(nome, marca);
     const controle = elemento('div');
-    li.append(quem, controle);
+    // J-COMBATE-TIMES-E-QUATRO-LADOS (R5): o time da vaga; o dono escolhe, os outros veem o texto em `marca`
+    const time = elemento('select');
+    time.dataset.vagaTime = String(indice);
+    for (const [valor, rotulo] of [['', textos.times.porSi], ['0', textos.times['0']], ['1', textos.times['1']]] as const) {
+      const o = elemento('option', '', rotulo);
+      o.value = valor;
+      time.append(o);
+    }
+    time.addEventListener('change', () => { cliente.time(indice, time.value === '' ? null : Number(time.value)); });
+    li.append(quem, controle, time);
     listaDeVagas.append(li);
-    const nova: Linha = { li, nome, marca, controle, seletor: null };
+    const nova: Linha = { li, nome, marca, controle, seletor: null, time };
     linhas.set(indice, nova);
     return nova;
   }
@@ -246,6 +257,14 @@ export function montarSaguao(cliente: ClienteDeSala, opcoes: OpcoesDoSaguao): Sa
       if (v.indice === sala.dono) marcas.push(textos.marcaDoDono);
       if (ocupadaPorHumano) marcas.push(v.pronto ? textos.marcaPronto : textos.marcaNaoPronto);
       if (ocupadaPorHumano && !v.conectado) marcas.push(textos.marcaDesconectado);
+      if (v.time !== null) marcas.push((textos.times as Readonly<Record<string, string | undefined>>)[String(v.time)] ?? '');
+      // o seletor de time: so o dono, e so numa vaga que e de alguem (gente ou IA); vaga aberta vazia ou fechada nao joga
+      const joga = ocupadaPorHumano || v.tipo.startsWith('ia-');
+      if (linha.time !== null) {
+        linha.time.hidden = !(souDono && joga);
+        const valor = v.time === null ? '' : String(v.time);
+        if (linha.time.value !== valor && document.activeElement !== linha.time) linha.time.value = valor;
+      }
       linha.marca.textContent = marcas.join(' · ');
       // o dono escolhe o tipo das vagas que nao sao de gente; as outras mostram so o texto
       const escolhivel = souDono && v.indice !== sala.dono && !ocupadaPorHumano;
@@ -260,10 +279,13 @@ export function montarSaguao(cliente: ClienteDeSala, opcoes: OpcoesDoSaguao): Sa
         linha.controle.replaceChildren();
       }
     }
-    // o mapa: o dono troca, os outros veem
-    if (seletorDoMapa.options.length === 0) {
-      for (const [id, nome] of Object.entries(textos.mapas)) {
-        const o = elemento('option', '', nome);
+    // o mapa: o dono troca, os outros veem; so oferece o que cabe nas vagas ocupadas (gente e IA) e o que ja esta escolhido
+    const ocupadas = sala.vagas.filter((v) => v.tipo.startsWith('ia-') || (v.tipo === 'aberta' && v.nome !== undefined)).length;
+    const cabem = opcoes.mapas.filter((m) => m.vagas >= ocupadas || m.id === sala.mapa).map((m) => m.id);
+    if (seletorDoMapa.options.length !== cabem.length || [...seletorDoMapa.options].some((o, i) => o.value !== cabem[i])) {
+      seletorDoMapa.replaceChildren();
+      for (const id of cabem) {
+        const o = elemento('option', '', (textos.mapas as Readonly<Record<string, string | undefined>>)[id] ?? id);
         o.value = id;
         seletorDoMapa.append(o);
       }

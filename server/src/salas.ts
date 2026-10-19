@@ -10,19 +10,28 @@ import type {
 } from '../../src/rede/protocolo-da-sala';
 import { NIVEL_DA_VAGA } from '../../src/rede/protocolo-da-sala';
 import { gameData } from '../../src/sim/data';
+import { MAPAS_DE_SALA } from '../../src/sim/mapas-de-sala';
 
 export const ALFABETO_DO_CODIGO = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 export const TAMANHO_DO_CODIGO = 4;
 export const FACCAO_PADRAO = 'sertao';
 export const TAMANHO_MAX_DO_NOME = 24;
 
-/** Os mapas de sala e quantas vagas cada um tem (`sim/cenario.ts: ID_DO_MAPA_EM_REDE`: o sertao tem dois lados). */
-export const VAGAS_DO_MAPA: Readonly<Record<string, number>> = { 'sertao-128': 2 };
+/**
+ * Os mapas de sala e quantas vagas cada um tem: o sertao (`sim/cenario.ts: ID_DO_MAPA_EM_REDE`) tem dois lados; os de
+ * `data/salas/` declaram `maxJogadores` (J-TERRENO-MAPAS-PARA-QUATRO, R2).
+ */
+export const VAGAS_DO_MAPA: Readonly<Record<string, number>> = {
+  'sertao-128': 2,
+  ...Object.fromEntries(MAPAS_DE_SALA.map((m) => [m.id, m.maxJogadores])),
+};
 export const MAPA_PADRAO = 'sertao-128';
 
 export interface VagaDaSala {
   readonly indice: number;
   readonly tipo: TipoDeVaga;
+  /** J-COMBATE-TIMES-E-QUATRO-LADOS (R5): 0 = time A, 1 = time B, `null` = cada um por si. */
+  readonly time?: number | null;
   readonly nome?: string;
   readonly faccao?: string;
   readonly pronto: boolean;
@@ -115,14 +124,17 @@ export function desconectar(sala: Sala, indice: number): Sala {
   return v === undefined ? sala : trocarVaga(sala, indice, { ...v, conectado: false });
 }
 
+/** O `time` de uma vaga no `inicio`: so aparece quando ha time (0 ou 1); cada um por si fica sem o campo. */
+const timeDoLado = (v: VagaDaSala): { time?: number } => (v.time === undefined || v.time === null ? {} : { time: v.time });
+
 /** Os lados da partida: toda vaga de IA e toda vaga ocupada por humano. Vaga aberta vazia e vaga fechada nao sao lado. */
 export function ladosDoInicio(sala: Sala): LadoNoInicio[] {
   const lados: LadoNoInicio[] = [];
   for (const v of sala.vagas) {
     if (eIa(v)) {
-      lados.push({ lado: v.indice, tipo: 'ia', dificuldade: NIVEL_DA_VAGA[v.tipo] ?? 'normal', nome: v.nome ?? 'IA', faccao: v.faccao ?? FACCAO_PADRAO });
+      lados.push({ lado: v.indice, ...timeDoLado(v), tipo: 'ia', dificuldade: NIVEL_DA_VAGA[v.tipo] ?? 'normal', nome: v.nome ?? 'IA', faccao: v.faccao ?? FACCAO_PADRAO });
     } else if (ocupadaPorHumano(v)) {
-      lados.push({ lado: v.indice, tipo: 'humano', nome: v.nome ?? '', faccao: v.faccao ?? FACCAO_PADRAO });
+      lados.push({ lado: v.indice, ...timeDoLado(v), tipo: 'humano', nome: v.nome ?? '', faccao: v.faccao ?? FACCAO_PADRAO });
     }
   }
   return lados;
@@ -155,7 +167,7 @@ export function aplicarMensagemDoSaguao(
       return {
         ok: true,
         sala: trocarVaga(sala, msg.indice, {
-          indice: msg.indice, tipo: msg.tipo, pronto: ia, conectado: false,
+          indice: msg.indice, tipo: msg.tipo, pronto: ia, conectado: false, ...(alvo.time === undefined ? {} : { time: alvo.time }),
           ...(ia ? { nome: 'IA', faccao: FACCAO_PADRAO } : {}),
         }),
       };
@@ -165,7 +177,8 @@ export function aplicarMensagemDoSaguao(
       const n = VAGAS_DO_MAPA[msg.id];
       if (n === undefined) return erro('mensagem-invalida', 'mapa desconhecido');
       if (msg.id === sala.mapa) return { ok: true, sala };
-      if (sala.vagas.slice(n).some(ocupadaPorHumano)) return erro('mensagem-invalida', 'o mapa novo tem menos vagas que jogadores');
+      // o mapa so cabe se nenhuma vaga ocupada (gente ou IA) ficar de fora dele; o dono arruma as vagas antes
+      if (sala.vagas.slice(n).some((v) => ocupadaPorHumano(v) || eIa(v))) return erro('mensagem-invalida', 'o mapa novo tem menos vagas que jogadores e IA');
       const vagas = Array.from({ length: n }, (_, i): VagaDaSala => sala.vagas[i] ?? { indice: i, tipo: 'aberta', pronto: false, conectado: false });
       return { ok: true, sala: { ...sala, mapa: msg.id, vagas } };
     }
@@ -173,6 +186,12 @@ export function aplicarMensagemDoSaguao(
       if (!souDono) return erro('nao-e-o-dono', 'so o dono escolhe a velocidade');
       if (!gameData.tempo.velocidadeDeJogo.opcoes.includes(msg.valor)) return erro('mensagem-invalida', 'velocidade invalida');
       return { ok: true, sala: { ...sala, velocidade: msg.valor } };
+    case 'time': {
+      if (!souDono) return erro('nao-e-o-dono', 'so o dono escolhe os times');
+      const alvo = sala.vagas[msg.indice];
+      if (alvo === undefined) return erro('mensagem-invalida', 'essa vaga nao existe');
+      return { ok: true, sala: trocarVaga(sala, msg.indice, { ...alvo, time: msg.time }) };
+    }
     case 'faccao':
       if (typeof msg.id !== 'string' || msg.id.length === 0 || msg.id.length > 32) return erro('mensagem-invalida', 'faccao invalida');
       return { ok: true, sala: trocarVaga(sala, indice, { ...eu, faccao: msg.id }) };
@@ -196,7 +215,7 @@ export function aplicarMensagemDoSaguao(
 /** O que o jogador da vaga `indice` ve da sala (o token e so o dele). */
 export function visaoDaSala(sala: Sala, indice: number): Extract<DaSalaParaCliente, { t: 'sala' }> {
   const vagas: VagaNaSala[] = sala.vagas.map((v) => ({
-    indice: v.indice, tipo: v.tipo, pronto: v.pronto, conectado: v.conectado,
+    indice: v.indice, tipo: v.tipo, time: v.time ?? null, pronto: v.pronto, conectado: v.conectado,
     ...(v.nome === undefined ? {} : { nome: v.nome }),
     ...(v.faccao === undefined ? {} : { faccao: v.faccao }),
   }));

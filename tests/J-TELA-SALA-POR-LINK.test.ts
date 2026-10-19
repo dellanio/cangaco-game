@@ -42,8 +42,8 @@ function gaveta(): GavetaDeTokens & { itens: Map<string, string> } {
 const sala = (extra: Partial<Extract<MensagemDoServidor, { t: 'sala' }>> = {}): MensagemDoServidor => ({
   t: 'sala', codigo: 'ABCD', dono: 0, mapa: 'sertao-128', velocidade: 1, voceE: 0, token: 'tk',
   vagas: [
-    { indice: 0, tipo: 'aberta', nome: 'Ana', faccao: 'sertao', pronto: false, conectado: true },
-    { indice: 1, tipo: 'aberta', pronto: false, conectado: false },
+    { indice: 0, tipo: 'aberta', time: null, nome: 'Ana', faccao: 'sertao', pronto: false, conectado: true },
+    { indice: 1, tipo: 'aberta', time: null, pronto: false, conectado: false },
   ],
   ...extra,
 });
@@ -119,13 +119,13 @@ describe('J-TELA-SALA-POR-LINK — o cliente da sala', () => {
     c.receber(sala());
     expect(cliente.motivoDeNaoComecar()).toBe('falta 1 jogador entrar');
     c.receber(sala({ vagas: [
-      { indice: 0, tipo: 'aberta', nome: 'Ana', pronto: true, conectado: true },
-      { indice: 1, tipo: 'aberta', nome: 'Bia', pronto: false, conectado: true },
+      { indice: 0, tipo: 'aberta', time: null, nome: 'Ana', pronto: true, conectado: true },
+      { indice: 1, tipo: 'aberta', time: null, nome: 'Bia', pronto: false, conectado: true },
     ] }));
     expect(cliente.motivoDeNaoComecar()).toBe('falta 1 jogador ficar pronto');
     c.receber(sala({ vagas: [
-      { indice: 0, tipo: 'aberta', nome: 'Ana', pronto: true, conectado: true },
-      { indice: 1, tipo: 'ia-medio', nome: 'IA', pronto: true, conectado: false },
+      { indice: 0, tipo: 'aberta', time: null, nome: 'Ana', pronto: true, conectado: true },
+      { indice: 1, tipo: 'ia-medio', time: null, nome: 'IA', pronto: true, conectado: false },
     ] }));
     expect(cliente.motivoDeNaoComecar()).toBeNull();
     c.receber(sala({ voceE: 1 }));

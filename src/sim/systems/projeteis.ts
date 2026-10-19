@@ -11,6 +11,7 @@
  * - a pedra da torre cai no tile ATUAL de `alvoUnidade` (a F28b: "a pedra nunca erra") ou,
  *   se ele ja morreu, em `alvoTile`; mata a primeira unidade com HP que estiver ali.
  */
+import { saoAliados } from '../times';
 import type { GameEvent, GameState, Projetil, Unidade } from '../state';
 import type { GameData } from '../data/types';
 import { chanceDeAcerto } from '../combate';
@@ -29,7 +30,8 @@ function chegada(state: GameState, p: Projetil, dados: GameData): { readonly sta
     const perseguido = state.unidades.porId[p.alvoUnidade];
     const tile = perseguido === undefined ? p.alvoTile : { gx: perseguido.gx, gy: perseguido.gy };
     const vitima = quemEstaNoPonto(state, tile, dados);
-    if (vitima === null) return { state, events: [] };
+    // J-COMBATE-TIMES-E-QUATRO-LADOS (R2): a pedra nao fere o aliado (de outro lado do mesmo time); o proprio lado segue como era
+    if (vitima === null || saoAliados(state, p.de.lado, vitima.lado)) return { state, events: [] };
     const hp = dados.combate.watchtower.mataEmUmGolpe ? 0 : (hpDaUnidade(vitima, dados) ?? 1) - 1;
     const depois = comHp(state, vitima, hp);
     return {
@@ -38,7 +40,8 @@ function chegada(state: GameState, p: Projetil, dados: GameData): { readonly sta
     };
   }
   const vitima = quemEstaNoPonto(state, p.alvoTile, dados);
-  if (vitima === null) return { state, events: [] }; // erra quem andou
+  // erra quem andou; e o projetil nao fere o aliado que ficou no tile (R2)
+  if (vitima === null || saoAliados(state, p.de.lado, vitima.lado)) return { state, events: [] };
   const sorteio = nextFloat(state.rng);
   const acertou = sorteio.value < chanceDeAcerto(atiradorDe(p), vitima, dados);
   const hpAntes = hpDaUnidade(vitima, dados) ?? 0;

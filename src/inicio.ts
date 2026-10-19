@@ -16,6 +16,8 @@ import { montarMenuInicial } from './ui/menu-inicial';
 import type { SituacaoDoSave } from './ui/menu-inicial';
 import { montarAjuda } from './ui/ajuda';
 import { gameData, usarDadosDaFase } from './sim/data';
+import { dadosDaSala, MAPAS_DE_SALA, mapaDeSala } from './sim/mapas-de-sala';
+import { ID_DO_MAPA_EM_REDE } from './sim/cenario';
 import { dadosDaFase } from './sim/fase';
 import { lerProgresso, resumoDasFases } from './campanha';
 import { montarCarregamento } from './ui/carregamento';
@@ -99,6 +101,7 @@ function abrirSala(codigo: string | null, ajuda: Ajuda | null = null): Promise<v
     saguao = montarSaguao(cliente, {
       codigoDoLink: codigo,
       velocidades: gameData.tempo.velocidadeDeJogo.opcoes,
+      mapas: [{ id: ID_DO_MAPA_EM_REDE, vagas: 2 }, ...MAPAS_DE_SALA.map((m) => ({ id: m.id, vagas: m.maxJogadores }))],
       nomeSalvo: () => { try { return gaveta?.getItem(CHAVE_DO_NOME) ?? null; } catch { return null; } },
       guardarNome: (nome) => { try { gaveta?.setItem(CHAVE_DO_NOME, nome); } catch { /* sem gaveta: pergunta de novo da proxima vez */ } },
       linkDaSala: (c) => `${window.location.origin}/sala/${c}`,
@@ -118,6 +121,9 @@ function abrirSala(codigo: string | null, ajuda: Ajuda | null = null): Promise<v
 }
 
 async function jogarEmSala(entrada: Extract<DaSalaParaCliente, { t: 'inicio' | 'retomar' }>, canal: Canal, ajuda: Ajuda | null): Promise<void> {
+  // um mapa de data/salas/ troca o `gameData` UMA vez, antes do `main.ts` (como a fase da campanha): o render e a UI nascem lendo o mapa dele
+  const mapaDaPartida = entrada.t === 'retomar' ? entrada.inicio.mapa : entrada.mapa;
+  if (mapaDeSala(mapaDaPartida) !== undefined) usarDadosDaFase(mapaDaPartida, dadosDaSala(mapaDaPartida));
   // a sessao nasce ANTES do import do jogo: o que o servidor mandar depois do `inicio` o canal guarda
   const partida = entrada.t === 'retomar' ? montarPartidaRetomada(entrada, canal) : montarPartidaDaSala(entrada, canal);
   // J-SAVE-VOLTAR-PARA-A-PARTIDA: quem volta roda os turnos pendentes (sem desenhar) antes de a tela entrar no ritmo

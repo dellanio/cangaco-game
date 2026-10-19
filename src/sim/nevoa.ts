@@ -1,3 +1,4 @@
+import { timeDe } from './times';
 import type { GameData } from './data/types';
 import { gameData } from './data';
 import { caixaDoPredio } from './footprint';
@@ -106,12 +107,12 @@ function olhosDoEstado(state: GameState, dados: GameData, lado: number): Map<str
   const olhos = new Map<string, Olho>();
   for (const id of state.unidades.ordem) {
     const u = state.unidades.porId[id];
-    if (u === undefined || u.lado !== lado) continue;
+    if (u === undefined || timeDe(state, u.lado) !== timeDe(state, lado)) continue;
     olhos.set(id, { x0: u.gx, y0: u.gy, x1: u.gx + 1, y1: u.gy + 1, raio: raioDaUnidade(u.tipo, dados), visto: 0 });
   }
   for (const id of state.predios.ordem) {
     const p = state.predios.porId[id];
-    if (p === undefined || p.lado !== lado || p.estado !== 'completo') continue;
+    if (p === undefined || timeDe(state, p.lado) !== timeDe(state, lado) || p.estado !== 'completo') continue;
     const caixa = caixaDoPredio(p, dados);
     if (caixa === null) continue;
     olhos.set(id, { ...caixa, raio: dados.visao.porTipoDePredio[p.tipo] ?? dados.visao.predio, visto: 0 });
@@ -170,7 +171,7 @@ function atualizarOlhos(v: Visao, state: GameState, dados: GameData, acender: (i
   };
   for (const id of state.unidades.ordem) {
     const u = state.unidades.porId[id];
-    if (u === undefined || u.lado !== v.lado) continue;
+    if (u === undefined || timeDe(state, u.lado) !== timeDe(state, v.lado)) continue;
     const velho = v.olhos.get(id);
     if (velho !== undefined && velho.x0 === u.gx && velho.y0 === u.gy && velho.x1 === u.gx + 1 && velho.y1 === u.gy + 1) {
       velho.visto = g;
@@ -180,7 +181,7 @@ function atualizarOlhos(v: Visao, state: GameState, dados: GameData, acender: (i
   }
   for (const id of state.predios.ordem) {
     const p = state.predios.porId[id];
-    if (p === undefined || p.lado !== v.lado || p.estado !== 'completo') continue;
+    if (p === undefined || timeDe(state, p.lado) !== timeDe(state, v.lado) || p.estado !== 'completo') continue;
     // o tipo de um id nao muda: no mesmo canto, e a mesma caixa e o mesmo raio
     const velho = v.olhos.get(id);
     if (velho !== undefined && velho.x0 === p.gx && velho.y0 === p.gy) {

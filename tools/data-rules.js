@@ -2221,6 +2221,13 @@ function validarMultiplayer(config, erros) {
   for (const campo of ['salaOciosaMinutos', 'salaDepoisDoFimMinutos', 'mensagemMaxBytes', 'mensagensPorSegundoMax', 'quedaToleradaSegundos', 'juizAtrasoMaxTicks', 'pausaMaxSegundos', 'pausasPorPartida']) {
     if (!Number.isInteger(config[campo]) || config[campo] <= 0) e(`${campo} precisa ser inteiro > 0`);
   }
+  // J-TERRENO-MAPAS-PARA-QUATRO: a conferencia de equilibrio dos mapas de sala (raio em tiles em volta da ancora; desvio maximo da media)
+  const eq = config.equilibrio;
+  if (!eq || typeof eq !== 'object') e('equilibrio precisa existir e ser objeto');
+  else {
+    if (!Number.isInteger(eq.raioTiles) || eq.raioTiles <= 0) e('equilibrio.raioTiles precisa ser inteiro > 0');
+    if (!Number.isFinite(eq.tolerancia) || eq.tolerancia <= 0 || eq.tolerancia >= 1) e('equilibrio.tolerancia precisa estar entre 0 e 1');
+  }
 }
 
 function validarInterface(dados, interfaceUi) {

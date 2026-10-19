@@ -2,6 +2,7 @@
  * F28-IA — as perguntas puras da IA de defesa: de que tipo de grupo e uma tropa, quem e
  * membro de que posicao, e quem esta no raio. O sistema (`systems/ia.ts`) so compoe.
  */
+import { saoInimigos } from './times';
 import type { GameState, PosicaoDeDefesa, TipoDeGrupo, Unidade } from './state';
 import type { GameData, NumerosDaIA } from './data/types';
 import { gameData } from './data';
@@ -28,7 +29,7 @@ export function posicaoDoMembro(posicoes: readonly PosicaoDeDefesa[], unidadeId:
 export function intrusos(state: GameState, posicao: PosicaoDeDefesa, lado: number, temHp: (u: Unidade) => boolean): Unidade[] {
   return state.unidades.ordem
     .map((id) => state.unidades.porId[id])
-    .filter((u): u is Unidade => u !== undefined && u.lado !== lado && temHp(u)
+    .filter((u): u is Unidade => u !== undefined && saoInimigos(state, lado, u.lado) && temHp(u)
       && distanciaEmTiles(posicao.ponto, u) <= posicao.raio)
     .map((u, i) => ({ u, i, d: distanciaEmTiles(posicao.ponto, u) }))
     .sort((a, b) => a.d - b.d || a.i - b.i)

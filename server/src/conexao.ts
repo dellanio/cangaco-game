@@ -45,6 +45,9 @@ export function lerMensagem(texto: string, mensagemMaxBytes: number): LeituraDaM
       return { ok: true, msg: { t: 'vaga', indice: cru['indice'] as number, tipo: cru['tipo'] as 'aberta' } };
     case 'mapa':
       return eTextoCurto(cru['id'], 64) ? { ok: true, msg: { t: 'mapa', id: cru['id'] } } : invalida('mapa invalido');
+    case 'time':
+      return Number.isInteger(cru['indice']) && (cru['time'] === null || cru['time'] === 0 || cru['time'] === 1)
+        ? { ok: true, msg: { t: 'time', indice: cru['indice'] as number, time: cru['time'] } } : invalida('time invalido');
     case 'faccao':
       return eTextoCurto(cru['id'], 32) ? { ok: true, msg: { t: 'faccao', id: cru['id'] } } : invalida('faccao invalida');
     case 'pronto':
