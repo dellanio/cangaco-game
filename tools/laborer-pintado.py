@@ -32,6 +32,9 @@ QUADROS_ANDAR = 8
 FRACAO_DO_TRONCO = 0.55  # acima disto o corpo respira
 RESPIRACAO = [0, 1, 1, 0]  # px que o tronco sobe em cada um dos 4 quadros do parado
 
+# animacoes de oficio, baixadas como <nome>_<direcao>.png (direcao do jogo: s, se, l, ne, n)
+OFICIOS = ['martelar', 'assentar', 'arar']
+
 # direcao do jogo -> (folha do andar, imagem em pe)
 DIRECOES = {
     's': ('walk_s', 'base'),
@@ -113,6 +116,21 @@ def main():
         base = encaixar(pe_img, esc_pe, pe_img.size[0] / 2, pe_img.size[1], ALARGA_X[direcao])
         for i, sobe in enumerate(RESPIRACAO):
             pintar(f'laborer/parado/{direcao}/{i:04d}', respirar(base, sobe))
+
+    # oficios (martelar, assentar, arar): o martelo no alto muda a caixa, entao a escala nao sai da uniao dos
+    # quadros: o quadro 0 e o corpo em pe, e tem a altura do alvo da direcao. Pe ancorado no mais baixo.
+    for nome in OFICIOS:
+        for direcao in DIRECOES:
+            arq = BASE / f'{nome}_{direcao}.png'
+            if not arq.exists():
+                continue
+            frames = quadros_da_folha(arq)
+            caixas = [f.getbbox() for f in frames]
+            escala = ALTURA_DO_BUILDER * BONUS_DIRECAO[direcao] / (caixas[0][3] - caixas[0][1])
+            cx = sorted((c[0] + c[2]) / 2 for c in caixas)[len(caixas) // 2]
+            pe = max(c[3] for c in caixas)
+            for i, f in enumerate(frames):
+                pintar(f'laborer/{nome}/{direcao}/{i:04d}', encaixar(f, escala, cx, pe, ALARGA_X[direcao]))
 
     atlas.save(ATLAS / 'laborer.png')
     print('builder pintado montado em', ATLAS)

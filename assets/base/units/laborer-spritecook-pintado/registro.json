@@ -34,10 +34,10 @@
   "animacoes": {
     "andar_s": {
       "arquivo": "walk_s.png",
-      "asset_id": "0078266d-eca2-4ac6-b4a3-203207979059",
-      "job": "21e14b3d-5330-4376-9e83-b757b6bf9924",
+      "asset_id": "a0d66427-bc97-47d4-a19a-b2d82728b877",
+      "job": "189e0f7e-5fac-49a7-a51e-f1f5696bee17",
       "creditos": 20,
-      "nota": "segunda geracao, passada estreita e pernas alternando; a primeira (walk_s_v1_pernas_abertas.png, 28c7feb3) tinha as pernas abertas e quase paradas"
+      "nota": "terceira geracao: dois passos completos por laco, joelho levantando; antes: walk_s_v1_pernas_abertas.png (28c7feb3) e walk_s_v2_passo_estreito.png (0078266d)"
     },
     "andar_n": {
       "arquivo": "walk_n.png",
@@ -58,11 +58,101 @@
       "arquivo": "walk_ne.png",
       "asset_id": "24d28f31-14ad-4194-9c5c-b3f5ac830ba0",
       "job": "192957f7-26ef-402c-9db1-ff523d524323"
+    },
+    "martelar_s": {
+      "arquivo": "martelar_s.png",
+      "asset_id": "783104de-d76a-480b-901f-fb0e6033abf9",
+      "job_prefixo": "01634de0",
+      "creditos": 20
+    },
+    "martelar_n": {
+      "arquivo": "martelar_n.png",
+      "asset_id": "41068173-e7c3-4a8d-9ee8-d944e6da07a8",
+      "job_prefixo": "75ca2e1a",
+      "creditos": 20
+    },
+    "martelar_l": {
+      "arquivo": "martelar_l.png",
+      "asset_id": "bf4bcdf0-d57b-4660-b24f-02a5f6926a48",
+      "job_prefixo": "cba630ab",
+      "creditos": 20
+    },
+    "martelar_se": {
+      "arquivo": "martelar_se.png",
+      "asset_id": "38a55491-05c7-4f00-992d-7374c31a9176",
+      "job_prefixo": "3d28ae1c",
+      "creditos": 20
+    },
+    "martelar_ne": {
+      "arquivo": "martelar_ne.png",
+      "asset_id": "91cc12d8-f115-4a01-9e7b-0ae04ed80d44",
+      "job_prefixo": "6ffcc2d0",
+      "creditos": 20
+    },
+    "assentar_s": {
+      "arquivo": "assentar_s.png",
+      "asset_id": "dccebc6d-6252-4f3e-900e-c192cd8e57bb",
+      "job_prefixo": "1c6b0ae5",
+      "creditos": 20
+    },
+    "assentar_n": {
+      "arquivo": "assentar_n.png",
+      "asset_id": "0c4609e2-77d9-4960-9e4d-e5995da329b5",
+      "job_prefixo": "82f0a003",
+      "creditos": 20
+    },
+    "assentar_l": {
+      "arquivo": "assentar_l.png",
+      "asset_id": "fdcefc20-c50d-43ed-ac77-9e50871280b3",
+      "job_prefixo": "aca7fe72",
+      "creditos": 20
+    },
+    "assentar_se": {
+      "arquivo": "assentar_se.png",
+      "asset_id": "7ca975b2-9ad0-4dda-8e26-6b3ea30f05ab",
+      "job_prefixo": "9927a69d",
+      "creditos": 20
+    },
+    "assentar_ne": {
+      "arquivo": "assentar_ne.png",
+      "asset_id": "db898245-d911-4c4b-b2c5-3abe795bf9c8",
+      "job_prefixo": "ecb1177b",
+      "creditos": 20
+    },
+    "arar_s": {
+      "arquivo": "arar_s.png",
+      "asset_id": "0b2e49d4-51a6-4d13-8915-c17c1506fe63",
+      "job_prefixo": "7ee60031",
+      "creditos": 20
+    },
+    "arar_n": {
+      "arquivo": "arar_n.png",
+      "asset_id": "be4217c9-21af-4e94-8fe9-7074f3cb9343",
+      "job_prefixo": "bb97f9f1",
+      "creditos": 20
+    },
+    "arar_l": {
+      "arquivo": "arar_l.png",
+      "asset_id": "e2eadec1-2b3c-4217-a02b-fd6b0080a7a5",
+      "job_prefixo": "b5417004",
+      "creditos": 20
+    },
+    "arar_se": {
+      "arquivo": "arar_se.png",
+      "asset_id": "ff63db31-43cf-4ad9-940a-12119fd7db10",
+      "job_prefixo": "0b69ae18",
+      "creditos": 20
+    },
+    "arar_ne": {
+      "arquivo": "arar_ne.png",
+      "asset_id": "57114f07-698c-4b24-9b8c-4998a9c8a629",
+      "job_prefixo": "73ca9c92",
+      "creditos": 20
     }
   },
-  "creditos_gastos_nesta_etapa": 201,
-  "saldo_depois": 328,
+  "creditos_gastos_nesta_etapa": 501,
+  "saldo_depois": 8,
   "montagem": "tools/laborer-pintado.py: andar 8 quadros e parado 4, 5 direcoes, altura 82 px, pe em y=91, SEM esticar no eixo x (o serf esticado virava folha de papel).",
-  "pendente": "morrer, trabalhar, martelar, assentar e arar continuam do obreiro antigo (pixel art); oeste, sudoeste e noroeste espelham. O serf ainda esta com o desenho esbelto e esticado.",
+  "pendente": "trabalhar e morrer continuam do obreiro antigo (pixel art; o jogo usa martelar, assentar e arar por tarefa); oeste, sudoeste e noroeste espelham. O serf ainda esta esbelto.",
   "ajustes": "altura 86 px (+5%); bonus de altura de 4% nas diagonais e 7% no perfil; nitidez 130% raio 0,8"
 }
