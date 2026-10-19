@@ -60,6 +60,12 @@ const FORA_DO_MUNDO_TRANSLADADO = [
   // - o tamanho publicado e a area x4 da Fase A
   'F18b — o mapa publicado > data/terrain.json publica 128x128, e o render espelha',
   'F18b — o mapa publicado > a area jogavel quadruplicou em relacao ao 64x64 da Fase A',
+  // O SERVIDOR EMPACOTADO le o mundo versionado (o `vite build` do `server/` embute os JSON do disco), e o cliente do teste roda no
+  // mundo transladado: o juiz e o cliente jogam mundos diferentes e o hash difere ja no tick 10. Mesma limitacao do mecanismo do F05a
+  // (subprocesso que le o disco). Decisao MINHA, a ratificar pelo operador (PROGRESS, M5); rodam na suite normal.
+  'J-SAVE-JUIZ-NO-SERVIDOR — aceite 1: o servidor real > o cliente adulterado no tick 1 000 leva desync; o arquivo de desync tem a gravacao que reproduz o hash do juiz',
+  'J-SAVE-VOLTAR-PARA-A-PARTIDA > aceite 1: B fecha o socket no tick 1 500, volta com o token e os dois chegam juntos ao 1 800 com o mesmo hash',
+  'J-SAVE-VOLTAR-PARA-A-PARTIDA > R3: voltar antes do fim da tolerancia cancela a derrota por queda',
 ];
 
 const escapar = (s: string): string => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
