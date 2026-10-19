@@ -704,7 +704,7 @@ operador ("Prossiga para as 3 que faltam"); o aceite 6 do M4 e a medida da OCI d
 - **Desvios da spec / decisoes minhas (revisar):**
   1. **Todos os lados recebem o mesmo molde** (a vila da IA da escaramuca): nos mapas de sala nao ha a "tropa do jogador" de 27 cabras nem a vila do jogo livre; o humano comeca com a mesma vila e a mesma defesa que a IA. E a leitura de "cada vila com o mesmo tanto de ...", mas muda o comeco do humano em relacao ao solo.
   2. **Zero humanos e valido** em `criarPartidaEmRede` de sala (`ladosHumanos: []`), so para a medida de tick; o servidor nunca cria sala assim (o dono e humano).
-  3. **R3 (desligar a nevoa dividida por sala)** NAO feito: a spec deixa para o operador decidir; fica sempre dividida (o padrao pedido). Entra em Perguntas em aberto.
+  3. **R3 (desligar a nevoa dividida por sala): feito em 2026-10-19, por decisao do operador** ("o dono da sala pode desligar isso"). Padrao: dividida. O dono liga ou desliga no saguao antes de comecar (caixa "Nevoa dividida com o time", mensagem `nevoa`); a escolha vai no `inicio` e no `retomar`, o juiz usa a mesma e `state.nevoaSeparada` (opcional, persistente) so existe quando foi desligada: sem ele a sim joga como sempre.
   4. Times so A/B/por si no saguao (a spec diz "A/B, ou cada um por si"); o dado aceita qualquer numero.
   5. O servidor recusa o mapa novo se sobrar vaga ocupada (gente OU IA) fora dele, em vez de truncar as vagas de IA em silencio: o dono arruma as vagas antes.
   6. **Nao conferi** `validate:data` para `data/salas/*.json` (o carregador de `dadosDaSala` e o teste do J-TERRENO validam forma e equilibrio; nao ha regra no `validate-data.js`).
@@ -723,11 +723,16 @@ operador ("Prossiga para as 3 que faltam"); o aceite 6 do M4 e a medida da OCI d
 - **`npm run shot:todos` NAO foi rodado** (so os roteiros da sala: `J-TELA-SALA-POR-LINK`, `J-SAVE-VOLTAR-PARA-A-PARTIDA`, `J-TELA-PAUSA-E-DESISTENCIA`, `J-TERRENO-MAPAS-PARA-QUATRO`, cada um verde no seu dia). As mudancas de `src/ui/` e `src/inicio.ts` podem afetar roteiros de outras features: nao conferi.
 - **O `verify` completo nunca ficou verde** (o `test:transladado` tem os 14 testes de antes); nenhuma chave de `test-results.json` foi marcada.
 
+### Decisoes do operador (2026-10-19)
+
+- **Dominio do multiplayer: `pianco.dellanio.com`**, so para o servidor multiplayer (serve a pagina da sala e o `/ws`; o jogo solo segue onde esta). Ja esta no `server/DEPLOY.md`. A publicacao fica com o operador (ele passa o `DEPLOY.md` ao Hermes, que gerencia a OCI).
+- **Aceite 6 do M4 (dois computadores, partida 1x1 inteira no dominio) adiado:** so depois da fase visual.
+- **R3 (nevoa dividida do time) o dono da sala pode desligar:** feito (ver o M6).
+
 ## Perguntas em aberto
 
 - **(2026-10-19) `test:longo` vermelho na base:** `BUG-Y-refeicao-garantida.longo` e `D-TRANSPORTE-03-T2-oferta-demanda.longo` (so transladada) falham tambem no `ffa7cbc`, sem o multiplayer.
 - **(2026-10-18) M6, tarefa 1: qual e a maquina mais fraca que o jogo deve suportar?** A spec manda medir o tempo de tick de 4 vilas de IA nela. Medi so na minha (Ryzen 7 5800H, 16 threads): p95 de 5,1 ms no Node e 2,8 ms no Chromium, contra o limite de 50 ms (tabela no M6). Se o operador tem uma maquina-alvo, `node tools/medir-tick.js` mede la.
-- **(2026-10-18) M6, R3: a nevoa dividida do time pode ser desligada por sala?** A spec deixa a decisao ao operador; hoje e sempre dividida.
 - **(2026-10-18) Os testes do servidor empacotado ficam fora do mundo transladado** (`FORA_DO_MUNDO_TRANSLADADO`, M5): decisao minha, a ratificar.
 - **(2026-10-18) Aceite 2 do J-SAVE-JUIZ-NO-SERVIDOR (20 salas x 6 000 ticks) esta fora do `verify`** (roda por `tools/carga-do-juiz.js`, ~11 min): mover para a suite longa e decisao do operador. A medida na OCI tambem falta.
 

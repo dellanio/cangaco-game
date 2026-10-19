@@ -1672,6 +1672,11 @@ export interface GameState {
    */
   readonly times?: Readonly<Record<string, number>>;
   /**
+   * J-COMBATE-TIMES-E-QUATRO-LADOS (R3) — o dono da sala desligou a nevoa dividida do time: cada lado ve so o que e dele. Ausente = a
+   * nevoa do time e dividida (o padrao). Persistente: so a criacao da partida o escreve.
+   */
+  readonly nevoaSeparada?: boolean;
+  /**
    * F-T2a — o que sobrou de recurso natural, por tile. Esparso: tile sem recurso
    * NAO tem entrada, e tile de regime `nunca` que zerou PERDE a sua (o tile
    * volta a ser so terreno). Tile de regime `porAcao` que zerou FICA com

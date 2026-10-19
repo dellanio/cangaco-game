@@ -21,6 +21,8 @@ export interface DadosDoJuiz {
   readonly semente: number;
   readonly lados: readonly LadoNoInicio[];
   readonly hashACadaTicks: number;
+  /** R3: a nevoa do time e dividida? (ausente = sim) */
+  readonly nevoaCompartilhada?: boolean;
 }
 
 export interface SaidaDoPasso {
@@ -54,7 +56,7 @@ export function dadosDoMapa(mapa: string): GameData {
 
 export function criarNucleoDoJuiz(d: DadosDoJuiz): NucleoDoJuiz {
   const dados = dadosDoMapa(d.mapa);
-  let estado = criarPartidaEmRede(d.mapa, d.semente, d.lados, dados);
+  let estado = criarPartidaEmRede(d.mapa, d.semente, d.lados, dados, { nevoaCompartilhada: d.nevoaCompartilhada ?? true });
   const gravador = criarGravador(estado, dados);
   let acabou = false;
   return {

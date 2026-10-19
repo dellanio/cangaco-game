@@ -185,6 +185,30 @@ describe('J-COMBATE-TIMES-E-QUATRO-LADOS — aceite 3: a nevoa e dividida no tim
   });
 });
 
+describe('J-COMBATE-TIMES-E-QUATRO-LADOS — R3: o dono da sala desliga a nevoa dividida', () => {
+  const vistaDoAliado = (compartilhada: boolean | undefined): boolean => {
+    const e = criarPartidaEmRede(SALA, 7, quatro(['humano', 'humano', 'ia', 'ia'], [0, 0, 1, 1]), dados, compartilhada === undefined ? {} : { nevoaCompartilhada: compartilhada });
+    const armazem = e.predios.porId[armazemDe(e, 1)]!;
+    return ehDescoberto(e, 0, armazem.gx, armazem.gy, dados);
+  };
+
+  it('o padrao e dividida; com a nevoa separada o lado 0 nao ve a vila do aliado (e o estado guarda a opcao)', () => {
+    expect(vistaDoAliado(undefined)).toBe(true);
+    expect(vistaDoAliado(true)).toBe(true);
+    expect(vistaDoAliado(false)).toBe(false);
+    const separada = criarPartidaEmRede(SALA, 7, quatro(['humano', 'humano', 'ia', 'ia'], [0, 0, 1, 1]), dados, { nevoaCompartilhada: false });
+    expect(separada.nevoaSeparada).toBe(true);
+    const padrao = criarPartidaEmRede(SALA, 7, quatro(['humano', 'humano', 'ia', 'ia'], [0, 0, 1, 1]), dados);
+    expect(padrao.nevoaSeparada).toBeUndefined();
+    // a opcao atravessa os ticks e o jogo segue valendo ela
+    let e = separada;
+    for (let t = 0; t < 30; t += 1) e = step(e, [], dados);
+    expect(e.nevoaSeparada).toBe(true);
+    const armazem = e.predios.porId[armazemDe(e, 1)]!;
+    expect(ehDescoberto(e, 0, armazem.gx, armazem.gy, dados)).toBe(false);
+  });
+});
+
 describe('J-COMBATE-TIMES-E-QUATRO-LADOS — aceite 4: a vitoria e por time', () => {
   const comOsDoTimeBCaidos = (caidos: readonly number[]): GameState => {
     const e = criarPartidaEmRede(SALA, 7, quatro(['humano', 'humano', 'humano', 'humano'], [0, 0, 1, 1]), dados);

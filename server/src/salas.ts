@@ -47,6 +47,8 @@ export interface Sala {
   readonly mapa: string;
   /** 1x, 2x ou 3x (`time.json: velocidadeDeJogo.opcoes`); o dono escolhe no saguao. */
   readonly velocidade: number;
+  /** R3: a nevoa do time e dividida (o padrao); o dono pode desligar no saguao. */
+  readonly nevoaCompartilhada: boolean;
   readonly vagas: readonly VagaDaSala[];
   readonly comecou: boolean;
 }
@@ -87,7 +89,7 @@ export function criarSala(codigo: string, nomeDoDono: string, tokenDoDono: strin
       ? { indice, tipo: 'aberta', nome: nomeDoDono.trim(), faccao: FACCAO_PADRAO, pronto: false, conectado: true, token: tokenDoDono }
       : { indice, tipo: 'aberta', pronto: false, conectado: false }
   ));
-  return { codigo, dono: 0, mapa, velocidade: gameData.tempo.velocidadeDeJogo.padrao, vagas, comecou: false };
+  return { codigo, dono: 0, mapa, velocidade: gameData.tempo.velocidadeDeJogo.padrao, nevoaCompartilhada: true, vagas, comecou: false };
 }
 
 function trocarVaga(sala: Sala, indice: number, vaga: VagaDaSala): Sala {
@@ -186,6 +188,9 @@ export function aplicarMensagemDoSaguao(
       if (!souDono) return erro('nao-e-o-dono', 'so o dono escolhe a velocidade');
       if (!gameData.tempo.velocidadeDeJogo.opcoes.includes(msg.valor)) return erro('mensagem-invalida', 'velocidade invalida');
       return { ok: true, sala: { ...sala, velocidade: msg.valor } };
+    case 'nevoa':
+      if (!souDono) return erro('nao-e-o-dono', 'so o dono escolhe a nevoa');
+      return { ok: true, sala: { ...sala, nevoaCompartilhada: msg.compartilhada } };
     case 'time': {
       if (!souDono) return erro('nao-e-o-dono', 'so o dono escolhe os times');
       const alvo = sala.vagas[msg.indice];
@@ -219,5 +224,5 @@ export function visaoDaSala(sala: Sala, indice: number): Extract<DaSalaParaClien
     ...(v.nome === undefined ? {} : { nome: v.nome }),
     ...(v.faccao === undefined ? {} : { faccao: v.faccao }),
   }));
-  return { t: 'sala', codigo: sala.codigo, dono: sala.dono, mapa: sala.mapa, velocidade: sala.velocidade, vagas, voceE: indice, token: sala.vagas[indice]?.token ?? '' };
+  return { t: 'sala', codigo: sala.codigo, dono: sala.dono, mapa: sala.mapa, velocidade: sala.velocidade, nevoaCompartilhada: sala.nevoaCompartilhada, vagas, voceE: indice, token: sala.vagas[indice]?.token ?? '' };
 }

@@ -47,6 +47,8 @@ const OPCIONAIS_DO_ESTADO = {
   desistiram: 'persiste',
   // J-COMBATE-TIMES-E-QUATRO-LADOS: so a criacao da partida o escreve; nenhum tick o apaga
   times: 'persiste',
+  // R3: so a criacao da partida o escreve (o dono da sala desligou a nevoa dividida); nenhum tick o apaga
+  nevoaSeparada: 'persiste',
 } as const satisfies Record<ChavesOpcionais<GameState>, Regime>;
 
 const OPCIONAIS_DO_PREDIO = {
@@ -131,6 +133,7 @@ function estadoCheio(): { readonly state: Required<GameState>; readonly ids: Rea
     donoDoTile: { '3,3': LADO_DO_JOGADOR + 2 },
     desistiram: [LADO_DO_JOGADOR + 2],
     times: { '0': 0, '1': 0 },
+    nevoaSeparada: true,
     partida: { fim: 'vitoria', tick: comLimite.tick },
     projeteis: [{
       projetil: 'arrow',

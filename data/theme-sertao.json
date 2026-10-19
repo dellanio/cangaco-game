@@ -837,6 +837,7 @@
     "vagaAberta": "Vaga aberta, esperando alguém",
     "vagaFechada": "Vaga fechada",
     "voce": "você",
+    "nevoaDividida": "Névoa dividida com o time",
     "times": { "porSi": "Cada um por si", "0": "Time A", "1": "Time B" },
     "velocidade": "Velocidade",
     "velocidadeValor": "{n}x",

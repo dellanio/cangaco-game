@@ -7,7 +7,8 @@ Arquitetura: o **Caddy** fica na frente (80/443, certificado automático), entre
 `/ws` e `/saude` ao **Node** (`server/dist/principal.js`, porta 8787, só em `localhost`).
 
 ## 1. DNS
-Um registro **A** do domínio (ex.: `jogo.seudominio.com`) para o **IP público** da máquina da OCI.
+Um registro **A** do domínio `pianco.dellanio.com` para o **IP público** da máquina da OCI.
+Esse domínio é **só do multiplayer**: serve a página da sala (`/sala/<CÓDIGO>`) e o servidor (`/ws`). O jogo solo pode continuar publicado onde já está.
 
 ## 2. OCI: a regra de entrada
 Console da OCI → a **VCN** da máquina → a *security list* (ou o NSG da instância): **entrada TCP 80 e 443** de `0.0.0.0/0`.
@@ -48,7 +49,7 @@ npm --prefix server run build   # o servidor: /srv/cangaco/server/dist/principal
 `/etc/caddy/Caddyfile` (troque o domínio):
 
 ```
-jogo.seudominio.com {
+pianco.dellanio.com {
     encode gzip
     # o servidor de salas: WebSocket e a verificacao de saude (antes do resto, por causa do try_files)
     handle /ws {
@@ -107,9 +108,9 @@ Salas abertas caem no reinício (o estado das salas vive na memória do processo
 
 ## 9. Conferir
 ```bash
-curl https://jogo.seudominio.com/saude    # responde: ok
+curl https://pianco.dellanio.com/saude    # responde: ok
 ```
-Depois, o **aceite do operador** (fora do agente): dois computadores em redes diferentes abrem `https://jogo.seudominio.com`,
+Depois, o **aceite do operador** (fora do agente): dois computadores em redes diferentes abrem `https://pianco.dellanio.com`,
 um cria a sala, o outro entra pelo link, e jogam uma partida 1x1 completa.
 
 ## Notas

@@ -225,7 +225,7 @@ export function criarServidor(opcoes: OpcoesDoServidor): Promise<ServidorEmExecu
     const semente = randomInt(1, 2_147_483_647);
     viva.mesa = criarMesaDeTurnos(humanos, limites.atrasoTicks);
     viva.humanos = humanos;
-    const dadosDoJuiz = { mapa: viva.sala.mapa, semente, lados, hashACadaTicks: limites.hashACadaTicks };
+    const dadosDoJuiz = { mapa: viva.sala.mapa, semente, lados, hashACadaTicks: limites.hashACadaTicks, nevoaCompartilhada: viva.sala.nevoaCompartilhada };
     const juiz = tipoDeJuiz === 'worker' ? criarJuizEmWorker(new URL('./juiz-worker.js', import.meta.url), dadosDoJuiz) : criarJuizEmProcesso(dadosDoJuiz);
     viva.juiz = juiz;
     juiz.aoHash((tick, hash) => {
@@ -237,7 +237,7 @@ export function criarServidor(opcoes: OpcoesDoServidor): Promise<ServidorEmExecu
       paraTodos(viva, { t: 'fim', resultado });
       viva.fimMs = agora();
     });
-    viva.inicio = { semente, mapa: viva.sala.mapa, lados, atrasoTicks: limites.atrasoTicks, hashACadaTicks: limites.hashACadaTicks, velocidade: viva.sala.velocidade };
+    viva.inicio = { semente, mapa: viva.sala.mapa, lados, atrasoTicks: limites.atrasoTicks, hashACadaTicks: limites.hashACadaTicks, velocidade: viva.sala.velocidade, nevoaCompartilhada: viva.sala.nevoaCompartilhada };
     for (const [indice, c] of viva.conexoes) enviar(c, { t: 'inicio', ...viva.inicio, ladoLocal: indice });
     emitir(viva, viva.mesa.inicio());
   }

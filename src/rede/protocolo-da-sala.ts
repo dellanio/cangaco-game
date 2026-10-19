@@ -22,6 +22,8 @@ export type DaSalaParaServidor =
   | { readonly t: 'mapa'; readonly id: string }
   /** J-COMBATE-TIMES-E-QUATRO-LADOS (R5) — so o dono, antes do inicio: o time da vaga (0 = A, 1 = B) ou `null` = cada um por si. */
   | { readonly t: 'time'; readonly indice: number; readonly time: number | null }
+  /** R3 — so o dono, antes do inicio: a nevoa do time e dividida (`true`, o padrao) ou cada um ve so o que e seu (`false`). */
+  | { readonly t: 'nevoa'; readonly compartilhada: boolean }
   | { readonly t: 'faccao'; readonly id: string }
   | { readonly t: 'pronto'; readonly sim: boolean }
   | { readonly t: 'iniciar' }
@@ -68,6 +70,8 @@ export interface DadosDoInicio {
   readonly hashACadaTicks: number;
   /** A velocidade que o dono escolheu no saguao (todos os clientes usam `tickMs / velocidade`). */
   readonly velocidade: number;
+  /** R3: a nevoa do time e dividida nesta partida? */
+  readonly nevoaCompartilhada: boolean;
 }
 
 export type DaSalaParaCliente =
@@ -77,6 +81,7 @@ export type DaSalaParaCliente =
       readonly dono: number;
       readonly mapa: string;
       readonly velocidade: number;
+      readonly nevoaCompartilhada: boolean;
       readonly vagas: readonly VagaNaSala[];
       readonly voceE: number;
       readonly token: string;

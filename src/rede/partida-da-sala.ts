@@ -130,7 +130,7 @@ function montar(
 export function montarPartidaDaSala(
   inicio: DadosDoInicio, canal: Canal, textos: typeof temaSertao.sala = temaSertao.sala,
 ): PartidaDaSala {
-  const estado = criarPartidaEmRede(inicio.mapa, inicio.semente, inicio.lados, gameData);
+  const estado = criarPartidaEmRede(inicio.mapa, inicio.semente, inicio.lados, gameData, { nevoaCompartilhada: inicio.nevoaCompartilhada });
   return montar(estado, inicio, canal, transporteDoLockstep(canal), textos);
 }
 

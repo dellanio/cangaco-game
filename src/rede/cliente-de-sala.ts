@@ -45,6 +45,8 @@ export interface ClienteDeSala {
   mapa(id: string): void;
   /** So o dono, antes do inicio: o time da vaga (0 = A, 1 = B) ou `null` = cada um por si. */
   time(indice: number, time: number | null): void;
+  /** R3 — so o dono, antes do inicio: a nevoa do time dividida (`true`) ou separada (`false`). */
+  nevoa(compartilhada: boolean): void;
   /** So o dono, antes do inicio: 1x, 2x ou 3x para todos. */
   velocidade(valor: number): void;
   faccao(id: string): void;
@@ -128,6 +130,7 @@ export function criarClienteDeSala(canal: Canal, gaveta: GavetaDeTokens | null):
     vaga: (indice, tipo) => canal.enviar({ t: 'vaga', indice, tipo }),
     mapa: (id) => canal.enviar({ t: 'mapa', id }),
     time: (indice, time) => canal.enviar({ t: 'time', indice, time }),
+    nevoa: (compartilhada) => canal.enviar({ t: 'nevoa', compartilhada }),
     velocidade: (valor) => canal.enviar({ t: 'velocidade', valor }),
     faccao: (id) => canal.enviar({ t: 'faccao', id }),
     pronto: (sim) => canal.enviar({ t: 'pronto', sim }),

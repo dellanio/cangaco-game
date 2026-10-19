@@ -357,6 +357,7 @@ export function step(
     ...(atual.desistiram === undefined ? {} : { desistiram: atual.desistiram }),
     ...(atual.donoDoTile === undefined ? {} : { donoDoTile: atual.donoDoTile }),
     ...(atual.times === undefined ? {} : { times: atual.times }),
+    ...(atual.nevoaSeparada === undefined ? {} : { nevoaSeparada: atual.nevoaSeparada }),
     jobs: atual.jobs,
     treino: atual.treino,
     // F-T2a: a colheita ja aconteceu dentro dos sistemas (quem colhe e o

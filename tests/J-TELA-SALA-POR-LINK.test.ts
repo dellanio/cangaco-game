@@ -40,7 +40,7 @@ function gaveta(): GavetaDeTokens & { itens: Map<string, string> } {
 }
 
 const sala = (extra: Partial<Extract<MensagemDoServidor, { t: 'sala' }>> = {}): MensagemDoServidor => ({
-  t: 'sala', codigo: 'ABCD', dono: 0, mapa: 'sertao-128', velocidade: 1, voceE: 0, token: 'tk',
+  t: 'sala', codigo: 'ABCD', dono: 0, mapa: 'sertao-128', velocidade: 1, nevoaCompartilhada: true, voceE: 0, token: 'tk',
   vagas: [
     { indice: 0, tipo: 'aberta', time: null, nome: 'Ana', faccao: 'sertao', pronto: false, conectado: true },
     { indice: 1, tipo: 'aberta', time: null, pronto: false, conectado: false },
@@ -101,7 +101,7 @@ describe('J-TELA-SALA-POR-LINK — o cliente da sala', () => {
     const cliente = criarClienteDeSala(c.canal, null);
     cliente.aberto();
     c.receber(sala());
-    c.receber({ t: 'inicio', semente: 1, mapa: 'sertao-128', lados: [], ladoLocal: 0, atrasoTicks: 2, hashACadaTicks: 10, velocidade: 1 });
+    c.receber({ t: 'inicio', semente: 1, mapa: 'sertao-128', lados: [], ladoLocal: 0, atrasoTicks: 2, hashACadaTicks: 10, velocidade: 1, nevoaCompartilhada: true });
     expect(cliente.situacao().fase).toBe('partida');
     c.fechar();
     expect(cliente.situacao().fase).toBe('partida');

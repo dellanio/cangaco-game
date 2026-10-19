@@ -229,9 +229,17 @@ export interface LadoDaPartidaEmRede {
  * escaramuca: o lado 0 e a vila do jogador, o lado 1 (`LADO_DA_IA`) e a outra vila. O lado que for humano entra em
  * `ladosHumanos`; o que for IA fica em `state.ia` com a dificuldade. `nome` e `faccao` sao so da tela (a sim nao os le).
  */
-export function criarPartidaEmRede(mapaId: string, semente: number, lados: readonly LadoDaPartidaEmRede[], dados: GameData = gameData): GameState {
+/** Opcoes da sala que a sim precisa conhecer. */
+export interface OpcoesDaPartidaEmRede {
+  /** R3: a nevoa do time e dividida (o padrao, `true`); `false` = cada lado ve so o que e dele. */
+  readonly nevoaCompartilhada?: boolean;
+}
+
+export function criarPartidaEmRede(
+  mapaId: string, semente: number, lados: readonly LadoDaPartidaEmRede[], dados: GameData = gameData, opcoes: OpcoesDaPartidaEmRede = {},
+): GameState {
   const sala = mapaDeSala(mapaId);
-  if (sala !== undefined) return criarPartidaDeSala(sala, semente, lados, dados);
+  if (sala !== undefined) return criarPartidaDeSala(sala, semente, lados, dados, opcoes);
   if (mapaId !== ID_DO_MAPA_EM_REDE) throw new Error(`criarPartidaEmRede: o mapa '${mapaId}' nao e de escaramuca`);
   const ordenados = [...lados].sort((a, b) => a.lado - b.lado);
   if (ordenados.length !== 2 || ordenados[0]!.lado !== LADO_DO_JOGADOR || ordenados[1]!.lado !== LADO_DA_IA) {
@@ -255,7 +263,7 @@ export function criarPartidaEmRede(mapaId: string, semente: number, lados: reado
  * assentada no comeco de um lado que nao e o `LADO_DO_JOGADOR` ja nasce com o dono (`donoDoTile`).
  * `dados` e o da sala (`dadosDaSala(id)`).
  */
-function criarPartidaDeSala(sala: MapaDeSala, semente: number, lados: readonly LadoDaPartidaEmRede[], dados: GameData): GameState {
+function criarPartidaDeSala(sala: MapaDeSala, semente: number, lados: readonly LadoDaPartidaEmRede[], dados: GameData, opcoes: OpcoesDaPartidaEmRede): GameState {
   if (dados.mapa.id !== sala.id) throw new Error(`criarPartidaEmRede: os dados sao do mapa '${dados.mapa.id}', nao do '${sala.id}'`);
   const ordenados = [...lados].sort((a, b) => a.lado - b.lado);
   if (ordenados.length < 2 || ordenados.length > sala.maxJogadores) {
@@ -364,6 +372,8 @@ function criarPartidaDeSala(sala: MapaDeSala, semente: number, lados: readonly L
     ...(Object.keys(ia).length === 0 ? {} : { ia }),
     // J-COMBATE-TIMES-E-QUATRO-LADOS: so os lados que tem time entram em `state.times`; os outros seguem cada um por si
     ...timesDaPartida(ordenados),
+    // R3: so entra no estado quando a nevoa dividida foi DESLIGADA (o padrao nao deixa rastro)
+    ...(opcoes.nevoaCompartilhada === false ? { nevoaSeparada: true } : {}),
     pazAteTick: base.tick + ticksDePaz,
   };
   return { ...completo, descoberto: descobertoInicial(completo, dados) };

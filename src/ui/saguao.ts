@@ -146,6 +146,13 @@ export function montarSaguao(cliente: ClienteDeSala, opcoes: OpcoesDoSaguao): Sa
   }
   seletorDaVelocidade.addEventListener('change', () => { cliente.velocidade(Number(seletorDaVelocidade.value)); });
   campoDaVelocidade.append(seletorDaVelocidade);
+  // R3: a nevoa do time dividida ou separada; o dono escolhe, os outros veem
+  const campoDaNevoa = elemento('label', 'campo');
+  const caixaDaNevoa = elemento('input');
+  caixaDaNevoa.type = 'checkbox';
+  caixaDaNevoa.dataset.campo = 'nevoa';
+  caixaDaNevoa.addEventListener('change', () => { cliente.nevoa(caixaDaNevoa.checked); });
+  campoDaNevoa.append(caixaDaNevoa, elemento('span', '', textos.nevoaDividida));
   const botaoPronto = botao('pronto', textos.pronto, () => {
     const s = cliente.situacao().sala;
     const eu = s?.vagas[s.voceE];
@@ -160,7 +167,7 @@ export function montarSaguao(cliente: ClienteDeSala, opcoes: OpcoesDoSaguao): Sa
   botaoSair.dataset.tamanho = 'pequeno';
   telaDoSaguao.append(
     elemento('p', 'lema', textos.link), linhaDoLink, avisoDeCopia,
-    elemento('h2', '', textos.jogadores), listaDeVagas, campoDoMapa, campoDaVelocidade, botaoPronto, linhaDoComecar, botaoSair,
+    elemento('h2', '', textos.jogadores), listaDeVagas, campoDoMapa, campoDaVelocidade, campoDaNevoa, botaoPronto, linhaDoComecar, botaoSair,
   );
 
   // ---- a sala que nao existe mais ----
@@ -294,6 +301,8 @@ export function montarSaguao(cliente: ClienteDeSala, opcoes: OpcoesDoSaguao): Sa
     seletorDoMapa.disabled = !souDono;
     if (seletorDaVelocidade.value !== String(sala.velocidade)) seletorDaVelocidade.value = String(sala.velocidade);
     seletorDaVelocidade.disabled = !souDono;
+    if (caixaDaNevoa.checked !== sala.nevoaCompartilhada) caixaDaNevoa.checked = sala.nevoaCompartilhada;
+    caixaDaNevoa.disabled = !souDono;
 
     const eu = sala.vagas[sala.voceE];
     botaoPronto.textContent = eu?.pronto === true ? textos.naoPronto : textos.pronto;

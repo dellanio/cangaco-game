@@ -19,6 +19,15 @@ export function mesmoTime(state: Pick<GameState, 'times'>, a: number, b: number)
   return timeDe(state, a) === timeDe(state, b);
 }
 
+/**
+ * R3 — duas unidades/predios dividem a nevoa? Sem `state.nevoaSeparada` (o padrao) e o mesmo time; com ela (o dono da sala desligou a
+ * nevoa dividida) so o proprio lado. Roda por unidade e por tick: sem `times` nem `nevoaSeparada` e so `a === b`.
+ */
+export function dividemANevoa(state: Pick<GameState, 'times' | 'nevoaSeparada'>, a: number, b: number): boolean {
+  if (state.nevoaSeparada === true) return a === b;
+  return mesmoTime(state, a, b);
+}
+
 export function saoAliados(state: Pick<GameState, 'times'>, a: number, b: number): boolean {
   return a !== b && mesmoTime(state, a, b);
 }

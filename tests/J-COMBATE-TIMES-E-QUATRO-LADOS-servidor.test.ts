@@ -65,6 +65,36 @@ describe('J-COMBATE-TIMES-E-QUATRO-LADOS — aceite 5: o servidor com 4 vagas', 
     expect(r.inicios.map((i) => i.ladoLocal)).toEqual([0, 1, 2, 3]);
   }, TETO);
 
+  it('R3 no saguao: so o dono liga ou desliga a nevoa dividida; a escolha chega ao inicio de todos', async () => {
+    const amb = await criarAmbiente();
+    try {
+      const a = await amb.conectar();
+      a.canal.enviar({ t: 'criar', nome: 'Ana' });
+      const sala = await a.esperar('sala');
+      expect(sala.nevoaCompartilhada).toBe(true);
+      const b = await amb.conectar();
+      b.canal.enviar({ t: 'entrar', codigo: sala.codigo, nome: 'Bia' });
+      await b.esperar('sala');
+      const marca = b.recebidas.length;
+      b.canal.enviar({ t: 'nevoa', compartilhada: false });
+      expect((await b.esperar('erro', marca)).codigo).toBe('nao-e-o-dono');
+      a.canal.enviar({ t: 'nevoa', compartilhada: false });
+      a.canal.enviar({ t: 'pronto', sim: true });
+      b.canal.enviar({ t: 'pronto', sim: true });
+      await new Promise<void>((ok) => {
+        const v = setInterval(() => {
+          const u = [...a.recebidas].reverse().find((m) => m.t === 'sala');
+          if (u?.t === 'sala' && u.nevoaCompartilhada === false && u.vagas.filter((x) => x.pronto).length === 2) { clearInterval(v); ok(); }
+        }, 10);
+      });
+      a.canal.enviar({ t: 'iniciar' });
+      expect((await a.esperar('inicio')).nevoaCompartilhada).toBe(false);
+      expect((await b.esperar('inicio')).nevoaCompartilhada).toBe(false);
+    } finally {
+      await amb.fechar();
+    }
+  }, TETO);
+
   it('no saguao: so o dono escolhe time; o time chega ao inicio; mapa de 4 vagas nao cabe com 5 ocupantes (e o de 2 nao cabe com 3)', async () => {
     const amb = await criarAmbiente();
     try {
