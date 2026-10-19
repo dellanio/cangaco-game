@@ -714,8 +714,18 @@ operador ("Prossiga para as 3 que faltam"); o aceite 6 do M4 e a medida da OCI d
 - **Fechamento do M6:** `npm run verify` completo: suite normal 3 282 testes verdes (406 arquivos); `test:transladado` com os MESMOS 14 vermelhos de antes (nenhum novo: os testes de mapa de sala e de times passam tambem no mundo transladado). Chave de `test-results.json` NAO marcada (o completo segue vermelho por causa deles).
 - **Arquivos de `src/main.ts`, `src/render/` e `src/ui/` tocados no M6:** `src/ui/saguao.ts` (time por vaga, mapas que cabem), `src/ui/estilo.css` (a linha da vaga com tres colunas), `src/inicio.ts` (troca do `gameData` para o mapa de sala; os mapas do seletor). `src/main.ts` e `src/render/` nao foram tocados.
 
+### Fechamento do bloco multiplayer (M0 a M6), 2026-10-19
+
+- **`npm run test:longo` (sozinho, commit `0dd084c5`, 445 s): VERMELHO por 2 testes que ja falhavam na base `ffa7cbc` e que nao sao do multiplayer:** `BUG-Y-refeicao-garantida.longo` (aceite 4) e `D-TRANSPORTE-03-T2-oferta-demanda.longo` (cenario longo; so na configuracao transladada). O selo `selo:longo` nao vale por causa deles.
+  A primeira corrida (commit `bab7c75e`) teve uma TERCEIRA falha, MINHA: `C-IA-03b — deterministica` estourou o timeout de 40 s com as outras suites em paralelo (59 s no arquivo). Causa (hipotese confirmada pela medida): as contas de time do M6 faziam `timeDe` com `String()` por unidade e por tick na nevoa e na luta.
+  `mesmoTime` (sem `state.times` e so `a === b`) a resolveu: o arquivo roda sozinho em 32 s e a segunda corrida so tem as duas falhas antigas.
+- **`npm run determinismo -- tests/fixtures/gravacao-combate-20min.json --ate 12000`: VERDE** — Node, Chromium, Firefox e WebKit iguais nos 24 checkpoints de 500 ticks (de novo depois do M6).
+- **`npm run shot:todos` NAO foi rodado** (so os roteiros da sala: `J-TELA-SALA-POR-LINK`, `J-SAVE-VOLTAR-PARA-A-PARTIDA`, `J-TELA-PAUSA-E-DESISTENCIA`, `J-TERRENO-MAPAS-PARA-QUATRO`, cada um verde no seu dia). As mudancas de `src/ui/` e `src/inicio.ts` podem afetar roteiros de outras features: nao conferi.
+- **O `verify` completo nunca ficou verde** (o `test:transladado` tem os 14 testes de antes); nenhuma chave de `test-results.json` foi marcada.
+
 ## Perguntas em aberto
 
+- **(2026-10-19) `test:longo` vermelho na base:** `BUG-Y-refeicao-garantida.longo` e `D-TRANSPORTE-03-T2-oferta-demanda.longo` (so transladada) falham tambem no `ffa7cbc`, sem o multiplayer.
 - **(2026-10-18) M6, tarefa 1: qual e a maquina mais fraca que o jogo deve suportar?** A spec manda medir o tempo de tick de 4 vilas de IA nela. Medi so na minha (Ryzen 7 5800H, 16 threads): p95 de 5,1 ms no Node e 2,8 ms no Chromium, contra o limite de 50 ms (tabela no M6). Se o operador tem uma maquina-alvo, `node tools/medir-tick.js` mede la.
 - **(2026-10-18) M6, R3: a nevoa dividida do time pode ser desligada por sala?** A spec deixa a decisao ao operador; hoje e sempre dividida.
 - **(2026-10-18) Os testes do servidor empacotado ficam fora do mundo transladado** (`FORA_DO_MUNDO_TRANSLADADO`, M5): decisao minha, a ratificar.
