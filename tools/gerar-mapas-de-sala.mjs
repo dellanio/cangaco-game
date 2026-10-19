@@ -238,7 +238,9 @@ function principal() {
     const arquivo = join(PASTA_DAS_SALAS, `${s.id}.json`);
     const texto = escreverSala(gerar(s));
     if (conferir) {
-      if (!existsSync(arquivo) || readFileSync(arquivo, 'utf8') !== texto) {
+      if (!existsSync(arquivo) || readFileSync(arquivo, 'utf8').replace(/
+/g, '
+') !== texto) {
         console.error(`gerar-mapas-de-sala: ${s.id}.json no disco difere do que a semente emite`);
         diferiu = true;
       }

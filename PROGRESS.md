@@ -666,7 +666,60 @@ operador ("Prossiga para as 3 que faltam"); o aceite 6 do M4 e a medida da OCI d
 - **Arquivos de `src/main.ts`, `src/render/` e `src/ui/` tocados no M5:** `src/main.ts` (import de `montarDesistir`; `velocidadePadrao: rede?.velocidade ?? ...`; `ligarTeclasDoTempo(rede === null ? laco : rede.controleDoTempo, window)`; `if (rede !== null) montarDesistir(...)` ao lado do `avisoDeEspera`).
   `src/ui/saguao.ts` (seletor da velocidade), novo `src/ui/desistir.ts`. `src/render/` nao foi tocado.
 
+### J-COMBATE-TIMES-E-QUATRO-LADOS e J-TERRENO-MAPAS-PARA-QUATRO (até quatro jogadores) — M6
+
+**Pre-requisito da spec nao cumprido:** "M5 fechado" (o M5 nao foi jogado pelo operador nem medido na OCI). Segui pelo pedido explicito do operador.
+
+- **Tarefa 1 — a medida que abre a fase (verificada, nesta maquina):** `node tools/medir-tick.js` (`tools/medida/`, Node e Chromium; evidencia em `test-output/J-COMBATE-TIMES-E-QUATRO-LADOS-medida.json`). Uma escaramuca com as
+  QUATRO vilas do mapa `quatro-cantos` jogadas pela IA, 18 000 ticks (30 min de jogo), sem comando de ninguem. Maquina: AMD Ryzen 7 5800H, 16 threads, 34 GB, Windows 11, Node 24.20.0, Chromium do Playwright 1.63.
+  | motor | media | p95 | p99 | maximo |
+  |---|---|---|---|---|
+  | Node, com a paz do cenario | 3,33 ms | 5,14 ms | 7,65 ms | 520 ms |
+  | Node, sem paz | 2,91 ms | 4,08 ms | 5,69 ms | 272 ms |
+  | Chromium, com a paz do cenario | 1,96 ms | 2,80 ms | 3,80 ms | 154 ms |
+  | Chromium, sem paz | 2,13 ms | 2,80 ms | 4,20 ms | 163 ms |
+  **O p95 ficou a ~10x abaixo dos 50 ms: a fase segue.** Limites (nao verificados): (1) a spec manda medir na maquina MAIS FRACA que o operador quer suportar e **perguntar qual**; nao perguntei (so chamo o operador no fim) e medi so aqui — ver
+  Perguntas em aberto; (2) nas quatro IAs quase nao ha luta (no fim 75-76 unidades e 28 predios): o custo de uma batalha grande entre quatro lados nao esta nesta medida (hipotese: barato, a gravacao de combate de 12 000 ticks do M2 roda a ~1 ms por tick
+  no Node, mas isso e outra partida); (3) o maximo de 150-520 ms e o tick de nascimento/primeira busca de caminho (um tick, nao a media).
+- **Feito (verificado):**
+  - **Times (R1 a R4)**: `state.times` (lado -> time; opcional e persistente, na guarda dos opcionais), `sim/times.ts` (`timeDe`, `saoAliados`, `saoInimigos`; lado sem chave e o proprio time, entao sem `times` a sim joga como sempre — a suite inteira confirma).
+    Aliados nao se atacam: `AttackUnit`/`AttackBuilding`/`ConvertUnit` recusados (os mesmos motivos `alvo-do-proprio-lado`/`predio-do-proprio-lado`, sem motivo novo), a luta automatica, o atirador, a torre e a IA (`intrusos`, agressores, alvo do ataque) so escolhem
+    inimigo de OUTRO time, e o projetil/a pedra da torre nao fere aliado (so o aliado de outro lado: o fogo amigo no proprio lado continua como era, fiel ao KaM). A nevoa e dividida (a visao e o `descoberto` de um lado incluem as unidades e predios do time).
+    A partida acaba quando restam lados de um so time (`resultadoDaPartida` por time; o time cai quando todos os lados dele caem).
+  - **Saguao (R5)**: ate 4 vagas, o dono escolhe o time de cada vaga (Time A / Time B / cada um por si), mensagem `time`, o time chega ao `inicio` (`LadoNoInicio.time`) e vira `state.times` em `criarPartidaEmRede`.
+  - **Mapas (R1/R2)**: `tools/gerar-mapas-de-sala.mjs` emite `data/salas/quatro-cantos.json` (160x160, 4 vilas) e `triangulo.json` (144x144, 3 vilas); cada um declara `maxJogadores` e o armazem de cada vila (`inicios`). O equilibrio e por construcao (o mesmo molde de vila e o mesmo
+    carimbo de recursos em volta de cada ancora). `src/sim/mapas-de-sala.ts` (`MAPAS_DE_SALA`, `dadosDaSala`), `criarPartidaEmRede` para eles (cada lado, humano ou IA, recebe o molde da escaramuca deslocado para a ancora; a estrada inicial dos lados != 0 ja tem dono),
+    o saguao so oferece o mapa que cabe nas vagas ocupadas (gente e IA), o servidor recusa o mapa em que sobra vaga ocupada, o juiz usa `dadosDaSala` (sem trocar o global) e a pagina troca o `gameData` uma vez (`usarDadosDaFase`) antes do `main.ts`.
+    Cores de bando dos lados 2 e 3 em `theme-sertao.json` (a tela jogava para o lado 2 e travava sem elas: achado do roteiro).
+- **Aceites (verificados):**
+  - `tests/J-COMBATE-TIMES-E-QUATRO-LADOS.test.ts` (12 casos): 1 por tabela (ordem de unidade e de predio contra aliado recusada, contra inimigo aceita e a tropa sai lutando; sem times o lado 1 e inimigo); 2 (as mesmas tropas lado a lado: sem time 85 golpes entre os lados 0 e 1, no
+    mesmo time 0; 2x2 por 3 000 ticks com IA nos quatro lados: **dano entre aliados 0, entre inimigos 200**, por par `1->3` 59, `3->1` 48, `0->2` 46, `2->0` 47 — evidencia em `test-output/J-COMBATE-TIMES-E-QUATRO-LADOS-2x2.json`); 3 (a nevoa do lado 0 inclui a vila do
+    aliado e nao a do inimigo); 4 (com os dois do time B caidos o A vence e o B perde; com so um caido segue em curso; cada um por si como era).
+  - `tests/J-COMBATE-TIMES-E-QUATRO-LADOS-servidor.test.ts` (3 casos): **5** — o servidor do M4 com 4 vagas: 2 humanos + 2 IA (times A, A, B, B) e 4 humanos (A contra B), 3 000 ticks, hashes iguais nos clientes, uma recusa `nao-e-seu` da ordem sobre tropa alheia, nenhum desync; no saguao so o dono escolhe
+    time e o mapa de 3 vagas nao cabe com 4 ocupantes.
+  - `tests/J-TERRENO-MAPAS-PARA-QUATRO.test.ts` (12 casos): 1 a conferencia de equilibrio por tabela (raio 26 e tolerancia 10% em `data/multiplayer.json`: pedra 29/29/29/29, arvore 36x4, peixe 27x4, agua 48x4, chao de fazenda 1 863 a 2 043, todos a menos de 5% da media; e a conferencia ACUSA um mapa torto),
+    arquivo = o que a semente emite, `maxJogadores` e uma vila por jogador, a partida de cada mapa nasce inteira (vilas iguais, IA so onde a vaga e de IA) e e pura. O primeiro desenho dos mapas FALHOU a conferencia (peixe 27/20 nos inicios de baixo: o lago encostava na moldura) e a folga foi corrigida.
+    **2** — `tools/shots/J-TERRENO-MAPAS-PARA-QUATRO.js` (verde): o A cria a sala, escolhe o mapa (o saguao passa a 4 vagas), poe 2 IA medias e os times; o B entra pelo link; a partida comeca nos dois; 20 s depois os hashes batem tick a tick. Capturas abertas: o saguao de 4 vagas e o MAPA INTEIRO
+    (a prancha dos dois mapas, sem nevoa, as vilas na cor dos bandos; `node tools/gerar-mapas-de-sala.mjs prancha`); o minimapa do A mostra a vila do aliado revelada (nevoa dividida) e as vilas inimigas escondidas.
+- **Desvios da spec / decisoes minhas (revisar):**
+  1. **Todos os lados recebem o mesmo molde** (a vila da IA da escaramuca): nos mapas de sala nao ha a "tropa do jogador" de 27 cabras nem a vila do jogo livre; o humano comeca com a mesma vila e a mesma defesa que a IA. E a leitura de "cada vila com o mesmo tanto de ...", mas muda o comeco do humano em relacao ao solo.
+  2. **Zero humanos e valido** em `criarPartidaEmRede` de sala (`ladosHumanos: []`), so para a medida de tick; o servidor nunca cria sala assim (o dono e humano).
+  3. **R3 (desligar a nevoa dividida por sala)** NAO feito: a spec deixa para o operador decidir; fica sempre dividida (o padrao pedido). Entra em Perguntas em aberto.
+  4. Times so A/B/por si no saguao (a spec diz "A/B, ou cada um por si"); o dado aceita qualquer numero.
+  5. O servidor recusa o mapa novo se sobrar vaga ocupada (gente OU IA) fora dele, em vez de truncar as vagas de IA em silencio: o dono arruma as vagas antes.
+  6. **Nao conferi** `validate:data` para `data/salas/*.json` (o carregador de `dadosDaSala` e o teste do J-TERRENO validam forma e equilibrio; nao ha regra no `validate-data.js`).
+  7. **Telas ainda presas ao lado 0** (M1/M4): `ui/minimapa.ts:100`, `ui/alertas.ts:106`, `ui/jornal.ts`, `ui/encomenda.ts:51`, `ui/desfazer.ts:19`, `ui/partida-guiada.ts`, sons e `padre-visual`. Com ate 4 jogadores isto afeta 3 deles; nao medi o que aparece errado para cada um.
+  8. **Nenhum teste de navegador com 4 HUMANOS** (o roteiro tem 2 humanos + 2 IA); o de 4 humanos e o do servidor (clientes sem tela, 3 000 ticks).
+  9. `gerar-mapas-de-sala --conferir` compara texto cru e, num checkout com CRLF, acusaria diferenca; o teste do J-TERRENO normaliza as quebras de linha (corrigido: o `--conferir` tambem normaliza).
+- **Arquivos de `src/main.ts`, `src/render/` e `src/ui/` tocados no M6:** `src/ui/saguao.ts` (time por vaga, mapas que cabem), `src/ui/estilo.css` (a linha da vaga com tres colunas), `src/inicio.ts` (troca do `gameData` para o mapa de sala; os mapas do seletor). `src/main.ts` e `src/render/` nao foram tocados.
+
 ## Perguntas em aberto
+
+- **(2026-10-18) M6, tarefa 1: qual e a maquina mais fraca que o jogo deve suportar?** A spec manda medir o tempo de tick de 4 vilas de IA nela. Medi so na minha (Ryzen 7 5800H, 16 threads): p95 de 5,1 ms no Node e 2,8 ms no Chromium, contra o limite de 50 ms (tabela no M6). Se o operador tem uma maquina-alvo, `node tools/medir-tick.js` mede la.
+- **(2026-10-18) M6, R3: a nevoa dividida do time pode ser desligada por sala?** A spec deixa a decisao ao operador; hoje e sempre dividida.
+- **(2026-10-18) Os testes do servidor empacotado ficam fora do mundo transladado** (`FORA_DO_MUNDO_TRANSLADADO`, M5): decisao minha, a ratificar.
+- **(2026-10-18) Aceite 2 do J-SAVE-JUIZ-NO-SERVIDOR (20 salas x 6 000 ticks) esta fora do `verify`** (roda por `tools/carga-do-juiz.js`, ~11 min): mover para a suite longa e decisao do operador. A medida na OCI tambem falta.
+
 
 - **(2026-10-18) `test:transladado` vermelho na `main` (`ffa7cbcb`).** 14 testes em 8 arquivos (lista acima), anteriores ao multiplayer. Bloqueia o `verify` completo e, portanto, marcar chaves em `test-results.json`. Saida recomendada: o operador ou a sessao dona do lenhador/vila conserta na `main`; o multiplayer segue com o selo rapido.
 - **(2026-10-17) Umbuzeiro.** Conta como árvore cortável? Hoje não: `data/resources.json: tipos.tree.especies.cortaveis`
