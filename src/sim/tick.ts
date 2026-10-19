@@ -213,6 +213,10 @@ export function step(
         events.push(...resultado.events);
         break;
       }
+      case 'Surrender': {
+        if (!(atual.desistiram ?? []).includes(lado)) atual = { ...atual, desistiram: [...(atual.desistiram ?? []), lado] };
+        break;
+      }
       case 'AttackBuilding': {
         const resultado = aplicarAttackBuilding(atual, command, dados);
         atual = resultado.state;
@@ -350,6 +354,7 @@ export function step(
     camposPlanejados: atual.camposPlanejados,
     // J-SAVE-LADO-DO-COMANDO: os lados humanos atravessam; o dono do tile so quando ha algum de outro lado
     ladosHumanos: atual.ladosHumanos,
+    ...(atual.desistiram === undefined ? {} : { desistiram: atual.desistiram }),
     ...(atual.donoDoTile === undefined ? {} : { donoDoTile: atual.donoDoTile }),
     jobs: atual.jobs,
     treino: atual.treino,

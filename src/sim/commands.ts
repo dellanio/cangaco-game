@@ -315,6 +315,14 @@ export type Command =
       readonly type: 'HireMercenary';
       readonly predio: string;
       readonly tipo: string;
+    }
+  | {
+      /**
+       * J-ENTREGA-SERVIDOR-DE-SALA — o lado do turno desiste (ou caiu da sala e o tempo de espera acabou). Entra em
+       * `state.desistiram` e `ladoCaiu` passa a dar verdadeiro para ele. Nao tem alvo (nada a conferir na posse), nunca
+       * e recusado e, repetido, e inofensivo. Quem o carimba com o lado de quem caiu e o servidor (a mesa de turnos).
+       */
+      readonly type: 'Surrender';
     };
 
 /**

@@ -1655,6 +1655,11 @@ export interface GameState {
    */
   readonly ladosHumanos: readonly number[];
   /**
+   * J-ENTREGA-SERVIDOR-DE-SALA — os lados que desistiram (comando `Surrender`) em ordem de desistencia, sem repetir.
+   * `ladoCaiu` conta esses lados como caidos. Ausente = ninguem desistiu (o solo continua byte a byte como era).
+   */
+  readonly desistiram?: readonly number[];
+  /**
    * J-SAVE-LADO-DO-COMANDO (R3) — o dono da rua e do rocado planejados, por tile (`chaveDeTile`). So existe para
    * tile de lado DIFERENTE do `LADO_DO_JOGADOR`: ausente (o campo ou o tile) e do jogador, entao o solo continua
    * byte a byte como era. Use `ladoDoTile`/`comDonoDoTile`/`semDonoDoTile`, nunca o `Record` cru.

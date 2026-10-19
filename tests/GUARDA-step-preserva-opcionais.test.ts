@@ -43,6 +43,8 @@ const OPCIONAIS_DO_ESTADO = {
   descoberto: 'persiste',
   // J-SAVE-LADO-DO-COMANDO: o dono de um tile de rua/rocado de outro lado; nenhum tick o apaga
   donoDoTile: 'persiste',
+  // J-ENTREGA-SERVIDOR-DE-SALA: so o comando Surrender escreve; nenhum tick o apaga
+  desistiram: 'persiste',
 } as const satisfies Record<ChavesOpcionais<GameState>, Regime>;
 
 const OPCIONAIS_DO_PREDIO = {
@@ -125,6 +127,7 @@ function estadoCheio(): { readonly state: Required<GameState>; readonly ids: Rea
     distribuicao: comLimite.distribuicao,
     descoberto: base.descoberto,
     donoDoTile: { '3,3': LADO_DO_JOGADOR + 2 },
+    desistiram: [LADO_DO_JOGADOR + 2],
     partida: { fim: 'vitoria', tick: comLimite.tick },
     projeteis: [{
       projetil: 'arrow',

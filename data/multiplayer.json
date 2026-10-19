@@ -1,5 +1,10 @@
 {
   "hashACadaTicks": 10,
   "atrasoTicks": 2,
-  "esperaAvisoMs": 1000
+  "esperaAvisoMs": 1000,
+  "salaOciosaMinutos": 120,
+  "salaDepoisDoFimMinutos": 10,
+  "mensagemMaxBytes": 16384,
+  "mensagensPorSegundoMax": 40,
+  "quedaToleradaSegundos": 60
 }

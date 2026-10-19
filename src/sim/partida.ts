@@ -20,8 +20,9 @@ export type FimDaPartida = 'vitoria' | 'derrota';
  *  destruida. */
 const PREDIOS_QUE_SEGURAM = [ID_DO_ARMAZEM, ID_DA_ESCOLA, ID_DO_QUARTEL] as const;
 
-/** O lado ja caiu: nenhum dos tres predios e nenhum militar vivo. */
+/** O lado ja caiu: desistiu (`Surrender`), ou nenhum dos tres predios e nenhum militar vivo. */
 export function ladoCaiu(state: GameState, lado: number, dados: GameData = gameData): boolean {
+  if (state.desistiram?.includes(lado) === true) return true;
   const temPredio = state.predios.ordem.some((id) => {
     const p = state.predios.porId[id];
     return p !== undefined && p.lado === lado && (PREDIOS_QUE_SEGURAM as readonly string[]).includes(p.tipo);

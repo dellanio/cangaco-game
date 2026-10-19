@@ -206,3 +206,37 @@ export function criarEscaramuca(seed: number, dados: GameData = gameData, opcoes
   // F-TERRENO-NEVOA-DESCOBERTO: refeito com a tropa do jogador, que nasceu aqui
   return { ...escaramuca, descoberto: descobertoInicial(escaramuca, dados) };
 }
+
+/** J-ENTREGA-SERVIDOR-DE-SALA — o unico mapa de escaramuca de hoje (`data/maps/sertao-128.json`) e os dois lados dele. */
+export const ID_DO_MAPA_EM_REDE = 'sertao-128';
+
+/** Uma vaga que virou lado da partida. `dificuldade` e uma chave de `combat.json: ia.niveis` e so vale para `ia`. */
+export interface LadoDaPartidaEmRede {
+  readonly lado: number;
+  readonly tipo: 'humano' | 'ia';
+  readonly dificuldade?: string;
+  readonly nome: string;
+  readonly faccao: string;
+}
+
+/**
+ * J-ENTREGA-SERVIDOR-DE-SALA — o estado inicial de uma partida de sala. Pura: todo cliente chama com a mesma
+ * `semente` e os mesmos `lados` (os que o servidor mandou no `inicio`) e chega ao mesmo estado. Reaproveita a
+ * escaramuca: o lado 0 e a vila do jogador, o lado 1 (`LADO_DA_IA`) e a outra vila. O lado que for humano entra em
+ * `ladosHumanos`; o que for IA fica em `state.ia` com a dificuldade. `nome` e `faccao` sao so da tela (a sim nao os le).
+ */
+export function criarPartidaEmRede(mapaId: string, semente: number, lados: readonly LadoDaPartidaEmRede[], dados: GameData = gameData): GameState {
+  if (mapaId !== ID_DO_MAPA_EM_REDE) throw new Error(`criarPartidaEmRede: o mapa '${mapaId}' nao e de escaramuca`);
+  const ordenados = [...lados].sort((a, b) => a.lado - b.lado);
+  if (ordenados.length !== 2 || ordenados[0]!.lado !== LADO_DO_JOGADOR || ordenados[1]!.lado !== LADO_DA_IA) {
+    throw new Error(`criarPartidaEmRede: o mapa '${mapaId}' tem os lados ${LADO_DO_JOGADOR} e ${LADO_DA_IA}`);
+  }
+  if (ordenados[0]!.tipo === 'ia') throw new Error(`criarPartidaEmRede: a IA fica no lado ${LADO_DA_IA}, o ${LADO_DO_JOGADOR} e sempre humano`);
+  const daIa = ordenados[1]!;
+  const base = criarEscaramuca(semente, dados, daIa.tipo === 'ia' && daIa.dificuldade !== undefined ? { nivel: daIa.dificuldade } : {});
+  if (daIa.tipo === 'ia') return base;
+  // os dois lados humanos: a escaramuca sem o cerebro da IA, com a nevoa de cada um
+  const { ia: _ia, ...resto } = base;
+  const humanos: GameState = { ...resto, ladosHumanos: ordenados.map((l) => l.lado) };
+  return { ...humanos, descoberto: descobertoInicial(humanos, dados) };
+}

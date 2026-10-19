@@ -240,6 +240,11 @@ const CASOS: Record<Command['type'], Caso> = {
     proprio: (_s, _eu) => ({ type: 'SetWareDistribution', mercadoria: 'corn', tipo: 'mill', quantidade: 2 }),
     muda: true,
   },
+  // J-ENTREGA-SERVIDOR-DE-SALA: sem alvo, nada a conferir na posse; vale para o lado do turno
+  Surrender: {
+    proprio: () => ({ type: 'Surrender' }),
+    muda: true,
+  },
 };
 
 function deChave(chave: string): { gx: number; gy: number } {
@@ -256,8 +261,8 @@ function alvoDeMarcha(s: GameState, eu: number): { gx: number; gy: number } {
 describe('J-SAVE-LADO-DO-COMANDO — aceite 1: posse por tabela', () => {
   const base = doisHumanos();
 
-  it('a tabela cobre os 23 tipos do Command', () => {
-    expect(Object.keys(CASOS)).toHaveLength(23);
+  it('a tabela cobre os 24 tipos do Command', () => {
+    expect(Object.keys(CASOS)).toHaveLength(24);
   });
 
   for (const [eu, outro] of [[LADO_A, LADO_B], [LADO_B, LADO_A]] as const) {

@@ -2217,9 +2217,10 @@ function validarMultiplayer(config, erros) {
   // J-SAVE-DOIS-JOGADORES-SEM-REDE: o atraso de entrada (o comando dado no tick T vale no T + atrasoTicks) e a espera antes do aviso
   if (!Number.isInteger(config.atrasoTicks) || config.atrasoTicks <= 0) e('atrasoTicks precisa ser inteiro > 0');
   if (!Number.isInteger(config.esperaAvisoMs) || config.esperaAvisoMs <= 0) e('esperaAvisoMs precisa ser inteiro > 0');
-  // J-SAVE-DOIS-JOGADORES-SEM-REDE: o atraso de entrada (o comando dado no tick T vale no T + atrasoTicks) e a espera antes do aviso
-  if (!Number.isInteger(config.atrasoTicks) || config.atrasoTicks <= 0) e('atrasoTicks precisa ser inteiro > 0');
-  if (!Number.isInteger(config.esperaAvisoMs) || config.esperaAvisoMs <= 0) e('esperaAvisoMs precisa ser inteiro > 0');
+  // J-ENTREGA-SERVIDOR-DE-SALA: os limites do servidor
+  for (const campo of ['salaOciosaMinutos', 'salaDepoisDoFimMinutos', 'mensagemMaxBytes', 'mensagensPorSegundoMax', 'quedaToleradaSegundos']) {
+    if (!Number.isInteger(config[campo]) || config[campo] <= 0) e(`${campo} precisa ser inteiro > 0`);
+  }
 }
 
 function validarInterface(dados, interfaceUi) {
