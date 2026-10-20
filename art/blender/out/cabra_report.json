@@ -1,8 +1,8 @@
 {
- "tris": 4024,
- "verts": 2473,
+ "tris": 3616,
+ "verts": 2243,
  "atlas": 1024,
- "densidade_px_u": 280.9,
+ "densidade_px_u": 296.1,
  "materiais": 1,
  "ossos": 19,
  "clips": {
@@ -11,8 +11,8 @@
    "duracao_s": 2.0
   },
   "andar": {
-   "frames": 25,
-   "duracao_s": 0.8
+   "frames": 20,
+   "duracao_s": 0.64
   },
   "atacar": {
    "frames": 19,
@@ -29,14 +29,14 @@
  },
  "walk_slip": {
   "footW": {
-   "apoio_amostras": 6,
-   "slip_z": 0.048
+   "amostras_apoio": 9,
+   "slip_u": 0.033
   },
   "footO": {
-   "apoio_amostras": 6,
-   "slip_z": 1.164
+   "amostras_apoio": 10,
+   "slip_u": 0.039
   }
  },
  "glb": "public/models/cabra.glb",
- "tempo_s": 11.7
+ "tempo_s": 12.4
 }

@@ -102,13 +102,13 @@ def paint_mound(c):
 def build_cactus():
     parts = []
     trunk = K.tube("trunk", "cactus", [(0, 0.0, 0), (0, 1.1, 0), (0, 2.2, 0), (0, 3.05, 0)], [(0.27, 0.27), (0.25, 0.25), (0.235, 0.235), (0.22, 0.22)],
-                   n=8, per_seg=[2, 2, 2], cap_start=False, star=(4, 0.16), cap_deg=(90, 45))
+                   n=8, per_seg=[2, 1, 2], cap_start=False, star=(4, 0.16), cap_deg=(90, 45))
     parts.append(trunk)
 
     def arm(name, y0, dx, ytop, z, r0, r1):
         pts = [(0, y0, z), (dx * 0.55, y0 + 0.03, z), (dx, y0 + 0.30, z), (dx, ytop - 0.16, z), (dx, ytop - 0.02, z)]
         rad = [(r0, r0), (r0 * 0.96, r0 * 0.96), (r0 * 0.9, r0 * 0.9), (r1, r1), (r1 * 0.97, r1 * 0.97)]
-        return K.tube(name, "cactus", pts, rad, n=8, per_seg=[1, 2, 1, 1], cap_start=True, star=(4, 0.16), cap_deg=(90, 45))
+        return K.tube(name, "cactus", pts, rad, n=8, per_seg=[1, 1, 1, 1], cap_start=True, star=(4, 0.16), cap_deg=(90, 45))
     parts.append(arm("armL", 1.42, -0.76, 2.20, -0.05, 0.17, 0.155))
     parts.append(arm("armRH", 1.60, 0.50, 2.58, 0.06, 0.17, 0.15))
     parts.append(arm("armRL", 0.75, 0.62, 1.47, -0.08, 0.16, 0.145))

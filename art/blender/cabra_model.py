@@ -35,10 +35,10 @@ BI = {n: i for i, n in enumerate(BONES)}
 
 # ----------------------------------------------------------------- parâmetros de forma (calibráveis contra o contrato)
 PRM = dict(
-    hat_a=0.375, hat_front=0.16, hat_back=0.26, hat_lift=0.17, hat_y=2.0, hat_droop=0.035, hat_frontup=0.05, hat_thick=0.03, hat_curl=0.025,
-    crown_r=0.19, crown_top=2.235,
-    blade_len=0.98, blade_w=1.15,
-    blade_dir=(0.48, 1.012, 0.262),   # eixo mÃ£oâ†’ponta (jogo): resolvido contra os vetores-alvo S/SE do contrato (measure_cabra.py)
+    hat_a=0.391, hat_front=0.234, hat_back=0.264, hat_lift=0.10, hat_y=1.975, hat_droop=0.035, hat_frontup=0.05, hat_thick=0.03, hat_curl=0.025,
+    crown_r=0.19, crown_top=2.212, head_sx=0.929, head_sy=0.85, head_sz=0.714,
+    blade_len=1.05, blade_w=1.10,
+    blade_dir=(0.41, 0.8702, 0.2733),   # eixo mÃ£oâ†’ponta (jogo): resolvido contra os vetores-alvo S/SE do contrato (measure_cabra.py)
 )
 
 
@@ -106,7 +106,8 @@ def build_parts(prm=PRM) -> list[Part]:
     P.append(neck)
     head_prof = [(1.665, 0.070, 0.070, 0, 0.045), (1.695, 0.108, 0.098, 0, 0.060), (1.74, 0.150, 0.126, 0, 0.070), (1.80, 0.172, 0.140, 0, 0.070),
                  (1.88, 0.180, 0.146, 0, 0.066), (1.95, 0.168, 0.140, 0, 0.060), (2.01, 0.128, 0.112, 0, 0.056), (2.050, 0.064, 0.064, 0, 0.054), (2.064, 0.0001, 0.0001, 0, 0.054)]
-    head = K.loft("head", "skin", K.revolve_profile(head_prof, 20))
+    head_prof = [(1.70 + (y - 1.70) * prm["head_sy"], rx * prm["head_sx"], rz * prm["head_sz"], cx, cz) for (y, rx, rz, cx, cz) in head_prof]
+    head = K.loft("head", "skin", K.revolve_profile(head_prof, 16))
     head.density = 1.5
     head.ao_strength = 0.55
     head.weights = weights_from(lambda p: {"head": 1.0}, head.verts)
@@ -132,9 +133,9 @@ def build_parts(prm=PRM) -> list[Part]:
     hy = prm["hat_y"]
     crown_prof = [(hy - 0.005, cr * 0.99, cr * 0.95, 0, 0.045), (hy + 0.04, cr, cr * 0.96, 0, 0.045), (hy + 0.11, cr * 0.97, cr * 0.93, 0, 0.045), (hy + 0.17, cr * 0.84, cr * 0.80, 0, 0.045),
                   (ct - 0.045, cr * 0.64, cr * 0.60, 0, 0.045), (ct - 0.012, cr * 0.38, cr * 0.36, 0, 0.045), (ct, 0.0001, 0.0001, 0, 0.045)]
-    crown_rings = K.revolve_profile(crown_prof, 20)
+    crown_rings = K.revolve_profile(crown_prof, 16)
     # vinco frontal (copa 'beliscada'): afunda a frente da copa e dá a forma de chapéu de couro, não de cúpula
-    thc = -math.pi + 2 * math.pi * np.arange(20) / 20
+    thc = -math.pi + 2 * math.pi * np.arange(16) / 16
     for mi, pr in enumerate(crown_prof):
         dent = 0.055 * float(smoothstep(hy + 0.07, ct - 0.02, pr[0])) * np.exp(-(thc / 0.55) ** 2)
         crown_rings[mi, :, 2] -= dent * (np.cos(thc) > 0)
@@ -162,7 +163,7 @@ def build_parts(prm=PRM) -> list[Part]:
         else:
             fp = [hd + V(0, 0.065, -0.005), hd - V(0, 0.065, -0.010)]
             fr = [(0.068, 0.064), (0.070, 0.066)]
-        fist = K.tube("glove" + k, "glove", fp, fr, n=8, per_seg=2, front=(0, 0, 1))
+        fist = K.tube("glove" + k, "glove", fp, fr, n=8, per_seg=1, front=(0, 0, 1), cap_deg=(90, 45))
         fist.density = 0.55
         fist.weights = weights_from(lambda p, k=k: {"hand" + k: 1.0}, fist.verts)
         P.append(fist)
@@ -173,7 +174,7 @@ def build_parts(prm=PRM) -> list[Part]:
         ank = V(ft[0], 0.20, ft[2] + 0.01)
         mid1, mid2 = (th + kn) / 2 + V(0.005, 0, 0), kn + (ank - kn) * 0.38
         leg = K.tube("leg" + k, "pants" + k, [th, mid1, kn, mid2, ank], [(0.134, 0.128), (0.122, 0.116), (0.102, 0.098), (0.104, 0.100), (0.078, 0.076)],
-                     n=10, per_seg=[2, 2, 2, 2], front=(0, 0, 1))
+                     n=10, per_seg=[2, 2, 2, 1], front=(0, 0, 1))
         leg.density = 0.8
         leg.weights = weights_from(lambda p, k=k: _leg_w(p, k), leg.verts)
         P.append(leg)
@@ -218,7 +219,7 @@ def _leg_w(p, k):
 def _brim(prm) -> Part:
     a, bf, bb, lift, y0, droop, th = prm["hat_a"], prm["hat_front"], prm["hat_back"], prm["hat_lift"], prm["hat_y"], prm["hat_droop"], prm["hat_thick"]
     zc = 0.045
-    n = 30
+    n = 26
     rin = 0.19 / a
     stations = [rin, rin + (1 - rin) * 0.30, rin + (1 - rin) * 0.62, rin + (1 - rin) * 0.88, 1.0]
     thetas = -math.pi + 2 * math.pi * np.arange(n) / n
@@ -249,7 +250,7 @@ def _boot(k, ft) -> list[Part]:
     # pé: seções superelípticas (sola plana) em planos XY ao longo de Z; polos no calcanhar e na ponta
     st = [(-0.128, 1e-4, 1e-4, 0.060), (-0.112, 0.048, 0.046, 0.058), (-0.080, 0.074, 0.074, 0.074), (0.00, 0.088, 0.086, 0.086), (0.10, 0.090, 0.072, 0.074),
           (0.20, 0.088, 0.054, 0.056), (0.275, 0.077, 0.042, 0.046), (0.318, 0.052, 0.032, 0.042), (0.338, 1e-4, 1e-4, 0.044)]   # (z, rx, ry, cy)
-    n = 12
+    n = 10
     th = -math.pi + 2 * math.pi * np.arange(n) / n    # θ=0 topo; costura na sola
     e = 3.0
     sx = np.sign(np.sin(th)) * np.abs(np.sin(th)) ** (2 / e)
@@ -271,7 +272,7 @@ def _weapon(prm) -> list[Part]:
     L = prm["blade_len"]; s0 = 0.17
     # cabo
     handle = K.tube("handle", "handle", [grip - d * 0.135, grip - d * 0.10, grip - d * 0.03, grip + d * 0.10, grip + d * 0.19],
-                    [(0.040, 0.040), (0.034, 0.034), (0.035, 0.035), (0.036, 0.036), (0.038, 0.034)], n=6, per_seg=1)
+                    [(0.040, 0.040), (0.034, 0.034), (0.035, 0.035), (0.036, 0.036), (0.038, 0.034)], n=6, per_seg=1, cap_deg=(90, 45))
     handle.density = 0.5
     # lâmina: seções (spine+, k1+, k2+, k3+, edge, k3-, k2-, k1-, spine-)
     q = [0.0, 0.14, 0.50, 0.80, 1.0]
@@ -339,7 +340,7 @@ def make_painters():
     def paint_skin(c):
         P, N = c["P"], c["N"]
         x, y, z = P[:, 0], P[:, 1], P[:, 2]
-        base = np.broadcast_to(mix(PAL["cabraSkin"], PAL["leatherMid"], 0.22), P.shape).copy()
+        base = np.broadcast_to(mix(PAL["cabraSkin"], PAL["leatherMid"], 0.12), P.shape).copy()
         neck = smoothstep(1.78, 1.62, y)
         side = smoothstep(0.55, 1.0, np.abs(N[:, 0]))
         col = mix(base, PAL["leatherMid"], 0.38 * neck + 0.22 * side)
@@ -349,6 +350,9 @@ def make_painters():
         col = mix(col, PAL["leather"], band(y, 1.905, 1.985, 0.012) * front * 0.55)
         col = mix(col, PAL["leather"], band(y, 1.80, 1.86, 0.015) * front * (1 - smoothstep(0.02, 0.07, np.abs(x))) * 0.0)
         col = mix(col, PAL["leather"], smoothstep(1.74, 1.69, y) * 0.45)
+        # planos de luz: ponte do nariz e maçãs (leve), para o rosto ler no tamanho nativo
+        col = mix(col, PAL["leatherLight"] * 1.04, band(np.abs(x), 0.0, 0.030, 0.012) * band(y, 1.80, 1.93, 0.02) * front * 0.40)
+        col = mix(col, PAL["leatherLight"], band(np.abs(np.abs(x) - 0.095), 0.0, 0.035, 0.015) * band(y, 1.78, 1.86, 0.02) * front * 0.22)
         c["ao_strength"] = 1.0
         c["grad"] = 0.97 + 0.06 * np.clip(N[:, 1], -1, 1)
         return col
@@ -358,12 +362,12 @@ def make_painters():
         x, y, z = P[:, 0], P[:, 1], P[:, 2]
         front = smoothstep(-0.05, 0.35, N[:, 2])
         side = smoothstep(0.40, 0.92, np.abs(N[:, 0]))
-        base = np.broadcast_to(mix(PAL["cabraBrown"], PAL["leather"], 0.10), P.shape).copy()
+        base = np.broadcast_to(mix(PAL["cabraBrown"], PAL["leather"], 0.28), P.shape).copy()
         col = mix(base, PAL["leatherMid"] * 0.80, 0.85 * side)
         col = mix(col, PAL["leatherMid"] * 0.86, (1 - front) * (1 - side) * 0.55)       # costas
         # abertura frontal em V (camisa/forro escuro entre os painéis)
-        vopen = band(np.abs(x), 0.0, 0.050 - 0.030 * smoothstep(1.50, 1.12, y), 0.006) * band(y, 1.10, 1.57, 0.01) * smoothstep(0.1, 0.5, N[:, 2])
-        col = mix(col, PAL["wine"] * 0.85, vopen * 0.9)
+        vopen = band(np.abs(x), 0.0, 0.062 - 0.036 * smoothstep(1.50, 1.12, y), 0.006) * band(y, 1.10, 1.57, 0.01) * smoothstep(0.1, 0.5, N[:, 2])
+        col = mix(col, PAL["leatherShadow"] * 1.1, vopen * 0.95)
         patches = vnoise(P, 4.5, 3) - 0.5
         col = col * (1 + 0.16 * patches)[:, None]
         col = col * (1 + 0.05 * (vnoise(P, 28, 5) - 0.5))[:, None]
@@ -371,16 +375,17 @@ def make_painters():
         for sx in (-1, 1):
             px = sx * 0.118
             inside = band(np.abs(x - px), 0.0, 0.058, 0.004) * band(y, 1.08, 1.45, 0.006) * smoothstep(0.1, 0.4, N[:, 2])
-            col = mix(col, mix(PAL["cabraBrown"], PAL["leatherLight"], 0.26), inside * 0.9)
+            col = mix(col, mix(PAL["cabraBrown"], PAL["leatherLight"], 0.55), inside * 0.97)
             edge = band(np.abs(np.abs(x - px) - 0.054), 0.0, 0.006, 0.002) * band(y, 1.075, 1.455, 0.004) * smoothstep(0.1, 0.4, N[:, 2])
-            col = mix(col, PAL["leatherShadow"], edge * 0.55)
+            col = mix(col, PAL["leatherShadow"], edge * 0.85)
             wear = band(np.abs(np.abs(x - px) - 0.061), 0.0, 0.0045, 0.0015) * band(y, 1.07, 1.46, 0.004) * smoothstep(0.1, 0.4, N[:, 2]) * (vnoise(P, 9, 8) > 0.5)
             col = mix(col, PAL["leatherLight"], wear * 0.65)
         # abertura central do gibão
         col = mix(col, PAL["leatherShadow"], band(np.abs(x), 0.0, 0.009, 0.003) * band(y, 1.02, 1.56, 0.01) * smoothstep(0.2, 0.5, N[:, 2]) * 0.75)
         # cinta (vinho) e barra clara
         belt = band(y, 0.965, 1.055, 0.006)
-        col = mix(col, PAL["wine"], belt * 0.95)
+        col = mix(col, mix(PAL["wine"], PAL["leatherShadow"], 0.35), belt * 0.97)
+        col = mix(col, PAL["leatherLight"], (band(np.abs(y - 0.975), 0.0, 0.0045, 0.002) + band(np.abs(y - 1.045), 0.0, 0.0045, 0.002)) * 0.55)
         col = mix(col, PAL["leatherShadow"], (band(y, 0.955, 0.972, 0.004) + band(y, 1.048, 1.062, 0.004)) * 0.5)
         col = mix(col, PAL["leatherShadow"], band(np.abs(y - 0.835), 0.0, 0.007, 0.003) * 0.55)
         col = mix(col, PAL["leatherLight"], band(np.abs(y - 0.822), 0.0, 0.006, 0.003) * 0.35 * (vnoise(P, 12, 6) > 0.45))
@@ -398,15 +403,15 @@ def make_painters():
     def paint_pants(c):
         P, N = c["P"], c["N"]
         x, y = P[:, 0], P[:, 1]
-        base = np.broadcast_to(mix(PAL["cabraTrousers"], PAL["cabraTrousersShadow"], 0.35), P.shape).copy()
+        base = np.broadcast_to(mix(PAL["cabraTrousersShadow"], PAL["leatherShadow"], 0.25), P.shape).copy()
         inner = smoothstep(0.1, 0.8, -np.sign(x) * N[:, 0])
-        col = mix(base, PAL["cabraTrousersShadow"], 0.55 * inner)
+        col = mix(base, PAL["leatherShadow"], 0.55 * inner)
         fold = 0.5 + 0.5 * np.sin(np.arctan2(N[:, 0], N[:, 2]) * 2.0 + y * 7.0)
         col = col * (1 + 0.07 * (fold - 0.5))[:, None]
-        col = mix(col, PAL["leatherMid"], 0.14 * smoothstep(0.2, 0.9, N[:, 2]) * smoothstep(0.35, 0.8, y))
+        col = mix(col, PAL["cabraTrousers"], 0.30 * smoothstep(0.1, 0.9, N[:, 2]) * smoothstep(0.30, 0.8, y))
         col = col * (1 + 0.04 * (vnoise(P, 18, 11) - 0.5))[:, None]
         kn = band(np.abs(y - 0.46), 0.0, 0.075, 0.02) * smoothstep(0.0, 0.7, N[:, 2])
-        col = mix(col, PAL["leatherMid"] * 0.95, kn * 0.40)                                                              # remendo/joelho mais claro
+        col = mix(col, PAL["cabraTrousers"] * 1.1, kn * 0.55)                                                            # remendo/joelho mais claro
         col = mix(col, PAL["cabraTrousersShadow"], band(np.abs(y - 0.40), 0.0, 0.008, 0.003) * 0.5)
         col = mix(col, PAL["leatherLight"] * 0.8, band(np.abs(y - 0.53), 0.0, 0.006, 0.003) * 0.25 * (vnoise(P, 11, 5) > 0.5))
         c["grad"] = 0.92 + 0.12 * smoothstep(0.2, 0.9, y) + 0.06 * np.clip(N[:, 1], 0, 1)
@@ -422,8 +427,8 @@ def make_painters():
         def f(c):
             P, N = c["P"], c["N"]
             t = arm_t(P, k)
-            col = np.broadcast_to(PAL["leather"], P.shape).copy()
-            col = mix(col, PAL["leatherMid"], smoothstep(0.47, 0.53, t) * 0.95)                       # antebraço: couro médio
+            col = np.broadcast_to(mix(PAL["leather"], PAL["wine"], 0.35), P.shape).copy()
+            col = mix(col, PAL["leatherMid"] * 0.85, smoothstep(0.47, 0.53, t) * 0.95)                # antebraço: couro médio
             col = col * (1 + 0.14 * (vnoise(P, 5, 21) - 0.5))[:, None]
             col = mix(col, PAL["leatherShadow"], band(np.abs(t - 0.5), 0.0, 0.012, 0.004) * 0.55)     # costura do cotovelo
             col = mix(col, PAL["leatherLight"], band(np.abs(t - 0.5), 0.016, 0.026, 0.004) * 0.30 * (vnoise(P, 12, 2) > 0.4))
@@ -452,7 +457,7 @@ def make_painters():
         P, N = c["P"], c["N"]
         y, z = P[:, 1], P[:, 2]
         zl = z - 0.04            # z relativo ao pé
-        col = np.broadcast_to(mix(PAL["leatherShadow"], PAL["wine"], 0.45), P.shape).copy()
+        col = np.broadcast_to(mix(PAL["leatherShadow"], PAL["wine"], 0.50), P.shape).copy()
         col = mix(col, PAL["leatherMid"] * 0.85, 0.50 * smoothstep(0.14, 0.26, zl) * smoothstep(-0.3, 0.4, N[:, 1] + N[:, 2] * 0.6))      # biqueira
         col = mix(col, PAL["scarf"] * 1.1, band(y, 0.285, 0.345, 0.008) * 0.9)                                                          # boca do cano
         col = mix(col, PAL["leatherShadow"], band(np.abs(y - 0.283), 0.0, 0.008, 0.003) * 0.6)
@@ -476,7 +481,7 @@ def make_painters():
     def paint_hat(c):
         P, N = c["P"], c["N"]
         y = P[:, 1]
-        col = np.broadcast_to(mix(PAL["cabraHat"], PAL["leatherMid"], 0.30), P.shape).copy()
+        col = np.broadcast_to(mix(PAL["cabraHat"], PAL["leatherShadow"], 0.22), P.shape).copy()
         col = mix(col, PAL["leatherMid"] * 1.05, 0.55 * smoothstep(PRM["crown_top"] - 0.16, PRM["crown_top"], y) * smoothstep(-0.2, 0.9, N[:, 1]))     # topo da copa
         hy = PRM["hat_y"]
         col = mix(col, PAL["leatherShadow"], band(y, hy - 0.005, hy + 0.065, 0.008) * 0.9)                                          # faixa
@@ -495,7 +500,7 @@ def make_painters():
         tip = smoothstep(0.25, 0.43, np.abs(x)) * smoothstep(PRM["hat_y"] + 0.02, PRM["hat_y"] + 0.11, y)
         rho = np.sqrt((x / PRM["hat_a"]) ** 2 + (np.clip(P[:, 2] - 0.045, -9, 9) / np.where(P[:, 2] > 0.045, PRM["hat_front"], PRM["hat_back"])) ** 2)
         rim = smoothstep(0.90, 0.985, rho)
-        col = mix(base, PAL["leatherMid"], 0.62 * tip)
+        col = mix(mix(base, PAL["leatherMid"], 0.30), PAL["leatherMid"] * 1.08, 0.62 * tip)
         col = mix(col, PAL["leatherMid"] * 1.02, 0.45 * rim * top)
         col = mix(col, PAL["leatherShadow"], 0.55 * (~top) + 0.0)
         col = mix(col, PAL["leatherShadow"], 0.45 * rim * (~top))

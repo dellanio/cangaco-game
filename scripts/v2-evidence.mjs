@@ -113,7 +113,7 @@ for (const [tag, w, h] of [["desktop", 1280, 720], ["mobile", 390, 844]]) {
     const a = c2.getImageData(0, 0, W, H).data;
     // referência: o próprio bitmap do atlas, desenhado sem filtro
     const ref = document.createElement("canvas"); ref.width = W; ref.height = H;
-    const c3 = ref.getContext("2d", { willReadFrequently: true }); c3.drawImage(map.image, 0, 0);
+    const c3 = ref.getContext("2d", { willReadFrequently: true }); c3.translate(0, H); c3.scale(1, -1); c3.drawImage(map.image, 0, 0); // glTF: flipY=false → a plana mostra a imagem espelhada em V
     const b = c3.getImageData(0, 0, W, H).data;
     const Y = (d, i) => 0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2];
     const diffs = [];

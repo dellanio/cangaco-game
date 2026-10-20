@@ -33,6 +33,7 @@ def parse():
     ap.add_argument("--out", default=os.path.join(HERE, "out"))
     ap.add_argument("--glb", default=os.path.join(REPO, "public", "models", "cabra.glb"))
     ap.add_argument("--atlas", type=int, default=1024)
+    ap.add_argument("--walk-amp", type=float, default=0.37, help="amplitude da coxa na marcha (rad)")
     ap.add_argument("--walk-speed", type=float, default=2.0, help="velocidade da sim em u/s (baseFootTilesPerSecond × movementScale): o ciclo de marcha é calibrado para ela")
     return ap.parse_args(K.script_args())
 
@@ -126,7 +127,11 @@ def pose_idle(t):
     return d, (0, 0, 0)
 
 
-def pose_walk(t, T=0.64, amp=0.42):
+WALK_AMP = 0.37
+
+
+def pose_walk(t, T=0.64, amp=None):
+    amp = WALK_AMP if amp is None else amp
     ph = 2 * math.pi * t / T
     s, c = math.sin(ph), math.cos(ph)
     d = {}
@@ -288,13 +293,18 @@ def measure_walk(arm, mesh_obj, speed):
             pts.append((t, p.z, -p.y + speed * t))          # (t, altura, z do pé no mundo; frente do jogo = -y do Blender)
         lo = min(q[1] for q in pts)
         sup = [q for q in pts if q[1] <= lo + 0.03]
+        # apoio que atravessa o fim do ciclo: as amostras do início pertencem ao ciclo seguinte (+ speed·T)
+        if any(q[0] == 0 for q in sup) and any(abs(q[0] - T) < 1e-9 for q in sup):
+            sup = [(q[0], q[1], q[2] + (speed * T if q[0] < T / 2 else 0.0)) for q in sup if not (q[0] == 0)]
         zs = [q[2] for q in sup]
         res[foot] = dict(amostras_apoio=len(sup), slip_u=round(max(zs) - min(zs), 3))
     return res
 
 
 def main():
+    global WALK_AMP
     a = parse()
+    WALK_AMP = a.walk_amp
     t0 = time.time()
     os.makedirs(a.out, exist_ok=True)
     os.makedirs(os.path.dirname(a.glb), exist_ok=True)
