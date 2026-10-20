@@ -2,13 +2,13 @@
   "id": "bowman",
   "rodada": "unidades16-20261020",
   "aceite": "269775b5",
-  "estado": "candidata parcial;quadros isolados nao aprovam animacao",
-  "tentativasReprovadas": 1,
+  "estado": "reprovada2/2;piloto encerrado,legado preservado",
+  "tentativasReprovadas": 2,
   "metodo": "Um quadro integral nativo por chamada;pilotoEantesS;nenhum ciclo montado",
   "referenciaPropria": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/bowman/base-e.png",
   "referenciasParciais": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/bowman/referencias-parciais.json",
   "chamadas": {
-    "image_gen": 2,
+    "image_gen": 3,
     "SpriteCook": 0,
     "tetoPilotoE": 17,
     "custoMonetario": "nao informado"
@@ -36,6 +36,21 @@
       "corpos": 1,
       "componentesSecundarios": 0,
       "estado": "reprovada1/2:heel1.380380953px e ponta1.506993548px>1px"
+    },
+    {
+      "id": "exec-850d0882-0e2b-4b73-82d3-222f65a16680",
+      "arquivo": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/bowman/quadro-e-02-2.png",
+      "sha256": "b2284699b4ab2cbf7a15a0679bb21489267e2f01581f62ad54826bb33101da3d",
+      "bytes": 829478,
+      "quadros": 1,
+      "numero": 2,
+      "dimensoes": [
+        1254,
+        1254
+      ],
+      "corpos": 1,
+      "componentesSecundarios": 0,
+      "estado": "reprovada2/2:heel1.141907568px>1;ponta.785176956pxpassou"
     }
   ],
   "andar16": false,
@@ -45,6 +60,6 @@
   "atlasAnteriorBytes": 360339,
   "padraoPreservado": true,
   "distUltimoBuildBytes": 58815147,
-  "proximo": "unica correcao nativaE02;ambos contatos",
+  "proximo": "crossbowman;nao reabrir bowman nesta rodada",
   "regua": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/bowman/regua-e01.json"
 }
