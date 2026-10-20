@@ -3078,3 +3078,7 @@ Registro/tabela29:14reprovadas,15pendentes. NenhumGIF/jogo/atlasnovo; atlas atua
 ## Perguntas em aberto
 
 Para próximo ensaio, considerar começar pelo perfil leste, onde contato, elevação do calcanhar e passagem podem ser observados sem a oclusão frontal. Isso não dispensa as cinco vistas e o ciclo frontal, não homologa método, nem autoriza retornar IDs encerrados; exige novo aceite próprio antes de gerar. A hipótese de controle por quadro único permanece sem teste temporal porque ambas primeiras poses foram reprovadas.
+
+## 2026-10-20 — I-ARTE-CABRA-PINTADO-DEZESSEIS (início do Cabra, perfilE)
+
+Aprendiz encerrado em6c07e985; verify:rapido0/46s,tipo/lint/dados verdes,zero testes ligados a registros. Próximo militia(Cabra): própria fonte original-1/SHA4dd2f9e9 conferidos e original aberto. Preservar camisa clara,calça azul,facão na direita,semchapéu. Novo aceite começa no perfilE para observar apoios sem oclusão frontal,mas não dispensaSnem outras vistas. Planejados16quadros integrais nativos um por chamada,teto piloto17e2reprovaçõesID,mesmos portões. Nenhuma nova derivação/geração ainda. Padrão e sim preservados.

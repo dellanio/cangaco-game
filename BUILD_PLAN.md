@@ -11338,3 +11338,35 @@ Mesma câmera frontal elevada S, luz única superior levemente sul, volume real,
 
 Portões comuns:16poses funcionais, apoio/passagem/peso/contrabalanço/fechamento, revisão independente e técnica, nitidez/escala/transições, cinco capturas URL normal andando/paradas abertas, atlas e dist<=80MB medidos, registro pequeno com ids/hashes/decisões. Legado8preservado até todos os portões. Fontes/prompts/quadro único/GIF/ensaios externos unidades16-20261020/recruit; git só finais, manifesto e registros pequenos. Sem src/sim,data,.claude,test-results/main/merge/push. Aceite próprio antes de derivação/geração; verify:rapido0 antes de cada commit.
 
+
+### I-ARTE-CABRA-PINTADO-DEZESSEIS — aceite próprio do Cabra em 16 quadros
+
+Id `militia`, primeiro militar após o Aprendiz encerrado2/2. Fonte própria aprovada em assets/base/units/pintados-bases/militia/origem.json: original externo identidades-cabra-20261018/militia/original-1.png; SHA256 4dd2f9e92004c1c19d79f7a25f9dbd997d53f652ce254c3f80d5667fb4b3cd2a conferido. Preservar rosto adulto/cabelo curto escuro, camisa clara, lenço e faixa vermelhos, calça azul escura, botas castanhas e facão na mão direita. Sem chapéu; palha exclusiva do farmer, capacete branco é direção para stonemason. Não enviar outra unidade pintada como referência.
+
+Mudança de ordem interna do piloto: começar pela direção LESTE(E), com o personagem caminhando para a direita da tela, usando a terceira vista própria do original. A vista de perfil deverá manter profundidade real de peito, cabeça e braços, sem largura esticada. Começar pelo perfil não dispensa o cicloS e demais canônicas: só permite observar apoios e testar controle local com menos oclusão. Nenhuma direção parcial vira padrão.
+
+Método de UM QUADRO INTEGRAL NATIVO por chamada, edição sequencial da própria imagem anterior e referências parciais rígidas próprias. Primeiro quadro e original próprio permanecem réguas; scripts nunca montam anatomia ou corrigem poses. Recortes são referências, não peças. Teto do pilotoE17chamadas(16+uma correção); máximo2porquadro e2reprovaçõesID, inclusive parcial e ciclo. Ao atingir2encerrar e seguir axe_fighter, mesmo sobrando orçamento. Nunca derivar do quadro reprovado antes de corrigi-lo. Se pilotoEapto, escrever orçamento das outras vistas antes de novas chamadas, mantendo todos portões. Gerador temporal autorizado preferido se acessível; método/créditos reais registrados, sem compra/login/credenciais.
+
+Plano16paraE:
+1 contato perna PRÓXIMA(mais visível) avançada à direita, calcanhar apoiado/ponta ligeiramente elevada; perna DISTANTE atrás, ponta apoiada/calcanhar elevado;
+2 recepção na próxima, sola assenta;
+3 descida próxima, calcanhar distante sobe;
+4 toeoff distante;
+5 início de balanço distante;
+6 passagem distante junto ao tornozelo apoiado;
+7 saída da passagem distante;
+8 alcance distante;
+9 contato distante à direita;
+10 recepção distante;
+11 descida distante;
+12 toeoff próxima;
+13 início de balanço próxima;
+14 passagem próxima baixa;
+15 saída da passagem próxima;
+16 alcance próxima, conexão com1.
+Joelhos abaixo dos quadris, pés saem do chão com trajetória baixa, apoio não desliza, quadril/tronco/cabeça acompanham sutilmente. Braço livre contrabalança as pernas; braço do facão permanece naturalmente dobrado, sem gesto de ataque durante caminhada. Roupa, equipamento e mãos nunca trocam de lado.
+
+Mesma câmera elevada e orientaçãoE ao longo do ciclo, mesmo canvas e registro/escala por vista, luz única superior levemente sul, volume e proporção próprios. Régua86S/N,89diagonais,92perfil; não esticarX, normalizar altura ou recentralizar cada quadro. Só redução uniforme da sequência e montagem de quadros inteiros. Sem cutout,warp,interpolação,duplicação,crossfade ou retiming para preencher16.
+
+Andar primeiro e depois atacar/morrer. Repouso4e legado8preservados até todos os portões. Cinco canônicas S/SE/E/NE/N reais; oeste por espelho de corpo/equipamento juntos. Portões comuns completos:16poses funcionais/ciclo/apoios/passagens/contrabalanço/fechamento, revisão independente e técnica, nitidez/escala/transições,capturas5vistasURLnormalandando/paradasabertas, registro pequeno/ids/hash/créditos/decisões,pesosatlas e dist<=80MB. Fontes/prompts/GIF/ensaios externos unidades16-20261020/militia; git só finais,manifesto,registrospequenos. Sem src/sim,data,.claude,test-results/main/merge/push. Aceite próprio antes de derivação/geração; verify:rapido0antesdecommit.
+
