@@ -10,3 +10,4 @@ __pycache__/
 art/blender/out/sheet/*/rgb-*.png
 art/blender/out/sheet/*/ids-*.png
 art/blender/out/sheet/*/probe-*.png
+public/assets/meshy/arvore/arvore-original.glb
