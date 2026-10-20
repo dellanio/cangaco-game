@@ -1,0 +1,51 @@
+{
+  "id": "butcher",
+  "rodada": "unidades16-20261020",
+  "estado": "reprovada",
+  "aceite": "65af0f6b",
+  "tentativasReprovadas": 2,
+  "metodo": "duas folhas nativas de quatro poses-chave;nenhum ciclo16gerado;segunda edita propria primeira folha e propria identidade",
+  "referenciaPropria": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/butcher/base-s.png",
+  "chamadas": {
+    "image_gen": 2,
+    "SpriteCook": 0,
+    "custoMonetario": "nao informado"
+  },
+  "fontes": [
+    {
+      "arquivo": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/butcher/chaves-1.png",
+      "geracao": "exec-8f247600-24aa-4b30-8cad-2bb638b26d84",
+      "sha256": "171cab1157ac5b02f3b0f217d83a186f0a6a028f152e975d2818f7e31b7046ac",
+      "bytes": 1092833,
+      "dimensoes": [
+        1254,
+        1254
+      ],
+      "corpos": 4,
+      "componentesSecundarios": 0,
+      "motivo": "Contatos1/3 repetem mesma perna;passagens2/4 com joelhos muito altos"
+    },
+    {
+      "arquivo": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/butcher/chaves-2.png",
+      "geracao": "exec-49f1cbe2-eca5-4e48-abde-3daf86ab6e07",
+      "sha256": "634c904e4593293d9215f6f42aeb31b31c3a7e6224f9ba0081c0b2db7889820c",
+      "bytes": 1212679,
+      "dimensoes": [
+        1254,
+        1254
+      ],
+      "corpos": 4,
+      "componentesSecundarios": 0,
+      "motivo": "Contatos1/3 corrigidos;passagens2/4 continuam marcha de joelhos altos,pe longe do tornozelo de apoio"
+    }
+  ],
+  "revisaoIndependente": "revisao_serf;ambasreprovadas;folhasestaticas;semGIF/jogo",
+  "andar16": false,
+  "acoes16": false,
+  "direcoesAptas": [],
+  "atlasNovo": null,
+  "atlasAnteriorBytes": 234951,
+  "padraoPreservado": true,
+  "distUltimoBuildBytes": 58815147,
+  "proximo": "fisherman"
+}
