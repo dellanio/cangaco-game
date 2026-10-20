@@ -1,0 +1,726 @@
+{
+  "meta": "I-ARTE-UNIDADES-PINTADAS-DEZESSEIS",
+  "rodada": "2026-10-20",
+  "alvo": 16,
+  "distUltimoBuildBytes": 58815147,
+  "unidades": [
+    {
+      "id": "laborer",
+      "montado": false,
+      "estado16": "reprovada",
+      "tentativas": 2,
+      "andar16": false,
+      "acoes16": false,
+      "acoes": [
+        "andar",
+        "trabalhar",
+        "martelar",
+        "assentar",
+        "arar",
+        "morrer"
+      ],
+      "quadrosAtuais": {
+        "parado": 1,
+        "andar": 8,
+        "trabalhar": 8,
+        "martelar": 8,
+        "assentar": 8,
+        "arar": 8,
+        "morrer": 12
+      },
+      "pendencias": [
+        "andar-S reprovado duas vezes; demais vistas/acoes16 nao geradas; padrao8preservado"
+      ]
+    },
+    {
+      "id": "serf",
+      "montado": false,
+      "estado16": "pendente",
+      "tentativas": 0,
+      "andar16": false,
+      "acoes16": false,
+      "acoes": [
+        "andar",
+        "carregando",
+        "morrer"
+      ],
+      "quadrosAtuais": {
+        "parado": 4,
+        "andar": 8,
+        "carregando": 8,
+        "morrer": 12
+      },
+      "pendencias": [
+        "produzir/revisar caminhada16",
+        "acoes16",
+        "5vistas/capturasURLnormal",
+        "atlas/dist"
+      ]
+    },
+    {
+      "id": "stonemason",
+      "montado": false,
+      "estado16": "pendente",
+      "tentativas": 0,
+      "andar16": false,
+      "acoes16": false,
+      "acoes": [
+        "andar",
+        "trabalhar",
+        "morrer"
+      ],
+      "quadrosAtuais": {
+        "parado": 1,
+        "andar": 8,
+        "trabalhar": 8,
+        "morrer": 12
+      },
+      "pendencias": [
+        "produzir/revisar caminhada16",
+        "acoes16",
+        "5vistas/capturasURLnormal",
+        "atlas/dist"
+      ]
+    },
+    {
+      "id": "woodcutter",
+      "montado": false,
+      "estado16": "pendente",
+      "tentativas": 0,
+      "andar16": false,
+      "acoes16": false,
+      "acoes": [
+        "andar",
+        "trabalhar",
+        "morrer"
+      ],
+      "quadrosAtuais": {
+        "parado": 4,
+        "andar": 8,
+        "trabalhar": 8,
+        "morrer": 12
+      },
+      "pendencias": [
+        "produzir/revisar caminhada16",
+        "acoes16",
+        "5vistas/capturasURLnormal",
+        "atlas/dist"
+      ]
+    },
+    {
+      "id": "carpenter",
+      "montado": false,
+      "estado16": "pendente",
+      "tentativas": 0,
+      "andar16": false,
+      "acoes16": false,
+      "acoes": [
+        "andar",
+        "morrer"
+      ],
+      "quadrosAtuais": {
+        "parado": 1,
+        "andar": 8,
+        "morrer": 12
+      },
+      "pendencias": [
+        "produzir/revisar caminhada16",
+        "acoes16",
+        "5vistas/capturasURLnormal",
+        "atlas/dist"
+      ]
+    },
+    {
+      "id": "farmer",
+      "montado": false,
+      "estado16": "pendente",
+      "tentativas": 0,
+      "andar16": false,
+      "acoes16": false,
+      "acoes": [
+        "andar",
+        "trabalhar",
+        "semear",
+        "colher",
+        "carregando",
+        "morrer"
+      ],
+      "quadrosAtuais": {
+        "parado": 4,
+        "andar": 8,
+        "trabalhar": 8,
+        "semear": 8,
+        "colher": 8,
+        "carregando": 8,
+        "morrer": 12
+      },
+      "pendencias": [
+        "produzir/revisar caminhada16",
+        "acoes16",
+        "5vistas/capturasURLnormal",
+        "atlas/dist"
+      ]
+    },
+    {
+      "id": "baker",
+      "montado": false,
+      "estado16": "pendente",
+      "tentativas": 0,
+      "andar16": false,
+      "acoes16": false,
+      "acoes": [
+        "andar",
+        "morrer"
+      ],
+      "quadrosAtuais": {
+        "parado": 1,
+        "andar": 8,
+        "morrer": 12
+      },
+      "pendencias": [
+        "produzir/revisar caminhada16",
+        "acoes16",
+        "5vistas/capturasURLnormal",
+        "atlas/dist"
+      ]
+    },
+    {
+      "id": "animal_breeder",
+      "montado": false,
+      "estado16": "pendente",
+      "tentativas": 0,
+      "andar16": false,
+      "acoes16": false,
+      "acoes": [
+        "andar",
+        "morrer"
+      ],
+      "quadrosAtuais": {
+        "parado": 1,
+        "andar": 8,
+        "morrer": 12
+      },
+      "pendencias": [
+        "produzir/revisar caminhada16",
+        "acoes16",
+        "5vistas/capturasURLnormal",
+        "atlas/dist"
+      ]
+    },
+    {
+      "id": "butcher",
+      "montado": false,
+      "estado16": "pendente",
+      "tentativas": 0,
+      "andar16": false,
+      "acoes16": false,
+      "acoes": [
+        "andar",
+        "morrer"
+      ],
+      "quadrosAtuais": {
+        "parado": 1,
+        "andar": 8,
+        "morrer": 12
+      },
+      "pendencias": [
+        "produzir/revisar caminhada16",
+        "acoes16",
+        "5vistas/capturasURLnormal",
+        "atlas/dist"
+      ]
+    },
+    {
+      "id": "fisherman",
+      "montado": false,
+      "estado16": "pendente",
+      "tentativas": 0,
+      "andar16": false,
+      "acoes16": false,
+      "acoes": [
+        "andar",
+        "trabalhar",
+        "morrer"
+      ],
+      "quadrosAtuais": {
+        "parado": 1,
+        "andar": 8,
+        "trabalhar": 8,
+        "morrer": 12
+      },
+      "pendencias": [
+        "produzir/revisar caminhada16",
+        "acoes16",
+        "5vistas/capturasURLnormal",
+        "atlas/dist"
+      ]
+    },
+    {
+      "id": "miner",
+      "montado": false,
+      "estado16": "pendente",
+      "tentativas": 0,
+      "andar16": false,
+      "acoes16": false,
+      "acoes": [
+        "andar",
+        "morrer"
+      ],
+      "quadrosAtuais": {
+        "parado": 1,
+        "andar": 8,
+        "morrer": 12
+      },
+      "pendencias": [
+        "produzir/revisar caminhada16",
+        "acoes16",
+        "5vistas/capturasURLnormal",
+        "atlas/dist"
+      ]
+    },
+    {
+      "id": "metallurgist",
+      "montado": false,
+      "estado16": "pendente",
+      "tentativas": 0,
+      "andar16": false,
+      "acoes16": false,
+      "acoes": [
+        "andar",
+        "morrer"
+      ],
+      "quadrosAtuais": {
+        "parado": 1,
+        "andar": 8,
+        "morrer": 12
+      },
+      "pendencias": [
+        "produzir/revisar caminhada16",
+        "acoes16",
+        "5vistas/capturasURLnormal",
+        "atlas/dist"
+      ]
+    },
+    {
+      "id": "blacksmith",
+      "montado": false,
+      "estado16": "pendente",
+      "tentativas": 0,
+      "andar16": false,
+      "acoes16": false,
+      "acoes": [
+        "andar",
+        "morrer"
+      ],
+      "quadrosAtuais": {
+        "parado": 1,
+        "andar": 8,
+        "morrer": 12
+      },
+      "pendencias": [
+        "produzir/revisar caminhada16",
+        "acoes16",
+        "5vistas/capturasURLnormal",
+        "atlas/dist"
+      ]
+    },
+    {
+      "id": "recruit",
+      "montado": false,
+      "estado16": "pendente",
+      "tentativas": 0,
+      "andar16": false,
+      "acoes16": false,
+      "acoes": [
+        "andar",
+        "morrer"
+      ],
+      "quadrosAtuais": {
+        "parado": 1,
+        "andar": 8,
+        "morrer": 12
+      },
+      "pendencias": [
+        "produzir/revisar caminhada16",
+        "acoes16",
+        "5vistas/capturasURLnormal",
+        "atlas/dist"
+      ]
+    },
+    {
+      "id": "militia",
+      "montado": false,
+      "estado16": "pendente",
+      "tentativas": 0,
+      "andar16": false,
+      "acoes16": false,
+      "acoes": [
+        "andar",
+        "atacar",
+        "morrer"
+      ],
+      "quadrosAtuais": {
+        "parado": 4,
+        "andar": 8,
+        "atacar": 8,
+        "morrer": 12
+      },
+      "pendencias": [
+        "produzir/revisar caminhada16",
+        "acoes16",
+        "5vistas/capturasURLnormal",
+        "atlas/dist"
+      ]
+    },
+    {
+      "id": "axe_fighter",
+      "montado": false,
+      "estado16": "pendente",
+      "tentativas": 0,
+      "andar16": false,
+      "acoes16": false,
+      "acoes": [
+        "andar",
+        "atacar",
+        "morrer"
+      ],
+      "quadrosAtuais": {
+        "parado": 1,
+        "andar": 8,
+        "atacar": 8,
+        "morrer": 12
+      },
+      "pendencias": [
+        "produzir/revisar caminhada16",
+        "acoes16",
+        "5vistas/capturasURLnormal",
+        "atlas/dist"
+      ]
+    },
+    {
+      "id": "sword_fighter",
+      "montado": false,
+      "estado16": "pendente",
+      "tentativas": 0,
+      "andar16": false,
+      "acoes16": false,
+      "acoes": [
+        "andar",
+        "atacar",
+        "morrer"
+      ],
+      "quadrosAtuais": {
+        "parado": 1,
+        "andar": 8,
+        "atacar": 8,
+        "morrer": 12
+      },
+      "pendencias": [
+        "produzir/revisar caminhada16",
+        "acoes16",
+        "5vistas/capturasURLnormal",
+        "atlas/dist"
+      ]
+    },
+    {
+      "id": "bowman",
+      "montado": false,
+      "estado16": "pendente",
+      "tentativas": 0,
+      "andar16": false,
+      "acoes16": false,
+      "acoes": [
+        "andar",
+        "atacar",
+        "morrer"
+      ],
+      "quadrosAtuais": {
+        "parado": 1,
+        "andar": 8,
+        "atacar": 8,
+        "morrer": 12
+      },
+      "pendencias": [
+        "produzir/revisar caminhada16",
+        "acoes16",
+        "5vistas/capturasURLnormal",
+        "atlas/dist"
+      ]
+    },
+    {
+      "id": "crossbowman",
+      "montado": false,
+      "estado16": "pendente",
+      "tentativas": 0,
+      "andar16": false,
+      "acoes16": false,
+      "acoes": [
+        "andar",
+        "atacar",
+        "morrer"
+      ],
+      "quadrosAtuais": {
+        "parado": 1,
+        "andar": 8,
+        "atacar": 8,
+        "morrer": 12
+      },
+      "pendencias": [
+        "produzir/revisar caminhada16",
+        "acoes16",
+        "5vistas/capturasURLnormal",
+        "atlas/dist"
+      ]
+    },
+    {
+      "id": "lance_carrier",
+      "montado": false,
+      "estado16": "pendente",
+      "tentativas": 0,
+      "andar16": false,
+      "acoes16": false,
+      "acoes": [
+        "andar",
+        "atacar",
+        "morrer"
+      ],
+      "quadrosAtuais": {
+        "parado": 1,
+        "andar": 8,
+        "atacar": 8,
+        "morrer": 12
+      },
+      "pendencias": [
+        "produzir/revisar caminhada16",
+        "acoes16",
+        "5vistas/capturasURLnormal",
+        "atlas/dist"
+      ]
+    },
+    {
+      "id": "pikeman",
+      "montado": false,
+      "estado16": "pendente",
+      "tentativas": 0,
+      "andar16": false,
+      "acoes16": false,
+      "acoes": [
+        "andar",
+        "atacar",
+        "morrer"
+      ],
+      "quadrosAtuais": {
+        "parado": 1,
+        "andar": 8,
+        "atacar": 8,
+        "morrer": 12
+      },
+      "pendencias": [
+        "produzir/revisar caminhada16",
+        "acoes16",
+        "5vistas/capturasURLnormal",
+        "atlas/dist"
+      ]
+    },
+    {
+      "id": "priest",
+      "montado": false,
+      "estado16": "pendente",
+      "tentativas": 0,
+      "andar16": false,
+      "acoes16": false,
+      "acoes": [
+        "andar",
+        "rezar",
+        "morrer"
+      ],
+      "quadrosAtuais": {
+        "parado": 1,
+        "andar": 8,
+        "rezar": 9,
+        "morrer": 12
+      },
+      "pendencias": [
+        "produzir/revisar caminhada16",
+        "acoes16",
+        "5vistas/capturasURLnormal",
+        "atlas/dist"
+      ]
+    },
+    {
+      "id": "rebel",
+      "montado": false,
+      "estado16": "pendente",
+      "tentativas": 0,
+      "andar16": false,
+      "acoes16": false,
+      "acoes": [
+        "andar",
+        "atacar",
+        "morrer"
+      ],
+      "quadrosAtuais": {
+        "parado": 1,
+        "andar": 8,
+        "atacar": 8,
+        "morrer": 12
+      },
+      "pendencias": [
+        "produzir/revisar caminhada16",
+        "acoes16",
+        "5vistas/capturasURLnormal",
+        "atlas/dist"
+      ]
+    },
+    {
+      "id": "rogue",
+      "montado": false,
+      "estado16": "pendente",
+      "tentativas": 0,
+      "andar16": false,
+      "acoes16": false,
+      "acoes": [
+        "andar",
+        "atacar",
+        "morrer"
+      ],
+      "quadrosAtuais": {
+        "parado": 1,
+        "andar": 8,
+        "atacar": 8,
+        "morrer": 12
+      },
+      "pendencias": [
+        "produzir/revisar caminhada16",
+        "acoes16",
+        "5vistas/capturasURLnormal",
+        "atlas/dist"
+      ]
+    },
+    {
+      "id": "barbarian",
+      "montado": false,
+      "estado16": "pendente",
+      "tentativas": 0,
+      "andar16": false,
+      "acoes16": false,
+      "acoes": [
+        "andar",
+        "atacar",
+        "morrer"
+      ],
+      "quadrosAtuais": {
+        "parado": 1,
+        "andar": 8,
+        "atacar": 8,
+        "morrer": 12
+      },
+      "pendencias": [
+        "produzir/revisar caminhada16",
+        "acoes16",
+        "5vistas/capturasURLnormal",
+        "atlas/dist"
+      ]
+    },
+    {
+      "id": "warrior",
+      "montado": false,
+      "estado16": "pendente",
+      "tentativas": 0,
+      "andar16": false,
+      "acoes16": false,
+      "acoes": [
+        "andar",
+        "atacar",
+        "morrer"
+      ],
+      "quadrosAtuais": {
+        "parado": 1,
+        "andar": 8,
+        "atacar": 8,
+        "morrer": 12
+      },
+      "pendencias": [
+        "produzir/revisar caminhada16",
+        "acoes16",
+        "5vistas/capturasURLnormal",
+        "atlas/dist"
+      ]
+    },
+    {
+      "id": "scout",
+      "montado": true,
+      "estado16": "pendente",
+      "tentativas": 0,
+      "andar16": false,
+      "acoes16": false,
+      "acoes": [
+        "andar",
+        "atacar",
+        "morrer"
+      ],
+      "quadrosAtuais": {
+        "parado": 1,
+        "andar": 8,
+        "atacar": 8,
+        "morrer": 12
+      },
+      "pendencias": [
+        "produzir/revisar caminhada16",
+        "acoes16",
+        "5vistas/capturasURLnormal",
+        "atlas/dist"
+      ]
+    },
+    {
+      "id": "knight",
+      "montado": true,
+      "estado16": "pendente",
+      "tentativas": 0,
+      "andar16": false,
+      "acoes16": false,
+      "acoes": [
+        "andar",
+        "atacar",
+        "morrer"
+      ],
+      "quadrosAtuais": {
+        "parado": 1,
+        "andar": 8,
+        "atacar": 8,
+        "morrer": 12
+      },
+      "pendencias": [
+        "produzir/revisar caminhada16",
+        "acoes16",
+        "5vistas/capturasURLnormal",
+        "atlas/dist"
+      ]
+    },
+    {
+      "id": "vagabond",
+      "montado": true,
+      "estado16": "pendente",
+      "tentativas": 0,
+      "andar16": false,
+      "acoes16": false,
+      "acoes": [
+        "andar",
+        "atacar",
+        "morrer"
+      ],
+      "quadrosAtuais": {
+        "parado": 1,
+        "andar": 8,
+        "atacar": 8,
+        "morrer": 12
+      },
+      "pendencias": [
+        "produzir/revisar caminhada16",
+        "acoes16",
+        "5vistas/capturasURLnormal",
+        "atlas/dist"
+      ]
+    }
+  ]
+}

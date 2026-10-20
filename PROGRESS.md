@@ -2859,3 +2859,9 @@ Revisor independente revisao_serf abriu ambas:REPROVADAS. Na1,1-4repetemfamilia;
 
 Registro pequeno assets/base/laborer/registro.json. Atlas novo NÃO montado, logo sem peso novo. Atlas padrão anterior8quadros preservado; não satisfaz a meta16. Dist do build inicial58815147bytes/724arquivos,0,abaixo80MB;nenhuma mudança de render/PNG/manifesto desde essa medição. Sem captura em jogo da candidata reprovada e sem alegar portões completos. Sem sim/data/test-results/.claude/main/merge/push. Próximo serf, sem encerrar meta29.
 Fechamento Obreiro: atlas anterior1568484bytes. verify:rapido0/41s,tipo/lint/dados0,0testesrelacionados(documentos/registro);semalteracao de codigo. Fontes comSHA/bytes no registro. Novo atlas e novas ações permanecem ausentes.
+
+## 2026-10-20 — I-ARTE-CARREGADOR-DEZESSEIS (início do Carregador16quadros)
+
+Após fechar Obreiro reprovado no commitc83ee7ba, próximoidserf conforme ordem. Aceite específico escrito antes de gerar. Identidade da própria referência pixelart sul, observada: chapéu palha/barba/roupa clara/vermelho/suspensórios/sandálias, não usar PNG pintado de outro id. Regra de proporção relativa usa medidas já auditadas do atual74vs81 e régua86/89/92→79/81/84, a confirmar sem esticar largura. O Serf anterior da fase2tem base parada candidata apta a avaliar, não homologação nem caminhada.
+
+Tabela de controle dos29ids em docs/homologacao/2026-10-20-unidades16-estado.json separa quadrosatuais de objetivo16;Obreiro reprovado,28pendentes. Padre inclui rezar, montados scout/knight/vagabond no fim. Estado pendente não significa arte criada nem padrão16. Fontes fora do repo, até2reprovações deste id antes de avançar.
