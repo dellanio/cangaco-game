@@ -3,7 +3,7 @@
   "rodada": "unidades16-20261020",
   "aceite": "f4f07b42",
   "estado": "candidata parcial;quadros isolados nao aprovam animacao",
-  "tentativasReprovadas": 0,
+  "tentativasReprovadas": 1,
   "metodo": "Um quadro integral nativo por chamada;pilotoEantesS;nenhum ciclo montado",
   "referenciaPropria": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/sword_fighter/base-e.png",
   "referenciasParciais": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/sword_fighter/referencias-parciais.json",
@@ -35,7 +35,7 @@
       ],
       "corpos": 1,
       "componentesSecundarios": 0,
-      "estado": "aguardando selecao anatomica deROI e gate geometrico;nao ciclo"
+      "estado": "reprovada no apoio distante: residual geometrico 2.385505711px > 1px; calcanhar proximo passou somente seu contato"
     }
   ],
   "andar16": false,
@@ -45,5 +45,12 @@
   "atlasAnteriorBytes": 400899,
   "padraoPreservado": true,
   "distUltimoBuildBytes": 58815147,
-  "proximo": "revisao/medicaoE02"
+  "proximo": "unica correcao nativa de E02; medir novamente ambos apoios",
+  "medicaoApoios": {
+    "metodo": "proxy geometrico de borda redesenhada; sem ponto material/runtime",
+    "limitePx": 1,
+    "calcanharProximo": 0.6823345138941368,
+    "pontaDistante": 2.385505710977246,
+    "pontaRelatorio": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/sword_fighter/medida-apoio-ponta-distante-e01-e02.json"
+  }
 }
