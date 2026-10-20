@@ -2874,3 +2874,7 @@ Revisor independente revisao_serf abriu ambas:REPROVADAS.1troca3→4e5→6→7se
 
 Registro assets/base/serf/registro.json contém ids/hashes/bytes/créditos informados/decisões/pesoatlas anterior. Atlas novo não montado nem medido como existente. Dist última construção58815147bytes,0,nenhumrender/PNG/manifesto alterado desde então. Sem capturaURLnormal desta candidata,portões de produçãoincompletos. Sem sim/data/.claude/test-results/main/merge/push. Tabela29atualizada:2idsreprovadosnesta rodada,27pendentes. Meta integral continuaativa, próximo stonemason full-frame;cutout descartado não será reaproveitado.
 Fechamento Carregador: verify:rapido0/39s,tipos/lint/dados0,0testesrelacionados(registros/documentos);sem mudanca de codigo/assets de producao.
+
+## 2026-10-20 — I-ARTE-PEDREIRO-PINTADO-DEZESSEIS (início Pedreiro pintado full-frame)
+
+Próximo civil após fecharSerf881705ca. Aceite específico antes da geração. O descarte do experimento cutout permanece definitivo para aquelas candidatas; nova frente da meta usa quadros inteiros nativos da base original aprovada, sem fontes/peças do cutout. Motivo da mudança de instrução: quatro folhas16em laborer/serf mostraram que enumeração textual não controlou os apoios. Planejar guia visual2Desquemático para condicionar a geração de poses; isso não é prova de anatomia, não é asset final e não conta como quadro. Naturalidade ainda exige inspeção do produto nativo e prova em jogo antes de padrão. Não usar outra unidade pintada como referência.
