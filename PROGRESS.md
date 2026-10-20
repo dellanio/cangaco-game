@@ -3088,3 +3088,10 @@ Aprendiz encerrado em6c07e985; verify:rapido0/46s,tipo/lint/dados verdes,zero te
 Aceite63a2cc15antes da derivação/arte. Original próprio SHA4dd2f9e9 conferido; terceira figura bbox966,25..1227,696. PerfilE isolado por janela x900..1287 e padding724quadrado368162bytes, guarda alfa128 nas duas bordas preservada. Torso/equipamento próprios também recortados rigidamente; caixas/hashes externos militia/referencias-parciais.json. Ambas imagens abertas antes de gerar. Nenhuma outra unidade enviada ou peças montadas.
 
 QuadroE01exec-cd97cc70-fd59-4b16-b377-2a9e1d2cf473, fonte/prompt/auditoria externos:1254x1254,850090bytes,1corpo,zero componentes secundários>=2 sob trava. Principal abriu: direçãoE,perna próxima avançada à direita com ponta elevada,perna distante atrás com calcanhar levantado;facão portado e torso/peito com volume. Revisor solicitado para contato/porte/câmera. Um quadro não comprova animação ou naturalidade. Uma chamada nativa de teto17pilotoE,zeroSpriteCook,custo não informado. Nenhum quadro02/GIF/jogo/atlasnovo/integração ainda.
+
+
+## 2026-10-20 — I-ARTE-CABRA-PINTADO-DEZESSEIS (primeira transição local E01→E02)
+
+ControleE01eme557a1d8 após verify:rapido0/61s, tipos/lint/dados verdes, zero testes relacionados a registros. Revisor abriuE01econsiderou apto SOMENTE a orientarE02:calcanhar dianteiro e ponta traseira legíveis, porte aparentemente compatível, câmera ligeiramente mais lateral ainda com planos superiores. Não é animação aprovada.
+
+E02exec-371a741e-3f5c-4c85-9712-3335a594efde preservado como militia/quadro-e-02-1.png com prompt/auditoria externos:1254x1254,845218bytes,1corpo,zero secundários>=2 sob trava. Principal abriu:mantém perna próxima avançada,assenta ponta dianteira e flexiona levemente o joelho;traseira continua atrás com calcanhar elevado. Cabeça desce um pouco;possível deslocamento do calcanhar plantado deve ser conferido antes de avançar. Revisão do par solicitada. Duas chamadas nativas de teto17E,zeroSpriteCook,custo não informado;nenhumGIF/jogo/atlasnovo ou ciclo16. Sem normalizar posição/altura de quadros ou alterar produção.
