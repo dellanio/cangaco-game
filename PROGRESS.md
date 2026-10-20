@@ -3134,3 +3134,20 @@ ControleE01em8c2f41a7após verify:rapido0/45s,tipos/lint/dados verdes,zero teste
 E02exec-b3187bf8-aca3-4563-a757-3079cc45592c preservado com prompt/auditoria:1254x1254,826005bytes,1corpo,zero secundários>=2 sob trava. Principal abriu:mesma perna próxima avançada e sola assente,mas quase nenhum recuo do pé,braço livre passa todo para trás e corpo/pés descem mais que o planejado. Revisão independente do par solicitada.
 
 Gate geométrico externo sob trava saiu1 para candidata:mesma região anatômica do heel,x640..819,ampliada emY1120..1229 para incluir contato redesenhado mais baixo;sem mudar escala/ritmo/limite ou o centro medidoE01. CentroE01[758,1160.3455]→E02[756,1180.1020],delta[-2,+19.7566]fonte,mundo[+3.83135,+1.6660],residual4.17789px>1. Reprovação1/2doID;é proxy geométrico da borda,não ponto material nem captura runtime. Fonte/recortes/JSON/script externos,nenhum pixel corrigido. Duas chamadas nativas de teto17,uma correção ainda disponível,zeroSpriteCook,custo não informado. NenhumE03/ciclo16/GIF/jogo/atlasnovo/integração.
+
+## 2026-10-20 — I-ARTE-GIBAO-PINTADO-DEZESSEIS (Cabra de Gibão encerrado2/2)
+
+Aceite5057a7f8;controleE02emb7e10559 após verify:rapido0/48s,tipos/lint/dados verdes,zero testes ligados a registros. Revisor confirmou primeira reprovação:quase nenhum recuo de apoio,contato mais baixo e braço livre passa abruptamente para trás. Correção nativa exec-e5f13149-0f5c-43b1-9329-6cc0e18a56aa preservada com prompt/auditoria:1254x1254,888351bytes,1corpo,zero secundários>=2 sob trava. Três chamadas totais,zeroSpriteCook,custo não informado;correção única consumida.
+
+Correção observada melhora a flexão do joelho,retém o braço livre à frente e consegue recuo horizontal. O primeiro script com ROI fixa[640,1120,180,110] passou a medir antepé mais baixo após o calcanhar recuar;resultado7.75pxINVALIDOparaheel,fonte/relatório preservados como medida-apoio-roi-fixa-invalida.json e proibidos para fundamentar reprovação. Não contou tentativa/reprovação extra. Principal abriu recortes e identificou contaminação;revisao_serf escolheu as caixas anatômicas ANTES do recálculo:E01x700..795,E02corrigidax640..740,ambasy1120..1229. Alfa128/faixa2/escala/ritmo/limite permaneceram iguais;bandas medidas não tocam as bordasXdasROIs. Fontes não foram alteradas.
+
+Recálculo anatômico sob trava saiu1:centroE01[758,1160.34545]→correção[706.5,1173.34],delta[-51.5,+12.99455]fonte. No modelo1tile/ciclo16/escala92/1091,mundo[-.34280,+1.09578],distância1.14815px>limite1. Revisor confirmou2/2no gate adotado. É melhora horizontal real no proxy e falha limítrofe vertical;sem margem de incerteza física demonstrada,não prova deslizamento real de1.148px no jogo. Nenhumruntime/GIF/ciclo16;não chamar de arte aprovada,não mudar limite/ritmo/registro nem pedir terceira tentativa. E03a16não gerados.
+
+Registro pequeno/tabela29:16reprovadas,13pendentes. Atlas legado preservado;seu peso fica no registro assets/base/axe_fighter/registro.json. Dist última medição58815147bytes,nenhuma produção/render/manifesto alterada desde então. Semsim/data/.claude/test-results/main/merge/push. Próximo sword_fighter(Valente),sem reabrir esteID.
+
+## Perguntas em aberto
+
+O proxy de borda redesenhada detectou erro de seleção de ROI e um resultado limítrofe de1.148px depois da correção anatômica. Sem calibração/estimativa de incerteza e captura runtime,ele não deve ser apresentado como medida física exata de deslizamento ou aprovação de naturalidade. O contrato corrente foi respeitado e não será afrouxado para esta candidata. Esse limite de evidência permanece explícito nos registros futuros.
+
+Peso confirmado no encerramento do Cabra de Gibão: atlas legado376735bytes; nenhum atlas novo. Dist da última medição58815147bytes.
+

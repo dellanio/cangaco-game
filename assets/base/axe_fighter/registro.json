@@ -2,13 +2,13 @@
   "id": "axe_fighter",
   "rodada": "unidades16-20261020",
   "aceite": "5057a7f8",
-  "estado": "candidata parcial;quadros isolados nao aprovam animacao",
-  "tentativasReprovadas": 1,
+  "estado": "reprovada",
+  "tentativasReprovadas": 2,
   "metodo": "Um quadro integral nativo por chamada;pilotoEantesS;nenhum ciclo montado",
   "referenciaPropria": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/axe_fighter/base-e.png",
   "referenciasParciais": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/axe_fighter/referencias-parciais.json",
   "chamadas": {
-    "image_gen": 2,
+    "image_gen": 3,
     "SpriteCook": 0,
     "tetoPilotoE": 17,
     "custoMonetario": "nao informado"
@@ -35,7 +35,16 @@
       ],
       "corpos": 1,
       "componentesSecundarios": 0,
-      "estado": "reprovada no gate geometrico de apoio;residual4.1779px>1;aguarda revisao de postura/continuidade"
+      "estado": "reprovada;apoioquasenaorecua e braço livre passa atras;residual4.1779px>1"
+    },
+    {
+      "id": "exec-e5f13149-0f5c-43b1-9329-6cc0e18a56aa",
+      "arquivo": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/axe_fighter/quadro-e-02-2.png",
+      "sha256": "e3dec80296ba02587801424e95d170584c5b6654d95e2db6cccb33363e60593a",
+      "bytes": 888351,
+      "quadros": 1,
+      "numero": 2,
+      "estado": "reprovada no gate adotado;horizontalmelhora para-.343px,vertical+1.096px;residual1.14815px>1;proxy limitrofe sem margem fisica demonstrada"
     }
   ],
   "andar16": false,
@@ -45,5 +54,139 @@
   "atlasAnteriorBytes": 376735,
   "padraoPreservado": true,
   "distUltimoBuildBytes": 58815147,
-  "proximo": "revisao/correcaoE02"
+  "proximo": "sword_fighter",
+  "revisaoIndependente": "revisao_serf;E01apto so a orientar;ambasE02reprovadas no gate geometrico do apoio;correcao melhoriadepose/horizontal mas residual1.148px>1;semruntime",
+  "conferenciaApoio": {
+    "arquivo": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/axe_fighter/medida-apoio-anatomico-e01-e02.json",
+    "aceite": "5057a7f8",
+    "metodo": "Proxy centro faixa inferior2px do BLOCO ANATOMICO DO CALCANHAR,alpha128;caixas revisadas independentemente ANTES deste recalculo,sem alterar escala/ritmo/limite",
+    "regua": {
+      "aceite": "5057a7f8",
+      "roi": [
+        640,
+        1120,
+        180,
+        80
+      ],
+      "alpha": 128,
+      "bandTolerancePx": 2,
+      "bodyBox": [
+        320,
+        71,
+        942,
+        1161
+      ],
+      "alturaFonte": 1091,
+      "alturaReferenciaPerfil": 92,
+      "escalaComum": 0.0843263061411549,
+      "tilesPorCicloPlanejado": 1,
+      "avancoMundoPorFase": 4,
+      "recuoFontePorFase": 47.434782608695656,
+      "heelCenter": [
+        758,
+        1160.3454545454545
+      ],
+      "bandX": [
+        731,
+        785
+      ],
+      "bottom": 1161,
+      "alvoHeelE02": [
+        710.5652173913044,
+        1160.3454545454545
+      ],
+      "metodo": "Proxy centro faixa inferior2px;ROI anatomica deve ser conferida visualmente;nao ponto material nem captura runtime",
+      "fontesAlteradas": false
+    },
+    "medidas": [
+      {
+        "arquivo": "quadro-e-01-1.png",
+        "roi": [
+          700,
+          1120,
+          96,
+          110
+        ],
+        "bottom": 1161,
+        "bandX": [
+          731,
+          785
+        ],
+        "center": [
+          758,
+          1160.3454545454545
+        ]
+      },
+      {
+        "arquivo": "quadro-e-02-1.png",
+        "roi": [
+          700,
+          1120,
+          96,
+          110
+        ],
+        "bottom": 1181,
+        "bandX": [
+          732,
+          780
+        ],
+        "center": [
+          756,
+          1180.1020408163265
+        ]
+      },
+      {
+        "arquivo": "quadro-e-02-2.png",
+        "roi": [
+          640,
+          1120,
+          101,
+          110
+        ],
+        "bottom": 1174,
+        "bandX": [
+          682,
+          731
+        ],
+        "center": [
+          706.5,
+          1173.34
+        ]
+      }
+    ],
+    "comparacoes": [
+      {
+        "arquivo": "quadro-e-02-1.png",
+        "deltaFonte": [
+          -2,
+          19.75658627087205
+        ],
+        "deltaMundoPx": [
+          3.83134738771769,
+          1.6659999421816942
+        ],
+        "residualMundoPx": 4.17789164683822,
+        "limitePx": 1,
+        "pass": false
+      },
+      {
+        "arquivo": "quadro-e-02-2.png",
+        "deltaFonte": [
+          -51.5,
+          12.99454545454546
+        ],
+        "deltaMundoPx": [
+          -0.3428047662694773,
+          1.0957820181651532
+        ],
+        "residualMundoPx": 1.1481521410994133,
+        "limitePx": 1,
+        "pass": false
+      }
+    ],
+    "relatorioAnteriorInvalido": "medida-apoio-roi-fixa-invalida.json;ROI global da correcao incluiaantepe;nao usar7.75comopontoheel",
+    "incerteza": "Proxy de borda redesenhada,nao ponto material;sem margem fisica demonstrada;semcapturaruntime",
+    "capturaRuntime": false,
+    "naoComprovaBugNoLegado": true
+  }
 }
