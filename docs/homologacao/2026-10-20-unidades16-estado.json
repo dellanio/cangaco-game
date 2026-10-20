@@ -629,8 +629,8 @@
     {
       "id": "knight",
       "montado": true,
-      "estado16": "pendente",
-      "tentativas": 0,
+      "estado16": "reprovada",
+      "tentativas": 2,
       "andar16": false,
       "acoes16": false,
       "acoes": [
@@ -645,11 +645,10 @@
         "morrer": 12
       },
       "pendencias": [
-        "produzir/revisar caminhada16",
-        "acoes16",
-        "5vistas/capturasURLnormal",
-        "atlas/dist"
-      ]
+        "E02 e unica correcao reprovadas3apoios1px;encerrado2/2",
+        "uniforme branco candidato;semE03a16/demaisvistas/acoes16/GIF/capturas/atlas2x;legado preservado"
+      ],
+      "direcaoArte": "operador2d18dab1:brancocru;E01nativa gerada/revisada,candidata nao homologada"
     },
     {
       "id": "vagabond",

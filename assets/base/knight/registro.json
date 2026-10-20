@@ -1,0 +1,70 @@
+{
+  "id": "knight",
+  "rodada": "unidades16-20261020",
+  "aceite": "c9a8bb6b",
+  "estado": "caminhada encerrada2/2;uniforme branco somente candidata visual",
+  "tentativasReprovadas": 2,
+  "metodo": "Um quadro integral nativo por chamada;pilotoEantesS;nenhum ciclo montado",
+  "referenciaPropria": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/knight/base-e.png",
+  "referenciasParciais": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/knight/referencias-parciais.json",
+  "chamadas": {
+    "image_gen": 3,
+    "SpriteCook": 0,
+    "tetoPilotoE": 17,
+    "custoMonetario": "nao informado"
+  },
+  "fontes": [
+    {
+      "id": "exec-5d7a7017-0350-486f-b700-59319ae5a0d2",
+      "arquivo": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/knight/quadro-e-01-1.png",
+      "sha256": "f3d7fb8dd262e213ec1bd0fe8f5199bea3c8f746e4df784f6fd869e961f6a58b",
+      "bytes": 1297254,
+      "quadros": 1,
+      "estado": "revisao independente:brancocru/identidade/volume/4membros/3apoios;nao ciclo ou atlas2xruntime"
+    },
+    {
+      "id": "exec-b6713ea3-a4ef-465a-9a93-17118ea5373a",
+      "arquivo": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/knight/quadro-e-02-1.png",
+      "sha256": "b571bd266577fdd01b7d69a8e5792996069c7432c1922c48d70988c359ee9f5f",
+      "bytes": 1299177,
+      "quadros": 1,
+      "numero": 2,
+      "dimensoes": [
+        1254,
+        1254
+      ],
+      "corpos": 1,
+      "componentesSecundarios": 0,
+      "estado": "reprovada:ordemXanteriores invertida pela continuidade anatomica;RF10.7939983503635/LF39.180394051999/RH6.83958218122488px"
+    },
+    {
+      "id": "exec-a5392d3b-10c6-40bc-86b4-320e2d941ff5",
+      "arquivo": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/knight/quadro-e-02-2.png",
+      "sha256": "f9f2360d036c9f38b99543d0a8a6afdc5c019c470dc568b0e367a97216b3da42",
+      "bytes": 1273992,
+      "quadros": 1,
+      "numero": 2,
+      "dimensoes": [
+        1254,
+        1254
+      ],
+      "corpos": 1,
+      "componentesSecundarios": 6,
+      "estado": "reprovada RF1.05018849734419/LF5.98658135685485/RH7.63135179474361px acima1"
+    }
+  ],
+  "andar16": false,
+  "acoes16": false,
+  "direcoesAptas": [],
+  "atlasNovo": null,
+  "atlasAnteriorBytes": 877412,
+  "padraoPreservado": true,
+  "distUltimoBuildBytes": 58815147,
+  "proximo": "vagabond;nao reabrir knight nesta rodada",
+  "regua": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/knight/regua-e01.json",
+  "direcaoUniforme": "operador2d18dab1:brancocru predominante torso/pernas;variante candidata nao homologada",
+  "resolucaoFinalMinima": [
+    256,
+    256
+  ]
+}
