@@ -11,9 +11,9 @@ const ROLE_TYPE: Record<Role, MatType> = {
   paper: "tecido", ink: "tecido", earth: "terra", sand: "terra", earthShadow: "terra",
   leatherShadow: "couro", leather: "couro", leatherLight: "couro", shirt: "tecido", trousers: "tecido",
   wood: "madeira", metalLight: "metal", dryGreen: "vegetacao", green: "vegetacao", player: "tecido", enemy: "tecido",
-  skin: "pele", cabraSkin: "pele", cabraBrown: "couro", cabraHat: "couro", leatherMid: "couro", wine: "couro", scarf: "tecido", tan: "couro", trousersShadow: "tecido",
+  skin: "pele", cabraSkin: "pele", cabraBrown: "couro", cabraHat: "couro", leatherMid: "couro", wine: "couro", scarf: "tecido", tan: "tecido", trousersShadow: "tecido",
   stone: "pedra", bone: "osso", straw: "tecido", cabraTrousers: "tecido", cabraTrousersShadow: "tecido",
-  shirtFold: "tecido", shirtShadow: "tecido", ribbon: "couro", woodLight: "madeira", metalEdge: "metal", bladeBack: "madeira",
+  shirtFold: "tecido", shirtShadow: "tecido", ribbon: "tecido", woodLight: "madeira", metalEdge: "metal", bladeBack: "metal",
 };
 
 function seeded(seed: number): () => number {

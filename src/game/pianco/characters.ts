@@ -131,7 +131,7 @@ export const axeFighter: CharacterSpec = {
     out.push(part("facao-lamina", "weapon", "metalLight", shape([[-0.045, 0.12], [0.055, 0.12], [0.085, 0.28], [0.075, 0.83], [0.035, 1.07], [-0.045, 0.98]], 0.025), false, "A(S),A(SE): lâmina larga clara oblíqua; comprimento/espessura inferidos. Facão, nunca machado"));
     out.push(part("facao-fio", "weapon", "metalEdge", shape([[0.037, 0.125], [0.055, 0.125], [0.085, 0.28], [0.075, 0.83], [0.035, 1.07], [0.025, 1.0], [0.057, 0.82], [0.067, 0.285]], 0.03), true, "faixa do fio 0,018 u"));
     out.push(part("facao-dorso", "weapon", "bladeBack", shape([[-0.045, 0.12], [-0.027, 0.12], [-0.027, 0.98], [-0.045, 0.98]], 0.03), true, "dorso mais escuro"));
-    out.push(part("facao-cabo", "weapon", "wood", G(limb([0, -0.1, 0], [0, 0.14, 0], 0.028, 0.026, 8)), false, "A(SE): empunhadura atravessa a mitene (grip inferido)"));
+    out.push(part("facao-cabo", "weapon", "leather", G(limb([0, -0.1, 0], [0, 0.14, 0], 0.028, 0.026, 8)), false, "A(SE): empunhadura atravessa a mitene (grip inferido)"));
     return out;
   },
 };
@@ -160,7 +160,7 @@ export const rebel: CharacterSpec = {
       const d = dirOf(rz), a: [number, number] = [c[0] - (d[0] * L) / 2, c[1] - (d[1] * L) / 2], b: [number, number] = [c[0] + (d[0] * L) / 2, c[1] + (d[1] * L) / 2];
       stripe(out, `faixa-${id}`, T, a, b, 0.055, 0.016, "ribbon", false, "B(S),B(SE),B(N): fitas escuras diagonais sobre o torso; sem prova de cartucheira/munição");
       const e: [number, number] = [b[0] - d[0] * 0.05, b[1] - d[1] * 0.05];
-      out.push(part(`faixa-${id}-borda`, boneOf(b[1]), "woodLight", ribbonOn(T, e, b, 0.058, 0.019), true, "borda gasta (≤10% do comprimento)", true));
+      out.push(part(`faixa-${id}-borda`, boneOf(b[1]), "tan", ribbonOn(T, e, b, 0.058, 0.019), true, "borda gasta (≤10% do comprimento)", true));
     }
     stripe(out, "faixa-costas", T, [0.05, 1.12], [-0.05, 1.5], 0.055, 0.016, "ribbon", true, "B(N): desenho posterior; resto fechado com tecido liso", -1);
     out.push(part("lenco", "chest", "scarf", ringShell([[1.53, 0.3, 0.2], [1.6, 0.25, 0.18], [1.67, 0.17, 0.15]], 12, false, false), false, "B(S),B(SE): lenço vinho pequeno seguindo a dobra; nó simples inferido"));
