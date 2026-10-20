@@ -3125,3 +3125,12 @@ Aceite5057a7f8 antes das derivações/arte,verify:rapido0/43s. Fonte própria SH
 E01exec-b648402c-077e-4aa0-9b80-626e341e101b preservado com prompt/auditoria externos:1254x1254,828907bytes,1corpo,zero secundários>=2 sob trava. Principal abriu:perfilE,gibão/bigode/roupas/facão próprios,perna próxima avançada,ponta elevada e calcanhar traseiro levantado;braço livre contrabalança. Revisor solicitado para porte/câmera/contatos. Um quadro não prova animação ou locomoção;nenhum par avaliado ainda.
 
 Régua E01 e alvo geométrico de recuoE02 calculados externamente em regua-e01.json a partir da altura observada e do portão1tile/ciclo16já escrito,sem corrigir qualquer pixel. Seleção da região anatômica do calcanhar é proxy da borda e exige revisão visual,não ponto material. Uma chamada nativa de teto17E,zeroSpriteCook,custo não informado. SemGIF/jogo/atlasnovo/integração.
+
+
+## 2026-10-20 — I-ARTE-GIBAO-PINTADO-DEZESSEIS (E02, primeira recepção reprovada no gate)
+
+ControleE01em8c2f41a7após verify:rapido0/45s,tipos/lint/dados verdes,zero testes relacionados. Revisor abriuE01e base própria:apto SOMENTE a orientarE02,contatos/contrabalanço/identidade/porte coerentes. RéguaE01fixada antes deE02:altura1091,escala92/1091=.0843263061,avanço4px/fase,recuo47.4348fonte,heelalvo[710.5652,1160.3455].
+
+E02exec-b3187bf8-aca3-4563-a757-3079cc45592c preservado com prompt/auditoria:1254x1254,826005bytes,1corpo,zero secundários>=2 sob trava. Principal abriu:mesma perna próxima avançada e sola assente,mas quase nenhum recuo do pé,braço livre passa todo para trás e corpo/pés descem mais que o planejado. Revisão independente do par solicitada.
+
+Gate geométrico externo sob trava saiu1 para candidata:mesma região anatômica do heel,x640..819,ampliada emY1120..1229 para incluir contato redesenhado mais baixo;sem mudar escala/ritmo/limite ou o centro medidoE01. CentroE01[758,1160.3455]→E02[756,1180.1020],delta[-2,+19.7566]fonte,mundo[+3.83135,+1.6660],residual4.17789px>1. Reprovação1/2doID;é proxy geométrico da borda,não ponto material nem captura runtime. Fonte/recortes/JSON/script externos,nenhum pixel corrigido. Duas chamadas nativas de teto17,uma correção ainda disponível,zeroSpriteCook,custo não informado. NenhumE03/ciclo16/GIF/jogo/atlasnovo/integração.
