@@ -1,0 +1,62 @@
+{
+  "id": "sword_fighter",
+  "item": "I-ARTE-VALENTE-UNIFORME-BRANCO",
+  "aceite": "2ff4cfe4",
+  "estado": "candidata frontal de identidade branca;depende de homologacao",
+  "referencia": {
+    "id": "sword_fighter",
+    "input": "D:/projetos-pessoal/cangaco-game-candidatos/arte/2026-10-piloto-pintado/identidades-valente-20261018/sword_fighter/original-1.png",
+    "sha256": "921df9b46ab58ab9b96041f5db6356e9d1837edf83adf21faf10806089baa40e",
+    "box": [
+      0,
+      0,
+      450,
+      724
+    ],
+    "padding": [
+      177,
+      80
+    ],
+    "scale": 1,
+    "output": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/uniformes-brancos/sword_fighter/referencia-frontal.png",
+    "outputSha256": "a6ba67a5e74873a7c108628e62baad59f58359b45324204db26bad828ee1d0a1",
+    "estado": "recorte integral frontal proprio;nenhuma pintura ou anatomia criada"
+  },
+  "fonte": {
+    "geracao": "exec-84d0d0a1-ce29-43c8-b9f9-95c2c37bf48d",
+    "arquivo": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/uniformes-brancos/sword_fighter/candidata-1.png",
+    "sha256": "f9765455d84e3fd4871d9d95c1c44f937d684065e0a5d4d896a4dee8047742b5",
+    "bytes": 1050750,
+    "dimensoes": [
+      1254,
+      1254
+    ],
+    "prompt": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/uniformes-brancos/sword_fighter/prompt-1.txt"
+  },
+  "chamadas": {
+    "image_gen": 1,
+    "SpriteCook": 0,
+    "teto": 2,
+    "custoMonetario": "nao informado"
+  },
+  "auditoria": {
+    "corpos": 1,
+    "componentesSecundarios": 0,
+    "arquivo": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/uniformes-brancos/sword_fighter/auditoria-1.json"
+  },
+  "parecer": "Revisor independente:apta somente a apresentacao visual. Branco cru predomina tronco/mangas/calca;rosto/cabelo/barba/porte/pose/ombreiras/tiras/botas castanhas/costuras/amarrações/vermelho/peixeira e empunhadura reconheciveis. Semchapeu/arma extra/medieval. Ressalva:peitoral branco perde contraste com mangas,pode parecer camisa reforcada em escala pequena;bordas/painéis/amarrações comunicam proteção no master,mas precisa prova no tamanho de consumo. Sem medida de proporcoes/runtime/ciclo/homologacao.\r\n",
+  "andar16": false,
+  "acoes16": false,
+  "caminhadaAnterior": "encerrada2/2;nao reaberta por cor",
+  "padraoPreservado": true,
+  "atlasNovo": null,
+  "atlasLegadoBytes": 400899,
+  "distUltimoBuildBytes": 58815147,
+  "pendencias": [
+    "homologacao visual do operador",
+    "outras vistas e todas as acoes",
+    "ciclo16 segue reprovado;sem nova tentativa",
+    "derivados>=2xlinear direto do master;render deve compensar densidade",
+    "nitidez/escala/zooms0.5/1/2,capturasURLnormal5vistas/transicoes"
+  ]
+}
