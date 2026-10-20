@@ -2811,3 +2811,11 @@ Aceite antes do codigo: `94c6cc7b`, com emenda `22a42e54` (sao 28 ids do manifes
 - O Vite embute no JS os PNG abaixo de 4 KB: 25 dos 29 aparecem como arquivo no `dist/`, os outros 4 vao inline.
 
 **Nao existe para promover:** ouro nas faces e reflexo do ouro (reprovados, o efeito foi retirado; nao ha codigo nem arquivo no repositorio) e o lajedo cinza (aprovado visualmente, mas sem consumidor: a guarda de alfa recusa 49 px e falta a geometria dos 13 setores; so ha `data/lajedo-cinza-elevado-auditoria.json`). **Existe e nao foi promovido:** lajedo (13 pecas ocres da previa), serra principal (453 tiles) e contorno da serra (candidata retirada); ficam so na previa de dev, a decidir pelo operador.
+
+## 2026-10-20 — I-ARTE-LENHADOR-PINTADO-DEZESSEIS-QUADROS (lenhador pintado: caminhar e trabalhar com16 poses)
+
+INCOMPLETO; expansao interrompida pela reprovacao do piloto, conforme aceite do commit a6b8e125. Base candidata nas cinco vistas e uma folha frontal4x4 geradas em2 chamadas nativas. A revisao independente identificou repeticao de passada, alternancia desordenada de pernas e falta de poses intermediarias/transferencia de peso. Nao integrar nem chamar de16 fases coerentes.
+Brutos, prompts, hashes, medidas e GIF diagnostico preservados em D:/projetos-pessoal/cangaco-game-candidatos/arte/hand-painted-fase2/woodcutter/. Leia REPROVACAO-PILOTO.md e geracoes.json. GIF nao e captura do jogo. Nao geradas as outras vistas animadas nem trabalho; nao implementada a previa no jogo. src/sim/, PNGs e manifesto de producao e test-results.json intocados. Sem push/merge. Os portoes rapidos dos registros anteriores passaram; nao houve verify completo porque a arte nao foi homologada.
+
+### Pergunta em aberto desta tarefa
+A retomada da producao de16 poses coerentes precisa de decisao do operador apos esta reprovacao. Nao baixar o aceite nem instalar o ciclo rejeitado para demonstrar entrega.
