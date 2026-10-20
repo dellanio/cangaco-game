@@ -2,13 +2,13 @@
   "id": "militia",
   "rodada": "unidades16-20261020",
   "aceite": "63a2cc15",
-  "estado": "candidata parcial;quadros isolados nao aprovam animacao",
-  "tentativasReprovadas": 0,
+  "estado": "reprovada",
+  "tentativasReprovadas": 2,
   "metodo": "Um quadro integral nativo por chamada;pilotoEantesS;nenhum ciclo montado",
   "referenciaPropria": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/militia/base-e.png",
   "referenciasParciais": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/militia/referencias-parciais.json",
   "chamadas": {
-    "image_gen": 2,
+    "image_gen": 3,
     "SpriteCook": 0,
     "tetoPilotoE": 17,
     "custoMonetario": "nao informado"
@@ -35,7 +35,16 @@
       ],
       "corpos": 1,
       "componentesSecundarios": 0,
-      "estado": "aguardando revisao da transicao;nao ciclo"
+      "estado": "apta como recepcao estatica;reprovada compatibilidade com locomocao planejada;residual4.3049px>1"
+    },
+    {
+      "id": "exec-c0d9c52e-e14e-459d-a53e-6e04c8dfa04e",
+      "arquivo": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/militia/quadro-e-02-2.png",
+      "sha256": "4399706d8b106e1be365f4e9757b1ad12599d714400b3124b25bc953ae69afe0",
+      "bytes": 824340,
+      "quadros": 1,
+      "numero": 2,
+      "estado": "reprovada;heelrecua16fonte emvez48;residual2.6903px>1;poseisoladaaparentementeaceitavel"
     }
   ],
   "andar16": false,
@@ -45,5 +54,54 @@
   "atlasAnteriorBytes": 235509,
   "padraoPreservado": true,
   "distUltimoBuildBytes": 58815147,
-  "proximo": "revisao do quadro atual"
+  "proximo": "axe_fighter",
+  "emendaApoioMundo": "12c5319e",
+  "revisaoIndependente": "revisao_serf;E01 e E02 aptos apenas estaticamente;duas E02 reprovadas na compatibilidade geometrica com locomocao planejada;semGIF/runtime",
+  "conferenciaApoio": {
+    "arquivo": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/militia/medida-apoio-mundo-e01-e02.json",
+    "aceite": "12c5319e",
+    "metodo": "Proxy geometrico centro faixa inferior2px do calcanhar/alfa128;avanco do root64/16 por fase;nao rastreamento ponto material nem captura runtime",
+    "roi": [
+      630,
+      1130,
+      145,
+      65
+    ],
+    "escalaComum": 0.08333333333333333,
+    "tilesPorCicloPlanejado": 1,
+    "avancoMundoPorFase": 4,
+    "comparacoes": [
+      {
+        "arquivo": "quadro-e-02-1.png",
+        "deltaFonte": [
+          3.5,
+          -4.045280612244824
+        ],
+        "deltaMundoPx": [
+          4.291666666666667,
+          -0.3371067176870686
+        ],
+        "residualMundoPx": 4.304886028327292,
+        "limitePx": 1,
+        "pass": false
+      },
+      {
+        "arquivo": "quadro-e-02-2.png",
+        "deltaFonte": [
+          -16,
+          -4.271985157699419
+        ],
+        "deltaMundoPx": [
+          2.666666666666667,
+          -0.3559987631416182
+        ],
+        "residualMundoPx": 2.690324558574574,
+        "limitePx": 1,
+        "pass": false
+      }
+    ],
+    "incerteza": "ROI anatomica conferida em recortes;a sola e redesenhada;nao prova estabilidade exata",
+    "capturaRuntime": false,
+    "naoComprovaBugNoLegado": true
+  }
 }
