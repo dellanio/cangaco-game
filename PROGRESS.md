@@ -3354,3 +3354,13 @@ Quatro medições sequenciais sob trava reprovaram,logs externos completos:heel 
 
 Preservado o passe restrito E01->E02 com dois contatos0.502879226/.476225153px. Ele não salva E03 nem comprova ciclo16/naturalidade. Quatro chamadas nativas no total,teto17,zeroSpriteCook,custo monetário não informado. Fontes/prompts/guia/recortes/relatórios externos preservados. Sem E04a16/demais vistas/atacar-morrer16/ciclo/GIF/captura nova no jogo/atlas novo/integração. Atlas legado331735bytes;dist da última medição58815147bytes. Tabela29:21reprovadas,8pendentes. Próximo priest(Padre),sem reabrir esteID. Semprodução/sim/data/.claude/test-results/main/merge/push. Meta ativa e incompleta. Um commit consolidado de resultado além do aceite prévio.
 Conferência no encerramento do Ferrão: dist medido 58815147 bytes; atlas legado331735bytes; AGENT_STOP ausente na raiz desta worktree.
+
+## 2026-10-20 — I-ARTE-PADRE-PINTADO-DEZESSEIS (início do Padre)
+
+Retomada em codex-fase2,HEADb3731224,árvore limpa. Turno anterior avançou a meta com Aguilhadeiro e Ferrão gerados/revisados/registrados e encerrados nas duas reprovações. No Ferrão só o parE01->E02 passou, E03/correção falharam; não houve ciclo16/integração. Estado conferido21reprovadas,8pendentes. Verify:rapido final do Ferrão0/40s,tipos/lint/dados verdes,zero testes relacionados. AGENT_STOP ausente nas duas raízes;dist medido58815147bytes. image_gen disponível; nenhum SpriteCook/PixelLab entre ferramentas, nenhum job temporal.
+
+Próximo priest(Padre), fonte própria original-1/SHA80287651 conferida e aberta; homologação de repouso lida. Batina longa preta/gola branca/estola e cordão vermelhos,livro castanho e terço próprios,sapatos escuros,cabeça descoberta. Ações reais da tabela:andar8,rezar9,morrer12,repouso1 legados. Atlas203287bytes preservado. Aceite próprio antes de derivação/geração,teto17/duas reprovações/1px/ambos contatos,controle acumulado+vizinho desdeE03. Não encurtar batina para expor joelho; apoios ocultos serão não verificáveis. Nenhuma arte nova desteID ainda.
+
+## Perguntas em aberto
+
+O repouso do Padre foi homologado com humano73/canvas80x96; a meta atual usa Obreiro86/89/92 como régua. Interpretação conservadora: pilotoEusa régua humana92 e porte próprio, sem alterar o legado; integração exige resolver também repouso/rezar/morrer e provar transições sem salto. Não tratar o piloto como autorização para padrão parcial ou redimensionar quadros individualmente. As pernas sob a batina serão indicadas por dobras/volume e sapatos, sem alterar o desenho aprovado. Prosseguir sem perguntar, dentro desses limites.
