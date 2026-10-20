@@ -2,13 +2,13 @@
   "id": "crossbowman",
   "rodada": "unidades16-20261020",
   "aceite": "91878607",
-  "estado": "candidata parcial;quadros isolados nao aprovam animacao",
-  "tentativasReprovadas": 1,
+  "estado": "reprovada2/2;piloto encerrado,legado preservado",
+  "tentativasReprovadas": 2,
   "metodo": "Um quadro integral nativo por chamada;pilotoEantesS;nenhum ciclo montado",
   "referenciaPropria": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/crossbowman/base-e.png",
   "referenciasParciais": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/crossbowman/referencias-parciais.json",
   "chamadas": {
-    "image_gen": 2,
+    "image_gen": 3,
     "SpriteCook": 0,
     "tetoPilotoE": 17,
     "custoMonetario": "nao informado"
@@ -36,6 +36,21 @@
       "corpos": 1,
       "componentesSecundarios": 0,
       "estado": "reprovada1/2:heel3.263714800px e ponta3.512813176px>1"
+    },
+    {
+      "id": "exec-9fd9c1dd-94d2-4378-b89a-307cba6feae5",
+      "arquivo": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/crossbowman/quadro-e-02-2.png",
+      "sha256": "444c69b5da2568f53b3d898a43885dbaadf21df6913034c115d2619d0ea9d317",
+      "bytes": 859315,
+      "quadros": 1,
+      "numero": 2,
+      "dimensoes": [
+        1254,
+        1254
+      ],
+      "corpos": 1,
+      "componentesSecundarios": 0,
+      "estado": "reprovada2/2:heel1.004231514px e ponta1.451203841px>1"
     }
   ],
   "andar16": false,
@@ -45,6 +60,6 @@
   "atlasAnteriorBytes": 369791,
   "padraoPreservado": true,
   "distUltimoBuildBytes": 58815147,
-  "proximo": "unica correcao nativa de E02; ambos contatos",
+  "proximo": "lance_carrier;nao reabrir crossbowman nesta rodada",
   "regua": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/crossbowman/regua-e01.json"
 }
