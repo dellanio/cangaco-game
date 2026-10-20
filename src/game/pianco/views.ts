@@ -12,7 +12,7 @@ interface View {
   id: number; kind: string; instance: string; ch: Character; group: THREE.Group; ring: THREE.Mesh; sel: THREE.Mesh; flash: THREE.Mesh;
   dead: boolean; deadT: number; facing: number; selT: number;
   /** s de apresentação desde o início do flash local; `Infinity` = apagado. */
-  flashT: number; lastFlashAt: number; stepIdx: number; stepSide: number;
+  flashT: number; lastFlashAt: number; stepIdx: number; stepSide: number; lastX: number; lastZ: number;
 }
 
 const SPECS = { axe_fighter: axeFighter, rebel } as const;
@@ -48,7 +48,7 @@ export class PiancoViews {
     group.userData.topY = ch.topY;
     group.rotation.y = facing;
     this.scene.add(group);
-    return { id, kind, instance, ch, group, ring, sel, flash, dead: false, deadT: 0, facing, selT: 1, flashT: Infinity, lastFlashAt: -1e9, stepIdx: 0, stepSide: 1 };
+    return { id, kind, instance, ch, group, ring, sel, flash, dead: false, deadT: 0, facing, selT: 1, flashT: Infinity, lastFlashAt: -1e9, stepIdx: 0, stepSide: 1, lastX: Number.NaN, lastZ: Number.NaN };
   }
 
   /** Remove a view da cena e libera o que é só dela. Materiais compartilhados (cache de materials.ts e contorno) ficam. */
@@ -101,7 +101,10 @@ export class PiancoViews {
       const hitOverlay = !this.reduced && hitT < P.hitReactionMs / 1000 ? hitT : undefined;
       v.ch.pose(anim, t, { speed: 1.4, hitT: hitOverlay });
       // poeira: 1 emissão por passo, só em marcha
-      if (walking && !this.reduced) {
+      // só poeira se o pé realmente andou desde o último frame (pausa/timeScale 0 não levanta poeira)
+      const moved = Math.hypot(e.pos.x - v.lastX, e.pos.z - v.lastZ) > 1e-4;
+      v.lastX = e.pos.x; v.lastZ = e.pos.z;
+      if (walking && moved && !this.reduced) {
         const idx = Math.floor(this.time * STEP_RATE);
         if (idx !== v.stepIdx) {
           v.stepIdx = idx; v.stepSide = -v.stepSide;

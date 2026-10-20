@@ -288,7 +288,7 @@ export function maskClass(id: string): keyof typeof MASK_COLORS {
   if (/^(gibao|camisa|cinta)/.test(id)) return "torso";
   if (/^(punho|mitene|mao)/.test(id)) return "hand";
   if (/^(facao|lamina|cabo)/.test(id)) return "blade";
-  if (/^(braco|antebraco|manga)/.test(id)) return "arm";
+  if (/^(braco|antebraco|manga|faixa-faccao)/.test(id)) return "arm";
   return "other";
 }
 
