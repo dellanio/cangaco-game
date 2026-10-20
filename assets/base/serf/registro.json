@@ -1,0 +1,71 @@
+{
+  "id": "serf",
+  "rodada": "unidades16-20261020",
+  "estado": "reprovada",
+  "aceite": "7d0c060b",
+  "tentativasReprovadas": 2,
+  "referenciaPropria": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/serf/referencia-propria-andar-s.png",
+  "referenciaFinalidade": "pixelart atual somente proporcao e identidade; nenhuma outra unidade pintada",
+  "chamadas": {
+    "image_gen": 2,
+    "SpriteCook": 0,
+    "custoMonetario": "nao informado"
+  },
+  "fontes": [
+    {
+      "arquivo": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/serf/andar-s-1.png",
+      "geracao": "exec-09a39912-f077-45d4-b7fe-f7bdeba685ef",
+      "motivo": "trocas3→4e5→6→7sem passagens;7-12repetemlado",
+      "sha256": "179C6B5909FC7A64FAD53B919034EC5CCDF61E53F35FB03A3D60E820F8B0CE6B",
+      "bytes": 1476448
+    },
+    {
+      "arquivo": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/serf/andar-s-2.png",
+      "geracao": "exec-37ec7e40-6ba6-40ad-9efc-989a068244e3",
+      "motivo": "1-10mesmalateral;11oposta isolada;12-16volta mesmafamilia",
+      "sha256": "DF1B181E7B6DB0241D28710B40EF21233A8A1D42B141B004FC4B556AF4AB07FD",
+      "bytes": 1825986
+    }
+  ],
+  "revisaoIndependente": "revisao_serf;folhas estaticas abertas;sem alegacao GIF",
+  "auditoria": {
+    "alpha": 128,
+    "figurasSeparadas": [
+      16,
+      16
+    ],
+    "dimensoes": [
+      [
+        1254,
+        1254
+      ],
+      [
+        1774,
+        887
+      ]
+    ],
+    "folgasEntreLinhas": [
+      [
+        23,
+        17,
+        13
+      ],
+      [
+        35
+      ]
+    ],
+    "componentesSecundariosAreaMaiorIgual2": [
+      0,
+      0
+    ]
+  },
+  "andar16": false,
+  "acoes16": false,
+  "direcoesAptas": [],
+  "atlasNovo": null,
+  "padraoPreservado": true,
+  "distUltimoBuildBytes": 58815147,
+  "proximo": "stonemason",
+  "observacao": "Nao geradas demais vistas, carregando ou morte apos segunda reprovacao. Sem integracao/capturas de candidata no jogo.",
+  "atlasAnteriorBytes": 191255
+}
