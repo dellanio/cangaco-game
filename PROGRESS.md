@@ -3312,3 +3312,45 @@ Três chamadas nativas,zeroSpriteCook,custo monetário não informado. Fontes/pr
 Aguilhadeiro encerrado2/2 emedb9b697, verify:rapido0/40s, tipos/lint/dados verdes, zero testes relacionados a registros. Próximo pikeman(Ferrão), sem reabrir IDs encerrados. Fonte própria original-1/SHA85c87622 conferida e original aberto; homologação de repouso lida. Barba/bigode curtos, remendo/bolso quadrado no gibão reforçado, lança própria de ponta/ferragem reforçadas, cabeça descoberta. Preservar essa identidade, sem transferir detalhes de outro pintado. Atlas legado331735bytes.
 
 Aceite próprio escrito antes de nova derivação/geração, teto17/duas reprovações/1px/ambos apoios mantidos. Régua humana exclui ponta da lança; não redimensionar quadros isoladamente. Um commit de resultado além do aceite prévio; preservar controle externo por geração sem commits intermediários extras. Nenhuma arte/derivação nova desteID ainda. AGENT_STOP ausente;dist58815147bytes;semprodução/sim/data/main/merge/push.
+
+## 2026-10-20 — I-ARTE-FERRAO-PINTADO-DEZESSEIS (primeiro contato leste e régua)
+
+Aceitef00d0c97 antes das derivações/arte, verify:rapido0/44s,tipos/lint/dados verdes,zero testes relacionados. Fonte própria SHA85c87622 aberta; terceira figura bbox986,10..1182,690. Recorte rígido[920,0,400,724]/padding724quadrado,274359bytes e torso próprio155666bytes, hashes externos; guarda alfa128nas bordas preservada. Ambas referências abertas, nenhuma outra unidade enviada.
+
+E01 exec-801c95b4-ecf0-4452-a6e3-1b290557ee22 preservada externamente com prompt/auditoria:dimensões REAIS1077x1460,798092bytes,um corpo,zero secundários>=2 sob trava. Não foi redimensionada. Principal abriu: barba curta/remendo do peito próprios,lança inteira/ponta e ferragem inferior reforçadas portadas na mão próxima,braço livre à frente,contato heel próximo baixo com antepé elevado e ponta distante atrás. Revisor independente revisao_unidades abriu E01/base e julgou apta SOMENTE a orientar E02,sem aprovação de ciclo/runtime.
+
+Antes da medição, revisor selecionou bbox humano[239,259,889,1335],excluindo ponta da lança; bbox total[239,48,889,1335]. Altura humana1077 é anotação anatômica independente,não classificação automática de cabelo. ROIs heel[635,1270,115,85],ponta[325,1235,135,95]. Régua sob trava0:escala comum92/1077=.08542246982,recuo46.826086957fonte/fase;heel[692,1334.088889]->alvoE02[645.173913,1334.088889];ponta[387,1306.098039]->alvoE02[340.173913,1306.098039]. BandasX670..714e362..412 inteiramente interiores. Mesmosalfa128/faixa2/avançoRoot4px/limite1;sem alterar fontes. Intermediárias precisam manter canvas real/escala comum.
+
+Uma chamada nativa,teto17,zero correções/reprovações,zeroSpriteCook/custo monetário não informado. Sem E02/ciclo16/GIF/captura nova no jogo/atlasnovo/integração. Atlas legado331735bytes e dist58815147bytes preservados. Tabela29:20reprovadas,1candidata parcial,8pendentes. Sem main/merge/push/sim/data/.claude/test-results. Registros serão consolidados no commit único de resultado da unidade além do aceite.
+
+
+## 2026-10-20 — I-ARTE-FERRAO-PINTADO-DEZESSEIS (recepção E02 passa os dois contatos)
+
+E02exec-23054fc4-4ae4-4230-bfb1-2b20778348d9 preservada externamente com prompt/auditoria:1077x1460,mesmo canvas real,784720bytes,um corpo,zero secundários>=2 sob trava. Principal abriu saída/recortes; duas botas recuam, sola próxima assenta e mão livre permanece à frente. Revisor independente revisao_unidades abriu e julgou apta à medição; identidade/arma portada/empunhadura/câmera compatíveis, sem conclusão de ciclo ou escala temporal por estáticos.
+
+ROIs E02 escolhidas antes de medir: heel[585,1270,105,85],ponta[275,1235,140,95];E01 imutável. Bandas alfa128/faixa2 interiores: heel629..673,ponta323..367. Sob trava, heelE02[651,1333.244444],delta fonte[-41,-.844444],residual0.502879226px<=1; pontaE02[345,1308.888889],delta[-42,+2.790850],residual0.476225153px<=1. Scripts/agregado0. Escala humana92/1077,avançoRoot4px/limite1 mantidos. Este passe vale só para o proxy dos dois contatos deste par, não naturalidade/ciclo/runtime. Zero reprovações e correção ainda disponível.
+
+Próximo E03: descida gradual, nearleg suporta e farheel sobe com toe ainda tocando atéE04. Alvos ACUMULADOS desde E01, root8px: heel[598.347826,1334.088889],ponta[293.347826,1306.098039]. Conferir E01->E03 e E02->E03,ambos1px,sem incorporar deriva daE02. Mesmos canvas/registro/arma,sem normalizar fontes. Duas chamadas nativas,zeroSpriteCook,custo não informado. Nenhum ciclo16/GIF/jogo/atlasnovo/integração;legado331735bytes e dist58815147bytes preservados.
+
+
+## 2026-10-20 — I-ARTE-FERRAO-PINTADO-DEZESSEIS (descida E03, primeira reprovação)
+
+E03exec-34632206-2933-4e3a-9516-d91361365512 preservada externamente com prompt/auditoria:1077x1460,785235bytes,um corpo,zero secundários>=2 sob trava. Principal abriu: joelho próximo flexiona mais,heel distante sobe,mesma roupa/arma portada e empunhadura. Revisor independente revisao_unidades abriu e julgou apta somente aos gates; escolheu ANTES dos cálculos heelE03[550,1265,100,85],pontaE03[255,1230,135,95],mesmas caixas usadas nos dois gates. E01/E02 e régua humana fixos; bandas alfa128/faixa2 interiores.
+
+Quatro medições sequenciais sob trava reprovaram, com logs externos completos. HeelE03[627,1326.826087]:acumulado E01->E03 residual2.524946260px e vizinho E02->E03 residual2.025477468px. PontaE03[324.5,1299.75]:acumulado2.715783776px e vizinho2.380487057px. Limite1px/escala92/1077/avanço4pxporfase mantidos. Primeira reprovação doID, uma por candidata e não quatro pelos gates. O passe de E02 não comprova continuidade de E03. Proxy geométrico de borda redesenhada,sem medição física/runtime.
+
+Próxima única correção de E03: alvos originais acumulados heel[598.347826,1334.088889] e ponta[293.347826,1306.098039], sem incorporar deriva. Além do prompt, receberá guia VISUAL DIAGNÓSTICO anotando esses alvos sobre cópia própria deE03; script só desenha marcadores, não move/anima/recria anatomia, não altera fonte original e o guia nunca será asset ou referência de estilo. Só a geração nativa pode corrigir a pintura; marcadores não devem aparecer na saída. É mudança de comunicação de alvos, não de limites, poses ou ritmo. Referências continuam somente a própria candidata autorizada,sem terreno/outra unidade.
+
+Três chamadas nativas até aqui,teto17,uma correção disponível,zeroSpriteCook/custo não informado. Sem E04/ciclo16/GIF/captura nova no jogo/atlasnovo/integração. Legado331735bytes e dist58815147bytes preservados.
+
+
+## 2026-10-20 — I-ARTE-FERRAO-PINTADO-DEZESSEIS (encerrado2/2 na descida E03)
+
+Única correção E03exec-931788a0-fffb-433d-9d4f-7b83bd786cf9 preservada externamente com prompt/auditoria:1077x1460,793290bytes,um corpo,zero secundários>=2 sob trava. Recebeu E03 original e cópia própria com crosshairs diagnósticos dos alvos fixos; guia nunca virou asset/referência de estilo e não moveu/recriou anatomia por script. Principal abriu saída; revisor independente abriu correção/recortes e não observou marcadores legíveis, mantendo identidade/remendo/lança portada. Esse ensaio não demonstra que o guia consegue controlar contatos.
+
+Antes dos cálculos, revisor escolheu heelE03-2[550,1265,100,85] mantido e pontaE03-2[250,1230,145,115],ampliando margem inferior da ponta mais baixa, sem incluir outro pé/haste. As mesmas ROIs valeram nos gates acumulado e vizinho; E01/E02/régua humana fixos. Bandas alfa128/faixa2 interiores:heel617..639,ponta292..352.
+
+Quatro medições sequenciais sob trava reprovaram,logs externos completos:heel corrigido[628,1341.826087],acumulado2.617771067px/vizinho2.163275784px; ponta corrigida[322,1321.442623],acumulado2.776431754px/vizinho2.300512372px. Todos scripts/agregado1,limite1/escala92/1077/avanço4px mantidos. Frente à E03antiga,heel mudou+1X e ponta−2.5X, com descida maior; guia não produziu o recuo horizontal restante. Segunda reprovação doID confirmada independentemente,sem E04,novaROI,terceira tentativa ou afrouxamento. Proxy de borda redesenhada sem incerteza física calibrada,não medida física/runtime.
+
+Preservado o passe restrito E01->E02 com dois contatos0.502879226/.476225153px. Ele não salva E03 nem comprova ciclo16/naturalidade. Quatro chamadas nativas no total,teto17,zeroSpriteCook,custo monetário não informado. Fontes/prompts/guia/recortes/relatórios externos preservados. Sem E04a16/demais vistas/atacar-morrer16/ciclo/GIF/captura nova no jogo/atlas novo/integração. Atlas legado331735bytes;dist da última medição58815147bytes. Tabela29:21reprovadas,8pendentes. Próximo priest(Padre),sem reabrir esteID. Semprodução/sim/data/.claude/test-results/main/merge/push. Meta ativa e incompleta. Um commit consolidado de resultado além do aceite prévio.
+Conferência no encerramento do Ferrão: dist medido 58815147 bytes; atlas legado331735bytes; AGENT_STOP ausente na raiz desta worktree.

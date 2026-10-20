@@ -1,0 +1,90 @@
+{
+  "id": "pikeman",
+  "rodada": "unidades16-20261020",
+  "aceite": "f00d0c97",
+  "estado": "reprovada2/2;piloto encerrado,legado preservado",
+  "tentativasReprovadas": 2,
+  "metodo": "Um quadro integral nativo por chamada;pilotoEantesS;nenhum ciclo montado",
+  "referenciaPropria": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/pikeman/base-e.png",
+  "referenciasParciais": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/pikeman/referencias-parciais.json",
+  "chamadas": {
+    "image_gen": 4,
+    "SpriteCook": 0,
+    "tetoPilotoE": 17,
+    "custoMonetario": "nao informado"
+  },
+  "fontes": [
+    {
+      "id": "exec-801c95b4-ecf0-4452-a6e3-1b290557ee22",
+      "arquivo": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/pikeman/quadro-e-01-1.png",
+      "sha256": "8979446dea00597d7125d72b17ff5a4472f1bb38cebb5fee567d31b0820e52db",
+      "bytes": 798092,
+      "quadros": 1,
+      "estado": "apta somente a orientar E02; revisao independente de identidade,contato,porte,camera",
+      "dimensoes": [
+        1077,
+        1460
+      ]
+    },
+    {
+      "id": "exec-23054fc4-4ae4-4230-bfb1-2b20778348d9",
+      "arquivo": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/pikeman/quadro-e-02-1.png",
+      "sha256": "8894d6c912730972a05b814756e02107298c212051c959d54a1bdc28edfcf875",
+      "bytes": 784720,
+      "quadros": 1,
+      "numero": 2,
+      "dimensoes": [
+        1077,
+        1460
+      ],
+      "corpos": 1,
+      "componentesSecundarios": 0,
+      "estado": "apta somente a orientar E03;dois contatos do par passaram no proxy,nao ciclo"
+    },
+    {
+      "id": "exec-34632206-2933-4e3a-9516-d91361365512",
+      "arquivo": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/pikeman/quadro-e-03-1.png",
+      "sha256": "decdcd9673db2b8ea66495633d024f11a7875878a42b895e1cc3785610b2eb50",
+      "bytes": 785235,
+      "quadros": 1,
+      "numero": 3,
+      "dimensoes": [
+        1077,
+        1460
+      ],
+      "corpos": 1,
+      "componentesSecundarios": 0,
+      "estado": "reprovada1/2:E03 falhou acumulado/vizinho nos dois contatos"
+    },
+    {
+      "id": "exec-931788a0-fffb-433d-9d4f-7b83bd786cf9",
+      "arquivo": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/pikeman/quadro-e-03-2.png",
+      "sha256": "cd0370c41258a62025f8cc2df91c6c6babee582bd4daff683f0b3394cf638b21",
+      "bytes": 793290,
+      "quadros": 1,
+      "numero": 3,
+      "dimensoes": [
+        1077,
+        1460
+      ],
+      "corpos": 1,
+      "componentesSecundarios": 0,
+      "estado": "reprovada2/2:E03 falhou quatro gates apos guia diagnostico;parE02 passou isoladamente"
+    }
+  ],
+  "andar16": false,
+  "acoes16": false,
+  "direcoesAptas": [],
+  "atlasNovo": null,
+  "atlasAnteriorBytes": 331735,
+  "padraoPreservado": true,
+  "distUltimoBuildBytes": 58815147,
+  "proximo": "priest;nao reabrir pikeman nesta rodada",
+  "regua": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/pikeman/regua-e01.json",
+  "guiaDiagnostico": {
+    "sha256": "0be22377615fda0df8eb66c544a7c6a9041a8d45a15c56181708981549c6dcff",
+    "resultado": "nao controlou recuo na correcao E03",
+    "arquivo": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/pikeman/guia-diagnostico-alvos-e03.png",
+    "papel": "somente anotacao de alvos sobre copia propria;nao asset ou referencia de estilo"
+  }
+}
