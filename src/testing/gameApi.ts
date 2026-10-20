@@ -45,6 +45,12 @@ export function installGameApi(world: World, camera: THREE.Camera, canvas: HTMLC
       visible: () => [...world.entities.values()].map((e) => ({ id: e.id, kind: e.kind, hp: e.hp, screen: toScreen(e.pos.x, e.pos.y, e.pos.z) })).filter((e) => e.screen.onScreen),
       hud: () => ({ status: world.status, ...world.state }),
       worldToScreen: toScreen,
+      /** Câmera viva (leitura): posição, alvo (raio central × plano y do alvo), azimute/elevação e verticalSpan — o visual-checks compara com a Golden Scene canônica (D-024). */
+      cameraState: () => {
+        const o = camera as THREE.OrthographicCamera, d = new THREE.Vector3(); o.getWorldDirection(d);
+        const y = 0.65, k = (y - o.position.y) / d.y, tgt = o.position.clone().addScaledVector(d, k);
+        return { position: o.position.toArray(), target: tgt.toArray(), verticalSpan: o.top - o.bottom, azimuthDeg: THREE.MathUtils.radToDeg(Math.atan2(o.position.x - tgt.x, o.position.z - tgt.z)), elevationDeg: THREE.MathUtils.radToDeg(Math.asin(-d.y)) };
+      },
       /** Alvo de composição ativo (desktop | mobile) da Golden Scene. */
       target,
       /** Áreas importantes projetadas na tela (retângulo envolvente em px) — usadas pelo visual-checks. */

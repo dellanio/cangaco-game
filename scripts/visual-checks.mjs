@@ -105,7 +105,9 @@ function measure({ framing, modal: modalDeclared, criticalKinds }) {
     const frac = cells ? hit / cells : 0;
     if (a.critical && frac > framing.criticalHudOverlapMaxRatio) fails.push(`área crítica "${a.name}" ${(frac * 100).toFixed(0)}% coberta pelo HUD ou fora da tela (máx ${(framing.criticalHudOverlapMaxRatio * 100).toFixed(0)}%) por ${[...who].slice(0, 3).join(" | ") || "fora da tela"}`);
   }
-  if (!modal && areas.length && gameplayRatio < framing.gameplayMinRatio) fails.push(`[DECISÃO-AD] área de jogo (polígono real do chão 12×10) ${(gameplayRatio * 100).toFixed(0)}% da tela < ${(framing.gameplayMinRatio * 100).toFixed(0)}%`);
+  // D-024: "gameplay ≥72%/≥68%" = fração da tela livre de HUD (1 − hudRatio), par do "HUD ≤18/22%". O polígono do chão vira métrica informativa (polygonRatio), sem mínimo.
+  const screenFreeOfHud = 1 - hudRatio;
+  if (!modal && screenFreeOfHud < framing.gameplayMinRatio) fails.push(`tela livre de HUD ${(screenFreeOfHud * 100).toFixed(0)}% < ${(framing.gameplayMinRatio * 100).toFixed(0)}%`);
   if (hudRatio > framing.hudMaxRatio) fails.push(`HUD ocupa ${(hudRatio * 100).toFixed(0)}% da tela > ${(framing.hudMaxRatio * 100).toFixed(0)}%`);
   // entidades fora da tela ou sob o HUD
   for (const e of g.getEntities()) {
@@ -118,12 +120,34 @@ function measure({ framing, modal: modalDeclared, criticalKinds }) {
   // safe area simulada (mobile): controles interativos não podem ficar no recorte
   const sa = framing.safeArea || { top: 0, bottom: 0 };
   if (sa.top || sa.bottom) for (const el of all.filter((e) => e.matches("button, a, input, [role=button]"))) { const r = el.getBoundingClientRect(); if (r.top < sa.top || r.bottom > vh - sa.bottom) fails.push(`controle na safe area: ${label(el)}`); }
-  return { status: g.getState().status, modal, viewport: [vw, vh], hudRatio: +hudRatio.toFixed(3), gameplayRatio: +gameplayRatio.toFixed(3), polygonRatio: +polygonRatio.toFixed(3), bboxRatioReferenceOnly: +bboxRatio.toFixed(3), areas: areas.map((a) => ({ name: a.name, critical: a.critical, rect: a.rect, hull: a.hull.map((p) => ({ x: Math.round(p.x), y: Math.round(p.y) })) })), fails, warns, textoSobreCena: overScene.slice(0, 30) };
+  const liveCamera = g.player.cameraState?.();
+  return { liveCamera, status: g.getState().status, modal, viewport: [vw, vh], hudRatio: +hudRatio.toFixed(3), gameplayRatio: +screenFreeOfHud.toFixed(3), polygonFreeOfHudRatio: +gameplayRatio.toFixed(3), polygonRatio: +polygonRatio.toFixed(3), bboxRatioReferenceOnly: +bboxRatio.toFixed(3), areas: areas.map((a) => ({ name: a.name, critical: a.critical, rect: a.rect, hull: a.hull.map((p) => ({ x: Math.round(p.x), y: Math.round(p.y) })) })), fails, warns, textoSobreCena: overScene.slice(0, 30) };
 }
 
 const browser = await chromium.launch({ args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] });
-const report = { base, targets: {}, fails: 0, pendingAdDecision: 0 };
-const isPending = (f) => f.startsWith("[DECISÃO-AD]");
+const report = { base, targets: {}, fails: 0, framing: "conforme D-024 (1 − hudRatio; câmeras canônicas travadas)", cameraContract: null };
+// Câmeras canônicas travadas (D-024): o preset em uso tem de ser IDÊNTICO a 30-build/golden-scene/camera.json (arquivo + câmera viva).
+const CANON_PATH = process.env.CANON_CAMERA ?? "../30-build/golden-scene/camera.json";
+const canon = JSON.parse(readFileSync(CANON_PATH, "utf8"));
+const CAM_FIELDS = ["type", "azimuthDeg", "elevationDeg", "verticalSpan", "near", "far", "target", "position", "up", "frustum"];
+const camFileDiffs = [];
+for (const [tn, tt] of Object.entries(canon.targets)) for (const [pn, pp] of Object.entries(tt.presets)) for (const f of CAM_FIELDS) {
+  const a = JSON.stringify(pp[f]), b = JSON.stringify(cam.targets[tn]?.presets?.[pn]?.[f]);
+  if (a !== b) camFileDiffs.push(`golden-scene/camera.json ${tn}/${pn}.${f}: repo ${b} ≠ canônico ${a}`);
+}
+report.cameraContract = { canonical: CANON_PATH, fileDiffs: camFileDiffs, live: [] };
+report.fails += camFileDiffs.length;
+for (const d of camFileDiffs) console.log("   ✗ " + d);
+const near = (a, b, e = 1e-3) => Math.abs(a - b) <= e;
+function liveCameraDiffs(live, tn, pn) {
+  const P = canon.targets[tn].presets[pn], out = [];
+  if (!live) return [`câmera viva ausente (player.cameraState)`];
+  if (!near(live.verticalSpan, P.verticalSpan)) out.push(`verticalSpan ${live.verticalSpan} ≠ ${P.verticalSpan}`);
+  for (let i = 0; i < 3; i++) { if (!near(live.position[i], P.position[i])) out.push(`position[${i}] ${live.position[i]} ≠ ${P.position[i]}`); if (!near(live.target[i], P.target[i])) out.push(`target[${i}] ${live.target[i]} ≠ ${P.target[i]}`); }
+  if (!near(live.azimuthDeg, P.azimuthDeg, 0.01)) out.push(`azimute ${live.azimuthDeg} ≠ ${P.azimuthDeg}`);
+  if (!near(live.elevationDeg, P.elevationDeg, 0.01)) out.push(`elevação ${live.elevationDeg} ≠ ${P.elevationDeg}`);
+  return out;
+}
 for (const t of only) {
   const T = cam.targets[t];
   const mobile = t === "mobile";
@@ -170,12 +194,14 @@ for (const t of only) {
     await page.evaluate(() => window.__game.frame?.freeze());
     await page.screenshot({ path: shot, timeout: 120_000 });
     const r = await page.evaluate(measure, { framing: T.framing, modal: !!st.modal, criticalKinds });
+    for (const d of liveCameraDiffs(r.liveCamera, t, preset)) r.fails.push(`câmera viva ≠ canônica (D-024): ${d}`);
+    report.cameraContract.live.push({ target: t, preset, state: st.name, camera: r.liveCamera });
     r.timeline = log; r.presentationAtShot = await snap(); r.shotAtMs = Date.now() - t0;
     for (const l of log) if (!l.ok) r.fails.push(`critério "${l.step}" não atingido em ${l.waitedMs} ms`);
     for (const e of errors) r.fails.push(`erro de console: ${e.slice(0, 160)}`);
     r.print = shot;
     report.targets[t][`${preset}/${st.name}`] = r;
-    report.fails += r.fails.filter((f) => !isPending(f)).length; report.pendingAdDecision += r.fails.filter(isPending).length;
+    report.fails += r.fails.length;
     console.log(`${t}/${preset}/${st.name}: ${r.fails.length ? "VERMELHO" : "verde"}  jogo ${(r.gameplayRatio * 100).toFixed(0)}%  HUD ${(r.hudRatio * 100).toFixed(0)}%${r.fails.map((f) => "\n   ✗ " + f).join("")}${r.warns.map((w) => "\n   ! " + w).join("")}`);
     await page.close();
   }
@@ -184,8 +210,5 @@ for (const t of only) {
 await browser.close();
 server?.kill();
 writeFileSync("reports/visual-checks.json", JSON.stringify(report, null, 2));
-// [DECISÃO-AD]: o mínimo de "área de jogo" do contrato NÃO foi afrouxado; medido no polígono real ele não fecha com o frustum canônico.
-// Não é falha corrigível aqui (a câmera é do AD). Sem VISUAL_ALLOW_PENDING_AD=1 o script continua vermelho por causa dele.
-const allowPending = process.env.VISUAL_ALLOW_PENDING_AD === "1";
-console.log(report.fails ? `\nVISUAL CHECKS VERMELHO: ${report.fails} falha(s) bloqueante(s)` : report.pendingAdDecision && !allowPending ? `\nVISUAL CHECKS VERMELHO só por decisão pendente do AD: ${report.pendingAdDecision} medição(ões) de área de jogo abaixo do mínimo (polígono real)` : report.pendingAdDecision ? `\nVISUAL CHECKS VERDE exceto ${report.pendingAdDecision} medição(ões) com decisão do AD pendente (VISUAL_ALLOW_PENDING_AD=1)` : "\nVISUAL CHECKS VERDE");
-process.exit(report.fails || (report.pendingAdDecision && !allowPending) ? 1 : 0);
+console.log(report.fails ? `\nVISUAL CHECKS VERMELHO: ${report.fails} falha(s) bloqueante(s)` : `\nVISUAL CHECKS VERDE (estrito, sem flag): 0 falhas; framing conforme D-024`);
+process.exit(report.fails ? 1 : 0);
