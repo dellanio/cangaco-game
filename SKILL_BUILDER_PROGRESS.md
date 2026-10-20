@@ -132,3 +132,5 @@ A09 semeado tentativa1: exec-db9d7561-2462-4b18-80cc-dc0536972021. Original exte
 2026-10-20 Pedreiro cutout: chamada nativa1/6, vista S, fonte pecas-s.png externa em D:/projetos-pessoal/cangaco-game-candidatos/arte/pedreiro-cutout-20261020; SHA256 054EE471ADAF5B079530B929F0460600BD567A082A597762245B71D229F5A02B; identidade aprovada13bfecf9. Pecas4x4; candidata nao homologada. Proximo: inspecao e E/SE.
 
 2026-10-20 Pedreiro cutout: chamada2/6 vista L, fonte externa pecas-l.png, mesmo diretorio; SHA256 DEA59AA29C5B99D32249FCD1C84F3A684FC8CEF6BF709A2DFFB849F13B6249D3. Prompt integral externo prompt-l.txt. Partes sem homologacao. Proximo SE.
+
+2026-10-20 Pedreiro cutout: chamada3/6 vista SE, fonte externa pecas-se.png; SHA256 AA421538CCF6092D9DAD165CD1B877CC9CF91694D8E64D97CF4734EC0A82C90E. Prompts integrais externos prompt-s/l/se.txt. Tres geracoes; restante nao consumido. Proximo: decomposicao por recorte, rig e conferencia16quadros.
