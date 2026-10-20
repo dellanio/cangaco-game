@@ -3195,3 +3195,9 @@ Revisor independente revisao_serf reabriu a correção e escolheu antes do cálc
 Calcanhar próximo corrigido passou: centro[678.5,1187.354167], residual0.911776644px. Ponta distante corrigida: centro[434.5,1158.086207] contra E01[469,1145.886792], delta fonte[-34.5,+12.199414], mundo[+1.109290,+1.022173], residual1.508430119px>1. Script desse contato saiu1. Melhora frente aos2.385505711px anteriores, ainda falha no gate adotado. Segunda reprovação do ID, sem terceira tentativa. Proxy de contorno redesenhado com incerteza física não calibrada; não afirmar deslize real exato no jogo nem reprovação visual absoluta por esse número.
 
 Três chamadas nativas no total, zero SpriteCook, custo monetário não informado. E03a16, demais vistas, atacar/morrer16 não gerados. Nenhum GIF/ciclo16/captura nova no jogo ou integração. Atlas legado400899bytes preservado, nenhum atlas novo; dist medido58815147bytes. Tabela29:17reprovadas,12pendentes. Próximo bowman(Bodoqueiro), sem reabrir Valente nesta rodada. Sem main/merge/push/sim/data/.claude/test-results.
+
+## 2026-10-20 — I-ARTE-BODOQUEIRO-PINTADO-DEZESSEIS (início do Bodoqueiro)
+
+Valente encerrado2/2 em3bb5b4bd, verify:rapido0/43s, tipos/lint/dados verdes, zero testes relacionados a registros; revisão independente confirmou os dois contatos e o encerramento no proxy. Próximo bowman(Bodoqueiro), sem reabrir IDs encerrados. Base própria original-1/SHA2ac696ee conferida e aberta: bigode/gibão/lenço/faixa/calça/botas próprios e bodoque de madeira com cordas/bolsa, segurado por ambas as mãos. Equipamento não deve virar arco de flechas por analogia ao id. Sem chapéu.
+
+Aceite próprio escrito antes de nova derivação/geração, mesmo teto17/duas reprovações e gate1px com ambos os apoios; braços ocupados não recebem contrabalanço livre inventado. Nenhuma arte/derivação nova desteID ainda. Fontes externas; nenhuma produção/render/manifesto alterada. AGENT_STOP ausente; dist58815147bytes.
