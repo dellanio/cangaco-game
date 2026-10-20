@@ -3060,3 +3060,9 @@ Hipótese para próximo ensaio,não método validado:mesmo quatro intermediário
 Ferreiro encerrado em3dfdeed1; verify:rapido saiu0em47s, tipos/lint/dados verdes, zero testes relacionados a registros. Próximo recruit: fonte própria original-1 e SHA ea7d3286 conferidos e imagem aberta. Jovem sem barba, camisa azul acinzentada, lenço/faixa vermelhos, calça clara, botas e mãos livres. Nada novo gerado ou derivado ainda.
 
 Aceite próprio para ensaio de um quadro integral nativo por chamada, com edição local do anterior e referência parcial própria. Teto frontal17chamadas corresponde a16quadros mais uma correção; permanecem máximo2porquadro e2reprovaçõesID, mesmos portões e legado preservado. Hipótese de melhor controle local ainda não validada. Nenhum sprite ou código de produção alterado.
+
+## 2026-10-20 — I-ARTE-APRENDIZ-PINTADO-DEZESSEIS (primeiro quadro integral)
+
+Aceite d45e05a0 antes das derivações/arte. Própria fonte ea7d3286 conferida; primeira figura termina x392, seguinte começa x501. Frente isolada x0..446/padding724quadrado492644bytes com guarda alfa128. Referências rígidas próprias de torso e bota, caixas e hashes externos em recruit/referencias-parciais.json; todas abertas antes da geração. Nenhuma outra unidade enviada ou anatomia montada.
+
+Quadro01 tentativa1 exec-df11a587-9d67-48d6-aa20-4e093d0f0329, fonte/prompt/auditoria externos. Gerador devolveu1254x1254, não1024pedido; mesmo canvas real deverá ser mantido nos próximos, sem redimensionar cada corpo. Auditoria sob trava:776214bytes,1corpo,zero componentes secundários>=2. Principal abriu: pé à esquerda da tela avançado, oposto recuado, braço oposto à frente; identidade sem chapéu e mãos livres. Contato de calcanhar e porte/pernas devem ser conferidos pelo revisor solicitado. Um quadro não comprova animação ou continuidade. Uma chamada nativa de teto17,zeroSpriteCook,custo não informado. Nada integrado;nenhumGIF/atlasnovo/jogo.

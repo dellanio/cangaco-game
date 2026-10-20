@@ -1,0 +1,34 @@
+{
+  "id": "recruit",
+  "rodada": "unidades16-20261020",
+  "aceite": "d45e05a0",
+  "estado": "candidata parcial;um quadro aguardando revisao",
+  "tentativasReprovadas": 0,
+  "metodo": "Um quadro integral nativo por chamada;nenhum ciclo montado",
+  "referenciaPropria": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/recruit/base-s.png",
+  "referenciasParciais": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/recruit/referencias-parciais.json",
+  "chamadas": {
+    "image_gen": 1,
+    "SpriteCook": 0,
+    "tetoFrontal": 17,
+    "custoMonetario": "nao informado"
+  },
+  "fontes": [
+    {
+      "id": "exec-df11a587-9d67-48d6-aa20-4e093d0f0329",
+      "arquivo": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/recruit/quadro-01-1.png",
+      "sha256": "449cdf996516c2c4764f796f57765107bbb3524cea1071acbce0bedc15251b06",
+      "bytes": 776214,
+      "quadros": 1,
+      "estado": "aguardando revisao de identidade/porte/contato;nao animacao"
+    }
+  ],
+  "andar16": false,
+  "acoes16": false,
+  "direcoesAptas": [],
+  "atlasNovo": null,
+  "atlasAnteriorBytes": 225079,
+  "padraoPreservado": true,
+  "distUltimoBuildBytes": 58815147,
+  "proximo": "revisao quadro01"
+}
