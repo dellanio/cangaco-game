@@ -3111,3 +3111,9 @@ Principal e revisao_serf abriram fonte/recortes;pose isolada E02 permanece apare
 Limite da evidência:proxy da borda de sola redesenhada,não o mesmo ponto material;sem margem de incerteza física demonstrada e sem captura runtime. Não comprova bug no renderer nem nos sprites legados,não é ciclo16/naturalidade aprovada. O erro inicial de pedir apoio imóvel no canvas foi do planejamento;parecer estático anterior continua distinto. A experiência de um quadro por chamada conseguiu uma recepção corporal coerente no perfil,mas não compensou suficientemente a locomoção no modelo escolhido.
 
 Registro pequeno/tabela29 atualizados:15reprovadas,14pendentes. NenhumGIF/jogo/atlasnovo;atlas atual235509bytes preservado. Dist novamente medido58815147bytes,AGENT_STOP ausente nas duas raízes,git diff main dos caminhosprodução/sim/data/render/manifesto/sprites/test-results/.claude vazio nesta conferência. Semmerge/push/main. Próximo axe_fighter(Cabra de Gibão),sem reabrir esteID.
+
+## 2026-10-20 — I-ARTE-GIBAO-PINTADO-DEZESSEIS (início do Cabra de Gibão)
+
+Cabra encerrado emeb7918fb;verify:rapido0/49s,tipos/lint/dados verdes,zero testes relacionados a registros. Próximo axe_fighter(Cabra de Gibão): próprio original-1/SHA41ba4c31 conferidos e original aberto. Gibão castanho costurado,bigode,calça oliva e facão próprios,semchapéu. Não trocar facão por machado só por causa do id neutro.
+
+Aceite próprio incorpora apoio no mundo desde o primeiro par:pilotoEum quadro integral por chamada,1tile/ciclo16,escala comum92/alturaE01,contato recua4/escala na fonte a cada fase,sem normalizar PNGs ou escolher ritmo depois para passar. Teto17e2reprovaçõesID preservados,todos os portões e cinco vistas continuam exigidos. Não há novas derivações/gerações desteIDainda;produção intacta. O método de quadro único ainda não entregou um ciclo16 válido.
