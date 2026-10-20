@@ -1,0 +1,69 @@
+{
+  "id": "priest",
+  "rodada": "unidades16-20261020",
+  "aceite": "89bbe834",
+  "estado": "encerrada por duas reprovacoes;nenhum ciclo16",
+  "tentativasReprovadas": 2,
+  "metodo": "Um quadro integral nativo por chamada;pilotoEantesS;nenhum ciclo montado",
+  "referenciaPropria": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/priest/base-e.png",
+  "referenciasParciais": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/priest/referencias-parciais.json",
+  "chamadas": {
+    "image_gen": 3,
+    "SpriteCook": 0,
+    "tetoPilotoE": 17,
+    "custoMonetario": "nao informado"
+  },
+  "fontes": [
+    {
+      "id": "exec-41795340-5890-4b67-a730-3357da72f6e2",
+      "arquivo": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/priest/quadro-e-01-1.png",
+      "sha256": "138b0b36b3d72ff2ac75857d3bb8a463a1df9d067501689924991c3407fb52b5",
+      "bytes": 783805,
+      "quadros": 1,
+      "estado": "apta somente a orientar E02;dois blocos dos sapatos identificaveis sob batina",
+      "dimensoes": [
+        1254,
+        1254
+      ]
+    },
+    {
+      "id": "exec-2447ed4e-b058-418a-895c-0f26d70a2774",
+      "arquivo": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/priest/quadro-e-02-1.png",
+      "sha256": "ee1d358b159c72cd1a5a8525726ccf7e637fc1ed0af7c785b4d5ee0993827808",
+      "bytes": 761068,
+      "quadros": 1,
+      "numero": 2,
+      "dimensoes": [
+        1254,
+        1254
+      ],
+      "corpos": 1,
+      "componentesSecundarios": 0,
+      "estado": "reprovada: calcanhar3.6184891408196775px e ponta3.475545023340589px acima de1px;proxy de borda"
+    },
+    {
+      "id": "exec-d2040b08-aa81-4c35-8dc9-249ca9f7c3f5",
+      "arquivo": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/priest/quadro-e-02-2.png",
+      "sha256": "acb437556a893afadb8b1c4054da7e37a0a02e9e92a1a36c44cf907e1588ca0b",
+      "bytes": 786975,
+      "quadros": 1,
+      "numero": 2,
+      "dimensoes": [
+        1254,
+        1254
+      ],
+      "corpos": 1,
+      "componentesSecundarios": 0,
+      "estado": "reprovada: calcanhar2.7040386349945433px e ponta1.3355172640527235px acima de1px"
+    }
+  ],
+  "andar16": false,
+  "acoes16": false,
+  "direcoesAptas": [],
+  "atlasNovo": null,
+  "atlasAnteriorBytes": 203287,
+  "padraoPreservado": true,
+  "distUltimoBuildBytes": 58815147,
+  "proximo": "rebel;nao reabrir priest nesta rodada",
+  "regua": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/priest/regua-e01.json"
+}
