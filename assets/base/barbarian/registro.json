@@ -1,0 +1,65 @@
+{
+  "id": "barbarian",
+  "rodada": "unidades16-20261020",
+  "aceite": "d100493b",
+  "estado": "encerrada por duas reprovacoes;nenhum ciclo16",
+  "tentativasReprovadas": 2,
+  "metodo": "Um quadro integral nativo por chamada;pilotoEantesS;nenhum ciclo montado",
+  "referenciaPropria": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/barbarian/base-e.png",
+  "referenciasParciais": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/barbarian/referencias-parciais.json",
+  "chamadas": {
+    "image_gen": 3,
+    "SpriteCook": 0,
+    "tetoPilotoE": 17,
+    "custoMonetario": "nao informado"
+  },
+  "fontes": [
+    {
+      "id": "exec-85318f5e-b734-45e8-9d0e-fcfa2637b820",
+      "arquivo": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/barbarian/quadro-e-01-1.png",
+      "sha256": "cbf891ab9ba9e1c45358989756892ec908f6efa3c22f36f888f7b9dc1e5fbc85",
+      "bytes": 892444,
+      "quadros": 1,
+      "estado": "revisao independente apta somente a orientarE02"
+    },
+    {
+      "id": "exec-3abdc4c6-889e-4082-afe0-6ced73c61649",
+      "arquivo": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/barbarian/quadro-e-02-1.png",
+      "sha256": "a43d981b880729dfd3116302530d907d97ae74e41ed33d8747327de1907a8e50",
+      "bytes": 896482,
+      "quadros": 1,
+      "numero": 2,
+      "dimensoes": [
+        1254,
+        1254
+      ],
+      "corpos": 1,
+      "componentesSecundarios": 0,
+      "estado": "reprovada heel3.97388596556113px/ponta3.67540414934029px;guia nao controlou apoios"
+    },
+    {
+      "id": "exec-31a6ed54-b357-4ca5-b57f-df387bb5e940",
+      "arquivo": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/barbarian/quadro-e-02-2.png",
+      "sha256": "8a438d04f02e68be377da4820bfd07e5354cc8edf64cf670d96473451e618200",
+      "bytes": 896686,
+      "quadros": 1,
+      "numero": 2,
+      "dimensoes": [
+        1254,
+        1254
+      ],
+      "corpos": 1,
+      "componentesSecundarios": 0,
+      "estado": "reprovada heel1.8404204166033px/ponta3.55684326466243px acima1"
+    }
+  ],
+  "andar16": false,
+  "acoes16": false,
+  "direcoesAptas": [],
+  "atlasNovo": null,
+  "atlasAnteriorBytes": 498275,
+  "padraoPreservado": true,
+  "distUltimoBuildBytes": 58815147,
+  "proximo": "warrior;nao reabrir barbarian nesta rodada",
+  "regua": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/barbarian/regua-e01.json"
+}

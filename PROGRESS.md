@@ -3438,3 +3438,18 @@ Umachamada pilotoE mais1identidade anterior,total2nativas/zeroSpriteCook/custo n
 ## Perguntas em aberto
 
 Emboscador: o aceite exige altura coroa→sola observável separada do chapéu,mas a coroa está oculta. Transferi-la de outra imagem seria inferência. Interpretação conservadora:não alegar escala humana92certificada,não fabricar medida ou enfraquecer guarda;não iniciarE02com régua inventada. Preservar piloto como candidata estática e seguir Bruto do Mato,como a meta manda em dúvida de arte. Esta pendência mantém a caminhada16 doIDincompleta;uma frente com chapéu não é uma animação entregue.
+
+## 2026-10-20 — I-ARTE-BRUTO-PINTADO-DEZESSEIS (piloto em revisão)
+
+Aceited100493b antes da arte,verify:rapido0/39s. Homologação própria de repouso e fonteSHA363550509871e85782c46f4380c3658a24cfb99d7e93387d1c7e6cdd0ee58225 lidas/conferidas;original aberto,recorte rígidoE[940,0,360,724]/padding724 guardado sem corte alfa128. E01exec-85318f5e-b734-45e8-9d0e-fcfa2637b820,1254x1254/892444bytes/umcorpo/zero secundarios;principal e revisor abriram. Coroa observável,porte robusto/porrete2mãos/cabeça descoberta mantidos. Bbox humano independente antes do cálculo[317,56,955,1176],altura1121;ROIsheel[655,1100,105,85]/ponta[430,995,140,85]. Régua sobtrava0:escala92/1121,recuo48.7391304347826;heel[732.5,1168.277778]->alvo[683.760870,1168.277778];ponta[482,1057.734694]->alvo[433.260870,1057.734694]. Bandas715..750/458..506 interiores. Proxy de borda redesenhada,não ponto material/runtime.
+
+Guia diagnóstico externo anotou SOMENTE alvos com duascruzes sobre cópia da E01,sem mover/criar anatomia;fonte limpa inalterada. Principal abriu e enviou fonte+guia próprios a E02exec-3abdc4c6-889e-4082-afe0-6ced73c61649,preservada externamente:1254x1254/896482bytes/umcorpo/zero secundarios. Principal não observou marcas;revisão e medição pendentes. Guia não é técnica comprovada nem asset final. Duas chamadas nativas/zeroSpriteCook/custo não informado;zero reprovações contabilizadas até o parecer. Fontes/prompts/auditorias externos. Nenhum ciclo16/GIF/captura no jogo/atlas novo/integração.
+
+
+### Bruto E02 primeira reprovacao
+Revisao independente nao observou marcadores e selecionou heel[655,1100,105,85]/ponta[385,1035,140,85] antes do calculo. Bandas715..749/423..477 interiores. Heel3.97388596556113px/ponta3.67540414934029px,ambos saida1/limite1/agregado1. Guia anotado nao produziu recuo49px:heel moveu-.5X e ponta-32X comdescida41.5Y. Primeira reprovacao,unica correcao disponivel;nao afrouxar nem promover guia como tecnica comprovada.
+
+
+## 2026-10-20 — I-ARTE-BRUTO-PINTADO-DEZESSEIS (encerrado2/2)
+Unica correcaoE02exec-31a6ed54-b357-4ca5-b57f-df387bb5e940 preservada externamente com prompt/hash/auditoria:1254x1254/896686bytes/umcorpo/zero secundarios alfa128. Principal/revisor abriram;identidade/porte/porrete2maos mantidos. Revisor selecionou antes do calculo heel[625,1105,110,85]/ponta[385,1035,140,85],bandas694..718/426..473interiores. Medidor sobtrava:heel1.8404204166033px/ponta3.55684326466243px,ambos saida1/agregado1/limite1;regua92/1121/recuo48.7391304347826 fixos. Segunda reprovacao,semE03,novaROIoucorrecao. Guiaanotado da primeira tentativa nao controlou os apoios;correcao limpa tambem nao atingiu ambos. Proxy de borda redesenhada sem incerteza fisica calibrada,nao ponto material/runtime.
+Tres chamadas nativas/zeroSpriteCook,custo nao informado;fontes/prompts/guia/medidas externos. SemE03a16/demaisvistas/atacar-morrer16/GIF/capturas no jogo/atlas novo/integração. Atlaslegado498275bytes;dist58815147bytes. Tabela29:24reprovadas,1candidataestatica(rogue),4pendentes. Proximowarrior(Jagunco),semreabriresteID. Semproducao/sim/data/.claude/test-results/main/merge/push.
