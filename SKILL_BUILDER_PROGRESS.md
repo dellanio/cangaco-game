@@ -128,3 +128,16 @@ A09 verde tentativa1: exec-0e3ea8d5-98ad-4aca-8900-426c9ca62b47. Original extern
 A09 muda tentativa1: exec-71dc8a0f-1456-40f2-a9cc-241df9e07610. Original externo corn-crescimento/muda-original.png. Referência: verde-original limpa desta geração. Prompt: mesmos cinco locais de semeadura e mesma câmera/paleta/pincelada, apenas duas ou três folhas curtas por planta, sem espigas/tasséis/chão, menor altura real (não encolher madura); luz superior/sul, fundo transparente. Candidata sem validação/homologação; próxima geração semeado, depois derivação e medidas.
 
 A09 semeado tentativa1: exec-db9d7561-2462-4b18-80cc-dc0536972021. Original externo corn-crescimento/semeado-original.png. Referência muda-original limpa. Prompt: cinco marcas locais de semeadura, pequenas covas com grãos ocre e migalhas de terra, sem plantas e sem quadrado de chão; composição larga/baixa, luz superior sul, transparência entre marcas. Próximo: redução/validador/revisão, sem instalar candidata reprovada.
+
+
+# Controle da arte — codex-fase2
+
+2026-10-20: gerada uma candidata de base parada do serf em cinco vistas canonicas. Identidade do serf atual de producao; acabamento do laborer SpriteCook pintado. Uma chamada nativa image_gen, nenhum credito SpriteCook.
+
+Pasta externa: D:/projetos-pessoal/cangaco-game-candidatos/arte/hand-painted-fase2/serf/
+Leia AVALIACAO.md, prompt-v1.txt, audit-current.json e validacao-candidata-v1.json. Abra previa-serf-v1.html para comparar tamanho real.
+Bruto: serf-parado-cinco-vistas-v1.png, SHA256 8c0f1fc1bc2a0772d7f5fc880c054710c0b94ca07fc7e48a6b91d5a09f45828d.
+Status: candidata; nao homologada; nao integrada. Nao houve alteracao de sprites de producao ou simulacao. Nao foram geradas animacoes. Proximo passo: homologar a base e entao definir aceite para animacoes e integracao. Sem autorizacao para nova chamada nesta etapa. Nao reciclar a candidata como referencia aprovada antes do aceite do operador.
+Revisao independente concluida: apta para aprovacao visual da base parada; detalhes e limites em REVISAO-INDEPENDENTE.md na pasta externa. Animacao e implantacao permanecem pendentes.
+
+Lenhador 16 quadros — base/cinco: D:/projetos-pessoal/cangaco-game-candidatos/arte/hand-painted-fase2/woodcutter/base-cinco-v1.png SHA256 c23729b57971f9147057f4a6fecc4a24609d249c9fb89ef1718807513999b8e3; prompt D:/projetos-pessoal/cangaco-game-candidatos/arte/hand-painted-fase2/woodcutter/base-cinco-prompt.txt; chamada 1/11; candidata sem homologacao. Proximo: revisar layout e medidas antes de avancar.
