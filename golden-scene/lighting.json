@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "background": "#C9974B",
+  "fog": null,
+  "outputColorSpace": "SRGBColorSpace",
+  "toneMapping": "ACESFilmicToneMapping",
+  "exposure": 1.15,
+  "ambient": {
+    "color": "#EDE3D0",
+    "intensity": 0.16
+  },
+  "hemisphere": {
+    "sky": "#F1E7D3",
+    "ground": "#6D3525",
+    "intensity": 0.6
+  },
+  "key": {
+    "type": "directional",
+    "offsetFromSceneTarget": [
+      0,
+      12,
+      5
+    ],
+    "color": "#FFF2D9",
+    "intensity": 2.2,
+    "castShadow": true,
+    "shadow": {
+      "mapSize": {
+        "desktop": 1024,
+        "mobile": 512
+      },
+      "normalBias": 0.035,
+      "bias": -0.0002,
+      "near": 0.1,
+      "far": 35,
+      "bounds": [
+        -10,
+        10,
+        -10,
+        10
+      ]
+    }
+  },
+  "fill": {
+    "intensity": 0,
+    "castShadow": false
+  },
+  "contactShadow": {
+    "opacity": 0.24,
+    "maxRadius": 0.28,
+    "source": "uma sombra curta, não duplicar com blobopaco"
+  },
+  "ssao": {
+    "desktop": false,
+    "mobile": false
+  },
+  "grading": {
+    "contrast": 1,
+    "saturation": 1,
+    "temperatureShift": 0,
+    "vignette": 0,
+    "bloom": 0
+  },
+  "notes": "Luz superior/sul sem componente leste-oeste conforme revisão atual; não herdar luz lateral antiga dos PNG. | Slice (D-019): exposição 1.0→1.15 e hemisférica 0.45→0.6 afinadas no print (paredes verticais recebiam só ~38% da luz-chave a 67° de elevação; calça/botas liam como preto). Albedo intocado; AD revisa."
+}

@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "unit": "tile lógico",
+  "oneUnitEqualsMeters": null,
+  "oneUnitEqualsTiles": 1,
+  "sourceTilePx": 64,
+  "sourceHumanAlphaPx": 73,
+  "geometricHumanHeight": 2.25,
+  "pivot": "base-centro",
+  "front": "+Z",
+  "up": "+Y",
+  "relativeTolerance": 0.05,
+  "roles": {
+    "axe_fighter": {
+      "height": 2.25,
+      "headHeight": 0.4,
+      "shoulderWidth": 0.83,
+      "hatWidth": 0.99
+    },
+    "rebel": {
+      "height": 2.25,
+      "headHeight": 0.4,
+      "shoulderWidth": 0.83,
+      "hatWidth": 1.05
+    },
+    "mandacaru": {
+      "height": 3.375
+    },
+    "juazeiro": {
+      "height": 5.85
+    },
+    "termite_mound": {
+      "height": 0.945
+    },
+    "flat_slab": {
+      "height": 0.225
+    },
+    "ox_bones": {
+      "height": 0.18
+    }
+  },
+  "measurementStatus": "Estatura3D e profundidade inferidas. Medir projeção no slice, não tratar silhueta PNG como metro."
+}

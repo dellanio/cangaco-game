@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "mode": "POC",
+  "status": "targets-not-measured",
+  "scope": "one-scene-procedural-3d-spike",
+  "source": "20-spec/GDD-SPIKE.md",
+  "plannedValidationOnly": true,
+  "matchesExecutedThisCard": 0,
+  "optionalBatch": {"matches": 1000, "seedMin": 1, "seedMax": 1000, "wallClockSecondsPerMatchMax": 60, "requiresActualBuilderSimulation": true},
+  "targets": {
+    "firstInputSeconds": {"min": 0, "max": 5},
+    "firstOrderFeedbackFrames": {"min": 0, "max": 1},
+    "firstCommandSimulationLatencyMs": {"min": 0, "max": 100},
+    "referenceApproachSeconds": {"value": 3.2, "route": [[3,5],[4,5],[5,5],[6,5],[7,5]], "terrain": "sand"},
+    "sceneAttemptSeconds": {"min": 15, "max": 30, "informationalNotForcedTimeout": true},
+    "restartMs": {"min": 0, "exclusiveMax": 3000},
+    "initialIdleSeconds": {"min": 0, "max": 5, "excludesAutomaticCombatObservation": true},
+    "meaningfulOrdersFirst30Seconds": {"min": 2, "max": 6, "countsRepeatedAttackSpam": false},
+    "fps3d": {"min": 50, "requiresDeviceAndViewportEvidence": true},
+    "simulationDeathsRemoveImmediately": true,
+    "combatFrontHitChance": {"playerToEnemy": 0.35, "enemyToPlayer": 0.125}
+  },
+  "policies": [
+    {"id": "idle", "definition": "No commands. Both sentries remain apart at initial positions; contact retaliation is never disabled.", "expectedOutcome": "stalemate-at-spawn", "winRateTarget": null, "mustLose": false},
+    {"id": "random", "definition": "Each 10 ticks choose a seeded valid floor destination or AttackUnit; never command enemy.", "winRateTarget": {"min": 0, "max": 1}},
+    {"id": "greedy", "definition": "Attack enemy once at tick 10; maintain engagement without repeated clicks.", "winRateTarget": {"min": 0.7, "max": 1}, "informationalOnlyUntilMeasured": true},
+    {"id": "march-contact", "definition": "At tick 10 march to a free neighboring tile of the enemy, then issue no commands; auto retaliation must start.", "winRateTarget": null, "checks": ["contact-engagement", "same-combat-values-as-explicit-attack"]}
+  ],
+  "exceptions": [
+    "Idle must lose is not applicable to this spike: a stationary enemy starts at distance and source permits automatic retaliation. Changing that would break fidelity.",
+    "No economy, wave curve or dominant-strategy audit for a fixed one-unit duel.",
+    "A thousand-match batch is a downstream optional diagnostic, not executed or scheduled here; do not substitute a toy model for the real build.",
+    "Human/notebook testing is not scheduled by this card. Only explicitly authorized local spike verification may occur downstream."
+  ]
+}

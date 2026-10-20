@@ -1,0 +1,38 @@
+/* HUD papel/tinta de cordel (ART-BIBLE B10/B11). Cores vêm de golden-scene/materials.json via variáveis --paper/--ink/--player/--enemy (main.ts). */
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--sand, #C9974B); color: var(--ink, #30251F); font: 16px/1.35 system-ui, sans-serif; overflow: hidden; touch-action: none; user-select: none; }
+#app { position: fixed; inset: 0; }
+#game { width: 100%; height: 100%; display: block; }
+#hud { position: absolute; inset: 0; pointer-events: none; }
+.paper { background: var(--paper); color: var(--ink); border: 2px solid var(--ink); outline: 1px solid var(--ink); outline-offset: -5px; border-radius: 3px 7px 4px 6px / 6px 3px 7px 4px; box-shadow: 0 2px 0 var(--ink); }
+.hud-top { position: absolute; top: max(8px, env(safe-area-inset-top), var(--sat, 0px)); left: 12px; right: 12px; display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.plate { pointer-events: auto; cursor: pointer; display: flex; flex-direction: column; justify-content: center; gap: 3px; min-height: 40px; padding: 3px 12px 3px 16px; position: relative; font: inherit; text-align: left; transition: transform .1s ease-out; }
+.plate:active { transform: translateY(1px); }
+.plate .name { font: 700 16px/1.1 Georgia, "Times New Roman", serif; letter-spacing: .01em; white-space: nowrap; }
+.plate::before { content: ""; position: absolute; left: 5px; top: 6px; bottom: 6px; width: 5px; background: var(--side); border-radius: 1px; }
+.plate.is-selected { transform: translateY(2px); box-shadow: 0 0 0 var(--ink); }
+.plate--enemy { align-items: flex-end; text-align: right; padding: 3px 16px 3px 12px; }
+.plate--enemy::before { left: auto; right: 5px; }
+.wordmark { display: none; padding: 4px 22px 2px; font: 700 28px/1.1 Georgia, "Times New Roman", serif; letter-spacing: .08em; pointer-events: none; }
+.pips { display: flex; gap: 3px; }
+.pip { width: 11px; height: 8px; border: 1.5px solid var(--ink); background: var(--paper); border-radius: 1px; }
+.pip.on { background: var(--side); }
+.tag { position: absolute; left: 0; top: 0; display: flex; padding: 3px 4px; gap: 2px; background: var(--paper); border: 1.5px solid var(--ink); border-radius: 2px 5px 3px 4px; will-change: transform; }
+.tag .pip { width: 7px; height: 6px; border-width: 1px; }
+.hud-bottom { position: absolute; left: 12px; right: 12px; bottom: max(8px, env(safe-area-inset-bottom), var(--sab, 0px)); display: flex; align-items: center; justify-content: center; gap: 8px; }
+.cmd { pointer-events: auto; cursor: pointer; min-width: 44px; min-height: 44px; padding: 8px 16px; font: 700 16px/1.35 system-ui, sans-serif; transition: transform .1s ease-out; }
+.cmd:hover { background: var(--sand); }
+.cmd:active { transform: translateY(1px); box-shadow: 0 0 0 var(--ink); }
+.hint { display: none; position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%); white-space: nowrap; padding: 4px 12px; background: var(--paper); border-radius: 3px; opacity: .92; }
+.band { position: absolute; left: 12px; right: 12px; bottom: max(8px, env(safe-area-inset-bottom), var(--sab, 0px)); display: none; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 8px 6px 18px; min-height: 52px; }
+.band.show { display: flex; }
+.band h1 { margin: 0; font: 700 24px/1.1 Georgia, "Times New Roman", serif; }
+.hud-bottom.hidden { display: none; }
+.perf { position: absolute; left: 10px; top: 80px; font: 12px/1.35 ui-monospace, monospace; background: rgba(0,0,0,.65); color: #fff; padding: 8px 10px; border-radius: 8px; white-space: pre; }
+@media (min-width: 700px) {
+  .plate { min-height: 48px; }
+  .wordmark { display: block; }
+  .hint { display: block; font: italic 14px/1.35 Georgia, serif; }
+  .band h1 { font-size: 28px; }
+}
+@media (prefers-reduced-motion: reduce) { .plate, .cmd { transition: none; } }

@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "targets": {
+    "desktop": {
+      "fpsP50Min": 50,
+      "frameTimeP95MsMax": 25,
+      "frameTimeP99MsMax": 40,
+      "drawCallsMax": 80,
+      "trianglesMax": 40000,
+      "textureMemoryMiBMax": 16,
+      "loadSecondsMax": 3,
+      "initialBundleGzipKiBMax": 700
+    },
+    "mobile": {
+      "fpsP50Min": 50,
+      "frameTimeP95MsMax": 25,
+      "frameTimeP99MsMax": 40,
+      "drawCallsMax": 55,
+      "trianglesMax": 25000,
+      "textureMemoryMiBMax": 8,
+      "loadSecondsMax": 4,
+      "initialBundleGzipKiBMax": 700
+    }
+  },
+  "measurement": {
+    "durationSeconds": 30,
+    "warmupSeconds": 5,
+    "requiredContext": [
+      "device",
+      "browser",
+      "viewport",
+      "dpr",
+      "gpu_renderer"
+    ],
+    "mode": "duelo+movimento repetido"
+  },
+  "status": "metas não medidas, mobile é viewport até registrar aparelho real",
+  "fallbackOrder": [
+    "desligar SSAO se alguém ativou",
+    "reduzir texturas secundárias128",
+    "instanciar cactos/mergeprops",
+    "reduzir copa secundária",
+    "nunca remover chapéu,facão ou alterar sim"
+  ],
+  "changesRequire": "ADR se afrouxar"
+}

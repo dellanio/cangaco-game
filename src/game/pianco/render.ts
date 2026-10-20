@@ -1,0 +1,53 @@
+import * as THREE from "three";
+import type { GameRender, KeyArea } from "../../render/types";
+import type { Command } from "../../sim/types";
+import cam from "../../../golden-scene/camera.json";
+import { mergeStaticContactShadows } from "../../render/contact";
+import { flatSlab, ground, groundDetail, juazeiro, mandacaru, oxBones, termiteMound } from "./props";
+
+type Target = "desktop" | "mobile";
+/** Posições em tiles (SET-DRESSING.md). Mobile reenquadra dentro do recorte do frustum (camera.json density): 2 mandacarus, 1 copa, 3 props. */
+const DRESS: Record<Target, { juazeiro: [number, number][]; mandacaru: [number, number][]; flat_slab: [number, number]; ox_bones: [number, number]; termite_mound: [number, number] }> = {
+  desktop: { juazeiro: [[0, 7], [9, 1]], mandacaru: [[3, 1], [11, 2], [1, 9]], flat_slab: [3, 8], ox_bones: [8, 8], termite_mound: [10, 8] },
+  mobile: { juazeiro: [[0, 2]], mandacaru: [[3, 1], [6, 1]], flat_slab: [4, 8], ox_bones: [8, 8], termite_mound: [10, 8] },
+};
+export const MAP = { w: 12, h: 10 };
+const jitter = (i: number) => ({ s: [0.9, 1, 1.1][i % 3], r: [-8, 0, 11][(i + 1) % 3] * (Math.PI / 180) });
+
+let swayTargets: THREE.Object3D[] = [];
+export function sway(t: number, reduced: boolean): void {
+  const a = reduced ? 0 : (1 * Math.PI) / 180;
+  swayTargets.forEach((o, i) => { o.rotation.z = Math.sin((t / 4) * Math.PI * 2 + i * 1.7) * a; });
+}
+
+export const pianco3dRender: GameRender = {
+  buildWorld(scene, ctx) {
+    const target: Target = ctx?.target ?? "desktop";
+    const D = DRESS[target];
+    scene.add(ground(5.5, 4.5, 36, target === "mobile"));
+    scene.add(groundDetail(3, target === "mobile"));
+    swayTargets = [];
+    D.juazeiro.forEach(([x, z], i) => { const t = juazeiro(i + 1); t.position.set(x, 0, z); t.rotation.y = i * 1.9; scene.add(t); t.traverse((o) => { if (o.userData.sway) swayTargets.push(o); }); });
+    D.mandacaru.forEach(([x, z], i) => { const m = mandacaru(i + 2); const j = jitter(i); m.position.set(x, 0, z); m.scale.setScalar(j.s); m.rotation.y = j.r; scene.add(m); });
+    for (const [make, key] of [[flatSlab, "flat_slab"], [oxBones, "ox_bones"], [termiteMound, "termite_mound"]] as const) {
+      const [x, z] = D[key]; const o = make(); o.position.set(x, 0, z); scene.add(o);
+    }
+    mergeStaticContactShadows(scene);
+  },
+  createView: () => null, // personagens e cadáveres são geridos por PiancoViews
+  pickable: (kind) => kind === "axe_fighter" || kind === "rebel",
+  commandForTap(id, point): Command | null {
+    void id; void point;
+    return null; // mapeado em main.ts (precisa de seleção + botão do mouse)
+  },
+  keyAreas(): KeyArea[] {
+    // Área de jogo = chão jogável do mapa 12×10 + 6 tiles de borda visível (a clareira continua em terreno/tufos, HERO-SHOT 6).
+    const m = 6;
+    const pts = [[-0.5 - m, -0.5 - m], [MAP.w - 0.5 + m, -0.5 - m], [MAP.w - 0.5 + m, MAP.h - 0.5 + m], [-0.5 - m, MAP.h - 0.5 + m]].map(([x, z]) => new THREE.Vector3(x, 0, z));
+    return [{ name: "campo", critical: false, points: pts }];
+  },
+};
+
+/** Áreas críticas dinâmicas (pés dos combatentes) — usadas pelo gameApi via unitAreas. */
+export const footprint = (x: number, z: number): THREE.Vector3[] => [new THREE.Vector3(x - 0.5, 0, z - 0.5), new THREE.Vector3(x + 0.5, 0, z + 0.5)];
+export const targetOf = (name: string): keyof typeof cam.targets => (name === "mobile" ? "mobile" : "desktop");

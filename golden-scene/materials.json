@@ -1,0 +1,118 @@
+{
+  "version": 1,
+  "shader": "MeshStandardMaterial ou ShaderMaterial equivalente com luz compartilhada",
+  "roles": {
+    "paper": "#EDE3D0",
+    "ink": "#30251F",
+    "earth": "#B5763A",
+    "sand": "#C9974B",
+    "earthShadow": "#8C4A25",
+    "leatherShadow": "#371A2B",
+    "leather": "#6D3525",
+    "leatherLight": "#B88C66",
+    "shirt": "#DFCDA1",
+    "trousers": "#616560",
+    "wood": "#5A3F2B",
+    "metalLight": "#D9CFBE",
+    "dryGreen": "#7C8B6A",
+    "green": "#5E6B4F",
+    "player": "#D64B3F",
+    "enemy": "#3F72D6",
+    "skin": "#AF8862",
+    "leatherMid": "#98613F",
+    "wine": "#50242B",
+    "scarf": "#62292C",
+    "tan": "#A4683B",
+    "trousersShadow": "#323646",
+    "stone": "#8A8175",
+    "bone": "#D9CFBE",
+    "straw": "#E3A95E",
+    "cabraBrown": "#9F5A2B",
+    "cabraHat": "#7A4326"
+  },
+  "types": {
+    "couro": {
+      "roughness": 0.86,
+      "metalness": 0,
+      "colorVariationMax": 0.08,
+      "gradient": "3faixas tonais com matiz, não brilho digital",
+      "texturePx": 256
+    },
+    "tecido": {
+      "roughness": 0.96,
+      "metalness": 0,
+      "colorVariationMax": 0.08,
+      "gradient": "3faixas tonais com matiz, não brilho digital",
+      "texturePx": 256,
+      "hatch": "2–4px na textura seguindo pregas; ruído visual independente da sim"
+    },
+    "metal": {
+      "roughness": 0.5,
+      "metalness": 0.35,
+      "colorVariationMax": 0.08,
+      "gradient": "3faixas tonais com matiz, não brilho digital",
+      "texturePx": 128
+    },
+    "madeira": {
+      "roughness": 0.94,
+      "metalness": 0,
+      "colorVariationMax": 0.08,
+      "gradient": "3faixas tonais com matiz, não brilho digital",
+      "texturePx": 128
+    },
+    "pedra": {
+      "roughness": 0.98,
+      "metalness": 0,
+      "colorVariationMax": 0.08,
+      "gradient": "3faixas tonais com matiz, não brilho digital",
+      "texturePx": 128
+    },
+    "osso": {
+      "roughness": 0.87,
+      "metalness": 0,
+      "colorVariationMax": 0.08,
+      "gradient": "3faixas tonais com matiz, não brilho digital",
+      "texturePx": 128
+    },
+    "vegetacao": {
+      "roughness": 0.98,
+      "metalness": 0,
+      "colorVariationMax": 0.08,
+      "gradient": "3faixas tonais com matiz, não brilho digital",
+      "texturePx": 128
+    },
+    "terra": {
+      "roughness": 1,
+      "metalness": 0,
+      "colorVariationMax": 0.08,
+      "gradient": "3faixas tonais com matiz, não brilho digital",
+      "texturePx": 512
+    },
+    "ceramica": {
+      "roughness": 0.82,
+      "metalness": 0,
+      "colorVariationMax": 0.08,
+      "gradient": "3faixas tonais com matiz, não brilho digital",
+      "texturePx": 128,
+      "activeInScene": false
+    },
+    "comida": {
+      "roughness": 0.92,
+      "metalness": 0,
+      "colorVariationMax": 0.08,
+      "gradient": "3faixas tonais com matiz, não brilho digital",
+      "texturePx": 128,
+      "activeInScene": false
+    },
+    "plastico": {
+      "roughness": 0.9,
+      "metalness": 0,
+      "colorVariationMax": 0.08,
+      "gradient": "3faixas tonais com matiz, não brilho digital",
+      "texturePx": 128,
+      "activeInScene": false
+    }
+  },
+  "notes": "Hexsão albedo; 3valores+oclusão. Não copiar brilho lateral do PNG no albedo. Sem materiais por objeto duplicados. | Slice (D-016): papéis skin/leatherMid/wine/scarf/tan/trousersShadow/stone/bone/straw acrescentados com hex da ART-BIBLE B7/MATRIZ (amostrados dos sprites).",
+  "rng": "seed estável de arte, nunca RNG de combate"
+}

@@ -1,0 +1,10 @@
+# Assets
+
+Todo arquivo em `assets/` ou `public/assets/` aparece aqui (`pnpm assets:check` confere).
+Ordem obrigatória (skill `fabrica-asset-catalog`): 1) **catálogo** (Quaternius, Kenney, KayKit CC0; Poly Pizza/itch.io com licença conferida), 2) adaptar no Blender do sponsor via MCP (script em `assets/src/<nome>.py`), 3) modelar do zero só assinatura/faltante (justificar na ASSET-STRATEGY), 4) IA só com OK do sponsor. Um pack inteiro pode ser registrado por diretório entre crases.
+
+| Arquivo | Origem / URL | Autor | Licença | Data | Ferramenta + prompt (se gerado) |
+|---|---|---|---|---|---|
+| (sons) | procedural, jsfxr com seed fixa (`src/audio/audio.ts`) | — | procedural (MIT, jsfxr) | — | presets sfxr |
+| `public/assets/icons/kenney/` (85 ícones de sistema, PNG branco 2x) | https://kenney.nl/assets/game-icons | Kenney | CC0 (license.txt na pasta) | 2026-10-03 | — |
+| (procedural) `src/game/pianco/forge.ts` | método de CharacterMesh/RigKit do The Ninth Vigil (https://github.com/iamlukethedev/The-Ninth-Vigil, SHA 3355968b278d2e0544309344dfc7c54e0feaae32) | iamlukethedev | MIT — "Copyright (c) 2026 iamlukethedev"; só o método foi adaptado, nenhum código/asset copiado | 2026-10-20 | personagens, props e texturas gerados por código (D-016), sem GLB/catálogo/Blender |

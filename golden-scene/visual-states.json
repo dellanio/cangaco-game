@@ -1,0 +1,144 @@
+{
+  "version": 1,
+  "targets": [
+    "desktop",
+    "mobile"
+  ],
+  "presets": [
+    "iso",
+    "pianco34"
+  ],
+  "harnessStatus": "A implementar pelo builder; ações abaixo são roteiro, não endpoint já existente",
+  "states": [
+    {
+      "id": "inicio",
+      "label": "Início",
+      "actions": [
+        {
+          "type": "dispatch",
+          "command": "reset"
+        },
+        {
+          "type": "wait",
+          "ms": 300
+        },
+        {
+          "type": "dispatch",
+          "command": "pause"
+        }
+      ]
+    },
+    {
+      "id": "selecao",
+      "label": "Seleção",
+      "actions": [
+        {
+          "type": "dispatch",
+          "command": "reset"
+        },
+        {
+          "type": "click",
+          "target": "player-1"
+        },
+        {
+          "type": "dispatch",
+          "command": "pause"
+        }
+      ]
+    },
+    {
+      "id": "jogo",
+      "label": "Marcha",
+      "actions": [
+        {
+          "type": "dispatch",
+          "command": "reset"
+        },
+        {
+          "type": "dispatch",
+          "command": "move",
+          "tile": [
+            5,
+            5
+          ]
+        },
+        {
+          "type": "advance",
+          "ticks": 8
+        },
+        {
+          "type": "dispatch",
+          "command": "pause"
+        }
+      ]
+    },
+    {
+      "id": "chefe",
+      "label": "Duelo, alias técnico sem chefe novo",
+      "notApplicableAsBoss": true,
+      "actions": [
+        {
+          "type": "dispatch",
+          "command": "reset"
+        },
+        {
+          "type": "dispatch",
+          "command": "attack",
+          "target": "enemy-1"
+        },
+        {
+          "type": "advance",
+          "until": "primeira tentativa de golpe",
+          "maxTicks": 200
+        },
+        {
+          "type": "dispatch",
+          "command": "pause"
+        }
+      ]
+    },
+    {
+      "id": "resultado",
+      "label": "Resultado da cena",
+      "actions": [
+        {
+          "type": "dispatch",
+          "command": "reset"
+        },
+        {
+          "type": "dispatch",
+          "command": "attack",
+          "target": "enemy-1"
+        },
+        {
+          "type": "runToEnd",
+          "maxTicks": 1200
+        },
+        {
+          "type": "dispatch",
+          "command": "pause"
+        }
+      ],
+      "onTimeout": "Registrar não concluído por seed, não forçar HP nem fabricar resultado"
+    }
+  ],
+  "comparison": {
+    "reset": true,
+    "pause": true,
+    "directions": [
+      "s",
+      "se"
+    ],
+    "alphaHeightPx": 73,
+    "zooms": [
+      0.5,
+      1,
+      2
+    ],
+    "tints": [
+      1,
+      0.8
+    ],
+    "expected": "Origem e render3D lado a lado, mesmo pé,sem UI sobre unidades"
+  }
+}

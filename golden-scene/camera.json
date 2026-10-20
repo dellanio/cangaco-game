@@ -1,0 +1,236 @@
+{
+  "version": 1,
+  "axes": {
+    "up": "+Y",
+    "east": "+X",
+    "south": "+Z",
+    "front": "+Z"
+  },
+  "worldUnit": "1tile lógico, não1metro",
+  "targets": {
+    "desktop": {
+      "viewport": {
+        "width": 1280,
+        "height": 720,
+        "dprCap": 1.5
+      },
+      "defaultPreset": "iso",
+      "presets": {
+        "iso": {
+          "type": "OrthographicCamera",
+          "azimuthDeg": 45,
+          "elevationDeg": 35.2643897,
+          "verticalSpan": 10.5,
+          "near": 0.1,
+          "far": 80,
+          "target": [
+            5.5,
+            0.65,
+            5
+          ],
+          "position": [
+            17.047005,
+            12.197005,
+            16.547005
+          ],
+          "up": [
+            0,
+            1,
+            0
+          ],
+          "orbit": false,
+          "frustum": {
+            "top": 5.25,
+            "bottom": -5.25,
+            "left": -9.333333333333334,
+            "right": 9.333333333333334
+          },
+          "unitProjectedVerticalPx": 125.97
+        },
+        "pianco34": {
+          "type": "OrthographicCamera",
+          "azimuthDeg": 10,
+          "elevationDeg": 59.5051,
+          "verticalSpan": 10.5,
+          "near": 0.1,
+          "far": 80,
+          "target": [
+            5.5,
+            0.65,
+            5
+          ],
+          "position": [
+            7.262396,
+            17.883487,
+            14.995044
+          ],
+          "up": [
+            0,
+            1,
+            0
+          ],
+          "orbit": false,
+          "frustum": {
+            "top": 5.25,
+            "bottom": -5.25,
+            "left": -9.333333333333334,
+            "right": 9.333333333333334
+          },
+          "unitProjectedVerticalPx": 78.29
+        }
+      },
+      "framing": {
+        "gameplayMinRatio": 0.72,
+        "hudMaxRatio": 0.18,
+        "minFontPx": 14,
+        "safeArea": {
+          "top": 8,
+          "right": 12,
+          "bottom": 8,
+          "left": 12
+        },
+        "unitMinVisibleHeightPx": 48,
+        "criticalHudOverlapMaxRatio": 0
+      },
+      "hud": {
+        "topMaxPx": 56,
+        "bottomMaxPx": 64,
+        "touchMinPx": 44
+      },
+      "density": {
+        "mandacaru": 3,
+        "juazeiro": 2,
+        "flat_slab": 1,
+        "ox_bones": 1,
+        "termite_mound": 1
+      },
+      "interaction": "mouse contextual RTS",
+      "cameraRules": "Reenquadrar o conjunto dos dois combatentes, manter pés e4assinaturas. Limitar pan ao mapa. Não alterar sim ao trocar preset."
+    },
+    "mobile": {
+      "viewport": {
+        "width": 390,
+        "height": 844,
+        "dprCap": 1
+      },
+      "defaultPreset": "iso",
+      "presets": {
+        "iso": {
+          "type": "OrthographicCamera",
+          "azimuthDeg": 45,
+          "elevationDeg": 35.2643897,
+          "verticalSpan": 17.5,
+          "near": 0.1,
+          "far": 80,
+          "target": [
+            5.5,
+            0.65,
+            5
+          ],
+          "position": [
+            17.047005,
+            12.197005,
+            16.547005
+          ],
+          "up": [
+            0,
+            1,
+            0
+          ],
+          "orbit": false,
+          "frustum": {
+            "top": 8.75,
+            "bottom": -8.75,
+            "left": -4.043246445497631,
+            "right": 4.043246445497631
+          },
+          "unitProjectedVerticalPx": 88.6
+        },
+        "pianco34": {
+          "type": "OrthographicCamera",
+          "azimuthDeg": 10,
+          "elevationDeg": 59.5051,
+          "verticalSpan": 17.5,
+          "near": 0.1,
+          "far": 80,
+          "target": [
+            5.5,
+            0.65,
+            5
+          ],
+          "position": [
+            7.262396,
+            17.883487,
+            14.995044
+          ],
+          "up": [
+            0,
+            1,
+            0
+          ],
+          "orbit": false,
+          "frustum": {
+            "top": 8.75,
+            "bottom": -8.75,
+            "left": -4.043246445497631,
+            "right": 4.043246445497631
+          },
+          "unitProjectedVerticalPx": 55.07
+        }
+      },
+      "framing": {
+        "gameplayMinRatio": 0.68,
+        "hudMaxRatio": 0.22,
+        "minFontPx": 16,
+        "safeArea": {
+          "top": 24,
+          "right": 12,
+          "bottom": 24,
+          "left": 12
+        },
+        "unitMinVisibleHeightPx": 48,
+        "criticalHudOverlapMaxRatio": 0
+      },
+      "hud": {
+        "topMaxPx": 64,
+        "bottomMaxPx": 104,
+        "touchMinPx": 44
+      },
+      "density": {
+        "mandacaru": 2,
+        "juazeiro": 1,
+        "flat_slab": 1,
+        "ox_bones": 1,
+        "termite_mound": 1
+      },
+      "interaction": "toque seleção + toque contextual, sem joystick",
+      "cameraRules": "Reenquadrar o conjunto dos dois combatentes, manter pés e4assinaturas. Limitar pan ao mapa. Não alterar sim ao trocar preset."
+    }
+  },
+  "comparison": {
+    "preset": "pianco34",
+    "directions": [
+      "s",
+      "se"
+    ],
+    "freezePose": true,
+    "backgrounds": [
+      "solo-pixel/solo-padrao.png",
+      "areia.png",
+      "rocha-v3.png"
+    ],
+    "normaliseAlphaHeightPx": 73,
+    "uniformScaleOnly": true,
+    "zooms": [
+      0.5,
+      1,
+      2
+    ],
+    "tints": [
+      1,
+      0.8
+    ],
+    "overlayUi": false,
+    "status": "contrato a implementar; não existe render3D neste card"
+  }
+}
