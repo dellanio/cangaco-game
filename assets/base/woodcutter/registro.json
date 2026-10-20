@@ -1,0 +1,59 @@
+{
+  "id": "woodcutter",
+  "rodada": "unidades16-20261020",
+  "estado": "reprovada",
+  "aceite": "fd2a0790",
+  "tentativasReprovadas": 2,
+  "metodo": "pintura integral nativa;Edge autenticado deixou de estar disponivel;nenhum jobSpriteCook iniciado",
+  "referenciaPropria": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/woodcutter/base-s.png",
+  "referenciaOrigem": "identidades-20261018/woodcutter/original-1.png;somente propria identidade aprovada",
+  "chamadas": {
+    "image_gen": 2,
+    "SpriteCook": 0,
+    "custoMonetario": "nao informado"
+  },
+  "fontes": [
+    {
+      "arquivo": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/woodcutter/andar-s-1.png",
+      "geracao": "exec-74fd6fb9-4ac4-4096-89e0-b9789d468402",
+      "sha256": "2af1c962274d2c030caf7e87ced6af140b4f5a6b74de2f85f24761425bb27556",
+      "bytes": 1550262,
+      "dimensoes": [
+        1254,
+        1254
+      ],
+      "corpos": 16,
+      "componentesSecundarios": 0,
+      "motivo": "Trocas de perna sem passagens:1-4mesmo lado aparente;5-8alternam;9-16sem meias passadas continuas"
+    },
+    {
+      "arquivo": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/woodcutter/andar-s-2.png",
+      "geracao": "exec-5c11c2ac-4775-48e4-819b-9ea546928c1f",
+      "sha256": "9882294e2271043552b75db99d9e920b8dd1270430fdb5efa03e8a7b95a4ae17",
+      "bytes": 2039962,
+      "dimensoes": [
+        1774,
+        887
+      ],
+      "corpos": 16,
+      "componentesSecundarios": 0,
+      "motivo": "1-2mesmoapoio,3-4troca,5estreita,6-7retorna,8troca;9-11mesmolado,12estreita,13troca,14-16retornam"
+    }
+  ],
+  "revisaoIndependente": "revisao_serf;ambasreprovadas;folhasestaticas",
+  "andar16": false,
+  "acoes16": false,
+  "direcoesAptas": [],
+  "atlasNovo": null,
+  "atlasAnteriorBytes": 275819,
+  "padraoPreservado": true,
+  "distUltimoBuildBytes": 58815147,
+  "gifDiagnostico": {
+    "arquivo": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/woodcutter/gif-2/andar.gif",
+    "frames": 16,
+    "duracao": 0.96,
+    "estado": "reprovada;nao captura de jogo;poses nao fabricadas;grade fixa sem recentralizarquadros",
+    "anotacoesPes": "not-evaluated"
+  },
+  "proximo": "carpenter"
+}
