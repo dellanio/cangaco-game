@@ -1,0 +1,40 @@
+{
+  "id": "rogue",
+  "rodada": "unidades16-20261020",
+  "aceite": "b3b55789",
+  "estado": "candidata estatica;gate de escala humana nao verificavel sob chapeu",
+  "tentativasReprovadas": 0,
+  "metodo": "Um quadro integral nativo por chamada;pilotoEantesS;nenhum ciclo montado",
+  "referenciaPropria": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/rogue/base-e.png",
+  "referenciasParciais": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/rogue/referencias-parciais.json",
+  "chamadas": {
+    "image_gen": 1,
+    "SpriteCook": 0,
+    "tetoPilotoE": 17,
+    "custoMonetario": "nao informado"
+  },
+  "fontes": [
+    {
+      "id": "exec-0393f172-961f-4e7b-ab55-f7b91f8412dd",
+      "arquivo": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/rogue/quadro-e-01-1.png",
+      "sha256": "a2038389572cdf9745bed6b5d2ad5f68b042aab0dc6b888caf1a8239315ca864",
+      "bytes": 819539,
+      "quadros": 1,
+      "estado": "revisao independente:identidade/volume/cameraE/funda/chapeu reconheciveis;altura humana nao verificavel"
+    }
+  ],
+  "andar16": false,
+  "acoes16": false,
+  "direcoesAptas": [],
+  "atlasNovo": null,
+  "atlasAnteriorBytes": 396434,
+  "padraoPreservado": true,
+  "distUltimoBuildBytes": 58815147,
+  "proximo": "barbarian;E02nao autorizado sem regua verificavel;nao inventar coroa",
+  "historicoIdentidade": {
+    "reprovacoes": 0,
+    "registro": "assets/base/rogue/chapeu-registro.json",
+    "chamadas": 1
+  },
+  "chamadasTotaisRodada": 2
+}
