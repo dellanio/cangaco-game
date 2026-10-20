@@ -1,0 +1,81 @@
+{
+  "id": "warrior",
+  "item": "I-ARTE-CHAPEU-CANGACEIRO",
+  "aceite": "546ca7f0",
+  "estado": "candidata estatica;regua humana nao verificavel sob chapeu;nenhum piloto de andar iniciado",
+  "rodada": "unidades16-20261020",
+  "chamadas": {
+    "image_gen": 2,
+    "SpriteCook": 0,
+    "teto": 2,
+    "custoMonetario": "nao informado"
+  },
+  "fonte": {
+    "id": "warrior",
+    "sha256": "B6B9EE437E71B6EAF1F7D519C800AA93859EFB7DCA5E48BC008E0CB1161144EB",
+    "tentativasReprovadas": 1,
+    "estado": "correcao frontal aguardando revisao;nao ciclo16",
+    "auditoria": "auditoria-2.json",
+    "geracao": "exec-b1bbbd29-df0b-4dbb-858d-9a2442a6e203",
+    "chamadas": 2,
+    "fontesAlteradas": false,
+    "arquivo": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\unidades16-20261020\\chapeus\\warrior\\candidata-2.png",
+    "teto": 2,
+    "aceite": "546ca7f0",
+    "anterior": {
+      "fontesAlteradas": false,
+      "id": "warrior",
+      "teto": 2,
+      "arquivo": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\unidades16-20261020\\chapeus\\warrior\\candidata-1.png",
+      "bytes": 875419,
+      "chamadas": 1,
+      "geracao": "exec-32eac946-25e2-41e5-8bc7-f30e1d232369",
+      "estado": "reprovada1:leitura do chapeu ambigua,pende cowboy;identidade preservada",
+      "sha256": "51E14C1033441807646BD397E3A21D479DDC09109F4362DC7A5633E5970221C3",
+      "aceite": "546ca7f0",
+      "tentativasReprovadas": 1
+    },
+    "bytes": 863622
+  },
+  "referencia": {
+    "id": "warrior",
+    "input": "D:/projetos-pessoal/cangaco-game-candidatos/arte/2026-10-piloto-pintado/identidades-jagunco-20261018/warrior/original-1.png",
+    "sha256": "935814c2894f7ad5e390a820e85f9a26c919679b0479751bee2baeca646df6c7",
+    "box": [
+      0,
+      0,
+      450,
+      724
+    ],
+    "padding": [
+      177,
+      80
+    ],
+    "scale": 1,
+    "output": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/chapeus/warrior/referencia-frontal.png",
+    "outputSha256": "a81356a83c96f4a669646c42f39fb5a0e3948f0b1b90a3a11355a721e63ec1fe",
+    "estado": "recorte integral frontal proprio;nenhuma pintura ou anatomia criada"
+  },
+  "auditoria": {
+    "arquivo": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/chapeus/warrior/auditoria-2.json",
+    "canvas": [
+      1254,
+      1254
+    ],
+    "corpos": 1,
+    "componentesSecundarios": 0
+  },
+  "parecer": "Primeira tentativa preservada/reprovada por leitura ambigua de cowboy. Correcao2 com aba alta continua/meialua,copa discreta,sem pontas enroladas;leitura cangaceiro mais clara,sem vincos de bicorne visiveis. Rosto/olhos/identidade/peitoral/ombros/roupa/facao/empunhadura reconheciveis. Sem aumento anatomico de cabeca ou reducao corporal evidente;revisao visual sem medicao proporcional. Frontal nao comprova construcao lateral. Apta SOMENTE a apresentacao,sem homologacao/integracao/ciclo;duas chamadas encerradas2/2,uma candidata reprovada.",
+  "pendencias": [
+    "coroa humana oculta;nao substituir humano por envelope do chapeu",
+    "andar/atacar/morrer16 em cinco vistas,transicoes e capturas no jogo pendentes",
+    "identidade com chapeu depende de homologacao visual"
+  ],
+  "andar16": false,
+  "acoes16": false,
+  "atlasNovo": null,
+  "atlasLegadoBytes": 317686,
+  "padraoPreservado": true,
+  "distUltimoBuildBytes": 58815147,
+  "reavaliacao": "revisao_unidades abriu novamente candidata2 e referencia propria;confirmou coroa oculta e impossibilidade de bboxhumano sem inferencia;nenhuma nova geracao"
+}
