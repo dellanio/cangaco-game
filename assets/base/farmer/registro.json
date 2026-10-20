@@ -1,0 +1,51 @@
+{
+  "id": "farmer",
+  "rodada": "unidades16-20261020",
+  "estado": "reprovada",
+  "aceite": "2495da31",
+  "tentativasReprovadas": 2,
+  "metodo": "duas folhas nativas completas16;referencia propria;SpriteCookindisponivel semEdge",
+  "referenciaPropria": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/farmer/base-s.png",
+  "chamadas": {
+    "image_gen": 2,
+    "SpriteCook": 0,
+    "custoMonetario": "nao informado"
+  },
+  "fontes": [
+    {
+      "arquivo": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/farmer/andar-s-1.png",
+      "geracao": "exec-cc918a7d-f799-4d6e-b69d-2da909266fef",
+      "sha256": "fd123c81239cb4c2511670699355d2e281514c4ae17cbc008203f8c39cde752c",
+      "bytes": 1711037,
+      "dimensoes": [
+        1427,
+        1102
+      ],
+      "corpos": 15,
+      "componentesSecundarios": 0,
+      "motivo": "15componentespara16figurasencostadas;1-2-3trocaevolta,5-16mesmafamilia;semduaspassagens"
+    },
+    {
+      "arquivo": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/farmer/andar-s-2.png",
+      "geracao": "exec-fb3d22e4-666d-45e8-b3bb-2d0c8adffb20",
+      "sha256": "29ff7ffd0bf10f1d00e938725e7bfc77c36e91c6753207b67720266e7232668f",
+      "bytes": 1423427,
+      "dimensoes": [
+        1330,
+        1182
+      ],
+      "corpos": 16,
+      "componentesSecundarios": 0,
+      "motivo": "16corposisoladosmas1-2→3→4trocaevolta;5-12mesmafamilia;13-15oposto sempreparacaoe16volta"
+    }
+  ],
+  "revisaoIndependente": "revisao_serf;ambasreprovadas;folhasestaticas;semGIF/jogo",
+  "andar16": false,
+  "acoes16": false,
+  "direcoesAptas": [],
+  "atlasNovo": null,
+  "atlasAnteriorBytes": 440078,
+  "padraoPreservado": true,
+  "distUltimoBuildBytes": 58815147,
+  "proximo": "baker"
+}
