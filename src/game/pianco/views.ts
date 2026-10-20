@@ -5,7 +5,8 @@ import { contactShadow } from "../../render/contact";
 import { roleHex } from "../../render/materials";
 import tuning from "../../../tuning/game.json";
 import { forge, type AnimName } from "./forge";
-import { makeGlbChar, type ViewChar } from "./glbChar";
+import { makeGlbChar, hasModel, type ViewChar } from "./glbChar";
+import { makeSpriteChar, sheetReady, activeProfile, useProfile } from "./spriteChar";
 import { axeFighter, rebel } from "./characters";
 import { PiancoFx } from "./fx";
 
@@ -32,11 +33,15 @@ export class PiancoViews {
   private time = 0;
   /** Diagnóstico (?lab): congela clipe/instante para folhas de poses e comparativos. */
   labPose: { anim: AnimName; t: number } | null = null;
+  /** Câmera e perfil ativos (HP-C): definem a direção do sprite e qual sheet fica na GPU. */
+  camera: THREE.Camera | null = null;
+  profile: (() => string) | null = null;
   constructor(private scene: THREE.Scene) { this.fx = new PiancoFx(scene, this.reduced); }
 
   private make(id: number, kind: keyof typeof SPECS, side: number, instance: string, facing: number): View {
     // V2-REF (D-030): a Cabra vem do GLB próprio feito no Blender; o Retirante segue procedural (contexto R3, fora da aprovação de asset V2)
-    const ch: ViewChar = kind === "axe_fighter" ? makeGlbChar(CABRA_URL, CABRA_TOP_Y) : forge(SPECS[kind]);
+    // HP-C (AD-V2-08): a Cabra é o sheet pré-renderizado do perfil ativo; o GLB (HP-B) só entra se o sheet não carregar (fallback)
+    const ch: ViewChar = kind === "axe_fighter" ? (sheetReady() || !hasModel(CABRA_URL) ? makeSpriteChar(CABRA_TOP_Y) : makeGlbChar(CABRA_URL, CABRA_TOP_Y)) : forge(SPECS[kind]);
     const group = new THREE.Group();
     group.add(ch.object);
     const col = roleHex(side === 0 ? "player" : "enemy");
@@ -83,6 +88,7 @@ export class PiancoViews {
 
   sync(world: World, dt: number): void {
     this.time += dt;
+    if (this.profile && this.profile() !== activeProfile()) void useProfile(this.profile());
     const selected = String(world.state.selected ?? "");
     for (const e of world.entities.values()) {
       let v = this.views.get(e.id);
@@ -108,6 +114,7 @@ export class PiancoViews {
       const hitOverlay = !this.reduced && hitT < P.hitReactionMs / 1000 ? hitT : undefined;
       if (this.labPose) { anim = this.labPose.anim; t = this.labPose.t; }
       v.ch.pose(anim, t, { speed: 1.4, hitT: hitOverlay });
+      if (this.camera) v.ch.orient?.(this.camera, v.group);
       // poeira: 1 emissão por passo, só em marcha
       // só poeira se o pé realmente andou desde o último frame (pausa/timeScale 0 não levanta poeira)
       const moved = Math.hypot(e.pos.x - v.lastX, e.pos.z - v.lastZ) > 1e-4;
@@ -132,6 +139,7 @@ export class PiancoViews {
       v.ring.visible = false; v.sel.visible = false;
       v.flash.visible = false;
       v.ch.pose("die", this.reduced ? 9 : v.deadT);
+      if (this.camera) v.ch.orient?.(this.camera, v.group);
     }
     this.fx.update(dt);
   }

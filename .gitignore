@@ -6,3 +6,7 @@ playwright-report/
 *.log
 .pnpm-store/
 *.blend1
+__pycache__/
+art/blender/out/sheet/*/rgb-*.png
+art/blender/out/sheet/*/ids-*.png
+art/blender/out/sheet/*/probe-*.png

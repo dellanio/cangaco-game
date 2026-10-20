@@ -13,6 +13,8 @@ export interface ViewChar {
   triangles: number;
   pose(anim: AnimName, t: number, opts?: { speed?: number; hitT?: number }): void;
   dispose?(): void;
+  /** HP-C: escolhe a direção relativa à vista e orienta o plano para a câmera (chamado a cada quadro). */
+  orient?(camera: THREE.Camera, group: THREE.Object3D): void;
 }
 
 const CLIP: Record<AnimName, string> = { idle: "parado", walk: "andar", attack: "atacar", die: "morrer", hit: "levar-golpe" };

@@ -11,18 +11,23 @@ import { game, gameRender } from "./game";
 import { PiancoViews } from "./game/pianco/views";
 import { MODEL_URLS } from "./game/pianco/models";
 import { preloadModels } from "./game/pianco/glbChar";
+import { useProfile, spriteStats } from "./game/pianco/spriteChar";
+import { CABRA_URL } from "./game/pianco/models";
 import { setMaskMode } from "./game/pianco/forge";
 import { bodyVolume, sway } from "./game/pianco/render";
 import type { GameRender } from "./render/types";
 import type { Command } from "./sim/types";
 import tuning from "../tuning/game.json";
 
-await preloadModels(MODEL_URLS); // GLB próprio (Blender): disponível antes do primeiro quadro
+await preloadModels(MODEL_URLS); // props em GLB próprio (Blender): disponíveis antes do primeiro quadro
 const q = new URLSearchParams(location.search);
 const canvas = document.getElementById("game") as HTMLCanvasElement;
 const stage = createStage(canvas);
 const lab = q.get("lab"); // ?lab=axe_fighter|rebel&dir=s|se → um personagem, fundo transparente, câmera pianco34 (comparação sprite×3D)
 if (lab) stage.setPreset("pianco34");
+// HP-C: sheet da Cabra só do perfil ativo (iso | pianco34). Falhou → fallback para o GLB HP-B (nunca tela vazia).
+try { await useProfile(stage.preset()); } catch (err) { console.warn("sheet HP-C indisponível; usando GLB HP-B", err); await preloadModels([CABRA_URL]); }
+(window as unknown as { __sprites: unknown }).__sprites = spriteStats;
 // ?dbgcam=<azimute°>,<elevação°>,<span>[,<alvoY>] (SÓ no ?lab): câmera de diagnóstico para olhar o modelo de outros ângulos; nunca altera camera.json nem o jogo
 const dbgCam = lab ? q.get("dbgcam") : null;
 if (dbgCam) {
@@ -52,6 +57,8 @@ const world = new World(game, tuning as Record<string, unknown>, Number(q.get("s
 const diag = q.get("diag") === "minicena" ? "minicena" : undefined;
 if (!lab) gameRender.buildWorld(stage.scene, { target: stage.target, diag });
 const views = new PiancoViews(stage.scene);
+views.camera = stage.camera;
+views.profile = () => stage.preset();
 const audio = new AudioManager({ hit: "hitHurt", swing: "click", death: "explosion", ui: "blipSelect", won: "powerUp", lost: "explosion" });
 const perf = new PerfMetrics(stage.renderer);
 
@@ -135,6 +142,7 @@ installGameApi(world, stage.camera, canvas, perf, loop, render, stage.target, {
 void unit;
 loop.start();
 if (diag) {
+  (window as unknown as { __diag: unknown }).__diag = { THREE, scene: stage.scene, camera: stage.camera, renderer: stage.renderer, render: () => stage.render() }; // só no diagnóstico: passes de máscara/UV da mini-cena (M03/C04)
   // diagnóstico rotulado: sim pausada (os atores continuam onde a sim os deixou), camera canônica; NÃO satisfaz C03 sozinho
   loop.timeScale = 0;
   const tag = document.createElement("div");

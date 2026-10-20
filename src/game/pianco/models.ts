@@ -3,4 +3,5 @@ const BASE = (import.meta as unknown as { env?: { BASE_URL?: string } }).env?.BA
 export const CABRA_URL = `${BASE}models/cabra.glb`;
 export const MOUND_URL = `${BASE}models/cupinzeiro.glb`;
 export const CACTUS_URL = `${BASE}models/mandacaru.glb`;
-export const MODEL_URLS = [CABRA_URL, MOUND_URL, CACTUS_URL];
+/** Props em GLB. A Cabra (HP-C) NÃO entra aqui: é sheet pré-renderizado do perfil ativo (spriteChar.ts); o GLB só é baixado no fallback. */
+export const MODEL_URLS = [MOUND_URL, CACTUS_URL];

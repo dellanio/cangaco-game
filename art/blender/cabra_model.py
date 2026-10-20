@@ -35,10 +35,10 @@ BI = {n: i for i, n in enumerate(BONES)}
 
 # ----------------------------------------------------------------- parâmetros de forma (calibráveis contra o contrato)
 PRM = dict(
-    hat_a=0.391, hat_front=0.17, hat_back=0.18, hat_lift=0.10, hat_y=1.96, hat_droop=0.035, hat_frontup=0.05, hat_thick=0.03, hat_curl=0.025,
-    hat_tilt=0.30, crown_r=0.19, crown_top=2.24, head_sx=0.9, head_sy=0.899, head_sz=0.7,
-    blade_len=1.05, blade_w=1.10,
-    blade_dir=(0.41, 0.8702, 0.2733),   # eixo mÃ£oâ†’ponta (jogo): resolvido contra os vetores-alvo S/SE do contrato (measure_cabra.py)
+    hat_a=0.380, hat_front=0.17, hat_back=0.18, hat_lift=0.20, hat_y=1.94, hat_droop=0.035, hat_frontup=0.05, hat_thick=0.03, hat_curl=0.025,
+    hat_tilt=0.30, crown_r=0.19, crown_top=2.15, head_sx=0.9, head_sy=0.86, head_sz=0.7,
+    blade_len=1.245, blade_w=0.72,
+    blade_dir=(0.33261, 0.83094, 0.44599),   # eixo mão→ponta (jogo): resolvido contra os vetores-alvo S/SE no RENDER HP-C (cabra_sheet.py + scripts/v2c1-measure.py)
 )
 
 
@@ -94,7 +94,7 @@ def build_parts(prm=PRM) -> list[Part]:
     P.append(pelvis)
 
     # ---- lenço (colar escuro) + nó
-    scarf = K.loft("scarf", "scarf", K.revolve_profile([(1.50, 0.318, 0.215), (1.56, 0.280, 0.195), (1.62, 0.205, 0.158), (1.69, 0.128, 0.118)], 16))
+    scarf = K.loft("scarf", "scarf", K.revolve_profile([(1.50, 0.318, 0.215), (1.56, 0.280, 0.195), (1.63, 0.210, 0.160), (1.725, 0.130, 0.120)], 16))
     scarf.density = 0.9
     scarf.weights = weights_from(lambda p: {"chest": 1.0}, scarf.verts)
     P.append(scarf)
@@ -347,70 +347,58 @@ def band(x, lo, hi, soft=0.004):
 
 def make_painters():
     def paint_skin(c):
+        # H01: plano de pele frontal largo e simples — sem sombra pintada sob a aba, sem hachura, sem AO fechando a face (contrato §3).
         P, N = c["P"], c["N"]
         x, y, z = P[:, 0], P[:, 1], P[:, 2]
-        base = np.broadcast_to(mix(PAL["cabraSkin"], PAL["leatherMid"], 0.12), P.shape).copy()
-        neck = smoothstep(1.78, 1.62, y)
-        side = smoothstep(0.55, 1.0, np.abs(N[:, 0]))
-        col = mix(base, PAL["leatherMid"], 0.38 * neck + 0.14 * side)
-        col = mix(col, PAL["cabraSkin"] * 0.94, 0.25 * (vnoise(P, 6, 1)))
-        # sombra sob a aba e sob a sobrancelha (oclusão estrutural pintada, não olhos desenhados): faixa marrom na testa/olhos e sombra sob o queixo
+        base = np.broadcast_to(PAL["cabraSkin"], P.shape).copy()
+        side = smoothstep(0.62, 1.0, np.abs(N[:, 0]))
+        neck = smoothstep(1.74, 1.62, y)
+        col = mix(base, PAL["leatherMid"], 0.22 * side + 0.16 * neck)                      # lateral e pescoço um degrau mais escuros
+        col = mix(col, PAL["cabraSkin"] * 0.97, 0.20 * (vnoise(P, 6, 1)))
         front = smoothstep(0.0, 0.5, N[:, 2])
-        col = mix(col, PAL["leather"], band(y, 1.935, 1.995, 0.012) * front * 0.38)
-        col = mix(col, PAL["leather"], band(y, 1.80, 1.86, 0.015) * front * (1 - smoothstep(0.02, 0.07, np.abs(x))) * 0.0)
-        col = mix(col, PAL["leather"], smoothstep(1.74, 1.69, y) * 0.45)
-        # planos de luz: ponte do nariz e maçãs (leve), para o rosto ler no tamanho nativo
-        col = mix(col, PAL["leatherLight"] * 1.04, band(np.abs(x), 0.0, 0.030, 0.012) * band(y, 1.80, 1.93, 0.02) * front * 0.40)
-        col = mix(col, PAL["leatherLight"], band(np.abs(np.abs(x) - 0.095), 0.0, 0.035, 0.015) * band(y, 1.78, 1.86, 0.02) * front * 0.22)
-        # janela frontal de pele: plano largo e simples (contrato §3), sem AO nem sombra de aba pintada por cima
-        fw = band(np.abs(x), 0.0, 0.15, 0.03) * band(y, 1.72, 1.94, 0.02) * smoothstep(-0.15, 0.25, N[:, 2])
-        col = mix(col, PAL["cabraSkin"], fw * 0.95)
-        c["AO"] = np.where(fw > 0.35, 1.0, c["AO"])
-        c["ao_strength"] = 0.5
-        c["grad"] = 1.0 + 0.03 * np.clip(N[:, 1], -1, 1)
-        return col
+        col = mix(col, PAL["leatherLight"] * 1.03, band(np.abs(x), 0.0, 0.03, 0.012) * band(y, 1.80, 1.93, 0.02) * front * 0.18)
+        col = mix(col, PAL["leatherMid"], smoothstep(1.71, 1.67, y) * 0.35)               # sob o queixo
+        c["ao_strength"] = 0.12
+        c["grad"] = 1.0
+        return np.clip(col, 0, 1)
 
     def paint_jerkin(c):
+        # H03 (CORRECAO-V2-REF-01): massas médias contínuas de couro castanho; dois painéis legíveis por troca de valor (não por linhas largas);
+        # costuras ≤ 1 px a 73 px (meia-largura 0,004 u ≈ 0,3 px); acentos claros raros (≤ 15 %); sem faixa clara vertical, sem camisa clara, sem placa.
         P, N = c["P"], c["N"]
         x, y, z = P[:, 0], P[:, 1], P[:, 2]
         front = smoothstep(-0.05, 0.35, N[:, 2])
         side = smoothstep(0.40, 0.92, np.abs(N[:, 0]))
-        base = np.broadcast_to(mix(PAL["cabraBrown"], PAL["leather"], 0.28), P.shape).copy()
-        col = mix(base, PAL["leatherMid"] * 0.80, 0.85 * side)
-        col = mix(col, PAL["leatherMid"] * 0.86, (1 - front) * (1 - side) * 0.55)       # costas
-        # abertura frontal em V (camisa/forro escuro entre os painéis)
-        vopen = band(np.abs(x), 0.0, 0.062 - 0.036 * smoothstep(1.50, 1.12, y), 0.006) * band(y, 1.10, 1.57, 0.01) * smoothstep(0.1, 0.5, N[:, 2])
-        col = mix(col, PAL["leatherShadow"] * 1.1, vopen * 0.95)
-        patches = vnoise(P, 4.5, 3) - 0.5
-        col = col * (1 + 0.16 * patches)[:, None]
-        col = col * (1 + 0.05 * (vnoise(P, 28, 5) - 0.5))[:, None]
-        # painéis frontais (dois), um pouco mais claros, com costura escura e borda gasta seletiva
+        base = np.broadcast_to(mix(PAL["leatherMid"], PAL["cabraBrown"], 0.55), P.shape).copy()
+        col = mix(base, PAL["leather"] * 1.05, 0.55 * side)
+        col = mix(col, PAL["leatherMid"] * 0.92, (1 - front) * (1 - side) * 0.45)       # costas
+        # abertura frontal em V: forro escuro suave (não um triângulo preto)
+        vopen = band(np.abs(x), 0.0, 0.050 - 0.030 * smoothstep(1.50, 1.12, y), 0.012) * band(y, 1.10, 1.57, 0.02) * smoothstep(0.1, 0.5, N[:, 2])
+        col = mix(col, PAL["leather"] * 0.78, vopen * 0.80)
+        patches = vnoise(P, 3.2, 3) - 0.5
+        col = col * (1 + 0.08 * patches)[:, None]
+        col = col * (1 + 0.025 * (vnoise(P, 22, 5) - 0.5))[:, None]
+        # dois painéis frontais: troca de valor curta e suave (+~12 em Y'), borda com costura fina e gasto raro
         for sx in (-1, 1):
             px = sx * 0.118
-            inside = band(np.abs(x - px), 0.0, 0.058, 0.004) * band(y, 1.08, 1.45, 0.006) * smoothstep(0.1, 0.4, N[:, 2])
-            col = mix(col, mix(PAL["cabraBrown"], PAL["leatherLight"], 0.55), inside * 0.97)
-            edge = band(np.abs(np.abs(x - px) - 0.054), 0.0, 0.006, 0.002) * band(y, 1.075, 1.455, 0.004) * smoothstep(0.1, 0.4, N[:, 2])
-            col = mix(col, PAL["leatherShadow"], edge * 0.85)
-            wear = band(np.abs(np.abs(x - px) - 0.061), 0.0, 0.0045, 0.0015) * band(y, 1.07, 1.46, 0.004) * smoothstep(0.1, 0.4, N[:, 2]) * (vnoise(P, 9, 8) > 0.5)
-            col = mix(col, PAL["leatherLight"], wear * 0.65)
-        # abertura central do gibão
-        col = mix(col, PAL["leatherShadow"], band(np.abs(x), 0.0, 0.009, 0.003) * band(y, 1.02, 1.56, 0.01) * smoothstep(0.2, 0.5, N[:, 2]) * 0.75)
-        # cinta (vinho) e barra clara
-        belt = band(y, 0.965, 1.055, 0.006)
-        col = mix(col, mix(PAL["wine"], PAL["leatherShadow"], 0.35), belt * 0.97)
-        col = mix(col, PAL["leatherLight"], (band(np.abs(y - 0.975), 0.0, 0.0045, 0.002) + band(np.abs(y - 1.045), 0.0, 0.0045, 0.002)) * 0.55)
-        col = mix(col, PAL["leatherShadow"], (band(y, 0.955, 0.972, 0.004) + band(y, 1.048, 1.062, 0.004)) * 0.5)
-        col = mix(col, PAL["leatherShadow"], band(np.abs(y - 0.835), 0.0, 0.007, 0.003) * 0.55)
-        col = mix(col, PAL["leatherLight"], band(np.abs(y - 0.822), 0.0, 0.006, 0.003) * 0.35 * (vnoise(P, 12, 6) > 0.45))
-        # costura de ombro / linha do braço
-        col = mix(col, PAL["leatherShadow"], band(np.abs(y - 1.455), 0.0, 0.006, 0.002) * (1 - front) * 0.35)
+            inside = band(np.abs(x - px), 0.0, 0.056, 0.012) * band(y, 1.08, 1.45, 0.015) * smoothstep(0.1, 0.4, N[:, 2])
+            col = mix(col, mix(PAL["cabraBrown"], PAL["leatherLight"], 0.22), inside * 0.60)
+            edge = band(np.abs(np.abs(x - px) - 0.057), 0.0, 0.0035, 0.0015) * band(y, 1.075, 1.455, 0.004) * smoothstep(0.1, 0.4, N[:, 2])
+            col = mix(col, PAL["leather"] * 0.80, edge * 0.60)
+            wear = band(np.abs(np.abs(x - px) - 0.045), 0.0, 0.006, 0.003) * band(y, 1.10, 1.43, 0.01) * smoothstep(0.1, 0.4, N[:, 2]) * (vnoise(P, 7, 8) > 0.72)
+            col = mix(col, PAL["leatherLight"], wear * 0.35)
+        col = mix(col, PAL["leather"] * 0.80, band(np.abs(x), 0.0, 0.004, 0.0015) * band(y, 1.02, 1.56, 0.01) * smoothstep(0.2, 0.5, N[:, 2]) * 0.55)
+        # cinta (vinho) — massa pequena, sem linhas claras
+        belt = band(y, 0.965, 1.055, 0.010)
+        col = mix(col, mix(PAL["wine"], PAL["leather"], 0.35), belt * 0.90)
+        col = mix(col, PAL["leather"] * 0.80, (band(y, 0.958, 0.966, 0.003) + band(y, 1.054, 1.062, 0.003)) * 0.35)
+        col = mix(col, PAL["leather"] * 0.85, band(np.abs(y - 0.835), 0.0, 0.004, 0.002) * 0.35)
         back = smoothstep(0.1, 0.5, -N[:, 2])
-        col = mix(col, PAL["leatherShadow"], band(np.abs(x), 0.0, 0.009, 0.003) * band(y, 0.84, 1.50, 0.01) * back * 0.7)      # costura central das costas
-        col = mix(col, PAL["leatherShadow"], band(np.abs(y - 1.36), 0.0, 0.008, 0.003) * back * 0.6)                           # canga
-        col = mix(col, PAL["leatherLight"], band(np.abs(y - 1.375), 0.0, 0.006, 0.003) * back * 0.35 * (vnoise(P, 10, 7) > 0.45))
-        col = mix(col, PAL["leatherShadow"], band(y, 1.50, 1.58, 0.01) * 0.35)                                                  # gola
-        c["ao_strength"] = 0.65
-        c["grad"] = 0.92 + 0.16 * smoothstep(0.8, 1.55, y) + 0.08 * np.clip(N[:, 1], 0, 1)
+        col = mix(col, PAL["leather"] * 0.80, band(np.abs(x), 0.0, 0.004, 0.0015) * band(y, 0.84, 1.50, 0.01) * back * 0.5)
+        col = mix(col, PAL["leather"] * 0.85, band(np.abs(y - 1.36), 0.0, 0.004, 0.002) * back * 0.4)
+        col = mix(col, PAL["leather"] * 0.85, band(y, 1.52, 1.58, 0.02) * 0.30)                                                 # gola
+        c["ao_strength"] = 0.45
+        c["grad"] = 0.98 + 0.10 * smoothstep(0.8, 1.55, y) + 0.05 * np.clip(N[:, 1], 0, 1)
         return np.clip(col, 0, 1)
 
     def paint_pants(c):
