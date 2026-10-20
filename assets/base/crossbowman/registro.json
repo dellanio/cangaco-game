@@ -1,0 +1,35 @@
+{
+  "id": "crossbowman",
+  "rodada": "unidades16-20261020",
+  "aceite": "91878607",
+  "estado": "candidata parcial;primeiro quadro E aguardando revisao",
+  "tentativasReprovadas": 0,
+  "metodo": "Um quadro integral nativo por chamada;pilotoEantesS;nenhum ciclo montado",
+  "referenciaPropria": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/crossbowman/base-e.png",
+  "referenciasParciais": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/crossbowman/referencias-parciais.json",
+  "chamadas": {
+    "image_gen": 1,
+    "SpriteCook": 0,
+    "tetoPilotoE": 17,
+    "custoMonetario": "nao informado"
+  },
+  "fontes": [
+    {
+      "id": "exec-232407f9-4619-45b3-b0bd-77fc17092cb2",
+      "arquivo": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/crossbowman/quadro-e-01-1.png",
+      "sha256": "58bc181657951e7672c536c08c9d786892e6be92bd07e0ac0fd526f32aeab084",
+      "bytes": 849378,
+      "quadros": 1,
+      "estado": "apta somente a orientar E02; revisao independente confirmou contato, porte, camera e equipamento"
+    }
+  ],
+  "andar16": false,
+  "acoes16": false,
+  "direcoesAptas": [],
+  "atlasNovo": null,
+  "atlasAnteriorBytes": 369791,
+  "padraoPreservado": true,
+  "distUltimoBuildBytes": 58815147,
+  "proximo": "E02 usando somente E01 como alvo; medir ambos contatos",
+  "regua": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/crossbowman/regua-e01.json"
+}

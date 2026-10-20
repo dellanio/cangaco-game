@@ -416,7 +416,7 @@
     {
       "id": "crossbowman",
       "montado": false,
-      "estado16": "pendente",
+      "estado16": "candidata",
       "tentativas": 0,
       "andar16": false,
       "acoes16": false,
@@ -432,10 +432,8 @@
         "morrer": 12
       },
       "pendencias": [
-        "produzir/revisar caminhada16",
-        "acoes16",
-        "5vistas/capturasURLnormal",
-        "atlas/dist"
+        "E01 apta somente a orientar E02; regua dos dois apoios fixada",
+        "E02a16, demais vistas, acoes16 e capturas no jogo pendentes; legado preservado"
       ]
     },
     {
