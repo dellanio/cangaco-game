@@ -382,9 +382,9 @@ def make_painters():
         for sx in (-1, 1):
             px = sx * 0.118
             inside = band(np.abs(x - px), 0.0, 0.056, 0.012) * band(y, 1.08, 1.45, 0.015) * smoothstep(0.1, 0.4, N[:, 2])
-            col = mix(col, mix(PAL["cabraBrown"], PAL["leatherLight"], 0.22), inside * 0.60)
-            edge = band(np.abs(np.abs(x - px) - 0.057), 0.0, 0.0035, 0.0015) * band(y, 1.075, 1.455, 0.004) * smoothstep(0.1, 0.4, N[:, 2])
-            col = mix(col, PAL["leather"] * 0.80, edge * 0.60)
+            col = mix(col, mix(PAL["cabraBrown"], PAL["leatherLight"], 0.12), inside * 0.38)
+            edge = band(np.abs(np.abs(x - px) - 0.057), 0.0, 0.005, 0.002) * band(y, 1.075, 1.455, 0.004) * smoothstep(0.1, 0.4, N[:, 2])
+            col = mix(col, PAL["leather"] * 0.78, edge * 0.70)
             wear = band(np.abs(np.abs(x - px) - 0.045), 0.0, 0.006, 0.003) * band(y, 1.10, 1.43, 0.01) * smoothstep(0.1, 0.4, N[:, 2]) * (vnoise(P, 7, 8) > 0.72)
             col = mix(col, PAL["leatherLight"], wear * 0.35)
         col = mix(col, PAL["leather"] * 0.80, band(np.abs(x), 0.0, 0.004, 0.0015) * band(y, 1.02, 1.56, 0.01) * smoothstep(0.2, 0.5, N[:, 2]) * 0.55)
