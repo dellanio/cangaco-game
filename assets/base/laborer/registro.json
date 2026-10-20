@@ -1,0 +1,67 @@
+{
+  "id": "laborer",
+  "rodada": "unidades16-20261020",
+  "estado": "reprovada",
+  "aceite": "1cfe624d",
+  "tentativasReprovadas": 2,
+  "referenciaPropria": "D:/projetos-pessoal/cangaco-game-teste-spritecook/assets/base/units/laborer-spritecook-pintado/walk_s.png",
+  "chamadas": {
+    "image_gen": 2,
+    "SpriteCook": 0,
+    "custoMonetario": "nao informado pela ferramenta"
+  },
+  "fontes": [
+    {
+      "arquivo": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/laborer/andar-s-1.png",
+      "geracao": "exec-0e4f2f34-3374-4e0b-957d-17880b032db8",
+      "motivo": "repeticao1-4;trocas4→5,7→8,11→12→13→14sem passagens encadeadas",
+      "sha256": "4F2745809E8B8F7A4C60233465F25A8B131403F831BE1DC07BDC61295815671C",
+      "bytes": 1558103
+    },
+    {
+      "arquivo": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/laborer/andar-s-2.png",
+      "geracao": "exec-b818bde3-bea4-4530-80c5-f667310d948b",
+      "motivo": "troca1→2→3;joelho6sem travessia;repeticao9-11;passagens opostas ausentes",
+      "sha256": "974325C4AD01B73995211F045C109F7D8A6DD1291B6D2449C29797873D5044D0",
+      "bytes": 1632702
+    }
+  ],
+  "revisaoIndependente": "revisao_serf;pranchas estaticas abertas;nao alegada reproducao GIF",
+  "auditoria": {
+    "alpha": 128,
+    "figurasSeparadas": [
+      16,
+      16
+    ],
+    "dimensoes": [
+      1254,
+      1254
+    ],
+    "folgasVerticaisPx": [
+      [
+        18,
+        11,
+        11
+      ],
+      [
+        13,
+        9,
+        6
+      ]
+    ],
+    "componentesSecundariosAreaMaiorIgual2": [
+      0,
+      0
+    ],
+    "naturalidade": "reprovada visualmente pela revisao independente;geometria nao prova fases"
+  },
+  "andar16": false,
+  "acoes16": false,
+  "direcoesAptas": [],
+  "atlasNovo": null,
+  "padraoPreservado": true,
+  "distUltimoBuildBytes": 58815147,
+  "proximo": "serf",
+  "observacao": "Nenhuma nova folha de outra vista/acao apos duas reprovacoes. Sem usar cutout descartado. Registro de tentativa nao homologacao.",
+  "atlasAnteriorBytes": 1568484
+}

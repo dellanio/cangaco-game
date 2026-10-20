@@ -2850,3 +2850,12 @@ Obreiro de produção possui8quadros reais por ação,81px: não satisfaz16nem86
 
 - Meta fornece Obreiro como referência e proíbe outra unidade pintada como referência: interpretação conservadora é usar Obreiro somente como régua de altura e descrição textual de acabamento; geração de cada id recebe apenas a própria identidade. Nenhuma referência Serf→Builder ou Builder→Serf.
 - Vários ofícios trabalham ocultos no prédio e não têm animação externa no manifesto. Não inventar FSM/exposição de pessoa/tempo: registrar essa pendência específica e seguir as ações com consumidor; não declarar esses ofícios integralmente concluídos por mera base parada.
+
+## 2026-10-20 — I-ARTE-OBREIRO-DEZESSEIS (Obreiro16quadros, rodada encerrada por duas reprovações)
+
+Aceite1cfe624d anterior à produção. Duas chamadas nativas image_gen,0SpriteCook; somente referência do próprio Obreiro aprovado walk_s.png, nenhum Serf ou outra unidade pintada. Fontes/prompts/auditorias externas em D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/laborer/. Ambas fontes1254x1254com16figuras separadas;1558103/1632702bytes,folgas entrelinhas18/11/11e13/9/6px. Auditoria alfa>=128não encontrou componentes secundários>=2pixels. Franjas coloridas vistas no preview não comprovam manchas opacas; não limpar alfa por script nem vender a medida como aprovação anatômica.
+
+Revisor independente revisao_serf abriu ambas:REPROVADAS. Na1,1-4repetemfamilia;4→5e7→8trocam lado sem passagem;11→12→13→14alternam indevidamente. Na2,1→2→3troca perna e volta;6temjoelhoalto sem progressão;9-11repetemlado;12-16novos saltos. Principal abriu ambas e concorda com a falta de dois apoios/passagens opostas. Parecer é de prancha estática; não alegar reprodução de GIF. Encerrar este id conforme regra2reprovações; não produzir demais vistas/ações nem instalar o ciclo inadequado.
+
+Registro pequeno assets/base/laborer/registro.json. Atlas novo NÃO montado, logo sem peso novo. Atlas padrão anterior8quadros preservado; não satisfaz a meta16. Dist do build inicial58815147bytes/724arquivos,0,abaixo80MB;nenhuma mudança de render/PNG/manifesto desde essa medição. Sem captura em jogo da candidata reprovada e sem alegar portões completos. Sem sim/data/test-results/.claude/main/merge/push. Próximo serf, sem encerrar meta29.
+Fechamento Obreiro: atlas anterior1568484bytes. verify:rapido0/41s,tipo/lint/dados0,0testesrelacionados(documentos/registro);semalteracao de codigo. Fontes comSHA/bytes no registro. Novo atlas e novas ações permanecem ausentes.
