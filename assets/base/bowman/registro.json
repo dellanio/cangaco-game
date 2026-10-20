@@ -1,0 +1,35 @@
+{
+  "id": "bowman",
+  "rodada": "unidades16-20261020",
+  "aceite": "269775b5",
+  "estado": "candidata parcial;primeiro quadro E aguardando revisao",
+  "tentativasReprovadas": 0,
+  "metodo": "Um quadro integral nativo por chamada;pilotoEantesS;nenhum ciclo montado",
+  "referenciaPropria": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/bowman/base-e.png",
+  "referenciasParciais": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/bowman/referencias-parciais.json",
+  "chamadas": {
+    "image_gen": 1,
+    "SpriteCook": 0,
+    "tetoPilotoE": 17,
+    "custoMonetario": "nao informado"
+  },
+  "fontes": [
+    {
+      "id": "exec-bb27a5af-79f0-4614-a2c2-4c946ebf324d",
+      "arquivo": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/bowman/quadro-e-01-1.png",
+      "sha256": "5d836a8d368ca930bd481cc734a8cd9d5b83da1cc41fd19d7d72ac1387467f9f",
+      "bytes": 837935,
+      "quadros": 1,
+      "estado": "apta somente a orientarE02;revisao_unidades confirmou contato/porte/camera/equipamento"
+    }
+  ],
+  "andar16": false,
+  "acoes16": false,
+  "direcoesAptas": [],
+  "atlasNovo": null,
+  "atlasAnteriorBytes": 360339,
+  "padraoPreservado": true,
+  "distUltimoBuildBytes": 58815147,
+  "proximo": "E02 com compensacao separada dos dois apoios",
+  "regua": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/bowman/regua-e01.json"
+}
