@@ -2,10 +2,10 @@
   "id": "blacksmith",
   "rodada": "unidades16-20261020",
   "aceite": "5374ed48",
-  "estado": "candidata parcial;quatro chaves nao sao animacao16",
-  "tentativasReprovadas": 1,
+  "estado": "reprovada",
+  "tentativasReprovadas": 2,
   "chamadas": {
-    "image_gen": 2,
+    "image_gen": 3,
     "SpriteCook": 0,
     "tetoFrontal": 6,
     "custoMonetario": "nao informado"
@@ -28,9 +28,17 @@
       "bytes": 1254508,
       "quadros": 4,
       "estado": "apta somente a orientar piloto;passagensopostas baixas;cruzamento lateral acentuado a conferir no ciclo"
+    },
+    {
+      "id": "exec-62e3a1da-5761-4118-89be-c0ad76c30d67",
+      "arquivo": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/blacksmith/trecho-a-1.png",
+      "sha256": "542899701e4746e74ee583a4f104c73b65f3c796ca5494b92d7a13e715f98fa5",
+      "bytes": 1292452,
+      "quadros": 4,
+      "estado": "reprovada;trechoA troca apoio1RIGHT→2/3LEFT→4RIGHT em vez de recepcao/toeoff/aproximacao no mesmo apoio"
     }
   ],
-  "revisaoIndependente": "revisao_serf abriu ambas;chaves1reprovadas,chaves2aptas somente a orientar piloto;semGIF/jogo",
+  "revisaoIndependente": "revisao_serf;chaves1reprovadas,chaves2aptas somente a orientar,trechoA reprovado;semGIF/jogo",
   "andar16": false,
   "acoes16": false,
   "direcoesAptas": [],
@@ -38,5 +46,5 @@
   "atlasAnteriorBytes": 285628,
   "padraoPreservado": true,
   "distUltimoBuildBytes": 58815147,
-  "proximo": "trechoA"
+  "proximo": "recruit"
 }
