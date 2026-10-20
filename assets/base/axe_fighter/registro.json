@@ -1,0 +1,34 @@
+{
+  "id": "axe_fighter",
+  "rodada": "unidades16-20261020",
+  "aceite": "5057a7f8",
+  "estado": "candidata parcial;primeiro quadro E aguardando revisao",
+  "tentativasReprovadas": 0,
+  "metodo": "Um quadro integral nativo por chamada;pilotoEantesS;nenhum ciclo montado",
+  "referenciaPropria": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/axe_fighter/base-e.png",
+  "referenciasParciais": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/axe_fighter/referencias-parciais.json",
+  "chamadas": {
+    "image_gen": 1,
+    "SpriteCook": 0,
+    "tetoPilotoE": 17,
+    "custoMonetario": "nao informado"
+  },
+  "fontes": [
+    {
+      "id": "exec-b648402c-077e-4aa0-9b80-626e341e101b",
+      "arquivo": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/axe_fighter/quadro-e-01-1.png",
+      "sha256": "d7a01b7041b8d1405aeef306121f1e6975fe2cafc01c17f4088cd4304ccf7373",
+      "bytes": 828907,
+      "quadros": 1,
+      "estado": "aguardando revisao de contato/porte/camera;nao animacao"
+    }
+  ],
+  "andar16": false,
+  "acoes16": false,
+  "direcoesAptas": [],
+  "atlasNovo": null,
+  "atlasAnteriorBytes": 376735,
+  "padraoPreservado": true,
+  "distUltimoBuildBytes": 58815147,
+  "proximo": "revisao quadroE01"
+}

@@ -3117,3 +3117,11 @@ Registro pequeno/tabela29 atualizados:15reprovadas,14pendentes. NenhumGIF/jogo/a
 Cabra encerrado emeb7918fb;verify:rapido0/49s,tipos/lint/dados verdes,zero testes relacionados a registros. Próximo axe_fighter(Cabra de Gibão): próprio original-1/SHA41ba4c31 conferidos e original aberto. Gibão castanho costurado,bigode,calça oliva e facão próprios,semchapéu. Não trocar facão por machado só por causa do id neutro.
 
 Aceite próprio incorpora apoio no mundo desde o primeiro par:pilotoEum quadro integral por chamada,1tile/ciclo16,escala comum92/alturaE01,contato recua4/escala na fonte a cada fase,sem normalizar PNGs ou escolher ritmo depois para passar. Teto17e2reprovaçõesID preservados,todos os portões e cinco vistas continuam exigidos. Não há novas derivações/gerações desteIDainda;produção intacta. O método de quadro único ainda não entregou um ciclo16 válido.
+
+## 2026-10-20 — I-ARTE-GIBAO-PINTADO-DEZESSEIS (primeiro contatoE)
+
+Aceite5057a7f8 antes das derivações/arte,verify:rapido0/43s. Fonte própria SHA41ba4c31 conferida;terceira figura bbox968,23..1240,701. Perfil recortado rigidamente x900..1287/padding724quadrado378957bytes com guarda alfa128nas duas bordas;torso/equipamento próprios e caixas/hashes externos em axe_fighter/referencias-parciais.json. Ambas referências abertas,nenhuma outra unidade enviada.
+
+E01exec-b648402c-077e-4aa0-9b80-626e341e101b preservado com prompt/auditoria externos:1254x1254,828907bytes,1corpo,zero secundários>=2 sob trava. Principal abriu:perfilE,gibão/bigode/roupas/facão próprios,perna próxima avançada,ponta elevada e calcanhar traseiro levantado;braço livre contrabalança. Revisor solicitado para porte/câmera/contatos. Um quadro não prova animação ou locomoção;nenhum par avaliado ainda.
+
+Régua E01 e alvo geométrico de recuoE02 calculados externamente em regua-e01.json a partir da altura observada e do portão1tile/ciclo16já escrito,sem corrigir qualquer pixel. Seleção da região anatômica do calcanhar é proxy da borda e exige revisão visual,não ponto material. Uma chamada nativa de teto17E,zeroSpriteCook,custo não informado. SemGIF/jogo/atlasnovo/integração.
