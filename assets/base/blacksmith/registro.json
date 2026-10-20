@@ -1,0 +1,42 @@
+{
+  "id": "blacksmith",
+  "rodada": "unidades16-20261020",
+  "aceite": "5374ed48",
+  "estado": "candidata parcial;quatro chaves nao sao animacao16",
+  "tentativasReprovadas": 1,
+  "chamadas": {
+    "image_gen": 2,
+    "SpriteCook": 0,
+    "tetoFrontal": 6,
+    "custoMonetario": "nao informado"
+  },
+  "referenciaPropria": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/blacksmith/base-s.png",
+  "referenciasParciais": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/blacksmith/referencias-parciais.json",
+  "fontes": [
+    {
+      "id": "exec-a4076e2c-8c26-46a2-acc2-59a50603acaa",
+      "arquivo": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/blacksmith/chaves-1.png",
+      "sha256": "938921ff3e146d818058792d59a9f4a47830d61b6bff54480008303b604f3698",
+      "bytes": 1254886,
+      "quadros": 4,
+      "estado": "reprovada;2/4mesma configuracao com botaatras"
+    },
+    {
+      "id": "exec-d9610e1a-cd74-41fb-8928-2dbf166751f2",
+      "arquivo": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/blacksmith/chaves-2.png",
+      "sha256": "de93ab73cbedb920e5661635d2b16a80c150a4021a3003978b6cf107735ce873",
+      "bytes": 1254508,
+      "quadros": 4,
+      "estado": "apta somente a orientar piloto;passagensopostas baixas;cruzamento lateral acentuado a conferir no ciclo"
+    }
+  ],
+  "revisaoIndependente": "revisao_serf abriu ambas;chaves1reprovadas,chaves2aptas somente a orientar piloto;semGIF/jogo",
+  "andar16": false,
+  "acoes16": false,
+  "direcoesAptas": [],
+  "atlasNovo": null,
+  "atlasAnteriorBytes": 285628,
+  "padraoPreservado": true,
+  "distUltimoBuildBytes": 58815147,
+  "proximo": "trechoA"
+}
