@@ -2793,3 +2793,21 @@ Aceite e plano antes do codigo: `2f4071a4` (BUILD_PLAN.md, `docs/planos/2026-10-
 **Hipoteses, nao verificadas:** (1) que chuva suave e Perlin valem na URL normal: o codigo esta no jogo normal (`clima-visual.ts`, `vento.ts`), mas a captura deste item nao isola chuva nem vento; o roteiro `I-TELA-CHUVA-PINGOS-SUAVES` abre com `arte=pintada` e nao foi rerodado; (2) vegetacao, agua, solo e rocados: confirmados por teste de composicao e por captura da partida padrao so no Obreiro, no ouro e no ferro; nao abri captura de arvore ou de milho na URL normal; (3) o Obreiro aqui e o atlas da branch do ChatGPT (81 px), nao o da `teste-spritecook` (86 px, andar de frente v3 e nitidez); (4) as aprovacoes explicitas do operador sao so ouro e ferro (prévia), as oito bases civis e o lajedo cinza; cana, milho, carvao, jazida, mina de ferro, chuva e Perlin tem so "APTO" de revisor independente, com a avaliacao do operador em branco nos docs.
 
 Nao rodados, por ordem da fase: `test:longo`, `shot:todos`, `verify` completo. Serf: nao houve geracao de arte.
+
+
+## 2026-10-20 — I-TELA-MERCADORIAS-PINTADAS-PADRAO (mercadorias pintadas como padrao; clima provado sem parametro)
+
+Aceite antes do codigo: `94c6cc7b`, com emenda `22a42e54` (sao 28 ids do manifesto mais `grapes`, 29 PNG; o primeiro texto dizia 30). Sem `src/sim`, manifesto normal intacto.
+
+**Virou padrao:** os 29 icones de mercadoria pintados (barra de recursos, pilha sem PNG proprio, carga entre as maos). Copia byte a byte (teste por SHA-256) de `assets/depuracao/pintados/mercadorias/` para `assets/sprites/mercadorias-pintadas/` (o jogo so carrega `assets/sprites/`; a depuracao segue com a dela). `extrasPadrao` ganhou `urlsDasMercadorias` e as chaves `icone:<id>:mercadoria`; **nao** ganhou `cargaNasMaos` (posiciona sobre o Carregador pintado, que fica de fora).
+
+**Clima provado na URL normal:** `I-TELA-CHUVA-PINGOS-SUAVES` e `I-TELA-CLIMA-RUIDO-PERLIN` passaram a abrir `/?pausado&semNevoa` (sem `arte`, `depuracao`, `previaCorrecoes`) e sairam 0 com as mesmas afirmacoes. Fecha a hipotese (1) do registro anterior.
+
+**Verificado:** `verify:rapido` 0; suite inteira 464 arquivos / 3559 testes verdes, 84 pulados (proveniencia por fonte PNG); `npm run build` 0, 724 arquivos, 58,82 MB, `conferir-dist` sem problema, 0 arquivos de `assets/depuracao/` no build; roteiro `I-TELA-VISUAL-PINTADO-PADRAO` 0 no dev e no `dist` servido, agora com: SHA-256 de >=3 icones da barra igual ao pintado, textura de madeira carregada pelo Phaser = pintada, icones antigos de madeira, pedra e carvao nao carregados; `F16b` e `I-TELA-MENU-DA-PROPOSTA` 0. Captura aberta: `screenshots/I-TELA-MERCADORIAS-PINTADAS-PADRAO-barra.png` (barra de recursos; que sao os pintados e provado pelo SHA, nao pela imagem).
+
+**Observado, nao corrigido:**
+- `I-ARTE-CARGAS-PINTADAS` (que delega a `I-ARTE-CIVIS-PINTADOS-PILOTO.js`) falha em "loader trouxe os dois atlas pintados". **Falhava ja em `c4b9dd27`, o squash original, e no HEAD sem as mudancas deste item.** Hipotese, nao verificada: o roteiro espera `laborer.png` em `/assets/depuracao/pintados/`, e o piloto passou a carregar o atlas do Obreiro SpriteCook de `assets/sprites/units/obreiro-spritecook-pintado/`. Nao sei se falhava na branch do ChatGPT antes do squash.
+- `J-SAVE-LADO-DO-COMANDO` e `I-ARTE-SERRA-OESTE-PINTADA` falharam uma vez cada em duas corridas da suite inteira e passaram isolados e na corrida seguinte. Instabilidade sob carga (havia varios servidores vite de outras worktrees no ar); causa nao investigada.
+- O Vite embute no JS os PNG abaixo de 4 KB: 25 dos 29 aparecem como arquivo no `dist/`, os outros 4 vao inline.
+
+**Nao existe para promover:** ouro nas faces e reflexo do ouro (reprovados, o efeito foi retirado; nao ha codigo nem arquivo no repositorio) e o lajedo cinza (aprovado visualmente, mas sem consumidor: a guarda de alfa recusa 49 px e falta a geometria dos 13 setores; so ha `data/lajedo-cinza-elevado-auditoria.json`). **Existe e nao foi promovido:** lajedo (13 pecas ocres da previa), serra principal (453 tiles) e contorno da serra (candidata retirada); ficam so na previa de dev, a decidir pelo operador.

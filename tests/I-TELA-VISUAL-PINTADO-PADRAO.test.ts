@@ -40,10 +40,8 @@ describe('I-TELA-VISUAL-PINTADO-PADRAO — a composicao do conjunto padrao (acei
     for (const k of chaves) expect(k, k).not.toMatch(/lajedo|pedreira|serra-principal/);
   });
 
-  it('nao leva mercadorias pintadas nem a carga nas maos (so existem com o Carregador)', () => {
-    expect(Object.keys(extrasPadrao)).not.toContain('urlsDasMercadorias');
+  it('nao leva a carga nas maos pintada (ela posiciona sobre o Carregador pintado, que fica de fora)', () => {
     expect(Object.keys(extrasPadrao)).not.toContain('cargaNasMaos');
-    expect(chaves.filter((k) => k.startsWith('icone:') || k.startsWith('mercadoria:'))).toEqual([]);
   });
 
   it('o piloto completo e as outras unidades nao estao no conjunto padrao', () => {
@@ -58,7 +56,6 @@ describe('I-TELA-VISUAL-PINTADO-PADRAO — o registro pelo padrao, sem URL (acei
     registrarDepuracao({ manifesto: manifestoPadrao, ...extrasPadrao, atlas: atlasesPadrao[0]!, atlases: atlasesPadrao });
     expect(unidadesNoRegistro()).toEqual(['laborer']);
     expect(depuracaoRegistrada()?.cargaNasMaos).toBeUndefined();
-    expect(depuracaoRegistrada()?.urlsDasMercadorias).toBeUndefined();
   });
 
   it('o manifesto normal nao mudou (o SHA e o de antes do item)', () => {
@@ -137,5 +134,30 @@ describe('I-TELA-VISUAL-PINTADO-PADRAO — o controle dos roteiros (?arte=antiga
   it('a entrada so registra o padrao fora de arte=antiga', () => {
     const fonte = readFileSync('src/inicio.ts', 'utf8');
     expect(fonte).toMatch(/if \(!arteAntiga\(window\.location\.search\)\) registrarDepuracao\(\{ manifesto: manifestoPadrao/);
+  });
+});
+
+describe('I-TELA-MERCADORIAS-PINTADAS-PADRAO — os icones de mercadoria (aceite 1 e 2)', () => {
+  const idsDoManifesto = Object.keys((normal as unknown as { icones: { mercadorias: Record<string, unknown> } }).icones.mercadorias).filter((k) => k !== '_doc');
+  const esperados = [...idsDoManifesto, 'grapes'].sort();
+
+  it('sao os 28 ids do manifesto mais grapes, com a chave de textura e a URL de cada um', () => {
+    expect(idsDoManifesto.length).toBe(28);
+    expect(Object.keys(extrasPadrao.urlsDasMercadorias).sort()).toEqual(esperados);
+    expect(chaves.filter((k) => k.startsWith('icone:')).sort()).toEqual(esperados.map((id) => `icone:${id}:mercadoria`).sort());
+    for (const id of esperados) expect(extrasPadrao.texturas[`icone:${id}:mercadoria`], id).toBe(extrasPadrao.urlsDasMercadorias[id]);
+  });
+
+  it('os 29 PNG de sprites sao copia byte a byte dos de depuracao, e a depuracao segue com os dela', () => {
+    for (const id of esperados) {
+      const novo = readFileSync(`assets/sprites/mercadorias-pintadas/${id}.png`);
+      const velho = readFileSync(`assets/depuracao/pintados/mercadorias/${id}.png`);
+      expect(createHash('sha256').update(novo).digest('hex'), id).toBe(createHash('sha256').update(velho).digest('hex'));
+    }
+  });
+
+  it('o registro entrega as URLs ao main.ts, que as le de depuracaoRegistrada()', () => {
+    registrarDepuracao({ manifesto: manifestoPadrao, ...extrasPadrao, atlas: atlasesPadrao[0]!, atlases: atlasesPadrao });
+    expect(Object.keys(depuracaoRegistrada()?.urlsDasMercadorias ?? {}).sort()).toEqual(esperados);
   });
 });

@@ -28,8 +28,21 @@ import { texturasDaArvoreDerrubadaPintada } from './arvore-derrubada-pintada-pil
 import { texturasDaVegetacaoPintada } from './vegetacao-pintada-piloto';
 import ouroCentralUrl from '../../assets/sprites/previas/correcoes/ouro-central.png?url';
 import ferroCentralUrl from '../../assets/sprites/previas/correcoes/ferro-central.png?url';
+import { chaveDoIcone } from './icone-da-mercadoria';
 import type { EntradaDeAsset, Manifesto } from './manifesto';
 import type { Regioes } from './previa-correcoes-pintadas';
+
+/**
+ * Os icones de mercadoria pintados (os 29 do manifesto mais `grapes`), de `assets/sprites/mercadorias-pintadas/`,
+ * copia byte a byte de `assets/depuracao/pintados/mercadorias/` (que o piloto e os testes antigos seguem lendo).
+ */
+const arquivosDasMercadorias = import.meta.glob('../../assets/sprites/mercadorias-pintadas/*.png', { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
+export const urlsDasMercadoriasPadrao: Readonly<Record<string, string>> = Object.fromEntries(
+  Object.entries(arquivosDasMercadorias).map(([caminho, url]) => [caminho.replace(/^.*\/([^/]+)\.png$/, '$1'), url]),
+);
+const iconesDasMercadorias: Readonly<Record<string, string>> = Object.fromEntries(
+  Object.entries(urlsDasMercadoriasPadrao).map(([id, url]) => [chaveDoIcone(id), url]),
+);
 
 /** As regioes da camada de minerais externos que viraram padrao (o resto e previa de dev). */
 export const REGIOES_PADRAO: Regioes = ['ouro', 'ferro'];
@@ -65,9 +78,11 @@ export const extrasPadrao: {
   readonly sombrasDePredio: Readonly<Record<string, typeof sombrasDaMinaPintada.iron_mine>>;
   readonly iconesDePredio: Readonly<Record<string, string>>;
   readonly texturas: Readonly<Record<string, string>>;
+  readonly urlsDasMercadorias: Readonly<Record<string, string>>;
 } = {
   predios: [jazidaDeCarvaoPintada, minaDeFerroPintada],
   sombrasDePredio: { ...sombrasDaJazidaPintada, ...sombrasDaMinaPintada },
   iconesDePredio: { ...iconesDaJazidaPintada, ...iconesDaMinaPintada },
-  texturas: { ...base, ...urlsDosMinerais, ...chaoDoCanavial },
+  texturas: { ...base, ...urlsDosMinerais, ...chaoDoCanavial, ...iconesDasMercadorias },
+  urlsDasMercadorias: urlsDasMercadoriasPadrao,
 };

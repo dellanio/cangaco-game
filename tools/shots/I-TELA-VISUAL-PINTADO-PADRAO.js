@@ -66,6 +66,21 @@ async function roteiro({ page, estado, capturar, afirmar }) {
   afirmar(cores.some((t) => t.indice > 4), 'a partida padrao tem milho para comparar');
   afirmar(cores.filter((t) => t.indice > 4).every((t) => t.tint === previa.groundWhite), 'o milho segue branco');
 
+  // I-TELA-MERCADORIAS-PINTADAS-PADRAO, aceite 3 — os icones de mercadoria pintados, sem parametro
+  const barra = await page.evaluate(() => [...window.document.querySelectorAll('#barra-rapida .item img')].map((i) => i.src));
+  afirmar(barra.length >= 3, 'a barra de recursos tem icones: ' + barra.length);
+  const pintadasNaBarra = await Promise.all(barra.map(async (u) => (await sha(page, u))));
+  const doDisco = ['timber', 'stone', 'coal', 'iron', 'gold', 'corn', 'loaves'].map((id) => require('node:crypto').createHash('sha256').update(fs.readFileSync(`assets/sprites/mercadorias-pintadas/${id}.png`)).digest('hex'));
+  afirmar(pintadasNaBarra.filter((h) => doDisco.includes(h)).length >= 3, 'ao menos 3 icones da barra sao os pintados (SHA-256 do arquivo carregado)');
+  // a textura que o Phaser carregou (icone:timber:mercadoria): o Blob realmente desenhado e o PNG pintado
+  const hashesDosBlobs = await page.evaluate(async () => Promise.all([...window.__blobsDoJogo.values()].map(async (b) =>
+    Array.from(new Uint8Array(await window.crypto.subtle.digest('SHA-256', await b.arrayBuffer())), (x) => x.toString(16).padStart(2, '0')).join(''))));
+  const madeiraPintada = require('node:crypto').createHash('sha256').update(fs.readFileSync('assets/sprites/mercadorias-pintadas/timber.png')).digest('hex');
+  afirmar(hashesDosBlobs.includes(madeiraPintada), 'a textura carregada pelo Phaser para a madeira e a pintada');
+  const mercadoriasAntigas = ['timber', 'stone', 'coal'].map((id) => require('node:crypto').createHash('sha256').update(fs.readFileSync(`assets/sprites/mercadorias/${id}.png`)).digest('hex'));
+  afirmar(!mercadoriasAntigas.some((h) => hashesDosBlobs.includes(h)), 'os icones antigos de madeira, pedra e carvao nao foram carregados');
+  afirmar(JSON.stringify(s.unidadesPintadas) === JSON.stringify(['laborer']), 'o Carregador continua fora: so o Obreiro e pintado');
+
   // aceite 5 — a Pedreira e o menu continuam os de antes
   afirmar(Object.keys(s.prediosAlternativos ?? {}).length === 0, 'nenhum predio com arte alternativa (a Pedreira original fica)');
   afirmar(Object.values(s.spritesDePredio ?? {}).every((k) => /^predio:[a-z_]+:(completo|obra\d*|\d+)$/.test(k) || typeof k === 'string'), 'sprites de predio pelas chaves normais');
@@ -79,6 +94,7 @@ async function roteiro({ page, estado, capturar, afirmar }) {
   const cx = (ouro.x + ferro.x) / 2, cy = (ouro.y + ferro.y) / 2;
   await zoom(1, cx, cy);
   await capturar('ouro-e-ferro-zoom-1');
+  await page.locator('#barra-rapida').screenshot({ path: 'screenshots/I-TELA-MERCADORIAS-PINTADAS-PADRAO-barra.png' });
   await zoom(2, ouro.x, ouro.y - 40);
   await capturar('ouro-zoom-2');
 

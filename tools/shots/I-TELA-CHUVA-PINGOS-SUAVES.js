@@ -1,7 +1,7 @@
 'use strict';
 const fs=require('node:fs'),{URL}=require('node:url');const cfg=require('../../data/clima-visual.json'),clima=require('../../data/clima.json'),tempo=require('../../data/time.json');
 async function roteiro({page,estado,afirmar,capturar}){
- await page.goto(new URL('/?pausado&semNevoa&arte=pintada&depuracao=serf,laborer&previaCorrecoes=1',page.url()).href);await page.waitForFunction(()=>window.__cangaco?.pronto&&window.__cangaco.qualidadeDaChuva);
+ await page.goto(new URL('/?pausado&semNevoa',page.url()).href);await page.waitForFunction(()=>window.__cangaco?.pronto&&window.__cangaco.qualidadeDaChuva);
  const conferir=async()=>{const s=await estado(),q=s.qualidadeDaChuva;afirmar(q.pool===cfg.chuva.maximo&&q.texturas===1,'pool fixo e material unico');afirmar(q.ativas===s.clima.gotas,'imagens reais seguem gotas da estacao');afirmar(q.niveisDeAlfa>100,'material real tem alfa suave');for(const k of ['x','y','largura','altura'])afirmar(Math.abs(s.clima.limites[k]-s.clima.vista[k])<.01,'cobertura '+k);return s;};
  const rows=[];let s=await conferir();afirmar(s.clima.estacao==='inverno','partida em inverno');afirmar(new Set(s.qualidadeDaChuva.amostras.map(a=>a.comprimentoTela)).size>1,'comprimentos variam');afirmar(new Set(s.qualidadeDaChuva.amostras.map(a=>a.alfa)).size>1,'profundidades variam');
  const pontos=s.qualidadeDaChuva.amostras.map(a=>[a.xTela,a.yTela]);

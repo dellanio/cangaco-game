@@ -5,7 +5,7 @@ const chuva=require('./I-TELA-CHUVA-PINGOS-SUAVES');
 const mapa=require('../../data/maps/sertao-128.json');
 async function roteiro(ctx){
  const {page,estado,afirmar,capturar}=ctx;
- await page.goto(new URL('/?pausado&semNevoa&arte=pintada&previaCorrecoes=1',page.url()).href);
+ await page.goto(new URL('/?pausado&semNevoa',page.url()).href);
  await page.waitForFunction(()=>window.__cangaco?.pronto&&window.__cangaco.qualidadeDaChuva);
  let melhor={x:0,y:0,n:0};
  for(let y=0;y<mapa.altura-8;y+=4)for(let x=0;x<mapa.largura-12;x+=4){const n=mapa.recursos.tree.filter(([gx,gy])=>gx>=x&&gx<x+12&&gy>=y&&gy<y+8).length;if(n>melhor.n)melhor={x,y,n};}
