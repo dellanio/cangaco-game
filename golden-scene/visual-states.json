@@ -8,7 +8,7 @@
     "iso",
     "pianco34"
   ],
-  "harnessStatus": "A implementar pelo builder; ações abaixo são roteiro, não endpoint já existente",
+  "harnessStatus": "Implementado em scripts/visual-checks.mjs: ações settle/fresh esperam critério de estado real (window.__game.presentation), não tempo nominal.",
   "states": [
     {
       "id": "inicio",
@@ -115,11 +115,56 @@
           "maxTicks": 1200
         },
         {
+          "type": "settle",
+          "until": "morte-assentada",
+          "timeoutMs": 30000
+        },
+        {
           "type": "dispatch",
           "command": "pause"
         }
       ],
       "onTimeout": "Registrar não concluído por seed, não forçar HP nem fabricar resultado"
+    },
+    {
+      "id": "pos-reinicio",
+      "label": "Pós-morte e reinício (T1)",
+      "actions": [
+        {
+          "type": "dispatch",
+          "command": "reset"
+        },
+        {
+          "type": "dispatch",
+          "command": "attack",
+          "target": "enemy-1"
+        },
+        {
+          "type": "runToEnd",
+          "maxTicks": 1200
+        },
+        {
+          "type": "settle",
+          "until": "morte-assentada",
+          "timeoutMs": 30000
+        },
+        {
+          "type": "dispatch",
+          "command": "reset"
+        },
+        {
+          "type": "fresh",
+          "timeoutMs": 30000
+        },
+        {
+          "type": "click",
+          "target": "player-1"
+        },
+        {
+          "type": "dispatch",
+          "command": "pause"
+        }
+      ]
     }
   ],
   "comparison": {

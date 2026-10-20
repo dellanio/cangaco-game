@@ -4,7 +4,7 @@ import type { Command } from "../sim/types";
 import type { PerfMetrics } from "../core/metrics";
 import mats from "../../golden-scene/materials.json";
 
-export interface HudUnit { instance: string; name: string; side: number; hp: number; maxHp: number; head: THREE.Vector3; dead: boolean }
+export interface HudUnit { instance: string; name: string; side: number; hp: number; maxHp: number; head: THREE.Vector3; dead: boolean; /** Pontos do corpo (pés → copa) para a etiqueta nunca cobrir o outro combatente. */ body: THREE.Vector3[] }
 
 /** HUD em DOM (papel/tinta). Lê estado e envia Commands; nunca altera a simulação. Etiquetas de HP ficam 8 px acima do chapéu. */
 export class Hud {
@@ -83,15 +83,22 @@ export class Hud {
       this.hint.textContent = w.status === "paused" ? "Pausado — P continua" : sel ? "Botão direito move e ataca · C troca a câmera" : "Clique num combatente para selecionar";
       (this.root.querySelector('[data-cmd="pause"]') as HTMLElement).textContent = w.status === "paused" ? "Continuar" : "Pausar";
     }
-    // etiquetas de HP: 8 px acima do topo do chapéu, centradas
+    // etiquetas de HP: 8 px acima do topo do chapéu, centradas; se cobrirem o corpo de outro combatente (contato), sobem até liberar
     const r = canvas.getBoundingClientRect();
+    const toPx = (p: THREE.Vector3) => { const v = p.clone().project(camera); return { x: r.left + ((v.x + 1) / 2) * r.width, y: r.top + ((1 - v.y) / 2) * r.height }; };
+    const bodies = units.map((u) => { const ps = u.body.map(toPx); return ps.length ? { u, x0: Math.min(...ps.map((p) => p.x)), x1: Math.max(...ps.map((p) => p.x)), y0: Math.min(...ps.map((p) => p.y)), y1: Math.max(...ps.map((p) => p.y)) } : null; });
     for (const u of units) {
       const t = this.tags.get(u.instance)!;
-      const v = u.head.clone().project(camera);
-      const x = r.left + ((v.x + 1) / 2) * r.width, y = r.top + ((1 - v.y) / 2) * r.height;
+      const p = toPx(u.head);
       const h = t.el.offsetHeight || 16, wd = t.el.offsetWidth || 60;
       const hide = u.dead;
-      t.el.style.transform = `translate(${Math.round(x - wd / 2)}px, ${Math.round(y - 8 - h)}px)`;
+      const tx = p.x - wd / 2;
+      let ty = p.y - 8 - h;
+      for (const b of bodies) {
+        if (!b || b.u === u || b.u.dead) continue;
+        if (tx < b.x1 && tx + wd > b.x0 && ty < b.y1 && ty + h > b.y0) ty = b.y0 - h - 2; // sobe acima do chapéu do vizinho
+      }
+      t.el.style.transform = `translate(${Math.round(tx)}px, ${Math.round(ty)}px)`;
       t.el.style.display = hide ? "none" : "flex";
     }
     if (this.perf) {

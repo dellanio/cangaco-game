@@ -41,13 +41,20 @@ export const pianco3dRender: GameRender = {
     return null; // mapeado em main.ts (precisa de seleção + botão do mouse)
   },
   keyAreas(): KeyArea[] {
-    // Área de jogo = chão jogável do mapa 12×10 + 6 tiles de borda visível (a clareira continua em terreno/tufos, HERO-SHOT 6).
-    const m = 6;
-    const pts = [[-0.5 - m, -0.5 - m], [MAP.w - 0.5 + m, -0.5 - m], [MAP.w - 0.5 + m, MAP.h - 0.5 + m], [-0.5 - m, MAP.h - 0.5 + m]].map(([x, z]) => new THREE.Vector3(x, 0, z));
+    // Área de jogo = polígono REAL do chão jogável 12×10 (sem inflar a bbox). A clareira continua além em terreno/tufos (HERO-SHOT 6),
+    // mas isso é cenário, não área que o HUD precisa respeitar. O polígono projetado entra no pnpm visual como polígono, não como retângulo.
+    const pts = [[-0.5, -0.5], [MAP.w - 0.5, -0.5], [MAP.w - 0.5, MAP.h - 0.5], [-0.5, MAP.h - 0.5]].map(([x, z]) => new THREE.Vector3(x, 0, z));
     return [{ name: "campo", critical: false, points: pts }];
   },
 };
 
-/** Áreas críticas dinâmicas (pés dos combatentes) — usadas pelo gameApi via unitAreas. */
-export const footprint = (x: number, z: number): THREE.Vector3[] => [new THREE.Vector3(x - 0.5, 0, z - 0.5), new THREE.Vector3(x + 0.5, 0, z + 0.5)];
+/**
+ * Área crítica de um combatente: casco convexo do corpo inteiro (pés → aba → topo da copa), não só a pegada.
+ * Pés ±0,40 tile no chão; aba larga a 2,10 u (±0,46 × ±0,20, lados levantados); topo da copa a `topY` (±0,20). O HUD não pode cobrir corpo nem chapéu.
+ */
+export const bodyVolume = (x: number, z: number, topY: number): THREE.Vector3[] => [
+  ...[[-0.4, -0.4], [0.4, -0.4], [0.4, 0.4], [-0.4, 0.4]].map(([dx, dz]) => new THREE.Vector3(x + dx, 0, z + dz)),
+  ...[[-0.46, -0.2], [0.46, -0.2], [0.46, 0.2], [-0.46, 0.2]].map(([dx, dz]) => new THREE.Vector3(x + dx, 2.1, z + dz)),
+  ...[[-0.2, -0.2], [0.2, -0.2], [0.2, 0.2], [-0.2, 0.2]].map(([dx, dz]) => new THREE.Vector3(x + dx, topY, z + dz)),
+];
 export const targetOf = (name: string): keyof typeof cam.targets => (name === "mobile" ? "mobile" : "desktop");

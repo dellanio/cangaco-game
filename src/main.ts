@@ -10,7 +10,7 @@ import { installGameApi } from "./testing/gameApi";
 import { game, gameRender } from "./game";
 import { PiancoViews } from "./game/pianco/views";
 import { setMaskMode } from "./game/pianco/forge";
-import { footprint, sway } from "./game/pianco/render";
+import { bodyVolume, sway } from "./game/pianco/render";
 import type { GameRender } from "./render/types";
 import type { Command } from "./sim/types";
 import tuning from "../tuning/game.json";
@@ -58,15 +58,16 @@ const unitList = (): HudUnit[] => {
   const out: HudUnit[] = [];
   for (const [id, v] of views.views) {
     const e = world.entities.get(id);
-    out.push({ instance: v.instance, name: v.kind, side: 0, hp: Math.max(0, e?.hp ?? 0), maxHp: Number(tuning.combat.hpMultiplier) * 3, head: views.headWorld(v), dead: v.dead });
+    out.push({ instance: v.instance, name: v.kind, side: 0, hp: Math.max(0, e?.hp ?? 0), maxHp: Number(tuning.combat.hpMultiplier) * 3, head: views.headWorld(v, stage.camera), dead: v.dead, body: e ? bodyVolume(e.pos.x, e.pos.z, TOP_Y) : [] });
   }
   return out;
 };
 
-// keyAreas = campo + pés dos combatentes (críticos: o HUD nunca os cobre)
+const TOP_Y = 2.25; // altura nominal do herói (scale.json); topo do chapéu
+// keyAreas = campo + corpo inteiro (pés→chapéu) dos combatentes (críticos: o HUD nunca os cobre)
 const render: GameRender = {
   ...gameRender,
-  keyAreas: () => [...gameRender.keyAreas(), ...[...world.entities.values()].map((e) => ({ name: String(e.data.instance), critical: true, points: footprint(e.pos.x, e.pos.z) }))],
+  keyAreas: () => [...gameRender.keyAreas(), ...[...world.entities.values()].map((e) => ({ name: String(e.data.instance), critical: true, points: bodyVolume(e.pos.x, e.pos.z, TOP_Y) }))],
 };
 
 if (lab) {

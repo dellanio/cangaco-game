@@ -16,6 +16,9 @@ const toStep = (a) => {
   if (a.type === "tap") return { tap: a.target };
   if (a.type === "advance") return a.until ? { until: a.until, maxS: (a.maxTicks ?? 100) / 10 } : { advance: (a.ticks ?? 10) / 10 };
   if (a.type === "runToEnd") return { runToEnd: "greedy" };
+  // T3: esperas por CRITÉRIO de estado real (apresentação), nunca por tempo nominal
+  if (a.type === "settle") return { settle: a.until ?? "morte-assentada", timeoutMs: a.timeoutMs ?? 30_000 };
+  if (a.type === "fresh") return { fresh: true, timeoutMs: a.timeoutMs ?? 30_000 };
   if (a.type === "dispatch") {
     if (a.command === "reset") return { dispatch: { type: "restart", meaningful: false } };
     if (a.command === "pause") return { dispatch: { type: "pause", meaningful: false } };
@@ -77,23 +80,32 @@ function measure({ framing, modal: modalDeclared, criticalKinds }) {
   // grade de amostragem (8 px) para uniões de retângulos
   const STEP = 8;
   const inRect = (x, y, r) => x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h;
+  // T4: áreas são POLÍGONOS (casco convexo dos pontos projetados), não a bbox deles
+  const hullOf = (pts) => { const p = [...pts].sort((a, b) => a.x - b.x || a.y - b.y); if (p.length < 3) return p; const cr = (o, a, b) => (a.x - o.x) * (b.y - o.y) - (a.y - o.y) * (b.x - o.x); const lo = [], up = []; for (const q of p) { while (lo.length > 1 && cr(lo[lo.length - 2], lo[lo.length - 1], q) <= 0) lo.pop(); lo.push(q); } for (const q of [...p].reverse()) { while (up.length > 1 && cr(up[up.length - 2], up[up.length - 1], q) <= 0) up.pop(); up.push(q); } return lo.slice(0, -1).concat(up.slice(0, -1)); };
+  const inPoly = (x, y, h) => { if (h.length < 3) return false; let inside = false; for (let i = 0, j = h.length - 1; i < h.length; j = i++) { if ((h[i].y > y) !== (h[j].y > y) && x < ((h[j].x - h[i].x) * (y - h[i].y)) / (h[j].y - h[i].y) + h[i].x) inside = !inside; } return inside; };
   const covered = (x, y) => hudRects.some((r) => inRect(x, y, r));
   let hudCells = 0, total = 0;
   for (let y = STEP / 2; y < vh; y += STEP) for (let x = STEP / 2; x < vw; x += STEP) { total++; if (covered(x, y)) hudCells++; }
   const hudRatio = hudCells / total;
   const g = window.__game;
-  const areas = g.player.keyAreas ? g.player.keyAreas() : [];
-  let playCells = 0;
-  for (let y = STEP / 2; y < vh; y += STEP) for (let x = STEP / 2; x < vw; x += STEP) if (areas.some((a) => inRect(x, y, a.rect)) && !covered(x, y)) playCells++;
-  const gameplayRatio = playCells / total;
+  const areas = (g.player.keyAreas ? g.player.keyAreas() : []).map((a) => ({ ...a, hull: hullOf(a.points) }));
+  let playCells = 0, rectCells = 0, polyCells = 0;
+  for (let y = STEP / 2; y < vh; y += STEP) for (let x = STEP / 2; x < vw; x += STEP) {
+    if (areas.some((a) => inPoly(x, y, a.hull)) && !covered(x, y)) playCells++;
+    if (areas.some((a) => inPoly(x, y, a.hull))) polyCells++;
+    if (areas.some((a) => inRect(x, y, a.rect))) rectCells++;
+  }
+  const gameplayRatio = playCells / total; // polígono real, descontado o HUD
+  const bboxRatio = rectCells / total;       // referência: o critério antigo (bbox) — só para comparação, não é gate
+  const polygonRatio = polyCells / total;
   if (!areas.length) warns.push("jogo sem keyAreas(): área de jogo e sobreposição não medidas");
   for (const a of modal ? [] : areas) {
-    let cells = 0, hit = 0;
-    for (let y = a.rect.y; y < a.rect.y + a.rect.h; y += STEP) for (let x = a.rect.x; x < a.rect.x + a.rect.w; x += STEP) { if (x < 0 || y < 0 || x > vw || y > vh) { if (a.critical) hit++; cells++; continue; } cells++; if (covered(x, y)) hit++; }
+    let cells = 0, hit = 0; const who = new Set();
+    for (let y = a.rect.y; y < a.rect.y + a.rect.h; y += STEP) for (let x = a.rect.x; x < a.rect.x + a.rect.w; x += STEP) { if (!inPoly(x, y, a.hull)) continue; if (x < 0 || y < 0 || x > vw || y > vh) { if (a.critical) hit++; cells++; continue; } cells++; if (covered(x, y)) { hit++; const r = hudRects.find((q) => inRect(x, y, q)); if (r) who.add(r.el); } }
     const frac = cells ? hit / cells : 0;
-    if (a.critical && frac > framing.criticalHudOverlapMaxRatio) fails.push(`área crítica "${a.name}" ${(frac * 100).toFixed(0)}% coberta pelo HUD ou fora da tela (máx ${(framing.criticalHudOverlapMaxRatio * 100).toFixed(0)}%)`);
+    if (a.critical && frac > framing.criticalHudOverlapMaxRatio) fails.push(`área crítica "${a.name}" ${(frac * 100).toFixed(0)}% coberta pelo HUD ou fora da tela (máx ${(framing.criticalHudOverlapMaxRatio * 100).toFixed(0)}%) por ${[...who].slice(0, 3).join(" | ") || "fora da tela"}`);
   }
-  if (!modal && areas.length && gameplayRatio < framing.gameplayMinRatio) fails.push(`área de jogo ${(gameplayRatio * 100).toFixed(0)}% da tela < ${(framing.gameplayMinRatio * 100).toFixed(0)}%`);
+  if (!modal && areas.length && gameplayRatio < framing.gameplayMinRatio) fails.push(`[DECISÃO-AD] área de jogo (polígono real do chão 12×10) ${(gameplayRatio * 100).toFixed(0)}% da tela < ${(framing.gameplayMinRatio * 100).toFixed(0)}%`);
   if (hudRatio > framing.hudMaxRatio) fails.push(`HUD ocupa ${(hudRatio * 100).toFixed(0)}% da tela > ${(framing.hudMaxRatio * 100).toFixed(0)}%`);
   // entidades fora da tela ou sob o HUD
   for (const e of g.getEntities()) {
@@ -106,11 +118,12 @@ function measure({ framing, modal: modalDeclared, criticalKinds }) {
   // safe area simulada (mobile): controles interativos não podem ficar no recorte
   const sa = framing.safeArea || { top: 0, bottom: 0 };
   if (sa.top || sa.bottom) for (const el of all.filter((e) => e.matches("button, a, input, [role=button]"))) { const r = el.getBoundingClientRect(); if (r.top < sa.top || r.bottom > vh - sa.bottom) fails.push(`controle na safe area: ${label(el)}`); }
-  return { status: g.getState().status, modal, viewport: [vw, vh], hudRatio: +hudRatio.toFixed(3), gameplayRatio: +gameplayRatio.toFixed(3), areas: areas.map((a) => ({ name: a.name, critical: a.critical, rect: a.rect })), fails, warns, textoSobreCena: overScene.slice(0, 30) };
+  return { status: g.getState().status, modal, viewport: [vw, vh], hudRatio: +hudRatio.toFixed(3), gameplayRatio: +gameplayRatio.toFixed(3), polygonRatio: +polygonRatio.toFixed(3), bboxRatioReferenceOnly: +bboxRatio.toFixed(3), areas: areas.map((a) => ({ name: a.name, critical: a.critical, rect: a.rect, hull: a.hull.map((p) => ({ x: Math.round(p.x), y: Math.round(p.y) })) })), fails, warns, textoSobreCena: overScene.slice(0, 30) };
 }
 
 const browser = await chromium.launch({ args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] });
-const report = { base, targets: {}, fails: 0 };
+const report = { base, targets: {}, fails: 0, pendingAdDecision: 0 };
+const isPending = (f) => f.startsWith("[DECISÃO-AD]");
 for (const t of only) {
   const T = cam.targets[t];
   const mobile = t === "mobile";
@@ -127,6 +140,10 @@ for (const t of only) {
     const sa = T.framing.safeArea || {};
     if (sa.top || sa.bottom) await page.addStyleTag({ content: `:root{--sat:${sa.top || 0}px;--sab:${sa.bottom || 0}px}` });
     await page.waitForTimeout(800);
+    let epochAtSettle = 0;
+    const log = []; // linha do tempo real (ms desde o goto) de cada passo + estado real da apresentação
+    const t0 = Date.now();
+    const snap = () => page.evaluate(() => window.__game.presentation?.());
     for (const step of st.steps) {
       if (step.dispatch) await page.evaluate((c) => window.__game.simulation.dispatch(c), step.dispatch);
       if (step.click) await page.getByTestId(step.click).click();
@@ -135,15 +152,30 @@ for (const t of only) {
       if (step.until) await page.evaluate((m) => { for (let t = 0; t < m; t += 0.1) { if (window.__game.events(80).some((e) => e.type === "swing")) break; window.__game.simulation.advance(0.1); } }, step.maxS);
       if (step.runToEnd) await page.evaluate((p) => window.__game.simulation.runToEnd(p, 120), step.runToEnd);
       if (step.wait) await page.waitForTimeout(step.wait);
+      if (step.settle) {
+        // critério: toda view morta atingiu deathMs de queda (deadT ≥ deathSettleS) e há ao menos uma morta
+        const t = Date.now();
+        const ok = await page.waitForFunction(() => { const p = window.__game.presentation?.(); return !!p && p.views.some((v) => v.dead) && p.views.filter((v) => v.dead).every((v) => v.settled); }, null, { timeout: step.timeoutMs, polling: 50 }).then(() => true, () => false);
+        const pres = await snap(); epochAtSettle = pres?.epoch ?? 0;
+        log.push({ step: "settle", criterion: step.settle, ok, waitedMs: Date.now() - t, atMs: Date.now() - t0, presentation: pres });
+      }
+      if (step.fresh) {
+        // critério: apresentação recriada (epoch maior que o do settle anterior), nenhuma view morta, todas vivas na sim, selecionáveis e com aro
+        const t = Date.now();
+        const ok = await page.waitForFunction((min) => { const p = window.__game.presentation?.(); return !!p && p.epoch > min && p.views.length === window.__game.getEntities().length && p.views.length > 0 && p.views.every((v) => !v.dead && v.pickable && v.inSim && v.ringVisible && v.anim !== "morrer"); }, epochAtSettle, { timeout: step.timeoutMs, polling: 50 }).then(() => true, () => false);
+        log.push({ step: "fresh", ok, waitedMs: Date.now() - t, atMs: Date.now() - t0, presentation: await snap() });
+      }
     }
     const shot = `reports/visual/${t}-${preset}-${st.name}.png`;
     await page.evaluate(() => window.__game.frame?.freeze());
     await page.screenshot({ path: shot, timeout: 120_000 });
     const r = await page.evaluate(measure, { framing: T.framing, modal: !!st.modal, criticalKinds });
+    r.timeline = log; r.presentationAtShot = await snap(); r.shotAtMs = Date.now() - t0;
+    for (const l of log) if (!l.ok) r.fails.push(`critério "${l.step}" não atingido em ${l.waitedMs} ms`);
     for (const e of errors) r.fails.push(`erro de console: ${e.slice(0, 160)}`);
     r.print = shot;
     report.targets[t][`${preset}/${st.name}`] = r;
-    report.fails += r.fails.length;
+    report.fails += r.fails.filter((f) => !isPending(f)).length; report.pendingAdDecision += r.fails.filter(isPending).length;
     console.log(`${t}/${preset}/${st.name}: ${r.fails.length ? "VERMELHO" : "verde"}  jogo ${(r.gameplayRatio * 100).toFixed(0)}%  HUD ${(r.hudRatio * 100).toFixed(0)}%${r.fails.map((f) => "\n   ✗ " + f).join("")}${r.warns.map((w) => "\n   ! " + w).join("")}`);
     await page.close();
   }
@@ -152,5 +184,8 @@ for (const t of only) {
 await browser.close();
 server?.kill();
 writeFileSync("reports/visual-checks.json", JSON.stringify(report, null, 2));
-console.log(report.fails ? `\nVISUAL CHECKS VERMELHO: ${report.fails} falha(s)` : "\nVISUAL CHECKS VERDE");
-process.exit(report.fails ? 1 : 0);
+// [DECISÃO-AD]: o mínimo de "área de jogo" do contrato NÃO foi afrouxado; medido no polígono real ele não fecha com o frustum canônico.
+// Não é falha corrigível aqui (a câmera é do AD). Sem VISUAL_ALLOW_PENDING_AD=1 o script continua vermelho por causa dele.
+const allowPending = process.env.VISUAL_ALLOW_PENDING_AD === "1";
+console.log(report.fails ? `\nVISUAL CHECKS VERMELHO: ${report.fails} falha(s) bloqueante(s)` : report.pendingAdDecision && !allowPending ? `\nVISUAL CHECKS VERMELHO só por decisão pendente do AD: ${report.pendingAdDecision} medição(ões) de área de jogo abaixo do mínimo (polígono real)` : report.pendingAdDecision ? `\nVISUAL CHECKS VERDE exceto ${report.pendingAdDecision} medição(ões) com decisão do AD pendente (VISUAL_ALLOW_PENDING_AD=1)` : "\nVISUAL CHECKS VERDE");
+process.exit(report.fails || (report.pendingAdDecision && !allowPending) ? 1 : 0);

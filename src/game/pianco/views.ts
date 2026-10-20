@@ -174,6 +174,13 @@ export class PiancoViews {
     };
   }
 
-  /** Uma vista só para o Visual QA / HUD: posição de tela do topo do chapéu. */
-  headWorld(v: View): THREE.Vector3 { return new THREE.Vector3(v.group.position.x, v.ch.topY, v.group.position.z); }
+  /**
+   * Âncora do HP: topo do chapéu no ponto MAIS ALTO da silhueta em tela, ou seja, o fundo da copa (0,2 u afastado da câmera),
+   * para o "8 px acima do chapéu" nunca encostar na aba nem na copa.
+   */
+  headWorld(v: View, camera: THREE.Camera): THREE.Vector3 {
+    const fwd = camera.getWorldDirection(new THREE.Vector3()); fwd.y = 0;
+    if (fwd.lengthSq() > 1e-6) fwd.normalize();
+    return new THREE.Vector3(v.group.position.x + fwd.x * 0.2, v.ch.topY, v.group.position.z + fwd.z * 0.2);
+  }
 }
