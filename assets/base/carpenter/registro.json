@@ -1,0 +1,51 @@
+{
+  "id": "carpenter",
+  "rodada": "unidades16-20261020",
+  "estado": "reprovada",
+  "aceite": "4bf68db9",
+  "tentativasReprovadas": 2,
+  "metodo": "pintura integral nativa;tentativa2 corrige propria folha1 e usa propria base como identidade;nenhumaoutraunidade",
+  "referenciaPropria": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/carpenter/base-s.png",
+  "chamadas": {
+    "image_gen": 2,
+    "SpriteCook": 0,
+    "custoMonetario": "nao informado"
+  },
+  "fontes": [
+    {
+      "arquivo": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/carpenter/andar-s-1.png",
+      "geracao": "exec-1fd0635c-36ca-4844-bd58-100562e94fa4",
+      "sha256": "768153cf8c6e80813b06cc4de27fc50dccdbb249d951d37f86a39baf35d45797",
+      "bytes": 1534867,
+      "dimensoes": [
+        1312,
+        1199
+      ],
+      "corpos": 16,
+      "componentesSecundarios": 0,
+      "motivo": "1-3mesmoapoio,4troca,8troca,9volta;semduaspassagensopostas"
+    },
+    {
+      "arquivo": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/carpenter/andar-s-2.png",
+      "geracao": "exec-29df1570-55dc-43e3-8d93-93bb8fe29677",
+      "sha256": "62dc57c8c60c0271e08d9ac36350c5baa136755f9227dd65f998da35e7e85c70",
+      "bytes": 1640232,
+      "dimensoes": [
+        1312,
+        1199
+      ],
+      "corpos": 16,
+      "componentesSecundarios": 0,
+      "motivo": "3-5flexiona,6retorna;8-9troca,10-11volta;12-16alternancia sem percurso inverso"
+    }
+  ],
+  "revisaoIndependente": "revisao_serf;ambasreprovadas;folhasestaticas;semGIF/jogo",
+  "andar16": false,
+  "acoes16": false,
+  "direcoesAptas": [],
+  "atlasNovo": null,
+  "atlasAnteriorBytes": 247690,
+  "padraoPreservado": true,
+  "distUltimoBuildBytes": 58815147,
+  "proximo": "farmer"
+}
