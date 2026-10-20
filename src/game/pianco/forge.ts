@@ -151,7 +151,7 @@ export function ringShell(profile: Ring[], seg = 12, capBottom = true, capTop = 
   });
   for (let j = 0; j < n - 1; j++) for (let i = 0; i < seg; i++) {
     const a = j * row + i, b = a + 1, c = a + row, d = c + 1;
-    idx.push(a, c, b, b, c, d);
+    idx.push(a, b, c, b, d, c);
   }
   const cap = (j: number, up: boolean) => {
     const c = pos.length / 3; pos.push(0, profile[j][0], 0); uv.push(0.5, j / (n - 1));
