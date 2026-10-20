@@ -1,0 +1,70 @@
+{
+  "id": "scout",
+  "rodada": "unidades16-20261020",
+  "aceite": "8e475f27",
+  "estado": "encerrada por duas reprovacoes;nenhum ciclo16",
+  "tentativasReprovadas": 2,
+  "metodo": "Um quadro integral nativo por chamada;pilotoEantesS;nenhum ciclo montado",
+  "referenciaPropria": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/scout/base-e.png",
+  "referenciasParciais": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/scout/referencias-parciais.json",
+  "chamadas": {
+    "image_gen": 3,
+    "SpriteCook": 0,
+    "tetoPilotoE": 17,
+    "custoMonetario": "nao informado"
+  },
+  "fontes": [
+    {
+      "id": "exec-1478f72c-9da0-44cc-9134-745a64fda033",
+      "arquivo": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/scout/quadro-e-01-1.png",
+      "sha256": "7c320c97bc8b7f33d1516e2fbf024595510069b802a475c85bd401b606a4f0ba",
+      "bytes": 1188144,
+      "quadros": 1,
+      "estado": "revisao independente:4membros/3apoios expostos;fiapos proximos registrados;nao ciclo"
+    },
+    {
+      "id": "exec-958e3027-bbc3-404b-ad98-d62807d61e24",
+      "arquivo": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/scout/quadro-e-02-1.png",
+      "sha256": "378bc626412455fc64a8aeaf234dcbf850ca9bb0ac1738f13888b8d97d272485",
+      "bytes": 1177473,
+      "quadros": 1,
+      "numero": 2,
+      "dimensoes": [
+        1254,
+        1254
+      ],
+      "corpos": 1,
+      "componentesSecundarios": 2,
+      "estado": "reprovada RF1.96715552928479/LF4.34158789331289/RH4.51671527813523px acima1"
+    },
+    {
+      "id": "exec-6891e136-ee1c-4d4a-ac59-b4a3a16109e2",
+      "arquivo": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/scout/quadro-e-02-2.png",
+      "sha256": "279baa783519cd56b56c995434a4310c6913f1961d93e20cc45e4dd5a9515ee7",
+      "bytes": 1186458,
+      "quadros": 1,
+      "numero": 2,
+      "dimensoes": [
+        1254,
+        1254
+      ],
+      "corpos": 1,
+      "componentesSecundarios": 1,
+      "estado": "reprovada RF3.83150242605484/LF1.41999352825252/RH2.84537502526928px acima1"
+    }
+  ],
+  "andar16": false,
+  "acoes16": false,
+  "direcoesAptas": [],
+  "atlasNovo": null,
+  "atlasAnteriorBytes": 680606,
+  "padraoPreservado": true,
+  "distUltimoBuildBytes": 58815147,
+  "proximo": "knight em uniforme branco cru;nao reabrir scout",
+  "regua": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/scout/regua-e01.json",
+  "secundarioE01": [
+    "3pxcabelo",
+    "2pxcrina",
+    "8pxcauda"
+  ]
+}
