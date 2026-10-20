@@ -24,6 +24,7 @@ window.__game = {
   anim(id): string,                // 1.2: "parado"|"andar"|"atacar"|"levar-golpe"|"morrer" (cadáver reporta "morrer")
   view: { preset(): "iso"|"pianco34", setPreset(p) },   // 1.2
   presentation(): { epoch, time, deathSettleS, views: { id, instance, kind, dead, deadT, settled, ringVisible, selVisible, pickable, flashVisible, anim, inSim }[], fx: { dustActive, dustSpawned, dustDropped, flashesStarted, flashesSuppressed, markersActive, markersSpawned, lastAt } },   // 1.3: estado real da apresentação (leitura)
+  player.cameraState(): { position, target, verticalSpan, azimuthDeg, elevationDeg },   // aditivo (R3/D-024): cÃ¢mera viva, comparada Ã  Golden Scene canÃ´nica pelo pnpm visual
   perf: { reset() },
   frame: { freeze(), resume() }   // 1.1: congela o render num frame (prints)
 }
