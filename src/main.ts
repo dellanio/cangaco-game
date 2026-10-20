@@ -9,20 +9,48 @@ import { Hud, type HudUnit } from "./ui/hud";
 import { installGameApi } from "./testing/gameApi";
 import { game, gameRender } from "./game";
 import { PiancoViews } from "./game/pianco/views";
+import { MODEL_URLS } from "./game/pianco/models";
+import { preloadModels } from "./game/pianco/glbChar";
 import { setMaskMode } from "./game/pianco/forge";
 import { bodyVolume, sway } from "./game/pianco/render";
 import type { GameRender } from "./render/types";
 import type { Command } from "./sim/types";
 import tuning from "../tuning/game.json";
 
+await preloadModels(MODEL_URLS); // GLB próprio (Blender): disponível antes do primeiro quadro
 const q = new URLSearchParams(location.search);
 const canvas = document.getElementById("game") as HTMLCanvasElement;
 const stage = createStage(canvas);
 const lab = q.get("lab"); // ?lab=axe_fighter|rebel&dir=s|se → um personagem, fundo transparente, câmera pianco34 (comparação sprite×3D)
 if (lab) stage.setPreset("pianco34");
+// ?dbgcam=<azimute°>,<elevação°>,<span>[,<alvoY>] (SÓ no ?lab): câmera de diagnóstico para olhar o modelo de outros ângulos; nunca altera camera.json nem o jogo
+const dbgCam = lab ? q.get("dbgcam") : null;
+if (dbgCam) {
+  const [az, el, span, ty = 1.1] = dbgCam.split(",").map(Number);
+  const tgt = new THREE.Vector3(5.5, ty, 5), a = THREE.MathUtils.degToRad(az), e = THREE.MathUtils.degToRad(el), c = stage.camera;
+  c.position.set(tgt.x + 20 * Math.sin(a) * Math.cos(e), tgt.y + 20 * Math.sin(e), tgt.z + 20 * Math.cos(a) * Math.cos(e));
+  const asp = canvas.clientWidth / canvas.clientHeight;
+  Object.assign(c, { left: -span / 2 * asp, right: span / 2 * asp, top: span / 2, bottom: -span / 2 });
+  c.lookAt(tgt); c.updateProjectionMatrix(); c.updateMatrixWorld(true);
+}
 if (lab && q.has("mask")) setMaskMode(true); // diagnóstico: máscaras semânticas chapadas (scripts/measure-sprite-3d.mjs)
+// ?proposta=duelo|panorama (SÓ para o render PROPOSTA mobile do AD, AD-V2-06/07): enquadra em instância de captura isolada; NÃO muda camera.json nem o gate canônico
+const proposta = !lab && stage.target === "mobile" ? q.get("proposta") : null;
+if (proposta === "duelo" || proposta === "panorama") {
+  const span = proposta === "duelo" ? 14 : 17.5, c = stage.camera, asp = canvas.clientWidth / canvas.clientHeight;
+  Object.assign(c, { left: -span / 2 * asp, right: span / 2 * asp, top: span / 2, bottom: -span / 2 });
+  c.updateProjectionMatrix();
+  const tag = document.createElement("div");
+  tag.textContent = `PROPOSTA — câmera não aprovada (${proposta}, span ${span})`;
+  tag.style.cssText = "position:fixed;left:0;right:0;top:48px;padding:4px 8px;background:#30251F;color:#EDE3D0;font:600 14px sans-serif;text-align:center;z-index:9";
+  document.body.appendChild(tag);
+  const safe = document.createElement("div");
+  safe.style.cssText = "position:fixed;left:12px;top:76px;width:366px;height:568px;border:2px dashed #EDE3D0;z-index:8;pointer-events:none";
+  document.body.appendChild(safe);
+}
 const world = new World(game, tuning as Record<string, unknown>, Number(q.get("seed") ?? 1930));
-if (!lab) gameRender.buildWorld(stage.scene, { target: stage.target });
+const diag = q.get("diag") === "minicena" ? "minicena" : undefined;
+if (!lab) gameRender.buildWorld(stage.scene, { target: stage.target, diag });
 const views = new PiancoViews(stage.scene);
 const audio = new AudioManager({ hit: "hitHurt", swing: "click", death: "explosion", ui: "blipSelect", won: "powerUp", lost: "explosion" });
 const perf = new PerfMetrics(stage.renderer);
@@ -78,6 +106,8 @@ if (lab) {
   e.data.facing = q.get("dir") === "se" ? Math.PI / 4 : 0;
 }
 
+if (lab) (window as unknown as { __lab: unknown }).__lab = { THREE, renderer: stage.renderer, camera: stage.camera, scene: stage.scene, views, pose: (anim: string, t: number) => { views.labPose = { anim: anim as never, t }; } };
+
 const loop = new Loop(
   (dt) => world.step(dt),
   (frameDt) => {
@@ -104,6 +134,14 @@ installGameApi(world, stage.camera, canvas, perf, loop, render, stage.target, {
 });
 void unit;
 loop.start();
+if (diag) {
+  // diagnóstico rotulado: sim pausada (os atores continuam onde a sim os deixou), camera canônica; NÃO satisfaz C03 sozinho
+  loop.timeScale = 0;
+  const tag = document.createElement("div");
+  tag.textContent = "DIAGNÓSTICO — mini-cena V2 (sim pausada; props ocultos só no desenho)";
+  tag.style.cssText = "position:fixed;left:8px;bottom:8px;padding:4px 8px;background:#30251F;color:#EDE3D0;font:12px sans-serif;z-index:9";
+  document.body.appendChild(tag);
+}
 
 // ?autoplay=<política>: o próprio jogo joga (demonstração e vídeo)
 const auto = q.get("autoplay");

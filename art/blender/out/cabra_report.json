@@ -1,0 +1,42 @@
+{
+ "tris": 4024,
+ "verts": 2473,
+ "atlas": 1024,
+ "densidade_px_u": 280.9,
+ "materiais": 1,
+ "ossos": 19,
+ "clips": {
+  "parado": {
+   "frames": 61,
+   "duracao_s": 2.0
+  },
+  "andar": {
+   "frames": 25,
+   "duracao_s": 0.8
+  },
+  "atacar": {
+   "frames": 19,
+   "duracao_s": 0.3
+  },
+  "morrer": {
+   "frames": 43,
+   "duracao_s": 0.7
+  },
+  "levar-golpe": {
+   "frames": 8,
+   "duracao_s": 0.12
+  }
+ },
+ "walk_slip": {
+  "footW": {
+   "apoio_amostras": 6,
+   "slip_z": 0.048
+  },
+  "footO": {
+   "apoio_amostras": 6,
+   "slip_z": 1.164
+  }
+ },
+ "glb": "public/models/cabra.glb",
+ "tempo_s": 11.7
+}

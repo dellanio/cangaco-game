@@ -1,0 +1,20 @@
+{
+ "cupinzeiro": {
+  "glb": "public/models/cupinzeiro.glb",
+  "tris": 330,
+  "verts": 207,
+  "atlas": 256,
+  "materiais": 1,
+  "altura": 0.945,
+  "densidade_px_u": 282.4
+ },
+ "mandacaru": {
+  "glb": "public/models/mandacaru.glb",
+  "tris": 560,
+  "verts": 351,
+  "atlas": 256,
+  "materiais": 1,
+  "altura": 3.375,
+  "densidade_px_u": 59.7
+ }
+}

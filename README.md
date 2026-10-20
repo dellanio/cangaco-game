@@ -1,7 +1,7 @@
 # PIANCÓ 3D — spike (clareira da caatinga)
 
 Cena 3D procedural (Three.js + Vite + TypeScript) com **Cabra de Gibão** (`axe_fighter`) e **Retirante** (`rebel`), câmera ortográfica iso 45°/35,26° e preset `pianco34` (tecla **C** ou `?cam=34`).
-Sem GLB, catálogo, Blender nem asset baixado (D-016): personagens (CharacterSpec → esqueleto → SkinnedMesh), props e terreno são gerados por código, guiados por `../20-spec/design/MATRIZ-SPRITE-3D.md`.
+V2 (D-029/D-030): a Cabra de Gibão, o cupinzeiro e o mandacaru são GLB **próprios** feitos por script no Blender 5.2 (`art/blender/*.py` → `public/models/*.glb`; ver `art/blender/README.md`). Retirante, juazeiro, laje, ossos e terreno seguem procedurais (R3, contexto). Continuam proibidos catálogo, Poly Haven, IA geradora, asset de terceiros e serviço pago.
 
 ## Rodar
 ```

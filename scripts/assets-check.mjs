@@ -1,10 +1,10 @@
-// Gate de ASSETS: todo arquivo em assets/ e public/assets/ precisa estar no ASSETS.md com origem e licença; tamanho máximo.
+// Gate de ASSETS: todo arquivo em assets/, public/assets/ e public/models/ precisa estar no ASSETS.md com origem e licença; tamanho máximo.
 import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
 import { join } from "node:path";
 const MAX_MB = Number(process.env.ASSET_MAX_MB ?? 2);
 const files = [];
 const walk = (d) => { if (!existsSync(d)) return; for (const f of readdirSync(d)) { const p = join(d, f); if (statSync(p).isDirectory()) walk(p); else if (!f.startsWith(".")) files.push(p.replaceAll("\\", "/")); } };
-walk("assets"); walk("public/assets");
+walk("assets"); walk("public/assets"); walk("public/models"); // GLB próprios do Blender (D-029/D-030): cobertos pelo ASSETS.md como "modelo próprio"
 const md = existsSync("ASSETS.md") ? readFileSync("ASSETS.md", "utf8") : "";
 const fails = [];
 for (const f of files) {

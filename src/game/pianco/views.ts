@@ -4,18 +4,21 @@ import type { SimEvent } from "../../sim/types";
 import { contactShadow } from "../../render/contact";
 import { roleHex } from "../../render/materials";
 import tuning from "../../../tuning/game.json";
-import { forge, type AnimName, type Character } from "./forge";
+import { forge, type AnimName } from "./forge";
+import { makeGlbChar, type ViewChar } from "./glbChar";
 import { axeFighter, rebel } from "./characters";
 import { PiancoFx } from "./fx";
 
 interface View {
-  id: number; kind: string; instance: string; ch: Character; group: THREE.Group; ring: THREE.Mesh; sel: THREE.Mesh; flash: THREE.Mesh;
+  id: number; kind: string; instance: string; ch: ViewChar; group: THREE.Group; ring: THREE.Mesh; sel: THREE.Mesh; flash: THREE.Mesh;
   dead: boolean; deadT: number; facing: number; selT: number;
   /** s de apresentação desde o início do flash local; `Infinity` = apagado. */
   flashT: number; lastFlashAt: number; stepIdx: number; stepSide: number; lastX: number; lastZ: number;
 }
 
 const SPECS = { axe_fighter: axeFighter, rebel } as const;
+import { CABRA_URL } from "./models";
+const CABRA_TOP_Y = 2.2;
 const P = tuning.presentation;
 const STEP_RATE = 1.4 * 0.9 * 2; // passos por segundo de apresentação (ciclo de marcha de forge.pose: uma passada a cada π de fase)
 
@@ -27,10 +30,13 @@ export class PiancoViews {
   /** Quantas vezes a apresentação foi recriada por reinício da sim (prova do ciclo de vida). */
   epoch = 0;
   private time = 0;
+  /** Diagnóstico (?lab): congela clipe/instante para folhas de poses e comparativos. */
+  labPose: { anim: AnimName; t: number } | null = null;
   constructor(private scene: THREE.Scene) { this.fx = new PiancoFx(scene, this.reduced); }
 
   private make(id: number, kind: keyof typeof SPECS, side: number, instance: string, facing: number): View {
-    const ch = forge(SPECS[kind]);
+    // V2-REF (D-030): a Cabra vem do GLB próprio feito no Blender; o Retirante segue procedural (contexto R3, fora da aprovação de asset V2)
+    const ch: ViewChar = kind === "axe_fighter" ? makeGlbChar(CABRA_URL, CABRA_TOP_Y) : forge(SPECS[kind]);
     const group = new THREE.Group();
     group.add(ch.object);
     const col = roleHex(side === 0 ? "player" : "enemy");
@@ -54,10 +60,11 @@ export class PiancoViews {
   /** Remove a view da cena e libera o que é só dela. Materiais compartilhados (cache de materials.ts e contorno) ficam. */
   private disposeView(v: View): void {
     this.scene.remove(v.group);
+    v.ch.dispose?.();
     v.group.traverse((o) => {
       const m = o as THREE.Mesh;
       if (m.isMesh) {
-        m.geometry.dispose();
+        if (!m.userData.sharedGeo) m.geometry.dispose();
         const own = m === v.ring || m === v.sel || m === v.flash || m.userData.contactShadow;
         if (own) (m.material as THREE.Material).dispose();
       }
@@ -99,6 +106,7 @@ export class PiancoViews {
       if (String(e.data.act) === "attack" && actT < tuning.combat.cadenceGameSeconds) { anim = "attack"; t = actT / tuning.combat.cadenceGameSeconds; }
       // a reação de acerto é sobreposição: soma-se à base (idle, marcha ou ataque), não a substitui
       const hitOverlay = !this.reduced && hitT < P.hitReactionMs / 1000 ? hitT : undefined;
+      if (this.labPose) { anim = this.labPose.anim; t = this.labPose.t; }
       v.ch.pose(anim, t, { speed: 1.4, hitT: hitOverlay });
       // poeira: 1 emissão por passo, só em marcha
       // só poeira se o pé realmente andou desde o último frame (pausa/timeScale 0 não levanta poeira)

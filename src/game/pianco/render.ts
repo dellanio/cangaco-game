@@ -4,6 +4,12 @@ import type { Command } from "../../sim/types";
 import cam from "../../../golden-scene/camera.json";
 import { mergeStaticContactShadows } from "../../render/contact";
 import { flatSlab, ground, groundDetail, juazeiro, mandacaru, oxBones, termiteMound } from "./props";
+import { hasModel, makeStaticGlb } from "./glbChar";
+import { contactShadow } from "../../render/contact";
+
+/** V2-REF (D-030): cupinzeiro e mandacaru vêm do GLB próprio do Blender quando carregados; senão a versão procedural R3 (fallback). Transformações D-024 idênticas. */
+import { CACTUS_URL, MOUND_URL } from "./models";
+const glbProp = (url: string, shadowR: number, kind: string, height: number) => { const g = makeStaticGlb(url); contactShadow(g, shadowR); g.userData = { kind, height, glb: true }; return g; };
 
 type Target = "desktop" | "mobile";
 /** Posições em tiles (SET-DRESSING.md). Mobile reenquadra dentro do recorte do frustum (camera.json density): 2 mandacarus, 1 copa, 3 props. */
@@ -25,11 +31,15 @@ export const pianco3dRender: GameRender = {
     const target: Target = ctx?.target ?? "desktop";
     const D = DRESS[target];
     scene.add(ground(5.5, 4.5, 36, target === "mobile"));
-    scene.add(groundDetail(3, target === "mobile"));
+    // ?diag=minicena (V2-REF): só o diagnóstico da mini-cena — chão, cupinzeiro e o 1º mandacaru; nada é removido da sim, só deixa de ser desenhado
+    const diag = ctx?.diag === "minicena";
+    if (!diag) scene.add(groundDetail(3, target === "mobile"));
     swayTargets = [];
-    D.juazeiro.forEach(([x, z], i) => { const t = juazeiro(i + 1); t.position.set(x, 0, z); t.rotation.y = i * 1.9; scene.add(t); t.traverse((o) => { if (o.userData.sway) swayTargets.push(o); }); });
-    D.mandacaru.forEach(([x, z], i) => { const m = mandacaru(i + 2); const j = jitter(i); m.position.set(x, 0, z); m.scale.setScalar(j.s); m.rotation.y = j.r; scene.add(m); });
-    for (const [make, key] of [[flatSlab, "flat_slab"], [oxBones, "ox_bones"], [termiteMound, "termite_mound"]] as const) {
+    if (!diag) D.juazeiro.forEach(([x, z], i) => { const t = juazeiro(i + 1); t.position.set(x, 0, z); t.rotation.y = i * 1.9; scene.add(t); t.traverse((o) => { if (o.userData.sway) swayTargets.push(o); }); });
+    D.mandacaru.forEach(([x, z], i) => { if (diag && i > 0) return; const m = hasModel(CACTUS_URL) ? glbProp(CACTUS_URL, 0.5, "mandacaru", 3.375) : mandacaru(i + 2); const j = jitter(i); m.position.set(x, 0, z); m.scale.setScalar(j.s); m.rotation.y = j.r; scene.add(m); });
+    const mound = () => (hasModel(MOUND_URL) ? glbProp(MOUND_URL, 0.62, "termite_mound", 0.945) : termiteMound());
+    for (const [make, key] of [[flatSlab, "flat_slab"], [oxBones, "ox_bones"], [mound, "termite_mound"]] as const) {
+      if (diag && key !== "termite_mound") continue;
       const [x, z] = D[key]; const o = make(); o.position.set(x, 0, z); scene.add(o);
     }
     mergeStaticContactShadows(scene);

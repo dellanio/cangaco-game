@@ -10,7 +10,7 @@ export interface KeyArea {
 
 /** O que cada jogo fornece para a camada visual. Regras ficam na simulação; aqui só aparência. */
 export interface GameRender {
-  buildWorld(scene: THREE.Scene, ctx?: { target: "desktop" | "mobile" }): void;
+  buildWorld(scene: THREE.Scene, ctx?: { target: "desktop" | "mobile"; diag?: "minicena" }): void;
   createView(kind: string): THREE.Object3D | null;
   pickable(kind: string): boolean;
   commandForTap(entityId: number | null, point: THREE.Vector3 | null): Command | null;
