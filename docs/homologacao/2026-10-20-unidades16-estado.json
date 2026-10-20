@@ -240,8 +240,8 @@
     {
       "id": "miner",
       "montado": false,
-      "estado16": "candidata",
-      "tentativas": 1,
+      "estado16": "reprovada",
+      "tentativas": 2,
       "andar16": false,
       "acoes16": false,
       "acoes": [
@@ -254,10 +254,8 @@
         "morrer": 12
       },
       "pendencias": [
-        "primeira expansao16reprovada;resta1chamada/1reprovacao",
-        "4chaves aptas somente a ensaio16;16ainda nao gerados",
-        "proporcoes de pernas/botas,escala e nitidez no tamanho de uso",
-        "demaisvistas,acoes16,capturasURLnormal,atlas/dist"
+        "4chaves aptas a orientar,mas2expansoes16reprovadas;orcamento3chamadasesgotado",
+        "demaisvistas/morte16naogeradas;padrao8preservado"
       ]
     },
     {

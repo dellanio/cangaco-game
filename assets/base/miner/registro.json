@@ -2,12 +2,12 @@
   "id": "miner",
   "rodada": "unidades16-20261020",
   "aceite": "161640f7",
-  "estado": "candidata-parcial",
+  "estado": "reprovada",
   "andar16": false,
   "acoes16": false,
-  "tentativasReprovadas": 1,
+  "tentativasReprovadas": 2,
   "chamadas": {
-    "image_gen": 2,
+    "image_gen": 3,
     "SpriteCook": 0,
     "custoMonetario": "nao informado"
   },
@@ -86,9 +86,17 @@
       "bytes": 1769418,
       "quadros": 16,
       "estado": "reprovada temporalmente;chaves nao encadeadas"
+    },
+    {
+      "id": "exec-04739a28-0290-467a-8fe5-bfb73855b756",
+      "arquivo": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/miner/andar-s-2.png",
+      "sha256": "d5a2287f375e97f837ebfbe0ba39a62dc0f0f490fb363e4748d07279160d91a8",
+      "bytes": 1965414,
+      "quadros": 16,
+      "estado": "reprovada temporalmente;duas passagens baixas nao preservadas;1-8mesmoapoio e trocas9-12"
     }
   ],
-  "revisaoIndependente": "revisao_serf;chaves estaticas;semGIF/jogo",
+  "revisaoIndependente": "revisao_serf;chaves4aptas somente a orientar;ambas expansoes16reprovadas;folhas estaticas;semGIF/jogo",
   "riscos": [
     "possivel alongamento de pernas e botas estreitas;conferir tamanho de uso",
     "piloto ainda precisa demonstrar travessias continuas,apoio,peso e fechamento"
@@ -96,5 +104,6 @@
   "atlasNovo": null,
   "atlasAnteriorBytes": 272659,
   "padraoPreservado": true,
-  "distUltimoBuildBytes": 58815147
+  "distUltimoBuildBytes": 58815147,
+  "proximo": "metallurgist"
 }
