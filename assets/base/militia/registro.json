@@ -1,0 +1,34 @@
+{
+  "id": "militia",
+  "rodada": "unidades16-20261020",
+  "aceite": "63a2cc15",
+  "estado": "candidata parcial;primeiro quadro E aguardando revisao",
+  "tentativasReprovadas": 0,
+  "metodo": "Um quadro integral nativo por chamada;pilotoEantesS;nenhum ciclo montado",
+  "referenciaPropria": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/militia/base-e.png",
+  "referenciasParciais": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/militia/referencias-parciais.json",
+  "chamadas": {
+    "image_gen": 1,
+    "SpriteCook": 0,
+    "tetoPilotoE": 17,
+    "custoMonetario": "nao informado"
+  },
+  "fontes": [
+    {
+      "id": "exec-cd97cc70-fd59-4b16-b377-2a9e1d2cf473",
+      "arquivo": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/militia/quadro-e-01-1.png",
+      "sha256": "fbc23be35ee01dab979e80aa3859bdfc48ebad91abebee70d7359b50abcb4411",
+      "bytes": 850090,
+      "quadros": 1,
+      "estado": "aguardando revisao de contato/porte/camera;nao animacao"
+    }
+  ],
+  "andar16": false,
+  "acoes16": false,
+  "direcoesAptas": [],
+  "atlasNovo": null,
+  "atlasAnteriorBytes": 235509,
+  "padraoPreservado": true,
+  "distUltimoBuildBytes": 58815147,
+  "proximo": "revisao quadroE01"
+}

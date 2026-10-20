@@ -3082,3 +3082,9 @@ Para próximo ensaio, considerar começar pelo perfil leste, onde contato, eleva
 ## 2026-10-20 — I-ARTE-CABRA-PINTADO-DEZESSEIS (início do Cabra, perfilE)
 
 Aprendiz encerrado em6c07e985; verify:rapido0/46s,tipo/lint/dados verdes,zero testes ligados a registros. Próximo militia(Cabra): própria fonte original-1/SHA4dd2f9e9 conferidos e original aberto. Preservar camisa clara,calça azul,facão na direita,semchapéu. Novo aceite começa no perfilE para observar apoios sem oclusão frontal,mas não dispensaSnem outras vistas. Planejados16quadros integrais nativos um por chamada,teto piloto17e2reprovaçõesID,mesmos portões. Nenhuma nova derivação/geração ainda. Padrão e sim preservados.
+
+## 2026-10-20 — I-ARTE-CABRA-PINTADO-DEZESSEIS (primeiro contato de perfilE)
+
+Aceite63a2cc15antes da derivação/arte. Original próprio SHA4dd2f9e9 conferido; terceira figura bbox966,25..1227,696. PerfilE isolado por janela x900..1287 e padding724quadrado368162bytes, guarda alfa128 nas duas bordas preservada. Torso/equipamento próprios também recortados rigidamente; caixas/hashes externos militia/referencias-parciais.json. Ambas imagens abertas antes de gerar. Nenhuma outra unidade enviada ou peças montadas.
+
+QuadroE01exec-cd97cc70-fd59-4b16-b377-2a9e1d2cf473, fonte/prompt/auditoria externos:1254x1254,850090bytes,1corpo,zero componentes secundários>=2 sob trava. Principal abriu: direçãoE,perna próxima avançada à direita com ponta elevada,perna distante atrás com calcanhar levantado;facão portado e torso/peito com volume. Revisor solicitado para contato/porte/câmera. Um quadro não comprova animação ou naturalidade. Uma chamada nativa de teto17pilotoE,zeroSpriteCook,custo não informado. Nenhum quadro02/GIF/jogo/atlasnovo/integração ainda.
