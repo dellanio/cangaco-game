@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import * as THREE from "three";
 import { axeFighter, rebel } from "../../src/game/pianco/characters";
-import { bandOn, brim, ringShell, type Ring } from "../../src/game/pianco/forge";
+import { bandOn, brim, forge, ringShell, type Ring } from "../../src/game/pianco/forge";
 import { MOUND_RIDGES, MOUND_SECTORS, termiteMound } from "../../src/game/pianco/props";
 
 // materials.ts cria canvas ao montar materiais; só a geometria é testada aqui
@@ -140,6 +140,18 @@ describe("peças ringShell dos heróis (nomes reais de torso)", () => {
       const kc = MOUND_SECTORS.findIndex((q) => Math.abs(q - r) < 1e-9);
       // anel 3 (fração 0,5): o centro da crista excede os dois bordos (que valem o raio base + jitter)
       expect(radiusAt(3, kc)).toBeGreaterThan(Math.min(radiusAt(3, (kc + n - 1) % n), radiusAt(3, (kc + 1) % n)));
+    }
+  });
+});
+
+describe("orçamento de triângulos por herói contando o contorno (≤ 4.000)", () => {
+  it("malhas + cascas de contorno somadas", () => {
+    for (const spec of [axeFighter, rebel]) {
+      const ch = forge(spec);
+      let total = 0;
+      ch.object.traverse((o) => { const m = o as THREE.SkinnedMesh; if (m.isSkinnedMesh) total += m.geometry.getAttribute("position").count / 3; });
+      expect(total, spec.typeId).toBeLessThanOrEqual(4000);
+      console.log(`tris(${spec.typeId}) com contorno = ${total}`);
     }
   });
 });
