@@ -1,0 +1,64 @@
+{
+  "id": "vagabond",
+  "rodada": "unidades16-20261020",
+  "aceite": "28ca3619",
+  "estado": "caminhada encerrada2/2;nenhum ciclo16",
+  "tentativasReprovadas": 2,
+  "metodo": "Um quadro integral nativo por chamada;pilotoEantesS;nenhum ciclo montado",
+  "referenciaPropria": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/vagabond/base-e.png",
+  "referenciasParciais": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/vagabond/referencias-parciais.json",
+  "chamadas": {
+    "image_gen": 3,
+    "SpriteCook": 0,
+    "tetoPilotoE": 17,
+    "custoMonetario": "nao informado"
+  },
+  "fontes": [
+    {
+      "id": "exec-12880fa8-187d-4125-b047-20e9c06a7f31",
+      "arquivo": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/vagabond/quadro-e-01-1.png",
+      "sha256": "1f25058a9dd6098891ce920b9935ff2d3561b575794425a6b0fbcc9a2469e5cc",
+      "bytes": 1412652,
+      "quadros": 1,
+      "estado": "reprovadaF1:RFproximo verticalatras/LFdistante projetadoafrente;parecerinicialdeaptidaoretificadoantesdemedir"
+    },
+    {
+      "id": "exec-a28529ae-d8bd-4ee6-9742-c1f9fa131492",
+      "arquivo": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/vagabond/quadro-e-01-2.png",
+      "sha256": "24cb127c2a4db4aee973403a6e2dfe18a1cd6b65746a1c5c8acbde45236e5a86",
+      "bytes": 1353668,
+      "quadros": 1,
+      "numero": 1,
+      "dimensoes": [
+        1254,
+        1254
+      ],
+      "corpos": 1,
+      "componentesSecundarios": 0,
+      "estado": "apta somente regua e orientar E02;fase/anatomia revisadas independentemente"
+    },
+    {
+      "id": "exec-028ea535-ffb2-4bff-a0f7-352a2527e003",
+      "arquivo": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/vagabond/quadro-e-02-1.png",
+      "sha256": "44fb554ebdfc50941c55f6fb26e2b55cddc0ea88ed6469c6728532a50e69c980",
+      "bytes": 1358066,
+      "quadros": 1,
+      "numero": 2,
+      "dimensoes": [
+        1254,
+        1254
+      ],
+      "corpos": 1,
+      "componentesSecundarios": 0,
+      "estado": "reprovada tresapoios1px:RF1.42088824977076 LF8.91958001366628 RH8.86283539384202"
+    }
+  ],
+  "andar16": false,
+  "acoes16": false,
+  "direcoesAptas": [],
+  "atlasNovo": null,
+  "atlasAnteriorBytes": 706109,
+  "padraoPreservado": true,
+  "distUltimoBuildBytes": 58815147,
+  "proximo": "encerrado;nao reabrir nesta rodada;auditar29"
+}
