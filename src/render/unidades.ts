@@ -58,8 +58,8 @@ import type { GameState } from '../sim/state';
 import type { LuzDoRelevo } from './camada-de-relevo';
 import configAnimacao from '../../data/animacao-unidade.json';
 import tempo from '../../data/time.json';
-import { depuracaoDeUnidade, quadroDoAndar, quadroPeloTempo, somarDistancia, spriteDoAtlas, faseDaUnidade, tempoDeAnimacao, unidadeNaVista } from './animacao-de-unidade';
-import { depuracaoRegistrada } from './registro-de-depuracao';
+import { quadroDoAndar, quadroPeloTempo, somarDistancia, spriteDoAtlas, faseDaUnidade, tempoDeAnimacao, unidadeNaVista } from './animacao-de-unidade';
+import { depuracaoRegistrada, unidadesNoRegistro } from './registro-de-depuracao';
 import type { PontoEmTiles } from './interpolacao';
 import type { SpriteAnimado } from './animacao-de-unidade';
 import { mesclarManifestos } from './animacao-de-unidade';
@@ -261,7 +261,7 @@ export function criarCamadaDeUnidades(
   /** BUG-CIVIL-RECUA-NO-DESENHO — dentro do passo o desenho nao volta (o serf espera parado na fila). */
   const espera = criarMemoriaDaEspera();
   const lado = tilePx * LADO_DA_UNIDADE_EM_TILES;
-  const depuracao = depuracaoDeUnidade(window.location.search);
+  const depuracao = unidadesNoRegistro().length > 0;
   const manifestoAnimado = mesclarManifestos(manifestoDoJogo, depuracao ? depuracaoRegistrada()?.manifesto : undefined);
   let ultimaChaveAnimada = '';
   let animacoesTrabalhadas = 0;

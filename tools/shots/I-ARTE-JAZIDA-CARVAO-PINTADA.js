@@ -17,7 +17,7 @@ async function roteiro({ page, estado, capturar, afirmar }) {
       if (r.ok() && r.url().includes('/buildings/pintados/coal_mine/') && r.url().includes('.png')) respostas.push(r);
     };
     page.on('response', responder);
-    await page.goto(new URL('/?gaveta=1&pausado&semNevoa' + (pintado ? '&arte=pintada&depuracao=serf,miner' : ''), page.url()).href);
+    await page.goto(new URL('/?gaveta=1&pausado&semNevoa' + (pintado ? '&arte=pintada&depuracao=serf,miner' : '&arte=antiga'), page.url()).href);
     await page.waitForFunction(() => window.__cangaco?.pronto);
     await page.waitForTimeout(300);
     const canvas = await retanguloDoCanvas(page);

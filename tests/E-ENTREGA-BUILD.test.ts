@@ -8,7 +8,7 @@
  * tambem: o texto da tela de carregamento.
  */
 import { describe, it, expect } from 'vitest';
-import { conferirDist, MODULOS_DE_DEPURACAO } from '../tools/conferir-dist-regra.js';
+import { conferirDist, MODULOS_DE_DEPURACAO, PREVIAS_NO_BUILD } from '../tools/conferir-dist-regra.js';
 import { textoDoCarregamento } from '../src/ui/carregamento';
 import temaSertao from '../data/theme-sertao.json';
 
@@ -75,5 +75,23 @@ describe('E-ENTREGA-BUILD — a tela de carregamento', () => {
     expect(textoDoCarregamento(1)).toBe(molde.replace('{pct}', '100'));
     expect(textoDoCarregamento(1.7)).toBe(molde.replace('{pct}', '100'));
     expect(textoDoCarregamento(-1)).toBe(molde.replace('{pct}', '0'));
+  });
+});
+
+describe('I-TELA-VISUAL-PINTADO-PADRAO — o que o dist/ pode ter do piloto pintado', () => {
+  const com = (src: string) => ({ ...manifesto, [src]: { file: 'assets/x-1.png', src } });
+  const png = { caminho: 'dist/assets/x-1.png', sha256: 'fff', bytes: 9 };
+  it('arquivo de assets/depuracao/ reprova', () => {
+    const src = 'assets/depuracao/pintados/bases/warrior.png';
+    expect(conferirDist({ dist: [png], base: [], manifesto: com(src) }).problemas).toEqual([`${src} entrou no build: e do piloto de dev`]);
+  });
+  it('candidata de assets/sprites/previas/ reprova; so o ouro e o ferro centrais passam', () => {
+    const lajedo = 'assets/sprites/previas/correcoes/lajedo-0.png';
+    expect(conferirDist({ dist: [png], base: [], manifesto: com(lajedo) }).problemas).toEqual([`${lajedo} entrou no build: e candidata, nao entrega`]);
+    expect(PREVIAS_NO_BUILD).toEqual(['assets/sprites/previas/correcoes/ouro-central.png', 'assets/sprites/previas/correcoes/ferro-central.png']);
+    for (const ok of PREVIAS_NO_BUILD) expect(conferirDist({ dist: [png], base: [], manifesto: com(ok) }).problemas, ok).toEqual([]);
+  });
+  it('o sprite pintado do Obreiro, em assets/sprites/, passa', () => {
+    expect(conferirDist({ dist: [png], base: [], manifesto: com('assets/sprites/units/obreiro-spritecook-pintado/laborer.png') }).problemas).toEqual([]);
   });
 });

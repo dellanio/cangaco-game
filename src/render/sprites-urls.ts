@@ -15,7 +15,9 @@
  * carregado — e o que impede um 404, que o runner de screenshot trata como
  * reprovacao da feature inteira.
  */
-const modulos = import.meta.glob('../../assets/sprites/**/*.png', {
+const modulos = import.meta.glob(['../../assets/sprites/**/*.png', '!../../assets/sprites/previas/**'], {
+  // I-TELA-VISUAL-PINTADO-PADRAO: as candidatas da previa (lajedo, pedreira, serra principal) nao entram no
+  // build; ouro e ferro entram por import explicito em `camada-pintada-padrao.ts`.
   eager: true,
   query: '?url',
   import: 'default',

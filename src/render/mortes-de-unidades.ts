@@ -2,9 +2,9 @@ import type Phaser from 'phaser';
 import tempo from '../../data/time.json';
 import { assetDaCamada } from './manifesto';
 import type { AnimacaoDeUnidade } from './manifesto';
-import { depuracaoDeUnidade, mesclarManifestos, quadroPeloTempo, spriteDoAtlas, unidadeNaVista } from './animacao-de-unidade';
+import { mesclarManifestos, quadroPeloTempo, spriteDoAtlas, unidadeNaVista } from './animacao-de-unidade';
 import { manifestoDoJogo } from './sprites';
-import { depuracaoRegistrada } from './registro-de-depuracao';
+import { depuracaoRegistrada, unidadesNoRegistro } from './registro-de-depuracao';
 import { gridToScreenCentro, deslocamentoDaUnidade, depthDeY, ESCALA_DO_MUNDO } from './grid';
 import { peDoSprite } from './pe-do-sprite';
 import type { LuzDoRelevo } from './camada-de-relevo';
@@ -19,7 +19,7 @@ export function quadroDaMorte(morte: MorteVisual, agora: number, animacao: Anima
 
 /** Corpos nunca entram na lista viva, acerto, selecao, minimapa ou save. */
 export function criarCamadaDeMortes(cena: Phaser.Scene, tilePx: number, luz: LuzDoRelevo | null = null) {
-  const manifesto = mesclarManifestos(manifestoDoJogo, depuracaoDeUnidade(window.location.search) ? depuracaoRegistrada()?.manifesto : undefined);
+  const manifesto = mesclarManifestos(manifestoDoJogo, unidadesNoRegistro().length > 0 ? depuracaoRegistrada()?.manifesto : undefined);
   const corpos = new Map<string, { morte: MorteVisual; imagem: Phaser.GameObjects.Image }>();
   let partida = -1;
   let ultimaChave = '';

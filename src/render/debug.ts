@@ -342,6 +342,10 @@ export interface EstadoDebug {
   lajedoDesenhado: Readonly<Record<string, string>>;
   apoioSerraPintada: ApoioSerraNoDebug;
   previaCorrecoesPintadas: PreviaCorrecoesNoDebug;
+  /** I-TELA-VISUAL-PINTADO-PADRAO: ouro e ferro centrais (padrao). */
+  mineraisExternosPintados: PreviaCorrecoesNoDebug;
+  /** As unidades com arte pintada no registro (o padrao e so o Obreiro). */
+  unidadesPintadas: readonly string[];
   serraOestePintada: SerraOesteNoDebug & { readonly blocosAntigosNaRegiao: number; readonly fontesAntigasNaRegiao: readonly string[]; readonly marcadoresDeRecurso: Readonly<Record<string, number>> };
   carvaoNoChaoPintado: CarvaoNoChaoNoDebug;
   fontesNaturais: { readonly recalculos: number; readonly repinturas: number; readonly tiles: Readonly<Record<string, { readonly tipo: string; readonly estado: string; readonly quantidade: number; readonly textura: string | null }>> };
@@ -599,6 +603,8 @@ export function publicarEstadoDebug(relogio: RelogioVisivel): EstadoDebug {
     lajedoDesenhado: {},
     apoioSerraPintada: { ativo: false, composicoes: 0, repinturas: 0, pixels: 0, rasterSha256: null, erro: null, solo: null, saia: null, materiais: [], indicesOriginais: {}, alfasOriginais: {} },
     previaCorrecoesPintadas: { ativo: false, legadosVisiveis:0, leituras:0, repinturas:0, imagens:[], limites:[] },
+    mineraisExternosPintados: { ativo: false, legadosVisiveis:0, leituras:0, repinturas:0, imagens:[], limites:[] },
+    unidadesPintadas: [],
     serraOestePintada: { ativo: false, leituras: 0, recomposicoes: 0, repinturas: 0, tilesCobertos: [], corpo: null, veios: [], blocosAntigosNaRegiao: 0, fontesAntigasNaRegiao: [], marcadoresDeRecurso: {} },
     carvaoNoChaoPintado: { ativo: false, leituras: 0, recomposicoes: 0, repinturas: 0, tiles: 0, componentes: 0, profundidade: 0, materiais: [], trechos: [] },
   fontesNaturais: { recalculos: 0, repinturas: 0, tiles: {} },

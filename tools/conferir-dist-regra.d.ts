@@ -7,3 +7,4 @@ export function conferirDist(entrada: {
   readonly manifesto: Record<string, unknown> | null;
 }): { problemas: string[]; arquivos: number; bytes: number };
 export const MODULOS_DE_DEPURACAO: readonly string[];
+export const PREVIAS_NO_BUILD: readonly string[];

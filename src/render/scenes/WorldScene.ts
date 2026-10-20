@@ -1,6 +1,8 @@
 import {ChuvaSuave} from '../chuva-suave';
 import { atlasDosRocados, indiceComBordaDoRocado, vizinhosDoRocado } from '../roca-bordas';
 import { CamadaDaPreviaCorrecoes } from '../camada-previa-correcoes-pintadas';
+import type { PreviaCorrecoesNoDebug } from '../camada-previa-correcoes-pintadas';
+import { REGIOES_DA_PREVIA, REGIOES_PADRAO } from '../camada-pintada-padrao';
 import { configDaPrevia, tintDoChaoNaPrevia } from '../previa-correcoes-pintadas';
 import { CamadaDoApoioDaSerra } from '../camada-apoio-geologico-serra';
 import { configDoApoioDaSerra } from '../apoio-geologico-serra-pintada';
@@ -130,8 +132,8 @@ import { criarPlantaFantasma } from '../planta-fantasma';
 import { criarCamadaDeEstradas, criarPreviaDeEstrada } from '../estradas';
 import { criarCamadaDeCampos, criarPreviaDeCampo } from '../campos';
 import { criarCamadaDeUnidades } from '../unidades';
-import { depuracaoRegistrada } from '../registro-de-depuracao';
-import { depuracaoDeUnidade, spriteDoAtlas } from '../animacao-de-unidade';
+import { depuracaoRegistrada, unidadesNoRegistro } from '../registro-de-depuracao';
+import { spriteDoAtlas } from '../animacao-de-unidade';
 import { DIRECOES } from '../manifesto';
 import { peDoSprite } from '../pe-do-sprite';
 import { memoriaDeTexturas } from '../memoria-de-texturas';
@@ -296,7 +298,10 @@ export class WorldScene extends Phaser.Scene {
   private readonly memoriaDasFontes = new MemoriaDasFontes();
   private readonly apoioDaSerra = new CamadaDoApoioDaSerra();
   private readonly serraOestePintada = new CamadaDaSerraOestePintada();
-  private readonly previaCorrecoes = new CamadaDaPreviaCorrecoes();
+  /** I-TELA-VISUAL-PINTADO-PADRAO: ouro e ferro centrais, padrao e sem aviso. */
+  private readonly mineraisExternos = new CamadaDaPreviaCorrecoes({ regioes: REGIOES_PADRAO, comAviso: false });
+  /** A previa de dev (`?arte=pintada&previaCorrecoes=1`): so o que nao virou padrao, com o aviso experimental. */
+  private readonly previaCorrecoes = new CamadaDaPreviaCorrecoes({ regioes: REGIOES_DA_PREVIA, comAviso: true });
   private macicoComSerraPintada = false;
   private estadoDosMarcadoresDaSerra: GameState | null = null;
   private marcadoresComSerraPintada = false;
@@ -471,7 +476,7 @@ export class WorldScene extends Phaser.Scene {
     const depuracao = depuracaoRegistrada();
     const tipos = tiposPresentes(this.ponte.atual);
     const daDepuracao = new Set<string>();
-    if (depuracao && depuracaoDeUnidade(window.location.search)) {
+    if (depuracao && unidadesNoRegistro().length > 0) {
       for (const a of depuracao.atlases ?? [depuracao.atlas]) {
         if([...tipos].some((id)=>a.chave===`unidade:${id}:atlas`)) { this.load.atlas(a.chave, a.url, a.dados); daDepuracao.add(a.chave); }
       }
@@ -505,7 +510,7 @@ export class WorldScene extends Phaser.Scene {
       enumerable: true, get: () => memoriaDeTexturas(Object.values(this.textures.list)),
     });
     const depuracao = depuracaoRegistrada();
-    if (depuracao && depuracaoDeUnidade(window.location.search)) {
+    if (depuracao && unidadesNoRegistro().length > 0) {
       const manifestoDeDepuracao = depuracao.manifesto;
       const atlasDeDepuracao = depuracao.atlas;
       const entrada = manifestoDeDepuracao.assets.find((a) => a.tipo === 'unidade' && a.id === 'serf');
@@ -1056,16 +1061,24 @@ export class WorldScene extends Phaser.Scene {
         if (p.tipo === 'quarry') locaisDaPrevia['pedreira'] = p;
         if (p.tipo === 'wineyard') locaisDaPrevia['canavial'] = p;
       }
-      estado.previaCorrecoesPintadas = this.previaCorrecoes.atualizar(this, this.ponte.atual?.recursos ?? {}, this.ponte.atual?.tick ?? 0, rendimentosDasFontes, configDoMapa.idDoMapa, depuracaoRegistrada()?.texturas ?? {}, locaisDaPrevia);
-      if (this.previaCorrecoes.ativo) {
-        for (const [chave,bloco] of this.macico ?? []) if (this.previaCorrecoes.cobre(chave)) bloco.imagem.setVisible(false);
-        for (const [chave,imagem] of this.fontesDesenhadas) if (this.previaCorrecoes.cobre(chave)) imagem.setVisible(false);
-        for (const [chave,imagem] of this.vegetacaoDesenhada) if (this.rochaDesenhada.has(chave) && this.previaCorrecoes.cobre(chave)) imagem.setVisible(false);
-        estado.previaCorrecoesPintadas.legadosVisiveis = [...(this.macico ?? [])].filter(([chave,b]) => this.previaCorrecoes.cobre(chave) && b.imagem.visible).length + [...this.fontesDesenhadas].filter(([chave,i]) => this.previaCorrecoes.cobre(chave) && i.visible).length + [...this.vegetacaoDesenhada].filter(([chave,i]) => this.rochaDesenhada.has(chave) && this.previaCorrecoes.cobre(chave) && i.visible).length;
-        for (const tiles of Object.values(configDaPrevia.regions)) for (const chave of tiles) {
+      // I-TELA-VISUAL-PINTADO-PADRAO: ouro e ferro (padrao, sem aviso) e a previa de dev (lajedo e serra principal).
+      const atualizarCamadaDeMinerais = (camada: CamadaDaPreviaCorrecoes): PreviaCorrecoesNoDebug => {
+        const leitura = camada.atualizar(this, this.ponte.atual?.recursos ?? {}, this.ponte.atual?.tick ?? 0, rendimentosDasFontes, configDoMapa.idDoMapa, depuracaoRegistrada()?.texturas ?? {}, locaisDaPrevia);
+        if (!camada.ativo) return leitura;
+        for (const [chave,bloco] of this.macico ?? []) if (camada.cobre(chave)) bloco.imagem.setVisible(false);
+        for (const [chave,imagem] of this.fontesDesenhadas) if (camada.cobre(chave)) imagem.setVisible(false);
+        for (const [chave,imagem] of this.vegetacaoDesenhada) if (this.rochaDesenhada.has(chave) && camada.cobre(chave)) imagem.setVisible(false);
+        const legadosVisiveis = [...(this.macico ?? [])].filter(([chave,b]) => camada.cobre(chave) && b.imagem.visible).length
+          + [...this.fontesDesenhadas].filter(([chave,i]) => camada.cobre(chave) && i.visible).length
+          + [...this.vegetacaoDesenhada].filter(([chave,i]) => this.rochaDesenhada.has(chave) && camada.cobre(chave) && i.visible).length;
+        for (const chave of camada.tiles()) {
           const {gx,gy} = tileDeChave(chave);const marker = camadaDeRecursos.getTileAt(gx,gy);if(marker) marker.alpha = 0;
         }
-      }
+        return { ...leitura, legadosVisiveis };
+      };
+      estado.mineraisExternosPintados = atualizarCamadaDeMinerais(this.mineraisExternos);
+      estado.unidadesPintadas = unidadesNoRegistro();
+      estado.previaCorrecoesPintadas = atualizarCamadaDeMinerais(this.previaCorrecoes);
       estado.serraOestePintada = { ...serraOeste, blocosAntigosNaRegiao: [...(this.macico?.keys() ?? [])].filter(tileDaSerraOeste).length,
         fontesAntigasNaRegiao: [...this.fontesDesenhadas.keys()].filter(tileDaSerraOeste),
         marcadoresDeRecurso: Object.fromEntries(TILES_DOS_VEIOS_DA_SERRA.map(chave => { const { gx, gy } = tileDeChave(chave); return [chave, camadaDeRecursos.getTileAt(gx, gy)?.alpha ?? 0]; })) };
@@ -1953,7 +1966,7 @@ export class WorldScene extends Phaser.Scene {
         const variante = indiceComBordaDoRocado(base,mascara);
         if (this.chaoDaCanaNoMapa.get(chave) !== variante) {
           const tile = camada.putTileAt(variante, gx, gy);
-          if (tile) tile.tint = tintDoChaoNaPrevia(chao, this.previaCorrecoes.ativo, depuracaoRegistrada()?.texturas ?? {});
+          if (tile) tile.tint = tintDoChaoNaPrevia(chao, true, depuracaoRegistrada()?.texturas ?? {});
           if(debug)debug.bordasDosRocados.tilesAlterados++;
         }
         this.chaoDaCanaNoMapa.set(chave, variante);

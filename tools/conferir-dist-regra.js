@@ -10,7 +10,9 @@
 //     saida no manifesto do build (`dist/.vite/manifest.json`, chave = modulo de origem).
 
 /** Os modulos que so existem no dev server (`?depuracao=`, `?vitrine=`), atras de `import.meta.env.DEV`. */
-const MODULOS_DE_DEPURACAO = ['src/render/depuracao-de-unidade.ts', 'src/render/vitrine-serf.ts'];
+// I-TELA-VISUAL-PINTADO-PADRAO: o piloto completo (29 unidades, mercadorias, previa) tambem e so do dev server;
+// o que vale no build esta em `src/render/camada-pintada-padrao.ts`.
+const MODULOS_DE_DEPURACAO = ['src/render/depuracao-de-unidade.ts', 'src/render/vitrine-serf.ts', 'src/render/civis-pintados-piloto.ts'];
 
 /**
  * @param {{ dist: {caminho: string, sha256: string, bytes: number}[],
@@ -41,6 +43,12 @@ function conferirDist({ dist, base, manifesto }) {
       problemas.push(`${d.caminho} e o arquivo ${origem} de assets/base/`);
     }
   }
+  // 3. I-TELA-VISUAL-PINTADO-PADRAO: nenhum arquivo de assets/depuracao/ (o piloto completo) e, de assets/sprites/previas/,
+  //    so o ouro e o ferro centrais (o resto sao candidatas reprovadas ou bloqueadas).
+  for (const fonte of new Set(fonteDaSaida.values())) {
+    if (fonte.startsWith('assets/depuracao/')) problemas.push(`${fonte} entrou no build: e do piloto de dev`);
+    if (fonte.startsWith('assets/sprites/previas/') && !PREVIAS_NO_BUILD.includes(fonte)) problemas.push(`${fonte} entrou no build: e candidata, nao entrega`);
+  }
   for (const modulo of MODULOS_DE_DEPURACAO) {
     if (manifesto !== null && Object.prototype.hasOwnProperty.call(manifesto, modulo)) {
       problemas.push(`a pagina de depuracao ${modulo} entrou no build`);
@@ -49,4 +57,7 @@ function conferirDist({ dist, base, manifesto }) {
   return { problemas, arquivos: dist.length, bytes: dist.reduce((t, d) => t + d.bytes, 0) };
 }
 
-module.exports = { conferirDist, MODULOS_DE_DEPURACAO };
+/** O que de `assets/sprites/previas/` vale no build: o ouro e o ferro centrais aprovados. */
+const PREVIAS_NO_BUILD = ['assets/sprites/previas/correcoes/ouro-central.png', 'assets/sprites/previas/correcoes/ferro-central.png'];
+
+module.exports = { conferirDist, MODULOS_DE_DEPURACAO, PREVIAS_NO_BUILD };

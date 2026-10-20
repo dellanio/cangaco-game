@@ -8,7 +8,8 @@
 import { iniciarSeHouverWebgl } from './render/webgl';
 import { depuracaoDeUnidade, tiposDeDepuracao, chaveDoAtlas } from './render/animacao-de-unidade';
 import { registrarDepuracao } from './render/registro-de-depuracao';
-import { pilotoPintado } from './render/piloto-pintado-regra';
+import { arteAntiga, pilotoPintado } from './render/piloto-pintado-regra';
+import { atlasesPadrao, extrasPadrao, manifestoPadrao } from './render/camada-pintada-padrao';
 import { abreNoMenu, escolhaDaUrl, estadoDaEscolha, estadoNovo, opcoesDeNivelNaTela, opcoesDePazNaTela } from './escolha-da-partida';
 import type { EscolhaDaPartida } from './escolha-da-partida';
 import { lerGavetas, lerUltimoSave } from './arquivo-da-partida';
@@ -170,6 +171,9 @@ function abrirMenu(): Promise<void> {
 // E-ENTREGA-BUILD: a depuracao e a vitrine sao do dev server. No `npm run build` o `DEV` e falso,
 // os dois `import()` saem como codigo morto, e as paginas de depuracao nao entram no `dist/`.
 void iniciarSeHouverWebgl(document, async () => {
+  // I-TELA-VISUAL-PINTADO-PADRAO: o conjunto pintado vale sem parametro de URL e no build. O bloco DEV abaixo,
+  // com `?arte=pintada&depuracao=`, continua trocando por ele o piloto completo (29 unidades, previa).
+  if (!arteAntiga(window.location.search)) registrarDepuracao({ manifesto: manifestoPadrao, ...extrasPadrao, atlas: atlasesPadrao[0]!, atlases: atlasesPadrao });
   if (import.meta.env.DEV && depuracaoDeUnidade(window.location.search)) {
     const modulo = pilotoPintado(window.location.search)
       ? await import('./render/civis-pintados-piloto')
