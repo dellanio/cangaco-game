@@ -1,0 +1,66 @@
+{
+  "id": "rogue",
+  "item": "I-ARTE-CHAPEU-CANGACEIRO",
+  "aceite": "546ca7f0",
+  "estado": "candidata frontal apta somente a apresentacao;depende de homologacao visual",
+  "rodada": "unidades16-20261020",
+  "chamadas": {
+    "image_gen": 1,
+    "SpriteCook": 0,
+    "teto": 2,
+    "custoMonetario": "nao informado"
+  },
+  "fonte": {
+    "aceite": "546ca7f0",
+    "estado": "candidata frontal aguardando revisao;nao ciclo16",
+    "bytes": 840008,
+    "teto": 2,
+    "chamadas": 1,
+    "id": "rogue",
+    "fontesAlteradas": false,
+    "arquivo": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\unidades16-20261020\\chapeus\\rogue\\candidata-1.png",
+    "geracao": "exec-53e35d42-2394-46b6-8ade-fef8adb913ec",
+    "sha256": "8E09DACB02BBF126815FBD8BA2FF035A5316A92B6707D7A7FE767571F2EE9300"
+  },
+  "referencia": {
+    "id": "rogue",
+    "input": "D:/projetos-pessoal/cangaco-game-candidatos/arte/2026-10-piloto-pintado/identidades-emboscador-20261018/rogue/original-1.png",
+    "sha256": "04b421004ba554b11048d2921e3ebc9fb66b05b23e2a522c37bb471805599a93",
+    "box": [
+      0,
+      0,
+      450,
+      724
+    ],
+    "padding": [
+      177,
+      80
+    ],
+    "scale": 1,
+    "output": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/chapeus/rogue/referencia-frontal.png",
+    "outputSha256": "7fa22130b3767e592975ead2a1ddf9689b240739eaceb9674a79cee1e0fe1768",
+    "estado": "recorte integral frontal proprio;nenhuma pintura ou anatomia criada"
+  },
+  "auditoria": {
+    "arquivo": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/chapeus/rogue/auditoria-1.json",
+    "canvas": [
+      1254,
+      1254
+    ],
+    "corpos": 1,
+    "componentesSecundarios": 0
+  },
+  "parecer": "Identidade/roupa/funda2maos/pose frontal preservadas;rosto e olhos descobertos;chapeu courocastanho/meialua caracteristica. Ornamentacao moderada(duasestrelas/motivocentral/tiras),proxima do teto conservador;nao acrescentar adorno. Sem aumento de cabeca ou reducao corporal evidente;comparacao visual limitada pela coroa oculta e resolucoes diferentes. Revisao nao mediu proporcao fisica. Pendem leitura reduzida/luz sob aba e zooms0.5/1/2.",
+  "pendencias": [
+    "homologacao visual do operador",
+    "outras vistas e todas as acoes coerentes com chapeu",
+    "nitidez/escala em86/89/92 e zooms0.5/1/2",
+    "cinco vistas/capturas no jogo/atlas final/transicoes"
+  ],
+  "andar16": false,
+  "acoes16": false,
+  "atlasNovo": null,
+  "atlasLegadoBytes": 396434,
+  "padraoPreservado": true,
+  "distUltimoBuildBytes": 58815147
+}
