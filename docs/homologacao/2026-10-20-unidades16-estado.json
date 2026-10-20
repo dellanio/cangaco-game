@@ -552,7 +552,9 @@
         "5vistas/capturasURLnormal",
         "atlas/dist"
       ],
-      "direcaoArte": "Chapeu cangaceiro couro marrom;frontal candidata gerada e revisada,NAO homologada/integrada;registro assets/base/rogue/chapeu-registro.json"
+      "direcaoArte": "Chapeu cangaceiro couro marrom;frontal candidata gerada e revisada,NAO homologada/integrada;registro assets/base/rogue/chapeu-registro.json",
+      "chamadasChapeuRodada": 1,
+      "reprovacoesIdentidadeRodada": 0
     },
     {
       "id": "barbarian",
@@ -603,7 +605,9 @@
         "5vistas/capturasURLnormal",
         "atlas/dist"
       ],
-      "direcaoArte": "Operador2026-10-20:chapeu de cangaceiro em couro marrom/aba virada;preservar identidade propria;variante ainda nao gerada/homologada"
+      "direcaoArte": "Chapeu cangaceiro couro marrom;frontal candidata gerada e revisada,NAO homologada/integrada;registro assets/base/warrior/chapeu-registro.json",
+      "chamadasChapeuRodada": 2,
+      "reprovacoesIdentidadeRodada": 1
     },
     {
       "id": "scout",
