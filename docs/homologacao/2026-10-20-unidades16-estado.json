@@ -435,7 +435,8 @@
       "pendencias": [
         "pilotoE encerrado2/2: heel1.004231514px e ponta1.451203841px>1;proxy sem runtime",
         "E03a16,demais vistas e acoes16 nao gerados;legado8preservado"
-      ]
+      ],
+      "direcaoArte": "Branco cru candidato frontal;nao homologado/integrado;registro assets/base/crossbowman/uniforme-branco-registro.json"
     },
     {
       "id": "lance_carrier",

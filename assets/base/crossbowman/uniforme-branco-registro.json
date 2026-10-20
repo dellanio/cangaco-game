@@ -1,0 +1,62 @@
+{
+  "id": "crossbowman",
+  "item": "I-ARTE-CABRA-FOGO-UNIFORME-BRANCO",
+  "aceite": "e4586229",
+  "estado": "candidata frontal de identidade branca;depende de homologacao",
+  "referencia": {
+    "id": "crossbowman",
+    "input": "D:/projetos-pessoal/cangaco-game-candidatos/arte/2026-10-piloto-pintado/identidades-cabra-fogo-20261018/crossbowman/original-1.png",
+    "sha256": "0fbcc46de08333be9e19fe3a298db415bce34ade7d284604283623e18191842b",
+    "box": [
+      0,
+      0,
+      450,
+      724
+    ],
+    "padding": [
+      177,
+      80
+    ],
+    "scale": 1,
+    "output": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/uniformes-brancos/crossbowman/referencia-frontal.png",
+    "outputSha256": "4e70aa194c47f1bab615e5ec06b827222077986ddfc47437ddae6f87ac9b396c",
+    "estado": "recorte integral frontal proprio;nenhuma pintura ou anatomia criada"
+  },
+  "fonte": {
+    "geracao": "exec-1e95ed5b-fa95-49a5-b1ee-2615f7c3b5e1",
+    "arquivo": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/uniformes-brancos/crossbowman/candidata-1.png",
+    "sha256": "9ffdc19da90250b2a19f11f5ea2dd279d3ba1873fc8f5d5376ecd76ffd0928f9",
+    "bytes": 941035,
+    "dimensoes": [
+      1254,
+      1254
+    ],
+    "prompt": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/uniformes-brancos/crossbowman/prompt-1.txt"
+  },
+  "chamadas": {
+    "image_gen": 1,
+    "SpriteCook": 0,
+    "teto": 2,
+    "custoMonetario": "nao informado"
+  },
+  "auditoria": {
+    "corpos": 1,
+    "componentesSecundarios": 0,
+    "arquivo": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/uniformes-brancos/crossbowman/auditoria-1.json"
+  },
+  "parecer": "Revisor independente:apta somente a apresentacao visual. Branco cru predomina tronco/mangas/calca,rosto/bigode/cabelo/porte/pose/bacamarte madeira-metal/duas mãos preservados;ombreiras/botas castanhas,vermelho,bordas espessas e fechamentos legiveis. Semchapeu/armaextra/medieval. Fechamentos redesenhados mantendo função. Ressalva:gibao pode parecer camisa acolchoada em escala pequena;no master painéis/punhos/bordas comunicam proteção,mas materiais têm menor separação. Precisa prova no consumo. Sem medição de proporções/nitidez/runtime/ciclo/homologação.\r\n",
+  "andar16": false,
+  "acoes16": false,
+  "caminhadaAnterior": "encerrada2/2;nao reaberta por cor",
+  "padraoPreservado": true,
+  "atlasNovo": null,
+  "atlasLegadoBytes": 369791,
+  "distUltimoBuildBytes": 58815147,
+  "pendencias": [
+    "homologacao visual do operador",
+    "outras vistas e todas as acoes",
+    "ciclo16 segue reprovado;sem nova tentativa",
+    "derivados>=2xlinear direto do master;render deve compensar densidade",
+    "nitidez/escala/zooms0.5/1/2,capturasURLnormal5vistas/transicoes"
+  ]
+}
