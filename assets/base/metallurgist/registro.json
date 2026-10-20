@@ -1,0 +1,57 @@
+{
+  "id": "metallurgist",
+  "rodada": "unidades16-20261020",
+  "estado": "reprovada",
+  "aceite": "2caaf7ea",
+  "tentativasReprovadas": 2,
+  "metodo": "Quatro chaves nativas com referencias parciais proprias;correcao2reprovada,nenhum trecho sequencial gerado",
+  "referenciaPropria": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/metallurgist/base-s.png",
+  "referenciasParciais": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/metallurgist/referencias-parciais.json",
+  "chamadas": {
+    "image_gen": 2,
+    "SpriteCook": 0,
+    "tetoFrontal": 6,
+    "custoMonetario": "nao informado"
+  },
+  "fontes": [
+    {
+      "id": "exec-7f2550fc-42e0-4b6c-b716-a76eb5e9e4c0",
+      "arquivo": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/metallurgist/chaves-1.png",
+      "sha256": "489db5d19878842a1e79e3cbcc0f018893dd6f3f3bbe95abc0bf71f20371c349",
+      "bytes": 1066917,
+      "dimensoes": [
+        1295,
+        1215
+      ],
+      "corpos": 4,
+      "componentesSecundarios": 0,
+      "quadros": 4,
+      "estado": "reprovada",
+      "motivo": "Contatos opostos1/3;2/4 recolhem a bota atras sem passagem inequivoca sob quadril;possivel alongamento de pernas/botas frente a propria base"
+    },
+    {
+      "id": "exec-828d1b31-ec16-4ec2-913f-f9e63d41c02e",
+      "arquivo": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/metallurgist/chaves-2.png",
+      "sha256": "ac5c6e3968bc20f7aefbbac41d751c153e8e5a8a53014cc4b3d74e28c4c56328",
+      "bytes": 1030150,
+      "dimensoes": [
+        1295,
+        1215
+      ],
+      "corpos": 4,
+      "componentesSecundarios": 0,
+      "quadros": 4,
+      "estado": "reprovada",
+      "motivo": "Contatos opostos1/3;2/4 recolhem a bota atras sem passagem inequivoca sob quadril;possivel alongamento de pernas/botas frente a propria base"
+    }
+  ],
+  "revisaoIndependente": "revisao_serf;ambas abertas e reprovadas estaticamente;semGIF/jogo",
+  "andar16": false,
+  "acoes16": false,
+  "direcoesAptas": [],
+  "atlasNovo": null,
+  "atlasAnteriorBytes": 269625,
+  "padraoPreservado": true,
+  "distUltimoBuildBytes": 58815147,
+  "proximo": "blacksmith"
+}
