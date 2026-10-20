@@ -130,3 +130,5 @@ A09 muda tentativa1: exec-71dc8a0f-1456-40f2-a9cc-241df9e07610. Original externo
 A09 semeado tentativa1: exec-db9d7561-2462-4b18-80cc-dc0536972021. Original externo corn-crescimento/semeado-original.png. Referência muda-original limpa. Prompt: cinco marcas locais de semeadura, pequenas covas com grãos ocre e migalhas de terra, sem plantas e sem quadrado de chão; composição larga/baixa, luz superior sul, transparência entre marcas. Próximo: redução/validador/revisão, sem instalar candidata reprovada.
 
 2026-10-20 Pedreiro cutout: chamada nativa1/6, vista S, fonte pecas-s.png externa em D:/projetos-pessoal/cangaco-game-candidatos/arte/pedreiro-cutout-20261020; SHA256 054EE471ADAF5B079530B929F0460600BD567A082A597762245B71D229F5A02B; identidade aprovada13bfecf9. Pecas4x4; candidata nao homologada. Proximo: inspecao e E/SE.
+
+2026-10-20 Pedreiro cutout: chamada2/6 vista L, fonte externa pecas-l.png, mesmo diretorio; SHA256 DEA59AA29C5B99D32249FCD1C84F3A684FC8CEF6BF709A2DFFB849F13B6249D3. Prompt integral externo prompt-l.txt. Partes sem homologacao. Proximo SE.
