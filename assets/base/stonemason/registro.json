@@ -1,0 +1,78 @@
+{
+  "id": "stonemason",
+  "rodada": "unidades16-20261020",
+  "estado": "reprovada",
+  "aceite": "ba4f623e",
+  "tentativasReprovadas": 2,
+  "metodo": "quadros completos pintados nativamente; guia tecnico somente instrucao; nao reutiliza cutout descartado",
+  "identidadeAprovada": "D:/projetos-pessoal/cangaco-game-candidatos/arte/2026-10-piloto-pintado/identidades-20261018/stonemason/original-2.png",
+  "guia": {
+    "png": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/stonemason/guia-poses.png",
+    "json": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/stonemason/guia-poses.json",
+    "script": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/guia-poses.cjs",
+    "estado": "planejado,nao sprite final ou prova de anatomia"
+  },
+  "chamadas": {
+    "image_gen": 2,
+    "SpriteCook": 0,
+    "custoMonetario": "nao informado"
+  },
+  "fontes": [
+    {
+      "arquivo": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/stonemason/andar-s-1.png",
+      "geracao": "exec-37936923-9421-463b-85a6-5f8aedd1879c",
+      "motivo": "trocas2→3→4e5→6→7→8sem apoio;sem segunda metade oposta",
+      "sha256": "FD88FB365297A56950C4F6EE03CF70D72BD7470A4771369FC8590A5DB8560287",
+      "bytes": 1697621
+    },
+    {
+      "arquivo": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/stonemason/andar-s-2.png",
+      "geracao": "exec-6cddd0d9-d5e0-4bb1-a10a-a03c5d1c598e",
+      "motivo": "vista obliquaSE em vezS;1-13apoio dominante;13→14→15→16alternancia sem fases",
+      "sha256": "209C7131661653CBAF357D2DB8762240A38CCB43BCCE3692EA7A76AA05E555BB",
+      "bytes": 1659989
+    }
+  ],
+  "revisaoIndependente": "revisao_serf;folhas estaticas;sem GIF ou jogo alegado",
+  "auditoria": {
+    "alpha": 128,
+    "figurasSeparadas": [
+      16,
+      16
+    ],
+    "dimensoes": [
+      [
+        1254,
+        1254
+      ],
+      [
+        1263,
+        1245
+      ]
+    ],
+    "folgasEntreLinhas": [
+      [
+        17,
+        15,
+        16
+      ],
+      [
+        15,
+        12,
+        13
+      ]
+    ],
+    "componentesSecundariosAreaMaiorIgual2": [
+      0,
+      0
+    ]
+  },
+  "andar16": false,
+  "acoes16": false,
+  "direcoesAptas": [],
+  "atlasNovo": null,
+  "padraoPreservado": true,
+  "distUltimoBuildBytes": 58815147,
+  "proximo": "woodcutter",
+  "atlasAnteriorBytes": 357185
+}
