@@ -1,0 +1,51 @@
+{
+  "estado": "muda",
+  "fonte": "muda-original-2.png",
+  "sha256": "f51c2caffb59e79830c701f9db8bbacb4b6cc11b9a9551eaf596ead6d9d0ff1b",
+  "canvasFonte": [
+    1536,
+    1024
+  ],
+  "caixaFonte": {
+    "x": 48,
+    "y": 69,
+    "w": 1468,
+    "h": 859,
+    "n": 344488
+  },
+  "raizX": 764.79248462381,
+  "escala": 0.11117578579743888,
+  "tamanho": [
+    256,
+    256
+  ],
+  "anchor": [
+    0.5,
+    1
+  ],
+  "pe": 248,
+  "caixa": {
+    "x": 49,
+    "y": 153,
+    "w": 163,
+    "h": 96,
+    "n": 4250
+  },
+  "master": {
+    "tamanho": [
+      512,
+      512
+    ],
+    "caixa": {
+      "x": 95,
+      "y": 305,
+      "w": 330,
+      "h": 192,
+      "n": 17338
+    },
+    "escala": 0.11226717112922002,
+    "sha256": "73a456c40c0040735fd33e0dbfc94f08351c0a15d3208a3de9fa8864c46596bd"
+  },
+  "sha256Derivado": "a0bcf1ae466d629de761f86bd68314f26e40288cef66d468345b944c70b4fd23",
+  "origem": "recorte,escala uniforme bilinear com alfa premultiplicado,registro rigido;nenhuma pintura por codigo"
+}

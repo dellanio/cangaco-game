@@ -1,0 +1,65 @@
+{
+  "assets": [
+    {
+      "id": "laborer",
+      "tipo": "unidade",
+      "footprint": [
+        1,
+        1
+      ],
+      "tamanho": [
+        96,
+        96
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "estados": {},
+      "atlas": "sprites/units/obreiro-spritecook-pintado/laborer.json",
+      "animacoes": {
+        "parado": {
+          "quadros": 1,
+          "fps": 1,
+          "laco": true
+        },
+        "andar": {
+          "quadros": 8,
+          "tilesPorCiclo": 2,
+          "laco": true
+        },
+        "trabalhar": {
+          "quadros": 8,
+          "fps": 10,
+          "laco": true
+        },
+        "martelar": {
+          "quadros": 8,
+          "fps": 10,
+          "laco": true
+        },
+        "assentar": {
+          "quadros": 8,
+          "fps": 10,
+          "laco": true
+        },
+        "arar": {
+          "quadros": 8,
+          "fps": 10,
+          "laco": true
+        },
+        "morrer": {
+          "quadros": 12,
+          "fps": 10,
+          "laco": false
+        }
+      },
+      "licenca": "Fontes SpriteCook fornecidas pelo operador licenciado; registro de origem preservado",
+      "origem": {
+        "base": "base/units/obreiro-spritecook-pintado/base.png",
+        "semente": "SpriteCook:b3d063f4-e420-4e4b-87d0-f465ae438a02",
+        "nota": "Novo estilo enviado pelo operador;cinco vistas canonicas+espelhos;andar e oficios8quadros reais;morte ainda legada explicitamente identificada"
+      }
+    }
+  ]
+}

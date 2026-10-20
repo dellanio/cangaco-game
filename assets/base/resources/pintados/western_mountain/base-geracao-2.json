@@ -1,0 +1,12 @@
+{
+  "ferramenta": "OpenAI image_gen nativo",
+  "sha256": "a34ef1dd9f164764361b033b39bc940716a5b1f4b8b582d25a85f42242bb962a",
+  "aceite": "0ccb7234",
+  "limite": 2,
+  "tentativa": 2,
+  "fonte": "base-original-2.png",
+  "id": "exec-13d0e938-72f2-4f7e-9a87-a9faac00cde5",
+  "status": "pendente medir e revisar;limite base esgotado;nao integrado",
+  "referencia": "base-original-1.png",
+  "estado": "base"
+}

@@ -1,0 +1,15 @@
+{
+  "name": "cangaco-servidor",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Servidor de salas do cangaco (J-ENTREGA-SERVIDOR-DE-SALA): retransmite os turnos do lockstep",
+  "scripts": {
+    "build": "vite build --config vite.config.mts",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "start": "node dist/principal.js"
+  },
+  "dependencies": {
+    "ws": "^8.22.0"
+  }
+}

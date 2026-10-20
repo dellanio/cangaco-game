@@ -1,0 +1,14 @@
+{
+  "recuoPx": 4,
+  "amplitudePx": 3,
+  "transicaoPx": 2,
+  "periodos": [
+    2.3,
+    5.7
+  ],
+  "pesos": [
+    0.72,
+    0.28
+  ],
+  "colunasAtlas": 16
+}

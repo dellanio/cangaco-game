@@ -1,0 +1,51 @@
+{
+  "estado": "presente",
+  "fonte": "cana-original-1.png",
+  "sha256": "50b9deb3b422c1d872d35aad91cb9cf2d858b763d0f7839f1fd770a0f309a2aa",
+  "canvasFonte": [
+    992,
+    1585
+  ],
+  "caixaFonte": {
+    "x": 37,
+    "y": 9,
+    "w": 937,
+    "h": 1560,
+    "n": 552923
+  },
+  "raizX": 505.06938263151886,
+  "escala": 0.21995192307692307,
+  "tamanho": [
+    256,
+    384
+  ],
+  "anchor": [
+    0.5,
+    1
+  ],
+  "pe": 368,
+  "caixa": {
+    "x": 26,
+    "y": 25,
+    "w": 206,
+    "h": 344,
+    "n": 26744
+  },
+  "master": {
+    "tamanho": [
+      512,
+      768
+    ],
+    "caixa": {
+      "x": 50,
+      "y": 49,
+      "w": 413,
+      "h": 688,
+      "n": 107239
+    },
+    "escala": 0.2202323717948718,
+    "sha256": "870ecc2178f53e0978c38be8a35c9756316b2c924207639e85a243c6611b12d7"
+  },
+  "sha256Derivado": "3aa48ea5ebdf73687e8b7ac91648bcd89ee3629d87c4c81e9978f830acfb6d0d",
+  "origem": "recorte,escala uniforme bilinear com alfa premultiplicado,registro rigido;nenhuma pintura por codigo"
+}

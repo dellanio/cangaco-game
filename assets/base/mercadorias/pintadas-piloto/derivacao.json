@@ -1,0 +1,466 @@
+{
+  "tree_trunk": {
+    "categoria": "materiais",
+    "caixaOriginal": {
+      "x": 34,
+      "y": 75,
+      "w": 422,
+      "h": 356
+    },
+    "caixaDerivada": {
+      "x": 2,
+      "y": 6,
+      "w": 60,
+      "h": 51
+    },
+    "sha256": "d47c2a8241ff1a73053b50f1d50ba632c2987de6918fb761347aca7620007233"
+  },
+  "timber": {
+    "categoria": "materiais",
+    "caixaOriginal": {
+      "x": 461,
+      "y": 87,
+      "w": 437,
+      "h": 346
+    },
+    "caixaDerivada": {
+      "x": 2,
+      "y": 8,
+      "w": 60,
+      "h": 48
+    },
+    "sha256": "aef4f7cb280a1624460c583f450a03f4bfe1f3e52791218b78a036b962f147dc"
+  },
+  "stone": {
+    "categoria": "materiais",
+    "caixaOriginal": {
+      "x": 934,
+      "y": 98,
+      "w": 384,
+      "h": 324
+    },
+    "caixaDerivada": {
+      "x": 2,
+      "y": 6,
+      "w": 60,
+      "h": 51
+    },
+    "sha256": "cb0355458acb17df2c666ebd5387f96d610dedc2cd7fac747cea425afd9b9840"
+  },
+  "gold_ore": {
+    "categoria": "materiais",
+    "caixaOriginal": {
+      "x": 1361,
+      "y": 82,
+      "w": 378,
+      "h": 348
+    },
+    "caixaDerivada": {
+      "x": 2,
+      "y": 4,
+      "w": 60,
+      "h": 55
+    },
+    "sha256": "f63ea0e6f93d1b9b11072db59bd7717c99a3659c31931b5c62c4c13f36d04df4"
+  },
+  "gold": {
+    "categoria": "materiais",
+    "caixaOriginal": {
+      "x": 38,
+      "y": 534,
+      "w": 385,
+      "h": 284
+    },
+    "caixaDerivada": {
+      "x": 2,
+      "y": 10,
+      "w": 60,
+      "h": 44
+    },
+    "sha256": "396de447ebedacd9da05e93e8a191beee8e4f323fd4adac6f234fe39b44aa188"
+  },
+  "coal": {
+    "categoria": "materiais",
+    "caixaOriginal": {
+      "x": 470,
+      "y": 487,
+      "w": 403,
+      "h": 355
+    },
+    "caixaDerivada": {
+      "x": 2,
+      "y": 5,
+      "w": 60,
+      "h": 53
+    },
+    "sha256": "cae82dd9e91001a752c3e7791f18356899a64609cc1f32d82aaa022254251f5c"
+  },
+  "iron_ore": {
+    "categoria": "materiais",
+    "caixaOriginal": {
+      "x": 931,
+      "y": 503,
+      "w": 379,
+      "h": 329
+    },
+    "caixaDerivada": {
+      "x": 2,
+      "y": 6,
+      "w": 60,
+      "h": 52
+    },
+    "sha256": "22deea65af5818745e1807efe045ba03d4537eeeb8f61e90a7840c78732c3804"
+  },
+  "iron": {
+    "categoria": "materiais",
+    "caixaOriginal": {
+      "x": 1360,
+      "y": 524,
+      "w": 388,
+      "h": 301
+    },
+    "caixaDerivada": {
+      "x": 2,
+      "y": 8,
+      "w": 60,
+      "h": 47
+    },
+    "sha256": "5131db9279e433009e209bc4f38b94b4180ffe60fe9de894e5f9f2820f000efb"
+  },
+  "corn": {
+    "categoria": "alimentos",
+    "caixaOriginal": {
+      "x": 22,
+      "y": 74,
+      "w": 421,
+      "h": 353
+    },
+    "caixaDerivada": {
+      "x": 2,
+      "y": 8,
+      "w": 60,
+      "h": 49
+    },
+    "sha256": "c50adb92edfcbd1705d63322023ddf4f31dd2dccd6daa2ee4b0a7ec29e7c39fc"
+  },
+  "flour": {
+    "categoria": "alimentos",
+    "caixaOriginal": {
+      "x": 487,
+      "y": 64,
+      "w": 386,
+      "h": 358
+    },
+    "caixaDerivada": {
+      "x": 2,
+      "y": 4,
+      "w": 60,
+      "h": 56
+    },
+    "sha256": "5032c8da552376dc415f57227cf4890bf006b3e059e24f1c9b03f80f18685ab0"
+  },
+  "pigs": {
+    "categoria": "alimentos",
+    "caixaOriginal": {
+      "x": 921,
+      "y": 36,
+      "w": 441,
+      "h": 404
+    },
+    "caixaDerivada": {
+      "x": 2,
+      "y": 4,
+      "w": 60,
+      "h": 55
+    },
+    "sha256": "b8cc3ef08763e43de9728fefa3b41a9d4da705b8e0da0196f46accedb4f99e94"
+  },
+  "loaves": {
+    "categoria": "alimentos",
+    "caixaOriginal": {
+      "x": 1361,
+      "y": 145,
+      "w": 392,
+      "h": 277
+    },
+    "caixaDerivada": {
+      "x": 2,
+      "y": 11,
+      "w": 60,
+      "h": 42
+    },
+    "sha256": "9e1b2c8d383417bdd66484bb234998b847cf1c00c9621612841442be2640e555"
+  },
+  "sausages": {
+    "categoria": "alimentos",
+    "caixaOriginal": {
+      "x": 28,
+      "y": 463,
+      "w": 411,
+      "h": 378
+    },
+    "caixaDerivada": {
+      "x": 2,
+      "y": 4,
+      "w": 60,
+      "h": 55
+    },
+    "sha256": "de64824bd2ec80b1456374c8fa6273fd08bd86bd9a2a0dfe8771b7816cb58367"
+  },
+  "wine": {
+    "categoria": "alimentos",
+    "caixaOriginal": {
+      "x": 484,
+      "y": 462,
+      "w": 395,
+      "h": 376
+    },
+    "caixaDerivada": {
+      "x": 2,
+      "y": 3,
+      "w": 60,
+      "h": 57
+    },
+    "sha256": "69567da4cb4c6a9d66fce52abe22d207caee863de5303efa752be6a327f06b55"
+  },
+  "fish": {
+    "categoria": "alimentos",
+    "caixaOriginal": {
+      "x": 916,
+      "y": 517,
+      "w": 422,
+      "h": 283
+    },
+    "caixaDerivada": {
+      "x": 2,
+      "y": 12,
+      "w": 60,
+      "h": 40
+    },
+    "sha256": "0ad493ed7ade08fa98ec16281f280e13fa59d38491340aa8d6892c215b67604a"
+  },
+  "grapes": {
+    "categoria": "alimentos",
+    "caixaOriginal": {
+      "x": 1356,
+      "y": 482,
+      "w": 401,
+      "h": 364
+    },
+    "caixaDerivada": {
+      "x": 2,
+      "y": 5,
+      "w": 60,
+      "h": 54
+    },
+    "sha256": "477fee2bc23adb34d7dc6363facc0fa7f1d4dbacd313e85030841984712d8f8e"
+  },
+  "skins": {
+    "categoria": "equipamentos",
+    "caixaOriginal": {
+      "x": 24,
+      "y": 35,
+      "w": 410,
+      "h": 390
+    },
+    "caixaDerivada": {
+      "x": 2,
+      "y": 3,
+      "w": 60,
+      "h": 57
+    },
+    "sha256": "07d5fdb426b296995744feca860bf9582dc1e94a070826762e610a3e3bd334df"
+  },
+  "leather": {
+    "categoria": "equipamentos",
+    "caixaOriginal": {
+      "x": 467,
+      "y": 65,
+      "w": 421,
+      "h": 357
+    },
+    "caixaDerivada": {
+      "x": 2,
+      "y": 6,
+      "w": 60,
+      "h": 51
+    },
+    "sha256": "c49cf5a607d8a8c621eaa452b6b385ded01d260c395e0346229173a97582be4b"
+  },
+  "horses": {
+    "categoria": "equipamentos",
+    "caixaOriginal": {
+      "x": 919,
+      "y": 13,
+      "w": 398,
+      "h": 426
+    },
+    "caixaDerivada": {
+      "x": 4,
+      "y": 2,
+      "w": 56,
+      "h": 60
+    },
+    "sha256": "f770e6e334867f9689603a50619f0083de136e711834483a86b9e5c7e132f2ce"
+  },
+  "leather_armor": {
+    "categoria": "equipamentos",
+    "caixaOriginal": {
+      "x": 1386,
+      "y": 36,
+      "w": 361,
+      "h": 395
+    },
+    "caixaDerivada": {
+      "x": 4,
+      "y": 2,
+      "w": 55,
+      "h": 60
+    },
+    "sha256": "a01441b364b93f9118088b0a41a30f64d402cd347f492760870f9e21db9fb410"
+  },
+  "iron_armor": {
+    "categoria": "equipamentos",
+    "caixaOriginal": {
+      "x": 40,
+      "y": 455,
+      "w": 378,
+      "h": 398
+    },
+    "caixaDerivada": {
+      "x": 3,
+      "y": 2,
+      "w": 57,
+      "h": 60
+    },
+    "sha256": "ca0427f8a27ca7b567acee9dbec036b5c5aa4b36a1d7680b1c444afc81dcfd7d"
+  },
+  "wooden_shield": {
+    "categoria": "equipamentos",
+    "caixaOriginal": {
+      "x": 449,
+      "y": 514,
+      "w": 447,
+      "h": 291
+    },
+    "caixaDerivada": {
+      "x": 2,
+      "y": 12,
+      "w": 60,
+      "h": 39
+    },
+    "sha256": "4eacac4e606a9315476c3f3af8a9f05c945a8593c4deafa4d7252bdeed167383"
+  },
+  "iron_shield": {
+    "categoria": "equipamentos",
+    "caixaOriginal": {
+      "x": 936,
+      "y": 463,
+      "w": 367,
+      "h": 395
+    },
+    "caixaDerivada": {
+      "x": 4,
+      "y": 2,
+      "w": 56,
+      "h": 60
+    },
+    "sha256": "b48e5b537a1b7ae913214698d7d737d02b492f97f480ab65acf1c2ab86f4fbc8"
+  },
+  "hand_axe": {
+    "categoria": "armas",
+    "caixaOriginal": {
+      "x": 49,
+      "y": 63,
+      "w": 483,
+      "h": 432
+    },
+    "caixaDerivada": {
+      "x": 2,
+      "y": 5,
+      "w": 60,
+      "h": 54
+    },
+    "sha256": "b37d63b8e657f4c69bd3ae930a4c43328666eb892eda2790ad73b0f14e7e1d1f"
+  },
+  "sword": {
+    "categoria": "armas",
+    "caixaOriginal": {
+      "x": 559,
+      "y": 80,
+      "w": 465,
+      "h": 411
+    },
+    "caixaDerivada": {
+      "x": 2,
+      "y": 5,
+      "w": 60,
+      "h": 53
+    },
+    "sha256": "3f655eb59ef21e033da532076d365cbfa6b78e77af56ca46af31fb623192b52e"
+  },
+  "lance": {
+    "categoria": "armas",
+    "caixaOriginal": {
+      "x": 1038,
+      "y": 55,
+      "w": 474,
+      "h": 448
+    },
+    "caixaDerivada": {
+      "x": 2,
+      "y": 3,
+      "w": 60,
+      "h": 57
+    },
+    "sha256": "0d3d355c5244bd6ba39dade0b177d7785eed552599f5a66184146b003eb556f7"
+  },
+  "pike": {
+    "categoria": "armas",
+    "caixaOriginal": {
+      "x": 32,
+      "y": 521,
+      "w": 492,
+      "h": 461
+    },
+    "caixaDerivada": {
+      "x": 2,
+      "y": 4,
+      "w": 60,
+      "h": 56
+    },
+    "sha256": "5a1c263855996e0f91438fda882bf7f312f315c480a6b544919e19c2e5511455"
+  },
+  "longbow": {
+    "categoria": "armas",
+    "caixaOriginal": {
+      "x": 593,
+      "y": 538,
+      "w": 403,
+      "h": 444
+    },
+    "caixaDerivada": {
+      "x": 5,
+      "y": 2,
+      "w": 54,
+      "h": 60
+    },
+    "sha256": "1a43ff55ff4aa82952bbc28bfdfc201b3afd06559ef69cb792ca42ccb5b43894"
+  },
+  "crossbow": {
+    "categoria": "armas",
+    "caixaOriginal": {
+      "x": 1036,
+      "y": 536,
+      "w": 478,
+      "h": 450
+    },
+    "caixaDerivada": {
+      "x": 2,
+      "y": 4,
+      "w": 60,
+      "h": 56
+    },
+    "sha256": "f4703846d191ab15b22f2ff0b042a2873644796377e90fa2f56249c1b513f890"
+  }
+}

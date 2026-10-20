@@ -1,0 +1,1476 @@
+{
+  "assets": [
+    {
+      "id": "serf",
+      "tipo": "unidade",
+      "footprint": [
+        1,
+        1
+      ],
+      "tamanho": [
+        64,
+        96
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "estados": {},
+      "atlas": "depuracao/pintados/serf.json",
+      "animacoes": {
+        "parado": {
+          "quadros": 4,
+          "fps": 1.5,
+          "laco": true
+        },
+        "andar": {
+          "quadros": 8,
+          "tilesPorCiclo": 2,
+          "laco": true
+        },
+        "carregando": {
+          "quadros": 8,
+          "tilesPorCiclo": 2,
+          "laco": true
+        },
+        "morrer": {
+          "quadros": 12,
+          "fps": 10,
+          "laco": false
+        },
+        "carregando_parado": {
+          "quadros": 1,
+          "fps": 1,
+          "laco": true
+        }
+      },
+      "licenca": "Arte original gerada pela ferramenta nativa OpenAI a pedido do operador; piloto visual nao homologado",
+      "origem": {
+        "base": "base/units/pintados-piloto/serf-prancha.png",
+        "semente": "exec-07db4cba-85d4-4392-b0fe-bb5d09376168",
+        "nota": "I-ARTE-CARGAS-PINTADAS: carga sem bolsa gerada separadamente; parado/andar e morte preservados. A mercadoria real e desenhada pelo render.",
+        "cargaSemBolsa": {
+          "base": "base/units/pintados-piloto/serf-sem-bolsa-original.png",
+          "geracao": "exec-4f8cbd62-fe40-46d1-aee5-1a4a31a53a5a",
+          "sha256": "030bbdab90826f1675270a67a1f78899e54571a6e2b00851407fb32a8ab1decf"
+        }
+      }
+    },
+    {
+      "id": "laborer",
+      "tipo": "unidade",
+      "footprint": [
+        1,
+        1
+      ],
+      "tamanho": [
+        96,
+        96
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "estados": {},
+      "atlas": "depuracao/pintados/laborer.json",
+      "animacoes": {
+        "parado": {
+          "quadros": 4,
+          "fps": 5,
+          "laco": true
+        },
+        "andar": {
+          "quadros": 8,
+          "tilesPorCiclo": 2,
+          "laco": true
+        },
+        "trabalhar": {
+          "quadros": 8,
+          "fps": 10,
+          "laco": true
+        },
+        "martelar": {
+          "quadros": 8,
+          "fps": 10,
+          "laco": true
+        },
+        "assentar": {
+          "quadros": 8,
+          "fps": 10,
+          "laco": true
+        },
+        "arar": {
+          "quadros": 8,
+          "fps": 10,
+          "laco": true
+        },
+        "morrer": {
+          "quadros": 12,
+          "fps": 10,
+          "laco": false
+        }
+      },
+      "licenca": "Arte original gerada pela ferramenta nativa OpenAI a pedido do operador; piloto visual nao homologado",
+      "origem": {
+        "base": "base/units/pintados-piloto/builder-prancha.png",
+        "semente": "exec-85f4d568-e10e-4492-af1a-495a96905d95",
+        "nota": "Piloto opt-in. Poses-chave limitadas; passos sem carga estaticos; morte do atlas anterior. Nao e animacao completa."
+      }
+    },
+    {
+      "id": "stonemason",
+      "tipo": "unidade",
+      "footprint": [
+        1,
+        1
+      ],
+      "tamanho": [
+        64,
+        96
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "estados": {
+        "parado:n": "sprites/units/stonemason/parado.png",
+        "parado:l": "sprites/units/stonemason/parado.png",
+        "parado:s": "sprites/units/stonemason/parado.png"
+      },
+      "atlas": "depuracao/pintados/bases/stonemason.json",
+      "animacoes": {
+        "parado": {
+          "quadros": 1,
+          "fps": 10,
+          "laco": true
+        },
+        "andar": {
+          "quadros": 8,
+          "tilesPorCiclo": 2,
+          "laco": true
+        },
+        "trabalhar": {
+          "quadros": 8,
+          "fps": 10,
+          "laco": true
+        },
+        "morrer": {
+          "quadros": 12,
+          "fps": 10,
+          "laco": false
+        }
+      },
+      "licenca": "Arte original OpenAI gerada a pedido e aprovada pelo operador; animacoes anteriores preservadas",
+      "origem": {
+        "base": "base/units/pintados-bases/stonemason/original.png",
+        "sha256": "13bfecf99ded75ebe08c3314d0ff52d1b312a0780c745c82aeebd48394c64808",
+        "nota": "Base pintada somente no repouso. Movimento, trabalho e morte preservados do atlas normal."
+      }
+    },
+    {
+      "id": "woodcutter",
+      "tipo": "unidade",
+      "footprint": [
+        1,
+        1
+      ],
+      "tamanho": [
+        64,
+        96
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "estados": {
+        "parado:n": "sprites/units/woodcutter/parado.png",
+        "parado:l": "sprites/units/woodcutter/parado.png",
+        "parado:s": "sprites/units/woodcutter/parado.png"
+      },
+      "atlas": "depuracao/pintados/bases/woodcutter.json",
+      "animacoes": {
+        "parado": {
+          "quadros": 4,
+          "fps": 5,
+          "laco": true
+        },
+        "andar": {
+          "quadros": 8,
+          "tilesPorCiclo": 2,
+          "laco": true
+        },
+        "trabalhar": {
+          "quadros": 8,
+          "fps": 10,
+          "laco": true
+        },
+        "morrer": {
+          "quadros": 12,
+          "fps": 10,
+          "laco": false
+        }
+      },
+      "licenca": "Arte original OpenAI gerada a pedido e aprovada pelo operador; animacoes anteriores preservadas",
+      "origem": {
+        "base": "base/units/pintados-bases/woodcutter/original.png",
+        "sha256": "be701250c3a6cd623be8babcc289bb79631220196a959d58a095c1371e4e6549",
+        "nota": "Base pintada somente no repouso. Movimento, trabalho e morte preservados do atlas normal."
+      }
+    },
+    {
+      "id": "carpenter",
+      "tipo": "unidade",
+      "footprint": [
+        1,
+        1
+      ],
+      "tamanho": [
+        64,
+        96
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "estados": {
+        "parado:n": "sprites/units/carpenter/parado.png",
+        "parado:l": "sprites/units/carpenter/parado.png",
+        "parado:s": "sprites/units/carpenter/parado.png"
+      },
+      "atlas": "depuracao/pintados/bases/carpenter.json",
+      "animacoes": {
+        "parado": {
+          "quadros": 1,
+          "fps": 10,
+          "laco": true
+        },
+        "andar": {
+          "quadros": 8,
+          "tilesPorCiclo": 2,
+          "laco": true
+        },
+        "morrer": {
+          "quadros": 12,
+          "fps": 10,
+          "laco": false
+        }
+      },
+      "licenca": "Arte original OpenAI gerada a pedido e aprovada pelo operador; animacoes anteriores preservadas",
+      "origem": {
+        "base": "base/units/pintados-bases/carpenter/original.png",
+        "sha256": "3c5063bf7fdd0e767aa855213fbf1b22d89af9f182af911854e16accfcc6e4a0",
+        "nota": "Base pintada somente no repouso. Movimento, trabalho e morte preservados do atlas normal."
+      }
+    },
+    {
+      "id": "farmer",
+      "tipo": "unidade",
+      "footprint": [
+        1,
+        1
+      ],
+      "tamanho": [
+        64,
+        96
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "estados": {
+        "parado:n": "sprites/units/farmer/parado.png",
+        "parado:l": "sprites/units/farmer/parado.png",
+        "parado:s": "sprites/units/farmer/parado.png"
+      },
+      "atlas": "depuracao/pintados/bases/farmer.json",
+      "animacoes": {
+        "parado": {
+          "quadros": 4,
+          "fps": 5,
+          "laco": true
+        },
+        "andar": {
+          "quadros": 8,
+          "tilesPorCiclo": 2,
+          "laco": true
+        },
+        "trabalhar": {
+          "quadros": 8,
+          "fps": 10,
+          "laco": true
+        },
+        "semear": {
+          "quadros": 8,
+          "fps": 10,
+          "laco": true
+        },
+        "colher": {
+          "quadros": 8,
+          "fps": 10,
+          "laco": true
+        },
+        "carregando": {
+          "quadros": 8,
+          "tilesPorCiclo": 2,
+          "laco": true
+        },
+        "morrer": {
+          "quadros": 12,
+          "fps": 10,
+          "laco": false
+        }
+      },
+      "licenca": "Arte original OpenAI gerada a pedido e aprovada pelo operador; animacoes anteriores preservadas",
+      "origem": {
+        "base": "base/units/pintados-bases/farmer/original.png",
+        "sha256": "9bc46eccbfdf486d2f100c34748f879464452134b60026330c09235512422c36",
+        "nota": "Base pintada somente no repouso. Movimento, trabalho e morte preservados do atlas normal."
+      }
+    },
+    {
+      "id": "baker",
+      "tipo": "unidade",
+      "footprint": [
+        1,
+        1
+      ],
+      "tamanho": [
+        64,
+        96
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "estados": {
+        "parado:n": "sprites/units/baker/parado.png",
+        "parado:l": "sprites/units/baker/parado.png",
+        "parado:s": "sprites/units/baker/parado.png"
+      },
+      "atlas": "depuracao/pintados/bases/baker.json",
+      "animacoes": {
+        "parado": {
+          "quadros": 1,
+          "fps": 10,
+          "laco": true
+        },
+        "andar": {
+          "quadros": 8,
+          "tilesPorCiclo": 2,
+          "laco": true
+        },
+        "morrer": {
+          "quadros": 12,
+          "fps": 10,
+          "laco": false
+        }
+      },
+      "licenca": "Arte original OpenAI gerada a pedido e aprovada pelo operador; animacoes anteriores preservadas",
+      "origem": {
+        "base": "base/units/pintados-bases/baker/original.png",
+        "sha256": "8bf9a4be552d2f12aa9b8d5ba6f085c76e59d5b92f6ec548b73aa8dee65041e2",
+        "nota": "Base pintada somente no repouso. Movimento, trabalho e morte preservados do atlas normal."
+      }
+    },
+    {
+      "id": "animal_breeder",
+      "tipo": "unidade",
+      "footprint": [
+        1,
+        1
+      ],
+      "tamanho": [
+        64,
+        96
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "estados": {
+        "parado:n": "sprites/units/animal_breeder/parado.png",
+        "parado:l": "sprites/units/animal_breeder/parado.png",
+        "parado:s": "sprites/units/animal_breeder/parado.png"
+      },
+      "atlas": "depuracao/pintados/bases/animal_breeder.json",
+      "animacoes": {
+        "parado": {
+          "quadros": 1,
+          "fps": 10,
+          "laco": true
+        },
+        "andar": {
+          "quadros": 8,
+          "tilesPorCiclo": 2,
+          "laco": true
+        },
+        "morrer": {
+          "quadros": 12,
+          "fps": 10,
+          "laco": false
+        }
+      },
+      "licenca": "Arte original OpenAI gerada a pedido e aprovada pelo operador; animacoes anteriores preservadas",
+      "origem": {
+        "base": "base/units/pintados-bases/animal_breeder/original.png",
+        "sha256": "f88e923a2467562cc8b6f82831efbb6d97b64a81567503212878edc1a41d6e2c",
+        "nota": "Base pintada somente no repouso. Movimento, trabalho e morte preservados do atlas normal."
+      }
+    },
+    {
+      "id": "butcher",
+      "tipo": "unidade",
+      "footprint": [
+        1,
+        1
+      ],
+      "tamanho": [
+        64,
+        96
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "estados": {
+        "parado:n": "sprites/units/butcher/parado.png",
+        "parado:l": "sprites/units/butcher/parado.png",
+        "parado:s": "sprites/units/butcher/parado.png"
+      },
+      "atlas": "depuracao/pintados/bases/butcher.json",
+      "animacoes": {
+        "parado": {
+          "quadros": 1,
+          "fps": 10,
+          "laco": true
+        },
+        "andar": {
+          "quadros": 8,
+          "tilesPorCiclo": 2,
+          "laco": true
+        },
+        "morrer": {
+          "quadros": 12,
+          "fps": 10,
+          "laco": false
+        }
+      },
+      "licenca": "Arte original OpenAI gerada a pedido e aprovada pelo operador; animacoes anteriores preservadas",
+      "origem": {
+        "base": "base/units/pintados-bases/butcher/original.png",
+        "sha256": "fc1911786101678327f810ed3471858336f92391f95d23c8208df707d32f24dc",
+        "nota": "Base pintada somente no repouso. Movimento, trabalho e morte preservados do atlas normal."
+      }
+    },
+    {
+      "id": "fisherman",
+      "tipo": "unidade",
+      "footprint": [
+        1,
+        1
+      ],
+      "tamanho": [
+        64,
+        96
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "estados": {
+        "parado:n": "sprites/units/fisherman/parado.png",
+        "parado:l": "sprites/units/fisherman/parado.png",
+        "parado:s": "sprites/units/fisherman/parado.png"
+      },
+      "atlas": "depuracao/pintados/bases/fisherman.json",
+      "animacoes": {
+        "parado": {
+          "quadros": 1,
+          "fps": 10,
+          "laco": true
+        },
+        "andar": {
+          "quadros": 8,
+          "tilesPorCiclo": 2,
+          "laco": true
+        },
+        "trabalhar": {
+          "quadros": 8,
+          "fps": 10,
+          "laco": true
+        },
+        "morrer": {
+          "quadros": 12,
+          "fps": 10,
+          "laco": false
+        }
+      },
+      "licenca": "Arte original OpenAI gerada a pedido e aprovada pelo operador; animacoes anteriores preservadas",
+      "origem": {
+        "base": "base/units/pintados-bases/fisherman/original.png",
+        "sha256": "f9b11082ee982367fe8f3cccbdbd787852f7aa6f18109b2b0a3bd858983f9fbb",
+        "nota": "Base pintada somente no repouso. Movimento, trabalho e morte preservados do atlas normal."
+      }
+    },
+    {
+      "id": "miner",
+      "tipo": "unidade",
+      "footprint": [
+        1,
+        1
+      ],
+      "tamanho": [
+        64,
+        96
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "estados": {
+        "parado:n": "sprites/units/miner/parado.png",
+        "parado:l": "sprites/units/miner/parado.png",
+        "parado:s": "sprites/units/miner/parado.png"
+      },
+      "atlas": "depuracao/pintados/bases/miner.json",
+      "animacoes": {
+        "parado": {
+          "quadros": 1,
+          "fps": 10,
+          "laco": true
+        },
+        "andar": {
+          "quadros": 8,
+          "tilesPorCiclo": 2,
+          "laco": true
+        },
+        "morrer": {
+          "quadros": 12,
+          "fps": 10,
+          "laco": false
+        }
+      },
+      "licenca": "Arte original OpenAI gerada a pedido e aprovada pelo operador; animacoes anteriores preservadas",
+      "origem": {
+        "base": "base/units/pintados-bases/miner/original.png",
+        "sha256": "af9ef16c6a2022d0c08ccd4f0008f11f4b6670fab78daf4af0342609011ccc40",
+        "nota": "Base pintada somente no repouso. Movimento, trabalho e morte preservados do atlas normal."
+      }
+    },
+    {
+      "id": "metallurgist",
+      "tipo": "unidade",
+      "footprint": [
+        1,
+        1
+      ],
+      "tamanho": [
+        64,
+        96
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "estados": {
+        "parado:n": "sprites/units/metallurgist/parado.png",
+        "parado:l": "sprites/units/metallurgist/parado.png",
+        "parado:s": "sprites/units/metallurgist/parado.png"
+      },
+      "atlas": "depuracao/pintados/bases/metallurgist.json",
+      "animacoes": {
+        "parado": {
+          "quadros": 1,
+          "fps": 10,
+          "laco": true
+        },
+        "andar": {
+          "quadros": 8,
+          "tilesPorCiclo": 2,
+          "laco": true
+        },
+        "morrer": {
+          "quadros": 12,
+          "fps": 10,
+          "laco": false
+        }
+      },
+      "licenca": "Arte original OpenAI gerada a pedido e aprovada pelo operador; animacoes anteriores preservadas",
+      "origem": {
+        "base": "base/units/pintados-bases/metallurgist/original.png",
+        "sha256": "f223563004f7b91ae67454757cc3492ed9d6c0419fab1c2f37d659b06d4b6157",
+        "nota": "Base pintada somente no repouso. Movimento, trabalho e morte preservados do atlas normal."
+      }
+    },
+    {
+      "id": "blacksmith",
+      "tipo": "unidade",
+      "footprint": [
+        1,
+        1
+      ],
+      "tamanho": [
+        64,
+        96
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "estados": {
+        "parado:n": "sprites/units/blacksmith/parado.png",
+        "parado:l": "sprites/units/blacksmith/parado.png",
+        "parado:s": "sprites/units/blacksmith/parado.png"
+      },
+      "atlas": "depuracao/pintados/bases/blacksmith.json",
+      "animacoes": {
+        "parado": {
+          "quadros": 1,
+          "fps": 10,
+          "laco": true
+        },
+        "andar": {
+          "quadros": 8,
+          "tilesPorCiclo": 2,
+          "laco": true
+        },
+        "morrer": {
+          "quadros": 12,
+          "fps": 10,
+          "laco": false
+        }
+      },
+      "licenca": "Arte original OpenAI gerada a pedido e aprovada pelo operador; animacoes anteriores preservadas",
+      "origem": {
+        "base": "base/units/pintados-bases/blacksmith/original.png",
+        "sha256": "79f83398baf50f519b9d431d7b1063c3fca77e5bbed47bad169a30cbde6e4791",
+        "nota": "Base pintada somente no repouso. Movimento, trabalho e morte preservados do atlas normal."
+      }
+    },
+    {
+      "id": "recruit",
+      "tipo": "unidade",
+      "footprint": [
+        1,
+        1
+      ],
+      "tamanho": [
+        64,
+        96
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "estados": {
+        "parado:n": "sprites/units/recruit/parado.png",
+        "parado:l": "sprites/units/recruit/parado.png",
+        "parado:s": "sprites/units/recruit/parado.png"
+      },
+      "atlas": "depuracao/pintados/bases/recruit.json",
+      "animacoes": {
+        "parado": {
+          "quadros": 1,
+          "fps": 10,
+          "laco": true
+        },
+        "andar": {
+          "quadros": 8,
+          "tilesPorCiclo": 2,
+          "laco": true
+        },
+        "morrer": {
+          "quadros": 12,
+          "fps": 10,
+          "laco": false
+        }
+      },
+      "licenca": "Arte original OpenAI gerada a pedido e aprovada pelo operador; animacoes anteriores preservadas",
+      "origem": {
+        "base": "base/units/pintados-bases/recruit/original.png",
+        "sha256": "ea7d32865aa6e31525889139c7ac4f465d7bd120ad280a7c9c7eeb0c6a59ecfe",
+        "nota": "Base pintada somente no repouso. Movimento, trabalho e morte preservados do atlas normal."
+      }
+    },
+    {
+      "id": "militia",
+      "tipo": "unidade",
+      "footprint": [
+        1,
+        1
+      ],
+      "tamanho": [
+        64,
+        96
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "estados": {
+        "parado:n": "sprites/units/militia/parado.png",
+        "parado:ne": "sprites/units/militia/parado.png",
+        "parado:l": "sprites/units/militia/parado.png",
+        "parado:se": "sprites/units/militia/parado.png",
+        "parado:s": "sprites/units/militia/parado.png"
+      },
+      "atlas": "depuracao/pintados/bases/militia.json",
+      "animacoes": {
+        "parado": {
+          "quadros": 4,
+          "fps": 5,
+          "laco": true
+        },
+        "andar": {
+          "quadros": 8,
+          "tilesPorCiclo": 2,
+          "laco": true
+        },
+        "atacar": {
+          "quadros": 8,
+          "fps": 10,
+          "laco": true
+        },
+        "morrer": {
+          "quadros": 12,
+          "fps": 10,
+          "laco": false
+        }
+      },
+      "licenca": "Arte original OpenAI gerada a pedido e aprovada pelo operador; animacoes anteriores preservadas",
+      "origem": {
+        "base": "base/units/pintados-bases/militia/original.png",
+        "sha256": "4dd2f9e92004c1c19d79f7a25f9dbd997d53f652ce254c3f80d5667fb4b3cd2a",
+        "nota": "Base pintada somente no repouso. Movimento, trabalho e morte preservados do atlas normal."
+      }
+    },
+    {
+      "id": "axe_fighter",
+      "tipo": "unidade",
+      "footprint": [
+        1,
+        1
+      ],
+      "tamanho": [
+        64,
+        96
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "estados": {
+        "parado:n": "sprites/units/axe_fighter/parado.png",
+        "parado:ne": "sprites/units/axe_fighter/parado.png",
+        "parado:l": "sprites/units/axe_fighter/parado.png",
+        "parado:se": "sprites/units/axe_fighter/parado.png",
+        "parado:s": "sprites/units/axe_fighter/parado.png"
+      },
+      "atlas": "depuracao/pintados/bases/axe_fighter.json",
+      "animacoes": {
+        "parado": {
+          "quadros": 1,
+          "fps": 10,
+          "laco": true
+        },
+        "andar": {
+          "quadros": 8,
+          "tilesPorCiclo": 2,
+          "laco": true
+        },
+        "atacar": {
+          "quadros": 8,
+          "fps": 10,
+          "laco": true
+        },
+        "morrer": {
+          "quadros": 12,
+          "fps": 10,
+          "laco": false
+        }
+      },
+      "licenca": "Arte original OpenAI gerada a pedido e aprovada pelo operador; animacoes anteriores preservadas",
+      "origem": {
+        "base": "base/units/pintados-bases/axe_fighter/original.png",
+        "sha256": "41ba4c31018c162887351f87ebb3dce922a385354f6aa1fc698b127d24914bb2",
+        "nota": "Base pintada somente no repouso. Movimento, trabalho e morte preservados do atlas normal."
+      }
+    },
+    {
+      "id": "sword_fighter",
+      "tipo": "unidade",
+      "footprint": [
+        1,
+        1
+      ],
+      "tamanho": [
+        64,
+        96
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "estados": {
+        "parado:n": "sprites/units/sword_fighter/parado.png",
+        "parado:ne": "sprites/units/sword_fighter/parado.png",
+        "parado:l": "sprites/units/sword_fighter/parado.png",
+        "parado:se": "sprites/units/sword_fighter/parado.png",
+        "parado:s": "sprites/units/sword_fighter/parado.png"
+      },
+      "atlas": "depuracao/pintados/bases/sword_fighter.json",
+      "animacoes": {
+        "parado": {
+          "quadros": 1,
+          "fps": 10,
+          "laco": true
+        },
+        "andar": {
+          "quadros": 8,
+          "tilesPorCiclo": 2,
+          "laco": true
+        },
+        "atacar": {
+          "quadros": 8,
+          "fps": 10,
+          "laco": true
+        },
+        "morrer": {
+          "quadros": 12,
+          "fps": 10,
+          "laco": false
+        }
+      },
+      "licenca": "Arte original OpenAI gerada a pedido e aprovada pelo operador; animacoes anteriores preservadas",
+      "origem": {
+        "base": "base/units/pintados-bases/sword_fighter/original.png",
+        "sha256": "921df9b46ab58ab9b96041f5db6356e9d1837edf83adf21faf10806089baa40e",
+        "nota": "Base pintada somente no repouso. Movimento, trabalho e morte preservados do atlas normal."
+      }
+    },
+    {
+      "id": "bowman",
+      "tipo": "unidade",
+      "footprint": [
+        1,
+        1
+      ],
+      "tamanho": [
+        64,
+        96
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "estados": {
+        "parado:n": "sprites/units/bowman/parado.png",
+        "parado:ne": "sprites/units/bowman/parado.png",
+        "parado:l": "sprites/units/bowman/parado.png",
+        "parado:se": "sprites/units/bowman/parado.png",
+        "parado:s": "sprites/units/bowman/parado.png"
+      },
+      "atlas": "depuracao/pintados/bases/bowman.json",
+      "animacoes": {
+        "parado": {
+          "quadros": 1,
+          "fps": 10,
+          "laco": true
+        },
+        "andar": {
+          "quadros": 8,
+          "tilesPorCiclo": 2,
+          "laco": true
+        },
+        "atacar": {
+          "quadros": 8,
+          "fps": 10,
+          "laco": true
+        },
+        "morrer": {
+          "quadros": 12,
+          "fps": 10,
+          "laco": false
+        }
+      },
+      "licenca": "Arte original OpenAI gerada a pedido e aprovada pelo operador; animacoes anteriores preservadas",
+      "origem": {
+        "base": "base/units/pintados-bases/bowman/original.png",
+        "sha256": "2ac696eea5744bdb3fe696b2d4583360a3b47f224695a8fbc858fc648496c7c4",
+        "nota": "Base pintada somente no repouso. Movimento, trabalho e morte preservados do atlas normal."
+      }
+    },
+    {
+      "id": "crossbowman",
+      "tipo": "unidade",
+      "footprint": [
+        1,
+        1
+      ],
+      "tamanho": [
+        64,
+        96
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "estados": {
+        "parado:n": "sprites/units/crossbowman/parado.png",
+        "parado:ne": "sprites/units/crossbowman/parado.png",
+        "parado:l": "sprites/units/crossbowman/parado.png",
+        "parado:se": "sprites/units/crossbowman/parado.png",
+        "parado:s": "sprites/units/crossbowman/parado.png"
+      },
+      "atlas": "depuracao/pintados/bases/crossbowman.json",
+      "animacoes": {
+        "parado": {
+          "quadros": 1,
+          "fps": 10,
+          "laco": true
+        },
+        "andar": {
+          "quadros": 8,
+          "tilesPorCiclo": 2,
+          "laco": true
+        },
+        "atacar": {
+          "quadros": 8,
+          "fps": 10,
+          "laco": true
+        },
+        "morrer": {
+          "quadros": 12,
+          "fps": 10,
+          "laco": false
+        }
+      },
+      "licenca": "Arte original OpenAI gerada a pedido e aprovada pelo operador; animacoes anteriores preservadas",
+      "origem": {
+        "base": "base/units/pintados-bases/crossbowman/original.png",
+        "sha256": "0fbcc46de08333be9e19fe3a298db415bce34ade7d284604283623e18191842b",
+        "nota": "Base pintada somente no repouso. Movimento, trabalho e morte preservados do atlas normal."
+      }
+    },
+    {
+      "id": "lance_carrier",
+      "tipo": "unidade",
+      "footprint": [
+        1,
+        1
+      ],
+      "tamanho": [
+        64,
+        96
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "estados": {
+        "parado:n": "sprites/units/lance_carrier/parado.png",
+        "parado:ne": "sprites/units/lance_carrier/parado.png",
+        "parado:l": "sprites/units/lance_carrier/parado.png",
+        "parado:se": "sprites/units/lance_carrier/parado.png",
+        "parado:s": "sprites/units/lance_carrier/parado.png"
+      },
+      "atlas": "depuracao/pintados/bases/lance_carrier.json",
+      "animacoes": {
+        "parado": {
+          "quadros": 1,
+          "fps": 10,
+          "laco": true
+        },
+        "andar": {
+          "quadros": 8,
+          "tilesPorCiclo": 2,
+          "laco": true
+        },
+        "atacar": {
+          "quadros": 8,
+          "fps": 10,
+          "laco": true
+        },
+        "morrer": {
+          "quadros": 12,
+          "fps": 10,
+          "laco": false
+        }
+      },
+      "licenca": "Arte original OpenAI gerada a pedido e aprovada pelo operador; animacoes anteriores preservadas",
+      "origem": {
+        "base": "base/units/pintados-bases/lance_carrier/original.png",
+        "sha256": "617bbfa9c7a96365ab329796a5bbbe74001d9988a711c08989d8d4a72da883e3",
+        "nota": "Base pintada somente no repouso. Movimento, trabalho e morte preservados do atlas normal."
+      }
+    },
+    {
+      "id": "pikeman",
+      "tipo": "unidade",
+      "footprint": [
+        1,
+        1
+      ],
+      "tamanho": [
+        64,
+        96
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "estados": {
+        "parado:n": "sprites/units/pikeman/parado.png",
+        "parado:ne": "sprites/units/pikeman/parado.png",
+        "parado:l": "sprites/units/pikeman/parado.png",
+        "parado:se": "sprites/units/pikeman/parado.png",
+        "parado:s": "sprites/units/pikeman/parado.png"
+      },
+      "atlas": "depuracao/pintados/bases/pikeman.json",
+      "animacoes": {
+        "parado": {
+          "quadros": 1,
+          "fps": 10,
+          "laco": true
+        },
+        "andar": {
+          "quadros": 8,
+          "tilesPorCiclo": 2,
+          "laco": true
+        },
+        "atacar": {
+          "quadros": 8,
+          "fps": 10,
+          "laco": true
+        },
+        "morrer": {
+          "quadros": 12,
+          "fps": 10,
+          "laco": false
+        }
+      },
+      "licenca": "Arte original OpenAI gerada a pedido e aprovada pelo operador; animacoes anteriores preservadas",
+      "origem": {
+        "base": "base/units/pintados-bases/pikeman/original.png",
+        "sha256": "85c87622e274ed12359b2ef90bb917d468052f3aa30151385eb472b1881c3ae0",
+        "nota": "Base pintada somente no repouso. Movimento, trabalho e morte preservados do atlas normal."
+      }
+    },
+    {
+      "id": "scout",
+      "tipo": "unidade",
+      "footprint": [
+        1,
+        1
+      ],
+      "tamanho": [
+        128,
+        128
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "estados": {
+        "parado:n": "sprites/units/scout/parado.png",
+        "parado:ne": "sprites/units/scout/parado.png",
+        "parado:l": "sprites/units/scout/parado.png",
+        "parado:se": "sprites/units/scout/parado.png",
+        "parado:s": "sprites/units/scout/parado.png"
+      },
+      "atlas": "depuracao/pintados/bases/scout.json",
+      "animacoes": {
+        "parado": {
+          "quadros": 1,
+          "fps": 10,
+          "laco": true
+        },
+        "andar": {
+          "quadros": 8,
+          "tilesPorCiclo": 2,
+          "laco": true
+        },
+        "atacar": {
+          "quadros": 8,
+          "fps": 10,
+          "laco": true
+        },
+        "morrer": {
+          "quadros": 12,
+          "fps": 10,
+          "laco": false
+        }
+      },
+      "licenca": "Arte original OpenAI gerada a pedido e aprovada pelo operador; animacoes anteriores preservadas",
+      "origem": {
+        "base": "base/units/pintados-bases/scout/original.png",
+        "sha256": "17a542ed8ae40e6ce7dc52be8096820cbdc109bb887273626097b5b2f30d6b97",
+        "nota": "Base pintada somente no repouso. Movimento, trabalho e morte preservados do atlas normal."
+      }
+    },
+    {
+      "id": "knight",
+      "tipo": "unidade",
+      "footprint": [
+        1,
+        1
+      ],
+      "tamanho": [
+        128,
+        128
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "estados": {
+        "parado:n": "sprites/units/knight/parado.png",
+        "parado:ne": "sprites/units/knight/parado.png",
+        "parado:l": "sprites/units/knight/parado.png",
+        "parado:se": "sprites/units/knight/parado.png",
+        "parado:s": "sprites/units/knight/parado.png"
+      },
+      "atlas": "depuracao/pintados/bases/knight.json",
+      "animacoes": {
+        "parado": {
+          "quadros": 1,
+          "fps": 10,
+          "laco": true
+        },
+        "andar": {
+          "quadros": 8,
+          "tilesPorCiclo": 2,
+          "laco": true
+        },
+        "atacar": {
+          "quadros": 8,
+          "fps": 10,
+          "laco": true
+        },
+        "morrer": {
+          "quadros": 12,
+          "fps": 10,
+          "laco": false
+        }
+      },
+      "licenca": "Arte original OpenAI gerada a pedido e aprovada pelo operador; animacoes anteriores preservadas",
+      "origem": {
+        "base": "base/units/pintados-bases/knight/original.png",
+        "sha256": "0f5638036a54c7520ed76f0e1868cffd8cd4c0c889be884b4cfd0a101405b84f",
+        "nota": "Base pintada somente no repouso. Movimento, trabalho e morte preservados do atlas normal."
+      }
+    },
+    {
+      "id": "priest",
+      "tipo": "unidade",
+      "footprint": [
+        1,
+        1
+      ],
+      "tamanho": [
+        80,
+        96
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "estados": {
+        "parado:n": "sprites/units/priest/parado.png",
+        "parado:ne": "sprites/units/priest/parado.png",
+        "parado:l": "sprites/units/priest/parado.png",
+        "parado:se": "sprites/units/priest/parado.png",
+        "parado:s": "sprites/units/priest/parado.png"
+      },
+      "atlas": "depuracao/pintados/bases/priest.json",
+      "animacoes": {
+        "parado": {
+          "quadros": 1,
+          "fps": 10,
+          "laco": true
+        },
+        "andar": {
+          "quadros": 8,
+          "tilesPorCiclo": 2,
+          "laco": true
+        },
+        "rezar": {
+          "quadros": 9,
+          "fps": 6,
+          "laco": true
+        },
+        "morrer": {
+          "quadros": 12,
+          "fps": 10,
+          "laco": false
+        }
+      },
+      "licenca": "Arte original OpenAI gerada a pedido e aprovada pelo operador; animacoes anteriores preservadas",
+      "origem": {
+        "base": "base/units/pintados-bases/priest/original.png",
+        "sha256": "80287651bd89a8c7baf51d57b93555d40f8cb5330e1a602e947118bc70810b49",
+        "nota": "Base pintada somente no repouso. Movimento, trabalho e morte preservados do atlas normal."
+      }
+    },
+    {
+      "id": "rebel",
+      "tipo": "unidade",
+      "footprint": [
+        1,
+        1
+      ],
+      "tamanho": [
+        64,
+        96
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "estados": {
+        "parado:n": "sprites/units/rebel/parado.png",
+        "parado:ne": "sprites/units/rebel/parado.png",
+        "parado:l": "sprites/units/rebel/parado.png",
+        "parado:se": "sprites/units/rebel/parado.png",
+        "parado:s": "sprites/units/rebel/parado.png"
+      },
+      "atlas": "depuracao/pintados/bases/rebel.json",
+      "animacoes": {
+        "parado": {
+          "quadros": 1,
+          "fps": 10,
+          "laco": true
+        },
+        "andar": {
+          "quadros": 8,
+          "tilesPorCiclo": 2,
+          "laco": true
+        },
+        "atacar": {
+          "quadros": 8,
+          "fps": 10,
+          "laco": true
+        },
+        "morrer": {
+          "quadros": 12,
+          "fps": 10,
+          "laco": false
+        }
+      },
+      "licenca": "Arte original OpenAI gerada a pedido e aprovada pelo operador; animacoes anteriores preservadas",
+      "origem": {
+        "base": "base/units/pintados-bases/rebel/original.png",
+        "sha256": "2ff0c22560e5853673146a131a0af7250a81274223d96fd1d3ee53b582f6bf0f",
+        "nota": "Base pintada somente no repouso. Movimento, trabalho e morte preservados do atlas normal."
+      }
+    },
+    {
+      "id": "rogue",
+      "tipo": "unidade",
+      "footprint": [
+        1,
+        1
+      ],
+      "tamanho": [
+        64,
+        96
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "estados": {
+        "parado:n": "sprites/units/rogue/parado.png",
+        "parado:ne": "sprites/units/rogue/parado.png",
+        "parado:l": "sprites/units/rogue/parado.png",
+        "parado:se": "sprites/units/rogue/parado.png",
+        "parado:s": "sprites/units/rogue/parado.png"
+      },
+      "atlas": "depuracao/pintados/bases/rogue.json",
+      "animacoes": {
+        "parado": {
+          "quadros": 1,
+          "fps": 10,
+          "laco": true
+        },
+        "andar": {
+          "quadros": 8,
+          "tilesPorCiclo": 2,
+          "laco": true
+        },
+        "atacar": {
+          "quadros": 8,
+          "fps": 10,
+          "laco": true
+        },
+        "morrer": {
+          "quadros": 12,
+          "fps": 10,
+          "laco": false
+        }
+      },
+      "licenca": "Arte original OpenAI gerada a pedido e aprovada pelo operador; animacoes anteriores preservadas",
+      "origem": {
+        "base": "base/units/pintados-bases/rogue/original.png",
+        "sha256": "04b421004ba554b11048d2921e3ebc9fb66b05b23e2a522c37bb471805599a93",
+        "nota": "Base pintada somente no repouso. Movimento, trabalho e morte preservados do atlas normal."
+      }
+    },
+    {
+      "id": "vagabond",
+      "tipo": "unidade",
+      "footprint": [
+        1,
+        1
+      ],
+      "tamanho": [
+        128,
+        128
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "estados": {
+        "parado:n": "sprites/units/vagabond/parado.png",
+        "parado:ne": "sprites/units/vagabond/parado.png",
+        "parado:l": "sprites/units/vagabond/parado.png",
+        "parado:se": "sprites/units/vagabond/parado.png",
+        "parado:s": "sprites/units/vagabond/parado.png"
+      },
+      "atlas": "depuracao/pintados/bases/vagabond.json",
+      "animacoes": {
+        "parado": {
+          "quadros": 1,
+          "fps": 10,
+          "laco": true
+        },
+        "andar": {
+          "quadros": 8,
+          "tilesPorCiclo": 2,
+          "laco": true
+        },
+        "atacar": {
+          "quadros": 8,
+          "fps": 10,
+          "laco": true
+        },
+        "morrer": {
+          "quadros": 12,
+          "fps": 10,
+          "laco": false
+        }
+      },
+      "licenca": "Arte original OpenAI gerada a pedido e aprovada pelo operador; animacoes anteriores preservadas",
+      "origem": {
+        "base": "base/units/pintados-bases/vagabond/original.png",
+        "sha256": "8db12c6595c5220e15497b4bd7445a4edf7ae69f64a780569914e27abeff96d6",
+        "nota": "Base pintada somente no repouso. Movimento, trabalho e morte preservados do atlas normal."
+      }
+    },
+    {
+      "id": "barbarian",
+      "tipo": "unidade",
+      "footprint": [
+        1,
+        1
+      ],
+      "tamanho": [
+        64,
+        96
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "estados": {
+        "parado:n": "sprites/units/barbarian/parado.png",
+        "parado:ne": "sprites/units/barbarian/parado.png",
+        "parado:l": "sprites/units/barbarian/parado.png",
+        "parado:se": "sprites/units/barbarian/parado.png",
+        "parado:s": "sprites/units/barbarian/parado.png"
+      },
+      "atlas": "depuracao/pintados/bases/barbarian.json",
+      "animacoes": {
+        "parado": {
+          "quadros": 1,
+          "fps": 10,
+          "laco": true
+        },
+        "andar": {
+          "quadros": 8,
+          "tilesPorCiclo": 2,
+          "laco": true
+        },
+        "atacar": {
+          "quadros": 8,
+          "fps": 10,
+          "laco": true
+        },
+        "morrer": {
+          "quadros": 12,
+          "fps": 10,
+          "laco": false
+        }
+      },
+      "licenca": "Arte original OpenAI gerada a pedido e aprovada pelo operador; animacoes anteriores preservadas",
+      "origem": {
+        "base": "base/units/pintados-bases/barbarian/original.png",
+        "sha256": "363550509871e85782c46f4380c3658a24cfb99d7e93387d1c7e6cdd0ee58225",
+        "nota": "Base pintada somente no repouso. Movimento, trabalho e morte preservados do atlas normal."
+      }
+    },
+    {
+      "id": "warrior",
+      "tipo": "unidade",
+      "footprint": [
+        1,
+        1
+      ],
+      "tamanho": [
+        64,
+        96
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "estados": {
+        "parado:n": "sprites/units/warrior/parado.png",
+        "parado:ne": "sprites/units/warrior/parado.png",
+        "parado:l": "sprites/units/warrior/parado.png",
+        "parado:se": "sprites/units/warrior/parado.png",
+        "parado:s": "sprites/units/warrior/parado.png"
+      },
+      "atlas": "depuracao/pintados/bases/warrior.json",
+      "animacoes": {
+        "parado": {
+          "quadros": 1,
+          "fps": 10,
+          "laco": true
+        },
+        "andar": {
+          "quadros": 8,
+          "tilesPorCiclo": 2,
+          "laco": true
+        },
+        "atacar": {
+          "quadros": 8,
+          "fps": 10,
+          "laco": true
+        },
+        "morrer": {
+          "quadros": 12,
+          "fps": 10,
+          "laco": false
+        }
+      },
+      "licenca": "Arte original OpenAI gerada a pedido e aprovada pelo operador; animacoes anteriores preservadas",
+      "origem": {
+        "base": "base/units/pintados-bases/warrior/original.png",
+        "sha256": "935814c2894f7ad5e390a820e85f9a26c919679b0479751bee2baeca646df6c7",
+        "nota": "Base pintada somente no repouso. Movimento, trabalho e morte preservados do atlas normal."
+      }
+    }
+  ]
+}

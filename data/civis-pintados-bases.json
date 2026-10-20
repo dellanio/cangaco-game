@@ -1,0 +1,120 @@
+{
+  "tamanho": [
+    64,
+    96
+  ],
+  "anchor": [
+    0.5,
+    1
+  ],
+  "pe": 90,
+  "limiar": 128,
+  "direcoes": [
+    "s",
+    "so",
+    "o",
+    "no",
+    "n",
+    "ne",
+    "l",
+    "se"
+  ],
+  "unidades": [
+    {
+      "id": "stonemason",
+      "usaChapeu": false,
+      "base": "base/units/pintados-bases/stonemason/original.png",
+      "sha256": "13bfecf99ded75ebe08c3314d0ff52d1b312a0780c745c82aeebd48394c64808",
+      "derivado": "sprites/units/pintados-bases/stonemason/base.png",
+      "sha256Derivado": "abe55fe85ea9ec1de2785b7f6d4b7fa1d156fad17501e76296fbac2792f90960",
+      "atlasNormal": "sprites/units/stonemason/stonemason.json",
+      "sha256AtlasNormal": "bb47f220a3c3731374161b218ff4a2b8466fe5353ebf7677d555f409bba1866f",
+      "pngNormal": "sprites/units/stonemason/stonemason.png",
+      "sha256PngNormal": "fe084bfdafa8febce25a8a169f468d66b676411c7de08425662d55b1327d3829"
+    },
+    {
+      "id": "woodcutter",
+      "usaChapeu": false,
+      "base": "base/units/pintados-bases/woodcutter/original.png",
+      "sha256": "be701250c3a6cd623be8babcc289bb79631220196a959d58a095c1371e4e6549",
+      "derivado": "sprites/units/pintados-bases/woodcutter/base.png",
+      "sha256Derivado": "002019288c95b087fb0bd2b48a3e574d56f66b7e1192f63737bf3d961b0087f8",
+      "atlasNormal": "sprites/units/woodcutter/woodcutter.json",
+      "sha256AtlasNormal": "f4561376b129e54edfd11c47870966de5b22044707c7f8f78cada84d285aaeb4",
+      "pngNormal": "sprites/units/woodcutter/woodcutter.png",
+      "sha256PngNormal": "08e0619989612076ffe0013a168062eb0ef3684a30586f6e848b4d2c5f05b160"
+    },
+    {
+      "id": "carpenter",
+      "usaChapeu": false,
+      "base": "base/units/pintados-bases/carpenter/original.png",
+      "sha256": "3c5063bf7fdd0e767aa855213fbf1b22d89af9f182af911854e16accfcc6e4a0",
+      "derivado": "sprites/units/pintados-bases/carpenter/base.png",
+      "sha256Derivado": "ebed7e6524642d4c926a9d4688e4d34be06f4845f13dd0c3bcf46af5839a4b6e",
+      "atlasNormal": "sprites/units/carpenter/carpenter.json",
+      "sha256AtlasNormal": "33a949bfcb156ea686e8ed49627d3c75964c1f3c6115fd1ec64ce1daa272fe8c",
+      "pngNormal": "sprites/units/carpenter/carpenter.png",
+      "sha256PngNormal": "c30d7037bf822048a19a3c54101eea8383df4c3eac403aa8d5e5c80dc9731b51"
+    },
+    {
+      "id": "farmer",
+      "usaChapeu": true,
+      "base": "base/units/pintados-bases/farmer/original.png",
+      "sha256": "9bc46eccbfdf486d2f100c34748f879464452134b60026330c09235512422c36",
+      "derivado": "sprites/units/pintados-bases/farmer/base.png",
+      "sha256Derivado": "b9f084ad25f5a5002ca7179ffae38e1b54b07d0c853696847bcb5ed911a744bc",
+      "atlasNormal": "sprites/units/farmer/farmer.json",
+      "sha256AtlasNormal": "2a00ef9ae34f7af56184f7747baacbbbfc7994af9665d18623a3d332377fe129",
+      "pngNormal": "sprites/units/farmer/farmer.png",
+      "sha256PngNormal": "173c182ac31af94000210d5f66a78372e6c622f149f39ca9640fffd576264ad4"
+    },
+    {
+      "id": "baker",
+      "usaChapeu": false,
+      "base": "base/units/pintados-bases/baker/original.png",
+      "sha256": "8bf9a4be552d2f12aa9b8d5ba6f085c76e59d5b92f6ec548b73aa8dee65041e2",
+      "derivado": "sprites/units/pintados-bases/baker/base.png",
+      "sha256Derivado": "514aab1c31b09a9f9d9b6311d06963ebbcff1d25d45b915561a710d3d5cf17a3",
+      "atlasNormal": "sprites/units/baker/baker.json",
+      "sha256AtlasNormal": "7dc629795fe61859f6d88940d3bc159bd3609f83d7d36a51630a61a16d893afc",
+      "pngNormal": "sprites/units/baker/baker.png",
+      "sha256PngNormal": "dac46fb8a37e2fc5702d065f34661358cbc491363e653b4cf17e2ee0d9fe9b33"
+    },
+    {
+      "id": "animal_breeder",
+      "usaChapeu": false,
+      "base": "base/units/pintados-bases/animal_breeder/original.png",
+      "sha256": "f88e923a2467562cc8b6f82831efbb6d97b64a81567503212878edc1a41d6e2c",
+      "derivado": "sprites/units/pintados-bases/animal_breeder/base.png",
+      "sha256Derivado": "60f24c06f184574ef121c9e84e9dc444a73eab695fa69e472c58a4d349404527",
+      "atlasNormal": "sprites/units/animal_breeder/animal_breeder.json",
+      "sha256AtlasNormal": "30e4ba60c3ae2a261e1ff6712a21de6a9fecd348aed4800f9ab819147c4a237a",
+      "pngNormal": "sprites/units/animal_breeder/animal_breeder.png",
+      "sha256PngNormal": "8e24a3a0fa41d48110f19e5308e98e334d303662261cf83648844a5693d36463"
+    },
+    {
+      "id": "butcher",
+      "usaChapeu": false,
+      "base": "base/units/pintados-bases/butcher/original.png",
+      "sha256": "fc1911786101678327f810ed3471858336f92391f95d23c8208df707d32f24dc",
+      "derivado": "sprites/units/pintados-bases/butcher/base.png",
+      "sha256Derivado": "9bf5b1168ba231a5d1f7b35a4137b319ae096e92775876490c87008c3f05ee19",
+      "atlasNormal": "sprites/units/butcher/butcher.json",
+      "sha256AtlasNormal": "11c3b87387eb9316b7895e84926958dcff307b5e693410262d29215dbbbc8c40",
+      "pngNormal": "sprites/units/butcher/butcher.png",
+      "sha256PngNormal": "a7e1370312fe718f63769acd4f5651ff2f5457701e67c49fc3db95e910de4306"
+    },
+    {
+      "id": "fisherman",
+      "usaChapeu": false,
+      "base": "base/units/pintados-bases/fisherman/original.png",
+      "sha256": "f9b11082ee982367fe8f3cccbdbd787852f7aa6f18109b2b0a3bd858983f9fbb",
+      "derivado": "sprites/units/pintados-bases/fisherman/base.png",
+      "sha256Derivado": "02d475b189864cdd42bdc1159159066695876084cc0a4a186919801f9470f59b",
+      "atlasNormal": "sprites/units/fisherman/fisherman.json",
+      "sha256AtlasNormal": "e825c20fe8b0bc7dba306c233070a71e0ac476c89be477e6b85de1bea6d78375",
+      "pngNormal": "sprites/units/fisherman/fisherman.png",
+      "sha256PngNormal": "20614f0e8fb7930534646c9b617ec4d8f8feea2ba797d4177d6a90d7e736ad7a"
+    }
+  ]
+}

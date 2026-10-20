@@ -1,0 +1,12 @@
+{
+  "status": "pendente medir e revisar o par",
+  "ferramenta": "OpenAI image_gen nativo",
+  "id": "exec-b3a0f09b-58d7-460b-aaa4-66bbd51ad94e",
+  "tentativa": 1,
+  "fonte": "madeira-original-1.png",
+  "limite": 2,
+  "referencia": "completo-original-2.png",
+  "estado": "madeira",
+  "sha256": "ecec9afc8844434b5f57b4b7bf8e558b08010c25a573ffa1fe8a7d6f2f6172c4",
+  "aceite": "ba0c056"
+}

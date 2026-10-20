@@ -1,0 +1,30 @@
+{
+  "versao": 1,
+  "assets": [
+    {
+      "id": "corn",
+      "tipo": "recurso",
+      "footprint": [
+        1,
+        1
+      ],
+      "tamanho": [
+        256,
+        384
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "estados": {
+        "presente": "sprites/resources/pintados/corn/maduro.png"
+      },
+      "licenca": "Arte original gerada para o projeto com OpenAI ImageGen em 2026-10-18",
+      "origem": {
+        "base": "base/resources/pintados/corn/maduro/milho-original-1.png",
+        "geracao": "exec-6072f70d-3f33-4025-96de-1fec221d74fa",
+        "nota": "Alternativa DEV de um estado; manifesto normal preserva quatro estados. Runtime4x,display64x96,escala uniforme. Fonte e2x preservados."
+      }
+    }
+  ]
+}

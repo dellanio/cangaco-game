@@ -1,0 +1,36 @@
+{
+  "tamanho": [
+    64,
+    96
+  ],
+  "anchor": [
+    0.5,
+    1
+  ],
+  "pe": 90,
+  "limiar": 128,
+  "direcoes": [
+    "s",
+    "so",
+    "o",
+    "no",
+    "n",
+    "ne",
+    "l",
+    "se"
+  ],
+  "unidades": [
+    {
+      "id": "pikeman",
+      "usaChapeu": false,
+      "base": "base/units/pintados-bases/pikeman/original.png",
+      "sha256": "85c87622e274ed12359b2ef90bb917d468052f3aa30151385eb472b1881c3ae0",
+      "derivado": "sprites/units/pintados-bases/pikeman/base.png",
+      "sha256Derivado": "dec4995ea8771cc4166041732073703b53e51baf2e89a56d3bdb864995425e4b",
+      "atlasNormal": "sprites/units/pikeman/pikeman.json",
+      "sha256AtlasNormal": "752529a9a2eb74285d1e4673a1ffbe65a594d7968abf271f3352be42930138eb",
+      "pngNormal": "sprites/units/pikeman/pikeman.png",
+      "sha256PngNormal": "fade818e95b4b55286907dd2771392df7207cf5ddaccaf1519ff3373b4a685b6"
+    }
+  ]
+}

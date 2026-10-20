@@ -1,0 +1,181 @@
+{
+  "estados": [
+    {
+      "estado": "completo",
+      "fonte": "base/buildings/pintados/iron_mine/completo-original-2.png",
+      "arquivo": "sprites/buildings/pintados/iron_mine/completo.png",
+      "master": "base/buildings/pintados/iron_mine/completo-master-2x.png",
+      "relatorio": "base/buildings/pintados/iron_mine/derivacao.json",
+      "geracao": "exec-10e84ecb-b411-454e-bfd2-ad62f9568609",
+      "tentativa": 2,
+      "limite": 2,
+      "sha256Fonte": "1aabfe365218f47ec635501da97fb96918040b8c20f217898aa469ed93253198",
+      "sha256": "40c4cf73c002f6e29a57548b1eeb281f82b5c1b8c14f73e76e9815765cb51b69",
+      "sha256Master": "e125b7316ad4652ef60c2ac636c17412b0c44da88aae384204b3e354920fb219",
+      "tamanhoFonte": [
+        1374,
+        1145
+      ],
+      "caixa": {
+        "x": 4,
+        "y": 23,
+        "w": 184,
+        "h": 149
+      },
+      "caixaMaster": {
+        "x": 8,
+        "y": 46,
+        "w": 368,
+        "h": 297
+      }
+    },
+    {
+      "estado": "madeira",
+      "fonte": "base/buildings/pintados/iron_mine/madeira-original-1.png",
+      "arquivo": "sprites/buildings/pintados/iron_mine/madeira.png",
+      "master": "base/buildings/pintados/iron_mine/madeira-master-2x.png",
+      "relatorio": "base/buildings/pintados/iron_mine/derivacao-madeira.json",
+      "geracao": "exec-b3a0f09b-58d7-460b-aaa4-66bbd51ad94e",
+      "tentativa": 1,
+      "limite": 2,
+      "sha256Fonte": "ecec9afc8844434b5f57b4b7bf8e558b08010c25a573ffa1fe8a7d6f2f6172c4",
+      "sha256": "4f3fbf17f10ee78db2261f81c0d90a4aeec435ff2340424b63e91f50af163592",
+      "sha256Master": "065c2b9ac50413fa8e6875c45b0ae2ccdcf2450acd67a24dcd23a7ada77f6d5c",
+      "tamanhoFonte": [
+        1374,
+        1145
+      ],
+      "caixa": {
+        "x": 4,
+        "y": 23,
+        "w": 184,
+        "h": 149
+      },
+      "caixaMaster": {
+        "x": 8,
+        "y": 45,
+        "w": 368,
+        "h": 298
+      }
+    }
+  ],
+  "tamanho": [
+    192,
+    176
+  ],
+  "master": [
+    384,
+    352
+  ],
+  "largura": 184,
+  "altura": [
+    128,
+    166
+  ],
+  "pe": 171,
+  "peMaster": 342,
+  "anchor": [
+    0.5,
+    0.9715909090909091
+  ],
+  "ancoras": {
+    "bandeira": [
+      0.4791666666666667,
+      0.18181818181818182
+    ],
+    "trabalho": {
+      "area": [
+        0.15625,
+        0.6306818181818182,
+        0.2708333333333333,
+        0.7443181818181818
+      ]
+    },
+    "estoque": {
+      "entrada": [],
+      "saida": [
+        [
+          0.796875,
+          0.8920454545454546
+        ]
+      ]
+    }
+  },
+  "porta": [
+    0.4166666666666667,
+    0.5738636363636364,
+    0.5833333333333334,
+    0.8693181818181818
+  ],
+  "normal": {
+    "completo": {
+      "arquivo": "sprites/iron_mine/iron_mine_completo-D-20261002.png",
+      "sha256": "1c2971d0d631574d7cd3cf3be40b5683afe1847cff470b00b804f94abc23a66b"
+    },
+    "madeira": {
+      "arquivo": "sprites/iron_mine/iron_mine_madeira-D-20261002.png",
+      "sha256": "905121ddf26173049c755dd3b46e46af39325286e41c4d4487e58bd3f9d40686"
+    }
+  },
+  "iconeNormal": {
+    "arquivo": "sprites/iron_mine/icone.png",
+    "sha256": "07e4d60a74eea590b64a6562f5f94b44519f017f1dc573579dda3cc91ffbb75e"
+  },
+  "entradaNormal": {
+    "id": "iron_mine",
+    "tipo": "predio",
+    "footprint": [
+      3,
+      1
+    ],
+    "tamanho": [
+      192,
+      176
+    ],
+    "anchor": [
+      0.52543,
+      0.89674
+    ],
+    "estados": {
+      "completo": "sprites/iron_mine/iron_mine_completo-D-20261002.png",
+      "madeira": "sprites/iron_mine/iron_mine_madeira-D-20261002.png"
+    },
+    "licenca": "arte propria do projeto, geracao nativa autorizada pelo operador em 2026-10-02; aprovada pelo operador em 2026-10-02",
+    "origem": {
+      "base": "base/iron_mine/iron_mine-D-20261002-completo-master-2x.png",
+      "semente": null,
+      "nota": "Pianco D, par madeira/completo de geracao nativa; luz cdcfec5. Canvas <=1 lote nos dois eixos, footprint preservado, reducao uniforme 2x para 1x e alpha bleed. Registro externo D/iron_mine/rodada-2026-10-02/. Raw completo SHA256 3941c5c22fcfdcd20804dc648688c7f2774e5e60f3b9e73bbf05b43f4b0c7293; madeira 2121148b2af4f514a667992ffb8908d0ac9927e08a27b7c6ca2215b117fa613e. Estoque segue ordem de data/production.json: {\"entrada\": [], \"saida\": [\"iron_ore\"]}. Ancoras medidas nas folhas reduzidas, prova no render e homologacao pendentes. Master da madeira: base/iron_mine/iron_mine-D-20261002-madeira-master-2x.png."
+    },
+    "ancoras": {
+      "bandeira": [
+        0.55729,
+        0.17045
+      ],
+      "estoque": {
+        "saida": [
+          [
+            0.85562,
+            0.7966
+          ]
+        ]
+      },
+      "trabalho": {
+        "area": [
+          0.41537,
+          0.54623,
+          0.63549,
+          0.77657
+        ]
+      }
+    }
+  },
+  "sombraDeContato": {
+    "ponto": [
+      96,
+      169
+    ],
+    "largura": 184,
+    "altura": 8,
+    "opacidade": 0.3
+  }
+}

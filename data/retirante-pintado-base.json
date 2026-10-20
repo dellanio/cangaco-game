@@ -1,0 +1,36 @@
+{
+  "tamanho": [
+    64,
+    96
+  ],
+  "anchor": [
+    0.5,
+    1
+  ],
+  "pe": 90,
+  "limiar": 128,
+  "direcoes": [
+    "s",
+    "so",
+    "o",
+    "no",
+    "n",
+    "ne",
+    "l",
+    "se"
+  ],
+  "unidades": [
+    {
+      "id": "rebel",
+      "usaChapeu": false,
+      "base": "base/units/pintados-bases/rebel/original.png",
+      "sha256": "2ff0c22560e5853673146a131a0af7250a81274223d96fd1d3ee53b582f6bf0f",
+      "derivado": "sprites/units/pintados-bases/rebel/base.png",
+      "sha256Derivado": "590bd85b6253f1f93d5c006849b173f7b06ee55edb9b8e21a2933748cd73628b",
+      "atlasNormal": "sprites/units/rebel/rebel.json",
+      "sha256AtlasNormal": "d40b3a1de4e6e38cb53a69256fb7472e8f3c96d1e3d19afb0a8a6495394f02e0",
+      "pngNormal": "sprites/units/rebel/rebel.png",
+      "sha256PngNormal": "83b86ff6ee54273ffaabf4e3bdd777fed3393020bbb53a1218bed7b7e54fa97b"
+    }
+  ]
+}

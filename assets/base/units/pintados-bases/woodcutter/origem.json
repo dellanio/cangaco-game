@@ -1,0 +1,15 @@
+{
+  "id": "woodcutter",
+  "usaChapeu": false,
+  "base": "base/units/pintados-bases/woodcutter/original.png",
+  "sha256": "be701250c3a6cd623be8babcc289bb79631220196a959d58a095c1371e4e6549",
+  "derivado": "sprites/units/pintados-bases/woodcutter/base.png",
+  "sha256Derivado": "002019288c95b087fb0bd2b48a3e574d56f66b7e1192f63737bf3d961b0087f8",
+  "atlasNormal": "sprites/units/woodcutter/woodcutter.json",
+  "sha256AtlasNormal": "f4561376b129e54edfd11c47870966de5b22044707c7f8f78cada84d285aaeb4",
+  "pngNormal": "sprites/units/woodcutter/woodcutter.png",
+  "sha256PngNormal": "08e0619989612076ffe0013a168062eb0ef3684a30586f6e848b4d2c5f05b160",
+  "aprovacao": "Operador em 2026-10-18; somente bases de repouso",
+  "origemExterna": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\2026-10-piloto-pintado\\identidades-20261018\\woodcutter\\original-1.png",
+  "tentativa": 1
+}

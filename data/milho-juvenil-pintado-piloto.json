@@ -1,0 +1,60 @@
+{
+  "estados": [
+    {
+      "relatorio": "base/resources/pintados/corn/juvenis/semeado-relatorio.json",
+      "altura": 40,
+      "estado": "semeado",
+      "sha256Fonte": "87e6a9bf333d2088abca28e51ff07cfbe550ed097beb0cd142e057c816bece3c",
+      "arquivoMaster": "base/resources/pintados/corn/juvenis/semeado-master-2x.png",
+      "geracao": "exec-f84a14b9-db25-45d7-bcc9-8907a6384320",
+      "arquivo": "sprites/resources/pintados/corn/juvenis/semeado.png",
+      "sha256Master": "3c35afc165b4ac88f35c2ee48cb5909bbdc729b190a887d4bf109b6684dcb147",
+      "fonte": "base/resources/pintados/corn/juvenis/semeado-original-1.png",
+      "sha256": "fb8743c5caec1a34f7a74aa85c8e1cd46f9c634b5a183c47f1aec7446b797200"
+    },
+    {
+      "relatorio": "base/resources/pintados/corn/juvenis/muda-relatorio.json",
+      "altura": 96,
+      "estado": "muda",
+      "sha256Fonte": "400ae0bfbb76d1dc6c3f1df6ad69506771e040efe4b1889f339ae3329d801b94",
+      "arquivoMaster": "base/resources/pintados/corn/juvenis/muda-master-2x.png",
+      "geracao": "exec-dfa6c499-4083-4ef5-a229-a293c727f015",
+      "arquivo": "sprites/resources/pintados/corn/juvenis/muda.png",
+      "sha256Master": "923f414b11b3628060f6dc8a8258a919e77036d539423d6ee2c9d6b08167d540",
+      "fonte": "base/resources/pintados/corn/juvenis/muda-original-2.png",
+      "sha256": "eddd0e517f8964731bfe5372155d868a9e31b89818c62c56f7e8c38c7bfe028e"
+    },
+    {
+      "relatorio": "base/resources/pintados/corn/juvenis/verde-relatorio.json",
+      "altura": 176,
+      "estado": "verde",
+      "sha256Fonte": "e9f174328f53c0b541fb0da67064eeaaea9162c3deaa73450697b0ede76fcb39",
+      "arquivoMaster": "base/resources/pintados/corn/juvenis/verde-master-2x.png",
+      "geracao": "exec-ac746e58-e4c9-4299-803a-75d029459a4a",
+      "arquivo": "sprites/resources/pintados/corn/juvenis/verde.png",
+      "sha256Master": "97c36b771bb4764073b153e9a0c59d23167fd20c15f4c40abb88fdf13c8b537b",
+      "fonte": "base/resources/pintados/corn/juvenis/verde-original-1.png",
+      "sha256": "f88f5e59d479ed9b0e3985e95e5ddd16a5686518a6e5735544e14c83e8712da3"
+    }
+  ],
+  "tamanho": [
+    256,
+    256
+  ],
+  "densidade": 4,
+  "limiar": 128,
+  "tamanhoLogico": [
+    64,
+    64
+  ],
+  "master": [
+    512,
+    512
+  ],
+  "anchor": [
+    0.5,
+    1
+  ],
+  "tileBase": 64,
+  "pe": 248
+}

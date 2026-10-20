@@ -1,0 +1,79 @@
+{
+  "id": "I-ARTE-OBREIRO-SPRITECOOK",
+  "frame": [
+    96,
+    96
+  ],
+  "altura": 81,
+  "pe": 90,
+  "alfa": 128,
+  "colunasAtlas": 16,
+  "direcoes": {
+    "s": {
+      "idle": "base",
+      "walk": "walk_s"
+    },
+    "se": {
+      "idle": "prep_se",
+      "walk": "walk_se"
+    },
+    "l": {
+      "idle": "prep_e",
+      "walk": "walk_e"
+    },
+    "ne": {
+      "idle": "prep_ne",
+      "walk": "walk_ne"
+    },
+    "n": {
+      "idle": "prep_n",
+      "walk": "walk_n"
+    }
+  },
+  "acoes": [
+    "martelar",
+    "assentar",
+    "arar"
+  ],
+  "quadros": 8,
+  "apoioFracao": 0.8,
+  "limiteApoioHorizontal": 3,
+  "fontes": {
+    "arar_l.png": "3aa4a7e9d7a59081c0869f23bc5d08fb05fdb9833e87fc5fcd38a1585c249c94",
+    "arar_n.png": "5788c76574c40dc80566a6c675e0cea554227fca4a1c54eb956b7d65ed9a5b09",
+    "arar_ne.png": "775541249d40eb2ea2053308bb88f829216ec9f7285a333976c22374f80652a0",
+    "arar_s.png": "d8a04db456cd104efbfa8b077d39a60d4a19a82a197751225a7ea3e669c13d43",
+    "arar_se.png": "a26fb2e602501f54c6c7dcc8045a4ca508f9eb9aebc57f12d9506b5fa6e48d44",
+    "assentar_l.png": "1b759c0fb5e8f185ca173035bb904f7cee92c148791da5798576cf27ea41f110",
+    "assentar_n.png": "5b2aef0fa085e31fbc1dc49b283a69d7d040e5aba53f2711eee4207d75df4aed",
+    "assentar_ne.png": "cef3685c99ba1d3e8621f144cffb39a55bb6318ee8ea2d53b791301bce3dc375",
+    "assentar_s.png": "9ea3450d9254f090716f037362dd85d50e76196e305f7bc1de4de7634103cc87",
+    "assentar_se.png": "b6b74b77f6142898bb31622b3994b9dbb2b7f080765a919a13e66e468744ae2a",
+    "base.png": "e1ad31f2f1b108fca324cff011676a945f8861e0445aab9475f423cf75dd88d5",
+    "martelar_l.png": "9e157f30a9d4ef90031c997fb070fe581768b732cb6928119b11d15a89b61107",
+    "martelar_n.png": "02547e833e205eeed5660540da5ca47ef75027ee5a90b767222c8132ba8b5cca",
+    "martelar_ne.png": "c663605ac8ffb455f94050325cf605a43166287259ab5babe65bd2eaaeeaee70",
+    "martelar_s.png": "affcf26dd08f6f3d1d6df3ec1519440b378233885500b9b0f0aa5a20dcbcd31c",
+    "martelar_se.png": "78695b3ded00ed19fc02b5f05b71bf46dfb504c413c37ff6f6dd6c65e17eeae9",
+    "prep_e.png": "a64ed6362007b7132e664957dffdc7c1ad628980bb2bd443b43e24976af1308d",
+    "prep_n.png": "1eaeb347d792e72b56938ae8177c34332f8fab86698333068a26909e4a46eed4",
+    "prep_ne.png": "6542cf2d69d7b273a3d090f061b38bf4cc815103b333408d60715ddcf3cf17ee",
+    "prep_se.png": "877e4a80d3256cfd4ca896471ef892380c5129b9294db21877199aef568ce09d",
+    "registro.json": "193e779ae7aa76279bc4e79dece92be298a4f24eb7c6c7beb7707d993c0ea04b",
+    "walk_e.png": "d9157bd689a2d2dafdb01cf6aca6b0c336ff50f7ce7584bd6f103ce6c8237fc9",
+    "walk_n.png": "306961c27b64f1fff5ca95d390256958a4b2ee70c2fcb0247ef3dde59d274bc7",
+    "walk_ne.png": "d13deb04809affdb62b97591f82972bde5bfc35f1c6372cdbe9a4db6a6eb166c",
+    "walk_s.png": "4b61544757e5cfb4d2d115a67c1d6c7aadc02443078001744288d7cf81d6953c",
+    "walk_se.png": "baab6161b03324652b7413ffb56061dca30a886272b295cdc61579a5f1e7555b"
+  },
+  "preservados": {
+    "assets/manifest.json": "8bbb5a3f9eba95b8efc9945a9358d422386f7294afdc0ad1adaf8bb663170170",
+    "assets/depuracao/pintados/manifesto.json": "30d26f9bcd8d43ffb1f6a85ab05d1833d3583580e40fc8a9759a5051ddbabec9",
+    "assets/depuracao/pintados/laborer.png": "2e46b353007655182c38e7f900272ed54fe3cbfa1ea351584f245193b5f1ae9e",
+    "assets/depuracao/pintados/laborer.json": "bb2aeb17f83c822cf081e9e8d6b8f8c5b21e67bdec60db5438ed3040da43d8ae",
+    "assets/depuracao/pintados/serf.png": "e6fafe8b64fb1ebb1d3951a3b65b1747c2722f3e57c1014a11fd412b1b3aeded",
+    "assets/depuracao/pintados/serf.json": "964da6a6bce575bdf3880d789283dc68889bb79e27ec44e137aae17e73eff0eb"
+  },
+  "faixaSolaPx": 4,
+  "buscaApoioPx": 8
+}

@@ -1,0 +1,319 @@
+{
+  "arquivos": [
+    {
+      "estado": "padrao",
+      "sha256": "2bc5eeb01922a30e51397297aee87a1757de2d215db7845f71df7e44e3873f64",
+      "media": 99.00139628906214,
+      "desvio": 5.538972429153195
+    },
+    {
+      "estado": "v1",
+      "sha256": "e6fa8daceb503a7c7da6fd932d3a8537e4e7a4c92e3278291838ef6c17c36274",
+      "media": 99.00139628906213,
+      "desvio": 5.538972429153195
+    },
+    {
+      "estado": "v2",
+      "sha256": "b4ef3d03ba3cf7c6da11997081de115cc0be741e8f65dd5517b6a8f38457421f",
+      "media": 99.00139628906217,
+      "desvio": 5.538972429152866
+    },
+    {
+      "estado": "v3",
+      "sha256": "2863f974936b4c327de362372d416d09d7be00d2331143191408482f246c7cb5",
+      "media": 99.00139628906217,
+      "desvio": 5.538972429153031
+    },
+    {
+      "estado": "borda-m0",
+      "sha256": "9af94e4b6247465898d826e59a5f5a7e4306ad4ef6989d74c52284994962d2f7",
+      "media": 141.2704463867178,
+      "desvio": 4.714671830698638
+    },
+    {
+      "estado": "borda-m1",
+      "sha256": "e378661959cd4e1fd170e7a77f757feca3f9a56ce817ca5b7560a9f3da463dff",
+      "media": 141.2704463867178,
+      "desvio": 4.714671830698638
+    },
+    {
+      "estado": "borda-m2",
+      "sha256": "25210b0bdb9497364f560193bca9b79a9ad81eaaebe671bfb5864deb9e4151f0",
+      "media": 141.2704463867178,
+      "desvio": 4.714671830698638
+    },
+    {
+      "estado": "borda-m3",
+      "sha256": "16bc01e17189077fdccdffb5d152699413266e5ea9ff791b18377785b159884e",
+      "media": 141.2704463867178,
+      "desvio": 4.714671830698638
+    },
+    {
+      "estado": "borda-m4",
+      "sha256": "826a5499c579438db73895e6171f5ee2e2d901336ac546e1a7efedb02cb7965d",
+      "media": 141.2704463867178,
+      "desvio": 4.714671830698638
+    },
+    {
+      "estado": "borda-m5",
+      "sha256": "fd87c25adbbcac2a1f82c32eca9d63e7d2ed93c17b52a6a274805cb9ff163ed0",
+      "media": 141.2704463867178,
+      "desvio": 4.714671830698638
+    },
+    {
+      "estado": "borda-m6",
+      "sha256": "12a8fea219417619326a6a8089dfaba40fe40cb69c0ecc0d4bfdddad107eb88b",
+      "media": 141.2704463867178,
+      "desvio": 4.714671830698638
+    },
+    {
+      "estado": "borda-m7",
+      "sha256": "ebfd8736b0d7bf8aab1f98d719532d03c17912929e2d74a1d04f519a6ece533c",
+      "media": 141.2704463867178,
+      "desvio": 4.714671830698638
+    },
+    {
+      "estado": "borda-m8",
+      "sha256": "34083db07f1ee1944cd3a36f6185cec25b960974ae6f460a63b6784373122368",
+      "media": 141.2704463867178,
+      "desvio": 4.714671830698638
+    },
+    {
+      "estado": "borda-m9",
+      "sha256": "03f2f66917fce465d86f12ceada8b508e88d9adf6aee8c231dbde31d2e47d56a",
+      "media": 141.2704463867178,
+      "desvio": 4.714671830698638
+    },
+    {
+      "estado": "borda-m10",
+      "sha256": "d4cb185fa311a5ae8230a94bcacfe7458fad11ec63588ee06ac35f8c59ec012e",
+      "media": 141.2704463867178,
+      "desvio": 4.714671830698638
+    },
+    {
+      "estado": "borda-m11",
+      "sha256": "d5eaaa4602c2756124c793673b6e8a88d224a3aeeedfc73eed48c8f043d30443",
+      "media": 141.2704463867178,
+      "desvio": 4.714671830698638
+    },
+    {
+      "estado": "borda-m12",
+      "sha256": "c0abfdef65c9458dcec10473f12ed34d51b36bd2992aa06a5d892320f5ed3117",
+      "media": 141.2704463867178,
+      "desvio": 4.714671830698638
+    },
+    {
+      "estado": "borda-m13",
+      "sha256": "5bbf7beb37d9acc6e411ecc16c1c189c794c4eb5671e473f87da6339f7ab338f",
+      "media": 141.2704463867178,
+      "desvio": 4.714671830698638
+    },
+    {
+      "estado": "borda-m14",
+      "sha256": "643002477ffeda3fe66d435ccaac11b7ca0b7782bedfd69a8abe9aa2966d26d3",
+      "media": 141.2704463867178,
+      "desvio": 4.714671830698638
+    },
+    {
+      "estado": "borda-m15",
+      "sha256": "d6d8d96972b6f2f6cb48623a3a2dc694a8b1a289f659ab3bf6c2e5abd7827d12",
+      "media": 141.2704463867178,
+      "desvio": 4.714671830698638
+    }
+  ],
+  "costuras": [
+    {
+      "a": "padrao",
+      "b": "padrao",
+      "eixo": "x",
+      "mediaRGB": 2.3020833333333335
+    },
+    {
+      "a": "padrao",
+      "b": "padrao",
+      "eixo": "y",
+      "mediaRGB": 4.052083333333333
+    },
+    {
+      "a": "padrao",
+      "b": "v1",
+      "eixo": "x",
+      "mediaRGB": 3.6510416666666665
+    },
+    {
+      "a": "padrao",
+      "b": "v1",
+      "eixo": "y",
+      "mediaRGB": 3.6041666666666665
+    },
+    {
+      "a": "padrao",
+      "b": "v2",
+      "eixo": "x",
+      "mediaRGB": 5.609375
+    },
+    {
+      "a": "padrao",
+      "b": "v2",
+      "eixo": "y",
+      "mediaRGB": 5.364583333333333
+    },
+    {
+      "a": "padrao",
+      "b": "v3",
+      "eixo": "x",
+      "mediaRGB": 5.71875
+    },
+    {
+      "a": "padrao",
+      "b": "v3",
+      "eixo": "y",
+      "mediaRGB": 5.229166666666667
+    },
+    {
+      "a": "v1",
+      "b": "padrao",
+      "eixo": "x",
+      "mediaRGB": 0
+    },
+    {
+      "a": "v1",
+      "b": "padrao",
+      "eixo": "y",
+      "mediaRGB": 4.53125
+    },
+    {
+      "a": "v1",
+      "b": "v1",
+      "eixo": "x",
+      "mediaRGB": 2.4427083333333335
+    },
+    {
+      "a": "v1",
+      "b": "v1",
+      "eixo": "y",
+      "mediaRGB": 4.052083333333333
+    },
+    {
+      "a": "v1",
+      "b": "v2",
+      "eixo": "x",
+      "mediaRGB": 5.567708333333333
+    },
+    {
+      "a": "v1",
+      "b": "v2",
+      "eixo": "y",
+      "mediaRGB": 5.229166666666667
+    },
+    {
+      "a": "v1",
+      "b": "v3",
+      "eixo": "x",
+      "mediaRGB": 5.958333333333333
+    },
+    {
+      "a": "v1",
+      "b": "v3",
+      "eixo": "y",
+      "mediaRGB": 5.354166666666667
+    },
+    {
+      "a": "v2",
+      "b": "padrao",
+      "eixo": "x",
+      "mediaRGB": 5.958333333333333
+    },
+    {
+      "a": "v2",
+      "b": "padrao",
+      "eixo": "y",
+      "mediaRGB": 2.2083333333333335
+    },
+    {
+      "a": "v2",
+      "b": "v1",
+      "eixo": "x",
+      "mediaRGB": 6.473958333333333
+    },
+    {
+      "a": "v2",
+      "b": "v1",
+      "eixo": "y",
+      "mediaRGB": 0
+    },
+    {
+      "a": "v2",
+      "b": "v2",
+      "eixo": "x",
+      "mediaRGB": 2.4427083333333335
+    },
+    {
+      "a": "v2",
+      "b": "v2",
+      "eixo": "y",
+      "mediaRGB": 5.614583333333333
+    },
+    {
+      "a": "v2",
+      "b": "v3",
+      "eixo": "x",
+      "mediaRGB": 0
+    },
+    {
+      "a": "v2",
+      "b": "v3",
+      "eixo": "y",
+      "mediaRGB": 5.145833333333333
+    },
+    {
+      "a": "v3",
+      "b": "padrao",
+      "eixo": "x",
+      "mediaRGB": 6.083333333333333
+    },
+    {
+      "a": "v3",
+      "b": "padrao",
+      "eixo": "y",
+      "mediaRGB": 0
+    },
+    {
+      "a": "v3",
+      "b": "v1",
+      "eixo": "x",
+      "mediaRGB": 6.630208333333333
+    },
+    {
+      "a": "v3",
+      "b": "v1",
+      "eixo": "y",
+      "mediaRGB": 2.2083333333333335
+    },
+    {
+      "a": "v3",
+      "b": "v2",
+      "eixo": "x",
+      "mediaRGB": 3.6510416666666665
+    },
+    {
+      "a": "v3",
+      "b": "v2",
+      "eixo": "y",
+      "mediaRGB": 5.583333333333333
+    },
+    {
+      "a": "v3",
+      "b": "v3",
+      "eixo": "x",
+      "mediaRGB": 2.3020833333333335
+    },
+    {
+      "a": "v3",
+      "b": "v3",
+      "eixo": "y",
+      "mediaRGB": 5.614583333333333
+    }
+  ],
+  "costuraMaxMedida": 6.630208333333333
+}

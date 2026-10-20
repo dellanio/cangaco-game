@@ -1,0 +1,698 @@
+{
+  "F01-esqueleto": {
+    "passes": true
+  },
+  "F02-tick-determinista": {
+    "passes": true
+  },
+  "F03-dados-validados": {
+    "passes": true
+  },
+  "F04-grid-ortogonal": {
+    "passes": true
+  },
+  "F05a-estado-inicial": {
+    "passes": true
+  },
+  "F05b-hud": {
+    "passes": true
+  },
+  "F06-menu-build-planta": {
+    "passes": true
+  },
+  "F07-posicionar-planta": {
+    "passes": true
+  },
+  "F08-estradas": {
+    "passes": true
+  },
+  "F09-jobboard": {
+    "passes": true
+  },
+  "F10-serf-fsm": {
+    "passes": true
+  },
+  "F11a-laco-de-tempo": {
+    "passes": true
+  },
+  "F11b-jobboard-construir": {
+    "passes": true
+  },
+  "F11c-laborer-fsm": {
+    "passes": true
+  },
+  "F12-desbloqueio": {
+    "passes": true
+  },
+  "F13a-schoolhouse-fila": {
+    "passes": true
+  },
+  "F13b-schoolhouse-painel": {
+    "passes": true
+  },
+  "F14-especialistas-ocupam": {
+    "passes": true
+  },
+  "F15a-producao-ciclo": {
+    "passes": true
+  },
+  "F15b-1-escada-do-produtor": {
+    "passes": true
+  },
+  "F15b-2-oraculo-e-calibracao": {
+    "passes": true
+  },
+  "F16a-demolir-predio": {
+    "passes": true
+  },
+  "F16c-pausar-e-modos": {
+    "passes": true
+  },
+  "F16b-painel-selecao": {
+    "passes": true
+  },
+  "F17-aceite-fase-a": {
+    "passes": true
+  },
+  "F17b-material-na-obra": {
+    "passes": true
+  },
+  "F17c-buffer-do-astar": {
+    "passes": true
+  },
+  "F17f-primeiro-sprite": {
+    "passes": true
+  },
+  "F17d-nivelamento-canteiro": {
+    "passes": true
+  },
+  "F17e-estagios-da-obra": {
+    "passes": true
+  },
+  "F18a-zoom-da-camera": {
+    "passes": true
+  },
+  "F18b-mapa-grande": {
+    "passes": true
+  },
+  "F22-alertas-do-hud": {
+    "passes": true
+  },
+  "F18e-estrada-diagonal": {
+    "passes": true
+  },
+  "F18d-1a-modo-por-nivel": {
+    "passes": true
+  },
+  "F18d-1b-estrada-canteiro": {
+    "passes": true
+  },
+  "F18d-2-estrada-planejada-na-tela": {
+    "passes": true
+  },
+  "F18f-unidade-empilhada": {
+    "passes": true
+  },
+  "F-T1-terreno-base": {
+    "passes": true
+  },
+  "F-T2a-recursos-no-mapa": {
+    "passes": true
+  },
+  "F-D1-tela-de-ajuda": {
+    "passes": true
+  },
+  "F-D2-navegacao-camera": {
+    "passes": true
+  },
+  "F-D3-reserva-por-raio": {
+    "passes": true
+  },
+  "F-T2b-arvore-obstaculo": {
+    "passes": true
+  },
+  "F-T2c-colheita-pelo-jobboard": {
+    "passes": true
+  },
+  "F-TP-alcance-na-planta-fantasma": {
+    "passes": true
+  },
+  "F18-rocado-de-milho": {
+    "passes": true
+  },
+  "F19-moinho-e-padaria": {
+    "passes": true
+  },
+  "F-TA-painel-alcance": {
+    "passes": true
+  },
+  "F19b-cadeia-da-carne": {
+    "passes": true
+  },
+  "F20a-bodega-recebe-comida": {
+    "passes": true
+  },
+  "F20b-fome-e-morte": {
+    "passes": true
+  },
+  "F20c-marcador-de-fome": {
+    "passes": true
+  },
+  "F-T3-especialista-sai": {
+    "passes": true
+  },
+  "F21-cadeia-do-ouro": {
+    "passes": true
+  },
+  "F23-save-e-load": {
+    "passes": true
+  },
+  "F-D4-nome-do-oficio": {
+    "passes": true
+  },
+  "F18h-terra-de-plantio": {
+    "passes": true
+  },
+  "F18i-terra-na-tela": {
+    "passes": true
+  },
+  "F-T4a-pescador": {
+    "passes": true
+  },
+  "F21b-mina-esgota": {
+    "passes": true
+  },
+  "F-T4b-lenhador": {
+    "passes": true
+  },
+  "F-CAL-a-cenario": {
+    "passes": true
+  },
+  "F-CAL-b1-calibracao": {
+    "passes": true
+  },
+  "F-CAL-b2-faixa": {
+    "passes": true
+  },
+  "F18g-pedra-viaja": {
+    "passes": true
+  },
+  "F-T4d-pescador-em-partida": {
+    "passes": true
+  },
+  "F-SPR-carregamento": {
+    "passes": true
+  },
+  "F-CANA-canavial-e-mina": {
+    "passes": true
+  },
+  "F-VIVO-0": {
+    "passes": true
+  },
+  "F23b-salvar-pela-tela": {
+    "passes": true
+  },
+  "F-VIVO-a-pilhas": {
+    "passes": true
+  },
+  "F18c-1a-helpers-derivam-posicao": {
+    "passes": true
+  },
+  "F18c-1b-literais-diretos": {
+    "passes": true
+  },
+  "F18c-1c-guarda-transladado": {
+    "passes": true
+  },
+  "F24a-armas": {
+    "passes": true
+  },
+  "F-VIVO-b-trabalho": {
+    "passes": true
+  },
+  "F-VIVO-c-animais": {
+    "passes": true
+  },
+  "F-VIVO-d1-camadas-a-075": {
+    "passes": true
+  },
+  "F-VIVO-d2-quadro-unico": {
+    "passes": true
+  },
+  "F-TR-b-quadros-e-lajedo": {
+    "passes": true
+  },
+  "F-ESC-altura-pela-largura": {
+    "passes": true
+  },
+  "F-CERCO-a2-ataque": {
+    "passes": true
+  },
+  "F-CERCO-b-reparo": {
+    "passes": true
+  },
+  "F28c-regeneracao": {
+    "passes": true
+  },
+  "F25a-quartel-sim": {
+    "passes": true
+  },
+  "F25b-painel-do-quartel": {
+    "passes": true
+  },
+  "F26a-ordem-de-mover": {
+    "passes": true
+  },
+  "F26b-selecionar-pela-tela": {
+    "passes": true
+  },
+  "F28a-corpo-a-corpo": {
+    "passes": true
+  },
+  "F28d-arqueiro": {
+    "passes": true
+  },
+  "F28b-torre-de-pedra": {
+    "passes": true
+  },
+  "F28-IA-defesa-pontos-1-2-3": {
+    "passes": true
+  },
+  "F28-IA-ponto-4-repor": {
+    "passes": true
+  },
+  "C-IA-01-alimentar-tropas": {
+    "passes": true
+  },
+  "F28-IA-ponto-6-ataque": {
+    "passes": true
+  },
+  "F34-vitoria-e-derrota": {
+    "passes": true
+  },
+  "F35-feira": {
+    "passes": true
+  },
+  "F36-prefeitura": {
+    "passes": true
+  },
+  "F-TR-a-textura-e-transicao": {
+    "passes": true
+  },
+  "F-REPL-e-estados-da-arvore": {
+    "passes": true
+  },
+  "F-CERCO-a1-lado": {
+    "passes": true
+  },
+  "F17g-revelacao-da-obra": {
+    "passes": true
+  },
+  "UI-barra-a-barra-lateral-unica": {
+    "passes": true
+  },
+  "F-CANA-b-mancha-de-cana-da-vila": {
+    "passes": true
+  },
+  "F-DEV-dev-server-sem-orfao": {
+    "passes": true
+  },
+  "F-CAMPO-a-campo-cresce-no-tile": {
+    "passes": true
+  },
+  "LOTE3-b1-canavial-em-fases": {
+    "passes": true
+  },
+  "LOTE3-b2-quatro-em-fases": {
+    "passes": true
+  },
+  "LOTE3-c-pedreiro-tres-por-viagem": {
+    "passes": true
+  },
+  "F-REPL-a-toco-rebrota": {
+    "passes": true
+  },
+  "F-REPL-b-modos": {
+    "passes": true
+  },
+  "D-MOVIMENTO-01a-colisao-civil": {
+    "passes": true
+  },
+  "D-MOVIMENTO-01c-empilhamento-fora-do-passo": {
+    "passes": true
+  },
+  "D-MOVIMENTO-01d-jobboard-e-porta-por-estado": {
+    "passes": true
+  },
+  "D-MOVIMENTO-01g-empilhamento-residual": {
+    "passes": true
+  },
+  "D-MOVIMENTO-01h-escolha-de-rota": {
+    "passes": true
+  },
+  "D-MOVIMENTO-01j-troca-como-permuta": {
+    "passes": true
+  },
+  "C-COMIDA-01a-dado-comando-e-pedido": {
+    "passes": true
+  },
+  "C-COMIDA-01b-comida-para-tropa": {
+    "passes": true
+  },
+  "C-COMIDA-01c-fome-do-militar": {
+    "passes": true
+  },
+  "C-COMIDA-01d-painel-do-grupo": {
+    "passes": true
+  },
+  "C-COMIDA-01f-alerta-de-tropa-com-fome": {
+    "passes": true
+  },
+  "C-IA-03a-cenario-na-sim": {
+    "passes": true
+  },
+  "C-IA-03b-peacetime-e-tropas": {
+    "passes": true
+  },
+  "C1-cadencia-de-projetil-e-torre": {
+    "passes": true
+  },
+  "C2a-projetil-voa": {
+    "passes": true
+  },
+  "C2b-projetil-desenhado": {
+    "passes": true
+  },
+  "C3-defeitos-do-quartel": {
+    "passes": true
+  },
+  "C4-botao-de-reparo": {
+    "passes": true
+  },
+  "C5-colisao-militar": {
+    "passes": true
+  },
+  "C6-revidar-em-marcha": {
+    "passes": true
+  },
+  "C7-lado-no-jobboard": {
+    "passes": true
+  },
+  "C8-prioridades-da-ia": {
+    "passes": true
+  },
+  "C9-fim-de-partida-para-o-jogo": {
+    "passes": true
+  },
+  "C10-regra-de-largura": {
+    "passes": true
+  },
+  "C-IA-03c-jogar-pela-tela": {
+    "passes": true
+  },
+  "C-MOVIMENTO-01-passo-confere-antes": {
+    "passes": true
+  },
+  "C-COMBATE-02-cerca-da-paz": {
+    "passes": true
+  },
+  "C-TELA-01-mensagem-da-ordem-recusada": {
+    "passes": true
+  },
+  "C-TELA-02-marcador-de-destino": {
+    "passes": true
+  },
+  "C-IA-04-terceiro-grupo-andaime": {
+    "passes": true
+  },
+  "C-TELA-03-selecao-de-grupo": {
+    "passes": true
+  },
+  "C-TELA-04-atacar-unidade": {
+    "passes": true
+  },
+  "C-TELA-05-ordem-a-feira": {
+    "passes": true
+  },
+  "D-TELA-02-minimapa": {
+    "passes": true
+  },
+  "F-REPL-d-seletor-de-modo": {
+    "passes": true
+  },
+  "C-COMBATE-01a-formacao-e-virar": {
+    "passes": true
+  },
+  "C-COMBATE-02b-a-cerca-sai": {
+    "passes": true
+  },
+  "C-MOVIMENTO-02-a-tropa-nao-trava": {
+    "passes": true
+  },
+  "D-PRODUCAO-02-lenhador": {
+    "passes": true
+  },
+  "C-COMBATE-01b-storm-attack": {
+    "passes": true
+  },
+  "C-MOVIMENTO-02b-vaga-tomada": {
+    "passes": true
+  },
+  "C-COMBATE-01c-controles": {
+    "passes": true
+  },
+  "C-IA-02a-vila-da-ia": {
+    "passes": true
+  },
+  "C-IA-02b-prefeito": {
+    "passes": true
+  },
+  "C-IA-02c-fome-da-ia": {
+    "passes": true
+  },
+  "D-TELA-01-estatisticas": {
+    "passes": true
+  },
+  "D-TRANSPORTE-01a-armazem-aceita": {
+    "passes": true
+  },
+  "D-TRANSPORTE-01b-painel-armazem": {
+    "passes": true
+  },
+  "D-TRANSPORTE-02a-distribuicao": {
+    "passes": true
+  },
+  "D-TRANSPORTE-02b-aba-distribuicao": {
+    "passes": true
+  },
+  "D-PRODUCAO-01a-cadeia-do-ferro": {
+    "passes": true
+  },
+  "D-PRODUCAO-01b-insumo-escasso": {
+    "passes": true
+  },
+  "D-PRODUCAO-03a-encomendas": {
+    "passes": true
+  },
+  "D-PRODUCAO-03b-painel-encomenda": {
+    "passes": true
+  },
+  "F24b-cadeia-do-couro": {
+    "passes": true
+  },
+  "C9b-quadro-para-no-fim": {
+    "passes": true
+  },
+  "F24c-casa-do-gibao-por-encomenda": {
+    "passes": true
+  },
+  "F-VIVO-e-ocioso": {
+    "passes": true
+  },
+  "F-VIVO-f-caso-2-na-casa": {
+    "passes": true
+  },
+  "D-TELA-06-webgl": {
+    "passes": true
+  },
+  "F-VIVO-g-curral-guarda": {
+    "passes": true
+  },
+  "F-VIVO-h-escola": {
+    "passes": true
+  },
+  "D-TRANSPORTE-03-logistica-kam": {
+    "passes": true
+  },
+  "D-TELA-07-sinal-de-pausado": {
+    "passes": true
+  },
+  "D-TELA-LUZ-RELEVO-luz-do-relevo": {
+    "passes": true
+  },
+  "D-TERRENO-ALTURA-altura-so-de-render": {
+    "passes": true
+  },
+  "D-TELA-05e-mercenarios-8-direcoes": {
+    "passes": true
+  },
+  "D-ARTE-01-icones-de-mercadoria": {
+    "passes": true
+  },
+  "D-TELA-03a-icone-da-carga": {
+    "passes": true
+  },
+  "D-TELA-03b-pilha-com-icone": {
+    "passes": true
+  },
+  "D-ARTE-BANDEIRA-FACCAO-bandeira-no-vento": {
+    "passes": true
+  },
+  "D-ARTE-BODEGA-MENOR-bodega-a-1-2": {
+    "passes": true
+  },
+  "D-ARTE-CHAO-DE-ROCA-chao-da-cana": {
+    "passes": true
+  },
+  "D-ARTE-DEPURACAO-LEVA-TRES-fixtures-militares": {
+    "passes": true
+  },
+  "D-ARTE-INTEGRA-1-arte-na-main": {
+    "passes": true
+  },
+  "D-ARTE-PESCADOR-BAIXO-pescador-mais-baixo": {
+    "passes": true
+  },
+  "D-TELA-04a-manifesto-de-animacoes": {
+    "passes": true
+  },
+  "D-TELA-04b-serf-por-animacao": {
+    "passes": true
+  },
+  "D-TELA-04c-vitrine-serf-andando": {
+    "passes": true
+  },
+  "D-TELA-04d-virada-suavizada": {
+    "passes": true
+  },
+  "D-TELA-04e-memoria-das-texturas": {
+    "passes": true
+  },
+  "D-TELA-05a-civis-8-direcoes": {
+    "passes": true
+  },
+  "D-TELA-05b-direcao-militar": {
+    "passes": true
+  },
+  "D-TELA-AGUA-PEIXE-anel-do-peixe": {
+    "passes": true
+  },
+  "D-TELA-AGUA-VIVA-agua-pelo-tick": {
+    "passes": true
+  },
+  "D-TELA-CACTO-NO-VENTO-cacto-quase-parado": {
+    "passes": true
+  },
+  "D-TELA-CHAO-DA-CANA-SO-QUANDO-MUDA-varre-so-no-tick": {
+    "passes": true
+  },
+  "D-TELA-CUSTO-DO-QUADRO-custo-por-camada": {
+    "passes": true
+  },
+  "D-TELA-FUMACA-DA-FORJA-fumaca-e-fagulha": {
+    "passes": true
+  },
+  "D-TELA-FUMACA-DA-PADARIA-fumaca-da-chamine": {
+    "passes": true
+  },
+  "D-TELA-LIMPEZA-DO-MUNDO-VIVO-tres-ressalvas": {
+    "passes": true
+  },
+  "D-TELA-POEIRA-AMBIENTE-poeira-no-vento": {
+    "passes": true
+  },
+  "D-TELA-VENTO-NA-VISTA-vento-so-na-vista": {
+    "passes": true
+  },
+  "D-TELA-VENTO-VEGETACAO-arvores-no-vento": {
+    "passes": true
+  },
+  "D-SAVE-VILA-PRONTA-save-da-vila-pronta": {
+    "passes": true
+  },
+  "D-TELA-05c-ataque-trabalho-morte": {
+    "passes": true
+  },
+  "D-TELA-05d-carga-por-tipo": {
+    "passes": true
+  },
+  "D-TELA-COSTURA-DOS-TILES-extrusao-da-tira": {
+    "passes": true
+  },
+  "D-TELA-VEU-DOS-DETALHES-veu-fora-da-arte": {
+    "passes": true
+  },
+  "E-TELA-MENU-INICIAL-a-porta-do-jogo": {
+    "passes": true
+  },
+  "E-TELA-CONFIGURAR-PARTIDA-paz-escolhida": {
+    "passes": true
+  },
+  "E-SAVE-GAVETAS-tres-gavetas": {
+    "passes": true
+  },
+  "E-ENTREGA-BUILD-jogo-fora-do-dev-server": {
+    "passes": true
+  },
+  "E-ENTREGA-PUBLICACAO-link-no-itch": {
+    "passes": false
+  },
+  "F-TERRENO-NEVOA-DESCOBERTO-o-que-o-jogador-ve": {
+    "passes": true
+  },
+  "F-COMBATE-ALVO-NA-VISTA-ordem-so-na-vista": {
+    "passes": true
+  },
+  "F-TELA-NEVOA-nevoa-na-tela": {
+    "passes": true
+  },
+  "F-IA-DIFICULDADE-tres-niveis": {
+    "passes": true
+  },
+  "H-ARTE-SONS-CANDIDATOS-lista-para-o-operador": {
+    "passes": true
+  },
+  "H-TELA-CAMADA-DE-SOM-eventos-tocam": {
+    "passes": true
+  },
+  "H-TELA-OPCOES-E-VOLUME-tela-de-opcoes": {
+    "passes": true
+  },
+  "H-TELA-AMBIENTE-E-MUSICA-sertao-de-fundo": {
+    "passes": true
+  },
+  "H-ARTE-SONS-APROVADOS-sons-no-jogo": {
+    "passes": true
+  },
+  "I-TELA-PARTIDA-GUIADA-aprender-a-jogar": {
+    "passes": true
+  },
+  "I-TELA-DICAS-NA-PRIMEIRA-VEZ-o-jogo-explica": {
+    "passes": true
+  },
+  "I-TELA-AJUDA-DAS-CADEIAS-aba-cadeias": {
+    "passes": true
+  },
+  "I-ENTREGA-PLAYTEST-gente-de-fora-joga": {
+    "passes": false
+  },
+  "H-TELA-SOM-DO-TRABALHO-NA-DISTANCIA-som-com-lugar": {
+    "passes": true
+  },
+  "I-COMBATE-ESCARAMUCA-GANHAVEL-escaramuca-de-teste-ganhavel": {
+    "passes": true
+  },
+  "I-MOVIMENTO-COLISAO-CIVIL-LIGADA-civis-colidem": {
+    "passes": true
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "tamanho": [
+    64,
+    96
+  ],
+  "anchor": [
+    0.5,
+    1
+  ],
+  "pe": 90,
+  "limiar": 128,
+  "direcoes": [
+    "s",
+    "so",
+    "o",
+    "no",
+    "n",
+    "ne",
+    "l",
+    "se"
+  ],
+  "unidades": [
+    {
+      "id": "rogue",
+      "usaChapeu": false,
+      "base": "base/units/pintados-bases/rogue/original.png",
+      "sha256": "04b421004ba554b11048d2921e3ebc9fb66b05b23e2a522c37bb471805599a93",
+      "derivado": "sprites/units/pintados-bases/rogue/base.png",
+      "sha256Derivado": "5dc13bdf4b61512bb08197c2366779aec7b12adf9ae3aa73ed00f9a15c079107",
+      "atlasNormal": "sprites/units/rogue/rogue.json",
+      "sha256AtlasNormal": "12da39fcfe016d5b7b13129ab5a9a49d56ab6b3f64fc046684e5895ce26aa033",
+      "pngNormal": "sprites/units/rogue/rogue.png",
+      "sha256PngNormal": "db88957d4016385f8e0800003e040eef085d767a7ad66e6288067db4a8f2051d"
+    }
+  ]
+}

@@ -1,0 +1,253 @@
+{
+  "fonte": {
+    "sha256": "c97d99a94bae3ccdc5569d63ea3dad3fc643960dc86f0a79746520fac990ef96",
+    "largura": 1254,
+    "altura": 1254
+  },
+  "arquivos": [
+    {
+      "estado": "padrao",
+      "sha256": "9b3ab4c1cad9120f3c42f63d424a4e1aa7a6fbbac7801fcefae4bcdad2cee92b",
+      "sha256Master": "58d37d4ef6cb3f00bdeb7d66a9d196258783f22c3543e93a624ee18095d9e98f",
+      "rgb": [
+        106.178466796875,
+        59.2734375,
+        29.807373046875
+      ],
+      "media": 67.117996875,
+      "desvio": 11.508522780548848
+    },
+    {
+      "estado": "v1",
+      "sha256": "0da4a706ed90df1080a903b1c91fb766d9a089305eaef7fc809892c3dc87344e",
+      "sha256Master": "ee03128fd0bcda333f4581468bc8b95ac38d004c267cc89bcc6d07a30c549d81",
+      "rgb": [
+        106.178466796875,
+        59.2734375,
+        29.807373046875
+      ],
+      "media": 67.11799687499996,
+      "desvio": 11.508522780549047
+    },
+    {
+      "estado": "v2",
+      "sha256": "afecefca32f6111497f741f5134389d0abcd727abb718fc70537faf145628f03",
+      "sha256Master": "0ad9682eb1fecd60b84bbbce84a81f283bb133825073a8952178e538e5cd5ebf",
+      "rgb": [
+        106.178466796875,
+        59.2734375,
+        29.807373046875
+      ],
+      "media": 67.11799687499973,
+      "desvio": 11.508522780550548
+    },
+    {
+      "estado": "v3",
+      "sha256": "226cdf6776bd8f3ee3afb7532fe0f2ae23e7301219918aa252cb02978409e575",
+      "sha256Master": "a3366abaf5f838bd21b6251c03acc81659eea1aaf3af27a1570d2547cebaa6cf",
+      "rgb": [
+        106.178466796875,
+        59.2734375,
+        29.807373046875
+      ],
+      "media": 67.11799687499982,
+      "desvio": 11.508522780549955
+    }
+  ],
+  "costuras": [
+    {
+      "a": "padrao",
+      "b": "padrao",
+      "eixo": "x",
+      "mediaRGB": 5.151041666666667
+    },
+    {
+      "a": "padrao",
+      "b": "padrao",
+      "eixo": "y",
+      "mediaRGB": 8.151041666666666
+    },
+    {
+      "a": "padrao",
+      "b": "v1",
+      "eixo": "x",
+      "mediaRGB": 0
+    },
+    {
+      "a": "padrao",
+      "b": "v1",
+      "eixo": "y",
+      "mediaRGB": 8.296875
+    },
+    {
+      "a": "padrao",
+      "b": "v2",
+      "eixo": "x",
+      "mediaRGB": 9.921875
+    },
+    {
+      "a": "padrao",
+      "b": "v2",
+      "eixo": "y",
+      "mediaRGB": 0
+    },
+    {
+      "a": "padrao",
+      "b": "v3",
+      "eixo": "x",
+      "mediaRGB": 8.729166666666666
+    },
+    {
+      "a": "padrao",
+      "b": "v3",
+      "eixo": "y",
+      "mediaRGB": 7.416666666666667
+    },
+    {
+      "a": "v1",
+      "b": "padrao",
+      "eixo": "x",
+      "mediaRGB": 0
+    },
+    {
+      "a": "v1",
+      "b": "padrao",
+      "eixo": "y",
+      "mediaRGB": 8.296875
+    },
+    {
+      "a": "v1",
+      "b": "v1",
+      "eixo": "x",
+      "mediaRGB": 5.151041666666667
+    },
+    {
+      "a": "v1",
+      "b": "v1",
+      "eixo": "y",
+      "mediaRGB": 8.151041666666666
+    },
+    {
+      "a": "v1",
+      "b": "v2",
+      "eixo": "x",
+      "mediaRGB": 10.802083333333334
+    },
+    {
+      "a": "v1",
+      "b": "v2",
+      "eixo": "y",
+      "mediaRGB": 7.416666666666667
+    },
+    {
+      "a": "v1",
+      "b": "v3",
+      "eixo": "x",
+      "mediaRGB": 9.921875
+    },
+    {
+      "a": "v1",
+      "b": "v3",
+      "eixo": "y",
+      "mediaRGB": 0
+    },
+    {
+      "a": "v2",
+      "b": "padrao",
+      "eixo": "x",
+      "mediaRGB": 9.921875
+    },
+    {
+      "a": "v2",
+      "b": "padrao",
+      "eixo": "y",
+      "mediaRGB": 0
+    },
+    {
+      "a": "v2",
+      "b": "v1",
+      "eixo": "x",
+      "mediaRGB": 8.729166666666666
+    },
+    {
+      "a": "v2",
+      "b": "v1",
+      "eixo": "y",
+      "mediaRGB": 8.739583333333334
+    },
+    {
+      "a": "v2",
+      "b": "v2",
+      "eixo": "x",
+      "mediaRGB": 5.151041666666667
+    },
+    {
+      "a": "v2",
+      "b": "v2",
+      "eixo": "y",
+      "mediaRGB": 8.151041666666666
+    },
+    {
+      "a": "v2",
+      "b": "v3",
+      "eixo": "x",
+      "mediaRGB": 0
+    },
+    {
+      "a": "v2",
+      "b": "v3",
+      "eixo": "y",
+      "mediaRGB": 8.296875
+    },
+    {
+      "a": "v3",
+      "b": "padrao",
+      "eixo": "x",
+      "mediaRGB": 10.802083333333334
+    },
+    {
+      "a": "v3",
+      "b": "padrao",
+      "eixo": "y",
+      "mediaRGB": 8.739583333333334
+    },
+    {
+      "a": "v3",
+      "b": "v1",
+      "eixo": "x",
+      "mediaRGB": 9.921875
+    },
+    {
+      "a": "v3",
+      "b": "v1",
+      "eixo": "y",
+      "mediaRGB": 0
+    },
+    {
+      "a": "v3",
+      "b": "v2",
+      "eixo": "x",
+      "mediaRGB": 0
+    },
+    {
+      "a": "v3",
+      "b": "v2",
+      "eixo": "y",
+      "mediaRGB": 8.296875
+    },
+    {
+      "a": "v3",
+      "b": "v3",
+      "eixo": "x",
+      "mediaRGB": 5.151041666666667
+    },
+    {
+      "a": "v3",
+      "b": "v3",
+      "eixo": "y",
+      "mediaRGB": 8.151041666666666
+    }
+  ],
+  "costuraMax": 10.802083333333334,
+  "diferencaLuminosidade": 43.45685834960929
+}

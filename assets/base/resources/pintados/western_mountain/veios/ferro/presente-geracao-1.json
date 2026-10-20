@@ -1,0 +1,10 @@
+{
+  "status": "pendente medicao e revisao",
+  "sha256": "dc896d0f1b986ed3b3983607f39f77f790e3e18e91146dc8f444a0b73c0e8d4e",
+  "id": "exec-17ff50cf-8518-4196-a183-770bb10505ca",
+  "estado": "presente",
+  "tipo": "iron_ore",
+  "referencia": "../base-original-2.png",
+  "tentativa": 1,
+  "limite": 2
+}

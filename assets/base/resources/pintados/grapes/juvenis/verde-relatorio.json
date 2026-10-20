@@ -1,0 +1,51 @@
+{
+  "estado": "verde",
+  "fonte": "verde-original-1.png",
+  "sha256": "5fdfa97ac05c163dbfceb40c37155812cd3cdc40aaffef32e332bf54b262a281",
+  "canvasFonte": [
+    1145,
+    1373
+  ],
+  "caixaFonte": {
+    "x": 28,
+    "y": 19,
+    "w": 1090,
+    "h": 1334,
+    "n": 454457
+  },
+  "raizX": 582.1793431815407,
+  "escala": 0.13127811094452774,
+  "tamanho": [
+    256,
+    256
+  ],
+  "anchor": [
+    0.5,
+    1
+  ],
+  "pe": 248,
+  "caixa": {
+    "x": 56,
+    "y": 73,
+    "w": 143,
+    "h": 176,
+    "n": 7858
+  },
+  "master": {
+    "tamanho": [
+      512,
+      512
+    ],
+    "caixa": {
+      "x": 111,
+      "y": 145,
+      "w": 286,
+      "h": 352,
+      "n": 31472
+    },
+    "escala": 0.131606071964018,
+    "sha256": "0729474ef106472fa123290677f883e7fbc9742f8a6ec16b96d54f9d34877a46"
+  },
+  "sha256Derivado": "3e286b12f5f475a5c6de59f3992352d64cfd2b6ea82c937bc22080a0ed6a0ba3",
+  "origem": "recorte,escala uniforme bilinear com alfa premultiplicado,registro rigido;nenhuma pintura por codigo"
+}

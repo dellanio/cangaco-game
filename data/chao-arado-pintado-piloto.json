@@ -1,0 +1,116 @@
+{
+  "tamanho": 64,
+  "master": 128,
+  "anchor": [
+    0.5,
+    1
+  ],
+  "estados": [
+    "padrao",
+    "v1",
+    "v2",
+    "v3"
+  ],
+  "espelhos": [
+    [
+      false,
+      false
+    ],
+    [
+      true,
+      false
+    ],
+    [
+      false,
+      true
+    ],
+    [
+      true,
+      true
+    ]
+  ],
+  "costuraMax": 15,
+  "diferencaMinDeLuminosidade": 8,
+  "desvioMin": 2,
+  "desvioMax": 25,
+  "luminancia": [
+    0.2126,
+    0.7152,
+    0.0722
+  ],
+  "fonte": "base/terrain/pintados/chao-arado/arado-original-1.png",
+  "geracao": "exec-69945a3f-3472-4902-b8e9-9866900fad5e",
+  "sha256Fonte": "c97d99a94bae3ccdc5569d63ea3dad3fc643960dc86f0a79746520fac990ef96",
+  "entradaNormal": {
+    "id": "campoArado",
+    "tipo": "terreno",
+    "footprint": [
+      1,
+      1
+    ],
+    "tamanho": [
+      64,
+      64
+    ],
+    "anchor": [
+      0.5,
+      1
+    ],
+    "estados": {
+      "padrao": "sprites/terrain/campo-arado.png",
+      "v1": "sprites/terrain/campo-arado-v1.png",
+      "v2": "sprites/terrain/campo-arado-v2.png",
+      "v3": "sprites/terrain/campo-arado-v3.png"
+    },
+    "licenca": "arte propria do projeto, gerada para o projeto em 2026-09-26",
+    "origem": {
+      "base": "base/terrain-water-field/terrain-water-field-source.png",
+      "semente": null,
+      "nota": "Primeira celula da linha de terra arada do atlas autoral; derivacao 64x64."
+    }
+  },
+  "normais": {
+    "padrao": {
+      "arquivo": "sprites/terrain/campo-arado.png",
+      "sha256": "5a12463ac5904209a40afa0d7be68fe1aa0f779c852ad7f3490897f92e8d1787"
+    },
+    "v1": {
+      "arquivo": "sprites/terrain/campo-arado-v1.png",
+      "sha256": "de476672912cd3e826a1be0528128cc1945ecc50424d5a83e7d3fe6443689f98"
+    },
+    "v2": {
+      "arquivo": "sprites/terrain/campo-arado-v2.png",
+      "sha256": "b8cb5e649f9a215aaadef751da5eb05cf2f026a46c379f82b39c8ee0033a086a"
+    },
+    "v3": {
+      "arquivo": "sprites/terrain/campo-arado-v3.png",
+      "sha256": "7cac4f2300115ead9db898cb78d6db9e5ff477e641b0fa1b2e7e5c77fc074a55"
+    }
+  },
+  "arquivos": {
+    "padrao": {
+      "arquivo": "sprites/terrain/pintados/chao-arado/padrao.png",
+      "master": "base/terrain/pintados/chao-arado/masters/padrao.png",
+      "sha256": "9b3ab4c1cad9120f3c42f63d424a4e1aa7a6fbbac7801fcefae4bcdad2cee92b",
+      "sha256Master": "58d37d4ef6cb3f00bdeb7d66a9d196258783f22c3543e93a624ee18095d9e98f"
+    },
+    "v1": {
+      "arquivo": "sprites/terrain/pintados/chao-arado/v1.png",
+      "master": "base/terrain/pintados/chao-arado/masters/v1.png",
+      "sha256": "0da4a706ed90df1080a903b1c91fb766d9a089305eaef7fc809892c3dc87344e",
+      "sha256Master": "ee03128fd0bcda333f4581468bc8b95ac38d004c267cc89bcc6d07a30c549d81"
+    },
+    "v2": {
+      "arquivo": "sprites/terrain/pintados/chao-arado/v2.png",
+      "master": "base/terrain/pintados/chao-arado/masters/v2.png",
+      "sha256": "afecefca32f6111497f741f5134389d0abcd727abb718fc70537faf145628f03",
+      "sha256Master": "0ad9682eb1fecd60b84bbbce84a81f283bb133825073a8952178e538e5cd5ebf"
+    },
+    "v3": {
+      "arquivo": "sprites/terrain/pintados/chao-arado/v3.png",
+      "master": "base/terrain/pintados/chao-arado/masters/v3.png",
+      "sha256": "226cdf6776bd8f3ee3afb7532fe0f2ae23e7301219918aa252cb02978409e575",
+      "sha256Master": "a3366abaf5f838bd21b6251c03acc81659eea1aaf3af27a1570d2547cebaa6cf"
+    }
+  }
+}

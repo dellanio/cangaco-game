@@ -1,0 +1,59 @@
+{
+  "id": "tree_stump",
+  "chave": "trabalho:tree_stump:toco_1",
+  "tamanhoLogico": [
+    64,
+    64
+  ],
+  "tamanhoTextura": [
+    128,
+    128
+  ],
+  "densidade": 2,
+  "anchor": [
+    0.5,
+    1
+  ],
+  "altura": 20,
+  "alturaTextura": 40,
+  "larguraMax": 24,
+  "larguraMaxTextura": 48,
+  "pe": 58,
+  "peTextura": 116,
+  "compensacaoVertical": 6,
+  "limiar": 128,
+  "geracao": "exec-06a9a5f7-7d0c-4f3e-80a9-e13e649194ee",
+  "base": "base/vegetation/pintados/tree-stump/original-1.png",
+  "prompt": "base/vegetation/pintados/tree-stump/original-prompt-1.txt",
+  "arquivo1x": "sprites/vegetation/pintados/tree-stump/toco-1x.png",
+  "arquivo2x": "sprites/vegetation/pintados/tree-stump/toco-2x.png",
+  "sha256Fonte": "bbfee6ac933249ae29741861af460f90612498b0ecd1016394dd1ab5513f2710",
+  "sha2561x": "a63dbaf6898010c31bbd5e1d96a90474a967f711c706abd34fe16f8e323526d3",
+  "sha2562x": "bcbdfda4a32b41e56fda72cdc73c776cbce5e07c76e6ae6533f0196d1a2c7ef4",
+  "sha256EntradasAnteriores": "a3bc37b94c010592493eaca86601910d2dc3055717929d00c2f2bd073e3736ff",
+  "entradaNormal": {
+    "id": "tree_stump",
+    "tipo": "trabalho",
+    "footprint": [
+      1,
+      1
+    ],
+    "tamanho": [
+      64,
+      64
+    ],
+    "anchor": [
+      0.5,
+      1
+    ],
+    "estados": {
+      "toco_1": "sprites/vegetation/pintados/tree-stump/toco-1x.png"
+    },
+    "licenca": "Arte original OpenAI gerada a pedido do operador em 2026-10-18; sem assets de 1998",
+    "origem": {
+      "base": "base/vegetation/pintados/tree-stump/original-1.png",
+      "semente": null,
+      "nota": "exec-06a9a5f7-7d0c-4f3e-80a9-e13e649194ee; toco pintado; consumidor apenas no piloto DEV"
+    }
+  }
+}

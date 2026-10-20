@@ -1,0 +1,15 @@
+{
+  "id": "warrior",
+  "usaChapeu": false,
+  "base": "base/units/pintados-bases/warrior/original.png",
+  "sha256": "935814c2894f7ad5e390a820e85f9a26c919679b0479751bee2baeca646df6c7",
+  "derivado": "sprites/units/pintados-bases/warrior/base.png",
+  "sha256Derivado": "7e0c0c7017bf7747394a1bc10a7f8f67384aa8f71657175779a6b2c451d9ffaf",
+  "atlasNormal": "sprites/units/warrior/warrior.json",
+  "sha256AtlasNormal": "0216708a117c09066de721948e00bf6373a6230bbd028deba852954ac9a42250",
+  "pngNormal": "sprites/units/warrior/warrior.png",
+  "sha256PngNormal": "6c6c80a197afd635e36ae3d81d92a0ee74c8423eb5f426478a919872d95ead58",
+  "aprovacao": "Operador em 2026-10-18; somente bases de repouso",
+  "origemExterna": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\2026-10-piloto-pintado\\identidades-jagunco-20261018\\warrior\\original-1.png",
+  "tentativa": 1
+}

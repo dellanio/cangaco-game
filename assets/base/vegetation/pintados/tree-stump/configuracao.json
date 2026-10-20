@@ -1,0 +1,31 @@
+{
+  "limiar": 128,
+  "regiaoDaRaizInferior": 0.1,
+  "tamanho": [
+    128,
+    128
+  ],
+  "anchor": [
+    0.5,
+    1
+  ],
+  "estados": {
+    "toco": {
+      "tentativa": 1,
+      "geracao": "exec-06a9a5f7-7d0c-4f3e-80a9-e13e649194ee",
+      "altura": 40,
+      "fonte": "original-1.png",
+      "larguraMax": 48
+    }
+  },
+  "pe": 116,
+  "logico": {
+    "pe": 58,
+    "tamanho": [
+      64,
+      64
+    ],
+    "altura": 20,
+    "larguraMax": 24
+  }
+}

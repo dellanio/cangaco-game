@@ -1,0 +1,36 @@
+{
+  "tamanho": [
+    64,
+    96
+  ],
+  "anchor": [
+    0.5,
+    1
+  ],
+  "pe": 90,
+  "limiar": 128,
+  "direcoes": [
+    "s",
+    "so",
+    "o",
+    "no",
+    "n",
+    "ne",
+    "l",
+    "se"
+  ],
+  "unidades": [
+    {
+      "id": "bowman",
+      "usaChapeu": false,
+      "base": "base/units/pintados-bases/bowman/original.png",
+      "sha256": "2ac696eea5744bdb3fe696b2d4583360a3b47f224695a8fbc858fc648496c7c4",
+      "derivado": "sprites/units/pintados-bases/bowman/base.png",
+      "sha256Derivado": "1c1b60887c4c772cbd15e209d3d133d1c0d2a1008ca110849d2bc50024af3f4f",
+      "atlasNormal": "sprites/units/bowman/bowman.json",
+      "sha256AtlasNormal": "397998846bf0050071a1d8a0621d8599cbd24bf2d5a64dfbe56247b24c2bd5b6",
+      "pngNormal": "sprites/units/bowman/bowman.png",
+      "sha256PngNormal": "6f64c526cb25d4e2d25d1cddd4cc5815d0d1e434e3750aef3be5467349c978de"
+    }
+  ]
+}

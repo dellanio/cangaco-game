@@ -1,0 +1,424 @@
+{
+  "versao": 1,
+  "branch": "codex-unidades-pintadas",
+  "total": 29,
+  "personagensTratados": 10,
+  "unidadesComAnimacoesCompletas": 0,
+  "basesNovas": 8,
+  "regraChapeus": [
+    "serf",
+    "laborer",
+    "farmer"
+  ],
+  "capturas": [
+    "bases-zoom-0.5.png",
+    "bases-zoom-1.png",
+    "bases-zoom-2.png",
+    "bases-oito-rumos-zoom2.png"
+  ],
+  "galeria": "D:/projetos-pessoal/cangaco-game-candidatos/arte/2026-10-piloto-pintado/identidades-20261018/galeria.html",
+  "unidades": [
+    {
+      "id": "serf",
+      "nome": "Carregador",
+      "grupo": "civis",
+      "usaChapeu": true,
+      "base": "piloto-parcial-anterior",
+      "animacoes": "caminhada-bloqueada",
+      "integrada": false,
+      "homologacao": "pendente"
+    },
+    {
+      "id": "laborer",
+      "nome": "Obreiro",
+      "grupo": "civis",
+      "usaChapeu": true,
+      "base": "piloto-parcial-anterior",
+      "animacoes": "caminhada-bloqueada",
+      "integrada": false,
+      "homologacao": "pendente"
+    },
+    {
+      "id": "stonemason",
+      "nome": "Cabra da Pedreira",
+      "grupo": "civis",
+      "usaChapeu": false,
+      "base": "candidata-apta-homologacao",
+      "animacoes": "planejado",
+      "integrada": false,
+      "homologacao": "pendente",
+      "original": "D:/projetos-pessoal/cangaco-game-candidatos/arte/2026-10-piloto-pintado/identidades-20261018/stonemason/original-2.png",
+      "sha256": "13bfecf99ded75ebe08c3314d0ff52d1b312a0780c745c82aeebd48394c64808",
+      "derivados": "D:/projetos-pessoal/cangaco-game-candidatos/arte/2026-10-piloto-pintado/identidades-20261018/stonemason/derivados",
+      "tamanho": [
+        64,
+        96
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "pe": 90,
+      "direcoes": 8,
+      "tentativas": 2
+    },
+    {
+      "id": "woodcutter",
+      "nome": "Lenhador",
+      "grupo": "civis",
+      "usaChapeu": false,
+      "base": "candidata-apta-homologacao",
+      "animacoes": "planejado",
+      "integrada": false,
+      "homologacao": "pendente",
+      "original": "D:/projetos-pessoal/cangaco-game-candidatos/arte/2026-10-piloto-pintado/identidades-20261018/woodcutter/original-1.png",
+      "sha256": "be701250c3a6cd623be8babcc289bb79631220196a959d58a095c1371e4e6549",
+      "derivados": "D:/projetos-pessoal/cangaco-game-candidatos/arte/2026-10-piloto-pintado/identidades-20261018/woodcutter/derivados",
+      "tamanho": [
+        64,
+        96
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "pe": 90,
+      "direcoes": 8,
+      "tentativas": 1
+    },
+    {
+      "id": "carpenter",
+      "nome": "Carpina",
+      "grupo": "civis",
+      "usaChapeu": false,
+      "base": "candidata-apta-homologacao",
+      "animacoes": "planejado",
+      "integrada": false,
+      "homologacao": "pendente",
+      "original": "D:/projetos-pessoal/cangaco-game-candidatos/arte/2026-10-piloto-pintado/identidades-20261018/carpenter/original-1.png",
+      "sha256": "3c5063bf7fdd0e767aa855213fbf1b22d89af9f182af911854e16accfcc6e4a0",
+      "derivados": "D:/projetos-pessoal/cangaco-game-candidatos/arte/2026-10-piloto-pintado/identidades-20261018/carpenter/derivados",
+      "tamanho": [
+        64,
+        96
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "pe": 90,
+      "direcoes": 8,
+      "tentativas": 1
+    },
+    {
+      "id": "farmer",
+      "nome": "Roceiro",
+      "grupo": "civis",
+      "usaChapeu": true,
+      "base": "candidata-apta-homologacao",
+      "animacoes": "planejado",
+      "integrada": false,
+      "homologacao": "pendente",
+      "original": "D:/projetos-pessoal/cangaco-game-candidatos/arte/2026-10-piloto-pintado/identidades-20261018/farmer/original-2.png",
+      "sha256": "9bc46eccbfdf486d2f100c34748f879464452134b60026330c09235512422c36",
+      "derivados": "D:/projetos-pessoal/cangaco-game-candidatos/arte/2026-10-piloto-pintado/identidades-20261018/farmer/derivados",
+      "tamanho": [
+        64,
+        96
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "pe": 90,
+      "direcoes": 8,
+      "tentativas": 2
+    },
+    {
+      "id": "baker",
+      "nome": "Forneiro",
+      "grupo": "civis",
+      "usaChapeu": false,
+      "base": "candidata-apta-homologacao",
+      "animacoes": "planejado",
+      "integrada": false,
+      "homologacao": "pendente",
+      "original": "D:/projetos-pessoal/cangaco-game-candidatos/arte/2026-10-piloto-pintado/identidades-20261018/baker/original-1.png",
+      "sha256": "8bf9a4be552d2f12aa9b8d5ba6f085c76e59d5b92f6ec548b73aa8dee65041e2",
+      "derivados": "D:/projetos-pessoal/cangaco-game-candidatos/arte/2026-10-piloto-pintado/identidades-20261018/baker/derivados",
+      "tamanho": [
+        64,
+        96
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "pe": 90,
+      "direcoes": 8,
+      "tentativas": 1
+    },
+    {
+      "id": "animal_breeder",
+      "nome": "Criador",
+      "grupo": "civis",
+      "usaChapeu": false,
+      "base": "candidata-apta-homologacao",
+      "animacoes": "planejado",
+      "integrada": false,
+      "homologacao": "pendente",
+      "original": "D:/projetos-pessoal/cangaco-game-candidatos/arte/2026-10-piloto-pintado/identidades-20261018/animal_breeder/original-1.png",
+      "sha256": "f88e923a2467562cc8b6f82831efbb6d97b64a81567503212878edc1a41d6e2c",
+      "derivados": "D:/projetos-pessoal/cangaco-game-candidatos/arte/2026-10-piloto-pintado/identidades-20261018/animal_breeder/derivados",
+      "tamanho": [
+        64,
+        96
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "pe": 90,
+      "direcoes": 8,
+      "tentativas": 1
+    },
+    {
+      "id": "butcher",
+      "nome": "Carneador",
+      "grupo": "civis",
+      "usaChapeu": false,
+      "base": "candidata-apta-homologacao",
+      "animacoes": "planejado",
+      "integrada": false,
+      "homologacao": "pendente",
+      "original": "D:/projetos-pessoal/cangaco-game-candidatos/arte/2026-10-piloto-pintado/identidades-20261018/butcher/original-1.png",
+      "sha256": "fc1911786101678327f810ed3471858336f92391f95d23c8208df707d32f24dc",
+      "derivados": "D:/projetos-pessoal/cangaco-game-candidatos/arte/2026-10-piloto-pintado/identidades-20261018/butcher/derivados",
+      "tamanho": [
+        64,
+        96
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "pe": 90,
+      "direcoes": 8,
+      "tentativas": 1
+    },
+    {
+      "id": "fisherman",
+      "nome": "Pescador",
+      "grupo": "civis",
+      "usaChapeu": false,
+      "base": "candidata-apta-homologacao",
+      "animacoes": "planejado",
+      "integrada": false,
+      "homologacao": "pendente",
+      "original": "D:/projetos-pessoal/cangaco-game-candidatos/arte/2026-10-piloto-pintado/identidades-20261018/fisherman/original-1.png",
+      "sha256": "f9b11082ee982367fe8f3cccbdbd787852f7aa6f18109b2b0a3bd858983f9fbb",
+      "derivados": "D:/projetos-pessoal/cangaco-game-candidatos/arte/2026-10-piloto-pintado/identidades-20261018/fisherman/derivados",
+      "tamanho": [
+        64,
+        96
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "pe": 90,
+      "direcoes": 8,
+      "tentativas": 1
+    },
+    {
+      "id": "miner",
+      "nome": "Mineiro",
+      "grupo": "civis",
+      "usaChapeu": false,
+      "base": "planejado",
+      "animacoes": "planejado",
+      "integrada": false,
+      "homologacao": "pendente"
+    },
+    {
+      "id": "metallurgist",
+      "nome": "Fundidor",
+      "grupo": "civis",
+      "usaChapeu": false,
+      "base": "planejado",
+      "animacoes": "planejado",
+      "integrada": false,
+      "homologacao": "pendente"
+    },
+    {
+      "id": "blacksmith",
+      "nome": "Ferreiro",
+      "grupo": "civis",
+      "usaChapeu": false,
+      "base": "planejado",
+      "animacoes": "planejado",
+      "integrada": false,
+      "homologacao": "pendente"
+    },
+    {
+      "id": "recruit",
+      "nome": "Aprendiz",
+      "grupo": "civis",
+      "usaChapeu": false,
+      "base": "planejado",
+      "animacoes": "planejado",
+      "integrada": false,
+      "homologacao": "pendente"
+    },
+    {
+      "id": "militia",
+      "nome": "Cabra",
+      "grupo": "militares",
+      "usaChapeu": false,
+      "base": "planejado",
+      "animacoes": "planejado",
+      "integrada": false,
+      "homologacao": "pendente"
+    },
+    {
+      "id": "axe_fighter",
+      "nome": "Cabra de Gibão",
+      "grupo": "militares",
+      "usaChapeu": false,
+      "base": "planejado",
+      "animacoes": "planejado",
+      "integrada": false,
+      "homologacao": "pendente"
+    },
+    {
+      "id": "sword_fighter",
+      "nome": "Valente",
+      "grupo": "militares",
+      "usaChapeu": false,
+      "base": "planejado",
+      "animacoes": "planejado",
+      "integrada": false,
+      "homologacao": "pendente"
+    },
+    {
+      "id": "bowman",
+      "nome": "Bodoqueiro",
+      "grupo": "militares",
+      "usaChapeu": false,
+      "base": "planejado",
+      "animacoes": "planejado",
+      "integrada": false,
+      "homologacao": "pendente"
+    },
+    {
+      "id": "crossbowman",
+      "nome": "Cabra de Fogo",
+      "grupo": "militares",
+      "usaChapeu": false,
+      "base": "planejado",
+      "animacoes": "planejado",
+      "integrada": false,
+      "homologacao": "pendente"
+    },
+    {
+      "id": "lance_carrier",
+      "nome": "Aguilhadeiro",
+      "grupo": "militares",
+      "usaChapeu": false,
+      "base": "planejado",
+      "animacoes": "planejado",
+      "integrada": false,
+      "homologacao": "pendente"
+    },
+    {
+      "id": "pikeman",
+      "nome": "Ferrão",
+      "grupo": "militares",
+      "usaChapeu": false,
+      "base": "planejado",
+      "animacoes": "planejado",
+      "integrada": false,
+      "homologacao": "pendente"
+    },
+    {
+      "id": "scout",
+      "nome": "Vaqueiro",
+      "grupo": "militares",
+      "usaChapeu": false,
+      "base": "planejado",
+      "animacoes": "planejado",
+      "integrada": false,
+      "homologacao": "pendente"
+    },
+    {
+      "id": "knight",
+      "nome": "Capitão do Bando",
+      "grupo": "militares",
+      "usaChapeu": false,
+      "base": "planejado",
+      "animacoes": "planejado",
+      "integrada": false,
+      "homologacao": "pendente"
+    },
+    {
+      "id": "priest",
+      "nome": "Padre",
+      "grupo": "mercenarios",
+      "usaChapeu": false,
+      "base": "planejado",
+      "animacoes": "planejado",
+      "integrada": false,
+      "homologacao": "pendente"
+    },
+    {
+      "id": "rebel",
+      "nome": "Retirante",
+      "grupo": "mercenarios",
+      "usaChapeu": false,
+      "base": "planejado",
+      "animacoes": "planejado",
+      "integrada": false,
+      "homologacao": "pendente"
+    },
+    {
+      "id": "rogue",
+      "nome": "Emboscador",
+      "grupo": "mercenarios",
+      "usaChapeu": false,
+      "base": "planejado",
+      "animacoes": "planejado",
+      "integrada": false,
+      "homologacao": "pendente"
+    },
+    {
+      "id": "vagabond",
+      "nome": "Andarilho",
+      "grupo": "mercenarios",
+      "usaChapeu": false,
+      "base": "planejado",
+      "animacoes": "planejado",
+      "integrada": false,
+      "homologacao": "pendente"
+    },
+    {
+      "id": "barbarian",
+      "nome": "Bruto do Mato",
+      "grupo": "mercenarios",
+      "usaChapeu": false,
+      "base": "planejado",
+      "animacoes": "planejado",
+      "integrada": false,
+      "homologacao": "pendente"
+    },
+    {
+      "id": "warrior",
+      "nome": "Jagunço",
+      "grupo": "mercenarios",
+      "usaChapeu": false,
+      "base": "planejado",
+      "animacoes": "planejado",
+      "integrada": false,
+      "homologacao": "pendente"
+    }
+  ]
+}

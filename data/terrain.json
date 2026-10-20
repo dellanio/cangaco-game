@@ -1,0 +1,64 @@
+{
+  "_doc": "Grid ORTOGONAL (top-down 3/4). Tile quadrado.",
+  "tile_px": 64,
+  "estrada": {
+    "custoStonePorTile": 1,
+    "devolucaoAoDemolir": 0.5,
+    "_doc": "Escoamento de producao exige estrada; entrega de construcao, nao (F18d). O MODO por nivel de tarefa mora em delivery.json, que tem leitor. Aqui NAO ha flag de regra: o campo obrigatoriaParaEntrega foi removido em 2026-09-23 por ser dado morto — citado varias vezes como fonte da regra, inclusive pelo operador, e nunca lido por linha nenhuma de codigo (a regra estava nos literais 'estrada' de jobs.ts e systems/serfs.ts). devolucaoAoDemolir: fracao da pedra devolvida ao demolir tiles (arredonda para baixo, por comando) — campo proprio, nao o de buildings.construcao: estrada e predio podem divergir. O campo bonusVelocidade (1.30) foi removido em 2026-09-24 pelo mesmo motivo: zero leitores. O bonus de velocidade da estrada EMERGE de custoDeMovimento (estrada 1.0 contra grama 1.30) e das tabelas de movimento.json; mexer no numero de la e que muda o jogo."
+  },
+  "custoDeMovimento": {
+    "estrada": 1.0,
+    "grama": 1.30,
+    "campoArado": 1.45,
+    "areia": 1.50,
+    "_doc": "Custo relativo no A*. estrada 1.0 e grama 1.30 produzem o bonus de 30% sem regra especial: o caminho mais barato passa pela estrada sozinho."
+  },
+  "intransponivel": ["agua", "rocha", "montanha", "predio"],
+  "colisao": { "civis": false, "militares": true },
+  "pathfinding": { "algoritmo": "A*", "vizinhanca": 8, "cachePorParOrigemDestino": true },
+  "mapaPadrao": { "largura": 128, "altura": 128 },
+  "_docMapaPadrao": "128 e nao 256: uma cidade completa cabe em 40x40 tiles, a campanha quer duas com espaco entre elas (~110 tiles de lado), e no zoom minimo o quadro mostra 875 tiles — 5,3% de um 128x128 contra 1,3% de um 256x256. Custo nao foi criterio: medido em 2026-09-23, depois da F17c, nada escala com a area do mapa (docs/planos/F18b-mapa-grande.md). A vila inicial de economy.json NAO se move com o mapa; ela ocupa o quadrante noroeste de proposito, e o sudeste fica para a segunda cidade (F18c).",
+  "geracao": {
+    "mineraisPertoDasVilas": {
+      "_doc": "I-TERRENO-MINERAIS-PERTO-DAS-VILAS: autoria deterministica, sem riqueza adicional. Move seis tiles distantes de cada mineral para jazidas perto da AI; conserva veios do oeste. Carvao ativo em grama, caminhavel mas sem construcao/rua pela regra de resources.json.",
+      "raioMaximo": 20,
+      "totais": { "gold_ore": 13, "iron_ore": 22, "coal": 28 },
+      "terrenoDoCarvao": "grama",
+      "jazidasDaAi": [
+        { "tipo": "gold_ore", "gx": 57, "gy": 82, "largura": 3, "altura": 2 },
+        { "tipo": "iron_ore", "gx": 63, "gy": 84, "largura": 3, "altura": 2 },
+        { "tipo": "coal", "gx": 68, "gy": 84, "largura": 3, "altura": 2 }
+      ]
+    },
+    "lajedoDaVila": {
+      "gx": 24,
+      "gy": 28,
+      "raio": 2,
+      "_doc": "I-TERRENO-LAJEDO-TRES-TILES: centro deslocado de (24,31) tres tiles ao norte por pedido do operador. Treze tiles de recurso; terreno e outros lajedos preservados."
+    },
+    "reservaDaVila": {
+      "raio": 3,
+      "terrenoPermitido": ["grama", "areia", "campoArado"],
+      "recursoPermitido": ["rock", "grapes"]
+    },
+    "_doc": "F-D3: o unico dado que tools/gerar-mapa.js le para decidir ONDE a geografia NAO entra. O jogo nao le este bloco — o gerador e autoria, o jogo carrega o mapa ja emitido. reservaDaVila.raio e a folga, em tiles de Chebyshev, em volta de CADA tile que a vila inicial ocupa (o footprint de cada predio de economy.estadoInicial mais o tile de spawnDeUnidades); dentro dela o gerador so escreve os terrenos de terrenoPermitido e so aceita os recursos de recursoPermitido. Sob o footprint em si nao entra recurso NENHUM, seja qual for recursoPermitido: o aceite 2 e sobre o tile que o predio ocupa. Na folga passa rock, e a lista diz por que: o que a folga barra e o que IMPEDE a vila de funcionar — terreno que nao se pisa e recurso que vira obstaculo (a arvore, a partir da F-T2b). Pedra ao alcance da pedreira nao e obstaculo, e materia-prima, e tirar o lajedo da vila da folga seria deixar a partida abrir sem nada que cortar. E isso que garante que a vila cabe e que o primeiro caminho existe. Ate a F-D3 a reserva era uma FAIXA: todo o quadrante noroeste ate o tile 71, 31,6% do mapa, que empurrava lago, mato e pedra para fora de qualquer zoom da abertura. A reserva era necessaria; a forma dela e que estava errada. O raio e 3 por medida, nao por gosto: com 2 sobravam dois tiles ao norte do armazem e uma pedreira (3x2) encostada por cima dele ja nao cabia — a folga tem de comportar o VIZINHO que o jogador vai plantar, nao so o predio que ja esta de pe. campoArado e grapes entraram na noite 17 (decisao do operador, 2026-09-26): a roca e o partido de cana da vila ficam na folga, numa faixa ao sul, para caberem no quadro de abertura; nenhum dos dois impede a vila — a roca se pisa e o partido nao e obstaculo. terrenoPermitido e lista porque areia se pisa e se constroi: a praia do acude pode entrar na folga, agua nao. Quem garante isso nao e a boa vontade de quem edita esta lista, e a regra de validate:data que recusa qualquer terreno de intransponivel aqui."
+  },
+  "zoom": {
+    "niveis": [0.5, 0.75, 1, 1.5, 2],
+    "inicial": 1,
+    "_doc": "Dado de RENDER, nao balanceamento: zoom nao muda regra nenhuma, nao entra em GameState e sim/ nao le este bloco. Passos discretos e crescentes. tile_px vezes o nivel e INTEIRO em todos (32, 48, 64, 96, 128), que e o que mantem a ida e volta grid<->pixel exata sem depender de sorte de ponto flutuante. O inicial e 1 porque todo roteiro de screenshot ja validado calcula a posicao do tile no canvas assumindo escala 1."
+  }
+,
+  "nevoa": {
+    "_doc": "F-TELA-NEVOA (GDD 6.5, nivel de apresentacao). Dado de RENDER, como o zoom e a camera: sim/ nao le este bloco. A camada escura por cima do mundo (abaixo dos nomes e da selecao): o tile nunca descoberto leva `alfaNaoDescoberto`, o descoberto fora da vista `alfaForaDaVista`, o visivel nada. A textura tem um pixel por tile e e esticada com filtro linear, entao a borda da vista e um degrade de um tile, e nao um degrau. PARA REVISAO: os dois alfas sao da sessao.",
+    "cor": "#000000",
+    "alfaNaoDescoberto": 1.0,
+    "alfaForaDaVista": 0.5
+  },
+  "camera": {
+    "velocidadeInicialPxPorSegundo": 640,
+    "aceleracaoPxPorSegundo2": 900,
+    "tetoPxPorSegundo": 1600,
+    "_doc": "F-D2: a navegacao por teclado. Dado de RENDER pelo mesmo motivo do zoom — camera nao muda regra nenhuma e sim/ nao le este bloco. A unidade e px de MUNDO por segundo (tile_px 64: 640 = 10 tiles/s de saida, teto 25 tiles/s, que atravessa o mapa de 128 tiles em ~5s). A cena divide pelo zoom antes de somar ao scroll: com o mapa ampliado 2x o mesmo px de mundo cobre 2 px de tela, e sem a divisao a camera parece disparar. A aceleracao so corre enquanto a tecla esta segurada; soltar volta a velocidade inicial, para o toque curto continuar sendo um passo previsivel."
+  }
+}

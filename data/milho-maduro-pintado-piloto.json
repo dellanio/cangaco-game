@@ -1,0 +1,86 @@
+{
+  "tamanho": [
+    256,
+    384
+  ],
+  "master": [
+    512,
+    768
+  ],
+  "tamanhoLogico": [
+    64,
+    96
+  ],
+  "tileBase": 64,
+  "densidade": 4,
+  "anchor": [
+    0.5,
+    1
+  ],
+  "pe": 368,
+  "altura": 328,
+  "larguraMax": 232,
+  "limiar": 128,
+  "arquivo": "sprites/resources/pintados/corn/maduro.png",
+  "arquivoMaster": "base/resources/pintados/corn/maduro/alta-resolucao-4x/presente-master-2x.png",
+  "fonte": "base/resources/pintados/corn/maduro/milho-original-1.png",
+  "geracao": "exec-6072f70d-3f33-4025-96de-1fec221d74fa",
+  "sha256Fonte": "b95fc75316a1b1f44e2335f050721036766e8c3f10ca48467e3656ca72d278a4",
+  "sha256": "281b0468e0730a09c55b67797a17ad9e92a4200c313014e438b65f9e2beba563",
+  "sha256Master": "6f7b3df1663d8674af97509542fdd754b6e81faff948f314812b9583df23b4d9",
+  "entradaNormal": {
+    "id": "corn",
+    "tipo": "recurso",
+    "footprint": [
+      1,
+      1
+    ],
+    "tamanho": [
+      64,
+      64
+    ],
+    "anchor": [
+      0.5,
+      1
+    ],
+    "estados": {
+      "presente": "sprites/resources/corn-D.png",
+      "semeado": "sprites/resources/corn-semeado-20261013.png",
+      "muda": "sprites/resources/corn-muda-20261013.png",
+      "verde": "sprites/resources/corn-verde-20261013.png"
+    },
+    "licenca": "arte propria do projeto, candidata D gerada em 2026-09-30",
+    "origem": {
+      "base": "base/resources/corn-D-master-2x.png",
+      "semente": null,
+      "nota": "Candidato D derivado de candidatos/D/corn-tile/generation-01-raw.png; milho maduro no tile.",
+      "crescimento": "base/corn/crescimento/derivacao.json"
+    }
+  },
+  "normais": {
+    "presente": {
+      "arquivo": "sprites/resources/corn-D.png",
+      "sha256": "314698f28a415368306d3a7ab7f919078acb6ce6a64787c49c72d9520b48e8be"
+    },
+    "semeado": {
+      "arquivo": "sprites/resources/corn-semeado-20261013.png",
+      "sha256": "d1823b9b15d0e08a15d87ad9c2982104b80fc8c582e9f4966c7ab21a970a66e1"
+    },
+    "muda": {
+      "arquivo": "sprites/resources/corn-muda-20261013.png",
+      "sha256": "12670547ce56085b1a63fac1495a1f4ff4a79919bb819d6469a15e04fb0598a0"
+    },
+    "verde": {
+      "arquivo": "sprites/resources/corn-verde-20261013.png",
+      "sha256": "cfc62405ba2e2f5f322f28c5bd8d8292285b2f1ac6bf762b47b902d3294a9f75"
+    }
+  },
+  "anterior2x": {
+    "arquivo": "sprites/resources/pintados/corn/maduro-2x.png",
+    "sha256": "b14001e9a04f86a32bb40c16a2bbc872256171212a049a27ab4c9dd350a3b06d",
+    "tamanho": [
+      128,
+      192
+    ]
+  }
+}

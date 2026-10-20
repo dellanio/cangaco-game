@@ -1,0 +1,25 @@
+{
+  "_doc": "Piloto opt-in: recortes das pranchas, nao animacoes completas. Os numeros sao de tela. Sem nova geracao.",
+  "direcoes": ["s", "so", "o", "no", "n", "ne", "l", "se"],
+  "alfaDoRecorte": 128,
+  "pe": 90,
+  "porLinha": 8,
+  "unidades": {
+    "serf": {
+      "arquivo": "serf-prancha.png",
+      "geracao": "exec-07db4cba-85d4-4392-b0fe-bb5d09376168",
+      "sha256": "8d4b113b8f3caaba683abf93a90e0e916c3f72426748cc5f6f8a8970ce0a7325",
+      "tamanho": [64, 96], "alturaEmPe": 73,
+      "linhas": [[26, 228], [239, 436], [449, 665], [688, 906]],
+      "poses": {"parado": [0,0,0,0], "andar": [1,1,1,1,1,1,1,1], "carregando": [2,2,2,2,3,3,3,3]}
+    },
+    "laborer": {
+      "arquivo": "builder-prancha.png",
+      "geracao": "exec-85f4d568-e10e-4492-af1a-495a96905d95",
+      "sha256": "a5c7571d853b698cee26f430fbe1c2f10d1ed2c4ec7dee9749cc3e039f96f393",
+      "tamanho": [96, 96], "alturaEmPe": 81,
+      "linhas": [[18, 222], [237, 436], [443, 671], [686, 866]],
+      "poses": {"parado": [0,0,0,0], "andar": [1,1,1,1,1,1,1,1], "trabalhar": [2,2,2,3,3,3,3,2], "martelar": [2,2,2,3,3,3,3,2], "assentar": [2,2,2,3,3,3,3,2], "arar": [2,2,2,3,3,3,3,2]}
+    }
+  }
+}

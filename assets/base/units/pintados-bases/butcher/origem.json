@@ -1,0 +1,15 @@
+{
+  "id": "butcher",
+  "usaChapeu": false,
+  "base": "base/units/pintados-bases/butcher/original.png",
+  "sha256": "fc1911786101678327f810ed3471858336f92391f95d23c8208df707d32f24dc",
+  "derivado": "sprites/units/pintados-bases/butcher/base.png",
+  "sha256Derivado": "9bf5b1168ba231a5d1f7b35a4137b319ae096e92775876490c87008c3f05ee19",
+  "atlasNormal": "sprites/units/butcher/butcher.json",
+  "sha256AtlasNormal": "11c3b87387eb9316b7895e84926958dcff307b5e693410262d29215dbbbc8c40",
+  "pngNormal": "sprites/units/butcher/butcher.png",
+  "sha256PngNormal": "a7e1370312fe718f63769acd4f5651ff2f5457701e67c49fc3db95e910de4306",
+  "aprovacao": "Operador em 2026-10-18; somente bases de repouso",
+  "origemExterna": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\2026-10-piloto-pintado\\identidades-20261018\\butcher\\original-1.png",
+  "tentativa": 1
+}

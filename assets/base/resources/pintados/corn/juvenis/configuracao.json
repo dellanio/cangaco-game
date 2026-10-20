@@ -1,0 +1,29 @@
+{
+  "pe": 248,
+  "estados": {
+    "verde": {
+      "altura": 176,
+      "larguraMax": 224,
+      "fonte": "verde-original-1.png"
+    },
+    "semeado": {
+      "altura": 40,
+      "larguraMax": 224,
+      "fonte": "semeado-original-1.png"
+    },
+    "muda": {
+      "altura": 96,
+      "larguraMax": 224,
+      "fonte": "muda-original-2.png"
+    }
+  },
+  "regiaoDaRaizInferior": 0.08,
+  "tamanho": [
+    256,
+    256
+  ],
+  "anchor": [
+    0.5,
+    1
+  ]
+}

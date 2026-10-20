@@ -1,0 +1,32 @@
+{
+  "assets": [
+    {
+      "tipo": "recurso",
+      "footprint": [
+        1,
+        1
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "origem": {
+        "nota": "I-ARTE-CARVAO-NO-CHAO-PINTADO: tres materiais nativos de abundancia, nao sprites de volume; amostragem continua de4x4tiles. Fontes/prompts/ids/hashes por estado junto as bases.",
+        "semente": null,
+        "base": "base/resources/pintados/coal/presente-original-1.png"
+      },
+      "id": "coal",
+      "estados": {
+        "remanescente": "sprites/resources/pintados/coal/remanescente.png",
+        "presente": "sprites/resources/pintados/coal/presente.png",
+        "reduzido": "sprites/resources/pintados/coal/reduzido.png"
+      },
+      "licenca": "Arte original gerada por OpenAI image_gen para o projeto, 2026-10-19",
+      "tamanho": [
+        512,
+        512
+      ]
+    }
+  ],
+  "versao": 1
+}

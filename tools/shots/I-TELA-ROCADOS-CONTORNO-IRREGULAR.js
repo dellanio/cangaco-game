@@ -1,0 +1,23 @@
+'use strict';
+const fs=require('node:fs');const{URL}=require('node:url');const{retanguloDoCanvas}=require('./_canvas');const terreno=require('../../data/terrain.json');
+async function roteiro({page,estado,capturar,afirmar}){
+ const dir=process.env.CANGACO_EVIDENCIA_DIR??'test-output',save=fs.readFileSync(dir+'/previa-correcoes.save.txt','utf8'),rows=[];
+ await page.addInitScript(s=>window.localStorage.setItem('cangaco:partida',window.sessionStorage.getItem('borda-fixture')??s),save);
+ const abrir=async pintado=>{await page.goto(new URL('/?gaveta=1&pausado&semNevoa'+(pintado?'&arte=pintada&depuracao=serf,laborer&previaCorrecoes=1':''),page.url()).href);await page.waitForFunction(()=>window.__cangaco?.pronto);};
+ await abrir(true);let s=await estado();afirmar(s.bordasDosRocados.ativo,'bordas ativas no pintado');afirmar(s.bordasDosRocados.montagens===1,'atlas montado uma vez');afirmar(Math.max(...s.bordasDosRocados.perfilN)-Math.min(...s.bordasDosRocados.perfilN)>=2,'alfa real tem contorno irregular');afirmar(s.bordasDosRocados.atlas.every(n=>n<2048),'atlas compacto');
+ afirmar(s.bordasDosRocados.camposIniciaisComSolo>=10,'milho inicial tem solo sob borda');afirmar(s.bordasDosRocados.camposIniciaisComSolo===s.bordasDosRocados.codigosIniciaisPreservados,'codigos do terreno preservados');
+ const todos=Object.entries(s.coresDoChaoDaRoca);afirmar(todos.some(([,v])=>v.indice<=4)&&todos.some(([,v])=>v.indice>4),'ambas culturas presentes');afirmar(todos.some(([,v])=>v.mascara!==15&&v.indiceAtlas>8),'tiles reais usam bordas do atlas');
+ const contador=s.bordasDosRocados.tilesAlterados;
+ const zoom=async(z,centro)=>{const c=await retanguloDoCanvas(page);await page.mouse.move(c.left+c.width/2,c.top+c.height/2);for(let i=0;i<14&&(await estado()).camera.zoom!==z;i++){await page.mouse.wheel(0,(await estado()).camera.zoom>z?200:-200);await page.waitForTimeout(70);}afirmar((await estado()).camera.zoom===z,'zoom '+z);await page.evaluate(p=>window.__cangaco.fixarCamera(p),{scrollX:centro[0]*terreno.tile_px-c.width/2,scrollY:centro[1]*terreno.tile_px-c.height/2});await page.mouse.move(c.left-5,c.top+10);await page.waitForTimeout(100);};
+ for(const cultura of ['milho','cana']){
+  const tiles=todos.filter(([k,v])=>{const[x,y]=k.split(',').map(Number);return (cultura==='milho'?v.indice>4:v.indice<=4)&&x>=26&&x<=38&&y>=35&&y<=36;}).map(([k])=>k.split(',').map(Number));afirmar(tiles.length>=6,'grupo real proximo da vila '+cultura);const centro=[tiles.reduce((a,p)=>a+p[0]+.5,0)/tiles.length,tiles.reduce((a,p)=>a+p[1]+.5,0)/tiles.length];
+  for(const z of [2,1,.5]){await zoom(z,centro);s=await estado();afirmar(s.bordasDosRocados.tilesAlterados===contador,'camera nao recompoe '+cultura+z);const c=await retanguloDoCanvas(page),vw=c.width/z,vh=c.height/z;afirmar(tiles.some(([x,y])=>Math.abs((x+.5)*terreno.tile_px-(s.camera.scrollX+c.width/2))<=vw/2&&Math.abs((y+.5)*terreno.tile_px-(s.camera.scrollY+c.height/2))<=vh/2),'rocado alvo dentro da vista '+cultura+z);rows.push({cultura,zoom:z,bordas:s.bordasDosRocados});await capturar(cultura+'-zoom-'+z);}
+ }
+ await page.click('[data-ferramenta="estrada"]');await page.waitForTimeout(120);s=await estado();afirmar(s.bordasDosRocados.tilesAlterados===contador,'Rua nao refaz bordas');afirmar(s.bordasDosRocados.montagens===1,'Rua nao recria atlas');await capturar('rua-sem-refazer-chao');await page.keyboard.press('Escape');
+ const tick=s.tick;await page.keyboard.press('p');await page.waitForFunction(t=>window.__cangaco.tick>t,tick);await page.keyboard.press('p');afirmar((await estado()).tick>tick,'passo real despausado');
+ let mascaraAntes;
+ for(const fase of ['antes','depois']){await page.evaluate(s=>window.sessionStorage.setItem('borda-fixture',s),fs.readFileSync(dir+'/borda-'+fase+'-step.save.txt','utf8'));await abrir(true);await zoom(2,[30.5,35.5]);const t=(await estado()).coresDoChaoDaRoca['30,35'];afirmar(Boolean(t),'vizinho desenhado '+fase);if(fase==='antes'){mascaraAntes=t.mascara;afirmar((t.mascara&2)===0,'vizinho sem contato antes do step');}else{afirmar((t.mascara&2)===2&&t.mascara!==mascaraAntes,'vizinho perde borda interna apos step');afirmar(Boolean((await estado()).coresDoChaoDaRoca['31,35']),'tile criado pelo step desenhado');}await capturar('milho-'+fase+'-adicao-real');}
+ await abrir(false);s=await estado();afirmar(!s.bordasDosRocados.ativo,'normal conserva desenho anterior');afirmar(Object.values(s.coresDoChaoDaRoca).every(t=>t.indiceAtlas===t.indice),'normal conserva indices originais');await capturar('controle-normal');
+ fs.writeFileSync(dir+'/rocados-contorno-irregular-no-jogo.json',JSON.stringify({rows,contador,tickAntes:tick,tickDepois:(await estado()).tick},null,2));
+}
+module.exports={roteiro};

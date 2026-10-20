@@ -1,0 +1,12 @@
+{
+  "status": "pendente medir e revisar; limite completo esgotado",
+  "referencia": "completo-original-1.png",
+  "aceite": "ba0c056",
+  "ferramenta": "OpenAI image_gen nativo",
+  "limite": 2,
+  "tentativa": 2,
+  "fonte": "completo-original-2.png",
+  "estado": "completo",
+  "sha256": "1aabfe365218f47ec635501da97fb96918040b8c20f217898aa469ed93253198",
+  "id": "exec-10e84ecb-b411-454e-bfd2-ad62f9568609"
+}

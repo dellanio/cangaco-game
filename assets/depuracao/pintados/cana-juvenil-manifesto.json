@@ -1,0 +1,45 @@
+{
+  "assets": [
+    {
+      "anchor": [
+        0.5,
+        1
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "tipo": "recurso",
+      "licenca": "Arte original gerada para o projeto com OpenAI ImageGen em 2026-10-19",
+      "origem": {
+        "nota": "Cana-de-acucar juvenil; estados adicionais somente no pilotoDEV,normal e adulta preservados",
+        "base": "base/resources/pintados/grapes/juvenis/semeado-original-1.png",
+        "estados": {
+          "verde": {
+            "geracao": "exec-bdcbd812-f5fe-4b59-9f3e-8e3735c69ea3",
+            "base": "base/resources/pintados/grapes/juvenis/verde-original-1.png"
+          },
+          "muda": {
+            "geracao": "exec-fa729486-a360-42dd-a689-1519381bbb56",
+            "base": "base/resources/pintados/grapes/juvenis/muda-original-2.png"
+          },
+          "semeado": {
+            "geracao": "exec-9908a9f1-c695-46d2-abd6-23c6572ec433",
+            "base": "base/resources/pintados/grapes/juvenis/semeado-original-1.png"
+          }
+        }
+      },
+      "id": "grapes",
+      "tamanho": [
+        256,
+        256
+      ],
+      "estados": {
+        "verde": "sprites/resources/pintados/grapes/juvenis/verde.png",
+        "muda": "sprites/resources/pintados/grapes/juvenis/muda.png",
+        "semeado": "sprites/resources/pintados/grapes/juvenis/semeado.png"
+      }
+    }
+  ],
+  "versao": 1
+}

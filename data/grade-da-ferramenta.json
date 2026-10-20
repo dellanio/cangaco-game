@@ -1,0 +1,6 @@
+{
+  "linha": { "largura": 1, "cor": "#ede3d0", "alfa": 0.16 },
+  "profundidade": 0.25,
+  "normal": { "repouso": 0.35, "ferramenta": 1 },
+  "pintado": { "repouso": 0, "ferramenta": 0 }
+}

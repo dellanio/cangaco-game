@@ -1,0 +1,288 @@
+{
+  "mapId": "sertao-128",
+  "mapSha256": "31f18292291ed1bff2770a7073f5602cc4475e68a5a95c1105d75a99ef0a0a14",
+  "resourceRulesSha256": "424279756260dc786d3c929cd84e5182d2083aeff184f940e0a15a64a437fe06",
+  "normalManifestSha256": "db28c2829c3639b24d8554beffcc94c7752f15a080974558ae104a15e102efe3",
+  "scope": "Auditoria de dados,nao prova screenshot ou nova arte aplicada",
+  "coverage": {
+    "gold_ore": {
+      "total": 13,
+      "configuredPaintedWest": 2,
+      "tiles": [
+        "13,37",
+        "13,38"
+      ],
+      "uncovered": [
+        [
+          93,
+          98
+        ],
+        [
+          90,
+          97
+        ],
+        [
+          89,
+          97
+        ],
+        [
+          88,
+          96
+        ],
+        [
+          87,
+          96
+        ],
+        [
+          57,
+          82
+        ],
+        [
+          58,
+          82
+        ],
+        [
+          59,
+          82
+        ],
+        [
+          57,
+          83
+        ],
+        [
+          58,
+          83
+        ],
+        [
+          59,
+          83
+        ]
+      ]
+    },
+    "iron_ore": {
+      "total": 22,
+      "configuredPaintedWest": 2,
+      "tiles": [
+        "13,35",
+        "13,36"
+      ],
+      "uncovered": [
+        [
+          88,
+          87
+        ],
+        [
+          88,
+          86
+        ],
+        [
+          88,
+          85
+        ],
+        [
+          88,
+          84
+        ],
+        [
+          88,
+          88
+        ],
+        [
+          89,
+          84
+        ],
+        [
+          88,
+          89
+        ],
+        [
+          90,
+          84
+        ],
+        [
+          88,
+          90
+        ],
+        [
+          91,
+          84
+        ],
+        [
+          112,
+          100
+        ],
+        [
+          111,
+          99
+        ],
+        [
+          108,
+          98
+        ],
+        [
+          109,
+          98
+        ],
+        [
+          63,
+          84
+        ],
+        [
+          64,
+          84
+        ],
+        [
+          65,
+          84
+        ],
+        [
+          63,
+          85
+        ],
+        [
+          64,
+          85
+        ],
+        [
+          65,
+          85
+        ]
+      ]
+    }
+  },
+  "regions": [
+    {
+      "id": "ouro-fora-montanhas",
+      "bounds": [
+        87,
+        96,
+        7,
+        3
+      ],
+      "ores": [
+        [
+          93,
+          98
+        ],
+        [
+          90,
+          97
+        ],
+        [
+          89,
+          97
+        ],
+        [
+          88,
+          96
+        ],
+        [
+          87,
+          96
+        ]
+      ],
+      "rock": [
+        [
+          89,
+          96
+        ],
+        [
+          88,
+          97
+        ],
+        [
+          91,
+          97
+        ],
+        [
+          92,
+          97
+        ],
+        [
+          90,
+          98
+        ],
+        [
+          91,
+          98
+        ],
+        [
+          92,
+          98
+        ]
+      ],
+      "otherResources": {},
+      "rows": [
+        "rrrmmmm",
+        "grrrrrm",
+        "gggrrrr"
+      ]
+    },
+    {
+      "id": "ferro-fora-montanhas",
+      "bounds": [
+        108,
+        98,
+        5,
+        3
+      ],
+      "ores": [
+        [
+          112,
+          100
+        ],
+        [
+          111,
+          99
+        ],
+        [
+          108,
+          98
+        ],
+        [
+          109,
+          98
+        ]
+      ],
+      "rock": [
+        [
+          110,
+          98
+        ],
+        [
+          111,
+          98
+        ],
+        [
+          109,
+          99
+        ],
+        [
+          110,
+          99
+        ],
+        [
+          112,
+          99
+        ],
+        [
+          111,
+          100
+        ]
+      ],
+      "otherResources": {},
+      "rows": [
+        "rrrrg",
+        "mrrrr",
+        "mmmrr"
+      ]
+    }
+  ],
+  "rockRule": {
+    "regime": "nunca",
+    "bloqueiaPasso": true,
+    "bloqueiaConstrucao": true,
+    "rendimentoPorTile": 15
+  },
+  "limite": "Corpo permanente cobrindo estas regioes nao substitui extraçao localizada dos rock intercalados. Sao cinco ouros+sete rock e quatro ferros+seis rock. Sem mudar mapa/sim/PNG/manifesto."
+}

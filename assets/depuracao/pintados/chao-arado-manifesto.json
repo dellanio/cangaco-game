@@ -1,0 +1,33 @@
+{
+  "versao": 1,
+  "assets": [
+    {
+      "id": "campoArado",
+      "tipo": "terreno",
+      "footprint": [
+        1,
+        1
+      ],
+      "tamanho": [
+        64,
+        64
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "estados": {
+        "padrao": "sprites/terrain/pintados/chao-arado/padrao.png",
+        "v1": "sprites/terrain/pintados/chao-arado/v1.png",
+        "v2": "sprites/terrain/pintados/chao-arado/v2.png",
+        "v3": "sprites/terrain/pintados/chao-arado/v3.png"
+      },
+      "licenca": "Arte original do projeto gerada com OpenAI ImageGen em 2026-10-18",
+      "origem": {
+        "base": "base/terrain/pintados/chao-arado/arado-original-1.png",
+        "geracao": "exec-69945a3f-3472-4902-b8e9-9866900fad5e",
+        "nota": "Terra arada pintada; variantes por espelhos, sem pintura por script."
+      }
+    }
+  ]
+}

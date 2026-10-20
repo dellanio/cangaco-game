@@ -1,0 +1,35 @@
+{
+  "attempt": "2",
+  "sha256Source": "f078b9e07a3c7c71432e8e9a24d6b26dfb11b9e188e5bb2808280e1e85605053",
+  "source": [
+    1182,
+    1330
+  ],
+  "box": {
+    "x": 11,
+    "y": 36,
+    "w": 1162,
+    "h": 1270
+  },
+  "all": {
+    "x": 0,
+    "y": 33,
+    "w": 1182,
+    "h": 1279
+  },
+  "visits": 36894,
+  "feasible": 4,
+  "best": {
+    "score": 39,
+    "s": 0.7469879518072289,
+    "tx": 33.7831325301205,
+    "ty": 80.43373493975912,
+    "width": 868,
+    "foot": 1056,
+    "covered": 39,
+    "uncovered": [],
+    "hit": [],
+    "sourceHeight": 948.6746987951807
+  },
+  "method": "bounded search of uniform scale and rigid registration only; no repaint/mask/deformation"
+}

@@ -1,0 +1,531 @@
+{
+  "versao": 1,
+  "experimental": true,
+  "assets": [
+    {
+      "id": "pedreira",
+      "tipo": "interface",
+      "footprint": [
+        3,
+        2
+      ],
+      "tamanho": [
+        192,
+        176
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "estados": {
+        "previa": "sprites/previas/correcoes/pedreira.png"
+      },
+      "licenca": "Arte original OpenAI image_gen, uso autorizado pelo operador; candidata experimental",
+      "origem": {
+        "base": "base/previas/correcoes/pedreira-original.png",
+        "semente": null,
+        "nota": "Candidata autorizada para avaliacao, sem aprovacao final; hashes em previa-correcoes-pintadas.json"
+      }
+    },
+    {
+      "id": "campoCana-padrao",
+      "tipo": "interface",
+      "footprint": [
+        1,
+        1
+      ],
+      "tamanho": [
+        64,
+        64
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "estados": {
+        "previa": "sprites/previas/correcoes/campoCana-padrao.png"
+      },
+      "licenca": "Arte original OpenAI image_gen, uso autorizado pelo operador; candidata experimental",
+      "origem": {
+        "base": "base/previas/correcoes/campoCana-padrao-original.png",
+        "semente": null,
+        "nota": "Candidata autorizada para avaliacao, sem aprovacao final; hashes em previa-correcoes-pintadas.json"
+      }
+    },
+    {
+      "id": "campoCana-v1",
+      "tipo": "interface",
+      "footprint": [
+        1,
+        1
+      ],
+      "tamanho": [
+        64,
+        64
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "estados": {
+        "previa": "sprites/previas/correcoes/campoCana-v1.png"
+      },
+      "licenca": "Arte original OpenAI image_gen, uso autorizado pelo operador; candidata experimental",
+      "origem": {
+        "base": "base/previas/correcoes/campoCana-v1-original.png",
+        "semente": null,
+        "nota": "Candidata autorizada para avaliacao, sem aprovacao final; hashes em previa-correcoes-pintadas.json"
+      }
+    },
+    {
+      "id": "campoCana-v2",
+      "tipo": "interface",
+      "footprint": [
+        1,
+        1
+      ],
+      "tamanho": [
+        64,
+        64
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "estados": {
+        "previa": "sprites/previas/correcoes/campoCana-v2.png"
+      },
+      "licenca": "Arte original OpenAI image_gen, uso autorizado pelo operador; candidata experimental",
+      "origem": {
+        "base": "base/previas/correcoes/campoCana-v2-original.png",
+        "semente": null,
+        "nota": "Candidata autorizada para avaliacao, sem aprovacao final; hashes em previa-correcoes-pintadas.json"
+      }
+    },
+    {
+      "id": "campoCana-v3",
+      "tipo": "interface",
+      "footprint": [
+        1,
+        1
+      ],
+      "tamanho": [
+        64,
+        64
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "estados": {
+        "previa": "sprites/previas/correcoes/campoCana-v3.png"
+      },
+      "licenca": "Arte original OpenAI image_gen, uso autorizado pelo operador; candidata experimental",
+      "origem": {
+        "base": "base/previas/correcoes/campoCana-v3-original.png",
+        "semente": null,
+        "nota": "Candidata autorizada para avaliacao, sem aprovacao final; hashes em previa-correcoes-pintadas.json"
+      }
+    },
+    {
+      "id": "lajedo-0",
+      "tipo": "interface",
+      "footprint": [
+        1,
+        1
+      ],
+      "tamanho": [
+        256,
+        320
+      ],
+      "anchor": [
+        0.5,
+        0.98125
+      ],
+      "estados": {
+        "previa": "sprites/previas/correcoes/lajedo-0.png"
+      },
+      "licenca": "Arte original OpenAI image_gen, uso autorizado pelo operador; candidata experimental",
+      "origem": {
+        "base": "base/previas/correcoes/lajedo-0-original.png",
+        "semente": null,
+        "nota": "Candidata autorizada para avaliacao, sem aprovacao final; hashes em previa-correcoes-pintadas.json"
+      }
+    },
+    {
+      "id": "lajedo-1",
+      "tipo": "interface",
+      "footprint": [
+        1,
+        1
+      ],
+      "tamanho": [
+        256,
+        320
+      ],
+      "anchor": [
+        0.5,
+        0.98125
+      ],
+      "estados": {
+        "previa": "sprites/previas/correcoes/lajedo-1.png"
+      },
+      "licenca": "Arte original OpenAI image_gen, uso autorizado pelo operador; candidata experimental",
+      "origem": {
+        "base": "base/previas/correcoes/lajedo-1-original.png",
+        "semente": null,
+        "nota": "Candidata autorizada para avaliacao, sem aprovacao final; hashes em previa-correcoes-pintadas.json"
+      }
+    },
+    {
+      "id": "lajedo-2",
+      "tipo": "interface",
+      "footprint": [
+        1,
+        1
+      ],
+      "tamanho": [
+        256,
+        320
+      ],
+      "anchor": [
+        0.5,
+        0.98125
+      ],
+      "estados": {
+        "previa": "sprites/previas/correcoes/lajedo-2.png"
+      },
+      "licenca": "Arte original OpenAI image_gen, uso autorizado pelo operador; candidata experimental",
+      "origem": {
+        "base": "base/previas/correcoes/lajedo-2-original.png",
+        "semente": null,
+        "nota": "Candidata autorizada para avaliacao, sem aprovacao final; hashes em previa-correcoes-pintadas.json"
+      }
+    },
+    {
+      "id": "lajedo-3",
+      "tipo": "interface",
+      "footprint": [
+        1,
+        1
+      ],
+      "tamanho": [
+        256,
+        320
+      ],
+      "anchor": [
+        0.5,
+        0.98125
+      ],
+      "estados": {
+        "previa": "sprites/previas/correcoes/lajedo-3.png"
+      },
+      "licenca": "Arte original OpenAI image_gen, uso autorizado pelo operador; candidata experimental",
+      "origem": {
+        "base": "base/previas/correcoes/lajedo-3-original.png",
+        "semente": null,
+        "nota": "Candidata autorizada para avaliacao, sem aprovacao final; hashes em previa-correcoes-pintadas.json"
+      }
+    },
+    {
+      "id": "lajedo-4",
+      "tipo": "interface",
+      "footprint": [
+        1,
+        1
+      ],
+      "tamanho": [
+        256,
+        320
+      ],
+      "anchor": [
+        0.5,
+        0.98125
+      ],
+      "estados": {
+        "previa": "sprites/previas/correcoes/lajedo-4.png"
+      },
+      "licenca": "Arte original OpenAI image_gen, uso autorizado pelo operador; candidata experimental",
+      "origem": {
+        "base": "base/previas/correcoes/lajedo-4-original.png",
+        "semente": null,
+        "nota": "Candidata autorizada para avaliacao, sem aprovacao final; hashes em previa-correcoes-pintadas.json"
+      }
+    },
+    {
+      "id": "lajedo-5",
+      "tipo": "interface",
+      "footprint": [
+        1,
+        1
+      ],
+      "tamanho": [
+        256,
+        320
+      ],
+      "anchor": [
+        0.5,
+        0.98125
+      ],
+      "estados": {
+        "previa": "sprites/previas/correcoes/lajedo-5.png"
+      },
+      "licenca": "Arte original OpenAI image_gen, uso autorizado pelo operador; candidata experimental",
+      "origem": {
+        "base": "base/previas/correcoes/lajedo-5-original.png",
+        "semente": null,
+        "nota": "Candidata autorizada para avaliacao, sem aprovacao final; hashes em previa-correcoes-pintadas.json"
+      }
+    },
+    {
+      "id": "lajedo-6",
+      "tipo": "interface",
+      "footprint": [
+        1,
+        1
+      ],
+      "tamanho": [
+        256,
+        320
+      ],
+      "anchor": [
+        0.5,
+        0.98125
+      ],
+      "estados": {
+        "previa": "sprites/previas/correcoes/lajedo-6.png"
+      },
+      "licenca": "Arte original OpenAI image_gen, uso autorizado pelo operador; candidata experimental",
+      "origem": {
+        "base": "base/previas/correcoes/lajedo-6-original.png",
+        "semente": null,
+        "nota": "Candidata autorizada para avaliacao, sem aprovacao final; hashes em previa-correcoes-pintadas.json"
+      }
+    },
+    {
+      "id": "lajedo-7",
+      "tipo": "interface",
+      "footprint": [
+        1,
+        1
+      ],
+      "tamanho": [
+        256,
+        320
+      ],
+      "anchor": [
+        0.5,
+        0.98125
+      ],
+      "estados": {
+        "previa": "sprites/previas/correcoes/lajedo-7.png"
+      },
+      "licenca": "Arte original OpenAI image_gen, uso autorizado pelo operador; candidata experimental",
+      "origem": {
+        "base": "base/previas/correcoes/lajedo-7-original.png",
+        "semente": null,
+        "nota": "Candidata autorizada para avaliacao, sem aprovacao final; hashes em previa-correcoes-pintadas.json"
+      }
+    },
+    {
+      "id": "lajedo-8",
+      "tipo": "interface",
+      "footprint": [
+        1,
+        1
+      ],
+      "tamanho": [
+        256,
+        320
+      ],
+      "anchor": [
+        0.5,
+        0.98125
+      ],
+      "estados": {
+        "previa": "sprites/previas/correcoes/lajedo-8.png"
+      },
+      "licenca": "Arte original OpenAI image_gen, uso autorizado pelo operador; candidata experimental",
+      "origem": {
+        "base": "base/previas/correcoes/lajedo-8-original.png",
+        "semente": null,
+        "nota": "Candidata autorizada para avaliacao, sem aprovacao final; hashes em previa-correcoes-pintadas.json"
+      }
+    },
+    {
+      "id": "lajedo-9",
+      "tipo": "interface",
+      "footprint": [
+        1,
+        1
+      ],
+      "tamanho": [
+        256,
+        320
+      ],
+      "anchor": [
+        0.5,
+        0.98125
+      ],
+      "estados": {
+        "previa": "sprites/previas/correcoes/lajedo-9.png"
+      },
+      "licenca": "Arte original OpenAI image_gen, uso autorizado pelo operador; candidata experimental",
+      "origem": {
+        "base": "base/previas/correcoes/lajedo-9-original.png",
+        "semente": null,
+        "nota": "Candidata autorizada para avaliacao, sem aprovacao final; hashes em previa-correcoes-pintadas.json"
+      }
+    },
+    {
+      "id": "lajedo-10",
+      "tipo": "interface",
+      "footprint": [
+        1,
+        1
+      ],
+      "tamanho": [
+        256,
+        320
+      ],
+      "anchor": [
+        0.5,
+        0.98125
+      ],
+      "estados": {
+        "previa": "sprites/previas/correcoes/lajedo-10.png"
+      },
+      "licenca": "Arte original OpenAI image_gen, uso autorizado pelo operador; candidata experimental",
+      "origem": {
+        "base": "base/previas/correcoes/lajedo-10-original.png",
+        "semente": null,
+        "nota": "Candidata autorizada para avaliacao, sem aprovacao final; hashes em previa-correcoes-pintadas.json"
+      }
+    },
+    {
+      "id": "lajedo-11",
+      "tipo": "interface",
+      "footprint": [
+        1,
+        1
+      ],
+      "tamanho": [
+        256,
+        320
+      ],
+      "anchor": [
+        0.5,
+        0.98125
+      ],
+      "estados": {
+        "previa": "sprites/previas/correcoes/lajedo-11.png"
+      },
+      "licenca": "Arte original OpenAI image_gen, uso autorizado pelo operador; candidata experimental",
+      "origem": {
+        "base": "base/previas/correcoes/lajedo-11-original.png",
+        "semente": null,
+        "nota": "Candidata autorizada para avaliacao, sem aprovacao final; hashes em previa-correcoes-pintadas.json"
+      }
+    },
+    {
+      "id": "lajedo-12",
+      "tipo": "interface",
+      "footprint": [
+        1,
+        1
+      ],
+      "tamanho": [
+        256,
+        320
+      ],
+      "anchor": [
+        0.5,
+        0.98125
+      ],
+      "estados": {
+        "previa": "sprites/previas/correcoes/lajedo-12.png"
+      },
+      "licenca": "Arte original OpenAI image_gen, uso autorizado pelo operador; candidata experimental",
+      "origem": {
+        "base": "base/previas/correcoes/lajedo-12-original.png",
+        "semente": null,
+        "nota": "Candidata autorizada para avaliacao, sem aprovacao final; hashes em previa-correcoes-pintadas.json"
+      }
+    },
+    {
+      "id": "ouro-central",
+      "tipo": "interface",
+      "footprint": [
+        3,
+        2
+      ],
+      "tamanho": [
+        512,
+        576
+      ],
+      "anchor": [
+        0.5,
+        0.9444444444444444
+      ],
+      "estados": {
+        "previa": "sprites/previas/correcoes/ouro-central.png"
+      },
+      "licenca": "Arte original OpenAI image_gen, uso autorizado pelo operador; candidata experimental",
+      "origem": {
+        "base": "base/previas/correcoes/ouro-central-original.png",
+        "semente": null,
+        "nota": "Candidata autorizada para avaliacao, sem aprovacao final; hashes em previa-correcoes-pintadas.json"
+      }
+    },
+    {
+      "id": "ferro-central",
+      "tipo": "interface",
+      "footprint": [
+        3,
+        2
+      ],
+      "tamanho": [
+        512,
+        576
+      ],
+      "anchor": [
+        0.5,
+        0.9444444444444444
+      ],
+      "estados": {
+        "previa": "sprites/previas/correcoes/ferro-central.png"
+      },
+      "licenca": "Arte original OpenAI image_gen, uso autorizado pelo operador; candidata experimental",
+      "origem": {
+        "base": "base/previas/correcoes/ferro-central-original.png",
+        "semente": null,
+        "nota": "Candidata autorizada para avaliacao, sem aprovacao final; hashes em previa-correcoes-pintadas.json"
+      }
+    },
+    {
+      "id": "serra-principal",
+      "tipo": "interface",
+      "footprint": [
+        32,
+        36
+      ],
+      "tamanho": [
+        1134,
+        1387
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "estados": {
+        "previa": "sprites/previas/correcoes/serra-principal.png"
+      },
+      "licenca": "Arte original OpenAI image_gen, uso autorizado pelo operador; candidata experimental",
+      "origem": {
+        "base": "base/previas/correcoes/serra-principal-original.png",
+        "semente": null,
+        "nota": "Candidata autorizada para avaliacao, sem aprovacao final; hashes em previa-correcoes-pintadas.json"
+      }
+    }
+  ]
+}

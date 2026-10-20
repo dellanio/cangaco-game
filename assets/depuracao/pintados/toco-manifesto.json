@@ -1,0 +1,30 @@
+{
+  "versao": 1,
+  "assets": [
+    {
+      "id": "tree_stump",
+      "tipo": "trabalho",
+      "footprint": [
+        1,
+        1
+      ],
+      "tamanho": [
+        128,
+        128
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "estados": {
+        "toco_1": "sprites/vegetation/pintados/tree-stump/toco-2x.png"
+      },
+      "licenca": "Arte original OpenAI gerada a pedido do operador em 2026-10-18; sem assets de 1998",
+      "origem": {
+        "base": "base/vegetation/pintados/tree-stump/original-1.png",
+        "semente": null,
+        "nota": "exec-06a9a5f7-7d0c-4f3e-80a9-e13e649194ee; toco pintado; consumidor apenas no piloto DEV"
+      }
+    }
+  ]
+}

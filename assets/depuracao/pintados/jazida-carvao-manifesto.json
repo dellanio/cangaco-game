@@ -1,0 +1,54 @@
+{
+  "versao": 1,
+  "assets": [
+    {
+      "id": "coal_mine",
+      "tipo": "predio",
+      "origem": {
+        "base": "base/buildings/pintados/coal_mine/completo-original-2.png",
+        "semente": null,
+        "nota": "I-ARTE-JAZIDA-CARVAO-PINTADA:par completo/madeira com zonas proprias medidas;fontes,prompts,ids e hashes por estado junto as bases;nao altera simulacao."
+      },
+      "ancoras": {
+        "trabalho": {
+          "area": [
+            0.15625,
+            0.6363636363636364,
+            0.2708333333333333,
+            0.75
+          ]
+        },
+        "bandeira": [
+          0.46875,
+          0.19318181818181818
+        ],
+        "estoque": {
+          "entrada": [],
+          "saida": [
+            [
+              0.8072916666666666,
+              0.9090909090909091
+            ]
+          ]
+        }
+      },
+      "footprint": [
+        3,
+        2
+      ],
+      "estados": {
+        "completo": "sprites/buildings/pintados/coal_mine/completo.png",
+        "madeira": "sprites/buildings/pintados/coal_mine/madeira.png"
+      },
+      "tamanho": [
+        192,
+        176
+      ],
+      "licenca": "Arte original OpenAI image_gen para Pianco,2026-10-19",
+      "anchor": [
+        0.5,
+        0.9715909090909091
+      ]
+    }
+  ]
+}
