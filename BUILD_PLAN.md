@@ -11097,3 +11097,25 @@ feature do gatilho confere esta lista antes.
 ### I-ARTE-UNIDADES-PINTADAS-COMPLETAS — redesenho dos trabalhadores e militares (pedido de 2026-10-18)
 Aceite e fila por unidade/estado: docs/planos/2026-10-18-unidades-pintadas-completas.md. Comecar pela caminhada de Carregador e Obreiro; 29 unidades, sem sim e sem merge. Somente verificacao rapida nesta fase. Homologacao pendente.
 
+
+### I-TELA-VISUAL-PINTADO-PADRAO — os visuais pintados entregues pela branch `codex-unidades-pintadas` viram o jogo padrão (pedido do operador, 2026-10-20)
+Plano: docs/planos/2026-10-20-visual-pintado-padrao.md. Sem sim, sem `GameState`, sem manifesto normal (`assets/manifest.json` byte a byte). Só `src/render`, `src/inicio.ts`, dados de render e testes. Somente verificação rápida, build e capturas nesta fase (sem `test:longo`, sem `shot:todos`, sem `verify` completo).
+
+**Escopo.** Passa a valer na URL normal, e no `npm run build`, sem `arte=pintada`, `depuracao` nem `previaCorrecoes=1`:
+- vegetação (juazeiro, juvenil, árvore seca, mandacaru, facheiro, xique-xique, macambira, árvore derrubada, toco e muda), água, solo seco, chão arado (com as bordas irregulares dos rocados), milho e cana juvenil/madura, carvão no chão, jazida de carvão, mina de ferro, serra oeste e o apoio da serra;
+- ouro central e ferro central (aprovados pelo operador, PROGRESS.md "Pedreira original; ouro e ferro aprovados visualmente"), **sem** aviso e **sem** botões;
+- chão do canavial: as quatro texturas do milho arado com o tint de terra roxa (nenhum PNG novo; o chão do canavial reprovado não entra);
+- unidades: só o Obreiro (`laborer`), que tem repouso, andar e trabalhar; a morte continua a legada, byte a byte;
+- chuva suave e o ruído Perlin da chuva e do vento (já no código; a captura confere que valem na URL normal).
+
+**Fica de fora, por decisão do operador:** as 28 outras unidades e o Carregador (`serf`) pintados (só pose parada, sem ciclos; a caminhada do Carregador foi reprovada) e a carga nas mãos pintada; o lajedo cinza e o lajedo da vila; a serra principal; o prédio candidato da Pedreira (o original fica); o contorno da serra; o ouro nas faces e o reflexo; o menu (o atual fica). A prévia `?arte=pintada&previaCorrecoes=1` continua existindo só no dev server, só com as regiões que não viraram padrão.
+
+**Aceite (escrito antes do código):**
+1. **A composição é dado, e um teste a afirma.** `src/render/camada-pintada-padrao.ts` exporta o conjunto padrão. O teste afirma por igualdade que: as unidades são exatamente `['laborer']`; as chaves de textura contêm cada grupo do escopo; **não** contêm nenhuma chave `previa-correcao:lajedo-*`, `previa-correcao:pedreira`, `previa-correcao:serra-principal`, nem `urlsDasMercadorias`/`cargaNasMaos`; e o manifesto de unidades preserva `morrer` do `laborer` igual ao legado.
+2. **Sem parâmetro de URL.** Abrir `/` (sem `arte`, `depuracao`, `previaCorrecoes`) registra o conjunto padrão antes do Phaser: o estado de depuração (`window.__cangaco`) informa as unidades e as texturas pintadas ativas, e o roteiro afirma que o `laborer` desenhado usa o atlas pintado (hash do Blob desenhado) e que uma árvore, o chão arado e um rocado usam as texturas pintadas.
+3. **Ouro e ferro sem aviso.** Com a partida padrão do mapa `sertao-128`, o roteiro afirma 2 imagens centrais mais os 12 veios locais, `legadosVisiveis` igual a 0 nas duas regiões, e que `#previa-correcoes-aviso` **não existe** e não há botão `data-previa`. As regiões `lajedo` e `principal` não desenham nada na URL normal.
+4. **Terra roxa.** Na URL normal, o tint de um tile de `campoCana` é o `groundTint` do dado e o de `campo` do milho é branco; as quatro URLs de `terreno:campoCana:*` são iguais às de `terreno:campoArado:*`.
+5. **O que ficou de fora continua fora.** Na URL normal: a Pedreira usa a chave original do manifesto normal; nenhuma textura `previa-correcao:lajedo-*` carrega; as unidades sem ciclo (por exemplo `stonemason`) usam o atlas legado; `assets/manifest.json` tem o mesmo SHA-256 de antes do item.
+6. **O build.** `npm run build` sai 0 e o `conferir-dist` não acusa problema. `src/render/civis-pintados-piloto.ts` entra em `MODULOS_DE_DEPURACAO` (o piloto completo é só do dev server) e **não** aparece no manifesto do build. Os PNGs do escopo aparecem no `dist/`, e os atlas das 28 unidades e do Carregador **não** (o teste lê o manifesto do build, não o nome do arquivo).
+7. **A prévia dev não duplica.** Com `?arte=pintada&previaCorrecoes=1` no dev server, ouro e ferro não são desenhados duas vezes (a prévia cobre só `lajedo` e `principal`).
+8. **Regressão.** `npm run verify:rapido` verde; os roteiros que abrem a URL normal e afirmavam "arte antiga" (lista no plano) são atualizados para o novo padrão, com a asserção mais estrita, e rodam com saída 0. Captura aberta (Read) da URL normal em zoom 1 e 2, e do build servido.
