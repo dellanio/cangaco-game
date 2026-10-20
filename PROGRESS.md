@@ -3157,3 +3157,11 @@ Peso confirmado no encerramento do Cabra de Gibão: atlas legado376735bytes; nen
 Cabra de Gibão encerrado em3f68f8dc;verify:rapido0/45s,tipos/lint/dados verdes,zero testes relacionados a registros. Próximo sword_fighter(Valente):fonte própria original-1/SHA921df9b4conferidos e original aberto. Barba/bigode,gibão castanho com peitoral claro costurado,calça oliva,botas e lâmina longa próprios;semchapéu/escudo inventado. Nenhuma outra unidade como referência.
 
 Aceite próprio mantém pilotoEum quadro nativo por chamada,teto17/2reprovações,gates e5vistas. Planeja recepção com tronco quase constante e descida pequena distribuída na fase seguinte,para não baixar o apoio;mesma exigência de compensar root4px/fase e residual1px. ROIs serão selecionadas anatomicamente antes do resultado,evitando a contaminação pelo antepé observada no ensaio encerrado. Nenhuma fonte nova derivada/gerada ainda,nenhum sprites/render/manifesto alterado.
+
+## 2026-10-20 — I-ARTE-VALENTE-PINTADO-DEZESSEIS (primeiro contatoE)
+
+Aceitef4f07b42antes das derivações/arte;verify:rapido0/47s,tipos/lint/dados verdes,zero testes relacionados. Fonte própria SHA921df9b4conferida;terceira figura bbox969,24..1239,703. Perfil próprio isolado x900..1287,padding724quadrado384265bytes,guarda alfa128nas duas bordas preservada;torso próprio/capturas/hashes externos em referencias-parciais.json. Ambas referências abertas,nenhuma outra unidade enviada.
+
+E01exec-2c20d804-412d-452c-aecd-f72116cdbfce preservado com prompt/auditoria externos:1254x1254,841431bytes,1corpo,zero secundários>=2 sob trava. Principal abriu:perfilE com lâmina/peitoral claro/barba próprios,calcanhar próximo à direita/ponta elevada,calcanhar distante atrás elevado,braço livre à frente em contrabalanço. Revisão independente solicitada para contato/câmera/porte. Uma imagem não comprova animação/apoio no mapa.
+
+Régua geométrica E01/alvo de recuo calculados externamente em regua-e01.json segundo o aceite antes de qualquerE02;mesma escala deverá valer para o conjunto inteiro. Caixas anatômicas serão revisadas para não incluir antepé baixo;proxy não rastreia material exato. Uma chamada nativa de teto17,zeroSpriteCook,custo não informado. Inventário de navegador reconferido nesta unidade:apenasIAB/MCPApps,semEdge;nenhumjobtemporal/upload. SemE02/ciclo16/GIF/jogo/atlasnovo/integração.

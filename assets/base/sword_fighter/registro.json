@@ -1,0 +1,34 @@
+{
+  "id": "sword_fighter",
+  "rodada": "unidades16-20261020",
+  "aceite": "f4f07b42",
+  "estado": "candidata parcial;primeiro quadro E aguardando revisao",
+  "tentativasReprovadas": 0,
+  "metodo": "Um quadro integral nativo por chamada;pilotoEantesS;nenhum ciclo montado",
+  "referenciaPropria": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/sword_fighter/base-e.png",
+  "referenciasParciais": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/sword_fighter/referencias-parciais.json",
+  "chamadas": {
+    "image_gen": 1,
+    "SpriteCook": 0,
+    "tetoPilotoE": 17,
+    "custoMonetario": "nao informado"
+  },
+  "fontes": [
+    {
+      "id": "exec-2c20d804-412d-452c-aecd-f72116cdbfce",
+      "arquivo": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/sword_fighter/quadro-e-01-1.png",
+      "sha256": "a703f842de23591b57514dc7efedd15faf995096fc0f19296d3dda41ee06b9c0",
+      "bytes": 841431,
+      "quadros": 1,
+      "estado": "aguardando revisao de contato/porte/camera;nao animacao"
+    }
+  ],
+  "andar16": false,
+  "acoes16": false,
+  "direcoesAptas": [],
+  "atlasNovo": null,
+  "atlasAnteriorBytes": 400899,
+  "padraoPreservado": true,
+  "distUltimoBuildBytes": 58815147,
+  "proximo": "revisao quadroE01"
+}
