@@ -1,0 +1,80 @@
+{
+  "id": "rebel",
+  "rodada": "unidades16-20261020",
+  "aceite": "75edbc83",
+  "estado": "encerrada por duas reprovacoes;nenhum ciclo16",
+  "tentativasReprovadas": 2,
+  "metodo": "Um quadro integral nativo por chamada;pilotoEantesS;nenhum ciclo montado",
+  "referenciaPropria": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/rebel/base-e.png",
+  "referenciasParciais": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/rebel/referencias-parciais.json",
+  "chamadas": {
+    "image_gen": 4,
+    "SpriteCook": 0,
+    "tetoPilotoE": 17,
+    "custoMonetario": "nao informado"
+  },
+  "fontes": [
+    {
+      "id": "exec-c569a976-5798-4a7e-b9f2-6dd52f388f5c",
+      "arquivo": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/rebel/quadro-e-01-1.png",
+      "sha256": "b98382cd8c4ac66847570bee0a9d44812c67526443646b27ca39582a21036085",
+      "bytes": 730112,
+      "quadros": 1,
+      "estado": "revisao independente apta somente a orientarE02"
+    },
+    {
+      "id": "exec-2514a9d3-0907-4665-a81e-bf95042d2c4d",
+      "arquivo": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/rebel/quadro-e-02-1.png",
+      "sha256": "e7c75432952c51b2bad86a581a9ad2565d8019f169d5bbd870af4512e3c6bb34",
+      "bytes": 755168,
+      "quadros": 1,
+      "numero": 2,
+      "dimensoes": [
+        1254,
+        1254
+      ],
+      "corpos": 1,
+      "componentesSecundarios": 0,
+      "estado": "reprovada heel3.2944949376684605px; ponta0.6234062373993726px apta somente parcial"
+    },
+    {
+      "id": "exec-e1f49a98-285a-4b64-b275-acbd1576b81d",
+      "arquivo": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/rebel/quadro-e-02-2.png",
+      "sha256": "2d303ce2b45890ffcc84238130d06a79afc05033b42c14245a0b0159ce62bcc9",
+      "bytes": 764920,
+      "quadros": 1,
+      "numero": 2,
+      "dimensoes": [
+        1254,
+        1254
+      ],
+      "corpos": 1,
+      "componentesSecundarios": 0,
+      "estado": "apta somente paraE03;heel0.9167628828308086px/ponta0.7205503504454337px"
+    },
+    {
+      "id": "exec-8a249450-1046-48b6-a40e-313639c165cc",
+      "arquivo": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/rebel/quadro-e-03-1.png",
+      "sha256": "65602f3f579df8919ee583a61c1c128a813ceacd32acb03f4ffb2c5b003b4da1",
+      "bytes": 745973,
+      "quadros": 1,
+      "numero": 3,
+      "dimensoes": [
+        1254,
+        1254
+      ],
+      "corpos": 1,
+      "componentesSecundarios": 0,
+      "estado": "reprovada nos quatro gates1px:heel acumulado3.09305285688453/vizinho2.29336396016435;ponta acumulado4.96549266471573/vizinho5.2762515039213"
+    }
+  ],
+  "andar16": false,
+  "acoes16": false,
+  "direcoesAptas": [],
+  "atlasNovo": null,
+  "atlasAnteriorBytes": 334595,
+  "padraoPreservado": true,
+  "distUltimoBuildBytes": 58815147,
+  "proximo": "rogue;nao reabrir rebel nesta rodada",
+  "regua": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/rebel/regua-e01.json"
+}

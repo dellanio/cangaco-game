@@ -3389,3 +3389,20 @@ Revisao independente selecionou ROIs antes do calculo; ambos os contatos exposto
 ## 2026-10-20 — I-ARTE-PADRE-PINTADO-DEZESSEIS (encerrado2/2)
 Unica correcao nativa E02 exec-d2040b08-aa81-4c35-8dc9-249ca9f7c3f5 preservada externamente com prompt/hash/auditoria:1254x1254,786975bytes,um corpo,zero secundarios. Principal e revisor abriram;batina longa/livro/terco/identidade preservados;ROIs escolhidas independentemente antes do calculo heel[735,1140,95,50],ponta[350,1110,125,55]. BandasX766..816 e386..437 inteiramente interiores. Medidor sob trava calcanhar2.7040386349945433px/saida1,ponta1.3355172640527235px/saida1,agregado1,limite1px/regua92/1104/avanco4 mantidos. Segunda reprovacao confirmada;sem terceira tentativa,normalizacao ou afrouxamento. Proxy de borda redesenhada sem incerteza fisica calibrada,nao ponto material/runtime.
 Tres chamadas nativas/zeroSpriteCook/custo nao informado. SemE03a16/demaisvistas/rezar-morrer16/GIF/captura no jogo/atlas novo/integração. Atlas legado203287bytes;dist58815147bytes. Fontes/candidatas externas preservadas. Tabela29:22reprovadas,7pendentes. Proximo rebel(Retirante),depois rogue(Emboscador com chapeu de couro). Nenhuma mudanca em producao/sim/data/.claude/test-results/main/merge/push.
+
+## 2026-10-20 — I-ARTE-RETIRANTE-PINTADO-DEZESSEIS (primeiro contato)
+
+Aceite75edbc83 antes das referencias/arte,verify:rapido0/41s,tipos/lint/dados verdes/zero relacionados. Original proprio SHA2ff0c225 conferido/aberto. RecorteE[960,0,260,724]/padding724quadrado sem pintura/corte alfa128,base aberta. E01exec-c569a976-5798-4a7e-b9f2-6dd52f388f5c preservada externamente com prompt/auditoria/hash:1254x1254,730112bytes,um corpo,zero secundarios. Principal abriu;roupa remendada/forcado2pontas/rosto proprios,proximoheel e distantetoe aguardam revisao independente/regua. Uma chamada nativa/zeroSpriteCook,custo nao informado;teto17/duas reprovacoes/1px mantidos. Sem ciclo/GIF/atlas novo/integração;legado preservado. Resultado consolidado ao encerrarID.
+
+
+### Retirante E02 primeira reprovacao
+Revisao independente selecionou ROIs antes do calculo. Heel3.2944949376684605px/saida1,ponta0.6234062373993726px/saida0;agregado1,limite1. Regua1058/recuo46fixos. Uma candidata reprovada,unica correcao disponivel. Proxy de borda,nao runtime.
+
+
+### Retirante correcao E02 passa somente par
+Revisao escolheu heel[660,1145,90,65]/ponta[390,1090,135,70] antes do calculo. Bandas709..736/423..479 interiores;heel0.9167628828308086px/ponta0.7205503504454337px,ambos saida0/limite1. Regua e fontes mantidas. Tres chamadas,uma reprovacao,sem correcao restante. Par nao aprova ciclo16/naturalidade/runtime.
+
+
+## 2026-10-20 — I-ARTE-RETIRANTE-PINTADO-DEZESSEIS (encerrado2/2)
+E03exec-8a249450-1046-48b6-a40e-313639c165cc preservada externamente com prompt/hash/auditoria:1254x1254,745973bytes,um corpo,zero secundarios. Principal/revisor abriram,identidade/forcado2pontas/roupa preservados. Revisor escolheu heel[640,1140,90,65]/ponta[390,1065,130,65] antes dos calculos,iguais nos gates acumulado/vizinho. Bandas684..715/435..481 interiores. Quatro gates sob trava:heel acumulado3.09305285688453/vizinho2.29336396016435;ponta acumulado4.96549266471573/vizinho5.2762515039213,quatro saidas1/agregado1. Limite1/regua92/1058/avanco4mantidos. Segunda reprovacao,sem correcao restante,encerrado semE04. Proxy de borda redesenhada sem incerteza fisica calibrada,nao runtime.
+Quatro chamadas nativas/zeroSpriteCook,custo nao informado. Preservado passe restritoE01->E02-2(.916762883/.720550350),nao aprova ciclo/naturalidade. SemE04a16/demaisvistas/acoes16/GIF/capturas no jogo/atlas novo/integração. Atlas legado334595bytes;dist58815147bytes. Tabela29:23reprovadas,6pendentes. Fontes externas preservadas. Proximo pedido atual:variantes frontais com chapeu para rogue/warrior,com aceite proprio e sem confundir com caminhada16. Nenhuma mudanca em producao/sim/data/.claude/test-results/main/merge/push.
