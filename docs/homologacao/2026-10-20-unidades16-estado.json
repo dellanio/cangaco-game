@@ -394,7 +394,7 @@
       "id": "bowman",
       "montado": false,
       "estado16": "candidata",
-      "tentativas": 0,
+      "tentativas": 1,
       "andar16": false,
       "acoes16": false,
       "acoes": [
@@ -409,8 +409,8 @@
         "morrer": 12
       },
       "pendencias": [
-        "E01 apta somente a orientarE02;um quadro nao comprova animacao",
-        "E02a16/demaisvistas/acoes16/capturasno jogo pendentes;legado preservado"
+        "E02reprovada1/2nosdoisapoios;umacorrecao disponivel",
+        "demaisquadros/vistas/acoes16/capturaspendentes;legadopreservado"
       ]
     },
     {
