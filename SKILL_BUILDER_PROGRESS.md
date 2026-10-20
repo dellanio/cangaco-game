@@ -134,3 +134,5 @@ A09 semeado tentativa1: exec-db9d7561-2462-4b18-80cc-dc0536972021. Original exte
 2026-10-20 Pedreiro cutout: chamada2/6 vista L, fonte externa pecas-l.png, mesmo diretorio; SHA256 DEA59AA29C5B99D32249FCD1C84F3A684FC8CEF6BF709A2DFFB849F13B6249D3. Prompt integral externo prompt-l.txt. Partes sem homologacao. Proximo SE.
 
 2026-10-20 Pedreiro cutout: chamada3/6 vista SE, fonte externa pecas-se.png; SHA256 AA421538CCF6092D9DAD165CD1B877CC9CF91694D8E64D97CF4734EC0A82C90E. Prompts integrais externos prompt-s/l/se.txt. Tres geracoes; restante nao consumido. Proximo: decomposicao por recorte, rig e conferencia16quadros.
+
+2026-10-20 Pedreiro cutout encerrado conforme limite de duas reprovações reais:1=17quadros,2=7quadros. Limites intactos; sem terceira candidata, integração ou PNG no git. Atlas2externo286139bytes;distpadrão58815141bytes. Pranchas e GIFs OFFLINE externos, não screenshots do jogo. Revisor independente apontou leitura de marionete.6testes do verificador passam, CLI defeito fabricado sai1. Dossiê docs/homologacao/2026-10-20-pedreiro-cutout.md.

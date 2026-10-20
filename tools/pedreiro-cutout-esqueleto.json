@@ -1,0 +1,574 @@
+{
+  "id": "stonemason",
+  "experimental": true,
+  "frame": [
+    96,
+    112
+  ],
+  "baseline": 104,
+  "frames": 16,
+  "cycleMs": 1000,
+  "source": "D:/projetos-pessoal/cangaco-game-candidatos/arte/pedreiro-cutout-20261020",
+  "approvedSha256": "13bfecf99ded75ebe08c3314d0ff52d1b312a0780c745c82aeebd48394c64808",
+  "interpolation": "periodic-catmull-rom-angles",
+  "pieces": {
+    "head": {
+      "cell": [
+        0,
+        0
+      ],
+      "height": 24,
+      "pivot": [
+        0.5,
+        0.86
+      ]
+    },
+    "torso": {
+      "cell": [
+        1,
+        0
+      ],
+      "height": 40,
+      "pivot": [
+        0.5,
+        0.86
+      ]
+    },
+    "upperR": {
+      "cell": [
+        2,
+        0
+      ],
+      "height": 17,
+      "pivot": [
+        0.5,
+        0.15
+      ]
+    },
+    "upperL": {
+      "cell": [
+        3,
+        0
+      ],
+      "height": 17,
+      "pivot": [
+        0.5,
+        0.15
+      ]
+    },
+    "foreR": {
+      "cell": [
+        0,
+        1
+      ],
+      "height": 17,
+      "pivot": [
+        0.5,
+        0.15
+      ]
+    },
+    "foreL": {
+      "cell": [
+        1,
+        1
+      ],
+      "height": 17,
+      "pivot": [
+        0.5,
+        0.15
+      ]
+    },
+    "thighR": {
+      "cell": [
+        2,
+        1
+      ],
+      "height": 18,
+      "pivot": [
+        0.5,
+        0.15
+      ]
+    },
+    "thighL": {
+      "cell": [
+        3,
+        1
+      ],
+      "height": 18,
+      "pivot": [
+        0.5,
+        0.15
+      ]
+    },
+    "shinR": {
+      "cell": [
+        0,
+        2
+      ],
+      "height": 15,
+      "pivot": [
+        0.5,
+        0.15
+      ]
+    },
+    "shinL": {
+      "cell": [
+        1,
+        2
+      ],
+      "height": 15,
+      "pivot": [
+        0.5,
+        0.15
+      ]
+    },
+    "footR": {
+      "cell": [
+        2,
+        2
+      ],
+      "height": 12,
+      "pivot": [
+        0.4,
+        0.4
+      ]
+    },
+    "footL": {
+      "cell": [
+        3,
+        2
+      ],
+      "height": 12,
+      "pivot": [
+        0.4,
+        0.4
+      ]
+    },
+    "hammer": {
+      "cell": [
+        0,
+        3
+      ],
+      "height": 12,
+      "pivot": [
+        0.4,
+        0.3
+      ]
+    },
+    "chisel": {
+      "cell": [
+        1,
+        3
+      ],
+      "height": 10,
+      "pivot": [
+        0.3,
+        0.2
+      ]
+    }
+  },
+  "bones": {
+    "root": {
+      "parent": null,
+      "offset": [
+        48,
+        70
+      ]
+    },
+    "torso": {
+      "parent": "root",
+      "offset": [
+        0,
+        0
+      ]
+    },
+    "head": {
+      "parent": "torso",
+      "offset": [
+        0,
+        -33
+      ]
+    },
+    "upperR": {
+      "parent": "torso",
+      "offset": [
+        -12,
+        -27
+      ]
+    },
+    "foreR": {
+      "parent": "upperR",
+      "offset": [
+        0,
+        12
+      ]
+    },
+    "upperL": {
+      "parent": "torso",
+      "offset": [
+        12,
+        -27
+      ]
+    },
+    "foreL": {
+      "parent": "upperL",
+      "offset": [
+        0,
+        12
+      ]
+    },
+    "thighR": {
+      "parent": "root",
+      "offset": [
+        -5,
+        -2
+      ]
+    },
+    "shinR": {
+      "parent": "thighR",
+      "offset": [
+        0,
+        14
+      ]
+    },
+    "footR": {
+      "parent": "shinR",
+      "offset": [
+        0,
+        12
+      ]
+    },
+    "thighL": {
+      "parent": "root",
+      "offset": [
+        5,
+        -2
+      ]
+    },
+    "shinL": {
+      "parent": "thighL",
+      "offset": [
+        0,
+        14
+      ]
+    },
+    "footL": {
+      "parent": "shinL",
+      "offset": [
+        0,
+        12
+      ]
+    },
+    "hammer": {
+      "parent": "foreR",
+      "offset": [
+        0,
+        14
+      ]
+    },
+    "chisel": {
+      "parent": "foreL",
+      "offset": [
+        0,
+        14
+      ]
+    }
+  },
+  "poses": [
+    {
+      "name": "contato-D",
+      "phase": 0,
+      "rootY": 0,
+      "angles": {
+        "torso": -0.125,
+        "head": 0.15,
+        "thighR": -10.4,
+        "thighL": 10.4,
+        "shinR": 1.6,
+        "shinL": 2.4000000000000004,
+        "footR": 8.8,
+        "footL": -12.8,
+        "upperR": 1.001,
+        "upperL": -1.001,
+        "foreR": 3,
+        "foreL": 3,
+        "hammer": -15,
+        "chisel": 10
+      }
+    },
+    {
+      "name": "descida-D",
+      "phase": 0.125,
+      "rootY": 0.65,
+      "angles": {
+        "torso": 0.0,
+        "head": 0.0,
+        "thighR": -4.800000000000001,
+        "thighL": 4.800000000000001,
+        "shinR": 4.0,
+        "shinL": 16.0,
+        "footR": 0.8,
+        "footL": -20.8,
+        "upperR": 0.46199999999999997,
+        "upperL": -0.46199999999999997,
+        "foreR": 3,
+        "foreL": 3,
+        "hammer": -15,
+        "chisel": 10
+      }
+    },
+    {
+      "name": "passagem-E",
+      "phase": 0.25,
+      "rootY": 0,
+      "angles": {
+        "torso": 0.125,
+        "head": -0.15,
+        "thighR": 4.0,
+        "thighL": -4.0,
+        "shinR": 5.6000000000000005,
+        "shinL": 24.0,
+        "footR": -9.600000000000001,
+        "footL": -20.0,
+        "upperR": -0.385,
+        "upperL": 0.385,
+        "foreR": 3,
+        "foreL": 3,
+        "hammer": -15,
+        "chisel": 10
+      }
+    },
+    {
+      "name": "impulso-D",
+      "phase": 0.375,
+      "rootY": -0.4,
+      "angles": {
+        "torso": 0.0,
+        "head": 0.0,
+        "thighR": 10.4,
+        "thighL": -10.4,
+        "shinR": 2.4000000000000004,
+        "shinL": 9.600000000000001,
+        "footR": -12.8,
+        "footL": 0.8,
+        "upperR": -1.001,
+        "upperL": 1.001,
+        "foreR": 3,
+        "foreL": 3,
+        "hammer": -15,
+        "chisel": 10
+      }
+    },
+    {
+      "name": "contato-E",
+      "phase": 0.5,
+      "rootY": 0,
+      "angles": {
+        "torso": -0.125,
+        "head": 0.15,
+        "thighR": 10.4,
+        "thighL": -10.4,
+        "shinR": 2.4000000000000004,
+        "shinL": 1.6,
+        "footR": -12.8,
+        "footL": 8.8,
+        "upperR": -1.001,
+        "upperL": 1.001,
+        "foreR": 3,
+        "foreL": 3,
+        "hammer": -15,
+        "chisel": 10
+      }
+    },
+    {
+      "name": "descida-E",
+      "phase": 0.625,
+      "rootY": 0.65,
+      "angles": {
+        "torso": 0.0,
+        "head": 0.0,
+        "thighR": 4.800000000000001,
+        "thighL": -4.800000000000001,
+        "shinR": 16.0,
+        "shinL": 4.0,
+        "footR": -20.8,
+        "footL": 0.8,
+        "upperR": -0.46199999999999997,
+        "upperL": 0.46199999999999997,
+        "foreR": 3,
+        "foreL": 3,
+        "hammer": -15,
+        "chisel": 10
+      }
+    },
+    {
+      "name": "passagem-D",
+      "phase": 0.75,
+      "rootY": 0,
+      "angles": {
+        "torso": 0.125,
+        "head": -0.15,
+        "thighR": -4.0,
+        "thighL": 4.0,
+        "shinR": 24.0,
+        "shinL": 5.6000000000000005,
+        "footR": -20.0,
+        "footL": -9.600000000000001,
+        "upperR": 0.385,
+        "upperL": -0.385,
+        "foreR": 3,
+        "foreL": 3,
+        "hammer": -15,
+        "chisel": 10
+      }
+    },
+    {
+      "name": "impulso-E",
+      "phase": 0.875,
+      "rootY": -0.4,
+      "angles": {
+        "torso": 0.0,
+        "head": 0.0,
+        "thighR": -10.4,
+        "thighL": 10.4,
+        "shinR": 9.600000000000001,
+        "shinL": 2.4000000000000004,
+        "footR": 0.8,
+        "footL": -12.8,
+        "upperR": 1.001,
+        "upperL": -1.001,
+        "foreR": 3,
+        "foreL": 3,
+        "hammer": -15,
+        "chisel": 10
+      }
+    }
+  ],
+  "views": {
+    "s": {
+      "file": "pecas-s.png",
+      "height": 86,
+      "rows": [
+        0,
+        0.267,
+        0.5,
+        0.75,
+        1
+      ],
+      "legAngleFactor": 0.18,
+      "front": true,
+      "headCropBottom": 0.222,
+      "offsets": {},
+      "layers": [
+        "thighL",
+        "shinL",
+        "footL",
+        "thighR",
+        "shinR",
+        "footR",
+        "upperL",
+        "foreL",
+        "chisel",
+        "torso",
+        "upperR",
+        "foreR",
+        "hammer",
+        "head"
+      ]
+    },
+    "se": {
+      "file": "pecas-se.png",
+      "height": 89,
+      "rows": [
+        0,
+        0.28,
+        0.51,
+        0.75,
+        1
+      ],
+      "legAngleFactor": 0.65,
+      "front": false,
+      "offsets": {
+        "upperL": [
+          7,
+          -28
+        ],
+        "upperR": [
+          -9,
+          -25
+        ],
+        "thighL": [
+          3,
+          -3
+        ],
+        "thighR": [
+          -4,
+          -1
+        ]
+      },
+      "layers": [
+        "thighL",
+        "shinL",
+        "footL",
+        "upperL",
+        "foreL",
+        "chisel",
+        "thighR",
+        "shinR",
+        "footR",
+        "torso",
+        "upperR",
+        "foreR",
+        "hammer",
+        "head"
+      ]
+    },
+    "l": {
+      "file": "pecas-l.png",
+      "height": 92,
+      "rows": [
+        0,
+        0.29,
+        0.51,
+        0.75,
+        1
+      ],
+      "legAngleFactor": 1,
+      "front": false,
+      "offsets": {
+        "upperL": [
+          3,
+          -27
+        ],
+        "upperR": [
+          -3,
+          -27
+        ],
+        "thighL": [
+          2,
+          -3
+        ],
+        "thighR": [
+          -2,
+          -1
+        ]
+      },
+      "layers": [
+        "thighL",
+        "shinL",
+        "footL",
+        "upperL",
+        "foreL",
+        "chisel",
+        "thighR",
+        "shinR",
+        "footR",
+        "torso",
+        "upperR",
+        "foreR",
+        "hammer",
+        "head"
+      ]
+    }
+  }
+}

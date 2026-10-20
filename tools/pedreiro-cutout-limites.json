@@ -1,0 +1,10 @@
+{
+  "alpha": 128,
+  "dimensionRelativeExclusive": 0.03,
+  "footMedianPx": 3,
+  "centerMedianPx": 4,
+  "neighborCenterPx": 2.5,
+  "neighborSilhouetteXor": 0.24,
+  "neighborFootPx": 3,
+  "isolatedComponentArea": 2
+}

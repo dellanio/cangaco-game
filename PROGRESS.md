@@ -2820,3 +2820,22 @@ Início isolado da main 15fd12c2 em codex/pedreiro-cutout. Aceite no BUILD_PLAN 
 
 - Espelho do sudeste é sudoeste, não noroeste anatomicamente. Interpretação conservadora: só E/W, SE/SW e S neste experimento; NO aguarda NE, junto das costas adiadas. Não fabricar vista de costas por espelho de frente.
 - Conferência estrita de envelope pode reprovar uma passada legível; manter3% sem normalização individual nem relaxamento. Após duas reprovações, entregar diagnóstico conforme ordem expressa.
+
+## 2026-10-20 — I-TELA-PEDREIRO-CUTOUT (resultado do experimento de caminhada por esqueleto 2D)
+
+Aceite3e2b3f4b antes do código. Branch codex/pedreiro-cutout, worktree irmã, main15fd12c2 preservada. Skills diretor/unidades/contrato/ferramentas/imagegen lidas. Não existe skill específica de unidades pintadas separada no repositório; pianco-units contém o contrato pintado. Original externo aprovado do stonemason conferido por SHA13bfecf9;3chamadas nativas de6permitidas, prompts/fontes fora do git. Revisor independente revisao_serf abriu original/três peças, depois três pranchas16: apto a ensaio de montagem, com mangas/lenço residuais e leitura de marionete; não homologou nem observou GIF em reprodução.
+
+Feito: esqueleto JSON hierarquia/pivôs/camadas,8poses-chave/cúbica periódica16quadros, balanço e encurtamento frontal, assador offline48quadros1536x336, verificador com limites fixos, prova CLI negativa e6testes dirigidos verdes sob trava. Centro geométrico não físico; pé é agregado da faixa inferior, não rastreamento independente dos apoios. Fontes/recortes completos candidatos e ambas tentativas arquivadas em D:/projetos-pessoal/cangaco-game-candidatos/arte/pedreiro-cutout-20261020/. Nenhuma fonte/candidata ou PNG reprovado entrou no git.
+
+Conferência1 saída1:17/48quadros, largura/salto do pé/componente isolado. Maior sobreposição do tornozelo e amplitude reduzida na2; conferência2 saída1:7/48quadros, largura e salto do pé. Sem alterar limites nem terceira tentativa. S quadro8 salto3,011>3px; SE5/7/9 largura30/mediana31,5=4,762%; L7/8 largura31/30=3,333% e L9 salto3,856>3px. Altura/centro/fechamento passaram nas duas. Medianas2 S38x86,SE31,5x89,L30x91; perfil não atingiu exatamente alvo92. Prova sintética isolada: CLI0 limpo,1 defeituoso altura60→66(+10%) e mancha3x3; fechamento defeituoso também reprovado nos testes. JSON dos limites SHA256 BCAC048AFC8038513D881F0FF86A0AC8449DF6B3B0C822EE2357FC316327187F.
+
+Conforme saída expressa após duas reprovações, não houve flag, atlas em assets/sprites nem captura dentro do jogo. Comparações OFFLINE com atlas atual8q e candidato16q na mesma escala, ambos ciclo normalizado1s; não são evidência de Phaser/sim/velocidade real. Principal abriu pranchasS/SE/L e três quadros comparativos;GIFs16frames/perfil1s via ffprobe e três decodificados integralmente sem erros. Minha inferência visual: ainda marionete, tronco rígido, frente pouco legível sob avental. Não alego aprovação nem fluidez em jogo.
+
+Peso atlas candidato2:286139bytes. npm run build saída0:dist58815141bytes/724arquivos,conferir-dist0;atlas candidato não está no build.6testes dirigidos0;portão rápido final abaixo. Dossiê docs/homologacao/2026-10-20-pedreiro-cutout.md. Sem sim/data/.claude/test-results, sem merge/push. Implementação experimental pronta até portão de reprovação; naturalidade/escala integral/integração incompletas, homologação visual depende do operador.
+
+## Perguntas em aberto
+
+- Antes de outro contrato de cutout, redesenhar conexões ombro/pescoço/quadril sem mangas e lenço duplicados; avaliar apoio por pé e ritmo em reprodução. Não abrir nova geração neste aceite esgotado por duas reprovações.
+
+Portão final: verify:rapido saída0 em38s (typecheck/lint/validate:data0;37arquivos/10fases;vitest related0testes, pois ferramentas Node não são importadas pela suíte). Os6testes Node foram rodados explicitamente sob trava, saída0, sem skips. Uma falha anterior no lint no-unsafe-finally era do teste novo; proteção da pasta temporária movida para antes do try/finally, nenhum teste/regra desativado. Nenhuma conferência real repetida após as duas reprovações. Registro final só documental depois desse portão.
+Rechecagem após retirar só linhas vazias excedentes no EOF: verify:rapido0 em43s, mesmos9arquivos/0testes relacionados;6testes Node dirigidos continuam a evidência específica. Sem alteração semântica posterior.
