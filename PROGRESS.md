@@ -3151,3 +3151,9 @@ O proxy de borda redesenhada detectou erro de seleção de ROI e um resultado li
 
 Peso confirmado no encerramento do Cabra de Gibão: atlas legado376735bytes; nenhum atlas novo. Dist da última medição58815147bytes.
 
+
+## 2026-10-20 — I-ARTE-VALENTE-PINTADO-DEZESSEIS (início do Valente)
+
+Cabra de Gibão encerrado em3f68f8dc;verify:rapido0/45s,tipos/lint/dados verdes,zero testes relacionados a registros. Próximo sword_fighter(Valente):fonte própria original-1/SHA921df9b4conferidos e original aberto. Barba/bigode,gibão castanho com peitoral claro costurado,calça oliva,botas e lâmina longa próprios;semchapéu/escudo inventado. Nenhuma outra unidade como referência.
+
+Aceite próprio mantém pilotoEum quadro nativo por chamada,teto17/2reprovações,gates e5vistas. Planeja recepção com tronco quase constante e descida pequena distribuída na fase seguinte,para não baixar o apoio;mesma exigência de compensar root4px/fase e residual1px. ROIs serão selecionadas anatomicamente antes do resultado,evitando a contaminação pelo antepé observada no ensaio encerrado. Nenhuma fonte nova derivada/gerada ainda,nenhum sprites/render/manifesto alterado.
