@@ -76,10 +76,10 @@ function limbs(out: PartSpec[], r: RigLayout, c: { thigh: PartSpec["role"]; thR0
     if (c.shin) {
       out.push(part(`canela-${s.k}`, `knee${s.k}` as const, c.shin, limb(s.kn, [s.ft[0], 0.27, s.ft[2]], 0.1, 0.085, 8), false, "B(S),B(SE): calça curta"));
       out.push(part(`bota-${s.k}`, `knee${s.k}` as const, c.boot, limb([s.ft[0], 0.27, s.ft[2]], [s.ft[0], 0.1, s.ft[2]], 0.088, 0.082, 8), false, "B(S),B(N): calçado escuro baixo e tornozelo; sola e tiras inferidas"));
-      out.push(part(`pe-${s.k}`, `foot${s.k}` as const, c.boot, ellipsoid([s.ft[0], 0.065, s.ft[2] + 0.07], [0.092, 0.065, 0.19], 10, 7), false, "B(S): ponta do pé; sem salto"));
+      out.push(part(`pe-${s.k}`, `foot${s.k}` as const, c.boot, ellipsoid([s.ft[0], 0.065, s.ft[2] + 0.07], [0.092, 0.065, 0.19], 8, 5), false, "B(S): ponta do pé; sem salto"));
     } else {
       out.push(part(`bota-${s.k}`, `knee${s.k}` as const, c.boot, limb(s.kn, [s.ft[0], 0.1, s.ft[2]], 0.108, 0.088, 8), false, "A(S),A(SE),A(N): bota alta castanho-vinho; sola/tiras não discerníveis"));
-      out.push(part(`pe-${s.k}`, `foot${s.k}` as const, c.boot, ellipsoid([s.ft[0], 0.07, s.ft[2] + 0.07], [0.098, 0.07, 0.2], 10, 7), false, "A(S): ponta do pé; achatado"));
+      out.push(part(`pe-${s.k}`, `foot${s.k}` as const, c.boot, ellipsoid([s.ft[0], 0.07, s.ft[2] + 0.07], [0.098, 0.07, 0.2], 8, 5), false, "A(S): ponta do pé; achatado"));
     }
     out.push(part(`braco-${s.k}`, `sh${s.k}` as const, c.sleeve, limb(s.sh, s.el, c.sleeveR[0], c.sleeveR[1], 8), false, "A(SE),A(S),B(S): volume do braço/manga"));
     out.push(part(`antebraco-${s.k}`, `elb${s.k}` as const, c.fore, limb(s.el, s.hd, c.foreR[0], c.foreR[1], 8), true, "antebraço; articulação inferida"));
@@ -109,13 +109,13 @@ export const axeFighter: CharacterSpec = {
     out.push(part("cinta", "spine", "wine", shellBand(T, 0.97, 1.05, 0.012), false, "A(S),A(N): faixa de cintura; fivela não desenhada"));
     out.push(part("lenco", "chest", "wine", ringShell([[1.53, 0.3, 0.2], [1.6, 0.25, 0.18], [1.67, 0.17, 0.15]], 12, false, false), false, "A(S),A(SE): dobra truncada escura no pescoço (sem colar/balão)"));
     out.push(part("lenco-no", "chest", "wine", box([0, 1.58, 0.19], [0.07, 0.06, 0.05]), true, "nó simples frontal 0,07 u"));
-    out.push(part("quadril", "hips", "cabraTrousersShadow", ellipsoid([0, 0.86, 0], [0.26, 0.14, 0.19]), true, "tórax/quadril sob a roupa: reconstrução inferida"));
+    out.push(part("quadril", "hips", "cabraTrousersShadow", ellipsoid([0, 0.86, 0], [0.26, 0.14, 0.19], 10, 6), true, "tórax/quadril sob a roupa: reconstrução inferida"));
     limbs(out, r, { thigh: "cabraTrousers", thR0: 0.125, boot: "wine", sleeve: "leather", sleeveR: [0.092, 0.082], fore: "leatherMid", foreR: [0.088, 0.075] });
     for (const s of SIDE(r)) {
       // R1-08: punho (cuff) escuro separado da manga + mitene sem dedos com plano superior médio
-      out.push(part(`punho-${s.k}`, `hand${s.k}` as const, "wine", ellipsoid(add(s.hd, [0, 0.055, 0]), [0.07, 0.04, 0.065], 8, 6), false, "A(SE): punho escuro separado da manga"));
+      out.push(part(`punho-${s.k}`, `hand${s.k}` as const, "wine", ellipsoid(add(s.hd, [0, 0.055, 0]), [0.07, 0.04, 0.065], 8, 4), false, "A(SE): punho escuro separado da manga"));
       out.push(part(`mitene-${s.k}`, `hand${s.k}` as const, "leatherShadow", ellipsoid(add(s.hd, [0, -0.015, 0.015]), [0.065, 0.075, 0.08], 8, 6), false, "A(SE): luva/mitene escura; sem dedos"));
-      out.push(part(`mitene-topo-${s.k}`, `hand${s.k}` as const, "leatherMid", ellipsoid(add(s.hd, [0, 0.025, 0.02]), [0.045, 0.022, 0.055], 8, 5), true, "plano superior médio da mitene"));
+      out.push(part(`mitene-topo-${s.k}`, `hand${s.k}` as const, "leatherMid", ellipsoid(add(s.hd, [0, 0.025, 0.02]), [0.045, 0.022, 0.055], 6, 4), true, "plano superior médio da mitene"));
     }
     const sh = r.shW, el = r.elbW;
     out.push(part("faixa-faccao", "shW", "player", limb(lerp3(sh, el, 0.3), lerp3(sh, el, 0.5), 0.099, 0.097, 8), true, "adaptação de facção (D-009): faixa discreta no braço, sem repintar a roupa"));
@@ -123,7 +123,7 @@ export const axeFighter: CharacterSpec = {
     // R1-04: chapéu em U de frente aberta (frontScale encurta só a aba frontal)
     out.push(part("chapeu-copa", "head", "leatherMid", limb([0, 2.0, 0], [0, 2.25, 0], 0.2, 0.15, 12), false, "A(S),A(SE),A(N): copa alta; concavidade interna inferida"));
     out.push(part("chapeu-faixa", "head", "leatherShadow", limb([0, 2.0, 0], [0, 2.055, 0], 0.203, 0.203, 12), false, "A(S): faixa/contorno escuro"));
-    out.push(part("chapeu-aba", "head", "cabraHat", brim(2.0, 0.18, 0.44, 0.21, 0, 0.38, 32, 3, 0.68, 0.03), false, "A(S),A(N): abas escuras viradas para cima nos dois lados (U); frente encurtada para abrir o rosto", true));
+    out.push(part("chapeu-aba", "head", "cabraHat", brim(2.0, 0.18, 0.44, 0.21, 0, 0.38, 24, 2, 0.68, 0.03), false, "A(S),A(N): abas escuras viradas para cima nos dois lados (U); frente encurtada para abrir o rosto", true));
     // R1-08/09: grip na mitene; lâmina em diagonal projetada (sobe da mão para a direita); mesmo transform para cabo e lâmina
     const grip = add(r.handW, [0, 0, 0.015]);
     const G = (g: THREE.BufferGeometry) => place(g, grip, -0.22, -0.85);
@@ -165,26 +165,26 @@ export const rebel: CharacterSpec = {
     stripe(out, "faixa-costas", T, [0.05, 1.12], [-0.05, 1.5], 0.055, 0.016, "ribbon", true, "B(N): desenho posterior; resto fechado com tecido liso", -1);
     out.push(part("lenco", "chest", "scarf", ringShell([[1.53, 0.3, 0.2], [1.6, 0.25, 0.18], [1.67, 0.17, 0.15]], 12, false, false), false, "B(S),B(SE): lenço vinho pequeno seguindo a dobra; nó simples inferido"));
     out.push(part("lenco-no", "chest", "scarf", box([0.05, 1.58, 0.19], [0.07, 0.07, 0.05], [0, 0, 0.4]), true, "nó do lenço"));
-    out.push(part("quadril", "hips", "trousers", ellipsoid([0, 0.86, 0], [0.27, 0.14, 0.19]), true, "traseiro em volume: reconstrução inferida"));
+    out.push(part("quadril", "hips", "trousers", ellipsoid([0, 0.86, 0], [0.27, 0.14, 0.19], 10, 6), true, "traseiro em volume: reconstrução inferida"));
     limbs(out, r, { thigh: "trousers", thR0: 0.12, boot: "scarf", sleeve: "shirt", sleeveR: [0.098, 0.088], fore: "skin", foreR: [0.07, 0.058], shin: "trousers" });
     for (const s of SIDE(r)) {
-      out.push(part(`punho-${s.k}`, `hand${s.k}` as const, "shirtFold", ellipsoid(add(s.hd, [0, 0.06, 0]), [0.075, 0.035, 0.07], 8, 6), true, "punho da manga separado"));
+      out.push(part(`punho-${s.k}`, `hand${s.k}` as const, "shirtFold", ellipsoid(add(s.hd, [0, 0.06, 0]), [0.075, 0.035, 0.07], 8, 4), true, "punho da manga separado"));
       out.push(part(`mao-${s.k}`, `hand${s.k}` as const, "skin", ellipsoid(add(s.hd, [0, -0.015, 0.01]), [0.065, 0.07, 0.07], 8, 6), false, "B(S): mão; sem dedos"));
     }
     const sh = r.shO, el = r.elbO;
     out.push(part("faixa-faccao", "shO", "enemy", limb(lerp3(sh, el, 0.3), lerp3(sh, el, 0.5), 0.109, 0.107, 8), true, "adaptação de facção (D-009): faixa discreta; camisa não é repintada"));
     head(out, "B(S),B(SE)", "skin");
     // R1-05: calota baixa e aba clara, frente encurtada
-    const dome = new THREE.SphereGeometry(1, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2); dome.scale(0.2, 0.25, 0.18); dome.translate(0, 2.0, 0.04);
+    const dome = new THREE.SphereGeometry(1, 12, 5, 0, Math.PI * 2, 0, Math.PI / 2); dome.scale(0.2, 0.25, 0.18); dome.translate(0, 2.0, 0.04);
     out.push(part("chapeu-copa", "head", "straw", dome, false, "B(S),B(SE),B(N): copa baixa ocre claro; material palha é inferência"));
     out.push(part("chapeu-banda", "head", "tan", limb([0, 2.0, 0.04], [0, 2.05, 0.04], 0.205, 0.2, 14), false, "B(S): banda #A4683B"));
-    out.push(part("chapeu-aba", "head", "straw", brim(2.0, 0.18, 0.47, 0, 0.015, 0.44, 32, 3, 0.72, 0.03), false, "B(S),B(N): aba larga quase horizontal; frente encurtada para abrir o rosto", true));
+    out.push(part("chapeu-aba", "head", "straw", brim(2.0, 0.18, 0.47, 0, 0.015, 0.44, 24, 2, 0.72, 0.03), false, "B(S),B(N): aba larga quase horizontal; frente encurtada para abrir o rosto", true));
     // R1-10: cabo em dois trechos passando pelo grip + gancho curvo para fora (+X); mão de pele envolvendo o cabo
     const hx = r.handW[0], hy = r.handW[1], hz = r.handW[2];
     out.push(part("cabo-baixo", "weapon", "woodLight", limb([hx - 0.04, 0.12, hz], [hx, hy, hz], 0.028, 0.028, 8), false, "B(S),B(SE),B(L): cabo alongado; espessura/tipo exatos inferidos. Sem rótulo de arma histórica"));
     out.push(part("cabo-alto", "weapon", "woodLight", limb([hx, hy, hz], [hx + 0.02, 1.22, hz], 0.028, 0.025, 8), false, "B(S),B(SE): cabo até o gancho"));
     out.push(part("cabo-pegada", "weapon", "wood", limb([hx, hy - 0.06, hz], [hx, hy + 0.06, hz], 0.033, 0.033, 8), true, "pegada escurecida onde a mão envolve o cabo"));
-    out.push(part("lamina-curva", "weapon", "metalLight", place(crescent(0.18, 0.12, -Math.PI / 2, Math.PI / 2, 0.025, 14), [hx + 0.02, 1.04, hz], 0, 0), false, "B(S),B(SE): ponta curva clara no topo; metal fosco; volume inferido"));
+    out.push(part("lamina-curva", "weapon", "metalLight", place(crescent(0.18, 0.12, -Math.PI / 2, Math.PI / 2, 0.025, 10), [hx + 0.02, 1.04, hz], 0, 0), false, "B(S),B(SE): ponta curva clara no topo; metal fosco; volume inferido"));
     return out;
   },
 };

@@ -87,6 +87,7 @@ export class Hud {
     const r = canvas.getBoundingClientRect();
     const toPx = (p: THREE.Vector3) => { const v = p.clone().project(camera); return { x: r.left + ((v.x + 1) / 2) * r.width, y: r.top + ((1 - v.y) / 2) * r.height }; };
     const bodies = units.map((u) => { const ps = u.body.map(toPx); return ps.length ? { u, x0: Math.min(...ps.map((p) => p.x)), x1: Math.max(...ps.map((p) => p.x)), y0: Math.min(...ps.map((p) => p.y)), y1: Math.max(...ps.map((p) => p.y)) } : null; });
+    const placed: { x: number; y: number; w: number; h: number }[] = [];
     for (const u of units) {
       const t = this.tags.get(u.instance)!;
       const p = toPx(u.head);
@@ -97,6 +98,11 @@ export class Hud {
       for (const b of bodies) {
         if (!b || b.u === u || b.u.dead) continue;
         if (tx < b.x1 && tx + wd > b.x0 && ty < b.y1 && ty + h > b.y0) ty = b.y0 - h - 2; // sobe acima do chapéu do vizinho
+      }
+      // etiquetas também não se sobrepõem entre si: a segunda sobe acima da primeira
+      if (!hide) {
+        for (const q of placed) if (tx < q.x + q.w && tx + wd > q.x && ty < q.y + q.h && ty + h > q.y) ty = q.y - h - 2;
+        placed.push({ x: tx, y: ty, w: wd, h });
       }
       t.el.style.transform = `translate(${Math.round(tx)}px, ${Math.round(ty)}px)`;
       t.el.style.display = hide ? "none" : "flex";
