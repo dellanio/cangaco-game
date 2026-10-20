@@ -3165,3 +3165,12 @@ Aceitef4f07b42antes das derivações/arte;verify:rapido0/47s,tipos/lint/dados ve
 E01exec-2c20d804-412d-452c-aecd-f72116cdbfce preservado com prompt/auditoria externos:1254x1254,841431bytes,1corpo,zero secundários>=2 sob trava. Principal abriu:perfilE com lâmina/peitoral claro/barba próprios,calcanhar próximo à direita/ponta elevada,calcanhar distante atrás elevado,braço livre à frente em contrabalanço. Revisão independente solicitada para contato/câmera/porte. Uma imagem não comprova animação/apoio no mapa.
 
 Régua geométrica E01/alvo de recuo calculados externamente em regua-e01.json segundo o aceite antes de qualquerE02;mesma escala deverá valer para o conjunto inteiro. Caixas anatômicas serão revisadas para não incluir antepé baixo;proxy não rastreia material exato. Uma chamada nativa de teto17,zeroSpriteCook,custo não informado. Inventário de navegador reconferido nesta unidade:apenasIAB/MCPApps,semEdge;nenhumjobtemporal/upload. SemE02/ciclo16/GIF/jogo/atlasnovo/integração.
+
+
+## 2026-10-20 — I-ARTE-VALENTE-PINTADO-DEZESSEIS (primeira recepçãoE02, medição pendente)
+
+ControleE01em4d83b2e8após verify:rapido0/48s,tipos/lint/dados verdes,zero testes relacionados. Revisor abriu E01/base própria e considerou apto SOMENTE a orientarE02;nenhum par/ciclo aprovado. RéguaE01fixada antes da nova chamada:altura1098,escala92/1098=.0837887067,avanço4px/fase,recuo47.73913fonte,heel[718,1180.24561],alvoE02[670.26087,1180.24561].
+
+E02exec-ff004457-d2fe-4151-b988-5d2b5c4fdc74 preservado com prompt/auditoria:1254x1254,860252bytes,1corpo,zero secundários>=2 sob trava. Principal abriu:mesma perna próxima avançada,sola assente,joelho flexiona,bota recua e braço livre permanece à frente. Corpo desce mais que pedido quase constante;isso deve ser julgado no par e pelas medidas,não presumir mudança de escala/câmera só pela pose.
+
+Recortes idênticos de heel[570,1100,260,140]ampliados3xnearest derivados externamente para escolher caixas ANATÔMICAS antes de calcular o resultado,evitando antepé mais baixo;revisor solicitado. Nenhum residual ou aprovação do par afirmado ainda. Duas chamadas nativas de teto17,zeroSpriteCook,custo não informado;uma correção disponível,nenhumE03/ciclo16/GIF/jogo/atlasnovo/integração. Fonte não foi movida/normalizada.

@@ -2,13 +2,13 @@
   "id": "sword_fighter",
   "rodada": "unidades16-20261020",
   "aceite": "f4f07b42",
-  "estado": "candidata parcial;primeiro quadro E aguardando revisao",
+  "estado": "candidata parcial;quadros isolados nao aprovam animacao",
   "tentativasReprovadas": 0,
   "metodo": "Um quadro integral nativo por chamada;pilotoEantesS;nenhum ciclo montado",
   "referenciaPropria": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/sword_fighter/base-e.png",
   "referenciasParciais": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/sword_fighter/referencias-parciais.json",
   "chamadas": {
-    "image_gen": 1,
+    "image_gen": 2,
     "SpriteCook": 0,
     "tetoPilotoE": 17,
     "custoMonetario": "nao informado"
@@ -20,7 +20,22 @@
       "sha256": "a703f842de23591b57514dc7efedd15faf995096fc0f19296d3dda41ee06b9c0",
       "bytes": 841431,
       "quadros": 1,
-      "estado": "aguardando revisao de contato/porte/camera;nao animacao"
+      "estado": "apta somente a orientarE02;contatos/contrabalanco/identidade/porte coerentes"
+    },
+    {
+      "id": "exec-ff004457-d2fe-4151-b988-5d2b5c4fdc74",
+      "arquivo": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/sword_fighter/quadro-e-02-1.png",
+      "sha256": "884513646aad5f088add56dabb9b282f8a07daf57f79ee763bb76a4d00cc8f6b",
+      "bytes": 860252,
+      "quadros": 1,
+      "numero": 2,
+      "dimensoes": [
+        1254,
+        1254
+      ],
+      "corpos": 1,
+      "componentesSecundarios": 0,
+      "estado": "aguardando selecao anatomica deROI e gate geometrico;nao ciclo"
     }
   ],
   "andar16": false,
@@ -30,5 +45,5 @@
   "atlasAnteriorBytes": 400899,
   "padraoPreservado": true,
   "distUltimoBuildBytes": 58815147,
-  "proximo": "revisao quadroE01"
+  "proximo": "revisao/medicaoE02"
 }
