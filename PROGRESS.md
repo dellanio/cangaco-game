@@ -2895,3 +2895,9 @@ Revalidacao posterior de acesso:Edgeconectado ja possui sessao SpriteCook autent
 ## 2026-10-20 — I-ARTE-LENHADOR-PINTADO-MOTOR-TEMPORAL (início Lenhador16porgeradortemporal)
 
 Após fecharPedreiro5cdc1f84,seguirLenhador. Mudança sustentada por evidência:publicdocSpriteCook/api-docs expõe output_frames16 e frame-engine-v1.1 detalhado;Edgeconectado jaautenticado mostra MyAssets e painelAnimate. Sem extraircredenciais,login,compra ou chamada de geraçãoatéesteaceite. Fonte própria original-1SHAbe7012conferida;identidade aprovada diferente da candidata antiga, não promover antigos ciclos reprovados. Planejado recorte/padding rígido da frente,upload no próprio animador autorizado e conferência explícita16/modo detalhado antes degerar. Não tratar suporte daAPIcomo seUIjáestivesse configurada. Aprovação do corte antigo não resolve envelope nem autoriza pular caminhada.
+
+## 2026-10-20 — Direção do operador: capacete branco no Pedreiro e palha exclusiva do Roceiro
+
+Operador pediu priorizar Pedreiro (stonemason) com capacete branco na cabeça e restringiu chapéu de palha ao Roceiro (farmer). Emenda de aceite registrada no BUILD_PLAN antes de qualquer nova geração/alteração de arte. Substitui o requisito anterior sem chapéu do Pedreiro e o chapéu de palha previsto no Carregador; preservar demais características próprias. Ainda não há base com capacete homologada. Outras coberturas de cabeça não foram escolhidas.
+
+Somente documentação: nenhum PNG, manifesto, render, sim ou data alterado. O experimento cutout continua descartado. As duas reprovações das unidades encerradas não foram reiniciadas; novas candidatas deverão respeitar esta direção sem presumir aprovação visual. A aplicação no jogo e o levantamento dos chapéus existentes continuam pendentes.
