@@ -121,16 +121,20 @@ export function juazeiro(seed = 1): THREE.Group {
  * uma única massa de terra (1 malha, 1 material). Tabela (fraçãoY, raio, centroX, centroZ) do contrato do AD; jitter por anel e setor com seed 7.
  * H = 0,945 u; a seção, o traseiro e o jitter são inferidos (o sprite mostra só cor e perfil).
  */
+export const MOUND_RIDGES = [1.1, 4.0] as const;
+export const MOUND_SECTORS: readonly number[] = [0, 0.8, 1.1, 1.4, 2.2, 3.1, 3.7, 4.0, 4.3, 5.2];
 export function termiteMound(): THREE.Group {
   const H = scale.roles.termite_mound.height;
   const rings: [number, number, number, number][] = [[0, 0.76, 0, 0], [0.15, 0.66, -0.04, 0], [0.32, 0.61, 0.02, 0.02], [0.5, 0.45, 0.08, 0.01], [0.67, 0.34, 0.02, -0.02], [0.83, 0.22, 0.1, 0], [1, 0.03, 0.08, 0]];
-  const SEG = 7;
   const ridges = [1.1, 4.0]; // ângulos das duas cristas (rad), largura 0,30 rad, amplitude 0,06 u
+  // R2-08: setores NÃO uniformes — centro e bordas (±0,30 rad) de cada crista são amostrados exatamente; antes (7 setores uniformes) a crista em 4,0 rad ficava a 0,41 rad do setor mais próximo e nunca existia na malha
+  const SECTORS = MOUND_SECTORS;
+  const SEG = SECTORS.length;
   const earth = new THREE.Color(roleHex("earth")), furrow = new THREE.Color(roleHex("earthShadow")), top = new THREE.Color(roleHex("sand"));
   const pos: number[] = [], col: number[] = [], uv: number[] = [], idx: number[] = [];
   rings.forEach(([f, r, cx, cz], j) => {
     for (let i = 0; i <= SEG; i++) {
-      const k = i % SEG, a = (k / SEG) * Math.PI * 2;
+      const k = i % SEG, a = SECTORS[k];
       const jit = j === 0 || j === rings.length - 1 ? 0 : (jitterAt(j, k) - 0.5) * 0.12; // ±0,06 u por anel e setor
       let ridge = 0;
       for (const ra of ridges) { const d = Math.atan2(Math.sin(a - ra), Math.cos(a - ra)); if (Math.abs(d) < 0.3) ridge = Math.max(ridge, 0.06 * Math.cos((d / 0.3) * Math.PI / 2) * Math.sin(Math.PI * Math.min(1, f * 1.2))); }

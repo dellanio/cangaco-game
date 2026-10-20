@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from "vitest";
 import * as THREE from "three";
 import { axeFighter, rebel } from "../../src/game/pianco/characters";
-import { bandOn, brim, ribbonOn, ringShell, type Ring } from "../../src/game/pianco/forge";
-import { termiteMound } from "../../src/game/pianco/props";
+import { bandOn, brim, ringShell, type Ring } from "../../src/game/pianco/forge";
+import { MOUND_RIDGES, MOUND_SECTORS, termiteMound } from "../../src/game/pianco/props";
 
 // materials.ts cria canvas ao montar materiais; só a geometria é testada aqui
 const noop = new Proxy({}, { get: (_t, k) => (k === "createImageData" ? (w: number, h: number) => ({ data: new Uint8ClampedArray(w * h * 4) }) : k === "createLinearGradient" || k === "createRadialGradient" ? () => ({ addColorStop() {} }) : () => undefined) });
@@ -116,7 +116,30 @@ describe("peças ringShell dos heróis (nomes reais de torso)", () => {
     }
     expect(checked).toBeGreaterThanOrEqual(7);
   });
-  it("cupinzeiro: faces externas (verificação de classe com a mesma função)", () => {
-    expect(termiteMound).toBeDefined();
+  it("cupinzeiro (R2-08): faces externas, base para baixo e sem faces degeneradas", () => {
+    const m = termiteMound().children.find((c) => (c as THREE.Mesh).isMesh) as THREE.Mesh;
+    const fs = faces(m.geometry);
+    const base = fs.filter((f) => f.c.y < 1e-6);
+    expect(base.length).toBe(MOUND_SECTORS.length);
+    for (const f of base) expect(f.n.y).toBeLessThan(0);
+    for (const f of fs.filter((q) => q.c.y > 1e-6)) expect(f.n.dot(new THREE.Vector3(f.c.x - 0.04, 0, f.c.z).normalize()), "lateral do cupinzeiro").toBeGreaterThan(-0.2);
+  });
+  it("cupinzeiro (R2-08): as DUAS cristas (1,1 e 4,0 rad) são amostradas no centro e nas bordas ±0,30 rad", () => {
+    const has = (a: number) => MOUND_SECTORS.some((q) => Math.abs(q - a) < 1e-9);
+    for (const r of MOUND_RIDGES) { expect(has(r), `centro ${r}`).toBe(true); expect(has(r - 0.3), `borda− ${r}`).toBe(true); expect(has(r + 0.3), `borda+ ${r}`).toBe(true); }
+    // regressão do bug: 7 setores uniformes deixavam a 2ª crista a 0,4096 rad da amostra mais próxima (> largura 0,30)
+    const uniform = Array.from({ length: 7 }, (_, k) => (k / 7) * Math.PI * 2);
+    expect(Math.min(...uniform.map((a) => Math.abs(Math.atan2(Math.sin(a - 4.0), Math.cos(a - 4.0)))))).toBeGreaterThan(0.3);
+    expect(Math.min(...MOUND_SECTORS.map((a) => Math.abs(Math.atan2(Math.sin(a - 4.0), Math.cos(a - 4.0)))))).toBeLessThan(1e-9);
+  });
+  it("cupinzeiro (R2-08): o raio nas cristas é maior que nos setores vizinhos fora delas (a crista existe na malha)", () => {
+    const m = termiteMound().children.find((c) => (c as THREE.Mesh).isMesh) as THREE.Mesh;
+    const pos = m.geometry.getAttribute("position"), n = MOUND_SECTORS.length, row = n + 1;
+    const radiusAt = (ring: number, k: number) => Math.hypot(pos.getX(ring * row + k), pos.getZ(ring * row + k));
+    for (const r of MOUND_RIDGES) {
+      const kc = MOUND_SECTORS.findIndex((q) => Math.abs(q - r) < 1e-9);
+      // anel 3 (fração 0,5): o centro da crista excede os dois bordos (que valem o raio base + jitter)
+      expect(radiusAt(3, kc)).toBeGreaterThan(Math.min(radiusAt(3, (kc + n - 1) % n), radiusAt(3, (kc + 1) % n)));
+    }
   });
 });

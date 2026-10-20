@@ -5,12 +5,16 @@
 import * as THREE from "three";
 import { bandOn, box, brim, crescent, ellipsoid, extruded, limb, ribbonOn, ringShell, type CharacterSpec, type PartSpec, type RigLayout, type Ring, type V3 } from "./forge";
 
+/** Parâmetros de aba resolvidos por projeção renderizada (pré-voo R2-02/03; ver 40-verificacao/evidencias/gate-slice-r3/preflight). */
+const CABRA_BRIM = { rOut: 0.37, lift: 0.07, ovalZ: 0.46, frontScale: 0.52, dy: -0.05, copaTop: 2.14 };
+const REBEL_BRIM = { rOut: 0.3, ovalZ: 0.52, frontScale: 0.65, dy: 0.01, domeRy: 0.25 };
+const CABRA_BLADE = { rotX: -0.1, rotZ: -0.55, rotY: -0.6, len: 1.1 };
 const part = (id: string, bone: PartSpec["bone"], role: PartSpec["role"], geo: THREE.BufferGeometry, inferred: boolean, evidence: string, doubleSided = false): PartSpec =>
   ({ id, bone, role, geo, inferred, evidence, doubleSided });
 
 /** Gira/posiciona uma geometria construída na origem para o repouso do modelo (a arma é rígida ao osso `weapon`). */
-function place(g: THREE.BufferGeometry, at: V3, rotX: number, rotZ: number): THREE.BufferGeometry {
-  const m = new THREE.Matrix4().makeTranslation(at[0], at[1], at[2]).multiply(new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(rotX, 0, rotZ)));
+function place(g: THREE.BufferGeometry, at: V3, rotX: number, rotZ: number, rotY = 0): THREE.BufferGeometry {
+  const m = new THREE.Matrix4().makeTranslation(at[0], at[1], at[2]).multiply(new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(rotX, rotY, rotZ)));
   g.applyMatrix4(m);
   return g;
 }
@@ -121,13 +125,13 @@ export const axeFighter: CharacterSpec = {
     out.push(part("faixa-faccao", "shW", "player", limb(lerp3(sh, el, 0.3), lerp3(sh, el, 0.5), 0.099, 0.097, 8), true, "adaptação de facção (D-009): faixa discreta no braço, sem repintar a roupa"));
     head(out, "A(S),A(SE)", "cabraSkin");
     // R1-04: chapéu em U de frente aberta (frontScale encurta só a aba frontal)
-    out.push(part("chapeu-copa", "head", "leatherMid", limb([0, 2.0, 0], [0, 2.25, 0], 0.2, 0.15, 12), false, "A(S),A(SE),A(N): copa alta; concavidade interna inferida"));
-    out.push(part("chapeu-faixa", "head", "leatherShadow", limb([0, 2.0, 0], [0, 2.055, 0], 0.203, 0.203, 12), false, "A(S): faixa/contorno escuro"));
-    out.push(part("chapeu-aba", "head", "cabraHat", brim(2.0, 0.18, 0.44, 0.21, 0, 0.38, 24, 2, 0.68, 0.03), false, "A(S),A(N): abas escuras viradas para cima nos dois lados (U); frente encurtada para abrir o rosto", true));
+    out.push(part("chapeu-copa", "head", "leatherMid", limb([0, 2.0 + CABRA_BRIM.dy, 0], [0, CABRA_BRIM.copaTop, 0], 0.2, 0.15, 12), false, "A(S),A(SE),A(N): copa alta; concavidade interna inferida"));
+    out.push(part("chapeu-faixa", "head", "leatherShadow", limb([0, 2.0 + CABRA_BRIM.dy, 0], [0, 2.055 + CABRA_BRIM.dy, 0], 0.203, 0.203, 12), false, "A(S): faixa/contorno escuro"));
+    out.push(part("chapeu-aba", "head", "cabraHat", brim(2.0 + CABRA_BRIM.dy, 0.18, CABRA_BRIM.rOut, CABRA_BRIM.lift, 0, CABRA_BRIM.ovalZ, 24, 2, CABRA_BRIM.frontScale, 0.03), false, "A(S),A(N): abas escuras viradas para cima nos dois lados (U); frente encurtada para abrir o rosto", true));
     // R1-08/09: grip na mitene; lâmina em diagonal projetada (sobe da mão para a direita); mesmo transform para cabo e lâmina
     const grip = add(r.handW, [0, 0, 0.015]);
-    const G = (g: THREE.BufferGeometry) => place(g, grip, -0.22, -0.85);
-    const shape = (pts: [number, number][], depth: number) => G(extruded(pts, depth));
+    const G = (g: THREE.BufferGeometry) => place(g, grip, CABRA_BLADE.rotX, CABRA_BLADE.rotZ, CABRA_BLADE.rotY);
+    const shape = (pts: [number, number][], depth: number) => G(extruded(pts.map(([x, y]): [number, number] => [x, y > 0.12 ? 0.12 + (y - 0.12) * CABRA_BLADE.len : y]), depth));
     out.push(part("facao-lamina", "weapon", "metalLight", shape([[-0.045, 0.12], [0.055, 0.12], [0.085, 0.28], [0.075, 0.83], [0.035, 1.07], [-0.045, 0.98]], 0.025), false, "A(S),A(SE): lâmina larga clara oblíqua; comprimento/espessura inferidos. Facão, nunca machado"));
     out.push(part("facao-fio", "weapon", "metalEdge", shape([[0.037, 0.125], [0.055, 0.125], [0.085, 0.28], [0.075, 0.83], [0.035, 1.07], [0.025, 1.0], [0.057, 0.82], [0.067, 0.285]], 0.03), true, "faixa do fio 0,018 u"));
     out.push(part("facao-dorso", "weapon", "bladeBack", shape([[-0.045, 0.12], [-0.027, 0.12], [-0.027, 0.98], [-0.045, 0.98]], 0.03), true, "dorso mais escuro"));
@@ -175,10 +179,10 @@ export const rebel: CharacterSpec = {
     out.push(part("faixa-faccao", "shO", "enemy", limb(lerp3(sh, el, 0.3), lerp3(sh, el, 0.5), 0.109, 0.107, 8), true, "adaptação de facção (D-009): faixa discreta; camisa não é repintada"));
     head(out, "B(S),B(SE)", "skin");
     // R1-05: calota baixa e aba clara, frente encurtada
-    const dome = new THREE.SphereGeometry(1, 12, 5, 0, Math.PI * 2, 0, Math.PI / 2); dome.scale(0.2, 0.25, 0.18); dome.translate(0, 2.0, 0.04);
+    const dome = new THREE.SphereGeometry(1, 12, 5, 0, Math.PI * 2, 0, Math.PI / 2); dome.scale(0.2, REBEL_BRIM.domeRy, 0.18); dome.translate(0, 2.0 + REBEL_BRIM.dy, 0.04);
     out.push(part("chapeu-copa", "head", "straw", dome, false, "B(S),B(SE),B(N): copa baixa ocre claro; material palha é inferência"));
-    out.push(part("chapeu-banda", "head", "tan", limb([0, 2.0, 0.04], [0, 2.05, 0.04], 0.205, 0.2, 14), false, "B(S): banda #A4683B"));
-    out.push(part("chapeu-aba", "head", "straw", brim(2.0, 0.18, 0.47, 0, 0.015, 0.44, 24, 2, 0.72, 0.03), false, "B(S),B(N): aba larga quase horizontal; frente encurtada para abrir o rosto", true));
+    out.push(part("chapeu-banda", "head", "tan", limb([0, 2.0 + REBEL_BRIM.dy, 0.04], [0, 2.05 + REBEL_BRIM.dy, 0.04], 0.205, 0.2, 14), false, "B(S): banda #A4683B"));
+    out.push(part("chapeu-aba", "head", "straw", brim(2.0 + REBEL_BRIM.dy, 0.18, REBEL_BRIM.rOut, 0, 0.015, REBEL_BRIM.ovalZ, 24, 2, REBEL_BRIM.frontScale, 0.03), false, "B(S),B(N): aba larga quase horizontal; frente encurtada para abrir o rosto", true));
     // R1-10: cabo em dois trechos passando pelo grip + gancho curvo para fora (+X); mão de pele envolvendo o cabo
     const hx = r.handW[0], hy = r.handW[1], hz = r.handW[2];
     out.push(part("cabo-baixo", "weapon", "woodLight", limb([hx - 0.04, 0.12, hz], [hx, hy, hz], 0.028, 0.028, 8), false, "B(S),B(SE),B(L): cabo alongado; espessura/tipo exatos inferidos. Sem rótulo de arma histórica"));
