@@ -23,6 +23,7 @@ from mathutils import Matrix, Quaternion, Vector  # noqa: E402
 
 import blkit as K  # noqa: E402
 import cabra_model as M  # noqa: E402
+import proj  # noqa: E402
 
 REPO = os.path.abspath(os.path.join(HERE, "..", ".."))
 FPS = 60
@@ -301,6 +302,42 @@ def measure_walk(arm, mesh_obj, speed):
     return res
 
 
+def bone_game_pos(arm, name):
+    p = arm.matrix_world @ arm.pose.bones[name].head
+    return np.array([p.x, p.z, -p.y])            # Blender → jogo (x, y-up, z-frente)
+
+
+def measure_extra(arm, mesh_obj, parts):
+    """Medidas do contrato (§5): eixo quadril→ombros na queda e separação projetada dos pés na marcha (pianco34, alfa a 73 px)."""
+    out = {}
+    d, rr = pose_die(0.70)
+    apply_pose(arm, d, rr)
+    bpy.context.view_layer.update()
+    apply_pose(arm, d, rr, (0, -mesh_min_z(mesh_obj), 0))
+    bpy.context.view_layer.update()
+    hips, sh = bone_game_pos(arm, "hips"), (bone_game_pos(arm, "shW") + bone_game_pos(arm, "shO")) / 2
+    v = sh - hips
+    out["morrer_700ms_eixo_quadril_ombros_graus_do_chao"] = round(math.degrees(math.asin(abs(v[1]) / np.linalg.norm(v))), 1)
+    out["morrer_700ms_min_z_malha_u"] = round(float(mesh_min_z(mesh_obj)), 4)
+    pre = proj.load_camera(REPO)
+    allp = np.concatenate([proj.project(p.verts, pre, 0.0) for p in parts])
+    k = 73.0 / float(np.ptp(allp[:, 1]))
+    sep = {}
+    for label, t in (("fase0", 0.0), ("fase0.5", CLIPS["andar"]["dur"] / 2)):
+        d, rr = pose_walk(t)
+        apply_pose(arm, d, rr)
+        bpy.context.view_layer.update()
+        apply_pose(arm, d, rr, (0, -mesh_min_z(mesh_obj), 0))
+        bpy.context.view_layer.update()
+        a, b = bone_game_pos(arm, "footW"), bone_game_pos(arm, "footO")
+        pa, pb = proj.project(np.array([a, b]), pre, 0.0) * k
+        sep[label] = dict(dx_px=round(float(abs(pa[0] - pb[0])), 1), dy_px=round(float(abs(pa[1] - pb[1])), 1))
+    out["andar_separacao_pes_px_a_73"] = sep
+    for pb_ in arm.pose.bones:
+        pb_.rotation_quaternion = (1, 0, 0, 0); pb_.location = (0, 0, 0)
+    return out
+
+
 def main():
     global WALK_AMP
     a = parse()
@@ -341,6 +378,8 @@ def main():
     arm.animation_data.action = bpy.data.actions["parado"]
     walk = measure_walk(arm, obj, a.walk_speed)
     bpy.context.view_layer.update()
+    extra = measure_extra(arm, obj, parts)
+    bpy.context.view_layer.update()
     bpy.ops.wm.save_as_mainfile(filepath=os.path.join(a.out, "cabra.blend"), compress=True)
     # exporta
     bpy.ops.object.select_all(action="DESELECT")
@@ -350,7 +389,7 @@ def main():
         export_force_sampling=True, export_skins=True, export_yup=True,
     )
     rep = dict(tris=int(len(tris)), verts=int(len(verts)), atlas=a.atlas, densidade_px_u=round(density, 1), materiais=1, ossos=len(M.BONES),
-               clips=report, walk_slip=walk, glb=os.path.relpath(a.glb, REPO).replace("\\", "/"), tempo_s=round(time.time() - t0, 1))
+               clips=report, walk_slip=walk, extra=extra, glb=os.path.relpath(a.glb, REPO).replace("\\", "/"), tempo_s=round(time.time() - t0, 1))
     json.dump(rep, open(os.path.join(a.out, "cabra_report.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     print(json.dumps(rep, indent=1, ensure_ascii=False))
 

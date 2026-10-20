@@ -37,6 +37,20 @@
    "slip_u": 0.039
   }
  },
+ "extra": {
+  "morrer_700ms_eixo_quadril_ombros_graus_do_chao": 0.3,
+  "morrer_700ms_min_z_malha_u": 0.0,
+  "andar_separacao_pes_px_a_73": {
+   "fase0": {
+    "dx_px": 20.4,
+    "dy_px": 8.9
+   },
+   "fase0.5": {
+    "dx_px": 16.1,
+    "dy_px": 19.5
+   }
+  }
+ },
  "glb": "public/models/cabra.glb",
- "tempo_s": 13.6
+ "tempo_s": 14.0
 }
