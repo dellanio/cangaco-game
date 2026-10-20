@@ -1,0 +1,51 @@
+{
+  "id": "animal_breeder",
+  "rodada": "unidades16-20261020",
+  "estado": "reprovada",
+  "aceite": "ab3a18ed",
+  "tentativasReprovadas": 2,
+  "metodo": "duas folhas nativas completas16;referencia propria;SpriteCookindisponivel semEdge",
+  "referenciaPropria": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/animal_breeder/base-s.png",
+  "chamadas": {
+    "image_gen": 2,
+    "SpriteCook": 0,
+    "custoMonetario": "nao informado"
+  },
+  "fontes": [
+    {
+      "arquivo": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/animal_breeder/andar-s-1.png",
+      "geracao": "exec-87144076-1100-45a9-876d-00b498bc9988",
+      "sha256": "ec17a748036d4b2ffa1ce47f82ac02e191fe33eb4e087c06413ab907e4082eb2",
+      "bytes": 1450135,
+      "dimensoes": [
+        1408,
+        1117
+      ],
+      "corpos": 16,
+      "componentesSecundarios": 0,
+      "motivo": "Trocas 5→6,9→10→11 e13→14→15 sem duas passagens opostas"
+    },
+    {
+      "arquivo": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/animal_breeder/andar-s-2.png",
+      "geracao": "exec-90142e5d-180f-418e-84a7-e1efa4bf57a8",
+      "sha256": "0d8e44088e38a60e2a18d9f7ef098928914d43f1ed85b135c213c2524084a74b",
+      "bytes": 2140844,
+      "dimensoes": [
+        1774,
+        887
+      ],
+      "corpos": 16,
+      "componentesSecundarios": 0,
+      "motivo": "1-8 mesmo apoio,9-12 oposto,13 volta,14-15 oposto,16 volta;12/14 estreitam sem progressao"
+    }
+  ],
+  "revisaoIndependente": "revisao_serf;ambasreprovadas;folhasestaticas;semGIF/jogo",
+  "andar16": false,
+  "acoes16": false,
+  "direcoesAptas": [],
+  "atlasNovo": null,
+  "atlasAnteriorBytes": 270167,
+  "padraoPreservado": true,
+  "distUltimoBuildBytes": 58815147,
+  "proximo": "butcher"
+}

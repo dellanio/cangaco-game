@@ -175,8 +175,8 @@
     {
       "id": "animal_breeder",
       "montado": false,
-      "estado16": "pendente",
-      "tentativas": 0,
+      "estado16": "reprovada",
+      "tentativas": 2,
       "andar16": false,
       "acoes16": false,
       "acoes": [
@@ -189,10 +189,8 @@
         "morrer": 12
       },
       "pendencias": [
-        "produzir/revisar caminhada16",
-        "acoes16",
-        "5vistas/capturasURLnormal",
-        "atlas/dist"
+        "andar-S reprovado2vezes;passagens e apoios incoerentes",
+        "demaisvistas/acoes16naogeradas;padrao8preservado"
       ]
     },
     {
