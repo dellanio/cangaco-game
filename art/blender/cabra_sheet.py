@@ -62,6 +62,15 @@ PRES = dict(
 )
 
 
+def load_blade_comp(path=None):
+    """Compensação H04b do osso `weapon` por (perfil, direção, estado, amostra), gerada por cabra_blade.py (busca numérica; parâmetros declarados em blade_comp.json)."""
+    path = path or os.path.join(HERE, "blade_comp.json")
+    return json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {}
+
+
+BLADE_COMP = load_blade_comp()
+
+
 def parse():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=os.path.join(HERE, "out", "sheet"))
@@ -78,6 +87,7 @@ def parse():
     ap.add_argument("--preview", action="store_true", help="não empacota; só grava quadros soltos")
     ap.add_argument("--prm", default="", help="JSON com overrides de cabra_model.PRM (parâmetros de forma)")
     ap.add_argument("--pres", default="", help="JSON com overrides de PRES")
+    ap.add_argument("--blade-comp", default="", help="JSON alternativo de compensação do facão (padrão: blade_comp.json; 'none' desliga)")
     ap.add_argument("--walk-amp", type=float, default=0.37)
     return ap.parse_args(K.script_args())
 
@@ -298,6 +308,11 @@ def main():
     from PIL import Image
     a = parse()
     t0 = time.time()
+    global BLADE_COMP
+    if a.blade_comp == "none":
+        BLADE_COMP = {}
+    elif a.blade_comp:
+        BLADE_COMP = load_blade_comp(a.blade_comp)
     pres = dict(PRES)
     if a.pres:
         pres.update(json.loads(a.pres))
@@ -394,6 +409,9 @@ def main():
                 for (st_, i, t, d, rr, ground) in pose_list:
                     if st_ != st:
                         continue
+                    comp = BLADE_COMP.get(CUR.get("prof"), {}).get(dn, {}).get(st, {}).get(str(i))
+                    if comp and any(comp):
+                        d = dict(d); d["weapon"] = tuple(comp)
                     C.apply_pose(arm, d, rr, (0, ground, 0)); bpy.context.view_layer.update()
                     fp = os.path.join(pdir, f"{tag or ptype}-{dn}-{st}-{i:02d}.png")
                     render_to(fp)
@@ -420,7 +438,7 @@ def main():
         for prof in profiles:
             preset_ = profile_camera(prof)
             yaws_, cvec, rvec = dir_yaws(preset_)
-            CUR["preset"], CUR["yaws"] = preset_, yaws_
+            CUR["preset"], CUR["yaws"], CUR["prof"] = preset_, yaws_, prof
             pdir = os.path.join(outdir, prof)
             os.makedirs(pdir, exist_ok=True)
             native_ppu = 720.0 / preset_["verticalSpan"]
