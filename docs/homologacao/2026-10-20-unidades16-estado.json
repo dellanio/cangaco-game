@@ -241,7 +241,7 @@
       "id": "miner",
       "montado": false,
       "estado16": "candidata",
-      "tentativas": 0,
+      "tentativas": 1,
       "andar16": false,
       "acoes16": false,
       "acoes": [
@@ -254,6 +254,7 @@
         "morrer": 12
       },
       "pendencias": [
+        "primeira expansao16reprovada;resta1chamada/1reprovacao",
         "4chaves aptas somente a ensaio16;16ainda nao gerados",
         "proporcoes de pernas/botas,escala e nitidez no tamanho de uso",
         "demaisvistas,acoes16,capturasURLnormal,atlas/dist"

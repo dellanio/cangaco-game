@@ -5,9 +5,9 @@
   "estado": "candidata-parcial",
   "andar16": false,
   "acoes16": false,
-  "tentativasReprovadas": 0,
+  "tentativasReprovadas": 1,
   "chamadas": {
-    "image_gen": 1,
+    "image_gen": 2,
     "SpriteCook": 0,
     "custoMonetario": "nao informado"
   },
@@ -78,6 +78,14 @@
       "bytes": 1131083,
       "quadros": 4,
       "estado": "APTO somente a guiar piloto16;nao animacao homologada"
+    },
+    {
+      "id": "exec-216015b0-141a-455a-8943-cb46a6fc3007",
+      "arquivo": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/miner/andar-s-1.png",
+      "sha256": "6db6ca419d80ab32b7e367bfa71c4bf292cb6f4630472a43857c899c4c7f20b8",
+      "bytes": 1769418,
+      "quadros": 16,
+      "estado": "reprovada temporalmente;chaves nao encadeadas"
     }
   ],
   "revisaoIndependente": "revisao_serf;chaves estaticas;semGIF/jogo",
