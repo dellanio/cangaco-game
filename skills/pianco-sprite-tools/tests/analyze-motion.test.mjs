@@ -1,3 +1,4 @@
+import { spawnSync } from 'node:child_process';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -70,3 +71,16 @@ test('exporta GIFs e PNGs reais preservando a fonte e a ordem', () => fixture((d
 }));
 
 
+
+test('preserva800ms com preparacao de300ms e golpe de500ms sem fabricar quadros', () => fixture((dir, spec) => {
+  spec.clips[0].frames[0].durationMs = 300;
+  spec.clips[0].frames[1].durationMs = 500;
+  const file = path.join(dir, 'timing.json'), output = path.join(dir, 'timed');
+  fs.writeFileSync(file, JSON.stringify(spec));
+  exportMotion(file, output);
+  const probe = spawnSync('ffprobe', ['-v', 'error', '-show_entries', 'packet=duration_time', '-of', 'json', path.join(output, 'walk.gif')], { encoding: 'utf8' });
+  assert.equal(probe.status, 0, probe.stderr);
+  assert.deepEqual(JSON.parse(probe.stdout).packets.map(p => Number(p.duration_time)), [0.3, 0.5]);
+  spec.clips[0].frames[1].durationMs = 400;
+  assert.throws(() => analyzeMotion(spec, dir));
+}));

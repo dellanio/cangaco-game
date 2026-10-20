@@ -71,6 +71,8 @@ export function analyzeMotion(spec, cwd = '.') {
       if (image.width !== spec.frameSize[0] || image.height !== spec.frameSize[1]) throw new Error('Quadro difere do frameSize');
       return { meta, image, measure: silhouette(image), hash: sha(image.data) };
     });
+    const timings = frames.map(f => f.meta.durationMs);
+    if (timings.some(t => t !== undefined) && (timings.some(t => !Number.isInteger(t) || t < 10 || t % 10 !== 0) || Math.abs(timings.reduce((a, b) => a + b, 0) - spec.cycleSeconds * 1000) > 0.001)) throw new Error('Duracoes por quadro devem ser multiplos de10ms e somar o ciclo');
     const transitions = frames.map((f, i) => ({ ...transition(f, frames[(i + 1) % frames.length]), loopBoundary: i === frames.length - 1 }));
     const duplicates = [];
     for (let i = 0; i < frames.length; i++) for (let j = i + 1; j < frames.length; j++) if (frames[i].hash === frames[j].hash) duplicates.push([frames[i].meta.sourceIndex, frames[j].meta.sourceIndex]);
@@ -104,6 +106,34 @@ function text(image, value, x, y) {
     const glyph = FONT[char] ?? FONT['?'];
     for (let yy = 0; yy < 5; yy++) for (let xx = 0; xx < 3; xx++) if (glyph[yy * 3 + xx] === '1') dot(image, x + n * 8 + xx * 2, y + yy * 2, [245, 232, 196], 0);
   }
+}
+// Altera apenas os atrasos GCE do GIF; nenhum pixel ou quadro e interpolado.
+export function retimeGif(bytes, durationsMs) {
+  const result = new Uint8Array(bytes);
+  const read = (i) => result[i];
+  let offset = 13 + ((read(10) & 128) ? 3 * (1 << ((read(10) & 7) + 1)) : 0), delays = 0, images = 0;
+  const skipBlocks = () => { while (offset < result.length && read(offset)) offset += 1 + read(offset); offset++; };
+  if (String.fromCharCode(...result.subarray(0, 3)) !== 'GIF') throw new Error('GIF invalido');
+  while (offset < result.length) {
+    const tag = read(offset++);
+    if (tag === 0x3b) break;
+    if (tag === 0x21) {
+      const label = read(offset++);
+      if (label === 0xf9) {
+        if (read(offset) !== 4 || !Number.isInteger(durationsMs[delays]) || durationsMs[delays] < 10 || durationsMs[delays] % 10 !== 0) throw new Error('Temporizacao GIF invalida');
+        const delay = durationsMs[delays++] / 10;
+        if (delay > 65535) throw new Error('Atraso GIF excede16bits');
+        result[offset + 2] = delay & 255; result[offset + 3] = delay >> 8;
+      }
+      skipBlocks();
+    } else if (tag === 0x2c) {
+      const packed = read(offset + 8); offset += 9;
+      if (packed & 128) offset += 3 * (1 << ((packed & 7) + 1));
+      offset++; skipBlocks(); images++;
+    } else throw new Error('Bloco GIF desconhecido');
+  }
+  if (delays !== durationsMs.length || images !== durationsMs.length) throw new Error('GIF nao tem a contagem declarada de quadros');
+  return result;
 }
 export function exportMotion(specPath, outputDir, options = {}) {
   const cwd = path.dirname(path.resolve(specPath)), spec = JSON.parse(fs.readFileSync(specPath, 'utf8')), report = analyzeMotion(spec, cwd);
@@ -148,6 +178,7 @@ export function exportMotion(specPath, outputDir, options = {}) {
       const args = ['-hide_banner', '-loglevel', 'error', '-y', '-framerate', String(clip.fps), '-i', path.resolve(dir, '%03d.png'), '-vf', 'split[a][b];[a]palettegen[p];[b][p]paletteuse', '-loop', '0', output];
       const result = spawnSync(options.ffmpeg ?? 'ffmpeg', args, { encoding: 'utf8' });
       if (result.error || result.status !== 0) throw new Error('FFmpeg: ' + (result.error?.message ?? result.stderr));
+      if (clip.frames.every(f => f.durationMs !== undefined)) fs.writeFileSync(output, retimeGif(fs.readFileSync(output), clip.frames.map(f => f.durationMs)));
     }
   }
   const serializable = { ...report, clips: report.clips.map(({ images, ...clip }) => ({ ...clip, exportedFrames: images.length })) };
@@ -161,4 +192,3 @@ if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.ar
     console.log(JSON.stringify({ id: report.id, approved: report.approved, clips: report.clips.map(c => ({ id: c.id, frames: c.frameCount, fps: c.fps })) }));
   } catch (error) { console.error(error.message); process.exitCode = 1; }
 }
-
