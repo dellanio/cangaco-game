@@ -1,0 +1,51 @@
+{
+  "id": "baker",
+  "rodada": "unidades16-20261020",
+  "estado": "reprovada",
+  "aceite": "ada08fc2",
+  "tentativasReprovadas": 2,
+  "metodo": "duas tentativas de uma meia passada nativa8;NENHUM16concluido;segunda metade nao gerada apos duas reprovacoes",
+  "referenciaPropria": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/baker/base-s.png",
+  "chamadas": {
+    "image_gen": 2,
+    "SpriteCook": 0,
+    "custoMonetario": "nao informado"
+  },
+  "fontes": [
+    {
+      "arquivo": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/baker/meia-direita-1.png",
+      "geracao": "exec-437ca464-09c4-41b3-8bc8-4f48abb3cf16",
+      "sha256": "d9721ba04d46ef6d52d7c1f4af6949eecfedb33d2b210658981e5b59a9a0dd75",
+      "bytes": 2268187,
+      "dimensoes": [
+        1536,
+        1024
+      ],
+      "corpos": 8,
+      "componentesSecundarios": 0,
+      "motivo": "1→2trocaprematura,4cruza/5eleva,6→7→8alternam;naomeiapassadaunica"
+    },
+    {
+      "arquivo": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/baker/meia-direita-2.png",
+      "geracao": "exec-8ed2e8fd-9191-46b3-ad9d-af220b67db86",
+      "sha256": "6dae1bc4f8794d4f1fa0253b34adb595a1593252950c3f30be9b7976fc0ddb53",
+      "bytes": 2314257,
+      "dimensoes": [
+        1536,
+        1024
+      ],
+      "corpos": 8,
+      "componentesSecundarios": 0,
+      "motivo": "1isolado,2-7desenvolvemladocontrario,8retornainicio;naoterminacompeoposto;8nao16"
+    }
+  ],
+  "revisaoIndependente": "revisao_serf;ambasreprovadas;folhasestaticas;semGIF/jogo",
+  "andar16": false,
+  "acoes16": false,
+  "direcoesAptas": [],
+  "atlasNovo": null,
+  "atlasAnteriorBytes": 288870,
+  "padraoPreservado": true,
+  "distUltimoBuildBytes": 58815147,
+  "proximo": "animal_breeder"
+}
