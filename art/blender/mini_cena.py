@@ -31,6 +31,7 @@ def parse():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=os.path.join(HERE, "out"))
     ap.add_argument("--models", default=os.path.join(REPO, "public", "models"))
+    ap.add_argument("--only", default="cupinzeiro,mandacaru", help="V2-REF C1: só o mandacaru muda (superfície); o cupinzeiro é ACEITO e não é regerado")
     return ap.parse_args(K.script_args())
 
 
@@ -121,18 +122,20 @@ def build_cactus():
 
 
 def paint_cactus(c):
+    # M03 (V2-REF C1): 3 níveis de valor LARGOS por costela (vale/meio/crista), longitudinais; verde #5E6B4F no vale e meio, dryGreen #7C8B6A na crista; AO leve; sem brilho/espinho branco.
     P, N, E = c["P"], c["N"], c["E"]
     u = E[:, 0]
     rib = 0.5 + 0.5 * np.cos(4 * (2 * math.pi * u - math.pi))      # 1 na crista da costela, 0 no vale
-    col = M.mix(np.broadcast_to(GREEN, P.shape).copy(), DRY, 0.15 + 0.70 * rib ** 1.4)
-    col = col * (0.92 + 0.14 * smoothstep(0.0, 3.2, P[:, 1]))[:, None]                # mais claro no alto
-    # espinhos: pontos marrons pequenos na linha da crista (não brancos)
+    col = np.broadcast_to(GREEN * 0.92, P.shape).copy()                                    # vale: verde um degrau abaixo
+    col = M.mix(col, GREEN, smoothstep(0.22, 0.40, rib))                                   # corpo da costela
+    col = M.mix(col, DRY, smoothstep(0.66, 0.84, rib))                                     # crista: verde seco
+    col = col * (0.97 + 0.06 * smoothstep(0.0, 3.2, P[:, 1]))[:, None]                    # levemente mais claro no alto
     dots = (rib > 0.93) & (np.sin(E[:, 1] * 220) > 0.78)
-    col = M.mix(col, hexrgb("#5A3F2B"), dots * 0.45)
-    col = M.mix(col, SHADOW, 0.55 * smoothstep(0.30, 0.0, P[:, 1]))                    # terra no pé
-    col = col * (1 + 0.07 * (M.vnoise(P, 14, 3) - 0.5))[:, None]
-    c["ao_strength"] = 0.8
-    c["grad"] = 0.94 + 0.10 * np.clip(N[:, 1], -1, 1)
+    col = M.mix(col, hexrgb("#5A3F2B"), dots * 0.40)                                       # espinhos: pontos marrons pequenos (não brancos)
+    col = M.mix(col, SHADOW, 0.45 * smoothstep(0.30, 0.0, P[:, 1]))                        # terra no pé
+    col = col * (1 + 0.03 * (M.vnoise(P, 14, 3) - 0.5))[:, None]
+    c["ao_strength"] = 0.12
+    c["grad"] = 0.99 + 0.03 * np.clip(N[:, 1], -1, 1)
     return np.clip(col, 0, 1)
 
 
@@ -161,10 +164,13 @@ def main():
     a = parse()
     os.makedirs(a.out, exist_ok=True); os.makedirs(a.models, exist_ok=True)
     rep = {}
-    mound = build_mound()
-    rep["cupinzeiro"] = bake_and_export("cupinzeiro", [mound], {"mound": paint_mound}, 256, a.out, a.models)
-    cactus = build_cactus()
-    rep["mandacaru"] = bake_and_export("mandacaru", cactus, {"cactus": paint_cactus}, 256, a.out, a.models)
+    only = a.only.split(",")
+    if "cupinzeiro" in only:
+        mound = build_mound()
+        rep["cupinzeiro"] = bake_and_export("cupinzeiro", [mound], {"mound": paint_mound}, 256, a.out, a.models)
+    if "mandacaru" in only:
+        cactus = build_cactus()
+        rep["mandacaru"] = bake_and_export("mandacaru", cactus, {"cactus": paint_cactus}, 256, a.out, a.models)
     json.dump(rep, open(os.path.join(a.out, "mini_cena_report.json"), "w", encoding="utf-8"), indent=1, ensure_ascii=False)
     print(json.dumps(rep, indent=1, ensure_ascii=False))
 

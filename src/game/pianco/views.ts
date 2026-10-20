@@ -128,7 +128,7 @@ export class PiancoViews {
         }
       }
       // flash local: visível enquanto flashT < flashMs (sempre ao menos um frame), contado em tempo de apresentação
-      v.flash.visible = v.flashT < P.flashMs / 1000;
+      v.flash.visible = this.fx.enabled && v.flashT < P.flashMs / 1000;
       if (v.flashT !== Infinity) v.flashT += dt;
     }
     // removidos da sim: tombam e permanecem como cadáver

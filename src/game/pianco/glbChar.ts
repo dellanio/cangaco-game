@@ -45,7 +45,11 @@ function load(url: string): Promise<Loaded> {
       // material quase sem luz: o atlas pintado É a cor final (sem tone mapping, sem gamma extra)
       const material = new THREE.MeshBasicMaterial({ map, toneMapped: false, side: THREE.FrontSide });
       // contorno pintado sem casca nem 2º material: escurece só o rasante (normal ⟂ vista) em direção ao vinho do atlas, ≤ 0,3 de mistura — sem espessura fixa (contrato AD-V2-03)
-      material.onBeforeCompile = (sh) => {
+      // M03 (V2-REF C1): o rasante só existe onde há normal skinada. Em malha ESTÁTICA (props) o chunk defaultnormal_vertex nem entra no MeshBasicMaterial, vRimN ficava indefinido,
+      // rimF saía 1 e 34 % de malva (0,216/0,102/0,169 linear) lavavam cupinzeiro e mandacaru — pipeline, não pintura. Props: material sem hook.
+      let skinned = false;
+      g.scene.traverse((o) => { if ((o as THREE.SkinnedMesh).isSkinnedMesh) skinned = true; });
+      if (skinned) material.onBeforeCompile = (sh) => {
         sh.vertexShader = sh.vertexShader.replace("void main() {", "varying vec3 vRimN;\nvoid main() {").replace("#include <defaultnormal_vertex>", "#include <defaultnormal_vertex>\n#ifdef USE_SKINNING\n vRimN = transformedNormal;\n#else\n vRimN = vec3(0.0, 0.0, 1.0);\n#endif");
         sh.fragmentShader = sh.fragmentShader.replace("void main() {", "varying vec3 vRimN;\nvoid main() {").replace("#include <color_fragment>", "#include <color_fragment>\n float rimF = 1.0 - clamp(abs(normalize(vRimN).z), 0.0, 1.0);\n diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.216, 0.102, 0.169), 0.34 * smoothstep(0.62, 0.97, rimF));");
       };

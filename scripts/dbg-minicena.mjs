@@ -1,0 +1,32 @@
+import { chromium } from "@playwright/test";
+const browser = await chromium.launch({ args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] });
+const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 } });
+const page = await ctx.newPage();
+await page.goto("http://127.0.0.1:4173/?mute&diag=minicena");
+await page.waitForFunction(() => window.__game?.ready === true && window.__diag, null, { timeout: 90000 });
+await page.waitForTimeout(1200);
+const r = await page.evaluate(() => {
+  const { THREE: T, scene, renderer, render, camera } = window.__diag;
+  const cv = renderer.domElement;
+  const px = (x, y) => { const c = document.createElement("canvas"); c.width = cv.width; c.height = cv.height; const g = c.getContext("2d", { willReadFrequently: true }); g.drawImage(cv, 0, 0); const d = g.getImageData(x - 3, y - 3, 7, 7).data; const s = [0, 0, 0]; for (let i = 0; i < d.length; i += 4) { s[0] += d[i]; s[1] += d[i + 1]; s[2] += d[i + 2]; } return s.map((v) => Math.round(v / 49)); };
+  let cactus = null;
+  scene.traverse((o) => { if (o.userData?.kind === "mandacaru" && o.userData.glb) cactus = o; });
+  const kids = scene.children.map((c) => ({ c, v: c.visible, n: c.type + ":" + (c.name || c.userData?.kind || "") }));
+  const out = { list: kids.map((k) => k.n) };
+  // posição de um ponto do cacto: projeta (3, 1.2, 1)
+  const p = new T.Vector3(3, 1.2, 1).project(camera);
+  const sx = Math.round((p.x * 0.5 + 0.5) * cv.width), sy = Math.round((-p.y * 0.5 + 0.5) * cv.height);
+  out.pt = [sx, sy];
+  render(); out.todos = px(sx, sy);
+  for (const k of kids) k.c.visible = false;
+  cactus.visible = true; render(); out.so_cacto = px(sx, sy);
+  let mats = [];
+  cactus.traverse((m) => { if (m.isMesh) mats.push({ type: m.material.type, map: !!m.material.map, tm: m.material.toneMapped, vc: m.material.vertexColors, color: m.material.color?.getHexString(), fog: m.material.fog, transparent: m.material.transparent, opacity: m.material.opacity, cs: m.material.map?.colorSpace, attrs: Object.keys(m.geometry.attributes) }); });
+  out.mats = mats;
+  for (const k of kids) k.c.visible = k.v;
+  out.renderer = { tm: renderer.toneMapping, exp: renderer.toneMappingExposure, cs: renderer.outputColorSpace };
+  render();
+  return out;
+});
+console.log(JSON.stringify(r, null, 1));
+await browser.close();

@@ -27,7 +27,7 @@ export const sheetUrl = (profile: string, ext: "png" | "json") => `${BASE}sprite
 export const spriteMaterial = new THREE.MeshBasicMaterial({ transparent: true, alphaTest: 0.04, toneMapped: false, depthWrite: true, side: THREE.DoubleSide });
 let current: Sheet | null = null;
 let loading: Promise<void> | null = null;
-export const spriteStats = { profile: "", loadMs: 0, bytes: 0, width: 0, height: 0, mipsBytes: 0, textures: 0, quads: 0, loads: 0, sha256: "" };
+export const spriteStats = { profile: "", loadMs: 0, bytes: 0, width: 0, height: 0, mipsBytes: 0, mipsBytesSeTivesse: 0, textures: 0, quads: 0, loads: 0, sha256: "" };
 
 export const sheetReady = (): boolean => current !== null;
 export const activeProfile = (): string => current?.meta.profile ?? "";
@@ -41,14 +41,16 @@ export function useProfile(profile: string): Promise<void> {
     const meta = (await (await fetch(sheetUrl(profile, "json"))).json()) as SheetMeta;
     const tex = await new THREE.TextureLoader().loadAsync(sheetUrl(profile, "png"));
     tex.colorSpace = THREE.SRGBColorSpace;
-    tex.generateMipmaps = true; tex.minFilter = THREE.LinearMipmapLinearFilter; tex.magFilter = THREE.LinearFilter;
+    // sem mips (decisão C1): a margem transparente entre quadros é de 3–5 px, então níveis ≥ 2 trariam alfa do vizinho (scripts/v2c1-mips.py);
+    // a câmera é fixa e a minificação máxima medida é ≈ 0,7× (mobile) → bilinear basta e poupa 1/3 da memória
+    tex.generateMipmaps = false; tex.minFilter = THREE.LinearFilter; tex.magFilter = THREE.LinearFilter;
     tex.anisotropy = 1; tex.premultiplyAlpha = false; tex.flipY = true;
     const bytes = meta.atlas.w * meta.atlas.h * 4;
     const old = current;
     current = { meta, texture: tex, bytes, loadMs: Math.round(performance.now() - t0) };
     spriteMaterial.map = tex; spriteMaterial.needsUpdate = true;
     old?.texture.dispose();
-    Object.assign(spriteStats, { profile, loadMs: current.loadMs, bytes, width: meta.atlas.w, height: meta.atlas.h, mipsBytes: Math.round(bytes * 4 / 3), textures: 1, quads: Object.values(meta.frames).reduce((n, d) => n + Object.values(d).reduce((m, a) => m + a.length, 0), 0), sha256: meta.sha256 });
+    Object.assign(spriteStats, { profile, loadMs: current.loadMs, bytes, width: meta.atlas.w, height: meta.atlas.h, mipsBytes: 0, mipsBytesSeTivesse: Math.round(bytes * 4 / 3), textures: 1, quads: Object.values(meta.frames).reduce((n, d) => n + Object.values(d).reduce((m, a) => m + a.length, 0), 0), sha256: meta.sha256 });
     spriteStats.loads++;
   })().finally(() => { loading = null; });
   return loading;

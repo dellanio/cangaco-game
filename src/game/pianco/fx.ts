@@ -41,8 +41,11 @@ export class PiancoFx {
   }
 
   /** Uma passada: `dustPerStep` partículas saindo do pé, vida `dustLifetimeMs`, deriva ≤ `dustRadiusTiles`. */
+  /** Diagnóstico (?vfx=0): desliga poeira, marcadores e flash para o vídeo "sem VFX"; nunca afeta a sim. */
+  enabled = true;
+
   dust(x: number, z: number, now: number): void {
-    if (this.reduced) return;
+    if (this.reduced || !this.enabled) return;
     this.lastAt.dust = now;
     for (let n = 0; n < P.dustPerStep; n++) {
       const p = this.puffs.find((q) => q.t >= q.life); // pool: com o cap global cheio, a partícula é descartada
@@ -61,6 +64,7 @@ export class PiancoFx {
 
   /** Marcador terra/papel de 1 s no destino (papel) ou no alvo de ataque (terra). */
   marker(x: number, z: number, now: number, attack = false): void {
+    if (!this.enabled) return;
     const mesh = new THREE.Mesh(this.markerGeo, attack ? this.markerMatEarth : this.markerMat);
     mesh.rotation.x = -Math.PI / 2; mesh.position.set(x, 0.03, z); mesh.renderOrder = -1;
     this.scene.add(mesh);

@@ -11,7 +11,7 @@ import { game, gameRender } from "./game";
 import { PiancoViews } from "./game/pianco/views";
 import { MODEL_URLS } from "./game/pianco/models";
 import { preloadModels } from "./game/pianco/glbChar";
-import { useProfile, spriteStats } from "./game/pianco/spriteChar";
+import { useProfile, spriteStats, spriteMaterial } from "./game/pianco/spriteChar";
 import { CABRA_URL } from "./game/pianco/models";
 import { setMaskMode } from "./game/pianco/forge";
 import { bodyVolume, sway } from "./game/pianco/render";
@@ -59,6 +59,8 @@ if (!lab) gameRender.buildWorld(stage.scene, { target: stage.target, diag });
 const views = new PiancoViews(stage.scene);
 views.camera = stage.camera;
 views.profile = () => stage.preset();
+if (q.get("vfx") === "0") views.fx.enabled = false; // diagnóstico: vídeo sem VFX (poeira, marcadores, flash)
+(window as unknown as { __spriteMaterial: unknown }).__spriteMaterial = spriteMaterial;
 const audio = new AudioManager({ hit: "hitHurt", swing: "click", death: "explosion", ui: "blipSelect", won: "powerUp", lost: "explosion" });
 const perf = new PerfMetrics(stage.renderer);
 
