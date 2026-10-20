@@ -2,13 +2,13 @@
   "id": "sword_fighter",
   "rodada": "unidades16-20261020",
   "aceite": "f4f07b42",
-  "estado": "candidata parcial;quadros isolados nao aprovam animacao",
-  "tentativasReprovadas": 1,
+  "estado": "reprovada2/2;piloto encerrado,legado preservado",
+  "tentativasReprovadas": 2,
   "metodo": "Um quadro integral nativo por chamada;pilotoEantesS;nenhum ciclo montado",
   "referenciaPropria": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/sword_fighter/base-e.png",
   "referenciasParciais": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/sword_fighter/referencias-parciais.json",
   "chamadas": {
-    "image_gen": 2,
+    "image_gen": 3,
     "SpriteCook": 0,
     "tetoPilotoE": 17,
     "custoMonetario": "nao informado"
@@ -36,6 +36,21 @@
       "corpos": 1,
       "componentesSecundarios": 0,
       "estado": "reprovada no apoio distante: residual geometrico 2.385505711px > 1px; calcanhar proximo passou somente seu contato"
+    },
+    {
+      "id": "exec-dc5e44ff-f453-47c6-a567-ac00927de548",
+      "arquivo": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/sword_fighter/quadro-e-02-2.png",
+      "sha256": "a29d5fb64e0988ec3089e0bc7929279ecfb08e4e47261c297aa5fe39f78ec15d",
+      "bytes": 849657,
+      "quadros": 1,
+      "numero": 2,
+      "dimensoes": [
+        1254,
+        1254
+      ],
+      "corpos": 1,
+      "componentesSecundarios": 0,
+      "estado": "reprovada no segundo apoio:1.508430119px>1px;sem ciclo"
     }
   ],
   "andar16": false,
@@ -45,12 +60,14 @@
   "atlasAnteriorBytes": 400899,
   "padraoPreservado": true,
   "distUltimoBuildBytes": 58815147,
-  "proximo": "unica correcao nativa de E02; medir novamente ambos apoios",
+  "proximo": "bowman;nao reabrir sword_fighter nesta rodada",
   "medicaoApoios": {
     "metodo": "proxy geometrico de borda redesenhada; sem ponto material/runtime",
     "limitePx": 1,
     "calcanharProximo": 0.6823345138941368,
     "pontaDistante": 2.385505710977246,
-    "pontaRelatorio": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/sword_fighter/medida-apoio-ponta-distante-e01-e02.json"
+    "pontaRelatorio": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/sword_fighter/medida-apoio-ponta-distante-e01-e02.json",
+    "correcaoCalcanharProximo": 0.911776644371025,
+    "correcaoPontaDistante": 1.5084301186633005
   }
 }
