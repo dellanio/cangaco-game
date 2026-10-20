@@ -3276,3 +3276,33 @@ Retomada em codex-fase2, HEAD d4dc94e0, árvore limpa; o turno anterior avançou
 Próximo lance_carrier(Aguilhadeiro). Original próprio SHA617bbfa9 conferido e aberto; homologação de repouso lida. Bigode/gibão/lenço/faixa/calça/botas e aguilhada fina inteira próprios, cabeça descoberta. Atlas legado336544bytes preservado. A haste ultrapassa a cabeça, portanto a régua humana deve excluir a ponta da arma e medir coroa até sola. Esse requisito foi fixado antes de nova arte, não muda o limite1px ou a régua humana92perfil. Bbox total também será registrado; nenhuma correção de escala individual de quadros.
 
 Aceite próprio escrito antes das derivações/geração, teto17/duas reprovações e demais portões mantidos. Nenhuma arte/derivação nova desteID ainda. Semprodução/sim/data/main/merge/push; dist da última medição58815147bytes.
+
+## 2026-10-20 — I-ARTE-AGUILHADEIRO-PINTADO-DEZESSEIS (primeiro contato leste e régua humana)
+
+Aceite6ac7186b antes de derivações/arte, verify:rapido0/39s, tipos/lint/dados verdes, zero testes relacionados a registros. Fonte própria original-1/SHA617bbfa9 aberta. Terceira figura bbox992,20..1161,698; perfil recortado rigidamente [920,0,400,725], padding725quadrado,272787bytes; torso próprio156072bytes. Ambas referências abertas; guarda alfa128nas bordas e escala1 mantidas, hashes externos em referencias-parciais.json. Nenhuma outra unidade enviada.
+
+E01 exec-7fec5e4c-b2de-49e0-aa10-3a52c27a2a85 preservada externamente com prompt/auditoria: dimensões REAIS1133x1388, não o1254quadrado pedido;710416bytes,um corpo,zero secundários>=2 sob trava. Não foi redimensionada. Principal abriu: aguilhada fina inteira portada pela direita com extremidade inferior acima do chão, braço livre à frente, mesmo equipamento/roupa/rosto e volume de peito/braços, heel próximo baixo e antepé elevado, pé distante atrás. Revisor independente revisao_unidades abriu e considerou apta SOMENTE a orientarE02; não aprovou ciclo ou runtime.
+
+Revisor escolheu ANTES da medição bbox humano [262,230,867,1252], excluindo ponta da arma; bbox total [262,54,867,1252]. Altura humana1023 é anotação anatômica independente, não classificação automática de cabelo. ROIs heel[630,1190,110,80] e ponta[365,1170,130,80]. Régua sob trava0: escala comum92/1023=.08993157380,recuo44.478260870fonte/fase. Heelcentro[675.5,1250.8],alvoE02[631.021739,1250.8];pontacentro[416.5,1229.275862],alvoE02[372.021739,1229.275862]. BandasX661..690e388..445 inteiramente interiores. Régua externa fixada antes de E02. Mesmosalfa128/faixa2/avançoRoot4px/limite1, sem mover ou normalizar fontes. Intermediárias precisam conservar canvas real e escala comum.
+
+Uma chamada nativa, teto17,zero correções/reprovações até aqui;zeroSpriteCook/custo monetário não informado. NenhumE02/ciclo16/GIF/captura nova no jogo/atlasnovo/integração. Atlas legado336544bytes preservado;dist58815147bytes. Tabela29:19reprovadas,1candidata parcial,9pendentes. Sem main/merge/push/sim/data/.claude/test-results.
+
+
+## 2026-10-20 — I-ARTE-AGUILHADEIRO-PINTADO-DEZESSEIS (recepção E02, primeira reprovação)
+
+Controle E01 conferido por verify:rapido0/42s, tipos/lint/dados verdes, zero testes relacionados a registros. Para cumprir o pedido do operador de um commit de resultado por unidade além do aceite prévio, os registros desta unidade serão consolidados no encerramento. Isso prevalece sobre a recomendação da skill de versionar controle antes de cada nova chamada; fontes/prompts/auditorias continuam preservados externamente a cada geração. Sem reescrever histórico anterior.
+
+E02 exec-25e6deea-5d68-425e-a21f-b03af9589a69 preservada externamente com prompt/auditoria:1133x1388,mesmo canvas real daE01,727694bytes,um corpo,zero secundários>=2 sob trava. Principal abriu saída/recortes: sola próxima assenta, joelhos flexionam, aguilhada portada e braço livre ainda à frente. Revisor independente revisao_unidades julgou apta somente à medição, sem inferir escala/apoio estável da pose.
+
+ROIs E02 escolhidas antes dos cálculos: heel[600,1185,95,80],ponta[335,1170,130,85], E01 imutável. Bandas alfa128/faixa2 inteiramente interiores. Sob trava: heelE02[653,1245.595745],delta fonte[-22.5,-5.204255],residual2.031196175px>1; pontaE02[397.5,1233.8],delta[-19,+4.524138],residual2.327142779px>1. Ambos scripts/agregado saíram1. Mesma escala humana92/1023, avançoRoot4px e limite1. Primeira reprovação doID, não duas por contato. Proxy geométrico de borda redesenhada, sem incerteza física calibrada nem runtime.
+
+Próximo: única correção nativa de E02 para completar recuo dos boots e restaurar suas alturas, sem alterar resto/escala/fontes por script. Duas chamadas nativas,zeroSpriteCook,custo monetário não informado. NenhumE03/ciclo16/GIF/captura nova no jogo/atlas novo/integração; atlas legado336544bytes e dist58815147bytes preservados. Sem main/merge/push/sim/data/.claude/test-results.
+
+
+## 2026-10-20 — I-ARTE-AGUILHADEIRO-PINTADO-DEZESSEIS (encerrado2/2 no segundo apoio)
+
+Única correção nativa exec-d548314f-c093-4767-b779-ebeec8f41a1c preservada externamente como quadro-e-02-2.png, com prompt/auditoria:1133x1388,731012bytes,um corpo,zero secundários>=2 sob trava. Principal abriu saída e recortes; próximo boot muda coerentemente, mas pé distante parece avançar. Revisor independente revisao_unidades abriu e selecionou ANTES do cálculo heel[580,1190,95,85] para isolar o salto antes do antepé mais baixo; ponta[335,1170,130,85] mantida. E01/régua humana imutáveis. Bandas alfa128/faixa2 inteiramente interiores, sem corte ou outra perna/haste.
+
+Sob trava: heel corrigido[640,1257.108108],delta fonte[-35.5,+6.308108],residual0.986797306px<=1,script0. Ponta corrigida[417.5,1243.185185],delta[+1,+13.909323],residual4.276945097px>1,script1/agregado1. O pé distante avançou1px na fonte desdeE01 em vez de recuar44.478px; o passe do heel não compensa isso. Segunda reprovação doID, confirmada independentemente, sem E03/novaROI/terceira tentativa/alteração de limite ou ritmo. Esses números são proxy de borda redesenhada sem incerteza física calibrada, não medição física exata/runtime.
+
+Três chamadas nativas,zeroSpriteCook,custo monetário não informado. Fontes/prompts/recortes/relatórios preservados fora do git. Sem E03a16, demais vistas, atacar/morrer16, ciclo/GIF/captura nova no jogo/atlas novo ou integração. Atlas legado336544bytes;dist medido58815147bytes,abaixo80MB. Diff contra main vazio em src/sim,data,src/render,assets/sprites,manifesto,.claude,test-results. Tabela29:20reprovadas,9pendentes. Próximo pikeman(Ferrão), sem reabrir esteID. Sem main/merge/push;AGENT_STOP ausente. Meta permanece ativa e incompleta. Registro consolidado desta unidade em um único commit de resultado, além do aceite prévio.

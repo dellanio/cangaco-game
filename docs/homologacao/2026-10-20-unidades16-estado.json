@@ -439,8 +439,8 @@
     {
       "id": "lance_carrier",
       "montado": false,
-      "estado16": "pendente",
-      "tentativas": 0,
+      "estado16": "reprovada",
+      "tentativas": 2,
       "andar16": false,
       "acoes16": false,
       "acoes": [
@@ -455,10 +455,8 @@
         "morrer": 12
       },
       "pendencias": [
-        "produzir/revisar caminhada16",
-        "acoes16",
-        "5vistas/capturasURLnormal",
-        "atlas/dist"
+        "pilotoE encerrado2/2:ponta4.276945097px>1;heelpassou;proxysemruntime",
+        "E03a16,demaisvistas e acoes16naogerados;legado8preservado"
       ]
     },
     {

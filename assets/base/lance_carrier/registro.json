@@ -1,0 +1,69 @@
+{
+  "id": "lance_carrier",
+  "rodada": "unidades16-20261020",
+  "aceite": "6ac7186b",
+  "estado": "reprovada2/2;piloto encerrado,legado preservado",
+  "tentativasReprovadas": 2,
+  "metodo": "Um quadro integral nativo por chamada;pilotoEantesS;nenhum ciclo montado",
+  "referenciaPropria": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/lance_carrier/base-e.png",
+  "referenciasParciais": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/lance_carrier/referencias-parciais.json",
+  "chamadas": {
+    "image_gen": 3,
+    "SpriteCook": 0,
+    "tetoPilotoE": 17,
+    "custoMonetario": "nao informado"
+  },
+  "fontes": [
+    {
+      "id": "exec-7fec5e4c-b2de-49e0-aa10-3a52c27a2a85",
+      "arquivo": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/lance_carrier/quadro-e-01-1.png",
+      "sha256": "02e7f441efd32ea76765445daa5921ec3bd5f4f56e69d865dba56f00516f1d94",
+      "bytes": 710416,
+      "quadros": 1,
+      "estado": "apta somente a orientar E02; identidade/contato/porte/camera revisados independentemente",
+      "dimensoes": [
+        1133,
+        1388
+      ]
+    },
+    {
+      "id": "exec-25e6deea-5d68-425e-a21f-b03af9589a69",
+      "arquivo": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/lance_carrier/quadro-e-02-1.png",
+      "sha256": "fe53b44d0c6eb9c733cb245edad10fcc7611e13276603816c2ce060c46fcb8cd",
+      "bytes": 727694,
+      "quadros": 1,
+      "numero": 2,
+      "dimensoes": [
+        1133,
+        1388
+      ],
+      "corpos": 1,
+      "componentesSecundarios": 0,
+      "estado": "reprovada1/2:heel2.031196175px e ponta2.327142779px>1"
+    },
+    {
+      "id": "exec-d548314f-c093-4767-b779-ebeec8f41a1c",
+      "arquivo": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/lance_carrier/quadro-e-02-2.png",
+      "sha256": "015b15387062674cbe55d80d8a0b6548a66a15b41a69a40330b22ec878d6f342",
+      "bytes": 731012,
+      "quadros": 1,
+      "numero": 2,
+      "dimensoes": [
+        1133,
+        1388
+      ],
+      "corpos": 1,
+      "componentesSecundarios": 0,
+      "estado": "reprovada2/2:ponta4.276945097px>1;heel.986797306passou"
+    }
+  ],
+  "andar16": false,
+  "acoes16": false,
+  "direcoesAptas": [],
+  "atlasNovo": null,
+  "atlasAnteriorBytes": 336544,
+  "padraoPreservado": true,
+  "distUltimoBuildBytes": 58815147,
+  "proximo": "pikeman;nao reabrir lance_carrier nesta rodada",
+  "regua": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/lance_carrier/regua-e01.json"
+}
