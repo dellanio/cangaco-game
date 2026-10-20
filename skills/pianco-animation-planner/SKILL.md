@@ -24,3 +24,13 @@ Em curral, use primeiro anchors específicos do prédio; caso ausentes, hipótes
 Siga os quatro valores, deslocamento de matiz e luz fixa descritos em ../pianco-render-contract/SKILL.md. Transições suaves de luz e sombra são permitidas dentro de cada material; proíbem-se apenas gradiente de fundo, vinheta e brilho digital/plástico. Mantenha pelo menos três níveis legíveis no zoom 0,5 e sombra interna projetada quando houver elemento que a cause.
 
 A luz de todos os quadros e efeitos segue a fonte única de cima, levemente do sul, sem componente leste-oeste. Pares oeste/leste de unidade podem ser espelhados com camadas e máscara alinhadas. Efeitos e objetos volumétricos precisam manter leitura na prévia com tint 0,8; terreno albedo não recebe sombra direcional pintada.
+
+## Planejamento temporal de unidade
+
+Antes de gerar caminhada ou trabalho, descreva em uma tabela por indice: fase, apoio esquerdo/direito/ambos/desconhecido, posicao do elemento funcional (pe ou ferramenta), evento visual e transicao seguinte. Use a contagem e duracao autorizadas para o lote; aumentar quadros nao aumenta velocidade de locomocao nem tempo de gameplay.
+
+Na caminhada, organize contato -> descida/recepcao de peso -> passagem -> subida -> contato oposto, repetindo para o outro lado. O pe em apoio fica estavel no mundo quando a unidade se desloca; numa animacao in-place, avalie o apoio em relacao ao deslocamento previsto do jogo. Quadril e ombros contrarrotacionam discretamente, bracos respondem ao apoio, joelho flexiona; nao substitua fases por balanco do PNG inteiro. Marque como ausente a pose de passagem que a geracao nao entregou.
+
+No trabalho, marque preparo, antecipacao, aceleracao, impacto e recuperacao; o peso acompanha a ferramenta e o ponto de contato permanece no alvo. Planeje onde as maos seguram o cabo, qual plano o machado percorre e se o laço tem um ou dois golpes. Identidade, escala, camera e dimensoes da ferramenta permanecem estaveis; cortar/plantar e outros gestos distintos nao compartilham automaticamente o mesmo golpe.
+
+Inspecione ultimo -> primeiro e trocas entre acoes/direcoes. Use `pianco-sprite-tools/scripts/analyze-motion.mjs` e [o esquema temporal](../pianco-sprite-tools/references/motion-schema.md) para GIFs, sobreposicao e medidas. Marque fases como planejadas versus observadas; centro de silhueta e borda inferior nao comprovam apoio ou massa. Se a montagem tiver12 quadros de16, declare indices e descartes e preserve a duracao, sem duplicar imagens para completar a contagem. Gere/compare um piloto antes de expandir vistas. Quando o operador pedir GIFs, entregue GIFs; uma pagina HTML e somente apoio interno opcional.

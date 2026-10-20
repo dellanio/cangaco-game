@@ -20,3 +20,7 @@ O teste dirigido é `node --test --test-isolation=none skills/pianco-sprite-tool
 
 Na etapa 0 histórica, `mode: trial` permite ensaio sem aprovação. O validador aceita cinco direções canônicas com oeste derivável por espelho e testa luz vertical e simetria dos pares leste-oeste quando explícitos. A calibração cromática por região depende da nova folha aprovada; teste visualmente RGB×0,8 antes de homologar.
 
+
+## Movimento e GIFs
+Use scripts/analyze-motion.mjs para comparar sequencias, sobrepor poses, inspecionar a volta do laco e exportar GIFs limpos e de diagnostico. Entrada e limites: [motion-schema.md](references/motion-schema.md). A analise exige marcos/apoio anotados para medir deslize; centro da silhueta nao e centro de massa. Nao aprova naturalidade automaticamente e nao substitui o validador existente. Se o operador pedir apenas GIFs, entregue-os; HTML e opcional interno.
+

@@ -2819,3 +2819,9 @@ Brutos, prompts, hashes, medidas e GIF diagnostico preservados em D:/projetos-pe
 
 ### Pergunta em aberto desta tarefa
 A retomada da producao de16 poses coerentes precisa de decisao do operador apos esta reprovacao. Nao baixar o aceite nem instalar o ciclo rejeitado para demonstrar entrega.
+
+## 2026-10-20 — I-ARTE-ANALISE-DO-MOVIMENTO (ferramenta temporal e exportacao GIF)
+
+Implementada na codex-fase2 apos aceite671a95fb: skills/pianco-sprite-tools/scripts/analyze-motion.mjs, esquema e5 testes de comportamento. Aceita ordem explicita e poses anotadas; mede transicoes e ultimo-primeiro, dimensoes/centro geometrico da silhueta (inclui ferramenta, nao massa), duplicatas exatas e deslocamento do pe somente quando apoio/marcos estao anotados nos dois quadros. Sem anatomia anotada, status not-evaluated. Exporta GIF limpo e GIF com sobreposicao anterior, trilha, linha de referencia e indices/fases. Nunca aprova naturalidade automaticamente.
+Skill pianco-animation-planner atualizada com fases da passada e do golpe e distincoes planejado/observado; pianco-sprite-tools referencia o comando e limites. Validador anterior intacto. Nenhuma mudanca no renderer, sim ou manifesto.
+Verificado:5/5 testes node:test sob trava; lint dos arquivos passou; quick_validate.py confirmou as duas skills. Aplicacao real a selecao12 em D:/projetos-pessoal/cangaco-game-candidatos/arte/hand-painted-fase2/woodcutter/movimento-selecao12/ gerou GIFs original16/selecao12 e diagnosticos, com mesmo ciclo0,8s (20fps/15fps). Primeira corrida de teste identificou modulo negativo na trilha de ciclo curto e foi corrigido antes de passar, sem afrouxar teste. Naturalidade segue nao homologada. Segue a retomada autorizada dos pilotos frontais andar/cortar; entregar GIFs, HTML somente se necessario internamente.
