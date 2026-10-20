@@ -1,0 +1,92 @@
+{
+  "id": "miner",
+  "rodada": "unidades16-20261020",
+  "aceite": "161640f7",
+  "estado": "candidata-parcial",
+  "andar16": false,
+  "acoes16": false,
+  "tentativasReprovadas": 0,
+  "chamadas": {
+    "image_gen": 1,
+    "SpriteCook": 0,
+    "custoMonetario": "nao informado"
+  },
+  "metodo": "referencias parciais proprias de identidade/material;chaves4nativas antes do piloto16;sem rig ou montagem de membros",
+  "referenciaPropria": "D:/projetos-pessoal/cangaco-game-candidatos/arte/2026-10-piloto-pintado/identidades-lote2-20261018/miner/original-2.png",
+  "referenciaSha256": "af9ef16c6a2022d0c08ccd4f0008f11f4b6670fab78daf4af0342609011ccc40",
+  "referenciasParciais": [
+    {
+      "arquivo": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/miner/referencia-torso.png",
+      "box": [
+        0,
+        0,
+        456,
+        425
+      ],
+      "padding": [
+        28,
+        43
+      ],
+      "scale": 1,
+      "size": 512,
+      "role": "identidade de rosto/roupa/picareta;SEM perna completa",
+      "sha256": "57b5b7007a78ce43b154e0ed8abb7c9694dc6540cceaa5f48a4b207fcf70fdd8",
+      "bytes": 299010
+    },
+    {
+      "arquivo": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/miner/referencia-bota.png",
+      "box": [
+        90,
+        552,
+        160,
+        144
+      ],
+      "padding": [
+        48,
+        56
+      ],
+      "scale": 1,
+      "size": 256,
+      "role": "somente material/formato da propria bota;ignorar pose",
+      "sha256": "9e34220245a0f4347a778d71df008f568fd7147a68a917acce5b5d43625d23e4",
+      "bytes": 37975
+    },
+    {
+      "arquivo": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/miner/referencia-lamparina.png",
+      "box": [
+        350,
+        420,
+        90,
+        180
+      ],
+      "padding": [
+        83,
+        38
+      ],
+      "scale": 1,
+      "size": 256,
+      "role": "somente propria ferramenta;nao emissao luminosa no corpo",
+      "sha256": "4f4c48af83d30b228059d76ef35eb3adf1a50bb469013f60c68f36bd15b66a4d",
+      "bytes": 40090
+    }
+  ],
+  "geracoes": [
+    {
+      "id": "exec-3b3515ed-8146-4dc6-954b-687001705fd7",
+      "arquivo": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/miner/chaves-1.png",
+      "sha256": "a20a004b31ab1671215579043fadbb7269f6bf5b3fc9de91e17db8ebe98ac220",
+      "bytes": 1131083,
+      "quadros": 4,
+      "estado": "APTO somente a guiar piloto16;nao animacao homologada"
+    }
+  ],
+  "revisaoIndependente": "revisao_serf;chaves estaticas;semGIF/jogo",
+  "riscos": [
+    "possivel alongamento de pernas e botas estreitas;conferir tamanho de uso",
+    "piloto ainda precisa demonstrar travessias continuas,apoio,peso e fechamento"
+  ],
+  "atlasNovo": null,
+  "atlasAnteriorBytes": 272659,
+  "padraoPreservado": true,
+  "distUltimoBuildBytes": 58815147
+}

@@ -240,7 +240,7 @@
     {
       "id": "miner",
       "montado": false,
-      "estado16": "pendente",
+      "estado16": "candidata",
       "tentativas": 0,
       "andar16": false,
       "acoes16": false,
@@ -254,10 +254,9 @@
         "morrer": 12
       },
       "pendencias": [
-        "produzir/revisar caminhada16",
-        "acoes16",
-        "5vistas/capturasURLnormal",
-        "atlas/dist"
+        "4chaves aptas somente a ensaio16;16ainda nao gerados",
+        "proporcoes de pernas/botas,escala e nitidez no tamanho de uso",
+        "demaisvistas,acoes16,capturasURLnormal,atlas/dist"
       ]
     },
     {
