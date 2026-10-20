@@ -2979,3 +2979,15 @@ Auditoria2sobtrava1254x1254,1212679bytes,4corpos separados,folga10px,0secundári
 Aceite68574dcdantesdegerar. Original próprio SHA f9b11082conferido;5figuras na fonte,primeira termina emx435/segunda começa emx527. Recorte x0..480/padding724quadrado530382bytes,mesma guarda de corte,sem repintar. Base isolada aberta e identidade sem chapéu/rede/corda/sandálias conferida.
 
 Chaves1(exec-1aaeee72-3bbb-43dd-970e-d698330d0401) preservadas externamente em unidades16-20261020/fisherman,com prompt e auditoria. Uma chamada nativa,0SpriteCook,custo não informado. Auditoria sob trava1199x1312,1446852bytes,4corpos separados,folga31px,0secundários>=2. Principal abriu: as quatro poses mantêm o mesmo pé à esquerda da tela avançado,com variações pequenas; não há contato oposto nem duas passagens estreitas. A instrução de passagem baixa evitou joelho alto,mas não produziu as quatro configurações. Reprovação parcial1/2;revisão independente solicitada. Identidade e equipamento preservados. Não são16prontos;sem GIF/atlasnovo/jogo. Corrigir contatos e passagens antes de expandir,sem espelhar a rede/corda ou fabricar poses.
+
+## 2026-10-20 — I-ARTE-PESCADOR-PINTADO-DEZESSEIS (Pescador encerrado 2/2 nas chaves)
+
+Aceite68574dcd;controle inicialae618e8e. Duas chamadas nativas de quatro chaves baixas, não16;0SpriteCook,custo nativo não informado. Referência artística somente da própria unidade; segunda edita candidata própria mais identidade aprovada. Fontes/prompts/auditorias externos unidades16-20261020/fisherman. Principal e revisao_serf abriram ambas:REPROVADAS.1/3continuam com o pé à esquerda da tela avançado;2/4variam pouco o recolhido sem contato e passagem opostos. Evitar joelho alto não resolveu a construção das poses. Identidade/rede/corda/sandálias preservadas.
+
+Auditoria2sobtrava1199x1312,1411103bytes,4corpos separados,folga25px,0secundários>=2. Orçamento3frontalinterrompido em2pelo limite de reprovações. Nenhum GIF,captura no jogo ou atlas novo;atlas atual387761bytes preservado. Dist última construção58815147bytes,sem alteração de PNG/render/manifesto desde medida. Registro/tabela29:10idsreprovados,19pendentes. Próximo miner. Semsrc/sim/data/.claude/test-results/main/merge/push. Meta ativa.
+
+## Perguntas em aberto
+
+Hipótese para próximo ensaio, não fato comprovado: referências completas podem ancorar excessivamente a pose além da identidade. No próximo aceite, considerar recorte rígido parcial da própria identidade (sem redesenhar), guardando a base integral como régua e registrando explicitamente o papel de cada referência. Essa hipótese não reabre os ids já encerrados nem permite usar outra unidade pintada ou fabricar poses por script.
+
+Fechamento Pescador: verify:rapido saiu0 em43s;typecheck/lint/validate:data verdes,0testes relacionados porque só registros/documentos mudaram. Isso valida os registros, não aprova arte.

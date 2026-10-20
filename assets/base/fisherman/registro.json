@@ -1,0 +1,51 @@
+{
+  "id": "fisherman",
+  "rodada": "unidades16-20261020",
+  "estado": "reprovada",
+  "aceite": "68574dcd",
+  "tentativasReprovadas": 2,
+  "metodo": "duas folhas nativas de quatro poses-chave baixas;nenhum ciclo16gerado;segunda edita propria primeira folha e identidade",
+  "referenciaPropria": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/fisherman/base-s.png",
+  "chamadas": {
+    "image_gen": 2,
+    "SpriteCook": 0,
+    "custoMonetario": "nao informado"
+  },
+  "fontes": [
+    {
+      "arquivo": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/fisherman/chaves-1.png",
+      "geracao": "exec-1aaeee72-3bbb-43dd-970e-d698330d0401",
+      "sha256": "76ff0af98d77c66d240af3438bfa609d0336e6deaddce8f64d66c3f2b8f22ed1",
+      "bytes": 1446852,
+      "dimensoes": [
+        1199,
+        1312
+      ],
+      "corpos": 4,
+      "componentesSecundarios": 0,
+      "motivo": "Quatro poses com mesmo pe avancado;sem contato oposto ou passagens opostas"
+    },
+    {
+      "arquivo": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/fisherman/chaves-2.png",
+      "geracao": "exec-9830b400-b089-4a73-8dc5-54f86878bc24",
+      "sha256": "1235dfd0bbe61d11396ddefdc6df6407648a575574e4eb66a41d0009727fa6b9",
+      "bytes": 1411103,
+      "dimensoes": [
+        1199,
+        1312
+      ],
+      "corpos": 4,
+      "componentesSecundarios": 0,
+      "motivo": "Correcao manteve contatos1/3 e passagens2/4 no mesmo lado;estruturas exigidas ausentes"
+    }
+  ],
+  "revisaoIndependente": "revisao_serf;ambasreprovadas;folhasestaticas;semGIF/jogo",
+  "andar16": false,
+  "acoes16": false,
+  "direcoesAptas": [],
+  "atlasNovo": null,
+  "atlasAnteriorBytes": 387761,
+  "padraoPreservado": true,
+  "distUltimoBuildBytes": 58815147,
+  "proximo": "miner"
+}
