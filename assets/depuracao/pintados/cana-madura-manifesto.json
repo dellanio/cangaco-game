@@ -1,0 +1,30 @@
+{
+  "assets": [
+    {
+      "estados": {
+        "presente": "sprites/resources/pintados/grapes/maduro.png"
+      },
+      "footprint": [
+        1,
+        1
+      ],
+      "id": "grapes",
+      "tipo": "recurso",
+      "tamanho": [
+        256,
+        384
+      ],
+      "licenca": "Arte original gerada para o projeto com OpenAI ImageGen em 2026-10-18",
+      "anchor": [
+        0.5,
+        1
+      ],
+      "origem": {
+        "nota": "Cana-de-acucar adulta; alternativa DEV4x/display64x96,normal preservado",
+        "base": "base/resources/pintados/grapes/maduro/cana-original-1.png",
+        "geracao": "exec-7960922b-3b76-43f6-aa42-ab17bad84824"
+      }
+    }
+  ],
+  "versao": 1
+}

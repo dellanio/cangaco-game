@@ -1,3 +1,4 @@
+import { ehSombraDoAsset, elipseDoAsset } from './sombra-do-asset';
 /**
  * I-TELA-PREMIUM-PROTOTIPO (P2, plano docs/planos/2026-10-16-migracao-visual-premium.md, Fase 0) — a luz do visual
  * premium, ligado por padrao (I-TELA-PREMIUM-LIGADO-POR-PADRAO; `?semPremium` desliga): uma sombra de contato sob cada objeto de pe no chao (predio, arvore,
@@ -73,13 +74,16 @@ export function ligarSombrasDeContato(cena: Phaser.Scene): SombrasDeContato {
       || matriz.ty < vista.y - MARGEM_DA_VISTA || matriz.ty > vista.bottom + MARGEM_DA_VISTA * 4) return;
     // a matriz do mundo ja traz a escala do objeto e a do container: o pe e a base do quadro, abaixo da origem
     const pe = { x: matriz.tx, y: matriz.ty + o.height * (1 - o.originY) * Math.abs(matriz.scaleY) };
-    const e = elipseDaSombra(pe, o.width * Math.abs(matriz.scaleX), fator);
+    const configuracao: unknown = o.getData('sombraDeContato');
+    const e = ehSombraDoAsset(configuracao) ? elipseDoAsset(configuracao, [o.originX, o.originY], [o.width, o.height], matriz)
+      : { ...elipseDaSombra(pe, o.width * Math.abs(matriz.scaleX), fator), opacidade: OPACIDADE };
     let sombra = sombras.get(o);
     if (sombra === undefined) {
       sombra = cena.add.image(0, 0, CHAVE_DA_SOMBRA).setDepth(PROFUNDIDADE).setAlpha(OPACIDADE);
       sombras.set(o, sombra);
     }
-    sombra.setPosition(e.x, e.y).setDisplaySize(e.w, e.h).setVisible(true);
+    sombra.setPosition(e.x, e.y).setDisplaySize(e.w, e.h).setAlpha(e.opacidade).setVisible(true);
+    if (ehSombraDoAsset(configuracao)) o.setData('sombraDeContatoDesenhada', { x: sombra.x, y: sombra.y, w: sombra.displayWidth, h: sombra.displayHeight, opacidade: sombra.alpha });
     vistos.add(o);
   };
 

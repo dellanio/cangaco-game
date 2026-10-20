@@ -1,0 +1,11 @@
+{
+  "sha256": "1aa7f24ddee7ea25625745553bc85bd0131131e55b9db23704ada8b9f1363631",
+  "referencia": "assets/base/resources/pintados/western_mountain/base-original-2.png",
+  "limite": 2,
+  "tentativa": 1,
+  "status": "INSUFICIENTE:6faces nao comportam uniao79x101 dos veios;revisaoindependente,sem integrar",
+  "aceite": "209a8997",
+  "arquivo": "base-original-1.png",
+  "id": "exec-51e30bcd-8989-4cf6-98aa-ae012ef41653",
+  "prompt": "base-prompt-1.txt"
+}

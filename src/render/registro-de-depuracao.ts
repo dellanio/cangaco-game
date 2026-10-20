@@ -1,7 +1,15 @@
-import type { Manifesto } from './manifesto';
+import type { SombraDoAsset } from './sombra-do-asset';
+import type { EntradaDeAsset, Manifesto } from './manifesto';
+import type { CargaNasMaos } from './carga-nas-maos';
 
 interface DepuracaoRegistrada {
   readonly manifesto: Manifesto;
+  readonly texturas?: Readonly<Record<string,string>>;
+  readonly predios?: readonly EntradaDeAsset[];
+  readonly sombrasDePredio?: Readonly<Record<string, SombraDoAsset>>;
+  readonly iconesDePredio?: Readonly<Record<string, string>>;
+  readonly urlsDasMercadorias?: Readonly<Record<string,string>>;
+  readonly cargaNasMaos?: CargaNasMaos;
   readonly atlas: { readonly chave: string; readonly url: string; readonly dados: object };
   readonly atlases?: readonly { readonly chave: string; readonly url: string; readonly dados: object }[];
 }

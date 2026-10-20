@@ -11093,3 +11093,7 @@ feature do gatilho confere esta lista antes.
 - Se uma feature reprovar duas vezes seguidas na avaliação, pare o loop e escreva
   em `PROGRESS.md` o motivo. Insistir uma terceira vez com o mesmo prompt é
   queimar crédito.
+
+### I-ARTE-UNIDADES-PINTADAS-COMPLETAS — redesenho dos trabalhadores e militares (pedido de 2026-10-18)
+Aceite e fila por unidade/estado: docs/planos/2026-10-18-unidades-pintadas-completas.md. Comecar pela caminhada de Carregador e Obreiro; 29 unidades, sem sim e sem merge. Somente verificacao rapida nesta fase. Homologacao pendente.
+

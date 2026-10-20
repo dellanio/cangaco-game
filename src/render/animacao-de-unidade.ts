@@ -1,3 +1,22 @@
+import jaguncoPintado from '../../data/jagunco-pintado-base.json';
+import brutoPintado from '../../data/bruto-pintado-base.json';
+import andarilhoPintado from '../../data/andarilho-pintado-base.json';
+import emboscadorPintado from '../../data/emboscador-pintado-base.json';
+import retirantePintado from '../../data/retirante-pintado-base.json';
+import padrePintado from '../../data/padre-pintado-base.json';
+import capitaoPintado from '../../data/capitao-pintado-base.json';
+import vaqueiroPintado from '../../data/vaqueiro-pintado-base.json';
+import ferraoPintado from '../../data/ferrao-pintado-base.json';
+import aguilhadeiroPintado from '../../data/aguilhadeiro-pintado-base.json';
+import fogoPintado from '../../data/cabra-fogo-pintado-base.json';
+import bodoqueiroPintado from '../../data/bodoqueiro-pintado-base.json';
+import valentePintado from '../../data/valente-pintado-base.json';
+import gibaoPintado from '../../data/cabra-gibao-pintado-base.json';
+import aprendizPintado from '../../data/aprendiz-pintado-base.json';
+import ferreiroPintado from '../../data/ferreiro-pintado-base.json';
+import fundidorPintado from '../../data/fundidor-pintado-base.json';
+import mineiroPintado from '../../data/mineiro-pintado-base.json';
+import basesPintadas from '../../data/civis-pintados-bases.json';
 import { ESPELHO_DO_OESTE, assetDaCamada } from './manifesto';
 import type { AnimacaoDeUnidade, Direcao, Manifesto, SpriteDaUnidade } from './manifesto';
 import type { PontoEmTiles } from './interpolacao';
@@ -41,6 +60,7 @@ export function tiposDeDepuracao(busca: string): readonly string[] {
   const tipos = ['serf','militia','woodcutter','laborer'];
   if (vitrine && tipos.includes(vitrine)) return [vitrine];
   if (!p.has('depuracao')) return [];
+  if (p.get('arte') === 'pintada') tipos.push(...basesPintadas.unidades.map((u) => u.id), ...mineiroPintado.unidades.map((u) => u.id), ...fundidorPintado.unidades.map((u) => u.id), ...ferreiroPintado.unidades.map((u) => u.id), ...aprendizPintado.unidades.map((u) => u.id), ...gibaoPintado.unidades.map((u) => u.id), ...valentePintado.unidades.map((u) => u.id), ...bodoqueiroPintado.unidades.map((u) => u.id), ...fogoPintado.unidades.map((u) => u.id), ...aguilhadeiroPintado.unidades.map((u) => u.id), ...ferraoPintado.unidades.map((u) => u.id), ...vaqueiroPintado.unidades.map((u) => u.id), ...capitaoPintado.unidades.map((u) => u.id), ...padrePintado.unidades.map((u) => u.id), ...retirantePintado.unidades.map((u) => u.id), ...emboscadorPintado.unidades.map((u) => u.id), ...andarilhoPintado.unidades.map((u) => u.id), ...brutoPintado.unidades.map((u) => u.id), ...jaguncoPintado.unidades.map((u) => u.id));
   return [...new Set((p.get('depuracao') || 'serf').split(',').filter((id) => tipos.includes(id)))];
 }
 export function mesclarManifestos(real: Manifesto, depuracao?: Manifesto): Manifesto {

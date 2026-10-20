@@ -1,0 +1,15 @@
+{
+  "id": "carpenter",
+  "usaChapeu": false,
+  "base": "base/units/pintados-bases/carpenter/original.png",
+  "sha256": "3c5063bf7fdd0e767aa855213fbf1b22d89af9f182af911854e16accfcc6e4a0",
+  "derivado": "sprites/units/pintados-bases/carpenter/base.png",
+  "sha256Derivado": "ebed7e6524642d4c926a9d4688e4d34be06f4845f13dd0c3bcf46af5839a4b6e",
+  "atlasNormal": "sprites/units/carpenter/carpenter.json",
+  "sha256AtlasNormal": "33a949bfcb156ea686e8ed49627d3c75964c1f3c6115fd1ec64ce1daa272fe8c",
+  "pngNormal": "sprites/units/carpenter/carpenter.png",
+  "sha256PngNormal": "c30d7037bf822048a19a3c54101eea8383df4c3eac403aa8d5e5c80dc9731b51",
+  "aprovacao": "Operador em 2026-10-18; somente bases de repouso",
+  "origemExterna": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\2026-10-piloto-pintado\\identidades-20261018\\carpenter\\original-1.png",
+  "tentativa": 1
+}

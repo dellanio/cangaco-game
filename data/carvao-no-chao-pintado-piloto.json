@@ -1,0 +1,120 @@
+{
+  "_doc": "I-ARTE-CARVAO-NO-CHAO-PINTADO: somente apresentacao, sem regra de exploracao. Materiais nativos, aliases adicionais e composicao exclusiva do piloto DEV.",
+  "densidade": 2,
+  "materialTiles": 4,
+  "borda": {
+    "recuoTiles": 0.035,
+    "suavidadeTiles": 0.16,
+    "ruidoTiles": 0.04,
+    "escalaRuidoTiles": 0.7
+  },
+  "tamanho": [
+    512,
+    512
+  ],
+  "master": [
+    1024,
+    1024
+  ],
+  "tamanhoLogico": [
+    256,
+    256
+  ],
+  "camada": 0.52,
+  "estados": [
+    {
+      "sha256": "52a655162b4d8d89e80456bbab1ec498562d1bf2605fbba971bbf9a8cc346c87",
+      "tentativa": 1,
+      "estado": "presente",
+      "limite": 2,
+      "fonte": "base/resources/pintados/coal/presente-original-1.png",
+      "arquivo": "sprites/resources/pintados/coal/presente.png",
+      "sha256Master": "c8bdb4abb332bce010850980420aa5d8be0cb1cf6c809bd54e40052048d9ab20",
+      "sha256Fonte": "f60bb8bb51e9540faf95747b5e7cab881ca7ebeaf53386e51ffb74cea78a03f5",
+      "geracao": "exec-70194b80-77ea-400f-afc6-10659ee2cd0c",
+      "tamanhoFonte": [
+        1254,
+        1254
+      ],
+      "master": "base/resources/pintados/coal/presente-master-2x.png"
+    },
+    {
+      "sha256": "7f4c5f52197896a746033db53f937fb8d9477a140056f529f6807ade73983b08",
+      "tentativa": 1,
+      "estado": "reduzido",
+      "limite": 2,
+      "fonte": "base/resources/pintados/coal/reduzido-original-1.png",
+      "arquivo": "sprites/resources/pintados/coal/reduzido.png",
+      "sha256Master": "0541d6452eed2b498ec807d40baa55a1f8f8bd14884dcb9706c21d083cca368d",
+      "sha256Fonte": "9d10e9a8335abaf687df15a08c049843751a874b3e8b421498646e2cb28e91fa",
+      "geracao": "exec-a8f9ed8b-34c2-4be7-9649-86e5a6e7d82c",
+      "tamanhoFonte": [
+        1254,
+        1254
+      ],
+      "master": "base/resources/pintados/coal/reduzido-master-2x.png"
+    },
+    {
+      "sha256": "33a57956e60f6c07bb782085908e26f34d81d43e258728b1f6e1da08a2990d49",
+      "tentativa": 1,
+      "estado": "remanescente",
+      "limite": 2,
+      "fonte": "base/resources/pintados/coal/remanescente-original-1.png",
+      "arquivo": "sprites/resources/pintados/coal/remanescente.png",
+      "sha256Master": "58faab729e0f9b9a8a6badb81fc25f048b6390f25342f80734a13b149f36556c",
+      "sha256Fonte": "015ac272cf2d105e40f4d959993c44db39bc1e2153cbee753afc1a3bc81add58",
+      "geracao": "exec-dbeabae6-052d-4db2-b386-ba25faae835a",
+      "tamanhoFonte": [
+        1254,
+        1254
+      ],
+      "master": "base/resources/pintados/coal/remanescente-master-2x.png"
+    }
+  ],
+  "entradaNormal": {
+    "id": "coal",
+    "tipo": "recurso",
+    "footprint": [
+      1,
+      1
+    ],
+    "tamanho": [
+      64,
+      64
+    ],
+    "anchor": [
+      0.5,
+      1
+    ],
+    "estados": {
+      "presente": "sprites/resources/coal/presente.png",
+      "legado": "sprites/resources/coal.png",
+      "reduzido": "sprites/resources/coal/reduzido.png",
+      "remanescente": "sprites/resources/coal/remanescente.png"
+    },
+    "licenca": "arte propria do projeto, gerada para o projeto em 2026-09-26",
+    "origem": {
+      "base": "base/coal-natural/atlas-2.png",
+      "semente": null,
+      "nota": "Geracao nativa exec-7745028e-12ef-4b04-a4cc-768122d6f74c.png. Derivacao tecnica comum tools/derivar-fontes-naturais.mjs; bleed apenas em alpha zero."
+    }
+  },
+  "normal": {
+    "legado": {
+      "sha256": "2ee4c4c56370996e2e322f6b33ebb8de4b7523ada1c77cff456607c6a456d20b",
+      "arquivo": "sprites/resources/coal.png"
+    },
+    "remanescente": {
+      "sha256": "68f5287e10860d3430a34f37147455db6b6eedf983296a005c4835bc7e7b6600",
+      "arquivo": "sprites/resources/coal/remanescente.png"
+    },
+    "presente": {
+      "sha256": "6d2a2f678e7ff66e8d5bbcdf27d4f04fe1cf7f420d61b1f3a7df3da9c3cdfe00",
+      "arquivo": "sprites/resources/coal/presente.png"
+    },
+    "reduzido": {
+      "sha256": "f040ed11a875db7825463c62aa8de64319b28a96af53d088e7a2dbec166695b7",
+      "arquivo": "sprites/resources/coal/reduzido.png"
+    }
+  }
+}

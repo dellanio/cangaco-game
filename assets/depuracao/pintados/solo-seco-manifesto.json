@@ -1,0 +1,121 @@
+{
+  "versao": 1,
+  "assets": [
+    {
+      "id": "grama",
+      "tipo": "terreno",
+      "footprint": [
+        1,
+        1
+      ],
+      "tamanho": [
+        64,
+        64
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "estados": {
+        "padrao": "sprites/terrain/pintados/solo-seco/grama-padrao.png",
+        "v1": "sprites/terrain/pintados/solo-seco/grama-v1.png",
+        "v2": "sprites/terrain/pintados/solo-seco/grama-v2.png",
+        "v3": "sprites/terrain/pintados/solo-seco/grama-v3.png"
+      },
+      "licenca": "Arte original OpenAI gerada a pedido do operador em 2026-10-18; sem assets de 1998",
+      "origem": {
+        "base": "base/terrain/pintados/solo-seco/solo-original-1.png",
+        "semente": null,
+        "nota": "Piloto DEV. Solo novo1/2,areia reutilizada de margemseca1aprovada. Rocha conserva4miolos normais;somente suas16bordas mudam. Proveniencia ehashes em data/solo-seco-pintado-piloto.json."
+      }
+    },
+    {
+      "id": "areia",
+      "tipo": "terreno",
+      "footprint": [
+        1,
+        1
+      ],
+      "tamanho": [
+        64,
+        64
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "estados": {
+        "padrao": "sprites/terrain/pintados/solo-seco/areia-padrao.png",
+        "v1": "sprites/terrain/pintados/solo-seco/areia-v1.png",
+        "v2": "sprites/terrain/pintados/solo-seco/areia-v2.png",
+        "v3": "sprites/terrain/pintados/solo-seco/areia-v3.png",
+        "borda-grama-m0": "sprites/terrain/pintados/solo-seco/areia-borda-grama-m0.png",
+        "borda-grama-m1": "sprites/terrain/pintados/solo-seco/areia-borda-grama-m1.png",
+        "borda-grama-m2": "sprites/terrain/pintados/solo-seco/areia-borda-grama-m2.png",
+        "borda-grama-m3": "sprites/terrain/pintados/solo-seco/areia-borda-grama-m3.png",
+        "borda-grama-m4": "sprites/terrain/pintados/solo-seco/areia-borda-grama-m4.png",
+        "borda-grama-m5": "sprites/terrain/pintados/solo-seco/areia-borda-grama-m5.png",
+        "borda-grama-m6": "sprites/terrain/pintados/solo-seco/areia-borda-grama-m6.png",
+        "borda-grama-m7": "sprites/terrain/pintados/solo-seco/areia-borda-grama-m7.png",
+        "borda-grama-m8": "sprites/terrain/pintados/solo-seco/areia-borda-grama-m8.png",
+        "borda-grama-m9": "sprites/terrain/pintados/solo-seco/areia-borda-grama-m9.png",
+        "borda-grama-m10": "sprites/terrain/pintados/solo-seco/areia-borda-grama-m10.png",
+        "borda-grama-m11": "sprites/terrain/pintados/solo-seco/areia-borda-grama-m11.png",
+        "borda-grama-m12": "sprites/terrain/pintados/solo-seco/areia-borda-grama-m12.png",
+        "borda-grama-m13": "sprites/terrain/pintados/solo-seco/areia-borda-grama-m13.png",
+        "borda-grama-m14": "sprites/terrain/pintados/solo-seco/areia-borda-grama-m14.png",
+        "borda-grama-m15": "sprites/terrain/pintados/solo-seco/areia-borda-grama-m15.png"
+      },
+      "licenca": "Arte original OpenAI gerada a pedido do operador em 2026-10-18; sem assets de 1998",
+      "origem": {
+        "base": "base/terrain/pintados/solo-seco/areia-aprovada.png",
+        "semente": null,
+        "nota": "Piloto DEV. Solo novo1/2,areia reutilizada de margemseca1aprovada. Rocha conserva4miolos normais;somente suas16bordas mudam. Proveniencia ehashes em data/solo-seco-pintado-piloto.json."
+      }
+    },
+    {
+      "id": "rocha",
+      "tipo": "terreno",
+      "footprint": [
+        1,
+        1
+      ],
+      "tamanho": [
+        64,
+        64
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "estados": {
+        "padrao": "sprites/terrain/rocha.png",
+        "v1": "sprites/terrain/rocha-v1.png",
+        "v2": "sprites/terrain/rocha-v2.png",
+        "v3": "sprites/terrain/rocha-v3.png",
+        "borda-grama-m0": "sprites/terrain/pintados/solo-seco/rocha-borda-grama-m0.png",
+        "borda-grama-m1": "sprites/terrain/pintados/solo-seco/rocha-borda-grama-m1.png",
+        "borda-grama-m2": "sprites/terrain/pintados/solo-seco/rocha-borda-grama-m2.png",
+        "borda-grama-m3": "sprites/terrain/pintados/solo-seco/rocha-borda-grama-m3.png",
+        "borda-grama-m4": "sprites/terrain/pintados/solo-seco/rocha-borda-grama-m4.png",
+        "borda-grama-m5": "sprites/terrain/pintados/solo-seco/rocha-borda-grama-m5.png",
+        "borda-grama-m6": "sprites/terrain/pintados/solo-seco/rocha-borda-grama-m6.png",
+        "borda-grama-m7": "sprites/terrain/pintados/solo-seco/rocha-borda-grama-m7.png",
+        "borda-grama-m8": "sprites/terrain/pintados/solo-seco/rocha-borda-grama-m8.png",
+        "borda-grama-m9": "sprites/terrain/pintados/solo-seco/rocha-borda-grama-m9.png",
+        "borda-grama-m10": "sprites/terrain/pintados/solo-seco/rocha-borda-grama-m10.png",
+        "borda-grama-m11": "sprites/terrain/pintados/solo-seco/rocha-borda-grama-m11.png",
+        "borda-grama-m12": "sprites/terrain/pintados/solo-seco/rocha-borda-grama-m12.png",
+        "borda-grama-m13": "sprites/terrain/pintados/solo-seco/rocha-borda-grama-m13.png",
+        "borda-grama-m14": "sprites/terrain/pintados/solo-seco/rocha-borda-grama-m14.png",
+        "borda-grama-m15": "sprites/terrain/pintados/solo-seco/rocha-borda-grama-m15.png"
+      },
+      "licenca": "Arte original OpenAI gerada a pedido do operador em 2026-10-18; sem assets de 1998",
+      "origem": {
+        "base": "base/terrain/pintados/solo-seco/solo-original-1.png",
+        "semente": null,
+        "nota": "Piloto DEV. Solo novo1/2,areia reutilizada de margemseca1aprovada. Rocha conserva4miolos normais;somente suas16bordas mudam. Proveniencia ehashes em data/solo-seco-pintado-piloto.json."
+      }
+    }
+  ]
+}

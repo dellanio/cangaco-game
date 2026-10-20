@@ -1,0 +1,42 @@
+{
+  "tamanho": 64,
+  "master": 128,
+  "anchor": [
+    0.5,
+    1
+  ],
+  "estados": [
+    "padrao",
+    "v1",
+    "v2",
+    "v3"
+  ],
+  "espelhos": [
+    [
+      false,
+      false
+    ],
+    [
+      true,
+      false
+    ],
+    [
+      false,
+      true
+    ],
+    [
+      true,
+      true
+    ]
+  ],
+  "costuraMax": 15,
+  "diferencaMinDeLuminosidade": 8,
+  "desvioMin": 2,
+  "desvioMax": 25,
+  "luminancia": [
+    0.2126,
+    0.7152,
+    0.0722
+  ],
+  "fonte": "arado-original-1.png"
+}

@@ -1,0 +1,36 @@
+{
+  "tamanho": [
+    128,
+    128
+  ],
+  "anchor": [
+    0.5,
+    1
+  ],
+  "pe": 122,
+  "limiar": 128,
+  "direcoes": [
+    "s",
+    "so",
+    "o",
+    "no",
+    "n",
+    "ne",
+    "l",
+    "se"
+  ],
+  "unidades": [
+    {
+      "id": "scout",
+      "usaChapeu": false,
+      "base": "base/units/pintados-bases/scout/original.png",
+      "sha256": "17a542ed8ae40e6ce7dc52be8096820cbdc109bb887273626097b5b2f30d6b97",
+      "derivado": "sprites/units/pintados-bases/scout/base.png",
+      "sha256Derivado": "d5d932547b35e4004f1059ad437ed624789c39927b811f72f832b3c0bbf44ded",
+      "atlasNormal": "sprites/units/scout/scout.json",
+      "sha256AtlasNormal": "51520c74911c246480af7572c372d37a986d89ea259bedee59e1c97877e26d88",
+      "pngNormal": "sprites/units/scout/scout.png",
+      "sha256PngNormal": "5541954a327d1b475092929f2eae186ec2f43b1775eca8199eb321d57eea4948"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "versao": 1,
+  "assets": [
+    {
+      "id": "iron_mine",
+      "tipo": "predio",
+      "footprint": [
+        3,
+        1
+      ],
+      "tamanho": [
+        192,
+        176
+      ],
+      "anchor": [
+        0.5,
+        0.9715909090909091
+      ],
+      "estados": {
+        "completo": "sprites/buildings/pintados/iron_mine/completo.png",
+        "madeira": "sprites/buildings/pintados/iron_mine/madeira.png"
+      },
+      "licenca": "Arte original OpenAI image_gen para Pianco,2026-10-19",
+      "origem": {
+        "base": "base/buildings/pintados/iron_mine/completo-original-2.png",
+        "semente": null,
+        "nota": "I-ARTE-MINA-FERRO-PINTADA: par nativo e ancoras proprias; prompts, ids e hashes junto as bases; nao altera sim."
+      },
+      "ancoras": {
+        "bandeira": [
+          0.4791666666666667,
+          0.18181818181818182
+        ],
+        "trabalho": {
+          "area": [
+            0.15625,
+            0.6306818181818182,
+            0.2708333333333333,
+            0.7443181818181818
+          ]
+        },
+        "estoque": {
+          "entrada": [],
+          "saida": [
+            [
+              0.796875,
+              0.8920454545454546
+            ]
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "militia",
+  "usaChapeu": false,
+  "base": "base/units/pintados-bases/militia/original.png",
+  "sha256": "4dd2f9e92004c1c19d79f7a25f9dbd997d53f652ce254c3f80d5667fb4b3cd2a",
+  "derivado": "sprites/units/pintados-bases/militia/base.png",
+  "sha256Derivado": "85e2d336cc9b934bb048624806bad9e1514e5ec3fc2503f6fcfd1c2ed530676b",
+  "atlasNormal": "sprites/units/militia/militia.json",
+  "sha256AtlasNormal": "83c13d9d61e62c18749ced46796e00b5ebc5f7a9540c3eb04efe4bb58417ffd8",
+  "pngNormal": "sprites/units/militia/militia.png",
+  "sha256PngNormal": "ec5cd387916541af5593160447bb1d21c1c5ae2a0f27449ee1f643b556149d0b",
+  "aprovacao": "Operador em 2026-10-18; somente bases de repouso",
+  "origemExterna": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\2026-10-piloto-pintado\\identidades-cabra-20261018\\militia\\original-1.png",
+  "tentativa": 1
+}

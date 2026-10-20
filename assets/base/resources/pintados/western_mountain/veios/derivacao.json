@@ -1,0 +1,349 @@
+{
+  "method": "escala uniforme comum a cada especie; registro horizontal herdado do presente e ajuste rigido vertical maximo2px1x; sem pintura/mascara/limpeza alfa",
+  "species": [
+    {
+      "species": "ferro",
+      "scale": 0.0880281690140845,
+      "origin": [
+        687,
+        1198
+      ],
+      "states": [
+        {
+          "state": "presente",
+          "file": "ferro/presente-original-1.png",
+          "sourceSize": [
+            1254,
+            1254
+          ],
+          "sourceBox": {
+            "x": 243,
+            "y": 63,
+            "w": 889,
+            "h": 1136
+          },
+          "sha256Source": "dc896d0f1b986ed3b3983607f39f77f790e3e18e91146dc8f444a0b73c0e8d4e",
+          "outputs": [
+            {
+              "file": "ferro/presente.png",
+              "size": [
+                128,
+                128
+              ],
+              "box": {
+                "x": 25,
+                "y": 13,
+                "w": 79,
+                "h": 100
+              },
+              "foot": 112,
+              "registrationDy": 0,
+              "border": 0,
+              "area": 2612,
+              "sha256": "145f703383db923d26cc75e704a46404b63c2f0d88520f3d561a8e765191f59f"
+            },
+            {
+              "file": "ferro/presente-master-2x.png",
+              "size": [
+                256,
+                256
+              ],
+              "box": {
+                "x": 50,
+                "y": 25,
+                "w": 157,
+                "h": 200
+              },
+              "foot": 224,
+              "registrationDy": 0,
+              "border": 0,
+              "area": 10416,
+              "sha256": "baebb342c77c8ea526cbc2301fa027c1f72bfd3a7d644f58108caa744fa7418f"
+            }
+          ],
+          "areaRatio": 1
+        },
+        {
+          "state": "reduzido",
+          "file": "ferro/reduzido-original-1.png",
+          "sourceSize": [
+            1254,
+            1254
+          ],
+          "sourceBox": {
+            "x": 249,
+            "y": 60,
+            "w": 642,
+            "h": 1142
+          },
+          "sha256Source": "b7244cac1dfc3dfda46d4b144f4e8805c141261648ae5b4b5a6c07ec4397b506",
+          "outputs": [
+            {
+              "file": "ferro/reduzido.png",
+              "size": [
+                128,
+                128
+              ],
+              "box": {
+                "x": 26,
+                "y": 12,
+                "w": 56,
+                "h": 101
+              },
+              "foot": 112,
+              "registrationDy": 0,
+              "border": 0,
+              "area": 2007,
+              "sha256": "c6ff44b5d815adb221d0d08a2b061561865f4adf8ddb23fe1b25d6e553253fee"
+            },
+            {
+              "file": "ferro/reduzido-master-2x.png",
+              "size": [
+                256,
+                256
+              ],
+              "box": {
+                "x": 51,
+                "y": 24,
+                "w": 113,
+                "h": 201
+              },
+              "foot": 224,
+              "registrationDy": 0,
+              "border": 0,
+              "area": 8046,
+              "sha256": "538628c705bb20c860b12bea107c9b66cbb89193cf4ccff7a16d7479fddf14ae"
+            }
+          ],
+          "areaRatio": 0.7683767228177641
+        },
+        {
+          "state": "remanescente",
+          "file": "ferro/remanescente-original-1.png",
+          "sourceSize": [
+            1254,
+            1254
+          ],
+          "sourceBox": {
+            "x": 561,
+            "y": 540,
+            "w": 332,
+            "h": 662
+          },
+          "sha256Source": "d7ced3d1dd06301a0ae4e2863b90a188ed621d8484d8a30fb04fdaddabc5098d",
+          "outputs": [
+            {
+              "file": "ferro/remanescente.png",
+              "size": [
+                128,
+                128
+              ],
+              "box": {
+                "x": 53,
+                "y": 55,
+                "w": 30,
+                "h": 58
+              },
+              "foot": 112,
+              "registrationDy": 0,
+              "border": 0,
+              "area": 987,
+              "sha256": "53a3363eae3c5b73164c2a4196998dd65c402a7e64740e4866f57d226abc9e2c"
+            },
+            {
+              "file": "ferro/remanescente-master-2x.png",
+              "size": [
+                256,
+                256
+              ],
+              "box": {
+                "x": 106,
+                "y": 109,
+                "w": 59,
+                "h": 116
+              },
+              "foot": 224,
+              "registrationDy": 0,
+              "border": 0,
+              "area": 3954,
+              "sha256": "54d93aa5f45dfc64194c63a780e540af977522d2742ef74baa1087b98b601f74"
+            }
+          ],
+          "areaRatio": 0.3778713629402756
+        }
+      ]
+    },
+    {
+      "species": "ouro",
+      "scale": 0.1111111111111111,
+      "origin": [
+        654.5,
+        1079
+      ],
+      "states": [
+        {
+          "state": "presente",
+          "file": "ouro/presente-original-1.png",
+          "sourceSize": [
+            1254,
+            1254
+          ],
+          "sourceBox": {
+            "x": 169,
+            "y": 184,
+            "w": 972,
+            "h": 896
+          },
+          "sha256Source": "06514f713086e371358cccd831fccd3497927b4cbfb41237ee67f9b3a76b6ebb",
+          "outputs": [
+            {
+              "file": "ouro/presente.png",
+              "size": [
+                128,
+                128
+              ],
+              "box": {
+                "x": 11,
+                "y": 14,
+                "w": 107,
+                "h": 99
+              },
+              "foot": 112,
+              "registrationDy": 1,
+              "border": 0,
+              "area": 2600,
+              "sha256": "d6f6b7d64cfccd3fe5f5763488c297e90869f0c22853f19dd6b96b2203b9e362"
+            },
+            {
+              "file": "ouro/presente-master-2x.png",
+              "size": [
+                256,
+                256
+              ],
+              "box": {
+                "x": 21,
+                "y": 27,
+                "w": 215,
+                "h": 198
+              },
+              "foot": 224,
+              "registrationDy": 1,
+              "border": 0,
+              "area": 10396,
+              "sha256": "39d1077e1c1bd4bf119ea27ed3e985571e1100604877e644d68f0e8ca32cc6fb"
+            }
+          ],
+          "areaRatio": 1
+        },
+        {
+          "state": "reduzido",
+          "file": "ouro/reduzido-original-2.png",
+          "sourceSize": [
+            1254,
+            1254
+          ],
+          "sourceBox": {
+            "x": 319,
+            "y": 329,
+            "w": 823,
+            "h": 753
+          },
+          "sha256Source": "31132e5ea36092d9d05b979647b6d373df49e232d0062c22589272cec50c769e",
+          "outputs": [
+            {
+              "file": "ouro/reduzido.png",
+              "size": [
+                128,
+                128
+              ],
+              "box": {
+                "x": 27,
+                "y": 29,
+                "w": 92,
+                "h": 84
+              },
+              "foot": 112,
+              "registrationDy": 0,
+              "border": 0,
+              "area": 1881,
+              "sha256": "08111049be35a93d31cb4ecebd4c7c2512830d280e30b2ccf4d3c26ca4906b14"
+            },
+            {
+              "file": "ouro/reduzido-master-2x.png",
+              "size": [
+                256,
+                256
+              ],
+              "box": {
+                "x": 54,
+                "y": 58,
+                "w": 183,
+                "h": 167
+              },
+              "foot": 224,
+              "registrationDy": 0,
+              "border": 0,
+              "area": 7543,
+              "sha256": "5289972aa5fa5be6ec434cf4f4f251d2b4ccb909e988567bf4c2372504db32ca"
+            }
+          ],
+          "areaRatio": 0.7234615384615385
+        },
+        {
+          "state": "remanescente",
+          "file": "ouro/remanescente-original-1.png",
+          "sourceSize": [
+            1254,
+            1254
+          ],
+          "sourceBox": {
+            "x": 469,
+            "y": 551,
+            "w": 452,
+            "h": 531
+          },
+          "sha256Source": "92ee5744e94eea5ac44c2c6968f1475bdd4eec8a2d9a63ec21e2b64f9ecd71a5",
+          "outputs": [
+            {
+              "file": "ouro/remanescente.png",
+              "size": [
+                128,
+                128
+              ],
+              "box": {
+                "x": 44,
+                "y": 54,
+                "w": 50,
+                "h": 59
+              },
+              "foot": 112,
+              "registrationDy": 0,
+              "border": 0,
+              "area": 928,
+              "sha256": "11fd3d61bd5d8d7df6a20add5316e2b786d340b34ab5f8534ed0b70a44642d9a"
+            },
+            {
+              "file": "ouro/remanescente-master-2x.png",
+              "size": [
+                256,
+                256
+              ],
+              "box": {
+                "x": 87,
+                "y": 107,
+                "w": 101,
+                "h": 118
+              },
+              "foot": 224,
+              "registrationDy": 0,
+              "border": 0,
+              "area": 3686,
+              "sha256": "e0da69dc9eb095d68bc978ee1f67a4920949b02af8cec8ec2adb867c39087049"
+            }
+          ],
+          "areaRatio": 0.3569230769230769
+        }
+      ]
+    }
+  ]
+}

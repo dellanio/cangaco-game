@@ -1,0 +1,15 @@
+{
+  "id": "sword_fighter",
+  "usaChapeu": false,
+  "base": "base/units/pintados-bases/sword_fighter/original.png",
+  "sha256": "921df9b46ab58ab9b96041f5db6356e9d1837edf83adf21faf10806089baa40e",
+  "derivado": "sprites/units/pintados-bases/sword_fighter/base.png",
+  "sha256Derivado": "c42fe03f9aca1abce44508d7c6492bd41dad671e104c088e7b4fb2f2c8c8f893",
+  "atlasNormal": "sprites/units/sword_fighter/sword_fighter.json",
+  "sha256AtlasNormal": "8d97276e4a277fc44ab55c372e0530401d163e60b89a207fc70bf955f27fe3e6",
+  "pngNormal": "sprites/units/sword_fighter/sword_fighter.png",
+  "sha256PngNormal": "a6da90888666d70fb7e16db7f287958a9ce0aeb609bad37770d3c7ebec74755c",
+  "aprovacao": "Operador em 2026-10-18; somente bases de repouso",
+  "origemExterna": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\2026-10-piloto-pintado\\identidades-valente-20261018\\sword_fighter\\original-1.png",
+  "tentativa": 1
+}

@@ -1,0 +1,61 @@
+{
+  "anchor": [
+    0.5,
+    1
+  ],
+  "sha256Master": "870ecc2178f53e0978c38be8a35c9756316b2c924207639e85a243c6611b12d7",
+  "relatorio": "base/resources/pintados/grapes/maduro/presente-relatorio.json",
+  "tamanho": [
+    256,
+    384
+  ],
+  "normal": {
+    "sha256": "e7b13415b25c8edb1f66fa7b9ed7a800aa7c40b8206a5feddfa152685f8c64c8",
+    "arquivo": "sprites/resources/grapes-D.png"
+  },
+  "arquivoMaster": "base/resources/pintados/grapes/maduro/presente-master-2x.png",
+  "larguraMax": 224,
+  "geracao": "exec-7960922b-3b76-43f6-aa42-ab17bad84824",
+  "arquivo": "sprites/resources/pintados/grapes/maduro.png",
+  "sha256Fonte": "50b9deb3b422c1d872d35aad91cb9cf2d858b763d0f7839f1fd770a0f309a2aa",
+  "sha256": "3aa48ea5ebdf73687e8b7ac91648bcd89ee3629d87c4c81e9978f830acfb6d0d",
+  "master": [
+    512,
+    768
+  ],
+  "tileBase": 64,
+  "fonte": "base/resources/pintados/grapes/maduro/cana-original-1.png",
+  "pe": 368,
+  "densidade": 4,
+  "altura": 344,
+  "limiar": 128,
+  "tamanhoLogico": [
+    64,
+    96
+  ],
+  "entradaNormal": {
+    "id": "grapes",
+    "tipo": "recurso",
+    "footprint": [
+      1,
+      1
+    ],
+    "tamanho": [
+      64,
+      64
+    ],
+    "anchor": [
+      0.5,
+      1
+    ],
+    "estados": {
+      "presente": "sprites/resources/grapes-D.png"
+    },
+    "licenca": "arte propria do projeto, candidata D gerada em 2026-09-30",
+    "origem": {
+      "base": "base/resources/grapes-D-master-2x.png",
+      "semente": null,
+      "nota": "Candidato D derivado de candidatos/D/sugarcane-tile/generation-01-raw.png; id grapes representa cana-de-acucar."
+    }
+  }
+}

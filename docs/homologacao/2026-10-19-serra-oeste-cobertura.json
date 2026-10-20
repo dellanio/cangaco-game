@@ -1,0 +1,654 @@
+{
+  "escopo": "Diagnostico do corpo isolado; nao aprova apoio nem altera o jogo",
+  "imagem": "sprites/resources/pintados/western_mountain/base.png",
+  "sha256Imagem": "15f918054d6e710097a57a8a1261393e48e6cbc68d47abcbe72fadbfb7eb9fad",
+  "sha256Registro": "54dfe9fe362bc22d52a822a78a6c11487e4fb4e7aa59bf2ecbb76a29f320168a",
+  "registro": {
+    "key": "serra-oeste:corpo",
+    "gx": 11,
+    "gy": 39,
+    "density": 2,
+    "anchorX": 0.5,
+    "anchorY": 0.9722222222222222,
+    "tilePx": 64
+  },
+  "alfaMinimo": 128,
+  "ladoRaster": 128,
+  "totalTiles": 39,
+  "centrosCobertos": 28,
+  "centrosDescobertos": [
+    [
+      8,
+      32
+    ],
+    [
+      12,
+      32
+    ],
+    [
+      8,
+      33
+    ],
+    [
+      12,
+      33
+    ],
+    [
+      8,
+      34
+    ],
+    [
+      8,
+      35
+    ],
+    [
+      8,
+      37
+    ],
+    [
+      8,
+      38
+    ],
+    [
+      9,
+      38
+    ],
+    [
+      12,
+      38
+    ],
+    [
+      13,
+      38
+    ]
+  ],
+  "pixelsCobertos": 440886,
+  "pixelsDasCelulas": 638976,
+  "celulas": [
+    {
+      "gx": 8,
+      "gy": 32,
+      "x0": 0,
+      "y0": 224,
+      "centro": [
+        64,
+        288
+      ],
+      "alfaCentro": 0,
+      "centroCoberto": false,
+      "pixelsCobertos": 368,
+      "pixelsDaCelula": 16384,
+      "fracaoCoberta": 0.0224609375
+    },
+    {
+      "gx": 9,
+      "gy": 32,
+      "x0": 128,
+      "y0": 224,
+      "centro": [
+        192,
+        288
+      ],
+      "alfaCentro": 253,
+      "centroCoberto": true,
+      "pixelsCobertos": 13944,
+      "pixelsDaCelula": 16384,
+      "fracaoCoberta": 0.85107421875
+    },
+    {
+      "gx": 10,
+      "gy": 32,
+      "x0": 256,
+      "y0": 224,
+      "centro": [
+        320,
+        288
+      ],
+      "alfaCentro": 253,
+      "centroCoberto": true,
+      "pixelsCobertos": 16384,
+      "pixelsDaCelula": 16384,
+      "fracaoCoberta": 1
+    },
+    {
+      "gx": 11,
+      "gy": 32,
+      "x0": 384,
+      "y0": 224,
+      "centro": [
+        448,
+        288
+      ],
+      "alfaCentro": 253,
+      "centroCoberto": true,
+      "pixelsCobertos": 12771,
+      "pixelsDaCelula": 16384,
+      "fracaoCoberta": 0.77947998046875
+    },
+    {
+      "gx": 12,
+      "gy": 32,
+      "x0": 512,
+      "y0": 224,
+      "centro": [
+        576,
+        288
+      ],
+      "alfaCentro": 1,
+      "centroCoberto": false,
+      "pixelsCobertos": 552,
+      "pixelsDaCelula": 16384,
+      "fracaoCoberta": 0.03369140625
+    },
+    {
+      "gx": 8,
+      "gy": 33,
+      "x0": 0,
+      "y0": 352,
+      "centro": [
+        64,
+        416
+      ],
+      "alfaCentro": 0,
+      "centroCoberto": false,
+      "pixelsCobertos": 4560,
+      "pixelsDaCelula": 16384,
+      "fracaoCoberta": 0.2783203125
+    },
+    {
+      "gx": 9,
+      "gy": 33,
+      "x0": 128,
+      "y0": 352,
+      "centro": [
+        192,
+        416
+      ],
+      "alfaCentro": 253,
+      "centroCoberto": true,
+      "pixelsCobertos": 16384,
+      "pixelsDaCelula": 16384,
+      "fracaoCoberta": 1
+    },
+    {
+      "gx": 10,
+      "gy": 33,
+      "x0": 256,
+      "y0": 352,
+      "centro": [
+        320,
+        416
+      ],
+      "alfaCentro": 253,
+      "centroCoberto": true,
+      "pixelsCobertos": 16384,
+      "pixelsDaCelula": 16384,
+      "fracaoCoberta": 1
+    },
+    {
+      "gx": 11,
+      "gy": 33,
+      "x0": 384,
+      "y0": 352,
+      "centro": [
+        448,
+        416
+      ],
+      "alfaCentro": 253,
+      "centroCoberto": true,
+      "pixelsCobertos": 16384,
+      "pixelsDaCelula": 16384,
+      "fracaoCoberta": 1
+    },
+    {
+      "gx": 12,
+      "gy": 33,
+      "x0": 512,
+      "y0": 352,
+      "centro": [
+        576,
+        416
+      ],
+      "alfaCentro": 2,
+      "centroCoberto": false,
+      "pixelsCobertos": 8098,
+      "pixelsDaCelula": 16384,
+      "fracaoCoberta": 0.4942626953125
+    },
+    {
+      "gx": 8,
+      "gy": 34,
+      "x0": 0,
+      "y0": 480,
+      "centro": [
+        64,
+        544
+      ],
+      "alfaCentro": 0,
+      "centroCoberto": false,
+      "pixelsCobertos": 7,
+      "pixelsDaCelula": 16384,
+      "fracaoCoberta": 0.00042724609375
+    },
+    {
+      "gx": 9,
+      "gy": 34,
+      "x0": 128,
+      "y0": 480,
+      "centro": [
+        192,
+        544
+      ],
+      "alfaCentro": 253,
+      "centroCoberto": true,
+      "pixelsCobertos": 14489,
+      "pixelsDaCelula": 16384,
+      "fracaoCoberta": 0.88433837890625
+    },
+    {
+      "gx": 10,
+      "gy": 34,
+      "x0": 256,
+      "y0": 480,
+      "centro": [
+        320,
+        544
+      ],
+      "alfaCentro": 253,
+      "centroCoberto": true,
+      "pixelsCobertos": 16384,
+      "pixelsDaCelula": 16384,
+      "fracaoCoberta": 1
+    },
+    {
+      "gx": 11,
+      "gy": 34,
+      "x0": 384,
+      "y0": 480,
+      "centro": [
+        448,
+        544
+      ],
+      "alfaCentro": 253,
+      "centroCoberto": true,
+      "pixelsCobertos": 16384,
+      "pixelsDaCelula": 16384,
+      "fracaoCoberta": 1
+    },
+    {
+      "gx": 12,
+      "gy": 34,
+      "x0": 512,
+      "y0": 480,
+      "centro": [
+        576,
+        544
+      ],
+      "alfaCentro": 253,
+      "centroCoberto": true,
+      "pixelsCobertos": 15903,
+      "pixelsDaCelula": 16384,
+      "fracaoCoberta": 0.97064208984375
+    },
+    {
+      "gx": 8,
+      "gy": 35,
+      "x0": 0,
+      "y0": 608,
+      "centro": [
+        64,
+        672
+      ],
+      "alfaCentro": 0,
+      "centroCoberto": false,
+      "pixelsCobertos": 3589,
+      "pixelsDaCelula": 16384,
+      "fracaoCoberta": 0.21905517578125
+    },
+    {
+      "gx": 9,
+      "gy": 35,
+      "x0": 128,
+      "y0": 608,
+      "centro": [
+        192,
+        672
+      ],
+      "alfaCentro": 253,
+      "centroCoberto": true,
+      "pixelsCobertos": 16384,
+      "pixelsDaCelula": 16384,
+      "fracaoCoberta": 1
+    },
+    {
+      "gx": 10,
+      "gy": 35,
+      "x0": 256,
+      "y0": 608,
+      "centro": [
+        320,
+        672
+      ],
+      "alfaCentro": 253,
+      "centroCoberto": true,
+      "pixelsCobertos": 16384,
+      "pixelsDaCelula": 16384,
+      "fracaoCoberta": 1
+    },
+    {
+      "gx": 11,
+      "gy": 35,
+      "x0": 384,
+      "y0": 608,
+      "centro": [
+        448,
+        672
+      ],
+      "alfaCentro": 253,
+      "centroCoberto": true,
+      "pixelsCobertos": 16384,
+      "pixelsDaCelula": 16384,
+      "fracaoCoberta": 1
+    },
+    {
+      "gx": 12,
+      "gy": 35,
+      "x0": 512,
+      "y0": 608,
+      "centro": [
+        576,
+        672
+      ],
+      "alfaCentro": 253,
+      "centroCoberto": true,
+      "pixelsCobertos": 16384,
+      "pixelsDaCelula": 16384,
+      "fracaoCoberta": 1
+    },
+    {
+      "gx": 13,
+      "gy": 35,
+      "x0": 640,
+      "y0": 608,
+      "centro": [
+        704,
+        672
+      ],
+      "alfaCentro": 251,
+      "centroCoberto": true,
+      "pixelsCobertos": 8933,
+      "pixelsDaCelula": 16384,
+      "fracaoCoberta": 0.54522705078125
+    },
+    {
+      "gx": 8,
+      "gy": 36,
+      "x0": 0,
+      "y0": 736,
+      "centro": [
+        64,
+        800
+      ],
+      "alfaCentro": 253,
+      "centroCoberto": true,
+      "pixelsCobertos": 10688,
+      "pixelsDaCelula": 16384,
+      "fracaoCoberta": 0.65234375
+    },
+    {
+      "gx": 9,
+      "gy": 36,
+      "x0": 128,
+      "y0": 736,
+      "centro": [
+        192,
+        800
+      ],
+      "alfaCentro": 253,
+      "centroCoberto": true,
+      "pixelsCobertos": 16384,
+      "pixelsDaCelula": 16384,
+      "fracaoCoberta": 1
+    },
+    {
+      "gx": 10,
+      "gy": 36,
+      "x0": 256,
+      "y0": 736,
+      "centro": [
+        320,
+        800
+      ],
+      "alfaCentro": 253,
+      "centroCoberto": true,
+      "pixelsCobertos": 16384,
+      "pixelsDaCelula": 16384,
+      "fracaoCoberta": 1
+    },
+    {
+      "gx": 11,
+      "gy": 36,
+      "x0": 384,
+      "y0": 736,
+      "centro": [
+        448,
+        800
+      ],
+      "alfaCentro": 253,
+      "centroCoberto": true,
+      "pixelsCobertos": 16384,
+      "pixelsDaCelula": 16384,
+      "fracaoCoberta": 1
+    },
+    {
+      "gx": 12,
+      "gy": 36,
+      "x0": 512,
+      "y0": 736,
+      "centro": [
+        576,
+        800
+      ],
+      "alfaCentro": 253,
+      "centroCoberto": true,
+      "pixelsCobertos": 16384,
+      "pixelsDaCelula": 16384,
+      "fracaoCoberta": 1
+    },
+    {
+      "gx": 13,
+      "gy": 36,
+      "x0": 640,
+      "y0": 736,
+      "centro": [
+        704,
+        800
+      ],
+      "alfaCentro": 253,
+      "centroCoberto": true,
+      "pixelsCobertos": 9934,
+      "pixelsDaCelula": 16384,
+      "fracaoCoberta": 0.6063232421875
+    },
+    {
+      "gx": 8,
+      "gy": 37,
+      "x0": 0,
+      "y0": 864,
+      "centro": [
+        64,
+        928
+      ],
+      "alfaCentro": 0,
+      "centroCoberto": false,
+      "pixelsCobertos": 2834,
+      "pixelsDaCelula": 16384,
+      "fracaoCoberta": 0.1729736328125
+    },
+    {
+      "gx": 9,
+      "gy": 37,
+      "x0": 128,
+      "y0": 864,
+      "centro": [
+        192,
+        928
+      ],
+      "alfaCentro": 253,
+      "centroCoberto": true,
+      "pixelsCobertos": 15666,
+      "pixelsDaCelula": 16384,
+      "fracaoCoberta": 0.9561767578125
+    },
+    {
+      "gx": 10,
+      "gy": 37,
+      "x0": 256,
+      "y0": 864,
+      "centro": [
+        320,
+        928
+      ],
+      "alfaCentro": 253,
+      "centroCoberto": true,
+      "pixelsCobertos": 16384,
+      "pixelsDaCelula": 16384,
+      "fracaoCoberta": 1
+    },
+    {
+      "gx": 11,
+      "gy": 37,
+      "x0": 384,
+      "y0": 864,
+      "centro": [
+        448,
+        928
+      ],
+      "alfaCentro": 253,
+      "centroCoberto": true,
+      "pixelsCobertos": 16384,
+      "pixelsDaCelula": 16384,
+      "fracaoCoberta": 1
+    },
+    {
+      "gx": 12,
+      "gy": 37,
+      "x0": 512,
+      "y0": 864,
+      "centro": [
+        576,
+        928
+      ],
+      "alfaCentro": 253,
+      "centroCoberto": true,
+      "pixelsCobertos": 15819,
+      "pixelsDaCelula": 16384,
+      "fracaoCoberta": 0.96551513671875
+    },
+    {
+      "gx": 13,
+      "gy": 37,
+      "x0": 640,
+      "y0": 864,
+      "centro": [
+        704,
+        928
+      ],
+      "alfaCentro": 253,
+      "centroCoberto": true,
+      "pixelsCobertos": 7855,
+      "pixelsDaCelula": 16384,
+      "fracaoCoberta": 0.47943115234375
+    },
+    {
+      "gx": 8,
+      "gy": 38,
+      "x0": 0,
+      "y0": 992,
+      "centro": [
+        64,
+        1056
+      ],
+      "alfaCentro": 0,
+      "centroCoberto": false,
+      "pixelsCobertos": 0,
+      "pixelsDaCelula": 16384,
+      "fracaoCoberta": 0
+    },
+    {
+      "gx": 9,
+      "gy": 38,
+      "x0": 128,
+      "y0": 992,
+      "centro": [
+        192,
+        1056
+      ],
+      "alfaCentro": 0,
+      "centroCoberto": false,
+      "pixelsCobertos": 3276,
+      "pixelsDaCelula": 16384,
+      "fracaoCoberta": 0.199951171875
+    },
+    {
+      "gx": 10,
+      "gy": 38,
+      "x0": 256,
+      "y0": 992,
+      "centro": [
+        320,
+        1056
+      ],
+      "alfaCentro": 253,
+      "centroCoberto": true,
+      "pixelsCobertos": 13989,
+      "pixelsDaCelula": 16384,
+      "fracaoCoberta": 0.85382080078125
+    },
+    {
+      "gx": 11,
+      "gy": 38,
+      "x0": 384,
+      "y0": 992,
+      "centro": [
+        448,
+        1056
+      ],
+      "alfaCentro": 253,
+      "centroCoberto": true,
+      "pixelsCobertos": 13485,
+      "pixelsDaCelula": 16384,
+      "fracaoCoberta": 0.82305908203125
+    },
+    {
+      "gx": 12,
+      "gy": 38,
+      "x0": 512,
+      "y0": 992,
+      "centro": [
+        576,
+        1056
+      ],
+      "alfaCentro": 0,
+      "centroCoberto": false,
+      "pixelsCobertos": 1982,
+      "pixelsDaCelula": 16384,
+      "fracaoCoberta": 0.1209716796875
+    },
+    {
+      "gx": 13,
+      "gy": 38,
+      "x0": 640,
+      "y0": 992,
+      "centro": [
+        704,
+        1056
+      ],
+      "alfaCentro": 0,
+      "centroCoberto": false,
+      "pixelsCobertos": 0,
+      "pixelsDaCelula": 16384,
+      "fracaoCoberta": 0
+    }
+  ]
+}

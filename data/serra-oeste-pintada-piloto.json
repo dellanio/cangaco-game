@@ -1,0 +1,341 @@
+{
+  "_doc": "Somente DEV arte=pintada. Componente oeste inteiro; nao altera simulacao, recursos ou posicionamento das minas.",
+  "mapId": "sertao-128",
+  "mapWidth": 128,
+  "mapHeight": 128,
+  "tiles": [
+    {
+      "gx": 8,
+      "gy": 32
+    },
+    {
+      "gx": 9,
+      "gy": 32
+    },
+    {
+      "gx": 10,
+      "gy": 32
+    },
+    {
+      "gx": 11,
+      "gy": 32
+    },
+    {
+      "gx": 12,
+      "gy": 32
+    },
+    {
+      "gx": 8,
+      "gy": 33
+    },
+    {
+      "gx": 9,
+      "gy": 33
+    },
+    {
+      "gx": 10,
+      "gy": 33
+    },
+    {
+      "gx": 11,
+      "gy": 33
+    },
+    {
+      "gx": 12,
+      "gy": 33
+    },
+    {
+      "gx": 8,
+      "gy": 34
+    },
+    {
+      "gx": 9,
+      "gy": 34
+    },
+    {
+      "gx": 10,
+      "gy": 34
+    },
+    {
+      "gx": 11,
+      "gy": 34
+    },
+    {
+      "gx": 12,
+      "gy": 34
+    },
+    {
+      "gx": 8,
+      "gy": 35
+    },
+    {
+      "gx": 9,
+      "gy": 35
+    },
+    {
+      "gx": 10,
+      "gy": 35
+    },
+    {
+      "gx": 11,
+      "gy": 35
+    },
+    {
+      "gx": 12,
+      "gy": 35
+    },
+    {
+      "gx": 13,
+      "gy": 35
+    },
+    {
+      "gx": 8,
+      "gy": 36
+    },
+    {
+      "gx": 9,
+      "gy": 36
+    },
+    {
+      "gx": 10,
+      "gy": 36
+    },
+    {
+      "gx": 11,
+      "gy": 36
+    },
+    {
+      "gx": 12,
+      "gy": 36
+    },
+    {
+      "gx": 13,
+      "gy": 36
+    },
+    {
+      "gx": 8,
+      "gy": 37
+    },
+    {
+      "gx": 9,
+      "gy": 37
+    },
+    {
+      "gx": 10,
+      "gy": 37
+    },
+    {
+      "gx": 11,
+      "gy": 37
+    },
+    {
+      "gx": 12,
+      "gy": 37
+    },
+    {
+      "gx": 13,
+      "gy": 37
+    },
+    {
+      "gx": 8,
+      "gy": 38
+    },
+    {
+      "gx": 9,
+      "gy": 38
+    },
+    {
+      "gx": 10,
+      "gy": 38
+    },
+    {
+      "gx": 11,
+      "gy": 38
+    },
+    {
+      "gx": 12,
+      "gy": 38
+    },
+    {
+      "gx": 13,
+      "gy": 38
+    }
+  ],
+  "body": {
+    "key": "serra-oeste:corpo",
+    "gx": 11,
+    "gy": 39,
+    "density": 2,
+    "anchorX": 0.5,
+    "anchorY": 0.9722222222222222
+  },
+  "vein": {
+    "density": 2,
+    "anchorX": 0.5,
+    "anchorY": 0.875,
+    "depthOffset": 0.001
+  },
+  "positions": [
+    {
+      "gx": 13,
+      "gy": 35,
+      "type": "iron_ore",
+      "worldX": 849,
+      "worldY": 2281,
+      "pixelX": 674,
+      "pixelY": 690
+    },
+    {
+      "gx": 13,
+      "gy": 36,
+      "type": "iron_ore",
+      "worldX": 862,
+      "worldY": 2336,
+      "pixelX": 700,
+      "pixelY": 800
+    },
+    {
+      "gx": 13,
+      "gy": 37,
+      "type": "gold_ore",
+      "worldX": 837,
+      "worldY": 2381,
+      "pixelX": 650,
+      "pixelY": 890
+    },
+    {
+      "gx": 13,
+      "gy": 38,
+      "type": "gold_ore",
+      "worldX": 833,
+      "worldY": 2420,
+      "pixelX": 642,
+      "pixelY": 968
+    }
+  ],
+  "images": [
+    {
+      "key": "serra-oeste:corpo",
+      "file": "sprites/resources/pintados/western_mountain/base.png",
+      "source": "base/resources/pintados/western_mountain/base-original-2.png",
+      "master": "base/resources/pintados/western_mountain/base-master-2x.png",
+      "generation": "exec-13d0e938-72f2-4f7e-9a87-a9faac00cde5",
+      "attempt": 2,
+      "width": 768,
+      "height": 1152,
+      "foot": 1120,
+      "minHeight": 1024,
+      "maxHeight": 1090,
+      "maxWidth": 720,
+      "sha256": "15f918054d6e710097a57a8a1261393e48e6cbc68d47abcbe72fadbfb7eb9fad",
+      "sha256Source": "a34ef1dd9f164764361b033b39bc940716a5b1f4b8b582d25a85f42242bb962a",
+      "sha256Master": "4beb741e0822fa65bf535a0d6cf9f5f46178f933508b7901c9dd2aca80f7bf81"
+    },
+    {
+      "key": "serra-oeste:iron_ore:presente",
+      "file": "sprites/resources/pintados/western_mountain/veios/ferro/presente.png",
+      "source": "base/resources/pintados/western_mountain/veios/ferro/presente-original-1.png",
+      "master": "base/resources/pintados/western_mountain/veios/ferro/presente-master-2x.png",
+      "generation": "exec-17ff50cf-8518-4196-a183-770bb10505ca",
+      "attempt": 1,
+      "width": 128,
+      "height": 128,
+      "foot": 112,
+      "minHeight": 1,
+      "maxHeight": 104,
+      "maxWidth": 112,
+      "sha256": "145f703383db923d26cc75e704a46404b63c2f0d88520f3d561a8e765191f59f",
+      "sha256Source": "dc896d0f1b986ed3b3983607f39f77f790e3e18e91146dc8f444a0b73c0e8d4e",
+      "sha256Master": "baebb342c77c8ea526cbc2301fa027c1f72bfd3a7d644f58108caa744fa7418f"
+    },
+    {
+      "key": "serra-oeste:iron_ore:reduzido",
+      "file": "sprites/resources/pintados/western_mountain/veios/ferro/reduzido.png",
+      "source": "base/resources/pintados/western_mountain/veios/ferro/reduzido-original-1.png",
+      "master": "base/resources/pintados/western_mountain/veios/ferro/reduzido-master-2x.png",
+      "generation": "exec-4b7a4205-d5b4-48c7-9221-d337ba1dbf0a",
+      "attempt": 1,
+      "width": 128,
+      "height": 128,
+      "foot": 112,
+      "minHeight": 1,
+      "maxHeight": 104,
+      "maxWidth": 112,
+      "sha256": "c6ff44b5d815adb221d0d08a2b061561865f4adf8ddb23fe1b25d6e553253fee",
+      "sha256Source": "b7244cac1dfc3dfda46d4b144f4e8805c141261648ae5b4b5a6c07ec4397b506",
+      "sha256Master": "538628c705bb20c860b12bea107c9b66cbb89193cf4ccff7a16d7479fddf14ae"
+    },
+    {
+      "key": "serra-oeste:iron_ore:remanescente",
+      "file": "sprites/resources/pintados/western_mountain/veios/ferro/remanescente.png",
+      "source": "base/resources/pintados/western_mountain/veios/ferro/remanescente-original-1.png",
+      "master": "base/resources/pintados/western_mountain/veios/ferro/remanescente-master-2x.png",
+      "generation": "exec-860b26ae-0f25-401d-8bb2-8656ffa3d52d",
+      "attempt": 1,
+      "width": 128,
+      "height": 128,
+      "foot": 112,
+      "minHeight": 1,
+      "maxHeight": 104,
+      "maxWidth": 112,
+      "sha256": "53a3363eae3c5b73164c2a4196998dd65c402a7e64740e4866f57d226abc9e2c",
+      "sha256Source": "d7ced3d1dd06301a0ae4e2863b90a188ed621d8484d8a30fb04fdaddabc5098d",
+      "sha256Master": "54d93aa5f45dfc64194c63a780e540af977522d2742ef74baa1087b98b601f74"
+    },
+    {
+      "key": "serra-oeste:gold_ore:presente",
+      "file": "sprites/resources/pintados/western_mountain/veios/ouro/presente.png",
+      "source": "base/resources/pintados/western_mountain/veios/ouro/presente-original-1.png",
+      "master": "base/resources/pintados/western_mountain/veios/ouro/presente-master-2x.png",
+      "generation": "exec-5f94590b-0d1a-40c8-9318-0f158a5a43c6",
+      "attempt": 1,
+      "width": 128,
+      "height": 128,
+      "foot": 112,
+      "minHeight": 1,
+      "maxHeight": 104,
+      "maxWidth": 112,
+      "sha256": "d6f6b7d64cfccd3fe5f5763488c297e90869f0c22853f19dd6b96b2203b9e362",
+      "sha256Source": "06514f713086e371358cccd831fccd3497927b4cbfb41237ee67f9b3a76b6ebb",
+      "sha256Master": "39d1077e1c1bd4bf119ea27ed3e985571e1100604877e644d68f0e8ca32cc6fb"
+    },
+    {
+      "key": "serra-oeste:gold_ore:reduzido",
+      "file": "sprites/resources/pintados/western_mountain/veios/ouro/reduzido.png",
+      "source": "base/resources/pintados/western_mountain/veios/ouro/reduzido-original-2.png",
+      "master": "base/resources/pintados/western_mountain/veios/ouro/reduzido-master-2x.png",
+      "generation": "exec-315e7cd4-189b-4011-bc0f-2d86e98c6578",
+      "attempt": 2,
+      "width": 128,
+      "height": 128,
+      "foot": 112,
+      "minHeight": 1,
+      "maxHeight": 104,
+      "maxWidth": 112,
+      "sha256": "08111049be35a93d31cb4ecebd4c7c2512830d280e30b2ccf4d3c26ca4906b14",
+      "sha256Source": "31132e5ea36092d9d05b979647b6d373df49e232d0062c22589272cec50c769e",
+      "sha256Master": "5289972aa5fa5be6ec434cf4f4f251d2b4ccb909e988567bf4c2372504db32ca"
+    },
+    {
+      "key": "serra-oeste:gold_ore:remanescente",
+      "file": "sprites/resources/pintados/western_mountain/veios/ouro/remanescente.png",
+      "source": "base/resources/pintados/western_mountain/veios/ouro/remanescente-original-1.png",
+      "master": "base/resources/pintados/western_mountain/veios/ouro/remanescente-master-2x.png",
+      "generation": "exec-11fb79b1-314a-4962-8e22-35bd2c45242c",
+      "attempt": 1,
+      "width": 128,
+      "height": 128,
+      "foot": 112,
+      "minHeight": 1,
+      "maxHeight": 104,
+      "maxWidth": 112,
+      "sha256": "11fd3d61bd5d8d7df6a20add5316e2b786d340b34ab5f8534ed0b70a44642d9a",
+      "sha256Source": "92ee5744e94eea5ac44c2c6968f1475bdd4eec8a2d9a63ec21e2b64f9ecd71a5",
+      "sha256Master": "e0da69dc9eb095d68bc978ee1f67a4920949b02af8cec8ec2adb867c39087049"
+    }
+  ],
+  "normalManifestSha256": "8bbb5a3f9eba95b8efc9945a9358d422386f7294afdc0ad1adaf8bb663170170",
+  "acceptance": "0ccb7234",
+  "candidateRoot": "D:/projetos-pessoal/cangaco-game-candidatos/arte/2026-10-piloto-pintado/serra-oeste-pintada-20261019",
+  "referenceTilePx": 64
+}

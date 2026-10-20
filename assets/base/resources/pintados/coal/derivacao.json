@@ -1,0 +1,74 @@
+[
+  {
+    "estado": "presente",
+    "fonte": "presente-original-1.png",
+    "sha256Fonte": "f60bb8bb51e9540faf95747b5e7cab881ca7ebeaf53386e51ffb74cea78a03f5",
+    "tamanhoFonte": [
+      1254,
+      1254
+    ],
+    "tamanho": [
+      512,
+      512
+    ],
+    "master": [
+      1024,
+      1024
+    ],
+    "sha256": "52a655162b4d8d89e80456bbab1ec498562d1bf2605fbba971bbf9a8cc346c87",
+    "sha256Master": "c8bdb4abb332bce010850980420aa5d8be0cb1cf6c809bd54e40052048d9ab20",
+    "costuraRGBMedia": {
+      "horizontal": 14.150390625,
+      "vertical": 15.311197916666666
+    },
+    "origem": "escala uniforme bilinear do quadro inteiro opaco; sem pintura, mascara ou retoque de borda"
+  },
+  {
+    "estado": "reduzido",
+    "fonte": "reduzido-original-1.png",
+    "sha256Fonte": "9d10e9a8335abaf687df15a08c049843751a874b3e8b421498646e2cb28e91fa",
+    "tamanhoFonte": [
+      1254,
+      1254
+    ],
+    "tamanho": [
+      512,
+      512
+    ],
+    "master": [
+      1024,
+      1024
+    ],
+    "sha256": "7f4c5f52197896a746033db53f937fb8d9477a140056f529f6807ade73983b08",
+    "sha256Master": "0541d6452eed2b498ec807d40baa55a1f8f8bd14884dcb9706c21d083cca368d",
+    "costuraRGBMedia": {
+      "horizontal": 19.902994791666668,
+      "vertical": 19.611979166666668
+    },
+    "origem": "escala uniforme bilinear do quadro inteiro opaco; sem pintura, mascara ou retoque de borda"
+  },
+  {
+    "estado": "remanescente",
+    "fonte": "remanescente-original-1.png",
+    "sha256Fonte": "015ac272cf2d105e40f4d959993c44db39bc1e2153cbee753afc1a3bc81add58",
+    "tamanhoFonte": [
+      1254,
+      1254
+    ],
+    "tamanho": [
+      512,
+      512
+    ],
+    "master": [
+      1024,
+      1024
+    ],
+    "sha256": "33a57956e60f6c07bb782085908e26f34d81d43e258728b1f6e1da08a2990d49",
+    "sha256Master": "58faab729e0f9b9a8a6badb81fc25f048b6390f25342f80734a13b149f36556c",
+    "costuraRGBMedia": {
+      "horizontal": 23.086588541666668,
+      "vertical": 21.12890625
+    },
+    "origem": "escala uniforme bilinear do quadro inteiro opaco; sem pintura, mascara ou retoque de borda"
+  }
+]

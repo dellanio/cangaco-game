@@ -1,0 +1,15 @@
+{
+  "id": "stonemason",
+  "usaChapeu": false,
+  "base": "base/units/pintados-bases/stonemason/original.png",
+  "sha256": "13bfecf99ded75ebe08c3314d0ff52d1b312a0780c745c82aeebd48394c64808",
+  "derivado": "sprites/units/pintados-bases/stonemason/base.png",
+  "sha256Derivado": "abe55fe85ea9ec1de2785b7f6d4b7fa1d156fad17501e76296fbac2792f90960",
+  "atlasNormal": "sprites/units/stonemason/stonemason.json",
+  "sha256AtlasNormal": "bb47f220a3c3731374161b218ff4a2b8466fe5353ebf7677d555f409bba1866f",
+  "pngNormal": "sprites/units/stonemason/stonemason.png",
+  "sha256PngNormal": "fe084bfdafa8febce25a8a169f468d66b676411c7de08425662d55b1327d3829",
+  "aprovacao": "Operador em 2026-10-18; somente bases de repouso",
+  "origemExterna": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\2026-10-piloto-pintado\\identidades-20261018\\stonemason\\original-2.png",
+  "tentativa": 2
+}

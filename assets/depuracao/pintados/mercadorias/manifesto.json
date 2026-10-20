@@ -1,0 +1,1110 @@
+{
+  "assets": [
+    {
+      "id": "tree_trunk",
+      "tipo": "pilha",
+      "footprint": [
+        1,
+        1
+      ],
+      "tamanho": [
+        64,
+        64
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "estados": {
+        "unidade": "depuracao/pintados/mercadorias/tree_trunk.png"
+      },
+      "licenca": "Arte original gerada pela ferramenta nativa OpenAI a pedido do operador; piloto pintado.",
+      "origem": {
+        "base": "base/mercadorias/pintadas-piloto/materiais-original.png",
+        "semente": "exec-21e5cafa-344d-42da-9ecd-824166b956f7",
+        "nota": "Recorte nativo 0 de materiais; SHA256 original cb6bd41a77ac81688cdfa349181f214d35c4033f883c5c58344effa1fa3d0c50; sem arte de1998."
+      }
+    },
+    {
+      "id": "timber",
+      "tipo": "pilha",
+      "footprint": [
+        1,
+        1
+      ],
+      "tamanho": [
+        64,
+        64
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "estados": {
+        "unidade": "depuracao/pintados/mercadorias/timber.png"
+      },
+      "licenca": "Arte original gerada pela ferramenta nativa OpenAI a pedido do operador; piloto pintado.",
+      "origem": {
+        "base": "base/mercadorias/pintadas-piloto/materiais-original.png",
+        "semente": "exec-21e5cafa-344d-42da-9ecd-824166b956f7",
+        "nota": "Recorte nativo 1 de materiais; SHA256 original cb6bd41a77ac81688cdfa349181f214d35c4033f883c5c58344effa1fa3d0c50; sem arte de1998."
+      }
+    },
+    {
+      "id": "stone",
+      "tipo": "pilha",
+      "footprint": [
+        1,
+        1
+      ],
+      "tamanho": [
+        64,
+        64
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "estados": {
+        "unidade": "depuracao/pintados/mercadorias/stone.png"
+      },
+      "licenca": "Arte original gerada pela ferramenta nativa OpenAI a pedido do operador; piloto pintado.",
+      "origem": {
+        "base": "base/mercadorias/pintadas-piloto/materiais-original.png",
+        "semente": "exec-21e5cafa-344d-42da-9ecd-824166b956f7",
+        "nota": "Recorte nativo 2 de materiais; SHA256 original cb6bd41a77ac81688cdfa349181f214d35c4033f883c5c58344effa1fa3d0c50; sem arte de1998."
+      }
+    },
+    {
+      "id": "gold_ore",
+      "tipo": "pilha",
+      "footprint": [
+        1,
+        1
+      ],
+      "tamanho": [
+        64,
+        64
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "estados": {
+        "unidade": "depuracao/pintados/mercadorias/gold_ore.png"
+      },
+      "licenca": "Arte original gerada pela ferramenta nativa OpenAI a pedido do operador; piloto pintado.",
+      "origem": {
+        "base": "base/mercadorias/pintadas-piloto/materiais-original.png",
+        "semente": "exec-21e5cafa-344d-42da-9ecd-824166b956f7",
+        "nota": "Recorte nativo 3 de materiais; SHA256 original cb6bd41a77ac81688cdfa349181f214d35c4033f883c5c58344effa1fa3d0c50; sem arte de1998."
+      }
+    },
+    {
+      "id": "gold",
+      "tipo": "pilha",
+      "footprint": [
+        1,
+        1
+      ],
+      "tamanho": [
+        64,
+        64
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "estados": {
+        "unidade": "depuracao/pintados/mercadorias/gold.png"
+      },
+      "licenca": "Arte original gerada pela ferramenta nativa OpenAI a pedido do operador; piloto pintado.",
+      "origem": {
+        "base": "base/mercadorias/pintadas-piloto/materiais-original.png",
+        "semente": "exec-21e5cafa-344d-42da-9ecd-824166b956f7",
+        "nota": "Recorte nativo 4 de materiais; SHA256 original cb6bd41a77ac81688cdfa349181f214d35c4033f883c5c58344effa1fa3d0c50; sem arte de1998."
+      }
+    },
+    {
+      "id": "coal",
+      "tipo": "pilha",
+      "footprint": [
+        1,
+        1
+      ],
+      "tamanho": [
+        64,
+        64
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "estados": {
+        "unidade": "depuracao/pintados/mercadorias/coal.png"
+      },
+      "licenca": "Arte original gerada pela ferramenta nativa OpenAI a pedido do operador; piloto pintado.",
+      "origem": {
+        "base": "base/mercadorias/pintadas-piloto/materiais-original.png",
+        "semente": "exec-21e5cafa-344d-42da-9ecd-824166b956f7",
+        "nota": "Recorte nativo 5 de materiais; SHA256 original cb6bd41a77ac81688cdfa349181f214d35c4033f883c5c58344effa1fa3d0c50; sem arte de1998."
+      }
+    },
+    {
+      "id": "iron_ore",
+      "tipo": "pilha",
+      "footprint": [
+        1,
+        1
+      ],
+      "tamanho": [
+        64,
+        64
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "estados": {
+        "unidade": "depuracao/pintados/mercadorias/iron_ore.png"
+      },
+      "licenca": "Arte original gerada pela ferramenta nativa OpenAI a pedido do operador; piloto pintado.",
+      "origem": {
+        "base": "base/mercadorias/pintadas-piloto/materiais-original.png",
+        "semente": "exec-21e5cafa-344d-42da-9ecd-824166b956f7",
+        "nota": "Recorte nativo 6 de materiais; SHA256 original cb6bd41a77ac81688cdfa349181f214d35c4033f883c5c58344effa1fa3d0c50; sem arte de1998."
+      }
+    },
+    {
+      "id": "iron",
+      "tipo": "pilha",
+      "footprint": [
+        1,
+        1
+      ],
+      "tamanho": [
+        64,
+        64
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "estados": {
+        "unidade": "depuracao/pintados/mercadorias/iron.png"
+      },
+      "licenca": "Arte original gerada pela ferramenta nativa OpenAI a pedido do operador; piloto pintado.",
+      "origem": {
+        "base": "base/mercadorias/pintadas-piloto/materiais-original.png",
+        "semente": "exec-21e5cafa-344d-42da-9ecd-824166b956f7",
+        "nota": "Recorte nativo 7 de materiais; SHA256 original cb6bd41a77ac81688cdfa349181f214d35c4033f883c5c58344effa1fa3d0c50; sem arte de1998."
+      }
+    },
+    {
+      "id": "corn",
+      "tipo": "pilha",
+      "footprint": [
+        1,
+        1
+      ],
+      "tamanho": [
+        64,
+        64
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "estados": {
+        "unidade": "depuracao/pintados/mercadorias/corn.png"
+      },
+      "licenca": "Arte original gerada pela ferramenta nativa OpenAI a pedido do operador; piloto pintado.",
+      "origem": {
+        "base": "base/mercadorias/pintadas-piloto/alimentos-original.png",
+        "semente": "exec-65395891-9b0e-4034-87e6-24648afe4487",
+        "nota": "Recorte nativo 0 de alimentos; SHA256 original 8cb25ee1f18af382fc0f05760659de5430495734f2c593c258737a878f9194bf; sem arte de1998."
+      }
+    },
+    {
+      "id": "flour",
+      "tipo": "pilha",
+      "footprint": [
+        1,
+        1
+      ],
+      "tamanho": [
+        64,
+        64
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "estados": {
+        "unidade": "depuracao/pintados/mercadorias/flour.png"
+      },
+      "licenca": "Arte original gerada pela ferramenta nativa OpenAI a pedido do operador; piloto pintado.",
+      "origem": {
+        "base": "base/mercadorias/pintadas-piloto/alimentos-original.png",
+        "semente": "exec-65395891-9b0e-4034-87e6-24648afe4487",
+        "nota": "Recorte nativo 1 de alimentos; SHA256 original 8cb25ee1f18af382fc0f05760659de5430495734f2c593c258737a878f9194bf; sem arte de1998."
+      }
+    },
+    {
+      "id": "pigs",
+      "tipo": "pilha",
+      "footprint": [
+        1,
+        1
+      ],
+      "tamanho": [
+        64,
+        64
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "estados": {
+        "unidade": "depuracao/pintados/mercadorias/pigs.png"
+      },
+      "licenca": "Arte original gerada pela ferramenta nativa OpenAI a pedido do operador; piloto pintado.",
+      "origem": {
+        "base": "base/mercadorias/pintadas-piloto/alimentos-original.png",
+        "semente": "exec-65395891-9b0e-4034-87e6-24648afe4487",
+        "nota": "Recorte nativo 2 de alimentos; SHA256 original 8cb25ee1f18af382fc0f05760659de5430495734f2c593c258737a878f9194bf; sem arte de1998."
+      }
+    },
+    {
+      "id": "loaves",
+      "tipo": "pilha",
+      "footprint": [
+        1,
+        1
+      ],
+      "tamanho": [
+        64,
+        64
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "estados": {
+        "unidade": "depuracao/pintados/mercadorias/loaves.png"
+      },
+      "licenca": "Arte original gerada pela ferramenta nativa OpenAI a pedido do operador; piloto pintado.",
+      "origem": {
+        "base": "base/mercadorias/pintadas-piloto/alimentos-original.png",
+        "semente": "exec-65395891-9b0e-4034-87e6-24648afe4487",
+        "nota": "Recorte nativo 3 de alimentos; SHA256 original 8cb25ee1f18af382fc0f05760659de5430495734f2c593c258737a878f9194bf; sem arte de1998."
+      }
+    },
+    {
+      "id": "sausages",
+      "tipo": "pilha",
+      "footprint": [
+        1,
+        1
+      ],
+      "tamanho": [
+        64,
+        64
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "estados": {
+        "unidade": "depuracao/pintados/mercadorias/sausages.png"
+      },
+      "licenca": "Arte original gerada pela ferramenta nativa OpenAI a pedido do operador; piloto pintado.",
+      "origem": {
+        "base": "base/mercadorias/pintadas-piloto/alimentos-original.png",
+        "semente": "exec-65395891-9b0e-4034-87e6-24648afe4487",
+        "nota": "Recorte nativo 4 de alimentos; SHA256 original 8cb25ee1f18af382fc0f05760659de5430495734f2c593c258737a878f9194bf; sem arte de1998."
+      }
+    },
+    {
+      "id": "wine",
+      "tipo": "pilha",
+      "footprint": [
+        1,
+        1
+      ],
+      "tamanho": [
+        64,
+        64
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "estados": {
+        "unidade": "depuracao/pintados/mercadorias/wine.png"
+      },
+      "licenca": "Arte original gerada pela ferramenta nativa OpenAI a pedido do operador; piloto pintado.",
+      "origem": {
+        "base": "base/mercadorias/pintadas-piloto/alimentos-original.png",
+        "semente": "exec-65395891-9b0e-4034-87e6-24648afe4487",
+        "nota": "Recorte nativo 5 de alimentos; SHA256 original 8cb25ee1f18af382fc0f05760659de5430495734f2c593c258737a878f9194bf; sem arte de1998."
+      }
+    },
+    {
+      "id": "fish",
+      "tipo": "pilha",
+      "footprint": [
+        1,
+        1
+      ],
+      "tamanho": [
+        64,
+        64
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "estados": {
+        "unidade": "depuracao/pintados/mercadorias/fish.png"
+      },
+      "licenca": "Arte original gerada pela ferramenta nativa OpenAI a pedido do operador; piloto pintado.",
+      "origem": {
+        "base": "base/mercadorias/pintadas-piloto/alimentos-original.png",
+        "semente": "exec-65395891-9b0e-4034-87e6-24648afe4487",
+        "nota": "Recorte nativo 6 de alimentos; SHA256 original 8cb25ee1f18af382fc0f05760659de5430495734f2c593c258737a878f9194bf; sem arte de1998."
+      }
+    },
+    {
+      "id": "grapes",
+      "tipo": "pilha",
+      "footprint": [
+        1,
+        1
+      ],
+      "tamanho": [
+        64,
+        64
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "estados": {
+        "unidade": "depuracao/pintados/mercadorias/grapes.png"
+      },
+      "licenca": "Arte original gerada pela ferramenta nativa OpenAI a pedido do operador; piloto pintado.",
+      "origem": {
+        "base": "base/mercadorias/pintadas-piloto/alimentos-original.png",
+        "semente": "exec-65395891-9b0e-4034-87e6-24648afe4487",
+        "nota": "Recorte nativo 7 de alimentos; SHA256 original 8cb25ee1f18af382fc0f05760659de5430495734f2c593c258737a878f9194bf; sem arte de1998."
+      }
+    },
+    {
+      "id": "skins",
+      "tipo": "pilha",
+      "footprint": [
+        1,
+        1
+      ],
+      "tamanho": [
+        64,
+        64
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "estados": {
+        "unidade": "depuracao/pintados/mercadorias/skins.png"
+      },
+      "licenca": "Arte original gerada pela ferramenta nativa OpenAI a pedido do operador; piloto pintado.",
+      "origem": {
+        "base": "base/mercadorias/pintadas-piloto/equipamentos-original.png",
+        "semente": "exec-80db6075-2a6d-4828-867d-4e3843bc0976",
+        "nota": "Recorte nativo 0 de equipamentos; SHA256 original e6b37b51ce3a38dde9fb4befe52ccc14ac4cce79ec968166150e3a4947558a74; sem arte de1998."
+      }
+    },
+    {
+      "id": "leather",
+      "tipo": "pilha",
+      "footprint": [
+        1,
+        1
+      ],
+      "tamanho": [
+        64,
+        64
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "estados": {
+        "unidade": "depuracao/pintados/mercadorias/leather.png"
+      },
+      "licenca": "Arte original gerada pela ferramenta nativa OpenAI a pedido do operador; piloto pintado.",
+      "origem": {
+        "base": "base/mercadorias/pintadas-piloto/equipamentos-original.png",
+        "semente": "exec-80db6075-2a6d-4828-867d-4e3843bc0976",
+        "nota": "Recorte nativo 1 de equipamentos; SHA256 original e6b37b51ce3a38dde9fb4befe52ccc14ac4cce79ec968166150e3a4947558a74; sem arte de1998."
+      }
+    },
+    {
+      "id": "horses",
+      "tipo": "pilha",
+      "footprint": [
+        1,
+        1
+      ],
+      "tamanho": [
+        64,
+        64
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "estados": {
+        "unidade": "depuracao/pintados/mercadorias/horses.png"
+      },
+      "licenca": "Arte original gerada pela ferramenta nativa OpenAI a pedido do operador; piloto pintado.",
+      "origem": {
+        "base": "base/mercadorias/pintadas-piloto/equipamentos-original.png",
+        "semente": "exec-80db6075-2a6d-4828-867d-4e3843bc0976",
+        "nota": "Recorte nativo 2 de equipamentos; SHA256 original e6b37b51ce3a38dde9fb4befe52ccc14ac4cce79ec968166150e3a4947558a74; sem arte de1998."
+      }
+    },
+    {
+      "id": "leather_armor",
+      "tipo": "pilha",
+      "footprint": [
+        1,
+        1
+      ],
+      "tamanho": [
+        64,
+        64
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "estados": {
+        "unidade": "depuracao/pintados/mercadorias/leather_armor.png"
+      },
+      "licenca": "Arte original gerada pela ferramenta nativa OpenAI a pedido do operador; piloto pintado.",
+      "origem": {
+        "base": "base/mercadorias/pintadas-piloto/equipamentos-original.png",
+        "semente": "exec-80db6075-2a6d-4828-867d-4e3843bc0976",
+        "nota": "Recorte nativo 3 de equipamentos; SHA256 original e6b37b51ce3a38dde9fb4befe52ccc14ac4cce79ec968166150e3a4947558a74; sem arte de1998."
+      }
+    },
+    {
+      "id": "iron_armor",
+      "tipo": "pilha",
+      "footprint": [
+        1,
+        1
+      ],
+      "tamanho": [
+        64,
+        64
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "estados": {
+        "unidade": "depuracao/pintados/mercadorias/iron_armor.png"
+      },
+      "licenca": "Arte original gerada pela ferramenta nativa OpenAI a pedido do operador; piloto pintado.",
+      "origem": {
+        "base": "base/mercadorias/pintadas-piloto/equipamentos-original.png",
+        "semente": "exec-80db6075-2a6d-4828-867d-4e3843bc0976",
+        "nota": "Recorte nativo 4 de equipamentos; SHA256 original e6b37b51ce3a38dde9fb4befe52ccc14ac4cce79ec968166150e3a4947558a74; sem arte de1998."
+      }
+    },
+    {
+      "id": "wooden_shield",
+      "tipo": "pilha",
+      "footprint": [
+        1,
+        1
+      ],
+      "tamanho": [
+        64,
+        64
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "estados": {
+        "unidade": "depuracao/pintados/mercadorias/wooden_shield.png"
+      },
+      "licenca": "Arte original gerada pela ferramenta nativa OpenAI a pedido do operador; piloto pintado.",
+      "origem": {
+        "base": "base/mercadorias/pintadas-piloto/equipamentos-original.png",
+        "semente": "exec-80db6075-2a6d-4828-867d-4e3843bc0976",
+        "nota": "Recorte nativo 5 de equipamentos; SHA256 original e6b37b51ce3a38dde9fb4befe52ccc14ac4cce79ec968166150e3a4947558a74; sem arte de1998."
+      }
+    },
+    {
+      "id": "iron_shield",
+      "tipo": "pilha",
+      "footprint": [
+        1,
+        1
+      ],
+      "tamanho": [
+        64,
+        64
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "estados": {
+        "unidade": "depuracao/pintados/mercadorias/iron_shield.png"
+      },
+      "licenca": "Arte original gerada pela ferramenta nativa OpenAI a pedido do operador; piloto pintado.",
+      "origem": {
+        "base": "base/mercadorias/pintadas-piloto/equipamentos-original.png",
+        "semente": "exec-80db6075-2a6d-4828-867d-4e3843bc0976",
+        "nota": "Recorte nativo 6 de equipamentos; SHA256 original e6b37b51ce3a38dde9fb4befe52ccc14ac4cce79ec968166150e3a4947558a74; sem arte de1998."
+      }
+    },
+    {
+      "id": "hand_axe",
+      "tipo": "pilha",
+      "footprint": [
+        1,
+        1
+      ],
+      "tamanho": [
+        64,
+        64
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "estados": {
+        "unidade": "depuracao/pintados/mercadorias/hand_axe.png"
+      },
+      "licenca": "Arte original gerada pela ferramenta nativa OpenAI a pedido do operador; piloto pintado.",
+      "origem": {
+        "base": "base/mercadorias/pintadas-piloto/armas-original.png",
+        "semente": "exec-d12e98d1-ae75-4d1d-a2d5-3ae7816d060b",
+        "nota": "Recorte nativo 0 de armas; SHA256 original a9aec92dfdb33d42c31477ff14d07addd422adbc972121d5e64e8a63ccf0c569; sem arte de1998."
+      }
+    },
+    {
+      "id": "sword",
+      "tipo": "pilha",
+      "footprint": [
+        1,
+        1
+      ],
+      "tamanho": [
+        64,
+        64
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "estados": {
+        "unidade": "depuracao/pintados/mercadorias/sword.png"
+      },
+      "licenca": "Arte original gerada pela ferramenta nativa OpenAI a pedido do operador; piloto pintado.",
+      "origem": {
+        "base": "base/mercadorias/pintadas-piloto/armas-original.png",
+        "semente": "exec-d12e98d1-ae75-4d1d-a2d5-3ae7816d060b",
+        "nota": "Recorte nativo 1 de armas; SHA256 original a9aec92dfdb33d42c31477ff14d07addd422adbc972121d5e64e8a63ccf0c569; sem arte de1998."
+      }
+    },
+    {
+      "id": "lance",
+      "tipo": "pilha",
+      "footprint": [
+        1,
+        1
+      ],
+      "tamanho": [
+        64,
+        64
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "estados": {
+        "unidade": "depuracao/pintados/mercadorias/lance.png"
+      },
+      "licenca": "Arte original gerada pela ferramenta nativa OpenAI a pedido do operador; piloto pintado.",
+      "origem": {
+        "base": "base/mercadorias/pintadas-piloto/armas-original.png",
+        "semente": "exec-d12e98d1-ae75-4d1d-a2d5-3ae7816d060b",
+        "nota": "Recorte nativo 2 de armas; SHA256 original a9aec92dfdb33d42c31477ff14d07addd422adbc972121d5e64e8a63ccf0c569; sem arte de1998."
+      }
+    },
+    {
+      "id": "pike",
+      "tipo": "pilha",
+      "footprint": [
+        1,
+        1
+      ],
+      "tamanho": [
+        64,
+        64
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "estados": {
+        "unidade": "depuracao/pintados/mercadorias/pike.png"
+      },
+      "licenca": "Arte original gerada pela ferramenta nativa OpenAI a pedido do operador; piloto pintado.",
+      "origem": {
+        "base": "base/mercadorias/pintadas-piloto/armas-original.png",
+        "semente": "exec-d12e98d1-ae75-4d1d-a2d5-3ae7816d060b",
+        "nota": "Recorte nativo 3 de armas; SHA256 original a9aec92dfdb33d42c31477ff14d07addd422adbc972121d5e64e8a63ccf0c569; sem arte de1998."
+      }
+    },
+    {
+      "id": "longbow",
+      "tipo": "pilha",
+      "footprint": [
+        1,
+        1
+      ],
+      "tamanho": [
+        64,
+        64
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "estados": {
+        "unidade": "depuracao/pintados/mercadorias/longbow.png"
+      },
+      "licenca": "Arte original gerada pela ferramenta nativa OpenAI a pedido do operador; piloto pintado.",
+      "origem": {
+        "base": "base/mercadorias/pintadas-piloto/armas-original.png",
+        "semente": "exec-d12e98d1-ae75-4d1d-a2d5-3ae7816d060b",
+        "nota": "Recorte nativo 4 de armas; SHA256 original a9aec92dfdb33d42c31477ff14d07addd422adbc972121d5e64e8a63ccf0c569; sem arte de1998."
+      }
+    },
+    {
+      "id": "crossbow",
+      "tipo": "pilha",
+      "footprint": [
+        1,
+        1
+      ],
+      "tamanho": [
+        64,
+        64
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "estados": {
+        "unidade": "depuracao/pintados/mercadorias/crossbow.png"
+      },
+      "licenca": "Arte original gerada pela ferramenta nativa OpenAI a pedido do operador; piloto pintado.",
+      "origem": {
+        "base": "base/mercadorias/pintadas-piloto/armas-original.png",
+        "semente": "exec-d12e98d1-ae75-4d1d-a2d5-3ae7816d060b",
+        "nota": "Recorte nativo 5 de armas; SHA256 original a9aec92dfdb33d42c31477ff14d07addd422adbc972121d5e64e8a63ccf0c569; sem arte de1998."
+      }
+    }
+  ],
+  "icones": {
+    "mercadorias": {
+      "tree_trunk": {
+        "arquivo": "depuracao/pintados/mercadorias/tree_trunk.png",
+        "tamanho": [
+          64,
+          64
+        ],
+        "licenca": "Arte original gerada pela ferramenta nativa OpenAI a pedido do operador; piloto pintado.",
+        "origem": {
+          "base": "base/mercadorias/pintadas-piloto/materiais-original.png",
+          "semente": "exec-21e5cafa-344d-42da-9ecd-824166b956f7",
+          "nota": "Recorte nativo 0 de materiais; SHA256 original cb6bd41a77ac81688cdfa349181f214d35c4033f883c5c58344effa1fa3d0c50; sem arte de1998."
+        }
+      },
+      "timber": {
+        "arquivo": "depuracao/pintados/mercadorias/timber.png",
+        "tamanho": [
+          64,
+          64
+        ],
+        "licenca": "Arte original gerada pela ferramenta nativa OpenAI a pedido do operador; piloto pintado.",
+        "origem": {
+          "base": "base/mercadorias/pintadas-piloto/materiais-original.png",
+          "semente": "exec-21e5cafa-344d-42da-9ecd-824166b956f7",
+          "nota": "Recorte nativo 1 de materiais; SHA256 original cb6bd41a77ac81688cdfa349181f214d35c4033f883c5c58344effa1fa3d0c50; sem arte de1998."
+        }
+      },
+      "stone": {
+        "arquivo": "depuracao/pintados/mercadorias/stone.png",
+        "tamanho": [
+          64,
+          64
+        ],
+        "licenca": "Arte original gerada pela ferramenta nativa OpenAI a pedido do operador; piloto pintado.",
+        "origem": {
+          "base": "base/mercadorias/pintadas-piloto/materiais-original.png",
+          "semente": "exec-21e5cafa-344d-42da-9ecd-824166b956f7",
+          "nota": "Recorte nativo 2 de materiais; SHA256 original cb6bd41a77ac81688cdfa349181f214d35c4033f883c5c58344effa1fa3d0c50; sem arte de1998."
+        }
+      },
+      "gold_ore": {
+        "arquivo": "depuracao/pintados/mercadorias/gold_ore.png",
+        "tamanho": [
+          64,
+          64
+        ],
+        "licenca": "Arte original gerada pela ferramenta nativa OpenAI a pedido do operador; piloto pintado.",
+        "origem": {
+          "base": "base/mercadorias/pintadas-piloto/materiais-original.png",
+          "semente": "exec-21e5cafa-344d-42da-9ecd-824166b956f7",
+          "nota": "Recorte nativo 3 de materiais; SHA256 original cb6bd41a77ac81688cdfa349181f214d35c4033f883c5c58344effa1fa3d0c50; sem arte de1998."
+        }
+      },
+      "gold": {
+        "arquivo": "depuracao/pintados/mercadorias/gold.png",
+        "tamanho": [
+          64,
+          64
+        ],
+        "licenca": "Arte original gerada pela ferramenta nativa OpenAI a pedido do operador; piloto pintado.",
+        "origem": {
+          "base": "base/mercadorias/pintadas-piloto/materiais-original.png",
+          "semente": "exec-21e5cafa-344d-42da-9ecd-824166b956f7",
+          "nota": "Recorte nativo 4 de materiais; SHA256 original cb6bd41a77ac81688cdfa349181f214d35c4033f883c5c58344effa1fa3d0c50; sem arte de1998."
+        }
+      },
+      "coal": {
+        "arquivo": "depuracao/pintados/mercadorias/coal.png",
+        "tamanho": [
+          64,
+          64
+        ],
+        "licenca": "Arte original gerada pela ferramenta nativa OpenAI a pedido do operador; piloto pintado.",
+        "origem": {
+          "base": "base/mercadorias/pintadas-piloto/materiais-original.png",
+          "semente": "exec-21e5cafa-344d-42da-9ecd-824166b956f7",
+          "nota": "Recorte nativo 5 de materiais; SHA256 original cb6bd41a77ac81688cdfa349181f214d35c4033f883c5c58344effa1fa3d0c50; sem arte de1998."
+        }
+      },
+      "iron_ore": {
+        "arquivo": "depuracao/pintados/mercadorias/iron_ore.png",
+        "tamanho": [
+          64,
+          64
+        ],
+        "licenca": "Arte original gerada pela ferramenta nativa OpenAI a pedido do operador; piloto pintado.",
+        "origem": {
+          "base": "base/mercadorias/pintadas-piloto/materiais-original.png",
+          "semente": "exec-21e5cafa-344d-42da-9ecd-824166b956f7",
+          "nota": "Recorte nativo 6 de materiais; SHA256 original cb6bd41a77ac81688cdfa349181f214d35c4033f883c5c58344effa1fa3d0c50; sem arte de1998."
+        }
+      },
+      "iron": {
+        "arquivo": "depuracao/pintados/mercadorias/iron.png",
+        "tamanho": [
+          64,
+          64
+        ],
+        "licenca": "Arte original gerada pela ferramenta nativa OpenAI a pedido do operador; piloto pintado.",
+        "origem": {
+          "base": "base/mercadorias/pintadas-piloto/materiais-original.png",
+          "semente": "exec-21e5cafa-344d-42da-9ecd-824166b956f7",
+          "nota": "Recorte nativo 7 de materiais; SHA256 original cb6bd41a77ac81688cdfa349181f214d35c4033f883c5c58344effa1fa3d0c50; sem arte de1998."
+        }
+      },
+      "corn": {
+        "arquivo": "depuracao/pintados/mercadorias/corn.png",
+        "tamanho": [
+          64,
+          64
+        ],
+        "licenca": "Arte original gerada pela ferramenta nativa OpenAI a pedido do operador; piloto pintado.",
+        "origem": {
+          "base": "base/mercadorias/pintadas-piloto/alimentos-original.png",
+          "semente": "exec-65395891-9b0e-4034-87e6-24648afe4487",
+          "nota": "Recorte nativo 0 de alimentos; SHA256 original 8cb25ee1f18af382fc0f05760659de5430495734f2c593c258737a878f9194bf; sem arte de1998."
+        }
+      },
+      "flour": {
+        "arquivo": "depuracao/pintados/mercadorias/flour.png",
+        "tamanho": [
+          64,
+          64
+        ],
+        "licenca": "Arte original gerada pela ferramenta nativa OpenAI a pedido do operador; piloto pintado.",
+        "origem": {
+          "base": "base/mercadorias/pintadas-piloto/alimentos-original.png",
+          "semente": "exec-65395891-9b0e-4034-87e6-24648afe4487",
+          "nota": "Recorte nativo 1 de alimentos; SHA256 original 8cb25ee1f18af382fc0f05760659de5430495734f2c593c258737a878f9194bf; sem arte de1998."
+        }
+      },
+      "pigs": {
+        "arquivo": "depuracao/pintados/mercadorias/pigs.png",
+        "tamanho": [
+          64,
+          64
+        ],
+        "licenca": "Arte original gerada pela ferramenta nativa OpenAI a pedido do operador; piloto pintado.",
+        "origem": {
+          "base": "base/mercadorias/pintadas-piloto/alimentos-original.png",
+          "semente": "exec-65395891-9b0e-4034-87e6-24648afe4487",
+          "nota": "Recorte nativo 2 de alimentos; SHA256 original 8cb25ee1f18af382fc0f05760659de5430495734f2c593c258737a878f9194bf; sem arte de1998."
+        }
+      },
+      "loaves": {
+        "arquivo": "depuracao/pintados/mercadorias/loaves.png",
+        "tamanho": [
+          64,
+          64
+        ],
+        "licenca": "Arte original gerada pela ferramenta nativa OpenAI a pedido do operador; piloto pintado.",
+        "origem": {
+          "base": "base/mercadorias/pintadas-piloto/alimentos-original.png",
+          "semente": "exec-65395891-9b0e-4034-87e6-24648afe4487",
+          "nota": "Recorte nativo 3 de alimentos; SHA256 original 8cb25ee1f18af382fc0f05760659de5430495734f2c593c258737a878f9194bf; sem arte de1998."
+        }
+      },
+      "sausages": {
+        "arquivo": "depuracao/pintados/mercadorias/sausages.png",
+        "tamanho": [
+          64,
+          64
+        ],
+        "licenca": "Arte original gerada pela ferramenta nativa OpenAI a pedido do operador; piloto pintado.",
+        "origem": {
+          "base": "base/mercadorias/pintadas-piloto/alimentos-original.png",
+          "semente": "exec-65395891-9b0e-4034-87e6-24648afe4487",
+          "nota": "Recorte nativo 4 de alimentos; SHA256 original 8cb25ee1f18af382fc0f05760659de5430495734f2c593c258737a878f9194bf; sem arte de1998."
+        }
+      },
+      "wine": {
+        "arquivo": "depuracao/pintados/mercadorias/wine.png",
+        "tamanho": [
+          64,
+          64
+        ],
+        "licenca": "Arte original gerada pela ferramenta nativa OpenAI a pedido do operador; piloto pintado.",
+        "origem": {
+          "base": "base/mercadorias/pintadas-piloto/alimentos-original.png",
+          "semente": "exec-65395891-9b0e-4034-87e6-24648afe4487",
+          "nota": "Recorte nativo 5 de alimentos; SHA256 original 8cb25ee1f18af382fc0f05760659de5430495734f2c593c258737a878f9194bf; sem arte de1998."
+        }
+      },
+      "fish": {
+        "arquivo": "depuracao/pintados/mercadorias/fish.png",
+        "tamanho": [
+          64,
+          64
+        ],
+        "licenca": "Arte original gerada pela ferramenta nativa OpenAI a pedido do operador; piloto pintado.",
+        "origem": {
+          "base": "base/mercadorias/pintadas-piloto/alimentos-original.png",
+          "semente": "exec-65395891-9b0e-4034-87e6-24648afe4487",
+          "nota": "Recorte nativo 6 de alimentos; SHA256 original 8cb25ee1f18af382fc0f05760659de5430495734f2c593c258737a878f9194bf; sem arte de1998."
+        }
+      },
+      "grapes": {
+        "arquivo": "depuracao/pintados/mercadorias/grapes.png",
+        "tamanho": [
+          64,
+          64
+        ],
+        "licenca": "Arte original gerada pela ferramenta nativa OpenAI a pedido do operador; piloto pintado.",
+        "origem": {
+          "base": "base/mercadorias/pintadas-piloto/alimentos-original.png",
+          "semente": "exec-65395891-9b0e-4034-87e6-24648afe4487",
+          "nota": "Recorte nativo 7 de alimentos; SHA256 original 8cb25ee1f18af382fc0f05760659de5430495734f2c593c258737a878f9194bf; sem arte de1998."
+        }
+      },
+      "skins": {
+        "arquivo": "depuracao/pintados/mercadorias/skins.png",
+        "tamanho": [
+          64,
+          64
+        ],
+        "licenca": "Arte original gerada pela ferramenta nativa OpenAI a pedido do operador; piloto pintado.",
+        "origem": {
+          "base": "base/mercadorias/pintadas-piloto/equipamentos-original.png",
+          "semente": "exec-80db6075-2a6d-4828-867d-4e3843bc0976",
+          "nota": "Recorte nativo 0 de equipamentos; SHA256 original e6b37b51ce3a38dde9fb4befe52ccc14ac4cce79ec968166150e3a4947558a74; sem arte de1998."
+        }
+      },
+      "leather": {
+        "arquivo": "depuracao/pintados/mercadorias/leather.png",
+        "tamanho": [
+          64,
+          64
+        ],
+        "licenca": "Arte original gerada pela ferramenta nativa OpenAI a pedido do operador; piloto pintado.",
+        "origem": {
+          "base": "base/mercadorias/pintadas-piloto/equipamentos-original.png",
+          "semente": "exec-80db6075-2a6d-4828-867d-4e3843bc0976",
+          "nota": "Recorte nativo 1 de equipamentos; SHA256 original e6b37b51ce3a38dde9fb4befe52ccc14ac4cce79ec968166150e3a4947558a74; sem arte de1998."
+        }
+      },
+      "horses": {
+        "arquivo": "depuracao/pintados/mercadorias/horses.png",
+        "tamanho": [
+          64,
+          64
+        ],
+        "licenca": "Arte original gerada pela ferramenta nativa OpenAI a pedido do operador; piloto pintado.",
+        "origem": {
+          "base": "base/mercadorias/pintadas-piloto/equipamentos-original.png",
+          "semente": "exec-80db6075-2a6d-4828-867d-4e3843bc0976",
+          "nota": "Recorte nativo 2 de equipamentos; SHA256 original e6b37b51ce3a38dde9fb4befe52ccc14ac4cce79ec968166150e3a4947558a74; sem arte de1998."
+        }
+      },
+      "leather_armor": {
+        "arquivo": "depuracao/pintados/mercadorias/leather_armor.png",
+        "tamanho": [
+          64,
+          64
+        ],
+        "licenca": "Arte original gerada pela ferramenta nativa OpenAI a pedido do operador; piloto pintado.",
+        "origem": {
+          "base": "base/mercadorias/pintadas-piloto/equipamentos-original.png",
+          "semente": "exec-80db6075-2a6d-4828-867d-4e3843bc0976",
+          "nota": "Recorte nativo 3 de equipamentos; SHA256 original e6b37b51ce3a38dde9fb4befe52ccc14ac4cce79ec968166150e3a4947558a74; sem arte de1998."
+        }
+      },
+      "iron_armor": {
+        "arquivo": "depuracao/pintados/mercadorias/iron_armor.png",
+        "tamanho": [
+          64,
+          64
+        ],
+        "licenca": "Arte original gerada pela ferramenta nativa OpenAI a pedido do operador; piloto pintado.",
+        "origem": {
+          "base": "base/mercadorias/pintadas-piloto/equipamentos-original.png",
+          "semente": "exec-80db6075-2a6d-4828-867d-4e3843bc0976",
+          "nota": "Recorte nativo 4 de equipamentos; SHA256 original e6b37b51ce3a38dde9fb4befe52ccc14ac4cce79ec968166150e3a4947558a74; sem arte de1998."
+        }
+      },
+      "wooden_shield": {
+        "arquivo": "depuracao/pintados/mercadorias/wooden_shield.png",
+        "tamanho": [
+          64,
+          64
+        ],
+        "licenca": "Arte original gerada pela ferramenta nativa OpenAI a pedido do operador; piloto pintado.",
+        "origem": {
+          "base": "base/mercadorias/pintadas-piloto/equipamentos-original.png",
+          "semente": "exec-80db6075-2a6d-4828-867d-4e3843bc0976",
+          "nota": "Recorte nativo 5 de equipamentos; SHA256 original e6b37b51ce3a38dde9fb4befe52ccc14ac4cce79ec968166150e3a4947558a74; sem arte de1998."
+        }
+      },
+      "iron_shield": {
+        "arquivo": "depuracao/pintados/mercadorias/iron_shield.png",
+        "tamanho": [
+          64,
+          64
+        ],
+        "licenca": "Arte original gerada pela ferramenta nativa OpenAI a pedido do operador; piloto pintado.",
+        "origem": {
+          "base": "base/mercadorias/pintadas-piloto/equipamentos-original.png",
+          "semente": "exec-80db6075-2a6d-4828-867d-4e3843bc0976",
+          "nota": "Recorte nativo 6 de equipamentos; SHA256 original e6b37b51ce3a38dde9fb4befe52ccc14ac4cce79ec968166150e3a4947558a74; sem arte de1998."
+        }
+      },
+      "hand_axe": {
+        "arquivo": "depuracao/pintados/mercadorias/hand_axe.png",
+        "tamanho": [
+          64,
+          64
+        ],
+        "licenca": "Arte original gerada pela ferramenta nativa OpenAI a pedido do operador; piloto pintado.",
+        "origem": {
+          "base": "base/mercadorias/pintadas-piloto/armas-original.png",
+          "semente": "exec-d12e98d1-ae75-4d1d-a2d5-3ae7816d060b",
+          "nota": "Recorte nativo 0 de armas; SHA256 original a9aec92dfdb33d42c31477ff14d07addd422adbc972121d5e64e8a63ccf0c569; sem arte de1998."
+        }
+      },
+      "sword": {
+        "arquivo": "depuracao/pintados/mercadorias/sword.png",
+        "tamanho": [
+          64,
+          64
+        ],
+        "licenca": "Arte original gerada pela ferramenta nativa OpenAI a pedido do operador; piloto pintado.",
+        "origem": {
+          "base": "base/mercadorias/pintadas-piloto/armas-original.png",
+          "semente": "exec-d12e98d1-ae75-4d1d-a2d5-3ae7816d060b",
+          "nota": "Recorte nativo 1 de armas; SHA256 original a9aec92dfdb33d42c31477ff14d07addd422adbc972121d5e64e8a63ccf0c569; sem arte de1998."
+        }
+      },
+      "lance": {
+        "arquivo": "depuracao/pintados/mercadorias/lance.png",
+        "tamanho": [
+          64,
+          64
+        ],
+        "licenca": "Arte original gerada pela ferramenta nativa OpenAI a pedido do operador; piloto pintado.",
+        "origem": {
+          "base": "base/mercadorias/pintadas-piloto/armas-original.png",
+          "semente": "exec-d12e98d1-ae75-4d1d-a2d5-3ae7816d060b",
+          "nota": "Recorte nativo 2 de armas; SHA256 original a9aec92dfdb33d42c31477ff14d07addd422adbc972121d5e64e8a63ccf0c569; sem arte de1998."
+        }
+      },
+      "pike": {
+        "arquivo": "depuracao/pintados/mercadorias/pike.png",
+        "tamanho": [
+          64,
+          64
+        ],
+        "licenca": "Arte original gerada pela ferramenta nativa OpenAI a pedido do operador; piloto pintado.",
+        "origem": {
+          "base": "base/mercadorias/pintadas-piloto/armas-original.png",
+          "semente": "exec-d12e98d1-ae75-4d1d-a2d5-3ae7816d060b",
+          "nota": "Recorte nativo 3 de armas; SHA256 original a9aec92dfdb33d42c31477ff14d07addd422adbc972121d5e64e8a63ccf0c569; sem arte de1998."
+        }
+      },
+      "longbow": {
+        "arquivo": "depuracao/pintados/mercadorias/longbow.png",
+        "tamanho": [
+          64,
+          64
+        ],
+        "licenca": "Arte original gerada pela ferramenta nativa OpenAI a pedido do operador; piloto pintado.",
+        "origem": {
+          "base": "base/mercadorias/pintadas-piloto/armas-original.png",
+          "semente": "exec-d12e98d1-ae75-4d1d-a2d5-3ae7816d060b",
+          "nota": "Recorte nativo 4 de armas; SHA256 original a9aec92dfdb33d42c31477ff14d07addd422adbc972121d5e64e8a63ccf0c569; sem arte de1998."
+        }
+      },
+      "crossbow": {
+        "arquivo": "depuracao/pintados/mercadorias/crossbow.png",
+        "tamanho": [
+          64,
+          64
+        ],
+        "licenca": "Arte original gerada pela ferramenta nativa OpenAI a pedido do operador; piloto pintado.",
+        "origem": {
+          "base": "base/mercadorias/pintadas-piloto/armas-original.png",
+          "semente": "exec-d12e98d1-ae75-4d1d-a2d5-3ae7816d060b",
+          "nota": "Recorte nativo 5 de armas; SHA256 original a9aec92dfdb33d42c31477ff14d07addd422adbc972121d5e64e8a63ccf0c569; sem arte de1998."
+        }
+      }
+    }
+  }
+}

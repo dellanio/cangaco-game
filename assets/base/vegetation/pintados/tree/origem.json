@@ -1,0 +1,22 @@
+{
+  "licenca": "Arte original OpenAI gerada a pedido do operador em2026-10-18;somente piloto pintado",
+  "origemExterna": "D:/projetos-pessoal/cangaco-game-candidatos/arte/2026-10-piloto-pintado/juazeiro-pintado-20261018",
+  "estados": {
+    "presente": {
+      "base": "base/vegetation/pintados/tree/inverno-original.png",
+      "arquivo": "sprites/vegetation/pintados/tree/inverno.png",
+      "sha256": "e9ea8d9fbc9717c680779e2bab3aa63f95eaebfc5b493c77a2dd2c53e11e2420",
+      "sha256Derivado": "8d6e41339f7e76c21ca03fff21db2434ffd7dcaf5589d5ef91d369a9b4ba5ee8",
+      "geracao": "exec-b102a47c-0f05-4b7d-8b55-2880ec73fb8d"
+    },
+    "seca": {
+      "base": "base/vegetation/pintados/tree/seca-original.png",
+      "arquivo": "sprites/vegetation/pintados/tree/seca.png",
+      "sha256": "c91c4399543ad2bae8074f8c12aade3bdda86a814be37bc6967272cdf58c7209",
+      "sha256Derivado": "0e8dca058b23b173a4908411faac1fcf2dbf9b73a78ea30f42a025941f58a00f",
+      "geracao": "exec-8e048bb9-3ee2-490d-a4c1-aea9a7fd4575"
+    }
+  },
+  "escopo": "somente adulto presente/seca no piloto DEV",
+  "revisao": "Fontes, pranchas e6capturas em jogo nos3zooms aptas independentemente; escopo do operador preaprovado, somente presente/seca no pilotoDEV"
+}

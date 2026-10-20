@@ -1,0 +1,33 @@
+{
+  "versao": 1,
+  "assets": [
+    {
+      "id": "arvore-caida",
+      "tipo": "trabalho",
+      "footprint": [
+        1,
+        1
+      ],
+      "tamanho": [
+        384,
+        256
+      ],
+      "anchor": [
+        0.5,
+        0.5
+      ],
+      "estados": {
+        "caida_1": "sprites/vegetation/pintados/arvore-caida/caida-1.png",
+        "caida_2": "sprites/vegetation/pintados/arvore-caida/caida-2.png",
+        "caida_3": "sprites/vegetation/pintados/arvore-caida/caida-3.png",
+        "caida_4": "sprites/vegetation/pintados/arvore-caida/caida-4.png"
+      },
+      "licenca": "Gerado pelo Codex(image_gen) para Pianco em2026-10-18;sem asset de1998",
+      "origem": {
+        "base": "base/vegetation/pintados/arvore-caida/caida-4-original.png",
+        "semente": null,
+        "nota": "I-ARTE-ARVORE-DERRUBADA-PINTADA:quatroestagiosproprios,mesmocortebasal;densidade2comcanvaslogico192x128;proveniencia emdata/arvore-derrubada-pintada-piloto.json"
+      }
+    }
+  ]
+}

@@ -33,6 +33,7 @@ import { resolvedorDeIcones } from './ui/icones';
 import type { IconesDoManifesto } from './ui/icones';
 import manifestoJson from '../assets/manifest.json';
 import { urlsDeSprites } from './render/sprites-urls';
+import { depuracaoRegistrada } from './render/registro-de-depuracao';
 import { montarPainelPredio } from './ui/painel-predio';
 import { modosDoTipo } from './ui/modo-do-predio';
 import { montarAlertas } from './ui/alertas';
@@ -321,6 +322,8 @@ export function iniciarPartida(
   // I-TELA-RELOGIO-DO-SOL: o relogio das estacoes no canto superior direito
   const relogioDoSol = montarRelogioDoSol(gameData.clima.ciclo.length, gameData.tempo.tickMs);
   const barraRapida = montarBarraRapida(configDaBarraRapida as ConfigDaBarra, Object.fromEntries(Object.entries(gameData.economia.grupos).filter((par): par is [string, string[]] => Array.isArray(par[1]))), (mercadoria) => {
+    const alternativa = depuracaoRegistrada()?.urlsDasMercadorias?.[mercadoria];
+    if (alternativa !== undefined) return alternativa;
     const entrada = iconesDasMercadorias[mercadoria];
     return typeof entrada === 'object' && entrada.arquivo !== undefined ? urlsDeSprites[entrada.arquivo] ?? null : null;
   });
@@ -335,7 +338,7 @@ export function iniciarPartida(
   // bundler nem parsear caminho (CLAUDE.md §9: quem mapeia e o manifesto).
   const menu = montarMenuBuild(
     ferramenta,
-    resolvedorDeIcones((manifestoJson as unknown as { icones?: IconesDoManifesto }).icones, urlsDeSprites),
+    resolvedorDeIcones((manifestoJson as unknown as { icones?: IconesDoManifesto }).icones, urlsDeSprites, depuracaoRegistrada()?.iconesDePredio ?? {}),
   );
   // UM painel para todo predio (F16b). A fila da escola virou uma secao dele.
   const painel = montarPainelPredio(selecao, (comando) => {

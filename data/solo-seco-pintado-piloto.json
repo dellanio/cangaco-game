@@ -1,0 +1,607 @@
+{
+  "tamanho": 64,
+  "master": 128,
+  "anchor": [
+    0.5,
+    1
+  ],
+  "estados": [
+    "padrao",
+    "v1",
+    "v2",
+    "v3"
+  ],
+  "rotacoes": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "margem": {
+    "largura": 12,
+    "feather": 4,
+    "amplitudes": [
+      1.5,
+      0.75
+    ],
+    "frequencias": [
+      1,
+      3
+    ]
+  },
+  "luminancia": [
+    0.2126,
+    0.7152,
+    0.0722
+  ],
+  "desvioMin": 2,
+  "desvioMax": 20,
+  "costuraMax": 15,
+  "diferencaMinDeLuminosidade": 8,
+  "fonteSolo": "solo-original-1.png",
+  "fonteAreia": "areia-aprovada.png",
+  "arquivos": {
+    "grama": {
+      "padrao": {
+        "arquivo": "sprites/terrain/pintados/solo-seco/grama-padrao.png",
+        "master": "base/terrain/pintados/solo-seco/masters/grama-padrao.png",
+        "sha256": "8cab980e29bd640db3f46212ad79ff46b7251125d3713ab72d4606e160fd5bbe",
+        "sha256Master": "16a4e3a4634c243c8f3d48240d0e0d8bce278554a0be1628d170d95e99b3f371"
+      },
+      "v1": {
+        "arquivo": "sprites/terrain/pintados/solo-seco/grama-v1.png",
+        "master": "base/terrain/pintados/solo-seco/masters/grama-v1.png",
+        "sha256": "26be874170cab502197ec3da5923e826f388bb847f288a449c59f9cfcec9c569",
+        "sha256Master": "05a906d0e22ff8b5ab40a80ae6ba115cc55a757b00caaaec77ae85c078c4af48"
+      },
+      "v2": {
+        "arquivo": "sprites/terrain/pintados/solo-seco/grama-v2.png",
+        "master": "base/terrain/pintados/solo-seco/masters/grama-v2.png",
+        "sha256": "76749f233f83ef40ed427be195cc61dbf942e125bdb152dce200e9152747c50f",
+        "sha256Master": "d7e7ca784e735bbcc7f4ed9203a9c9b5bcb3f3a9b0d5aabe31f9f8fabc599743"
+      },
+      "v3": {
+        "arquivo": "sprites/terrain/pintados/solo-seco/grama-v3.png",
+        "master": "base/terrain/pintados/solo-seco/masters/grama-v3.png",
+        "sha256": "fc35af52e46f5f48a8db1df4db1dca735f4463ac0a5f8207992478241adcefc5",
+        "sha256Master": "4c8747d1755b565ee3e7c8b3e6cf44cf74b402baf32aa11daa61249959b2e409"
+      }
+    },
+    "areia": {
+      "padrao": {
+        "arquivo": "sprites/terrain/pintados/solo-seco/areia-padrao.png",
+        "master": "base/terrain/pintados/solo-seco/masters/areia-padrao.png",
+        "sha256": "9ad2e731d1dbb67ae66b0c1a095c26e3ae8c8ce8ed870a52cdd1c1105a735d1e",
+        "sha256Master": "7005cf181c2930f3c5e87d208bd7cbc16e55e57de4ef05aed7979605d7067d5c"
+      },
+      "v1": {
+        "arquivo": "sprites/terrain/pintados/solo-seco/areia-v1.png",
+        "master": "base/terrain/pintados/solo-seco/masters/areia-v1.png",
+        "sha256": "f48c042cb1ad6c90d403769b48bfa7c1aa1e53717ca2c289dd6580faa1c9b561",
+        "sha256Master": "a283fef32546274e33407f9b97c3fa204696a13f7883d8b6c60b33bebe7b8f0b"
+      },
+      "v2": {
+        "arquivo": "sprites/terrain/pintados/solo-seco/areia-v2.png",
+        "master": "base/terrain/pintados/solo-seco/masters/areia-v2.png",
+        "sha256": "1f8b01f7178dbe8967b3b94a327ae854831fe295eb4efff4edd32d90378ca4d9",
+        "sha256Master": "3cd0f5f3030ec0cd415c7244e84bb88f69bfbd35aedeabb6a87b10be3e185902"
+      },
+      "v3": {
+        "arquivo": "sprites/terrain/pintados/solo-seco/areia-v3.png",
+        "master": "base/terrain/pintados/solo-seco/masters/areia-v3.png",
+        "sha256": "31994717ee762f9e59d9ab179651220687da1e4dfcc8f6f146cc4b50c3c61b2e",
+        "sha256Master": "d79c436c83481693474681b2e9e3edb18e791a5708e79b339b5cae2b999b2d46"
+      },
+      "borda-grama-m0": {
+        "arquivo": "sprites/terrain/pintados/solo-seco/areia-borda-grama-m0.png",
+        "master": "base/terrain/pintados/solo-seco/masters/areia-borda-grama-m0.png",
+        "sha256": "1797e8aab87036f9d6a0de2a3aece8e8a1ac7a5e5893b7a65cd7d9a36aed3998",
+        "sha256Master": "cba169f568586bccc07d1381302ea16ec32b1b46374d679d8818d5c5ff2e8b64"
+      },
+      "borda-grama-m1": {
+        "arquivo": "sprites/terrain/pintados/solo-seco/areia-borda-grama-m1.png",
+        "master": "base/terrain/pintados/solo-seco/masters/areia-borda-grama-m1.png",
+        "sha256": "332594b7e4ef1ab1b0bf0cf24a0ac11e7f99bf7d1a6bba063a98ddc06d3d09fd",
+        "sha256Master": "d19f06f13e50d9af2feb410836f4ef9a7c5d223c2132fceb2ab50128ef0cfdbf"
+      },
+      "borda-grama-m2": {
+        "arquivo": "sprites/terrain/pintados/solo-seco/areia-borda-grama-m2.png",
+        "master": "base/terrain/pintados/solo-seco/masters/areia-borda-grama-m2.png",
+        "sha256": "ca74c07f08b70f0cd61340825b7a614476051952439111189791023a4cd75c75",
+        "sha256Master": "edace8cc633b765f8a5a7a20b3e79926ec59463372a2ee9eb75a6dfdb61ab7ce"
+      },
+      "borda-grama-m3": {
+        "arquivo": "sprites/terrain/pintados/solo-seco/areia-borda-grama-m3.png",
+        "master": "base/terrain/pintados/solo-seco/masters/areia-borda-grama-m3.png",
+        "sha256": "2b11671de807cde11c48597ca431d9395334af954af9e88370f8ef46b2a600c2",
+        "sha256Master": "8fd972c75baa641695d7dd7fa36d6b2d1af4e6185e409cd29b353ebff474189d"
+      },
+      "borda-grama-m4": {
+        "arquivo": "sprites/terrain/pintados/solo-seco/areia-borda-grama-m4.png",
+        "master": "base/terrain/pintados/solo-seco/masters/areia-borda-grama-m4.png",
+        "sha256": "3612a164eb0e16bb2335c41f8b1092ed61146f27995d939a14c17369d52c434a",
+        "sha256Master": "39e3485828f695a615de158bab280f1c46b1e656c19b30f77cc1c146b30cd44f"
+      },
+      "borda-grama-m5": {
+        "arquivo": "sprites/terrain/pintados/solo-seco/areia-borda-grama-m5.png",
+        "master": "base/terrain/pintados/solo-seco/masters/areia-borda-grama-m5.png",
+        "sha256": "8274ddaa39966b120b809a54bad77bd91369d0cb7b125a7c289f584d5acb6bb0",
+        "sha256Master": "eb9b32a96e586ac69707d9e9aeb7fe392a8a479974e3fa2589634d5a7ad5ef7d"
+      },
+      "borda-grama-m6": {
+        "arquivo": "sprites/terrain/pintados/solo-seco/areia-borda-grama-m6.png",
+        "master": "base/terrain/pintados/solo-seco/masters/areia-borda-grama-m6.png",
+        "sha256": "ae0a60c3b4bb59720face737a387a6453d64ae47dde7d6c93dce3d42d751c14a",
+        "sha256Master": "de75e5562f7cef7b906dc0f330c3bc80a05377fd717333dc7e77e66d9d683ed1"
+      },
+      "borda-grama-m7": {
+        "arquivo": "sprites/terrain/pintados/solo-seco/areia-borda-grama-m7.png",
+        "master": "base/terrain/pintados/solo-seco/masters/areia-borda-grama-m7.png",
+        "sha256": "8e446a2a7013a02938e4b2b1ea17425afefa73e5ce33f1e2fb39ddc703904842",
+        "sha256Master": "14d07f8ec2ea9965596ce5e1c0d9d758c1b6675d7aa97380a949690fc821dffc"
+      },
+      "borda-grama-m8": {
+        "arquivo": "sprites/terrain/pintados/solo-seco/areia-borda-grama-m8.png",
+        "master": "base/terrain/pintados/solo-seco/masters/areia-borda-grama-m8.png",
+        "sha256": "8df14be6b75104028f5e8d35387c21b10220fc88d678c3938b5bfb7b9f0214f1",
+        "sha256Master": "62bf32fb7237eafff5d21c06ecfc3f3f7a069afcd69e14bcb82c269659b58539"
+      },
+      "borda-grama-m9": {
+        "arquivo": "sprites/terrain/pintados/solo-seco/areia-borda-grama-m9.png",
+        "master": "base/terrain/pintados/solo-seco/masters/areia-borda-grama-m9.png",
+        "sha256": "7f1694c90e8ff75c73fd0a92b899714ed988b04a376c6b2b624402aef64daec0",
+        "sha256Master": "4d404e9be6e72b464137bd4e550592769cbbf2667df2e803430fbda6e4bd3243"
+      },
+      "borda-grama-m10": {
+        "arquivo": "sprites/terrain/pintados/solo-seco/areia-borda-grama-m10.png",
+        "master": "base/terrain/pintados/solo-seco/masters/areia-borda-grama-m10.png",
+        "sha256": "af58422bcfddb3376a5af8a580c42d04d2d2feb395f79bce202ec9beb445f7d0",
+        "sha256Master": "7f26b2ab9cbafc721455f36f8455d54a51dcb3b2a33f581d3bd50f990f372490"
+      },
+      "borda-grama-m11": {
+        "arquivo": "sprites/terrain/pintados/solo-seco/areia-borda-grama-m11.png",
+        "master": "base/terrain/pintados/solo-seco/masters/areia-borda-grama-m11.png",
+        "sha256": "83cdfc3ac7f403c556759ff9fd24434b087ef045f5f6d961df43b810b800783a",
+        "sha256Master": "620d5787140e222c4a76bfce2f5629a3cb5daa935069990125e2a9912982e98e"
+      },
+      "borda-grama-m12": {
+        "arquivo": "sprites/terrain/pintados/solo-seco/areia-borda-grama-m12.png",
+        "master": "base/terrain/pintados/solo-seco/masters/areia-borda-grama-m12.png",
+        "sha256": "58051b0a541f0e7dbeaf098e7a1b2cb7c769ef4522cbe4a9cf58838fac8d6303",
+        "sha256Master": "0b44df7d21fea08165d03a09a5fc8656cae73378956f2f821d28337a2b79929a"
+      },
+      "borda-grama-m13": {
+        "arquivo": "sprites/terrain/pintados/solo-seco/areia-borda-grama-m13.png",
+        "master": "base/terrain/pintados/solo-seco/masters/areia-borda-grama-m13.png",
+        "sha256": "5f23441006885fdc6b0d6f27f6b02aeafb72ab09b5a3cbf71ec9696eace28fd2",
+        "sha256Master": "2591476e0d2fd57bf3e5a7a100c59019d50ffd67a9175faccab5eaf03f4ce479"
+      },
+      "borda-grama-m14": {
+        "arquivo": "sprites/terrain/pintados/solo-seco/areia-borda-grama-m14.png",
+        "master": "base/terrain/pintados/solo-seco/masters/areia-borda-grama-m14.png",
+        "sha256": "cf71d8c72d0b1ea8354911885a029466873e29803dc8a85095afc7ca8233a41c",
+        "sha256Master": "fa413c19621cccdc6bdcb2abab19d58ba89badf51a326d3519e7d39463df01d8"
+      },
+      "borda-grama-m15": {
+        "arquivo": "sprites/terrain/pintados/solo-seco/areia-borda-grama-m15.png",
+        "master": "base/terrain/pintados/solo-seco/masters/areia-borda-grama-m15.png",
+        "sha256": "2cc25146a859d3de0627dd4548ed4e4e9dedcbe4f14a390d641d7ec921c0cf8c",
+        "sha256Master": "3d54078e5d939f07879094bb1b8601428055d111231b4bad21e78554c887f7d0"
+      }
+    },
+    "rocha": {
+      "borda-grama-m0": {
+        "arquivo": "sprites/terrain/pintados/solo-seco/rocha-borda-grama-m0.png",
+        "master": "base/terrain/pintados/solo-seco/masters/rocha-borda-grama-m0.png",
+        "sha256": "1797e8aab87036f9d6a0de2a3aece8e8a1ac7a5e5893b7a65cd7d9a36aed3998",
+        "sha256Master": "cba169f568586bccc07d1381302ea16ec32b1b46374d679d8818d5c5ff2e8b64"
+      },
+      "borda-grama-m1": {
+        "arquivo": "sprites/terrain/pintados/solo-seco/rocha-borda-grama-m1.png",
+        "master": "base/terrain/pintados/solo-seco/masters/rocha-borda-grama-m1.png",
+        "sha256": "332594b7e4ef1ab1b0bf0cf24a0ac11e7f99bf7d1a6bba063a98ddc06d3d09fd",
+        "sha256Master": "d19f06f13e50d9af2feb410836f4ef9a7c5d223c2132fceb2ab50128ef0cfdbf"
+      },
+      "borda-grama-m2": {
+        "arquivo": "sprites/terrain/pintados/solo-seco/rocha-borda-grama-m2.png",
+        "master": "base/terrain/pintados/solo-seco/masters/rocha-borda-grama-m2.png",
+        "sha256": "ca74c07f08b70f0cd61340825b7a614476051952439111189791023a4cd75c75",
+        "sha256Master": "edace8cc633b765f8a5a7a20b3e79926ec59463372a2ee9eb75a6dfdb61ab7ce"
+      },
+      "borda-grama-m3": {
+        "arquivo": "sprites/terrain/pintados/solo-seco/rocha-borda-grama-m3.png",
+        "master": "base/terrain/pintados/solo-seco/masters/rocha-borda-grama-m3.png",
+        "sha256": "2b11671de807cde11c48597ca431d9395334af954af9e88370f8ef46b2a600c2",
+        "sha256Master": "8fd972c75baa641695d7dd7fa36d6b2d1af4e6185e409cd29b353ebff474189d"
+      },
+      "borda-grama-m4": {
+        "arquivo": "sprites/terrain/pintados/solo-seco/rocha-borda-grama-m4.png",
+        "master": "base/terrain/pintados/solo-seco/masters/rocha-borda-grama-m4.png",
+        "sha256": "3612a164eb0e16bb2335c41f8b1092ed61146f27995d939a14c17369d52c434a",
+        "sha256Master": "39e3485828f695a615de158bab280f1c46b1e656c19b30f77cc1c146b30cd44f"
+      },
+      "borda-grama-m5": {
+        "arquivo": "sprites/terrain/pintados/solo-seco/rocha-borda-grama-m5.png",
+        "master": "base/terrain/pintados/solo-seco/masters/rocha-borda-grama-m5.png",
+        "sha256": "8274ddaa39966b120b809a54bad77bd91369d0cb7b125a7c289f584d5acb6bb0",
+        "sha256Master": "eb9b32a96e586ac69707d9e9aeb7fe392a8a479974e3fa2589634d5a7ad5ef7d"
+      },
+      "borda-grama-m6": {
+        "arquivo": "sprites/terrain/pintados/solo-seco/rocha-borda-grama-m6.png",
+        "master": "base/terrain/pintados/solo-seco/masters/rocha-borda-grama-m6.png",
+        "sha256": "ae0a60c3b4bb59720face737a387a6453d64ae47dde7d6c93dce3d42d751c14a",
+        "sha256Master": "de75e5562f7cef7b906dc0f330c3bc80a05377fd717333dc7e77e66d9d683ed1"
+      },
+      "borda-grama-m7": {
+        "arquivo": "sprites/terrain/pintados/solo-seco/rocha-borda-grama-m7.png",
+        "master": "base/terrain/pintados/solo-seco/masters/rocha-borda-grama-m7.png",
+        "sha256": "8e446a2a7013a02938e4b2b1ea17425afefa73e5ce33f1e2fb39ddc703904842",
+        "sha256Master": "14d07f8ec2ea9965596ce5e1c0d9d758c1b6675d7aa97380a949690fc821dffc"
+      },
+      "borda-grama-m8": {
+        "arquivo": "sprites/terrain/pintados/solo-seco/rocha-borda-grama-m8.png",
+        "master": "base/terrain/pintados/solo-seco/masters/rocha-borda-grama-m8.png",
+        "sha256": "8df14be6b75104028f5e8d35387c21b10220fc88d678c3938b5bfb7b9f0214f1",
+        "sha256Master": "62bf32fb7237eafff5d21c06ecfc3f3f7a069afcd69e14bcb82c269659b58539"
+      },
+      "borda-grama-m9": {
+        "arquivo": "sprites/terrain/pintados/solo-seco/rocha-borda-grama-m9.png",
+        "master": "base/terrain/pintados/solo-seco/masters/rocha-borda-grama-m9.png",
+        "sha256": "7f1694c90e8ff75c73fd0a92b899714ed988b04a376c6b2b624402aef64daec0",
+        "sha256Master": "4d404e9be6e72b464137bd4e550592769cbbf2667df2e803430fbda6e4bd3243"
+      },
+      "borda-grama-m10": {
+        "arquivo": "sprites/terrain/pintados/solo-seco/rocha-borda-grama-m10.png",
+        "master": "base/terrain/pintados/solo-seco/masters/rocha-borda-grama-m10.png",
+        "sha256": "af58422bcfddb3376a5af8a580c42d04d2d2feb395f79bce202ec9beb445f7d0",
+        "sha256Master": "7f26b2ab9cbafc721455f36f8455d54a51dcb3b2a33f581d3bd50f990f372490"
+      },
+      "borda-grama-m11": {
+        "arquivo": "sprites/terrain/pintados/solo-seco/rocha-borda-grama-m11.png",
+        "master": "base/terrain/pintados/solo-seco/masters/rocha-borda-grama-m11.png",
+        "sha256": "83cdfc3ac7f403c556759ff9fd24434b087ef045f5f6d961df43b810b800783a",
+        "sha256Master": "620d5787140e222c4a76bfce2f5629a3cb5daa935069990125e2a9912982e98e"
+      },
+      "borda-grama-m12": {
+        "arquivo": "sprites/terrain/pintados/solo-seco/rocha-borda-grama-m12.png",
+        "master": "base/terrain/pintados/solo-seco/masters/rocha-borda-grama-m12.png",
+        "sha256": "58051b0a541f0e7dbeaf098e7a1b2cb7c769ef4522cbe4a9cf58838fac8d6303",
+        "sha256Master": "0b44df7d21fea08165d03a09a5fc8656cae73378956f2f821d28337a2b79929a"
+      },
+      "borda-grama-m13": {
+        "arquivo": "sprites/terrain/pintados/solo-seco/rocha-borda-grama-m13.png",
+        "master": "base/terrain/pintados/solo-seco/masters/rocha-borda-grama-m13.png",
+        "sha256": "5f23441006885fdc6b0d6f27f6b02aeafb72ab09b5a3cbf71ec9696eace28fd2",
+        "sha256Master": "2591476e0d2fd57bf3e5a7a100c59019d50ffd67a9175faccab5eaf03f4ce479"
+      },
+      "borda-grama-m14": {
+        "arquivo": "sprites/terrain/pintados/solo-seco/rocha-borda-grama-m14.png",
+        "master": "base/terrain/pintados/solo-seco/masters/rocha-borda-grama-m14.png",
+        "sha256": "cf71d8c72d0b1ea8354911885a029466873e29803dc8a85095afc7ca8233a41c",
+        "sha256Master": "fa413c19621cccdc6bdcb2abab19d58ba89badf51a326d3519e7d39463df01d8"
+      },
+      "borda-grama-m15": {
+        "arquivo": "sprites/terrain/pintados/solo-seco/rocha-borda-grama-m15.png",
+        "master": "base/terrain/pintados/solo-seco/masters/rocha-borda-grama-m15.png",
+        "sha256": "2cc25146a859d3de0627dd4548ed4e4e9dedcbe4f14a390d641d7ec921c0cf8c",
+        "sha256Master": "3d54078e5d939f07879094bb1b8601428055d111231b4bad21e78554c887f7d0"
+      }
+    }
+  },
+  "fontes": {
+    "solo": {
+      "arquivo": "base/terrain/pintados/solo-seco/solo-original-1.png",
+      "prompt": "base/terrain/pintados/solo-seco/solo-prompt-1.txt",
+      "geracao": "exec-f36df8dd-3aa1-44ee-9ecb-17b8f92b2229",
+      "sha256": "b1d2371c72e70cfe2c797a94dffa0a78d6dc8c49f723ff242ce76b7b13411c58"
+    },
+    "areia": {
+      "arquivo": "base/terrain/pintados/solo-seco/areia-aprovada.png",
+      "prompt": "base/terrain/pintados/solo-seco/areia-prompt-original.txt",
+      "geracao": "exec-ae54765f-3d63-49a9-8c4e-fa0b44d69578",
+      "sha256": "90e9c9f1736f210f850b9914c14c52bd8aeb6b94c78f98803c4b5da4d85d1c36"
+    }
+  },
+  "entradasNormais": {
+    "grama": {
+      "id": "grama",
+      "tipo": "terreno",
+      "footprint": [
+        1,
+        1
+      ],
+      "tamanho": [
+        64,
+        64
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "estados": {
+        "padrao": "sprites/terrain/solo-pixel/solo-padrao.png",
+        "v1": "sprites/terrain/solo-pixel/solo-v1.png",
+        "v2": "sprites/terrain/solo-pixel/solo-v2.png",
+        "v3": "sprites/terrain/solo-pixel/solo-v3.png"
+      },
+      "licenca": "arte propria do projeto, geracao 1 do solo de caatinga escolhida pelo operador em 2026-10-03",
+      "origem": {
+        "base": "base/terrain/solo-caatinga-D-g1-raw.png",
+        "semente": null,
+        "nota": "I-ARTE-SOLO-PIXEL-ART (2026-10-05, pedido do operador; homologacao dele): as quatro variantes em pixel art, geradas por tools/gerar-solo-pixel-art.mjs (32x32 ampliado 2x, paleta de 9 cores, chao de base igual nas bordas das quatro, detalhes a 3 px ou mais da borda, sem acaso). Os PNGs de antes continuam em sprites/terrain/grama-D-v0..v3.png; voltar e trocar as quatro linhas. A origem abaixo e a da geracao anterior. Solo de caatinga, geracao 1 (D-ARTE-SOLO-CAATINGA, reaberto pelo operador em 2026-10-03). Bruto 1254x1254 sha256 29cf98404a8936bb1193544c0227d7ddf97527397b87c74d1c2113c5a39822f9; reduzido para 320x320 por NEAREST; recortes 64x64 em (126,91), (212,8), (73,225), (172,209) para v0..v3. Pior emenda entre pares 1,145x o meio (limite 1,3). Neutralidade dispensada pelo operador. Candidatos em D:/projetos-pessoal/cangaco-game-candidatos/arte/D/solo-caatinga/."
+      }
+    },
+    "areia": {
+      "id": "areia",
+      "tipo": "terreno",
+      "footprint": [
+        1,
+        1
+      ],
+      "tamanho": [
+        64,
+        64
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "estados": {
+        "padrao": "sprites/terrain/areia.png",
+        "v1": "sprites/terrain/areia-v1.png",
+        "v2": "sprites/terrain/areia-v2.png",
+        "v3": "sprites/terrain/areia-v3.png",
+        "borda-grama-m0": "sprites/terrain/sand-grass/sand-grass-m0.png",
+        "borda-grama-m1": "sprites/terrain/sand-grass/sand-grass-m1.png",
+        "borda-grama-m2": "sprites/terrain/sand-grass/sand-grass-m2.png",
+        "borda-grama-m3": "sprites/terrain/sand-grass/sand-grass-m3.png",
+        "borda-grama-m4": "sprites/terrain/sand-grass/sand-grass-m4.png",
+        "borda-grama-m5": "sprites/terrain/sand-grass/sand-grass-m5.png",
+        "borda-grama-m6": "sprites/terrain/sand-grass/sand-grass-m6.png",
+        "borda-grama-m7": "sprites/terrain/sand-grass/sand-grass-m7.png",
+        "borda-grama-m8": "sprites/terrain/sand-grass/sand-grass-m8.png",
+        "borda-grama-m9": "sprites/terrain/sand-grass/sand-grass-m9.png",
+        "borda-grama-m10": "sprites/terrain/sand-grass/sand-grass-m10.png",
+        "borda-grama-m11": "sprites/terrain/sand-grass/sand-grass-m11.png",
+        "borda-grama-m12": "sprites/terrain/sand-grass/sand-grass-m12.png",
+        "borda-grama-m13": "sprites/terrain/sand-grass/sand-grass-m13.png",
+        "borda-grama-m14": "sprites/terrain/sand-grass/sand-grass-m14.png",
+        "borda-grama-m15": "sprites/terrain/sand-grass/sand-grass-m15.png"
+      },
+      "licenca": "arte propria do projeto, gerada para o projeto em 2026-09-26",
+      "origem": {
+        "base": "base/terrain-atlas/terrain-atlas-source.png",
+        "semente": null,
+        "nota": "Areia em quatro variantes 64x64 e 16 bordas cardinais de grama derivadas dos dois terrenos canonicos."
+      }
+    },
+    "rocha": {
+      "id": "rocha",
+      "tipo": "terreno",
+      "footprint": [
+        1,
+        1
+      ],
+      "tamanho": [
+        64,
+        64
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "estados": {
+        "padrao": "sprites/terrain/rocha.png",
+        "v1": "sprites/terrain/rocha-v1.png",
+        "v2": "sprites/terrain/rocha-v2.png",
+        "v3": "sprites/terrain/rocha-v3.png",
+        "borda-grama-m0": "sprites/terrain/rock-grass/rock-grass-m0.png",
+        "borda-grama-m1": "sprites/terrain/rock-grass/rock-grass-m1.png",
+        "borda-grama-m2": "sprites/terrain/rock-grass/rock-grass-m2.png",
+        "borda-grama-m3": "sprites/terrain/rock-grass/rock-grass-m3.png",
+        "borda-grama-m4": "sprites/terrain/rock-grass/rock-grass-m4.png",
+        "borda-grama-m5": "sprites/terrain/rock-grass/rock-grass-m5.png",
+        "borda-grama-m6": "sprites/terrain/rock-grass/rock-grass-m6.png",
+        "borda-grama-m7": "sprites/terrain/rock-grass/rock-grass-m7.png",
+        "borda-grama-m8": "sprites/terrain/rock-grass/rock-grass-m8.png",
+        "borda-grama-m9": "sprites/terrain/rock-grass/rock-grass-m9.png",
+        "borda-grama-m10": "sprites/terrain/rock-grass/rock-grass-m10.png",
+        "borda-grama-m11": "sprites/terrain/rock-grass/rock-grass-m11.png",
+        "borda-grama-m12": "sprites/terrain/rock-grass/rock-grass-m12.png",
+        "borda-grama-m13": "sprites/terrain/rock-grass/rock-grass-m13.png",
+        "borda-grama-m14": "sprites/terrain/rock-grass/rock-grass-m14.png",
+        "borda-grama-m15": "sprites/terrain/rock-grass/rock-grass-m15.png"
+      },
+      "licenca": "arte propria do projeto, gerada para o projeto em 2026-09-26",
+      "origem": {
+        "base": "base/terrain-atlas/terrain-atlas-source.png",
+        "semente": null,
+        "nota": "Rocha em quatro variantes 64x64 e 16 bordas cardinais de grama para a base do lajedo."
+      }
+    }
+  },
+  "normais": {
+    "grama": {
+      "padrao": {
+        "arquivo": "sprites/terrain/solo-pixel/solo-padrao.png",
+        "sha256": "6667965df323d3d029bb662223084187a700206831630237737dae63d8fe03db"
+      },
+      "v1": {
+        "arquivo": "sprites/terrain/solo-pixel/solo-v1.png",
+        "sha256": "bec803169530426a960df7f9d5cb26dc0277ea1007a10e3a1beab0cd3b2edb8c"
+      },
+      "v2": {
+        "arquivo": "sprites/terrain/solo-pixel/solo-v2.png",
+        "sha256": "b4538783da59484fa07c02ce1d6facfb1a5a7c53f5aec59e27b06f61d3107c67"
+      },
+      "v3": {
+        "arquivo": "sprites/terrain/solo-pixel/solo-v3.png",
+        "sha256": "2c88b722ce342ea81a44b0b805cb829c51a1aed504e26dd3cb90d1926d6b89af"
+      }
+    },
+    "areia": {
+      "padrao": {
+        "arquivo": "sprites/terrain/areia.png",
+        "sha256": "185376e0713b21293cb4c2352b88571ccb63ae7bdd5c74a5082208279f055a5e"
+      },
+      "v1": {
+        "arquivo": "sprites/terrain/areia-v1.png",
+        "sha256": "e862ffb46aadf666b0631bc661da7d6a81c7f0eab5e3136c00cd661d4bdfd4b4"
+      },
+      "v2": {
+        "arquivo": "sprites/terrain/areia-v2.png",
+        "sha256": "e7baf1703e0f0c2526004efabfb17c5b53593b22d0e085486c1fd288af278c22"
+      },
+      "v3": {
+        "arquivo": "sprites/terrain/areia-v3.png",
+        "sha256": "8bd1c7bffc04f11003f9ff938eaf821331ef09d1886c2a103573b9429a1eef3c"
+      },
+      "borda-grama-m0": {
+        "arquivo": "sprites/terrain/sand-grass/sand-grass-m0.png",
+        "sha256": "27e6e829950d2205e4103211ecb2b161d961a7d3a23dc4e8acd9d6601bf2c170"
+      },
+      "borda-grama-m1": {
+        "arquivo": "sprites/terrain/sand-grass/sand-grass-m1.png",
+        "sha256": "070ca7305ec911bc93e4092af386cae3611741b47d6b3d53fc5eb0577c944b63"
+      },
+      "borda-grama-m2": {
+        "arquivo": "sprites/terrain/sand-grass/sand-grass-m2.png",
+        "sha256": "3b1773879df48181a02aa813071a54be5cc1757134b79613765e0b8c29f37f43"
+      },
+      "borda-grama-m3": {
+        "arquivo": "sprites/terrain/sand-grass/sand-grass-m3.png",
+        "sha256": "06d656fdca821876319ab4b3c6e15052be7b85d51e34c424b61444f58d3505a6"
+      },
+      "borda-grama-m4": {
+        "arquivo": "sprites/terrain/sand-grass/sand-grass-m4.png",
+        "sha256": "92fe43180250a3974085cc57c036e365a327877f21aa09febddb9667378e0608"
+      },
+      "borda-grama-m5": {
+        "arquivo": "sprites/terrain/sand-grass/sand-grass-m5.png",
+        "sha256": "0469bbc80927d747350ef8fc8bf8fbc5c786e9968fc767521b46cf61db53246d"
+      },
+      "borda-grama-m6": {
+        "arquivo": "sprites/terrain/sand-grass/sand-grass-m6.png",
+        "sha256": "678254c824fed2912224a5f9359e79d6a8fdb13d09f5b54b3b2070a9d087e52c"
+      },
+      "borda-grama-m7": {
+        "arquivo": "sprites/terrain/sand-grass/sand-grass-m7.png",
+        "sha256": "4af87006370b030940a6a276779b4c7b098428df61ce086542449237de6edb3b"
+      },
+      "borda-grama-m8": {
+        "arquivo": "sprites/terrain/sand-grass/sand-grass-m8.png",
+        "sha256": "a7a19577697b05fc0502c19ded081a68550a412fa870a0d4564fdb516e6148a0"
+      },
+      "borda-grama-m9": {
+        "arquivo": "sprites/terrain/sand-grass/sand-grass-m9.png",
+        "sha256": "b873f75851d0d8b704b3e1af343167a2bf12173b649c22b009d924e1024d82f2"
+      },
+      "borda-grama-m10": {
+        "arquivo": "sprites/terrain/sand-grass/sand-grass-m10.png",
+        "sha256": "b0c959451ac2d6d63d8c93ffc78a52f03e4a97a45e2472009c3af592b7c6f9dc"
+      },
+      "borda-grama-m11": {
+        "arquivo": "sprites/terrain/sand-grass/sand-grass-m11.png",
+        "sha256": "48446c090bcf9c29a53a4837a81162ab9da5409f2e37c39abc7d333bb7b74be3"
+      },
+      "borda-grama-m12": {
+        "arquivo": "sprites/terrain/sand-grass/sand-grass-m12.png",
+        "sha256": "9accbc677db2cf0fb443e82085882d809cae26f96032060e2e06348e15f184bd"
+      },
+      "borda-grama-m13": {
+        "arquivo": "sprites/terrain/sand-grass/sand-grass-m13.png",
+        "sha256": "b58f1848d8dc3980bae2783b59b9d18e33fcc32afb24aa46ebd97a28d376bb40"
+      },
+      "borda-grama-m14": {
+        "arquivo": "sprites/terrain/sand-grass/sand-grass-m14.png",
+        "sha256": "1965e97385a9872193c7f7aa3eed5bdb28c951745ea1019e1d9856663e139025"
+      },
+      "borda-grama-m15": {
+        "arquivo": "sprites/terrain/sand-grass/sand-grass-m15.png",
+        "sha256": "13c22f5fde9178c69f202008409e5537fcd746125644f9c1fefe40bb44449702"
+      }
+    },
+    "rocha": {
+      "padrao": {
+        "arquivo": "sprites/terrain/rocha.png",
+        "sha256": "66c8f17db9541d4ba5da178d83ca9269c9962d7fe8a8f6c55932861364c34e13"
+      },
+      "v1": {
+        "arquivo": "sprites/terrain/rocha-v1.png",
+        "sha256": "2e59c71ec58a8e8d27d888d9cce7b7e611d4362da04ae3cacff6687f9f78e712"
+      },
+      "v2": {
+        "arquivo": "sprites/terrain/rocha-v2.png",
+        "sha256": "4151579947dd16900c5d113710551cc5ea91597b2ab1e6c324ab00a49fc0d0c2"
+      },
+      "v3": {
+        "arquivo": "sprites/terrain/rocha-v3.png",
+        "sha256": "5566d23ee70a83fae201e5aa4f29f7f94bed8ab99ca0b8c07584d66dd04c6d8b"
+      },
+      "borda-grama-m0": {
+        "arquivo": "sprites/terrain/rock-grass/rock-grass-m0.png",
+        "sha256": "27e6e829950d2205e4103211ecb2b161d961a7d3a23dc4e8acd9d6601bf2c170"
+      },
+      "borda-grama-m1": {
+        "arquivo": "sprites/terrain/rock-grass/rock-grass-m1.png",
+        "sha256": "070ca7305ec911bc93e4092af386cae3611741b47d6b3d53fc5eb0577c944b63"
+      },
+      "borda-grama-m2": {
+        "arquivo": "sprites/terrain/rock-grass/rock-grass-m2.png",
+        "sha256": "3b1773879df48181a02aa813071a54be5cc1757134b79613765e0b8c29f37f43"
+      },
+      "borda-grama-m3": {
+        "arquivo": "sprites/terrain/rock-grass/rock-grass-m3.png",
+        "sha256": "06d656fdca821876319ab4b3c6e15052be7b85d51e34c424b61444f58d3505a6"
+      },
+      "borda-grama-m4": {
+        "arquivo": "sprites/terrain/rock-grass/rock-grass-m4.png",
+        "sha256": "92fe43180250a3974085cc57c036e365a327877f21aa09febddb9667378e0608"
+      },
+      "borda-grama-m5": {
+        "arquivo": "sprites/terrain/rock-grass/rock-grass-m5.png",
+        "sha256": "0469bbc80927d747350ef8fc8bf8fbc5c786e9968fc767521b46cf61db53246d"
+      },
+      "borda-grama-m6": {
+        "arquivo": "sprites/terrain/rock-grass/rock-grass-m6.png",
+        "sha256": "678254c824fed2912224a5f9359e79d6a8fdb13d09f5b54b3b2070a9d087e52c"
+      },
+      "borda-grama-m7": {
+        "arquivo": "sprites/terrain/rock-grass/rock-grass-m7.png",
+        "sha256": "4af87006370b030940a6a276779b4c7b098428df61ce086542449237de6edb3b"
+      },
+      "borda-grama-m8": {
+        "arquivo": "sprites/terrain/rock-grass/rock-grass-m8.png",
+        "sha256": "a7a19577697b05fc0502c19ded081a68550a412fa870a0d4564fdb516e6148a0"
+      },
+      "borda-grama-m9": {
+        "arquivo": "sprites/terrain/rock-grass/rock-grass-m9.png",
+        "sha256": "b873f75851d0d8b704b3e1af343167a2bf12173b649c22b009d924e1024d82f2"
+      },
+      "borda-grama-m10": {
+        "arquivo": "sprites/terrain/rock-grass/rock-grass-m10.png",
+        "sha256": "b0c959451ac2d6d63d8c93ffc78a52f03e4a97a45e2472009c3af592b7c6f9dc"
+      },
+      "borda-grama-m11": {
+        "arquivo": "sprites/terrain/rock-grass/rock-grass-m11.png",
+        "sha256": "48446c090bcf9c29a53a4837a81162ab9da5409f2e37c39abc7d333bb7b74be3"
+      },
+      "borda-grama-m12": {
+        "arquivo": "sprites/terrain/rock-grass/rock-grass-m12.png",
+        "sha256": "9accbc677db2cf0fb443e82085882d809cae26f96032060e2e06348e15f184bd"
+      },
+      "borda-grama-m13": {
+        "arquivo": "sprites/terrain/rock-grass/rock-grass-m13.png",
+        "sha256": "b58f1848d8dc3980bae2783b59b9d18e33fcc32afb24aa46ebd97a28d376bb40"
+      },
+      "borda-grama-m14": {
+        "arquivo": "sprites/terrain/rock-grass/rock-grass-m14.png",
+        "sha256": "1965e97385a9872193c7f7aa3eed5bdb28c951745ea1019e1d9856663e139025"
+      },
+      "borda-grama-m15": {
+        "arquivo": "sprites/terrain/rock-grass/rock-grass-m15.png",
+        "sha256": "13c22f5fde9178c69f202008409e5537fcd746125644f9c1fefe40bb44449702"
+      }
+    }
+  }
+}

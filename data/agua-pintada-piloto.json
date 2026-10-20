@@ -1,0 +1,315 @@
+{
+  "tamanho": 64,
+  "master": 128,
+  "anchor": [
+    0.5,
+    1
+  ],
+  "deslocamentos": [
+    [
+      0,
+      0
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      0,
+      1
+    ]
+  ],
+  "estados": [
+    "padrao",
+    "v1",
+    "v2",
+    "v3"
+  ],
+  "margem": {
+    "largura": 12,
+    "feather": 3,
+    "amplitudes": [
+      1.5,
+      0.75
+    ],
+    "frequencias": [
+      1,
+      3
+    ]
+  },
+  "luminancia": [
+    0.2126,
+    0.7152,
+    0.0722
+  ],
+  "desvioMin": 2,
+  "desvioMax": 20,
+  "costuraMax": 15,
+  "fonteAgua": "agua-original-2.png",
+  "arquivos": {
+    "padrao": {
+      "arquivo": "sprites/terrain/pintados/agua/padrao.png",
+      "master": "base/terrain/pintados/agua/masters/padrao.png",
+      "sha256": "2bc5eeb01922a30e51397297aee87a1757de2d215db7845f71df7e44e3873f64",
+      "sha256Master": "9a020a5de28b9e02252f4cead02b8f73d4553a85994bc5d0edc76c4985479685"
+    },
+    "v1": {
+      "arquivo": "sprites/terrain/pintados/agua/v1.png",
+      "master": "base/terrain/pintados/agua/masters/v1.png",
+      "sha256": "e6fa8daceb503a7c7da6fd932d3a8537e4e7a4c92e3278291838ef6c17c36274",
+      "sha256Master": "8e466bd7e356f0664240479355ee1ee3cf317a6685732d7c485b00f3f1d32f01"
+    },
+    "v2": {
+      "arquivo": "sprites/terrain/pintados/agua/v2.png",
+      "master": "base/terrain/pintados/agua/masters/v2.png",
+      "sha256": "b4ef3d03ba3cf7c6da11997081de115cc0be741e8f65dd5517b6a8f38457421f",
+      "sha256Master": "bafbb565b8c18060f4fdff6189d3628c09bcc7c0742325c8f8785c8501de003b"
+    },
+    "v3": {
+      "arquivo": "sprites/terrain/pintados/agua/v3.png",
+      "master": "base/terrain/pintados/agua/masters/v3.png",
+      "sha256": "2863f974936b4c327de362372d416d09d7be00d2331143191408482f246c7cb5",
+      "sha256Master": "fb16591856ca9bebad2d968fd889a5412ab159439f923a682ce8a20772ceec6c"
+    },
+    "borda-m0": {
+      "arquivo": "sprites/terrain/pintados/agua/borda-m0.png",
+      "master": "base/terrain/pintados/agua/masters/borda-m0.png",
+      "sha256": "9af94e4b6247465898d826e59a5f5a7e4306ad4ef6989d74c52284994962d2f7",
+      "sha256Master": "91472efd6115eb42b1f9b879d103e94b70ca65b32f8f8228228c63d71f611892"
+    },
+    "borda-m1": {
+      "arquivo": "sprites/terrain/pintados/agua/borda-m1.png",
+      "master": "base/terrain/pintados/agua/masters/borda-m1.png",
+      "sha256": "e378661959cd4e1fd170e7a77f757feca3f9a56ce817ca5b7560a9f3da463dff",
+      "sha256Master": "83e4f61d9d1af288976e944521a8e3ad6881368c091fb98fbd94dc6d96087769"
+    },
+    "borda-m2": {
+      "arquivo": "sprites/terrain/pintados/agua/borda-m2.png",
+      "master": "base/terrain/pintados/agua/masters/borda-m2.png",
+      "sha256": "25210b0bdb9497364f560193bca9b79a9ad81eaaebe671bfb5864deb9e4151f0",
+      "sha256Master": "03d717b04f93b857991fb4ac166302ecb87ef4ad323e706f99f0028fc036b7ad"
+    },
+    "borda-m3": {
+      "arquivo": "sprites/terrain/pintados/agua/borda-m3.png",
+      "master": "base/terrain/pintados/agua/masters/borda-m3.png",
+      "sha256": "16bc01e17189077fdccdffb5d152699413266e5ea9ff791b18377785b159884e",
+      "sha256Master": "f62baea5a6a46c8a65454154220e096013feed5778a022317ddd3bb68137ada6"
+    },
+    "borda-m4": {
+      "arquivo": "sprites/terrain/pintados/agua/borda-m4.png",
+      "master": "base/terrain/pintados/agua/masters/borda-m4.png",
+      "sha256": "826a5499c579438db73895e6171f5ee2e2d901336ac546e1a7efedb02cb7965d",
+      "sha256Master": "f5e52a12adff75f88fbcf629add3b4438ba4538f3da6cece23f99d7d82ed9925"
+    },
+    "borda-m5": {
+      "arquivo": "sprites/terrain/pintados/agua/borda-m5.png",
+      "master": "base/terrain/pintados/agua/masters/borda-m5.png",
+      "sha256": "fd87c25adbbcac2a1f82c32eca9d63e7d2ed93c17b52a6a274805cb9ff163ed0",
+      "sha256Master": "5bcbf55edab89cb0befd01c57c0af4be630fcb33c8f91eea96541411d6e5609f"
+    },
+    "borda-m6": {
+      "arquivo": "sprites/terrain/pintados/agua/borda-m6.png",
+      "master": "base/terrain/pintados/agua/masters/borda-m6.png",
+      "sha256": "12a8fea219417619326a6a8089dfaba40fe40cb69c0ecc0d4bfdddad107eb88b",
+      "sha256Master": "6da91f50f59c1b2e8d92d6d4b45da0833c4399bc5009d4a062ae2322fbc6a44a"
+    },
+    "borda-m7": {
+      "arquivo": "sprites/terrain/pintados/agua/borda-m7.png",
+      "master": "base/terrain/pintados/agua/masters/borda-m7.png",
+      "sha256": "ebfd8736b0d7bf8aab1f98d719532d03c17912929e2d74a1d04f519a6ece533c",
+      "sha256Master": "31156ceaa85fbfa1ec84c86bbb6d0097b98e2ce5b62a37414c1f65e2d2456054"
+    },
+    "borda-m8": {
+      "arquivo": "sprites/terrain/pintados/agua/borda-m8.png",
+      "master": "base/terrain/pintados/agua/masters/borda-m8.png",
+      "sha256": "34083db07f1ee1944cd3a36f6185cec25b960974ae6f460a63b6784373122368",
+      "sha256Master": "74a0dabba9e880ff63570a7718f458c7ac16835c9142d7218d3813d6ce072c9f"
+    },
+    "borda-m9": {
+      "arquivo": "sprites/terrain/pintados/agua/borda-m9.png",
+      "master": "base/terrain/pintados/agua/masters/borda-m9.png",
+      "sha256": "03f2f66917fce465d86f12ceada8b508e88d9adf6aee8c231dbde31d2e47d56a",
+      "sha256Master": "46da209e006acb2d865c47a4c2299e231c0f66a19b9af72d4ed289917db4defa"
+    },
+    "borda-m10": {
+      "arquivo": "sprites/terrain/pintados/agua/borda-m10.png",
+      "master": "base/terrain/pintados/agua/masters/borda-m10.png",
+      "sha256": "d4cb185fa311a5ae8230a94bcacfe7458fad11ec63588ee06ac35f8c59ec012e",
+      "sha256Master": "28abd7016663a5a3cf30bb0b594af924b67a361fd466a5fa0fee1c80886f7a66"
+    },
+    "borda-m11": {
+      "arquivo": "sprites/terrain/pintados/agua/borda-m11.png",
+      "master": "base/terrain/pintados/agua/masters/borda-m11.png",
+      "sha256": "d5eaaa4602c2756124c793673b6e8a88d224a3aeeedfc73eed48c8f043d30443",
+      "sha256Master": "d2fe4036bd9cd054a2ae814c3252a1efec7770f1a994417685e7b1b377d5aa63"
+    },
+    "borda-m12": {
+      "arquivo": "sprites/terrain/pintados/agua/borda-m12.png",
+      "master": "base/terrain/pintados/agua/masters/borda-m12.png",
+      "sha256": "c0abfdef65c9458dcec10473f12ed34d51b36bd2992aa06a5d892320f5ed3117",
+      "sha256Master": "2f7d6e93e9841e82eef09e5816dffaddc4db38e1e4a291c3372e3e308f64264f"
+    },
+    "borda-m13": {
+      "arquivo": "sprites/terrain/pintados/agua/borda-m13.png",
+      "master": "base/terrain/pintados/agua/masters/borda-m13.png",
+      "sha256": "5bbf7beb37d9acc6e411ecc16c1c189c794c4eb5671e473f87da6339f7ab338f",
+      "sha256Master": "2e36bc3acec6d6a33e3320d893dfec2c46061977bb7ae560e8e3029c3e1fb85b"
+    },
+    "borda-m14": {
+      "arquivo": "sprites/terrain/pintados/agua/borda-m14.png",
+      "master": "base/terrain/pintados/agua/masters/borda-m14.png",
+      "sha256": "643002477ffeda3fe66d435ccaac11b7ca0b7782bedfd69a8abe9aa2966d26d3",
+      "sha256Master": "e729d5e42b6dbc554c72ec2621fd99a54167d4f70095e13873b0653719489ba5"
+    },
+    "borda-m15": {
+      "arquivo": "sprites/terrain/pintados/agua/borda-m15.png",
+      "master": "base/terrain/pintados/agua/masters/borda-m15.png",
+      "sha256": "d6d8d96972b6f2f6cb48623a3a2dc694a8b1a289f659ab3bf6c2e5abd7827d12",
+      "sha256Master": "a7b08dd277d1836b5fd36abcf645574f738e74892770a758dafe4ff302ca9878"
+    }
+  },
+  "fontes": {
+    "agua": {
+      "arquivo": "base/terrain/pintados/agua/agua-original-2.png",
+      "prompt": "base/terrain/pintados/agua/agua-prompt-2.txt",
+      "geracao": "exec-5f4ac8b5-9936-4f95-aa1c-7c65ca631caf",
+      "sha256": "73b470cf13ff63151a8455d9a80b7ce9274d454bf3b35367103e0ac3525e107b"
+    },
+    "margem": {
+      "arquivo": "base/terrain/pintados/agua/margem-original-1.png",
+      "prompt": "base/terrain/pintados/agua/margem-prompt-1.txt",
+      "geracao": "exec-ae54765f-3d63-49a9-8c4e-fa0b44d69578",
+      "sha256": "90e9c9f1736f210f850b9914c14c52bd8aeb6b94c78f98803c4b5da4d85d1c36"
+    }
+  },
+  "entradaNormal": {
+    "id": "agua",
+    "tipo": "terreno",
+    "footprint": [
+      1,
+      1
+    ],
+    "tamanho": [
+      64,
+      64
+    ],
+    "anchor": [
+      0.5,
+      1
+    ],
+    "estados": {
+      "padrao": "sprites/terrain/agua-pixel/agua-padrao.png",
+      "v1": "sprites/terrain/agua-pixel/agua-v1.png",
+      "v2": "sprites/terrain/agua-pixel/agua-v2.png",
+      "v3": "sprites/terrain/agua-pixel/agua-v3.png",
+      "borda-m0": "sprites/terrain/water-shore/water-shore-m0.png",
+      "borda-m1": "sprites/terrain/water-shore/water-shore-m1.png",
+      "borda-m2": "sprites/terrain/water-shore/water-shore-m2.png",
+      "borda-m3": "sprites/terrain/water-shore/water-shore-m3.png",
+      "borda-m4": "sprites/terrain/water-shore/water-shore-m4.png",
+      "borda-m5": "sprites/terrain/water-shore/water-shore-m5.png",
+      "borda-m6": "sprites/terrain/water-shore/water-shore-m6.png",
+      "borda-m7": "sprites/terrain/water-shore/water-shore-m7.png",
+      "borda-m8": "sprites/terrain/water-shore/water-shore-m8.png",
+      "borda-m9": "sprites/terrain/water-shore/water-shore-m9.png",
+      "borda-m10": "sprites/terrain/water-shore/water-shore-m10.png",
+      "borda-m11": "sprites/terrain/water-shore/water-shore-m11.png",
+      "borda-m12": "sprites/terrain/water-shore/water-shore-m12.png",
+      "borda-m13": "sprites/terrain/water-shore/water-shore-m13.png",
+      "borda-m14": "sprites/terrain/water-shore/water-shore-m14.png",
+      "borda-m15": "sprites/terrain/water-shore/water-shore-m15.png"
+    },
+    "licenca": "arte propria do projeto, gerada para o projeto em 2026-09-26",
+    "origem": {
+      "base": "base/terrain-water-field/terrain-water-field-source.png",
+      "semente": null,
+      "nota": "I-ARTE-AGUA-PIXEL-ART (2026-10-05, para o operador ver; homologacao dele): o miolo em pixel art, quatro quadros 64x64 gerados por tools/gerar-agua-pixel-art.mjs (32x32 ampliado 2x, paleta de 6 cores, sem acaso). Os quadros de antes continuam em sprites/terrain/agua*.png; voltar e trocar as quatro linhas `padrao`/`v1..v3`. As 16 margens nao mudaram: derivadas da areia canonica (base terrain-water-field)."
+    }
+  },
+  "normais": {
+    "padrao": {
+      "arquivo": "sprites/terrain/agua-pixel/agua-padrao.png",
+      "sha256": "80c250929861c1746e44f5db4479a4a2107991c03d6028ef72bb8429ed197c3e"
+    },
+    "v1": {
+      "arquivo": "sprites/terrain/agua-pixel/agua-v1.png",
+      "sha256": "9aa8e2362516fc2fd104b18ab687f91a68c873a999e486881c11222cacffbca7"
+    },
+    "v2": {
+      "arquivo": "sprites/terrain/agua-pixel/agua-v2.png",
+      "sha256": "e0a2a50504a2c2605cebc1ea573c75886f73bc799776393779a44f7be9bde714"
+    },
+    "v3": {
+      "arquivo": "sprites/terrain/agua-pixel/agua-v3.png",
+      "sha256": "3945d06e26303f1295035e7a0d9cf06c459a68193972377e3d7d1a54896056aa"
+    },
+    "borda-m0": {
+      "arquivo": "sprites/terrain/water-shore/water-shore-m0.png",
+      "sha256": "27e6e829950d2205e4103211ecb2b161d961a7d3a23dc4e8acd9d6601bf2c170"
+    },
+    "borda-m1": {
+      "arquivo": "sprites/terrain/water-shore/water-shore-m1.png",
+      "sha256": "2bdc8cb46ee46fceff7a05a16031c3ef3ab44673d4bb69985276a4dd50b3b61d"
+    },
+    "borda-m2": {
+      "arquivo": "sprites/terrain/water-shore/water-shore-m2.png",
+      "sha256": "dd8c1dba80b3da585fde91ea98bb1eec10c4f6f4a83e9a29396f95cad94dec11"
+    },
+    "borda-m3": {
+      "arquivo": "sprites/terrain/water-shore/water-shore-m3.png",
+      "sha256": "3a40611fba4d1215ea95fd56f4bfb6718f1349c336146c21bf27a359eca3cfd8"
+    },
+    "borda-m4": {
+      "arquivo": "sprites/terrain/water-shore/water-shore-m4.png",
+      "sha256": "6ac7a954c699b4cd72a1d989fbf6bdf58650cda31117835319842eac8cea4313"
+    },
+    "borda-m5": {
+      "arquivo": "sprites/terrain/water-shore/water-shore-m5.png",
+      "sha256": "865b4c75c95c3bc75e6764d31bbfa3c629aeda699b9b4f2002547dbcc23793bc"
+    },
+    "borda-m6": {
+      "arquivo": "sprites/terrain/water-shore/water-shore-m6.png",
+      "sha256": "4b49f133a5e74ee9cd3f7c21597785bab078c1db87108468c39ef7884e77226e"
+    },
+    "borda-m7": {
+      "arquivo": "sprites/terrain/water-shore/water-shore-m7.png",
+      "sha256": "c4584e3462c5e30d5b567345e20f706fe626748db7740aa6c06838e53e4e39f2"
+    },
+    "borda-m8": {
+      "arquivo": "sprites/terrain/water-shore/water-shore-m8.png",
+      "sha256": "cd99fd0f0320b3a96f3105ec47b274ec44106c944eaf7b20cb85ea58c95bb54e"
+    },
+    "borda-m9": {
+      "arquivo": "sprites/terrain/water-shore/water-shore-m9.png",
+      "sha256": "aca8356a1a5b85004850fc943e8ac680cf2d4648b91d096b26eb1bd1a0f41e80"
+    },
+    "borda-m10": {
+      "arquivo": "sprites/terrain/water-shore/water-shore-m10.png",
+      "sha256": "967fa813851684b310af49c8da13f819c67eb9e7bf5d7acbdff77f33f22701f7"
+    },
+    "borda-m11": {
+      "arquivo": "sprites/terrain/water-shore/water-shore-m11.png",
+      "sha256": "137a2f37b3359df5bc73d3c05a1fee36355bdad0862eed5e8e8c85ba6fd4a37f"
+    },
+    "borda-m12": {
+      "arquivo": "sprites/terrain/water-shore/water-shore-m12.png",
+      "sha256": "e2f916c8f766e845db2de41cdef816584e7e9dca546ddf71c97fc9929629f283"
+    },
+    "borda-m13": {
+      "arquivo": "sprites/terrain/water-shore/water-shore-m13.png",
+      "sha256": "278cc32e7c03d805498418f13357fb7cb176d8f4368eb0e3a2c7856e6f5b5c50"
+    },
+    "borda-m14": {
+      "arquivo": "sprites/terrain/water-shore/water-shore-m14.png",
+      "sha256": "85ad45b98d3aa5901be9582d45e56255bc7ec3d9ad450fd8d5128695065241cc"
+    },
+    "borda-m15": {
+      "arquivo": "sprites/terrain/water-shore/water-shore-m15.png",
+      "sha256": "970a759728873c35feee637a7dbe52ef467a908cbf5d9a509416a9e8421ba46f"
+    }
+  }
+}

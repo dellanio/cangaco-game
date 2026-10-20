@@ -22,6 +22,7 @@ export function acaoDaUnidade(u: Pick<Unidade, 'tipo' | 'fsm'>, andando: boolean
 export function animacaoComCarga(
   acao: string, temCarga: boolean, animacoes: Readonly<Record<string, unknown>> | undefined,
 ): string {
+  if (acao === 'parado' && temCarga && animacoes?.['carregando_parado'] !== undefined) return 'carregando_parado';
   return acao === 'andar' && temCarga && animacoes?.['carregando'] !== undefined ? 'carregando' : acao;
 }
 

@@ -1,0 +1,36 @@
+{
+  "tamanho": [
+    80,
+    96
+  ],
+  "anchor": [
+    0.5,
+    1
+  ],
+  "pe": 90,
+  "limiar": 128,
+  "direcoes": [
+    "s",
+    "so",
+    "o",
+    "no",
+    "n",
+    "ne",
+    "l",
+    "se"
+  ],
+  "unidades": [
+    {
+      "id": "priest",
+      "usaChapeu": false,
+      "base": "base/units/pintados-bases/priest/original.png",
+      "sha256": "80287651bd89a8c7baf51d57b93555d40f8cb5330e1a602e947118bc70810b49",
+      "derivado": "sprites/units/pintados-bases/priest/base.png",
+      "sha256Derivado": "fe75d376dbf0c0c0dd6d1bcd1657fae68051878de3d73b2eab5b51f9791b3e19",
+      "atlasNormal": "sprites/units/priest/priest.json",
+      "sha256AtlasNormal": "1fedafd9381fe4409124aeaf59437f76469ea44c2770366454646a5a22b7e695",
+      "pngNormal": "sprites/units/priest/priest.png",
+      "sha256PngNormal": "39f63e7826cb15d08c2b0cefc12f59c5a7affa1be51c163b161e1f7e982b38e2"
+    }
+  ]
+}

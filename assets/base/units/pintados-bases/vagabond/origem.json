@@ -1,0 +1,15 @@
+{
+  "id": "vagabond",
+  "usaChapeu": false,
+  "base": "base/units/pintados-bases/vagabond/original.png",
+  "sha256": "8db12c6595c5220e15497b4bd7445a4edf7ae69f64a780569914e27abeff96d6",
+  "derivado": "sprites/units/pintados-bases/vagabond/base.png",
+  "sha256Derivado": "276df361b7594e1ec195b47c8f75e75ebc371d5fe0590d9a69f7ae0dfcecca4e",
+  "atlasNormal": "sprites/units/vagabond/vagabond.json",
+  "sha256AtlasNormal": "becda0712c534a2e6bc141340bb8f9467b6259b5f64c85a0254cf726b9fc076f",
+  "pngNormal": "sprites/units/vagabond/vagabond.png",
+  "sha256PngNormal": "a72301e40f19d3fe19f5dda66a82cefa0223bd2735c5da9fdebd427e8a2a5883",
+  "aprovacao": "Operador em 2026-10-18; somente bases de repouso",
+  "origemExterna": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\2026-10-piloto-pintado\\identidades-andarilho-20261018\\vagabond\\original-1.png",
+  "tentativa": 1
+}

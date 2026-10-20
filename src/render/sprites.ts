@@ -1,3 +1,4 @@
+import { manifestoComPrediosPintados } from './predios-pintados-manifesto';
 /**
  * A ponte entre o manifesto (dado) e o loader do Phaser (engine).
  *
@@ -9,6 +10,7 @@ import type { Manifesto } from './manifesto';
 import { chaveDeTextura } from './manifesto';
 import { urlsDeSprites, dadosDosAtlases } from './sprites-urls';
 import { chaveDoAtlas } from './animacao-de-unidade';
+import { depuracaoRegistrada } from './registro-de-depuracao';
 import { chaveDoIcone, entradasDosIcones } from './icone-da-mercadoria';
 import type { IconesDeMercadoria } from './icone-da-mercadoria';
 
@@ -19,6 +21,8 @@ import type { IconesDeMercadoria } from './icone-da-mercadoria';
  * do disco e checa campo a campo — inclusive contra o cabecalho dos PNGs.
  */
 export const manifestoDoJogo = manifestoJson as unknown as Manifesto;
+/** Somente a cena do piloto usa estas entradas; o normal continua exportado intacto. */
+export const manifestoEfetivoDoJogo = manifestoComPrediosPintados(manifestoDoJogo, depuracaoRegistrada()?.predios);
 
 export interface TexturaParaCarregar {
   readonly chave: string;
@@ -53,6 +57,7 @@ export function texturasParaCarregar(
   urls: Readonly<Record<string, string>> = urlsDeSprites,
   prediosSemArte: ReadonlySet<string> = new Set(),
   tiposPresentes?: ReadonlySet<string>,
+  alternativas: Readonly<Record<string,string>> = depuracaoRegistrada()?.texturas ?? {},
 ): TexturaParaCarregar[] {
   const fila: TexturaParaCarregar[] = [];
   for (const entrada of manifesto.assets) {
@@ -60,9 +65,10 @@ export function texturasParaCarregar(
     // BUG-ROTEIRO-D-TELA-03-MACHADO-COM-ICONE: o `?semArte` vale tambem para a pilha da mercadoria
     if ((entrada.tipo === 'predio' || entrada.tipo === 'pilha') && prediosSemArte.has(entrada.id)) continue;
     for (const [estado, rel] of Object.entries(entrada.estados)) {
-      const url = urls[rel];
+      const chave = chaveDeTextura(entrada.tipo, entrada.id, estado);
+      const url = alternativas[chave] ?? urls[rel];
       if (!url) continue;
-      fila.push({ chave: chaveDeTextura(entrada.tipo, entrada.id, estado), url });
+      fila.push({ chave, url });
     }
   }
   return fila;
@@ -97,9 +103,10 @@ export function texturasDosIcones(
   urls: Readonly<Record<string, string>> = urlsDeSprites,
   /** BUG-ROTEIRO-D-TELA-03-MACHADO-COM-ICONE: as mercadorias do `?semArte`, sem icone (o fallback do §9). */
   semArte: ReadonlySet<string> = new Set(),
+  alternativas: Readonly<Record<string,string>> = depuracaoRegistrada()?.texturas ?? {},
 ): TexturaParaCarregar[] {
   return entradasDosIcones(icones).filter(([id]) => !semArte.has(id)).flatMap(([id, icone]) => {
-    const url = urls[icone.arquivo];
+    const url = alternativas[chaveDoIcone(id)] ?? urls[icone.arquivo];
     return url ? [{ chave: chaveDoIcone(id), url }] : [];
   });
 }

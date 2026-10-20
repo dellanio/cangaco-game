@@ -1,0 +1,15 @@
+{
+  "id": "barbarian",
+  "usaChapeu": false,
+  "base": "base/units/pintados-bases/barbarian/original.png",
+  "sha256": "363550509871e85782c46f4380c3658a24cfb99d7e93387d1c7e6cdd0ee58225",
+  "derivado": "sprites/units/pintados-bases/barbarian/base.png",
+  "sha256Derivado": "c36e7354d246909d38d4f4a1fbe3722e3561a29f506c29fafc01a8c668d6b1d2",
+  "atlasNormal": "sprites/units/barbarian/barbarian.json",
+  "sha256AtlasNormal": "dbe0be21ac5c4f6e84447a03d9de0ac3b3b5db6cf3ade516297ddb2679c9cbc4",
+  "pngNormal": "sprites/units/barbarian/barbarian.png",
+  "sha256PngNormal": "9534441087ada7e6641c6c7a0851a101b0f93ee87a423621976c4f72690fb586",
+  "aprovacao": "Operador em 2026-10-18; somente bases de repouso",
+  "origemExterna": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\2026-10-piloto-pintado\\identidades-bruto-20261018\\barbarian\\original-1.png",
+  "tentativa": 1
+}

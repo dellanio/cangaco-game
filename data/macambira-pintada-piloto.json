@@ -1,0 +1,100 @@
+{
+  "entrada": "tree",
+  "tamanho": [
+    192,
+    256
+  ],
+  "anchor": [
+    0.5,
+    1
+  ],
+  "pe": 250,
+  "limiar": 128,
+  "altura": 62,
+  "larguraMax": 112,
+  "iouMinimo": 0.8,
+  "invernoMinimoGMenosR": 0,
+  "secaMinimoRMenosG": 8,
+  "estados": {
+    "macambira": {
+      "base": "base/vegetation/pintados/macambira/inverno-original.png",
+      "arquivo": "sprites/vegetation/pintados/macambira/inverno.png",
+      "master": "base/vegetation/pintados/macambira/inverno-master-2x.png",
+      "sha256": "4cf90cab8006162e02ffc0ac316539d67d308539fa12ffc2f9d0c1967d8ca882",
+      "sha256Derivado": "66b6ab558523134f66025b9fdfbcb2ac69e6a511c84043d5ffb008c9e1996294",
+      "sha256Master": "1fb5022cc8094096c89cca6128e03d5297565f143558f8e4a366ee45c347e157",
+      "geracao": "exec-93b9baca-9ccb-4f96-90f0-32f4536cfe44"
+    },
+    "seca:macambira": {
+      "base": "base/vegetation/pintados/macambira/seca-original.png",
+      "arquivo": "sprites/vegetation/pintados/macambira/seca.png",
+      "master": "base/vegetation/pintados/macambira/seca-master-2x.png",
+      "sha256": "baa1e4b187e47287e33e7553890480de71e5019cd265ce5a3e1150505b09e697",
+      "sha256Derivado": "51f4399ebb30b81515f8dd35b0d87f95234993bb412c11884473d70614b7dd32",
+      "sha256Master": "0813d34f184c338208b3d8b8586d4a17e16a15a4852a5b29a325f15ab7caf25a",
+      "geracao": "exec-fc996d24-424b-4b12-8359-ec6838cabcb6"
+    }
+  },
+  "normais": {
+    "presente": {
+      "arquivo": "sprites/vegetation/tree-D-double.png",
+      "sha256": "a8cd74d7e7db0f9a15fdf42cc4346bbc74d9962a2788d8c392138369424c8296"
+    },
+    "umbuzeiro": {
+      "arquivo": "sprites/vegetation/arvore-seca-double-frame.png",
+      "sha256": "dc4b2f6bd29eb2bb163709becd2ddd4ea812db82bd589179a5bc7024e3a71753"
+    },
+    "mandacaru": {
+      "arquivo": "sprites/vegetation/mandacaru-double-frame.png",
+      "sha256": "48d122306e2721ae69e069289c8c3ca1917754e6fe5a796837fc4fd6a79d8c46"
+    },
+    "facheiro": {
+      "arquivo": "sprites/vegetation/facheiro-double-frame.png",
+      "sha256": "7dce7ca5737fa5f2b379bcd014680483a95dd579fbd300438121453511d914c7"
+    },
+    "xique-xique": {
+      "arquivo": "sprites/vegetation/xique-xique-double-frame.png",
+      "sha256": "959dbecca32f1e5b1525488a6a757b0914e2f507726b4e137831aa37a31a8768"
+    },
+    "macambira": {
+      "arquivo": "sprites/vegetation/macambira-double-frame.png",
+      "sha256": "a84827b6f0a57608662f2917246ce3862aebc68ac2884980703657bc99cdef70"
+    },
+    "seca": {
+      "arquivo": "sprites/vegetation/tree-seca-20261008.png",
+      "sha256": "b92f00ac7fb40815a15ffb34e9243a9db2a4572fe15e19a7a90bf4c082d01d57"
+    },
+    "seca:mandacaru": {
+      "arquivo": "sprites/vegetation/mandacaru-seca-20261008.png",
+      "sha256": "72fab4b61a0d814116851806f41871cf2c26094092d135b29313f1d8d0753350"
+    },
+    "seca:xique-xique": {
+      "arquivo": "sprites/vegetation/xique-xique-seca-20261008.png",
+      "sha256": "66a55e1ba1500e746339f98ae2fd991685c62971f44a10e96cab3237412e33cb"
+    },
+    "seca:facheiro": {
+      "arquivo": "sprites/vegetation/facheiro-seca-20261008.png",
+      "sha256": "3ab73a79e26f9154325c4cc608329156549b034a1b3968d214c123191200fe60"
+    },
+    "seca:macambira": {
+      "arquivo": "sprites/vegetation/macambira-seca-20261008.png",
+      "sha256": "24ef072275ba6b77acf1f2e9bd52d37c46205378adfcdcf026f3d5b10bd1390b"
+    },
+    "seca:umbuzeiro": {
+      "arquivo": "sprites/vegetation/arvore-seca-seca-20261008.png",
+      "sha256": "8119815a48aa37fb67f8956b010b2934186a28e6405b07affdec819f582186dd"
+    },
+    "muda": {
+      "arquivo": "sprites/vegetation/tree-muda-20261012.png",
+      "sha256": "70c8f54e7773dbf951c9f1d4c5fdfd52c4f7df3daa2e01025237ec44f55833a6"
+    },
+    "crescendo_1": {
+      "arquivo": "sprites/vegetation/tree-crescendo_1-20261012.png",
+      "sha256": "fa7f13b5e4f6f90209f7f7de61ccfc7ceb1fa9127ec38d23ad1879fc5113929c"
+    },
+    "crescendo_2": {
+      "arquivo": "sprites/vegetation/tree-crescendo_2-20261012.png",
+      "sha256": "0552e1cca79897d77e3b9942ee4ab5547846fc83a83e9f124bfb516adf241fb1"
+    }
+  }
+}

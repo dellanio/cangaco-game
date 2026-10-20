@@ -1,0 +1,11 @@
+{
+  "aptoTecnico": true,
+  "arquivos": 40,
+  "resolucoes": [
+    64,
+    128
+  ],
+  "costuraMax": 5.791666666666667,
+  "diferencaLuminosidade": 30.6955911621085,
+  "revisaoVisual": "separada,obrigatoria"
+}

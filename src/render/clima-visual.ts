@@ -1,3 +1,5 @@
+import {perlin2D, type ConfigDoPerlin} from './perlin';
+import type {AcabamentoDaChuva} from './chuva-suave';
 /**
  * I-TELA-CLIMA-VISUAL — o mundo muda com a estacao (so tela). A estacao vem da sim (`sim/clima.ts`,
  * funcao do tick); daqui sai o veu de cor da vista, a chuva do inverno e o calor da seca. Regra pura,
@@ -11,8 +13,9 @@ export interface ConfigDoClimaVisual {
   readonly semente: number;
   readonly veu: { readonly inverno: CorComAlfa; readonly seca: CorComAlfa };
   readonly chuva: {
+    readonly perlin: ConfigDoPerlin;
     readonly maximo: number; readonly comprimentoPx: number; readonly velocidadePxPorTick: number;
-    readonly inclinacao: number; readonly cor: string; readonly alfa: number;
+    readonly inclinacao: number; readonly cor: string; readonly alfa: number; readonly acabamento:AcabamentoDaChuva;
   };
   readonly calor: { readonly maximo: number; readonly velocidadePxPorTick: number; readonly raioPx: number; readonly cor: string; readonly alfa: number };
 }
@@ -47,7 +50,7 @@ function hash(semente: number, indice: number, sal: number): number {
 }
 
 /** Uma gota: o traco de (x, y) ate (x + dx, y + dy), em px da vista. */
-export interface Gota { readonly x: number; readonly y: number; readonly dx: number; readonly dy: number }
+export interface Gota { readonly x: number; readonly y: number; readonly dx: number; readonly dy: number; readonly derivaPx: number }
 
 /** As gotas na vista no instante `tempo` (tick + alfa): tantas quanto o peso do inverno pede. */
 export function gotasDaChuva(
@@ -60,7 +63,16 @@ export function gotasDaChuva(
   for (let i = 0; i < n; i++) {
     const x0 = hash(config.semente, i, 1) * (largura + altura * inclinacao);
     const y = ((hash(config.semente, i, 2) * ciclo + tempo * velocidadePxPorTick * (0.8 + 0.4 * hash(config.semente, i, 3))) % ciclo) - comprimentoPx;
-    gotas.push({ x: x0 - y * inclinacao, y, dx: -comprimentoPx * inclinacao, dy: comprimentoPx });
+    const p = config.chuva.perlin;
+    // Campo ligado a origem da trajetoria, nao a camera nem ao y reciclado: sem salto lateral na reciclagem.
+    const origemY = hash(config.semente, i, 2) * ciclo;
+    const deriva = (t:number):number => p.intensidade * perlin2D(x0/p.escalaEspacial, origemY/p.escalaEspacial+t/p.periodoTicks, p.semente);
+    const derivaPx = deriva(tempo);
+    const velocidadeY = velocidadePxPorTick * (0.8 + 0.4 * hash(config.semente, i, 3));
+    // Diferenca central de um tick: tangente suave da deriva, em px por tick.
+    const velocidadeX = (deriva(tempo+0.5)-deriva(tempo-0.5));
+    gotas.push({ x: x0 - y * inclinacao + derivaPx, y,
+      dx: comprimentoPx * (-inclinacao + velocidadeX/velocidadeY), dy: comprimentoPx, derivaPx });
   }
   return gotas;
 }

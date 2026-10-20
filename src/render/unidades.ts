@@ -92,6 +92,8 @@ export interface UnidadeRenderizada {
   readonly inicioDaAcao?: number;
   readonly quadro?: number;
   readonly frame?: string;
+  /** URL real da fonte do atlas, apenas evidencia de render. */
+  readonly arquivoDoAtlas?: string | null;
   readonly distanciaAnimada?: number;
   /** Borda inferior do recorte realmente desenhado, relativa ao container. */
   readonly peY?: number;
@@ -127,6 +129,8 @@ export interface UnidadeRenderizada {
   readonly marcaDaCarga: 'icone' | 'texto' | null;
   /** BUG-PLACA-NO-PEITO — a placa escura do icone da carga esta acesa neste quadro? */
   readonly placaDaCarga?: boolean;
+  /** I-ARTE-CARGAS-PINTADAS: posicao e ordem efetivas do icone relativo ao corpo. */
+  readonly cargaPx?: { readonly x: number; readonly y: number; readonly tamanho: number; readonly atras: boolean; readonly textura: string } | null;
   /**
    * F18f — o quanto o desenho sai do centro do tile, em px de mundo. Nao e posicao de
    * jogo: `gx/gy` continuam sendo o tile, e e por eles que os roteiros medem caminho e
@@ -342,7 +346,8 @@ export function criarCamadaDeUnidades(
       // sem ela, o icone sobre a cabeca de hoje (D-TELA-03a).
       // BUG-PLACA-NO-PEITO (2026-10-16): a placa escura e do quadrado provisorio. Unidade com sprite parada com a carga (o
       // serf esperando para largar a pedra) mostrava a placa no peito; com sprite, a carga fica sempre nas maos.
-      const config = dadosDaCargaNasMaos as unknown as CargaNasMaos;
+      const config = ((item.spriteAnimado?.entrada.id === 'serf' && depuracaoRegistrada()?.cargaNasMaos)
+        || dadosDaCargaNasMaos) as CargaNasMaos;
       if (cargaVaiNasMaos(item.animacao, item.imagem?.visible === true)) {
         const ponto = pontoDaCargaNasMaos(item.direcao, config);
         item.iconeDaCarga.setPosition(ponto.x, ponto.y);
@@ -622,6 +627,9 @@ export function criarCamadaDeUnidades(
         renderizadas.push({
           id, tipo: unidade.tipo, gx: posicao.gx, gy: posicao.gy,
           gxDesenhado: desenhada.gx, gyDesenhado: desenhada.gy, fsm: unidade.fsm, lado: unidade.lado, corDoBando: corDoBando(unidade.lado), corDoRotulo: item.nome.style.backgroundColor, carga, rotuloDaCarga: carga === null ? null : rotuloDaCarga(carga), marcaDaCarga: marca, placaDaCarga: item.placaDoIcone?.visible === true,
+          cargaPx: item.iconeDaCarga?.visible ? { x: item.iconeDaCarga.x, y: item.iconeDaCarga.y,
+            tamanho: item.iconeDaCarga.displayWidth, textura: item.iconeDaCarga.texture.key,
+            atras: item.imagem !== null && item.container.getIndex(item.iconeDaCarga) < item.container.getIndex(item.imagem) } : null,
           deslocamentoPx: { x: desvio.x, y: desvio.y },
           lascas: item.lascas,
           arvoreCortada,
@@ -636,6 +644,7 @@ export function criarCamadaDeUnidades(
           direcao: direcoes === null ? null : item.direcao, sprite,
           ...(item.spriteAnimado && item.imagem ? {
             animacao: item.animacao, inicioDaAcao: item.inicioDaAcao, quadro: item.quadro, frame: item.imagem.frame.name,
+            arquivoDoAtlas: item.imagem.texture.getSourceImage() instanceof HTMLImageElement ? (item.imagem.texture.getSourceImage() as HTMLImageElement).src : null,
             distanciaAnimada: item.distancia, espelhado: item.imagem.flipX,
             peY: peDoSprite(item.imagem),
           } : {}),

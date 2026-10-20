@@ -1,0 +1,15 @@
+{
+  "id": "animal_breeder",
+  "usaChapeu": false,
+  "base": "base/units/pintados-bases/animal_breeder/original.png",
+  "sha256": "f88e923a2467562cc8b6f82831efbb6d97b64a81567503212878edc1a41d6e2c",
+  "derivado": "sprites/units/pintados-bases/animal_breeder/base.png",
+  "sha256Derivado": "60f24c06f184574ef121c9e84e9dc444a73eab695fa69e472c58a4d349404527",
+  "atlasNormal": "sprites/units/animal_breeder/animal_breeder.json",
+  "sha256AtlasNormal": "30e4ba60c3ae2a261e1ff6712a21de6a9fecd348aed4800f9ab819147c4a237a",
+  "pngNormal": "sprites/units/animal_breeder/animal_breeder.png",
+  "sha256PngNormal": "8e24a3a0fa41d48110f19e5308e98e334d303662261cf83648844a5693d36463",
+  "aprovacao": "Operador em 2026-10-18; somente bases de repouso",
+  "origemExterna": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\2026-10-piloto-pintado\\identidades-20261018\\animal_breeder\\original-1.png",
+  "tentativa": 1
+}

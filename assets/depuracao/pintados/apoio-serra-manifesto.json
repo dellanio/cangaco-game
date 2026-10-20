@@ -1,0 +1,30 @@
+{
+  "versao": 1,
+  "assets": [
+    {
+      "id": "western_mountain_apron",
+      "tipo": "interface",
+      "footprint": [
+        6,
+        7
+      ],
+      "tamanho": [
+        1024,
+        1152
+      ],
+      "anchor": [
+        0.5,
+        0.8888888888888888
+      ],
+      "estados": {
+        "presente": "sprites/resources/pintados/western_mountain_apron/presente.png"
+      },
+      "licenca": "Arte original gerada por OpenAI image_gen, uso autorizado pelo operador",
+      "origem": {
+        "base": "base/resources/pintados/western_mountain_apron/presente-original-2.png",
+        "semente": null,
+        "geracao": "exec-272a0ce4-9b84-453c-aaae-80549263265d"
+      }
+    }
+  ]
+}

@@ -1,3 +1,22 @@
+import {ChuvaSuave} from '../chuva-suave';
+import { atlasDosRocados, indiceComBordaDoRocado, vizinhosDoRocado } from '../roca-bordas';
+import { CamadaDaPreviaCorrecoes } from '../camada-previa-correcoes-pintadas';
+import { configDaPrevia, tintDoChaoNaPrevia } from '../previa-correcoes-pintadas';
+import { CamadaDoApoioDaSerra } from '../camada-apoio-geologico-serra';
+import { configDoApoioDaSerra } from '../apoio-geologico-serra-pintada';
+import { ehElipseDoAsset } from '../sombra-do-asset';
+import { CamadaDaSerraOestePintada } from '../camada-serra-oeste-pintada';
+import { texturasAdicionaisDaSerraOeste, tileDaSerraOeste, TILES_DOS_VEIOS_DA_SERRA, fonteAntigaSubstituidaPelaSerra } from '../serra-oeste-pintada';
+import { CamadaDoCarvaoPintado } from '../camada-carvao-pintado';
+import { carvaoNoChaoAtivo, texturasAdicionaisDoCarvao } from '../carvao-no-chao';
+import { texturasAdicionaisDaCanaJuvenil, arteDaCanaJuvenilPintada, geometriaDaCanaJuvenilPintada, apoioDaCanaJuvenilPintada } from '../cana-juvenil-pintada';
+import { alfaDaGradeDaFerramenta, estiloDaGradeDaFerramenta } from '../grade-da-ferramenta';
+import { geometriaDaCanaMaduraPintada, apoioDaCanaMaduraPintada } from '../cana-madura-pintada';
+import { geometriaDoMilhoJuvenilPintado, apoioDoMilhoJuvenilPintado } from '../milho-juvenil-pintado';
+import { geometriaDoMilhoMaduroPintado, apoioDoMilhoMaduroPintado } from '../milho-maduro-pintado';
+import { mascarasDoSoloPintado } from '../mistura-do-solo-pintado';
+import { configDoToco, MemoriaDosTocos } from '../toco-pintado';
+import { escalaPelaResolucaoDaVegetacao } from '../resolucao-da-vegetacao';
 import dadosDaBandeira from '../../../data/bandeira.json';
 import { recursoSubmerso } from '../recurso-submerso';
 import { transformacaoDoClima } from '../cobertura-clima';
@@ -60,7 +79,7 @@ import type { LuzDoRelevo } from '../camada-de-relevo';
 import { marcadorVisivel } from '../marcador-de-destino';
 import type { MarcadorDeDestino } from '../marcador-de-destino';
 import type {
-  AnimalNoDebug, CaixaDesenhada, ComensalNoDebug, CamadasEmPx, CrescimentoNoDebug, EstadoDebug, OciosoNoDebug, PilhaNoDebug, PredioNoDebug, QuadroNoDebug, RelogioVisivel, SinalDePausadoNoDebug,
+  AnimalNoDebug, VegetacaoNoDebug, CaixaDesenhada, ComensalNoDebug, CamadasEmPx, CrescimentoNoDebug, EstadoDebug, OciosoNoDebug, PilhaNoDebug, PredioNoDebug, QuadroNoDebug, RelogioVisivel, SinalDePausadoNoDebug,
 } from '../debug';
 import { aparenciaDoPredio, capacidadeDoAcude, corDaPilha, dadosDasPilhas, dadosDosAnimais, dadosDoTrabalho, ordemDasMercadorias, raioDaBencao } from '../predios';
 import dadosDoAcudeVisualCru from '../../../data/acude-visual.json';
@@ -105,7 +124,7 @@ import { tileDeChave } from '../../sim/estradas';
 import type { EstadoDePredio, GameState, Predio, PredioCompleto, RecursoNoTile, Tarefa, Unidade } from '../../sim/state';
 import { ID_DO_ACUDE } from '../../sim/state';
 import type { PonteDeEstado } from '../ponte';
-import type { Ferramenta } from '../../input/ferramenta';
+import type { Ferramenta, ModoDaFerramenta } from '../../input/ferramenta';
 import type { EntradaDoMapa } from '../../input/colocar';
 import { criarPlantaFantasma } from '../planta-fantasma';
 import { criarCamadaDeEstradas, criarPreviaDeEstrada } from '../estradas';
@@ -131,7 +150,7 @@ import {
   temArteJuvenilDaEspecie, especieDoVentoDaVegetacao,
   type EstadoDeCrescimento, type EstagioDaCultura,
 } from '../crescimento';
-import { iconesDoJogo, manifestoDoJogo, prediosSemArteDaBusca, texturasDosIcones, texturasParaCarregar, atlasesParaCarregar } from '../sprites';
+import { iconesDoJogo, manifestoEfetivoDoJogo as manifestoDoJogo, prediosSemArteDaBusca, texturasDosIcones, texturasParaCarregar, atlasesParaCarregar } from '../sprites';
 import { COR_DA_PLACA_DO_ICONE, fonteDaPilha, iconeNaPilha } from '../icone-da-mercadoria';
 import dadosDaCargaNasMaos from '../../../data/carga-nas-maos.json';
 import type { FonteDaPilha } from '../icone-da-mercadoria';
@@ -243,6 +262,8 @@ export class WorldScene extends Phaser.Scene {
   private readonly memoriaDosEnfeites = new MemoriaDosEnfeites(candidatosAEnfeite(terrenoDeRender, sementeDoMapa, centroDaVilaInicial, configDosEnfeitesNoMapa(configDoMapa.idDoMapa)));
   private readonly enfeitesDesenhados = new Map<string, Phaser.GameObjects.Image>();
   private ultimoMapaDeEnfeites: object | null = null;
+  private readonly camposAradosDoMapa = new Set<string>();
+  private bordasDoChaoIrregulares = false;
   private readonly chaoDaCanaNoMapa = new Map<string, number>();
   private ultimoQuadroDoChaoDaCana: { readonly tick: number; readonly vista: string; readonly partida: object | null } | null = null;
   private chaoDaCanaNaVista = 0;
@@ -258,6 +279,10 @@ export class WorldScene extends Phaser.Scene {
   /** I-TELA-LENHADOR-CORTA-E-DERRUBA: a arvore derrubada desenhada por cima do tile (no lugar da em pe), por tile */
   private readonly arvoresCortadas = new Map<string, { readonly chave: string; readonly imagem: Phaser.GameObjects.Image | null }>();
   private quedasDeArvore = 0;
+  private readonly memoriaDosTocos = new MemoriaDosTocos();
+  private readonly tocosDesenhados = new Map<string, Phaser.GameObjects.Image>();
+  private criacoesDeTocos = 0;
+  private remocoesDeTocos = 0;
   /** I-TELA-VENTO-SO-NA-COPA: a copa que balanca por cima de cada arvore (o tronco fica parado), e a de cada textura */
   private readonly copasDesenhadas = new Map<string, { readonly base: Phaser.GameObjects.Image; readonly copa: Phaser.GameObjects.Image }>();
   private readonly copasDaTextura = new Map<string, { readonly chave: string; readonly pivo: { readonly x: number; readonly y: number } } | null>();
@@ -269,6 +294,13 @@ export class WorldScene extends Phaser.Scene {
   private readonly memoriaDaSerra = new MemoriaDaSerra();
   private repinturasDaSerra = 0;
   private readonly memoriaDasFontes = new MemoriaDasFontes();
+  private readonly apoioDaSerra = new CamadaDoApoioDaSerra();
+  private readonly serraOestePintada = new CamadaDaSerraOestePintada();
+  private readonly previaCorrecoes = new CamadaDaPreviaCorrecoes();
+  private macicoComSerraPintada = false;
+  private estadoDosMarcadoresDaSerra: GameState | null = null;
+  private marcadoresComSerraPintada = false;
+  private readonly chaoDoCarvaoPintado = new CamadaDoCarvaoPintado();
   private readonly fontesDesenhadas = new Map<string, Phaser.GameObjects.Image>();
   private repinturasDasFontes = 0;
   private ventoLigado = true;
@@ -448,6 +480,17 @@ export class WorldScene extends Phaser.Scene {
     for (const textura of texturasParaCarregar(manifestoDoJogo, undefined, this.prediosSemArte, tipos)) {
       this.load.image(textura.chave, textura.url);
     }
+    for (const textura of texturasAdicionaisDoCarvao(depuracao?.texturas ?? {})) this.load.image(textura.chave, textura.url);
+    const urlDoApoio = depuracao?.texturas?.[configDoApoioDaSerra.saia.key];
+    if (urlDoApoio) this.load.image(configDoApoioDaSerra.saia.key, urlDoApoio);
+    for (const textura of texturasAdicionaisDaSerraOeste(depuracao?.texturas ?? {})) this.load.image(textura.chave, textura.url);
+    for (const textura of texturasAdicionaisDaCanaJuvenil(depuracao?.texturas ?? {})) {
+      this.load.image(textura.chave, textura.url);
+    }
+    for (const image of configDaPrevia.images.filter(i => configDaPrevia.objects.some(o => o.key === i.key))) {
+      const url = depuracao?.texturas?.[image.key];
+      if (url) this.load.image(image.key,url);
+    }
     // D-TELA-03a/03b: os icones de mercadoria, para a carga do serf e a pilha sem PNG
     for (const textura of texturasDosIcones(undefined, undefined, this.prediosSemArte)) this.load.image(textura.chave, textura.url);
     // I-TELA-BALAO-COM-MARTELO: o martelo do balao de obra
@@ -479,6 +522,21 @@ export class WorldScene extends Phaser.Scene {
       }
       estado.pesDosQuadrosDoSerf = pes;
     }
+    estado.aguaPintada = Object.fromEntries(Object.keys(depuracao?.texturas ?? {}).filter(chave => chave.startsWith('terreno:agua:') && this.textures.exists(chave)).map(chave => {
+      const textura = this.textures.get(chave), fonte = textura.getSourceImage();
+      return [chave.slice('terreno:agua:'.length), { arquivo: fonte instanceof HTMLImageElement ? fonte.src : null,
+        resolucao: [textura.get().width, textura.get().height] as const }];
+    }));
+    estado.soloPintado = Object.fromEntries(Object.keys(depuracao?.texturas ?? {}).filter(chave => /^terreno:(grama|areia|rocha):/.test(chave) && this.textures.exists(chave)).map(chave => {
+      const textura = this.textures.get(chave), fonte = textura.getSourceImage();
+      return [chave, { arquivo: fonte instanceof HTMLImageElement ? fonte.src : null,
+        resolucao: [textura.get().width, textura.get().height] as const }];
+    }));
+    estado.chaoAradoPintado = Object.fromEntries(Object.keys(depuracao?.texturas ?? {}).filter(chave => /^terreno:campoArado:/.test(chave) && this.textures.exists(chave)).map(chave => {
+      const textura = this.textures.get(chave), fonte = textura.getSourceImage();
+      return [chave, { arquivo: fonte instanceof HTMLImageElement ? fonte.src : null,
+        resolucao: [textura.get().width, textura.get().height] as const }];
+    }));
     estado.renderizador = { tipo: this.game.renderer.type, webgl: Phaser.WEBGL };
     estado.prediosSemArte = [...this.prediosSemArte];
 
@@ -504,6 +562,7 @@ export class WorldScene extends Phaser.Scene {
     // I-TELA-CLIMA-VISUAL: o veu da estacao, a chuva e o calor, em coordenadas da tela (acima do mundo,
     // abaixo da nevoa)
     const climaNaTela = this.add.graphics().setScrollFactor(0).setDepth(PROFUNDIDADE_DA_NEVOA - 1);
+    const chuvaSuave = new ChuvaSuave(this,dadosDoClimaVisual,PROFUNDIDADE_DA_NEVOA-1);
     let ultimoQuadroDoClima = '';
     // I-ARTE-PADRE: a aura da bencao e o facho da conversao, no mundo, abaixo das unidades; o clarao do
     // convertido por cima delas
@@ -535,16 +594,18 @@ export class WorldScene extends Phaser.Scene {
     estado.terrenoNatural = this.criarTerrenoNatural(tilePx, carregada);
     if (estado.terrenoNatural.ativo) camadasDeTransicao['areia-grama'].setVisible(false);
     const gradeDaFerramenta = this.criarGradeDaFerramenta(tilePx, largura, altura);
-    const aplicarForcaDaGrade = (modo: string): void => {
-      // Com textura real a linha embutida no placeholder deixa de existir. A
-      // malha continua sendo a linguagem do jogo: sutil em repouso, inteira
-      // quando uma ferramenta pede leitura tile a tile.
-      gradeDaFerramenta.setAlpha(modo === 'nenhum' ? 0.35 : 1);
+    const pintado = depuracaoRegistrada()?.texturas?.['terreno:grama:padrao'] !== undefined;
+    const aplicarForcaDaGrade = (modo: ModoDaFerramenta): void => {
+      // A arte pintada mantem o terreno continuo; trajeto e cursor locais seguem separados.
+      const alfa = alfaDaGradeDaFerramenta(modo, pintado);
+      gradeDaFerramenta.setAlpha(alfa).setVisible(alfa > 0);
+      estado.gradeDaFerramenta = { modo, pintado, alfa: gradeDaFerramenta.alpha, visivel: gradeDaFerramenta.visible };
     };
     aplicarForcaDaGrade(this.ferramenta.modo);
     const desligarGrade = this.ferramenta.aoMudar((_predio, modo) => aplicarForcaDaGrade(modo));
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, desligarGrade);
     const camadaDoChaoDaCana = this.criarCamadaDoChaoDaCana(tilePx, largura, altura, carregada);
+    if(camadaDoChaoDaCana && this.bordasDoChaoIrregulares) this.criarSoloSobMilhoInicial(camadaChao,texturaDoTerreno,tilePx,largura,altura);
     const texturaDoRecurso = this.criarTexturaDeRecurso(tilePx, carregada, estado);
     const camadaDeRecursos = this.criarCamadaDeRecursos(tilePx, largura, altura, texturaDoRecurso);
     // D-TELA-LUZ-RELEVO: antes do primeiro `atualizarPredios`, que ja tinge o predio ao nascer.
@@ -869,8 +930,7 @@ export class WorldScene extends Phaser.Scene {
         climaNaTela.fillRect(0, 0, w, h);
       }
       const gotas = gotasDaChuva(fase, tempoDoClima, w, h, dadosDoClimaVisual);
-      climaNaTela.lineStyle(1, Number.parseInt(dadosDoClimaVisual.chuva.cor.slice(1), 16), dadosDoClimaVisual.chuva.alfa);
-      for (const g of gotas) climaNaTela.lineBetween(g.x, g.y, g.x + g.dx, g.y + g.dy);
+      estado.qualidadeDaChuva = chuvaSuave.atualizar(gotas,ajuste);
       const calor = particulasDoCalor(fase, tempoDoClima, w, h, dadosDoClimaVisual);
       climaNaTela.fillStyle(Number.parseInt(dadosDoClimaVisual.calor.cor.slice(1), 16), dadosDoClimaVisual.calor.alfa);
       for (const p of calor) climaNaTela.fillCircle(p.x, p.y, dadosDoClimaVisual.calor.raioPx);
@@ -967,12 +1027,58 @@ export class WorldScene extends Phaser.Scene {
       // e nao uma vez no create como a de terreno. E a diferenca que o item pede:
       // onde ha rocha e imutavel, quanto sobrou nao e, e o jogador tem de ver o
       // tile esgotar.
+      estado.carvaoNoChaoPintado = this.chaoDoCarvaoPintado.atualizar(this, this.ponte.atual?.recursos ?? {}, this.ponte.atual?.tick ?? 0, rendimentosDasFontes.coal!, sementeDoMapa, tilePx, depuracaoRegistrada()?.texturas ?? {});
+      const serraOeste = this.serraOestePintada.atualizar(this, this.ponte.atual?.recursos ?? {}, this.ponte.atual?.tick ?? 0, rendimentosDasFontes, tilePx, configDoMapa.idDoMapa, terrenoDeRender, depuracaoRegistrada()?.texturas ?? {},
+        (imagem, x, y, chave) => { this.luz?.tingir(imagem, x, y, chave); });
+      estado.apoioSerraPintada = this.apoioDaSerra.atualizar(this, camadaChao, this.serraOestePintada.ativo, configDoMapa.idDoMapa, terrenoDeRender, sementeDoMapa, tilePx,
+        (gx, gy) => this.hashVisual(gx, gy, terrenoDeRender.tipos.indexOf('grama')) % VARIANTES_DE_TERRENO,
+        (imagem, x, y, chave) => { this.luz?.tingir(imagem, x, y, chave); });
       estado.recursosVisiveis = this.atualizarRecursos(camadaDeRecursos);
+      this.sincronizarFontesDaSerra(camadaDeRecursos);
       // I-TELA-LENHADOR-CORTA-E-DERRUBA: a arvore que o lenhador derrubou cai e fica deitada
       estado.arvoresNaTela = this.atualizarArvoresCortadas();
+      this.atualizarTocos(camadaDeRecursos, estado.arvoresNaTela);
+      estado.tocos = { criacoes: this.criacoesDeTocos, remocoes: this.remocoesDeTocos, recalculos: this.memoriaDosTocos.recalculos,
+        naVista: Object.fromEntries([...this.tocosDesenhados].flatMap(([chave, imagem]) => {
+          if (!this.cameras.main.worldView.contains(imagem.x, imagem.y)) return [];
+          const fonte = imagem.texture.getSourceImage();
+          const { gx, gy } = tileDeChave(chave);
+          return [[chave, { textura: imagem.texture.key, arquivo: fonte instanceof HTMLImageElement ? fonte.src : null,
+            sha256Esperado: configDoToco.sha2562x, resolucao: [imagem.width, imagem.height], escala: imagem.scaleX,
+            pe: [imagem.x, imagem.y - configDoToco.compensacaoVertical], profundidade: imagem.depth,
+            tamanhoNoMundo: [imagem.displayWidth, imagem.displayHeight], marcadorAlpha: camadaDeRecursos.getTileAt(gx, gy)?.alpha ?? null }]];
+        })) };
       // I-ARTE-MONTANHA-COM-VEIOS: o macico de granito e os veios
+
       estado.macico = this.atualizarMacico();
+      const locaisDaPrevia: Record<string,{gx:number;gy:number}> = {};
+      for (const p of Object.values(this.ponte.atual?.predios.porId ?? {})) {
+        if (p.tipo === 'quarry') locaisDaPrevia['pedreira'] = p;
+        if (p.tipo === 'wineyard') locaisDaPrevia['canavial'] = p;
+      }
+      estado.previaCorrecoesPintadas = this.previaCorrecoes.atualizar(this, this.ponte.atual?.recursos ?? {}, this.ponte.atual?.tick ?? 0, rendimentosDasFontes, configDoMapa.idDoMapa, depuracaoRegistrada()?.texturas ?? {}, locaisDaPrevia);
+      if (this.previaCorrecoes.ativo) {
+        for (const [chave,bloco] of this.macico ?? []) if (this.previaCorrecoes.cobre(chave)) bloco.imagem.setVisible(false);
+        for (const [chave,imagem] of this.fontesDesenhadas) if (this.previaCorrecoes.cobre(chave)) imagem.setVisible(false);
+        for (const [chave,imagem] of this.vegetacaoDesenhada) if (this.rochaDesenhada.has(chave) && this.previaCorrecoes.cobre(chave)) imagem.setVisible(false);
+        estado.previaCorrecoesPintadas.legadosVisiveis = [...(this.macico ?? [])].filter(([chave,b]) => this.previaCorrecoes.cobre(chave) && b.imagem.visible).length + [...this.fontesDesenhadas].filter(([chave,i]) => this.previaCorrecoes.cobre(chave) && i.visible).length + [...this.vegetacaoDesenhada].filter(([chave,i]) => this.rochaDesenhada.has(chave) && this.previaCorrecoes.cobre(chave) && i.visible).length;
+        for (const tiles of Object.values(configDaPrevia.regions)) for (const chave of tiles) {
+          const {gx,gy} = tileDeChave(chave);const marker = camadaDeRecursos.getTileAt(gx,gy);if(marker) marker.alpha = 0;
+        }
+      }
+      estado.serraOestePintada = { ...serraOeste, blocosAntigosNaRegiao: [...(this.macico?.keys() ?? [])].filter(tileDaSerraOeste).length,
+        fontesAntigasNaRegiao: [...this.fontesDesenhadas.keys()].filter(tileDaSerraOeste),
+        marcadoresDeRecurso: Object.fromEntries(TILES_DOS_VEIOS_DA_SERRA.map(chave => { const { gx, gy } = tileDeChave(chave); return [chave, camadaDeRecursos.getTileAt(gx, gy)?.alpha ?? 0]; })) };
       estado.quedasDeArvore = this.quedasDeArvore;
+      estado.arvoresDerrubadasNaVista = Object.fromEntries([...this.arvoresCortadas].flatMap(([chave, v]) => {
+        const imagem = v.imagem;
+        if (imagem === null || !this.cameras.main.worldView.contains(imagem.x, imagem.y)) return [];
+        const fonte = imagem.texture.getSourceImage();
+        return [[chave, { textura: imagem.texture.key, arquivo: fonte instanceof HTMLImageElement ? fonte.src : null,
+          quantidade: this.ponte.atual?.recursos[chave]?.quantidade ?? 0, resolucao: [imagem.width, imagem.height] as const,
+          tamanhoNoMundo: [imagem.displayWidth, imagem.displayHeight] as const, escala: imagem.scaleX,
+          pe: [imagem.x, imagem.y] as const, profundidade: imagem.depth }]];
+      }));
       const inicioDoChao = agora();
       estado.chaoDaCanaDesenhado = this.atualizarChaoDaCana(camadaDoChaoDaCana);
       estado.custo = somarCusto(estado.custo, 'chaoDaCana', inicioDoChao, estado.chaoDaCanaDesenhado, agora);
@@ -994,10 +1100,17 @@ export class WorldScene extends Phaser.Scene {
     estado.vegetacaoRenderizada = this.vegetacaoDesenhada.size;
     const vistaDaMata = this.cameras.main.worldView;
     let normal = 0, seca = 0;
+    const vegetacaoNaVista: Record<string, VegetacaoNoDebug> = {};
     for (const [chave, imagem] of this.vegetacaoDesenhada) {
       if (this.ponte.atual?.recursos[chave]?.tipo !== 'tree' || !vistaDaMata.contains(imagem.x, imagem.y)) continue;
       if (imagem.texture.key.split(':')[2] === 'seca') seca++; else normal++;
+      const fonte = imagem.texture.getSourceImage();
+      vegetacaoNaVista[chave] = { textura: imagem.texture.key, arquivo: fonte instanceof HTMLImageElement ? fonte.src : null,
+        quantidade: this.ponte.atual.recursos[chave]!.quantidade, resolucao: [imagem.width, imagem.height],
+        tamanhoNoMundo: [imagem.displayWidth, imagem.displayHeight], escala: imagem.scaleX,
+        pe: [imagem.x, imagem.y], profundidade: imagem.depth };
     }
+    estado.vegetacaoNaVista = vegetacaoNaVista;
     estado.caatinga = { normal, seca, degrau: this.degrauSazonal, recalculos: this.recalculosDaCaatinga, repinturas: this.repinturasDaCaatinga };
       estado.ligarVento = (ligado) => { this.ventoLigado = ligado; this.vegetacaoNova = true; };
       estado.rochasRenderizadas = this.rochaDesenhada.size;
@@ -1010,6 +1123,50 @@ export class WorldScene extends Phaser.Scene {
         const imagem = this.culturasEmPe.get(chave);
         return [chave, { fonte: imagem ? 'png' : 'fallback', textura: imagem?.texture.key ?? null,
           largura: imagem?.displayWidth ?? 0, altura: imagem?.displayHeight ?? 0 }];
+      }));
+      estado.milhoPintadoNaVista = Object.fromEntries([...this.culturasEmPe].flatMap(([chave, imagem]) => {
+        if (depuracaoRegistrada()?.texturas?.['recurso:corn:presente'] === undefined
+          || imagem.texture.key !== 'recurso:corn:presente'
+          || !Phaser.Geom.Intersects.RectangleToRectangle(this.cameras.main.worldView, imagem.getBounds())) return [];
+        const textura = imagem.texture, fonte = textura.getSourceImage();
+        return [[chave, { arquivo: fonte instanceof HTMLImageElement ? fonte.src : null,
+          resolucao: [textura.get().width, textura.get().height] as const,
+          tamanho: [imagem.displayWidth, imagem.displayHeight] as const,
+          posicao: [imagem.x, imagem.y] as const, apoio: apoioDoMilhoMaduroPintado(imagem.x, imagem.y, imagem.displayHeight), depth: imagem.depth,
+          escala: [imagem.scaleX, imagem.scaleY] as const, filtroLinear: textura.source[0]?.scaleMode === Phaser.Textures.FilterMode.LINEAR }]];
+      }));
+      estado.milhoJuvenilPintadoNaVista = Object.fromEntries([...this.culturasEmPe].flatMap(([chave, imagem]) => {
+        if (!['recurso:corn:semeado', 'recurso:corn:muda', 'recurso:corn:verde'].includes(imagem.texture.key)
+          || depuracaoRegistrada()?.texturas?.[imagem.texture.key] === undefined
+          || !Phaser.Geom.Intersects.RectangleToRectangle(this.cameras.main.worldView, imagem.getBounds())) return [];
+        const textura = imagem.texture, fonte = textura.getSourceImage();
+        return [[chave, { textura: textura.key, arquivo: fonte instanceof HTMLImageElement ? fonte.src : null,
+          resolucao: [textura.get().width, textura.get().height] as const,
+          tamanho: [imagem.displayWidth, imagem.displayHeight] as const,
+          posicao: [imagem.x, imagem.y] as const, apoio: apoioDoMilhoJuvenilPintado(imagem.x, imagem.y, imagem.displayHeight), depth: imagem.depth,
+          escala: [imagem.scaleX, imagem.scaleY] as const, filtroLinear: textura.source[0]?.scaleMode === Phaser.Textures.FilterMode.LINEAR }]];
+      }));
+      estado.canaMaduraPintadaNaVista = Object.fromEntries([...this.culturasEmPe].flatMap(([chave, imagem]) => {
+        if (depuracaoRegistrada()?.texturas?.['recurso:grapes:presente'] === undefined
+          || imagem.texture.key !== 'recurso:grapes:presente'
+          || !Phaser.Geom.Intersects.RectangleToRectangle(this.cameras.main.worldView, imagem.getBounds())) return [];
+        const textura = imagem.texture, fonte = textura.getSourceImage();
+        return [[chave, { arquivo: fonte instanceof HTMLImageElement ? fonte.src : null,
+          resolucao: [textura.get().width, textura.get().height] as const,
+          tamanho: [imagem.displayWidth, imagem.displayHeight] as const,
+          posicao: [imagem.x, imagem.y] as const, apoio: apoioDaCanaMaduraPintada(imagem.x, imagem.y, imagem.displayHeight), depth: imagem.depth,
+          escala: [imagem.scaleX, imagem.scaleY] as const, filtroLinear: textura.source[0]?.scaleMode === Phaser.Textures.FilterMode.LINEAR }]];
+      }));
+      estado.canaJuvenilPintadaNaVista = Object.fromEntries([...this.culturasEmPe].flatMap(([chave, imagem]) => {
+        if (!['recurso:grapes:semeado', 'recurso:grapes:muda', 'recurso:grapes:verde'].includes(imagem.texture.key)
+          || depuracaoRegistrada()?.texturas?.[imagem.texture.key] === undefined
+          || !Phaser.Geom.Intersects.RectangleToRectangle(this.cameras.main.worldView, imagem.getBounds())) return [];
+        const textura = imagem.texture, fonte = textura.getSourceImage();
+        return [[chave, { textura: textura.key, arquivo: fonte instanceof HTMLImageElement ? fonte.src : null,
+          resolucao: [textura.get().width, textura.get().height] as const,
+          tamanho: [imagem.displayWidth, imagem.displayHeight] as const,
+          posicao: [imagem.x, imagem.y] as const, apoio: apoioDaCanaJuvenilPintada(imagem.x, imagem.y, imagem.displayHeight), depth: imagem.depth,
+          escala: [imagem.scaleX, imagem.scaleY] as const, filtroLinear: textura.source[0]?.scaleMode === Phaser.Textures.FilterMode.LINEAR }]];
       }));
       estado.pronto = true;
       if (this.ponte.atual) this.atualizarPredios(this.ponte.atual, tilePx, estado);
@@ -1269,9 +1426,9 @@ export class WorldScene extends Phaser.Scene {
    */
   private criarTerrenoNatural(
     tilePx: number, carregada: TexturaCarregada,
-  ): { readonly ativo: boolean; readonly amostrasDeAreia: number; readonly amostrasDeGrama: number; readonly tons: number } {
+  ): { readonly ativo: boolean; readonly amostrasDeAreia: number; readonly amostrasDeGrama: number; readonly tons: number; readonly composicao: 'inativo'|'normal'|'continua-pintada'; readonly camadas: readonly { readonly material: string; readonly profundidade: number }[] } {
     const config = dadosDoTerrenoNatural as unknown as ConfigDoTerrenoNatural;
-    const nada = { ativo: false, amostrasDeAreia: 0, amostrasDeGrama: 0, tons: 0 };
+    const nada = { ativo: false, amostrasDeAreia: 0, amostrasDeGrama: 0, tons: 0, composicao: 'inativo' as const, camadas: [] };
     if (!config.mapas.includes(configDoMapa.idDoMapa)) return nada;
     const areia = texturaDaCamada(manifestoDoJogo, 'terreno', 'areia', ESTADO_DO_TERRENO, carregada);
     const grama = texturaDaCamada(manifestoDoJogo, 'terreno', 'grama', ESTADO_DO_TERRENO, carregada);
@@ -1284,8 +1441,10 @@ export class WorldScene extends Phaser.Scene {
     };
     const semente = sementeDoMapa;
     const campo = campoDaAreia((gx, gy) => tipo(gx, gy) === 'areia', lt, at, semente, config);
-    const mascaras = mascarasDaBorda(campo, tipo, config.amostrasPorTile);
+    const pintado = depuracaoRegistrada()?.texturas?.['terreno:grama:padrao'] !== undefined;
+    const mascaras = pintado ? mascarasDoSoloPintado(campo, tipo, config.amostrasPorTile) : mascarasDaBorda(campo, tipo, config.amostrasPorTile);
     const escala = tilePx / config.amostrasPorTile;
+    const camadas: { material: string; profundidade: number }[] = [];
     const camadaMascarada = (chaveDaArte: string, alfa: Uint8Array, id: string, depth: number): number => {
       const tela = this.textures.createCanvas(`terreno-natural:${id}`, campo.largura, campo.altura);
       if (tela === null) return 0;
@@ -1296,12 +1455,13 @@ export class WorldScene extends Phaser.Scene {
       tela.refresh();
       tela.setFilter(Phaser.Textures.FilterMode.LINEAR);
       const mascara = this.make.image({ x: 0, y: 0, key: `terreno-natural:${id}` }, false).setOrigin(0, 0).setScale(escala);
-      this.add.tileSprite(0, 0, lt * tilePx, at * tilePx, chaveDaArte).setOrigin(0, 0).setDepth(depth)
+      const camada = this.add.tileSprite(0, 0, lt * tilePx, at * tilePx, chaveDaArte).setOrigin(0, 0).setDepth(depth)
         .setMask(mascara.createBitmapMask());
+      camadas.push({ material: id, profundidade: camada.depth });
       return n;
     };
-    const amostrasDeAreia = camadaMascarada(areia, mascaras.areia, 'areia', 0.12);
-    const amostrasDeGrama = camadaMascarada(grama, mascaras.grama, 'grama', 0.13);
+    const amostrasDeAreia = camadaMascarada(areia, mascaras.areia, 'areia', pintado ? 0.13 : 0.12);
+    const amostrasDeGrama = camadaMascarada(grama, mascaras.grama, 'grama', pintado ? 0.12 : 0.13);
     // os tons: uma cor por tile, esticada (o filtro linear faz a mancha suave); nada sobre a agua
     const tons = manchasDeTom(lt, at, semente, config);
     for (let gy = 0; gy < at; gy++) for (let gx = 0; gx < lt; gx++) if (tipos[codigos[gy * lt + gx] as number] === 'agua') tons[(gy * lt + gx) * 4 + 3] = 0;
@@ -1316,7 +1476,7 @@ export class WorldScene extends Phaser.Scene {
       this.add.image(0, 0, 'terreno-natural:tons').setOrigin(0, 0).setScale(tilePx).setDepth(0.14);
       for (let i = 3; i < tons.length; i += 4) if (tons[i]! > 0) comTom++;
     }
-    return { ativo: true, amostrasDeAreia, amostrasDeGrama, tons: comTom };
+    return { ativo: true, amostrasDeAreia, amostrasDeGrama, tons: comTom, composicao: pintado ? 'continua-pintada' : 'normal', camadas };
   }
 
   /** As 16 mascaras N/L/S/O sao PNGs; o render apenas escolhe a combinacao. */
@@ -1444,7 +1604,7 @@ export class WorldScene extends Phaser.Scene {
   }
 
   /**
-   * O grid operacional. Fica oculto em repouso e aparece com qualquer
+   * O grid operacional do modo normal. No piloto pintado permanece invisivel; no normal fica sutil em repouso e forte com a
    * ferramenta ativa, sem tocar no tilemap nem no GameState. Uma unica malha
    * para o mapa inteiro custa 258 linhas no mapa 128x128; estrada, recurso e
    * predio continuam por cima pelos respectivos depths.
@@ -1453,7 +1613,8 @@ export class WorldScene extends Phaser.Scene {
     tilePx: number, largura: number, altura: number,
   ): Phaser.GameObjects.Graphics {
     const grade = this.add.graphics();
-    grade.lineStyle(1, 0xede3d0, 0.16);
+    const estilo = estiloDaGradeDaFerramenta;
+    grade.lineStyle(estilo.linha.largura, Phaser.Display.Color.HexStringToColor(estilo.linha.cor).color, estilo.linha.alfa);
     const larguraPx = largura * tilePx;
     const alturaPx = altura * tilePx;
     for (let gx = 0; gx <= largura; gx += 1) {
@@ -1464,7 +1625,7 @@ export class WorldScene extends Phaser.Scene {
       const y = gy * tilePx;
       grade.lineBetween(0, y, larguraPx, y);
     }
-    return grade.setDepth(0.25);
+    return grade.setDepth(estilo.profundidade);
   }
 
   /**
@@ -1711,27 +1872,57 @@ export class WorldScene extends Phaser.Scene {
     // com o bloco vazio (o terreno aparece)
     const padroes = CHAOS_DA_ROCA.map((chao) => texturaDaCamada(manifestoDoJogo, 'terreno', chao, ESTADO_DO_TERRENO, carregada));
     if (padroes.every((p) => p === null)) return null;
-    const tira = this.textures.createCanvas(CHAVE_TEXTURA_CHAO_DA_CANA, tilePx * (1 + 4 * CHAOS_DA_ROCA.length), tilePx);
-    if (!tira) throw new Error('WorldScene: falha ao criar a tira do chao da cana.');
-    const ctx = tira.getContext();
-    CHAOS_DA_ROCA.forEach((chao, bloco) => {
-      const padrao = padroes[bloco];
-      if (padrao === null || padrao === undefined) return;
-      ESTADOS_DO_TERRENO.forEach((estado, variante) => {
-        const chave = texturaDaCamada(manifestoDoJogo, 'terreno', chao, estado, carregada) ?? padrao;
-        ctx.drawImage(this.textures.get(chave).getSourceImage() as HTMLImageElement, (1 + bloco * 4 + variante) * tilePx, 0, tilePx, tilePx);
-      });
-    });
-    tira.refresh();
+    const irregular = depuracaoRegistrada()?.texturas?.['terreno:campoArado:padrao'] !== undefined;
+    this.bordasDoChaoIrregulares=irregular;this.camposAradosDoMapa.clear();
+    const amostra = document.createElement('canvas');amostra.width=tilePx;amostra.height=tilePx;
+    const ctx = amostra.getContext('2d');if(!ctx)throw new Error('WorldScene: contexto do chao ausente');
+    const fontes = CHAOS_DA_ROCA.flatMap((chao,bloco)=>ESTADOS_DO_TERRENO.map(estado=>{
+      const padrao=padroes[bloco];if(!padrao)return null;
+      const chave=texturaDaCamada(manifestoDoJogo,'terreno',chao,estado,carregada)??padrao;
+      ctx.clearRect(0,0,tilePx,tilePx);ctx.drawImage(this.textures.get(chave).getSourceImage() as HTMLImageElement,0,0,tilePx,tilePx);
+      return ctx.getImageData(0,0,tilePx,tilePx).data;
+    }));
+    const atlas=atlasDosRocados(fontes,tilePx,sementeDoMapa,irregular);
+    const textura=CHAVE_TEXTURA_CHAO_DA_CANA+':extrusao';
+    const canvas=this.textures.createCanvas(textura,atlas.largura,atlas.altura);
+    if(!canvas)throw new Error('WorldScene: atlas do chao ausente');
+    const destino=canvas.getContext(),imagem=destino.createImageData(atlas.largura,atlas.altura);
+    imagem.data.set(atlas.pixels);destino.putImageData(imagem,0,0);canvas.refresh();
+    const debug=window.__cangaco;
+    if(debug){
+      const indice=irregular?indiceComBordaDoRocado(1,14):1,passo=tilePx+atlas.espacamento;
+      const sx=(indice%atlas.colunas)*passo+atlas.margem,sy=Math.floor(indice/atlas.colunas)*passo+atlas.margem;
+      const pixels=destino.getImageData(sx,sy,tilePx,tilePx).data;
+      debug.bordasDosRocados={ativo:irregular,atlas:[atlas.largura,atlas.altura],textura,montagens:1,tilesAlterados:0,camposIniciaisComSolo:0,codigosIniciaisPreservados:0,
+        perfilN:Array.from({length:tilePx},(_,x)=>{for(let y=0;y<tilePx;y++)if(pixels[(y*tilePx+x)*4+3]!>=128)return y;return -1;})};
+    }
     const mapa = this.make.tilemap({ tileWidth: tilePx, tileHeight: tilePx, width: largura, height: altura });
-    const textura = this.extrudarTexturaDaTira(CHAVE_TEXTURA_CHAO_DA_CANA, tilePx);
-    const tileset = mapa.addTilesetImage('chao-da-cana', textura, tilePx, tilePx, MARGEM_DA_TIRA, ESPACAMENTO_DA_TIRA);
+    const tileset = mapa.addTilesetImage('chao-da-cana', textura, tilePx, tilePx, atlas.margem, atlas.espacamento);
     if (!tileset) throw new Error('WorldScene: falha ao criar o tileset do chao da cana.');
     const camada = mapa.createBlankLayer('chao-da-cana', tileset);
     if (!camada) throw new Error('WorldScene: falha ao criar a camada do chao da cana.');
     // Acima das bordas do chao (0,1 e 0,2) e abaixo da grade da ferramenta (0,25): com a
     // ferramenta ativa, a grade continua visivel sobre o partido da cana.
     return camada.setDepth(0.22);
+  }
+
+  /** A terra inicial tambem mora na camada base: revela solo sob a cobertura recortada. */
+  private criarSoloSobMilhoInicial(base:Phaser.Tilemaps.TilemapLayer,textura:string,tilePx:number,largura:number,altura:number):void {
+    const mapa=this.make.tilemap({tileWidth:tilePx,tileHeight:tilePx,width:largura,height:altura});
+    const tileset=mapa.addTilesetImage('solo-sob-milho',textura,tilePx,tilePx,MARGEM_DA_TIRA,ESPACAMENTO_DA_TIRA);
+    if(!tileset)throw new Error('WorldScene: tileset sob milho ausente');
+    const camada=mapa.createBlankLayer('solo-sob-milho',tileset);if(!camada)throw new Error('WorldScene: solo sob milho ausente');
+    camada.setDepth(0.21);
+    const campo=terrenoDeRender.tipos.indexOf('campoArado'),grama=terrenoDeRender.tipos.indexOf('grama');
+    let campos=0,preservados=0;
+    for(let gy=0;gy<altura;gy++)for(let gx=0;gx<largura;gx++){
+      const tile=base.getTileAt(gx,gy);if(!tile||Math.floor(tile.index/VARIANTES_DE_TERRENO)!==campo)continue;
+      this.camposAradosDoMapa.add(`${gx},${gy}`);
+      const indice=tile.index;tile.alpha=0;
+      camada.putTileAt(grama*VARIANTES_DE_TERRENO+this.hashVisual(gx,gy,grama)%VARIANTES_DE_TERRENO,gx,gy);
+      campos++;if(tile.index===indice)preservados++;
+    }
+    if(window.__cangaco){window.__cangaco.bordasDosRocados.camposIniciaisComSolo=campos;window.__cangaco.bordasDosRocados.codigosIniciaisPreservados=preservados;}
   }
 
   /** Repinta pelo estado, sem alterar o terreno do mapa nem a simulacao. */
@@ -1749,20 +1940,29 @@ export class WorldScene extends Phaser.Scene {
     if (trabalho.varrerRecursos) {
       const recursos = this.ponte.atual?.recursos ?? {};
       const atuais = new Set<string>();
-      for (const [chave, recurso] of Object.entries(recursos)) {
+      const entradas:Array<readonly [string,(typeof recursos)[string]|undefined]>=Object.entries(recursos);
+      for(const chave of this.camposAradosDoMapa)if(chaoDaRoca(recursos[chave])===null)entradas.push([chave,undefined]);
+      for (const [chave, recurso] of entradas) {
         if (debug) debug.recursosVarridosPeloChao += 1;
-        const chao = chaoDaRoca(recurso);
+        const chao = chaoDaRoca(recurso) ?? (this.camposAradosDoMapa.has(chave) ? "campoArado" : null);
         if (chao === null) continue;
         atuais.add(chave);
         const { gx, gy } = tileDeChave(chave);
-        const variante = indiceDoChao(chao, gx, gy);
-        if (this.chaoDaCanaNoMapa.get(chave) !== variante) camada.putTileAt(variante, gx, gy);
+        const base = indiceDoChao(chao, gx, gy);
+        const mascara = this.bordasDoChaoIrregulares ? vizinhosDoRocado(recursos,gx,gy,this.camposAradosDoMapa) : 15;
+        const variante = indiceComBordaDoRocado(base,mascara);
+        if (this.chaoDaCanaNoMapa.get(chave) !== variante) {
+          const tile = camada.putTileAt(variante, gx, gy);
+          if (tile) tile.tint = tintDoChaoNaPrevia(chao, this.previaCorrecoes.ativo, depuracaoRegistrada()?.texturas ?? {});
+          if(debug)debug.bordasDosRocados.tilesAlterados++;
+        }
         this.chaoDaCanaNoMapa.set(chave, variante);
       }
       for (const chave of this.chaoDaCanaNoMapa.keys()) {
         if (atuais.has(chave)) continue;
         const { gx, gy } = tileDeChave(chave);
         camada.removeTileAt(gx, gy);
+        if(debug)debug.bordasDosRocados.tilesAlterados++;
         this.chaoDaCanaNoMapa.delete(chave);
       }
     }
@@ -1770,6 +1970,11 @@ export class WorldScene extends Phaser.Scene {
       this.chaoDaCanaNaVista = camada.getTilesWithinWorldXY(vista.x, vista.y, vista.width, vista.height,
         { isNotEmpty: true }).length;
     }
+    if (debug && trabalho.varrerRecursos) debug.coresDoChaoDaRoca = Object.fromEntries([...this.chaoDaCanaNoMapa].map(([chave, indice]) => {
+      const { gx, gy } = tileDeChave(chave);
+      const chao=chaoDaRoca(this.ponte.atual?.recursos[chave]) ?? (this.camposAradosDoMapa.has(chave) ? "campoArado" : null);
+      return [chave, { indice: chao?indiceDoChao(chao,gx,gy):0, indiceAtlas:indice, mascara:this.bordasDoChaoIrregulares?vizinhosDoRocado(this.ponte.atual?.recursos??{},gx,gy,this.camposAradosDoMapa):15, tint: camada.getTileAt(gx, gy)?.tint ?? configDaPrevia.groundWhite }];
+    }));
     this.ultimoQuadroDoChaoDaCana = quadro;
     return this.chaoDaCanaNaVista;
   }
@@ -1847,9 +2052,25 @@ export class WorldScene extends Phaser.Scene {
    *  do tile, como o do predio no footprint; a imagem sai no tamanho do arquivo e pode
    *  transbordar o tile — por isso e sprite, e nao celula da tira. Depth pelo pe: a
    *  unidade no tile de cima passa atras, a do tile de baixo passa na frente. */
+  /** Mascara so se sincroniza por tick/partida ou mudanca de disponibilidade da arte. */
+  private sincronizarFontesDaSerra(camada: Phaser.Tilemaps.TilemapLayer): void {
+    const estado = this.ponte.atual, ativa = this.serraOestePintada.ativo;
+    if (estado === this.estadoDosMarcadoresDaSerra && ativa === this.marcadoresComSerraPintada) return;
+    this.estadoDosMarcadoresDaSerra = estado; this.marcadoresComSerraPintada = ativa;
+    for (const chave of TILES_DOS_VEIOS_DA_SERRA) {
+      const { gx, gy } = tileDeChave(chave);
+      const oculta = fonteAntigaSubstituidaPelaSerra(chave, estado?.recursos[chave]?.tipo, ativa);
+      camada.getTileAt(gx, gy)?.setAlpha(oculta ? 0 : 1);
+      this.pintarFonteNatural(chave);
+    }
+  }
+
   private pintarFonteNatural(chave: string): void {
     const atual = this.fontesDesenhadas.get(chave);
-    const textura = texturaDaFonte(this.memoriaDasFontes.fontes.get(chave), chave => this.textures.exists(chave));
+    const fonte = this.memoriaDasFontes.fontes.get(chave);
+    const noChao = fonte?.tipo === 'coal' && carvaoNoChaoAtivo(depuracaoRegistrada()?.texturas ?? {}, k => this.textures.exists(k));
+    const naSerra = fonteAntigaSubstituidaPelaSerra(chave, fonte?.tipo, this.serraOestePintada.ativo);
+    const textura = noChao || naSerra ? null : texturaDaFonte(fonte, chave => this.textures.exists(chave));
     if (textura === null) {
       if (atual) { atual.destroy(); this.fontesDesenhadas.delete(chave); this.repinturasDasFontes++; }
       return;
@@ -1872,6 +2093,34 @@ export class WorldScene extends Phaser.Scene {
    * o estado so desconta o tronco no deposito. A arte deitada e `trabalho:arvore-caida:caida_<N>`; sem ela, a propria
    * arvore em pe, deitada no chao. Devolve o estado de cada arvore cortada, para o roteiro.
    */
+  private atualizarTocos(camada: Phaser.Tilemaps.TilemapLayer, cortes: Readonly<Record<string,string>>): void {
+    const chaveDaTextura = configDoToco.chave;
+    const habilitado = depuracaoRegistrada()?.texturas?.[chaveDaTextura] !== undefined && this.textures.exists(chaveDaTextura);
+    const delta = this.memoriaDosTocos.atualizar(this.ponte.atual, cortes, habilitado);
+    for (const chave of delta.remover) {
+      this.tocosDesenhados.get(chave)?.destroy(); this.tocosDesenhados.delete(chave); this.remocoesDeTocos++;
+      const { gx, gy } = tileDeChave(chave);
+      // Restaura somente o marcador do recurso esgotado; culturas conservam sua opacidade.
+      if (this.ponte.atual?.recursos[chave]?.tipo === 'tree') camada.getTileAt(gx, gy)?.setAlpha(1);
+    }
+    for (const chave of delta.adicionar) {
+      const canto = gridToScreen(tileDeChave(chave), configDoMapa.tilePx, ESCALA_DO_MUNDO);
+      const fonte = this.textures.get(chaveDaTextura).getSourceImage() as { readonly width: number; readonly height: number };
+      const escala = escalaPelaResolucaoDaVegetacao([configDoToco.tamanhoLogico[0]!, configDoToco.tamanhoLogico[1]!], fonte, 1);
+      const x = canto.x + configDoMapa.tilePx / 2, y = canto.y + configDoMapa.tilePx / 2;
+      const imagem = this.add.image(x, y + configDoToco.compensacaoVertical, chaveDaTextura)
+        .setOrigin(configDoToco.anchor[0]!, configDoToco.anchor[1]!).setScale(escala).setDepth(depthDeY(canto.y + configDoMapa.tilePx - 1));
+      this.luz?.tingir(imagem, x, y, 'toco:' + chave);
+      this.tocosDesenhados.set(chave, imagem); this.criacoesDeTocos++;
+    }
+    // Um tile reposto pela camada nasce com alpha 1; a mascara precisa sobreviver a esse repintar.
+    for (const chave of this.memoriaDosTocos.chaves) {
+      const { gx, gy } = tileDeChave(chave);
+      camada.getTileAt(gx, gy)?.setAlpha(0);
+      this.vegetacaoDesenhada.get(chave)?.setVisible(false);
+    }
+  }
+
   private atualizarArvoresCortadas(): Record<string, string> {
     const estado: GameState | null = this.ponte.atual;
     if (estado === null || estado === undefined) return {};
@@ -1910,8 +2159,11 @@ export class WorldScene extends Phaser.Scene {
       const canto = gridToScreen(tileDeChave(chave), tilePx, ESCALA_DO_MUNDO);
       const pe = { x: canto.x + tilePx / 2, y: canto.y + tilePx };
       const arte = chaveDeTextura('trabalho', 'arvore-caida', `caida_${troncos}`);
+      const entradaCaida = assetDaCamada(manifestoDoJogo, 'trabalho', 'arvore-caida');
+      const fonteCaida = this.textures.exists(arte) ? this.textures.get(arte).getSourceImage() as { readonly width: number; readonly height: number } : null;
+      const escalaCaida = entradaCaida && fonteCaida ? escalaPelaResolucaoDaVegetacao(entradaCaida.tamanho, fonteCaida, 1) : 1;
       const deitada = this.textures.exists(arte)
-        ? this.add.image(pe.x, pe.y - tilePx / 2, arte).setOrigin(0.5, 0.5)
+        ? this.add.image(pe.x, pe.y - tilePx / 2, arte).setOrigin(0.5, 0.5).setScale(escalaCaida)
         : emPe === undefined ? null
         // sem a arte: a arvore em pe, deitada no chao (girada a partir do pe), cortada do alto conforme o que sobra
         : this.add.image(pe.x, pe.y, emPe.texture.key).setOrigin(emPe.originX, emPe.originY).setScale(emPe.scaleX * 0.8).setAngle(82)
@@ -1941,13 +2193,16 @@ export class WorldScene extends Phaser.Scene {
   private atualizarMacico(): { readonly blocos: number; readonly ferro: number; readonly ouro: number } {
     const recursos = this.ponte.atual?.recursos ?? {};
     const arte = (estado: string): string => chaveDeTextura('trabalho', ID_DO_MACICO, estado);
-    if (this.macico === null) {
-      this.macico = new Map();
+    if (this.macico === null || this.macicoComSerraPintada !== this.serraOestePintada.ativo) {
+      this.macico ??= new Map();
+      this.macicoComSerraPintada = this.serraOestePintada.ativo;
       if (!this.textures.exists(arte('granito_1'))) return { blocos: 0, ferro: 0, ouro: 0 };
       const { tilePx } = configDoMapa;
       const { codigos, largura, altura, tipos } = terrenoDeRender;
       for (let gy = 0; gy < altura; gy++) for (let gx = 0; gx < largura; gx++) {
         const chave = `${gx},${gy}`;
+        if (this.serraOestePintada.cobreTile(chave)) { this.macico.get(chave)?.imagem.destroy(); this.macico.delete(chave); continue; }
+        if (this.macico.has(chave)) continue;
         const estado = blocoDoMacico(tipos[codigos[gy * largura + gx] as number] ?? '', gx, gy, recursos[chave]);
         if (estado === null || !this.textures.exists(arte(estado))) continue;
         const canto = gridToScreen({ gx, gy }, tilePx, ESCALA_DO_MUNDO);
@@ -2011,7 +2266,10 @@ export class WorldScene extends Phaser.Scene {
       : crescimento === null || comPng ? 1 : escalaDoPlaceholder(crescimento);
     if (crescimento === null) this.crescimentoDesenhado.delete(chave);
     else this.crescimentoDesenhado.set(chave, { estado: crescimento, fonte: comPng ? 'png' : 'placeholder', escala, especie });
-    if (atual?.texture.key === textura && atual.scaleX === escala) return;
+    const fonte = this.textures.get(textura).getSourceImage() as { readonly width: number; readonly height: number };
+    const escalaNaTela = desenho.entrada.id === 'tree'
+      ? escalaPelaResolucaoDaVegetacao(desenho.entrada.tamanho, fonte, escala) : escala;
+    if (atual?.texture.key === textura && atual.scaleX === escalaNaTela) return;
     if (desenho.entrada.id === 'tree' && atual !== undefined && atual.texture.key !== textura) this.repinturasDaCaatinga++;
     if (desenho.entrada.id === 'rock') this.repinturasDaSerra++;
     atual?.destroy();
@@ -2022,7 +2280,7 @@ export class WorldScene extends Phaser.Scene {
     const pe = { x: canto.x + tilePx / 2, y: canto.y + tilePx };
     const imagem = this.add.image(pe.x, pe.y, textura)
       .setOrigin(desenho.entrada.anchor[0], desenho.entrada.anchor[1])
-      .setScale(escala)
+      .setScale(escalaNaTela)
       .setDepth(depthDeY(pe.y));
     this.luz?.tingir(imagem, pe.x, pe.y, `vegetacao:${chave}`);
     if (this.arvoresCortadas.has(chave)) imagem.setVisible(false);
@@ -2055,7 +2313,7 @@ export class WorldScene extends Phaser.Scene {
         const tipo = recursos[chave]?.tipo;
         if (!tipo || !balancaVegetacao(tipo, dadosDoVento)) continue;
         const entrada = assetDaCamada(manifestoDoJogo, 'vegetacao', tipo);
-        if (entrada && arvoreNaVista(imagem, entrada.anchor, entrada.tamanho, imagem.scaleX, camera)) {
+        if (entrada && arvoreNaVista(imagem, entrada.anchor, [imagem.width, imagem.height], imagem.scaleX, camera)) {
           this.arvoresNaVista.push([chave, imagem]);
         }
       }
@@ -2064,7 +2322,7 @@ export class WorldScene extends Phaser.Scene {
     this.vegetacaoNova = false;
     let quantos = 0;
     const ticksNaVista: Record<string, number> = {};
-    const arvores: Record<string, { especie: string; anguloGraus: number; rotacaoDoTronco: number; copa: boolean }> = {};
+    const arvores: Record<string, { especie: string; anguloGraus: number; ruido: number; rotacaoDoTronco: number; copa: boolean }> = {};
     for (const [chave, imagem] of this.arvoresNaVista) {
       const { gx, gy } = tileDeChave(chave);
       const especie = especieDoVentoDaVegetacao(imagem.texture.key.split(':')[1] ?? '',
@@ -2072,7 +2330,7 @@ export class WorldScene extends Phaser.Scene {
       const transformacao = transformacaoDoVento(
         dadosDoVento, quadro.tick, quadro.alfa, gx, gy, imagem.x, imagem.y, especie,
       );
-      arvores[chave] = { especie, anguloGraus: transformacao.deslocamentoGraus, rotacaoDoTronco: 0, copa: (dadosDoVento as { readonly copaQueBalanca?: readonly string[] }).copaQueBalanca?.includes(especie) === true };
+      arvores[chave] = { especie, anguloGraus: transformacao.deslocamentoGraus, ruido: transformacao.ruido, rotacaoDoTronco: 0, copa: (dadosDoVento as { readonly copaQueBalanca?: readonly string[] }).copaQueBalanca?.includes(especie) === true };
       // I-TELA-VENTO-SO-NA-COPA: o tronco nao gira; a copa por cima dele gira em volta da base dela
       if (imagem.rotation !== 0) imagem.setRotation(0);
       const copa = (dadosDoVento as { readonly copaQueBalanca?: readonly string[] }).copaQueBalanca?.includes(especie)
@@ -2152,9 +2410,18 @@ export class WorldScene extends Phaser.Scene {
         ? recursosDeRender.ticksDeCrescer[recurso.tipo] ?? 0
         : ticksParaAmadurecer(recurso.tipo, recursosDeRender.ticksDeCrescer[recurso.tipo] ?? 0, recurso.semeadoEm, undefined, recurso.irrigado === true));
     const desenho = this.desenhoPorCodigo[codigo];
-    const geometria = geometriaDaCultura(recurso.tipo, estagio, configDoMapa.tilePx);
+    const arteJuvenilDaCana = arteDaCanaJuvenilPintada(recurso.tipo, recurso.quantidade, estagio,
+      depuracaoRegistrada()?.texturas ?? {}, chave => this.textures.exists(chave));
+    const geometria = geometriaDoMilhoMaduroPintado(recurso.tipo, recurso.quantidade, estagio,
+      depuracaoRegistrada()?.texturas?.['recurso:corn:presente'] !== undefined, configDoMapa.tilePx)
+      ?? geometriaDoMilhoJuvenilPintado(recurso.tipo, recurso.quantidade, estagio,
+        estagio !== null && depuracaoRegistrada()?.texturas?.['recurso:corn:' + estagio] !== undefined, configDoMapa.tilePx)
+      ?? geometriaDaCanaMaduraPintada(recurso.tipo, recurso.quantidade, estagio,
+        depuracaoRegistrada()?.texturas?.['recurso:grapes:presente'] !== undefined, configDoMapa.tilePx)
+      ?? geometriaDaCanaJuvenilPintada(recurso.tipo, recurso.quantidade, estagio, arteJuvenilDaCana !== null, configDoMapa.tilePx)
+      ?? geometriaDaCultura(recurso.tipo, estagio, configDoMapa.tilePx);
     const arte = desenho?.como === 'textura'
-      ? texturaDoEstagioDaCultura(recurso.tipo, estagio, desenho.chave, chave => this.textures.exists(chave)) : null;
+      ? arteJuvenilDaCana ?? texturaDoEstagioDaCultura(recurso.tipo, estagio, desenho.chave, chave => this.textures.exists(chave)) : null;
     const emPe = (geometria.emPe || arte?.juvenil === true) && desenho?.como === 'textura';
     const atual = this.culturasEmPe.get(chave);
     if (emPe) {
@@ -2164,7 +2431,7 @@ export class WorldScene extends Phaser.Scene {
         const canto = gridToScreen(tileDeChave(chave), configDoMapa.tilePx, ESCALA_DO_MUNDO);
         const imagem = this.add.image(canto.x + geometria.peX, canto.y + geometria.peY, textura)
           .setOrigin(0.5, 1).setDisplaySize(geometria.largura, geometria.altura)
-          .setDepth(depthDeY(canto.y + geometria.peY));
+          .setDepth(depthDeY(canto.y + configDoMapa.tilePx));
         this.luz?.tingir(imagem, imagem.x, imagem.y, `cultura:${chave}`);
         this.culturasEmPe.set(chave, imagem);
       }
@@ -2683,6 +2950,28 @@ export class WorldScene extends Phaser.Scene {
     debug.camadasEmPx = camadasNoDebug;
     debug.sinaisDePausado = sinaisNoDebug;
     debug.caixasDesenhadas = this.caixasDesenhadas(estadoDoJogo, sprites, tilePx);
+    const alternativas = depuracaoRegistrada()?.predios ?? [];
+    if (alternativas.length > 0) {
+      debug.prediosAlternativos = Object.fromEntries(estadoDoJogo.predios.ordem.flatMap(id => {
+        const predio = estadoDoJogo.predios.porId[id], desenhado = this.desenhados.get(id);
+        const entrada = alternativas.find(e => e.id === predio?.tipo);
+        if (!entrada || !desenhado) return [];
+        const fontes = Object.fromEntries(Object.keys(entrada.estados).flatMap(estado => {
+          const chave = chaveDeTextura('predio', entrada.id, estado);
+          if (!this.textures.exists(chave)) return [];
+          const fonte = this.textures.get(chave).getSourceImage();
+          return [[estado, { arquivo: fonte instanceof HTMLImageElement ? fonte.src : null, tamanho: [fonte.width, fonte.height] as const }]];
+        }));
+        const imagens = desenhado.objeto.list.flatMap(o => o instanceof Phaser.GameObjects.Image ? [{
+          sombra: ehElipseDoAsset(o.getData('sombraDeContatoDesenhada')) ? o.getData('sombraDeContatoDesenhada') : null,
+          textura: o.texture.key, posicao: [o.x, o.y] as const, origem: [o.originX, o.originY] as const,
+          tamanho: [o.displayWidth, o.displayHeight] as const, escala: [o.scaleX, o.scaleY] as const,
+        }] : []);
+        const bandeira = this.panosDasBandeiras.get(id);
+        return [[id, { fontes, imagens, bandeira: bandeira ? [bandeira.mastro.x, bandeira.mastro.y + tilePx * 0.6] as const : null }]];
+      }));
+    }
+
   }
 
   /** F-ESC (c) — a caixa do sprite do predio completo, lida da IMAGEM que o container
@@ -2944,6 +3233,8 @@ export class WorldScene extends Phaser.Scene {
   ): Phaser.GameObjects.Image {
     const imagem = this.add.image(larguraPx / 2, alturaPx, chave);
     imagem.setOrigin(entrada.anchor[0], entrada.anchor[1]);
+    const sombra = depuracaoRegistrada()?.sombrasDePredio?.[entrada.id];
+    if (sombra && chave === chaveDeTextura('predio', entrada.id, 'completo')) imagem.setData('sombraDeContato', sombra);
     imagem.setScale(escalaDoSprite(entrada, REGRA_DE_ALTURA, configDoMapa.tilePx, larguraPx, REGRA_DE_LARGURA));
     return imagem;
   }

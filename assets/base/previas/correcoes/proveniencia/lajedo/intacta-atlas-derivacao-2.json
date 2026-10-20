@@ -1,0 +1,873 @@
+{
+  "source": "intacto-atlas-original-2.png",
+  "sourceSha256": "93c68dc51d748823fd529693e29415984517942aae6485c1be0959db25f0b853",
+  "scale": 0.6962025316455697,
+  "method": "Identifica16componentesopacosnativos/roteiapixelssemalterarRGBA;somenteescalauniformebiliner e registro rigido. Nao cria faces nem erosao.",
+  "sourceOpaque": 661992,
+  "labelsOpaque": 661992,
+  "parts": [
+    {
+      "slot": 0,
+      "tile": [
+        24,
+        26
+      ],
+      "source": {
+        "id": 3,
+        "area": 39944,
+        "x": 22,
+        "y": 101,
+        "w": 312,
+        "h": 209
+      },
+      "box": {
+        "x": 19,
+        "y": 170,
+        "w": 218,
+        "h": 145,
+        "foot": 314,
+        "area": 19369,
+        "edge": 0
+      },
+      "masterBox": {
+        "x": 39,
+        "y": 339,
+        "w": 434,
+        "h": 290,
+        "foot": 628,
+        "area": 77462,
+        "edge": 0
+      },
+      "sha256": "bf0c445415b13ca3486063da0da802e6ed392ca7e4ee0beee804d34ee0d4e54a",
+      "sha256Master": "9fd9494312b91d76a0f8cae191433a8c2be25e33192a626a7b97dd0bd49102bb"
+    },
+    {
+      "slot": 1,
+      "tile": [
+        23,
+        27
+      ],
+      "source": {
+        "id": 1,
+        "area": 39113,
+        "x": 331,
+        "y": 84,
+        "w": 294,
+        "h": 226
+      },
+      "box": {
+        "x": 26,
+        "y": 158,
+        "w": 204,
+        "h": 157,
+        "foot": 314,
+        "area": 18969,
+        "edge": 0
+      },
+      "masterBox": {
+        "x": 52,
+        "y": 315,
+        "w": 409,
+        "h": 314,
+        "foot": 628,
+        "area": 75857,
+        "edge": 0
+      },
+      "sha256": "bba300cfd4a00e629c568815510805060f88d8282d6b7b8a230c04fdd06dc94e",
+      "sha256Master": "db5ee36357176a74f64adfd02fae33f6e5498bc71f1c26a3b349aac9d06f6b8b"
+    },
+    {
+      "slot": 2,
+      "tile": [
+        24,
+        27
+      ],
+      "source": {
+        "id": 4,
+        "area": 39806,
+        "x": 634,
+        "y": 126,
+        "w": 299,
+        "h": 180
+      },
+      "box": {
+        "x": 24,
+        "y": 190,
+        "w": 208,
+        "h": 125,
+        "foot": 314,
+        "area": 19282,
+        "edge": 0
+      },
+      "masterBox": {
+        "x": 48,
+        "y": 378,
+        "w": 416,
+        "h": 251,
+        "foot": 628,
+        "area": 77146,
+        "edge": 0
+      },
+      "sha256": "a73a0e5321fe5141260a3083efd9f55621c67799931b58e884bd88c074fb08c2",
+      "sha256Master": "5d76c05bd89e6aa61d917251b1fd215c8ca1c25154759cbdcb2526edaa1dae1f"
+    },
+    {
+      "slot": 3,
+      "tile": [
+        25,
+        27
+      ],
+      "source": {
+        "id": 2,
+        "area": 39694,
+        "x": 947,
+        "y": 99,
+        "w": 288,
+        "h": 210
+      },
+      "box": {
+        "x": 28,
+        "y": 169,
+        "w": 200,
+        "h": 146,
+        "foot": 314,
+        "area": 19235,
+        "edge": 0
+      },
+      "masterBox": {
+        "x": 56,
+        "y": 337,
+        "w": 401,
+        "h": 292,
+        "foot": 628,
+        "area": 76957,
+        "edge": 0
+      },
+      "sha256": "57b0ec3cad0f928e3e63d98b7906ad3bbe70e82f60269d4e17e1d4268eea6346",
+      "sha256Master": "7fe54e09932957a0608c6e19b85e68e7b3071c11514f390cec52addda69a60d5"
+    },
+    {
+      "slot": 4,
+      "tile": [
+        22,
+        28
+      ],
+      "source": {
+        "id": 6,
+        "area": 43858,
+        "x": 6,
+        "y": 375,
+        "w": 308,
+        "h": 228
+      },
+      "box": {
+        "x": 21,
+        "y": 156,
+        "w": 214,
+        "h": 159,
+        "foot": 314,
+        "area": 21261,
+        "edge": 0
+      },
+      "masterBox": {
+        "x": 42,
+        "y": 311,
+        "w": 428,
+        "h": 318,
+        "foot": 628,
+        "area": 85012,
+        "edge": 0
+      },
+      "sha256": "9598158e4b6dd75a9672130c8904bce67f87adc73ad8b6fc5dff8cb89c8e3c90",
+      "sha256Master": "721d4d5d30580bee71815cd681aa33141e4017586ca14c79c61bd38c4da04596"
+    },
+    {
+      "slot": 5,
+      "tile": [
+        23,
+        28
+      ],
+      "source": {
+        "id": 5,
+        "area": 41865,
+        "x": 321,
+        "y": 374,
+        "w": 305,
+        "h": 213
+      },
+      "box": {
+        "x": 22,
+        "y": 167,
+        "w": 212,
+        "h": 148,
+        "foot": 314,
+        "area": 20303,
+        "edge": 0
+      },
+      "masterBox": {
+        "x": 44,
+        "y": 333,
+        "w": 424,
+        "h": 296,
+        "foot": 628,
+        "area": 81171,
+        "edge": 0
+      },
+      "sha256": "0ce15c613e23b99848b620ea642cb6442cd7b8b31ff367b9f18efab1a88b2649",
+      "sha256Master": "7aefae8f59f478bd9c2e2ac5d0854e8f545b4da0eeaa3e25bd6080b30e4b52c7"
+    },
+    {
+      "slot": 6,
+      "tile": [
+        24,
+        28
+      ],
+      "source": {
+        "id": 8,
+        "area": 44525,
+        "x": 629,
+        "y": 413,
+        "w": 315,
+        "h": 191
+      },
+      "box": {
+        "x": 19,
+        "y": 182,
+        "w": 219,
+        "h": 133,
+        "foot": 314,
+        "area": 21573,
+        "edge": 0
+      },
+      "masterBox": {
+        "x": 37,
+        "y": 363,
+        "w": 439,
+        "h": 266,
+        "foot": 628,
+        "area": 86313,
+        "edge": 0
+      },
+      "sha256": "b5d614a3ff7b49c33c5833a89e2424f1d60f477c546087138f0f6b426014dfac",
+      "sha256Master": "c106f966031ac55abab29ef7b9367b8b4740d6b869977c67b39c266c8d41efe2"
+    },
+    {
+      "slot": 7,
+      "tile": [
+        25,
+        28
+      ],
+      "source": {
+        "id": 7,
+        "area": 37750,
+        "x": 960,
+        "y": 389,
+        "w": 286,
+        "h": 201
+      },
+      "box": {
+        "x": 28,
+        "y": 175,
+        "w": 200,
+        "h": 140,
+        "foot": 314,
+        "area": 18297,
+        "edge": 0
+      },
+      "masterBox": {
+        "x": 56,
+        "y": 350,
+        "w": 400,
+        "h": 279,
+        "foot": 628,
+        "area": 73179,
+        "edge": 0
+      },
+      "sha256": "ef936a2bf1325382277a620b0119acdc7280ed550dc417ec12377bdd8edb1f70",
+      "sha256Master": "73ee5455074f71e903ea32fd9cf3ed0efa7fd0781c44ca0aa6ca806ba60e8c42"
+    },
+    {
+      "slot": 8,
+      "tile": [
+        26,
+        28
+      ],
+      "source": {
+        "id": 9,
+        "area": 41185,
+        "x": 10,
+        "y": 664,
+        "w": 300,
+        "h": 227
+      },
+      "box": {
+        "x": 24,
+        "y": 157,
+        "w": 208,
+        "h": 158,
+        "foot": 314,
+        "area": 19959,
+        "edge": 0
+      },
+      "masterBox": {
+        "x": 48,
+        "y": 312,
+        "w": 417,
+        "h": 317,
+        "foot": 628,
+        "area": 79820,
+        "edge": 0
+      },
+      "sha256": "f426346baecec2e9d487eaa91c6eaa7bcd45de1b5566eed024ad891902dd9b81",
+      "sha256Master": "37199746bf4eb704bf7a767f6e6d3a20a2b1ca651f474efb7d7b734807be70aa"
+    },
+    {
+      "slot": 9,
+      "tile": [
+        23,
+        29
+      ],
+      "source": {
+        "id": 11,
+        "area": 43243,
+        "x": 316,
+        "y": 688,
+        "w": 310,
+        "h": 205
+      },
+      "box": {
+        "x": 20,
+        "y": 172,
+        "w": 216,
+        "h": 143,
+        "foot": 314,
+        "area": 20965,
+        "edge": 0
+      },
+      "masterBox": {
+        "x": 40,
+        "y": 344,
+        "w": 432,
+        "h": 285,
+        "foot": 628,
+        "area": 83864,
+        "edge": 0
+      },
+      "sha256": "294791b3898fe10b87590f95df936d833f0cfe9ab7a364687460ae4693d33f6f",
+      "sha256Master": "fb016de4f87ac412b3f39f96a32ecf9fc352501163d0c99e5fd4c0f0589a7086"
+    },
+    {
+      "slot": 10,
+      "tile": [
+        24,
+        29
+      ],
+      "source": {
+        "id": 12,
+        "area": 41382,
+        "x": 632,
+        "y": 695,
+        "w": 306,
+        "h": 190
+      },
+      "box": {
+        "x": 21,
+        "y": 183,
+        "w": 214,
+        "h": 132,
+        "foot": 314,
+        "area": 20047,
+        "edge": 0
+      },
+      "masterBox": {
+        "x": 43,
+        "y": 364,
+        "w": 426,
+        "h": 265,
+        "foot": 628,
+        "area": 80192,
+        "edge": 0
+      },
+      "sha256": "7f4410cce14b25b5222d4ab19cc1ff5b069c401b1b234532cb36954fec9d22e6",
+      "sha256Master": "b73ae0a7d77b4c93647e341d8becf5d6005cfd85fd2da4d40d26e06aeed4fbff"
+    },
+    {
+      "slot": 11,
+      "tile": [
+        25,
+        29
+      ],
+      "source": {
+        "id": 10,
+        "area": 41364,
+        "x": 942,
+        "y": 672,
+        "w": 301,
+        "h": 214
+      },
+      "box": {
+        "x": 23,
+        "y": 166,
+        "w": 210,
+        "h": 149,
+        "foot": 314,
+        "area": 20053,
+        "edge": 0
+      },
+      "masterBox": {
+        "x": 46,
+        "y": 332,
+        "w": 419,
+        "h": 297,
+        "foot": 628,
+        "area": 80187,
+        "edge": 0
+      },
+      "sha256": "70fa1f2396b0ee582f6cbc3562d48a497152c5968cd35042db5b243cc5eff366",
+      "sha256Master": "f143fbd989b6b2b75ea04a8fa5e36c910088f3b99633a5c7c45dbb6b8e97f433"
+    },
+    {
+      "slot": 12,
+      "tile": [
+        24,
+        30
+      ],
+      "source": {
+        "id": 13,
+        "area": 42491,
+        "x": 13,
+        "y": 963,
+        "w": 299,
+        "h": 222
+      },
+      "box": {
+        "x": 24,
+        "y": 160,
+        "w": 208,
+        "h": 155,
+        "foot": 314,
+        "area": 20602,
+        "edge": 0
+      },
+      "masterBox": {
+        "x": 48,
+        "y": 319,
+        "w": 416,
+        "h": 310,
+        "foot": 628,
+        "area": 82390,
+        "edge": 0
+      },
+      "sha256": "8bcc6fbd24e37563c98c2140b9d85e6fa27411b655d49d4ab997b599c6d65148",
+      "sha256Master": "b967f6eaa0c2d8d3303b2487fa47adff2bf6ecf15b5fdb9b0d736cda547920fc"
+    }
+  ],
+  "registro": {
+    "gx": 24.5,
+    "gy": 31,
+    "density": 2,
+    "anchorX": 0.5,
+    "anchorY": 0.9583333333333334,
+    "tilePx": 64
+  },
+  "whole": {
+    "x": 21,
+    "y": 80,
+    "w": 723,
+    "h": 657,
+    "foot": 736,
+    "area": 219433,
+    "edge": 0
+  },
+  "coverage": {
+    "alfaMinimo": 128,
+    "ladoRaster": 128,
+    "totalTiles": 13,
+    "centrosCobertos": 13,
+    "centrosDescobertos": [],
+    "pixelsCobertos": 191298,
+    "pixelsDasCelulas": 212992,
+    "celulas": [
+      {
+        "gx": 24,
+        "gy": 26,
+        "x0": 320,
+        "y0": 96,
+        "centro": [
+          384,
+          160
+        ],
+        "alfaCentro": 252,
+        "centroCoberto": true,
+        "pixelsCobertos": 14583,
+        "pixelsDaCelula": 16384,
+        "fracaoCoberta": 0.89007568359375
+      },
+      {
+        "gx": 23,
+        "gy": 27,
+        "x0": 192,
+        "y0": 224,
+        "centro": [
+          256,
+          288
+        ],
+        "alfaCentro": 252,
+        "centroCoberto": true,
+        "pixelsCobertos": 13964,
+        "pixelsDaCelula": 16384,
+        "fracaoCoberta": 0.852294921875
+      },
+      {
+        "gx": 24,
+        "gy": 27,
+        "x0": 320,
+        "y0": 224,
+        "centro": [
+          384,
+          288
+        ],
+        "alfaCentro": 253,
+        "centroCoberto": true,
+        "pixelsCobertos": 14472,
+        "pixelsDaCelula": 16384,
+        "fracaoCoberta": 0.88330078125
+      },
+      {
+        "gx": 25,
+        "gy": 27,
+        "x0": 448,
+        "y0": 224,
+        "centro": [
+          512,
+          288
+        ],
+        "alfaCentro": 253,
+        "centroCoberto": true,
+        "pixelsCobertos": 14333,
+        "pixelsDaCelula": 16384,
+        "fracaoCoberta": 0.87481689453125
+      },
+      {
+        "gx": 22,
+        "gy": 28,
+        "x0": 64,
+        "y0": 352,
+        "centro": [
+          128,
+          416
+        ],
+        "alfaCentro": 253,
+        "centroCoberto": true,
+        "pixelsCobertos": 14518,
+        "pixelsDaCelula": 16384,
+        "fracaoCoberta": 0.8861083984375
+      },
+      {
+        "gx": 23,
+        "gy": 28,
+        "x0": 192,
+        "y0": 352,
+        "centro": [
+          256,
+          416
+        ],
+        "alfaCentro": 252,
+        "centroCoberto": true,
+        "pixelsCobertos": 14997,
+        "pixelsDaCelula": 16384,
+        "fracaoCoberta": 0.91534423828125
+      },
+      {
+        "gx": 24,
+        "gy": 28,
+        "x0": 320,
+        "y0": 352,
+        "centro": [
+          384,
+          416
+        ],
+        "alfaCentro": 252,
+        "centroCoberto": true,
+        "pixelsCobertos": 15355,
+        "pixelsDaCelula": 16384,
+        "fracaoCoberta": 0.93719482421875
+      },
+      {
+        "gx": 25,
+        "gy": 28,
+        "x0": 448,
+        "y0": 352,
+        "centro": [
+          512,
+          416
+        ],
+        "alfaCentro": 252,
+        "centroCoberto": true,
+        "pixelsCobertos": 14743,
+        "pixelsDaCelula": 16384,
+        "fracaoCoberta": 0.89984130859375
+      },
+      {
+        "gx": 26,
+        "gy": 28,
+        "x0": 576,
+        "y0": 352,
+        "centro": [
+          640,
+          416
+        ],
+        "alfaCentro": 253,
+        "centroCoberto": true,
+        "pixelsCobertos": 14818,
+        "pixelsDaCelula": 16384,
+        "fracaoCoberta": 0.9044189453125
+      },
+      {
+        "gx": 23,
+        "gy": 29,
+        "x0": 192,
+        "y0": 480,
+        "centro": [
+          256,
+          544
+        ],
+        "alfaCentro": 252,
+        "centroCoberto": true,
+        "pixelsCobertos": 15396,
+        "pixelsDaCelula": 16384,
+        "fracaoCoberta": 0.939697265625
+      },
+      {
+        "gx": 24,
+        "gy": 29,
+        "x0": 320,
+        "y0": 480,
+        "centro": [
+          384,
+          544
+        ],
+        "alfaCentro": 252,
+        "centroCoberto": true,
+        "pixelsCobertos": 15512,
+        "pixelsDaCelula": 16384,
+        "fracaoCoberta": 0.94677734375
+      },
+      {
+        "gx": 25,
+        "gy": 29,
+        "x0": 448,
+        "y0": 480,
+        "centro": [
+          512,
+          544
+        ],
+        "alfaCentro": 252,
+        "centroCoberto": true,
+        "pixelsCobertos": 14297,
+        "pixelsDaCelula": 16384,
+        "fracaoCoberta": 0.87261962890625
+      },
+      {
+        "gx": 24,
+        "gy": 30,
+        "x0": 320,
+        "y0": 608,
+        "centro": [
+          384,
+          672
+        ],
+        "alfaCentro": 252,
+        "centroCoberto": true,
+        "pixelsCobertos": 14310,
+        "pixelsDaCelula": 16384,
+        "fracaoCoberta": 0.8734130859375
+      }
+    ]
+  },
+  "zeros": [
+    {
+      "slot": 0,
+      "tile": [
+        24,
+        26
+      ],
+      "centros": 12,
+      "missing": [
+        [
+          24,
+          26
+        ]
+      ]
+    },
+    {
+      "slot": 1,
+      "tile": [
+        23,
+        27
+      ],
+      "centros": 12,
+      "missing": [
+        [
+          23,
+          27
+        ]
+      ]
+    },
+    {
+      "slot": 2,
+      "tile": [
+        24,
+        27
+      ],
+      "centros": 12,
+      "missing": [
+        [
+          24,
+          27
+        ]
+      ]
+    },
+    {
+      "slot": 3,
+      "tile": [
+        25,
+        27
+      ],
+      "centros": 12,
+      "missing": [
+        [
+          25,
+          27
+        ]
+      ]
+    },
+    {
+      "slot": 4,
+      "tile": [
+        22,
+        28
+      ],
+      "centros": 12,
+      "missing": [
+        [
+          22,
+          28
+        ]
+      ]
+    },
+    {
+      "slot": 5,
+      "tile": [
+        23,
+        28
+      ],
+      "centros": 12,
+      "missing": [
+        [
+          23,
+          28
+        ]
+      ]
+    },
+    {
+      "slot": 6,
+      "tile": [
+        24,
+        28
+      ],
+      "centros": 12,
+      "missing": [
+        [
+          24,
+          28
+        ]
+      ]
+    },
+    {
+      "slot": 7,
+      "tile": [
+        25,
+        28
+      ],
+      "centros": 12,
+      "missing": [
+        [
+          25,
+          28
+        ]
+      ]
+    },
+    {
+      "slot": 8,
+      "tile": [
+        26,
+        28
+      ],
+      "centros": 12,
+      "missing": [
+        [
+          26,
+          28
+        ]
+      ]
+    },
+    {
+      "slot": 9,
+      "tile": [
+        23,
+        29
+      ],
+      "centros": 12,
+      "missing": [
+        [
+          23,
+          29
+        ]
+      ]
+    },
+    {
+      "slot": 10,
+      "tile": [
+        24,
+        29
+      ],
+      "centros": 12,
+      "missing": [
+        [
+          24,
+          29
+        ]
+      ]
+    },
+    {
+      "slot": 11,
+      "tile": [
+        25,
+        29
+      ],
+      "centros": 12,
+      "missing": [
+        [
+          25,
+          29
+        ]
+      ]
+    },
+    {
+      "slot": 12,
+      "tile": [
+        24,
+        30
+      ],
+      "centros": 12,
+      "missing": [
+        [
+          24,
+          30
+        ]
+      ]
+    }
+  ],
+  "status": "Geometria apta;aparencia/juncoes nao aprovadas"
+}

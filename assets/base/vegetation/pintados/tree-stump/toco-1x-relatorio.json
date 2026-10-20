@@ -1,0 +1,21 @@
+{
+  "tamanho": [
+    64,
+    64
+  ],
+  "anchor": [
+    0.5,
+    1
+  ],
+  "caixa": {
+    "x": 19,
+    "y": 39,
+    "w": 23,
+    "h": 20,
+    "n": 261
+  },
+  "pe": 58,
+  "sha256Derivado": "a63dbaf6898010c31bbd5e1d96a90474a967f711c706abd34fe16f8e323526d3",
+  "fonte": "original-1.png",
+  "sha256Fonte": "bbfee6ac933249ae29741861af460f90612498b0ecd1016394dd1ab5513f2710"
+}

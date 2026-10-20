@@ -1,0 +1,15 @@
+{
+  "id": "recruit",
+  "usaChapeu": false,
+  "base": "base/units/pintados-bases/recruit/original.png",
+  "sha256": "ea7d32865aa6e31525889139c7ac4f465d7bd120ad280a7c9c7eeb0c6a59ecfe",
+  "derivado": "sprites/units/pintados-bases/recruit/base.png",
+  "sha256Derivado": "90f29dd179431086d00b6f9af92ec17b2aa15211eebb86e05265dcace168ae6f",
+  "atlasNormal": "sprites/units/recruit/recruit.json",
+  "sha256AtlasNormal": "720ec6abfe6c2963f301e4ab5fcf3adacd66fecf83815e8e6db22b25c6f36579",
+  "pngNormal": "sprites/units/recruit/recruit.png",
+  "sha256PngNormal": "21baaa53602896522fac768af64c2bf352d48f613eb2cdc535e85b730fe02ac8",
+  "aprovacao": "Operador em 2026-10-18; somente bases de repouso",
+  "origemExterna": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\2026-10-piloto-pintado\\identidades-aprendiz-20261018\\recruit\\original-1.png",
+  "tentativa": 1
+}

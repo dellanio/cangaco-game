@@ -1,0 +1,95 @@
+{
+  "id": "I-ARTE-LAJEDO-CINZA-ELEVADO",
+  "acceptance": "6a6e7fcd",
+  "experimental": true,
+  "aplicado": false,
+  "external": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\2026-10-piloto-pintado\\lajedo-cinza-elevado-20261019",
+  "limites": {
+    "bordaAlfa1Max": 0,
+    "fracaoCinzaMin": 0.8
+  },
+  "tentativas": [
+    {
+      "geracao": "exec-62edf275-749e-4b18-bed2-f28c515727b0",
+      "sha256": "d1a6709a9fcbee3e157f35c40ccbd09998f5c9b8bb223125fef6d6513a6d9630",
+      "arquivo": "original-1.png",
+      "medidas": {
+        "size": [
+          1024,
+          1536
+        ],
+        "alpha1": {
+          "x": 0,
+          "y": 39,
+          "w": 1013,
+          "h": 1473,
+          "foot": 1511,
+          "area": 869420,
+          "edge": 32
+        },
+        "alpha128": {
+          "x": 27,
+          "y": 69,
+          "w": 983,
+          "h": 1402,
+          "foot": 1470,
+          "area": 851184,
+          "edge": 0
+        },
+        "alpha250": {
+          "x": 31,
+          "y": 73,
+          "w": 976,
+          "h": 1397,
+          "foot": 1469,
+          "area": 837106,
+          "edge": 0
+        },
+        "greyFraction": 0.9997462358315006,
+        "orangeFraction": 0.0002525893343859847
+      },
+      "aptoFinal": false
+    },
+    {
+      "geracao": "exec-e6790ef9-71a2-4e91-ac49-b1d7edd1a6c0",
+      "sha256": "92f4647f4b61e1b189b9d8f02a3b0950d5de3cdbc62bc98d216972a034b41784",
+      "arquivo": "original-2.png",
+      "medidas": {
+        "size": [
+          1254,
+          1254
+        ],
+        "alpha1": {
+          "x": 0,
+          "y": 0,
+          "w": 1228,
+          "h": 1254,
+          "foot": 1253,
+          "area": 688673,
+          "edge": 49
+        },
+        "alpha128": {
+          "x": 85,
+          "y": 85,
+          "w": 1119,
+          "h": 1101,
+          "foot": 1185,
+          "area": 672556,
+          "edge": 0
+        },
+        "alpha250": {
+          "x": 86,
+          "y": 86,
+          "w": 1116,
+          "h": 1099,
+          "foot": 1184,
+          "area": 663623,
+          "edge": 0
+        },
+        "greyFraction": 0.9982811840203641,
+        "orangeFraction": 0.0017024604642587383
+      },
+      "aptoFinal": false
+    }
+  ]
+}

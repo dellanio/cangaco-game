@@ -151,6 +151,12 @@ export function violacoesDaCamadaViva(e: EntradaDeCamada, ctx: ContextoDasCamada
     return violacoesDosLacos(rotulo, e.estados, LACOS_DO_ANIMAL);
   }
   if (e.tipo === 'trabalho') {
+    if (e.id === 'tree_stump') {
+      const erros: string[] = [];
+      if (JSON.stringify(Object.keys(e.estados)) !== JSON.stringify(['toco_1'])) erros.push(rotulo + ': exige exatamente toco_1');
+      if (JSON.stringify(e.anchor) !== JSON.stringify([0.5, 1])) erros.push(rotulo + ': anchor deve ser [0.5,1]');
+      return erros;
+    }
     if (e.id === ID_DA_FUMACA) return violacoesDosLacos(rotulo, e.estados, LACOS_DA_FUMACA);
     if (e.id === ID_DO_OCIOSO) return violacoesDosLacos(rotulo, e.estados, LACOS_DO_OCIOSO);
     if (e.id === ID_DA_ESCOLA) return violacoesDosLacos(rotulo, e.estados, LACOS_DA_ESCOLA);

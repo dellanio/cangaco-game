@@ -8,6 +8,7 @@
 import { iniciarSeHouverWebgl } from './render/webgl';
 import { depuracaoDeUnidade, tiposDeDepuracao, chaveDoAtlas } from './render/animacao-de-unidade';
 import { registrarDepuracao } from './render/registro-de-depuracao';
+import { pilotoPintado } from './render/piloto-pintado-regra';
 import { abreNoMenu, escolhaDaUrl, estadoDaEscolha, estadoNovo, opcoesDeNivelNaTela, opcoesDePazNaTela } from './escolha-da-partida';
 import type { EscolhaDaPartida } from './escolha-da-partida';
 import { lerGavetas, lerUltimoSave } from './arquivo-da-partida';
@@ -170,10 +171,17 @@ function abrirMenu(): Promise<void> {
 // os dois `import()` saem como codigo morto, e as paginas de depuracao nao entram no `dist/`.
 void iniciarSeHouverWebgl(document, async () => {
   if (import.meta.env.DEV && depuracaoDeUnidade(window.location.search)) {
-    const modulo = await import('./render/depuracao-de-unidade');
+    const modulo = pilotoPintado(window.location.search)
+      ? await import('./render/civis-pintados-piloto')
+      : await import('./render/depuracao-de-unidade');
     const tipos = tiposDeDepuracao(window.location.search);
+    let extras = 'extras' in modulo && typeof modulo.extras === 'object' && modulo.extras !== null ? modulo.extras : {};
+    if (pilotoPintado(window.location.search) && new URLSearchParams(window.location.search).get('previaCorrecoes') === '1') {
+      extras = (await import('./render/previa-correcoes-pintadas-piloto')).comPrevia(extras);
+    }
     registrarDepuracao({ manifesto: { ...modulo.manifestoDeDepuracao,
       assets: modulo.manifestoDeDepuracao.assets.filter((a) => tipos.includes(a.id)) },
+      ...extras,
       atlas: modulo.atlasDeDepuracao,
       atlases: modulo.atlasesDeDepuracao.filter((a) => tipos.some((id) => a.chave === chaveDoAtlas(id))),
     });

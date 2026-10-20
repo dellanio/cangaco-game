@@ -73,5 +73,12 @@
   "copaQueBalanca": [
     "presente"
   ],
-  "_docCopaQueBalanca": "I-TELA-VENTO-SO-NA-COPA (pedido do operador, 2026-10-17): so a copa (as folhas, lidas da arte por src/render/copa-da-arvore.ts) gira com o vento, em volta da base dela; o tronco fica parado. So as especies desta lista tem copa que balanca: os cactos e a macambira sao rigidos, e a arvore seca nao tem folha."
+  "_docCopaQueBalanca": "I-TELA-VENTO-SO-NA-COPA (pedido do operador, 2026-10-17): so a copa (as folhas, lidas da arte por src/render/copa-da-arvore.ts) gira com o vento, em volta da base dela; o tronco fica parado. So as especies desta lista tem copa que balanca: os cactos e a macambira sao rigidos, e a arvore seca nao tem folha.",
+  "perlin": {
+    "semente": 193019,
+    "escalaEspacial": 12,
+    "periodoTicks": 65,
+    "intensidade": 0.38
+  },
+  "_docPerlin": "Ruido gradiente coerente: escala em tiles, periodo em ticks e mistura em [0,1]. Preserva amplitude por especie, tronco e propagacao da rajada."
 }

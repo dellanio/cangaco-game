@@ -1,0 +1,49 @@
+{
+  "versao": 1,
+  "assets": [
+    {
+      "id": "agua",
+      "tipo": "terreno",
+      "footprint": [
+        1,
+        1
+      ],
+      "tamanho": [
+        64,
+        64
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "estados": {
+        "padrao": "sprites/terrain/pintados/agua/padrao.png",
+        "v1": "sprites/terrain/pintados/agua/v1.png",
+        "v2": "sprites/terrain/pintados/agua/v2.png",
+        "v3": "sprites/terrain/pintados/agua/v3.png",
+        "borda-m0": "sprites/terrain/pintados/agua/borda-m0.png",
+        "borda-m1": "sprites/terrain/pintados/agua/borda-m1.png",
+        "borda-m2": "sprites/terrain/pintados/agua/borda-m2.png",
+        "borda-m3": "sprites/terrain/pintados/agua/borda-m3.png",
+        "borda-m4": "sprites/terrain/pintados/agua/borda-m4.png",
+        "borda-m5": "sprites/terrain/pintados/agua/borda-m5.png",
+        "borda-m6": "sprites/terrain/pintados/agua/borda-m6.png",
+        "borda-m7": "sprites/terrain/pintados/agua/borda-m7.png",
+        "borda-m8": "sprites/terrain/pintados/agua/borda-m8.png",
+        "borda-m9": "sprites/terrain/pintados/agua/borda-m9.png",
+        "borda-m10": "sprites/terrain/pintados/agua/borda-m10.png",
+        "borda-m11": "sprites/terrain/pintados/agua/borda-m11.png",
+        "borda-m12": "sprites/terrain/pintados/agua/borda-m12.png",
+        "borda-m13": "sprites/terrain/pintados/agua/borda-m13.png",
+        "borda-m14": "sprites/terrain/pintados/agua/borda-m14.png",
+        "borda-m15": "sprites/terrain/pintados/agua/borda-m15.png"
+      },
+      "licenca": "Arte original OpenAI gerada a pedido do operador em 2026-10-18; sem assets do jogo de 1998",
+      "origem": {
+        "base": "base/terrain/pintados/agua/agua-original-2.png",
+        "semente": null,
+        "nota": "Agua2/2 e margem seca1/2 aprovadas em revisao independente; origem da margem e hashes em data/agua-pintada-piloto.json. Exclusivo piloto DEV arte=pintada."
+      }
+    }
+  ]
+}

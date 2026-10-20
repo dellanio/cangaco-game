@@ -1,0 +1,49 @@
+{
+  "fonte": "madeira-original-1.png",
+  "sha256Fonte": "ecec9afc8844434b5f57b4b7bf8e558b08010c25a573ffa1fe8a7d6f2f6172c4",
+  "tamanhoFonte": [
+    1374,
+    1145
+  ],
+  "caixaFonte": {
+    "x": 80,
+    "y": 100,
+    "w": 1272,
+    "h": 1032
+  },
+  "derivados": [
+    {
+      "arquivo": "madeira.png",
+      "tamanho": [
+        192,
+        176
+      ],
+      "caixa": {
+        "x": 4,
+        "y": 23,
+        "w": 184,
+        "h": 149
+      },
+      "pe": 171,
+      "escala": 0.14406446540880502,
+      "sha256": "4f3fbf17f10ee78db2261f81c0d90a4aeec435ff2340424b63e91f50af163592"
+    },
+    {
+      "arquivo": "madeira-master-2x.png",
+      "tamanho": [
+        384,
+        352
+      ],
+      "caixa": {
+        "x": 8,
+        "y": 45,
+        "w": 368,
+        "h": 298
+      },
+      "pe": 342,
+      "escala": 0.2887185534591195,
+      "sha256": "065c2b9ac50413fa8e6875c45b0ae2ccdcf2450acd67a24dcd23a7ada77f6d5c"
+    }
+  ],
+  "origem": "escala uniforme bilinear com alfa premultiplicado e registro rigido; sem pintura, mascara ou deformacao por eixo"
+}

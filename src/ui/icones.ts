@@ -38,6 +38,7 @@ export function urlDoIconeDePredio(
 
 export function resolvedorDeIcones(
   icones: IconesDoManifesto | undefined, urls: Readonly<Record<string, string>>,
+  alternativas: Readonly<Record<string, string>> = {},
 ): ResolvedorDeIcone {
-  return (predio) => urlDoIconeDePredio(icones, urls, predio);
+  return (predio) => alternativas[predio] ?? urlDoIconeDePredio(icones, urls, predio);
 }

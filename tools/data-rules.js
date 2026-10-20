@@ -26,12 +26,23 @@ function validarBandeira(bandeira, erros) {
   }
 }
 
+// Parametros do ruido gradiente de tela; intensidade e fracao no vento e pixels na chuva.
+function validarPerlin(p, e, intensidadeMaxima) {
+  if (!p || !Number.isInteger(p.semente) || p.semente < 0 || p.semente > 0xffffffff ||
+    !Number.isFinite(p.escalaEspacial) || p.escalaEspacial <= 0 ||
+    !Number.isFinite(p.periodoTicks) || p.periodoTicks <= 0 ||
+    !Number.isFinite(p.intensidade) || p.intensidade < 0 || p.intensidade > intensidadeMaxima) {
+    e('perlin precisa de semente uint32, escalas positivas e intensidade em [0,'+intensidadeMaxima+']');
+  }
+}
+
 function validarVento(vento, erros, manifesto = manifestoDeAssets) {
   const e = (msg) => erros.push(`interface/vento: ${msg}`);
   if (!vento || typeof vento !== 'object' || Array.isArray(vento)) {
     e('data/vento.json precisa existir e ser objeto');
     return;
   }
+  validarPerlin(vento.perlin, e, 1);
   const estadosDeCrescimento = new Set(['muda', 'crescendo_1', 'crescendo_2']);
   const arvore = manifesto.assets.find((a) => a.tipo === 'vegetacao' && a.id === 'tree');
   const especies = Object.keys(arvore?.estados ?? {}).filter((estado) => !estadosDeCrescimento.has(estado));
@@ -236,6 +247,12 @@ function validarClimaVisual(config, erros) {
   }
   const ch = config.chuva || {};
   if (!Number.isInteger(ch.maximo) || ch.maximo < 0 || !(ch.comprimentoPx > 0) || !(ch.velocidadePxPorTick > 0) || !cor(ch.cor)) e('chuva precisa de maximo inteiro >= 0, comprimentoPx > 0, velocidadePxPorTick > 0 e cor');
+  validarPerlin(ch.perlin, e, Number.MAX_SAFE_INTEGER);
+  const a=ch.acabamento,m=a?.material;
+  const perfil=a?.perfilAlfa;
+  if(!m||!['larguraPx','alturaPx','superamostragem'].every(k=>Number.isInteger(m[k])&&m[k]>0)||!(Number.isFinite(m.nucleoPx)&&m.nucleoPx>0&&m.nucleoPx<m.larguraPx)||!(Number.isFinite(m.larguraCaudaRelativa)&&m.larguraCaudaRelativa>0&&m.larguraCaudaRelativa<=1))e('chuva.acabamento.material invalido');
+  if(!a||!Number.isFinite(a.variacao)||a.variacao<0||a.variacao>=1||!Array.isArray(a.camadas)||a.camadas.length!==3||a.camadas.some(c=>!c||!Number.isFinite(c.comprimento)||c.comprimento<=0||!Number.isFinite(c.larguraPx)||c.larguraPx<=0||!Number.isFinite(c.alfa)||c.alfa<=0||c.alfa>1))e('chuva.acabamento precisa de 3 camadas validas e variacao em [0,1)');
+  if(!Array.isArray(perfil)||perfil.length<2||perfil.some((p,i)=>!Array.isArray(p)||p.length!==2||!p.every(Number.isFinite)||p[0]<0||p[0]>1||p[1]<0||p[1]>1||(i>0&&p[0]<=perfil[i-1][0]))||perfil[0]?.[0]!==0||perfil[0]?.[1]!==0||perfil.at(-1)?.[0]!==1||perfil.at(-1)?.[1]!==0)e('chuva.acabamento.perfilAlfa precisa de extremos transparentes e posicoes crescentes');
   const ca = config.calor || {};
   if (!Number.isInteger(ca.maximo) || ca.maximo < 0 || !(ca.velocidadePxPorTick > 0) || !(ca.raioPx > 0) || !cor(ca.cor)) e('calor precisa de maximo inteiro >= 0, velocidadePxPorTick > 0, raioPx > 0 e cor');
 }

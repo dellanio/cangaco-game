@@ -1,0 +1,45 @@
+{
+  "assets": [
+    {
+      "id": "corn",
+      "licenca": "Arte original gerada para o projeto com OpenAI ImageGen em 2026-10-18",
+      "tipo": "recurso",
+      "anchor": [
+        0.5,
+        1
+      ],
+      "footprint": [
+        1,
+        1
+      ],
+      "tamanho": [
+        256,
+        256
+      ],
+      "estados": {
+        "muda": "sprites/resources/pintados/corn/juvenis/muda.png",
+        "semeado": "sprites/resources/pintados/corn/juvenis/semeado.png",
+        "verde": "sprites/resources/pintados/corn/juvenis/verde.png"
+      },
+      "origem": {
+        "base": "base/resources/pintados/corn/juvenis/semeado-original-1.png",
+        "estados": {
+          "muda": {
+            "geracao": "exec-dfa6c499-4083-4ef5-a229-a293c727f015",
+            "base": "base/resources/pintados/corn/juvenis/muda-original-2.png"
+          },
+          "semeado": {
+            "geracao": "exec-f84a14b9-db25-45d7-bcc9-8907a6384320",
+            "base": "base/resources/pintados/corn/juvenis/semeado-original-1.png"
+          },
+          "verde": {
+            "geracao": "exec-ac746e58-e4c9-4299-803a-75d029459a4a",
+            "base": "base/resources/pintados/corn/juvenis/verde-original-1.png"
+          }
+        },
+        "nota": "Tres idades juvenis, runtime4x/display64; adulta e manifesto normal preservados"
+      }
+    }
+  ],
+  "versao": 1
+}

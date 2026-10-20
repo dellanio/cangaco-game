@@ -1,0 +1,151 @@
+{
+  "_doc": "I-ARTE-CARGAS-PINTADAS: somente DEV arte=pintada. Geometria e numeros de desenho; sim nao le.",
+  "serf": {
+    "arquivo": "base/units/pintados-piloto/serf-sem-bolsa-original.png",
+    "sha256": "030bbdab90826f1675270a67a1f78899e54571a6e2b00851407fb32a8ab1decf",
+    "geracao": "exec-4f8cbd62-fe40-46d1-aee5-1a4a31a53a5a",
+    "linhas": [
+      [
+        449,
+        665
+      ],
+      [
+        688,
+        906
+      ]
+    ],
+    "sequencia": [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      1,
+      1
+    ],
+    "parado": [
+      0
+    ],
+    "pe": 90
+  },
+  "icones": {
+    "tamanho": 64,
+    "margem": 2,
+    "alfa": 128,
+    "minimoComponente": 24,
+    "raioDaBorda": 3,
+    "categorias": [
+      {
+        "id": "materiais",
+        "colunas": 4,
+        "linhas": 2,
+        "sha256": "cb6bd41a77ac81688cdfa349181f214d35c4033f883c5c58344effa1fa3d0c50",
+        "geracao": "exec-21e5cafa-344d-42da-9ecd-824166b956f7",
+        "ids": [
+          "tree_trunk",
+          "timber",
+          "stone",
+          "gold_ore",
+          "gold",
+          "coal",
+          "iron_ore",
+          "iron"
+        ]
+      },
+      {
+        "id": "alimentos",
+        "colunas": 4,
+        "linhas": 2,
+        "sha256": "8cb25ee1f18af382fc0f05760659de5430495734f2c593c258737a878f9194bf",
+        "geracao": "exec-65395891-9b0e-4034-87e6-24648afe4487",
+        "ids": [
+          "corn",
+          "flour",
+          "pigs",
+          "loaves",
+          "sausages",
+          "wine",
+          "fish",
+          "grapes"
+        ]
+      },
+      {
+        "id": "equipamentos",
+        "colunas": 4,
+        "linhas": 2,
+        "sha256": "e6b37b51ce3a38dde9fb4befe52ccc14ac4cce79ec968166150e3a4947558a74",
+        "geracao": "exec-80db6075-2a6d-4828-867d-4e3843bc0976",
+        "ids": [
+          "skins",
+          "leather",
+          "horses",
+          "leather_armor",
+          "iron_armor",
+          "wooden_shield",
+          "iron_shield"
+        ]
+      },
+      {
+        "id": "armas",
+        "colunas": 3,
+        "linhas": 2,
+        "sha256": "a9aec92dfdb33d42c31477ff14d07addd422adbc972121d5e64e8a63ccf0c569",
+        "geracao": "exec-d12e98d1-ae75-4d1d-a2d5-3ae7816d060b",
+        "ids": [
+          "hand_axe",
+          "sword",
+          "lance",
+          "pike",
+          "longbow",
+          "crossbow"
+        ]
+      }
+    ]
+  },
+  "cargaNasMaos": {
+    "tamanhoPx": 24,
+    "pontos": {
+      "s": {
+        "x": 0,
+        "y": -38,
+        "atras": false
+      },
+      "se": {
+        "x": 8,
+        "y": -37,
+        "atras": false
+      },
+      "l": {
+        "x": 15,
+        "y": -37,
+        "atras": false
+      },
+      "ne": {
+        "x": 10,
+        "y": -38,
+        "atras": true
+      },
+      "n": {
+        "x": 0,
+        "y": -39,
+        "atras": true
+      },
+      "so": {
+        "x": -8,
+        "y": -37,
+        "atras": false
+      },
+      "o": {
+        "x": -15,
+        "y": -37,
+        "atras": false
+      },
+      "no": {
+        "x": -10,
+        "y": -38,
+        "atras": true
+      }
+    }
+  }
+}

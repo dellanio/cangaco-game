@@ -1,0 +1,36 @@
+{
+  "estado": "inverno",
+  "fonte": "inverno-original-1.png",
+  "sha256": "09c20db5803801a6609365a10e5f87f46eeac4b973e071402466e804b2627cb2",
+  "canvasFonte": [
+    848,
+    1855
+  ],
+  "caixaFonte": {
+    "x": 134,
+    "y": 57,
+    "w": 597,
+    "h": 1733,
+    "n": 581060
+  },
+  "raizX": 450.10040411615216,
+  "escala": 0.06895556837853434,
+  "tamanho": [
+    192,
+    256
+  ],
+  "anchor": [
+    0.5,
+    1
+  ],
+  "pe": 251,
+  "caixa": {
+    "x": 75,
+    "y": 132,
+    "w": 40,
+    "h": 120,
+    "n": 2764
+  },
+  "sha256Derivado": "8a8d1e3e76de19b3bfe4b0de6fe1801f1a4a0368384771391279a86431678ca4",
+  "origem": "recorte,escala uniforme bilinear com alfa premultiplicado,registro rigido;nenhuma pintura por codigo"
+}

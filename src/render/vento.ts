@@ -1,5 +1,7 @@
+import {perlin2D, type ConfigDoPerlin} from './perlin';
 /** Vento de tela. O tempo vem exclusivamente do tick e da interpolacao do laco. */
 export interface DadosDoVento {
+  readonly perlin: ConfigDoPerlin;
   readonly direcao: { readonly x: number; readonly y: number };
   readonly forca: number;
   readonly amplitudeMaximaGraus: number;
@@ -23,6 +25,7 @@ export interface TransformacaoDoVento {
   readonly deslocamentoGraus: number;
   readonly rotacao: number;
   readonly intensidadeDaRajada: number;
+  readonly ruido: number;
 }
 
 export interface RetanguloDaVista {
@@ -99,7 +102,9 @@ export function transformacaoDoVento(
   const intensidadeDaRajada = posicaoDaRajada < dados.rajada.duracaoTicks
     ? 1 - Math.abs(posicaoDaRajada - meio) / meio : 0;
   const fase = faseDoTile(gx, gy) * Math.PI * 2;
-  const oscilacao = Math.sin((tempo / fatores.periodoTicks) * Math.PI * 2 + fase);
+  const p = dados.perlin;
+  const ruido = perlin2D(gx/p.escalaEspacial, gy/p.escalaEspacial+tempoLocal/p.periodoTicks, p.semente);
+  const oscilacao = (1-p.intensidade)*Math.sin((tempo / fatores.periodoTicks) * Math.PI * 2 + fase) + p.intensidade*ruido;
   // A parada so se mexe com a rajada, e so a fracao do dado: fora dela fica imovel.
   const empurrao = arvoreParada(dados, gx, gy)
     ? intensidadeDaRajada * dados.calmaria.rajadaNaParada : (1 + intensidadeDaRajada) / 2;
@@ -107,6 +112,6 @@ export function transformacaoDoVento(
     : dados.amplitudeMaximaGraus * fatores.amplitude * dados.forca * oscilacao * empurrao;
   return {
     xPe, yPe, origem: [0.5, 1], deslocamentoGraus,
-    rotacao: deslocamentoGraus * Math.PI / 180, intensidadeDaRajada,
+    rotacao: deslocamentoGraus * Math.PI / 180, intensidadeDaRajada, ruido,
   };
 }

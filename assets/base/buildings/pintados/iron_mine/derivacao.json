@@ -1,0 +1,49 @@
+{
+  "fonte": "completo-original-2.png",
+  "sha256Fonte": "1aabfe365218f47ec635501da97fb96918040b8c20f217898aa469ed93253198",
+  "tamanhoFonte": [
+    1374,
+    1145
+  ],
+  "caixaFonte": {
+    "x": 77,
+    "y": 106,
+    "w": 1268,
+    "h": 1025
+  },
+  "derivados": [
+    {
+      "arquivo": "completo.png",
+      "tamanho": [
+        192,
+        176
+      ],
+      "caixa": {
+        "x": 4,
+        "y": 23,
+        "w": 184,
+        "h": 149
+      },
+      "pe": 171,
+      "escala": 0.14461750788643532,
+      "sha256": "40c4cf73c002f6e29a57548b1eeb281f82b5c1b8c14f73e76e9815765cb51b69"
+    },
+    {
+      "arquivo": "completo-master-2x.png",
+      "tamanho": [
+        384,
+        352
+      ],
+      "caixa": {
+        "x": 8,
+        "y": 46,
+        "w": 368,
+        "h": 297
+      },
+      "pe": 342,
+      "escala": 0.28972791798107256,
+      "sha256": "e125b7316ad4652ef60c2ac636c17412b0c44da88aae384204b3e354920fb219"
+    }
+  ],
+  "origem": "escala uniforme bilinear com alfa premultiplicado e registro rigido; sem pintura, mascara ou deformacao por eixo"
+}

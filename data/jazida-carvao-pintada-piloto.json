@@ -1,0 +1,181 @@
+{
+  "estados": [
+    {
+      "relatorio": "base/buildings/pintados/coal_mine/derivacao.json",
+      "sha256Master": "718c495964a054d217b42d0bd219c28374b79f0c63bfd9800d73a9741be04d57",
+      "tamanhoFonte": [
+        1254,
+        1254
+      ],
+      "master": "base/buildings/pintados/coal_mine/completo-master-2x.png",
+      "sha256": "d9973e8da38f11c56ea9e04fc4ced2312bd5004d72190e91dcd65a0ecc54bbca",
+      "limite": 2,
+      "geracao": "exec-c116ed24-875b-4cfe-88db-6a2ee6cd7113",
+      "fonte": "base/buildings/pintados/coal_mine/completo-original-2.png",
+      "caixa": {
+        "x": 4,
+        "y": 24,
+        "w": 184,
+        "h": 148
+      },
+      "sha256Fonte": "6cc36b7d66a870bf722e74ad444d164198f6e62bc7bcf80ba546a92254b44ef8",
+      "estado": "completo",
+      "arquivo": "sprites/buildings/pintados/coal_mine/completo.png",
+      "tentativa": 2,
+      "caixaMaster": {
+        "x": 8,
+        "y": 47,
+        "w": 368,
+        "h": 296
+      }
+    },
+    {
+      "relatorio": "base/buildings/pintados/coal_mine/derivacao-madeira.json",
+      "sha256Master": "6a22faea9799d0b12c76732b7c79276f62aa877f0aefab4ebb8952961da5a5e4",
+      "tamanhoFonte": [
+        1254,
+        1254
+      ],
+      "master": "base/buildings/pintados/coal_mine/madeira-master-2x.png",
+      "sha256": "7d6fc1c5fc9e6792eeeb3c58799dc11eb9eee9967f6009c74aef40227c90b548",
+      "limite": 2,
+      "geracao": "exec-42394ba5-59b2-4628-9175-b0d017c14ac8",
+      "fonte": "base/buildings/pintados/coal_mine/madeira-original-1.png",
+      "caixa": {
+        "x": 4,
+        "y": 24,
+        "w": 184,
+        "h": 148
+      },
+      "sha256Fonte": "a1d9f16908b79c1370a0aececf95f8073d22be2b8881a317b5b8a36d3a933097",
+      "estado": "madeira",
+      "arquivo": "sprites/buildings/pintados/coal_mine/madeira.png",
+      "tentativa": 1,
+      "caixaMaster": {
+        "x": 8,
+        "y": 48,
+        "w": 368,
+        "h": 295
+      }
+    }
+  ],
+  "tamanho": [
+    192,
+    176
+  ],
+  "ancoras": {
+    "trabalho": {
+      "area": [
+        0.15625,
+        0.6363636363636364,
+        0.2708333333333333,
+        0.75
+      ]
+    },
+    "bandeira": [
+      0.46875,
+      0.19318181818181818
+    ],
+    "estoque": {
+      "entrada": [],
+      "saida": [
+        [
+          0.8072916666666666,
+          0.9090909090909091
+        ]
+      ]
+    }
+  },
+  "normal": {
+    "completo": {
+      "arquivo": "sprites/coal_mine/coal_mine_completo-D-20261002.png",
+      "sha256": "0c5627d73ff5f47f6297e1ad49bfe83c14b277978996bd74ae0a83589ecd92a0"
+    },
+    "madeira": {
+      "arquivo": "sprites/coal_mine/coal_mine_madeira-D-20261002.png",
+      "sha256": "606a404b52d672607a132e7523145234703be112cdb2449938f8659a12f4bdfd"
+    }
+  },
+  "porta": [
+    0.4166666666666667,
+    0.5909090909090909,
+    0.5572916666666666,
+    0.8693181818181818
+  ],
+  "iconeNormal": {
+    "arquivo": "sprites/coal_mine/icone.png",
+    "sha256": "3d780993533199a7f7dd6689863b551380acd39c3154de9b289b54a63b4f098f"
+  },
+  "master": [
+    384,
+    352
+  ],
+  "entradaNormal": {
+    "id": "coal_mine",
+    "tipo": "predio",
+    "footprint": [
+      3,
+      2
+    ],
+    "tamanho": [
+      192,
+      176
+    ],
+    "anchor": [
+      0.54062,
+      0.80862
+    ],
+    "estados": {
+      "completo": "sprites/coal_mine/coal_mine_completo-D-20261002.png",
+      "madeira": "sprites/coal_mine/coal_mine_madeira-D-20261002.png"
+    },
+    "licenca": "arte propria do projeto, geracao nativa autorizada pelo operador em 2026-10-02; aprovada pelo operador em 2026-10-02",
+    "origem": {
+      "base": "base/coal_mine/coal_mine-D-20261002-completo-master-2x.png",
+      "semente": null,
+      "nota": "Pianco D, par madeira/completo de geracao nativa; luz cdcfec5. Canvas <=1 lote nos dois eixos, footprint preservado, reducao uniforme 2x para 1x e alpha bleed. Registro externo D/coal_mine/rodada-2026-10-02/. Raw completo SHA256 3a2ce88fc651fc270254bf784a2420f1ad93e697a4317d636827b47b324ffa8b; madeira 1273391247c3e6e1d8d468771680166dbc29cb58af3be6905ed7d0b1d41446ed. Estoque segue ordem de data/production.json: {\"entrada\": [], \"saida\": [\"coal\"]}. Ancoras medidas nas folhas reduzidas, prova no render e homologacao pendentes. Ressalva por id coal_mine: completo/front/0: luz sul invertida (Δ=-19.7); madeira/front/0: luz sul invertida (Δ=-16.5). Aprovada pelo operador em 2026-10-02 apesar destas falhas de luz; regeneracao futura possivel. Master da madeira: base/coal_mine/coal_mine-D-20261002-madeira-master-2x.png."
+    },
+    "ancoras": {
+      "bandeira": [
+        0.5,
+        0.06818
+      ],
+      "estoque": {
+        "saida": [
+          [
+            0.86871,
+            0.77796
+          ]
+        ]
+      },
+      "trabalho": {
+        "area": [
+          0.41759,
+          0.50198,
+          0.6534,
+          0.73707
+        ]
+      }
+    }
+  },
+  "largura": 184,
+  "anchor": [
+    0.5,
+    0.9715909090909091
+  ],
+  "peMaster": 342,
+  "pe": 171,
+  "altura": [
+    128,
+    166
+  ],
+  "sombraDeContato": {
+    "ponto": [
+      96,
+      169
+    ],
+    "largura": 184,
+    "altura": 8,
+    "opacidade": 0.3
+  }
+}

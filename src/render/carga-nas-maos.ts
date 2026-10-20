@@ -15,7 +15,8 @@ export interface PontoDaCarga {
 
 export interface CargaNasMaos {
   readonly tamanhoPx: number;
-  readonly pontos: Readonly<Record<'n' | 'ne' | 'l' | 'se' | 's', PontoDaCarga>>;
+  readonly pontos: Readonly<Record<'n' | 'ne' | 'l' | 'se' | 's', PontoDaCarga>>
+    & Readonly<Partial<Record<Direcao, PontoDaCarga>>>;
 }
 
 const ESPELHO: Readonly<Record<string, 'ne' | 'l' | 'se'>> = { no: 'ne', o: 'l', so: 'se' };
@@ -30,6 +31,8 @@ export function cargaVaiNasMaos(animacao: string, comSprite: boolean): boolean {
 }
 
 export function pontoDaCargaNasMaos(direcao: Direcao, config: CargaNasMaos): PontoDaCarga {
+  const explicito = config.pontos[direcao];
+  if (explicito !== undefined) return explicito;
   const espelhada = ESPELHO[direcao];
   if (espelhada !== undefined) {
     const p = config.pontos[espelhada];

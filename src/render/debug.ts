@@ -1,3 +1,14 @@
+import type {DebugDaChuva} from './chuva-suave';
+import type { PreviaCorrecoesNoDebug } from './camada-previa-correcoes-pintadas';
+import type { ApoioSerraNoDebug } from './camada-apoio-geologico-serra';
+import type { ElipseDoAsset } from './sombra-do-asset';
+import type { SerraOesteNoDebug } from './camada-serra-oeste-pintada';
+import type { CarvaoNoChaoNoDebug } from './camada-carvao-pintado';
+export interface VegetacaoNoDebug {
+  readonly textura: string; readonly arquivo: string | null; readonly quantidade: number;
+  readonly resolucao: readonly [number, number]; readonly tamanhoNoMundo: readonly [number, number];
+  readonly escala: number; readonly pe: readonly [number, number]; readonly profundidade: number;
+}
 import type { AnelDaAgua } from './agua-peixe';
 /**
  * Contrato de depuracao publicado em `window` pela cena. Existe para o
@@ -239,8 +250,13 @@ export interface EstadoDebug {
   /** I-TELA-LENHADOR-CORTA-E-DERRUBA: o estado de cada arvore derrubada na tela (`caida-<N>` ou `toco`) e quantas cairam */
   arvoresNaTela: Readonly<Record<string, string>>;
   quedasDeArvore: number;
+  arvoresDerrubadasNaVista: Readonly<Record<string, VegetacaoNoDebug>>;
+  tocos: { readonly criacoes: number; readonly remocoes: number; readonly recalculos: number; readonly naVista: Readonly<Record<string, {
+    readonly textura: string; readonly arquivo: string | null; readonly sha256Esperado: string; readonly resolucao: number[];
+    readonly escala: number; readonly pe: number[]; readonly profundidade: number; readonly tamanhoNoMundo: number[]; readonly marcadorAlpha: number | null;
+  }>> };
   /** I-TELA-TERRENO-NATURAL: o chao natural deste mapa (ligado so nos mapas da lista) */
-  terrenoNatural: { readonly ativo: boolean; readonly amostrasDeAreia: number; readonly amostrasDeGrama: number; readonly tons: number };
+  terrenoNatural: { readonly ativo: boolean; readonly amostrasDeAreia: number; readonly amostrasDeGrama: number; readonly tons: number; readonly composicao: 'inativo'|'normal'|'continua-pintada'; readonly camadas: readonly { readonly material: string; readonly profundidade: number }[] };
   /** I-ARTE-MONTANHA-COM-VEIOS: quantos blocos de montanha a cena desenhou, e quantos com veio de ferro e de ouro */
   macico: { readonly blocos: number; readonly ferro: number; readonly ouro: number };
   /** I-TELA-OBRA-EM-ORDEM-DE-CONSTRUCAO: o passo desenhado de cada camada das obras em ordem de construcao */
@@ -257,6 +273,13 @@ export interface EstadoDebug {
    *  lida de volta da imagem desenhada (`displayWidth`/`displayHeight`), e a largura do
    *  lote. O roteiro confere `h <= teto x lote` com o teto que ele le do manifesto. */
   caixasDesenhadas: Readonly<Record<string, CaixaDesenhada>>;
+  /** Evidencia do piloto: propriedades dos objetos reais, sem recalcular o desenho. */
+  prediosAlternativos?: Readonly<Record<string, {
+    readonly fontes: Readonly<Record<string, { readonly arquivo: string | null; readonly tamanho: readonly [number, number] }>>;
+    readonly imagens: readonly { readonly sombra: ElipseDoAsset | null; readonly textura: string; readonly posicao: readonly [number, number]; readonly origem: readonly [number, number]; readonly tamanho: readonly [number, number]; readonly escala: readonly [number, number] }[];
+    readonly bandeira: readonly [number, number] | null;
+  }>>;
+
   /** F28b — quantas pedras de torre a cena desenhou desde que abriu, e a ultima. */
   pedrasDaTorre: number;
   ultimaPedra: { readonly predio: string; readonly alvo: { readonly gx: number; readonly gy: number }; readonly vitima: string } | null;
@@ -304,6 +327,8 @@ export interface EstadoDebug {
   recursosVisiveis: Readonly<Record<string, number>>;
   /** Tiles de chao da cana efetivamente desenhados na vista da camera. */
   chaoDaCanaDesenhado: number;
+  bordasDosRocados: { ativo:boolean;atlas:readonly number[];textura:string;montagens:number;tilesAlterados:number;camposIniciaisComSolo:number;codigosIniciaisPreservados:number;perfilN:readonly number[] };
+  coresDoChaoDaRoca: Readonly<Record<string, { readonly indice: number; readonly indiceAtlas: number; readonly mascara: number; readonly tint: number }>>;
   /** I-TELA-CHAO-DA-ROCA-DO-MILHO — o alfa no meio da celula do pousio e do esgotado na tira de recurso. */
   losangoNaTira: { readonly pousio: number; readonly esgotado: number } | null;
   /** Recursos examinados pelo chao da cana neste quadro; zero no quadro repetido. */
@@ -315,6 +340,10 @@ export interface EstadoDebug {
    *  ou `presente` sem a arte da mascara), lido de volta da imagem e nao recalculado.
    *  O roteiro confere contra a mascara que ele mesmo tira do conjunto de rochas. */
   lajedoDesenhado: Readonly<Record<string, string>>;
+  apoioSerraPintada: ApoioSerraNoDebug;
+  previaCorrecoesPintadas: PreviaCorrecoesNoDebug;
+  serraOestePintada: SerraOesteNoDebug & { readonly blocosAntigosNaRegiao: number; readonly fontesAntigasNaRegiao: readonly string[]; readonly marcadoresDeRecurso: Readonly<Record<string, number>> };
+  carvaoNoChaoPintado: CarvaoNoChaoNoDebug;
   fontesNaturais: { readonly recalculos: number; readonly repinturas: number; readonly tiles: Readonly<Record<string, { readonly tipo: string; readonly estado: string; readonly quantidade: number; readonly textura: string | null }>> };
   serra: { readonly recalculos: number; readonly repinturas: number; readonly trechos: Readonly<Record<string, {
     readonly volume: number; readonly mascara: number; readonly altura: number; readonly estado: string; readonly textura: string;
@@ -323,6 +352,9 @@ export interface EstadoDebug {
    *  a tira recebeu, ou `cor:<hex>` onde ficou o placeholder. Lida uma vez no `create`.
    *  O roteiro afirma que dois tipos nao dividem fonte. */
   texturaDoTerreno: Readonly<Record<string, readonly string[]>>;
+  aguaPintada: Readonly<Record<string, { readonly arquivo: string | null; readonly resolucao: readonly [number,number] }>>;
+  chaoAradoPintado: Readonly<Record<string, { readonly arquivo: string | null; readonly resolucao: readonly [number,number] }>>;
+  soloPintado: Readonly<Record<string, { readonly arquivo: string | null; readonly resolucao: readonly [number,number] }>>;
   /** F-TR — mascara N/L/S/O de cada tile de transicao dentro da vista, por familia
    *  (`agua`, `areia-grama`, `rocha-grama`), lida de volta das camadas de borda como
    *  `terrenoVisivel`. O roteiro recalcula do mapa e compara. */
@@ -333,6 +365,10 @@ export interface EstadoDebug {
   /** BUG-W — o estagio que cada tile de CULTURA com relogio desenha agora (o que tem
    *  `semeadoEm`); o tile do mapa, sem relogio, nao entra. O roteiro le daqui. */
   estagiosDasCulturas: Readonly<Record<string, EstagioDaCultura>>;
+  canaJuvenilPintadaNaVista: Readonly<Record<string, { readonly textura: string; readonly arquivo: string | null; readonly resolucao: readonly [number,number]; readonly tamanho: readonly [number,number]; readonly posicao: readonly [number,number]; readonly apoio: readonly [number,number]; readonly depth: number; readonly escala: readonly [number,number]; readonly filtroLinear: boolean }>>;
+  milhoJuvenilPintadoNaVista: Readonly<Record<string, { readonly textura: string; readonly arquivo: string | null; readonly resolucao: readonly [number,number]; readonly tamanho: readonly [number,number]; readonly posicao: readonly [number,number]; readonly apoio: readonly [number,number]; readonly depth: number; readonly escala: readonly [number,number]; readonly filtroLinear: boolean }>>;
+  canaMaduraPintadaNaVista: Readonly<Record<string, { readonly arquivo: string | null; readonly resolucao: readonly [number,number]; readonly tamanho: readonly [number,number]; readonly posicao: readonly [number,number]; readonly apoio: readonly [number,number]; readonly depth: number; readonly escala: readonly [number,number]; readonly filtroLinear: boolean }>>;
+  milhoPintadoNaVista: Readonly<Record<string, { readonly arquivo: string | null; readonly resolucao: readonly [number,number]; readonly tamanho: readonly [number,number]; readonly posicao: readonly [number,number]; readonly apoio: readonly [number,number]; readonly depth: number; readonly escala: readonly [number,number]; readonly filtroLinear: boolean }>>;
   arteDasCulturas: Readonly<Record<string, {
     readonly fonte: 'png' | 'fallback'; readonly textura: string | null;
     readonly largura: number; readonly altura: number;
@@ -349,6 +385,7 @@ export interface EstadoDebug {
   };
   /** F-SPR — quantos sprites de vegetacao a cena tem de pe agora (mapa inteiro). */
   vegetacaoRenderizada: number;
+  vegetacaoNaVista: Readonly<Record<string, VegetacaoNoDebug>>;
   caatinga: { readonly normal: number; readonly seca: number; readonly degrau: number; readonly recalculos: number; readonly repinturas: number };
   enfeitesNaVista: number;
   /** I-TELA-ENFEITES-EM-SITIOS: quantos de cada enfeite a cena desenhou, por id */
@@ -363,7 +400,7 @@ export interface EstadoDebug {
   vegetacaoBalancando: number;
   /** Tick em que cada arvore da vista recebeu a ultima rotacao. */
   ticksDaVegetacaoNaVista: Readonly<Record<string, number>>;
-  arvoresDoVentoNaVista: Readonly<Record<string, { readonly especie: string; readonly anguloGraus: number; readonly rotacaoDoTronco?: number; readonly copa?: boolean }>>;
+  arvoresDoVentoNaVista: Readonly<Record<string, { readonly especie: string; readonly anguloGraus: number; readonly ruido: number; readonly rotacaoDoTronco?: number; readonly copa?: boolean }>>;
   custo: CustoDoQuadro;
   zerarCusto: () => void;
   /** F-TELA-NEVOA — os tiles que a textura da nevoa deixou visiveis, esmaecidos e escuros, do
@@ -387,6 +424,8 @@ export interface EstadoDebug {
   pedraNoCanteiroNoEstado: number;
   /** A previa do arrasto de estrada em curso, ou null. `custo` e a pedra que o
    *  trecho custaria; `valida` e o que `canPlaceRoad` respondeu. */
+  gradeDaFerramenta: { readonly modo: string; readonly pintado: boolean; readonly alfa: number; readonly visivel: boolean };
+  /** Previa local do arrasto; o custo e a pedra que o trecho custaria. */
   previaDeEstrada: PreviaDeEstrada | null;
   /** F18i — quantos tiles de CANTEIRO DE CAMPO a cena tem desenhados agora: terra
    *  que o jogador marcou e o laborer ainda nao arou. */
@@ -412,6 +451,7 @@ export interface EstadoDebug {
   padre: { readonly aneis: number; readonly abencoados: number; readonly fachos: number; readonly claroes: number } | null;
   /** I-TELA-CLIMA-VISUAL — o que a camada do clima desenhou no ultimo quadro: a estacao, o veu e quantas
    *  gotas e particulas de calor. */
+  qualidadeDaChuva: DebugDaChuva | null;
   clima: { readonly estacao: string | null; readonly veu: { readonly cor: string; readonly alfa: number } | null; readonly gotas: number; readonly calor: number;
     readonly limites: { readonly x: number; readonly y: number; readonly largura: number; readonly altura: number };
     readonly vista: { readonly x: number; readonly y: number; readonly largura: number; readonly altura: number };
@@ -520,7 +560,9 @@ export function publicarEstadoDebug(relogio: RelogioVisivel): EstadoDebug {
     cordasDoCanteiro: 0,
     arvoresNaTela: {},
     quedasDeArvore: 0,
-    terrenoNatural: { ativo: false, amostrasDeAreia: 0, amostrasDeGrama: 0, tons: 0 },
+    arvoresDerrubadasNaVista: {},
+    tocos: { criacoes: 0, remocoes: 0, recalculos: 0, naVista: {} },
+    terrenoNatural: { ativo: false, amostrasDeAreia: 0, amostrasDeGrama: 0, tons: 0, composicao: 'inativo', camadas: [] },
     macico: { blocos: 0, ferro: 0, ouro: 0 },
     passosDasObrasEmOrdem: {},
     modoAdmin: false,
@@ -549,20 +591,34 @@ export function publicarEstadoDebug(relogio: RelogioVisivel): EstadoDebug {
     particulasCalculadasNesteQuadro: 0,
     recursosVisiveis: {},
     chaoDaCanaDesenhado: 0,
+    coresDoChaoDaRoca: {},
+    bordasDosRocados: {ativo:false,atlas:[],textura:"",montagens:0,tilesAlterados:0,camposIniciaisComSolo:0,codigosIniciaisPreservados:0,perfilN:[]},
     losangoNaTira: null,
     recursosVarridosPeloChao: 0,
     mascarasDoLajedo: {},
     lajedoDesenhado: {},
-    fontesNaturais: { recalculos: 0, repinturas: 0, tiles: {} },
+    apoioSerraPintada: { ativo: false, composicoes: 0, repinturas: 0, pixels: 0, rasterSha256: null, erro: null, solo: null, saia: null, materiais: [], indicesOriginais: {}, alfasOriginais: {} },
+    previaCorrecoesPintadas: { ativo: false, legadosVisiveis:0, leituras:0, repinturas:0, imagens:[], limites:[] },
+    serraOestePintada: { ativo: false, leituras: 0, recomposicoes: 0, repinturas: 0, tilesCobertos: [], corpo: null, veios: [], blocosAntigosNaRegiao: 0, fontesAntigasNaRegiao: [], marcadoresDeRecurso: {} },
+    carvaoNoChaoPintado: { ativo: false, leituras: 0, recomposicoes: 0, repinturas: 0, tiles: 0, componentes: 0, profundidade: 0, materiais: [], trechos: [] },
+  fontesNaturais: { recalculos: 0, repinturas: 0, tiles: {} },
     serra: { recalculos: 0, repinturas: 0, trechos: {} },
     texturaDoTerreno: {},
+    aguaPintada: {},
+    soloPintado: {},
+    chaoAradoPintado: {},
     transicoesVisiveis: {},
     crescimentoDasArvores: {},
     estagiosDasCulturas: {},
     arteDasCulturas: {},
+    canaMaduraPintadaNaVista: {},
+    milhoPintadoNaVista: {},
+    canaJuvenilPintadaNaVista: {},
+    milhoJuvenilPintadoNaVista: {},
     detalhesDoTerrenoPorTipo: {},
     arteDasCamadas: { terreno: [], recurso: [], vegetacao: [] },
     vegetacaoRenderizada: 0,
+    vegetacaoNaVista: {},
     caatinga: { normal: 0, seca: 0, degrau: -1, recalculos: 0, repinturas: 0 },
     enfeitesNaVista: 0,
     enfeitesPorTipo: {},
@@ -577,12 +633,14 @@ export function publicarEstadoDebug(relogio: RelogioVisivel): EstadoDebug {
     zerarCusto: () => { estado.custo = custoZerado(); },
     nevoa: null,
     clima: null,
+    qualidadeDaChuva: null,
     padre: null,
     ligarVento: () => undefined,
     estradasRenderizadas: 0,
     estradasPlanejadasRenderizadas: 0,
     estagiosDaRuaEmObra: {},
     pedraNoCanteiroNoEstado: 0,
+    gradeDaFerramenta: { modo: 'nenhum', pintado: false, alfa: 0, visivel: false },
     previaDeEstrada: null,
     camposPlanejadosRenderizados: 0,
     camposProntosNoEstado: 0,

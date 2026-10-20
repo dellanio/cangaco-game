@@ -1,0 +1,15 @@
+{
+  "id": "blacksmith",
+  "usaChapeu": false,
+  "base": "base/units/pintados-bases/blacksmith/original.png",
+  "sha256": "79f83398baf50f519b9d431d7b1063c3fca77e5bbed47bad169a30cbde6e4791",
+  "derivado": "sprites/units/pintados-bases/blacksmith/base.png",
+  "sha256Derivado": "9f17dd6a02100004408634f28092857949a2cd11c5625cb03e34df97f696a4a9",
+  "atlasNormal": "sprites/units/blacksmith/blacksmith.json",
+  "sha256AtlasNormal": "0576a4ee9a68f2a8c42ba5db1fc80a7aa7019b5986654cfc11d7eb449c1ccc6f",
+  "pngNormal": "sprites/units/blacksmith/blacksmith.png",
+  "sha256PngNormal": "4696cbb64cbcc42fd9c04e88dcae3806b89dc079d1d4bf142c791936f04c2807",
+  "aprovacao": "Operador em 2026-10-18; somente bases de repouso",
+  "origemExterna": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\2026-10-piloto-pintado\\identidades-ferreiro-20261018\\blacksmith\\original-1.png",
+  "tentativa": 1
+}
