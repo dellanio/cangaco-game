@@ -1,0 +1,25 @@
+{
+  "tamanho": [
+    384,
+    512
+  ],
+  "anchor": [
+    0.5,
+    1
+  ],
+  "pe": 500,
+  "limiar": 128,
+  "regiaoDaRaizInferior": 0.1,
+  "estados": {
+    "inverno": {
+      "altura": 124,
+      "larguraMax": 224,
+      "fonte": "../inverno-original.png"
+    },
+    "seca": {
+      "altura": 124,
+      "larguraMax": 224,
+      "fonte": "../seca-original.png"
+    }
+  }
+}

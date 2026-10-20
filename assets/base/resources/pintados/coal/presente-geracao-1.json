@@ -1,0 +1,10 @@
+{
+  "geracao": "exec-70194b80-77ea-400f-afc6-10659ee2cd0c",
+  "aceite": "2308f353",
+  "estado": "presente",
+  "tentativa": 1,
+  "limite": 2,
+  "prompt": "Use case: stylized-concept. Production material texture for an ORIGINAL hand-painted Brazilian sertao RTS. Create ONE SQUARE perfectly top-down ORTHOGRAPHIC diffuse ALBEDO texture of a flat exposed COAL DEPOSIT GROUND, abundant/full state. It covers several metres of walkable ground, NOT a heap or mountain. Broad continuous charcoal-black/dark umber dusty compact earth containing many small broken angular coal shards embedded almost flush in the surface. Shards sparse enough to expose dark dusty earth between them, varied thin jagged faceted shapes, NO rounded cobblestones. Fine matte natural brushwork, irregular clustered microdetails distributed over the WHOLE image, no focal object or central mound, no large boulder. Coal facets graphite-gray with muted warm brown-gray dust in cracks; readable as coal and distinct from ordinary brown earth but NO silver glitter, white highlights, wet sheen or crystalline jewels. Three restrained material values. Tiny fragments approximately 0.5 to 2 percent image width, occasional slightly larger ones up to 3 percent, nothing huge. A single expansive uniform material, small local natural variation. SEAMLESS TILEABLE on BOTH axes: matching material distribution and colors at opposite edges, feature density uniform at edges/corners, no dark border or center vignette. No cast shadows or side lighting; overcast diffuse material capture, zero overall shading gradient; fine local crevice occlusion only. Fully OPAQUE edge to edge, no alpha, no background, no island outline, no border, no grid, no relief ridge, no soil clods towering above ground, no vegetation, no person, tool, mine building, letter, watermark, screen UI, pixel art or image frame. Painterly high-quality natural surface, not a photograph or polished 3D render. Square canvas.",
+  "status": "pendente derivacao e revisao",
+  "sha256": "f60bb8bb51e9540faf95747b5e7cab881ca7ebeaf53386e51ffb74cea78a03f5"
+}

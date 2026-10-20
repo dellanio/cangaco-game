@@ -1,0 +1,44 @@
+{
+  "versao": 1,
+  "assets": [
+    {
+      "id": "tree",
+      "tipo": "vegetacao",
+      "footprint": [
+        1,
+        1
+      ],
+      "tamanho": [
+        192,
+        256
+      ],
+      "anchor": [
+        0.5,
+        1
+      ],
+      "estados": {
+        "presente": "sprites/vegetation/pintados/tree/inverno.png",
+        "umbuzeiro": "sprites/vegetation/pintados/arvore-seca/inverno.png",
+        "mandacaru": "sprites/vegetation/pintados/mandacaru/inverno.png",
+        "facheiro": "sprites/vegetation/pintados/facheiro/inverno.png",
+        "xique-xique": "sprites/vegetation/pintados/xique-xique/inverno.png",
+        "macambira": "sprites/vegetation/pintados/macambira/inverno.png",
+        "seca": "sprites/vegetation/pintados/tree/seca.png",
+        "seca:mandacaru": "sprites/vegetation/pintados/mandacaru/seca.png",
+        "seca:xique-xique": "sprites/vegetation/pintados/xique-xique/seca.png",
+        "seca:facheiro": "sprites/vegetation/pintados/facheiro/seca.png",
+        "seca:macambira": "sprites/vegetation/pintados/macambira/seca.png",
+        "seca:umbuzeiro": "sprites/vegetation/pintados/arvore-seca/seca.png",
+        "muda": "sprites/vegetation/pintados/tree/muda.png",
+        "crescendo_1": "sprites/vegetation/pintados/tree/crescendo_1.png",
+        "crescendo_2": "sprites/vegetation/pintados/tree/crescendo_2.png"
+      },
+      "licenca": "Arte original OpenAI gerada a pedido do operador em2026-10-18;somente piloto pintado",
+      "origem": {
+        "base": "base/vegetation/pintados/tree/inverno-original.png",
+        "semente": null,
+        "nota": "Todos15estados de tree com arte pintada:juazeiro adulto/juvenil,mandacaru,facheiro,xique-xique,macambira e slotumbuzeiro=arvoreseca. Os15PNGs/caminhos normais preservados."
+      }
+    }
+  ]
+}

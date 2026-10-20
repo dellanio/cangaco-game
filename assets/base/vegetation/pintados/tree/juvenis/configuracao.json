@@ -1,0 +1,36 @@
+{
+  "tamanho": [
+    192,
+    256
+  ],
+  "anchor": [
+    0.5,
+    1
+  ],
+  "pe": 250,
+  "limiar": 128,
+  "estados": {
+    "muda": {
+      "altura": 60,
+      "larguraMax": 64,
+      "fonte": "muda-original.png",
+      "tentativa": 2,
+      "geracao": "exec-e50c572c-9432-484b-a3d0-8d7e9499bd54"
+    },
+    "crescendo_1": {
+      "altura": 110,
+      "larguraMax": 112,
+      "fonte": "crescendo_1-original.png",
+      "tentativa": 1,
+      "geracao": "exec-3add1cc7-1135-4276-a929-669bc91873a9"
+    },
+    "crescendo_2": {
+      "altura": 160,
+      "larguraMax": 156,
+      "fonte": "crescendo_2-original.png",
+      "tentativa": 1,
+      "geracao": "exec-ae32bcb6-0f28-465e-bb85-1e7c04aee294"
+    }
+  },
+  "regiaoDaRaizInferior": 0.1
+}

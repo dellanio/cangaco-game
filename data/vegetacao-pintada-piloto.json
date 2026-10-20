@@ -1,0 +1,93 @@
+{
+  "entrada": "tree",
+  "tamanho": [
+    192,
+    256
+  ],
+  "anchor": [
+    0.5,
+    1
+  ],
+  "pe": 250,
+  "altura": 200,
+  "larguraMax": 182,
+  "limiar": 128,
+  "estados": {
+    "presente": {
+      "base": "base/vegetation/pintados/tree/inverno-original.png",
+      "arquivo": "sprites/vegetation/pintados/tree/inverno.png",
+      "sha256": "e9ea8d9fbc9717c680779e2bab3aa63f95eaebfc5b493c77a2dd2c53e11e2420",
+      "sha256Derivado": "8d6e41339f7e76c21ca03fff21db2434ffd7dcaf5589d5ef91d369a9b4ba5ee8",
+      "geracao": "exec-b102a47c-0f05-4b7d-8b55-2880ec73fb8d"
+    },
+    "seca": {
+      "base": "base/vegetation/pintados/tree/seca-original.png",
+      "arquivo": "sprites/vegetation/pintados/tree/seca.png",
+      "sha256": "c91c4399543ad2bae8074f8c12aade3bdda86a814be37bc6967272cdf58c7209",
+      "sha256Derivado": "0e8dca058b23b173a4908411faac1fcf2dbf9b73a78ea30f42a025941f58a00f",
+      "geracao": "exec-8e048bb9-3ee2-490d-a4c1-aea9a7fd4575"
+    }
+  },
+  "normais": {
+    "presente": {
+      "arquivo": "sprites/vegetation/tree-D-double.png",
+      "sha256": "a8cd74d7e7db0f9a15fdf42cc4346bbc74d9962a2788d8c392138369424c8296"
+    },
+    "umbuzeiro": {
+      "arquivo": "sprites/vegetation/arvore-seca-double-frame.png",
+      "sha256": "dc4b2f6bd29eb2bb163709becd2ddd4ea812db82bd589179a5bc7024e3a71753"
+    },
+    "mandacaru": {
+      "arquivo": "sprites/vegetation/mandacaru-double-frame.png",
+      "sha256": "48d122306e2721ae69e069289c8c3ca1917754e6fe5a796837fc4fd6a79d8c46"
+    },
+    "facheiro": {
+      "arquivo": "sprites/vegetation/facheiro-double-frame.png",
+      "sha256": "7dce7ca5737fa5f2b379bcd014680483a95dd579fbd300438121453511d914c7"
+    },
+    "xique-xique": {
+      "arquivo": "sprites/vegetation/xique-xique-double-frame.png",
+      "sha256": "959dbecca32f1e5b1525488a6a757b0914e2f507726b4e137831aa37a31a8768"
+    },
+    "macambira": {
+      "arquivo": "sprites/vegetation/macambira-double-frame.png",
+      "sha256": "a84827b6f0a57608662f2917246ce3862aebc68ac2884980703657bc99cdef70"
+    },
+    "seca": {
+      "arquivo": "sprites/vegetation/tree-seca-20261008.png",
+      "sha256": "b92f00ac7fb40815a15ffb34e9243a9db2a4572fe15e19a7a90bf4c082d01d57"
+    },
+    "seca:mandacaru": {
+      "arquivo": "sprites/vegetation/mandacaru-seca-20261008.png",
+      "sha256": "72fab4b61a0d814116851806f41871cf2c26094092d135b29313f1d8d0753350"
+    },
+    "seca:xique-xique": {
+      "arquivo": "sprites/vegetation/xique-xique-seca-20261008.png",
+      "sha256": "66a55e1ba1500e746339f98ae2fd991685c62971f44a10e96cab3237412e33cb"
+    },
+    "seca:facheiro": {
+      "arquivo": "sprites/vegetation/facheiro-seca-20261008.png",
+      "sha256": "3ab73a79e26f9154325c4cc608329156549b034a1b3968d214c123191200fe60"
+    },
+    "seca:macambira": {
+      "arquivo": "sprites/vegetation/macambira-seca-20261008.png",
+      "sha256": "24ef072275ba6b77acf1f2e9bd52d37c46205378adfcdcf026f3d5b10bd1390b"
+    },
+    "seca:umbuzeiro": {
+      "arquivo": "sprites/vegetation/arvore-seca-seca-20261008.png",
+      "sha256": "8119815a48aa37fb67f8956b010b2934186a28e6405b07affdec819f582186dd"
+    },
+    "muda": {
+      "arquivo": "sprites/vegetation/tree-muda-20261012.png",
+      "sha256": "70c8f54e7773dbf951c9f1d4c5fdfd52c4f7df3daa2e01025237ec44f55833a6"
+    },
+    "crescendo_1": {
+      "arquivo": "sprites/vegetation/tree-crescendo_1-20261012.png",
+      "sha256": "fa7f13b5e4f6f90209f7f7de61ccfc7ceb1fa9127ec38d23ad1879fc5113929c"
+    },
+    "crescendo_2": {
+      "arquivo": "sprites/vegetation/tree-crescendo_2-20261012.png",
+      "sha256": "0552e1cca79897d77e3b9942ee4ab5547846fc83a83e9f124bfb516adf241fb1"
+    }
+  }
+}

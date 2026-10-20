@@ -1,0 +1,12 @@
+{
+  "_doc": "I-TELA-BALAO-DE-PENSAMENTO (pedido do operador, 2026-10-05). O balao sobre a cabeca do morador que vai a algum lugar, como o TKMUnitThought do KaM (src/common/KM_Defaults.pas:710: comer, casa, construir, pedra, madeira). No KaM ele fica aceso a tarefa inteira; aqui ele aparece de vez em quando no caminho: aceso `duracaoTicks` a cada `intervaloTicks`, com uma fase por unidade derivada do id, para nao piscarem todos juntos. So render; a sim nao le. `alturaEmLados` e `ladoDoIconeEmLados` sao em lados da unidade, como o marcador de fome (1,75). `iconeDeComer` e a mercadoria cujo icone o balao de comer mostra.",
+  "intervaloTicks": 80,
+  "duracaoTicks": 25,
+  "alturaEmLados": 2.4,
+  "ladoDoIconeEmLados": 0.6,
+  "iconeDeComer": "loaves",
+  "_docObra": "I-TELA-BALAO-COM-MARTELO (2026-10-06): o balao de obra mostra o martelo da aba Construir (`iconeDeObra`, caminho em assets/), batendo: gira `amplitudeGraus` em torno do cabo, subindo devagar e descendo rapido, a cada `periodoTicks`, na fase da unidade. I-TELA-BALAO-TRANSPARENTE: `opacidade` e a do balao inteiro (0,9 = 10 % de transparencia).",
+  "iconeDeObra": "sprites/ui/tab-construir-premium.png",
+  "martelo": { "amplitudeGraus": 40, "periodoTicks": 6 },
+  "opacidade": 0.9
+}

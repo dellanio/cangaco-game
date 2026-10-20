@@ -1,0 +1,60 @@
+{
+  "pe": 248,
+  "tamanho": [
+    256,
+    256
+  ],
+  "tamanhoLogico": [
+    64,
+    64
+  ],
+  "master": [
+    512,
+    512
+  ],
+  "anchor": [
+    0.5,
+    1
+  ],
+  "densidade": 4,
+  "estados": [
+    {
+      "relatorio": "base/resources/pintados/grapes/juvenis/semeado-relatorio.json",
+      "estado": "semeado",
+      "altura": 40,
+      "geracao": "exec-9908a9f1-c695-46d2-abd6-23c6572ec433",
+      "sha256Fonte": "d575259a78e6d38adf98da9f63bfb98ac9c8c0ddb83d7658f59d24028f3eb6c6",
+      "sha256Master": "62b5f5957411ef55b338883ea1da6095ffecf2430cbd869e622ed7fc35765183",
+      "fonte": "base/resources/pintados/grapes/juvenis/semeado-original-1.png",
+      "arquivo": "sprites/resources/pintados/grapes/juvenis/semeado.png",
+      "arquivoMaster": "base/resources/pintados/grapes/juvenis/semeado-master-2x.png",
+      "sha256": "22749d4c31a2a97558792184e2c4b9cc66bce8c91e6f7b74cc699608183bac49"
+    },
+    {
+      "relatorio": "base/resources/pintados/grapes/juvenis/muda-relatorio.json",
+      "estado": "muda",
+      "altura": 96,
+      "geracao": "exec-fa729486-a360-42dd-a689-1519381bbb56",
+      "sha256Fonte": "f51c2caffb59e79830c701f9db8bbacb4b6cc11b9a9551eaf596ead6d9d0ff1b",
+      "sha256Master": "73a456c40c0040735fd33e0dbfc94f08351c0a15d3208a3de9fa8864c46596bd",
+      "fonte": "base/resources/pintados/grapes/juvenis/muda-original-2.png",
+      "arquivo": "sprites/resources/pintados/grapes/juvenis/muda.png",
+      "arquivoMaster": "base/resources/pintados/grapes/juvenis/muda-master-2x.png",
+      "sha256": "a0bcf1ae466d629de761f86bd68314f26e40288cef66d468345b944c70b4fd23"
+    },
+    {
+      "relatorio": "base/resources/pintados/grapes/juvenis/verde-relatorio.json",
+      "estado": "verde",
+      "altura": 176,
+      "geracao": "exec-bdcbd812-f5fe-4b59-9f3e-8e3735c69ea3",
+      "sha256Fonte": "5fdfa97ac05c163dbfceb40c37155812cd3cdc40aaffef32e332bf54b262a281",
+      "sha256Master": "0729474ef106472fa123290677f883e7fbc9742f8a6ec16b96d54f9d34877a46",
+      "fonte": "base/resources/pintados/grapes/juvenis/verde-original-1.png",
+      "arquivo": "sprites/resources/pintados/grapes/juvenis/verde.png",
+      "arquivoMaster": "base/resources/pintados/grapes/juvenis/verde-master-2x.png",
+      "sha256": "3e286b12f5f475a5c6de59f3992352d64cfd2b6ea82c937bc22080a0ed6a0ba3"
+    }
+  ],
+  "limiar": 128,
+  "tileBase": 64
+}

@@ -1,0 +1,15 @@
+{
+  "id": "fisherman",
+  "usaChapeu": false,
+  "base": "base/units/pintados-bases/fisherman/original.png",
+  "sha256": "f9b11082ee982367fe8f3cccbdbd787852f7aa6f18109b2b0a3bd858983f9fbb",
+  "derivado": "sprites/units/pintados-bases/fisherman/base.png",
+  "sha256Derivado": "02d475b189864cdd42bdc1159159066695876084cc0a4a186919801f9470f59b",
+  "atlasNormal": "sprites/units/fisherman/fisherman.json",
+  "sha256AtlasNormal": "e825c20fe8b0bc7dba306c233070a71e0ac476c89be477e6b85de1bea6d78375",
+  "pngNormal": "sprites/units/fisherman/fisherman.png",
+  "sha256PngNormal": "20614f0e8fb7930534646c9b617ec4d8f8feea2ba797d4177d6a90d7e736ad7a",
+  "aprovacao": "Operador em 2026-10-18; somente bases de repouso",
+  "origemExterna": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\2026-10-piloto-pintado\\identidades-20261018\\fisherman\\original-1.png",
+  "tentativa": 1
+}

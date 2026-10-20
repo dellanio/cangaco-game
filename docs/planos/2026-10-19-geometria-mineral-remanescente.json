@@ -1,0 +1,213 @@
+{
+  "data": "2026-10-19",
+  "fonte": "data/maps/sertao-128.json",
+  "sha256": "31f18292291ed1bff2770a7073f5602cc4475e68a5a95c1105d75a99ef0a0a14",
+  "metodo": "componentes cardinais reais de montanha;sem alterar mapa ou recurso",
+  "components": [
+    {
+      "tiles": 39,
+      "bounds": [
+        8,
+        32,
+        6,
+        7
+      ],
+      "gold": [
+        [
+          13,
+          37
+        ],
+        [
+          13,
+          38
+        ]
+      ],
+      "iron": [
+        [
+          13,
+          35
+        ],
+        [
+          13,
+          36
+        ]
+      ]
+    },
+    {
+      "tiles": 6,
+      "bounds": [
+        57,
+        82,
+        3,
+        2
+      ],
+      "gold": [
+        [
+          57,
+          82
+        ],
+        [
+          58,
+          82
+        ],
+        [
+          59,
+          82
+        ],
+        [
+          57,
+          83
+        ],
+        [
+          58,
+          83
+        ],
+        [
+          59,
+          83
+        ]
+      ],
+      "iron": []
+    },
+    {
+      "tiles": 6,
+      "bounds": [
+        63,
+        84,
+        3,
+        2
+      ],
+      "gold": [],
+      "iron": [
+        [
+          63,
+          84
+        ],
+        [
+          64,
+          84
+        ],
+        [
+          65,
+          84
+        ],
+        [
+          63,
+          85
+        ],
+        [
+          64,
+          85
+        ],
+        [
+          65,
+          85
+        ]
+      ]
+    },
+    {
+      "tiles": 453,
+      "bounds": [
+        88,
+        84,
+        32,
+        36
+      ],
+      "gold": [],
+      "iron": [
+        [
+          88,
+          87
+        ],
+        [
+          88,
+          86
+        ],
+        [
+          88,
+          85
+        ],
+        [
+          88,
+          84
+        ],
+        [
+          88,
+          88
+        ],
+        [
+          89,
+          84
+        ],
+        [
+          88,
+          89
+        ],
+        [
+          90,
+          84
+        ],
+        [
+          88,
+          90
+        ],
+        [
+          91,
+          84
+        ]
+      ]
+    }
+  ],
+  "outside": {
+    "gold_ore": [
+      {
+        "gx": 93,
+        "gy": 98,
+        "terreno": "rocha"
+      },
+      {
+        "gx": 90,
+        "gy": 97,
+        "terreno": "rocha"
+      },
+      {
+        "gx": 89,
+        "gy": 97,
+        "terreno": "rocha"
+      },
+      {
+        "gx": 88,
+        "gy": 96,
+        "terreno": "rocha"
+      },
+      {
+        "gx": 87,
+        "gy": 96,
+        "terreno": "rocha"
+      }
+    ],
+    "iron_ore": [
+      {
+        "gx": 112,
+        "gy": 100,
+        "terreno": "rocha"
+      },
+      {
+        "gx": 111,
+        "gy": 99,
+        "terreno": "rocha"
+      },
+      {
+        "gx": 108,
+        "gy": 98,
+        "terreno": "rocha"
+      },
+      {
+        "gx": 109,
+        "gy": 98,
+        "terreno": "rocha"
+      }
+    ]
+  },
+  "limite": "Auditoria de geometria;nao e arte entregue nem garante contato fisico do garimpo"
+}

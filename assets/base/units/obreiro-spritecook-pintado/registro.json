@@ -1,0 +1,158 @@
+{
+  "item": "TESTE-SPRITECOOK-BUILDER-PINTADO",
+  "data": "2026-10-19",
+  "fonte": "SpriteCook (plugin spritecook@spritecook), modo detalhado pintado a mao (pixel=false); imagens gpt-image-2, animacao frame-engine-v1.1",
+  "motivo": "o builder em pixel art nao era o estilo do jogo (pintado a mao); o primeiro pintado saiu parecido com o serf (base_v1_parecida_com_serf.png, descartada). Prompt descreve o obreiro em pixel art: capacete de couro, torso nu musculoso, avental e tiras de couro, bolsa de ferramentas, munhequeiras, botas, martelo (a pedido do operador, no lugar da picareta).",
+  "referencia": {
+    "asset_id": "1e9b4ba4-1fac-48a6-b60a-145e44fcf9ef",
+    "nota": "obreiro em pixel art enviado antes, so como referencia de proporcao"
+  },
+  "base": {
+    "arquivo": "base.png",
+    "asset_id": "b3d063f4-e420-4e4b-87d0-f465ae438a02",
+    "edit_asset_id": "0070e0b6-57d2-43a0-95bf-12787410e6a0",
+    "nota": "base_v2.png (0070e0b6) tinha picareta; base.png tem martelo"
+  },
+  "vistas_em_pe": {
+    "n": {
+      "arquivo": "prep_n.png",
+      "asset_id": "24ea8cf8-a508-4ecb-8299-61d5941136ca"
+    },
+    "l": {
+      "arquivo": "prep_e.png",
+      "asset_id": "39dad158-faa2-4e8d-ab0e-de406298f956"
+    },
+    "se": {
+      "arquivo": "prep_se.png",
+      "asset_id": "59add2f4-8616-4219-a32f-96424e7ab791"
+    },
+    "ne": {
+      "arquivo": "prep_ne.png",
+      "asset_id": "325e2665-9934-481f-98ca-e3846eadbc3e"
+    }
+  },
+  "animacoes": {
+    "andar_s": {
+      "arquivo": "walk_s.png",
+      "asset_id": "a0d66427-bc97-47d4-a19a-b2d82728b877",
+      "job": "189e0f7e-5fac-49a7-a51e-f1f5696bee17",
+      "creditos": 20,
+      "nota": "terceira geracao: dois passos completos por laco, joelho levantando; antes: walk_s_v1_pernas_abertas.png (28c7feb3) e walk_s_v2_passo_estreito.png (0078266d)"
+    },
+    "andar_n": {
+      "arquivo": "walk_n.png",
+      "asset_id": "cc2a7d76-5448-4cab-820f-fe6d7a676d98",
+      "job": "7c2d1188-3dc7-40bc-aa99-c240f4a35066"
+    },
+    "andar_l": {
+      "arquivo": "walk_e.png",
+      "asset_id": "d30dae8f-1156-43c8-ac21-05e1e7544266",
+      "job": "468d8fc7-4702-43fb-b971-61c2c73c5faa"
+    },
+    "andar_se": {
+      "arquivo": "walk_se.png",
+      "asset_id": "ca32f9aa-6b0e-49aa-9985-9633e3602a7d",
+      "job": "e814d855-c70b-4df2-9afb-e445eac7a3ef"
+    },
+    "andar_ne": {
+      "arquivo": "walk_ne.png",
+      "asset_id": "24d28f31-14ad-4194-9c5c-b3f5ac830ba0",
+      "job": "192957f7-26ef-402c-9db1-ff523d524323"
+    },
+    "martelar_s": {
+      "arquivo": "martelar_s.png",
+      "asset_id": "783104de-d76a-480b-901f-fb0e6033abf9",
+      "job_prefixo": "01634de0",
+      "creditos": 20
+    },
+    "martelar_n": {
+      "arquivo": "martelar_n.png",
+      "asset_id": "41068173-e7c3-4a8d-9ee8-d944e6da07a8",
+      "job_prefixo": "75ca2e1a",
+      "creditos": 20
+    },
+    "martelar_l": {
+      "arquivo": "martelar_l.png",
+      "asset_id": "bf4bcdf0-d57b-4660-b24f-02a5f6926a48",
+      "job_prefixo": "cba630ab",
+      "creditos": 20
+    },
+    "martelar_se": {
+      "arquivo": "martelar_se.png",
+      "asset_id": "38a55491-05c7-4f00-992d-7374c31a9176",
+      "job_prefixo": "3d28ae1c",
+      "creditos": 20
+    },
+    "martelar_ne": {
+      "arquivo": "martelar_ne.png",
+      "asset_id": "91cc12d8-f115-4a01-9e7b-0ae04ed80d44",
+      "job_prefixo": "6ffcc2d0",
+      "creditos": 20
+    },
+    "assentar_s": {
+      "arquivo": "assentar_s.png",
+      "asset_id": "dccebc6d-6252-4f3e-900e-c192cd8e57bb",
+      "job_prefixo": "1c6b0ae5",
+      "creditos": 20
+    },
+    "assentar_n": {
+      "arquivo": "assentar_n.png",
+      "asset_id": "0c4609e2-77d9-4960-9e4d-e5995da329b5",
+      "job_prefixo": "82f0a003",
+      "creditos": 20
+    },
+    "assentar_l": {
+      "arquivo": "assentar_l.png",
+      "asset_id": "fdcefc20-c50d-43ed-ac77-9e50871280b3",
+      "job_prefixo": "aca7fe72",
+      "creditos": 20
+    },
+    "assentar_se": {
+      "arquivo": "assentar_se.png",
+      "asset_id": "7ca975b2-9ad0-4dda-8e26-6b3ea30f05ab",
+      "job_prefixo": "9927a69d",
+      "creditos": 20
+    },
+    "assentar_ne": {
+      "arquivo": "assentar_ne.png",
+      "asset_id": "db898245-d911-4c4b-b2c5-3abe795bf9c8",
+      "job_prefixo": "ecb1177b",
+      "creditos": 20
+    },
+    "arar_s": {
+      "arquivo": "arar_s.png",
+      "asset_id": "0b2e49d4-51a6-4d13-8915-c17c1506fe63",
+      "job_prefixo": "7ee60031",
+      "creditos": 20
+    },
+    "arar_n": {
+      "arquivo": "arar_n.png",
+      "asset_id": "be4217c9-21af-4e94-8fe9-7074f3cb9343",
+      "job_prefixo": "bb97f9f1",
+      "creditos": 20
+    },
+    "arar_l": {
+      "arquivo": "arar_l.png",
+      "asset_id": "e2eadec1-2b3c-4217-a02b-fd6b0080a7a5",
+      "job_prefixo": "b5417004",
+      "creditos": 20
+    },
+    "arar_se": {
+      "arquivo": "arar_se.png",
+      "asset_id": "ff63db31-43cf-4ad9-940a-12119fd7db10",
+      "job_prefixo": "0b69ae18",
+      "creditos": 20
+    },
+    "arar_ne": {
+      "arquivo": "arar_ne.png",
+      "asset_id": "57114f07-698c-4b24-9b8c-4998a9c8a629",
+      "job_prefixo": "73ca9c92",
+      "creditos": 20
+    }
+  },
+  "creditos_gastos_nesta_etapa": 501,
+  "saldo_depois": 8,
+  "montagem": "tools/laborer-pintado.py: andar 8 quadros e parado 4, 5 direcoes, altura 82 px, pe em y=91, SEM esticar no eixo x (o serf esticado virava folha de papel).",
+  "pendente": "trabalhar e morrer continuam do obreiro antigo (pixel art; o jogo usa martelar, assentar e arar por tarefa); oeste, sudoeste e noroeste espelham. O serf ainda esta esbelto.",
+  "ajustes": "altura 86 px (+5%); bonus de altura de 4% nas diagonais e 7% no perfil; nitidez 130% raio 0,8"
+}

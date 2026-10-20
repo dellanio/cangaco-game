@@ -1,0 +1,51 @@
+{
+  "estado": "semeado",
+  "fonte": "semeado-original-1.png",
+  "sha256": "d575259a78e6d38adf98da9f63bfb98ac9c8c0ddb83d7658f59d24028f3eb6c6",
+  "canvasFonte": [
+    1662,
+    946
+  ],
+  "caixaFonte": {
+    "x": 59,
+    "y": 90,
+    "w": 1557,
+    "h": 772,
+    "n": 223272
+  },
+  "raizX": 865.3098723975822,
+  "escala": 0.051003886010362695,
+  "tamanho": [
+    256,
+    256
+  ],
+  "anchor": [
+    0.5,
+    1
+  ],
+  "pe": 248,
+  "caixa": {
+    "x": 88,
+    "y": 209,
+    "w": 79,
+    "h": 40,
+    "n": 577
+  },
+  "master": {
+    "tamanho": [
+      512,
+      512
+    ],
+    "caixa": {
+      "x": 173,
+      "y": 417,
+      "w": 161,
+      "h": 80,
+      "n": 2383
+    },
+    "escala": 0.05173251295336788,
+    "sha256": "62b5f5957411ef55b338883ea1da6095ffecf2430cbd869e622ed7fc35765183"
+  },
+  "sha256Derivado": "22749d4c31a2a97558792184e2c4b9cc66bce8c91e6f7b74cc699608183bac49",
+  "origem": "recorte,escala uniforme bilinear com alfa premultiplicado,registro rigido;nenhuma pintura por codigo"
+}

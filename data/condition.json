@@ -1,0 +1,22 @@
+{
+  "_doc": "Condicao de 0 a 100. Drena linearmente. Duracoes em minutos na escala 1.0; o carregador divide por escalas.economia.",
+  "escala": "economia",
+  "duracaoCondicaoCheia_min_base": { "civil": 40, "militar": 60 },
+  "duracaoEfetiva_min_escala2": { "civil": 20, "militar": 30 },
+  "avisoDaTropaComFome": {
+    "_doc": "I-COMIDA-AVISO-DA-TROPA-COM-FOME. O evento troop-hungry sai quando a tropa de um lado entra em alerta de fome (limiares.alertaVisual) e, enquanto dura, a cada lembrete. KaM: TIME_BETWEEN_MESSAGES = 4 min (src/common/KM_Defaults.pas:390). 480 s na escala 1.0 = 240 s com economia 2.0, os 4 min do KaM. O som e o jornal sao da tela.",
+    "lembrete_segundos_base": 480
+  },
+  "limiares": { "alertaVisual": 0.35, "civilVaiComer": 0.50, "morte": 0.0 },
+  "restauracaoPorComida": { "wine": 0.30, "loaves": 0.40, "fish": 0.50, "sausages": 0.60 },
+  "regraCivil": "Precisa de pelo menos 2 comidas DIFERENTES para chegar a 100%.",
+  "regraMilitar": "Enche com 1 item qualquer. Nao vai ao Inn; serf leva comida no comando Feed.",
+  "militar": {
+    "pedeComidaAbaixoDe": 0.55,
+    "iaDrena": true,
+    "_docIaDrena": "C-IA-02c (plano em docs/planos/2026-09-29-C-IA-02c-tirar-o-andaime-L8.md): o ANDAIME L8 saiu. Ele existia (C-COMIDA-01c, decisao L8 do operador, 2026-09-28) porque a IA nao tinha armazem, comida e serf, e a tropa dela morreria de fome sem remedio. Desde a C-IA-02a ela tem a cadeia do pao, e a IA alimenta posicao e sobra (systems/ia.ts). Com false, o militar de um lado com `state.ia` volta a nao drenar; a chave ficou (PARA REVISAO: apagar a chave e o ramo de condicao.ts e limpeza que o operador pode pedir).",
+    "_doc": "C-COMIDA-01 (fome militar com o Feed). No comando Feed, cada militar do grupo so PEDE comida se a condicao estiver abaixo desta fracao da cheia e ele ainda nao tiver pedido. KaM: TROOPS_FEED_MAX = 0.55 (common/KM_Defaults.pas:373), TKMUnitWarrior.OrderFood (units/KM_UnitWarrior.pas:290-296). Fracao, sem escala. A IA alimenta a tropa abaixo de `limiares.civilVaiComer` (decisao do operador, 2026-09-29: o mesmo limiar do civil, e nao os 6/45 do KaM); a regra de dado exige civilVaiComer < pedeComidaAbaixoDe."
+  },
+  "inn": { "estoquePorTipoDeComida": 5, "segundosComendoPorComida_base": 11.6, "_docComendo": "I-COMIDA-REFEICAO-COM-TEMPO (pedido do operador, 2026-10-15): quanto tempo o civil fica comendo por comida, como no KaM: SetActionLockedStay(29*4, uaEat) por comida, 116 ticks de 100 ms (src/units/tasks/KM_UnitTaskGoEat.pas:139). Na escala economia 2, 5,8 s por comida.", "_doc": "Nao ha teto de assentos: quantos comem ao mesmo tempo e quantas refeicoes a gaveta garante (refeicoesGarantidas, sim/bodega.ts; emenda da F20b, 2026-09-30). A refeicao durava um tick (D6); desde a I-COMIDA-REFEICAO-COM-TEMPO ela dura, e o teto de assentos (o KaM tem 6, src/houses/KM_HouseInn.pas:11) e pergunta em aberto no PROGRESS." },
+  "populacao": { "limite": null, "_doc": "Nao existe limite de populacao. A comida e o limite." }
+}

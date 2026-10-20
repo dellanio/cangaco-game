@@ -1,0 +1,36 @@
+{
+  "tamanho": [
+    64,
+    96
+  ],
+  "anchor": [
+    0.5,
+    1
+  ],
+  "pe": 90,
+  "limiar": 128,
+  "direcoes": [
+    "s",
+    "so",
+    "o",
+    "no",
+    "n",
+    "ne",
+    "l",
+    "se"
+  ],
+  "unidades": [
+    {
+      "id": "metallurgist",
+      "usaChapeu": false,
+      "base": "base/units/pintados-bases/metallurgist/original.png",
+      "sha256": "f223563004f7b91ae67454757cc3492ed9d6c0419fab1c2f37d659b06d4b6157",
+      "derivado": "sprites/units/pintados-bases/metallurgist/base.png",
+      "sha256Derivado": "e3995a8681baf8725b5c4feea85faa5bd4cb5f513415dc18171e2e65f5285fa1",
+      "atlasNormal": "sprites/units/metallurgist/metallurgist.json",
+      "sha256AtlasNormal": "f19e2e527473ff36da0ea664ceab432bedab21cda8726fd4c1205799eba0444b",
+      "pngNormal": "sprites/units/metallurgist/metallurgist.png",
+      "sha256PngNormal": "461756b492f11752e2e9782e36858aa28ad187abc647df3dc2525b53641e8a0d"
+    }
+  ]
+}

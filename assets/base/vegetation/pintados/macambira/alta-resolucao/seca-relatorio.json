@@ -1,0 +1,36 @@
+{
+  "estado": "seca",
+  "fonte": "../seca-original.png",
+  "sha256": "baa1e4b187e47287e33e7553890480de71e5019cd265ce5a3e1150505b09e697",
+  "canvasFonte": [
+    1513,
+    1039
+  ],
+  "caixaFonte": {
+    "x": 25,
+    "y": 14,
+    "w": 1472,
+    "h": 1012,
+    "n": 652344
+  },
+  "raizX": 865.0271272895897,
+  "escala": 0.12228260869565218,
+  "tamanho": [
+    384,
+    512
+  ],
+  "anchor": [
+    0.5,
+    1
+  ],
+  "pe": 500,
+  "caixa": {
+    "x": 90,
+    "y": 377,
+    "w": 180,
+    "h": 124,
+    "n": 9753
+  },
+  "sha256Derivado": "2aa22c51b73bae0b01d28b5591710357ed36d87d0226049b02ba70561221bc91",
+  "origem": "recorte,escala uniforme bilinear com alfa premultiplicado,registro rigido;nenhuma pintura por codigo"
+}

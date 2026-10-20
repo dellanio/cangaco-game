@@ -1,0 +1,146 @@
+{
+  "_doc": "F-T2a — os recursos naturais que moram no TILE, nao no predio. ONDE cada um esta e do arquivo de mapa (`data/maps/<id>.json`, chave `recursos`); QUANTO cada tile rende e o regime de esgotamento sao daqui. A separacao e de proposito: trocar o mapa nao mexe no balanceamento, e mudar o balanceamento nao regrava 900 tiles.",
+  "escala": "economia",
+  "_docEscala": "Declaracao estrutural (tools/data-schema.js): as duracoes deste arquivo sao a da regeneracao (`porTempo`) e a reposicao de cada tipo `porAcao` (F18), todas convertidas pelo carregador. Nenhum sistema le `escalas`.",
+  "regimes": {
+    "nunca": {
+      "_doc": "Nao volta. Ao zerar, a entrada SAI de `state.recursos` e o tile passa a ser so terreno base — nao existe mais recurso ali para desenhar nem para colher."
+    },
+    "porAcao": {
+      "_doc": "Nao volta sozinho. Ao zerar, a entrada FICA com `quantidade: 0`: tile CORTADO e diferente de tile que nunca teve arvore, e e essa diferenca que o replantio do Woodcutter's e o campo arado da F18 vao ler."
+    },
+    "porTempo": {
+      "_doc": "Sobe sozinho ate o teto do tipo (`rendimentoPorTile`). Nenhum tipo de hoje usa este regime — o cardume e `nunca` por decisao do operador (BUILD_PLAN F-T2) —, e trocar um tipo para ca e uma linha neste arquivo, sem tocar em sistema. E exatamente isso que os tres regimes compram.",
+      "segundosPorUnidade_base": 600
+    }
+  },
+  "tipos": {
+    "rock": {
+      "regime": "nunca",
+      "rendimentoPorTile": 15,
+      "bloqueiaConstrucao": true,
+      "_docBloqueiaConstrucao": "BUG-F (2026-09-24): NAO se constroi nem se ruma estrada em cima. O defeito que isto mata foi medido — a pedreira aceitava ser posta sobre o lajedo e lavrava a rocha debaixo das proprias paredes, com saida identica a de uma pedreira ao lado dele. Recusar mata por construcao; permitir e consumir precisaria apagar o veio, devolver no demolir e avisar antes do clique. E o jogador planta no lajedo porque e ali que se planta: recusar protege o que ele veio colher.",
+      "bloqueiaPasso": true,
+      "_docBloqueiaPasso": "I-MOVIMENTO-PEDREIRO-FORA-DO-LAJEDO (2026-10-13, relato do operador: o pedreiro extrai AO LADO do lajedo, sem andar por dentro da pedra): a rocha em pe FECHA o passo. O motivo antigo (a pedreira se assentava em cima do lajedo, BUG-C) caiu com o BUG-F, que proibe construir sobre a rocha. O tile esgotado (`quantidade` 0) nao bloqueia: o lajedo e lavrado de fora para dentro. Ouro, ferro e carvao continuam atravessaveis.",
+      "_doc": "A pedra do lajedo e da saia da serra. 15 por tile contra o veio fixo de 200 da F15a: o lajedo de 13 tiles da vila rende 195, entao a pedreira de abertura vale quase o mesmo que valia — o que mudou nao foi o total, foi de onde ele vem."
+    },
+    "tree": {
+      "regime": "porAcao",
+      "rendimentoPorTile": 4,
+      "bloqueiaConstrucao": true,
+      "_docBloqueiaConstrucao": "BUG-F: nao se constroi sobre arvore em pe. Para a estrada isto ja valia por `bloqueiaPasso`; para o predio faltava, e a arvore sob o footprint teria o mesmo defeito da rocha quando o lenhador for colher tile. Tile CORTADO (`quantidade: 0`) nao bloqueia nada: a bandeira e lida junto com a quantidade, como o passo.",
+      "bloqueiaPasso": true,
+      "_docBloqueiaPasso": "A arvore EM PE bloqueia o passo (F-T2b). Tile cortado — `quantidade: 0`, entrada que fica — deixa passar: e a mesma diferenca entre cortado e inexistente que o regime `porAcao` guarda. Enquanto nao houver quem corte, ela e obstaculo permanente, como agua e montanha.",
+      "reposicao": {
+        "semear_segundos_base": 53,
+        "crescer_segundos_base": 412.5,
+        "custo": {},
+        "replantaOQueCortou": true,
+        "chaoLimpo": {
+          "terrenos": ["grama", "areia"],
+          "folgaTiles": 1,
+          "limiteDeArvoresAoAlcance": 20,
+          "raioDaVilaTiles": 10,
+          "_docRaioDaVila": "I-PRODUCAO-LENHADOR-NAO-PLANTA-NA-VILA (decisao do operador, 2026-10-17, saida b): nada se planta, nem no toco, a esta distancia ou menos do centro de um armazem do lado do lenhador; e lote da vila. [proposta]",
+          "_doc": "I-PRODUCAO-LENHADOR-PLANTA-EM-CHAO-LIMPO-SORTEADO (pedido do operador, 2026-10-17: plantar aleatorio, so em terreno limpo; revoga o so-no-toco da F-REPL-a). O tile do plantio e sorteado (state.rng) entre os tocos e o chao limpo ao alcance: terreno de `terrenos`, sem recurso, fora de rua, rua marcada e rocado marcado, e a mais de `folgaTiles` de predio, obra e rua. O chao limpo so recebe muda enquanto houver menos de `limiteDeArvoresAoAlcance` juazeiros (em pe ou crescendo) ao alcance; o toco vale sempre. O `replantaOQueCortou` deixa de valer para a arvore (o sorteio o substitui). Numeros [proposta]."
+        },
+        "_docReplantaOQueCortou": "D-PRODUCAO-02 (2026-09-29, PARA REVISAO): o lenhador planta no toco que acabou de cortar antes de seguir para a proxima arvore (o texto do jogo: 'Planta no toco o que cortou'). Sem isto o rodizio so voltava ao toco depois de cortar TODA a mata adulta ao alcance: 0 replantio em 11 500 ticks, com 5 tocos, na abertura. O milho e a uva nao declaram: o rocado segue o rodizio da F-CAMPO-a.",
+        "_doc": "F-REPL-a (2026-09-27, [proposta]; decisao do operador: so no TOCO, nunca em tile virgem). O lenhador planta onde cortou, pelo mesmo rodizio do campo. PROPORCAO do KaM (BALANCE_LOG, 'REFERENCIA KaM — o replantio'), nao o numero dele: crescer = 1,25x o do milho (KaM: arvore 8000, milho 6400; 1,25 x 330 = 412,5); semear = 0,8x o `noTile` do lenhador (KaM: plantar 12 golpes, cortar 15; 0,8 x 66,2 = 53). Custo vazio: plantar nao cobra tora (hipotese sobre o KaM, nao conferida no fonte). Toco sob estrada ou estrada planejada NAO rebrota (`tilePlantavel`, sim/recursos.ts)."
+      },
+      "especies": {
+        "lista": ["presente", "umbuzeiro", "mandacaru", "facheiro", "xique-xique", "macambira"],
+        "cortaveis": ["presente"],
+        "plantada": "presente",
+        "secagem": { "degraus": 64, "semente": 20261007 },
+        "_doc": "I-PRODUCAO-LENHADOR-SO-CORTA-JUAZEIRO-VERDE (2026-10-17, pedido do operador): a especie de cada tile de arvore sai de um hash do tile sobre `lista` (a ordem dos estados do manifesto: `presente` e o juazeiro), e a arvore que o lenhador plantou e sempre `plantada`. O lenhador so corta especie de `cortaveis` (so o juazeiro: a leitura conservadora de 'arvores verdes desse tipo'; o umbuzeiro e pergunta ao operador), e nunca a arvore seca: na seca cada tile seca numa ordem fixa (`secagem`, que era `data/caatinga-visual.json` quando so a tela a lia), e no pico todas estao secas. A tela desenha pelas mesmas regras (`src/sim/caatinga.ts`)."
+      },
+      "_doc": "A arvore em pe. Regime `porAcao` porque quem a repoe e o replantio do Woodcutter's (GDD 4.2), nao o relogio. Desde a F-REPL-a ela tem `reposicao`: o toco rebrota."
+    },
+    "fish": {
+      "regime": "nunca",
+      "rendimentoPorTile": 20,
+      "bloqueiaConstrucao": false,
+      "_docBloqueiaConstrucao": "Mesma razao do passo: o cardume esta na agua, e agua ja e intransponivel por terreno — `canPlace` recusa com motivo `terreno` antes de olhar recurso. Marcar aqui seria a segunda regra dizendo o mesmo fato.",
+      "bloqueiaPasso": false,
+      "_docBloqueiaPasso": "O cardume esta na agua, e agua ja e intransponivel por terreno. Marcar aqui seria a segunda regra dizendo a mesma coisa, e duas fontes para o mesmo fato e como elas divergem.",
+      "_doc": "O cardume do lago. `nunca` porque o GDD marca o estoque do lago como finito (production.json, fishermans.notas) e regeneracao seria invencao nossa em cima de fonte."
+    },
+    "corn": {
+      "regime": "porAcao",
+      "rendimentoPorTile": 4,
+      "bloqueiaConstrucao": false,
+      "_docBloqueiaConstrucao": "A bandeira continua false porque ela recusa obra E estrada, e a estrada atravessa a roca. Desde 2026-10-11 (I-OBRA-SEM-PREDIO-NA-ROCA, decisao do operador) o PREDIO e recusado na roca por motivo proprio, `roca` (`src/sim/placement.ts`, `tileDeRoca`), inclusive no pousio (`quantidade: 0`). O texto antigo daqui (BUG-F: \"recusar proibiria construir onde ja se plantou uma vez\") descrevia a regra revogada.",
+      "bloqueiaPasso": false,
+      "_docBloqueiaPasso": "O milho nao fecha o passo: o roceiro entra no proprio campo, e a estrada atravessa roca sem derrubar nada.",
+      "terreno": "campoArado",
+      "_docTerreno": "F18 — ONDE o campo pode existir e o TERRENO que diz, e o carregador deriva a camada de milho das linhas do mapa. Assim o terreno arado ganha o leitor que lhe faltava (ate aqui ele so existia na matriz de custo do A*) e a terra aravel tem uma verdade so, em vez de uma lista de tiles no arquivo de mapa que poderia divergir do desenho do terreno.",
+      "quantidadeInicial": 0,
+      "_docQuantidadeInicial": "O campo nasce em POUSIO, nao maduro: terra arada e por semear. Com o regime `porAcao`, `quantidade: 0` e exatamente a diferenca entre `aravel, sem nada plantado` e `nao e campo` — a mesma distincao que a arvore cortada usa. O primeiro ciclo de toda fazenda e de plantio, e nao milho de graca.",
+      "aradura": {
+        "terrenoPermitido": ["grama"],
+        "segundos_base": 4.0,
+        "_doc": "F18h — o campo deixou de nascer do mapa: quem o desenha e o JOGADOR, e quem o ara e o laborer, no molde do assentar estrada. A presenca deste bloco e o que diz que um tipo de recurso PODE ser desenhado; tipo sem `aradura` nao tem ferramenta e o comando o recusa. `terrenoPermitido` e lista e nao um unico terreno porque a pergunta e de mapa, nao de cultura — hoje so grama, e areia fica de fora ate alguem querer roca na praia do acude. `segundos_base` cobre arar UM tile (escala `economia`, como todo este arquivo): 4,0 da 20 ticks, quatro vezes a martelada da estrada, porque arar um tile e mais do que assentar uma pedra. O terreno do mapa NAO muda ao arar: terreno vive em GameData e nao no estado (F-T1), entao o que nasce e a camada de recurso. Calibrar no BALANCE_LOG."
+      },
+      "reposicao": {
+        "semear_segundos_base": 9,
+        "crescer_segundos_base": 330,
+        "_docCrescer": "GIRADO 2026-09-27 (decisao do operador): 30 -> 330 s, ou 1650 ticks na escala 2.0. Medido (item F-CAMPO do BUILD_PLAN): o teto da fazenda e o roceiro, ~195-211 ticks por milho com qualquer crescer ate 3000, e o crescer so decide quantos tiles o alcancam. Com 30 s, 1 tile ja saturava e 12 valiam 1,04x um; com 330, 12 tiles valem 3,1x um e alcancam o teto (195), e o 1o milho do rodizio de 12 sai no ~1900, o mesmo de 1 tile. O custo e o comeco: 1o milho de ~378 para ~1880 ticks. Cana com o mesmo numero do milho, como no resto deste bloco.",
+        "custo": {},
+        "_docFCampo": "F-CAMPO-a (2026-09-27, numeros propostos e aceitos pelo operador, [para revisao]): o `segundos_base` 30 saiu e virou DOIS tempos. `semear` e o roceiro NO TILE (9 s = 45 ticks): com a ida e volta (~105) a visita de semear custa ~150, e o ciclo de um tile continua 150 + 4 x (100 + ~105) = ~970, o mesmo da calibracao — por isso o `farm.sai.corn` 3.0 nao muda. `crescer` corre NO TILE, sem o roceiro (30 s = 150 ticks, o mesmo intervalo de antes): o tile guarda `semeadoEm` e maduro e derivado (`tick >= semeadoEm + crescer`). Com crescer curto, 2 tiles ja ocupam o roceiro o tempo todo; o que 12 compram e so esconder o crescer (conta no item F-CAMPO do BUILD_PLAN). O texto abaixo e a calibracao ANTERIOR, do modelo serial: o numero dele (30) virou `crescer`, e a conta do ciclo continua valendo.",
+        "_doc": "CALIBRADO 2026-09-25 (lote da Fase B): 60 -> 30 s, ou 150 ticks na escala 2.0. O plantio ocupa o roceiro dentro do predio, entao entra na conta do milho entregue diluido pelos 4 do tile (37,5 ticks por milho, ~15% do tempo dele). Com 60 s eram 75 por milho, e para a fazenda caber no ciclo do moinho a colheita teria de cair a ~56 ticks — mais curta que a caminhada ate o tile, o que inverte o que o jogador ve. Com 30 s o plantio e 1,5x uma colheita: continua fase visivel (o primeiro ciclo de toda fazenda e de plantio), e o ciclo fechado de um tile fica 150 + 4 x (100 + ~105 de viagem) = ~970 ticks. Nao e 20 s porque ai o plantio ficaria mais curto que uma colheita. F18 — o que o predio gasta para repor UM tile deste recurso, e quanto tempo isso leva. `segundos_base` cobre arar, semear e esperar crescer num ciclo so: o tile guarda `quantidade` e mais nada, e relogio por tile custaria um campo de estado em cada um deles (ver `regenerar`, sim/recursos.ts). `custo` sai da gaveta de entrada do predio, e e por onde a videira vai cobrar seu timber quando o Wineyard existir — era o `terrain.json.campos.<cultura>.custo`, que nao tinha leitor nenhum. [proposta] — calibrar no BALANCE_LOG."
+      },
+      "_doc": "O milho do rocado. Regime `porAcao` porque quem o repoe e o roceiro que ara e semeia (GDD 5.4), nao o relogio. 4 por tile: quatro ciclos de colheita para um de plantio."
+    },
+    "grapes": {
+      "_doc": "E CANA-DE-ACUCAR, nao uva (operador, 2026-09-26). O id neutro vem do jogo de referencia; o tema e o sertao. Quem desenha este recurso desenha touceiras altas de colmo com folha comprida — nunca parreira, vinhedo ou cacho. O Canavial (wineyard) colhe daqui e o que sai e cachaca (`wine`). Os numeros sao os do milho, de proposito: mesma cultura plantada pelo jogador, mesmo regime, e a diferenca de ritmo fica para o lote de balanceamento (BALANCE_LOG).",
+      "regime": "porAcao",
+      "rendimentoPorTile": 4,
+      "bloqueiaConstrucao": false,
+      "_docBloqueiaConstrucao": "Mesmo do milho: a bandeira fica false pela estrada; o predio e recusado na cana pelo motivo `roca` (I-OBRA-SEM-PREDIO-NA-ROCA, 2026-10-11), inclusive no pousio.",
+      "bloqueiaPasso": false,
+      "_docBloqueiaPasso": "Mesmo do milho: o cortador entra no proprio partido.",
+      "quantidadeInicial": 0,
+      "_docQuantidadeInicial": "Nasce em POUSIO, como o milho: o primeiro ciclo do Canavial e de plantio.",
+      "_docSemTerreno": "Sem `terreno`: a cana nao deriva de chao nenhum (so o milho deriva do `campoArado`). O partido do mapa e a MANCHA DA VILA da F-CANA-b, que o gerador pousa na camada ESPARSA (`CANAVIAL_DA_VILA`, tools/gerar-mapa.js), como o lajedo; o resto e o que o jogador ara. `recurso/sem-instancia` continua isentando o tipo pelo bloco `aradura`, nao por lista — a mancha e para a abertura ter o que plantar, nao para passar a regra.",
+      "aradura": {
+        "terrenoPermitido": ["grama"],
+        "segundos_base": 4.0,
+        "_doc": "Os numeros do milho (ver corn.aradura). Calibrar no BALANCE_LOG."
+      },
+      "reposicao": {
+        "semear_segundos_base": 9,
+        "crescer_segundos_base": 330,
+        "_docCrescer": "GIRADO 2026-09-27 (decisao do operador): 30 -> 330 s, ou 1650 ticks na escala 2.0. Medido (item F-CAMPO do BUILD_PLAN): o teto da fazenda e o roceiro, ~195-211 ticks por milho com qualquer crescer ate 3000, e o crescer so decide quantos tiles o alcancam. Com 30 s, 1 tile ja saturava e 12 valiam 1,04x um; com 330, 12 tiles valem 3,1x um e alcancam o teto (195), e o 1o milho do rodizio de 12 sai no ~1900, o mesmo de 1 tile. O custo e o comeco: 1o milho de ~378 para ~1880 ticks. Cana com o mesmo numero do milho, como no resto deste bloco.",
+        "custo": {},
+        "_doc": "Os numeros do milho (ver corn.reposicao). O `timber: 1` por plantio que o production.json guardava para a videira NAO entra aqui: o custo sai da gaveta de entrada do predio, e o Canavial nao tem `entra` — ninguem entregaria a tabua. REVOGADO em definitivo no GDD §5.4 (operador, 2026-09-26)."
+      }
+    },
+    "coal": {
+      "regime": "nunca",
+      "rendimentoPorTile": 15,
+      "bloqueiaConstrucao": true,
+      "_docBloqueiaConstrucao": "I-TERRENO-MINERAIS-PERTO-DAS-VILAS: jazida ativa de carvao em solo caminhavel recusa predio e rua. Ao esgotar, o regime nunca remove o recurso e libera o solo; sem alterar rendimento ou exploracao.",
+      "bloqueiaPasso": false,
+      "_docBloqueiaPasso": "Decisao do operador (2026-10-10): unidades podem atravessar a jazida de carvao e caminhar por cima. Carvao ativo em grama; este recurso nao bloqueia o passo.",
+      "_doc": "F21b — o carvao da serra. `nunca` porque veio nao volta: a mina de carvao deixou de produzir do nada e passou a colher o tile, como a pedreira desde a F-T2a. 15 por tile, o mesmo da rocha: e o minerio que mais se queima (a metalurgia consome 1.2 de carvao por ciclo contra 1.0 de minerio de ouro), entao o veio dele e o mais gordo dos tres."
+    },
+    "iron_ore": {
+      "regime": "nunca",
+      "rendimentoPorTile": 12,
+      "bloqueiaConstrucao": false,
+      "_docBloqueiaConstrucao": "Mesma razao do cardume na agua: o veio esta na montanha, e montanha ja e intransponivel por terreno — `canPlace` recusa com motivo `terreno` antes de olhar recurso (`sim/placement.ts`, ordem terreno -> recurso). Marcar `true` aqui seria a segunda regra dizendo o mesmo fato, e duas fontes para o mesmo fato e como elas divergem. A resposta de design do operador (F21b: so os tiles adjacentes, nunca o de baixo) continua valendo inteira — o que a sustenta e o terreno, nao a bandeira.",
+      "bloqueiaPasso": false,
+      "_docBloqueiaPasso": "O veio esta dentro da montanha, e montanha ja e intransponivel por terreno. Marcar aqui seria a segunda regra dizendo a mesma coisa.",
+      "_doc": "F21b — o minerio de ferro. 12 por tile: entre o carvao e o ouro, porque a forja gasta menos ferro por ciclo que a metalurgia gasta carvao e o ferro ainda alimenta duas oficinas (armas e armadura)."
+    },
+    "gold_ore": {
+      "regime": "nunca",
+      "rendimentoPorTile": 8,
+      "bloqueiaConstrucao": false,
+      "_docBloqueiaConstrucao": "Mesma razao do cardume na agua: o veio esta na montanha, e montanha ja e intransponivel por terreno — `canPlace` recusa com motivo `terreno` antes de olhar recurso (`sim/placement.ts`, ordem terreno -> recurso). Marcar `true` aqui seria a segunda regra dizendo o mesmo fato, e duas fontes para o mesmo fato e como elas divergem. A resposta de design do operador (F21b: so os tiles adjacentes, nunca o de baixo) continua valendo inteira — o que a sustenta e o terreno, nao a bandeira.",
+      "bloqueiaPasso": false,
+      "_docBloqueiaPasso": "O veio esta dentro da montanha, e montanha ja e intransponivel por terreno. Marcar aqui seria a segunda regra dizendo a mesma coisa.",
+      "_doc": "F21b — o minerio de ouro, o mais raro dos tres. 8 por tile e menos tiles no mapa: o ouro paga o treino da escola (F13a) e um veio farto tiraria a escolha de onde plantar a mina, que e justamente o que a fonte no tile existe para criar."
+    }
+  }
+}

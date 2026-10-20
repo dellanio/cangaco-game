@@ -1,0 +1,36 @@
+{
+  "tamanho": [
+    64,
+    96
+  ],
+  "anchor": [
+    0.5,
+    1
+  ],
+  "pe": 90,
+  "limiar": 128,
+  "direcoes": [
+    "s",
+    "so",
+    "o",
+    "no",
+    "n",
+    "ne",
+    "l",
+    "se"
+  ],
+  "unidades": [
+    {
+      "id": "axe_fighter",
+      "usaChapeu": false,
+      "base": "base/units/pintados-bases/axe_fighter/original.png",
+      "sha256": "41ba4c31018c162887351f87ebb3dce922a385354f6aa1fc698b127d24914bb2",
+      "derivado": "sprites/units/pintados-bases/axe_fighter/base.png",
+      "sha256Derivado": "1b2dd4fc11cd9913488b026995066cdfd3cbf9678e34a2996d735f96a093c8bf",
+      "atlasNormal": "sprites/units/axe_fighter/axe_fighter.json",
+      "sha256AtlasNormal": "d162a351e97c24f99488fa1d5e4cbd5792857c1004e943c87a4cdabf9cee4167",
+      "pngNormal": "sprites/units/axe_fighter/axe_fighter.png",
+      "sha256PngNormal": "cbc7dfc317f7687aea9b7a05322850b55069a01091c5621283d60fe4d84ddccc"
+    }
+  ]
+}

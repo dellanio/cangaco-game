@@ -1,0 +1,12 @@
+{
+  "limite": 2,
+  "arquivo": "intacto-atlas-original-2.png",
+  "estado": "intacta15",
+  "id": "exec-222c424b-a76e-4b0a-b058-cbfa629fa6b8",
+  "referencia": "intacto-original-1.png",
+  "tentativa": 2,
+  "status": "pendente celulas/escala comum/13donos/montagem/revisao;nao integrado",
+  "prompt": "intacto-atlas-prompt-2.txt",
+  "sha256": "93c68dc51d748823fd529693e29415984517942aae6485c1be0959db25f0b853",
+  "aceite": "7c717a2f"
+}

@@ -1,0 +1,50 @@
+{
+  "_doc": "Estado inicial do modo cidade do zero e precos.",
+  "estadoInicial": {
+    "semente": 20260920,
+    "predios": [
+      { "id": "storehouse", "estado": "completo", "gx": 29, "gy": 30 },
+      { "id": "schoolhouse", "estado": "completo", "gx": 34, "gy": 30 }
+    ],
+    "estoque": { "gold": 20, "timber": 40, "stone": 30, "loaves": 15, "sausages": 10 },
+    "unidades": { "serf": 4, "laborer": 2 },
+    "spawnDeUnidades": { "gx": 30, "gy": 34 },
+    "menuBuildInicial": [],
+    "_docMenuBuildInicial": "So raiz sem pai (desbloqueadoPor: null) — validado em tools/data-rules.js (validarMenuInicialSoRaiz). Quem tem pai na arvore e liberado pela arvore, nunca por esta lista: repetir aqui o que a arvore ja faz esvazia o teste de desbloqueio."
+  },
+  "grupos": {
+    "comida": ["loaves", "sausages", "wine", "fish"],
+    "_doc": "As mesmas quatro chaves de condition.restauracaoPorComida — validado em tools/data-rules.js (validarGruposDeComida). Mudar aqui sem mudar la quebra o validate:data."
+  },
+  "schoolhouse": {
+    "custoOuroPorUnidade": 1,
+    "ouroEmEstoque": 5,
+    "_docOuroEmEstoque": "I-TRANSPORTE-OURO-SEMPRE-NA-ESCOLA (pedido do operador, 2026-10-04): a escola pede ouro ate esta cota mesmo com a fila vazia, como toda casa do KaM pede o insumo ate MAX_WARES_IN_HOUSE (src/common/KM_Defaults.pas:299; UpdateDemands em src/houses/KM_Houses.pas:2221-2258, clone 731a8a4). A fila que pede mais que a cota continua pedindo o dela.",
+    "slotsDeFila": 5,
+    "segundosPorTreino_base": 30,
+    "escala": "construcao",
+    "reembolsoSeNaoIniciado": true
+  },
+  "prefeito": {
+    "_doc": "C-IA-02b (prefeito minimo; plano em docs/planos/2026-09-29-C-IA-02b-prefeito-minimo.md). O CheckUnitCount do KaM (KM_AIMayor.pas:142-270): a cada revisao, a IA pede a escola dela o especialista que falta (um por tipo de predio completo com trabalhador) e serfs ate `serfsPorPredio` x predios completos, com a fila da escola abaixo de `filaAlvo`. O serf so com ouro dos armazens ACIMA de `ouroMinimoParaSerf` (o `> 20` do HasEnoughGoldForAux); o especialista so com ouro para pagar o treino (decisao conservadora, PARA REVISAO: o KaM nao olha ouro para ele). SerfsPerHouse 1 e KM_AISetup.pas:79; a revisao de 4,8 s e o UpdateState a cada MAX_HANDS*4 = 48 ticks. Peao e recruta ficam de fora: sem AutoBuild e sem cadeia de armas.",
+    "serfsPorPredio": 1,
+    "filaAlvo": 2,
+    "ouroMinimoParaSerf": 20,
+    "revisao_segundos_base": 4.8,
+    "escala": "economia"
+  },
+  "storehouse": { "capacidade": null, "bloqueioPorItem": true },
+  "marketplace": { "taxaFixa": true, "taxa": 2, "_docTaxa": "F35 (decisao do operador, 2026-09-27, noite): o jogador da DUAS unidades de A e recebe UMA de B, para qualquer par. \"Troca deve custar, senao a Feira vira atalho para toda escassez.\"", "maxSerfs": 10 },
+  "mercadorias": [
+    "tree_trunk", "timber", "stone",
+    "gold_ore", "gold", "coal", "iron_ore", "iron",
+    "corn", "flour", "pigs", "skins", "leather", "horses",
+    "loaves", "sausages", "wine", "fish",
+    "hand_axe", "sword", "lance", "pike", "longbow", "crossbow",
+    "leather_armor", "iron_armor", "wooden_shield", "iron_shield"
+  ],
+  "bloqueioPadraoNoArmazem": {
+    "aceitar": ["timber", "stone", "loaves", "sausages", "wine", "fish", "gold"],
+    "_doc": "Sugestao de guia do original. O jogador pode mudar item a item."
+  }
+}

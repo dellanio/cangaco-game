@@ -1,0 +1,3972 @@
+{
+  "versao": 1,
+  "unidades": [
+    {
+      "id": "serf",
+      "nome": "Carregador",
+      "grupo": "civis",
+      "montado": false,
+      "equipamento": "cesto ou saco nas costas",
+      "estadoDoRedesenho": "piloto parcial, animacoes incompletas",
+      "normal": {
+        "atlas": "sprites/units/serf/serf.json",
+        "shaAtlas": "6348151987bb58a7e221e05b3cfd11e408eb340e437b7133d8ca15c77966e623",
+        "shaPng": "9b24dedc80c12a76fbac68006caa81ea3dca8997f207dc96edc0ddb6ffcfaa9a",
+        "tamanho": [
+          64,
+          96
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "animacoes": {
+          "parado": {
+            "quadrosEsperados": 4,
+            "direcoes": {
+              "n": {
+                "quadros": 4,
+                "desenhosDistintos": 2
+              },
+              "ne": {
+                "quadros": 4,
+                "desenhosDistintos": 2
+              },
+              "l": {
+                "quadros": 4,
+                "desenhosDistintos": 2
+              },
+              "se": {
+                "quadros": 4,
+                "desenhosDistintos": 2
+              },
+              "s": {
+                "quadros": 4,
+                "desenhosDistintos": 2
+              }
+            }
+          },
+          "andar": {
+            "quadrosEsperados": 8,
+            "direcoes": {
+              "n": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "ne": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "l": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "se": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "s": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              }
+            }
+          },
+          "carregando": {
+            "quadrosEsperados": 8,
+            "direcoes": {
+              "n": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "ne": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "l": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "se": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "s": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              }
+            }
+          },
+          "morrer": {
+            "quadrosEsperados": 12,
+            "direcoes": {
+              "n": {
+                "quadros": 12,
+                "desenhosDistintos": 11
+              },
+              "ne": {
+                "quadros": 12,
+                "desenhosDistintos": 11
+              },
+              "l": {
+                "quadros": 12,
+                "desenhosDistintos": 11
+              },
+              "se": {
+                "quadros": 12,
+                "desenhosDistintos": 11
+              },
+              "s": {
+                "quadros": 12,
+                "desenhosDistintos": 11
+              }
+            }
+          }
+        }
+      },
+      "piloto": {
+        "atlas": "depuracao/pintados/serf.json",
+        "shaAtlas": "964da6a6bce575bdf3880d789283dc68889bb79e27ec44e137aae17e73eff0eb",
+        "shaPng": "e6fafe8b64fb1ebb1d3951a3b65b1747c2722f3e57c1014a11fd412b1b3aeded",
+        "tamanho": [
+          64,
+          96
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "animacoes": {
+          "parado": {
+            "quadrosEsperados": 4,
+            "direcoes": {
+              "s": {
+                "quadros": 4,
+                "desenhosDistintos": 1
+              },
+              "so": {
+                "quadros": 4,
+                "desenhosDistintos": 1
+              },
+              "o": {
+                "quadros": 4,
+                "desenhosDistintos": 1
+              },
+              "no": {
+                "quadros": 4,
+                "desenhosDistintos": 1
+              },
+              "n": {
+                "quadros": 4,
+                "desenhosDistintos": 1
+              },
+              "ne": {
+                "quadros": 4,
+                "desenhosDistintos": 1
+              },
+              "l": {
+                "quadros": 4,
+                "desenhosDistintos": 1
+              },
+              "se": {
+                "quadros": 4,
+                "desenhosDistintos": 1
+              }
+            }
+          },
+          "andar": {
+            "quadrosEsperados": 8,
+            "direcoes": {
+              "s": {
+                "quadros": 8,
+                "desenhosDistintos": 1
+              },
+              "so": {
+                "quadros": 8,
+                "desenhosDistintos": 1
+              },
+              "o": {
+                "quadros": 8,
+                "desenhosDistintos": 1
+              },
+              "no": {
+                "quadros": 8,
+                "desenhosDistintos": 1
+              },
+              "n": {
+                "quadros": 8,
+                "desenhosDistintos": 1
+              },
+              "ne": {
+                "quadros": 8,
+                "desenhosDistintos": 1
+              },
+              "l": {
+                "quadros": 8,
+                "desenhosDistintos": 1
+              },
+              "se": {
+                "quadros": 8,
+                "desenhosDistintos": 1
+              }
+            }
+          },
+          "carregando": {
+            "quadrosEsperados": 8,
+            "direcoes": {
+              "s": {
+                "quadros": 8,
+                "desenhosDistintos": 2
+              },
+              "so": {
+                "quadros": 8,
+                "desenhosDistintos": 2
+              },
+              "o": {
+                "quadros": 8,
+                "desenhosDistintos": 2
+              },
+              "no": {
+                "quadros": 8,
+                "desenhosDistintos": 2
+              },
+              "n": {
+                "quadros": 8,
+                "desenhosDistintos": 2
+              },
+              "ne": {
+                "quadros": 8,
+                "desenhosDistintos": 2
+              },
+              "l": {
+                "quadros": 8,
+                "desenhosDistintos": 2
+              },
+              "se": {
+                "quadros": 8,
+                "desenhosDistintos": 2
+              }
+            }
+          },
+          "morrer": {
+            "quadrosEsperados": 12,
+            "direcoes": {
+              "n": {
+                "quadros": 12,
+                "desenhosDistintos": 11
+              },
+              "ne": {
+                "quadros": 12,
+                "desenhosDistintos": 11
+              },
+              "l": {
+                "quadros": 12,
+                "desenhosDistintos": 11
+              },
+              "se": {
+                "quadros": 12,
+                "desenhosDistintos": 11
+              },
+              "s": {
+                "quadros": 12,
+                "desenhosDistintos": 11
+              }
+            }
+          },
+          "carregando_parado": {
+            "quadrosEsperados": 1,
+            "direcoes": {
+              "s": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              },
+              "so": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              },
+              "o": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              },
+              "no": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              },
+              "n": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              },
+              "ne": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              },
+              "l": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              },
+              "se": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "laborer",
+      "nome": "Obreiro",
+      "grupo": "civis",
+      "montado": false,
+      "equipamento": "marreta de madeira",
+      "estadoDoRedesenho": "piloto parcial, animacoes incompletas",
+      "normal": {
+        "atlas": "sprites/units/laborer/laborer.json",
+        "shaAtlas": "b727c3eb11bd6d2a15fc114ccb4d46b3e1dded3e95144f9303b91930e8930956",
+        "shaPng": "fd1b662377ec850ddda91113f770fe2ec7ad0bab60976b2f08b18c285c0b281b",
+        "tamanho": [
+          64,
+          96
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "animacoes": {
+          "parado": {
+            "quadrosEsperados": 4,
+            "direcoes": {
+              "n": {
+                "quadros": 4,
+                "desenhosDistintos": 4
+              },
+              "ne": {
+                "quadros": 4,
+                "desenhosDistintos": 4
+              },
+              "l": {
+                "quadros": 4,
+                "desenhosDistintos": 4
+              },
+              "se": {
+                "quadros": 4,
+                "desenhosDistintos": 4
+              },
+              "s": {
+                "quadros": 4,
+                "desenhosDistintos": 4
+              }
+            }
+          },
+          "andar": {
+            "quadrosEsperados": 8,
+            "direcoes": {
+              "n": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "ne": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "l": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "se": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "s": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              }
+            }
+          },
+          "trabalhar": {
+            "quadrosEsperados": 8,
+            "direcoes": {
+              "n": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "ne": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "l": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "se": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "s": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              }
+            }
+          },
+          "martelar": {
+            "quadrosEsperados": 8,
+            "direcoes": {
+              "n": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "ne": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "l": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "se": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "s": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              }
+            }
+          },
+          "assentar": {
+            "quadrosEsperados": 8,
+            "direcoes": {
+              "n": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "ne": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "l": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "se": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "s": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              }
+            }
+          },
+          "arar": {
+            "quadrosEsperados": 8,
+            "direcoes": {
+              "n": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "ne": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "l": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "se": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "s": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              }
+            }
+          },
+          "morrer": {
+            "quadrosEsperados": 12,
+            "direcoes": {
+              "n": {
+                "quadros": 12,
+                "desenhosDistintos": 11
+              },
+              "ne": {
+                "quadros": 12,
+                "desenhosDistintos": 11
+              },
+              "l": {
+                "quadros": 12,
+                "desenhosDistintos": 11
+              },
+              "se": {
+                "quadros": 12,
+                "desenhosDistintos": 11
+              },
+              "s": {
+                "quadros": 12,
+                "desenhosDistintos": 11
+              }
+            }
+          }
+        }
+      },
+      "piloto": {
+        "atlas": "depuracao/pintados/laborer.json",
+        "shaAtlas": "bb2aeb17f83c822cf081e9e8d6b8f8c5b21e67bdec60db5438ed3040da43d8ae",
+        "shaPng": "2e46b353007655182c38e7f900272ed54fe3cbfa1ea351584f245193b5f1ae9e",
+        "tamanho": [
+          96,
+          96
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "animacoes": {
+          "parado": {
+            "quadrosEsperados": 4,
+            "direcoes": {
+              "s": {
+                "quadros": 4,
+                "desenhosDistintos": 1
+              },
+              "so": {
+                "quadros": 4,
+                "desenhosDistintos": 1
+              },
+              "o": {
+                "quadros": 4,
+                "desenhosDistintos": 1
+              },
+              "no": {
+                "quadros": 4,
+                "desenhosDistintos": 1
+              },
+              "n": {
+                "quadros": 4,
+                "desenhosDistintos": 1
+              },
+              "ne": {
+                "quadros": 4,
+                "desenhosDistintos": 1
+              },
+              "l": {
+                "quadros": 4,
+                "desenhosDistintos": 1
+              },
+              "se": {
+                "quadros": 4,
+                "desenhosDistintos": 1
+              }
+            }
+          },
+          "andar": {
+            "quadrosEsperados": 8,
+            "direcoes": {
+              "s": {
+                "quadros": 8,
+                "desenhosDistintos": 1
+              },
+              "so": {
+                "quadros": 8,
+                "desenhosDistintos": 1
+              },
+              "o": {
+                "quadros": 8,
+                "desenhosDistintos": 1
+              },
+              "no": {
+                "quadros": 8,
+                "desenhosDistintos": 1
+              },
+              "n": {
+                "quadros": 8,
+                "desenhosDistintos": 1
+              },
+              "ne": {
+                "quadros": 8,
+                "desenhosDistintos": 1
+              },
+              "l": {
+                "quadros": 8,
+                "desenhosDistintos": 1
+              },
+              "se": {
+                "quadros": 8,
+                "desenhosDistintos": 1
+              }
+            }
+          },
+          "trabalhar": {
+            "quadrosEsperados": 8,
+            "direcoes": {
+              "s": {
+                "quadros": 8,
+                "desenhosDistintos": 2
+              },
+              "so": {
+                "quadros": 8,
+                "desenhosDistintos": 2
+              },
+              "o": {
+                "quadros": 8,
+                "desenhosDistintos": 2
+              },
+              "no": {
+                "quadros": 8,
+                "desenhosDistintos": 2
+              },
+              "n": {
+                "quadros": 8,
+                "desenhosDistintos": 2
+              },
+              "ne": {
+                "quadros": 8,
+                "desenhosDistintos": 2
+              },
+              "l": {
+                "quadros": 8,
+                "desenhosDistintos": 2
+              },
+              "se": {
+                "quadros": 8,
+                "desenhosDistintos": 2
+              }
+            }
+          },
+          "martelar": {
+            "quadrosEsperados": 8,
+            "direcoes": {
+              "s": {
+                "quadros": 8,
+                "desenhosDistintos": 2
+              },
+              "so": {
+                "quadros": 8,
+                "desenhosDistintos": 2
+              },
+              "o": {
+                "quadros": 8,
+                "desenhosDistintos": 2
+              },
+              "no": {
+                "quadros": 8,
+                "desenhosDistintos": 2
+              },
+              "n": {
+                "quadros": 8,
+                "desenhosDistintos": 2
+              },
+              "ne": {
+                "quadros": 8,
+                "desenhosDistintos": 2
+              },
+              "l": {
+                "quadros": 8,
+                "desenhosDistintos": 2
+              },
+              "se": {
+                "quadros": 8,
+                "desenhosDistintos": 2
+              }
+            }
+          },
+          "assentar": {
+            "quadrosEsperados": 8,
+            "direcoes": {
+              "s": {
+                "quadros": 8,
+                "desenhosDistintos": 2
+              },
+              "so": {
+                "quadros": 8,
+                "desenhosDistintos": 2
+              },
+              "o": {
+                "quadros": 8,
+                "desenhosDistintos": 2
+              },
+              "no": {
+                "quadros": 8,
+                "desenhosDistintos": 2
+              },
+              "n": {
+                "quadros": 8,
+                "desenhosDistintos": 2
+              },
+              "ne": {
+                "quadros": 8,
+                "desenhosDistintos": 2
+              },
+              "l": {
+                "quadros": 8,
+                "desenhosDistintos": 2
+              },
+              "se": {
+                "quadros": 8,
+                "desenhosDistintos": 2
+              }
+            }
+          },
+          "arar": {
+            "quadrosEsperados": 8,
+            "direcoes": {
+              "s": {
+                "quadros": 8,
+                "desenhosDistintos": 2
+              },
+              "so": {
+                "quadros": 8,
+                "desenhosDistintos": 2
+              },
+              "o": {
+                "quadros": 8,
+                "desenhosDistintos": 2
+              },
+              "no": {
+                "quadros": 8,
+                "desenhosDistintos": 2
+              },
+              "n": {
+                "quadros": 8,
+                "desenhosDistintos": 2
+              },
+              "ne": {
+                "quadros": 8,
+                "desenhosDistintos": 2
+              },
+              "l": {
+                "quadros": 8,
+                "desenhosDistintos": 2
+              },
+              "se": {
+                "quadros": 8,
+                "desenhosDistintos": 2
+              }
+            }
+          },
+          "morrer": {
+            "quadrosEsperados": 12,
+            "direcoes": {
+              "n": {
+                "quadros": 12,
+                "desenhosDistintos": 11
+              },
+              "ne": {
+                "quadros": 12,
+                "desenhosDistintos": 11
+              },
+              "l": {
+                "quadros": 12,
+                "desenhosDistintos": 11
+              },
+              "se": {
+                "quadros": 12,
+                "desenhosDistintos": 11
+              },
+              "s": {
+                "quadros": 12,
+                "desenhosDistintos": 11
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "stonemason",
+      "nome": "Cabra da Pedreira",
+      "grupo": "civis",
+      "montado": false,
+      "equipamento": "ponteiro e marreta",
+      "estadoDoRedesenho": "planejado",
+      "normal": {
+        "atlas": "sprites/units/stonemason/stonemason.json",
+        "shaAtlas": "bb47f220a3c3731374161b218ff4a2b8466fe5353ebf7677d555f409bba1866f",
+        "shaPng": "fe084bfdafa8febce25a8a169f468d66b676411c7de08425662d55b1327d3829",
+        "tamanho": [
+          64,
+          96
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "animacoes": {
+          "parado": {
+            "quadrosEsperados": 1,
+            "direcoes": {
+              "n": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              },
+              "ne": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              },
+              "l": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              },
+              "se": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              },
+              "s": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              }
+            }
+          },
+          "andar": {
+            "quadrosEsperados": 8,
+            "direcoes": {
+              "n": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "ne": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "l": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "se": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "s": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              }
+            }
+          },
+          "trabalhar": {
+            "quadrosEsperados": 8,
+            "direcoes": {
+              "n": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "ne": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "l": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "se": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "s": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              }
+            }
+          },
+          "morrer": {
+            "quadrosEsperados": 12,
+            "direcoes": {
+              "n": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              },
+              "ne": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              },
+              "l": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              },
+              "se": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              },
+              "s": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "woodcutter",
+      "nome": "Lenhador",
+      "grupo": "civis",
+      "montado": false,
+      "equipamento": "machado",
+      "estadoDoRedesenho": "planejado",
+      "normal": {
+        "atlas": "sprites/units/woodcutter/woodcutter.json",
+        "shaAtlas": "f4561376b129e54edfd11c47870966de5b22044707c7f8f78cada84d285aaeb4",
+        "shaPng": "08e0619989612076ffe0013a168062eb0ef3684a30586f6e848b4d2c5f05b160",
+        "tamanho": [
+          64,
+          96
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "animacoes": {
+          "parado": {
+            "quadrosEsperados": 4,
+            "direcoes": {
+              "n": {
+                "quadros": 4,
+                "desenhosDistintos": 4
+              },
+              "ne": {
+                "quadros": 4,
+                "desenhosDistintos": 4
+              },
+              "l": {
+                "quadros": 4,
+                "desenhosDistintos": 4
+              },
+              "se": {
+                "quadros": 4,
+                "desenhosDistintos": 4
+              },
+              "s": {
+                "quadros": 4,
+                "desenhosDistintos": 4
+              }
+            }
+          },
+          "andar": {
+            "quadrosEsperados": 8,
+            "direcoes": {
+              "n": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "ne": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "l": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "se": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "s": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              }
+            }
+          },
+          "trabalhar": {
+            "quadrosEsperados": 8,
+            "direcoes": {
+              "n": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "ne": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "l": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "se": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "s": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              }
+            }
+          },
+          "morrer": {
+            "quadrosEsperados": 12,
+            "direcoes": {
+              "n": {
+                "quadros": 12,
+                "desenhosDistintos": 11
+              },
+              "ne": {
+                "quadros": 12,
+                "desenhosDistintos": 11
+              },
+              "l": {
+                "quadros": 12,
+                "desenhosDistintos": 11
+              },
+              "se": {
+                "quadros": 12,
+                "desenhosDistintos": 11
+              },
+              "s": {
+                "quadros": 12,
+                "desenhosDistintos": 11
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "carpenter",
+      "nome": "Carpina",
+      "grupo": "civis",
+      "montado": false,
+      "equipamento": "serrote",
+      "estadoDoRedesenho": "planejado",
+      "normal": {
+        "atlas": "sprites/units/carpenter/carpenter.json",
+        "shaAtlas": "33a949bfcb156ea686e8ed49627d3c75964c1f3c6115fd1ec64ce1daa272fe8c",
+        "shaPng": "c30d7037bf822048a19a3c54101eea8383df4c3eac403aa8d5e5c80dc9731b51",
+        "tamanho": [
+          64,
+          96
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "animacoes": {
+          "parado": {
+            "quadrosEsperados": 1,
+            "direcoes": {
+              "n": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              },
+              "ne": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              },
+              "l": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              },
+              "se": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              },
+              "s": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              }
+            }
+          },
+          "andar": {
+            "quadrosEsperados": 8,
+            "direcoes": {
+              "n": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "ne": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "l": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "se": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "s": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              }
+            }
+          },
+          "morrer": {
+            "quadrosEsperados": 12,
+            "direcoes": {
+              "n": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              },
+              "ne": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              },
+              "l": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              },
+              "se": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              },
+              "s": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "farmer",
+      "nome": "Roceiro",
+      "grupo": "civis",
+      "montado": false,
+      "equipamento": "enxada",
+      "estadoDoRedesenho": "planejado",
+      "normal": {
+        "atlas": "sprites/units/farmer/farmer.json",
+        "shaAtlas": "2a00ef9ae34f7af56184f7747baacbbbfc7994af9665d18623a3d332377fe129",
+        "shaPng": "173c182ac31af94000210d5f66a78372e6c622f149f39ca9640fffd576264ad4",
+        "tamanho": [
+          64,
+          96
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "animacoes": {
+          "parado": {
+            "quadrosEsperados": 4,
+            "direcoes": {
+              "n": {
+                "quadros": 4,
+                "desenhosDistintos": 4
+              },
+              "ne": {
+                "quadros": 4,
+                "desenhosDistintos": 4
+              },
+              "l": {
+                "quadros": 4,
+                "desenhosDistintos": 4
+              },
+              "se": {
+                "quadros": 4,
+                "desenhosDistintos": 4
+              },
+              "s": {
+                "quadros": 4,
+                "desenhosDistintos": 4
+              }
+            }
+          },
+          "andar": {
+            "quadrosEsperados": 8,
+            "direcoes": {
+              "n": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "ne": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "l": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "se": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "s": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              }
+            }
+          },
+          "trabalhar": {
+            "quadrosEsperados": 8,
+            "direcoes": {
+              "n": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "ne": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "l": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "se": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "s": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              }
+            }
+          },
+          "semear": {
+            "quadrosEsperados": 8,
+            "direcoes": {
+              "n": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "ne": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "l": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "se": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "s": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              }
+            }
+          },
+          "colher": {
+            "quadrosEsperados": 8,
+            "direcoes": {
+              "n": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "ne": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "l": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "se": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "s": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              }
+            }
+          },
+          "carregando": {
+            "quadrosEsperados": 8,
+            "direcoes": {
+              "n": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "ne": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "l": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "se": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "s": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              }
+            }
+          },
+          "morrer": {
+            "quadrosEsperados": 12,
+            "direcoes": {
+              "n": {
+                "quadros": 12,
+                "desenhosDistintos": 11
+              },
+              "ne": {
+                "quadros": 12,
+                "desenhosDistintos": 11
+              },
+              "l": {
+                "quadros": 12,
+                "desenhosDistintos": 11
+              },
+              "se": {
+                "quadros": 12,
+                "desenhosDistintos": 11
+              },
+              "s": {
+                "quadros": 12,
+                "desenhosDistintos": 11
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "baker",
+      "nome": "Forneiro",
+      "grupo": "civis",
+      "montado": false,
+      "equipamento": "pá de forno",
+      "estadoDoRedesenho": "planejado",
+      "normal": {
+        "atlas": "sprites/units/baker/baker.json",
+        "shaAtlas": "7dc629795fe61859f6d88940d3bc159bd3609f83d7d36a51630a61a16d893afc",
+        "shaPng": "dac46fb8a37e2fc5702d065f34661358cbc491363e653b4cf17e2ee0d9fe9b33",
+        "tamanho": [
+          64,
+          96
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "animacoes": {
+          "parado": {
+            "quadrosEsperados": 1,
+            "direcoes": {
+              "n": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              },
+              "ne": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              },
+              "l": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              },
+              "se": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              },
+              "s": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              }
+            }
+          },
+          "andar": {
+            "quadrosEsperados": 8,
+            "direcoes": {
+              "n": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "ne": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "l": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "se": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "s": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              }
+            }
+          },
+          "morrer": {
+            "quadrosEsperados": 12,
+            "direcoes": {
+              "n": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              },
+              "ne": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              },
+              "l": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              },
+              "se": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              },
+              "s": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "animal_breeder",
+      "nome": "Criador",
+      "grupo": "civis",
+      "montado": false,
+      "equipamento": "cambito",
+      "estadoDoRedesenho": "planejado",
+      "normal": {
+        "atlas": "sprites/units/animal_breeder/animal_breeder.json",
+        "shaAtlas": "30e4ba60c3ae2a261e1ff6712a21de6a9fecd348aed4800f9ab819147c4a237a",
+        "shaPng": "8e24a3a0fa41d48110f19e5308e98e334d303662261cf83648844a5693d36463",
+        "tamanho": [
+          64,
+          96
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "animacoes": {
+          "parado": {
+            "quadrosEsperados": 1,
+            "direcoes": {
+              "n": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              },
+              "ne": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              },
+              "l": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              },
+              "se": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              },
+              "s": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              }
+            }
+          },
+          "andar": {
+            "quadrosEsperados": 8,
+            "direcoes": {
+              "n": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "ne": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "l": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "se": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "s": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              }
+            }
+          },
+          "morrer": {
+            "quadrosEsperados": 12,
+            "direcoes": {
+              "n": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              },
+              "ne": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              },
+              "l": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              },
+              "se": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              },
+              "s": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "butcher",
+      "nome": "Carneador",
+      "grupo": "civis",
+      "montado": false,
+      "equipamento": "faca de ponta",
+      "estadoDoRedesenho": "planejado",
+      "normal": {
+        "atlas": "sprites/units/butcher/butcher.json",
+        "shaAtlas": "11c3b87387eb9316b7895e84926958dcff307b5e693410262d29215dbbbc8c40",
+        "shaPng": "a7e1370312fe718f63769acd4f5651ff2f5457701e67c49fc3db95e910de4306",
+        "tamanho": [
+          64,
+          96
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "animacoes": {
+          "parado": {
+            "quadrosEsperados": 1,
+            "direcoes": {
+              "n": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              },
+              "ne": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              },
+              "l": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              },
+              "se": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              },
+              "s": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              }
+            }
+          },
+          "andar": {
+            "quadrosEsperados": 8,
+            "direcoes": {
+              "n": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "ne": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "l": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "se": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "s": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              }
+            }
+          },
+          "morrer": {
+            "quadrosEsperados": 12,
+            "direcoes": {
+              "n": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              },
+              "ne": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              },
+              "l": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              },
+              "se": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              },
+              "s": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "fisherman",
+      "nome": "Pescador",
+      "grupo": "civis",
+      "montado": false,
+      "equipamento": "tarrafa",
+      "estadoDoRedesenho": "planejado",
+      "normal": {
+        "atlas": "sprites/units/fisherman/fisherman.json",
+        "shaAtlas": "e825c20fe8b0bc7dba306c233070a71e0ac476c89be477e6b85de1bea6d78375",
+        "shaPng": "20614f0e8fb7930534646c9b617ec4d8f8feea2ba797d4177d6a90d7e736ad7a",
+        "tamanho": [
+          64,
+          96
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "animacoes": {
+          "parado": {
+            "quadrosEsperados": 1,
+            "direcoes": {
+              "n": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              },
+              "ne": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              },
+              "l": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              },
+              "se": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              },
+              "s": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              }
+            }
+          },
+          "andar": {
+            "quadrosEsperados": 8,
+            "direcoes": {
+              "n": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "ne": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "l": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "se": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "s": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              }
+            }
+          },
+          "trabalhar": {
+            "quadrosEsperados": 8,
+            "direcoes": {
+              "n": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "ne": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "l": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "se": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "s": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              }
+            }
+          },
+          "morrer": {
+            "quadrosEsperados": 12,
+            "direcoes": {
+              "n": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              },
+              "ne": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              },
+              "l": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              },
+              "se": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              },
+              "s": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "miner",
+      "nome": "Mineiro",
+      "grupo": "civis",
+      "montado": false,
+      "equipamento": "picareta e candeeiro",
+      "estadoDoRedesenho": "planejado",
+      "normal": {
+        "atlas": "sprites/units/miner/miner.json",
+        "shaAtlas": "7ecd8cb989996779380b457016f0bb00cf417deb130d069f2af8988f544348d9",
+        "shaPng": "8df45239b5f1f1ddf792d8bd62c2733ccf811446e9553f159a8132e86f3623f3",
+        "tamanho": [
+          64,
+          96
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "animacoes": {
+          "parado": {
+            "quadrosEsperados": 1,
+            "direcoes": {
+              "n": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              },
+              "ne": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              },
+              "l": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              },
+              "se": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              },
+              "s": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              }
+            }
+          },
+          "andar": {
+            "quadrosEsperados": 8,
+            "direcoes": {
+              "n": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "ne": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "l": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "se": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "s": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              }
+            }
+          },
+          "morrer": {
+            "quadrosEsperados": 12,
+            "direcoes": {
+              "n": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              },
+              "ne": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              },
+              "l": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              },
+              "se": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              },
+              "s": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "metallurgist",
+      "nome": "Fundidor",
+      "grupo": "civis",
+      "montado": false,
+      "equipamento": "tenaz",
+      "estadoDoRedesenho": "planejado",
+      "normal": {
+        "atlas": "sprites/units/metallurgist/metallurgist.json",
+        "shaAtlas": "f19e2e527473ff36da0ea664ceab432bedab21cda8726fd4c1205799eba0444b",
+        "shaPng": "461756b492f11752e2e9782e36858aa28ad187abc647df3dc2525b53641e8a0d",
+        "tamanho": [
+          64,
+          96
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "animacoes": {
+          "parado": {
+            "quadrosEsperados": 1,
+            "direcoes": {
+              "n": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              },
+              "ne": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              },
+              "l": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              },
+              "se": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              },
+              "s": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              }
+            }
+          },
+          "andar": {
+            "quadrosEsperados": 8,
+            "direcoes": {
+              "n": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "ne": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "l": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "se": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "s": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              }
+            }
+          },
+          "morrer": {
+            "quadrosEsperados": 12,
+            "direcoes": {
+              "n": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              },
+              "ne": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              },
+              "l": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              },
+              "se": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              },
+              "s": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "blacksmith",
+      "nome": "Ferreiro",
+      "grupo": "civis",
+      "montado": false,
+      "equipamento": "martelo de forja",
+      "estadoDoRedesenho": "planejado",
+      "normal": {
+        "atlas": "sprites/units/blacksmith/blacksmith.json",
+        "shaAtlas": "0576a4ee9a68f2a8c42ba5db1fc80a7aa7019b5986654cfc11d7eb449c1ccc6f",
+        "shaPng": "4696cbb64cbcc42fd9c04e88dcae3806b89dc079d1d4bf142c791936f04c2807",
+        "tamanho": [
+          64,
+          96
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "animacoes": {
+          "parado": {
+            "quadrosEsperados": 1,
+            "direcoes": {
+              "n": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              },
+              "ne": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              },
+              "l": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              },
+              "se": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              },
+              "s": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              }
+            }
+          },
+          "andar": {
+            "quadrosEsperados": 8,
+            "direcoes": {
+              "n": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "ne": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "l": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "se": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "s": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              }
+            }
+          },
+          "morrer": {
+            "quadrosEsperados": 12,
+            "direcoes": {
+              "n": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              },
+              "ne": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              },
+              "l": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              },
+              "se": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              },
+              "s": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "recruit",
+      "nome": "Aprendiz",
+      "grupo": "civis",
+      "montado": false,
+      "equipamento": "mãos vazias, chapéu de couro novo",
+      "estadoDoRedesenho": "planejado",
+      "normal": {
+        "atlas": "sprites/units/recruit/recruit.json",
+        "shaAtlas": "720ec6abfe6c2963f301e4ab5fcf3adacd66fecf83815e8e6db22b25c6f36579",
+        "shaPng": "21baaa53602896522fac768af64c2bf352d48f613eb2cdc535e85b730fe02ac8",
+        "tamanho": [
+          64,
+          96
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "animacoes": {
+          "parado": {
+            "quadrosEsperados": 1,
+            "direcoes": {
+              "n": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              },
+              "ne": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              },
+              "l": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              },
+              "se": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              },
+              "s": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              }
+            }
+          },
+          "andar": {
+            "quadrosEsperados": 8,
+            "direcoes": {
+              "n": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "ne": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "l": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "se": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "s": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              }
+            }
+          },
+          "morrer": {
+            "quadrosEsperados": 12,
+            "direcoes": {
+              "n": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              },
+              "ne": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              },
+              "l": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              },
+              "se": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              },
+              "s": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "militia",
+      "nome": "Cabra",
+      "grupo": "militares",
+      "montado": false,
+      "equipamento": "facão",
+      "estadoDoRedesenho": "planejado",
+      "normal": {
+        "atlas": "sprites/units/militia/militia.json",
+        "shaAtlas": "83c13d9d61e62c18749ced46796e00b5ebc5f7a9540c3eb04efe4bb58417ffd8",
+        "shaPng": "ec5cd387916541af5593160447bb1d21c1c5ae2a0f27449ee1f643b556149d0b",
+        "tamanho": [
+          64,
+          96
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "animacoes": {
+          "parado": {
+            "quadrosEsperados": 4,
+            "direcoes": {
+              "n": {
+                "quadros": 4,
+                "desenhosDistintos": 4
+              },
+              "ne": {
+                "quadros": 4,
+                "desenhosDistintos": 4
+              },
+              "l": {
+                "quadros": 4,
+                "desenhosDistintos": 4
+              },
+              "se": {
+                "quadros": 4,
+                "desenhosDistintos": 4
+              },
+              "s": {
+                "quadros": 4,
+                "desenhosDistintos": 4
+              }
+            }
+          },
+          "andar": {
+            "quadrosEsperados": 8,
+            "direcoes": {
+              "n": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "ne": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "l": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "se": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "s": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              }
+            }
+          },
+          "atacar": {
+            "quadrosEsperados": 8,
+            "direcoes": {
+              "n": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "ne": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "l": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "se": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "s": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              }
+            }
+          },
+          "morrer": {
+            "quadrosEsperados": 12,
+            "direcoes": {
+              "n": {
+                "quadros": 12,
+                "desenhosDistintos": 11
+              },
+              "ne": {
+                "quadros": 12,
+                "desenhosDistintos": 11
+              },
+              "l": {
+                "quadros": 12,
+                "desenhosDistintos": 11
+              },
+              "se": {
+                "quadros": 12,
+                "desenhosDistintos": 11
+              },
+              "s": {
+                "quadros": 12,
+                "desenhosDistintos": 11
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "axe_fighter",
+      "nome": "Cabra de Gibão",
+      "grupo": "militares",
+      "montado": false,
+      "equipamento": "facão",
+      "estadoDoRedesenho": "planejado",
+      "normal": {
+        "atlas": "sprites/units/axe_fighter/axe_fighter.json",
+        "shaAtlas": "d162a351e97c24f99488fa1d5e4cbd5792857c1004e943c87a4cdabf9cee4167",
+        "shaPng": "cbc7dfc317f7687aea9b7a05322850b55069a01091c5621283d60fe4d84ddccc",
+        "tamanho": [
+          64,
+          96
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "animacoes": {
+          "parado": {
+            "quadrosEsperados": 1,
+            "direcoes": {
+              "n": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              },
+              "ne": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              },
+              "l": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              },
+              "se": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              },
+              "s": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              }
+            }
+          },
+          "andar": {
+            "quadrosEsperados": 8,
+            "direcoes": {
+              "n": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "ne": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "l": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "se": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "s": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              }
+            }
+          },
+          "atacar": {
+            "quadrosEsperados": 8,
+            "direcoes": {
+              "n": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "ne": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "l": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "se": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "s": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              }
+            }
+          },
+          "morrer": {
+            "quadrosEsperados": 12,
+            "direcoes": {
+              "n": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              },
+              "ne": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              },
+              "l": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              },
+              "se": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              },
+              "s": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "sword_fighter",
+      "nome": "Valente",
+      "grupo": "militares",
+      "montado": false,
+      "equipamento": "peixeira longa",
+      "estadoDoRedesenho": "planejado",
+      "normal": {
+        "atlas": "sprites/units/sword_fighter/sword_fighter.json",
+        "shaAtlas": "8d97276e4a277fc44ab55c372e0530401d163e60b89a207fc70bf955f27fe3e6",
+        "shaPng": "a6da90888666d70fb7e16db7f287958a9ce0aeb609bad37770d3c7ebec74755c",
+        "tamanho": [
+          64,
+          96
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "animacoes": {
+          "parado": {
+            "quadrosEsperados": 1,
+            "direcoes": {
+              "n": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              },
+              "ne": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              },
+              "l": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              },
+              "se": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              },
+              "s": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              }
+            }
+          },
+          "andar": {
+            "quadrosEsperados": 8,
+            "direcoes": {
+              "n": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "ne": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "l": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "se": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "s": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              }
+            }
+          },
+          "atacar": {
+            "quadrosEsperados": 8,
+            "direcoes": {
+              "n": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "ne": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "l": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "se": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "s": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              }
+            }
+          },
+          "morrer": {
+            "quadrosEsperados": 12,
+            "direcoes": {
+              "n": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              },
+              "ne": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              },
+              "l": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              },
+              "se": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              },
+              "s": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "bowman",
+      "nome": "Bodoqueiro",
+      "grupo": "militares",
+      "montado": false,
+      "equipamento": "bodoque",
+      "estadoDoRedesenho": "planejado",
+      "normal": {
+        "atlas": "sprites/units/bowman/bowman.json",
+        "shaAtlas": "397998846bf0050071a1d8a0621d8599cbd24bf2d5a64dfbe56247b24c2bd5b6",
+        "shaPng": "6f64c526cb25d4e2d25d1cddd4cc5815d0d1e434e3750aef3be5467349c978de",
+        "tamanho": [
+          64,
+          96
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "animacoes": {
+          "parado": {
+            "quadrosEsperados": 1,
+            "direcoes": {
+              "n": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              },
+              "ne": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              },
+              "l": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              },
+              "se": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              },
+              "s": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              }
+            }
+          },
+          "andar": {
+            "quadrosEsperados": 8,
+            "direcoes": {
+              "n": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "ne": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "l": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "se": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "s": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              }
+            }
+          },
+          "atacar": {
+            "quadrosEsperados": 8,
+            "direcoes": {
+              "n": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "ne": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "l": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "se": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "s": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              }
+            }
+          },
+          "morrer": {
+            "quadrosEsperados": 12,
+            "direcoes": {
+              "n": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              },
+              "ne": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              },
+              "l": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              },
+              "se": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              },
+              "s": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "crossbowman",
+      "nome": "Cabra de Fogo",
+      "grupo": "militares",
+      "montado": false,
+      "equipamento": "bacamarte",
+      "estadoDoRedesenho": "planejado",
+      "normal": {
+        "atlas": "sprites/units/crossbowman/crossbowman.json",
+        "shaAtlas": "c7a6133f4597cb95f9214a0ab9e0713bb8b2e6bc4952e1ea2f1dd77fb1b57075",
+        "shaPng": "c720282d90dd09e9a540eb4bee6005f26ec23be254d4cbff079e41e2cb9d82dd",
+        "tamanho": [
+          64,
+          96
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "animacoes": {
+          "parado": {
+            "quadrosEsperados": 1,
+            "direcoes": {
+              "n": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              },
+              "ne": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              },
+              "l": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              },
+              "se": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              },
+              "s": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              }
+            }
+          },
+          "andar": {
+            "quadrosEsperados": 8,
+            "direcoes": {
+              "n": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "ne": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "l": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "se": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "s": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              }
+            }
+          },
+          "atacar": {
+            "quadrosEsperados": 8,
+            "direcoes": {
+              "n": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "ne": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "l": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "se": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "s": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              }
+            }
+          },
+          "morrer": {
+            "quadrosEsperados": 12,
+            "direcoes": {
+              "n": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              },
+              "ne": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              },
+              "l": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              },
+              "se": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              },
+              "s": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "lance_carrier",
+      "nome": "Aguilhadeiro",
+      "grupo": "militares",
+      "montado": false,
+      "equipamento": "aguilhada de vaqueiro",
+      "estadoDoRedesenho": "planejado",
+      "normal": {
+        "atlas": "sprites/units/lance_carrier/lance_carrier.json",
+        "shaAtlas": "ee5855fdc824b075073b8ee2afe9b69409ce559587c0a5bc2b2f897704ab07a5",
+        "shaPng": "6d24f9ef119f986216d821c90e42f7ada233659af3ac568c11141e6d7ee34cbd",
+        "tamanho": [
+          64,
+          96
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "animacoes": {
+          "parado": {
+            "quadrosEsperados": 1,
+            "direcoes": {
+              "n": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              },
+              "ne": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              },
+              "l": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              },
+              "se": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              },
+              "s": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              }
+            }
+          },
+          "andar": {
+            "quadrosEsperados": 8,
+            "direcoes": {
+              "n": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "ne": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "l": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "se": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "s": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              }
+            }
+          },
+          "atacar": {
+            "quadrosEsperados": 8,
+            "direcoes": {
+              "n": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "ne": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "l": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "se": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "s": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              }
+            }
+          },
+          "morrer": {
+            "quadrosEsperados": 12,
+            "direcoes": {
+              "n": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              },
+              "ne": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              },
+              "l": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              },
+              "se": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              },
+              "s": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "pikeman",
+      "nome": "Ferrão",
+      "grupo": "militares",
+      "montado": false,
+      "equipamento": "ferrão comprido",
+      "estadoDoRedesenho": "planejado",
+      "normal": {
+        "atlas": "sprites/units/pikeman/pikeman.json",
+        "shaAtlas": "752529a9a2eb74285d1e4673a1ffbe65a594d7968abf271f3352be42930138eb",
+        "shaPng": "fade818e95b4b55286907dd2771392df7207cf5ddaccaf1519ff3373b4a685b6",
+        "tamanho": [
+          64,
+          96
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "animacoes": {
+          "parado": {
+            "quadrosEsperados": 1,
+            "direcoes": {
+              "n": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              },
+              "ne": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              },
+              "l": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              },
+              "se": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              },
+              "s": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              }
+            }
+          },
+          "andar": {
+            "quadrosEsperados": 8,
+            "direcoes": {
+              "n": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "ne": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "l": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "se": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "s": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              }
+            }
+          },
+          "atacar": {
+            "quadrosEsperados": 8,
+            "direcoes": {
+              "n": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "ne": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "l": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "se": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "s": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              }
+            }
+          },
+          "morrer": {
+            "quadrosEsperados": 12,
+            "direcoes": {
+              "n": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              },
+              "ne": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              },
+              "l": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              },
+              "se": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              },
+              "s": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "scout",
+      "nome": "Vaqueiro",
+      "grupo": "militares",
+      "montado": true,
+      "equipamento": "facão",
+      "estadoDoRedesenho": "planejado",
+      "normal": {
+        "atlas": "sprites/units/scout/scout.json",
+        "shaAtlas": "51520c74911c246480af7572c372d37a986d89ea259bedee59e1c97877e26d88",
+        "shaPng": "5541954a327d1b475092929f2eae186ec2f43b1775eca8199eb321d57eea4948",
+        "tamanho": [
+          128,
+          128
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "animacoes": {
+          "parado": {
+            "quadrosEsperados": 1,
+            "direcoes": {
+              "n": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              },
+              "ne": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              },
+              "l": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              },
+              "se": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              },
+              "s": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              }
+            }
+          },
+          "andar": {
+            "quadrosEsperados": 8,
+            "direcoes": {
+              "n": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "ne": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "l": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "se": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "s": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              }
+            }
+          },
+          "atacar": {
+            "quadrosEsperados": 8,
+            "direcoes": {
+              "n": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "ne": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "l": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "se": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "s": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              }
+            }
+          },
+          "morrer": {
+            "quadrosEsperados": 12,
+            "direcoes": {
+              "n": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              },
+              "ne": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              },
+              "l": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              },
+              "se": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              },
+              "s": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "knight",
+      "nome": "Capitão do Bando",
+      "grupo": "militares",
+      "montado": true,
+      "equipamento": "peixeira e cano de fogo",
+      "estadoDoRedesenho": "planejado",
+      "normal": {
+        "atlas": "sprites/units/knight/knight.json",
+        "shaAtlas": "85349e471e3e08e8b210fac761e4c2691138b037bf31663c11b82e2669f078f0",
+        "shaPng": "a497b912c4c4c45e395f12407a83e630389bcb7f15aedc89994d7da94809c3fe",
+        "tamanho": [
+          128,
+          128
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "animacoes": {
+          "parado": {
+            "quadrosEsperados": 1,
+            "direcoes": {
+              "n": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              },
+              "ne": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              },
+              "l": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              },
+              "se": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              },
+              "s": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              }
+            }
+          },
+          "andar": {
+            "quadrosEsperados": 8,
+            "direcoes": {
+              "n": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "ne": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "l": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "se": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "s": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              }
+            }
+          },
+          "atacar": {
+            "quadrosEsperados": 8,
+            "direcoes": {
+              "n": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "ne": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "l": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "se": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "s": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              }
+            }
+          },
+          "morrer": {
+            "quadrosEsperados": 12,
+            "direcoes": {
+              "n": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              },
+              "ne": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              },
+              "l": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              },
+              "se": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              },
+              "s": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "priest",
+      "nome": "Padre",
+      "grupo": "mercenarios",
+      "montado": false,
+      "equipamento": null,
+      "estadoDoRedesenho": "planejado",
+      "normal": {
+        "atlas": "sprites/units/priest/priest.json",
+        "shaAtlas": "1fedafd9381fe4409124aeaf59437f76469ea44c2770366454646a5a22b7e695",
+        "shaPng": "39f63e7826cb15d08c2b0cefc12f59c5a7affa1be51c163b161e1f7e982b38e2",
+        "tamanho": [
+          80,
+          96
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "animacoes": {
+          "parado": {
+            "quadrosEsperados": 1,
+            "direcoes": {
+              "n": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              },
+              "ne": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              },
+              "l": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              },
+              "se": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              },
+              "s": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              }
+            }
+          },
+          "andar": {
+            "quadrosEsperados": 8,
+            "direcoes": {
+              "n": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "ne": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "l": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "se": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "s": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              }
+            }
+          },
+          "rezar": {
+            "quadrosEsperados": 9,
+            "direcoes": {
+              "n": {
+                "quadros": 9,
+                "desenhosDistintos": 9
+              },
+              "ne": {
+                "quadros": 9,
+                "desenhosDistintos": 9
+              },
+              "l": {
+                "quadros": 9,
+                "desenhosDistintos": 9
+              },
+              "se": {
+                "quadros": 9,
+                "desenhosDistintos": 9
+              },
+              "s": {
+                "quadros": 9,
+                "desenhosDistintos": 9
+              }
+            }
+          },
+          "morrer": {
+            "quadrosEsperados": 12,
+            "direcoes": {
+              "n": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              },
+              "ne": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              },
+              "l": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              },
+              "se": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              },
+              "s": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "rebel",
+      "nome": "Retirante",
+      "grupo": "mercenarios",
+      "montado": false,
+      "equipamento": null,
+      "estadoDoRedesenho": "planejado",
+      "normal": {
+        "atlas": "sprites/units/rebel/rebel.json",
+        "shaAtlas": "d40b3a1de4e6e38cb53a69256fb7472e8f3c96d1e3d19afb0a8a6495394f02e0",
+        "shaPng": "83b86ff6ee54273ffaabf4e3bdd777fed3393020bbb53a1218bed7b7e54fa97b",
+        "tamanho": [
+          64,
+          96
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "animacoes": {
+          "parado": {
+            "quadrosEsperados": 1,
+            "direcoes": {
+              "n": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              },
+              "ne": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              },
+              "l": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              },
+              "se": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              },
+              "s": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              }
+            }
+          },
+          "andar": {
+            "quadrosEsperados": 8,
+            "direcoes": {
+              "n": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "ne": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "l": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "se": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "s": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              }
+            }
+          },
+          "atacar": {
+            "quadrosEsperados": 8,
+            "direcoes": {
+              "n": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "ne": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "l": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "se": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "s": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              }
+            }
+          },
+          "morrer": {
+            "quadrosEsperados": 12,
+            "direcoes": {
+              "n": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              },
+              "ne": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              },
+              "l": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              },
+              "se": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              },
+              "s": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "rogue",
+      "nome": "Emboscador",
+      "grupo": "mercenarios",
+      "montado": false,
+      "equipamento": null,
+      "estadoDoRedesenho": "planejado",
+      "normal": {
+        "atlas": "sprites/units/rogue/rogue.json",
+        "shaAtlas": "12da39fcfe016d5b7b13129ab5a9a49d56ab6b3f64fc046684e5895ce26aa033",
+        "shaPng": "db88957d4016385f8e0800003e040eef085d767a7ad66e6288067db4a8f2051d",
+        "tamanho": [
+          64,
+          96
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "animacoes": {
+          "parado": {
+            "quadrosEsperados": 1,
+            "direcoes": {
+              "n": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              },
+              "ne": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              },
+              "l": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              },
+              "se": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              },
+              "s": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              }
+            }
+          },
+          "andar": {
+            "quadrosEsperados": 8,
+            "direcoes": {
+              "n": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "ne": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "l": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "se": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "s": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              }
+            }
+          },
+          "atacar": {
+            "quadrosEsperados": 8,
+            "direcoes": {
+              "n": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "ne": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "l": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "se": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "s": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              }
+            }
+          },
+          "morrer": {
+            "quadrosEsperados": 12,
+            "direcoes": {
+              "n": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              },
+              "ne": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              },
+              "l": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              },
+              "se": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              },
+              "s": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "vagabond",
+      "nome": "Andarilho",
+      "grupo": "mercenarios",
+      "montado": true,
+      "equipamento": null,
+      "estadoDoRedesenho": "planejado",
+      "normal": {
+        "atlas": "sprites/units/vagabond/vagabond.json",
+        "shaAtlas": "becda0712c534a2e6bc141340bb8f9467b6259b5f64c85a0254cf726b9fc076f",
+        "shaPng": "a72301e40f19d3fe19f5dda66a82cefa0223bd2735c5da9fdebd427e8a2a5883",
+        "tamanho": [
+          128,
+          128
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "animacoes": {
+          "parado": {
+            "quadrosEsperados": 1,
+            "direcoes": {
+              "n": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              },
+              "ne": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              },
+              "l": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              },
+              "se": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              },
+              "s": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              }
+            }
+          },
+          "andar": {
+            "quadrosEsperados": 8,
+            "direcoes": {
+              "n": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "ne": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "l": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "se": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "s": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              }
+            }
+          },
+          "atacar": {
+            "quadrosEsperados": 8,
+            "direcoes": {
+              "n": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "ne": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "l": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "se": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "s": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              }
+            }
+          },
+          "morrer": {
+            "quadrosEsperados": 12,
+            "direcoes": {
+              "n": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              },
+              "ne": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              },
+              "l": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              },
+              "se": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              },
+              "s": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "barbarian",
+      "nome": "Bruto do Mato",
+      "grupo": "mercenarios",
+      "montado": false,
+      "equipamento": null,
+      "estadoDoRedesenho": "planejado",
+      "normal": {
+        "atlas": "sprites/units/barbarian/barbarian.json",
+        "shaAtlas": "dbe0be21ac5c4f6e84447a03d9de0ac3b3b5db6cf3ade516297ddb2679c9cbc4",
+        "shaPng": "9534441087ada7e6641c6c7a0851a101b0f93ee87a423621976c4f72690fb586",
+        "tamanho": [
+          64,
+          96
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "animacoes": {
+          "parado": {
+            "quadrosEsperados": 1,
+            "direcoes": {
+              "n": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              },
+              "ne": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              },
+              "l": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              },
+              "se": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              },
+              "s": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              }
+            }
+          },
+          "andar": {
+            "quadrosEsperados": 8,
+            "direcoes": {
+              "n": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "ne": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "l": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "se": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "s": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              }
+            }
+          },
+          "atacar": {
+            "quadrosEsperados": 8,
+            "direcoes": {
+              "n": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "ne": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "l": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "se": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "s": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              }
+            }
+          },
+          "morrer": {
+            "quadrosEsperados": 12,
+            "direcoes": {
+              "n": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              },
+              "ne": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              },
+              "l": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              },
+              "se": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              },
+              "s": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "warrior",
+      "nome": "Jagunço",
+      "grupo": "mercenarios",
+      "montado": false,
+      "equipamento": null,
+      "estadoDoRedesenho": "planejado",
+      "normal": {
+        "atlas": "sprites/units/warrior/warrior.json",
+        "shaAtlas": "0216708a117c09066de721948e00bf6373a6230bbd028deba852954ac9a42250",
+        "shaPng": "6c6c80a197afd635e36ae3d81d92a0ee74c8423eb5f426478a919872d95ead58",
+        "tamanho": [
+          64,
+          96
+        ],
+        "anchor": [
+          0.5,
+          1
+        ],
+        "animacoes": {
+          "parado": {
+            "quadrosEsperados": 1,
+            "direcoes": {
+              "n": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              },
+              "ne": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              },
+              "l": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              },
+              "se": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              },
+              "s": {
+                "quadros": 1,
+                "desenhosDistintos": 1
+              }
+            }
+          },
+          "andar": {
+            "quadrosEsperados": 8,
+            "direcoes": {
+              "n": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "ne": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "l": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "se": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "s": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              }
+            }
+          },
+          "atacar": {
+            "quadrosEsperados": 8,
+            "direcoes": {
+              "n": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "ne": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "l": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "se": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              },
+              "s": {
+                "quadros": 8,
+                "desenhosDistintos": 8
+              }
+            }
+          },
+          "morrer": {
+            "quadrosEsperados": 12,
+            "direcoes": {
+              "n": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              },
+              "ne": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              },
+              "l": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              },
+              "se": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              },
+              "s": {
+                "quadros": 12,
+                "desenhosDistintos": 12
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

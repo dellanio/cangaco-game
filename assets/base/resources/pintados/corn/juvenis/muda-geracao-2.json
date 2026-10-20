@@ -1,0 +1,10 @@
+{
+  "sha256": "400ae0bfbb76d1dc6c3f1df6ad69506771e040efe4b1889f339ae3329d801b94",
+  "prompt": "Create a new transparent hand-painted RTS plant sprite using the attached mature maize ONLY as painting style and botanical reference. Do NOT reproduce the adult corn ears, tassels, dry leaves or tall stalks. Subject: THREE young maize seedlings in one small group, each already with several broad long tapered green leaves curling outward and slightly down, and a short emerging stem. All stem bases touch one common bottom ground line. Plants are noticeably beyond newly sprouted two-leaf shoots, yet still low and leafy, not tall mature maize. Cluster about 1.5 to 1.9 times wider than tall; three stems visible with small negative spaces, natural different leaf angles. Fully visible, isolated, generous transparent margins. Matte hand-painted rustic naturalistic game art, no pixel art or thick outline. Fixed RTS top-down three-quarter camera. Single soft light from above slightly toward viewer/south, no dominant left/right light. Muted living olive-green leaves, warm green highlights, cool shadows and occlusion at overlaps; readable broad leaf planes. NO corn ears, kernels, tassels, flowers, ripe stalks, dry husks, exposed root mass, soil, dirt patch, ground tile, field rows, platform, stones, tools, people, text, labels, scenery, white matte or long cast shadow. Real transparency. This is a genuine juvenile maize stage, not a miniature adult or a crop of the reference.\nCritical correction from rejected first attempt: use a genuinely EMPTY alpha-transparent background. NO green fog, glow, shadow, blurred foliage or background wash around the leaves. Only three SMALL seedlings with about four leaves per plant, low very short stems, roughly 1.8 times wider than tall. NOT tall many-leaved pre-mature plants. Keep all leaves intact and margin transparent on every side.",
+  "limite": 2,
+  "status": "pendente derivacao e revisao",
+  "geracao": "exec-dfa6c499-4083-4ef5-a229-a293c727f015",
+  "aceite": "31ac9a67",
+  "tentativa": 2,
+  "estado": "muda"
+}

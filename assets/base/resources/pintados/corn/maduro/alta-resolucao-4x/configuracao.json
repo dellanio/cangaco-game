@@ -1,0 +1,19 @@
+{
+  "tamanho": [
+    256,
+    384
+  ],
+  "anchor": [
+    0.5,
+    1
+  ],
+  "pe": 368,
+  "regiaoDaRaizInferior": 0.08,
+  "estados": {
+    "presente": {
+      "fonte": "../milho-original-1.png",
+      "altura": 328,
+      "larguraMax": 232
+    }
+  }
+}

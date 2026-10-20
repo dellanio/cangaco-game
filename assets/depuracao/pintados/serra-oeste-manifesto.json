@@ -1,0 +1,82 @@
+{
+  "versao": 1,
+  "assets": [
+    {
+      "id": "western_mountain",
+      "tipo": "interface",
+      "footprint": [
+        6,
+        7
+      ],
+      "tamanho": [
+        768,
+        1152
+      ],
+      "anchor": [
+        0.5,
+        0.9722222222222222
+      ],
+      "estados": {
+        "presente": "sprites/resources/pintados/western_mountain/base.png"
+      },
+      "licenca": "Arte original gerada por OpenAI image_gen, uso autorizado pelo operador",
+      "origem": {
+        "base": "base/resources/pintados/western_mountain/base-original-2.png",
+        "semente": null,
+        "geracao": "exec-13d0e938-72f2-4f7e-9a87-a9faac00cde5"
+      }
+    },
+    {
+      "id": "western_mountain_iron_ore",
+      "tipo": "interface",
+      "footprint": [
+        1,
+        1
+      ],
+      "tamanho": [
+        128,
+        128
+      ],
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "estados": {
+        "presente": "sprites/resources/pintados/western_mountain/veios/ferro/presente.png",
+        "reduzido": "sprites/resources/pintados/western_mountain/veios/ferro/reduzido.png",
+        "remanescente": "sprites/resources/pintados/western_mountain/veios/ferro/remanescente.png"
+      },
+      "licenca": "Arte original gerada por OpenAI image_gen, uso autorizado pelo operador",
+      "origem": {
+        "base": "base/resources/pintados/western_mountain/veios/ferro/presente-original-1.png",
+        "semente": null
+      }
+    },
+    {
+      "id": "western_mountain_gold_ore",
+      "tipo": "interface",
+      "footprint": [
+        1,
+        1
+      ],
+      "tamanho": [
+        128,
+        128
+      ],
+      "anchor": [
+        0.5,
+        0.875
+      ],
+      "estados": {
+        "presente": "sprites/resources/pintados/western_mountain/veios/ouro/presente.png",
+        "reduzido": "sprites/resources/pintados/western_mountain/veios/ouro/reduzido.png",
+        "remanescente": "sprites/resources/pintados/western_mountain/veios/ouro/remanescente.png"
+      },
+      "licenca": "Arte original gerada por OpenAI image_gen, uso autorizado pelo operador",
+      "origem": {
+        "base": "base/resources/pintados/western_mountain/veios/ouro/presente-original-1.png",
+        "semente": null
+      }
+    }
+  ]
+}

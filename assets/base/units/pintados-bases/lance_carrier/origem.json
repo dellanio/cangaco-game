@@ -1,0 +1,15 @@
+{
+  "id": "lance_carrier",
+  "usaChapeu": false,
+  "base": "base/units/pintados-bases/lance_carrier/original.png",
+  "sha256": "617bbfa9c7a96365ab329796a5bbbe74001d9988a711c08989d8d4a72da883e3",
+  "derivado": "sprites/units/pintados-bases/lance_carrier/base.png",
+  "sha256Derivado": "a3d46ff9024e16935d168b28b4b1f8f8fee0bfe6aecbaf013ab4c67fbd210b50",
+  "atlasNormal": "sprites/units/lance_carrier/lance_carrier.json",
+  "sha256AtlasNormal": "ee5855fdc824b075073b8ee2afe9b69409ce559587c0a5bc2b2f897704ab07a5",
+  "pngNormal": "sprites/units/lance_carrier/lance_carrier.png",
+  "sha256PngNormal": "6d24f9ef119f986216d821c90e42f7ada233659af3ac568c11141e6d7ee34cbd",
+  "aprovacao": "Operador em 2026-10-18; somente bases de repouso",
+  "origemExterna": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\2026-10-piloto-pintado\\identidades-aguilhadeiro-20261018\\lance_carrier\\original-1.png",
+  "tentativa": 1
+}

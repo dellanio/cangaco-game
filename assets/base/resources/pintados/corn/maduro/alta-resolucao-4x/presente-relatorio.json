@@ -1,0 +1,51 @@
+{
+  "estado": "presente",
+  "fonte": "milho-original-1.png",
+  "sha256": "b95fc75316a1b1f44e2335f050721036766e8c3f10ca48467e3656ca72d278a4",
+  "canvasFonte": [
+    992,
+    1586
+  ],
+  "caixaFonte": {
+    "x": 118,
+    "y": 23,
+    "w": 761,
+    "h": 1512,
+    "n": 457930
+  },
+  "raizX": 499.11708058793715,
+  "escala": 0.21684854497354497,
+  "tamanho": [
+    256,
+    384
+  ],
+  "anchor": [
+    0.5,
+    1
+  ],
+  "pe": 368,
+  "caixa": {
+    "x": 46,
+    "y": 41,
+    "w": 165,
+    "h": 328,
+    "n": 21514
+  },
+  "master": {
+    "tamanho": [
+      512,
+      768
+    ],
+    "caixa": {
+      "x": 91,
+      "y": 81,
+      "w": 330,
+      "h": 656,
+      "n": 86223
+    },
+    "escala": 0.21705522486772486,
+    "sha256": "6f7b3df1663d8674af97509542fdd754b6e81faff948f314812b9583df23b4d9"
+  },
+  "sha256Derivado": "281b0468e0730a09c55b67797a17ad9e92a4200c313014e438b65f9e2beba563",
+  "origem": "recorte,escala uniforme bilinear com alfa premultiplicado,registro rigido;nenhuma pintura por codigo"
+}

@@ -1,0 +1,11 @@
+{
+  "geracao": "exec-389989c9-eb32-4597-b4bf-7c084ed1a659",
+  "aceite": "8d347b96",
+  "estado": "completo",
+  "tentativa": 2,
+  "limite": 2,
+  "prompt": "Edit this OWN generated RTS workshop sprite only to fix the CROPPED CANVAS. Preserve the entire building design, geometry, empty platforms, materials, perspective and lighting exactly. The roof ridge at the top, both side eaves and the lower-left foundation must be FULLY visible. Zoom the ENTIRE object OUT by about 20 percent and center it on a larger genuinely TRANSPARENT canvas, leaving at least 80 pixels clear transparent margin on ALL FOUR sides including top ridge and outer eaves. Draw the tiny missing continuation of cropped extremities naturally. No additional objects, no ground, no workers, no stock, no text, no painted background. It must be one complete fully framed building, with clear transparent breathing room, never touching image edges. Keep true alpha transparency.",
+  "status": "pendente derivacao e revisao",
+  "correcao": "fonte1 sem margem nas extremidades; correcao nativa de enquadramento",
+  "sha256": "03e6d1081a3c9e73e6e4ba4f55e84c321fbddefe537a936a42f332b6301895a0"
+}

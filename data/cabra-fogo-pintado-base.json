@@ -1,0 +1,36 @@
+{
+  "tamanho": [
+    64,
+    96
+  ],
+  "anchor": [
+    0.5,
+    1
+  ],
+  "pe": 90,
+  "limiar": 128,
+  "direcoes": [
+    "s",
+    "so",
+    "o",
+    "no",
+    "n",
+    "ne",
+    "l",
+    "se"
+  ],
+  "unidades": [
+    {
+      "id": "crossbowman",
+      "usaChapeu": false,
+      "base": "base/units/pintados-bases/crossbowman/original.png",
+      "sha256": "0fbcc46de08333be9e19fe3a298db415bce34ade7d284604283623e18191842b",
+      "derivado": "sprites/units/pintados-bases/crossbowman/base.png",
+      "sha256Derivado": "b115a25e950e0b05957ba5ac893be6ff5117777445d80d4f3baead0a927189e6",
+      "atlasNormal": "sprites/units/crossbowman/crossbowman.json",
+      "sha256AtlasNormal": "c7a6133f4597cb95f9214a0ab9e0713bb8b2e6bc4952e1ea2f1dd77fb1b57075",
+      "pngNormal": "sprites/units/crossbowman/crossbowman.png",
+      "sha256PngNormal": "c720282d90dd09e9a540eb4bee6005f26ec23be254d4cbff079e41e2cb9d82dd"
+    }
+  ]
+}

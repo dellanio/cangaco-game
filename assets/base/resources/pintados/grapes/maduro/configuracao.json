@@ -1,0 +1,19 @@
+{
+  "tamanho": [
+    256,
+    384
+  ],
+  "anchor": [
+    0.5,
+    1
+  ],
+  "regiaoDaRaizInferior": 0.08,
+  "estados": {
+    "presente": {
+      "fonte": "cana-original-1.png",
+      "larguraMax": 224,
+      "altura": 344
+    }
+  },
+  "pe": 368
+}

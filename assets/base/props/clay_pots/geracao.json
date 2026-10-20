@@ -1,0 +1,87 @@
+{
+  "ferramenta": "OpenAI image_gen nativa",
+  "semente": null,
+  "semente_nota": "Nao disponibilizada pela ferramenta",
+  "geracoes": [
+    {
+      "arquivo_id": "exec-a6129e8c-4798-4a59-aaae-4893958c6acb",
+      "arquivo": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\sertao-mapa\\clay_pots\\generation-01.png",
+      "prompt": "Use case: stylized-concept. Generate ONE original isolated decorative game sprite, Paraiba Brazilian sertao circa 1930. Match reference 1 ox bones most closely for hand-painted brushwork, restrained earthy materials, four readable value groups and tiny RTS prop scale; references 2 well and 3 ox cart only supporting material and paint style. Camera elevated 50 degrees top-down three-quarter looking from SOUTH on an ORTHOGONAL square grid, not isometric or frontal. Clearly show upper surfaces with foreshortened depth. Footprint 1x1, must read at 64x64 with maximum object width 56 pixels after downsampling. True transparent RGBA background. Entire object within frame with transparent margin. Single light directly overhead slightly toward south/camera, ZERO east-west component, equally lit left and right, only short tight contact shadow. No ground patch, ground tile, dirt scattered around, long or lateral shadow, scenery, large plants, people, text, border, watermark, black outline, plastic 3D or asset from the 1998 game. Output high-resolution clean painting for Lanczos reduction. SUBJECT: Two squat fired-clay terracotta pots and one traditional Brazilian moringa water jug with narrow neck, grouped touching on ground, one pot visibly cracked. Camera sees inside the open rims and tops, handmade matte ceramic, restrained earthy red-orange. No additional props.",
+      "resultado": "Selecionada: camera elevada com superficies superiores visiveis, sem terreno nem sombra longa lateral; homologacao pendente."
+    }
+  ],
+  "referencias": {
+    "ossada": "assets/sprites/props/ox_bones/normal.png",
+    "cacimba": "assets/sprites/props/well/normal.png",
+    "carroca": "assets/sprites/props/ox_cart/normal.png"
+  },
+  "processamento": {
+    "biblioteca": "Pillow",
+    "crop_alpha": [
+      0,
+      17,
+      1240,
+      1254
+    ],
+    "tamanho_recorte": [
+      1240,
+      1237
+    ],
+    "redimensionamento": "Lanczos; preserva alfa; sem repintura; recorte de margens totalmente transparentes apos reducao para alinhar o pe",
+    "tamanho_reduzido": [
+      56,
+      56
+    ],
+    "crop_alpha_apos_reducao": [
+      7,
+      3,
+      52,
+      52
+    ],
+    "tamanho_apos_recorte_final": [
+      45,
+      49
+    ],
+    "offset": [
+      9,
+      15
+    ],
+    "canvas": [
+      64,
+      64
+    ],
+    "anchor_normalizado": [
+      0.5,
+      1
+    ]
+  },
+  "homologacao_visual": "Pendente de avaliacao do operador",
+  "arquivos": {
+    "base.png": {
+      "sha256": "512b3efb34a1d89f8ac4607da43ba9a8059f25351078f235cc07282a23c7667c",
+      "dimensoes": [
+        1254,
+        1254
+      ],
+      "modo": "RGBA",
+      "alpha_extremos": [
+        0,
+        255
+      ]
+    },
+    "normal.png": {
+      "sha256": "9d7097ce90f70a15d67feadb8a19aa4ebf6d990b408169979dcf2fe034f95837",
+      "dimensoes": [
+        64,
+        64
+      ],
+      "modo": "RGBA",
+      "alpha_bbox": [
+        9,
+        15,
+        54,
+        64
+      ]
+    }
+  }
+}

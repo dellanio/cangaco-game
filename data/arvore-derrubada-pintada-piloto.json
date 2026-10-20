@@ -1,0 +1,159 @@
+{
+  "tamanhoLogico": [
+    192,
+    128
+  ],
+  "tamanhoTextura": [
+    384,
+    256
+  ],
+  "corteTextura": [
+    192,
+    128
+  ],
+  "anchor": [
+    0.5,
+    0.5
+  ],
+  "limiar": 128,
+  "escalaFonte": 0.145,
+  "estados": {
+    "caida_1": {
+      "arquivo": "sprites/vegetation/pintados/arvore-caida/caida-1.png",
+      "base": "base/vegetation/pintados/arvore-caida/caida-1-original.png",
+      "prompt": "base/vegetation/pintados/arvore-caida/caida-1-prompt.txt",
+      "geracao": "exec-fa9cc3b3-e5de-45b8-ab71-ac9f384154d6",
+      "sha256Fonte": "51977e09676f6bd43e86b4ec2f2d2d2314d5fd45c47d2fb6e85880c7abcb6f64",
+      "sha256Derivado": "e6d579106eea61619c6606aeac98a0b795328324cb743071611f71a3b4933592",
+      "caixa": {
+        "x0": 178,
+        "y0": 88,
+        "x1": 244,
+        "y1": 143,
+        "w": 67,
+        "h": 56,
+        "n": 2104,
+        "alcance": 59.64059020499378
+      },
+      "corteFonte": [
+        345,
+        850
+      ]
+    },
+    "caida_2": {
+      "arquivo": "sprites/vegetation/pintados/arvore-caida/caida-2.png",
+      "base": "base/vegetation/pintados/arvore-caida/caida-2-original.png",
+      "prompt": "base/vegetation/pintados/arvore-caida/caida-2-prompt.txt",
+      "geracao": "exec-b62e804b-c946-426d-a07e-f270def0a5e2",
+      "sha256Fonte": "88e208bbd73474950870373bec0bc211bc981529c273326786d284c28f37427b",
+      "sha256Derivado": "96f561783bd2dcb85292bc9fbad3ce4dc8d5618a554db30787dc0fd2a6b29d2c",
+      "caixa": {
+        "x0": 178,
+        "y0": 65,
+        "x1": 283,
+        "y1": 139,
+        "w": 106,
+        "h": 75,
+        "n": 3145,
+        "alcance": 106.50821564555477
+      },
+      "corteFonte": [
+        345,
+        850
+      ]
+    },
+    "caida_3": {
+      "arquivo": "sprites/vegetation/pintados/arvore-caida/caida-3.png",
+      "base": "base/vegetation/pintados/arvore-caida/caida-3-original.png",
+      "prompt": "base/vegetation/pintados/arvore-caida/caida-3-prompt.txt",
+      "geracao": "exec-ccf85c52-403c-4d7f-aa5b-f3150de2e7ba",
+      "sha256Fonte": "4487eda405b0482917f9c9c7500dc22af51cbe63d19d369e028bc311e6475471",
+      "sha256Derivado": "da43bca112216596273e6ce754b326c47116a006073c3c2313a1d38f298d77a6",
+      "caixa": {
+        "x0": 178,
+        "y0": 15,
+        "x1": 347,
+        "y1": 143,
+        "w": 170,
+        "h": 129,
+        "n": 5890,
+        "alcance": 162.56075787224913
+      },
+      "corteFonte": [
+        345,
+        850
+      ]
+    },
+    "caida_4": {
+      "arquivo": "sprites/vegetation/pintados/arvore-caida/caida-4.png",
+      "base": "base/vegetation/pintados/arvore-caida/caida-4-original.png",
+      "prompt": "base/vegetation/pintados/arvore-caida/caida-4-prompt.txt",
+      "geracao": "exec-540465ef-d8a7-4d42-97d1-002b73569377",
+      "sha256Fonte": "4dee6cf786e6f01804c81ebce4573dc1ab084f00a4ee34d275b8df3fbd3b041c",
+      "sha256Derivado": "cec253fe7f1f37ca039cbad9e41dd849459a660e566207c010a2f927a6a3a915",
+      "caixa": {
+        "x0": 178,
+        "y0": 9,
+        "x1": 362,
+        "y1": 143,
+        "w": 185,
+        "h": 135,
+        "n": 6601,
+        "alcance": 176.64653973401235
+      },
+      "corteFonte": [
+        345,
+        850
+      ]
+    }
+  },
+  "regiaoDoCorte": 32,
+  "larguraMax": 370,
+  "alturaMax": 244,
+  "normais": {
+    "caida_1": {
+      "arquivo": "sprites/vegetation/arvore-caida/caida-1.png",
+      "sha256": "cd434882674750b2a3b3b8a96d2be04acc65626f8316c8610b602471abf82a72"
+    },
+    "caida_2": {
+      "arquivo": "sprites/vegetation/arvore-caida/caida-2.png",
+      "sha256": "78ed1e140a8181fca1a07c1ba74c93bf951f43ad9a47be9780b7b7d17704221d"
+    },
+    "caida_3": {
+      "arquivo": "sprites/vegetation/arvore-caida/caida-3.png",
+      "sha256": "a7c97a909e6d34cb7987cc5f6cf8ff900452f8939f8ff2e92a1fb77f67df770f"
+    },
+    "caida_4": {
+      "arquivo": "sprites/vegetation/arvore-caida/caida-4.png",
+      "sha256": "8b11833765d8d5ab987bd0629e426edb0ced232f59b52a6036ce0ee2d1c4ff4c"
+    }
+  },
+  "entradaNormal": {
+    "id": "arvore-caida",
+    "tipo": "trabalho",
+    "footprint": [
+      1,
+      1
+    ],
+    "tamanho": [
+      192,
+      128
+    ],
+    "anchor": [
+      0.5,
+      0.5
+    ],
+    "estados": {
+      "caida_1": "sprites/vegetation/arvore-caida/caida-1.png",
+      "caida_2": "sprites/vegetation/arvore-caida/caida-2.png",
+      "caida_3": "sprites/vegetation/arvore-caida/caida-3.png",
+      "caida_4": "sprites/vegetation/arvore-caida/caida-4.png"
+    },
+    "licenca": "gerado pelo Codex (image_generation) para o projeto em 2026-10-16; sem asset do jogo de 1998",
+    "origem": {
+      "base": "base/vegetation/arvore-caida/base.png",
+      "semente": null,
+      "nota": "I-TELA-LENHADOR-CORTA-E-DERRUBA: a arvore derrubada, deitada no chao, um estado por tronco que ainda esta nela (4 a 1); a base do tronco cortado no centro do PNG, que cai no centro do tile; registro em base/vegetation/arvore-caida/geracao.json."
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "estado": "crescendo_2",
+  "fonte": "crescendo_2-original-1.png",
+  "sha256": "7ff8a6d63eb0a8f863200034989cb27990027b5b915c1d1edcc4e78523f1b279",
+  "canvasFonte": [
+    1186,
+    1327
+  ],
+  "caixaFonte": {
+    "x": 54,
+    "y": 63,
+    "w": 1098,
+    "h": 1201,
+    "n": 598821
+  },
+  "raizX": 624.4911429486887,
+  "escala": 0.13259783513738552,
+  "tamanho": [
+    192,
+    256
+  ],
+  "anchor": [
+    0.5,
+    1
+  ],
+  "pe": 250,
+  "caixa": {
+    "x": 21,
+    "y": 91,
+    "w": 145,
+    "h": 160,
+    "n": 10541
+  },
+  "sha256Derivado": "5863d217dbee48ce90e37dc19f7c65fdaece3e3b087060825f8ed9e0882ba38f",
+  "origem": "recorte,escala uniforme bilinear com alfa premultiplicado,registro rigido;nenhuma pintura por codigo"
+}

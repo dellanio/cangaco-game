@@ -1,0 +1,40 @@
+{
+  "tamanhoLogico": [
+    192,
+    256
+  ],
+  "tamanhoTextura": [
+    384,
+    512
+  ],
+  "densidade": 2,
+  "peTextura": 500,
+  "alturaTextura": 124,
+  "larguraMaxTextura": 224,
+  "anchor": [
+    0.5,
+    1
+  ],
+  "limiar": 128,
+  "iouMinimo": 0.8,
+  "invernoMinimoGMenosR": 0,
+  "secaMinimoRMenosG": 8,
+  "estados": {
+    "macambira": {
+      "arquivo": "sprites/vegetation/pintados/macambira/inverno-2x.png",
+      "sha256": "e36cb9e7803349d9f4d875d5a06c98e38182062dd24ac1a3d64c7b98f20ef8e2",
+      "fonte": "base/vegetation/pintados/macambira/inverno-original.png",
+      "sha256Fonte": "4cf90cab8006162e02ffc0ac316539d67d308539fa12ffc2f9d0c1967d8ca882",
+      "arquivo1x": "sprites/vegetation/pintados/macambira/inverno.png",
+      "sha2561x": "66b6ab558523134f66025b9fdfbcb2ac69e6a511c84043d5ffb008c9e1996294"
+    },
+    "seca:macambira": {
+      "arquivo": "sprites/vegetation/pintados/macambira/seca-2x.png",
+      "sha256": "2aa22c51b73bae0b01d28b5591710357ed36d87d0226049b02ba70561221bc91",
+      "fonte": "base/vegetation/pintados/macambira/seca-original.png",
+      "sha256Fonte": "baa1e4b187e47287e33e7553890480de71e5019cd265ce5a3e1150505b09e697",
+      "arquivo1x": "sprites/vegetation/pintados/macambira/seca.png",
+      "sha2561x": "51f4399ebb30b81515f8dd35b0d87f95234993bb412c11884473d70614b7dd32"
+    }
+  }
+}

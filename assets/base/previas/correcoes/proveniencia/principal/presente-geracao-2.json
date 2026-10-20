@@ -1,0 +1,12 @@
+{
+  "id": "exec-0c3b2878-adb7-42bf-8842-a38cfb5b0f6c",
+  "arquivo": "presente-original-2.png",
+  "prompt": "presente-prompt-2.txt",
+  "sha256": "8e54ebc351319fce06c0b7c52c6f2bc8621eab3be7d0c6b8588cbe160402532a",
+  "aceite": "3ec50ceb",
+  "tentativa": 2,
+  "limite": 2,
+  "estado": "presente",
+  "referencia": "presente-original-1.png",
+  "status": "pendente medidas/encaixe;nao integrado"
+}

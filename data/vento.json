@@ -1,0 +1,84 @@
+{
+  "direcao": {
+    "x": 1,
+    "y": 0
+  },
+  "forca": 0.7,
+  "amplitudeMaximaGraus": 4,
+  "periodoTicks": 32,
+  "rajada": {
+    "intervaloTicks": 120,
+    "duracaoTicks": 24,
+    "velocidadeTilesPorTick": 2
+  },
+  "vegetacaoQueBalanca": [
+    "tree"
+  ],
+  "especies": {
+    "presente": {
+      "amplitude": 1,
+      "velocidade": 1
+    },
+    "umbuzeiro": {
+      "amplitude": 1,
+      "velocidade": 1
+    },
+    "mandacaru": {
+      "amplitude": 0.15,
+      "velocidade": 1
+    },
+    "facheiro": {
+      "amplitude": 0.15,
+      "velocidade": 1
+    },
+    "xique-xique": {
+      "amplitude": 0.15,
+      "velocidade": 1
+    },
+    "macambira": {
+      "amplitude": 0.3,
+      "velocidade": 1
+    },
+    "seca": {
+      "amplitude": 1,
+      "velocidade": 1
+    },
+    "seca:umbuzeiro": {
+      "amplitude": 1,
+      "velocidade": 1
+    },
+    "seca:mandacaru": {
+      "amplitude": 0.15,
+      "velocidade": 1
+    },
+    "seca:facheiro": {
+      "amplitude": 0.15,
+      "velocidade": 1
+    },
+    "seca:xique-xique": {
+      "amplitude": 0.15,
+      "velocidade": 1
+    },
+    "seca:macambira": {
+      "amplitude": 0.3,
+      "velocidade": 1
+    }
+  },
+  "variacaoPorArvore": 0.4,
+  "calmaria": {
+    "fracaoParada": 0.4,
+    "rajadaNaParada": 0.35
+  },
+  "_docCalmaria": "I-TELA-ARVORES-BALANCAM-DIFERENTE (pedido do operador, 2026-10-18): a fracao de arvores que ficam paradas (escolhidas pela posicao, src/render/vento.ts arvoreParada) e quanto a rajada ainda mexe a parada. variacaoPorArvore e o desvio de forca e de ritmo entre as que balancam.",
+  "copaQueBalanca": [
+    "presente"
+  ],
+  "_docCopaQueBalanca": "I-TELA-VENTO-SO-NA-COPA (pedido do operador, 2026-10-17): so a copa (as folhas, lidas da arte por src/render/copa-da-arvore.ts) gira com o vento, em volta da base dela; o tronco fica parado. So as especies desta lista tem copa que balanca: os cactos e a macambira sao rigidos, e a arvore seca nao tem folha.",
+  "perlin": {
+    "semente": 193019,
+    "escalaEspacial": 12,
+    "periodoTicks": 65,
+    "intensidade": 0.38
+  },
+  "_docPerlin": "Ruido gradiente coerente: escala em tiles, periodo em ticks e mistura em [0,1]. Preserva amplitude por especie, tronco e propagacao da rajada."
+}

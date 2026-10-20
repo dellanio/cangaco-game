@@ -1,0 +1,43 @@
+{
+  "tamanho": 64,
+  "master": 128,
+  "anchor": [
+    0.5,
+    1
+  ],
+  "estados": [
+    "padrao",
+    "v1",
+    "v2",
+    "v3"
+  ],
+  "rotacoes": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "margem": {
+    "largura": 12,
+    "feather": 4,
+    "amplitudes": [
+      1.5,
+      0.75
+    ],
+    "frequencias": [
+      1,
+      3
+    ]
+  },
+  "luminancia": [
+    0.2126,
+    0.7152,
+    0.0722
+  ],
+  "desvioMin": 2,
+  "desvioMax": 20,
+  "costuraMax": 15,
+  "diferencaMinDeLuminosidade": 8,
+  "fonteSolo": "solo-original-1.png",
+  "fonteAreia": "areia-aprovada.png"
+}

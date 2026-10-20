@@ -1,0 +1,474 @@
+{
+  "versao": 1,
+  "checkpoint": 20,
+  "branch": "codex-unidades-pintadas",
+  "total": 29,
+  "personagensTratados": 20,
+  "basesNovas": 18,
+  "unidadesComAnimacoesCompletas": 0,
+  "regraChapeus": [
+    "serf",
+    "laborer",
+    "farmer"
+  ],
+  "escopoIntegrado": "somente-repouso-piloto-DEV",
+  "frentesPendentes": [
+    "animacoes-reais-das-29unidades",
+    "vegetacao-e-arvores",
+    "agua-e-terrenos",
+    "solo-milho-e-cana",
+    "pedreira-e-desgaste-localizado",
+    "minas-e-montanhas-ouro-ferro-carvao"
+  ],
+  "unidades": [
+    {
+      "id": "serf",
+      "nome": "Carregador",
+      "usaChapeu": true,
+      "estadoBase": "piloto-parcial-anterior",
+      "animacoes": "caminhada-bloqueada",
+      "unidadeCompleta": false,
+      "config": null,
+      "base": null,
+      "sha256": null,
+      "derivado": null,
+      "capturas": []
+    },
+    {
+      "id": "laborer",
+      "nome": "Obreiro",
+      "usaChapeu": true,
+      "estadoBase": "piloto-parcial-anterior",
+      "animacoes": "caminhada-bloqueada",
+      "unidadeCompleta": false,
+      "config": null,
+      "base": null,
+      "sha256": null,
+      "derivado": null,
+      "capturas": []
+    },
+    {
+      "id": "stonemason",
+      "nome": "Cabra da Pedreira",
+      "usaChapeu": false,
+      "estadoBase": "repouso-integrado-DEV",
+      "animacoes": "pendentes",
+      "unidadeCompleta": false,
+      "config": "data/civis-pintados-bases.json",
+      "base": "base/units/pintados-bases/stonemason/original.png",
+      "sha256": "13bfecf99ded75ebe08c3314d0ff52d1b312a0780c745c82aeebd48394c64808",
+      "derivado": "sprites/units/pintados-bases/stonemason/base.png",
+      "capturas": [
+        "screenshots/I-TELA-BASES-PINTADAS-NO-JOGO-1-bases-pintadas-no-jogo-zoom-2.png",
+        "screenshots/I-TELA-BASES-PINTADAS-NO-JOGO-2-bases-pintadas-no-jogo-zoom-1.png",
+        "screenshots/I-TELA-BASES-PINTADAS-NO-JOGO-3-bases-pintadas-no-jogo-zoom-0.5.png"
+      ]
+    },
+    {
+      "id": "woodcutter",
+      "nome": "Lenhador",
+      "usaChapeu": false,
+      "estadoBase": "repouso-integrado-DEV",
+      "animacoes": "pendentes",
+      "unidadeCompleta": false,
+      "config": "data/civis-pintados-bases.json",
+      "base": "base/units/pintados-bases/woodcutter/original.png",
+      "sha256": "be701250c3a6cd623be8babcc289bb79631220196a959d58a095c1371e4e6549",
+      "derivado": "sprites/units/pintados-bases/woodcutter/base.png",
+      "capturas": [
+        "screenshots/I-TELA-BASES-PINTADAS-NO-JOGO-1-bases-pintadas-no-jogo-zoom-2.png",
+        "screenshots/I-TELA-BASES-PINTADAS-NO-JOGO-2-bases-pintadas-no-jogo-zoom-1.png",
+        "screenshots/I-TELA-BASES-PINTADAS-NO-JOGO-3-bases-pintadas-no-jogo-zoom-0.5.png"
+      ]
+    },
+    {
+      "id": "carpenter",
+      "nome": "Carpina",
+      "usaChapeu": false,
+      "estadoBase": "repouso-integrado-DEV",
+      "animacoes": "pendentes",
+      "unidadeCompleta": false,
+      "config": "data/civis-pintados-bases.json",
+      "base": "base/units/pintados-bases/carpenter/original.png",
+      "sha256": "3c5063bf7fdd0e767aa855213fbf1b22d89af9f182af911854e16accfcc6e4a0",
+      "derivado": "sprites/units/pintados-bases/carpenter/base.png",
+      "capturas": [
+        "screenshots/I-TELA-BASES-PINTADAS-NO-JOGO-1-bases-pintadas-no-jogo-zoom-2.png",
+        "screenshots/I-TELA-BASES-PINTADAS-NO-JOGO-2-bases-pintadas-no-jogo-zoom-1.png",
+        "screenshots/I-TELA-BASES-PINTADAS-NO-JOGO-3-bases-pintadas-no-jogo-zoom-0.5.png"
+      ]
+    },
+    {
+      "id": "farmer",
+      "nome": "Roceiro",
+      "usaChapeu": true,
+      "estadoBase": "repouso-integrado-DEV",
+      "animacoes": "pendentes",
+      "unidadeCompleta": false,
+      "config": "data/civis-pintados-bases.json",
+      "base": "base/units/pintados-bases/farmer/original.png",
+      "sha256": "9bc46eccbfdf486d2f100c34748f879464452134b60026330c09235512422c36",
+      "derivado": "sprites/units/pintados-bases/farmer/base.png",
+      "capturas": [
+        "screenshots/I-TELA-BASES-PINTADAS-NO-JOGO-1-bases-pintadas-no-jogo-zoom-2.png",
+        "screenshots/I-TELA-BASES-PINTADAS-NO-JOGO-2-bases-pintadas-no-jogo-zoom-1.png",
+        "screenshots/I-TELA-BASES-PINTADAS-NO-JOGO-3-bases-pintadas-no-jogo-zoom-0.5.png"
+      ]
+    },
+    {
+      "id": "baker",
+      "nome": "Forneiro",
+      "usaChapeu": false,
+      "estadoBase": "repouso-integrado-DEV",
+      "animacoes": "pendentes",
+      "unidadeCompleta": false,
+      "config": "data/civis-pintados-bases.json",
+      "base": "base/units/pintados-bases/baker/original.png",
+      "sha256": "8bf9a4be552d2f12aa9b8d5ba6f085c76e59d5b92f6ec548b73aa8dee65041e2",
+      "derivado": "sprites/units/pintados-bases/baker/base.png",
+      "capturas": [
+        "screenshots/I-TELA-BASES-PINTADAS-NO-JOGO-1-bases-pintadas-no-jogo-zoom-2.png",
+        "screenshots/I-TELA-BASES-PINTADAS-NO-JOGO-2-bases-pintadas-no-jogo-zoom-1.png",
+        "screenshots/I-TELA-BASES-PINTADAS-NO-JOGO-3-bases-pintadas-no-jogo-zoom-0.5.png"
+      ]
+    },
+    {
+      "id": "animal_breeder",
+      "nome": "Criador",
+      "usaChapeu": false,
+      "estadoBase": "repouso-integrado-DEV",
+      "animacoes": "pendentes",
+      "unidadeCompleta": false,
+      "config": "data/civis-pintados-bases.json",
+      "base": "base/units/pintados-bases/animal_breeder/original.png",
+      "sha256": "f88e923a2467562cc8b6f82831efbb6d97b64a81567503212878edc1a41d6e2c",
+      "derivado": "sprites/units/pintados-bases/animal_breeder/base.png",
+      "capturas": [
+        "screenshots/I-TELA-BASES-PINTADAS-NO-JOGO-1-bases-pintadas-no-jogo-zoom-2.png",
+        "screenshots/I-TELA-BASES-PINTADAS-NO-JOGO-2-bases-pintadas-no-jogo-zoom-1.png",
+        "screenshots/I-TELA-BASES-PINTADAS-NO-JOGO-3-bases-pintadas-no-jogo-zoom-0.5.png"
+      ]
+    },
+    {
+      "id": "butcher",
+      "nome": "Carneador",
+      "usaChapeu": false,
+      "estadoBase": "repouso-integrado-DEV",
+      "animacoes": "pendentes",
+      "unidadeCompleta": false,
+      "config": "data/civis-pintados-bases.json",
+      "base": "base/units/pintados-bases/butcher/original.png",
+      "sha256": "fc1911786101678327f810ed3471858336f92391f95d23c8208df707d32f24dc",
+      "derivado": "sprites/units/pintados-bases/butcher/base.png",
+      "capturas": [
+        "screenshots/I-TELA-BASES-PINTADAS-NO-JOGO-1-bases-pintadas-no-jogo-zoom-2.png",
+        "screenshots/I-TELA-BASES-PINTADAS-NO-JOGO-2-bases-pintadas-no-jogo-zoom-1.png",
+        "screenshots/I-TELA-BASES-PINTADAS-NO-JOGO-3-bases-pintadas-no-jogo-zoom-0.5.png"
+      ]
+    },
+    {
+      "id": "fisherman",
+      "nome": "Pescador",
+      "usaChapeu": false,
+      "estadoBase": "repouso-integrado-DEV",
+      "animacoes": "pendentes",
+      "unidadeCompleta": false,
+      "config": "data/civis-pintados-bases.json",
+      "base": "base/units/pintados-bases/fisherman/original.png",
+      "sha256": "f9b11082ee982367fe8f3cccbdbd787852f7aa6f18109b2b0a3bd858983f9fbb",
+      "derivado": "sprites/units/pintados-bases/fisherman/base.png",
+      "capturas": [
+        "screenshots/I-TELA-BASES-PINTADAS-NO-JOGO-1-bases-pintadas-no-jogo-zoom-2.png",
+        "screenshots/I-TELA-BASES-PINTADAS-NO-JOGO-2-bases-pintadas-no-jogo-zoom-1.png",
+        "screenshots/I-TELA-BASES-PINTADAS-NO-JOGO-3-bases-pintadas-no-jogo-zoom-0.5.png"
+      ]
+    },
+    {
+      "id": "miner",
+      "nome": "Mineiro",
+      "usaChapeu": false,
+      "estadoBase": "repouso-integrado-DEV",
+      "animacoes": "pendentes",
+      "unidadeCompleta": false,
+      "config": "data/mineiro-pintado-base.json",
+      "base": "base/units/pintados-bases/miner/original.png",
+      "sha256": "af9ef16c6a2022d0c08ccd4f0008f11f4b6670fab78daf4af0342609011ccc40",
+      "derivado": "sprites/units/pintados-bases/miner/base.png",
+      "capturas": [
+        "screenshots/I-TELA-MINEIRO-PINTADO-NO-JOGO-1-mineiro-pintado-no-jogo-zoom-2.png",
+        "screenshots/I-TELA-MINEIRO-PINTADO-NO-JOGO-2-mineiro-pintado-no-jogo-zoom-1.png",
+        "screenshots/I-TELA-MINEIRO-PINTADO-NO-JOGO-3-mineiro-pintado-no-jogo-zoom-0.5.png"
+      ]
+    },
+    {
+      "id": "metallurgist",
+      "nome": "Fundidor",
+      "usaChapeu": false,
+      "estadoBase": "repouso-integrado-DEV",
+      "animacoes": "pendentes",
+      "unidadeCompleta": false,
+      "config": "data/fundidor-pintado-base.json",
+      "base": "base/units/pintados-bases/metallurgist/original.png",
+      "sha256": "f223563004f7b91ae67454757cc3492ed9d6c0419fab1c2f37d659b06d4b6157",
+      "derivado": "sprites/units/pintados-bases/metallurgist/base.png",
+      "capturas": [
+        "screenshots/I-TELA-FUNDIDOR-PINTADO-NO-JOGO-1-fundidor-pintado-no-jogo-zoom-2.png",
+        "screenshots/I-TELA-FUNDIDOR-PINTADO-NO-JOGO-2-fundidor-pintado-no-jogo-zoom-1.png",
+        "screenshots/I-TELA-FUNDIDOR-PINTADO-NO-JOGO-3-fundidor-pintado-no-jogo-zoom-0.5.png"
+      ]
+    },
+    {
+      "id": "blacksmith",
+      "nome": "Ferreiro",
+      "usaChapeu": false,
+      "estadoBase": "repouso-integrado-DEV",
+      "animacoes": "pendentes",
+      "unidadeCompleta": false,
+      "config": "data/ferreiro-pintado-base.json",
+      "base": "base/units/pintados-bases/blacksmith/original.png",
+      "sha256": "79f83398baf50f519b9d431d7b1063c3fca77e5bbed47bad169a30cbde6e4791",
+      "derivado": "sprites/units/pintados-bases/blacksmith/base.png",
+      "capturas": [
+        "screenshots/I-TELA-FERREIRO-PINTADO-NO-JOGO-1-ferreiro-pintado-no-jogo-zoom-2.png",
+        "screenshots/I-TELA-FERREIRO-PINTADO-NO-JOGO-2-ferreiro-pintado-no-jogo-zoom-1.png",
+        "screenshots/I-TELA-FERREIRO-PINTADO-NO-JOGO-3-ferreiro-pintado-no-jogo-zoom-0.5.png"
+      ]
+    },
+    {
+      "id": "recruit",
+      "nome": "Aprendiz",
+      "usaChapeu": false,
+      "estadoBase": "repouso-integrado-DEV",
+      "animacoes": "pendentes",
+      "unidadeCompleta": false,
+      "config": "data/aprendiz-pintado-base.json",
+      "base": "base/units/pintados-bases/recruit/original.png",
+      "sha256": "ea7d32865aa6e31525889139c7ac4f465d7bd120ad280a7c9c7eeb0c6a59ecfe",
+      "derivado": "sprites/units/pintados-bases/recruit/base.png",
+      "capturas": [
+        "screenshots/I-TELA-APRENDIZ-PINTADO-NO-JOGO-1-aprendiz-pintado-no-jogo-zoom-2.png",
+        "screenshots/I-TELA-APRENDIZ-PINTADO-NO-JOGO-2-aprendiz-pintado-no-jogo-zoom-1.png",
+        "screenshots/I-TELA-APRENDIZ-PINTADO-NO-JOGO-3-aprendiz-pintado-no-jogo-zoom-0.5.png"
+      ]
+    },
+    {
+      "id": "militia",
+      "nome": "Cabra",
+      "usaChapeu": false,
+      "estadoBase": "repouso-integrado-DEV",
+      "animacoes": "pendentes",
+      "unidadeCompleta": false,
+      "config": "data/cabra-pintado-base.json",
+      "base": "base/units/pintados-bases/militia/original.png",
+      "sha256": "4dd2f9e92004c1c19d79f7a25f9dbd997d53f652ce254c3f80d5667fb4b3cd2a",
+      "derivado": "sprites/units/pintados-bases/militia/base.png",
+      "capturas": [
+        "screenshots/I-TELA-CABRA-PINTADO-NO-JOGO-1-cabra-pintado-no-jogo-zoom-2.png",
+        "screenshots/I-TELA-CABRA-PINTADO-NO-JOGO-2-cabra-pintado-no-jogo-zoom-1.png",
+        "screenshots/I-TELA-CABRA-PINTADO-NO-JOGO-3-cabra-pintado-no-jogo-zoom-0.5.png"
+      ]
+    },
+    {
+      "id": "axe_fighter",
+      "nome": "Cabra de Gibão",
+      "usaChapeu": false,
+      "estadoBase": "repouso-integrado-DEV",
+      "animacoes": "pendentes",
+      "unidadeCompleta": false,
+      "config": "data/cabra-gibao-pintado-base.json",
+      "base": "base/units/pintados-bases/axe_fighter/original.png",
+      "sha256": "41ba4c31018c162887351f87ebb3dce922a385354f6aa1fc698b127d24914bb2",
+      "derivado": "sprites/units/pintados-bases/axe_fighter/base.png",
+      "capturas": [
+        "screenshots/I-TELA-CABRA-DE-GIBAO-PINTADO-NO-JOGO-1-cabra-gibao-pintado-no-jogo-zoom-2.png",
+        "screenshots/I-TELA-CABRA-DE-GIBAO-PINTADO-NO-JOGO-2-cabra-gibao-pintado-no-jogo-zoom-1.png",
+        "screenshots/I-TELA-CABRA-DE-GIBAO-PINTADO-NO-JOGO-3-cabra-gibao-pintado-no-jogo-zoom-0.5.png"
+      ]
+    },
+    {
+      "id": "sword_fighter",
+      "nome": "Valente",
+      "usaChapeu": false,
+      "estadoBase": "repouso-integrado-DEV",
+      "animacoes": "pendentes",
+      "unidadeCompleta": false,
+      "config": "data/valente-pintado-base.json",
+      "base": "base/units/pintados-bases/sword_fighter/original.png",
+      "sha256": "921df9b46ab58ab9b96041f5db6356e9d1837edf83adf21faf10806089baa40e",
+      "derivado": "sprites/units/pintados-bases/sword_fighter/base.png",
+      "capturas": [
+        "screenshots/I-TELA-VALENTE-PINTADO-NO-JOGO-1-valente-pintado-no-jogo-zoom-2.png",
+        "screenshots/I-TELA-VALENTE-PINTADO-NO-JOGO-2-valente-pintado-no-jogo-zoom-1.png",
+        "screenshots/I-TELA-VALENTE-PINTADO-NO-JOGO-3-valente-pintado-no-jogo-zoom-0.5.png"
+      ]
+    },
+    {
+      "id": "bowman",
+      "nome": "Bodoqueiro",
+      "usaChapeu": false,
+      "estadoBase": "repouso-integrado-DEV",
+      "animacoes": "pendentes",
+      "unidadeCompleta": false,
+      "config": "data/bodoqueiro-pintado-base.json",
+      "base": "base/units/pintados-bases/bowman/original.png",
+      "sha256": "2ac696eea5744bdb3fe696b2d4583360a3b47f224695a8fbc858fc648496c7c4",
+      "derivado": "sprites/units/pintados-bases/bowman/base.png",
+      "capturas": [
+        "screenshots/I-TELA-BODOQUEIRO-PINTADO-NO-JOGO-1-bodoqueiro-pintado-no-jogo-zoom-2.png",
+        "screenshots/I-TELA-BODOQUEIRO-PINTADO-NO-JOGO-2-bodoqueiro-pintado-no-jogo-zoom-1.png",
+        "screenshots/I-TELA-BODOQUEIRO-PINTADO-NO-JOGO-3-bodoqueiro-pintado-no-jogo-zoom-0.5.png"
+      ]
+    },
+    {
+      "id": "crossbowman",
+      "nome": "Cabra de Fogo",
+      "usaChapeu": false,
+      "estadoBase": "repouso-integrado-DEV",
+      "animacoes": "pendentes",
+      "unidadeCompleta": false,
+      "config": "data/cabra-fogo-pintado-base.json",
+      "base": "base/units/pintados-bases/crossbowman/original.png",
+      "sha256": "0fbcc46de08333be9e19fe3a298db415bce34ade7d284604283623e18191842b",
+      "derivado": "sprites/units/pintados-bases/crossbowman/base.png",
+      "capturas": [
+        "screenshots/I-TELA-CABRA-DE-FOGO-PINTADO-NO-JOGO-1-cabra-fogo-pintado-no-jogo-zoom-2.png",
+        "screenshots/I-TELA-CABRA-DE-FOGO-PINTADO-NO-JOGO-2-cabra-fogo-pintado-no-jogo-zoom-1.png",
+        "screenshots/I-TELA-CABRA-DE-FOGO-PINTADO-NO-JOGO-3-cabra-fogo-pintado-no-jogo-zoom-0.5.png"
+      ]
+    },
+    {
+      "id": "lance_carrier",
+      "nome": "Aguilhadeiro",
+      "usaChapeu": false,
+      "estadoBase": "repouso-integrado-DEV",
+      "animacoes": "pendentes",
+      "unidadeCompleta": false,
+      "config": "data/aguilhadeiro-pintado-base.json",
+      "base": "base/units/pintados-bases/lance_carrier/original.png",
+      "sha256": "617bbfa9c7a96365ab329796a5bbbe74001d9988a711c08989d8d4a72da883e3",
+      "derivado": "sprites/units/pintados-bases/lance_carrier/base.png",
+      "capturas": [
+        "screenshots/I-TELA-AGUILHADEIRO-PINTADO-NO-JOGO-1-aguilhadeiro-pintado-no-jogo-zoom-2.png",
+        "screenshots/I-TELA-AGUILHADEIRO-PINTADO-NO-JOGO-2-aguilhadeiro-pintado-no-jogo-zoom-1.png",
+        "screenshots/I-TELA-AGUILHADEIRO-PINTADO-NO-JOGO-3-aguilhadeiro-pintado-no-jogo-zoom-0.5.png"
+      ]
+    },
+    {
+      "id": "pikeman",
+      "nome": "Ferrão",
+      "usaChapeu": false,
+      "estadoBase": "planejado",
+      "animacoes": "pendentes",
+      "unidadeCompleta": false,
+      "config": null,
+      "base": null,
+      "sha256": null,
+      "derivado": null,
+      "capturas": []
+    },
+    {
+      "id": "scout",
+      "nome": "Vaqueiro",
+      "usaChapeu": false,
+      "estadoBase": "planejado",
+      "animacoes": "pendentes",
+      "unidadeCompleta": false,
+      "config": null,
+      "base": null,
+      "sha256": null,
+      "derivado": null,
+      "capturas": []
+    },
+    {
+      "id": "knight",
+      "nome": "Capitão do Bando",
+      "usaChapeu": false,
+      "estadoBase": "planejado",
+      "animacoes": "pendentes",
+      "unidadeCompleta": false,
+      "config": null,
+      "base": null,
+      "sha256": null,
+      "derivado": null,
+      "capturas": []
+    },
+    {
+      "id": "priest",
+      "nome": "Padre",
+      "usaChapeu": false,
+      "estadoBase": "planejado",
+      "animacoes": "pendentes",
+      "unidadeCompleta": false,
+      "config": null,
+      "base": null,
+      "sha256": null,
+      "derivado": null,
+      "capturas": []
+    },
+    {
+      "id": "rebel",
+      "nome": "Retirante",
+      "usaChapeu": false,
+      "estadoBase": "planejado",
+      "animacoes": "pendentes",
+      "unidadeCompleta": false,
+      "config": null,
+      "base": null,
+      "sha256": null,
+      "derivado": null,
+      "capturas": []
+    },
+    {
+      "id": "rogue",
+      "nome": "Emboscador",
+      "usaChapeu": false,
+      "estadoBase": "planejado",
+      "animacoes": "pendentes",
+      "unidadeCompleta": false,
+      "config": null,
+      "base": null,
+      "sha256": null,
+      "derivado": null,
+      "capturas": []
+    },
+    {
+      "id": "vagabond",
+      "nome": "Andarilho",
+      "usaChapeu": false,
+      "estadoBase": "planejado",
+      "animacoes": "pendentes",
+      "unidadeCompleta": false,
+      "config": null,
+      "base": null,
+      "sha256": null,
+      "derivado": null,
+      "capturas": []
+    },
+    {
+      "id": "barbarian",
+      "nome": "Bruto do Mato",
+      "usaChapeu": false,
+      "estadoBase": "planejado",
+      "animacoes": "pendentes",
+      "unidadeCompleta": false,
+      "config": null,
+      "base": null,
+      "sha256": null,
+      "derivado": null,
+      "capturas": []
+    },
+    {
+      "id": "warrior",
+      "nome": "Jagunço",
+      "usaChapeu": false,
+      "estadoBase": "planejado",
+      "animacoes": "pendentes",
+      "unidadeCompleta": false,
+      "config": null,
+      "base": null,
+      "sha256": null,
+      "derivado": null,
+      "capturas": []
+    }
+  ]
+}

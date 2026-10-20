@@ -1,0 +1,333 @@
+{
+  "_doc": "hp aqui significa GOLPES ATE MORRER, nao pontos de vida. attack e CHANCE DE ACERTO, nao dano. Ver combat.json.",
+  "velocidadeBase_tilesPorSegundo": {
+    "aPe": 1.0,
+    "montado": 1.66
+  },
+  "escalaVelocidade": "movimento",
+  "colisaoCivil": {
+    "ligada": true,
+    "empurrarDepois_segundos_base": 0.2,
+    "prioridadeDaPortaDepois_segundos_base": 4.0, "margemDoEmpurrao_tiles": 4,
+    "custoPorUnidade_tiles": 1.5,
+    "prazoDeProgresso_segundos_base": 90,
+    "_docPrazoDeProgresso": "I-MOVIMENTO-COLISAO-CIVIL-LIGADA, aceite (b): o 'nao trava' da colisao, POR PROGRESSO (a licao da D-MOVIMENTO-01: nao e teto de espera). Um civil que quer andar (caminho por andar, ou a porta por sair) avanca um tile dentro deste prazo; passado ele, a invariante dos testes acusa travamento. Cobre a espera legitima mais longa: o destino ocupado por quem TRABALHA nele (medido: um lenhador esperou 245 ticks o outro semear a arvore, semear 53 s base, e 319 ticks o outro cortar, `woodcutters.colheita.fases.noTile` 66,2 s base). Regra de dado: o prazo, em tempo de jogo, cobre o semear mais longo de resources.json e o trabalho no tile mais longo das colheitas de production.json. So a invariante dos testes le; a sim nao.",
+    "_doc": "I-MOVIMENTO-FILA-DE-CIVIS (decisao do operador, 2026-10-04; GDD 6.4): civis em FILA, um por tile, como no KaM. O civil reserva o tile seguinte no INICIO do passo (o `Walk` do kam_remake, src/units/actions/KM_UnitActionWalkTo.pas:1312; TKMTerrain.UnitWalk, src/terrain/KM_Terrain.pas:4266-4279) e, com ele ocupado, espera no centro do proprio tile. Quem vem de frente cruza: os dois largam no mesmo tick (a largada em ciclo, que tambem destrava a rotacao de tres ou mais). O ocioso parado no caminho, depois de `empurrarDepois` (o PUSH do KaM, 1 tick; 0,2 s porque 0,1 s a 2,0x daria meio tick), da um passo de lado ANDANDO; sem vizinho livre, troca de lugar com quem espera, os dois andando. Quem sai de casa para a porta ocupada espera ela vagar, e passado `prioridadeDaPortaDepois` ganha o tile (ninguem mais larga para ali). `margemDoEmpurrao` e o limite da busca do tile livre para o ocioso empilhado por nascimento (spawn, fixture), que se separa na hora. DIVERGENCIA DECLARADA do KaM: o AVOID, o SIDESTEP, o DODGE e a troca forcada do WAITING_TIMEOUT (KM_UnitActionWalkTo.pas:125-131, chamados em :1066-1073) sairam, porque empurravam e desviavam quem andava (o 'indo pra frente e pra tras' do relato do operador). Estado 'dentro' (produzindo, comendo, no canteiro) nao ocupa tile. `ligada` true desde 2026-10-04 (I-MOVIMENTO-COLISAO-CIVIL-LIGADA, decisao do operador: a colisao e o desafio da logistica, rua bem desenhada contra serf demais). Grupo `movimento` (escalaVelocidade); a margem e limite de busca, nao tempo. D-MOVIMENTO-01h (escolha de rota): `custoPorUnidade` e o AVOID_UNIT_PENALTY do KaM (15 = 1,5 tile, KM_PathFinding.pas:278-306) — na rota que o serf PLANEJA, cada tile com outro civil custa 1,5 tile a mais (por estrada: qualquer um; a pe: so quem esta parado). E o que faz a rua cheia perder para a paralela. Tiles, nao tempo: vira ticks multiplicando o passo a pe na estrada, uma vez no carregamento."
+  },
+  "colisaoMilitar": {
+    "desviarDepois_segundos_base": 1.0,
+    "margemDoDesvio_tiles": 4,
+    "dodgeDepois_segundos_base": 0.5,
+    "trocaForcadaDepois_segundos_base": 4.0,
+    "_docTrocaForcada": "BUG-TROPA-PRESA-NA-VARREDURA, emenda 14e: o WAITING_TIMEOUT do kam_remake (src/units/actions/KM_UnitActionWalkTo.pas:131, 40 ticks, 4,0 s: 'After this time we can be forced to exchange'). O militar parado no mesmo tile, com o desvio falhando por este tempo, troca de VAGA com o parado do tile seguinte. Grupo `movimento` (escalaVelocidade).",
+    "_docDodge": "BUG-TROPA-PRESA-NA-VARREDURA: o DODGE do kam_remake (src/units/actions/KM_UnitActionWalkTo.pas:846-902; DODGE_TIMEOUT = 5 em :128, 0,5 s). O militar parado na largada, com o tile seguinte tomado, troca com o vizinho ao lado do alvo (a direcao do passo girada 45 graus) que quer o tile dele: desfaz o ciclo de tres que a troca mutua (o par) nao pega. Grupo `movimento` (escalaVelocidade).",
+    "_doc": "C5 (GDD 6.4: 'Militares colidem'). O militar nao entra em tile com outro militar: espera e, passado `desviarDepois`, contorna os militares por uma busca local (o AVOID do kam_remake, 'Go around busy units', KM_UnitActionWalkTo.pas:129), numa caixa que cobre ele e o destino com esta margem em tiles. 1,0 s = os 10 ticks de 100 ms do AVOID_TIMEOUT. Grupo `movimento` (escalaVelocidade). A margem e limite de busca, nao tempo."
+  },
+  "civis": {
+    "_comum": {
+      "velocidade": "aPe",
+      "direcoesDeSprite": 8,
+      "vaiAoInn": true,
+      "visao": 9,
+      "_docVisao": "F-TERRENO-NEVOA-DESCOBERTO (GDD 6.5): o civil ve 9 tiles, o mesmo do militar; sem isso a vila nasce dentro da propria nevoa."
+    },
+    "tipos": [
+      {
+        "id": "serf",
+        "nome": "Servo",
+        "custoOuro": 1
+      },
+      {
+        "id": "laborer",
+        "nome": "Operario",
+        "custoOuro": 1
+      },
+      {
+        "id": "stonemason",
+        "nome": "Pedreiro",
+        "custoOuro": 1
+      },
+      {
+        "id": "woodcutter",
+        "nome": "Lenhador",
+        "custoOuro": 1
+      },
+      {
+        "id": "carpenter",
+        "nome": "Carpinteiro",
+        "custoOuro": 1
+      },
+      {
+        "id": "farmer",
+        "nome": "Fazendeiro",
+        "custoOuro": 1
+      },
+      {
+        "id": "baker",
+        "nome": "Padeiro",
+        "custoOuro": 1
+      },
+      {
+        "id": "animal_breeder",
+        "nome": "Criador",
+        "custoOuro": 1
+      },
+      {
+        "id": "butcher",
+        "nome": "Acougueiro",
+        "custoOuro": 1
+      },
+      {
+        "id": "fisherman",
+        "nome": "Pescador",
+        "custoOuro": 1
+      },
+      {
+        "id": "miner",
+        "nome": "Mineiro",
+        "custoOuro": 1
+      },
+      {
+        "id": "metallurgist",
+        "nome": "Metalurgico",
+        "custoOuro": 1
+      },
+      {
+        "id": "blacksmith",
+        "nome": "Ferreiro",
+        "custoOuro": 1
+      },
+      {
+        "id": "recruit",
+        "nome": "Recruta",
+        "custoOuro": 1,
+        "vaiAoInn": true,
+        "notas": "vira soldado no quartel ou ocupa torre"
+      }
+    ]
+  },
+  "militares": {
+    "_comum": {
+      "direcoesDeSprite": 8,
+      "vaiAoInn": false,
+      "alimentadoPor": "comando Feed"
+    },
+    "_docAttackVsCavalo": "Parcela SOMADA a attack contra alvo montado (mecanica do KaM, KM_UnitActionFight.pas:291-294). O numero e nosso: reduzido para manter o total antigo (lanceiro 60, piqueiro 80, rebelde 50), decisao do operador 2026-09-28; os valores do KaM estao no Anexo A do GDD.",
+    "tipos": [
+      {
+        "id": "militia",
+        "nome": "Miliciano",
+        "hp": 3,
+        "attack": 35,
+        "attackVsCavalo": 0,
+        "defence": 1,
+        "montado": false,
+        "visao": 9,
+        "requisitos": [
+          "hand_axe"
+        ]
+      },
+      {
+        "id": "axe_fighter",
+        "nome": "Machadeiro",
+        "hp": 3,
+        "attack": 35,
+        "attackVsCavalo": 0,
+        "defence": 2,
+        "montado": false,
+        "visao": 9,
+        "requisitos": [
+          "hand_axe",
+          "leather_armor",
+          "wooden_shield"
+        ]
+      },
+      {
+        "id": "sword_fighter",
+        "nome": "Espadachim",
+        "hp": 3,
+        "attack": 55,
+        "attackVsCavalo": 0,
+        "defence": 3,
+        "montado": false,
+        "visao": 9,
+        "requisitos": [
+          "sword",
+          "iron_armor",
+          "iron_shield"
+        ]
+      },
+      {
+        "id": "bowman",
+        "nome": "Arqueiro",
+        "hp": 1,
+        "attack": 60,
+        "attackVsCavalo": 0,
+        "defence": 2,
+        "montado": false,
+        "visao": 9,
+        "requisitos": [
+          "longbow",
+          "leather_armor"
+        ],
+        "aDistancia": true,
+        "projetil": "flecha"
+      },
+      {
+        "id": "crossbowman",
+        "nome": "Besteiro",
+        "hp": 1,
+        "attack": 120,
+        "attackVsCavalo": 0,
+        "defence": 3,
+        "montado": false,
+        "visao": 9,
+        "requisitos": [
+          "crossbow",
+          "iron_armor"
+        ],
+        "aDistancia": true,
+        "projetil": "virote"
+      },
+      {
+        "id": "lance_carrier",
+        "nome": "Lanceiro",
+        "hp": 3,
+        "attack": 25,
+        "attackVsCavalo": 35,
+        "defence": 2,
+        "montado": false,
+        "visao": 9,
+        "requisitos": [
+          "lance",
+          "leather_armor"
+        ]
+      },
+      {
+        "id": "pikeman",
+        "nome": "Piqueiro",
+        "hp": 3,
+        "attack": 35,
+        "attackVsCavalo": 45,
+        "defence": 3,
+        "montado": false,
+        "visao": 9,
+        "requisitos": [
+          "pike",
+          "iron_armor"
+        ]
+      },
+      {
+        "id": "scout",
+        "nome": "Batedor",
+        "hp": 4,
+        "attack": 35,
+        "attackVsCavalo": 0,
+        "defence": 2,
+        "montado": true,
+        "visao": 18,
+        "requisitos": [
+          "hand_axe",
+          "leather_armor",
+          "wooden_shield",
+          "horses"
+        ]
+      },
+      {
+        "id": "knight",
+        "nome": "Cavaleiro",
+        "hp": 4,
+        "attack": 55,
+        "attackVsCavalo": 0,
+        "defence": 3,
+        "montado": true,
+        "visao": 9,
+        "requisitos": [
+          "sword",
+          "iron_armor",
+          "iron_shield",
+          "horses"
+        ]
+      }
+    ]
+  },
+  "mercenarios": {
+    "_comum": {
+      "direcoesDeSprite": 8
+    },
+    "_doc": "Town hall. Pagos em ouro, prontos na hora. direcoesDeSprite 8 como os outros grupos (D-TELA-05e, decisao do operador de 2026-09-30: 8 direcoes para todas as unidades); so o render le o campo.",
+    "tipos": [
+      {
+        "id": "priest",
+        "nome": "Padre",
+        "hp": 2,
+        "attack": 1,
+        "attackVsCavalo": 0,
+        "defence": 1,
+        "montado": false,
+        "visao": 9,
+        "custoOuro": 2,
+        "predioQueTreina": "church",
+        "naoLuta": true,
+        "_doc": "I-UNIDADE-PADRE (2026-10-06). Contratado na Igreja por ouro (`predioQueTreina`; a Prefeitura nao o oferece), nao luta (`naoLuta`): reza. Os poderes (a bencao e a conversao) estao em combat.json `padre`. hp 2: fragil, como na pesquisa (o contra da conversao)."
+      },
+      {
+        "id": "rebel",
+        "nome": "Rebelde",
+        "hp": 3,
+        "attack": 25,
+        "attackVsCavalo": 25,
+        "defence": 1,
+        "montado": false,
+        "visao": 9,
+        "custoOuro": 2
+      },
+      {
+        "id": "rogue",
+        "nome": "Bandido",
+        "hp": 1,
+        "attack": 60,
+        "attackVsCavalo": 0,
+        "defence": 1,
+        "montado": false,
+        "visao": 9,
+        "custoOuro": 3,
+        "aDistancia": true,
+        "projetil": "funda"
+      },
+      {
+        "id": "vagabond",
+        "nome": "Vagabundo",
+        "hp": 4,
+        "attack": 35,
+        "attackVsCavalo": 0,
+        "defence": 1,
+        "montado": true,
+        "visao": 9,
+        "custoOuro": 5
+      },
+      {
+        "id": "barbarian",
+        "nome": "Barbaro",
+        "hp": 4,
+        "attack": 75,
+        "attackVsCavalo": 0,
+        "defence": 2,
+        "montado": false,
+        "visao": 9,
+        "custoOuro": 7
+      },
+      {
+        "id": "warrior",
+        "nome": "Guerreiro",
+        "hp": 4,
+        "attack": 75,
+        "attackVsCavalo": 0,
+        "defence": 2,
+        "montado": false,
+        "visao": 9,
+        "custoOuro": 8
+      }
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "estado": "caida_2",
+  "fonte": "caida-2-original-1.png",
+  "geracao": "exec-b62e804b-c946-426d-a07e-f270def0a5e2",
+  "sha256Fonte": "88e208bbd73474950870373bec0bc211bc981529c273326786d284c28f37427b",
+  "tamanhoFonte": [
+    1536,
+    1024
+  ],
+  "corteFonte": [
+    345,
+    850
+  ],
+  "escalaFonte": 0.145,
+  "tamanhoTextura": [
+    384,
+    256
+  ],
+  "tamanhoLogico": [
+    192,
+    128
+  ],
+  "corteTextura": [
+    192,
+    128
+  ],
+  "anchor": [
+    0.5,
+    0.5
+  ],
+  "caixa": {
+    "x0": 178,
+    "y0": 65,
+    "x1": 283,
+    "y1": 139,
+    "w": 106,
+    "h": 75,
+    "n": 3145,
+    "alcance": 106.50821564555477
+  },
+  "sha256Derivado": "96f561783bd2dcb85292bc9fbad3ce4dc8d5618a554db30787dc0fd2a6b29d2c",
+  "metodo": "Escala uniforme bilinear com alfa premultiplicado e translacao rigida; sem pintura ou remocao de conteudo"
+}

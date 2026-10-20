@@ -1,0 +1,36 @@
+{
+  "tamanho": [
+    64,
+    96
+  ],
+  "anchor": [
+    0.5,
+    1
+  ],
+  "pe": 90,
+  "limiar": 128,
+  "direcoes": [
+    "s",
+    "so",
+    "o",
+    "no",
+    "n",
+    "ne",
+    "l",
+    "se"
+  ],
+  "unidades": [
+    {
+      "id": "miner",
+      "usaChapeu": false,
+      "base": "base/units/pintados-bases/miner/original.png",
+      "sha256": "af9ef16c6a2022d0c08ccd4f0008f11f4b6670fab78daf4af0342609011ccc40",
+      "derivado": "sprites/units/pintados-bases/miner/base.png",
+      "sha256Derivado": "8ab57c2d5e279568d9db8b33c0b3846a8b2165a5b733ce1f0947090670584fa8",
+      "atlasNormal": "sprites/units/miner/miner.json",
+      "sha256AtlasNormal": "7ecd8cb989996779380b457016f0bb00cf417deb130d069f2af8988f544348d9",
+      "pngNormal": "sprites/units/miner/miner.png",
+      "sha256PngNormal": "8df45239b5f1f1ddf792d8bd62c2733ccf811446e9553f159a8132e86f3623f3"
+    }
+  ]
+}

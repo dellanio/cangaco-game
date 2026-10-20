@@ -1,0 +1,15 @@
+{
+  "id": "farmer",
+  "usaChapeu": true,
+  "base": "base/units/pintados-bases/farmer/original.png",
+  "sha256": "9bc46eccbfdf486d2f100c34748f879464452134b60026330c09235512422c36",
+  "derivado": "sprites/units/pintados-bases/farmer/base.png",
+  "sha256Derivado": "b9f084ad25f5a5002ca7179ffae38e1b54b07d0c853696847bcb5ed911a744bc",
+  "atlasNormal": "sprites/units/farmer/farmer.json",
+  "sha256AtlasNormal": "2a00ef9ae34f7af56184f7747baacbbbfc7994af9665d18623a3d332377fe129",
+  "pngNormal": "sprites/units/farmer/farmer.png",
+  "sha256PngNormal": "173c182ac31af94000210d5f66a78372e6c622f149f39ca9640fffd576264ad4",
+  "aprovacao": "Operador em 2026-10-18; somente bases de repouso",
+  "origemExterna": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\2026-10-piloto-pintado\\identidades-20261018\\farmer\\original-2.png",
+  "tentativa": 2
+}

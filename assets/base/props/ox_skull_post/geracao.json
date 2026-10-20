@@ -1,0 +1,87 @@
+{
+  "ferramenta": "OpenAI image_gen nativa",
+  "semente": null,
+  "semente_nota": "Nao disponibilizada pela ferramenta",
+  "geracoes": [
+    {
+      "arquivo_id": "exec-e87350cc-2665-4450-a055-6a449a92c5f1",
+      "arquivo": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\sertao-mapa\\ox_skull_post\\generation-01.png",
+      "prompt": "Use case: stylized-concept. Generate ONE original isolated decorative game sprite, Paraiba Brazilian sertao circa 1930. Match reference 1 ox bones most closely for hand-painted brushwork, restrained earthy materials, four readable value groups and tiny RTS prop scale; references 2 well and 3 ox cart only supporting material and paint style. Camera elevated 50 degrees top-down three-quarter looking from SOUTH on an ORTHOGONAL square grid, not isometric or frontal. Clearly show upper surfaces with foreshortened depth. Footprint 1x1, must read at 64x64 with maximum object width 56 pixels after downsampling. True transparent RGBA background. Entire object within frame with transparent margin. Single light directly overhead slightly toward south/camera, ZERO east-west component, equally lit left and right, only short tight contact shadow. No ground patch, ground tile, dirt scattered around, long or lateral shadow, scenery, large plants, people, text, border, watermark, black outline, plastic 3D or asset from the 1998 game. Output high-resolution clean painting for Lanczos reduction. SUBJECT: A bleached ox skull with two horns securely tied high on one rustic rough wooden fence post planted vertically, traditional sertao gate warning. Skull seen from elevated south camera with top of skull and post top visible, horns clear and asymmetric naturally, weathered gray-brown wood and ivory bone. No fence, no ground patch.",
+      "resultado": "Selecionada: camera elevada com superficies superiores visiveis, sem terreno nem sombra longa lateral; homologacao pendente."
+    }
+  ],
+  "referencias": {
+    "ossada": "assets/sprites/props/ox_bones/normal.png",
+    "cacimba": "assets/sprites/props/well/normal.png",
+    "carroca": "assets/sprites/props/ox_cart/normal.png"
+  },
+  "processamento": {
+    "biblioteca": "Pillow",
+    "crop_alpha": [
+      0,
+      0,
+      1253,
+      1254
+    ],
+    "tamanho_recorte": [
+      1253,
+      1254
+    ],
+    "redimensionamento": "Lanczos; preserva alfa; sem repintura; recorte de margens totalmente transparentes apos reducao para alinhar o pe",
+    "tamanho_reduzido": [
+      56,
+      56
+    ],
+    "crop_alpha_apos_reducao": [
+      9,
+      0,
+      51,
+      56
+    ],
+    "tamanho_apos_recorte_final": [
+      42,
+      56
+    ],
+    "offset": [
+      11,
+      8
+    ],
+    "canvas": [
+      64,
+      64
+    ],
+    "anchor_normalizado": [
+      0.5,
+      1
+    ]
+  },
+  "homologacao_visual": "Pendente de avaliacao do operador",
+  "arquivos": {
+    "base.png": {
+      "sha256": "549183cba41eff37c92f5e05f23396d1f36006f820239888fd08b92cbeed422a",
+      "dimensoes": [
+        1254,
+        1254
+      ],
+      "modo": "RGBA",
+      "alpha_extremos": [
+        0,
+        255
+      ]
+    },
+    "normal.png": {
+      "sha256": "b475b93be14b813b6c71eff4aa40c06c44b98bb19d7995a86cfdcc8d54aea7c7",
+      "dimensoes": [
+        64,
+        64
+      ],
+      "modo": "RGBA",
+      "alpha_bbox": [
+        11,
+        8,
+        53,
+        64
+      ]
+    }
+  }
+}

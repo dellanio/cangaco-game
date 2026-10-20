@@ -1,0 +1,36 @@
+{
+  "tamanho": [
+    128,
+    128
+  ],
+  "anchor": [
+    0.5,
+    1
+  ],
+  "pe": 122,
+  "limiar": 128,
+  "direcoes": [
+    "s",
+    "so",
+    "o",
+    "no",
+    "n",
+    "ne",
+    "l",
+    "se"
+  ],
+  "unidades": [
+    {
+      "id": "knight",
+      "usaChapeu": false,
+      "base": "base/units/pintados-bases/knight/original.png",
+      "sha256": "0f5638036a54c7520ed76f0e1868cffd8cd4c0c889be884b4cfd0a101405b84f",
+      "derivado": "sprites/units/pintados-bases/knight/base.png",
+      "sha256Derivado": "eb968548a6cfcbe1e873da10517644faf0bbfd864da8fc21fffff07b8a1249f0",
+      "atlasNormal": "sprites/units/knight/knight.json",
+      "sha256AtlasNormal": "85349e471e3e08e8b210fac761e4c2691138b037bf31663c11b82e2669f078f0",
+      "pngNormal": "sprites/units/knight/knight.png",
+      "sha256PngNormal": "a497b912c4c4c45e395f12407a83e630389bcb7f15aedc89994d7da94809c3fe"
+    }
+  ]
+}

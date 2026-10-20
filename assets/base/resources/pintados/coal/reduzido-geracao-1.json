@@ -1,0 +1,10 @@
+{
+  "geracao": "exec-a8f9ed8b-34c2-4be7-9649-86e5a6e7d82c",
+  "aceite": "2308f353",
+  "estado": "reduzido",
+  "tentativa": 1,
+  "limite": 2,
+  "prompt": "Edit this original coal-ground MATERIAL to the MIDDLE depletion stage for the same RTS. Keep square fully opaque edge-to-edge top-down albedo, palette, fragment scale, matte hand-painted finish, world orientation and lack of directional light. Keep a random roughly HALF of the visible medium/large angular black coal fragments and naturally paint the vacated spaces as dusty dark brown-gray compact earth with tiny coal grit. Distribute the remaining fragments irregularly over the ENTIRE surface, with no central pile or clear geometric regions. No piles, cut cliff, big boulders, grooves, footprints or new objects. The same ground has been partially mined, exposing more earth and visibly fewer coal shards; do not merely darken/lighten/fade/resize the intact image. No height mound, no background gradient or cast shadow. Seamless material on BOTH axes, no frame/outline/vignette, edges/corners as evenly distributed as interior, no features cut into a border. Keep true OPAQUE alpha255 everywhere. No buildings, people, grass, tools, text, jewels, shiny wet specular highlights, pixel art.",
+  "status": "pendente derivacao e revisao",
+  "sha256": "9d10e9a8335abaf687df15a08c049843751a874b3e8b421498646e2cb28e91fa"
+}

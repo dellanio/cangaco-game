@@ -1,0 +1,1350 @@
+/* A pele da interface: xilogravura de cordel (GDD §9.7, theme-sertao.json
+   `ui.estilo`). O mundo, no canvas, e pintado e colorido; a interface e
+   GRAFICA — papel cru, tinta preta, traco grosso, ocre e terracota da paleta
+   do tema como as unicas cores. Os dois registros nao competem.
+
+   UI-barra-a: a moldura da barra lateral segue a referencia que o operador
+   aprovou (a barra desenhada pelo Codex, 2026-09-26): madeira em volta, placas
+   de pergaminho no topo e no pe, o minimapa num quadro escuro rebaixado, os
+   recursos em tabuas rebitadas, as abas numa regua escura e o corpo numa folha
+ de pergaminho pregada. A aparencia vem de PNGs versionados; CSS cuida do encaixe e dos estados.
+
+   O que este arquivo NAO faz: nao muda id nem atributo `data-` que os
+   roteiros leem. O da UI-barra-a MEDE a barra (canvas.left >= barra.right,
+   area do canvas igual com e sem selecao, rolagem so no corpo da aba). */
+
+/* Google Fonts: UMA fonte de display, so para titulo, valor e botao. Tipo de
+   madeira pesado, como as capas de cordel. O corpo fica numa serifa do
+   sistema, legivel a 13-14 px em papel. Se a fonte nao carregar, o fallback
+   e a mesma pilha de serifa: a tela nunca quebra por fonte faltando. */
+@import url('https://fonts.googleapis.com/css2?family=Alfa+Slab+One&display=swap');
+
+:root {
+  /* A barra: fixa em 260 px (decisao do operador, 2026-09-26). A grade de
+     predios pede 5 x 40 + 4 x 7 = 228 de largura util; a moldura fica fina
+     para caber isso mais a rolagem do corpo. */
+  --largura-barra: 260px;
+  --moldura: 4px;
+
+  /* paleta: os valores sao os de `data/theme-sertao.json > paleta` */
+  --papel: #ede3d0;          /* cal */
+  --papel-escuro: #d9c9a8;   /* algodaoCru */
+  --tinta: #1a1410;          /* preto de tinta, nao #000: papel nunca imprime puro */
+  --tinta-fraca: #5a3f2b;    /* madeira */
+  --ocre: #c9974b;
+  --terracota: #b4562f;      /* telha */
+  --terra-queimada: #8c4a25;
+  --verde-seco: #7c8b6a;
+
+  /* a madeira da moldura e as tabuas: derivadas de `madeira` e `tinta` */
+  --madeira: #6b4a2e;
+  --madeira-clara: #8a6440;
+  --tabua: #2e2119;
+  --tabua-clara: #3d2c20;
+  --latao: radial-gradient(circle at 35% 35%, #f0cf8a 0 1px, #b8863c 2px, #5e3f18 3.5px, transparent 4px);
+  --pergaminho: #e6d2a8;
+
+  --fonte-display: 'Alfa Slab One', 'Rockwell Extra Bold', 'Rockwell', Georgia, serif;
+  --fonte-corpo: Georgia, 'Times New Roman', 'Noto Serif', serif;
+
+  /* o traco: a borda grossa de toda caixa impressa */
+  --traco: 3px;
+  /* grao raster derivado do pergaminho canonico; CSS so repete a textura */
+  --grao: url('../../assets/sprites/ui/parchment-grain.png');
+  /* o veio da madeira: listras finas quase na vertical */
+  --veio: repeating-linear-gradient(93deg, rgba(0, 0, 0, 0.16) 0 1px, transparent 1px 5px, rgba(255, 220, 160, 0.06) 5px 6px, transparent 6px 11px);
+  /* o veio das tabuas: na horizontal, como na referencia */
+  --veio-tabua: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.22) 0 1px, transparent 1px 3px, rgba(255, 220, 160, 0.04) 3px 4px);
+  /* a hachura: listras finas de tinta, para o que esta bloqueado ou vazio */
+  --hachura: repeating-linear-gradient(135deg, transparent 0 5px, rgba(26, 20, 16, 0.14) 5px 7px);
+  /* o cadeado (GDD §7.2): arco e corpo, em tinta */
+}
+
+html, body { margin: 0; padding: 0; background: var(--tinta); overflow: hidden; }
+/* Duas colunas, uma linha: a barra e o canvas. A area do canvas NAO depende
+   de selecao nem de aba — e a razao de ser da barra unica. */
+body {
+  display: grid; height: 100vh;
+  grid-template-columns: var(--largura-barra) 1fr;
+  grid-template-rows: 100%;
+  color: var(--tinta);
+  font: 14px/1.35 var(--fonte-corpo);
+}
+
+/* ---- o papel: toda caixa da interface herda daqui -------------------------- */
+#ajuda, #corpo-aba, #logo, #marca {
+  background-color: var(--papel);
+  background-image: var(--grao);
+  color: var(--tinta);
+  font: 14px/1.35 var(--fonte-corpo);
+  scrollbar-width: thin;
+  scrollbar-color: var(--tinta-fraca) var(--papel-escuro);
+}
+
+h2, h3 { font-family: var(--fonte-display); font-weight: 400; letter-spacing: 0.02em; }
+
+/* botao impresso: borda de tinta, sombra dura deslocada como bloco de madeira.
+   Apertar afunda o bloco. Os itens do menu Build NAO herdam a sombra — la o
+   roteiro da F06 exige que so o item ativo tenha `box-shadow`. */
+button {
+  font: 13px/1.2 var(--fonte-display);
+  letter-spacing: 0.02em;
+  color: var(--tinta);
+  background: var(--papel);
+  border: 2px solid var(--tinta);
+  border-radius: 0;
+  padding: 4px 8px;
+  box-shadow: 2px 2px 0 var(--tinta);
+  cursor: pointer;
+}
+button:hover { background: var(--papel-escuro); }
+button:active { transform: translate(2px, 2px); box-shadow: none; }
+button:focus-visible { outline: 2px dashed var(--terracota); outline-offset: 2px; }
+button[aria-disabled="true"] {
+  cursor: not-allowed; opacity: 0.55;
+  background-image: var(--hachura);
+  box-shadow: none;
+}
+
+/* ---- a barra: a moldura de madeira ------------------------------------------ */
+/* Altura da tela, nunca mais: o que nao cabe rola DENTRO do corpo da aba.
+   Nada transborda para o canvas — nem a marca, nem sombra, nem rebite. */
+#barra {
+  grid-column: 1; grid-row: 1; min-height: 0; overflow: hidden;
+  box-sizing: border-box; height: 100vh; padding: var(--moldura);
+  display: flex; flex-direction: column; gap: 2px;
+  background: #25170f url('../../assets/sprites/ui/resource-plank.png') center top / 100% 96px repeat-y;
+  border-right: 2px solid var(--tinta);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.5), inset 0 0 12px rgba(0, 0, 0, 0.45);
+}
+#barra > * { flex: 0 0 auto; box-sizing: border-box; }
+/* os rebites de latao, nos quatro cantos de toda peca que a referencia prega */
+#logo, #marca, #corpo-aba, #minimapa {
+  position: relative;
+  background-image: var(--latao), var(--latao), var(--latao), var(--latao), var(--grao);
+  background-repeat: no-repeat;
+  background-position: 3px 3px, calc(100% - 3px) 3px, 3px calc(100% - 3px), calc(100% - 3px) calc(100% - 3px), 0 0;
+  background-size: 8px 8px, 8px 8px, 8px 8px, 8px 8px, auto;
+}
+#minimapa { background-image: var(--latao), var(--latao), var(--latao), var(--latao); }
+
+/* o placeholder: o id escrito, ate a arte entrar por decisao humana (§9) */
+#barra .placeholder {
+  font: 10px/1 var(--fonte-display); letter-spacing: 0.14em; text-transform: uppercase;
+  opacity: 0.6;
+}
+
+/* 1. logomarca completa: lettering e subtitulo fazem parte do PNG. */
+#logo {
+ height: 76px; display: grid; place-items: center;
+ background: transparent url('../../assets/sprites/ui/logo-pianco-completo.png') center / 100% 100% no-repeat;
+  border: 0;
+  box-shadow: none;
+}
+#logo::before, #logo::after, #marca::before, #marca::after {
+  content: none;
+}
+#logo::before, #marca::before { left: 10px; }
+#logo::after, #marca::after { right: 10px; transform: scaleX(-1); }
+#logo .placeholder {
+ position: absolute; width: 1px; height: 1px; overflow: hidden;
+ clip-path: inset(50%); white-space: nowrap;
+}
+
+/* 2. a dica do H, logo abaixo da logo (F-D1, decisao do operador 2026-09-26):
+   o topo e onde o jogador novo olha. Some no primeiro H. */
+#barra .dica-ajuda {
+  padding: 1px 6px; text-align: center;
+  background: var(--terracota); color: var(--papel);
+  border: 2px solid var(--tinta);
+  font-size: 11px; font-style: italic; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+#barra .dica-ajuda[hidden] { display: none; }
+
+/* 3. o minimapa: quadro escuro rebaixado e a faixa da rosa dos ventos (D-TELA-02, minimapa;
+   desenha o mapa; aqui e so a moldura). O carimbo de pausa fica POR CIMA dele. */
+#minimapa {
+  height: 92px; display: grid; grid-template-columns: 1fr 24px;
+  background: transparent url('../../assets/sprites/ui/minimap-frame.png') center / 100% 100% no-repeat;
+  border: 0; padding: 12px 13px 11px;
+  box-shadow: none;
+}
+#minimapa .placeholder {
+  grid-column: 1; display: grid; place-items: center; color: var(--papel-escuro);
+  background: var(--veio-tabua), #120c08;
+  border: 2px solid var(--tinta); box-shadow: inset 0 0 14px rgba(0, 0, 0, 0.9);
+}
+/* D-TELA-02 — o minimapa: o canvas ocupa a celula do placeholder */
+#minimapa canvas.mapa {
+  grid-column: 1; width: 100%; height: 100%; min-width: 0; min-height: 0; display: block;
+  background: #120c08; border: 2px solid var(--tinta); box-sizing: border-box; cursor: pointer;
+}
+#minimapa .rosa {
+  grid-column: 2; margin-left: 3px;
+  background: transparent url('../../assets/sprites/ui/minimap-compass-panel.png') center / 100% 100% no-repeat;
+  border: 2px solid var(--tinta);
+}
+/* F11a: o carimbo de pausa/velocidade. Some (hidden) em 1x despausado. */
+#minimapa .aviso-tempo {
+  position: absolute; left: 50%; top: 50%; transform: translate(calc(-50% - 14px), -50%) rotate(-3deg);
+  padding: 3px 10px; background: var(--papel); color: var(--tinta);
+  border: 2px solid var(--tinta); box-shadow: 2px 2px 0 var(--tinta);
+  font: 13px/1.2 var(--fonte-display); letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap;
+}
+#minimapa .aviso-tempo[hidden] { display: none; }
+/* C-IA-03c — o contador do peacetime: no pe do minimapa, para nao disputar com o carimbo */
+#minimapa .contador-de-paz {
+  position: absolute; left: 50%; bottom: 6px; transform: translateX(calc(-50% - 14px));
+  padding: 2px 8px; background: var(--papel); color: var(--tinta);
+  border: 2px solid var(--tinta); font: 12px/1.2 var(--fonte-display); white-space: nowrap;
+}
+#minimapa .contador-de-paz[hidden] { display: none; }
+
+/* 4. os recursos: uma tabua escura por recurso, dois rebites cada */
+#hud { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+#hud .campo[data-recurso="populacao"] { grid-column: 1 / -1; }
+#hud .campo {
+  min-width: 0; min-height: 46px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 1px; padding: 5px;
+  color: var(--tinta);
+  background: var(--papel-escuro);
+  border: 2px solid var(--madeira); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+}
+/* Pictogramas raster de xilogravura, transparentes sobre a tabua escura. */
+#hud .campo::before {
+ content: ''; flex: 0 0 auto; width: 18px; height: 18px;
+ background: transparent center / contain no-repeat;
+}
+#hud .campo[data-recurso="gold"]::before { background-image: url('../../assets/sprites/ui/hud-gold.png'); }
+#hud .campo[data-recurso="timber"]::before { background-image: url('../../assets/sprites/ui/hud-timber.png'); }
+#hud .campo[data-recurso="stone"]::before { background-image: url('../../assets/sprites/ui/hud-stone.png'); }
+#hud .campo[data-recurso="comida"]::before { background-image: url('../../assets/sprites/ui/hud-comida.png'); }
+#hud .campo[data-recurso="populacao"]::before { background-image: url('../../assets/sprites/ui/hud-populacao.png'); }
+#hud .rotulo {
+  flex: 1; min-width: 0; font-size: 9px; text-transform: uppercase; letter-spacing: 0.06em;
+  color: var(--papel-escuro);
+}
+#hud .valor {
+  flex: 0 0 auto; font: 12px/1 var(--fonte-display); color: var(--ocre);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 5. os avisos (F22): faixa de ALTURA FIXA, uma tabua rebaixada. Vazia quando
+   nao ha aviso (operador, 2026-09-26); o aviso que aparece nao empurra a grade. */
+#faixa-alertas {
+  height: 38px; overflow: hidden; padding: 2px;
+  background: var(--veio-tabua), #1c140e;
+  border: 1px solid var(--tinta); box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.7);
+}
+#alertas { display: flex; flex-direction: column; gap: 2px; font: inherit; }
+#alertas[hidden] { display: none; }
+/* o titulo fica para o leitor de tela: na faixa estreita, o carimbo diz sozinho */
+#alertas h2 {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0;
+}
+#alertas .alerta {
+  height: 15px; box-sizing: border-box; display: flex; align-items: center; gap: 4px; min-width: 0;
+  padding: 0 3px 0 5px; background: var(--papel); border: 1px solid var(--terracota);
+  font-size: 11px; line-height: 13px; color: var(--terra-queimada);
+}
+#alertas .alerta[hidden] { display: none; }
+#alertas .alerta .rotulo {
+  flex: 1 1 0; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+#alertas .alerta .contagem, #alertas .mais {
+  flex: 0 0 auto; min-width: 16px; padding: 0 5px; text-align: center;
+  background: var(--tinta); color: var(--papel);
+  font: 10px/12px var(--fonte-display); font-variant-numeric: tabular-nums;
+}
+/* o "+N": as causas que nao couberam nas duas linhas, no canto da ultima */
+#alertas .mais { position: absolute; right: 7px; bottom: 4px; background: var(--terracota); }
+#alertas .mais[hidden] { display: none; }
+#faixa-alertas { position: relative; }
+
+/* 6. as abas: quatro placas de pergaminho numa regua escura */
+#abas {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; padding: 3px;
+  background: transparent url('../../assets/sprites/ui/divider.png') center / 100% 100% no-repeat;
+  border: 0;
+}
+/* Pictograma dominante e rotulo vivo do tema, como na referencia aprovada. */
+#abas button {
+ position: relative; min-width: 0; height: 42px; padding: 2px 1px 1px;
+ display: grid; grid-template-rows: 25px 1fr; align-items: center; justify-items: center;
+  background: transparent url('../../assets/sprites/ui/tab-idle.png') center / 100% 100% no-repeat; border: 0;
+  outline: 0; box-shadow: none;
+ font: 700 8px/1 var(--fonte-corpo); letter-spacing: -0.04em; white-space: nowrap; overflow: hidden;
+}
+#abas button::before {
+ content: ''; width: 25px; height: 25px; display: block;
+ background: transparent center / contain no-repeat;
+}
+#abas button[aria-pressed="true"] {
+  background: transparent url('../../assets/sprites/ui/tab-active.png') center / 100% 100% no-repeat;
+  box-shadow: inset 0 -2px 0 var(--terracota);
+}
+#abas button[aria-disabled="true"] {
+ opacity: 0.82;
+ background: transparent url('../../assets/sprites/ui/tab-idle.png') center / 100% 100% no-repeat;
+}
+/* o cadeado no canto da placa, por cima: dentro do rotulo ele roubaria largura */
+#abas button[aria-disabled="true"]::after {
+ content: ''; position: absolute; right: 2px; top: 2px; width: 12px; height: 12px;
+ background: transparent url('../../assets/sprites/ui/tab-cadeado.png') center / contain no-repeat;
+}
+#abas button[aria-disabled="true"]:active { transform: none; }
+
+/* 7. o corpo da aba: a folha de pergaminho pregada. E o UNICO lugar que rola.
+   Mostra uma coisa so, pelo `data-corpo` do <body> (`ui/barra.ts`). */
+#corpo-aba {
+  flex: 1 1 0; min-height: 0; overflow-y: auto; overflow-x: hidden;
+  scrollbar-gutter: stable;
+  padding: 8px 3px 8px 6px;
+  /* O corpo e papel; madeira pertence a moldura externa da barra. A imagem
+     anterior trazia sarrafos para dentro da area rolavel e competia com
+     titulos, cadeados e miniaturas. */
+  background-color: #f0d9aa;
+  background-image: var(--grao);
+  border: 2px solid var(--terra-queimada);
+  box-shadow: inset 0 0 0 2px rgba(255, 244, 211, 0.38);
+}
+/* Com a grade, o pe do corpo e do cartao sticky: rolar ate um icone (foco pelo
+   Tab, scrollIntoView) tem de parar ACIMA dele, nao por baixo. A altura compacta
+   e estavel impede que o cartao cresca sobre o ultimo icone durante o hover;
+   texto maior que esse espaco rola no miolo. */
+/* A sombra do pe: ha mais embaixo (decisao do operador — o jogador nao sabe que
+   o corpo rola). Some quando a rolagem chega ao fim; quem liga e `ui/barra.ts`.
+   Um bloco que gruda no pe da rolagem e nao ocupa lugar (margem negativa). Na
+   grade, quem esta no pe e o cartao: a mesma faixa, colada no topo dele. */
+#corpo-aba::after {
+  content: ''; display: block; height: 22px; pointer-events: none; visibility: hidden;
+  background: linear-gradient(to bottom, rgba(58, 40, 25, 0), rgba(58, 40, 25, 0.7));
+}
+#corpo-aba::after { position: sticky; bottom: -8px; z-index: 2; margin-top: -22px; }
+#corpo-aba[data-ha-mais]::after { visibility: visible; }
+body:not([data-corpo="grade"]) #menu-build,
+body:not([data-corpo="painel"]) #painel-predio,
+body:not([data-corpo="grupo"]) #painel-grupo,
+body:not([data-corpo="opcoes"]) #opcoes { display: none; }
+#opcoes { display: flex; flex-direction: column; gap: 8px; padding: 4px; }
+
+/* 8. a marca: placa de pergaminho com o lema, cortada na borda da barra */
+#marca { display: none; }
+#marca .lema {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);
+}
+
+/* ---- o mapa ------------------------------------------------------------------ */
+#jogo { grid-column: 2; grid-row: 1; min-width: 0; min-height: 0; overflow: hidden; }
+#jogo canvas { display: block; }
+/* I-TELA-BARRA-RAPIDA-DE-RECURSOS — a barra fina no alto do meio do canvas: icone e numero, sem pegar clique */
+#barra-rapida {
+  grid-column: 2; grid-row: 1; align-self: start; justify-self: center; margin-top: 4px; z-index: 4;
+  pointer-events: none; display: flex; align-items: center; gap: 10px; height: 24px; box-sizing: border-box;
+  padding: 0 10px; background: rgba(44, 29, 18, 0.82); border: 1px solid var(--madeira); border-radius: 3px;
+}
+#barra-rapida .item { display: flex; align-items: center; gap: 3px; }
+/* I-TELA-JORNAL — o icone: um jornal dobrado, pequeno, no canto inferior esquerdo da area do jogo.
+   O ponto vermelho e a noticia nao lida. */
+#jornal-icone {
+  grid-column: 2; grid-row: 1; align-self: end; justify-self: start; margin: 0 0 12px 12px; z-index: 6;
+  position: relative; width: 34px; height: 28px; padding: 0; cursor: pointer;
+  border: 0; border-radius: 2px; transform: rotate(-6deg);
+  background:
+    linear-gradient(#3a2a1c, #3a2a1c) 5px 5px / 24px 3px no-repeat,
+    repeating-linear-gradient(#8a7a62 0 1px, transparent 1px 4px) 5px 11px / 11px 13px no-repeat,
+    repeating-linear-gradient(#8a7a62 0 1px, transparent 1px 4px) 18px 11px / 11px 13px no-repeat,
+    #efe3c4;
+  box-shadow: 2px 2px 0 rgba(44, 29, 18, 0.55);
+}
+#jornal-icone[hidden] { display: none; }
+#jornal-icone.nao-lida::after {
+  content: ''; position: absolute; top: -4px; right: -4px; width: 10px; height: 10px; border-radius: 50%;
+  background: #c0392b; box-shadow: 0 0 0 2px #efe3c4;
+}
+/* I-TELA-JORNAL — a folha aberta no meio da tela: so o papel, sem moldura de janela; o X fecha */
+#jornal { grid-column: 1 / -1; grid-row: 1; place-self: center; z-index: 30; pointer-events: none; }
+#jornal[hidden] { display: none; }
+#jornal .papel {
+  pointer-events: auto; position: relative; width: min(640px, 80vw); max-height: 78vh; overflow: auto;
+  box-sizing: border-box; padding: 26px 34px 30px; color: #2b2116;
+  background: #eadcb8 url('../../assets/sprites/ui/newspaper_paper/normal.png') center / 100% 100% no-repeat;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55); transform: rotate(-0.6deg);
+  font-family: Georgia, 'Times New Roman', serif;
+}
+#jornal header { text-align: center; border-bottom: 3px double #2b2116; margin-bottom: 14px; padding-bottom: 6px; }
+#jornal h1 { margin: 0; font: 700 34px/1.1 Georgia, 'Times New Roman', serif; letter-spacing: 0.04em; }
+#jornal .linha-da-data { margin: 4px 0 0; font-style: italic; font-size: 13px; }
+#jornal .colunas { column-count: 2; column-gap: 26px; column-rule: 1px solid rgba(43, 33, 22, 0.4); }
+#jornal .noticia { break-inside: avoid; margin: 0 0 14px; }
+#jornal .noticia h2 { margin: 0 0 2px; font: 700 20px/1.15 Georgia, serif; text-transform: uppercase; }
+#jornal .noticia .hora { margin: 0 0 4px; font-size: 11px; letter-spacing: 0.08em; color: #6b5a42; }
+#jornal .noticia p { margin: 0; font-size: 14px; line-height: 1.4; text-align: justify; }
+#jornal .fechar {
+  position: absolute; top: 8px; right: 10px; width: 28px; height: 28px; padding: 0; border: 0; cursor: pointer;
+  background: transparent; color: #2b2116; font: 700 20px/28px Georgia, serif;
+}
+#jornal .fechar:hover { color: #c0392b; }
+#barra-rapida img { width: 18px; height: 18px; image-rendering: pixelated; }
+#barra-rapida .valor { font: 12px/1 var(--fonte-display); color: var(--ocre); font-variant-numeric: tabular-nums; }
+/* C-TELA-01 — a ordem recusada: no alto da celula do canvas, sem pegar clique */
+#aviso-de-ordem {
+  grid-column: 2; grid-row: 1; align-self: start; justify-self: center; margin-top: 36px; z-index: 5;
+  pointer-events: none; padding: 5px 14px; background: var(--papel); color: var(--tinta);
+  border: 2px solid var(--tinta); box-shadow: 3px 3px 0 var(--tinta);
+  font: 16px/1.2 var(--fonte-display); letter-spacing: 0.04em; white-space: nowrap;
+}
+#aviso-de-ordem[hidden] { display: none; }
+
+/* ---- I-TELA-PARTIDA-GUIADA: a faixa de passos do Aprender a jogar ----------- */
+/* No alto da celula do canvas, centrada, logo abaixo do lugar do aviso de ordem:
+   embaixo ela cobria a linha das portas da vila, que e onde o primeiro passo pede
+   a estrada (medido na captura do passo 1). Recolhida, sobra so o botao que a
+   reabre, no canto de cima. */
+#partida-guiada {
+  grid-column: 2; grid-row: 1; align-self: start; justify-self: center; margin-top: 58px; z-index: 6;
+  box-sizing: border-box; width: min(560px, calc(100% - 32px)); padding: 8px 14px 10px;
+  display: grid; grid-template-columns: 1fr auto; column-gap: 12px; align-items: start;
+  background-color: var(--papel); background-image: var(--grao); color: var(--tinta);
+  border: var(--traco) solid var(--tinta); box-shadow: 4px 4px 0 var(--tinta);
+  font: 14px/1.35 var(--fonte-corpo);
+}
+#partida-guiada[hidden] { display: none; }
+/* Como a dica: o mapa embaixo da faixa continua recebendo o mouse; so o botao a recebe. */
+#partida-guiada { pointer-events: none; }
+#partida-guiada button { pointer-events: auto; }
+#partida-guiada .contagem {
+  grid-column: 1; font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--terra-queimada);
+}
+#partida-guiada .titulo { grid-column: 1; font: 18px/1.2 var(--fonte-display); letter-spacing: 0.02em; }
+#partida-guiada .texto { grid-column: 1; margin: 4px 0 0; }
+#partida-guiada button[data-acao="pular"] { grid-column: 2; grid-row: 1 / span 3; align-self: center; }
+#reabrir-passos {
+  grid-column: 2; grid-row: 1; align-self: start; justify-self: start; margin: 16px 0 0 16px; z-index: 6;
+}
+#reabrir-passos[hidden] { display: none; }
+
+/* ---- a tela de ajuda (F-D1) ------------------------------------------------- */
+/* Sobreposicao na celula do canvas, centrada, e `hidden` por padrao: fechada,
+   ela nao existe para medida nenhuma. */
+#ajuda {
+  grid-column: 2; grid-row: 1; place-self: center;
+  box-sizing: border-box; max-width: 460px; max-height: calc(100% - 48px);
+  overflow-y: auto; padding: 14px 20px 16px;
+  border: var(--traco) solid var(--tinta);
+  outline: 2px solid var(--papel); outline-offset: -8px;
+  box-shadow: 6px 6px 0 var(--tinta), 0 12px 40px rgba(0, 0, 0, 0.6);
+}
+/* F23b / I-TELA-PARTIDA-NAS-OPCOES: o bloco Partida, no alto da aba Opcoes da barra. */
+#opcoes .arquivo h3 { margin: 0 0 6px; }
+#opcoes .arquivo .botoes { display: flex; flex-direction: column; align-items: stretch; gap: 6px; }
+#opcoes .arquivo .botoes button[data-acao="reiniciar"][data-armado="true"] { background: var(--terracota); color: var(--papel); white-space: normal; }
+#opcoes .arquivo .recado { font-size: 13px; font-style: italic; }
+#opcoes .arquivo .recado[hidden] { display: none; }
+/* I-ENTREGA-PLAYTEST: o relato, embaixo dos controles. */
+#ajuda .relato .leva { margin: 2px 0 6px; font-size: 13px; }
+#ajuda .relato textarea {
+  box-sizing: border-box; width: 100%; resize: vertical; padding: 4px 6px;
+  font: 13px/1.35 var(--fonte-corpo); color: var(--tinta); background: var(--papel-escuro);
+  border: 2px solid var(--tinta);
+}
+#ajuda .relato .botoes { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 6px; }
+#ajuda .relato .recado { font-size: 13px; font-style: italic; }
+#ajuda .relato .recado[hidden] { display: none; }
+#ajuda .relato .recado[data-ok="false"] { color: var(--terracota); }
+#opcoes .arquivo .recado[data-ok="false"] { color: var(--terracota); }
+#opcoes .arquivo .recado.pisca { animation: recado-pisca 0.6s ease-out; }
+@keyframes recado-pisca { from { background: var(--terracota); color: var(--papel); } }
+#ajuda[hidden] { display: none; }
+/* I-TELA-AJUDA-DAS-CADEIAS: as abas da ajuda (Controles, Cadeias) e as linhas. */
+#ajuda .abas-da-ajuda { display: flex; gap: 8px; margin: 0 0 8px; }
+#ajuda .abas-da-ajuda button[aria-selected="true"] { background: var(--tinta); color: var(--papel); }
+#ajuda .aba[hidden] { display: none; }
+#ajuda .aba .intro { margin: 0 0 8px; font-style: italic; }
+#ajuda .cadeia { padding: 5px 0; border-bottom: 1px dotted var(--tinta-fraca); }
+#ajuda .cadeia .nome { font: 15px/1.2 var(--fonte-display); letter-spacing: 0.02em; }
+#ajuda .cadeia .requer { margin-left: 8px; font-size: 12px; font-style: italic; color: var(--terracota); }
+#ajuda .cadeia .requer[hidden] { display: none; }
+#ajuda .cadeia .entra, #ajuda .cadeia .sai { font-size: 13px; padding-left: 10px; }
+#ajuda h2 {
+  margin: 0 0 10px; padding-bottom: 6px; font-size: 22px;
+  border-bottom: var(--traco) solid var(--tinta);
+}
+#ajuda h3 {
+  margin: 12px 0 4px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em;
+  color: var(--terra-queimada);
+}
+#ajuda .atalho { display: flex; align-items: baseline; gap: 10px; padding: 3px 0; }
+/* a tecla QUEBRA linha dentro do bloco (`camera-mover` lista oito teclas):
+   sem isto ela empurra o rotulo para fora do papel. */
+#ajuda .atalho .tecla {
+  flex: 0 1 auto; min-width: 84px; max-width: 46%; padding: 3px 6px;
+  white-space: normal; overflow-wrap: anywhere;
+  background: var(--tinta); color: var(--papel);
+  font: 11px/1.3 var(--fonte-display); letter-spacing: 0.04em; text-align: center;
+}
+#ajuda .atalho .rotulo { flex: 1 1 0; min-width: 0; }
+#ajuda .rodape { margin: 14px 0 0; font-size: 12px; font-style: italic; color: var(--tinta-fraca); }
+
+/* ---- o menu Construir (F06), no corpo da aba ---------------------------------- */
+#menu-build { display: flex; flex-direction: column; gap: 6px; }
+/* o titulo e a propria aba Construir: o h2 fica so para o leitor de tela */
+#menu-build h2 {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0;
+}
+/* A GRADE DE ICONES: 5 colunas de 40 px (decisao do operador: fica como esta),
+   uma faixa por grupo com a regua gravada entre elas, e o cartao no pe. Cada
+   celula e uma placa de pergaminho, como as da referencia. */
+#menu-build .grade {
+  display: grid; grid-template-columns: repeat(4, 52px); gap: 8px 7px;
+  justify-content: start;
+}
+#menu-build .regua {
+  display: flex; align-items: center; gap: 8px; height: 16px; margin-top: 2px;
+  font: 10px/1 var(--fonte-display); text-transform: uppercase; letter-spacing: 0.14em;
+  color: var(--terra-queimada);
+}
+#menu-build .regua::before, #menu-build .regua::after { content: ''; flex: 1; border-top: 2px solid var(--tinta); }
+#menu-build .regua[data-grupo=""] { display: none; }
+/* I-TELA-SUBABAS-DO-CONSTRUIR (pedido do operador, 2026-10-05): as categorias em sub-abas, numa
+   linha, e so a grade da escolhida aparece. A escolhida fica na cor do ativo das abas principais. */
+#menu-build .subabas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; margin: 6px 0 4px; }
+#menu-build .subaba {
+  min-width: 0; height: 26px; padding: 0 2px; border: 2px solid #4b2d1a;
+  background: #ead3a1 var(--grao); color: var(--tinta); cursor: pointer;
+  font: 9px/1.05 var(--fonte-display); text-transform: uppercase; letter-spacing: 0;
+  white-space: normal; overflow: hidden; /* "Mato e Pedra" e "De Comer" em duas linhas */
+}
+#menu-build .subaba:hover { border-color: #8c4a25; }
+#menu-build .subaba[aria-selected="true"] { background: var(--terracota); color: var(--papel); border-color: #8c4a25; }
+#menu-build .grade[hidden] { display: none; }
+#menu-build .icone {
+  position: relative;
+  width: 52px; height: 52px; box-sizing: border-box; padding: 0;
+  border: 0; background: var(--papel) url('../../assets/sprites/ui/build-icon-frame.png') center / 100% 100% no-repeat;
+  outline: 1px solid var(--madeira-clara); outline-offset: -4px;
+  display: grid; place-items: center;
+  box-shadow: none; transform: none; cursor: pointer;
+}
+#menu-build .icone:hover { filter: brightness(1.08); }
+/* o retrato: a imagem do predio, derivada da base (72 px, mostrada a 34) */
+#menu-build .retrato { display: block; width: 46px; height: 46px; object-fit: contain; pointer-events: none; }
+/* bloqueado: CADEADO sobre o retrato (GDD §7.2, decisao do operador), nao cinza.
+   O "requer X" continua no cartao. */
+#menu-build .icone[aria-disabled="true"]::after {
+  content: ''; position: absolute; right: 1px; bottom: 1px; width: 13px; height: 15px;
+  background: var(--papel) url('../../assets/sprites/ui/tab-cadeado.png') center / 12px 12px no-repeat;
+  border: 1px solid var(--tinta); pointer-events: none;
+}
+/* o placeholder: a miniatura do footprint, N x M quadradinhos de tinta */
+#menu-build .footprint { display: grid; grid-template-columns: repeat(var(--colunas, 1), 6px); gap: 1px; }
+#menu-build .footprint i { display: block; width: 6px; height: 6px; background: var(--tinta); }
+/* as ferramentas: estrada e uma faixa de pedra; demolir e a faixa cortada */
+#menu-build .glifo { display: block; width: 24px; height: 24px; position: relative; }
+#menu-build .glifo-estrada::before {
+  content: ''; position: absolute; left: 0; right: 0; top: 8px; height: 8px;
+  background: var(--tinta);
+}
+#menu-build .glifo-demolir-estrada::before {
+  content: ''; position: absolute; left: 0; right: 0; top: 8px; height: 8px;
+  background: var(--hachura), var(--papel-escuro); border: 1px dashed var(--tinta); box-sizing: border-box;
+}
+#menu-build .glifo-demolir-estrada::after {
+  content: ''; position: absolute; left: 10px; top: 0; width: 4px; height: 24px;
+  background: var(--terracota); transform: rotate(45deg);
+}
+/* arar: os sulcos da terra; apagar roca: os sulcos tracejados, riscados */
+/* os sulcos levam a cor da cultura (`--cor-cultura`, do tema), contornados de tinta:
+   milho e cana tinham o mesmo glifo, e o jogador arava uma achando que arava a outra */
+#menu-build .glifo-campo::before {
+  content: ''; position: absolute; inset: 2px 0;
+  background: repeating-linear-gradient(180deg, var(--cor-cultura, var(--tinta)) 0 3px, transparent 3px 6px);
+  outline: 1px solid var(--tinta);
+}
+#menu-build .icone[aria-pressed="true"] .glifo-campo::before {
+  outline-color: var(--papel);
+}
+#menu-build .glifo-apagar-campo::before {
+  content: ''; position: absolute; inset: 2px 0; opacity: 0.45;
+  background: repeating-linear-gradient(180deg, var(--tinta) 0 3px, transparent 3px 6px);
+}
+#menu-build .glifo-apagar-campo::after {
+  content: ''; position: absolute; left: 10px; top: 0; width: 4px; height: 24px;
+  background: var(--terracota); transform: rotate(45deg);
+}
+/* BUG-A, parte 3. O item ativo e o BLOCO ENTINTADO: fundo de tinta, miniatura
+   de papel, borda de ocre e a barra lateral. O roteiro da F06 MEDE a distancia
+   entre o ativo e um inativo (fundo e borda >= 60 por canal somado) e exige
+   que SO o ativo tenha `box-shadow`; esta linha nao e a prova. */
+#menu-build .icone[aria-pressed="true"] {
+  background: var(--tinta) url('../../assets/sprites/ui/tab-active.png') center / 100% 100% no-repeat; color: var(--papel);
+  box-shadow: inset 5px 0 0 var(--ocre);
+}
+#menu-build .icone[aria-pressed="true"] .footprint i { background: var(--papel); }
+#menu-build .icone[aria-pressed="true"] .glifo-estrada::before { background: var(--papel); }
+/* bloqueado: hachurado; do que depende, o cartao diz */
+#menu-build .icone[aria-disabled="true"] {
+  cursor: not-allowed;
+  background-image: url('../../assets/sprites/ui/locked-icon-frame.png');
+}
+/* O contexto vira um balao ao lado do icone. Ele nao ocupa altura da grade. */
+#menu-build .cartao {
+  position: fixed; z-index: 20;
+  width: 220px; max-height: min(160px, calc(100vh - 16px)); padding: 8px 10px; box-sizing: border-box;
+  display: flex; flex-direction: column;
+  background: var(--papel); background-image: var(--grao);
+  border: 2px solid var(--tinta); border-radius: 4px; box-shadow: 4px 5px 0 rgba(35, 23, 15, 0.55);
+  pointer-events: none;
+}
+#menu-build .cartao[hidden] { display: none; }
+#menu-build .cartao::before {
+  content: ''; position: absolute; left: -8px; top: 14px; width: 12px; height: 12px;
+  background: var(--papel); border-left: 2px solid var(--tinta); border-bottom: 2px solid var(--tinta);
+  transform: rotate(45deg);
+}
+#menu-build .cartao .miolo { min-height: 0; overflow-y: auto; }
+#menu-build .cartao h3 { margin: 0 0 2px; font-size: 14px; text-transform: none; letter-spacing: 0.02em; color: var(--tinta); }
+#menu-build .cartao .custo { font-size: 12px; color: var(--tinta-fraca); }
+#menu-build .cartao .requer { font-size: 12px; font-style: italic; color: var(--terracota); }
+#menu-build .cartao .requer:empty { display: none; }
+#menu-build .cartao .desc { font-size: 12px; margin-top: 3px; }
+#menu-build .cartao[data-planta=""] .desc { font-style: italic; color: var(--tinta-fraca); }
+
+/* ---- o painel de predio (F16b), no corpo da aba -------------------------------- */
+/* Os BLOCOS empilhados: identidade, gente, escola, acoes. Cada um separado do
+   proximo por uma regua de tinta. Substitui a grade; nunca as duas juntas. */
+#painel-predio { display: flex; flex-direction: column; gap: 0; }
+#painel-predio[hidden] { display: none; }
+#painel-predio .bloco {
+  display: flex; flex-direction: column; gap: 3px; min-width: 0;
+  padding: 6px 0; border-bottom: 2px solid var(--tinta);
+}
+#painel-predio .bloco:first-child { padding-top: 0; }
+#painel-predio .bloco:last-child { border-bottom: 0; }
+#painel-predio .bloco.acoes { flex-direction: row; flex-wrap: wrap; justify-content: space-between; gap: 6px; }
+#painel-predio h2 {
+  margin: 0 0 3px; padding-bottom: 3px; font-size: 16px;
+  border-bottom: var(--traco) solid var(--tinta);
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+}
+#painel-predio h3 {
+  margin: 0; font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em;
+  color: var(--terra-queimada); white-space: nowrap;
+}
+/* o bloco da escola: a fila em cima, o engajar embaixo */
+#painel-predio .bloco.escola .fila, #painel-predio .bloco.escola .engajar {
+  display: flex; flex-direction: column; gap: 2px;
+}
+#painel-predio .bloco.escola .engajar { margin-top: 6px; }
+/* a fila da escola (F13b): um slot por vaga; o vazio e hachurado */
+#painel-predio .slot {
+  display: flex; align-items: baseline; gap: 6px; width: 100%; box-sizing: border-box;
+  padding: 0 5px; border: 2px solid var(--tinta); line-height: 13px;
+  background: var(--papel-escuro); font-size: 11px;
+}
+#painel-predio .slot[data-estado="vazio"] {
+  background: transparent; background-image: var(--hachura);
+  border-style: dashed; color: var(--tinta-fraca);
+}
+#painel-predio .slot .nome { font: 11px/13px var(--fonte-display); flex: 0 0 auto; white-space: nowrap; }
+/* o motivo e a parte que encolhe: reticencias, nunca empurrar o x para fora */
+#painel-predio .slot .motivo {
+  color: var(--terracota); font-size: 11px; font-style: italic; text-align: right;
+  flex: 1 1 0; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+#painel-predio .slot .progresso { color: var(--tinta-fraca); font-size: 11px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* o engajar: DUAS colunas (decisao do operador, 2026-09-26: tres so cabiam
+   raspando). O botao usa o nome curto do tema; o longo fica no `title`. */
+#painel-predio .tipos {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px 4px;
+}
+#painel-predio button { font-size: 12px; padding: 3px 7px; }
+#painel-predio .tipos button {
+  min-width: 0; font-size: 11px; padding: 2px 6px; box-shadow: 1px 1px 0 var(--tinta);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+/* C3: formar (quartel) e contratar (Prefeitura) em DUAS colunas, como o engajar da
+   escola; o nome em cima e, no que nao cabe, o motivo embaixo em letra menor. Assim os
+   nove tipos do quartel e o Derrubar cabem sem rolar a 1280x720. */
+#painel-predio .grade-de-botoes {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 4px; width: 100%;
+}
+#painel-predio .grade-de-botoes button {
+  min-width: 0; display: flex; flex-direction: column; align-items: flex-start;
+  /* line-height 1.1 e gap 2px: com a moldura do menu da proposta (14b2d58d) o Derrubar passava 6 px */
+  font-size: 11px; padding: 2px 5px; line-height: 1.1; text-align: left;
+  box-shadow: 1px 1px 0 var(--tinta);
+}
+#painel-predio .grade-de-botoes button .nome,
+#painel-predio .grade-de-botoes button .detalhe {
+  max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+#painel-predio .grade-de-botoes button .detalhe { font-size: 10px; font-style: italic; color: var(--terracota); }
+/* D-TRANSPORTE-01b: o que o armazem recebe, 28 botoes em TRES colunas pequenas (nome a
+   esquerda, quantidade a direita) para caber sem rolar a 1280x720. A bloqueada fica
+   apagada e riscada, sem sombra: e o "desligado" lido de relance. */
+#painel-predio .aceite-do-armazem { display: flex; flex-direction: column; gap: 3px; width: 100%; }
+#painel-predio .grade-de-aceite {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px 3px; width: 100%;
+}
+#painel-predio .grade-de-aceite button.aceite {
+  min-width: 0; display: flex; justify-content: space-between; gap: 3px;
+  font-size: 10px; padding: 1px 4px; line-height: 1.2; box-shadow: 1px 1px 0 var(--tinta);
+}
+#painel-predio .grade-de-aceite button.aceite .nome {
+  min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+#painel-predio .grade-de-aceite button.aceite.bloqueada {
+  opacity: 0.45; text-decoration: line-through; box-shadow: none;
+}
+/* C3 (ressalva do avaliador): o desabilitado NAO pode parecer o habilitado — o MESMO
+   visual do `aria-disabled` do resto da interface (opacidade, hachura, sem sombra) */
+#painel-predio button:disabled {
+  cursor: not-allowed; opacity: 0.55; background-image: var(--hachura); box-shadow: none;
+}
+#painel-predio .slot button {
+  padding: 0 4px; line-height: 12px; box-shadow: none; border-width: 1px; font-size: 10px;
+}
+#painel-predio .fila-cheia { color: var(--terracota); font-size: 12px; font-style: italic; }
+/* F16b: linha = rotulo a esquerda, valor a direita; gaveta = rotulo mais os
+   itens do estoque. */
+#painel-predio .linha { display: flex; align-items: baseline; gap: 6px; font-size: 13px; }
+#painel-predio .linha .rotulo { flex: 1; color: var(--tinta-fraca); }
+#painel-predio .linha .valor { font-variant-numeric: tabular-nums; font-weight: 700; }
+/* C-TELA-05 — o rascunho da troca: ◀ nome ▶ com o nome de largura fixa, para as setas
+   nao andarem enquanto o jogador gira */
+#painel-predio .linha.feira-rascunho { align-items: center; }
+#painel-predio .linha.feira-rascunho .valor { display: inline-flex; align-items: center; gap: 4px; }
+#painel-predio .linha.feira-rascunho .valor > span { min-width: 76px; text-align: center; }
+#painel-predio .linha.feira-rascunho button { padding: 1px 6px; }
+/* D-PRODUCAO-03b — a encomenda da oficina: "− falta +" e a marca da peca em curso */
+#painel-predio .encomenda { display: flex; flex-direction: column; gap: 2px; }
+#painel-predio .linha.encomenda-saida { align-items: center; }
+#painel-predio .linha.encomenda-saida .valor { display: inline-flex; align-items: center; gap: 2px; }
+#painel-predio .linha.encomenda-saida .falta { min-width: 28px; text-align: center; }
+/* o nome da mercadoria nao quebra ("Chapeu de aba" com a marca "em curso" ao lado); o gap
+   de 2px no .valor acima e o que faz a linha caber no painel sem transbordar */
+#painel-predio .linha.encomenda-saida .rotulo { white-space: nowrap; }
+#painel-predio .linha.encomenda-saida button { padding: 1px 6px; }
+#painel-predio .linha.encomenda-saida button:disabled { opacity: 0.4; }
+#painel-predio .linha.encomenda-saida .em-curso { font-style: italic; opacity: 0.8; }
+#painel-predio .linha.sem-encomenda { font-style: italic; }
+#painel-predio button.modo[aria-pressed="true"] { font-weight: 700; box-shadow: inset 0 0 0 2px var(--terracota); }
+#painel-predio .linha[data-ocupante="vago"] .valor { color: var(--terracota); font-weight: 400; font-style: italic; }
+#painel-predio .gaveta {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px; font-size: 12px;
+}
+#painel-predio .gaveta .rotulo { color: var(--tinta-fraca); }
+#painel-predio .gaveta .item {
+  padding: 1px 5px; border: 1px solid var(--tinta); background: var(--papel-escuro);
+  font-variant-numeric: tabular-nums;
+}
+#painel-predio .gaveta .vazia { color: var(--tinta-fraca); }
+/* F17b: o medidor de material da obra. Herda `.gaveta`; so o material que ja
+   chegou inteiro ganha destaque, para "falta pedra" saltar aos olhos. */
+#painel-predio .gaveta.material .item[data-cheio="true"] {
+  background: var(--verde-seco); color: var(--papel); border-color: var(--tinta);
+}
+/* o carimbo de parado vai no titulo, ao lado do nome */
+#painel-predio h2 .pausado {
+  padding: 2px 8px; background: var(--tinta); color: var(--papel);
+  font: 10px/1.2 var(--fonte-display); letter-spacing: 0.06em; text-transform: uppercase;
+  transform: rotate(-2deg);
+}
+/* o unico botao que destroi trabalho: cor propria, e sozinho na ponta */
+#painel-predio button.demolir {
+  margin-left: auto;
+  background: var(--terracota); color: var(--papel); border-color: var(--tinta);
+}
+#painel-predio button.demolir:hover { background: var(--terra-queimada); }
+
+/* Abas de cordel: pictogramas de alto contraste, sem a aparência de
+ * thumbnail. Esta regra fica por último porque substitui a pele raster antiga. */
+#abas button {
+  height: 58px;
+  min-width: 0;
+  padding: 3px 1px 2px;
+  display: grid;
+  grid-template-rows: 39px 1fr;
+  align-items: center;
+  justify-items: center;
+  background: var(--papel);
+  border: 2px solid transparent;
+  box-shadow: none;
+  color: var(--tinta);
+  font: 700 8px/1 var(--fonte-corpo);
+  letter-spacing: -0.04em;
+}
+#abas button::before {
+  content: '';
+  display: block;
+  width: 38px;
+  height: 38px;
+  background: transparent center / contain no-repeat;
+}
+#abas button:hover:not([aria-disabled="true"]) { border-color: #8c4a25; }
+#abas button[aria-pressed="true"] {
+  background: var(--terracota);
+  border-color: #8c4a25;
+  box-shadow: inset 0 0 0 1px var(--tinta);
+}
+#abas button[aria-disabled="true"] { opacity: 1; background: var(--papel); }
+#abas button[aria-disabled="true"]:hover { border-color: transparent; }
+
+/* Estatísticas recebe a informação que antes disputava atenção com a grade. */
+body:not([data-corpo="estatisticas"]) #estatisticas { display: none; }
+body:not([data-corpo="distribuicao"]) #distribuicao { display: none; }
+#estatisticas { display: flex; flex-direction: column; gap: 10px; padding: 5px; }
+#estatisticas h2 {
+  margin: 0;
+  padding-bottom: 5px;
+  border-bottom: 2px solid var(--madeira);
+  color: var(--terra-queimada);
+  font: 13px/1 var(--fonte-display);
+  text-transform: uppercase;
+}
+#estatisticas #hud { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+#estatisticas #hud .campo {
+  min-width: 0;
+  min-height: 46px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1px;
+  padding: 5px;
+  color: var(--tinta);
+  background: var(--papel-escuro);
+  border: 2px solid var(--madeira);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+}
+#estatisticas #hud .campo::before { content: none; }
+#estatisticas #hud .rotulo { flex: none; color: var(--terra-queimada); font-size: 9px; text-align: center; }
+#estatisticas #hud .valor { color: var(--tinta); font: 16px/1 var(--fonte-display); font-variant-numeric: tabular-nums; }
+
+/* Artes finais das quatro abas. A moldura preserva a madeira pesada da marca
+ * Piancó; o aro terracota é exclusivamente o retorno de hover/ativo. */
+/* I-TELA-ABAS-MENORES (pedido do operador, 2026-10-05): os quatro botoes 20% menores, na altura, no
+   pictograma e na largura (as quatro colunas ocupam 80% da regua, centradas). */
+#abas { gap: 4px; padding: 5px; background: #4b2d1a var(--veio-tabua);
+  grid-template-columns: repeat(4, calc((80% - 12px) / 4)); justify-content: center; }
+#abas button {
+  height: 53px;
+  grid-template-rows: 37px 1fr;
+  font-size: 6px; /* o rotulo um pouco abaixo dos 80% (6,4 px): com 6,4 "Distribuicao" estoura a largura menor */
+  background: #ead3a1 var(--grao);
+  border: 3px solid #4b2d1a;
+  outline: 1px solid #ba7a3c;
+  outline-offset: -5px;
+  box-shadow: inset 0 0 0 1px #1f130c, 1px 2px 0 #25170f;
+}
+#abas button::before { width: 35px; height: 35px; }
+#abas button[data-aba="construir"]::before { background-image: url('../../assets/sprites/ui/tab-construir-premium.png'); }
+#abas button[data-aba="distribuicao"]::before { background-image: url('../../assets/sprites/ui/tab-distribuicao-premium.png'); }
+#abas button[data-aba="estatisticas"]::before { background-image: url('../../assets/sprites/ui/tab-estatisticas-premium.png'); }
+#abas button[data-aba="opcoes"]::before { background-image: url('../../assets/sprites/ui/tab-opcoes-premium.png'); }
+#abas button:hover:not([aria-disabled="true"]) {
+  border-color: #8c4a25;
+  outline: 2px solid #8c4a25;
+  outline-offset: -3px;
+  box-shadow: inset 0 0 0 1px #f4ca82, 0 0 0 2px #8c4a25;
+}
+#abas button[aria-pressed="true"] {
+  background: #d36b2d;
+  border-color: #8c4a25;
+  outline: 2px solid #8c4a25;
+  outline-offset: -3px;
+  box-shadow: inset 0 0 0 1px #f5bd69, 0 0 0 2px #8c4a25;
+}
+#abas button[aria-disabled="true"] { background: #ead3a1 var(--grao); }
+#abas button[aria-disabled="true"]::before { opacity: 0.35; }
+
+/* F34: o aviso do fim da escaramuca, no meio do jogo. Some (hidden) enquanto a partida corre. */
+/* fixo sobre a area do jogo (a direita da barra), sem mexer no empilhamento de #jogo:
+   `position: relative` em #jogo punha o canvas por cima da ajuda e roubava o clique */
+#fim-de-partida {
+  position: fixed; left: calc(var(--largura-barra) + (100vw - var(--largura-barra)) / 2); top: 40%;
+  transform: translate(-50%, -50%) rotate(-2deg); z-index: 20;
+  padding: 18px 36px; background: var(--papel); color: var(--tinta); text-align: center;
+  border: 3px solid var(--tinta); box-shadow: 4px 4px 0 var(--tinta); pointer-events: none;
+}
+#fim-de-partida[hidden] { display: none; }
+#fim-de-partida h2 { margin: 0 0 6px; font: 40px/1.1 var(--fonte-display); letter-spacing: 0.06em; text-transform: uppercase; }
+#fim-de-partida p { margin: 0; font-size: 14px; }
+#fim-de-partida[data-fim="derrota"] h2 { color: var(--terracota); }
+/* I-TELA-MENU-DA-CAMPANHA: os botoes do fim de uma fase (o aviso nao recebe clique; os botoes sim) */
+#fim-de-partida .botoes-do-fim { display: flex; gap: 10px; justify-content: center; margin-top: 12px; pointer-events: auto; }
+#fim-de-partida .botoes-do-fim button[hidden] { display: none; }
+#fim-de-partida .botoes-do-fim button { font-size: 15px; padding: 6px 12px; box-shadow: 3px 3px 0 var(--tinta); }
+/* I-TELA-MENU-DA-CAMPANHA: a linha do objetivo da fase, no alto da area do jogo */
+#objetivo-da-fase {
+  position: fixed; left: calc(var(--largura-barra) + (100vw - var(--largura-barra)) / 2); top: 36px;
+  transform: translateX(-50%); z-index: 15; max-width: 60vw;
+  padding: 4px 14px; background: var(--papel); color: var(--tinta); font-size: 14px;
+  border: 2px solid var(--tinta); box-shadow: 2px 2px 0 var(--tinta); pointer-events: none;
+}
+#objetivo-da-fase[hidden] { display: none; }
+
+/* C-COMIDA-01d — o painel do grupo militar: o mesmo papel do painel do predio. */
+#painel-grupo { display: flex; flex-direction: column; gap: 6px; padding: 4px; }
+#painel-grupo h2 { margin: 0; }
+#painel-grupo ul { margin: 0; padding-left: 16px; }
+#painel-grupo [data-grupo="ninguem-com-fome"] { color: var(--terra-queimada); font-weight: bold; }
+#painel-grupo [data-grupo="colunas"] { display: flex; align-items: center; gap: 8px; margin: 0; }
+
+/* D-TELA-01 — as listas da aba de estatisticas: predios e gente por tipo, parados em destaque */
+#estatisticas .lista-estatistica h3 {
+  margin: 0 0 4px;
+  color: var(--terra-queimada);
+  font: 11px/1 var(--fonte-display);
+  text-transform: uppercase;
+}
+#estatisticas .lista-estatistica ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 2px; }
+#estatisticas .lista-estatistica li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 6px;
+  padding: 3px 5px;
+  color: var(--tinta);
+  font-size: 11px;
+  background: var(--papel-escuro);
+  border-left: 3px solid var(--madeira);
+}
+#estatisticas .lista-estatistica .nome { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#estatisticas .lista-estatistica .numero { font: 12px/1.2 var(--fonte-display); font-variant-numeric: tabular-nums; text-align: right; }
+#estatisticas .lista-estatistica .detalhe { grid-column: 1 / -1; color: var(--tinta-fraca); font-size: 10px; }
+#estatisticas .lista-estatistica .detalhe:empty { display: none; }
+#estatisticas .lista-estatistica li.ocioso { border-left-color: var(--terracota); background: #f0d2bd; }
+#estatisticas .lista-estatistica li.ocioso .detalhe { color: var(--terracota); font-weight: bold; }
+
+/* D-TRANSPORTE-02b — a aba de distribuicao: por mercadoria disputada, quanto cada casa guarda */
+#distribuicao { display: flex; flex-direction: column; gap: 10px; padding: 5px; }
+#distribuicao h2 {
+  margin: 0;
+  padding-bottom: 5px;
+  border-bottom: 2px solid var(--madeira);
+  color: var(--terra-queimada);
+  font: 13px/1 var(--fonte-display);
+  text-transform: uppercase;
+}
+#distribuicao .ajuda-distribuicao { margin: 0; color: var(--tinta-fraca); font-size: 11px; }
+#distribuicao .mercadoria-disputada h3 {
+  margin: 0 0 4px;
+  color: var(--terra-queimada);
+  font: 11px/1 var(--fonte-display);
+  text-transform: uppercase;
+}
+#distribuicao .mercadoria-disputada ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 2px; }
+#distribuicao .mercadoria-disputada li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 2ch auto;
+  align-items: center;
+  column-gap: 5px;
+  padding: 2px 5px;
+  color: var(--tinta);
+  font-size: 11px;
+  background: var(--papel-escuro);
+  border-left: 3px solid var(--madeira);
+}
+#distribuicao .nome { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#distribuicao .valor { font: 12px/1.2 var(--fonte-display); font-variant-numeric: tabular-nums; text-align: center; }
+#distribuicao button { padding: 0 6px; line-height: 14px; font-size: 12px; box-shadow: 1px 1px 0 var(--tinta); }
+#distribuicao button:disabled {
+  cursor: not-allowed; opacity: 0.55; background-image: var(--hachura); box-shadow: none;
+}
+
+/* render/webgl.ts — o aviso de navegador sem WebGL, no lugar do jogo */
+#sem-webgl {
+  position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+  padding: 24px; text-align: center; font-size: 20px; background: #0a0a0a; color: #f0e0c0; z-index: 1000;
+}
+
+/* ---- o menu inicial (E-TELA-MENU-INICIAL) ------------------------------------- */
+/* Por cima da grade inteira, barra e canvas, antes de o jogo existir. A ajuda do menu
+   abre por cima dele, na celula do canvas, como no jogo. */
+/* I-TELA-MENU-ARTE-DE-CAPA: a capa em tela cheia (cover, o motivo a direita sobrevive ao corte 4:3 e
+   21:9), um veu escuro a esquerda para o painel, e a caixa encostada a esquerda. Sem o arquivo, fica
+   a cor lisa. Em janela baixa a caixa rola por dentro; a pagina nunca rola. */
+#menu-inicial {
+  grid-column: 1 / -1; grid-row: 1; z-index: 20;
+  display: grid; place-items: center start; overflow: hidden;
+  padding: 16px clamp(16px, 7vw, 160px); box-sizing: border-box;
+  background:
+    linear-gradient(90deg, rgba(18, 11, 6, 0.82) 0%, rgba(18, 11, 6, 0.55) 30%, rgba(18, 11, 6, 0) 55%),
+    #1c130c url('../../assets/sprites/ui/menu/capa.jpg') 70% center / cover no-repeat;
+}
+body[data-menu] #ajuda { z-index: 30; }
+#menu-inicial .caixa {
+  box-sizing: border-box; width: 340px; max-width: 100%; max-height: calc(100vh - 32px); overflow-y: auto;
+  padding: 18px 26px 24px;
+  display: flex; flex-direction: column; align-items: stretch; gap: 10px;
+  background-color: var(--papel); background-image: var(--grao);
+  border: var(--traco) solid var(--tinta);
+  outline: 2px solid var(--papel); outline-offset: -8px;
+  box-shadow: 6px 6px 0 var(--tinta), 0 12px 40px rgba(0, 0, 0, 0.6);
+}
+#menu-inicial .logo-do-menu {
+  height: clamp(72px, 14vh, 120px); flex: none;
+  background: transparent url('../../assets/sprites/ui/logo-pianco-completo.png') center / contain no-repeat;
+}
+#menu-inicial .lema {
+  margin: 0 0 6px; text-align: center; font-style: italic; color: var(--terra-queimada);
+}
+#menu-inicial .opcoes { display: flex; flex-direction: column; gap: 10px; }
+#menu-inicial .opcoes[hidden] { display: none; }
+#menu-inicial .opcao { display: flex; flex-direction: column; gap: 3px; }
+#menu-inicial button { font-size: 17px; padding: 8px 12px; box-shadow: 3px 3px 0 var(--tinta); }
+#menu-inicial button[aria-disabled="true"] { box-shadow: none; }
+#menu-inicial button[data-acao="voltar"] { font-size: 13px; padding: 4px 8px; align-self: center; }
+/* I-TELA-MENU-DA-CAMPANHA: o icone da campanha no botao, e o texto da fase escolhida */
+#menu-inicial button[data-acao="campanha"] { display: flex; align-items: center; justify-content: center; gap: 10px; }
+#menu-inicial button[data-acao="campanha"]::before { content: ''; width: 48px; height: 48px; flex: none; background: url('../../assets/sprites/ui/menu/campanha.png') center / contain no-repeat; }
+#menu-inicial [data-tela="campanha"] button { font-size: 15px; }
+#menu-inicial .narrativa { margin: 0; font-size: 15px; font-style: italic; line-height: 1.35; }
+#menu-inicial .desafio { margin: 0; font-size: 13px; line-height: 1.35; }
+#menu-inicial .motivo { font-size: 12px; font-style: italic; color: var(--terracota); text-align: center; }
+/* E-TELA-CONFIGURAR-PARTIDA — a paz da escaramuca */
+#menu-inicial h2 { margin: 0; font-size: 20px; text-align: center; }
+#menu-inicial .campo { display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
+#menu-inicial select {
+  font: 15px/1.2 var(--fonte-corpo); padding: 6px 8px; color: var(--tinta);
+  background: var(--papel); border: 2px solid var(--tinta); border-radius: 0;
+}
+/* E-SAVE-GAVETAS / I-TELA-PARTIDA-NAS-OPCOES — o popup das gavetas: uma linha por gaveta, o botao do modo */
+#gavetas {
+  position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 40;
+  box-sizing: border-box; width: 440px; padding: 14px 20px 16px;
+  display: flex; flex-direction: column; gap: 10px;
+  background-color: var(--papel); background-image: var(--grao);
+  color: var(--tinta); font: 14px/1.35 var(--fonte-corpo);
+  border: var(--traco) solid var(--tinta);
+  outline: 2px solid var(--papel); outline-offset: -8px;
+  box-shadow: 6px 6px 0 var(--tinta), 0 12px 40px rgba(0, 0, 0, 0.6);
+}
+#gavetas[hidden] { display: none; }
+#gavetas h2 { margin: 0; }
+#gavetas .gavetas { display: flex; flex-direction: column; gap: 6px; }
+#gavetas .gaveta { display: flex; align-items: center; gap: 8px; }
+#gavetas .gaveta .texto { flex: 1; font-size: 13px; }
+#gavetas .gaveta .texto[data-situacao="recusada"] { color: var(--terracota); font-style: italic; }
+#gavetas[data-modo="salvar"] .gaveta button[data-acao="carregar"],
+#gavetas[data-modo="carregar"] .gaveta button[data-acao="salvar"] { display: none; }
+#gavetas button[data-acao="fechar"] { align-self: center; padding: 4px 14px; }
+/* E-ENTREGA-BUILD — a tela de carregamento, por cima de tudo ate o loader terminar */
+#carregamento {
+  position: fixed; inset: 0; z-index: 40; display: grid; place-items: center;
+  background: #25170f;
+}
+#carregamento .caixa { width: 320px; display: flex; flex-direction: column; gap: 10px; align-items: stretch; }
+#carregamento .titulo, #carregamento .texto { margin: 0; text-align: center; color: var(--pergaminho); }
+#carregamento .titulo { font: 20px/1.2 var(--fonte-display); letter-spacing: 0.04em; }
+#carregamento .texto { font: 13px/1.2 var(--fonte-corpo); font-style: italic; }
+#carregamento .trilho { height: 14px; border: 2px solid var(--pergaminho); background: var(--tabua); }
+#carregamento .barra { height: 100%; width: 0; background: var(--ocre); }
+
+/* ---- as opcoes de som (H-TELA-OPCOES-E-VOLUME) -------------------------------- */
+/* A caixa de cima de todas: abre pelo menu inicial e pela ajuda, e fica por cima dos dois. */
+#opcoes-de-som {
+  grid-column: 1 / -1; grid-row: 1; place-self: center; z-index: 40;
+  box-sizing: border-box; width: 340px; padding: 14px 20px 16px;
+  display: flex; flex-direction: column; gap: 10px;
+  background-color: var(--papel); background-image: var(--grao);
+  color: var(--tinta); font: 14px/1.35 var(--fonte-corpo);
+  border: var(--traco) solid var(--tinta);
+  outline: 2px solid var(--papel); outline-offset: -8px;
+  box-shadow: 6px 6px 0 var(--tinta), 0 12px 40px rgba(0, 0, 0, 0.6);
+}
+#opcoes-de-som[hidden] { display: none; }
+#opcoes-de-som h2 {
+  margin: 0 0 4px; padding-bottom: 6px; font-size: 22px;
+  border-bottom: var(--traco) solid var(--tinta);
+}
+#opcoes-de-som .campo { display: flex; flex-direction: column; gap: 3px; }
+#opcoes-de-som .campo.mudo { flex-direction: row; align-items: center; gap: 8px; }
+#opcoes-de-som input[type="range"] { width: 100%; accent-color: var(--terracota); }
+#opcoes-de-som button[data-acao="fechar"] { align-self: center; padding: 4px 14px; }
+#ajuda button[data-acao="opcoes-de-som"] { margin-bottom: 8px; }
+
+/* ---- I-TELA-DICAS-NA-PRIMEIRA-VEZ: a dica de primeira vez -------------------- */
+/* Embaixo da celula do canvas, a direita: o alto e da faixa de passos e do aviso
+   de ordem. Fica ate o "Entendi". */
+#dica {
+  grid-column: 2; grid-row: 1; align-self: end; justify-self: end; margin: 0 16px 18px 0; z-index: 7;
+  box-sizing: border-box; width: min(340px, calc(100% - 32px)); padding: 8px 12px 10px;
+  background-color: var(--papel); background-image: var(--grao); color: var(--tinta);
+  border: var(--traco) solid var(--tinta); box-shadow: 4px 4px 0 var(--terracota);
+  font: 14px/1.35 var(--fonte-corpo);
+}
+#dica[hidden] { display: none; }
+/* A caixa fica por cima do mapa: o arrasto da caixa de selecao e o clique no chao passam por
+   ela (medido: a dica de fome sobre as cabras engoliu a caixa do roteiro C-COMIDA-01d). So os
+   botoes recebem o mouse. */
+#dica { pointer-events: none; }
+#dica button { pointer-events: auto; }
+#dica .titulo {
+  display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--terra-queimada);
+}
+#dica .texto { margin: 4px 0 8px; }
+#dica .botoes { display: flex; gap: 10px; justify-content: flex-end; }
+#dica .botoes button[hidden] { display: none; }
+
+/* ======================================================================================
+   I-TELA-MENU-DA-PROPOSTA (pedido do operador, 2026-10-05): o menu lateral no estilo da proposta
+   (`assets/base/ui-menu/operador/proposta-menu.jpg`). As pecas sao do operador (`menu/cidade.png`,
+   os dois enfeites do minimapa, o divisor do mandacaru, o rodape do sol, o cartao) e os icones das
+   sub-abas e da rua sao do Codex (`menu/subaba-*.png`, `menu/ferramenta-rua.png`). Este bloco fica
+   por ultimo de proposito: e ele que vale na cascata.
+   ====================================================================================== */
+
+/* o minimapa entre os dois enfeites de madeira com a estrela e o mandacaru */
+#minimapa { height: 104px; grid-template-columns: 32px 1fr 32px; column-gap: 3px; padding: 8px 6px 8px; }
+#minimapa::before {
+  content: ''; grid-column: 1; grid-row: 1;
+  background: transparent url('../../assets/sprites/ui/menu/enfeite-minimapa-esquerdo.png') center / 100% 100% no-repeat;
+}
+#minimapa .placeholder, #minimapa canvas.mapa { grid-column: 2; grid-row: 1; }
+#minimapa .rosa {
+  grid-column: 3; grid-row: 1; margin-left: 0; border: 0;
+  background: transparent url('../../assets/sprites/ui/menu/enfeite-minimapa-direito.png') center / 100% 100% no-repeat;
+}
+
+/* as quatro abas sobre a tabua escura, com o divisor do mandacaru embaixo; a ativa aponta para baixo */
+#abas {
+  padding: 6px 5px 24px;
+  background:
+    url('../../assets/sprites/ui/menu/divisor-mandacaru.png') center bottom 3px / 100% 14px no-repeat,
+    #3a2416 var(--veio-tabua);
+}
+#abas button { position: relative; border-radius: 3px; }
+#abas button[aria-pressed="true"] {
+  background: #b8441f; border-color: #6b2412;
+  box-shadow: inset 0 0 0 1px #f5bd69, 0 0 0 2px #e8a320, 0 0 8px 1px rgba(255, 196, 92, 0.75);
+  color: #fbeed2;
+}
+#abas button[aria-pressed="true"]::after {
+  content: ''; position: absolute; left: 50%; bottom: -8px; width: 10px; height: 10px;
+  background: #b8441f; border-right: 2px solid #e8a320; border-bottom: 2px solid #e8a320;
+  transform: translateX(-50%) rotate(45deg);
+}
+
+/* o corpo: o pergaminho com a borda de couro da proposta */
+#corpo-aba {
+  /* I-TELA-COR-DO-MENU (2026-10-06): a cor do alto de `cidade.png` (e da amostra do operador) */
+  background-color: #edcf9d;
+  border: 3px solid #6b4226; border-radius: 3px;
+  box-shadow: inset 0 0 0 1px #f8ecd0, inset 0 0 18px rgba(120, 80, 40, 0.28);
+  padding: 6px 4px 0 6px;
+}
+#menu-build { gap: 4px; min-height: 100%; }
+
+/* as sub-abas: abas de verdade, com o icone em cima e o nome embaixo */
+#menu-build .subabas { grid-template-columns: repeat(4, 1fr); gap: 3px; margin: 0; border-bottom: 3px solid #b8441f; }
+#menu-build .subaba {
+  position: relative; height: 42px; padding: 2px 1px 2px; display: flex; flex-direction: column;
+  align-items: center; justify-content: flex-end; gap: 1px;
+  border: 2px solid #8b5a35; border-bottom: 0; border-radius: 5px 5px 0 0;
+  background: #f3e3bf var(--grao); color: #3a2416; box-shadow: inset 0 1px 0 #fff5dc;
+  font: 8.5px/0.95 var(--fonte-display); text-transform: none; letter-spacing: -0.01em; white-space: normal;
+  text-align: center;
+}
+#menu-build .subaba::before {
+  content: ''; flex: 0 0 auto; width: 19px; height: 19px;
+  background: transparent center / contain no-repeat;
+}
+#menu-build .subaba[data-grupo="vila"]::before { background-image: url('../../assets/sprites/ui/menu/subaba-vila.png'); }
+#menu-build .subaba[data-grupo="comida"]::before { background-image: url('../../assets/sprites/ui/menu/subaba-comer.png'); }
+#menu-build .subaba[data-grupo="materia"]::before { background-image: url('../../assets/sprites/ui/menu/subaba-materia.png'); }
+#menu-build .subaba[data-grupo="guerra"]::before { background-image: url('../../assets/sprites/ui/menu/subaba-guerra.png'); }
+#menu-build .subaba .rotulo { display: block; max-width: 100%; }
+#menu-build .subaba:hover { border-color: #b8441f; }
+#menu-build .subaba[aria-selected="true"] { background: #b8441f; color: #fbeed2; border-color: #6b2412; box-shadow: inset 0 1px 0 #e27a4a; }
+#menu-build .subaba[aria-selected="true"]::before { filter: brightness(0) invert(94%) sepia(18%) saturate(400%) hue-rotate(330deg); }
+
+/* o titulo de cada secao, entre os dois mandacarus da proposta, e a linha de explicacao */
+#menu-build .titulo-secao { margin: 6px 0 2px; text-align: center; }
+#menu-build .titulo-secao[hidden] { display: none; }
+#menu-build .titulo-secao h3 {
+  display: flex; align-items: center; justify-content: center; gap: 5px; margin: 0;
+  font: 13px/1.1 var(--fonte-display); color: #6b2412; letter-spacing: 0.01em; text-transform: none;
+}
+#menu-build .titulo-secao h3::before, #menu-build .titulo-secao h3::after {
+  content: ''; flex: 0 0 auto; width: 26px; height: 12px;
+  background: transparent url('../../assets/sprites/ui/menu/titulo-mandacaru.png') center / contain no-repeat;
+}
+#menu-build .titulo-secao h3::after { transform: scaleX(-1); }
+#menu-build .titulo-secao p { margin: 2px 0 0; font-size: 9.5px; line-height: 1.2; color: #4a3423; }
+/* a regua entre as ferramentas e as construcoes */
+#menu-build .titulo-secao:not([data-secao="ferramentas"]) { border-top: 1px solid rgba(107, 66, 38, 0.35); padding-top: 6px; }
+
+/* as ferramentas: o quadro de madeira com o desenho, e o nome embaixo */
+#menu-build .grade.ferramentas { grid-template-columns: repeat(5, 1fr); gap: 3px; justify-content: stretch; }
+#menu-build .ferramentas .icone {
+  width: auto; height: 60px; padding: 3px 1px 2px; display: flex; flex-direction: column; align-items: center; gap: 2px;
+  background: rgba(255, 246, 222, 0.55) url('../../assets/sprites/ui/build-icon-frame.png') center 3px / 38px 38px no-repeat;
+  border: 1px solid rgba(139, 90, 53, 0.35); border-radius: 4px; outline: 0;
+}
+#menu-build .ferramentas .icone .glifo { margin-top: 7px; flex: 0 0 auto; }
+#menu-build .ferramentas .icone .nome {
+  margin-top: auto; max-width: 100%; font: 700 7.5px/1.05 var(--fonte-corpo); color: #3a2416; text-align: center;
+  white-space: normal; overflow-wrap: anywhere;
+}
+#menu-build .ferramentas .icone[aria-pressed="true"] {
+  background-color: #f6d888; border-color: #e8a320;
+  box-shadow: 0 0 0 2px #e8a320, 0 0 7px 1px rgba(255, 196, 92, 0.8);
+}
+/* a rua: o calcamento de pedra (o icone do Codex), no lugar da barra de tinta */
+#menu-build .glifo-estrada::before,
+#menu-build .icone[aria-pressed="true"] .glifo-estrada::before {
+  left: -1px; right: -1px; top: -1px; height: 26px;
+  background: transparent url('../../assets/sprites/ui/menu/ferramenta-rua.png') center / contain no-repeat;
+}
+
+/* as construcoes: cartoes de pergaminho com o retrato e o nome, tres por linha */
+#menu-build .grade[data-grupo] { grid-template-columns: repeat(3, 1fr); gap: 6px 5px; justify-content: stretch; }
+#menu-build .grade[data-grupo] .icone {
+  width: auto; height: 86px; padding: 4px 3px 3px; display: flex; flex-direction: column; align-items: center; gap: 1px;
+  background: #efe1bf url('../../assets/sprites/ui/menu/cartao.png') center / 100% 100% no-repeat;
+  border: 1px solid #a07a4a; border-radius: 4px; outline: 0; box-shadow: none;
+  filter: drop-shadow(1px 2px 0 rgba(58, 36, 22, 0.35));
+}
+#menu-build .grade[data-grupo] .retrato { width: 58px; height: 58px; }
+#menu-build .grade[data-grupo] .icone .nome {
+  margin-top: auto; max-width: 100%; font: 9px/1.05 var(--fonte-display); color: #3a2416; text-align: center;
+  white-space: normal; overflow-wrap: anywhere;
+}
+#menu-build .grade[data-grupo] .icone[aria-pressed="true"] {
+  background-color: #f5c24f; border-color: #e8a320;
+  box-shadow: 0 0 0 2px #e8a320, 0 0 8px 1px rgba(255, 196, 92, 0.85);
+}
+#menu-build .grade[data-grupo] .icone[aria-disabled="true"] { background-image: url('../../assets/sprites/ui/menu/cartao.png'); }
+#menu-build .grade[data-grupo] .icone[aria-disabled="true"] .retrato { opacity: 0.8; }
+#menu-build .grade[data-grupo] .icone[aria-disabled="true"]::after {
+  right: 5px; bottom: 20px; width: 17px; height: 19px; border-radius: 3px;
+  background: #efe1bf url('../../assets/sprites/ui/tab-cadeado.png') center / 13px 13px no-repeat;
+  border: 1px solid #6b4226;
+}
+
+/* a cidade do sertao no pe do menu */
+#menu-build .cidade {
+  flex: 0 0 auto; margin: auto -4px 0 -6px; height: 72px;
+  background: transparent url('../../assets/sprites/ui/menu/cidade.png') center bottom / 100% auto no-repeat;
+  pointer-events: none;
+}
+
+/* o rodape: a tabua com o sol */
+#marca {
+  display: block; height: 30px; padding: 0; border: 0; box-shadow: none;
+  background: transparent url('../../assets/sprites/ui/menu/rodape-sol.png') center / 100% 100% no-repeat;
+}
+#marca::before, #marca::after { content: none; }
+
+/* I-TELA-TRILHA-SONORA — o player da trilha, no alto da aba Opcoes */
+#player-da-trilha { display: flex; flex-direction: column; gap: 6px; padding: 6px; border: 2px solid #8b5a35; border-radius: 4px; background: rgba(255, 246, 222, 0.55); }
+#player-da-trilha[hidden] { display: none; }
+#player-da-trilha h2 { margin: 0; font: 13px/1.1 var(--fonte-display); color: #6b2412; text-transform: none; }
+#player-da-trilha h3 { margin: 4px 0 0; font: 11px/1.1 var(--fonte-display); color: #6b2412; }
+#player-da-trilha .faixa { margin: 0; font-size: 12px; font-style: italic; color: #3a2416; }
+#player-da-trilha .botoes { display: flex; gap: 6px; }
+#player-da-trilha .botoes button { min-width: 40px; height: 30px; padding: 0 8px; font-size: 16px; line-height: 1; }
+#player-da-trilha .botoes button[aria-pressed="true"] { background: #f6d888; border-color: #e8a320; }
+#player-da-trilha .campo { display: grid; grid-template-columns: 62px 1fr; align-items: center; gap: 6px; font-size: 11px; }
+#player-da-trilha .campo.mudo { grid-template-columns: auto 1fr; }
+#player-da-trilha input[type="range"] { width: 100%; min-width: 0; }
+#menu-build .grade.ferramentas[hidden] { display: none; }
+
+/* I-TELA-RELOGIO-DO-SOL — o relogio do sol no canto superior direito do jogo, sem pegar clique */
+#relogio-do-sol {
+  grid-column: 2; grid-row: 1; align-self: start; justify-self: end; margin: 6px 10px 0 0; z-index: 5;
+  pointer-events: none; display: flex; flex-direction: column; align-items: center; gap: 2px;
+}
+#relogio-do-sol[hidden] { display: none; }
+#relogio-do-sol .mostrador { position: relative; width: 96px; height: 96px; background: url('../../assets/sprites/ui/clima/relogio-mostrador.png') center / contain no-repeat; filter: drop-shadow(2px 3px 2px rgba(0, 0, 0, 0.55)); }
+#relogio-do-sol .ponteiro { position: absolute; inset: 0; background: url('../../assets/sprites/ui/clima/relogio-ponteiro.png') center / contain no-repeat; transform-origin: 50% 50%; transition: transform 0.25s linear; }
+#relogio-do-sol .legenda { margin: 0; padding: 1px 8px; background: rgba(44, 29, 18, 0.82); border: 1px solid var(--madeira); border-radius: 3px; font: 11px/1.3 var(--fonte-display); color: var(--ocre); white-space: nowrap; }
+
+/* I-COMBATE-PADRE-SEM-INVESTIDA — o Converter armado: o botao aceso e a mira sobre o mapa */
+#painel-grupo button[data-acao="converter"].armado { background: #f2c94c; color: #2c1d12; }
+body.mirando-conversao #jogo canvas { cursor: crosshair; }
+
+/* I-TELA-ACUDE-NA-TELA — a barra do nivel do Acude e a linha da fazenda irrigada */
+#painel-predio .barra-da-agua { height: 8px; border: 1px solid var(--tinta); background: var(--papel); margin: 2px 0 4px; }
+#painel-predio .barra-da-agua > div { height: 100%; background: #4aa3df; }
+#painel-predio .linha.irrigada { color: #2e6f9e; font-weight: bold; }
+
+/* I-TELA-PREMIUM-PROTOTIPO (P1) — o visual premium (body.premium), ligado por padrao desde a I-TELA-PREMIUM-LIGADO-POR-PADRAO. A barra de baixo da tropa, escura,
+   com os retratos e os comandos; a faixa de recursos do alto maior. Sem a classe, nada daqui vale. */
+#barra-da-tropa { display: none; }
+body.premium #barra-da-tropa:not([hidden]) {
+  position: fixed; left: var(--largura-barra); right: 0; bottom: 0; z-index: 15; box-sizing: border-box;
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 18px;
+  min-height: 104px; padding: 12px 22px;
+  background: linear-gradient(180deg, rgba(34, 24, 16, 0.96), rgba(14, 9, 5, 0.98));
+  border-top: 2px solid #6b5232; box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 220, 160, 0.12);
+}
+body.premium #barra-da-tropa h2 {
+  margin: 0; font: 18px/1 var(--fonte-display); letter-spacing: 0.08em; text-transform: uppercase; color: #e8d3a6;
+}
+body.premium #barra-da-tropa .retratos { display: flex; gap: 8px; margin: 0; padding: 0; list-style: none; overflow: hidden; }
+body.premium #barra-da-tropa .retrato {
+  position: relative; width: 56px; height: 70px; flex: none; box-sizing: border-box;
+  border: 2px solid #8a6a3c; border-radius: 3px; background: #2a1d12 no-repeat 50% 4% / 150%;
+  image-rendering: pixelated; box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.7), 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+body.premium #barra-da-tropa .retrato.mais { display: grid; place-items: center; color: #e8d3a6; font: 16px var(--fonte-display); }
+body.premium #barra-da-tropa .retrato .vida {
+  position: absolute; left: 3px; right: 3px; top: 3px; height: 5px; background: rgba(0, 0, 0, 0.6); border-radius: 2px;
+}
+body.premium #barra-da-tropa .retrato .vida::after {
+  content: ''; position: absolute; inset: 0; right: calc((1 - var(--vida, 1)) * 100%); border-radius: 2px;
+  background: linear-gradient(90deg, #5fbf5a, #9be36d);
+}
+body.premium #barra-da-tropa .comandos { display: grid; grid-template-columns: repeat(3, 96px); gap: 6px; }
+body.premium #barra-da-tropa .comandos button {
+  min-height: 38px; padding: 4px 6px; border: 1px solid #6b5232; border-radius: 3px; cursor: pointer;
+  background: linear-gradient(180deg, #3a2a1a, #21170e); color: #ecd9b0; font: 12px/1.1 var(--fonte-display);
+  box-shadow: inset 0 1px 0 rgba(255, 220, 160, 0.15);
+}
+body.premium #barra-da-tropa .comandos button:hover:not(:disabled) { border-color: #c79a52; color: #fff3d6; }
+body.premium #barra-da-tropa .comandos button:disabled { opacity: 0.45; cursor: default; }
+body.premium #barra-da-tropa .comandos button.armado { border-color: #d64b3f; color: #ffd2c8; }
+body.premium #barra-da-tropa .comandos button[hidden] { display: none; }
+body.premium #barra-da-tropa .comandos .formacao {
+  display: grid; grid-template-columns: 30px 1fr 30px; align-items: center; gap: 4px; grid-column: span 2;
+  color: #ecd9b0; font: 12px/1.1 var(--fonte-display); text-align: center;
+}
+body.premium #barra-da-tropa .comandos .formacao[hidden] { display: none; }
+body.premium #barra-da-tropa .comandos .formacao button { min-height: 38px; padding: 0; font-size: 16px; }
+body.premium #barra-rapida {
+  padding: 6px 16px; gap: 16px; background: linear-gradient(180deg, rgba(30, 21, 13, 0.94), rgba(14, 9, 5, 0.9));
+  border: 1px solid #6b5232; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+}
+body.premium #barra-rapida img { width: 26px; height: 26px; }
+body.premium #barra-rapida .valor { font-size: 16px; color: #f0dcae; }
+
+/* ---- J-TELA-SALA-POR-LINK: o saguao e o aviso de espera ---------------------------- */
+/* O saguao reaproveita a superficie do menu inicial (`#menu-inicial`), so mais larga */
+#menu-inicial.saguao .caixa { width: 480px; }
+#menu-inicial .saguao-link {
+  display: flex; gap: 8px; align-items: center;
+}
+#menu-inicial .saguao-link code {
+  flex: 1; min-width: 0; padding: 6px 8px; font-size: 13px; overflow-wrap: anywhere;
+  background: var(--papel); border: 2px solid var(--tinta);
+}
+#menu-inicial .saguao-vagas { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+#menu-inicial .saguao-vaga {
+  display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 8px;
+  padding: 6px 8px; border: 2px solid var(--tinta);
+}
+#menu-inicial .saguao-vaga[data-pronto="true"] { background: rgba(120, 140, 60, 0.25); }
+#menu-inicial .saguao-vaga .quem { display: flex; flex-direction: column; font-size: 14px; }
+#menu-inicial .saguao-vaga .marca { font-size: 12px; font-style: italic; color: var(--terra-queimada); }
+#menu-inicial .campo input {
+  font: 15px/1.2 var(--fonte-corpo); padding: 6px 8px; color: var(--tinta);
+  background: var(--papel); border: 2px solid var(--tinta); border-radius: 0;
+}
+#aviso-de-espera {
+  position: fixed; left: 50%; top: 12px; transform: translateX(-50%); z-index: 25;
+  padding: 6px 16px; font: 15px/1.3 var(--fonte-corpo); color: var(--tinta);
+  background-color: var(--papel); border: 2px solid var(--tinta); box-shadow: 3px 3px 0 var(--tinta);
+}
+#aviso-de-espera[hidden] { display: none; }

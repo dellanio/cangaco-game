@@ -1,0 +1,18 @@
+import fs from 'node:fs';import {createHash} from 'node:crypto';import {URL} from 'node:url';
+import {decodePng,encodePng} from '../../../../../skills/pianco-sprite-tools/scripts/png-rgba.mjs';
+const cfg=JSON.parse(fs.readFileSync(new URL('configuracao.json',import.meta.url),'utf8'));
+const read=p=>fs.readFileSync(new URL(p,import.meta.url)),write=(p,b)=>fs.writeFileSync(new URL(p,import.meta.url),b);
+const solo=decodePng(read(cfg.fonteSolo)),areia=decodePng(read(cfg.fonteAreia));
+function reduzir(a,n){const o={width:n,height:n,data:new Uint8Array(n*n*4)};for(let y=0;y<n;y++)for(let x=0;x<n;x++){const sx0=x*a.width/n,sx1=(x+1)*a.width/n,sy0=y*a.height/n,sy1=(y+1)*a.height/n,s=[0,0,0,0];let peso=0;for(let sy=Math.floor(sy0);sy<Math.ceil(sy1);sy++)for(let sx=Math.floor(sx0);sx<Math.ceil(sx1);sx++){const w=(Math.min(sx+1,sx1)-Math.max(sx,sx0))*(Math.min(sy+1,sy1)-Math.max(sy,sy0));for(let k=0;k<4;k++)s[k]+=a.data[(sy*a.width+sx)*4+k]*w;peso+=w;}for(let k=0;k<4;k++)o.data[(y*n+x)*4+k]=Math.round(s[k]/peso);}return o;}
+const imagens={};
+function girar(a,vezes){const n=a.width,o={width:n,height:n,data:new Uint8Array(a.data.length)};for(let y=0;y<n;y++)for(let x=0;x<n;x++){let sx=x,sy=y;for(let j=0;j<vezes;j++){const nx=n-1-sy;sy=sx;sx=nx;}o.data.set(a.data.subarray((sy*n+sx)*4,(sy*n+sx)*4+4),(y*n+x)*4);}return o;}
+for(const n of[cfg.tamanho,cfg.master]){const terra=reduzir(solo,n),sand=reduzir(areia,n),f=n/cfg.tamanho,pasta=n===cfg.master?'masters':'derivados';fs.mkdirSync(new URL(pasta+'/',import.meta.url),{recursive:true});
+ for(const[id,material]of[['grama',terra],['areia',sand]])cfg.estados.forEach((estado,i)=>{const out=girar(material,cfg.rotacoes[i]),chave=id+'-'+estado;write(pasta+'/'+chave+'.png',encodePng(out));if(n===cfg.tamanho)imagens[chave]=out;});
+ for(let mask=0;mask<16;mask++){const out={width:n,height:n,data:new Uint8Array(n*n*4)};for(let y=0;y<n;y++)for(let x=0;x<n;x++){let alpha=0;for(const[bit,d,t]of[[1,y,x],[2,n-1-x,y],[4,n-1-y,x],[8,x,y]])if(mask&bit){const wave=cfg.margem.amplitudes.reduce((v,a,i)=>v+a*Math.sin(2*Math.PI*cfg.margem.frequencias[i]*t/(n-1)),0);const q=Math.max(0,Math.min(1,(cfg.margem.largura*f+wave*f-d)/(cfg.margem.feather*f)));alpha=Math.max(alpha,q*q*(3-2*q));}const p=(y*n+x)*4;out.data.set(terra.data.subarray(p,p+3),p);out.data[p+3]=Math.round(alpha*255);}
+  for(const hospedeiro of['areia','rocha']){const chave=hospedeiro+'-borda-grama-m'+mask;write(pasta+'/'+chave+'.png',encodePng(out));if(n===cfg.tamanho)imagens[chave]=out;}
+ }
+}
+function estat(a){let sum=0,sq=0;const rgb=[0,0,0],n=a.width*a.height;for(let p=0;p<a.data.length;p+=4){const l=cfg.luminancia.reduce((v,k,i)=>v+k*a.data[p+i],0);sum+=l;sq+=l*l;for(let k=0;k<3;k++)rgb[k]+=a.data[p+k];}return{rgb:rgb.map(v=>v/n),media:sum/n,desvio:Math.sqrt(sq/n-(sum/n)**2)};}
+const costuras=[];for(const id of ['grama','areia'])for(const sa of cfg.estados)for(const sb of cfg.estados)for(const eixo of['x','y']){const a=imagens[id+'-'+sa],b=imagens[id+'-'+sb],n=a.width;let total=0;for(let t=0;t<n;t++)for(let k=0;k<3;k++){const pa=eixo==='x'?(t*n+n-1)*4+k:((n-1)*n+t)*4+k,pb=eixo==='x'?(t*n)*4+k:t*4+k;total+=Math.abs(a.data[pa]-b.data[pb]);}costuras.push({id,a:sa,b:sb,eixo,mediaRGB:total/(n*3)});}
+const arquivos=Object.keys(imagens).map(id=>({id,sha256:createHash('sha256').update(read('derivados/'+id+'.png')).digest('hex'),...estat(imagens[id])}));
+write('relatorio.json',JSON.stringify({arquivos,costuras,costuraMax:Math.max(...costuras.map(v=>v.mediaRGB)),diferencaLuminosidade:estat(imagens['areia-padrao']).media-estat(imagens['grama-padrao']).media},null,2)+'\n');
