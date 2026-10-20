@@ -141,3 +141,5 @@ Status: candidata; nao homologada; nao integrada. Nao houve alteracao de sprites
 Revisao independente concluida: apta para aprovacao visual da base parada; detalhes e limites em REVISAO-INDEPENDENTE.md na pasta externa. Animacao e implantacao permanecem pendentes.
 
 Lenhador 16 quadros — base/cinco: D:/projetos-pessoal/cangaco-game-candidatos/arte/hand-painted-fase2/woodcutter/base-cinco-v1.png SHA256 c23729b57971f9147057f4a6fecc4a24609d249c9fb89ef1718807513999b8e3; prompt D:/projetos-pessoal/cangaco-game-candidatos/arte/hand-painted-fase2/woodcutter/base-cinco-prompt.txt; chamada 1/11; candidata sem homologacao. Proximo: revisar layout e medidas antes de avancar.
+
+Lenhador 16 quadros — andar/s: D:/projetos-pessoal/cangaco-game-candidatos/arte/hand-painted-fase2/woodcutter/andar-s-v1.png SHA256 f9e1a5122e5e87a6f01930324ec7bf5bdd66a9000ff6c4797eef2bc8ad0e82b3; prompt D:/projetos-pessoal/cangaco-game-candidatos/arte/hand-painted-fase2/woodcutter/andar-s-prompt.txt; chamada 2/11; candidata sem homologacao. Proximo: revisar layout e medidas antes de avancar.
