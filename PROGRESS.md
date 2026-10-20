@@ -3066,3 +3066,15 @@ Aceite próprio para ensaio de um quadro integral nativo por chamada, com ediç�
 Aceite d45e05a0 antes das derivações/arte. Própria fonte ea7d3286 conferida; primeira figura termina x392, seguinte começa x501. Frente isolada x0..446/padding724quadrado492644bytes com guarda alfa128. Referências rígidas próprias de torso e bota, caixas e hashes externos em recruit/referencias-parciais.json; todas abertas antes da geração. Nenhuma outra unidade enviada ou anatomia montada.
 
 Quadro01 tentativa1 exec-df11a587-9d67-48d6-aa20-4e093d0f0329, fonte/prompt/auditoria externos. Gerador devolveu1254x1254, não1024pedido; mesmo canvas real deverá ser mantido nos próximos, sem redimensionar cada corpo. Auditoria sob trava:776214bytes,1corpo,zero componentes secundários>=2. Principal abriu: pé à esquerda da tela avançado, oposto recuado, braço oposto à frente; identidade sem chapéu e mãos livres. Contato de calcanhar e porte/pernas devem ser conferidos pelo revisor solicitado. Um quadro não comprova animação ou continuidade. Uma chamada nativa de teto17,zeroSpriteCook,custo não informado. Nada integrado;nenhumGIF/atlasnovo/jogo.
+
+## 2026-10-20 — I-ARTE-APRENDIZ-PINTADO-DEZESSEIS (Aprendiz encerrado2/2 no primeiro quadro)
+
+Aceite d45e05a0; controle inicial770c77ea após verify:rapido0/46s (tipos/lint/dados verdes, zero testes relacionados a registros). Principal e revisao_serf abriram ambas as poses estáticas e reprovaram. Primeira: direção da passada e contrabalanço legíveis, mas ponta dianteira quase assentada, apoio traseiro indefinido e porte mais esguio. Correção exec-2750a0c5-a12d-4a32-a253-a796b2deebb3 mostra a ponta dianteira elevada e porte mais compacto, mas bota traseira ainda horizontal/recolhida e braço esquerdo da tela aparentemente avança junto da perna avançada. A melhora parcial não satisfaz a pose completa.
+
+Segunda preservada como recruit/quadro-01-2.png, com prompt/auditoria externos:1254x1254,821647bytes,1corpo,zero componentes secundários>=2 sob trava. Duas chamadas nativas de quadro único,zeroSpriteCook,custo não informado. Teto17não esgotado,mas duas reprovaçõesID e correção única consumida encerram; quadro02a16não gerados. O ensaio não chegou a testar continuidade entre quadros, portanto não há evidência de que o método de quadro único funcione ou falhe temporalmente. Identidade reconhecível; nenhuma outra unidade foi referência.
+
+Registro/tabela29:14reprovadas,15pendentes. NenhumGIF/jogo/atlasnovo; atlas atual225079bytespreservado. Dist medido nesta sessão58815147bytes. Semprodução/sim/data/main/merge/push. Próximo militia(Cabra), sem reabrir Aprendiz nesta rodada. Capacete branco Pedreiro e palha exclusiva do Roceiro continuam vigentes.
+
+## Perguntas em aberto
+
+Para próximo ensaio, considerar começar pelo perfil leste, onde contato, elevação do calcanhar e passagem podem ser observados sem a oclusão frontal. Isso não dispensa as cinco vistas e o ciclo frontal, não homologa método, nem autoriza retornar IDs encerrados; exige novo aceite próprio antes de gerar. A hipótese de controle por quadro único permanece sem teste temporal porque ambas primeiras poses foram reprovadas.

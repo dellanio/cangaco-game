@@ -303,8 +303,8 @@
     {
       "id": "recruit",
       "montado": false,
-      "estado16": "pendente",
-      "tentativas": 0,
+      "estado16": "reprovada",
+      "tentativas": 2,
       "andar16": false,
       "acoes16": false,
       "acoes": [
@@ -317,10 +317,8 @@
         "morrer": 12
       },
       "pendencias": [
-        "produzir/revisar caminhada16",
-        "acoes16",
-        "5vistas/capturasURLnormal",
-        "atlas/dist"
+        "primeiro quadro de contato reprovado2vezes;apoio traseiro e contrabalanco",
+        "quadros02a16,demaisvistas/acoesnaogerados;padrao8preservado"
       ]
     },
     {

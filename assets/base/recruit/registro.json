@@ -2,13 +2,13 @@
   "id": "recruit",
   "rodada": "unidades16-20261020",
   "aceite": "d45e05a0",
-  "estado": "candidata parcial;um quadro aguardando revisao",
-  "tentativasReprovadas": 0,
+  "estado": "reprovada",
+  "tentativasReprovadas": 2,
   "metodo": "Um quadro integral nativo por chamada;nenhum ciclo montado",
   "referenciaPropria": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/recruit/base-s.png",
   "referenciasParciais": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/recruit/referencias-parciais.json",
   "chamadas": {
-    "image_gen": 1,
+    "image_gen": 2,
     "SpriteCook": 0,
     "tetoFrontal": 17,
     "custoMonetario": "nao informado"
@@ -20,7 +20,15 @@
       "sha256": "449cdf996516c2c4764f796f57765107bbb3524cea1071acbce0bedc15251b06",
       "bytes": 776214,
       "quadros": 1,
-      "estado": "aguardando revisao de identidade/porte/contato;nao animacao"
+      "estado": "reprovada;contato de calcanhar e apoio traseiro indefinidos;porte mais esguio que base"
+    },
+    {
+      "id": "exec-2750a0c5-a12d-4a32-a253-a796b2deebb3",
+      "arquivo": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/recruit/quadro-01-2.png",
+      "sha256": "722cedd4a1c04659503ecfb8571ed15a437bbe174e1ce9d8b2e5abedaabe6ba4",
+      "bytes": 821647,
+      "quadros": 1,
+      "estado": "reprovada;ponta dianteira melhorou,mas apoio traseiro indefinido e braco do mesmo lado avanca com perna"
     }
   ],
   "andar16": false,
@@ -30,5 +38,6 @@
   "atlasAnteriorBytes": 225079,
   "padraoPreservado": true,
   "distUltimoBuildBytes": 58815147,
-  "proximo": "revisao quadro01"
+  "proximo": "militia",
+  "revisaoIndependente": "revisao_serf;ambas poses abertas e reprovadas;nenhum quadro02 ou ciclo16;semGIF/jogo"
 }
