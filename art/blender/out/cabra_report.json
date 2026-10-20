@@ -2,7 +2,7 @@
  "tris": 3616,
  "verts": 2243,
  "atlas": 1024,
- "densidade_px_u": 296.1,
+ "densidade_px_u": 302.8,
  "materiais": 1,
  "ossos": 19,
  "clips": {
@@ -38,5 +38,5 @@
   }
  },
  "glb": "public/models/cabra.glb",
- "tempo_s": 12.4
+ "tempo_s": 13.6
 }

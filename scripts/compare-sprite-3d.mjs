@@ -13,6 +13,8 @@ const units = [
   { id: "axe_fighter", name: "Cabra de Gibão", frames: { s: "axe_fighter/parado/s/0000", se: "axe_fighter/parado/se/0000" } },
   { id: "rebel", name: "Retirante", frames: { s: "rebel/parado/s/0000", se: "rebel/parado/se/0000" } },
 ];
+const only = process.env.ONLY ? process.env.ONLY.split(",") : null; // ONLY=axe_fighter → só a Cabra (V2-REF)
+for (let i = units.length - 1; i >= 0; i--) if (only && !only.includes(units[i].id)) units.splice(i, 1);
 const bgs = { solo: SRC + "solo-pixel/solo-padrao.png", areia: SRC + "areia.png", rocha: SRC + "rocha-v3.png" };
 
 const browser = await chromium.launch({ args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] });

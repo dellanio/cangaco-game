@@ -35,8 +35,8 @@ BI = {n: i for i, n in enumerate(BONES)}
 
 # ----------------------------------------------------------------- parâmetros de forma (calibráveis contra o contrato)
 PRM = dict(
-    hat_a=0.391, hat_front=0.234, hat_back=0.264, hat_lift=0.10, hat_y=1.975, hat_droop=0.035, hat_frontup=0.05, hat_thick=0.03, hat_curl=0.025,
-    crown_r=0.19, crown_top=2.212, head_sx=0.929, head_sy=0.85, head_sz=0.714,
+    hat_a=0.391, hat_front=0.17, hat_back=0.18, hat_lift=0.10, hat_y=1.96, hat_droop=0.035, hat_frontup=0.05, hat_thick=0.03, hat_curl=0.025,
+    hat_tilt=0.30, crown_r=0.19, crown_top=2.24, head_sx=0.9, head_sy=0.899, head_sz=0.7,
     blade_len=1.05, blade_w=1.10,
     blade_dir=(0.41, 0.8702, 0.2733),   # eixo mÃ£oâ†’ponta (jogo): resolvido contra os vetores-alvo S/SE do contrato (measure_cabra.py)
 )
@@ -143,7 +143,16 @@ def build_parts(prm=PRM) -> list[Part]:
     crown.density = 1.1
     crown.weights = weights_from(lambda p: {"head": 1.0}, crown.verts)
     P.append(crown)
-    P.append(_brim(prm))
+    brim = _brim(prm)
+    P.append(brim)
+    # chapéu empurrado para trás: inclina copa+aba (frente sobe) em torno da nuca, para a face aparecer sob a aba na câmera de cima
+    tl = prm["hat_tilt"]
+    if abs(tl) > 1e-6:
+        pv = np.array([0.0, prm["hat_y"], -0.03])
+        c_, s_ = math.cos(-tl), math.sin(-tl)
+        Rx = np.array([[1, 0, 0], [0, c_, -s_], [0, s_, c_]])
+        for pt in (crown, brim):
+            pt.verts = (pt.verts - pv) @ Rx.T + pv
 
     # ---- braços (um tubo por braço: ombro → cotovelo → pulso) e mãos
     for k, sgn in (("W", 1), ("O", -1)):
@@ -343,18 +352,22 @@ def make_painters():
         base = np.broadcast_to(mix(PAL["cabraSkin"], PAL["leatherMid"], 0.12), P.shape).copy()
         neck = smoothstep(1.78, 1.62, y)
         side = smoothstep(0.55, 1.0, np.abs(N[:, 0]))
-        col = mix(base, PAL["leatherMid"], 0.38 * neck + 0.22 * side)
+        col = mix(base, PAL["leatherMid"], 0.38 * neck + 0.14 * side)
         col = mix(col, PAL["cabraSkin"] * 0.94, 0.25 * (vnoise(P, 6, 1)))
         # sombra sob a aba e sob a sobrancelha (oclusão estrutural pintada, não olhos desenhados): faixa marrom na testa/olhos e sombra sob o queixo
         front = smoothstep(0.0, 0.5, N[:, 2])
-        col = mix(col, PAL["leather"], band(y, 1.905, 1.985, 0.012) * front * 0.55)
+        col = mix(col, PAL["leather"], band(y, 1.935, 1.995, 0.012) * front * 0.38)
         col = mix(col, PAL["leather"], band(y, 1.80, 1.86, 0.015) * front * (1 - smoothstep(0.02, 0.07, np.abs(x))) * 0.0)
         col = mix(col, PAL["leather"], smoothstep(1.74, 1.69, y) * 0.45)
         # planos de luz: ponte do nariz e maçãs (leve), para o rosto ler no tamanho nativo
         col = mix(col, PAL["leatherLight"] * 1.04, band(np.abs(x), 0.0, 0.030, 0.012) * band(y, 1.80, 1.93, 0.02) * front * 0.40)
         col = mix(col, PAL["leatherLight"], band(np.abs(np.abs(x) - 0.095), 0.0, 0.035, 0.015) * band(y, 1.78, 1.86, 0.02) * front * 0.22)
-        c["ao_strength"] = 1.0
-        c["grad"] = 0.97 + 0.06 * np.clip(N[:, 1], -1, 1)
+        # janela frontal de pele: plano largo e simples (contrato §3), sem AO nem sombra de aba pintada por cima
+        fw = band(np.abs(x), 0.0, 0.15, 0.03) * band(y, 1.72, 1.94, 0.02) * smoothstep(-0.15, 0.25, N[:, 2])
+        col = mix(col, PAL["cabraSkin"], fw * 0.95)
+        c["AO"] = np.where(fw > 0.35, 1.0, c["AO"])
+        c["ao_strength"] = 0.5
+        c["grad"] = 1.0 + 0.03 * np.clip(N[:, 1], -1, 1)
         return col
 
     def paint_jerkin(c):

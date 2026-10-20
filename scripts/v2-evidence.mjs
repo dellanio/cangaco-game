@@ -26,6 +26,7 @@ const shot = async (page, name) => { await page.screenshot({ path: `${OUT}/${nam
 for (const [tag, w, h] of [["desktop", 1280, 720], ["mobile", 390, 844]]) {
   const { ctx, page } = await open(w, h, "mute");
   await shot(page, `${tag}-iso-inicio`);
+  log.metrics[`${tag}CabraPx`] = await page.evaluate(() => { const e = window.__game.getEntities().find((x) => x.kind === "axe_fighter"); return window.__game.player.worldToScreen(e.pos.x, 0, e.pos.z); });
   await page.evaluate(() => { window.__game.simulation.dispatch({ type: "select", unit: "player-1", meaningful: false }); window.__game.simulation.dispatch({ type: "attack", unit: "player-1", target: "enemy-1" }); });
   await page.evaluate(() => window.__game.simulation.advance(1.2));
   await page.waitForTimeout(600);
@@ -93,6 +94,16 @@ for (const [tag, w, h] of [["desktop", 1280, 720], ["mobile", 390, 844]]) {
   }
 }
 
+// ---- lab pianco34 (padrão do comparativo sprite×3D) em S e SE, DPR 3 (limitado a 1,5 pelo dprCap), para medir janela de pele e banda da lâmina a 73/48 px
+for (const dir of ["s", "se"]) {
+  const { ctx, page } = await open(1280, 720, `lab=axe_fighter&dir=${dir}&mute&target=desktop`, 3);
+  await page.evaluate(() => window.__lab.pose("idle", 0));
+  await page.waitForTimeout(500);
+  const data = await page.evaluate(() => document.getElementById("game").toDataURL("image/png"));
+  writeFileSync(`${OUT}/frames/lab-p34-${dir}.png`, Buffer.from(data.split(",")[1], "base64"));
+  await ctx.close();
+}
+
 // ---- albedo sem luz × final. (1) fidelidade do pipeline: o atlas desenhado 1:1 com o MESMO material do ator (sem luz, sem tone mapping) contra o PNG do atlas;
 // (2) o ator sem cena (lab) e o ator na cena (jogo) para a comparação visual lado a lado (a máscara do ator tem a mesma oclusão nos dois).
 {
@@ -119,7 +130,7 @@ for (const [tag, w, h] of [["desktop", 1280, 720], ["mobile", 390, 844]]) {
     const diffs = [];
     for (let i = 0; i < a.length; i += 4 * 7) diffs.push(Math.abs(Y(a, i) - Y(b, i)));
     diffs.sort((x, y) => x - y);
-    r.setPixelRatio(prevDpr); r.setSize(prevSize.x, prevSize.y, false);
+    r.setPixelRatio(prevDpr); r.setSize(prevSize.x, prevSize.y, false); r.setClearColor(0x000000, 0);
     return { atlas: [W, H], amostras: diffs.length, medianaAbsY: diffs[Math.floor(diffs.length / 2)], p95AbsY: diffs[Math.floor(diffs.length * 0.95)], maxAbsY: diffs[diffs.length - 1] };
   });
   log.metrics.albedoPipeline = res;

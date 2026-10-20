@@ -66,7 +66,10 @@ try:
     k = 4
     bg = Image.new("RGBA", lab_c.size, SAND + (255,)); bg.alpha_composite(lab_c)
     panels.append(("ator sem cena (lab, iso pianco34→iso real, sem luz)", bg.convert("RGB").resize((lab_c.width * k // 2, lab_c.height * k // 2), Image.NEAREST)))
-    panels.append(("ator na cena (jogo, câmera canônica, 1280×720 recorte 4×)", None))
+    fp = meta["metrics"]["desktopCabraPx"]
+    cx, cy = int(fp["x"]), int(fp["y"])
+    gc = game.crop((cx - 70, cy - 170, cx + 70, cy + 25)).resize((140 * 3, 195 * 3), Image.NEAREST)
+    panels.append(("ator na cena (jogo, câmera canônica 1×, recorte 3×)", gc))
     H = max(p[1].height for p in panels if p[1] is not None) + 40
     sheet_ = Image.new("RGB", (512 + lab_c.width * k // 2 + 20 + 520, H), (40, 30, 25))
     x = 0
