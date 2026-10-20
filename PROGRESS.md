@@ -2839,3 +2839,7 @@ Peso atlas candidato2:286139bytes. npm run build saída0:dist58815141bytes/724ar
 
 Portão final: verify:rapido saída0 em38s (typecheck/lint/validate:data0;37arquivos/10fases;vitest related0testes, pois ferramentas Node não são importadas pela suíte). Os6testes Node foram rodados explicitamente sob trava, saída0, sem skips. Uma falha anterior no lint no-unsafe-finally era do teste novo; proteção da pasta temporária movida para antes do try/finally, nenhum teste/regra desativado. Nenhuma conferência real repetida após as duas reprovações. Registro final só documental depois desse portão.
 Rechecagem após retirar só linhas vazias excedentes no EOF: verify:rapido0 em43s, mesmos9arquivos/0testes relacionados;6testes Node dirigidos continuam a evidência específica. Sem alteração semântica posterior.
+
+## 2026-10-20 — I-TELA-PEDREIRO-CUTOUT (descarte pelo operador)
+
+Operador reprovou visualmente o resultado: Pode descartar ficou muito ruim. Experimento encerrado; ambas candidatas descartadas para integracao e nao devem ser retomadas como bases aprovadas. Fontes, ferramentas e evidencias preservadas somente como historico, sem apagar worktree/branch. Nada entrou no jogo padrao. Sem nova geracao, ajuste, merge ou push.

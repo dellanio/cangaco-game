@@ -1,6 +1,6 @@
 # Pedreiro: experimento isolado de cutout 2D — 2026-10-20
 
-Status: **implementação experimental concluída até o portão de duas reprovações; ciclo tecnicamente reprovado, integração no jogo não executada**. Não homologado visualmente. Nada muda o padrão. Branch codex/pedreiro-cutout, main de origem15fd12c2, aceite3e2b3f4b.
+Status: **implementação experimental concluída até o portão de duas reprovações; ciclo tecnicamente reprovado, integração no jogo não executada**. **Reprovado visualmente pelo operador em 2026-10-20: "Pode descartar ficou muito ruim". Candidatas descartadas para integração; evidências mantidas somente como histórico.** Nada muda o padrão. Branch codex/pedreiro-cutout, main de origem15fd12c2, aceite3e2b3f4b.
 
 ## O que foi feito
 
