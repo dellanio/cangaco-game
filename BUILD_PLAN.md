@@ -11306,3 +11306,35 @@ Somente após chaves aptas revisadas, gerar quatro trechos nativos de quatro qua
 AndarScompleto primeiro;cinco canônicas S/SE/L/NE/N reais e oeste espelhado só após piloto16apto. Luz única superior levemente sul,câmera elevada fixa,volume e porte próprio pela régua86/89/92;sem esticarX,recentralizar ou normalizar cada quadro. Repouso1e legado8preservados até todos portões;estados externos atuais andar/morrer,trabalho interno apenas com consumidor confirmado depois da caminhada. Não inventar regra,tempo ou ação externa.
 
 Portões comuns:16posesfuncionais observadas,apoios/passagens/peso/fechamento,revisão independente e técnica,nitidez/escala/transições,capturas5vistasURLnormalandando/paradasabertas,pesos atlas/dist<=80MB,registro pequeno com ids/hash/créditos/decisões. Fontes/prompts/chaves/trechos/GIFs/ensaios externos unidades16-20261020/blacksmith;git sófinal/manifesto/registrospequenos. Sem src/sim,data,.claude,test-results/main/merge/push. Aceite antes de derivação/geração,verify:rapido0antesdecommit.
+
+### I-ARTE-APRENDIZ-PINTADO-DEZESSEIS — aceite próprio do Aprendiz em 16 quadros
+
+Id `recruit`, após o Ferreiro encerrado por duas reprovações. Fonte própria aprovada: assets/base/units/pintados-bases/recruit/origem.json; original externo identidades-aprendiz-20261018/recruit/original-1.png; SHA256 ea7d32865aa6e31525889139c7ac4f465d7bd120ad280a7c9c7eeb0c6a59ecfe conferido. Preservar rosto jovem sem barba, cabelo escuro curto, camisa azul acinzentada, lenço e faixa vermelhos, calça clara e botas altas castanhas. Sem ferramenta ou arma; sem chapéu. Palha exclusiva do farmer; capacete branco é direção para stonemason. Nunca usar outra unidade pintada como referência artística.
+
+Ensaio de controle local: gerar UM QUADRO INTEGRAL NATIVO por chamada, começando por contato frontal. Cada seguinte edita a própria imagem anterior para a próxima fase, com a referência parcial rígida da própria identidade. O primeiro quadro e a base integral permanecem réguas para detectar deriva. Não montar membros, desenhar anatomia por script, usar cutout, warp, interpolação, duplicação, retiming ou crossfade. Scripts só recortam quadros inteiros, reduzem uniformemente por vista, registram e analisam; jamais corrigem poses ou escondem jitter com normalização individual.
+
+Planejamento frontal, 16 desenhos reais distintos:
+1 contato pé direito anatômico (SCREENLEFT) avançado;
+2 recepção no direito, sola assenta;
+3 descida no direito, calcanhar esquerdo sobe atrás;
+4 saída dos dedos esquerdos, apoio direito;
+5 início de balanço esquerdo baixo;
+6 passagem esquerda junto ao tornozelo apoiado;
+7 saída da passagem esquerda, avanço;
+8 alcance esquerdo e descida para contato;
+9 contato esquerdo avançado;
+10 recepção esquerda;
+11 descida esquerda, calcanhar direito sobe;
+12 saída dos dedos direitos;
+13 início do balanço direito;
+14 passagem direita baixa;
+15 saída da passagem direita;
+16 alcance direito antes de conectar com1.
+Braços contrabalançam as pernas, tronco e cabeça acompanham com amplitude discreta; apoios observáveis, joelhos abaixo dos quadris, sem marcha alta ou tesoura persistente. Pés não deslizam; todo o ciclo e fechamento16→1 precisam ser revistos, não basta cada par parecer coerente.
+
+Orçamento frontal máximo17chamadas nativas (16quadros mais UMA correção), máximo2chamadas por quadro e2reprovações do ID, incluindo pose/par parcial e ciclo. Após segunda reprovação arquivar e seguir militia, mesmo com quadros ou orçamento restantes. Não gerar o próximo quadro a partir de uma pose reprovada; corrigir primeiro. Se correção já consumida, nova falha encerra. Registrar todas as chamadas/créditos, inclusive parciais. Preferir gerador temporal autorizado se acessível, sem compra ou consulta de credenciais. Teto maior corresponde a chamadas de quadro único, não afrouxa qualquer guarda.
+
+Mesma câmera frontal elevada S, luz única superior levemente sul, volume real, tamanho corporal/registro/canvas fixos ao longo do ciclo; régua86/89/92 com porte relativo próprio. Nunca esticarX, ajustar cada corpo à altura ou mover individualmente para ocultar deriva. Preservar nitidez de uso. AndarS16completo primeiro; expandir outras canônicas SE/L/NE/N e espelhos oeste somente após piloto apto e orçamento próprio escrito antes das chamadas. Estados atuais externos andar/morrer; repouso1preservado; não inventar trabalho externo sem consumidor nem mexer em tempos/sim.
+
+Portões comuns:16poses funcionais, apoio/passagem/peso/contrabalanço/fechamento, revisão independente e técnica, nitidez/escala/transições, cinco capturas URL normal andando/paradas abertas, atlas e dist<=80MB medidos, registro pequeno com ids/hashes/decisões. Legado8preservado até todos os portões. Fontes/prompts/quadro único/GIF/ensaios externos unidades16-20261020/recruit; git só finais, manifesto e registros pequenos. Sem src/sim,data,.claude,test-results/main/merge/push. Aceite próprio antes de derivação/geração; verify:rapido0 antes de cada commit.
+

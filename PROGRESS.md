@@ -3054,3 +3054,9 @@ Três chamadas nativas totais de teto6,zeroSpriteCook,custo não informado. Duas
 ## Perguntas em aberto
 
 Hipótese para próximo ensaio,não método validado:mesmo quatro intermediários pedidos numa folha geraram troca precoce de apoio. Tentar no próximo aceite um quadro integral nativo por chamada,com edição do quadro anterior e referência parcial própria,em vez de pedir várias poses juntas. Isso pode melhorar controle local,mas ainda pode causar deriva de escala/identidade e não resolve fechamento automaticamente. Exigir os mesmos portões,duas reprovaçõesid e orçamento explícito antes de gerar;nenhuma anatomia por script. Não aplicar retrospectivamente aos ids encerrados.
+
+## 2026-10-20 — I-ARTE-APRENDIZ-PINTADO-DEZESSEIS (início do Aprendiz)
+
+Ferreiro encerrado em3dfdeed1; verify:rapido saiu0em47s, tipos/lint/dados verdes, zero testes relacionados a registros. Próximo recruit: fonte própria original-1 e SHA ea7d3286 conferidos e imagem aberta. Jovem sem barba, camisa azul acinzentada, lenço/faixa vermelhos, calça clara, botas e mãos livres. Nada novo gerado ou derivado ainda.
+
+Aceite próprio para ensaio de um quadro integral nativo por chamada, com edição local do anterior e referência parcial própria. Teto frontal17chamadas corresponde a16quadros mais uma correção; permanecem máximo2porquadro e2reprovaçõesID, mesmos portões e legado preservado. Hipótese de melhor controle local ainda não validada. Nenhum sprite ou código de produção alterado.
