@@ -1,4 +1,4 @@
-# Contrato `window.__game` (versão 1.2)
+# Contrato `window.__game` (versão 1.3)
 
 Interface estável de automação. **Não adicione propriedades soltas**: mudou o contrato → suba `GAME_API_VERSION` e atualize este arquivo e os testes.
 
@@ -23,6 +23,7 @@ window.__game = {
   },
   anim(id): string,                // 1.2: "parado"|"andar"|"atacar"|"levar-golpe"|"morrer" (cadáver reporta "morrer")
   view: { preset(): "iso"|"pianco34", setPreset(p) },   // 1.2
+  presentation(): { epoch, time, deathSettleS, views: { id, instance, kind, dead, deadT, settled, ringVisible, selVisible, pickable, flashVisible, anim, inSim }[], fx: { dustActive, dustSpawned, dustDropped, flashesStarted, flashesSuppressed, markersActive, markersSpawned, lastAt } },   // 1.3: estado real da apresentação (leitura)
   perf: { reset() },
   frame: { freeze(), resume() }   // 1.1: congela o render num frame (prints)
 }

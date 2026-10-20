@@ -6,21 +6,28 @@ import { roleHex } from "../../render/materials";
 import tuning from "../../../tuning/game.json";
 import { forge, type AnimName, type Character } from "./forge";
 import { axeFighter, rebel } from "./characters";
+import { PiancoFx } from "./fx";
 
 interface View {
-  id: number; kind: string; instance: string; ch: Character; group: THREE.Group; ring: THREE.Mesh; sel: THREE.Mesh;
+  id: number; kind: string; instance: string; ch: Character; group: THREE.Group; ring: THREE.Mesh; sel: THREE.Mesh; flash: THREE.Mesh;
   dead: boolean; deadT: number; facing: number; selT: number;
+  /** s de apresentação desde o início do flash local; `Infinity` = apagado. */
+  flashT: number; lastFlashAt: number; stepIdx: number; stepSide: number;
 }
 
 const SPECS = { axe_fighter: axeFighter, rebel } as const;
 const P = tuning.presentation;
+const STEP_RATE = 1.4 * 0.9 * 2; // passos por segundo de apresentação (ciclo de marcha de forge.pose: uma passada a cada π de fase)
 
 /** Sincroniza entidades da sim com personagens forjados. Cadáveres ficam (sem colisão) e `anim(id)` reporta "morrer" (D-017). */
 export class PiancoViews {
   readonly views = new Map<number, View>();
   readonly reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  readonly fx: PiancoFx;
+  /** Quantas vezes a apresentação foi recriada por reinício da sim (prova do ciclo de vida). */
+  epoch = 0;
   private time = 0;
-  constructor(private scene: THREE.Scene) {}
+  constructor(private scene: THREE.Scene) { this.fx = new PiancoFx(scene, this.reduced); }
 
   private make(id: number, kind: keyof typeof SPECS, side: number, instance: string, facing: number): View {
     const ch = forge(SPECS[kind]);
@@ -31,13 +38,40 @@ export class PiancoViews {
     ring.rotation.x = -Math.PI / 2; ring.position.y = 0.02; ring.renderOrder = -1;
     const sel = new THREE.Mesh(new THREE.RingGeometry(0.6, 0.68, 32), new THREE.MeshBasicMaterial({ color: roleHex("paper"), transparent: true, opacity: 0.95, depthWrite: false }));
     sel.rotation.x = -Math.PI / 2; sel.position.y = 0.022; sel.visible = false; sel.renderOrder = -1;
-    group.add(ring, sel);
+    // flash local de acerto: casca de papel sobre o tronco, mistura 25% por 60 ms (game-feel.md)
+    const flashGeo = new THREE.SphereGeometry(1, 12, 8);
+    const flash = new THREE.Mesh(flashGeo, new THREE.MeshBasicMaterial({ color: roleHex("paper"), transparent: true, opacity: P.flashMaterialMix, depthWrite: false }));
+    flash.scale.set(0.42, 0.78, 0.34); flash.position.y = 1.15; flash.visible = false; flash.renderOrder = 2;
+    group.add(ring, sel, flash);
     contactShadow(group, 0.3);
     group.userData.entityId = id; group.userData.kind = kind; group.userData.instance = instance;
     group.userData.topY = ch.topY;
     group.rotation.y = facing;
     this.scene.add(group);
-    return { id, kind, instance, ch, group, ring, sel, dead: false, deadT: 0, facing, selT: 1 };
+    return { id, kind, instance, ch, group, ring, sel, flash, dead: false, deadT: 0, facing, selT: 1, flashT: Infinity, lastFlashAt: -1e9, stepIdx: 0, stepSide: 1 };
+  }
+
+  /** Remove a view da cena e libera o que é só dela. Materiais compartilhados (cache de materials.ts e contorno) ficam. */
+  private disposeView(v: View): void {
+    this.scene.remove(v.group);
+    v.group.traverse((o) => {
+      const m = o as THREE.Mesh;
+      if (m.isMesh) {
+        m.geometry.dispose();
+        const own = m === v.ring || m === v.sel || m === v.flash || m.userData.contactShadow;
+        if (own) (m.material as THREE.Material).dispose();
+      }
+      const sk = o as THREE.SkinnedMesh;
+      if (sk.isSkinnedMesh) sk.skeleton.dispose();
+    });
+  }
+
+  /** Descarta todas as views e efeitos (reinício da sim). Sem isso, `dead`/`deadT` do jogo anterior vazavam para o novo. */
+  clear(): void {
+    for (const v of this.views.values()) this.disposeView(v);
+    this.views.clear();
+    this.fx.reset();
+    this.epoch++;
   }
 
   sync(world: World, dt: number): void {
@@ -45,6 +79,8 @@ export class PiancoViews {
     const selected = String(world.state.selected ?? "");
     for (const e of world.entities.values()) {
       let v = this.views.get(e.id);
+      // defesa: mesmo id reaproveitado por outra unidade, ou cadáver cuja entidade voltou a existir → recria
+      if (v && (v.dead || v.instance !== String(e.data.instance) || v.kind !== e.kind)) { this.disposeView(v); this.views.delete(e.id); v = undefined; }
       if (!v) { v = this.make(e.id, e.kind as keyof typeof SPECS, Number(e.data.side), String(e.data.instance), Number(e.data.facing)); this.views.set(e.id, v); }
       v.group.position.set(e.pos.x, 0, e.pos.z);
       const target = Number(e.data.facing);
@@ -57,11 +93,25 @@ export class PiancoViews {
       v.selT = Math.min(1, v.selT + dt / (P.selectionEaseMs / 1000));
       v.sel.scale.setScalar(P.selectionStartScale + (1 - P.selectionStartScale) * v.selT);
       const actT = Number(e.data.actT), hitT = Number(e.data.hitT);
-      let anim: AnimName = Boolean(e.data.moving) && String(e.data.act) !== "attack" ? "walk" : "idle";
+      const walking = Boolean(e.data.moving) && String(e.data.act) !== "attack";
+      let anim: AnimName = walking ? "walk" : "idle";
       let t = this.time;
       if (String(e.data.act) === "attack" && actT < tuning.combat.cadenceGameSeconds) { anim = "attack"; t = actT / tuning.combat.cadenceGameSeconds; }
-      else if (hitT < P.hitReactionMs / 1000 && !this.reduced) { anim = "hit"; t = hitT; }
-      v.ch.pose(anim, t, { speed: 1.4 });
+      // a reação de acerto é sobreposição: soma-se à base (idle, marcha ou ataque), não a substitui
+      const hitOverlay = !this.reduced && hitT < P.hitReactionMs / 1000 ? hitT : undefined;
+      v.ch.pose(anim, t, { speed: 1.4, hitT: hitOverlay });
+      // poeira: 1 emissão por passo, só em marcha
+      if (walking && !this.reduced) {
+        const idx = Math.floor(this.time * STEP_RATE);
+        if (idx !== v.stepIdx) {
+          v.stepIdx = idx; v.stepSide = -v.stepSide;
+          const fx = Math.cos(v.facing) * 0.14 * v.stepSide, fz = -Math.sin(v.facing) * 0.14 * v.stepSide;
+          this.fx.dust(e.pos.x + fx, e.pos.z + fz, this.time);
+        }
+      }
+      // flash local: visível enquanto flashT < flashMs (sempre ao menos um frame), contado em tempo de apresentação
+      v.flash.visible = v.flashT < P.flashMs / 1000;
+      if (v.flashT !== Infinity) v.flashT += dt;
     }
     // removidos da sim: tombam e permanecem como cadáver
     for (const v of this.views.values()) {
@@ -69,8 +119,10 @@ export class PiancoViews {
       v.dead = true;
       v.deadT += dt;
       v.ring.visible = false; v.sel.visible = false;
+      v.flash.visible = false;
       v.ch.pose("die", this.reduced ? 9 : v.deadT);
     }
+    this.fx.update(dt);
   }
 
   /** Animação corrente de um combatente (window.__game.anim): inclui "morrer" depois da remoção lógica. */
@@ -85,9 +137,42 @@ export class PiancoViews {
     return Boolean(e.data.moving) ? "andar" : "parado";
   }
 
-  onEvents(events: SimEvent[]): void { void events; }
+  /** Eventos da sim → apresentação. `reset` recria tudo ANTES do sync do mesmo frame. */
+  onEvents(events: SimEvent[], world: World): void {
+    for (const ev of events) {
+      if (ev.type === "reset") { this.clear(); continue; }
+      if (ev.type === "hit" && ev.id !== undefined) {
+        const v = this.views.get(ev.id);
+        if (!v || this.reduced) continue;
+        if (this.time - v.lastFlashAt < P.flashCooldownMs / 1000) { this.fx.stats.flashesSuppressed++; continue; } // ≤ 2 Hz
+        v.lastFlashAt = this.time; v.flashT = 0; this.fx.stats.flashesStarted++; this.fx.lastAt.flash = this.time;
+      }
+      if (ev.type === "order") {
+        if (Array.isArray(ev.tile)) this.fx.marker(Number(ev.tile[0]), Number(ev.tile[1]), this.time);
+        else if (typeof ev.target === "string") {
+          const tgt = [...world.entities.values()].find((e) => e.data.instance === ev.target);
+          if (tgt) this.fx.marker(tgt.pos.x, tgt.pos.z, this.time, true);
+        }
+      }
+    }
+  }
 
   pickables(): THREE.Object3D[] { return [...this.views.values()].filter((v) => !v.dead).map((v) => v.group); }
+
+  /** Estado real da apresentação (window.__game.presentation): prova do ciclo de vida para o harness e os testes. */
+  presentation(world: World) {
+    return {
+      epoch: this.epoch,
+      time: Math.round(this.time * 1000) / 1000,
+      deathSettleS: P.deathMs / 1000,
+      views: [...this.views.values()].map((v) => ({
+        id: v.id, instance: v.instance, kind: v.kind, dead: v.dead, deadT: Math.round(v.deadT * 1000) / 1000,
+        settled: v.dead && v.deadT >= P.deathMs / 1000, ringVisible: v.ring.visible, selVisible: v.sel.visible,
+        pickable: !v.dead, flashVisible: v.flash.visible, anim: this.anim(v.id, world), inSim: world.entities.has(v.id),
+      })),
+      fx: { ...this.fx.stats, lastAt: { ...this.fx.lastAt } },
+    };
+  }
 
   /** Uma vista só para o Visual QA / HUD: posição de tela do topo do chapéu. */
   headWorld(v: View): THREE.Vector3 { return new THREE.Vector3(v.group.position.x, v.ch.topY, v.group.position.z); }

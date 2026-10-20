@@ -13,9 +13,9 @@ import { SIM_DT } from "../sim/world";
  * - player.*      → só informação que o jogador VÊ (para o bot de jogador decidir) + projeção para tela.
  *                    O bot de jogador age SEMPRE pelo input real (mouse/toque do Playwright), nunca por dispatch.
  */
-export const GAME_API_VERSION = "1.2"; // 1.1: simulation.advance, player.keyAreas, player.target; 1.2: anim(id), view.* (aditivo)
+export const GAME_API_VERSION = "1.3"; // 1.1: simulation.advance, player.keyAreas, player.target; 1.2: anim(id), view.*; 1.3: presentation() (aditivo)
 
-export function installGameApi(world: World, camera: THREE.Camera, canvas: HTMLCanvasElement, perf: PerfMetrics, loop: Loop, render: GameRender, target: string, extra: { anim?: (id: number) => string; view?: { preset: () => string; setPreset: (p: "iso" | "pianco34") => void } } = {}) {
+export function installGameApi(world: World, camera: THREE.Camera, canvas: HTMLCanvasElement, perf: PerfMetrics, loop: Loop, render: GameRender, target: string, extra: { anim?: (id: number) => string; presentation?: () => unknown; view?: { preset: () => string; setPreset: (p: "iso" | "pianco34") => void } } = {}) {
   const toScreen = (x: number, y: number, z: number) => {
     const v = new THREE.Vector3(x, y, z).project(camera);
     const r = canvas.getBoundingClientRect();
@@ -56,6 +56,8 @@ export function installGameApi(world: World, camera: THREE.Camera, canvas: HTMLC
     },
     /** 1.2: animação corrente de um combatente ("parado" | "andar" | "atacar" | "levar-golpe" | "morrer"); cadáver segue reportando "morrer". */
     anim: (id: number) => extra.anim?.(id) ?? "",
+    /** 1.3: estado real da apresentação (views vivas/mortas, aro, pickable, efeitos). Leitura apenas. */
+    presentation: () => extra.presentation?.() ?? null,
     /** 1.2: preset de câmera (iso | pianco34) — a troca não altera a simulação. */
     view: { preset: () => extra.view?.preset() ?? "iso", setPreset: (p: "iso" | "pianco34") => extra.view?.setPreset(p) },
     perf: { reset: () => perf.reset() },

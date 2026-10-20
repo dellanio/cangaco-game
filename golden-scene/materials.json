@@ -26,9 +26,18 @@
     "trousersShadow": "#323646",
     "stone": "#8A8175",
     "bone": "#D9CFBE",
-    "straw": "#E3A95E",
+    "straw": "#DFCDA1",
     "cabraBrown": "#9F5A2B",
-    "cabraHat": "#7A4326"
+    "cabraHat": "#6D3525",
+    "cabraSkin": "#B88C66",
+    "cabraTrousers": "#6D3525",
+    "cabraTrousersShadow": "#50242B",
+    "shirtFold": "#B8AA87",
+    "shirtShadow": "#8B826A",
+    "ribbon": "#5A3F2B",
+    "woodLight": "#A4683B",
+    "metalEdge": "#E7DDCB",
+    "bladeBack": "#986F52"
   },
   "types": {
     "couro": {
@@ -111,8 +120,15 @@
       "gradient": "3faixas tonais com matiz, não brilho digital",
       "texturePx": 128,
       "activeInScene": false
+    },
+    "pele": {
+      "roughness": 0.9,
+      "metalness": 0,
+      "colorVariationMax": 0.02,
+      "gradient": "pele: sem costura/hachura, grão ≤0,02",
+      "texturePx": 128
     }
   },
-  "notes": "Hexsão albedo; 3valores+oclusão. Não copiar brilho lateral do PNG no albedo. Sem materiais por objeto duplicados. | Slice (D-016): papéis skin/leatherMid/wine/scarf/tan/trousersShadow/stone/bone/straw acrescentados com hex da ART-BIBLE B7/MATRIZ (amostrados dos sprites).",
+  "notes": "Hexsão albedo; 3valores+oclusão. Não copiar brilho lateral do PNG no albedo. Sem materiais por objeto duplicados. | Slice (D-016): papéis skin/leatherMid/wine/scarf/tan/trousersShadow/stone/bone/straw acrescentados com hex da ART-BIBLE B7/MATRIZ (amostrados dos sprites). | R1-R2 (SLICE-R1-CHARACTER-SPEC): papéis cabraSkin/cabraTrousers(+Shadow)/shirtFold/shirtShadow/ribbon/woodLight/metalEdge/bladeBack e tipo pele acrescentados com os hex do contrato do AD; cabraHat #7A4326→#6D3525.",
   "rng": "seed estável de arte, nunca RNG de combate"
 }

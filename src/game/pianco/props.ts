@@ -116,27 +116,51 @@ export function juazeiro(seed = 1): THREE.Group {
   return g;
 }
 
-/** Cupinzeiro: perfil assimétrico por anéis de 7 lados, raios diferentes por altura. H = 0,945 u. */
+/**
+ * Cupinzeiro (R1-13): anéis de 7 lados com centros deslocados (perfil assimétrico, afunilado), duas cristas verticais e sulcos curtos,
+ * uma única massa de terra (1 malha, 1 material). Tabela (fraçãoY, raio, centroX, centroZ) do contrato do AD; jitter por anel e setor com seed 7.
+ * H = 0,945 u; a seção, o traseiro e o jitter são inferidos (o sprite mostra só cor e perfil).
+ */
 export function termiteMound(): THREE.Group {
   const H = scale.roles.termite_mound.height;
-  const rnd = rngOf(7);
-  const prof: [number, number][] = [[0, 0], [0.8, 0], [0.74, 0.1], [0.62, 0.22], [0.64, 0.34], [0.5, 0.48], [0.52, 0.58], [0.38, 0.7], [0.36, 0.8], [0.22, 0.9], [0.1, 0.97], [0, 1]];
-  const profile = prof.map(([r, y]) => new THREE.Vector2(r === 0 ? 0 : r * (0.9 + rnd() * 0.2), y * H));
-  let g: THREE.BufferGeometry = new THREE.LatheGeometry(profile, 7);
-  const mult = Array.from({ length: 8 }, () => 0.8 + rnd() * 0.4);
-  mult[7] = mult[0];
-  const p = g.getAttribute("position");
-  for (let i = 0; i < p.count; i++) {
-    const a = Math.atan2(p.getZ(i), p.getX(i)); const k = (((a / (Math.PI * 2)) % 1) + 1) % 1 * 7;
-    const f = mult[Math.floor(k)] * (1 - (k % 1)) + mult[Math.floor(k) + 1] * (k % 1);
-    p.setXYZ(i, p.getX(i) * f, p.getY(i), p.getZ(i) * f);
-  }
+  const rings: [number, number, number, number][] = [[0, 0.76, 0, 0], [0.15, 0.66, -0.04, 0], [0.32, 0.61, 0.02, 0.02], [0.5, 0.45, 0.08, 0.01], [0.67, 0.34, 0.02, -0.02], [0.83, 0.22, 0.1, 0], [1, 0.03, 0.08, 0]];
+  const SEG = 7;
+  const ridges = [1.1, 4.0]; // ângulos das duas cristas (rad), largura 0,30 rad, amplitude 0,06 u
+  const earth = new THREE.Color(roleHex("earth")), furrow = new THREE.Color(roleHex("earthShadow")), top = new THREE.Color(roleHex("sand"));
+  const pos: number[] = [], col: number[] = [], uv: number[] = [], idx: number[] = [];
+  rings.forEach(([f, r, cx, cz], j) => {
+    for (let i = 0; i <= SEG; i++) {
+      const k = i % SEG, a = (k / SEG) * Math.PI * 2;
+      const jit = j === 0 || j === rings.length - 1 ? 0 : (jitterAt(j, k) - 0.5) * 0.12; // ±0,06 u por anel e setor
+      let ridge = 0;
+      for (const ra of ridges) { const d = Math.atan2(Math.sin(a - ra), Math.cos(a - ra)); if (Math.abs(d) < 0.3) ridge = Math.max(ridge, 0.06 * Math.cos((d / 0.3) * Math.PI / 2) * Math.sin(Math.PI * Math.min(1, f * 1.2))); }
+      const rad = Math.max(0.02, r + jit + ridge);
+      const dy = j >= 1 && j <= 4 ? (jitterAt(j + 9, k) - 0.5) * 0.04 : 0; // ±0,02 u só nos anéis internos
+      const y = Math.min(H, Math.max(0, f * H + dy));
+      pos.push(cx + Math.cos(a) * rad, y, cz + Math.sin(a) * rad);
+      uv.push(i / SEG, f);
+      const c = earth.clone();
+      if (ridge < 0.01 && j >= 1 && j <= 4 && jitterAt(j + 3, k) > 0.62) c.lerp(furrow, 0.7); // sulcos curtos fora das cristas
+      if (f > 0.8) c.lerp(top, (f - 0.8) / 0.2); else if (f > 0.5) c.lerp(top, (f - 0.5) * 0.4);
+      c.multiplyScalar(0.84 + 0.16 * f);
+      col.push(c.r, c.g, c.b);
+    }
+  });
+  function jitterAt(j: number, k: number): number { const r = rngOf(7 * 131 + j * 17 + k * 29); r(); return r(); }
+  const row = SEG + 1;
+  for (let j = 0; j < rings.length - 1; j++) for (let i = 0; i < SEG; i++) { const p = j * row + i, q = p + 1, r = p + row, s2 = r + 1; idx.push(p, r, q, q, r, s2); }
+  const base = pos.length / 3; pos.push(0, 0, 0); col.push(earth.r * 0.84, earth.g * 0.84, earth.b * 0.84); uv.push(0.5, 0);
+  for (let i = 0; i < SEG; i++) idx.push(base, i, i + 1);
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
+  g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
+  g.setIndex(idx);
   g.computeVertexNormals();
-  g = shade(g, (_x, y) => 0.7 + 0.3 * (y / H));
-  const m = new THREE.Mesh(g, material("earth", { vertexColors: true }));
+  const m = new THREE.Mesh(g, materialType("terra", "#ffffff", { vertexColors: true }));
   m.castShadow = true; m.receiveShadow = true; m.name = "cupinzeiro";
   const grp = new THREE.Group(); grp.add(m);
-  contactShadow(grp, 0.95);
+  contactShadow(grp, 0.85);
   grp.userData = { kind: "termite_mound", height: H };
   return grp;
 }

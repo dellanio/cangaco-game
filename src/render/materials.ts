@@ -11,8 +11,9 @@ const ROLE_TYPE: Record<Role, MatType> = {
   paper: "tecido", ink: "tecido", earth: "terra", sand: "terra", earthShadow: "terra",
   leatherShadow: "couro", leather: "couro", leatherLight: "couro", shirt: "tecido", trousers: "tecido",
   wood: "madeira", metalLight: "metal", dryGreen: "vegetacao", green: "vegetacao", player: "tecido", enemy: "tecido",
-  skin: "couro", cabraBrown: "couro", cabraHat: "couro", leatherMid: "couro", wine: "couro", scarf: "tecido", tan: "couro", trousersShadow: "tecido",
-  stone: "pedra", bone: "osso", straw: "tecido",
+  skin: "pele", cabraSkin: "pele", cabraBrown: "couro", cabraHat: "couro", leatherMid: "couro", wine: "couro", scarf: "tecido", tan: "couro", trousersShadow: "tecido",
+  stone: "pedra", bone: "osso", straw: "tecido", cabraTrousers: "tecido", cabraTrousersShadow: "tecido",
+  shirtFold: "tecido", shirtShadow: "tecido", ribbon: "couro", woodLight: "madeira", metalEdge: "metal", bladeBack: "madeira",
 };
 
 function seeded(seed: number): () => number {
@@ -46,11 +47,22 @@ function typeTexture(type: MatType, wrap = true): THREE.CanvasTexture {
   }
   g.putImageData(img, 0, 0);
   g.strokeStyle = `rgba(0,0,0,${type === "terra" ? 0.1 : 0.14})`;
-  if (type === "couro" || type === "tecido") {
-    g.lineWidth = size >= 256 ? 2 : 1;
-    const step = type === "tecido" ? 18 : 32;
-    for (let i = 0; i < size; i += step) { g.beginPath(); g.moveTo(0, i + rnd() * 3); g.lineTo(size, i + rnd() * 3); g.stroke(); }
-    if (type === "couro") for (let i = 0; i < size; i += 64) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i, size); g.setLineDash([5, 4]); g.stroke(); g.setLineDash([]); }
+  if (type === "couro") {
+    // poros pequenos (≤ 8% de valor) + costura tracejada de 2–4 texels junto às bordas do UV do painel (sem grade universal)
+    g.fillStyle = "rgba(0,0,0,0.07)";
+    for (let i = 0; i < 90; i++) { g.beginPath(); g.arc(rnd() * size, rnd() * size, 0.8 + rnd() * 1.2, 0, Math.PI * 2); g.fill(); }
+    g.lineWidth = 3; g.setLineDash([7, 5]); g.strokeStyle = "rgba(0,0,0,0.16)";
+    for (const o of [size * 0.12, size * 0.88]) { g.beginPath(); g.moveTo(o, 0); g.lineTo(o, size); g.stroke(); }
+    g.setLineDash([]);
+  } else if (type === "tecido") {
+    // trama fina (≤ 4%) + duas pregas largas (≤ 15% da área) em vez de hachura em grade
+    g.lineWidth = 1; g.strokeStyle = "rgba(0,0,0,0.04)";
+    for (let i = 0; i < size; i += 6) { g.beginPath(); g.moveTo(0, i); g.lineTo(size, i); g.stroke(); g.beginPath(); g.moveTo(i, 0); g.lineTo(i, size); g.stroke(); }
+    for (const [cx, w] of [[size * 0.3, size * 0.07], [size * 0.7, size * 0.06]] as const) {
+      const grd = g.createLinearGradient(cx - w, 0, cx + w, 0);
+      grd.addColorStop(0, "rgba(0,0,0,0)"); grd.addColorStop(0.5, "rgba(0,0,0,0.13)"); grd.addColorStop(1, "rgba(0,0,0,0)");
+      g.fillStyle = grd; g.fillRect(cx - w, 0, w * 2, size);
+    }
   } else if (type === "terra") {
     g.lineWidth = 1.5;
     for (let i = 0; i < 26; i++) {

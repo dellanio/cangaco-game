@@ -9,6 +9,7 @@ import { Hud, type HudUnit } from "./ui/hud";
 import { installGameApi } from "./testing/gameApi";
 import { game, gameRender } from "./game";
 import { PiancoViews } from "./game/pianco/views";
+import { setMaskMode } from "./game/pianco/forge";
 import { footprint, sway } from "./game/pianco/render";
 import type { GameRender } from "./render/types";
 import type { Command } from "./sim/types";
@@ -19,6 +20,7 @@ const canvas = document.getElementById("game") as HTMLCanvasElement;
 const stage = createStage(canvas);
 const lab = q.get("lab"); // ?lab=axe_fighter|rebel&dir=s|se → um personagem, fundo transparente, câmera pianco34 (comparação sprite×3D)
 if (lab) stage.setPreset("pianco34");
+if (lab && q.has("mask")) setMaskMode(true); // diagnóstico: máscaras semânticas chapadas (scripts/measure-sprite-3d.mjs)
 const world = new World(game, tuning as Record<string, unknown>, Number(q.get("seed") ?? 1930));
 if (!lab) gameRender.buildWorld(stage.scene, { target: stage.target });
 const views = new PiancoViews(stage.scene);
@@ -79,7 +81,7 @@ const loop = new Loop(
   (dt) => world.step(dt),
   (frameDt) => {
     const events = world.drainEvents();
-    views.onEvents(events);
+    views.onEvents(events, world);
     for (const ev of events) {
       if (ev.type === "hit") audio.play("hit", { gain: 0.5 });
       if (ev.type === "swing") audio.play("swing", { gain: 0.3 });
@@ -96,6 +98,7 @@ const loop = new Loop(
 );
 installGameApi(world, stage.camera, canvas, perf, loop, render, stage.target, {
   anim: (id) => views.anim(id, world),
+  presentation: () => views.presentation(world),
   view: { preset: () => stage.preset(), setPreset: (p) => stage.setPreset(p) },
 });
 void unit;

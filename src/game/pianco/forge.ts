@@ -52,6 +52,8 @@ export interface CharacterSpec {
   height: number;
   rig: RigLayout;
   weaponRest: { rotZ: number; rotX: number };
+  /** Perfil de pose por unidade (R1-12): abduções locais somadas às curvas comuns; `attack` é multiplicado por sin(pi*t). */
+  poseProfile?: { idle: { shW: number; shO: number }; attack: { shWz: number; elbWy: number; elbWz: number; shOz: number } };
   build(rig: RigLayout): PartSpec[];
 }
 
@@ -91,23 +93,118 @@ export function panel(y0: number, y1: number, rBot: number, rTop: number, sz: nu
   return g;
 }
 
-/** Aba de chapéu: superfície polar com levantamento lateral (U, `lift` nos lados ±X) e/ou queda uniforme (`droop`). */
-export function brim(y: number, rIn: number, rOut: number, lift: number, droop: number, ovalZ = 1, segA = 28, segR = 3): THREE.BufferGeometry {
+/**
+ * Aba de chapéu: superfície polar com levantamento lateral (U, `lift` nos lados ±X) e/ou queda uniforme (`droop`).
+ * `frontScale` encurta só a metade frontal (z>0); `thick` > 0 acrescenta a face inferior e a parede externa (borda com espessura, sem pilha de discos).
+ */
+export function brim(y: number, rIn: number, rOut: number, lift: number, droop: number, ovalZ = 1, segA = 28, segR = 3, frontScale = 1, thick = 0): THREE.BufferGeometry {
   const pos: number[] = [], uv: number[] = [], idx: number[] = [];
-  for (let j = 0; j <= segR; j++) {
-    const t = j / segR;
-    const r = rIn + (rOut - rIn) * t;
-    for (let i = 0; i <= segA; i++) {
-      const th = (i / segA) * Math.PI * 2;
-      const side = Math.cos(th) ** 2;
-      pos.push(Math.cos(th) * r, y + lift * side * t * t - droop * t * t, Math.sin(th) * r * ovalZ);
-      uv.push(i / segA, t);
+  const ring = segA + 1;
+  for (const dy of thick > 0 ? [0, -thick] : [0]) {
+    for (let j = 0; j <= segR; j++) {
+      const t = j / segR;
+      const r = rIn + (rOut - rIn) * t;
+      for (let i = 0; i <= segA; i++) {
+        const th = (i / segA) * Math.PI * 2;
+        const side = Math.cos(th) ** 2;
+        const z = Math.sin(th) * r * ovalZ;
+        pos.push(Math.cos(th) * r, y + dy + lift * side * t * t - droop * t * t, z > 0 ? z * frontScale : z);
+        uv.push(i / segA, t);
+      }
     }
   }
-  for (let j = 0; j < segR; j++) for (let i = 0; i < segA; i++) {
-    const a = j * (segA + 1) + i, b = a + 1, c = a + segA + 1, d = c + 1;
+  const layer = (segR + 1) * ring;
+  for (let k = 0; k < (thick > 0 ? 2 : 1); k++) for (let j = 0; j < segR; j++) for (let i = 0; i < segA; i++) {
+    const a = k * layer + j * ring + i, b = a + 1, c = a + ring, d = c + 1;
     idx.push(a, b, c, b, d, c);
   }
+  if (thick > 0) for (let i = 0; i < segA; i++) {
+    const a = segR * ring + i, b = a + 1, c = a + layer, d = c + 1;
+    idx.push(a, b, c, b, d, c);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
+  g.setIndex(idx);
+  g.computeVertexNormals();
+  return g;
+}
+
+/** Perfil de anel elíptico: [y, raioX, raioZ]. */
+export type Ring = [number, number, number];
+const surfaceAt = (profile: Ring[], y: number): { rx: number; rz: number } => {
+  const f = Math.min(Math.max(y, profile[0][0]), profile[profile.length - 1][0]);
+  for (let i = 0; i < profile.length - 1; i++) {
+    const [y0, x0, z0] = profile[i], [y1, x1, z1] = profile[i + 1];
+    if (f >= y0 && f <= y1) { const k = y1 === y0 ? 0 : (f - y0) / (y1 - y0); return { rx: x0 + (x1 - x0) * k, rz: z0 + (z1 - z0) * k }; }
+  }
+  return { rx: profile[0][1], rz: profile[0][2] };
+};
+export { surfaceAt };
+
+/** Casca fechada de anéis elípticos (tronco com cintura): x = rx·sinθ, z = rz·cosθ (θ=0 na frente +Z). */
+export function ringShell(profile: Ring[], seg = 12, capBottom = true, capTop = true): THREE.BufferGeometry {
+  const pos: number[] = [], uv: number[] = [], idx: number[] = [];
+  const n = profile.length, row = seg + 1;
+  profile.forEach(([y, rx, rz], j) => {
+    for (let i = 0; i <= seg; i++) { const th = (i / seg) * Math.PI * 2; pos.push(Math.sin(th) * rx, y, Math.cos(th) * rz); uv.push((i / seg) * 2, j / (n - 1)); }
+  });
+  for (let j = 0; j < n - 1; j++) for (let i = 0; i < seg; i++) {
+    const a = j * row + i, b = a + 1, c = a + row, d = c + 1;
+    idx.push(a, c, b, b, c, d);
+  }
+  const cap = (j: number, up: boolean) => {
+    const c = pos.length / 3; pos.push(0, profile[j][0], 0); uv.push(0.5, j / (n - 1));
+    for (let i = 0; i < seg; i++) { const a = j * row + i, b = a + 1; if (up) idx.push(c, a, b); else idx.push(c, b, a); }
+  };
+  if (capBottom) cap(0, false);
+  if (capTop) cap(n - 1, true);
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
+  g.setIndex(idx);
+  g.computeVertexNormals();
+  // costura do anel: normais iguais nas duas pontas
+  const nor = g.getAttribute("normal");
+  for (let j = 0; j < n; j++) {
+    const a = j * row, b = a + seg;
+    const x = nor.getX(a) + nor.getX(b), y = nor.getY(a) + nor.getY(b), z = nor.getZ(a) + nor.getZ(b), l = Math.hypot(x, y, z) || 1;
+    nor.setXYZ(a, x / l, y / l, z / l); nor.setXYZ(b, x / l, y / l, z / l);
+  }
+  return g;
+}
+
+/**
+ * Fita que acompanha a superfície de um perfil: linha-guia de (x0,y0) a (x1,y1) no plano XY, largura `width`, afastada `lift` da casca.
+ * `face`: 1 frente (+Z), -1 costas. Cada ponto segue z = rz·sqrt(1−(x/rx)²) + lift.
+ */
+export function ribbonOn(profile: Ring[], from: [number, number], to: [number, number], width: number, lift: number, face: 1 | -1 = 1, n = 6): THREE.BufferGeometry {
+  const pos: number[] = [], uv: number[] = [], idx: number[] = [];
+  const dx = to[0] - from[0], dy = to[1] - from[1], L = Math.hypot(dx, dy) || 1;
+  const wx = (-dy / L) * (width / 2), wy = (dx / L) * (width / 2);
+  const zAt = (x: number, y: number) => { const { rx, rz } = surfaceAt(profile, y); const q = Math.max(0, 1 - (x / rx) ** 2); return face * (rz * Math.sqrt(q) + lift); };
+  for (let i = 0; i <= n; i++) {
+    const t = i / n, cx = from[0] + dx * t, cy = from[1] + dy * t;
+    for (const sgn of [-1, 1]) { const x = cx + sgn * wx, y = cy + sgn * wy; pos.push(x, y, zAt(x, y)); uv.push(sgn < 0 ? 0 : 1, t); }
+  }
+  for (let i = 0; i < n; i++) { const a = i * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
+  g.setIndex(idx);
+  g.computeVertexNormals();
+  return g;
+}
+
+/** Faixa em volta do tronco entre y0 e y1 (θ de a até b, 0 = frente), afastada `lift` da casca. */
+export function bandOn(profile: Ring[], y0: number, y1: number, a: number, b: number, lift: number, segT = 6, segY = 2): THREE.BufferGeometry {
+  const pos: number[] = [], uv: number[] = [], idx: number[] = [];
+  for (let j = 0; j <= segY; j++) {
+    const y = y0 + ((y1 - y0) * j) / segY, { rx, rz } = surfaceAt(profile, y);
+    for (let i = 0; i <= segT; i++) { const th = a + ((b - a) * i) / segT; pos.push(Math.sin(th) * (rx + lift), y, Math.cos(th) * (rz + lift)); uv.push(i / segT, j / segY); }
+  }
+  const row = segT + 1;
+  for (let j = 0; j < segY; j++) for (let i = 0; i < segT; i++) { const p = j * row + i, q = p + 1, r = p + row, t = r + 1; idx.push(p, q, r, q, t, r); }
   const g = new THREE.BufferGeometry();
   g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
   g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
@@ -143,7 +240,8 @@ export interface Character {
   triangles: number;
   /** Altura (u) do topo do chapéu, para ancorar o HP 8 px acima. */
   topY: number;
-  pose(anim: AnimName, t: number, opts?: { speed?: number }): void;
+  /** `hitT` (s desde o golpe recebido) soma a reação de 6°/120 ms por cima de qualquer base, sem stun/knockback. */
+  pose(anim: AnimName, t: number, opts?: { speed?: number; hitT?: number }): void;
 }
 
 function bindTo(g: THREE.BufferGeometry, boneIndex: number): THREE.BufferGeometry {
@@ -177,6 +275,23 @@ function outlineMaterial(): THREE.MeshBasicMaterial {
   return outline;
 }
 
+// Diagnóstico (?lab&mask=1): cada peça sai numa cor chapada por classe semântica, sem luz nem contorno. Não é asset de jogo.
+let maskMode = false;
+export const setMaskMode = (on: boolean): void => { maskMode = on; };
+export const MASK_COLORS: Record<string, [number, number, number]> = {
+  head: [1, 0, 0], torso: [0, 1, 0], hat: [0, 0, 1], hand: [1, 1, 0], blade: [0, 1, 1], ribbon: [1, 0, 1], arm: [1, 1, 1], other: [0.5, 0.5, 0.5],
+};
+export function maskClass(id: string): keyof typeof MASK_COLORS {
+  if (/^(cabeca|nariz)/.test(id)) return "head";
+  if (/^chapeu/.test(id)) return "hat";
+  if (/^(faixa-[ab]|faixa-costas)/.test(id)) return "ribbon";
+  if (/^(gibao|camisa|cinta)/.test(id)) return "torso";
+  if (/^(punho|mitene|mao)/.test(id)) return "hand";
+  if (/^(facao|lamina|cabo)/.test(id)) return "blade";
+  if (/^(braco|antebraco|manga)/.test(id)) return "arm";
+  return "other";
+}
+
 export function forge(spec: CharacterSpec): Character {
   const rig = spec.rig;
   const bones = {} as Record<BoneId, THREE.Bone>;
@@ -206,7 +321,13 @@ export function forge(spec: CharacterSpec): Character {
     const bk = buckets.get(k) ?? { type, double: !!p.doubleSided, geos: [] };
     p.geo.computeBoundingBox();
     topY = Math.max(topY, p.geo.boundingBox!.max.y);
-    bk.geos.push(paint(bindTo(normalise(p.geo), BONES.indexOf(p.bone)), roleHex(p.role)));
+    const g = bindTo(normalise(p.geo), BONES.indexOf(p.bone));
+    if (maskMode) {
+      const c = MASK_COLORS[maskClass(p.id)], n = g.getAttribute("position").count, a = new Float32Array(n * 3);
+      for (let i = 0; i < n; i++) { a[i * 3] = c[0]; a[i * 3 + 1] = c[1]; a[i * 3 + 2] = c[2]; }
+      g.setAttribute("color", new THREE.BufferAttribute(a, 3));
+      bk.geos.push(g);
+    } else bk.geos.push(paint(g, roleHex(p.role)));
     buckets.set(k, bk);
   }
   let triangles = 0;
@@ -214,13 +335,14 @@ export function forge(spec: CharacterSpec): Character {
     const merged = mergeGeometries(bk.geos, false);
     if (!merged) throw new Error(`forge: falha ao unir ${k}`);
     triangles += merged.getAttribute("position").count / 3;
-    const mesh = new THREE.SkinnedMesh(merged, materialType(bk.type, "#ffffff", { vertexColors: true, side: bk.double ? THREE.DoubleSide : THREE.FrontSide }));
+    const mat = maskMode ? new THREE.MeshBasicMaterial({ vertexColors: true, toneMapped: false, side: bk.double ? THREE.DoubleSide : THREE.FrontSide }) : materialType(bk.type, "#ffffff", { vertexColors: true, side: bk.double ? THREE.DoubleSide : THREE.FrontSide });
+    const mesh = new THREE.SkinnedMesh(merged, mat);
     mesh.name = `${spec.typeId}:${k}`;
     mesh.castShadow = true;
     mesh.receiveShadow = true;
     mesh.frustumCulled = false;
     group.add(mesh);
-    if (!bk.double) {
+    if (!bk.double && !maskMode) {
       // contorno seletivo marrom profundo (≤ 1 px): casca invertida expandida ao longo da normal, mesma malha e mesmo esqueleto
       const hull = new THREE.SkinnedMesh(merged, outlineMaterial());
       hull.name = `${mesh.name}:contorno`;
@@ -237,6 +359,8 @@ export function forge(spec: CharacterSpec): Character {
   const pose: Character["pose"] = (anim, t, opts = {}) => {
     reset();
     const B = bones;
+    const pf = spec.poseProfile;
+    if (pf && anim !== "die") { B.shW.rotation.z += pf.idle.shW; B.shO.rotation.z -= pf.idle.shO; }
     if (anim === "idle") {
       // ciclo de 2 s, amplitude do tronco = 1% (presentation.idleCycleMs / idleTorsoAmplitudeFraction)
       const s = Math.sin((t / 2) * Math.PI * 2);
@@ -257,6 +381,7 @@ export function forge(spec: CharacterSpec): Character {
       B.spine.rotation.y = (-0.3 * ease(a) + 0.65 * ease(sw) - 0.35 * ease(ret));
       B.chest.rotation.x = 0.18 * ease(sw) * (1 - ease(ret));
       B.thW.rotation.x = 0.25 * ease(sw) * (1 - ease(ret)); B.thO.rotation.x = -0.2 * ease(sw) * (1 - ease(ret));
+      if (pf) { const s = Math.sin(Math.PI * Math.min(1, Math.max(0, t))); B.shW.rotation.z += pf.attack.shWz * s; B.elbW.rotation.y += pf.attack.elbWy * s; B.elbW.rotation.z += pf.attack.elbWz * s; B.shO.rotation.z += pf.attack.shOz * s; }
     } else if (anim === "hit") {
       // sem stun/knockback: sobreposição de tronco de 6° em 120 ms
       const k = Math.sin(Math.min(1, t / 0.12) * Math.PI);
@@ -266,6 +391,11 @@ export function forge(spec: CharacterSpec): Character {
       B.root.rotation.x = -Math.PI / 2 * k;
       B.root.position.y = 0.14 * k; B.root.position.z = -0.25 * k;
       B.thW.rotation.x = 0.4 * k; B.thO.rotation.x = -0.2 * k; B.shW.rotation.z = 0.5 * k; B.shO.rotation.z = -0.5 * k;
+    }
+    if (opts.hitT !== undefined && opts.hitT >= 0 && opts.hitT < 0.12 && anim !== "die") {
+      // reação de acerto como sobreposição (6° / 120 ms), também durante o ataque; sem stun nem knockback
+      const k = Math.sin((opts.hitT / 0.12) * Math.PI);
+      B.spine.rotation.x += -0.105 * k; B.head.rotation.x += -0.05 * k;
     }
   };
   pose("idle", 0);
