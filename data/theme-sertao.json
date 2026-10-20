@@ -815,7 +815,7 @@
     "progresso": "Carregando: {pct}%"
   },
   "sala": {
-    "jogarComAmigos": "Jogar com amigos",
+    "jogarComAmigos": "MultiPlayer",
     "titulo": "Jogar com amigos",
     "seuNome": "Seu nome",
     "criarSala": "Criar sala",

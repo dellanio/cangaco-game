@@ -152,9 +152,9 @@ export function montarMenuInicial(
   principal.append(
     // I-TELA-PARTIDA-GUIADA: o primeiro botao, para quem nunca jogou
     botao('aprender', rotulos.aprender, () => { escolher({ modo: 'guiada' }); }),
+    botao('continuar', rotulos.continuar, () => { escolher({ modo: 'continuar' }); }, motivo),
     botao('novo', rotulos.novoJogo, () => { mostrar(novo); }),
     botao('amigos', temaSertao.sala.jogarComAmigos, () => { escolheu = true; aoAmigos(); }),
-    botao('continuar', rotulos.continuar, () => { escolher({ modo: 'continuar' }); }, motivo),
     botao('carregar', rotulos.carregar, () => { mostrar(carregar); }),
     botao('ajuda', rotulos.ajuda, aoAjuda),
     botao('opcoes', rotulos.opcoes, aoOpcoes),
