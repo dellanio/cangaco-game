@@ -3364,3 +3364,9 @@ Próximo priest(Padre), fonte própria original-1/SHA80287651 conferida e aberta
 ## Perguntas em aberto
 
 O repouso do Padre foi homologado com humano73/canvas80x96; a meta atual usa Obreiro86/89/92 como régua. Interpretação conservadora: pilotoEusa régua humana92 e porte próprio, sem alterar o legado; integração exige resolver também repouso/rezar/morrer e provar transições sem salto. Não tratar o piloto como autorização para padrão parcial ou redimensionar quadros individualmente. As pernas sob a batina serão indicadas por dobras/volume e sapatos, sem alterar o desenho aprovado. Prosseguir sem perguntar, dentro desses limites.
+
+## 2026-10-20 — Direção do operador: chapéu de cangaceiro em alguns militares
+
+Operador pediu adicionar chapéu de cangaceiro em algumas unidades militares durante a geração do primeiro contato do Padre. Geração do Padre concluída/preservada externamente como exec-41795340-5890-4b67-a730-3357da72f6e2, sem chapéu e ainda aguardando revisão; sua fila continua. Escolha conservadora para a nova direção: Emboscador(rogue) e Jagunço(warrior), nomes conferidos em data/theme-sertao.json, ambos ainda pendentes e combatentes/mercenários. Usar couro marrom/aba virada característica, poucos detalhes costurados e identidade própria preservada. Não reabrir unidades encerradas2/2 nem transferir acessório aos outros IDs.
+
+Emenda no BUILD_PLAN escrita antes de qualquer geração com esse chapéu. Bases históricas de repouso sem chapéu não foram alteradas nem reclassificadas como já homologadas com ele. Variantes com chapéu ainda não geradas/revisadas. Pedreiro mantém direção de capacete branco; palha exclusiva do Roceiro. Fontes grandes externas, nenhum padrão/render/manifesto alterado. Manter sequência atual: Padre,Retirante,Emboscador e restantes; os dois aceites próprios incorporarão a direção antes de gerar. Sem pergunta ao operador ou alteração de limites.
