@@ -59,3 +59,9 @@ Verificação completa no HEAD 8caf3a2e saiu0 em2026-10-21: normal468arquivos/35
 Caminhadas pintadas do Pedreiro e Lenhador continuam encerradas2/2 na rodada ciclos-oito-20261021. Meta das29 permanece incompleta. Não reabrir orçamento por corrigir portão ou homologar repouso/ofício. Não há motor temporal externo callable confirmado; não produzir poses com cutout/warp/interpolação raster por código. Nova geração depende de abordagem e orçamento explícitos anteriores à execução, sem apagar reprovações antigas.
 
 A cena DEV pedreiro-andar-oeste documenta o retorno real para a esquerda usando a caminhada atual8, explicitamente rotulada como atual. Ela permite conferir o espelho e não comprova caminhada pintada nova. Não aplicar automaticamente o piloto aos outros28IDs nem transferir a identidade do Pedreiro. Zero nova chamada de imagem nesta retomada; nenhum merge ou push.
+
+## Piloto posterior autorizado — guia de poses próprias
+
+Autorização humana “Autorizado” abriu a rodada separada I-ARTE-PEDREIRO-GUIA-POSES (aceitea8599e54), até2chamadas e exceção pontual para recortes próprios de pose. Duaschamadasconsumidas: primeira reprovada por repetição/invasão de células;segunda candidata preserva identidade/transparência e temF1/F5diferentes,masoposição anatômicaF3/F7 e fechamento continuam não verificados pelo revisor. Reprovação preliminar porfundo foi retirada:RGBoculto emalfa0 não aparece na composição correta. Não usar essa razão falsa.
+
+GIFs L/O de8frames/0.8s exportados para conferência,sem aplicação no jogo. Registro em assets/base/stonemason/guia-poses-registro.json;fontes/candidatas/GIFs externos em arte/pedreiro-guia-poses-20261021/stonemason/. Sem nova autorização paraexpansão antes de conferirdessepiloto,sem terceira chamada. Caminhada pintada integrada e padrão dasoutras28continuam pendentes;meta integralnãoalcançada.

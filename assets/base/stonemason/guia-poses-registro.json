@@ -1,0 +1,65 @@
+{
+  "id": "stonemason",
+  "round": "pedreiro-guia-poses-20261021",
+  "acceptance": "a8599e54",
+  "authorization": "Autorizado, resposta humana à proposta de até duas gerações com guia próprio",
+  "budget": 2,
+  "nativeCalls": 2,
+  "rejected": 1,
+  "visualApproval": false,
+  "runtimeIntegrated": false,
+  "externalDirectory": "D:/projetos-pessoal/cangaco-game-candidatos/arte/pedreiro-guia-poses-20261021/stonemason",
+  "candidates": [
+    {
+      "call": 1,
+      "exec": "97503cf9-0917-4725-aa9d-422ad1277c74",
+      "sha256": "3abe9ea4bc3f47422e85942e34b92c9f16d485abd9b1afcbf880f4b5e2f73393",
+      "size": [
+        1448,
+        1086
+      ],
+      "status": "rejected",
+      "reason": "F3/F7 e F4/F8 invadem células; repetição do mesmo meio-passo confirmada pelo revisor"
+    },
+    {
+      "call": 2,
+      "exec": "2bf98599-e6cd-4ff1-a18a-43aba50da30f",
+      "sha256": "8baa0a3ba1378e3693982917a87589e1293553ecc0ca7ba21c1aca83ebf84fa8",
+      "size": [
+        2048,
+        768
+      ],
+      "status": "unverified-motion-awaiting-visual-review",
+      "reason": "Transparência e identidade aptas após composição correta. F1/F5 diferentes; oposição anatômicaF3/F7 e fechamento não confirmados pelo revisor.",
+      "improvements": "células separadas, cinzel pontudo, identidade/capacete/ferramentas preservados, braços diferentes"
+    }
+  ],
+  "reviewer": "revisao_ciclos_oito",
+  "gif": {
+    "east": "D:/projetos-pessoal/cangaco-game-candidatos/arte/pedreiro-guia-poses-20261021/stonemason/piloto-gifs/pedreiro-l.gif",
+    "west": "D:/projetos-pessoal/cangaco-game-candidatos/arte/pedreiro-guia-poses-20261021/stonemason/piloto-gifs/pedreiro-o.gif",
+    "frames": 8,
+    "durationSeconds": 0.8,
+    "fps": 10,
+    "size": [
+      288,
+      352
+    ],
+    "approved": false,
+    "note": "Redução uniforme direta do master nativo; registro rígido de layout e espelho integral; sem corrigir anatomia. Fonte184px de corpo/display0.5 corresponde à inspeçãozoom2 no jogo, mas GIF não é captura de runtime."
+  },
+  "unchanged": "atlas homologado anterior, caminhadas atuais e todas28demais unidades; sem expansão autorizada antes de conferência",
+  "transparencyCorrection": "Reprovação preliminar por fundo retirada integralmente: RGB oculto em pixelsalfa0 não aparece na composição. Nenhum fundo removido.",
+  "derivation": {
+    "externalAtlas": "D:/projetos-pessoal/cangaco-game-candidatos/arte/pedreiro-guia-poses-20261021/stonemason/piloto-l-andar.png",
+    "bytes": 320902,
+    "frameSize": [
+      192,
+      320
+    ],
+    "scale": 0.5364431486880467,
+    "footline": 276,
+    "displayScale": 0.5
+  },
+  "reviewCorrection": "Revisor retirou reprovação por fundo e duplicação integral do meiopasso; mantém falta de comprovação de oposição anatômica e fechamento."
+}
