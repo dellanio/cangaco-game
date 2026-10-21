@@ -205,8 +205,14 @@ void iniciarSeHouverWebgl(document, async () => {
   }
   if (import.meta.env.DEV && new URLSearchParams(window.location.search).get('unidadesPiloto') === '1') {
     const previa = await import('./render/pilotos-de-unidades-fontes');
-    registrarPilotosDeUnidades(previa.pilotos);
-    previa.mostrarEstadoDaPrevia();
+    if (new URLSearchParams(window.location.search).get('pedreiroPixelPintado') === '1') {
+      const pedreiro = await import('./render/pedreiro-pixel-pintado-piloto');
+      registrarPilotosDeUnidades(pedreiro.comPedreiroPixelPintado(previa.pilotos, window.location.search));
+      pedreiro.mostrarEstadoDaPrevia();
+    } else {
+      registrarPilotosDeUnidades(previa.pilotos);
+      previa.mostrarEstadoDaPrevia();
+    }
   }
   if (import.meta.env.DEV && new URLSearchParams(window.location.search).get('lenhadorPiloto') === '1'
     && new URLSearchParams(window.location.search).get('unidadesPiloto') !== '1') {
