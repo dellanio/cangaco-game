@@ -34,7 +34,8 @@ export function especieNoTile(
   const especies = especiesDoTipo(recurso.tipo, dados);
   if (especies === null || especies.lista.length === 0) return null;
   if (recurso.semeadoEm !== undefined) return especies.plantada;
-  return especies.lista[hashDaEspecie(gx, gy) % especies.lista.length] ?? null;
+  const origem = dados.mapa.origemProcedural;
+  return especies.lista[hashDaEspecie(gx - (origem?.gx ?? 0), gy - (origem?.gy ?? 0)) % especies.lista.length] ?? null;
 }
 
 /** Quantos dos `degraus` da secagem a fase ja andou: 0 no inverno, todos na seca. */
@@ -43,15 +44,16 @@ export function degrauDaSecagem(fase: FaseDoClima | null, secagem: EspeciesDoRec
 }
 
 /** O tile ja secou no degrau: cada tile tem a sua vez, fixa nos dois sentidos da transicao. */
-export function secoNoDegrau(gx: number, gy: number, degrau: number, secagem: EspeciesDoRecurso['secagem']): boolean {
-  return degrau > 0 && hashComSemente(gx, gy, secagem.semente) / 0x100000000 < degrau / secagem.degraus;
+export function secoNoDegrau(gx: number, gy: number, degrau: number, secagem: EspeciesDoRecurso['secagem'], dados: GameData = gameData): boolean {
+  const origem = dados.mapa.origemProcedural;
+  return degrau > 0 && hashComSemente(gx - (origem?.gx ?? 0), gy - (origem?.gy ?? 0), secagem.semente) / 0x100000000 < degrau / secagem.degraus;
 }
 
 /** A arvore do tile esta seca no tick (o tipo sem especies nunca seca). */
 export function secaNoTick(gx: number, gy: number, tipo: string, tick: number, dados: GameData = gameData): boolean {
   const especies = especiesDoTipo(tipo, dados);
   if (especies === null) return false;
-  return secoNoDegrau(gx, gy, degrauDaSecagem(faseNoTick(tick, dados), especies.secagem), especies.secagem);
+  return secoNoDegrau(gx, gy, degrauDaSecagem(faseNoTick(tick, dados), especies.secagem), especies.secagem, dados);
 }
 
 /** O lenhador pode cortar: especie cortavel e nao seca no tick. O tipo sem especies nao tem essa restricao. */

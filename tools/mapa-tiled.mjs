@@ -138,7 +138,8 @@ export function exportar(fase, paleta = '../paleta.tsj') {
     nextlayerid: 4,
     nextobjectid: objetos.length + 1,
     orientation: 'orthogonal',
-    properties: [{ name: 'fase', type: 'string', value: JSON.stringify(semPosicao) }],
+    properties: [{ name: 'fase', type: 'string', value: JSON.stringify(semPosicao) },
+      ...(fase.mapa.origemProcedural ? [{ name: 'origemProcedural', type: 'string', value: JSON.stringify(fase.mapa.origemProcedural) }] : [])],
     renderorder: 'right-down',
     tiledversion: '1.10.2',
     tileheight: TILE_PX,
@@ -199,7 +200,9 @@ export function importar(tmj) {
     else if (o.type === 'unidade') lado.unidades.push({ tipo: o.name, quantidade: valor(o, 'quantidade'), gx, gy });
     else throw new Error(`tmj: objeto ${o.id} ('${o.name}') com classe '${o.type}', que nao e predio nem unidade`);
   }
-  return { ...fase, lados, mapa: { largura, altura, legenda: { ...LEGENDA }, linhas, recursos } };
+  const origem = (tmj.properties ?? []).find(p => p.name === 'origemProcedural');
+  return { ...fase, lados, mapa: { largura, altura,
+    ...(origem ? { origemProcedural: JSON.parse(origem.value) } : {}), legenda: { ...LEGENDA }, linhas, recursos } };
 }
 
 // ---------- CLI ----------

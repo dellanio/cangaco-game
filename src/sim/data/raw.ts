@@ -67,4 +67,6 @@ export const rawGameData = {
   fases: [fase01Json, fase02Json, fase03Json, fase04Json, fase05Json, fase06Json, fase07Json, fase08Json, fase09Json, fase10Json],
 };
 
-export type RawGameData = typeof rawGameData;
+export type RawGameData = Omit<typeof rawGameData, 'mapa'> & {
+  readonly mapa: typeof rawGameData.mapa & { readonly origemProcedural?: { readonly gx: number; readonly gy: number } };
+};

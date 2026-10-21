@@ -51,13 +51,14 @@ export function tileDeEnfeite(gx: number, gy: number, terreno: string, vila: Cen
 }
 
 /** O enfeite AVULSO do tile (so o natural, raro), ou `null`. */
-export function enfeiteNoTile(gx: number, gy: number, semente: number, terreno: string, vila: CentroDaVila, config: ConfigDosEnfeites = configDosEnfeites): string | null {
+export function enfeiteNoTile(gx: number, gy: number, semente: number, terreno: string, vila: CentroDaVila, config: ConfigDosEnfeites = configDosEnfeites, origem: CentroDaVila = { gx: 0, gy: 0 }): string | null {
   if (!tileDeEnfeite(gx, gy, terreno, vila, config)) return null;
-  const h = hashDoEnfeite(gx, gy, semente);
+  const localX = gx - origem.gx, localY = gy - origem.gy;
+  const h = hashDoEnfeite(localX, localY, semente);
   if (h / 0x100000000 >= config.avulsos.densidade) return null;
   const pesos = Object.entries(config.avulsos.pesos).filter(([, peso]) => peso > 0);
   const total = pesos.reduce((s, [,peso]) => s+peso, 0);
-  let escolha = hashDoEnfeite(gy, gx, h) / 0x100000000 * total;
+  let escolha = hashDoEnfeite(localY, localX, h) / 0x100000000 * total;
   for (const [id, peso] of pesos) { escolha -= peso; if (escolha < 0) return id; }
   return null;
 }
@@ -67,13 +68,14 @@ export function enfeiteNoTile(gx: number, gy: number, semente: number, terreno: 
  * cujo arranjo inteiro cai em tile de enfeite e longe (`distanciaMinima`) dos ja escolhidos, ate a quantidade do mapa.
  */
 export function sitiosDoMapa(terreno: TerrenoDeRender, semente: number, vila: CentroDaVila, config: ConfigDosEnfeites = configDosEnfeites): readonly CentroDaVila[] {
-  const tipo = (gx: number, gy: number): string => gx < 0 || gy < 0 || gx >= terreno.largura || gy >= terreno.altura ? ''
+  const tipo = (gx: number, gy: number): string => gx < (terreno.origemProcedural?.gx ?? 0) || gy < (terreno.origemProcedural?.gy ?? 0) || gx >= terreno.largura || gy >= terreno.altura ? ''
     : terreno.tipos[terreno.codigos[gy * terreno.largura + gx]!] ?? '';
-  const quantidade = Math.round(config.sitios.quantidadePorArea * terreno.largura * terreno.altura);
+  const origem = terreno.origemProcedural ?? { gx: 0, gy: 0 };
+  const quantidade = Math.round(config.sitios.quantidadePorArea * (terreno.largura - origem.gx) * (terreno.altura - origem.gy));
   const candidatos: { gx: number; gy: number; h: number }[] = [];
-  for (let gy = 0; gy < terreno.altura; gy++) for (let gx = 0; gx < terreno.largura; gx++) {
+  for (let gy = origem.gy; gy < terreno.altura; gy++) for (let gx = origem.gx; gx < terreno.largura; gx++) {
     if (config.sitios.arranjo.every((p) => tileDeEnfeite(gx + p.dx, gy + p.dy, tipo(gx + p.dx, gy + p.dy), vila, config))) {
-      candidatos.push({ gx, gy, h: hashDoEnfeite(gx, gy, semente ^ 0x51710) });
+      candidatos.push({ gx, gy, h: hashDoEnfeite(gx - origem.gx, gy - origem.gy, semente ^ 0x51710) });
     }
   }
   candidatos.sort((a, b) => a.h - b.h || a.gy - b.gy || a.gx - b.gx);
@@ -93,10 +95,11 @@ export function candidatosAEnfeite(terreno: TerrenoDeRender, semente: number, vi
     resultado.push({ gx: centro.gx + p.dx, gy: centro.gy + p.dy, id: p.id });
     doSitio.add(`${centro.gx + p.dx},${centro.gy + p.dy}`);
   }
-  for (let gy=0; gy<terreno.altura; gy++) for (let gx=0; gx<terreno.largura; gx++) {
+  const origem = terreno.origemProcedural ?? { gx: 0, gy: 0 };
+  for (let gy=origem.gy; gy<terreno.altura; gy++) for (let gx=origem.gx; gx<terreno.largura; gx++) {
     if (doSitio.has(`${gx},${gy}`)) continue;
     const tipo = terreno.tipos[terreno.codigos[gy*terreno.largura+gx]!];
-    const id = enfeiteNoTile(gx, gy, semente, tipo ?? '', vila, config);
+    const id = enfeiteNoTile(gx, gy, semente, tipo ?? '', vila, config, origem);
     if (id) resultado.push({ gx, gy, id });
   }
   return resultado;

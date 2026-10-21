@@ -18,6 +18,11 @@ import { hashDeTexto } from './hash';
  */
 function carregarMapa(raw: RawGameData): MapaData {
   const bruto = raw.mapa;
+  const origem = bruto.origemProcedural;
+  if (origem !== undefined && (origem === null || typeof origem !== 'object' || Array.isArray(origem) || !Number.isInteger(origem.gx) || !Number.isInteger(origem.gy)
+    || origem.gx < 0 || origem.gy < 0 || origem.gx >= bruto.largura || origem.gy >= bruto.altura)) {
+    throw new Error('loadGameData: origemProcedural inválida');
+  }
   const { largura, altura } = raw.terrain.mapaPadrao;
   if (bruto.largura !== largura || bruto.altura !== altura) {
     throw new Error(
@@ -58,6 +63,7 @@ function carregarMapa(raw: RawGameData): MapaData {
   }
   return {
     id: bruto.id, largura, altura, linhas: bruto.linhas, legenda,
+    ...(origem === undefined ? {} : { origemProcedural: { gx: origem.gx, gy: origem.gy } }),
     // F23 — o hash sai daqui, UMA vez, no carregamento: o save le este campo e
     // nunca recalcula. E do objeto ja parseado, nao do texto do arquivo, porque
     // e o objeto que `resolveJsonModule` entrega a `sim/` — a ordem das chaves e

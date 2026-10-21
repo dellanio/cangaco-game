@@ -87,11 +87,12 @@ describe('I-ARTE-TOCO-PINTADO — toco e retorno da muda', () => {
     // Cenario isolado: outras arvores removidas; chao limpo recebe cultura esgotada
     // para que o unico tile elegivel ao plantio seja o toco. Nenhuma regra normal muda.
     const salvo=JSON.parse(readFileSync('saves/teste-operador-vila-pronta.txt','utf8'));
-    for(const k of Object.keys(salvo.estado.recursos))if(salvo.estado.recursos[k].tipo==='tree'&&k!=='37,23')delete salvo.estado.recursos[k];
+    const gxAlvo=37+(gameData.mapa.origemProcedural?.gx??0),gyAlvo=23+(gameData.mapa.origemProcedural?.gy??0),key=`${gxAlvo},${gyAlvo}`;
+    for(const k of Object.keys(salvo.estado.recursos))if(salvo.estado.recursos[k].tipo==='tree'&&k!==key)delete salvo.estado.recursos[k];
     const lido=carregar(JSON.stringify(salvo)),chao=gameData.recursos.tipos.tree!.reposicao!.chaoLimpo!;
-    for(let gy=0;gy<128;gy++)for(let gx=0;gx<128;gx++){const k=gx+','+gy;if(chaoLimpoParaPlantio(lido,k,chao,LADO_DO_JOGADOR,gameData))salvo.estado.recursos[k]={tipo:'corn',quantidade:0};}
+    for(let gy=0;gy<gameData.mapa.altura;gy++)for(let gx=0;gx<gameData.mapa.largura;gx++){const k=gx+','+gy;if(chaoLimpoParaPlantio(lido,k,chao,LADO_DO_JOGADOR,gameData))salvo.estado.recursos[k]={tipo:'corn',quantidade:0};}
     const inicial=step(carregar(JSON.stringify(salvo)),[{type:'SetBuildingMode',predio:'woodcutters-1',modo:'cortar'},{type:'SetBuildingPaused',predio:'woodcutters-2',pausado:true}]);
-    let s=inicial;const key='37,23',rendimento=gameData.recursos.tipos.tree!.rendimentoPorTile!;let ultima=false;
+    let s=inicial;const rendimento=gameData.recursos.tipos.tree!.rendimentoPorTile!;let ultima=false;
     for(let i=0;i<6000;i++){s=step(s,[]);const r=s.recursos[key]!;if(r.quantidade===1&&arvoreNaTela(r.quantidade,rendimento,troncosACaminho(s,key)).tipo==='toco')ultima=true;if(r.quantidade===0)break;}
     expect(ultima).toBe(true);expect(s.recursos[key]!.quantidade).toBe(0);const esgotado=s;
     s=step(s,[{type:'SetBuildingMode',predio:'woodcutters-1',modo:'cortar_e_plantar'}]);const plantio=s;

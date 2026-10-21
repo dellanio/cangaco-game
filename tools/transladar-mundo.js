@@ -25,6 +25,9 @@ const { exportar } = require('./mapa-tiled.mjs');
 
 const RAIZ = path.resolve(__dirname, '..');
 const ARQ = {
+  serraOeste: path.join(RAIZ, 'data', 'serra-oeste-pintada-piloto.json'),
+  apoioSerra: path.join(RAIZ, 'data', 'apoio-geologico-serra-pintada.json'),
+  previaMinerais: path.join(RAIZ, 'data', 'previa-correcoes-pintadas.json'),
   economia: path.join(RAIZ, 'data', 'economy.json'),
   mapa: path.join(RAIZ, 'data', 'maps', 'sertao-128.json'),
   terreno: path.join(RAIZ, 'data', 'terrain.json'),
@@ -68,9 +71,31 @@ function transladarMapa(original, k) {
     ...m.linhas.map((l) => grama.repeat(k) + l),
   ];
   for (const r of Object.keys(m.recursos)) m.recursos[r] = m.recursos[r].map(([x, y]) => [x + k, y + k]);
+  if (k !== 0) m.origemProcedural = { gx: (original.origemProcedural?.gx ?? 0) + k, gy: (original.origemProcedural?.gy ?? 0) + k };
   m.largura = novo;
   m.altura = novo;
   return m;
+}
+
+/** Configurações geográficas acompanham o terreno; UV, hashes e tamanhos de arte ficam intactos. */
+function transladarRegiao(original, k) {
+  const deslocar = (v) => {
+    if (Array.isArray(v)) return v.map(deslocar);
+    if (v === null || typeof v !== 'object') return v;
+    return Object.fromEntries(Object.entries(v).map(([chave, valor]) => {
+      if ((chave === 'gx' || chave === 'gy') && typeof valor === 'number') return [chave, valor + k];
+      if ((chave === 'worldX' || chave === 'worldY') && typeof valor === 'number') return [chave, valor + k * original.referenceTilePx];
+      return [chave, deslocar(valor)];
+    }));
+  };
+  const result = deslocar(original);
+  if (original.mapWidth !== undefined) result.mapWidth = original.mapWidth + k;
+  if (original.mapHeight !== undefined) result.mapHeight = original.mapHeight + k;
+  if (result.baseline?.variantesSolo) result.baseline.variantesSolo = Object.fromEntries(
+    Object.entries(result.baseline.variantesSolo).map(([tile, valor]) => {
+      const [gx, gy] = tile.split(',').map(Number); return [`${gx + k},${gy + k}`, valor];
+    }));
+  return result;
 }
 
 /** Os tres textos transladados de +K. Pura: nao le nem escreve arquivo. */
@@ -107,7 +132,21 @@ function transladarTextos(originais, k) {
     const tiled = id.replace(/^campanha:/, 'tiled:');
     if (originais[tiled] !== undefined) fases[tiled] = JSON.stringify(exportar(fase));
   }
+  const regioes = {};
+  for (const id of ['serraOeste', 'apoioSerra']) if (originais[id] !== undefined) {
+    regioes[id] = JSON.stringify(transladarRegiao(JSON.parse(originais[id]), k));
+  }
+  if (originais.previaMinerais !== undefined) {
+    const cfg = transladarRegiao(JSON.parse(originais.previaMinerais), k);
+    const tilePx = JSON.parse(originais.terreno).tilePx;
+    const tile = (t) => { const [x, y] = t.split(',').map(Number); return `${x+k},${y+k}`; };
+    cfg.objects = cfg.objects.map(o => ({ ...o, x: o.x + k*tilePx, y: o.y + k*tilePx, depth: o.depth + k*tilePx,
+      ...(o.tile ? { tile: tile(o.tile) } : {}) }));
+    cfg.regions = Object.fromEntries(Object.entries(cfg.regions).map(([nome, tiles]) => [nome, tiles.map(tile)]));
+    regioes.previaMinerais = JSON.stringify(cfg);
+  }
   return {
+    ...regioes,
     economia: `${JSON.stringify(e, null, 2)}\n`, mapa: JSON.stringify(m), terreno,
     escaramuca: `${JSON.stringify(esc, null, 2)}\n`, ...fases,
   };
@@ -177,6 +216,6 @@ function main() {
   process.stdout.write(`${texto}\n`);
 }
 
-module.exports = { ARQ, transladarTextos, transladarMapa };
+module.exports = { ARQ, transladarTextos, transladarMapa, transladarRegiao };
 
 if (require.main === module) main();

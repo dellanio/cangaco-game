@@ -16,7 +16,7 @@ const ORDEM_DA_FASE = [
 const ORDEM_DO_LADO = ['lado', 'nome', 'estoque', 'predios', 'unidades'];
 const ORDEM_DO_PREDIO = ['id', 'gx', 'gy'];
 const ORDEM_DA_UNIDADE = ['tipo', 'quantidade', 'gx', 'gy'];
-const ORDEM_DO_MAPA = ['largura', 'altura', 'legenda', 'linhas', 'recursos'];
+const ORDEM_DO_MAPA = ['largura', 'altura', 'origemProcedural', 'legenda', 'linhas', 'recursos'];
 
 function ordenar(objeto, ordem) {
   const saida = {};

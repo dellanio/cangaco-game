@@ -46,9 +46,10 @@ describe('I-ARTE-ARVORE-DERRUBADA-PINTADA — quatro estagios registrados',()=>{
   // Fixture isola uma arvore madura para percorrer todos os estagios, sem mudar o mapa normal.
   // Comandos reais: cortar sem plantar; segunda cabana pausada evita duas coletas simultaneas.
   const salvo=JSON.parse(readFileSync('saves/teste-operador-vila-pronta.txt','utf8'));
-  for(const key of Object.keys(salvo.estado.recursos)){if(salvo.estado.recursos[key].tipo==='tree'&&key!=='37,23')delete salvo.estado.recursos[key];}
+  const gx=37+(gameData.mapa.origemProcedural?.gx??0),gy=23+(gameData.mapa.origemProcedural?.gy??0),alvo=`${gx},${gy}`;
+  for(const key of Object.keys(salvo.estado.recursos)){if(salvo.estado.recursos[key].tipo==='tree'&&key!==alvo)delete salvo.estado.recursos[key];}
   const inicial=step(carregar(JSON.stringify(salvo)),[{type:'SetBuildingMode',predio:'woodcutters-1',modo:'cortar'},{type:'SetBuildingPaused',predio:'woodcutters-2',pausado:true}]);let s=inicial,key:string|null=null;const vistos=new Set<string>(),marcos:unknown[]=[];
-  expect(especieColhivel(37,23,inicial.recursos['37,23']!,inicial.tick)).toBe(true);
+  expect(especieColhivel(gx,gy,inicial.recursos[alvo]!,inicial.tick)).toBe(true);
   const rendimento=gameData.recursos.tipos.tree!.rendimentoPorTile!;
   for(let i=0;i<6000;i++){s=step(s,[]);const u=s.unidades.porId['woodcutter-1'];if(key===null&&u){const a=arvoreQueCorta(s,u);if(a)key=`${a.gx},${a.gy}`;}if(key===null)continue;const r=s.recursos[key],q=r?.tipo==='tree'?r.quantidade:0,naTela=arvoreNaTela(q,rendimento,troncosACaminho(s,key));const estado=naTela.tipo==='caida'?'caida_'+naTela.troncos:naTela.tipo;if(!vistos.has(estado)){vistos.add(estado);marcos.push({tick:s.tick,key,q,estado});}if(q===0)break;}
   expect(key).not.toBeNull();expect(vistos.has('caida_3')).toBe(true);expect(vistos.has('caida_2')).toBe(true);expect(vistos.has('caida_1')).toBe(true);expect(vistos.has('toco')).toBe(true);expect(s.recursos[key!]?.quantidade??0).toBe(0);

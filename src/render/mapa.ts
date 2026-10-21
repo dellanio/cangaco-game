@@ -83,6 +83,7 @@ export const configDoMapa: ConfigDoMapa = criarConfigDoMapa();
  * agua.
  */
 export interface TerrenoDeRender {
+  readonly origemProcedural?: { readonly gx: number; readonly gy: number };
   /** Os tipos na ordem do codigo. Publicado porque o roteiro de screenshot
    *  conta por NOME, nao por indice. */
   readonly tipos: readonly TerrenoDeMapa[];
@@ -115,7 +116,8 @@ export function criarTerrenoDeRender(): TerrenoDeRender {
       codigos[gy * largura + gx] = tipo === null ? 0 : TERRENOS_DE_MAPA.indexOf(tipo);
     }
   }
-  return { tipos: TERRENOS_DE_MAPA, cores, codigos, largura, altura };
+  return { tipos: TERRENOS_DE_MAPA, cores, codigos, largura, altura,
+    ...(gameData.mapa.origemProcedural ? { origemProcedural: gameData.mapa.origemProcedural } : {}) };
 }
 
 export const terrenoDeRender: TerrenoDeRender = criarTerrenoDeRender();

@@ -60,7 +60,7 @@ describe('I-ARTE-APOIO-GEOLOGICO-SERRA — raster nativo e preservacao',()=>{
  });
  it('exige geometria real,solo vizinho correto e todos os assets antes de ativar',()=>{
   expect(suporteDoApoioValido(configDoMapa.idDoMapa,terrenoDeRender)).toBe(true);expect(suporteDoApoioValido('outra',terrenoDeRender)).toBe(false);
-  const codigos=new Uint8Array(terrenoDeRender.codigos);codigos[31*terrenoDeRender.largura+7]=terrenoDeRender.tipos.indexOf('agua');expect(suporteDoApoioValido(configDoMapa.idDoMapa,{...terrenoDeRender,codigos})).toBe(false);
+  const codigos=new Uint8Array(terrenoDeRender.codigos);codigos[cfg.geometria.gy*terrenoDeRender.largura+cfg.geometria.gx]=terrenoDeRender.tipos.indexOf('agua');expect(suporteDoApoioValido(configDoMapa.idDoMapa,{...terrenoDeRender,codigos})).toBe(false);
   expect(apoioDisponivel(true,64,()=>true)).toBe(true);expect(apoioDisponivel(false,64,()=>true)).toBe(false);expect(apoioDisponivel(true,32,()=>true)).toBe(false);
   for(const key of[cfg.saia.key,...cfg.materiais.map(m=>m.key)])expect(apoioDisponivel(true,64,k=>k!==key)).toBe(false);
  });

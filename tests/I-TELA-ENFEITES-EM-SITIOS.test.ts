@@ -14,7 +14,7 @@ const DE_GENTE = new Set(configDosEnfeites.sitios.arranjo.map((p) => p.id));
 
 describe('I-TELA-ENFEITES-EM-SITIOS', () => {
   it('poucos sitios, longe um do outro, o arranjo inteiro em chao fora da vila', () => {
-    const quantidade = Math.round(configDosEnfeites.sitios.quantidadePorArea * terreno.largura * terreno.altura);
+    const quantidade = Math.round(configDosEnfeites.sitios.quantidadePorArea * (terreno.largura-(terreno.origemProcedural?.gx??0)) * (terreno.altura-(terreno.origemProcedural?.gy??0)));
     expect(quantidade).toBe(3);
     expect(sitios.length).toBeGreaterThan(0);
     expect(sitios.length).toBeLessThanOrEqual(quantidade);

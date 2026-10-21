@@ -164,6 +164,8 @@ export type TerrenoDeMapa =
  * em cache — e `sim/mapa.ts`, a unica porta de leitura.
  */
 export interface MapaData {
+  /** Origem da grade procedural; ausente equivale a (0,0). Deslocar o mapa preserva seu conteúdo. */
+  readonly origemProcedural?: { readonly gx: number; readonly gy: number };
   readonly id: string;
   readonly largura: number;
   readonly altura: number;
