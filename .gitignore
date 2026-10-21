@@ -14,6 +14,7 @@ AGENT_STOP
 # --- Build e Execução (Vite / Node / TypeScript) ---
 node_modules/
 dist/
+dist-three/
 .vite/
 *.tsbuildinfo
 

@@ -26,7 +26,7 @@ const IMPORT_DO_LADO_DO_JOGADOR = {
 };
 
 export default tseslint.config(
-  { ignores: ['dist/**', 'server/dist/**', 'node_modules/**', 'test-output/**', 'screenshots/**', '.claude/**'] },
+  { ignores: ['dist/**', 'dist-three/**', 'server/dist/**', 'node_modules/**', 'test-output/**', 'screenshots/**', '.claude/**'] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {

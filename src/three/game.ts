@@ -22,9 +22,10 @@ import { proximoNivel } from '../render/zoom';
 import { cameraDoGrid, pontoDoCanvas, projetarTile } from './projecao';
 import './debug';
 import { normalizarModelo } from './modelo';
+import { legendaDaUnidade, deveAnimar } from './apresentacao';
 
 const files:Record<string,string>={serf:'serf--10-meshy--serf-walk.glb',woodcutter:'woodcutter--walk.glb',stonemason:'stonemason--walk.glb',woodcutters:'woodcutters--model-original.glb',quarry:'quarry--model-original.glb',tree:'arvore-otimizada--arvore-lod-16k.glb'};
-interface Visual {obj:T.Object3D; label:HTMLDivElement|null; mixer:T.AnimationMixer|null; action:T.AnimationAction|null; tipo:string}
+interface Visual {obj:T.Object3D; label:HTMLDivElement|null; mixer:T.AnimationMixer|null; action:T.AnimationAction|null; tipo:string; animationMs:number}
 export function iniciarJogo(ferramenta:Ferramenta,entrada:EntradaDoMapa,relogio:RelogioVisivel,navegacao:Navegacao,selecao:SelecaoMilitar,aoCarregar?:(n:number)=>void){
  const pai=document.getElementById('jogo')!;
  const renderer=new T.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
@@ -34,7 +35,7 @@ export function iniciarJogo(ferramenta:Ferramenta,entrada:EntradaDoMapa,relogio:
  const light=new T.DirectionalLight(0xffffff,3);light.position.set(centro.gx,30,centro.gy+16);light.target.position.set(centro.gx,0,centro.gy);scene.add(light,light.target);
  light.castShadow=true;light.shadow.mapSize.set(1024,1024);light.shadow.camera.left=-20;light.shadow.camera.right=20;light.shadow.camera.top=20;light.shadow.camera.bottom=-20;light.shadow.camera.far=100;light.shadow.bias=-0.001;
  const debug=publicarEstadoDebug(relogio);
- const perf=window.__migRender={calls:0,triangles:0,frames:0,frameMs:[] as number[],modelos:0,erros:[] as string[]};
+ const perf:NonNullable<Window['__migRender']>=window.__migRender={calls:0,triangles:0,frames:0,frameMs:[] as number[],modelos:0,erros:[] as string[]};
  const areia=new T.MeshStandardMaterial({color:0xbcb29a,roughness:1}), box=new T.BoxGeometry(1,1,1), plano=new T.PlaneGeometry(1,1);plano.rotateX(-Math.PI/2);
  const dummy=new T.Object3D(),color=new T.Color();
  const ground=new T.InstancedMesh(plano,new T.MeshStandardMaterial({roughness:1}),mapa.largura*mapa.altura);ground.receiveShadow=true;scene.add(ground);
@@ -51,6 +52,8 @@ export function iniciarJogo(ferramenta:Ferramenta,entrada:EntradaDoMapa,relogio:
  function resetCamera(){camera=cameraDoGrid(w,h,centro,zoom);light.position.set(centro.gx,30,centro.gy+16);light.target.position.set(centro.gx,0,centro.gy);}
  function resize(){w=pai.clientWidth;h=pai.clientHeight;renderer.setSize(w,h);resetCamera();}new ResizeObserver(resize).observe(pai);resize();
  const canvas=renderer.domElement;
+ perf.projetar=(t:{gx:number;gy:number})=>{const p=projetarTile(camera,t,w,h),r=canvas.getBoundingClientRect();return{x:p.x+r.left,y:p.y+r.top};};
+ perf.centrar=(t:{gx:number;gy:number})=>{centro.gx=t.gx;centro.gy=t.gy;resetCamera();};
  function hit(e:PointerEvent|WheelEvent){const r=canvas.getBoundingClientRect();return pontoDoCanvas(camera,e.clientX-r.left,e.clientY-r.top,w,h);}
  function point(p:{gx:number;gy:number}){return {x:p.gx*mapa.tilePx,y:p.gy*mapa.tilePx};}
  function tile(p:{gx:number;gy:number}){return {gx:Math.floor(p.gx),gy:Math.floor(p.gy)};}
@@ -70,7 +73,7 @@ export function iniciarJogo(ferramenta:Ferramenta,entrada:EntradaDoMapa,relogio:
    obj=normalizarModelo(obj,unit?0.85:2.6,unit);
    if(unit&&asset.animations[0]){mixer=new T.AnimationMixer(obj);action=mixer.clipAction(asset.animations[0]);action.play();action.paused=true;}
   }else{obj=new T.Group();const m=new T.Mesh(box,areia);m.scale.set(unit?0.35:1,unit?0.75:1,unit?0.35:1);m.position.y=m.scale.y/2;obj.add(m);}
-  scene.add(obj);return {obj,label:asset?null:label(`sem asset 3D: ${tipo}`),mixer,action,tipo};
+  scene.add(obj);return {obj,label:label(asset?tipo:`sem asset 3D: ${tipo}`),mixer,action,tipo,animationMs:0};
  }
  function remove(v:Visual){scene.remove(v.obj);v.label?.remove();v.mixer?.stopAllAction();}
  const loader=new GLTFLoader();
@@ -98,10 +101,15 @@ export function iniciarJogo(ferramenta:Ferramenta,entrada:EntradaDoMapa,relogio:
  }
  function placeLabel(v:Visual){if(!v.label)return;const p=v.obj.position.clone();p.y+=1.1;p.project(camera);v.label.hidden=!v.obj.visible||Math.abs(p.x)>1||Math.abs(p.y)>1;v.label.style.left=`${(p.x+1)*w/2}px`;v.label.style.top=`${(1-p.y)*h/2}px`;}
  function frame(now:number){const start=performance.now(),dt=previous?Math.min(now-previous,100):0;previous=now;const move=navegacao.avancar(dt);if(move.dx||move.dy){centro.gx+=move.dx/64;centro.gy+=move.dy/64;resetCamera();}
-  projected.clear();rings.count=0;window.__migRender!.bounds=Object.fromEntries([...units].slice(0,6).map(([id,v])=>[id,new T.Box3().setFromObject(v.obj).getSize(new T.Vector3()).toArray()]));
+  projected.clear();rings.count=0;let shadowUnits=0;
   if(current){for(const [id,v]of units){const u=current.unidades.porId[id];if(!u)continue;const p=posicaoDaUnidade(current,u),a=memory.observar(id,current.tick,p),q=interpolarPosicao(a,p,relogio.alfa(),1),offset=deslocamentoDaUnidade(id,1,1);v.obj.position.set(q.gx+0.5+offset.x,0,q.gy+0.5+offset.y);v.obj.visible=!hidden.has(id);const path=u.fsmData.caminho?.[0];if(path)v.obj.rotation.y=Math.atan2(path.gx-u.gx,path.gy-u.gy);if(v.action){v.action.paused=!path;if(!path)v.action.time=0;}
     const screen=projetarTile(camera,{gx:v.obj.position.x-0.5,gy:v.obj.position.z-0.5},w,h);const onscreen=screen.x>-64&&screen.x<w+64&&screen.y>-64&&screen.y<h+64;
-    if(v.mixer&&onscreen)v.mixer.update((relogio.pausado?0:dt)/1000);
+    v.animationMs+=relogio.pausado?0:dt;
+    const distante=Math.hypot(q.gx-centro.gx,q.gy-centro.gy)>12;
+    if(v.mixer&&deveAnimar(v.animationMs,onscreen,distante)){v.mixer.update(v.animationMs/1000);v.animationMs=0;}
+    if(!onscreen)v.animationMs=0;
+    const cast=v.obj.visible&&onscreen&&shadowUnits++<32;v.obj.traverse(o=>{if(o instanceof T.Mesh)o.castShadow=cast;});
+    if(v.label){v.label.textContent=legendaDaUnidade(u,cache.has(u.tipo));v.label.style.display=cache.has(u.tipo)&&!u.fsmData.carga&&!selecao.ids.includes(id)?'none':'';}
     if(v.obj.visible)projected.set(id,{x:v.obj.position.x*64,y:v.obj.position.z*64});
     if(v.obj.visible&&selecao.ids.includes(id)){dummy.position.set(v.obj.position.x,0.04,v.obj.position.z);dummy.scale.set(1,1,1);dummy.updateMatrix();rings.setMatrixAt(rings.count++,dummy.matrix);}placeLabel(v);
    }for(const v of buildings.values())placeLabel(v);
