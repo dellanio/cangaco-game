@@ -1,3 +1,4 @@
+import { especieDoTile } from '../src/render/vento';
 import { expect, test } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -30,6 +31,7 @@ test('todas as plantas conservam espécie e secagem; controle sem origem detecta
     const recurso={tipo:'tree'};
     expect(especieNoTile(gx,gy,recurso,original)).toBe(especies.lista[hashDaEspecie(gx-origem.gx,gy-origem.gy)%especies.lista.length]);
     expect(especieNoTile(gx+k,gy+k,recurso,deslocado)).toBe(especieNoTile(gx,gy,recurso,original));
+    expect(especieDoTile(especies.lista,gx+k,gy+k,deslocado.mapa.origemProcedural)).toBe(especieNoTile(gx+k,gy+k,recurso,deslocado));
     if(especieNoTile(gx+k,gy+k,recurso,errado)!==especieNoTile(gx,gy,recurso,original))diferentes++;
     for(const tick of [0,4000,35000,100000])expect(secaNoTick(gx+k,gy+k,'tree',tick,deslocado)).toBe(secaNoTick(gx,gy,'tree',tick,original));
   }

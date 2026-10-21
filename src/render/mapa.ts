@@ -29,6 +29,7 @@ import type { DadosDaCamera } from '../input/navegacao';
 import type { CoresDaNevoa } from './nevoa';
 
 export interface ConfigDoMapa {
+  readonly origemProcedural?: { readonly gx: number; readonly gy: number };
   readonly tilePx: number;
   /** I-TERRENO-FASE-8-MAPA-MAIOR / D-TELA-LUZ-RELEVO: o id do mapa da pagina (o do sertao, ou o da fase). */
   readonly idDoMapa: string;
@@ -53,6 +54,7 @@ export function criarConfigDoMapa(): ConfigDoMapa {
   // F-TELA-NEVOA: bloco so de render, lido do arquivo como o tema; a sim nao o carrega
   const { nevoa } = dadosDoTerreno;
   return {
+    ...(gameData.mapa.origemProcedural ? { origemProcedural: gameData.mapa.origemProcedural } : {}),
     tilePx,
     idDoMapa: gameData.mapa.id,
     largura: mapaPadrao.largura,

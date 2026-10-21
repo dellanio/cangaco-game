@@ -2504,7 +2504,7 @@ export class WorldScene extends Phaser.Scene {
     const recurso = this.ponte.atual?.recursos[chave];
     const daSim = recurso === undefined ? null : especieNoTile(gx, gy, recurso);
     const chaveDaSim = daSim === null ? null : chaveDeTextura('vegetacao', desenho.entrada.id, daSim);
-    const normal = chaveDaSim !== null && this.textures.exists(chaveDaSim) ? chaveDaSim : especieDoTile(estados, gx, gy);
+    const normal = chaveDaSim !== null && this.textures.exists(chaveDaSim) ? chaveDaSim : especieDoTile(estados, gx, gy, configDoMapa.origemProcedural);
     return desenho.entrada.id === 'tree'
       ? texturaDaCaatinga(normal, gx, gy, this.degrauSazonal, (textura) => this.textures.exists(textura))
       : normal;

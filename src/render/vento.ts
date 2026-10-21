@@ -66,8 +66,9 @@ export function faseDoTile(gx: number, gy: number): number {
 }
 
 /** Sorteia entre as chaves de textura carregadas, devolvendo o retorno literal da cena. */
-export function especieDoTile(especiesCarregadas: readonly string[], gx: number, gy: number): string {
-  const hash = (Math.imul(gx + 1, 73_856_093) ^ Math.imul(gy + 1, 19_349_663)) >>> 0;
+export function especieDoTile(especiesCarregadas: readonly string[], gx: number, gy: number,
+  origem: { readonly gx: number; readonly gy: number } = { gx: 0, gy: 0 }): string {
+  const hash = (Math.imul(gx - origem.gx + 1, 73_856_093) ^ Math.imul(gy - origem.gy + 1, 19_349_663)) >>> 0;
   return especiesCarregadas[hash % especiesCarregadas.length] ?? 'vegetacao:tree:presente';
 }
 /** A amplitude so diminui: a fracao da especie continua sendo um teto absoluto. */

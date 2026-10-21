@@ -19,7 +19,7 @@ describe('I-TELA-ENFEITES-NO-MAPA', () => {
     for (const tipo of ['agua','rocha','montanha','campoArado']) expect(enfeiteNoTile(100,100,sementeDoMapa,tipo,centroDaVilaInicial,cheia)).toBeNull();
     expect(enfeiteNoTile(centroDaVilaInicial.gx,centroDaVilaInicial.gy,sementeDoMapa,'grama',centroDaVilaInicial,cheia)).toBeNull();
     let elegiveis = 0;
-    for (let gy=0;gy<terreno.altura;gy++) for(let gx=0;gx<terreno.largura;gx++) if(enfeiteNoTile(gx,gy,sementeDoMapa,terreno.tipos[terreno.codigos[gy*terreno.largura+gx]!]!,centroDaVilaInicial,cheia)) elegiveis++;
+    for (let gy=terreno.origemProcedural?.gy??0;gy<terreno.altura;gy++) for(let gx=terreno.origemProcedural?.gx??0;gx<terreno.largura;gx++) if(enfeiteNoTile(gx,gy,sementeDoMapa,terreno.tipos[terreno.codigos[gy*terreno.largura+gx]!]!,centroDaVilaInicial,cheia)) elegiveis++;
     const avulsos = candidatos.filter(e => e.id in configDosEnfeites.avulsos.pesos).length;
     const densidade = avulsos/elegiveis;
     expect(densidade).toBeGreaterThanOrEqual(configDosEnfeites.avulsos.densidade*0.8);

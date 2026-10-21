@@ -1,3 +1,4 @@
+import { gameData } from '../src/sim/data';
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -61,7 +62,7 @@ describe('I-TELA-COBERTURA-SERRA-PINTADA — cobertura do corpo isolado', () => 
     const r = auditarCobertura(img, cfg.tiles, { ...cfg.body, tilePx: cfg.referenceTilePx }, 128);
     expect(r.totalTiles).toBe(39);
     expect(r.centrosCobertos).toBe(28);
-    expect(r.centrosDescobertos).toEqual([[8,32],[12,32],[8,33],[12,33],[8,34],[8,35],[8,37],[8,38],[9,38],[12,38],[13,38]]);
+    expect(r.centrosDescobertos).toEqual([[8,32],[12,32],[8,33],[12,33],[8,34],[8,35],[8,37],[8,38],[9,38],[12,38],[13,38]].map(([gx,gy])=>[gx!+(gameData.mapa.origemProcedural?.gx??0),gy!+(gameData.mapa.origemProcedural?.gy??0)]));
     expect(() => exigirCentrosCobertos(r)).toThrow('11/39 centros');
     expect(auditarCobertura(img, cfg.tiles, { ...cfg.body, tilePx: cfg.referenceTilePx }, 128)).toEqual(r);
     expect(hash(img.data)).toBe(antes);

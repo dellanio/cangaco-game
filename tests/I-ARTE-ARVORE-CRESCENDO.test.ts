@@ -94,7 +94,7 @@ describe('I-ARTE-ARVORE-CRESCENDO', () => {
   it('replanta um juazeiro pelo step para o roteiro, sem modificar a sim', () => {
     const { s: inicial, tiles } = mataCurta(gameData, gameData.mapa.recursos.tree?.length ?? 0);
     const especies = especiesDaVegetacao(Object.keys(estados));
-    const alvo = tiles.find(k => { const { gx, gy } = tileDeChave(k); return especieDoTile(especies, gx, gy) === 'presente'; });
+    const alvo = tiles.find(k => { const { gx, gy } = tileDeChave(k); return especieDoTile(especies, gx, gy, gameData.mapa.origemProcedural) === 'presente'; });
     if (!alvo) throw new Error('Fixture sem juazeiro ao alcance');
     let s = { ...inicial, recursos: Object.fromEntries(Object.entries(inicial.recursos)
       .filter(([k, r]) => r.tipo !== 'tree' || !tiles.includes(k) || k === alvo)) };

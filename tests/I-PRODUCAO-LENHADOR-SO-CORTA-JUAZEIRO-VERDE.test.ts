@@ -39,7 +39,7 @@ describe('I-PRODUCAO-LENHADOR-SO-CORTA-JUAZEIRO-VERDE', () => {
     expect(tiles.length).toBeGreaterThan(100);
     for (const k of tiles) {
       const { gx, gy } = tileDeChave(k);
-      expect(chaveDeTextura('vegetacao', 'tree', especieNoTile(gx, gy, { tipo: 'tree' }) ?? ''), k).toBe(especieDoTile(chaves, gx, gy));
+      expect(chaveDeTextura('vegetacao', 'tree', especieNoTile(gx, gy, { tipo: 'tree' }) ?? ''), k).toBe(especieDoTile(chaves, gx, gy, gameData.mapa.origemProcedural));
       expect(especieNoTile(gx, gy, { tipo: 'tree', semeadoEm: 5 })).toBe('presente');
     }
   });
