@@ -29,7 +29,7 @@
         2048,
         768
       ],
-      "status": "unverified-motion-awaiting-visual-review",
+      "status": "rejected-by-operator",
       "reason": "Transparência e identidade aptas após composição correta. F1/F5 diferentes; oposição anatômicaF3/F7 e fechamento não confirmados pelo revisor.",
       "improvements": "células separadas, cinzel pontudo, identidade/capacete/ferramentas preservados, braços diferentes"
     }
@@ -61,5 +61,10 @@
     "footline": 276,
     "displayScale": 0.5
   },
-  "reviewCorrection": "Revisor retirou reprovação por fundo e duplicação integral do meiopasso; mantém falta de comprovação de oposição anatômica e fechamento."
+  "reviewCorrection": "Revisor retirou reprovação por fundo e duplicação integral do meiopasso; mantém falta de comprovação de oposição anatômica e fechamento.",
+  "operatorFeedback": {
+    "statement": "Ainda não ficou fluído, tente novamente",
+    "date": "2026-10-21",
+    "reason": "fluidez insuficiente"
+  }
 }
