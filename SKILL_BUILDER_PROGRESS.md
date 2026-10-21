@@ -192,3 +192,7 @@ Exec1ef64e76-414b-4161-9bfb-4e864115d7d4,SHA986d229c9e1d1a776bf76b87272077132aec
 
 ### Pedreiro ofício — expansão reprovada, somenteL6 apto àprévia
 Exec6a42e3b1-fc80-48d6-9fa9-471420c7ab19,SHAd8da01fda80b1c7f323ac7dc5ddbb433c6c4f409ca9de9dd55c52491dfad46a8,fontebasecapacete+pilotoL6,prompt/PNG externos trabalhar-outros-rumos-2. Principalerevisorabriram24poses:S4viraSEecinzelmudaalvo;SE4/5viramE;NE/N4/5tambémmudamorientaçãoeferramentareapareceemoutroalvo. Ocultaçãonãoprovaestabilidade.Nãoderivar/integrar4linhas. Ofício2/2chamadas(total5/8);semterceira/correçãodessaexpansão. PreservarL6apto e fallbackoutrasvistas;baserepouso5vistasapta,nãociclo5vistas. PróximoLenhadorandar8comguia técnico própriodepernas e identidadeverdeS/SE.Osguiasforamrevisadossócomoinstrução,nãoprovaanatomia/nãopixelsfinais.
+
+
+## 2026-10-21 — Lenhador caminhada8 tentativa1/2 reprovada
+Fonte externa ciclos-oito-20261021/woodcutter/andar-l-piloto-1.png; prompt/hash/revisão no JSON ao lado. Ferramenta nativa exec-b8560baa-eabe-46af-bdb3-9f89c6ed8e00. Revisão independente /root/revisao_ciclos_oito: fundo pintado com vinheta, câmera SE em vez de L, F1/F5 mesma perna dominante e F3/F7 sem passagem. Não integrar. Total6 chamadas; Lenhador andar1/2, correção única restante. Próximo: corrigir transparência/câmera/alternância com guia; nenhuma expansão se falhar.
