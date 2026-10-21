@@ -47,7 +47,11 @@ src/
     jobs.ts         JobBoard: criação, claim, release, reserva
     units/          FSMs por tipo de unidade
     rng.ts          RNG semeado (mulberry32 ou xorshift)
-  render/         Phaser. Lê o estado, desenha. Não decide nada.
+  render/         Phaser padrão. Lê o estado, desenha. Não decide nada.
+  three/          adaptador Three.js opt-in, sem estado autoritativo; lê a mesma sim.
+                  three.html + vite.three.config.mts -> dist-three/.
+                  UI DOM/input existentes reaproveitados; testes, assets copiados
+                  e configuração auditados. src/sim e data permanecem intocados.
     scenes/
     grid.ts         conversão grid <-> tela, depth sorting
   ui/             HUD, menus, painéis. Emite comandos, não muta estado.
@@ -71,6 +75,9 @@ Nunca o inverso. Render e UI jamais escrevem em `GameState`.
   ortogonal**, como no jogo original: use o tilemap ortogonal da API de Tilemap.
   Não instale plugins isométricos e não use tiles em losango. A arte é desenhada
   em ângulo; o grid por baixo é quadrado.
+- Three.js apenas em `src/three/**`, opt-in via `three.html` e build separado
+  `vite.three.config.mts` → `dist-three/`, com câmera ortográfica sobre o mesmo
+  grid. Phaser segue padrão; testes, assets copiados e config são auditados.
 - Vitest para testes.
 - Playwright para screenshot e verificação visual.
 - Sem framework de UI pesado. HTML/CSS sobre o canvas resolve o HUD.
