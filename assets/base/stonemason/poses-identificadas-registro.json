@@ -1,0 +1,67 @@
+{
+  "id": "stonemason",
+  "round": "pedreiro-poses-identificadas-20261021",
+  "acceptance": "ecf29952",
+  "userRequest": "Ainda não ficou fluído, tente novamente",
+  "budget": 2,
+  "nativeCalls": 2,
+  "stage": "colored diagnostic motion study only",
+  "finalPaintGenerated": false,
+  "runtimeIntegrated": false,
+  "visualApproval": false,
+  "externalDirectory": "D:/projetos-pessoal/cangaco-game-candidatos/arte/pedreiro-poses-identificadas-20261021/stonemason",
+  "attempts": [
+    {
+      "call": 1,
+      "exec": "b257fcc8-3dfb-49fd-a119-42980a57365c",
+      "sha256": "5f3ba2225f192db5de4a761595f4ab8b50bc8023c7a16f896ce02479c9ecc3bb",
+      "size": [
+        1448,
+        1086
+      ],
+      "result": "not cleared for final painting",
+      "observed": "legs identifiable; F4/F8 anticipate extended contact; passages too high"
+    },
+    {
+      "call": 2,
+      "exec": "136dcf0f-1cd4-4606-9b82-f55b687671e3",
+      "sha256": "bc0250accb794300934feafd4a2465a09bde4a8beea46cd37d17088b3d816bcb",
+      "size": [
+        1586,
+        992
+      ],
+      "result": "not cleared for final painting",
+      "observed": "F4 support/free-foot separation improved; F8 and symmetry of passages still not demonstrated fluid by independent review"
+    }
+  ],
+  "reviewer": "revisao_ciclos_oito",
+  "proxy": {
+    "file": "apoio-cor-proxy.json",
+    "clearanceF4Px": 21,
+    "clearanceF8Px": 5,
+    "meaning": "2D lower colored-pixel proxy only, excludes dark contours; not material contact"
+  },
+  "derivation": {
+    "bytes": 284552,
+    "frameSize": [
+      192,
+      320
+    ],
+    "scale": 0.5054945054945055,
+    "footline": 276,
+    "mode": "full intact rectangular crops, uniform reduction and rigid registration; per-frame west mirror, no invented poses"
+  },
+  "gifs": {
+    "east": "D:/projetos-pessoal/cangaco-game-candidatos/arte/pedreiro-poses-identificadas-20261021/stonemason/estudo-gifs/pedreiro-l.gif",
+    "west": "D:/projetos-pessoal/cangaco-game-candidatos/arte/pedreiro-poses-identificadas-20261021/stonemason/estudo-gifs/pedreiro-o.gif",
+    "size": [
+      288,
+      352
+    ],
+    "frames": 8,
+    "seconds": 0.8,
+    "fps": 10,
+    "note": "temporary cyan/orange leg markers are diagnostic only, never game assets"
+  },
+  "status": "budget exhausted at motion-study stage; final artwork and game integration incomplete"
+}
