@@ -6,20 +6,23 @@ const { spawn } = require('node:child_process');
 const { setTimeout: delay } = require('node:timers/promises');
 const OUT = path.resolve('../40-verificacao/migracao/fix-m1');
 const PORT = 5226;
+const production = process.argv.includes('--production');
 (async () => {
  const { chromium } = await import('@playwright/test');
  fs.mkdirSync(OUT, { recursive: true });
- const server = spawn(process.execPath, ['node_modules/vite/bin/vite.js', '--host', '127.0.0.1', '--port', String(PORT), '--strictPort']);
+ const server = production
+  ? spawn('python3', ['-m', 'http.server', String(PORT), '--bind', '127.0.0.1', '--directory', '.'])
+  : spawn(process.execPath, ['node_modules/vite/bin/vite.js', '--host', '127.0.0.1', '--port', String(PORT), '--strictPort']);
  let browser;
  const errors = [];
  const report = {};
  try {
   for (let i = 0; i < 100; i++) {
-   try { if ((await globalThis.fetch(`http://127.0.0.1:${PORT}/three.html`)).ok) break; } catch { /* wait for own server */ }
+   try { if ((await globalThis.fetch(`http://127.0.0.1:${PORT}/${production ? 'dist-three/three.html' : 'three.html'}`)).ok) break; } catch { /* wait for own server */ }
    await delay(100);
   }
   browser = await chromium.launch({ args: ['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader'] });
-  if (!process.argv.includes('--help-only')) {
+  if (!production && !process.argv.includes('--help-only')) {
    const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
    await page.goto(`http://127.0.0.1:${PORT}/three.html?menu&pausado`);
    report.scale = await page.evaluate(async () => {
@@ -70,7 +73,8 @@ const PORT = 5226;
    for (const engine of ['phaser', 'three']) {
     const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
     page.on('pageerror', e => errors.push(e.message));
-    await page.goto(`http://127.0.0.1:${PORT}/` + (engine === 'three' ? 'three.html' : '') + '?menu&pausado');
+    const entry = production ? (engine === 'three' ? 'dist-three/three.html' : 'dist/') : (engine === 'three' ? 'three.html' : '');
+    await page.goto(`http://127.0.0.1:${PORT}/` + entry + '?menu&pausado');
     await page.locator('[data-acao="novo"]').click();
     await page.locator('[data-acao="escaramuca"]').click();
     await page.locator('[data-tela="configurar"] [data-acao="comecar"]').click();
@@ -78,7 +82,7 @@ const PORT = 5226;
     if (engine === 'three') await page.waitForFunction(() => globalThis.window.__migRender?.modelos === 6, null, { timeout: 120000 });
     // Exact same world scroll, zoom and viewport for before/after and both engines.
     await page.evaluate(() => globalThis.window.__cangaco.fixarCamera({ scrollX: 1522, scrollY: 1566 }));
-    await page.screenshot({ path: path.join(OUT, `${engine}-village.png`) });
+    if (!process.argv.includes('--no-screenshots')) await page.screenshot({ path: path.join(OUT, `${engine}-village.png`) });
     await page.keyboard.press('h');
     const tab = page.locator('[data-aba-da-ajuda="cadeias"]');
     await tab.waitFor({ state: 'visible' });
@@ -88,7 +92,7 @@ const PORT = 5226;
     });
     await page.mouse.click(info.x, info.y);
     info.selected = await tab.getAttribute('aria-selected');info.engine = engine;rows.push(info);
-    await page.screenshot({ path: path.join(OUT, `${engine}-help.png`) });
+    if (!process.argv.includes('--no-screenshots')) await page.screenshot({ path: path.join(OUT, `${engine}-help.png`) });
     fs.writeFileSync(path.join(OUT, 'help.json'), JSON.stringify(rows, null, 2));
     assert.equal(info.hit, 'cadeias', `${engine}: hit routing`);
     assert.equal(info.selected, 'true', `${engine}: real mouse click must select Cadeias`);
