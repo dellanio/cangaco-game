@@ -180,3 +180,7 @@ Revisão retificada antes de outra geração:1983x793,bboxalfa128[32,69,1964,729
 
 ### Pedreiro andarL8 — piloto1 reprovado
 Exec43d941c6-3979-4f7f-b915-6b85ae5bf185,SHA3e13232eaa419e8fc119c661eb70baf115bda221dd1f7a992e0cbd2a7b537299,fontebase-capacete-1;PNG/prompt/registroexternos andar-l-piloto-1. Principal/revisorabertos:duaslinhasrepetemmesmomeiopasso,1/5mesmapernadominante,3/7chutessem passagem;vistaSEemvezL. Reprovado,nenhuma integração. AndarPedreiro1/2,total2/8. ÚnicachamadarestanteserácorreçãopilotoL8comrecorterígidoE,semexpansãosepilotonãopassar. Base5aptaestática;work/Lenhadoraindazero.
+
+
+### Pedreiro andarL8 — encerrado2/2 sem integração
+Únicacorreçãoexec-034f54d7-ff22-4d58-b2d7-172ae88183a2,SHAe383e874b47829129364c0d1f0fbf5a5aadb5aa7786647d844afbf6c794cc639,prompt/fonte/PNGexternos andar-l-piloto-2. Principal/revisorabertos:perfilE melhorou,masF1/F5mesmapernaàfrente,F3/F7sem passagem,F4/F8semcontatooposto. Segunda reprovação;orçamento andarPedreiro2/2esgotado,semterceira/expansão/integração. Caminhadaatualficaemfallback.Novofício/basePedreiroeandarLenhadorcontinuamindependentes.Total3/8chamadas,zeroSpriteCook,custo não informado. Roteiroda página corrigida saiu0/8capturas,comSerfatual4quadros64x96 confirmado. Próximo gerar ofícioE6,antesdeexpandir.
