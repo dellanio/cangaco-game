@@ -1,0 +1,62 @@
+{
+  "id": "pikeman",
+  "item": "I-ARTE-FERRAO-UNIFORME-BRANCO",
+  "aceite": "fc8cf45a",
+  "estado": "candidata frontal de identidade branca;depende de homologacao",
+  "referencia": {
+    "id": "pikeman",
+    "input": "D:/projetos-pessoal/cangaco-game-candidatos/arte/2026-10-piloto-pintado/identidades-ferrao-20261018/pikeman/original-1.png",
+    "sha256": "85c87622e274ed12359b2ef90bb917d468052f3aa30151385eb472b1881c3ae0",
+    "box": [
+      0,
+      0,
+      450,
+      724
+    ],
+    "padding": [
+      177,
+      80
+    ],
+    "scale": 1,
+    "output": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/uniformes-brancos/pikeman/referencia-frontal.png",
+    "outputSha256": "6da99e6b2014699a1852d6a9d49200b5984883096aae762a13d67b731ba77029",
+    "estado": "recorte integral frontal proprio;nenhuma pintura ou anatomia criada"
+  },
+  "fonte": {
+    "geracao": "exec-47285878-a9dc-4c8d-b609-4b022aaeb9d9",
+    "arquivo": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/uniformes-brancos/pikeman/candidata-1.png",
+    "sha256": "f088c58da2dedc2c5bed12f95bda09edc81117f3006efa402fe840880bd72da7",
+    "bytes": 892466,
+    "dimensoes": [
+      1254,
+      1254
+    ],
+    "prompt": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/uniformes-brancos/pikeman/prompt-1.txt"
+  },
+  "chamadas": {
+    "image_gen": 1,
+    "SpriteCook": 0,
+    "teto": 2,
+    "custoMonetario": "nao informado"
+  },
+  "auditoria": {
+    "corpos": 1,
+    "componentesSecundarios": 0,
+    "arquivo": "D:/projetos-pessoal/cangaco-game-candidatos/arte/unidades16-20261020/uniformes-brancos/pikeman/auditoria-1.json"
+  },
+  "parecer": "Revisor independente:apta somente a apresentacao visual. Branco cru predomina tronco/mangas/calca,próprios rosto/cabelo/barba/porte/pose/ombreiras-botas castanhas/vermelho/remendo quadrado costurado preservados. Haste madeira/ponta/colar/ferragem inferior metal inteiros,mão direita mantém empunhadura. Semchapeu/armaextra/medieval. Ressalva:cor branca comum reduz distinção proteção/camisa;bordas/costuras/painéis/ombreiras comunicam gibão no master;remendo mais próximo da cor do tronco conserva leitura por costura. Precisa revisão no tamanho de consumo. Semnitidez/runtime/ciclo/homologacao.\r\n",
+  "andar16": false,
+  "acoes16": false,
+  "caminhadaAnterior": "encerrada2/2;nao reaberta por cor",
+  "padraoPreservado": true,
+  "atlasNovo": null,
+  "atlasLegadoBytes": 331735,
+  "distUltimoBuildBytes": 58815147,
+  "pendencias": [
+    "homologacao visual do operador",
+    "outras vistas e todas as acoes",
+    "ciclo16 segue reprovado;sem nova tentativa",
+    "derivados>=2xlinear direto do master;render deve compensar densidade",
+    "nitidez/escala/zooms0.5/1/2,capturasURLnormal5vistas/transicoes"
+  ]
+}
