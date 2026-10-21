@@ -4,7 +4,7 @@
  * de verdade, num repositorio falso com um remoto bare, sem tocar o `.verify-ok` real.
  */
 import { afterEach, describe, expect, it } from 'vitest';
-import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { chmodSync, copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
@@ -22,6 +22,13 @@ const dirs: string[] = [];
 afterEach(() => { for (const d of dirs.splice(0)) rmSync(d, { recursive: true, force: true }); });
 
 describe('o portao do push', () => {
+  it('cria explicitamente a raiz dos fixtures executaveis antes de mkdtemp', () => {
+    const fonte = readFileSync(join(RAIZ, 'tests', 'PORTOES-pre-push.test.ts'), 'utf8').replace(/\r\n/g, '\n');
+    for (const prefixo of ['zz-rapido-push-', 'zz-pre-push-']) {
+      const chamada = `const base = mkdtempSync(join(RAIZ, 'test-output', '${prefixo}'));`;
+      expect(fonte).toContain(`mkdirSync(join(RAIZ, 'test-output'), { recursive: true });\n    ${chamada}`);
+    }
+  });
   it('verify-rapido-dado-lido: leitores por tabela, sem retirar arquivos do related', () => {
     const fontes = {
       'tests/F-SPR-carregamento.test.ts': "readFileSync('assets/manifest.json')",
@@ -125,7 +132,8 @@ describe('o portao do push', () => {
   });
 
   it('verify-rapido-no-push, aceite 2: o rapido com a arvore limpa testa os commits que nao subiram, e o push passa com o selo', () => {
-    const base = mkdtempSync(join(tmpdir(), 'zz-rapido-push-'));
+    mkdirSync(join(RAIZ, 'test-output'), { recursive: true });
+    const base = mkdtempSync(join(RAIZ, 'test-output', 'zz-rapido-push-'));
     dirs.push(base);
     const remoto = join(base, 'remoto.git');
     const repo = join(base, 'repo');
@@ -134,7 +142,9 @@ describe('o portao do push', () => {
     expect(git(base, 'init', '-q', '-b', 'main', repo).status).toBe(0);
     mkdirSync(join(repo, '.githooks'));
     mkdirSync(join(repo, 'tools'));
-    copyFileSync(join(RAIZ, '.githooks', 'pre-push'), join(repo, '.githooks', 'pre-push'));
+    // Fixture executavel no clone (tmpdir pode ser noexec); fonte Windows pode vir em CRLF.
+    writeFileSync(join(repo, '.githooks', 'pre-push'), readFileSync(join(RAIZ, '.githooks', 'pre-push'), 'utf8').split(String.fromCharCode(13)).join(''));
+    chmodSync(join(repo, '.githooks', 'pre-push'), 0o755);
     for (const f of ['pre-push-hook.js', 'pre-push-regra.js']) copyFileSync(join(RAIZ, 'tools', f), join(repo, 'tools', f));
     // as tres etapas nao fazem nada; o vitest e falso: grava os arquivos que recebeu e um relatorio
     writeFileSync(join(repo, 'package.json'), JSON.stringify({
@@ -193,7 +203,8 @@ describe('o portao do push', () => {
   }, 90_000);
 
   it('aceite 2: push com selo velho e recusado e o remoto fica intocado; com o selo do HEAD passa', () => {
-    const base = mkdtempSync(join(tmpdir(), 'zz-pre-push-'));
+    mkdirSync(join(RAIZ, 'test-output'), { recursive: true });
+    const base = mkdtempSync(join(RAIZ, 'test-output', 'zz-pre-push-'));
     dirs.push(base);
     const remoto = join(base, 'remoto.git');
     const repo = join(base, 'repo');
@@ -203,7 +214,9 @@ describe('o portao do push', () => {
     // o hook e a regra copiados do projeto, ligados como o `npm run hooks:instalar` liga
     mkdirSync(join(repo, '.githooks'));
     mkdirSync(join(repo, 'tools'));
-    copyFileSync(join(RAIZ, '.githooks', 'pre-push'), join(repo, '.githooks', 'pre-push'));
+    // Fixture executavel no clone (tmpdir pode ser noexec); fonte Windows pode vir em CRLF.
+    writeFileSync(join(repo, '.githooks', 'pre-push'), readFileSync(join(RAIZ, '.githooks', 'pre-push'), 'utf8').split(String.fromCharCode(13)).join(''));
+    chmodSync(join(repo, '.githooks', 'pre-push'), 0o755);
     for (const f of ['pre-push-hook.js', 'pre-push-regra.js']) copyFileSync(join(RAIZ, 'tools', f), join(repo, 'tools', f));
     writeFileSync(join(repo, '.gitignore'), '.verify-ok\n');
     expect(git(repo, 'config', 'core.hooksPath', '.githooks').status).toBe(0);

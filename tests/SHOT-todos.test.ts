@@ -37,7 +37,8 @@ describe('npm run shot:todos', () => {
     const saida = join(dir, 'shot-todos.json');
     const servidor = createServer();
     const porta: number = await new Promise((ok) => {
-      servidor.listen(0, 'localhost', () => ok((servidor.address() as { port: number }).port));
+      // Dual-stack: o filho conecta por localhost e pode escolher IPv4 ou IPv6.
+      servidor.listen(0, () => ok((servidor.address() as { port: number }).port));
     });
     try {
       const r = spawnSync('node', [join(process.cwd(), 'tools', 'shot-todos.js')], {

@@ -111,13 +111,26 @@ const ambiente = (c: string): NodeJS.ProcessEnv => ({
 const dormir = (ms: number): Promise<void> => new Promise((r) => { setTimeout(r, ms); });
 
 describe('trava de testes — o script, com os tempos reduzidos', () => {
+  it('preserva argv literal e a reentrancia sem interpretar codigo como shell', () => {
+    const c = travaNova();
+    const args = ['com espacos', 'aspas"simples\'', '$HOME & (literal)', ''];
+    for (const reentrante of [false, true]) {
+      const r = spawnSync(process.execPath, ['tools/trava-de-testes.js', process.execPath, '-e',
+        'process.stdout.write(JSON.stringify(process.argv.slice(1)))', '--', ...args], {
+        env: { ...ambiente(c), CANGACO_TRAVA_DONO: reentrante ? 'dono-pai' : '' }, encoding: 'utf8',
+      });
+      expect(r.status, r.stderr).toBe(0);
+      expect(JSON.parse(r.stdout)).toEqual(args);
+      expect(existsSync(c)).toBe(false);
+    }
+  });
   it('aceite 2: enquanto o comando roda, o `vivoEm` avanca', async () => {
     expect(SINAL_TESTE * 10).toBe(ABANDONO_TESTE); // a mesma proporcao do dado
     const c = travaNova();
-    // o comando do filho e um arquivo de script: passar codigo por dois shells perde as aspas
+    // Sem shell intermediario: o wrapper recebe os argumentos literais.
     const dorme = join(c, '..', 'dorme.js');
     writeFileSync(dorme, `setTimeout(() => {}, ${SINAL_TESTE * 6});`);
-    const filho = spawn('node', ['tools/trava-de-testes.js', 'node', `"${dorme}"`], { env: ambiente(c), shell: true });
+    const filho = spawn(process.execPath, ['tools/trava-de-testes.js', process.execPath, dorme], { env: ambiente(c) });
     const saiu = new Promise((r) => filho.on('exit', r));
     const vistos = new Set<string>();
     for (let i = 0; i < 10; i += 1) {
@@ -139,7 +152,7 @@ describe('trava de testes — o script, com os tempos reduzidos', () => {
     writeFileSync(c, JSON.stringify({ id: 'morto', branch: 'x', inicio: new Date().toISOString(), vivoEm: new Date().toISOString() }));
     expect(lerTrava(c)?.id).toBe('morto');
     const t0 = Date.now();
-    const r = spawnSync('node', ['tools/trava-de-testes.js', 'node', '-e', '"process.exit(0)"'], { env: ambiente(c), shell: true, encoding: 'utf8' });
+    const r = spawnSync(process.execPath, ['tools/trava-de-testes.js', process.execPath, '-e', 'process.exit(0)'], { env: ambiente(c), encoding: 'utf8' });
     const esperou = Date.now() - t0;
     expect(r.status).toBe(0);
     expect(r.stderr).toContain('ocupada por x');

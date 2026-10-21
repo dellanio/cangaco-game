@@ -13,7 +13,8 @@ const { setTimeout: esperar } = require('timers/promises');
 const { setInterval: repetir, clearInterval: pararDeRepetir } = require('timers');
 const { SINAL_DE_VIDA_MS, LIMITE_DE_ABANDONO_MS, caminhoDaTrava, darSinalDeVida, tentarPegar, soltar } = require('./trava-regra.js');
 
-const comando = process.argv.slice(2).join(' ');
+const argumentos = process.argv.slice(2);
+const comando = argumentos.join(' '); // apenas descricao da trava, nunca entrada de shell
 if (comando === '') {
   console.error('uso: node tools/trava-de-testes.js <comando...>');
   process.exit(2);
@@ -29,8 +30,27 @@ const ABANDONO_MS = Number(process.env.CANGACO_TRAVA_ABANDONO_MS ?? LIMITE_DE_AB
 const ESPERA_ENTRE_TENTATIVAS_MS = Math.min(5000, Math.max(100, Math.floor(SINAL_MS / 2)));
 
 function rodar(env) {
-  const filho = spawn(comando, { stdio: 'inherit', shell: true, env });
-  return new Promise((resolve) => filho.on('exit', (codigo, sinal) => resolve(codigo ?? (sinal ? 1 : 0))));
+  let [executavel, ...args] = argumentos;
+  // Os scripts npm locais sao shims .cmd no Windows; invoque os CLIs JS pelo Node,
+  // sem cmd.exe e sem uma segunda interpretacao de aspas/metacaracteres.
+  if (process.platform === 'win32') {
+    const path = require('node:path');
+    const nome = executavel.toLowerCase().replace(/\.cmd$/, '');
+    if (nome === 'node') executavel = process.execPath;
+    else if (nome === 'vitest') {
+      args = [path.join(path.dirname(require.resolve('vitest/package.json')), 'vitest.mjs'), ...args];
+      executavel = process.execPath;
+    } else if (nome === 'npm' || nome === 'npx') {
+      const npm = env.npm_execpath ?? path.join(path.dirname(process.execPath), 'node_modules', 'npm', 'bin', 'npm-cli.js');
+      args = [path.join(path.dirname(npm), `${nome}-cli.js`), ...args];
+      executavel = process.execPath;
+    }
+  }
+  const filho = spawn(executavel, args, { stdio: 'inherit', env });
+  return new Promise((resolve, reject) => {
+    filho.once('error', reject);
+    filho.once('exit', (codigo, sinal) => resolve(codigo ?? (sinal ? 1 : 0)));
+  });
 }
 
 function branch() {

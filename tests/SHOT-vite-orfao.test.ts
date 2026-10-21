@@ -12,6 +12,7 @@ import { createServer } from 'node:net';
 import { spawn, spawnSync } from 'node:child_process';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
+import { lookup } from 'node:dns/promises';
 import { setTimeout as esperar } from 'node:timers/promises';
 import { arquivoDoRegistro, liberarViteOrfao, podeEncerrar, portaJaResponde } from '../tools/_servidor.js';
 
@@ -53,7 +54,9 @@ describe('o vite orfao do shot', () => {
 
   it('aceite 2a: um shot.js real encerrado a forca, com o vite de pe, nao deixa a porta presa', async () => {
     const porta = await portaLivre();
-    const url = `http://localhost:${porta}/`;
+    // Vite resolve localhost com dns.lookup, enquanto fetch pode preferir outra familia.
+    const endereco = await lookup('localhost');
+    const url = `http://${endereco.family === 6 ? `[${endereco.address}]` : endereco.address}:${porta}/`;
     const shot = spawn(process.execPath, ['tools/shot.js', 'D-TELA-CAPTURA-DETERMINISTICA'], {
       cwd: process.cwd(), stdio: 'ignore', env: { ...process.env, CANGACO_SHOT_PORTA: String(porta), CANGACO_SHOT_REGISTRO_DIR: DIR },
     });
@@ -72,7 +75,9 @@ describe('o vite orfao do shot', () => {
 
   it('aceite 2b: o vite orfao de verdade (o dono saiu sem derruba-lo) e encerrado pela liberacao, e a porta solta', async () => {
     const porta = await portaLivre();
-    const url = `http://localhost:${porta}/`;
+    // Vite resolve localhost com dns.lookup, enquanto fetch pode preferir outra familia.
+    const endereco = await lookup('localhost');
+    const url = `http://${endereco.family === 6 ? `[${endereco.address}]` : endereco.address}:${porta}/`;
     // o "shot" que sai sem derrubar: sobe o vite com a MESMA linha de comando do shot.js, grava o
     // registro e termina, deixando o vite desligado dele
     const dono = spawnSync(process.execPath, ['-e', `
