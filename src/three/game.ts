@@ -44,7 +44,12 @@ export function iniciarJogo(ferramenta:Ferramenta,entrada:EntradaDoMapa,relogio:
  const marker=new T.Mesh(new T.RingGeometry(0.28,0.4,32),new T.MeshBasicMaterial({color:0xeac66b,side:T.DoubleSide}));marker.rotation.x=-Math.PI/2;marker.visible=false;scene.add(marker);
  const preview=new T.Mesh(box,new T.MeshBasicMaterial({color:0x88cc88,transparent:true,opacity:0.35,depthWrite:false}));preview.visible=false;scene.add(preview);
  const rings=new T.InstancedMesh(new T.RingGeometry(0.28,0.34,20).rotateX(-Math.PI/2),new T.MeshBasicMaterial({color:0xffd35a,side:T.DoubleSide}),512);scene.add(rings);rings.count=0;
- const labels=document.createElement('div');labels.style.cssText='position:absolute;inset:0;pointer-events:none;overflow:hidden';pai.style.position='relative';pai.append(labels);
+ // Keep #jogo static, as in Phaser: positioning this later grid item paints
+ // its canvas over the original help panel (which deliberately has z-index:auto).
+ const labels=document.createElement('div');labels.style.cssText='position:fixed;pointer-events:none;overflow:hidden';pai.append(labels);
+ // Grid items accept z-index without positioning: retain the original layout,
+ // but keep help above the Three-only positioned label layer as well as canvas.
+ const ajuda=document.getElementById('ajuda');if(ajuda)ajuda.style.zIndex='1';
  const treeParts:T.InstancedMesh[]=[];
  const cache=new Map<string,GLTF>(), units=new Map<string,Visual>(),buildings=new Map<string,Visual>(),memory=criarMemoriaDePosicoes();
  let current:GameState|null=null,hidden=new Set<string>(),mouse:{gx:number;gy:number}|null=null,previous=0,destinationUntil=0;
@@ -53,7 +58,7 @@ export function iniciarJogo(ferramenta:Ferramenta,entrada:EntradaDoMapa,relogio:
  Object.defineProperty(perf,'proxiesRecursos',{get:()=>resources.count});
  perf.cabeca=(id:string)=>{const v=units.get(id);if(!v)return null;const p=v.obj.position.clone();p.y+=0.7;p.project(camera);const r=canvas.getBoundingClientRect();return{x:r.left+(p.x+1)*w/2,y:r.top+(1-p.y)*h/2};};
  function resetCamera(){camera=cameraDoGrid(w,h,centro,zoom);light.position.set(centro.gx,30,centro.gy+16);light.target.position.set(centro.gx,0,centro.gy);if(current)refreshResources(current);}
- function resize(){w=pai.clientWidth;h=pai.clientHeight;renderer.setSize(w,h);resetCamera();}new ResizeObserver(resize).observe(pai);resize();
+ function resize(){w=pai.clientWidth;h=pai.clientHeight;renderer.setSize(w,h);const r=renderer.domElement.getBoundingClientRect();labels.style.left=`${r.left}px`;labels.style.top=`${r.top}px`;labels.style.width=`${r.width}px`;labels.style.height=`${r.height}px`;resetCamera();}new ResizeObserver(resize).observe(pai);resize();
  const canvas=renderer.domElement;
  perf.projetar=(t:{gx:number;gy:number})=>{const p=projetarTile(camera,t,w,h),r=canvas.getBoundingClientRect();return{x:p.x+r.left,y:p.y+r.top};};
  perf.centrar=(t:{gx:number;gy:number})=>{centro.gx=t.gx;centro.gy=t.gy;resetCamera();};
