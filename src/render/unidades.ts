@@ -1,3 +1,4 @@
+import { spriteDeUnidadePiloto, sombraDoPiloto } from './pilotos-de-unidades';
 import { spriteDoLenhadorPiloto } from './lenhador-piloto';
 /**
  * As unidades na tela (F10). O render LE o estado e desenha: a posicao de cada tick vem de
@@ -324,6 +325,8 @@ export function criarCamadaDeUnidades(
     if (item.spriteAnimado && item.imagem.frame.name !== item.spriteAnimado.frame) item.imagem.setFrame(item.spriteAnimado.frame);
     item.imagem.setScale(sprite.entrada.escalaDeExibicao ?? 1);
     item.imagem.setOrigin(sprite.entrada.anchor[0], sprite.entrada.anchor[1]);
+    // O padding abaixo do pé não desloca a sombra para a borda do canvas.
+    item.imagem.setData('sombraDeContato', sombraDoPiloto(sprite.chave));
     item.imagem.setFlipX(sprite.espelhar);
     item.imagem.setVisible(true);
     return sprite.chave;
@@ -582,7 +585,10 @@ export function criarCamadaDeUnidades(
               item.spriteAnimado = spriteDoAtlas(manifestoAnimado, unidade.tipo, item.animacao, item.direcao, item.quadro,
                 (chave, frame) => cena.textures.exists(chave) && cena.textures.get(chave).has(frame));
             }
-            item.spriteAnimado = spriteDoLenhadorPiloto(unidade.tipo, item.animacao, item.direcao,
+            item.spriteAnimado = spriteDeUnidadePiloto(unidade.tipo, item.animacao, item.direcao,
+              noLote?.andando ? noLote.distanciaPx / ladoDoTile : item.distancia,
+              Math.max(0, tempoDeAnimacao(estado.tick, alfa) - item.inicioDaAcao) / tempo.tickHz,
+              (chave, frame) => cena.textures.exists(chave) && cena.textures.get(chave).has(frame)) ?? spriteDoLenhadorPiloto(unidade.tipo, item.animacao, item.direcao,
               noLote?.andando ? noLote.distanciaPx / ladoDoTile : item.distancia,
               Math.max(0, tempoDeAnimacao(estado.tick, alfa) - item.inicioDaAcao) / tempo.tickHz,
               (chave, frame) => cena.textures.exists(chave) && cena.textures.get(chave).has(frame)) ?? item.spriteAnimado;

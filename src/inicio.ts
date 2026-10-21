@@ -1,3 +1,4 @@
+import { registrarPilotosDeUnidades } from './render/pilotos-de-unidades';
 import { registrarPilotoDoLenhador } from './render/lenhador-piloto';
 // A porta de entrada da pagina. So pergunta pelo WebGL (`render/webgl.ts`) e, com ele,
 // carrega `main.ts`, que monta o jogo inteiro. Sem WebGL, `main.ts` nunca roda: nem o
@@ -71,7 +72,15 @@ async function jogar(escolha: EscolhaDaPartida, ajuda: Ajuda | null): Promise<vo
   const gaveta = gavetaDoNavegador();
   const partida = estadoDaEscolha(escolha, gaveta);
   // o menu so oferece o save que abre; se ele sumiu entre o menu e o clique, o jogo livre
-  const estado = partida.ok ? partida.estado : estadoNovo({ modo: 'livre' });
+  let estado = partida.ok ? partida.estado : estadoNovo({ modo: 'livre' });
+  if (import.meta.env.DEV && new URLSearchParams(window.location.search).get('unidadesPiloto') === '1') {
+    const nome = new URLSearchParams(window.location.search).get('cenarioUnidades');
+    if (nome && ['pedreiro-oficio', 'pedreiro-andar', 'pedreiro-andar-oeste', 'lenhador-oficio', 'lenhador-andar'].includes(nome)) {
+      const resposta = await fetch('/test-output/ciclos-oito-' + nome + '.save.txt');
+      if (!resposta.ok) throw new Error('Cenário de prévia ausente: ' + nome);
+      estado = (await import('./sim/save')).carregar(await resposta.text());
+    }
+  }
   // I-TELA-MENU-DA-CAMPANHA: a partida de campanha (nova ou carregada) troca o mapa da pagina ANTES
   // do `main.ts`, para o render e a UI ja nascerem lendo o da fase
   if (estado.fase !== undefined) usarDadosDaFase(estado.fase.id, dadosDaFase(estado.fase.id));
@@ -194,7 +203,13 @@ void iniciarSeHouverWebgl(document, async () => {
   if (import.meta.env.DEV && tiposDeDepuracao(window.location.search).includes(new URLSearchParams(window.location.search).get('vitrine') ?? '')) {
     return import('./render/vitrine-serf');
   }
-  if (import.meta.env.DEV && new URLSearchParams(window.location.search).get('lenhadorPiloto') === '1') {
+  if (import.meta.env.DEV && new URLSearchParams(window.location.search).get('unidadesPiloto') === '1') {
+    const previa = await import('./render/pilotos-de-unidades-fontes');
+    registrarPilotosDeUnidades(previa.pilotos);
+    previa.mostrarEstadoDaPrevia();
+  }
+  if (import.meta.env.DEV && new URLSearchParams(window.location.search).get('lenhadorPiloto') === '1'
+    && new URLSearchParams(window.location.search).get('unidadesPiloto') !== '1') {
     registrarPilotoDoLenhador((await import('./render/lenhador-piloto-fontes')).piloto);
   }
   // J-TELA-SALA-POR-LINK: /sala/<CODIGO> abre direto no saguao dessa sala; ?sala=nova, no pedido de nome para criar uma

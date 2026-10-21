@@ -1,0 +1,174 @@
+{
+  "sources": [
+    {
+      "key": "stonemason/parado/s/0000",
+      "source": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\ciclos-oito-20261021\\stonemason\\base-capacete-1.png",
+      "sha256": "f72b3f4256d7967bdb112ebef0e7c02327274700c4b15d8840e05fa252513cc1",
+      "rect": [
+        0,
+        0,
+        420,
+        793
+      ],
+      "scale": 0.2642089093701997,
+      "alphaBox": [
+        32,
+        69,
+        403,
+        720
+      ],
+      "rgba": "860ea6fa518042299c94b68e16960b6f91c165951101aa74454f9ccf8037e87f"
+    },
+    {
+      "key": "stonemason/parado/se/0000",
+      "source": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\ciclos-oito-20261021\\stonemason\\base-capacete-1.png",
+      "sha256": "f72b3f4256d7967bdb112ebef0e7c02327274700c4b15d8840e05fa252513cc1",
+      "rect": [
+        420,
+        0,
+        840,
+        793
+      ],
+      "scale": 0.27384615384615385,
+      "alphaBox": [
+        24,
+        75,
+        386,
+        725
+      ],
+      "rgba": "554c951a47429a84c263580067d810a8d9cfb148bcc50da919d257f5b82dee94"
+    },
+    {
+      "key": "stonemason/parado/l/0000",
+      "source": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\ciclos-oito-20261021\\stonemason\\base-capacete-1.png",
+      "sha256": "f72b3f4256d7967bdb112ebef0e7c02327274700c4b15d8840e05fa252513cc1",
+      "rect": [
+        840,
+        0,
+        1190,
+        793
+      ],
+      "scale": 0.2796352583586626,
+      "alphaBox": [
+        54,
+        70,
+        305,
+        728
+      ],
+      "rgba": "7371d56aa9f7f47bdaf2122ff5a8515514dce90e5bacc4dd44858dd0c64d4381"
+    },
+    {
+      "key": "stonemason/parado/ne/0000",
+      "source": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\ciclos-oito-20261021\\stonemason\\base-capacete-1.png",
+      "sha256": "f72b3f4256d7967bdb112ebef0e7c02327274700c4b15d8840e05fa252513cc1",
+      "rect": [
+        1190,
+        0,
+        1590,
+        793
+      ],
+      "scale": 0.270516717325228,
+      "alphaBox": [
+        18,
+        71,
+        388,
+        729
+      ],
+      "rgba": "4ddf913d00b1a93e72fea184be97cbfaf730ca8175cb36b168ef6ec9ec604778"
+    },
+    {
+      "key": "stonemason/parado/n/0000",
+      "source": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\ciclos-oito-20261021\\stonemason\\base-capacete-1.png",
+      "sha256": "f72b3f4256d7967bdb112ebef0e7c02327274700c4b15d8840e05fa252513cc1",
+      "rect": [
+        1590,
+        0,
+        1983,
+        793
+      ],
+      "scale": 0.26299694189602446,
+      "alphaBox": [
+        3,
+        73,
+        374,
+        727
+      ],
+      "rgba": "4f252dff5d1da0064f45861f602869478bf17644f161effb59cbcc2b617797af"
+    },
+    {
+      "key": "stonemason/trabalhar/l/0000",
+      "source": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\ciclos-oito-20261021\\stonemason\\piloto-l-trabalhar.png",
+      "sha256": "dcfdc8758d40854ecc6784953a583e82abfb230a5f522903d0bfea44f1d50c95",
+      "rgba": "5f27435ab53637d1eb47f08d835d26be2711bdd47e43e3dc987e2498523708ff",
+      "mode": "copy RGBA integral"
+    },
+    {
+      "key": "stonemason/trabalhar/l/0001",
+      "source": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\ciclos-oito-20261021\\stonemason\\piloto-l-trabalhar.png",
+      "sha256": "dcfdc8758d40854ecc6784953a583e82abfb230a5f522903d0bfea44f1d50c95",
+      "rgba": "d0955b6f9d934cbf7bbea5f762162eb41b9afb7cce258b3a7f8a511e6b864fbb",
+      "mode": "copy RGBA integral"
+    },
+    {
+      "key": "stonemason/trabalhar/l/0002",
+      "source": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\ciclos-oito-20261021\\stonemason\\piloto-l-trabalhar.png",
+      "sha256": "dcfdc8758d40854ecc6784953a583e82abfb230a5f522903d0bfea44f1d50c95",
+      "rgba": "ecfb85caf2936f5ef77c69105dfce7108e7b85e57ce49b286833cbc72e658925",
+      "mode": "copy RGBA integral"
+    },
+    {
+      "key": "stonemason/trabalhar/l/0003",
+      "source": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\ciclos-oito-20261021\\stonemason\\piloto-l-trabalhar.png",
+      "sha256": "dcfdc8758d40854ecc6784953a583e82abfb230a5f522903d0bfea44f1d50c95",
+      "rgba": "ed21861c8b03b7b86d240cf2d8c0417af1db49ca6dd90beaaccdbaa3eca6fa0a",
+      "mode": "copy RGBA integral"
+    },
+    {
+      "key": "stonemason/trabalhar/l/0004",
+      "source": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\ciclos-oito-20261021\\stonemason\\piloto-l-trabalhar.png",
+      "sha256": "dcfdc8758d40854ecc6784953a583e82abfb230a5f522903d0bfea44f1d50c95",
+      "rgba": "dcf469a4fa5c81708dd01ad0d4e7351e7278b0829249ce1e6d4146d84af8c2fe",
+      "mode": "copy RGBA integral"
+    },
+    {
+      "key": "stonemason/trabalhar/l/0005",
+      "source": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\ciclos-oito-20261021\\stonemason\\piloto-l-trabalhar.png",
+      "sha256": "dcfdc8758d40854ecc6784953a583e82abfb230a5f522903d0bfea44f1d50c95",
+      "rgba": "97b4ee5103df5a9a29e60864c24f9474eeab21c0d124631198f70b9711c1ec7c",
+      "mode": "copy RGBA integral"
+    }
+  ],
+  "atlasSha256": "94089b98d2d829396afb156da33dca63f82d1418f6589b142c8a46674399112b",
+  "bytes": 416791,
+  "frameSize": [
+    192,
+    320
+  ],
+  "displayScale": 0.5,
+  "footline": 276,
+  "visualApproval": true,
+  "status": "homologado visualmente pelo operador: partes apresentadas; caminhada pintada esquerda pendente",
+  "limitations": "andar novo reprovado2/2, usa caminhada atual8; ofício novo apenas L/O6",
+  "externalGenerationRecords": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\ciclos-oito-20261021\\stonemason",
+  "nativeGenerationCallsThisRound": 7,
+  "operatorApproval": {
+    "source": "objetivo humano da thread",
+    "statement": "Pedreiro homologado",
+    "artifactSha256": "94089b98d2d829396afb156da33dca63f82d1418f6589b142c8a46674399112b",
+    "covers": [
+      "parado/s",
+      "parado/se",
+      "parado/l",
+      "parado/ne",
+      "parado/n",
+      "trabalhar/l",
+      "trabalhar/o por espelho"
+    ],
+    "doesNotCreate": [
+      "andar pintado inexistente",
+      "vistas de ofício rejeitadas",
+      "homologação automática das demais unidades"
+    ],
+    "technicalGate": "verify completo saiu0 no HEAD 8caf3a2e: normal3576 e transladado3571; integração permanece DEV parcial"
+  }
+}

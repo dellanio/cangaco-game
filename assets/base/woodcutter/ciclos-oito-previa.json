@@ -1,0 +1,150 @@
+{
+  "sources": [
+    {
+      "key": "woodcutter/trabalhar/s/0000",
+      "source": "assets\\sprites\\previas\\lenhador-piloto\\woodcutter.png",
+      "sha256": "10d7f3ba107013c0fbf81a5186818b137195734c47170527ceee7581017ea1d6",
+      "rgba": "cba1daa2558553ea18560e70c3f734cc1f44cb8b04869cd4a1e1274b1ee591bb",
+      "mode": "copy RGBA integral"
+    },
+    {
+      "key": "woodcutter/trabalhar/s/0001",
+      "source": "assets\\sprites\\previas\\lenhador-piloto\\woodcutter.png",
+      "sha256": "10d7f3ba107013c0fbf81a5186818b137195734c47170527ceee7581017ea1d6",
+      "rgba": "09425ae46589592ec8c1a85e9c5feceb1f0b4efaa2170d87164035174225ff1d",
+      "mode": "copy RGBA integral"
+    },
+    {
+      "key": "woodcutter/trabalhar/s/0002",
+      "source": "assets\\sprites\\previas\\lenhador-piloto\\woodcutter.png",
+      "sha256": "10d7f3ba107013c0fbf81a5186818b137195734c47170527ceee7581017ea1d6",
+      "rgba": "15919545f5b21f9b514474c4448d0780f808272efc0e8684e20434b68d73a3d9",
+      "mode": "copy RGBA integral"
+    },
+    {
+      "key": "woodcutter/trabalhar/s/0003",
+      "source": "assets\\sprites\\previas\\lenhador-piloto\\woodcutter.png",
+      "sha256": "10d7f3ba107013c0fbf81a5186818b137195734c47170527ceee7581017ea1d6",
+      "rgba": "df231bd52a089e53c7823cc22d53fde9a80528d8b2d3f7712d808e41f82fb73f",
+      "mode": "copy RGBA integral"
+    },
+    {
+      "key": "woodcutter/trabalhar/s/0004",
+      "source": "assets\\sprites\\previas\\lenhador-piloto\\woodcutter.png",
+      "sha256": "10d7f3ba107013c0fbf81a5186818b137195734c47170527ceee7581017ea1d6",
+      "rgba": "2139cc5c658c8051f97a068147f8492db2dca06a09538354b0cb2947505e75a1",
+      "mode": "copy RGBA integral"
+    },
+    {
+      "key": "woodcutter/trabalhar/s/0005",
+      "source": "assets\\sprites\\previas\\lenhador-piloto\\woodcutter.png",
+      "sha256": "10d7f3ba107013c0fbf81a5186818b137195734c47170527ceee7581017ea1d6",
+      "rgba": "85d28e296075deffc072a6e040fdd746c313a97f87daafbe9a0b1535fcc8fda2",
+      "mode": "copy RGBA integral"
+    },
+    {
+      "key": "woodcutter/trabalhar/s/0006",
+      "source": "assets\\sprites\\previas\\lenhador-piloto\\woodcutter.png",
+      "sha256": "10d7f3ba107013c0fbf81a5186818b137195734c47170527ceee7581017ea1d6",
+      "rgba": "a9d9265280d1018566fcfe121e7f5079ad4617a55ce3b37f0ce53b9fdb581dbf",
+      "mode": "copy RGBA integral"
+    },
+    {
+      "key": "woodcutter/trabalhar/s/0007",
+      "source": "assets\\sprites\\previas\\lenhador-piloto\\woodcutter.png",
+      "sha256": "10d7f3ba107013c0fbf81a5186818b137195734c47170527ceee7581017ea1d6",
+      "rgba": "f5e657b52b87568352b122898601ac3e50600e7da71e60c7edd1fd9d22c04944",
+      "mode": "copy RGBA integral"
+    },
+    {
+      "key": "woodcutter/trabalhar/s/0008",
+      "source": "assets\\sprites\\previas\\lenhador-piloto\\woodcutter.png",
+      "sha256": "10d7f3ba107013c0fbf81a5186818b137195734c47170527ceee7581017ea1d6",
+      "rgba": "5abd13a3b1312d49f0a031394a14f8df4ade7d5f8b16d34d6dcd3afeb445e72a",
+      "mode": "copy RGBA integral"
+    },
+    {
+      "key": "woodcutter/trabalhar/s/0009",
+      "source": "assets\\sprites\\previas\\lenhador-piloto\\woodcutter.png",
+      "sha256": "10d7f3ba107013c0fbf81a5186818b137195734c47170527ceee7581017ea1d6",
+      "rgba": "13d1f3ee09cf8966dee444070a0e2349673dba76dab3d9c40f7e857628748bac",
+      "mode": "copy RGBA integral"
+    },
+    {
+      "key": "woodcutter/trabalhar/s/0010",
+      "source": "assets\\sprites\\previas\\lenhador-piloto\\woodcutter.png",
+      "sha256": "10d7f3ba107013c0fbf81a5186818b137195734c47170527ceee7581017ea1d6",
+      "rgba": "12507fa92deafcb137a3cc9856b3cf09f6ad3572847aad4d5a353a4ceb0cb018",
+      "mode": "copy RGBA integral"
+    },
+    {
+      "key": "woodcutter/trabalhar/s/0011",
+      "source": "assets\\sprites\\previas\\lenhador-piloto\\woodcutter.png",
+      "sha256": "10d7f3ba107013c0fbf81a5186818b137195734c47170527ceee7581017ea1d6",
+      "rgba": "603c261c3cdd95b98b750fed123744a2b41adb3f984730318c68e69d86e0563a",
+      "mode": "copy RGBA integral"
+    },
+    {
+      "key": "woodcutter/trabalhar/s/0012",
+      "source": "assets\\sprites\\previas\\lenhador-piloto\\woodcutter.png",
+      "sha256": "10d7f3ba107013c0fbf81a5186818b137195734c47170527ceee7581017ea1d6",
+      "rgba": "8106cb609be74586e23334d1b43955287e739f34bb4042e9d1d9004b771eeee4",
+      "mode": "copy RGBA integral"
+    },
+    {
+      "key": "woodcutter/trabalhar/s/0013",
+      "source": "assets\\sprites\\previas\\lenhador-piloto\\woodcutter.png",
+      "sha256": "10d7f3ba107013c0fbf81a5186818b137195734c47170527ceee7581017ea1d6",
+      "rgba": "f2b14d29bcb4b38f09a62e1be444ae42d82c43778a359eda0a9ae5e79470a32b",
+      "mode": "copy RGBA integral"
+    },
+    {
+      "key": "woodcutter/trabalhar/s/0014",
+      "source": "assets\\sprites\\previas\\lenhador-piloto\\woodcutter.png",
+      "sha256": "10d7f3ba107013c0fbf81a5186818b137195734c47170527ceee7581017ea1d6",
+      "rgba": "5eacdf5892fec649d515b829b79dc907fe2894fca6ea7484209e6db61276086e",
+      "mode": "copy RGBA integral"
+    },
+    {
+      "key": "woodcutter/trabalhar/s/0015",
+      "source": "assets\\sprites\\previas\\lenhador-piloto\\woodcutter.png",
+      "sha256": "10d7f3ba107013c0fbf81a5186818b137195734c47170527ceee7581017ea1d6",
+      "rgba": "7c1c68f8a2ac6211f672a6e8bf985104cff4a04dde5487e9778aa77ec6584018",
+      "mode": "copy RGBA integral"
+    },
+    {
+      "key": "woodcutter/parado/s/0000",
+      "source": "assets\\sprites\\previas\\lenhador-piloto\\woodcutter.png",
+      "sha256": "10d7f3ba107013c0fbf81a5186818b137195734c47170527ceee7581017ea1d6",
+      "rgba": "fd2eed412e128b1254d1ed813cd71b26f5f250bc36d2b144a2290e0ea75904d9",
+      "mode": "copy RGBA integral"
+    },
+    {
+      "key": "woodcutter/parado/se/0000",
+      "source": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\hand-painted-fase2\\woodcutter\\base-se.png",
+      "sha256": "f5a9cefd4b871528699a92a6d5cc76bcb0db31271dcad30bdbf6f00cf765de23",
+      "rect": null,
+      "scale": 0.326007326007326,
+      "alphaBox": [
+        41,
+        103,
+        420,
+        649
+      ],
+      "rgba": "65aa89742dfe74e176ec85fc2c081da510ef49b3bef2f418596784fc0e06ed93"
+    }
+  ],
+  "atlasSha256": "b4c60753f6cf9045cf46c1e2b06a7228183955a5e0087c6da15ec15ecf3a460a",
+  "bytes": 729834,
+  "frameSize": [
+    192,
+    320
+  ],
+  "displayScale": 0.5,
+  "footline": 276,
+  "visualApproval": false,
+  "status": "prévia DEV parcial; depende de homologação visual",
+  "limitations": "andar novo reprovado2/2, usa caminhada atual8; corteS16 e repousoS/SE preservados, SO espelhaSE; demaisvistas fallback",
+  "externalGenerationRecords": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\ciclos-oito-20261021\\woodcutter",
+  "nativeGenerationCallsThisRound": 7
+}

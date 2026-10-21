@@ -1,3 +1,4 @@
+import { pilotosDeUnidades } from '../pilotos-de-unidades';
 import { pilotoDoLenhador } from '../lenhador-piloto';
 import {ChuvaSuave} from '../chuva-suave';
 import { atlasDosRocados, indiceComBordaDoRocado, vizinhosDoRocado } from '../roca-bordas';
@@ -474,6 +475,7 @@ export class WorldScene extends Phaser.Scene {
       this.load.off(Phaser.Loader.Events.PROGRESS, this.aoCarregar);
       this.aoCarregar(1);
     });
+    for (const p of pilotosDeUnidades()) this.load.atlas(p.atlas.chave, p.atlas.url, p.atlas.dados);
     const lenhadorPiloto = pilotoDoLenhador();
     if (lenhadorPiloto) this.load.atlas(lenhadorPiloto.atlas.chave, lenhadorPiloto.atlas.url, lenhadorPiloto.atlas.dados);
     const depuracao = depuracaoRegistrada();
@@ -641,6 +643,11 @@ export class WorldScene extends Phaser.Scene {
     if (estadoDoJogo) {
       const centro = centroDaVila(estadoDoJogo);
       camera.centerOn(centro.gx * tilePx, centro.gy * tilePx);
+      if (import.meta.env.DEV && new URLSearchParams(window.location.search).get('unidadesPiloto') === '1') {
+        const nome = new URLSearchParams(window.location.search).get('cenarioUnidades') ?? '';
+        const unidade = estadoDoJogo.unidades.porId[nome.startsWith('pedreiro-') ? 'pedreiro-previa' : 'lenhador-previa'];
+        if (unidade) camera.centerOn((unidade.gx + .5) * tilePx, (unidade.gy + .5) * tilePx);
+      }
       estado.centroDaVila = centro;
       this.atualizarPredios(estadoDoJogo, tilePx, estado);
     }
@@ -1085,6 +1092,14 @@ export class WorldScene extends Phaser.Scene {
       estado.serraOestePintada = { ...serraOeste, blocosAntigosNaRegiao: [...(this.macico?.keys() ?? [])].filter(tileDaSerraOeste).length,
         fontesAntigasNaRegiao: [...this.fontesDesenhadas.keys()].filter(tileDaSerraOeste),
         marcadoresDeRecurso: Object.fromEntries(TILES_DOS_VEIOS_DA_SERRA.map(chave => { const { gx, gy } = tileDeChave(chave); return [chave, camadaDeRecursos.getTileAt(gx, gy)?.alpha ?? 0]; })) };
+      // Inspeção opt-in de DEV: revela o gesto sem mover trabalhador ou alvo na simulação.
+      if (import.meta.env.DEV && new URLSearchParams(window.location.search).get('unidadesPiloto') === '1'
+        && new URLSearchParams(window.location.search).get('alvosDaPrevia') === 'translucidos') {
+        for (const imagem of this.vegetacaoDesenhada.values()) imagem.setAlpha(.18);
+        for (const c of this.copasDesenhadas.values()) c.copa.setAlpha(.18);
+        for (const bloco of this.macico?.values() ?? []) bloco.imagem.setAlpha(.18);
+        for (const imagem of this.fontesDesenhadas.values()) imagem.setAlpha(.18);
+      }
       estado.quedasDeArvore = this.quedasDeArvore;
       estado.arvoresDerrubadasNaVista = Object.fromEntries([...this.arvoresCortadas].flatMap(([chave, v]) => {
         const imagem = v.imagem;

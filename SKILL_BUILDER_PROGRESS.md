@@ -196,3 +196,7 @@ Exec6a42e3b1-fc80-48d6-9fa9-471420c7ab19,SHAd8da01fda80b1c7f323ac7dc5ddbb433c6c4
 
 ## 2026-10-21 — Lenhador caminhada8 tentativa1/2 reprovada
 Fonte externa ciclos-oito-20261021/woodcutter/andar-l-piloto-1.png; prompt/hash/revisão no JSON ao lado. Ferramenta nativa exec-b8560baa-eabe-46af-bdb3-9f89c6ed8e00. Revisão independente /root/revisao_ciclos_oito: fundo pintado com vinheta, câmera SE em vez de L, F1/F5 mesma perna dominante e F3/F7 sem passagem. Não integrar. Total6 chamadas; Lenhador andar1/2, correção única restante. Próximo: corrigir transparência/câmera/alternância com guia; nenhuma expansão se falhar.
+
+
+## 2026-10-21 — Lenhador caminhada8 encerrada2/2; integração parcial
+Correção nativa exec-10a4fbea-19d9-404b-8db2-f43e0c904299 preservada em ciclos-oito-20261021/woodcutter/andar-l-piloto-2.png, prompt/hash/revisão no JSON ao lado. Revisão independente /root/revisao_ciclos_oito reprovou fundo/vinheta, F2/F6 e F3/F7 repetem mesmo meio-passo, F4/F8 chutam àfrente; perfil melhor não resolveu ciclo. Nenhuma terceira chamada nem remoção de fundo para fingir aptidão. Total7chamadas: basePedreiro1,andarPedreiro2,ofícioPedreiro2,andarLenhador2. Caminhadas novas bloqueadas nasduasunidades. PréviaDEV aplica apenas basePedreiro5vistas/ofícioL6(oesteespelhado) e repousoLenhadorS/SE/corteS16preservados;demaisações/direções legadas explicitadas. Nenhuma homologação visual presumida.
