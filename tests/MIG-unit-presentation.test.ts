@@ -1,5 +1,17 @@
 import { expect, it } from 'vitest';
-import { legendaDaUnidade, deveAnimar } from '../src/three/apresentacao';
+import { legendaDaUnidade, deveAnimar, iniciarPoseParada } from '../src/three/apresentacao';
+import { Object3D, AnimationMixer, AnimationClip, NumberKeyframeTrack } from 'three';
+
+it('MIG: parado aplica de verdade o primeiro quadro do walk e pausa a action', () => {
+  const root = new Object3D(), mixer = new AnimationMixer(root);
+  const clip = new AnimationClip('walk-existente', 1, [new NumberKeyframeTrack('.position[x]', [0, 1], [3, 7])]);
+  const action = mixer.clipAction(clip);
+  iniciarPoseParada(mixer, action);
+  expect(root.position.x).toBe(3);
+  expect(action.paused).toBe(true);
+  mixer.update(0.5);
+  expect(root.position.x).toBe(3);
+});
 
 it('MIG: carga e trabalho são indicadores do estado real, não clips inventados', () => {
   expect(legendaDaUnidade({ tipo: 'woodcutter', fsm: 'colhendo', fsmData: {} }, true)).toBe('woodcutter · colhendo');

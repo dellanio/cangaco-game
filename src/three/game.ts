@@ -22,7 +22,7 @@ import { proximoNivel } from '../render/zoom';
 import { cameraDoGrid, pontoDoCanvas, projetarTile } from './projecao';
 import './debug';
 import { normalizarModelo } from './modelo';
-import { legendaDaUnidade, deveAnimar } from './apresentacao';
+import { legendaDaUnidade, deveAnimar, iniciarPoseParada } from './apresentacao';
 
 const files:Record<string,string>={serf:'serf--10-meshy--serf-walk.glb',woodcutter:'woodcutter--walk.glb',stonemason:'stonemason--walk.glb',woodcutters:'woodcutters--model-original.glb',quarry:'quarry--model-original.glb',tree:'arvore-otimizada--arvore-lod-16k.glb'};
 interface Visual {obj:T.Object3D; label:HTMLDivElement|null; mixer:T.AnimationMixer|null; action:T.AnimationAction|null; tipo:string; animationMs:number}
@@ -48,8 +48,11 @@ export function iniciarJogo(ferramenta:Ferramenta,entrada:EntradaDoMapa,relogio:
  const treeParts:T.InstancedMesh[]=[];
  const cache=new Map<string,GLTF>(), units=new Map<string,Visual>(),buildings=new Map<string,Visual>(),memory=criarMemoriaDePosicoes();
  let current:GameState|null=null,hidden=new Set<string>(),mouse:{gx:number;gy:number}|null=null,previous=0,destinationUntil=0;
- const projected=new Map<string,{x:number;y:number}>();
- function resetCamera(){camera=cameraDoGrid(w,h,centro,zoom);light.position.set(centro.gx,30,centro.gy+16);light.target.position.set(centro.gx,0,centro.gy);}
+ const projected=new Map<string,{x:number;y:number}>(),resourceLabels=new Map<string,HTMLDivElement>();
+ Object.defineProperty(perf,'recursosVisiveis',{get:()=>resources.count+(treeParts[0]?.count??0)});
+ Object.defineProperty(perf,'proxiesRecursos',{get:()=>resources.count});
+ perf.cabeca=(id:string)=>{const v=units.get(id);if(!v)return null;const p=v.obj.position.clone();p.y+=0.7;p.project(camera);const r=canvas.getBoundingClientRect();return{x:r.left+(p.x+1)*w/2,y:r.top+(1-p.y)*h/2};};
+ function resetCamera(){camera=cameraDoGrid(w,h,centro,zoom);light.position.set(centro.gx,30,centro.gy+16);light.target.position.set(centro.gx,0,centro.gy);if(current)refreshResources(current);}
  function resize(){w=pai.clientWidth;h=pai.clientHeight;renderer.setSize(w,h);resetCamera();}new ResizeObserver(resize).observe(pai);resize();
  const canvas=renderer.domElement;
  perf.projetar=(t:{gx:number;gy:number})=>{const p=projetarTile(camera,t,w,h),r=canvas.getBoundingClientRect();return{x:p.x+r.left,y:p.y+r.top};};
@@ -71,14 +74,14 @@ export function iniciarJogo(ferramenta:Ferramenta,entrada:EntradaDoMapa,relogio:
   const asset=cache.get(tipo);let obj:T.Object3D,mixer:T.AnimationMixer|null=null,action:T.AnimationAction|null=null;
   if(asset){obj=clone(asset.scene);obj.traverse(o=>{if(o instanceof T.Light)o.removeFromParent();if(o instanceof T.Mesh){o.castShadow=unit;o.receiveShadow=true;}});
    obj=normalizarModelo(obj,unit?0.85:2.6,unit);
-   if(unit&&asset.animations[0]){mixer=new T.AnimationMixer(obj);action=mixer.clipAction(asset.animations[0]);action.play();action.paused=true;}
+   if(unit&&asset.animations[0]){mixer=new T.AnimationMixer(obj);action=mixer.clipAction(asset.animations[0]);iniciarPoseParada(mixer,action);}
   }else{obj=new T.Group();const m=new T.Mesh(box,areia);m.scale.set(unit?0.35:1,unit?0.75:1,unit?0.35:1);m.position.y=m.scale.y/2;obj.add(m);}
   scene.add(obj);return {obj,label:label(asset?tipo:`sem asset 3D: ${tipo}`),mixer,action,tipo,animationMs:0};
  }
  function remove(v:Visual){scene.remove(v.obj);v.label?.remove();v.mixer?.stopAllAction();}
  const loader=new GLTFLoader();
  // Each animated type uses its OWN walk scene/clip; no cross-model retargeting.
- const ready=Promise.all(Object.entries(files).map(async([tipo,file])=>{try{cache.set(tipo,await loader.loadAsync(`${import.meta.env.BASE_URL}meshy/${file}`));perf.modelos++;}catch(e){perf.erros.push(`${tipo}: ${String(e)}`);throw e;}})).then(()=>{const tree=normalizarModelo(clone(cache.get('tree')!.scene),1.8,true);tree.updateMatrixWorld(true);tree.traverse(o=>{if(o instanceof T.Mesh){const geo=o.geometry.clone().applyMatrix4(o.matrixWorld);const part=new T.InstancedMesh(geo,o.material,16384);part.count=0;scene.add(part);treeParts.push(part);}});for(const v of units.values())remove(v);units.clear();for(const v of buildings.values())remove(v);buildings.clear();if(current)update(current);debug.pronto=true;aoCarregar?.(1);});
+ const ready=Promise.all(Object.entries(files).map(async([tipo,file])=>{try{cache.set(tipo,await loader.loadAsync(`${import.meta.env.BASE_URL}meshy/${file}`));perf.modelos++;}catch(e){perf.erros.push(`${tipo}: ${String(e)}`);}})).then(()=>{const treeAsset=cache.get('tree');if(treeAsset){const tree=normalizarModelo(clone(treeAsset.scene),1.8,true);tree.updateMatrixWorld(true);tree.traverse(o=>{if(o instanceof T.Mesh){const geo=o.geometry.clone().applyMatrix4(o.matrixWorld);const part=new T.InstancedMesh(geo,o.material,16384);part.count=0;scene.add(part);treeParts.push(part);}});}for(const v of units.values())remove(v);units.clear();for(const v of buildings.values())remove(v);buildings.clear();if(current)update(current);debug.pronto=true;aoCarregar?.(1);});
  ready.catch(e=>{console.error('MIG assets',e);});
  function update(s:GameState){
   current=s;hidden=new Set(inimigosForaDaVista(s));const hideB=prediosInimigosForaDaVista(s),vision=visaoDe(s);
@@ -92,12 +95,15 @@ export function iniciarJogo(ferramenta:Ferramenta,entrada:EntradaDoMapa,relogio:
   for(const id of s.unidades.ordem){const u=s.unidades.porId[id]!;if(!units.has(id))units.set(id,make(u.tipo,true));const p=posicaoDaUnidade(s,u);memory.observar(id,s.tick,p);}
  }
  function refreshResources(s:GameState){
-  let n=0,nt=0;const v=view();const x0=v.x/64-3,x1=(v.x+v.width)/64+3,y0=v.y/64-3,y1=(v.y+v.height)/64+3;
+  let n=0,nt=0;const seen=new Set<string>(),v=view();const x0=v.x/64-3,x1=(v.x+v.width)/64+3,y0=v.y/64-3,y1=(v.y+v.height)/64+3;
   for(const [key,r]of Object.entries(s.recursos)){const [x,y]=key.split(',').map(Number);if(r.quantidade<=0||x!<x0||x!>x1||y!<y0||y!>y1||!ehDescoberto(s,0,x!,y!))continue;
    dummy.position.set(x!+0.5,0,y!+0.5);dummy.rotation.set(0,0,0);
    if(r.tipo==='tree'&&treeParts.length){dummy.scale.set(1,1,1);dummy.updateMatrix();for(const part of treeParts)part.setMatrixAt(nt,dummy.matrix);nt++;}
-   else{dummy.position.y=0.2;dummy.scale.set(.6,.4,.6);dummy.updateMatrix();resources.setMatrixAt(n++,dummy.matrix);}
-  }resources.count=n;resources.instanceMatrix.needsUpdate=true;for(const part of treeParts){part.count=nt;part.instanceMatrix.needsUpdate=true;}
+   else{dummy.position.y=0.2;dummy.scale.set(.6,.4,.6);dummy.updateMatrix();resources.setMatrixAt(n++,dummy.matrix);
+    let e=resourceLabels.get(key);if(!e){e=label(`sem asset 3D: ${r.tipo}`);e.dataset.migResource=key;resourceLabels.set(key,e);}seen.add(key);
+    const p=new T.Vector3(x!+0.5,0.55,y!+0.5).project(camera);e.hidden=Math.abs(p.x)>1||Math.abs(p.y)>1;e.style.left=`${(p.x+1)*w/2}px`;e.style.top=`${(1-p.y)*h/2}px`;
+   }
+  }for(const [key,e]of resourceLabels)if(!seen.has(key)){e.remove();resourceLabels.delete(key);}resources.count=n;resources.instanceMatrix.needsUpdate=true;for(const part of treeParts){part.count=nt;part.instanceMatrix.needsUpdate=true;}
  }
  function placeLabel(v:Visual){if(!v.label)return;const p=v.obj.position.clone();p.y+=1.1;p.project(camera);v.label.hidden=!v.obj.visible||Math.abs(p.x)>1||Math.abs(p.y)>1;v.label.style.left=`${(p.x+1)*w/2}px`;v.label.style.top=`${(1-p.y)*h/2}px`;}
  function frame(now:number){const start=performance.now(),dt=previous?Math.min(now-previous,100):0;previous=now;const move=navegacao.avancar(dt);if(move.dx||move.dy){centro.gx+=move.dx/64;centro.gy+=move.dy/64;resetCamera();}
@@ -119,5 +125,11 @@ export function iniciarJogo(ferramenta:Ferramenta,entrada:EntradaDoMapa,relogio:
   renderer.info.reset();renderer.render(scene,camera);perf.calls=renderer.info.render.calls;perf.triangles=renderer.info.render.triangles;perf.frames++;perf.frameMs.push(performance.now()-start);if(perf.frameMs.length>1200)perf.frameMs.shift();
   const v=view();debug.camera={scrollX:v.x,scrollY:v.y,zoom};debug.selecaoMilitar=[...selecao.ids];requestAnimationFrame(frame);
  }requestAnimationFrame(frame);
- return {atualizar:update,reiniciarApresentacao(){for(const id of units.keys())memory.esquecer(id);},unidadesNoPonto(p:{x:number;y:number}){return [...projected].filter(([,q])=>Math.hypot(p.x-q.x,p.y-q.y)<24).sort((a,b)=>Math.hypot(p.x-a[1].x,p.y-a[1].y)-Math.hypot(p.x-b[1].x,p.y-b[1].y)).map(([id])=>id);},unidadesNaCaixa(a:{x:number;y:number},b:{x:number;y:number}){return [...projected].filter(([,p])=>p.x>=Math.min(a.x,b.x)&&p.x<=Math.max(a.x,b.x)&&p.y>=Math.min(a.y,b.y)&&p.y<=Math.max(a.y,b.y)).map(([id])=>id);},vistaDaCamera:view,centrarCameraEm(t:{gx:number;gy:number}){centro.gx=t.gx;centro.gy=t.gy;resetCamera();},marcarDestino(t:{gx:number;gy:number}){marker.position.set(t.gx+0.5,0.04,t.gy+0.5);marker.visible=true;destinationUntil=performance.now()+1000;},apagarDestino(){marker.visible=false;}};
+ return {atualizar:update,reiniciarApresentacao(){for(const id of units.keys())memory.esquecer(id);},unidadesNoPonto(p:{x:number;y:number}){
+  const screen=new T.Vector3(p.x/64,0,p.y/64).project(camera),ray=new T.Raycaster();ray.setFromCamera(new T.Vector2(screen.x,screen.y),camera);
+  const roots=new Map([...units].filter(([,v])=>v.obj.visible).map(([id,v])=>[v.obj,id] as const)),ids:string[]=[];
+  for(const hit of ray.intersectObjects([...roots.keys()],true)){let obj=hit.object;while(obj.parent&&!roots.has(obj))obj=obj.parent;const id=roots.get(obj);if(id&&!ids.includes(id))ids.push(id);}
+  for(const [id] of [...projected].filter(([,q])=>Math.hypot(p.x-q.x,p.y-q.y)<24).sort((a,b)=>Math.hypot(p.x-a[1].x,p.y-a[1].y)-Math.hypot(p.x-b[1].x,p.y-b[1].y)))if(!ids.includes(id))ids.push(id);
+  return ids;
+ },unidadesNaCaixa(a:{x:number;y:number},b:{x:number;y:number}){return [...projected].filter(([,p])=>p.x>=Math.min(a.x,b.x)&&p.x<=Math.max(a.x,b.x)&&p.y>=Math.min(a.y,b.y)&&p.y<=Math.max(a.y,b.y)).map(([id])=>id);},vistaDaCamera:view,centrarCameraEm(t:{gx:number;gy:number}){centro.gx=t.gx;centro.gy=t.gy;resetCamera();},marcarDestino(t:{gx:number;gy:number}){marker.position.set(t.gx+0.5,0.04,t.gy+0.5);marker.visible=true;destinationUntil=performance.now()+1000;},apagarDestino(){marker.visible=false;}};
 }
