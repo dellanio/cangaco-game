@@ -1,0 +1,514 @@
+{
+  "method": "GLB JSON/accessors/BIN; vertices nao sao triangulos; chamadas de quadro nao medidas; apenas leitura",
+  "assets": [
+    {
+      "source": "serf--10-meshy--serf-rigged.glb",
+      "sha256": "47b5204dbebb767ecccc7711e6d95fc2c4526819a091bd34714f8edf97cce5f8",
+      "bytes": 15672312,
+      "verticesUniquePositionAccessors": 38226,
+      "triangles": 31079,
+      "meshDefinitions": 1,
+      "primitives": 1,
+      "materials": 1,
+      "geometryDrawsPerUnbatchedInstance": 1,
+      "actualFrameDrawCalls": null,
+      "skins": 1,
+      "jointsPerSkin": [
+        24
+      ],
+      "weightAccessors": [
+        {
+          "accessor": 5,
+          "vertices": 38226,
+          "slots": 4,
+          "maxNonzeroInThisSet": 4,
+          "sumMin": 0.9999998575076461,
+          "sumMax": 1.0000001192092896
+        }
+      ],
+      "textures": [
+        {
+          "image": 0,
+          "mime": "image/png",
+          "bytes": 5801186,
+          "width": 2048,
+          "height": 2048
+        },
+        {
+          "image": 1,
+          "mime": "image/png",
+          "bytes": 6773290,
+          "width": 2048,
+          "height": 2048
+        },
+        {
+          "image": 2,
+          "mime": "image/png",
+          "bytes": 229647,
+          "width": 4096,
+          "height": 4096
+        }
+      ],
+      "animationNames": [
+        "Armature|clip0|baselayer"
+      ],
+      "embeddedLights": 0,
+      "rigSignatureSha256": "40cb415bd6c3f998573ef0833e8244e46f717f4e1484a9829b8a3708ba9bc567",
+      "retargetCompatibility": "pendente de ensaio; assinatura/24 joints nao certificam compatibilidade"
+    },
+    {
+      "source": "serf--10-meshy--serf-walk.glb",
+      "sha256": "e51a7ac7822c1973be6c7aa8a69924f0b8b2a642f7b89d3febfff297a0e330f8",
+      "bytes": 15652240,
+      "verticesUniquePositionAccessors": 38226,
+      "triangles": 31079,
+      "meshDefinitions": 1,
+      "primitives": 1,
+      "materials": 1,
+      "geometryDrawsPerUnbatchedInstance": 1,
+      "actualFrameDrawCalls": null,
+      "skins": 1,
+      "jointsPerSkin": [
+        24
+      ],
+      "weightAccessors": [
+        {
+          "accessor": 5,
+          "vertices": 38226,
+          "slots": 4,
+          "maxNonzeroInThisSet": 4,
+          "sumMin": 0.9999998575076461,
+          "sumMax": 1.0000001192092896
+        }
+      ],
+      "textures": [
+        {
+          "image": 0,
+          "mime": "image/png",
+          "bytes": 5801186,
+          "width": 2048,
+          "height": 2048
+        },
+        {
+          "image": 1,
+          "mime": "image/png",
+          "bytes": 6773290,
+          "width": 2048,
+          "height": 2048
+        },
+        {
+          "image": 2,
+          "mime": "image/png",
+          "bytes": 229647,
+          "width": 4096,
+          "height": 4096
+        }
+      ],
+      "animationNames": [
+        "Armature|walking_man|baselayer"
+      ],
+      "embeddedLights": 0,
+      "rigSignatureSha256": "40cb415bd6c3f998573ef0833e8244e46f717f4e1484a9829b8a3708ba9bc567",
+      "retargetCompatibility": "pendente de ensaio; assinatura/24 joints nao certificam compatibilidade"
+    },
+    {
+      "source": "serf--10-meshy--serf-run.glb",
+      "sha256": "2af0fa568578bd68cd7c5d40ee9afbef6f3fc68991c619f7c593909c13fd5e06",
+      "bytes": 15641604,
+      "verticesUniquePositionAccessors": 38226,
+      "triangles": 31079,
+      "meshDefinitions": 1,
+      "primitives": 1,
+      "materials": 1,
+      "geometryDrawsPerUnbatchedInstance": 1,
+      "actualFrameDrawCalls": null,
+      "skins": 1,
+      "jointsPerSkin": [
+        24
+      ],
+      "weightAccessors": [
+        {
+          "accessor": 5,
+          "vertices": 38226,
+          "slots": 4,
+          "maxNonzeroInThisSet": 4,
+          "sumMin": 0.9999998575076461,
+          "sumMax": 1.0000001192092896
+        }
+      ],
+      "textures": [
+        {
+          "image": 0,
+          "mime": "image/png",
+          "bytes": 5801186,
+          "width": 2048,
+          "height": 2048
+        },
+        {
+          "image": 1,
+          "mime": "image/png",
+          "bytes": 6773290,
+          "width": 2048,
+          "height": 2048
+        },
+        {
+          "image": 2,
+          "mime": "image/png",
+          "bytes": 229647,
+          "width": 4096,
+          "height": 4096
+        }
+      ],
+      "animationNames": [
+        "Armature|running|baselayer"
+      ],
+      "embeddedLights": 0,
+      "rigSignatureSha256": "40cb415bd6c3f998573ef0833e8244e46f717f4e1484a9829b8a3708ba9bc567",
+      "retargetCompatibility": "pendente de ensaio; assinatura/24 joints nao certificam compatibilidade"
+    },
+    {
+      "source": "woodcutter--rigged.glb",
+      "sha256": "ccb44cf3e00db0d466377f11f67f2748f637fffb196661c8a9f7785fdeae8c45",
+      "bytes": 3937744,
+      "verticesUniquePositionAccessors": 6696,
+      "triangles": 8380,
+      "meshDefinitions": 1,
+      "primitives": 1,
+      "materials": 1,
+      "geometryDrawsPerUnbatchedInstance": 1,
+      "actualFrameDrawCalls": null,
+      "skins": 1,
+      "jointsPerSkin": [
+        24
+      ],
+      "weightAccessors": [
+        {
+          "accessor": 5,
+          "vertices": 6696,
+          "slots": 4,
+          "maxNonzeroInThisSet": 4,
+          "sumMin": 0.9999998733401299,
+          "sumMax": 1.0000001154839993
+        }
+      ],
+      "textures": [
+        {
+          "image": 0,
+          "mime": "image/jpeg",
+          "bytes": 3351729,
+          "width": 2048,
+          "height": 2048
+        }
+      ],
+      "animationNames": [
+        "Armature|clip0|baselayer"
+      ],
+      "embeddedLights": 0,
+      "rigSignatureSha256": "597563b01892dae274851b7d1aa3410148616e3028bd8ff45067c4515a719ecd",
+      "retargetCompatibility": "pendente de ensaio; assinatura/24 joints nao certificam compatibilidade"
+    },
+    {
+      "source": "woodcutter--walk.glb",
+      "sha256": "122fb327e9bf1ee6a347a859756fe229c5d1d7b3d8a9eb4b21fae778e12e921c",
+      "bytes": 3918568,
+      "verticesUniquePositionAccessors": 6696,
+      "triangles": 8380,
+      "meshDefinitions": 1,
+      "primitives": 1,
+      "materials": 1,
+      "geometryDrawsPerUnbatchedInstance": 1,
+      "actualFrameDrawCalls": null,
+      "skins": 1,
+      "jointsPerSkin": [
+        24
+      ],
+      "weightAccessors": [
+        {
+          "accessor": 5,
+          "vertices": 6696,
+          "slots": 4,
+          "maxNonzeroInThisSet": 4,
+          "sumMin": 0.9999998733401299,
+          "sumMax": 1.0000001154839993
+        }
+      ],
+      "textures": [
+        {
+          "image": 0,
+          "mime": "image/jpeg",
+          "bytes": 3351729,
+          "width": 2048,
+          "height": 2048
+        }
+      ],
+      "animationNames": [
+        "Armature|walking_man|baselayer"
+      ],
+      "embeddedLights": 0,
+      "rigSignatureSha256": "597563b01892dae274851b7d1aa3410148616e3028bd8ff45067c4515a719ecd",
+      "retargetCompatibility": "pendente de ensaio; assinatura/24 joints nao certificam compatibilidade"
+    },
+    {
+      "source": "woodcutter--run.glb",
+      "sha256": "eb47b0a792be4017dec7ffa728659a83cc0f3d1c76e43318902e0402b5fc9bd5",
+      "bytes": 3907912,
+      "verticesUniquePositionAccessors": 6696,
+      "triangles": 8380,
+      "meshDefinitions": 1,
+      "primitives": 1,
+      "materials": 1,
+      "geometryDrawsPerUnbatchedInstance": 1,
+      "actualFrameDrawCalls": null,
+      "skins": 1,
+      "jointsPerSkin": [
+        24
+      ],
+      "weightAccessors": [
+        {
+          "accessor": 5,
+          "vertices": 6696,
+          "slots": 4,
+          "maxNonzeroInThisSet": 4,
+          "sumMin": 0.9999998733401299,
+          "sumMax": 1.0000001154839993
+        }
+      ],
+      "textures": [
+        {
+          "image": 0,
+          "mime": "image/jpeg",
+          "bytes": 3351729,
+          "width": 2048,
+          "height": 2048
+        }
+      ],
+      "animationNames": [
+        "Armature|running|baselayer"
+      ],
+      "embeddedLights": 0,
+      "rigSignatureSha256": "597563b01892dae274851b7d1aa3410148616e3028bd8ff45067c4515a719ecd",
+      "retargetCompatibility": "pendente de ensaio; assinatura/24 joints nao certificam compatibilidade"
+    },
+    {
+      "source": "stonemason--rigged.glb",
+      "sha256": "9ed24beaad0a0a218fc52b3a9a9f8e8153b17eb0ec3e8a985bc99fc14facbc0a",
+      "bytes": 4064072,
+      "verticesUniquePositionAccessors": 6507,
+      "triangles": 8320,
+      "meshDefinitions": 1,
+      "primitives": 1,
+      "materials": 1,
+      "geometryDrawsPerUnbatchedInstance": 1,
+      "actualFrameDrawCalls": null,
+      "skins": 1,
+      "jointsPerSkin": [
+        24
+      ],
+      "weightAccessors": [
+        {
+          "accessor": 5,
+          "vertices": 6507,
+          "slots": 4,
+          "maxNonzeroInThisSet": 4,
+          "sumMin": 0.9999998733401299,
+          "sumMax": 1.0000001192092896
+        }
+      ],
+      "textures": [
+        {
+          "image": 0,
+          "mime": "image/jpeg",
+          "bytes": 3491362,
+          "width": 2048,
+          "height": 2048
+        }
+      ],
+      "animationNames": [
+        "Armature|clip0|baselayer"
+      ],
+      "embeddedLights": 0,
+      "rigSignatureSha256": "c8b20567026c896808acfd59db6fb36c7703b93571db3d51caff44a56038bc80",
+      "retargetCompatibility": "pendente de ensaio; assinatura/24 joints nao certificam compatibilidade"
+    },
+    {
+      "source": "stonemason--walk.glb",
+      "sha256": "d64d3896be7cbe004c52b8af7fb1a633be3b20c1a68c967a83a78424f42640dd",
+      "bytes": 4044944,
+      "verticesUniquePositionAccessors": 6507,
+      "triangles": 8320,
+      "meshDefinitions": 1,
+      "primitives": 1,
+      "materials": 1,
+      "geometryDrawsPerUnbatchedInstance": 1,
+      "actualFrameDrawCalls": null,
+      "skins": 1,
+      "jointsPerSkin": [
+        24
+      ],
+      "weightAccessors": [
+        {
+          "accessor": 5,
+          "vertices": 6507,
+          "slots": 4,
+          "maxNonzeroInThisSet": 4,
+          "sumMin": 0.9999998733401299,
+          "sumMax": 1.0000001192092896
+        }
+      ],
+      "textures": [
+        {
+          "image": 0,
+          "mime": "image/jpeg",
+          "bytes": 3491362,
+          "width": 2048,
+          "height": 2048
+        }
+      ],
+      "animationNames": [
+        "Armature|walking_man|baselayer"
+      ],
+      "embeddedLights": 0,
+      "rigSignatureSha256": "c8b20567026c896808acfd59db6fb36c7703b93571db3d51caff44a56038bc80",
+      "retargetCompatibility": "pendente de ensaio; assinatura/24 joints nao certificam compatibilidade"
+    },
+    {
+      "source": "stonemason--run.glb",
+      "sha256": "e323078861e084f11a9de98e0ac001a5c28d5a9887ac1ce981798367428d62f7",
+      "bytes": 4034344,
+      "verticesUniquePositionAccessors": 6507,
+      "triangles": 8320,
+      "meshDefinitions": 1,
+      "primitives": 1,
+      "materials": 1,
+      "geometryDrawsPerUnbatchedInstance": 1,
+      "actualFrameDrawCalls": null,
+      "skins": 1,
+      "jointsPerSkin": [
+        24
+      ],
+      "weightAccessors": [
+        {
+          "accessor": 5,
+          "vertices": 6507,
+          "slots": 4,
+          "maxNonzeroInThisSet": 4,
+          "sumMin": 0.9999998733401299,
+          "sumMax": 1.0000001192092896
+        }
+      ],
+      "textures": [
+        {
+          "image": 0,
+          "mime": "image/jpeg",
+          "bytes": 3491362,
+          "width": 2048,
+          "height": 2048
+        }
+      ],
+      "animationNames": [
+        "Armature|running|baselayer"
+      ],
+      "embeddedLights": 0,
+      "rigSignatureSha256": "c8b20567026c896808acfd59db6fb36c7703b93571db3d51caff44a56038bc80",
+      "retargetCompatibility": "pendente de ensaio; assinatura/24 joints nao certificam compatibilidade"
+    },
+    {
+      "source": "woodcutters--model-original.glb",
+      "sha256": "a33f0b7365b304a222182f358cd681d31b99a47d6c7c9be8cee4dcd8071a9d77",
+      "bytes": 4294428,
+      "verticesUniquePositionAccessors": 18708,
+      "triangles": 14514,
+      "meshDefinitions": 1,
+      "primitives": 1,
+      "materials": 1,
+      "geometryDrawsPerUnbatchedInstance": 1,
+      "actualFrameDrawCalls": null,
+      "skins": 0,
+      "jointsPerSkin": [],
+      "weightAccessors": [],
+      "textures": [
+        {
+          "image": 0,
+          "mime": "image/jpeg",
+          "bytes": 3519881,
+          "width": 2048,
+          "height": 2048
+        }
+      ],
+      "animationNames": [],
+      "embeddedLights": 0,
+      "rigSignatureSha256": null,
+      "retargetCompatibility": "pendente de ensaio; assinatura/24 joints nao certificam compatibilidade"
+    },
+    {
+      "source": "quarry--model-original.glb",
+      "sha256": "7321ea6ea413e830380ccc85c1d8c9e3236bfb9e5b5fc9fc8542b4d1ca97277b",
+      "bytes": 4274940,
+      "verticesUniquePositionAccessors": 18915,
+      "triangles": 14307,
+      "meshDefinitions": 1,
+      "primitives": 1,
+      "materials": 1,
+      "geometryDrawsPerUnbatchedInstance": 1,
+      "actualFrameDrawCalls": null,
+      "skins": 0,
+      "jointsPerSkin": [],
+      "weightAccessors": [],
+      "textures": [
+        {
+          "image": 0,
+          "mime": "image/jpeg",
+          "bytes": 3496207,
+          "width": 2048,
+          "height": 2048
+        }
+      ],
+      "animationNames": [],
+      "embeddedLights": 0,
+      "rigSignatureSha256": null,
+      "retargetCompatibility": "pendente de ensaio; assinatura/24 joints nao certificam compatibilidade"
+    },
+    {
+      "source": "arvore-otimizada--arvore-lod-16k.glb",
+      "sha256": "1705435c91021bf6d288997a7ee877b29ebe3a8578c9203ded7c26540d8ddc4c",
+      "bytes": 533556,
+      "verticesUniquePositionAccessors": 3136,
+      "triangles": 16475,
+      "meshDefinitions": 1,
+      "primitives": 1,
+      "materials": 1,
+      "geometryDrawsPerUnbatchedInstance": 1,
+      "actualFrameDrawCalls": null,
+      "skins": 0,
+      "jointsPerSkin": [],
+      "weightAccessors": [],
+      "textures": [
+        {
+          "image": 0,
+          "mime": "image/jpeg",
+          "bytes": 102061,
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "image": 1,
+          "mime": "image/jpeg",
+          "bytes": 153401,
+          "width": 1024,
+          "height": 1024
+        },
+        {
+          "image": 2,
+          "mime": "image/jpeg",
+          "bytes": 26940,
+          "width": 1024,
+          "height": 1024
+        }
+      ],
+      "animationNames": [],
+      "embeddedLights": 0,
+      "rigSignatureSha256": null,
+      "retargetCompatibility": "pendente de ensaio; assinatura/24 joints nao certificam compatibilidade"
+    }
+  ]
+}
