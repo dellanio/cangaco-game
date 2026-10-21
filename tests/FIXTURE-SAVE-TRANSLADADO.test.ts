@@ -52,8 +52,9 @@ describe('fixture-save-transladado', () => {
   });
   it('translada o mapa sem regerar recursos ou alterar seu argumento', () => {
     const mapa = { largura: 2, altura: 2, legenda: { g: 'grama', m: 'montanha' }, linhas: ['gm', 'gg'], recursos: { tree: [[0, 1]] } };
-    expect(transladarMapa(mapa, 1)).toEqual({ ...mapa, largura: 3, altura: 3, linhas: ['ggg', 'ggm', 'ggg'], recursos: { tree: [[1, 2]] } });
+    expect(transladarMapa(mapa, 1)).toEqual({ ...mapa, largura: 3, altura: 3, origemProcedural: { gx: 1, gy: 1 }, linhas: ['ggg', 'ggm', 'ggg'], recursos: { tree: [[1, 2]] } });
     expect(mapa.linhas).toEqual(['gm', 'gg']);
     expect(mapa.recursos).toEqual({ tree: [[0, 1]] });
+    expect(mapa).not.toHaveProperty('origemProcedural');
   });
 });
