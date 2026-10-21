@@ -113,6 +113,8 @@ export type TipoDeCamada = (typeof TIPOS_DE_CAMADA)[number];
  * `footprint` fica `[1, 1]` nos quatro: nenhum deles ocupa mais de um tile na sim.
  */
 export interface EntradaDeCamada {
+  /** Densidade do atlas de previa; tamanho fisico = tamanho * escala. */
+  readonly escalaDeExibicao?: number;
   readonly id: string;
   readonly tipo: TipoDeCamada;
   readonly footprint: readonly [number, number];

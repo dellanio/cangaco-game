@@ -1,0 +1,42 @@
+{
+  "id": "woodcutter",
+  "tipo": "unidade",
+  "footprint": [
+    1,
+    1
+  ],
+  "tamanho": [
+    192,
+    320
+  ],
+  "anchor": [
+    0.5,
+    0.8625
+  ],
+  "escalaDeExibicao": 0.5,
+  "estados": {},
+  "atlas": "sprites/previas/lenhador-piloto/woodcutter.json",
+  "animacoes": {
+    "parado": {
+      "quadros": 1,
+      "laco": true,
+      "fps": 1
+    },
+    "andar": {
+      "quadros": 16,
+      "laco": true,
+      "tilesPorCiclo": 1
+    },
+    "trabalhar": {
+      "quadros": 16,
+      "laco": true,
+      "fps": 10
+    }
+  },
+  "licenca": "Gerado nativamente para o projeto;mesmas fontes dos pilotos preservados",
+  "origem": {
+    "base": "base/woodcutter/piloto-no-jogo.json",
+    "semente": null,
+    "nota": "Piloto frontal candidato DEV;nao aprovado;demaisdirecoes emfallback"
+  }
+}

@@ -1,3 +1,4 @@
+import { pilotoDoLenhador } from '../lenhador-piloto';
 import {ChuvaSuave} from '../chuva-suave';
 import { atlasDosRocados, indiceComBordaDoRocado, vizinhosDoRocado } from '../roca-bordas';
 import { CamadaDaPreviaCorrecoes } from '../camada-previa-correcoes-pintadas';
@@ -473,6 +474,8 @@ export class WorldScene extends Phaser.Scene {
       this.load.off(Phaser.Loader.Events.PROGRESS, this.aoCarregar);
       this.aoCarregar(1);
     });
+    const lenhadorPiloto = pilotoDoLenhador();
+    if (lenhadorPiloto) this.load.atlas(lenhadorPiloto.atlas.chave, lenhadorPiloto.atlas.url, lenhadorPiloto.atlas.dados);
     const depuracao = depuracaoRegistrada();
     const tipos = tiposPresentes(this.ponte.atual);
     const daDepuracao = new Set<string>();

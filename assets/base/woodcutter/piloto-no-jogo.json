@@ -1,0 +1,38 @@
+{
+  "aceite": "f0e577c0",
+  "sources": [
+    {
+      "action": "andar",
+      "source": "D:/projetos-pessoal/cangaco-game-candidatos/arte/hand-painted-fase2/woodcutter/andar-s-v2.png",
+      "sha256": "97ab5f45c5e7e78faf76d6be511ead983c187184eb07b23128656b33a5db8337",
+      "scale": 0.5910652920962199,
+      "registration": "marcos historicos preservados,sem nova anatomia ou ajuste por resultado"
+    },
+    {
+      "action": "trabalhar",
+      "source": "D:/projetos-pessoal/cangaco-game-candidatos/arte/hand-painted-fase2/woodcutter/trabalhar-s-v1.png",
+      "sha256": "74facab529e6313903e3a991031454de1866a9bfb77665347727f985c04c985e",
+      "scale": 0.6209386281588448,
+      "registration": "marcos historicos preservados,sem nova anatomia ou ajuste por resultado"
+    },
+    {
+      "action": "parado",
+      "source": "D:/projetos-pessoal/cangaco-game-candidatos/arte/hand-painted-fase2/woodcutter/base-s.png",
+      "sha256": "ff3e331a5c40b71e316b2903dbb407db414c518aaa5203299cfe17fc10031f66"
+    }
+  ],
+  "frames": 33,
+  "frameSize": [
+    192,
+    320
+  ],
+  "displaySize": [
+    96,
+    160
+  ],
+  "atlasBytes": 1594999,
+  "atlasSha256": "10d7f3ba107013c0fbf81a5186818b137195734c47170527ceee7581017ea1d6",
+  "limites": "Caminhada reprovada temporalmente;envelope160somenteDEV;nao aprova96x128;identidade historica do piloto",
+  "novasGeracoes": 0,
+  "padraoAlterado": false
+}

@@ -1,3 +1,4 @@
+import { registrarPilotoDoLenhador } from './render/lenhador-piloto';
 // A porta de entrada da pagina. So pergunta pelo WebGL (`render/webgl.ts`) e, com ele,
 // carrega `main.ts`, que monta o jogo inteiro. Sem WebGL, `main.ts` nunca roda: nem o
 // Phaser.Game, nem o HUD pela metade.
@@ -192,6 +193,9 @@ void iniciarSeHouverWebgl(document, async () => {
   }
   if (import.meta.env.DEV && tiposDeDepuracao(window.location.search).includes(new URLSearchParams(window.location.search).get('vitrine') ?? '')) {
     return import('./render/vitrine-serf');
+  }
+  if (import.meta.env.DEV && new URLSearchParams(window.location.search).get('lenhadorPiloto') === '1') {
+    registrarPilotoDoLenhador((await import('./render/lenhador-piloto-fontes')).piloto);
   }
   // J-TELA-SALA-POR-LINK: /sala/<CODIGO> abre direto no saguao dessa sala; ?sala=nova, no pedido de nome para criar uma
   const codigoDaSala = codigoDaSalaNoCaminho(window.location.pathname);

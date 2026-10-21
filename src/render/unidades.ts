@@ -1,3 +1,4 @@
+import { spriteDoLenhadorPiloto } from './lenhador-piloto';
 /**
  * As unidades na tela (F10). O render LE o estado e desenha: a posicao de cada tick vem de
  * `posicaoDaUnidade` (funcao pura do estado, em `sim/selectors.ts`) — o tile onde a unidade
@@ -321,6 +322,7 @@ export function criarCamadaDeUnidades(
       item.imagem.setTexture(sprite.chave);
     }
     if (item.spriteAnimado && item.imagem.frame.name !== item.spriteAnimado.frame) item.imagem.setFrame(item.spriteAnimado.frame);
+    item.imagem.setScale(sprite.entrada.escalaDeExibicao ?? 1);
     item.imagem.setOrigin(sprite.entrada.anchor[0], sprite.entrada.anchor[1]);
     item.imagem.setFlipX(sprite.espelhar);
     item.imagem.setVisible(true);
@@ -580,6 +582,10 @@ export function criarCamadaDeUnidades(
               item.spriteAnimado = spriteDoAtlas(manifestoAnimado, unidade.tipo, item.animacao, item.direcao, item.quadro,
                 (chave, frame) => cena.textures.exists(chave) && cena.textures.get(chave).has(frame));
             }
+            item.spriteAnimado = spriteDoLenhadorPiloto(unidade.tipo, item.animacao, item.direcao,
+              noLote?.andando ? noLote.distanciaPx / ladoDoTile : item.distancia,
+              Math.max(0, tempoDeAnimacao(estado.tick, alfa) - item.inicioDaAcao) / tempo.tickHz,
+              (chave, frame) => cena.textures.exists(chave) && cena.textures.get(chave).has(frame)) ?? item.spriteAnimado;
             // I-TELA-LENHADOR-CORTA-E-DERRUBA: a cada golpe do machado no tronco, as lascas saltam
             if (arvoreCortada !== null && acao === 'trabalhar' && gestoDoTrabalho.lenhador) {
               if (entrouNoGolpe(item.quadroDoCorte, item.quadro, gestoDoTrabalho.lenhador.quadrosDoGolpe)) {
