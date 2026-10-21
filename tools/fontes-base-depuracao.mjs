@@ -39,6 +39,8 @@ function cinco(im){
   });
 }
 export function baseNativa(id,legado,embed){
+  // O Serf histórico do pacote3D foi rejeitado; a página usa seu atlas atual.
+  if(id==='serf')return {image:null,frames:{}};
   const index=JSON.parse(fs.readFileSync(root+'/indice.json','utf8')),front=index.find(x=>x.id===id);
   if(!front)throw Error('Frente ausente:'+id);
   const f=decodePng(fs.readFileSync(root+'/'+front.arquivo)),frontImage=crop(f,limitesPixels(f)),views={s:frontImage};

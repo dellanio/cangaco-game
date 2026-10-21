@@ -57,10 +57,12 @@ async function roteiro({page,estado,afirmar,capturar}) {
 
   afirmar(wood.metrics.texture.join('x')==='192x320'&&wood.metrics.percent===100,'Lenhador 192x320 sem ampliação no zoom2');
 
-  const legacy = metrics.find(t=>t.id!=='woodcutter'&&t.id!=='laborer'&&t.action==='andar');
+  const legacy = metrics.find(t=>t.id==='stonemason'&&t.action==='andar');
 
   afirmar(legacy.metrics.texture.join('x')==='64x96'&&legacy.metrics.percent===50,'caminhada legada ampliada2x: densidade50%');
 
+  const serf=metrics.find(t=>t.id==='serf'&&t.action==='parado');
+  afirmar(serf.frames===4&&serf.metrics.texture.join('x')==='64x96'&&!serf.source.includes('master'),'Serf repouso é o atlas atual, sem imagem histórica');
   const native = metrics.find(t=>t.id===legacy.id&&t.action==='parado');
 
   afirmar(native.metrics.figure[1]>legacy.metrics.figure[1]*2&&native.metrics.percent===100,'base master preserva mais pixels que animação legada');

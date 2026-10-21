@@ -170,3 +170,9 @@ Pedreiro full-frame candidata1 REPROVADA1/2 por revisao_serf:2→3→4troca/reve
 
 2026-10-20 Pedreiro full-frame16/S tentativa2, image_gen2desteid, exec-6cddd0d9-d5e0-4bb1-a10a-a03c5d1c598e; externo unidades16-20261020/stonemason/andar-s-2.png SHA256 209C7131661653CBAF357D2DB8762240A38CCB43BCCE3692EA7A76AA05E555BB. Guia tecnico como edit-target primario, identidade propria original-2secundaria. Prompt externo andar-s-2-prompt.txt. Conferir16poses,nada integrado.
 Pedreiro full-frame candidata2REPROVADA2/2:SEemvezS,1-13mesmafamilia,14/16opostas isoladas;guia naoobedecido. Fontes/alfa intactos. Encerraid,semexpansao/integracao,proximoLenhador. Registro assets/base/stonemason/registro.json. Descoberta pública SpriteCookframe-engineoutput_frames16;semtool/autenticacaoexposta,nenhumacredencial/custo novo.
+
+
+## 2026-10-21 — ciclos-oito: Pedreiro base primeira candidata
+Aceite3a590062 antes da arte;rodada própria solicitada,nao reabreunidades16. Orçamento2por estado(basePedreiro/andarPedreiro/trabalharPedreiro/andarLenhador),total8. Primeira chamadaexec-0db66119-9c96-4da0-9416-3e46053148ea,fonte própriaoriginal-2.png;capacete branco5vistas,identidade preservada segundo revisão independente revisao_ciclos_oito. PNG/prompt/hash/auditoria externos em arte/ciclos-oito-20261021/stonemason/base-capacete-1.{png,json}. Eapta sócomoreferência;vistaNferramenta encosta na borda,pendente/nao integrar integralmente. Base1/2chamadas,total1/8;zeroSpriteCook,custo monetário não informado. Próximo corrigir margem direita ou gerar pilotoE usando figuraE íntegra;nenhuma animação nova alegada.
+
+Revisão retificada antes de outra geração:1983x793,bboxalfa128[32,69,1964,729],colunadireita0pixels,margem19px. Revisor retirou suspeita de corteN,contorno fechado. Base5vistas apta como referência estática,sem gastarcorreção;aprovação do operador pendente. Próximo pilotoL8deandar.
