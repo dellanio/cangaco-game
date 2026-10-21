@@ -6,8 +6,13 @@
       "sha256": "47b5204dbebb767ecccc7711e6d95fc2c4526819a091bd34714f8edf97cce5f8",
       "license": "pendente de verificação",
       "credits": "Meshy; acervo autorizado pelo sponsor",
-      "task_id": "pendente: consultar proveniencia do acervo",
-      "sourcePNG": "pendente: consultar proveniencia do acervo"
+      "task_id": "01a15b6f-91e2-729f-8fba-e050fd488cf7",
+      "sourcePNG": "80-assets-meshy/serf/00-fonte/serf-fonte-crop.png",
+      "generation_task_id": "01a15b64-07c7-724c-9550-734e20aa297f",
+      "remesh_task_id": "01a15b6d-fb38-722f-b34a-86310b808d28",
+      "sourcePNGNote": "Referência visual preservada; o manifesto não identifica qual PNG exata foi enviada na requisição original.",
+      "provenance": "80-assets-meshy/serf/MANIFEST.json",
+      "historicalCredits": 40
     },
     {
       "file": "serf--10-meshy--serf-walk.glb",
@@ -15,8 +20,13 @@
       "sha256": "e51a7ac7822c1973be6c7aa8a69924f0b8b2a642f7b89d3febfff297a0e330f8",
       "license": "pendente de verificação",
       "credits": "Meshy; acervo autorizado pelo sponsor",
-      "task_id": "pendente: consultar proveniencia do acervo",
-      "sourcePNG": "pendente: consultar proveniencia do acervo"
+      "task_id": "01a15b6f-91e2-729f-8fba-e050fd488cf7",
+      "sourcePNG": "80-assets-meshy/serf/00-fonte/serf-fonte-crop.png",
+      "generation_task_id": "01a15b64-07c7-724c-9550-734e20aa297f",
+      "remesh_task_id": "01a15b6d-fb38-722f-b34a-86310b808d28",
+      "sourcePNGNote": "Referência visual preservada; o manifesto não identifica qual PNG exata foi enviada na requisição original.",
+      "provenance": "80-assets-meshy/serf/MANIFEST.json",
+      "historicalCredits": 40
     },
     {
       "file": "serf--10-meshy--serf-run.glb",
@@ -24,8 +34,13 @@
       "sha256": "2af0fa568578bd68cd7c5d40ee9afbef6f3fc68991c619f7c593909c13fd5e06",
       "license": "pendente de verificação",
       "credits": "Meshy; acervo autorizado pelo sponsor",
-      "task_id": "pendente: consultar proveniencia do acervo",
-      "sourcePNG": "pendente: consultar proveniencia do acervo"
+      "task_id": "01a15b6f-91e2-729f-8fba-e050fd488cf7",
+      "sourcePNG": "80-assets-meshy/serf/00-fonte/serf-fonte-crop.png",
+      "generation_task_id": "01a15b64-07c7-724c-9550-734e20aa297f",
+      "remesh_task_id": "01a15b6d-fb38-722f-b34a-86310b808d28",
+      "sourcePNGNote": "Referência visual preservada; o manifesto não identifica qual PNG exata foi enviada na requisição original.",
+      "provenance": "80-assets-meshy/serf/MANIFEST.json",
+      "historicalCredits": 40
     },
     {
       "file": "woodcutter--rigged.glb",
@@ -33,8 +48,11 @@
       "sha256": "ccb44cf3e00db0d466377f11f67f2748f637fffb196661c8a9f7785fdeae8c45",
       "license": "pendente de verificação",
       "credits": "Meshy; acervo autorizado pelo sponsor",
-      "task_id": "pendente: consultar proveniencia do acervo",
-      "sourcePNG": "pendente: consultar proveniencia do acervo"
+      "task_id": "01a15c66-79ab-756b-a4d7-4e13df08d459",
+      "sourcePNG": "C:/Users/della/OneDrive/Desktop/FONTES PARA 3D cangaco-29-unidades-frente-para-3d/png/04_woodcutter_lenhador_frente.png",
+      "generation_task_id": "01a15c63-d914-71dc-b5bf-4c01dd98a500",
+      "provenance": "80-assets-meshy/woodcutter/manifest.json",
+      "historicalCredits": 20
     },
     {
       "file": "woodcutter--walk.glb",
@@ -42,8 +60,11 @@
       "sha256": "122fb327e9bf1ee6a347a859756fe229c5d1d7b3d8a9eb4b21fae778e12e921c",
       "license": "pendente de verificação",
       "credits": "Meshy; acervo autorizado pelo sponsor",
-      "task_id": "pendente: consultar proveniencia do acervo",
-      "sourcePNG": "pendente: consultar proveniencia do acervo"
+      "task_id": "01a15c66-79ab-756b-a4d7-4e13df08d459",
+      "sourcePNG": "C:/Users/della/OneDrive/Desktop/FONTES PARA 3D cangaco-29-unidades-frente-para-3d/png/04_woodcutter_lenhador_frente.png",
+      "generation_task_id": "01a15c63-d914-71dc-b5bf-4c01dd98a500",
+      "provenance": "80-assets-meshy/woodcutter/manifest.json",
+      "historicalCredits": 20
     },
     {
       "file": "woodcutter--run.glb",
@@ -51,8 +72,11 @@
       "sha256": "eb47b0a792be4017dec7ffa728659a83cc0f3d1c76e43318902e0402b5fc9bd5",
       "license": "pendente de verificação",
       "credits": "Meshy; acervo autorizado pelo sponsor",
-      "task_id": "pendente: consultar proveniencia do acervo",
-      "sourcePNG": "pendente: consultar proveniencia do acervo"
+      "task_id": "01a15c66-79ab-756b-a4d7-4e13df08d459",
+      "sourcePNG": "C:/Users/della/OneDrive/Desktop/FONTES PARA 3D cangaco-29-unidades-frente-para-3d/png/04_woodcutter_lenhador_frente.png",
+      "generation_task_id": "01a15c63-d914-71dc-b5bf-4c01dd98a500",
+      "provenance": "80-assets-meshy/woodcutter/manifest.json",
+      "historicalCredits": 20
     },
     {
       "file": "stonemason--rigged.glb",
@@ -60,8 +84,11 @@
       "sha256": "9ed24beaad0a0a218fc52b3a9a9f8e8153b17eb0ec3e8a985bc99fc14facbc0a",
       "license": "pendente de verificação",
       "credits": "Meshy; acervo autorizado pelo sponsor",
-      "task_id": "pendente: consultar proveniencia do acervo",
-      "sourcePNG": "pendente: consultar proveniencia do acervo"
+      "task_id": "01a15c66-83e0-7366-b3cc-25fd9b19ee08",
+      "sourcePNG": "C:/Users/della/OneDrive/Desktop/FONTES PARA 3D cangaco-29-unidades-frente-para-3d/png/03_stonemason_pedreiro_frente.png",
+      "generation_task_id": "01a15c63-df81-73a5-b8da-d9f8413cba87",
+      "provenance": "80-assets-meshy/stonemason/manifest.json",
+      "historicalCredits": 20
     },
     {
       "file": "stonemason--walk.glb",
@@ -69,8 +96,11 @@
       "sha256": "d64d3896be7cbe004c52b8af7fb1a633be3b20c1a68c967a83a78424f42640dd",
       "license": "pendente de verificação",
       "credits": "Meshy; acervo autorizado pelo sponsor",
-      "task_id": "pendente: consultar proveniencia do acervo",
-      "sourcePNG": "pendente: consultar proveniencia do acervo"
+      "task_id": "01a15c66-83e0-7366-b3cc-25fd9b19ee08",
+      "sourcePNG": "C:/Users/della/OneDrive/Desktop/FONTES PARA 3D cangaco-29-unidades-frente-para-3d/png/03_stonemason_pedreiro_frente.png",
+      "generation_task_id": "01a15c63-df81-73a5-b8da-d9f8413cba87",
+      "provenance": "80-assets-meshy/stonemason/manifest.json",
+      "historicalCredits": 20
     },
     {
       "file": "stonemason--run.glb",
@@ -78,8 +108,11 @@
       "sha256": "e323078861e084f11a9de98e0ac001a5c28d5a9887ac1ce981798367428d62f7",
       "license": "pendente de verificação",
       "credits": "Meshy; acervo autorizado pelo sponsor",
-      "task_id": "pendente: consultar proveniencia do acervo",
-      "sourcePNG": "pendente: consultar proveniencia do acervo"
+      "task_id": "01a15c66-83e0-7366-b3cc-25fd9b19ee08",
+      "sourcePNG": "C:/Users/della/OneDrive/Desktop/FONTES PARA 3D cangaco-29-unidades-frente-para-3d/png/03_stonemason_pedreiro_frente.png",
+      "generation_task_id": "01a15c63-df81-73a5-b8da-d9f8413cba87",
+      "provenance": "80-assets-meshy/stonemason/manifest.json",
+      "historicalCredits": 20
     },
     {
       "file": "woodcutters--model-original.glb",
@@ -87,8 +120,11 @@
       "sha256": "a33f0b7365b304a222182f358cd681d31b99a47d6c7c9be8cee4dcd8071a9d77",
       "license": "pendente de verificação",
       "credits": "Meshy; acervo autorizado pelo sponsor",
-      "task_id": "pendente: consultar proveniencia do acervo",
-      "sourcePNG": "pendente: consultar proveniencia do acervo"
+      "task_id": "01a15c63-e3fb-7059-afb4-c981182ff9c0",
+      "sourcePNG": "D:/projetos/fabrica/pianco-3d-spike/10-discovery/fonte-pianco-a6aa891/assets/base/woodcutters/woodcutters-D-master-2x.png",
+      "generation_task_id": "01a15c63-e3fb-7059-afb4-c981182ff9c0",
+      "provenance": "80-assets-meshy/woodcutters/manifest.json",
+      "historicalCredits": 15
     },
     {
       "file": "quarry--model-original.glb",
@@ -96,8 +132,11 @@
       "sha256": "7321ea6ea413e830380ccc85c1d8c9e3236bfb9e5b5fc9fc8542b4d1ca97277b",
       "license": "pendente de verificação",
       "credits": "Meshy; acervo autorizado pelo sponsor",
-      "task_id": "pendente: consultar proveniencia do acervo",
-      "sourcePNG": "pendente: consultar proveniencia do acervo"
+      "task_id": "01a15c63-e729-76cb-869e-10adb4e5e5da",
+      "sourcePNG": "D:/projetos/fabrica/pianco-3d-spike/10-discovery/fonte-pianco-a6aa891/assets/base/quarry/quarry-D-master-2x.png",
+      "generation_task_id": "01a15c63-e729-76cb-869e-10adb4e5e5da",
+      "provenance": "80-assets-meshy/quarry/manifest.json",
+      "historicalCredits": 15
     },
     {
       "file": "arvore-otimizada--arvore-lod-16k.glb",
@@ -105,8 +144,10 @@
       "sha256": "1705435c91021bf6d288997a7ee877b29ebe3a8578c9203ded7c26540d8ddc4c",
       "license": "pendente de verificação",
       "credits": "Meshy; acervo autorizado pelo sponsor",
-      "task_id": "pendente: consultar proveniencia do acervo",
-      "sourcePNG": "pendente: consultar proveniencia do acervo"
+      "task_id": "não registrado no acervo consultado",
+      "sourcePNG": "não registrada no acervo consultado",
+      "provenance": "cópia do derivado local autorizado em 80-assets-meshy/arvore-otimizada; SHA conferido",
+      "historicalCredits": null
     }
   ]
 }
