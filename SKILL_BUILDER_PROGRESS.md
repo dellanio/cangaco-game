@@ -431,3 +431,7 @@ RevisorL8aptoexperimento,porte4->5compativel,ressalva7->8toolcaboexpostomaior,se
 ### Pedreiro morteSE1..4, tentativa38/40
 Exec-328574ee-2f37-4dd1-8816-c5ea42841755/SHA2e0754966845012347ad9ed8342657bb92005006ff8faad0a339a4397d96293f/1024x1536/2307870bytes.RefguiaSE1..4+paradoSE. PrincipalabriufasesSE e toolcoerentes,boot2cruzavirtual768nãofonte;extracaocomponentespendente,revisorantes5..8.CorrecaoSE0/1,36saidas2bloqueios=38/40,2restantes.Atlas61preservado.
 RevisorSE1..4apto5..8,3->4baixo/naovoltarempe. Paddingextracao832hparaguardarbotas1/2inteiras,preservaescala;asserçãodecontagem128no canvasadicionada,semalterarfontes.Gatecontrole0/66s.
+
+### Pedreiro morteSE5..8, tentativa39/40
+Exec-30cf43d9-1c2f-455e-b79e-9a3c8b0f3c3b/SHA4ae30f30f8c2cc00cae286ca9558b7bb8ac215dd17ff2ad0a52cbd3ca021feee/1536x1024/1967375bytes. RefguiaSE5..8+SE4limpo.Apoio/quedaprono/tool2pontaslegiveis,poremorientacaoquaseLnos6..8sobparecerantesmontar.37saidas2bloqueios=39/40,1restanteparareparocomprovado.Atlas61preservado.
+SE8pranchacomumprincipalaberta,porte4->5coerente/escala178/709densidade1,parecerfinalpendente.ExtracaoSE5..8easserçãocanvas0/0.Gatecontrole0/59s.39/40,40reservadasemconsumoinutildeapenasmeiaciclonovo.
