@@ -1,0 +1,296 @@
+{
+  "data": "2026-10-22",
+  "objetivoCompleto": false,
+  "aprovacaoVisual": "operador",
+  "fontes": "assets/manifest.json e atlas de cada unidade;maximo de quadros por vista,nao total",
+  "unidades": [
+    {
+      "id": "serf",
+      "acoesDoAtlasAtual": {
+        "andar": 8,
+        "carregando": 8,
+        "morrer": 12,
+        "parado": 4
+      },
+      "estadoDaContinuacao": "ciclos pintados nao auditados nesta continuidade;nao declarar entregues"
+    },
+    {
+      "id": "laborer",
+      "acoesDoAtlasAtual": {
+        "andar": 8,
+        "morrer": 12,
+        "parado": 4,
+        "trabalhar": 8,
+        "martelar": 8,
+        "assentar": 8,
+        "arar": 8
+      },
+      "estadoDaContinuacao": "ciclos pintados nao auditados nesta continuidade;nao declarar entregues"
+    },
+    {
+      "id": "stonemason",
+      "acoesDoAtlasAtual": {
+        "parado": 1,
+        "andar": 8,
+        "trabalhar": 8,
+        "morrer": 12
+      },
+      "estadoDaContinuacao": "previa DEV97;48quadros canonicos pendentes;aprovacao visual humana"
+    },
+    {
+      "id": "woodcutter",
+      "acoesDoAtlasAtual": {
+        "andar": 8,
+        "morrer": 12,
+        "parado": 4,
+        "trabalhar": 8
+      },
+      "estadoDaContinuacao": "piloto anterior preservado;nenhum ciclo novo nesta continuidade"
+    },
+    {
+      "id": "carpenter",
+      "acoesDoAtlasAtual": {
+        "parado": 1,
+        "andar": 8,
+        "morrer": 12
+      },
+      "estadoDaContinuacao": "lotes andarS/L encerrados com duas reprovacoes cada;legado preservado"
+    },
+    {
+      "id": "farmer",
+      "acoesDoAtlasAtual": {
+        "andar": 8,
+        "morrer": 12,
+        "parado": 4,
+        "trabalhar": 8,
+        "semear": 8,
+        "colher": 8,
+        "carregando": 8
+      },
+      "estadoDaContinuacao": "ciclos pintados nao auditados nesta continuidade;nao declarar entregues"
+    },
+    {
+      "id": "baker",
+      "acoesDoAtlasAtual": {
+        "parado": 1,
+        "andar": 8,
+        "morrer": 12
+      },
+      "estadoDaContinuacao": "lote andarL encerrado com duas reprovacoes;legado preservado"
+    },
+    {
+      "id": "animal_breeder",
+      "acoesDoAtlasAtual": {
+        "parado": 1,
+        "andar": 8,
+        "morrer": 12
+      },
+      "estadoDaContinuacao": "ciclos pintados nao auditados nesta continuidade;nao declarar entregues"
+    },
+    {
+      "id": "butcher",
+      "acoesDoAtlasAtual": {
+        "parado": 1,
+        "andar": 8,
+        "morrer": 12
+      },
+      "estadoDaContinuacao": "ciclos pintados nao auditados nesta continuidade;nao declarar entregues"
+    },
+    {
+      "id": "fisherman",
+      "acoesDoAtlasAtual": {
+        "parado": 1,
+        "andar": 8,
+        "trabalhar": 8,
+        "morrer": 12
+      },
+      "estadoDaContinuacao": "ciclos pintados nao auditados nesta continuidade;nao declarar entregues"
+    },
+    {
+      "id": "miner",
+      "acoesDoAtlasAtual": {
+        "parado": 1,
+        "andar": 8,
+        "morrer": 12
+      },
+      "estadoDaContinuacao": "ciclos pintados nao auditados nesta continuidade;nao declarar entregues"
+    },
+    {
+      "id": "metallurgist",
+      "acoesDoAtlasAtual": {
+        "parado": 1,
+        "andar": 8,
+        "morrer": 12
+      },
+      "estadoDaContinuacao": "ciclos pintados nao auditados nesta continuidade;nao declarar entregues"
+    },
+    {
+      "id": "blacksmith",
+      "acoesDoAtlasAtual": {
+        "parado": 1,
+        "andar": 8,
+        "morrer": 12
+      },
+      "estadoDaContinuacao": "ciclos pintados nao auditados nesta continuidade;nao declarar entregues"
+    },
+    {
+      "id": "recruit",
+      "acoesDoAtlasAtual": {
+        "parado": 1,
+        "andar": 8,
+        "morrer": 12
+      },
+      "estadoDaContinuacao": "ciclos pintados nao auditados nesta continuidade;nao declarar entregues"
+    },
+    {
+      "id": "priest",
+      "acoesDoAtlasAtual": {
+        "parado": 1,
+        "andar": 8,
+        "rezar": 9,
+        "morrer": 12
+      },
+      "estadoDaContinuacao": "ciclos pintados nao auditados nesta continuidade;nao declarar entregues"
+    },
+    {
+      "id": "militia",
+      "acoesDoAtlasAtual": {
+        "andar": 8,
+        "morrer": 12,
+        "parado": 4,
+        "atacar": 8
+      },
+      "estadoDaContinuacao": "ciclos pintados nao auditados nesta continuidade;nao declarar entregues"
+    },
+    {
+      "id": "axe_fighter",
+      "acoesDoAtlasAtual": {
+        "parado": 1,
+        "andar": 8,
+        "atacar": 8,
+        "morrer": 12
+      },
+      "estadoDaContinuacao": "ciclos pintados nao auditados nesta continuidade;nao declarar entregues"
+    },
+    {
+      "id": "sword_fighter",
+      "acoesDoAtlasAtual": {
+        "parado": 1,
+        "andar": 8,
+        "atacar": 8,
+        "morrer": 12
+      },
+      "estadoDaContinuacao": "ciclos pintados nao auditados nesta continuidade;nao declarar entregues"
+    },
+    {
+      "id": "bowman",
+      "acoesDoAtlasAtual": {
+        "parado": 1,
+        "andar": 8,
+        "atacar": 8,
+        "morrer": 12
+      },
+      "estadoDaContinuacao": "ciclos pintados nao auditados nesta continuidade;nao declarar entregues"
+    },
+    {
+      "id": "crossbowman",
+      "acoesDoAtlasAtual": {
+        "parado": 1,
+        "andar": 8,
+        "atacar": 8,
+        "morrer": 12
+      },
+      "estadoDaContinuacao": "ciclos pintados nao auditados nesta continuidade;nao declarar entregues"
+    },
+    {
+      "id": "lance_carrier",
+      "acoesDoAtlasAtual": {
+        "parado": 1,
+        "andar": 8,
+        "atacar": 8,
+        "morrer": 12
+      },
+      "estadoDaContinuacao": "ciclos pintados nao auditados nesta continuidade;nao declarar entregues"
+    },
+    {
+      "id": "pikeman",
+      "acoesDoAtlasAtual": {
+        "parado": 1,
+        "andar": 8,
+        "atacar": 8,
+        "morrer": 12
+      },
+      "estadoDaContinuacao": "ciclos pintados nao auditados nesta continuidade;nao declarar entregues"
+    },
+    {
+      "id": "scout",
+      "acoesDoAtlasAtual": {
+        "parado": 1,
+        "andar": 8,
+        "atacar": 8,
+        "morrer": 12
+      },
+      "estadoDaContinuacao": "ciclos pintados nao auditados nesta continuidade;nao declarar entregues"
+    },
+    {
+      "id": "knight",
+      "acoesDoAtlasAtual": {
+        "parado": 1,
+        "andar": 8,
+        "atacar": 8,
+        "morrer": 12
+      },
+      "estadoDaContinuacao": "ciclos pintados nao auditados nesta continuidade;nao declarar entregues"
+    },
+    {
+      "id": "rebel",
+      "acoesDoAtlasAtual": {
+        "parado": 1,
+        "andar": 8,
+        "atacar": 8,
+        "morrer": 12
+      },
+      "estadoDaContinuacao": "ciclos pintados nao auditados nesta continuidade;nao declarar entregues"
+    },
+    {
+      "id": "rogue",
+      "acoesDoAtlasAtual": {
+        "parado": 1,
+        "andar": 8,
+        "atacar": 8,
+        "morrer": 12
+      },
+      "estadoDaContinuacao": "ciclos pintados nao auditados nesta continuidade;nao declarar entregues"
+    },
+    {
+      "id": "vagabond",
+      "acoesDoAtlasAtual": {
+        "parado": 1,
+        "andar": 8,
+        "atacar": 8,
+        "morrer": 12
+      },
+      "estadoDaContinuacao": "ciclos pintados nao auditados nesta continuidade;nao declarar entregues"
+    },
+    {
+      "id": "barbarian",
+      "acoesDoAtlasAtual": {
+        "parado": 1,
+        "andar": 8,
+        "atacar": 8,
+        "morrer": 12
+      },
+      "estadoDaContinuacao": "ciclos pintados nao auditados nesta continuidade;nao declarar entregues"
+    },
+    {
+      "id": "warrior",
+      "acoesDoAtlasAtual": {
+        "parado": 1,
+        "andar": 8,
+        "atacar": 8,
+        "morrer": 12
+      },
+      "estadoDaContinuacao": "ciclos pintados nao auditados nesta continuidade;nao declarar entregues"
+    }
+  ]
+}
