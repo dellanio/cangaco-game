@@ -446,3 +446,6 @@ Aceite70445932;exec-cced2e02-25c6-404f-8d05-6843ca61a643,PNGexterno arte/carpina
 
 ### CarpinaS tentativa2, loteencerrado
 Exec-ba6cda52-7f3f-4aa6-96c0-17d55c786953,andar-s-1-4-v2.png,SHA1be391cbc553597d91c7d5885cd6f68e99e43844dda15797af350ebda344b9f0,1024x1536/2241955bytes.Revisor/principalreprovam3/4novamente,naogerar5..8S/naointegrar. Contador2/20,correcaoS1/1usada. Alpha0..254/amostrasfundo0ecomposicaocinzaaberta mostramfundolimpo:degradêeraRGBoculto,nãodefeitodealpha.Corrigehipoteseanterior,nenhumaedicaoalpha/anatomia porcodigo. Fontes/prompts/medidasexternos.Lproximo somente apos aceiteindependentecommitado,baseLrecortepropria originalaprovado,naoSreprovada.
+
+### CarpinaL1..4 tentativa3/20
+Exec-8221321d-587f-42be-8fc0-0bd70060d5a6,SHAf173b2a1f3b1e6d1fe706d0fd6d74af8073f4ff64dc75141b116b96f4a932a63,1024x1536/2164032bytes. BaseLpropriarecorteaprovada,nenhumSreprovadocomoentrada. Principalabriu original/cinza:3agorarecolheboot,4avanca,masidentidadedaspernas/apoiossobparecer. Extracaocomponentes8/dilatacao3,0perdidos128,semfontescortadas;auditoria/prompts/fontesexternos. L1/3,correcao0/1,global3/20.Nao5..8antesrevisaopronta/controlecommitado,naointegrado.
