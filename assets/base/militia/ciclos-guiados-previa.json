@@ -11,16 +11,20 @@
     276
   ],
   "displayScale": 0.5,
-  "frames": 9,
+  "frames": 18,
   "states": {
     "parado": [
-      "s"
+      "s",
+      "l"
     ],
     "atacar": [
       "s"
+    ],
+    "andar": [
+      "l"
     ]
   },
-  "walk": "legado; primeira metade nova reprovada",
+  "walk": "L/O experimental; pose7 eleva tronco; S reprovado e demais vistas legadas",
   "sourceRoot": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\cabra-ciclos-guiados-20261022\\militia",
   "sources": [
     {
@@ -54,12 +58,44 @@
     {
       "file": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\cabra-ciclos-guiados-20261022\\militia\\atacar-s-08-derivado.png",
       "sha256": "2c3b88ebc2bc7a7ccbb0571d3e46063a32d1d2454c68011cd837382c3f00cd3f"
+    },
+    {
+      "file": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\cabra-ciclos-guiados-20261022\\militia\\andar-l-01-derivado.png",
+      "sha256": "699f742a576d4198a718054755537635356f9f28e244fc1bc5a2eaf8bd20fdd6"
+    },
+    {
+      "file": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\cabra-ciclos-guiados-20261022\\militia\\andar-l-02-derivado.png",
+      "sha256": "6ff6bd79cd69ac7368969c110f502fdd124711d4d8920bf502c5a2383054c872"
+    },
+    {
+      "file": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\cabra-ciclos-guiados-20261022\\militia\\andar-l-03-derivado.png",
+      "sha256": "90e45da71bbd9e09ca30a8ea1c45b7d24bf7f8d16789ddbdce5f726b612e1327"
+    },
+    {
+      "file": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\cabra-ciclos-guiados-20261022\\militia\\andar-l-04-derivado.png",
+      "sha256": "56625e366f14449b3af793a1093aab93aa0960538d5824fbafaa45d306415b4c"
+    },
+    {
+      "file": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\cabra-ciclos-guiados-20261022\\militia\\andar-l-05-derivado.png",
+      "sha256": "0efb026ea9d4deb378e7db858fc0de8e6c50586e3b1a18fafff48457f92a77df"
+    },
+    {
+      "file": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\cabra-ciclos-guiados-20261022\\militia\\andar-l-06-derivado.png",
+      "sha256": "5bc865abbee2f8cbf20eaffbad79d63c4625c6d3e903d7dcb28e49b1577dd472"
+    },
+    {
+      "file": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\cabra-ciclos-guiados-20261022\\militia\\andar-l-07-derivado.png",
+      "sha256": "fc759d19c42972747a30c218fd9e4c88aed4d5e84035658c1a5c1f93935930a6"
+    },
+    {
+      "file": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\cabra-ciclos-guiados-20261022\\militia\\andar-l-08-derivado.png",
+      "sha256": "12b1b5ad1734b4917ae634938906e88b36d2bc0936019e231a9950bfa236f347"
     }
   ],
   "idleSourceSha256": "255277849cce61e9d3d6c768e57370969e38f047da02fd0c99ceeed2d2af3500",
-  "atlasBytes": 362474,
-  "atlasSha256": "9875cdf0f4c3a025d9d06170d22adc0778481a9cfe38ff21688daaa4e6c08e60",
-  "nativeAttempts": 4,
+  "atlasBytes": 648776,
+  "atlasSha256": "c92fd34c74b1e192f0dfa4655d560fa217c8c587e32597cd5bebd201866b3188",
+  "nativeAttempts": 9,
   "nativeBudget": 24,
   "attackCorrectionsUsed": 1,
   "contactCorrection": {
@@ -96,6 +132,250 @@
       "7": "84f34036cc026aba185ddf2b0af99985cddbe65958223963550c3e0794160a94",
       "8": "2c3b88ebc2bc7a7ccbb0571d3e46063a32d1d2454c68011cd837382c3f00cd3f"
     },
+    "visualApproval": false
+  },
+  "preservedFramesRgba": {
+    "militia/parado/s/0000": "1cd0be235d32f342b1656c86a053a739914c8c2310b6f41f6970e101f8b6b13a",
+    "militia/atacar/s/0000": "8ad7d2c30ee6cb8da3b08d14d36f07ea013b7122cb7f87ae48f4ffed59c253fc",
+    "militia/atacar/s/0001": "d35aff146a5635056531b609c128e53d5b534981a4329796f0fbe804d5a1fb03",
+    "militia/atacar/s/0002": "95fa196fc75b56c390c25b0541f11c72550d5386e5fe00d98ad2f896c354358c",
+    "militia/atacar/s/0003": "c31be72b5ea3b964f86ed6ee4862f575192070230b4432b42f4c529839ee092c",
+    "militia/atacar/s/0004": "25cd5a506e95c2fd8239214e2992d784ad22b61dadc3291083b54afea109ef82",
+    "militia/atacar/s/0005": "b6c77b25f8763b64955a9dc05aa13ba6ec62944e7f62b71debd609128c8aaec1",
+    "militia/atacar/s/0006": "57183300daf0fd52f106d652fb5ab659857f7c3d38f51dede979f6f6fdcd2e83",
+    "militia/atacar/s/0007": "17afca6a1542d02b4b9dde34f8a4418863ca4cb34cec6689aeb86e1d294a3a5c"
+  },
+  "walkDerivation": {
+    "frameSize": [
+      320,
+      320
+    ],
+    "foot": [
+      160,
+      276
+    ],
+    "commonScale": 0.28549262994569435,
+    "displayScale": 0.5,
+    "referenceSourceHeight": 644.5,
+    "heightCaveat": "pose7 perna estendida;sem normalizacao individual",
+    "frames": [
+      {
+        "index": 1,
+        "source": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\cabra-ciclos-guiados-20261022\\militia\\andar-l-01-extraido.png",
+        "sourceSha256": "a47ce19f69f40e94afa1bdc0a7a588b15125e4b12291dfa75866c6699b6089ee",
+        "rootSource": [
+          280,
+          678
+        ],
+        "sourceCrop": [
+          59,
+          46,
+          474,
+          683
+        ],
+        "commonScale": 0.28549262994569435,
+        "paste": [
+          97,
+          96
+        ],
+        "alphaBBox": [
+          98,
+          97,
+          213,
+          277
+        ],
+        "sha256Rgba": "668ea6524e6c1695683362d6d5309cd7a1e15e935b8b5b858c1f7b1600267d83"
+      },
+      {
+        "index": 2,
+        "source": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\cabra-ciclos-guiados-20261022\\militia\\andar-l-02-extraido.png",
+        "sourceSha256": "0b79c496315bc9374d7d57fcaa4425cd4b9df52835b3507f6bb2a8fc24648def",
+        "rootSource": [
+          760,
+          686
+        ],
+        "sourceCrop": [
+          594,
+          46,
+          926,
+          691
+        ],
+        "commonScale": 0.28549262994569435,
+        "paste": [
+          113,
+          93
+        ],
+        "alphaBBox": [
+          114,
+          94,
+          207,
+          276
+        ],
+        "sha256Rgba": "21597104d8c1571bdb4c6837e6aa4c9dacac6b9e37b217283fa529f955e0a6b4"
+      },
+      {
+        "index": 3,
+        "source": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\cabra-ciclos-guiados-20261022\\militia\\andar-l-03-extraido.png",
+        "sourceSha256": "506fe03fb1e26d09ba84904f42ce9e53eefc4d97564d898495bed9cc25e13bea",
+        "rootSource": [
+          270,
+          1455
+        ],
+        "sourceCrop": [
+          153,
+          793,
+          413,
+          1460
+        ],
+        "commonScale": 0.28549262994569435,
+        "paste": [
+          127,
+          87
+        ],
+        "alphaBBox": [
+          128,
+          89,
+          199,
+          276
+        ],
+        "sha256Rgba": "ec7868bb17f5fac5d0bb72016a0344d7644a3387916256063a9f10da0b12a742"
+      },
+      {
+        "index": 4,
+        "source": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\cabra-ciclos-guiados-20261022\\militia\\andar-l-04-extraido.png",
+        "sourceSha256": "3a2090d306b6af563aa8e2d3d062e903dfc3904e06dc946998ac94bb6f720ccb",
+        "rootSource": [
+          770,
+          1452
+        ],
+        "sourceCrop": [
+          536,
+          793,
+          988,
+          1457
+        ],
+        "commonScale": 0.28549262994569435,
+        "paste": [
+          93,
+          88
+        ],
+        "alphaBBox": [
+          94,
+          90,
+          220,
+          276
+        ],
+        "sha256Rgba": "8680d394593449529006585d4132257355e8d443ae5ec924e7c8cb721c8e0338"
+      },
+      {
+        "index": 5,
+        "source": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\cabra-ciclos-guiados-20261022\\militia\\andar-l-05-v2-extraido.png",
+        "sourceSha256": "5ecbcda85f6b39d70367772626236d7a2f080bf34dc5151a248561152773c65f",
+        "rootSource": [
+          280,
+          708
+        ],
+        "sourceCrop": [
+          50,
+          72,
+          491,
+          713
+        ],
+        "commonScale": 0.28549262994569435,
+        "paste": [
+          94,
+          94
+        ],
+        "alphaBBox": [
+          96,
+          95,
+          218,
+          276
+        ],
+        "sha256Rgba": "4947eed6b1bd13f1a5a60991bc59f61d7608d5be03b072afe622f9021eb83780"
+      },
+      {
+        "index": 6,
+        "source": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\cabra-ciclos-guiados-20261022\\militia\\andar-l-06-v2-extraido.png",
+        "sourceSha256": "7745fe96e119116f239105be6e3d943d7dfea94935bade17d7404b4b2983b6a6",
+        "rootSource": [
+          760,
+          710
+        ],
+        "sourceCrop": [
+          580,
+          71,
+          944,
+          715
+        ],
+        "commonScale": 0.28549262994569435,
+        "paste": [
+          109,
+          94
+        ],
+        "alphaBBox": [
+          110,
+          95,
+          211,
+          277
+        ],
+        "sha256Rgba": "fbf858405760bb9234fee04fd58fc6cc882017a31d3cd3c01e34c0ed517be4fb"
+      },
+      {
+        "index": 7,
+        "source": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\cabra-ciclos-guiados-20261022\\militia\\andar-l-07-v2-extraido.png",
+        "sourceSha256": "62b9b184f4f3bacaff75662e207a87bcf0284011647e477d4ca189b72afa0d04",
+        "rootSource": [
+          270,
+          1473
+        ],
+        "sourceCrop": [
+          90,
+          777,
+          448,
+          1478
+        ],
+        "commonScale": 0.28549262994569435,
+        "paste": [
+          109,
+          77
+        ],
+        "alphaBBox": [
+          110,
+          78,
+          209,
+          275
+        ],
+        "sha256Rgba": "85895b0d59271c20baf62bd2d04f5cc9203fed44f68d09a219d4685eb082866b"
+      },
+      {
+        "index": 8,
+        "source": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\cabra-ciclos-guiados-20261022\\militia\\andar-l-08-v2-extraido.png",
+        "sourceSha256": "0c0b705684af53eeee62fbec14492cd952d3bffe4f769e806733acf8c404a983",
+        "rootSource": [
+          770,
+          1440
+        ],
+        "sourceCrop": [
+          537,
+          789,
+          1019,
+          1445
+        ],
+        "commonScale": 0.28549262994569435,
+        "paste": [
+          93,
+          90
+        ],
+        "alphaBBox": [
+          94,
+          92,
+          230,
+          276
+        ],
+        "sha256Rgba": "5ad9c150fdfcf3a53ca3829bc995170d072670ea0d969584b81ef8e9f4ebd578"
+      }
+    ],
     "visualApproval": false
   }
 }

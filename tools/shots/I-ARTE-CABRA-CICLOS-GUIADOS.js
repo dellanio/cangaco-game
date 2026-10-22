@@ -73,6 +73,43 @@ async function roteiro({ page, estado, afirmar, capturar }) {
   }
   afirmar(u.animacao === 'parado' && u.sprite === 'unidade:militia:cabra-pintado', 'repouso sul usa base pintada');
   const idleFile = await capturar('cabra-repouso'); fs.copyFileSync(idleFile, path.join(dir, path.basename(idleFile)));
+  evidence.walks = [];
+  for (const [direction, novo] of [['l', true], ['o', true], ['l', false], ['o', false]]) {
+    const walkUrl = base + (novo ? query : query.replace('&cabraPintado=1', '')) + 'cabra-andar-' + direction;
+    await page.goto(walkUrl); await page.waitForFunction(() => window.__cangaco?.pronto);
+    const seen = new Set(); const motion = []; let triplo = false;
+    const rect = await retanguloDoCanvas(page);
+    await page.mouse.move(rect.left + rect.width / 2, rect.top + rect.height / 2);
+    for (let n = 0; n < 12 && (await estado()).camera.zoom !== 2; n++) {
+      await page.mouse.wheel(0, -200); await page.waitForTimeout(80);
+    }
+    for (let i = 0; i < 80 && seen.size < 8; i++) {
+      await page.evaluate(() => window.__cangaco.avancar(1)); await page.waitForTimeout(60);
+      const u = (await estado()).unidadesRenderizadas.find(u => u.id === pos.id);
+      if (u?.animacao !== 'andar' || u.direcao !== direction) continue;
+      afirmar((u.sprite === 'unidade:militia:cabra-pintado') === novo, 'perfil ' + direction + ': atlas conforme opcao');
+      if (seen.has(u.frame)) continue;
+      seen.add(u.frame);
+      for (const zoom of u.frame.endsWith('/0006') ? [.5, 1, 2] : [2]) {
+        await page.mouse.move(rect.left + rect.width / 2, rect.top + rect.height / 2);
+        for (let n = 0; n < 12 && (await estado()).camera.zoom !== zoom; n++) {
+          await page.mouse.wheel(0, (await estado()).camera.zoom > zoom ? 200 : -200); await page.waitForTimeout(80);
+        }
+        afirmar((await estado()).camera.zoom === zoom, 'perfil ' + direction + ': zoom ' + zoom);
+        await page.evaluate(p => window.__cangaco.fixarCamera({ scrollX: (p.gx + .5) * 64 - p.w / 2, scrollY: (p.gy + .5) * 64 - p.h / 2 }), { gx: u.gxDesenhado, gy: u.gyDesenhado, w: rect.width, h: rect.height });
+        await page.mouse.move(12, 12); await page.waitForTimeout(100);
+        const file = await capturar('cabra-andar-' + direction + (novo ? '-pintado-' : '-atual-') + u.frame.split('/').pop() + '-zoom-' + zoom);
+        const dest = path.join(dir, path.basename(file)); fs.copyFileSync(file, dest);
+        if (zoom === 2) motion.push({ frame: u.frame, file: dest });
+      }
+      if (u.frame.endsWith('/0006')) triplo = true;
+    }
+    afirmar(seen.size === 8 && triplo, 'perfil ' + direction + ': oito indices e pose7 nos tres zooms');
+    evidence.walks.push({ direction, novo, frames: [...seen], motionFiles: motion });
+    const tickAntes = (await estado()).tick;
+    await page.keyboard.press('p'); await page.waitForTimeout(350); await page.keyboard.press('p');
+    afirmar((await estado()).tick > tickAntes, 'perfil ' + direction + ': passo despausado');
+  }
   await page.goto(base + '/?pausado&semNevoa&unidadesPiloto=1&pedreiroPixelPintado=1&cenarioUnidades=pedreiro-oficio');
   await page.waitForFunction(() => window.__cangaco?.pronto);
   await page.evaluate(() => window.__cangaco.avancar(2)); await page.waitForTimeout(100);

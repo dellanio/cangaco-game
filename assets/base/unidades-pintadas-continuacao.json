@@ -160,7 +160,7 @@
         "parado": 4,
         "atacar": 8
       },
-      "estadoDaContinuacao": "ciclos pintados nao auditados nesta continuidade;nao declarar entregues"
+      "estadoDaContinuacao": "previa DEV18: repousoS/L,ataqueS8,andarL8/Oespelhado;salto7pendente;andarSencerrado reprovado;67quadros canonicos restantes;operador homologa"
     },
     {
       "id": "axe_fighter",

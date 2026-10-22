@@ -58,3 +58,15 @@ test('prepara caminhada sul real e chegada ociosa para conferir fallback e repou
   expect(s.unidades.porId[a.id]?.fsm).toBe('ocioso');
   expect(s.unidades.porId[a.id]?.direcao).toBe(4);
 });
+
+for (const [nome, dx, direcao] of [['l', 1, 2], ['o', -1, 6]] as const) {
+  test('prepara caminhada real de perfil ' + nome, () => {
+    const { estado, centro: c } = cenario();
+    const a = soldado('cabra-previa', LADO_DO_JOGADOR, c.gx, c.gy, direcao);
+    let s: GameState = { ...estado, unidades: { porId: { [a.id]: a }, ordem: [a.id] } };
+    s = step(s, [{ type: 'MoveUnits', unidades: [a.id], destino: { gx: c.gx + dx * 2, gy: c.gy }, direcao }]);
+    expect(s.events.some(e => e.type === 'command-rejected')).toBe(false);
+    expect(s.unidades.porId[a.id]?.fsmData.caminho?.[0]?.gx).toBe(c.gx + dx);
+    gravar('cabra-andar-' + nome, s);
+  });
+}
