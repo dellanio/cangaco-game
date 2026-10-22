@@ -34,14 +34,18 @@
     {
       "file": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\pedreiro-pixel-ciclos-20261021\\stonemason\\andar-se-candidato-atlas.png",
       "sha256": "f828cd3135baac4439e8671196be6bcead0f8191b48e450de446045e47e585c6"
+    },
+    {
+      "file": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\pedreiro-pixel-ciclos-20261021\\stonemason\\oficio-baixo-s-candidato-atlas.png",
+      "sha256": "15fb495ee88c1611cb100e8b7864ef82fda92bb7d3ba7ae7ad443c24ef0829c6"
     }
   ],
-  "frames": 29,
-  "atlasSha256": "b7b29a15702133ff638e99fa3ea4ad39ed74c9022e52ffa8a128e9c2b3813c9f",
-  "atlasBytes": 1030253,
+  "frames": 37,
+  "atlasSha256": "d248dfa5b466b7f9e5d525d967a0e2406f764defc37c394c9f6bda970a33a0f3",
+  "atlasBytes": 1336360,
   "size": [
     1536,
-    1280
+    1600
   ],
   "frameSize": [
     192,
@@ -64,12 +68,15 @@
       "l",
       "s",
       "se"
+    ],
+    "trabalhar": [
+      "s"
     ]
   },
   "missing": [
     "andar/n",
     "andar/ne",
-    "trabalhar/todas",
+    "trabalhar/n,ne,l,se",
     "morrer/todas"
   ],
   "visualApproval": false

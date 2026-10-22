@@ -39,6 +39,18 @@ def main():
         if len(cycle_hashes) != 8:
             raise ValueError(f'Quadros duplicados na caminhada {direction}')
         origins.append({'file': str(file), 'sha256': hashlib.sha256(file.read_bytes()).hexdigest()})
+    file = source / 'oficio-baixo-s-candidato-atlas.png'
+    work = Image.open(file).convert('RGBA')
+    if work.size != (W * 8, H):
+        raise ValueError('Oficio deve conter oito celulas completas')
+    hashes = set()
+    for i in range(8):
+        frame = work.crop((i * W, 0, (i + 1) * W, H))
+        hashes.add(hashlib.sha256(frame.tobytes()).hexdigest())
+        pieces.append((f'stonemason/trabalhar/s/{i:04d}', frame))
+    if len(hashes) != 8:
+        raise ValueError('Quadros duplicados no oficio')
+    origins.append({'file': str(file), 'sha256': hashlib.sha256(file.read_bytes()).hexdigest()})
     height = ((len(pieces) + COLS - 1) // COLS) * H
     image = Image.new('RGBA', (W * COLS, height))
     frames = {}
@@ -61,8 +73,8 @@ def main():
               'nativeSourceRoot': str(source), 'sourceFiles': origins, 'frames': len(frames),
               'atlasSha256': hashlib.sha256(png.read_bytes()).hexdigest(), 'atlasBytes': png.stat().st_size,
               'size': [image.width, image.height], 'frameSize': [W, H], 'foot': [96, 276],
-              'displayScale': 0.5, 'states': {'parado': ['n', 'ne', 'l', 'se', 's'], 'andar': ['l', 's', 'se']},
-              'missing': ['andar/n', 'andar/ne', 'trabalhar/todas', 'morrer/todas'], 'visualApproval': False}
+              'displayScale': 0.5, 'states': {'parado': ['n', 'ne', 'l', 'se', 's'], 'andar': ['l', 's', 'se'], 'trabalhar': ['s']},
+              'missing': ['andar/n', 'andar/ne', 'trabalhar/n,ne,l,se', 'morrer/todas'], 'visualApproval': False}
     base = ROOT / 'assets/base/stonemason/pixel-pintado-previa.json'
     base.parent.mkdir(parents=True, exist_ok=True)
     base.write_text(json.dumps(record, indent=2), encoding='utf8')

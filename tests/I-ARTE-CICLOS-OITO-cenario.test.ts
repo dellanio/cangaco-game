@@ -66,3 +66,29 @@ test('prepara Lenhador por passos reais, com corte sul e caminhada', async () =>
   }
   expect({oficio,andar}).toEqual({oficio:true,andar:true});
 },20000);
+
+test('prepara oficio sul do Pedreiro por passos reais ao norte da rocha', () => {
+  mkdirSync(dir, { recursive: true });
+  const inicial = cenarioOraculo();
+  const [tx, ty] = rochaDaPedreiraDaVila();
+  const target = tx + ',' + ty;
+  const base = { ...inicial, recursos: Object.fromEntries(Object.entries(inicial.recursos).filter(([k, r]) => r.tipo !== 'rock' || k === target)) };
+  let capturado = false;
+  for (let dy = -4; dy >= -7 && !capturado; dy--) for (let dx = -2; dx <= 1 && !capturado; dx++) {
+    const casa = { gx: tx + dx, gy: ty + dy };
+    if (!canPlace(base, 'quarry', casa.gx, casa.gy).ok) continue;
+    let s = comProdutorOcupado(base, { tipo: 'quarry', id: 'pedreira-previa', unidade: 'pedreiro-previa', ...casa }, gameData);
+    s = step(s, [{ type: 'SetBuildingPaused', predio: 'q1', pausado: true }]);
+    for (let i = 0; i < 1200; i++) {
+      s = step(s, []);
+      const u = s.unidades.porId['pedreiro-previa']!;
+      if (u.fsm === 'colhendo' && direcaoDoTrabalho(s, u) === 's') {
+        writeFileSync(dir + '/ciclos-oito-pedreiro-oficio-s.save.txt', salvar(s));
+        writeFileSync(dir + '/ciclos-oito-pedreiro-oficio-s.json', JSON.stringify({ id: u.id, gx: u.gx, gy: u.gy, tick: s.tick, target, casa }));
+        capturado = true;
+        break;
+      }
+    }
+  }
+  expect(capturado).toBe(true);
+}, 20000);

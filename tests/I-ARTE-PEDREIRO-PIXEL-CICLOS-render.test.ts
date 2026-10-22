@@ -39,15 +39,15 @@ test('estados ausentes e textura ausente conservam fallback; repouso cobre as oi
   for (const d of ['n', 'ne', 'no']) expect(spriteDeUnidadePiloto('stonemason', 'andar', d, 1, 1, tem)).toBeNull();
   for (const d of ['n', 'ne', 'l', 'se', 's', 'o', 'so', 'no']) {
     expect(spriteDeUnidadePiloto('stonemason', 'parado', d, 0, 0, tem)).not.toBeNull();
-    for (const a of ['trabalhar', 'morrer']) expect(spriteDeUnidadePiloto('stonemason', a, d, 1, 1, tem)).toBeNull();
+    for (const a of (d === 's' ? ['morrer'] : ['trabalhar', 'morrer'])) expect(spriteDeUnidadePiloto('stonemason', a, d, 1, 1, tem)).toBeNull();
   }
   expect(spriteDeUnidadePiloto('stonemason', 'andar', 'l', 0, 0, () => false)).toBeNull();
   expect(spriteDeUnidadePiloto('serf', 'parado', 's', 0, 0, tem)).toBeNull();
 });
 
-test('atlas de 29 quadros conserva densidade2, pe e sombra; nao promete estados ausentes', () => {
+test('atlas de 37 quadros conserva densidade2, pe e sombra; nao promete estados ausentes', () => {
   const bytes = readFileSync('assets/sprites/previas/pedreiro-pixel/stonemason.png');
-  expect(Object.keys(dados.frames)).toHaveLength(29);
+  expect(Object.keys(dados.frames)).toHaveLength(37);
   expect(bytes.readUInt32BE(16)).toBe(dados.meta.size.w);
   expect(bytes.readUInt32BE(20)).toBe(dados.meta.size.h);
   expect(Object.values(dados.frames).every(f => f.frame.w === 192 && f.frame.h === 320)).toBe(true);
@@ -57,6 +57,19 @@ test('atlas de 29 quadros conserva densidade2, pe e sombra; nao promete estados 
   registrarPilotosDeUnidades([piloto]);
   expect(sombraDoPiloto(piloto.atlas.chave)?.ponto).toEqual([96, 276]);
   expect(registro.visualApproval).toBe(false);
-  expect(registro.missing).toContain('trabalhar/todas');
-  expect(Object.keys(dados.frames).some(k => k.includes('/trabalhar/') || k.includes('/morrer/'))).toBe(false);
+  expect(registro.missing).toContain('trabalhar/n,ne,l,se');
+  expect(Object.keys(dados.frames).filter(k => k.includes('/trabalhar/'))).toHaveLength(8);
+  expect(Object.keys(dados.frames).some(k => k.includes('/morrer/'))).toBe(false);
+});
+
+test('oficio sul percorre oito quadros por tempo e fecha em 800ms sem depender de distancia', () => {
+  registrarPilotosDeUnidades([piloto]);
+  const frames = Array.from({ length: 8 }, (_, i) => spriteDeUnidadePiloto('stonemason', 'trabalhar', 's', 0, (i + .25) / 10, tem));
+  expect(new Set(frames.map(f => f?.frame)).size).toBe(8);
+  for (const [i, f] of frames.entries()) {
+    expect(f?.frame).toBe(`stonemason/trabalhar/s/${String(i).padStart(4, '0')}`);
+    expect(f?.espelhar).toBe(false);
+  }
+  expect(spriteDeUnidadePiloto('stonemason', 'trabalhar', 's', 99, .025, tem)?.frame).toBe(frames[0]?.frame);
+  expect(spriteDeUnidadePiloto('stonemason', 'trabalhar', 's', 0, .825, tem)?.frame).toBe(frames[0]?.frame);
 });

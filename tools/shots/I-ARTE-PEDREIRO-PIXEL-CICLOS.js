@@ -13,7 +13,7 @@ async function roteiro({ page, estado, afirmar, capturar }) {
     const pos = JSON.parse(fs.readFileSync('test-output/ciclos-oito-' + nome + '.json', 'utf8'));
     const url = base + '/?pausado&semNevoa&arte=pintada&depuracao=stonemason&unidadesPiloto=1&pedreiroPixelPintado=1&cenarioUnidades=' + nome;
     await page.goto(url); await page.waitForFunction(() => window.__cangaco?.pronto);
-    afirmar((await page.locator('#estado-pilotos-unidades').innerText()).includes('ofício e morte continuam antigos'), 'limite da previa explicito');
+    afirmar((await page.locator('#estado-pilotos-unidades').innerText()).includes('demais ofícios e morte continuam antigos'), 'limite da previa explicito');
     const frames = new Set(); let unit;
     for (let i = 0; i < 45; i++) {
       await page.evaluate(() => window.__cangaco.avancar(1)); await page.waitForTimeout(60);
@@ -53,6 +53,32 @@ async function roteiro({ page, estado, afirmar, capturar }) {
   const id = JSON.parse(fs.readFileSync('test-output/ciclos-oito-pedreiro-oficio.json', 'utf8')).id;
   const u = (await estado()).unidadesRenderizadas.find(u => u.id === id);
   afirmar(u.animacao === 'trabalhar' && !u.sprite.includes('pixel-pintado') && !u.sprite.includes('ciclos-oito'), 'oficio mantem o ciclo legado completo');
+  const posS = JSON.parse(fs.readFileSync('test-output/ciclos-oito-pedreiro-oficio-s.json', 'utf8'));
+  const urlS = base + '/?pausado&semNevoa&arte=pintada&depuracao=stonemason&unidadesPiloto=1&pedreiroPixelPintado=1&cenarioUnidades=pedreiro-oficio-s';
+  await page.goto(urlS); await page.waitForFunction(() => window.__cangaco?.pronto);
+  const framesS = new Set();
+  for (let i = 0; i < 40; i++) {
+    await page.evaluate(() => window.__cangaco.avancar(1)); await page.waitForTimeout(60);
+    const unit = (await estado()).unidadesRenderizadas.find(u => u.id === posS.id);
+    afirmar(unit.animacao === 'trabalhar' && unit.direcao === 's', 'oficio real orientado ao sul');
+    afirmar(unit.sprite === 'unidade:stonemason:pixel-pintado', 'oficio sul usa atlas novo');
+    framesS.add(unit.frame);
+    if (framesS.size === 8) break;
+  }
+  afirmar(framesS.size === 8, 'oficio sul observa oito quadros reais');
+  evidence.push({ nome: 'pedreiro-oficio-s', frames: [...framesS] });
+  for (const zoom of [.5, 1, 2]) {
+    const rect = await retanguloDoCanvas(page);
+    await page.mouse.move(rect.left + rect.width / 2, rect.top + rect.height / 2);
+    for (let n = 0; n < 12 && (await estado()).camera.zoom !== zoom; n++) {
+      await page.mouse.wheel(0, (await estado()).camera.zoom > zoom ? 200 : -200); await page.waitForTimeout(80);
+    }
+    afirmar((await estado()).camera.zoom === zoom, 'oficio zoom ' + zoom);
+    await page.evaluate(p => window.__cangaco.fixarCamera({ scrollX: (p.gx + .5) * 64 - p.w / 2, scrollY: (p.gy + .5) * 64 - p.h / 2 }), { ...posS, w: rect.width, h: rect.height });
+    await page.waitForTimeout(100);
+    const file = await capturar('pedreiro-oficio-s-zoom-' + zoom);
+    fs.copyFileSync(file, path.join(dir, path.basename(file)));
+  }
   await page.goto(base + '/?pausado&semNevoa'); await page.waitForFunction(() => window.__cangaco?.pronto);
   afirmar(!(await estado()).unidadesRenderizadas.some(u => u.sprite.includes('pixel-pintado')), 'URL normal nao ativa nova arte');
   afirmar(await page.locator('#estado-pilotos-unidades').count() === 0, 'URL normal sem painel DEV');

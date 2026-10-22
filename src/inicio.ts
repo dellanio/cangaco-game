@@ -75,7 +75,7 @@ async function jogar(escolha: EscolhaDaPartida, ajuda: Ajuda | null): Promise<vo
   let estado = partida.ok ? partida.estado : estadoNovo({ modo: 'livre' });
   if (import.meta.env.DEV && new URLSearchParams(window.location.search).get('unidadesPiloto') === '1') {
     const nome = new URLSearchParams(window.location.search).get('cenarioUnidades');
-    if (nome && ['pedreiro-oficio', 'pedreiro-andar', 'pedreiro-andar-oeste', 'lenhador-oficio', 'lenhador-andar'].includes(nome)) {
+    if (nome && ['pedreiro-oficio', 'pedreiro-oficio-s', 'pedreiro-andar', 'pedreiro-andar-oeste', 'lenhador-oficio', 'lenhador-andar'].includes(nome)) {
       const resposta = await fetch('/test-output/ciclos-oito-' + nome + '.save.txt');
       if (!resposta.ok) throw new Error('Cenário de prévia ausente: ' + nome);
       estado = (await import('./sim/save')).carregar(await resposta.text());
