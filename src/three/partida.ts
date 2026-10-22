@@ -22,6 +22,7 @@ import { criarPonteDeGravacao } from '../ponte-de-gravacao';
 import { acompanharFimDePartida, criarLaco, nascerPausadoPelaUrl, pausarAoOcultar } from '../laco';
 import { iniciarJogo } from './game';
 import type { LayerFactory } from './layers/contracts';
+import { createVisibilityMask } from './layers/visibility';
 import { montarHud } from '../ui/hud';
 import { montarBarraRapida } from '../ui/barra-rapida';
 import type { ConfigDaBarra } from '../ui/barra-rapida';
@@ -149,6 +150,9 @@ export function iniciarPartida(
 ): void {
   // J-SAVE-LADO-DO-COMANDO (R7): o lado que esta maquina controla. No solo e o do jogador; numa sala (M3/M4), o da vaga
   const ladoLocal = rede?.ladoLocal ?? LADO_DO_JOGADOR;
+  // MIG-004-INT: ONE solo visibility mask for the explicit local side, shared by the renderer, every layer,
+  // picking and the building panel. It never replaces the original ownership/military filters below.
+  const visibilidade = createVisibilityMask(ladoLocal);
   const origem = rede?.sessao ?? criarSessao(estadoInicial, { ladoLocal, gravador: criarGravador(estadoInicial), novoGravador: (e) => criarGravador(e) });
   // Reset BEFORE Sessao publishes the replacement: tick/id equality is not identity.
   // All solo replacement paths (drawer, report, new match, harness) share this seam.
@@ -288,7 +292,7 @@ export function iniciarPartida(
       }
     },
     (tile) => {
-      selecao.selecionar(predioClicavel(sessao.estado, predioNoTile(sessao.estado, tile.gx, tile.gy), ladoLocal));
+      selecao.selecionar(visibilidade.pickBuilding(predioClicavel(sessao.estado, predioNoTile(sessao.estado, tile.gx, tile.gy), ladoLocal)));
     },
     {
       aoClicarVazio(tile, ponto, somar) {
@@ -310,7 +314,7 @@ export function iniciarPartida(
         }
         if (!somar) selecaoMilitar.limpar();
         // F-TELA-NEVOA: o predio inimigo fora da vista nao existe para o clique
-        selecao.selecionar(predioClicavel(sessao.estado, predioNoTile(sessao.estado, tile.gx, tile.gy), ladoLocal));
+        selecao.selecionar(visibilidade.pickBuilding(predioClicavel(sessao.estado, predioNoTile(sessao.estado, tile.gx, tile.gy), ladoLocal)));
       },
       aoCaixa(a, b, somar) {
         const soldados = soldadosDoJogador(jogo.unidadesNaCaixa(a, b));
@@ -427,7 +431,7 @@ export function iniciarPartida(
   // E-ENTREGA-BUILD: o progresso do loader vai para a tela de carregamento do `inicio.ts`
   const jogo = iniciarJogo(ferramenta, entrada, laco, navegacao, selecaoMilitar, (fracao) => {
     carregamento?.atualizar(fracao);
-  }, createLayers, () => selecao.predio);
+  }, createLayers, () => selecao.predio, visibilidade);
 
   // D-TELA-02 — o minimapa, depois da barra (ele toma o lugar do placeholder dela). O
   // terreno, o footprint e a camera chegam daqui: `ui/` nao le `sim/data` nem o funil.
@@ -450,6 +454,9 @@ export function iniciarPartida(
     // F-TELA-NEVOA: o predio inimigo que saiu da vista sai do painel (ele so existe a vista)
     if (selecao.predio !== null && predioClicavel(s, selecao.predio, ladoLocal) === null) selecao.selecionar(null);
     jogo.atualizar(s);
+    // MIG-004-INT: after the mask's generation for THIS notification, drop a panel the mask no longer allows
+    // BEFORE painel.atualizar (no information leak from a previously opened enemy building).
+    if (selecao.predio !== null && visibilidade.pickBuilding(selecao.predio) === null) selecao.selecionar(null);
     minimapa.atualizar(s);
     hud.atualizar(s);
     barraRapida.atualizar(s);
