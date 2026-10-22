@@ -75,7 +75,7 @@ async function jogar(escolha: EscolhaDaPartida, ajuda: Ajuda | null): Promise<vo
   let estado = partida.ok ? partida.estado : estadoNovo({ modo: 'livre' });
   if (import.meta.env.DEV && new URLSearchParams(window.location.search).get('unidadesPiloto') === '1') {
     const nome = new URLSearchParams(window.location.search).get('cenarioUnidades');
-    if (nome && ['pedreiro-morte-s', 'pedreiro-morte-l', 'pedreiro-morte-se', 'pedreiro-morte-o', 'pedreiro-morte-so', 'pedreiro-morte-n', 'pedreiro-oficio', 'pedreiro-oficio-s', 'pedreiro-oficio-se', 'pedreiro-oficio-ne', 'pedreiro-oficio-n', 'pedreiro-andar-n', 'pedreiro-andar', 'pedreiro-andar-oeste', 'lenhador-oficio', 'lenhador-andar'].includes(nome)) {
+    if (nome && ['cabra-combate-s', 'cabra-andar-s', 'pedreiro-morte-s', 'pedreiro-morte-l', 'pedreiro-morte-se', 'pedreiro-morte-o', 'pedreiro-morte-so', 'pedreiro-morte-n', 'pedreiro-oficio', 'pedreiro-oficio-s', 'pedreiro-oficio-se', 'pedreiro-oficio-ne', 'pedreiro-oficio-n', 'pedreiro-andar-n', 'pedreiro-andar', 'pedreiro-andar-oeste', 'lenhador-oficio', 'lenhador-andar'].includes(nome)) {
       const resposta = await fetch('/test-output/ciclos-oito-' + nome + '.save.txt');
       if (!resposta.ok) throw new Error('Cenário de prévia ausente: ' + nome);
       estado = (await import('./sim/save')).carregar(await resposta.text());
@@ -205,14 +205,19 @@ void iniciarSeHouverWebgl(document, async () => {
   }
   if (import.meta.env.DEV && new URLSearchParams(window.location.search).get('unidadesPiloto') === '1') {
     const previa = await import('./render/pilotos-de-unidades-fontes');
+    let lista = previa.pilotos;
+    const cabraAtivo = new URLSearchParams(window.location.search).get('cabraPintado') === '1';
     if (new URLSearchParams(window.location.search).get('pedreiroPixelPintado') === '1') {
       const pedreiro = await import('./render/pedreiro-pixel-pintado-piloto');
-      registrarPilotosDeUnidades(pedreiro.comPedreiroPixelPintado(previa.pilotos, window.location.search));
-      pedreiro.mostrarEstadoDaPrevia();
-    } else {
-      registrarPilotosDeUnidades(previa.pilotos);
-      previa.mostrarEstadoDaPrevia();
+      lista = pedreiro.comPedreiroPixelPintado(lista, window.location.search);
+      if (!cabraAtivo) pedreiro.mostrarEstadoDaPrevia();
+    } else if (!cabraAtivo) previa.mostrarEstadoDaPrevia();
+    if (cabraAtivo) {
+      const cabra = await import('./render/cabra-pintado-piloto');
+      lista = cabra.comCabraPintado(lista, window.location.search);
+      cabra.mostrarEstadoDaPrevia();
     }
+    registrarPilotosDeUnidades(lista);
   }
   if (import.meta.env.DEV && new URLSearchParams(window.location.search).get('lenhadorPiloto') === '1'
     && new URLSearchParams(window.location.search).get('unidadesPiloto') !== '1') {

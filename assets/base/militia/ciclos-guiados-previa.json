@@ -1,0 +1,101 @@
+{
+  "id": "militia",
+  "visualApproval": false,
+  "status": "previa DEV parcial; conferencia humana pendente",
+  "frameSize": [
+    320,
+    320
+  ],
+  "foot": [
+    160,
+    276
+  ],
+  "displayScale": 0.5,
+  "frames": 9,
+  "states": {
+    "parado": [
+      "s"
+    ],
+    "atacar": [
+      "s"
+    ]
+  },
+  "walk": "legado; primeira metade nova reprovada",
+  "sourceRoot": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\cabra-ciclos-guiados-20261022\\militia",
+  "sources": [
+    {
+      "file": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\cabra-ciclos-guiados-20261022\\militia\\atacar-s-01-derivado.png",
+      "sha256": "c985a53e88157b4f67577bda64d8b02b1a35b071b51cb3c7cfaf4fe48e438312"
+    },
+    {
+      "file": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\cabra-ciclos-guiados-20261022\\militia\\atacar-s-02-derivado.png",
+      "sha256": "6a5848ae7a08d3a635fdda1511af51d126282a68ca0615d62124b86957fe9088"
+    },
+    {
+      "file": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\cabra-ciclos-guiados-20261022\\militia\\atacar-s-03-derivado.png",
+      "sha256": "16c40612cd81871852c10fe34a26053a413f4820ba668aa3f11fa518329f7294"
+    },
+    {
+      "file": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\cabra-ciclos-guiados-20261022\\militia\\atacar-s-04-derivado.png",
+      "sha256": "d8b5193cb9a1093ba1774cae26c6adc30ec3e9154e6c3b2960035ad95d622173"
+    },
+    {
+      "file": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\cabra-ciclos-guiados-20261022\\militia\\atacar-s-05-derivado.png",
+      "sha256": "e6a57f3b223fc0c7cfff36b6f8cb06a9641bd46c56ba8c0e192d328623d76ea1"
+    },
+    {
+      "file": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\cabra-ciclos-guiados-20261022\\militia\\atacar-s-06-derivado.png",
+      "sha256": "a3bca4034aef408edc972fdcbd6ee5d43671c90f749064ce9881bb585c7f44a1"
+    },
+    {
+      "file": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\cabra-ciclos-guiados-20261022\\militia\\atacar-s-07-derivado.png",
+      "sha256": "84f34036cc026aba185ddf2b0af99985cddbe65958223963550c3e0794160a94"
+    },
+    {
+      "file": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\cabra-ciclos-guiados-20261022\\militia\\atacar-s-08-derivado.png",
+      "sha256": "2c3b88ebc2bc7a7ccbb0571d3e46063a32d1d2454c68011cd837382c3f00cd3f"
+    }
+  ],
+  "idleSourceSha256": "255277849cce61e9d3d6c768e57370969e38f047da02fd0c99ceeed2d2af3500",
+  "atlasBytes": 362474,
+  "atlasSha256": "9875cdf0f4c3a025d9d06170d22adc0778481a9cfe38ff21688daaa4e6c08e60",
+  "nativeAttempts": 4,
+  "nativeBudget": 24,
+  "attackCorrectionsUsed": 1,
+  "contactCorrection": {
+    "source": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\cabra-ciclos-guiados-20261022\\militia\\atacar-s-05-v2.png",
+    "generation": "exec-0487727f-26cc-429c-8230-997fdfd53f96",
+    "sha256": "b17243777f0ae2b1c6530db9fccd257b3a3e79a07ff4321fa1f20003a90dd193",
+    "size": [
+      1254,
+      1254
+    ],
+    "bytes": 678549,
+    "densityRatio": 1.6328125,
+    "commonScale": 0.21809464372393433,
+    "sourceRoot": [
+      574.75,
+      1030.3046875
+    ],
+    "paste": [
+      35,
+      51
+    ],
+    "bbox": [
+      75,
+      96,
+      264,
+      299
+    ],
+    "unchangedSeven": {
+      "1": "c985a53e88157b4f67577bda64d8b02b1a35b071b51cb3c7cfaf4fe48e438312",
+      "2": "6a5848ae7a08d3a635fdda1511af51d126282a68ca0615d62124b86957fe9088",
+      "3": "16c40612cd81871852c10fe34a26053a413f4820ba668aa3f11fa518329f7294",
+      "4": "d8b5193cb9a1093ba1774cae26c6adc30ec3e9154e6c3b2960035ad95d622173",
+      "6": "a3bca4034aef408edc972fdcbd6ee5d43671c90f749064ce9881bb585c7f44a1",
+      "7": "84f34036cc026aba185ddf2b0af99985cddbe65958223963550c3e0794160a94",
+      "8": "2c3b88ebc2bc7a7ccbb0571d3e46063a32d1d2454c68011cd837382c3f00cd3f"
+    },
+    "visualApproval": false
+  }
+}
