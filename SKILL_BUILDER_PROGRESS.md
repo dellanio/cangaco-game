@@ -407,3 +407,7 @@ PranchaN8primeiraaberta e revisorconfirmoucrescimentoanatomico7/8(184contra171ar
 
 ### 2026-10-22 — Integracao experimental61, sem geracao adicional
 Aceite83e3d106: andarN8+oficiosL/SE8 somados aos37preservados;61frames finais/atlas2238243bytes. Prova77temporaria rejeitou oficiosN/NE:picareta juntoabota,nãorocha;principal e revisorconcordaram,preservarfallback.32/40tentativas inalteradas. Fontes/GIFs/contatos/runtime-vistas e runtime-final61 externos na pasta desta rodada. Testes13/13,shots18+9 e build0,PROGRESS detalha limites. Nenhuma aprovacaovisual/145concluidos/outrasunidades;nenhumageracaoN/NEadicional.
+
+### Pedreiro morteS1..4, tentativa33/40
+Aceite1f98e07a;saidaexec-12db06cd-1afa-4180-9a91-e001ce6b4769/SHAa84e1aea44104d59108c9ff7886f4ae724de6d08b01804712cf2e55d4efa82ac/1024x1536/2275660bytes. Caminhoexternomorrer-s-1-4-v1.png,prompt/auditoriaali. Principalabriu:fasescrouchcoerentes,toolparececurto e umapontaoculta;revisaoindependentependente,5..8naoiniciarantes.31saidas+2bloqueios=33/40;7restantes,correcaoS0/1. Atlas61preservado. Prova de fades originais0:todasvistas9..12RGBigual8/alfa1911276325. Nenhuma nova arteaplicada.
+RevisaoindependenteS1..4v1reprovada:toolcurta/hasteextraemoutroeixo/maosegurametal. Corpoeprogressaoaptos. ProximachamadacorrecaoS1/1somente tool/pega,5..8bloqueadosateapto;segundareprovacaoencerraS. Gatecontrole0/51s.
