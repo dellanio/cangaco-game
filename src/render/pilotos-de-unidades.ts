@@ -5,7 +5,7 @@ export interface PilotoDeUnidade {
   readonly entrada: EntradaDeCamada;
   readonly sombra?: SombraDoAsset;
   readonly atlas: { readonly chave: string; readonly url: string; readonly dados: object };
-  readonly ciclos: Readonly<Record<string, { readonly quadros: number; readonly fps?: number; readonly tilesPorCiclo?: number }>>;
+  readonly ciclos: Readonly<Record<string, { readonly quadros: number; readonly fps?: number; readonly tilesPorCiclo?: number; readonly laco?: boolean }>>;
 }
 let pilotos: readonly PilotoDeUnidade[] = [];
 export function registrarPilotosDeUnidades(lista: readonly PilotoDeUnidade[]): void { pilotos = lista; }
@@ -19,9 +19,13 @@ export function spriteDeUnidadePiloto(tipo: string, acao: string, direcao: strin
   const vista = espelhos[direcao] ?? direcao;
   const ciclo = piloto.ciclos[acao + '/' + vista];
   if (!ciclo) return null;
-  const q = acao === 'andar'
-    ? Math.floor(Math.max(0, distancia) * ciclo.quadros / (ciclo.tilesPorCiclo ?? 1)) % ciclo.quadros
-    : Math.floor(Math.max(0, segundos) * (ciclo.fps ?? 1)) % ciclo.quadros;
+  const indice = acao === 'andar'
+    ? Math.floor(Math.max(0, distancia) * ciclo.quadros / (ciclo.tilesPorCiclo ?? 1))
+    : Math.floor(Math.max(0, segundos) * (ciclo.fps ?? 1));
+  if (ciclo.laco === false && indice >= ciclo.quadros) return null;
+  if (acao === 'morrer' && !Array.from({ length: ciclo.quadros }, (_, i) =>
+    temQuadro(piloto.atlas.chave, tipo + '/' + acao + '/' + vista + '/' + String(i).padStart(4, '0'))).every(Boolean)) return null;
+  const q = indice % ciclo.quadros;
   const frame = tipo + '/' + acao + '/' + vista + '/' + String(q).padStart(4, '0');
   return temQuadro(piloto.atlas.chave, frame)
     ? { entrada: piloto.entrada, chave: piloto.atlas.chave, frame, espelhar: vista !== direcao } : null;

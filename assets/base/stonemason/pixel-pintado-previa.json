@@ -50,14 +50,26 @@
     {
       "file": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\pedreiro-pixel-ciclos-20261021\\stonemason\\oficio-baixo-se-candidato-atlas.png",
       "sha256": "45d855e7cd503b0703ceeb20e147236ce335f151f4d652016cc984a127a471f1"
+    },
+    {
+      "file": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\pedreiro-pixel-ciclos-20261021\\stonemason\\morrer-s-12-candidato-atlas.png",
+      "sha256": "f67b83afcc22a90cafb3d0902c2bcfbbcbf01000fcaf9668e9d268127ac2f9cb"
+    },
+    {
+      "file": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\pedreiro-pixel-ciclos-20261021\\stonemason\\morrer-l-12-candidato-atlas.png",
+      "sha256": "313f1407a7371e3077b4ef684d8e45415f78104332214b4a5e6f684312b193dc"
+    },
+    {
+      "file": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\pedreiro-pixel-ciclos-20261021\\stonemason\\morrer-se-12-candidato-atlas.png",
+      "sha256": "f08de6c473dcf1b94de15e55394fe496793775cd1da7b0868a2c93b7de7bf173"
     }
   ],
-  "frames": 61,
-  "atlasSha256": "96b047d2cd4388f5f9d9a1a07607b174104878d2fe195290c2a587d4088441f5",
-  "atlasBytes": 2238243,
+  "frames": 97,
+  "atlasSha256": "b7d6770d672e94ca237dab9129140d7cbe887055f96c5430baeeba8ab2358f48",
+  "atlasBytes": 3012389,
   "size": [
-    1536,
-    2560
+    1920,
+    3200
   ],
   "frameSize": [
     192,
@@ -86,14 +98,20 @@
       "s",
       "l",
       "se"
+    ],
+    "morrer": [
+      "s",
+      "l",
+      "se"
     ]
   },
   "missing": [
     "andar/ne",
-    "morrer/todas",
     "trabalhar/n",
-    "trabalhar/ne"
+    "trabalhar/ne",
+    "morrer/n",
+    "morrer/ne"
   ],
-  "previousFramesPreserved": 37,
+  "previousFramesPreserved": 97,
   "visualApproval": false
 }

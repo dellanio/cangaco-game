@@ -162,8 +162,8 @@
     },
     "stonemason/andar/l/0003": {
       "frame": {
-        "x": 0,
-        "y": 320,
+        "x": 1536,
+        "y": 0,
         "w": 192,
         "h": 320
       },
@@ -182,8 +182,8 @@
     },
     "stonemason/andar/l/0004": {
       "frame": {
-        "x": 192,
-        "y": 320,
+        "x": 1728,
+        "y": 0,
         "w": 192,
         "h": 320
       },
@@ -202,7 +202,7 @@
     },
     "stonemason/andar/l/0005": {
       "frame": {
-        "x": 384,
+        "x": 0,
         "y": 320,
         "w": 192,
         "h": 320
@@ -222,7 +222,7 @@
     },
     "stonemason/andar/l/0006": {
       "frame": {
-        "x": 576,
+        "x": 192,
         "y": 320,
         "w": 192,
         "h": 320
@@ -242,7 +242,7 @@
     },
     "stonemason/andar/l/0007": {
       "frame": {
-        "x": 768,
+        "x": 384,
         "y": 320,
         "w": 192,
         "h": 320
@@ -262,7 +262,7 @@
     },
     "stonemason/andar/s/0000": {
       "frame": {
-        "x": 960,
+        "x": 576,
         "y": 320,
         "w": 192,
         "h": 320
@@ -282,7 +282,7 @@
     },
     "stonemason/andar/s/0001": {
       "frame": {
-        "x": 1152,
+        "x": 768,
         "y": 320,
         "w": 192,
         "h": 320
@@ -302,7 +302,7 @@
     },
     "stonemason/andar/s/0002": {
       "frame": {
-        "x": 1344,
+        "x": 960,
         "y": 320,
         "w": 192,
         "h": 320
@@ -322,8 +322,8 @@
     },
     "stonemason/andar/s/0003": {
       "frame": {
-        "x": 0,
-        "y": 640,
+        "x": 1152,
+        "y": 320,
         "w": 192,
         "h": 320
       },
@@ -342,8 +342,8 @@
     },
     "stonemason/andar/s/0004": {
       "frame": {
-        "x": 192,
-        "y": 640,
+        "x": 1344,
+        "y": 320,
         "w": 192,
         "h": 320
       },
@@ -362,8 +362,8 @@
     },
     "stonemason/andar/s/0005": {
       "frame": {
-        "x": 384,
-        "y": 640,
+        "x": 1536,
+        "y": 320,
         "w": 192,
         "h": 320
       },
@@ -382,8 +382,8 @@
     },
     "stonemason/andar/s/0006": {
       "frame": {
-        "x": 576,
-        "y": 640,
+        "x": 1728,
+        "y": 320,
         "w": 192,
         "h": 320
       },
@@ -402,7 +402,7 @@
     },
     "stonemason/andar/s/0007": {
       "frame": {
-        "x": 768,
+        "x": 0,
         "y": 640,
         "w": 192,
         "h": 320
@@ -422,7 +422,7 @@
     },
     "stonemason/andar/se/0000": {
       "frame": {
-        "x": 960,
+        "x": 192,
         "y": 640,
         "w": 192,
         "h": 320
@@ -442,7 +442,7 @@
     },
     "stonemason/andar/se/0001": {
       "frame": {
-        "x": 1152,
+        "x": 384,
         "y": 640,
         "w": 192,
         "h": 320
@@ -462,7 +462,7 @@
     },
     "stonemason/andar/se/0002": {
       "frame": {
-        "x": 1344,
+        "x": 576,
         "y": 640,
         "w": 192,
         "h": 320
@@ -482,8 +482,8 @@
     },
     "stonemason/andar/se/0003": {
       "frame": {
-        "x": 0,
-        "y": 960,
+        "x": 768,
+        "y": 640,
         "w": 192,
         "h": 320
       },
@@ -502,8 +502,8 @@
     },
     "stonemason/andar/se/0004": {
       "frame": {
-        "x": 192,
-        "y": 960,
+        "x": 960,
+        "y": 640,
         "w": 192,
         "h": 320
       },
@@ -522,8 +522,8 @@
     },
     "stonemason/andar/se/0005": {
       "frame": {
-        "x": 384,
-        "y": 960,
+        "x": 1152,
+        "y": 640,
         "w": 192,
         "h": 320
       },
@@ -542,8 +542,8 @@
     },
     "stonemason/andar/se/0006": {
       "frame": {
-        "x": 576,
-        "y": 960,
+        "x": 1344,
+        "y": 640,
         "w": 192,
         "h": 320
       },
@@ -562,8 +562,8 @@
     },
     "stonemason/andar/se/0007": {
       "frame": {
-        "x": 768,
-        "y": 960,
+        "x": 1536,
+        "y": 640,
         "w": 192,
         "h": 320
       },
@@ -582,8 +582,8 @@
     },
     "stonemason/andar/n/0000": {
       "frame": {
-        "x": 960,
-        "y": 960,
+        "x": 1728,
+        "y": 640,
         "w": 192,
         "h": 320
       },
@@ -602,7 +602,7 @@
     },
     "stonemason/andar/n/0001": {
       "frame": {
-        "x": 1152,
+        "x": 0,
         "y": 960,
         "w": 192,
         "h": 320
@@ -622,7 +622,7 @@
     },
     "stonemason/andar/n/0002": {
       "frame": {
-        "x": 1344,
+        "x": 192,
         "y": 960,
         "w": 192,
         "h": 320
@@ -642,8 +642,8 @@
     },
     "stonemason/andar/n/0003": {
       "frame": {
-        "x": 0,
-        "y": 1280,
+        "x": 384,
+        "y": 960,
         "w": 192,
         "h": 320
       },
@@ -662,8 +662,8 @@
     },
     "stonemason/andar/n/0004": {
       "frame": {
-        "x": 192,
-        "y": 1280,
+        "x": 576,
+        "y": 960,
         "w": 192,
         "h": 320
       },
@@ -682,8 +682,8 @@
     },
     "stonemason/andar/n/0005": {
       "frame": {
-        "x": 384,
-        "y": 1280,
+        "x": 768,
+        "y": 960,
         "w": 192,
         "h": 320
       },
@@ -702,8 +702,8 @@
     },
     "stonemason/andar/n/0006": {
       "frame": {
-        "x": 576,
-        "y": 1280,
+        "x": 960,
+        "y": 960,
         "w": 192,
         "h": 320
       },
@@ -722,8 +722,8 @@
     },
     "stonemason/andar/n/0007": {
       "frame": {
-        "x": 768,
-        "y": 1280,
+        "x": 1152,
+        "y": 960,
         "w": 192,
         "h": 320
       },
@@ -742,8 +742,8 @@
     },
     "stonemason/trabalhar/s/0000": {
       "frame": {
-        "x": 960,
-        "y": 1280,
+        "x": 1344,
+        "y": 960,
         "w": 192,
         "h": 320
       },
@@ -762,8 +762,8 @@
     },
     "stonemason/trabalhar/s/0001": {
       "frame": {
-        "x": 1152,
-        "y": 1280,
+        "x": 1536,
+        "y": 960,
         "w": 192,
         "h": 320
       },
@@ -782,8 +782,8 @@
     },
     "stonemason/trabalhar/s/0002": {
       "frame": {
-        "x": 1344,
-        "y": 1280,
+        "x": 1728,
+        "y": 960,
         "w": 192,
         "h": 320
       },
@@ -803,7 +803,7 @@
     "stonemason/trabalhar/s/0003": {
       "frame": {
         "x": 0,
-        "y": 1600,
+        "y": 1280,
         "w": 192,
         "h": 320
       },
@@ -823,7 +823,7 @@
     "stonemason/trabalhar/s/0004": {
       "frame": {
         "x": 192,
-        "y": 1600,
+        "y": 1280,
         "w": 192,
         "h": 320
       },
@@ -843,7 +843,7 @@
     "stonemason/trabalhar/s/0005": {
       "frame": {
         "x": 384,
-        "y": 1600,
+        "y": 1280,
         "w": 192,
         "h": 320
       },
@@ -863,7 +863,7 @@
     "stonemason/trabalhar/s/0006": {
       "frame": {
         "x": 576,
-        "y": 1600,
+        "y": 1280,
         "w": 192,
         "h": 320
       },
@@ -883,7 +883,7 @@
     "stonemason/trabalhar/s/0007": {
       "frame": {
         "x": 768,
-        "y": 1600,
+        "y": 1280,
         "w": 192,
         "h": 320
       },
@@ -903,7 +903,7 @@
     "stonemason/trabalhar/l/0000": {
       "frame": {
         "x": 960,
-        "y": 1600,
+        "y": 1280,
         "w": 192,
         "h": 320
       },
@@ -923,7 +923,7 @@
     "stonemason/trabalhar/l/0001": {
       "frame": {
         "x": 1152,
-        "y": 1600,
+        "y": 1280,
         "w": 192,
         "h": 320
       },
@@ -943,7 +943,7 @@
     "stonemason/trabalhar/l/0002": {
       "frame": {
         "x": 1344,
-        "y": 1600,
+        "y": 1280,
         "w": 192,
         "h": 320
       },
@@ -961,6 +961,246 @@
       }
     },
     "stonemason/trabalhar/l/0003": {
+      "frame": {
+        "x": 1536,
+        "y": 1280,
+        "w": 192,
+        "h": 320
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 320
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 320
+      }
+    },
+    "stonemason/trabalhar/l/0004": {
+      "frame": {
+        "x": 1728,
+        "y": 1280,
+        "w": 192,
+        "h": 320
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 320
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 320
+      }
+    },
+    "stonemason/trabalhar/l/0005": {
+      "frame": {
+        "x": 0,
+        "y": 1600,
+        "w": 192,
+        "h": 320
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 320
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 320
+      }
+    },
+    "stonemason/trabalhar/l/0006": {
+      "frame": {
+        "x": 192,
+        "y": 1600,
+        "w": 192,
+        "h": 320
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 320
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 320
+      }
+    },
+    "stonemason/trabalhar/l/0007": {
+      "frame": {
+        "x": 384,
+        "y": 1600,
+        "w": 192,
+        "h": 320
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 320
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 320
+      }
+    },
+    "stonemason/trabalhar/se/0000": {
+      "frame": {
+        "x": 576,
+        "y": 1600,
+        "w": 192,
+        "h": 320
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 320
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 320
+      }
+    },
+    "stonemason/trabalhar/se/0001": {
+      "frame": {
+        "x": 768,
+        "y": 1600,
+        "w": 192,
+        "h": 320
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 320
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 320
+      }
+    },
+    "stonemason/trabalhar/se/0002": {
+      "frame": {
+        "x": 960,
+        "y": 1600,
+        "w": 192,
+        "h": 320
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 320
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 320
+      }
+    },
+    "stonemason/trabalhar/se/0003": {
+      "frame": {
+        "x": 1152,
+        "y": 1600,
+        "w": 192,
+        "h": 320
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 320
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 320
+      }
+    },
+    "stonemason/trabalhar/se/0004": {
+      "frame": {
+        "x": 1344,
+        "y": 1600,
+        "w": 192,
+        "h": 320
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 320
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 320
+      }
+    },
+    "stonemason/trabalhar/se/0005": {
+      "frame": {
+        "x": 1536,
+        "y": 1600,
+        "w": 192,
+        "h": 320
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 320
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 320
+      }
+    },
+    "stonemason/trabalhar/se/0006": {
+      "frame": {
+        "x": 1728,
+        "y": 1600,
+        "w": 192,
+        "h": 320
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 320
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 320
+      }
+    },
+    "stonemason/trabalhar/se/0007": {
       "frame": {
         "x": 0,
         "y": 1920,
@@ -980,7 +1220,7 @@
         "h": 320
       }
     },
-    "stonemason/trabalhar/l/0004": {
+    "stonemason/morrer/s/0000": {
       "frame": {
         "x": 192,
         "y": 1920,
@@ -1000,7 +1240,7 @@
         "h": 320
       }
     },
-    "stonemason/trabalhar/l/0005": {
+    "stonemason/morrer/s/0001": {
       "frame": {
         "x": 384,
         "y": 1920,
@@ -1020,7 +1260,7 @@
         "h": 320
       }
     },
-    "stonemason/trabalhar/l/0006": {
+    "stonemason/morrer/s/0002": {
       "frame": {
         "x": 576,
         "y": 1920,
@@ -1040,7 +1280,7 @@
         "h": 320
       }
     },
-    "stonemason/trabalhar/l/0007": {
+    "stonemason/morrer/s/0003": {
       "frame": {
         "x": 768,
         "y": 1920,
@@ -1060,7 +1300,7 @@
         "h": 320
       }
     },
-    "stonemason/trabalhar/se/0000": {
+    "stonemason/morrer/s/0004": {
       "frame": {
         "x": 960,
         "y": 1920,
@@ -1080,7 +1320,7 @@
         "h": 320
       }
     },
-    "stonemason/trabalhar/se/0001": {
+    "stonemason/morrer/s/0005": {
       "frame": {
         "x": 1152,
         "y": 1920,
@@ -1100,7 +1340,7 @@
         "h": 320
       }
     },
-    "stonemason/trabalhar/se/0002": {
+    "stonemason/morrer/s/0006": {
       "frame": {
         "x": 1344,
         "y": 1920,
@@ -1120,7 +1360,47 @@
         "h": 320
       }
     },
-    "stonemason/trabalhar/se/0003": {
+    "stonemason/morrer/s/0007": {
+      "frame": {
+        "x": 1536,
+        "y": 1920,
+        "w": 192,
+        "h": 320
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 320
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 320
+      }
+    },
+    "stonemason/morrer/s/0008": {
+      "frame": {
+        "x": 1728,
+        "y": 1920,
+        "w": 192,
+        "h": 320
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 320
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 320
+      }
+    },
+    "stonemason/morrer/s/0009": {
       "frame": {
         "x": 0,
         "y": 2240,
@@ -1140,7 +1420,7 @@
         "h": 320
       }
     },
-    "stonemason/trabalhar/se/0004": {
+    "stonemason/morrer/s/0010": {
       "frame": {
         "x": 192,
         "y": 2240,
@@ -1160,7 +1440,7 @@
         "h": 320
       }
     },
-    "stonemason/trabalhar/se/0005": {
+    "stonemason/morrer/s/0011": {
       "frame": {
         "x": 384,
         "y": 2240,
@@ -1180,7 +1460,7 @@
         "h": 320
       }
     },
-    "stonemason/trabalhar/se/0006": {
+    "stonemason/morrer/l/0000": {
       "frame": {
         "x": 576,
         "y": 2240,
@@ -1200,10 +1480,450 @@
         "h": 320
       }
     },
-    "stonemason/trabalhar/se/0007": {
+    "stonemason/morrer/l/0001": {
       "frame": {
         "x": 768,
         "y": 2240,
+        "w": 192,
+        "h": 320
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 320
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 320
+      }
+    },
+    "stonemason/morrer/l/0002": {
+      "frame": {
+        "x": 960,
+        "y": 2240,
+        "w": 192,
+        "h": 320
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 320
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 320
+      }
+    },
+    "stonemason/morrer/l/0003": {
+      "frame": {
+        "x": 1152,
+        "y": 2240,
+        "w": 192,
+        "h": 320
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 320
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 320
+      }
+    },
+    "stonemason/morrer/l/0004": {
+      "frame": {
+        "x": 1344,
+        "y": 2240,
+        "w": 192,
+        "h": 320
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 320
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 320
+      }
+    },
+    "stonemason/morrer/l/0005": {
+      "frame": {
+        "x": 1536,
+        "y": 2240,
+        "w": 192,
+        "h": 320
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 320
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 320
+      }
+    },
+    "stonemason/morrer/l/0006": {
+      "frame": {
+        "x": 1728,
+        "y": 2240,
+        "w": 192,
+        "h": 320
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 320
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 320
+      }
+    },
+    "stonemason/morrer/l/0007": {
+      "frame": {
+        "x": 0,
+        "y": 2560,
+        "w": 192,
+        "h": 320
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 320
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 320
+      }
+    },
+    "stonemason/morrer/l/0008": {
+      "frame": {
+        "x": 192,
+        "y": 2560,
+        "w": 192,
+        "h": 320
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 320
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 320
+      }
+    },
+    "stonemason/morrer/l/0009": {
+      "frame": {
+        "x": 384,
+        "y": 2560,
+        "w": 192,
+        "h": 320
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 320
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 320
+      }
+    },
+    "stonemason/morrer/l/0010": {
+      "frame": {
+        "x": 576,
+        "y": 2560,
+        "w": 192,
+        "h": 320
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 320
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 320
+      }
+    },
+    "stonemason/morrer/l/0011": {
+      "frame": {
+        "x": 768,
+        "y": 2560,
+        "w": 192,
+        "h": 320
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 320
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 320
+      }
+    },
+    "stonemason/morrer/se/0000": {
+      "frame": {
+        "x": 960,
+        "y": 2560,
+        "w": 192,
+        "h": 320
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 320
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 320
+      }
+    },
+    "stonemason/morrer/se/0001": {
+      "frame": {
+        "x": 1152,
+        "y": 2560,
+        "w": 192,
+        "h": 320
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 320
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 320
+      }
+    },
+    "stonemason/morrer/se/0002": {
+      "frame": {
+        "x": 1344,
+        "y": 2560,
+        "w": 192,
+        "h": 320
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 320
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 320
+      }
+    },
+    "stonemason/morrer/se/0003": {
+      "frame": {
+        "x": 1536,
+        "y": 2560,
+        "w": 192,
+        "h": 320
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 320
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 320
+      }
+    },
+    "stonemason/morrer/se/0004": {
+      "frame": {
+        "x": 1728,
+        "y": 2560,
+        "w": 192,
+        "h": 320
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 320
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 320
+      }
+    },
+    "stonemason/morrer/se/0005": {
+      "frame": {
+        "x": 0,
+        "y": 2880,
+        "w": 192,
+        "h": 320
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 320
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 320
+      }
+    },
+    "stonemason/morrer/se/0006": {
+      "frame": {
+        "x": 192,
+        "y": 2880,
+        "w": 192,
+        "h": 320
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 320
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 320
+      }
+    },
+    "stonemason/morrer/se/0007": {
+      "frame": {
+        "x": 384,
+        "y": 2880,
+        "w": 192,
+        "h": 320
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 320
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 320
+      }
+    },
+    "stonemason/morrer/se/0008": {
+      "frame": {
+        "x": 576,
+        "y": 2880,
+        "w": 192,
+        "h": 320
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 320
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 320
+      }
+    },
+    "stonemason/morrer/se/0009": {
+      "frame": {
+        "x": 768,
+        "y": 2880,
+        "w": 192,
+        "h": 320
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 320
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 320
+      }
+    },
+    "stonemason/morrer/se/0010": {
+      "frame": {
+        "x": 960,
+        "y": 2880,
+        "w": 192,
+        "h": 320
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 192,
+        "h": 320
+      },
+      "sourceSize": {
+        "w": 192,
+        "h": 320
+      }
+    },
+    "stonemason/morrer/se/0011": {
+      "frame": {
+        "x": 1152,
+        "y": 2880,
         "w": 192,
         "h": 320
       },
@@ -1227,8 +1947,8 @@
     "image": "stonemason.png",
     "format": "RGBA8888",
     "size": {
-      "w": 1536,
-      "h": 2560
+      "w": 1920,
+      "h": 3200
     },
     "scale": "1"
   }

@@ -13,7 +13,7 @@ async function roteiro({ page, estado, afirmar, capturar }) {
     const pos = JSON.parse(fs.readFileSync('test-output/ciclos-oito-' + nome + '.json', 'utf8'));
     const url = base + '/?pausado&semNevoa&arte=pintada&depuracao=stonemason&unidadesPiloto=1&pedreiroPixelPintado=1&cenarioUnidades=' + nome;
     await page.goto(url); await page.waitForFunction(() => window.__cangaco?.pronto);
-    afirmar((await page.locator('#estado-pilotos-unidades').innerText()).includes('Ofício N/NE/NO, caminhada NE/NO e morte continuam antigos'), 'limite da previa explicito');
+    afirmar((await page.locator('#estado-pilotos-unidades').innerText()).includes('Ofício N/NE/NO, caminhada NE/NO e morte N/NE/NO continuam antigos'), 'limite da previa explicito');
     const frames = new Set(); let unit;
     for (let i = 0; i < 45; i++) {
       await page.evaluate(() => window.__cangaco.avancar(1)); await page.waitForTimeout(60);

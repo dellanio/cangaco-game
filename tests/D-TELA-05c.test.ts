@@ -129,6 +129,7 @@ describe('D-TELA-05c - acao e morte', () => {
       return {
         y: 0, scaleY: 1, displayOriginY: 96, frame: { y: 0, height: 96 },
         setPosition(_x: number, y: number) { this.y = y; return this; },
+        setTexture() { return this; }, setScale(s: number) { this.scaleY = s; return this; },
         setDepth() { return this; }, setFrame() { return this; }, setFlipX() { return this; },
         setOrigin() { return this; }, setVisible() { return this; }, destroy() { destruidos++; },
       };

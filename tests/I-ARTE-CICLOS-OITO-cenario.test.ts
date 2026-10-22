@@ -1,10 +1,12 @@
+import { criarPonte } from '../src/render/ponte';
+import { direcaoDoPasso } from '../src/render/manifesto';
 import { expect, test } from 'vitest';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync, readFileSync } from 'node:fs';
 import { cenarioOraculo, comProdutorOcupado, rochaDaPedreiraDaVila } from './helpers/producao-cenario';
 import { gameData } from '../src/sim/data';
 import { canPlace } from '../src/sim/placement';
 import { step } from '../src/sim/tick';
-import { salvar } from '../src/sim/save';
+import { salvar, carregar } from '../src/sim/save';
 import { direcaoDoTrabalho } from '../src/render/acao-de-unidade';
 const dir = process.env['CANGACO_EVIDENCIA_DIR'] ?? 'test-output';
 test('prepara Pedreiro com trabalho real leste, sem alterar FSM/direção', () => {
@@ -104,7 +106,7 @@ test('prepara vistas traseiras e diagonal do Pedreiro com tarefas e percursos re
   const tentativas: object[] = [];
   for (const rock of rocks) {
     const base = { ...inicial, recursos: Object.fromEntries(Object.entries(inicial.recursos).filter(([k, r]) => r.tipo !== 'rock' || k === rock.key)) };
-    for (let dy = -6; dy <= 4 && encontrados.size < 4; dy++) for (let dx = -6; dx <= 4 && encontrados.size < 4; dx++) {
+    for (let dy = -6; dy <= 4 && encontrados.size < 5; dy++) for (let dx = -6; dx <= 4 && encontrados.size < 5; dx++) {
       const casa = { gx: rock.gx + dx, gy: rock.gy + dy };
       if (!canPlace(base, 'quarry', casa.gx, casa.gy).ok) continue;
       let s = comProdutorOcupado(base, { tipo: 'quarry', id: 'pedreira-previa', unidade: 'pedreiro-previa', ...casa }, gameData);
@@ -118,19 +120,48 @@ test('prepara vistas traseiras e diagonal do Pedreiro com tarefas e percursos re
         if (u.fsm === 'colhendo' && d) observed.add(d);
         const norte = u.fsmData.caminho?.slice(0, 3);
         const trechoNorte = norte?.length === 3 && norte.every((p, j) => p.gx === u.gx && p.gy === u.gy - j - 1);
-        const name = u.fsm === 'colhendo' && ['n', 'ne', 'se'].includes(d ?? '') ? 'oficio-' + d
+        const name = u.fsm === 'colhendo' && ['n', 'ne', 'se', 'so'].includes(d ?? '') ? 'oficio-' + d
           : next && trechoNorte ? 'andar-n' : null;
         if (name && !encontrados.has(name)) {
           encontrados.add(name);
           writeFileSync(dir + '/ciclos-oito-pedreiro-' + name + '.save.txt', salvar(s));
           writeFileSync(dir + '/ciclos-oito-pedreiro-' + name + '.json', JSON.stringify({ id: u.id, gx: u.gx, gy: u.gy, tick: s.tick, target: rock.key, casa }));
         }
-        if (encontrados.size === 4 || (u.fsm === 'colhendo' && encontrados.has('andar-n'))) break;
+        if (encontrados.size === 5 || (u.fsm === 'colhendo' && encontrados.has('andar-n'))) break;
       }
       tentativas.push({ target: rock.key, casa, observed: [...observed] });
     }
-    if (encontrados.size === 4) break;
+    if (encontrados.size === 5) break;
   }
   writeFileSync(dir + '/pedreiro-vistas-diagnostico.json', JSON.stringify({ encontrados: [...encontrados], tentativas }, null, 2));
-  expect([...encontrados].sort()).toEqual(['andar-n', 'oficio-n', 'oficio-ne', 'oficio-se']);
+  expect([...encontrados].sort()).toEqual(['andar-n', 'oficio-n', 'oficio-ne', 'oficio-se', 'oficio-so']);
 }, 90000);
+
+
+test('prepara morte do Pedreiro durante movimento ou oficio reais, sem forcar direcao de civil', () => {
+  mkdirSync(dir, { recursive: true });
+  for (const [vista, origem] of [['s', 'oficio-s'], ['l', 'oficio'], ['se', 'oficio-se'], ['o', 'andar-oeste'], ['so', 'oficio-so'], ['n', 'oficio-n']] as const) {
+    let antes = carregar(readFileSync(dir + '/ciclos-oito-pedreiro-' + origem + '.save.txt', 'utf8'));
+    let achou = false;
+    for (let i = 0; i < 3000 && !achou; i++) {
+      const u = antes.unidades.porId['pedreiro-previa'];
+      if (!u) break;
+      const proximo = u.fsmData.caminho?.[0];
+      const trabalho = u.fsm === 'colhendo' ? direcaoDoTrabalho(antes, u) : null;
+      const direcao = trabalho ?? (proximo ? direcaoDoPasso(proximo.gx - u.gx, proximo.gy - u.gy, 8) : null);
+      if (direcao === vista) {
+        // Apenas a condicao inicial da fixture muda; caminho/FSM/alvo/direcao vieram do step real.
+        antes = { ...antes, unidades: { ...antes.unidades, porId: { ...antes.unidades.porId, [u.id]: { ...u, condicao: 1 } } } };
+        const ponte = criarPonte(); ponte.atual = antes; ponte.atual = step(antes, []);
+        expect(ponte.atual.events.some(e => e.type === 'unit-starved' && e.unidade === u.id)).toBe(true);
+        const morte = ponte.consumirMortes!().find(m => m.id === u.id);
+        expect(morte?.direcao).toBe(vista);
+        expect(ponte.atual.unidades.porId[u.id]).toBeUndefined();
+        writeFileSync(dir + '/ciclos-oito-pedreiro-morte-' + vista + '.save.txt', salvar(antes));
+        writeFileSync(dir + '/ciclos-oito-pedreiro-morte-' + vista + '.json', JSON.stringify({ id: u.id, gx: u.gx, gy: u.gy, tick: antes.tick, direcao: vista }));
+        achou = true;
+      } else antes = step(antes, []);
+    }
+    expect(achou, 'direcao real ausente: ' + vista).toBe(true);
+  }
+}, 30000);
