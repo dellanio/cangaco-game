@@ -1,0 +1,223 @@
+{
+  "id": "fisherman",
+  "visualApproval": false,
+  "status": "DEV parcial L/O; passagem nao identificada; recolhimento4-5/8-1 pendente de homologacao",
+  "frames": 9,
+  "frameSize": [
+    320,
+    320
+  ],
+  "foot": [
+    160,
+    276
+  ],
+  "displayScale": 0.5,
+  "sources": [
+    {
+      "file": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\pescador-ciclos-guiados-20261022\\fisherman\\andar-l-01.png",
+      "sha256": "59ed0aca7210d35c12b81678cb18e108854225b3faaa832177e5a13065836433",
+      "rgbaSha256": "b50d274b0e7d1ef4dae8e9dd8711345d3355b0e5a63359d78a26fa645874c76b"
+    },
+    {
+      "file": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\pescador-ciclos-guiados-20261022\\fisherman\\andar-l-02.png",
+      "sha256": "14497979938d249c7f3aadec200c9f0616e8ada1a9dfe6da76cbd9b662a3d461",
+      "rgbaSha256": "eb7042ae6dd0120b8ac9832ebb791ba1d4c80f2ce52c983676174a23f8ce0b51"
+    },
+    {
+      "file": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\pescador-ciclos-guiados-20261022\\fisherman\\andar-l-03.png",
+      "sha256": "752e7b433e51737f3e0238d24c1d3e8c4e8f7e06d846afdc4ec9cbd02da83f15",
+      "rgbaSha256": "d6bed2c8d24f7408b9c57ec9e6b94699e57bedb6276581465dc27fbd7f28f4b3"
+    },
+    {
+      "file": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\pescador-ciclos-guiados-20261022\\fisherman\\andar-l-04.png",
+      "sha256": "e29841db5682137ec5fbf99592a5bbaf6fce6b17ba25b3f8e030e1d29a617a5a",
+      "rgbaSha256": "e63330e172cd62c48aa2cc007ca1188c9620d0d6df8ea999c207940f3fc2cddb"
+    },
+    {
+      "file": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\pescador-ciclos-guiados-20261022\\fisherman\\andar-l-05.png",
+      "sha256": "25ba015bc10a2e1fbf455d2af9fec394280a3e1c9eb758d8923a4445f49f66ba",
+      "rgbaSha256": "ed78cce339f69f0a679296927e0cae4ab42d4db74b7ac72a982979346692fce0"
+    },
+    {
+      "file": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\pescador-ciclos-guiados-20261022\\fisherman\\andar-l-06.png",
+      "sha256": "7bfa84c1228d2e1180cd14253dc63a0daa6c3c7ac1e0939394ad25375294df00",
+      "rgbaSha256": "4b12c9e4a06e92bbabbf02d4eb0945f92a91f0e1d4e08ede4fdef22960e87305"
+    },
+    {
+      "file": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\pescador-ciclos-guiados-20261022\\fisherman\\andar-l-07.png",
+      "sha256": "dbaa06f5924b5bbdf23a0b667d2b560cfb5321dbcb916e297dbb716ab558c6fa",
+      "rgbaSha256": "e3d6fd275440d0e9d41c554f7b82c90efade46aff9e6d2fd2f526b7c0df711bd"
+    },
+    {
+      "file": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\pescador-ciclos-guiados-20261022\\fisherman\\andar-l-08.png",
+      "sha256": "730f4820982ce9986ae274e59c1d4e8d92f9640566eaceec991e2893ee33e0fb",
+      "rgbaSha256": "7d493afe6117533b5eec088d040f9d4fb9efadbfb963fb862344a1e923a15192"
+    }
+  ],
+  "baseSha256": "eb87186a0c0d81a41ecc3235898e92f115bca5297ee71d0a9246f6769540d035",
+  "atlasBytes": 303860,
+  "atlasSha256": "801e814c918d1b4901b1354eb3458864ad70823cc65305acad47239c985ca1c3",
+  "registration": {
+    "scale": 0.28615863141524106,
+    "bodyHeightFirst": 643,
+    "roots": [
+      [
+        268,
+        697
+      ],
+      [
+        727,
+        698
+      ],
+      [
+        253,
+        1465
+      ],
+      [
+        755,
+        1467
+      ]
+    ],
+    "anchor": [
+      160,
+      276
+    ],
+    "canvas": [
+      320,
+      320
+    ],
+    "support": "unknown; passage not identified",
+    "roots5to8": [
+      [
+        283,
+        699
+      ],
+      [
+        781,
+        714
+      ],
+      [
+        296,
+        1459
+      ],
+      [
+        816,
+        1457
+      ]
+    ],
+    "annotation": "Rigid visual registration only; root is not an anatomical support or mass measurement.",
+    "rootCorrection": {
+      "reason": "Third/fourth crops were registered from rear foot instead of body root; lateral sheet layout shift not gait. No warp/pose edit.",
+      "before": [
+        [
+          268,
+          697
+        ],
+        [
+          727,
+          698
+        ],
+        [
+          199,
+          1465
+        ],
+        [
+          713,
+          1467
+        ]
+      ],
+      "after": [
+        [
+          268,
+          697
+        ],
+        [
+          727,
+          698
+        ],
+        [
+          253,
+          1465
+        ],
+        [
+          755,
+          1467
+        ]
+      ]
+    }
+  },
+  "generationLedger": {
+    "unit": "fisherman",
+    "round": "pescador-ciclos-guiados-20261022",
+    "attempts": 3,
+    "budget": 24,
+    "historical16Attempts": 2,
+    "walkEastAttempts": 3,
+    "walkEastCorrectionsUsed": 1,
+    "generations": [
+      {
+        "source": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\pescador-ciclos-guiados-20261022\\fisherman\\andar-l-1-4-v1.png",
+        "generation": "exec-476a8655-9eb0-4860-83d5-388da831257d",
+        "sha256": "617e8f9454b246875d9aea7d3b241f25591338dda3af6c3fc02ad593db9e2da3",
+        "size": [
+          1024,
+          1536
+        ],
+        "bytes": 2100856,
+        "unitAttempt": 1,
+        "walkEastAttempt": 1,
+        "references": [
+          "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\pescador-ciclos-guiados-20261022\\fisherman\\pose-andar-l-1-4.png",
+          "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\pescador-ciclos-guiados-20261022\\fisherman\\base-l.png"
+        ],
+        "status": "Revisao independente: apto a continuar 5-8; passagem nao identificada; nao homologado"
+      },
+      {
+        "source": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\pescador-ciclos-guiados-20261022\\fisherman\\andar-l-5-8-v1.png",
+        "generation": "exec-95508bab-6539-449d-a857-2bb62276eb2e",
+        "sha256": "da81b016d96fab03cbc63cf28e2a334bd4635d1dc1420b7738db07ea82b09862",
+        "size": [
+          1024,
+          1536
+        ],
+        "bytes": 2199840,
+        "unitAttempt": 2,
+        "walkEastAttempt": 2,
+        "references": [
+          "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\pescador-ciclos-guiados-20261022\\fisherman\\pose-andar-l-5-8.png",
+          "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\pescador-ciclos-guiados-20261022\\fisherman\\base-l.png",
+          "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\pescador-ciclos-guiados-20261022\\fisherman\\andar-l-1-4-v1.png"
+        ],
+        "status": "Primeira reprovacao: indice5 perdeu pes proximos do alvo; fecho8-1 contrai abruptamente. Corrigir5/8; oposicao provavel."
+      },
+      {
+        "source": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\pescador-ciclos-guiados-20261022\\fisherman\\andar-l-5-8-v2.png",
+        "generation": "exec-4b8923d7-2a3d-45d8-be35-e51fca75d9d8",
+        "sha256": "8ccc85670a4d91f5399c47ef315f3088234c7355711df0701bfd9c11d551a96b",
+        "size": [
+          1024,
+          1536
+        ],
+        "bytes": 2255218,
+        "unitAttempt": 3,
+        "walkEastAttempt": 3,
+        "references": [
+          "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\pescador-ciclos-guiados-20261022\\fisherman\\andar-l-5-8-v1.png",
+          "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\pescador-ciclos-guiados-20261022\\fisherman\\pose-andar-l-5-8.png",
+          "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\pescador-ciclos-guiados-20261022\\fisherman\\base-l.png"
+        ],
+        "status": "Revisao independente permite experimento DEV com 5/8 corrigidos; nao homologa fluidez",
+        "inputRoles": {
+          "editTarget": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\pescador-ciclos-guiados-20261022\\fisherman\\andar-l-5-8-v1.png",
+          "poseTarget": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\pescador-ciclos-guiados-20261022\\fisherman\\pose-andar-l-5-8.png",
+          "approvedIdentity": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\pescador-ciclos-guiados-20261022\\fisherman\\base-l.png"
+        }
+      }
+    ],
+    "walkEastRejections": 1,
+    "walkEastStatus": "Encerrado3/3 como piloto DEV; passagem nao identificada e fecho pendente de homologacao"
+  },
+  "work": "legado completo; nao convertido",
+  "nativeAttempts": 3,
+  "nativeBudget": 24
+}
