@@ -478,3 +478,6 @@ Exec-d5fd8ca3-1d20-4c1a-82db-9a7ac0929cb8;andar-s-3-4-v2.png externo,baseS+pose1
 
 ### Cabra caminhadaS segunda metade reprovada,chamada6/24
 Exec-85047932-d506-4032-ac69-f0103cdf9cce;fonteandar-s-5-8-v1.png1024×1536/2228051bytes/SHAb775ebae393905c961daf87f1b0cecbc2b04f8f44e2ae7c4904829c32b0d2b6a. Principal/revisor reprovam7sem passagem8sola;S3/3,corr1/1encerra,sem aplicação ou reabertura.Extrator0perdas128/fontesinteiras;prompt/refs/controle externos. NovoaceiteLindependente abre piloto3chamadas no mesmo teto24(18restantes),sem aprovarS. Base/guiaLprópriasextraídas;próxima geraçãoapóscontrole/aceitecommitado.
+
+### Cabra perfilL1–4,7/24
+Exec-b23b242d-f7a3-48cc-b51b-efa57c98c3a0;andar-l-1-4-v1.png externo. Revisor/principal confirmam fases distintas/passagem3/extensão4/identidade/tool. Divergência inicial apenasperna próxima/distante;emenda explícita antes5–8escolhe paridadeobservada semmudar fases/imagens/limiares,oposição completa aindaexigida. Revisorretirou necessidade de correçãoetornouapto5–8sobtabelaemendada. L1/3,corr0/1,global7/24. Extrator0perdidos128/fontesinteiras. Semnovaaplicação,fluideznãohomologada.
