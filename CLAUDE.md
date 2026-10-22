@@ -78,6 +78,23 @@ Nunca o inverso. Render e UI jamais escrevem em `GameState`.
 - Three.js apenas em `src/three/**`, opt-in via `three.html` e build separado
   `vite.three.config.mts` → `dist-three/`, com câmera ortográfica sobre o mesmo
   grid. Phaser segue padrão; testes, assets copiados e config são auditados.
+- Composição Three (D-065, MIG-002-I): `src/three/layers/contracts.ts` define
+  `FrameContext`, `RenderLayer`, `LayerDependencies` e `LayerFactory`;
+  `src/three/assets/catalog.ts` define `AssetDescriptor`, `AssetCatalog`,
+  `AssetInstance` e `AssetProvider`.
+  - `RenderLayer.sync(previous, current)` roda por notificação da sessão, uma vez
+    por estado novo; `draw(context)` só no rAF; `reset()` e `dispose()` pela
+    composição. Depois de substituição de estado (gaveta, relato, nova partida,
+    harness), mesmo com tick e IDs iguais, a camada recebe `reset()` e depois
+    `sync(null, current)`.
+  - Picking: pixels CSS → raycast no plano Y=0 → célula do grid. Nunca pelo
+    footprint artístico do modelo.
+  - Geometria e texturas compartilhadas pelo AssetProvider; skeleton e mixer por
+    unidade.
+  - Só o integrador (INT) consolida catálogo/MANIFEST/BUDGET e retira o desenho
+    monolítico substituído por camada. Detalhes: plano de migração §5.
+  - Nada disto muda as três invariantes (§2), o fluxo input → comando →
+    `sim.step()` → render (§3) nem a projeção 3/4 sobre grid ortogonal acima.
 - Vitest para testes.
 - Playwright para screenshot e verificação visual.
 - Sem framework de UI pesado. HTML/CSS sobre o canvas resolve o HUD.
