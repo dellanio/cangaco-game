@@ -75,7 +75,7 @@ async function jogar(escolha: EscolhaDaPartida, ajuda: Ajuda | null): Promise<vo
   let estado = partida.ok ? partida.estado : estadoNovo({ modo: 'livre' });
   if (import.meta.env.DEV && new URLSearchParams(window.location.search).get('unidadesPiloto') === '1') {
     const nome = new URLSearchParams(window.location.search).get('cenarioUnidades');
-    if (nome && ['cabra-combate-s', 'cabra-andar-s', 'cabra-andar-l', 'cabra-andar-o', 'pedreiro-morte-s', 'pedreiro-morte-l', 'pedreiro-morte-se', 'pedreiro-morte-o', 'pedreiro-morte-so', 'pedreiro-morte-n', 'pedreiro-oficio', 'pedreiro-oficio-s', 'pedreiro-oficio-se', 'pedreiro-oficio-ne', 'pedreiro-oficio-n', 'pedreiro-andar-n', 'pedreiro-andar', 'pedreiro-andar-oeste', 'lenhador-oficio', 'lenhador-andar'].includes(nome)) {
+    if (nome && ['roceiro-andar-l', 'roceiro-andar-o', 'cabra-combate-s', 'cabra-andar-s', 'cabra-andar-l', 'cabra-andar-o', 'pedreiro-morte-s', 'pedreiro-morte-l', 'pedreiro-morte-se', 'pedreiro-morte-o', 'pedreiro-morte-so', 'pedreiro-morte-n', 'pedreiro-oficio', 'pedreiro-oficio-s', 'pedreiro-oficio-se', 'pedreiro-oficio-ne', 'pedreiro-oficio-n', 'pedreiro-andar-n', 'pedreiro-andar', 'pedreiro-andar-oeste', 'lenhador-oficio', 'lenhador-andar'].includes(nome)) {
       const resposta = await fetch('/test-output/ciclos-oito-' + nome + '.save.txt');
       if (!resposta.ok) throw new Error('Cenário de prévia ausente: ' + nome);
       estado = (await import('./sim/save')).carregar(await resposta.text());
@@ -207,15 +207,21 @@ void iniciarSeHouverWebgl(document, async () => {
     const previa = await import('./render/pilotos-de-unidades-fontes');
     let lista = previa.pilotos;
     const cabraAtivo = new URLSearchParams(window.location.search).get('cabraPintado') === '1';
+    const roceiroAtivo = new URLSearchParams(window.location.search).get('roceiroPintado') === '1';
     if (new URLSearchParams(window.location.search).get('pedreiroPixelPintado') === '1') {
       const pedreiro = await import('./render/pedreiro-pixel-pintado-piloto');
       lista = pedreiro.comPedreiroPixelPintado(lista, window.location.search);
-      if (!cabraAtivo) pedreiro.mostrarEstadoDaPrevia();
-    } else if (!cabraAtivo) previa.mostrarEstadoDaPrevia();
+      if (!cabraAtivo && !roceiroAtivo) pedreiro.mostrarEstadoDaPrevia();
+    } else if (!cabraAtivo && !roceiroAtivo) previa.mostrarEstadoDaPrevia();
     if (cabraAtivo) {
       const cabra = await import('./render/cabra-pintado-piloto');
       lista = cabra.comCabraPintado(lista, window.location.search);
-      cabra.mostrarEstadoDaPrevia();
+      if (!roceiroAtivo) cabra.mostrarEstadoDaPrevia();
+    }
+    if (roceiroAtivo) {
+      const roceiro = await import('./render/roceiro-pintado-piloto');
+      lista = roceiro.comRoceiroPintado(lista, window.location.search);
+      roceiro.mostrarEstadoDaPrevia();
     }
     registrarPilotosDeUnidades(lista);
   }

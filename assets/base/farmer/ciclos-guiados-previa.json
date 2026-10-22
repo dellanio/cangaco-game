@@ -1,0 +1,317 @@
+{
+  "id": "farmer",
+  "visualApproval": false,
+  "status": "DEV parcial: repouso e caminhada L/O; passagem7 sob conferencia temporal",
+  "frameSize": [
+    320,
+    320
+  ],
+  "foot": [
+    160,
+    276
+  ],
+  "displayScale": 0.5,
+  "frames": 9,
+  "states": {
+    "parado": [
+      "l"
+    ],
+    "andar": [
+      "l"
+    ]
+  },
+  "work": "semear/colher/carregando ainda legados; nao entregues",
+  "sourceRoot": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\roceiro-ciclos-guiados-20261022\\farmer",
+  "sources": [
+    {
+      "file": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\roceiro-ciclos-guiados-20261022\\farmer\\andar-l-01-derivado.png",
+      "sha256": "7be303cce05cb5b41e824400675fc81ad1e54cacbb27a13d9f8ba9e797b9ca8f",
+      "rgbaSha256": "340989b20b6f65a4b96e35699dcffab3656442a91506fb0e4c14b90b5fffa1f4"
+    },
+    {
+      "file": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\roceiro-ciclos-guiados-20261022\\farmer\\andar-l-02-derivado.png",
+      "sha256": "c1bb95b374f351637ce3c9840f4fd938648cd0fae0bec5208894416fcb1cdb64",
+      "rgbaSha256": "e170033454a65c94dd1ab005a9dd6d9bab8fecd335a091d021cec8e4ba652307"
+    },
+    {
+      "file": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\roceiro-ciclos-guiados-20261022\\farmer\\andar-l-03-derivado.png",
+      "sha256": "f797c679ec8b3117fd1324415c312e7804510c9f1991b0c5c352600675381cf1",
+      "rgbaSha256": "59c4226caa024483c055b4466c0180c79993de4f0d219d2d7810031a6a0d2ca0"
+    },
+    {
+      "file": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\roceiro-ciclos-guiados-20261022\\farmer\\andar-l-04-v2-derivado.png",
+      "sha256": "37699c30d440a24339aa1432d7a1f7861e944bcb148a57428a23b85b50ec1488",
+      "rgbaSha256": "0c87ce4cd4f3a3198d14cc97213ab0227c86b1ea938591877ca66aa946f0cbe1"
+    },
+    {
+      "file": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\roceiro-ciclos-guiados-20261022\\farmer\\andar-l-05-derivado.png",
+      "sha256": "53945d4b8256e4f1cab3bbec269e1db919cebfb27a67a8aa2c2c930e119c8314",
+      "rgbaSha256": "300a73b286ddc81d98a138e3c39aef9bb68336c3374684790046a47538643093"
+    },
+    {
+      "file": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\roceiro-ciclos-guiados-20261022\\farmer\\andar-l-06-derivado.png",
+      "sha256": "416cadd64b0d49a403f34f24eae9e6a5a77cd419e53520fece161b863411bd72",
+      "rgbaSha256": "f21b490695a0e0e00b9731006cade0c6394e47f6c1723303197d2232c2a845b8"
+    },
+    {
+      "file": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\roceiro-ciclos-guiados-20261022\\farmer\\andar-l-07-derivado.png",
+      "sha256": "d297cd139988f899f380ebf4d28fdd7de2af551c1de022e099d163b8d9a05cab",
+      "rgbaSha256": "d15e67e4769fb5dddd4cd1137e4de0f0fcf8186e010f461d52c4874e0b76311f"
+    },
+    {
+      "file": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\roceiro-ciclos-guiados-20261022\\farmer\\andar-l-08-derivado.png",
+      "sha256": "dfecaebea1faaa8d32f09e64f247c016d987fab2ac82d3405e2a3085f3ddf86c",
+      "rgbaSha256": "2abd2df4050447c0eb15fab781a5380bffebdb968331fff5355c221b91186efb"
+    }
+  ],
+  "idleSourceSha256": "8ea70e34c8f28f779daee06a1da6a7b12212b893dde54fd3e6af020f4ed31212",
+  "atlasBytes": 321911,
+  "atlasSha256": "15a988f95bd70d934a3568cbe6824f14e43237c38958786561e8d76649e8bac0",
+  "nativeAttempts": 3,
+  "nativeBudget": 20,
+  "historical16Attempts": 2,
+  "correction": {
+    "source": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\roceiro-ciclos-guiados-20261022\\farmer\\andar-l-04-v2.png",
+    "generation": "exec-188fb200-c87f-4398-90b5-a5a7c40f84a5",
+    "sha256": "dd812a36ddf96cf16fd314f66b226a49feb2a7374a8d9222ed82cea0eddded8d",
+    "size": [
+      1254,
+      1254
+    ],
+    "bytes": 769472,
+    "canvasDensity": 1.6328125,
+    "commonScale": 0.17230733213350308,
+    "sourceRoot": [
+      627.0,
+      1156.03125
+    ],
+    "paste": [
+      52,
+      77
+    ],
+    "alpha128": [
+      96,
+      93,
+      236,
+      276
+    ],
+    "preservedRgba": {
+      "1": "340989b20b6f65a4b96e35699dcffab3656442a91506fb0e4c14b90b5fffa1f4",
+      "2": "e170033454a65c94dd1ab005a9dd6d9bab8fecd335a091d021cec8e4ba652307",
+      "3": "59c4226caa024483c055b4466c0180c79993de4f0d219d2d7810031a6a0d2ca0"
+    },
+    "unitAttempt": 2,
+    "unitBudget": 20,
+    "walkAttempt": 2,
+    "walkBudget": 3,
+    "correctionsUsed": 1,
+    "references": [
+      "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\roceiro-ciclos-guiados-20261022\\farmer\\andar-l-04-edicao768.png"
+    ],
+    "status": "revisao independente pendente; frente suspensa",
+    "visualApproval": false
+  },
+  "firstHalf": {
+    "scale": 0.28134556574923547,
+    "calibration": "contact1 alpha128height654->184",
+    "rootsMethod": "manual rigid ground root;not anatomical tracking",
+    "frames": [
+      {
+        "index": 1,
+        "rootOriginal": [
+          290,
+          717
+        ],
+        "crop": [
+          58,
+          59,
+          522,
+          725
+        ],
+        "paste": [
+          95,
+          91
+        ],
+        "alpha128": [
+          97,
+          93,
+          224,
+          276
+        ]
+      },
+      {
+        "index": 2,
+        "rootOriginal": [
+          770,
+          720
+        ],
+        "crop": [
+          602,
+          71,
+          959,
+          728
+        ],
+        "paste": [
+          113,
+          93
+        ],
+        "alpha128": [
+          115,
+          95,
+          211,
+          276
+        ]
+      },
+      {
+        "index": 3,
+        "rootOriginal": [
+          300,
+          1474
+        ],
+        "crop": [
+          132,
+          800,
+          469,
+          1483
+        ],
+        "paste": [
+          113,
+          86
+        ],
+        "alpha128": [
+          115,
+          88,
+          206,
+          276
+        ]
+      },
+      {
+        "index": 4,
+        "rootOriginal": [
+          790,
+          1467
+        ],
+        "crop": [
+          558,
+          810,
+          1021,
+          1475
+        ],
+        "paste": [
+          95,
+          91
+        ],
+        "alpha128": [
+          97,
+          93,
+          223,
+          276
+        ]
+      }
+    ],
+    "visualApproval": false
+  },
+  "secondHalf": {
+    "scale": 0.28134556574923547,
+    "rootsMethod": "manual;not anatomical tracking",
+    "frames": [
+      {
+        "index": 5,
+        "source": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\roceiro-ciclos-guiados-20261022\\farmer\\andar-l-05-extraido.png",
+        "rootOriginal": [
+          270,
+          695
+        ],
+        "crop": [
+          21,
+          44,
+          523,
+          704
+        ],
+        "paste": [
+          90,
+          93
+        ],
+        "alpha128": [
+          92,
+          95,
+          229,
+          277
+        ]
+      },
+      {
+        "index": 6,
+        "source": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\roceiro-ciclos-guiados-20261022\\farmer\\andar-l-06-extraido.png",
+        "rootOriginal": [
+          770,
+          700
+        ],
+        "crop": [
+          581,
+          44,
+          960,
+          708
+        ],
+        "paste": [
+          107,
+          91
+        ],
+        "alpha128": [
+          109,
+          93,
+          212,
+          276
+        ]
+      },
+      {
+        "index": 7,
+        "source": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\roceiro-ciclos-guiados-20261022\\farmer\\andar-l-07-extraido.png",
+        "rootOriginal": [
+          270,
+          1459
+        ],
+        "crop": [
+          98,
+          786,
+          437,
+          1468
+        ],
+        "paste": [
+          112,
+          87
+        ],
+        "alpha128": [
+          114,
+          89,
+          205,
+          277
+        ]
+      },
+      {
+        "index": 8,
+        "source": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\roceiro-ciclos-guiados-20261022\\farmer\\andar-l-08-extraido.png",
+        "rootOriginal": [
+          770,
+          1454
+        ],
+        "crop": [
+          529,
+          786,
+          1014,
+          1463
+        ],
+        "paste": [
+          92,
+          88
+        ],
+        "alpha128": [
+          94,
+          90,
+          226,
+          276
+        ]
+      }
+    ],
+    "visualApproval": false
+  }
+}

@@ -645,7 +645,7 @@ export class WorldScene extends Phaser.Scene {
       camera.centerOn(centro.gx * tilePx, centro.gy * tilePx);
       if (import.meta.env.DEV && new URLSearchParams(window.location.search).get('unidadesPiloto') === '1') {
         const nome = new URLSearchParams(window.location.search).get('cenarioUnidades') ?? '';
-        const unidade = estadoDoJogo.unidades.porId[nome.startsWith('pedreiro-') ? 'pedreiro-previa' : nome.startsWith('cabra-') ? 'cabra-previa' : 'lenhador-previa'];
+        const unidade = estadoDoJogo.unidades.porId[nome.startsWith('roceiro-') ? 'roceiro' : nome.startsWith('pedreiro-') ? 'pedreiro-previa' : nome.startsWith('cabra-') ? 'cabra-previa' : 'lenhador-previa'];
         if (unidade) camera.centerOn((unidade.gx + .5) * tilePx, (unidade.gy + .5) * tilePx);
       }
       estado.centroDaVila = centro;
