@@ -462,3 +462,6 @@ Exec-f3648107-30f9-4d17-a560-72052f1fb04a,SHA350470d8cb858ed8e34e81e70cca93a0eb7
 
 ### 2026-10-22 — Cabra andarS1–4, primeira reprovação
 Aceite71716297; exec-4586248a-d61e-423d-841e-907d39df896d, fonte/prompt/auditoria em arte/cabra-ciclos-guiados-20261022/militia. SHA035c763427c60da219407b35d53d26dbb26070c7c37524a2e97f18638d361629,1024×1536. Referências baseS própria e guiaS1–4 própria. Principal/revisor confirmam identidade e integridade, reprovam passagem3 e perna4/sola. Global1/24, pilotoWalk1/3, correção0/1; não gerar5–8 nem integrar. AtaqueS abre separadamente só após novo aceite versionado, sem reabrir lotes alheios ou alterar critérios.
+
+### Cabra ataqueS1–4, tentativa2/24
+Exec-5dfe8364-4116-4643-87b9-91d02354a8f1,SHAc8474d6603eed62ba474ece2a6b48c44a159461acacbe3579bfcaa97ea2a84ea,1536×1024. BaseS própria única referência. Principal/revisor apto continuar5–8 experimental: quatro gestos distintos, uma lâmina/pegada, roupa/face/câmera preservadas; ressalva comprimento aparente4. Ataque1/3,correção0/1,global2/24. Extração componentes8+dilatação3 preserva todos128;3 atravessa divisor virtual mas fonte íntegra. Canvas final320×320/pé[160,276]/display.5 definido antes do código para arco lateral, sem redimensionar corpo. Controle antes de outra geração; caminhada segue separada reprovada1vez, não aplicada.
