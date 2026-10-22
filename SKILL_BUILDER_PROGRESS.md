@@ -481,3 +481,6 @@ Exec-85047932-d506-4032-ac69-f0103cdf9cce;fonteandar-s-5-8-v1.png1024×1536/2228
 
 ### Cabra perfilL1–4,7/24
 Exec-b23b242d-f7a3-48cc-b51b-efa57c98c3a0;andar-l-1-4-v1.png externo. Revisor/principal confirmam fases distintas/passagem3/extensão4/identidade/tool. Divergência inicial apenasperna próxima/distante;emenda explícita antes5–8escolhe paridadeobservada semmudar fases/imagens/limiares,oposição completa aindaexigida. Revisorretirou necessidade de correçãoetornouapto5–8sobtabelaemendada. L1/3,corr0/1,global7/24. Extrator0perdidos128/fontesinteiras. Semnovaaplicação,fluideznãohomologada.
+
+### Cabra perfilL5–8,chamada8/24,correção exigida porporte
+Exec-49226ed8-6919-44cb-8aac-f1fb82819d9a;andar-l-5-8-v1.png1024×1536/2213300bytes/SHA774ed280431edeeaf79c0d1f6de587cc24c4c10e5d893a94c5c96a44f995300f. Fases maislegíveis,inclusive7passagem,masprincipal/revisorreprovamcrescimento rígido ecorporal versus1–4. Alturas627/635/657/654contra699/703/771/717,semnormalizar. Extrator0perdidos128/fontesinteiras. L2/3,corr0/1;próximachamadacorreçãoúnicadeporte5–8nativa apóscontrolecommitado,segunda reprovaçãoencerraL. Nãointegrar,nãoreduzirlimites.Meta29ativa.
