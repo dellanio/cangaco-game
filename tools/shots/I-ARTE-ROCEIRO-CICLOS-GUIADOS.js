@@ -12,7 +12,7 @@ async function roteiro({ page, estado, afirmar, capturar }) {
     const url = base + (novo ? query : query.replace('&roceiroPintado=1', '')) + 'roceiro-andar-' + direction;
     await page.goto(url); await page.waitForFunction(() => window.__cangaco?.pronto);
     afirmar((await estado()).unidadesRenderizadas.some(u => u.id === 'roceiro'), 'camera inicial mostra Roceiro sem centralizacao do roteiro');
-    if (novo) afirmar((await page.locator('#estado-pilotos-unidades').innerText()).includes('Ofício e outras vistas continuam atuais'), 'limites explicitos');
+    if (novo) afirmar((await page.locator('#estado-pilotos-unidades').innerText()).includes('Semear, carga e outras vistas continuam atuais'), 'limites explicitos');
     const seen = new Set(); const motion = []; const rect = await retanguloDoCanvas(page);
     await page.mouse.move(rect.left + rect.width / 2, rect.top + rect.height / 2);
     for (let n = 0; n < 12 && (await estado()).camera.zoom !== 2; n++) {

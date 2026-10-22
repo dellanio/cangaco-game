@@ -75,7 +75,7 @@ async function jogar(escolha: EscolhaDaPartida, ajuda: Ajuda | null): Promise<vo
   let estado = partida.ok ? partida.estado : estadoNovo({ modo: 'livre' });
   if (import.meta.env.DEV && new URLSearchParams(window.location.search).get('unidadesPiloto') === '1') {
     const nome = new URLSearchParams(window.location.search).get('cenarioUnidades');
-    if (nome && ['roceiro-andar-l', 'roceiro-andar-o', 'cabra-combate-s', 'cabra-andar-s', 'cabra-andar-l', 'cabra-andar-o', 'pedreiro-morte-s', 'pedreiro-morte-l', 'pedreiro-morte-se', 'pedreiro-morte-o', 'pedreiro-morte-so', 'pedreiro-morte-n', 'pedreiro-oficio', 'pedreiro-oficio-s', 'pedreiro-oficio-se', 'pedreiro-oficio-ne', 'pedreiro-oficio-n', 'pedreiro-andar-n', 'pedreiro-andar', 'pedreiro-andar-oeste', 'lenhador-oficio', 'lenhador-andar'].includes(nome)) {
+    if (nome && ['roceiro-colher-s', 'roceiro-andar-l', 'roceiro-andar-o', 'cabra-combate-s', 'cabra-andar-s', 'cabra-andar-l', 'cabra-andar-o', 'pedreiro-morte-s', 'pedreiro-morte-l', 'pedreiro-morte-se', 'pedreiro-morte-o', 'pedreiro-morte-so', 'pedreiro-morte-n', 'pedreiro-oficio', 'pedreiro-oficio-s', 'pedreiro-oficio-se', 'pedreiro-oficio-ne', 'pedreiro-oficio-n', 'pedreiro-andar-n', 'pedreiro-andar', 'pedreiro-andar-oeste', 'lenhador-oficio', 'lenhador-andar'].includes(nome)) {
       const resposta = await fetch('/test-output/ciclos-oito-' + nome + '.save.txt');
       if (!resposta.ok) throw new Error('Cenário de prévia ausente: ' + nome);
       estado = (await import('./sim/save')).carregar(await resposta.text());

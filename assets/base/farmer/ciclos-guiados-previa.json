@@ -1,7 +1,7 @@
 {
   "id": "farmer",
   "visualApproval": false,
-  "status": "DEV parcial: repouso e caminhada L/O; passagem7 sob conferencia temporal",
+  "status": "DEV parcial: repouso L/S, caminhada L/O e colher S; recuperacao6-7 sob conferencia temporal",
   "frameSize": [
     320,
     320
@@ -11,16 +11,20 @@
     276
   ],
   "displayScale": 0.5,
-  "frames": 9,
+  "frames": 18,
   "states": {
     "parado": [
-      "l"
+      "l",
+      "s"
     ],
     "andar": [
       "l"
+    ],
+    "colher": [
+      "s"
     ]
   },
-  "work": "semear/colher/carregando ainda legados; nao entregues",
+  "work": "colher S experimental; semear/carregando e outros rumos legados; nao completos",
   "sourceRoot": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\roceiro-ciclos-guiados-20261022\\farmer",
   "sources": [
     {
@@ -62,12 +66,264 @@
       "file": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\roceiro-ciclos-guiados-20261022\\farmer\\andar-l-08-derivado.png",
       "sha256": "dfecaebea1faaa8d32f09e64f247c016d987fab2ac82d3405e2a3085f3ddf86c",
       "rgbaSha256": "2abd2df4050447c0eb15fab781a5380bffebdb968331fff5355c221b91186efb"
+    },
+    {
+      "file": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\roceiro-ciclos-guiados-20261022\\farmer\\colher-s-01-derivado.png",
+      "sha256": "4d8d7a3d1a9427eafa2a5ba7ec8164cb7415494291c92ff3b1d8162829065a46",
+      "rgbaSha256": "1d8a39feb924261bc09cdea2555298d2e65c0b6bdbf5de643bc04f1f9c689f7a"
+    },
+    {
+      "file": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\roceiro-ciclos-guiados-20261022\\farmer\\colher-s-02-derivado.png",
+      "sha256": "da8c9d9b0d90057f4dc1b18cbb6f70f8fc38264bff4827dd824f444409b1205d",
+      "rgbaSha256": "d93bee45951804b8bae9a70771793b0e4217b560982012b9fb7881b072904ef2"
+    },
+    {
+      "file": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\roceiro-ciclos-guiados-20261022\\farmer\\colher-s-03-derivado.png",
+      "sha256": "a9c497c05f29edc6cd729c969517a8f139c4f94545f27f5b10a805fa92fe6901",
+      "rgbaSha256": "29cc7d89cb9989e6e65ccf5d133361314e648147ff6ad03cd8fef5f32196be3d"
+    },
+    {
+      "file": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\roceiro-ciclos-guiados-20261022\\farmer\\colher-s-04-derivado.png",
+      "sha256": "447dd38452e9afaa7a3b0df0ea3639d47532114a2eaaad0d218c6cd71139480c",
+      "rgbaSha256": "ab4b329da9428fd85f053bce078dbc2f3b4e5a15067b98caa666cc67a6d1c1bc"
+    },
+    {
+      "file": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\roceiro-ciclos-guiados-20261022\\farmer\\colher-s-05-derivado.png",
+      "sha256": "d8eb0fbc9c9442c7d526d7ffa5719a7265d60894912a042100b4b5cc8b2a9a9a",
+      "rgbaSha256": "76d2e215b7fbd05458b3797c3fc149b48f69b6c7f2fa09cdc203937f97dd85d6"
+    },
+    {
+      "file": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\roceiro-ciclos-guiados-20261022\\farmer\\colher-s-06-derivado.png",
+      "sha256": "d7fd211b877c233bafa581d1632f936ca9a649ca0f8933b1f4ce8a865cbda298",
+      "rgbaSha256": "0abc64c9bf1a77abc81d36fd2b4ff2feb7686a146dac02a9466bd1f0594a82fe"
+    },
+    {
+      "file": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\roceiro-ciclos-guiados-20261022\\farmer\\colher-s-07-derivado.png",
+      "sha256": "0322b5fd7863d0be988fd7869c3db7192db87d32b90dcf02940090029f1576d0",
+      "rgbaSha256": "9bc8a94205a9c0058fb387e8abe765bb997ee1f927dfc44b620449d1aa311948"
+    },
+    {
+      "file": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\roceiro-ciclos-guiados-20261022\\farmer\\colher-s-08-derivado.png",
+      "sha256": "460e87580dc12fcb3912030932fea8ec00ad24846f3727f0485639b526688d6c",
+      "rgbaSha256": "f2376be481af8f0dce28446d356563bec3c18c7afac9ff2f9c64064aadadfc43"
     }
   ],
   "idleSourceSha256": "8ea70e34c8f28f779daee06a1da6a7b12212b893dde54fd3e6af020f4ed31212",
-  "atlasBytes": 321911,
-  "atlasSha256": "15a988f95bd70d934a3568cbe6824f14e43237c38958786561e8d76649e8bac0",
-  "nativeAttempts": 3,
+  "idleSouthSourceSha256": "1da37549a5c56a611cbc6bed89a87dd8432ca7322b00297c296cebef0be557fa",
+  "atlasBytes": 650112,
+  "atlasSha256": "2e2e9ee57d9ebbe77fd9f5c8cce90e3e5c24df8ac39c4207d6b9eaaff5adfa03",
+  "preservedRgba": {
+    "farmer/parado/l/0000": "84c071e3d8315d05da6794a4b655e7aa4429e75ef90c86d045673ae21401e6a6",
+    "farmer/andar/l/0000": "340989b20b6f65a4b96e35699dcffab3656442a91506fb0e4c14b90b5fffa1f4",
+    "farmer/andar/l/0001": "e170033454a65c94dd1ab005a9dd6d9bab8fecd335a091d021cec8e4ba652307",
+    "farmer/andar/l/0002": "59c4226caa024483c055b4466c0180c79993de4f0d219d2d7810031a6a0d2ca0",
+    "farmer/andar/l/0003": "0c87ce4cd4f3a3198d14cc97213ab0227c86b1ea938591877ca66aa946f0cbe1",
+    "farmer/andar/l/0004": "300a73b286ddc81d98a138e3c39aef9bb68336c3374684790046a47538643093",
+    "farmer/andar/l/0005": "f21b490695a0e0e00b9731006cade0c6394e47f6c1723303197d2232c2a845b8",
+    "farmer/andar/l/0006": "d15e67e4769fb5dddd4cd1137e4de0f0fcf8186e010f461d52c4874e0b76311f",
+    "farmer/andar/l/0007": "2abd2df4050447c0eb15fab781a5380bffebdb968331fff5355c221b91186efb"
+  },
+  "harvestSources": {
+    "colher-s-derivacao-parcial.json": {
+      "scale": 0.25146198830409355,
+      "bodyHeightSource1": 684,
+      "normalization": "single scale; manual support roots; no anatomical normalization",
+      "frames": [
+        {
+          "index": 1,
+          "root": [
+            298,
+            697
+          ],
+          "paste": [
+            104,
+            103
+          ],
+          "alpha128": [
+            105,
+            104,
+            205,
+            277
+          ],
+          "rgbaSha256": "1d8a39feb924261bc09cdea2555298d2e65c0b6bdbf5de643bc04f1f9c689f7a"
+        },
+        {
+          "index": 2,
+          "root": [
+            795,
+            705
+          ],
+          "paste": [
+            98,
+            105
+          ],
+          "alpha128": [
+            100,
+            107,
+            210,
+            276
+          ],
+          "rgbaSha256": "d93bee45951804b8bae9a70771793b0e4217b560982012b9fb7881b072904ef2"
+        },
+        {
+          "index": 3,
+          "root": [
+            300,
+            1453
+          ],
+          "paste": [
+            85,
+            103
+          ],
+          "alpha128": [
+            86,
+            104,
+            220,
+            277
+          ],
+          "rgbaSha256": "29cc7d89cb9989e6e65ccf5d133361314e648147ff6ad03cd8fef5f32196be3d"
+        },
+        {
+          "index": 4,
+          "root": [
+            774,
+            1440
+          ],
+          "paste": [
+            106,
+            111
+          ],
+          "alpha128": [
+            107,
+            113,
+            221,
+            276
+          ],
+          "rgbaSha256": "ab4b329da9428fd85f053bce078dbc2f3b4e5a15067b98caa666cc67a6d1c1bc"
+        }
+      ]
+    },
+    "colher-s-5-8-derivacao.json": {
+      "scale": 0.25146198830409355,
+      "bodyHeightSource1": 684,
+      "normalization": "single scale; manual support roots; no anatomical normalization",
+      "frames": [
+        {
+          "index": 5,
+          "root": [
+            265,
+            681
+          ],
+          "paste": [
+            106,
+            116
+          ],
+          "alpha128": [
+            108,
+            118,
+            227,
+            276
+          ],
+          "rgbaSha256": "24b1b1f9b1a7b4a2c8b74db985250b9bd4950edae643ee410226260f6d8b8117"
+        },
+        {
+          "index": 6,
+          "root": [
+            755,
+            680
+          ],
+          "paste": [
+            106,
+            119
+          ],
+          "alpha128": [
+            108,
+            121,
+            226,
+            276
+          ],
+          "rgbaSha256": "aaad62e290b0c315bd7310c752ec48cc2f95bd8424553eb280175cf2ba978d57"
+        },
+        {
+          "index": 7,
+          "root": [
+            280,
+            1428
+          ],
+          "paste": [
+            106,
+            103
+          ],
+          "alpha128": [
+            107,
+            105,
+            222,
+            276
+          ],
+          "rgbaSha256": "9bc8a94205a9c0058fb387e8abe765bb997ee1f927dfc44b620449d1aa311948"
+        },
+        {
+          "index": 8,
+          "root": [
+            778,
+            1424
+          ],
+          "paste": [
+            106,
+            103
+          ],
+          "alpha128": [
+            108,
+            104,
+            208,
+            277
+          ],
+          "rgbaSha256": "f2376be481af8f0dce28446d356563bec3c18c7afac9ff2f9c64064aadadfc43"
+        }
+      ]
+    },
+    "colher-s-5-6-v2-derivacao.json": {
+      "source": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\roceiro-ciclos-guiados-20261022\\farmer\\colher-s-5-6-v2.png",
+      "sourceSha256": "781c480814b223a86d67d299b03ce05e7b4224a58e4f5f251b6de81d37054537",
+      "scale": 0.25146198830409355,
+      "canvasDensity": 1,
+      "preservedRgba": {
+        "1": "1d8a39feb924261bc09cdea2555298d2e65c0b6bdbf5de643bc04f1f9c689f7a",
+        "2": "d93bee45951804b8bae9a70771793b0e4217b560982012b9fb7881b072904ef2",
+        "3": "29cc7d89cb9989e6e65ccf5d133361314e648147ff6ad03cd8fef5f32196be3d",
+        "4": "ab4b329da9428fd85f053bce078dbc2f3b4e5a15067b98caa666cc67a6d1c1bc",
+        "7": "9bc8a94205a9c0058fb387e8abe765bb997ee1f927dfc44b620449d1aa311948",
+        "8": "f2376be481af8f0dce28446d356563bec3c18c7afac9ff2f9c64064aadadfc43"
+      },
+      "frames": [
+        {
+          "index": 5,
+          "root": [
+            265,
+            681
+          ],
+          "paste": [
+            106,
+            116
+          ],
+          "rgbaSha256": "76d2e215b7fbd05458b3797c3fc149b48f69b6c7f2fa09cdc203937f97dd85d6"
+        },
+        {
+          "index": 6,
+          "root": [
+            755,
+            680
+          ],
+          "paste": [
+            107,
+            119
+          ],
+          "rgbaSha256": "0abc64c9bf1a77abc81d36fd2b4ff2feb7686a146dac02a9466bd1f0594a82fe"
+        }
+      ]
+    }
+  },
+  "nativeAttempts": 11,
   "nativeBudget": 20,
   "historical16Attempts": 2,
   "correction": {
