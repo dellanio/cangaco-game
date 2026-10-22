@@ -13,7 +13,7 @@ async function roteiro({ page, estado, afirmar, capturar }) {
     const pos = JSON.parse(fs.readFileSync('test-output/ciclos-oito-' + nome + '.json', 'utf8'));
     const url = base + '/?pausado&semNevoa&arte=pintada&depuracao=stonemason&unidadesPiloto=1&pedreiroPixelPintado=1&cenarioUnidades=' + nome;
     await page.goto(url); await page.waitForFunction(() => window.__cangaco?.pronto);
-    afirmar((await page.locator('#estado-pilotos-unidades').innerText()).includes('demais ofícios e morte continuam antigos'), 'limite da previa explicito');
+    afirmar((await page.locator('#estado-pilotos-unidades').innerText()).includes('Ofício N/NE/NO, caminhada NE/NO e morte continuam antigos'), 'limite da previa explicito');
     const frames = new Set(); let unit;
     for (let i = 0; i < 45; i++) {
       await page.evaluate(() => window.__cangaco.avancar(1)); await page.waitForTimeout(60);
@@ -52,7 +52,7 @@ async function roteiro({ page, estado, afirmar, capturar }) {
   await page.evaluate(() => window.__cangaco.avancar(2)); await page.waitForTimeout(100);
   const id = JSON.parse(fs.readFileSync('test-output/ciclos-oito-pedreiro-oficio.json', 'utf8')).id;
   const u = (await estado()).unidadesRenderizadas.find(u => u.id === id);
-  afirmar(u.animacao === 'trabalhar' && !u.sprite.includes('pixel-pintado') && !u.sprite.includes('ciclos-oito'), 'oficio mantem o ciclo legado completo');
+  afirmar(u.animacao === 'trabalhar' && u.sprite === 'unidade:stonemason:pixel-pintado', 'oficio leste usa ciclo pintado completo');
   const posS = JSON.parse(fs.readFileSync('test-output/ciclos-oito-pedreiro-oficio-s.json', 'utf8'));
   const urlS = base + '/?pausado&semNevoa&arte=pintada&depuracao=stonemason&unidadesPiloto=1&pedreiroPixelPintado=1&cenarioUnidades=pedreiro-oficio-s';
   await page.goto(urlS); await page.waitForFunction(() => window.__cangaco?.pronto);

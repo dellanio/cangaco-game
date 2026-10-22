@@ -92,3 +92,45 @@ test('prepara oficio sul do Pedreiro por passos reais ao norte da rocha', () => 
   }
   expect(capturado).toBe(true);
 }, 20000);
+
+test('prepara vistas traseiras e diagonal do Pedreiro com tarefas e percursos reais', () => {
+  mkdirSync(dir, { recursive: true });
+  const inicial = cenarioOraculo();
+  const [ax, ay] = rochaDaPedreiraDaVila();
+  const rocks = Object.entries(inicial.recursos).filter(([, r]) => r.tipo === 'rock')
+    .map(([key]) => { const [gx, gy] = key.split(',').map(Number); return { key, gx: gx!, gy: gy! }; })
+    .sort((a, b) => (Math.abs(a.gx - ax) + Math.abs(a.gy - ay)) - (Math.abs(b.gx - ax) + Math.abs(b.gy - ay)) || a.gy - b.gy || a.gx - b.gx).slice(0, 8);
+  const encontrados = new Set<string>();
+  const tentativas: object[] = [];
+  for (const rock of rocks) {
+    const base = { ...inicial, recursos: Object.fromEntries(Object.entries(inicial.recursos).filter(([k, r]) => r.tipo !== 'rock' || k === rock.key)) };
+    for (let dy = -6; dy <= 4 && encontrados.size < 4; dy++) for (let dx = -6; dx <= 4 && encontrados.size < 4; dx++) {
+      const casa = { gx: rock.gx + dx, gy: rock.gy + dy };
+      if (!canPlace(base, 'quarry', casa.gx, casa.gy).ok) continue;
+      let s = comProdutorOcupado(base, { tipo: 'quarry', id: 'pedreira-previa', unidade: 'pedreiro-previa', ...casa }, gameData);
+      s = step(s, [{ type: 'SetBuildingPaused', predio: 'q1', pausado: true }]);
+      const observed = new Set<string>();
+      for (let i = 0; i < 600; i++) {
+        s = step(s, []);
+        const u = s.unidades.porId['pedreiro-previa']!;
+        const d = direcaoDoTrabalho(s, u);
+        const next = u.fsmData.caminho?.[0];
+        if (u.fsm === 'colhendo' && d) observed.add(d);
+        const norte = u.fsmData.caminho?.slice(0, 3);
+        const trechoNorte = norte?.length === 3 && norte.every((p, j) => p.gx === u.gx && p.gy === u.gy - j - 1);
+        const name = u.fsm === 'colhendo' && ['n', 'ne', 'se'].includes(d ?? '') ? 'oficio-' + d
+          : next && trechoNorte ? 'andar-n' : null;
+        if (name && !encontrados.has(name)) {
+          encontrados.add(name);
+          writeFileSync(dir + '/ciclos-oito-pedreiro-' + name + '.save.txt', salvar(s));
+          writeFileSync(dir + '/ciclos-oito-pedreiro-' + name + '.json', JSON.stringify({ id: u.id, gx: u.gx, gy: u.gy, tick: s.tick, target: rock.key, casa }));
+        }
+        if (encontrados.size === 4 || (u.fsm === 'colhendo' && encontrados.has('andar-n'))) break;
+      }
+      tentativas.push({ target: rock.key, casa, observed: [...observed] });
+    }
+    if (encontrados.size === 4) break;
+  }
+  writeFileSync(dir + '/pedreiro-vistas-diagnostico.json', JSON.stringify({ encontrados: [...encontrados], tentativas }, null, 2));
+  expect([...encontrados].sort()).toEqual(['andar-n', 'oficio-n', 'oficio-ne', 'oficio-se']);
+}, 90000);

@@ -36,16 +36,28 @@
       "sha256": "f828cd3135baac4439e8671196be6bcead0f8191b48e450de446045e47e585c6"
     },
     {
+      "file": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\pedreiro-pixel-ciclos-20261021\\stonemason\\andar-n-candidato-atlas.png",
+      "sha256": "8ac4a4369a8543a06c370f4a7b70a8ca95fa163ae8902220786c902598505e78"
+    },
+    {
       "file": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\pedreiro-pixel-ciclos-20261021\\stonemason\\oficio-baixo-s-candidato-atlas.png",
       "sha256": "15fb495ee88c1611cb100e8b7864ef82fda92bb7d3ba7ae7ad443c24ef0829c6"
+    },
+    {
+      "file": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\pedreiro-pixel-ciclos-20261021\\stonemason\\oficio-baixo-l-candidato-atlas.png",
+      "sha256": "1563694616e8bfbf9cdb9981fecdc71c7d4385b565f59beda0e16eb0ad5b4021"
+    },
+    {
+      "file": "D:\\projetos-pessoal\\cangaco-game-candidatos\\arte\\pedreiro-pixel-ciclos-20261021\\stonemason\\oficio-baixo-se-candidato-atlas.png",
+      "sha256": "45d855e7cd503b0703ceeb20e147236ce335f151f4d652016cc984a127a471f1"
     }
   ],
-  "frames": 37,
-  "atlasSha256": "d248dfa5b466b7f9e5d525d967a0e2406f764defc37c394c9f6bda970a33a0f3",
-  "atlasBytes": 1336360,
+  "frames": 61,
+  "atlasSha256": "96b047d2cd4388f5f9d9a1a07607b174104878d2fe195290c2a587d4088441f5",
+  "atlasBytes": 2238243,
   "size": [
     1536,
-    1600
+    2560
   ],
   "frameSize": [
     192,
@@ -67,17 +79,21 @@
     "andar": [
       "l",
       "s",
-      "se"
+      "se",
+      "n"
     ],
     "trabalhar": [
-      "s"
+      "s",
+      "l",
+      "se"
     ]
   },
   "missing": [
-    "andar/n",
     "andar/ne",
-    "trabalhar/n,ne,l,se",
-    "morrer/todas"
+    "morrer/todas",
+    "trabalhar/n",
+    "trabalhar/ne"
   ],
+  "previousFramesPreserved": 37,
   "visualApproval": false
 }
