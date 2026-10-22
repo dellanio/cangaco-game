@@ -419,3 +419,7 @@ RevisorS1..4v2aptoacontinuar5..8,toolresolvida e ponta3inteiracommargempequena;g
 ### Pedreiro morteS5..8, tentativa35/40
 Exec-c5c62f00-e4a2-4183-b827-7cc0ccad596e/SHAc9a5540358b55bdaf74d56c4553e0df3e69ae169c0b099ca7426b55d1503f411/1024x1536/1911974bytes. Guialegado5..8+S4corrigida;principalabriujoelho5/6 eprono7/8,sobrevivetool2pontas,escorcoperspectiva/continuidade sobrevisao.ExtracaoS1..4v2 e5..8v1ambas0perdidos128/0duplicados. Escalaunica172/673emmontagem8diagnostica,GIF12/fades/integracaopendentes.CorrecaoS1/1usada,33saidas2bloqueios=35/40,5restantes.Semarteaplicadaalem61.
 RevisaoS5..8aptaamontagem,prancha8abertapelo principalcomescalaunica,porte4->5compativel,queda6->7brusca,parecerfinalpendente.Gatecontrole0/45s.
+
+### Pedreiro morteL1..4, tentativa36/40
+Exec-baea3442-1b19-4ef2-8424-d6b559a85a25/SHA881f4d34acb578cee71cd61c038818c00e18e710720b3626b02e9b28c19aa5df/1024x1536/2131249bytes,guiaL1..4+paradoL. Principalabriuperfilprofundo/toolcorreta/flexaoprogressiva,revisaopendenteantes5..8.CorrecaoL0/1,34saidas2bloqueios=36/40,4restantes.S8parecerfinalaptoexperimento,8poses4fadespermitidos,6->7brusco.Nenhumnovocicloaplicadoalem61.
+RevisorL1..4apto5..8,perfilprofundo/equipamentointeiro,3->4abruptoaavaliar.Gatecontrole0/48s.Extracao0/0.
