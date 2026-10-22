@@ -411,3 +411,7 @@ Aceite83e3d106: andarN8+oficiosL/SE8 somados aos37preservados;61frames finais/at
 ### Pedreiro morteS1..4, tentativa33/40
 Aceite1f98e07a;saidaexec-12db06cd-1afa-4180-9a91-e001ce6b4769/SHAa84e1aea44104d59108c9ff7886f4ae724de6d08b01804712cf2e55d4efa82ac/1024x1536/2275660bytes. Caminhoexternomorrer-s-1-4-v1.png,prompt/auditoriaali. Principalabriu:fasescrouchcoerentes,toolparececurto e umapontaoculta;revisaoindependentependente,5..8naoiniciarantes.31saidas+2bloqueios=33/40;7restantes,correcaoS0/1. Atlas61preservado. Prova de fades originais0:todasvistas9..12RGBigual8/alfa1911276325. Nenhuma nova arteaplicada.
 RevisaoindependenteS1..4v1reprovada:toolcurta/hasteextraemoutroeixo/maosegurametal. Corpoeprogressaoaptos. ProximachamadacorrecaoS1/1somente tool/pega,5..8bloqueadosateapto;segundareprovacaoencerraS. Gatecontrole0/51s.
+
+### Pedreiro morteS1..4v2, tentativa34/40
+Exec-fc46e1b6-33a9-4c9a-80a7-1a96cea50f4e/SHA78686bbf6d6890b660919e198066dd832e0f0bf514cc1d1e4f3fff7c117f75c5/1024x1536/2329959bytes.CorrecaoS1/1tool/pega;principalabriu:hasteunicalonga/2pontas/mãonamadeira,crouchpreservado;aguardarevisor.32saidas2bloqueios=34/40,6restantes.Fontes/auditoria/prompt externos,atlas61preservado.Nãogerar5..8antesrevisao.
+RevisorS1..4v2aptoacontinuar5..8,toolresolvida e ponta3inteiracommargempequena;guardar porcomponentessemcorte.Gatecontrole0/44s.
