@@ -1,6 +1,5 @@
 'use strict';
-/* global require, process, console, __dirname, URL, window, document, performance, requestAnimationFrame */
-/* eslint-disable @typescript-eslint/no-require-imports -- CommonJS Node tool, same style as the other tools/*.js */
+/* global process, console, __dirname, URL, window, document, performance, requestAnimationFrame */
 // MIG-007-I: perfil de carga do renderer Three (diagnóstico, nunca altera produto/sim).
 // Instrumenta o contexto WebGL (por framebuffer: tela vs. mapa de sombra) e mede, sobre as MESMAS
 // cenas reais de 100 unidades do MIG-007-B: draw calls, triângulos por passe e por asset, tempo JS do
@@ -11,11 +10,11 @@
 //      [--label before|after] [--port 5281] [--frames 40] [--run-ms 8000] [--cycles 5] [--channel msedge]
 //      [--query "&perf=1"]   (parâmetros extras de URL; ex.: alternar política no build "after")
 //      node tools/MIG-profile-load.cjs --self-test
-const fs = require('node:fs');
-const path = require('node:path');
-const http = require('node:http');
-const crypto = require('node:crypto');
-const assert = require('node:assert/strict');
+const fs = process.getBuiltinModule('node:fs');
+const path = process.getBuiltinModule('node:path');
+const http = process.getBuiltinModule('node:http');
+const crypto = process.getBuiltinModule('node:crypto');
+const assert = process.getBuiltinModule('node:assert').strict;
 
 const sha = b => crypto.createHash('sha256').update(b).digest('hex');
 function rank(a, p) { if (!a.length) return null; const s = [...a].sort((x, y) => x - y); return s[Math.max(0, Math.ceil(s.length * p) - 1)]; }
@@ -69,7 +68,7 @@ if (process.argv.includes('--self-test')) {
   assert.equal(rank([100, 1, 5, 2], 0.5), 2); assert.equal(rank([100, 1, 5, 2], 0.95), 100); assert.equal(rank([], 0.5), null);
   assert(software('ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero)))')); assert(!software('ANGLE (AMD, AMD Radeon(TM) Graphics Direct3D11)'));
   // Instrumentation must parse as JS (constant string; compiled, never executed here).
-  new (require('node:vm').Script)(INSTRUMENT);
+  new (process.getBuiltinModule('node:vm').Script)(INSTRUMENT);
   console.log('PASS rank, software detection, instrumentation parses; exit=0'); process.exit(0);
 }
 
@@ -98,7 +97,7 @@ async function main() {
   const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.glb': 'model/gltf-binary', '.png': 'image/png', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.mp3': 'audio/mpeg', '.ogg': 'audio/ogg', '.wav': 'audio/wav' };
   const server = http.createServer((req, res) => { let p; try { p = path.resolve(dist, '.' + decodeURIComponent(new URL(req.url, 'http://localhost').pathname)); } catch { res.writeHead(400).end(); return; } if (!p.startsWith(dist + path.sep) || !fs.existsSync(p) || !fs.statSync(p).isFile()) { res.writeHead(404).end(); return; } res.setHeader('Content-Type', types[path.extname(p)] || 'application/octet-stream'); fs.createReadStream(p).pipe(res); });
   await new Promise((resolve, reject) => { server.once('error', reject); server.listen(port, '127.0.0.1', resolve); });
-  const { chromium } = require(path.join(__dirname, '../node_modules/@playwright/test'));
+  const { chromium } = (await import(path.join(__dirname, '../node_modules/@playwright/test/index.js'))).default;
   const options = channel ? { channel, headless: false } : { executablePath: process.env.MIG_CHROME || '/ms-playwright/chromium-1243/chrome-linux64/chrome', args: ['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-precise-memory-info'] };
   const browser = await chromium.launch(options);
   result.browser = { version: browser.version(), channel: channel || 'chromium-1243 swiftshader' };
