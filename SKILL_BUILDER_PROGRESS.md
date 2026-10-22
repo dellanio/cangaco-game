@@ -427,3 +427,7 @@ RevisorL1..4apto5..8,perfilprofundo/equipamentointeiro,3->4abruptoaavaliar.Gatec
 ### Pedreiro morteL5..8, tentativa37/40
 Exec-e2276c5b-3c86-4a99-9f63-831bc95fc436/SHA32310d4091293c0c1ce06ae4b43face5dc3475d8c6cbe37acf781d0fc0336302/1536x1024/1854822bytes.RefguiaL5..8+L4apto.Landscapepronomaislargo,naoderivardensidadedeaspectosomentepois2/3pedidofoiignoradoaparentemente;montardensidade1/escalaunica184/709 e revisarporte.Tool6/7encurtada/8longasobparecer,correcaoL0/1.35saidas2bloqueios=37/40,3restantes.Fontesexternas,atlas61intacto.
 RevisorL8aptoexperimento,porte4->5compativel,ressalva7->8toolcaboexpostomaior,semfalhainequivocaparacorrecao.L12/S12derivados8poses+4fades,12hashesdistintos.Gatecontrole0/62s.37/40inalterados.
+
+### Pedreiro morteSE1..4, tentativa38/40
+Exec-328574ee-2f37-4dd1-8816-c5ea42841755/SHA2e0754966845012347ad9ed8342657bb92005006ff8faad0a339a4397d96293f/1024x1536/2307870bytes.RefguiaSE1..4+paradoSE. PrincipalabriufasesSE e toolcoerentes,boot2cruzavirtual768nãofonte;extracaocomponentespendente,revisorantes5..8.CorrecaoSE0/1,36saidas2bloqueios=38/40,2restantes.Atlas61preservado.
+RevisorSE1..4apto5..8,3->4baixo/naovoltarempe. Paddingextracao832hparaguardarbotas1/2inteiras,preservaescala;asserçãodecontagem128no canvasadicionada,semalterarfontes.Gatecontrole0/66s.
