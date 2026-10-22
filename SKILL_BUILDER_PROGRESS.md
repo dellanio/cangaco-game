@@ -449,3 +449,7 @@ Exec-ba6cda52-7f3f-4aa6-96c0-17d55c786953,andar-s-1-4-v2.png,SHA1be391cbc553597d
 
 ### CarpinaL1..4 tentativa3/20
 Exec-8221321d-587f-42be-8fc0-0bd70060d5a6,SHAf173b2a1f3b1e6d1fe706d0fd6d74af8073f4ff64dc75141b116b96f4a932a63,1024x1536/2164032bytes. BaseLpropriarecorteaprovada,nenhumSreprovadocomoentrada. Principalabriu original/cinza:3agorarecolheboot,4avanca,masidentidadedaspernas/apoiossobparecer. Extracaocomponentes8/dilatacao3,0perdidos128,semfontescortadas;auditoria/prompts/fontesexternos. L1/3,correcao0/1,global3/20.Nao5..8antesrevisaopronta/controlecommitado,naointegrado.
+
+### CarpinaLcorrecao, tentativa4/20
+Exec-87eb0f93-50b8-4856-a933-58266a7a951f,SHA19575591788302012ec8799f4f23abccd8095db8b1bbe959149ae4e8c6e965ec,andar-l-3-4-v2.png externo. Apenas2posesnovasnativas,referenciabaseL+contato1apto.Principalabriu:3permanecebootatras/4estridecontato,naoentregapassagemDcomEapoio. RevisaofinalsolicitadaantesencerrarL. Correcao1/1usada,4/20global,L2/3. Nao5..8/integracao. SemalteraratlasPedreiro97/Lenhador/gameplay. Fontes/prompt/hash/auditoriaexternos.
+RevisorconfirmouLsegunda reprovacao,encerrarsem5..8/integracao.Portaorapido0/89s/0testesdocs;PNGcorrecao1491093bytes. Nenhumafluideznovaentregue.
