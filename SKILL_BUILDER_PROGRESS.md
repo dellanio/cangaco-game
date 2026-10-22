@@ -475,3 +475,6 @@ Verificação completa final saiu1:normal472arquivos/3601testesverde;transladada
 
 ### Cabra caminhadaS correção, chamada5/24
 Exec-d5fd8ca3-1d20-4c1a-82db-9a7ac0929cb8;andar-s-3-4-v2.png externo,baseS+pose1aptoscomo referência. Principal/revisor permitem5..8:3passagemmaisestreita4inversãoleadsemsole,ressalva4quasecontato. Walk2/3/correção1/1usada/global5/24. Extratorpreserva128semconexões/0perdas,candidatafontes/prompt/registroforaGit;1/2originaisintactos. Nadaaplicadodacaminhadaainda. Próximageração5..8apóscontrolecommitado.Nãohomologadomovimento.
+
+### Cabra caminhadaS segunda metade reprovada,chamada6/24
+Exec-85047932-d506-4032-ac69-f0103cdf9cce;fonteandar-s-5-8-v1.png1024×1536/2228051bytes/SHAb775ebae393905c961daf87f1b0cecbc2b04f8f44e2ae7c4904829c32b0d2b6a. Principal/revisor reprovam7sem passagem8sola;S3/3,corr1/1encerra,sem aplicação ou reabertura.Extrator0perdas128/fontesinteiras;prompt/refs/controle externos. NovoaceiteLindependente abre piloto3chamadas no mesmo teto24(18restantes),sem aprovarS. Base/guiaLprópriasextraídas;próxima geraçãoapóscontrole/aceitecommitado.
