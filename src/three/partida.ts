@@ -427,7 +427,7 @@ export function iniciarPartida(
   // E-ENTREGA-BUILD: o progresso do loader vai para a tela de carregamento do `inicio.ts`
   const jogo = iniciarJogo(ferramenta, entrada, laco, navegacao, selecaoMilitar, (fracao) => {
     carregamento?.atualizar(fracao);
-  }, createLayers);
+  }, createLayers, () => selecao.predio);
 
   // D-TELA-02 — o minimapa, depois da barra (ele toma o lugar do placeholder dela). O
   // terreno, o footprint e a camera chegam daqui: `ui/` nao le `sim/data` nem o funil.
