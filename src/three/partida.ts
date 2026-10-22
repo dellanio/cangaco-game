@@ -15,10 +15,13 @@ import { LADO_DO_JOGADOR } from '../sim/state';
 import type { GameState } from '../sim/state';
 import { gameData } from '../sim/data';
 import { criarSessao } from '../sessao';
+import type { Sessao } from '../sessao';
+import type { Gaveta } from '../arquivo-da-partida';
 import { criarGravador } from '../gravacao';
 import { criarPonteDeGravacao } from '../ponte-de-gravacao';
 import { acompanharFimDePartida, criarLaco, nascerPausadoPelaUrl, pausarAoOcultar } from '../laco';
 import { iniciarJogo } from './game';
+import type { LayerFactory } from './layers/contracts';
 import { montarHud } from '../ui/hud';
 import { montarBarraRapida } from '../ui/barra-rapida';
 import type { ConfigDaBarra } from '../ui/barra-rapida';
@@ -142,10 +145,31 @@ export function iniciarPartida(
   dicas: DicasVivas | null = null,
   /** J-TELA-SALA-POR-LINK — a partida de uma sala (M4): a sessao em rede e o lado desta maquina. Ausente = solo. */
   rede: PartidaDaSala | null = null,
+  createLayers?: LayerFactory,
 ): void {
   // J-SAVE-LADO-DO-COMANDO (R7): o lado que esta maquina controla. No solo e o do jogador; numa sala (M3/M4), o da vaga
   const ladoLocal = rede?.ladoLocal ?? LADO_DO_JOGADOR;
-  const sessao = rede?.sessao ?? criarSessao(estadoInicial, { ladoLocal, gravador: criarGravador(estadoInicial), novoGravador: (e) => criarGravador(e) });
+  const origem = rede?.sessao ?? criarSessao(estadoInicial, { ladoLocal, gravador: criarGravador(estadoInicial), novoGravador: (e) => criarGravador(e) });
+  // Reset BEFORE Sessao publishes the replacement: tick/id equality is not identity.
+  // All solo replacement paths (drawer, report, new match, harness) share this seam.
+  const sessao: Sessao = {
+    get estado() { return origem.estado; },
+    enviar: (comando) => origem.enviar(comando),
+    passo: () => origem.passo(),
+    gravador: () => origem.gravador(),
+    aoMudar: (ouvinte) => origem.aoMudar(ouvinte),
+    substituir(estado) {
+      jogo.reiniciarApresentacao();
+      entrada.aoSairDoMapa();
+      ferramenta.cancelar();
+      selecao.selecionar(null);
+      selecaoMilitar.limpar();
+      som.reiniciar();
+      fundo.reiniciar();
+      comandosDoJogador = 0;
+      origem.substituir(estado);
+    },
+  };
   const avisoDeEspera = rede === null ? null : montarAvisoDeEspera();
   if (rede !== null) montarDesistir(() => { rede.desistir(); });
   const ponteDeGravacao = criarPonteDeGravacao(sessao);
@@ -403,7 +427,7 @@ export function iniciarPartida(
   // E-ENTREGA-BUILD: o progresso do loader vai para a tela de carregamento do `inicio.ts`
   const jogo = iniciarJogo(ferramenta, entrada, laco, navegacao, selecaoMilitar, (fracao) => {
     carregamento?.atualizar(fracao);
-  });
+  }, createLayers);
 
   // D-TELA-02 — o minimapa, depois da barra (ele toma o lugar do placeholder dela). O
   // terreno, o footprint e a camera chegam daqui: `ui/` nao le `sim/data` nem o funil.
@@ -418,7 +442,7 @@ export function iniciarPartida(
 
   // I-TELA-DICAS-NA-PRIMEIRA-VEZ — a dica de primeira vez. Derivada do estado; o que ja foi visto
   // e a chave das Opcoes moram no localStorage. Sem o `inicio.ts` (nunca, hoje), a gaveta e a mesma.
-  const caixaDeDica = montarCaixaDeDica(gameData, dicas ?? criarDicasVivas(window.localStorage), (tile) => {
+  const caixaDeDica = montarCaixaDeDica(gameData, dicas ?? criarDicasVivas(gavetaDoNavegador()), (tile) => {
     jogo.centrarCameraEm(tile);
   }, ladoLocal);
 
@@ -458,7 +482,13 @@ export function iniciarPartida(
   // para o arquivo continuar testavel sem navegador. Retomar fecha o painel: o
   // predio aberto e da partida velha e pode nao existir na nova.
   // E-SAVE-GAVETAS: tres gavetas; a data e do relogio do navegador, aqui no laco externo.
-  const arquivo = criarArquivoDaPartida(sessao, window.localStorage, gameData, () => new Date().toISOString());
+  // Reuse the original save module and its original error UI even when accessing
+  // localStorage itself throws (SecurityError, not merely a failed setItem).
+  const indisponivel: Gaveta = {
+    getItem() { throw new Error('Armazenamento indisponível neste navegador.'); },
+    setItem() { throw new Error('Armazenamento indisponível neste navegador.'); },
+  };
+  const arquivo = criarArquivoDaPartida(sessao, gavetaDoNavegador() ?? indisponivel, gameData, () => new Date().toISOString());
   const painelDoArquivo = montarArquivo({
     aoSalvar(n) {
       painelDoArquivo.mostrar(arquivo.salvar(n));
@@ -469,21 +499,12 @@ export function iniciarPartida(
       const mapa = mapaDaGaveta(gavetaDoNavegador(), n);
       if (mapa !== null && mapa !== gameData.mapa.id) { irPara(`?gaveta=${n}`); return; }
       const resultado = arquivo.carregar(n);
-      if (resultado.ok) {
-        jogo.reiniciarApresentacao();
-        som.reiniciar();
-        fundo.reiniciar();
-        selecao.selecionar(null);
-      }
       painelDoArquivo.mostrar(resultado);
     },
     aoEscaramuca() {
       // I-TELA-MENU-DA-CAMPANHA: numa pagina de fase o mapa e o da fase; a escaramuca pede a pagina dela
       if (faseDaPagina !== null) { irPara('?escaramuca'); return; }
       // C-IA-03c: a escaramuca do comeco, no lugar da partida em curso
-      jogo.reiniciarApresentacao();
-      som.reiniciar();
-      fundo.reiniciar();
       sessao.substituir(criarEscaramuca(SEMENTE));
       selecao.selecionar(null);
       selecaoMilitar.limpar();
@@ -518,9 +539,6 @@ export function iniciarPartida(
         secaoDoRelato.recado(temaDoRelato.recusado.replace('{motivo}', leitura.motivo), false);
         return;
       }
-      jogo.reiniciarApresentacao();
-      som.reiniciar();
-      fundo.reiniciar();
       sessao.substituir(leitura.estado);
       selecao.selecionar(null);
       selecaoMilitar.limpar();
