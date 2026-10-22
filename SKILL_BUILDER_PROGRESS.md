@@ -423,3 +423,7 @@ RevisaoS5..8aptaamontagem,prancha8abertapelo principalcomescalaunica,porte4->5co
 ### Pedreiro morteL1..4, tentativa36/40
 Exec-baea3442-1b19-4ef2-8424-d6b559a85a25/SHA881f4d34acb578cee71cd61c038818c00e18e710720b3626b02e9b28c19aa5df/1024x1536/2131249bytes,guiaL1..4+paradoL. Principalabriuperfilprofundo/toolcorreta/flexaoprogressiva,revisaopendenteantes5..8.CorrecaoL0/1,34saidas2bloqueios=36/40,4restantes.S8parecerfinalaptoexperimento,8poses4fadespermitidos,6->7brusco.Nenhumnovocicloaplicadoalem61.
 RevisorL1..4apto5..8,perfilprofundo/equipamentointeiro,3->4abruptoaavaliar.Gatecontrole0/48s.Extracao0/0.
+
+### Pedreiro morteL5..8, tentativa37/40
+Exec-e2276c5b-3c86-4a99-9f63-831bc95fc436/SHA32310d4091293c0c1ce06ae4b43face5dc3475d8c6cbe37acf781d0fc0336302/1536x1024/1854822bytes.RefguiaL5..8+L4apto.Landscapepronomaislargo,naoderivardensidadedeaspectosomentepois2/3pedidofoiignoradoaparentemente;montardensidade1/escalaunica184/709 e revisarporte.Tool6/7encurtada/8longasobparecer,correcaoL0/1.35saidas2bloqueios=37/40,3restantes.Fontesexternas,atlas61intacto.
+RevisorL8aptoexperimento,porte4->5compativel,ressalva7->8toolcaboexpostomaior,semfalhainequivocaparacorrecao.L12/S12derivados8poses+4fades,12hashesdistintos.Gatecontrole0/62s.37/40inalterados.
