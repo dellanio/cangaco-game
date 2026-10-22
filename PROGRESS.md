@@ -3847,3 +3847,8 @@ Primeira chamada nativa exec-cced2e02-25c6-404f-8d05-6843ca61a643, andar-s-1-4-v
 
 ## Perguntas em aberto
 - Carpina: oficio e interno na carpentaria, unidade oculta; atlas atual so parado1/andar8/morrer12. Para produzir oficio visivel sera necessario contrato proprio de area/oclusao do predio, sem desocultar trabalhador arbitrariamente nem inventar FSM. Enquanto isso continuar caminhada independente. Escolha conservadora: preservar consumidor de trabalho atual; nao considerar oficio pintado entregue.
+
+### CarpinaS — segunda reprovacao e correcao da leitura de alpha
+Correcao nativa1/1exec-ba6cda52-7f3f-4aa6-96c0-17d55c786953,1024x1536/2241955bytes/SHA1be391cbc553597d91c7d5885cd6f68e99e43844dda15797af350ebda344b9f0. Principal e revisor abriram:3segueEatras,4antecipa contato e mostra sola;segunda reprovacao encerraSsem5..8/sem aplicar. Identidade/serrotepreservadosnaoconcluemsequencia. Contador2/20unidade,2/3pilotoS,correcao1/1consumida. Prompts/medidas fontes externos.
+Correcao importante da avaliacao anterior: canaisRGBA0..254,amostrasdefundoalpha0;composicaoPillow alpha_composite sobre cinza aberta comprovou fundo limpo e ausência de vinheta visivel. O degradê mostrado porview_image esta nosRGBocultos,nao pode ser citado como defeito confirmado de transparencia. Nenhum fundo foi removido/alterado porcodigo. ReprovacaoS decorre dasfasesanatomicas,naodealpha. Revisao independente nao haviaafirmadoalpha,aguardavamedicao.
+Inventario29nao significaciclospintadosentregues. VistaLtembase propriaestatica na terceira figuradafonte aprovada;recorte[835,0,1185,793]semrescalanova. Novoaceite antesgeracao abrepilotoLindependente,semreabrirS/Pedreiro e semaumentarteto20.
