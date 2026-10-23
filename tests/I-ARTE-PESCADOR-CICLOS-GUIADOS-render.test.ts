@@ -34,20 +34,39 @@ test('um quadro ausente devolve ciclo inteiro ao legado; oficio L, carga e outra
   expect(spriteDeUnidadePiloto('fisherman', 'parado', 'o', 0, 0, tem)?.espelhar).toBe(true);
 });
 
-test('atlas DEV possui nove quadros, oito pinturas distintas, margens e densidade2', async () => {
+test('atlas DEV possui dezoito quadros, ciclos distintos, margens e densidade2', async () => {
   const { readFileSync } = await import('node:fs'); const { createHash } = await import('node:crypto');
   const { decodePng } = await import('../skills/pianco-sprite-tools/scripts/png-rgba.mjs');
   const { default: registro } = await import('../assets/base/fisherman/ciclos-guiados-previa.json');
   const bytes = readFileSync('assets/sprites/previas/pescador-pintado/fisherman.png'); const png = decodePng(bytes);
-  expect([png.width,png.height]).toEqual([2560,640]); expect(Object.keys(atlas.frames)).toHaveLength(9);
+  expect([png.width,png.height]).toEqual([2560,960]); expect(Object.keys(atlas.frames)).toHaveLength(18);
   expect(bytes.length).toBe(registro.atlasBytes); expect(createHash('sha256').update(bytes).digest('hex')).toBe(registro.atlasSha256);
-  const hashes = [];
+  const hashes = []; const workHashes = [];
   for (const [key, value] of Object.entries(atlas.frames)) {
     const f = value.frame; expect([f.w,f.h]).toEqual([320,320]); const out = Buffer.alloc(320*320*4);
     for (let y=0;y<320;y++) out.set(png.data.subarray(((f.y+y)*png.width+f.x)*4,((f.y+y)*png.width+f.x+320)*4),y*320*4);
     const edges = Array.from({length:320},(_,i)=>[out[i*4+3],out[(319*320+i)*4+3],out[i*320*4+3],out[(i*320+319)*4+3]]).flat();
     expect(edges.every(a=>a===0),key).toBe(true);
-    if(key.includes('/andar/')) hashes.push(createHash('sha256').update(out).digest('hex'));
+    const hash = createHash('sha256').update(out).digest('hex');
+    if(key.includes('/andar/')) hashes.push(hash);
+    if(key.includes('/trabalhar/')) workHashes.push(hash);
+    if(key in registro.preservedPreviousRgba) expect(hash).toBe(registro.preservedPreviousRgba[key as keyof typeof registro.preservedPreviousRgba]);
   }
-  expect(new Set(hashes).size).toBe(8);expect(registro.visualApproval).toBe(false);expect(piloto.entrada.escalaDeExibicao).toBe(.5);expect(piloto.entrada.anchor[1]*320).toBe(276);
+  expect(new Set(hashes).size).toBe(8);expect(new Set(workHashes).size).toBe(8);expect(Object.keys(registro.preservedPreviousRgba)).toHaveLength(9);expect(registro.visualApproval).toBe(false);expect(piloto.entrada.escalaDeExibicao).toBe(.5);expect(piloto.entrada.anchor[1]*320).toBe(276);
+});
+
+
+test('oficio SE/SO usa oito indices a10fps por relogio; um ausente devolve ciclo inteiro ao legado', () => {
+  registrarPilotosDeUnidades([piloto]);
+  const falta = (k: string, f: string) => tem(k, f) && f !== 'fisherman/trabalhar/se/0007';
+  for (let i = 0; i < 8; i++) {
+    const se = spriteDeUnidadePiloto('fisherman', 'trabalhar', 'se', 999, i / 10 + .02, tem);
+    const so = spriteDeUnidadePiloto('fisherman', 'trabalhar', 'so', 0, i / 10 + .02, tem);
+    expect(se?.frame).toBe('fisherman/trabalhar/se/' + String(i).padStart(4, '0'));
+    expect(se?.espelhar).toBe(false); expect(so?.frame).toBe(se?.frame);expect(so?.espelhar).toBe(true);
+    expect(spriteDeUnidadePiloto('fisherman', 'trabalhar', 'se', 0, i / 10, falta)).toBeNull();
+  }
+  expect(spriteDeUnidadePiloto('fisherman', 'trabalhar', 'se', 0, .8, tem)?.frame).toBe('fisherman/trabalhar/se/0000');
+  for (const d of ['s','n','ne','no','l','o']) expect(spriteDeUnidadePiloto('fisherman','trabalhar',d,0,0,tem)).toBeNull();
+  expect(spriteDeUnidadePiloto('fisherman','parado','so',0,0,tem)?.espelhar).toBe(true);
 });

@@ -30,10 +30,10 @@ test('inspeciona orientacao do oficio em tres cenarios reais de pesca, sem fabri
     let s=comEspacoNaSaida(criar(),'pesc1');
     for(let i=0;i<1000 && s.unidades.porId['pescador']!.fsm!=='colhendo';i++) s=step(s,[]);
     const u=s.unidades.porId['pescador']!;expect(u.fsm).toBe('colhendo');const direction=direcaoDoTrabalho(s,u);rows.push({label,direction,gx:u.gx,gy:u.gy,tick:s.tick,job:u.fsmData.tarefa});
-    if(direction==='l'||direction==='o'){
+    if(direction==='l'||direction==='o'||direction==='so'){
       writeFileSync(dir+'/ciclos-oito-pescador-oficio-'+direction+'.save.txt',salvar(s));
       writeFileSync(dir+'/ciclos-oito-pescador-oficio-'+direction+'.json',JSON.stringify({id:u.id,gx:u.gx,gy:u.gy,tick:s.tick,direction,label}));
     }
   }
-  writeFileSync(dir+'/pescador-oficio-orientacoes.json',JSON.stringify(rows,null,2));console.log(JSON.stringify(rows));expect(rows).toHaveLength(3);
+  writeFileSync(dir+'/pescador-oficio-orientacoes.json',JSON.stringify(rows,null,2));console.log(JSON.stringify(rows));expect(rows).toHaveLength(3);expect(rows.map(r=>r.direction)).toEqual(['l','o','so']);
 },20000);
