@@ -512,6 +512,7 @@ export function iniciarPartida(
       // I-TELA-MENU-DA-CAMPANHA: numa pagina de fase o mapa e o da fase; a escaramuca pede a pagina dela
       if (faseDaPagina !== null) { irPara('?escaramuca'); return; }
       // C-IA-03c: a escaramuca do comeco, no lugar da partida em curso
+      jogo.resetarOrientacao();
       sessao.substituir(criarEscaramuca(SEMENTE));
       selecao.selecionar(null);
       selecaoMilitar.limpar();

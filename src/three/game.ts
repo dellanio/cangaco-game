@@ -13,7 +13,9 @@ import { criarMemoriaDePosicoes, interpolarPosicao } from '../render/interpolaca
 import { publicarEstadoDebug } from '../render/debug';
 import type { RelogioVisivel } from '../render/debug';
 import { proximoNivel } from '../render/zoom';
-import { cameraDoGrid, pontoDoCanvas, projetarTile } from './projecao';
+import { cameraDoGrid, pontoDoCanvas, projetarTile, vistaDoGrid } from './projecao';
+import { mountCameraControls } from './camera/controls';
+import { mountSelectionBox, screenPoint, screenBox } from './camera/selection';
 import './debug';
 import { normalizarModelo } from './modelo';
 import { deveAnimar, iniciarPoseParada } from './apresentacao';
@@ -45,7 +47,7 @@ export function iniciarJogo(ferramenta:Ferramenta,entrada:EntradaDoMapa,relogio:
  const renderer=new T.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
  renderer.info.autoReset=false;renderer.setClearColor(0x191915);pai.append(renderer.domElement);renderer.domElement.style.display='block';
  const scene=new T.Scene(), centro={gx:centroDaVilaInicial.gx,gy:centroDaVilaInicial.gy};
- let zoom=mapa.zoom.inicial,w=1,h=1,camera=cameraDoGrid(w,h,centro,zoom);
+ let yaw=0,zoom=mapa.zoom.inicial,w=1,h=1,camera=cameraDoGrid(w,h,centro,zoom);
  const light=new T.DirectionalLight(0xffffff,3);light.position.set(centro.gx,30,centro.gy+16);light.target.position.set(centro.gx,0,centro.gy);scene.add(light,light.target);
  light.castShadow=true;light.shadow.mapSize.set(1024,1024);light.shadow.camera.left=-20;light.shadow.camera.right=20;light.shadow.camera.top=20;light.shadow.camera.bottom=-20;light.shadow.camera.far=100;light.shadow.bias=-0.001;
  const runtimePerf=createRenderPerformance({renderer,scene,light,maxCasters:32});
@@ -66,10 +68,16 @@ export function iniciarJogo(ferramenta:Ferramenta,entrada:EntradaDoMapa,relogio:
  const layers=new Set<RenderLayer>();
  let current:GameState|null=null,mouse:{gx:number;gy:number}|null=null,previous=0,destinationUntil=0;
  let pointer:{clientX:number;clientY:number}|null=null,disposed=false,frameId=0;
- const projected=new Map<string,{x:number;y:number}>();
+ const selectionBox=mountSelectionBox(labels);
+ const cameraControls=mountCameraControls(value=>{yaw=value;resetCamera();cancelPointer();});
+ function screenUnits(){return [...units].filter(([id])=>mask.allows({kind:'unit',id})).map(([id,v])=>[id,screenPoint(camera,{x:v.obj.position.x*64,y:v.obj.position.z*64},w,h)] as const);}
  perf.cabeca=(id:string)=>{const v=units.get(id);if(!v||!mask.allows({kind:'unit',id}))return null;const p=v.obj.position.clone();p.y+=0.7;p.project(camera);const r=canvas.getBoundingClientRect();return{x:r.left+(p.x+1)*w/2,y:r.top+(1-p.y)*h/2};};
- function resetCamera(){camera=cameraDoGrid(w,h,centro,zoom);const v=view();const halfX=v.width/128,halfY=v.height/128;centro.gx=Math.max(Math.min(halfX,mapa.largura/2),Math.min(centro.gx,Math.max(mapa.largura-halfX,mapa.largura/2)));centro.gy=Math.max(Math.min(halfY,mapa.altura/2),Math.min(centro.gy,Math.max(mapa.altura-halfY,mapa.altura/2)));camera=cameraDoGrid(w,h,centro,zoom);light.position.set(centro.gx,30,centro.gy+16);light.target.position.set(centro.gx,0,centro.gy);}
- function resize(){w=Math.max(1,pai.clientWidth);h=Math.max(1,pai.clientHeight);renderer.setSize(w,h);const r=renderer.domElement.getBoundingClientRect();labels.style.left=`${r.left}px`;labels.style.top=`${r.top}px`;labels.style.width=`${r.width}px`;labels.style.height=`${r.height}px`;resetCamera();}const observer=new ResizeObserver(resize);observer.observe(pai);resize();
+ function resetCamera(){
+  // Limit the centre, not a yaw-dependent AABB inset: every map edge remains reachable.
+  centro.gx=Math.max(0,Math.min(centro.gx,mapa.largura));centro.gy=Math.max(0,Math.min(centro.gy,mapa.altura));
+  camera=cameraDoGrid(w,h,centro,zoom,yaw);light.position.set(centro.gx,30,centro.gy+16);light.target.position.set(centro.gx,0,centro.gy);runtimePerf.invalidate();
+ }
+ function resize(){w=Math.max(1,pai.clientWidth);h=Math.max(1,pai.clientHeight);renderer.setSize(w,h);const r=renderer.domElement.getBoundingClientRect();labels.style.left=`${r.left}px`;labels.style.top=`${r.top}px`;labels.style.width=`${r.width}px`;labels.style.height=`${r.height}px`;cameraControls.position(r);resetCamera();}const observer=new ResizeObserver(resize);observer.observe(pai);resize();
  const canvas=renderer.domElement;
  perf.projetar=(t:{gx:number;gy:number})=>{const p=projetarTile(camera,t,w,h),r=canvas.getBoundingClientRect();return{x:p.x+r.left,y:p.y+r.top};};
  perf.centrar=(t:{gx:number;gy:number})=>{centro.gx=t.gx;centro.gy=t.gy;resetCamera();};
@@ -91,7 +99,7 @@ export function iniciarJogo(ferramenta:Ferramenta,entrada:EntradaDoMapa,relogio:
  document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelPointer();},events);
  canvas.addEventListener('wheel',e=>{e.preventDefault();pointer={clientX:e.clientX,clientY:e.clientY};const a=hit(e);zoom=proximoNivel(mapa.zoom.niveis,zoom,e.deltaY<0?1:-1);resetCamera();const b=hit(e);centro.gx+=a.gx-b.gx;centro.gy+=a.gy-b.gy;resetCamera();refreshPointer();},{passive:false,...events});
  debug.fixarCamera=scroll=>{const v=view();centro.gx=((scroll.scrollX??v.x)+v.width/2)/64;centro.gy=((scroll.scrollY??v.y)+v.height/2)/64;resetCamera();};
- function view(){const a=pontoDoCanvas(camera,0,0,w,h),b=pontoDoCanvas(camera,w,h,w,h);return {x:a.gx*64,y:a.gy*64,width:(b.gx-a.gx)*64,height:(b.gy-a.gy)*64};}
+ function view(){return vistaDoGrid(camera,w,h);}
  function label(text:string){const e=document.createElement('div');e.textContent=text;e.style.cssText='position:absolute;color:#fff0d0;background:#29261dd9;font:10px sans-serif;white-space:nowrap;transform:translate(-50%,-100%);padding:1px 3px';labels.append(e);return e;}
  function make(tipo:string,unit:boolean):Visual {
   const asset=assets.instantiate(tipo);let obj:T.Object3D,mixer:T.AnimationMixer|null=null,action:T.AnimationAction|null=null,idle:T.AnimationAction|null=null;
@@ -143,8 +151,8 @@ export function iniciarJogo(ferramenta:Ferramenta,entrada:EntradaDoMapa,relogio:
   for(const id of s.unidades.ordem){const u=s.unidades.porId[id]!;if(!units.has(id))units.set(id,make(u.tipo,true));const p=posicaoDaUnidade(s,u);memory.observar(id,s.tick,p);}
  }
  function placeLabel(v:Visual){if(!v.label)return;const p=v.obj.position.clone();p.y+=1.1;p.project(camera);v.label.hidden=!v.obj.visible||Math.abs(p.x)>1||Math.abs(p.y)>1;v.label.style.left=`${(p.x+1)*w/2}px`;v.label.style.top=`${(1-p.y)*h/2}px`;}
- function frame(now:number){if(disposed)return;const start=performance.now(),dt=previous?Math.min(now-previous,100):0;previous=now;const move=navegacao.avancar(dt);if(move.dx||move.dy){centro.gx+=move.dx/(64*zoom);centro.gy+=move.dy/(64*zoom);resetCamera();}refreshPointer();
-  projected.clear();runtimePerf.begin();
+ function frame(now:number){if(disposed)return;const start=performance.now(),dt=previous?Math.min(now-previous,100):0;previous=now;const move=navegacao.avancar(dt);if(move.dx||move.dy){const a=pontoDoCanvas(camera,w/2,h/2,w,h),b=pontoDoCanvas(camera,w/2+move.dx,h/2+move.dy,w,h);centro.gx+=b.gx-a.gx;centro.gy+=b.gy-a.gy;resetCamera();}refreshPointer();
+  selectionBox.draw(camera,entrada.caixa(),w,h);runtimePerf.begin();
   if(current){for(const [id,v]of units){const u=current.unidades.porId[id];if(!u)continue;const p=posicaoDaUnidade(current,u),a=memory.observar(id,current.tick,p),q=interpolarPosicao(a,p,relogio.alfa(),1),offset=deslocamentoDaUnidade(id,1,1);v.obj.position.set(q.gx+0.5+offset.x,0,q.gy+0.5+offset.y);v.obj.visible=mask.allows({kind:'unit',id});const path=u.fsmData.caminho?.[0];if(path)v.obj.rotation.y=Math.atan2(path.gx-u.gx,path.gy-u.gy);if(v.action){if(v.idle){const active=path?v.action:v.idle,inactive=path?v.idle:v.action;inactive.stop();active.play();active.paused=!path;if(!path)active.time=0;}else{v.action.paused=!path;if(!path)v.action.time=0;}}
     const screen=projetarTile(camera,{gx:v.obj.position.x-0.5,gy:v.obj.position.z-0.5},w,h);const onscreen=screen.x>-64&&screen.x<w+64&&screen.y>-64&&screen.y<h+64;
     v.animationMs+=relogio.pausado?0:dt;
@@ -153,7 +161,6 @@ export function iniciarJogo(ferramenta:Ferramenta,entrada:EntradaDoMapa,relogio:
     if(!onscreen)v.animationMs=0;
     runtimePerf.setUnitCaster(id,v.obj,v.obj.visible&&onscreen);
     if(v.label){v.label.textContent=`${assets.has(u.tipo)?u.tipo:`sem asset 3D: ${u.tipo}`} · ${u.fsm}`;v.label.style.display=assets.has(u.tipo)?'none':'';}
-    if(v.obj.visible)projected.set(id,{x:v.obj.position.x*64,y:v.obj.position.z*64});
     placeLabel(v);
    }for(const v of buildings.values())placeLabel(v);
   }
@@ -164,14 +171,16 @@ export function iniciarJogo(ferramenta:Ferramenta,entrada:EntradaDoMapa,relogio:
   runtimePerf.beforeRender(camera);renderer.info.reset();renderer.render(scene,camera);perf.calls=renderer.info.render.calls;perf.triangles=renderer.info.render.triangles;perf.frames++;perf.frameMs.push(performance.now()-start);if(perf.frameMs.length>1200)perf.frameMs.shift();
   const v=view();debug.camera={scrollX:v.x,scrollY:v.y,zoom};debug.selecaoMilitar=[...selecao.ids];frameId=requestAnimationFrame(frame);
  }frameId=requestAnimationFrame(frame);
- function reiniciarApresentacao(){for(const id of units.keys())memory.esquecer(id);for(const v of units.values())remove(v);units.clear();for(const v of buildings.values())remove(v);buildings.clear();projected.clear();marker.visible=false;destinationUntil=0;cancelPointer();current=null;mask.reset();for(const layer of layers)layer.reset();runtimePerf.invalidate();}
- function dispose(){if(disposed)return;disposed=true;cancelAnimationFrame(frameId);controller.abort();observer.disconnect();reiniciarApresentacao();for(const layer of layers)layer.dispose();layers.clear();mask.dispose();box.dispose();areia.dispose();marker.geometry.dispose();marker.material.dispose();runtimePerf.dispose();assets.dispose();renderer.dispose();labels.remove();canvas.remove();}
- return {atualizar:update,reiniciarApresentacao,registrarCamada,dispose,unidadesNoPonto(p:{x:number;y:number}){
+ function reiniciarApresentacao(){for(const id of units.keys())memory.esquecer(id);for(const v of units.values())remove(v);units.clear();for(const v of buildings.values())remove(v);buildings.clear();selectionBox.draw(camera,null,w,h);marker.visible=false;destinationUntil=0;cancelPointer();current=null;mask.reset();for(const layer of layers)layer.reset();runtimePerf.invalidate();}
+ function dispose(){if(disposed)return;disposed=true;cancelAnimationFrame(frameId);controller.abort();observer.disconnect();reiniciarApresentacao();for(const layer of layers)layer.dispose();layers.clear();mask.dispose();box.dispose();areia.dispose();marker.geometry.dispose();marker.material.dispose();runtimePerf.dispose();assets.dispose();renderer.dispose();cameraControls.dispose();selectionBox.dispose();labels.remove();canvas.remove();}
+ return {atualizar:update,reiniciarApresentacao,registrarCamada,dispose,resetarOrientacao(){cameraControls.setYaw(0);},unidadesNoPonto(p:{x:number;y:number}){
   const screen=new T.Vector3(p.x/64,0,p.y/64).project(camera),ray=new T.Raycaster();ray.setFromCamera(new T.Vector2(screen.x,screen.y),camera);
   const roots=new Map([...units].filter(([,v])=>v.obj.visible).map(([id,v])=>[v.obj,id] as const)),ids:string[]=[];
   for(const hit of ray.intersectObjects([...roots.keys()],true)){let obj=hit.object;while(obj.parent&&!roots.has(obj))obj=obj.parent;const id=roots.get(obj);if(id&&!ids.includes(id))ids.push(id);}
-  for(const [id] of [...projected].filter(([,q])=>Math.hypot(p.x-q.x,p.y-q.y)<24).sort((a,b)=>Math.hypot(p.x-a[1].x,p.y-a[1].y)-Math.hypot(p.x-b[1].x,p.y-b[1].y)))if(!ids.includes(id))ids.push(id);
+  const cursor=screenPoint(camera,p,w,h);
+  const distance=(q:{x:number;y:number})=>Math.hypot(cursor.x-q.x,cursor.y-q.y);
+  for(const [id] of screenUnits().filter(([,q])=>distance(q)<24*zoom).sort((a,b)=>distance(a[1])-distance(b[1])))if(!ids.includes(id))ids.push(id);
   // Authorise at query time: Object3D.visible is not the mask's authority and may predate the last sync.
   return mask.filterUnits(ids);
- },unidadesNaCaixa(a:{x:number;y:number},b:{x:number;y:number}){return mask.filterUnits([...projected].filter(([,p])=>p.x>=Math.min(a.x,b.x)&&p.x<=Math.max(a.x,b.x)&&p.y>=Math.min(a.y,b.y)&&p.y<=Math.max(a.y,b.y)).map(([id])=>id));},vistaDaCamera:view,centrarCameraEm(t:{gx:number;gy:number}){centro.gx=t.gx;centro.gy=t.gy;resetCamera();},marcarDestino(t:{gx:number;gy:number}){marker.position.set(t.gx+0.5,0.04,t.gy+0.5);marker.visible=true;destinationUntil=performance.now()+1000;},apagarDestino(){marker.visible=false;}};
+ },unidadesNaCaixa(a:{x:number;y:number},b:{x:number;y:number}){const r=screenBox(camera,a,b,w,h);return mask.filterUnits(screenUnits().filter(([,p])=>p.x>=r.x&&p.x<=r.x+r.width&&p.y>=r.y&&p.y<=r.y+r.height).map(([id])=>id));},vistaDaCamera:view,centrarCameraEm(t:{gx:number;gy:number}){centro.gx=t.gx;centro.gy=t.gy;resetCamera();},marcarDestino(t:{gx:number;gy:number}){marker.position.set(t.gx+0.5,0.04,t.gy+0.5);marker.visible=true;destinationUntil=performance.now()+1000;},apagarDestino(){marker.visible=false;}};
 }

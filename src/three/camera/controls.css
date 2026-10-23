@@ -1,0 +1,43 @@
+/* Three-only accessory. Palette, type and print treatment inherit the game. */
+.three-camera-controls {
+  --camera-gap: 4px;
+  --camera-inset: 8px;
+  --camera-target: 32px;
+  --camera-outline: 2px;
+  position: fixed;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--camera-gap);
+  margin: var(--camera-inset);
+  padding: var(--camera-gap);
+  background: var(--papel) var(--grao);
+  color: var(--tinta);
+  border: var(--camera-outline) solid var(--tinta-fraca);
+  font-family: var(--fonte-corpo);
+}
+.three-camera-controls[hidden] { display: none; }
+.three-camera-controls button {
+  min-width: var(--camera-target);
+  min-height: var(--camera-target);
+  padding: var(--camera-gap);
+  margin: 0;
+  box-shadow: none;
+}
+.three-camera-controls button:focus-visible {
+  outline: var(--camera-outline) solid var(--terracota);
+  outline-offset: var(--camera-outline);
+}
+.three-camera-controls button:disabled { opacity: .45; cursor: not-allowed; }
+.three-camera-controls output {
+  min-width: 4ch;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.three-camera-selection {
+  position: absolute;
+  border: 1px solid var(--papel);
+  background: color-mix(in srgb, var(--ocre) 16%, transparent);
+  box-sizing: border-box;
+  pointer-events: none;
+}
