@@ -1,7 +1,9 @@
 import type { DirectionalLight, WebGLRenderer } from 'three';
 
-/** MIG-007-I: measured shadow throttle. The 1024² map and the ≤32 unit-caster budget are unchanged;
- * only HOW OFTEN the map is re-rendered changes. The map is refreshed when:
+/** Shadow refresh policy: keep the 1024² map, ≤32 units and refresh interval. MIG-007-P adds
+ * a conservative unit-geometry budget (static scene casters are accounted separately in GL).
+ * Callers that know presentation geometry supply its cached cost; legacy callers default to zero.
+ * The map is refreshed when:
  *  - the light (which follows the camera centre) moved,
  *  - the set of unit casters changed,
  *  - the presentation was invalidated (sync/reset/load),
