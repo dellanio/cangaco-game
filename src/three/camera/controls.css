@@ -4,12 +4,15 @@
   --camera-inset: 8px;
   --camera-target: 32px;
   --camera-outline: 2px;
+  /* Keep the original 96px clock, legend and shadow clear, including focus. */
+  --camera-clock-clearance: 128px;
   position: fixed;
   z-index: 1;
   display: flex;
   align-items: center;
   gap: var(--camera-gap);
   margin: var(--camera-inset);
+  margin-top: calc(var(--camera-clock-clearance) + var(--camera-inset));
   padding: var(--camera-gap);
   background: var(--papel) var(--grao);
   color: var(--tinta);
@@ -33,6 +36,11 @@
   min-width: 4ch;
   text-align: center;
   font-variant-numeric: tabular-nums;
+}
+/* The original sidebar stays fixed-width on narrow screens. Keep this
+   accessory within the remaining canvas rather than over the HUD. */
+@media (max-width: 600px) {
+  .three-camera-controls { flex-direction: column; }
 }
 .three-camera-selection {
   position: absolute;
