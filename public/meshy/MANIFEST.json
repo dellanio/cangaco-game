@@ -148,7 +148,16 @@
       "sourcePNG": "não registrada no acervo consultado",
       "provenance": "cópia do derivado local autorizado em 80-assets-meshy/arvore-otimizada; SHA conferido",
       "historicalCredits": null
-    },
+    }
+  ],
+  "lots": [
+    "M1",
+    "M4",
+    "M4-B",
+    "MIG-006-R"
+  ],
+  "candidate_status": "parcial",
+  "lot_entries": [
     {
       "type": "sawmill",
       "file": "lots/m4/sawmill.glb",
@@ -417,11 +426,5 @@
       "provenance": "80-assets-meshy/lote-m4/runtime/unidades-r/manifest.json"
     }
   ],
-  "lots": [
-    "M1",
-    "M4",
-    "M4-B",
-    "MIG-006-R"
-  ],
-  "candidate_status": "parcial"
+  "lot_contract": "M1 entries/assets/runtime preservados para validador histórico assets:three (12). Lotes adicionais separados e SHA/budget medidos; consultar manifests de lots/m4 e lots/mig-006-r, provas completas na MIG-008-INT."
 }
