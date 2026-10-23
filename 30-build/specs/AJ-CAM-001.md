@@ -1,0 +1,11 @@
+# AJ-CAM-001 — giro ortográfico focal
+Modo POC; autorização explícita do sponsor em t_bf19c4c6; builder t_e69d97db/run275. Base/HEAD95 conferidos iguais a ffb749dcad4e20e6d97923436288844fe5b47551; clone local, nunca worktree.
+1. Câmera permanece ortográfica com altura70, distância horizontal42 e frustum/zoom originais; yaw relativo limitado no domínio a[-30,+30], passo5°. Zero usa exatamente a posição original.
+2. Três botões discretos Three-only, rótulos acessíveis, Tab/Enter/Espaço nativos, foco visível e limites desabilitados; nenhum atalho global ou redesenho de menus.
+3. Reset muda somente yaw para0, preservando centro/zoom. Abertura/nova partida/reload0; load da mesma sessão preserva yaw; nenhum campo no save/schema.
+4. Inversão CSS→raio→Y0 usa câmera atual. Caixa usa os cantos reprojetados e unidades no espaço de tela, nos dois sentidos; feedback retangular Three-only. Pan segue eixos da tela; centro limitado ao domínio do mapa para alcançar todas as bordas.
+5. Vista derivada dos quatro cantos; minimapa original mostra AABB conservadora da área rotacionada, sem editar UI original. Projeções são recalculadas nas consultas/frames, inclusive resize/zoom/giro; sombras invalidadas ao mover câmera.
+6. Arquivos autorizados: src/three/projecao.ts, src/three/camera/{controls.ts,controls.css,selection.ts}, patches focais src/three/game.ts e src/three/partida.ts (reset só nos dois caminhos de nova partida). Camadas só se diagnóstico provar cache inválido (registrar antes).
+7. Fora: sim/data/regras/grid, src/ui, src/input, Phaser, assets/serf, perspectiva/pitch livre, atalhos novos, benchmark, serviços/deploy, fonte95 e seu dist. CLAUDE.md só via patch protegido se necessário; invariantes preservadas.
+Validação builder: build e build:three + smoke de navegador real no build próprio em5331/5332; capturas0/±30 e reset após pan/zoom, limites, picking, caixa, ruas, resize. Testes novos somente QA; smoke diagnóstico não é cobertura permanente nem aprovação global.
+Execução leve: [ ] implementar projeção/controle/seleção; [ ] ligar lifecycle sem mudar save; [ ] builds/smoke; [ ] commits/patch/handoff INT. Evidência:40-verificacao/migracao/aj-cam-001. Regras encontradas em20-spec/migracao/REGRAS-CARDS-MIGRACAO.md (caminho00-ideia/... do card não existe).
