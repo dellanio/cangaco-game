@@ -105,7 +105,7 @@ export function iniciarJogo(ferramenta:Ferramenta,entrada:EntradaDoMapa,relogio:
  // MIG-007-I: shared cache (geometry/material/texture), skeleton per unit released on removal.
  const assets=createAssetLoader({files,baseUrl:import.meta.env.BASE_URL,onLoaded:()=>{perf.modelos++;}});
  // The cache tracks the cloned source, while the mixer targets its outer game pivot.
- function remove(v:Visual){v.label?.remove();if(v.mixer){v.mixer.stopAllAction();v.mixer.uncacheRoot(v.obj);}if(v.source)assets.release(v.source);v.obj.removeFromParent();}
+ function remove(v:Visual){runtimePerf.releaseUnit(v.obj);v.label?.remove();if(v.mixer){v.mixer.stopAllAction();v.mixer.uncacheRoot(v.obj);}if(v.source)assets.release(v.source);v.obj.removeFromParent();}
  function registrarCamada(layer:RenderLayer){if(disposed)throw new Error('Renderer disposed');if(layers.has(layer))throw new Error('Layer already registered');layers.add(layer);layer.reset();if(current)layer.sync(null,current);return()=>{if(layers.delete(layer))layer.dispose();};}
  const layerRoots=['mig-terrain-ground','solo-fog-overlay','roads-fields-indicators','construction-indicators','mig-economy','mig-cargo','mig-vegetation','mig-combat-feedback','mig-projectiles-feedback','mig-loss-markers','mig-weather'];
  perf.camadas=()=>scene.children.filter(root=>layerRoots.includes(root.name)).map(root=>{const objects:{name:string;visible:boolean;count:number|null;data:Record<string,unknown>}[]=[];root.traverse(obj=>objects.push({name:obj.name,visible:obj.visible,count:obj instanceof T.InstancedMesh?obj.count:null,data:{...obj.userData}}));return{name:root.name,objects};});
@@ -151,7 +151,7 @@ export function iniciarJogo(ferramenta:Ferramenta,entrada:EntradaDoMapa,relogio:
     const distante=Math.hypot(q.gx-centro.gx,q.gy-centro.gy)>12;
     if(v.mixer&&deveAnimar(v.animationMs,onscreen,distante)){v.mixer.update(v.animationMs/1000);v.animationMs=0;}
     if(!onscreen)v.animationMs=0;
-    const cast=v.obj.visible&&onscreen&&runtimePerf.requestCaster(id);v.obj.traverse(o=>{if(o instanceof T.Mesh)o.castShadow=cast;});
+    runtimePerf.setUnitCaster(id,v.obj,v.obj.visible&&onscreen);
     if(v.label){v.label.textContent=`${assets.has(u.tipo)?u.tipo:`sem asset 3D: ${u.tipo}`} · ${u.fsm}`;v.label.style.display=assets.has(u.tipo)?'none':'';}
     if(v.obj.visible)projected.set(id,{x:v.obj.position.x*64,y:v.obj.position.z*64});
     placeLabel(v);
