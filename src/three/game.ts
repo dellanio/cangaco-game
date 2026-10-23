@@ -18,6 +18,8 @@ import './debug';
 import { normalizarModelo } from './modelo';
 import { deveAnimar, iniciarPoseParada } from './apresentacao';
 import type { AssetProvider } from './assets/catalog';
+import { RECOVERED_UNIT_FILES, RECOVERED_UNIT_CLIPS } from './assets/catalog';
+import { M4_FILES, M4_NORMALIZED_UNITS, m4Clip, prepareM4Unit } from './assets/m4';
 import { createAssetLoader } from './assets/loader';
 import { createRenderPerformance } from './performance';
 import type { FrameContext, LayerFactory, RenderLayer } from './layers/contracts';
@@ -34,8 +36,8 @@ import { createCombatLayer } from './layers/combat';
 import { createProjectilesLayer } from './layers/projectiles';
 import { createDeathsLayer } from './layers/deaths';
 
-const files:Record<string,string>={serf:'serf--10-meshy--serf-walk.glb',woodcutter:'woodcutter--walk.glb',stonemason:'stonemason--walk.glb',woodcutters:'woodcutters--model-original.glb',quarry:'quarry--model-original.glb',tree:'arvore-otimizada--arvore-lod-16k.glb'};
-interface Visual {obj:T.Object3D; label:HTMLDivElement|null; mixer:T.AnimationMixer|null; action:T.AnimationAction|null; tipo:string; animationMs:number}
+const files:Record<string,string>={serf:'serf--10-meshy--serf-walk.glb',woodcutter:'woodcutter--walk.glb',stonemason:'stonemason--walk.glb',woodcutters:'woodcutters--model-original.glb',quarry:'quarry--model-original.glb',tree:'arvore-otimizada--arvore-lod-16k.glb',...M4_FILES,...RECOVERED_UNIT_FILES};
+interface Visual {obj:T.Object3D; source:T.Object3D|null; label:HTMLDivElement|null; mixer:T.AnimationMixer|null; action:T.AnimationAction|null; idle:T.AnimationAction|null; tipo:string; animationMs:number}
 export function iniciarJogo(ferramenta:Ferramenta,entrada:EntradaDoMapa,relogio:RelogioVisivel,navegacao:Navegacao,selecao:SelecaoMilitar,aoCarregar?:(n:number)=>void,createLayers?:LayerFactory,selectedBuilding:()=>string|null=()=>null,visibility?:VisibilityMask){
  if(!visibility)throw new Error('Three renderer requires the explicit solo visibility mask');
  const mask:VisibilityMask=visibility;
@@ -92,23 +94,26 @@ export function iniciarJogo(ferramenta:Ferramenta,entrada:EntradaDoMapa,relogio:
  function view(){const a=pontoDoCanvas(camera,0,0,w,h),b=pontoDoCanvas(camera,w,h,w,h);return {x:a.gx*64,y:a.gy*64,width:(b.gx-a.gx)*64,height:(b.gy-a.gy)*64};}
  function label(text:string){const e=document.createElement('div');e.textContent=text;e.style.cssText='position:absolute;color:#fff0d0;background:#29261dd9;font:10px sans-serif;white-space:nowrap;transform:translate(-50%,-100%);padding:1px 3px';labels.append(e);return e;}
  function make(tipo:string,unit:boolean):Visual {
-  const asset=assets.instantiate(tipo);let obj:T.Object3D,mixer:T.AnimationMixer|null=null,action:T.AnimationAction|null=null;
+  const asset=assets.instantiate(tipo);let obj:T.Object3D,mixer:T.AnimationMixer|null=null,action:T.AnimationAction|null=null,idle:T.AnimationAction|null=null;
   if(asset){obj=asset.object;obj.traverse(o=>{if(o instanceof T.Light)o.removeFromParent();if(o instanceof T.Mesh){o.castShadow=unit;o.receiveShadow=true;}});
-   obj=normalizarModelo(obj,unit?0.85:2.6,unit);
-   if(unit&&asset.clips[0]){mixer=new T.AnimationMixer(obj);action=mixer.clipAction(asset.clips[0]);iniciarPoseParada(mixer,action);}
+   obj=unit&&(M4_NORMALIZED_UNITS.has(tipo)||RECOVERED_UNIT_FILES[tipo])?prepareM4Unit(obj):normalizarModelo(obj,unit?0.85:2.6,unit);
+   const clipFor=(role:'idle'|'walk')=>RECOVERED_UNIT_FILES[tipo]?asset.clips.find(c=>c.name===RECOVERED_UNIT_CLIPS[role]):m4Clip(tipo,asset.clips,role);
+   if(unit&&asset.clips[0]){mixer=new T.AnimationMixer(obj);action=mixer.clipAction(clipFor('walk')??asset.clips[0]);iniciarPoseParada(mixer,action);const clip=clipFor('idle');if(clip){idle=mixer.clipAction(clip);action.stop();iniciarPoseParada(mixer,idle);}}
   }else{obj=new T.Group();const m=new T.Mesh(box,areia);m.scale.set(unit?0.35:1,unit?0.75:1,unit?0.35:1);m.position.y=m.scale.y/2;obj.add(m);}
-  scene.add(obj);return {obj,label:label(asset?tipo:`sem asset 3D: ${tipo}`),mixer,action,tipo,animationMs:0};
+  scene.add(obj);return {obj,source:asset?.object??null,label:label(asset?tipo:`sem asset 3D: ${tipo}`),mixer,action,idle,tipo,animationMs:0};
  }
  // MIG-007-I: shared cache (geometry/material/texture), skeleton per unit released on removal.
  const assets=createAssetLoader({files,baseUrl:import.meta.env.BASE_URL,onLoaded:()=>{perf.modelos++;}});
- function remove(v:Visual){v.label?.remove();assets.release(v.obj,v.mixer);}
+ // The cache tracks the cloned source, while the mixer targets its outer game pivot.
+ function remove(v:Visual){v.label?.remove();if(v.mixer){v.mixer.stopAllAction();v.mixer.uncacheRoot(v.obj);}if(v.source)assets.release(v.source);v.obj.removeFromParent();}
  function registrarCamada(layer:RenderLayer){if(disposed)throw new Error('Renderer disposed');if(layers.has(layer))throw new Error('Layer already registered');layers.add(layer);layer.reset();if(current)layer.sync(null,current);return()=>{if(layers.delete(layer))layer.dispose();};}
  const layerRoots=['mig-terrain-ground','solo-fog-overlay','roads-fields-indicators','construction-indicators','mig-economy','mig-cargo','mig-vegetation','mig-combat-feedback','mig-projectiles-feedback','mig-loss-markers','mig-weather'];
  perf.camadas=()=>scene.children.filter(root=>layerRoots.includes(root.name)).map(root=>{const objects:{name:string;visible:boolean;count:number|null;data:Record<string,unknown>}[]=[];root.traverse(obj=>objects.push({name:obj.name,visible:obj.visible,count:obj instanceof T.InstancedMesh?obj.count:null,data:{...obj.userData}}));return{name:root.name,objects};});
  const deps={scene,assets};
  // Vegetation reuses the SAME tree GLB and normalisation the legacy renderer used (1.8 tiles), only for standing trees.
  const vegetationAssets:AssetProvider={...assets,instantiate(tipo){const a=assets.instantiate(tipo);return a&&tipo==='tree'?{object:normalizarModelo(a.object,1.8,true),clips:a.clips}:a;}};
- const treeKeys=new Proxy({} as Record<string,string>,{get:(_t,key)=>typeof key==='string'&&key.startsWith('tree:')&&key.split(':')[2]!=='toco'?'tree':undefined});
+ // M4 rock uses the current instanced layer (discovery/culling/dispose), never resurrects the legacy resource path.
+ const treeKeys=new Proxy({} as Record<string,string>,{get:(_t,key)=>key==='rock:-:presente'?'rock':typeof key==='string'&&key.startsWith('tree:')&&key.split(':')[2]!=='toco'?'tree':undefined});
  const terrainLayer=createTerrainLayer(scene),fogLayer=createFogLayer(scene,mask);
  const vegetation=createVegetationLayer({scene,assets:vegetationAssets,assetTypes:treeKeys,vision:mask,labelRoot:labels,drawCrops:false});
  const combat=createCombatLayer(deps),projectiles=createProjectilesLayer(deps),deaths=createDeathsLayer(deps),weather=createWeatherLayer(scene);
@@ -140,7 +145,7 @@ export function iniciarJogo(ferramenta:Ferramenta,entrada:EntradaDoMapa,relogio:
  function placeLabel(v:Visual){if(!v.label)return;const p=v.obj.position.clone();p.y+=1.1;p.project(camera);v.label.hidden=!v.obj.visible||Math.abs(p.x)>1||Math.abs(p.y)>1;v.label.style.left=`${(p.x+1)*w/2}px`;v.label.style.top=`${(1-p.y)*h/2}px`;}
  function frame(now:number){if(disposed)return;const start=performance.now(),dt=previous?Math.min(now-previous,100):0;previous=now;const move=navegacao.avancar(dt);if(move.dx||move.dy){centro.gx+=move.dx/(64*zoom);centro.gy+=move.dy/(64*zoom);resetCamera();}refreshPointer();
   projected.clear();runtimePerf.begin();
-  if(current){for(const [id,v]of units){const u=current.unidades.porId[id];if(!u)continue;const p=posicaoDaUnidade(current,u),a=memory.observar(id,current.tick,p),q=interpolarPosicao(a,p,relogio.alfa(),1),offset=deslocamentoDaUnidade(id,1,1);v.obj.position.set(q.gx+0.5+offset.x,0,q.gy+0.5+offset.y);v.obj.visible=mask.allows({kind:'unit',id});const path=u.fsmData.caminho?.[0];if(path)v.obj.rotation.y=Math.atan2(path.gx-u.gx,path.gy-u.gy);if(v.action){v.action.paused=!path;if(!path)v.action.time=0;}
+  if(current){for(const [id,v]of units){const u=current.unidades.porId[id];if(!u)continue;const p=posicaoDaUnidade(current,u),a=memory.observar(id,current.tick,p),q=interpolarPosicao(a,p,relogio.alfa(),1),offset=deslocamentoDaUnidade(id,1,1);v.obj.position.set(q.gx+0.5+offset.x,0,q.gy+0.5+offset.y);v.obj.visible=mask.allows({kind:'unit',id});const path=u.fsmData.caminho?.[0];if(path)v.obj.rotation.y=Math.atan2(path.gx-u.gx,path.gy-u.gy);if(v.action){if(v.idle){const active=path?v.action:v.idle,inactive=path?v.idle:v.action;inactive.stop();active.play();active.paused=!path;if(!path)active.time=0;}else{v.action.paused=!path;if(!path)v.action.time=0;}}
     const screen=projetarTile(camera,{gx:v.obj.position.x-0.5,gy:v.obj.position.z-0.5},w,h);const onscreen=screen.x>-64&&screen.x<w+64&&screen.y>-64&&screen.y<h+64;
     v.animationMs+=relogio.pausado?0:dt;
     const distante=Math.hypot(q.gx-centro.gx,q.gy-centro.gy)>12;

@@ -148,6 +148,280 @@
       "sourcePNG": "não registrada no acervo consultado",
       "provenance": "cópia do derivado local autorizado em 80-assets-meshy/arvore-otimizada; SHA conferido",
       "historicalCredits": null
+    },
+    {
+      "type": "sawmill",
+      "file": "lots/m4/sawmill.glb",
+      "sha256": "5b3e1a0c3d0f26f6a655ba673e8d0774707ecb31333579a5d751f43a565a58d2",
+      "bytes": 3803344,
+      "triangles": 13543,
+      "integration_allowed": true,
+      "source": "80-assets-meshy/lote-m4/runtime/predios/sawmill.glb",
+      "clips": {},
+      "normalized_unit": false,
+      "lot": "M4+M4-B",
+      "provenance": "public/meshy/lots/m4/manifest.json"
+    },
+    {
+      "type": "farm",
+      "file": "lots/m4/farm.glb",
+      "sha256": "f0011937d6430a0e9dceb17635829874d4b20bd22bed24d8cd745063f7c140eb",
+      "bytes": 3795892,
+      "triangles": 13004,
+      "integration_allowed": true,
+      "source": "80-assets-meshy/lote-m4/runtime/predios/farm.glb",
+      "clips": {},
+      "normalized_unit": false,
+      "lot": "M4+M4-B",
+      "provenance": "public/meshy/lots/m4/manifest.json"
+    },
+    {
+      "type": "mill",
+      "file": "lots/m4/mill.glb",
+      "sha256": "eb764a9c209c7b7e592a17841c31e3b8c66620aa096a679cf5fe48c08e2b8b35",
+      "bytes": 4334892,
+      "triangles": 13823,
+      "integration_allowed": true,
+      "source": "80-assets-meshy/lote-m4/runtime/predios/mill.glb",
+      "clips": {},
+      "normalized_unit": false,
+      "lot": "M4+M4-B",
+      "provenance": "public/meshy/lots/m4/manifest.json"
+    },
+    {
+      "type": "bakery",
+      "file": "lots/m4/bakery.glb",
+      "sha256": "9381931c6a894fb4705df5baea46b6d140af3e5ec193c5e99086c9329863a784",
+      "bytes": 3936888,
+      "triangles": 14188,
+      "integration_allowed": true,
+      "source": "80-assets-meshy/lote-m4/runtime/predios/bakery.glb",
+      "clips": {},
+      "normalized_unit": false,
+      "lot": "M4+M4-B",
+      "provenance": "public/meshy/lots/m4/manifest.json"
+    },
+    {
+      "type": "inn",
+      "file": "lots/m4/inn.glb",
+      "sha256": "4151d98d3a03957d8599084ef56a09bac1ea6df9e28eb3e24c0ded629c1f0f81",
+      "bytes": 4120964,
+      "triangles": 13650,
+      "integration_allowed": true,
+      "source": "80-assets-meshy/lote-m4/runtime/predios/inn.glb",
+      "clips": {},
+      "normalized_unit": false,
+      "lot": "M4+M4-B",
+      "provenance": "public/meshy/lots/m4/manifest.json"
+    },
+    {
+      "type": "storehouse",
+      "file": "lots/m4/storehouse.glb",
+      "sha256": "d8dbe16256fa3f35a4c0a30268c4eb1657aecf103cd2bc0cb690608a5563cc79",
+      "bytes": 4499544,
+      "triangles": 14434,
+      "integration_allowed": true,
+      "source": "80-assets-meshy/lote-m4/runtime/predios/storehouse.glb",
+      "clips": {},
+      "normalized_unit": false,
+      "lot": "M4+M4-B",
+      "provenance": "public/meshy/lots/m4/manifest.json"
+    },
+    {
+      "type": "schoolhouse",
+      "file": "lots/m4/schoolhouse.glb",
+      "sha256": "b6fa97329872827d9faf419e52085b8434c4392dd9a489269576a58523c15f4e",
+      "bytes": 4476768,
+      "triangles": 14500,
+      "integration_allowed": true,
+      "source": "80-assets-meshy/lote-m4/runtime/predios/schoolhouse.glb",
+      "clips": {},
+      "normalized_unit": false,
+      "lot": "M4+M4-B",
+      "provenance": "public/meshy/lots/m4/manifest.json"
+    },
+    {
+      "type": "woodcutters",
+      "file": "lots/m4/cabana-lenhador.glb",
+      "sha256": "c06c46d7c510d9cbffe4df5f5cfcf3ef6fa4d075a43e127912bc15848b019003",
+      "bytes": 4197772,
+      "triangles": 14407,
+      "integration_allowed": true,
+      "source": "80-assets-meshy/lote-m4/runtime/predios/cabana-lenhador.glb",
+      "clips": {},
+      "normalized_unit": false,
+      "lot": "M4+M4-B",
+      "provenance": "public/meshy/lots/m4/manifest.json"
+    },
+    {
+      "type": "fishermans",
+      "file": "lots/m4/fishermans.glb",
+      "sha256": "984fb93181ab5d19e8856828eb06eaa86e6a9d90cfa19e216df1e0df5e4e43d9",
+      "bytes": 12174192,
+      "triangles": 14234,
+      "integration_allowed": true,
+      "source": "80-assets-meshy/lote-m4/runtime/predios/fishermans.glb",
+      "clips": {},
+      "normalized_unit": false,
+      "lot": "M4+M4-B",
+      "provenance": "public/meshy/lots/m4/manifest.json"
+    },
+    {
+      "type": "barracks",
+      "file": "lots/m4/barracks.glb",
+      "sha256": "f748f83865426349c3bd8120352afe538ff0d85770dd68aa800cc6c03494fe6a",
+      "bytes": 3997264,
+      "triangles": 13486,
+      "integration_allowed": true,
+      "source": "80-assets-meshy/lote-m4/runtime/predios/barracks.glb",
+      "clips": {},
+      "normalized_unit": false,
+      "lot": "M4+M4-B",
+      "provenance": "public/meshy/lots/m4/manifest.json"
+    },
+    {
+      "type": "rock",
+      "file": "lots/m4/rock.glb",
+      "sha256": "fd090248f817b08df368dc9a5571be8af50d8e00f87f568dd1c18a9ad4dcd0f2",
+      "bytes": 2434604,
+      "triangles": 3390,
+      "integration_allowed": true,
+      "source": "80-assets-meshy/lote-m4/runtime/predios/rock.glb",
+      "clips": {},
+      "normalized_unit": false,
+      "lot": "M4+M4-B",
+      "provenance": "public/meshy/lots/m4/manifest.json"
+    },
+    {
+      "type": "carpenter",
+      "file": "lots/m4/carpenter-lod0.glb",
+      "sha256": "d28fd1a9b81684be6ad7f34090619000955b87cadcc11dfda75906e18311142d",
+      "bytes": 4155984,
+      "triangles": 8384,
+      "integration_allowed": true,
+      "source": "80-assets-meshy/lote-m4/runtime/unidades/carpenter-lod0.glb",
+      "clips": {
+        "idle": "Armature|clip0|baselayer",
+        "walk": "Armature|walking_man|baselayer",
+        "run": "Armature|running|baselayer"
+      },
+      "normalized_unit": true,
+      "lot": "M4+M4-B",
+      "provenance": "public/meshy/lots/m4/manifest.json"
+    },
+    {
+      "type": "militia",
+      "file": "lots/m4/militia-lod0.glb",
+      "sha256": "aa84a4d3039020d3ea2335be5edc370fc35cb186e4cfa73af4ed43b286650f70",
+      "bytes": 4061764,
+      "triangles": 8290,
+      "integration_allowed": true,
+      "source": "80-assets-meshy/lote-m4/runtime/unidades/militia-lod0.glb",
+      "clips": {
+        "idle": "Armature|clip0|baselayer",
+        "walk": "Armature|walking_man|baselayer",
+        "run": "Armature|running|baselayer"
+      },
+      "normalized_unit": true,
+      "lot": "M4+M4-B",
+      "provenance": "public/meshy/lots/m4/manifest.json"
+    },
+    {
+      "type": "farmer",
+      "lod": 0,
+      "file": "lots/mig-006-r/farmer-lod0.glb",
+      "source": "80-assets-meshy/lote-m4/runtime/unidades-r/farmer-lod0.glb",
+      "sha256": "aa94927cf39bb0965686cc5269dc060716164f71de739e1e34dad3bde95df60c",
+      "bytes": 4088028,
+      "triangles": 8235,
+      "clips": {
+        "idle": "Armature|clip0|baselayer",
+        "walk": "Armature|walking_man|baselayer",
+        "run": "Armature|running|baselayer"
+      },
+      "normalized_unit": true,
+      "integration_allowed": true,
+      "lot": "MIG-006-R",
+      "provenance": "80-assets-meshy/lote-m4/runtime/unidades-r/manifest.json"
+    },
+    {
+      "type": "farmer",
+      "lod": 1,
+      "file": "lots/mig-006-r/farmer-lod1.glb",
+      "source": "80-assets-meshy/lote-m4/runtime/unidades-r/farmer-lod1.glb",
+      "sha256": "944b94fb51e5186bc81d34b8c5eb3732ef746b0193c530bfcc6feedaaf830341",
+      "bytes": 3844240,
+      "triangles": 3999,
+      "clips": {
+        "idle": "Armature|clip0|baselayer",
+        "walk": "Armature|walking_man|baselayer",
+        "run": "Armature|running|baselayer"
+      },
+      "normalized_unit": true,
+      "integration_allowed": true,
+      "lot": "MIG-006-R",
+      "provenance": "80-assets-meshy/lote-m4/runtime/unidades-r/manifest.json"
+    },
+    {
+      "type": "baker",
+      "lod": 0,
+      "file": "lots/mig-006-r/baker-lod0.glb",
+      "source": "80-assets-meshy/lote-m4/runtime/unidades-r/baker-lod0.glb",
+      "sha256": "049a1cabe93cd52cfa9f834fab4a96a78e50485d654a42c3f6a1642b61e181aa",
+      "bytes": 4159536,
+      "triangles": 8428,
+      "clips": {
+        "idle": "Armature|clip0|baselayer",
+        "walk": "Armature|walking_man|baselayer",
+        "run": "Armature|running|baselayer"
+      },
+      "normalized_unit": true,
+      "integration_allowed": true,
+      "lot": "MIG-006-R",
+      "provenance": "80-assets-meshy/lote-m4/runtime/unidades-r/manifest.json"
+    },
+    {
+      "type": "bowman",
+      "lod": 0,
+      "file": "lots/mig-006-r/bowman-lod0.glb",
+      "source": "80-assets-meshy/lote-m4/runtime/unidades-r/bowman-lod0.glb",
+      "sha256": "f43feb0983f89e33e06fe5513a22c33b17af8fa59c509c49e206475045323b2e",
+      "bytes": 3943668,
+      "triangles": 8448,
+      "clips": {
+        "idle": "Armature|clip0|baselayer",
+        "walk": "Armature|walking_man|baselayer",
+        "run": "Armature|running|baselayer"
+      },
+      "normalized_unit": true,
+      "integration_allowed": true,
+      "lot": "MIG-006-R",
+      "provenance": "80-assets-meshy/lote-m4/runtime/unidades-r/manifest.json"
+    },
+    {
+      "type": "bowman",
+      "lod": 1,
+      "file": "lots/mig-006-r/bowman-lod1.glb",
+      "source": "80-assets-meshy/lote-m4/runtime/unidades-r/bowman-lod1.glb",
+      "sha256": "18cc23f42a27aeb6620a149fd4949054d593d8ef8eb61738a6b0e4e52fc4fa67",
+      "bytes": 3679576,
+      "triangles": 4000,
+      "clips": {
+        "idle": "Armature|clip0|baselayer",
+        "walk": "Armature|walking_man|baselayer",
+        "run": "Armature|running|baselayer"
+      },
+      "normalized_unit": true,
+      "integration_allowed": true,
+      "lot": "MIG-006-R",
+      "provenance": "80-assets-meshy/lote-m4/runtime/unidades-r/manifest.json"
     }
-  ]
+  ],
+  "lots": [
+    "M1",
+    "M4",
+    "M4-B",
+    "MIG-006-R"
+  ],
+  "candidate_status": "parcial"
 }

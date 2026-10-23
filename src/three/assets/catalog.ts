@@ -13,6 +13,19 @@ export interface AssetDescriptor {
 }
 export type AssetCatalog = Readonly<Record<string, AssetDescriptor>>;
 
+/** MIG-006-R: only the released LOD0 is selected; released LOD1 is packaged for later opt-in.
+ * Scale, grounding and +Z front are already baked into these files. */
+export const RECOVERED_UNIT_FILES: Readonly<Record<string, string>> = {
+  farmer: 'lots/mig-006-r/farmer-lod0.glb',
+  baker: 'lots/mig-006-r/baker-lod0.glb',
+  bowman: 'lots/mig-006-r/bowman-lod0.glb',
+};
+export const RECOVERED_UNIT_CLIPS: Readonly<Record<string, string>> = {
+  idle: 'Armature|clip0|baselayer',
+  walk: 'Armature|walking_man|baselayer',
+  run: 'Armature|running|baselayer',
+};
+
 export interface AssetInstance {
   /** Skeleton is private; geometry/material/textures are shared with the cache. */
   readonly object: Object3D;

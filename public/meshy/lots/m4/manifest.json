@@ -1,0 +1,193 @@
+{
+  "source_manifests_sha256": {
+    "predios": "9968a60aa4052870b4e0ec50bbcc93a100b56d1e1533b591249a09e71ced2347",
+    "unidades": "7c85ad47ee33a340abccabd2670cecd7b657d0e43d61439f4366c1393d63421a"
+  },
+  "assets": [
+    {
+      "type": "sawmill",
+      "file": "lots/m4/sawmill.glb",
+      "sha256": "5b3e1a0c3d0f26f6a655ba673e8d0774707ecb31333579a5d751f43a565a58d2",
+      "bytes": 3803344,
+      "triangles": 13543,
+      "integration_allowed": true,
+      "source": "80-assets-meshy/lote-m4/runtime/predios/sawmill.glb",
+      "clips": {},
+      "normalized_unit": false
+    },
+    {
+      "type": "farm",
+      "file": "lots/m4/farm.glb",
+      "sha256": "f0011937d6430a0e9dceb17635829874d4b20bd22bed24d8cd745063f7c140eb",
+      "bytes": 3795892,
+      "triangles": 13004,
+      "integration_allowed": true,
+      "source": "80-assets-meshy/lote-m4/runtime/predios/farm.glb",
+      "clips": {},
+      "normalized_unit": false
+    },
+    {
+      "type": "mill",
+      "file": "lots/m4/mill.glb",
+      "sha256": "eb764a9c209c7b7e592a17841c31e3b8c66620aa096a679cf5fe48c08e2b8b35",
+      "bytes": 4334892,
+      "triangles": 13823,
+      "integration_allowed": true,
+      "source": "80-assets-meshy/lote-m4/runtime/predios/mill.glb",
+      "clips": {},
+      "normalized_unit": false
+    },
+    {
+      "type": "bakery",
+      "file": "lots/m4/bakery.glb",
+      "sha256": "9381931c6a894fb4705df5baea46b6d140af3e5ec193c5e99086c9329863a784",
+      "bytes": 3936888,
+      "triangles": 14188,
+      "integration_allowed": true,
+      "source": "80-assets-meshy/lote-m4/runtime/predios/bakery.glb",
+      "clips": {},
+      "normalized_unit": false
+    },
+    {
+      "type": "inn",
+      "file": "lots/m4/inn.glb",
+      "sha256": "4151d98d3a03957d8599084ef56a09bac1ea6df9e28eb3e24c0ded629c1f0f81",
+      "bytes": 4120964,
+      "triangles": 13650,
+      "integration_allowed": true,
+      "source": "80-assets-meshy/lote-m4/runtime/predios/inn.glb",
+      "clips": {},
+      "normalized_unit": false
+    },
+    {
+      "type": "storehouse",
+      "file": "lots/m4/storehouse.glb",
+      "sha256": "d8dbe16256fa3f35a4c0a30268c4eb1657aecf103cd2bc0cb690608a5563cc79",
+      "bytes": 4499544,
+      "triangles": 14434,
+      "integration_allowed": true,
+      "source": "80-assets-meshy/lote-m4/runtime/predios/storehouse.glb",
+      "clips": {},
+      "normalized_unit": false
+    },
+    {
+      "type": "schoolhouse",
+      "file": "lots/m4/schoolhouse.glb",
+      "sha256": "b6fa97329872827d9faf419e52085b8434c4392dd9a489269576a58523c15f4e",
+      "bytes": 4476768,
+      "triangles": 14500,
+      "integration_allowed": true,
+      "source": "80-assets-meshy/lote-m4/runtime/predios/schoolhouse.glb",
+      "clips": {},
+      "normalized_unit": false
+    },
+    {
+      "type": "woodcutters",
+      "file": "lots/m4/cabana-lenhador.glb",
+      "sha256": "c06c46d7c510d9cbffe4df5f5cfcf3ef6fa4d075a43e127912bc15848b019003",
+      "bytes": 4197772,
+      "triangles": 14407,
+      "integration_allowed": true,
+      "source": "80-assets-meshy/lote-m4/runtime/predios/cabana-lenhador.glb",
+      "clips": {},
+      "normalized_unit": false
+    },
+    {
+      "type": "fishermans",
+      "file": "lots/m4/fishermans.glb",
+      "sha256": "984fb93181ab5d19e8856828eb06eaa86e6a9d90cfa19e216df1e0df5e4e43d9",
+      "bytes": 12174192,
+      "triangles": 14234,
+      "integration_allowed": true,
+      "source": "80-assets-meshy/lote-m4/runtime/predios/fishermans.glb",
+      "clips": {},
+      "normalized_unit": false
+    },
+    {
+      "type": "barracks",
+      "file": "lots/m4/barracks.glb",
+      "sha256": "f748f83865426349c3bd8120352afe538ff0d85770dd68aa800cc6c03494fe6a",
+      "bytes": 3997264,
+      "triangles": 13486,
+      "integration_allowed": true,
+      "source": "80-assets-meshy/lote-m4/runtime/predios/barracks.glb",
+      "clips": {},
+      "normalized_unit": false
+    },
+    {
+      "type": "rock",
+      "file": "lots/m4/rock.glb",
+      "sha256": "fd090248f817b08df368dc9a5571be8af50d8e00f87f568dd1c18a9ad4dcd0f2",
+      "bytes": 2434604,
+      "triangles": 3390,
+      "integration_allowed": true,
+      "source": "80-assets-meshy/lote-m4/runtime/predios/rock.glb",
+      "clips": {},
+      "normalized_unit": false
+    },
+    {
+      "type": "carpenter",
+      "file": "lots/m4/carpenter-lod0.glb",
+      "sha256": "d28fd1a9b81684be6ad7f34090619000955b87cadcc11dfda75906e18311142d",
+      "bytes": 4155984,
+      "triangles": 8384,
+      "integration_allowed": true,
+      "source": "80-assets-meshy/lote-m4/runtime/unidades/carpenter-lod0.glb",
+      "clips": {
+        "idle": "Armature|clip0|baselayer",
+        "walk": "Armature|walking_man|baselayer",
+        "run": "Armature|running|baselayer"
+      },
+      "normalized_unit": true
+    },
+    {
+      "type": "militia",
+      "file": "lots/m4/militia-lod0.glb",
+      "sha256": "aa84a4d3039020d3ea2335be5edc370fc35cb186e4cfa73af4ed43b286650f70",
+      "bytes": 4061764,
+      "triangles": 8290,
+      "integration_allowed": true,
+      "source": "80-assets-meshy/lote-m4/runtime/unidades/militia-lod0.glb",
+      "clips": {
+        "idle": "Armature|clip0|baselayer",
+        "walk": "Armature|walking_man|baselayer",
+        "run": "Armature|running|baselayer"
+      },
+      "normalized_unit": true
+    }
+  ],
+  "pending": [
+    {
+      "id": "farmer",
+      "reason": "Rig-fonte: perda de pega e perna afundada."
+    },
+    {
+      "id": "baker",
+      "reason": "Rig-fonte: pá sai da mão/dobra."
+    },
+    {
+      "id": "bowman",
+      "reason": "Rig-fonte: arco deformado e projeções triangulares."
+    },
+    {
+      "id": "laborer",
+      "reason": "Derivado estático retido por artefatos/pose lateral."
+    },
+    {
+      "id": "palmeira-palm2",
+      "reason": "Retida por perda de copa; espécie não substituída por palmeira genérica."
+    },
+    {
+      "id": "rock-lod1",
+      "reason": "Retido por perda grosseira de forma; usa LOD0."
+    },
+    {
+      "id": "unit-lod2",
+      "reason": "Todos retidos por perdas visuais adicionais."
+    },
+    {
+      "id": "work-combat-death",
+      "reason": "Clips não disponíveis; walk/run não os substituem."
+    }
+  ]
+}
