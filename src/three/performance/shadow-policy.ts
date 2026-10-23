@@ -10,6 +10,7 @@ import type { DirectionalLight, WebGLRenderer } from 'three';
 export interface ShadowPolicyOptions {
   readonly interval?: number;
   readonly maxCasters?: number;
+  readonly maxShadowTriangles?: number;
   readonly enabled?: boolean;
 }
 
@@ -20,13 +21,15 @@ export interface ShadowPolicyStats {
   readonly frames: number;
   readonly updates: number;
   readonly casters: number;
+  readonly maxShadowTriangles: number;
+  readonly triangles: number;
 }
 
 export interface ShadowPolicy {
   /** Start a frame: resets the caster budget. */
   begin(): void;
   /** Ask to cast a shadow for unit `id` (already filtered by visibility/onscreen). Respects the budget. */
-  requestCaster(id: string): boolean;
+  requestCaster(id: string, triangles?: number): boolean;
   /** Decide whether the shadow map is re-rendered THIS frame. Call right before renderer.render. */
   commit(): boolean;
   /** Whether the frame being prepared will refresh the shadow map (valid after commit). */
@@ -40,18 +43,23 @@ export function createShadowPolicy(renderer: WebGLRenderer, light: DirectionalLi
   const enabled = options.enabled ?? true;
   const interval = Math.max(1, Math.floor(options.interval ?? 2));
   const maxCasters = Math.max(0, Math.floor(options.maxCasters ?? 32));
+  const maxShadowTriangles = Math.max(0, Math.floor(options.maxShadowTriangles ?? 200_000));
+  let triangles = 0;
   const previousAuto = renderer.shadowMap.autoUpdate;
   if (enabled) renderer.shadowMap.autoUpdate = false;
-  let casters: string[] = [], lastCasters = '', lastLight = '', sinceUpdate = Infinity, dirty = true;
+  const casters: string[] = [];
+  let lastCasters = '', lastLight = '', sinceUpdate = Infinity, dirty = true;
   let frames = 0, updates = 0, updating = true;
   function lightKey(): string {
     const p = light.position, t = light.target.position;
     return `${p.x},${p.y},${p.z}|${t.x},${t.y},${t.z}`;
   }
   return {
-    begin() { casters = []; },
-    requestCaster(id) {
-      if (casters.length >= maxCasters) return false;
+    begin() { casters.length = 0; triangles = 0; },
+    requestCaster(id, cost = 0) {
+      if (casters.includes(id)) return true;
+      if (!Number.isFinite(cost) || cost < 0 || casters.length >= maxCasters || triangles + cost > maxShadowTriangles) return false;
+      triangles += cost;
       casters.push(id);
       return true;
     },
@@ -67,7 +75,7 @@ export function createShadowPolicy(renderer: WebGLRenderer, light: DirectionalLi
     },
     get updating() { return updating; },
     invalidate() { dirty = true; },
-    stats: () => ({ enabled, interval, maxCasters, frames, updates, casters: casters.length }),
+    stats: () => ({ enabled, interval, maxCasters, frames, updates, casters: casters.length, maxShadowTriangles, triangles }),
     dispose() { renderer.shadowMap.autoUpdate = previousAuto; },
   };
 }

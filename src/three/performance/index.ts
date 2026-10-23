@@ -1,4 +1,5 @@
 import * as T from 'three';
+import { createUnitShadowCache } from './unit-shadow-cache';
 import { createShadowPolicy } from './shadow-policy';
 import type { ShadowPolicy, ShadowPolicyStats } from './shadow-policy';
 import { createInstanceCulling, vegetationAssetBatches } from './instance-culling';
@@ -27,6 +28,7 @@ export function performanceModeFrom(search: string): PerformanceMode {
 export interface RenderPerformanceStats {
   readonly mode: PerformanceMode;
   readonly shadow: ShadowPolicyStats;
+  readonly unitShadowCache: { readonly scans: number; readonly writes: number };
   readonly culling: InstanceCullingStats;
   readonly memory: { readonly geometries: number; readonly textures: number; readonly programs: number };
 }
@@ -39,6 +41,9 @@ export interface RenderPerformance {
   begin(): void;
   /** Ask whether unit `id` (visible and on screen) may cast a shadow this frame (≤ maxCasters). */
   requestCaster(id: string): boolean;
+  /** Stable order comes from the unit map; only visible onscreen units compete. */
+  setUnitCaster(id: string, root: T.Object3D, eligible: boolean): void;
+  releaseUnit(root: T.Object3D): void;
   /** Right before renderer.render: decide shadow refresh, then cull instances for this frame. */
   beforeRender(camera: T.Camera): void;
   /** Presentation changed (sync/reset/load): the next frame refreshes the shadow map. */
@@ -53,6 +58,7 @@ export interface RenderPerformanceOptions {
   readonly light: T.DirectionalLight;
   readonly mode?: PerformanceMode;
   readonly maxCasters?: number;
+  readonly maxShadowTriangles?: number;
 }
 
 declare global { interface Window { __migPerf?: () => RenderPerformanceStats } }
@@ -60,7 +66,8 @@ declare global { interface Window { __migPerf?: () => RenderPerformanceStats } }
 export function createRenderPerformance(options: RenderPerformanceOptions): RenderPerformance {
   const { renderer, scene, light } = options;
   const mode = options.mode ?? performanceModeFrom(typeof location === 'undefined' ? '' : location.search);
-  const shadow = createShadowPolicy(renderer, light, { enabled: mode.shadow, interval: mode.shadowInterval, maxCasters: options.maxCasters ?? 32 });
+  const shadow = createShadowPolicy(renderer, light, { enabled: mode.shadow, interval: mode.shadowInterval, maxCasters: options.maxCasters ?? 32, maxShadowTriangles: mode.shadow ? (options.maxShadowTriangles ?? 200_000) : Number.MAX_SAFE_INTEGER });
+  const unitShadows = createUnitShadowCache();
   const culling = createInstanceCulling(vegetationAssetBatches(scene), mode.cull);
   function lightFrustum(): T.Frustum {
     light.updateMatrixWorld(); light.target.updateMatrixWorld();
@@ -71,12 +78,14 @@ export function createRenderPerformance(options: RenderPerformanceOptions): Rend
     mode, shadow, culling,
     begin: () => shadow.begin(),
     requestCaster: id => shadow.requestCaster(id),
+    setUnitCaster(id, root, eligible) { unitShadows.set(root, eligible && shadow.requestCaster(id, unitShadows.triangles(root))); },
+    releaseUnit(root) { unitShadows.forget(root); },
     beforeRender(camera) {
       const updating = shadow.commit();
       if (mode.cull) culling.apply(camera, updating && light.castShadow ? lightFrustum() : null);
     },
     invalidate: () => shadow.invalidate(),
-    stats: () => ({ mode, shadow: shadow.stats(), culling: culling.stats(), memory: { geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures, programs: renderer.info.programs?.length ?? 0 } }),
+    stats: () => ({ mode, shadow: shadow.stats(), unitShadowCache: unitShadows.stats(), culling: culling.stats(), memory: { geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures, programs: renderer.info.programs?.length ?? 0 } }),
     dispose() { culling.restore(); shadow.dispose(); if (typeof window !== 'undefined' && window.__migPerf === perf.stats) delete window.__migPerf; },
   };
   if (typeof window !== 'undefined') window.__migPerf = perf.stats;
