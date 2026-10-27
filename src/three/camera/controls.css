@@ -33,7 +33,7 @@
 }
 .three-camera-controls button:disabled { opacity: .45; cursor: not-allowed; }
 .three-camera-controls output {
-  min-width: 4ch;
+  min-width: 11ch;
   text-align: center;
   font-variant-numeric: tabular-nums;
 }

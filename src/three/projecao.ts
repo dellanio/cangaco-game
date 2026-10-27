@@ -1,15 +1,22 @@
 import { OrthographicCamera, Plane, Raycaster, Vector2, Vector3 } from 'three';
-import { clampYaw } from './camera/yaw';
-export function cameraDoGrid(w:number,h:number,centro:{gx:number;gy:number},zoom:number,yaw=0):OrthographicCamera {
- const c=new OrthographicCamera(-w/128,w/128,h/128,-h/128,0.1,400);
- const radians=clampYaw(yaw)*Math.PI/180;
- // Keep the exact original position at yaw zero (no preset/scale/pitch drift).
- c.position.set(centro.gx+42*Math.sin(radians),70,centro.gy+42*Math.cos(radians)); c.lookAt(centro.gx,0,centro.gy);
+import { clampYaw, clampElevation, DEFAULT_ELEVATION } from './camera/yaw';
+export function cameraDoGrid(w:number,h:number,centro:{gx:number;gy:number},zoom:number,yaw=0,elevacao=DEFAULT_ELEVATION):OrthographicCamera {
+ const elevation=clampElevation(elevacao);
+ // Orthographic rays can start behind the pivot at grazing angles; cover the full footprint.
+ const c=new OrthographicCamera(-w/128,w/128,h/128,-h/128,elevation===DEFAULT_ELEVATION?0.1:-400,400);
+ const radians=clampYaw(yaw)*Math.PI/180, pitch=elevation*Math.PI/180, radius=Math.hypot(70,42);
+ // Avoid trig rounding drift at the canonical elevation, including after reset.
+ const horizontal=elevation===DEFAULT_ELEVATION?42:radius*Math.cos(pitch);
+ const vertical=elevation===DEFAULT_ELEVATION?70:radius*Math.sin(pitch);
+ c.position.set(centro.gx+horizontal*Math.sin(radians),vertical,centro.gy+horizontal*Math.cos(radians)); c.lookAt(centro.gx,0,centro.gy);
  c.zoom=zoom;c.updateProjectionMatrix();c.updateMatrixWorld();return c;
 }
 const plano=new Plane(new Vector3(0,1,0),0);
 export function pontoDoCanvas(c:OrthographicCamera,x:number,y:number,w:number,h:number):{gx:number;gy:number}{
- const r=new Raycaster();r.setFromCamera(new Vector2(x/w*2-1,1-y/h*2),c);
+ const ndc=new Vector2(x/w*2-1,1-y/h*2),r=new Raycaster();r.setFromCamera(ndc,c);
+ // Raycaster starts on the camera plane, not the orthographic near plane.
+ // A negative near includes visible ground behind that plane at low elevation/large viewports.
+ r.ray.origin.set(ndc.x,ndc.y,-1).unproject(c);
  const p=r.ray.intersectPlane(plano,new Vector3());
  if(p===null)throw new Error('camera sem intersecao com grid Y=0');return {gx:p.x,gy:p.z};
 }

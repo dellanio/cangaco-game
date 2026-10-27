@@ -1,12 +1,13 @@
 import './controls.css';
 
-import { YAW_LIMIT, YAW_STEP, clampYaw } from './yaw';
+import { YAW_STEP, clampYaw, clampElevation, DEFAULT_ELEVATION } from './yaw';
 
 /** Local presentation controls: native buttons, no window keyboard shortcuts. */
-export function mountCameraControls(onChange: (yaw: number) => void) {
-  let yaw = 0;
+export function mountCameraControls(onChange: (yaw: number, elevation: number) => void) {
+  let yaw = 0, elevation = DEFAULT_ELEVATION;
   const root = document.createElement('div');
   root.className = 'three-camera-controls';
+  root.title = 'Botão do meio + arrastar: girar a câmera';
   root.setAttribute('role', 'group');
   root.setAttribute('aria-label', 'Orientação da câmera');
   const button = (label: string, symbol: string, action: () => void) => {
@@ -19,9 +20,9 @@ export function mountCameraControls(onChange: (yaw: number) => void) {
     root.append(node);
     return node;
   };
-  const left = button('Girar esquerda', '↶', () => setYaw(yaw - YAW_STEP));
-  button('Voltar à câmera original', '↺', () => setYaw(0));
-  const right = button('Girar direita', '↷', () => setYaw(yaw + YAW_STEP));
+  button('Girar esquerda', '↶', () => setYaw(yaw - YAW_STEP));
+  button('Voltar à câmera original', '↺', reset);
+  button('Girar direita', '↷', () => setYaw(yaw + YAW_STEP));
   const angle = document.createElement('output');
   angle.setAttribute('aria-live', 'polite');
   angle.setAttribute('aria-label', 'Ângulo da câmera');
@@ -32,22 +33,23 @@ export function mountCameraControls(onChange: (yaw: number) => void) {
     root.addEventListener(name, event => event.stopPropagation());
   }
   function update() {
-    left.disabled = yaw === -YAW_LIMIT;
-    right.disabled = yaw === YAW_LIMIT;
-    angle.value = `${yaw > 0 ? '+' : ''}${yaw}°`;
+    angle.value = `${yaw > 0 ? '+' : ''}${Math.round(yaw)}° · ${Math.round(elevation)}°`;
     root.dataset.yaw = String(yaw);
+    root.dataset.elevation = String(elevation);
   }
-  function setYaw(value: number) {
-    const next = clampYaw(value);
-    if (next === yaw) return;
-    yaw = next;
+  function setOrientation(value: number, pitch: number) {
+    const next = clampYaw(value), nextElevation = clampElevation(pitch);
+    if (next === yaw && nextElevation === elevation) return;
+    yaw = next; elevation = nextElevation;
     update();
-    onChange(yaw);
+    onChange(yaw, elevation);
   }
+  function setYaw(value: number) { setOrientation(value, elevation); }
+  function reset() { setOrientation(0, DEFAULT_ELEVATION); }
   update();
   document.body.append(root);
   return {
-    setYaw,
+    setYaw, setOrientation, reset,
     position(rect: DOMRect) {
       root.style.top = `${rect.top}px`;
       root.style.right = `${Math.max(0, window.innerWidth - rect.right)}px`;

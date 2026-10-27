@@ -15,6 +15,9 @@ import type { RelogioVisivel } from '../render/debug';
 import { proximoNivel } from '../render/zoom';
 import { cameraDoGrid, pontoDoCanvas, projetarTile, vistaDoGrid } from './projecao';
 import { mountCameraControls } from './camera/controls';
+import { DEFAULT_ELEVATION } from './camera/yaw';
+import { mountOrbit } from './camera/orbit';
+import { fitOrbitShadow } from './camera/shadow';
 import { mountSelectionBox, screenPoint, screenBox } from './camera/selection';
 import './debug';
 import { normalizarModelo } from './modelo';
@@ -47,7 +50,7 @@ export function iniciarJogo(ferramenta:Ferramenta,entrada:EntradaDoMapa,relogio:
  const renderer=new T.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
  renderer.info.autoReset=false;renderer.setClearColor(0x191915);pai.append(renderer.domElement);renderer.domElement.style.display='block';
  const scene=new T.Scene(), centro={gx:centroDaVilaInicial.gx,gy:centroDaVilaInicial.gy};
- let yaw=0,zoom=mapa.zoom.inicial,w=1,h=1,camera=cameraDoGrid(w,h,centro,zoom);
+ let yaw=0,elevation=DEFAULT_ELEVATION,orbitActive=false,zoom=mapa.zoom.inicial,w=1,h=1,camera=cameraDoGrid(w,h,centro,zoom);
  const light=new T.DirectionalLight(0xffffff,3);light.position.set(centro.gx,30,centro.gy+16);light.target.position.set(centro.gx,0,centro.gy);scene.add(light,light.target);
  light.castShadow=true;light.shadow.mapSize.set(1024,1024);light.shadow.camera.left=-20;light.shadow.camera.right=20;light.shadow.camera.top=20;light.shadow.camera.bottom=-20;light.shadow.camera.far=100;light.shadow.bias=-0.001;
  const runtimePerf=createRenderPerformance({renderer,scene,light,maxCasters:32});
@@ -69,13 +72,13 @@ export function iniciarJogo(ferramenta:Ferramenta,entrada:EntradaDoMapa,relogio:
  let current:GameState|null=null,mouse:{gx:number;gy:number}|null=null,previous=0,destinationUntil=0;
  let pointer:{clientX:number;clientY:number}|null=null,disposed=false,frameId=0;
  const selectionBox=mountSelectionBox(labels);
- const cameraControls=mountCameraControls(value=>{yaw=value;resetCamera();cancelPointer();});
+ const cameraControls=mountCameraControls((value,pitch)=>{yaw=value;elevation=pitch;resetCamera();if(!orbitActive)cancelPointer();});
  function screenUnits(){return [...units].filter(([id])=>mask.allows({kind:'unit',id})).map(([id,v])=>[id,screenPoint(camera,{x:v.obj.position.x*64,y:v.obj.position.z*64},w,h)] as const);}
  perf.cabeca=(id:string)=>{const v=units.get(id);if(!v||!mask.allows({kind:'unit',id}))return null;const p=v.obj.position.clone();p.y+=0.7;p.project(camera);const r=canvas.getBoundingClientRect();return{x:r.left+(p.x+1)*w/2,y:r.top+(1-p.y)*h/2};};
  function resetCamera(){
   // Limit the centre, not a yaw-dependent AABB inset: every map edge remains reachable.
   centro.gx=Math.max(0,Math.min(centro.gx,mapa.largura));centro.gy=Math.max(0,Math.min(centro.gy,mapa.altura));
-  camera=cameraDoGrid(w,h,centro,zoom,yaw);light.position.set(centro.gx,30,centro.gy+16);light.target.position.set(centro.gx,0,centro.gy);runtimePerf.invalidate();
+  camera=cameraDoGrid(w,h,centro,zoom,yaw,elevation);light.position.set(centro.gx,30,centro.gy+16);light.target.position.set(centro.gx,0,centro.gy);fitOrbitShadow(light,camera,w,h,elevation);runtimePerf.invalidate();
  }
  function resize(){w=Math.max(1,pai.clientWidth);h=Math.max(1,pai.clientHeight);renderer.setSize(w,h);const r=renderer.domElement.getBoundingClientRect();labels.style.left=`${r.left}px`;labels.style.top=`${r.top}px`;labels.style.width=`${r.width}px`;labels.style.height=`${r.height}px`;cameraControls.position(r);resetCamera();}const observer=new ResizeObserver(resize);observer.observe(pai);resize();
  const canvas=renderer.domElement;
@@ -88,16 +91,17 @@ export function iniciarJogo(ferramenta:Ferramenta,entrada:EntradaDoMapa,relogio:
  const controller=new AbortController(),events={signal:controller.signal};
  function inside(p:{gx:number;gy:number}){return p.gx>=0&&p.gy>=0&&p.gx<mapa.largura&&p.gy<mapa.altura;}
  function cancelPointer(){pan=null;pointer=null;mouse=null;debug.tileSobMouse=null;entrada.aoSairDoMapa();}
- function refreshPointer(){if(!pointer){mouse=null;return;}const r=canvas.getBoundingClientRect();if(pointer.clientX<r.left||pointer.clientX>=r.right||pointer.clientY<r.top||pointer.clientY>=r.bottom){cancelPointer();return;}const p=hit(pointer);mouse=inside(p)&&!pan?tile(p):null;debug.tileSobMouse=mouse;}
+ function refreshPointer(){if(orbitActive)return;if(!pointer){mouse=null;return;}const r=canvas.getBoundingClientRect();if(pointer.clientX<r.left||pointer.clientX>=r.right||pointer.clientY<r.top||pointer.clientY>=r.bottom){cancelPointer();return;}const p=hit(pointer);mouse=inside(p)&&!pan?tile(p):null;debug.tileSobMouse=mouse;}
+ const orbit=mountOrbit(canvas,{signal:controller.signal,start(){cancelPointer();orbitActive=true;},move(dx,dy){cameraControls.setOrientation(yaw+dx,elevation+dy);},end(){orbitActive=false;cancelPointer();}});
  canvas.addEventListener('contextmenu',e=>e.preventDefault(),events);
- canvas.addEventListener('pointerdown',e=>{pointer={clientX:e.clientX,clientY:e.clientY};const p=hit(e);if(navegacao.espacoApertado||e.button===1){pan={x:e.clientX,y:e.clientY};entrada.aoSairDoMapa();return;}if(!inside(p))return;if(e.button===2)entrada.aoClicarDireito(tile(p),point(p));else if(e.button===0)entrada.aoClicar(tile(p),point(p),e.shiftKey);},events);
- canvas.addEventListener('pointermove',e=>{pointer={clientX:e.clientX,clientY:e.clientY};const p=hit(e);if(pan){const before=hit(e);const r=canvas.getBoundingClientRect(),after=pontoDoCanvas(camera,pan.x-r.left,pan.y-r.top,w,h);centro.gx+=after.gx-before.gx;centro.gy+=after.gy-before.gy;pan={x:e.clientX,y:e.clientY};resetCamera();}else if(!inside(p))entrada.aoSairDoMapa();else if(e.buttons&1)entrada.aoArrastar(tile(p),point(p));refreshPointer();},events);
- canvas.addEventListener('pointerup',e=>{pointer={clientX:e.clientX,clientY:e.clientY};const p=hit(e);if(pan){pan=null;refreshPointer();return;}if(!inside(p)){cancelPointer();return;}if(e.button===2)entrada.aoSoltarDireito(point(p));else if(e.button===0)entrada.aoSoltar(tile(p),point(p));},events);
- canvas.addEventListener('pointerleave',cancelPointer,events);
+ canvas.addEventListener('pointerdown',e=>{if(orbitActive||e.button===1)return;pointer={clientX:e.clientX,clientY:e.clientY};const p=hit(e);if(navegacao.espacoApertado){pan={x:e.clientX,y:e.clientY};entrada.aoSairDoMapa();return;}if(!inside(p))return;if(e.button===2)entrada.aoClicarDireito(tile(p),point(p));else if(e.button===0)entrada.aoClicar(tile(p),point(p),e.shiftKey);},events);
+ canvas.addEventListener('pointermove',e=>{if(orbitActive)return;pointer={clientX:e.clientX,clientY:e.clientY};const p=hit(e);if(pan){const before=hit(e);const r=canvas.getBoundingClientRect(),after=pontoDoCanvas(camera,pan.x-r.left,pan.y-r.top,w,h);centro.gx+=after.gx-before.gx;centro.gy+=after.gy-before.gy;pan={x:e.clientX,y:e.clientY};resetCamera();}else if(!inside(p))entrada.aoSairDoMapa();else if(e.buttons&1)entrada.aoArrastar(tile(p),point(p));refreshPointer();},events);
+ canvas.addEventListener('pointerup',e=>{if(orbitActive||e.button===1)return;pointer={clientX:e.clientX,clientY:e.clientY};const p=hit(e);if(pan){pan=null;refreshPointer();return;}if(!inside(p)){cancelPointer();return;}if(e.button===2)entrada.aoSoltarDireito(point(p));else if(e.button===0)entrada.aoSoltar(tile(p),point(p));},events);
+ canvas.addEventListener('pointerleave',()=>{if(!orbitActive)cancelPointer();},events);
  canvas.addEventListener('pointercancel',cancelPointer,events);
  window.addEventListener('blur',cancelPointer,events);
  document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelPointer();},events);
- canvas.addEventListener('wheel',e=>{e.preventDefault();pointer={clientX:e.clientX,clientY:e.clientY};const a=hit(e);zoom=proximoNivel(mapa.zoom.niveis,zoom,e.deltaY<0?1:-1);resetCamera();const b=hit(e);centro.gx+=a.gx-b.gx;centro.gy+=a.gy-b.gy;resetCamera();refreshPointer();},{passive:false,...events});
+ canvas.addEventListener('wheel',e=>{e.preventDefault();if(orbitActive)return;pointer={clientX:e.clientX,clientY:e.clientY};const a=hit(e);zoom=proximoNivel(mapa.zoom.niveis,zoom,e.deltaY<0?1:-1);resetCamera();const b=hit(e);centro.gx+=a.gx-b.gx;centro.gy+=a.gy-b.gy;resetCamera();refreshPointer();},{passive:false,...events});
  debug.fixarCamera=scroll=>{const v=view();centro.gx=((scroll.scrollX??v.x)+v.width/2)/64;centro.gy=((scroll.scrollY??v.y)+v.height/2)/64;resetCamera();};
  function view(){return vistaDoGrid(camera,w,h);}
  function label(text:string){const e=document.createElement('div');e.textContent=text;e.style.cssText='position:absolute;color:#fff0d0;background:#29261dd9;font:10px sans-serif;white-space:nowrap;transform:translate(-50%,-100%);padding:1px 3px';labels.append(e);return e;}
@@ -133,7 +137,7 @@ export function iniciarJogo(ferramenta:Ferramenta,entrada:EntradaDoMapa,relogio:
  // Diagnostic channel never publishes units the mask hides.
  perf.guerra=()=>{const c=combat.snapshot();return{combate:{...c,units:c.units.filter(u=>'id' in u&&typeof u.id==='string'&&mask.allows({kind:'unit',id:u.id}))},projeteis:projectiles.snapshot(),mortes:deaths.snapshot(),clima:weather.snapshot(),vegetacao:vegetation.stats()};};
  // Order: ground → fog → village (M2) → resources → war → extra → weather (global, unmasked, always last).
- for(const layer of [terrainLayer,fogLayer,createRoadsFieldsLayer(deps,{tool:ferramenta,entry:entrada,hover:()=>mouse}),createConstructionLayer(deps,{tool:ferramenta,hover:()=>mouse,selectedBuilding}),createEconomyLayer(deps),createCargoLayer(deps),vegetation,combat,projectiles,deaths,...(createLayers?.(deps)??[]),weather])registrarCamada(layer);
+ for(const layer of [terrainLayer,fogLayer,createRoadsFieldsLayer(deps,{tool:ferramenta,entry:{trecho:()=>orbitActive?null:entrada.trecho()},hover:()=>mouse}),createConstructionLayer(deps,{tool:ferramenta,hover:()=>mouse,selectedBuilding}),createEconomyLayer(deps),createCargoLayer(deps),vegetation,combat,projectiles,deaths,...(createLayers?.(deps)??[]),weather])registrarCamada(layer);
  // Each animated type uses its OWN walk scene/clip; no cross-model retargeting.
  const ready=Promise.all(Object.keys(files).map(async tipo=>{try{await assets.load(tipo);}catch(e){perf.erros.push(`${tipo}: ${String(e)}`);}})).then(()=>{if(disposed)return;for(const v of units.values())remove(v);units.clear();for(const v of buildings.values())remove(v);buildings.clear();if(current){updateVisuals(current);vegetation.sync(null,current);}debug.pronto=true;aoCarregar?.(1);});
  ready.catch(e=>{console.error('MIG assets',e);});
@@ -151,8 +155,8 @@ export function iniciarJogo(ferramenta:Ferramenta,entrada:EntradaDoMapa,relogio:
   for(const id of s.unidades.ordem){const u=s.unidades.porId[id]!;if(!units.has(id))units.set(id,make(u.tipo,true));const p=posicaoDaUnidade(s,u);memory.observar(id,s.tick,p);}
  }
  function placeLabel(v:Visual){if(!v.label)return;const p=v.obj.position.clone();p.y+=1.1;p.project(camera);v.label.hidden=!v.obj.visible||Math.abs(p.x)>1||Math.abs(p.y)>1;v.label.style.left=`${(p.x+1)*w/2}px`;v.label.style.top=`${(1-p.y)*h/2}px`;}
- function frame(now:number){if(disposed)return;const start=performance.now(),dt=previous?Math.min(now-previous,100):0;previous=now;const move=navegacao.avancar(dt);if(move.dx||move.dy){const a=pontoDoCanvas(camera,w/2,h/2,w,h),b=pontoDoCanvas(camera,w/2+move.dx,h/2+move.dy,w,h);centro.gx+=b.gx-a.gx;centro.gy+=b.gy-a.gy;resetCamera();}refreshPointer();
-  selectionBox.draw(camera,entrada.caixa(),w,h);runtimePerf.begin();
+ function frame(now:number){if(disposed)return;const start=performance.now(),dt=previous?Math.min(now-previous,100):0;previous=now;const move=navegacao.avancar(dt);if(!orbitActive&&(move.dx||move.dy)){const a=pontoDoCanvas(camera,w/2,h/2,w,h),b=pontoDoCanvas(camera,w/2+move.dx,h/2+move.dy,w,h);centro.gx+=b.gx-a.gx;centro.gy+=b.gy-a.gy;resetCamera();}refreshPointer();
+  selectionBox.draw(camera,orbitActive?null:entrada.caixa(),w,h);runtimePerf.begin();
   if(current){for(const [id,v]of units){const u=current.unidades.porId[id];if(!u)continue;const p=posicaoDaUnidade(current,u),a=memory.observar(id,current.tick,p),q=interpolarPosicao(a,p,relogio.alfa(),1),offset=deslocamentoDaUnidade(id,1,1);v.obj.position.set(q.gx+0.5+offset.x,0,q.gy+0.5+offset.y);v.obj.visible=mask.allows({kind:'unit',id});const path=u.fsmData.caminho?.[0];if(path)v.obj.rotation.y=Math.atan2(path.gx-u.gx,path.gy-u.gy);if(v.action){if(v.idle){const active=path?v.action:v.idle,inactive=path?v.idle:v.action;inactive.stop();active.play();active.paused=!path;if(!path)active.time=0;}else{v.action.paused=!path;if(!path)v.action.time=0;}}
     const screen=projetarTile(camera,{gx:v.obj.position.x-0.5,gy:v.obj.position.z-0.5},w,h);const onscreen=screen.x>-64&&screen.x<w+64&&screen.y>-64&&screen.y<h+64;
     v.animationMs+=relogio.pausado?0:dt;
@@ -171,9 +175,9 @@ export function iniciarJogo(ferramenta:Ferramenta,entrada:EntradaDoMapa,relogio:
   runtimePerf.beforeRender(camera);renderer.info.reset();renderer.render(scene,camera);perf.calls=renderer.info.render.calls;perf.triangles=renderer.info.render.triangles;perf.frames++;perf.frameMs.push(performance.now()-start);if(perf.frameMs.length>1200)perf.frameMs.shift();
   const v=view();debug.camera={scrollX:v.x,scrollY:v.y,zoom};debug.selecaoMilitar=[...selecao.ids];frameId=requestAnimationFrame(frame);
  }frameId=requestAnimationFrame(frame);
- function reiniciarApresentacao(){for(const id of units.keys())memory.esquecer(id);for(const v of units.values())remove(v);units.clear();for(const v of buildings.values())remove(v);buildings.clear();selectionBox.draw(camera,null,w,h);marker.visible=false;destinationUntil=0;cancelPointer();current=null;mask.reset();for(const layer of layers)layer.reset();runtimePerf.invalidate();}
+ function reiniciarApresentacao(){for(const id of units.keys())memory.esquecer(id);for(const v of units.values())remove(v);units.clear();for(const v of buildings.values())remove(v);buildings.clear();selectionBox.draw(camera,null,w,h);marker.visible=false;destinationUntil=0;orbit.cancel();cancelPointer();current=null;mask.reset();for(const layer of layers)layer.reset();runtimePerf.invalidate();}
  function dispose(){if(disposed)return;disposed=true;cancelAnimationFrame(frameId);controller.abort();observer.disconnect();reiniciarApresentacao();for(const layer of layers)layer.dispose();layers.clear();mask.dispose();box.dispose();areia.dispose();marker.geometry.dispose();marker.material.dispose();runtimePerf.dispose();assets.dispose();renderer.dispose();cameraControls.dispose();selectionBox.dispose();labels.remove();canvas.remove();}
- return {atualizar:update,reiniciarApresentacao,registrarCamada,dispose,resetarOrientacao(){cameraControls.setYaw(0);},unidadesNoPonto(p:{x:number;y:number}){
+ return {atualizar:update,reiniciarApresentacao,registrarCamada,dispose,resetarOrientacao(){orbit.cancel();cameraControls.reset();},unidadesNoPonto(p:{x:number;y:number}){
   const screen=new T.Vector3(p.x/64,0,p.y/64).project(camera),ray=new T.Raycaster();ray.setFromCamera(new T.Vector2(screen.x,screen.y),camera);
   const roots=new Map([...units].filter(([,v])=>v.obj.visible).map(([id,v])=>[v.obj,id] as const)),ids:string[]=[];
   for(const hit of ray.intersectObjects([...roots.keys()],true)){let obj=hit.object;while(obj.parent&&!roots.has(obj))obj=obj.parent;const id=roots.get(obj);if(id&&!ids.includes(id))ids.push(id);}
