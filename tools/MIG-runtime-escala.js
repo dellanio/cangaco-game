@@ -333,7 +333,8 @@ async function esperarServidor(url, timeoutMs) {
     const semDeformacao = medicoes.filter(m => !m.poseAplicada);
     const comDivergencia = medicoes.filter(m => m.pontoCego.razaoVerdadeSobreInstrumentoAntigo !== 1);
     const comCaixaDiferente = medicoes.filter(m => m.pontoCego.caixaPrePosDiferente);
-    const cacheEscondiaDeformacao = medicoes.filter(m => m.leituraComCacheU !== m.alturaPoseU);
+    const cacheDivergente = medicoes.filter(m => m.leituraComCacheU !== m.alturaPoseU);
+    const cacheDivergenteReal = medicoes.filter(m => m.pontoCego.erroRelativoDoInstrumentoAntigo > 1e-6);
 
     const relatorio = {
       _doc: 'WP-010: altura em mundo medida no runtime do alvo (95-migracao-threejs). Metodo: MALHA DEFORMADA (o cache de boundingBox do SkinnedMesh e invalidado antes de cada remedida — o three 0.180 nunca invalida), sobre os caminhos reais de game.ts:111, pose de parada de game.ts:113 (idle em t=0), um contexto de navegador por GLB, sem WebGLRenderer.',
@@ -385,7 +386,8 @@ async function esperarServidor(url, timeoutMs) {
         itensComDeformacaoPossivel: comPose.map(m => m.tipo),
         itensComCaixaPrePosDiferente: comCaixaDiferente.map(m => m.tipo),
         itensSemDeformacaoPossivel: semDeformacao.map(m => m.tipo),
-        itensEmQueOCacheEscondiaADeformacao: cacheEscondiaDeformacao.map(m => m.tipo),
+        itensEmQueALeituraEmCacheDivergente: cacheDivergente.map(m => m.tipo),
+        itensComDivergenciaAcimaDoRuido: cacheDivergenteReal.map(m => m.tipo),
         nota: 'A caixa de bind e a caixa posada so diferem onde a POSE de fato deforma a caixa — e o que o instrumento anterior nao via, porque lia a mesma caixa em cache nas duas leituras. Onde nao ha deformacao (sem esqueleto e sem clip) a igualdade e o resultado correto, nao assinatura de cache.',
       },
       medicoes,
@@ -408,6 +410,8 @@ async function esperarServidor(url, timeoutMs) {
       + `(${relatorio.pontoCego.itensComDeformacaoPossivel.length} itens com deformacao possivel)`);
     console.log(`itens com caixa diferente: ${relatorio.pontoCego.itensComCaixaPrePosDiferente.join(', ') || '(nenhum)'}`);
     console.log(`itens sem deformacao possivel: ${relatorio.pontoCego.itensSemDeformacaoPossivel.join(', ') || '(nenhum)'}`);
+    console.log(`divergencia real da leitura em cache (acima do ruido de 1e-6): `
+      + (cacheDivergenteReal.map(m => `${m.tipo} ${m.leituraComCacheU.toFixed(4)}u -> ${m.alturaPoseU.toFixed(4)}u`).join(' | ') || '(nenhuma)'));
     console.log(`JSON (dono): ${ARTEFATO}`);
     console.log(`JSON (ponteiro): ${PONTEIRO}`);
   } finally {

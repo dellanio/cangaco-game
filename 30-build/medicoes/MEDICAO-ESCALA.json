@@ -1,8 +1,8 @@
 {
   "_doc": "WP-010: altura em mundo medida no runtime do alvo (95-migracao-threejs). Metodo: MALHA DEFORMADA (o cache de boundingBox do SkinnedMesh e invalidado antes de cada remedida — o three 0.180 nunca invalida), sobre os caminhos reais de game.ts:111, pose de parada de game.ts:113 (idle em t=0), um contexto de navegador por GLB, sem WebGLRenderer.",
-  "medido_em": "2026-10-28T14:07:51.271Z",
-  "commit": "d997652d52a6d07f0098ef9908022fec7e17a1ec",
-  "commit_curto": "d997652",
+  "medido_em": "2026-10-28T14:10:12.674Z",
+  "commit": "26171e5ac4241eb75f7eb38780b920875aa6738c",
+  "commit_curto": "26171e5",
   "arvore": [],
   "instrumento": {
     "arquivo": "tools/MIG-runtime-escala.js",
