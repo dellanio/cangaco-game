@@ -1,9 +1,11 @@
 {
   "_doc": "WP-010: altura em mundo medida no runtime do alvo (95-migracao-threejs). Metodo: MALHA DEFORMADA (o cache de boundingBox do SkinnedMesh e invalidado antes de cada remedida — o three 0.180 nunca invalida), sobre os caminhos reais de game.ts:111, pose de parada de game.ts:113 (idle em t=0), um contexto de navegador por GLB, sem WebGLRenderer.",
-  "medido_em": "2026-10-28T14:10:12.674Z",
-  "commit": "26171e5ac4241eb75f7eb38780b920875aa6738c",
-  "commit_curto": "26171e5",
-  "arvore": [],
+  "medido_em": "2026-10-28T14:12:46.381Z",
+  "commit": "0f2388188ca4d22d7f88b043e86f2a5969c9523e",
+  "commit_curto": "0f23881",
+  "arvore": [
+    "?? 30-build/medicoes/WP-010-RELATORIO.md"
+  ],
   "instrumento": {
     "arquivo": "tools/MIG-runtime-escala.js",
     "metodo": "malha deformada (cache de boundingBox invalidado antes de remedir)",
@@ -84,7 +86,7 @@
       "sawmill",
       "watchtower"
     ],
-    "itensEmQueOCacheEscondiaADeformacao": [
+    "itensEmQueALeituraEmCacheDivergente": [
       "serf",
       "woodcutter",
       "stonemason",
@@ -93,6 +95,11 @@
       "farmer",
       "baker",
       "bowman"
+    ],
+    "itensComDivergenciaAcimaDoRuido": [
+      "serf",
+      "woodcutter",
+      "stonemason"
     ],
     "nota": "A caixa de bind e a caixa posada so diferem onde a POSE de fato deforma a caixa — e o que o instrumento anterior nao via, porque lia a mesma caixa em cache nas duas leituras. Onde nao ha deformacao (sem esqueleto e sem clip) a igualdade e o resultado correto, nao assinatura de cache."
   },
