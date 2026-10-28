@@ -113,3 +113,28 @@ O navegador é Chromium headless do Playwright, um contexto por GLB.
 O `skeleton.update()` depende de `mixer.update(0)`. Se o rig de um asset não tiver
 `Armature|clip0|baselayer`, a pose medida é a de bind — isso é **anotado no JSON**
 (`clipIdle: null`), nunca escondido.
+
+## 6. Resultado (2026-10-28)
+
+| # | Critério | Veredito |
+|---|---|---|
+| 1 | Os 3 contratos no alvo, byte a byte | **OK** — SHA-256 conferido; `.gitattributes` com `eol=lf` para o checkout Windows não reescrever |
+| 2 | `npm run medir:escala` produz o JSON por item, com veredito contra `scale.json` | **OK** — 15 itens, 3 execuções idênticas (determinístico) |
+| 3 | serf mede 0,85 ± 0,05 | **OK** — 0,8500 u exatos |
+| 4 | Toda unidade com pé no chão e entre 0,80 e 0,90 u | **REPROVADO no produto** — as 8 unidades com asset 3D passam; `laborer` (proxy) mede **0,7500 u**, abaixo do piso. Defeito encontrado, não corrigido aqui |
+| 5 | storehouse 3×3 e watchtower 2×2 ocupam o footprint, com a altura do contrato | **REPROVADO no produto** — `watchtower` ocupa 100 % do footprint mas mede 1,0 u (alvo 2,6); `storehouse` ocupa 87 % e mede 2,9385 u (alvo 3,0); quartel 4×4 ocupa 62 % e mede 0,9852 u (alvo 4,0). Defeito encontrado, não corrigido aqui |
+| 6 | Os prints existem | **OK** — `cena-unidades-armazem.png`, `armazem-footprint.png`, `quartel-footprint.png` |
+| 7 | `npm run typecheck` verde | **OK** — `tsc --noEmit` exit 0; `eslint` exit 0 nos arquivos novos |
+
+**O que a medição mudou:** a hipótese da AD-V-01 (o caminho `prepareM4Unit` seria a
+causa do 0,00 em escala relativa) está **refutada** — as 8 unidades com asset 3D
+medem 0,8500 u exatas. O defeito real é o caminho dos **prédios**. Leitura completa em
+`30-build/medicoes/WP-009-LEITURA-DA-MEDICAO.md`.
+
+**Validação do build (modo POC):** `npm run typecheck` e `eslint` verdes; a medição e
+os prints rodaram de ponta a ponta. O `npm run build` do clone não foi executado
+neste pacote: o alvo não teve mudança de runtime, e o clone só voltou a ter bundler
+funcional depois do reparo do binding nativo descrito na §9 da leitura.
+
+**Commits:** `3201276` (contratos), `0a37378` (gitattributes), `e1a30f8` (harness e
+medição) — branch `pkg/wp-009-escala`, base `14b344f`. Integração é do @DevOps.
