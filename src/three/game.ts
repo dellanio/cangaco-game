@@ -7,7 +7,7 @@ import type { SelecaoMilitar } from '../input/selecao-militar';
 import type { GameState } from '../sim/state';
 import { posicaoDaUnidade } from '../sim/selectors';
 import { gameData } from '../sim/data';
-import { configDoMapa as mapa, centroDaVilaInicial } from '../render/mapa';
+import { configDoMapa as mapa, centroideDaVila } from '../render/mapa';
 import { deslocamentoDaUnidade } from '../render/grid';
 import { criarMemoriaDePosicoes, interpolarPosicao } from '../render/interpolacao';
 import { publicarEstadoDebug } from '../render/debug';
@@ -49,7 +49,7 @@ export function iniciarJogo(ferramenta:Ferramenta,entrada:EntradaDoMapa,relogio:
  const pai=document.getElementById('jogo')!;
  const renderer=new T.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;
  renderer.info.autoReset=false;renderer.setClearColor(0x191915);pai.append(renderer.domElement);renderer.domElement.style.display='block';
- const scene=new T.Scene(), centro={gx:centroDaVilaInicial.gx,gy:centroDaVilaInicial.gy};
+ const scene=new T.Scene(), centro={gx:centroideDaVila.gx,gy:centroideDaVila.gy};
  let yaw=0,elevation=DEFAULT_ELEVATION,orbitActive=false,zoom=mapa.zoom.inicial,w=1,h=1,camera=cameraDoGrid(w,h,centro,zoom);
  const light=new T.DirectionalLight(0xffffff,3);light.position.set(centro.gx,30,centro.gy+16);light.target.position.set(centro.gx,0,centro.gy);scene.add(light,light.target);
  light.castShadow=true;light.shadow.mapSize.set(1024,1024);light.shadow.camera.left=-20;light.shadow.camera.right=20;light.shadow.camera.top=20;light.shadow.camera.bottom=-20;light.shadow.camera.far=100;light.shadow.bias=-0.001;

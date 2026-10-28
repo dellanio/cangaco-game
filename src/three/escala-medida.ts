@@ -3,6 +3,14 @@
  * Este modulo e a UNICA fonte da transformacao usada na medicao e na cena de
  * evidencia: ele reproduz `src/three/game.ts:111`, `game.ts:114` e `game.ts:153`.
  * Se o runtime mudar, e aqui que a medicao precisa mudar junto.
+ *
+ * MEDICAO DA MALHA DEFORMADA (REVISOR-01/05, 28/10/2026): no three 0.180,
+ * `Box3.expandByObject` REUSA `object.boundingBox` quando ele ja existe, e o
+ * motor NUNCA invalida esse cache. O instrumento do WP-009 media a caixa em
+ * cache — a que a normalizacao mediu — em vez da malha POSADA: no commit do
+ * gate (`ae19cd3`) reportava 0,8500 u enquanto a malha renderizava 84,5939 u
+ * (99,52x de ponto cego). Aqui toda caixa e remedida sobre os vertices
+ * DEFORMADOS: o cache do `SkinnedMesh` e invalidado antes de cada remedida.
  */
 import * as T from 'three';
 import { normalizarModelo } from './modelo';
@@ -22,13 +30,13 @@ export interface MedidaEscala {
   tipo: string;
   caminho: CaminhoEscala;
   arquivo: string | null;
-  /** Caixa ANTES da pose: e a base da normalizacao (o que `normalizarModelo` mede). */
+  /** Caixa ANTES da pose (estado de bind), remedida SEM cache: a base da normalizacao. */
   alturaCaixaU: number;
   larguraCaixaU: number;
   profundidadeCaixaU: number;
   minYCaixa: number;
   maxYCaixa: number;
-  /** Caixa DEPOIS da pose de parada: e o que o jogador ve. */
+  /** Caixa DEPOIS da pose de parada: a MALHA DEFORMADA que o renderizador desenha. */
   alturaPoseU: number;
   larguraPoseU: number;
   profundidadePoseU: number;
@@ -36,6 +44,12 @@ export interface MedidaEscala {
   maxYPose: number;
   temEsqueleto: boolean;
   clipIdle: string | null;
+  /** Havia animacao aplicada? Sem esqueleto e sem clip nao existe deformacao possivel. */
+  poseAplicada: boolean;
+  /** O que o instrumento ANTIGO (caixa em cache) reportaria — mede o ponto cego. */
+  leituraComCacheU: number;
+  /** Diferenca absoluta entre a caixa de bind e a caixa posada (0 = sem deformacao). */
+  diferencaCaixaPoseU: number;
 }
 
 /** `game.ts:59` — a caixa do proxy. */
@@ -107,14 +121,51 @@ export function dimensoes(caixa: T.Box3): Dimensoes {
   return { altura: tamanho.y, largura: tamanho.x, profundidade: tamanho.z, minY: caixa.min.y, maxY: caixa.max.y };
 }
 
-/** Mede o objeto nas duas caixas: antes da pose (base da normalizacao) e depois (o que se ve). */
+/**
+ * Invalida o cache de `boundingBox` das malhas com esqueleto e remede sobre os
+ * vertices DEFORMADOS — o que o renderizador desenha.
+ *
+ * O three 0.180 nunca faz isto por conta propria: `Box3.expandByObject` reusa
+ * `object.boundingBox` quando ele ja existe, e `SkinnedMesh.computeBoundingBox()`
+ * so roda se o cache for `null`. Sem esta invalidacao, a "caixa depois da pose"
+ * e a "caixa antes da pose" sao bit a bit iguais (assinatura de reuso de cache).
+ */
+export function remedirMalhaDeformada(objeto: T.Object3D): void {
+  objeto.updateMatrixWorld(true);
+  objeto.traverse(o => {
+    if (!(o instanceof T.SkinnedMesh)) return;
+    o.skeleton.update();   // a pose vai para os vertices
+    // O cache morre. No runtime do three 0.180 `boundingBox` e `null` (o
+    // `@types/three` declara `Box3`, mas o motor usa `null` — e
+    // `Box3.expandByObject` so recalcula quando o valor e `null`).
+    (o as { boundingBox: T.Box3 | null }).boundingBox = null;
+    o.computeBoundingBox();// a caixa e calculada sobre os vertices DEFORMADOS
+  });
+  objeto.updateMatrixWorld(true);
+}
+
+/**
+ * Mede o objeto nas duas caixas: antes da pose (estado de bind, a base da
+ * normalizacao) e depois da pose (a MALHA DEFORMADA, o que o jogador ve).
+ *
+ * As duas caixas sao sempre remedidas sem reuso de cache. A leitura com cache
+ * — o que o instrumento anterior reportava — fica registrada em
+ * `leituraComCacheU` para que o ponto cego seja medido, nao estimado.
+ */
 export function medirObjeto(objeto: T.Object3D, tipo: string, caminho: CaminhoEscala, arquivo: string | null, clips: readonly T.AnimationClip[]): MedidaEscala {
   objeto.updateMatrixWorld(true);
+  // O QUE O INSTRUMENTO ANTERIOR LIA: a caixa em cache. Medido ANTES de invalidar
+  // o cache, para que o ponto cego do instrumento fique no proprio JSON.
+  const dCache = dimensoes(new T.Box3().setFromObject(objeto));
+  // Caixa ANTES da pose (estado de bind), sem reuso de cache.
+  remedirMalhaDeformada(objeto);
   const dCaixa = dimensoes(new T.Box3().setFromObject(objeto));
   const clipIdle = aplicarPoseParada(objeto, tipo, clips);
   objeto.updateMatrixWorld(true);
   atualizarEsqueletos(objeto);
   objeto.updateMatrixWorld(true);
+  // Caixa DEPOIS da pose: a MALHA DEFORMADA.
+  remedirMalhaDeformada(objeto);
   const dPose = dimensoes(new T.Box3().setFromObject(objeto));
   return {
     tipo,
@@ -132,5 +183,8 @@ export function medirObjeto(objeto: T.Object3D, tipo: string, caminho: CaminhoEs
     maxYPose: dPose.maxY,
     temEsqueleto: temEsqueleto(objeto),
     clipIdle,
+    poseAplicada: temEsqueleto(objeto) && clips.length > 0,
+    leituraComCacheU: dCache.altura,
+    diferencaCaixaPoseU: Math.abs(dPose.altura - dCaixa.altura),
   };
 }

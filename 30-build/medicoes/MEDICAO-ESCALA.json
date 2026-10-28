@@ -1,16 +1,83 @@
 {
-  "_doc": "WP-009: altura em mundo medida no runtime do alvo (95-migracao-threejs). Metodo: Box3 sobre os caminhos reais de game.ts:111, pose de parada de game.ts:113 (idle em t=0), um contexto de navegador por GLB, sem WebGLRenderer.",
-  "medido_em": "2026-10-28T09:59:10.861Z",
-  "commit": null,
-  "contrato": "golden-scene/scale.json",
-  "tolerancia": 0.05,
+  "_doc": "WP-010: altura em mundo medida no runtime do alvo (95-migracao-threejs). Metodo: MALHA DEFORMADA (o cache de boundingBox do SkinnedMesh e invalidado antes de cada remedida — o three 0.180 nunca invalida), sobre os caminhos reais de game.ts:111, pose de parada de game.ts:113 (idle em t=0), um contexto de navegador por GLB, sem WebGLRenderer.",
+  "medido_em": "2026-10-28T13:59:45.452Z",
+  "commit": "52dd8e60777a3ca7334b6db8a78507d7ed929010",
+  "commit_curto": "52dd8e6",
+  "arvore": [
+    "M golden-scene/camera.json",
+    " M golden-scene/scale.json",
+    " M src/render/mapa.ts",
+    " M src/three/escala-medida.ts",
+    " M src/three/game.ts",
+    " M tools/MIG-runtime-escala.js"
+  ],
+  "instrumento": {
+    "arquivo": "tools/MIG-runtime-escala.js",
+    "metodo": "malha deformada (cache de boundingBox invalidado antes de remedir)",
+    "medicaoDaCaixaEmCache": "leituraComCacheU por item (o que o instrumento anterior reportava)"
+  },
+  "contrato": {
+    "caminho": "golden-scene/scale.json",
+    "versao": 2,
+    "sha256": "8B7D33069D750C540ACAD349C5FED5BBFF8C1A6A3DBD412294F74989B60B3082",
+    "autor": "Art Director, 2026-10-28 (v1) / 2026-10-28 v2 (supersede AD-V-01, tolerancia, regra de predio, proxies)"
+  },
+  "contrato_camera": {
+    "caminho": "golden-scene/camera.json",
+    "versao": 2,
+    "sha256": "DEA963E94657C8A90A93FD1FB34442B2F4CBE70EFDAFEF748DD96540D36E55DD",
+    "centroideDaVila": {
+      "gx": 33,
+      "gy": 31.5
+    }
+  },
+  "tolerancia": {
+    "modo": "relativa",
+    "fracao": 0.05,
+    "unidade": "fracao da altura-alvo (5% do alvo). Nao e 0,05 u.",
+    "nota": "leitura unica: o dono do contrato fixou a relativa. A leitura absoluta nao e emitida."
+  },
   "unidades": {
     "alturaAlvoU": 0.85,
     "faixaDeVetoU": [
       0.8,
       0.9
     ],
-    "nota": "alturaPoseU e o que o jogador ve; alturaCaixaU e a base da normalizacao (antes da pose)."
+    "nota": "alturaPoseU e a MALHA DEFORMADA (o que o jogador ve); alturaCaixaU e a caixa de bind (a base da normalizacao), remedida sem cache."
+  },
+  "predios": {
+    "faixaDeAlturaU": [
+      1.5,
+      3.6
+    ],
+    "limiteFootprintTiles": 0.02,
+    "regraFootprintDoContrato": "A base ocupa EXATAMENTE o footprint de data/buildings.json tamanho [w,h] em tiles: largura = tamanho[0], profundidade = tamanho[1]. Sem faixa de tolerancia — footprint e contrato de colocacao, nao medicao. Criterio C1: |largura - tamanho[0]| <= 0,02 tile E |profundidade - tamanho[1]| <= 0,02 tile."
+  },
+  "pontoCego": {
+    "metodo": "razao = altura da malha deformada / altura lida pelo instrumento com a caixa em cache. 1,00 = o instrumento antigo via a verdade.",
+    "razaoMaxima": 1.047611,
+    "itensComDivergencia": 3,
+    "itensComDeformacao": 8,
+    "itensComCaixaPrePosDiferente": 8,
+    "itensSemDeformacaoPossivel": [
+      "laborer",
+      "tree",
+      "storehouse",
+      "schoolhouse",
+      "barracks",
+      "sawmill",
+      "watchtower"
+    ],
+    "itensEmQueOCacheEscondiaADeformacao": [
+      "serf",
+      "woodcutter",
+      "stonemason",
+      "carpenter",
+      "militia",
+      "farmer",
+      "baker",
+      "bowman"
+    ]
   },
   "medicoes": [
     {
@@ -18,26 +85,44 @@
       "tipo": "serf",
       "caminho": "unidade-normalizada",
       "arquivo": "serf--10-meshy--serf-walk.glb",
-      "alturaCaixaU": 0.8499999999999999,
-      "larguraCaixaU": 0.8515400559093194,
-      "profundidadeCaixaU": 0.2421465378492394,
-      "minYCaixa": 0,
-      "maxYCaixa": 0.8499999999999999,
-      "alturaPoseU": 0.8499999999999999,
-      "larguraPoseU": 0.8515400559093194,
-      "profundidadePoseU": 0.2421465378492394,
-      "minYPose": 0,
-      "maxYPose": 0.8499999999999999,
+      "alturaCaixaU": 0.8499999999999995,
+      "larguraCaixaU": 0.851540055909319,
+      "profundidadeCaixaU": 0.24214653784923937,
+      "minYCaixa": 1.950636790933722e-17,
+      "maxYCaixa": 0.8499999999999995,
+      "alturaPoseU": 0.8459392647014449,
+      "larguraPoseU": 0.3084554769901578,
+      "profundidadePoseU": 0.24389429469817292,
+      "minYPose": 0.013713196256345993,
+      "maxYPose": 0.8596524609577909,
       "temEsqueleto": true,
       "clipIdle": null,
+      "poseAplicada": true,
+      "leituraComCacheU": 0.8499999999999999,
+      "diferencaCaixaPoseU": 0.004060735298554663,
       "veredito": {
         "alturaAlvoU": 0.85,
-        "desvioAbsU": 0,
-        "desvioRel": 0,
-        "conformeAbsoluto": true,
+        "desvioAbsU": 0.0041,
+        "desvioRel": 0.0048,
         "conformeRelativo": true,
+        "faixaDeVetoU": [
+          0.8,
+          0.9
+        ],
         "dentroFaixaVeto": true,
-        "peNoChao": true
+        "peNoChao": true,
+        "criterios": {
+          "C1_unidade": true
+        }
+      },
+      "status": "CONFORME",
+      "pontoCego": {
+        "leituraDoInstrumentoAntigoU": 0.85,
+        "leituraDaMalhaDeformadaU": 0.845939,
+        "razaoVerdadeSobreInstrumentoAntigo": 0.995223,
+        "erroRelativoDoInstrumentoAntigo": 0.0048,
+        "razaoVerdadeSobreInstrumentoCorrigido": 1,
+        "diferencaCaixaPrePosU": 0.004061
       }
     },
     {
@@ -45,26 +130,44 @@
       "tipo": "woodcutter",
       "caminho": "unidade-normalizada",
       "arquivo": "woodcutter--walk.glb",
-      "alturaCaixaU": 0.85,
-      "larguraCaixaU": 0.4557467299868905,
-      "profundidadeCaixaU": 0.30179529114239023,
-      "minYCaixa": 0,
-      "maxYCaixa": 0.85,
-      "alturaPoseU": 0.85,
-      "larguraPoseU": 0.4557467299868905,
-      "profundidadePoseU": 0.30179529114239023,
-      "minYPose": 0,
-      "maxYPose": 0.85,
+      "alturaCaixaU": 0.8500000000000001,
+      "larguraCaixaU": 0.4557467299868901,
+      "profundidadeCaixaU": 0.3017952911423899,
+      "minYCaixa": -1.8109987721975415e-17,
+      "maxYCaixa": 0.8500000000000001,
+      "alturaPoseU": 0.8692185591936453,
+      "larguraPoseU": 0.45646549799001973,
+      "profundidadePoseU": 0.28746340526866043,
+      "minYPose": -0.009040881792563567,
+      "maxYPose": 0.8601776774010818,
       "temEsqueleto": true,
       "clipIdle": null,
+      "poseAplicada": true,
+      "leituraComCacheU": 0.85,
+      "diferencaCaixaPoseU": 0.019218559193645235,
       "veredito": {
         "alturaAlvoU": 0.85,
-        "desvioAbsU": 0,
-        "desvioRel": 0,
-        "conformeAbsoluto": true,
+        "desvioAbsU": 0.0192,
+        "desvioRel": 0.0226,
         "conformeRelativo": true,
+        "faixaDeVetoU": [
+          0.8,
+          0.9
+        ],
         "dentroFaixaVeto": true,
-        "peNoChao": true
+        "peNoChao": true,
+        "criterios": {
+          "C1_unidade": true
+        }
+      },
+      "status": "CONFORME",
+      "pontoCego": {
+        "leituraDoInstrumentoAntigoU": 0.85,
+        "leituraDaMalhaDeformadaU": 0.869219,
+        "razaoVerdadeSobreInstrumentoAntigo": 1.02261,
+        "erroRelativoDoInstrumentoAntigo": 0.02211,
+        "razaoVerdadeSobreInstrumentoCorrigido": 1,
+        "diferencaCaixaPrePosU": 0.019219
       }
     },
     {
@@ -72,26 +175,44 @@
       "tipo": "stonemason",
       "caminho": "unidade-normalizada",
       "arquivo": "stonemason--walk.glb",
-      "alturaCaixaU": 0.8499999999999998,
-      "larguraCaixaU": 0.487768797051302,
-      "profundidadeCaixaU": 0.3256154375439778,
-      "minYCaixa": 2.0679515313825692e-25,
-      "maxYCaixa": 0.8499999999999998,
-      "alturaPoseU": 0.8499999999999998,
-      "larguraPoseU": 0.487768797051302,
-      "profundidadePoseU": 0.3256154375439778,
-      "minYPose": 2.0679515313825692e-25,
-      "maxYPose": 0.8499999999999998,
+      "alturaCaixaU": 0.8499999999999996,
+      "larguraCaixaU": 0.48776879705130227,
+      "profundidadeCaixaU": 0.3256154375439776,
+      "minYCaixa": 2.4426034270169762e-17,
+      "maxYCaixa": 0.8499999999999996,
+      "alturaPoseU": 0.8904693169040673,
+      "larguraPoseU": 0.46566139376165777,
+      "profundidadePoseU": 0.27305807920248015,
+      "minYPose": -0.03229930144960017,
+      "maxYPose": 0.8581700154544671,
       "temEsqueleto": true,
       "clipIdle": null,
+      "poseAplicada": true,
+      "leituraComCacheU": 0.8499999999999998,
+      "diferencaCaixaPoseU": 0.04046931690406763,
       "veredito": {
         "alturaAlvoU": 0.85,
-        "desvioAbsU": 0,
-        "desvioRel": 0,
-        "conformeAbsoluto": true,
+        "desvioAbsU": 0.0405,
+        "desvioRel": 0.0476,
         "conformeRelativo": true,
+        "faixaDeVetoU": [
+          0.8,
+          0.9
+        ],
         "dentroFaixaVeto": true,
-        "peNoChao": true
+        "peNoChao": false,
+        "criterios": {
+          "C1_unidade": true
+        }
+      },
+      "status": "CONFORME",
+      "pontoCego": {
+        "leituraDoInstrumentoAntigoU": 0.85,
+        "leituraDaMalhaDeformadaU": 0.890469,
+        "razaoVerdadeSobreInstrumentoAntigo": 1.047611,
+        "erroRelativoDoInstrumentoAntigo": 0.045447,
+        "razaoVerdadeSobreInstrumentoCorrigido": 1,
+        "diferencaCaixaPrePosU": 0.040469
       }
     },
     {
@@ -104,21 +225,39 @@
       "profundidadeCaixaU": 0.265870216000463,
       "minYCaixa": 1.6005837670973214e-16,
       "maxYCaixa": 0.8499999999999999,
-      "alturaPoseU": 0.8499999999999998,
-      "larguraPoseU": 0.450538863561856,
-      "profundidadePoseU": 0.265870216000463,
-      "minYPose": 1.6005837670973214e-16,
-      "maxYPose": 0.8499999999999999,
+      "alturaPoseU": 0.8500000044531888,
+      "larguraPoseU": 0.45053885375179814,
+      "profundidadePoseU": 0.2658702161325345,
+      "minYPose": -1.3245293687087997e-8,
+      "maxYPose": 0.8499999912078952,
       "temEsqueleto": true,
       "clipIdle": "Armature|clip0|baselayer",
+      "poseAplicada": true,
+      "leituraComCacheU": 0.8499999999999998,
+      "diferencaCaixaPoseU": 4.453189039743677e-9,
       "veredito": {
         "alturaAlvoU": 0.85,
         "desvioAbsU": 0,
         "desvioRel": 0,
-        "conformeAbsoluto": true,
         "conformeRelativo": true,
+        "faixaDeVetoU": [
+          0.8,
+          0.9
+        ],
         "dentroFaixaVeto": true,
-        "peNoChao": true
+        "peNoChao": true,
+        "criterios": {
+          "C1_unidade": true
+        }
+      },
+      "status": "CONFORME",
+      "pontoCego": {
+        "leituraDoInstrumentoAntigoU": 0.85,
+        "leituraDaMalhaDeformadaU": 0.85,
+        "razaoVerdadeSobreInstrumentoAntigo": 1,
+        "erroRelativoDoInstrumentoAntigo": 0,
+        "razaoVerdadeSobreInstrumentoCorrigido": 1,
+        "diferencaCaixaPrePosU": 0
       }
     },
     {
@@ -131,21 +270,39 @@
       "profundidadeCaixaU": 0.2987424522033716,
       "minYCaixa": -2.7699444462750045e-16,
       "maxYCaixa": 0.85,
-      "alturaPoseU": 0.8500000000000002,
-      "larguraPoseU": 0.41082619519871955,
-      "profundidadePoseU": 0.2987424522033716,
-      "minYPose": -2.7699444462750045e-16,
-      "maxYPose": 0.85,
+      "alturaPoseU": 0.849999997314976,
+      "larguraPoseU": 0.41082619739365533,
+      "profundidadePoseU": 0.2987424482981311,
+      "minYPose": 1.234122182670137e-8,
+      "maxYPose": 0.8500000096561978,
       "temEsqueleto": true,
       "clipIdle": "Armature|clip0|baselayer",
+      "poseAplicada": true,
+      "leituraComCacheU": 0.8500000000000002,
+      "diferencaCaixaPoseU": 2.685024202975228e-9,
       "veredito": {
         "alturaAlvoU": 0.85,
         "desvioAbsU": 0,
         "desvioRel": 0,
-        "conformeAbsoluto": true,
         "conformeRelativo": true,
+        "faixaDeVetoU": [
+          0.8,
+          0.9
+        ],
         "dentroFaixaVeto": true,
-        "peNoChao": true
+        "peNoChao": true,
+        "criterios": {
+          "C1_unidade": true
+        }
+      },
+      "status": "CONFORME",
+      "pontoCego": {
+        "leituraDoInstrumentoAntigoU": 0.85,
+        "leituraDaMalhaDeformadaU": 0.85,
+        "razaoVerdadeSobreInstrumentoAntigo": 1,
+        "erroRelativoDoInstrumentoAntigo": 0,
+        "razaoVerdadeSobreInstrumentoCorrigido": 1,
+        "diferencaCaixaPrePosU": 0
       }
     },
     {
@@ -158,21 +315,39 @@
       "profundidadeCaixaU": 0.43611041420445423,
       "minYCaixa": -1.0554813571979843e-8,
       "maxYCaixa": 0.85,
-      "alturaPoseU": 0.8500000105548136,
-      "larguraPoseU": 0.46181472556775793,
-      "profundidadePoseU": 0.43611041420445423,
-      "minYPose": -1.0554813571979843e-8,
-      "maxYPose": 0.85,
+      "alturaPoseU": 0.8500000097065757,
+      "larguraPoseU": 0.46181472244981947,
+      "profundidadePoseU": 0.43611041273949336,
+      "minYPose": -1.3943046307103555e-8,
+      "maxYPose": 0.8499999957635295,
       "temEsqueleto": true,
       "clipIdle": "Armature|clip0|baselayer",
+      "poseAplicada": true,
+      "leituraComCacheU": 0.8500000105548136,
+      "diferencaCaixaPoseU": 8.482378133223278e-10,
       "veredito": {
         "alturaAlvoU": 0.85,
         "desvioAbsU": 0,
         "desvioRel": 0,
-        "conformeAbsoluto": true,
         "conformeRelativo": true,
+        "faixaDeVetoU": [
+          0.8,
+          0.9
+        ],
         "dentroFaixaVeto": true,
-        "peNoChao": true
+        "peNoChao": true,
+        "criterios": {
+          "C1_unidade": true
+        }
+      },
+      "status": "CONFORME",
+      "pontoCego": {
+        "leituraDoInstrumentoAntigoU": 0.85,
+        "leituraDaMalhaDeformadaU": 0.85,
+        "razaoVerdadeSobreInstrumentoAntigo": 1,
+        "erroRelativoDoInstrumentoAntigo": 0,
+        "razaoVerdadeSobreInstrumentoCorrigido": 1,
+        "diferencaCaixaPrePosU": 0
       }
     },
     {
@@ -185,21 +360,39 @@
       "profundidadeCaixaU": 0.29320947588797275,
       "minYCaixa": 8.336165326680271e-17,
       "maxYCaixa": 0.8500000090501115,
-      "alturaPoseU": 0.8500000090501114,
-      "larguraPoseU": 0.48229118145812644,
-      "profundidadePoseU": 0.29320947588797275,
-      "minYPose": 8.336165326680271e-17,
-      "maxYPose": 0.8500000090501115,
+      "alturaPoseU": 0.8500000018262572,
+      "larguraPoseU": 0.4822911876421243,
+      "profundidadePoseU": 0.293209476291834,
+      "minYPose": -1.453242588931944e-9,
+      "maxYPose": 0.8500000003730146,
       "temEsqueleto": true,
       "clipIdle": "Armature|clip0|baselayer",
+      "poseAplicada": true,
+      "leituraComCacheU": 0.8500000090501114,
+      "diferencaCaixaPoseU": 7.2238541815039525e-9,
       "veredito": {
         "alturaAlvoU": 0.85,
         "desvioAbsU": 0,
         "desvioRel": 0,
-        "conformeAbsoluto": true,
         "conformeRelativo": true,
+        "faixaDeVetoU": [
+          0.8,
+          0.9
+        ],
         "dentroFaixaVeto": true,
-        "peNoChao": true
+        "peNoChao": true,
+        "criterios": {
+          "C1_unidade": true
+        }
+      },
+      "status": "CONFORME",
+      "pontoCego": {
+        "leituraDoInstrumentoAntigoU": 0.85,
+        "leituraDaMalhaDeformadaU": 0.85,
+        "razaoVerdadeSobreInstrumentoAntigo": 1,
+        "erroRelativoDoInstrumentoAntigo": 0,
+        "razaoVerdadeSobreInstrumentoCorrigido": 1,
+        "diferencaCaixaPrePosU": 0
       }
     },
     {
@@ -212,21 +405,39 @@
       "profundidadeCaixaU": 0.27388443243961225,
       "minYCaixa": -1.4950651484771452e-16,
       "maxYCaixa": 0.8500000000000002,
-      "alturaPoseU": 0.8500000000000003,
-      "larguraPoseU": 0.3920730742947556,
-      "profundidadePoseU": 0.27388443243961225,
-      "minYPose": -1.4950651484771452e-16,
-      "maxYPose": 0.8500000000000002,
+      "alturaPoseU": 0.8499999893143144,
+      "larguraPoseU": 0.392073077013983,
+      "profundidadePoseU": 0.273884432891692,
+      "minYPose": 2.0814101296699375e-8,
+      "maxYPose": 0.8500000101284158,
       "temEsqueleto": true,
       "clipIdle": "Armature|clip0|baselayer",
+      "poseAplicada": true,
+      "leituraComCacheU": 0.8500000000000003,
+      "diferencaCaixaPoseU": 1.0685685891687058e-8,
       "veredito": {
         "alturaAlvoU": 0.85,
         "desvioAbsU": 0,
         "desvioRel": 0,
-        "conformeAbsoluto": true,
         "conformeRelativo": true,
+        "faixaDeVetoU": [
+          0.8,
+          0.9
+        ],
         "dentroFaixaVeto": true,
-        "peNoChao": true
+        "peNoChao": true,
+        "criterios": {
+          "C1_unidade": true
+        }
+      },
+      "status": "CONFORME",
+      "pontoCego": {
+        "leituraDoInstrumentoAntigoU": 0.85,
+        "leituraDaMalhaDeformadaU": 0.85,
+        "razaoVerdadeSobreInstrumentoAntigo": 1,
+        "erroRelativoDoInstrumentoAntigo": 0,
+        "razaoVerdadeSobreInstrumentoCorrigido": 1,
+        "diferencaCaixaPrePosU": 0
       }
     },
     {
@@ -246,14 +457,29 @@
       "maxYPose": 0.75,
       "temEsqueleto": false,
       "clipIdle": null,
+      "poseAplicada": false,
+      "leituraComCacheU": 0.75,
+      "diferencaCaixaPoseU": 0,
       "veredito": {
-        "alturaAlvoU": 0.85,
-        "desvioAbsU": 0.1,
-        "desvioRel": 0.1176,
-        "conformeAbsoluto": false,
-        "conformeRelativo": false,
-        "dentroFaixaVeto": false,
-        "peNoChao": true
+        "fator": null,
+        "alturaAlvoDoContratoU": 0.85,
+        "faixaDoPlaceholderU": [
+          0.8,
+          0.9
+        ],
+        "alturaMedidaU": 0.75,
+        "dentroDaFaixaDoPlaceholder": false,
+        "vetoDoProxy": "placeholder de 0.7500 u fora da faixa 0.8-0.9 u que ele substitui",
+        "criterios": {}
+      },
+      "status": "PENDENTE (proxy)",
+      "pontoCego": {
+        "leituraDoInstrumentoAntigoU": 0.75,
+        "leituraDaMalhaDeformadaU": 0.75,
+        "razaoVerdadeSobreInstrumentoAntigo": 1,
+        "erroRelativoDoInstrumentoAntigo": 0,
+        "razaoVerdadeSobreInstrumentoCorrigido": 1,
+        "diferencaCaixaPrePosU": 0
       }
     },
     {
@@ -273,10 +499,26 @@
       "maxYPose": 1.7999999999999998,
       "temEsqueleto": false,
       "clipIdle": null,
+      "poseAplicada": false,
+      "leituraComCacheU": 1.7999999999999998,
+      "diferencaCaixaPoseU": 0,
       "veredito": {
         "alturaAlvoU": 1.8,
-        "conformeAbsoluto": true,
-        "conformeRelativo": true
+        "desvioAbsU": 0,
+        "desvioRel": 0,
+        "conformeRelativo": true,
+        "criterios": {
+          "C2_arvore": true
+        }
+      },
+      "status": "CONFORME",
+      "pontoCego": {
+        "leituraDoInstrumentoAntigoU": 1.8,
+        "leituraDaMalhaDeformadaU": 1.8,
+        "razaoVerdadeSobreInstrumentoAntigo": 1,
+        "erroRelativoDoInstrumentoAntigo": 0,
+        "razaoVerdadeSobreInstrumentoCorrigido": 1,
+        "diferencaCaixaPrePosU": 0
       }
     },
     {
@@ -296,25 +538,48 @@
       "maxYPose": 2.9385253076746025,
       "temEsqueleto": false,
       "clipIdle": null,
+      "poseAplicada": false,
+      "leituraComCacheU": 2.9385253076746025,
+      "diferencaCaixaPoseU": 0,
       "veredito": {
         "fator": {
-          "chave": "3x3_casa_.armazem_escola_mercado_prefeitura_quartel_capela_moinho_padaria_casa_de_carne_casa_do_ferro_fundicao_casa_de_armas",
+          "chave": "3x3_armazem",
           "footprint": "3x3",
-          "fator": 1,
-          "alturaU": 3,
+          "fator": 1.1302,
+          "alturaU": 3.3906,
+          "status": "MEDIDO",
           "tamanho": [
             3,
             3
           ]
         },
-        "desvioAlturaU": 0.0615,
-        "desvioAlturaRel": 0.0205,
+        "desvioAlturaU": 0.4521,
+        "desvioAlturaRel": 0.1333,
         "desvioLarguraTiles": 0.4,
         "desvioProfundidadeTiles": 0.9143,
-        "conformeAbsoluto": false,
-        "conformeRelativo": true,
+        "limiteFootprintTiles": 0.02,
+        "conformidadeFootprint": false,
+        "faixaDeAlturaU": [
+          1.5,
+          3.6
+        ],
+        "dentroFaixaAltura": true,
+        "conformidadeAltura": false,
         "alturaCobertaDoFootprint": 0.8667,
-        "peNoChao": true
+        "peNoChao": true,
+        "criterios": {
+          "C3_predio_footprint": false,
+          "C4_predio_altura": false
+        }
+      },
+      "status": "REPROVADO",
+      "pontoCego": {
+        "leituraDoInstrumentoAntigoU": 2.938525,
+        "leituraDaMalhaDeformadaU": 2.938525,
+        "razaoVerdadeSobreInstrumentoAntigo": 1,
+        "erroRelativoDoInstrumentoAntigo": 0,
+        "razaoVerdadeSobreInstrumentoCorrigido": 1,
+        "diferencaCaixaPrePosU": 0
       }
     },
     {
@@ -334,25 +599,48 @@
       "maxYPose": 1.4738204608649976,
       "temEsqueleto": false,
       "clipIdle": null,
+      "poseAplicada": false,
+      "leituraComCacheU": 1.4738204608649976,
+      "diferencaCaixaPoseU": 0,
       "veredito": {
         "fator": {
-          "chave": "3x3_casa_.armazem_escola_mercado_prefeitura_quartel_capela_moinho_padaria_casa_de_carne_casa_do_ferro_fundicao_casa_de_armas",
+          "chave": "3x3_escola",
           "footprint": "3x3",
-          "fator": 1,
-          "alturaU": 3,
+          "fator": 0.7585,
+          "alturaU": 2.2755,
+          "status": "MEDIDO",
           "tamanho": [
             3,
             3
           ]
         },
-        "desvioAlturaU": 1.5262,
-        "desvioAlturaRel": 0.5087,
+        "desvioAlturaU": 0.8017,
+        "desvioAlturaRel": 0.3523,
         "desvioLarguraTiles": 1.0569,
         "desvioProfundidadeTiles": 0.4,
-        "conformeAbsoluto": false,
-        "conformeRelativo": false,
+        "limiteFootprintTiles": 0.02,
+        "conformidadeFootprint": false,
+        "faixaDeAlturaU": [
+          1.5,
+          3.6
+        ],
+        "dentroFaixaAltura": false,
+        "conformidadeAltura": false,
         "alturaCobertaDoFootprint": 0.6477,
-        "peNoChao": true
+        "peNoChao": true,
+        "criterios": {
+          "C3_predio_footprint": false,
+          "C4_predio_altura": false
+        }
+      },
+      "status": "REPROVADO",
+      "pontoCego": {
+        "leituraDoInstrumentoAntigoU": 1.47382,
+        "leituraDaMalhaDeformadaU": 1.47382,
+        "razaoVerdadeSobreInstrumentoAntigo": 1,
+        "erroRelativoDoInstrumentoAntigo": 0,
+        "razaoVerdadeSobreInstrumentoCorrigido": 1,
+        "diferencaCaixaPrePosU": 0
       }
     },
     {
@@ -372,25 +660,48 @@
       "maxYPose": 0.9851510886101021,
       "temEsqueleto": false,
       "clipIdle": null,
+      "poseAplicada": false,
+      "leituraComCacheU": 0.9851510886101021,
+      "diferencaCaixaPoseU": 0,
       "veredito": {
         "fator": {
           "chave": "4x4_quartel",
           "footprint": "4x4",
-          "fator": 1,
-          "alturaU": 4,
+          "fator": 0.3981,
+          "alturaU": 1.5923,
+          "status": "MEDIDO",
           "tamanho": [
             4,
             4
           ]
         },
-        "desvioAlturaU": 3.0148,
-        "desvioAlturaRel": 0.7537,
+        "desvioAlturaU": 0.6071,
+        "desvioAlturaRel": 0.3813,
         "desvioLarguraTiles": 1.5251,
         "desvioProfundidadeTiles": 1.4,
-        "conformeAbsoluto": false,
-        "conformeRelativo": false,
+        "limiteFootprintTiles": 0.02,
+        "conformidadeFootprint": false,
+        "faixaDeAlturaU": [
+          1.5,
+          3.6
+        ],
+        "dentroFaixaAltura": false,
+        "conformidadeAltura": false,
         "alturaCobertaDoFootprint": 0.6187,
-        "peNoChao": true
+        "peNoChao": true,
+        "criterios": {
+          "C3_predio_footprint": false,
+          "C4_predio_altura": false
+        }
+      },
+      "status": "REPROVADO",
+      "pontoCego": {
+        "leituraDoInstrumentoAntigoU": 0.985151,
+        "leituraDaMalhaDeformadaU": 0.985151,
+        "razaoVerdadeSobreInstrumentoAntigo": 1,
+        "erroRelativoDoInstrumentoAntigo": 0,
+        "razaoVerdadeSobreInstrumentoCorrigido": 1,
+        "diferencaCaixaPrePosU": 0
       }
     },
     {
@@ -410,25 +721,48 @@
       "maxYPose": 1.2091447558456112,
       "temEsqueleto": false,
       "clipIdle": null,
+      "poseAplicada": false,
+      "leituraComCacheU": 1.2091447558456112,
+      "diferencaCaixaPoseU": 0,
       "veredito": {
         "fator": {
-          "chave": "4x2_serraria_forja_de_armas_forja_de_ferrarias_casa_de_armas_ferraria",
+          "chave": "4x2_serraria",
           "footprint": "4x2",
-          "fator": 0.75,
-          "alturaU": 3,
+          "fator": 0.4651,
+          "alturaU": 1.8602,
+          "status": "MEDIDO",
           "tamanho": [
             4,
             2
           ]
         },
-        "desvioAlturaU": 1.7909,
-        "desvioAlturaRel": 0.597,
+        "desvioAlturaU": 0.6511,
+        "desvioAlturaRel": 0.35,
         "desvioLarguraTiles": 1.4,
         "desvioProfundidadeTiles": 0.3032,
-        "conformeAbsoluto": false,
-        "conformeRelativo": false,
+        "limiteFootprintTiles": 0.02,
+        "conformidadeFootprint": false,
+        "faixaDeAlturaU": [
+          1.5,
+          3.6
+        ],
+        "dentroFaixaAltura": false,
+        "conformidadeAltura": false,
         "alturaCobertaDoFootprint": 0.65,
-        "peNoChao": true
+        "peNoChao": true,
+        "criterios": {
+          "C3_predio_footprint": false,
+          "C4_predio_altura": false
+        }
+      },
+      "status": "REPROVADO",
+      "pontoCego": {
+        "leituraDoInstrumentoAntigoU": 1.209145,
+        "leituraDaMalhaDeformadaU": 1.209145,
+        "razaoVerdadeSobreInstrumentoAntigo": 1,
+        "erroRelativoDoInstrumentoAntigo": 0,
+        "razaoVerdadeSobreInstrumentoCorrigido": 1,
+        "diferencaCaixaPrePosU": 0
       }
     },
     {
@@ -448,25 +782,39 @@
       "maxYPose": 1,
       "temEsqueleto": false,
       "clipIdle": null,
+      "poseAplicada": false,
+      "leituraComCacheU": 1,
+      "diferencaCaixaPoseU": 0,
       "veredito": {
         "fator": {
           "chave": "2x2_torre_de_vigia",
           "footprint": "2x2",
-          "fator": 1.3,
-          "alturaU": 2.6,
+          "fator": 1.8,
+          "alturaU": 3.6,
+          "status": "CONTRATUAL",
           "tamanho": [
             2,
             2
           ]
         },
-        "desvioAlturaU": 1.6,
-        "desvioAlturaRel": 0.6154,
-        "desvioLarguraTiles": 0,
-        "desvioProfundidadeTiles": 0,
-        "conformeAbsoluto": false,
-        "conformeRelativo": false,
-        "alturaCobertaDoFootprint": 1,
-        "peNoChao": true
+        "alturaAlvoDoContratoU": 3.6,
+        "faixaDoPlaceholderU": [
+          1.5,
+          3.6
+        ],
+        "alturaMedidaU": 1,
+        "dentroDaFaixaDoPlaceholder": false,
+        "vetoDoProxy": "placeholder de 1.0000 u fora da faixa 1.5-3.6 u que ele substitui",
+        "criterios": {}
+      },
+      "status": "PENDENTE (proxy)",
+      "pontoCego": {
+        "leituraDoInstrumentoAntigoU": 1,
+        "leituraDaMalhaDeformadaU": 1,
+        "razaoVerdadeSobreInstrumentoAntigo": 1,
+        "erroRelativoDoInstrumentoAntigo": 0,
+        "razaoVerdadeSobreInstrumentoCorrigido": 1,
+        "diferencaCaixaPrePosU": 0
       }
     }
   ]
