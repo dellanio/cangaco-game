@@ -33,6 +33,13 @@ const PONTEIRO = path.join(RAIZ, '..', '40-verificacao', 'migracao', 'escala', '
 const PORTA = Number(process.env.MIG_ESCALA_PORTA ?? 5204);
 const ORIGEM = `http://127.0.0.1:${PORTA}`;
 /**
+ * Argumentos do Chromium. Vazio por padrao (o mesmo comportamento do WP-009);
+ * em container Linux rodando como root o Chromium exige `--no-sandbox`, entao o
+ * ambiente passa `MIG_ESCALA_CHROMIUM_ARGS="--no-sandbox"`. Os argumentos usados
+ * ficam gravados no JSON, junto da proveniencia.
+ */
+const ARGS_DO_NAVEGADOR = (process.env.MIG_ESCALA_CHROMIUM_ARGS ?? '').split(' ').filter(Boolean);
+/**
  * C3 (footprint) e criterio DURO do contrato v2 (`rules.buildingFootprint` e
  * `acceptance.criteria.C3_predio_footprint`): |largura - tamanho[0]| <= 0,02 tile
  * E |profundidade - tamanho[1]| <= 0,02 tile. Sem faixa percentual.
@@ -273,7 +280,7 @@ async function esperarServidor(url, timeoutMs) {
   const medicoes = [];
   try {
     if (!await esperarServidor(`${ORIGEM}/tools/MIG-escala.html`, 30000)) throw new Error('vite nao respondeu');
-    browser = await chromium.launch();
+    browser = await chromium.launch({ args: ARGS_DO_NAVEGADOR });
     for (const item of ITENS) {
       const params = new globalThis.URLSearchParams({ tipo: item.tipo, caminho: item.caminho });
       if (item.arquivo) params.set('arquivo', item.arquivo);
@@ -332,6 +339,8 @@ async function esperarServidor(url, timeoutMs) {
         arquivo: 'tools/MIG-runtime-escala.js',
         metodo: 'malha deformada (cache de boundingBox invalidado antes de remedir)',
         medicaoDaCaixaEmCache: 'leituraComCacheU por item (o que o instrumento anterior reportava)',
+        argsDoNavegador: ARGS_DO_NAVEGADOR,
+        ambiente: process.env.MIG_ESCALA_AMBIENTE ?? null,
       },
       contrato: {
         caminho: 'golden-scene/scale.json',
