@@ -1,0 +1,129 @@
+{
+  "version": 1,
+  "scope": "Migracao RTS Phaser -> Three.js (alvo 95-migracao-threejs)",
+  "author": "Art Director, 2026-10-28",
+  "sourceOfTruth": "20-spec/arte/migracao/ART-CONTRACT-MIGRACAO.md",
+  "doesNot": [
+    "nao altera src/sim/**",
+    "nao altera data/*.json",
+    "nao toca a UI original do Phaser",
+    "nao declara gate aprovado"
+  ],
+  "projection": {
+    "type": "OrthographicCamera",
+    "azimuthDeg": 0,
+    "elevationDeg": 59.036243,
+    "elevationSource": "src/three/camera/yaw.ts:3 — DEFAULT_ELEVATION = atan2(70,42) * 180/PI",
+    "grid": "ortogonal quadrado, 1 u = 1 tile; arte desenhada em angulo, grid embaixo quadrado",
+    "authority": "95-migracao-threejs/CLAUDE.md secao 2 e docs/spec-arte-predios.md secao 1 (High Angle, nunca Isometric)",
+    "frustumRule": "largura = w/64 u, altura = h/64 u (em zoom 1)",
+    "near": 0.1,
+    "far": 400,
+    "zoomLevels": [0.5, 0.75, 1, 1.5, 2],
+    "zoomInicial": 1,
+    "zoomSource": "data/terrain.json",
+    "orbit": "botao do meio apenas; sem orbita livre por default",
+    "notInherited": "O camera.json do duelo (30-build/golden-scene/camera.json, iso azimute 45 / elevacao 35.2643897) NAO vale para o RTS. Sao geometrias de camera incompativeis."
+  },
+  "framing": {
+    "centreRule": "centralizar no CENTROIDE DA VILA, como o Phaser faz — nao no tile de spawn das unidades",
+    "villageCentreTiles": { "gx": 33.0, "gy": 31.5 },
+    "derivedFrom": "centroide de storehouse (gx 29, gy 30, 3x3 -> 30.5/31.5) e schoolhouse (gx 34, gy 30, 3x3 -> 35.5/31.5)",
+    "currentThreeCentre": {
+      "gx": 30.0,
+      "gy": 34.0,
+      "source": "centroDaVilaInicial = data/economy.json estadoInicial.spawnDeUnidades"
+    },
+    "measured": {
+      "phaser": { "scrollX": 1522, "scrollY": 1566, "zoom": 1, "centreTiles": [33.0, 31.5] },
+      "three": { "vistaDoGridX": 1330, "zoom": 1, "centreTiles": [30.0, 34.0] },
+      "deltaXTiles": -3.0,
+      "deltaXPx": -192,
+      "deltaYTiles": 2.5,
+      "source": "40-verificacao/migracao/gate-visual/execucao.json"
+    },
+    "parityMetric": {
+      "rule": "Comparar TILE PROJETADO -> PIXEL. NUNCA comparar scroll bruto: no Phaser o scrollY e o topo do retangulo do mundo; no Three o vistaDoGrid().y e o min-Z do AABB do chao, ja deslocado pela obliquidade (profundidade comprimida por sen(59.036) = 0.8573).",
+      "landmarks": [
+        { "gx": 29, "gy": 30, "what": "canto do armazem" },
+        { "gx": 34, "gy": 30, "what": "canto da casa do coronel" }
+      ],
+      "method": "perf.projetar({gx,gy}) no Three contra gridToScreen no Phaser, mesmo estado, mesmo zoom, mesma canvas",
+      "acceptancePx": 32,
+      "acceptanceNote": "32 px = 1/2 tile",
+      "sanityCheck": "com o centro corrigido, vistaDoGrid().x deve dar 1522 +/- 32 px"
+    }
+  },
+  "targets": {
+    "desktop": {
+      "viewport": { "width": 1440, "height": 900 },
+      "gameCanvas": { "x": 260, "y": 0, "width": 1180, "height": 900 },
+      "panelWidthPx": 260,
+      "note": "O painel de cordel a esquerda e intocado. O canvas do jogo comeca em x=260."
+    },
+    "mobile": {
+      "viewport": { "width": 390, "height": 844 },
+      "status": "DIAGNOSTICO — o modo exige computador/mouse/teclado e nao declara suporte touch. Nao e alvo de paridade e nao e Golden Scene mobile jogavel."
+    }
+  },
+  "labels": {
+    "tech": "DOM sobreposto (src/three/game.ts:107) — font 10px sans-serif, fundo #29261dd9, transform translate(-50%,-100%)",
+    "rules": {
+      "L1": "O rotulo vive dentro do retangulo do canvas e nunca invade o painel (0..260px) nem o HUD original.",
+      "L2": "No maximo um rotulo por tile. Prioridade: unidade selecionada > predio > unidade > recurso. Vence o de maior prioridade.",
+      "L3": "O prefixo 'sem asset 3D: <id>' NUNCA e omitido. Esconder proxy para obter aceite e fraude de gate.",
+      "L4": "Anti-overlap deterministico: havendo colisao, o rotulo de menor prioridade desce em degraus de 12px; se nao couber, e omitido.",
+      "L5": "Folga minima de 8px acima do chapeu; o rotulo nunca nasce dentro do corpo do ator.",
+      "L6": "Fundo com alfa >= 0.85 e texto >= 10px.",
+      "L7": "A UI original manda: painel, HUD, minimapa, dica e contador de paz nao sao tocados."
+    },
+    "inherits": "RISCOS.md FIX-M1-02 (rotulos ainda podem se sobrepor entre si) — esta secao e o contrato que fecha esse item para o alvo da migracao."
+  },
+  "light": {
+    "type": "uma DirectionalLight",
+    "direction": "de cima e levemente do sul; sem componente leste-oeste",
+    "intensity": 3,
+    "shadowMapSize": 1024,
+    "shadowFrustumU": 20,
+    "shadowBias": -0.001,
+    "source": "src/three/game.ts:54 e a regra da luz do projeto"
+  },
+  "palette": {
+    "locked": true,
+    "source": "95-migracao-threejs/data/theme-sertao.json",
+    "cores": {
+      "terra": "#B5763A",
+      "terraQueimada": "#8C4A25",
+      "ocre": "#C9974B",
+      "telha": "#B4562F",
+      "cal": "#EDE3D0",
+      "algodaoCru": "#D9C9A8",
+      "verdeSeco": "#7C8B6A",
+      "verdeCaatinga": "#5E6B4F",
+      "madeira": "#5A3F2B",
+      "couro": "#8A5A32",
+      "ceu": "#4E86A8"
+    },
+    "faction": { "bando_a": "#D64B3F", "bando_b": "#3F72D6" },
+    "ui": "xilogravura de cordel: preto sobre papel cru (#EDE3D0 / #D9C9A8), duas tonalidades, traco grosso",
+    "rule": "Nada saturado. A cor de faccao so no lenco/flag/indicador — nunca na camisa inteira."
+  },
+  "signature": [
+    "chapeu de aba virada (militar) vs chapeu de palha (civil) — a silhueta que separa os bandos a 32px",
+    "mandacaru seco de ramos verticais",
+    "cupinzeiro ocre irregular",
+    "lajedo",
+    "casa de taipa com telha de barro (#B4562F)"
+  ],
+  "veto": {
+    "rules": [
+      "unidade acima de 0.90 u ou abaixo de 0.80 u de altura",
+      "predio que nao ocupe o footprint do dado",
+      "mesh externo sem scale/pivot/licenca no MANIFEST.json",
+      "rotulo que invada painel ou HUD, que esconda 'sem asset 3D:', ou que se sobreponha a outro rotulo",
+      "material, toon ou contorno fora da tabela B5 da ART-BIBLE",
+      "proposta de regenerar, retexturizar ou repintar o serf homologado para corrigir escala"
+    ],
+    "note": "O Art Director nao da nota a propria arte. O gate visual e do Designer + revisor independente; o Verificador e a prova."
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "scope": "Migracao RTS Phaser -> Three.js (alvo 95-migracao-threejs)",
+  "author": "Art Director, 2026-10-28",
+  "authority": "D-057 (sim congelada), D-058, D-060, D-064/D-065",
+  "doesNot": [
+    "nao altera src/sim/**",
+    "nao altera data/*.json",
+    "nao gera asset",
+    "nao gasta credito",
+    "nao toca a UI original do Phaser"
+  ],
+  "worldUnit": "1 tile logico (1 u = 1 tile; NAO e metro)",
+  "tilePx": 64,
+  "sourceOfTruth": "20-spec/arte/migracao/ART-CONTRACT-MIGRACAO.md",
+  "rules": {
+    "unitHeightU": 0.85,
+    "unitHeightTolerance": 0.05,
+    "unitFootprintTiles": 0.5,
+    "unitPivot": "base-centro (pes). Nunca o centro da malha.",
+    "unitNormalisation": "Toda unidade, sem excecao, e normalizada pela ALTURA do AABB para 0.85 u antes de entrar na cena. Nenhum arquivo entra com a escala do autor.",
+    "unitNormalisationNote": "A normalizacao tem de ser estavel entre idle e walk: o rig nao pode alterar a altura medida.",
+    "treeHeightU": 1.8,
+    "buildingFootprint": "Exatamente data/buildings.json tamanho [w,h] em tiles. A base ocupa o footprint inteiro.",
+    "buildingHeightFormula": "alturaU = max(w,h) * fatorDoTipo",
+    "propHeights": {
+      "cupinzeiro": 0.42,
+      "laje": 0.1
+    }
+  },
+  "buildingHeightFactors": {
+    "3x3_casa_.armazem_escola_mercado_prefeitura_quartel_capela_moinho_padaria_casa_de_carne_casa_do_ferro_fundicao_casa_de_armas": { "footprint": "3x3", "factor": 1.0, "alturaU": 3.0 },
+    "4x4_quartel": { "footprint": "4x4", "factor": 1.0, "alturaU": 4.0 },
+    "4x3_casa_mercado_prefeitura_fazenda_curral_estabulo_acude_casa_de_carne": { "footprint": "4x3", "factor": 1.0, "alturaU": 4.0 },
+    "4x2_serraria_forja_de_armas_forja_de_ferrarias_casa_de_armas_ferraria": { "footprint": "4x2", "factor": 0.75, "alturaU": 3.0 },
+    "3x2_casa_do_lenhador_casa_do_pescador_curtume_mina_de_carvao_vinha": { "footprint": "3x2", "factor": 0.8, "alturaU": 2.4 },
+    "2x2_torre_de_vigia": { "footprint": "2x2", "factor": 1.3, "alturaU": 2.6 },
+    "2x1_mina_de_ouro": { "footprint": "2x1", "factor": 0.4, "alturaU": 1.0 },
+    "3x1_mina_de_ferro": { "footprint": "3x1", "factor": 0.4, "alturaU": 1.2 },
+    "3x2_pedreira": { "footprint": "3x2", "factor": 0.4, "alturaU": 1.2 }
+  },
+  "runtimePaths": [
+    {
+      "path": "src/three/game.ts:111",
+      "appliesTo": "unidade fora de M4_NORMALIZED_UNITS e RECOVERED_UNIT_FILES (serf, woodcutter, stonemason, laborer)",
+      "current": "normalizarModelo(obj, 0.85, true)",
+      "status": "CONFORME"
+    },
+    {
+      "path": "src/three/game.ts:111 -> src/three/assets/m4.ts:5",
+      "appliesTo": "carpenter e militia (M4_NORMALIZED_UNITS) e farmer, baker, bowman (RECOVERED_UNIT_FILES)",
+      "current": "prepareM4Unit(obj) — apenas embrulha em pivô; NAO normaliza a escala",
+      "status": "NAO CONFORME",
+      "required": "mesma normalizacao por altura de 0.85 u do caminho acima"
+    },
+    {
+      "path": "src/three/game.ts:126",
+      "appliesTo": "arvore em pe",
+      "current": "normalizarModelo(a.object, 1.8, true)",
+      "status": "CONFORME"
+    },
+    {
+      "path": "src/three/game.ts:111",
+      "appliesTo": "predio",
+      "current": "normalizarModelo(obj, 2.6, false) — normaliza o maior lado e ignora o footprint do dado",
+      "status": "NAO CONFORME",
+      "required": "base exatamente no footprint de data/buildings.json; altura por buildingHeightFactors"
+    }
+  ],
+  "acceptance": {
+    "method": "Medir no runtime a altura em mundo de UMA unidade de cada caminho de normalizacao e de DOIS predios (storehouse 3x3 e watchtower 2x2), e comparar com esta tabela.",
+    "tolerance": 0.05,
+    "requiredEvidence": [
+      "JSON de medicao com a altura em mundo por item medido",
+      "print da cena com a unidade ao lado do armazem",
+      "print do proprio armazem com a grade do footprint sobreposta"
+    ],
+    "forbidden": [
+      "regenerar, retexturizar ou repintar o serf homologado para corrigir escala",
+      "criar asset novo para resolver apresentacao"
+    ]
+  },
+  "budget": {
+    "serfTrisToday": 31079,
+    "lodTargetsTris": { "lod0": 8500, "lod1": 4000, "lod2": 2000 },
+    "frameTris": 1500000,
+    "frameCalls": 200,
+    "frameCallsWithShadows": 300,
+    "shadowCasters": "predios e arvores proximos + ate 32 unidades visiveis mais proximas",
+    "source": "20-spec/migracao/ASSETS-FALTANTES.md e ORCAMENTO-RENDER.json"
+  }
+}

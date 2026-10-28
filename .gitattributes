@@ -2,3 +2,9 @@
 /assets/depuracao/**/*.json text eol=lf
 # Paleta canônica do Tiled deve ser idêntica aos bytes LF do gerador.
 /tools/tiled/paleta.tsj text eol=lf
+
+# Contratos do alvo da migração: a cópia em golden-scene/ tem de continuar byte a
+# byte igual à origem em 20-spec/ (SHA-256 conferido no commit). Sem eol=lf, um
+# checkout no Windows com core.autocrlf=true reescreve para CRLF e quebra o hash.
+golden-scene/*.md text eol=lf
+golden-scene/*.json text eol=lf
