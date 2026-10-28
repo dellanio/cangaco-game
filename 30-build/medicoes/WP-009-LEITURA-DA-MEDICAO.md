@@ -7,6 +7,15 @@
 > Esta é a **leitura do Builder sobre dados medidos**, não uma decisão de correção.
 > A correção pertence ao card do @ArtDirector/@Revisor, agora com número em vez
 > de hipótese.
+>
+> **Atualizado em 28/10 (rodada WP-010):** esta leitura foi medida contra o
+> contrato **v1**. O contrato vigente é o **v2** (`20-spec/arte/migracao/scale.json`
+> v2, copiado para `golden-scene/scale.json`), e o instrumento foi corrigido
+> (mede a **malha deformada**, julga C1, leitura única da tolerância).
+> A remedição está em `30-build/medicoes/WP-010-RELATORIO.md` e no artefato
+> `30-build/medicoes/MEDICAO-ESCALA.json`. O **capítulo 5 foi corrigido**
+> (REVISOR-07) e o **capítulo 7 foi superado** pelo contrato v2 (tolerância
+> relativa, leitura única).
 
 ## 1. Como foi medido
 
@@ -78,16 +87,35 @@ O quartel é o caso extremo: **0,9852 u de altura** — o GLB autoral é largo e
 achatar o maior lado em 2,6 u colapsa a altura. O print `quartel-footprint.png` mostra
 o quartel achatado dentro da grade 4×4, com uma figura humana ao lado para escala.
 
-## 5. O achado novo: o sintoma "unidades gigantes" é do prédio, não da unidade
+## 5. CORRIGIDO (28/10/2026, REVISOR-07): MIG-V-01 **não** é sintoma do prédio
 
-**MIG-V-01 ("unidades renderizadas gigantes ocultam a vila") é sintoma da altura
-esmagada dos prédios, não de unidades infladas.** Uma pessoa mede 0,85 u. O quartel
-mede 0,9852 u — **1,16× uma pessoa**. Uma tropa de 0,85 u ao lado de um quartel de
-0,99 u parece enorme, e o quartel parece um galpão. As unidades estão exatamente no
-tamanho especificado.
+> **O que este capítulo afirmava (WP-009, 28/10) e foi retirado:**
+> *"MIG-V-01 («unidades renderizadas gigantes ocultam a vila») é sintoma da altura
+> esmagada dos prédios, não de unidades infladas. Uma pessoa mede 0,85 u. O quartel
+> mede 0,9852 u — 1,16× uma pessoa. Uma tropa de 0,85 u ao lado de um quartel de
+> 0,99 u parece enorme, e o quartel parece um galpão."*
 
-Quem corrigir a escala pela direção errada (normalizar as unidades) **não muda o
-sintoma** e ainda quebra o que está certo.
+**Por que a afirmação estava errada.** O defeito do prédio é **real** (AD-ESC-02:
+`normalizarModelo(obj, 2,6, false)` ignora o footprint) e **segue aberto**, mas é
+**causa distinta**: prédio e unidade são defeitos separados, e o do prédio produz
+um **galpão achatado** — não o **fragmento de bota com uma ordem de grandeza de
+erro** que o gate viu. No commit do gate (`ae19cd3`) a **unidade sozinha**
+renderizava **85 u** (o "pé gigante"); o prédio não produz esse sintoma.
+
+**Consequências que continuam valendo:**
+
+1. **Corrigir o prédio NÃO fecha MIG-V-01** — e o quartel continua reprovando por
+   conta própria (footprint e altura).
+2. **A AD-V-01 continua refutada, mas pela razão correta:** o caminho pivô
+   (`prepareM4Unit`) não tem o que corrigir **porque o asset já chega
+   normalizado** (`manifest.json`, `normalized_unit: true`), e **não** "porque a
+   causa é o prédio".
+3. Quem for corrigir a escala pela direção da unidade não vai "quebrar o que está
+   certo" — mas também não vai fechar o MIG-V-01 por essa via.
+
+**Onde está a correção:** `20-spec/RISCOS.md` §BUILDER-ESC (BUILDER-ESC-03
+reescrito) e §REVISOR-ESC (REVISOR-07). O texto do @Revisor não foi tocado:
+`40-verificacao/reviews/WP-009.md` e a seção REVISOR-ESC são dele.
 
 ## 6. Duas correções pontuais que a medição isolou
 
@@ -106,6 +134,13 @@ A tolerância do contrato aparece como `unitHeightTolerance: 0,05` ao lado de
 armazém: desvio de 0,0615 u / 2,05 % — **passa na leitura relativa, falha na absoluta**.
 O JSON reporta as duas (`conformeRelativo` e `conformeAbsoluto`) e o veredito final
 fica com o gate. Todos os outros reprovados reprovam nas duas leituras.
+
+> **Resolvido em 28/10 (contrato v2 do @ArtDirector).** A leitura é **única e
+> relativa** (`unitHeightToleranceMode: "relativa"`, ≤ 5 % do alvo). O instrumento
+> do WP-010 **removeu a leitura absoluta** do JSON de saída: o dono do contrato
+> fixou a leitura, e o instrumento não escolhe leitura. Nota: contra a referência
+> **medida** do v2 (armazém **3,3906 u**) o desvio é **13,33 %** — o armazém
+> reprova por altura **e** por C1 (footprint), que não tem faixa.
 
 ## 8. O que a medição **não** decide
 

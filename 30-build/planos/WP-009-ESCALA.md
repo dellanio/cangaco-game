@@ -60,10 +60,13 @@ traz os contratos para o alvo e mede a escala que o runtime produz hoje.
 
 1. `golden-scene/game-feel.md`, `golden-scene/scale.json` e `golden-scene/camera.json`
    existem no alvo e são **byte a byte** os arquivos de `20-spec/`.
-2. `node tools/MIG-runtime-escala.js` produz
-   `40-verificacao/migracao/escala/MEDICAO-ESCALA.json` com, para **cada** item:
-   `alturaCaixaU`, `alturaPoseU`, `larguraPoseU`, `profundidadePoseU`, `minYPose`,
-   caminho de runtime e o veredito contra `golden-scene/scale.json`.
+2. `node tools/MIG-runtime-escala.js` produz o artefato de medição com, para
+   **cada** item: `alturaCaixaU`, `alturaPoseU`, `larguraPoseU`, `profundidadePoseU`,
+   `minYPose`, caminho de runtime e o veredito contra `golden-scene/scale.json`.
+   **Dono único do arquivo (REVISOR-09, rodada WP-010):**
+   `30-build/medicoes/MEDICAO-ESCALA.json` (dentro do repo, versionado com o
+   código medido). O caminho `40-verificacao/migracao/escala/MEDICAO-ESCALA.json`
+   passa a ser um **ponteiro** para o dono — não uma segunda cópia.
 3. A unidade **serf** (caminho normalizado) mede `alturaCaixaU` = **0,85 ± 0,05**.
 4. Toda unidade tem `minYPose` ≈ 0 (pé no chão) e `alturaPoseU` dentro de 0,80–0,90
    (faixa de veto do contrato §9-a).

@@ -16,6 +16,18 @@ export const rendimentosDasFontes: Readonly<Record<string, number>> = Object.fro
   Object.entries(gameData.recursos.tipos).map(([tipo, recurso]) => [tipo, recurso.rendimentoPorTile]),
 );
 export const centroDaVilaInicial = gameData.economia.estadoInicial.spawnDeUnidades;
+/**
+ * AD-V-03 — centroide da vila, pela decisao de camera do contrato vigente
+ * (`golden-scene/camera.json` v2, `framing.villageCentreTiles`): a camera do
+ * alvo centraliza no CENTROIDE (33,0; 31,5), como o Phaser faz, e nao no tile
+ * de spawn das unidades.
+ *
+ * `centroDaVilaInicial` acima continua sendo o spawn (30; 34): e ele que
+ * alimenta o enfeite do Phaser (`render/scenes/WorldScene.ts`), que nao muda
+ * nesta correcao — a correcao e SO de camera, como o contrato exige
+ * ("correcao SO de camera: o spawn continua em (30; 34) no mundo").
+ */
+export const centroideDaVila: { readonly gx: number; readonly gy: number } = { gx: 33.0, gy: 31.5 };
 /** I-TELA-RUA-SENDO-ASSENTADA — os ticks de um tile de rua, para os estagios da rua em obra (`estradas.ts`). */
 export const ticksAssentarEstradaPorTile = gameData.construcao.ticksAssentarEstradaPorTile;
 import type { RecursoNoTile } from '../sim/state';
