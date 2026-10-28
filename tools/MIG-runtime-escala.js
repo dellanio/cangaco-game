@@ -28,8 +28,14 @@ const { setTimeout: delay } = require('node:timers/promises');
 const RAIZ = path.resolve(__dirname, '..');
 /** Dono unico do artefato (REVISOR-09): dentro do repo, versionado com o codigo medido. */
 const ARTEFATO = path.join(RAIZ, '30-build', 'medicoes', 'MEDICAO-ESCALA.json');
-/** Ponteiro no workspace de verificacao: nao e uma copia, e um ponteiro para o dono. */
-const PONTEIRO = path.join(RAIZ, '..', '40-verificacao', 'migracao', 'escala', 'MEDICAO-ESCALA.json');
+/**
+ * Ponteiro no workspace de verificacao: nao e uma copia, e um ponteiro para o dono.
+ * Por padrao fica ao lado do repositorio (`<raiz>/../40-verificacao/...`); em
+ * container, onde o repo esta montado em `/src` e o produto em `/work`, o
+ * ambiente passa `MIG_ESCALA_POINTER` com o caminho do workspace.
+ */
+const PONTEIRO = process.env.MIG_ESCALA_POINTER
+  ?? path.join(RAIZ, '..', '40-verificacao', 'migracao', 'escala', 'MEDICAO-ESCALA.json');
 const PORTA = Number(process.env.MIG_ESCALA_PORTA ?? 5204);
 const ORIGEM = `http://127.0.0.1:${PORTA}`;
 /**

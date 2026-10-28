@@ -1,20 +1,17 @@
 {
   "_doc": "WP-010: altura em mundo medida no runtime do alvo (95-migracao-threejs). Metodo: MALHA DEFORMADA (o cache de boundingBox do SkinnedMesh e invalidado antes de cada remedida — o three 0.180 nunca invalida), sobre os caminhos reais de game.ts:111, pose de parada de game.ts:113 (idle em t=0), um contexto de navegador por GLB, sem WebGLRenderer.",
-  "medido_em": "2026-10-28T13:59:45.452Z",
-  "commit": "52dd8e60777a3ca7334b6db8a78507d7ed929010",
-  "commit_curto": "52dd8e6",
-  "arvore": [
-    "M golden-scene/camera.json",
-    " M golden-scene/scale.json",
-    " M src/render/mapa.ts",
-    " M src/three/escala-medida.ts",
-    " M src/three/game.ts",
-    " M tools/MIG-runtime-escala.js"
-  ],
+  "medido_em": "2026-10-28T14:07:51.271Z",
+  "commit": "d997652d52a6d07f0098ef9908022fec7e17a1ec",
+  "commit_curto": "d997652",
+  "arvore": [],
   "instrumento": {
     "arquivo": "tools/MIG-runtime-escala.js",
     "metodo": "malha deformada (cache de boundingBox invalidado antes de remedir)",
-    "medicaoDaCaixaEmCache": "leituraComCacheU por item (o que o instrumento anterior reportava)"
+    "medicaoDaCaixaEmCache": "leituraComCacheU por item (o que o instrumento anterior reportava)",
+    "argsDoNavegador": [
+      "--no-sandbox"
+    ],
+    "ambiente": "container-linux-node24-bookworm-slim"
   },
   "contrato": {
     "caminho": "golden-scene/scale.json",
@@ -56,9 +53,28 @@
   "pontoCego": {
     "metodo": "razao = altura da malha deformada / altura lida pelo instrumento com a caixa em cache. 1,00 = o instrumento antigo via a verdade.",
     "razaoMaxima": 1.047611,
-    "itensComDivergencia": 3,
-    "itensComDeformacao": 8,
-    "itensComCaixaPrePosDiferente": 8,
+    "erroRelativoMaximoDoInstrumentoAntigo": 0.045447,
+    "limiteDeDeformacaoU": 0.000001,
+    "itensComDivergencia": [
+      "serf",
+      "woodcutter",
+      "stonemason"
+    ],
+    "itensComDeformacaoPossivel": [
+      "serf",
+      "woodcutter",
+      "stonemason",
+      "carpenter",
+      "militia",
+      "farmer",
+      "baker",
+      "bowman"
+    ],
+    "itensComCaixaPrePosDiferente": [
+      "serf",
+      "woodcutter",
+      "stonemason"
+    ],
     "itensSemDeformacaoPossivel": [
       "laborer",
       "tree",
@@ -77,7 +93,8 @@
       "farmer",
       "baker",
       "bowman"
-    ]
+    ],
+    "nota": "A caixa de bind e a caixa posada so diferem onde a POSE de fato deforma a caixa — e o que o instrumento anterior nao via, porque lia a mesma caixa em cache nas duas leituras. Onde nao ha deformacao (sem esqueleto e sem clip) a igualdade e o resultado correto, nao assinatura de cache."
   },
   "medicoes": [
     {
@@ -122,7 +139,8 @@
         "razaoVerdadeSobreInstrumentoAntigo": 0.995223,
         "erroRelativoDoInstrumentoAntigo": 0.0048,
         "razaoVerdadeSobreInstrumentoCorrigido": 1,
-        "diferencaCaixaPrePosU": 0.004061
+        "diferencaCaixaPrePosU": 0.004060735,
+        "caixaPrePosDiferente": true
       }
     },
     {
@@ -167,7 +185,8 @@
         "razaoVerdadeSobreInstrumentoAntigo": 1.02261,
         "erroRelativoDoInstrumentoAntigo": 0.02211,
         "razaoVerdadeSobreInstrumentoCorrigido": 1,
-        "diferencaCaixaPrePosU": 0.019219
+        "diferencaCaixaPrePosU": 0.019218559,
+        "caixaPrePosDiferente": true
       }
     },
     {
@@ -212,7 +231,8 @@
         "razaoVerdadeSobreInstrumentoAntigo": 1.047611,
         "erroRelativoDoInstrumentoAntigo": 0.045447,
         "razaoVerdadeSobreInstrumentoCorrigido": 1,
-        "diferencaCaixaPrePosU": 0.040469
+        "diferencaCaixaPrePosU": 0.040469317,
+        "caixaPrePosDiferente": true
       }
     },
     {
@@ -257,7 +277,8 @@
         "razaoVerdadeSobreInstrumentoAntigo": 1,
         "erroRelativoDoInstrumentoAntigo": 0,
         "razaoVerdadeSobreInstrumentoCorrigido": 1,
-        "diferencaCaixaPrePosU": 0
+        "diferencaCaixaPrePosU": 4e-9,
+        "caixaPrePosDiferente": false
       }
     },
     {
@@ -302,7 +323,8 @@
         "razaoVerdadeSobreInstrumentoAntigo": 1,
         "erroRelativoDoInstrumentoAntigo": 0,
         "razaoVerdadeSobreInstrumentoCorrigido": 1,
-        "diferencaCaixaPrePosU": 0
+        "diferencaCaixaPrePosU": 3e-9,
+        "caixaPrePosDiferente": false
       }
     },
     {
@@ -347,7 +369,8 @@
         "razaoVerdadeSobreInstrumentoAntigo": 1,
         "erroRelativoDoInstrumentoAntigo": 0,
         "razaoVerdadeSobreInstrumentoCorrigido": 1,
-        "diferencaCaixaPrePosU": 0
+        "diferencaCaixaPrePosU": 1e-9,
+        "caixaPrePosDiferente": false
       }
     },
     {
@@ -392,7 +415,8 @@
         "razaoVerdadeSobreInstrumentoAntigo": 1,
         "erroRelativoDoInstrumentoAntigo": 0,
         "razaoVerdadeSobreInstrumentoCorrigido": 1,
-        "diferencaCaixaPrePosU": 0
+        "diferencaCaixaPrePosU": 7e-9,
+        "caixaPrePosDiferente": false
       }
     },
     {
@@ -437,7 +461,8 @@
         "razaoVerdadeSobreInstrumentoAntigo": 1,
         "erroRelativoDoInstrumentoAntigo": 0,
         "razaoVerdadeSobreInstrumentoCorrigido": 1,
-        "diferencaCaixaPrePosU": 0
+        "diferencaCaixaPrePosU": 1.1e-8,
+        "caixaPrePosDiferente": false
       }
     },
     {
@@ -479,7 +504,8 @@
         "razaoVerdadeSobreInstrumentoAntigo": 1,
         "erroRelativoDoInstrumentoAntigo": 0,
         "razaoVerdadeSobreInstrumentoCorrigido": 1,
-        "diferencaCaixaPrePosU": 0
+        "diferencaCaixaPrePosU": 0,
+        "caixaPrePosDiferente": false
       }
     },
     {
@@ -518,7 +544,8 @@
         "razaoVerdadeSobreInstrumentoAntigo": 1,
         "erroRelativoDoInstrumentoAntigo": 0,
         "razaoVerdadeSobreInstrumentoCorrigido": 1,
-        "diferencaCaixaPrePosU": 0
+        "diferencaCaixaPrePosU": 0,
+        "caixaPrePosDiferente": false
       }
     },
     {
@@ -579,7 +606,8 @@
         "razaoVerdadeSobreInstrumentoAntigo": 1,
         "erroRelativoDoInstrumentoAntigo": 0,
         "razaoVerdadeSobreInstrumentoCorrigido": 1,
-        "diferencaCaixaPrePosU": 0
+        "diferencaCaixaPrePosU": 0,
+        "caixaPrePosDiferente": false
       }
     },
     {
@@ -640,7 +668,8 @@
         "razaoVerdadeSobreInstrumentoAntigo": 1,
         "erroRelativoDoInstrumentoAntigo": 0,
         "razaoVerdadeSobreInstrumentoCorrigido": 1,
-        "diferencaCaixaPrePosU": 0
+        "diferencaCaixaPrePosU": 0,
+        "caixaPrePosDiferente": false
       }
     },
     {
@@ -701,7 +730,8 @@
         "razaoVerdadeSobreInstrumentoAntigo": 1,
         "erroRelativoDoInstrumentoAntigo": 0,
         "razaoVerdadeSobreInstrumentoCorrigido": 1,
-        "diferencaCaixaPrePosU": 0
+        "diferencaCaixaPrePosU": 0,
+        "caixaPrePosDiferente": false
       }
     },
     {
@@ -762,7 +792,8 @@
         "razaoVerdadeSobreInstrumentoAntigo": 1,
         "erroRelativoDoInstrumentoAntigo": 0,
         "razaoVerdadeSobreInstrumentoCorrigido": 1,
-        "diferencaCaixaPrePosU": 0
+        "diferencaCaixaPrePosU": 0,
+        "caixaPrePosDiferente": false
       }
     },
     {
@@ -814,7 +845,8 @@
         "razaoVerdadeSobreInstrumentoAntigo": 1,
         "erroRelativoDoInstrumentoAntigo": 0,
         "razaoVerdadeSobreInstrumentoCorrigido": 1,
-        "diferencaCaixaPrePosU": 0
+        "diferencaCaixaPrePosU": 0,
+        "caixaPrePosDiferente": false
       }
     }
   ]
