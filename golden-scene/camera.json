@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "scope": "Migracao RTS Phaser -> Three.js (alvo 95-migracao-threejs)",
   "author": "Art Director, 2026-10-28",
   "sourceOfTruth": "20-spec/arte/migracao/ART-CONTRACT-MIGRACAO.md",
@@ -9,6 +9,38 @@
     "nao toca a UI original do Phaser",
     "nao declara gate aprovado"
   ],
+  "decision": {
+    "adRec": "AD-REC-01/02",
+    "status": "APROVADO pelo Chief em 2026-10-28",
+    "verdict": "elevacao 59,036243 / azimute 0 — grid ortogonal quadrado, 1 u = 1 tile",
+    "rationaleProse": "20-spec/arte/migracao/ART-CONTRACT-MIGRACAO.md secao 2.3 (por que 59,036/az 0 preserva a identidade do RTS e nao vira generic top-down)",
+    "conditions": [
+      "correcao SO de camera: o spawn continua em (30; 34) no mundo",
+      "nada em data/*.json muda",
+      "nada em src/sim/** muda"
+    ],
+    "adRec03_framing": "concordado pelo Chief: centralizar no CENTROIDE DA VILA (33,0; 31,5), como o Phaser faz — nao no tile de spawn",
+    "opcaoC": "OUTRO PRODUTO (sketch 3D + sprite pintado em 2D; az 10->30, el 59,5->35). Decisao de ROTA, nao ajuste deste port. Porta FECHADA para este alvo.",
+    "scale": "magnitude da correcao ainda NAO medida: a primeira medicao decide o quanto. Veto (f) vale integralmente: nao regenerar, nao retexturizar, nao repintar o serf homologado — o defeito e' de transformacao, nao de arte-fonte.",
+    "openAfterThisDecision": [
+      "AD-V-01 / AD-V-02 (escala) — o item de maior risco da lane",
+      "AD-V-04 (rotulos)",
+      "medicao de magnitude da escala (primeiro passo do Builder)"
+    ],
+    "closedByThisDecision": [
+      "AD-V-03 (enquadramento) — sai com o centroide (33,0; 31,5)",
+      "AD-V-05 (dois contratos de projecao) — o do duelo nao e' herdado"
+    ],
+    "note": "O Art Director nao da nota a propria arte. O gate visual e' do Designer + revisor independente; o Verificador e' a prova."
+  },
+  "identity": {
+    "_doc": "Por que a projecao escolhida nao degenera em 'generic top-down'. Resumo; a justificativa completa esta no contrato, secao 2.3.",
+    "signatureReadBy": "silhueta contra a luz",
+    "whyAzimuth0": "com az 0 o grid ortogonal quadrado continua quadrado NA TELA. Az != 0 cisalha a malha em rombo no espaco de tela — o 'tiles em losango' que o CLAUDE.md secao 2 do alvo proibe, mesmo com data ortogonal.",
+    "whyElevation59": "a 59,036 o compressao vertical e' cos(59,036) = 0,5148: a altura de um elemento de pe e' comprimida, mas a largura e' preservada. E' por isso que o chapeu se le pela ABA (largura) e nao pela altura — e a aba e' exatamente o que separa civil de militar a 32 px.",
+    "lightDependency": "uma DirectionalLight unica, de cima e levemente do sul, sem componente leste-oeste. O terminador de luz e' constante para todo objeto da cena, entao a mesma silhueta produz a mesma leitura em qualquer ponto do quadro.",
+    "notGenericBecause": "generic = angulo escolhido para nao privilegiar nada + paleta sem dono + rig com varias direcoes. Aqui o angulo e' MEDIDO do Phaser original (atan2(70,42)), a paleta tem 11 cores travadas do sertão e a luz e' unica. Iso 45 / 35,264 (o do duelo) seria justamente a escolha generica — e foi ela que nearly entrou por importacao errada."
+  },
   "projection": {
     "type": "OrthographicCamera",
     "azimuthDeg": 0,

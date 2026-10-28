@@ -1,7 +1,8 @@
 {
-  "version": 1,
+  "_doc": "Contrato de ESCALA da migracao RTS Phaser -> Three.js (alvo 95-migracao-threejs) — v2, 2026-10-28. Copiar para 95-migracao-threejs/golden-scene/scale.json. v2 fecha quatro pontos que a medicao do WP-009 deixou abertos: (1) a AD-V-01 esta REFUTADA por medicao e nao pode continuar valendo; (2) a tolerancia tem uma unica leitura, RELATIVA; (3) a regra do predio passa a ser derivavel do footprint do dado, e nao mais de uma constante (2.6) nem de uma tabela de alturas inventada; (4) proxies (laborer, watchtower) nao entram no veredito de paridade. Nao altera src/**, data/*.json, sim nem UI.",
+  "version": 2,
   "scope": "Migracao RTS Phaser -> Three.js (alvo 95-migracao-threejs)",
-  "author": "Art Director, 2026-10-28",
+  "author": "Art Director, 2026-10-28 (v1) / 2026-10-28 v2 (supersede AD-V-01, tolerancia, regra de predio, proxies)",
   "authority": "D-057 (sim congelada), D-058, D-060, D-064/D-065",
   "doesNot": [
     "nao altera src/sim/**",
@@ -13,63 +14,122 @@
   "worldUnit": "1 tile logico (1 u = 1 tile; NAO e metro)",
   "tilePx": 64,
   "sourceOfTruth": "20-spec/arte/migracao/ART-CONTRACT-MIGRACAO.md",
+  "changelog": [
+    "v2.1 — AD-V-01 marcada SUPERDADA/REFUTADA: as 8 unidades com asset 3D medem 0,8500 u exatas (BUILDER-ESC-01, confirmado pelo Verificador). O caminho prepareM4Unit NAO tem o que corrigir: mexer ali normaliza duas vezes e estraga o que esta certo.",
+    "v2.2 — tolerancia com leitura unica: RELATIVA (<= 5% da altura-alvo). Fixa a ambiguidade de PIA-V-02 sem afrouxar nada: as unidades tem desvio 0,0000 e o reprovado por altura continua reprovado.",
+    "v2.3 — regra do predio: a base preenche o footprint do dado (eixo X e Z pela escala do dado, altura pela arte) e a tabela de fatores deixa de inventar altura: vira referencia medida.",
+    "v2.4 — proxies (laborer, watchtower) saem do veredito de paridade e viram PENDENTE (proxy), com veto proprio sobre o placeholder e gatilho de remedicao."
+  ],
   "rules": {
     "unitHeightU": 0.85,
     "unitHeightTolerance": 0.05,
+    "unitHeightToleranceMode": "relativa",
+    "unitHeightToleranceUnit": "fracao da altura-alvo (5% do alvo). Nao e 0,05 u.",
+    "unitHeightToleranceNote": "DECISAO DO ART DIRECTOR (2026-10-28), dono do contrato, fechando PIA-V-02: a leitura e RELATIVA. Tres motivos. (1) A ART-CONTRACT R6 ja falava em '<= 5 %'; o JSON era a maquina sem unidade, e nao o texto, que estava certo. (2) O contrato rege objetos de 0,85 u a 4,0 u: um numero fixo de 0,05 u significa 5,9% numa unidade e 1,25% num quartel — a mesma constante com dois sentidos, o que nao serve a um contrato de ESCALA RELATIVA. (3) A leitura relativa nao afrouxa nada na pratica: as 8 unidades com asset medem desvio 0,0000 e a arvore desvio 0,0000. O que a leitura mudava era so o armazem, e o armazem reprova por outro criterio (footprint), que nao tem faixa de tolerancia.",
     "unitFootprintTiles": 0.5,
     "unitPivot": "base-centro (pes). Nunca o centro da malha.",
     "unitNormalisation": "Toda unidade, sem excecao, e normalizada pela ALTURA do AABB para 0.85 u antes de entrar na cena. Nenhum arquivo entra com a escala do autor.",
-    "unitNormalisationNote": "A normalizacao tem de ser estavel entre idle e walk: o rig nao pode alterar a altura medida.",
+    "unitNormalisationNote": "A normalizacao tem de ser estavel entre idle e walk: o rig nao pode alterar a altura medida. MEDIDO: os 8 caminhos de asset 3D medem 0,8500 u exatas. O caminho prepareM4Unit ja entra normalizado pelo autor (manifest.json declara normalized_unit: true) — nao mexer.",
+    "unitHeightBandU": [0.8, 0.9],
+    "unitHeightBandNote": "Veto de arte (a): nenhuma unidade renderizada fora de 0,80–0,90 u. Faixa mais apertada que a tolerancia de 5% de proposito: e o unico criterio de leitura de escala que o olho do jogador ve.",
     "treeHeightU": 1.8,
-    "buildingFootprint": "Exatamente data/buildings.json tamanho [w,h] em tiles. A base ocupa o footprint inteiro.",
-    "buildingHeightFormula": "alturaU = max(w,h) * fatorDoTipo",
+    "buildingFootprint": "A base ocupa EXATAMENTE o footprint de data/buildings.json tamanho [w,h] em tiles: largura = tamanho[0], profundidade = tamanho[1]. Sem faixa de tolerancia — footprint e contrato de colocacao, nao medicao. Criterio C1: |largura - tamanho[0]| <= 0,02 tile E |profundidade - tamanho[1]| <= 0,02 tile.",
+    "buildingHeightFormula": "altura = (size.y / size.x) * tamanho[0] — a arte define a altura; a base preenche o footprint. A escala X e a escala Z sao as duas calculadas a partir do footprint do dado; a escala Y e IGUAL a escala X (a altura nao e forçada por numero: esticar a arte na vertical e distorcao).",
+    "buildingScaleRule": "escalaX = tamanho[0] / size.x ; escalaZ = tamanho[1] / size.z ; escalaY = escalaX ; base no centro do footprint (como hoje em game.ts:153). TETO DE DISTORCAO XZ = 0,35: acima de 35% entre os dois eixos horizontais, o asset vai para ADAPTACAO DE ARTE (Blender), nunca escala de runtime.",
+    "buildingDistortionCeiling": 0.35,
+    "buildingHeightBandU": [1.5, 3.6],
+    "buildingHeightBandNote": "Criterio C2 (altura): a altura medida tem de cair em 1,5–3,6 u. Piso 1,5 u = 1,76x a pessoa (0,85 u): abaixo disso o predio reprova a hierarquia e volta o sintoma 'tropa gigante' (MIG-V-01). Teto 3,6 u = 4,2x a pessoa: acima disso o predio domina a tela em camera high-angle.",
+    "watchtowerHeightU": 3.6,
+    "watchtowerNote": "A torre de vigia e a UNICA estrutura autorizada a superar 3,0 u: e o que faz ela ler como defesa e nao como telhado. Valor contratual (nao medido: nao ha GLB homologado). O 2,6 u da v1 veio da constante do codigo, nao de decisao de arte — estava errado por heranca.",
     "propHeights": {
       "cupinzeiro": 0.42,
       "laje": 0.1
     }
   },
   "buildingHeightFactors": {
-    "3x3_casa_.armazem_escola_mercado_prefeitura_quartel_capela_moinho_padaria_casa_de_carne_casa_do_ferro_fundicao_casa_de_armas": { "footprint": "3x3", "factor": 1.0, "alturaU": 3.0 },
-    "4x4_quartel": { "footprint": "4x4", "factor": 1.0, "alturaU": 4.0 },
-    "4x3_casa_mercado_prefeitura_fazenda_curral_estabulo_acude_casa_de_carne": { "footprint": "4x3", "factor": 1.0, "alturaU": 4.0 },
-    "4x2_serraria_forja_de_armas_forja_de_ferrarias_casa_de_armas_ferraria": { "footprint": "4x2", "factor": 0.75, "alturaU": 3.0 },
-    "3x2_casa_do_lenhador_casa_do_pescador_curtume_mina_de_carvao_vinha": { "footprint": "3x2", "factor": 0.8, "alturaU": 2.4 },
-    "2x2_torre_de_vigia": { "footprint": "2x2", "factor": 1.3, "alturaU": 2.6 },
-    "2x1_mina_de_ouro": { "footprint": "2x1", "factor": 0.4, "alturaU": 1.0 },
-    "3x1_mina_de_ferro": { "footprint": "3x1", "factor": 0.4, "alturaU": 1.2 },
-    "3x2_pedreira": { "footprint": "3x2", "factor": 0.4, "alturaU": 1.2 }
+    "3x3_armazem": { "footprint": "3x3", "factor": 1.1302, "alturaU": 3.3906, "status": "MEDIDO", "nota": "Referencia medida: (size.y/size.x) x 3, com a base preenchendo 3x3. Medido hoje 2,9385 u = 13,33% abaixo desta referencia — o transform atual ainda nao preenche o footprint." },
+    "3x3_escola": { "footprint": "3x3", "factor": 0.7585, "alturaU": 2.2755, "status": "MEDIDO", "nota": "Referencia medida. Medido hoje 1,4738 u = 35,23% abaixo." },
+    "4x4_quartel": { "footprint": "4x4", "factor": 0.3981, "alturaU": 1.5923, "status": "MEDIDO", "nota": "Referencia medida. Medido hoje 0,9852 u = 38,13% abaixo. O GLB do quartel e largo e baixo (h/w = 0,398): a arte e coerente, o transform e que a achatou." },
+    "4x2_serraria": { "footprint": "4x2", "factor": 0.4651, "alturaU": 1.8602, "status": "MEDIDO", "nota": "Referencia medida. Medido hoje 1,2091 u = 35,00% abaixo." },
+    "2x2_torre_de_vigia": { "footprint": "2x2", "factor": 1.8, "alturaU": 3.6, "status": "CONTRATUAL", "nota": "Sem GLB homologado: valor de contrato. Remedir quando o asset existir." },
+    "3x3_casa_.armazem_escola_mercado_prefeitura_quartel_capela_moinho_padaria_casa_de_carne_casa_do_ferro_fundicao_casa_de_armas": { "footprint": "3x3", "factor": 1.0, "alturaU": 3.0, "status": "A_MEDIR", "nota": "alturaU PROVISORIA herdada da v1. Recalibrar na varredura de medicao — a tabela de fatores da v1 foi escrita antes de qualquer medicao e nao sobreviveu a ela." },
+    "4x3_casa_mercado_prefeitura_fazenda_curral_estabulo_acude_casa_de_carne": { "footprint": "4x3", "factor": 1.0, "alturaU": 4.0, "status": "A_MEDIR", "nota": "alturaU PROVISORIA herdada da v1. Recalibrar na varredura de medicao." },
+    "4x2_serraria_forja_de_armas_forja_de_ferrarias_casa_de_armas_ferraria": { "footprint": "4x2", "factor": 0.75, "alturaU": 3.0, "status": "A_MEDIR", "nota": "alturaU PROVISORIA herdada da v1. Recalibrar na varredura de medicao." },
+    "3x2_casa_do_lenhador_casa_do_pescador_curtume_mina_de_carvao_vinha": { "footprint": "3x2", "factor": 0.8, "alturaU": 2.4, "status": "A_MEDIR", "nota": "alturaU PROVISORIA herdada da v1. Recalibrar na varredura de medicao." },
+    "2x1_mina_de_ouro": { "footprint": "2x1", "factor": 0.4, "alturaU": 1.0, "status": "A_MEDIR", "nota": "alturaU PROVISORIA herdada da v1. Recalibrar na varredura de medicao." },
+    "3x1_mina_de_ferro": { "footprint": "3x1", "factor": 0.4, "alturaU": 1.2, "status": "A_MEDIR", "nota": "alturaU PROVISORIA herdada da v1. Recalibrar na varredura de medicao." },
+    "3x2_pedreira": { "footprint": "3x2", "factor": 0.4, "alturaU": 1.2, "status": "A_MEDIR", "nota": "alturaU PROVISORIA herdada da v1. Recalibrar na varredura de medicao." }
   },
   "runtimePaths": [
     {
       "path": "src/three/game.ts:111",
-      "appliesTo": "unidade fora de M4_NORMALIZED_UNITS e RECOVERED_UNIT_FILES (serf, woodcutter, stonemason, laborer)",
+      "appliesTo": "unidade fora de M4_NORMALIZED_UNITS e RECOVERED_UNIT_FILES (serf, woodcutter, stonemason)",
       "current": "normalizarModelo(obj, 0.85, true)",
-      "status": "CONFORME"
+      "status": "CONFORME",
+      "measured": "0,8500 u (serf, woodcutter, stonemason) — 15/15 deterministico"
     },
     {
       "path": "src/three/game.ts:111 -> src/three/assets/m4.ts:5",
       "appliesTo": "carpenter e militia (M4_NORMALIZED_UNITS) e farmer, baker, bowman (RECOVERED_UNIT_FILES)",
       "current": "prepareM4Unit(obj) — apenas embrulha em pivô; NAO normaliza a escala",
-      "status": "NAO CONFORME",
-      "required": "mesma normalizacao por altura de 0.85 u do caminho acima"
+      "status": "SUPERDADA — REFUTADA POR MEDICAO",
+      "supersededBy": "AD-V-01 (superada em 2026-10-28)",
+      "measured": "0,8500 u exatas nos 5 tipos — o asset JÁ CHEGA normalizado (public/meshy/lots/m4/manifest.json e lots/mig-006-r/manifest.json declaram normalized_unit: true)",
+      "evidence": "40-verificacao/wp-009-ci-prova/RELATORIO-VERIFICACAO.md item 2 + BUILDER-ESC-01; npm run medir:escala (15/15, deterministico em 4 execucoes)",
+      "action": "NENHUMA. Nao mexer neste caminho: normalizar aqui seria normalizar duas vezes e estragar o que esta certo."
     },
     {
       "path": "src/three/game.ts:126",
       "appliesTo": "arvore em pe",
       "current": "normalizarModelo(a.object, 1.8, true)",
-      "status": "CONFORME"
+      "status": "CONFORME",
+      "measured": "1,8000 u"
     },
     {
-      "path": "src/three/game.ts:111",
-      "appliesTo": "predio",
-      "current": "normalizarModelo(obj, 2.6, false) — normaliza o maior lado e ignora o footprint do dado",
-      "status": "NAO CONFORME",
-      "required": "base exatamente no footprint de data/buildings.json; altura por buildingHeightFactors"
+      "path": "src/three/game.ts:111 (ramo predio)",
+      "appliesTo": "predio com asset 3D",
+      "current": "normalizarModelo(obj, 2.6, false) — escala UNIFORME para que o maior lado horizontal vire 2,6 tiles, ignorando data/buildings.json tamanho",
+      "status": "NAO CONFORME — AD-V-02 CONFIRMADO POR MEDICAO",
+      "measured": "quartel 4x4 = 0,9852 u (cobre 61,9% do footprint) · escola 3x3 = 1,4738 u (64,8%) · serraria 4x2 = 1,2091 u (65,0%) · armazem 3x3 = 2,9385 u (86,7%)",
+      "required": "escalaX = tamanho[0]/size.x ; escalaZ = tamanho[1]/size.z ; escalaY = escalaX ; base no centro do footprint. Ver rules.buildingScaleRule.",
+      "evidence": "40-verificacao/wp-009-ci-prova/RELATORIO-VERIFICACAO.md item 2 + BUILDER-ESC-02"
+    },
+    {
+      "path": "src/three/game.ts:114",
+      "appliesTo": "laborer (sem asset 3D homologado)",
+      "current": "caixa proxy, escala Y fixa 0,75 (m.scale.set(0.35, 0.75, 0.35))",
+      "status": "PENDENTE — PROXY, sem asset homologado",
+      "measured": "0,7500 u (proxy)",
+      "action": "Nao entra no veredito de paridade. Enquanto o asset nao existir, o PLACEHOLDER tem de respeitar a faixa que ele substitui (0,80–0,90 u): 0,75 u esta abaixo do piso de veto. Remedir quando houver GLB homologado."
+    },
+    {
+      "path": "src/three/game.ts:153 (ramo predio)",
+      "appliesTo": "watchtower (sem asset 3D homologado — so sprite 2D)",
+      "current": "caixa 1x1x1 escalada no footprint; altura 1,0000 u",
+      "status": "PENDENTE — PROXY, sem asset homologado",
+      "measured": "1,0000 u (proxy)",
+      "action": "Nao entra no veredito de paridade. O placeholder tem de ler como torre (altura de contrato 3,6 u), nao como caixa. Remedir quando houver GLB homologado."
     }
   ],
   "acceptance": {
     "method": "Medir no runtime a altura em mundo de UMA unidade de cada caminho de normalizacao e de DOIS predios (storehouse 3x3 e watchtower 2x2), e comparar com esta tabela.",
     "tolerance": 0.05,
+    "toleranceMode": "relativa",
+    "criteria": {
+      "C1_unidade": "altura dentro de 0,80–0,90 u (faixa de veto, mais apertada que a tolerancia) E |altura - 0,85| <= 5% do alvo",
+      "C2_arvore": "|altura - 1,8| <= 5% do alvo",
+      "C3_predio_footprint": "|largura - tamanho[0]| <= 0,02 tile E |profundidade - tamanho[1]| <= 0,02 tile — SEM faixa percentual: footprint e contrato de colocacao",
+      "C4_predio_altura": "|altura - alturaU de referencia| <= 5% do alvo E altura dentro de 1,5–3,6 u",
+      "C5_proxy": "item medido por proxygeometrico NAO recebe veredito de paridade: o status e PENDENTE (proxy), nunca 'conforme' nem 'reprovado'"
+    },
+    "proxyRule": "Um proxy mede o placeholder, nao o produto final: ele nao pode reprovar o gate (ninguem conserta asset faltando mexendo em codigo) nem aprova-lo. Fica no relatorio sempre rotulado 'proxy'. O proxy tem veto proprio: enquanto for o que o jogador ve, tem de respeitar a faixa que substitui.",
+    "ferramenta": {
+      "alvo": "95-migracao-threejs/tools/MIG-runtime-escala.js",
+      "vereditoNormativo": "conformeRelativo",
+      "mudaNecessaria": "1) vereditoPredio passa a JULGAR C1 (footprint: |largura - tamanho[0]| <= 0,02 tile E |profundidade - tamanho[1]| <= 0,02 tile) e a reportar conformeAbsoluto como dado, nao como veredito; 2) vereditoUnidade usa a faixa de veto do contrato (0,80-0,90 u) e nao so a tolerancia; 3) item de caminho 'unidade-proxy'/'predio-proxy' recebe status PENDENTE (proxy) e nunca 'conforme' nem 'reprovado'; 4) a leitura da tolerancia vem de rules.unitHeightToleranceMode (relativa) — nao ha mais duas leituras no JSON de saida.",
+      "nota": "Ate a mudanca, a saida pode continuar emitindo conformeAbsoluto e conformeRelativo: o veredito a reportar e o relativo. O script le o contrato de golden-scene/scale.json — por isso a v2 deste arquivo precisa ser copiada para o alvo antes da proxima medicao."
+    },
+    "remeasureTrigger": "Assim que existir GLB homologado de laborer e de watchtower (M1/M2), rodar npm run medir:escala de novo e reemitir os dois vereditos; ate la, a escala da leitura do laborer e da torre de vigia fica NAO VERIFICADA.",
     "requiredEvidence": [
       "JSON de medicao com a altura em mundo por item medido",
       "print da cena com a unidade ao lado do armazem",
@@ -77,7 +137,9 @@
     ],
     "forbidden": [
       "regenerar, retexturizar ou repintar o serf homologado para corrigir escala",
-      "criar asset novo para resolver apresentacao"
+      "criar asset novo para resolver apresentacao",
+      "esticar a arte na vertical em runtime para bater a altura do contrato (distorcao): a altura vem da arte",
+      "escolher a leitura da tolerancia que favorece o verde"
     ]
   },
   "budget": {
