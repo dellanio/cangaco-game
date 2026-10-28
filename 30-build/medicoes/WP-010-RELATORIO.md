@@ -108,10 +108,13 @@ Item a item, onde a leitura antiga escondia a malha de verdade:
 | stonemason (pedreiro) | 0,8500 u | **0,8905 u** | 1,0476× |
 | carpenter, militia, farmer, baker, bowman | 0,8500 u | 0,8500 u | 1,0000× |
 
-Os **8 valores de malha deformada batem exatamente** com a medição independente do
-@Verificador (`40-verificacao/mig-gate-v-head/evidencias/MEDICAO-DEORMADA-HEAD.json`:
+Os **15 valores de malha deformada batem exatamente** com a medição independente do
+@Verificador (`40-verificacao/mig-gate-v-head/evidencias/MEDICAO-DEFORMADA-HEAD.json`):
 serf 0,8459 · lenhador 0,8692 · pedreiro 0,8905 · carpinteiro/militia/fazendeiro/padeiro/
-arqueiro 0,8500). O instrumento corrigido reproduz a verdade que o gate mediu.
+arqueiro 0,8500 · laborer 0,7500 · árvore 1,8000 · armazém 2,9385 · escola 1,4738 ·
+quartel 0,9852 · serraria 1,2091 · torre 1,0000 — **15/15**, e as razões
+(0,9952 / 1,0226 / 1,0476 / 1,0000) também. O instrumento corrigido reproduz a
+verdade que o gate mediu, por um caminho diferente do do @Verificador.
 
 **A classe de defeito:** o ponto cego de **99,52×** (harness 0,8500 u contra malha
 renderizando 84,5939 u) foi medido no commit do gate `ae19cd3` pelo @Revisor e
@@ -196,14 +199,14 @@ está no log:
 ```
 contrato: golden-scene/scale.json v2 (sha256 8B7D33069D750C540ACAD349C5FED5BBFF8C1A6A3DBD412294F74989B60B3082)
 camera:   golden-scene/camera.json v2 (sha256 DEA963E94657C8A90A93FD1FB34442B2F4CBE70EFDAFEF748DD96540D36E55DD)
-commit:   <SHA medido> (<curto>) [arvore limpa]
+commit:   67eecee83f4e355d47c6af70309161619a8c3c25 (67eecee) [arvore limpa]
 tolerancia: relativa (fracao 0.05 do alvo) — leitura unica
 ```
 
-**Determinismo:** 15/15 valores **idênticos** em 3 execuções — 1 no host Windows e 2
-no container Linux (incluindo uma anterior ao ajuste de ambiente). O único campo que
-muda entre execuções é `medido_em` (e `ambiente`/`argsDoNavegador` quando muda o
-container).
+**Determinismo:** 15/15 valores **idênticos** em **4 execuções** — 1 no host Windows e
+3 no container Linux (em commits diferentes: `d997652`, `26171e5` e `67eecee`). O único
+campo que muda entre execuções é `medido_em` (e `ambiente`/`argsDoNavegador` quando
+muda o container).
 
 **Proveniência gravada no artefato:** commit completo, commit curto, estado da árvore
 (vazia), versão e SHA-256 do contrato de escala **e** do contrato de câmera, modo da
@@ -260,7 +263,7 @@ alimentando o Phaser, **byte a byte igual**. O spawn no mundo não mudou.
 | **Média** | **O `prepareM4Unit` do quadril mede 1 e-8 u de diferença** entre a caixa em cache e a malha deformada (ruído de ponto flutuante). | Isolado por limiar de 1e-6 u no JSON (`itensComDivergenciaAcimaDoRuido` × `itensEmQueALeituraEmCacheDivergente`). |
 | **Baixa** | **`MIG_ESCALA_CHROMIUM_ARGS` e `MIG_ESCALA_POINTER`** são entradas de ambiente novas. | Default = comportamento do WP-009 (nenhum argumento; ponteiro ao lado do repo). O JSON grava os argumentos usados. |
 | **Baixa** | O clone Windows **não tem shims `.cmd`/`.ps1`** em `node_modules/.bin` → `npm run build`/`dev` continuam quebrando nele (PIA-V-01). | Não é defeito de produto; medição e gate rodam em container Linux ou com `npm ci` no Windows. O harness **não** depende dos shims (chama `node_modules/vite/bin/vite.js` direto). |
-| **Baixa** | O artefato é medido no commit `X` e carregado pelo commit `Y` (que só acrescenta o arquivo de medição). | Declarado no JSON (`commit` + `arvore`) e neste relatório: `Y − X` = **1 arquivo de dado**, zero código de runtime. Determinismo reconferido: 15/15 idênticos. |
+| **Baixa** | O artefato é medido no commit `67eecee` (árvore **limpa**) e é carregado pelo commit seguinte, que **só acrescenta o arquivo de medição e este relatório** (2 arquivos de dado/doc, **zero código de runtime**). | Declarado no JSON (`commit` + `arvore: []`) e neste relatório. Determinismo reconferido: **15/15 idênticos** em 4 execuções (1 Windows + 3 Linux). O SHA medido é nomeado ao lado do veredito — nenhum veredito aqui depende de leitura herdada. |
 | **Informativo** | A **nota do gate** não foi reemitida e o gate não foi remedido nesta rodada. | A remedição do gate é do @Verificador, em commit vigente. |
 
 ---
