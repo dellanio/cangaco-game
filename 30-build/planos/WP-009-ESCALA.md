@@ -1,0 +1,115 @@
+# WP-009 — Contratos no alvo + medição de escala relativa
+
+**Alvo:** `95-migracao-threejs/` (migração RTS Phaser → Three.js)
+**Branch:** `pkg/wp-009-escala` (base `migracao/threejs-escaramuca` @ `14b344f`)
+**Executor:** Builder · **Data:** 2026-10-28 · **Modo:** POC
+
+## 1. Por que este pacote
+
+O gate visual reprovou a escala relativa com **0,00/10** (MIG-V-01). O @ArtDirector
+levantou a causa candidata em código (`src/three/game.ts:111` escolhe três caminhos de
+escala) e escreveu o contrato (`20-spec/arte/migracao/`). O @GameDesigner escreveu o
+contrato de feel (`20-spec/game-design/game-feel-migracao.md`).
+
+**Dois problemas bloqueiam o gate do alvo:**
+
+1. O alvo **não tem `golden-scene/` nem `tuning/`**. O gate de game feel lê os itens
+   CORE/GÊNERO de `golden-scene/game-feel.md`; sem o arquivo, o gate não tem o que aferir.
+   O único `golden-scene/` da fábrica (`30-build/golden-scene/`) é do **duelo 3D** e não
+   serve para o RTS.
+2. A **magnitude** da escala não conforma **não foi medida**. A hipótese do ArtDirector
+   diz que `prepareM4Unit` "não normaliza a escala" — mas isso é uma afirmação sobre o
+   *código*, não sobre o *resultado em tela*. Os manifestos dos lotes
+   (`public/meshy/lots/m4/manifest.json`, `public/meshy/lots/mig-006-r/manifest.json`)
+   declaram `"normalized_unit": true` e descrevem um wrapper
+   `RuntimeNormalization_085tile_plusZ` **assado no asset**.
+
+> **Regra deste pacote:** a medição decide a correção, não a hipótese. Nada de
+> regenerar, retexturizar ou repintar arte (veto do contrato §9-f).
+
+## 2. Escopo
+
+### Dentro
+
+- **T1** — Copiar os 3 contratos para `95-migracao-threejs/golden-scene/`:
+  `game-feel.md`, `scale.json`, `camera.json`.
+- **T2** — Harness de medição isolado que reproduz **exatamente** os caminhos de
+  `game.ts:111` e a pose de `game.ts:113`, e mede a altura em mundo.
+- **T3** — JSON de medição com a altura em mundo por item medido, confrontado com
+  `golden-scene/scale.json` (tolerância 5 %).
+- **T4** — Print da cena com 1 unidade de cada caminho ao lado do armazém, e print do
+  armazém com a grade do footprint sobreposta (evidência visual do `scale.json`
+  `acceptance.requiredEvidence`).
+
+### Fora
+
+- **A correção de escala** (normalizar o caminho `prepareM4Unit`, reconstruir o
+  footprint dos prédios). Depende do resultado da medição e do card do ArtDirector.
+- Centralizar no centroide da vila (MIG-V-02) e a anti-overlap de rótulos (MIG-V-03) —
+  são AD-V-03/AD-V-04, cards próprios.
+- `tuning/balance-targets.json` — lane do GameDesigner.
+- Qualquer escrita em `D:/projetos/hermes-fabrica` (read-only) ou em `src/sim/**`
+  (D-057: sim congelada byte a byte).
+
+## 3. Spec curta (SDD)
+
+**O que muda (comportamento visível):** nenhum. Este pacote **não muda o jogo**. Ele
+traz os contratos para o alvo e mede a escala que o runtime produz hoje.
+
+**Critérios de aceite (numerados, testáveis):**
+
+1. `golden-scene/game-feel.md`, `golden-scene/scale.json` e `golden-scene/camera.json`
+   existem no alvo e são **byte a byte** os arquivos de `20-spec/`.
+2. `node tools/MIG-runtime-escala.js` produz
+   `40-verificacao/migracao/escala/MEDICAO-ESCALA.json` com, para **cada** item:
+   `alturaCaixaU`, `alturaPoseU`, `larguraPoseU`, `profundidadePoseU`, `minYPose`,
+   caminho de runtime e o veredito contra `golden-scene/scale.json`.
+3. A unidade **serf** (caminho normalizado) mede `alturaCaixaU` = **0,85 ± 0,05**.
+4. Toda unidade tem `minYPose` ≈ 0 (pé no chão) e `alturaPoseU` dentro de 0,80–0,90
+   (faixa de veto do contrato §9-a).
+5. O **storehouse** (3×3) e a **torre de vigia** (2×2) têm `larguraPoseU`/`profundidadePoseU`
+   dentro do footprint do dado (`data/buildings.json`), com a altura por
+   `buildingHeightFactors` de `scale.json`.
+6. Os prints `cena-unidades-armazem.png` e `armazem-footprint.png` existem em
+   `40-verificacao/migracao/escala/`.
+7. `npm run typecheck` verde.
+
+**Arquivos afetados:** `golden-scene/**` (novo), `src/three/medir-escala.ts` (novo),
+`src/three/medir-cena-escala.ts` (novo), `tools/MIG-escala.html` (novo),
+`tools/MIG-cena-escala.html` (novo), `tools/MIG-runtime-escala.js` (novo),
+`30-build/planos/WP-009-ESCALA.md` (novo).
+
+**Fora de escopo:** qualquer arquivo de `src/sim/**`, `data/*.json`, `src/three/game.ts`,
+`src/three/modelo.ts`, `src/three/assets/**` — os caminhos medidos **não** podem mudar
+durante a medição, senão a medição mede outra coisa.
+
+## 4. Como a medição é feita
+
+O harness **reproduz o runtime**, não o reimplementa:
+
+| Item | Origem do caminho |
+|---|---|
+| `normalizarModelo(obj, 0.85, true)` | `src/three/modelo.ts:3` — idêntico por import |
+| `prepareM4Unit(obj)` | `src/three/assets/m4.ts:5` — idêntico por import |
+| `normalizarModelo(obj, 2.6, false)` | `src/three/game.ts:111` (prédio) |
+| `obj.scale.setScalar(1)` | `src/three/game.ts:153` (prédio completo) |
+| proxy de unidade `BoxGeometry(1,1,1)` escala `(0,35; 0,75; 0,35)` | `src/three/game.ts:114` |
+| proxy de prédio escala `(w, 1, d)` | `src/three/game.ts:153` |
+| pose de parada (idle em t=0) | `src/three/apresentacao.ts:4` — idêntico por import |
+
+**Duas caixas por item:**
+
+- `alturaCaixaU` — `Box3.setFromObject()` **antes** da pose. É a base da normalização
+  (é exatamente o que `normalizarModelo` mede) e vale para o item no estado de bind.
+- `alturaPoseU` — `Box3.setFromObject()` **depois** da pose de parada. É o que o
+  jogador vê. A diferença entre as duas mede a **estabilidade da normalização entre
+  idle e walk** (regra R2 do contrato).
+
+Sem GPU: a medição é `Box3`, não rasterização — o harness não cria `WebGLRenderer`.
+O navegador é Chromium headless do Playwright, um contexto por GLB.
+
+## 5. Risco aceito
+
+O `skeleton.update()` depende de `mixer.update(0)`. Se o rig de um asset não tiver
+`Armature|clip0|baselayer`, a pose medida é a de bind — isso é **anotado no JSON**
+(`clipIdle: null`), nunca escondido.
