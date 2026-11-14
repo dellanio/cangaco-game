@@ -2881,3 +2881,13 @@ Aceite antes do codigo: `94c6cc7b`, com emenda `22a42e54` (sao 28 ids do manifes
 - **`SHOT-vite-orfao` aceite 2b instável (2026-10-31):** causa — o Windows reaproveita o PID do dono que já saiu, e na suíte inteira outro processo herdava o PID e parecia o dono vivo. `tools/_servidor.js` agora só considera o dono vivo se, além do PID, ele nasceu antes do vite que subiu (`donoAindaVivo`, horário de criação no Windows).
 - **Unidades em 3D (conferido no código):** os 29 tipos de `data/units.json` têm representação 3D. Com GLB próprio: serf, laborer, stonemason, woodcutter, carpenter, farmer, baker, militia, bowman (9). Com variante local (`unit-variants.ts`, sobre o modelo mais próximo): os outros 20, com cavalo no scout e no knight.
 - Timeout (não asserção) dos grupos "a guarda do eslint/import acusa" de `J-SAVE-DETERMINISMO-ENTRE-NAVEGADORES` e `J-SAVE-LADO-DO-COMANDO` subiu para 20 s: rodam o ESLint de verdade e estouravam 5 s sob a suíte (passam sozinhos, 76/76). Suíte completa depois disso: 471/471 arquivos, 3579 testes (`40-verificacao/claude-igreja/testes-final2.log`).
+
+- **Vegetação "sem asset 3D" no carregamento frio (2026-11-14, relato do operador com tela):** árvore, pedra e cardume
+  ficavam como bloco provisório com o rótulo "sem asset 3D" quando o modelo chegava depois da primeira montagem da
+  camada. A otimização de desempenho fazia a vegetação só se remontar quando os recursos ou a névoa mudavam, e não
+  quando um modelo terminava de carregar. Conserto em `src/three/layers/vegetation.ts`: a camada guarda os tipos
+  desenhados como provisórios e se remonta quando algum deles fica disponível. Teste
+  `tests/MIG-three-vegetacao-asset-tardio.test.ts` (vermelho antes, verde depois). Evidência:
+  `40-verificacao/claude-igreja/vegetacao-tardia.cjs`, com cada modelo atrasado 4 s. Sem o conserto, o rótulo da pedra
+  fica depois de os 68 modelos chegarem (`vegetacao-tardia-sem-correcao.png`). Com o conserto, nenhum rótulo
+  (`vegetacao-tardia.png`). `verify:rapido` verde.

@@ -152,6 +152,8 @@ export function createVegetationLayer(options: VegetationOptions): VegetationLay
   let dirty = true, lastRevision: number | undefined, disposed = false, signature = 0, discoveredCount = -1;
   let lastRecursos: unknown = null, lastStep: unknown = null;
   let drawnProxies: ResourceDescriptor[] = [];
+  // Asset types drawn as stand-ins because their model had not loaded yet at the last rebuild.
+  let pendingTypes = new Set<string>();
   let counters = { total: 0, drawn: 0, hiddenByDiscovery: 0, byArtKey: {} as Record<string, number>, proxies: 0, assets: 0, labels: 0 };
 
   function instanced(geometry: T.BufferGeometry, material: T.Material | T.Material[], capacity: number, art: string): T.InstancedMesh {
@@ -204,7 +206,7 @@ export function createVegetationLayer(options: VegetationOptions): VegetationLay
     for (const b of batches.values()) for (const m of b.mesh) m.count = 0;
     const byArtKey: Record<string, number> = {};
     let hidden = 0, proxies = 0, assets = 0;
-    drawnProxies = [];
+    drawnProxies = []; pendingTypes = new Set();
     const visible: { d: ResourceDescriptor; key: string }[] = [];
     const needed = new Map<string, { d: ResourceDescriptor; n: number }>();
     for (const d of list) {
@@ -228,7 +230,11 @@ export function createVegetationLayer(options: VegetationOptions): VegetationLay
         m.count++;
       }
       byArtKey[d.artKey] = (byArtKey[d.artKey] ?? 0) + 1;
-      if (batch.asset) assets++; else { proxies++; drawnProxies.push(d); }
+      if (batch.asset) assets++; else {
+        proxies++; drawnProxies.push(d);
+        const type = options.assetTypes?.[d.artKey];
+        if (type) pendingTypes.add(type);
+      }
     }
     for (const b of batches.values()) for (const m of b.mesh) {
       m.instanceMatrix.needsUpdate = true;
@@ -302,6 +308,8 @@ export function createVegetationLayer(options: VegetationOptions): VegetationLay
         for (const d of list) if (vision.discovered(d.gx, d.gy)) n++;
         if (n !== discoveredCount) dirty = true;
       }
+      // a model that finished loading after the last rebuild replaces its stand-ins (cold load, slow disk)
+      if (!dirty) for (const type of pendingTypes) if (options.assets?.has(type)) { dirty = true; break; }
       if (dirty) {
         rebuild(vision); dirty = false; lastRevision = vision.revision;
         discoveredCount = list.reduce((n, d) => n + (vision.discovered(d.gx, d.gy) ? 1 : 0), 0);
