@@ -60,7 +60,8 @@ describe('J-SAVE-DETERMINISMO — aceite 1: a regra do arco com o cosseno do dad
   });
 });
 
-describe('J-SAVE-DETERMINISMO — aceite 3: a guarda do eslint acusa', () => {
+// timeout so contra travar (CLAUDE.md §8): roda o ESLint de verdade e estourava 5 s sob a suite inteira
+describe('J-SAVE-DETERMINISMO — aceite 3: a guarda do eslint acusa', { timeout: 20_000 }, () => {
   const eslint = new ESLint();
   /** Lint de um texto "como se" fosse um arquivo de src/sim/ (sem criar arquivo no disco). */
   const regrasQueAcusam = async (codigo: string, arquivo = 'src/sim/zz-guarda-de-determinismo.ts'): Promise<string[]> => {

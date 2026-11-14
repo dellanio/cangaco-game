@@ -32,8 +32,29 @@ export function dadosDaFsm(d: {
   };
 }
 
+/**
+ * Copia na escrita, uma vez por etapa do tick. Dentro de `step` (e so la), o mapa `porId` que um `comUnidade`
+ * da mesma etapa (um sistema, um comando: `tick.ts etapa`) ja copiou e reaproveitado: so essa etapa o conhece, e
+ * o estado que entrou nela continua intacto. Antes, cada unidade alterada copiava o mapa inteiro (O(n) por unidade, O(n^2) por tick: 1/3 do
+ * tick com 300 unidades). Fora de `step`, copia sempre, como antes.
+ */
+let geracao = 0;
+let dentroDoStep = false;
+const copiadoNaGeracao = new WeakMap<object, number>();
+export function abrirTickDeEscrita(): void { geracao += 1; dentroDoStep = true; }
+export function fecharTickDeEscrita(): void { dentroDoStep = false; }
+/** Uma etapa nova dentro do tick (um sistema, um comando): o que a etapa anterior copiou nao muda mais. */
+export function novaEtapaDeEscrita(): void { geracao += 1; }
+
 export function comUnidade(state: GameState, unidade: Unidade): GameState {
-  return { ...state, unidades: { ...state.unidades, porId: { ...state.unidades.porId, [unidade.id]: unidade } } };
+  const porId = state.unidades.porId;
+  if (dentroDoStep && copiadoNaGeracao.get(porId) === geracao) {
+    (porId as Record<string, Unidade>)[unidade.id] = unidade;
+    return { ...state, unidades: { ...state.unidades, porId } };
+  }
+  const novo = { ...porId, [unidade.id]: unidade };
+  if (dentroDoStep) copiadoNaGeracao.set(novo, geracao);
+  return { ...state, unidades: { ...state.unidades, porId: novo } };
 }
 
 /** Troca um predio no estado. Era privado em `systems/laborers.ts` (F11c) e

@@ -112,7 +112,10 @@
     {
       "lado": 1,
       "nome": "Cabo Branco",
-      "estoque": {},
+      "estoque": {
+        "timber": 30,
+        "stone": 30
+      },
       "predios": [
         {
           "id": "metallurgists",
@@ -154,8 +157,59 @@
           "quantidade": 4,
           "gx": 110,
           "gy": 76
+        },
+        {
+          "tipo": "laborer",
+          "quantidade": 3,
+          "gx": 115,
+          "gy": 67
+        },
+        {
+          "tipo": "serf",
+          "quantidade": 3,
+          "gx": 115,
+          "gy": 67
         }
-      ]
+      ],
+      "ia": {
+        "reforco": {
+          "segundos": 90,
+          "maximoDaSobra": 24,
+          "tipos": [
+            "sword_fighter",
+            "crossbowman",
+            "axe_fighter"
+          ]
+        },
+        "ataques": [
+          {
+            "repetir": true,
+            "aPartirDe_segundos": 540,
+            "homens": 8,
+            "intervalo_segundos": 300
+          }
+        ],
+        "obras": [
+          {
+            "id": "watchtower",
+            "gx": 110,
+            "gy": 57,
+            "aPartirDe_segundos": 300
+          },
+          {
+            "id": "watchtower",
+            "gx": 116,
+            "gy": 57,
+            "aPartirDe_segundos": 500
+          },
+          {
+            "id": "barracks",
+            "gx": 109,
+            "gy": 63,
+            "aPartirDe_segundos": 800
+          }
+        ]
+      }
     }
   ],
   "mapa": {

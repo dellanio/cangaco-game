@@ -13,7 +13,7 @@ const ORDEM_DA_FASE = [
   'id', 'fase', 'local', 'titulo', 'ato', 'modo', 'escala', 'semente', 'gerador', '_doc',
   'narrativa', 'desafio', 'libera', 'objetivos', 'ondas', 'lados', 'mapa',
 ];
-const ORDEM_DO_LADO = ['lado', 'nome', 'estoque', 'predios', 'unidades'];
+const ORDEM_DO_LADO = ['lado', 'nome', 'estoque', 'predios', 'unidades', 'ia'];
 const ORDEM_DO_PREDIO = ['id', 'gx', 'gy'];
 const ORDEM_DA_UNIDADE = ['tipo', 'quantidade', 'gx', 'gy'];
 const ORDEM_DO_MAPA = ['largura', 'altura', 'legenda', 'linhas', 'recursos'];

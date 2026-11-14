@@ -50,6 +50,7 @@ import { FSM_ATIRANDO, FSM_INDO_LUTAR, FSM_LUTANDO } from './combate';
 import { aplicarEnqueueTraining } from './escolas';
 import { ehTickDaRevisao, pedidosDoPrefeito } from '../prefeito';
 import { ehAlvoDeCaptura } from '../fase';
+import { rodarRoteiroDaIA } from './ia-campanha';
 
 const lutando = (u: Unidade): boolean => u.fsm === FSM_INDO_LUTAR || u.fsm === FSM_LUTANDO || u.fsm === FSM_ATIRANDO;
 
@@ -87,7 +88,7 @@ function guarnecer(state: GameState, lado: number, ia: IADoLado, dados: GameData
     const tipo = tipoDeGrupo(u.tipo, dados);
     const i = ordem.find((k) => {
       const p = posicoes[k];
-      return p !== undefined && p.tipoDeGrupo === tipo && p.membros.length < tamanho;
+      return p !== undefined && p.tipoDeGrupo === tipo && p.membros.length < (p.tamanho ?? tamanho);
     });
     const p = i === undefined ? undefined : posicoes[i];
     if (i !== undefined && p !== undefined) posicoes[i] = { ...p, membros: [...p.membros, id] };
@@ -195,7 +196,7 @@ function reporPeloQuartel(
   let atual = state;
   const events: GameEvent[] = [];
   for (const p of ia.posicoes) {
-    if (p.membros.length >= numerosDaIA(state, lado, dados).tamanhoDoGrupo) continue;
+    if (p.membros.length >= (p.tamanho ?? numerosDaIA(state, lado, dados).tamanhoDoGrupo)) continue;
     // C8: o mais forte que o quartel consegue formar agora, na ordem do KaM
     // (`combat.json: ia.ordemDeTreino`, o AI_TROOP_TRAIN_ORDER), pela MESMA regra do comando
     const ordem: readonly string[] = (dados.combate.ia.ordemDeTreino as Readonly<Record<string, readonly string[]>>)[p.tipoDeGrupo] ?? [];
@@ -296,6 +297,14 @@ export function sistemaDaIA(state: GameState, dados: GameData, tick: number): Re
     const reposto = reporPeloQuartel(atual, lado, guarnecida, dados);
     atual = reposto.state;
     events.push(...reposto.events);
+    // I-IA-CAMPANHA: o lado com roteiro na fase reforca, expande e ataca pelo roteiro; com ataques no
+    // roteiro, o ataque guloso dos 9 nao vale (o ADD_AI_ATTACK do KaM substitui o ataque automatico)
+    const roteiro = rodarRoteiroDaIA(atual, lado, atual.ia?.[chave] ?? guarnecida, tick, dados, alvoDoAtaque);
+    if (roteiro !== null) {
+      atual = roteiro.state;
+      events.push(...roteiro.events);
+      if ((atual.ia?.[chave]?.campanha?.ultimoAtaque.length ?? 0) > 0) continue;
+    }
     atual = atacarComASobra(atual, lado, guarnecida, dados);
   }
   return { state: atual, events };

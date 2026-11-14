@@ -116,6 +116,8 @@ export function createRoadsFieldsLayer(deps: LayerDependencies, input: RoadsFiel
   const roads = batch('roads', theme.paleta.terra);
   const plans = batch('road-plans', theme.paleta.algodaoCru, 0.35);
   const bridges = batch('road-diagonal-links', theme.paleta.terra, 1, 2);
+  // Finished roads are painted by the terrain shader's road mask; these batches keep their counts only.
+  roads.visible = bridges.visible = false;
   const fields = batch('fields', theme.terreno.campoArado);
   const fieldPlans = batch('field-plans', theme.paleta.terra, 0.35);
   const furrows = batch('field-furrows', theme.paleta.terraQueimada, 1, STYLE.furrows);
@@ -125,7 +127,10 @@ export function createRoadsFieldsLayer(deps: LayerDependencies, input: RoadsFiel
   const previewLinks = batch('preview-diagonal-links', PREVIEW.valid, PREVIEW.opacity, 2);
   const dummy = new T.Object3D(), color = new T.Color();
   let state: GameState | null = null, tiles: readonly RoadFieldTile[] = [], drag: DragPreview | null = null;
-  let dirty = true, side = -1, disposed = false;
+  let dirty = true, side = -1, disposed = false, lastRefs: unknown[] = [], lastReadTick = -1;
+  // Parsed once per theme colour: `Color.set(string)` per tile per tick showed in the profile with thousands of fields.
+  const parsed = new Map<string, T.Color>();
+  const colorOf = (base: string): T.Color => { let c = parsed.get(base); if (!c) { c = new T.Color(base); parsed.set(base, c); } return c; };
   const roadStage: Record<EstagioDaRua, number> = { marcado: 0, pedras: 0.25, 'obra-1': 0.5, 'obra-2': 0.8 };
   function put(mesh: T.InstancedMesh, x: number, z: number, sx: number, sy: number, sz: number,
     y: number, tint?: T.ColorRepresentation, angle = 0) {
@@ -144,13 +149,22 @@ export function createRoadsFieldsLayer(deps: LayerDependencies, input: RoadsFiel
     if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
   }
   function reset() {
-    state = null; tiles = []; drag = null; dirty = true; side = -1;
+    state = null; tiles = []; drag = null; dirty = true; side = -1; lastRefs = []; lastReadTick = -1;
     for (const mesh of meshes) mesh.count = 0;
   }
   return {
     root, fields,
     snapshot: () => ({ tiles, preview: drag }),
-    sync(_previous, current) { if (disposed) return; state = current; tiles = readRoadsFields(current); dirty = true; },
+    sync(_previous, current) {
+      if (disposed) return; state = current;
+      // The state is immutable: when none of the maps this layer reads was replaced, only the crop growth
+      // (a function of the tick) moves, and slowly. Re-read at most once a second then; re-uploading thousands
+      // of field instances per tick showed in the profile.
+      const refs = [current.estradas, current.estradasPlanejadas, current.camposPlanejados, current.recursos, current.pedraNoCanteiro, current.jobs];
+      if (refs.every((r, i) => r === lastRefs[i]) && current.tick - lastReadTick < 10 && current.tick >= lastReadTick) return;
+      lastRefs = refs; lastReadTick = current.tick;
+      tiles = readRoadsFields(current); dirty = true;
+    },
     draw(context) {
       if (!state || disposed) return;
       if (dirty || side !== context.vision.side) {
@@ -159,7 +173,7 @@ export function createRoadsFieldsLayer(deps: LayerDependencies, input: RoadsFiel
         for (const t of tiles) {
           if (!visible(t, context)) continue;
           const shade = context.vision.visible(t.gx, t.gy) ? 1 : 0.4;
-          const tint = (base: string) => color.set(base).multiplyScalar(shade).getHex();
+          const tint = (base: string) => color.copy(colorOf(base)).multiplyScalar(shade).getHex();
           if (t.kind === 'road' || t.kind === 'road-plan') {
             put(t.kind === 'road' ? roads : plans, t.gx + 0.5, t.gy + 0.5,
               STYLE.roadWidth, 0.025, STYLE.roadWidth, STYLE.groundY,

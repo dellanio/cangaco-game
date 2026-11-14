@@ -118,10 +118,13 @@ function inimigoEncostado(state: GameState, u: Unidade, dados: GameData): Unidad
   if (ehAlvoDeCaptura(state, u, dados)) return null;
   for (const id of state.unidades.ordem) {
     const outro = state.unidades.porId[id];
-    if (outro === undefined || !saoInimigos(state, u.lado, outro.lado)) continue;
+    // a distancia primeiro: e a checagem barata, e a que quase sempre falha. A ordem das condicoes nao muda
+    // qual unidade sai (a primeira de `unidades.ordem` que passa em todas), so o custo com muita tropa.
+    if (outro === undefined || !encostadas(u, outro)) continue;
+    if (!saoInimigos(state, u.lado, outro.lado)) continue;
     if (ehAlvoDeCaptura(state, outro, dados)) continue;
     if (hpMaximoDoTipo(outro.tipo, dados) === null) continue;
-    if (encostadas(u, outro)) return outro;
+    return outro;
   }
   return null;
 }

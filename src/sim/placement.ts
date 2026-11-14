@@ -2,7 +2,7 @@ import type { GameState } from './state';
 import type { GameData } from './data/types';
 import { gameData } from './data';
 import { estaDesbloqueado } from './desbloqueio';
-import { trancadoNaFase } from './fase';
+import { ehLadoDaIADaFase, trancadoNaFase } from './fase';
 import { bordaSul, caixaDeTipo, caixaDoPredio, caixasSeSobrepoem } from './footprint';
 import { ehEstrada, ehPlanejada } from './estradas';
 import { ehTransponivel } from './mapa';
@@ -97,13 +97,17 @@ function recusa(motivo: MotivoDeRecusa): ResultadoDePosicionamento {
  */
 export function canPlace(
   state: GameState, buildingId: string, gx: number, gy: number,
-  dados: GameData = gameData,
+  dados: GameData = gameData, lado?: number,
 ): ResultadoDePosicionamento {
   const candidato = caixaDeTipo(buildingId, gx, gy, dados);
   if (candidato === null) return recusa('predio-desconhecido');
 
-  if (trancadoNaFase(state, buildingId, 'predios', dados)) return recusa('fase-trancada');
-  if (!estaDesbloqueado(state, buildingId, dados)) return recusa('bloqueado');
+  // I-IA-CAMPANHA: a liberacao da fase e a arvore de desbloqueio sao do JOGADOR. A IA de um lado da fase
+  // constroi o que o roteiro dela manda (no KaM, a missao decide o que a IA ergue), entao as duas nao valem
+  // para ela.
+  const roteirizado = lado !== undefined && ehLadoDaIADaFase(state, lado);
+  if (!roteirizado && trancadoNaFase(state, buildingId, 'predios', dados)) return recusa('fase-trancada');
+  if (!roteirizado && !estaDesbloqueado(state, buildingId, dados)) return recusa('bloqueado');
 
   const { largura, altura } = dados.terreno.mapaPadrao;
   if (candidato.x0 < 0 || candidato.y0 < 0 || candidato.x1 > largura || candidato.y1 > altura) {

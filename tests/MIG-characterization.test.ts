@@ -11,4 +11,4 @@ it('MIG-A: menu seed e dez estados integrais da referencia Phaser', () => {
   s.passo(); const d=ref.dumps.find(d=>d.tick===t);
   if(d) expect(s.estado, `tick ${t}: estado, RNG e eventos`).toEqual(d.estado);
  }
-});
+}, 20_000); // timeout so contra travar (CLAUDE.md §8); estourava 5 s sob a suite inteira

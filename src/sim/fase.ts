@@ -99,8 +99,22 @@ export function trancadoNaFase(state: GameState, tipo: string, lista: 'predios' 
  */
 export function ehAlvoDeCaptura(state: GameState, u: Unidade, dados: GameData): boolean {
   if (state.fase === undefined) return false;
-  const fase = dados.campanha.fases.find((f) => f.id === state.fase?.id);
-  return fase !== undefined && fase.objetivos.vitoria.some((o) => o.tipo === 'capturar' && o.lado === u.lado && o.unidade === u.tipo);
+  return alvosDeCaptura(dados, state.fase.id).has(`${u.lado}:${u.tipo}`);
+}
+
+/** Os `lado:tipo` que a fase manda capturar, uma vez por `dados` e fase (o combate pergunta por par de
+ *  unidades; procurar a fase a cada chamada pesava com muita tropa). `dados` nao muda depois de carregado. */
+const capturaPorDados = new WeakMap<GameData, Map<string, ReadonlySet<string>>>();
+function alvosDeCaptura(dados: GameData, id: string): ReadonlySet<string> {
+  let porFase = capturaPorDados.get(dados);
+  if (porFase === undefined) { porFase = new Map(); capturaPorDados.set(dados, porFase); }
+  let alvos = porFase.get(id);
+  if (alvos === undefined) {
+    const fase = dados.campanha.fases.find((f) => f.id === id);
+    alvos = new Set((fase?.objetivos.vitoria ?? []).filter((o) => o.tipo === 'capturar').map((o) => `${o.lado}:${o.unidade}`));
+    porFase.set(id, alvos);
+  }
+  return alvos;
 }
 
 /** I-COMBATE-FASE-INIMIGO-DEFENDE — as posicoes de defesa de um grupo de militares da fase: blocos de
@@ -110,16 +124,23 @@ export function ehAlvoDeCaptura(state: GameState, u: Unidade, dados: GameData): 
  *  mesmos tiles. */
 function posicoesDoGrupo(
   id: string, ponto: { gx: number; gy: number }, grupo: PosicaoDeDefesa['tipoDeGrupo'], membros: readonly string[],
-  tamanho: number, dados: GameData, onde: (id: string) => { gx: number; gy: number },
+  tamanho: number, dados: GameData, onde: (id: string) => { gx: number; gy: number }, doTamanhoQueNasceu = false,
 ): PosicaoDeDefesa[] {
   const blocos: PosicaoDeDefesa[] = [];
   for (let i = 0; i < membros.length; i += tamanho) {
     blocos.push({
       id: `${id}-${i / tamanho}`, ponto: i === 0 ? ponto : onde(membros[i] as string), tipoDeGrupo: grupo, raio: dados.campanha.defesa.raio_tiles,
       linha: grupo === 'distancia' ? 'tras' : 'frente', membros: membros.slice(i, i + tamanho),
+      // I-IA-CAMPANHA: com roteiro, a posicao comporta o que nasceu nela; o reforco que passa vira sobra (ataque)
+      ...(doTamanhoQueNasceu ? { tamanho: membros.slice(i, i + tamanho).length } : {}),
     });
   }
   return blocos;
+}
+
+/** I-IA-CAMPANHA — o `lado` e uma IA da fase em curso (nao o jogador): ela constroi o que o roteiro manda. */
+export function ehLadoDaIADaFase(state: GameState, lado: number): boolean {
+  return state.fase !== undefined && lado !== LADO_DO_JOGADOR;
 }
 
 /** O estado inicial da fase `id`. `dados` precisa ser o da fase (`dadosDaFase`): e o mapa dele. */
@@ -167,10 +188,12 @@ export function criarFase(id: string, dados: GameData): GameState {
       if (lado.lado !== LADO_DO_JOGADOR && grupo !== null && classeDaUnidade(u.tipo, dados) === 'militar' && !capturado) {
         const posicoes = (posicoesPorLado[String(lado.lado)] ??= []);
         posicoes.push(...posicoesDoGrupo(`g${g}`, { gx: u.gx, gy: u.gy }, grupo, nascidos, numerosDaIA(comPredios, lado.lado, dados).tamanhoDoGrupo, dados,
-          (uid) => { const x = unidades[uid] as Unidade; return { gx: x.gx, gy: x.gy }; }));
+          (uid) => { const x = unidades[uid] as Unidade; return { gx: x.gx, gy: x.gy }; }, lado.ia !== undefined));
       }
     }
   }
+  // I-IA-CAMPANHA: o lado com roteiro (`ia` no dado) tem IA mesmo sem tropa no comeco: o reforco a forma
+  for (const l of fase.lados) if (l.lado !== LADO_DO_JOGADOR && l.ia !== undefined) posicoesPorLado[String(l.lado)] ??= [];
   const ia: Record<string, IADoLado> = Object.fromEntries(Object.entries(posicoesPorLado).map(([lado, posicoes]) => [lado, { posicoes }]));
   // I-OBRA-FASE-LIBERA: os predios do jogador no comeco contam como ja construidos, para a arvore de
   // desbloqueio (GDD §5.2) valer na fase como no jogo livre

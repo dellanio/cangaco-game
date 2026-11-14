@@ -618,7 +618,28 @@ export interface LadoDaFaseData {
   readonly estoque: Readonly<Record<string, number>>;
   readonly predios: readonly { readonly id: string; readonly gx: number; readonly gy: number }[];
   readonly unidades: readonly { readonly tipo: string; readonly quantidade: number; readonly gx: number; readonly gy: number }[];
+  /** I-IA-CAMPANHA — o roteiro da IA deste lado na fase (o SET_AI_* / ADD_AI_ATTACK da missao do KaM),
+   *  com os tempos ja em ticks. AUSENTE: a IA so defende e ataca com a sobra (a de sempre). */
+  readonly ia?: IADaFaseData;
 }
+
+/** I-IA-CAMPANHA — o que a IA de um lado faz na fase. Cada parte e opcional no dado. */
+export interface IADaFaseData {
+  /** O `EquipRate` + `MaxSoldiers` do KaM (KM_AISetup.pas:26-27): cada quartel completo do lado equipa um
+   *  soldado a cada `ticks`. O soldado novo completa primeiro as posicoes de defesa; o teto `maximoDaSobra`
+   *  conta so os militares FORA das posicoes (a retaguarda do KaM, de onde sai o ataque). O tipo roda pela
+   *  lista `tipos`. Derrubar o quartel corta o reforco. */
+  readonly reforco?: { readonly ticks: Ticks; readonly maximoDaSobra: number; readonly tipos: readonly string[] };
+  /** O ADD_AI_ATTACK do KaM (KM_AIAttacks.pas:19-20, 74-75): o ataque sai quando a fase passou de
+   *  `aPartirDoTick` E o lado tem pelo menos `homens` militares livres (fora das posicoes). `repetir`
+   *  volta depois de `intervaloTicks`. Com ataques no roteiro, o ataque guloso dos 9 nao vale. */
+  readonly ataques: readonly AtaqueDaFaseData[];
+  /** A expansao: a IA poe a planta (`PlaceBlueprint`, o mesmo do jogador) a partir de `tick`, e os
+   *  trabalhadores dela constroem. Lugar ocupado: tenta de novo na proxima revisao. */
+  readonly obras: readonly ObraDaFaseData[];
+}
+export interface AtaqueDaFaseData { readonly repetir: boolean; readonly aPartirDoTick: Ticks; readonly homens: number; readonly intervaloTicks: Ticks }
+export interface ObraDaFaseData { readonly id: string; readonly gx: number; readonly gy: number; readonly tick: Ticks }
 
 /** I-COMBATE-FASE-ONDAS-E-OBJETIVOS — uma onda, com o momento ja em ticks desde o comeco da fase. */
 export interface OndaDaFaseData {

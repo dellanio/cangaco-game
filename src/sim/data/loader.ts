@@ -4,7 +4,7 @@ import type {
   EntregaData, GameData, ModoDeTrabalho, ModosDoPredio, MovimentoData, ProducaoData, ReceitaDePredio,
   MapaData, RecursosData, RegimeDeRecurso, TerrenoData, TerrenoDeMapa, TerrenoTipo,
   LimiaresEmTicks, NumerosDaIA, Ticks, TileDeMapa, TipoDeRecurso, UnidadesData, VisaoData,
-  CampanhaData, FaseData, ObjetivoDaFaseData,
+  CampanhaData, FaseData, LadoDaFaseData, ObjetivoDaFaseData,
 } from './types';
 import { TERRENOS_DE_MAPA } from './terrenos';
 import { hashDeTexto } from './hash';
@@ -387,6 +387,13 @@ function escalaDe(escalas: RawGameData['time']['escalas'], nome: string | null):
 
 /** I-TERRENO-FASE-NA-SIM — as fases da campanha em ordem de numero, com `aos_segundos` e `segundos`
  *  convertidos em ticks pela escala que cada fase declara (CLAUDE.md §5: uma vez, aqui). */
+/** I-IA-CAMPANHA — o bloco `ia` de um lado da fase como o JSON o escreve (segundos na escala da fase). */
+interface IADaFaseCru {
+  readonly reforco?: { readonly segundos: number; readonly maximoDaSobra: number; readonly tipos: readonly string[] };
+  readonly ataques?: readonly { readonly repetir?: boolean; readonly aPartirDe_segundos: number; readonly homens: number; readonly intervalo_segundos?: number }[];
+  readonly obras?: readonly { readonly id: string; readonly gx: number; readonly gy: number; readonly aPartirDe_segundos: number }[];
+}
+
 function carregarCampanha(
   raw: RawGameData, escalas: RawGameData['time']['escalas'], tickHz: number,
   registrar: (caminho: string, grupo: string | null, valorBase: number, unidade: string, ticks: Ticks) => Ticks,
@@ -410,7 +417,23 @@ function carregarCampanha(
         derrota: f.objetivos.derrota.map((o, i) => objetivo(o, `objetivos.derrota[${i}]`)),
       },
       ondas: f.ondas.map((o, i) => ({ tick: emTicks(`ondas[${i}].aos_segundos`, o.aos_segundos), lado: o.lado, de: o.de, tropas: o.tropas })),
-      lados: f.lados,
+      lados: f.lados.map((l, li) => {
+        const ia = (l as { ia?: IADaFaseCru }).ia;
+        if (ia === undefined) return l as LadoDaFaseData;
+        const c = `lados[${li}].ia`;
+        const reforco = ia.reforco === undefined ? {} : { reforco: {
+          ticks: emTicks(`${c}.reforco.segundos`, ia.reforco.segundos),
+          maximoDaSobra: ia.reforco.maximoDaSobra, tipos: ia.reforco.tipos } };
+        return { ...(l as LadoDaFaseData), ia: {
+          ...reforco,
+          ataques: (ia.ataques ?? []).map((a, i) => ({
+            repetir: a.repetir === true, homens: a.homens,
+            aPartirDoTick: emTicks(`${c}.ataques[${i}].aPartirDe_segundos`, a.aPartirDe_segundos),
+            intervaloTicks: a.intervalo_segundos === undefined ? 0 : emTicks(`${c}.ataques[${i}].intervalo_segundos`, a.intervalo_segundos),
+          })),
+          obras: (ia.obras ?? []).map((o, i) => ({ id: o.id, gx: o.gx, gy: o.gy, tick: emTicks(`${c}.obras[${i}].aPartirDe_segundos`, o.aPartirDe_segundos) })),
+        } };
+      }),
     };
   });
   fases.forEach((f, i) => {

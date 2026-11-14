@@ -45,6 +45,7 @@
   "dependencies": {
     "phaser": "3.90.0",
     "ws": "^8.22.0",
-    "three": "0.180.0"
+    "three": "0.180.0",
+    "meshoptimizer": "0.22.0"
   }
 }

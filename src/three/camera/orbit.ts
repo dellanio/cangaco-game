@@ -33,7 +33,8 @@ export function mountOrbit(canvas: HTMLCanvasElement, options: {
     if (!(event.buttons & 4)) { cancel(); return; }
     const dx = event.clientX - pointer.x, dy = event.clientY - pointer.y;
     pointer.x = event.clientX; pointer.y = event.clientY;
-    options.move(dx * ORBIT_DEGREES_PER_PIXEL, -dy * ORBIT_DEGREES_PER_PIXEL);
+    // Dragging down tilts the view down with the hand (operator report: the old -dy felt inverted).
+    options.move(dx * ORBIT_DEGREES_PER_PIXEL, dy * ORBIT_DEGREES_PER_PIXEL);
   }, events);
   canvas.addEventListener('pointerup', event => {
     if (pointer?.id === event.pointerId && event.button === 1) { event.preventDefault(); cancel(); }

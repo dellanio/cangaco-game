@@ -468,7 +468,8 @@ describe('J-SAVE-LADO-DO-COMANDO — aceite 4: vitoria por lado', () => {
 
 // ---------- aceite 5 ----------
 
-describe('J-SAVE-LADO-DO-COMANDO — aceite 5: a guarda do import acusa', () => {
+// timeout so contra travar (CLAUDE.md §8): roda o ESLint de verdade e estourava 5 s sob a suite inteira
+describe('J-SAVE-LADO-DO-COMANDO — aceite 5: a guarda do import acusa', { timeout: 20_000 }, () => {
   const eslint = new ESLint();
   const acusa = async (codigo: string, arquivo: string): Promise<string[]> => {
     const [r] = await eslint.lintText(codigo, { filePath: arquivo });

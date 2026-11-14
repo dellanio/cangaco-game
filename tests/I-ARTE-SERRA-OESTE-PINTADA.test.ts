@@ -47,7 +47,7 @@ describe('I-ARTE-SERRA-OESTE-PINTADA — fontes e composicao regional',()=>{
  it('as seis fases mantem apoio integral na base e veios separados sem cruzar especies',()=>{
   const base=image(cfg.images[0]!.file),sets: Set<string>[]=[];
   for(const p of cfg.positions){const occupied=new Set<string>();for(const s of cfg.images.filter(i=>i.key.startsWith(`serra-oeste:${p.type}:`))){const v=image(s.file);for(let y=0;y<v.height;y++)for(let x=0;x<v.width;x++)if(v.data[(y*v.width+x)*4+3]!>=128){const xx=p.pixelX+x-64,yy=p.pixelY+y-112;expect(base.data[(yy*base.width+xx)*4+3]).toBeGreaterThanOrEqual(128);occupied.add(`${xx},${yy}`)}}for(const other of sets)for(const k of occupied){const[x,y]=k.split(',').map(Number);for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++)expect(other.has(`${x!+dx},${y!+dy}`)).toBe(false)}sets.push(occupied)}
- });
+ }, 20_000); // timeout so contra travar (CLAUDE.md §8): decodifica PNG pixel a pixel, ~3 s sozinho, estourava 5 s sob a suite
 });
 describe('I-ARTE-SERRA-OESTE-PINTADA — fases locais e custo deterministico',()=>{
  it.each([[30,'presente'],[15,'reduzido'],[5,'remanescente']]as const)('quantidade %s usa %s sem alterar recursos',(q,fase)=>{const r=resources(q),before=JSON.stringify(r),a=veiosDaSerraOeste(r,yields);expect(a).toHaveLength(4);expect(a.every(v=>v.fase===fase)).toBe(true);expect(veiosDaSerraOeste(r,yields)).toEqual(a);expect(JSON.stringify(r)).toBe(before)});

@@ -33,8 +33,12 @@ export class WorldLabel {
     if (!ctx) throw new Error('World label requires Canvas2D');
     ctx.font = `${SIZE.font}px sans-serif`;
     const lines = text.split('\n');
-    this.width = Math.ceil(Math.max(...lines.map(line => ctx.measureText(line).width)) + 2 * SIZE.padding);
-    this.height = lines.length * (SIZE.font + SIZE.padding) + SIZE.padding;
+    const width = Math.ceil(Math.max(...lines.map(line => ctx.measureText(line).width)) + 2 * SIZE.padding);
+    const height = lines.length * (SIZE.font + SIZE.padding) + SIZE.padding;
+    // GPU storage is immutable in size: a resized canvas uploaded into the old texture overflows it
+    // (GL_INVALID_VALUE glCopySubTextureCHROMIUM). Dispose so the next upload reallocates.
+    if (width !== this.width || height !== this.height) this.texture.dispose();
+    this.width = width; this.height = height;
     this.canvas.width = this.width; this.canvas.height = this.height;
     ctx.fillStyle = tema.paleta.madeira; ctx.fillRect(0, 0, this.width, this.height);
     ctx.font = `${SIZE.font}px sans-serif`; ctx.fillStyle = tema.paleta.cal;

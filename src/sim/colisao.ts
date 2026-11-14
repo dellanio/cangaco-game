@@ -161,7 +161,7 @@ export function civisNoTile(state: GameState, tile: TileDeGrid, quem: string, da
   for (const id of state.unidades.ordem) {
     if (id === quem) continue;
     const o = state.unidades.porId[id];
-    if (o !== undefined && ehCivilQueOcupa(o, dados) && mesmoTile(tileOcupado(o), tile)) r.push(o);
+    if (o !== undefined && mesmoTile(tileOcupado(o), tile) && ehCivilQueOcupa(o, dados)) r.push(o);
   }
   return r;
 }
@@ -432,7 +432,8 @@ export function sistemaDoEmpilhamento(state: GameState, dados: GameData, depoisD
       // tile que outro reservou, no caos do F09)
       // quem ja tem a largada marcada esta saindo do tile neste tick: nao conta (medido: dois obreiros
       // que sairam da obra juntos, e o segundo era teleportado)
-      if (x !== undefined && ehCivilFora(x, dados) && mesmoTile(tileOcupado(x), o) && x.fsmData.largada !== true) noTile.push(x);
+      // o tile primeiro (barato): a ordem das condicoes nao muda quem entra, so o custo com muita gente
+      if (x !== undefined && mesmoTile(tileOcupado(x), o) && x.fsmData.largada !== true && ehCivilFora(x, dados)) noTile.push(x);
     }
     if (noTile.length < 2) continue;
     // na porta de quem quer sair (`saindo`), quem sai tem o tile: o ocioso parado ali da um passo de

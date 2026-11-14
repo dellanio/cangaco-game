@@ -86,9 +86,9 @@ export function criarCamadaDeRelevo(
   busca: string, debug: EstadoDebug,
 ): LuzDoRelevo | null {
   if (!relevoPedido(busca, relevoLigadoNoDado)) return null;
-  // a altura e do `sertao-128`: uma fase da campanha (mapa proprio, de qualquer tamanho) nao a desenha
+  // cada mapa desenha so a altura emitida para ele (o sertao-128 ou a fase da campanha)
   if (!relevoServeAoMapa(config.idDoMapa)) return null;
-  const alturas = alturasDoMapa();
+  const alturas = alturasDoMapa(config.idDoMapa);
 
   const { tilePx } = config;
   const p: ParametrosDaLuz = {

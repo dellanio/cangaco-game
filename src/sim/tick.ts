@@ -3,6 +3,7 @@ import type { ComandoComLado } from './commands';
 import type { GameEvent, GameState } from './state';
 import { avisosDaTropaComFome } from './condicao';
 import { eventoDaEstacao } from './clima';
+import { abrirTickDeEscrita, fecharTickDeEscrita, novaEtapaDeEscrita } from './units/movimento';
 import type { GameData } from './data/types';
 import { gameData } from './data';
 import { registrarConclusoes } from './desbloqueio';
@@ -59,6 +60,19 @@ import { sistemaDosSerfs } from './systems/serfs';
 export function step(
   state: GameState, commands: readonly ComandoComLado[], dados: GameData = gameData,
 ): GameState {
+  // copia na escrita, uma vez por tick (`comUnidade`, units/movimento.ts)
+  abrirTickDeEscrita();
+  try { return passo(state, commands, dados); } finally { fecharTickDeEscrita(); }
+}
+
+/** Cada sistema (e cada comando) abre uma etapa de escrita: a copia de `porId` so e reaproveitada dentro dele.
+ *  O tick passa a um sistema estados de etapas anteriores (ex.: `sistemaDaPorta(empurrado, ...)`), e esses nao
+ *  podem mudar depois de entregues. */
+function etapa<A extends unknown[], R>(f: (...args: A) => R): (...args: A) => R {
+  return (...args: A) => { novaEtapaDeEscrita(); return f(...args); };
+}
+
+function passo(state: GameState, commands: readonly ComandoComLado[], dados: GameData): GameState {
   const tick = state.tick + 1;
   const events: GameEvent[] = [{ type: 'tick-advanced', tick }];
 
@@ -81,134 +95,134 @@ export function step(
     const command = posse.comando;
     switch (command.type) {
       case 'PlaceBlueprint': {
-        const resultado = aplicarPlaceBlueprint(atual, command, lado, dados);
+        const resultado = etapa(aplicarPlaceBlueprint)(atual, command, lado, dados);
         atual = resultado.state;
         events.push(...resultado.events);
         break;
       }
       case 'PlaceRoad': {
-        const resultado = aplicarPlaceRoad(atual, command, lado, dados);
+        const resultado = etapa(aplicarPlaceRoad)(atual, command, lado, dados);
         atual = resultado.state;
         events.push(...resultado.events);
         break;
       }
       case 'PlowField': {
-        const resultado = aplicarPlowField(atual, command, lado, dados);
+        const resultado = etapa(aplicarPlowField)(atual, command, lado, dados);
         atual = resultado.state;
         events.push(...resultado.events);
         break;
       }
       case 'UnplanField': {
-        const resultado = aplicarUnplanField(atual, command);
+        const resultado = etapa(aplicarUnplanField)(atual, command);
         atual = resultado.state;
         events.push(...resultado.events);
         break;
       }
       case 'DemolishRoad': {
-        const resultado = aplicarDemolishRoad(atual, command, lado, dados);
+        const resultado = etapa(aplicarDemolishRoad)(atual, command, lado, dados);
         atual = resultado.state;
         events.push(...resultado.events);
         break;
       }
       case 'DemolishBuilding': {
-        const resultado = aplicarDemolishBuilding(atual, command, dados);
+        const resultado = etapa(aplicarDemolishBuilding)(atual, command, dados);
         atual = resultado.state;
         events.push(...resultado.events);
         break;
       }
       case 'EnqueueTraining': {
-        const resultado = aplicarEnqueueTraining(atual, command, dados);
+        const resultado = etapa(aplicarEnqueueTraining)(atual, command, dados);
         atual = resultado.state;
         events.push(...resultado.events);
         break;
       }
       case 'CancelTraining': {
-        const resultado = aplicarCancelTraining(atual, command);
+        const resultado = etapa(aplicarCancelTraining)(atual, command);
         atual = resultado.state;
         events.push(...resultado.events);
         break;
       }
       case 'SetBuildingPaused': {
-        const resultado = aplicarSetBuildingPaused(atual, command);
+        const resultado = etapa(aplicarSetBuildingPaused)(atual, command);
         atual = resultado.state;
         events.push(...resultado.events);
         break;
       }
       case 'SetBuildingMode': {
-        const resultado = aplicarSetBuildingMode(atual, command, dados);
+        const resultado = etapa(aplicarSetBuildingMode)(atual, command, dados);
         atual = resultado.state;
         events.push(...resultado.events);
         break;
       }
       case 'SetProductionQuota': {
-        const resultado = aplicarSetProductionQuota(atual, command, dados);
+        const resultado = etapa(aplicarSetProductionQuota)(atual, command, dados);
         atual = resultado.state;
         events.push(...resultado.events);
         break;
       }
       case 'AttackUnit': {
-        const resultado = aplicarAttackUnit(atual, command, dados);
+        const resultado = etapa(aplicarAttackUnit)(atual, command, dados);
         atual = resultado.state;
         events.push(...resultado.events);
         break;
       }
       case 'MoveUnits': {
-        const resultado = aplicarMoveUnits(atual, command, dados);
+        const resultado = etapa(aplicarMoveUnits)(atual, command, dados);
         atual = resultado.state;
         events.push(...resultado.events);
         break;
       }
       case 'StormAttack': {
-        const resultado = aplicarStormAttack(atual, command, dados);
+        const resultado = etapa(aplicarStormAttack)(atual, command, dados);
         atual = resultado.state;
         events.push(...resultado.events);
         break;
       }
       case 'FeedUnits': {
-        const resultado = aplicarFeedUnits(atual, command, dados);
+        const resultado = etapa(aplicarFeedUnits)(atual, command, dados);
         atual = resultado.state;
         events.push(...resultado.events);
         break;
       }
       case 'SetTrade': {
-        const resultado = aplicarSetTrade(atual, command, dados);
+        const resultado = etapa(aplicarSetTrade)(atual, command, dados);
         atual = resultado.state;
         events.push(...resultado.events);
         break;
       }
       case 'HireMercenary': {
-        const resultado = aplicarHireMercenary(atual, command, dados);
+        const resultado = etapa(aplicarHireMercenary)(atual, command, dados);
         atual = resultado.state;
         events.push(...resultado.events);
         break;
       }
       // I-COMBATE-CONVERTER: o padre vai converter o militar inimigo
       case 'ConvertUnit': {
-        const resultado = aplicarConvertUnit(atual, command, dados);
+        const resultado = etapa(aplicarConvertUnit)(atual, command, dados);
         atual = resultado.state;
         events.push(...resultado.events);
         break;
       }
       case 'TrainSoldier': {
-        const resultado = aplicarTrainSoldier(atual, command, dados);
+        const resultado = etapa(aplicarTrainSoldier)(atual, command, dados);
         atual = resultado.state;
         events.push(...resultado.events);
         break;
       }
       case 'SetBuildingRepair': {
-        const resultado = aplicarSetBuildingRepair(atual, command);
+        const resultado = etapa(aplicarSetBuildingRepair)(atual, command);
         atual = resultado.state;
         events.push(...resultado.events);
         break;
       }
       case 'SetStorehouseAccept': {
-        const resultado = aplicarSetStorehouseAccept(atual, command, dados);
+        const resultado = etapa(aplicarSetStorehouseAccept)(atual, command, dados);
         atual = resultado.state;
         events.push(...resultado.events);
         break;
       }
       case 'SetWareDistribution': {
-        const resultado = aplicarSetWareDistribution(atual, command, lado, dados);
+        const resultado = etapa(aplicarSetWareDistribution)(atual, command, lado, dados);
         atual = resultado.state;
         events.push(...resultado.events);
         break;
@@ -218,7 +232,7 @@ export function step(
         break;
       }
       case 'AttackBuilding': {
-        const resultado = aplicarAttackBuilding(atual, command, dados);
+        const resultado = etapa(aplicarAttackBuilding)(atual, command, dados);
         atual = resultado.state;
         events.push(...resultado.events);
         break;
@@ -255,23 +269,23 @@ export function step(
   // jogador vem antes dos sistemas
   // C2: os projeteis no ar chegam ANTES de tudo: o lancado neste tick so conta a partir do
   // proximo, e quem morre na chegada ja nao age neste tick
-  const noAr = sistemaDosProjeteis(atual, dados);
+  const noAr = etapa(sistemaDosProjeteis)(atual, dados);
   events.push(...noAr.events);
-  const comIA = sistemaDaIA(sistemaDaRegeneracao(noAr.state, tick, dados), dados, tick);
+  const comIA = etapa(sistemaDaIA)(etapa(sistemaDaRegeneracao)(noAr.state, tick, dados), dados, tick);
   events.push(...comIA.events);
   // C-COMBATE-01b: a carga depois da marcha e antes da luta, como ela
-  const lutaDaTropa = sistemaDoCombate(sistemaDaCarga(sistemaDaMarcha(comIA.state, dados).state, dados).state, dados);
+  const lutaDaTropa = etapa(sistemaDoCombate)(etapa(sistemaDaCarga)(etapa(sistemaDaMarcha)(comIA.state, dados).state, dados).state, dados);
   events.push(...lutaDaTropa.events);
   // I-COMBATE-CONVERTER: o padre anda e reza depois da luta (quem morreu nela nao e convertido)
-  const luta = sistemaDoPadre(lutaDaTropa.state, dados);
+  const luta = etapa(sistemaDoPadre)(lutaDaTropa.state, dados);
   events.push(...luta.events);
   // F28b: a torre atira depois da luta e antes do cerco
-  const torre = sistemaDaTorre(luta.state, dados);
+  const torre = etapa(sistemaDaTorre)(luta.state, dados);
   events.push(...torre.events);
-  const cerco = sistemaDoCerco(torre.state, dados);
+  const cerco = etapa(sistemaDoCerco)(torre.state, dados);
   events.push(...cerco.events);
   // I-COMBATE-FASE-ONDAS-E-OBJETIVOS: as ondas da fase e as contagens dos objetivos, depois do cerco
-  const missao = sistemaDaFase(cerco.state, dados, tick);
+  const missao = etapa(sistemaDaFase)(cerco.state, dados, tick);
   events.push(...missao.events);
   const saneado = sanearTarefas(missao.state, dados);
   // F20b: a fome ANTES das tres familias e depois do saneamento. Antes, porque o
@@ -281,27 +295,27 @@ export function step(
   // deste mesmo tick, e nao pelo saneamento do seguinte.
   // D-MOVIMENTO-01 (colisao civil) — o empurrao do ocioso vem antes das FSMs: o bloqueado anda no mesmo tick
   // I-MOVIMENTO-FILA-DE-CIVIS — a largada em ciclo (de frente ou rotacao) depois do empurrao: as duas antes das FSMs
-  const empurrado = sistemaDaLargadaEmCiclo(sistemaDoEmpurrao(saneado.state, dados), dados);
-  const fome = sistemaDaFome(empurrado, dados);
-  const serfs = sistemaDosSerfs(fome.state, dados);
-  const laborers = sistemaDosLaborers(serfs.state, dados);
+  const empurrado = etapa(sistemaDaLargadaEmCiclo)(etapa(sistemaDoEmpurrao)(saneado.state, dados), dados);
+  const fome = etapa(sistemaDaFome)(empurrado, dados);
+  const serfs = etapa(sistemaDosSerfs)(fome.state, dados);
+  const laborers = etapa(sistemaDosLaborers)(serfs.state, dados);
   // F14: os especialistas DEPOIS dos laborers (o predio que ficou pronto neste
   // tick so ganha vaga de ocupante no `gerarTarefas` do fim deste tick, e a vaga
   // e reclamada no tick seguinte) e ANTES de `gerarTarefas` (a ocupacao concluida
   // aqui tira a tarefa do quadro antes de o gerador olhar, entao ele nao recria
   // nada). Antes da escola por simetria com os outros: a unidade que NASCE neste
   // tick entra em `unidades.ordem` depois e comeca a andar no tick seguinte.
-  const especialistas = sistemaDosEspecialistas(laborers.state, dados);
+  const especialistas = etapa(sistemaDosEspecialistas)(laborers.state, dados);
   // F13: a escola DEPOIS dos serfs (o ouro entregue neste tick ja comeca o treino
   // neste tick) e ANTES de `gerarTarefas` (o ouro cobrado neste tick ja abre a
   // demanda do proximo pedido antes de o gerador olhar o quadro).
   // I-PRODUCAO-ACUDE-AGUA: a agua do Acude, depois do plantio do tick (quem semeou viu o nivel de antes)
-  const escolas = sistemaDasEscolas(sistemaDoAcude(especialistas.state, tick, dados), dados);
+  const escolas = etapa(sistemaDasEscolas)(etapa(sistemaDoAcude)(especialistas.state, tick, dados), dados);
   // F35: a feira fecha a troca DEPOIS das entregas do tick (o A que chegou agora ja
   // conta) e ANTES do gerador (o B novo ja ganha a tarefa de escoar neste tick)
   // D-MOVIMENTO-01c (empilhamento de fora do passo) — a porta: quem nasceu ou saiu de "dentro" para um tile ocupado espera ele vagar
   // I-MOVIMENTO-FILA-DE-CIVIS — quem a FSM tirou do meio de um passo termina o passo antes da porta
-  atual = gerarTarefas(sistemaDaFeira(sistemaDoEmpilhamento(sistemaDaPorta(empurrado, sistemaDoPassoComecado(empurrado, escolas.state, dados), dados), dados, true), dados), dados);
+  atual = etapa(gerarTarefas)(etapa(sistemaDaFeira)(etapa(sistemaDoEmpilhamento)(etapa(sistemaDaPorta)(empurrado, etapa(sistemaDoPassoComecado)(empurrado, escolas.state, dados), dados), dados, true), dados), dados);
   events.push(
     ...saneado.events, ...fome.events, ...serfs.events, ...laborers.events,
     ...especialistas.events, ...escolas.events,
@@ -313,7 +327,7 @@ export function step(
   // menu, no render), entao a posicao aqui dentro nao muda mais nada: o que ela fixa e que a
   // conclusao do tick `t` vale para os COMANDOS de `t+1`, que e onde o jogador clica.
   // Identidade num tick sem conclusao.
-  atual = registrarConclusoes(atual, events);
+  atual = etapa(registrarConclusoes)(atual, events);
 
   // I-COMIDA-AVISO-DA-TROPA-COM-FOME: a tropa com fome avisa o dono (e o lembrete enquanto dura)
   const aviso = avisosDaTropaComFome(atual, tick, dados);
@@ -384,5 +398,5 @@ export function step(
   };
   // F-TERRENO-NEVOA-DESCOBERTO: a visao anda do estado de entrada para o de saida, mexendo so
   // em quem mudou, e o tile que acendeu vira descoberto (sim/nevoa.ts)
-  return avancarNevoa(state, novo, dados);
+  return etapa(avancarNevoa)(state, novo, dados);
 }

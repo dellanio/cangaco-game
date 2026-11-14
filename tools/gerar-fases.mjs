@@ -21,6 +21,8 @@ import process from 'node:process';
 import console from 'node:console';
 import { escreverFase, LEGENDA } from './fase-formato.mjs';
 import { exportar } from './mapa-tiled.mjs';
+import { adensar } from './vegetacao-das-fases.mjs';
+import { comRoteiro } from './roteiros-da-ia.mjs';
 import { encodePng } from '../skills/pianco-sprite-tools/scripts/png-rgba.mjs';
 
 const RAIZ = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -334,7 +336,8 @@ const FASES = [
       { aos_segundos: 780, lado: 1, de: { gx: 125, gy: 80 }, tropas: [{ tipo: 'axe_fighter', quantidade: 3 }] },
       { aos_segundos: 1020, lado: 1, de: { gx: 64, gy: 126 }, tropas: [{ tipo: 'scout', quantidade: 3 }, { tipo: 'militia', quantidade: 3 }] },
       { aos_segundos: 1260, lado: 1, de: { gx: 2, gy: 80 }, tropas: [{ tipo: 'axe_fighter', quantidade: 3 }, { tipo: 'bowman', quantidade: 3 }] },
-      { aos_segundos: 1500, lado: 1, de: { gx: 64, gy: 126 }, tropas: [{ tipo: 'scout', quantidade: 3 }, { tipo: 'axe_fighter', quantidade: 4 }, { tipo: 'bowman', quantidade: 3 }] },
+      // ultima onda aliviada (4 -> 3 machados, 3 -> 2 arqueiros): com a caatinga nova o jogador de reforco perdia por 0 x 3 (jogar-campanha)
+      { aos_segundos: 1500, lado: 1, de: { gx: 64, gy: 126 }, tropas: [{ tipo: 'scout', quantidade: 3 }, { tipo: 'axe_fighter', quantidade: 3 }, { tipo: 'bowman', quantidade: 2 }] },
     ],
     desenhar(p) {
       p.elipse(64, 36, 34, 20, 'w', 0.3); // o acude
@@ -611,13 +614,16 @@ export function gerarFase(def) {
   A = def.lado ?? PADRAO.altura;
   const p = new Prancheta(def.semente);
   const { lados } = def.desenhar(p);
-  return {
+  const fase = {
     id: `fase-${String(def.n).padStart(2, '0')}-${def.slug}`,
     fase: def.n, local: def.local, titulo: def.titulo, ato: def.ato, modo: def.modo, escala: 'combate',
     semente: def.semente, gerador: 'tools/gerar-fases.mjs', _doc: DOC,
     narrativa: def.narrativa, desafio: def.desafio, libera: def.libera, objetivos: def.objetivos, ondas: def.ondas,
     lados, mapa: mapaDe(p),
   };
+  // revisao das fases no 3D (2026-10-31): a caatinga adensada e o roteiro da IA (com a tropa e as obras dele)
+  // entram aqui, no mesmo gerador, para o `--conferir` continuar dizendo a verdade
+  return comRoteiro(adensar(fase));
 }
 
 export function gerarTodas() {

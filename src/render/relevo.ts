@@ -16,6 +16,13 @@
 import dadosDoRelevo from '../../data/relevo.json';
 import alturaDoSertao from '../../data/maps/sertao-128.relevo.json';
 
+type ArquivoDeRelevo = { readonly id: string; readonly largura: number; readonly altura: number; readonly linhas: readonly string[] };
+/** Toda altura emitida, pelo id do mapa dono: o sertao-128 (tools/gerar-mapa.js) e cada fase da campanha
+ *  (tools/gerar-relevo-das-fases.cjs). */
+const RELEVOS: ReadonlyMap<string, ArquivoDeRelevo> = new Map(
+  Object.values(import.meta.glob<ArquivoDeRelevo>('../../data/maps/*.relevo.json', { eager: true, import: 'default' })).map((a) => [a.id, a]),
+);
+
 export interface ParametrosDaLuz {
   readonly fatorMinimo: number;
   readonly tetoDoTintDoSprite: number;
@@ -73,8 +80,10 @@ export function lerAlturas(arquivo: {
 }
 
 /** A altura do mapa do jogo, lida do arquivo emitido. */
-export function alturasDoMapa(): AlturasDoRelevo {
-  return lerAlturas(alturaDoSertao);
+export function alturasDoMapa(idDoMapa: string = idDoMapaDoRelevo): AlturasDoRelevo {
+  const arquivo = RELEVOS.get(idDoMapa);
+  if (arquivo === undefined) throw new Error(`relevo: o mapa '${idDoMapa}' nao tem altura emitida`);
+  return lerAlturas(arquivo);
 }
 
 /**
@@ -155,12 +164,12 @@ export function relevoPedido(busca: string, ligadoNoDado: boolean): boolean {
 export const idDoMapaDoRelevo: string = alturaDoSertao.id;
 
 /**
- * A altura e de UM mapa. Uma fase da campanha tem terreno proprio (mesmo quando tem 128x128, como as
- * nove primeiras): desenhar nela a luz do relevo do sertao poria sombra onde nao ha serra. So o mapa dono
- * da altura a desenha.
+ * A altura e de UM mapa: cada arquivo emitido diz o `id` do mapa dono, e so ele a desenha. A escaramuca
+ * usa a do sertao-128; cada fase da campanha tem a sua, gerada das linhas dela (o relevo do sertao numa fase
+ * poria sombra onde nao ha serra).
  */
 export function relevoServeAoMapa(idDoMapa: string): boolean {
-  return idDoMapa === idDoMapaDoRelevo;
+  return RELEVOS.has(idDoMapa);
 }
 
 /** `?relevoPx=<n>` troca o px por degrau SO para o roteiro comparar as duas geometrias (decisao 9

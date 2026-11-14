@@ -110,11 +110,18 @@ describe('D-TELA-LUZ-RELEVO — a luz do relevo', () => {
     expect(tintDoSprite(0.83, p)).toBe(0xd4d4d4);
   });
 
-  it('so o mapa dono da altura a desenha: o sertao sim, uma fase da campanha (qualquer tamanho) nao', () => {
+  it('cada mapa desenha a altura emitida para ele: o sertao e as dez fases, cada uma do seu tamanho', () => {
     expect(idDoMapaDoRelevo).toBe('sertao-128');
     expect(relevoServeAoMapa('sertao-128')).toBe(true);
-    for (const fase of ['fase-01-pianco', 'fase-06-areia', 'fase-08-santa-rita', 'fase-10-cabedelo', '']) {
-      expect(relevoServeAoMapa(fase), fase).toBe(false);
+    expect(relevoServeAoMapa('')).toBe(false);
+    expect(relevoServeAoMapa('mapa-que-nao-existe')).toBe(false);
+    const fases = readdirSync(resolve(__dirname, '../data/campanha')).filter((n) => /^fase-\d\d-.*\.json$/.test(n))
+      .map((n) => JSON.parse(readFileSync(resolve(__dirname, '../data/campanha', n), 'utf8')) as { id: string; mapa: { largura: number; altura: number } });
+    expect(fases).toHaveLength(10);
+    for (const f of fases) {
+      expect(relevoServeAoMapa(f.id), f.id).toBe(true);
+      const alt = alturasDoMapa(f.id);
+      expect([alt.largura, alt.altura], f.id).toEqual([f.mapa.largura + 1, f.mapa.altura + 1]);
     }
   });
 

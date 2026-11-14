@@ -1,6 +1,7 @@
 import * as T from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import type { GLTF } from 'three/addons/loaders/GLTFLoader.js';
+import { simplifierReady, simplifyModel } from './simplify';
 import { clone } from 'three/addons/utils/SkeletonUtils.js';
 import type { AssetInstance, AssetProvider } from './catalog';
 
@@ -17,6 +18,8 @@ export interface AssetLoaderOptions {
   readonly loadGltf?: (url: string) => Promise<Pick<GLTF, 'scene' | 'animations'>>;
   /** Called once per successful load (composition counts loaded models). */
   readonly onLoaded?: (type: string) => void;
+  /** Triangle budget per type: a model above it is simplified once, on load (`simplify.ts`). */
+  readonly maxTriangles?: (type: string) => number | undefined;
 }
 
 export interface AssetLoaderStats {
@@ -70,7 +73,9 @@ export function createAssetLoader(options: AssetLoaderOptions): AssetLoader {
       if (existing) return existing;
       const file = options.files[type];
       if (!file) return Promise.reject(new Error(`Unknown visual asset: ${type}`));
-      const promise = gltf(`${options.baseUrl}meshy/${file}`).then(asset => {
+      const budget = options.maxTriangles?.(type);
+      const promise = gltf(`${options.baseUrl}meshy/${file}`).then(async asset => {
+        if (budget !== undefined) { await simplifierReady; simplifyModel(asset.scene, budget); }
         cache.set(type, asset);
         if (disposed) { disposeShared(); return; }
         options.onLoaded?.(type);

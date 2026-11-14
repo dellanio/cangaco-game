@@ -113,7 +113,27 @@
           "gx": 88,
           "gy": 62
         }
-      ]
+      ],
+      "ia": {
+        "reforco": {
+          "segundos": 80,
+          "maximoDaSobra": 26,
+          "tipos": [
+            "militia",
+            "bowman",
+            "axe_fighter"
+          ]
+        },
+        "ataques": [
+          {
+            "repetir": true,
+            "aPartirDe_segundos": 300,
+            "homens": 6,
+            "intervalo_segundos": 240
+          }
+        ],
+        "obras": []
+      }
     }
   ],
   "mapa": {

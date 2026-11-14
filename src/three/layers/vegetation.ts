@@ -149,7 +149,8 @@ export function createVegetationLayer(options: VegetationOptions): VegetationLay
   const labels: HTMLDivElement[] = [];
   const dummy = new T.Object3D(), color = new T.Color(), point = new T.Vector3(), unit = new T.Vector3(1, 1, 1);
   let list: ResourceDescriptor[] = [], byTile = new Map<string, ResourceDescriptor>();
-  let dirty = true, lastRevision: number | undefined, disposed = false;
+  let dirty = true, lastRevision: number | undefined, disposed = false, signature = 0, discoveredCount = -1;
+  let lastRecursos: unknown = null, lastStep: unknown = null;
   let drawnProxies: ResourceDescriptor[] = [];
   let counters = { total: 0, drawn: 0, hiddenByDiscovery: 0, byArtKey: {} as Record<string, number>, proxies: 0, assets: 0, labels: 0 };
 
@@ -173,7 +174,10 @@ export function createVegetationLayer(options: VegetationOptions): VegetationLay
         instance.object.traverse(o => {
           if (!(o instanceof T.Mesh)) return;
           const geometry = o.geometry.clone().applyMatrix4(o.matrixWorld); owned.push(geometry);
-          mesh.push(instanced(geometry, o.material, capacity, `asset:${type}:${d.artKey}`));
+          const part = instanced(geometry, o.material, capacity, `asset:${type}:${d.artKey}`);
+          // Translucent overlays (the fish shoal) must not cast solid shadows.
+          if (!Array.isArray(o.material) && o.material.transparent) part.castShadow = false;
+          mesh.push(part);
         });
         return { mesh, asset: true, owned, materials: [], capacity };
       }
@@ -217,7 +221,7 @@ export function createVegetationLayer(options: VegetationOptions): VegetationLay
       dummy.position.set(d.gx + 0.5, 0, d.gy + 0.5);
       dummy.scale.copy(batch.asset ? unit : scaleOf(d));
       dummy.updateMatrix();
-      color.set(colorOf(d));
+      if (!batch.asset) color.set(colorOf(d));
       for (const m of batch.mesh) {
         m.setMatrixAt(m.count, dummy.matrix);
         if (!batch.asset) m.setColorAt(m.count, color);
@@ -264,7 +268,7 @@ export function createVegetationLayer(options: VegetationOptions): VegetationLay
     counters = { ...counters, labels: shown.length };
   }
   function clear(): void {
-    list = []; byTile = new Map(); drawnProxies = []; dirty = true; lastRevision = undefined;
+    list = []; byTile = new Map(); drawnProxies = []; dirty = true; lastRevision = undefined; signature = 0; discoveredCount = -1; lastRecursos = null; lastStep = null;
     for (const b of batches.values()) for (const m of b.mesh) m.count = 0;
     for (const e of labels) e.hidden = true;
     counters = { total: 0, drawn: 0, hiddenByDiscovery: 0, byArtKey: {}, proxies: 0, assets: 0, labels: 0 };
@@ -277,14 +281,31 @@ export function createVegetationLayer(options: VegetationOptions): VegetationLay
     sync(_previous, current) {
       if (disposed) return;
       const step = degrauDaCaatinga(faseNoTick(current.tick));
+      // immutable state: same resource map and same drought step, nothing to re-read
+      if (current.recursos === lastRecursos && step === lastStep) return;
+      lastRecursos = current.recursos; lastStep = step;
       list = Object.entries(current.recursos).map(([key, r]) => classifyResource(current, key, r, step));
       byTile = new Map(list.map(d => [d.key, d]));
-      dirty = true;
+      // Rebuild only when what is drawn changed (art, stage, harvested quantity): a fresh state arrives every
+      // tick, and re-uploading thousands of instances per tick was the next cost after the rock ridge.
+      let h = list.length;
+      for (const d of list) { const t = `${d.key}|${d.artKey}|${d.quantity}`; for (let i = 0; i < t.length; i++) h = (Math.imul(h, 31) + t.charCodeAt(i)) | 0; }
+      if (h !== signature) { signature = h; dirty = true; }
     },
     draw(context) {
       if (disposed) return;
       const vision: DiscoveryMask = options.vision ?? context.vision;
-      if (dirty || vision.revision !== lastRevision) { rebuild(vision); dirty = false; lastRevision = vision.revision; }
+      if (!dirty && vision.revision !== lastRevision) {
+        // the fog moves with every unit step: rebuild only if a resource tile was newly discovered
+        lastRevision = vision.revision;
+        let n = 0;
+        for (const d of list) if (vision.discovered(d.gx, d.gy)) n++;
+        if (n !== discoveredCount) dirty = true;
+      }
+      if (dirty) {
+        rebuild(vision); dirty = false; lastRevision = vision.revision;
+        discoveredCount = list.reduce((n, d) => n + (vision.discovered(d.gx, d.gy) ? 1 : 0), 0);
+      }
       placeLabels(context);
     },
     reset: clear,

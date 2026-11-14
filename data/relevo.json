@@ -1,10 +1,10 @@
 {
-  "_doc": "Relevo SO DE RENDER, opcao A (docs/planos/estudo-relevo.md secao 7; plano em docs/planos/relevo-a.md). sim/ nunca le este arquivo nem a altura emitida (data/maps/<id>.relevo.json): nada disto muda regra de jogo. `ligado` e a flag: true desde 2026-10-15 (decisao do operador: ligar o relevo; antes, false ate a arte de terreno da F-TR entrar). `?relevo` liga e `?semRelevo` desliga para o roteiro. So o mapa dono da altura (o `id` de data/maps/<id>.relevo.json) a desenha: fase da campanha nao.",
+  "_doc": "Relevo SO DE RENDER, opcao A (docs/planos/estudo-relevo.md secao 7; plano em docs/planos/relevo-a.md). sim/ nunca le este arquivo nem a altura emitida (data/maps/<id>.relevo.json): nada disto muda regra de jogo. `ligado` e a flag: true desde 2026-10-15 (decisao do operador: ligar o relevo; antes, false ate a arte de terreno da F-TR entrar). `?relevo` liga e `?semRelevo` desliga para o roteiro. So o mapa dono da altura (o `id` de data/maps/<id>.relevo.json) a desenha: cada fase da campanha tem a sua (data/maps/<id-da-fase>.relevo.json).",
   "ligado": true,
   "_docPlano": "O chao plano e 1,0 EXATO: a sombra (MULTIPLY) e a luz ([DST_COLOR, ONE]) sao neutras no plano, e a arte e pintada para ele sem compensacao (decisao do operador, 2026-09-30). Nao ha fator do plano: um campo `fatorDoPlano` aqui e erro de dado.",
   "fatorMinimo": 0.5,
   "_docFatorMinimo": "Piso de seguranca da luz do chao. Com o declive suave do gerador, a encosta mais escura fica bem acima dele.",
-  "tetoDoTintDoSprite": 1.0,
+  "tetoDoTintDoSprite": 1,
   "_docTetoDoTintDoSprite": "O sprite escurece na sombra e nao recebe o realce da luz (S1, decisao do operador, 2026-09-30). O setTint do Phaser 3 so escurece, entao o teto nao passa de 1.",
   "pxDeMundoPorDegrau": 12.8,
   "_docPxDeMundoPorDegrau": "Quantos px de mundo um degrau de altura vale para a conta da luz (nao desloca nada na tela). PROVISORIO (decisao do operador, 2026-09-30): 12,8 escolhido na captura contra 8; recalibrar quando a arte de terreno da F-TR (tile sem luz pintada) entrar.",
@@ -20,7 +20,54 @@
     "_docRuido": "Ajustado na captura da D-TELA-LUZ-RELEVO (2026-09-30): com 4 e 12, o quadro da vila saia quase liso (25% do chao com alguma inclinacao, 1,6% no teto de declive). Com 12 e 10: 67,5% e 8,2%, ainda dentro do teto de 2 degraus. Ponto de partida, nao calibragem.",
     "decliveMaximoEmDegraus": 2,
     "_docDecliveMaximoEmDegraus": "Fora dos tipos sem limite, a diferenca entre os 4 cantos de um tile nao passa disto: so relevo suave. O que tem de parecer intransitavel continua sendo tile de montanha ou rocha, que a sim bloqueia de fato.",
-    "tiposSemLimiteDeDeclive": ["montanha", "rocha"],
-    "basePorTipo": { "agua": 0, "areia": 2, "campoArado": 4, "grama": 4, "rocha": 5, "montanha": 14 }
+    "tiposSemLimiteDeDeclive": [
+      "montanha",
+      "rocha"
+    ],
+    "basePorTipo": {
+      "agua": 0,
+      "areia": 2,
+      "campoArado": 4,
+      "grama": 4,
+      "rocha": 5,
+      "montanha": 14
+    },
+    "_docPorFase": "Por fase da campanha (tools/gerar-relevo-das-fases.cjs): sobrepoe amplitude e celula do ruido. Sertao alto mais acidentado, agreste medio, brejo e litoral mais planos. A semente e a da fase.",
+    "porFase": {
+      "fase-01-pianco": {
+        "amplitudeDoRuidoEmDegraus": 10
+      },
+      "fase-02-patos": {
+        "amplitudeDoRuidoEmDegraus": 11
+      },
+      "fase-03-soledade": {
+        "amplitudeDoRuidoEmDegraus": 16,
+        "celulaDoRuidoEmTiles": 8
+      },
+      "fase-04-boqueirao": {
+        "amplitudeDoRuidoEmDegraus": 14
+      },
+      "fase-05-campina-grande": {
+        "amplitudeDoRuidoEmDegraus": 12
+      },
+      "fase-06-areia": {
+        "amplitudeDoRuidoEmDegraus": 15,
+        "celulaDoRuidoEmTiles": 9
+      },
+      "fase-07-itabaiana": {
+        "amplitudeDoRuidoEmDegraus": 13
+      },
+      "fase-08-santa-rita": {
+        "amplitudeDoRuidoEmDegraus": 6,
+        "celulaDoRuidoEmTiles": 14
+      },
+      "fase-09-joao-pessoa": {
+        "amplitudeDoRuidoEmDegraus": 7
+      },
+      "fase-10-cabedelo": {
+        "amplitudeDoRuidoEmDegraus": 5,
+        "celulaDoRuidoEmTiles": 14
+      }
+    }
   }
 }

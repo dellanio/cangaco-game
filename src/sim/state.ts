@@ -1792,6 +1792,10 @@ export interface PosicaoDeDefesa {
   readonly linha: 'frente' | 'tras';
   /** Os ids dos membros, na ordem em que entraram (a ordem da o tile de cada um). */
   readonly membros: readonly string[];
+  /** I-IA-CAMPANHA — quantos a posicao comporta, quando a fase o diz (o NumberOfUnits da posicao de defesa
+   *  da missao do KaM): na fase com roteiro, o tamanho com que o grupo nasceu. AUSENTE: o
+   *  `tamanhoDoGrupo` da IA (9), como sempre. */
+  readonly tamanho?: number;
 }
 
 export interface IADoLado {
@@ -1800,6 +1804,21 @@ export interface IADoLado {
    *  partida. AUSENTE = `normal`: a escaramuca normal sai byte a byte igual a de antes, e o save
    *  de antes da F tambem. Quem le e `numerosDaIA` (`sim/ia.ts`). */
   readonly nivel?: string;
+  /** I-IA-CAMPANHA — o andamento do roteiro da fase (`LadoDaFaseData.ia`, em `sim/systems/ia-campanha.ts`).
+   *  AUSENTE fora da campanha e no lado sem roteiro; o save nao muda de versao (campo opcional). */
+  readonly campanha?: AndamentoDaIADaFase;
+}
+
+/** I-IA-CAMPANHA — so o que muda: a config fica no dado da fase. Ticks absolutos. */
+export interface AndamentoDaIADaFase {
+  /** O tick do proximo reforco de cada quartel (chave: o id do predio). */
+  readonly proximoReforco: Readonly<Record<string, number>>;
+  /** Quantos soldados o reforco ja equipou (roda a lista `tipos`). */
+  readonly equipados: number;
+  /** Por ataque do roteiro: o tick da ultima vez que saiu, ou -1. */
+  readonly ultimoAtaque: readonly number[];
+  /** Por obra do roteiro: se a planta ja foi posta. */
+  readonly obrasPostas: readonly boolean[];
 }
 
 function construirColecao<T extends { readonly id: string }>(itens: readonly T[]): Colecao<T> {

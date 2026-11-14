@@ -121,6 +121,27 @@ function linhaDeComandoDe(pid) {
   }
 }
 
+/** No Windows, o horario de criacao do processo (ms), ou null. */
+function criadoEm(pid) {
+  if (process.platform !== 'win32') return null;
+  const r = spawnSync('powershell.exe', ['-NoProfile', '-Command',
+    `$p = Get-CimInstance Win32_Process -Filter "ProcessId=${Number(pid)}"; if ($p) { [int64](($p.CreationDate.ToUniversalTime() - [datetime]'1970-01-01').TotalMilliseconds) }`], { encoding: 'utf8' });
+  const n = Number(String(r.stdout ?? '').trim());
+  return r.status === 0 && Number.isFinite(n) && n > 0 ? n : null;
+}
+
+/**
+ * O dono do registro ainda roda? O PID sozinho nao basta: o Windows reaproveita o PID de quem saiu, e numa
+ * suite com centenas de processos outro processo herdava o do dono (medido: `SHOT-vite-orfao` aceite 2b falhou
+ * na suite inteira e passou sozinho). O dono de verdade nasceu ANTES do vite que subiu; um processo com o mesmo
+ * PID nascido depois do vite e outro.
+ */
+function donoAindaVivo(dono, vite) {
+  if (!processoVivo(dono)) return false;
+  const d = criadoEm(dono), v = criadoEm(vite);
+  return d === null || v === null || d <= v;
+}
+
 function processoVivo(pid) {
   try {
     process.kill(pid, 0);
@@ -139,7 +160,7 @@ async function liberarViteOrfao(porta) {
   const registro = lerRegistro(porta);
   if (registro === null) return { encerrado: false, motivo: 'sem registro do shot nesta porta' };
   const linhaDeComando = linhaDeComandoDe(registro.vite);
-  const donoVivo = processoVivo(registro.dono);
+  const donoVivo = donoAindaVivo(registro.dono, registro.vite);
   if (!podeEncerrar({ registro, porta, linhaDeComando, donoVivo })) {
     if (linhaDeComando === null) fs.rmSync(arquivoDoRegistro(porta), { force: true }); // o vite do registro ja nao existe
     return { encerrado: false, motivo: donoVivo ? 'o shot que subiu o vite ainda roda' : 'o processo do registro nao e o vite desta porta' };

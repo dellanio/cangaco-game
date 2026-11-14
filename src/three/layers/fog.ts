@@ -12,7 +12,8 @@ export function createFogLayer(scene: T.Scene, mask: VisibilityMask): RenderLaye
   texture.magFilter = texture.minFilter = T.LinearFilter;
   texture.generateMipmaps = false;
   texture.colorSpace = T.SRGBColorSpace;
-  const geometry = new T.PlaneGeometry(mask.width, mask.height).rotateX(-Math.PI / 2);
+  // One quad per tile so the relief shader can lift the overlay onto the hills.
+  const geometry = new T.PlaneGeometry(mask.width, mask.height, mask.width, mask.height).rotateX(-Math.PI / 2);
   // Plane V runs opposite world Z; flip it once, matching row-major gy*width+gx.
   const uv = geometry.getAttribute('uv');
   for (let i = 0; i < uv.count; i++) uv.setY(i, 1 - uv.getY(i));
