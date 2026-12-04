@@ -198,7 +198,8 @@ export function iniciarJogo(ferramenta:Ferramenta,entrada:EntradaDoMapa,relogio:
   current=s;
   debug.prediosRenderizados=0;debug.prediosDoEstado={};
   for(const [id,v]of buildings)if(!s.predios.porId[id]||s.predios.porId[id]!.tipo!==v.tipo){remove(v);buildings.delete(id);}
-  for(const id of s.predios.ordem){const p=s.predios.porId[id]!;let v=buildings.get(id);if(!v){v=make(p.tipo,false);buildings.set(id,v);}const def=gameData.predios.find(d=>d.id===p.tipo)!;v.obj.position.set(p.gx+def.tamanho[0]!/2,footprintHeight(p.gx,p.gy,def.tamanho[0]!,def.tamanho[1]!),p.gy+def.tamanho[1]!/2);v.obj.visible=mask.allows({kind:'building',id});if(!assets.has(p.tipo))v.obj.scale.set(def.tamanho[0]!,p.estado==='obra'?0.2:1,def.tamanho[1]!);else v.obj.scale.setScalar(p.estado==='obra'?0.35:1);if(v.obj.visible)debug.prediosRenderizados++;}
+  // Building names stay off screen, like the units': only a building with no 3D model keeps its "sem asset 3D" tag.
+ for(const id of s.predios.ordem){const p=s.predios.porId[id]!;let v=buildings.get(id);if(!v){v=make(p.tipo,false);buildings.set(id,v);}const def=gameData.predios.find(d=>d.id===p.tipo)!;v.obj.position.set(p.gx+def.tamanho[0]!/2,footprintHeight(p.gx,p.gy,def.tamanho[0]!,def.tamanho[1]!),p.gy+def.tamanho[1]!/2);v.obj.visible=mask.allows({kind:'building',id});if(v.label){const d=assets.has(p.tipo)?'none':'';if(v.label.style.display!==d)v.label.style.display=d;}if(!assets.has(p.tipo))v.obj.scale.set(def.tamanho[0]!,p.estado==='obra'?0.2:1,def.tamanho[1]!);else v.obj.scale.setScalar(p.estado==='obra'?0.35:1);if(v.obj.visible)debug.prediosRenderizados++;}
   for(const [id,v]of units)if(!s.unidades.porId[id]||s.unidades.porId[id]!.tipo!==v.tipo){remove(v);units.delete(id);memory.esquecer(id);}
   for(const id of s.unidades.ordem){const u=s.unidades.porId[id]!;if(!units.has(id))units.set(id,make(u.tipo,true));const p=posicaoDaUnidade(s,u);memory.observar(id,s.tick,p);}
  }

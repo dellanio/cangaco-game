@@ -2891,3 +2891,11 @@ Aceite antes do codigo: `94c6cc7b`, com emenda `22a42e54` (sao 28 ids do manifes
   `40-verificacao/claude-igreja/vegetacao-tardia.cjs`, com cada modelo atrasado 4 s. Sem o conserto, o rótulo da pedra
   fica depois de os 68 modelos chegarem (`vegetacao-tardia-sem-correcao.png`). Com o conserto, nenhum rótulo
   (`vegetacao-tardia.png`). `verify:rapido` verde.
+
+- **Nomes dos prédios fora da tela (2026-12-03, pedido do operador):** o rótulo com o id do prédio ("storehouse",
+  "schoolhouse") ficava sempre sobre o modelo 3D. Agora o prédio segue a regra das unidades em `src/three/game.ts`: o
+  rótulo some quando o prédio tem modelo, e só o prédio sem modelo mantém a marca "sem asset 3D" (o placeholder da
+  §9). Evidência: `40-verificacao/claude-igreja/rotulos-predios.cjs`. Antes, os rótulos visíveis eram
+  `["storehouse","schoolhouse"]` (`rotulos-predios-antes.png`); depois, `[]` (`rotulos-predios.png`).
+  `verify:rapido` verde. Não há teste automatizado: `game.ts` depende de WebGL e DOM, e nenhum teste da suíte o
+  carrega.
