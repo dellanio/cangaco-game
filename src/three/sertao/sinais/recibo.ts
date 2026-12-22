@@ -3,16 +3,17 @@ import type { EntradaDoMapa } from '../../../input/colocar';
 import type { Command } from '../../../sim/commands';
 import { gameData } from '../../../sim/data';
 import type { GameData } from '../../../sim/data/types';
-import { canPlace } from '../../../sim/placement';
 import type { GameState } from '../../../sim/state';
 import { desenhoDaMarcha } from '../../../sim/systems/grupos';
 import { direcaoDoArrasto, quemAceitaOrdem } from '../../../ui/formacao';
 import type { Mao, Recibo } from '../nucleo/camada';
+import type { VisaoLocal } from '../ponte/visao-local';
+import { caberDoPredio } from './previa';
 
 type SemHora = Omit<Recibo, 'desdeMs'>;
 
 /** O sinal de uma ordem; `null` para o que a tela ja mostra de outro jeito (rua, rocado, painel). */
-export function reciboDoComando(estado: GameState, c: Command): SemHora | null {
+export function reciboDoComando(estado: GameState, visao: VisaoLocal, c: Command): SemHora | null {
   const doBando = (id: string): readonly string[] => estado.grupos?.lista.find((g) => g.id === id)?.membros ?? [];
   switch (c.type) {
     case 'MoveUnits': return { tipo: 'marchar', tropa: c.unidades, alvo: null, lote: null };
@@ -26,7 +27,7 @@ export function reciboDoComando(estado: GameState, c: Command): SemHora | null {
     case 'ConvertUnit': return { tipo: 'converter', tropa: [c.padre], alvo: c.alvo, lote: null };
     case 'PlaceBlueprint': {
       const [largo, fundo] = gameData.predios.find((p) => p.id === c.buildingId)?.tamanho ?? [1, 1];
-      return { tipo: 'plantar', tropa: [], alvo: null, lote: { gx: c.gx, gy: c.gy, largo: largo!, fundo: fundo!, cabe: canPlace(estado, c.buildingId, c.gx, c.gy).ok } };
+      return { tipo: 'plantar', tropa: [], alvo: null, lote: { gx: c.gx, gy: c.gy, largo: largo!, fundo: fundo!, cabe: caberDoPredio(estado, visao, c.buildingId, c).cabe } };
     }
     default: return null;
   }

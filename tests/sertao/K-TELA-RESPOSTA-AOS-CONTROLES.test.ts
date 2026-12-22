@@ -11,9 +11,12 @@ import { step } from '../../src/sim/tick';
 import { criarRecorte, naVila } from '../../src/three/sertao/recorte';
 import type { Recibo } from '../../src/three/sertao/nucleo/camada';
 import { fileiraDaMira, reciboDoComando, somarRecibo } from '../../src/three/sertao/sinais/recibo';
+import { criarVisaoLocal } from '../../src/three/sertao/ponte/visao-local';
 import { abrirTela } from './apoio';
 
 const s0 = step(criarRecorte(7), []);
+const visao = criarVisaoLocal(0);
+visao.sincronizar(s0);
 const doLado = (s: GameState, lado: number, ...tipos: string[]): string[] => s.unidades.ordem.filter((id) => { const u = s.unidades.porId[id]!; return u.lado === lado && tipos.includes(u.tipo); });
 const tropa = doLado(s0, 0, 'militia', 'bowman', 'knight');
 const campo = naVila(48, 44);
@@ -94,14 +97,14 @@ describe('K-TELA-RESPOSTA-AOS-CONTROLES', () => {
       [{ type: 'ConvertUnit', padre: 'u1', alvo }, 'converter', 1, alvo],
     ];
     for (const [comando, tipo, homens, mirado] of casos) {
-      const r = reciboDoComando(s0, comando);
+      const r = reciboDoComando(s0, visao, comando);
       expect(r, comando.type).toMatchObject({ tipo, alvo: mirado });
       expect(r!.tropa, comando.type).toHaveLength(homens);
     }
-    expect(reciboDoComando(s0, { type: 'PlaceRoad', tiles: [campo] })).toBeNull();
+    expect(reciboDoComando(s0, visao, { type: 'PlaceRoad', tiles: [campo] })).toBeNull();
     // a planta bate no chao do lote dela, e ja diz se pela conta da tela ela cabe
-    expect(reciboDoComando(s0, { type: 'PlaceBlueprint', buildingId: 'bakery', ...naVila(29, 36) })).toMatchObject({ tipo: 'plantar', lote: { ...naVila(29, 36), largo: 3, fundo: 3, cabe: true } });
-    expect(reciboDoComando(s0, { type: 'PlaceBlueprint', buildingId: 'bakery', ...naVila(25, 35) })?.lote?.cabe).toBe(false);
+    expect(reciboDoComando(s0, visao, { type: 'PlaceBlueprint', buildingId: 'bakery', ...naVila(29, 36) })).toMatchObject({ tipo: 'plantar', lote: { ...naVila(29, 36), largo: 3, fundo: 3, cabe: true } });
+    expect(reciboDoComando(s0, visao, { type: 'PlaceBlueprint', buildingId: 'bakery', ...naVila(25, 35) })?.lote?.cabe).toBe(false);
   });
 
   it('dois bandos no mesmo gesto sao um sinal so; gesto novo troca o sinal', () => {

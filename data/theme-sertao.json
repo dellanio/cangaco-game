@@ -110,7 +110,10 @@
       "terreno": "Água ou serra: aqui não se constrói",
       "recurso": "Tem árvore ou lajedo no lugar",
       "roca": "Tem roça no lugar"
-    }
+    },
+    "_docForaDaVista": "K-TELA-PLANOS-NO-CHAO e K-TELA-SIGILO-DA-PREVIA. `incerto`: a planta está sobre terra que ninguém deste lado viu. `escondido`: a regra recusou por algo que este lado não vê; o texto não pode contar o que é.",
+    "incerto": "Terra ainda não vista",
+    "escondido": "Algo que daqui não se vê impede"
   },
   "predios": {
     "storehouse": {
