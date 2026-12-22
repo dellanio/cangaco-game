@@ -76,6 +76,17 @@ export function tetoDeHp(predio: PredioEmObra, dados: GameData = gameData): numb
   return Math.min(teto, hpTotalDoTipo(predio.tipo, dados));
 }
 
+/** O esforco ja posto na obra: a vida que ela tem mais a que perdeu em golpes (K-COMBATE-GOLPE-NA-OBRA-FICA).
+ *  E isto que o material entregue limita, e e isto que chega ao HP total quando a obra acaba. */
+export function esforcoDaObra(predio: PredioEmObra): number {
+  return predio.hp + (predio.obra.ferida ?? 0);
+}
+
+/** Ha material entregue que ainda nao foi pregado? */
+export function temOQuePregar(predio: PredioEmObra, dados: GameData = gameData): boolean {
+  return esforcoDaObra(predio) < tetoDeHp(predio, dados);
+}
+
 /** Existe tarefa de MATERIAL para esta obra, em qualquer estado que ainda
  *  conte como "a caminho" ('aberta', 'reclamada' ou 'carregando' — as tres
  *  que `TarefaMaterialParaObra.estado` admite). */
@@ -102,6 +113,6 @@ export function obraTrabalhavel(state: GameState, predioId: string, dados: GameD
   const predio = state.predios.porId[predioId];
   if (!predio || predio.estado !== 'obra') return false;
   if (!obraNivelada(predio, dados)) return true;
-  if (predio.hp < tetoDeHp(predio, dados)) return true;
+  if (temOQuePregar(predio, dados)) return true;
   return existeTarefaDeMaterial(state, predioId);
 }
