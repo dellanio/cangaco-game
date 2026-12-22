@@ -11762,7 +11762,7 @@ não prova a meta de batalha.
 todos os painéis abertos.
 
 #### K-ENTREGA-FALHAS-HERDADAS — a causa de cada uma
-**Aceite:** a lista do B0 (`docs/propostas/evidencias/b0-base-registrada/testes.json`: 24 casos do `verify`, 2 da suíte longa e 31 roteiros) tem, linha a linha, a causa, o commit que corrigiu e a corrida em que passou. Nenhuma sai por
+**Aceite:** a lista do B0 (`docs/propostas/evidencias/base-b0/testes.json`: 24 casos do `verify`, 2 da suíte longa e 31 roteiros) tem, linha a linha, a causa, o commit que corrigiu e a corrida em que passou. Nenhuma sai por
 exceção, `skip` ou teto alargado.
 
 #### K-ARTE-REGUA-FINAL — as dez categorias, nos dois perfis
