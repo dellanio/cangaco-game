@@ -3,7 +3,7 @@ const fs=require('node:fs');const{URL}=require('node:url');const{retanguloDoCanv
 async function roteiro({page,estado,capturar,afirmar}){
  const dir=process.env.CANGACO_EVIDENCIA_DIR??'test-output',save=fs.readFileSync(dir+'/previa-correcoes.save.txt','utf8'),rows=[];
  await page.addInitScript(s=>window.localStorage.setItem('cangaco:partida',window.sessionStorage.getItem('borda-fixture')??s),save);
- const abrir=async pintado=>{await page.goto(new URL('/?gaveta=1&pausado&semNevoa'+(pintado?'&arte=pintada&depuracao=serf,laborer&previaCorrecoes=1':''),page.url()).href);await page.waitForFunction(()=>window.__cangaco?.pronto);};
+ const abrir=async pintado=>{await page.goto(new URL('/?gaveta=1&pausado&semNevoa'+(pintado?'&arte=pintada&depuracao=serf,laborer&previaCorrecoes=1':'&arte=antiga'),page.url()).href);await page.waitForFunction(()=>window.__cangaco?.pronto);};
  await abrir(true);let s=await estado();afirmar(s.bordasDosRocados.ativo,'bordas ativas no pintado');afirmar(s.bordasDosRocados.montagens===1,'atlas montado uma vez');afirmar(Math.max(...s.bordasDosRocados.perfilN)-Math.min(...s.bordasDosRocados.perfilN)>=2,'alfa real tem contorno irregular');afirmar(s.bordasDosRocados.atlas.every(n=>n<2048),'atlas compacto');
  afirmar(s.bordasDosRocados.camposIniciaisComSolo>=10,'milho inicial tem solo sob borda');afirmar(s.bordasDosRocados.camposIniciaisComSolo===s.bordasDosRocados.codigosIniciaisPreservados,'codigos do terreno preservados');
  const todos=Object.entries(s.coresDoChaoDaRoca);afirmar(todos.some(([,v])=>v.indice<=4)&&todos.some(([,v])=>v.indice>4),'ambas culturas presentes');afirmar(todos.some(([,v])=>v.mascara!==15&&v.indiceAtlas>8),'tiles reais usam bordas do atlas');

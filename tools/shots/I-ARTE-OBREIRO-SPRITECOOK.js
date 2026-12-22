@@ -1,5 +1,5 @@
 'use strict';
-const fs=require('node:fs'),{URL}=require('node:url');
+const fs=require('node:fs'),{URL}=require('node:url'),{execFileSync}=require('node:child_process');
 const {retanguloDoCanvas}=require('./_canvas');
 const cfg=require('../../data/obreiro-spritecook-pintado.json'),record=require('../../assets/base/units/obreiro-spritecook-pintado/derivacao.json');
 async function roteiro({page,estado,capturar,afirmar}){
@@ -23,6 +23,8 @@ async function roteiro({page,estado,capturar,afirmar}){
  }
  await open('andar',false);const normal=await unit('andar');afirmar(await digest(normal.u)!==record.atlasSha256,'controle normal preserva seu atlas anterior');await zoomAndCenter(1,normal.u);await capturar('controle-normal');
  fs.writeFileSync(dir+'/obreiro-spritecook-no-jogo.json',JSON.stringify({fixture,proofs,normal:normal.u,config:cfg},null,2));
+ // a pagina de ciclos nao e versionada: o roteiro a gera, para rodar tambem num clone limpo
+ execFileSync(process.execPath,['tools/prever-obreiro-spritecook.mjs'],{stdio:'inherit'});
  await page.goto(new URL('/'+dir+'/obreiro-spritecook-ciclos.html',page.url()).href);await page.waitForFunction(()=>window.__preview?.pronto);await page.click('#pause');
  for(const ground of['grama','areia','rocha'])for(const zoom of['.5','1','2'])for(const tint of['1','.8']){await page.selectOption('#ground',ground);await page.selectOption('#zoom',zoom);await page.selectOption('#tint',tint);const p=await page.evaluate(()=>window.__preview);afirmar(p.solo===ground&&p.zoom===Number(zoom)&&p.tint===Number(tint),'previa real de contraste e escala');await capturar('previa-'+ground+'-zoom-'+zoom+'-tint-'+tint);}
  for(const action of['andar','assentar','arar']){await page.selectOption('#action',action);await page.selectOption('#zoom','1');await page.selectOption('#tint','1');await page.selectOption('#ground','grama');await capturar('previa-ciclo-'+action);}

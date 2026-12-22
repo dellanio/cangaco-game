@@ -5,7 +5,7 @@
 // juiz + turnos pendentes), a pagina roda o que faltava sem desenhar e entra no ritmo. Depois, os hashes das duas paginas
 // batem tick a tick. O servidor do roteiro e o bundle compilado (o juiz roda numa `worker_thread` de verdade).
 
-const { subirServidorDeSalas, ambiente, salaIniciada, compararHistorias } = require('./_sala');
+const { ESPERA_DA_PAGINA, subirServidorDeSalas, ambiente, salaIniciada, compararHistorias } = require('./_sala');
 const fs = require('node:fs');
 
 async function roteiro({ page, afirmar }) {
@@ -23,7 +23,7 @@ async function roteiro({ page, afirmar }) {
 
     // F5 no B, no meio da partida
     await B.reload();
-    await B.waitForFunction(() => Boolean(window.__cangaco && window.__cangaco.pronto && window.__cangaco.registrarHashesPorTick), null, { timeout: 30_000 });
+    await B.waitForFunction(() => Boolean(window.__cangaco && window.__cangaco.pronto && window.__cangaco.registrarHashesPorTick), null, { timeout: ESPERA_DA_PAGINA });
     await B.evaluate(() => window.__cangaco.registrarHashesPorTick());
     const voltou = (await B.evaluate(() => window.__cangaco.tickEHash())).tick;
     afirmar(voltou >= tickAntes, `o B deveria voltar para a mesma partida (tick ${tickAntes} ou mais), voltou no ${voltou}`);

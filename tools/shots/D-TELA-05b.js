@@ -45,7 +45,9 @@ async function roteiro({page,estado,afirmar,capturar}) {
   s=await estado();afirmar(s.animacoesDeUnidadeTrabalhadas===0,'pausa deve dar zero trabalho de animação');
   await capturar('formacao-direcao-final');
   writeFileSync('test-output/D-TELA-05b-roteiro.json',JSON.stringify({passos,memoria:s.memoriaDeTexturas},null,2));
-  const pedidos=[];page.on('request',(r)=>{if(r.url().includes('/assets/depuracao/'))pedidos.push(r.url());});
-  await abrir('?pausado');afirmar(pedidos.length===0,'jogo normal não deve importar fixtures');
+  const pedidos=[];page.on('request',(r)=>{const u=r.url();
+    // os manifestos da camada pintada (medidas da jazida e da mina, JSON) valem no jogo normal; atlas e PNG de depuracao, nao
+    if(u.includes('/assets/depuracao/')&&!/\/pintados\/(jazida-carvao|mina-ferro)-manifesto\.json/.test(u))pedidos.push(u);});
+  await abrir('?pausado');afirmar(pedidos.length===0,'jogo normal não deve importar fixtures: '+pedidos.join());
 }
 module.exports={roteiro};

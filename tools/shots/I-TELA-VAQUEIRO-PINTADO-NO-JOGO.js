@@ -38,7 +38,7 @@ async function roteiro(ctx){
  await page.evaluate(()=>window.__cangaco.avancar(3));await page.waitForTimeout(150);
  afirmar((await estado()).tick>inicial.tick,'step real avanca sem erro');
  // Nao simular caminhada por troca de pose: o roteiro existente aciona uma obra pelo input.
- await require('./F-SPR').roteiro(ctx);
+ await require('./arquivo/F-SPR').roteiro(ctx);
  const final=await estado();
  afirmar(final.unidadesRenderizadas.some(u=>['serf','laborer'].includes(u.tipo)&&u.animacao!=='parado'&&u.frame),'personagem em movimento/trabalho usa animacao existente');
  fs.mkdirSync(dir,{recursive:true});fs.writeFileSync(`${dir}/vaqueiro-pintado-no-jogo-estado.json`,JSON.stringify({pedidos,inicial,final},null,2));

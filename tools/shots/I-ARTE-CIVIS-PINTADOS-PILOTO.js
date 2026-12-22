@@ -7,7 +7,7 @@ const terreno = require('../../data/terrain.json');
 async function roteiro(ctx) {
   const {page,estado,capturar,afirmar} = ctx;
   const pedidos = [];
-  page.on('response', (r) => { if (r.url().includes('/assets/depuracao/pintados/') && r.url().includes('.png')) pedidos.push(r.url()); });
+  page.on('response', (r) => { if (/\/assets\/(depuracao\/pintados|sprites\/units\/obreiro-spritecook-pintado)\//.test(r.url()) && r.url().includes('.png')) pedidos.push(r.url()); }); // o Obreiro pintado e o do SpriteCook
   await page.goto(new URL('/?pausado&depuracao=serf,laborer&arte=pintada',page.url()).href);
   await page.waitForFunction(() => window.__cangaco?.pronto);
   afirmar(pedidos.some((p) => p.includes('serf.png')) && pedidos.some((p) => p.includes('laborer.png')), 'loader trouxe os dois atlas pintados');
@@ -39,7 +39,7 @@ async function roteiro(ctx) {
   for (const z of [2,1,0.5]) { await zoom(z); await centrarNosCivis(); await capturar(`civis-pintados-parados-zoom-${z}`); }
   await zoom(1);
   // Mesmo roteiro de nao-regressao: cria rua pelo input e avanca a simulacao verdadeira.
-  await require('./F-SPR').roteiro(ctx);
+  await require('./arquivo/F-SPR').roteiro(ctx);
   await zoom(2);
   await centrarNosCivis();
   const s = await estado();

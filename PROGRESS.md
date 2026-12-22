@@ -2993,3 +2993,11 @@ com upstream em `origin/3d/claude-igreja`; portão de envio ligado neste reposit
     | batalha 300 × 300 | 169,3 / 318,6 | 9,1 / 16,5 | — |
   - **Parei aqui:** o perfil novo é plano. A função mais cara é o desvio da marcha, com 7% na batalha de 300 × 300, e nenhuma outra
     passa de 6%.
+- **K-ENTREGA-ROTEIROS-HERDADOS (os 31 roteiros de tela que já falhavam na base) — concluído.** Trinta falhavam por mudança antiga que
+  o roteiro não acompanhou (cinco causas, no `BUILD_PLAN.md`). O conserto é só do roteiro: `src/` ficou intocado e nenhuma conferência saiu.
+  - **Verificado:** os 31 rodaram um a um, sob a trava, e saíram 0. O `shot:todos` inteiro roda no fechamento de B2.
+  - **`J-SAVE-VOLTAR-PARA-A-PARTIDA` (o B recarrega a página no meio da partida em rede):** a causa não é do jogo. O registro da rede
+    mostra o servidor mandando o `retomar` e a volta aceita em cerca de 1 s. Quem demora é a página 2D: sem placa de vídeo e com a
+    outra partida desenhando ao lado, ela ficou pronta entre 23 e 29 s depois do F5, rente ao limite de 30 s da espera. Esse limite só
+    existe para o caso de travar e passou a 90 s. As conferências são as mesmas: 84 ticks em comum, nenhum hash diferente.
+  - **Correção de hipótese:** eu supunha máquina carregada por outra sessão. Com a máquina livre falhou igual.

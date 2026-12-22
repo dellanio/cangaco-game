@@ -7,7 +7,7 @@ async function roteiro({page,estado,afirmar,capturar}){
  const save=fs.readFileSync(dir+'/toco-pintado-plantio.save.json','utf8'),[gx,gy]=meta.key.split(',').map(Number);
  await page.addInitScript(()=>{const s=window.sessionStorage.getItem('toco-fixture');if(s)window.localStorage.setItem('cangaco:partida',s);const criar=URL.createObjectURL;window.__tocoBlobs=new Map();URL.createObjectURL=b=>{const u=criar.call(URL,b);window.__tocoBlobs.set(u,b);return u;};});
  await page.evaluate(s=>window.sessionStorage.setItem('toco-fixture',s),save);
- const abrir=async pintado=>{await page.goto(new URL('/?gaveta=1&pausado&semNevoa'+(pintado?'&arte=pintada&depuracao=serf,woodcutter':''),page.url()).href);await page.waitForFunction(()=>window.__cangaco?.pronto);};
+ const abrir=async pintado=>{await page.goto(new URL('/?gaveta=1&pausado&semNevoa'+(pintado?'&arte=pintada&depuracao=serf,woodcutter':'&arte=antiga'),page.url()).href);await page.waitForFunction(()=>window.__cangaco?.pronto);};
  await abrir(true);const canvas=await retanguloDoCanvas(page),rows=[];
  const centrar=async()=>{await page.evaluate(p=>window.__cangaco.fixarCamera(p),{scrollX:(gx+.5)*terreno.tile_px-canvas.width/2,scrollY:(gy+.5)*terreno.tile_px-canvas.height/2});await page.waitForTimeout(180);};
  const zoom=async z=>{await page.mouse.move(canvas.left+canvas.width/2,canvas.top+canvas.height/2);for(let i=0;i<12&&(await estado()).camera.zoom!==z;i++){await page.mouse.wheel(0,(await estado()).camera.zoom>z?200:-200);await page.waitForTimeout(100);}afirmar((await estado()).camera.zoom===z,'zoom'+z);await centrar();await page.mouse.move(canvas.left-5,canvas.top+canvas.height/2);};

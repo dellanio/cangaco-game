@@ -109,10 +109,14 @@ async function salaIniciada({ origem, servidor, nova }) {
   await A.waitForFunction(() => window.document.querySelector('[data-acao="comecar"]')?.getAttribute('aria-disabled') === 'false');
   await apertar(A, '[data-acao="comecar"]');
   for (const p of [A, B]) {
-    await p.waitForFunction(() => Boolean(window.__cangaco && window.__cangaco.pronto && window.__cangaco.registrarHashesPorTick), null, { timeout: 30_000 });
+    await p.waitForFunction(() => Boolean(window.__cangaco && window.__cangaco.pronto && window.__cangaco.registrarHashesPorTick), null, { timeout: ESPERA_DA_PAGINA });
   }
   return { A, B, codigo, link };
 }
+
+/** Quanto se espera a pagina ficar pronta antes de dizer que travou. Medido em 2026-12-22: depois do F5, com a outra pagina
+ *  jogando ao lado (sem placa de video), a 2D leva ~28 s para montar as texturas; com 30 s o roteiro falhava com a volta certa. */
+const ESPERA_DA_PAGINA = 90_000;
 
 /** Os ticks que as duas paginas viram em comum e os que tem hash diferente (ponte `__cangaco.hashesPorTick()`). */
 async function compararHistorias(A, B) {
@@ -121,4 +125,4 @@ async function compararHistorias(A, B) {
   return { comuns, diferentes: comuns.filter((t) => hA[t] !== hB[t]), ultimoA: Math.max(0, ...Object.keys(hA).map(Number)), ultimoB: Math.max(0, ...Object.keys(hB).map(Number)) };
 }
 
-module.exports = { RAIZ, subirServidorDeSalas, apertar, ambiente, salaIniciada, compararHistorias };
+module.exports = { RAIZ, ESPERA_DA_PAGINA, subirServidorDeSalas, apertar, ambiente, salaIniciada, compararHistorias };

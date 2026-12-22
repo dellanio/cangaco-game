@@ -3,12 +3,16 @@ const { carregarGaveta } = require('./_partida');
 // I-ARTE-UNIDADES-PIXELLAB-V2 (aceite 3) — obreiro, lenhador, cabra e lavrador novos, lado a lado na vila pronta do
 // operador: cada um usa o atlas novo e o parado respira (passa por mais de um quadro com o jogo despausado).
 const { readFileSync, writeFileSync } = require('node:fs');
+const { URL } = require('node:url');
 const { retanguloDoCanvas } = require('./_canvas');
 const terreno = require('../../data/terrain.json');
 
 const TIPOS = ['laborer', 'woodcutter', 'militia', 'farmer'];
 
 async function roteiro({ page, capturar, estado, afirmar }) {
+  // desde a I-TELA-VISUAL-PINTADO-PADRAO o obreiro da URL normal e o pintado, de repouso parado; estes atlas valem na arte antiga
+  await page.goto(new URL('/?pausado&arte=antiga', page.url()).href);
+  await page.waitForFunction(() => window.__cangaco?.pronto);
   const salvo = JSON.parse(readFileSync('saves/teste-operador-vila-pronta.txt', 'utf8'));
   const unidades = salvo.estado.unidades;
   // o obreiro ocioso da vila e o modelo; os outros tres sao copias dele com outro tipo, ao lado
