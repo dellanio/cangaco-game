@@ -3001,3 +3001,15 @@ com upstream em `origin/3d/claude-igreja`; portão de envio ligado neste reposit
     outra partida desenhando ao lado, ela ficou pronta entre 23 e 29 s depois do F5, rente ao limite de 30 s da espera. Esse limite só
     existe para o caso de travar e passou a 90 s. As conferências são as mesmas: 84 ticks em comum, nenhum hash diferente.
   - **Correção de hipótese:** eu supunha máquina carregada por outra sessão. Com a máquina livre falhou igual.
+
+### 2026-12-22 · K-COMIDA-REFEICAO-GARANTIDA (o cenário longo da refeição volta ao que promete)
+- **Causa, por varredura de 9df9a34 a 2af05d4a (29 commits, um a um, num clone):** `488d56e5` (I-OBRA-RUA-TRES-BATIDAS) 37 → 36;
+  `b0b63691` (I-PRODUCAO-LENHADOR-PLANTA-EM-CHAO-LIMPO-SORTEADO) → 18; `e6074638` (I-PRODUCAO-LENHADOR-NAO-PLANTA-NA-VILA) → 34. São
+  regras novas de propósito, que mudam o passo em que a vila fica pronta.
+- **Não é defeito do jogo, medido:** a mesma vila sem a garantia dá 37 refeições com 16 viagens perdidas; com ela, 34 e nenhuma. A menor
+  condição depois da primeira refeição é igual (5.570 sem, 5.569 com; o alerta é 4.200) e ninguém morre. A contagem cai porque quem
+  espera em casa come duas comidas de uma vez e volta mais tarde.
+- **O teste** deixou de comparar com o número fixo de 2026-10-01. Corre a vila com e sem a garantia, tira o mínimo dos limiares de
+  `condition.json` (26 nesta vila) e cobra que ninguém chegue ao alerta depois da primeira refeição. Normal e deslocado: código 0.
+- `D-TRANSPORTE-03-T2` (oferta e demanda), que falhava só na suíte longa deslocada, passa desde `6bd4ab41` (K-TERRENO-MUNDO-DESLOCADO):
+  código 0 na corrida isolada. **Falta** a `test:longo` inteira, que roda no fecho de B0.
