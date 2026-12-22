@@ -36,12 +36,16 @@ const passos = passosDaCorrida(segundos, AQUECIMENTO, velocidade);
 const cenas = await montarCenas(RAIZ, casos, passos);
 const linhas = []; const orcamento = [];
 
-const contar = (aba) => aba.evaluate((briga) => {
-  const { palco, estado } = window.__sertao; const s = estado();
-  const militares = new Set(window.__medida.militares);
-  const tropa = s.unidades.ordem.filter((id) => militares.has(s.unidades.porId[id].tipo));
-  return { tick: s.tick, gente: s.unidades.ordem.length, tropa: tropa.length, briga: tropa.filter((id) => briga.includes(s.unidades.porId[id].fsm)).length, naTela: palco.mundo.gente.vivos.size, voando: s.projeteis?.length ?? 0 };
-}, NA_BRIGA);
+/** Quem existe, quem briga e quem esta na tela: contado no comeco, no meio e no fim da janela, pela mesma funcao na pagina. */
+const instalarContagem = (aba, militares) => aba.evaluate(({ briga, tipos }) => {
+  const daTropa = new Set(tipos);
+  window.__contar = () => {
+    const { palco, estado } = window.__sertao; const s = estado();
+    const tropa = s.unidades.ordem.filter((id) => daTropa.has(s.unidades.porId[id].tipo));
+    return { tick: s.tick, gente: s.unidades.ordem.length, tropa: tropa.length, briga: tropa.filter((id) => briga.includes(s.unidades.porId[id].fsm)).length, naTela: palco.mundo.gente.vivos.size, voando: s.projeteis?.length ?? 0 };
+  };
+}, { briga: NA_BRIGA, tipos: militares });
+const contar = (aba) => aba.evaluate(() => window.__contar());
 
 async function correr(jogo, placa, caso, corrida) {
   const { cena, estado } = cenas[caso];
@@ -49,8 +53,8 @@ async function correr(jogo, placa, caso, corrida) {
   const gpu = await lerPlaca(aba);
   await aba.keyboard.press('Escape');
   const consulta = await instrumentar(aba);
-  await aba.evaluate(async ({ estado: s, camera, parada, vezes, perfil, militares }) => {
-    window.__medida.militares = militares;
+  await instalarContagem(aba, cenas[caso].militares);
+  await aba.evaluate(async ({ estado: s, camera, parada, vezes, perfil }) => {
     const { palco, laco, substituir } = window.__sertao;
     palco.usarPerfil(perfil);
     substituir(s);
@@ -61,42 +65,42 @@ async function correr(jogo, placa, caso, corrida) {
     laco.alfa = () => (performance.now() % 100) / 100;
     const soma = () => { palco.tempoDeFoto(16); window.requestAnimationFrame(soma); };
     window.requestAnimationFrame(soma);
-  }, { estado, camera: cena.camera, parada: cena.parada === true, vezes: velocidade, perfil: perfilPedido, militares: cenas[caso].militares });
+  }, { estado, camera: cena.camera, parada: cena.parada === true, vezes: velocidade, perfil: perfilPedido });
   await aba.waitForTimeout(AQUECIMENTO * 1000);
   const comeco = await contar(aba);
   const medido = await aba.evaluate(async (seg) => {
     const m = window.__medida; const { palco, estado: ler, laco } = window.__sertao;
     m.passos.length = 0; m.quadros.length = 0; m.gpuMs.length = 0; palco.medidas.cpuMs.length = 0;
-    const tick0 = ler().tick; const quadros = []; const meio = {};
+    const tick0 = ler().tick; const quadros = []; let meio = null;
     const inicio = performance.now(); let antes = inicio; let chamadas = 0; let triangulos = 0; let fila = 0;
     await new Promise((fim) => {
       const olhar = (t) => {
         quadros.push(t - antes); antes = t;
         chamadas = Math.max(chamadas, palco.medidas.chamadas); triangulos = Math.max(triangulos, palco.medidas.triangulos);
         if (!laco.pausado) fila = Math.max(fila, Math.round(((t - inicio) / 1000) * 10 * laco.velocidade) - (ler().tick - tick0));
-        if (meio.tick === undefined && t - inicio > seg * 500) meio.tick = ler().tick;
+        if (meio === null && t - inicio > seg * 500) meio = window.__contar();
         if (t - inicio < seg * 1000) window.requestAnimationFrame(olhar); else fim();
       };
       window.requestAnimationFrame((t) => { antes = t; window.requestAnimationFrame(olhar); });
     });
     const canvas = palco.desenhista.domElement;
     return {
-      quadros, passo: [...m.passos], cpu: [...m.quadros], desenho: [...palco.medidas.cpuMs], gpu: [...m.gpuMs], duracao: (performance.now() - inicio) / 1000, passosDados: ler().tick - tick0,
+      meio, quadros, passo: [...m.passos], cpu: [...m.quadros], desenho: [...palco.medidas.cpuMs], gpu: [...m.gpuMs], duracao: (performance.now() - inicio) / 1000, passosDados: ler().tick - tick0,
       filaMaior: fila, chamadas, triangulos, perfil: palco.perfil, resolucao: [canvas.width, canvas.height], dpr: window.devicePixelRatio, zoom: palco.vista.pxPorCelula, velocidade: laco.velocidade,
     };
   }, segundos);
   const fim = await contar(aba);
   const textura = await memoriaDeTextura(aba);
-  const { quadros, passo, cpu, desenho, gpu: daPlaca, ...resto } = medido;
+  const { meio, quadros, passo, cpu, desenho, gpu: daPlaca, ...resto } = medido;
   const linha = {
     placaPedida: placa, gpu, caso, corrida, fps: Number((quadros.length / medido.duracao).toFixed(1)), quadroMs: quantis(quadros), cpuPorQuadroMs: quantis(cpu), cpuPorPassoMs: quantis(passo),
     desenhoMs: quantis(desenho), gpuMs: daPlaca.length > 0 ? quantis(daPlaca) : consulta, ...resto, duracao: Number(medido.duracao.toFixed(1)),
-    passosEsperados: cena.parada === true ? 0 : Math.round(medido.duracao * 10 * velocidade), texturaMiB: textura.MiB, comeco, fim, soDesenho: cena.parada === true,
+    passosEsperados: cena.parada === true ? 0 : Math.round(medido.duracao * 10 * velocidade), texturaMiB: textura.MiB, comeco, meio, fim, soDesenho: cena.parada === true,
   };
   const nome = `${placa}/${caso}, corrida ${corrida}`;
   afirmar(PLACAS[placa].nome.test(gpu), `${nome}: placa ${gpu}`);
   if (perfilPedido === 'automatico') afirmar(linha.perfil === PLACAS[placa].perfil, `${nome}: perfil ${linha.perfil}`);
-  for (const [quando, c] of [['comeco', comeco], ['fim', fim]]) {
+  for (const [quando, c] of [['comeco', comeco], ['meio', meio], ['fim', fim]]) {
     afirmar(c.gente >= cena.gente, `${nome}: ${c.gente} pessoas no ${quando}`);
     if (cena.briga) afirmar(c.briga >= c.tropa * BRIGA_MINIMA, `${nome}: ${c.briga} de ${c.tropa} na briga no ${quando}`);
   }
