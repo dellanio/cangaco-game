@@ -36,6 +36,7 @@ describe('K-TELA-PERFIL-ALTO-E-LEVE', () => {
   });
 
   it('toda escolha tem nome na tela, e o leve so tira', () => {
+    expect(tema.imagem.menosMovimento.length).toBeGreaterThan(0);
     expect(Object.keys(tema.imagem.escolhas).sort()).toEqual([...ESCOLHAS].sort());
     const [alto, leve] = [ENFEITE.alto, ENFEITE.leve];
     expect([leve.passaros, leve.poeiraDePasso]).toEqual([false, false]);
