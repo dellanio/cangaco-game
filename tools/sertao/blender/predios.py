@@ -1,0 +1,310 @@
+"""Os predios do sertao, um por funcao. Lote centrado na origem; a porta da para o sul (-y), e a faixa sul fica livre."""
+import math
+
+from mathutils import Matrix, Vector
+
+from casa import (ESCURO, alicerce, andaime, bandeira, barril, caixote, cerca, empena, entulho, esqueleto, faixa_do_bando, fumaca,
+                  liso, parede, pote, saco, telhado_duas_aguas, telhado_quatro_aguas, telhado_uma_agua, toras)
+from malha import linear
+
+PREDIOS = {}
+
+
+def predio(ident, largo, fundo):
+    def guardar(f):
+        PREDIOS[ident] = (largo, fundo, f)
+        return f
+    return guardar
+
+
+def casa(m, x0, x1, y0, y1, z0, z1, mat, sul=(), leste=(), norte=(), oeste=(), tom=None):
+    """As quatro paredes de uma casa, com o esqueleto por dentro."""
+    esqueleto(m, x0 + 0.02, x1 - 0.02, y0 + 0.02, y1 - 0.02, z0, z1)
+    t = m.tom(1.0, 0.03) if tom is None else tom
+    parede(m, (x0, y0), (x1, y0), z0, z1, mat, sul, tom=t)
+    parede(m, (x1, y0), (x1, y1), z0, z1, mat, leste, tom=t)
+    parede(m, (x1, y1), (x0, y1), z0, z1, mat, norte, tom=t)
+    parede(m, (x0, y1), (x0, y0), z0, z1, mat, oeste, tom=t)
+    return t
+
+
+def balanca(m):
+    """A balanca de dois pratos do armazem."""
+    m.vara((-1.2, -0.98, 0), (-1.2, -0.98, 0.72), 0.03, tom=(0.8,) * 3)
+    m.vara((-1.4, -0.98, 0.68), (-1.0, -0.98, 0.7), 0.018, tom=(0.8,) * 3)
+    for x in (-1.38, -1.02): m.torno((x, -0.98, 0.42), [(0.0, 0.0), (0.075, 0.015), (0.085, 0.04)], 'metal', lados=8, tom=(0.9,) * 3)
+    if m.nivel == 0:
+        for x in (-1.38, -1.02):
+            for s in (-1, 1): m.vara((x + s * 0.07, -0.98, 0.46), (x, -0.98, 0.68), 0.005, mat='liso', lados=3, tom=liso('#3b2a1e'), pontas=False)
+
+
+@predio('storehouse', 3, 3)
+def armazem(m):
+    """Galpao de cumeeira dupla: dois oitoes de tabua lado a lado, porta de carroca e o estrado de carga."""
+    m.alto = 1.35
+    x0, x1, y0, y1, z0, z1 = -1.28, 1.28, -0.72, 1.28, 0.16, 1.32
+    alicerce(m, x0, x1, y0, y1, z0)
+    t = casa(m, x0, x1, y0, y1, z0, z1, 'tabua', tom=(1.50, 1.38, 1.24),
+             sul=[(0.32, 1.0, 0.0, 0.98, 'porta-crua'), (1.62, 2.2, 0.42, 0.92, 'janela-verde')],
+             leste=[(0.75, 1.15, 0.45, 0.88, 'janela-verde')], oeste=[(0.8, 1.2, 0.45, 0.88, 'janela-verde')])
+    for a, b in ((x0, 0.0), (0.0, x1)):
+        empena(m, (a, y0), (b, y0), z1, 2.02, 'tabua', tom=t, furo=(0.1, -0.42))
+        empena(m, (b, y1), (a, y1), z1, 2.02, 'tabua', tom=t)
+        telhado_duas_aguas(m, a, b, y0, y1, z1, 2.02, 'telha', beiral=0.0 if False else 0.1, oitao=0.17, eixo='y', tom=0.92)
+    with m.fase('telhado'):
+        m.caixa(-0.05, 0.05, y0 - 0.16, y1 + 0.16, z1 - 0.12, z1 + 0.0, 'tabua', tom=(0.6,) * 3, eixo_u=(1, 0, 0))
+    faixa_do_bando(m, -0.98, -0.26, y0 - 0.012, 1.17, 1.24)
+    with m.fase('objeto'):
+        # estrado de carga e a rampa: a mercadoria do jogo pousa aqui
+        m.caixa(0.06, 1.36, -1.32, -0.76, 0.1, 0.16, 'tabua', tom=(1.2,) * 3, chanfro=0.012, eixo_u=(1, 0, 0))
+        for x in (0.14, 0.7, 1.26) if m.nivel < 2 else (): m.caixa(x - 0.04, x + 0.04, -1.28, -0.8, 0, 0.1, 'tronco')
+        m.face([(-0.98, -1.12, 0.005), (-0.26, -1.12, 0.005), (-0.26, -0.76, 0.17), (-0.98, -0.76, 0.17)], 'tabua', tom=(1.1,) * 3, eixo_u=(0, 1, 0))
+        if m.nivel == 2: m.vara((-1.2, -0.98, 0), (-1.2, -0.98, 0.72), 0.03, tom=(0.8,) * 3)
+        else: balanca(m)
+    bandeira(m, 1.34, y1 + 0.02, 0.0, 2.72)
+    andaime(m, x0, x1, y0, y1, 1.4)
+    entulho(m, -1.2, 1.2, -0.7, 1.2)
+    m.ancora('porta', -0.62, -0.72, 0)
+    for i, (x, y) in enumerate([(0.40, -1.19), (1.0, -1.19), (0.40, -0.88), (1.0, -0.88)]): m.ancora(f'estoque{i}', x, y, 0.16)
+
+
+@predio('mill', 3, 3)
+def moinho(m):
+    """Casa de moagem alta e estreita, com a roda de transmissao de frente para o terreiro e a tremonha no telheiro."""
+    m.alto = 1.6
+    x0, x1, y0, y1, z0, z1 = -1.26, 0.22, -0.62, 1.24, 0.2, 1.58
+    alicerce(m, x0, x1, y0, y1, z0)
+    t = casa(m, x0, x1, y0, y1, z0, z1, 'taipa', tom=(1.06, 0.9, 0.8),
+             sul=[(0.46, 0.98, 0.0, 1.0, 'porta-azul')], oeste=[(0.7, 1.1, 0.55, 1.0, 'janela-azul')], leste=[(1.2, 1.5, 0.75, 1.1, 'janela-azul')])
+    empena(m, (x0, y0), (x1, y0), z1, 2.36, 'taipa', tom=t, furo=(0.13, -0.42))
+    empena(m, (x1, y1), (x0, y1), z1, 2.36, 'taipa', tom=t)
+    telhado_duas_aguas(m, x0, x1, y0, y1, z1, 2.36, 'telha', beiral=0.17, oitao=0.16, eixo='y')
+    faixa_do_bando(m, -0.86, -0.2, y0 - 0.012, 1.3, 1.37)
+    # telheiro da transmissao
+    for x, y in ((1.3, -0.02), (1.3, 1.2)):
+        with m.fase('esqueleto'): m.vara((x, y, 0), (x, y, 1.12), 0.045, tom=(0.9,) * 3)
+    telhado_uma_agua(m, x1, 1.32, 0.0, 1.22, 1.06, 1.42, 'telha', beiral=0.1, oitao=0.1, para='l')
+    with m.fase('objeto'):
+        # tremonha: o funil de tabua que recebe o milho
+        for z, r0, r1, h in ((1.3, 0.11, 0.3, 0.36), (1.66, 0.3, 0.31, 0.08)):
+            ps0 = [(0.74 + sx * r0, 0.62 + sy * r0, z) for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+            ps1 = [(0.74 + sx * r1, 0.62 + sy * r1, z + h) for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+            for i in range(4):
+                j = (i + 1) % 4
+                m.face([ps0[i], ps0[j], ps1[j], ps1[i]], 'tabua', tom=(1.2,) * 3, eixo_u=(0, 0, 1))
+                if h < 0.1: continue
+        m.face([(0.44, 0.32, 1.7), (1.04, 0.32, 1.7), (1.04, 0.92, 1.7), (0.44, 0.92, 1.7)], 'liso', tom=liso('#d9ae4c'))
+        # mancal e eixo
+        m.vara((0.2, -0.44, 0.72), (0.2, 0.2, 0.72), 0.05, tom=(0.8,) * 3)
+        for x in ((0.5, 1.22) if m.nivel < 2 else (0.5,)): m.caixa(x - 0.05, x + 0.05, -0.4, -0.26, 0, 0.76, 'tabua', tom=(0.75,) * 3)
+        m.caixa(0.42, 1.3, -0.42, -0.24, 0.0, 0.12, 'pedra_seca', chanfro=0.02)
+    # a roda: gira so quando o ciclo anda
+    c = Vector((0.84, -0.56, 0.72))
+    with m.fase('objeto'), m.parte(1, c, (0, 1, 0), 'roda'):
+        lados = 14 if m.nivel == 0 else 9 if m.nivel == 1 else 6
+        R, r = 0.6, 0.5
+        for i in range(lados):
+            a0, a1 = 2 * math.pi * i / lados, 2 * math.pi * (i + 1) / lados
+            P = lambda a, q, y: (c.x + q * math.cos(a), c.y + y, c.z + q * math.sin(a))
+            tw = m.tom(1.05, 0.1)
+            m.face([P(a1, r, -0.06), P(a0, r, -0.06), P(a0, R, -0.06), P(a1, R, -0.06)][::-1], 'tabua', tom=tw)
+            m.face([P(a0, R, -0.06), P(a0, R, 0.06), P(a1, R, 0.06), P(a1, R, -0.06)][::-1], 'tabua', tom=tuple(k * 1.1 for k in tw))
+            if m.nivel < 2: m.face([P(a0, r, -0.06), P(a0, r, 0.06), P(a1, r, 0.06), P(a1, r, -0.06)], 'tabua', tom=tuple(k * 0.7 for k in tw))
+            if m.nivel == 0:
+                am = (a0 + a1) / 2
+                d = Vector((math.cos(am), 0, math.sin(am)))
+                m.vara(c + d * (R - 0.01), c + d * (R + 0.055), 0.022, mat='tronco', lados=4)
+        for i in range(4 if m.nivel < 2 else 2):
+            a = math.pi * i / (4 if m.nivel < 2 else 2)
+            d = Vector((math.cos(a), 0, math.sin(a)))
+            m.vara(c - d * (r + 0.03), c + d * (r + 0.03), 0.032, mat='tronco', lados=4, tom=(1.1,) * 3)
+        m.vara(c - Vector((0, 0.11, 0)), c + Vector((0, 0.3, 0)), 0.075, mat='tronco', lados=7 if m.nivel < 2 else 4, tom=(0.75,) * 3)
+    bandeira(m, x0 - 0.02, y1 + 0.04, 0.0, 2.9)
+    andaime(m, x0, x1, y0, y1, 1.55)
+    entulho(m, -1.2, 0.9, -0.6, 1.2)
+    m.ancora('porta', -0.54, -0.62, 0)
+    for i, (x, y) in enumerate([(-1.18, -0.98), (-1.18, -1.28)]): m.ancora(f'entrada{i}', x, y, 0)
+    for i, (x, y) in enumerate([(0.12, -1.0), (0.12, -1.28)]): m.ancora(f'saida{i}', x, y, 0)
+    m.ancora('trabalho', 0.74, 0.62, 1.8)
+
+
+@predio('bakery', 3, 3)
+def padaria(m):
+    """Casa caiada de telhado torto e, ao lado, o forno de barro redondo com a chamine baixa e grossa."""
+    m.alto = 1.3
+    x0, x1, y0, y1, z0, z1 = -1.28, 0.28, -0.62, 1.2, 0.15, 1.28
+    alicerce(m, x0, x1, y0, y1, z0)
+    t = casa(m, x0, x1, y0, y1, z0, z1, 'cal',
+             sul=[(0.2, 0.68, 0.0, 0.97, 'porta-azul'), (0.95, 1.38, 0.4, 0.86, 'janela-azul')], oeste=[(0.6, 1.0, 0.42, 0.86, 'janela-azul')])
+    meio, zc = 0.62, 1.98
+    yc = y0 + (y1 - y0) * meio
+    for a, b, p in (((x1, y0), (x1, y1), meio), ((x0, y1), (x0, y0), 1 - meio)): empena(m, a, b, z1, zc, 'cal', tom=t, pico=p)
+    telhado_duas_aguas(m, x0, x1, y0, y1, z1, zc, 'telha', beiral=0.2, oitao=0.12, meio=meio, tom=1.05)
+    faixa_do_bando(m, -1.12, -0.56, y0 - 0.012, 1.17, 1.23)
+    ox, oy = 0.84, -0.12
+    with m.fase('acabamento'):
+        # o forno, sobre a mesa de pedra
+        m.caixa(ox - 0.55, ox + 0.55, oy - 0.5, oy + 0.62, 0, 0.34, 'pedra_seca', chanfro=0.03)
+        m.torno((ox, oy + 0.05, 0.34), [(0.5, 0.0), (0.5, 0.14), (0.45, 0.33), (0.33, 0.49), (0.17, 0.575), (0.0, 0.6)] if m.nivel < 2 else [(0.5, 0.0), (0.42, 0.36), (0.0, 0.6)], 'cal', lados=(14, 9, 7)[m.nivel], tom=(1.0, 0.94, 0.86))
+        # a boca
+        for i in range((5, 3, 0)[m.nivel]):
+            k = 5 if m.nivel == 0 else 3
+            a0, a1 = math.pi * i / k, math.pi * (i + 1) / k
+            P = lambda a, r, y: (ox + r * math.cos(a), y, 0.36 + r * 1.05 * math.sin(a))
+            m.face([P(a1, 0.17, oy - 0.53), P(a0, 0.17, oy - 0.53), P(a0, 0.25, oy - 0.53), P(a1, 0.25, oy - 0.53)][::-1], 'pedra_seca', tom=(0.95, 0.8, 0.7))
+            m.face([P(a0, 0.25, oy - 0.53), P(a0, 0.25, oy - 0.3), P(a1, 0.25, oy - 0.3), P(a1, 0.25, oy - 0.53)][::-1], 'cal', tom=(0.95, 0.9, 0.82))
+        m.face([(ox - 0.18, oy - 0.515, 0.35), (ox + 0.18, oy - 0.515, 0.35), (ox + 0.17, oy - 0.515, 0.48), (ox, oy - 0.515, 0.545), (ox - 0.17, oy - 0.515, 0.48)], 'liso', tom=liso('#1c120c'))
+        # a chamine, atras
+        m.caixa(ox - 0.2, ox + 0.2, oy + 0.56, oy + 0.94, 0, 1.52, 'cal', tom=(0.98, 0.92, 0.84), chanfro=0.03)
+        m.caixa(ox - 0.25, ox + 0.25, oy + 0.51, oy + 0.99, 1.52, 1.62, 'pedra_seca', chanfro=0.02)
+        m.face([(ox - 0.13, oy + 0.62, 1.625), (ox + 0.13, oy + 0.62, 1.625), (ox + 0.13, oy + 0.88, 1.625), (ox - 0.13, oy + 0.88, 1.625)], 'liso', tom=liso('#17100b'))
+    with m.fase('objeto'):
+        # a mesa de pao e a pa encostada
+        m.caixa(-0.36, 0.3, -1.12, -0.86, 0.32, 0.36, 'tabua', tom=(1.25,) * 3, chanfro=0.01, eixo_u=(0, 1, 0))
+        for x in (-0.31, 0.25) if m.nivel < 2 else ():
+            for y in (-1.08, -0.9): m.caixa(x - 0.02, x + 0.02, y - 0.02, y + 0.02, 0, 0.32, 'tronco')
+        m.vara((1.36, -0.72, 0.02), (1.4, -0.42, 1.05), 0.016, lados=4, tom=(1.2,) * 3)
+        m.caixa(1.3, 1.46, -0.5, -0.47, 0.98, 1.2, 'tabua', tom=(1.3,) * 3)
+        toras(m, 0.86, -0.98, 0, 0.55, camadas=2, r=0.05, largura=4)
+    bandeira(m, x0 - 0.02, y1 + 0.02, 0.0, 2.55)
+    fumaca(m, ox, oy + 0.75, 1.64)
+    m.ancora('brasa', ox, -0.66, 0.44)
+    andaime(m, x0, x1, y0, y1, 1.35)
+    entulho(m, -1.2, 1.2, -0.6, 1.1)
+    m.ancora('porta', -0.84, -0.62, 0)
+    for i, (x, y) in enumerate([(-1.3, -0.95), (-1.3, -1.25)]): m.ancora(f'entrada{i}', x, y, 0)
+    for i, (x, y) in enumerate([(-0.18, -0.99), (0.12, -0.99)]): m.ancora(f'saida{i}', x, y, 0.36)
+    m.ancora('trabalho', ox, oy - 0.6, 0)
+
+
+@predio('farm', 4, 3)
+def rocado(m):
+    """Alpendre baixo e comprido de palha, espigas no varal e, na ponta, o paiol de ripas suspenso."""
+    m.alto = 1.05
+    x0, x1, y0, y1, z0, z1 = -1.8, 0.62, 0.12, 1.26, 0.1, 1.06
+    alicerce(m, x0, x1, y0, y1, z0)
+    t = casa(m, x0, x1, y0, y1, z0, z1, 'taipa', sul=[(0.42, 0.9, 0.0, 0.9, 'porta-verde'), (1.5, 1.95, 0.36, 0.76, 'janela-verde')])
+    yc = (y0 + y1) / 2
+    for a, b in (((x1, y0), (x1, y1)), ((x0, y1), (x0, y0))): empena(m, a, b, z1, 1.66, 'taipa', tom=t)
+    telhado_duas_aguas(m, x0, x1, y0, y1, z1, 1.66, 'palha', beiral=0.14, oitao=0.16)
+    # o alpendre
+    telhado_uma_agua(m, x0, x1, -0.62, y0 + 0.02, 0.84, 1.02, 'palha', beiral=0.1, oitao=0.12, tom=0.95)
+    with m.fase('esqueleto'):
+        for x in (-1.72, -0.94, -0.18, 0.54) if m.nivel < 2 else (-1.72, 0.54): m.vara((x, -0.6, 0), (x, -0.6, 0.86), 0.042, tom=(0.95,) * 3)
+        m.vara((-1.86, -0.6, 0.83), (0.68, -0.6, 0.83), 0.034, tom=(0.9,) * 3)
+    with m.fase('objeto'):
+        # espigas penduradas na trave
+        if m.nivel < 2:
+            for i in range(13 if m.nivel == 0 else 5):
+                x = -1.62 + 2.05 * i / (12 if m.nivel == 0 else 4)
+                h = m.acaso(0.13, 0.19)
+                m.torno((x, -0.67, 0.8 - h), [(0.0, 0.0), (0.03, 0.035), (0.034, h * 0.6), (0.012, h)], 'liso', lados=5, tom=tuple(k * m.acaso(0.9, 1.15) for k in linear('#e0b040')))
+        # enxada e cocho
+        m.vara((0.66, -0.5, 0.0), (0.72, 0.06, 0.92), 0.015, lados=4, tom=(1.2,) * 3)
+        m.caixa(0.6, 0.76, -0.58, -0.5, 0.0, 0.03, 'metal')
+        # o paiol: estacas, ripas espacadas e tampa de palha
+        px0, px1, py0, py1 = 0.98, 1.86, 0.2, 1.2
+        for x in (px0, px1):
+            for y in (py0, py1): m.vara((x, y, 0), (x, y, 1.16), 0.045, tom=(0.95,) * 3)
+        m.caixa(px0 - 0.04, px1 + 0.04, py0 - 0.04, py1 + 0.04, 0.3, 0.36, 'tabua', tom=(0.9,) * 3)
+        n = 7 if m.nivel == 0 else 1
+        if m.nivel == 0:
+            for i in range(n):
+                z = 0.41 + 0.095 * i
+                for a, b in (((px0, py0 - 0.03, z), (px1, py0 - 0.03, z)), ((px1 + 0.03, py0, z), (px1 + 0.03, py1, z)), ((px0 - 0.03, py0, z), (px0 - 0.03, py1, z))):
+                    m.vara(a, b, 0.022, mat='tronco', lados=4, tom=m.tom(1.2, 0.1))
+        m.caixa(px0 + 0.03, px1 - 0.03, py0 + 0.03, py1 - 0.03, 0.36, 0.95, 'liso', tom=liso('#c4933a', 0.72))
+    telhado_duas_aguas(m, 0.98, 1.86, 0.2, 1.2, 1.14, 1.62, 'palha', beiral=0.12, oitao=0.1, tom=1.08)
+    bandeira(m, -1.9, 1.28, 0.0, 2.15)
+    andaime(m, x0, x1, -0.6, y1, 1.0)
+    entulho(m, -1.7, 1.7, -0.5, 1.2)
+    with m.fase('objeto'):
+        if m.nivel < 2: cerca(m, [(1.02, -0.36), (1.9, -0.36), (1.9, 0.06)], alto=0.36)
+    m.ancora('porta', -1.14, 0.12, 0)
+    for i, (x, y) in enumerate([(1.24, -0.12), (1.62, -0.12)]): m.ancora(f'saida{i}', x, y, 0)
+
+
+@predio('woodcutters', 3, 2)
+def lenhador(m):
+    """Abrigo de uma agua so, de toras, com o cepo e o machado na frente e a lenha empilhada."""
+    m.alto = 1.2
+    x0, x1, y0, y1, z0 = -1.3, 0.34, -0.22, 0.84, 0.08
+    alicerce(m, x0, x1, y0, y1, z0)
+    esqueleto(m, x0, x1, y0, y1, z0, 0.95)
+    r = 0.075
+    k = 6 if m.nivel == 0 else 3 if m.nivel == 1 else 1
+    with m.fase('parede'):
+        for i in range(k):
+            alto = 0.9 / k
+            z = z0 + alto * (i + 0.5)
+            rr = alto / 2 * 1.04
+            la = 7 if m.nivel == 0 else 4
+            m.vara((x0 - 0.08, y1, z), (x1 + 0.08, y1, z), rr, mat='tronco', lados=la, tom=m.tom(1.0, 0.1))
+            for x in (x0, x1): m.vara((x, y0 - 0.08, z), (x, y1 + 0.08, z), rr, mat='tronco', lados=la, tom=m.tom(1.0, 0.1))
+            m.vara((-0.42, y0, z), (x1 + 0.08, y0, z), rr, mat='tronco', lados=la, tom=m.tom(1.0, 0.1))
+            m.vara((x0 - 0.08, y0, z), (-0.98, y0, z), rr, mat='tronco', lados=la, tom=m.tom(1.0, 0.1))
+        m.quadro((-0.98, y0 + 0.06, z0), (-0.42, y0 + 0.06, z0), (-0.42, y0 + 0.06, 0.98), (-0.98, y0 + 0.06, 0.98), 'liso', tom=ESCURO)
+        for x, s in ((x0, -1), (x1, 1)):
+            a, b, c = (x, y0, 0.98), (x, y1, 0.98), (x, y1, 1.5)
+            m.face([a, b, c] if s > 0 else [b, a, c], 'tabua', tom=(0.9,) * 3)
+        m.quadro((x1, y1, 0.98), (x0, y1, 0.98), (x0, y1, 1.5), (x1, y1, 1.5), 'tabua', tom=(0.9,) * 3)
+    telhado_uma_agua(m, x0, x1, y0 - 0.06, y1 + 0.08, 0.98, 1.56, 'palha', beiral=0.2, oitao=0.14, tom=0.78)
+    with m.fase('objeto'):
+        m.torno((0.86, -0.42, 0), [(0.17, 0), (0.155, 0.27), (0, 0.27)], 'tronco', lados=9, tom=(1.0,) * 3)
+        m.vara((0.82, -0.42, 0.26), (1.14, -0.52, 0.56), 0.017, lados=4, tom=(1.3,) * 3)
+        m.caixa(0.76, 0.86, -0.44, -0.4, 0.25, 0.4, 'metal', tom=(1.1,) * 3)
+        toras(m, 0.94, 0.52, 0, 0.62, camadas=2, r=0.05, largura=5)
+    bandeira(m, x0 - 0.04, y1 + 0.06, 0.0, 2.1)
+    andaime(m, x0, x1, y0, y1, 1.0)
+    entulho(m, -1.2, 0.4, -0.3, 0.8, 9)
+    m.ancora('porta', -0.7, -0.22, 0)
+    for i, (x, y) in enumerate([(-0.02, -0.62), (0.4, -0.78)]): m.ancora(f'saida{i}', x, y, 0)
+
+
+@predio('sawmill', 4, 2)
+def serraria(m):
+    """Galpao aberto de telha com a serra de disco no lado do terreiro: toras de um lado, tabuas do outro."""
+    m.alto = 1.2
+    x0, x1, y0, y1 = -1.12, 0.98, -0.18, 0.86
+    with m.fase('alicerce'): m.caixa(x0 - 0.1, x1 + 0.1, y0 - 0.06, y1 + 0.06, 0, 0.06, 'pedra_seca', chanfro=0.02)
+    with m.fase('esqueleto'):
+        for x in ((x0, -0.42, 0.28, x1) if m.nivel < 2 else (x0, x1)):
+            for y in (y0, y1): m.vara((x, y, 0.04), (x, y, 1.12), 0.055, lados=6 if m.nivel == 0 else 4, tom=(1.0,) * 3)
+        for y in (y0, y1): m.vara((x0 - 0.1, y, 1.12), (x1 + 0.1, y, 1.12), 0.045, lados=5 if m.nivel == 0 else 4, tom=(0.85,) * 3)
+    parede(m, (x1, y1), (x0, y1), 0.06, 1.12, 'tabua', tom=(1.15, 1.08, 1.0))
+    parede(m, (x0, y1), (x0, y0 + 0.5), 0.06, 1.12, 'tabua', tom=(1.15, 1.08, 1.0))
+    telhado_duas_aguas(m, x0, x1, y0, y1, 1.14, 1.66, 'telha', beiral=0.16, oitao=0.16, eixo='x', tom=0.92)
+    with m.fase('objeto'):
+        # a bancada comprida sai de baixo do telhado para a serra ficar a vista
+        for y in (-0.70, -0.40): m.caixa(-1.0, 0.95, y - 0.035, y + 0.035, 0.32, 0.38, 'tabua', tom=(1.25,) * 3, eixo_u=(0, 1, 0))
+        for x in ((-0.9, -0.1, 0.8) if m.nivel < 2 else ()): m.caixa(x - 0.04, x + 0.04, -0.74, -0.36, 0, 0.33, 'tabua', tom=(0.9,) * 3)
+        m.vara((-0.95, -0.55, 0.47), (0.02, -0.55, 0.47), 0.095, 0.088, 'tronco', lados=8 if m.nivel == 0 else 5, tom=(1.05,) * 3)
+        if m.nivel < 2: m.caixa(0.20, 0.92, -0.65, -0.47, 0.385, 0.42, 'tabua', tom=(2.0, 1.75, 1.45), eixo_u=(0, 1, 0))
+        # tabuas prontas, em duas pilhas com ripas entre as camadas
+        for z in range(4 if m.nivel == 0 else 2 if m.nivel == 1 else 1):
+            h = 0.075 if m.nivel == 0 else 0.15 if m.nivel == 1 else 0.3
+            m.caixa(1.24, 1.80, -0.30, 0.78, z * h, z * h + h * 0.78, 'tabua', tom=tuple(k * m.acaso(0.92, 1.08) for k in (2.0, 1.75, 1.45)), eixo_u=(1, 0, 0), chanfro=0.008 if m.nivel == 0 else 0)
+        toras(m, -1.56, 0.30, 0, 0.95, camadas=3, r=0.085, eixo='y', largura=3)
+        # o monte de serragem
+        if m.nivel < 2: m.torno((0.12, -0.84, 0), [(0.20, 0), (0.13, 0.05), (0.0, 0.10)], 'liso', lados=8 if m.nivel == 0 else 5, tom=liso('#d9b27a'))
+    c = Vector((0.11, -0.55, 0.42))
+    with m.fase('objeto'), m.parte(1, c, (0, 1, 0), 'serra'):
+        lados = 16 if m.nivel == 0 else 9 if m.nivel == 1 else 6
+        for lado in (-1, 1):
+            pts = []
+            for i in range(lados):
+                a = 2 * math.pi * i / lados
+                r = 0.31 * (1.0 if i % 2 == 0 or m.nivel else 0.90)
+                pts.append((c.x + r * math.cos(a), c.y + 0.012 * lado, c.z + r * math.sin(a)))
+            for i in range(lados):
+                q = [(c.x, c.y + 0.012 * lado, c.z), pts[i], pts[(i + 1) % lados]]
+                k = 1.35 if i % 4 < 2 else 1.05
+                m.face(q if lado < 0 else q[::-1], 'metal', tom=(k,) * 3)
+    bandeira(m, x0 - 0.06, y1 + 0.06, 0.0, 2.25)
+    faixa_do_bando(m, -0.55, 0.40, y0 - 0.07, 1.10, 1.18)
+    andaime(m, x0, x1, y0, y1, 1.1)
+    entulho(m, -1.1, 1.0, -0.2, 0.8, 11)
+    m.ancora('porta', -0.1, -0.9, 0)
+    for i, (x, y) in enumerate([(-1.56, -0.42), (-1.56, -0.74)]): m.ancora(f'entrada{i}', x, y, 0)
+    for i, (x, y) in enumerate([(1.36, -0.62), (1.70, -0.62)]): m.ancora(f'saida{i}', x, y, 0)
+    m.ancora('trabalho', -0.35, -0.86, 0)

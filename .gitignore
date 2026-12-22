@@ -5,6 +5,9 @@ test-output/
 *.png
 # A arte do jogo e versionada (CLAUDE.md 9): base e derivado entram no git.
 !assets/**/*.png
+# a arte e as provas da reconstrucao tambem
+!public/sertao-novo/**/*.png
+!docs/propostas/evidencias/**/*.png
 NEXT_FINDINGS.md
 STEER.md
 .serena
@@ -15,6 +18,7 @@ AGENT_STOP
 node_modules/
 dist/
 dist-three/
+dist-sertao/
 .vite/
 *.tsbuildinfo
 

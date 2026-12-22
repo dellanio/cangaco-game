@@ -2927,3 +2927,14 @@ com upstream em `origin/3d/claude-igreja`; portão de envio ligado neste reposit
   `test-output/fechamento-sertao.json`. **Verificado:** `tests/sertao/K-ENTREGA-PLACAR.test.ts` cobre id ausente, repetido e
   inventado, teste que não rodou, arquivo vazio, hash trocado, imagem de outro estado e resultado antigo; os oito reprovam.
   O placar mostra hoje 0 de tudo e 159 pendências, com saída 0; com `--final` sai diferente de 0.
+- **K-ARTE-PILOTO-RECORTE (o piloto do recorte jogável), parte 1: a arte de origem própria.** 29 unidades, 28 mercadorias, 6 dos 30
+  prédios (armazém, moinho, padaria, roçado, lenhador, serraria), plantas, lavouras, minério e 19 matérias, tudo por script
+  versionado do Blender e do Python em `tools/sertao/` e registrado em `public/sertao-novo/manifesto.json` (origem, script, licença,
+  triângulos, SHA-256, créditos). Meshy gasto até aqui: **0 créditos**. A foto de cada painel sai do próprio modelo do jogo
+  (`tools/sertao/retratos.mjs`).
+  - **Verificado:** `tests/sertao/K-ARTE-MODELOS.test.ts` lê cada arquivo do disco e confere hash, três níveis de detalhe dentro
+    dos triângulos, malha sem normal torta, lote da regra com a porta livre, ossos e a cor do bando vista de cima (mínimo de 12% da
+    área que a câmera vê, nos três níveis). A primeira corrida reprovou quatro coisas, corrigidas na arte: moinho e serraria acima
+    do teto de longe, e pouco pano do bando em seis tropas.
+  - **Decisão:** o §7 do pedido limita árvore, e não lavoura nem minério. A célula de roça (nove pés) tem teto de 900/330/90 e a de
+    minério 560/260/60, escritos no aceite e no teste.
