@@ -11474,7 +11474,8 @@ Mesma ordem de sempre: sim antes de tela quando houver sim. Aqui não há: o blo
    desenha triângulo fora da tela. A medida dos dois tamanhos vai para a evidência.
 2. A mesma cena, no lote antigo e no único, dá as mesmas cópias: teste sem tela que conta malha, nível e números de cada cópia. No navegador, a
    vista das duas versões é comparada pixel a pixel, com sombra, nas duas GPUs e também sem a extensão de desenho múltiplo.
-3. **Sem alocação por ator** (`b4-sem-alocacao-por-ator`): no build, com a amostragem de memória do navegador, 100 e 1.000 unidades em marcha na
+3. **Sem alocação por ator** (`b4-sem-alocacao-por-ator`): na página servida sem empacotar, para a conta sair por arquivo, com a amostragem de memória
+   do navegador (contando o que o coletor já levou), 100 e 1.000 unidades em marcha na
    tela. Os bytes alocados por quadro nas funções de `src/three/sertao/` não crescem com o número de atores (diferença por ator abaixo de
    16 bytes por quadro, contando a sim à parte).
 4. Mudança pequena sobe só o retalho dela para a placa: uma rua nova não reenvia a textura do mapa inteiro. Contagem de bytes, por teste.
