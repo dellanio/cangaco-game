@@ -1,0 +1,41 @@
+// O contrato de tudo o que desenha: le o estado uma vez por passo da simulacao e anima no quadro. Nunca decide nada.
+import type { OrthographicCamera } from 'three';
+import type { Ferramenta } from '../../../input/ferramenta';
+import type { PontoNoMundo, TileClicado } from '../../../input/colocar';
+import type { GameState } from '../../../sim/state';
+import type { VisaoLocal } from '../ponte/visao-local';
+import type { Vista } from '../visao/camera';
+
+/** O que o jogador tem na mao agora. Estado de interface: nunca entra na simulacao. */
+export interface Mao {
+  readonly ferramenta: Ferramenta;
+  /** As celulas do arrasto de estrada ou rocado em curso. */
+  readonly trecho: readonly TileClicado[] | null;
+  /** A caixa de selecao, em pixels do mapa. */
+  readonly caixa: { readonly a: PontoNoMundo; readonly b: PontoNoMundo } | null;
+  readonly celula: TileClicado | null;
+  readonly tropa: readonly string[];
+  readonly predioAberto: string | null;
+  readonly destino: { readonly gx: number; readonly gy: number; readonly desdeMs: number } | null;
+}
+
+export interface Quadro {
+  readonly agoraMs: number;
+  /** Tempo de tela desde o quadro anterior, em ms. Anda tambem com o jogo pausado. */
+  readonly deltaMs: number;
+  /** Tempo de jogo desde o quadro anterior, em ms: 0 com o jogo pausado, o triplo a 3x. */
+  readonly deltaDoJogoMs: number;
+  /** Quanto do passo atual da simulacao ja correu, de 0 a 1. */
+  readonly fracao: number;
+  readonly vista: Vista;
+  readonly camera: OrthographicCamera;
+  readonly mao: Mao;
+}
+
+export interface Camada {
+  /** `antes` e `null` na primeira vez e depois de toda troca de partida: a camada nao pode guardar nada da anterior. */
+  sincronizar(antes: GameState | null, agora: GameState, visao: VisaoLocal): void;
+  desenhar(quadro: Quadro): void;
+  reiniciar(): void;
+  descartar(): void;
+}

@@ -1,0 +1,47 @@
+// A sombra de contato: o escuro onde a parede, o tronco e o pe encontram o chao. E ela que assenta as coisas.
+import type { IUniform, Scene } from 'three';
+import type { CamadaDeGente } from '../gente/camada';
+import type { Ambiente } from '../materia/ambiente';
+import { MARCA, Marcas } from '../materia/marcas';
+import type { CamadaDePredios } from '../predios/camada';
+
+const ESCURO = [0.030, 0.020, 0.014] as const;
+
+export interface Contato {
+  /** Uma mancha parada, refeita quando as plantas mudam. */
+  readonly plantas: { limpar(): void; por(x: number, z: number, raio: number): void; enviar(): void };
+  /** `pilhas`: x e z alternados do pe de cada pilha de mercadoria. */
+  desenhar(predios: CamadaDePredios, gente: CamadaDeGente, pilhas: readonly number[]): void;
+  descartar(): void;
+}
+
+export function criarContato(cena: Scene, a: Ambiente, fracao: IUniform<number>): Contato {
+  const paradas = new Marcas(cena, a, fracao, 4000, 1, 1, false);
+  const vivas = new Marcas(cena, a, fracao, 1800, 1, 2, false);
+  // a da casa e larga: com poucos vertices o relevo furaria a mancha numa diagonal
+  const casas = new Marcas(cena, a, fracao, 200, 10, 2, false);
+  return {
+    plantas: {
+      limpar() { paradas.limpar(); },
+      por(x, z, raio) { paradas.por(MARCA.mancha, x, z, x, z, raio * 0.35, raio * 0.30, 0, ...ESCURO, 0.62, raio * 0.75); },
+      enviar() { paradas.enviar(); },
+    },
+    desenhar(predios, gente, pilhas) {
+      vivas.limpar(); casas.limpar();
+      for (const p of predios.naTela.values()) {
+        const { x0, z0, x1, z1 } = p.lote;
+        const k = Math.min(1, p.obra * 3);
+        // o corpo da casa ocupa o fundo do lote; a faixa da porta fica clara
+        casas.por(MARCA.mancha, (x0 + x1) / 2, (z0 + z1) / 2 - 0.22, (x0 + x1) / 2, (z0 + z1) / 2 - 0.22, (x1 - x0) / 2 - 0.26, (z1 - z0) / 2 - 0.42, 0, ...ESCURO, (p.obra < 1 ? 0.30 : 0.60) * k, 0.55);
+      }
+      for (let i = 0; i < pilhas.length; i += 2) vivas.por(MARCA.mancha, pilhas[i]!, pilhas[i + 1]!, pilhas[i]!, pilhas[i + 1]!, 0.12, 0.07, 0, ...ESCURO, 0.55, 0.2);
+      for (const c of gente.vivos.values()) {
+        const m = c.familia === 'montado';
+        vivas.por(MARCA.mancha, c.x0, c.z0, c.x1, c.z1, m ? 0.12 : 0.07, m ? 0.40 : 0.06, c.g1, ...ESCURO, 0.62, m ? 0.24 : 0.19);
+      }
+      for (const { corpo: c } of gente.mortos) vivas.por(MARCA.mancha, c.x1, c.z1, c.x1, c.z1, 0.12, 0.30, c.g1, ...ESCURO, 0.5 * (1 - c.afundou * 3), 0.2);
+      vivas.enviar(); casas.enviar();
+    },
+    descartar() { paradas.descartar(); vivas.descartar(); casas.descartar(); },
+  };
+}

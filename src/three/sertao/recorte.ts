@@ -1,0 +1,73 @@
+// K-ARTE-PILOTO-RECORTE — a cena de prova: 24 x 18 celulas do mapa do sertao com uma vila pequena e uma tropa, montada com as
+// regras de verdade (os mesmos predios, estoques e ordens da partida comum). Abre com `?recorte`; nao entra no menu nem mexe
+// no que a campanha libera.
+import { condicaoCheiaDoTipo } from '../../sim/condicao';
+import { gameData } from '../../sim/data';
+import { chaveDeTile } from '../../sim/estradas';
+import { descobertoInicial } from '../../sim/nevoa';
+import { completarObra, createInitialState } from '../../sim/state';
+import { step } from '../../sim/tick';
+import type { GameState, Predio, PredioCompleto, Unidade } from '../../sim/state';
+
+/** O canto noroeste e o tamanho do recorte, em celulas. */
+export const RECORTE = { gx: 23, gy: 24, largura: 24, altura: 18 } as const;
+
+interface Posto { readonly tipo: string; readonly gx: number; readonly gy: number; readonly entrada?: Record<string, number>; readonly saida?: Record<string, number> }
+const PREDIOS: readonly Posto[] = [
+  { tipo: 'storehouse', gx: 29, gy: 30, saida: { timber: 24, stone: 30, tree_trunk: 4, loaves: 12, wine: 6, gold: 10 } },
+  { tipo: 'farm', gx: 23, gy: 31, saida: { corn: 2 } },
+  { tipo: 'mill', gx: 39, gy: 28, entrada: { corn: 2 } },
+  { tipo: 'bakery', gx: 34, gy: 31, entrada: { flour: 1 } },
+];
+const OBRA = { tipo: 'sawmill', gx: 41, gy: 32 } as const;
+/** A rua do meio, os ramais das portas e a bifurcacao que sobe para o moinho. */
+const RUA: readonly (readonly [number, number, number, number])[] = [[23, 34, 44, 34], [30, 33, 30, 33], [40, 31, 40, 33], [37, 35, 37, 37]];
+const ROCADO: readonly (readonly [number, number])[] = [24, 25, 26, 27].flatMap((gx) => [35, 36, 37].map((gy) => [gx, gy] as const));
+const PLANTAS: readonly (readonly [number, number])[] = [[33, 29], [45, 29], [38, 26], [27, 28], [46, 36], [32, 40], [24, 40], [45, 40]];
+const CIVIS: readonly (readonly [string, number, number])[] = [
+  ['serf', 31, 34], ['serf', 33, 34], ['serf', 38, 34], ['serf', 28, 34], ['laborer', 41, 34], ['laborer', 43, 35],
+  ['farmer', 25, 34], ['baker', 35, 35], ['baker', 39, 32], ['woodcutter', 32, 35],
+];
+
+export function criarRecorte(semente: number): GameState {
+  const dados = gameData;
+  const base = createInitialState(semente, dados);
+  let n = base.proximoId;
+  const novo = (letra: string): string => { n += 1; return `${letra}${String(n)}`; };
+  const predios: Predio[] = PREDIOS.map((p) => {
+    const def = dados.predios.find((d) => d.id === p.tipo);
+    if (def === undefined) throw new Error(`recorte: '${p.tipo}' nao esta em data/buildings.json`);
+    const pronto: PredioCompleto = completarObra({ id: novo('p'), lado: 0, tipo: p.tipo, gx: p.gx, gy: p.gy, estado: 'obra', hp: def.hp, obra: { faltam: {}, nivelamento: 0 } }, dados);
+    return { ...pronto, estoque: { ...pronto.estoque, entrada: { ...pronto.estoque.entrada, ...p.entrada }, saida: { ...pronto.estoque.saida, ...p.saida } } };
+  });
+  const estradas: Record<string, true> = {};
+  for (const [x0, y0, x1, y1] of RUA) for (let gy = y0; gy <= y1; gy += 1) for (let gx = x0; gx <= x1; gx += 1) estradas[chaveDeTile({ gx, gy })] = true;
+  // o mapa traz rocas em pousio neste canto; a vila de prova tem a dela, e pousio alheio so confundiria a recusa da obra
+  const recursos = Object.fromEntries(Object.entries(base.recursos).filter(([, r]) => dados.recursos.tipos[r.tipo]?.aradura == null));
+  const milho = dados.recursos.tipos['corn'];
+  const mato = dados.recursos.tipos['tree'];
+  if (milho === undefined || mato === undefined) throw new Error('recorte: faltam milho e arvore em data/resources.json');
+  for (const [gx, gy] of ROCADO) {
+    const crescer = milho.reposicao?.ticksDeCrescer ?? 0;
+    // cada fileira numa idade: broto, verde e no ponto
+    recursos[chaveDeTile({ gx, gy })] = { tipo: 'corn', quantidade: milho.rendimentoPorTile, semeadoEm: -Math.round(crescer * [0.4, 0.75, 1.6][gy - 35]!) };
+  }
+  for (const [gx, gy] of PLANTAS) recursos[chaveDeTile({ gx, gy })] = { tipo: 'tree', quantidade: mato.rendimentoPorTile };
+  const unidades: Unidade[] = [];
+  const nascer = (lado: number, tipo: string, gx: number, gy: number, direcao?: number): void => {
+    unidades.push({ id: novo('u'), lado, tipo, gx, gy, fsm: 'ocioso', fsmData: {}, condicao: condicaoCheiaDoTipo(tipo, dados), ...(direcao === undefined ? {} : { direcao }) });
+  };
+  for (const [tipo, gx, gy] of CIVIS) nascer(0, tipo, gx, gy);
+  for (let i = 0; i < 6; i += 1) { nascer(0, 'militia', 33 + i, 39, 4); nascer(0, 'bowman', 33 + i, 38, 4); }
+  nascer(0, 'knight', 41, 38, 4);
+  for (let i = 0; i < 5; i += 1) nascer(1, 'militia', 58 + i, 44, 0);
+  const estado: GameState = {
+    ...base, estradas, recursos, proximoId: n + 1,
+    predios: { porId: Object.fromEntries(predios.map((p) => [p.id, p])), ordem: predios.map((p) => p.id) },
+    unidades: { porId: Object.fromEntries(unidades.map((u) => [u.id, u])), ordem: unidades.map((u) => u.id) },
+    // a serraria da obra pede o lenhador; so o historico da sessao de prova muda, nao a regra
+    tiposJaConstruidos: [...new Set(['schoolhouse', 'woodcutters', ...predios.filter((p) => p.estado === 'completo').map((p) => p.tipo)])],
+  };
+  // a obra entra pela porta de todo mundo: o comando de planta, no primeiro passo
+  return step({ ...estado, descoberto: descobertoInicial(estado, dados) }, [{ type: 'PlaceBlueprint', buildingId: OBRA.tipo, gx: OBRA.gx, gy: OBRA.gy, lado: 0 }], dados);
+}

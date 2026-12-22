@@ -2938,3 +2938,19 @@ com upstream em `origin/3d/claude-igreja`; portão de envio ligado neste reposit
     do teto de longe, e pouco pano do bando em seis tropas.
   - **Decisão:** o §7 do pedido limita árvore, e não lavoura nem minério. A célula de roça (nove pés) tem teto de 900/330/90 e a de
     minério 560/260/60, escritos no aceite e no teste.
+- **K-TELA-SERTAO-PAGINA (a página nova abre a mesma partida) — concluído.** `sertao.html`, `vite.sertao.config.mts` →
+  `dist-sertao/`, código em `src/three/sertao/`. Nada de `src/three/` antigo, `public/meshy/` ou `assets/sprites/` entra: o teste
+  `K-TELA-SERTAO-ISOLAMENTO` segue os imports, o CSS e o build, e reprova violação plantada.
+  - **Verificado:** `npm run build:sertao` sai 0 (186 arquivos, 31,6 MiB). O roteiro `K-TELA-SERTAO-PAGINA` abriu `/`, `/three.html` e
+    `/sertao.html`, fez os mesmos gestos com o mouse e comparou: mapa `265c573b`, estado inicial `29b7149c8a43e003`, 300 passos da
+    vila até `b258bfa0f06a0d6b` e 200 da tropa até `614e62ed4af9a406`, iguais nas três, passo a passo. Capturas abertas.
+  - **Falta visual, esperada nesta altura:** 24 prédios ainda aparecem como bloco vermelho de aviso (modelo que falta é erro
+    visível, nunca caixa calada); os botões do menu deles saem sem foto. Entram no B5.
+- **K-ARTE-PILOTO-RECORTE, parte 2: o núcleo do desenho** (terreno, água, névoa, luz, plantas, prédios, gente animada na placa,
+  sinais, placas de causa, efeitos) e a vila de prova em `sertao.html?recorte`.
+  - **Verificado:** `K-ARTE-PILOTO-RECORTE` (conteúdo e lotes da vila, mesmo hash), `-LEITURA` (prévia, recusa, causa da parada),
+    `-CORPO` (passo sem salto, golpe no tique da regra) e `-SIGILO`. O teste de sigilo compara tudo o que iria para a placa, número
+    por número. Ele achou dois defeitos, corrigidos: rua inimiga aberta em lugar já descoberto e fora de vista mudava o chão e o
+    capim (agora a ponte `visao-local.ts` só aprende a rua quando alguém a vê), e as plantas saíam no nível de perto na primeira
+    imagem.
+  - **Divergência da proposta:** o sol está a 66° e não a 58°: a 58° a sombra das casas cobria a porta da fileira ao norte.

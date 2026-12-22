@@ -1,0 +1,50 @@
+// A etiqueta junto da planta: nome, preco e, quando nao cabe, por que. O jogador nao precisa tirar o olho do terreno.
+import temaSertao from '../../../../data/theme-sertao.json';
+import { gameData } from '../../../sim/data';
+import type { Previa } from '../sinais/sinais';
+
+const TEMA = temaSertao.plantaFantasma;
+const RECUSAS = TEMA.recusas as Readonly<Record<string, string>>;
+const NOMES = temaSertao.predios as Readonly<Record<string, { readonly nome: string }>>;
+
+/** O motivo da sim em palavra de gente. Motivo novo sem texto falha alto no teste, e na tela aparece o id. */
+export const textoDaRecusa = (motivo: string): string => RECUSAS[motivo] ?? motivo;
+
+export function linhasDaPrevia(p: Previa): { readonly titulo: string; readonly preco: string; readonly recusa: string } {
+  const { timber, stone } = temaSertao.mercadorias;
+  const recusa = p.motivo === null ? '' : textoDaRecusa(p.motivo);
+  if (p.predio !== null) {
+    const def = gameData.predios.find((d) => d.id === p.predio);
+    return { titulo: NOMES[p.predio]?.nome ?? p.predio, preco: def === undefined ? '' : `${timber} ${def.timber} · ${stone} ${def.stone}`, recusa };
+  }
+  return { titulo: '', preco: p.pedras > 0 ? `${stone} ${p.pedras}` : '', recusa };
+}
+
+export interface Etiqueta { mostrar(p: Previa | null, x: number, y: number): void }
+
+export function montarEtiqueta(vidro: HTMLElement): Etiqueta {
+  const caixa = document.createElement('div');
+  caixa.dataset.etiquetaDaPlanta = '';
+  caixa.hidden = true;
+  caixa.style.cssText = 'grid-area:1/1;padding:3px 9px 4px;background:#22160eeb;border:1.5px solid #6d4a2c;border-radius:3px;'
+    + 'color:#f4e3bd;font:600 13px/1.25 Georgia,serif;text-align:center;white-space:nowrap;pointer-events:none';
+  const partes = ['b', 'div', 'div'].map((t) => caixa.appendChild(document.createElement(t)));
+  partes[2]!.style.cssText = 'color:#ff9a84';
+  vidro.append(caixa);
+  let anterior: Previa | null = null;
+  let largura = 0;
+  return {
+    mostrar(p, x, y) {
+      if (p !== anterior) {
+        anterior = p;
+        const l = p === null ? null : linhasDaPrevia(p);
+        const textos = l === null ? ['', '', ''] : [l.titulo, l.preco, l.recusa];
+        textos.forEach((t, i) => { partes[i]!.textContent = t; partes[i]!.hidden = t === ''; });
+        caixa.style.borderColor = p !== null && !p.cabe && p.motivo !== null ? '#fa705c' : '#6d4a2c';
+        caixa.hidden = textos.every((t) => t === '');
+        largura = caixa.offsetWidth;
+      }
+      if (!caixa.hidden) { caixa.style.marginLeft = `${Math.round(x - largura / 2)}px`; caixa.style.marginTop = `${Math.round(y)}px`; }
+    },
+  };
+}

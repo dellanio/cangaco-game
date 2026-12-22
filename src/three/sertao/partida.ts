@@ -1,0 +1,365 @@
+// K-TELA-SERTAO-PAGINA — a composicao da partida na pagina nova: a mesma sessao, o mesmo laco, os mesmos comandos e a mesma
+// interface das outras paginas (`src/ui/`, `src/input/`, `src/rede/`), com o palco do sertao no lugar do desenho antigo.
+//
+// O fluxo e sempre entrada -> comando -> `sessao.passo()` -> estado novo -> tela. Nada aqui escreve no `GameState`.
+import configDaBarraRapida from '../../../data/barra-rapida.json';
+import configDoJornal from '../../../data/jornal.json';
+import temaSertao from '../../../data/theme-sertao.json';
+import { criarArquivoDaPartida, mapaDaGaveta } from '../../arquivo-da-partida';
+import type { Gaveta } from '../../arquivo-da-partida';
+import { gravarVitoria, objetivoEmTexto, proximaFase, resumoDasFases } from '../../campanha';
+import { COMMIT_DO_BUILD } from '../../commit-do-build';
+import { criarGravador } from '../../gravacao';
+import { criarEntradaDoMapa } from '../../input/colocar';
+import { criarFerramenta } from '../../input/ferramenta';
+import { ligarNavegacao } from '../../input/navegacao';
+import { criarSelecao } from '../../input/selecao';
+import { criarSelecaoMilitar } from '../../input/selecao-militar';
+import { ligarTeclado } from '../../input/teclado';
+import { ligarTeclasDoTempo } from '../../input/teclas-do-tempo';
+import { acompanharFimDePartida, criarLaco, nascerPausadoPelaUrl, pausarAoOcultar } from '../../laco';
+import { criarPonteDeGravacao } from '../../ponte-de-gravacao';
+import { criarDicasVivas } from '../../preferencias-de-dicas';
+import type { DicasVivas } from '../../preferencias-de-dicas';
+import type { PreferenciasVivas } from '../../preferencias-de-som';
+import type { PartidaDaSala } from '../../rede/partida-da-sala';
+import { lerRelato, nomeDoArquivoDoRelato, relatoDaPartida, textoDoRelato } from '../../relato';
+import type { VistaEmTiles } from '../../render/fundo-sonoro';
+import { centroDaVilaInicial, configDoMapa, terrenoDeRender } from '../../render/mapa';
+import { predioClicavel } from '../../render/nevoa';
+import { caixaDeTipoNoMapa } from '../../render/predios';
+import { criarSessao } from '../../sessao';
+import type { Sessao } from '../../sessao';
+import { criarEscaramuca } from '../../sim/cenario';
+import type { Command } from '../../sim/commands';
+import { classeDaUnidade } from '../../sim/condicao';
+import { gameData } from '../../sim/data';
+import { centroDaVila, predioNoTile } from '../../sim/selectors';
+import { LADO_DO_JOGADOR } from '../../sim/state';
+import type { GameState } from '../../sim/state';
+import { montarAjuda } from '../../ui/ajuda';
+import type { Ajuda } from '../../ui/ajuda';
+import { montarAlertas } from '../../ui/alertas';
+import { montarArquivo } from '../../ui/arquivo';
+import { montarAvisoDeEspera } from '../../ui/aviso-de-espera';
+import { montarAvisoDeOrdem, recusaDaPaz } from '../../ui/aviso-de-ordem';
+import { montarAvisoDoTempo } from '../../ui/aviso-tempo';
+import { montarBarra } from '../../ui/barra';
+import { montarBarraDaTropa } from '../../ui/barra-da-tropa';
+import { montarBarraRapida } from '../../ui/barra-rapida';
+import type { ConfigDaBarra } from '../../ui/barra-rapida';
+import type { TelaDeCarregamento } from '../../ui/carregamento';
+import { montarContadorDePaz } from '../../ui/contador-de-paz';
+import { obrasNoArrasto } from '../../ui/desfazer';
+import { montarDesistir } from '../../ui/desistir';
+import { montarCaixaDeDica } from '../../ui/dicas';
+import { montarDistribuicao } from '../../ui/distribuicao';
+import { montarEstatisticas } from '../../ui/estatisticas';
+import { montarFimDePartida } from '../../ui/fim-de-partida';
+import { direcaoDoArrasto } from '../../ui/formacao';
+import { montarHud } from '../../ui/hud';
+import { montarJornal } from '../../ui/jornal';
+import type { ConfigDoJornal } from '../../ui/jornal';
+import { montarMenuBuild } from '../../ui/menu-build';
+import { montarMinimapa } from '../../ui/minimapa';
+import { modosDoTipo } from '../../ui/modo-do-predio';
+import { montarObjetivoDaFase } from '../../ui/objetivo-da-fase';
+import type { OpcoesDeSom } from '../../ui/opcoes-de-som';
+import { ordemDeConversao, ordemDoBotaoDireito } from '../../ui/ordem-militar';
+import { montarPainelGrupo } from '../../ui/painel-grupo';
+import { montarPainelPredio } from '../../ui/painel-predio';
+import { montarFaixaDePassos } from '../../ui/partida-guiada';
+import { montarPlayerDaTrilha } from '../../ui/player-da-trilha';
+import { buscaDoReinicio } from '../../ui/reinicio';
+import { montarSecaoDoRelato } from '../../ui/relato';
+import { montarRelogioDoSol } from '../../ui/relogio-do-sol';
+import type { Acervo } from './acervo';
+import { ligarDiagnostico } from './diagnostico';
+import { iconeDaMercadoria, iconeDoPredio, retratosDaTropa } from './interface/icones';
+import { montarPalco } from './palco';
+import { criarVisaoLocal } from './ponte/visao-local';
+import { montarSom } from './som';
+
+const SEMENTE = gameData.economia.estadoInicial.semente;
+
+/** O `localStorage`, ou `null` quando o navegador o bloqueia (o acesso pode lancar). */
+function gavetaDoNavegador(): Storage | null {
+  try { return window.localStorage; } catch { return null; }
+}
+const GAVETA_FECHADA: Gaveta = {
+  getItem() { throw new Error('Armazenamento indisponível neste navegador.'); },
+  setItem() { throw new Error('Armazenamento indisponível neste navegador.'); },
+};
+
+export interface OpcoesDaPartida {
+  readonly acervo: Acervo;
+  readonly estadoInicial: GameState;
+  readonly ajuda?: Ajuda | null;
+  readonly carregamento?: TelaDeCarregamento | null;
+  readonly preferenciasDeSom?: PreferenciasVivas | null;
+  readonly opcoesDeSom?: OpcoesDeSom | null;
+  readonly guiada?: boolean;
+  readonly dicas?: DicasVivas | null;
+  /** A partida de uma sala: a sessao em rede e o lado desta maquina. Ausente = um jogador. */
+  readonly rede?: PartidaDaSala | null;
+}
+
+export function iniciarPartida(o: OpcoesDaPartida): void {
+  const { estadoInicial } = o;
+  const rede = o.rede ?? null;
+  const opcoesDeSom = o.opcoesDeSom ?? null;
+  const preferenciasDeSom = o.preferenciasDeSom ?? null;
+  const ladoLocal = rede?.ladoLocal ?? LADO_DO_JOGADOR;
+  const visao = criarVisaoLocal(ladoLocal);
+  const origem = rede?.sessao ?? criarSessao(estadoInicial, { ladoLocal, gravador: criarGravador(estadoInicial), novoGravador: (e) => criarGravador(e) });
+
+  // Toda troca de partida (gaveta, relato, escaramuca, roteiro) passa por este `substituir`: a tela esquece a anterior ANTES
+  // de a sessao publicar a nova. Tick e ids iguais nao provam que e a mesma partida.
+  const sessao: Sessao = {
+    get estado() { return origem.estado; },
+    enviar: (comando) => { origem.enviar(comando); },
+    passo: () => origem.passo(),
+    gravador: () => origem.gravador(),
+    aoMudar: (ouvinte) => origem.aoMudar(ouvinte),
+    substituir(estado) {
+      palco.reiniciar();
+      entrada.aoSairDoMapa();
+      ferramenta.cancelar();
+      selecao.selecionar(null);
+      selecaoMilitar.limpar();
+      som.reiniciar();
+      comandosDoJogador = 0;
+      origem.substituir(estado);
+    },
+  };
+
+  const avisoDeEspera = rede === null ? null : montarAvisoDeEspera();
+  if (rede !== null) montarDesistir(() => { rede.desistir(); });
+  const ponteDeGravacao = criarPonteDeGravacao(sessao);
+  const jornal = montarJornal(configDoJornal as ConfigDoJornal, gameData.tempo.tickMs);
+  const som = montarSom(preferenciasDeSom);
+  const abaDeOpcoes = document.getElementById('opcoes');
+  const player = abaDeOpcoes === null || preferenciasDeSom === null ? null : montarPlayerDaTrilha(abaDeOpcoes, {
+    estado: () => som.fundo.contadores().trilha,
+    passar: () => { som.fundo.passarFaixa(); },
+    alternarPausa: () => { som.fundo.alternarPausaDaTrilha(); },
+  }, preferenciasDeSom);
+
+  // A conta diz ao som que a recusa do proximo passo e deste jogador.
+  let comandosDoJogador = 0;
+  function enviar(comando: Command): void {
+    sessao.enviar(comando);
+    comandosDoJogador += 1;
+    if (comando.type === 'PlaceBlueprint') som.eventos.pedirPlanta();
+    if (comando.type === 'PlaceRoad') som.eventos.pedirRua(sessao.estado, comando.tiles, gameData);
+  }
+
+  const ferramenta = criarFerramenta();
+  const selecao = criarSelecao();
+  const selecaoMilitar = criarSelecaoMilitar();
+  const ajuda = o.ajuda ?? montarAjuda(gameData);
+  ligarTeclado(ferramenta, window, selecao, ajuda);
+
+  const laco = criarLaco({
+    passo: () => {
+      const doJogador = comandosDoJogador;
+      comandosDoJogador = 0;
+      const antes = sessao.estado;
+      const depois = sessao.passo();
+      if (rede !== null) { rede.aoPasso(antes, depois, performance.now()); avisoDeEspera?.atualizar(rede.aviso(performance.now())); }
+      som.eventos.aoPasso(depois, doJogador);
+      jornal.aoPasso(depois);
+      som.fundo.aoPasso(depois, antes);
+    },
+    tickMs: gameData.tempo.tickMs,
+    velocidades: gameData.tempo.velocidadeDeJogo.opcoes,
+    // numa sala a velocidade e a que o dono escolheu no saguao
+    velocidadePadrao: rede?.velocidade ?? gameData.tempo.velocidadeDeJogo.padrao,
+    nascerPausado: nascerPausadoPelaUrl(window.location.search),
+  });
+  ligarTeclasDoTempo(rede === null ? laco : rede.controleDoTempo, window);
+  pausarAoOcultar(laco, document);
+
+  /** So a tropa deste lado recebe ordem: civil nao (CLAUDE.md §1), inimigo nao. */
+  function soldadosDoJogador(ids: readonly string[]): string[] {
+    return ids.filter((id) => {
+      const u = sessao.estado.unidades.porId[id];
+      return u !== undefined && u.lado === ladoLocal && classeDaUnidade(u.tipo, gameData) === 'militar';
+    });
+  }
+  function abrirPredioEm(tile: { readonly gx: number; readonly gy: number }): void {
+    const id = predioClicavel(sessao.estado, predioNoTile(sessao.estado, tile.gx, tile.gy), ladoLocal);
+    selecao.selecionar(id !== null && visao.predio(id) ? id : null);
+  }
+
+  const entrada = criarEntradaDoMapa(ferramenta, (comando) => {
+    enviar(comando);
+    // o arrasto do Desfazer tambem apaga as obras do jogador que ele toca
+    if (comando.type === 'DemolishRoad') {
+      for (const predio of obrasNoArrasto(sessao.estado, comando.tiles, gameData)) enviar({ type: 'DemolishBuilding', predio });
+    }
+  }, abrirPredioEm, {
+    aoClicarVazio(tile, ponto, somar) {
+      const sobOPonto = ponto === null ? [] : palco.unidadesNoPonto(ponto);
+      if (painelGrupo.mirandoConversao()) {
+        for (const comando of ordemDeConversao(sessao.estado, gameData, ladoLocal, soldadosDoJogador(selecaoMilitar.ids), sobOPonto)) enviar(comando);
+        painelGrupo.desarmarConversao();
+        return;
+      }
+      // o soldado sob o cursor vence o predio da celula: e ele que o jogador mirou
+      const [soldado] = soldadosDoJogador(sobOPonto);
+      if (soldado !== undefined) {
+        selecao.limpar();
+        if (somar) selecaoMilitar.somar([soldado]); else selecaoMilitar.definir([soldado]);
+        return;
+      }
+      if (!somar) selecaoMilitar.limpar();
+      abrirPredioEm(tile);
+    },
+    aoCaixa(a, b, somar) {
+      const soldados = soldadosDoJogador(palco.unidadesNaCaixa(a, b));
+      selecao.limpar();
+      if (somar) selecaoMilitar.somar(soldados); else selecaoMilitar.definir(soldados);
+    },
+    aoOrdenar(tile, ponto, fim) {
+      const direcao = ponto === null ? null : direcaoDoArrasto(ponto, fim);
+      const colunas = painelGrupo.colunas();
+      const ordem = ordemDoBotaoDireito(
+        sessao.estado, gameData, ladoLocal, soldadosDoJogador(selecaoMilitar.ids), tile,
+        ponto === null ? [] : palco.unidadesNoPonto(ponto),
+        { ...(direcao === null ? {} : { direcao }), ...(colunas === null ? {} : { colunas }) },
+      );
+      for (const comando of ordem.comandos) enviar(comando);
+      if (ordem.marcarDestino !== null) palco.marcarDestino(ordem.marcarDestino);
+    },
+  });
+
+  // A interface nasce antes do palco: ele mede a area que sobra para o mapa.
+  const hud = montarHud();
+  const relogioDoSol = montarRelogioDoSol(gameData.clima.ciclo.length, gameData.tempo.tickMs);
+  const grupos = Object.fromEntries(Object.entries(gameData.economia.grupos).filter((par): par is [string, string[]] => Array.isArray(par[1])));
+  const barraRapida = montarBarraRapida(configDaBarraRapida as ConfigDaBarra, grupos, iconeDaMercadoria);
+  const estatisticas = montarEstatisticas();
+  const distribuicao = montarDistribuicao(enviar);
+  const avisoDoTempo = montarAvisoDoTempo();
+  const menu = montarMenuBuild(ferramenta, iconeDoPredio);
+  const painel = montarPainelPredio(selecao, enviar, gameData.economia.mercadorias, (tipo) => modosDoTipo(gameData.producao.receitas, tipo));
+  const painelGrupo = montarPainelGrupo(selecaoMilitar, enviar, soldadosDoJogador, gameData);
+  document.body.classList.add('premium');
+  const barraDaTropa = montarBarraDaTropa(selecaoMilitar, soldadosDoJogador, gameData, retratosDaTropa);
+  // predio e tropa nao ficam escolhidos ao mesmo tempo
+  selecao.aoMudar(() => { if (selecao.predio !== null) selecaoMilitar.limpar(); });
+  const alertas = montarAlertas();
+  const contadorDePaz = montarContadorDePaz();
+  const avisoDeOrdem = montarAvisoDeOrdem();
+
+  const irPara = (busca: string): void => { window.location.assign(`${window.location.pathname}${busca}`); };
+  const fase = estadoInicial.fase === undefined ? null : resumoDasFases().find((f) => f.id === estadoInicial.fase?.id) ?? null;
+  const fimDePartida = fase === null ? montarFimDePartida(null, null, ladoLocal) : montarFimDePartida(
+    { numero: fase.numero, local: fase.local, proxima: proximaFase(fase.id) },
+    {
+      aoProxima() { const proxima = proximaFase(fase.id); if (proxima !== null) irPara(`?campanha=${proxima}`); },
+      aoTentarDeNovo() { irPara(`?campanha=${fase.id}`); },
+      aoMenu() { irPara(''); },
+    },
+  );
+  const objetivoDaFase = montarObjetivoDaFase((s) => objetivoEmTexto(s, gameData));
+  const faixaDePassos = o.guiada === true ? montarFaixaDePassos(gameData) : null;
+  montarBarra(selecao, () => { ajuda.abrir(); }, selecaoMilitar);
+
+  const navegacao = ligarNavegacao(window, configDoMapa.camera);
+  const pai = document.getElementById('jogo');
+  if (pai === null) throw new Error('sertao: a pagina nao tem #jogo');
+  const palco = montarPalco({
+    acervo: o.acervo,
+    pai, entrada, navegacao, laco, visao, ferramenta,
+    tropa: () => selecaoMilitar.ids, predioAberto: () => selecao.predio,
+    // em rede a tela abre na vila deste lado; no solo, onde o mapa manda
+    centro: rede === null ? centroDaVilaInicial : centroDaVila(sessao.estado, gameData, ladoLocal),
+  });
+  o.carregamento?.atualizar(1);
+
+  const minimapa = montarMinimapa({
+    terreno: terrenoDeRender, tilePx: configDoMapa.tilePx, caixaDoPredio: caixaDeTipoNoMapa,
+    vista: () => palco.vistaDaCamera(), centrarEm: (tile) => { palco.centrarEm(tile); }, nevoa: configDoMapa.nevoa, lado: ladoLocal,
+  });
+  const caixaDeDica = montarCaixaDeDica(gameData, o.dicas ?? criarDicasVivas(gavetaDoNavegador()), (tile) => { palco.centrarEm(tile); }, ladoLocal);
+
+  function atualizar(s: GameState): void {
+    // a vista deste passo vem ANTES de qualquer painel: predio inimigo que saiu dela fecha sem mostrar nada
+    palco.atualizar(s);
+    if (selecao.predio !== null && (!visao.predio(selecao.predio) || predioClicavel(s, selecao.predio, ladoLocal) === null)) selecao.selecionar(null);
+    for (const parte of [minimapa, hud, barraRapida, relogioDoSol, estatisticas, distribuicao, menu, painel, painelGrupo, barraDaTropa, alertas, contadorDePaz, avisoDeOrdem]) parte.atualizar(s);
+    // destino que ninguem vai alcancar nao fica marcado
+    if (recusaDaPaz(s.events) !== null) palco.apagarDestino();
+    fimDePartida.atualizar(s);
+    objetivoDaFase.atualizar(s);
+    if (s.fase !== undefined && s.partida?.fim === 'vitoria') gravarVitoria(gavetaDoNavegador(), s.fase.numero);
+    faixaDePassos?.atualizar(s);
+    caixaDeDica.atualizar(s);
+    ajuda.atualizar(s);
+    acompanharFimDePartida(laco, s);
+  }
+  sessao.aoMudar(atualizar);
+
+  const arquivo = criarArquivoDaPartida(sessao, gavetaDoNavegador() ?? GAVETA_FECHADA, gameData, () => new Date().toISOString());
+  const painelDoArquivo = montarArquivo({
+    aoSalvar(n) { painelDoArquivo.mostrar(arquivo.salvar(n)); },
+    aoCarregar(n) {
+      // save de outro mapa pede outra pagina: o mapa troca uma vez so, antes de a partida nascer
+      const mapa = mapaDaGaveta(gavetaDoNavegador(), n);
+      if (mapa !== null && mapa !== gameData.mapa.id) { irPara(`?gaveta=${n}`); return; }
+      painelDoArquivo.mostrar(arquivo.carregar(n));
+    },
+    aoEscaramuca() {
+      if (fase !== null) { irPara('?escaramuca'); return; }
+      sessao.substituir(criarEscaramuca(SEMENTE));
+      painelDoArquivo.mostrar({ ok: true, acao: 'escaramuca', tick: 0 });
+    },
+    aoReiniciar() { irPara(buscaDoReinicio(sessao.estado)); },
+    ...(opcoesDeSom === null ? {} : { aoOpcoesDeSom: () => { opcoesDeSom.abrir(); } }),
+    aoMenu() { window.location.assign(window.location.pathname); },
+    gavetas: () => arquivo.gavetas(),
+  });
+  const temaDoRelato = temaSertao.relato;
+  const secaoDoRelato = montarSecaoDoRelato({
+    aoEnviar(texto) {
+      const relato = relatoDaPartida(sessao.estado, COMMIT_DO_BUILD, texto, gameData);
+      const nome = nomeDoArquivoDoRelato(relato, sessao.estado);
+      const url = URL.createObjectURL(new Blob([textoDoRelato(relato)], { type: 'application/json' }));
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = nome;
+      a.click();
+      URL.revokeObjectURL(url);
+      secaoDoRelato.recado(temaDoRelato.baixou.replace('{arquivo}', nome), true);
+    },
+    aoAbrir(conteudo) {
+      const leitura = lerRelato(conteudo, gameData);
+      if (!leitura.ok) { secaoDoRelato.recado(temaDoRelato.recusado.replace('{motivo}', leitura.motivo), false); return; }
+      sessao.substituir(leitura.estado);
+      secaoDoRelato.recado(temaDoRelato.abriu.replace('{tick}', String(leitura.estado.tick)), true);
+    },
+  });
+
+  // o painel abre no clique, sem esperar o passo: com o jogo pausado nao viria nenhum
+  selecao.aoMudar(() => { painel.atualizar(sessao.estado); });
+  atualizar(sessao.estado);
+  avisoDoTempo.atualizar(laco.pausado, laco.velocidade);
+
+  function vistaEmTiles(): VistaEmTiles {
+    const v = palco.vistaDaCamera();
+    const t = configDoMapa.tilePx;
+    return { x0: Math.floor(v.x / t), y0: Math.floor(v.y / t), x1: Math.floor((v.x + v.width) / t), y1: Math.floor((v.y + v.height) / t) };
+  }
+  function quadro(agoraMs: number): void {
+    laco.tique(agoraMs);
+    ponteDeGravacao.tentar();
+    som.quadro(agoraMs, sessao.estado, vistaEmTiles());
+    player?.atualizar();
+    avisoDoTempo.atualizar(laco.pausado, laco.velocidade);
+    requestAnimationFrame(quadro);
+  }
+  requestAnimationFrame(quadro);
+  ligarDiagnostico({ sessao, enviar, laco, palco, visao, ferramenta, selecaoMilitar, som });
+}

@@ -28,6 +28,7 @@
     "verify": "node tools/trava-de-testes.js node scripts/verify.js",
     "hooks:instalar": "git config core.hooksPath .githooks",
     "build:three": "vite build -c vite.three.config.mts --base=./",
+    "build:sertao": "vite build -c vite.sertao.config.mts --base=./ && node tools/sertao/conferir-build.mjs",
     "assets:three": "node tools/MIG-asset-budget.cjs"
   },
   "devDependencies": {

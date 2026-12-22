@@ -95,6 +95,21 @@
       "coal": "Carvoeira",
       "iron_ore": "Veio de ferro",
       "gold_ore": "Veio de ouro"
+    },
+    "_docRecusas": "K-ARTE-PILOTO-RECORTE. Por que a planta, a rua ou a roça na mão não cabe ali: o texto da etiqueta junto do cursor em sertao.html. A chave é o MotivoDeRecusa neutro de src/sim/placement.ts, estradas.ts e campos.ts; tests/sertao confere que nenhum motivo fica sem texto.",
+    "recusas": {
+      "predio-desconhecido": "Esse prédio não existe",
+      "cultura-desconhecida": "Essa roça não existe",
+      "bloqueado": "Falta levantar outro prédio antes",
+      "fase-trancada": "Ainda não liberado nesta fase",
+      "fora-do-mapa": "Fora das terras",
+      "sobreposicao": "Já tem prédio ou roça aqui",
+      "estrada": "Tem rua no caminho",
+      "porta-sem-saida": "A porta ficaria tapada",
+      "colado": "Perto demais de outro prédio",
+      "terreno": "Água ou serra: aqui não se constrói",
+      "recurso": "Tem árvore ou lajedo no lugar",
+      "roca": "Tem roça no lugar"
     }
   },
   "predios": {

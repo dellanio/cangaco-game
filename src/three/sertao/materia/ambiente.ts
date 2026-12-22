@@ -1,0 +1,62 @@
+// O que todo material do sertao enxerga: o tempo, o vento, a chuva, a altura do chao e o que o lado local ja viu.
+import { Color, Vector2 } from 'three';
+import type { DataTexture, IUniform } from 'three';
+import type { Texturas } from './texturas';
+
+export interface Ambiente {
+  readonly uCor: IUniform; readonly uRelevo: IUniform; readonly uRuido: IUniform;
+  readonly uAlturas: IUniform<DataTexture | null>; readonly uNevoa: IUniform<DataTexture | null>;
+  readonly uMapa: IUniform<Vector2>;
+  /** Segundos de jogo e o tempo de tela, em segundos. */
+  readonly uTempo: IUniform<number>; readonly uTela: IUniform<number>;
+  /** De onde e com que forca sopra: um vento so para capim, copa, bandeira, fumaca e agua. */
+  readonly uVento: IUniform<Vector2>;
+  /** 0 na seca, 1 no inverno: o verde do capim e da copa. */
+  readonly uVerde: IUniform<number>;
+  /** 0 seco, 1 encharcado: escurece e lustra o chao. */
+  readonly uMolhado: IUniform<number>;
+  readonly uCorDaNevoa: IUniform<Color>;
+}
+
+export function criarAmbiente(t: Texturas, largura: number, altura: number): Ambiente {
+  return {
+    uCor: { value: t.cor }, uRelevo: { value: t.relevo }, uRuido: { value: t.ruido },
+    uAlturas: { value: null }, uNevoa: { value: null }, uMapa: { value: new Vector2(largura, altura) },
+    uTempo: { value: 0 }, uTela: { value: 0 }, uVento: { value: new Vector2(0.82, 0.35) },
+    uVerde: { value: 0.6 }, uMolhado: { value: 0 }, uCorDaNevoa: { value: new Color('#2a221b') },
+  };
+}
+
+/** Cabecalho comum aos dois estagios. */
+export const GLSL_AMBIENTE = /* glsl */`
+precision highp sampler2DArray;
+uniform sampler2DArray uCor; uniform sampler2DArray uRelevo; uniform sampler2D uRuido;
+uniform sampler2D uAlturas; uniform sampler2D uNevoa; uniform vec2 uMapa;
+uniform float uTempo; uniform float uTela; uniform vec2 uVento; uniform float uVerde; uniform float uMolhado; uniform vec3 uCorDaNevoa;
+varying vec3 vMundo;
+// duas amostras por celula, com a amostra NO canto da celula
+vec2 chaoEAgua(vec2 p) { return texture2D(uAlturas, (p * 2.0 + 0.5) / (uMapa * 2.0 + 1.0)).rg; }
+float alturaDoChao(vec2 p) { return chaoEAgua(p).r; }
+`;
+
+/** O balanco do vento num ponto: rajadas que atravessam o mapa, mais fortes no alto da planta. */
+export const GLSL_VENTO = /* glsl */`
+vec3 balanco(vec3 mundo, float quanto) {
+  float rajada = textureLod(uRuido, (mundo.xz - uVento * uTela * 1.6) * 0.021, 0.0).r;
+  float treme = sin(uTela * 2.3 + mundo.x * 1.7 + mundo.z * 1.3) * 0.5 + sin(uTela * 3.9 + mundo.x * 3.1) * 0.25;
+  return vec3(uVento.x, 0.0, uVento.y) * (rajada * rajada * 1.5 + treme * 0.22) * quanto;
+}
+`;
+
+/** A nevoa: o que ninguem viu e papel escuro; o que ja se viu fica palido e sem sombra viva. */
+export const GLSL_NEVOA = /* glsl */`
+vec3 comNevoa(vec3 cor) {
+  vec2 n = texture2D(uNevoa, vMundo.xz / uMapa).rg;
+  float grao = texture2D(uRuido, vMundo.xz * 0.11).g - 0.5;
+  float visto = smoothstep(0.18, 0.82, n.r + grao * 0.35);
+  float sabido = smoothstep(0.22, 0.78, n.g + grao * 0.4);
+  float cinza = dot(cor, vec3(0.2126, 0.7152, 0.0722));
+  vec3 lembranca = mix(vec3(cinza), cor, 0.45) * vec3(0.50, 0.47, 0.44);
+  return mix(uCorDaNevoa * (0.85 + grao * 0.35), mix(lembranca, cor, visto), sabido);
+}
+`;

@@ -1,0 +1,89 @@
+// A familia "peca": predio, planta, mercadoria, cerca. Geometria de tools/sertao/blender, uma instancia por coisa no mapa.
+import { GLSL_NORMAL_DA_CAMADA } from './material';
+import type { Trechos } from './material';
+
+/**
+ * `iLugar`: x, y, z e giro. `iEstado`: obra 0..1, dano 0..1, fase do ciclo em voltas, escala. `iTinta`: a cor do bando, que so
+ * pega no pano; ou, com o quarto numero de 1 a 2, planta: a cor tinge tudo e a fracao diz quanto ela seca no verao.
+ */
+export const TRECHOS_DA_PECA: Trechos = {
+  vertice: /* glsl */`
+attribute vec4 aTom; attribute vec4 aDados; attribute vec2 aMarca;
+attribute vec4 iLugar; attribute vec4 iEstado; attribute vec4 iTinta;
+uniform vec4 uPivos[12];
+varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4 vTinta; varying float vPano; varying float vDano; varying float vPlanta;
+`,
+  posicao: /* glsl */`
+  vec3 p = position; vec3 n = normal;
+  int parte = int(aMarca.x + 0.5);
+  if (parte > 0) {
+    vec4 pivo = uPivos[parte];
+    vec3 q = p - pivo.xyz;
+    if (parte == 9) {
+      // a bandeira ondula do mastro para a ponta
+      float solta = max(0.0, q.x);
+      float onda = sin(uTela * 5.0 - solta * 9.0 + iLugar.x) * solta * 0.42;
+      q.z += onda; q.y -= solta * 0.10; n = normalize(n + vec3(-cos(uTela * 5.0 - solta * 9.0 + iLugar.x) * 0.55, 0.0, 0.0) * sign(n.z));
+    } else if (parte < 10) {
+      float a = iEstado.z * 6.2831853 * pivo.w; float c = cos(a); float s = sin(a);
+      q.xy = mat2(c, s, -s, c) * q.xy; n.xy = mat2(c, s, -s, c) * n.xy;
+    }
+    p = q + pivo.xyz;
+  }
+  bool ruina = aDados.y == 0.0;
+  bool caiu = iEstado.y >= 0.98;
+  // a parede que caiu vira um toco de altura irregular
+  if (caiu && !ruina) p.y = min(p.y, 0.10 + 0.26 * fract(sin(dot(floor(p.xz * 3.0), vec2(12.9898, 78.233))) * 43758.5453));
+  float cg = cos(iLugar.w); float sg = sin(iLugar.w);
+  mat3 giro = mat3(cg, 0.0, -sg, 0.0, 1.0, 0.0, sg, 0.0, cg);
+  lugar = giro * p * iEstado.w + iLugar.xyz;
+  virado = giro * n;
+  if (parte == 10) { float k = p.y * iEstado.w; lugar += balanco(lugar, 0.075 * k * k + 0.03 * k); }
+  bool some = ruina ? !caiu : (iEstado.x < aDados.y || iEstado.x > aDados.z || (caiu ? 8.0 : iEstado.y) >= aDados.w);
+  if (some) lugar = vec3(0.0, -900.0, 0.0);
+`,
+  fragmento: /* glsl */`
+varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4 vTinta; varying float vPano; varying float vDano; varying float vPlanta;
+`,
+  funcoes: GLSL_NORMAL_DA_CAMADA,
+  recorte: /* glsl */`
+  float cam = floor(vCamada + 0.5);
+  vec3 rel = texture(uRelevo, vec3(vUvDaCamada, cam)).rgb;
+  float cobre = 1.0;
+  if (cam == 18.0) {
+    // a folha recortada mora no verde do relevo; de longe a media dilui o recorte, e o nivel devolve o corpo
+    vec2 tx = fwidth(vUvDaCamada) * 512.0;
+    float longe = max(0.0, log2(max(tx.x, tx.y)));
+    cobre = rel.g * (1.0 + longe * 0.28);
+    cobre = clamp((cobre - 0.5) / max(fwidth(cobre), 0.0001) + 0.5, 0.0, 1.0);
+    if (cobre < 0.05) discard;
+    rel = vec3(rel.r, rel.b, 0.78);
+  }
+`,
+  varyings: 'vUvDaCamada = uv; vTom = aTom; vCamada = aDados.x; vTinta = vec4(iTinta.rgb, iLugar.y); vPano = aMarca.y; vDano = iEstado.y; vPlanta = iTinta.a;',
+  superficie: /* glsl */`
+  vec3 foto = texture(uCor, vec3(vUvDaCamada, cam)).rgb;
+  bool neutra = cam == 17.0 || cam == 14.0;
+  cor = foto * vTom.rgb * (neutra ? 4.0 : 2.0);
+  cor = mix(cor, vTinta.rgb * (0.45 + 1.1 * foto.r), vPano);
+  // a planta na mao: o predio de verdade, vazado e tingido, para medir a altura e a porta antes de pagar
+  if (vPlanta > 2.5) { if (mod(floor(gl_FragCoord.x) + floor(gl_FragCoord.y), 2.0) < 1.0) discard; cor = mix(cor, vTinta.rgb, 0.60); }
+  else if (vPlanta >= 1.0) {
+    cor *= vTinta.rgb * 2.0;
+    float murcha = (vPlanta - 1.0) * (1.0 - uVerde);
+    cor = mix(cor, dot(cor, vec3(0.3, 0.55, 0.15)) * vec3(1.75, 1.25, 0.62), murcha * 0.85);
+  }
+  aspero = rel.b; metal = cam == 15.0 ? 0.55 : 0.0; oclusao = vTom.a;
+  normal = inclinar(normal, vUvDaCamada, rel, 0.85);
+  // poeira que sobe do terreiro e mancha a barra; fuligem com o dano
+  vec3 grao = texture2D(uRuido, vMundo.xz * 0.35 + vMundo.y * 0.27).rgb;
+  float barra = (vPlanta > 2.5 ? 0.0 : vPlanta >= 1.0 ? 0.35 : 1.0) * (1.0 - smoothstep(0.0, 0.34, vMundo.y - vTinta.a)) * (0.35 + 0.65 * grao.r);
+  cor = mix(cor, vec3(0.262, 0.165, 0.085), barra * 0.42);
+  cor *= 0.90 + 0.2 * grao.g;
+  float queima = smoothstep(0.95 - vDano, 1.25 - vDano, grao.b * 0.7 + grao.r * 0.3 + 0.18);
+  cor = mix(cor, cor * 0.16, queima * step(0.01, vDano));
+  aspero = mix(aspero, aspero * 0.55, uMolhado * smoothstep(0.35, 0.9, normalize((vec4(normal, 0.0) * viewMatrix).xyz).y));
+  cor *= 1.0 - 0.22 * uMolhado;
+`,
+  depois: 'opaco = cobre;',
+};

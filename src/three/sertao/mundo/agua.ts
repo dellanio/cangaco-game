@@ -1,0 +1,67 @@
+// O espelho d'agua: funda no meio, rala e barrenta na beira, com o vento encrespando e um fio de espuma na margem.
+import { BufferAttribute, BufferGeometry, Mesh } from 'three';
+import type { Scene } from 'three';
+import { criarMaterial } from '../materia/material';
+import type { Trechos } from '../materia/material';
+import type { Ambiente } from '../materia/ambiente';
+import { POR_CELULA, RECUO_DA_AGUA } from './alturas';
+import type { Alturas } from './alturas';
+
+const TRECHOS: Trechos = {
+  vertice: '',
+  posicao: 'lugar = position; virado = vec3(0.0, 1.0, 0.0);',
+  fragmento: 'float funda;',
+  superficie: /* glsl */`
+  vec2 w = vMundo.xz;
+  funda = vMundo.y - chaoEAgua(w).r;
+  vec2 corre = uVento * uTela;
+  vec4 o1 = texture2D(uRuido, w * 0.090 - corre * 0.021); vec4 o2 = texture2D(uRuido, w * vec2(0.23, 0.31) - corre.yx * 0.043);
+  vec2 crespo = (o1.rg - 0.5) * 0.30 + (o2.ba - 0.5) * 0.24;
+  float fundo = smoothstep(0.04, 0.42, funda + (o1.b - 0.5) * 0.06);
+  cor = mix(vec3(0.182, 0.314, 0.246), vec3(0.026, 0.060, 0.072), fundo);
+  cor = mix(cor, vec3(0.232, 0.176, 0.105), (1.0 - smoothstep(0.0, 0.16, funda)) * 0.55);
+  // brilho largo do ceu nas cristas viradas para o norte
+  cor += vec3(0.10, 0.14, 0.15) * smoothstep(0.10, 0.24, crespo.y) * (0.35 + 0.65 * fundo);
+  float fio = funda + (o2.r - 0.5) * 0.045 + sin(uTela * 0.8 + o1.a * 9.0) * 0.010;
+  float espuma = smoothstep(0.012, 0.022, fio) * (1.0 - smoothstep(0.030, 0.050, fio)) * smoothstep(0.35, 0.60, o2.g);
+  cor = mix(cor, vec3(0.610, 0.672, 0.515), espuma * 0.75);
+  aspero = 0.16 + espuma * 0.6;
+  vec3 nm = normalize(vec3(-crespo.x, 1.0, -crespo.y));
+  normal = normalize((viewMatrix * vec4(nm, 0.0)).xyz);
+`,
+  depois: 'opaco = smoothstep(0.0, 0.075, funda) * mix(0.72, 0.97, smoothstep(0.05, 0.35, funda));',
+};
+
+export function criarAgua(cena: Scene, a: Ambiente, alturas: Alturas): { descartar(): void } {
+  const { nx, nz, nivelDaAgua } = alturas;
+  const pontos: number[] = [];
+  const indices: number[] = [];
+  const feito = new Map<number, number>();
+  const ponto = (i: number, j: number): number => {
+    const k = j * nx + i;
+    let id = feito.get(k);
+    if (id === undefined) { id = pontos.length / 3; feito.set(k, id); pontos.push(i / POR_CELULA, nivelDaAgua[k]! - RECUO_DA_AGUA, j / POR_CELULA); }
+    return id;
+  };
+  const passo = 2;
+  for (let j = 0; j + passo < nz; j += passo) for (let i = 0; i + passo < nx; i += passo) {
+    const quina = [j * nx + i, j * nx + i + passo, (j + passo) * nx + i, (j + passo) * nx + i + passo];
+    if (quina.some((k) => Number.isNaN(nivelDaAgua[k]!))) continue;
+    // so onde algum canto esta perto do nivel: longe dele o espelho ficaria enterrado
+    const perto = quina.some((k) => alturas.em((k % nx) / POR_CELULA, Math.floor(k / nx) / POR_CELULA) < nivelDaAgua[k]! + 0.02);
+    if (!perto) continue;
+    const [p, q, r, s] = [ponto(i, j), ponto(i + passo, j), ponto(i, j + passo), ponto(i + passo, j + passo)];
+    indices.push(p, r, q, q, r, s);
+  }
+  const g = new BufferGeometry();
+  g.setAttribute('position', new BufferAttribute(new Float32Array(pontos), 3));
+  g.setAttribute('normal', new BufferAttribute(new Float32Array(pontos.length).map((_, i) => (i % 3 === 1 ? 1 : 0)), 3));
+  g.setIndex(indices);
+  const material = criarMaterial('agua', a, TRECHOS, { transparent: true, depthWrite: false });
+  const malha = new Mesh(g, material);
+  malha.receiveShadow = true;
+  malha.renderOrder = 1;
+  malha.visible = indices.length > 0;
+  cena.add(malha);
+  return { descartar() { malha.removeFromParent(); g.dispose(); material.dispose(); } };
+}

@@ -1,0 +1,140 @@
+// O chao: uma grade de setores de 16 x 16 celulas desenhada numa chamada, com seis solos, rua, rocado e terreiro no shader.
+import { DataTexture, InstancedBufferAttribute, InstancedBufferGeometry, Mesh, NearestFilter, PlaneGeometry, RedFormat, UnsignedByteType } from 'three';
+import type { IUniform, Scene } from 'three';
+import { criarMaterial } from '../materia/material';
+import type { Trechos } from '../materia/material';
+import type { Ambiente } from '../materia/ambiente';
+import type { Vista } from '../visao/camera';
+import { retanguloVisto } from '../visao/camera';
+
+export const SETOR = 16;
+const SUBDIVISAO = SETOR * 2;
+
+const TRECHOS: Trechos = {
+  vertice: 'attribute vec2 iSetor;',
+  posicao: /* glsl */`
+  vec2 q = clamp(position.xz + iSetor, vec2(0.0), uMapa);
+  lugar = vec3(q.x, alturaDoChao(q), q.y);
+  virado = normalize(vec3(alturaDoChao(q - vec2(0.5, 0.0)) - alturaDoChao(q + vec2(0.5, 0.0)), 1.0, alturaDoChao(q - vec2(0.0, 0.5)) - alturaDoChao(q + vec2(0.0, 0.5))));
+`,
+  fragmento: /* glsl */`
+uniform sampler2D uCodigos; uniform sampler2D uSolo;
+vec2 gDx; vec2 gDy;
+vec3 fotoDa(float camada, vec2 uv, float k) { return textureGrad(uCor, vec3(uv * k, camada), gDx * k, gDy * k).rgb; }
+vec3 relevoDa(float camada, vec2 uv, float k) { return textureGrad(uRelevo, vec3(uv * k, camada), gDx * k, gDy * k).rgb; }
+float codigoEm(ivec2 c) { return floor(texelFetch(uCodigos, clamp(c, ivec2(0), ivec2(uMapa) - 1), 0).r * 255.0 + 0.5); }
+/** Mistura pela altura do grao: a pedra aparece antes da areia, e nao vira sopa. */
+float entra(float peso, float alto) { return smoothstep(0.0, 1.0, clamp(peso * 2.2 - 0.6 + (alto - 0.5) * 0.9, 0.0, 1.0)); }
+`,
+  superficie: /* glsl */`
+  vec2 w = vMundo.xz;
+  gDx = dFdx(w); gDy = dFdy(w);
+  vec4 r1 = texture2D(uRuido, w * 0.031); vec4 r2 = texture2D(uRuido, w * 0.17); vec4 r3 = texture2D(uRuido, w * 0.0083);
+  vec2 torto = w + (r2.xy - 0.5) * 1.1 + (r1.xy - 0.5) * 0.7 - 0.5;
+  ivec2 c0 = ivec2(floor(torto)); vec2 f = smoothstep(0.12, 0.88, fract(torto));
+  float areia = 0.0; float pedra = 0.0; float lodo = 0.0; float barro = 0.0;
+  for (int i = 0; i < 4; i++) {
+    ivec2 d = ivec2(i & 1, i >> 1);
+    float p = (d.x == 1 ? f.x : 1.0 - f.x) * (d.y == 1 ? f.y : 1.0 - f.y);
+    float c = codigoEm(c0 + d);
+    if (c == 1.0) barro += p; else if (c == 2.0) areia += p; else if (c == 3.0) lodo += p; else if (c >= 4.0) pedra += p;
+  }
+  // a terra e o fundo de tudo; o capim entra em manchas e segue a estacao
+  cor = fotoDa(0.0, w, 0.37); vec3 rel = relevoDa(0.0, w, 0.37);
+  cor = mix(cor, cor * vec3(1.10, 0.93, 0.80), smoothstep(0.35, 0.75, r3.b));
+  float mancha = r1.b * 0.55 + r2.a * 0.30 + r3.r * 0.35;
+  float cobre = smoothstep(0.50, 0.74, mancha + (uVerde - 0.5) * 0.42) * (1.0 - areia) * (1.0 - pedra) * (1.0 - barro * 0.8);
+  if (cobre > 0.01) {
+    vec3 capim = fotoDa(3.0, w, 0.41);
+    vec3 seco = dot(capim, vec3(0.30, 0.59, 0.11)) * vec3(1.62, 1.22, 0.60);
+    capim = mix(seco, capim * vec3(1.0, 1.02, 0.92), smoothstep(0.1, 0.9, uVerde + (r1.g - 0.5) * 0.5));
+    float k = entra(cobre, dot(capim, vec3(0.9)) + 0.3) * 0.92;
+    cor = mix(cor, capim, k); rel = mix(rel, relevoDa(3.0, w, 0.41), k);
+  }
+  if (barro > 0.01) { vec3 b = fotoDa(1.0, w, 0.33) * vec3(1.42, 1.16, 0.95); float k = entra(barro, b.r * 1.6) * 0.75; cor = mix(cor, b, k); rel = mix(rel, relevoDa(1.0, w, 0.33), k); }
+  if (areia > 0.01) { vec3 a = fotoDa(2.0, w, 0.31); float k = entra(areia, a.r); cor = mix(cor, a, k); rel = mix(rel, relevoDa(2.0, w, 0.31), k); }
+  if (pedra > 0.01) {
+    vec3 a = fotoDa(4.0, w, 0.29);
+    a *= mix(0.72, 1.12, smoothstep(0.0, 1.4, vMundo.y - r1.r * 0.8));
+    a = mix(a, a * vec3(1.18, 0.96, 0.78), smoothstep(0.45, 0.7, r1.a));
+    float k = entra(pedra, a.r * 1.4); cor = mix(cor, a, k); rel = mix(rel, relevoDa(4.0, w, 0.29), k);
+  }
+  // margem: a terra escurece e vira lodo perto da agua
+  vec2 ha = chaoEAgua(w);
+  float acima = ha.r - ha.g;
+  float beira = 1.0 - smoothstep(0.02, 0.17 + r2.g * 0.12, acima);
+  lodo = max(lodo, beira * 0.85);
+  if (lodo > 0.01) { vec3 a = fotoDa(1.0, w, 0.36); float k = clamp(lodo, 0.0, 1.0) * 0.9; cor = mix(cor, a, k); rel = mix(rel, relevoDa(1.0, w, 0.36), k); }
+
+  vec4 s = texture2D(uSolo, (w + (r2.xy - 0.5) * 0.16) / uMapa);
+  float batido = smoothstep(0.12, 0.85, s.b + (r2.b - 0.5) * 0.35);
+  if (batido > 0.01) { vec3 a = fotoDa(0.0, w + 3.7, 0.52) * vec3(1.16, 1.20, 1.20); cor = mix(cor, a, batido * 0.74); rel = mix(rel, vec3(0.5, 0.5, 0.92), batido * 0.6); }
+  float revolto = smoothstep(0.20, 0.80, s.a + (r2.r - 0.5) * 0.3);
+  if (revolto > 0.01) { vec3 a = fotoDa(1.0, w, 0.45) * vec3(1.75, 1.42, 1.10); cor = mix(cor, a, revolto * 0.88); rel = mix(rel, relevoDa(1.0, w, 0.45), revolto); }
+  float roca = smoothstep(0.40, 0.60, s.g + (r2.b - 0.5) * 0.18);
+  vec2 leira = vec2(0.0);
+  if (roca > 0.01) {
+    float faz = w.y * 18.849556 + (r2.g - 0.5) * 1.4;
+    float crista = 0.5 + 0.5 * sin(faz);
+    vec3 a = fotoDa(1.0, w, 0.47) * mix(vec3(0.95, 0.82, 0.70), vec3(1.55, 1.24, 0.98), crista);
+    cor = mix(cor, a, roca); rel = mix(rel, relevoDa(1.0, w, 0.47), roca);
+    leira.y = -cos(faz) * 0.42 * roca;
+  }
+  float rua = smoothstep(0.40, 0.56, s.r + (r2.a - 0.5) * 0.22);
+  float cascalho = smoothstep(0.16, 0.46, s.r + (r2.a - 0.5) * 0.30) * (1.0 - rua);
+  if (cascalho > 0.01) cor = mix(cor, vec3(0.227, 0.168, 0.100) * (0.72 + r2.g * 0.6), cascalho * 0.72);
+  if (rua > 0.01) {
+    vec3 a = fotoDa(5.0, w, 0.52);
+    a *= mix(0.80, 1.06, smoothstep(0.50, 0.95, s.r)) * (0.93 + r1.g * 0.14);
+    cor = mix(cor, a, rua); rel = mix(rel, relevoDa(5.0, w, 0.52), rua);
+  }
+  cor *= 0.86 + 0.28 * r1.a;
+  float encharca = max(uMolhado * (0.55 + 0.45 * r2.b), beira);
+  cor *= mix(vec3(1.0), vec3(0.60, 0.58, 0.58), encharca * 0.8);
+  aspero = mix(rel.b, 0.36, encharca * 0.6);
+  vec3 nm = normalize((vec4(normal, 0.0) * viewMatrix).xyz);
+  nm = normalize(nm + vec3(rel.x * 2.0 - 1.0, 0.0, leira.y - (rel.y * 2.0 - 1.0)) * 0.95);
+  normal = normalize((viewMatrix * vec4(nm, 0.0)).xyz);
+`,
+};
+
+export interface Terreno { enquadrar(v: Vista, folga: number): void; readonly setores: number; descartar(): void }
+
+export function criarTerreno(cena: Scene, a: Ambiente, codigos: Uint8Array, largura: number, altura: number, solo: DataTexture): Terreno {
+  const texturaDosCodigos = new DataTexture(new Uint8Array(codigos), largura, altura, RedFormat, UnsignedByteType);
+  texturaDosCodigos.magFilter = texturaDosCodigos.minFilter = NearestFilter;
+  texturaDosCodigos.unpackAlignment = 1;
+  texturaDosCodigos.needsUpdate = true;
+  const plano = new PlaneGeometry(SETOR, SETOR, SUBDIVISAO, SUBDIVISAO).rotateX(-Math.PI / 2).translate(SETOR / 2, 0, SETOR / 2);
+  const colunas = Math.ceil(largura / SETOR); const linhas = Math.ceil(altura / SETOR);
+  const g = new InstancedBufferGeometry();
+  g.setAttribute('position', plano.getAttribute('position'));
+  g.setAttribute('normal', plano.getAttribute('normal'));
+  g.setIndex(plano.index);
+  const lugar = new InstancedBufferAttribute(new Float32Array(colunas * linhas * 2), 2);
+  g.setAttribute('iSetor', lugar);
+  g.instanceCount = 0;
+  const extras: Record<string, IUniform> = { uCodigos: { value: texturaDosCodigos }, uSolo: { value: solo } };
+  const material = criarMaterial('chao', a, TRECHOS, {}, extras);
+  const malha = new Mesh(g, material);
+  malha.frustumCulled = false;
+  malha.receiveShadow = true;
+  cena.add(malha);
+  let ultimo = '';
+  return {
+    enquadrar(v, folga) {
+      const r = retanguloVisto(v);
+      const c0 = Math.max(0, Math.floor((r.x0 - folga) / SETOR)); const c1 = Math.min(colunas - 1, Math.floor((r.x1 + folga) / SETOR));
+      const l0 = Math.max(0, Math.floor((r.z0 - folga) / SETOR)); const l1 = Math.min(linhas - 1, Math.floor((r.z1 + folga) / SETOR));
+      const chave = `${c0},${c1},${l0},${l1}`;
+      if (chave === ultimo) return;
+      ultimo = chave;
+      let n = 0;
+      for (let l = l0; l <= l1; l += 1) for (let c = c0; c <= c1; c += 1) { lugar.setXY(n, c * SETOR, l * SETOR); n += 1; }
+      g.instanceCount = n;
+      lugar.needsUpdate = true;
+    },
+    get setores() { return g.instanceCount; },
+    descartar() { malha.removeFromParent(); g.dispose(); plano.dispose(); material.dispose(); texturaDosCodigos.dispose(); },
+  };
+}

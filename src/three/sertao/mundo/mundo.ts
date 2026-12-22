@@ -1,0 +1,124 @@
+// O mundo inteiro numa camada: luz, chao, agua, nevoa, plantas e predios, na ordem em que um depende do outro.
+import { Vector2 } from 'three';
+import type { IUniform, Scene } from 'three';
+import { terrenoDeRender } from '../../../render/mapa';
+import { gameData } from '../../../sim/data';
+import { faseNoTick, pesoDoInverno } from '../../../sim/clima';
+import type { Acervo } from '../acervo';
+import { criarAmbiente } from '../materia/ambiente';
+import type { Ambiente } from '../materia/ambiente';
+import type { Camada } from '../nucleo/camada';
+import { criarCamadaDeGente } from '../gente/camada';
+import type { CamadaDeGente } from '../gente/camada';
+import { criarCamadaDePredios } from '../predios/camada';
+import type { CamadaDePredios } from '../predios/camada';
+import { criarEstoque } from '../predios/estoque';
+import { criarEfeitos } from '../efeitos/efeitos';
+import type { Efeitos } from '../efeitos/efeitos';
+import { criarPlacas } from '../sinais/placas';
+import type { CamadaDePlacas } from '../sinais/placas';
+import { criarSinais } from '../sinais/sinais';
+import type { Sinais } from '../sinais/sinais';
+import { criarAgua } from './agua';
+import { criarAlturas } from './alturas';
+import type { Alturas, MapaDeRelevo } from './alturas';
+import { criarContato } from './contato';
+import { criarLuz } from './luz';
+import { criarNevoa } from './nevoa';
+import { criarSolo } from './solo';
+import { criarTerreno } from './terreno';
+import { criarVegetacao } from './vegetacao';
+
+const RELEVOS = import.meta.glob<MapaDeRelevo & { readonly id: string }>('../../../../data/maps/*.relevo.json', { eager: true, import: 'default' });
+const relevoDoMapa = (id: string): MapaDeRelevo | null => Object.values(RELEVOS).find((r) => r.id === id) ?? null;
+
+export interface Mundo extends Camada {
+  readonly ambiente: Ambiente;
+  readonly alturas: Alturas;
+  readonly predios: CamadaDePredios;
+  readonly gente: CamadaDeGente;
+  readonly sinais: Sinais;
+  readonly placas: CamadaDePlacas;
+  readonly efeitos: Efeitos;
+  /** Os numeros que o estado pinta no chao (rua, rocado, terreiro e altura). Para teste e diagnostico. */
+  chaoPintado(): ArrayBufferView[];
+  /** Forca o clima do desenho (0 seca, 1 inverno); `null` volta a seguir a estacao. So para prancha e diagnostico. */
+  fixarClima(peso: number | null): void;
+}
+
+export function criarMundo(cena: Scene, acervo: Acervo): Mundo {
+  const { largura, altura } = gameData.mapa;
+  const { codigos, tipos } = terrenoDeRender;
+  const codigoDe = (t: string): number => tipos.indexOf(t as (typeof tipos)[number]);
+  const ambiente = criarAmbiente(acervo.texturas, largura, altura);
+  const alturas = criarAlturas(relevoDoMapa(gameData.mapa.id), codigos, largura, altura, codigoDe);
+  const nevoa = criarNevoa(largura, altura);
+  const solo = criarSolo(largura, altura);
+  ambiente.uAlturas.value = alturas.textura;
+  ambiente.uNevoa.value = nevoa.textura;
+  const luz = criarLuz(cena);
+  const terreno = criarTerreno(cena, ambiente, codigos, largura, altura, solo.textura);
+  const agua = criarAgua(cena, ambiente, alturas);
+  const fracao: IUniform<number> = { value: 1 };
+  const contato = criarContato(cena, ambiente, fracao);
+  const vegetacao = criarVegetacao(cena, ambiente, acervo, alturas, solo, contato.plantas, codigos, codigoDe('grama'));
+  const predios = criarCamadaDePredios(cena, ambiente, acervo, alturas);
+  const estoque = criarEstoque(cena, ambiente, acervo, alturas);
+  const gente = criarCamadaDeGente(cena, ambiente, acervo, fracao);
+  const sinais = criarSinais(cena, ambiente, fracao, predios, gente);
+  const placas = criarPlacas(cena, ambiente, fracao, acervo, alturas, predios, gente);
+  const efeitos = criarEfeitos(cena, ambiente, acervo, alturas, predios, gente);
+  let clima: number | null = null;
+  let peso = 0.6;
+  let ruas: unknown = null;
+  let lotes = '';
+  return {
+    ambiente, alturas, predios, gente, sinais, placas, efeitos,
+    fixarClima(p) { clima = p; },
+    chaoPintado: () => [solo.textura.image.data as Uint8Array, alturas.textura.image.data as Float32Array],
+    sincronizar(antes, agora, visao) {
+      nevoa.sincronizar(visao);
+      peso = pesoDoInverno(faseNoTick(agora.tick));
+      vegetacao.sincronizar(agora, visao);
+      predios.sincronizar(agora, visao);
+      gente.sincronizar(antes, agora, visao);
+      sinais.sincronizar(agora, visao);
+      placas.sincronizar(agora, visao.lado);
+      efeitos.sincronizar(antes, agora, visao);
+      let mudou = false;
+      if (visao.estradas !== ruas) { ruas = visao.estradas; solo.ruas(visao.estradas); mudou = true; }
+      solo.rocados(vegetacao.rocado);
+      const chave = JSON.stringify([predios.prontos, predios.obras]);
+      if (chave !== lotes) {
+        lotes = chave;
+        solo.terreiros(predios.prontos, predios.obras);
+        alturas.aplainar([...predios.prontos, ...predios.obras]);
+        mudou = true;
+      }
+      estoque.sincronizar(agora, predios.naTela, mudou);
+      if (mudou) vegetacao.refazer();
+    },
+    desenhar(q) {
+      const alvo = clima ?? peso;
+      ambiente.uTela.value = q.agoraMs / 1000;
+      ambiente.uTempo.value += q.deltaDoJogoMs / 1000;
+      ambiente.uVerde.value = 0.12 + 0.88 * alvo;
+      ambiente.uMolhado.value = clima === null ? 0.35 * Math.max(0, alvo - 0.4) : alvo > 0.9 ? 0.75 : 0;
+      (ambiente.uVento.value as Vector2).set(0.82, 0.35);
+      nevoa.desenhar(q.deltaMs);
+      luz.enquadrar(q.vista);
+      terreno.enquadrar(q.vista, 3);
+      vegetacao.enquadrar(q.vista);
+      predios.desenhar(q);
+      estoque.desenhar(q.vista.pxPorCelula);
+      fracao.value = q.fracao;
+      gente.desenhar(q);
+      contato.desenhar(predios, gente, estoque.chao);
+      sinais.desenhar(q);
+      placas.desenhar(q);
+      efeitos.desenhar(q);
+    },
+    reiniciar() { nevoa.reiniciar(); vegetacao.reiniciar(); predios.reiniciar(); estoque.reiniciar(); gente.reiniciar(); sinais.reiniciar(); placas.reiniciar(); efeitos.reiniciar(); ruas = null; lotes = ''; },
+    descartar() { for (const x of [luz, terreno, agua, vegetacao, predios, estoque, gente, contato, sinais, placas, efeitos, solo, alturas, nevoa]) x.descartar(); },
+  };
+}

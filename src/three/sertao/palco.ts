@@ -1,0 +1,347 @@
+// O palco: o canvas, a camera, o ponteiro e a ordem do quadro. Le a sessao e devolve intencoes (celula, unidade, caixa);
+// quem transforma intencao em comando e `partida.ts`.
+import { AgXToneMapping, Color, OrthographicCamera, PCFSoftShadowMap, Scene, WebGLRenderer } from 'three';
+import type { GameState } from '../../sim/state';
+import type { EntradaDoMapa, PontoNoMundo } from '../../input/colocar';
+import type { Navegacao } from '../../input/navegacao';
+import { gameData } from '../../sim/data';
+import { posicaoDaUnidade } from '../../sim/selectors';
+import type { Laco } from '../../laco';
+import type { Ferramenta } from '../../input/ferramenta';
+import type { Camada, Mao, Quadro } from './nucleo/camada';
+import type { VisaoLocal } from './ponte/visao-local';
+import type { Acervo } from './acervo';
+import { criarMundo } from './mundo/mundo';
+import type { Mundo } from './mundo/mundo';
+import { montarEtiqueta } from './interface/etiqueta';
+import { criarProvisorio } from './provisorio';
+import { aproximar, chaoSob, dentroDoMapa, INCLINACAO_INICIAL, noPlano, projetar, PX_POR_CELULA, retanguloVisto } from './visao/camera';
+import type { PontoDaTela, Vista } from './visao/camera';
+
+/** O mapa em pixels da entrada (`src/input/`), que conta em `tile_px` por celula. */
+const PX = gameData.terreno.tilePx;
+const ZOOM_POR_ENTALHE = 1.14;
+/** Meia-largura e altura do corpo, em celulas, para o clique acertar a pessoa e nao o chao atras dela. */
+const CORPO = { meio: 0.34, altura: 1 } as const;
+const MIRA_MINIMA_PX = 11;
+
+export interface OpcoesDoPalco {
+  readonly acervo: Acervo;
+  readonly pai: HTMLElement;
+  readonly entrada: EntradaDoMapa;
+  readonly navegacao: Navegacao;
+  readonly laco: Laco;
+  readonly visao: VisaoLocal;
+  readonly ferramenta: Ferramenta;
+  /** A tropa e o predio escolhidos, lidos na hora: sao estado de interface, donos em `src/input/`. */
+  readonly tropa: () => readonly string[];
+  readonly predioAberto: () => string | null;
+  readonly centro: { readonly gx: number; readonly gy: number };
+}
+
+export interface MedidasDoQuadro { quadros: number; chamadas: number; triangulos: number; readonly cpuMs: number[] }
+
+export interface Palco {
+  atualizar(estado: GameState): void;
+  reiniciar(): void;
+  registrar(camada: Camada): () => void;
+  unidadesNoPonto(p: PontoNoMundo): string[];
+  unidadesNaCaixa(a: PontoNoMundo, b: PontoNoMundo): string[];
+  vistaDaCamera(): { readonly x: number; readonly y: number; readonly width: number; readonly height: number };
+  centrarEm(tile: { readonly gx: number; readonly gy: number }): void;
+  definirZoom(pxPorCelula: number): void;
+  marcarDestino(tile: { readonly gx: number; readonly gy: number }): void;
+  apagarDestino(): void;
+  readonly destino: Mao['destino'];
+  readonly vista: Vista;
+  readonly celulaSobOMouse: { readonly gx: number; readonly gy: number } | null;
+  /** Pixel da JANELA onde o centro da celula aparece. */
+  telaDaCelula(tile: { readonly gx: number; readonly gy: number }): PontoDaTela;
+  celulaNaTela(x: number, y: number): { readonly gx: number; readonly gy: number } | null;
+  readonly mundo: Mundo;
+  readonly medidas: MedidasDoQuadro;
+  /** So para diagnostico: memoria da placa e programas. Nada do jogo desenha por aqui. */
+  readonly desenhista: WebGLRenderer;
+  readonly gpu: string;
+  descartar(): void;
+}
+
+export function montarPalco(o: OpcoesDoPalco): Palco {
+  const mapa = gameData.mapa;
+  const renderer = new WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.info.autoReset = false;
+  const canvas = renderer.domElement;
+  canvas.dataset.palco = 'sertao';
+  // sem `position`: um filho posicionado de #jogo passaria por cima da ajuda e roubaria o clique dela (src/ui/estilo.css)
+  const moldura = document.createElement('div');
+  moldura.style.cssText = 'display:grid;grid-template:100% / 100%;width:100%;height:100%;overflow:hidden';
+  const vidro = document.createElement('div');
+  vidro.style.cssText = 'grid-area:1/1;pointer-events:none;overflow:hidden;display:grid;align-items:start;justify-items:start';
+  const caixaNaTela = document.createElement('div');
+  caixaNaTela.dataset.caixaDeSelecao = '';
+  caixaNaTela.style.cssText = 'grid-area:1/1;box-sizing:border-box;border:1.5px solid #F0FCFF;background:#F0FCFF1f';
+  caixaNaTela.hidden = true;
+  canvas.style.gridArea = '1/1';
+  vidro.append(caixaNaTela);
+  const etiqueta = montarEtiqueta(vidro);
+  moldura.append(canvas, vidro);
+  o.pai.append(moldura);
+  const cena = new Scene();
+  cena.background = new Color('#2a221b');
+  renderer.toneMapping = AgXToneMapping;
+  renderer.toneMappingExposure = 1.12;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = PCFSoftShadowMap;
+  const mundo = criarMundo(cena, o.acervo);
+  const chao = mundo.alturas;
+  const camera = new OrthographicCamera();
+  const camadas = new Set<Camada>();
+  const medidas: MedidasDoQuadro = { quadros: 0, chamadas: 0, triangulos: 0, cpuMs: [] };
+
+  let vista: Vista = { x: o.centro.gx + 0.5, z: o.centro.gy + 0.5, pxPorCelula: PX_POR_CELULA.inicial, inclinacao: INCLINACAO_INICIAL, largura: 1, altura: 1 };
+  let estado: GameState | null = null;
+  let ponteiro: { clientX: number; clientY: number } | null = null;
+  let arrastoDaCamera: { x: number; y: number } | null = null;
+  let sobOMouse: { gx: number; gy: number } | null = null;
+  let anterior = 0;
+  let quadroPedido = 0;
+  let descartado = false;
+  let destino: Mao['destino'] = null;
+
+  function posicionarCamera(nova: Vista): void {
+    vista = dentroDoMapa(nova, mapa);
+    const { x, z, pxPorCelula: px, largura, altura, inclinacao } = vista;
+    camera.left = -largura / 2 / px; camera.right = largura / 2 / px;
+    camera.top = altura / 2 / px; camera.bottom = -altura / 2 / px;
+    const a = (inclinacao * Math.PI) / 180;
+    const longe = 160;
+    camera.near = 1; camera.far = longe * 2;
+    camera.position.set(x, Math.sin(a) * longe, z + Math.cos(a) * longe);
+    camera.lookAt(x, 0, z);
+    camera.updateProjectionMatrix();
+    camera.updateMatrixWorld();
+  }
+
+  function medir(): void {
+    const largura = Math.max(1, moldura.clientWidth);
+    const altura = Math.max(1, moldura.clientHeight);
+    renderer.setSize(largura, altura);
+    posicionarCamera({ ...vista, largura, altura });
+  }
+  const observador = new ResizeObserver(medir);
+  observador.observe(moldura);
+  medir();
+
+  function local(e: { clientX: number; clientY: number }): PontoDaTela {
+    const r = canvas.getBoundingClientRect();
+    return { x: e.clientX - r.left, y: e.clientY - r.top };
+  }
+  function alvo(e: { clientX: number; clientY: number }): { tile: { gx: number; gy: number }; ponto: PontoNoMundo } | null {
+    const p = chaoSob(vista, local(e), chao.em, chao.faixa);
+    if (p.x < 0 || p.z < 0 || p.x >= mapa.largura || p.z >= mapa.altura) return null;
+    return { tile: { gx: Math.floor(p.x), gy: Math.floor(p.z) }, ponto: { x: p.x * PX, y: p.z * PX } };
+  }
+  function largarPonteiro(): void {
+    arrastoDaCamera = null;
+    ponteiro = null;
+    sobOMouse = null;
+    o.entrada.aoSairDoMapa();
+  }
+  function reverPonteiro(): void {
+    sobOMouse = ponteiro === null || arrastoDaCamera !== null ? null : alvo(ponteiro)?.tile ?? null;
+  }
+
+  const controle = new AbortController();
+  const ouvir = { signal: controle.signal };
+  canvas.addEventListener('contextmenu', (e) => { e.preventDefault(); }, ouvir);
+  canvas.addEventListener('pointerdown', (e) => {
+    ponteiro = { clientX: e.clientX, clientY: e.clientY };
+    if (e.button === 1 || o.navegacao.espacoApertado) {
+      e.preventDefault();
+      o.entrada.aoSairDoMapa();
+      arrastoDaCamera = { x: e.clientX, y: e.clientY };
+      return;
+    }
+    const a = alvo(e);
+    if (a === null) return;
+    if (e.button === 2) o.entrada.aoClicarDireito(a.tile, a.ponto);
+    else if (e.button === 0) o.entrada.aoClicar(a.tile, a.ponto, e.shiftKey);
+    reverPonteiro();
+  }, ouvir);
+  canvas.addEventListener('pointermove', (e) => {
+    ponteiro = { clientX: e.clientX, clientY: e.clientY };
+    if (arrastoDaCamera !== null) {
+      const de = noPlano(vista, local({ clientX: arrastoDaCamera.x, clientY: arrastoDaCamera.y }), 0);
+      const ate = noPlano(vista, local(e), 0);
+      posicionarCamera({ ...vista, x: vista.x + de.x - ate.x, z: vista.z + de.z - ate.z });
+      arrastoDaCamera = { x: e.clientX, y: e.clientY };
+      return;
+    }
+    const a = alvo(e);
+    sobOMouse = a?.tile ?? null;
+    if (a !== null) o.entrada.aoArrastar(a.tile, a.ponto);
+  }, ouvir);
+  canvas.addEventListener('pointerup', (e) => {
+    ponteiro = { clientX: e.clientX, clientY: e.clientY };
+    if (arrastoDaCamera !== null) { arrastoDaCamera = null; reverPonteiro(); return; }
+    const a = alvo(e);
+    if (a === null) { largarPonteiro(); return; }
+    if (e.button === 2) o.entrada.aoSoltarDireito(a.ponto);
+    else if (e.button === 0) o.entrada.aoSoltar(a.tile, a.ponto);
+  }, ouvir);
+  canvas.addEventListener('pointerleave', largarPonteiro, ouvir);
+  canvas.addEventListener('pointercancel', largarPonteiro, ouvir);
+  window.addEventListener('blur', largarPonteiro, ouvir);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) largarPonteiro(); }, ouvir);
+  canvas.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    ponteiro = { clientX: e.clientX, clientY: e.clientY };
+    posicionarCamera(aproximar(vista, local(e), vista.pxPorCelula * (e.deltaY < 0 ? ZOOM_POR_ENTALHE : 1 / ZOOM_POR_ENTALHE), chao.em, chao.faixa));
+    reverPonteiro();
+  }, { passive: false, ...ouvir });
+
+  /** O pixel onde aparece o ponto do chao, ja com a altura do relevo. */
+  const noChao = (x: number, z: number): PontoDaTela => projetar(vista, x, chao.em(x, z), z);
+  /** Os pes de cada unidade autorizada, na tela. */
+  function pesNaTela(): { id: string; pe: PontoDaTela }[] {
+    if (estado === null) return [];
+    const lista: { id: string; pe: PontoDaTela }[] = [];
+    for (const id of estado.unidades.ordem) {
+      const u = estado.unidades.porId[id];
+      if (u === undefined || !o.visao.unidade(id)) continue;
+      const q = posicaoDaUnidade(estado, u);
+      lista.push({ id, pe: noChao(q.gx + 0.5, q.gy + 0.5) });
+    }
+    return lista;
+  }
+  function desenharCaixa(caixa: Mao['caixa']): void {
+    caixaNaTela.hidden = caixa === null;
+    if (caixa === null) return;
+    const a = noChao(caixa.a.x / PX, caixa.a.y / PX);
+    const b = noChao(caixa.b.x / PX, caixa.b.y / PX);
+    Object.assign(caixaNaTela.style, {
+      marginLeft: `${Math.min(a.x, b.x)}px`, marginTop: `${Math.min(a.y, b.y)}px`,
+      width: `${Math.abs(a.x - b.x)}px`, height: `${Math.abs(a.y - b.y)}px`,
+    });
+  }
+  const altoNaTela = (): number => CORPO.altura * Math.cos((vista.inclinacao * Math.PI) / 180) * vista.pxPorCelula;
+
+  function quadro(agora: number): void {
+    if (descartado) return;
+    const comeco = performance.now();
+    const passou = anterior === 0 ? 0 : Math.min(agora - anterior, 100);
+    anterior = agora;
+    const andar = o.navegacao.avancar(passou);
+    if (andar.dx !== 0 || andar.dy !== 0) {
+      // a tecla anda em celulas por segundo na abertura; perto anda menos chao, longe anda mais
+      const fator = PX_POR_CELULA.inicial / vista.pxPorCelula / PX;
+      posicionarCamera({ ...vista, x: vista.x + andar.dx * fator, z: vista.z + andar.dy * fator });
+      reverPonteiro();
+    }
+    const mao: Mao = {
+      ferramenta: o.ferramenta, trecho: o.entrada.trecho(), caixa: o.entrada.caixa(), celula: sobOMouse,
+      tropa: o.visao.filtrarUnidades(o.tropa()), predioAberto: o.predioAberto(), destino,
+    };
+    desenharCaixa(mao.caixa);
+    const q: Quadro = {
+      agoraMs: agora, deltaMs: passou, deltaDoJogoMs: o.laco.pausado ? 0 : passou * o.laco.velocidade, fracao: o.laco.alfa(), vista, camera, mao,
+    };
+    for (const camada of camadas) camada.desenhar(q);
+    const previa = mundo.sinais.previa;
+    if (previa === null) etiqueta.mostrar(null, 0, 0);
+    else {
+      // presa na borda de baixo do lote (ou da ultima celula do trecho), sem tapar a porta
+      const [largo, fundo] = gameData.predios.find((p) => p.id === previa.predio)?.tamanho ?? [1, 1];
+      const c = previa.celulas.at(-1)!;
+      const p = noChao(c.gx + largo! / 2, c.gy + fundo! + (previa.predio === null ? 0.15 : 0.85));
+      etiqueta.mostrar(previa, p.x, p.y);
+    }
+    renderer.info.reset();
+    renderer.render(cena, camera);
+    medidas.quadros += 1;
+    medidas.chamadas = renderer.info.render.calls;
+    medidas.triangulos = renderer.info.render.triangles;
+    medidas.cpuMs.push(performance.now() - comeco);
+    if (medidas.cpuMs.length > 7200) medidas.cpuMs.shift();
+    quadroPedido = requestAnimationFrame(quadro);
+  }
+
+  const contexto = renderer.getContext();
+  const info = contexto.getExtension('WEBGL_debug_renderer_info');
+  const palco: Palco = {
+    atualizar(novo) {
+      const antes = estado;
+      estado = novo;
+      o.visao.sincronizar(novo);
+      for (const camada of camadas) camada.sincronizar(antes, novo, o.visao);
+    },
+    reiniciar() {
+      estado = null;
+      destino = null;
+      largarPonteiro();
+      o.visao.reiniciar();
+      for (const camada of camadas) camada.reiniciar();
+    },
+    registrar(camada) {
+      camadas.add(camada);
+      if (estado !== null) camada.sincronizar(null, estado, o.visao);
+      return () => { if (camadas.delete(camada)) camada.descartar(); };
+    },
+    unidadesNoPonto(p) {
+      const mira = noChao(p.x / PX, p.y / PX);
+      const alto = altoNaTela();
+      const meio = Math.max(MIRA_MINIMA_PX, CORPO.meio * vista.pxPorCelula);
+      const achadas: { id: string; d: number }[] = [];
+      for (const { id, pe } of pesNaTela()) {
+        const dx = Math.abs(mira.x - pe.x);
+        const dy = mira.y - (pe.y - alto / 2);
+        if (dx <= meio && Math.abs(dy) <= alto / 2 + 4) achadas.push({ id, d: dx * dx + dy * dy });
+      }
+      return achadas.sort((a, b) => a.d - b.d).map((a) => a.id);
+    },
+    unidadesNaCaixa(a, b) {
+      const p = noChao(a.x / PX, a.y / PX);
+      const q = noChao(b.x / PX, b.y / PX);
+      const [x0, x1] = [Math.min(p.x, q.x), Math.max(p.x, q.x)];
+      const [y0, y1] = [Math.min(p.y, q.y), Math.max(p.y, q.y)];
+      const meio = altoNaTela() / 2;
+      return pesNaTela().filter(({ pe }) => pe.x >= x0 && pe.x <= x1 && pe.y - meio >= y0 && pe.y - meio <= y1).map(({ id }) => id);
+    },
+    vistaDaCamera() {
+      const r = retanguloVisto(vista);
+      return { x: r.x0 * PX, y: r.z0 * PX, width: (r.x1 - r.x0) * PX, height: (r.z1 - r.z0) * PX };
+    },
+    centrarEm(tile) { posicionarCamera({ ...vista, x: tile.gx + 0.5, z: tile.gy + 0.5 }); reverPonteiro(); },
+    definirZoom(px) { posicionarCamera({ ...vista, pxPorCelula: Math.min(PX_POR_CELULA.max, Math.max(PX_POR_CELULA.min, px)) }); },
+    marcarDestino(tile) { destino = { gx: tile.gx, gy: tile.gy, desdeMs: performance.now() }; },
+    apagarDestino() { destino = null; },
+    get destino() { return destino; },
+    desenhista: renderer,
+    get vista() { return vista; },
+    get celulaSobOMouse() { return sobOMouse; },
+    telaDaCelula(tile) {
+      const r = canvas.getBoundingClientRect();
+      const p = noChao(tile.gx + 0.5, tile.gy + 0.5);
+      return { x: p.x + r.left, y: p.y + r.top };
+    },
+    celulaNaTela(x, y) { return alvo({ clientX: x, clientY: y })?.tile ?? null; },
+    mundo,
+    medidas,
+    gpu: info === null ? 'desconhecida' : String(contexto.getParameter(info.UNMASKED_RENDERER_WEBGL)),
+    descartar() {
+      descartado = true;
+      cancelAnimationFrame(quadroPedido);
+      controle.abort();
+      observador.disconnect();
+      for (const camada of camadas) camada.descartar();
+      camadas.clear();
+      renderer.dispose();
+      moldura.remove();
+    },
+  };
+  palco.registrar(mundo);
+  palco.registrar(criarProvisorio(cena, mundo));
+  quadroPedido = requestAnimationFrame(quadro);
+  return palco;
+}

@@ -1,0 +1,173 @@
+// As placas sobre as casas paradas e a gente com fome: um papel com o desenho da mercadoria. Tamanho fixo na tela, para se
+// ler com o mapa todo afastado. O desenho diz a causa sozinho: apagado e riscado = falta; empilhado = nao cabe mais.
+import { CanvasTexture, DynamicDrawUsage, InstancedBufferAttribute, InstancedBufferGeometry, Mesh, PlaneGeometry, ShaderMaterial, SRGBColorSpace } from 'three';
+import type { IUniform, Scene } from 'three';
+import { gameData } from '../../../sim/data';
+import { emAlertaDeFome } from '../../../sim/condicao';
+import type { GameState } from '../../../sim/state';
+import type { Acervo } from '../acervo';
+import type { CamadaDeGente } from '../gente/camada';
+import type { Ambiente } from '../materia/ambiente';
+import { GLSL_AMBIENTE } from '../materia/ambiente';
+import type { Alturas } from '../mundo/alturas';
+import type { Quadro } from '../nucleo/camada';
+import type { CamadaDePredios } from '../predios/camada';
+
+const CELULA = 96;
+const COLUNAS = 8;
+const TETO = 256;
+/** Passos parado antes de a placa subir: a espera curta entre duas entregas nao pisca. */
+const PACIENCIA = 25;
+
+export type Placa = string;
+/** O nome de cada desenho do quadro de placas, na ordem em que ele e pintado. */
+export const PLACAS: readonly Placa[] = ['pausado', 'sem-gente', 'fome', ...gameData.economia.mercadorias.flatMap((m) => [`falta:${m}`, `cheia:${m}`])];
+const INDICE = new Map(PLACAS.map((n, i) => [n, i]));
+
+/** A placa de um predio parado, ou `null`. `falta` e o insumo que esta em falta; `cheia`, o produto que nao cabe. */
+export function placaDaCausa(causa: string | null, falta: string | null, cheia: string | null): Placa | null {
+  if (causa === 'pausado' || causa === 'sem-gente') return causa;
+  if (causa === 'sem-insumo') return falta === null ? null : `falta:${falta}`;
+  if (causa === 'saida-cheia') return cheia === null ? null : `cheia:${cheia}`;
+  return null;
+}
+
+export function pintarPlacas(imagens: ReadonlyMap<string, CanvasImageSource>): HTMLCanvasElement {
+  const papel = document.createElement('canvas');
+  papel.width = CELULA * COLUNAS; papel.height = CELULA * Math.ceil(PLACAS.length / COLUNAS);
+  const c = papel.getContext('2d')!;
+  PLACAS.forEach((nome, i) => {
+    c.save();
+    c.translate((i % COLUNAS) * CELULA, Math.floor(i / COLUNAS) * CELULA);
+    const [tipo, mercadoria] = nome.split(':') as [string, string | undefined];
+    const grave = tipo !== 'pausado' && tipo !== 'cheia';
+    c.beginPath(); c.roundRect(9, 6, 78, 68, 9); c.moveTo(38, 74); c.lineTo(48, 90); c.lineTo(58, 74);
+    c.lineWidth = 7; c.strokeStyle = '#24150c'; c.stroke();
+    c.fillStyle = '#f1dfb9'; c.fill();
+    c.beginPath(); c.roundRect(12.5, 9.5, 71, 61, 6); c.lineWidth = 3.5; c.strokeStyle = grave ? '#c4432f' : '#c98a2b'; c.stroke();
+    const imagem = mercadoria === undefined ? undefined : imagens.get(mercadoria);
+    if (tipo === 'falta' && imagem !== undefined) {
+      c.globalAlpha = 0.62; c.drawImage(imagem, 20, 11, 56, 56); c.globalAlpha = 1;
+      c.lineCap = 'round'; c.beginPath(); c.moveTo(24, 62); c.lineTo(72, 18);
+      c.lineWidth = 11; c.strokeStyle = '#f1dfb9'; c.stroke(); c.lineWidth = 6; c.strokeStyle = '#c4432f'; c.stroke();
+    } else if (tipo === 'cheia' && imagem !== undefined) {
+      c.drawImage(imagem, 15, 26, 40, 40); c.drawImage(imagem, 41, 26, 40, 40); c.drawImage(imagem, 28, 8, 40, 40);
+    } else if (tipo === 'pausado') {
+      c.fillStyle = '#7a4a1c'; c.fillRect(31, 22, 12, 36); c.fillRect(53, 22, 12, 36);
+    } else if (tipo === 'fome') {
+      // prato vazio e colher
+      c.lineWidth = 5; c.strokeStyle = '#7a4a1c'; c.beginPath(); c.ellipse(42, 42, 20, 17, 0, 0, 7); c.stroke();
+      c.lineWidth = 3; c.beginPath(); c.ellipse(42, 42, 11, 9, 0, 0, 7); c.stroke();
+      c.lineWidth = 5; c.beginPath(); c.moveTo(71, 34); c.lineTo(71, 60); c.stroke(); c.fillStyle = '#7a4a1c'; c.beginPath(); c.ellipse(71, 26, 6, 9, 0, 0, 7); c.fill();
+    } else {
+      // o chapeu sem ninguem embaixo
+      c.fillStyle = '#d9b45c'; c.strokeStyle = '#7a4a1c'; c.lineWidth = 3;
+      c.beginPath(); c.ellipse(48, 45, 28, 9, 0, 0, 7); c.fill(); c.stroke();
+      c.beginPath(); c.moveTo(33, 43); c.quadraticCurveTo(35, 19, 48, 19); c.quadraticCurveTo(61, 19, 63, 43); c.closePath(); c.fill(); c.stroke();
+      c.setLineDash([4, 5]); c.beginPath(); c.arc(48, 62, 16, Math.PI * 1.12, Math.PI * 1.88, true); c.stroke(); c.setLineDash([]);
+    }
+    c.restore();
+  });
+  return papel;
+}
+
+const VERTICE = /* glsl */`
+${GLSL_AMBIENTE}
+attribute vec4 iDe; attribute vec4 iPara;
+uniform float uFracao; uniform float uPx; uniform vec2 uGrade;
+varying vec2 vU; varying float vForca;
+void main() {
+  vec3 p = mix(iDe.xyz, iPara.xyz, uFracao);
+  vMundo = p; vForca = iPara.w;
+  float n = floor(iDe.w); float lado = fract(iDe.w) > 0.25 ? 0.62 : 1.0;
+  vec2 q = position.xy * 0.5 + 0.5;
+  vU = (vec2(mod(n, uGrade.x), floor(n / uGrade.x)) + vec2(q.x, 1.0 - q.y)) / uGrade; vU.y = 1.0 - vU.y;
+  vec4 v = viewMatrix * vec4(p, 1.0);
+  // o bico da placa pousa no ponto; o corpo cresce para cima
+  v.xy += vec2(position.x * 0.5, q.y - 0.06) * uPx * lado;
+  gl_Position = projectionMatrix * v;
+}`;
+const FRAGMENTO = /* glsl */`
+${GLSL_AMBIENTE}
+uniform sampler2D uPlacas; varying vec2 vU; varying float vForca;
+void main() {
+  vec4 c = texture2D(uPlacas, vU);
+  if (c.a * vForca < 0.02) discard;
+  gl_FragColor = vec4(c.rgb, c.a * vForca);
+  #include <colorspace_fragment>
+}`;
+
+export interface CamadaDePlacas {
+  /** O que esta escrito sobre cada predio agora. */
+  readonly noAlto: ReadonlyMap<string, Placa>;
+  sincronizar(estado: GameState, lado: number): void;
+  desenhar(q: Quadro): void;
+  reiniciar(): void;
+  descartar(): void;
+}
+
+export function criarPlacas(cena: Scene, a: Ambiente, fracao: IUniform<number>, acervo: Acervo, alturas: Alturas, predios: CamadaDePredios, gente: CamadaDeGente): CamadaDePlacas {
+  const textura = new CanvasTexture(pintarPlacas(acervo.icones));
+  textura.colorSpace = SRGBColorSpace; textura.anisotropy = 4;
+  const plano = new PlaneGeometry(2, 2);
+  const g = new InstancedBufferGeometry();
+  g.setIndex(plano.index); g.setAttribute('position', plano.attributes['position']!);
+  const de = new InstancedBufferAttribute(new Float32Array(TETO * 4), 4); const para = new InstancedBufferAttribute(new Float32Array(TETO * 4), 4);
+  for (const at of [de, para]) at.setUsage(DynamicDrawUsage);
+  g.setAttribute('iDe', de); g.setAttribute('iPara', para);
+  const uPx: IUniform<number> = { value: 1 };
+  const m = new ShaderMaterial({ vertexShader: VERTICE, fragmentShader: FRAGMENTO, transparent: true, depthTest: false, depthWrite: false,
+    uniforms: { ...a, uFracao: fracao, uPx, uPlacas: { value: textura }, uGrade: { value: { x: COLUNAS, y: Math.ceil(PLACAS.length / COLUNAS) } } } });
+  const malha = new Mesh(g, m);
+  malha.frustumCulled = false; malha.matrixAutoUpdate = false; malha.renderOrder = 20; malha.visible = false;
+  cena.add(malha);
+  const altos = new Map<string, number>();
+  for (const [id, modelo] of acervo.predios) { modelo.niveis[0]!.computeBoundingBox(); altos.set(id, Math.min(2.1, modelo.niveis[0]!.boundingBox!.max.y)); }
+  const espera = new Map<string, number>();
+  const noAlto = new Map<string, Placa>();
+  let famintos: string[] = [];
+  let ladoLocal = 0;
+  return {
+    noAlto,
+    sincronizar(estado, lado) {
+      ladoLocal = lado;
+      noAlto.clear();
+      for (const v of predios.naTela.values()) {
+        const placa = v.lado === lado ? placaDaCausa(v.causa, v.falta, v.cheia) : null;
+        const n = placa === null ? 0 : (espera.get(v.id) ?? 0) + 1;
+        espera.set(v.id, n);
+        if (placa !== null && (n > PACIENCIA || v.causa === 'pausado')) noAlto.set(v.id, placa);
+      }
+      famintos = [];
+      for (const c of gente.vivos.values()) { const u = c.lado === lado ? estado.unidades.porId[c.id] : undefined; if (u !== undefined && emAlertaDeFome(u)) famintos.push(c.id); }
+    },
+    desenhar(q) {
+      const px = q.vista.pxPorCelula;
+      uPx.value = Math.max(34, Math.min(54, px * 0.62)) / px;
+      let n = 0;
+      const por = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number, qual: string, pequena: boolean): void => {
+        if (n >= TETO) return;
+        const i = n * 4; n += 1;
+        de.array[i] = x0; de.array[i + 1] = y0; de.array[i + 2] = z0; de.array[i + 3] = (INDICE.get(qual) ?? 0) + (pequena ? 0.5 : 0);
+        para.array[i] = x1; para.array[i + 1] = y1; para.array[i + 2] = z1; para.array[i + 3] = 1;
+      };
+      const sobe = Math.sin(q.agoraMs / 420) * 0.03;
+      for (const [id, placa] of noAlto) {
+        const v = predios.naTela.get(id);
+        if (v === undefined) continue;
+        const y = alturas.em(v.cx, v.cz) + (altos.get(v.tipo) ?? 1.6) * 0.9 + sobe;
+        por(v.cx, y, v.cz, v.cx, y, v.cz, placa, false);
+      }
+      for (const id of famintos) {
+        const c = gente.vivos.get(id);
+        if (c === undefined || c.lado !== ladoLocal) continue;
+        const alto = c.familia === 'montado' ? 1.55 : 1.05;
+        por(c.x0, alturas.em(c.x0, c.z0) + alto, c.z0, c.x1, alturas.em(c.x1, c.z1) + alto, c.z1, 'fome', true);
+      }
+      malha.visible = n > 0; g.instanceCount = n;
+      if (n > 0) for (const at of [de, para]) { at.clearUpdateRanges(); at.addUpdateRange(0, n * 4); at.needsUpdate = true; }
+    },
+    reiniciar() { espera.clear(); noAlto.clear(); famintos = []; malha.visible = false; },
+    descartar() { malha.removeFromParent(); g.dispose(); m.dispose(); textura.dispose(); plano.dispose(); },
+  };
+}

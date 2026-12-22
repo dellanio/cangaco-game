@@ -1,0 +1,77 @@
+// A familia "gente": corpo com ossos, animado na placa. A mesma conta serve a carga nas costas, que e uma peca presa num osso.
+import { GLSL_NORMAL_DA_CAMADA } from '../materia/material';
+import type { Trechos } from '../materia/material';
+
+/** Bits de `iPeso.z`: o que esta a vista nesta pessoa agora. */
+export const MOSTRA = { ferramenta: 1, projetil: 2 } as const;
+
+/**
+ * `iDe` e `iPara`: x, z e giro no comeco e no fim do passo da simulacao; o quarto numero e o acaso da pessoa e o tamanho.
+ * `iClipe` e `iMescla`: linha, quadros (negativo: nao da a volta), fase no comeco e no fim do passo. `iPeso`: quanto vale o
+ * primeiro clipe no comeco e no fim, o que esta a mostra e quanto afundou. `iTinta`: bando e o clarao do golpe.
+ */
+export const ATRIBUTOS_DA_GENTE = { iDe: 4, iPara: 4, iClipe: 4, iMescla: 4, iPeso: 4, iTinta: 4 } as const;
+
+export function trechosDaGente(carga: boolean): Trechos {
+  return {
+    vertice: /* glsl */`
+attribute vec4 aTom; attribute vec4 aDados; attribute vec2 aMarca; ${carga ? 'uniform vec4 uPivoDaCarga; uniform float uOssoDaCarga;' : 'attribute vec3 aOssos;'}
+attribute vec4 iDe; attribute vec4 iPara; attribute vec4 iClipe; attribute vec4 iMescla; attribute vec4 iPeso; attribute vec4 iTinta;
+uniform highp sampler2D uPoses; uniform float uFracao;
+varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4 vTinta; varying float vPano;
+vec4 fileira(int linha, int osso, int k) { return texelFetch(uPoses, ivec2(osso * 3 + k, linha), 0); }
+mat3x4 ossoNoClipe(vec4 c, int osso) {
+  float n = abs(c.y); float fase = mix(c.z, c.w, uFracao);
+  float f = (c.y > 0.0 ? fract(fase) : clamp(fase, 0.0, 1.0)) * n;
+  float i = min(floor(f), n - 1.0); float t = f - i; int a = int(c.x + i + 0.5);
+  mat3x4 p = mat3x4(fileira(a, osso, 0), fileira(a, osso, 1), fileira(a, osso, 2));
+  mat3x4 q = mat3x4(fileira(a + 1, osso, 0), fileira(a + 1, osso, 1), fileira(a + 1, osso, 2));
+  return p * (1.0 - t) + q * t;
+}
+mat3x4 ossoAgora(int osso) {
+  float k = mix(iPeso.x, iPeso.y, uFracao);
+  mat3x4 m = ossoNoClipe(iClipe, osso);
+  return k >= 0.999 ? m : m * k + ossoNoClipe(iMescla, osso) * (1.0 - k);
+}
+`,
+    posicao: /* glsl */`
+  ${carga ? 'vec3 q = position * uPivoDaCarga.w + uPivoDaCarga.xyz; mat3x4 m = ossoAgora(int(uOssoDaCarga + 0.5));' : `
+  vec3 q = position;
+  mat3x4 m = ossoAgora(int(aOssos.x + 0.5));
+  if (aOssos.z < 0.999) m = m * aOssos.z + ossoAgora(int(aOssos.y + 0.5)) * (1.0 - aOssos.z);`}
+  vec3 p = (vec4(q, 1.0) * m) * iPara.w; vec3 n = normalize(vec4(normal, 0.0) * m);
+  float giroDele = mix(iDe.z, iPara.z, uFracao); float cg = cos(giroDele); float sg = sin(giroDele);
+  mat3 giro = mat3(cg, 0.0, -sg, 0.0, 1.0, 0.0, sg, 0.0, cg);
+  vec2 pe = mix(iDe.xy, iPara.xy, uFracao);
+  lugar = giro * p + vec3(pe.x, alturaDoChao(pe) - iPeso.w, pe.y);
+  virado = giro * n;
+  ${carga ? '' : `int grupo = int(aDados.y + 0.5); int mostra = int(iPeso.z + 0.5);
+  if (grupo > 0 && (mostra & grupo) == 0) lugar = vec3(0.0, -900.0, 0.0);`}
+`,
+    varyings: /* glsl */`
+  vUvDaCamada = uv; vCamada = aDados.x; vTinta = iTinta; vPano = aMarca.y; vTom = aTom;
+  ${carga ? '' : `
+  float quem = iDe.w;
+  if (aMarca.x > 0.5 && aMarca.x < 1.5) vTom.rgb *= mix(vec3(0.50, 0.44, 0.40), vec3(1.22, 1.20, 1.18), fract(quem * 7.31));
+  else if (aMarca.x > 1.5) { float t = fract(quem * (aMarca.x < 2.5 ? 13.7 : 23.3)); vTom.rgb *= mix(vec3(0.80, 0.78, 0.76), vec3(1.16, 1.12, 1.02), t); }`}
+`,
+    fragmento: /* glsl */`
+varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4 vTinta; varying float vPano;
+${GLSL_NORMAL_DA_CAMADA}
+`,
+    superficie: /* glsl */`
+  float cam = floor(vCamada + 0.5);
+  vec3 foto = texture(uCor, vec3(vUvDaCamada, cam)).rgb;
+  vec3 rel = texture(uRelevo, vec3(vUvDaCamada, cam)).rgb;
+  ${carga ? 'bool neutra = cam == 17.0 || cam == 14.0; cor = foto * vTom.rgb * (neutra ? 4.0 : 2.0);' : `
+  // o tom do vertice e a cor; a foto so entra com o que varia em volta da media dela
+  vec3 media = textureLod(uCor, vec3(0.5, 0.5, cam), 12.0).rgb;
+  float trama = clamp(dot(foto, vec3(1.0)) / max(0.02, dot(media, vec3(1.0))), 0.35, 1.9);
+  cor = mix(vTom.rgb * 2.0, vTinta.rgb * 1.05, vPano) * mix(1.0, trama, 0.75);`}
+  aspero = clamp(rel.b, 0.45, 1.0); metal = cam == 15.0 ? 0.5 : 0.0; oclusao = vTom.a;
+  normal = inclinar(normal, vUvDaCamada, rel, 0.5);
+  cor *= 1.0 - 0.16 * uMolhado;
+`,
+    depois: 'saida = mix(saida, vec3(1.0, 0.82, 0.62), vTinta.a * 0.55);',
+  };
+}
