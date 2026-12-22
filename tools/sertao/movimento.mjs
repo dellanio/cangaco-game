@@ -47,7 +47,7 @@ try {
       if (reg.niveis.at(-1)?.nivel !== gente.nivel) reg.niveis.push({ t, nivel: gente.nivel, px: Number(palco.vista.pxPorCelula.toFixed(1)) });
       const novo = j.estado().tick;
       if (novo !== tick) {
-        reg.passosPulados = Math.max(reg.passosPulados, novo - tick); 
+        reg.passosPulados = Math.max(reg.passosPulados, novo - tick);
         for (const [c, idade] of [...[...gente.vivos.values()].map((c) => [c, null]), ...gente.mortos.map((m) => [m.corpo, m.idade])]) {
           const a = antes.get(c);
           if (aVista(c)) {

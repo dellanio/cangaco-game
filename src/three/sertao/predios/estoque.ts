@@ -14,10 +14,10 @@ import type { PredioNaTela } from './camada';
 
 /** Largura que uma pilha pode ocupar diante da casa, em celulas. */
 const LARGO_DA_PILHA = 0.36;
-const BICHOS: ReadonlySet<string> = new Set(['pigs', 'horses']);
+export const BICHOS: ReadonlySet<string> = new Set(['pigs', 'horses']);
 const VAGAS_DO_ARMAZEM = 4;
 /** No jirau do armazem cabem quatro pilhas lado a lado se cada uma encolher um pouco. */
-const NO_ARMAZEM = 0.74;
+export const NO_ARMAZEM = 0.74;
 const CONTEXTO = {
   mercadorias: gameData.economia.mercadorias,
   receitas: Object.fromEntries(Object.entries(gameData.producao.receitas).flatMap(([id, r]) => (r === undefined ? [] : [[id, {
@@ -26,6 +26,9 @@ const CONTEXTO = {
   materiaisDaObra: {}, idDoArmazem: ID_DO_ARMAZEM, idDaBodega: ID_DA_BODEGA, comidas: gameData.economia.grupos.comida,
 } as const;
 const CUSTOS = new Map(gameData.predios.map((p) => [p.id, custoDoPredio(p)]));
+
+/** Quantas pecas lado a lado cabem na largura de uma pilha. Bicho anda aos pares. */
+export const porFileira = (largoDaPeca: number, bicho: boolean): number => (bicho ? 2 : Math.max(1, Math.round(LARGO_DA_PILHA / Math.max(0.05, largoDaPeca))));
 
 export interface Pilha { readonly mercadoria: string; readonly n: number; readonly onde: string }
 
@@ -104,12 +107,12 @@ export function criarEstoque(familia: FamiliaDePecas, acervo: Acervo, alturas: A
         const bicho = BICHOS.has(p.mercadoria);
         const n = bicho ? Math.min(2, p.n) : p.n;
         const t = v.tipo === ID_DO_ARMAZEM ? NO_ARMAZEM : 1;
-        const porFileira = bicho ? 2 : Math.max(1, Math.round(LARGO_DA_PILHA / Math.max(0.05, m.largo * t)));
+        const fileira = porFileira(m.largo * t, bicho);
         if (c.y < 0.1) chao.push(x, z);
         for (let i = 0; i < n; i += 1) {
-          const camada = Math.floor(i / porFileira);
-          const nesta = Math.min(porFileira, n - camada * porFileira);
-          const u = (i % porFileira) - (nesta - 1) / 2;
+          const camada = Math.floor(i / fileira);
+          const nesta = Math.min(fileira, n - camada * fileira);
+          const u = (i % fileira) - (nesta - 1) / 2;
           const s = acasoDe(`${v.id}${p.onde}${i}`);
           familia.por(peca, x + u * m.largo * t * 1.04, y + (bicho ? 0 : camada * m.alto * t * 0.88), z + (s - 0.5) * 0.05, bicho ? 0.2 : (s - 0.5) * 0.3, 1, 0, 0, t, 1, 1, 1, 0);
         }

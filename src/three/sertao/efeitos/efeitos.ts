@@ -14,6 +14,8 @@ import { JEITO, Particulas } from './particulas';
 
 /** Segundos de jogo entre dois bafos da mesma chamine. */
 const BAFO = 0.34;
+/** Passos em que o entulho ainda fumega. */
+const FUMEGA = 260;
 const COR = { fumaca: [0.62, 0.57, 0.51], fuligem: [0.10, 0.085, 0.075], poeira: [0.55, 0.40, 0.26], lasca: [0.42, 0.26, 0.13], sangue: [0.30, 0.03, 0.02], fogo: [1.0, 0.36, 0.06], brasa: [1.0, 0.62, 0.20], aco: [1.0, 0.93, 0.74], luz: [0.88, 0.95, 1.0], polvora: [0.80, 0.77, 0.72] } as const;
 
 export interface Efeitos {
@@ -32,7 +34,7 @@ export function criarEfeitos(cena: Scene, a: Ambiente, acervo: Acervo, alturas: 
   const p = new Particulas(cena, a);
   const relogio = new Map<string, number>();
   /** Onde cada casa estava no passo anterior: a que caiu ja saiu do estado quando o aviso chega. */
-  const casas = new Map<string, { readonly x: number; readonly z: number }>();
+  const casas = new Map<string, { readonly x: number; readonly z: number; readonly lado: number }>();
   const s = (m: number): number => (p.acaso() - 0.5) * 2 * m;
   const agora = (): number => a.uTempo.value;
   function poeira(x: number, z: number, quantas: number, raio: number, forca: number): void {
@@ -76,12 +78,12 @@ export function criarEfeitos(cena: Scene, a: Ambiente, acervo: Acervo, alturas: 
       for (const e of estado.events) {
         if (e.type === 'building-demolished') {
           const v = casas.get(e.predio);
-          if (v !== undefined && visao.vejo(v.x, v.z)) for (let i = 0; i < 12; i += 1) poeira(v.x + s(1.2), v.z + s(0.9), 3, 0.5, 0.75);
+          if (v !== undefined && (v.lado === visao.lado || visao.vejo(v.x, v.z))) for (let i = 0; i < 12; i += 1) poeira(v.x + s(1.2), v.z + s(0.9), 3, 0.5, 0.75);
         }
       }
       for (const g of golpes) { contas[g.tipo] += 1; if (g.amigo) contas.amigo += 1; golpear(g); }
       casas.clear();
-      for (const v of predios.naTela.values()) casas.set(v.id, { x: v.cx, z: v.cz });
+      for (const v of predios.naTela.values()) casas.set(v.id, { x: v.cx, z: v.cz, lado: v.lado });
       // marca de martelo e casco, no ritmo da regra e nao do quadro
       for (const c of gente.vivos.values()) {
         const corre = c.nome.endsWith('.correr') || c.nome.endsWith('.marchar');
@@ -98,7 +100,7 @@ export function criarEfeitos(cena: Scene, a: Ambiente, acervo: Acervo, alturas: 
       const dt = q.deltaDoJogoMs / 1000;
       if (dt > 0) for (const v of predios.naTela.values()) {
         const ancora = acervo.predios.get(v.tipo)?.ancoras['fumaca'];
-        const queima = v.dano >= 0.5 && v.dano < 0.98;
+        const queima = v.estado === 'em-chamas';
         if ((!v.anda || ancora === undefined) && !queima) continue;
         const t = (relogio.get(v.id) ?? p.acaso() * BAFO) - dt;
         if (t > 0) { relogio.set(v.id, t); continue; }
@@ -111,6 +113,13 @@ export function criarEfeitos(cena: Scene, a: Ambiente, acervo: Acervo, alturas: 
         } else if (ancora !== undefined) {
           p.nascer(agora(), JEITO.bafo, v.cx + ancora.x + s(0.03), y + ancora.y, v.cz + ancora.z + s(0.03), s(0.04), 0.46 + p.acaso() * 0.12, 0, 3.2 + p.acaso(), 0.09, 0.46, ...COR.fumaca, 0.58);
         }
+      }
+      if (dt > 0) for (const r of predios.ruinas) {
+        if (r.idade > FUMEGA) { relogio.delete(r.id); continue; }
+        const t = (relogio.get(r.id) ?? 0) - dt;
+        if (t > 0) { relogio.set(r.id, t); continue; }
+        relogio.set(r.id, 0.4 + p.acaso() * 0.4);
+        p.nascer(agora(), JEITO.bafo, r.cx + s((r.lote.x1 - r.lote.x0) * 0.3), alturas.em(r.cx, r.cz) + 0.2, r.cz + s((r.lote.z1 - r.lote.z0) * 0.25), s(0.05), 0.5, 0, 3, 0.12, 0.6, ...COR.fuligem, 0.4 * (1 - r.idade / FUMEGA));
       }
       p.enviar(agora());
     },
