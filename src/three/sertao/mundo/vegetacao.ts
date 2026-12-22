@@ -85,8 +85,6 @@ export function criarVegetacao(cena: Scene, a: Ambiente, acervo: Acervo, alturas
     d[i] = x; d[i + 1] = y; d[i + 2] = z; d[i + 3] = giro; d[i + 4] = 1; d[i + 5] = 0; d[i + 6] = 0; d[i + 7] = escala; d[i + 8] = r; d[i + 9] = g; d[i + 10] = b; d[i + 11] = extra;
     l.n += 1;
   }
-  /** O que o lado local viu por ultimo em cada celula. */
-  const lembrados = new Map<string, RecursoNoTile>();
   const rocado = new Set<string>();
   const vivos = new Set<string>();
   const celulas = new Map<string, readonly [number, number]>();
@@ -95,9 +93,7 @@ export function criarVegetacao(cena: Scene, a: Ambiente, acervo: Acervo, alturas
     if (c === undefined) { const [x, z] = chave.split(',').map(Number) as [number, number]; c = [x, z]; celulas.set(chave, c); }
     return c;
   };
-  let lidos: GameState['recursos'] | null = null;
-  let planejados: GameState['camposPlanejados'] | null = null;
-  let geracao = -1;
+  let versao = -1;
   let tickLido = -1;
   let sujo = true;
   let [c0, l0, c1, l1] = [0, 0, -1, -1];
@@ -201,21 +197,13 @@ export function criarVegetacao(cena: Scene, a: Ambiente, acervo: Acervo, alturas
     rocado,
     sincronizar(estado, visao) {
       const { tick } = estado;
-      const mudouOMundo = estado.recursos !== lidos || visao.geracao !== geracao || estado.camposPlanejados !== planejados;
       // a planta cresce sozinha: rever o estagio uma vez por segundo basta
-      if (!mudouOMundo && tick - tickLido < 10 && tick >= tickLido) return;
-      lidos = estado.recursos; geracao = visao.geracao; planejados = estado.camposPlanejados; tickLido = tick;
-      if (mudouOMundo) {
-        for (const chave of Object.keys(estado.recursos)) {
-          const [gx, gz] = ler(chave);
-          if (visao.vejo(gx, gz) || (visao.conheco(gx, gz) && !lembrados.has(chave))) lembrados.set(chave, estado.recursos[chave]!);
-        }
-        for (const chave of [...lembrados.keys()]) if (!(chave in estado.recursos)) { const [gx, gz] = ler(chave); if (visao.vejo(gx, gz)) lembrados.delete(chave); }
-      }
+      if (visao.versaoDosRecursos === versao && tick - tickLido < 10 && tick >= tickLido) return;
+      versao = visao.versaoDosRecursos; tickLido = tick;
       rocado.clear();
       const mexer = (numero: number): void => { canteiroEm(numero).sujo = true; sujo = true; };
       vivos.clear();
-      for (const [chave, r] of lembrados) {
+      for (const [chave, r] of visao.recursos) {
         const [gx, gz] = ler(chave);
         if (CULTURA[r.tipo] !== undefined) rocado.add(chave);
         const m = modeloDe(gx, gz, r, tick);
@@ -247,7 +235,7 @@ export function criarVegetacao(cena: Scene, a: Ambiente, acervo: Acervo, alturas
     },
     get refeitos() { return refeitos; },
     get fatias() { return familia.fatias; },
-    reiniciar() { lembrados.clear(); canteiros.clear(); rocado.clear(); lidos = null; planejados = null; geracao = -1; tickLido = -1; sujo = true; },
+    reiniciar() { canteiros.clear(); rocado.clear(); versao = -1; tickLido = -1; sujo = true; },
     descartar() { canteiros.clear(); familia.descartar(); },
   };
 }

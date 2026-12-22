@@ -15,7 +15,8 @@ import type { VisaoLocal } from './ponte/visao-local';
 import type { Acervo } from './acervo';
 import { criarMundo } from './mundo/mundo';
 import type { Mundo } from './mundo/mundo';
-import { montarEtiqueta } from './interface/etiqueta';
+import { montarAvisoNoChao, montarEtiqueta } from './interface/etiqueta';
+import type { RecusaNoChao } from './sinais/previa';
 import { criarProvisorio } from './provisorio';
 import { aproximar, chaoSob, dentroDoMapa, INCLINACAO_INICIAL, noPlano, projetar, PX_POR_CELULA, retanguloVisto } from './visao/camera';
 import type { PontoDaTela, Vista } from './visao/camera';
@@ -60,6 +61,9 @@ export interface Palco {
   apagarDestino(): void;
   /** A ordem saiu da mao: o sinal dela entra no proximo quadro. */
   confirmar(recibo: Omit<Recibo, 'desdeMs'>): void;
+  /** A regra disse nao: a recusa aparece em cima do lugar pedido. */
+  recusar(r: RecusaNoChao): void;
+  readonly avisoNoChao: string | null;
   readonly recibo: Recibo | null;
   readonly fileira: Mao['fileira'];
   readonly destino: Mao['destino'];
@@ -95,6 +99,7 @@ export function montarPalco(o: OpcoesDoPalco): Palco {
   canvas.style.gridArea = '1/1';
   vidro.append(caixaNaTela);
   const etiqueta = montarEtiqueta(vidro);
+  const aviso = montarAvisoNoChao(vidro);
   moldura.append(canvas, vidro);
   o.pai.append(moldura);
   const cena = new Scene();
@@ -273,6 +278,7 @@ export function montarPalco(o: OpcoesDoPalco): Palco {
       const p = noChao(c.gx + largo! / 2, c.gy + fundo! + (previa.predio === null ? 0.15 : 0.85));
       etiqueta.mostrar(previa, p.x, p.y);
     }
+    aviso.quadro(agora, noChao);
     renderer.info.reset();
     renderer.render(cena, camera);
     medidas.quadros += 1;
@@ -296,6 +302,7 @@ export function montarPalco(o: OpcoesDoPalco): Palco {
       estado = null;
       destino = null;
       recibo = null;
+      aviso.apagar();
       largarPonteiro();
       o.visao.reiniciar();
       for (const camada of camadas) camada.reiniciar();
@@ -335,6 +342,12 @@ export function montarPalco(o: OpcoesDoPalco): Palco {
     marcarDestino(tile) { destino = { gx: tile.gx, gy: tile.gy, desdeMs: performance.now() }; },
     apagarDestino() { destino = null; },
     confirmar(novo) { recibo = somarRecibo(recibo, novo, performance.now()); },
+    recusar(r) {
+      const agoraMs = performance.now();
+      aviso.avisar(r, agoraMs);
+      recibo = { tipo: 'plantar', tropa: [], alvo: null, lote: { ...r.lote, cabe: false }, desdeMs: agoraMs };
+    },
+    get avisoNoChao() { return aviso.texto; },
     get recibo() { return recibo; },
     get fileira() { return o.fileira(); },
     get destino() { return destino; },

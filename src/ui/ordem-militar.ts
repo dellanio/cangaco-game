@@ -17,6 +17,7 @@ import type { Command } from '../sim/commands';
 import type { GameData } from '../sim/data/types';
 import type { GameState } from '../sim/state';
 import { predioNoTile } from '../sim/selectors';
+import { saoInimigos } from '../sim/times';
 import { tileAndavel } from '../sim/pathfinding';
 import { tilesDaPorta } from '../sim/estradas';
 import { predioClicavel } from '../render/nevoa';
@@ -35,13 +36,13 @@ export interface OrdemDoBotaoDireito {
   readonly marcarDestino: { readonly gx: number; readonly gy: number } | null;
 }
 
-/** O primeiro id sob o ponteiro que e de OUTRO lado e tem HP; `null` se nenhum. */
+/** O primeiro id sob o ponteiro que e INIMIGO (outro lado e outro time) e tem HP; `null` se nenhum. */
 export function inimigoSobOPonteiro(
   estado: GameState, dados: GameData, lado: number, idsNoPonto: readonly string[],
 ): string | null {
   for (const id of idsNoPonto) {
     const u = estado.unidades.porId[id];
-    if (u !== undefined && u.lado !== lado && hpMaximoDoTipo(u.tipo, dados) !== null) return id;
+    if (u !== undefined && saoInimigos(estado, lado, u.lado) && hpMaximoDoTipo(u.tipo, dados) !== null) return id;
   }
   return null;
 }
@@ -84,7 +85,7 @@ export function ordemDoBotaoDireito(
   // F-TELA-NEVOA: o predio inimigo fora da vista nao e alvo — o clique no tile dele e marcha ate la
   const idDoPredio = predioClicavel(estado, predioNoTile(estado, tile.gx, tile.gy), lado);
   const predio = idDoPredio === null ? undefined : estado.predios.porId[idDoPredio];
-  if (predio !== undefined && predio.lado !== lado) {
+  if (predio !== undefined && saoInimigos(estado, lado, predio.lado)) {
     // I-COMBATE-CONVERTER: o padre nao ataca predio; ele vai junto ate o tile
     const tropa = grupo.filter((id) => estado.unidades.porId[id]?.tipo !== ID_DO_PADRE);
     const padres = grupo.filter((id) => estado.unidades.porId[id]?.tipo === ID_DO_PADRE);
