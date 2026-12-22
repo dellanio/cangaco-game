@@ -34,11 +34,11 @@ describe('K-TELA-SERTAO-PAGINA — o isolamento', () => {
     const arvore: Record<string, string> = {
       'a.ts': "import './b'; import type { X } from './so-tipo'; const n = () => import('./c');",
       'b.ts': "export { f } from 'phaser';",
-      'c.ts': "import g from './src/three/game'; const s = import.meta.glob(['./assets/sprites/**/*.png', '!./assets/sprites/x']); new URL('./public/meshy/a.glb', import.meta.url);",
+      'c.ts': "import g from './src/three/game'; const s = import.meta.glob(['./assets/sprites/**/*.png', '!./assets/sprites/x']); new URL('./public/meshy/a.glb', import.meta.url); import h from './data/maps/x.relevo.json';",
       'src/three/game.ts': '', 'so-tipo.ts': "import 'phaser';",
     };
     const v = violacoesDosImports(['a.ts'], (c) => arvore[c] ?? null);
-    expect(v.map((x) => x.motivo).sort()).toEqual(['arte 2D antiga (assets/)', 'modelo antigo (public/meshy/)', 'phaser', 'visual 3D anterior (src/three/)']);
+    expect(v.map((x) => x.motivo).sort()).toEqual(['arte 2D antiga (assets/)', 'modelo antigo (public/meshy/)', 'phaser', 'relevo do desenho antigo (data/)', 'visual 3D anterior (src/three/)']);
     expect(v.find((x) => x.motivo === 'phaser')?.corrente).toEqual(['a.ts', 'b.ts', 'node_modules/phaser']);
     const fecho = fechoDeImports(['a.ts'], (c) => arvore[c] ?? null);
     expect(fecho.has('so-tipo.ts')).toBe(false);

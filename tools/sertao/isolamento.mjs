@@ -14,6 +14,7 @@ export function motivoDaProibicao(caminho) {
   if (c.startsWith('src/three/') && !c.startsWith('src/three/sertao/')) return 'visual 3D anterior (src/three/)';
   if (/(^|\/)meshy\//.test(c) && !c.includes('sertao-novo/')) return 'modelo antigo (public/meshy/)';
   if (/(^|\/)assets\/(sprites|depuracao|base)\//.test(c)) return 'arte 2D antiga (assets/)';
+  if (/(^|\/)data\/(relevo|maps\/[^/]*\.relevo)\.json$/.test(c)) return 'relevo do desenho antigo (data/)';
   return null;
 }
 

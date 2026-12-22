@@ -141,7 +141,7 @@ export function iniciarPartida(o: OpcoesDaPartida): void {
   if (rede !== null) montarDesistir(() => { rede.desistir(); });
   const ponteDeGravacao = criarPonteDeGravacao(sessao);
   const jornal = montarJornal(configDoJornal as ConfigDoJornal, gameData.tempo.tickMs);
-  const som = montarSom(preferenciasDeSom);
+  const som = montarSom(preferenciasDeSom, visao);
   const abaDeOpcoes = document.getElementById('opcoes');
   const player = abaDeOpcoes === null || preferenciasDeSom === null ? null : montarPlayerDaTrilha(abaDeOpcoes, {
     estado: () => som.fundo.contadores().trilha,

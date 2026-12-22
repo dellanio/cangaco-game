@@ -1,7 +1,6 @@
 // O chao do sertao novo sem emenda: o que a placa recebe para pintar a margem e a planta da obra.
 import { DataUtils } from 'three';
 import { describe, expect, it } from 'vitest';
-import relevo from '../../data/maps/sertao-128.relevo.json';
 import { terrenoDeRender } from '../../src/render/mapa';
 import { gameData } from '../../src/sim/data';
 import { criarAlturas } from '../../src/three/sertao/mundo/alturas';
@@ -10,7 +9,7 @@ describe('K-ARTE-PILOTO-RECORTE o chao', () => {
   it('o barro molhado da margem se apaga antes de acabar: nenhuma mancha termina em degrau', () => {
     const { largura, altura } = gameData.mapa;
     const { codigos, tipos } = terrenoDeRender;
-    const a = criarAlturas(relevo, codigos, largura, altura, (t) => tipos.indexOf(t as (typeof tipos)[number]));
+    const a = criarAlturas(gameData.mapa.id, codigos, largura, altura, (t) => tipos.indexOf(t as (typeof tipos)[number]));
     const meia = a.textura.image.data as unknown as Uint16Array;
     const ler = (i: number, canal: number): number => DataUtils.fromHalfFloat(meia[i * 2 + canal]!);
     // o shader molha o chao ate 0,29 acima do nivel gravado; na ultima amostra com nivel a mancha ja tem de ter sumido
