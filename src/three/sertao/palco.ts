@@ -50,6 +50,8 @@ export interface Palco {
   vistaDaCamera(): { readonly x: number; readonly y: number; readonly width: number; readonly height: number };
   centrarEm(tile: { readonly gx: number; readonly gy: number }): void;
   definirZoom(pxPorCelula: number): void;
+  /** Soma tempo de jogo ao proximo quadro com o laco parado: a foto sai com a fumaca no ar e se repete igual. So para captura. */
+  tempoDeFoto(ms: number): void;
   marcarDestino(tile: { readonly gx: number; readonly gy: number }): void;
   apagarDestino(): void;
   readonly destino: Mao['destino'];
@@ -108,6 +110,7 @@ export function montarPalco(o: OpcoesDoPalco): Palco {
   let quadroPedido = 0;
   let descartado = false;
   let destino: Mao['destino'] = null;
+  let deFoto = 0;
 
   function posicionarCamera(nova: Vista): void {
     vista = dentroDoMapa(nova, mapa);
@@ -245,8 +248,9 @@ export function montarPalco(o: OpcoesDoPalco): Palco {
     };
     desenharCaixa(mao.caixa);
     const q: Quadro = {
-      agoraMs: agora, deltaMs: passou, deltaDoJogoMs: o.laco.pausado ? 0 : passou * o.laco.velocidade, fracao: o.laco.alfa(), vista, camera, mao,
+      agoraMs: agora, deltaMs: passou, deltaDoJogoMs: (o.laco.pausado ? 0 : passou * o.laco.velocidade) + deFoto, fracao: o.laco.alfa(), vista, camera, mao,
     };
+    deFoto = 0;
     for (const camada of camadas) camada.desenhar(q);
     const previa = mundo.sinais.previa;
     if (previa === null) etiqueta.mostrar(null, 0, 0);
@@ -314,6 +318,7 @@ export function montarPalco(o: OpcoesDoPalco): Palco {
     },
     centrarEm(tile) { posicionarCamera({ ...vista, x: tile.gx + 0.5, z: tile.gy + 0.5 }); reverPonteiro(); },
     definirZoom(px) { posicionarCamera({ ...vista, pxPorCelula: Math.min(PX_POR_CELULA.max, Math.max(PX_POR_CELULA.min, px)) }); },
+    tempoDeFoto(ms) { deFoto += ms; },
     marcarDestino(tile) { destino = { gx: tile.gx, gy: tile.gy, desdeMs: performance.now() }; },
     apagarDestino() { destino = null; },
     get destino() { return destino; },
