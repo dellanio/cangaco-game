@@ -2954,3 +2954,15 @@ com upstream em `origin/3d/claude-igreja`; portão de envio ligado neste reposit
     capim (agora a ponte `visao-local.ts` só aprende a rua quando alguém a vê), e as plantas saíam no nível de perto na primeira
     imagem.
   - **Divergência da proposta:** o sol está a 66° e não a 58°: a 58° a sombra das casas cobria a porta da fileira ao norte.
+- **K-ENTREGA-BASE-DE-MEDIDAS (os números do ponto de partida) — concluído.** `docs/propostas/evidencias/base-b0/` guarda testes,
+  simulação e desenho de `2af05d4a`, com as condições e as lacunas no `README.md`. Ferramentas: `tools/sertao/medir-sim.mjs` (custo
+  por passo e hashes, `--comparar`), `cenarios-sim.mjs` (os cenários) e `medir-tela.mjs` (quadro, CPU, chamadas, com a placa lida do
+  contexto WebGL).
+  - **Verificado (base vermelha em quatro pontos, antes de eu mexer no jogo):** `verify` saiu 1 por 24 testes, todos da suíte
+    transladada; `test:longo` saiu 1 pela contagem de refeições (34, mínimo 37) e por um teste de transporte só na transladada;
+    `shot:todos` saiu 1 com 31 de 110 roteiros em falha; `determinismo` saiu 0. Cada um virou item próprio.
+  - **Verificado (simulação, mediana por passo):** 1,6 ms com 120 unidades, 7,8 com 300, 31,5 com 600 e 100,2 com 1.000; batalha
+    150 × 150 com 27,6 (p95 58,4) e 300 × 300 com 169,3 (p95 318,6).
+  - **Verificado (desenho antigo, pior de duas corridas):** vila de 120 a 60 FPS na RTX e 47,9 na Radeon; 300 em marcha de ataque a
+    38,2 e 33,7; 600 a 1,3 nas duas.
+  - **Lacuna:** o caso "combate" da página antiga mediu a tropa em marcha para o ataque, e não o golpe. Não serve de prova de combate.
