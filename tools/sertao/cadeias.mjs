@@ -44,6 +44,7 @@ const { estadoNovo } = await sim.carregar('/src/escolha-da-partida.ts');
 const { ordensDaVila, lembrancaNova } = await sim.carregar('/tests/helpers/jogador-da-vila.ts');
 const { pilhasDaCasa, vagasDoArmazem } = await sim.carregar('/src/three/sertao/predios/estoque.ts');
 const { tilesDaPorta } = await sim.carregar('/src/sim/estradas.ts');
+const { salvar } = await sim.carregar('/src/sim/save.ts');
 
 const MERCADORIAS = gameData.economia.mercadorias;
 const FINAIS = new Set(Object.values(CADEIAS).flatMap((c) => c.fim));
@@ -104,8 +105,10 @@ const faltam = MERCADORIAS.filter((m) => !cumprida(m));
 const predios = s.predios.ordem.map((id) => s.predios.porId[id]);
 console.log(`Node: ${s.tick} passos, ${predios.filter((p) => p.estado === 'completo').length} casas prontas, ${entradas.length} entradas, recusas ${JSON.stringify(recusas)}`);
 console.log(`faltam: ${faltam.map((m) => `${m} (${Object.entries(provas[m]).filter(([, v]) => v === null).map(([k]) => k).join(' ')})`).join(', ') || 'nenhuma'}`);
+// a vila do fim, num save: e a cena da vila viva em `desempenho.mjs`
+const guardarVila = (onde) => { mkdirSync(onde, { recursive: true }); writeFileSync(path.join(onde, 'vila.json'), salvar(s, gameData)); };
 if (tem('--sem-tela')) {
-  mkdirSync(quadros, { recursive: true });
+  guardarVila(quadros);
   writeFileSync(path.join(quadros, 'partida.json'), JSON.stringify({ provas, recusas, predios: predios.map((p) => [p.tipo, p.estado, p.gx, p.gy, p.estoque]), entradas }, null, 1));
   await sim.fechar();
   process.exit(faltam.length === 0 ? 0 : 1);
@@ -212,6 +215,7 @@ try {
     tiras.push({ arquivo: f, cadeia, elos, momentos: elos.map((m) => fotos.filter((x) => x.mercadoria === m).map((x) => ({ momento: x.momento, tick: x.tick, hash: x.hash }))) });
   }
   await folha.close();
+  guardarVila(pasta);
   afirmar(jogo.erros.length === 0, `erros do navegador: ${jogo.erros.slice(0, 3).join(' | ') || 'nenhum'}`);
   writeFileSync(path.join(pasta, 'cadeias.json'), `${JSON.stringify({
     ...doCommit(), navegador: jogo.versao, placa, semente: comeco.rng.seed, plano: PLANO, hashInicial, fim: fimNaPagina, fimNoNode, casas: predios.filter((p) => p.estado === 'completo').length, mercadorias: MERCADORIAS.length - faltam.length,
