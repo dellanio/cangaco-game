@@ -11,7 +11,7 @@ export async function abrirServidor() {
 
 /** `vagas`: o tipo de cada vaga alem da primeira ('ia-facil'...). `times`: o time de cada vaga, ou null. */
 export async function abrirSala(jogo, servidor, { mapa, vagas, times = null, nevoaDividida = null }) {
-  const aba = await jogo.abrir(`?sala=nova&servidor=${servidor.endereco}`, undefined, '#saguao-nome');
+  const aba = await jogo.abrir(`?sala=nova&servidor=${servidor.endereco}`, { ate: '#saguao-nome' });
   await aba.fill('#saguao-nome', 'Ana');
   await apertar(aba, '[data-acao="criar-sala"]');
   await aba.waitForSelector('#saguao-link');

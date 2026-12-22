@@ -136,7 +136,8 @@ export function criarMundo(cena: Scene, acervo: Acervo): Mundo {
       passaros.enquadrar(q.vista);
       chuva.enquadrar(q.vista);
     },
-    reiniciar() { nevoa.reiniciar(); vegetacao.reiniciar(); predios.reiniciar(); estoque.reiniciar(); gente.reiniciar(); sinais.reiniciar(); planos.reiniciar(); placas.reiniciar(); efeitos.reiniciar(); ruas = null; },
+    // o relogio do jogo volta ao zero com a partida: a particula conta a idade por ele
+    reiniciar() { ambiente.uTempo.value = 0; nevoa.reiniciar(); vegetacao.reiniciar(); predios.reiniciar(); estoque.reiniciar(); gente.reiniciar(); sinais.reiniciar(); planos.reiniciar(); placas.reiniciar(); efeitos.reiniciar(); ruas = null; },
     descartar() { for (const x of [luz, terreno, agua, vegetacao, predios, estoque, casas, gente, contato, sinais, planos, placas, efeitos, passaros, chuva, solo, alturas, nevoa]) x.descartar(); },
   };
 }
