@@ -4,7 +4,7 @@
 // Precisa do build (`npm run build:sertao`).
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
-import { caderno, doCommit, fotografar, olhar, opcoes, sossegar } from './foto.mjs';
+import { caderno, doCommit, fotografar, nomear, olhar, opcoes, sossegar } from './foto.mjs';
 import { abrirJogo, lerPlaca, RAIZ } from './navegador.mjs';
 
 const { opcao } = opcoes();
@@ -55,27 +55,6 @@ try {
     return lista.map((p) => ({ id: p.id, tipo: vivos.get(p.id)?.tipo ?? null, carga: vivos.get(p.id)?.carga ?? null }));
   }, pecas);
 
-  /** Os nomes, numa folha por cima da pagina: embaixo do pe quando cabem, numero e lista ao lado quando nao. */
-  const nomear = (rotulos, legenda) => aba.evaluate(({ lista, lado }) => {
-    document.querySelector('#folha-de-nomes')?.remove();
-    const folha = document.createElement('div');
-    folha.id = 'folha-de-nomes';
-    folha.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:9999;font:600 12px/1.1 system-ui;color:#fff;text-shadow:0 0 3px #000,0 0 3px #000';
-    for (const r of lista) {
-      const e = document.createElement('span');
-      e.textContent = r.texto;
-      e.style.cssText = `position:absolute;left:${r.x}px;top:${r.y}px;translate:-50% 0;white-space:nowrap`;
-      folha.append(e);
-    }
-    if (lado !== null) {
-      const e = document.createElement('div');
-      e.style.cssText = `position:absolute;left:${lado.x}px;top:${lado.y}px;width:${lado.w}px;columns:2;background:#2a221be6;padding:8px;font-size:11px;line-height:1.35;box-sizing:border-box`;
-      e.innerText = lado.linhas.join('\n');
-      folha.append(e);
-    }
-    document.body.append(folha);
-  }, { lista: rotulos, lado: legenda });
-
   async function prancha(nome, pecas, zooms, rotulo) {
     const montadas = await montar(pecas);
     for (const p of pecas) {
@@ -96,7 +75,7 @@ try {
       const [cx1, cy1] = [Math.min(mapa.x + mapa.w, Math.max(...pes.map((p) => p.x)) + px * 1.3), Math.min(mapa.y + mapa.h, Math.max(...pes.map((p) => p.y)) + px * 1.0 + 12)];
       const lista = legenda ? { x: cx1 + 6, y: cy0, w: 330, linhas: rotulo.linhas } : null;
       const clip = { x: cx0, y: cy0, width: cx1 - cx0 + (legenda ? 342 : 0), height: Math.max(cy1 - cy0, legenda ? 270 : 0) };
-      await nomear(rotulo.pontos.map((r) => { const [a, b] = [em(r.de), em(r.ate)]; return { texto: legenda ? r.numero : r.texto, x: (a.x + b.x) / 2, y: a.y + Math.max(6, px * 0.32) }; }), lista);
+      await nomear(aba, rotulo.pontos.map((r) => { const [a, b] = [em(r.de), em(r.ate)]; return { texto: legenda ? r.numero : r.texto, x: (a.x + b.x) / 2, y: a.y + Math.max(6, px * 0.32) }; }), lista);
       const onde = {};
       for (const p of pecas) { const q = em(p.id); (onde[p.tipo] ??= {})[p.vista] = [Math.round(q.x - clip.x), Math.round(q.y - clip.y)]; }
       for (const cinza of [false, true]) {
@@ -106,7 +85,7 @@ try {
         afirmar(Math.abs(f.camera.pxPorCelula - px) < 0.01 && f.semModelo.length === 0, `${arquivo}: ${f.camera.pxPorCelula} px por celula, nivel ${nivel}, sem modelo: ${f.semModelo.length}`);
       }
     }
-    await aba.evaluate(() => { document.querySelector('#folha-de-nomes')?.remove(); });
+    await nomear(aba);
   }
 
   await prancha('elenco', elenco, ZOOMS, {

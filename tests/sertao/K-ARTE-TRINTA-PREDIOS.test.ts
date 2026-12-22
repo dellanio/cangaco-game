@@ -5,6 +5,7 @@ import type { BufferAttribute, BufferGeometry } from 'three';
 import { gameData } from '../../src/sim/data';
 import { ALTO_TIPICO } from '../../src/three/sertao/predios/camada';
 import { BICHOS, NO_ARMAZEM, pontoPadrao, porFileira } from '../../src/three/sertao/predios/estoque';
+import { ANDAR, andarDaParte } from '../../src/three/sertao/materia/familia-de-pecas';
 import type { Modelo } from '../../src/three/sertao/materia/glb';
 import { DEGRAUS, nivelDeDetalhe } from '../../src/three/sertao/nucleo/detalhe';
 import { INCLINACAO_INICIAL } from '../../src/three/sertao/visao/camera';
@@ -18,10 +19,11 @@ const casa = (id: string): Modelo => { const m = acervo.predios.get(id); if (m =
 /** Peca de casa pronta e inteira: fora o andaime, o marco da obra e o entulho. */
 const dePe = (dados: BufferAttribute, i: number): boolean => dados.getY(i) > 0 && dados.getY(i) <= 1 && dados.getZ(i) >= 1 && dados.getW(i) > 0;
 
-/** Quem tem peca que anda, e qual e ela. O numero e o da parte no modelo (`tools/sertao/blender`). */
-const ANDA: Readonly<Record<string, readonly [number, string]>> = {
-  mill: [1, 'roda'], sawmill: [1, 'serra'], wineyard: [2, 'moenda'], iron_smithy: [2, 'fole'], metallurgists: [2, 'fole'],
-  gold_mine: [1, 'sarilho'], iron_mine: [1, 'sarilho'], coal_mine: [3, 'sarilho'],
+/** Quem tem peca que anda, qual e ela, e como anda. O numero e o da parte no modelo (`tools/sertao/blender`). */
+const ANDA: Readonly<Record<string, readonly [number, string, number]>> = {
+  mill: [1, 'roda', ANDAR.giraDeFrente], sawmill: [1, 'serra', ANDAR.giraDeFrente], wineyard: [2, 'moenda', ANDAR.giraDeitada],
+  iron_smithy: [2, 'fole', ANDAR.fole], metallurgists: [2, 'fole', ANDAR.fole],
+  gold_mine: [1, 'roldana', ANDAR.giraDeFrente], iron_mine: [1, 'roldana', ANDAR.giraDeFrente], coal_mine: [3, 'sarilho', ANDAR.giraDeLado],
 };
 
 interface Vulto { readonly w: number; readonly h: number; readonly cheio: Uint8Array }
@@ -122,14 +124,24 @@ describe('K-ARTE-TRINTA-PREDIOS', () => {
   });
 
   it('roda, serra, moenda, fole e sarilho sao parte movel em todos os niveis', () => {
-    for (const [id, [parte, nome]] of Object.entries(ANDA)) {
-      expect(casa(id).partes[String(parte)], `${id}: ${nome}`).toBeDefined();
+    for (const [id, [parte, nome, andar]] of Object.entries(ANDA)) {
+      const p = casa(id).partes[String(parte)]!;
+      expect(p.nome, id).toBe(nome);
+      expect(andarDaParte(p), `${id}: ${nome}`).toBe(andar);
       casa(id).niveis.forEach((g, n) => {
         const marca = attr(g, 'aMarca');
         let pontos = 0;
         for (let i = 0; i < marca.count; i += 1) if (marca.getX(i) === parte) pontos += 1;
         expect(pontos, `${id}: ${nome} no nivel ${String(n)}`).toBeGreaterThan(5);
       });
+    }
+  });
+
+  it('nenhuma parte fica sem jeito de andar, e so a bandeira ondula', () => {
+    for (const [id, m] of acervo.predios) for (const [n, p] of Object.entries(m.partes)) {
+      expect(andarDaParte(p), `${id}: ${p.nome}`).not.toBe(ANDAR.parada);
+      expect(andarDaParte(p) === ANDAR.bandeira, `${id}: ${p.nome}`).toBe(p.nome === 'bandeira');
+      if (p.nome !== 'bandeira') expect(ANDA[id]?.[0], `${id}: ${p.nome} fora da lista`).toBe(Number(n));
     }
   });
 

@@ -58,7 +58,7 @@ export interface Vegetacao {
 
 export function criarVegetacao(cena: Scene, a: Ambiente, acervo: Acervo, alturas: Alturas, solo: Solo, contato: Contato['plantas'], codigos: Uint8Array, codigoDaGrama: number, codigoDaRoca: number): Vegetacao {
   const { largura, altura } = gameData.mapa;
-  const familia = new FamiliaDePecas(cena, a, [...acervo.plantas].map(([nome, modelo]) => ({ nome, modelo, sombra: nome !== 'capim' })));
+  const familia = new FamiliaDePecas(cena, a, [...acervo.plantas].map(([nome, modelo]) => ({ nome, modelo, sombra: nome !== 'capim' })), 'plantas');
   const nomes = [...acervo.plantas.keys()];
   const pecaDe = (nome: string): number => {
     const i = familia.indice(nome);

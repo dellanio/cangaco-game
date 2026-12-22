@@ -34,6 +34,8 @@ export interface Ruina { readonly id: string; readonly tipo: string; readonly la
 export interface CamadaDePredios {
   readonly naTela: ReadonlyMap<string, PredioNaTela>;
   readonly ruinas: readonly Ruina[];
+  /** O nivel de detalhe do ultimo quadro. */
+  readonly nivel: number;
   /** Lotes com chao plano: de casa (a de pe e a caida), de obra ja cavada e de planta so riscada. */
   readonly prontos: readonly LoteAplainado[];
   readonly obras: readonly LoteAplainado[];
@@ -74,6 +76,7 @@ export function criarCamadaDePredios(familia: FamiliaDePecas, acervo: Acervo, al
   }
   return {
     naTela, ruinas, prontos, obras, plantas, semModelo, fantasma: null,
+    get nivel() { return nivel; },
     sincronizar(estado, visao) {
       prontos.length = 0; obras.length = 0; plantas.length = 0;
       for (const [id, v] of naTela) {
