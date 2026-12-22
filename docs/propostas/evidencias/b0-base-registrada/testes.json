@@ -1,0 +1,669 @@
+{
+ "commit": "2af05d4a835d21aefe9ebf6981a6a7fb608c9430",
+ "arvore": "clone limpo",
+ "maquina": "uma sessao so; a sessao da reconstrucao editava ao lado (Blender e navegador), por isso os tempos sao indicativos",
+ "comandos": {
+  "verify": {
+   "saida": 1,
+   "segundos": 555
+  },
+  "test-longo": {
+   "saida": 1,
+   "segundos": 376
+  },
+  "determinismo": {
+   "saida": 0,
+   "segundos": 37
+  },
+  "shot-todos": {
+   "saida": 1,
+   "segundos": 6821
+  }
+ },
+ "verify": {
+  "resumo": [
+   "Test Files  473 passed (473)",
+   "Tests  3585 passed | 84 skipped (3669)",
+   "Test Files  16 failed | 457 passed (473)",
+   "Tests  24 failed | 3556 passed | 92 skipped (3672)"
+  ],
+  "falhas": [
+   "tests/D-SAVE-VILA-PRONTA.test.ts > o save de teste do operador (vila pronta) > o arquivo versionado e o que a montagem gera, e o carregar do jogo o aceita",
+   "tests/D-TELA-05c.test.ts > D-TELA-05c - acao e morte > colheita e construcao reais avancam; direcao vem da tarefa e nao inventa alvo",
+   "tests/D-TELA-LUZ-RELEVO.test.ts > D-TELA-LUZ-RELEVO — a luz do relevo > cada mapa desenha a altura emitida para ele: o sertao e as dez fases, cada uma do seu tamanho",
+   "tests/F-CAL-a-cenario.test.ts > F-CAL-a — a vila da cadeia da comida > a vila inteira sobe por comando: oito completos, sete ocupados, campo arado, zero recusa",
+   "tests/F-CAL-b-calibracao.test.ts > F-CAL-b1 — a calibracao medida na abertura > (b) moinho e padaria ficam abaixo de 10 % dos ticks em esperando_insumo",
+   "tests/F-CAL-b-calibracao.test.ts > F-CAL-b1 — a calibracao medida na abertura > (d) com os civis da abertura mais os que 20 de ouro treinam, ninguem morre de fome em 36 000 ticks",
+   "tests/F-CAL-b-calibracao.test.ts > F-CAL-b1 — a calibracao medida na abertura > a fazenda entregou milho durante a corrida inteira (a medida de (a) e (c) nao e de uma vila parada)",
+   "tests/F-CAL-b-calibracao.test.ts > F-CAL-b1 — a calibracao medida na abertura > a vila sobe sem uma recusa de comando, e o ouro inteiro vira gente",
+   "tests/F-REPL-e-arvore.test.ts > F-REPL-e — a partida que o roteiro carrega > um toco replantado pelo lenhador, gravado no tick do plantio",
+   "tests/F-T4b-lenhador.test.ts > F-T4b — o lenhador da abertura sai, colhe e a tora chega > (a) sai da casa, colhe e volta, e nunca salta mais de um tile por tick",
+   "tests/F-T4b-lenhador.test.ts > F-T4b — o lenhador da abertura sai, colhe e a tora chega > (b) colhe DE FORA da casa, encostado na arvore, de tile que se pisa",
+   "tests/F-T4b-lenhador.test.ts > F-T4b — o lenhador da abertura sai, colhe e a tora chega > (c) a tora sai da casa e a tabua dela chega ao armazem",
+   "tests/F-T4b-lenhador.test.ts > F-T4b — o lenhador da abertura sai, colhe e a tora chega > (d) e a abertura continua exercitando CAMINHADA: a mata nao encosta na casa",
+   "tests/F17-aceite.test.ts > F17 — aceite da Fase A > a vila abre inteira por comando: quatro predios completos, ocupados, ligados, e timber entregue",
+   "tests/I-ARTE-APOIO-GEOLOGICO-SERRA.test.ts > I-ARTE-APOIO-GEOLOGICO-SERRA — raster nativo e preservacao > exige geometria real,solo vizinho correto e todos os assets antes de ativar",
+   "tests/I-ARTE-ARVORE-DERRUBADA-PINTADA.test.ts > I-ARTE-ARVORE-DERRUBADA-PINTADA — quatro estagios registrados > step real produz queda,3/2/1 e esgotamento;grava a partida inicial para o roteiro",
+   "tests/I-ARTE-JUAZEIRO-JUVENIL-PINTADO.test.ts > I-ARTE-JUAZEIRO-JUVENIL-PINTADO — tres desenhos proprios no relogio real > mesmo tile percorre os4estados por step;quantidade e semeadura preservadas",
+   "tests/I-ARTE-SERRA-OESTE-PINTADA.test.ts > I-ARTE-SERRA-OESTE-PINTADA — fases locais e custo deterministico > zero e ausencia retiram somente veios, nao a formacao permanente",
+   "tests/I-ARTE-SERRA-OESTE-PINTADA.test.ts > I-ARTE-SERRA-OESTE-PINTADA — fontes e composicao regional > os39tiles coincidem com o componente real e outros mapas conservam fallback",
+   "tests/I-ARTE-SERRA-OESTE-PINTADA.test.ts > mina adjacente aceita pelo canPlace extrai o veio oeste pelo step e prepara evidencia",
+   "tests/I-ARTE-TOCO-PINTADO.test.ts > I-ARTE-TOCO-PINTADO — toco e retorno da muda > step real esgota e replanta o mesmo exemplar mediante comando de modo",
+   "tests/I-TELA-ENFEITES-EM-SITIOS.test.ts > I-TELA-ENFEITES-EM-SITIOS > poucos sitios, longe um do outro, o arranjo inteiro em chao fora da vila",
+   "tests/MIG-characterization.test.ts > MIG-A: menu seed e dez estados integrais da referencia Phaser",
+   "tests/MIG-contracts.test.ts > MIG-A wood-stone-delivery: marcos MIG-B"
+  ]
+ },
+ "testLongo": {
+  "resumo": [
+   "Test Files  1 failed | 23 passed (24)",
+   "Tests  1 failed | 226 passed (227)",
+   "Test Files  2 failed | 22 passed (24)",
+   "Tests  2 failed | 225 passed (227)"
+  ],
+  "falhas": [
+   "tests/BUG-Y-refeicao-garantida.longo.test.ts > BUG-Y aceite 4 — a vila da calibracao, 20 000 ticks > zero chegadas com a prateleira vazia, e refeicoes >= a base",
+   "tests/D-TRANSPORTE-03-T2-oferta-demanda.longo.test.ts > D-TRANSPORTE-03 T2 — o cenario longo > 2: cenario longo — a vila nao para: toda cadeia produz, e produz mais a cada janela"
+  ],
+  "corridas": [
+   {
+    "config": "vitest.longo.config.mts",
+    "saida": 1,
+    "segundos": 195
+   },
+   {
+    "config": "vitest.longo.transladado.config.mts",
+    "saida": 1,
+    "segundos": 176
+   }
+  ]
+ },
+ "shotTodos": {
+  "total": 110,
+  "falhas": [
+   "D-TELA-05b",
+   "I-ARTE-AGUA-PINTADA",
+   "I-ARTE-CARGAS-PINTADAS",
+   "I-ARTE-CIVIS-PINTADOS-PILOTO",
+   "I-ARTE-OBREIRO-SPRITECOOK",
+   "I-ARTE-SOLO-SECO-PINTADO",
+   "I-ARTE-TOCO-PINTADO",
+   "I-ARTE-UNIDADES-PIXELLAB-V2",
+   "I-TELA-AGUILHADEIRO-PINTADO-NO-JOGO",
+   "I-TELA-ANDARILHO-PINTADO-NO-JOGO",
+   "I-TELA-APRENDIZ-PINTADO-NO-JOGO",
+   "I-TELA-BASES-PINTADAS-NO-JOGO",
+   "I-TELA-BODOQUEIRO-PINTADO-NO-JOGO",
+   "I-TELA-BRUTO-DO-MATO-PINTADO-NO-JOGO",
+   "I-TELA-CABRA-DE-FOGO-PINTADO-NO-JOGO",
+   "I-TELA-CABRA-DE-GIBAO-PINTADO-NO-JOGO",
+   "I-TELA-CABRA-PINTADO-NO-JOGO",
+   "I-TELA-CAPITAO-PINTADO-NO-JOGO",
+   "I-TELA-CHAO-PINTADO-SEM-QUADRICULADO",
+   "I-TELA-EMBOSCADOR-PINTADO-NO-JOGO",
+   "I-TELA-FERRAO-PINTADO-NO-JOGO",
+   "I-TELA-FERREIRO-PINTADO-NO-JOGO",
+   "I-TELA-FUNDIDOR-PINTADO-NO-JOGO",
+   "I-TELA-JAGUNCO-PINTADO-NO-JOGO",
+   "I-TELA-MINEIRO-PINTADO-NO-JOGO",
+   "I-TELA-PADRE-PINTADO-NO-JOGO",
+   "I-TELA-RETIRANTE-PINTADO-NO-JOGO",
+   "I-TELA-ROCADOS-CONTORNO-IRREGULAR",
+   "I-TELA-VALENTE-PINTADO-NO-JOGO",
+   "I-TELA-VAQUEIRO-PINTADO-NO-JOGO",
+   "J-SAVE-VOLTAR-PARA-A-PARTIDA"
+  ],
+  "roteiros": [
+   [
+    "BUG-PLACA-NO-PEITO",
+    0,
+    24
+   ],
+   [
+    "C-COMBATE-01c",
+    0,
+    76
+   ],
+   [
+    "C-TELA-01",
+    0,
+    36
+   ],
+   [
+    "C-TELA-02",
+    0,
+    28
+   ],
+   [
+    "C-TELA-03",
+    0,
+    49
+   ],
+   [
+    "C-TELA-04",
+    0,
+    37
+   ],
+   [
+    "C-TELA-05",
+    0,
+    25
+   ],
+   [
+    "D-TELA-05b",
+    1,
+    37
+   ],
+   [
+    "D-TELA-CAPTURA-DETERMINISTICA",
+    0,
+    18
+   ],
+   [
+    "E-SAVE-GAVETAS",
+    0,
+    30
+   ],
+   [
+    "E-TELA-CONFIGURAR-PARTIDA",
+    0,
+    25
+   ],
+   [
+    "E-TELA-MENU-INICIAL",
+    0,
+    36
+   ],
+   [
+    "F-REPL-e",
+    0,
+    28
+   ],
+   [
+    "F-TELA-NEVOA",
+    0,
+    50
+   ],
+   [
+    "F-VIVO-d",
+    0,
+    55
+   ],
+   [
+    "F07",
+    0,
+    40
+   ],
+   [
+    "F08",
+    0,
+    48
+   ],
+   [
+    "F16b",
+    0,
+    85
+   ],
+   [
+    "F18i",
+    0,
+    38
+   ],
+   [
+    "F22",
+    0,
+    47
+   ],
+   [
+    "F23b",
+    0,
+    59
+   ],
+   [
+    "G-ARTE-TRABALHO-NAS-MINAS-E-CURRAIS",
+    0,
+    24
+   ],
+   [
+    "H-TELA-CAMADA-DE-SOM",
+    0,
+    22
+   ],
+   [
+    "H-TELA-OPCOES-E-VOLUME",
+    0,
+    25
+   ],
+   [
+    "I-ARTE-AGUA-PINTADA",
+    1,
+    48
+   ],
+   [
+    "I-ARTE-APOIO-GEOLOGICO-SERRA",
+    0,
+    178
+   ],
+   [
+    "I-ARTE-ARVORE-DERRUBADA-PINTADA",
+    0,
+    43
+   ],
+   [
+    "I-ARTE-ARVORE-SECA-PINTADA",
+    0,
+    44
+   ],
+   [
+    "I-ARTE-CANA-JUVENIL-PINTADA",
+    0,
+    58
+   ],
+   [
+    "I-ARTE-CANA-MADURA-PINTADA",
+    0,
+    56
+   ],
+   [
+    "I-ARTE-CARGAS-PINTADAS",
+    1,
+    20
+   ],
+   [
+    "I-ARTE-CARVAO-NO-CHAO-PINTADO",
+    0,
+    96
+   ],
+   [
+    "I-ARTE-CHAO-ARADO-PINTADO",
+    0,
+    34
+   ],
+   [
+    "I-ARTE-CIVIS-PINTADOS-PILOTO",
+    1,
+    21
+   ],
+   [
+    "I-ARTE-ENFEITES-NOVOS-NA-FASE-1",
+    0,
+    30
+   ],
+   [
+    "I-ARTE-FACHEIRO-PINTADO",
+    0,
+    43
+   ],
+   [
+    "I-ARTE-JAZIDA-CARVAO-PINTADA",
+    0,
+    118
+   ],
+   [
+    "I-ARTE-JUAZEIRO-JUVENIL-PINTADO",
+    0,
+    34
+   ],
+   [
+    "I-ARTE-JUAZEIRO-PINTADO",
+    0,
+    40
+   ],
+   [
+    "I-ARTE-MACAMBIRA-PINTADA",
+    0,
+    41
+   ],
+   [
+    "I-ARTE-MANDACARU-PINTADO",
+    0,
+    42
+   ],
+   [
+    "I-ARTE-MILHO-JUVENIL-PINTADO",
+    0,
+    61
+   ],
+   [
+    "I-ARTE-MILHO-MADURO-PINTADO",
+    0,
+    61
+   ],
+   [
+    "I-ARTE-MINA-FERRO-PINTADA",
+    0,
+    126
+   ],
+   [
+    "I-ARTE-OBREIRO-SPRITECOOK",
+    1,
+    103
+   ],
+   [
+    "I-ARTE-SERF-RESPIRACAO-SUTIL",
+    0,
+    29
+   ],
+   [
+    "I-ARTE-SERRA-OESTE-PINTADA",
+    0,
+    134
+   ],
+   [
+    "I-ARTE-SOLO-SECO-PINTADO",
+    1,
+    40
+   ],
+   [
+    "I-ARTE-TOCO-PINTADO",
+    1,
+    71
+   ],
+   [
+    "I-ARTE-UNIDADES-PINTADAS-CHECKPOINT29",
+    0,
+    27
+   ],
+   [
+    "I-ARTE-UNIDADES-PIXELLAB-V2",
+    1,
+    29
+   ],
+   [
+    "I-ARTE-XIQUE-XIQUE-PINTADO",
+    0,
+    40
+   ],
+   [
+    "I-PRODUCAO-LENHADOR-PLANTA-EM-CHAO-LIMPO-SORTEADO",
+    0,
+    21
+   ],
+   [
+    "I-TELA-AGUILHADEIRO-PINTADO-NO-JOGO",
+    1,
+    27
+   ],
+   [
+    "I-TELA-AJUDA-DAS-CADEIAS",
+    0,
+    19
+   ],
+   [
+    "I-TELA-ANDARILHO-PINTADO-NO-JOGO",
+    1,
+    26
+   ],
+   [
+    "I-TELA-APRENDIZ-PINTADO-NO-JOGO",
+    1,
+    27
+   ],
+   [
+    "I-TELA-BARRA-RAPIDA-DE-RECURSOS",
+    0,
+    18
+   ],
+   [
+    "I-TELA-BASES-PINTADAS-NO-JOGO",
+    1,
+    28
+   ],
+   [
+    "I-TELA-BODOQUEIRO-PINTADO-NO-JOGO",
+    1,
+    27
+   ],
+   [
+    "I-TELA-BRUTO-DO-MATO-PINTADO-NO-JOGO",
+    1,
+    28
+   ],
+   [
+    "I-TELA-CAATINGA-PELA-ESTACAO",
+    0,
+    28
+   ],
+   [
+    "I-TELA-CABRA-DE-FOGO-PINTADO-NO-JOGO",
+    1,
+    27
+   ],
+   [
+    "I-TELA-CABRA-DE-GIBAO-PINTADO-NO-JOGO",
+    1,
+    28
+   ],
+   [
+    "I-TELA-CABRA-PINTADO-NO-JOGO",
+    1,
+    29
+   ],
+   [
+    "I-TELA-CAPITAO-PINTADO-NO-JOGO",
+    1,
+    28
+   ],
+   [
+    "I-TELA-CHAO-PINTADO-SEM-QUADRICULADO",
+    1,
+    54
+   ],
+   [
+    "I-TELA-CHUVA-PINGOS-SUAVES",
+    0,
+    35
+   ],
+   [
+    "I-TELA-CLIMA-RUIDO-PERLIN",
+    0,
+    50
+   ],
+   [
+    "I-TELA-CLIMA-VISUAL",
+    0,
+    22
+   ],
+   [
+    "I-TELA-COMENSAIS-NA-BODEGA",
+    0,
+    26
+   ],
+   [
+    "I-TELA-DESFAZER-RUA-E-OBRA",
+    0,
+    36
+   ],
+   [
+    "I-TELA-DICAS-NA-PRIMEIRA-VEZ",
+    0,
+    38
+   ],
+   [
+    "I-TELA-EMBOSCADOR-PINTADO-NO-JOGO",
+    1,
+    27
+   ],
+   [
+    "I-TELA-ENFEITES-EM-SITIOS",
+    0,
+    22
+   ],
+   [
+    "I-TELA-FERRAO-PINTADO-NO-JOGO",
+    1,
+    27
+   ],
+   [
+    "I-TELA-FERREIRO-PINTADO-NO-JOGO",
+    1,
+    27
+   ],
+   [
+    "I-TELA-FUNDIDOR-PINTADO-NO-JOGO",
+    1,
+    28
+   ],
+   [
+    "I-TELA-GAVETA-MOSTRA-A-FASE",
+    0,
+    30
+   ],
+   [
+    "I-TELA-JAGUNCO-PINTADO-NO-JOGO",
+    1,
+    27
+   ],
+   [
+    "I-TELA-JORNAL",
+    0,
+    34
+   ],
+   [
+    "I-TELA-JORNAL-ONDA-DA-FASE",
+    0,
+    36
+   ],
+   [
+    "I-TELA-LENHADOR-CORTA-E-DERRUBA",
+    0,
+    1902
+   ],
+   [
+    "I-TELA-MACAMBIRA-EM-ALTA-RESOLUCAO",
+    0,
+    49
+   ],
+   [
+    "I-TELA-MENU-DA-CAMPANHA",
+    0,
+    46
+   ],
+   [
+    "I-TELA-MENU-DA-PROPOSTA",
+    0,
+    27
+   ],
+   [
+    "I-TELA-MILITAR-VIRA-PARA-ONDE-ANDA",
+    0,
+    53
+   ],
+   [
+    "I-TELA-MINEIRO-PINTADO-NO-JOGO",
+    1,
+    30
+   ],
+   [
+    "I-TELA-MODO-ADMIN",
+    0,
+    33
+   ],
+   [
+    "I-TELA-OBRA-EM-ORDEM-DE-CONSTRUCAO",
+    0,
+    34
+   ],
+   [
+    "I-TELA-OBREIRO-NIVELA-O-LOTE",
+    0,
+    64
+   ],
+   [
+    "I-TELA-PADRE-PINTADO-NO-JOGO",
+    1,
+    32
+   ],
+   [
+    "I-TELA-PARTIDA-GUIADA",
+    0,
+    33
+   ],
+   [
+    "I-TELA-PARTIDA-NAS-OPCOES",
+    0,
+    46
+   ],
+   [
+    "I-TELA-PREMIUM-LIGADO-POR-PADRAO",
+    0,
+    30
+   ],
+   [
+    "I-TELA-PREMIUM-PROTOTIPO",
+    0,
+    47
+   ],
+   [
+    "I-TELA-PREVIA-CORRECOES-PINTADAS",
+    0,
+    108
+   ],
+   [
+    "I-TELA-RETIRANTE-PINTADO-NO-JOGO",
+    1,
+    31
+   ],
+   [
+    "I-TELA-ROCADOS-CONTORNO-IRREGULAR",
+    1,
+    61
+   ],
+   [
+    "I-TELA-RUA-SENDO-ASSENTADA",
+    0,
+    48
+   ],
+   [
+    "I-TELA-SELECAO-NO-PE",
+    0,
+    64
+   ],
+   [
+    "I-TELA-TERRENO-NATURAL",
+    0,
+    33
+   ],
+   [
+    "I-TELA-VALENTE-PINTADO-NO-JOGO",
+    1,
+    30
+   ],
+   [
+    "I-TELA-VAQUEIRO-PINTADO-NO-JOGO",
+    1,
+    31
+   ],
+   [
+    "I-TELA-VISUAL-PINTADO-PADRAO",
+    0,
+    35
+   ],
+   [
+    "J-SAVE-GRAVACAO-E-HASH",
+    0,
+    43
+   ],
+   [
+    "J-SAVE-VOLTAR-PARA-A-PARTIDA",
+    1,
+    78
+   ],
+   [
+    "J-TELA-PAUSA-E-DESISTENCIA",
+    0,
+    67
+   ],
+   [
+    "J-TELA-SALA-POR-LINK",
+    0,
+    80
+   ],
+   [
+    "J-TERRENO-MAPAS-PARA-QUATRO",
+    0,
+    62
+   ]
+  ]
+ }
+}

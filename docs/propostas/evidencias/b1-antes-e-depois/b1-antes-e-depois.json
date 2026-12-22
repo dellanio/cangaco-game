@@ -1,0 +1,121 @@
+{
+  "base": "docs/propostas/evidencias/base-b0/simulacao.json",
+  "agora": "docs/propostas/evidencias/b1/simulacao.json",
+  "casos": 10,
+  "hashesIguais": 93,
+  "hashesDiferentes": 0,
+  "diferentes": [],
+  "metasCumpridas": true,
+  "custo": {
+    "mista-120": {
+      "antes": {
+        "mediana": 1.581,
+        "p95": 2.268,
+        "maximo": 4.469
+      },
+      "depois": {
+        "mediana": 0.874,
+        "p95": 1.359,
+        "maximo": 1.749
+      },
+      "vezes": 1.8
+    },
+    "mista-300": {
+      "antes": {
+        "mediana": 7.791,
+        "p95": 8.793,
+        "maximo": 10.485
+      },
+      "depois": {
+        "mediana": 2.193,
+        "p95": 2.946,
+        "maximo": 6.174
+      },
+      "vezes": 3.6,
+      "meta": 8,
+      "naMeta": true
+    },
+    "mista-600": {
+      "antes": {
+        "mediana": 31.485,
+        "p95": 34.285,
+        "maximo": 41.924
+      },
+      "depois": {
+        "mediana": 4.519,
+        "p95": 6.046,
+        "maximo": 9.801
+      },
+      "vezes": 7,
+      "meta": 20,
+      "naMeta": true
+    },
+    "mista-1000": {
+      "antes": {
+        "mediana": 100.186,
+        "p95": 111.208,
+        "maximo": 129.334
+      },
+      "depois": {
+        "mediana": 8.147,
+        "p95": 12.317,
+        "maximo": 33.232
+      },
+      "vezes": 12.3,
+      "meta": 45,
+      "naMeta": true
+    },
+    "batalha-60x60": {
+      "antes": {
+        "mediana": 4.176,
+        "p95": 9.966,
+        "maximo": 16.746
+      },
+      "depois": {
+        "mediana": 1.571,
+        "p95": 2.952,
+        "maximo": 3.947
+      },
+      "vezes": 2.7
+    },
+    "batalha-150x150": {
+      "antes": {
+        "mediana": 27.643,
+        "p95": 58.376,
+        "maximo": 79.459
+      },
+      "depois": {
+        "mediana": 4.133,
+        "p95": 6.634,
+        "maximo": 8.687
+      },
+      "vezes": 6.7
+    },
+    "batalha-300x300": {
+      "antes": {
+        "mediana": 169.314,
+        "p95": 318.641,
+        "maximo": 409.751
+      },
+      "depois": {
+        "mediana": 9.126,
+        "p95": 16.527,
+        "maximo": 31.932
+      },
+      "vezes": 18.6
+    },
+    "empates": {
+      "antes": {
+        "mediana": 7.256,
+        "p95": 9.4,
+        "maximo": 11.549
+      },
+      "depois": {
+        "mediana": 1.768,
+        "p95": 2.644,
+        "maximo": 3.737
+      },
+      "vezes": 4.1
+    }
+  }
+}

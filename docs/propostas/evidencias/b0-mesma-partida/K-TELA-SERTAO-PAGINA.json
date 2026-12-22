@@ -1,0 +1,50 @@
+{
+  "iguais": true,
+  "lado": 0,
+  "paginas": {
+    "2d": {
+      "mapa": {
+        "id": "sertao-128",
+        "hash": "265c573b"
+      },
+      "hashInicial": "29b7149c8a43e003",
+      "hashFinalDaVila": "b258bfa0f06a0d6b",
+      "passosDaVila": 300,
+      "hashInicialDaTropa": "15fa9e9e3b549164",
+      "hashFinalDaTropa": "614e62ed4af9a406",
+      "passosDaTropa": 200,
+      "tropa": 27,
+      "comandos": 3
+    },
+    "3d-anterior": {
+      "mapa": {
+        "id": "sertao-128",
+        "hash": "265c573b"
+      },
+      "hashInicial": "29b7149c8a43e003",
+      "hashFinalDaVila": "b258bfa0f06a0d6b",
+      "passosDaVila": 300,
+      "hashInicialDaTropa": "15fa9e9e3b549164",
+      "hashFinalDaTropa": "614e62ed4af9a406",
+      "passosDaTropa": 200,
+      "tropa": 27,
+      "comandos": 3
+    },
+    "sertao": {
+      "mapa": {
+        "id": "sertao-128",
+        "hash": "265c573b"
+      },
+      "hashInicial": "29b7149c8a43e003",
+      "hashFinalDaVila": "b258bfa0f06a0d6b",
+      "passosDaVila": 300,
+      "hashInicialDaTropa": "15fa9e9e3b549164",
+      "hashFinalDaTropa": "614e62ed4af9a406",
+      "passosDaTropa": 200,
+      "tropa": 27,
+      "comandos": 3
+    }
+  },
+  "requisicoes": 1316,
+  "requisicoesAntigas": 0
+}

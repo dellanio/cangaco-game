@@ -3012,3 +3012,5 @@ com upstream em `origin/3d/claude-igreja`; portão de envio ligado neste reposit
     `condition.json` (26 nesta vila) e cobra que ninguém chegue ao alerta depois da primeira refeição. Normal e deslocado: código 0.
   - `D-TRANSPORTE-03-T2` (oferta e demanda), que falhava só na suíte longa deslocada, passa desde `6bd4ab41` (K-TERRENO-MUNDO-DESLOCADO):
     código 0 na corrida isolada. **Falta** a `test:longo` inteira, que roda no fecho de B0.
+- **Blocos B0 (base e medição) e B1 (simulação rápida) fechados no placar:** B0 com 4 de 4 aceites, B1 com 2 de 2, cada um com execução
+  registrada por `tools/sertao/registrar.mjs`. As provas de B1 pela busca dependem de `src/sim/`: rodam de novo quando a batalha mudar.

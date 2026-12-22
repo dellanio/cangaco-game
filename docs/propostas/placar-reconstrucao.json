@@ -690,7 +690,123 @@
       }
     ]
   },
-  "execucoes": [],
+  "execucoes": [
+    {
+      "caso": "b0-verificador",
+      "comando": "",
+      "saida": 0,
+      "commit": "c20dbc62e1923a3865e4b44c8e348f1ba0eed7e7",
+      "quando": "2026-12-22T11:14:41.761Z",
+      "segundos": 2,
+      "hashDasEntradas": "0e66f700a725f17527a4c1a8d1e87ec276aa50d617450c3748178d513d478e47",
+      "testes": [
+        {
+          "arquivo": "tests/sertao/K-ENTREGA-PLACAR.test.ts",
+          "passaram": 14,
+          "falharam": 0,
+          "pulados": 0
+        }
+      ],
+      "provas": []
+    },
+    {
+      "caso": "b0-base-registrada",
+      "comando": "",
+      "saida": 0,
+      "commit": "c20dbc62e1923a3865e4b44c8e348f1ba0eed7e7",
+      "quando": "2026-12-22T11:14:43.989Z",
+      "segundos": 0,
+      "hashDasEntradas": "4f24dcada830f1079b9c1e90cbcb8746a4c2c082a74ede42779c74f2741d9c66",
+      "testes": [],
+      "provas": [
+        {
+          "id": "testes",
+          "caminho": "docs/propostas/evidencias/b0-base-registrada/testes.json",
+          "sha256": "c3c47637413738943d49b21e78f9f44be9d34d8baf0e6e14f6925850e9785535"
+        },
+        {
+          "id": "simulacao",
+          "caminho": "docs/propostas/evidencias/b0-base-registrada/simulacao.json",
+          "sha256": "9c058b0ceb9bf55eb70670aafe673ca2162fac1bc3df299214503134eca75e49"
+        },
+        {
+          "id": "desenho-antigo",
+          "caminho": "docs/propostas/evidencias/b0-base-registrada/tela-three.json",
+          "sha256": "8028f36c1ff3dc087b4b4b8692a7f6891bcff4585d78071a4a478ae19be12a80"
+        }
+      ]
+    },
+    {
+      "caso": "b1-busca-igual-a-varredura",
+      "comando": "",
+      "saida": 0,
+      "commit": "c20dbc62e1923a3865e4b44c8e348f1ba0eed7e7",
+      "quando": "2026-12-22T11:14:44.516Z",
+      "segundos": 5,
+      "hashDasEntradas": "61367278a8590d499089826cb0f1ede11168f8812329de93191b9bf6f75bc3c0",
+      "testes": [
+        {
+          "arquivo": "tests/K-MOVIMENTO-INDICE-POR-TILE.test.ts",
+          "passaram": 7,
+          "falharam": 0,
+          "pulados": 0
+        }
+      ],
+      "provas": []
+    },
+    {
+      "caso": "b1-antes-e-depois",
+      "comando": "node tools/sertao/comparar-sim.mjs docs/propostas/evidencias/base-b0/simulacao.json docs/propostas/evidencias/b1/simulacao.json test-output/b1-antes-e-depois.json",
+      "saida": 0,
+      "commit": "c20dbc62e1923a3865e4b44c8e348f1ba0eed7e7",
+      "quando": "2026-12-22T11:14:50.014Z",
+      "segundos": 0,
+      "hashDasEntradas": "10097a7d0c7f3e8f8191fa667b13d5ec43d25a6df2f8cdd93d65116af613c963",
+      "testes": [],
+      "provas": [
+        {
+          "id": "hashes-e-custo",
+          "caminho": "docs/propostas/evidencias/b1-antes-e-depois/b1-antes-e-depois.json",
+          "sha256": "26028cda479a0be31afd9caccc2abdad745b19f53f2592032ad480c9e09e2b81"
+        }
+      ]
+    },
+    {
+      "caso": "b0-isolamento",
+      "comando": "npm run build:sertao",
+      "saida": 0,
+      "commit": "c20dbc62e1923a3865e4b44c8e348f1ba0eed7e7",
+      "quando": "2026-12-22T11:14:55.758Z",
+      "segundos": 5,
+      "hashDasEntradas": "24ec106b5d76412df309fb39e848f8ebab57704418ad86b08e249548b92e1264",
+      "testes": [
+        {
+          "arquivo": "tests/sertao/K-TELA-SERTAO-ISOLAMENTO.test.ts",
+          "passaram": 7,
+          "falharam": 0,
+          "pulados": 0
+        }
+      ],
+      "provas": []
+    },
+    {
+      "caso": "b0-mesma-partida",
+      "comando": "npm run shot -- K-TELA-SERTAO-PAGINA",
+      "saida": 0,
+      "commit": "c20dbc62e1923a3865e4b44c8e348f1ba0eed7e7",
+      "quando": "2026-12-22T11:15:01.231Z",
+      "segundos": 254,
+      "hashDasEntradas": "f15460e11372f9ca8ad6df93945540a797e246e1cc802f234884f6f5f76959ed",
+      "testes": [],
+      "provas": [
+        {
+          "id": "tres-paginas",
+          "caminho": "docs/propostas/evidencias/b0-mesma-partida/K-TELA-SERTAO-PAGINA.json",
+          "sha256": "c258bb3582bc887a3d827218dc746f936c943729b7b8655eb3a1bff4d52663db"
+        }
+      ]
+    }
+  ],
   "validacaoHumana": [
     {
       "id": "reconhecimento-500ms",
