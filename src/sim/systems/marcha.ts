@@ -73,6 +73,16 @@ function colunasDoMeioParaFora(w: number): number[] {
   return colunas;
 }
 
+/** O lugar do homem `i` de `n` no desenho da formacao, sem perguntar ao mapa se cabe. */
+export function lugarNoDesenho(i: number, n: number, destino: TileDeGrid, direcao: number, colunas: number): TileDeGrid {
+  const [fx, fy] = passoDaDirecao(direcao);
+  const [rx, ry] = passoDaDirecao(direcao + A_DIREITA);
+  const fileira = Math.floor(i / colunas);
+  const naFileira = Math.min(colunas, n - fileira * colunas);
+  const coluna = colunasDoMeioParaFora(naFileira)[i % colunas] ?? 0;
+  return { gx: destino.gx + coluna * rx - fileira * fx, gy: destino.gy + coluna * ry - fileira * fy };
+}
+
 /**
  * C-COMBATE-01a — o tile de cada homem na formacao: fileiras de `colunas`, de frente para
  * `direcao`, a primeira centrada em `destino` (o lider no meio dela) e as outras atras. O tile do desenho
@@ -87,8 +97,6 @@ export function tilesDaFormacao(
   /** De onde a tropa vem: os lugares ficam no chao que se alcanca dali. */
   de: TileDeGrid = destino,
 ): TileDeGrid[] {
-  const [fx, fy] = passoDaDirecao(direcao);
-  const [rx, ry] = passoDaDirecao(direcao + A_DIREITA);
   const { largura, altura } = dados.terreno.mapaPadrao;
   const maiorAnel = Math.max(largura, altura);
   const chao = componenteAPe(state, de, dados);
@@ -96,10 +104,7 @@ export function tilesDaFormacao(
     && (chao === -1 || componenteAPe(state, t, dados) === chao);
   const tiles: TileDeGrid[] = [];
   for (let i = 0; i < n; i += 1) {
-    const fileira = Math.floor(i / colunas);
-    const naFileira = Math.min(colunas, n - fileira * colunas);
-    const coluna = colunasDoMeioParaFora(naFileira)[i % colunas] ?? 0;
-    const desenho = { gx: destino.gx + coluna * rx - fileira * fx, gy: destino.gy + coluna * ry - fileira * fy };
+    const desenho = lugarNoDesenho(i, n, destino, direcao, colunas);
     let achado: TileDeGrid | null = null;
     for (let r = 0; r <= maiorAnel && achado === null; r += 1) {
       for (let gy = desenho.gy - r; gy <= desenho.gy + r && achado === null; gy += 1) {
