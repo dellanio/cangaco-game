@@ -2,13 +2,24 @@
 // manda tudo de uma vez.
 import type { MeshDepthMaterial, MeshStandardMaterial, Scene } from 'three';
 import type { Ambiente } from './ambiente';
-import type { Modelo } from './glb';
+import type { Modelo, Parte } from './glb';
 import { LoteUnico, PIVOS } from './lote-unico';
 import type { Malha } from './lote-unico';
 import { criarMaterial, criarSombra } from './material';
 import { TRECHOS_DA_PECA } from './peca';
 
 export const PASSO_DA_PECA = 12;
+
+/** O jeito de andar de cada parte movel, no quarto numero do pivo. O vertice (`materia/peca.ts`) usa os mesmos numeros. */
+export const ANDAR = { parada: 0, giraDeFrente: 1, giraDeitada: 2, giraDeLado: 3, fole: 4, bandeira: 5 } as const;
+/** O eixo vem nos eixos do Blender: x leste, y norte, z para cima. */
+export function andarDaParte(p: Parte): number {
+  if (p.nome === 'bandeira') return ANDAR.bandeira;
+  if (p.nome === 'fole') return ANDAR.fole;
+  if (p.nome === 'vento') return ANDAR.parada;
+  const [x, y, z] = p.eixo;
+  return Math.abs(y) > 0.5 ? ANDAR.giraDeFrente : Math.abs(z) > 0.5 ? ANDAR.giraDeitada : Math.abs(x) > 0.5 ? ANDAR.giraDeLado : ANDAR.parada;
+}
 
 export interface PecaDaFamilia { readonly nome: string; readonly modelo: Modelo; readonly sombra: boolean }
 
@@ -17,7 +28,7 @@ function pivosDe(m: Modelo): Float32Array {
   for (const [n, p] of Object.entries(m.partes)) {
     const [x, y, z] = p.pivo;
     // o arquivo guarda o pivo nos eixos do Blender
-    f.set([x, z, -y, 1], Number(n) * 4);
+    f.set([x, z, -y, andarDaParte(p)], Number(n) * 4);
   }
   return f;
 }
@@ -29,7 +40,7 @@ export class FamiliaDePecas {
   private readonly indices = new Map<string, number>();
   private sujo = true;
 
-  constructor(cena: Scene, a: Ambiente, pecas: readonly PecaDaFamilia[]) {
+  constructor(cena: Scene, a: Ambiente, pecas: readonly PecaDaFamilia[], nome = 'pecas') {
     // so o que a peca usa: a mercadoria tambem traz osso, que aqui nao serve
     const malhas: Malha[] = pecas.map(({ modelo, sombra }) => ({ sombra, fixo: pivosDe(modelo), niveis: modelo.niveis.map((g) => {
       if (g.getAttribute('aOssos') === undefined) return g;
@@ -41,7 +52,7 @@ export class FamiliaDePecas {
     this.lote = new LoteUnico(malhas, PASSO_DA_PECA);
     this.material = criarMaterial('peca', a, TRECHOS_DA_PECA, { alphaToCoverage: true }, { ...this.lote.uniformes });
     this.profundidade = criarSombra('peca', a, TRECHOS_DA_PECA, { ...this.lote.uniformes });
-    this.lote.entrar(cena, this.material, this.profundidade);
+    this.lote.entrar(cena, this.material, this.profundidade).name = nome;
   }
   /** O numero da peca, ou -1 quando o acervo nao a tem. */
   indice(nome: string): number { return this.indices.get(nome) ?? -1; }

@@ -21,17 +21,21 @@ varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4
   if (parte > 0) {
     vec4 pivo = parte < 12 ? pivoDe(parte) : vec4(0.0);
     vec3 q = p - pivo.xyz;
-    if (parte == 9) {
+    // `ANDAR` em materia/familia-de-pecas.ts: 1 a 3 dao a volta num eixo, 4 e o fole, 5 a bandeira
+    int andar = int(pivo.w + 0.5);
+    float a = iEstado.z * 6.2831853; float c = cos(a); float s = sin(a);
+    if (andar == 5) {
       // a bandeira ondula do mastro para a ponta, na mesma rajada que curva o capim: sem vento ela cai, com vento ela estica
       float solta = max(0.0, q.x);
       vec3 sopro = balanco(iLugar.xyz, 1.0); float forca = clamp(length(sopro.xz) * 1.6, 0.25, 1.0);
       float volta = uTela * 5.0 - solta * 9.0 + iLugar.x;
       q.z += (sin(volta) * 0.42 * (0.45 + 0.55 * forca) + sopro.z * 0.5) * solta; q.y -= solta * mix(0.42, 0.06, forca);
       n = normalize(n + vec3(-cos(volta) * 0.55 * forca, 0.0, 0.0) * sign(n.z));
-    } else if (parte < 10) {
-      float a = iEstado.z * 6.2831853 * pivo.w; float c = cos(a); float s = sin(a);
-      q.xy = mat2(c, s, -s, c) * q.xy; n.xy = mat2(c, s, -s, c) * n.xy;
-    }
+    } else if (andar == 1) { q.xy = mat2(c, s, -s, c) * q.xy; n.xy = mat2(c, s, -s, c) * n.xy; }
+    else if (andar == 2) { q.xz = mat2(c, s, -s, c) * q.xz; n.xz = mat2(c, s, -s, c) * n.xz; }
+    else if (andar == 3) { q.yz = mat2(c, s, -s, c) * q.yz; n.yz = mat2(c, s, -s, c) * n.yz; }
+    // o fole enche e esvazia, com o fundo preso no cavalete
+    else if (andar == 4) q.y *= 0.62 + 0.38 * c;
     p = q + pivo.xyz;
   }
   bool ruina = aDados.y == 0.0;

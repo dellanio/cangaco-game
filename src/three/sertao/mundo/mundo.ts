@@ -68,7 +68,7 @@ export function criarMundo(cena: Scene, acervo: Acervo): Mundo {
   const casas = new FamiliaDePecas(cena, ambiente, [
     ...[...acervo.predios].map(([nome, modelo]) => ({ nome, modelo, sombra: true })),
     ...[...acervo.mercadorias].map(([nome, modelo]) => ({ nome, modelo, sombra: false })),
-  ]);
+  ], 'casas');
   const predios = criarCamadaDePredios(casas, acervo, alturas);
   const estoque = criarEstoque(casas, acervo, alturas);
   const gente = criarCamadaDeGente(cena, ambiente, acervo, fracao);
