@@ -208,6 +208,12 @@ function passoIndoAtacar(state: GameState, u: Unidade, dados: GameData): Resulta
   return semEventos(comUnidade(state, andou));
 }
 
+/** O predio depois do golpe. A obra guarda o que perdeu, para o martelo nao o repor (K-COMBATE-GOLPE-NA-OBRA-FICA). */
+function comOGolpe(alvo: Predio, hp: number): Predio {
+  if (alvo.estado !== 'obra') return { ...alvo, hp };
+  return { ...alvo, hp, obra: { ...alvo.obra, ferida: (alvo.obra.ferida ?? 0) + alvo.hp - hp } };
+}
+
 function passoAtacando(state: GameState, u: Unidade, dados: GameData): ResultadoDeSistema {
   const alvo = alvoDaOrdem(state, u);
   if (alvo === null) return semEventos(comUnidade(state, ocioso(u)));
@@ -223,7 +229,7 @@ function passoAtacando(state: GameState, u: Unidade, dados: GameData): Resultado
   const hp = Math.max(0, alvo.hp - dano);
   const golpe: GameEvent = { type: 'building-attacked', predio: alvo.id, unidade: u.id, dano: alvo.hp - hp, hp };
   if (hp > 0) {
-    const r = recargaContraPredio(comPredio(state, { ...alvo, hp }), u, dados);
+    const r = recargaContraPredio(comPredio(state, comOGolpe(alvo, hp)), u, dados);
     return { state: comUnidade(r.state, { ...u, fsmData: { alvo: alvo.id, recarga: r.ticks } }), events: [golpe] };
   }
   // hp zero: o predio sai pelo caminho da demolicao, SEM devolucao (PARA REVISAO:

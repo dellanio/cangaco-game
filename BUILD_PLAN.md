@@ -11553,6 +11553,19 @@ Os modelos saem de `tools/sertao/blender/predios*.py`, com o kit do piloto (taip
 6. O jogador automático que ataca passa a cortar a rota em Itabaiana e a esperar o portão em João Pessoa. Os alvos A a E de
    `tools/jogar-campanha.js` são conferidos nas dez fases.
 
+#### K-COMBATE-GOLPE-NA-OBRA-FICA — o golpe em obra não se desfaz com o martelo (só sim)
+**De onde vem.** Em Santa Rita (8) a vitória pede o último prédio no chão. Onze soldados golpearam um quartel em obra por mais de 5.000 passos e ele não
+caiu: o obreiro repunha a vida perdida sem gastar material. No KaM o esforço da obra e o dano são duas contas (`src/houses/KM_Houses.pas:1173-1176`,
+`:1251` "nevermind applied damage", `:1296-1325`), e a obra ferida só se conserta depois de pronta, pelo reparo.
+**Aceite (escrito antes do código):**
+1. A obra guarda quanto já perdeu em golpes. O martelo só sobe até o que o material entregue permite, **menos** o que foi perdido. Obra que nunca
+   levou golpe fica igual a antes, byte a byte: o campo só existe depois do primeiro golpe.
+2. A obra ferida termina com o material dela, e fica pronta com a vida total menos a perdida. O reparo ligado conserta o resto, como em qualquer prédio.
+3. Com obreiros martelando e soldados golpeando a mesma obra, a vida posta nunca passa de `material entregue − perdido`, e a obra cai em tempo finito.
+   Hoje, no mesmo cenário, ela não cai: o teste falha antes do código.
+4. Obra ferida atravessa salvar e carregar, e a mesma corrida duas vezes dá o mesmo estado. Save antigo, sem o campo, carrega como obra inteira.
+5. As gravações de referência em que nenhuma obra é golpeada continuam com o mesmo hash. Se alguma mudar, a causa vai para o `PROGRESS.md` antes de regravar.
+
 #### K-TELA-ROTEIRO-DA-CAMPANHA — abertura, falas, objetivos, motivo da derrota e desfecho
 **Aceite (escrito antes do código):**
 1. **O roteiro é dado da tela.** `data/roteiro-da-campanha.json` tem abertura, fecho, objetivos, lugares e uma fala para cada marco das dez fases. A sim não o lê.
