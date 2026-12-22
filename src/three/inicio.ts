@@ -31,7 +31,7 @@ import type { PreferenciasVivas, VolumePadrao } from '../preferencias-de-som';
 import { criarDicasVivas } from '../preferencias-de-dicas';
 import type { DicasVivas } from '../preferencias-de-dicas';
 import tabelaDeSom from '../../data/som.json';
-import { codigoDaSalaNoCaminho, enderecoDoServidor, pedeSalaNova } from '../sala-na-url';
+import { conviteNaBusca, enderecoDoServidor, enderecosDaSala, pedeSalaNova } from '../sala-na-url';
 import { criarCanal } from '../rede/transporte-ws';
 import type { Canal } from '../rede/transporte-ws';
 import { criarClienteDeSala } from '../rede/cliente-de-sala';
@@ -100,16 +100,18 @@ function abrirSala(codigo: string | null, ajuda: Ajuda | null = null): Promise<v
     socket.addEventListener('open', () => { cliente.aberto(); });
     socket.addEventListener('error', () => { canal.fechar(); });
     let saguao: Saguao | null = null;
+    // MIG-THREE-SALA-EM-REDE: o convite, o menu e a outra sala continuam no 3D (`/` e `/sala/<CODIGO>` sao do 2D)
+    const enderecos = enderecosDaSala(window.location);
     saguao = montarSaguao(cliente, {
       codigoDoLink: codigo,
       velocidades: gameData.tempo.velocidadeDeJogo.opcoes,
       mapas: [{ id: ID_DO_MAPA_EM_REDE, vagas: 2 }, ...MAPAS_DE_SALA.map((m) => ({ id: m.id, vagas: m.maxJogadores }))],
       nomeSalvo: () => { try { return gaveta?.getItem(CHAVE_DO_NOME) ?? null; } catch { return null; } },
       guardarNome: (nome) => { try { gaveta?.setItem(CHAVE_DO_NOME, nome); } catch { /* sem gaveta: pergunta de novo da proxima vez */ } },
-      linkDaSala: (c) => `${window.location.origin}/sala/${c}`,
+      linkDaSala: (c) => enderecos.convite(c),
       copiar: (texto) => navigator.clipboard.writeText(texto),
-      aoVoltarAoMenu: () => { canal.fechar(); window.location.assign('/?menu'); },
-      aoCriarOutra: () => { canal.fechar(); window.location.assign('/?sala=nova'); },
+      aoVoltarAoMenu: () => { canal.fechar(); window.location.assign(enderecos.menu); },
+      aoCriarOutra: () => { canal.fechar(); window.location.assign(enderecos.novaSala); },
     });
     let comecou = false;
     cliente.aoMudar((s) => {
@@ -193,8 +195,8 @@ void iniciarSeHouverWebgl(document, async () => {
   if (import.meta.env.DEV && tiposDeDepuracao(window.location.search).includes(new URLSearchParams(window.location.search).get('vitrine') ?? '')) {
     return import('../render/vitrine-serf');
   }
-  // J-TELA-SALA-POR-LINK: /sala/<CODIGO> abre direto no saguao dessa sala; ?sala=nova, no pedido de nome para criar uma
-  const codigoDaSala = codigoDaSalaNoCaminho(window.location.pathname);
+  // J-TELA-SALA-POR-LINK: ?entrar=<CODIGO> abre direto no saguao dessa sala; ?sala=nova, no pedido de nome para criar uma
+  const codigoDaSala = conviteNaBusca(window.location.search);
   if (codigoDaSala !== null) return abrirSala(codigoDaSala);
   if (pedeSalaNova(window.location.search)) return abrirSala(null);
   if (abreNoMenu(window.location.search)) return abrirMenu();

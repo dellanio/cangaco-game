@@ -14,6 +14,27 @@ export function pedeSalaNova(busca: string): boolean {
 }
 
 /**
+ * MIG-THREE-SALA-EM-REDE — os enderecos da sala na pagina 3D. `/sala/<CODIGO>` e do 2D (o servidor entrega o `index.html`
+ * nesse caminho), entao o convite do 3D volta para a propria pagina, com `?entrar=<CODIGO>`. O `?servidor=` acompanha.
+ */
+export function enderecosDaSala(local: { readonly origin: string; readonly pathname: string; readonly search: string }): {
+  convite(codigo: string): string; readonly menu: string; readonly novaSala: string;
+} {
+  const servidor = new URLSearchParams(local.search).get('servidor');
+  const resto = servidor !== null && servidor !== '' ? `&servidor=${servidor}` : '';
+  return {
+    convite: (codigo) => `${local.origin}${local.pathname}?entrar=${codigo}${resto}`,
+    menu: `${local.pathname}?menu${resto}`,
+    novaSala: `${local.pathname}?sala=nova${resto}`,
+  };
+}
+
+/** O codigo (em maiusculas) de `?entrar=<CODIGO>`, ou `null` se a busca nao e um convite. */
+export function conviteNaBusca(busca: string): string | null {
+  return codigoDaSalaNoCaminho(`/sala/${new URLSearchParams(busca).get('entrar') ?? ''}`);
+}
+
+/**
  * O endereco do WebSocket: o mesmo host da pagina, em `/ws` (o Caddy repassa). `?servidor=host:porta` troca o host (o
  * roteiro e o desenvolvimento, em que o servidor de salas esta noutra porta).
  */

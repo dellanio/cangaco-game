@@ -28,6 +28,8 @@ export interface FonteDoMinimapa {
   centrarEm(tile: { readonly gx: number; readonly gy: number }): void;
   /** F-TELA-NEVOA — a cor e os alfas da nevoa (`configDoMapa.nevoa`). */
   readonly nevoa: CoresDaNevoa;
+  /** MIG-THREE-SALA-EM-REDE — o lado desta maquina: a nevoa e a dele. Ausente, o do jogador do solo. */
+  readonly lado?: number;
 }
 
 export interface Minimapa {
@@ -58,6 +60,7 @@ export function montarMinimapa(fonte: FonteDoMinimapa): Minimapa {
   terreno.height = altura;
   terreno.getContext('2d')?.putImageData(new ImageData(pixelsDoTerreno(fonte.terreno), largura, altura), 0, 0);
 
+  const lado = fonte.lado ?? LADO_DO_JOGADOR;
   let ultimo: GameState | null = null;
   const nevoa = document.createElement('canvas');
   nevoa.width = largura;
@@ -85,19 +88,19 @@ export function montarMinimapa(fonte: FonteDoMinimapa): Minimapa {
     // estado muda), e o predio inimigo fora da vista nao entra
     if (ultimo !== null && ultimo !== estadoDaNevoa) {
       estadoDaNevoa = ultimo;
-      texturaDaNevoa(ultimo, fonte.nevoa, { largura, altura }, pixelsDaNevoa);
+      texturaDaNevoa(ultimo, fonte.nevoa, { largura, altura }, pixelsDaNevoa, lado);
       nevoa.getContext('2d')?.putImageData(new ImageData(pixelsDaNevoa, largura, altura), 0, 0);
     }
     if (comNevoa) pincel.drawImage(nevoa, e.x0, e.y0, largura * e.pxPorTile, altura * e.pxPorTile);
     let predios = 0;
     let inimigos = 0;
     if (ultimo !== null) {
-      const foraDaVista = prediosInimigosForaDaVista(ultimo);
+      const foraDaVista = prediosInimigosForaDaVista(ultimo, lado);
       for (const id of ultimo.predios.ordem) {
         const p = ultimo.predios.porId[id];
         const caixa = p === undefined ? null : fonte.caixaDoPredio(p.tipo, p.gx, p.gy);
         if (p === undefined || caixa === null || foraDaVista.has(id)) continue;
-        if (p.lado !== LADO_DO_JOGADOR) inimigos += 1;
+        if (p.lado !== lado) inimigos += 1;
         const r = retanguloNoMinimapa(caixa, e);
         const lw = Math.max(LADO_MINIMO_DO_PREDIO_PX, r.largura);
         const lh = Math.max(LADO_MINIMO_DO_PREDIO_PX, r.altura);

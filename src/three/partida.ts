@@ -23,6 +23,7 @@ import { acompanharFimDePartida, criarLaco, nascerPausadoPelaUrl, pausarAoOculta
 import { iniciarJogo } from './game';
 import type { LayerFactory } from './layers/contracts';
 import { createVisibilityMask } from './layers/visibility';
+import { centroInicialDaTela } from './centro-inicial';
 import { montarHud } from '../ui/hud';
 import { montarBarraRapida } from '../ui/barra-rapida';
 import type { ConfigDaBarra } from '../ui/barra-rapida';
@@ -432,6 +433,8 @@ export function iniciarPartida(
   const jogo = iniciarJogo(ferramenta, entrada, laco, navegacao, selecaoMilitar, (fracao) => {
     carregamento?.atualizar(fracao);
   }, createLayers, () => selecao.predio, visibilidade);
+  // MIG-THREE-SALA-EM-REDE: numa sala, a tela abre na vila do lado DESTA maquina
+  if (rede !== null) jogo.centrarCameraEm(centroInicialDaTela(sessao.estado, gameData, ladoLocal, true));
 
   // D-TELA-02 — o minimapa, depois da barra (ele toma o lugar do placeholder dela). O
   // terreno, o footprint e a camera chegam daqui: `ui/` nao le `sim/data` nem o funil.
@@ -442,6 +445,7 @@ export function iniciarPartida(
     vista: () => jogo.vistaDaCamera(),
     centrarEm: (tile) => jogo.centrarCameraEm(tile),
     nevoa: configDoMapa.nevoa,
+    lado: ladoLocal,
   });
 
   // I-TELA-DICAS-NA-PRIMEIRA-VEZ — a dica de primeira vez. Derivada do estado; o que ja foi visto
