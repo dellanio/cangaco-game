@@ -435,27 +435,70 @@
     "aceites": [
       {
         "id": "b0-mesma-partida",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b0-mesma-partida",
+            "prova": "tres-paginas"
+          }
+        ]
       },
       {
         "id": "b0-isolamento",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b0-isolamento"
+          },
+          {
+            "caso": "b0-mesma-partida",
+            "prova": "tres-paginas"
+          }
+        ]
       },
       {
         "id": "b0-base-registrada",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b0-base-registrada",
+            "prova": "testes"
+          },
+          {
+            "caso": "b0-base-registrada",
+            "prova": "simulacao"
+          },
+          {
+            "caso": "b0-base-registrada",
+            "prova": "desenho-antigo"
+          }
+        ]
       },
       {
         "id": "b0-verificador",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b0-verificador"
+          }
+        ]
       },
       {
         "id": "b1-hashes-identicos",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b1-antes-e-depois",
+            "prova": "hashes-e-custo"
+          },
+          {
+            "caso": "b1-busca-igual-a-varredura"
+          }
+        ]
       },
       {
         "id": "b1-custo-medido",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b1-antes-e-depois",
+            "prova": "hashes-e-custo"
+          }
+        ]
       },
       {
         "id": "b2-batalhas-20-60-150",

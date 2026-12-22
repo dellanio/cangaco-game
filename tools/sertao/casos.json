@@ -1,4 +1,210 @@
 {
   "_doc": "Os casos de prova, declarados ANTES da rodada: comando, entradas de que dependem, testes, provas e o estado que a imagem tem de mostrar.",
-  "casos": []
+  "casos": [
+    {
+      "id": "b0-mesma-partida",
+      "entradas": [
+        "src",
+        "data",
+        "index.html",
+        "three.html",
+        "sertao.html",
+        "tools/shots/K-TELA-SERTAO-PAGINA.js"
+      ],
+      "comando": [
+        "npm",
+        "run",
+        "shot",
+        "--",
+        "K-TELA-SERTAO-PAGINA"
+      ],
+      "testes": [],
+      "provas": [
+        {
+          "id": "tres-paginas",
+          "tipo": "dados",
+          "arquivo": "test-output/K-TELA-SERTAO-PAGINA.json",
+          "exige": [
+            {
+              "campo": "iguais",
+              "igual": true
+            },
+            {
+              "campo": "lado",
+              "igual": 0
+            },
+            {
+              "campo": "paginas.sertao.passosDaVila",
+              "min": 300
+            },
+            {
+              "campo": "paginas.sertao.passosDaTropa",
+              "min": 200
+            },
+            {
+              "campo": "paginas.sertao.comandos",
+              "min": 3
+            },
+            {
+              "campo": "requisicoesAntigas",
+              "igual": 0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b0-isolamento",
+      "entradas": [
+        "src/three/sertao",
+        "src/ui",
+        "sertao.html",
+        "vite.sertao.config.mts",
+        "public/sertao-novo",
+        "tools/sertao/isolamento.mjs",
+        "tools/sertao/conferir-build.mjs",
+        "tools/sertao/pele.mjs"
+      ],
+      "comando": [
+        "npm",
+        "run",
+        "build:sertao"
+      ],
+      "testes": [
+        "tests/sertao/K-TELA-SERTAO-ISOLAMENTO.test.ts"
+      ],
+      "provas": []
+    },
+    {
+      "id": "b0-base-registrada",
+      "entradas": [
+        "docs/propostas/evidencias/base-b0"
+      ],
+      "comando": [],
+      "testes": [],
+      "provas": [
+        {
+          "id": "testes",
+          "tipo": "dados",
+          "gerada": false,
+          "arquivo": "docs/propostas/evidencias/base-b0/testes.json",
+          "exige": [
+            {
+              "campo": "commit",
+              "igual": "2af05d4a835d21aefe9ebf6981a6a7fb608c9430"
+            },
+            {
+              "campo": "comandos.verify.saida",
+              "igual": 1
+            },
+            {
+              "campo": "comandos.determinismo.saida",
+              "igual": 0
+            },
+            {
+              "campo": "shotTodos.total",
+              "igual": 110
+            }
+          ]
+        },
+        {
+          "id": "simulacao",
+          "tipo": "dados",
+          "gerada": false,
+          "arquivo": "docs/propostas/evidencias/base-b0/simulacao.json",
+          "exige": [
+            {
+              "campo": "casos.mista-1000.passos",
+              "igual": 300
+            },
+            {
+              "campo": "casos.batalha-300x300.passos",
+              "igual": 300
+            }
+          ]
+        },
+        {
+          "id": "desenho-antigo",
+          "tipo": "dados",
+          "gerada": false,
+          "arquivo": "docs/propostas/evidencias/base-b0/tela-three.json",
+          "exige": [
+            {
+              "campo": "segundos",
+              "igual": 30
+            },
+            {
+              "campo": "linhas.length",
+              "min": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b0-verificador",
+      "entradas": [
+        "tools/sertao/placar-regra.mjs",
+        "tools/sertao/placar.mjs",
+        "tools/sertao/arquivos.mjs",
+        "tests/sertao/K-ENTREGA-PLACAR.test.ts"
+      ],
+      "comando": [],
+      "testes": [
+        "tests/sertao/K-ENTREGA-PLACAR.test.ts"
+      ],
+      "provas": []
+    },
+    {
+      "id": "b1-busca-igual-a-varredura",
+      "entradas": [
+        "src/sim",
+        "data",
+        "tests/K-MOVIMENTO-INDICE-POR-TILE.test.ts",
+        "tests/fixtures/hashes-da-base-b0.json"
+      ],
+      "comando": [],
+      "testes": [
+        "tests/K-MOVIMENTO-INDICE-POR-TILE.test.ts"
+      ],
+      "provas": []
+    },
+    {
+      "id": "b1-antes-e-depois",
+      "entradas": [
+        "docs/propostas/evidencias/base-b0/simulacao.json",
+        "docs/propostas/evidencias/b1/simulacao.json",
+        "tools/sertao/comparar-sim.mjs"
+      ],
+      "comando": [
+        "node",
+        "tools/sertao/comparar-sim.mjs",
+        "docs/propostas/evidencias/base-b0/simulacao.json",
+        "docs/propostas/evidencias/b1/simulacao.json",
+        "test-output/b1-antes-e-depois.json"
+      ],
+      "testes": [],
+      "provas": [
+        {
+          "id": "hashes-e-custo",
+          "tipo": "dados",
+          "arquivo": "test-output/b1-antes-e-depois.json",
+          "exige": [
+            {
+              "campo": "hashesIguais",
+              "min": 93
+            },
+            {
+              "campo": "hashesDiferentes",
+              "igual": 0
+            },
+            {
+              "campo": "metasCumpridas",
+              "igual": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
 }

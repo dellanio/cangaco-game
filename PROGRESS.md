@@ -2978,7 +2978,7 @@ com upstream em `origin/3d/claude-igreja`; portão de envio ligado neste reposit
 - **K-MOVIMENTO-INDICE-POR-TILE (quem está neste tile, sem percorrer o mapa) — concluído.** `src/sim/indice-por-tile.ts` monta, a
   partir do estado, quem está e quem ocupa cada tile, e o atualiza a cada troca de unidade. Fica fora do `GameState` e do save. As
   buscas de colisão, combate, carga, cerco, padre, marcha e IA consultam o índice, com o desempate de `unidades.ordem`.
-  - **Verificado (mesmo resultado):** 117 hashes iguais aos da base, nos mesmos passos, nos oito cenários (120, 300, 600 e 1.000
+  - **Verificado (mesmo resultado):** 93 hashes iguais aos da base (eu tinha escrito 117; a contagem certa é a de `tools/sertao/comparar-sim.mjs`), nos mesmos passos, nos oito cenários (120, 300, 600 e 1.000
     unidades, três batalhas e os empates) e nas duas gravações. `K-MOVIMENTO-INDICE-POR-TILE` compara cada busca com a varredura
     completa em estados sorteados e confere os hashes guardados em `tests/fixtures/hashes-da-base-b0.json`.
   - **Verificado (custo por passo, máquina livre, mediana / p95 em ms; `docs/propostas/evidencias/b1/simulacao.json`):**
@@ -3001,15 +3001,14 @@ com upstream em `origin/3d/claude-igreja`; portão de envio ligado neste reposit
     outra partida desenhando ao lado, ela ficou pronta entre 23 e 29 s depois do F5, rente ao limite de 30 s da espera. Esse limite só
     existe para o caso de travar e passou a 90 s. As conferências são as mesmas: 84 ticks em comum, nenhum hash diferente.
   - **Correção de hipótese:** eu supunha máquina carregada por outra sessão. Com a máquina livre falhou igual.
-
-### 2026-12-22 · K-COMIDA-REFEICAO-GARANTIDA (o cenário longo da refeição volta ao que promete)
-- **Causa, por varredura de 9df9a34 a 2af05d4a (29 commits, um a um, num clone):** `488d56e5` (I-OBRA-RUA-TRES-BATIDAS) 37 → 36;
-  `b0b63691` (I-PRODUCAO-LENHADOR-PLANTA-EM-CHAO-LIMPO-SORTEADO) → 18; `e6074638` (I-PRODUCAO-LENHADOR-NAO-PLANTA-NA-VILA) → 34. São
-  regras novas de propósito, que mudam o passo em que a vila fica pronta.
-- **Não é defeito do jogo, medido:** a mesma vila sem a garantia dá 37 refeições com 16 viagens perdidas; com ela, 34 e nenhuma. A menor
-  condição depois da primeira refeição é igual (5.570 sem, 5.569 com; o alerta é 4.200) e ninguém morre. A contagem cai porque quem
-  espera em casa come duas comidas de uma vez e volta mais tarde.
-- **O teste** deixou de comparar com o número fixo de 2026-10-01. Corre a vila com e sem a garantia, tira o mínimo dos limiares de
-  `condition.json` (26 nesta vila) e cobra que ninguém chegue ao alerta depois da primeira refeição. Normal e deslocado: código 0.
-- `D-TRANSPORTE-03-T2` (oferta e demanda), que falhava só na suíte longa deslocada, passa desde `6bd4ab41` (K-TERRENO-MUNDO-DESLOCADO):
-  código 0 na corrida isolada. **Falta** a `test:longo` inteira, que roda no fecho de B0.
+- **K-COMIDA-REFEICAO-GARANTIDA (o cenário longo da refeição volta ao que promete) — concluído.**
+  - **Causa, por varredura de 9df9a34 a 2af05d4a (29 commits, um a um, num clone):** `488d56e5` (I-OBRA-RUA-TRES-BATIDAS) 37 → 36;
+    `b0b63691` (I-PRODUCAO-LENHADOR-PLANTA-EM-CHAO-LIMPO-SORTEADO) → 18; `e6074638` (I-PRODUCAO-LENHADOR-NAO-PLANTA-NA-VILA) → 34. São
+    regras novas de propósito, que mudam o passo em que a vila fica pronta.
+  - **Não é defeito do jogo, medido:** a mesma vila sem a garantia dá 37 refeições com 16 viagens perdidas; com ela, 34 e nenhuma. A menor
+    condição depois da primeira refeição é igual (5.570 sem, 5.569 com; o alerta é 4.200) e ninguém morre. A contagem cai porque quem
+    espera em casa come duas comidas de uma vez e volta mais tarde.
+  - **O teste** deixou de comparar com o número fixo de 2026-10-01. Corre a vila com e sem a garantia, tira o mínimo dos limiares de
+    `condition.json` (26 nesta vila) e cobra que ninguém chegue ao alerta depois da primeira refeição. Normal e deslocado: código 0.
+  - `D-TRANSPORTE-03-T2` (oferta e demanda), que falhava só na suíte longa deslocada, passa desde `6bd4ab41` (K-TERRENO-MUNDO-DESLOCADO):
+    código 0 na corrida isolada. **Falta** a `test:longo` inteira, que roda no fecho de B0.
