@@ -2899,3 +2899,14 @@ Aceite antes do codigo: `94c6cc7b`, com emenda `22a42e54` (sao 28 ids do manifes
   `["storehouse","schoolhouse"]` (`rotulos-predios-antes.png`); depois, `[]` (`rotulos-predios.png`).
   `verify:rapido` verde. Não há teste automatizado: `game.ts` depende de WebGL e DOM, e nenhum teste da suíte o
   carrega.
+
+## 2026-12-22 — Auditoria visual e proposta de reconstrução Three.js
+
+- [Certo] O operador escolheu o sertão de 1930 como referência para a arte nova. As referências de RTS medieval orientam a leitura e o acabamento. A simulação e os bandos fictícios permanecem.
+- [Certo] Plano para avaliação em [Reconstrução visual do RTS em Three.js](docs/propostas/2026-12-22-reconstrucao-visual-three.md). Conferidos GDD, dados, fontes da revisão 816c3f2, capturas e registros históricos de desempenho. Sem nova medição do jogo. Nenhuma implementação ou novo aceite no BUILD_PLAN.md. A fase 0 aguarda aprovação.
+- [Certo] O operador autorizou, a qualquer momento, o uso do Codex ou do `agy` da máquina para gerar imagens, do Meshy para gerar modelos 3D das unidades que faltarem e do Blender local como alternativa ou complemento. O [prompt de reconstrução](docs/propostas/prompt-reconstrucao-visual-three.md) e o plano dispensam nova autorização por peça ou família de arte. A Fase 0 continua pendente de aprovação.
+- [Provável] A prévia deve provar a leitura da cadeia milho → fubá → cuscuz, a orientação da tropa e a distinção entre trabalho e espera antes da produção do catálogo.
+
+## Perguntas em aberto
+
+- [Certo] O contrato atual de composição em CLAUDE.md §4 prevê mixer por unidade e seleção pelo plano Y=0. Para o novo renderer isolado, a aprovação permite formalizar animação coletiva na GPU e interseção com o relevo visual, mantendo a célula lógica como autoridade? A proposta detalha essas mudanças e o teste de equivalência. O adaptador vigente segue intacto.
