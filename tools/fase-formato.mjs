@@ -11,7 +11,7 @@ export const RECURSOS_DO_MAPA = ['rock', 'tree', 'fish', 'grapes', 'coal', 'iron
 
 const ORDEM_DA_FASE = [
   'id', 'fase', 'local', 'titulo', 'ato', 'modo', 'escala', 'semente', 'gerador', '_doc',
-  'narrativa', 'desafio', 'libera', 'objetivos', 'ondas', 'lados', 'mapa',
+  'narrativa', 'desafio', 'libera', 'objetivos', 'ondas', 'fuga', 'portao', 'marcos', 'lados', 'mapa',
 ];
 const ORDEM_DO_LADO = ['lado', 'nome', 'estoque', 'predios', 'unidades', 'ia'];
 const ORDEM_DO_PREDIO = ['id', 'gx', 'gy'];

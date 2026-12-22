@@ -17,6 +17,7 @@ import { classeDaUnidade, condicaoCheiaDoTipo } from '../condicao';
 import { faseDaCampanha, tilesParaNascer } from '../fase';
 import { alvoDoAtaque } from './ia';
 import { emAtaque, partirParaOAtaque } from './ataque';
+import { andarOsMarcos } from './marcos-da-fase';
 import type { ResultadoDeSistema } from './jobs';
 import type { FimDaPartida } from '../partida';
 
@@ -117,8 +118,9 @@ export function sistemaDaFase(state: GameState, dados: GameData, tick: number): 
     if (vale === null) return;
     contagem[chave] = vale ? (contagem[chave] ?? 0) + 1 : 0;
   });
-  estado = { ...estado, contagem };
-  return { state: { ...s, fase: estado }, events };
+  const marcos = andarOsMarcos(s, state.fase, { ...estado, contagem }, fase, dados, tick);
+  events.push(...marcos.events);
+  return { state: { ...marcos.state, fase: marcos.estado }, events };
 }
 
 /** Um objetivo de VITORIA vale no estado. */
@@ -148,6 +150,8 @@ function derrotaVale(s: GameState, o: ObjetivoDaFaseData, f: EstadoDaFase, tick:
   switch (o.tipo) {
     case 'perder':
       if (o.alvo === 'tropas') return militaresDoLado(s, lado, dados).length === 0;
+      // capturar pede a pessoa viva: morta, a fase nao tem mais como ser vencida
+      if (o.unidade !== undefined) return !vivas(s).some((u) => u.lado === lado && u.tipo === o.unidade);
       { const tipos = tiposDePe(s, lado); return (o.predios ?? []).every((t) => !tipos.has(t)); }
     case 'proteger': {
       const tipos = tiposDePe(s, lado);
@@ -155,9 +159,18 @@ function derrotaVale(s: GameState, o: ObjetivoDaFaseData, f: EstadoDaFase, tick:
     }
     case 'prazo':
       return tick - f.inicio >= (o.ticks ?? Infinity);
+    case 'fugir':
+      return f.fuga?.momento === 'escapou';
     default:
       return false;
   }
+}
+
+/** O primeiro objetivo de derrota que vale no estado, ou `null`: o que a tela diz a quem perdeu. */
+export function motivoDaDerrota(state: GameState, dados: GameData, tick = state.tick): ObjetivoDaFaseData | null {
+  const f = state.fase;
+  if (f === undefined) return null;
+  return faseDaCampanha(f.id, dados).objetivos.derrota.find((o) => derrotaVale(state, o, f, tick, dados)) ?? null;
 }
 
 /** O fim da fase no estado, no tick `tick`, ou `null` enquanto ela corre. */
@@ -165,7 +178,7 @@ export function resultadoDaFase(state: GameState, dados: GameData, tick: number)
   const f = state.fase;
   if (f === undefined) return null;
   const fase = faseDaCampanha(f.id, dados);
-  if (fase.objetivos.derrota.some((o) => derrotaVale(state, o, f, tick, dados))) return 'derrota';
+  if (motivoDaDerrota(state, dados, tick) !== null) return 'derrota';
   if (fase.objetivos.vitoria.length > 0 && fase.objetivos.vitoria.every((o, i) => vitoriaVale(state, o, i, f, dados))) return 'vitoria';
   return null;
 }

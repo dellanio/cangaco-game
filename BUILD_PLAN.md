@@ -11561,3 +11561,22 @@ Os modelos saem de `tools/sertao/blender/predios*.py`, com o kit do piloto (taip
    capturada na partida real, da coleta ao armazém, com a carga nas costas de quem leva e na pilha de quem recebe.
 2. As 28 mercadorias são reconhecíveis na mão, na pilha e no painel: a mesma forma nas três escalas, numa prancha aberta e criticada.
 3. As pilhas ficam dentro do lote e a célula da porta fica livre, conferido no modelo e na partida.
+
+### Bloco B7 — dez fases e roteiro
+
+#### K-COMBATE-FASE-COM-MARCOS — a fuga, o portão e os momentos em que o roteiro fala (só sim e dados)
+**Aceite (escrito antes do código):**
+1. **Marcos em dados.** Cada fase declara os momentos dela: tempo, prédio ferido, prédio caído, onda vencida, área alcançada, fuga e portão.
+   Cada marco acontece uma vez, no passo em que a condição vale, sai num evento e fica no estado. Atravessa salvar, carregar e repetir a partida.
+   A sim não conhece o texto. As dez fases têm marcos, e o validador recusa marco que aponta o que a fase não tem.
+2. **Itabaiana (7).** Vicente foge quando a tropa do jogador chega a 12 células dele: primeiro o preparo, com aviso, e depois a corrida pela rota
+   declarada, que passa pelo corredor do leste. Entrar pela frente com a tropa toda perde: ele escapa, e escapar é derrota com motivo
+   próprio. Com um grupo no corredor antes do susto, ele para cercado e a captura termina em vitória. Quando o cerco se abre, volta a correr. Vicente morto
+   também é derrota, porque a fase não teria mais como ser vencida.
+3. **João Pessoa (9).** O portão do oeste começa trancado. Avisa, abre, avisa que vai fechar e fecha, nos tempos do dado. Fechado, ninguém
+   passa por ele nem acha caminho por ele; aberto, sim. Ele não fecha em cima de ninguém. A passagem estreita do norte fica aberta: perder o
+   portão custa caro, mas a fase continua possível. A casa grande ferida tem aviso antes da derrota.
+4. **Cabedelo (10).** São dois objetivos, o forte e o ancoradouro, e a vitória pede os dois. O embarque avisa no meio, perto do fim e no fim do prazo.
+5. A mesma fase com os mesmos comandos dá o mesmo hash. O mapa sai da fonte Tiled e do gerador, que continuam batendo com o disco.
+6. O jogador automático que ataca passa a cortar a rota em Itabaiana e a esperar o portão em João Pessoa. Os alvos A a E de
+   `tools/jogar-campanha.js` são conferidos nas dez fases.

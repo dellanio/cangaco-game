@@ -661,13 +661,57 @@ export interface OndaDaFaseData {
 /** I-COMBATE-FASE-ONDAS-E-OBJETIVOS — uma condicao de vitoria ou derrota (o vocabulario do desenho,
  *  secao 2), com o tempo ja em ticks. */
 export interface ObjetivoDaFaseData {
-  readonly tipo: 'destruir' | 'perder' | 'proteger' | 'prazo' | 'sobreviver' | 'manter' | 'capturar';
+  readonly tipo: 'destruir' | 'perder' | 'proteger' | 'prazo' | 'sobreviver' | 'manter' | 'capturar' | 'fugir';
   readonly lado?: number;
   readonly alvo?: 'predios' | 'tropas';
   readonly predios?: readonly string[];
   readonly unidade?: string;
   readonly ticks?: Ticks;
   readonly ondas?: number;
+}
+
+/** K-COMBATE-FASE-COM-MARCOS — quando um marco da fase acontece. Cada marco acontece uma vez. */
+export type QuandoDoMarco =
+  | { readonly tipo: 'tempo'; readonly tick: Ticks }
+  /** Ja cairam `quantos` predios desse tipo, dos que a fase poe no comeco. */
+  | { readonly tipo: 'predio-caido'; readonly lado: number; readonly predio: string; readonly quantos: number }
+  /** Algum predio pronto desse tipo ficou com ate `porcento` da vida. */
+  | { readonly tipo: 'predio-ferido'; readonly lado: number; readonly predio: string; readonly porcento: number }
+  /** A onda `onda` (a primeira e 1) ja nasceu, e nao ha tropa de onda viva. */
+  | { readonly tipo: 'onda-vencida'; readonly onda: number }
+  /** Um militar do lado chegou a ate `raio_tiles` do ponto. */
+  | { readonly tipo: 'area-alcancada'; readonly lado: number; readonly gx: number; readonly gy: number; readonly raio_tiles: number }
+  | { readonly tipo: 'fuga'; readonly momento: MomentoDaFuga }
+  | { readonly tipo: 'portao'; readonly momento: MomentoDoPortao };
+export type MomentoDaFuga = 'preparo' | 'correndo' | 'cercada' | 'escapou';
+export type MomentoDoPortao = 'aviso' | 'aberto' | 'fechando' | 'fechado';
+export interface MarcoDaFaseData { readonly id: string; readonly quando: QuandoDoMarco }
+
+/** K-COMBATE-FASE-COM-MARCOS — a unidade que a fase manda capturar foge quando a tropa do jogador chega perto. */
+export interface FugaDaFaseData {
+  readonly lado: number;
+  readonly unidade: string;
+  /** A tropa do jogador a ate esta distancia dela comeca o preparo. */
+  readonly raioDaAmeaca_tiles: number;
+  /** O aviso: quanto ela leva entre a ameaca e a partida. */
+  readonly preparo: Ticks;
+  /** Com tropa do jogador a ate esta distancia, ela nao segue: para onde esta. */
+  readonly raioDoCerco_tiles: number;
+  /** Por onde ela foge, ponto a ponto: o ultimo e a saida. Ela nao inventa outro caminho, e por isso da para corta-lo. */
+  readonly rota: readonly PontoDaFase[];
+  /** A ate esta distancia de um ponto, ela segue para o proximo; no ultimo, escapou. */
+  readonly raioDoPonto_tiles: number;
+}
+
+/** K-COMBATE-FASE-COM-MARCOS — um portao que abre por um tempo. Fechado, cada tile dele tem um recurso que nao deixa passar. */
+export interface PortaoDaFaseData {
+  readonly tiles: readonly (readonly [number, number])[];
+  readonly recurso: string;
+  readonly avisa: Ticks;
+  readonly abre: Ticks;
+  /** O segundo aviso, antes de fechar. */
+  readonly vaiFechar: Ticks;
+  readonly fecha: Ticks;
 }
 
 /** I-TERRENO-FASE-NA-SIM — uma fase da campanha, sem o mapa. */
@@ -680,6 +724,9 @@ export interface FaseData {
   readonly objetivos: { readonly vitoria: readonly ObjetivoDaFaseData[]; readonly derrota: readonly ObjetivoDaFaseData[] };
   readonly ondas: readonly OndaDaFaseData[];
   readonly lados: readonly LadoDaFaseData[];
+  readonly marcos: readonly MarcoDaFaseData[];
+  readonly fuga?: FugaDaFaseData;
+  readonly portao?: PortaoDaFaseData;
 }
 
 /** I-TERRENO-FASE-NA-SIM — a campanha inteira (`data/campanha/` e `data/missao.json`). */

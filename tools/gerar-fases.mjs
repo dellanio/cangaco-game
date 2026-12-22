@@ -219,6 +219,36 @@ const BANDO_INIMIGO = 'Cabo Branco';
 const DOC = 'EMITIDO por tools/gerar-fases.mjs; depois de emitido, a fonte e o .tmj em tools/tiled/fases/ (editar no Tiled e rodar `node tools/mapa-tiled.mjs importar`). Desenho em docs/planos/2026-10-10-campanha-dez-fases.md.';
 
 // ---------- as dez fases ----------
+/** O vao do muro a oeste de Joao Pessoa: 2 tiles de muro por 4 de rua. */
+const PORTAO_DE_JOAO_PESSOA = [63, 64, 65, 66].flatMap((y) => [[56, y], [57, y]]);
+
+/** K-COMBATE-FASE-COM-MARCOS — os momentos em que o roteiro fala, por fase. As falas sao de `data/roteiro-da-campanha.json`. */
+const noTempo = (id, aos_segundos) => ({ id, quando: { tipo: 'tempo', aos_segundos } });
+const naArea = (id, gx, gy, raio_tiles) => ({ id, quando: { tipo: 'area-alcancada', lado: 0, gx, gy, raio_tiles } });
+const comACasa = (id, predio, quantos = 1) => ({ id, quando: { tipo: 'predio-caido', lado: 1, predio, quantos } });
+const venceu = (id, onda) => ({ id, quando: { tipo: 'onda-vencida', onda } });
+const ferido = (id, lado, predio, porcento) => ({ id, quando: { tipo: 'predio-ferido', lado, predio, porcento } });
+const naFuga = (id, momento) => ({ id, quando: { tipo: 'fuga', momento } });
+const noPortao = (id, momento) => ({ id, quando: { tipo: 'portao', momento } });
+const MARCOS = {
+  1: [noTempo('gente-vindo', 360), venceu('primeira-vencida', 1), naArea('acampamento-a-vista', 82, 57, 14), venceu('ultima-vencida', 3), comACasa('quartel-caiu', 'barracks')],
+  2: [noTempo('proposta', 300), naArea('entreposto-a-vista', 89, 92, 16), noTempo('entardece', 1500), noTempo('quase-noite', 2100), comACasa('quartel-caiu', 'barracks')],
+  3: [noTempo('poeira-na-serra', 540), venceu('vaqueiros-vencidos', 1), naArea('posto-a-vista', 60, 58, 14), comACasa('primeiro-posto', 'barracks')],
+  4: [noTempo('primeira-chega', 240), venceu('metade', 3), noTempo('ultima-chega', 1440), ferido('acude-ferido', 0, 'reservoir', 60)],
+  5: [noTempo('primeiro-assedio', 200), noTempo('metade', 900), noTempo('falta-pouco', 1500), ferido('feira-ferida', 0, 'marketplace', 70)],
+  6: [noTempo('vem-gente', 480), naArea('fundicao-a-vista', 114, 60, 16), comACasa('quartel-caiu', 'barracks')],
+  7: [naArea('rota-cortada', 116, 60, 7), naFuga('vicente-se-assusta', 'preparo'), naFuga('vicente-corre', 'correndo'), naFuga('vicente-cercado', 'cercada')],
+  8: [comACasa('primeiro-engenho', 'mill'), comACasa('segundo-engenho', 'mill', 2), noTempo('dois-tercos', 1200), noTempo('quase-no-fim', 1560)],
+  9: [
+    noPortao('portao-avisa', 'aviso'), noPortao('portao-abre', 'aberto'), noPortao('portao-vai-fechar', 'fechando'), noPortao('portao-fecha', 'fechado'),
+    naArea('dentro-dos-muros', 74, 64, 10), ferido('casa-grande-ferida', 1, 'schoolhouse', 80), comACasa('primeiro-mirante', 'watchtower'),
+  ],
+  10: [
+    noTempo('embarque-comeca', 20), noTempo('embarque-metade', 750), noTempo('embarque-perto', 1200), noTempo('embarque-ultimo', 1380),
+    naArea('forte-a-vista', 104, 50, 14), comACasa('ancoradouro-caiu', 'storehouse'), comACasa('quartel-do-forte-caiu', 'barracks'),
+  ],
+};
+
 const FASES = [
   {
     n: 1, slug: 'pianco', local: 'Piancó', titulo: 'O que é nosso', ato: 'I', modo: 'construir', semente: 101001,
@@ -457,8 +487,10 @@ const FASES = [
     narrativa: 'O bando está longe demais de casa e perto demais do mar. E alguém tem passado informação.',
     desafio: 'Capturar, não destruir. Vicente foge pela rota do leste se ela não for cortada antes: a primeira missão com dois grupos fazendo coisas diferentes.',
     libera: { predios: ['weapon_smithy', 'armor_smithy'], tropas: ['sword_fighter', 'pikeman', 'crossbowman'] },
-    objetivos: { vitoria: [{ tipo: 'capturar', lado: 1, unidade: 'knight' }], derrota: [{ tipo: 'perder', lado: 0, alvo: 'tropas' }] },
+    objetivos: { vitoria: [{ tipo: 'capturar', lado: 1, unidade: 'knight' }], derrota: [{ tipo: 'fugir' }, { tipo: 'perder', lado: 1, unidade: 'knight' }, { tipo: 'perder', lado: 0, alvo: 'tropas' }] },
     ondas: [],
+    // K-COMBATE-FASE-COM-MARCOS: a volta por fora do morro passa a mais de 12 tiles dele; o preparo da para alcancar a rota quem ja esta perto dela
+    fuga: { lado: 1, unidade: 'knight', raioDaAmeaca_tiles: 12, preparo_segundos: 12, raioDoCerco_tiles: 4, rota: [{ gx: 101, gy: 60 }, { gx: 114, gy: 60 }, { gx: 126, gy: 60 }], raioDoPonto_tiles: 2 },
     desenhar(p) {
       p.manchas('a', 18, 0, 0, L, A, 2, 4);
       // o morro do posto (centro 88,60): anel de rocha, com entradas a oeste, ao sul e a leste (a fuga)
@@ -533,11 +565,13 @@ const FASES = [
       derrota: [{ tipo: 'proteger', lado: 1, predios: ['schoolhouse'] }, { tipo: 'perder', lado: 0, alvo: 'tropas' }],
     },
     ondas: [],
+    // K-COMBATE-FASE-COM-MARCOS: Januaria abre o portao do oeste por 90 s; a passagem estreita do norte continua aberta
+    portao: { tiles: PORTAO_DE_JOAO_PESSOA, recurso: 'rock', avisa_segundos: 45, abre_segundos: 75, vaiFechar_segundos: 135, fecha_segundos: 165 },
     desenhar(p) {
       p.manchas('a', 14, 0, 0, 50, A, 2, 4);
       // o muro: retangulo de rocha de 2 tiles, com o portao a oeste e uma passagem estreita ao norte
       for (let y = 30; y <= 100; y++) for (let x = 56; x <= 120; x++) if (x <= 57 || x >= 119 || y <= 31 || y >= 99) p.set(x, y, 'r');
-      p.retangulo(56, 63, 57, 66, 'g');
+      for (const [x, y] of PORTAO_DE_JOAO_PESSOA) p.set(x, y, 'g');
       p.retangulo(88, 30, 88, 31, 'g');
       // os quarteiroes de rocha, com ruas de 2 tiles, menos a praca da Casa do Coronel e os cantos das torres
       for (let by = 36; by <= 90; by += 8) {
@@ -570,7 +604,10 @@ const FASES = [
     narrativa: 'O forte na barra, o mar atrás, e Antônio embarcando o que resta. É o fim do leste.',
     desafio: 'Duas frentes, o forte pela terra e o ancoradouro pela areia, com tropa insuficiente para as duas. O inimigo tem todas as unidades do jogo.',
     libera: { predios: [], tropas: [] },
-    objetivos: { vitoria: [{ tipo: 'destruir', lado: 1, alvo: 'predios' }], derrota: [{ tipo: 'prazo', segundos: 1500 }] },
+    objetivos: {
+      vitoria: [{ tipo: 'destruir', lado: 1, predios: ['barracks', 'watchtower'] }, { tipo: 'destruir', lado: 1, predios: ['storehouse'] }],
+      derrota: [{ tipo: 'prazo', segundos: 1500 }, { tipo: 'perder', lado: 0, alvo: 'tropas' }],
+    },
     ondas: [],
     desenhar(p) {
       // o mar a leste, com a costa ondulada e a praia de areia
@@ -619,11 +656,29 @@ export function gerarFase(def) {
     fase: def.n, local: def.local, titulo: def.titulo, ato: def.ato, modo: def.modo, escala: 'combate',
     semente: def.semente, gerador: 'tools/gerar-fases.mjs', _doc: DOC,
     narrativa: def.narrativa, desafio: def.desafio, libera: def.libera, objetivos: def.objetivos, ondas: def.ondas,
-    lados, mapa: mapaDe(p),
+    fuga: def.fuga, portao: def.portao, marcos: MARCOS[def.n], lados, mapa: mapaDe(p),
   };
   // revisao das fases no 3D (2026-10-31): a caatinga adensada e o roteiro da IA (com a tropa e as obras dele)
   // entram aqui, no mesmo gerador, para o `--conferir` continuar dizendo a verdade
-  return comRoteiro(adensar(fase));
+  return comRoteiro(comARotaAberta(adensar(fase)));
+}
+
+/** A caatinga adensada fechava a saida leste do morro de Itabaiana: a rota da fuga fica limpa, com um tile de cada lado. */
+function comARotaAberta(fase) {
+  if (fase.fuga === undefined) return fase;
+  const { unidade, lado, rota } = fase.fuga;
+  const pontos = [fase.lados.find((l) => l.lado === lado).unidades.find((u) => u.tipo === unidade), ...rota];
+  const limpa = new Set();
+  for (let i = 1; i < pontos.length; i++) {
+    const [a, b] = [pontos[i - 1], pontos[i]];
+    const passos = Math.max(Math.abs(b.gx - a.gx), Math.abs(b.gy - a.gy));
+    for (let n = 0; n <= passos; n++) {
+      const [x, y] = [Math.round(a.gx + ((b.gx - a.gx) * n) / passos), Math.round(a.gy + ((b.gy - a.gy) * n) / passos)];
+      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) limpa.add(`${x + dx},${y + dy}`);
+    }
+  }
+  const recursos = Object.fromEntries(Object.entries(fase.mapa.recursos).map(([tipo, tiles]) => [tipo, tiles.filter(([x, y]) => !limpa.has(`${x},${y}`))]));
+  return { ...fase, mapa: { ...fase.mapa, recursos } };
 }
 
 export function gerarTodas() {

@@ -36,6 +36,40 @@
     ]
   },
   "ondas": [],
+  "marcos": [
+    {
+      "id": "primeiro-engenho",
+      "quando": {
+        "tipo": "predio-caido",
+        "lado": 1,
+        "predio": "mill",
+        "quantos": 1
+      }
+    },
+    {
+      "id": "segundo-engenho",
+      "quando": {
+        "tipo": "predio-caido",
+        "lado": 1,
+        "predio": "mill",
+        "quantos": 2
+      }
+    },
+    {
+      "id": "dois-tercos",
+      "quando": {
+        "tipo": "tempo",
+        "aos_segundos": 1200
+      }
+    },
+    {
+      "id": "quase-no-fim",
+      "quando": {
+        "tipo": "tempo",
+        "aos_segundos": 1560
+      }
+    }
+  ],
   "lados": [
     {
       "lado": 0,

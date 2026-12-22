@@ -49,6 +49,81 @@
     ]
   },
   "ondas": [],
+  "portao": {
+    "tiles": [
+      [56, 63],
+      [57, 63],
+      [56, 64],
+      [57, 64],
+      [56, 65],
+      [57, 65],
+      [56, 66],
+      [57, 66]
+    ],
+    "recurso": "rock",
+    "avisa_segundos": 45,
+    "abre_segundos": 75,
+    "vaiFechar_segundos": 135,
+    "fecha_segundos": 165
+  },
+  "marcos": [
+    {
+      "id": "portao-avisa",
+      "quando": {
+        "tipo": "portao",
+        "momento": "aviso"
+      }
+    },
+    {
+      "id": "portao-abre",
+      "quando": {
+        "tipo": "portao",
+        "momento": "aberto"
+      }
+    },
+    {
+      "id": "portao-vai-fechar",
+      "quando": {
+        "tipo": "portao",
+        "momento": "fechando"
+      }
+    },
+    {
+      "id": "portao-fecha",
+      "quando": {
+        "tipo": "portao",
+        "momento": "fechado"
+      }
+    },
+    {
+      "id": "dentro-dos-muros",
+      "quando": {
+        "tipo": "area-alcancada",
+        "lado": 0,
+        "gx": 74,
+        "gy": 64,
+        "raio_tiles": 10
+      }
+    },
+    {
+      "id": "casa-grande-ferida",
+      "quando": {
+        "tipo": "predio-ferido",
+        "lado": 1,
+        "predio": "schoolhouse",
+        "porcento": 80
+      }
+    },
+    {
+      "id": "primeiro-mirante",
+      "quando": {
+        "tipo": "predio-caido",
+        "lado": 1,
+        "predio": "watchtower",
+        "quantos": 1
+      }
+    }
+  ],
   "lados": [
     {
       "lado": 0,
