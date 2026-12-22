@@ -359,35 +359,100 @@
     "batalha": [
       {
         "id": "atirar-por-ordem",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b2-atirar-por-ordem",
+            "onde": "os casos do arquivo de teste do item, na simulacao"
+          },
+          {
+            "caso": "b2-bando-na-tela",
+            "prova": "roteiro",
+            "onde": "capitulo 3, captura 3-tiro-por-ordem"
+          }
+        ]
       },
       {
         "id": "grupo-permanente",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b2-grupo-permanente",
+            "onde": "os casos do arquivo de teste do item, na simulacao"
+          },
+          {
+            "caso": "b2-bando-na-tela",
+            "prova": "roteiro",
+            "onde": "capitulo 1, captura 1-barra"
+          }
+        ]
       },
       {
         "id": "parar-dividir-juntar",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b2-parar-dividir-juntar",
+            "onde": "os casos do arquivo de teste do item, na simulacao"
+          },
+          {
+            "caso": "b2-bando-na-tela",
+            "prova": "roteiro",
+            "onde": "capitulo 2, captura 2-dividido"
+          }
+        ]
       },
       {
         "id": "socorro",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b2-socorro",
+            "onde": "os casos do arquivo de teste do item, na simulacao"
+          },
+          {
+            "caso": "b2-bando-na-tela",
+            "prova": "roteiro",
+            "onde": "capitulo 4, captura 4-socorro"
+          }
+        ]
       },
       {
         "id": "perseguicao",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b2-perseguicao",
+            "onde": "os casos do arquivo de teste do item, na simulacao"
+          }
+        ]
       },
       {
         "id": "recomposicao",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b2-recomposicao",
+            "onde": "os casos do arquivo de teste do item, na simulacao"
+          },
+          {
+            "caso": "b2-bando-na-tela",
+            "prova": "roteiro",
+            "onde": "capitulo 5, captura 5-fileira-refeita"
+          }
+        ]
       },
       {
         "id": "ia-em-formacao",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b2-ia-em-formacao",
+            "onde": "os casos do arquivo de teste do item, na simulacao"
+          }
+        ]
       },
       {
         "id": "investida-por-fileiras",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b2-investida-por-fileiras",
+            "onde": "os casos do arquivo de teste do item, na simulacao"
+          }
+        ]
       }
     ],
     "fases": [
@@ -502,19 +567,35 @@
       },
       {
         "id": "b2-batalhas-20-60-150",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b2-batalhas-ate-o-fim"
+          }
+        ]
       },
       {
         "id": "b2-duas-partidas-em-rede",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b2-rede-com-ordens-da-batalha"
+          }
+        ]
       },
       {
         "id": "b2-saves-antigos",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b2-save-e-versao"
+          }
+        ]
       },
       {
         "id": "b2-fechamento",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b2-fechamento-rodado"
+          }
+        ]
       },
       {
         "id": "b3-percurso-obra",

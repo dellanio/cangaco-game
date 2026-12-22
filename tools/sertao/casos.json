@@ -205,6 +205,338 @@
           ]
         }
       ]
+    },
+    {
+      "id": "b2-batalhas-ate-o-fim",
+      "entradas": [
+        "src/sim",
+        "data",
+        "tests/K-COMBATE-FECHO-DA-BATALHA.test.ts",
+        "tests/helpers/batalha-ate-o-fim.ts",
+        "tests/K-COMBATE-FECHO-DA-BATALHA-GRANDE.longo.test.ts"
+      ],
+      "comando": [
+        "node",
+        "tools/trava-de-testes.js",
+        "npx",
+        "vitest",
+        "run",
+        "--config",
+        "vitest.longo.config.mts",
+        "tests/K-COMBATE-FECHO-DA-BATALHA-GRANDE"
+      ],
+      "testes": [
+        "tests/K-COMBATE-FECHO-DA-BATALHA.test.ts"
+      ],
+      "provas": [
+        {
+          "id": "cento-e-cinquenta",
+          "tipo": "dados",
+          "arquivo": "test-output/K-COMBATE-FECHO-DA-BATALHA-GRANDE.json",
+          "exige": [
+            {
+              "campo": "150 cabras.maisParado.passos",
+              "max": 200
+            },
+            {
+              "campo": "150 cabras.golpes",
+              "min": 1
+            },
+            {
+              "campo": "150 misturados.maisParado.passos",
+              "max": 200
+            },
+            {
+              "campo": "150 misturados.tiros",
+              "min": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b2-rede-com-ordens-da-batalha",
+      "entradas": [
+        "src/sim",
+        "data",
+        "tests/K-COMBATE-FECHO-DA-BATALHA-rede.test.ts",
+        "server/src",
+        "src/rede",
+        "tests/helpers/ambiente-de-sala.ts"
+      ],
+      "comando": [],
+      "testes": [
+        "tests/K-COMBATE-FECHO-DA-BATALHA-rede.test.ts"
+      ],
+      "provas": [
+        {
+          "id": "dois-jogadores",
+          "tipo": "dados",
+          "arquivo": "test-output/K-COMBATE-FECHO-DA-BATALHA-rede-0.json",
+          "exige": [
+            {
+              "campo": "hashes",
+              "min": 36
+            },
+            {
+              "campo": "eventos.unit-struck",
+              "min": 1
+            }
+          ]
+        },
+        {
+          "id": "com-ia",
+          "tipo": "dados",
+          "arquivo": "test-output/K-COMBATE-FECHO-DA-BATALHA-rede-1.json",
+          "exige": [
+            {
+              "campo": "hashes",
+              "min": 44
+            },
+            {
+              "campo": "vistos.golpesDaIA",
+              "min": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b2-save-e-versao",
+      "entradas": [
+        "src/sim",
+        "data",
+        "tests/D-SAVE-VILA-PRONTA.test.ts",
+        "tests/J-ENTREGA-SERVIDOR-DE-SALA-servidor.test.ts",
+        "server/src",
+        "src/rede",
+        "src/arquivo-da-partida.ts",
+        "tests/fixtures"
+      ],
+      "comando": [],
+      "testes": [
+        "tests/D-SAVE-VILA-PRONTA.test.ts",
+        "tests/J-ENTREGA-SERVIDOR-DE-SALA-servidor.test.ts"
+      ],
+      "provas": []
+    },
+    {
+      "id": "b2-atirar-por-ordem",
+      "entradas": [
+        "src/sim",
+        "data",
+        "tests/K-COMBATE-ATIRAR-POR-ORDEM.test.ts"
+      ],
+      "comando": [],
+      "testes": [
+        "tests/K-COMBATE-ATIRAR-POR-ORDEM.test.ts"
+      ],
+      "provas": []
+    },
+    {
+      "id": "b2-grupo-permanente",
+      "entradas": [
+        "src/sim",
+        "data",
+        "tests/K-COMBATE-GRUPO-PERMANENTE.test.ts"
+      ],
+      "comando": [],
+      "testes": [
+        "tests/K-COMBATE-GRUPO-PERMANENTE.test.ts"
+      ],
+      "provas": []
+    },
+    {
+      "id": "b2-parar-dividir-juntar",
+      "entradas": [
+        "src/sim",
+        "data",
+        "tests/K-COMBATE-PARAR-DIVIDIR-JUNTAR.test.ts",
+        "tests/K-COMBATE-BANDO-NA-MAO.test.ts",
+        "src/ui",
+        "src/input"
+      ],
+      "comando": [],
+      "testes": [
+        "tests/K-COMBATE-PARAR-DIVIDIR-JUNTAR.test.ts",
+        "tests/K-COMBATE-BANDO-NA-MAO.test.ts"
+      ],
+      "provas": []
+    },
+    {
+      "id": "b2-socorro",
+      "entradas": [
+        "src/sim",
+        "data",
+        "tests/K-COMBATE-SOCORRO.test.ts"
+      ],
+      "comando": [],
+      "testes": [
+        "tests/K-COMBATE-SOCORRO.test.ts"
+      ],
+      "provas": []
+    },
+    {
+      "id": "b2-perseguicao",
+      "entradas": [
+        "src/sim",
+        "data",
+        "tests/K-COMBATE-PERSEGUICAO.test.ts"
+      ],
+      "comando": [],
+      "testes": [
+        "tests/K-COMBATE-PERSEGUICAO.test.ts"
+      ],
+      "provas": []
+    },
+    {
+      "id": "b2-recomposicao",
+      "entradas": [
+        "src/sim",
+        "data",
+        "tests/K-COMBATE-RECOMPOSICAO.test.ts"
+      ],
+      "comando": [],
+      "testes": [
+        "tests/K-COMBATE-RECOMPOSICAO.test.ts"
+      ],
+      "provas": []
+    },
+    {
+      "id": "b2-ia-em-formacao",
+      "entradas": [
+        "src/sim",
+        "data",
+        "tests/K-IA-ATAQUE-EM-FORMACAO.test.ts",
+        "tests/K-IA-DIFICULDADES-LADO-A-LADO.longo.test.ts"
+      ],
+      "comando": [
+        "node",
+        "tools/trava-de-testes.js",
+        "npx",
+        "vitest",
+        "run",
+        "--config",
+        "vitest.longo.config.mts",
+        "tests/K-IA-DIFICULDADES"
+      ],
+      "testes": [
+        "tests/K-IA-ATAQUE-EM-FORMACAO.test.ts"
+      ],
+      "provas": []
+    },
+    {
+      "id": "b2-investida-por-fileiras",
+      "entradas": [
+        "src/sim",
+        "data",
+        "tests/K-COMBATE-INVESTIDA-POR-FILEIRAS.test.ts"
+      ],
+      "comando": [],
+      "testes": [
+        "tests/K-COMBATE-INVESTIDA-POR-FILEIRAS.test.ts"
+      ],
+      "provas": []
+    },
+    {
+      "id": "b2-bando-na-tela",
+      "entradas": [
+        "src/sim",
+        "data",
+        "src/ui",
+        "src/input",
+        "src/three/sertao",
+        "public/sertao-novo",
+        "sertao.html",
+        "tools/shots/K-COMBATE-BANDO-NA-TELA.js"
+      ],
+      "comando": [
+        "npm",
+        "run",
+        "shot",
+        "--",
+        "K-COMBATE-BANDO-NA-TELA"
+      ],
+      "testes": [],
+      "provas": [
+        {
+          "id": "roteiro",
+          "tipo": "dados",
+          "arquivo": "test-output/K-COMBATE-BANDO-NA-TELA.json",
+          "exige": [
+            {
+              "campo": "tiro.disparos.length",
+              "min": 6
+            },
+            {
+              "campo": "socorro.acudiram",
+              "min": 4
+            },
+            {
+              "campo": "socorro.arrumou",
+              "igual": true
+            },
+            {
+              "campo": "fileira.bandos.length",
+              "igual": 1
+            },
+            {
+              "campo": "fimDaLuta",
+              "min": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b2-fechamento-rodado",
+      "entradas": [
+        "docs/propostas/evidencias/b2-fechamento-rodado/fechamento.json"
+      ],
+      "comando": [],
+      "testes": [],
+      "provas": [
+        {
+          "id": "comandos",
+          "tipo": "dados",
+          "gerada": false,
+          "arquivo": "docs/propostas/evidencias/b2-fechamento-rodado/fechamento.json",
+          "exige": [
+            {
+              "campo": "arvoreLimpa",
+              "igual": true
+            },
+            {
+              "campo": "comandos.length",
+              "igual": 6
+            },
+            {
+              "campo": "comandos.0.saida",
+              "igual": 0
+            },
+            {
+              "campo": "comandos.1.saida",
+              "igual": 0
+            },
+            {
+              "campo": "comandos.2.saida",
+              "igual": 0
+            },
+            {
+              "campo": "comandos.3.saida",
+              "igual": 0
+            },
+            {
+              "campo": "comandos.4.saida",
+              "igual": 0
+            },
+            {
+              "campo": "comandos.5.saida",
+              "igual": 0
+            }
+          ]
+        }
+      ]
     }
   ]
 }
