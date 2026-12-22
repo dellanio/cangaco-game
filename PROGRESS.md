@@ -3132,3 +3132,9 @@ com upstream em `origin/3d/claude-igreja`; portão de envio ligado neste reposit
     seguinte, com 8 processos de teste, foi freada, e cinco testes de simulação passaram do tempo sem resultado errado. Não mexi no programa: a
     suíte passou a rodar com `CANGACO_TEST_WORKERS=4`, o ajuste que o projeto já tem para máquina dividida. `verify:rapido` 0, 3.329 testes.
   - **A regra do fechamento ficou mais dura:** nenhuma sonda, Blender ou servidor ao lado de nenhum dos seis comandos, nem em prioridade baixa.
+- **Fechamento do B2 (a batalha) — concluído na terceira rodada.** HEAD `b299a9d3`, árvore limpa, um comando por vez e nada meu ao lado:
+  `verify` 0 (857 s), `build:sertao` 0, `shot:todos` 0 (113 de 113, 10.524 s), `determinismo` 0, `test:longo` 0 (231 testes em cada uma das duas
+  suítes, sozinha) e `selo:longo` 0. O registro está em `docs/propostas/evidencias/b2-fechamento-rodado/fechamento.json`.
+  - **As 57 falhas herdadas da base** (24 do `verify`, 2 da suíte longa e 31 roteiros) passam todas neste HEAD. A tabela com a causa e o commit
+    de cada uma fica para o B8.
+  - **Com o `cpu-guard` ligado, a rodada levou 3 h 14.** Usou 12 dos 16 núcleos e quatro processos de teste, e nenhum teste passou do tempo.

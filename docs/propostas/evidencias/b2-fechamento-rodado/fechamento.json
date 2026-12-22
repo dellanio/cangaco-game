@@ -1,0 +1,43 @@
+{
+  "commit": "b299a9d375e97fd4e67feedae45762d0542a8f60",
+  "arvoreLimpa": true,
+  "inicio": "2026-12-22T19:47:01.626Z",
+  "comandos": [
+    {
+      "comando": "npm run verify",
+      "saida": 0,
+      "segundos": 857,
+      "log": "test-output/fechamento/verify.log"
+    },
+    {
+      "comando": "npm run build:sertao",
+      "saida": 0,
+      "segundos": 4,
+      "log": "test-output/fechamento/build-sertao.log"
+    },
+    {
+      "comando": "npm run shot:todos",
+      "saida": 0,
+      "segundos": 10524,
+      "log": "test-output/fechamento/shot-todos.log"
+    },
+    {
+      "comando": "npm run determinismo -- tests/fixtures/gravacao-combate-20min.json --ate 12000",
+      "saida": 0,
+      "segundos": 31,
+      "log": "test-output/fechamento/determinismo-tests-fixtures-gravacao-com.log"
+    },
+    {
+      "comando": "npm run test:longo",
+      "saida": 0,
+      "segundos": 246,
+      "log": "test-output/fechamento/test-longo.log"
+    },
+    {
+      "comando": "npm run selo:longo",
+      "saida": 0,
+      "segundos": 1,
+      "log": "test-output/fechamento/selo-longo.log"
+    }
+  ]
+}
