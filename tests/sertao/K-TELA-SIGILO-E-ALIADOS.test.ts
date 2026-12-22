@@ -1,6 +1,9 @@
 // O que a tela promete antes da regra decidir nao conta o que o lado nao viu; e quem e aliado nao vira alvo no clique.
 import { describe, expect, it } from 'vitest';
+import tabelaDeSom from '../../data/som.json';
 import type { Ferramenta } from '../../src/input/ferramenta';
+import { fontesDeTrabalho } from '../../src/render/som-do-trabalho';
+import type { DadosDoTrabalho } from '../../src/render/som-do-trabalho';
 import type { Command } from '../../src/sim/commands';
 import { gameData } from '../../src/sim/data';
 import { chaveDeTile } from '../../src/sim/estradas';
@@ -141,6 +144,39 @@ describe('K-TELA-SIGILO-E-ALIADOS a promessa da tela', () => {
     expect(ordem).not.toContain('oculta');
     v.sincronizar(s2);
     expect(v.conhecido.ler(s2).predios.ordem).toBe(ordem);
+  });
+});
+
+describe('K-TELA-SIGILO-E-ALIADOS o que se ouve e o que voa', () => {
+  // a vila do lado 0 trabalha; o lado 1 ja andou por ela inteira, mas nao tem ninguem por perto
+  const tudo = base.descoberto!['0']!.map(() => -1);
+  let s: GameState = { ...base, descoberto: { ...base.descoberto, 0: tudo, 1: tudo } };
+  const passos: GameState[] = [s];
+  for (let i = 0; i < 200; i += 1) { s = step(s, []); passos.push(s); }
+  const dados = (tabelaDeSom as unknown as { trabalho: DadosDoTrabalho }).trabalho;
+
+  it('o martelo da vila alheia nao soa para quem nao a ve', () => {
+    let nossas = 0;
+    const [dono, outro] = [criarVisaoLocal(0), criarVisaoLocal(1)];
+    for (const e of passos) {
+      dono.sincronizar(e); outro.sincronizar(e);
+      const fontes = fontesDeTrabalho(e, dados);
+      nossas += fontes.length;
+      expect(fontesDeTrabalho(dono.conhecido.ler(e), dados)).toEqual(fontes);
+      expect(fontesDeTrabalho(outro.conhecido.ler(e), dados)).toEqual([]);
+    }
+    expect(nossas).toBeGreaterThan(20);
+  });
+
+  it('nem fumaca, nem poeira, nem lasca nascem do que nao se ve', () => {
+    const meio = naVila(35, 33);
+    const nascidas = (lado: number): number => {
+      const t = abrirTela(lado, meio.gx, meio.gy);
+      for (const e of passos) { t.passo(e); t.quadro(); }
+      return t.mundo.efeitos.particulas.nascidas;
+    };
+    expect(nascidas(0)).toBeGreaterThan(20);
+    expect(nascidas(1)).toBe(0);
   });
 });
 
