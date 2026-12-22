@@ -3,14 +3,16 @@
 import { describe, expect, it } from 'vitest';
 import type { GameState, PredioCompleto, Unidade } from '../../src/sim/state';
 import { step } from '../../src/sim/tick';
-import { criarRecorte } from '../../src/three/sertao/recorte';
+import { criarRecorte, naVila } from '../../src/three/sertao/recorte';
 import { abrirTela, resumoDaTela } from './apoio';
 import type { Tela } from './apoio';
 
 const inicial = criarRecorte(7);
 const inimigos = inicial.unidades.ordem.map((id) => inicial.unidades.porId[id]!).filter((u) => u.lado === 1);
 const nossos = inicial.unidades.ordem.map((id) => inicial.unidades.porId[id]!).filter((u) => u.lado === 0);
-const meio = { x: 36, z: 34 };
+const meio = { x: naVila(36, 34).gx, z: naVila(36, 34).gy };
+/** O lugar da casa oculta, longe da vila. */
+const longe = naVila(60, 40);
 
 const levar = (s: GameState, dx: number, dy: number): GameState => {
   const porId: Record<string, Unidade> = { ...s.unidades.porId };
@@ -31,16 +33,16 @@ describe('K-ARTE-PILOTO-RECORTE o sigilo do desenho', () => {
   const oculto = levar(inicial, 0, 0);
   it('os dois estados do teste sao de fato ocultos para o lado 0', () => {
     const t = abrirTela(0, meio.x, meio.z);
-    t.passo(comCasa(levar(inicial, -4, 0), 60, 40));
+    t.passo(comCasa(levar(inicial, -4, 0), longe.gx, longe.gy));
     for (const u of inimigos) expect(t.visao.unidade(u.id), u.id).toBe(false);
     expect(t.visao.predio('oculta')).toBe(false);
-    expect(t.visao.conheco(61, 41)).toBe(false);
+    expect(t.visao.conheco(longe.gx + 1, longe.gy + 1)).toBe(false);
   });
 
   it('tropa, casa e rua ocultas nao mudam um numero da tela', () => {
     const base = ver(oculto);
     expect(ver(levar(inicial, -4, 0))).toEqual(base);
-    expect(ver(comCasa(levar(inicial, 3, -1), 60, 40))).toEqual(base);
+    expect(ver(comCasa(levar(inicial, 3, -1), longe.gx, longe.gy))).toEqual(base);
   });
 
   it('a rua que o outro lado abre onde ja se passou so aparece quando alguem torna a ver', () => {
@@ -48,14 +50,14 @@ describe('K-ARTE-PILOTO-RECORTE o sigilo do desenho', () => {
     const conhecido: GameState = { ...inicial, descoberto: { ...inicial.descoberto, 0: inicial.descoberto!['0']!.map(() => -1) } };
     const t = abrirTela(0, meio.x, meio.z);
     const antes = ver(conhecido, 0, t);
-    const comRua = comCasa(conhecido, 60, 40);
+    const comRua = comCasa(conhecido, longe.gx, longe.gy);
     expect(ver(comRua, 0, t)['chao']).toBe(antes['chao']);
-    const espia: GameState = { ...comRua, unidades: { ...comRua.unidades, porId: { ...comRua.unidades.porId, [nossos[0]!.id]: { ...nossos[0]!, gx: 61, gy: 45 } } } };
+    const espia: GameState = { ...comRua, unidades: { ...comRua.unidades, porId: { ...comRua.unidades.porId, [nossos[0]!.id]: { ...nossos[0]!, gx: longe.gx + 1, gy: longe.gy + 5 } } } };
     expect(ver(espia, 0, t)['chao']).not.toBe(antes['chao']);
   });
 
   it('o mesmo inimigo a vista muda a tela: a comparacao enxerga', () => {
-    expect(ver(levar(inicial, 36 - inimigos[0]!.gx, 42 - inimigos[0]!.gy))).not.toEqual(ver(oculto));
+    expect(ver(levar(inicial, naVila(36, 42).gx - inimigos[0]!.gx, naVila(36, 42).gy - inimigos[0]!.gy))).not.toEqual(ver(oculto));
   });
 
   it('reiniciar e trocar de lado nao deixam rastro da partida anterior', () => {

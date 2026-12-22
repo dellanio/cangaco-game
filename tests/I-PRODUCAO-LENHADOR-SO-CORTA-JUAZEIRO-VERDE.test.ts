@@ -2,7 +2,7 @@
 // as da tela; o lenhador corta o juazeiro e nunca o cacto, e no pico da seca nao escolhe o juazeiro seco.
 import { describe, expect, it } from 'vitest';
 import { gameData } from '../src/sim/data';
-import { especieNoTile, especiesDoTipo, secaNoTick } from '../src/sim/caatinga';
+import { especieNoTile, especiesDoTipo, origemDoSorteio, secaNoTick } from '../src/sim/caatinga';
 import { faseNoTick, ticksDoCiclo } from '../src/sim/clima';
 import { tileDeChave } from '../src/sim/estradas';
 import { criarFase, dadosDaFase } from '../src/sim/fase';
@@ -36,10 +36,12 @@ describe('I-PRODUCAO-LENHADOR-SO-CORTA-JUAZEIRO-VERDE', () => {
 
   it('aceite 1: a especie da sim e a que a tela sorteava com as seis, em todo tile de arvore; a plantada e juazeiro', () => {
     const chaves = especies.lista.map((e) => chaveDeTextura('vegetacao', 'tree', e));
+    // o sorteio da tela contava do canto do mapa publicado; no mundo deslocado o canto andou com a mata
+    const origem = origemDoSorteio('tree');
     expect(tiles.length).toBeGreaterThan(100);
     for (const k of tiles) {
       const { gx, gy } = tileDeChave(k);
-      expect(chaveDeTextura('vegetacao', 'tree', especieNoTile(gx, gy, { tipo: 'tree' }) ?? ''), k).toBe(especieDoTile(chaves, gx, gy));
+      expect(chaveDeTextura('vegetacao', 'tree', especieNoTile(gx, gy, { tipo: 'tree' }) ?? ''), k).toBe(especieDoTile(chaves, gx - origem.gx, gy - origem.gy));
       expect(especieNoTile(gx, gy, { tipo: 'tree', semeadoEm: 5 })).toBe('presente');
     }
   });

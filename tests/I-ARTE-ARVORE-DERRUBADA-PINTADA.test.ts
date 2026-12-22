@@ -15,6 +15,9 @@ import {carregar,salvar} from '../src/sim/save';
 import {step} from '../src/sim/tick';
 import {gameData} from '../src/sim/data';
 import {especieColhivel} from '../src/sim/caatinga';
+import {naVila} from './helpers/ancoras';
+// a arvore da fixture, contada do armazem
+const alvo=naVila(8,-7),ALVO=`${alvo.gx},${alvo.gy}`;
 const sha=(p:string)=>createHash('sha256').update(readFileSync('assets/'+p)).digest('hex');
 function medir(p:string){const a=decodePng(readFileSync('assets/'+p));let n=0,x0=a.width,y0=a.height,x1=-1,y1=-1,alcance=0,centro=0;const[xc,yc]=cfg.corteTextura;
  for(let y=0;y<a.height;y++)for(let x=0;x<a.width;x++)if(a.data[(y*a.width+x)*4+3]!>=cfg.limiar){n++;x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y);alcance=Math.max(alcance,Math.hypot(x-xc!,y-yc!));if(Math.abs(x-xc!)<cfg.regiaoDoCorte/2&&Math.abs(y-yc!)<cfg.regiaoDoCorte/2)centro++;}
@@ -46,9 +49,9 @@ describe('I-ARTE-ARVORE-DERRUBADA-PINTADA — quatro estagios registrados',()=>{
   // Fixture isola uma arvore madura para percorrer todos os estagios, sem mudar o mapa normal.
   // Comandos reais: cortar sem plantar; segunda cabana pausada evita duas coletas simultaneas.
   const salvo=JSON.parse(readFileSync('saves/teste-operador-vila-pronta.txt','utf8'));
-  for(const key of Object.keys(salvo.estado.recursos)){if(salvo.estado.recursos[key].tipo==='tree'&&key!=='37,23')delete salvo.estado.recursos[key];}
+  for(const key of Object.keys(salvo.estado.recursos)){if(salvo.estado.recursos[key].tipo==='tree'&&key!==ALVO)delete salvo.estado.recursos[key];}
   const inicial=step(carregar(JSON.stringify(salvo)),[{type:'SetBuildingMode',predio:'woodcutters-1',modo:'cortar'},{type:'SetBuildingPaused',predio:'woodcutters-2',pausado:true}]);let s=inicial,key:string|null=null;const vistos=new Set<string>(),marcos:unknown[]=[];
-  expect(especieColhivel(37,23,inicial.recursos['37,23']!,inicial.tick)).toBe(true);
+  expect(especieColhivel(alvo.gx,alvo.gy,inicial.recursos[ALVO]!,inicial.tick)).toBe(true);
   const rendimento=gameData.recursos.tipos.tree!.rendimentoPorTile!;
   for(let i=0;i<6000;i++){s=step(s,[]);const u=s.unidades.porId['woodcutter-1'];if(key===null&&u){const a=arvoreQueCorta(s,u);if(a)key=`${a.gx},${a.gy}`;}if(key===null)continue;const r=s.recursos[key],q=r?.tipo==='tree'?r.quantidade:0,naTela=arvoreNaTela(q,rendimento,troncosACaminho(s,key));const estado=naTela.tipo==='caida'?'caida_'+naTela.troncos:naTela.tipo;if(!vistos.has(estado)){vistos.add(estado);marcos.push({tick:s.tick,key,q,estado});}if(q===0)break;}
   expect(key).not.toBeNull();expect(vistos.has('caida_3')).toBe(true);expect(vistos.has('caida_2')).toBe(true);expect(vistos.has('caida_1')).toBe(true);expect(vistos.has('toco')).toBe(true);expect(s.recursos[key!]?.quantidade??0).toBe(0);

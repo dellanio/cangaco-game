@@ -23,6 +23,9 @@ const image = (p: string) => decodePng(readFileSync('assets/' + p));
 function measure(p: string) { const png = image(p); let x0=png.width,y0=png.height,x1=-1,y1=-1,border=0,area=0; for(let y=0;y<png.height;y++)for(let x=0;x<png.width;x++){const a=png.data[(y*png.width+x)*4+3]!;if(x===0||y===0||x===png.width-1||y===png.height-1)border=Math.max(border,a);if(a>=128){area++;x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y)}}return{png,x0,y0,x1,y1,w:x1-x0+1,h:y1-y0+1,border,area} }
 const resources = (q: number) => Object.fromEntries(cfg.positions.map(p=>[`${p.gx},${p.gy}`,{tipo:p.type,quantidade:q}]));
 const yields = {iron_ore:30,gold_ore:30};
+// K-TERRENO-MUNDO-DESLOCADO: o tile conta do canto noroeste da serra, que anda com o mapa
+const canto = {gx:Math.min(...cfg.tiles.map(t=>t.gx)),gy:Math.min(...cfg.tiles.map(t=>t.gy))};
+const naSerra = (dx: number, dy: number) => `${canto.gx+dx},${canto.gy+dy}`;
 describe('I-ARTE-SERRA-OESTE-PINTADA — fontes e composicao regional',()=>{
  itFontes('mede sete fontes/derivados/masters e preserva manifesto normal',()=>{
   expect(cfg.images).toHaveLength(7);expect(manifest.assets).toHaveLength(3);
@@ -36,10 +39,10 @@ describe('I-ARTE-SERRA-OESTE-PINTADA — fontes e composicao regional',()=>{
  });
  it('os39tiles coincidem com o componente real e outros mapas conservam fallback',()=>{
   expect(cfg.tiles).toHaveLength(39);expect(new Set(cfg.tiles.map(t=>`${t.gx},${t.gy}`)).size).toBe(39);expect(geometriaDaSerraOesteValida(configDoMapa.idDoMapa,terrenoDeRender)).toBe(true);
-  expect(geometriaDaSerraOesteValida('outra-fase',terrenoDeRender)).toBe(false);expect(tileDaSerraOeste('14,35')).toBe(false);expect(tileDaSerraOeste('13,35')).toBe(true);
-  const codes=new Uint8Array(terrenoDeRender.codigos);codes[32*terrenoDeRender.largura+8]=terrenoDeRender.tipos.indexOf('agua');expect(geometriaDaSerraOesteValida(configDoMapa.idDoMapa,{...terrenoDeRender,codigos:codes})).toBe(false);
+  expect(geometriaDaSerraOesteValida('outra-fase',terrenoDeRender)).toBe(false);expect(tileDaSerraOeste(naSerra(6,3))).toBe(false);expect(tileDaSerraOeste(naSerra(5,3))).toBe(true);
+  const codes=new Uint8Array(terrenoDeRender.codigos);codes[canto.gy*terrenoDeRender.largura+canto.gx]=terrenoDeRender.tipos.indexOf('agua');expect(geometriaDaSerraOesteValida(configDoMapa.idDoMapa,{...terrenoDeRender,codigos:codes})).toBe(false);
  });
- it('a mesma cobertura retira montinhos e marcadores esgotados apenas dos quatro veios',()=>{for(const p of cfg.positions){const k=`${p.gx},${p.gy}`;expect(fonteAntigaSubstituidaPelaSerra(k,p.type,true)).toBe(true);expect(fonteAntigaSubstituidaPelaSerra(k,undefined,true)).toBe(true);expect(fonteAntigaSubstituidaPelaSerra(k,p.type,false)).toBe(false);expect(fonteAntigaSubstituidaPelaSerra(k,'coal',true)).toBe(false)}expect(fonteAntigaSubstituidaPelaSerra('14,35','iron_ore',true)).toBe(false)});
+ it('a mesma cobertura retira montinhos e marcadores esgotados apenas dos quatro veios',()=>{for(const p of cfg.positions){const k=`${p.gx},${p.gy}`;expect(fonteAntigaSubstituidaPelaSerra(k,p.type,true)).toBe(true);expect(fonteAntigaSubstituidaPelaSerra(k,undefined,true)).toBe(true);expect(fonteAntigaSubstituidaPelaSerra(k,p.type,false)).toBe(false);expect(fonteAntigaSubstituidaPelaSerra(k,'coal',true)).toBe(false)}expect(fonteAntigaSubstituidaPelaSerra(naSerra(6,3),'iron_ore',true)).toBe(false)});
  it('loader exige exatamente as sete texturas antes de suprimir o caminho anterior',()=>{
   expect(Object.keys(texturasDaSerraOeste).sort()).toEqual(cfg.images.map(i=>i.key).sort());expect(texturasAdicionaisDaSerraOeste({})).toEqual([]);expect(texturasAdicionaisDaSerraOeste({...texturasDaSerraOeste,invasora:'fora'})).toHaveLength(7);expect(texturasDaSerraOesteCompletas(texturasDaSerraOeste,()=>true)).toBe(true);
   for(const s of cfg.images){expect(texturasDaSerraOesteCompletas(texturasDaSerraOeste,k=>k!==s.key)).toBe(false);const urls={...texturasDaSerraOeste};delete urls[s.key];expect(texturasDaSerraOesteCompletas(urls,()=>true)).toBe(false)}
@@ -51,8 +54,8 @@ describe('I-ARTE-SERRA-OESTE-PINTADA — fontes e composicao regional',()=>{
 });
 describe('I-ARTE-SERRA-OESTE-PINTADA — fases locais e custo deterministico',()=>{
  it.each([[30,'presente'],[15,'reduzido'],[5,'remanescente']]as const)('quantidade %s usa %s sem alterar recursos',(q,fase)=>{const r=resources(q),before=JSON.stringify(r),a=veiosDaSerraOeste(r,yields);expect(a).toHaveLength(4);expect(a.every(v=>v.fase===fase)).toBe(true);expect(veiosDaSerraOeste(r,yields)).toEqual(a);expect(JSON.stringify(r)).toBe(before)});
- it('zero e ausencia retiram somente veios, nao a formacao permanente',()=>{const r=resources(30);r['13,37']!.quantidade=0;expect(veiosDaSerraOeste(r,yields).map(v=>v.tile)).toEqual(['13,35','13,36','13,38']);expect(veiosDaSerraOeste(resources(0),yields)).toEqual([]);expect(tileDaSerraOeste('13,37')).toBe(true);expect(geometriaDaSerraOesteValida(configDoMapa.idDoMapa,terrenoDeRender)).toBe(true);expect(veiosDaSerraOeste({},yields)).toEqual([])});
- it('misturas nao afetam outros veios e recurso de outro tipo nao e pintado',()=>{const r=resources(30);r['13,35']!.quantidade=5;r['13,38']!.quantidade=15;r['13,37']!.tipo='coal';expect(veiosDaSerraOeste(r,yields).map(v=>[v.tile,v.fase])).toEqual([['13,35','remanescente'],['13,36','presente'],['13,38','reduzido']])});
+ it('zero e ausencia retiram somente veios, nao a formacao permanente',()=>{const r=resources(30);r[naSerra(5,5)]!.quantidade=0;expect(veiosDaSerraOeste(r,yields).map(v=>v.tile)).toEqual([naSerra(5,3),naSerra(5,4),naSerra(5,6)]);expect(veiosDaSerraOeste(resources(0),yields)).toEqual([]);expect(tileDaSerraOeste(naSerra(5,5))).toBe(true);expect(geometriaDaSerraOesteValida(configDoMapa.idDoMapa,terrenoDeRender)).toBe(true);expect(veiosDaSerraOeste({},yields)).toEqual([])});
+ it('misturas nao afetam outros veios e recurso de outro tipo nao e pintado',()=>{const r=resources(30);r[naSerra(5,3)]!.quantidade=5;r[naSerra(5,6)]!.quantidade=15;r[naSerra(5,5)]!.tipo='coal';expect(veiosDaSerraOeste(r,yields).map(v=>[v.tile,v.fase])).toEqual([[naSerra(5,3),'remanescente'],[naSerra(5,4),'presente'],[naSerra(5,6),'reduzido']])});
  it('quadros repetidos nao leem; mesmo patamar nao recompoe; nova partida no mesmo tick e lida',()=>{const m=new MemoriaDaSerraOeste(),r=resources(30);expect(m.atualizar(r,0,yields)).toBe(true);expect(m.atualizar(r,0,yields)).toBe(false);expect(m.leituras).toBe(1);expect(m.recomposicoes).toBe(1);expect(m.atualizar(resources(29),1,yields)).toBe(false);expect(m.leituras).toBe(2);expect(m.recomposicoes).toBe(1);expect(m.atualizar(resources(15),1,yields)).toBe(true);expect(m.recomposicoes).toBe(2);expect(m.atualizar(resources(0),2,yields)).toBe(true);expect(m.veios).toEqual([])});
 });
 it('mina adjacente aceita pelo canPlace extrai o veio oeste pelo step e prepara evidencia',()=>{

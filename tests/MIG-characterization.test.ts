@@ -2,7 +2,16 @@ import { expect, it } from 'vitest';
 import { estadoNovo } from '../src/escolha-da-partida';
 import { criarSessao } from '../src/sessao';
 import type { Command } from '../src/sim/commands';
-import ref from './fixtures/MIG-ciclo-referencia.json';
+import { gameData } from '../src/sim/data';
+import publicada from './fixtures/MIG-ciclo-referencia.json';
+import { deslocar, estadoTransladado } from './helpers/fixture-save-transladado';
+// A referencia foi gravada no mundo versionado; na corrida transladada ela anda de +K com ele (K-TERRENO-MUNDO-DESLOCADO).
+const versionado = process.env['CANGACO_MUNDO_VERSIONADO'];
+const mundo = versionado === undefined ? null : JSON.parse(versionado) as { k: number; largura: number; altura: number };
+const ref = mundo === null ? publicada : {
+ ...publicada, comandos: deslocar(publicada.comandos, mundo.k) as typeof publicada.comandos,
+ dumps: publicada.dumps.map(d => ({ ...d, estado: estadoTransladado(d.estado, mundo, gameData.mapa, mundo.k) })),
+};
 it('MIG-A: menu seed e dez estados integrais da referencia Phaser', () => {
  const s = criarSessao(estadoNovo({modo:'escaramuca'}));
  expect(s.estado).toEqual(ref.dumps[0]!.estado);

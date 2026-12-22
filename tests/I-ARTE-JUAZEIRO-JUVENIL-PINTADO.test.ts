@@ -18,6 +18,7 @@ import {gameData} from '../src/sim/data';
 import {step} from '../src/sim/tick';
 import {salvar,carregar} from '../src/sim/save';
 import {especieNoTile} from '../src/sim/caatinga';
+import {naVila} from './helpers/ancoras';
 import {condicaoCheiaDoTipo} from '../src/sim/condicao';
 import {estadoDeCrescimento,temArteJuvenilDaEspecie} from '../src/render/crescimento';
 const sha=(p:string):string=>createHash('sha256').update(readFileSync('assets/'+p)).digest('hex');
@@ -39,7 +40,7 @@ describe('I-ARTE-JUAZEIRO-JUVENIL-PINTADO — tres desenhos proprios no relogio 
   expect(b.h).toBe(v.altura);expect(b.w).toBeLessThanOrEqual(v.larguraMax);expect(b.y1).toBe(cfg.pe);expect(b.x0).toBeGreaterThan(0);expect(b.x1).toBeLessThan(a.width-1);expect(b.y0).toBeGreaterThan(0);expect(b.y1).toBeLessThan(a.height-1);
  });
  it('mesmo tile percorre os4estados por step;quantidade e semeadura preservadas',()=>{
-  const inicial=createInitialState(1),key='37,23',gx=37,gy=23,original=inicial.recursos[key]!;
+  const inicial=createInitialState(1),{gx,gy}=naVila(8,-7),key=`${gx},${gy}`,original=inicial.recursos[key]!;
   expect(original.tipo).toBe('tree');expect(especieNoTile(gx,gy,original)).toBe('presente');expect(temArteJuvenilDaEspecie('tree','presente')).toBe(true);
   // Fixture isola vizinhos;nenhuma alteracao no mapa de jogo.
   const recursos=Object.fromEntries(Object.entries(inicial.recursos).filter(([k])=>{if(k===key)return true;const[x,y]=k.split(',').map(Number) as[number,number];return Math.abs(x-gx)>3||Math.abs(y-gy)>3;}));recursos[key]={...original,semeadoEm:0};

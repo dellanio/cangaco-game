@@ -15,8 +15,9 @@ import { hashDeTexto } from '../../src/sim/data/hash';
 import { fixtureSaveTransladado } from './fixture-save-transladado';
 
 const require = createRequire(import.meta.url);
-const { ARQ, transladarTextos } = require('../../tools/transladar-mundo.js') as {
+const { ARQ, SO_NO_IMPORT, transladarTextos } = require('../../tools/transladar-mundo.js') as {
   ARQ: Record<string, string>;
+  SO_NO_IMPORT: readonly string[];
   transladarTextos: (originais: Record<string, string>, k: number) => Record<string, string>;
 };
 
@@ -28,7 +29,7 @@ const textos = transladarTextos(
   Object.fromEntries(Object.entries(ARQ).map(([id, f]) => [id, original(f, 'utf8')])),
   k,
 );
-const porCaminho = new Map(Object.entries(ARQ).map(([id, f]) => [resolve(f).toLowerCase(), textos[id] as string]));
+const porCaminho = new Map(Object.entries(ARQ).filter(([id]) => !SO_NO_IMPORT.includes(id)).map(([id, f]) => [resolve(f).toLowerCase(), textos[id] as string]));
 
 // Somente esta fixture versionada acompanha o mapa; saves arbitrários continuam
 // sujeitos às recusas de produção e o arquivo do operador nunca é regravado.

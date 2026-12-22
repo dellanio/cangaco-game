@@ -5,12 +5,19 @@ import { condicaoCheiaDoTipo } from '../../sim/condicao';
 import { gameData } from '../../sim/data';
 import { chaveDeTile } from '../../sim/estradas';
 import { descobertoInicial } from '../../sim/nevoa';
-import { completarObra, createInitialState } from '../../sim/state';
+import { completarObra, createInitialState, ID_DO_ARMAZEM } from '../../sim/state';
 import { step } from '../../sim/tick';
 import type { GameState, Predio, PredioCompleto, Unidade } from '../../sim/state';
 
+/** O recorte fica em volta do armazem da partida comum. As celulas abaixo estao escritas com ele em (29, 30), o lugar dele no
+ *  mapa publicado; `naVila` leva a vila junto se o mapa inteiro mudar de lugar (a suite transladada). */
+const armazem = gameData.economia.estadoInicial.predios.find((p) => p.id === ID_DO_ARMAZEM);
+if (armazem === undefined) throw new Error('recorte: a partida comum nao tem armazem');
+const desvio = { gx: armazem.gx - 29, gy: armazem.gy - 30 };
+export const naVila = (gx: number, gy: number): { gx: number; gy: number } => ({ gx: gx + desvio.gx, gy: gy + desvio.gy });
+
 /** O canto noroeste e o tamanho do recorte, em celulas. */
-export const RECORTE = { gx: 23, gy: 24, largura: 24, altura: 18 } as const;
+export const RECORTE = { ...naVila(23, 24), largura: 24, altura: 18 } as const;
 
 interface Posto { readonly tipo: string; readonly gx: number; readonly gy: number; readonly entrada?: Record<string, number>; readonly saida?: Record<string, number> }
 const PREDIOS: readonly Posto[] = [
@@ -37,11 +44,11 @@ export function criarRecorte(semente: number): GameState {
   const predios: Predio[] = PREDIOS.map((p) => {
     const def = dados.predios.find((d) => d.id === p.tipo);
     if (def === undefined) throw new Error(`recorte: '${p.tipo}' nao esta em data/buildings.json`);
-    const pronto: PredioCompleto = completarObra({ id: novo('p'), lado: 0, tipo: p.tipo, gx: p.gx, gy: p.gy, estado: 'obra', hp: def.hp, obra: { faltam: {}, nivelamento: 0 } }, dados);
+    const pronto: PredioCompleto = completarObra({ id: novo('p'), lado: 0, tipo: p.tipo, ...naVila(p.gx, p.gy), estado: 'obra', hp: def.hp, obra: { faltam: {}, nivelamento: 0 } }, dados);
     return { ...pronto, estoque: { ...pronto.estoque, entrada: { ...pronto.estoque.entrada, ...p.entrada }, saida: { ...pronto.estoque.saida, ...p.saida } } };
   });
   const estradas: Record<string, true> = {};
-  for (const [x0, y0, x1, y1] of RUA) for (let gy = y0; gy <= y1; gy += 1) for (let gx = x0; gx <= x1; gx += 1) estradas[chaveDeTile({ gx, gy })] = true;
+  for (const [x0, y0, x1, y1] of RUA) for (let gy = y0; gy <= y1; gy += 1) for (let gx = x0; gx <= x1; gx += 1) estradas[chaveDeTile(naVila(gx, gy))] = true;
   // o mapa traz rocas em pousio neste canto; a vila de prova tem a dela, e pousio alheio so confundiria a recusa da obra
   const recursos = Object.fromEntries(Object.entries(base.recursos).filter(([, r]) => dados.recursos.tipos[r.tipo]?.aradura == null));
   const milho = dados.recursos.tipos['corn'];
@@ -50,12 +57,12 @@ export function criarRecorte(semente: number): GameState {
   for (const [gx, gy] of ROCADO) {
     const crescer = milho.reposicao?.ticksDeCrescer ?? 0;
     // cada fileira numa idade: broto, verde e no ponto
-    recursos[chaveDeTile({ gx, gy })] = { tipo: 'corn', quantidade: milho.rendimentoPorTile, semeadoEm: -Math.round(crescer * [0.4, 0.75, 1.6][gy - 35]!) };
+    recursos[chaveDeTile(naVila(gx, gy))] = { tipo: 'corn', quantidade: milho.rendimentoPorTile, semeadoEm: -Math.round(crescer * [0.4, 0.75, 1.6][gy - 35]!) };
   }
-  for (const [gx, gy] of PLANTAS) recursos[chaveDeTile({ gx, gy })] = { tipo: 'tree', quantidade: mato.rendimentoPorTile };
+  for (const [gx, gy] of PLANTAS) recursos[chaveDeTile(naVila(gx, gy))] = { tipo: 'tree', quantidade: mato.rendimentoPorTile };
   const unidades: Unidade[] = [];
   const nascer = (lado: number, tipo: string, gx: number, gy: number, direcao?: number): void => {
-    unidades.push({ id: novo('u'), lado, tipo, gx, gy, fsm: 'ocioso', fsmData: {}, condicao: condicaoCheiaDoTipo(tipo, dados), ...(direcao === undefined ? {} : { direcao }) });
+    unidades.push({ id: novo('u'), lado, tipo, ...naVila(gx, gy), fsm: 'ocioso', fsmData: {}, condicao: condicaoCheiaDoTipo(tipo, dados), ...(direcao === undefined ? {} : { direcao }) });
   };
   for (const [tipo, gx, gy] of CIVIS) nascer(0, tipo, gx, gy);
   for (let i = 0; i < 6; i += 1) { nascer(0, 'militia', 33 + i, 39, 4); nascer(0, 'bowman', 33 + i, 38, 4); }
@@ -69,5 +76,5 @@ export function criarRecorte(semente: number): GameState {
     tiposJaConstruidos: [...new Set(['schoolhouse', 'woodcutters', ...predios.filter((p) => p.estado === 'completo').map((p) => p.tipo)])],
   };
   // a obra entra pela porta de todo mundo: o comando de planta, no primeiro passo
-  return step({ ...estado, descoberto: descobertoInicial(estado, dados) }, [{ type: 'PlaceBlueprint', buildingId: OBRA.tipo, gx: OBRA.gx, gy: OBRA.gy, lado: 0 }], dados);
+  return step({ ...estado, descoberto: descobertoInicial(estado, dados) }, [{ type: 'PlaceBlueprint', buildingId: OBRA.tipo, ...naVila(OBRA.gx, OBRA.gy), lado: 0 }], dados);
 }

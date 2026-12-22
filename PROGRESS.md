@@ -2966,3 +2966,12 @@ com upstream em `origin/3d/claude-igreja`; portão de envio ligado neste reposit
   - **Verificado (desenho antigo, pior de duas corridas):** vila de 120 a 60 FPS na RTX e 47,9 na Radeon; 300 em marcha de ataque a
     38,2 e 33,7; 600 a 1,3 nas duas.
   - **Lacuna:** o caso "combate" da página antiga mediu a tropa em marcha para o ataque, e não o golpe. Não serve de prova de combate.
+- **K-TERRENO-MUNDO-DESLOCADO (a suíte transladada volta a ficar verde) — concluído.** Causa das 24 falhas da base: a espécie e a
+  seca de cada árvore saem de um sorteio pela coordenada absoluta do tile, e o mundo deslocado 32 células sorteava outra mata, com
+  outras árvores cortáveis. O sorteio agora conta de `especies.origem` (opcional em `data/resources.json`; ausente, o canto do mapa).
+  - `tools/transladar-mundo.js` desloca a origem, o relevo de render e a serra pintada com o apoio dela. A vila de prova do sertão
+    novo (`src/three/sertao/recorte.ts`) passou a ficar em volta do armazém da partida comum, e anda com o mapa.
+  - Os testes com tile literal contam agora do canto da serra, do armazém ou da origem da mata. Nenhuma asserção saiu.
+  - **Verificado:** `npm run test:transladado` saiu 0 (3.642 testes; na base, 24 falhas). `F18c-1c-mundo-transladado` afirma que cada
+    árvore deslocada tem a espécie que tinha. No mapa publicado nada muda: a origem ausente vale o canto, e os hashes das duas
+    gravações e dos dez cenários continuam os da base.

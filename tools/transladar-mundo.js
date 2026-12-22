@@ -31,7 +31,19 @@ const ARQ = {
   // C-COMBATE-02: a escaramuca tem coordenada de mapa (vila da IA, tropa, posicoes). Fora da
   // translacao, a vila do jogador andava +K e caia em cima da vila da IA.
   escaramuca: path.join(RAIZ, 'data', 'escaramuca.json'),
+  // K-TERRENO-MUNDO-DESLOCADO: a especie e a seca de cada arvore saem de um sorteio por tile; a origem dele anda com o mundo
+  recursos: path.join(RAIZ, 'data', 'resources.json'),
+  // e a serra pintada do sertao-128, com o apoio dela: posicoes de tela de um pedaco do mapa publicado
+  serraPintada: path.join(RAIZ, 'data', 'serra-oeste-pintada-piloto.json'),
+  apoioDaSerra: path.join(RAIZ, 'data', 'apoio-geologico-serra-pintada.json'),
 };
+/** Os que so se trocam no `import`: o teste de autoria confere o sha256 do arquivo versionado, lido do disco. */
+const SO_NO_IMPORT = ['serraPintada', 'apoioDaSerra'];
+// K-TERRENO-MUNDO-DESLOCADO: a altura de render emitida para cada mapa (um vertice a mais que os tiles)
+const PASTA_DOS_MAPAS = path.join(RAIZ, 'data', 'maps');
+for (const nome of fs.readdirSync(PASTA_DOS_MAPAS).filter((n) => n.endsWith('.relevo.json')).sort()) {
+  ARQ[`relevo:${nome}`] = path.join(PASTA_DOS_MAPAS, nome);
+}
 // I-TERRENO-DEZ-MAPAS-DA-CAMPANHA (emenda de 2026-10-11): as fases tem mapa do tamanho do `mapaPadrao`
 // e coordenada de missao. Fora da translacao, eram recusadas pelo tamanho no mundo de N+K.
 const PASTA_DA_CAMPANHA = path.join(RAIZ, 'data', 'campanha');
@@ -73,7 +85,40 @@ function transladarMapa(original, k) {
   return m;
 }
 
-/** Os tres textos transladados de +K. Pura: nao le nem escreve arquivo. */
+/** O relevo deslocado: a faixa nova repete a altura da borda, e nenhum declive novo aparece. */
+function transladarRelevo(original, k) {
+  const linhas = original.linhas.map((l) => l[0].repeat(k) + l);
+  return {
+    ...original, largura: original.largura + k, altura: original.altura + k,
+    linhas: [...Array.from({ length: k }, () => linhas[0]), ...linhas],
+  };
+}
+
+/** A serra pintada: tiles, corpo e veios (`worldX`/`worldY` em px de mundo) andam com o mapa. */
+function transladarSerra(original, k) {
+  const px = k * original.referenceTilePx;
+  const andar = (t) => ({ ...t, gx: t.gx + k, gy: t.gy + k });
+  return {
+    ...original, mapWidth: original.mapWidth + k, mapHeight: original.mapHeight + k,
+    tiles: original.tiles.map(andar), body: andar(original.body),
+    positions: original.positions.map((p) => ({ ...andar(p), worldX: p.worldX + px, worldY: p.worldY + px })),
+  };
+}
+
+function transladarApoio(original, k) {
+  const andar = (t) => ({ ...t, gx: t.gx + k, gy: t.gy + k });
+  const chaves = (o) => Object.fromEntries(Object.entries(o).map(([c, v]) => {
+    const [x, y] = c.split(',').map(Number);
+    return [`${x + k},${y + k}`, v];
+  }));
+  const { variantesSolo, indicesOriginais } = original.baseline;
+  return {
+    ...original, geometria: andar(original.geometria), saia: andar(original.saia),
+    baseline: { ...original.baseline, variantesSolo: chaves(variantesSolo), indicesOriginais: chaves(indicesOriginais) },
+  };
+}
+
+/** Os textos transladados de +K. Pura: nao le nem escreve arquivo. */
 function transladarTextos(originais, k) {
   const e =JSON.parse(originais.economia);
   for (const p of e.estadoInicial.predios) { p.gx += k; p.gy += k; }
@@ -99,6 +144,17 @@ function transladarTextos(originais, k) {
   esc.producao.civis.ponto.gx += k;
   esc.producao.civis.ponto.gy += k;
 
+  const rec = JSON.parse(originais.recursos);
+  for (const tipo of Object.values(rec.tipos)) {
+    if (tipo === null || typeof tipo !== 'object' || tipo.especies === undefined) continue;
+    const { gx = 0, gy = 0 } = tipo.especies.origem ?? {};
+    tipo.especies.origem = { gx: gx + k, gy: gy + k };
+  }
+  const relevos = {};
+  for (const id of Object.keys(originais).filter((i) => i.startsWith('relevo:'))) {
+    relevos[id] = JSON.stringify(transladarRelevo(JSON.parse(originais[id]), k));
+  }
+
   const fases = {};
   for (const id of Object.keys(originais).filter((i) => i.startsWith('campanha:'))) {
     // o formato canonico da fase (cada par [gx,gy] numa linha), o mesmo do gerador e do Tiled
@@ -109,7 +165,9 @@ function transladarTextos(originais, k) {
   }
   return {
     economia: `${JSON.stringify(e, null, 2)}\n`, mapa: JSON.stringify(m), terreno,
-    escaramuca: `${JSON.stringify(esc, null, 2)}\n`, ...fases,
+    escaramuca: `${JSON.stringify(esc, null, 2)}\n`, recursos: `${JSON.stringify(rec, null, 2)}\n`,
+    serraPintada: JSON.stringify(transladarSerra(JSON.parse(originais.serraPintada), k)),
+    apoioDaSerra: JSON.stringify(transladarApoio(JSON.parse(originais.apoioDaSerra), k)), ...relevos, ...fases,
   };
 }
 /** Uma fase da campanha deslocada de +K: o mapa (com a faixa de grama), os predios, as unidades e as ondas. */
@@ -177,6 +235,6 @@ function main() {
   process.stdout.write(`${texto}\n`);
 }
 
-module.exports = { ARQ, transladarTextos, transladarMapa };
+module.exports = { ARQ, SO_NO_IMPORT, transladarTextos, transladarMapa };
 
 if (require.main === module) main();

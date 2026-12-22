@@ -11,7 +11,7 @@ import { linhasDaPrevia, textoDaRecusa } from '../../src/three/sertao/interface/
 import type { Mao, Quadro } from '../../src/three/sertao/nucleo/camada';
 import { oficioDoPredio } from '../../src/three/sertao/predios/estado';
 import { pilhasDaCasa, pontoPadrao, vagasDoArmazem } from '../../src/three/sertao/predios/estoque';
-import { criarRecorte } from '../../src/three/sertao/recorte';
+import { criarRecorte, naVila } from '../../src/three/sertao/recorte';
 import { PLACAS, placaDaCausa } from '../../src/three/sertao/sinais/placas';
 import { lerPrevia } from '../../src/three/sertao/sinais/sinais';
 
@@ -39,8 +39,8 @@ describe('K-ARTE-PILOTO-RECORTE a leitura da tela', () => {
 
   it('a previa diz nome, preco e o motivo da regra, sem tocar na partida', () => {
     const antes = hashDoEstado(inicial);
-    const cabe = lerPrevia(inicial, mao({ modo: 'predio', predioAtivo: 'inn' }, { gx: 38, gy: 35 }));
-    const roca = lerPrevia(inicial, mao({ modo: 'predio', predioAtivo: 'inn' }, { gx: 24, gy: 35 }));
+    const cabe = lerPrevia(inicial, mao({ modo: 'predio', predioAtivo: 'inn' }, naVila(38, 35)));
+    const roca = lerPrevia(inicial, mao({ modo: 'predio', predioAtivo: 'inn' }, naVila(24, 35)));
     expect(cabe).toMatchObject({ tipo: 'predio', cabe: true, motivo: null });
     expect(roca).toMatchObject({ cabe: false, motivo: 'roca' });
     expect(linhasDaPrevia(roca!)).toEqual({ titulo: temaSertao.predios.inn.nome, preco: 'Tábua 6 · Pedra 5', recusa: 'Tem roça no lugar' });
@@ -48,11 +48,11 @@ describe('K-ARTE-PILOTO-RECORTE a leitura da tela', () => {
   });
 
   it('a rua mostra as pedras das celulas novas, sem cobrar de novo a que ja existe', () => {
-    const trecho = [34, 35, 36, 37].map((gy) => ({ gx: 33, gy }));
+    const trecho = [34, 35, 36, 37].map((gy) => naVila(33, gy));
     expect(lerPrevia(inicial, mao({ modo: 'estrada' }, trecho[3]!, trecho))).toMatchObject({ tipo: 'estrada', cabe: true, pedras: 3 });
   });
 
-  it('sem ferramenta na mao nao ha previa', () => { expect(lerPrevia(inicial, mao({}, { gx: 38, gy: 35 }))).toBeNull(); });
+  it('sem ferramenta na mao nao ha previa', () => { expect(lerPrevia(inicial, mao({}, naVila(38, 35)))).toBeNull(); });
 
   it('a casa parada diz a causa e a mercadoria; a que trabalha nao diz nada', () => {
     let s = inicial;

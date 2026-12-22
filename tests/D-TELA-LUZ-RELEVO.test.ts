@@ -20,6 +20,7 @@ import {
   texturasDaLuz, tintDoFator, tintDoSprite,
   type AlturasDoRelevo, type ParametrosDaLuz,
 } from '../src/render/relevo';
+import { gameData } from '../src/sim/data';
 import { gravarEvidencia } from './helpers/evidence';
 
 const TILE = 64;
@@ -186,8 +187,9 @@ describe('D-TELA-LUZ-RELEVO — a luz do relevo', () => {
     const fatores = [...luz.fator];
     const minimo = Math.min(...fatores);
     const maximo = Math.max(...fatores);
-    expect(alt.largura).toBe(129);
-    expect(alt.altura).toBe(129);
+    // um vertice a mais que os tiles, nos dois lados: 129 no mapa publicado
+    expect(alt.largura).toBe(gameData.mapa.largura + 1);
+    expect(alt.altura).toBe(gameData.mapa.altura + 1);
     expect(minimo).toBeGreaterThanOrEqual(parametrosDaLuz.fatorMinimo);
     expect(maximo).toBeLessThan(2);
     const acima = fatores.filter((f) => f > 1).length;

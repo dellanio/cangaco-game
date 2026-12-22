@@ -9,6 +9,10 @@
  */
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import apoio from '../data/apoio-geologico-serra-pintada.json';
+import serra from '../data/serra-oeste-pintada-piloto.json';
+import { alturasDoMapa } from '../src/render/relevo';
+import { especieNoTile, origemDoSorteio } from '../src/sim/caatinga';
 import { gameData } from '../src/sim/data';
 import { ancoraDaVila } from './helpers/ancoras';
 
@@ -31,6 +35,7 @@ describe('F18c-1c — o mundo que a suite ve', () => {
       const fs = { largura, altura };
       expect({ largura: gameData.mapa.largura, altura: gameData.mapa.altura }).toEqual(fs);
       expect(gameData.terreno.mapaPadrao).toEqual(fs);
+      expect(origemDoSorteio('tree')).toEqual({ gx: 0, gy: 0 });
     });
     return;
   }
@@ -51,6 +56,28 @@ describe('F18c-1c — o mundo que a suite ve', () => {
     expect(gameData.economia.estadoInicial.predios.map((p) => ({ id: p.id, gx: p.gx, gy: p.gy }))).toEqual(esperado);
     const armazem = esperado.find((p) => p.id === 'storehouse');
     expect(ancoraDaVila()).toEqual({ gx: armazem?.gx, gy: armazem?.gy });
+  });
+
+  // K-TERRENO-MUNDO-DESLOCADO
+  it('a mata andou inteira: cada arvore tem a especie que tinha, e a serra pintada continua sobre a serra', () => {
+    const raiz = { ...gameData, recursos: { ...gameData.recursos, tipos: { ...gameData.recursos.tipos } } };
+    const arvore = gameData.recursos.tipos['tree'];
+    if (arvore?.especies == null) throw new Error('a arvore perdeu as especies');
+    raiz.recursos.tipos['tree'] = { ...arvore, especies: { ...arvore.especies, origem: { gx: 0, gy: 0 } } };
+    expect(origemDoSorteio('tree')).toEqual({ gx: v.k, gy: v.k });
+    const recurso = { tipo: 'tree' };
+    for (const [gx, gy] of gameData.mapa.recursos['tree'] ?? []) {
+      expect(especieNoTile(gx, gy, recurso), `${gx},${gy}`).toBe(especieNoTile(gx - v.k, gy - v.k, recurso, raiz));
+    }
+    const { linhas, legenda } = gameData.mapa;
+    for (const t of serra.tiles) expect(legenda[linhas[t.gy]?.[t.gx] ?? '']).toBe('montanha');
+    expect(apoio.geometria).toMatchObject({ gx: serra.tiles[0]!.gx - 1, gy: serra.tiles[0]!.gy - 1 });
+  });
+
+  it('a altura de render cresceu com o mapa, e a faixa nova repete a borda', () => {
+    const a = alturasDoMapa(gameData.mapa.id);
+    expect([a.largura, a.altura]).toEqual([gameData.mapa.largura + 1, gameData.mapa.altura + 1]);
+    for (let y = 0; y < a.altura; y += 1) expect(a.h[y * a.largura]).toBe(a.h[y * a.largura + v.k]);
   });
 
   it('o que se le por fs e o mesmo mundo transladado do import', () => {

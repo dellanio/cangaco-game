@@ -1,12 +1,15 @@
 /** Adapta a fixture de teste ao mundo deslocado; não migra saves de produção. */
-interface MundoDaFixture {
-  readonly id: string;
-  readonly hash: string;
+interface TamanhoDoMundo {
   readonly largura: number;
   readonly altura: number;
 }
+interface MundoDaFixture extends TamanhoDoMundo {
+  readonly id: string;
+  readonly hash: string;
+}
 
-function deslocar(valor: unknown, k: number): unknown {
+/** Todo `gx`/`gy` e toda chave ou valor "gx,gy" do valor, andados de +K. */
+export function deslocar(valor: unknown, k: number): unknown {
   if (Array.isArray(valor)) return valor.map((v: unknown) => deslocar(v, k));
   if (typeof valor === 'string' && /^\d+,\d+$/.test(valor)) {
     const [x, y] = valor.split(',').map(Number);
@@ -28,8 +31,16 @@ export function fixtureSaveTransladado(texto: string, origem: MundoDaFixture, de
     || destino.largura !== origem.largura + k || destino.altura !== origem.altura + k) {
     throw new Error('fixture transladada: deslocamento ou dimensões incompatíveis');
   }
-  const descoberto = envelope.estado['descoberto'] as Record<string, number[]> | undefined;
-  const estado = deslocar(envelope.estado, k) as Record<string, unknown>;
+  const estado = estadoTransladado(envelope.estado, origem, destino, k);
+  return JSON.stringify({ ...envelope, hashDoMapa: destino.hash, estado });
+}
+
+/** O `GameState` inteiro no mundo deslocado: as posicoes e a mascara do que cada lado descobriu. */
+export function estadoTransladado(
+  original: Record<string, unknown>, origem: TamanhoDoMundo, destino: TamanhoDoMundo, k: number,
+): Record<string, unknown> {
+  const descoberto = original['descoberto'] as Record<string, number[]> | undefined;
+  const estado = deslocar(original, k) as Record<string, unknown>;
   if (descoberto !== undefined) {
     estado['descoberto'] = Object.fromEntries(Object.entries(descoberto).map(([lado, palavras]) => {
       const novas = Array<number>(Math.ceil(destino.largura * destino.altura / 32)).fill(0);
@@ -43,5 +54,24 @@ export function fixtureSaveTransladado(texto: string, origem: MundoDaFixture, de
       return [lado, novas];
     }));
   }
-  return JSON.stringify({ ...envelope, hashDoMapa: destino.hash, estado });
+  return estado;
+}
+
+/** O caminho de volta: o estado jogado no mundo deslocado, contado do canto do mundo versionado. A faixa nova fica de fora. */
+export function estadoDeVolta(
+  estado: Record<string, unknown>, origem: TamanhoDoMundo, destino: TamanhoDoMundo, k: number,
+): Record<string, unknown> {
+  const descoberto = estado['descoberto'] as Record<string, number[]> | undefined;
+  const volta = deslocar(estado, -k) as Record<string, unknown>;
+  if (descoberto !== undefined) {
+    volta['descoberto'] = Object.fromEntries(Object.entries(descoberto).map(([lado, palavras]) => {
+      const novas = Array<number>(Math.ceil(origem.largura * origem.altura / 32)).fill(0);
+      for (let i = 0; i < origem.largura * origem.altura; i++) {
+        const indice = (Math.floor(i / origem.largura) + k) * destino.largura + (i % origem.largura) + k;
+        if (((palavras[indice >>> 5] ?? 0) & (1 << (indice & 31))) !== 0) novas[i >>> 5] = (novas[i >>> 5]! | (1 << (i & 31))) >>> 0;
+      }
+      return [lado, novas];
+    }));
+  }
+  return volta;
 }

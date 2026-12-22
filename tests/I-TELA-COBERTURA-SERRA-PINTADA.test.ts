@@ -61,7 +61,9 @@ describe('I-TELA-COBERTURA-SERRA-PINTADA — cobertura do corpo isolado', () => 
     const r = auditarCobertura(img, cfg.tiles, { ...cfg.body, tilePx: cfg.referenceTilePx }, 128);
     expect(r.totalTiles).toBe(39);
     expect(r.centrosCobertos).toBe(28);
-    expect(r.centrosDescobertos).toEqual([[8,32],[12,32],[8,33],[12,33],[8,34],[8,35],[8,37],[8,38],[9,38],[12,38],[13,38]]);
+    // contados do canto noroeste da serra, que fica em (8, 32) no mapa publicado
+    const x0 = Math.min(...cfg.tiles.map(t => t.gx)), y0 = Math.min(...cfg.tiles.map(t => t.gy));
+    expect(r.centrosDescobertos.map(([gx, gy]) => [gx! - x0, gy! - y0])).toEqual([[0,0],[4,0],[0,1],[4,1],[0,2],[0,3],[0,5],[0,6],[1,6],[4,6],[5,6]]);
     expect(() => exigirCentrosCobertos(r)).toThrow('11/39 centros');
     expect(auditarCobertura(img, cfg.tiles, { ...cfg.body, tilePx: cfg.referenceTilePx }, 128)).toEqual(r);
     expect(hash(img.data)).toBe(antes);

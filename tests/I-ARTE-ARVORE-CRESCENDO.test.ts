@@ -6,7 +6,8 @@ import manifesto from '../assets/manifest.json';
 import meta from '../assets/base/tree/crescimento/derivacao.json';
 import vento from '../data/vento.json';
 import { ESTADOS_DE_CRESCIMENTO, especiesDaVegetacao, estadoDeCrescimento, temArteJuvenilDaEspecie, especieDoVentoDaVegetacao } from '../src/render/crescimento';
-import { especieDoTile, transformacaoDoVento } from '../src/render/vento';
+import { transformacaoDoVento } from '../src/render/vento';
+import { especieNoTile } from '../src/sim/caatinga';
 import { gameData as dadosDoJogo } from '../src/sim/data';
 import { step } from '../src/sim/tick';
 import { salvar } from '../src/sim/save';
@@ -93,8 +94,7 @@ describe('I-ARTE-ARVORE-CRESCENDO', () => {
   });
   it('replanta um juazeiro pelo step para o roteiro, sem modificar a sim', () => {
     const { s: inicial, tiles } = mataCurta(gameData, gameData.mapa.recursos.tree?.length ?? 0);
-    const especies = especiesDaVegetacao(Object.keys(estados));
-    const alvo = tiles.find(k => { const { gx, gy } = tileDeChave(k); return especieDoTile(especies, gx, gy) === 'presente'; });
+    const alvo = tiles.find(k => { const { gx, gy } = tileDeChave(k); return especieNoTile(gx, gy, { tipo: 'tree' }) === 'presente'; });
     if (!alvo) throw new Error('Fixture sem juazeiro ao alcance');
     let s = { ...inicial, recursos: Object.fromEntries(Object.entries(inicial.recursos)
       .filter(([k, r]) => r.tipo !== 'tree' || !tiles.includes(k) || k === alvo)) };
