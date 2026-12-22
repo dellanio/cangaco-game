@@ -2616,4 +2616,39 @@ function validarRoteiroDaCampanha(fases, roteiro) {
   }
   return erros;
 }
-module.exports = { validarRoteiroDaCampanha, validarMultiplayer, validarCampanha, validarLajedoDaVila, validarFontesNaturais, validarSerra, validarSom, validarCargaNasMaos, validarBandeira, validarFumaca, validarTudo, validarInterface, validarVento, validarPoeira, getByPath };
+/**
+ * K-ARTE-PAISAGEM-DAS-DEZ-FASES — o dado da paisagem aponta fase, especie e peca que existem, dentro do mapa. A arvore que se corta nao
+ * muda de cara, e a peca alta posta a mao so fica em celula que nao se pisa.
+ */
+function validarPaisagemDaCampanha(dados, fases, paisagem) {
+  const erros = [];
+  const e = (m) => erros.push(`interface/paisagem-da-campanha: ${m}`);
+  if (!paisagem || typeof paisagem.fases !== 'object' || typeof paisagem.pecas !== 'object') return ['interface/paisagem-da-campanha: precisa de `pecas` e `fases`'];
+  const especies = dados.resources.tipos.tree.especies;
+  const fechado = new Set(dados.terrain.intransponivel);
+  for (const id of Object.keys(paisagem.fases)) if (!Object.hasOwn(fases, id)) e(`fase '${id}' nao existe em data/campanha`);
+  for (const [id, fase] of Object.entries(fases)) {
+    const p = paisagem.fases[id];
+    if (!p) { e(`falta a fase '${id}'`); continue; }
+    const { largura, altura, linhas, legenda } = fase.mapa;
+    const dentro = ([x, z]) => Number.isFinite(x) && Number.isFinite(z) && x >= 0 && z >= 0 && x <= largura && z <= altura;
+    const terreno = (x, z) => legenda[(linhas[Math.floor(z)] || '')[Math.floor(x)]];
+    for (const t of p.plantas || []) {
+      if (!especies.lista.includes(t.especie)) e(`${id}: '${t.especie}' nao e especie de arvore`);
+      if (especies.cortaveis.includes(t.especie)) e(`${id}: '${t.especie}' se corta, e a arvore de corte e a mesma em toda fase`);
+      if (especies.cortaveis.includes(t.vira) || t.vira === 'juazeiro') e(`${id}: '${t.especie}' nao pode parecer a arvore de corte`);
+    }
+    (p.trilhas || []).forEach((l, i) => { if (l.length < 2 || !l.every(dentro)) e(`${id}: a trilha ${i} precisa de dois pontos ou mais, dentro do mapa`); });
+    for (const f of [...(p.muros || []), ...(p.casario ? [p.casario] : []), ...(p.cordao ? [p.cordao] : []), ...(p.sacas ? [p.sacas] : [])]) if (!dentro(f.de) || !dentro(f.ate)) e(`${id}: faixa fora do mapa`);
+    for (const [x, z] of [...(p.quinas || []), ...(p.umbrais || [])]) if (!fechado.has(terreno(x, z))) e(`${id}: quina ou umbral em (${x},${z}) fora da rocha`);
+    for (const s of p.soltas || []) {
+      const peca = paisagem.pecas[s.peca];
+      if (!peca) { e(`${id}: a peca '${s.peca}' nao existe`); continue; }
+      if (!dentro([s.x, s.z])) e(`${id}: '${s.peca}' fora do mapa`);
+      else if (!peca.rasteira && !fechado.has(terreno(s.x, s.z))) e(`${id}: '${s.peca}' em (${s.x},${s.z}) e alta e esta onde se anda`);
+    }
+    if ((p.portao === true) !== (fase.portao !== undefined)) e(`${id}: portao so na fase que tem portao`);
+  }
+  return erros;
+}
+module.exports = { validarPaisagemDaCampanha, validarRoteiroDaCampanha, validarMultiplayer, validarCampanha, validarLajedoDaVila, validarFontesNaturais, validarSerra, validarSom, validarCargaNasMaos, validarBandeira, validarFumaca, validarTudo, validarInterface, validarVento, validarPoeira, getByPath };

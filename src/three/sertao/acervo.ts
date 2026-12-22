@@ -14,6 +14,8 @@ export interface Acervo {
   readonly predios: ReadonlyMap<string, Modelo>;
   readonly mercadorias: ReadonlyMap<string, Modelo>;
   readonly gente: ReadonlyMap<string, Modelo>;
+  /** Muro, casario, portao e o resto do que da cara as fases (`mundo/paisagem.ts`). */
+  readonly cenario: ReadonlyMap<string, Modelo>;
   /** Os desenhos das mercadorias, para as placas do mapa. */
   readonly icones: ReadonlyMap<string, HTMLImageElement>;
   readonly poses: { readonly pe: Poses; readonly montado: Poses };
@@ -29,13 +31,13 @@ export async function carregarAcervo(): Promise<Acervo> {
     await img.decode().catch(() => { throw new Error(`imagem ${r.id} nao abriu`); });
     return [r.nome, img] as const;
   })));
-  const [texturas, plantas, predios, mercadorias, gente, pe, montado, icones] = await Promise.all([
-    carregarTexturas(`${PASTA}texturas/`, 4), juntar('plantas'), juntar('predios'), juntar('mercadorias'), juntar('gente'),
+  const [texturas, plantas, predios, mercadorias, gente, cenario, pe, montado, icones] = await Promise.all([
+    carregarTexturas(`${PASTA}texturas/`, 4), juntar('plantas'), juntar('predios'), juntar('mercadorias'), juntar('gente'), juntar('cenario'),
     carregarPoses(`${PASTA}gente/pe.poses`, 'pe'), carregarPoses(`${PASTA}gente/montado.poses`, 'montado'), imagens('icones-mercadorias'),
   ]);
   const poses = juntarPoses(pe, montado);
   return {
-    texturas, plantas, predios, mercadorias, gente, icones, poses,
-    descartar() { texturas.descartar(); poses.pe.textura.dispose(); for (const m of [plantas, predios, mercadorias, gente].flatMap((g) => [...g.values()])) for (const g of m.niveis) g.dispose(); },
+    texturas, plantas, predios, mercadorias, gente, cenario, icones, poses,
+    descartar() { texturas.descartar(); poses.pe.textura.dispose(); for (const m of [plantas, predios, mercadorias, gente, cenario].flatMap((g) => [...g.values()])) for (const g of m.niveis) g.dispose(); },
   };
 }

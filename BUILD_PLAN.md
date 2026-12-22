@@ -11624,6 +11624,23 @@ caiu: o obreiro repunha a vida perdida sem gastar material. No KaM o esforço da
 4. Obra ferida atravessa salvar e carregar, e a mesma corrida duas vezes dá o mesmo estado. Save antigo, sem o campo, carrega como obra inteira.
 5. As gravações de referência em que nenhuma obra é golpeada continuam com o mesmo hash. Se alguma mudar, a causa vai para o `PROGRESS.md` antes de regravar.
 
+#### K-ARTE-PAISAGEM-DAS-DEZ-FASES — cada fase num lugar que se reconhece (só tela e dado de tela; a muralha de Cabedelo é dado de mapa, em commit próprio)
+**De onde vem.** O B7 pede uma paisagem por fase. A decisão, a pista e a pressão de cada uma estão em `docs/planos/2026-12-22-K-decisoes-por-fase.md`, e a paisagem conta onde a decisão acontece.
+**Aceite (escrito antes do código):**
+1. **A paisagem é dado da tela.** `data/paisagem-da-campanha.json` diz, por fase, as plantas do lugar, os caminhos batidos, os muros, o casario e as peças soltas. A sim não o lê, e o validador
+   recusa fase, peça, planta e tipo de terreno que não existem, ponto fora do mapa e árvore de corte trocada: o juazeiro, que o lenhador corta, é o mesmo nas dez fases.
+2. **Nada engana.** Peça alta só fica em célula que não se pisa (rocha, água). Peça rasteira pode ficar onde se anda, nunca na faixa da porta de um prédio da fase, e some debaixo de rua, roça,
+   obra e casa. A paisagem não muda célula nenhuma: o estado e o hash são os mesmos com ela e sem ela.
+3. **João Pessoa (9)** tem muro caiado com guarita nas quinas, casario em todos os quarteirões, sem célula de rocha nua dentro da cidade e sem casa fora da rocha. O portão é uma porta de duas folhas que
+   abre e fecha com o portão da fase, como o lado local o viu por último. A casa grande tem um cordão de pedra caiada em volta.
+4. **Cabedelo (10)** tem o mar a leste, o forte murado na barra e, no ancoradouro, o trapiche com a barcaça e as sacas, que diminuem com o prazo do embarque. A muralha é rocha no mapa, com duas bocas largas:
+   o forte continua alcançável a pé pelo oeste e pelo sul, e os alvos da campanha continuam valendo.
+5. **As outras:** caatinga aberta em Piancó; carnaúba na beira do riacho seco e vau pisado em Patos; cacto de serra e o caminho do vale em Soledade; o açude em Boqueirão; caminhos de todos os lados e feira de
+   chão em Campina Grande; bananeira e embaúba em Areia; a estrada da fuga, igual à rota do dado, em Itabaiana; o canavial com a bananeira na beira em Santa Rita.
+6. **Sigilo.** Peça em célula que o lado local não descobriu não é desenhada.
+7. **Custo.** As peças entram no lote das casas: nenhuma chamada de desenho a mais. Só as da janela são enviadas, e o quadro mais denso da cidade fica no orçamento do §6.
+8. Uma captura por fase, na abertura e no lugar da decisão, com o que se reconhece escrito na crítica.
+
 #### K-TELA-ROTEIRO-DA-CAMPANHA — abertura, falas, objetivos, motivo da derrota e desfecho
 **Aceite (escrito antes do código):**
 1. **O roteiro é dado da tela.** `data/roteiro-da-campanha.json` tem abertura, fecho, objetivos, lugares e uma fala para cada marco das dez fases. A sim não o lê.

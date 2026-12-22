@@ -41,7 +41,7 @@ nunca muda a célula lógica. Se um enfeite parecer obstáculo e não for, sai.
 - **Pista:** a feira já nasce de pé, longe da vila, e o objetivo mostra o tempo segurado.
 - **Primeira pressão:** dois cabras pelo norte no passo 1.600, avisados no 1.333.
 - **Reação:** as levas alternam norte e leste a cada 867 passos. A feira ferida avisa aos 70%.
-- **Paisagem:** planalto claro, caminhos batidos de todos os lados, barracas e mourões em volta da feira, fora do lote.
+- **Paisagem:** planalto claro, caminhos batidos de todos os lados e feira de chão em volta do lote: esteira com louça e com fruta, rasteira, porque por ali se passa.
 
 ## 6. Areia — o brejo
 - **Decisão:** ir pelo vale, contra a guarda, ou gastar tempo juntando gente para vencer pelo número.
@@ -62,7 +62,7 @@ nunca muda a célula lógica. Se um enfeite parecer obstáculo e não for, sai.
 - **Pista:** os quatro lugares têm botão. A guarda é de lança: cavalo de frente morre.
 - **Primeira pressão:** o prazo de 12.000, com avisos no 8.000 e no 10.400.
 - **Reação:** a cavalaria escolhe o próximo alvo depois de cada queda; o facão a pé abre a guarda de lança.
-- **Paisagem:** cana alta em quase tudo, com aceiros que mostram a passagem, rio ao sul, chaminé de engenho em cada moinho.
+- **Paisagem:** cana alta em quase tudo, com aceiros que mostram a passagem, bananeira na beira, rio ao sul e os moinhos altos por cima da cana.
 
 ## 9. João Pessoa — a capital murada
 - **Decisão:** entrar pelo portão enquanto está aberto, com a tropa certa, e não tocar na casa grande.
@@ -76,7 +76,7 @@ nunca muda a célula lógica. Se um enfeite parecer obstáculo e não for, sai.
 - **Pista:** o embarque é anunciado no começo, com lugar, prazo e andamento na tela.
 - **Primeira pressão:** o embarque na metade, passo 5.000.
 - **Reação:** mais dois avisos, no 8.000 e no 9.200, antes do prazo de 10.000.
-- **Paisagem:** mar ocupando a borda leste, barra do rio, forte na ponta norte, ancoradouro na areia ao sul com o barco e as sacas que diminuem no chão.
+- **Paisagem:** mar ocupando a borda leste, barra do rio, forte murado na ponta norte com boca para o oeste e para o sul, ancoradouro na areia ao sul com o trapiche, a barcaça e as sacas que diminuem com o prazo.
 
 ## O que conferir com número antes de fechar cada fase
 1. Vitória passiva: o `passivo` de `tools/jogar-campanha.js` nunca vence fase de destruir ou capturar (alvo A).
