@@ -11209,6 +11209,15 @@ coordenada absoluta do tile, e o mundo deslocado sorteia outra mata, com outras 
 **Aceite (escrito antes do código):** a causa é encontrada por `git bisect` ou por medida, e escrita no `PROGRESS.md`. Se é defeito do
 jogo, conserta-se o jogo; se um commit posterior mudou o cenário de propósito, o cenário volta a exercitar o caso, com o número
 mínimo recalculado pela regra e não pelo resultado. `npm run test:longo` sai 0 no fechamento de B2.
+**Emenda (antes do código; pela medida):** a varredura de 9df9a34 a 2af05d4a achou três mudanças de regra intencionais que atrasam a
+vila: `488d56e5` (rua em três batidas, 37 → 36), `b0b63691` (o lenhador planta em chão limpo, → 18) e `e6074638` (não planta na
+vila, → 34). E a contagem de refeições deixou de medir fome: sem a garantia a mesma vila dá 37 refeições e 16 viagens perdidas;
+com ela, 34 e nenhuma, porque quem espera em casa come duas comidas de uma vez e volta mais tarde. O teste passa a cobrar:
+1. **o caso é exercitado:** a mesma vila, sem a garantia, tem pelo menos uma viagem até a prateleira vazia; com ela, nenhuma;
+2. **o mínimo sai dos limiares de `condition.json`:** da barra cheia ao alerta de fome, ninguém passa sem comer. O mínimo da vila é a
+   soma, por pessoa, de 1 + os intervalos desses que cabem entre o primeiro pedido dela com a Bodega aberta e o fim da corrida;
+3. **depois da primeira refeição, ninguém chega ao alerta de fome** (`limiares.alertaVisual`) nem morre;
+4. as duas corridas vão lado a lado para a evidência, com refeições, viagens perdidas e a menor condição depois da primeira refeição.
 
 ### Bloco B1 — a simulação rápida, com resultado idêntico
 
