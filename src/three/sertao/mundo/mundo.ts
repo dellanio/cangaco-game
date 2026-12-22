@@ -114,9 +114,9 @@ export function criarMundo(cena: Scene, acervo: Acervo): Mundo {
       projeteis.sincronizar(agora, golpes, visao);
       if (visao.estradas !== ruas) { ruas = visao.estradas; revolver(solo.ruas(visao.estradas)); }
       revolver(solo.rocados(vegetacao.rocado));
-      solo.terreiros(predios.prontos, predios.obras);
-      const mexidos = alturas.aplainar([...predios.prontos, ...predios.obras]);
-      for (const l of mexidos) for (let z = l.z0 - 1; z <= l.z1; z += 1) for (let x = l.x0 - 1; x <= l.x1; x += 1) vegetacao.refazer(x, z);
+      const cavados = solo.terreiros(predios.prontos, predios.obras);
+      const mexidos = alturas.aplainar([...predios.prontos, ...predios.obras, ...predios.plantas]);
+      for (const l of [...cavados, ...mexidos]) for (let z = l.z0 - 1; z <= l.z1; z += 1) for (let x = l.x0 - 1; x <= l.x1; x += 1) vegetacao.refazer(x, z);
       estoque.sincronizar(agora, predios.naTela, mexidos.length > 0);
     },
     desenhar(q) {

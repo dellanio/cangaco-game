@@ -4,6 +4,7 @@ import { CanvasTexture, DynamicDrawUsage, InstancedBufferAttribute, InstancedBuf
 import type { IUniform, Scene } from 'three';
 import { gameData } from '../../../sim/data';
 import { emAlertaDeFome } from '../../../sim/condicao';
+import { custoDoPredio } from '../../../sim/obra';
 import type { GameState } from '../../../sim/state';
 import type { Acervo } from '../acervo';
 import type { CamadaDeGente } from '../gente/camada';
@@ -19,17 +20,21 @@ const COLUNAS = 8;
 const TETO = 256;
 /** Passos parado antes de a placa subir: a espera curta entre duas entregas nao pisca. */
 const PACIENCIA = 25;
+/** A obra sempre espera a primeira tabua: so a que ficou esquecida ganha placa. */
+const PACIENCIA_DA_OBRA = 100;
 /** Passos em que fica no alto o aviso de quem levou tiro do proprio lado. */
 const DOI = 30;
 
 export type Placa = string;
+const MATERIAIS = Object.keys(custoDoPredio(gameData.predios[0]!));
 /** O nome de cada desenho do quadro de placas, na ordem em que ele e pintado. */
-export const PLACAS: readonly Placa[] = ['pausado', 'sem-gente', 'fome', 'fogo-amigo', ...gameData.economia.mercadorias.flatMap((m) => [`falta:${m}`, `cheia:${m}`])];
+export const PLACAS: readonly Placa[] = ['pausado', 'sem-gente', 'sem-encomenda', 'fome', 'fogo-amigo', ...MATERIAIS.map((m) => `obra:${m}`), ...gameData.economia.mercadorias.flatMap((m) => [`falta:${m}`, `cheia:${m}`])];
 const INDICE = new Map(PLACAS.map((n, i) => [n, i]));
 
-/** A placa de um predio parado, ou `null`. `falta` e o insumo que esta em falta; `cheia`, o produto que nao cabe. */
+/** A placa de um predio parado, ou `null`. `falta` e o insumo ou o material em falta; `cheia`, o produto que nao cabe. */
 export function placaDaCausa(causa: string | null, falta: string | null, cheia: string | null): Placa | null {
-  if (causa === 'pausado' || causa === 'sem-gente') return causa;
+  if (causa === 'pausado' || causa === 'sem-gente' || causa === 'sem-encomenda') return causa;
+  if (causa === 'sem-material') return falta === null ? null : `obra:${falta}`;
   if (causa === 'sem-insumo') return falta === null ? null : `falta:${falta}`;
   if (causa === 'saida-cheia') return cheia === null ? null : `cheia:${cheia}`;
   return null;
@@ -43,7 +48,7 @@ export function pintarPlacas(imagens: ReadonlyMap<string, CanvasImageSource>): H
     c.save();
     c.translate((i % COLUNAS) * CELULA, Math.floor(i / COLUNAS) * CELULA);
     const [tipo, mercadoria] = nome.split(':') as [string, string | undefined];
-    const grave = tipo !== 'pausado' && tipo !== 'cheia';
+    const grave = tipo !== 'pausado' && tipo !== 'cheia' && tipo !== 'sem-encomenda';
     c.beginPath(); c.roundRect(9, 6, 78, 68, 9); c.moveTo(38, 74); c.lineTo(48, 90); c.lineTo(58, 74);
     c.lineWidth = 7; c.strokeStyle = '#24150c'; c.stroke();
     c.fillStyle = '#f1dfb9'; c.fill();
@@ -55,6 +60,16 @@ export function pintarPlacas(imagens: ReadonlyMap<string, CanvasImageSource>): H
       c.lineWidth = 11; c.strokeStyle = '#f1dfb9'; c.stroke(); c.lineWidth = 6; c.strokeStyle = '#c4432f'; c.stroke();
     } else if (tipo === 'cheia' && imagem !== undefined) {
       c.drawImage(imagem, 15, 26, 40, 40); c.drawImage(imagem, 41, 26, 40, 40); c.drawImage(imagem, 28, 8, 40, 40);
+    } else if (tipo === 'obra' && imagem !== undefined) {
+      // o material num quadro tracejado, a espera, e o martelo encostado
+      c.setLineDash([7, 5]); c.lineWidth = 3; c.strokeStyle = '#7a4a1c'; c.strokeRect(18, 16, 40, 44); c.setLineDash([]);
+      c.globalAlpha = 0.62; c.drawImage(imagem, 18, 18, 40, 40); c.globalAlpha = 1;
+      c.lineCap = 'round'; c.lineWidth = 6; c.strokeStyle = '#7a4a1c'; c.beginPath(); c.moveTo(60, 62); c.lineTo(73, 32); c.stroke();
+      c.lineWidth = 11; c.lineCap = 'butt'; c.strokeStyle = '#4b4f55'; c.beginPath(); c.moveTo(63, 23); c.lineTo(83, 32); c.stroke();
+    } else if (tipo === 'sem-encomenda') {
+      // a folha de pedidos em branco: tres linhas sem nada marcado
+      c.strokeStyle = '#7a4a1c'; c.lineWidth = 3.5;
+      for (const y of [24, 40, 56]) { c.strokeRect(25, y - 5, 10, 10); c.beginPath(); c.moveTo(43, y); c.lineTo(72, y); c.stroke(); }
     } else if (tipo === 'pausado') {
       c.fillStyle = '#7a4a1c'; c.fillRect(31, 22, 12, 36); c.fillRect(53, 22, 12, 36);
     } else if (tipo === 'fome') {
@@ -151,7 +166,7 @@ export function criarPlacas(cena: Scene, a: Ambiente, fracao: IUniform<number>, 
         const placa = v.lado === lado ? placaDaCausa(v.causa, v.falta, v.cheia) : null;
         const n = placa === null ? 0 : (espera.get(v.id) ?? 0) + 1;
         espera.set(v.id, n);
-        if (placa !== null && (n > PACIENCIA || v.causa === 'pausado')) noAlto.set(v.id, placa);
+        if (placa !== null && (n > (v.causa === 'sem-material' ? PACIENCIA_DA_OBRA : PACIENCIA) || v.causa === 'pausado')) noAlto.set(v.id, placa);
       }
       famintos = [];
       for (const c of gente.vivos.values()) { const u = c.lado === lado ? estado.unidades.porId[c.id] : undefined; if (u !== undefined && emAlertaDeFome(u)) famintos.push(c.id); }
@@ -170,7 +185,8 @@ export function criarPlacas(cena: Scene, a: Ambiente, fracao: IUniform<number>, 
       for (const [id, placa] of noAlto) {
         const v = predios.naTela.get(id);
         if (v === undefined) continue;
-        const y = alturas.em(v.cx, v.cz) + (altos.get(v.tipo) ?? 1.6) * 0.9 + sobe;
+        // sobre a obra, na altura em que ela esta
+        const y = alturas.em(v.cx, v.cz) + (altos.get(v.tipo) ?? 1.6) * 0.9 * Math.max(0.35, v.obra) + sobe;
         por(v.cx, y, v.cz, v.cx, y, v.cz, placa, false);
       }
       const sobre = (id: string, placa: Placa): void => {

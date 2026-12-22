@@ -15,7 +15,7 @@ const clima = Number(opcao('--clima', '0'));
 const jogo = await abrirJogo({ placa: opcao('--placa', 'rtx') });
 try {
   mkdirSync(pasta, { recursive: true });
-  const aba = await jogo.abrir('?recorte&pausado&semNevoa');
+  const aba = await jogo.abrir('?recorte&pausado');
   await aba.keyboard.press('Escape');
   const centro = await aba.evaluate((lista) => {
     const s = window.__sertao.estado();
@@ -30,10 +30,9 @@ try {
     });
     const longe = (chave) => { const [gx, gy] = chave.split(',').map(Number); return gx < x0 - 3 || gx > x0 + 18 || gy < z0 - 3 || gy > z0 + lista.length * 2 + 2; };
     const recursos = Object.fromEntries(Object.entries(s.recursos).filter(([k]) => longe(k)));
-    const { grupos: _g, ...resto } = s;
+    // sem `descoberto` nao ha nevoa: os dois bandos aparecem inteiros
+    const { grupos: _g, descoberto: _d, ...resto } = s;
     window.__sertao.substituir({ ...resto, recursos, unidades: { porId, ordem } });
-    // um passo: a tropa descobre o lugar onde esta
-    window.__sertao.laco.avancar(1);
     for (const id of ['#ajuda', '#dica']) { const e = document.querySelector(id); if (e !== null) e.style.display = 'none'; }
     return { gx: x0 + 7, gy: z0 + lista.length - 1 };
   }, tipos);

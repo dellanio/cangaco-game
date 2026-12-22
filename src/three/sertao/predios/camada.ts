@@ -1,4 +1,4 @@
-// Os predios: um lote por tipo, a obra que sobe por etapas e as partes que so andam quando o ciclo anda.
+// Os predios: um lote por tipo, a obra que sobe por etapas, as partes que so andam com trabalho na casa, e o entulho da que caiu.
 import { gameData } from '../../../sim/data';
 import { caixaDoPredio } from '../../../sim/footprint';
 import type { GameState } from '../../../sim/state';
@@ -10,25 +10,34 @@ import { DEGRAUS, nivelDeDetalhe } from '../nucleo/detalhe';
 import type { Quadro } from '../nucleo/camada';
 import type { VisaoLocal } from '../ponte/visao-local';
 import { retanguloVisto } from '../visao/camera';
-import { danoDoPredio, oficioDoPredio, progressoDaObra } from './estado';
+import { danoDoPredio, estadoNaTela, oficioDoPredio, progressoDaObra } from './estado';
+import type { EstadoNaTela } from './estado';
 
 /** Voltas da roda por segundo de jogo com o ciclo andando. */
 const VOLTAS = 0.22;
-const ALTO_TIPICO = 2.6;
+export const ALTO_TIPICO = 2.6;
+/** Passos em que o entulho fica no lugar; nos ultimos, ele afunda no chao. */
+export const RUINA = { passos: 900, some: 60, fundo: 0.45 } as const;
 
 export interface PredioNaTela {
   readonly id: string; readonly tipo: string; readonly lado: number;
   readonly cx: number; readonly cz: number; readonly lote: LoteAplainado;
-  obra: number; dano: number; anda: boolean; giro: number;
+  /** `anda`: ha trabalho dentro da casa agora. */
+  obra: number; dano: number; estado: EstadoNaTela; anda: boolean; giro: number;
   /** O que falta, para o sinal sobre a casa. */
   causa: string | null; falta: string | null; cheia: string | null;
 }
 
+/** A casa que caiu a vista. So desenho: nao ocupa o lote, nao recebe clique, e quem constroi ali a tira do caminho. */
+export interface Ruina { readonly id: string; readonly tipo: string; readonly lado: number; readonly cx: number; readonly cz: number; readonly lote: LoteAplainado; readonly giro: number; readonly desde: number; idade: number }
+
 export interface CamadaDePredios {
   readonly naTela: ReadonlyMap<string, PredioNaTela>;
-  /** Lotes com chao plano, prontos e em obra. */
+  readonly ruinas: readonly Ruina[];
+  /** Lotes com chao plano: de casa (a de pe e a caida), de obra ja cavada e de planta so riscada. */
   readonly prontos: readonly LoteAplainado[];
   readonly obras: readonly LoteAplainado[];
+  readonly plantas: readonly LoteAplainado[];
   /** Tipos presentes na partida e sem modelo no acervo: aparecem no diagnostico, nunca viram caixa calada. */
   readonly semModelo: ReadonlySet<string>;
   /** A planta na mao, desenhada vazada. `null` tira. */
@@ -45,12 +54,35 @@ export function criarCamadaDePredios(familia: FamiliaDePecas, acervo: Acervo, al
   const naTela = new Map<string, PredioNaTela>();
   const prontos: LoteAplainado[] = [];
   const obras: LoteAplainado[] = [];
+  const plantas: LoteAplainado[] = [];
+  const ruinas: Ruina[] = [];
   const semModelo = new Set<string>();
+  /** Alguma celula do lote responde `sim`? */
+  function alguma(l: LoteAplainado, sim: (gx: number, gy: number) => boolean): boolean {
+    for (let z = l.z0; z < l.z1; z += 1) for (let x = l.x0; x < l.x1; x += 1) if (sim(x, z)) return true;
+    return false;
+  }
+  const encosta = (a: LoteAplainado, b: LoteAplainado): boolean => a.x0 < b.x1 && b.x0 < a.x1 && a.z0 < b.z1 && b.z0 < a.z1;
+  function envelhecer(tick: number, visao: VisaoLocal): void {
+    let fica = 0;
+    for (const r of ruinas) {
+      r.idade = tick - r.desde;
+      if (r.idade >= RUINA.passos || [...naTela.values()].some((v) => encosta(v.lote, r.lote)) || alguma(r.lote, (x, y) => `${x},${y}` in visao.estradas || visao.recursos.has(`${x},${y}`))) continue;
+      ruinas[fica++] = r;
+    }
+    ruinas.length = fica;
+  }
   return {
-    naTela, prontos, obras, semModelo, fantasma: null,
+    naTela, ruinas, prontos, obras, plantas, semModelo, fantasma: null,
     sincronizar(estado, visao) {
-      prontos.length = 0; obras.length = 0;
-      for (const id of naTela.keys()) if (!visao.predio(id) || estado.predios.porId[id] === undefined) naTela.delete(id);
+      prontos.length = 0; obras.length = 0; plantas.length = 0;
+      for (const [id, v] of naTela) {
+        const existe = estado.predios.porId[id] !== undefined;
+        if (existe && visao.predio(id)) continue;
+        naTela.delete(id);
+        // caiu: so ve o entulho quem via o lugar na hora. O dono sempre via, mesmo que a vista dele fosse a da propria casa
+        if (!existe && v.obra === 1 && (v.lado === visao.lado || alguma(v.lote, (x, y) => visao.vejo(x, y)))) ruinas.push({ id, tipo: v.tipo, lado: v.lado, cx: v.cx, cz: v.cz, lote: v.lote, giro: v.giro, desde: estado.tick, idade: 0 });
+      }
       for (const id of estado.predios.ordem) {
         const p = estado.predios.porId[id];
         if (p === undefined || !visao.predio(id)) continue;
@@ -58,29 +90,40 @@ export function criarCamadaDePredios(familia: FamiliaDePecas, acervo: Acervo, al
         if (v === undefined || v.tipo !== p.tipo || v.lado !== p.lado) {
           const c = caixaDoPredio(p, gameData);
           if (c === null) continue;
-          v = { id, tipo: p.tipo, lado: p.lado, cx: (c.x0 + c.x1) / 2, cz: (c.y0 + c.y1) / 2, lote: { x0: c.x0, z0: c.y0, x1: c.x1, z1: c.y1 }, obra: 0, dano: 0, anda: false, giro: (id.length * 0.13) % 1, causa: null, falta: null, cheia: null };
+          v = { id, tipo: p.tipo, lado: p.lado, cx: (c.x0 + c.x1) / 2, cz: (c.y0 + c.y1) / 2, lote: { x0: c.x0, z0: c.y0, x1: c.x1, z1: c.y1 }, obra: 0, dano: 0, estado: 'planta', anda: false, giro: (id.length * 0.13) % 1, causa: null, falta: null, cheia: null };
           naTela.set(id, v);
         }
         v.obra = progressoDaObra(p);
         v.dano = danoDoPredio(p);
+        v.estado = estadoNaTela(p);
         const o = oficioDoPredio(estado, p);
-        v.anda = o.anda; v.causa = o.causa; v.falta = o.falta; v.cheia = o.cheia;
-        (p.estado === 'completo' ? prontos : obras).push(v.lote);
+        v.anda = o.dentro; v.causa = o.causa; v.falta = o.falta; v.cheia = o.cheia;
+        (p.estado === 'completo' ? prontos : v.estado === 'planta' ? plantas : obras).push(v.lote);
         if (!pecas.has(p.tipo)) semModelo.add(p.tipo);
       }
+      if (ruinas.length > 0) envelhecer(estado.tick, visao);
+      for (const r of ruinas) prontos.push(r.lote);
     },
     desenhar(q) {
       nivel = nivelDeDetalhe(ALTO_TIPICO * q.vista.pxPorCelula, nivel, DEGRAUS.predio);
       for (const i of pecas.values()) { familia.usar(i, nivel); familia.limpar(i); }
       const r = retanguloVisto(q.vista);
+      // a casa ao sul da tela ainda aparece pelo telhado, e a sombra da que esta fora entra nela
+      const fora = (l: LoteAplainado): boolean => l.x1 < r.x0 - 1 || l.x0 > r.x1 + 1 || l.z1 < r.z0 - 2 || l.z0 > r.z1 + 4;
       const passo = (q.deltaDoJogoMs / 1000) * VOLTAS;
       for (const v of naTela.values()) {
         if (v.anda) v.giro = (v.giro + passo) % 1;
         const i = pecas.get(v.tipo);
-        // a casa ao sul da tela ainda aparece pelo telhado, e a sombra da que esta fora entra nela
-        if (i === undefined || v.lote.x1 < r.x0 - 1 || v.lote.x0 > r.x1 + 1 || v.lote.z1 < r.z0 - 2 || v.lote.z0 > r.z1 + 4) continue;
+        if (i === undefined || fora(v.lote)) continue;
         const c = corDoBando(v.lado);
         familia.por(i, v.cx, alturas.em(v.cx, v.cz), v.cz, 0, v.obra, v.dano, v.giro, 1, c.r, c.g, c.b, 0);
+      }
+      for (const v of ruinas) {
+        const i = pecas.get(v.tipo);
+        if (i === undefined || fora(v.lote)) continue;
+        const c = corDoBando(v.lado);
+        const some = Math.max(0, 1 - (RUINA.passos - v.idade) / RUINA.some);
+        familia.por(i, v.cx, alturas.em(v.cx, v.cz) - RUINA.fundo * some, v.cz, 0, 1, 1, v.giro, 1, c.r, c.g, c.b, 0);
       }
       const f = this.fantasma;
       if (f !== null) {
@@ -89,7 +132,7 @@ export function criarCamadaDePredios(familia: FamiliaDePecas, acervo: Acervo, al
         if (i !== undefined) familia.por(i, f.x, alturas.em(f.x, f.z) + 0.02, f.z, 0, 1, 0, 0, 1, r!, g!, b!, 3);
       }
     },
-    reiniciar() { naTela.clear(); prontos.length = 0; obras.length = 0; semModelo.clear(); },
-    descartar() { naTela.clear(); },
+    reiniciar() { naTela.clear(); ruinas.length = 0; prontos.length = 0; obras.length = 0; plantas.length = 0; semModelo.clear(); },
+    descartar() { naTela.clear(); ruinas.length = 0; },
   };
 }

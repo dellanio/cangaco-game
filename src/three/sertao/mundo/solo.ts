@@ -46,7 +46,8 @@ export interface Solo {
   /** Devolve as celulas em que a rua mudou. */
   ruas(chaves: Readonly<Record<string, true>>): ReadonlySet<string>;
   rocados(celulas: ReadonlySet<string>): ReadonlySet<string>;
-  terreiros(prontos: readonly Lote[], obras: readonly Lote[]): void;
+  /** Devolve os lotes que apareceram ou sumiram. */
+  terreiros(prontos: readonly Lote[], obras: readonly Lote[]): readonly Lote[];
   /** Quanto de rua, rocado ou terreiro ha no ponto, de 0 a 1: onde o capim nao nasce. */
   ocupado(x: number, z: number): number;
   /** Pontos da textura a espera de subir. So para teste. */
@@ -140,6 +141,7 @@ export function criarSolo(largura: number, altura: number): Solo {
         }
         retalhos.subir(mx0, mz0, mx1, mz1);
       }
+      return mudaram;
     },
     ocupado(x, z) {
       const i = Math.min(w - 1, Math.max(0, Math.floor(x * PONTOS))); const j = Math.min(h - 1, Math.max(0, Math.floor(z * PONTOS)));
