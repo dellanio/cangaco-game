@@ -1,0 +1,265 @@
+// K-TELA-TELAS-E-TECLADO — toda tela do jogo, em 1366 x 768 e 1920 x 1080, no build: nada fora da janela, nada coberto, texto inteiro; tudo ao
+// alcance do Tab, com o foco a vista; o painel nao vaza clique para o mapa; o minimapa leva e traz.
+//   node tools/sertao/telas.mjs [--saida docs/propostas/evidencias/telas] [--placa rtx] [--so 1366]
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import path from 'node:path';
+import { caderno, doCommit, opcoes } from './foto.mjs';
+import { abrirJogo, lerPlaca, RAIZ } from './navegador.mjs';
+import { abrirServidor } from './sala.mjs';
+
+const { opcao } = opcoes();
+const pasta = path.resolve(RAIZ, opcao('--saida', 'docs/propostas/evidencias/telas'));
+const vila = path.join(RAIZ, 'docs/propostas/evidencias/cadeias/vila.json');
+const JANELAS = [[1366, 768], [1920, 1080]].filter(([w]) => opcao('--so', String(w)) === String(w));
+const FASES = JSON.parse(readFileSync(path.join(RAIZ, 'tests/helpers/planos-da-campanha.json'), 'utf8'));
+const { falhas, afirmar } = caderno();
+const linhas = [];
+
+/** O que ha de errado com o que se ve agora. `dentro`: so o que esta por cima (uma caixa aberta), ou a pagina inteira. */
+const conferir = (aba, dentro = 'body') => aba.evaluate(async (raiz) => {
+  const topo = document.querySelector(raiz);
+  if (topo === null) return { controles: 0, textos: 0, problemas: [`sem ${raiz}`] };
+  const aVista = (e) => e.checkVisibility({ opacityProperty: true, visibilityProperty: true }) && e.getBoundingClientRect().width > 0;
+  const nome = (e) => `${e.tagName.toLowerCase()}${e.id ? `#${e.id}` : ''}${Object.entries(e.dataset).slice(0, 2).map(([k, v]) => `[${k}=${v}]`).join('')} "${(e.textContent ?? '').trim().slice(0, 40)}"`;
+  const rola = (e) => { const c = getComputedStyle(e); return /(auto|scroll)/.test(c.overflowY + c.overflowX) && (e.scrollHeight > e.clientHeight + 1 || e.scrollWidth > e.clientWidth + 1); };
+  const problemas = [];
+  const controles = [...topo.querySelectorAll('button, select, input, textarea, a[href]')].filter(aVista);
+  for (const e of controles) {
+    // o que esta numa lista que rola so precisa aparecer quando se rola ate ele
+    e.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    await new Promise((r) => { window.requestAnimationFrame(r); });
+    const r = e.getBoundingClientRect();
+    if (r.left < -1 || r.top < -1 || r.right > window.innerWidth + 1 || r.bottom > window.innerHeight + 1) { problemas.push(`fora da janela: ${nome(e)} ${[r.left, r.top, r.right, r.bottom].map(Math.round).join(',')}`); continue; }
+    const quem = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+    if (quem !== e && !e.contains(quem) && e.closest('label')?.contains(quem) !== true) problemas.push(`coberto: ${nome(e)} por ${quem === null ? 'nada' : nome(quem)}`);
+  }
+  let textos = 0;
+  const passeio = document.createTreeWalker(topo, NodeFilter.SHOW_TEXT);
+  for (let n = passeio.nextNode(); n !== null; n = passeio.nextNode()) {
+    if ((n.textContent ?? '').trim() === '' || n.parentElement === null || !aVista(n.parentElement) || n.parentElement.closest('option, script, style') !== null) continue;
+    textos += 1;
+    const faixa = document.createRange(); faixa.selectNodeContents(n);
+    const caixas = [...faixa.getClientRects()].filter((c) => c.width > 1);
+    let livre = false;
+    for (let pai = n.parentElement; pai !== null && !livre; pai = pai.parentElement) {
+      if (rola(pai)) { livre = true; break; }
+      const c = getComputedStyle(pai);
+      if (c.overflowX === 'visible' && c.overflowY === 'visible') continue;
+      const p = pai.getBoundingClientRect();
+      if (caixas.some((q) => q.left < p.left - 2 || q.right > p.right + 2 || q.top < p.top - 4 || q.bottom > p.bottom + 4)) { problemas.push(`texto cortado: ${nome(n.parentElement)}`); livre = true; }
+    }
+    if (!livre && caixas.some((q) => q.left < -1 || q.right > window.innerWidth + 1 || q.bottom > window.innerHeight + 1 || q.top < -1)) problemas.push(`texto fora da janela: ${nome(n.parentElement)}`);
+  }
+  return { controles: controles.length, textos, problemas: [...new Set(problemas)] };
+}, dentro);
+
+/** Anda com o Tab ate dar a volta: quais botoes ficaram sem foco, e quais tiveram foco sem marca nenhuma. */
+async function comTab(aba, dentro) {
+  const pedidos = await aba.evaluate((raiz) => {
+    document.activeElement?.blur();
+    const lista = [...document.querySelectorAll(`${raiz} button, ${raiz} select, ${raiz} input, ${raiz} textarea`)].filter((e) => e.checkVisibility({ visibilityProperty: true }) && !e.disabled && e.tabIndex >= 0);
+    for (const [i, e] of lista.entries()) e.dataset.telaTab = String(i);
+    return lista.length;
+  }, dentro);
+  const vistos = new Set(); const semMarca = [];
+  for (let i = 0; i < pedidos * 2 + 60 && vistos.size < pedidos; i += 1) {
+    await aba.keyboard.press('Tab');
+    const f = await aba.evaluate(() => {
+      const e = document.activeElement;
+      if (e === null || e.dataset?.telaTab === undefined) return null;
+      const c = getComputedStyle(e); const marca = (c.outlineStyle !== 'none' && parseFloat(c.outlineWidth) > 0) || c.boxShadow !== 'none';
+      return { n: e.dataset.telaTab, marca, nome: `${e.tagName} ${e.id} ${e.textContent?.trim().slice(0, 30)}` };
+    });
+    if (f === null || vistos.has(f.n)) continue;
+    vistos.add(f.n); if (!f.marca) semMarca.push(f.nome);
+  }
+  const faltam = await aba.evaluate((v) => {
+    const r = [...document.querySelectorAll('[data-tela-tab]')].filter((e) => !v.includes(e.dataset.telaTab)).map((e) => `${e.tagName} ${e.id} ${e.textContent?.trim().slice(0, 30)}`);
+    for (const e of document.querySelectorAll('[data-tela-tab]')) delete e.dataset.telaTab;
+    return r;
+  }, [...vistos]);
+  return { pedidos, alcancados: vistos.size, faltam, semMarca };
+}
+
+for (const [largura, altura] of JANELAS) {
+  const jogo = await abrirJogo({ placa: opcao('--placa', 'rtx'), largura, altura });
+  const servidor = await abrirServidor();
+  const onde = path.join(pasta, String(largura)); mkdirSync(onde, { recursive: true });
+  let placa = null;
+  /** Uma tela: a foto, a conferencia e, onde ha botao, a volta do Tab. */
+  const tela = async (aba, nome, { dentro = 'body', tab = true } = {}) => {
+    const visto = await conferir(aba, dentro);
+    await aba.screenshot({ path: path.join(onde, `${nome}.jpg`), type: 'jpeg', quality: 84 });
+    const teclado = tab ? await comTab(aba, dentro) : null;
+    afirmar(visto.problemas.length === 0, `${largura} ${nome}: ${visto.controles} controles, ${visto.textos} textos${visto.problemas.length === 0 ? '' : ` — ${visto.problemas.slice(0, 6).join(' | ')}`}`);
+    if (teclado !== null) afirmar(teclado.faltam.length === 0 && teclado.semMarca.length === 0, `${largura} ${nome}: Tab alcanca ${teclado.alcancados} de ${teclado.pedidos}${teclado.faltam.length > 0 ? `, faltam ${teclado.faltam.slice(0, 4).join(' | ')}` : ''}${teclado.semMarca.length > 0 ? `, sem marca ${teclado.semMarca.slice(0, 4).join(' | ')}` : ''}`);
+    linhas.push({ largura, altura, nome, ...visto, teclado });
+  };
+  const comEnter = async (aba, seletor) => { await aba.focus(seletor); await aba.keyboard.press('Enter'); };
+  try {
+    // ------------------------------------------------------------ o menu, so com o teclado
+    const menu = await jogo.abrir('?menu', { ate: '#menu-inicial button[data-acao]' });
+    placa = await lerPlaca(menu);
+    await tela(menu, 'menu');
+    for (const [acao, volta] of [['novo', 'voltar'], ['carregar', 'voltar']]) {
+      await comEnter(menu, `#menu-inicial button[data-acao="${acao}"]`);
+      await menu.waitForSelector(`#menu-inicial [data-tela="${acao}"]:visible`);
+      await tela(menu, `menu-${acao}`);
+      await comEnter(menu, `#menu-inicial [data-tela="${acao}"] button[data-acao="${volta}"]`);
+    }
+    await comEnter(menu, '#menu-inicial button[data-acao="opcoes"]');
+    await menu.waitForSelector('#opcoes-de-som:visible');
+    await tela(menu, 'menu-opcoes', { dentro: '#opcoes-de-som' });
+    await menu.keyboard.press('Escape');
+    afirmar(await menu.locator('#opcoes-de-som').isHidden(), `${largura}: Esc fecha as opcoes`);
+    await comEnter(menu, '#menu-inicial button[data-acao="ajuda"]');
+    await menu.waitForSelector('#ajuda:visible');
+    await tela(menu, 'menu-ajuda', { dentro: '#ajuda' });
+    await menu.keyboard.press('Escape');
+    afirmar(await menu.locator('#ajuda').isHidden(), `${largura}: Esc fecha a ajuda`);
+    // a campanha com tudo aberto mostra os dez nomes: o progresso e o que o jogo grava quando se vence
+    await menu.evaluate((quantas) => { window.localStorage.setItem('cangaco.campanha', JSON.stringify({ vencidas: Array.from({ length: quantas }, (_, i) => i + 1) })); }, Object.keys(FASES).length);
+    await menu.reload(); await menu.waitForSelector('#menu-inicial button[data-acao="novo"]');
+    await comEnter(menu, '#menu-inicial button[data-acao="novo"]');
+    await comEnter(menu, '#menu-inicial button[data-acao="campanha"]');
+    await tela(menu, 'menu-campanha');
+    for (let n = 1; n <= 10; n += 1) {
+      const botao = menu.locator(`#menu-inicial button[data-acao="fase-${n}"]`);
+      if (await botao.getAttribute('aria-disabled') === 'true') continue;
+      await botao.focus(); await menu.keyboard.press('Enter');
+      await tela(menu, `menu-fase-${n}`, { tab: n === 1 });
+      await comEnter(menu, '#menu-inicial [data-tela="fase"] button[data-acao="voltar"]');
+    }
+    await menu.close();
+
+    // ------------------------------------------------------------ as dez fases: todas as falas, os objetivos e o fim
+    for (const [i, fase] of Object.keys(FASES).entries()) {
+      const aba = await jogo.abrir(`?campanha=${fase}&pausado`);
+      await aba.waitForSelector('#falas:visible');
+      for (let f = 1; f <= 12 && await aba.locator('#falas').isVisible(); f += 1) {
+        await tela(aba, `${fase}-fala-${f}`, { dentro: '#falas', tab: i === 0 && f === 1 });
+        await comEnter(aba, '#falas [data-acao="continuar"]');
+      }
+      afirmar(await aba.locator('#falas').isHidden(), `${largura} ${fase}: as falas da abertura acabam`);
+      await tela(aba, `${fase}-partida`, { tab: i === 0 });
+      for (const fim of ['derrota', 'vitoria']) {
+        await aba.evaluate((r) => { const j = window.__sertao; const s = j.estado(); j.substituir({ ...s, partida: { fim: r, tick: s.tick } }); }, fim);
+        const mostrou = await aba.waitForSelector('#fim-de-partida:visible, #falas:visible', { timeout: 5000 }).then(() => true, () => false);
+        afirmar(mostrou, `${largura} ${fase}: o fim (${fim}) aparece`);
+        if (!mostrou) continue;
+        for (let f = 0; f < 12 && await aba.locator('#falas').isVisible(); f += 1) { await tela(aba, `${fase}-fecho-${f + 1}`, { dentro: '#falas', tab: false }); await comEnter(aba, '#falas [data-acao="continuar"]'); }
+        await aba.waitForSelector('#fim-de-partida:visible', { timeout: 5000 });
+        await tela(aba, `${fase}-${fim}`, { dentro: '#fim-de-partida', tab: i === 0 });
+        await aba.evaluate(() => { const j = window.__sertao; const { partida: _p, ...s } = j.estado(); j.substituir(s); });
+      }
+      await aba.close();
+    }
+
+    // ------------------------------------------------------------ a partida: abas, um painel de cada casa, salvar e carregar
+    const aba = await jogo.abrir('?pausado');
+    await aba.keyboard.press('Escape');
+    if (existsSync(vila)) await aba.evaluate((texto) => { const { estado } = JSON.parse(texto); delete estado.descoberto; window.__sertao.substituir(estado); }, readFileSync(vila, 'utf8'));
+    else afirmar(false, `${largura}: falta a vila de tools/sertao/cadeias.mjs`);
+    for (const nome of ['construir', 'distribuicao', 'estatisticas', 'opcoes']) { await comEnter(aba, `#abas [data-aba="${nome}"]`); await tela(aba, `aba-${nome}`); }
+    for (const acao of ['salvar', 'carregar']) {
+      await comEnter(aba, `#opcoes [data-acao="abrir-${acao}"]`);
+      await aba.waitForSelector('#gavetas:visible');
+      await tela(aba, `${acao}`, { dentro: '#gavetas' });
+      await aba.keyboard.press('Escape');
+      afirmar(await aba.locator('#gavetas').isHidden(), `${largura}: Esc fecha ${acao}`);
+    }
+    await comEnter(aba, '#abas [data-aba="construir"]');
+    const casas = await aba.evaluate(() => { const s = window.__sertao.estado(); const v = new Map(); for (const id of s.predios.ordem) { const p = s.predios.porId[id]; if (p.lado === 0 && !v.has(`${p.tipo}-${p.estado}`)) v.set(`${p.tipo}-${p.estado}`, id); } return [...v]; });
+    for (const [nome, id] of casas) {
+      const p = await aba.evaluate((qual) => {
+        const { palco, estado } = window.__sertao; const c = estado().predios.porId[qual];
+        palco.definirZoom(44); palco.centrarEm({ gx: c.gx + 1, gy: c.gy + 1 });
+        return new Promise((r) => { window.requestAnimationFrame(() => { const t = palco.telaDaCelula({ gx: c.gx + 1, gy: c.gy }); const q = document.querySelector('#jogo canvas').getBoundingClientRect(); r({ x: q.left + t.x, y: q.top + t.y }); }); });
+      }, id);
+      await aba.mouse.click(p.x, p.y);
+      const abriu = await aba.waitForFunction((qual) => document.querySelector('#painel-predio')?.dataset.predioAberto === qual, id, { timeout: 4000 }).then(() => true, () => false);
+      afirmar(abriu, `${largura} ${nome}: o clique abre o painel`);
+      if (abriu) await tela(aba, `painel-${nome}`, { dentro: '#barra', tab: false });
+      await aba.keyboard.press('Escape');
+    }
+
+    // ------------------------------------------------------------ o painel nao vaza para o mapa, com o jogo andando
+    const retrato = () => aba.evaluate(() => { const { palco } = window.__sertao; const g = window.__cangaco.gravacao(); return { vista: [palco.vista.x, palco.vista.z, palco.vista.pxPorCelula], ordens: g === null ? 0 : g.entradas.length, tropa: [...window.__cangaco.selecaoMilitar], ferramenta: window.__cangaco.ferramentaAtiva }; });
+    await aba.keyboard.press('p');
+    const antes = await retrato();
+    const barra = await aba.locator('#corpo-aba').boundingBox();
+    // uma beira sem botao: o clique e a roda morrem no painel
+    for (const [x, y] of [[barra.x + 4, barra.y + barra.height - 6], [barra.x + barra.width / 2, barra.y + barra.height - 6]]) {
+      await aba.mouse.move(x, y); await aba.mouse.down({ button: 'right' }); await aba.waitForTimeout(150); await aba.mouse.up({ button: 'right' });
+      await aba.mouse.wheel(0, 240);
+    }
+    await aba.mouse.move(barra.x + 4, barra.y + barra.height - 6); await aba.mouse.down(); await aba.waitForTimeout(150);
+    await aba.mouse.move(barra.x + barra.width + 300, barra.y + 60, { steps: 6 }); await aba.mouse.up();
+    await aba.waitForTimeout(400);
+    const depois = await retrato();
+    afirmar(JSON.stringify(depois) === JSON.stringify(antes), `${largura}: botao direito, roda e arrasto que nascem no painel nao mexem no mapa ${JSON.stringify({ antes, depois })}`);
+    // fechado, o painel nao fica no caminho: cada ponto do mapa responde o mapa, ou algo que se ve
+    const estorvos = await aba.evaluate(() => {
+      const r = document.querySelector('#jogo canvas').getBoundingClientRect(); const maus = new Set();
+      for (let y = r.top + 8; y < r.bottom; y += 24) for (let x = r.left + 8; x < r.right; x += 24) {
+        const e = document.elementFromPoint(x, y);
+        if (e === null || e.tagName === 'CANVAS' || e.closest('#jogo') !== null) continue;
+        let dono = e; while (dono.parentElement !== null && dono.parentElement !== document.body) dono = dono.parentElement;
+        const c = getComputedStyle(e);
+        const seVe = dono.checkVisibility({ opacityProperty: true, visibilityProperty: true }) && (e.textContent.trim() !== '' || c.backgroundImage !== 'none' || c.backgroundColor !== 'rgba(0, 0, 0, 0)' || c.borderTopWidth !== '0px' || e.tagName === 'IMG');
+        if (!seVe) maus.add(`${dono.id || dono.tagName} > ${e.tagName}.${e.className}`);
+      }
+      return [...maus];
+    });
+    afirmar(estorvos.length === 0, `${largura}: nada invisivel por cima do mapa ${estorvos.join(' | ')}`);
+    // aba apertada com o jogo andando, 150 ms sob o dedo
+    for (const nome of ['estatisticas', 'construir']) {
+      const b = await aba.locator(`#abas [data-aba="${nome}"]`).boundingBox();
+      await aba.mouse.move(b.x + b.width / 2, b.y + b.height / 2); await aba.mouse.down(); await aba.waitForTimeout(150); await aba.mouse.up();
+      afirmar(await aba.evaluate((n) => document.body.dataset.corpo === (n === 'construir' ? 'grade' : n), nome), `${largura}: a aba ${nome} abre com o jogo andando`);
+    }
+    await aba.keyboard.press('p');
+
+    // ------------------------------------------------------------ o minimapa leva e traz
+    const mini = aba.locator('#minimapa canvas').first();
+    const caixa = await mini.boundingBox();
+    const centro = () => aba.evaluate(() => { const { vista } = window.__sertao.palco; return { gx: vista.x, gy: vista.z }; });
+    const ir = async (c) => {
+      const m = await mini.evaluate((e) => ({ px: Number(e.dataset.pxPorTile), x0: Number(e.dataset.x0), y0: Number(e.dataset.y0), w: e.width, h: e.height }));
+      await aba.mouse.move(caixa.x + ((c.gx - m.x0) * m.px * caixa.width) / m.w, caixa.y + ((c.gy - m.y0) * m.px * caixa.height) / m.h);
+      await aba.mouse.down(); await aba.waitForTimeout(150); await aba.mouse.up(); await aba.waitForTimeout(100);
+      return centro();
+    };
+    const casa = await centro();
+    const longe = await ir({ gx: 90, gy: 90 });
+    const devolta = await ir(casa);
+    const perto = (a, b, folga) => Math.abs(a.gx - b.gx) <= folga && Math.abs(a.gy - b.gy) <= folga;
+    afirmar(perto(longe, { gx: 90, gy: 90 }, 3) && perto(devolta, casa, 3), `${largura}: minimapa de ${JSON.stringify(casa)} a ${JSON.stringify(longe)} e de volta a ${JSON.stringify(devolta)}`);
+    await aba.close();
+
+    // ------------------------------------------------------------ a tropa, a primeira partida e a sala
+    const tropa = await jogo.abrir('?recorte&pausado');
+    await tropa.keyboard.press('Escape');
+    const soldado = await tropa.evaluate(() => { const { palco, estado } = window.__sertao; const s = estado(); const u = s.unidades.ordem.map((id) => s.unidades.porId[id]).find((v) => v.tipo === 'militia' && v.lado === 0); palco.definirZoom(60); palco.centrarEm(u); return new Promise((r) => { window.requestAnimationFrame(() => { const t = palco.telaDaCelula(u); const q = document.querySelector('#jogo canvas').getBoundingClientRect(); r({ x: q.left + t.x, y: q.top + t.y - 12 }); }); }); });
+    await tropa.mouse.click(soldado.x, soldado.y);
+    afirmar(await tropa.waitForSelector('#painel-grupo:visible', { timeout: 4000 }).then(() => true, () => false), `${largura}: o clique no soldado abre o painel da tropa`);
+    await tela(tropa, 'tropa');
+    await tropa.close();
+    const guiada = await jogo.abrir('?menu', { ate: '#menu-inicial button[data-acao="aprender"]' });
+    await comEnter(guiada, '#menu-inicial button[data-acao="aprender"]');
+    await guiada.waitForFunction(() => window.__cangaco?.pronto === true, null, { timeout: 90_000 });
+    await tela(guiada, 'aprender');
+    await guiada.close();
+    const sala = await jogo.abrir(`?sala=nova&servidor=${servidor.endereco}`, { ate: '#saguao-nome' });
+    await tela(sala, 'sala-nome');
+    await sala.fill('#saguao-nome', 'Maria das Dores'); await comEnter(sala, '[data-acao="criar-sala"]');
+    await sala.waitForSelector('#saguao-link');
+    await sala.selectOption('[data-campo="mapa"]', 'quatro-cantos');
+    await sala.waitForFunction(() => document.querySelectorAll('.saguao-vaga').length === 4);
+    await tela(sala, 'sala-quatro-vagas');
+    await sala.close();
+    afirmar(jogo.erros.length === 0, `${largura}: ${jogo.erros.length} erros no console ${jogo.erros[0] ?? ''}`);
+  } finally { servidor.fechar(); await jogo.fechar(); }
+  writeFileSync(path.join(onde, 'telas.json'), `${JSON.stringify({ ...doCommit(), navegador: jogo.versao, placa, janela: [largura, altura], telas: linhas.filter((l) => l.largura === largura), falhas: falhas.filter((f) => f.startsWith(String(largura))), erros: jogo.erros }, null, 2)}\n`);
+}
+if (falhas.length > 0) process.exitCode = 1;
