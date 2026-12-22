@@ -1,5 +1,6 @@
 {
   "predios/*": {"origem": "modelo proprio, feito por script", "ferramenta": "Blender 5.2", "script": "tools/sertao/blender/gerar_predios.py", "licenca": "propria do projeto"},
+  "cenario/*": {"origem": "modelo proprio, feito por script", "ferramenta": "Blender 5.2", "script": "tools/sertao/blender/gerar_cenario.py", "licenca": "propria do projeto"},
   "plantas/*": {"origem": "modelo proprio, feito por script", "ferramenta": "Blender 5.2", "script": "tools/sertao/blender/gerar_plantas.py", "licenca": "propria do projeto"},
   "texturas/*": {"origem": "imagem gerada e depois normalizada", "ferramenta": "Codex (imagem) + Pillow", "script": "tools/sertao/texturas.py", "prompt": "tools/sertao/arte/texturas/pedido.md", "licenca": "gerada para o projeto"},
   "gente/*": {"origem": "modelo proprio, feito por script", "ferramenta": "Blender 5.2", "script": "tools/sertao/blender/gerar_gente.py", "licenca": "propria do projeto"},

@@ -631,7 +631,7 @@ const FASES = [
         predio(p, 'barracks', 104, 48), predio(p, 'watchtower', 111, 50), predio(p, 'watchtower', 101, 54),
         predio(p, 'storehouse', 96, 84),
       ];
-      return {
+      const fase = {
         lados: [
           { lado: 0, nome: BANDO_DO_JOGADOR, estoque: {}, predios: [],
             unidades: [tropa(p, 'militia', 10, 12, 78), tropa(p, 'axe_fighter', 6, 18, 78), tropa(p, 'bowman', 6, 12, 86), tropa(p, 'scout', 4, 18, 86), tropa(p, 'knight', 2, 24, 82)] },
@@ -642,6 +642,10 @@ const FASES = [
             ] },
         ],
       };
+      // K-ARTE-PAISAGEM-DAS-DEZ-FASES: a muralha do forte, de 2 tiles, do mar do norte ate a barra, com uma boca de 6 para o oeste
+      // e outra entre o muro e o mar, ao sul. Vem depois da tropa, que limpa o chao de onde nasce
+      for (const [x0, y0, x1, y1] of [[98, 46, 100, 47], [98, 54, 99, 59], [100, 58, 103, 59]]) p.retangulo(x0, y0, x1, y1, 'r');
+      return fase;
     },
   },
 ];
