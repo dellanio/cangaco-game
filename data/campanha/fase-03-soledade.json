@@ -51,6 +51,41 @@
       ]
     }
   ],
+  "marcos": [
+    {
+      "id": "poeira-na-serra",
+      "quando": {
+        "tipo": "tempo",
+        "aos_segundos": 540
+      }
+    },
+    {
+      "id": "vaqueiros-vencidos",
+      "quando": {
+        "tipo": "onda-vencida",
+        "onda": 1
+      }
+    },
+    {
+      "id": "posto-a-vista",
+      "quando": {
+        "tipo": "area-alcancada",
+        "lado": 0,
+        "gx": 60,
+        "gy": 58,
+        "raio_tiles": 14
+      }
+    },
+    {
+      "id": "primeiro-posto",
+      "quando": {
+        "tipo": "predio-caido",
+        "lado": 1,
+        "predio": "barracks",
+        "quantos": 1
+      }
+    }
+  ],
   "lados": [
     {
       "lado": 0,

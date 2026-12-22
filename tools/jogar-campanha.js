@@ -20,7 +20,7 @@ const CONSTRUIR_COM_PRESSAO = new Set([1, 2, 4, 5, 8]);
 const CONSTRUIR_DE_DESTRUIR = new Set([1, 2, 3, 6, 8]);
 const CONSTRUIR = new Set([1, 2, 3, 4, 5, 6, 8]);
 
-function alvos(numero, objetivo, corridas) {
+function alvos(numero, objetivo, corridas, temFuga) {
   const p = corridas.passivo;
   const a = corridas.ataque;
   const out = [];
@@ -39,6 +39,8 @@ function alvos(numero, objetivo, corridas) {
     const ok = defender ? r.resultado !== 'derrota' : r.resultado === 'vitoria';
     out.push({ alvo: 'E', ok, medida: `reforco: ${r.resultado} aos ${r.segundosDeJogo} s, sobram ${r.militaresDoJogador} x ${r.militaresInimigos}` });
   }
+  // F: onde ha fuga a cortar, ir direto ao alvo perde, e perde pela fuga
+  if (temFuga) out.push({ alvo: 'F', ok: corridas.frente.resultado === 'derrota' && corridas.frente.motivo === 'fugir', medida: `frente: ${corridas.frente.resultado} (${corridas.frente.motivo}) aos ${corridas.frente.segundosDeJogo} s` });
   return out;
 }
 
@@ -57,14 +59,16 @@ async function main() {
       const prazo = fase.objetivos.derrota.find((o) => o.tipo === 'prazo');
       const ticks = prazo !== undefined ? prazo.ticks + 1 : TETO_DE_TICKS;
       const corridas = {};
-      for (const jogador of ['passivo', 'ataque', 'reforco']) {
+      // o `frente` so difere do `ataque` onde ha plano a fazer
+      const planeja = fase.fuga !== undefined || fase.portao !== undefined;
+      for (const jogador of ['passivo', 'ataque', 'reforco', ...(planeja ? ['frente'] : [])]) {
         const inicio = Date.now();
         const { corrida } = jogar(criarFase(id, dados), jogador, ticks, dados);
         corridas[jogador] = { ...corrida, segundosDeParede: Math.round((Date.now() - inicio) / 100) / 10 };
         console.log(`${id} ${jogador}: ${corrida.resultado} aos ${corrida.segundosDeJogo} s; jogador ${corrida.militaresDoJogador}, inimigo ${corrida.militaresInimigos} tropas / ${corrida.prediosInimigos} predios; ondas ${corrida.ondasDisparadas}; recusas ${JSON.stringify(corrida.recusas)}`);
       }
       const objetivo = fase.objetivos.vitoria[0]?.tipo ?? '?';
-      const conferidos = alvos(fase.numero, objetivo, corridas);
+      const conferidos = alvos(fase.numero, objetivo, corridas, fase.fuga !== undefined);
       for (const c of conferidos) console.log(`   alvo ${c.alvo}: ${c.ok ? 'ok' : 'ERRA'} (${c.medida})`);
       fases.push({ id, numero: fase.numero, modo: fase.modo, objetivo, ticksDaCorrida: ticks, corridas, alvos: conferidos });
     }

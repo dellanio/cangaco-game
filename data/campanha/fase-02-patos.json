@@ -47,6 +47,48 @@
     ]
   },
   "ondas": [],
+  "marcos": [
+    {
+      "id": "proposta",
+      "quando": {
+        "tipo": "tempo",
+        "aos_segundos": 300
+      }
+    },
+    {
+      "id": "entreposto-a-vista",
+      "quando": {
+        "tipo": "area-alcancada",
+        "lado": 0,
+        "gx": 89,
+        "gy": 92,
+        "raio_tiles": 16
+      }
+    },
+    {
+      "id": "entardece",
+      "quando": {
+        "tipo": "tempo",
+        "aos_segundos": 1500
+      }
+    },
+    {
+      "id": "quase-noite",
+      "quando": {
+        "tipo": "tempo",
+        "aos_segundos": 2100
+      }
+    },
+    {
+      "id": "quartel-caiu",
+      "quando": {
+        "tipo": "predio-caido",
+        "lado": 1,
+        "predio": "barracks",
+        "quantos": 1
+      }
+    }
+  ],
   "lados": [
     {
       "lado": 0,

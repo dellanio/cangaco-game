@@ -92,6 +92,48 @@
       ]
     }
   ],
+  "marcos": [
+    {
+      "id": "gente-vindo",
+      "quando": {
+        "tipo": "tempo",
+        "aos_segundos": 360
+      }
+    },
+    {
+      "id": "primeira-vencida",
+      "quando": {
+        "tipo": "onda-vencida",
+        "onda": 1
+      }
+    },
+    {
+      "id": "acampamento-a-vista",
+      "quando": {
+        "tipo": "area-alcancada",
+        "lado": 0,
+        "gx": 82,
+        "gy": 57,
+        "raio_tiles": 14
+      }
+    },
+    {
+      "id": "ultima-vencida",
+      "quando": {
+        "tipo": "onda-vencida",
+        "onda": 3
+      }
+    },
+    {
+      "id": "quartel-caiu",
+      "quando": {
+        "tipo": "predio-caido",
+        "lado": 1,
+        "predio": "barracks",
+        "quantos": 1
+      }
+    }
+  ],
   "lados": [
     {
       "lado": 0,

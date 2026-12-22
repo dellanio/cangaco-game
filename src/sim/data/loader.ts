@@ -4,7 +4,7 @@ import type {
   EntregaData, GameData, ModoDeTrabalho, ModosDoPredio, MovimentoData, ProducaoData, ReceitaDePredio,
   MapaData, RecursosData, RegimeDeRecurso, TerrenoData, TerrenoDeMapa, TerrenoTipo,
   LimiaresEmTicks, NumerosDaIA, Ticks, TileDeMapa, TipoDeRecurso, UnidadesData, VisaoData,
-  CampanhaData, FaseData, LadoDaFaseData, ObjetivoDaFaseData,
+  CampanhaData, FaseData, FugaDaFaseData, LadoDaFaseData, MarcoDaFaseData, ObjetivoDaFaseData, PortaoDaFaseData, QuandoDoMarco,
 } from './types';
 import { TERRENOS_DE_MAPA } from './terrenos';
 import { hashDeTexto } from './hash';
@@ -395,6 +395,29 @@ interface IADaFaseCru {
   readonly obras?: readonly { readonly id: string; readonly gx: number; readonly gy: number; readonly aPartirDe_segundos: number }[];
 }
 
+/** K-COMBATE-FASE-COM-MARCOS — os marcos, a fuga e o portao como o JSON da fase os escreve. */
+interface RoteiroCru {
+  readonly marcos?: readonly { readonly id: string; readonly quando: Exclude<QuandoDoMarco, { readonly tipo: 'tempo' }> | { readonly tipo: 'tempo'; readonly aos_segundos: number } }[];
+  readonly fuga?: Omit<FugaDaFaseData, 'preparo'> & { readonly preparo_segundos: number };
+  readonly portao?: Pick<PortaoDaFaseData, 'tiles' | 'recurso'> & { readonly avisa_segundos: number; readonly abre_segundos: number; readonly vaiFechar_segundos: number; readonly fecha_segundos: number };
+}
+
+function roteiroDaFase(f: RoteiroCru, emTicks: (caminho: string, segundos: number) => Ticks): Pick<FaseData, 'marcos' | 'fuga' | 'portao'> {
+  const marcos = (f.marcos ?? []).map((m, i): MarcoDaFaseData => ({
+    id: m.id, quando: m.quando.tipo === 'tempo' ? { tipo: 'tempo', tick: emTicks(`marcos[${i}].aos_segundos`, m.quando.aos_segundos) } : m.quando,
+  }));
+  const fuga = f.fuga === undefined ? {} : { fuga: ((): FugaDaFaseData => {
+    const { preparo_segundos, ...resto } = f.fuga;
+    return { ...resto, preparo: emTicks('fuga.preparo_segundos', preparo_segundos) };
+  })() };
+  const portao = f.portao === undefined ? {} : { portao: {
+    tiles: f.portao.tiles, recurso: f.portao.recurso,
+    avisa: emTicks('portao.avisa_segundos', f.portao.avisa_segundos), abre: emTicks('portao.abre_segundos', f.portao.abre_segundos),
+    vaiFechar: emTicks('portao.vaiFechar_segundos', f.portao.vaiFechar_segundos), fecha: emTicks('portao.fecha_segundos', f.portao.fecha_segundos),
+  } };
+  return { marcos, ...fuga, ...portao };
+}
+
 function carregarCampanha(
   raw: RawGameData, escalas: RawGameData['time']['escalas'], tickHz: number,
   registrar: (caminho: string, grupo: string | null, valorBase: number, unidade: string, ticks: Ticks) => Ticks,
@@ -418,6 +441,7 @@ function carregarCampanha(
         derrota: f.objetivos.derrota.map((o, i) => objetivo(o, `objetivos.derrota[${i}]`)),
       },
       ondas: f.ondas.map((o, i) => ({ tick: emTicks(`ondas[${i}].aos_segundos`, o.aos_segundos), lado: o.lado, de: o.de, tropas: o.tropas })),
+      ...roteiroDaFase(f as RoteiroCru, emTicks),
       lados: f.lados.map((l, li) => {
         const ia = (l as { ia?: IADaFaseCru }).ia;
         if (ia === undefined) return l as LadoDaFaseData;
