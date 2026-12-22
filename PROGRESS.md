@@ -3011,6 +3011,20 @@ com upstream em `origin/3d/claude-igreja`; portão de envio ligado neste reposit
   - **O teste** deixou de comparar com o número fixo de 2026-10-01. Corre a vila com e sem a garantia, tira o mínimo dos limiares de
     `condition.json` (26 nesta vila) e cobra que ninguém chegue ao alerta depois da primeira refeição. Normal e deslocado: código 0.
   - `D-TRANSPORTE-03-T2` (oferta e demanda), que falhava só na suíte longa deslocada, passa desde `6bd4ab41` (K-TERRENO-MUNDO-DESLOCADO):
-    código 0 na corrida isolada. **Falta** a `test:longo` inteira, que roda no fecho de B0.
+    código 0 na corrida isolada. **Verificado depois:** a `test:longo` inteira saiu 0 em `12cf1d1c` (24 arquivos, 227 testes em cada uma das
+    duas suítes, 419 s, sozinha). A árvore tinha mudança não commitada, então a corrida não vale como selo; o selo sai no fecho de B2.
 - **Blocos B0 (base e medição) e B1 (simulação rápida) fechados no placar:** B0 com 4 de 4 aceites, B1 com 2 de 2, cada um com execução
   registrada por `tools/sertao/registrar.mjs`. As provas de B1 pela busca dependem de `src/sim/`: rodam de novo quando a batalha mudar.
+- **K-ARTE-PILOTO-RECORTE, parte 3: os três percursos e as duas primeiras rodadas de crítica.**
+  - **Verificado, percursos (`npm run shot -- K-ARTE-PILOTO-PERCURSOS`, código 0, 11 capturas abertas):** prévia da rua com custo, recusa
+    com motivo, cancelar com botão direito e com Esc sem obra, cobrança nem marcha; com o moinho pausado a padaria para e a placa diz
+    `falta:flour`, com o fubá desenhado; solto o moinho, a saca sai da porta dele e chega à da padaria, que volta sozinha; caixa pega 13, formação arrastada
+    olha para o leste na regra e na tela, ordem trocada no caminho, luta. Os 16 gestos têm resposta no primeiro quadro depois do gesto
+    (`test-output/K-ARTE-PILOTO-PERCURSOS.json`). Os milissegundos da corrida são de desenho por software e não medem a placa.
+  - **Verificado, vistas:** 12 por rodada em `docs/propostas/evidencias/piloto/rodada-1` e `rodada-2`, com notas e o pior defeito de cada
+    uma. A rodada 2 corrigiu o telhado que mudava de material com a distância, a tropa que sumia no cinza e o cavaleiro sem cor.
+  - **Não cumprido ainda:** nenhuma vista tem as sete notas ≥ 8 e o desenho faz 60 chamadas (a proposta pede 48). As duas coisas ficam
+    para a conclusão de B3 e para o lote único de B4. O aceite 4 do item já previa a nota final só depois de B2.
+  - **Mudança na interface comum:** a caixa de dica sobe quando a barra da tropa está aberta (`src/ui/estilo.css`); antes ela ficava
+    cortada nas três páginas.
+  - **Aberto para B8:** a dica cobre a luta quando a ação está no canto inferior direito.
