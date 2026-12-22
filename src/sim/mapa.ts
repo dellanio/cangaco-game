@@ -44,6 +44,9 @@ export interface TerrenoIndexado {
   readonly reto: Float64Array;
   /** Ticks do passo diagonal, idem. */
   readonly diagonal: Float64Array;
+  /** K-COMBATE-CAVALO-NA-VELOCIDADE-DELE — os mesmos dois, montado. */
+  readonly retoMontado: Float64Array;
+  readonly diagonalMontado: Float64Array;
   /** 1 = da para pisar; 0 = intransponivel (`terrain.json`). */
   readonly transponivel: Uint8Array;
 }
@@ -149,6 +152,8 @@ export function terrenoIndexado(dados: GameData = gameData): TerrenoIndexado {
   const n = TERRENOS_DE_MAPA.length;
   const reto = new Float64Array(n);
   const diagonal = new Float64Array(n);
+  const retoMontado = new Float64Array(n);
+  const diagonalMontado = new Float64Array(n);
   const transponivel = new Uint8Array(n);
   const intransponivel = new Set<string>(dados.terreno.intransponivel);
   for (let codigo = 0; codigo < n; codigo += 1) {
@@ -160,10 +165,12 @@ export function terrenoIndexado(dados: GameData = gameData): TerrenoIndexado {
     transponivel[codigo] = 1;
     reto[codigo] = dados.movimento.ticksPorTile.aPe[comCusto];
     diagonal[codigo] = dados.movimento.ticksPorTileDiagonal.aPe[comCusto];
+    retoMontado[codigo] = dados.movimento.ticksPorTile.montado[comCusto];
+    diagonalMontado[codigo] = dados.movimento.ticksPorTileDiagonal.montado[comCusto];
   }
   const indexado: TerrenoIndexado = {
     codigos: grade.codigos, largura: grade.largura, altura: grade.altura,
-    reto, diagonal, transponivel,
+    reto, diagonal, retoMontado, diagonalMontado, transponivel,
   };
   indexadoPorDados.set(dados, indexado);
   return indexado;

@@ -31,12 +31,13 @@ export function emCargaIncontrolavel(u: Unidade | undefined, dados: GameData = g
   return u !== undefined && u.fsm === FSM_EM_CARGA && dados.combate.stormAttack.incontrolavel;
 }
 
-/** Ticks do passo de `u` para `para`: o de `custoDoPasso`, e em carga dividido por
+/** Ticks do passo de `u` para `para`: o de `custoDoPasso`, a pe ou montado (`units.json: montado`), e em carga dividido por
  *  `stormAttack.multiplicadorVelocidade` (arredondado, nunca abaixo de 1). */
 export function custoDoPassoDaUnidade(
   state: GameState, u: Unidade, para: TileDeGrid, dados: GameData = gameData,
 ): number {
-  const custo = custoDoPasso(state.estradas, { gx: u.gx, gy: u.gy }, para, dados);
+  const modo = defDaTropa(u.tipo, dados)?.montado === true ? 'montado' : 'aPe';
+  const custo = custoDoPasso(state.estradas, { gx: u.gx, gy: u.gy }, para, dados, modo);
   const fase = faseNoTick(state.tick, dados);
   const sazonal = fase === null ? undefined : dados.clima.ciclo[fase.indice];
   if ((sazonal?.multiplicadorVelocidade ?? 1) !== 1) {

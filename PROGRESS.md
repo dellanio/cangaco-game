@@ -3028,3 +3028,15 @@ com upstream em `origin/3d/claude-igreja`; portão de envio ligado neste reposit
   - **Mudança na interface comum:** a caixa de dica sobe quando a barra da tropa está aberta (`src/ui/estilo.css`); antes ela ficava
     cortada nas três páginas.
   - **Aberto para B8:** a dica cobre a luta quando a ação está no canto inferior direito.
+- **Bloco B2 (batalha) aberto.** O desenho foi feito num clone de rascunho e entra aqui em partes, na ordem simulação e depois tela.
+  As emendas de aceite foram commitadas antes do código (`76c8aba7`).
+- **K-COMBATE-CAVALO-NA-VELOCIDADE-DELE (quem monta anda pela tabela de quem monta) — concluído na simulação.**
+  - **Causa:** `data/units.json` tem a velocidade montada (1,66) e o carregador já a convertia em ticks, mas `custoDoPasso` lia sempre a
+    tabela de quem vai a pé. O cavalo andava como gente, contra o GDD §6.4, e nunca alcançava quem fugia.
+  - **O que mudou:** o passo da unidade usa a tabela dela, em cada terreno e na diagonal. O A* segue somando o custo a pé, porque a razão entre
+    os terrenos é a mesma nos dois modos e a rota mais curta também.
+  - **Verificado:** `tests/K-COMBATE-CAVALO-NA-VELOCIDADE-DELE.test.ts`, 3 casos (custo do dado nas 3 montarias, corrida de 20 tiles, civil e
+    infantaria iguais a antes).
+  - **A prova da busca por tile mudou de forma:** ela comparava com os hashes congelados de B0, e a batalha de agora anda diferente de propósito.
+    `tests/K-MOVIMENTO-INDICE-POR-TILE.test.ts` passa a correr, passo a passo, o jogo com o índice e uma segunda cópia da simulação sem ele.
+    A igualdade com B0 ficou provada em `5f53e92a`, e o arquivo dos hashes de B0 continua guardado.

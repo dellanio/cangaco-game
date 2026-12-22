@@ -272,16 +272,16 @@ function entradaDeCache(state: Pick<GameState, 'predios' | 'estradas'>, dados: G
  * DESTINO (estrada ou grama) e reto ou diagonal. E a mesma conta que o A* soma, entao
  * "custo do caminho" = "tempo da viagem". O serf a usa para andar e o selector de posicao
  * para interpolar dentro do passo.
+ *
+ * K-COMBATE-CAVALO-NA-VELOCIDADE-DELE — `modo` 'montado': o mesmo passo a cavalo. O A* continua somando o custo a pe: a razao
+ * entre os terrenos e a mesma nos dois modos, e a rota mais curta tambem.
  */
 export function custoDoPasso(
-  estradas: GameState['estradas'], de: TileDeGrid, para: TileDeGrid, dados: GameData = gameData,
+  estradas: GameState['estradas'], de: TileDeGrid, para: TileDeGrid, dados: GameData = gameData, modo: 'aPe' | 'montado' = 'aPe',
 ): number {
   const diagonal = de.gx !== para.gx && de.gy !== para.gy;
-  if (estradas[chaveDeTile(para)] === true) {
-    return diagonal
-      ? dados.movimento.ticksPorTileDiagonal.aPe.estrada
-      : dados.movimento.ticksPorTile.aPe.estrada;
-  }
+  const porTile = (diagonal ? dados.movimento.ticksPorTileDiagonal : dados.movimento.ticksPorTile)[modo];
+  if (estradas[chaveDeTile(para)] === true) return porTile.estrada;
   // F-T1: o terreno do mapa, e nao mais grama sempre. Passo para tile
   // intransponivel nao existe — o A* nunca o devolve —, e por isso a queda para
   // grama abaixo e so a resposta a uma pergunta que ninguem faz: sem ela a funcao
@@ -289,9 +289,8 @@ export function custoDoPasso(
   const indexado = terrenoIndexado(dados);
   const ehTile = Number.isInteger(para.gx) && Number.isInteger(para.gy) && para.gx >= 0 && para.gy >= 0;
   const codigo = ehTile ? codigoDoTile(indexado, para.gx, para.gy) : -1;
-  if (codigo < 0 || indexado.transponivel[codigo] === 0) {
-    return diagonal ? dados.movimento.ticksPorTileDiagonal.aPe.grama : dados.movimento.ticksPorTile.aPe.grama;
-  }
+  if (codigo < 0 || indexado.transponivel[codigo] === 0) return porTile.grama;
+  if (modo === 'montado') return (diagonal ? indexado.diagonalMontado[codigo] : indexado.retoMontado[codigo]) as number;
   return (diagonal ? indexado.diagonal[codigo] : indexado.reto[codigo]) as number;
 }
 

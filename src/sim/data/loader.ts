@@ -1089,7 +1089,7 @@ export function loadGameData(raw: RawGameData): GameData {
         multiplicadorDeCrescimento: fase.multiplicadorDeCrescimento,
         multiplicadorVelocidade: fase.multiplicadorVelocidade,
         custosDeMovimento: Object.fromEntries(
-          [...Object.values(movimento.ticksPorTile.aPe), ...Object.values(movimento.ticksPorTileDiagonal.aPe)]
+          [movimento.ticksPorTile, movimento.ticksPorTileDiagonal].flatMap((m) => [...Object.values(m.aPe), ...Object.values(m.montado)])
             .map(custo => [custo, {
               normal: Math.max(1, Math.round(custo / fase.multiplicadorVelocidade)),
               investida: Math.max(1, Math.round(custo / (fase.multiplicadorVelocidade * combate.stormAttack.multiplicadorVelocidade))),

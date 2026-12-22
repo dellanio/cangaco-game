@@ -5,12 +5,12 @@
  *     tiles repetidos, passos comecados, empates de distancia e ids fora da ordem do mapa;
  *  2. o mesmo depois de muitas trocas de unidade, pelos dois caminhos de escrita (no lugar e em mapa novo), e com o
  *     estado de antes da troca ainda perguntavel;
- *  3. os hashes da base (B0, antes do indice) se repetem passo a passo; a base e `tests/fixtures/hashes-da-base-b0.json`,
- *     e os cenarios grandes e as gravacoes ficam com `tools/sertao/medir-sim.mjs --comparar`;
+ *  3. a partida com o indice e a mesma partida so com a varredura, passo a passo: uma segunda copia da simulacao roda com o
+ *     indice desligado, entao a conta vale para qualquer regra. (Ate o bloco B2 a comparacao era com os hashes gravados antes do
+ *     indice, `tests/fixtures/hashes-da-base-b0.json`; foram iguais em `5f53e92a`, e as regras de batalha novas mudaram a partida);
  *  4. o indice nao mora no estado, e e montado poucas vezes por passo (contagem, nao relogio).
  */
-import { readFileSync } from 'node:fs';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import {
   abrirIndice, fecharIndice, maisPertoNoRaio, montagensDoIndice, primeiroComLargada, primeiroDoTipo, primeiroEmVolta,
   primeiroNoTile, primeiroQueOcupa, todosNoEstado, todosQueOcupam, trocarUnidades,
@@ -23,7 +23,6 @@ import { createInitialState, type GameState, type Unidade } from '../src/sim/sta
 import { step } from '../src/sim/tick';
 import { abrirTickDeEscrita, comUnidade, fecharTickDeEscrita, novaEtapaDeEscrita } from '../src/sim/units/movimento';
 import { A_CADA, criarCenarios, FASE } from '../tools/sertao/cenarios-sim.mjs';
-import { estadoDeVolta } from './helpers/fixture-save-transladado';
 
 const LADO = 24;
 const TIPOS = ['militia', 'bowman', 'serf', 'laborer', 'priest'];
@@ -148,36 +147,42 @@ describe('K-MOVIMENTO-INDICE-POR-TILE — a busca pelo indice e a varredura', ()
   });
 });
 
-describe('K-MOVIMENTO-INDICE-POR-TILE — a partida identica a da base', () => {
+describe('K-MOVIMENTO-INDICE-POR-TILE — a partida com o indice e a mesma da varredura', () => {
   const dados = dadosDaFase(FASE);
-  // na suite do mundo deslocado o cenario anda com o mapa, e o hash e o do estado contado do canto de antes
+  // na suite do mundo deslocado o cenario anda com o mapa
   const k = process.env['CANGACO_MUNDO_VERSIONADO'] === undefined ? 0 : (JSON.parse(process.env['CANGACO_MUNDO_VERSIONADO']) as { k: number }).k;
   const cenarios = criarCenarios({ criarFase, tileAndavel, dados, k });
-  const mapa = { largura: dados.mapa.largura, altura: dados.mapa.altura };
-  const deAntes = { largura: mapa.largura - k, altura: mapa.altura - k };
-  const hash = (s: GameState): string => hashDoEstado(k === 0 ? s : estadoDeVolta(s as unknown as Record<string, unknown>, deAntes, mapa, k) as unknown as GameState);
-  const base = JSON.parse(readFileSync('tests/fixtures/hashes-da-base-b0.json', 'utf8')) as { casos: Record<string, [number, string][]> };
 
-  it.each(['mista-120', 'batalha-60x60', 'empates'])('%s: os mesmos hashes, passo a passo', (nome) => {
+  /** Outra copia da simulacao, em que o indice nunca abre: toda busca varre `unidades.ordem`, como antes dele. */
+  const simulacaoQueVarre = async (): Promise<{ passo: typeof step; montagens: () => number }> => {
+    vi.resetModules();
+    vi.doMock('../src/sim/indice-por-tile', async (original) => ({ ...await original<Record<string, unknown>>(), abrirIndice: () => undefined }));
+    try {
+      return { passo: (await import('../src/sim/tick')).step, montagens: (await import('../src/sim/indice-por-tile')).montagensDoIndice };
+    } finally { vi.doUnmock('../src/sim/indice-por-tile'); vi.resetModules(); }
+  };
+
+  it.each(['mista-120', 'batalha-60x60', 'empates'])('%s: os mesmos hashes, passo a passo', async (nome) => {
     const montar = cenarios[nome];
-    const esperado = (base.casos[nome] ?? []).filter(([t]) => t <= 3 * A_CADA);
     if (montar === undefined) throw new Error(`cenario ${nome} nao existe`);
-    expect(esperado.length).toBe(4);
+    const varrendo = await simulacaoQueVarre();
     const { estado, comandos } = montar();
     let s = estado;
-    const vistos: [number, string][] = [[0, hash(s)]];
+    let v = estado;
     let maisMontagens = 0;
     for (let i = 1; i <= 3 * A_CADA; i += 1) {
       const antes = s.unidades.ordem.length;
       s = step(s, comandos(i), dados);
       // cada morte refaz a `ordem`, e com ela o indice; fora isso, a conta por passo e fixa
       maisMontagens = Math.max(maisMontagens, montagensDoIndice() - Math.abs(antes - s.unidades.ordem.length));
-      if (i % A_CADA === 0) vistos.push([i, hash(s)]);
+      v = varrendo.passo(v, comandos(i), dados);
+      if (i % 25 === 0) expect(hashDoEstado(s), `passo ${i}`).toBe(hashDoEstado(v));
     }
-    expect(vistos).toEqual(esperado);
+    expect(s.tick).toBe(estado.tick + 3 * A_CADA);
+    expect(varrendo.montagens(), 'a copia varreu mesmo').toBe(0);
     expect(maisMontagens).toBeLessThanOrEqual(8);
     expect(maisMontagens).toBeGreaterThan(0);
-  });
+  }, 60_000);
 
   it('o indice nao entra no estado: as chaves continuam as mesmas, e o estado volta do JSON com o mesmo hash', () => {
     const cenario = (cenarios['empates'] as () => { estado: GameState })();
