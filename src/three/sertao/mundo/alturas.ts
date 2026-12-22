@@ -14,9 +14,11 @@ const ALTO_DA_SERRA = 1.15;
 /** Quanto a agua fica abaixo da margem. */
 export const RECUO_DA_AGUA = 0.09;
 const BEIRA_DO_LOTE = 0.9;
+/** Ate onde o barro da margem fica molhado, em celulas. O nivel gravado afunda ate la: senao a mancha acabaria em degraus. */
+const MARGEM_MOLHADA = 2;
 
 export interface Alturas {
-  /** R a altura do chao, G o nivel da agua mais perto (-9 longe dela). */
+  /** R a altura do chao, G o nivel da agua mais perto: afunda com a distancia, e longe dela e -9. */
   readonly textura: DataTexture;
   readonly faixa: { readonly min: number; readonly max: number };
   /** A altura do espelho d'agua por amostra; NaN longe da agua. */
@@ -142,7 +144,7 @@ export function criarAlturas(relevo: MapaDeRelevo | null, codigos: Uint8Array, l
     for (let i = 0; i < atual.length; i += 1) meia[i * 2] = DataUtils.toHalfFloat(atual[i]!);
     textura.needsUpdate = true;
   }
-  for (let i = 0; i < atual.length; i += 1) meia[i * 2 + 1] = DataUtils.toHalfFloat(Number.isNaN(nivelDaAgua[i]!) ? -9 : nivelDaAgua[i]! - RECUO_DA_AGUA);
+  for (let i = 0; i < atual.length; i += 1) meia[i * 2 + 1] = DataUtils.toHalfFloat(Number.isNaN(nivelDaAgua[i]!) ? -9 : nivelDaAgua[i]! - RECUO_DA_AGUA - 0.6 * suave(0.4, MARGEM_MOLHADA, daAgua[i]! / POR_CELULA));
   enviar();
   let assinatura = '';
   function lerDe(h: Float32Array, x: number, z: number): number {

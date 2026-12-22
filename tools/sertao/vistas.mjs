@@ -21,7 +21,7 @@ try {
   await aba.evaluate((n) => {
     window.__sertao.laco.avancar(n);
     // so o mundo: a moldura da interface e julgada nos percursos
-    document.querySelector('#ajuda')?.setAttribute('hidden', '');
+    for (const id of ['#ajuda', '#dica']) { const e = document.querySelector(id); if (e !== null) e.style.display = 'none'; }
   }, ate);
   const lista = [];
   for (const [clima, peso] of [['seca', 0], ['chuva', 1]]) {

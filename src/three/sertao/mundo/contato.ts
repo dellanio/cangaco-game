@@ -6,6 +6,9 @@ import { MARCA, Marcas } from '../materia/marcas';
 import type { CamadaDePredios } from '../predios/camada';
 
 const ESCURO = [0.030, 0.020, 0.014] as const;
+const CAL = [0.74, 0.68, 0.56] as const;
+/** Ate aqui a obra ainda e so chao: o risco de cal diz onde a casa vai ficar. Apaga quando a parede sobe. */
+const RISCO_ATE = 0.4;
 
 export interface Contato {
   /** Uma mancha parada, refeita quando as plantas mudam. */
@@ -31,6 +34,7 @@ export function criarContato(cena: Scene, a: Ambiente, fracao: IUniform<number>)
       for (const p of predios.naTela.values()) {
         const { x0, z0, x1, z1 } = p.lote;
         const k = Math.min(1, p.obra * 3);
+        if (p.obra < RISCO_ATE) casas.por(MARCA.cal, (x0 + x1) / 2, (z0 + z1) / 2, (x0 + x1) / 2, (z0 + z1) / 2, (x1 - x0) / 2 - 0.12, (z1 - z0) / 2 - 0.12, 0, ...CAL, 0.9 * (1 - p.obra / RISCO_ATE) ** 0.5);
         // o corpo da casa ocupa o fundo do lote; a faixa da porta fica clara
         casas.por(MARCA.mancha, (x0 + x1) / 2, (z0 + z1) / 2 - 0.22, (x0 + x1) / 2, (z0 + z1) / 2 - 0.22, (x1 - x0) / 2 - 0.26, (z1 - z0) / 2 - 0.42, 0, ...ESCURO, (p.obra < 1 ? 0.30 : 0.60) * k, 0.55);
       }

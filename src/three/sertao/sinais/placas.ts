@@ -74,7 +74,7 @@ export function pintarPlacas(imagens: ReadonlyMap<string, CanvasImageSource>): H
 const VERTICE = /* glsl */`
 ${GLSL_AMBIENTE}
 attribute vec4 iDe; attribute vec4 iPara;
-uniform float uFracao; uniform float uPx; uniform vec2 uGrade;
+uniform float uFracao; uniform float uTamanho; uniform vec2 uGrade;
 varying vec2 vU; varying float vForca;
 void main() {
   vec3 p = mix(iDe.xyz, iPara.xyz, uFracao);
@@ -84,7 +84,7 @@ void main() {
   vU = (vec2(mod(n, uGrade.x), floor(n / uGrade.x)) + vec2(q.x, 1.0 - q.y)) / uGrade; vU.y = 1.0 - vU.y;
   vec4 v = viewMatrix * vec4(p, 1.0);
   // o bico da placa pousa no ponto; o corpo cresce para cima
-  v.xy += vec2(position.x * 0.5, q.y - 0.06) * uPx * lado;
+  v.xy += vec2(position.x * 0.5, q.y - 0.06) * uTamanho * lado;
   gl_Position = projectionMatrix * v;
 }`;
 const FRAGMENTO = /* glsl */`
@@ -115,9 +115,9 @@ export function criarPlacas(cena: Scene, a: Ambiente, fracao: IUniform<number>, 
   const de = new InstancedBufferAttribute(new Float32Array(TETO * 4), 4); const para = new InstancedBufferAttribute(new Float32Array(TETO * 4), 4);
   for (const at of [de, para]) at.setUsage(DynamicDrawUsage);
   g.setAttribute('iDe', de); g.setAttribute('iPara', para);
-  const uPx: IUniform<number> = { value: 1 };
+  const uTamanho: IUniform<number> = { value: 1 };
   const m = new ShaderMaterial({ vertexShader: VERTICE, fragmentShader: FRAGMENTO, transparent: true, depthTest: false, depthWrite: false,
-    uniforms: { ...a, uFracao: fracao, uPx, uPlacas: { value: textura }, uGrade: { value: { x: COLUNAS, y: Math.ceil(PLACAS.length / COLUNAS) } } } });
+    uniforms: { ...a, uFracao: fracao, uTamanho, uPlacas: { value: textura }, uGrade: { value: { x: COLUNAS, y: Math.ceil(PLACAS.length / COLUNAS) } } } });
   const malha = new Mesh(g, m);
   malha.frustumCulled = false; malha.matrixAutoUpdate = false; malha.renderOrder = 20; malha.visible = false;
   cena.add(malha);
@@ -143,7 +143,7 @@ export function criarPlacas(cena: Scene, a: Ambiente, fracao: IUniform<number>, 
     },
     desenhar(q) {
       const px = q.vista.pxPorCelula;
-      uPx.value = Math.max(34, Math.min(54, px * 0.62)) / px;
+      uTamanho.value = Math.max(34, Math.min(54, px * 0.62)) / px;
       let n = 0;
       const por = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number, qual: string, pequena: boolean): void => {
         if (n >= TETO) return;

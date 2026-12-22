@@ -82,7 +82,10 @@ varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4
   cor *= 0.90 + 0.2 * grao.g;
   float queima = smoothstep(0.95 - vDano, 1.25 - vDano, grao.b * 0.7 + grao.r * 0.3 + 0.18);
   cor = mix(cor, cor * 0.16, queima * step(0.01, vDano));
-  aspero = mix(aspero, aspero * 0.55, uMolhado * smoothstep(0.35, 0.9, normalize((vec4(normal, 0.0) * viewMatrix).xyz).y));
+  // a agua do telhado que olha para o sul devolve a luz direto para a camera: barro e palha ficam foscos, molhados ou nao
+  bool cobertura = cam == 11.0 || cam == 12.0;
+  if (cobertura) aspero = max(aspero, 0.90);
+  aspero = mix(aspero, cobertura ? 0.78 : max(0.46, aspero * 0.62), uMolhado * smoothstep(0.35, 0.9, normalize((vec4(normal, 0.0) * viewMatrix).xyz).y));
   cor *= 1.0 - 0.22 * uMolhado;
 `,
   depois: 'opaco = cobre;',

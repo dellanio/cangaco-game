@@ -495,8 +495,14 @@ def cavalo(m, cor):
     with m.osso(H):
         with m.bando(1.0):
             tubo_y(m, [anel(-.155, .652, .147, .170, (H, H, 1)), anel(.185, .650, .152, .170, (H, H, 1))], 'pano', (.5, .5, .5), 10, parcial=True)
+            # o peitoral de pano: de frente e de longe, e ele que diz de que bando e o cavaleiro
+            n = (4, 2, 1)[m.nivel]
+            for i in range(n):
+                a, b = (-1.15 + 2.30 * k / n for k in (i, i + 1))
+                X = lambda t, z: Vector((.128 * math.sin(t), -.30 - .172 * math.cos(t), z))
+                m.face([X(a, .585), X(b, .585), X(b, .775), X(a, .775)], 'pano', tom=(.5, .5, .5), normais=[(math.sin(t), -math.cos(t), .25) for t in (a, b, b, a)], pesos=[(H, H, 1)] * 4)
         m.bola((0, .03, .800), (.088, .150, .040), 'couro', mult(COR['couro'], 1.19), 9, 4, .3, 1.0)
-        m.caixa(-.030, .030, -.125, -.085, .800, .870, 'couro', tom=mult(COR['couro_escuro'], 1.26), chanfro=.012)
+        if m.nivel < 2: m.caixa(-.030, .030, -.125, -.085, .800, .870, 'couro', tom=mult(COR['couro_escuro'], 1.26), chanfro=.012)
         m.caixa(-.075, .075, .150, .182, .800, .868, 'couro', tom=mult(COR['couro_escuro'], 1.26), chanfro=.012)
         if m.nivel < 2:
             for x in (-1, 1) if m.nivel == 0 else (): m.vara((.120 * x, -.03, .76), (.160 * x, -.06, .46), .008, mat='couro', lados=4, tom=mult(COR['couro_escuro'], 1.26))

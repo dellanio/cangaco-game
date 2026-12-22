@@ -101,6 +101,7 @@ export function criarMundo(cena: Scene, acervo: Acervo): Mundo {
     desenhar(q) {
       const alvo = clima ?? peso;
       ambiente.uTela.value = q.agoraMs / 1000;
+      ambiente.uPx.value = q.vista.pxPorCelula;
       ambiente.uTempo.value += q.deltaDoJogoMs / 1000;
       ambiente.uVerde.value = 0.12 + 0.88 * alvo;
       ambiente.uMolhado.value = clima === null ? 0.35 * Math.max(0, alvo - 0.4) : alvo > 0.9 ? 0.75 : 0;

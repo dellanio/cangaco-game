@@ -1075,6 +1075,8 @@ body[data-menu] #ajuda { z-index: 30; }
   font: 14px/1.35 var(--fonte-corpo);
 }
 #dica[hidden] { display: none; }
+/* com a tropa escolhida a barra de baixo ocupa o pe da tela: a dica sobe para cima dela */
+body.premium:has(#barra-da-tropa:not([hidden])) #dica { margin-bottom: 126px; }
 /* A caixa fica por cima do mapa: o arrasto da caixa de selecao e o clique no chao passam por
    ela (medido: a dica de fome sobre as cabras engoliu a caixa do roteiro C-COMIDA-01d). So os
    botoes recebem o mouse. */

@@ -1,0 +1,178 @@
+{
+  "commit": "12cf1d1cddfada377cc9c2a6f5a2c165c59983cc",
+  "arvoreLimpa": false,
+  "navegador": "153.0.8010.12",
+  "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "janela": [
+    1920,
+    1080
+  ],
+  "cena": {
+    "tick": 121,
+    "hash": "38a517cd70818e38",
+    "lado": 0,
+    "mapa": {
+      "id": "sertao-128",
+      "hash": "265c573b"
+    }
+  },
+  "vistas": [
+    {
+      "arquivo": "seca-80px-cor.jpg",
+      "clima": "seca",
+      "leitura": "cor",
+      "pxPorCelula": 80,
+      "centro": [
+        36,
+        34
+      ],
+      "chamadas": 60,
+      "triangulos": 149427,
+      "sha256": "c7c601c1a7f4a2874f8de70356cea422ec21be1fc9439614f4dbcd6d562f0297"
+    },
+    {
+      "arquivo": "seca-80px-cinza.jpg",
+      "clima": "seca",
+      "leitura": "cinza",
+      "pxPorCelula": 80,
+      "centro": [
+        36,
+        34
+      ],
+      "chamadas": 60,
+      "triangulos": 149427,
+      "sha256": "6429cd88511eea184a6d6e8b5091eea254745013d0bcd52a33aaccf4e81f1dc3"
+    },
+    {
+      "arquivo": "seca-44px-cor.jpg",
+      "clima": "seca",
+      "leitura": "cor",
+      "pxPorCelula": 44,
+      "centro": [
+        38,
+        35
+      ],
+      "chamadas": 60,
+      "triangulos": 125887,
+      "sha256": "e0e2b237cbe8be70ee3dee880c6bf731a70f2ac0a8435f7e7eb49a89b66d228d"
+    },
+    {
+      "arquivo": "seca-44px-cinza.jpg",
+      "clima": "seca",
+      "leitura": "cinza",
+      "pxPorCelula": 44,
+      "centro": [
+        38,
+        35
+      ],
+      "chamadas": 60,
+      "triangulos": 125887,
+      "sha256": "66cd53a549b1b173b1c5ecb5dcba0d1e2b8f814f2ed58646c4c77447ea7fff5f"
+    },
+    {
+      "arquivo": "seca-22px-cor.jpg",
+      "clima": "seca",
+      "leitura": "cor",
+      "pxPorCelula": 22,
+      "centro": [
+        40,
+        36
+      ],
+      "chamadas": 59,
+      "triangulos": 125734,
+      "sha256": "7efb56863dc4afa26f8cd60b30649d2ebf79b11159d9e42aca97740bb292d701"
+    },
+    {
+      "arquivo": "seca-22px-cinza.jpg",
+      "clima": "seca",
+      "leitura": "cinza",
+      "pxPorCelula": 22,
+      "centro": [
+        40,
+        36
+      ],
+      "chamadas": 59,
+      "triangulos": 125734,
+      "sha256": "86f5adc21b55255ba430ba500fd5d06b10ea75b4b2bfffb37e5076f35fca2318"
+    },
+    {
+      "arquivo": "chuva-80px-cor.jpg",
+      "clima": "chuva",
+      "leitura": "cor",
+      "pxPorCelula": 80,
+      "centro": [
+        36,
+        34
+      ],
+      "chamadas": 60,
+      "triangulos": 149427,
+      "sha256": "0d474a0405c3802b907aed85fdcef5aca2763b6890d2bbd3393a37e7e8af381d"
+    },
+    {
+      "arquivo": "chuva-80px-cinza.jpg",
+      "clima": "chuva",
+      "leitura": "cinza",
+      "pxPorCelula": 80,
+      "centro": [
+        36,
+        34
+      ],
+      "chamadas": 60,
+      "triangulos": 149427,
+      "sha256": "0f0e15a5b0daa9264c91421cdcfb4a39f7b4a2fe6d6f23388b70bbc972c8e2e3"
+    },
+    {
+      "arquivo": "chuva-44px-cor.jpg",
+      "clima": "chuva",
+      "leitura": "cor",
+      "pxPorCelula": 44,
+      "centro": [
+        38,
+        35
+      ],
+      "chamadas": 60,
+      "triangulos": 125887,
+      "sha256": "28fdb4d6a2fbd9f5a58cc23937d6137a51105f22603386695661ff93f64a1d40"
+    },
+    {
+      "arquivo": "chuva-44px-cinza.jpg",
+      "clima": "chuva",
+      "leitura": "cinza",
+      "pxPorCelula": 44,
+      "centro": [
+        38,
+        35
+      ],
+      "chamadas": 60,
+      "triangulos": 125887,
+      "sha256": "b0ebc06900f4809f25458eeeffab47b0f36c66d9f2b7ebc987069bb6f22e2e43"
+    },
+    {
+      "arquivo": "chuva-22px-cor.jpg",
+      "clima": "chuva",
+      "leitura": "cor",
+      "pxPorCelula": 22,
+      "centro": [
+        40,
+        36
+      ],
+      "chamadas": 59,
+      "triangulos": 125734,
+      "sha256": "5ad5a5071506ad78a8977820d81c417b709dcdc13f923da25cd5ccc1142ef75d"
+    },
+    {
+      "arquivo": "chuva-22px-cinza.jpg",
+      "clima": "chuva",
+      "leitura": "cinza",
+      "pxPorCelula": 22,
+      "centro": [
+        40,
+        36
+      ],
+      "chamadas": 59,
+      "triangulos": 125734,
+      "sha256": "8de060c29154334868fb33df97289fce319b67f33f09b180b80c0948aa678849"
+    }
+  ],
+  "erros": []
+}

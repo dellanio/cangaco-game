@@ -191,7 +191,8 @@ def pano_de_telha(m, a, b, c, d, tom=1.0, coluna=0.17, relevo=0.05):
     a, b, c, d = (Vector(p) for p in (a, b, c, d))
     n = (b - a).cross(d - a).normalized()
     largo = (b - a).length
-    cor = tom if m.nivel == 0 else tom * 0.88
+    # sem as telhas em relevo o pano liso pega o sol inteiro: a agua que olha para o sul escurece para casar com a de perto
+    cor = tom if m.nivel == 0 else tom * (0.90 if tom > 1.2 else 0.70)
     uv0 = (0.0, m.sorte.random())
     with m.fase('telhado'):
         if m.nivel == 2:
@@ -471,6 +472,23 @@ def faixa_do_bando(m, x0, x1, y, z0, z1):
 
 def fumaca(m, x, y, z, nome='fumaca'):
     m.ancora(nome, x, y, z)
+
+
+def marcos(m, largo, fundo):
+    """A planta no chao: estacas de cabeca caiada, o cordao entre elas e a terra tirada do baldrame. So existe na obra."""
+    if m.nivel == 2: return
+    x, y = largo / 2 - 0.12, fundo / 2 - 0.12
+    cantos = [(-x, -y), (x, -y), (x, y), (-x, y)]
+    with m.fase('marco'):
+        for i, (px, py) in enumerate(cantos):
+            m.vara((px, py, 0), (px + m.acaso(-0.02, 0.02), py, 0.34), 0.026, 0.022, 'tronco', lados=4)
+            m.caixa(px - 0.028, px + 0.028, py - 0.028, py + 0.028, 0.29, 0.36, 'liso', tom=liso('#e8dcc0'))
+            q = cantos[(i + 1) % 4]
+            m.vara((px, py, 0.27), (*q, 0.27), 0.008, mat='liso', lados=3, tom=liso('#d9c79a'), pontas=False)
+        if m.nivel == 0:
+            m.torno((x - 0.55, y - 0.5, 0), [(0.34, 0), (0.22, 0.10), (0.08, 0.17), (0.0, 0.18)], 'terra', lados=6, tom=(0.9, 0.78, 0.66))
+            m.vara((x - 0.62, y - 0.62, 0.10), (x - 0.86, y - 0.86, 0.62), 0.014, lados=4, tom=(1.3,) * 3)
+            m.caixa(x - 0.68, x - 0.54, y - 0.62, y - 0.60, 0.02, 0.18, 'metal')
 
 
 def entulho(m, x0, x1, y0, y1, quanto=14):

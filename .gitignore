@@ -55,3 +55,6 @@ Thumbs.db
 # I-TERRENO-MAPA-NO-TILED: a paleta de edicao do Tiled (ferramenta, nao arte do jogo)
 !tools/tiled/*.png
 server/desyncs/
+
+# bytecode do Python que o Blender deixa ao lado dos scripts de arte
+__pycache__/

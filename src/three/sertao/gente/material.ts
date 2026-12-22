@@ -39,7 +39,8 @@ mat3x4 ossoAgora(int osso) {
   vec3 q = position;
   mat3x4 m = ossoAgora(int(aOssos.x + 0.5));
   if (aOssos.z < 0.999) m = m * aOssos.z + ossoAgora(int(aOssos.y + 0.5)) * (1.0 - aOssos.z);`}
-  vec3 p = (vec4(q, 1.0) * m) * iPara.w; vec3 n = normalize(vec4(normal, 0.0) * m);
+  // de longe a pessoa cresce um pouco, com o pe no mesmo lugar: e ela que decide a partida, nao o capim
+  vec3 p = (vec4(q, 1.0) * m) * iPara.w * (1.0 + 0.20 * deLonge()); vec3 n = normalize(vec4(normal, 0.0) * m);
   float giroDele = mix(iDe.z, iPara.z, uFracao); float cg = cos(giroDele); float sg = sin(giroDele);
   mat3 giro = mat3(cg, 0.0, -sg, 0.0, 1.0, 0.0, sg, 0.0, cg);
   vec2 pe = mix(iDe.xy, iPara.xy, uFracao);
@@ -52,6 +53,8 @@ mat3x4 ossoAgora(int osso) {
   vUvDaCamada = uv; vCamada = aDados.x; vTinta = iTinta; vPano = aMarca.y; vTom = aTom;
   ${carga ? '' : `
   float quem = iDe.w;
+  // e a camisa toma a cor do bando: a fita do chapeu some antes de 22 px
+  if (aMarca.x > 1.5 && aMarca.x < 2.5) vPano = max(vPano, 0.62 * deLonge());
   if (aMarca.x > 0.5 && aMarca.x < 1.5) vTom.rgb *= mix(vec3(0.50, 0.44, 0.40), vec3(1.22, 1.20, 1.18), fract(quem * 7.31));
   else if (aMarca.x > 1.5) { float t = fract(quem * (aMarca.x < 2.5 ? 13.7 : 23.3)); vTom.rgb *= mix(vec3(0.80, 0.78, 0.76), vec3(1.16, 1.12, 1.02), t); }`}
 `,
@@ -67,11 +70,14 @@ ${GLSL_NORMAL_DA_CAMADA}
   // o tom do vertice e a cor; a foto so entra com o que varia em volta da media dela
   vec3 media = textureLod(uCor, vec3(0.5, 0.5, cam), 12.0).rgb;
   float trama = clamp(dot(foto, vec3(1.0)) / max(0.02, dot(media, vec3(1.0))), 0.35, 1.9);
-  cor = mix(vTom.rgb * 2.0, vTinta.rgb * 1.05, vPano) * mix(1.0, trama, 0.75);`}
+  cor = mix(vTom.rgb * 2.0, vTinta.rgb * 1.05, vPano) * mix(1.0, trama, 0.75);
+  // de longe o claro clareia e o escuro escurece: a figura destaca do chao tambem em cinza
+  cor = mix(cor, 0.16 * pow(max(cor, vec3(0.002)) / 0.16, vec3(1.32)), 0.85 * deLonge());`}
   aspero = clamp(rel.b, 0.45, 1.0); metal = cam == 15.0 ? 0.5 : 0.0; oclusao = vTom.a;
   normal = inclinar(normal, vUvDaCamada, rel, 0.5);
   cor *= 1.0 - 0.16 * uMolhado;
 `,
-    depois: 'saida = mix(saida, vec3(1.0, 0.82, 0.62), vTinta.a * 0.55);',
+    // quem apanha acende sem perder o corpo nem a cor do bando
+    depois: 'saida = saida * (1.0 + 0.85 * vTinta.a) + vec3(0.16, 0.08, 0.03) * vTinta.a;',
   };
 }

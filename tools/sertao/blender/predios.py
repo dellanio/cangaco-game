@@ -63,7 +63,7 @@ def armazem(m):
         else: balanca(m)
     bandeira(m, 1.34, y1 + 0.02, 0.0, 2.72)
     andaime(m, x0, x1, y0, y1, 1.4)
-    entulho(m, -1.2, 1.2, -0.7, 1.2)
+    entulho(m, -1.2, 1.2, -0.7, 1.2, 11)
     m.ancora('porta', -0.62, -0.72, 0)
     for i, (x, y) in enumerate([(0.40, -1.19), (1.0, -1.19), (0.40, -0.88), (1.0, -0.88)]): m.ancora(f'estoque{i}', x, y, 0.16)
 
@@ -74,7 +74,7 @@ def moinho(m):
     m.alto = 1.6
     x0, x1, y0, y1, z0, z1 = -1.26, 0.22, -0.62, 1.24, 0.2, 1.58
     alicerce(m, x0, x1, y0, y1, z0)
-    t = casa(m, x0, x1, y0, y1, z0, z1, 'taipa', tom=(1.06, 0.9, 0.8),
+    t = casa(m, x0, x1, y0, y1, z0, z1, 'taipa', tom=(0.94, 0.94, 0.97),
              sul=[(0.46, 0.98, 0.0, 1.0, 'porta-azul')], oeste=[(0.7, 1.1, 0.55, 1.0, 'janela-azul')], leste=[(1.2, 1.5, 0.75, 1.1, 'janela-azul')])
     empena(m, (x0, y0), (x1, y0), z1, 2.36, 'taipa', tom=t, furo=(0.13, -0.42))
     empena(m, (x1, y1), (x0, y1), z1, 2.36, 'taipa', tom=t)

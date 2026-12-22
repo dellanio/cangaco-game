@@ -16,6 +16,8 @@ export interface Ambiente {
   /** 0 seco, 1 encharcado: escurece e lustra o chao. */
   readonly uMolhado: IUniform<number>;
   readonly uCorDaNevoa: IUniform<Color>;
+  /** Pixels por celula: de longe a tropa cresce e ganha a cor do bando, e o risco do chao se apaga. */
+  readonly uPx: IUniform<number>;
 }
 
 export function criarAmbiente(t: Texturas, largura: number, altura: number): Ambiente {
@@ -23,7 +25,7 @@ export function criarAmbiente(t: Texturas, largura: number, altura: number): Amb
     uCor: { value: t.cor }, uRelevo: { value: t.relevo }, uRuido: { value: t.ruido },
     uAlturas: { value: null }, uNevoa: { value: null }, uMapa: { value: new Vector2(largura, altura) },
     uTempo: { value: 0 }, uTela: { value: 0 }, uVento: { value: new Vector2(0.82, 0.35) },
-    uVerde: { value: 0.6 }, uMolhado: { value: 0 }, uCorDaNevoa: { value: new Color('#2a221b') },
+    uVerde: { value: 0.6 }, uMolhado: { value: 0 }, uCorDaNevoa: { value: new Color('#2a221b') }, uPx: { value: 44 },
   };
 }
 
@@ -32,11 +34,13 @@ export const GLSL_AMBIENTE = /* glsl */`
 precision highp sampler2DArray;
 uniform sampler2DArray uCor; uniform sampler2DArray uRelevo; uniform sampler2D uRuido;
 uniform sampler2D uAlturas; uniform sampler2D uNevoa; uniform vec2 uMapa;
-uniform float uTempo; uniform float uTela; uniform vec2 uVento; uniform float uVerde; uniform float uMolhado; uniform vec3 uCorDaNevoa;
+uniform float uTempo; uniform float uTela; uniform vec2 uVento; uniform float uVerde; uniform float uMolhado; uniform vec3 uCorDaNevoa; uniform float uPx;
 varying vec3 vMundo;
 // duas amostras por celula, com a amostra NO canto da celula
 vec2 chaoEAgua(vec2 p) { return texture2D(uAlturas, (p * 2.0 + 0.5) / (uMapa * 2.0 + 1.0)).rg; }
 float alturaDoChao(vec2 p) { return chaoEAgua(p).r; }
+/** 0 no zoom de trabalho, 1 com a vila inteira na tela. */
+float deLonge() { return 1.0 - smoothstep(24.0, 42.0, uPx); }
 `;
 
 /** O balanco do vento num ponto: rajadas que atravessam o mapa, mais fortes no alto da planta. */

@@ -99,6 +99,7 @@ class Malha:
         if f == 'acabamento': return (0.95, SEMPRE)
         if f == 'objeto': return (0.995, SEMPRE)
         if f == 'ruina': return (0.0, SEMPRE)
+        if f == 'marco': return (0.001, 0.42)
         raise ValueError(f)
 
     # ---- faces

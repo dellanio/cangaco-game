@@ -6,7 +6,7 @@ import { GLSL_AMBIENTE } from './ambiente';
 import type { Ambiente } from './ambiente';
 import { Lote } from './lote';
 
-export const MARCA = { mancha: 0, anel: 1, lote: 2, destino: 3, seta: 4, recusa: 5, celula: 6 } as const;
+export const MARCA = { mancha: 0, anel: 1, lote: 2, destino: 3, seta: 4, recusa: 5, celula: 6, cal: 7 } as const;
 export type TipoDeMarca = keyof typeof MARCA;
 
 const VERTICE = /* glsl */`
@@ -61,6 +61,11 @@ void main() {
     vec2 q = vLocal / vMeia;
     float d = max(abs(q.x) * 1.15 + q.y * 0.85 - 0.62, -q.y - 0.62 + abs(q.x) * 0.55) * vMeia.x;
     a = dentro(d); cor = mix(vTinta.rgb, vec3(0.05), dentro(d) * (1.0 - dentro(d + 0.035)) * 0.8);
+  } else if (tipo == 7) {
+    // a planta riscada a cal no chao: a linha falha onde a mao falhou
+    float d = abs(caixa(vLocal, vMeia, 0.02));
+    float mao = texture2D(uRuido, vMundo.xz * 0.9).g;
+    a = (1.0 - smoothstep(0.022, 0.055, d)) * smoothstep(0.22, 0.52, mao + 0.12);
   } else {
     float d = caixa(vLocal, vMeia, 0.10);
     a = dentro(d) * 0.42 + traco(d, 2.0) * 0.6;
