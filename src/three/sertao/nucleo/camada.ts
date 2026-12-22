@@ -6,6 +6,17 @@ import type { GameState } from '../../../sim/state';
 import type { VisaoLocal } from '../ponte/visao-local';
 import type { Vista } from '../visao/camera';
 
+/** O sinal de que a ordem saiu da mao: aparece no quadro do gesto, antes de a regra decidir no proximo passo. */
+export interface Recibo {
+  readonly tipo: 'marchar' | 'atacar' | 'parar' | 'dividir' | 'juntar' | 'investir' | 'comer' | 'converter' | 'plantar';
+  readonly tropa: readonly string[];
+  /** A unidade ou a casa mirada, quando a ordem tem alvo. */
+  readonly alvo: string | null;
+  /** O lote da planta que saiu da mao, e se pela conta da tela ele cabe. Quem decide e a regra, no passo seguinte. */
+  readonly lote: { readonly gx: number; readonly gy: number; readonly largo: number; readonly fundo: number; readonly cabe: boolean } | null;
+  readonly desdeMs: number;
+}
+
 /** O que o jogador tem na mao agora. Estado de interface: nunca entra na simulacao. */
 export interface Mao {
   readonly ferramenta: Ferramenta;
@@ -17,6 +28,9 @@ export interface Mao {
   readonly tropa: readonly string[];
   readonly predioAberto: string | null;
   readonly destino: { readonly gx: number; readonly gy: number; readonly desdeMs: number } | null;
+  /** Os lugares que a tropa tomaria se o botao direito fosse solto agora, e a frente dela (0 a 7). */
+  readonly fileira: { readonly direcao: number; readonly lugares: readonly TileClicado[] } | null;
+  readonly recibo: Recibo | null;
 }
 
 export interface Quadro {

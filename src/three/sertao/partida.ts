@@ -78,6 +78,7 @@ import type { Acervo } from './acervo';
 import { ligarDiagnostico } from './diagnostico';
 import { iconeDaMercadoria, iconeDoPredio, retratosDaTropa } from './interface/icones';
 import { montarPalco } from './palco';
+import { fileiraDaMira, reciboDoComando } from './sinais/recibo';
 import { criarVisaoLocal } from './ponte/visao-local';
 import { montarSom } from './som';
 
@@ -151,6 +152,8 @@ export function iniciarPartida(o: OpcoesDaPartida): void {
   function enviar(comando: Command): void {
     sessao.enviar(comando);
     comandosDoJogador += 1;
+    const recibo = reciboDoComando(sessao.estado, comando);
+    if (recibo !== null) palco.confirmar(recibo);
     if (comando.type === 'PlaceBlueprint') som.eventos.pedirPlanta();
     if (comando.type === 'PlaceRoad') som.eventos.pedirRua(sessao.estado, comando.tiles, gameData);
   }
@@ -275,6 +278,7 @@ export function iniciarPartida(o: OpcoesDaPartida): void {
     acervo: o.acervo,
     pai, entrada, navegacao, laco, visao, ferramenta,
     tropa: () => selecaoMilitar.ids, predioAberto: () => selecao.predio,
+    fileira: () => fileiraDaMira(sessao.estado, soldadosDoJogador(selecaoMilitar.ids), entrada.mira(), painelGrupo.colunas(), gameData),
     // em rede a tela abre na vila deste lado; no solo, onde o mapa manda
     centro: rede === null ? centroDaVilaInicial : centroDaVila(sessao.estado, gameData, ladoLocal),
   });
