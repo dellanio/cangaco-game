@@ -21,7 +21,7 @@ void main() {
   // iRoda: centro x e z, raio e fase. iJeito: altura do voo e se e a sombra
   float volta = uTela * (0.85 / iRoda.z) + iRoda.w; float c = cos(volta); float s = sin(volta);
   float bate = sin(uTela * 7.0 + iRoda.w * 9.0) * smoothstep(0.55, 0.9, sin(uTela * 0.45 + iRoda.w * 5.0));
-  vec3 p = position * (1.0 + 0.5 * deLonge());
+  vec3 p = position;
   p.y += abs(position.x) * (0.30 + 0.55 * bate);
   // plana inclinado para dentro da roda
   p.y += position.x * 0.28;
@@ -39,7 +39,7 @@ void main() {
   float visto = smoothstep(0.55, 0.9, texture2D(uNevoa, vMundo.xz / uMapa).r);
   // a ponta da asa e clara: e o que faz dele um urubu e nao um risco
   vec3 cor = mix(vec3(0.020, 0.018, 0.018), vec3(0.22, 0.20, 0.18), smoothstep(0.24, 0.40, vAsa));
-  gl_FragColor = vSombra > 0.5 ? vec4(0.03, 0.02, 0.015, 0.22 * visto) : vec4(cor, visto * mix(0.55, 0.95, deLonge()));
+  gl_FragColor = vSombra > 0.5 ? vec4(0.03, 0.02, 0.015, 0.22 * visto) : vec4(cor, visto * 0.55);
   if (gl_FragColor.a < 0.01) discard;
   #include <colorspace_fragment>
 }`;
@@ -75,7 +75,7 @@ export function criarPassaros(cena: Scene, a: Ambiente): Passaros {
       ultima = chave;
       lote.limpar();
       for (let qz = z0; qz <= z1; qz += 1) for (let qx = x0; qx <= x1; qx += 1) {
-        if (daCelula(qx, qz, 200) > 0.42) continue;
+        if (daCelula(qx, qz, 200) > 0.13) continue;
         const quantos = 1 + Math.floor(daCelula(qx, qz, 201) * 3);
         for (let k = 0; k < quantos; k += 1) for (const sombra of [1, 0]) {
           const i = lote.proximo();

@@ -17,7 +17,7 @@ import { LoteDeGente } from './lote-de-gente';
 const TETO = 700;
 const TETO_DA_CARGA = 200;
 const CARGA = 17;
-const MILITARES: ReadonlySet<string> = new Set([...gameData.unidades.militares.tipos, ...gameData.unidades.mercenarios.tipos].map((t) => t.id));
+export const MILITARES: ReadonlySet<string> = new Set([...gameData.unidades.militares.tipos, ...gameData.unidades.mercenarios.tipos].map((t) => t.id));
 const HZ = gameData.tempo.tickHz;
 
 export interface CamadaDeGente {

@@ -62,7 +62,7 @@ export function criarMundo(cena: Scene, acervo: Acervo): Mundo {
   const agua = criarAgua(cena, ambiente, alturas);
   const fracao: IUniform<number> = { value: 1 };
   const contato = criarContato(cena, ambiente, fracao);
-  const vegetacao = criarVegetacao(cena, ambiente, acervo, alturas, solo, contato.plantas, codigos, codigoDe('grama'));
+  const vegetacao = criarVegetacao(cena, ambiente, acervo, alturas, solo, contato.plantas, codigos, codigoDe('grama'), codigoDe('campoArado'));
   const predios = criarCamadaDePredios(cena, ambiente, acervo, alturas);
   const estoque = criarEstoque(cena, ambiente, acervo, alturas);
   const gente = criarCamadaDeGente(cena, ambiente, acervo, fracao);

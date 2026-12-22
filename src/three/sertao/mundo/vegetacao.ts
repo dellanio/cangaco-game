@@ -52,7 +52,7 @@ export interface Vegetacao {
   descartar(): void;
 }
 
-export function criarVegetacao(cena: Scene, a: Ambiente, acervo: Acervo, alturas: Alturas, solo: Solo, contato: Contato['plantas'], codigos: Uint8Array, codigoDaGrama: number): Vegetacao {
+export function criarVegetacao(cena: Scene, a: Ambiente, acervo: Acervo, alturas: Alturas, solo: Solo, contato: Contato['plantas'], codigos: Uint8Array, codigoDaGrama: number, codigoDaRoca: number): Vegetacao {
   const { largura, altura } = gameData.mapa;
   const lotes = new Map<string, LoteDePeca>();
   let px = 44;
@@ -143,9 +143,10 @@ export function criarVegetacao(cena: Scene, a: Ambiente, acervo: Acervo, alturas
     // de longe o capim vira textura do chao
     const denso = capim.nivelEmUso === 0 ? 3 : capim.nivelEmUso === 1 ? 2 : 0;
     for (let gz = Math.max(0, z0); gz < Math.min(altura, z1); gz += 1) for (let gx = Math.max(0, x0); gx < Math.min(largura, x1); gx += 1) {
-      if (codigos[gz * largura + gx] !== codigoDaGrama) continue;
+      const solto = codigos[gz * largura + gx] === codigoDaRoca;
+      if (!solto && codigos[gz * largura + gx] !== codigoDaGrama) continue;
       const mata = Math.sin(gx * 0.23 + Math.sin(gz * 0.31) * 1.7) + Math.sin(gz * 0.19 + Math.sin(gx * 0.27) * 1.3);
-      for (let k = 0; k < denso; k += 1) {
+      for (let k = 0; k < (solto ? Math.min(1, denso) : denso); k += 1) {
         const s = daCelula(gx, gz, 10 + k);
         if (s > 0.42 + mata * 0.26) continue;
         const x = gx + daCelula(gx, gz, 20 + k); const z = gz + daCelula(gx, gz, 30 + k);

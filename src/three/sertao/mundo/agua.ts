@@ -18,10 +18,14 @@ const TRECHOS: Trechos = {
   vec4 o1 = texture2D(uRuido, w * 0.090 - corre * 0.021); vec4 o2 = texture2D(uRuido, w * vec2(0.23, 0.31) - corre.yx * 0.043);
   vec2 crespo = (o1.rg - 0.5) * 0.30 + (o2.ba - 0.5) * 0.24;
   float fundo = smoothstep(0.04, 0.42, funda + (o1.b - 0.5) * 0.06);
-  cor = mix(vec3(0.182, 0.314, 0.246), vec3(0.026, 0.060, 0.072), fundo);
+  cor = mix(vec3(0.182, 0.314, 0.246), vec3(0.036, 0.086, 0.098), fundo);
   cor = mix(cor, vec3(0.232, 0.176, 0.105), (1.0 - smoothstep(0.0, 0.16, funda)) * 0.55);
   // brilho largo do ceu nas cristas viradas para o norte
   cor += vec3(0.10, 0.14, 0.15) * smoothstep(0.10, 0.24, crespo.y) * (0.35 + 0.65 * fundo);
+  // risquinho de vento, curto e deitado: e ele que diz agua, de longe e em cinza
+  vec4 o3 = texture2D(uRuido, w * vec2(0.42, 2.30) - corre.yx * 0.060);
+  float risco = smoothstep(0.60, 0.70, o3.r * 0.72 + o1.a * 0.32) * smoothstep(0.05, 0.16, funda);
+  cor = mix(cor, vec3(0.44, 0.55, 0.54), risco * 0.42);
   float fio = funda + (o2.r - 0.5) * 0.045 + sin(uTela * 0.8 + o1.a * 9.0) * 0.010;
   float espuma = smoothstep(0.012, 0.022, fio) * (1.0 - smoothstep(0.030, 0.050, fio)) * smoothstep(0.35, 0.60, o2.g);
   cor = mix(cor, vec3(0.610, 0.672, 0.515), espuma * 0.75);

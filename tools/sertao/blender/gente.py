@@ -462,27 +462,32 @@ def cavalo(m, cor):
     y = Vector((0, 1, 0))
     def anel(yy, z, rx, rz, w): return (Vector((0, yy, z)), rx, rz, w)
     # tronco ao longo do corpo: aneis no plano xz
-    corpo_ = [anel(-.43, .70, .060, .085, (H, H, 1)), anel(-.36, .665, .118, .145, (H, H, 1)), anel(-.18, .650, .135, .155, (H, H, 1)), anel(.05, .640, .142, .158, (H, H, 1)), anel(.24, .660, .134, .150, (H, H, 1)), anel(.38, .690, .108, .125, (H, H, 1)), anel(.45, .700, .050, .070, (H, H, 1))]
+    corpo_ = [anel(-.43, .70, .078, .090, (H, H, 1)), anel(-.36, .665, .144, .148, (H, H, 1)), anel(-.18, .650, .146, .156, (H, H, 1)), anel(.05, .640, .142, .158, (H, H, 1)), anel(.24, .660, .134, .150, (H, H, 1)), anel(.38, .690, .108, .125, (H, H, 1)), anel(.45, .700, .050, .070, (H, H, 1))]
     tubo_y(m, corpo_, 'liso', pelo, 10)
-    # o pescoco sai para a frente e a cabeca e maior que a de verdade: vista de cima e do sul, e a cabeca abaixo do cavaleiro que
-    # diz que ha um cavalo ali
-    pesc = [(Vector((0, -.32, .70)), .084, .128, (H, PC, .6)), (Vector((0, -.435, .835)), .066, .108, (PC, PC, 1)), (Vector((0, -.530, .960)), .054, .082, (PC, CB, .5))]
+    # pescoco arqueado e cabeca recolhida: de frente e do alto, o focinho nao pode tapar as maos, senao o cavalo vira motocicleta
+    pesc = [(Vector((0, -.32, .70)), .084, .128, (H, PC, .6)), (Vector((0, -.435, .835)), .066, .108, (PC, PC, 1)), (Vector((0, -.500, .965)), .058, .084, (PC, CB, .5))]
     tubo_y(m, pesc, 'liso', pelo, 8, Vector((0, -.70, .71)).normalized())
-    eixo = Vector((0, -.85, -.5)).normalized()
-    cab = [(Vector((0, -.485, .985)), .062, .076, (CB, CB, 1)), (Vector((0, -.600, .940)), .061, .071, (CB, CB, 1)), (Vector((0, -.735, .858)), .043, .050, (CB, CB, 1)), (Vector((0, -.800, .818)), .037, .041, (CB, CB, 1))]
-    tubo_y(m, cab, 'liso', pelo, 7, eixo, True)
+    eixo = Vector((0, -.70, -.71)).normalized()
+    cab = [(Vector((0, -.462, .998)), .066, .074, (CB, CB, 1)), (Vector((0, -.560, .930)), .072, .076, (CB, CB, 1)), (Vector((0, -.652, .826)), .050, .054, (CB, CB, 1)), (Vector((0, -.698, .768)), .044, .045, (CB, CB, 1))]
+    # a cara e mais escura que o peito: sem isso a cabeca some contra o corpo claro
+    cara = mult(pelo, .36 if cor == 'tordilho' else .74)
+    tubo_y(m, cab, 'liso', cara, 7, eixo, True)
     with m.osso(CB):
-        for x in (-1, 1): m.vara((.036 * x, -.500, 1.030), (.056 * x, -.495, 1.140), .026 if m.nivel < 2 else .034, .003, 'liso', lados=4 if m.nivel < 2 else 3, tom=mult(pelo, .9))
+        for x in (-1, 1): m.vara((.044 * x, -.470, 1.045), (.086 * x, -.465, 1.185), .032 if m.nivel < 2 else .042, .004, 'liso', lados=4 if m.nivel < 2 else 3, tom=mult(pelo, .8))
         # a frente aberta: a malha branca da testa ao focinho
-        alto = Vector((0, -.5, .85)).normalized()
-        larg = (.030, .024, .020, .024) if m.nivel < 2 else (.040, .036, .030, .034)
+        alto = Vector((0, -.71, .70)).normalized()
+        larg = (.012, .024, .016, .022) if m.nivel < 2 else (.026, .036, .030, .034)
         pts = [(c + alto * (rz + .006), l) for (c, _, rz, _), l in zip(cab, larg)]
         if m.nivel == 2: pts = [pts[0], pts[-1]]
         for (a, la), (b, lb) in zip(pts, pts[1:]):
             m.face([a + Vector((-la, 0, 0)), b + Vector((-lb, 0, 0)), b + Vector((lb, 0, 0)), a + Vector((la, 0, 0))], 'liso', tom=branco, normais=[tuple(alto)] * 4)
-        if m.nivel < 2: m.caixa(-.042, .042, -.830, -.780, .792, .842, 'liso', tom=mult(crina, 1.5), chanfro=.012)
+        if m.nivel < 2: m.caixa(-.050, .050, -.742, -.676, .726, .790, 'liso', tom=mult(crina, 1.2), chanfro=.014)
+        # os olhos dos lados da testa e o topete entre as orelhas
+        if m.nivel < 2:
+            for x in (-1, 1): m.caixa(.066 * x - .012, .066 * x + .012, -.575, -.545, .925, .958, 'liso', tom=mult(crina, .55), chanfro=0)
+            if m.nivel == 0: m.vara((0, -.455, 1.075), (0, -.565, 1.000), .030, .006, 'liso', lados=4, tom=mult(crina, 1.2))
         if m.nivel == 0:
-            for a, b in (((-.064, -.655, .908), (.064, -.655, .908)), ((-.068, -.510, .995), (-.062, -.655, .903)), ((.068, -.510, .995), (.062, -.655, .903)), ((-.062, -.655, .893), (-.075, -.20, .90)), ((.062, -.655, .893), (.075, -.20, .90))): m.vara(a, b, .008, mat='couro', lados=4, tom=mult(COR['couro_escuro'], 1.16))
+            for a, b in (((-.060, -.672, .884), (.060, -.672, .884)), ((-.074, -.490, .990), (-.058, -.640, .852)), ((.074, -.490, .990), (.058, -.640, .852)), ((-.058, -.640, .845), (-.080, -.20, .90)), ((.058, -.640, .845), (.080, -.20, .90))): m.vara(a, b, .008, mat='couro', lados=4, tom=mult(COR['couro_escuro'], 1.16))
     # crina: uma lamina grossa no alto do pescoco
     n = 5 if m.nivel == 0 else 3 if m.nivel == 1 else 2
     for i in range(n):
@@ -508,12 +513,12 @@ def cavalo(m, cor):
     # sela, manta do bando e loros
     with m.osso(H):
         with m.bando(1.0):
-            tubo_y(m, [anel(-.155, .652, .147, .170, (H, H, 1)), anel(.185, .650, .152, .170, (H, H, 1))], 'pano', (.5, .5, .5), 10, parcial=True)
+            tubo_y(m, [anel(-.155, .652, .166, .172, (H, H, 1)), anel(.185, .650, .168, .172, (H, H, 1))], 'pano', (.5, .5, .5), 10, parcial=True)
             # o peitoral de pano: de frente e de longe, e ele que diz de que bando e o cavaleiro
             n = (4, 2, 1)[m.nivel]
             for i in range(n):
                 a, b = (-1.15 + 2.30 * k / n for k in (i, i + 1))
-                X = lambda t, z: Vector((.128 * math.sin(t), -.30 - .172 * math.cos(t), z))
+                X = lambda t, z: Vector((.156 * math.sin(t), -.30 - .172 * math.cos(t), z))
                 m.face([X(a, .585), X(b, .585), X(b, .775), X(a, .775)], 'pano', tom=(.5, .5, .5), normais=[(math.sin(t), -math.cos(t), .25) for t in (a, b, b, a)], pesos=[(H, H, 1)] * 4)
         m.bola((0, .03, .800), (.088, .150, .040), 'couro', mult(COR['couro'], 1.19), 9, 4, .3, 1.0)
         if m.nivel < 2: m.caixa(-.030, .030, -.125, -.085, .800, .870, 'couro', tom=mult(COR['couro_escuro'], 1.26), chanfro=.012)

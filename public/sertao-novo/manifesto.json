@@ -210,12 +210,12 @@
    "script": "tools/sertao/blender/gerar_gente.py",
    "licenca": "propria do projeto",
    "triangulos": [
-    2567,
-    872,
+    2603,
+    896,
     440
    ],
-   "bytes": 540376,
-   "sha256": "06fc7c9f447871def97c4db2714f69bb94fe2a04aa15fdbc2087e2585dbb73cb"
+   "bytes": 548416,
+   "sha256": "e68066a2d4846e73b78ee47e209784006824f81484b34236602bb22e1b0f7d63"
   },
   {
    "id": "gente/laborer",
@@ -318,7 +318,7 @@
    "script": "tools/sertao/blender/gerar_gente.py",
    "licenca": "propria do projeto",
    "bytes": 116992,
-   "sha256": "7d6585ee26f29247b80cda57fe1cee55608d327d662477bc8c72de951a939f12"
+   "sha256": "4013da73e675350a7f661edb357ce261e9cba25c4c0c30f01b7c0bf2ef7eecb0"
   },
   {
    "id": "gente/pe",
@@ -434,12 +434,12 @@
    "script": "tools/sertao/blender/gerar_gente.py",
    "licenca": "propria do projeto",
    "triangulos": [
-    2272,
-    848,
+    2308,
+    872,
     424
    ],
-   "bytes": 490940,
-   "sha256": "f8c719d64d9a71a3108a8f63e12e7acc45b5271dd0d0fce805a586cd87f03d33"
+   "bytes": 499108,
+   "sha256": "a82dba52fef871aace8fcc85a2fd6a358ffa4fe8d1d377960bdcef3a87c08b0a"
   },
   {
    "id": "gente/serf",
@@ -506,12 +506,12 @@
    "script": "tools/sertao/blender/gerar_gente.py",
    "licenca": "propria do projeto",
    "triangulos": [
-    2066,
-    863,
+    2102,
+    887,
     442
    ],
-   "bytes": 468400,
-   "sha256": "bfa3a44e676d902ffb50715e7b65a91f63b646636ce25a198348706374fbff6b"
+   "bytes": 476504,
+   "sha256": "eb408dcc84d83c63a79633866efd9ad182852f819676131d139ab2bb8786326e"
   },
   {
    "id": "gente/warrior",
@@ -1991,8 +1991,8 @@
    "ferramenta": "o render do proprio jogo",
    "script": "tools/sertao/retratos.mjs",
    "licenca": "propria do projeto",
-   "bytes": 4276,
-   "sha256": "42b48a7eddc1283904d27a22d88d55b27c182bc2a7d1d9748a9d2e54a80a94bb"
+   "bytes": 4412,
+   "sha256": "9c4a63904cbb5bdf9071370bb9190a292ded68d135bb2709fe5c2a25f71fc6d8"
   },
   {
    "id": "retratos/axe_fighter",
@@ -2004,8 +2004,8 @@
    "ferramenta": "o render do proprio jogo",
    "script": "tools/sertao/retratos.mjs",
    "licenca": "propria do projeto",
-   "bytes": 4698,
-   "sha256": "b72b9550f675e52cc2a0d25e5d949aeb9effd5f606530c9fc8a2e5986dda72b5"
+   "bytes": 4712,
+   "sha256": "a445d2eef1aa036d719c75ab23c6c5d4bc8109590775e4adde31d513197d3e8a"
   },
   {
    "id": "retratos/baker",
@@ -2017,8 +2017,8 @@
    "ferramenta": "o render do proprio jogo",
    "script": "tools/sertao/retratos.mjs",
    "licenca": "propria do projeto",
-   "bytes": 3906,
-   "sha256": "a0cb503ed6258459fb84a00f2a712fb6c28442e6deb97b4acf6f6adb93c9afc2"
+   "bytes": 4054,
+   "sha256": "f8f4c0f7c4199612a54c898494fced55efdbbbc079507eee105f28962c8f7a13"
   },
   {
    "id": "retratos/barbarian",
@@ -2030,8 +2030,8 @@
    "ferramenta": "o render do proprio jogo",
    "script": "tools/sertao/retratos.mjs",
    "licenca": "propria do projeto",
-   "bytes": 4016,
-   "sha256": "c995cac86b782f8bb3873bc643d41493032b8983eda25f60ed6eab255fddb8db"
+   "bytes": 4112,
+   "sha256": "242482268289e36806089bb9bc8628a7b12d755ad914d6b0f2194b239af28bcf"
   },
   {
    "id": "retratos/blacksmith",
@@ -2043,8 +2043,8 @@
    "ferramenta": "o render do proprio jogo",
    "script": "tools/sertao/retratos.mjs",
    "licenca": "propria do projeto",
-   "bytes": 3454,
-   "sha256": "cefc7ec959ff9c72a6e9304970b3b12eda3fa81a253997e547ebb9dd2bf1341d"
+   "bytes": 3554,
+   "sha256": "f137126a98b72923da5020bb31774b3dc5f3471271e426d606a79b31ea7dd0a1"
   },
   {
    "id": "retratos/bowman",
@@ -2056,8 +2056,8 @@
    "ferramenta": "o render do proprio jogo",
    "script": "tools/sertao/retratos.mjs",
    "licenca": "propria do projeto",
-   "bytes": 4990,
-   "sha256": "f7891fdf9f6f4fdd3d28d9356334f70b47041fe302214a8f9e52a3ebf3dbb32b"
+   "bytes": 5098,
+   "sha256": "5f6e42ce0b5dee651c1d2ea6052a93f539cd89797c2bc03190ca9f4519763e63"
   },
   {
    "id": "retratos/butcher",
@@ -2069,8 +2069,8 @@
    "ferramenta": "o render do proprio jogo",
    "script": "tools/sertao/retratos.mjs",
    "licenca": "propria do projeto",
-   "bytes": 3714,
-   "sha256": "7c53588dda0adcacb70c1439f3b370646316f958a020f801f86940a6803a7b92"
+   "bytes": 3814,
+   "sha256": "84526c7926019929a49eb5ae549ef19af10d3322adef1fd8eab18e3c413e5581"
   },
   {
    "id": "retratos/carpenter",
@@ -2082,8 +2082,8 @@
    "ferramenta": "o render do proprio jogo",
    "script": "tools/sertao/retratos.mjs",
    "licenca": "propria do projeto",
-   "bytes": 3692,
-   "sha256": "b898d592120cc0eb4163d90cff68c3b77d9d9291af8bfd6da6e8b30cf3de2d2c"
+   "bytes": 3848,
+   "sha256": "8439d93d05a32fa46536b051fd457aa13d7da832d5b716a295cab4478bb82cc6"
   },
   {
    "id": "retratos/crossbowman",
@@ -2095,8 +2095,8 @@
    "ferramenta": "o render do proprio jogo",
    "script": "tools/sertao/retratos.mjs",
    "licenca": "propria do projeto",
-   "bytes": 4364,
-   "sha256": "3e23327996a609cf18918f62f35482a76de65b77501bff2f4101ffe01e2a52fe"
+   "bytes": 4440,
+   "sha256": "2cc1faea2fba07d73fc0013d9a2bcb6e6ceb3740cafced5292f5a73b6b7be8c4"
   },
   {
    "id": "retratos/farmer",
@@ -2108,8 +2108,8 @@
    "ferramenta": "o render do proprio jogo",
    "script": "tools/sertao/retratos.mjs",
    "licenca": "propria do projeto",
-   "bytes": 4198,
-   "sha256": "7cc4713dd420b510c70a5cefafb5ada21c80179a6768b4fe2e384a9f199995cc"
+   "bytes": 4344,
+   "sha256": "db060a36f40bcd9c567bfce05ecfa01b9211e63c78e9238fd84826f0e1b5e23a"
   },
   {
    "id": "retratos/fisherman",
@@ -2121,8 +2121,8 @@
    "ferramenta": "o render do proprio jogo",
    "script": "tools/sertao/retratos.mjs",
    "licenca": "propria do projeto",
-   "bytes": 4716,
-   "sha256": "131beb314c8ac6f82a0ffa31f7591640a0fc1a7396eaa526ac52d9d4635e6c06"
+   "bytes": 4840,
+   "sha256": "cac2e1ce47111391689c96f2b0627e83fe26c5f49b15d7f0d63bf8e48db041de"
   },
   {
    "id": "retratos/knight",
@@ -2134,8 +2134,8 @@
    "ferramenta": "o render do proprio jogo",
    "script": "tools/sertao/retratos.mjs",
    "licenca": "propria do projeto",
-   "bytes": 4580,
-   "sha256": "471d245b16465ab36303689c78e6b35f5e7cdd21974c737346ae9f516e184843"
+   "bytes": 4896,
+   "sha256": "b35bc657bd8c7cd27fac6e1eeda65744e6e7c8b01e2734430abaa489390ee85e"
   },
   {
    "id": "retratos/laborer",
@@ -2147,8 +2147,8 @@
    "ferramenta": "o render do proprio jogo",
    "script": "tools/sertao/retratos.mjs",
    "licenca": "propria do projeto",
-   "bytes": 4146,
-   "sha256": "f67463a9635ce92450b42f6e6a0c5a7633071e4189f45372a0d8012b58509722"
+   "bytes": 4252,
+   "sha256": "90e8a14887f1659dae75c4bfd83d296621619dc13c4e9baf0267e5e9bf2fb8ae"
   },
   {
    "id": "retratos/lance_carrier",
@@ -2160,8 +2160,8 @@
    "ferramenta": "o render do proprio jogo",
    "script": "tools/sertao/retratos.mjs",
    "licenca": "propria do projeto",
-   "bytes": 4778,
-   "sha256": "5cb549ab27ee35e4e7037d7ab2b0b40a6614b1e9ef1e84832cd1c09761c19bb3"
+   "bytes": 4868,
+   "sha256": "425bd13c0bd23268776cc064f7df23ecc29f95724d875fe2cc0a8719a81254e6"
   },
   {
    "id": "retratos/metallurgist",
@@ -2173,8 +2173,8 @@
    "ferramenta": "o render do proprio jogo",
    "script": "tools/sertao/retratos.mjs",
    "licenca": "propria do projeto",
-   "bytes": 3580,
-   "sha256": "21c079e5f805f40b318370589f7ea0a649a484730203a4be6798e10fe6a5f179"
+   "bytes": 3628,
+   "sha256": "37c203ea7fd027bbe268a9cdeef0f25a41f89b5d6e06241898feb465b86eb7d3"
   },
   {
    "id": "retratos/militia",
@@ -2186,8 +2186,8 @@
    "ferramenta": "o render do proprio jogo",
    "script": "tools/sertao/retratos.mjs",
    "licenca": "propria do projeto",
-   "bytes": 4690,
-   "sha256": "3576848749520cc7e1283a2762e91ea6b3b8869f2962bc9f691ef05ffef4fd90"
+   "bytes": 4776,
+   "sha256": "358f96eed8ebc86f961a938f3f01e7d80ce4283966a8a56a8c7ac8d2d5b80230"
   },
   {
    "id": "retratos/miner",
@@ -2199,8 +2199,8 @@
    "ferramenta": "o render do proprio jogo",
    "script": "tools/sertao/retratos.mjs",
    "licenca": "propria do projeto",
-   "bytes": 3934,
-   "sha256": "9fcebcf67a3068c6ab1c2ed41cc432c04cf9473c275a908b237cc394c7e8885a"
+   "bytes": 3994,
+   "sha256": "633e767c36e80a1c844b65cd0c48c8da8e9c96e1acc46f4b761ae97c3a896e99"
   },
   {
    "id": "retratos/pikeman",
@@ -2212,8 +2212,8 @@
    "ferramenta": "o render do proprio jogo",
    "script": "tools/sertao/retratos.mjs",
    "licenca": "propria do projeto",
-   "bytes": 4516,
-   "sha256": "006bf8c6fe89b4e98360f3ec8fd9ced97e52e81e83a6c781aac90c086efa8013"
+   "bytes": 4594,
+   "sha256": "893fd619c86baeeeea72ed33048c4704c8dd8a2edd881f0342bd72acdc3113f7"
   },
   {
    "id": "retratos/priest",
@@ -2225,8 +2225,8 @@
    "ferramenta": "o render do proprio jogo",
    "script": "tools/sertao/retratos.mjs",
    "licenca": "propria do projeto",
-   "bytes": 3902,
-   "sha256": "227afddfdb871ada4280a1de4f74dfca2548ab1ae4198146e43d7976f93bb505"
+   "bytes": 3950,
+   "sha256": "5e0f669f46e26bb30db7e8aa437de82a9507cf65147c2e10104150a423cbbd52"
   },
   {
    "id": "retratos/rebel",
@@ -2238,8 +2238,8 @@
    "ferramenta": "o render do proprio jogo",
    "script": "tools/sertao/retratos.mjs",
    "licenca": "propria do projeto",
-   "bytes": 4810,
-   "sha256": "e095fab8202fd6e5c83db254b2eb985f41e15f49dbb49abf8375062fdef0fa78"
+   "bytes": 4952,
+   "sha256": "c85d0868ee20acbf598bfe60ea457a79e1ff014084eb8afeac03e14fc6349285"
   },
   {
    "id": "retratos/recruit",
@@ -2251,8 +2251,8 @@
    "ferramenta": "o render do proprio jogo",
    "script": "tools/sertao/retratos.mjs",
    "licenca": "propria do projeto",
-   "bytes": 4052,
-   "sha256": "617e2ee7781ae2c8d2eb4a0ef4f0f93c2b8a6ceec7d498fb26c871f61addd4ee"
+   "bytes": 4186,
+   "sha256": "1b3f9a4ebdda8b885c3723d7c629261a96b49813913b9e7ce719bc21eaccaaff"
   },
   {
    "id": "retratos/rogue",
@@ -2264,8 +2264,8 @@
    "ferramenta": "o render do proprio jogo",
    "script": "tools/sertao/retratos.mjs",
    "licenca": "propria do projeto",
-   "bytes": 4176,
-   "sha256": "bc0ef03991b27c73bf442bfdd594e9f654735d849aebfa3ba44133d56db7d50d"
+   "bytes": 4208,
+   "sha256": "cedbad5cdf5af1c56825ab5f1141298b56f386dce6607d6171db737e1a2c13be"
   },
   {
    "id": "retratos/scout",
@@ -2277,8 +2277,8 @@
    "ferramenta": "o render do proprio jogo",
    "script": "tools/sertao/retratos.mjs",
    "licenca": "propria do projeto",
-   "bytes": 4650,
-   "sha256": "23c5621b6d2b1881d2ca1ae15c8a4bf40a5ff27553235b463a2d211d72ff9991"
+   "bytes": 4782,
+   "sha256": "29395eb32699bc279f755812171d6b318f40661826cf2135afcad21dbc40a29c"
   },
   {
    "id": "retratos/serf",
@@ -2290,8 +2290,8 @@
    "ferramenta": "o render do proprio jogo",
    "script": "tools/sertao/retratos.mjs",
    "licenca": "propria do projeto",
-   "bytes": 4140,
-   "sha256": "8f6b7a1e0cc57878a51256c9752be901394a736890773a67fb1abe692f627d32"
+   "bytes": 4300,
+   "sha256": "693bb17696523a7268751d16ef58aa3f99a0eb2dd0f5b5a2cd4e8c95dc20d259"
   },
   {
    "id": "retratos/stonemason",
@@ -2303,8 +2303,8 @@
    "ferramenta": "o render do proprio jogo",
    "script": "tools/sertao/retratos.mjs",
    "licenca": "propria do projeto",
-   "bytes": 3756,
-   "sha256": "c10b65a51247874096a2be4720267294d0a961dd616a44f6ae3ecd895cb4ca99"
+   "bytes": 3804,
+   "sha256": "08cd62fd88368f28d2ec098510f1b75a775c66d6ade60bffe5f5f8362461bb81"
   },
   {
    "id": "retratos/sword_fighter",
@@ -2316,8 +2316,8 @@
    "ferramenta": "o render do proprio jogo",
    "script": "tools/sertao/retratos.mjs",
    "licenca": "propria do projeto",
-   "bytes": 4382,
-   "sha256": "6939adb443f8b53535035f046539bbdbbfbc58f66913ad37fbf7610c00d03d40"
+   "bytes": 4460,
+   "sha256": "19ecb1afb7ecda05810e1aa924eb8bcaf3b840ec04110f188bde9184b2b2969b"
   },
   {
    "id": "retratos/vagabond",
@@ -2329,8 +2329,8 @@
    "ferramenta": "o render do proprio jogo",
    "script": "tools/sertao/retratos.mjs",
    "licenca": "propria do projeto",
-   "bytes": 4664,
-   "sha256": "a4717039904994209e0c3ce75ddf3baa99d192515dba31739c5eefb41595f5c8"
+   "bytes": 4784,
+   "sha256": "604f4b8b708bc752b308d9fcfc0df0cfeb7ac06f96b9003a9b135809f99213b1"
   },
   {
    "id": "retratos/warrior",
@@ -2342,8 +2342,8 @@
    "ferramenta": "o render do proprio jogo",
    "script": "tools/sertao/retratos.mjs",
    "licenca": "propria do projeto",
-   "bytes": 5146,
-   "sha256": "846eddfabc9bb4da046d99a7f2e063e715e0d559763ffa7151c20032f1817a6d"
+   "bytes": 5240,
+   "sha256": "50511f63dfed81f536cb422401cb0138be65e1bfadbb8037f23cf11e1b613928"
   },
   {
    "id": "retratos/woodcutter",
@@ -2355,8 +2355,8 @@
    "ferramenta": "o render do proprio jogo",
    "script": "tools/sertao/retratos.mjs",
    "licenca": "propria do projeto",
-   "bytes": 4134,
-   "sha256": "621c0cab0d21cfca8b9f55610492ddb7d9f1d1c78f392a6e1794a0ce16f8b1e2"
+   "bytes": 4202,
+   "sha256": "d0be9913f0d22a59efa606defecb9cc794b368b80b7153b731572c019cf95700"
   },
   {
    "id": "texturas/materia-cor",

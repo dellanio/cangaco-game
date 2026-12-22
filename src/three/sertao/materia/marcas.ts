@@ -6,7 +6,7 @@ import { GLSL_AMBIENTE } from './ambiente';
 import type { Ambiente } from './ambiente';
 import { Lote } from './lote';
 
-export const MARCA = { mancha: 0, anel: 1, lote: 2, destino: 3, seta: 4, recusa: 5, celula: 6, cal: 7 } as const;
+export const MARCA = { mancha: 0, anel: 1, lote: 2, destino: 3, seta: 4, recusa: 5, celula: 6, cal: 7, lado: 12 } as const;
 export type TipoDeMarca = keyof typeof MARCA;
 
 const VERTICE = /* glsl */`
@@ -61,6 +61,18 @@ void main() {
     vec2 q = vLocal / vMeia;
     float d = max(abs(q.x) * 1.15 + q.y * 0.85 - 0.62, -q.y - 0.62 + abs(q.x) * 0.55) * vMeia.x;
     a = dentro(d); cor = mix(vTinta.rgb, vec3(0.05), dentro(d) * (1.0 - dentro(d + 0.035)) * 0.8);
+  } else if (tipo == 12) {
+    // o risco do bando: redondo, divisa em V, faixa dupla e losango. Barra reta nao serve: no pe do homem ela se le como barra de
+    // vida. A borda clara mostra a forma tambem em cinza
+    vec2 q = vLocal / vMeia; int qual = int(vMais.x + 0.5); float d;
+    if (qual == 0) d = (length(q) - 0.92) * 0.80;
+    else if (qual == 1) d = max(abs(q.y - 0.52 + abs(q.x) * 1.25) - 0.42, abs(q.x) - 0.94) * 0.62;
+    else if (qual == 2) d = caixa(vec2(q.x, abs(q.y) - 0.60), vec2(0.94, 0.27), 0.10);
+    else d = (abs(q.x) * 0.85 + abs(q.y) - 0.92) * 0.70;
+    d *= vMeia.y;
+    float w = max(fwidth(vLocal.y), 1e-5);
+    float miolo = 1.0 - smoothstep(-0.5, 0.5, d / w); float borda = 1.0 - smoothstep(-0.5, 0.5, (d - 1.1 * w) / w);
+    cor = mix(vec3(0.86, 0.74, 0.52), vTinta.rgb, miolo * 0.92); a = borda * mix(0.50, 0.95, 1.0 - smoothstep(40.0, 74.0, uPx));
   } else if (tipo == 7) {
     // a planta riscada a cal no chao: a linha falha onde a mao falhou
     float d = abs(caixa(vLocal, vMeia, 0.02));

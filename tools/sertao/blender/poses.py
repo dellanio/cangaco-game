@@ -350,16 +350,16 @@ def cascos(t, passada, alto, apoio, fases):
 def montado(t, gente, andar='parado'):
     s = math.sin(2 * math.pi * t)
     if andar == 'parado':
-        c = cavalo((0, 0, -.004 + .003 * s), (0, 0, 0), 4 + 3 * s, 4 * s, (6, 14 * math.sin(2 * math.pi * t)))
+        c = cavalo((0, 0, -.004 + .003 * s), (0, 0, 0), 4 + 3 * s, 4 * s, (6, 14 * math.sin(2 * math.pi * t)), lado=30 + 5 * s)
         dz, inc = 0, 0
     elif andar == 'trote':
         pes, b = cascos(t, .95, .13, .50, (0, .5, .5, 0))
-        c = cavalo((0, 0, -.02 + .020 * math.cos(4 * math.pi * t)), (1.2 * math.cos(4 * math.pi * t), 0, 0), 6 + 4 * math.cos(4 * math.pi * t), -4, (24, 8 * s), pes, b)
+        c = cavalo((0, 0, -.02 + .020 * math.cos(4 * math.pi * t)), (1.2 * math.cos(4 * math.pi * t), 0, 0), 6 + 4 * math.cos(4 * math.pi * t), -4, (24, 8 * s), pes, b, 10)
         dz, inc = .016 * math.cos(4 * math.pi * t + .7), 5
     else:
         pes, b = cascos(t, 1.75, .19, .30, (.12, 0, .62, .50))
         k = math.sin(2 * math.pi * t + .8)
-        c = cavalo((0, 0, -.02 + .045 * k), (7 * math.cos(2 * math.pi * t + .8), 0, 0), 20 + 9 * k, -12, (52, 6 * s), pes, b)
+        c = cavalo((0, 0, -.02 + .045 * k), (7 * math.cos(2 * math.pi * t + .8), 0, 0), 20 + 9 * k, -12, (52, 6 * s), pes, b, 5)
         dz, inc = .022 * k, 14
     ossos, lombo = ossos_do_cavalo(c)
     g = dict(gente)

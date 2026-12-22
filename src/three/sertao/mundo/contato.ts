@@ -1,5 +1,7 @@
 // A sombra de contato: o escuro onde a parede, o tronco e o pe encontram o chao. E ela que assenta as coisas.
 import type { IUniform, Scene } from 'three';
+import { corDoBando } from '../cores';
+import { MILITARES } from '../gente/camada';
 import type { CamadaDeGente } from '../gente/camada';
 import type { Ambiente } from '../materia/ambiente';
 import { MARCA, Marcas } from '../materia/marcas';
@@ -42,6 +44,10 @@ export function criarContato(cena: Scene, a: Ambiente, fracao: IUniform<number>)
       for (const c of gente.vivos.values()) {
         const m = c.familia === 'montado';
         vivas.por(MARCA.mancha, c.x0, c.z0, c.x1, c.z1, m ? 0.12 : 0.07, m ? 0.40 : 0.06, c.g1, ...ESCURO, 0.62, m ? 0.24 : 0.19);
+        if (!MILITARES.has(c.tipo)) continue;
+        // ao sul do pe, sem girar com o corpo: a forma se le sempre do mesmo jeito
+        const s = m ? 0.48 : 0.17; const cor = corDoBando(c.lado);
+        vivas.por(MARCA.lado, c.x0, c.z0 + s, c.x1, c.z1 + s, m ? 0.36 : 0.27, m ? 0.19 : 0.17, 0, cor.r, cor.g, cor.b, 1, c.lado);
       }
       for (const { corpo: c } of gente.mortos) vivas.por(MARCA.mancha, c.x1, c.z1, c.x1, c.z1, 0.12, 0.30, c.g1, ...ESCURO, 0.5 * (1 - c.afundou * 3), 0.2);
       vivas.enviar(); casas.enviar();

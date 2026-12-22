@@ -52,6 +52,9 @@ float entra(float peso, float alto) { return smoothstep(0.0, 1.0, clamp(peso * 2
     float c = codigoEm(c0 + d);
     if (c == 1.0) barro += p; else if (c == 2.0) areia += p; else if (c == 3.0) lodo += p; else if (c >= 4.0) pedra += p;
   }
+  // a terra boa de plantar nao tem quina: entra em lingua, com capim no meio
+  vec4 r5 = texture2D(uRuido, w * 0.43 + 0.37);
+  barro = smoothstep(0.30, 0.88, barro + ((r2.r - 0.5) * 0.9 + (r5.g - 0.5) * 0.7) * smoothstep(0.02, 0.35, barro) - 0.06);
   // a terra e o fundo de tudo; o capim entra em manchas e segue a estacao
   cor = fotoDa(0.0, w, 0.37); vec3 rel = relevoDa(0.0, w, 0.37);
   cor *= vec3(0.90, 0.95, 1.06);
@@ -62,7 +65,7 @@ float entra(float peso, float alto) { return smoothstep(0.0, 1.0, clamp(peso * 2
   float greta = smoothstep(0.60, 0.74, r3.a * 0.6 + r1.g * 0.5) * (1.0 - uVerde);
   cor = mix(cor, fotoDa(1.0, w, 0.30) * vec3(1.55, 1.34, 1.14), greta * 0.55); rel = mix(rel, relevoDa(1.0, w, 0.30), greta * 0.8);
   float mancha = r1.b * 0.55 + r2.a * 0.30 + r3.r * 0.35;
-  float cobre = smoothstep(0.50, 0.74, mancha + (uVerde - 0.5) * 0.42) * (1.0 - areia) * (1.0 - pedra) * (1.0 - barro * 0.8);
+  float cobre = smoothstep(0.50, 0.74, mancha + (uVerde - 0.5) * 0.42) * (1.0 - areia) * (1.0 - pedra) * (1.0 - barro * 0.45);
   if (cobre > 0.01) {
     vec3 capim = fotoDa(3.0, w, 0.41);
     vec3 seco = dot(capim, vec3(0.30, 0.59, 0.11)) * vec3(1.62, 1.22, 0.60);
@@ -72,7 +75,7 @@ float entra(float peso, float alto) { return smoothstep(0.0, 1.0, clamp(peso * 2
     float k = entra(cobre, dot(capim, vec3(0.9)) + 0.3) * 0.92;
     cor = mix(cor, capim, k); rel = mix(rel, relevoDa(3.0, w, 0.41), k);
   }
-  if (barro > 0.01) { vec3 b = fotoDa(1.0, w, 0.33) * vec3(1.42, 1.16, 0.95); float k = entra(barro, b.r * 1.6) * 0.75; cor = mix(cor, b, k); rel = mix(rel, relevoDa(1.0, w, 0.33), k); }
+  if (barro > 0.01) { vec3 b = fotoDa(1.0, w, 0.33) * vec3(1.42, 1.16, 0.95) * (0.84 + 0.34 * r5.r); float k = entra(barro, b.r * 1.6) * mix(0.74, 0.40, smoothstep(0.46, 0.64, r5.b * 0.6 + r2.b * 0.4)); cor = mix(cor, b, k); rel = mix(rel, relevoDa(1.0, w, 0.33), k); }
   if (areia > 0.01) { vec3 a = fotoDa(2.0, w, 0.31); float k = entra(areia, a.r); cor = mix(cor, a, k); rel = mix(rel, relevoDa(2.0, w, 0.31), k); }
   if (pedra > 0.01) {
     vec3 a = fotoDa(4.0, w, 0.29);
@@ -108,7 +111,7 @@ float entra(float peso, float alto) { return smoothstep(0.0, 1.0, clamp(peso * 2
     leira.y = -cos(faz) * mix(0.34, 0.10, deLonge()) * roca;
   }
   vec4 r4 = texture2D(uRuido, w * 0.61);
-  float rua = smoothstep(0.34, 0.64, s.r + (r2.a - 0.5) * 0.46 + (r1.b - 0.5) * 0.20 + (r4.r - 0.5) * 0.22);
+  float rua = smoothstep(0.34, 0.64, s.r + (r2.a - 0.5) * 0.46 + (r1.b - 0.5) * 0.20 + (r4.r - 0.5) * 0.42 + (texture2D(uRuido, w * 1.57).g - 0.5) * 0.20);
   // o pe e o vento levam o po para fora da rua, em lingua, e o capim come a beira
   float po = smoothstep(0.02, 0.48, s.r + (r2.b - 0.5) * 0.52 + (r1.a - 0.5) * 0.30) * (1.0 - rua);
   if (po > 0.01) cor = mix(cor, fotoDa(5.0, w, 0.52) * vec3(0.84, 0.76, 0.66), po * 0.46);
@@ -116,7 +119,7 @@ float entra(float peso, float alto) { return smoothstep(0.0, 1.0, clamp(peso * 2
   if (cascalho > 0.01) cor = mix(cor, vec3(0.227, 0.168, 0.100) * (0.72 + r2.g * 0.6), cascalho * 0.70);
   if (rua > 0.01) {
     vec3 a = fotoDa(5.0, w, 0.52);
-    a *= mix(vec3(0.70, 0.66, 0.60), vec3(0.93, 0.90, 0.85), smoothstep(0.46, 0.95, s.r + (r4.g - 0.5) * 0.3)) * (0.80 + r1.g * 0.38);
+    a *= mix(vec3(0.62, 0.57, 0.50), vec3(0.86, 0.82, 0.76), smoothstep(0.46, 0.95, s.r + (r4.g - 0.5) * 0.3)) * (0.80 + r1.g * 0.38);
     // dois sulcos de roda de carro de boi, falhados, e o meio com terra e capim pisado
     float falha = smoothstep(0.46, 0.68, r2.r * 0.45 + r1.a * 0.62);
     float sulco = (1.0 - smoothstep(0.03, 0.17, abs(s.r - 0.90 + (r2.g - 0.5) * 0.22))) * falha * (1.0 - 0.85 * deLonge());
