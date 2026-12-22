@@ -15,6 +15,8 @@ export interface Ambiente {
   readonly uVerde: IUniform<number>;
   /** 0 seco, 1 encharcado: escurece e lustra o chao. */
   readonly uMolhado: IUniform<number>;
+  /** 0 sem chuva, 1 pancada forte. */
+  readonly uChuva: IUniform<number>;
   readonly uCorDaNevoa: IUniform<Color>;
   /** Pixels por celula: de longe a tropa cresce e ganha a cor do bando, e o risco do chao se apaga. */
   readonly uPx: IUniform<number>;
@@ -25,7 +27,7 @@ export function criarAmbiente(t: Texturas, largura: number, altura: number): Amb
     uCor: { value: t.cor }, uRelevo: { value: t.relevo }, uRuido: { value: t.ruido },
     uAlturas: { value: null }, uNevoa: { value: null }, uMapa: { value: new Vector2(largura, altura) },
     uTempo: { value: 0 }, uTela: { value: 0 }, uVento: { value: new Vector2(0.82, 0.35) },
-    uVerde: { value: 0.6 }, uMolhado: { value: 0 }, uCorDaNevoa: { value: new Color('#2a221b') }, uPx: { value: 44 },
+    uVerde: { value: 0.6 }, uMolhado: { value: 0 }, uChuva: { value: 0 }, uCorDaNevoa: { value: new Color('#2a221b') }, uPx: { value: 44 },
   };
 }
 
@@ -34,7 +36,7 @@ export const GLSL_AMBIENTE = /* glsl */`
 precision highp sampler2DArray;
 uniform sampler2DArray uCor; uniform sampler2DArray uRelevo; uniform sampler2D uRuido;
 uniform sampler2D uAlturas; uniform sampler2D uNevoa; uniform vec2 uMapa;
-uniform float uTempo; uniform float uTela; uniform vec2 uVento; uniform float uVerde; uniform float uMolhado; uniform vec3 uCorDaNevoa; uniform float uPx;
+uniform float uTempo; uniform float uTela; uniform vec2 uVento; uniform float uVerde; uniform float uMolhado; uniform float uChuva; uniform vec3 uCorDaNevoa; uniform float uPx;
 varying vec3 vMundo;
 // duas amostras por celula, com a amostra NO canto da celula
 vec2 chaoEAgua(vec2 p) { return texture2D(uAlturas, (p * 2.0 + 0.5) / (uMapa * 2.0 + 1.0)).rg; }
@@ -58,7 +60,8 @@ vec3 comNevoa(vec3 cor) {
   vec2 n = texture2D(uNevoa, vMundo.xz / uMapa).rg;
   float grao = texture2D(uRuido, vMundo.xz * 0.11).g - 0.5;
   float visto = smoothstep(0.18, 0.82, n.r + grao * 0.35);
-  float sabido = smoothstep(0.22, 0.78, n.g + grao * 0.4);
+  // a borda fica do lado de dentro do que se conhece: a celula de fora nao entrega costa nem serra
+  float sabido = smoothstep(0.42, 0.76, n.g + grao * 0.16);
   float cinza = dot(cor, vec3(0.2126, 0.7152, 0.0722));
   vec3 lembranca = mix(vec3(cinza), cor, 0.45) * vec3(0.50, 0.47, 0.44);
   return mix(uCorDaNevoa * (0.85 + grao * 0.35), mix(lembranca, cor, visto), sabido);

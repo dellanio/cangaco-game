@@ -7,12 +7,14 @@ import { retanguloVisto } from '../visao/camera';
 /** Altura do sol sobre o horizonte, em graus. */
 export const ALTURA_DO_SOL = 66;
 const LONGE = 60;
+const SOL = 3.3;
+const CEU = 1.45;
 
-export interface Luz { enquadrar(v: Vista): void; sombra(ligada: boolean, lado: number): void; descartar(): void }
+export interface Luz { enquadrar(v: Vista): void; /** Ceu fechado: o sol abranda e o azul de cima sobe. */ clima(chuva: number): void; sombra(ligada: boolean, lado: number): void; descartar(): void }
 
 export function criarLuz(cena: Scene): Luz {
-  const sol = new DirectionalLight('#fff0d6', 3.3);
-  const ceu = new HemisphereLight('#c3d8ea', '#a9825a', 1.45);
+  const sol = new DirectionalLight('#fff0d6', SOL);
+  const ceu = new HemisphereLight('#c3d8ea', '#a9825a', CEU);
   const a = (ALTURA_DO_SOL * Math.PI) / 180;
   const rumo = new Vector3(0, Math.sin(a), Math.cos(a));
   // o norte da sombra na tela da luz
@@ -51,6 +53,7 @@ export function criarLuz(cena: Scene): Luz {
       sol.updateMatrixWorld();
       sol.target.updateMatrixWorld();
     },
+    clima(chuva) { sol.intensity = SOL * (1 - 0.34 * chuva); ceu.intensity = CEU * (1 + 0.10 * chuva); },
     sombra(ligada, lado) {
       sol.castShadow = ligada;
       if (sol.shadow.mapSize.x !== lado) { sol.shadow.mapSize.set(lado, lado); sol.shadow.map?.dispose(); sol.shadow.map = null; antes = ''; }
