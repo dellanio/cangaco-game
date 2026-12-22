@@ -23,6 +23,19 @@ vec2 gDx; vec2 gDy;
 vec3 fotoDa(float camada, vec2 uv, float k) { return textureGrad(uCor, vec3(uv * k, camada), gDx * k, gDy * k).rgb; }
 vec3 relevoDa(float camada, vec2 uv, float k) { return textureGrad(uRelevo, vec3(uv * k, camada), gDx * k, gDy * k).rgb; }
 float codigoEm(ivec2 c) { return floor(texelFetch(uCodigos, clamp(c, ivec2(0), ivec2(uMapa) - 1), 0).r * 255.0 + 0.5); }
+/** Pares de pegada largados pelo chao gasto: um sorteio por ladrilho, uns indo e outros vindo. */
+float pisadas(vec2 w, float quanto) {
+  float m = 0.0;
+  for (int i = 0; i < 2; i++) {
+    vec2 g = w * (i == 0 ? 3.1 : 2.3) + float(i) * 17.3; vec2 c = floor(g);
+    vec4 s = textureLod(uRuido, (c * 37.0 + 0.5) / 256.0, 0.0);
+    if (s.r * 0.5 + s.b * 0.5 > 0.30 + 0.26 * quanto) continue;
+    float a = (s.g - 0.5) * 9.0 + (s.a > 0.5 ? 1.5708 : 0.0);
+    vec2 q = (fract(g) - 0.5) / (i == 0 ? 3.1 : 2.3); q = mat2(cos(a), sin(a), -sin(a), cos(a)) * q;
+    for (int k = 0; k < 3; k++) { vec2 d = (q - vec2(k == 1 ? 0.028 : -0.028, (float(k) - 1.0) * 0.105)) / vec2(0.020, 0.040); m = max(m, 1.0 - smoothstep(0.55, 1.1, length(d))); }
+  }
+  return m;
+}
 /** Mistura pela altura do grao: a pedra aparece antes da areia, e nao vira sopa. */
 float entra(float peso, float alto) { return smoothstep(0.0, 1.0, clamp(peso * 2.2 - 0.6 + (alto - 0.5) * 0.9, 0.0, 1.0)); }
 `,
@@ -54,6 +67,8 @@ float entra(float peso, float alto) { return smoothstep(0.0, 1.0, clamp(peso * 2
     vec3 capim = fotoDa(3.0, w, 0.41);
     vec3 seco = dot(capim, vec3(0.30, 0.59, 0.11)) * vec3(1.62, 1.22, 0.60);
     capim = mix(seco, capim * vec3(1.0, 1.02, 0.92), smoothstep(0.1, 0.9, uVerde + (r1.g - 0.5) * 0.5));
+    // touceira faz sombra: o miolo da mancha e fundo, a beira e palha clara
+    capim *= mix(1.10, 0.62, smoothstep(0.42, 0.68, r2.r * 0.6 + r1.a * 0.4) * smoothstep(0.2, 0.9, cobre));
     float k = entra(cobre, dot(capim, vec3(0.9)) + 0.3) * 0.92;
     cor = mix(cor, capim, k); rel = mix(rel, relevoDa(3.0, w, 0.41), k);
   }
@@ -68,9 +83,15 @@ float entra(float peso, float alto) { return smoothstep(0.0, 1.0, clamp(peso * 2
   // margem: a terra escurece e vira lodo perto da agua
   vec2 ha = chaoEAgua(w);
   float acima = ha.r - ha.g;
-  float beira = 1.0 - smoothstep(0.02, 0.17 + r2.g * 0.12, acima);
-  lodo = max(lodo, beira * 0.85);
-  if (lodo > 0.01) { vec3 a = fotoDa(1.0, w, 0.36); float k = clamp(lodo, 0.0, 1.0) * 0.9; cor = mix(cor, a, k); rel = mix(rel, relevoDa(1.0, w, 0.36), k); }
+  float beira = 1.0 - smoothstep(0.01, 0.10 + r2.g * 0.10, acima);
+  // o barro clareia em faixas conforme seca: a agua recuou aos poucos e deixou a marca de cada parada
+  float faixa = 1.0 - smoothstep(0.06, 0.52, acima + (r2.a - 0.5) * 0.16);
+  float parada = smoothstep(0.35, 0.65, 0.5 + 0.5 * sin(acima * 58.0 + r2.r * 5.0)) * faixa * (1.0 - beira);
+  lodo = max(lodo * 0.75, max(beira * 0.85, faixa * 0.55));
+  if (lodo > 0.01) { vec3 a = fotoDa(1.0, w, 0.36) * mix(vec3(1.50, 1.30, 1.08), vec3(1.05, 0.98, 0.92), beira) * (1.0 - 0.16 * parada); float k = clamp(lodo, 0.0, 1.0) * 0.9; cor = mix(cor, a, k); rel = mix(rel, relevoDa(1.0, w, 0.36), k); }
+  // e o unico lugar que fica verde o ano todo
+  float vivo = smoothstep(0.03, 0.12, acima) * (1.0 - smoothstep(0.18, 0.62, acima)) * smoothstep(0.46, 0.62, r2.b * 0.55 + r1.r * 0.5);
+  if (vivo > 0.01) { vec3 a = fotoDa(3.0, w, 0.41) * vec3(0.86, 1.04, 0.70); cor = mix(cor, a, vivo * 0.80); }
 
   vec4 s = texture2D(uSolo, (w + (r2.xy - 0.5) * 0.16) / uMapa);
   float batido = smoothstep(0.12, 0.85, s.b + (r2.b - 0.5) * 0.35);
@@ -86,24 +107,31 @@ float entra(float peso, float alto) { return smoothstep(0.0, 1.0, clamp(peso * 2
     cor = mix(cor, a, roca); rel = mix(rel, relevoDa(1.0, w, 0.47), roca);
     leira.y = -cos(faz) * mix(0.34, 0.10, deLonge()) * roca;
   }
-  float rua = smoothstep(0.38, 0.58, s.r + (r2.a - 0.5) * 0.30 + (r1.b - 0.5) * 0.16);
-  float cascalho = smoothstep(0.16, 0.46, s.r + (r2.a - 0.5) * 0.30) * (1.0 - rua);
-  if (cascalho > 0.01) cor = mix(cor, vec3(0.227, 0.168, 0.100) * (0.72 + r2.g * 0.6), cascalho * 0.72);
+  vec4 r4 = texture2D(uRuido, w * 0.61);
+  float rua = smoothstep(0.34, 0.64, s.r + (r2.a - 0.5) * 0.46 + (r1.b - 0.5) * 0.20 + (r4.r - 0.5) * 0.22);
+  // o pe e o vento levam o po para fora da rua, em lingua, e o capim come a beira
+  float po = smoothstep(0.02, 0.48, s.r + (r2.b - 0.5) * 0.52 + (r1.a - 0.5) * 0.30) * (1.0 - rua);
+  if (po > 0.01) cor = mix(cor, fotoDa(5.0, w, 0.52) * vec3(0.84, 0.76, 0.66), po * 0.46);
+  float cascalho = smoothstep(0.20, 0.46, s.r + (r2.a - 0.5) * 0.40) * (1.0 - rua) * smoothstep(0.44, 0.62, r4.b * 0.6 + r2.g * 0.4);
+  if (cascalho > 0.01) cor = mix(cor, vec3(0.227, 0.168, 0.100) * (0.72 + r2.g * 0.6), cascalho * 0.70);
   if (rua > 0.01) {
     vec3 a = fotoDa(5.0, w, 0.52);
-    a *= mix(0.74, 0.96, smoothstep(0.50, 0.95, s.r)) * (0.86 + r1.g * 0.26);
+    a *= mix(vec3(0.70, 0.66, 0.60), vec3(0.93, 0.90, 0.85), smoothstep(0.46, 0.95, s.r + (r4.g - 0.5) * 0.3)) * (0.80 + r1.g * 0.38);
     // dois sulcos de roda de carro de boi, falhados, e o meio com terra e capim pisado
     float falha = smoothstep(0.46, 0.68, r2.r * 0.45 + r1.a * 0.62);
     float sulco = (1.0 - smoothstep(0.03, 0.17, abs(s.r - 0.90 + (r2.g - 0.5) * 0.22))) * falha * (1.0 - 0.85 * deLonge());
-    a = mix(a, a * vec3(0.70, 0.63, 0.55), sulco * 0.60);
+    a = mix(a, a * vec3(0.62, 0.55, 0.47), sulco * 0.72);
     float sujo = smoothstep(0.52, 0.80, r2.b * 0.55 + r1.r * 0.55);
-    a = mix(a, fotoDa(0.0, w, 0.52) * vec3(1.12, 1.10, 1.06), sujo * 0.55);
+    a = mix(a, fotoDa(0.0, w, 0.52) * vec3(1.12, 1.10, 1.06), sujo * 0.72);
     cor = mix(cor, a, rua); rel = mix(rel, relevoDa(5.0, w, 0.52), rua * (1.0 - sujo * 0.5));
     leira.y -= sulco * 0.12 * rua;
   }
-  cor *= 0.86 + 0.28 * r1.a;
+  // por onde se passa todo dia fica a marca do pe
+  float gasto = max(rua, batido * 0.8) * (1.0 - deLonge());
+  if (gasto > 0.05) { float m = pisadas(w, gasto); cor *= 1.0 - 0.30 * m; leira.y -= m * 0.10; }
+  cor *= 0.82 + 0.36 * r1.a;
   float encharca = max(uMolhado * (0.55 + 0.45 * r2.b), beira);
-  cor *= mix(vec3(1.0), vec3(0.60, 0.58, 0.58), encharca * 0.8);
+  cor *= mix(vec3(1.0), vec3(0.66, 0.63, 0.62), encharca * 0.8);
   aspero = mix(rel.b, 0.36, encharca * 0.6);
   vec3 nm = normalize((vec4(normal, 0.0) * viewMatrix).xyz);
   nm = normalize(nm + vec3(rel.x * 2.0 - 1.0, 0.0, leira.y - (rel.y * 2.0 - 1.0)) * 0.95);

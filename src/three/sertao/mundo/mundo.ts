@@ -15,6 +15,7 @@ import type { CamadaDePredios } from '../predios/camada';
 import { criarEstoque } from '../predios/estoque';
 import { criarEfeitos } from '../efeitos/efeitos';
 import type { Efeitos } from '../efeitos/efeitos';
+import { criarPassaros } from '../efeitos/passaros';
 import { criarPlacas } from '../sinais/placas';
 import type { CamadaDePlacas } from '../sinais/placas';
 import { criarSinais } from '../sinais/sinais';
@@ -68,6 +69,7 @@ export function criarMundo(cena: Scene, acervo: Acervo): Mundo {
   const sinais = criarSinais(cena, ambiente, fracao, predios, gente);
   const placas = criarPlacas(cena, ambiente, fracao, acervo, alturas, predios, gente);
   const efeitos = criarEfeitos(cena, ambiente, acervo, alturas, predios, gente);
+  const passaros = criarPassaros(cena, ambiente);
   let clima: number | null = null;
   let peso = 0.6;
   let ruas: unknown = null;
@@ -118,8 +120,9 @@ export function criarMundo(cena: Scene, acervo: Acervo): Mundo {
       sinais.desenhar(q);
       placas.desenhar(q);
       efeitos.desenhar(q);
+      passaros.enquadrar(q.vista);
     },
     reiniciar() { nevoa.reiniciar(); vegetacao.reiniciar(); predios.reiniciar(); estoque.reiniciar(); gente.reiniciar(); sinais.reiniciar(); placas.reiniciar(); efeitos.reiniciar(); ruas = null; lotes = ''; },
-    descartar() { for (const x of [luz, terreno, agua, vegetacao, predios, estoque, gente, contato, sinais, placas, efeitos, solo, alturas, nevoa]) x.descartar(); },
+    descartar() { for (const x of [luz, terreno, agua, vegetacao, predios, estoque, gente, contato, sinais, placas, efeitos, passaros, solo, alturas, nevoa]) x.descartar(); },
   };
 }

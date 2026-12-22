@@ -439,7 +439,7 @@ MILITARES = {
     'lance_carrier': dict(camisa='cru', calca='brim', chapeu='couro', arma='aguilhada', gibao=True, manta=True, lenco_grande=True, perneira=True, massa=1.08),
     'pikeman': dict(camisa='caqui', calca='brim', chapeu='couro', cor_chapeu='couro_escuro', arma='ferrao', gibao=True, cor_gibao='couro', peitoral=True, manta=True, lenco_grande=True, perneira=True, massa=1.16),
     'scout': dict(camisa='cru', calca='couro_claro', chapeu='couro', arma='facao', gibao=True, ombro=True, lenco_grande=True, perneira=True, massa=1.08, cavalo='castanho'),
-    'knight': dict(camisa='branco', calca='brim', chapeu='couro', cor_chapeu='couro_escuro', arma='peixeira', gibao=True, cor_gibao='couro', peitoral=True, cartucheira=2, ombro=True, lenco_grande=True, perneira=True, massa=1.16, barba=1, cavalo='preto'),
+    'knight': dict(camisa='branco', calca='brim', chapeu='couro', cor_chapeu='couro_escuro', arma='peixeira', gibao=True, cor_gibao='couro', peitoral=True, cartucheira=2, ombro=True, lenco_grande=True, perneira=True, massa=1.16, barba=1, cavalo='tordilho'),
 }
 MERCENARIOS = {
     'priest': dict(batina=True, chapeu='padre', arma='cruz', cinto=False, calca='preto'),
@@ -450,45 +450,59 @@ MERCENARIOS = {
     'warrior': dict(camisa='branco', calca='caqui', chapeu='couro', arma='facao', cartucheira=2, faixa=True, ombro=True, lenco_grande=True, perneira=True, massa=1.14, manga='longa', bigode=True),
 }
 JEITO = {None: 'civil', 'facao': 'lamina', 'peixeira': 'lamina', 'porrete': 'lamina', 'aguilhada': 'haste', 'ferrao': 'haste', 'bacamarte': 'cano', 'espingarda': 'cano', 'bodoque': 'bodoque', 'funda': 'funda', 'cruz': 'padre'}
-PELO = {'castanho': ('#7a4a2b', '#33211a'), 'preto': ('#3a302b', '#1b1614'), 'baio': ('#b58a55', '#4a3524')}
+# pelo, crina e cana da perna: escuras as pontas, como no cavalo de verdade, e e isso que desenha a perna contra o chao
+PELO = {'castanho': ('#8a4f2a', '#2a1a14', '#3a241a'), 'tordilho': ('#b5aea2', '#3b3532', '#4c4541'), 'baio': ('#bd935c', '#2f211a', '#3f2c20')}
 
 
 def cavalo(m, cor):
     """O cavalo de vaqueiro: pequeno, seco, de sela de couro e manta do bando."""
-    pelo, crina = linear(PELO[cor][0]), linear(PELO[cor][1])
+    pelo, crina, cana = (linear(c) for c in PELO[cor])
+    branco = linear('#d9d0bf')
     H, PC, CB, RB = P.H_CORPO, P.H_PESCOCO, P.H_CABECA, P.H_RABO
     y = Vector((0, 1, 0))
     def anel(yy, z, rx, rz, w): return (Vector((0, yy, z)), rx, rz, w)
     # tronco ao longo do corpo: aneis no plano xz
     corpo_ = [anel(-.43, .70, .060, .085, (H, H, 1)), anel(-.36, .665, .118, .145, (H, H, 1)), anel(-.18, .650, .135, .155, (H, H, 1)), anel(.05, .640, .142, .158, (H, H, 1)), anel(.24, .660, .134, .150, (H, H, 1)), anel(.38, .690, .108, .125, (H, H, 1)), anel(.45, .700, .050, .070, (H, H, 1))]
     tubo_y(m, corpo_, 'liso', pelo, 10)
-    pesc = [(Vector((0, -.34, .70)), .072, .115, (H, PC, .6)), (Vector((0, -.44, .84)), .054, .088, (PC, PC, 1)), (Vector((0, -.535, .965)), .044, .066, (PC, CB, .5))]
-    tubo_y(m, pesc, 'liso', pelo, 8, Vector((0, -.58, .81)).normalized())
-    cab = [(Vector((0, -.50, .985)), .046, .062, (CB, CB, 1)), (Vector((0, -.60, .955)), .046, .056, (CB, CB, 1)), (Vector((0, -.72, .885)), .032, .038, (CB, CB, 1)), (Vector((0, -.775, .850)), .026, .030, (CB, CB, 1))]
-    tubo_y(m, cab, 'liso', pelo, 7, Vector((0, -.85, -.5)).normalized(), True)
+    # o pescoco sai para a frente e a cabeca e maior que a de verdade: vista de cima e do sul, e a cabeca abaixo do cavaleiro que
+    # diz que ha um cavalo ali
+    pesc = [(Vector((0, -.32, .70)), .084, .128, (H, PC, .6)), (Vector((0, -.435, .835)), .066, .108, (PC, PC, 1)), (Vector((0, -.530, .960)), .054, .082, (PC, CB, .5))]
+    tubo_y(m, pesc, 'liso', pelo, 8, Vector((0, -.70, .71)).normalized())
+    eixo = Vector((0, -.85, -.5)).normalized()
+    cab = [(Vector((0, -.485, .985)), .062, .076, (CB, CB, 1)), (Vector((0, -.600, .940)), .061, .071, (CB, CB, 1)), (Vector((0, -.735, .858)), .043, .050, (CB, CB, 1)), (Vector((0, -.800, .818)), .037, .041, (CB, CB, 1))]
+    tubo_y(m, cab, 'liso', pelo, 7, eixo, True)
     with m.osso(CB):
-        if m.nivel < 2:
-            for x in (-1, 1): m.vara((.028 * x, -.505, 1.025), (.038 * x, -.500, 1.105), .018, .002, 'liso', lados=4, tom=pelo)
-        m.caixa(-.030, .030, -.795, -.755, .828, .868, 'liso', tom=mult(crina, 1.6), chanfro=.01)
+        for x in (-1, 1): m.vara((.036 * x, -.500, 1.030), (.056 * x, -.495, 1.140), .026 if m.nivel < 2 else .034, .003, 'liso', lados=4 if m.nivel < 2 else 3, tom=mult(pelo, .9))
+        # a frente aberta: a malha branca da testa ao focinho
+        alto = Vector((0, -.5, .85)).normalized()
+        larg = (.030, .024, .020, .024) if m.nivel < 2 else (.040, .036, .030, .034)
+        pts = [(c + alto * (rz + .006), l) for (c, _, rz, _), l in zip(cab, larg)]
+        if m.nivel == 2: pts = [pts[0], pts[-1]]
+        for (a, la), (b, lb) in zip(pts, pts[1:]):
+            m.face([a + Vector((-la, 0, 0)), b + Vector((-lb, 0, 0)), b + Vector((lb, 0, 0)), a + Vector((la, 0, 0))], 'liso', tom=branco, normais=[tuple(alto)] * 4)
+        if m.nivel < 2: m.caixa(-.042, .042, -.830, -.780, .792, .842, 'liso', tom=mult(crina, 1.5), chanfro=.012)
         if m.nivel == 0:
-            for a, b in (((-.05, -.66, .92), (.05, -.66, .92)), ((-.05, -.52, 1.00), (-.045, -.66, .92)), ((.05, -.52, 1.00), (.045, -.66, .92))): m.vara(a, b, .008, mat='couro', lados=4, tom=mult(COR['couro_escuro'], 1.16))
+            for a, b in (((-.064, -.655, .908), (.064, -.655, .908)), ((-.068, -.510, .995), (-.062, -.655, .903)), ((.068, -.510, .995), (.062, -.655, .903)), ((-.062, -.655, .893), (-.075, -.20, .90)), ((.062, -.655, .893), (.075, -.20, .90))): m.vara(a, b, .008, mat='couro', lados=4, tom=mult(COR['couro_escuro'], 1.16))
     # crina: uma lamina grossa no alto do pescoco
     n = 5 if m.nivel == 0 else 3 if m.nivel == 1 else 2
     for i in range(n):
         a, b = i / n, (i + 1) / n
-        q = [Vector((0, -.32 - .20 * a, .815 + .235 * a)), Vector((0, -.32 - .20 * b, .815 + .235 * b))]
+        q = [Vector((0, -.29 - .21 * a, .835 + .215 * a)), Vector((0, -.29 - .21 * b, .835 + .215 * b))]
         w = (PC, CB, 1 - .5 * a)
         for s in (-1, 1):
-            f = [q[0] + Vector((.022 * s, .035, -.055)), q[1] + Vector((.022 * s, .035, -.055)), q[1] + Vector((0, .02, .022)), q[0] + Vector((0, .02, .022))]
+            f = [q[0] + Vector((.034 * s, .045, -.060)), q[1] + Vector((.034 * s, .045, -.060)), q[1] + Vector((0, .02, .034)), q[0] + Vector((0, .02, .034))]
             m.face(f if s > 0 else list(reversed(f)), 'liso', tom=mult(crina, 1.2), normais=[(s, .3, .5)] * 4, pesos=[w] * 4)
     with m.osso(RB):
-        tubo_y(m, [(Vector((0, .42, .745)), .024, .024, (RB, RB, 1)), (Vector((0, .53, .66)), .036, .036, (RB, RB, 1)), (Vector((0, .575, .48)), .040, .034, (RB, RB, 1)), (Vector((0, .57, .33)), .010, .010, (RB, RB, 1))], 'liso', crina, 6, Vector((0, .3, -.95)).normalized())
+        tubo_y(m, [(Vector((0, .42, .745)), .024, .024, (RB, RB, 1)), (Vector((0, .54, .68)), .044, .044, (RB, RB, 1)), (Vector((0, .60, .48)), .050, .042, (RB, RB, 1)), (Vector((0, .59, .28)), .012, .012, (RB, RB, 1))], 'liso', crina, 6, Vector((0, .3, -.95)).normalized())
     for i, (a, b, c) in enumerate(P.H_PERNAS):
         x = P.H_X * (-1 if i % 2 == 0 else 1)
         yy = P.H_FRENTE if i < 2 else P.H_TRAS
         j = .01 if i < 2 else .035
         k = 1.0 if i < 2 else 1.28
-        m.tubo([((x * .92, yy, .66), .054 * k, .074 * k, (H, a, .55)), ((x, yy + j * .3, .47), .044 * k, .054 * k, (a, a, 1)), ((x, yy + j, .32), .032, .038, (a, b, .5)), ((x, yy + j * .8, .27), .028, .032, (b, a, .75)), ((x, yy + j * .2, .10), .022, .025, (b, c, .6))], 'liso', pelo, 7)
+        coxa = [((x * .92, yy, .66), .054 * k, .074 * k, (H, a, .55)), ((x, yy + j * .3, .47), .046 * k, .056 * k, (a, a, 1)), ((x, yy + j, .32), .034, .040, (a, b, .5))]
+        canela = [((x, yy + j, .32), .034, .040, (a, b, .5)), ((x, yy + j * .8, .27), .030, .034, (b, a, .75)), ((x, yy + j * .2, .10 if m.nivel < 2 else .02), .025, .028, (b, c, .6))]
+        m.tubo(coxa if m.nivel == 0 else coxa[::2], 'liso', pelo, 7)
+        m.tubo(canela if m.nivel == 0 else canela[::2], 'liso', cana, 7)
         if m.nivel == 2: continue
         with m.osso(c): m.tubo([((x, yy - .004, .105), .027, .030, (b, c, .4)), ((x, yy - .012, .0), .037, .043, (c, c, 1))], 'liso', mult(crina, 1.3), 7)
     # sela, manta do bando e loros

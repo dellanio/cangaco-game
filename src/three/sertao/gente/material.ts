@@ -76,8 +76,12 @@ ${GLSL_NORMAL_DA_CAMADA}
   aspero = clamp(rel.b, 0.45, 1.0); metal = cam == 15.0 ? 0.5 : 0.0; oclusao = vTom.a;
   normal = inclinar(normal, vUvDaCamada, rel, 0.5);
   cor *= 1.0 - 0.16 * uMolhado;
+  ${carga ? '' : `// a beira do corpo fecha e o alto do chapeu abre: a fileira da frente se solta da de tras tambem em cinza
+  float deLado = 1.0 - clamp(normal.z, 0.0, 1.0);
+  cor *= mix(1.0, 0.34, smoothstep(0.50, 0.92, deLado) * (0.75 + 0.25 * deLonge()));
+  cor *= 1.0 + 0.32 * smoothstep(0.55, 0.95, (vec4(normal, 0.0) * viewMatrix).y);`}
 `,
     // quem apanha acende sem perder o corpo nem a cor do bando
-    depois: 'saida = saida * (1.0 + 0.85 * vTinta.a) + vec3(0.16, 0.08, 0.03) * vTinta.a;',
+    depois: 'saida = saida * (1.0 + 0.45 * vTinta.a) + vec3(0.045, 0.012, 0.004) * vTinta.a;',
   };
 }
