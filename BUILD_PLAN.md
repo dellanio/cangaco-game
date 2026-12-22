@@ -11553,6 +11553,19 @@ Os modelos saem de `tools/sertao/blender/predios*.py`, com o kit do piloto (taip
    que separa um do outro.
 5. Quem trabalha com peça que anda (roda, serra, moenda, fole, sarilho) tem a peça como parte móvel do modelo, em todos os níveis.
 
+#### K-COMBATE-GOLPE-NA-OBRA-FICA — o golpe em obra não se desfaz com o martelo (só sim)
+**De onde vem.** Em Santa Rita (8) a vitória pede o último prédio no chão. Onze soldados golpearam um quartel em obra por mais de 5.000 passos e ele não
+caiu: o obreiro repunha a vida perdida sem gastar material. No KaM o esforço da obra e o dano são duas contas (`src/houses/KM_Houses.pas:1173-1176`,
+`:1251` "nevermind applied damage", `:1296-1325`), e a obra ferida só se conserta depois de pronta, pelo reparo.
+**Aceite (escrito antes do código):**
+1. A obra guarda quanto já perdeu em golpes. O martelo só sobe até o que o material entregue permite, **menos** o que foi perdido. Obra que nunca
+   levou golpe fica igual a antes, byte a byte: o campo só existe depois do primeiro golpe.
+2. A obra ferida termina com o material dela, e fica pronta com a vida total menos a perdida. O reparo ligado conserta o resto, como em qualquer prédio.
+3. Com obreiros martelando e soldados golpeando a mesma obra, a vida posta nunca passa de `material entregue − perdido`, e a obra cai em tempo finito.
+   Hoje, no mesmo cenário, ela não cai: o teste falha antes do código.
+4. Obra ferida atravessa salvar e carregar, e a mesma corrida duas vezes dá o mesmo estado. Save antigo, sem o campo, carrega como obra inteira.
+5. As gravações de referência em que nenhuma obra é golpeada continuam com o mesmo hash. Se alguma mudar, a causa vai para o `PROGRESS.md` antes de regravar.
+
 #### K-OBRA-ESTADOS-DO-PREDIO — planta, obra, casa pronta, avaria, fogo e ruína
 **Aceite (escrito antes do código):**
 1. Os sete estados saem do estado da simulação: planta riscada, chão nivelado, obra em etapas, pronto, avariado, em chamas e ruína. O

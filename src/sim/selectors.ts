@@ -19,7 +19,7 @@ import { trancadoNaFase } from './fase';
 import { predioLigadoAoArmazem } from './estradas';
 import { custoDeTreino, ehEscolaCompleta, filaDaEscola, ouroQueAFilaEspera } from './escola';
 import { custoDoPassoDaUnidade } from './carga';
-import { alvoDeNivelamento, custoDoPredio } from './obra';
+import { alvoDeNivelamento, custoDoPredio, esforcoDaObra } from './obra';
 import { receitaDoTipo, saidasDaReceita, semTrabalhoAoAlcance } from './producao';
 import { acudeDaFazenda, ehFazendaDoClima } from './acude';
 import { colheitaAoAlcanceDaCaixa } from './recursos';
@@ -538,7 +538,7 @@ export interface PainelDoPredio {
   readonly hp: number;
   /** `def.hp` de `buildings.json` — o total nunca e guardado no estado. */
   readonly hpTotal: number;
-  /** `hp / hpTotal`, em [0,1]. Vale 1 no predio completo. */
+  /** Em [0,1]: na obra, o esforco posto (`esforcoDaObra`) sobre `hpTotal`; no predio pronto, `hp / hpTotal`. */
   readonly progresso: number;
   /** So em obra: o que ainda falta ENTREGAR. `null` no completo. */
   readonly faltam: readonly ItemDeEstoque[] | null;
@@ -707,7 +707,8 @@ export function painelDoPredio(
     tipo: predio.tipo,
     hp: predio.hp,
     hpTotal: def.hp,
-    progresso: predio.hp / def.hp,
+    // a obra ferida acaba com menos vida, mas o trabalho posto nela conta inteiro
+    progresso: (predio.estado === 'obra' ? esforcoDaObra(predio) : predio.hp) / def.hp,
     pedeTrabalhador: trabalhadorDoTipo(predio.tipo, dados) !== null,
   };
 
