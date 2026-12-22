@@ -1183,6 +1183,41 @@
           "sha256": "2ed02396bc1385a125d4fc060fb0217d32a5fe1e1024480d151e3d0e948bcfa7"
         }
       ]
+    },
+    {
+      "caso": "b2-fechamento-rodado",
+      "comando": "",
+      "saida": 0,
+      "commit": "c33819aa0eaf1648b06b2415720d051d2c88ecdb",
+      "quando": "2026-12-22T23:06:35.307Z",
+      "segundos": 0,
+      "hashDasEntradas": "5faf1cd6763f2db25b7df00293b6ac15364be0c21e5d5c580778c1e8cf42ae69",
+      "testes": [],
+      "provas": [
+        {
+          "id": "comandos",
+          "caminho": "docs/propostas/evidencias/b2-fechamento-rodado/fechamento.json",
+          "sha256": "9de65888774f3f1de92927a7c949332415afe774cfbbf80f24807a8e3db66c70"
+        }
+      ]
+    },
+    {
+      "caso": "b0-isolamento",
+      "comando": "npm run build:sertao",
+      "saida": 0,
+      "commit": "c33819aa0eaf1648b06b2415720d051d2c88ecdb",
+      "quando": "2026-12-22T23:06:46.453Z",
+      "segundos": 6,
+      "hashDasEntradas": "8f035ac1977448d560d77947a253e7b5141c4704627d88f9326f019cda048d5e",
+      "testes": [
+        {
+          "arquivo": "tests/sertao/K-TELA-SERTAO-ISOLAMENTO.test.ts",
+          "passaram": 8,
+          "falharam": 0,
+          "pulados": 0
+        }
+      ],
+      "provas": []
     }
   ],
   "validacaoHumana": [
