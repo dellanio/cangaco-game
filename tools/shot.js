@@ -33,6 +33,7 @@ const PORTA = Number(process.env.CANGACO_SHOT_PORTA ?? 5175);
 const VIEWPORT = { width: 1280, height: 720 };
 const TIMEOUT_SERVIDOR_MS = 20_000;
 const TIMEOUT_PRONTO_MS = 10_000;
+const PRAZO_DE_ABRIR_MS = 90_000;
 
 function lerNomeDoRoteiro(argv) {
   const nome = argv[0];
@@ -194,7 +195,8 @@ async function main() {
     // tick e 0 quando `pronto` fica verdadeiro, sem a janela de ticks (de duracao variavel) que
     // existiria se o runner pausasse DEPOIS do aperto de mao. Roteiro que quer tempo passando usa
     // `window.__cangaco.avancar(n)`, que so funciona com o timer pausado.
-    await page.goto(`http://localhost:${PORTA}/?pausado`);
+    // o prazo e so para o caso de travar (CLAUDE.md §8): com a maquina carregada, 30 s nao bastaram (K-ENTREGA-ROTEIROS-DA-BATALHA)
+    await page.goto(`http://localhost:${PORTA}/?pausado`, { timeout: PRAZO_DE_ABRIR_MS });
     await page.waitForFunction(
       () => Boolean(window.__cangaco && window.__cangaco.pronto),
       { timeout: TIMEOUT_PRONTO_MS },

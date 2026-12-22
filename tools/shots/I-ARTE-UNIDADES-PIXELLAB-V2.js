@@ -22,6 +22,11 @@ async function roteiro({ page, capturar, estado, afirmar }) {
     unidades.porId[id] = { ...modelo, id, tipo, gx: modelo.gx + i + 1 };
     unidades.ordem.push(id);
   });
+  // K-ENTREGA-ROTEIROS-DA-BATALHA: a cabra sem bando entraria no da tropa vizinha, como recruta, e sairia andando antes de
+  // respirar. Com o bando dela, fica onde o save a pos.
+  const { grupos } = salvo.estado;
+  grupos.lista.push({ id: `g${grupos.proximo}`, lado: modelo.lado, classe: 'corpoACorpo', membros: ['v2-militia'], colunas: 1, direcao: 4 });
+  grupos.proximo += 1;
   await page.evaluate((s) => window.localStorage.setItem('cangaco:partida', s), JSON.stringify(salvo));
   await carregarGaveta(page);
   await page.keyboard.press('Escape');
@@ -46,6 +51,8 @@ async function roteiro({ page, capturar, estado, afirmar }) {
   }
   await page.keyboard.press('p');
   await page.waitForTimeout(150);
+  const cabra = (await estado()).unidadesRenderizadas.find((u) => u.id === 'v2-militia');
+  afirmar(cabra.gx === modelo.gx + 2 && cabra.gy === modelo.gy, `a cabra fica no lugar enquanto respira: ${cabra.gx},${cabra.gy}`);
   const resultado = {};
   ids.forEach((id, i) => {
     const tipo = TIPOS[i];

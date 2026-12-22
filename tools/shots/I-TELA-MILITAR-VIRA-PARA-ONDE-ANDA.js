@@ -100,9 +100,13 @@ async function roteiro({ page, capturar, estado, afirmar }) {
     scrollX: Math.round((meio.gx + 0.5) * TILE_PX - canvas.width / 2),
     scrollY: Math.round((meio.gy - 6 + 0.5) * TILE_PX - canvas.height / 2),
   });
-  // a virada do desenho e suave (um octante por `passoDaViradaTicks`): de norte a sul sao quatro passos
-  await page.waitForTimeout(2000);
+  // a virada do desenho e suave (um octante por `passoDaViradaTicks`): de norte a sul sao quatro passos. Ela so anda quando
+  // a tela desenha, e maquina carregada desenha pouco: espera-se pela virada, com limite (K-ENTREGA-ROTEIROS-DA-BATALHA)
   s = await estado();
+  for (let i = 0; i < 60 && cabras(s).some((u) => u.direcao !== 's'); i += 1) {
+    await page.waitForTimeout(250);
+    s = await estado();
+  }
   await page.keyboard.press('p');
   const depois = cabras(s).map((u) => u.direcao);
   afirmar(depois.every((d) => d === 's'), `paradas, viradas para o sul (a formacao): ${cabras(s).map((u) => `${u.direcao}:${u.fsm}:${u.animacao}@${u.gx},${u.gy}`)}`);

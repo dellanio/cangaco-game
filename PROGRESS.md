@@ -3108,3 +3108,16 @@ com upstream em `origin/3d/claude-igreja`; portão de envio ligado neste reposit
     roteiro, com a própria regra, porque o recorte não tem IA. `C-TELA-04`, `C-COMBATE-01c` e os dois da barra premium, código 0.
   - **Limite da prova:** o roteiro roda em desenho por software, e os tempos de resposta dele (perto de 400 ms, sempre no primeiro quadro)
     não valem como medida. A medida nas placas é do bloco B8.
+- **K-ENTREGA-ROTEIROS-DA-BATALHA (os quatro roteiros que o primeiro fechamento de B2 reprovou) — concluído.**
+  - **O primeiro fechamento reprovou**, em `bbaec47f`: `verify`, `build:sertao`, `determinismo`, `test:longo` (231 testes, duas vezes) e
+    `selo:longo` saíram 0, e `shot:todos` saiu 1, com 109 de 113. O aceite de fechamento continua aberto até a rodada nova.
+  - **Causas, medidas uma a uma, e nenhuma é do jogo.** `I-TELA-SELECAO-NO-PE`: o clique do destino caía em cima da barra da tropa, que agora
+    aparece já na seleção (o elemento sob o ponto era `#barra-da-tropa`). `I-ARTE-UNIDADES-PIXELLAB-V2`: a cabra posta no save sem bando, a
+    quatro células de 27 cabras, entrou no bando como recruta e saiu andando; sem ela, ninguém daquele save anda em 120 passos.
+    `I-TELA-MILITAR-VIRA-PARA-ONDE-ANDA`: a simulação pura, com a mesma ordem dada em 80 passos diferentes, nunca deixa um soldado torto; quem
+    faltava virar era o desenho, com a máquina lenta. `I-TELA-MENU-DA-CAMPANHA`: 30 s não deram para abrir a página. Nas duas últimas a carga era
+    minha, de sondas rodando ao lado do fechamento.
+  - **Conserto só de roteiro; `src/` intocada.** O destino é mostrado antes do clique e o roteiro confere que o ponto é o mapa; a cabra tem o
+    bando dela e o roteiro confere que não saiu do lugar; a espera fixa virou espera pela condição, com a mesma afirmação no fim.
+  - **Verificado:** os quatro, um a um, código 0; o da direção também com os 16 núcleos ocupados de propósito.
+  - **Regra para os próximos fechamentos:** nenhuma sonda, Blender ou servidor ao lado de `shot:todos` e `test:longo`.

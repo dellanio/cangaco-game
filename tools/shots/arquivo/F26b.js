@@ -124,7 +124,16 @@ async function roteiro(ctx) {
 
   // 4. botao direito no chao, com o jogo andando
   const destino = { gx: u1.gx, gy: u1.gy + 4 };
-  await apertar(pontoDoTile(destino.gx, destino.gy, s.camera), { button: 'right' });
+  // K-ENTREGA-ROTEIROS-DA-BATALHA: a barra da tropa ocupa o pe da tela; a camera desce ate o destino aparecer acima dela
+  await centrarNoEixo(u1.gy + 3, 'y');
+  s = await estado();
+  const noDestino = pontoDoTile(destino.gx, destino.gy, s.camera);
+  const sobOPonto = await page.evaluate((p) => {
+    const e = window.document.elementFromPoint(p.x, p.y);
+    return e === null ? 'nada' : `${e.tagName.toLowerCase()}#${e.closest('[id]')?.id ?? ''}`;
+  }, noDestino);
+  afirmar(sobOPonto.startsWith('canvas'), `o clique do destino deveria cair no mapa, e quem esta ali e ${sobOPonto}`);
+  await apertar(noDestino, { button: 'right' });
   await page.keyboard.press('p');
   let chegaram = false;
   for (let i = 0; i < 60 && !chegaram; i += 1) {
