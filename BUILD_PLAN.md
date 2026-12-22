@@ -11246,3 +11246,105 @@ mínimo recalculado pela regra e não pelo resultado. `npm run test:longo` sai 0
 6. Todo modelo respeita os triângulos do §7 do pedido por nível. O §7 não fala de lavoura nem de minério: a célula de
    lavoura (nove pés) tem teto próprio de 900/330/90 e a de minério (monte de pedras) de 560/260/60. Todo modelo está no manifesto com hash, origem e licença, e a falta de um
    arquivo aparece como erro nomeado, nunca como caixa silenciosa. Um teste confere.
+
+### Bloco B2 — a batalha (sim e tela; a referência é o KaM, `src/units/KM_UnitGroup.pas` no `731a8a4`)
+
+Vale para os oito: cada regra tem teste de sim; o que o jogador faz tem roteiro com o mouse e o teclado em `sertao.html`. Número novo
+fica em `data/combat.json`, com o motivo no `_doc`. Cada item é um commit de sim e, quando muda a tela, outro de tela depois.
+Os cenários de batalha não usam relógio em `expect`.
+
+#### K-COMBATE-ATIRAR-POR-ORDEM — o botão direito no inimigo também vale para quem atira
+Hoje a sim recusa `AttackUnit` do atirador (`unidade-a-distancia`) e o clique vira marcha até o pé do inimigo.
+**Aceite (escrito antes do código):**
+1. `AttackUnit` aceita quem atira. Fora do alcance, o líder para no primeiro tile do caminho que alcança o alvo, e cada homem toma o
+   lugar dele na formação, virado para o alvo (`KM_UnitGroup.pas:1286-1369`). Com o líder dentro do alcance, ele não sai do lugar: só
+   vira. Dos outros, quem alcança o alvo também fica e vira; quem não alcança anda até o lugar dele na formação em volta do líder.
+2. Quem já alcança o alvo, ou já está no lugar, atira conforme a regra de sempre (o mais perto no arco e no alcance). Sem alvo no arco
+   e com o alvo da ordem no alcance, vira para ele e atira.
+3. O alvo recua para fora do alcance do líder: a tropa acompanha e volta a parar no alcance (`:1048-1050`). O alvo morre, some da
+   vista do lado ou vira aliado: a ordem acaba e a tropa fica onde está, sem marchar até o lugar dele.
+4. Perto demais (abaixo do mínimo), o atirador não atira. O líder não recua: fica virado para o alvo. Quem não é líder volta para o
+   lugar dele na formação.
+5. Teste por tabela: abaixo do mínimo, no mínimo, no máximo e acima dele; dentro e fora do arco; alvo que recua; alvo que morre.
+   Em nenhum caso um atirador chega a menos do mínimo por causa da ordem.
+6. Na tela, o botão direito no inimigo com atiradores na mão manda `AttackUnit`, e um grupo misto não é recusado.
+
+#### K-COMBATE-GRUPO-PERMANENTE — a tropa é um bando com líder, fileiras, ordem e memória
+**Aceite (escrito antes do código):**
+1. O estado guarda os grupos: membros em ordem (o primeiro é o líder), classe (corpo a corpo, contra cavalo, distância, montado,
+   apoio), colunas, direção, ordem com o alvo e o lugar, e os agressores. Todo militar ou contratado vivo está em exatamente um
+   grupo, e todo membro existe: um teste confere a invariante a cada passo de uma batalha 60 × 60.
+2. A ordem dada a uma seleção vale para os grupos dela. Seleção que não é um grupo inteiro forma um grupo por classe com os
+   escolhidos, na ordem da lista; quem sobra continua no grupo antigo, com líder novo se for o caso. A mesma seleção de novo
+   conserva o grupo, o líder e as fileiras.
+3. Soldado que sai do quartel entra no grupo mais perto da mesma classe a até 5 tiles, ou abre o dele (`:2455-2487`;
+   `KM_Defaults.pas:395`). Com o bando sem fileira escolhida à mão, as colunas acompanham o tamanho (raiz de n para cima).
+4. Grupo sobrevive a salvar e carregar, à gravação e à rede: o hash do estado depois de carregar é o mesmo. Save anterior carrega:
+   os grupos nascem dos soldados que ele tem, por proximidade e classe, sempre do mesmo jeito.
+5. Clicar num soldado escolhe o bando dele; a caixa e o Shift continuam escolhendo homem a homem.
+
+#### K-COMBATE-PARAR-DIVIDIR-JUNTAR — as três ordens que faltavam ao bando
+**Aceite (escrito antes do código):**
+1. `HaltGroup`, `SplitGroup` e `LinkGroups` são comandos da sim, com recusa que diz o motivo (grupo inexistente, de outro lado, de
+   um homem só, classe diferente, em investida).
+2. **Parar:** marcha, ataque a unidade e ataque a prédio acabam, e a tropa se junta em formação onde o líder está (`:1466-1483`).
+3. **Dividir:** bando misto separa os tipos; bando de um tipo só vira dois, com diferença de no máximo um homem. Os dois ficam com a
+   ordem do original e a formação dele (`:1599-1784`). Líder em investida não divide.
+4. **Juntar:** só da mesma classe e do mesmo lado; quem entra vai para o fim da lista e segue a ordem do bando que o recebe
+   (`:1486-1529`).
+5. Botão e tecla para cada uma, na ajuda e no painel do bando. O roteiro aperta os três com o jogo andando.
+
+#### K-COMBATE-SOCORRO — quem está à toa no bando atacado acode
+**Aceite (escrito antes do código):**
+1. Quem luta com um homem do bando entra na memória dele (`:830-840`; quem chama é a luta, `actions/KM_UnitActionFight.pas:212`). De
+   tempo em tempo (5 passos do KaM, `:2270`, no `data/combat.json`) o bando olha a memória: os de corpo a corpo que não lutam vão ao
+   agressor; quem atira vira para os agressores ao alcance, atira e **não sai do lugar** (`:925-987`). Flecha de longe não puxa a
+   tropa: no KaM também não, e puxar daria ao adversário um jeito de desmanchar a formação.
+2. O bando esquece quem morreu, quem virou aliado e, em luta corpo a corpo, os atiradores e os bandos com que não luta
+   (`:843-922`). Esquecido o último, retoma a ordem que tinha.
+3. Teste: fila de seis atacada na ponta. Sem a regra, os cinco assistem; com ela, todos entram na luta. Atirador atacado de longe não
+   muda de tile. Ordem nova do jogador apaga a memória.
+
+#### K-COMBATE-PERSEGUICAO — caiu o alvo, o bando segue contra o bando dele
+**Aceite (escrito antes do código):**
+1. Ordem de ataque a uma unidade guarda o bando dela. Morto o alvo, o corpo a corpo passa ao membro vivo mais perto do líder, até o
+   bando inimigo acabar (`:1102-1113`). Quem atira para no alvo da ordem (`:1041-1046`).
+2. Acabado o bando inimigo, a tropa refaz a formação onde o líder está, virada para onde lutava, ou retoma a marcha interrompida.
+3. Alvo em fuga: a rota é refeita a cada passo do bando perto dele e mais espaçada longe (a cada distância/4, `:1083-1090`).
+4. A perseguição não revela nada: alvo fora da vista do lado encerra a ordem, como a ordem do jogador já exige.
+
+#### K-COMBATE-RECOMPOSICAO — baixas não deixam buraco na fileira
+**Aceite (escrito antes do código):**
+1. Morto um homem, os outros são redistribuídos pelos lugares da formação de modo que o maior caminho seja o menor possível, com
+   desempate fixo; morto o líder, assume o mais perto dele (`:791-826`, `:2071-2115`).
+2. Fora de luta, a fileira se refaz sozinha; em luta, ninguém larga o adversário por causa disso.
+3. Teste: em 200 formações sorteadas pelo RNG semeado, nenhuma dupla melhora trocando de lugar entre si, e o resultado independe da
+   ordem dos ids.
+
+#### K-IA-ATAQUE-EM-FORMACAO — o bando adversário chega em ordem, e não em fila
+**Aceite (escrito antes do código):**
+1. A IA manda grupos, pelas mesmas regras do jogador: corpo a corpo à frente, atiradores atrás e cavalaria pelo flanco. Os grupos se
+   juntam num ponto antes de avançar, e o ataque só parte com a frente reunida ou depois do prazo do dado.
+2. Teste: num ataque de fase, no passo em que o primeiro homem encosta, a frente chega junta (a maior distância entre eles é menor
+   que a de antes), todo atirador está atrás da linha de frente e a cavalaria está de lado.
+3. As três dificuldades partem da mesma situação: o resultado (baixas dos dois lados, passo do contato, prédios caídos) vai para
+   `test-output/`, e a força cresce do fácil ao difícil.
+
+#### K-COMBATE-INVESTIDA-POR-FILEIRAS — a segunda fileira parte depois da primeira
+**Aceite (escrito antes do código):**
+1. `data/combat.json` `stormAttack.atrasoPorFileira_segundos_base`, no grupo `combate`, convertido em passos no carregamento e
+   validado. A hipótese é a do KaM: 5 passos do jogo dele por fileira (`actions/KM_UnitActionStormAttack.pas:48`).
+2. A primeira fileira parte na hora; a fileira n espera n vezes o atraso, sem andar nem aceitar ordem. A fileira sai do lugar do homem
+   no bando.
+3. Teste: três fileiras, o passo da partida de cada uma; o mesmo hash ao repetir a gravação, ao carregar no meio e em duas pontas de
+   rede.
+
+#### K-COMBATE-FECHO-DA-BATALHA — as batalhas chegam ao fim e as pontas concordam
+**Aceite (escrito antes do código):**
+1. 20 × 20, 60 × 60 e 150 × 150, de tipos iguais e misturados, com ordem de ataque dos dois lados, chegam a um lado sem tropa ou sem
+   contato possível. Um teste conta, por bando, os passos com ordem viável e sem andar, golpear, atirar ou recarregar; mais de 200
+   seguidos é travamento, e a mensagem diz qual bando e por quê.
+2. Duas partidas de rede, com servidor de verdade e dois clientes, têm o mesmo hash nos mesmos passos, com ordens dos oito itens.
+3. Save de versão anterior carrega ou recebe recusa que diz o motivo. Cliente de versão diferente não entra na sala.
+4. As referências regravadas têm a diferença explicada no `PROGRESS.md`, e o antes e depois das batalhas está no `BALANCE_LOG.md`.
+5. Os percursos do piloto são refeitos com atirador, socorro e recomposição.
