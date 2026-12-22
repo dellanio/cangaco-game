@@ -20,11 +20,17 @@ export interface RotulosDaOrdem {
   readonly semInfantaria: string;
   readonly direcaoInvalida: string;
   readonly colunasInvalidas: string;
+  readonly semCaminho: string;
+  readonly umHomemSo: string;
+  readonly emInvestida: string;
+  readonly classeDiferente: string;
 }
 
 /** As ordens militares que a tela emite pelo botao direito e pela paz (C-IA-03b), e a
  *  investida do painel do grupo (C-COMBATE-01c), que a paz tambem recusa. */
-const ORDENS_MILITARES: ReadonlySet<string> = new Set(['MoveUnits', 'AttackUnit', 'AttackBuilding', 'StormAttack']);
+const ORDENS_MILITARES: ReadonlySet<string> = new Set([
+  'MoveUnits', 'AttackUnit', 'AttackBuilding', 'StormAttack', 'HaltGroup', 'SplitGroup', 'LinkGroups',
+]);
 
 /** C-COMBATE-01c — os motivos que a tela pode provocar pelos controles de formacao e pela
  *  investida, e a chave do texto em `theme-sertao.json` (`ordem`). */
@@ -32,6 +38,10 @@ const MOTIVOS_COM_TEXTO = {
   'sem-infantaria-corpo-a-corpo': 'semInfantaria',
   'direcao-invalida': 'direcaoInvalida',
   'colunas-invalidas': 'colunasInvalidas',
+  'sem-caminho': 'semCaminho',
+  'um-homem-so': 'umHomemSo',
+  'em-investida': 'emInvestida',
+  'classe-diferente': 'classeDiferente',
 } as const satisfies Readonly<Record<string, keyof RotulosDaOrdem>>;
 
 function chaveDoMotivo(e: GameEvent): keyof RotulosDaOrdem | null {

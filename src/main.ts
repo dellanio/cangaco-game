@@ -78,6 +78,7 @@ import { visualPremium } from './render/visual-premium-regra';
 import { montarContadorDePaz } from './ui/contador-de-paz';
 import { montarAvisoDeOrdem, recusaDaPaz } from './ui/aviso-de-ordem';
 import { ordemDeConversao, ordemDoBotaoDireito } from './ui/ordem-militar';
+import { bandoDoSoldado } from './ui/ordens-do-bando';
 import { direcaoDoArrasto } from './ui/formacao';
 import { criarEscaramuca } from './sim/cenario';
 import type { Command } from './sim/commands';
@@ -281,7 +282,7 @@ export function iniciarPartida(
         if (soldado !== undefined) {
           selecao.limpar();
           if (somar) selecaoMilitar.somar([soldado]);
-          else selecaoMilitar.definir([soldado]);
+          else selecaoMilitar.definir(bandoDoSoldado(sessao.estado, soldado));
           return;
         }
         if (!somar) selecaoMilitar.limpar();

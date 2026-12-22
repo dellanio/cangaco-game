@@ -66,6 +66,7 @@ import { modosDoTipo } from '../../ui/modo-do-predio';
 import { montarObjetivoDaFase } from '../../ui/objetivo-da-fase';
 import type { OpcoesDeSom } from '../../ui/opcoes-de-som';
 import { ordemDeConversao, ordemDoBotaoDireito } from '../../ui/ordem-militar';
+import { bandoDoSoldado } from '../../ui/ordens-do-bando';
 import { montarPainelGrupo } from '../../ui/painel-grupo';
 import { montarPainelPredio } from '../../ui/painel-predio';
 import { montarFaixaDePassos } from '../../ui/partida-guiada';
@@ -210,7 +211,7 @@ export function iniciarPartida(o: OpcoesDaPartida): void {
       const [soldado] = soldadosDoJogador(sobOPonto);
       if (soldado !== undefined) {
         selecao.limpar();
-        if (somar) selecaoMilitar.somar([soldado]); else selecaoMilitar.definir([soldado]);
+        if (somar) selecaoMilitar.somar([soldado]); else selecaoMilitar.definir(bandoDoSoldado(sessao.estado, soldado));
         return;
       }
       if (!somar) selecaoMilitar.limpar();

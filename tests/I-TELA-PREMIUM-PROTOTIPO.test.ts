@@ -2,7 +2,7 @@
 // da sombra e os retratos da barra da tropa. A tela (sombras desenhadas, gradacao, barra) fica no roteiro.
 import { describe, expect, it } from 'vitest';
 import { elipseDaSombra, fatorDaSombra, visualPremium } from '../src/render/visual-premium-regra';
-import { ACOES_ESPELHADAS, retratosDaSelecao } from '../src/ui/barra-da-tropa';
+import { ACOES_ESPELHADAS, retratosDaSelecao, retratosQueCabem } from '../src/ui/barra-da-tropa';
 import { gameData } from '../src/sim/data';
 import { hpMaximoDoTipo } from '../src/sim/vida';
 import type { GameState } from '../src/sim/state';
@@ -42,6 +42,15 @@ describe('I-TELA-PREMIUM-PROTOTIPO', () => {
     expect(elipseDaSombra({ x: 0, y: 50 }, 64, unidade).y).toBeLessThan(50);
   });
 
+  it('K-COMBATE-PARAR-DIVIDIR-JUNTAR: o retrato que nao cabe vira "+N", e nunca some calado', () => {
+    // 520 px dao oito lugares (56 de retrato, 8 de vao)
+    expect(retratosQueCabem(8, 520)).toBe(8);
+    expect(retratosQueCabem(9, 520)).toBe(7);
+    expect(retratosQueCabem(12, 5000)).toBe(12);
+    expect(retratosQueCabem(27, 5000)).toBe(12);
+    expect(retratosQueCabem(3, 0)).toBe(0);
+  });
+
   it('os retratos: um por soldado vivo da selecao, a vida em fracao do maximo, a imagem do parado do tipo', () => {
     const maximo = hpMaximoDoTipo('militia', gameData) ?? 1;
     const estado = {
@@ -62,6 +71,6 @@ describe('I-TELA-PREMIUM-PROTOTIPO', () => {
   });
 
   it('a barra so espelha comandos do painel do grupo', () => {
-    expect([...ACOES_ESPELHADAS]).toEqual(['alimentar', 'menos-colunas', 'mais-colunas', 'investida', 'converter']);
+    expect([...ACOES_ESPELHADAS]).toEqual(['alimentar', 'menos-colunas', 'mais-colunas', 'parar', 'dividir', 'juntar', 'investida', 'converter']);
   });
 });

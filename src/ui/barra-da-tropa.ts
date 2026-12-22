@@ -9,9 +9,18 @@ import type { SelecaoMilitar } from '../input/selecao-militar';
 import { nomeDaTropa } from './painel-grupo';
 
 /** Os comandos do painel do grupo que a barra espelha, na ordem em que aparecem. */
-export const ACOES_ESPELHADAS = ['alimentar', 'menos-colunas', 'mais-colunas', 'investida', 'converter'] as const;
-/** Quantos retratos cabem antes de a barra resumir em "+N". */
+export const ACOES_ESPELHADAS = ['alimentar', 'menos-colunas', 'mais-colunas', 'parar', 'dividir', 'juntar', 'investida', 'converter'] as const;
+/** O teto de retratos, com espaco de sobra. */
 const RETRATOS_NA_BARRA = 12;
+/** A largura de um retrato e o vao entre dois, em px (`.retrato` e `.retratos` em `estilo.css`). */
+const RETRATO_PX = 56;
+const VAO_PX = 8;
+
+/** Quantos retratos a barra mostra para `homens` soldados em `largura` px. O que nao couber vira "+N", que ocupa um lugar. */
+export function retratosQueCabem(homens: number, largura: number): number {
+  const lugares = Math.min(RETRATOS_NA_BARRA + 1, Math.max(1, Math.floor((largura + VAO_PX) / (RETRATO_PX + VAO_PX))));
+  return homens <= Math.min(lugares, RETRATOS_NA_BARRA) ? homens : Math.min(lugares - 1, RETRATOS_NA_BARRA);
+}
 
 export interface RetratoDoSoldado {
   readonly id: string;
@@ -65,6 +74,7 @@ export function montarBarraDaTropa(
     botao.dataset.espelha = acao;
     botao.addEventListener('click', () => {
       document.querySelector<HTMLButtonElement>(`#painel-grupo button[data-acao="${acao}"]`)?.click();
+      redesenhar();
     });
     if (acao === 'menos-colunas') formacao.append(botao, porFileira);
     else if (acao === 'mais-colunas') formacao.append(botao);
@@ -76,45 +86,57 @@ export function montarBarraDaTropa(
   document.body.append(raiz);
 
   let desenhado = '';
+  let ultimo: GameState | null = null;
+  // com o jogo pausado nao ha passo novo: quem muda a selecao, ou aperta um botao daqui, ve a barra mudar na hora
+  function redesenhar(): void { if (ultimo !== null) desenhar(ultimo); }
+  selecao.aoMudar(redesenhar);
+
+  function desenhar(estado: GameState): void {
+    const ids = soldados(selecao.ids);
+    raiz.hidden = ids.length === 0;
+    if (ids.length === 0) return;
+    const lista = retratosDaSelecao(estado, ids, dados, urls);
+    titulo.textContent = document.querySelector('#painel-grupo h2')?.textContent ?? '';
+    const cabem = retratosQueCabem(lista.length, retratos.clientWidth);
+    const assinatura = `${cabem}|${lista.map((r) => `${r.id}:${Math.round(r.vida * 20)}`).join(',')}`;
+    if (assinatura !== desenhado) {
+      desenhado = assinatura;
+      retratos.replaceChildren(...lista.slice(0, cabem).map((r) => {
+        const item = document.createElement('li');
+        item.className = 'retrato';
+        item.title = r.nome;
+        item.dataset.tipo = r.tipo;
+        if (r.imagem !== null) item.style.backgroundImage = `url('${r.imagem}')`;
+        const vida = document.createElement('i');
+        vida.className = 'vida';
+        vida.style.setProperty('--vida', String(r.vida));
+        item.append(vida);
+        return item;
+      }));
+      if (lista.length > cabem) {
+        const mais = document.createElement('li');
+        mais.className = 'retrato mais';
+        mais.textContent = `+${lista.length - cabem}`;
+        retratos.append(mais);
+      }
+    }
+    porFileira.textContent = document.querySelector('#painel-grupo [data-grupo="colunas"] span')?.textContent ?? '';
+    formacao.hidden = espelhos.every((e) => e.dataset.espelha?.endsWith('colunas') !== true || e.hidden);
+    // o espelho copia o texto e o estado do botao original a cada quadro: o painel do grupo continua o dono
+    for (const espelho of espelhos) {
+      const original = document.querySelector<HTMLButtonElement>(`#painel-grupo button[data-acao="${espelho.dataset.espelha ?? ''}"]`);
+      espelho.hidden = original === null || original.hidden;
+      espelho.disabled = original?.disabled ?? true;
+      espelho.textContent = original?.textContent ?? '';
+      espelho.title = original?.title ?? '';
+      espelho.classList.toggle('armado', original?.classList.contains('armado') ?? false);
+    }
+  }
+
   return {
     atualizar(estado) {
-      const ids = soldados(selecao.ids);
-      raiz.hidden = ids.length === 0;
-      if (ids.length === 0) return;
-      const lista = retratosDaSelecao(estado, ids, dados, urls);
-      titulo.textContent = document.querySelector('#painel-grupo h2')?.textContent ?? '';
-      const assinatura = lista.map((r) => `${r.id}:${Math.round(r.vida * 20)}`).join(',');
-      if (assinatura !== desenhado) {
-        desenhado = assinatura;
-        retratos.replaceChildren(...lista.slice(0, RETRATOS_NA_BARRA).map((r) => {
-          const item = document.createElement('li');
-          item.className = 'retrato';
-          item.title = r.nome;
-          item.dataset.tipo = r.tipo;
-          if (r.imagem !== null) item.style.backgroundImage = `url('${r.imagem}')`;
-          const vida = document.createElement('i');
-          vida.className = 'vida';
-          vida.style.setProperty('--vida', String(r.vida));
-          item.append(vida);
-          return item;
-        }));
-        if (lista.length > RETRATOS_NA_BARRA) {
-          const mais = document.createElement('li');
-          mais.className = 'retrato mais';
-          mais.textContent = `+${lista.length - RETRATOS_NA_BARRA}`;
-          retratos.append(mais);
-        }
-      }
-      porFileira.textContent = document.querySelector('#painel-grupo [data-grupo="colunas"] span')?.textContent ?? '';
-      formacao.hidden = espelhos.every((e) => e.dataset.espelha?.endsWith('colunas') !== true || e.hidden);
-      // o espelho copia o texto e o estado do botao original a cada quadro: o painel do grupo continua o dono
-      for (const espelho of espelhos) {
-        const original = document.querySelector<HTMLButtonElement>(`#painel-grupo button[data-acao="${espelho.dataset.espelha ?? ''}"]`);
-        espelho.hidden = original === null || original.hidden;
-        espelho.disabled = original?.disabled ?? true;
-        espelho.textContent = original?.textContent ?? '';
-        espelho.classList.toggle('armado', original?.classList.contains('armado') ?? false);
-      }
+      ultimo = estado;
+      desenhar(estado);
     },
   };
 }

@@ -888,6 +888,7 @@ body:not([data-corpo="distribuicao"]) #distribuicao { display: none; }
 #painel-grupo { display: flex; flex-direction: column; gap: 6px; padding: 4px; }
 #painel-grupo h2 { margin: 0; }
 #painel-grupo ul { margin: 0; padding-left: 16px; }
+#painel-grupo button:disabled { cursor: not-allowed; opacity: 0.55; background-image: var(--hachura); box-shadow: none; }
 #painel-grupo [data-grupo="ninguem-com-fome"] { color: var(--terra-queimada); font-weight: bold; }
 #painel-grupo [data-grupo="colunas"] { display: flex; align-items: center; gap: 8px; margin: 0; }
 
@@ -1299,7 +1300,14 @@ body.premium #barra-da-tropa .retrato .vida::after {
   content: ''; position: absolute; inset: 0; right: calc((1 - var(--vida, 1)) * 100%); border-radius: 2px;
   background: linear-gradient(90deg, #5fbf5a, #9be36d);
 }
-body.premium #barra-da-tropa .comandos { display: grid; grid-template-columns: repeat(3, 96px); gap: 6px; }
+/* duas linhas de quatro, cada ordem no lugar dela: esconder a Investida ou o Converter nao empurra as outras */
+body.premium #barra-da-tropa .comandos { display: grid; grid-template-columns: repeat(4, 84px); grid-auto-rows: 38px; gap: 6px; }
+body.premium #barra-da-tropa .comandos [data-espelha="alimentar"] { grid-area: 1 / 1; }
+body.premium #barra-da-tropa .comandos [data-espelha="investida"] { grid-area: 1 / 4; }
+body.premium #barra-da-tropa .comandos [data-espelha="parar"] { grid-area: 2 / 1; }
+body.premium #barra-da-tropa .comandos [data-espelha="dividir"] { grid-area: 2 / 2; }
+body.premium #barra-da-tropa .comandos [data-espelha="juntar"] { grid-area: 2 / 3; }
+body.premium #barra-da-tropa .comandos [data-espelha="converter"] { grid-area: 2 / 4; }
 body.premium #barra-da-tropa .comandos button {
   min-height: 38px; padding: 4px 6px; border: 1px solid #6b5232; border-radius: 3px; cursor: pointer;
   background: linear-gradient(180deg, #3a2a1a, #21170e); color: #ecd9b0; font: 12px/1.1 var(--fonte-display);
@@ -1310,7 +1318,7 @@ body.premium #barra-da-tropa .comandos button:disabled { opacity: 0.45; cursor: 
 body.premium #barra-da-tropa .comandos button.armado { border-color: #d64b3f; color: #ffd2c8; }
 body.premium #barra-da-tropa .comandos button[hidden] { display: none; }
 body.premium #barra-da-tropa .comandos .formacao {
-  display: grid; grid-template-columns: 30px 1fr 30px; align-items: center; gap: 4px; grid-column: span 2;
+  display: grid; grid-template-columns: 30px 1fr 30px; align-items: center; gap: 4px; grid-area: 1 / 2 / 2 / 4;
   color: #ecd9b0; font: 12px/1.1 var(--fonte-display); text-align: center;
 }
 body.premium #barra-da-tropa .comandos .formacao[hidden] { display: none; }

@@ -5,7 +5,7 @@
 //
 // Mostra quantos de cada tipo, a condicao do grupo (a do mais faminto, a `GetCondition`
 // do KaM) e quantos esperam comida, e tem UM botao: Alimentar, que envia `FeedUnits`.
-// Halt, Split e Link nao entram (plano §4).
+// K-COMBATE-PARAR-DIVIDIR-JUNTAR: Parar, Dividir e Juntar entram aqui, com as teclas de `input/teclas-da-tropa.ts`.
 //
 // C-COMBATE-01c (plano em docs/planos/2026-09-29-C-COMBATE-01c-controles-de-formacao.md): a
 // linha "− N por fileira +", que refaz a formacao no lugar e guarda N para a proxima marcha,
@@ -23,6 +23,8 @@ import type { ResumoDoGrupo } from '../sim/selectors';
 import type { SelecaoMilitar } from '../input/selecao-militar';
 import { colunasAjustadas, colunasAtuais, ordemDeFormacao, podeCarregar, quemAceitaOrdem } from './formacao';
 import { padresDoGrupo } from './ordem-militar';
+import { colunasDoBando, ordensDeDividir, ordensDeJuntar, ordensDeParar, restoDaDivisao } from './ordens-do-bando';
+import { ligarTeclasDaTropa } from '../input/teclas-da-tropa';
 import temaSertao from '../../data/theme-sertao.json';
 
 type TemaDeTropa = Readonly<Record<string, { readonly nome: string } | undefined>>;
@@ -120,7 +122,18 @@ export function montarPainelGrupo(
   converter.dataset.acao = 'converter';
   converter.textContent = rotulos.converter;
   converter.hidden = true;
-  raiz.append(titulo, lista, condicao, esperando, alimentar, ninguem, linhaDeColunas, investida, converter);
+  // K-COMBATE-PARAR-DIVIDIR-JUNTAR — o botao apagado diz por que no `title`
+  const botaoDeBando = (acao: 'parar' | 'dividir' | 'juntar'): HTMLButtonElement => {
+    const botao = document.createElement('button');
+    botao.type = 'button';
+    botao.dataset.acao = acao;
+    botao.textContent = rotulos[acao];
+    return botao;
+  };
+  const parar = botaoDeBando('parar');
+  const dividir = botaoDeBando('dividir');
+  const juntar = botaoDeBando('juntar');
+  raiz.append(titulo, lista, condicao, esperando, alimentar, ninguem, linhaDeColunas, parar, dividir, juntar, investida, converter);
   let mirando = false;
   function armar(sim: boolean): void {
     mirando = sim;
@@ -138,12 +151,33 @@ export function montarPainelGrupo(
 
   let ultimo: GameState | null = null;
   let colunasGuardadas: number | null = null;
+  // os bandos que acabaram de ser mandados dividir: no passo em que a divisao aparece, a mao fica com eles
+  let dividindo: { readonly bandos: readonly string[]; readonly homens: number } | null = null;
+
+  const mandar = (ordens: (estado: GameState, ids: readonly string[], d: GameData) => Command[]): Command[] => {
+    if (ultimo === null) return [];
+    const comandos = ordens(ultimo, soldados(selecao.ids), dados);
+    for (const comando of comandos) enviar(comando);
+    return comandos;
+  };
+  const ordensDoBando = {
+    parar: () => { mandar(ordensDeParar); },
+    juntar: () => { mandar(ordensDeJuntar); },
+    dividir: () => {
+      const bandos = mandar(ordensDeDividir).flatMap((c) => (c.type === 'SplitGroup' ? [c.grupo] : []));
+      if (bandos.length > 0) dividindo = { bandos, homens: soldados(selecao.ids).length };
+    },
+  };
+  parar.addEventListener('click', ordensDoBando.parar);
+  dividir.addEventListener('click', ordensDoBando.dividir);
+  juntar.addEventListener('click', ordensDoBando.juntar);
+  ligarTeclasDaTropa(ordensDoBando, window);
 
   function mudarColunas(delta: number): void {
     if (ultimo === null) return;
     const grupo = quemAceitaOrdem(ultimo, soldados(selecao.ids), dados);
     if (grupo.length === 0) return;
-    colunasGuardadas = colunasAjustadas(colunasGuardadas, delta, grupo.length, dados);
+    colunasGuardadas = colunasAjustadas(colunasGuardadas ?? colunasDoBando(ultimo, grupo, dados), delta, grupo.length, dados);
     const comando = ordemDeFormacao(ultimo, grupo, colunasGuardadas, dados);
     if (comando !== null) enviar(comando);
     desenhar(ultimo);
@@ -170,8 +204,17 @@ export function montarPainelGrupo(
     ninguem.hidden = true;
     armar(false);
     colunasGuardadas = null;
+    dividindo = null;
     if (ultimo !== null) desenhar(ultimo);
   });
+
+  function acompanharADivisao(estado: GameState): void {
+    if (dividindo === null) return;
+    const ficam = restoDaDivisao(estado, dividindo.bandos);
+    if (ficam.length === 0 || ficam.length >= dividindo.homens) return;
+    dividindo = null;
+    selecao.definir(ficam);
+  }
 
   function desenhar(estado: GameState): void {
     const texto = textoDoGrupo(resumoDoGrupo(estado, soldados(selecao.ids)));
@@ -193,11 +236,20 @@ export function montarPainelGrupo(
     const grupo = soldados(selecao.ids);
     // o numero conta o grupo todo (quem carrega volta a ele); o +/− so vale com quem aceita ordem
     const n = grupo.length;
-    const textoDasColunas = rotulos.colunas.replace('{n}', String(n === 0 ? 0 : colunasAtuais(colunasGuardadas, n, dados)));
+    const textoDasColunas = rotulos.colunas.replace('{n}', String(n === 0 ? 0 : colunasAtuais(colunasGuardadas ?? colunasDoBando(estado, grupo, dados), n, dados)));
     if (textoDeColunas.textContent !== textoDasColunas) textoDeColunas.textContent = textoDasColunas;
     const semOrdem = quemAceitaOrdem(estado, grupo, dados).length === 0;
     if (menos.disabled !== semOrdem) menos.disabled = semOrdem;
     if (mais.disabled !== semOrdem) mais.disabled = semOrdem;
+    for (const [botao, ordens, motivo] of [
+      [parar, ordensDeParar, ''], [dividir, ordensDeDividir, rotulos.dividirNao], [juntar, ordensDeJuntar, rotulos.juntarNao],
+    ] as const) {
+      const apagado = ordens(estado, grupo, dados).length === 0;
+      if (botao.disabled !== apagado) {
+        botao.disabled = apagado;
+        botao.title = apagado ? motivo : '';
+      }
+    }
     // I-COMBATE-PADRE-SEM-INVESTIDA: a Investida so aparece com quem investe; o Converter, com padre
     const semCarga = !podeCarregar(estado, grupo, dados);
     if (investida.hidden !== semCarga) investida.hidden = semCarga;
@@ -209,6 +261,7 @@ export function montarPainelGrupo(
   return {
     atualizar(estado) {
       ultimo = estado;
+      acompanharADivisao(estado);
       desenhar(estado);
     },
     colunas() {

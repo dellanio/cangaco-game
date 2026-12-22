@@ -3094,4 +3094,17 @@ com upstream em `origin/3d/claude-igreja`; portão de envio ligado neste reposit
     (`tests/J-ENTREGA-SERVIDOR-DE-SALA-servidor.test.ts`).
   - **Achado, medido e não mexido:** a ordem da lista de unidades dá vantagem a um dos lados em batalhas iguais. Já era assim antes do
     bloco, e está no `BALANCE_LOG.md` com os números.
-  - **Falta neste item:** refazer os percursos do piloto pela tela, com atirador, socorro e recomposição.
+  - **Percursos do piloto refeitos pela tela:** `K-ARTE-PILOTO-PERCURSOS` passou inteiro depois do bloco (código 0, os mesmos gestos), e o
+    roteiro novo do item seguinte cobre atirador, socorro e recomposição.
+- **A tela do bando (K-COMBATE-ATIRAR-POR-ORDEM, -GRUPO-PERMANENTE e -PARAR-DIVIDIR-JUNTAR) — concluída nas três páginas.**
+  - O clique num soldado escolhe o bando dele; Shift e a caixa continuam homem a homem. O botão direito num inimigo é uma ordem só para a
+    tropa inteira, e quem atira para no alcance. Parar (Q), Dividir (X) e Juntar (J) estão no painel, na barra da tropa e nas teclas. Depois
+    de dividir, a mão fica com uma das metades. Botão apagado diz por quê ao passar o mouse.
+  - **Três defeitos achados pelo roteiro e corrigidos:** com o jogo pausado a barra da tropa só aparecia no passo seguinte; a barra cortava os
+    retratos que não cabiam sem avisar (agora mostra "+N"); no painel do grupo o botão apagado parecia o aceso.
+  - **Verificado:** `npm run shot -- K-COMBATE-BANDO-NA-TELA`, código 0, com mouse e teclado na página do sertão: seis atiradores mandados de
+    fora do alcance pararam entre 3 e 12 tiles e atiraram; atacado um cabra, os seis do bando acudiram 2 passos depois do primeiro golpe, sem
+    ordem; com uma baixa, os cinco voltaram à fileira olhando para o mesmo lado. As cinco capturas foram abertas. A ameaça foi mandada pelo
+    roteiro, com a própria regra, porque o recorte não tem IA. `C-TELA-04`, `C-COMBATE-01c` e os dois da barra premium, código 0.
+  - **Limite da prova:** o roteiro roda em desenho por software, e os tempos de resposta dele (perto de 400 ms, sempre no primeiro quadro)
+    não valem como medida. A medida nas placas é do bloco B8.

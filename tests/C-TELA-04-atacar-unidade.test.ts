@@ -50,7 +50,7 @@ describe('C-TELA-04 — atacar unidade pelo mouse', () => {
     expect(sobreOMeu.marcarDestino).toEqual(tileDo(meu));
   });
 
-  it('grupo com arqueiro: a sim ja aceita a ordem com todos (K-COMBATE-ATIRAR-POR-ORDEM); a tela ainda o manda marchar', () => {
+  it('grupo com arqueiro: uma ordem so, a sim a aceita, e o arqueiro nao recebe marcha (K-COMBATE-ATIRAR-POR-ORDEM)', () => {
     const lider = s0.unidades.porId[tropa[0] as string] as Unidade;
     // no tile de um cabra que sai: assim ha caminho ate o inimigo
     const arqueiro: Unidade = { ...lider, id: 'arq1', tipo: 'bowman' };
@@ -62,11 +62,8 @@ describe('C-TELA-04 — atacar unidade pelo mouse', () => {
     };
     const grupo = [...tropa.filter((id) => id !== lider.id), 'arq1'];
     const ordem = ordemDoBotaoDireito(comArqueiro, gameData, LADO_DO_JOGADOR, grupo, tileDo(inimigo), [inimigo.id]);
-    expect(ordem.comandos).toEqual([
-      { type: 'AttackUnit', unidades: grupo.filter((id) => id !== 'arq1'), alvo: inimigo.id },
-      { type: 'MoveUnits', unidades: ['arq1'], destino: tileDo(inimigo) },
-    ]);
-    const s1 = step(comArqueiro, [{ type: 'AttackUnit', unidades: grupo, alvo: inimigo.id }], gameData);
+    expect(ordem).toEqual({ comandos: [{ type: 'AttackUnit', unidades: grupo, alvo: inimigo.id }], marcarDestino: null });
+    const s1 = step(comArqueiro, ordem.comandos, gameData);
     expect(s1.events.filter((e) => e.type === 'command-rejected')).toEqual([]);
   });
 

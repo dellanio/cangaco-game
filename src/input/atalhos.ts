@@ -56,6 +56,10 @@ export const ATALHOS: readonly AtalhoDeTeclado[] = [
   { id: 'pausa', grupo: 'tempo', teclas: ['p'], semModificadores: true },
   { id: 'acelerar', grupo: 'tempo', teclas: ['+', '='], semModificadores: true },
   { id: 'desacelerar', grupo: 'tempo', teclas: ['-'], semModificadores: true },
+  // K-COMBATE-PARAR-DIVIDIR-JUNTAR: as ordens do bando na mao (`input/teclas-da-tropa.ts`)
+  { id: 'parar-tropa', grupo: 'tropa', teclas: ['q'], semModificadores: true },
+  { id: 'dividir-tropa', grupo: 'tropa', teclas: ['x'], semModificadores: true },
+  { id: 'juntar-tropa', grupo: 'tropa', teclas: ['j'], semModificadores: true },
   // F-D2. Uma entrada para as oito teclas, e nao oito: para o jogador `WASD` e
   // sinonimo da seta (decisao do operador, turno H), e a tela de ajuda mostra
   // uma linha so. Qual das oito vira qual direcao e de `input/navegacao.ts`,

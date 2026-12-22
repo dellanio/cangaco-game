@@ -11,6 +11,7 @@ import { describe, expect, it } from 'vitest';
 import { ATALHOS, GESTOS, casa, atalhoDeId } from '../src/input/atalhos';
 import { ligarTeclado, type AjudaParaTeclado } from '../src/input/teclado';
 import { ligarTeclasDoTempo, type ControleDoTempo } from '../src/input/teclas-do-tempo';
+import { ligarTeclasDaTropa } from '../src/input/teclas-da-tropa';
 import { ligarNavegacao } from '../src/input/navegacao';
 import { gameData } from '../src/sim/data';
 import { criarFerramenta } from '../src/input/ferramenta';
@@ -48,6 +49,7 @@ function bancada(): { alvo: EventTarget; feitos: string[]; observar(): void } {
 
   ligarTeclado(ferramenta, alvo, selecao, ajuda);
   ligarTeclasDoTempo(controle, alvo);
+  ligarTeclasDaTropa({ parar: () => feitos.push('tropa:parar'), dividir: () => feitos.push('tropa:dividir'), juntar: () => feitos.push('tropa:juntar') }, alvo);
   // F-D2: o terceiro ouvinte. A navegacao nao tem callback — ela guarda estado
   // e e PERGUNTADA pelo quadro da cena. Entao a bancada pergunta tambem, e e
   // `observar()` que traduz o estado dela para a mesma lista dos outros dois.
@@ -89,6 +91,9 @@ describe('F-D1 — o inventario nao declara tecla que nao existe', () => {
       pausa: 'tempo:pausa',
       acelerar: 'tempo:acelerar',
       desacelerar: 'tempo:desacelerar',
+      'parar-tropa': 'tropa:parar',
+      'dividir-tropa': 'tropa:dividir',
+      'juntar-tropa': 'tropa:juntar',
       'camera-mover': 'camera:mover',
       'camera-arrastar': 'camera:arrastar',
     };

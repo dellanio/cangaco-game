@@ -2,9 +2,8 @@
  * C-TELA-04 — o que o botao direito de mao vazia MANDA, com a tropa na mao (GDD §2.1).
  * Puro: le o estado, devolve comandos; quem envia e o `main.ts`. A ordem de decisao:
  *
- *  1. unidade INIMIGA com HP sob o ponteiro (militar ou mercenario): os de corpo a corpo
- *     recebem `AttackUnit`. O arqueiro a sim recusa no `AttackUnit` (e recusaria o grupo
- *     INTEIRO), entao ele segue como antes desta feature: marcha ate o tile do alvo;
+ *  1. unidade INIMIGA com HP sob o ponteiro (militar ou mercenario): `AttackUnit` com a tropa
+ *     toda. Quem atira para no alcance e vira (K-COMBATE-ATIRAR-POR-ORDEM); o padre converte;
  *  2. predio de outro lado no tile: `AttackBuilding` (F26b);
  *  3. o resto: `MoveUnits` ao tile.
  *
@@ -22,7 +21,6 @@ import { tileAndavel } from '../sim/pathfinding';
 import { tilesDaPorta } from '../sim/estradas';
 import { predioClicavel } from '../render/nevoa';
 import { hpMaximoDoTipo } from '../sim/vida';
-import { ehADistancia } from '../sim/combate';
 import { quemAceitaOrdem } from './formacao';
 
 /** C-COMBATE-01c — os campos de formacao que a tela manda na marcha; ausente, os da sim. */
@@ -77,12 +75,10 @@ export function ordemDoBotaoDireito(
     const tipo = (id: string): string => estado.unidades.porId[id]?.tipo ?? '';
     // I-COMBATE-CONVERTER: o padre nao ataca; o clique no inimigo e a ordem de converter
     const padres = grupo.filter((id) => tipo(id) === ID_DO_PADRE);
-    const corpoACorpo = grupo.filter((id) => !ehADistancia(tipo(id), dados) && tipo(id) !== ID_DO_PADRE);
-    const aDistancia = grupo.filter((id) => ehADistancia(tipo(id), dados));
+    const tropa = grupo.filter((id) => tipo(id) !== ID_DO_PADRE);
     const comandos: Command[] = padres.map((padre) => ({ type: 'ConvertUnit', padre, alvo }));
-    if (corpoACorpo.length > 0) comandos.push({ type: 'AttackUnit', unidades: corpoACorpo, alvo });
-    if (aDistancia.length > 0) comandos.push({ type: 'MoveUnits', unidades: aDistancia, destino });
-    return { comandos, marcarDestino: aDistancia.length > 0 ? destino : null };
+    if (tropa.length > 0) comandos.push({ type: 'AttackUnit', unidades: tropa, alvo });
+    return { comandos, marcarDestino: null };
   }
 
   // F-TELA-NEVOA: o predio inimigo fora da vista nao e alvo — o clique no tile dele e marcha ate la
