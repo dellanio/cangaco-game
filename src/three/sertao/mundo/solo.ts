@@ -1,6 +1,7 @@
 // O que a vila faz com o chao: rua, rocado, terreiro batido e desgaste, num desenho fino (8 pontos por celula) que o
 // shader do solo le. So a vizinhanca do que mudou e refeita.
 import { DataTexture, LinearFilter, RGBAFormat, UnsignedByteType } from 'three';
+import { lotesQueMudaram, Retalhos } from '../materia/retalho';
 import { suave } from './distancia';
 
 export const PONTOS = 8;
@@ -42,11 +43,14 @@ export function distanciaDaRua(tem: (gx: number, gz: number) => boolean, x: numb
 export interface Solo {
   /** R rua, G rocado, B terreiro, A canteiro de obra. 0,5 e a beira. */
   readonly textura: DataTexture;
-  ruas(chaves: Readonly<Record<string, true>>): void;
-  rocados(celulas: ReadonlySet<string>): void;
+  /** Devolve as celulas em que a rua mudou. */
+  ruas(chaves: Readonly<Record<string, true>>): ReadonlySet<string>;
+  rocados(celulas: ReadonlySet<string>): ReadonlySet<string>;
   terreiros(prontos: readonly Lote[], obras: readonly Lote[]): void;
   /** Quanto de rua, rocado ou terreiro ha no ponto, de 0 a 1: onde o capim nao nasce. */
   ocupado(x: number, z: number): number;
+  /** Pontos da textura a espera de subir. So para teste. */
+  readonly pendente: number;
   descartar(): void;
 }
 
@@ -55,10 +59,11 @@ export function criarSolo(largura: number, altura: number): Solo {
   const dados = new Uint8Array(w * h * 4);
   const textura = new DataTexture(dados, w, h, RGBAFormat, UnsignedByteType);
   textura.magFilter = textura.minFilter = LinearFilter;
-  textura.needsUpdate = true;
+  const retalhos = new Retalhos(textura, 4);
   let ruasLidas: Readonly<Record<string, true>> = {};
   let rocadosLidos: ReadonlySet<string> = new Set();
-  let assinatura = '';
+  let lidosProntos: readonly Lote[] = [];
+  let lidasObras: readonly Lote[] = [];
 
   function refazer(canal: number, mudou: ReadonlySet<string>, tem: (gx: number, gz: number) => boolean, meia: number): void {
     const celulas = new Set<number>();
@@ -71,13 +76,13 @@ export function criarSolo(largura: number, altura: number): Solo {
     }
     for (const c of celulas) {
       const gx = c % largura; const gz = (c - gx) / largura;
+      retalhos.subir(gx * PONTOS, gz * PONTOS, (gx + 1) * PONTOS, (gz + 1) * PONTOS);
       for (let j = 0; j < PONTOS; j += 1) for (let i = 0; i < PONTOS; i += 1) {
         const x = gx + (i + 0.5) / PONTOS; const z = gz + (j + 0.5) / PONTOS;
         const d = canal === 0 ? distanciaDaRua(tem, x, z) - meia : foraDaMancha(tem, x, z) - meia;
         dados[((gz * PONTOS + j) * w + gx * PONTOS + i) * 4 + canal] = 255 * Math.min(1, Math.max(0, 0.5 - d / BEIRA));
       }
     }
-    if (celulas.size > 0) textura.needsUpdate = true;
   }
   /** Distancia ate a celula marcada mais perto, como quadrado cheio; negativa dentro, longe da beira. */
   function foraDaMancha(tem: (gx: number, gz: number) => boolean, x: number, z: number): number {
@@ -95,48 +100,53 @@ export function criarSolo(largura: number, altura: number): Solo {
   return {
     textura,
     ruas(chaves) {
-      if (chaves === ruasLidas) return;
       const mudou = new Set<string>();
+      if (chaves === ruasLidas) return mudou;
       diferenca(Object.keys(chaves), (k) => k in ruasLidas, mudou);
       diferenca(Object.keys(ruasLidas), (k) => k in chaves, mudou);
       ruasLidas = chaves;
       refazer(0, mudou, (gx, gz) => `${gx},${gz}` in chaves, MEIA_RUA);
+      return mudou;
     },
     rocados(celulas) {
       const mudou = new Set<string>();
       diferenca(celulas, (k) => rocadosLidos.has(k), mudou);
       diferenca(rocadosLidos, (k) => celulas.has(k), mudou);
-      if (mudou.size === 0) return;
+      if (mudou.size === 0) return mudou;
       rocadosLidos = new Set(celulas);
       refazer(1, mudou, (gx, gz) => rocadosLidos.has(`${gx},${gz}`), -0.04);
+      return mudou;
     },
     terreiros(prontos, obras) {
-      const nova = JSON.stringify([prontos, obras]);
-      if (nova === assinatura) return;
-      assinatura = nova;
-      for (let i = 0; i < dados.length; i += 4) { dados[i + 2] = 0; dados[i + 3] = 0; }
-      const pintar = (l: Lote, canal: number): void => {
-        const folga = 1.1;
-        const x0 = Math.max(0, Math.floor((l.x0 - folga) * PONTOS)); const x1 = Math.min(w, Math.ceil((l.x1 + folga) * PONTOS));
-        const z0 = Math.max(0, Math.floor((l.z0 - folga) * PONTOS)); const z1 = Math.min(h, Math.ceil((l.z1 + folga) * PONTOS));
-        for (let j = z0; j < z1; j += 1) for (let i = x0; i < x1; i += 1) {
-          const x = (i + 0.5) / PONTOS; const z = (j + 0.5) / PONTOS;
-          // o terreiro escorre para o sul, por onde a gente entra e sai
-          const d = Math.hypot(Math.max(l.x0 - x, 0, x - l.x1), Math.max(l.z0 - z, 0, (z - l.z1) * 0.62));
-          const v = 255 * (1 - suave(-0.15, 0.80, d));
-          const k = (j * w + i) * 4 + canal;
-          if (v > dados[k]!) dados[k] = v;
+      const mudaram = [...lotesQueMudaram(lidosProntos, prontos), ...lotesQueMudaram(lidasObras, obras)];
+      lidosProntos = [...prontos]; lidasObras = [...obras];
+      const folga = 1.1;
+      const cercar = (l: Lote): [number, number, number, number] => [
+        Math.max(0, Math.floor((l.x0 - folga) * PONTOS)), Math.max(0, Math.floor((l.z0 - folga) * PONTOS)),
+        Math.min(w, Math.ceil((l.x1 + folga) * PONTOS)), Math.min(h, Math.ceil((l.z1 + folga) * PONTOS))];
+      for (const m of mudaram) {
+        const [mx0, mz0, mx1, mz1] = cercar(m);
+        for (let j = mz0; j < mz1; j += 1) for (let i = mx0; i < mx1; i += 1) { dados[(j * w + i) * 4 + 2] = 0; dados[(j * w + i) * 4 + 3] = 0; }
+        for (const [lista, canal] of [[prontos, 2], [obras, 3]] as const) for (const l of lista) {
+          const [x0, z0, x1, z1] = cercar(l);
+          for (let j = Math.max(z0, mz0); j < Math.min(z1, mz1); j += 1) for (let i = Math.max(x0, mx0); i < Math.min(x1, mx1); i += 1) {
+            const x = (i + 0.5) / PONTOS; const z = (j + 0.5) / PONTOS;
+            // o terreiro escorre para o sul, por onde a gente entra e sai
+            const d = Math.hypot(Math.max(l.x0 - x, 0, x - l.x1), Math.max(l.z0 - z, 0, (z - l.z1) * 0.62));
+            const v = 255 * (1 - suave(-0.15, 0.80, d));
+            const k = (j * w + i) * 4 + canal;
+            if (v > dados[k]!) dados[k] = v;
+          }
         }
-      };
-      for (const l of prontos) pintar(l, 2);
-      for (const l of obras) pintar(l, 3);
-      textura.needsUpdate = true;
+        retalhos.subir(mx0, mz0, mx1, mz1);
+      }
     },
     ocupado(x, z) {
       const i = Math.min(w - 1, Math.max(0, Math.floor(x * PONTOS))); const j = Math.min(h - 1, Math.max(0, Math.floor(z * PONTOS)));
       const k = (j * w + i) * 4;
       return Math.max(dados[k]!, dados[k + 1]!, dados[k + 2]!, dados[k + 3]!) / 255;
     },
+    get pendente() { return retalhos.pendente; },
     descartar() { textura.dispose(); },
   };
 }

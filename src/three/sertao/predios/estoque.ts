@@ -1,20 +1,17 @@
 // O estoque a vista: cada predio mostra na frente o que tem e o que produziu, e a obra mostra a tabua e a pedra que ja chegaram.
 // Quem escolhe o que aparece e `src/render/pilhas.ts` (regra pura, a mesma da tela antiga); aqui so se empilha.
-import type { Scene } from 'three';
 import { materialNaObra, mercadoriasDoEstoque, TETO_DA_PILHA } from '../../../render/pilhas';
 import { gameData } from '../../../sim/data';
 import { custoDoPredio } from '../../../sim/obra';
 import { ID_DA_BODEGA, ID_DO_ARMAZEM } from '../../../sim/state';
 import type { GameState, Predio } from '../../../sim/state';
 import type { Acervo } from '../acervo';
-import type { Ambiente } from '../materia/ambiente';
 import type { Ancora } from '../materia/glb';
-import { LoteDePeca } from '../materia/lote-de-peca';
+import type { FamiliaDePecas } from '../materia/familia-de-pecas';
 import type { Alturas } from '../mundo/alturas';
 import { acasoDe } from '../gente/corpo';
 import type { PredioNaTela } from './camada';
 
-const TETO = 260;
 /** Largura que uma pilha pode ocupar diante da casa, em celulas. */
 const LARGO_DA_PILHA = 0.36;
 const BICHOS: ReadonlySet<string> = new Set(['pigs', 'horses']);
@@ -77,11 +74,11 @@ export interface Estoque {
   descartar(): void;
 }
 
-export function criarEstoque(cena: Scene, a: Ambiente, acervo: Acervo, alturas: Alturas): Estoque {
-  const lotes = new Map<string, LoteDePeca>();
+export function criarEstoque(familia: FamiliaDePecas, acervo: Acervo, alturas: Alturas): Estoque {
+  const pecas = new Map<string, number>();
   const medidas = new Map<string, { readonly largo: number; readonly fundo: number; readonly alto: number }>();
   for (const [id, m] of acervo.mercadorias) {
-    lotes.set(id, new LoteDePeca(cena, a, m, TETO, false));
+    pecas.set(id, familia.indice(id));
     const g = m.niveis[0]!;
     g.computeBoundingBox();
     const b = g.boundingBox!;
@@ -94,13 +91,13 @@ export function criarEstoque(cena: Scene, a: Ambiente, acervo: Acervo, alturas: 
   let sujo = true;
   let nivel = -1;
   function encher(): void {
-    for (const l of lotes.values()) l.limpar();
+    for (const i of pecas.values()) familia.limpar(i);
     chao.length = 0;
     for (const { v, pilhas } of lista) {
       const ancoras = acervo.predios.get(v.tipo)?.ancoras ?? {};
       for (const p of pilhas) {
-        const lote = lotes.get(p.mercadoria); const m = medidas.get(p.mercadoria);
-        if (lote === undefined || m === undefined) continue;
+        const peca = pecas.get(p.mercadoria); const m = medidas.get(p.mercadoria);
+        if (peca === undefined || m === undefined) continue;
         const c = ancoras[p.onde] ?? pontoPadrao(p.onde, v.lote.x1 - v.lote.x0, v.lote.z1 - v.lote.z0);
         const x = v.cx + c.x; const z = v.cz + c.z;
         const y = alturas.em(v.cx, v.cz) + c.y;
@@ -114,11 +111,10 @@ export function criarEstoque(cena: Scene, a: Ambiente, acervo: Acervo, alturas: 
           const nesta = Math.min(porFileira, n - camada * porFileira);
           const u = (i % porFileira) - (nesta - 1) / 2;
           const s = acasoDe(`${v.id}${p.onde}${i}`);
-          lote.por(x + u * m.largo * t * 1.04, y + (bicho ? 0 : camada * m.alto * t * 0.88), z + (s - 0.5) * 0.05, bicho ? 0.2 : (s - 0.5) * 0.3, 1, 0, 0, t, 1, 1, 1, 0);
+          familia.por(peca, x + u * m.largo * t * 1.04, y + (bicho ? 0 : camada * m.alto * t * 0.88), z + (s - 0.5) * 0.05, bicho ? 0.2 : (s - 0.5) * 0.3, 1, 0, 0, t, 1, 1, 1, 0);
         }
       }
     }
-    for (const l of lotes.values()) l.enviar();
   }
   return {
     chao,
@@ -139,10 +135,10 @@ export function criarEstoque(cena: Scene, a: Ambiente, acervo: Acervo, alturas: 
     },
     desenhar(px) {
       const n = px >= 96 ? 0 : px >= 40 ? 1 : 2;
-      if (n !== nivel) { nivel = n; for (const l of lotes.values()) l.usar(n); sujo = true; }
+      if (n !== nivel) { nivel = n; for (const i of pecas.values()) familia.usar(i, n); sujo = true; }
       if (sujo) { sujo = false; encher(); }
     },
     reiniciar() { memoria.clear(); lista = []; chave = ''; sujo = true; },
-    descartar() { for (const l of lotes.values()) l.descartar(); lotes.clear(); },
+    descartar() { lista = []; },
   };
 }

@@ -12,11 +12,14 @@ import type { VisaoLocal } from '../ponte/visao-local';
 import { andar, cair, nascer } from './corpo';
 import type { Corpo } from './corpo';
 import { gestoDaUnidade } from './gesto';
-import { LoteDeGente } from './lote-de-gente';
+import { FamiliaDeGente } from './familia-de-gente';
+import { retanguloVisto } from '../visao/camera';
 
-const TETO = 700;
-const TETO_DA_CARGA = 200;
+/** O osso das costas, onde a carga vai presa. */
 const CARGA = 17;
+/** Folga da vista, em celulas, e o degrau em que ela anda: a tropa e reenchida quando a camera cruza um degrau. */
+const FOLGA = 3;
+const DEGRAU = 4;
 export const MILITARES: ReadonlySet<string> = new Set([...gameData.unidades.militares.tipos, ...gameData.unidades.mercenarios.tipos].map((t) => t.id));
 const HZ = gameData.tempo.tickHz;
 
@@ -25,6 +28,8 @@ export interface CamadaDeGente {
   readonly vivos: ReadonlyMap<string, Corpo>;
   readonly mortos: readonly { readonly corpo: Corpo; idade: number }[];
   readonly semModelo: ReadonlySet<string>;
+  /** Quantas fatias cada lote mandou por ultimo: corpos e cargas. So para diagnostico. */
+  readonly fatias: readonly FamiliaDeGente['fatias'][];
   sincronizar(antes: GameState | null, estado: GameState, visao: VisaoLocal): void;
   desenhar(q: Quadro): void;
   reiniciar(): void;
@@ -32,8 +37,8 @@ export interface CamadaDeGente {
 }
 
 export function criarCamadaDeGente(cena: Scene, a: Ambiente, acervo: Acervo, fracao: IUniform<number>): CamadaDeGente {
-  const lotes = new Map<string, LoteDeGente>();
-  const cargas = new Map<string, LoteDeGente>();
+  const corpos = new FamiliaDeGente(cena, a, fracao, acervo.gente, acervo.poses.pe);
+  const cargas = new FamiliaDeGente(cena, a, fracao, acervo.mercadorias, acervo.poses.pe, { osso: CARGA, escala: 1 });
   const vivos = new Map<string, Corpo>();
   const mortos: { corpo: Corpo; idade: number }[] = [];
   const semModelo = new Set<string>();
@@ -42,26 +47,9 @@ export function criarCamadaDeGente(cena: Scene, a: Ambiente, acervo: Acervo, fra
   let nivel = 0;
   let sujo = true;
 
-  const loteDe = (tipo: string): LoteDeGente | null => {
-    const pronto = lotes.get(tipo);
-    if (pronto !== undefined) return pronto;
-    const m = acervo.gente.get(tipo);
-    if (m === undefined) { semModelo.add(tipo); return null; }
-    const novo = new LoteDeGente(cena, a, fracao, m, acervo.poses[m.familia === 'montado' ? 'montado' : 'pe'], TETO);
-    novo.usar(nivel);
-    lotes.set(tipo, novo);
-    return novo;
-  };
-  const cargaDe = (id: string): LoteDeGente | null => {
-    const pronto = cargas.get(id);
-    if (pronto !== undefined) return pronto;
-    const m = acervo.mercadorias.get(id);
-    if (m === undefined) { semModelo.add(`carga:${id}`); return null; }
-    const novo = new LoteDeGente(cena, a, fracao, m, acervo.poses.pe, TETO_DA_CARGA, { osso: CARGA, escala: 1 });
-    novo.usar(nivel);
-    cargas.set(id, novo);
-    return novo;
-  };
+  /** O que a vista cobre, em degraus: fora disso ninguem vai para a placa. */
+  let [x0, z0, x1, z1] = [0, 0, 0, 0];
+  const aVista = (c: Corpo): boolean => c.x1 >= x0 && c.x1 <= x1 && c.z1 >= z0 && c.z1 <= z1;
   const clipesDe = (c: Corpo): Acervo['poses']['pe']['clipes'] => acervo.poses[c.familia].clipes;
 
   return {
@@ -103,17 +91,23 @@ export function criarCamadaDeGente(cena: Scene, a: Ambiente, acervo: Acervo, fra
     },
     desenhar(q) {
       const novo = nivelDeDetalhe(q.vista.pxPorCelula, nivel, DEGRAUS.pessoa);
-      if (novo !== nivel) { nivel = novo; for (const l of [...lotes.values(), ...cargas.values()]) l.usar(nivel); sujo = true; }
+      if (novo !== nivel) { nivel = novo; corpos.usar(nivel); cargas.usar(nivel); sujo = true; }
+      const r = retanguloVisto(q.vista);
+      const [a0, b0, a1, b1] = [Math.floor((r.x0 - FOLGA) / DEGRAU) * DEGRAU, Math.floor((r.z0 - FOLGA) / DEGRAU) * DEGRAU, Math.ceil((r.x1 + FOLGA) / DEGRAU) * DEGRAU, Math.ceil((r.z1 + FOLGA) / DEGRAU) * DEGRAU];
+      if (a0 !== x0 || b0 !== z0 || a1 !== x1 || b1 !== z1) { x0 = a0; z0 = b0; x1 = a1; z1 = b1; sujo = true; }
       if (!sujo) return;
       sujo = false;
-      for (const l of lotes.values()) l.limpar();
-      for (const l of cargas.values()) l.limpar();
-      for (const c of vivos.values()) { loteDe(c.tipo)?.por(c); if (c.carga !== null) cargaDe(c.carga)?.por(c); }
-      for (const m of mortos) loteDe(m.corpo.tipo)?.por(m.corpo);
-      for (const l of lotes.values()) l.enviar();
-      for (const l of cargas.values()) l.enviar();
+      corpos.limpar(); cargas.limpar();
+      for (const c of vivos.values()) {
+        if (!aVista(c)) continue;
+        corpos.por(c.tipo, c);
+        if (c.carga !== null) { if (cargas.tem(c.carga)) cargas.por(c.carga, c); else semModelo.add(`carga:${c.carga}`); }
+      }
+      for (const m of mortos) if (aVista(m.corpo)) corpos.por(m.corpo.tipo, m.corpo);
+      corpos.enviar(); cargas.enviar();
     },
     reiniciar() { vivos.clear(); mortos.length = 0; semModelo.clear(); sujo = true; },
-    descartar() { for (const l of [...lotes.values(), ...cargas.values()]) l.descartar(); lotes.clear(); cargas.clear(); },
+    get fatias() { return [corpos.fatias, cargas.fatias]; },
+    descartar() { corpos.descartar(); cargas.descartar(); },
   };
 }
