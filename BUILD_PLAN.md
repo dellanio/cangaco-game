@@ -11357,3 +11357,42 @@ Hoje a sim recusa `AttackUnit` do atirador (`unidade-a-distancia`) e o clique vi
 3. Save de versão anterior carrega ou recebe recusa que diz o motivo. Cliente de versão diferente não entra na sala.
 4. As referências regravadas têm a diferença explicada no `PROGRESS.md`, e o antes e depois das batalhas está no `BALANCE_LOG.md`.
 5. Os percursos do piloto são refeitos com atirador, socorro e recomposição.
+
+### Bloco B5 — os 30 prédios e a economia à vista
+
+#### K-ARTE-TRINTA-PREDIOS — cada casa com a silhueta do ofício dela
+Os modelos saem de `tools/sertao/blender/predios*.py`, com o kit do piloto (taipa, cal, madeira, palha, telha colonial, pedra seca).
+**Aceite (escrito antes do código):**
+1. Os 30 ids de `data/buildings.json` têm modelo próprio em `public/sertao-novo/predios/`, com três níveis de até 5.000, 1.200 e 200
+   triângulos, no manifesto com hash e script. Um teste compara os conjuntos de ids: faltar ou sobrar um reprova.
+2. Cada casa cabe no lote da regra. Abaixo da altura da porta, nada fica na frente dela: um teste mede a faixa sul de cada modelo e
+   as pilhas de entrada e saída, e reprova o que tapar a célula da porta.
+3. A silhueta separa as casas sem cor nem texto. Um teste desenha o contorno de cada modelo, visto da câmera do jogo, no nível de
+   detalhe de cada zoom (80, 44 e 22 px por célula), e compara as casas do mesmo tamanho de lote: a área em comum sobre a área
+   somada (interseção sobre união) fica em até 0,88 em todos os pares.
+4. A prancha dos 30 (contorno preto, luz do jogo na seca e na chuva) é aberta e criticada, e um texto diz, para cada par parecido, o
+   que separa um do outro.
+5. Quem trabalha com peça que anda (roda, serra, moenda, fole, sarilho) tem a peça como parte móvel do modelo, em todos os níveis.
+
+#### K-OBRA-ESTADOS-DO-PREDIO — planta, obra, casa pronta, avaria, fogo e ruína
+**Aceite (escrito antes do código):**
+1. Os sete estados saem do estado da simulação: planta riscada, chão nivelado, obra em etapas, pronto, avariado, em chamas e ruína. O
+   conserto desfaz a avaria na ordem inversa. Obra com pouca vida nunca pega fogo.
+2. A ruína é só desenho: fica no lugar por tempo limitado, não bloqueia passo, clique nem planta nova, e some sem deixar rastro ao
+   carregar outra partida. Quem não via o lugar na hora da queda não ganha ruína nem fumaça.
+3. Um teste percorre os 30 tipos nos sete estados e confere o que cada um mostra. A prova traz a imagem de cada estado.
+
+#### K-PRODUCAO-CICLO-VISIVEL — a oficina conta o que está acontecendo
+**Aceite (escrito antes do código):**
+1. Fumaça, brasa e peça móvel só andam enquanto o ciclo da casa anda. Falta de insumo, pausa, falta de gente, espera de material e
+   saída cheia param tudo e têm sinais diferentes entre si, pela forma e não só pela cor.
+2. Com a estrada cortada, a oficina produz até encher a saída e só então para, com o sinal de saída cheia. A prova junta tick,
+   estoque e imagem antes, durante e depois.
+3. Vale para todas as casas com receita: um teste passa cada uma pelas causas de parada e compara a tela com a regra.
+
+#### K-TRANSPORTE-CADEIAS-FILMADAS — do insumo ao produto, em cada cadeia
+**Aceite (escrito antes do código):**
+1. Comida (milho, fubá, cuscuz; cana, cachaça; bode, carne de sol; peixe), couro, madeira, pedra, ouro, ferro e armas: cada cadeia é
+   capturada na partida real, da coleta ao armazém, com a carga nas costas de quem leva e na pilha de quem recebe.
+2. As 28 mercadorias são reconhecíveis na mão, na pilha e no painel: a mesma forma nas três escalas, numa prancha aberta e criticada.
+3. As pilhas ficam dentro do lote e a célula da porta fica livre, conferido no modelo e na partida.
