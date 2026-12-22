@@ -10,6 +10,7 @@ import type { GameData, ObjetivoDaFaseData } from './sim/data/types';
 import type { GameState } from './sim/state';
 import { faseDaCampanha } from './sim/fase';
 import type { Gaveta } from './arquivo-da-partida';
+import { roteiroDaFase } from './roteiro-da-campanha';
 import temaSertao from '../data/theme-sertao.json';
 
 /** A chave do progresso no `localStorage`. */
@@ -92,5 +93,6 @@ function textoDoObjetivo(estado: GameState, o: ObjetivoDaFaseData, dados: GameDa
 export function objetivoEmTexto(estado: GameState, dados: GameData): string | null {
   if (estado.fase === undefined) return null;
   const fase = faseDaCampanha(estado.fase.id, dados);
-  return fase.objetivos.vitoria.map((o) => textoDoObjetivo(estado, o, dados)).join(' · ');
+  const doRoteiro = roteiroDaFase(fase.id)?.objetivos;
+  return fase.objetivos.vitoria.map((o, i) => doRoteiro?.[i] ?? textoDoObjetivo(estado, o, dados)).join(' · ');
 }

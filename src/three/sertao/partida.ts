@@ -7,7 +7,7 @@ import configDoJornal from '../../../data/jornal.json';
 import temaSertao from '../../../data/theme-sertao.json';
 import { criarArquivoDaPartida, mapaDaGaveta } from '../../arquivo-da-partida';
 import type { Gaveta } from '../../arquivo-da-partida';
-import { gravarVitoria, objetivoEmTexto, proximaFase, resumoDasFases } from '../../campanha';
+import { gravarVitoria, proximaFase, resumoDasFases } from '../../campanha';
 import { COMMIT_DO_BUILD } from '../../commit-do-build';
 import { criarGravador } from '../../gravacao';
 import { criarEntradaDoMapa } from '../../input/colocar';
@@ -24,6 +24,7 @@ import type { DicasVivas } from '../../preferencias-de-dicas';
 import type { PreferenciasVivas } from '../../preferencias-de-som';
 import type { PartidaDaSala } from '../../rede/partida-da-sala';
 import { lerRelato, nomeDoArquivoDoRelato, relatoDaPartida, textoDoRelato } from '../../relato';
+import { DESFECHO, falasDoPasso, falasJaDitas, motivoEmTexto, objetivosNaTela, personagem, roteiroDaFase, segundosDaFala, textosDoRoteiro } from '../../roteiro-da-campanha';
 import type { VistaEmTiles } from '../../render/fundo-sonoro';
 import { centroDaVilaInicial, configDoMapa, terrenoDeRender } from '../../render/mapa';
 import { predioClicavel } from '../../render/nevoa';
@@ -63,7 +64,8 @@ import type { ConfigDoJornal } from '../../ui/jornal';
 import { montarMenuBuild } from '../../ui/menu-build';
 import { montarMinimapa } from '../../ui/minimapa';
 import { modosDoTipo } from '../../ui/modo-do-predio';
-import { montarObjetivoDaFase } from '../../ui/objetivo-da-fase';
+import { montarFalas } from '../../ui/falas';
+import { montarObjetivos } from '../../ui/objetivos-da-fase';
 import type { OpcoesDeSom } from '../../ui/opcoes-de-som';
 import { ordemDeConversao, ordemDoBotaoDireito } from '../../ui/ordem-militar';
 import { bandoDoSoldado } from '../../ui/ordens-do-bando';
@@ -76,7 +78,8 @@ import { montarSecaoDoRelato } from '../../ui/relato';
 import { montarRelogioDoSol } from '../../ui/relogio-do-sol';
 import type { Acervo } from './acervo';
 import { ligarDiagnostico } from './diagnostico';
-import { iconeDaMercadoria, iconeDoPredio, retratosDaTropa } from './interface/icones';
+import { bandoDoDesfecho, CENTRO_DO_DESFECHO, PARADA_DO_BANDO } from './desfecho';
+import { iconeDaMercadoria, iconeDoPredio, retratoDoPersonagem, retratosDaTropa } from './interface/icones';
 import { montarPalco } from './palco';
 import { criarPedidos } from './sinais/previa';
 import { fileiraDaMira, reciboDoComando } from './sinais/recibo';
@@ -103,6 +106,8 @@ export interface OpcoesDaPartida {
   readonly opcoesDeSom?: OpcoesDeSom | null;
   readonly guiada?: boolean;
   readonly dicas?: DicasVivas | null;
+  /** A cena final da campanha: sem interface, com chuva e as ultimas falas. */
+  readonly desfecho?: boolean;
   /** A partida de uma sala: a sessao em rede e o lado desta maquina. Ausente = um jogador. */
   readonly rede?: PartidaDaSala | null;
 }
@@ -114,6 +119,8 @@ export function iniciarPartida(o: OpcoesDaPartida): void {
   const preferenciasDeSom = o.preferenciasDeSom ?? null;
   const ladoLocal = rede?.ladoLocal ?? LADO_DO_JOGADOR;
   const visao = criarVisaoLocal(ladoLocal);
+  // antes do palco: sem a barra, o mapa ocupa a tela inteira
+  if (o.desfecho === true) document.body.dataset['desfecho'] = '';
   const origem = rede?.sessao ?? criarSessao(estadoInicial, { ladoLocal, gravador: criarGravador(estadoInicial), novoGravador: (e) => criarGravador(e) });
 
   // Toda troca de partida (gaveta, relato, escaramuca, roteiro) passa por este `substituir`: a tela esquece a anterior ANTES
@@ -132,6 +139,8 @@ export function iniciarPartida(o: OpcoesDaPartida): void {
       selecaoMilitar.limpar();
       som.reiniciar();
       pedidos.reiniciar();
+      falas.reiniciar();
+      fechoDito = false;
       comandosDoJogador = 0;
       origem.substituir(estado);
     },
@@ -266,14 +275,26 @@ export function iniciarPartida(o: OpcoesDaPartida): void {
   const irPara = (busca: string): void => { window.location.assign(`${window.location.pathname}${busca}`); };
   const fase = estadoInicial.fase === undefined ? null : resumoDasFases().find((f) => f.id === estadoInicial.fase?.id) ?? null;
   const fimDePartida = fase === null ? montarFimDePartida(null, null, ladoLocal) : montarFimDePartida(
-    { numero: fase.numero, local: fase.local, proxima: proximaFase(fase.id) },
+    { numero: fase.numero, local: fase.local, proxima: proximaFase(fase.id), motivo: (s) => motivoEmTexto(s, gameData), desfecho: textosDoRoteiro.voltarAPianco },
     {
-      aoProxima() { const proxima = proximaFase(fase.id); if (proxima !== null) irPara(`?campanha=${proxima}`); },
+      aoProxima() { const proxima = proximaFase(fase.id); irPara(proxima === null ? '?desfecho' : `?campanha=${proxima}`); },
       aoTentarDeNovo() { irPara(`?campanha=${fase.id}`); },
       aoMenu() { irPara(''); },
     },
   );
-  const objetivoDaFase = montarObjetivoDaFase((s) => objetivoEmTexto(s, gameData));
+  const roteiro = fase === null ? null : roteiroDaFase(fase.id);
+  const falas = montarFalas({ textos: textosDoRoteiro, personagem, retrato: retratoDoPersonagem, segundos: segundosDaFala });
+  let fechoDito = false;
+  /** A caixa de falas para o relogio; ao fechar, volta a andar so o jogo que andava. */
+  function comOJogoParado(abrir: (aoFim: () => void) => void): void {
+    const andava = !laco.pausado;
+    laco.pausar();
+    abrir(() => { if (andava) laco.retomar(); });
+  }
+  const objetivos = montarObjetivos(textosDoRoteiro, {
+    aoVerLugar(lugar) { palco.centrarEm(lugar); },
+    aoReler() { comOJogoParado((aoFim) => { falas.reler(falasJaDitas(sessao.estado), aoFim); }); },
+  });
   const faixaDePassos = o.guiada === true ? montarFaixaDePassos(gameData) : null;
   montarBarra(selecao, () => { ajuda.abrir(); }, selecaoMilitar);
 
@@ -286,7 +307,7 @@ export function iniciarPartida(o: OpcoesDaPartida): void {
     tropa: () => selecaoMilitar.ids, predioAberto: () => selecao.predio,
     fileira: () => fileiraDaMira(visao.conhecido.ler(sessao.estado), soldadosDoJogador(selecaoMilitar.ids), entrada.mira(), painelGrupo.colunas(), gameData),
     // em rede a tela abre na vila deste lado; no solo, onde o mapa manda
-    centro: rede === null ? centroDaVilaInicial : centroDaVila(sessao.estado, gameData, ladoLocal),
+    centro: o.desfecho === true ? CENTRO_DO_DESFECHO : rede === null ? centroDaVilaInicial : centroDaVila(sessao.estado, gameData, ladoLocal),
   });
   o.carregamento?.atualizar(1);
 
@@ -306,12 +327,18 @@ export function iniciarPartida(o: OpcoesDaPartida): void {
     // destino que ninguem vai alcancar nao fica marcado
     if (recusaDaPaz(s.events) !== null) palco.apagarDestino();
     fimDePartida.atualizar(s);
-    objetivoDaFase.atualizar(s);
+    objetivos.atualizar(objetivosNaTela(s, gameData));
+    falas.noCanto(falasDoPasso(s));
     if (s.fase !== undefined && s.partida?.fim === 'vitoria') gravarVitoria(gavetaDoNavegador(), s.fase.numero);
     faixaDePassos?.atualizar(s);
     caixaDeDica.atualizar(s);
     ajuda.atualizar(s);
     acompanharFimDePartida(laco, s);
+    if (roteiro !== null && s.partida?.fim === 'vitoria' && !fechoDito) {
+      fechoDito = true;
+      falas.reiniciar();
+      falas.abrir(roteiro.fecho, textosDoRoteiro.fechar, () => undefined);
+    }
   }
   sessao.aoMudar(atualizar);
 
@@ -371,8 +398,17 @@ export function iniciarPartida(o: OpcoesDaPartida): void {
     som.quadro(agoraMs, sessao.estado, vistaEmTiles());
     player?.atualizar();
     avisoDoTempo.atualizar(laco.pausado, laco.velocidade);
+    falas.tique(agoraMs, laco.pausado);
     requestAnimationFrame(quadro);
   }
   requestAnimationFrame(quadro);
+  // fase nova abre com as falas; a carregada no meio segue de onde estava
+  const faseNova = estadoInicial.fase !== undefined && estadoInicial.tick === estadoInicial.fase.inicio;
+  if (roteiro !== null && faseNova) comOJogoParado((aoFim) => { falas.abrir(roteiro.abertura, textosDoRoteiro.comecar, aoFim); });
+  if (o.desfecho === true) {
+    palco.mundo.fixarClima(1);
+    enviar({ type: 'MoveUnits', unidades: bandoDoDesfecho(sessao.estado), destino: PARADA_DO_BANDO, direcao: 0, colunas: 3 });
+    falas.abrir(DESFECHO, textosDoRoteiro.fim, () => { irPara(''); });
+  }
   ligarDiagnostico({ sessao, enviar, laco, palco, visao, ferramenta, selecaoMilitar, som });
 }

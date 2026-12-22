@@ -2576,4 +2576,44 @@ function validarCampanha(dados, fases) {
   }
   return erros;
 }
-module.exports = { validarMultiplayer, validarCampanha, validarLajedoDaVila, validarFontesNaturais, validarSerra, validarSom, validarCargaNasMaos, validarBandeira, validarFumaca, validarTudo, validarInterface, validarVento, validarPoeira, getByPath };
+/** K-TELA-ROTEIRO-DA-CAMPANHA — a fala mais longa que cabe na caixa e no canto da tela, em letras. */
+const LETRAS_DA_FALA = 130;
+
+/** O roteiro (so a tela o le) bate com as fases: um texto por objetivo, uma fala por marco, lugares dentro do mapa. */
+function validarRoteiroDaCampanha(fases, roteiro) {
+  const erros = [];
+  const e = (m) => erros.push(`interface/roteiro-da-campanha: ${m}`);
+  if (!roteiro || typeof roteiro !== 'object') return ['interface/roteiro-da-campanha: precisa existir e ser objeto'];
+  const personagens = roteiro.personagens || {};
+  const doRoteiro = roteiro.fases || {};
+  const conferirFalas = (onde, falas) => {
+    if (!Array.isArray(falas) || falas.length === 0) { e(`${onde}: precisa de ao menos uma fala`); return; }
+    falas.forEach((f, i) => {
+      if (!f || !Object.hasOwn(personagens, f.quem)) e(`${onde}[${i}]: '${f && f.quem}' nao e personagem`);
+      if (!f || typeof f.texto !== 'string' || f.texto.trim() === '' || f.texto.length > LETRAS_DA_FALA) e(`${onde}[${i}]: texto precisa ter de 1 a ${LETRAS_DA_FALA} letras`);
+    });
+  };
+  conferirFalas('desfecho', roteiro.desfecho);
+  for (const id of Object.keys(doRoteiro)) if (!Object.hasOwn(fases, id)) e(`fase '${id}' nao existe em data/campanha`);
+  for (const [id, fase] of Object.entries(fases)) {
+    const r = doRoteiro[id];
+    if (!r) { e(`falta a fase '${id}'`); continue; }
+    conferirFalas(`${id}.abertura`, r.abertura);
+    conferirFalas(`${id}.fecho`, r.fecho);
+    const objetivos = (fase.objetivos && fase.objetivos.vitoria) || [];
+    const derrotas = (fase.objetivos && fase.objetivos.derrota) || [];
+    if (!Array.isArray(r.objetivos) || r.objetivos.length !== objetivos.length || r.objetivos.some((t) => typeof t !== 'string' || t === '')) e(`${id}: um texto por objetivo de vitoria (${objetivos.length})`);
+    if (derrotas.some((o) => o.tipo === 'prazo') !== (typeof r.prazo === 'string' && r.prazo.includes('{tempo}'))) e(`${id}: prazo com {tempo} so na fase que tem prazo`);
+    const marcos = new Set((fase.marcos || []).map((m) => m.id));
+    for (const m of marcos) if (!r.marcos || !r.marcos[m]) e(`${id}: o marco '${m}' nao tem fala`);
+    for (const [m, falas] of Object.entries(r.marcos || {})) {
+      if (!marcos.has(m)) e(`${id}: a fase nao tem o marco '${m}'`);
+      conferirFalas(`${id}.marcos.${m}`, falas);
+    }
+    const lado = fase.mapa && fase.mapa.largura;
+    if (!Array.isArray(r.lugares) || r.lugares.length === 0) e(`${id}: precisa de ao menos um lugar`);
+    else for (const l of r.lugares) if (!l.nome || ![l.gx, l.gy].every((v) => Number.isInteger(v) && v >= 0 && v < lado)) e(`${id}: lugar '${l.nome}' fora do mapa`);
+  }
+  return erros;
+}
+module.exports = { validarRoteiroDaCampanha, validarMultiplayer, validarCampanha, validarLajedoDaVila, validarFontesNaturais, validarSerra, validarSom, validarCargaNasMaos, validarBandeira, validarFumaca, validarTudo, validarInterface, validarVento, validarPoeira, getByPath };

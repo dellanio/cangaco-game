@@ -115,7 +115,7 @@
       }
     },
     {
-      "id": "primeiro-mirante",
+      "id": "primeira-torre",
       "quando": {
         "tipo": "predio-caido",
         "lado": 1,
