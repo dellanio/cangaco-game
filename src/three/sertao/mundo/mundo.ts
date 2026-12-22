@@ -25,16 +25,13 @@ import { criarSinais } from '../sinais/sinais';
 import type { Sinais } from '../sinais/sinais';
 import { criarAgua } from './agua';
 import { criarAlturas } from './alturas';
-import type { Alturas, MapaDeRelevo } from './alturas';
+import type { Alturas } from './alturas';
 import { criarContato } from './contato';
 import { criarLuz } from './luz';
 import { criarNevoa } from './nevoa';
 import { criarSolo } from './solo';
 import { criarTerreno } from './terreno';
 import { criarVegetacao } from './vegetacao';
-
-const RELEVOS = import.meta.glob<MapaDeRelevo & { readonly id: string }>('../../../../data/maps/*.relevo.json', { eager: true, import: 'default' });
-const relevoDoMapa = (id: string): MapaDeRelevo | null => Object.values(RELEVOS).find((r) => r.id === id) ?? null;
 
 export interface Mundo extends Camada {
   readonly ambiente: Ambiente;
@@ -56,7 +53,7 @@ export function criarMundo(cena: Scene, acervo: Acervo): Mundo {
   const { codigos, tipos } = terrenoDeRender;
   const codigoDe = (t: string): number => tipos.indexOf(t as (typeof tipos)[number]);
   const ambiente = criarAmbiente(acervo.texturas, largura, altura);
-  const alturas = criarAlturas(relevoDoMapa(gameData.mapa.id), codigos, largura, altura, codigoDe);
+  const alturas = criarAlturas(gameData.mapa.id, codigos, largura, altura, codigoDe);
   const nevoa = criarNevoa(largura, altura);
   const solo = criarSolo(largura, altura);
   ambiente.uAlturas.value = alturas.textura;

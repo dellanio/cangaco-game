@@ -56,7 +56,7 @@ function tilesDaLuta(e: GameEvent, depois: GameState, antes: GameState | null): 
 }
 
 /** Houve luta neste tick a ate `raio` tiles (distancia de Chebyshev) de um predio do jogador. */
-export function houveLutaPertoDaVila(depois: GameState, antes: GameState | null, raio: number): boolean {
+export function houveLutaPertoDaVila(depois: GameState, antes: GameState | null, raio: number, lado: number = LADO_DO_JOGADOR): boolean {
   const lutas: Tile[] = [];
   for (const e of depois.events) {
     const t = tilesDaLuta(e, depois, antes);
@@ -65,7 +65,7 @@ export function houveLutaPertoDaVila(depois: GameState, antes: GameState | null,
   if (lutas.length === 0) return false;
   for (const id of depois.predios.ordem) {
     const p = depois.predios.porId[id];
-    if (p === undefined || p.lado !== LADO_DO_JOGADOR) continue;
+    if (p === undefined || p.lado !== lado) continue;
     for (const t of lutas) if (Math.max(Math.abs(t.gx - p.gx), Math.abs(t.gy - p.gy)) <= raio) return true;
   }
   return false;
@@ -104,11 +104,11 @@ export interface VistaEmTiles {
 }
 
 /** O tile de uma Bodega do jogador (o tipo do dado) que esta dentro da vista, ou `null`. */
-export function bodegaNaVistaEm(estado: GameState, tipo: string, vista: VistaEmTiles | null): Tile | null {
+export function bodegaNaVistaEm(estado: GameState, tipo: string, vista: VistaEmTiles | null, lado: number = LADO_DO_JOGADOR): Tile | null {
   if (vista === null) return null;
   for (const id of estado.predios.ordem) {
     const p = estado.predios.porId[id];
-    if (p === undefined || p.tipo !== tipo || p.lado !== LADO_DO_JOGADOR) continue;
+    if (p === undefined || p.tipo !== tipo || p.lado !== lado) continue;
     if (p.gx >= vista.x0 && p.gx <= vista.x1 && p.gy >= vista.y0 && p.gy <= vista.y1) return { gx: p.gx, gy: p.gy };
   }
   return null;
@@ -188,8 +188,10 @@ export function criarFundoSonoro(opcoes: {
   readonly tickMs: number;
   /** I-TELA-TRILHA-SONORA — quem toca as faixas da playlist (sem ele, a playlist e silencio). */
   readonly tocadorDaTrilha?: TocadorDeFaixa;
+  /** Quem ouve: numa sala, o lado da pagina. */
+  readonly lado?: number;
 }): FundoSonoro {
-  const { dados, disponiveis, tocador, volume, pedir, tickMs } = opcoes;
+  const { dados, disponiveis, tocador, volume, pedir, tickMs, lado = LADO_DO_JOGADOR } = opcoes;
   const faixas = dados.musica.playlist ?? [];
   const tocadorDaTrilha = opcoes.tocadorDaTrilha ?? null;
   const comTrilha = faixas.length > 0 && tocadorDaTrilha !== null;
@@ -227,7 +229,7 @@ export function criarFundoSonoro(opcoes: {
 
   return {
     aoPasso(depois, antes) {
-      if (houveLutaPertoDaVila(depois, antes, dados.musica.raioDoCombateTiles)) ultimaLutaPerto = depois.tick;
+      if (houveLutaPertoDaVila(depois, antes, dados.musica.raioDoCombateTiles, lado)) ultimaLutaPerto = depois.tick;
     },
     quadro(agoraMs, estado, vista) {
       const dt = ultimoQuadroMs === null ? 0 : agoraMs - ultimoQuadroMs;
@@ -235,7 +237,7 @@ export function criarFundoSonoro(opcoes: {
       quadrosComAmbiente += 1;
       for (const id of dados.ambiente.lacos) soar(id, volume(id));
 
-      const bodega = bodegaNaVistaEm(estado, dados.ambiente.sino.predio, vista);
+      const bodega = bodegaNaVistaEm(estado, dados.ambiente.sino.predio, vista, lado);
       if (bodega !== null) {
         if (proximoSinoMs === null || agoraMs >= proximoSinoMs) {
           pedir(dados.ambiente.sino.som, bodega);
