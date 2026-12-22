@@ -1,15 +1,14 @@
-// O relevo que se ve. Sai da altura emitida do mapa, com a agua rebaixada, a serra erguida e o chao dos lotes aplainado.
+// O relevo que se ve. Sai da geografia do mapa (`relevo.ts`), com a agua rebaixada, a serra erguida e o chao dos lotes aplainado.
 // E SO desenho: a simulacao nao le nada daqui, e o clique volta a mesma celula porque a camera usa esta mesma altura.
 import { DataTexture, DataUtils, HalfFloatType, LinearFilter, RGFormat } from 'three';
 import { lotesQueMudaram, Retalhos } from '../materia/retalho';
-import { distanciaComSinal, suave } from './distancia';
+import { borrar, distanciaComSinal, suave } from './distancia';
+import { ALCANCE_DA_AGUA, ALCANCE_DA_SERRA, criarRelevo } from './relevo';
 
-export interface MapaDeRelevo { readonly largura: number; readonly altura: number; readonly linhas: readonly string[] }
 export interface LoteAplainado { readonly x0: number; readonly z0: number; readonly x1: number; readonly z1: number }
 
 /** Amostras por celula, com uma amostra em cada canto. */
 export const POR_CELULA = 2;
-const POR_DEGRAU = 0.075;
 const FUNDO_DA_AGUA = 0.55;
 const ALTO_DA_SERRA = 1.15;
 /** Quanto a agua fica abaixo da margem. */
@@ -27,7 +26,7 @@ export interface Alturas {
   readonly nx: number;
   readonly nz: number;
   em(x: number, z: number): number;
-  /** Celulas ate a agua mais perto, ate o teto de 6; negativa dentro dela. */
+  /** Celulas ate a agua mais perto, ate o teto de `ALCANCE_DA_AGUA`; negativa dentro dela. */
   daAgua(x: number, z: number): number;
   /** Refaz o chao plano sob os lotes. Devolve os que entraram ou sairam. */
   aplainar(lotes: readonly LoteAplainado[]): readonly LoteAplainado[];
@@ -35,40 +34,18 @@ export interface Alturas {
 }
 
 /** `codigos`: um codigo de terreno por celula, na ordem de TERRENOS_DE_MAPA. */
-export function criarAlturas(relevo: MapaDeRelevo | null, codigos: Uint8Array, largura: number, altura: number, codigoDe: (terreno: string) => number): Alturas {
+export function criarAlturas(idDoMapa: string, codigos: Uint8Array, largura: number, altura: number, codigoDe: (terreno: string) => number): Alturas {
   const nx = largura * POR_CELULA + 1;
   const nz = altura * POR_CELULA + 1;
   const base = new Float32Array(nx * nz);
-  const canto = (gx: number, gz: number): number => {
-    if (relevo === null) return 0;
-    const x = Math.min(relevo.largura - 1, Math.max(0, gx)); const z = Math.min(relevo.altura - 1, Math.max(0, gz));
-    return parseInt(relevo.linhas[z]![x]!, 36);
-  };
-  // o degrau do arquivo e inteiro: a media de nove cantos tira o serrilhado das curvas de nivel
-  const liso = (gx: number, gz: number): number => {
-    let s = 0;
-    for (let dz = -1; dz <= 1; dz += 1) for (let dx = -1; dx <= 1; dx += 1) s += canto(gx + dx, gz + dz) * (dx === 0 ? 2 : 1) * (dz === 0 ? 2 : 1);
-    return s / 16;
-  };
-  for (let j = 0; j < nz; j += 1) for (let i = 0; i < nx; i += 1) {
-    const x = i / POR_CELULA; const z = j / POR_CELULA;
-    const x0 = Math.floor(x); const z0 = Math.floor(z);
-    const fx = x - x0; const fz = z - z0;
-    const a = liso(x0, z0) * (1 - fx) + (fx > 0 ? liso(x0 + 1, z0) * fx : 0);
-    const b = fz > 0 ? liso(x0, z0 + 1) * (1 - fx) + (fx > 0 ? liso(x0 + 1, z0 + 1) * fx : 0) : 0;
-    base[j * nx + i] = (a * (1 - fz) + b * fz) * POR_DEGRAU;
-  }
   /** A mancha de um terreno na grade das amostras: a amostra pertence a ele se todas as celulas que a tocam pertencem. */
   const mancha = (codigo: number): Uint8Array => {
     const m = new Uint8Array(nx * nz);
+    const e = (gx: number, gz: number): boolean => gx < 0 || gz < 0 || gx >= largura || gz >= altura || codigos[gz * largura + gx] === codigo;
     for (let j = 0; j < nz; j += 1) for (let i = 0; i < nx; i += 1) {
       const x = i / POR_CELULA; const z = j / POR_CELULA;
-      let todas = 1;
-      for (const cx of new Set([Math.ceil(x) - 1, Math.floor(x)])) for (const cz of new Set([Math.ceil(z) - 1, Math.floor(z)])) {
-        if (cx < 0 || cz < 0 || cx >= largura || cz >= altura) continue;
-        if (codigos[cz * largura + cx] !== codigo) todas = 0;
-      }
-      m[j * nx + i] = todas;
+      const [x0, x1, z0, z1] = [Math.ceil(x) - 1, Math.floor(x), Math.ceil(z) - 1, Math.floor(z)];
+      m[j * nx + i] = e(x0, z0) && e(x1, z0) && e(x0, z1) && e(x1, z1) ? 1 : 0;
     }
     return m;
   };
@@ -82,7 +59,15 @@ export function criarAlturas(relevo: MapaDeRelevo | null, codigos: Uint8Array, l
   };
 
   const agua = mancha(codigoDe('agua'));
-  const daAgua = distanciaComSinal(agua, nx, nz, 12);
+  const daAgua = distanciaComSinal(agua, nx, nz, ALCANCE_DA_AGUA * POR_CELULA);
+  const serra = mancha(codigoDe('montanha'));
+  const daSerra = distanciaComSinal(serra, nx, nz, ALCANCE_DA_SERRA * POR_CELULA);
+  const relevo = criarRelevo(idDoMapa);
+  const mansaDaAgua = borrar(daAgua, nx, nz, 3); const mansaDaSerra = borrar(daSerra, nx, nz, 3);
+  for (let i = 0; i < base.length; i += 1) {
+    const x = i % nx;
+    base[i] = relevo(x / POR_CELULA, (i - x) / nx / POR_CELULA, mansaDaAgua[i]! / POR_CELULA, mansaDaSerra[i]! / POR_CELULA);
+  }
   const nivelDaAgua = new Float32Array(nx * nz).fill(NaN);
   // cada acude tem um nivel so: a menor altura da sua margem
   const visto = new Uint8Array(nx * nz);
@@ -115,8 +100,6 @@ export function criarAlturas(relevo: MapaDeRelevo | null, codigos: Uint8Array, l
       }
     }
   }
-  const serra = mancha(codigoDe('montanha'));
-  const daSerra = distanciaComSinal(serra, nx, nz, 10);
   const lajedo = distanciaComSinal(mancha(codigoDe('rocha')), nx, nz, 6);
   let min = Infinity; let max = -Infinity;
   for (let i = 0; i < base.length; i += 1) {
