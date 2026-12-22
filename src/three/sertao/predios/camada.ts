@@ -1,19 +1,17 @@
 // Os predios: um lote por tipo, a obra que sobe por etapas e as partes que so andam quando o ciclo anda.
-import type { Scene } from 'three';
 import { gameData } from '../../../sim/data';
 import { caixaDoPredio } from '../../../sim/footprint';
 import type { GameState } from '../../../sim/state';
 import type { Acervo } from '../acervo';
 import { corDoBando } from '../cores';
-import type { Ambiente } from '../materia/ambiente';
-import { LoteDePeca } from '../materia/lote-de-peca';
+import type { FamiliaDePecas } from '../materia/familia-de-pecas';
 import type { Alturas, LoteAplainado } from '../mundo/alturas';
 import { DEGRAUS, nivelDeDetalhe } from '../nucleo/detalhe';
 import type { Quadro } from '../nucleo/camada';
 import type { VisaoLocal } from '../ponte/visao-local';
+import { retanguloVisto } from '../visao/camera';
 import { danoDoPredio, oficioDoPredio, progressoDaObra } from './estado';
 
-const TETO = 160;
 /** Voltas da roda por segundo de jogo com o ciclo andando. */
 const VOLTAS = 0.22;
 const ALTO_TIPICO = 2.6;
@@ -41,8 +39,9 @@ export interface CamadaDePredios {
   descartar(): void;
 }
 
-export function criarCamadaDePredios(cena: Scene, a: Ambiente, acervo: Acervo, alturas: Alturas): CamadaDePredios {
-  const lotes = new Map<string, LoteDePeca>([...acervo.predios].map(([tipo, m]) => [tipo, new LoteDePeca(cena, a, m, TETO)]));
+export function criarCamadaDePredios(familia: FamiliaDePecas, acervo: Acervo, alturas: Alturas): CamadaDePredios {
+  const pecas = new Map<string, number>([...acervo.predios.keys()].map((tipo) => [tipo, familia.indice(tipo)]));
+  let nivel = 0;
   const naTela = new Map<string, PredioNaTela>();
   const prontos: LoteAplainado[] = [];
   const obras: LoteAplainado[] = [];
@@ -67,28 +66,30 @@ export function criarCamadaDePredios(cena: Scene, a: Ambiente, acervo: Acervo, a
         const o = oficioDoPredio(estado, p);
         v.anda = o.anda; v.causa = o.causa; v.falta = o.falta; v.cheia = o.cheia;
         (p.estado === 'completo' ? prontos : obras).push(v.lote);
-        if (!lotes.has(p.tipo)) semModelo.add(p.tipo);
+        if (!pecas.has(p.tipo)) semModelo.add(p.tipo);
       }
     },
     desenhar(q) {
-      const nivel = nivelDeDetalhe(ALTO_TIPICO * q.vista.pxPorCelula, lotes.values().next().value?.nivelEmUso ?? 0, DEGRAUS.predio);
-      for (const l of lotes.values()) { l.usar(nivel); l.limpar(); }
+      nivel = nivelDeDetalhe(ALTO_TIPICO * q.vista.pxPorCelula, nivel, DEGRAUS.predio);
+      for (const i of pecas.values()) { familia.usar(i, nivel); familia.limpar(i); }
+      const r = retanguloVisto(q.vista);
       const passo = (q.deltaDoJogoMs / 1000) * VOLTAS;
       for (const v of naTela.values()) {
         if (v.anda) v.giro = (v.giro + passo) % 1;
-        const l = lotes.get(v.tipo);
-        if (l === undefined) continue;
+        const i = pecas.get(v.tipo);
+        // a casa ao sul da tela ainda aparece pelo telhado, e a sombra da que esta fora entra nela
+        if (i === undefined || v.lote.x1 < r.x0 - 1 || v.lote.x0 > r.x1 + 1 || v.lote.z1 < r.z0 - 2 || v.lote.z0 > r.z1 + 4) continue;
         const c = corDoBando(v.lado);
-        l.por(v.cx, alturas.em(v.cx, v.cz), v.cz, 0, v.obra, v.dano, v.giro, 1, c.r, c.g, c.b, 0);
+        familia.por(i, v.cx, alturas.em(v.cx, v.cz), v.cz, 0, v.obra, v.dano, v.giro, 1, c.r, c.g, c.b, 0);
       }
       const f = this.fantasma;
       if (f !== null) {
         const [r, g, b] = f.cabe ? [0.30, 0.95, 0.50] : [1.0, 0.18, 0.12];
-        lotes.get(f.tipo)?.por(f.x, alturas.em(f.x, f.z) + 0.02, f.z, 0, 1, 0, 0, 1, r!, g!, b!, 3);
+        const i = pecas.get(f.tipo);
+        if (i !== undefined) familia.por(i, f.x, alturas.em(f.x, f.z) + 0.02, f.z, 0, 1, 0, 0, 1, r!, g!, b!, 3);
       }
-      for (const l of lotes.values()) l.enviar();
     },
     reiniciar() { naTela.clear(); prontos.length = 0; obras.length = 0; semModelo.clear(); },
-    descartar() { for (const l of lotes.values()) l.descartar(); lotes.clear(); },
+    descartar() { naTela.clear(); },
   };
 }

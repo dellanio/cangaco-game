@@ -1,6 +1,7 @@
 // A familia "gente": corpo com ossos, animado na placa. A mesma conta serve a carga nas costas, que e uma peca presa num osso.
 import { GLSL_NORMAL_DA_CAMADA } from '../materia/material';
 import type { Trechos } from '../materia/material';
+import { GLSL_LOTE_UNICO } from '../materia/lote-unico';
 
 /** Bits de `iPeso.z`: o que esta a vista nesta pessoa agora. */
 export const MOSTRA = { ferramenta: 1, projetil: 2 } as const;
@@ -10,13 +11,14 @@ export const MOSTRA = { ferramenta: 1, projetil: 2 } as const;
  * `iClipe` e `iMescla`: linha, quadros (negativo: nao da a volta), fase no comeco e no fim do passo. `iPeso`: quanto vale o
  * primeiro clipe no comeco e no fim, o que esta a mostra e quanto afundou. `iTinta`: bando e o clarao do golpe.
  */
-export const ATRIBUTOS_DA_GENTE = { iDe: 4, iPara: 4, iClipe: 4, iMescla: 4, iPeso: 4, iTinta: 4 } as const;
+export const PASSO_DA_GENTE = 24;
 
 export function trechosDaGente(carga: boolean): Trechos {
   return {
     vertice: /* glsl */`
 attribute vec4 aTom; attribute vec4 aDados; attribute vec2 aMarca; ${carga ? 'uniform vec4 uPivoDaCarga; uniform float uOssoDaCarga;' : 'attribute vec3 aOssos;'}
-attribute vec4 iDe; attribute vec4 iPara; attribute vec4 iClipe; attribute vec4 iMescla; attribute vec4 iPeso; attribute vec4 iTinta;
+${GLSL_LOTE_UNICO(PASSO_DA_GENTE)}
+vec4 iDe; vec4 iPara; vec4 iClipe; vec4 iMescla; vec4 iPeso; vec4 iTinta;
 uniform highp sampler2D uPoses; uniform float uFracao;
 varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4 vTinta; varying float vPano;
 vec4 fileira(int linha, int osso, int k) { return texelFetch(uPoses, ivec2(osso * 3 + k, linha), 0); }
@@ -35,6 +37,7 @@ mat3x4 ossoAgora(int osso) {
 }
 `,
     posicao: /* glsl */`
+  acharCopia(); iDe = daCopia(0); iPara = daCopia(1); iClipe = daCopia(2); iMescla = daCopia(3); iPeso = daCopia(4); iTinta = daCopia(5);
   ${carga ? 'vec3 q = position * uPivoDaCarga.w + uPivoDaCarga.xyz; mat3x4 m = ossoAgora(int(uOssoDaCarga + 0.5));' : `
   vec3 q = position;
   mat3x4 m = ossoAgora(int(aOssos.x + 0.5));

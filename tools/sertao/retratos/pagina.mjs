@@ -4,9 +4,9 @@ import { carregarAcervo } from '../../../src/three/sertao/acervo.ts';
 import { LADO_DO_JOGADOR } from '../../../src/sim/state.ts';
 import { corDoBando } from '../../../src/three/sertao/cores.ts';
 import { nascer } from '../../../src/three/sertao/gente/corpo.ts';
-import { LoteDeGente } from '../../../src/three/sertao/gente/lote-de-gente.ts';
+import { FamiliaDeGente } from '../../../src/three/sertao/gente/familia-de-gente.ts';
 import { criarAmbiente } from '../../../src/three/sertao/materia/ambiente.ts';
-import { LoteDePeca } from '../../../src/three/sertao/materia/lote-de-peca.ts';
+import { FamiliaDePecas } from '../../../src/three/sertao/materia/familia-de-pecas.ts';
 import { criarLuz } from '../../../src/three/sertao/mundo/luz.ts';
 
 const FOTOS = {
@@ -69,9 +69,8 @@ async function fotografar() {
   const cor = corDoBando(LADO_DO_JOGADOR);
   for (const [grupo, modelos] of [['icones-predios', acervo.predios], ['icones-mercadorias', acervo.mercadorias]]) {
     for (const [id, modelo] of modelos) {
-      const lote = new LoteDePeca(cena, ambiente, modelo, 1);
-      lote.limpar();
-      lote.por(4, 0, 4, grupo === 'icones-mercadorias' ? 0.45 : 0, 1, 0, 0.06, 1, cor.r, cor.g, cor.b, 0);
+      const lote = new FamiliaDePecas(cena, ambiente, [{ nome: id, modelo, sombra: true }]);
+      lote.por(0, 4, 0, 4, grupo === 'icones-mercadorias' ? 0.45 : 0, 1, 0, 0.06, 1, cor.r, cor.g, cor.b, 0);
       lote.enviar();
       const caixa = caixaDe(modelo, 4, 4);
       if (grupo === 'icones-predios') { caixa.min.y = 0; caixa.max.y = Math.min(caixa.max.y, 2.3); }
@@ -84,8 +83,8 @@ async function fotografar() {
     const poses = acervo.poses[familia];
     const c = nascer(id, id, LADO_DO_JOGADOR, familia, familia === 'montado' ? 'monta' : modelo.jeito ?? 'civil', { x: 4, z: 4, giro: 0.42, clipe: null, carga: null, recarga: null, ferramenta: true }, poses.clipes);
     Object.assign(c, { r: cor.r, g: cor.g, b: cor.b, tamanho: 1, fase0: 0.1, fase1: 0.1, mostra: 1 });
-    const lote = new LoteDeGente(cena, ambiente, { value: 1 }, modelo, poses, 1);
-    lote.limpar(); lote.por(c); lote.enviar();
+    const lote = new FamiliaDeGente(cena, ambiente, { value: 1 }, new Map([[id, modelo]]), poses);
+    lote.por(id, c); lote.enviar();
     const alto = modelo.familia === 'montado' ? 1.5 : 1.04;
     const meio = modelo.familia === 'montado' ? 0.36 : 0.27;
     await foto('retratos', id, new Box3(new Vector3(4 - meio, alto - meio * 2.5, 3.98), new Vector3(4 + meio, alto + 0.02, 4.02)));

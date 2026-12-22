@@ -7,7 +7,7 @@ import { estadoDeCrescimento, estagioDaCultura } from '../../../render/crescimen
 import type { GameState, RecursoNoTile } from '../../../sim/state';
 import type { Acervo } from '../acervo';
 import type { Ambiente } from '../materia/ambiente';
-import { LoteDePeca } from '../materia/lote-de-peca';
+import { FamiliaDePecas, PASSO_DA_PECA } from '../materia/familia-de-pecas';
 import { DEGRAUS, nivelDeDetalhe } from '../nucleo/detalhe';
 import type { VisaoLocal } from '../ponte/visao-local';
 import type { Vista } from '../visao/camera';
@@ -16,8 +16,6 @@ import type { Alturas } from './alturas';
 import type { Contato } from './contato';
 import type { Solo } from './solo';
 
-const TETO: Readonly<Record<string, number>> = { capim: 9000, juazeiro: 3000, 'milho-broto': 600, 'milho-verde': 600, 'milho-maduro': 600, 'cana-broto': 600, 'cana-verde': 600, 'cana-madura': 600 };
-const TETO_COMUM = 1200;
 /** Altura tipica de cada planta em celulas: decide o nivel de detalhe. */
 const ALTURA: Readonly<Record<string, number>> = { capim: 0.8, macambira: 0.6, 'xique-xique': 0.7, muda: 0.7, toco: 0.6 };
 const ESPECIE: Readonly<Record<string, string>> = { presente: 'juazeiro' };
@@ -28,7 +26,8 @@ const CULTURA: Readonly<Record<string, Readonly<Record<string, string>>>> = {
 const PEDRA: Readonly<Record<string, string>> = { rock: 'lajedo', coal: 'carvao', iron_ore: 'ferro', gold_ore: 'ouro' };
 /** Quanto a folha perde o verde na seca: o juazeiro quase nada, o umbuzeiro quase tudo. */
 const SECA: Readonly<Record<string, number>> = { juazeiro: 0.22, umbuzeiro: 0.9, muda: 0.4, macambira: 0.3 };
-const FATIA = 8;
+/** Lado do pedaco de mapa que nasce e se refaz de uma vez: um quarto de setor, porque aqui ha muita planta por celula. */
+export const CANTEIRO = 8;
 /** Raio da mancha de contato de cada planta, em celulas. */
 const CONTATO: Readonly<Record<string, number>> = { juazeiro: 0.72, umbuzeiro: 0.85, lajedo: 0.62, mandacaru: 0.4, facheiro: 0.4, 'arvore-seca': 0.4, toco: 0.26, muda: 0.2, 'xique-xique': 0.34, macambira: 0.3 };
 
@@ -46,32 +45,50 @@ export interface Vegetacao {
   readonly rocado: ReadonlySet<string>;
   sincronizar(estado: GameState, visao: VisaoLocal): void;
   enquadrar(v: Vista): void;
-  /** O chao mudou de altura ou de uso: reposiciona tudo. */
-  refazer(): void;
+  /** O chao mudou de altura ou de uso em volta desta celula: o canteiro dela nasce de novo. */
+  refazer(gx: number, gz: number): void;
+  /** Canteiros refeitos desde o comeco: mexer numa rua nao pode refazer o mapa. So para teste e diagnostico. */
+  readonly refeitos: number;
+  readonly fatias: FamiliaDePecas['fatias'];
   reiniciar(): void;
   descartar(): void;
 }
 
 export function criarVegetacao(cena: Scene, a: Ambiente, acervo: Acervo, alturas: Alturas, solo: Solo, contato: Contato['plantas'], codigos: Uint8Array, codigoDaGrama: number): Vegetacao {
   const { largura, altura } = gameData.mapa;
-  const lotes = new Map<string, LoteDePeca>();
-  let px = 44;
-  const lote = (nome: string): LoteDePeca => {
-    let l = lotes.get(nome);
-    if (l === undefined) {
-      const m = acervo.plantas.get(nome);
-      if (m === undefined) throw new Error(`vegetacao: falta o modelo '${nome}'`);
-      l = new LoteDePeca(cena, a, m, TETO[nome] ?? TETO_COMUM, nome !== 'capim');
-      // ja nasce no nivel do zoom: sem isto a primeira imagem saia com todas as plantas de perto
-      l.usar(nivelDeDetalhe((ALTURA[nome] ?? 1.3) * px, 0, DEGRAUS.arvore));
-      lotes.set(nome, l);
-    }
-    return l;
+  const familia = new FamiliaDePecas(cena, a, [...acervo.plantas].map(([nome, modelo]) => ({ nome, modelo, sombra: nome !== 'capim' })));
+  const nomes = [...acervo.plantas.keys()];
+  const pecaDe = (nome: string): number => {
+    const i = familia.indice(nome);
+    if (i < 0) throw new Error(`vegetacao: falta o modelo '${nome}'`);
+    return i;
   };
+  const CAPIM = pecaDe('capim'); const PEDRAS = pecaDe('pedras');
+  const colunas = Math.ceil(largura / CANTEIRO); const linhas = Math.ceil(altura / CANTEIRO);
+  /** As plantas de um canteiro ja em numeros, uma lista por modelo, e as manchas de contato delas. */
+  interface Canteiro { readonly pecas: Map<number, { dados: Float32Array; n: number }>; readonly contato: number[]; denso: number; sujo: boolean; readonly pes: Map<string, Pe> }
+  const canteiros = new Map<number, Canteiro>();
+  const canteiroEm = (c: number): Canteiro => {
+    let k = canteiros.get(c);
+    if (k === undefined) { k = { pecas: new Map(), contato: [], denso: -1, sujo: true, pes: new Map() }; canteiros.set(c, k); }
+    return k;
+  };
+  const daCelulaAoCanteiro = (gx: number, gz: number): number => Math.floor(gz / CANTEIRO) * colunas + Math.floor(gx / CANTEIRO);
+  let refeitos = 0;
+  let enchendo: Canteiro | null = null;
+  function por(peca: number, x: number, y: number, z: number, giro: number, escala: number, r: number, g: number, b: number, extra: number): void {
+    let l = enchendo!.pecas.get(peca);
+    if (l === undefined) { l = { dados: new Float32Array(16 * PASSO_DA_PECA), n: 0 }; enchendo!.pecas.set(peca, l); }
+    const i = l.n * PASSO_DA_PECA;
+    if (i + PASSO_DA_PECA > l.dados.length) { const maior = new Float32Array(l.dados.length * 2); maior.set(l.dados); l.dados = maior; }
+    const d = l.dados;
+    d[i] = x; d[i + 1] = y; d[i + 2] = z; d[i + 3] = giro; d[i + 4] = 1; d[i + 5] = 0; d[i + 6] = 0; d[i + 7] = escala; d[i + 8] = r; d[i + 9] = g; d[i + 10] = b; d[i + 11] = extra;
+    l.n += 1;
+  }
   /** O que o lado local viu por ultimo em cada celula. */
   const lembrados = new Map<string, RecursoNoTile>();
-  const pes = new Map<string, Pe>();
   const rocado = new Set<string>();
+  const vivos = new Set<string>();
   const celulas = new Map<string, readonly [number, number]>();
   const ler = (chave: string): readonly [number, number] => {
     let c = celulas.get(chave);
@@ -83,7 +100,7 @@ export function criarVegetacao(cena: Scene, a: Ambiente, acervo: Acervo, alturas
   let geracao = -1;
   let tickLido = -1;
   let sujo = true;
-  let janela = '';
+  let [c0, l0, c1, l1] = [0, 0, -1, -1];
 
   function modeloDe(gx: number, gz: number, r: RecursoNoTile, tick: number): { modelo: string; escala: number } | null {
     const tipo = gameData.recursos.tipos[r.tipo];
@@ -122,45 +139,59 @@ export function criarVegetacao(cena: Scene, a: Ambiente, acervo: Acervo, alturas
       const perto = alturas.daAgua(x, z);
       if (perto < 0.28 || perto > 1.25 || solo.ocupado(x, z) > 0.22) continue;
       const v = daCelula(gx, gz, 100 + k);
-      lote('capim').por(x, alturas.em(x, z) - 0.02, z, v * 6.283, 1, 0, 0, 1.0 + v * 0.9, 0.24 + v * 0.10, 0.40 + v * 0.10, 0.20, 1.12);
+      por(CAPIM, x, alturas.em(x, z) - 0.02, z, v * 6.283, 1.0 + v * 0.9, 0.24 + v * 0.10, 0.40 + v * 0.10, 0.20, 1.12);
     }
   }
 
-  function encher(): void {
-    for (const l of lotes.values()) l.limpar();
-    contato.limpar();
-    const [x0, z0, x1, z1] = janela.split(',').map(Number) as [number, number, number, number];
-    for (const p of pes.values()) {
-      if (p.gx < x0 || p.gx >= x1 || p.gz < z0 || p.gz >= z1) continue;
+  function plantar(numero: number, k: Canteiro, denso: number): void {
+    enchendo = k;
+    for (const l of k.pecas.values()) l.n = 0;
+    k.contato.length = 0; k.denso = denso; k.sujo = false; refeitos += 1;
+    for (const p of k.pes.values()) {
       const lavoura = p.modelo.startsWith('milho') || p.modelo.startsWith('cana');
       const s1 = daCelula(p.gx, p.gz, 1); const s2 = daCelula(p.gx, p.gz, 2); const s3 = daCelula(p.gx, p.gz, 3);
       const x = p.gx + 0.5 + (lavoura ? 0 : (s1 - 0.5) * 0.24); const z = p.gz + 0.5 + (lavoura ? 0 : (s2 - 0.5) * 0.24);
-      if (!lavoura) contato.por(x, z, (CONTATO[p.modelo] ?? 0.42) * p.escala);
+      if (!lavoura) k.contato.push(x, z, (CONTATO[p.modelo] ?? 0.42) * p.escala);
       const t = 0.44 + s3 * 0.14;
-      lote(p.modelo).por(x, alturas.em(x, z) - 0.015, z, lavoura ? (s1 > 0.5 ? Math.PI : 0) : s1 * 6.283, 1, 0, 0, p.escala * (lavoura ? 0.95 + s2 * 0.1 : 0.88 + s2 * 0.26), t * (0.97 + s1 * 0.1), t, t * (0.88 + s2 * 0.12), 1 + (SECA[p.modelo] ?? 0));
+      por(pecaDe(p.modelo), x, alturas.em(x, z) - 0.015, z, lavoura ? (s1 > 0.5 ? Math.PI : 0) : s1 * 6.283, p.escala * (lavoura ? 0.95 + s2 * 0.1 : 0.88 + s2 * 0.26), t * (0.97 + s1 * 0.1), t, t * (0.88 + s2 * 0.12), 1 + (SECA[p.modelo] ?? 0));
     }
-    const capim = lote('capim'); const pedras = lote('pedras');
-    // de longe o capim vira textura do chao
-    const denso = capim.nivelEmUso === 0 ? 3 : capim.nivelEmUso === 1 ? 2 : 0;
-    for (let gz = Math.max(0, z0); gz < Math.min(altura, z1); gz += 1) for (let gx = Math.max(0, x0); gx < Math.min(largura, x1); gx += 1) {
+    const x0 = (numero % colunas) * CANTEIRO; const z0 = Math.floor(numero / colunas) * CANTEIRO;
+    const x1 = Math.min(largura, x0 + CANTEIRO); const z1 = Math.min(altura, z0 + CANTEIRO);
+    for (let gz = z0; gz < z1; gz += 1) for (let gx = x0; gx < x1; gx += 1) {
+      juncoDaMargem(gx, gz, denso);
       if (codigos[gz * largura + gx] !== codigoDaGrama) continue;
       const mata = Math.sin(gx * 0.23 + Math.sin(gz * 0.31) * 1.7) + Math.sin(gz * 0.19 + Math.sin(gx * 0.27) * 1.3);
-      for (let k = 0; k < denso; k += 1) {
-        const s = daCelula(gx, gz, 10 + k);
+      for (let n = 0; n < denso; n += 1) {
+        const s = daCelula(gx, gz, 10 + n);
         if (s > 0.42 + mata * 0.26) continue;
-        const x = gx + daCelula(gx, gz, 20 + k); const z = gz + daCelula(gx, gz, 30 + k);
+        const x = gx + daCelula(gx, gz, 20 + n); const z = gz + daCelula(gx, gz, 30 + n);
         if (solo.ocupado(x, z) > 0.22) continue;
-        const v = daCelula(gx, gz, 40 + k);
-        const sombra = 0.78 + 0.30 * daCelula(gx, gz, 60 + k);
-        capim.por(x, alturas.em(x, z) - 0.01, z, v * 6.283, 1, 0, 0, 0.75 + s * 1.3, (0.40 + v * 0.10) * sombra, (0.43 + v * 0.07) * sombra, 0.42 * sombra, 2);
+        const v = daCelula(gx, gz, 40 + n);
+        const sombra = 0.78 + 0.30 * daCelula(gx, gz, 60 + n);
+        por(CAPIM, x, alturas.em(x, z) - 0.01, z, v * 6.283, 0.75 + s * 1.3, (0.40 + v * 0.10) * sombra, (0.43 + v * 0.07) * sombra, 0.42 * sombra, 2);
       }
       if (daCelula(gx, gz, 50) < 0.035) {
         const x = gx + daCelula(gx, gz, 51); const z = gz + daCelula(gx, gz, 52);
-        if (solo.ocupado(x, z) < 0.1) pedras.por(x, alturas.em(x, z) - 0.03, z, daCelula(gx, gz, 53) * 6.283, 1, 0, 0, 0.35 + daCelula(gx, gz, 54) * 0.6, 0.5, 0.5, 0.5, 1);
+        if (solo.ocupado(x, z) < 0.1) por(PEDRAS, x, alturas.em(x, z) - 0.03, z, daCelula(gx, gz, 53) * 6.283, 0.35 + daCelula(gx, gz, 54) * 0.6, 0.5, 0.5, 0.5, 1);
       }
     }
-    for (let gz = Math.max(0, z0); gz < Math.min(altura, z1); gz += 1) for (let gx = Math.max(0, x0); gx < Math.min(largura, x1); gx += 1) juncoDaMargem(gx, gz, denso);
-    for (const l of lotes.values()) l.enviar();
+    enchendo = null;
+  }
+
+  function encher(): void {
+    for (let i = 0; i < nomes.length; i += 1) familia.limpar(i);
+    contato.limpar();
+    // de longe o capim vira textura do chao
+    const nivelDoCapim = familia.nivelDe(CAPIM);
+    const denso = nivelDoCapim === 0 ? 3 : nivelDoCapim === 1 ? 2 : 0;
+    for (let l = l0; l <= l1; l += 1) for (let c = c0; c <= c1; c += 1) {
+      const numero = l * colunas + c;
+      const k = canteiroEm(numero);
+      if (k.sujo || k.denso !== denso) plantar(numero, k, denso);
+      for (const [peca, lista] of k.pecas) familia.juntar(peca, lista.dados, lista.n);
+      for (let i = 0; i < k.contato.length; i += 3) contato.por(k.contato[i]!, k.contato[i + 1]!, k.contato[i + 2]!);
+    }
+    familia.enviar();
     contato.enviar();
     sujo = false;
   }
@@ -180,36 +211,42 @@ export function criarVegetacao(cena: Scene, a: Ambiente, acervo: Acervo, alturas
         }
         for (const chave of [...lembrados.keys()]) if (!(chave in estado.recursos)) { const [gx, gz] = ler(chave); if (visao.vejo(gx, gz)) lembrados.delete(chave); }
       }
-      const vivos = new Set<string>();
       rocado.clear();
+      const mexer = (numero: number): void => { canteiroEm(numero).sujo = true; sujo = true; };
+      vivos.clear();
       for (const [chave, r] of lembrados) {
         const [gx, gz] = ler(chave);
         if (CULTURA[r.tipo] !== undefined) rocado.add(chave);
         const m = modeloDe(gx, gz, r, tick);
         if (m === null) continue;
         vivos.add(chave);
+        const numero = daCelulaAoCanteiro(gx, gz);
+        const { pes } = canteiroEm(numero);
         const p = pes.get(chave);
-        if (p === undefined) { pes.set(chave, { ...m, gx, gz }); sujo = true; }
-        else if (p.modelo !== m.modelo || p.escala !== m.escala) { p.modelo = m.modelo; p.escala = m.escala; sujo = true; }
+        if (p === undefined) { pes.set(chave, { ...m, gx, gz }); mexer(numero); }
+        else if (p.modelo !== m.modelo || p.escala !== m.escala) { p.modelo = m.modelo; p.escala = m.escala; mexer(numero); }
       }
-      if (vivos.size !== pes.size) for (const chave of [...pes.keys()]) if (!vivos.has(chave)) { pes.delete(chave); sujo = true; }
+      for (const [numero, { pes }] of canteiros) for (const chave of pes.keys()) if (!vivos.has(chave)) { pes.delete(chave); mexer(numero); }
     },
     enquadrar(v) {
       const r = retanguloVisto(v);
-      const x0 = Math.floor((r.x0 - 2) / FATIA) * FATIA; const x1 = Math.ceil((r.x1 + 2) / FATIA) * FATIA;
+      const [a0, b0] = [Math.max(0, Math.floor((r.x0 - 2) / CANTEIRO)), Math.max(0, Math.floor((r.z0 - 2) / CANTEIRO))];
       // o que esta ao sul da tela ainda pode subir para dentro dela
-      const z0 = Math.floor((r.z0 - 2) / FATIA) * FATIA; const z1 = Math.ceil((r.z1 + 4) / FATIA) * FATIA;
-      const nova = `${x0},${z0},${x1},${z1}`;
-      px = v.pxPorCelula;
-      if (nova !== janela) { janela = nova; sujo = true; }
-      for (const nome of ['capim', 'pedras', ...pes.size > 0 ? lotes.keys() : []]) {
-        const l = lote(nome);
-        if (l.usar(nivelDeDetalhe((ALTURA[nome] ?? 1.3) * v.pxPorCelula, l.nivelEmUso, DEGRAUS.arvore))) sujo = true;
-      }
+      const [a1, b1] = [Math.min(colunas - 1, Math.floor((r.x1 + 2) / CANTEIRO)), Math.min(linhas - 1, Math.floor((r.z1 + 4) / CANTEIRO))];
+      if (a0 !== c0 || b0 !== l0 || a1 !== c1 || b1 !== l1) { c0 = a0; l0 = b0; c1 = a1; l1 = b1; sujo = true; }
+      for (let i = 0; i < nomes.length; i += 1) if (familia.usar(i, nivelDeDetalhe((ALTURA[nomes[i]!] ?? 1.3) * v.pxPorCelula, familia.nivelDe(i), DEGRAUS.arvore))) sujo = true;
       if (sujo) encher();
     },
-    refazer() { sujo = true; },
-    reiniciar() { lembrados.clear(); pes.clear(); rocado.clear(); lidos = null; planejados = null; geracao = -1; tickLido = -1; sujo = true; },
-    descartar() { for (const l of lotes.values()) l.descartar(); lotes.clear(); },
+    refazer(gx, gz) {
+      // o capim da celula vizinha tambem encosta no que mudou
+      for (const dz of [-2, 2]) for (const dx of [-2, 2]) {
+        const x = gx + dx; const z = gz + dz;
+        if (x >= 0 && z >= 0 && x < largura && z < altura) { canteiroEm(daCelulaAoCanteiro(x, z)).sujo = true; sujo = true; }
+      }
+    },
+    get refeitos() { return refeitos; },
+    get fatias() { return familia.fatias; },
+    reiniciar() { lembrados.clear(); canteiros.clear(); rocado.clear(); lidos = null; planejados = null; geracao = -1; tickLido = -1; sujo = true; },
+    descartar() { canteiros.clear(); familia.descartar(); },
   };
 }
