@@ -13,12 +13,14 @@ const opcao = (nome, padrao) => { const i = args.indexOf(nome); return i < 0 ? p
 const SITUACOES = {
   vila: { semente: 1, ate: 250, ordens: [], vistas: [{ px: 80, gx: 36, gy: 34 }, { px: 44, gx: 38, gy: 35 }, { px: 22, gx: 40, gy: 36 }] },
   luta: {
-    semente: 5, ate: 330, vistas: [{ px: 80, gx: 55, gy: 43 }, { px: 44, gx: 52, gy: 42 }, { px: 22, gx: 48, gy: 40 }],
+    // no passo 187 ha corpo a corpo, bodoqueiro atirando, reforco chegando e um caido
+    semente: 5, ate: 187, vistas: [{ px: 80, gx: 54, gy: 43 }, { px: 44, gx: 52, gy: 42 }, { px: 22, gx: 48, gy: 40 }],
     ordens: [
-      { tick: 2, tipos: ['militia'], comando: { type: 'MoveUnits', destino: { gx: 54, gy: 43 }, direcao: 2 } },
-      { tick: 2, tipos: ['bowman'], comando: { type: 'MoveUnits', destino: { gx: 51, gy: 43 }, direcao: 2 } },
-      { tick: 2, tipos: ['knight'], comando: { type: 'MoveUnits', destino: { gx: 54, gy: 40 }, direcao: 3 } },
-      { tick: 200, tipos: ['militia', 'bowman', 'knight'], comando: { type: 'AttackUnit' } },
+      { tick: 2, tipos: ['militia'], comando: { type: 'MoveUnits', destino: { gx: 55, gy: 43 }, direcao: 2, colunas: 3 } },
+      { tick: 2, tipos: ['bowman'], comando: { type: 'MoveUnits', destino: { gx: 46, gy: 43 }, direcao: 2, colunas: 3 } },
+      { tick: 2, tipos: ['knight'], comando: { type: 'MoveUnits', destino: { gx: 62, gy: 41 }, direcao: 4 } },
+      ...[130, 131, 132].map((tick) => ({ tick, tipos: ['militia', 'knight'], comando: { type: 'AttackUnit' } })),
+      { tick: 170, tipos: ['bowman'], comando: { type: 'AttackUnit' } },
     ],
   },
 };
