@@ -30,8 +30,8 @@ describe('suite longa — o filtro pelo nome do arquivo', () => {
     'LOTE3-fases-quatro.longo.test.ts',
   ];
 
-  // Fase K, bloco B2: teste novo que ja nasce longo (tres ataques inteiros da IA em cada dificuldade), nao um mudado de suite
-  const DA_FASE_K = ['K-IA-DIFICULDADES-LADO-A-LADO.longo.test.ts'];
+  // Fase K, bloco B2: testes novos que ja nascem longos (o ataque inteiro da IA em cada dificuldade; 150 de cada lado ate o fim), nao mudados de suite
+  const DA_FASE_K = ['K-IA-DIFICULDADES-LADO-A-LADO.longo.test.ts', 'K-COMBATE-FECHO-DA-BATALHA-GRANDE.longo.test.ts'];
 
   it('ha os longos que o operador mandou (os cinco com o irmao curto e os dezenove inteiros) e os da Fase K', () => {
     expect(longos.sort()).toEqual([...COM_IRMAO, ...INTEIROS, ...DA_FASE_K].sort());

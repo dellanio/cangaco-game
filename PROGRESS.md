@@ -3083,3 +3083,15 @@ com upstream em `origin/3d/claude-igreja`; portão de envio ligado neste reposit
   - **Quatro testes longos adaptados, sem afrouxar:** `C-IA-04`, `F-IA-DIFICULDADE` e `I-COMBATE-CAMPANHA-JOGADA` procuravam soldado em
     `indo_atacar` no passo da ordem; a tropa agora sai em marcha de formação, e o teste lê o ataque e cobra que a luta aconteça.
   - **Referências regravadas** de novo, pelo mesmo motivo do item anterior; o conteúdo é igual, byte a byte, ao do rascunho já testado.
+- **K-COMBATE-FECHO-DA-BATALHA (as batalhas chegam ao fim e as pontas concordam) — a parte da simulação e da rede.**
+  - **Verificado, fim:** 20, 60 e 150 de cada lado, iguais e misturados, com ordem de ataque dos dois lados. Um lado sempre acaba, sem ordem
+    recusada. O vigia de travamento mede por bando os passos com ordem viável e sem andar, golpear, atirar ou recarregar: o pior foi 22,
+    e o teto do aceite é 200. As de 150 estão na suíte longa, normal e deslocada.
+  - **Verificado, rede:** duas partidas com o servidor de verdade, o juiz dele e dois clientes `ws`, uma delas com IA. Passaram pela sala atacar,
+    investir, parar, dividir, juntar e marchar em formação. O hash é o mesmo nas duas pontas em 37 e 45 passos conferidos, sem
+    `desync`. A sala só abre com seis mil passos de paz; o teste encurta a paz e põe tropa a mais, igual no servidor e nos clientes.
+  - **Verificado, versões:** o save da versão 5 carrega (`tests/D-SAVE-VILA-PRONTA.test.ts`) e o cliente de outra versão recebe a recusa da sala
+    (`tests/J-ENTREGA-SERVIDOR-DE-SALA-servidor.test.ts`).
+  - **Achado, medido e não mexido:** a ordem da lista de unidades dá vantagem a um dos lados em batalhas iguais. Já era assim antes do
+    bloco, e está no `BALANCE_LOG.md` com os números.
+  - **Falta neste item:** refazer os percursos do piloto pela tela, com atirador, socorro e recomposição.

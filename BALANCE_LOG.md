@@ -1583,3 +1583,43 @@ C  clima + Açude perto         128     122     120        4,3 %              2,
 - **Estoque das fases** (I-TERRENO-PEDRA-EM-TODAS-AS-FASES): pedra 20/25/30/30/30/30/25, madeira
   25/30/30/30/35/35/35 e uma refeição por unidade inicial, nas fases de construir. Critério no
   `docs/planos/2026-10-15-pedra-e-estoque-das-fases.md` §4.
+
+## 2026-12-22 — a batalha com bandos (Fase K, bloco B2), antes e depois
+
+Um lote só: ordem de tiro, bandos permanentes, socorro, perseguição, recomposição, investida por fileiras, cavalo na velocidade dele
+e ataque da IA em formação. Vida, chance de acerto, dano e cadência não mudaram. "Antes" é a simulação de `5f53e92a`.
+
+**A gravação de 20 minutos (`gravacao-combate-20min.json`, os mesmos comandos do jogador):**
+
+| medida | antes | depois |
+|---|---:|---:|
+| golpes que contaram (`unit-struck`) | 773 | 602 |
+| mortes | 39 | 33 |
+| projéteis | 115 | 60 |
+| batidas em prédio | 484 | 544 |
+| sobreviventes, jogador / IA | 0 / 9 | 15 / 0 |
+| comandos recusados | 19 | 27 |
+
+- O jogador roteirizado passou a vencer. O bando dele responde junto a quem ataca um dos homens; antes cada um só reagia ao inimigo encostado.
+- As recusas a mais são `alvo-fora-da-vista` (5 → 16): o roteiro manda atacar quem já saiu da vista, porque a luta anda por outro caminho.
+
+**O primeiro ataque da IA no jogo livre, com o jogador parado (27 cabras em casa):**
+
+| dificuldade | quantos atacam | passos até o contato | baixas do jogador | baixas da IA |
+|---|---:|---:|---:|---:|
+| fácil | 6 | não ataca em 4.000 passos | 0 | 0 |
+| normal | 9 | 463 | 4 | 9 |
+| difícil | 12 | 483 | 6 | 12 |
+
+- Antes, na mesma situação, os nove do normal passavam ao lado da tropa sem um golpe e queimavam o armazém. Agora lutam e perdem para os 27
+  da casa. **Observação para o próximo lote, sem mudar nada agora:** contra um jogador que só guarda a tropa em casa, o primeiro ataque
+  ficou fraco. Se a partida ficar fácil demais, mexer junto no tamanho do grupo (`ia.niveis`) e na paz, medindo as três dificuldades.
+
+**Batalhas iguais até o fim (`tests/K-COMBATE-FECHO-DA-BATALHA*.test.ts`):** 20 × 20 acabam em 291 a 543 passos (29 a 54 s de jogo), 60 × 60
+em 389 e 615, 150 × 150 em 600 e 1.538. O bando que mais ficou parado com ordem que dava para cumprir ficou 22 passos; o teto é 200.
+
+**A ordem da lista pesa (já era assim):** em 100 batalhas de 20 cabras contra 20, com sementes diferentes, quem vem primeiro em
+`unidades.ordem` venceu 18 antes e vence 58 agora; com vaqueiros, 58 antes e 33 agora. Trocar a ordem da lista inverte o resultado, então não é
+o lado nem o lugar. Vale olhar antes de um campeonato entre pessoas; a saída provável é alternar o sentido da varredura a cada passo, o que
+muda todos os hashes.
+
