@@ -1,0 +1,149 @@
+// As trinta casas, lidas do disco: o catalogo inteiro, a porta livre, as pecas que andam, e a silhueta de cada uma no tamanho em
+// que o jogo a desenha. Duas casas do mesmo lote com o mesmo contorno sao a mesma casa para quem joga de longe.
+import { describe, expect, it } from 'vitest';
+import type { BufferAttribute, BufferGeometry } from 'three';
+import { gameData } from '../../src/sim/data';
+import { ALTO_TIPICO } from '../../src/three/sertao/predios/camada';
+import { BICHOS, NO_ARMAZEM, pontoPadrao, porFileira } from '../../src/three/sertao/predios/estoque';
+import type { Modelo } from '../../src/three/sertao/materia/glb';
+import { DEGRAUS, nivelDeDetalhe } from '../../src/three/sertao/nucleo/detalhe';
+import { INCLINACAO_INICIAL } from '../../src/three/sertao/visao/camera';
+import { gravarEvidencia } from '../helpers/evidence';
+import { acervoDoDisco, recursos } from './apoio';
+
+const acervo = acervoDoDisco();
+const attr = (g: BufferGeometry, nome: string): BufferAttribute => g.getAttribute(nome) as BufferAttribute;
+const loteDe = (id: string): readonly number[] => gameData.predios.find((p) => p.id === id)!.tamanho;
+const casa = (id: string): Modelo => { const m = acervo.predios.get(id); if (m === undefined) throw new Error(`sem modelo de ${id}`); return m; };
+/** Peca de casa pronta e inteira: fora o andaime, o marco da obra e o entulho. */
+const dePe = (dados: BufferAttribute, i: number): boolean => dados.getY(i) > 0 && dados.getY(i) <= 1 && dados.getZ(i) >= 1 && dados.getW(i) > 0;
+
+/** Quem tem peca que anda, e qual e ela. O numero e o da parte no modelo (`tools/sertao/blender`). */
+const ANDA: Readonly<Record<string, readonly [number, string]>> = {
+  mill: [1, 'roda'], sawmill: [1, 'serra'], wineyard: [2, 'moenda'], iron_smithy: [2, 'fole'], metallurgists: [2, 'fole'],
+  gold_mine: [1, 'sarilho'], iron_mine: [1, 'sarilho'], coal_mine: [3, 'sarilho'],
+};
+
+interface Vulto { readonly w: number; readonly h: number; readonly cheio: Uint8Array }
+const SENO = Math.sin((INCLINACAO_INICIAL * Math.PI) / 180);
+const COSSENO = Math.cos((INCLINACAO_INICIAL * Math.PI) / 180);
+/** O contorno preenchido do modelo na camera do jogo, com o lote sempre no mesmo lugar do papel. */
+function vulto(m: Modelo, px: number): Vulto {
+  const g = m.niveis[nivelDeDetalhe(ALTO_TIPICO * px, 0, DEGRAUS.predio)]!;
+  const [largo, fundo] = m.lote!;
+  const w = Math.ceil((largo + 2) * px); const h = Math.ceil((fundo * SENO + 4) * px);
+  const cheio = new Uint8Array(w * h);
+  const p = attr(g, 'position'); const d = attr(g, 'aDados'); const ix = g.index!;
+  const tela = (i: number): [number, number] => [(p.getX(i) + largo / 2 + 1) * px, (p.getZ(i) * SENO - p.getY(i) * COSSENO + fundo * SENO * 0.5 + 3) * px];
+  for (let k = 0; k < ix.count; k += 3) {
+    if (!dePe(d, ix.getX(k))) continue;
+    const [a, b, c] = [tela(ix.getX(k)), tela(ix.getX(k + 1)), tela(ix.getX(k + 2))];
+    const area = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
+    if (Math.abs(area) < 1e-6) continue;
+    for (let y = Math.max(0, Math.floor(Math.min(a[1], b[1], c[1]))); y < Math.min(h, Math.ceil(Math.max(a[1], b[1], c[1]))); y += 1) {
+      for (let x = Math.max(0, Math.floor(Math.min(a[0], b[0], c[0]))); x < Math.min(w, Math.ceil(Math.max(a[0], b[0], c[0]))); x += 1) {
+        const [qx, qy] = [x + 0.5, y + 0.5];
+        const u = ((b[0] - qx) * (c[1] - qy) - (b[1] - qy) * (c[0] - qx)) / area;
+        const v = ((c[0] - qx) * (a[1] - qy) - (c[1] - qy) * (a[0] - qx)) / area;
+        if (u >= 0 && v >= 0 && u + v <= 1) cheio[y * w + x] = 1;
+      }
+    }
+  }
+  return { w, h, cheio };
+}
+/** Area em comum sobre area somada. */
+function parecidas(a: Vulto, b: Vulto): number {
+  let comum = 0; let soma = 0;
+  for (let i = 0; i < a.cheio.length; i += 1) { if (a.cheio[i] === 1 && b.cheio[i] === 1) comum += 1; if (a.cheio[i] === 1 || b.cheio[i] === 1) soma += 1; }
+  return comum / soma;
+}
+
+describe('K-ARTE-TRINTA-PREDIOS', () => {
+  it('o catalogo inteiro tem casa propria, com script e hash; nada sobra', () => {
+    const ids = gameData.predios.map((p) => p.id).sort();
+    expect(ids).toHaveLength(30);
+    expect([...acervo.predios.keys()].sort()).toEqual(ids);
+    const doManifesto = recursos.filter((r) => r.grupo === 'predios' && r.arquivo.endsWith('.glb'));
+    expect(doManifesto.map((r) => r.nome).sort()).toEqual(ids);
+    expect(new Set(doManifesto.map((r) => r.sha256)).size).toBe(30);
+    for (const r of doManifesto) expect((r as { script?: string }).script, r.nome).toMatch(/^tools\/sertao\/blender\//);
+  });
+
+  it('da porta para fora nada tapa a passagem, na altura de quem entra', () => {
+    const tapadas: string[] = [];
+    for (const [id, m] of acervo.predios) {
+      const porta = m.ancoras['porta']!;
+      const sul = m.lote![1] / 2;
+      const g = m.niveis[0]!; const p = attr(g, 'position'); const d = attr(g, 'aDados'); const ix = g.index!;
+      // soleira e degrau passam por baixo; a verga e o alpendre, por cima
+      const naPassagem = (x: number, y: number, z: number): boolean => Math.abs(x - porta.x) < 0.17 && z > porta.z + 0.12 && z < sul && y > 0.16 && y < 0.85;
+      busca: for (let k = 0; k < ix.count; k += 3) {
+        const [a, b, c] = [ix.getX(k), ix.getX(k + 1), ix.getX(k + 2)] as const;
+        if (!dePe(d, a)) continue;
+        const lado = (i: number, j: number): number => Math.hypot(p.getX(i) - p.getX(j), p.getY(i) - p.getY(j), p.getZ(i) - p.getZ(j));
+        const n = Math.max(1, Math.ceil(Math.max(lado(a, b), lado(b, c), lado(c, a)) / 0.06));
+        for (let i = 0; i <= n; i += 1) for (let j = 0; j <= n - i; j += 1) {
+          const [u, v] = [i / n, j / n]; const w = 1 - u - v;
+          const em = (f: (q: number) => number): number => f(a) * u + f(b) * v + f(c) * w;
+          const [x, y, z] = [em((q) => p.getX(q)), em((q) => p.getY(q)), em((q) => p.getZ(q))];
+          if (naPassagem(x, y, z)) { tapadas.push(`${id}: ${x.toFixed(2)}, ${y.toFixed(2)}, ${z.toFixed(2)}`); break busca; }
+        }
+      }
+    }
+    expect(tapadas).toEqual([]);
+  });
+
+  it('as pilhas ficam dentro do lote e deixam a porta livre, com qualquer mercadoria da casa', () => {
+    const medida = new Map([...acervo.mercadorias].map(([id, m]) => { const g = m.niveis[0]!; g.computeBoundingBox(); const b = g.boundingBox!; return [id, { largo: b.max.x - b.min.x, fundo: b.max.z - b.min.z }] as const; }));
+    const erros: string[] = [];
+    let conferidas = 0;
+    for (const [id, m] of acervo.predios) {
+      const [largo, fundo] = loteDe(id) as [number, number];
+      const receita = gameData.producao.receitas[id];
+      const tudo = gameData.economia.mercadorias;
+      const onde: [string, readonly string[]][] = [['obra0', ['timber']], ['obra1', ['stone']]];
+      Object.keys(receita?.entra ?? {}).forEach((x, i) => onde.push([`entrada${String(i)}`, [x]]));
+      Object.keys(receita?.sai ?? {}).forEach((x, i) => onde.push([`saida${String(i)}`, [x]]));
+      for (const nome of Object.keys(m.ancoras)) if (/^(estoque|entrada|saida)\d+$/.test(nome) && !onde.some(([o]) => o === nome)) onde.push([nome, tudo]);
+      const porta = m.ancoras['porta']!;
+      for (const [nome, quais] of onde) for (const q of quais) {
+        const c = m.ancoras[nome] ?? pontoPadrao(nome, largo, fundo);
+        const t = id === 'storehouse' ? NO_ARMAZEM : 1;
+        const peca = medida.get(q)!; const bicho = BICHOS.has(q);
+        const meia = (porFileira(peca.largo * t, bicho) * peca.largo * t * 1.04) / 2;
+        conferidas += 1;
+        if (Math.abs(c.x) + meia > largo / 2 + 0.12 || Math.abs(c.z) + (peca.fundo * t) / 2 > fundo / 2 + 0.06) erros.push(`${id} ${nome} ${q} sai do lote`);
+        // a pilha da obra some quando a casa fica pronta: a porta ainda nem existe
+        if (!nome.startsWith('obra') && c.y < 0.5 && c.z > porta.z && Math.abs(c.x - porta.x) < meia + 0.13) erros.push(`${id} ${nome} ${q} na frente da porta`);
+      }
+    }
+    expect(conferidas).toBeGreaterThan(100);
+    expect(erros).toEqual([]);
+  });
+
+  it('roda, serra, moenda, fole e sarilho sao parte movel em todos os niveis', () => {
+    for (const [id, [parte, nome]] of Object.entries(ANDA)) {
+      expect(casa(id).partes[String(parte)], `${id}: ${nome}`).toBeDefined();
+      casa(id).niveis.forEach((g, n) => {
+        const marca = attr(g, 'aMarca');
+        let pontos = 0;
+        for (let i = 0; i < marca.count; i += 1) if (marca.getX(i) === parte) pontos += 1;
+        expect(pontos, `${id}: ${nome} no nivel ${String(n)}`).toBeGreaterThan(5);
+      });
+    }
+  });
+
+  it('casas do mesmo lote tem contornos diferentes nos tres zooms', () => {
+    const tamanhos = new Map<string, string[]>();
+    for (const p of gameData.predios) tamanhos.set(p.tamanho.join('x'), [...(tamanhos.get(p.tamanho.join('x')) ?? []), p.id]);
+    const pares: { zoom: number; lote: string; a: string; b: string; comum: number }[] = [];
+    for (const zoom of [80, 44, 22]) {
+      const vultos = new Map([...acervo.predios].map(([id, m]) => [id, vulto(m, zoom)]));
+      for (const v of vultos.values()) expect(v.cheio.some((x) => x === 1)).toBe(true);
+      for (const [lote, ids] of tamanhos) ids.forEach((a, i) => { for (const b of ids.slice(i + 1)) pares.push({ zoom, lote, a, b, comum: Number(parecidas(vultos.get(a)!, vultos.get(b)!).toFixed(3)) }); });
+    }
+    pares.sort((x, y) => y.comum - x.comum);
+    gravarEvidencia('K-ARTE-TRINTA-PREDIOS', { teto: 0.88, pares: pares.length, maisParecidos: pares.slice(0, 40) });
+    expect(pares.filter((p) => p.comum > 0.88)).toEqual([]);
+  });
+});
