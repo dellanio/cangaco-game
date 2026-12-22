@@ -10,6 +10,8 @@ const MILITARES = ['militia', 'axe_fighter', 'sword_fighter', 'bowman', 'crossbo
 
 async function roteiro({ page, capturar, afirmar }) {
   const passos = [];
+  /** O que cada percurso provou, para o placar: so entra aqui o que foi lido do jogo. */
+  const percursos = { obra: {}, pao: {}, tropa: {} };
   await page.goto(`${new URL(page.url()).origin}/sertao.html?recorte&pausado`);
   await page.waitForFunction(() => Boolean(window.__cangaco && window.__cangaco.pronto && window.__sertao), { timeout: 60_000 });
   await page.keyboard.press('Escape');
@@ -74,7 +76,7 @@ async function roteiro({ page, capturar, afirmar }) {
   await passo(1);
 
   await apertar('[data-predio="bakery"]');
-  const naRoca = await tela(25, 36);
+  const naRoca = await tela(25, 35);
   const recusa = await medir('posicao invalida', () => page.mouse.move(naRoca.x, naRoca.y, { steps: 4 }), previa);
   afirmar(recusa.resultado !== null && !recusa.resultado.cabe && recusa.resultado.motivo === 'roca', `em cima da roca a tela recusa e diz por que: ${JSON.stringify(recusa.resultado)}`);
   const textoDaRecusa = await etiqueta();
@@ -125,6 +127,7 @@ async function roteiro({ page, capturar, afirmar }) {
   const depois = await predios();
   afirmar(planta.comandos.join() === 'PlaceBlueprint' && depois.length === inicio.length + 1 && depois.at(-1).estado === 'obra', `a planta aceita vira obra: ${JSON.stringify(depois.at(-1))}`);
   await page.keyboard.press('Escape');
+  percursos.obra = { pedrasDaRua: rua.resultado.pedras, motivoDaRecusa: recusa.resultado.motivo, etiquetaDaRecusa: textoDaRecusa, comandosAoCancelar: cancelar.lista.length + plantaCancelada.lista.length + esc.lista.length, obrasDepoisDeCancelar: depois.length - 1 - inicio.length, obraPlantada: depois.at(-1).tipo };
 
   // ---------------------------------------------------------------- 2. a economia
   await camera(37, 31, 62);
@@ -183,6 +186,7 @@ async function roteiro({ page, capturar, afirmar }) {
   afirmar(pao, 'o cuscuz sai nas costas de alguem');
   await espera(150);
   await capturar('6-cuscuz-sai');
+  percursos.pao = { placaParada: semFuba.placa, causa: semFuba.causa, fubaNaParada: semFuba.entrada.flour ?? 0, sacoNaOrigem: naOrigem, sacoNoDestino: noDestino, vistasDoSaco: fuba.length, voltouSozinha: voltou && padaria.placa === null, cuscuzSaiu: pao };
   await page.keyboard.press('Escape');
 
   // ---------------------------------------------------------------- 3. a tropa
@@ -240,10 +244,12 @@ async function roteiro({ page, capturar, afirmar }) {
   const depoisDaLuta = await inimigos();
   afirmar(viuInimigo && golpes > 0, `a ameaca aparece e a luta acontece: ${golpes} golpes, inimigos ${antesDaLuta.length} -> ${depoisDaLuta.length}`);
 
+  percursos.tropa = { escolhidos: caixa.resultado, ordensDaMarcha: marcha.lista.length, direcaoDaOrdem: ordem.direcao, trocaDeOrdem: troca.comandos.length, olhandoParaOLeste: leste2, regraIgualATela: frente.every((f) => f.regra === f.tela), golpes, inimigoAVista: viuInimigo };
+
   const lentos = passos.filter((p) => p.respostaMs !== null && p.quadros > 2);
   const mudos = passos.filter((p) => p.respostaMs === null && !['rua solta', 'plantar a obra', 'pausar o moinho', 'soltar o moinho'].includes(p.nome));
   afirmar(mudos.length === 0, `todo gesto muda a tela: ${JSON.stringify(mudos.map((p) => p.nome))}`);
-  fs.writeFileSync('test-output/K-ARTE-PILOTO-PERCURSOS.json', `${JSON.stringify({ passos, maisDeDoisQuadros: lentos.map((p) => p.nome), hashFinal: await ver(() => window.__sertao.hash()), tickFinal: await ver(() => window.__sertao.estado().tick), golpes, inimigos: [antesDaLuta.length, depoisDaLuta.length] }, null, 2)}\n`);
+  fs.writeFileSync('test-output/K-ARTE-PILOTO-PERCURSOS.json', `${JSON.stringify({ percursos, passos, maisDeDoisQuadros: lentos.map((p) => p.nome), hashFinal: await ver(() => window.__sertao.hash()), tickFinal: await ver(() => window.__sertao.estado().tick), golpes, inimigos: [antesDaLuta.length, depoisDaLuta.length] }, null, 2)}\n`);
   console.log(JSON.stringify(passos.map((p) => [p.nome, p.respostaMs, p.quadros])));
 }
 

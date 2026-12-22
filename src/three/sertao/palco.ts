@@ -3,12 +3,14 @@
 import { AgXToneMapping, Color, OrthographicCamera, PCFSoftShadowMap, Scene, WebGLRenderer } from 'three';
 import type { GameState } from '../../sim/state';
 import type { EntradaDoMapa, PontoNoMundo } from '../../input/colocar';
+import { atalhoDeId, casa } from '../../input/atalhos';
 import type { Navegacao } from '../../input/navegacao';
 import { gameData } from '../../sim/data';
 import { posicaoDaUnidade } from '../../sim/selectors';
 import type { Laco } from '../../laco';
 import type { Ferramenta } from '../../input/ferramenta';
-import type { Camada, Mao, Quadro } from './nucleo/camada';
+import type { Camada, Mao, Quadro, Recibo } from './nucleo/camada';
+import { somarRecibo } from './sinais/recibo';
 import type { VisaoLocal } from './ponte/visao-local';
 import type { Acervo } from './acervo';
 import { criarMundo } from './mundo/mundo';
@@ -36,6 +38,8 @@ export interface OpcoesDoPalco {
   /** A tropa e o predio escolhidos, lidos na hora: sao estado de interface, donos em `src/input/`. */
   readonly tropa: () => readonly string[];
   readonly predioAberto: () => string | null;
+  /** Os lugares da fileira que o arrasto do botao direito esta escolhendo. */
+  readonly fileira: () => Mao['fileira'];
   readonly centro: { readonly gx: number; readonly gy: number };
 }
 
@@ -50,8 +54,14 @@ export interface Palco {
   vistaDaCamera(): { readonly x: number; readonly y: number; readonly width: number; readonly height: number };
   centrarEm(tile: { readonly gx: number; readonly gy: number }): void;
   definirZoom(pxPorCelula: number): void;
+  /** Soma tempo de jogo ao proximo quadro com o laco parado: a foto sai com a fumaca no ar e se repete igual. So para captura. */
+  tempoDeFoto(ms: number): void;
   marcarDestino(tile: { readonly gx: number; readonly gy: number }): void;
   apagarDestino(): void;
+  /** A ordem saiu da mao: o sinal dela entra no proximo quadro. */
+  confirmar(recibo: Omit<Recibo, 'desdeMs'>): void;
+  readonly recibo: Recibo | null;
+  readonly fileira: Mao['fileira'];
   readonly destino: Mao['destino'];
   readonly vista: Vista;
   readonly celulaSobOMouse: { readonly gx: number; readonly gy: number } | null;
@@ -108,6 +118,8 @@ export function montarPalco(o: OpcoesDoPalco): Palco {
   let quadroPedido = 0;
   let descartado = false;
   let destino: Mao['destino'] = null;
+  let deFoto = 0;
+  let recibo: Recibo | null = null;
 
   function posicionarCamera(nova: Vista): void {
     vista = dentroDoMapa(nova, mapa);
@@ -190,6 +202,9 @@ export function montarPalco(o: OpcoesDoPalco): Palco {
     if (e.button === 2) o.entrada.aoSoltarDireito(a.ponto);
     else if (e.button === 0) o.entrada.aoSoltar(a.tile, a.ponto);
   }, ouvir);
+  // Esc no meio do arrasto larga o gesto: a fileira some e soltar o botao depois nao manda ninguem
+  const cancelar = atalhoDeId('cancelar');
+  window.addEventListener('keydown', (e) => { if (cancelar !== undefined && casa(cancelar, e)) o.entrada.aoSairDoMapa(); }, ouvir);
   canvas.addEventListener('pointerleave', largarPonteiro, ouvir);
   canvas.addEventListener('pointercancel', largarPonteiro, ouvir);
   window.addEventListener('blur', largarPonteiro, ouvir);
@@ -241,12 +256,13 @@ export function montarPalco(o: OpcoesDoPalco): Palco {
     }
     const mao: Mao = {
       ferramenta: o.ferramenta, trecho: o.entrada.trecho(), caixa: o.entrada.caixa(), celula: sobOMouse,
-      tropa: o.visao.filtrarUnidades(o.tropa()), predioAberto: o.predioAberto(), destino,
+      tropa: o.visao.filtrarUnidades(o.tropa()), predioAberto: o.predioAberto(), destino, fileira: o.fileira(), recibo,
     };
     desenharCaixa(mao.caixa);
     const q: Quadro = {
-      agoraMs: agora, deltaMs: passou, deltaDoJogoMs: o.laco.pausado ? 0 : passou * o.laco.velocidade, fracao: o.laco.alfa(), vista, camera, mao,
+      agoraMs: agora, deltaMs: passou, deltaDoJogoMs: (o.laco.pausado ? 0 : passou * o.laco.velocidade) + deFoto, fracao: o.laco.alfa(), vista, camera, mao,
     };
+    deFoto = 0;
     for (const camada of camadas) camada.desenhar(q);
     const previa = mundo.sinais.previa;
     if (previa === null) etiqueta.mostrar(null, 0, 0);
@@ -279,6 +295,7 @@ export function montarPalco(o: OpcoesDoPalco): Palco {
     reiniciar() {
       estado = null;
       destino = null;
+      recibo = null;
       largarPonteiro();
       o.visao.reiniciar();
       for (const camada of camadas) camada.reiniciar();
@@ -314,8 +331,12 @@ export function montarPalco(o: OpcoesDoPalco): Palco {
     },
     centrarEm(tile) { posicionarCamera({ ...vista, x: tile.gx + 0.5, z: tile.gy + 0.5 }); reverPonteiro(); },
     definirZoom(px) { posicionarCamera({ ...vista, pxPorCelula: Math.min(PX_POR_CELULA.max, Math.max(PX_POR_CELULA.min, px)) }); },
+    tempoDeFoto(ms) { deFoto += ms; },
     marcarDestino(tile) { destino = { gx: tile.gx, gy: tile.gy, desdeMs: performance.now() }; },
     apagarDestino() { destino = null; },
+    confirmar(novo) { recibo = somarRecibo(recibo, novo, performance.now()); },
+    get recibo() { return recibo; },
+    get fileira() { return o.fileira(); },
     get destino() { return destino; },
     desenhista: renderer,
     get vista() { return vista; },

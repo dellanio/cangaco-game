@@ -28,7 +28,7 @@ import { FSM_EM_CARGA, emCargaIncontrolavel } from '../carga';
 import type { ResultadoDeSistema } from './jobs';
 import { comGrupo, comGruposFormados, comMembros, disposicao, grupoDaUnidade, grupoDeId, organizarGrupos, reunir } from '../grupos';
 import { distribuir } from '../formacao';
-import { FSM_MARCHANDO, colunasDaFormacao, marchandoPara, tilesDaFormacao } from './marcha';
+import { FSM_MARCHANDO, colunasDaFormacao, lugarNoDesenho, marchandoPara, tilesDaFormacao } from './marcha';
 import { FSM_ATIRANDO, FSM_INDO_LUTAR, FSM_LUTANDO, semRetomar } from './combate';
 import { FSM_ATACANDO, FSM_INDO_ATACAR } from './cerco';
 import { passoDaDirecao } from '../combate';
@@ -214,6 +214,24 @@ export function mandarMarchar(
     atual = marcharPara(atual, g, lugar, direcao, dados, tomados);
   });
   return atual;
+}
+
+/** Onde a ordem de marcha poria cada homem de `ids`, so pelo desenho: nada do mapa entra na conta, para a previa da tela nao
+ *  denunciar predio ou gente que o jogador nao ve. */
+export function desenhoDaMarcha(
+  state: GameState, ids: readonly string[], destino: TileDeGrid, direcao: number, colunas: number | undefined, dados: GameData,
+): TileDeGrid[] {
+  const { grupos } = reunir(state, ids, dados);
+  const lugares = disposicao(grupos.map((g) => (colunas === undefined ? g : { ...g, colunas: colunasDaFormacao(colunas, g.membros.length, dados) })));
+  const [fx, fy] = passoDaDirecao(direcao);
+  const [rx, ry] = passoDaDirecao(direcao + 2);
+  return grupos.flatMap((g, i) => {
+    const { aDireita, atras } = lugares[i] ?? { aDireita: 0, atras: 0 };
+    const lugar = { gx: destino.gx + aDireita * rx - atras * fx, gy: destino.gy + aDireita * ry - atras * fy };
+    const n = g.membros.length;
+    const porFileira = colunasDaFormacao(colunas ?? g.colunas, n, dados);
+    return g.membros.map((_, k) => lugarNoDesenho(k, n, lugar, direcao, porFileira));
+  });
 }
 
 /** O bando refaz a fileira no lugar dele: quem esta fora do lugar e a toa, ou ainda andando, vai para ele. Quem luta fica. */

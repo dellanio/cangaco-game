@@ -23,8 +23,9 @@ export async function abrirJogo({ pagina = 'sertao.html', placa = 'rtx', largura
   const erros = [];
   return {
     navegador, erros, versao: navegador.version(),
-    async abrir(busca) {
-      const aba = await navegador.newPage({ viewport: { width: largura, height: altura }, deviceScaleFactor: 1 });
+    /** `filme`: pasta onde o navegador grava a tela enquanto a aba vive. */
+    async abrir(busca, filme) {
+      const aba = await navegador.newPage({ viewport: { width: largura, height: altura }, deviceScaleFactor: 1, ...(filme === undefined ? {} : { recordVideo: { dir: filme, size: { width: largura, height: altura } } }) });
       aba.on('pageerror', (e) => erros.push(String(e)));
       aba.on('console', (m) => { if (m.type() === 'error') erros.push(m.text()); });
       await aba.goto(`http://localhost:${p.porta}/${pagina}${busca}`, { timeout: 60_000 });

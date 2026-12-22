@@ -111,6 +111,21 @@ export function criarVegetacao(cena: Scene, a: Ambiente, acervo: Acervo, alturas
     return { modelo: nome, escala: 1 };
   }
 
+  /** O junco em volta da agua, em moitas: fica verde na seca, e e ele que diz de longe onde ha acude. */
+  function juncoDaMargem(gx: number, gz: number, denso: number): void {
+    const d = alturas.daAgua(gx + 0.5, gz + 0.5);
+    if (d < -0.8 || d > 2) return;
+    const moita = 0.5 + 0.5 * Math.sin(gx * 1.7 + Math.sin(gz * 1.1) * 2);
+    for (let k = 0; k < denso * 2; k += 1) {
+      if (daCelula(gx, gz, 70 + k) > moita * 0.8) continue;
+      const x = gx + daCelula(gx, gz, 80 + k); const z = gz + daCelula(gx, gz, 90 + k);
+      const perto = alturas.daAgua(x, z);
+      if (perto < 0.28 || perto > 1.25 || solo.ocupado(x, z) > 0.22) continue;
+      const v = daCelula(gx, gz, 100 + k);
+      lote('capim').por(x, alturas.em(x, z) - 0.02, z, v * 6.283, 1, 0, 0, 1.0 + v * 0.9, 0.24 + v * 0.10, 0.40 + v * 0.10, 0.20, 1.12);
+    }
+  }
+
   function encher(): void {
     for (const l of lotes.values()) l.limpar();
     contato.limpar();
@@ -136,13 +151,15 @@ export function criarVegetacao(cena: Scene, a: Ambiente, acervo: Acervo, alturas
         const x = gx + daCelula(gx, gz, 20 + k); const z = gz + daCelula(gx, gz, 30 + k);
         if (solo.ocupado(x, z) > 0.22) continue;
         const v = daCelula(gx, gz, 40 + k);
-        capim.por(x, alturas.em(x, z) - 0.01, z, v * 6.283, 1, 0, 0, 0.75 + s * 1.3, 0.40 + v * 0.10, 0.43 + v * 0.07, 0.42, 2);
+        const sombra = 0.78 + 0.30 * daCelula(gx, gz, 60 + k);
+        capim.por(x, alturas.em(x, z) - 0.01, z, v * 6.283, 1, 0, 0, 0.75 + s * 1.3, (0.40 + v * 0.10) * sombra, (0.43 + v * 0.07) * sombra, 0.42 * sombra, 2);
       }
       if (daCelula(gx, gz, 50) < 0.035) {
         const x = gx + daCelula(gx, gz, 51); const z = gz + daCelula(gx, gz, 52);
         if (solo.ocupado(x, z) < 0.1) pedras.por(x, alturas.em(x, z) - 0.03, z, daCelula(gx, gz, 53) * 6.283, 1, 0, 0, 0.35 + daCelula(gx, gz, 54) * 0.6, 0.5, 0.5, 0.5, 1);
       }
     }
+    for (let gz = Math.max(0, z0); gz < Math.min(altura, z1); gz += 1) for (let gx = Math.max(0, x0); gx < Math.min(largura, x1); gx += 1) juncoDaMargem(gx, gz, denso);
     for (const l of lotes.values()) l.enviar();
     contato.enviar();
     sujo = false;

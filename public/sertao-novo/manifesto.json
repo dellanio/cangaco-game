@@ -210,12 +210,12 @@
    "script": "tools/sertao/blender/gerar_gente.py",
    "licenca": "propria do projeto",
    "triangulos": [
-    2537,
-    898,
-    438
+    2567,
+    872,
+    440
    ],
-   "bytes": 539188,
-   "sha256": "63b976386864902fc60c6f00b8ea137eb589a4d38dca52bcd895f0a3e1a2f804"
+   "bytes": 540376,
+   "sha256": "06fc7c9f447871def97c4db2714f69bb94fe2a04aa15fdbc2087e2585dbb73cb"
   },
   {
    "id": "gente/laborer",
@@ -434,12 +434,12 @@
    "script": "tools/sertao/blender/gerar_gente.py",
    "licenca": "propria do projeto",
    "triangulos": [
-    2242,
-    874,
-    422
+    2272,
+    848,
+    424
    ],
-   "bytes": 489752,
-   "sha256": "491df911ceb95cad83ba626cff383665a01b499734319da43a725cab706ff76c"
+   "bytes": 490940,
+   "sha256": "f8c719d64d9a71a3108a8f63e12e7acc45b5271dd0d0fce805a586cd87f03d33"
   },
   {
    "id": "gente/serf",
@@ -506,12 +506,12 @@
    "script": "tools/sertao/blender/gerar_gente.py",
    "licenca": "propria do projeto",
    "triangulos": [
-    2036,
-    889,
-    440
+    2066,
+    863,
+    442
    ],
-   "bytes": 467212,
-   "sha256": "b34651c12bd7948a3873eb5c7c6409918f5d00aa196436ca6d56e470b25f9e6f"
+   "bytes": 468400,
+   "sha256": "bfa3a44e676d902ffb50715e7b65a91f63b646636ce25a198348706374fbff6b"
   },
   {
    "id": "gente/warrior",

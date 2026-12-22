@@ -75,6 +75,9 @@ export interface EntradaDoMapa {
   trecho(): readonly TileClicado[] | null;
   /** F26b — a caixa de selecao em curso (mao vazia, ja alem do limiar), ou `null`. */
   caixa(): { readonly a: PontoNoMundo; readonly b: PontoNoMundo } | null;
+  /** K-TELA-RESPOSTA-AOS-CONTROLES — a ordem que o botao direito apertado daria se fosse solto agora: o tile e o arrasto que
+   *  escolhe a frente. `null` sem o botao apertado de mao vazia. */
+  mira(): { readonly tile: TileClicado; readonly de: PontoNoMundo; readonly ate: PontoNoMundo } | null;
 }
 
 /**
@@ -136,7 +139,7 @@ export function criarEntradaDoMapa(
   // F26b — o clique de mao vazia que pode virar caixa: onde comecou, onde esta, o shift
   let gesto: { inicio: PontoNoMundo; fim: PontoNoMundo; somar: boolean } | null = null;
   // C-COMBATE-01c — o botao direito de mao vazia apertado: o tile e o ponto da ordem
-  let direito: { tile: TileClicado; ponto: PontoNoMundo | null } | null = null;
+  let direito: { tile: TileClicado; ponto: PontoNoMundo | null; fim: PontoNoMundo | null } | null = null;
   const alemDoLimiar = (g: { inicio: PontoNoMundo; fim: PontoNoMundo }): boolean =>
     Math.max(Math.abs(g.fim.x - g.inicio.x), Math.abs(g.fim.y - g.inicio.y)) >= LIMIAR_DA_CAIXA_PX;
 
@@ -174,6 +177,7 @@ export function criarEntradaDoMapa(
     },
     aoArrastar(tile, ponto) {
       if (gesto !== null && ponto !== undefined) gesto = { ...gesto, fim: ponto };
+      if (direito !== null && ponto !== undefined) direito = { ...direito, fim: ponto };
       estender(tile);
     },
     aoSoltar(tile, ponto) {
@@ -194,7 +198,7 @@ export function criarEntradaDoMapa(
       if (ferramenta.modo === 'nenhum') {
         // F26b: o botao direito de mao vazia e a ordem militar (GDD §2.1); C-COMBATE-01c:
         // ela sai ao soltar, que e quando se sabe para onde o arrasto aponta
-        direito = tile === undefined ? null : { tile, ponto: ponto ?? null };
+        direito = tile === undefined ? null : { tile, ponto: ponto ?? null, fim: ponto ?? null };
         return false;
       }
       // Cancelar tambem derruba o arrasto em curso: `criarEntradaDoMapa` ja
@@ -218,6 +222,9 @@ export function criarEntradaDoMapa(
     },
     caixa() {
       return gesto !== null && alemDoLimiar(gesto) ? { a: gesto.inicio, b: gesto.fim } : null;
+    },
+    mira() {
+      return direito === null || direito.ponto === null || direito.fim === null ? null : { tile: direito.tile, de: direito.ponto, ate: direito.fim };
     },
   };
 }

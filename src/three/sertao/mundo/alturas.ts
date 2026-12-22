@@ -26,6 +26,8 @@ export interface Alturas {
   readonly nx: number;
   readonly nz: number;
   em(x: number, z: number): number;
+  /** Celulas ate a agua mais perto, ate o teto de 6; negativa dentro dela. */
+  daAgua(x: number, z: number): number;
   /** Refaz o chao plano sob os lotes. Devolve true se mudou. */
   aplainar(lotes: readonly LoteAplainado[]): boolean;
   descartar(): void;
@@ -156,6 +158,7 @@ export function criarAlturas(relevo: MapaDeRelevo | null, codigos: Uint8Array, l
   return {
     textura, faixa: { min, max }, nivelDaAgua, nx, nz,
     em: (x, z) => lerDe(atual, x, z),
+    daAgua: (x, z) => lerDe(daAgua, x, z) / POR_CELULA,
     aplainar(lotes) {
       const nova = lotes.map((l) => `${l.x0},${l.z0},${l.x1},${l.z1}`).join(';');
       if (nova === assinatura) return false;

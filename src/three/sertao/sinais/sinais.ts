@@ -10,13 +10,14 @@ import { corDoBando } from '../cores';
 import type { CamadaDeGente } from '../gente/camada';
 import type { Ambiente } from '../materia/ambiente';
 import { MARCA, Marcas } from '../materia/marcas';
-import type { Quadro } from '../nucleo/camada';
+import type { Quadro, Recibo } from '../nucleo/camada';
 import type { CamadaDePredios } from '../predios/camada';
 import type { VisaoLocal } from '../ponte/visao-local';
 
 /** Cores dos sinais, em RGB linear: gelo da selecao, verde do que cabe, vermelho do que nao, ocre do alerta. */
 const COR = { gelo: [0.871, 0.973, 1.0], cabe: [0.184, 0.701, 0.323], recusa: [0.956, 0.162, 0.107], alerta: [1.0, 0.462, 0.069] } as const;
 const DESTINO_MS = 1400;
+const RECIBO_MS = 520;
 
 /** O que a ferramenta na mao faria agora: a etiqueta junto do cursor le daqui. */
 export interface Previa {
@@ -53,6 +54,8 @@ export function lerPrevia(estado: GameState, q: Quadro): Previa | null {
 
 export interface Sinais {
   readonly previa: Previa | null;
+  /** Quantas marcas o ultimo quadro pos no chao: a prova de que o sinal foi desenhado, e nao so guardado. */
+  readonly marcas: number;
   sincronizar(estado: GameState, visao: VisaoLocal): void;
   desenhar(q: Quadro): void;
   reiniciar(): void;
@@ -65,8 +68,42 @@ export function criarSinais(cena: Scene, a: Ambiente, fracao: IUniform<number>, 
   let estado: GameState | null = null;
   let previa: Previa | null = null;
   let chaveDaPrevia = '';
+  /** O anel de quem recebeu a ordem fecha sobre ele; o alvo ganha a mira. A forma muda com a ordem, nao so a cor. */
+  function desenharRecibo(r: Recibo, t: number): void {
+    // o relogio do quadro pode estar um fio atras do clique: o sinal nasce assim mesmo
+    if (t >= 1) return;
+    const k = Math.max(0, t);
+    const forca = 1 - k * k;
+    const ataque = r.tipo === 'atacar' || r.tipo === 'converter' || r.tipo === 'investir';
+    const cor: readonly [number, number, number] = ataque ? COR.alerta : COR.gelo;
+    for (const id of r.tropa) {
+      const c = gente.vivos.get(id);
+      if (c === undefined) continue;
+      const raio = (c.familia === 'montado' ? 0.52 : 0.33) * (r.tipo === 'dividir' ? 1 + 0.7 * k : 1.7 - 0.7 * k);
+      if (r.tipo === 'parar') perto.por(MARCA.lote, c.x0, c.z0, c.x1, c.z1, raio, raio, 0, ...cor, forca);
+      else perto.por(MARCA.anel, c.x0, c.z0, c.x1, c.z1, raio, raio, 0, ...cor, forca);
+    }
+    if (r.lote !== null) {
+      // a planta bate no chao: o contorno do lote chega de fora e assenta
+      const folga = 0.35 * (1 - k);
+      const [x, z] = [r.lote.gx + r.lote.largo / 2, r.lote.gy + r.lote.fundo / 2];
+      const tinta: readonly [number, number, number] = r.lote.cabe ? COR.cabe : COR.recusa;
+      largas.por(MARCA.lote, x, z, x, z, r.lote.largo / 2 + folga, r.lote.fundo / 2 + folga, 0, ...tinta, forca);
+    }
+    if (r.alvo === null) return;
+    const alvo = gente.vivos.get(r.alvo);
+    const casa = alvo === undefined ? predios.naTela.get(r.alvo) : undefined;
+    if (alvo !== undefined) {
+      const raio = 0.62 - 0.2 * k;
+      perto.por(MARCA.recusa, alvo.x0, alvo.z0, alvo.x1, alvo.z1, raio, raio, Math.PI / 4, ...COR.recusa, forca);
+    } else if (casa !== undefined) {
+      const { x0, z0, x1, z1 } = casa.lote;
+      largas.por(MARCA.recusa, (x0 + x1) / 2, (z0 + z1) / 2, (x0 + x1) / 2, (z0 + z1) / 2, (x1 - x0) / 2 + 0.2 * (1 - k), (z1 - z0) / 2 + 0.2 * (1 - k), 0, ...COR.recusa, forca);
+    }
+  }
   return {
     get previa() { return previa; },
+    get marcas() { return perto.quantos + largas.quantos; },
     sincronizar(agora) { estado = agora; chaveDaPrevia = ''; },
     desenhar(q) {
       perto.limpar(); largas.limpar();
@@ -87,6 +124,18 @@ export function criarSinais(cena: Scene, a: Ambiente, fracao: IUniform<number>, 
         const t = (q.agoraMs - mao.destino.desdeMs) / DESTINO_MS;
         if (t >= 0 && t < 1) { const x = mao.destino.gx + 0.5; const z = mao.destino.gy + 0.5; perto.por(MARCA.destino, x, z, x, z, 0.46, 0.46, 0, ...COR.gelo, 1, t); }
       }
+      if (mao.fileira !== null) {
+        // um pe de cada homem no chao, e a seta da frente so na primeira fileira
+        const giro = Math.PI - mao.fileira.direcao * (Math.PI / 4);
+        const [fx, fz] = [Math.sin(giro), Math.cos(giro)];
+        const naFrente = Math.max(...mao.fileira.lugares.map((t) => t.gx * fx + t.gy * fz));
+        for (const t of mao.fileira.lugares) {
+          const x = t.gx + 0.5; const z = t.gy + 0.5;
+          perto.por(MARCA.anel, x, z, x, z, 0.27, 0.27, 0, ...COR.gelo, 0.8);
+          if (t.gx * fx + t.gy * fz > naFrente - 0.6) perto.por(MARCA.seta, x + fx * 0.44, z + fz * 0.44, x + fx * 0.44, z + fz * 0.44, 0.17, 0.17, giro, ...COR.gelo, 0.95);
+        }
+      }
+      if (mao.recibo !== null) desenharRecibo(mao.recibo, (q.agoraMs - mao.recibo.desdeMs) / RECIBO_MS);
       // a regra so e consultada quando a mao ou o estado mudam, nunca a cada quadro
       const f = mao.ferramenta;
       const chave = `${f.modo}|${f.predioAtivo ?? ''}|${f.culturaAtiva ?? ''}|${mao.celula === null ? '' : `${mao.celula.gx},${mao.celula.gy}`}|${mao.trecho?.length ?? 0}`;

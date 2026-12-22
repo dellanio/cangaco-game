@@ -11256,6 +11256,47 @@ com ela, 34 e nenhuma, porque quem espera em casa come duas comidas de uma vez e
    lavoura (nove pés) tem teto próprio de 900/330/90 e a de minério (monte de pedras) de 560/260/60. Todo modelo está no manifesto com hash, origem e licença, e a falta de um
    arquivo aparece como erro nomeado, nunca como caixa silenciosa. Um teste confere.
 
+### Bloco B3 — a conclusão do recorte (roda depois de B2)
+
+#### K-ARTE-RECORTE-VILA-QUE-ANDA — a vila de prova trabalha enquanto se olha para ela
+**Aceite (escrito antes do código):** medido no piloto, a roça do recorte fica fora do alcance do Roçado (alcance 2 a partir
+do lote), ninguém trabalha na serraria pronta, e a partir do passo 1.300 a vila para inteira.
+1. Em 3.000 passos sem ordem nenhuma: o roceiro colhe na roça, o moinho e a padaria fecham pelo menos três ciclos cada depois do passo
+   1.500, a serraria pronta produz, e nenhum trabalhador passa mais de 600 passos seguidos parado por falta de insumo. Teste sem tela.
+2. O que o piloto já garantia continua: conteúdo, lotes que a regra aceita, mesmo hash para a mesma semente e os três percursos.
+
+#### K-ARTE-RECORTE-RODADAS — duas rodadas comparadas, com nota ≥ 8 em cada vista
+**Aceite (escrito antes do código):**
+1. `tools/sertao/vistas.mjs --rodada N --situacao vila|luta` abre o build de produção, na mesma semente, passo, câmera e comandos, e grava em
+   `docs/propostas/evidencias/recorte/rodada-N/<situacao>/`: as 12 vistas (80, 44 e 22 px a 1080p × seca e chuva × cor e cinza), um filme curto em
+   velocidade normal (aproximar, selecionar, marchar, interromper com `Esc` e sair), o custo do quadro (CPU p50/p95, chamadas,
+   triângulos, texturas) e o estado observado (tick, hash, lado, clima, px reais). O script lê o clima e o zoom de volta do jogo e falha se
+   não forem os pedidos.
+2. A rodada 1 é o visual do piloto na vila que anda; a 2 vem depois das correções. Mesmo hash nas duas. Mais uma **segunda situação de
+   controle** (outra semente e outro lugar: a luta do bando), também antes e depois.
+3. Correções pedidas pela crítica do piloto: cavalo que se reconhece nas oito direções e em 22 px; rua com pó, trilha e pisada; capim com
+   manchas de sombra e verde perto da água; margem do açude sem borrão; fileiras que se separam em cinza; vida (fumaça, gente
+   trabalhando, pássaro, pano ao vento).
+4. `critica.md` por rodada: nota de 0 a 10 por vista em silhueta, materiais, luz, legibilidade, assentamento, identidade regional e vida, com o
+   sinal na imagem que sustenta a nota, o pior defeito e o lugar dele. Na rodada final toda nota é ≥ 8. Se não for, entra outra rodada.
+5. Prancha antes/depois em pares, no mesmo enquadramento, sem perda de leitura em nenhuma vista.
+
+#### K-ARTE-RECORTE-SEM-TEXTO — a cena explica sem rótulo
+**Aceite (escrito antes do código):** com todo texto da página escondido (etiquetas, painéis e números), as capturas mostram de onde vem o
+fubá (saco na porta do moinho e no ombro do carregador), por que a padaria parou (o desenho do que falta sobre a casa, sem fumaça) e para
+onde a tropa olha (parada e em marcha). Cada captura traz ao lado o estado lido do jogo, e um teste confere que a causa desenhada é a causa da
+regra. Rótulo só confirma; se a leitura depender dele, a forma é refeita.
+
+#### K-TELA-RESPOSTA-AOS-CONTROLES — todo gesto responde no próximo quadro
+**Aceite (escrito antes do código):**
+1. No build de produção, com a partida andando: seleção, prévia de rua e de obra, ordem de marcha, formação arrastada, atirar, parar,
+   dividir, juntar, `Esc`, botão direito com e sem ferramenta, pausa com `P` e volta para a aba. Para cada gesto o registro guarda a entrada, o
+   primeiro quadro que mudou, quantos quadros passaram, o tick em que a regra decidiu e o resultado (aceito ou o motivo da recusa).
+2. Sinal local em até 2 quadros depois do gesto. Contagem de quadros, nunca tempo, é o que se afirma.
+3. Um gesto gera só os comandos previstos para o bando (nenhum dobrado, nenhum depois do `Esc`). A volta para a aba não dispara passos
+   acumulados nem repete som ou efeito.
+4. Os três percursos do piloto passam de novo depois de B2, com atirador, socorro e recomposição no da tropa.
+
 ### Bloco B2 — a batalha (sim e tela; a referência é o KaM, `src/units/KM_UnitGroup.pas` no `731a8a4`)
 
 Vale para os oito: cada regra tem teste de sim; o que o jogador faz tem roteiro com o mouse e o teclado em `sertao.html`. Número novo
