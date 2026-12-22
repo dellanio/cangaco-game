@@ -3,6 +3,7 @@ export type Leitor = (caminho: string) => string | null;
 export function motivoDaProibicao(caminho: string): string | null;
 export function fechoDeImports(entradas: readonly string[], ler?: Leitor): Map<string, string | null>;
 export function corrente(fecho: Map<string, string | null>, arquivo: string): string[];
+export function violacoesDoFecho(fecho: Map<string, string | null>): Violacao[];
 export function violacoesDosImports(entradas: readonly string[], ler?: Leitor): Violacao[];
 export function urlsDoCss(css: string): string[];
 export function violacoesDoCss(css: string): Violacao[];

@@ -50,23 +50,29 @@ function especificadores(arquivo, texto) {
 /**
  * Todos os arquivos (e pacotes) que a entrada carrega, com o caminho de quem os puxou.
  * `ler(caminho)` devolve o texto ou `null`: o teste passa uma arvore de mentira para plantar a violacao.
+ * Cada caminho e lido uma vez so (K-ENTREGA-ISOLAMENTO-LE-UMA-VEZ): descobrir a extensao e abrir o arquivo pedem o mesmo texto.
  */
 export function fechoDeImports(entradas, ler = lerDoDisco) {
   const visto = new Map();
+  const textos = new Map();
+  const textoDe = (caminho) => {
+    if (!textos.has(caminho)) textos.set(caminho, ler(caminho));
+    return textos.get(caminho);
+  };
   const fila = entradas.map((e) => ({ arquivo: barra(e), por: null }));
   while (fila.length > 0) {
     const { arquivo, por } = fila.shift();
     if (visto.has(arquivo)) continue;
     visto.set(arquivo, por);
     if (!/\.(ts|tsx|mts|js|mjs)$/.test(arquivo)) continue;
-    const texto = ler(arquivo);
+    const texto = textoDe(arquivo);
     if (texto === null) continue;
     for (const { alvo, glob } of especificadores(arquivo, texto)) {
       const limpo = alvo.split('?')[0];
       if (!limpo.startsWith('.') && !limpo.startsWith('/')) { fila.push({ arquivo: `node_modules/${limpo}`, por: arquivo }); continue; }
       const base = limpo.startsWith('/') ? limpo.slice(1) : barra(path.posix.join(path.posix.dirname(arquivo), limpo));
       if (glob) { fila.push({ arquivo: base, por: arquivo }); continue; }
-      const achado = EXTENSOES.map((e) => base + e).find((c) => ler(c) !== null);
+      const achado = EXTENSOES.map((e) => base + e).find((c) => textoDe(c) !== null);
       fila.push({ arquivo: achado ?? `${base} (nao encontrado)`, por: arquivo });
     }
   }
@@ -84,12 +90,16 @@ export function corrente(fecho, arquivo) {
   return passos;
 }
 
-export function violacoesDosImports(entradas, ler) {
-  const fecho = fechoDeImports(entradas, ler);
+/** As violacoes de um fecho ja montado. */
+export function violacoesDoFecho(fecho) {
   return [...fecho.keys()].flatMap((a) => {
     const motivo = motivoDaProibicao(a);
     return motivo === null ? [] : [{ arquivo: a, motivo, corrente: corrente(fecho, a) }];
   });
+}
+
+export function violacoesDosImports(entradas, ler) {
+  return violacoesDoFecho(fechoDeImports(entradas, ler));
 }
 
 export function urlsDoCss(css) {

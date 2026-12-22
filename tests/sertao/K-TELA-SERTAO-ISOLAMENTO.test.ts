@@ -1,7 +1,7 @@
 // K-TELA-SERTAO-PAGINA (aceite 2 e 3) — nada do visual antigo entra na pagina nova, e o teste acusa quando entra.
 import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { corrente, fechoDeImports, urlsDoCss, violacoesDasRequisicoes, violacoesDoBuild, violacoesDoCss, violacoesDosImports } from '../../tools/sertao/isolamento.mjs';
+import { corrente, fechoDeImports, urlsDoCss, violacoesDasRequisicoes, violacoesDoBuild, violacoesDoCss, violacoesDoFecho, violacoesDosImports } from '../../tools/sertao/isolamento.mjs';
 import { ehPedidoDaPele, imagensPendentes, vestir } from '../../tools/sertao/pele.mjs';
 
 const ENTRADA = 'src/three/sertao/entrada.ts';
@@ -11,7 +11,19 @@ describe('K-TELA-SERTAO-PAGINA — o isolamento', () => {
     const fecho = fechoDeImports([ENTRADA]);
     expect(fecho.size).toBeGreaterThan(60);
     expect([...fecho.keys()].filter((a) => a.endsWith('(nao encontrado)'))).toEqual([]);
-    expect(violacoesDosImports([ENTRADA])).toEqual([]);
+    expect(violacoesDoFecho(fecho)).toEqual([]);
+  });
+  // K-ENTREGA-ISOLAMENTO-LE-UMA-VEZ
+  it('cada caminho e lido uma vez so, mesmo pedido por muitos e com a extensao por descobrir', () => {
+    const arvore: Record<string, string> = {
+      'a.ts': "import './b'; import './c'; import './d.json';", 'b.ts': "import './c'; import './a'; import './fora';", 'c.ts': "import './b'; import 'phaser';", 'd.json': '{}',
+    };
+    const pedidos = new Map<string, number>();
+    const fecho = fechoDeImports(['a.ts'], (c) => { pedidos.set(c, (pedidos.get(c) ?? 0) + 1); return arvore[c] ?? null; });
+    expect([...pedidos].filter(([, n]) => n > 1)).toEqual([]);
+    expect([...fecho.keys()].sort()).toEqual(['a.ts', 'b.ts', 'c.ts', 'd.json', 'fora (nao encontrado)', 'node_modules/phaser']);
+    expect(violacoesDoFecho(fecho)).toEqual(violacoesDosImports(['a.ts'], (c) => arvore[c] ?? null));
+    expect(violacoesDoFecho(fecho)).toEqual([{ arquivo: 'node_modules/phaser', motivo: 'phaser', corrente: ['a.ts', 'c.ts', 'node_modules/phaser'] }]);
   });
   it('a pagina aponta so para a entrada nova e para o estilo com a pele nova', () => {
     const html = readFileSync('sertao.html', 'utf8');
