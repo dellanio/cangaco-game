@@ -10,6 +10,7 @@ import { posicaoDaUnidade } from '../../sim/selectors';
 import type { Laco } from '../../laco';
 import type { Ferramenta } from '../../input/ferramenta';
 import type { Camada, Mao, Quadro, Recibo } from './nucleo/camada';
+import { resumoDaCena } from './nucleo/resumo';
 import { somarRecibo } from './sinais/recibo';
 import type { VisaoLocal } from './ponte/visao-local';
 import type { Acervo } from './acervo';
@@ -76,6 +77,8 @@ export interface Palco {
   readonly medidas: MedidasDoQuadro;
   /** So para diagnostico: memoria da placa e programas. Nada do jogo desenha por aqui. */
   readonly desenhista: WebGLRenderer;
+  /** So para diagnostico: o que vai para a placa agora, em marcas que se comparam entre paginas. */
+  resumo(): Record<string, string>;
   readonly gpu: string;
   descartar(): void;
 }
@@ -352,6 +355,7 @@ export function montarPalco(o: OpcoesDoPalco): Palco {
     get fileira() { return o.fileira(); },
     get destino() { return destino; },
     desenhista: renderer,
+    resumo: () => resumoDaCena(cena, mundo.ambiente, mundo.chaoPintado()),
     get vista() { return vista; },
     get celulaSobOMouse() { return sobOMouse; },
     telaDaCelula(tile) {

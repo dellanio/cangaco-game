@@ -112,7 +112,7 @@ try {
   if (!args.includes('--semFilme')) {
     const provisorio = path.join(RAIZ, 'test-output', `filme-${nome}`);
     rmSync(provisorio, { recursive: true, force: true });
-    const f = await jogo.abrir(busca, provisorio);
+    const f = await jogo.abrir(busca, { filme: provisorio });
     await preparar(f);
     const tela = (gx, gy) => f.evaluate((t) => window.__sertao.palco.telaDaCelula(t), { gx, gy });
     const tropa = () => f.evaluate(() => { const e = window.__sertao.estado(); const u = e.unidades.ordem.map((id) => e.unidades.porId[id]).filter((x) => x.lado === window.__sertao.lado && ['militia', 'bowman', 'knight'].includes(x.tipo)); return { x0: Math.min(...u.map((q) => q.gx)), x1: Math.max(...u.map((q) => q.gx)), y0: Math.min(...u.map((q) => q.gy)), y1: Math.max(...u.map((q) => q.gy)) }; });

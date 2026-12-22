@@ -23,9 +23,10 @@ export async function abrirJogo({ pagina = 'sertao.html', placa = 'rtx', largura
   const erros = [];
   return {
     navegador, erros, versao: navegador.version(),
-    /** `filme`: pasta onde o navegador grava a tela enquanto a aba vive. `ate`: o seletor que diz que a pagina abriu, quando nao e a partida. */
-    async abrir(busca, filme, ate) {
-      const aba = await navegador.newPage({ viewport: { width: largura, height: altura }, deviceScaleFactor: 1, ...(filme === undefined ? {} : { recordVideo: { dir: filme, size: { width: largura, height: altura } } }) });
+    /** `filme`: pasta onde o navegador grava a tela enquanto a aba vive. `ate`: o seletor que diz que a pagina abriu, quando nao e a
+     *  partida. `contexto`: outra aba do mesmo perfil, com os mesmos saves. */
+    async abrir(busca, { filme, ate, contexto } = {}) {
+      const aba = await (contexto ?? navegador).newPage(contexto !== undefined ? {} : { viewport: { width: largura, height: altura }, deviceScaleFactor: 1, ...(filme === undefined ? {} : { recordVideo: { dir: filme, size: { width: largura, height: altura } } }) });
       aba.on('pageerror', (e) => erros.push(String(e)));
       aba.on('console', (m) => { if (m.type() === 'error') erros.push(m.text()); });
       await aba.goto(`http://localhost:${p.porta}/${pagina}${busca}`, { timeout: 60_000 });
