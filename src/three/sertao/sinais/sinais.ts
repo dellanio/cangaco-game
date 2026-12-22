@@ -1,9 +1,6 @@
 // O que o jogador precisa enxergar da propria mao: quem esta escolhido, para onde vai, onde a obra cabe e por que nao cabe.
 import type { IUniform, Scene } from 'three';
 import { previaDeAlcance } from '../../../render/alcance-de-colheita';
-import { canPlowField } from '../../../sim/campos';
-import { canPlaceRoad, chaveDeTile } from '../../../sim/estradas';
-import { canPlace } from '../../../sim/placement';
 import { gameData } from '../../../sim/data';
 import type { GameState } from '../../../sim/state';
 import { corDoBando } from '../cores';
@@ -13,45 +10,14 @@ import { MARCA, Marcas } from '../materia/marcas';
 import type { Quadro, Recibo } from '../nucleo/camada';
 import type { CamadaDePredios } from '../predios/camada';
 import type { VisaoLocal } from '../ponte/visao-local';
+import { lerPrevia } from './previa';
+import type { Previa } from './previa';
 
 /** Cores dos sinais, em RGB linear: gelo da selecao, verde do que cabe, vermelho do que nao, ocre do alerta. */
 // a cor vai na chamada como tres numeros: espalhar o vetor cria uma lista por marca a cada quadro
 const COR = { gelo: [0.871, 0.973, 1.0], cabe: [0.184, 0.701, 0.323], recusa: [0.956, 0.162, 0.107], alerta: [1.0, 0.462, 0.069] } as const;
 const DESTINO_MS = 1400;
 const RECIBO_MS = 520;
-
-/** O que a ferramenta na mao faria agora: a etiqueta junto do cursor le daqui. */
-export interface Previa {
-  readonly tipo: 'predio' | 'estrada' | 'campo' | 'apagar';
-  readonly predio: string | null;
-  readonly cabe: boolean;
-  readonly motivo: string | null;
-  /** Pedras da estrada; o custo do predio sai do dado dele. */
-  readonly pedras: number;
-  readonly celulas: readonly { readonly gx: number; readonly gy: number }[];
-}
-
-export function lerPrevia(estado: GameState, q: Quadro): Previa | null {
-  const { ferramenta: f, celula, trecho } = q.mao;
-  if (f.modo === 'nenhum' || celula === null) return null;
-  if (f.modo === 'predio') {
-    if (f.predioAtivo === null) return null;
-    const r = canPlace(estado, f.predioAtivo, celula.gx, celula.gy);
-    return { tipo: 'predio', predio: f.predioAtivo, cabe: r.ok, motivo: r.ok ? null : r.motivo, pedras: 0, celulas: [celula] };
-  }
-  const celulas = [...new Map((trecho ?? [celula]).map((t) => [chaveDeTile(t), t])).values()];
-  if (f.modo === 'apagar-campo' || f.modo === 'demolir-estrada') {
-    const alvo = celulas.filter((t) => { const k = chaveDeTile(t); return f.modo === 'apagar-campo' ? estado.camposPlanejados[k] !== undefined : estado.estradas[k] === true || estado.estradasPlanejadas[k] === true; });
-    return { tipo: 'apagar', predio: null, cabe: alvo.length > 0, motivo: null, pedras: 0, celulas: alvo.length > 0 ? alvo : celulas };
-  }
-  if (f.modo === 'campo') {
-    if (f.culturaAtiva === null) return null;
-    const r = canPlowField(estado, f.culturaAtiva, celulas);
-    return { tipo: 'campo', predio: null, cabe: r.ok, motivo: r.ok ? null : r.motivo, pedras: 0, celulas };
-  }
-  const r = canPlaceRoad(estado, celulas);
-  return { tipo: 'estrada', predio: null, cabe: r.ok, motivo: r.ok ? null : r.motivo, pedras: r.ok ? r.novos.length * gameData.terreno.estrada.custoStonePorTile : 0, celulas };
-}
 
 export interface Sinais {
   readonly previa: Previa | null;
@@ -67,6 +33,7 @@ export function criarSinais(cena: Scene, a: Ambiente, fracao: IUniform<number>, 
   const perto = new Marcas(cena, a, fracao, 1600, 1, 4, false);
   const largas = new Marcas(cena, a, fracao, 8, 24, 3, false);
   let estado: GameState | null = null;
+  let visao: VisaoLocal | null = null;
   let previa: Previa | null = null;
   let chaveDaPrevia = '';
   /** O anel de quem recebeu a ordem fecha sobre ele; o alvo ganha a mira. A forma muda com a ordem, nao so a cor. */
@@ -105,10 +72,10 @@ export function criarSinais(cena: Scene, a: Ambiente, fracao: IUniform<number>, 
   return {
     get previa() { return previa; },
     get marcas() { return perto.quantos + largas.quantos; },
-    sincronizar(agora) { estado = agora; chaveDaPrevia = ''; },
+    sincronizar(agora, v) { estado = agora; visao = v; chaveDaPrevia = ''; },
     desenhar(q) {
       perto.limpar(); largas.limpar();
-      if (estado === null) return;
+      if (estado === null || visao === null) return;
       const { mao } = q;
       for (const id of mao.tropa) {
         const c = gente.vivos.get(id);
@@ -140,11 +107,11 @@ export function criarSinais(cena: Scene, a: Ambiente, fracao: IUniform<number>, 
       // a regra so e consultada quando a mao ou o estado mudam, nunca a cada quadro
       const f = mao.ferramenta;
       const chave = `${f.modo}|${f.predioAtivo ?? ''}|${f.culturaAtiva ?? ''}|${mao.celula === null ? '' : `${mao.celula.gx},${mao.celula.gy}`}|${mao.trecho?.length ?? 0}`;
-      if (chave !== chaveDaPrevia) { chaveDaPrevia = chave; previa = lerPrevia(estado, q); }
+      if (chave !== chaveDaPrevia) { chaveDaPrevia = chave; previa = lerPrevia(estado, visao, mao); }
       let alcance = null;
       predios.fantasma = null;
       if (previa !== null) {
-        const cor: readonly [number, number, number] = previa.tipo === 'apagar' ? COR.alerta : previa.cabe ? COR.cabe : COR.recusa;
+        const cor: readonly [number, number, number] = previa.tipo === 'apagar' || previa.incerto ? COR.alerta : previa.cabe ? COR.cabe : COR.recusa;
         const tipo = previa.cabe ? MARCA.celula : MARCA.recusa;
         if (previa.predio !== null) {
           const [l, h] = gameData.predios.find((p) => p.id === previa!.predio)?.tamanho ?? [1, 1];
@@ -154,14 +121,14 @@ export function criarSinais(cena: Scene, a: Ambiente, fracao: IUniform<number>, 
           // a faixa sul e a porta: e por ela que a carga entra
           perto.por(MARCA.seta, x, gy + h! + 0.42, x, gy + h! + 0.42, 0.26, 0.26, Math.PI, cor[0], cor[1], cor[2], 0.95);
           predios.fantasma = { tipo: previa.predio, x, z, cabe: previa.cabe };
-          alcance = previaDeAlcance(estado, previa.predio, gx, gy);
+          alcance = previaDeAlcance(visao.conhecido.ler(estado), previa.predio, gx, gy);
         } else for (const c of previa.celulas) perto.por(tipo, c.gx + 0.5, c.gy + 0.5, c.gx + 0.5, c.gy + 0.5, 0.47, 0.47, 0, cor[0], cor[1], cor[2], 0.95);
       } else if (mao.predioAberto !== null) {
         const p = predios.naTela.get(mao.predioAberto);
         if (p !== undefined) {
           const { x0, z0, x1, z1 } = p.lote;
           largas.por(MARCA.lote, (x0 + x1) / 2, (z0 + z1) / 2, (x0 + x1) / 2, (z0 + z1) / 2, (x1 - x0) / 2 + 0.04, (z1 - z0) / 2 + 0.04, 0, COR.gelo[0], COR.gelo[1], COR.gelo[2], 0.95);
-          alcance = previaDeAlcance(estado, p.tipo, x0, z0);
+          alcance = previaDeAlcance(visao.conhecido.ler(estado), p.tipo, x0, z0);
         }
       }
       if (alcance !== null) {
@@ -170,7 +137,7 @@ export function criarSinais(cena: Scene, a: Ambiente, fracao: IUniform<number>, 
       }
       perto.enviar(); largas.enviar();
     },
-    reiniciar() { estado = null; previa = null; chaveDaPrevia = ''; },
+    reiniciar() { estado = null; visao = null; previa = null; chaveDaPrevia = ''; },
     descartar() { perto.descartar(); largas.descartar(); },
   };
 }

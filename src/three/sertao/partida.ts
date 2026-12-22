@@ -78,6 +78,7 @@ import type { Acervo } from './acervo';
 import { ligarDiagnostico } from './diagnostico';
 import { iconeDaMercadoria, iconeDoPredio, retratosDaTropa } from './interface/icones';
 import { montarPalco } from './palco';
+import { criarPedidos } from './sinais/previa';
 import { fileiraDaMira, reciboDoComando } from './sinais/recibo';
 import { criarVisaoLocal } from './ponte/visao-local';
 import { montarSom } from './som';
@@ -130,6 +131,7 @@ export function iniciarPartida(o: OpcoesDaPartida): void {
       selecao.selecionar(null);
       selecaoMilitar.limpar();
       som.reiniciar();
+      pedidos.reiniciar();
       comandosDoJogador = 0;
       origem.substituir(estado);
     },
@@ -149,13 +151,15 @@ export function iniciarPartida(o: OpcoesDaPartida): void {
 
   // A conta diz ao som que a recusa do proximo passo e deste jogador.
   let comandosDoJogador = 0;
+  const pedidos = criarPedidos();
   function enviar(comando: Command): void {
     sessao.enviar(comando);
     comandosDoJogador += 1;
-    const recibo = reciboDoComando(sessao.estado, comando);
+    pedidos.pedir(comando, sessao.estado.tick);
+    const recibo = reciboDoComando(sessao.estado, visao, comando);
     if (recibo !== null) palco.confirmar(recibo);
     if (comando.type === 'PlaceBlueprint') som.eventos.pedirPlanta();
-    if (comando.type === 'PlaceRoad') som.eventos.pedirRua(sessao.estado, comando.tiles, gameData);
+    if (comando.type === 'PlaceRoad') som.eventos.pedirRua(visao.conhecido.ler(sessao.estado), comando.tiles, gameData);
   }
 
   const ferramenta = criarFerramenta();
@@ -234,7 +238,9 @@ export function iniciarPartida(o: OpcoesDaPartida): void {
         { ...(direcao === null ? {} : { direcao }), ...(colunas === null ? {} : { colunas }) },
       );
       for (const comando of ordem.comandos) enviar(comando);
-      if (ordem.marcarDestino !== null) palco.marcarDestino(ordem.marcarDestino);
+      // a ordem desvia para a porta da casa que ninguem viu; a marca fica onde o jogador clicou, para nao contar que ela existe
+      const casa = predioNoTile(sessao.estado, tile.gx, tile.gy);
+      if (ordem.marcarDestino !== null) palco.marcarDestino(casa !== null && !visao.predio(casa) ? tile : ordem.marcarDestino);
     },
   });
 
@@ -278,7 +284,7 @@ export function iniciarPartida(o: OpcoesDaPartida): void {
     acervo: o.acervo,
     pai, entrada, navegacao, laco, visao, ferramenta,
     tropa: () => selecaoMilitar.ids, predioAberto: () => selecao.predio,
-    fileira: () => fileiraDaMira(sessao.estado, soldadosDoJogador(selecaoMilitar.ids), entrada.mira(), painelGrupo.colunas(), gameData),
+    fileira: () => fileiraDaMira(visao.conhecido.ler(sessao.estado), soldadosDoJogador(selecaoMilitar.ids), entrada.mira(), painelGrupo.colunas(), gameData),
     // em rede a tela abre na vila deste lado; no solo, onde o mapa manda
     centro: rede === null ? centroDaVilaInicial : centroDaVila(sessao.estado, gameData, ladoLocal),
   });
@@ -293,6 +299,8 @@ export function iniciarPartida(o: OpcoesDaPartida): void {
   function atualizar(s: GameState): void {
     // a vista deste passo vem ANTES de qualquer painel: predio inimigo que saiu dela fecha sem mostrar nada
     palco.atualizar(s);
+    const recusa = pedidos.ouvir(s, visao);
+    if (recusa !== null) palco.recusar(recusa);
     if (selecao.predio !== null && (!visao.predio(selecao.predio) || predioClicavel(s, selecao.predio, ladoLocal) === null)) selecao.selecionar(null);
     for (const parte of [minimapa, hud, barraRapida, relogioDoSol, estatisticas, distribuicao, menu, painel, painelGrupo, barraDaTropa, alertas, contadorDePaz, avisoDeOrdem]) parte.atualizar(s);
     // destino que ninguem vai alcancar nao fica marcado

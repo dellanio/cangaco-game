@@ -19,6 +19,8 @@ import type { Efeitos } from '../efeitos/efeitos';
 import { criarPassaros } from '../efeitos/passaros';
 import { criarPlacas } from '../sinais/placas';
 import type { CamadaDePlacas } from '../sinais/placas';
+import { criarPlanos } from '../sinais/planos';
+import type { Planos } from '../sinais/planos';
 import { criarSinais } from '../sinais/sinais';
 import type { Sinais } from '../sinais/sinais';
 import { criarAgua } from './agua';
@@ -40,6 +42,7 @@ export interface Mundo extends Camada {
   readonly predios: CamadaDePredios;
   readonly gente: CamadaDeGente;
   readonly sinais: Sinais;
+  readonly planos: Planos;
   readonly placas: CamadaDePlacas;
   readonly efeitos: Efeitos;
   /** As texturas que o estado pinta no chao: rua, rocado e terreiro numa, a altura na outra. Para teste e diagnostico. */
@@ -72,6 +75,7 @@ export function criarMundo(cena: Scene, acervo: Acervo): Mundo {
   const estoque = criarEstoque(casas, acervo, alturas);
   const gente = criarCamadaDeGente(cena, ambiente, acervo, fracao);
   const sinais = criarSinais(cena, ambiente, fracao, predios, gente);
+  const planos = criarPlanos(cena, ambiente, fracao);
   const placas = criarPlacas(cena, ambiente, fracao, acervo, alturas, predios, gente);
   const efeitos = criarEfeitos(cena, ambiente, acervo, alturas, predios, gente);
   const passaros = criarPassaros(cena, ambiente);
@@ -81,7 +85,7 @@ export function criarMundo(cena: Scene, acervo: Acervo): Mundo {
   /** O chao mudou nestas celulas: o canteiro de cada uma nasce de novo. */
   const revolver = (celulas: ReadonlySet<string>): void => { for (const c of celulas) { const [x, z] = c.split(',').map(Number) as [number, number]; vegetacao.refazer(x, z); } };
   return {
-    ambiente, alturas, predios, gente, sinais, placas, efeitos,
+    ambiente, alturas, predios, gente, sinais, planos, placas, efeitos,
     fixarClima(p) { clima = p; },
     chaoPintado: () => [solo.textura, alturas.textura],
     sincronizar(antes, agora, visao) {
@@ -91,6 +95,7 @@ export function criarMundo(cena: Scene, acervo: Acervo): Mundo {
       predios.sincronizar(agora, visao);
       gente.sincronizar(antes, agora, visao);
       sinais.sincronizar(agora, visao);
+      planos.sincronizar(agora, visao);
       placas.sincronizar(agora, visao.lado);
       efeitos.sincronizar(antes, agora, visao);
       if (visao.estradas !== ruas) { ruas = visao.estradas; revolver(solo.ruas(visao.estradas)); }
@@ -119,11 +124,12 @@ export function criarMundo(cena: Scene, acervo: Acervo): Mundo {
       gente.desenhar(q);
       contato.desenhar(predios, gente, estoque.chao);
       sinais.desenhar(q);
+      planos.enquadrar(q.vista);
       placas.desenhar(q);
       efeitos.desenhar(q);
       passaros.enquadrar(q.vista);
     },
-    reiniciar() { nevoa.reiniciar(); vegetacao.reiniciar(); predios.reiniciar(); estoque.reiniciar(); gente.reiniciar(); sinais.reiniciar(); placas.reiniciar(); efeitos.reiniciar(); ruas = null; },
-    descartar() { for (const x of [luz, terreno, agua, vegetacao, predios, estoque, casas, gente, contato, sinais, placas, efeitos, passaros, solo, alturas, nevoa]) x.descartar(); },
+    reiniciar() { nevoa.reiniciar(); vegetacao.reiniciar(); predios.reiniciar(); estoque.reiniciar(); gente.reiniciar(); sinais.reiniciar(); planos.reiniciar(); placas.reiniciar(); efeitos.reiniciar(); ruas = null; },
+    descartar() { for (const x of [luz, terreno, agua, vegetacao, predios, estoque, casas, gente, contato, sinais, planos, placas, efeitos, passaros, solo, alturas, nevoa]) x.descartar(); },
   };
 }

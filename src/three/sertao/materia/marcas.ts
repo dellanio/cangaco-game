@@ -6,7 +6,7 @@ import { GLSL_AMBIENTE } from './ambiente';
 import type { Ambiente } from './ambiente';
 import { Lote } from './lote';
 
-export const MARCA = { mancha: 0, anel: 1, lote: 2, destino: 3, seta: 4, recusa: 5, celula: 6, cal: 7, lado: 12 } as const;
+export const MARCA = { mancha: 0, anel: 1, lote: 2, destino: 3, seta: 4, recusa: 5, celula: 6, cal: 7, rua: 8, sulco: 9, lado: 12 } as const;
 export type TipoDeMarca = keyof typeof MARCA;
 
 const VERTICE = /* glsl */`
@@ -15,7 +15,8 @@ attribute vec4 iDe; attribute vec4 iForma; attribute vec4 iCor; attribute vec2 i
 uniform float uFracao;
 varying vec2 vLocal; varying vec2 vMeia; varying vec4 vTinta; varying float vTipo; varying vec2 vMais;
 void main() {
-  float folga = iForma.w == 0.0 ? iMais.x : 0.12;
+  // a marcacao de rua e de roca encosta na da celula vizinha: nada dela passa da borda
+  float folga = iForma.w == 0.0 ? iMais.x : iForma.w > 7.5 ? 0.0 : 0.12;
   vec2 q = position.xz * (iForma.xy + folga);
   float c = cos(iForma.z); float s = sin(iForma.z);
   vec2 centro = mix(iDe.xy, iDe.zw, uFracao);
@@ -31,6 +32,18 @@ varying vec2 vLocal; varying vec2 vMeia; varying vec4 vTinta; varying float vTip
 /** Traco de espessura fixa em pixels em volta de d = 0. */
 float traco(float d, float px) { float w = fwidth(d); return 1.0 - smoothstep(px * 0.5 - 0.5, px * 0.5 + 0.5, abs(d) / max(w, 1e-5)); }
 float dentro(float d) { return 1.0 - smoothstep(-0.5, 0.5, d / max(fwidth(d), 1e-5)); }
+/** 1 perto das beiras marcadas em bits (norte 1, leste 2, sul 4, oeste 8), na celula de lado 1. */
+float beira(int bits, float recuo, float meia) {
+  float d = 9.0;
+  if ((bits & 1) != 0) d = min(d, abs(vLocal.y + 0.5 - recuo));
+  if ((bits & 2) != 0) d = min(d, abs(vLocal.x - 0.5 + recuo));
+  if ((bits & 4) != 0) d = min(d, abs(vLocal.y - 0.5 + recuo));
+  if ((bits & 8) != 0) d = min(d, abs(vLocal.x + 0.5 - recuo));
+  float w = max(fwidth(vLocal.x), 1e-5);
+  // de longe a linha engrossa para nao sumir no pixel
+  float m = max(meia, w * 0.8);
+  return 1.0 - smoothstep(m, m + w * 1.2, d);
+}
 float caixa(vec2 p, vec2 b, float r) { vec2 q = abs(p) - b + r; return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r; }
 void main() {
   int tipo = int(vTipo + 0.5);
@@ -78,6 +91,22 @@ void main() {
     float d = abs(caixa(vLocal, vMeia, 0.02));
     float mao = texture2D(uRuido, vMundo.xz * 0.9).g;
     a = (1.0 - smoothstep(0.022, 0.055, d)) * smoothstep(0.22, 0.52, mao + 0.12);
+  } else if (tipo == 8) {
+    // a rua marcada: a terra riscada por dentro clareia conforme a calha anda, e a cal tracejada corre nas beiras
+    float mao = texture2D(uRuido, vMundo.xz * 0.9).g;
+    float corre = step(0.36, fract((vMundo.x + vMundo.z) * 1.5));
+    float linha = beira(int(vMais.x + 0.5), 0.09, 0.028) * corre * smoothstep(0.16, 0.42, mao + 0.12);
+    float terra = 0.20 + 0.34 * vMais.y;
+    cor = mix(vec3(0.50, 0.38, 0.25), vTinta.rgb, linha);
+    a = max(linha * 0.95, terra * (0.75 + 0.5 * mao));
+  } else if (tipo == 9) {
+    // a roca marcada: sulco escuro com o lombo claro do lado, deitado no milho e em pe na cana
+    float s = (vMais.y > 0.5 ? vMundo.x : vMundo.z) * 3.0;
+    float onda = sin(s * 6.2832 + sin((vMais.y > 0.5 ? vMundo.z : vMundo.x) * 2.3) * 0.35);
+    float mao = texture2D(uRuido, vMundo.xz * 0.9).g;
+    float linha = beira(int(vMais.x + 0.5), 0.08, 0.026) * smoothstep(0.16, 0.42, mao + 0.12);
+    cor = mix(mix(vec3(0.115, 0.075, 0.045), vec3(0.46, 0.34, 0.21), smoothstep(-0.35, 0.65, onda)), vTinta.rgb, linha);
+    a = max(linha * 0.95, 0.62);
   } else {
     float d = caixa(vLocal, vMeia, 0.10);
     a = dentro(d) * 0.42 + traco(d, 2.0) * 0.6;
@@ -109,14 +138,14 @@ export class Marcas {
   }
   get quantos(): number { return this.lote.quantos; }
   limpar(): void { this.lote.limpar(); }
-  por(tipo: number, x0: number, z0: number, x1: number, z1: number, meiaX: number, meiaZ: number, giro: number, r: number, g: number, b: number, forca: number, mais = 0): void {
+  por(tipo: number, x0: number, z0: number, x1: number, z1: number, meiaX: number, meiaZ: number, giro: number, r: number, g: number, b: number, forca: number, mais = 0, jeito = 0): void {
     const n = this.lote.proximo();
     if (n < 0) return;
     const i = n * 4; const { iDe, iForma, iCor, iMais } = this.lote.dados as Record<keyof typeof ATRIBUTOS, Float32Array>;
     iDe[i] = x0; iDe[i + 1] = z0; iDe[i + 2] = x1; iDe[i + 3] = z1;
     iForma[i] = meiaX; iForma[i + 1] = meiaZ; iForma[i + 2] = giro; iForma[i + 3] = tipo;
     iCor[i] = r; iCor[i + 1] = g; iCor[i + 2] = b; iCor[i + 3] = forca;
-    iMais[n * 2] = mais; iMais[n * 2 + 1] = 0;
+    iMais[n * 2] = mais; iMais[n * 2 + 1] = jeito;
   }
   enviar(): void { this.lote.enviar(); }
   descartar(): void { this.lote.descartar(); this.plano.dispose(); this.material.dispose(); }
