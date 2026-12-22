@@ -220,7 +220,7 @@ export function mandarMarchar(
  *  denunciar predio ou gente que o jogador nao ve. */
 export function desenhoDaMarcha(
   state: GameState, ids: readonly string[], destino: TileDeGrid, direcao: number, colunas: number | undefined, dados: GameData,
-): TileDeGrid[] {
+): (TileDeGrid & { readonly id: string })[] {
   const { grupos } = reunir(state, ids, dados);
   const lugares = disposicao(grupos.map((g) => (colunas === undefined ? g : { ...g, colunas: colunasDaFormacao(colunas, g.membros.length, dados) })));
   const [fx, fy] = passoDaDirecao(direcao);
@@ -230,7 +230,7 @@ export function desenhoDaMarcha(
     const lugar = { gx: destino.gx + aDireita * rx - atras * fx, gy: destino.gy + aDireita * ry - atras * fy };
     const n = g.membros.length;
     const porFileira = colunasDaFormacao(colunas ?? g.colunas, n, dados);
-    return g.membros.map((_, k) => lugarNoDesenho(k, n, lugar, direcao, porFileira));
+    return g.membros.map((id, k) => ({ ...lugarNoDesenho(k, n, lugar, direcao, porFileira), id }));
   });
 }
 
