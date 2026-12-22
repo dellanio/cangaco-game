@@ -18,6 +18,8 @@
   "aDistancia": {
     "alcanceMinimo_tiles": 4,
     "alcanceMaximo_tiles": 11,
+    "folgaDaFrente_tiles": 2,
+    "_docFolga": "K-COMBATE-ATIRAR-POR-ORDEM: por ordem, o lider para no primeiro tile de onde a fileira da frente inteira alcanca o alvo, a ate estes tiles do primeiro de onde ele alcanca. No KaM ele para onde so ele alcanca (src/units/KM_UnitGroup.pas:1346-1369, no 731a8a4): de tres homens lado a lado, um atira.",
     "_docAlcance": "F28d (decisao do operador, 2026-09-28): de 4 a 11 tiles, distancia EUCLIDIANA entre os centros dos tiles. O KaM atira de 4 a 10,99 (KM_UnitWarrior.pas:837-857): 'atira a 4, nao a 3'. Encostado, o arqueiro nao atira. Era alcance_tiles 8, sem minimo.",
     "projetil": {
       "flecha": "arco (bowman)",
@@ -59,6 +61,8 @@
       "min": 12,
       "max": 13
     },
+    "atrasoPorFileira_segundos_base": 0.5,
+    "_docAtraso": "K-COMBATE-INVESTIDA-POR-FILEIRAS: a primeira fileira parte na hora, e a fileira n espera n vezes isto. Do KaM: `fDelay := aRow * 5` ticks de 100 ms (src/units/actions/KM_UnitActionStormAttack.pas:48, no 731a8a4). Hipotese de balanceamento.",
     "apenas": "infantariaCorpoACorpo",
     "incontrolavel": true,
     "_doc": "A carga acaba por DISTANCIA percorrida, nao por tempo: 12 a 13 tiles, sorteado no RNG da sim. So grupo de infantaria corpo a corpo carrega. Do KaM: STORM_SPEEDUP 1.5 (KM_ResUnits.pas:212), folego em tiles (KM_UnitActionStormAttack.pas:41-49), so grupo melee (KM_Defaults.pas:685-696). Correcao do operador, 2026-09-28: antes era duracao_segundos_base 8."
@@ -75,6 +79,26 @@
     "colunasMin": 1,
     "colunasMax": "tamanhoDoGrupo",
     "_doc": "Homens por fileira vai de 1 ao tamanho do grupo, como no KaM (KM_UnitGroup.pas:661-666). Nao ha tamanho recomendado: o '9-15' saiu (operador, 2026-09-28). O padrao da IA do KaM, 9 homens em 3 por fileira (KM_AIDefensePos.pas:223-224), e da IA, nao regra."
+  },
+  "ataqueDaIA": {
+    "reuniao_tilesDoAlvo": 14,
+    "lance_tiles": 5,
+    "contato_tilesDoAlvo": 4,
+    "ameaca_tiles": 6,
+    "prazo_segundos_base": 10,
+    "_doc": "K-IA-ATAQUE-EM-FORMACAO: a tropa da IA e das ondas junta-se a reuniao_tilesDoAlvo do alvo (no caminho da frente), avanca em lances de lance_tiles e se solta a contato_tilesDoAlvo dele, ou quando ha tropa inimiga a ameaca_tiles da frente. prazo_segundos_base: quanto se espera pelos atrasados depois que o lider chega, e quanto a cavalaria espera a frente encostar. Decisao de Pianco (no KaM cada bando vai direto ao alvo); hipoteses de balanceamento, a conferir no BALANCE_LOG."
+  },
+  "grupo": {
+    "conferirOrdem_segundos_base": 0.7,
+    "socorro_segundos_base": 0.5,
+    "_docSocorro": "K-COMBATE-SOCORRO: de quanto em quanto tempo quem esta a toa olha se o bando esta apanhando. Do KaM: a cada 5 ticks de 100 ms (`fTicker mod 5`, src/units/KM_UnitGroup.pas:2270, no 731a8a4).",
+    "perseguicao_tilesPorEspera": 4,
+    "_docPerseguicao": "K-COMBATE-PERSEGUICAO: quem persegue refaz a rota a cada conferida da ordem ate esta distancia do alvo, a cada duas ate o dobro dela, e assim por diante. Do KaM: `fTargetFollowTicker mod max(distancia div 4, 1)` (src/units/KM_UnitGroup.pas:1083-1090, no 731a8a4).",
+    "conferidasDaFileira": 24,
+    "_docConferidas": "K-COMBATE-RECOMPOSICAO: depois de a tropa parar, quantas vezes se confere se cada um esta no lugar dele (a cada conferirOrdem). Quem ficou fora vai para a vaga, e o lider troca de lugar com o vizinho ate a frente. No KaM quem esta fora do lugar volta para ele, com limite de tentativas, e so entao a ordem de marcha acaba (src/units/KM_UnitGroup.pas:996-1031, no 731a8a4). A troca do lider ate a frente e de Pianco.",
+    "raioParaJuntar_tiles": 5,
+    "_docJuntar": "K-COMBATE-GRUPO-PERMANENTE: o soldado novo entra no bando da classe dele que tiver alguem neste quadrado (GROUP_LINK_RADIUS, src/common/KM_Defaults.pas:395, no 731a8a4).",
+    "_doc": "K-COMBATE-ATIRAR-POR-ORDEM: de quanto em quanto tempo o bando confere a ordem (o alvo recuou, sumiu ou acabou). Do KaM: a cada 7 ticks de 100 ms (`fTicker mod 7`, src/units/KM_UnitGroup.pas:2273, no 731a8a4)."
   },
   "padre": {
     "_doc": "I-COMBATE-BENCAO e I-COMBATE-CONVERTER (2026-10-06; pesquisa em docs/pesquisas/2026-10-05-igreja-e-padre.md), [proposta]. A bencao: o militar a ate `raioDaBencao_tiles` (euclidiano) de um padre do mesmo lado tem a defesa x (1 + `resistencia`) no acerto contra ele; nao acumula. A conversao: o padre reza a ate `alcance_tiles` do alvo, em intervalos de `intervalo_segundos_base`; do `intervaloMinimo` em diante sorteia `chancePorIntervalo`, e o `intervaloGarantido` converte sempre (o monge do AoE2: 1,2 s, do 5o ao 9o, 38 %). Depois de converter, o padre espera `recarga_segundos_base`.",

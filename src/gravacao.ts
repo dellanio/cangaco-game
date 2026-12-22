@@ -20,7 +20,8 @@ export interface EntradaDeGravacao {
 }
 
 export interface Gravacao {
-  readonly versao: 1;
+  /** 2: K-COMBATE-GRUPO-PERMANENTE. A tropa anda e luta em bandos, e a mesma lista de comandos da outra partida. */
+  readonly versao: 2;
   /** `GameData.mapa.hash` (`loader.ts`): a gravacao recusa dados diferentes dos de quem a gravou. */
   readonly hashDosDados: string;
   /** `salvar(estadoInicial)`. */
@@ -42,7 +43,7 @@ export function criarGravador(estadoInicial: GameState, dados: GameData = gameDa
       entradas.push({ tick, comandos: [...comandos] });
     },
     gravacao() {
-      return { versao: 1, hashDosDados: dados.mapa.hash, inicial, entradas: [...entradas] };
+      return { versao: 2, hashDosDados: dados.mapa.hash, inicial, entradas: [...entradas] };
     },
   };
 }
@@ -54,7 +55,7 @@ export interface OpcoesDeReproducao {
 }
 
 export function reproduzir(g: Gravacao, opcoes: OpcoesDeReproducao, dados: GameData = gameData): GameState {
-  if (g.versao !== 1) throw new Error(`reproduzir: a gravacao e da versao ${String(g.versao)}, e esta build le a 1`);
+  if (g.versao !== 2) throw new Error(`reproduzir: a gravacao e da versao ${String(g.versao)}, e esta build le a 2`);
   if (g.hashDosDados !== dados.mapa.hash) {
     throw new Error(
       `reproduzir: os dados mudaram desde a gravacao (hash ${g.hashDosDados}, agora ${dados.mapa.hash})`,

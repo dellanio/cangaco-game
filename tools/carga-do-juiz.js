@@ -15,7 +15,7 @@
 const fs = require('node:fs');
 const WebSocket = require('ws');
 
-const VERSAO = 1;
+const VERSAO = 2; // src/rede/protocolo-da-sala.ts: VERSAO_DO_PROTOCOLO
 const ATRASO = 2;
 const JANELA_DO_SERVIDOR = ATRASO + 10; // o servidor recusa pacote alem do ultimo turno + isto
 

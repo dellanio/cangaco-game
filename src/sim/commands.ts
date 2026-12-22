@@ -264,6 +264,26 @@ export type Command =
     }
   | {
       /**
+       * K-COMBATE-PARAR-DIVIDIR-JUNTAR — o bando `grupo` para tudo e se junta em formacao onde o lider esta (a toa, no
+       * lugar que ele ja tinha). Recusado se o bando nao existe ou o lider esta em investida (`systems/grupos.ts`).
+       */
+      readonly type: 'HaltGroup';
+      readonly grupo: string;
+    }
+  | {
+      /** K-COMBATE-PARAR-DIVIDIR-JUNTAR — o bando misto separa os tipos; o de um tipo so vira dois, com no maximo um homem
+       *  de diferenca. Os dois ficam com a ordem e as fileiras do original. */
+      readonly type: 'SplitGroup';
+      readonly grupo: string;
+    }
+  | {
+      /** K-COMBATE-PARAR-DIVIDIR-JUNTAR — o bando `de` entra no fim do bando `para`, da mesma classe, e segue a ordem dele. */
+      readonly type: 'LinkGroups';
+      readonly de: string;
+      readonly para: string;
+    }
+  | {
+      /**
        * C-COMIDA-01 (fome militar com o Feed) — o Feed do grupo `unidades` (militares do
        * mesmo lado). Cada um PEDE comida se estiver abaixo de `ticksPedeComida` e ainda nao
        * tiver pedido: um serf levara uma. Recusado INTEIRO (`command-rejected`, o estado nao
@@ -275,11 +295,12 @@ export type Command =
     }
   | {
       /**
-       * F28a — manda `unidades` (militares corpo a corpo) perseguirem e golpearem a
-       * unidade `alvo`, de outro lado e com HP (militar ou mercenario). A ordem nova
+       * F28a — manda `unidades` (militares) atacarem a unidade `alvo`, de outro lado e com HP (militar ou
+       * mercenario). Os de corpo a corpo perseguem e golpeiam; os que atiram (K-COMBATE-ATIRAR-POR-ORDEM) tomam
+       * posicao ao alcance, viram e atiram (`systems/grupos.ts`). A ordem nova
        * substitui a anterior. Recusado INTEIRO (`command-rejected`, o estado nao muda)
        * se a lista e vazia, o alvo nao existe, nao tem HP ou e do mesmo lado, ou alguma
-       * unidade nao existe, nao e militar ou atira a distancia (o arqueiro e da F28d).
+       * unidade nao existe, nao e militar ou nao luta; ou se todos atiram e nao ha caminho ate o alcance.
        */
       readonly type: 'AttackUnit';
       readonly unidades: readonly string[];
@@ -341,6 +362,6 @@ const TIPOS_DE_COMANDO_POR_CHAVE: Record<Command['type'], true> = {
   EnqueueTraining: true, CancelTraining: true, SetBuildingPaused: true, SetBuildingMode: true, SetProductionQuota: true,
   AttackUnit: true, MoveUnits: true, StormAttack: true, FeedUnits: true, SetTrade: true, HireMercenary: true,
   ConvertUnit: true, TrainSoldier: true, SetBuildingRepair: true, SetStorehouseAccept: true, SetWareDistribution: true,
-  AttackBuilding: true, Surrender: true,
+  AttackBuilding: true, Surrender: true, HaltGroup: true, SplitGroup: true, LinkGroups: true,
 };
 export const TIPOS_DE_COMANDO: ReadonlySet<string> = new Set(Object.keys(TIPOS_DE_COMANDO_POR_CHAVE));

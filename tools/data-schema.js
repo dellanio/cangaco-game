@@ -84,6 +84,18 @@ const CAMPOS_ESCALONADOS = [
     unidade: 'segundos', declaraEscalaEm: 'escala' },
   { arquivo: 'combat', caminho: 'watchtower.recarga_segundos_base',
     unidade: 'segundos', declaraEscalaEm: 'escala' },
+  // K-COMBATE-ATIRAR-POR-ORDEM — de quanto em quanto tempo o bando confere a ordem.
+  { arquivo: 'combat', caminho: 'grupo.conferirOrdem_segundos_base',
+    unidade: 'segundos', declaraEscalaEm: 'escala' },
+  // K-COMBATE-INVESTIDA-POR-FILEIRAS — quanto a fileira de tras espera a da frente.
+  { arquivo: 'combat', caminho: 'stormAttack.atrasoPorFileira_segundos_base',
+    unidade: 'segundos', declaraEscalaEm: 'escala' },
+  // K-IA-ATAQUE-EM-FORMACAO — quanto o ataque da IA espera pelos atrasados.
+  { arquivo: 'combat', caminho: 'ataqueDaIA.prazo_segundos_base',
+    unidade: 'segundos', declaraEscalaEm: 'escala' },
+  // K-COMBATE-SOCORRO — de quanto em quanto tempo o bando acode os homens que lutam.
+  { arquivo: 'combat', caminho: 'grupo.socorro_segundos_base',
+    unidade: 'segundos', declaraEscalaEm: 'escala' },
   // I-COMBATE-CONVERTER — o intervalo da oracao e a recarga do padre.
   { arquivo: 'combat', caminho: 'padre.intervalo_segundos_base',
     unidade: 'segundos', declaraEscalaEm: 'escala' },

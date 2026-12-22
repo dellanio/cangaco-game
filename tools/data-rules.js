@@ -1011,6 +1011,20 @@ function validarAtiradores(dados, erros) {
     erros.push('combate/storm: stormAttack.distancia_tiles precisa de inteiros 1 <= min <= max');
   }
   if (typeof storm.incontrolavel !== 'boolean') erros.push('combate/storm: stormAttack.incontrolavel precisa ser booleano');
+  if (!(storm.atrasoPorFileira_segundos_base > 0)) erros.push('combate/storm: stormAttack.atrasoPorFileira_segundos_base precisa ser > 0');
+  // K-IA-ATAQUE-EM-FORMACAO: junta-se longe, avanca por lances e solta-se perto
+  const ataque = combate.ataqueDaIA || {};
+  for (const campo of ['reuniao_tilesDoAlvo', 'lance_tiles', 'contato_tilesDoAlvo', 'ameaca_tiles']) {
+    if (!(Number.isInteger(ataque[campo]) && ataque[campo] >= 1)) erros.push(`combate/ataque-da-ia: ataqueDaIA.${campo} precisa ser inteiro >= 1`);
+  }
+  if (!(ataque.reuniao_tilesDoAlvo > ataque.contato_tilesDoAlvo)) erros.push('combate/ataque-da-ia: ataqueDaIA.reuniao_tilesDoAlvo precisa ser maior que contato_tilesDoAlvo');
+  if (!(ataque.prazo_segundos_base > 0)) erros.push('combate/ataque-da-ia: ataqueDaIA.prazo_segundos_base precisa ser > 0');
+  if (!((combate.grupo || {}).conferirOrdem_segundos_base > 0)) erros.push('combate/grupo: grupo.conferirOrdem_segundos_base precisa ser > 0');
+  if (!((combate.grupo || {}).socorro_segundos_base > 0)) erros.push('combate/grupo: grupo.socorro_segundos_base precisa ser > 0');
+  if (!(Number.isInteger((combate.grupo || {}).perseguicao_tilesPorEspera) && combate.grupo.perseguicao_tilesPorEspera >= 1)) erros.push('combate/grupo: grupo.perseguicao_tilesPorEspera precisa ser inteiro >= 1');
+  if (!(Number.isInteger(d.folgaDaFrente_tiles) && d.folgaDaFrente_tiles >= 0)) erros.push('combate/alcance: aDistancia.folgaDaFrente_tiles precisa ser inteiro >= 0');
+  if (!(Number.isInteger((combate.grupo || {}).conferidasDaFileira) && combate.grupo.conferidasDaFileira >= 1)) erros.push('combate/grupo: grupo.conferidasDaFileira precisa ser inteiro >= 1');
+  if (!(Number.isInteger((combate.grupo || {}).raioParaJuntar_tiles) && combate.grupo.raioParaJuntar_tiles >= 1)) erros.push('combate/grupo: grupo.raioParaJuntar_tiles precisa ser inteiro >= 1');
 }
 
 // F35: a taxa da feira e quantas unidades de A se dao por uma de B — inteiro >= 1, ou a

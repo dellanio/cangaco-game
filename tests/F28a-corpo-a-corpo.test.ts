@@ -168,7 +168,7 @@ describe('F28a — o corpo a corpo', () => {
       [{ type: 'AttackUnit', unidades: ['a'], alvo: civil }, 'alvo-sem-hp'],
       [{ type: 'AttackUnit', unidades: ['fantasma'], alvo: 'b' }, 'unidade-inexistente'],
       [{ type: 'AttackUnit', unidades: [civil], alvo: 'b' }, 'unidade-nao-militar'],
-      [{ type: 'AttackUnit', unidades: ['arq'], alvo: 'b' }, 'unidade-a-distancia'],
+
       [{ type: 'AttackUnit', unidades: ['a'], alvo: 'amigo' }, 'alvo-do-proprio-lado'],
     ];
     for (const [cmd, motivo] of casos) {

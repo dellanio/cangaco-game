@@ -379,7 +379,14 @@ export interface CombateData {
   readonly multiplicadorHP: RawGameData['combat']['multiplicadorHP'];
   readonly ticksCadenciaDeAtaque: Ticks;
   readonly aDistancia: RawGameData['combat']['aDistancia'];
-  readonly stormAttack: RawGameData['combat']['stormAttack'];
+  readonly stormAttack: Pick<RawGameData['combat']['stormAttack'], 'multiplicadorVelocidade' | 'distancia_tiles' | 'apenas' | 'incontrolavel'> & {
+    /** K-COMBATE-INVESTIDA-POR-FILEIRAS — quanto cada fileira espera a da frente. */
+    readonly ticksDeAtrasoPorFileira: Ticks;
+  };
+  /** K-COMBATE-ATIRAR-POR-ORDEM — o passo do bando (`systems/grupos.ts`), em ticks. */
+  readonly grupo: { readonly ticksParaConferirAOrdem: Ticks; readonly ticksParaSocorrer: Ticks; readonly perseguicao_tilesPorEspera: number; readonly raioParaJuntar_tiles: number; readonly conferidasDaFileira: number };
+  /** K-IA-ATAQUE-EM-FORMACAO — como a tropa da IA e das ondas se junta e avanca (`systems/ataque.ts`). */
+  readonly ataqueDaIA: Pick<RawGameData['combat']['ataqueDaIA'], 'reuniao_tilesDoAlvo' | 'lance_tiles' | 'contato_tilesDoAlvo' | 'ameaca_tiles'> & { readonly ticksDePrazo: Ticks };
   /** Cadencia PROPRIA do golpe contra predio, ja em ticks (ver combat.json). */
   readonly ataqueAPredio: {
     readonly danoCorpoACorpo: number;

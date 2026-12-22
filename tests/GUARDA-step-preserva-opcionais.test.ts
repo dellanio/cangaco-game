@@ -49,6 +49,8 @@ const OPCIONAIS_DO_ESTADO = {
   times: 'persiste',
   // R3: so a criacao da partida o escreve (o dono da sala desligou a nevoa dividida); nenhum tick o apaga
   nevoaSeparada: 'persiste',
+  // K-COMBATE-ATIRAR-POR-ORDEM: o bando some quando a ordem acaba, mas o campo (e o contador dele) fica
+  grupos: 'persiste',
 } as const satisfies Record<ChavesOpcionais<GameState>, Regime>;
 
 const OPCIONAIS_DO_PREDIO = {
@@ -134,6 +136,7 @@ function estadoCheio(): { readonly state: Required<GameState>; readonly ids: Rea
     desistiram: [LADO_DO_JOGADOR + 2],
     times: { '0': 0, '1': 0 },
     nevoaSeparada: true,
+    grupos: { lista: [], proximo: 4 },
     partida: { fim: 'vitoria', tick: comLimite.tick },
     projeteis: [{
       projetil: 'arrow',

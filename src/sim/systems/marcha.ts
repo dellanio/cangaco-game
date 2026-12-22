@@ -12,13 +12,15 @@ import type { Command } from '../commands';
 import type { GameState, MotivoDeRecusaDeMarcha, Unidade } from '../state';
 import type { GameData } from '../data/types';
 import type { TileDeGrid } from '../estradas';
+import { componenteAPe } from '../alcance';
 import { classeDaUnidade } from '../condicao';
 import { buscarCaminho, passoAndavel, tileAndavel } from '../pathfinding';
 import { andar, chegou, comUnidade, militarOcupa, militarParadoEm, noTile, ocioso, semContorno, vagaEmparedadaPor } from '../units/movimento';
 import { emCargaIncontrolavel } from '../carga';
 import { primeiroNoTile } from '../indice-por-tile';
 import type { ResultadoDeSistema } from './jobs';
-import { semRetomar, viradaPeloPasso } from './combate';
+import { viradaPeloPasso } from './combate';
+import { mandarMarchar } from './grupos';
 import { DIRECAO_PADRAO, direcaoAproximada, direcaoDe, direcaoEntre, passoDaDirecao } from '../combate';
 
 export type MoveUnits = Extract<Command, { readonly type: 'MoveUnits' }>;
@@ -75,17 +77,23 @@ function colunasDoMeioParaFora(w: number): number[] {
  * C-COMBATE-01a — o tile de cada homem na formacao: fileiras de `colunas`, de frente para
  * `direcao`, a primeira centrada em `destino` (o lider no meio dela) e as outras atras. O tile do desenho
  * que nao serve (fora do mapa, sem andar, ja tomado) cai no primeiro livre dos aneis em
- * volta dele; so repete quando o mapa acaba.
+ * volta dele; so repete quando o mapa acaba. Tile a que nao se chega a pe de `de` tambem nao serve
+ * (K-COMBATE-GRUPO-PERMANENTE): uma clareira de um tile no meio da mata prendia o homem para sempre longe dos outros.
  */
 export function tilesDaFormacao(
   state: GameState, destino: TileDeGrid, n: number, direcao: number, colunas: number, dados: GameData,
+  /** K-COMBATE-GRUPO-PERMANENTE: os tiles que outro bando da mesma ordem ja tomou; os daqui entram nele. */
+  tomados: Set<string> = new Set(),
+  /** De onde a tropa vem: os lugares ficam no chao que se alcanca dali. */
+  de: TileDeGrid = destino,
 ): TileDeGrid[] {
   const [fx, fy] = passoDaDirecao(direcao);
   const [rx, ry] = passoDaDirecao(direcao + A_DIREITA);
   const { largura, altura } = dados.terreno.mapaPadrao;
   const maiorAnel = Math.max(largura, altura);
-  const tomados = new Set<string>();
-  const livre = (t: TileDeGrid): boolean => !tomados.has(`${t.gx},${t.gy}`) && tileAndavel(state, t, 'livre', dados);
+  const chao = componenteAPe(state, de, dados);
+  const livre = (t: TileDeGrid): boolean => !tomados.has(`${t.gx},${t.gy}`) && tileAndavel(state, t, 'livre', dados)
+    && (chao === -1 || componenteAPe(state, t, dados) === chao);
   const tiles: TileDeGrid[] = [];
   for (let i = 0; i < n; i += 1) {
     const fileira = Math.floor(i / colunas);
@@ -125,32 +133,18 @@ export function tilesDoGrupo(state: GameState, destino: TileDeGrid, n: number, d
   return tiles;
 }
 
-/**
- * C-COMBATE-01a — quem vai para qual vaga: o lider (o primeiro) na vaga 0, a do meio da
- * frente; cada outro, na ordem da lista, na vaga livre mais perto de onde esta (Chebyshev;
- * empate, a vaga de menor indice). Por indice fixo, virar 180 graus trocaria os homens de
- * lado passando pelo lider, e dois deles ficariam um esperando o outro para sempre.
- */
-export function vagasPorProximidade(
-  posicoes: readonly TileDeGrid[], vagas: readonly TileDeGrid[],
-): TileDeGrid[] {
-  const livres = vagas.map((_, i) => i);
-  return posicoes.map((p, i) => {
-    let melhor = 0;
-    if (i > 0) {
-      let menor = Number.POSITIVE_INFINITY;
-      livres.forEach((v, k) => {
-        const t = vagas[v] as TileDeGrid;
-        const d = Math.max(Math.abs(t.gx - p.gx), Math.abs(t.gy - p.gy));
-        if (d < menor) {
-          menor = d;
-          melhor = k;
-        }
-      });
-    }
-    const [v] = livres.splice(melhor, 1);
-    return vagas[v ?? vagas.length - 1] as TileDeGrid;
-  });
+/** `u` com a ordem de marchar ate `alvo` e virar para `direcao`. O caminho e planejado no primeiro tick do
+ *  sistema, de onde a unidade estiver. C-MOVIMENTO-02: no meio de um passo, ela o termina antes (sem o salto
+ *  para tras). */
+export function marchandoPara(u: Unidade, alvo: TileDeGrid, direcao: number): Unidade {
+  const indo = u.fsmData.caminho?.[0];
+  const progresso = u.fsmData.progresso ?? 0;
+  return {
+    ...u, fsm: FSM_MARCHANDO,
+    fsmData: indo !== undefined && progresso > 0
+      ? { caminho: [indo], progresso, alvoTile: alvo, direcaoFinal: direcao, replanejar: true }
+      : { caminho: [], progresso: 0, alvoTile: alvo, direcaoFinal: direcao },
+  };
 }
 
 export function aplicarMoveUnits(state: GameState, comando: MoveUnits, dados: GameData): ResultadoDeSistema {
@@ -166,26 +160,8 @@ export function aplicarMoveUnits(state: GameState, comando: MoveUnits, dados: Ga
   const lider = state.unidades.porId[ids[0] ?? ''];
   const direcao = comando.direcao
     ?? (lider === undefined ? DIRECAO_PADRAO : direcaoAproximada(lider, comando.destino) ?? direcaoDe(lider));
-  const colunas = colunasDaFormacao(comando.colunas, ids.length, dados);
-  const posicoes = ids.map((id) => state.unidades.porId[id] ?? comando.destino);
-  const alvos = vagasPorProximidade(posicoes, tilesDaFormacao(state, comando.destino, ids.length, direcao, colunas, dados));
-  let atual = state;
-  ids.forEach((id, i) => {
-    const u = atual.unidades.porId[id];
-    const alvo = alvos[Math.min(i, alvos.length - 1)];
-    if (u === undefined || alvo === undefined) return;
-    // o caminho e planejado no primeiro tick do sistema, de onde a unidade estiver.
-    // C-MOVIMENTO-02: no meio de um passo, ela o termina antes (sem o salto para tras)
-    const indo = u.fsmData.caminho?.[0];
-    const progresso = u.fsmData.progresso ?? 0;
-    atual = comUnidade(atual, {
-      ...semRetomar(u), fsm: FSM_MARCHANDO,
-      fsmData: indo !== undefined && progresso > 0
-        ? { caminho: [indo], progresso, alvoTile: alvo, direcaoFinal: direcao, replanejar: true }
-        : { caminho: [], progresso: 0, alvoTile: alvo, direcaoFinal: direcao },
-    });
-  });
-  return { state: atual, events: [] };
+  // K-COMBATE-GRUPO-PERMANENTE: a ordem e dos bandos (um por classe), cada um no lugar dele
+  return { state: mandarMarchar(state, ids, comando.destino, direcao, comando.colunas, dados), events: [] };
 }
 
 /**

@@ -50,20 +50,24 @@ describe('C-TELA-04 — atacar unidade pelo mouse', () => {
     expect(sobreOMeu.marcarDestino).toEqual(tileDo(meu));
   });
 
-  it('grupo com arqueiro: o corpo a corpo ataca, o arqueiro marcha ao tile (a sim o recusaria no AttackUnit)', () => {
-    const arqueiro: Unidade = { ...(s0.unidades.porId[tropa[0] as string] as Unidade), id: 'arq1', tipo: 'bowman', gx: 1, gy: 1 };
+  it('grupo com arqueiro: a sim ja aceita a ordem com todos (K-COMBATE-ATIRAR-POR-ORDEM); a tela ainda o manda marchar', () => {
+    const lider = s0.unidades.porId[tropa[0] as string] as Unidade;
+    // no tile de um cabra que sai: assim ha caminho ate o inimigo
+    const arqueiro: Unidade = { ...lider, id: 'arq1', tipo: 'bowman' };
+    const { [lider.id]: _sai, ...outros } = semPaz.unidades.porId;
+    void _sai;
     const comArqueiro: GameState = {
       ...semPaz,
-      unidades: { porId: { ...semPaz.unidades.porId, arq1: arqueiro }, ordem: [...semPaz.unidades.ordem, 'arq1'] },
+      unidades: { porId: { ...outros, arq1: arqueiro }, ordem: [...semPaz.unidades.ordem.filter((id) => id !== lider.id), 'arq1'] },
     };
-    const grupo = [...tropa, 'arq1'];
+    const grupo = [...tropa.filter((id) => id !== lider.id), 'arq1'];
     const ordem = ordemDoBotaoDireito(comArqueiro, gameData, LADO_DO_JOGADOR, grupo, tileDo(inimigo), [inimigo.id]);
     expect(ordem.comandos).toEqual([
-      { type: 'AttackUnit', unidades: tropa, alvo: inimigo.id },
+      { type: 'AttackUnit', unidades: grupo.filter((id) => id !== 'arq1'), alvo: inimigo.id },
       { type: 'MoveUnits', unidades: ['arq1'], destino: tileDo(inimigo) },
     ]);
-    const tudoNoAttack = step(comArqueiro, [{ type: 'AttackUnit', unidades: grupo, alvo: inimigo.id }], gameData);
-    expect(tudoNoAttack.events.some((e) => e.type === 'command-rejected')).toBe(true);
+    const s1 = step(comArqueiro, [{ type: 'AttackUnit', unidades: grupo, alvo: inimigo.id }], gameData);
+    expect(s1.events.filter((e) => e.type === 'command-rejected')).toEqual([]);
   });
 
   it('o ponteiro no CORPO do sprite acerta a unidade; o quadrado do pe continua vencendo', () => {

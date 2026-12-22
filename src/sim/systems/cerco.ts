@@ -25,6 +25,7 @@ import type { TileDeGrid } from '../estradas';
 import { classeDaUnidade } from '../condicao';
 import { cadenciaDoTiro, distanciaEmTiles, ehADistancia } from '../combate';
 import { semRetomar } from './combate';
+import { darOrdem } from './grupos';
 import { caixaDoPredio } from '../footprint';
 import { buscarCaminho, passoAndavel, tileAndavel } from '../pathfinding';
 import { andar, comPredio, comUnidade, noTile, ocioso } from '../units/movimento';
@@ -94,22 +95,27 @@ export function aplicarAttackBuilding(
       }],
     };
   }
-  let atual = state;
-  // `new Set`: a mesma unidade duas vezes na lista e UMA ordem, nao duas
-  for (const id of new Set(comando.unidades)) {
+  return semEventos(mandarAtacarPredio(state, comando.unidades, comando.predio, dados));
+}
+
+/** A ordem de atacar `predio` dada a `ids`, do jogador ou da IA. */
+export function mandarAtacarPredio(state: GameState, ids: readonly string[], predio: string, dados: GameData): GameState {
+  // C-COMBATE-01b: quem esta em carga nao aceita ordem. `new Set`: a mesma unidade duas vezes na lista e UMA ordem
+  const livres = [...new Set(ids)].filter((id) => !emCargaIncontrolavel(state.unidades.porId[id], dados));
+  // K-COMBATE-GRUPO-PERMANENTE: a ordem fica com os bandos dos escolhidos
+  let atual = darOrdem(state, livres, { tipo: 'atacar-predio', predio }, dados).state;
+  for (const id of livres) {
     const u = atual.unidades.porId[id];
-    // C-COMBATE-01b: quem esta em carga nao aceita ordem
-    if (u === undefined || emCargaIncontrolavel(u, dados)) continue;
     // o caminho e planejado no primeiro tick do sistema, de onde a unidade estiver
-    atual = comUnidade(atual, { ...semRetomar(u), fsm: FSM_INDO_ATACAR, fsmData: { alvo: comando.predio } });
+    if (u !== undefined) atual = comUnidade(atual, { ...semRetomar(u), fsm: FSM_INDO_ATACAR, fsmData: { alvo: predio } });
   }
-  return semEventos(atual);
+  return atual;
 }
 
 /** O anel de tiles em volta do footprint (distancia de Chebyshev 1), andaveis, em
  *  varredura de linha: de onde se golpeia o predio. F28d: para quem atira, a coroa de
  *  tiles andaveis no alcance do tiro. */
-function anelDeAtaque(state: GameState, predio: Predio, dados: GameData, aDistancia = false): readonly TileDeGrid[] {
+export function anelDeAtaque(state: GameState, predio: Predio, dados: GameData, aDistancia = false): readonly TileDeGrid[] {
   const c = caixaDoPredio(predio, dados);
   if (c === null) return [];
   if (aDistancia) {

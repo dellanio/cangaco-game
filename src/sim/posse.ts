@@ -12,6 +12,7 @@ import type { Command } from './commands';
 import type { GameEvent, GameState } from './state';
 import { chaveDeTile } from './estradas';
 import { ladoDoTile } from './state';
+import { grupoDeId } from './grupos';
 
 export type ResultadoDaPosse =
   | { readonly ok: true; readonly comando: Command }
@@ -65,6 +66,14 @@ export function verificarPosse(state: GameState, comando: Command, lado: number)
     case 'ConvertUnit': {
       const padre = state.unidades.porId[comando.padre];
       return padre !== undefined && padre.lado !== lado ? recusado(comando, lado) : { ok: true, comando };
+    }
+    // K-COMBATE-PARAR-DIVIDIR-JUNTAR: o bando inteiro tem um dono so
+    case 'HaltGroup':
+    case 'SplitGroup':
+    case 'LinkGroups': {
+      const grupos = comando.type === 'LinkGroups' ? [comando.de, comando.para] : [comando.grupo];
+      const alheio = grupos.some((id) => (grupoDeId(state, id)?.lado ?? lado) !== lado);
+      return alheio ? recusado(comando, lado) : { ok: true, comando };
     }
     case 'MoveUnits':
     case 'StormAttack':

@@ -48,7 +48,8 @@ export type MotivoDeRecusaDeLuta =
   | 'alvo-sem-hp'
   | 'unidade-inexistente'
   | 'unidade-nao-militar'
-  | 'unidade-a-distancia'
+  /** K-COMBATE-ATIRAR-POR-ORDEM — so atiradores na ordem, e o lider nao tem por onde chegar ao alcance. */
+  | 'sem-caminho'
   /** I-UNIDADE-PADRE — a unidade nao luta (o padre). */
   | 'unidade-nao-luta'
   | 'alvo-do-proprio-lado'
@@ -80,6 +81,17 @@ export type MotivoDeRecusaDeCarga =
   | 'lados-diferentes'
   | 'sem-infantaria-corpo-a-corpo'
   | 'em-paz';
+
+/** K-COMBATE-PARAR-DIVIDIR-JUNTAR — por que `HaltGroup`, `SplitGroup` ou `LinkGroups` foi recusado. */
+export type MotivoDeRecusaDeBando =
+  | 'bando-inexistente'
+  /** `SplitGroup`: nao ha o que dividir. */
+  | 'um-homem-so'
+  | 'em-investida'
+  /** `LinkGroups`: o bando com ele mesmo, de outro lado ou de outra classe. */
+  | 'mesmo-bando'
+  | 'lados-diferentes'
+  | 'classe-diferente';
 
 /** C-COMIDA-01 — por que um `FeedUnits` foi recusado: os motivos da marcha que valem sem
  *  destino, e `sem-fome` quando ninguem do grupo esta abaixo do limiar do pedido. */
@@ -189,6 +201,13 @@ export type GameEvent =
       readonly command: 'StormAttack';
       readonly unidade: string | null;
       readonly motivo: MotivoDeRecusaDeCarga;
+    }
+  | {
+      /** K-COMBATE-PARAR-DIVIDIR-JUNTAR — a ordem de bando recusada; o estado nao mudou. `grupo` e o bando que a recebeu. */
+      readonly type: 'command-rejected';
+      readonly command: 'HaltGroup' | 'SplitGroup' | 'LinkGroups';
+      readonly grupo: string;
+      readonly motivo: MotivoDeRecusaDeBando;
     }
   | {
       /** F26a — `MoveUnits` recusado INTEIRO; o estado nao mudou. */
@@ -1477,6 +1496,8 @@ export interface DadosDaFsm {
   readonly replanejar?: boolean;
   /** F28a — a unidade que esta sendo perseguida ou golpeada (`AttackUnit`, contato). */
   readonly alvoUnidade?: string;
+  /** K-COMBATE-INVESTIDA-POR-FILEIRAS — ticks que faltam para a fileira dele partir. Ausente: ja partiu. */
+  readonly cargaEspera?: number;
   /** C-COMBATE-01b — tiles que faltam da carga (`StormAttack`), sorteados no inicio. */
   readonly cargaRestante?: number;
   /** C-COMBATE-01b — para onde a carga vai (0..7), a frente do lider. */
@@ -1541,13 +1562,67 @@ export interface Unidade {
   readonly conversaoProntaEm?: number;
 }
 
-/**
- * O GameState inteiro, serializavel em JSON.
- *
- * Proibido aqui: funcao, classe com metodo, Map, Set, Date, undefined,
- * referencia circular. `JSON.parse(JSON.stringify(state))` tem que devolver
- * um estado equivalente — e ha teste que verifica isso estruturalmente.
- */
+/** K-COMBATE-GRUPO-PERMANENTE — a classe do bando: a da IA (`TipoDeGrupo`), mais o apoio (quem nao luta, o padre). */
+export type ClasseDeTropa = TipoDeGrupo | 'apoio';
+
+/** K-COMBATE-GRUPO-PERMANENTE — a ordem que um bando militar cumpre. O lugar e a frente estao no proprio bando. */
+export type OrdemDoGrupo =
+  | { readonly tipo: 'marchar' }
+  /** `bando`: o do alvo quando a ordem veio. Caido o alvo, o corpo a corpo segue contra os outros dele (K-COMBATE-PERSEGUICAO). */
+  | { readonly tipo: 'atacar-unidade'; readonly alvo: string; readonly bando?: string }
+  | { readonly tipo: 'atacar-predio'; readonly predio: string }
+  | { readonly tipo: 'investir' };
+
+/** K-COMBATE-GRUPO-PERMANENTE — um bando: quem anda, luta e recebe ordem junto (`sim/grupos.ts`, `sim/systems/grupos.ts`). */
+export interface GrupoMilitar {
+  readonly id: string;
+  readonly lado: number;
+  readonly classe: ClasseDeTropa;
+  /** Os ids, na ordem dos lugares da formacao; o primeiro e o lider. Nunca vazio. */
+  readonly membros: readonly string[];
+  /** Homens por fileira. `colunasFixas`: alguem escolheu, e o numero nao acompanha mais o tamanho do bando. */
+  readonly colunas: number;
+  readonly colunasFixas?: true;
+  /** Onde o lider fica. Ausente: o bando nunca recebeu lugar, e ninguem sai de onde esta para refazer fileira. */
+  readonly lugar?: TileDeGrid;
+  /** A frente da formacao (0..7). */
+  readonly direcao: number;
+  /** Ausente: a toa. */
+  readonly ordem?: OrdemDoGrupo;
+  /** Os inimigos com que os homens do bando lutaram e que ainda contam, na ordem em que entraram. Ausente: nenhum. */
+  readonly agressores?: readonly string[];
+  /** Os inimigos que a ordem de agora mandou largar (a tropa lutava com eles quando ela veio): quem segue a ordem nao volta
+   *  para ajudar contra eles. Dura o que a ordem dura. Ausente: nenhum. */
+  readonly deixados?: readonly string[];
+  /** K-COMBATE-RECOMPOSICAO — quantas vezes ainda se confere se cada um esta no lugar dele, depois de a tropa parar. Ausente: a fileira
+   *  esta feita, ou ninguem a pediu. */
+  readonly arrumando?: number;
+}
+
+export interface GruposMilitares {
+  readonly lista: readonly GrupoMilitar[];
+  /** O numero do proximo id de grupo (`g<n>`): contador proprio, para nao mexer nos ids das unidades. */
+  readonly proximo: number;
+  /** Os ataques em formacao em curso, na ordem em que partiram. Ausente: nenhum. */
+  readonly ataques?: readonly AtaqueEmFormacao[];
+}
+
+/** K-IA-ATAQUE-EM-FORMACAO — os bandos que a IA (ou uma onda da fase) mandou juntos, e onde o ataque esta (`systems/ataque.ts`). */
+export interface AtaqueEmFormacao {
+  readonly lado: number;
+  /** O alvo: um predio, ou uma unidade. */
+  readonly predio?: string;
+  readonly unidade?: string;
+  readonly bandos: readonly string[];
+  /** As paradas da frente ate o alvo: a primeira e a da reuniao, a ultima a de onde se ataca. */
+  readonly paradas: readonly TileDeGrid[];
+  readonly parada: number;
+  /** O tick em que o lider chegou a parada, com gente ainda andando. Ausente: a caminho. */
+  readonly chegou?: number;
+  /** O tick em que a tropa se soltou da formacao para lutar. Ausente: ainda em formacao. */
+  readonly solto?: number;
+}
+
 /**
  * I-TERRENO-FASE-NA-SIM — o que a partida de campanha guarda da fase. O resto (objetivos, ondas,
  * libera) vem de `gameData.campanha.fases`, pelo `id`.
@@ -1565,6 +1640,13 @@ export interface EstadoDaFase {
   readonly contagem: Readonly<Record<string, number>>;
 }
 
+/**
+ * O GameState inteiro, serializavel em JSON.
+ *
+ * Proibido aqui: funcao, classe com metodo, Map, Set, Date, undefined,
+ * referencia circular. `JSON.parse(JSON.stringify(state))` tem que devolver
+ * um estado equivalente — e ha teste que verifica isso estruturalmente.
+ */
 export interface GameState {
   readonly tick: number;
   /** O RNG vive DENTRO do estado. Semente fora do estado quebra o load. */
@@ -1691,6 +1773,8 @@ export interface GameState {
   readonly recursos: Readonly<Record<string, RecursoNoTile>>;
   /** O JobBoard (F09). Ver `Tarefa`. */
   readonly jobs: JobBoard;
+  /** K-COMBATE-GRUPO-PERMANENTE — os bandos militares (`sim/grupos.ts`). Ausente: nenhum se formou ainda nesta partida. */
+  readonly grupos?: GruposMilitares;
   /**
    * CONTRATO HERDADO (F13b, F14) — a fila de treino de cada escola, por id de
    * PREDIO (nao de tipo: duas escolas tem duas filas).

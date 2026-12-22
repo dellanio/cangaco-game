@@ -12,7 +12,8 @@ import { step } from '../src/sim/tick';
 import { tileAndavel } from '../src/sim/pathfinding';
 import { condicaoCheiaDoTipo } from '../src/sim/condicao';
 import { direcaoAproximada } from '../src/sim/combate';
-import { colunasDaFormacao, tilesDaFormacao, vagasPorProximidade } from '../src/sim/systems/marcha';
+import { distribuir } from '../src/sim/formacao';
+import { colunasDaFormacao, tilesDaFormacao } from '../src/sim/systems/marcha';
 import { naVila } from './helpers/ancoras';
 import { gravarEvidencia } from './helpers/evidence';
 
@@ -53,7 +54,7 @@ function andarAteParar(s0: GameState, ids: readonly string[], limite = 600): Gam
 }
 
 const chave = (t: { gx: number; gy: number }): string => `${t.gx},${t.gy}`;
-/** As vagas como conjunto: quem vai para qual e por proximidade (`vagasPorProximidade`). */
+/** As vagas como conjunto: quem vai para qual e por proximidade (`distribuir`). */
 const conjunto = (ts: readonly { gx: number; gy: number }[]): string[] => ts.map(chave).sort();
 
 describe('C-COMBATE-01a — o desenho da formacao', () => {
@@ -159,9 +160,10 @@ describe('C-COMBATE-01a — as vagas por proximidade', () => {
   it('o lider fica com a vaga 0; virar 180 graus nao troca os homens de lado', () => {
     const vagas = [{ gx: 0, gy: 0 }, { gx: 0, gy: -1 }, { gx: 0, gy: 1 }];
     // o homem 1 esta ao sul: por indice iria ao norte, atravessando o lider
-    expect(vagasPorProximidade([{ gx: 0, gy: 0 }, { gx: 0, gy: 1 }, { gx: 0, gy: -1 }], vagas))
+    const vagaDeCada = (homens: readonly { gx: number; gy: number }[], quais: typeof vagas): unknown[] => distribuir(homens, quais).map((i) => quais[i]);
+    expect(vagaDeCada([{ gx: 0, gy: 0 }, { gx: 0, gy: 1 }, { gx: 0, gy: -1 }], vagas))
       .toEqual([{ gx: 0, gy: 0 }, { gx: 0, gy: 1 }, { gx: 0, gy: -1 }]);
     // o lider longe continua com a vaga 0
-    expect(vagasPorProximidade([{ gx: 9, gy: 9 }, { gx: 0, gy: 0 }], vagas.slice(0, 2))[0]).toEqual({ gx: 0, gy: 0 });
+    expect(vagaDeCada([{ gx: 9, gy: 9 }, { gx: 0, gy: 0 }], vagas.slice(0, 2))[0]).toEqual({ gx: 0, gy: 0 });
   });
 });

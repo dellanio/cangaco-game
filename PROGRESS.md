@@ -3040,3 +3040,31 @@ com upstream em `origin/3d/claude-igreja`; portão de envio ligado neste reposit
   - **A prova da busca por tile mudou de forma:** ela comparava com os hashes congelados de B0, e a batalha de agora anda diferente de propósito.
     `tests/K-MOVIMENTO-INDICE-POR-TILE.test.ts` passa a correr, passo a passo, o jogo com o índice e uma segunda cópia da simulação sem ele.
     A igualdade com B0 ficou provada em `5f53e92a`, e o arquivo dos hashes de B0 continua guardado.
+- **Sete itens de batalha na simulação, num commit só: K-COMBATE-ATIRAR-POR-ORDEM, -GRUPO-PERMANENTE, -PARAR-DIVIDIR-JUNTAR, -SOCORRO,
+  -PERSEGUICAO, -RECOMPOSICAO e -INVESTIDA-POR-FILEIRAS.** Entram juntos porque os sete leem e escrevem o mesmo bando (`state.grupos`) e o
+  mesmo passo (`sistemaDosGrupos`): em separado, cada commit intermediário teria as referências vermelhas. A tela de cada um vem depois.
+  - **Atirar por ordem:** `AttackUnit` aceita quem atira. O bando anda até o lugar de onde a fileira da frente alcança, com folga de
+    2 tiles, vira, atira e acompanha o recuo; não encosta no alvo nem atira de perto demais. A recusa `unidade-a-distancia` acabou, e
+    `sem-caminho` é a nova.
+  - **Grupo permanente:** todo soldado pertence a um bando com líder, colunas, direção, ordem e agressores, guardado no save (versão 6), na
+    gravação (versão 2) e na sala (protocolo 2). Save da versão 5 carrega e ganha bandos na hora; cliente de outra versão não entra na sala.
+  - **Parar, dividir e juntar:** três comandos novos. Juntar só vale entre bandos da mesma classe; dividir bando misto separa por tipo.
+  - **Socorro:** quem está à toa no bando atacado vai ao agressor em 0,5 s; quem atira responde do lugar. Atirador que apanha de perto, sem
+    ninguém ao alcance de tiro, fica onde está em vez de refazer a fileira entre um golpe e outro.
+  - **Perseguição:** morto o alvo, o bando vai ao próximo do mesmo bando inimigo, e depois retoma a ordem ou a formação.
+  - **Recomposição:** a fileira se refaz pela menor caminhada possível, sem cruzar homens, e só dá lugar a que se chegue a pé: três homens
+    ficavam esperando para sempre um lugar dentro de clareira fechada pela mata.
+  - **Investida por fileiras:** cada fileira parte 0,5 s (na escala do combate) depois da anterior. Os números estão em `data/combat.json`,
+    com esquema e regra no `validate:data`. A referência é `src/units/actions/KM_UnitActionStormAttack.pas:48` do KaM.
+  - **Verificado:** 372 testes da batalha, da rede, dos saves e das gravações, código 0, com os sete arquivos `tests/K-COMBATE-*`.
+  - **Referências regravadas, e por quê:**
+    - `gravacao-solo-referencia.hashes-atual.json`: o estado agora tem `grupos`, e a milícia desta partida se arruma em bandos. Medido
+      contra a simulação de antes, passo a passo: a partir do tick 900 só diferem 25 ou 26 milícias e a névoa que elas abrem. Nenhum
+      civil, prédio ou estoque difere. `tests/J-SAVE-LADO-DO-COMANDO.test.ts` prova isso para sempre com `…hashes-da-vila.json`, gravado
+      com a simulação de antes e calculado só sobre a vila.
+    - `gravacao-combate-20min.json`: os mesmos comandos, com o envelope da versão 2. O resultado muda porque a batalha mudou.
+    - `saves/teste-operador-vila-pronta.txt`: o save do operador, agora na versão 6. O da versão 5 ficou em `tests/fixtures/`.
+    - `tests/MIG-characterization.test.ts` compara os dez estados antigos sem o campo `grupos`, que eles não tinham.
+  - **Custo por passo, medido (evidência da corrida, a base e o novo na mesma hora):** 120 unidades 1,35 → 1,60 ms; 300 unidades 3,08 → 3,99;
+    1.000 unidades 9,79 → 14,64; batalha 300 × 300 11,64 → 14,51. Subiu de 19% a 49%, sem um ponto quente novo, e segue dentro das metas de
+    B1 (8, 20 e 45 ms). A máquina estava com outros programas pesando: os números absolutos não se comparam com os da tabela de B1.

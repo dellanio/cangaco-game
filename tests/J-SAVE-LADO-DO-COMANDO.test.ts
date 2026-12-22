@@ -13,6 +13,7 @@ import { canPlaceRoad, chaveDeTile } from '../src/sim/estradas';
 import { canPlowField } from '../src/sim/campos';
 import { canPlace } from '../src/sim/placement';
 import type { Command, ComandoComLado } from '../src/sim/commands';
+import { classeDaUnidade } from '../src/sim/condicao';
 import { gameData } from '../src/sim/data';
 import { hashDoEstado } from '../src/sim/hash-do-estado';
 import { ehDescoberto } from '../src/sim/nevoa';
@@ -20,7 +21,7 @@ import { resultadoDaPartida } from '../src/sim/partida';
 import { carregar, salvar, VERSAO_DO_SAVE } from '../src/sim/save';
 import { centroDaVila } from '../src/sim/selectors';
 import { createInitialState, ID_DA_ESCOLA, ID_DO_ARMAZEM, LADO_DO_JOGADOR } from '../src/sim/state';
-import type { GameEvent, GameState } from '../src/sim/state';
+import type { GameEvent, GameState, GrupoMilitar } from '../src/sim/state';
 import { step } from '../src/sim/tick';
 import { doisHumanos, LADO_A, LADO_B, militaresDe, prediosDe, unidadesDe } from './helpers/dois-humanos';
 
@@ -110,6 +111,23 @@ function tropaPerto(s: GameState, lado: number, alvoLado: number, quantas = 3): 
   });
   return { ...s, unidades: { ...s.unidades, porId } };
 }
+
+/** K-COMBATE-PARAR-DIVIDIR-JUNTAR — os bandos do lado, com mais de um homem primeiro (o `passo` que os forma vem no `preparar`). */
+const bandosDe = (s: GameState, lado: number): GrupoMilitar[] =>
+  (s.grupos?.lista ?? []).filter((g) => g.lado === lado).sort((a, b) => b.membros.length - a.membros.length);
+/** Os dois lados com um bando dividido em dois da mesma classe: o que `LinkGroups` junta de novo. */
+const divididos = (s: GameState, eu: number, outro: number): GameState => {
+  const formados = passo(s);
+  return passo(formados, ...[eu, outro].map((lado) => como(lado, { type: 'SplitGroup', grupo: bandosDe(formados, lado)[0]!.id })));
+};
+const parDe = (s: GameState, lado: number): readonly [string, string] => {
+  const bandos = bandosDe(s, lado);
+  for (const a of bandos) {
+    const b = bandos.find((x) => x.id !== a.id && x.classe === a.classe);
+    if (b !== undefined) return [a.id, b.id];
+  }
+  throw new Error(`o lado ${lado} nao tem dois bandos da mesma classe`);
+};
 
 const CASOS: Record<Command['type'], Caso> = {
   PlaceBlueprint: {
@@ -240,6 +258,24 @@ const CASOS: Record<Command['type'], Caso> = {
     proprio: (_s, _eu) => ({ type: 'SetWareDistribution', mercadoria: 'corn', tipo: 'mill', quantidade: 2 }),
     muda: true,
   },
+  HaltGroup: {
+    preparar: (s) => passo(s),
+    proprio: (s, eu) => ({ type: 'HaltGroup', grupo: bandosDe(s, eu)[0]!.id }),
+    alheio: (s, _eu, outro) => ({ type: 'HaltGroup', grupo: bandosDe(s, outro)[0]!.id }),
+    muda: true,
+  },
+  SplitGroup: {
+    preparar: (s) => passo(s),
+    proprio: (s, eu) => ({ type: 'SplitGroup', grupo: bandosDe(s, eu)[0]!.id }),
+    alheio: (s, _eu, outro) => ({ type: 'SplitGroup', grupo: bandosDe(s, outro)[0]!.id }),
+    muda: true,
+  },
+  LinkGroups: {
+    preparar: divididos,
+    proprio: (s, eu) => ({ type: 'LinkGroups', de: parDe(s, eu)[0], para: parDe(s, eu)[1] }),
+    alheio: (s, eu, outro) => ({ type: 'LinkGroups', de: bandosDe(s, eu)[0]!.id, para: bandosDe(s, outro)[0]!.id }),
+    muda: true,
+  },
   // J-ENTREGA-SERVIDOR-DE-SALA: sem alvo, nada a conferir na posse; vale para o lado do turno
   Surrender: {
     proprio: () => ({ type: 'Surrender' }),
@@ -261,8 +297,8 @@ function alvoDeMarcha(s: GameState, eu: number): { gx: number; gy: number } {
 describe('J-SAVE-LADO-DO-COMANDO — aceite 1: posse por tabela', () => {
   const base = doisHumanos();
 
-  it('a tabela cobre os 24 tipos do Command', () => {
-    expect(Object.keys(CASOS)).toHaveLength(24);
+  it('a tabela cobre os 27 tipos do Command', () => {
+    expect(Object.keys(CASOS)).toHaveLength(27);
   });
 
   for (const [eu, outro] of [[LADO_A, LADO_B], [LADO_B, LADO_A]] as const) {
@@ -417,12 +453,14 @@ describe('J-SAVE-LADO-DO-COMANDO — aceite 3: nevoa por lado', () => {
 
   it('a tropa de um lado que anda descobre so para ele', () => {
     let s = doisHumanos();
-    const alvo = { gx: 50, gy: 50 };
     const tropa = militaresDe(s, LADO_B).slice(0, 6);
+    // contado de onde ela esta: um tile absoluto, no mundo deslocado, atravessa a tropa do lado A, que agora acode inteira
+    const de = s.unidades.porId[tropa[0]!]!;
+    const alvo = { gx: de.gx - 17, gy: de.gy - 17 };
     s = step(s, [como(LADO_B, { type: 'MoveUnits', unidades: tropa, destino: alvo })], gameData);
     for (let t = 0; t < 500; t += 1) s = step(s, [], gameData);
     const lider = s.unidades.porId[tropa[0]!]!;
-    expect(Math.abs(lider.gx - 72)).toBeGreaterThan(5);
+    expect(Math.abs(lider.gx - de.gx)).toBeGreaterThan(5);
     expect(ehDescoberto(s, LADO_B, lider.gx, lider.gy)).toBe(true);
     expect(ehDescoberto(s, LADO_A, lider.gx, lider.gy)).toBe(false);
   }, 60_000);
@@ -500,16 +538,27 @@ describe('J-SAVE-LADO-DO-COMANDO — aceite 5: a guarda do import acusa', { time
 
 // ---------- aceite 6 ----------
 
-/** Os campos que o M1 acrescentou ao estado: o hash do solo e calculado SEM eles (a fixture do M0 nao se regrava). */
-const CAMPOS_NOVOS_DO_M1 = ['ladosHumanos', 'donoDoTile'] as const;
+/** Os campos que o M1 e o K-COMBATE-GRUPO-PERMANENTE (`grupos`) acrescentaram ao estado: o hash do solo e calculado SEM eles (a
+ *  fixture do M0 nao se regrava). */
+const CAMPOS_NOVOS = ['ladosHumanos', 'donoDoTile', 'grupos'] as const;
 const semOsCamposNovos = (s: GameState): GameState => {
   const copia: Record<string, unknown> = { ...s };
-  for (const c of CAMPOS_NOVOS_DO_M1) copia[c] = undefined;
+  for (const c of CAMPOS_NOVOS) copia[c] = undefined;
   return copia as unknown as GameState;
 };
 
+/** O tick da primeira ordem de marcha da gravacao: dali em diante a tropa anda pelas regras do bloco B2 da Fase K (bandos, fileiras),
+ *  e o estado inteiro deixa de ser o do M0. */
+const PRIMEIRA_MARCHA = 900;
+/** A partida sem a tropa: civis, predios, estoques, estradas, sorteios e eventos. A nevoa sai junto, porque quem a abre e a tropa. */
+const soAVila = (s: GameState): GameState => {
+  const ordem = s.unidades.ordem.filter((id) => classeDaUnidade(s.unidades.porId[id]?.tipo ?? '', gameData) !== 'militar');
+  const porId = Object.fromEntries(ordem.map((id) => [id, s.unidades.porId[id]]));
+  return semOsCamposNovos({ ...s, unidades: { ordem, porId }, descoberto: undefined } as unknown as GameState);
+};
+
 describe('J-SAVE-LADO-DO-COMANDO — aceite 6: o solo nao mudou', () => {
-  it('a gravacao de referencia do M0 reproduz os mesmos hashes, sem os campos novos', () => {
+  it('a gravacao de referencia do M0 reproduz os mesmos hashes, sem os campos novos; depois da marcha, os da vila', () => {
     const gravacao = JSON.parse(readFileSync('tests/fixtures/gravacao-solo-referencia.json', 'utf8')) as Gravacao;
     const esperado = (JSON.parse(readFileSync('tests/fixtures/gravacao-solo-referencia.hashes.json', 'utf8')) as string[]).map((l) => l.split(' ') as [string, string]);
     const porTick = new Map(gravacao.entradas.map((e) => [e.tick, e.comandos]));
@@ -520,12 +569,20 @@ describe('J-SAVE-LADO-DO-COMANDO — aceite 6: o solo nao mudou', () => {
     }
     let s = carregar(gravacao.inicial);
     expect(s.ladosHumanos).toEqual([LADO_DO_JOGADOR]);
+    // gravados com a simulacao de `5f53e92a`, antes das regras de batalha: a vila tem de andar igual ate o fim
+    const daVila = (JSON.parse(readFileSync('tests/fixtures/gravacao-solo-referencia.hashes-da-vila.json', 'utf8')) as string[]).map((l) => l.split(' ') as [string, string]);
     const obtido: Array<[string, string]> = [];
+    const vila: Array<[string, string]> = [];
     while (s.tick < 3000) {
       s = step(s, porTick.get(s.tick + 1) ?? [], gameData);
-      if (s.tick % 100 === 0) obtido.push([String(s.tick), hashDoEstado(semOsCamposNovos(s))]);
+      if (s.tick % 100 !== 0) continue;
+      vila.push([String(s.tick), hashDoEstado(soAVila(s))]);
+      if (s.tick < PRIMEIRA_MARCHA) obtido.push([String(s.tick), hashDoEstado(semOsCamposNovos(s))]);
     }
-    expect(obtido).toEqual(esperado);
+    expect(obtido).toEqual(esperado.filter(([t]) => Number(t) < PRIMEIRA_MARCHA));
+    expect(obtido.length).toBe(8);
+    expect(vila).toEqual(daVila);
+    expect(vila.length).toBe(30);
     // o solo nunca grava dono de tile
     expect(s.donoDoTile).toBeUndefined();
   }, 120_000);
@@ -534,8 +591,8 @@ describe('J-SAVE-LADO-DO-COMANDO — aceite 6: o solo nao mudou', () => {
 // ---------- aceite 7 ----------
 
 describe('J-SAVE-LADO-DO-COMANDO — aceite 7: o save', () => {
-  it('um save da versao 4 carrega na 5, com ruas e rocados do lado do jogador', () => {
-    expect(VERSAO_DO_SAVE).toBe(5);
+  it('um save da versao 4 carrega na de hoje, com ruas e rocados do lado do jogador', () => {
+    expect(VERSAO_DO_SAVE).toBe(6);
     // um save v4 de verdade: a fixture do M0 e um save v4 do estado inicial
     const gravacao = JSON.parse(readFileSync('tests/fixtures/gravacao-solo-referencia.json', 'utf8')) as Gravacao;
     expect((JSON.parse(gravacao.inicial) as { versao: number }).versao).toBe(4);

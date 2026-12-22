@@ -23,11 +23,12 @@ import { comProjetil, vooEmTicks } from '../projeteis';
 import { alvosDeAproximacao } from '../aproximacao';
 import { multiplicadorDaDefesa } from './padre';
 import { buscarCaminho, passoAndavel } from '../pathfinding';
-import { andar, comUnidade, noTile, ocioso } from '../units/movimento';
+import { andar, comUnidade, militarOcupa, noTile, ocioso } from '../units/movimento';
 import { FSM_EM_CARGA, emCargaIncontrolavel } from '../carga';
 import type { ResultadoDeSistema } from './jobs';
 import { ordemDoJogadorSemVista, unidadeNaVista } from '../nevoa';
 import { FSM_MARCHANDO } from './marcha';
+import { darOrdem, mandarAtirar } from './grupos';
 import { FSM_ATACANDO, FSM_INDO_ATACAR } from './cerco';
 import { ehAlvoDeCaptura } from '../fase';
 import { maisPertoNoRaio, primeiroEmVolta, primeiroNoTile } from '../indice-por-tile';
@@ -63,7 +64,6 @@ export function motivoDaRecusaDeLuta(
     const u = state.unidades.porId[id];
     if (u === undefined) return { motivo: 'unidade-inexistente', unidade: id };
     if (classeDaUnidade(u.tipo, dados) !== 'militar') return { motivo: 'unidade-nao-militar', unidade: id };
-    if (ehADistancia(u.tipo, dados)) return { motivo: 'unidade-a-distancia', unidade: id };
     if (naoLuta(u.tipo, dados)) return { motivo: 'unidade-nao-luta', unidade: id };
     if (!saoInimigos(state, u.lado, alvo.lado)) return { motivo: 'alvo-do-proprio-lado', unidade: id };
   }
@@ -84,13 +84,28 @@ export function aplicarAttackUnit(state: GameState, comando: AttackUnit, dados: 
       events: [{ type: 'command-rejected', command: 'AttackUnit', alvo: comando.alvo, unidade: recusa.unidade, motivo: recusa.motivo }],
     };
   }
-  let atual = state;
-  for (const id of new Set(comando.unidades)) {
-    const u = atual.unidades.porId[id];
-    // C-COMBATE-01b: quem esta em carga nao aceita ordem
-    if (u !== undefined && !emCargaIncontrolavel(u, dados)) atual = comUnidade(atual, { ...semRetomar(u), fsm: FSM_INDO_LUTAR, fsmData: { alvoUnidade: comando.alvo } });
-  }
+  const atual = mandarLutar(state, comando.unidades, comando.alvo, dados);
+  if (atual === null) return { state, events: [{ type: 'command-rejected', command: 'AttackUnit', alvo: comando.alvo, unidade: null, motivo: 'sem-caminho' }] };
   return { state: atual, events: [] };
+}
+
+/** A ordem de atacar a unidade `idDoAlvo` dada a `todos`, do jogador ou da IA. `null`: so ha atiradores, e eles nao tem por onde chegar. */
+export function mandarLutar(state: GameState, todos: readonly string[], idDoAlvo: string, dados: GameData): GameState | null {
+  // C-COMBATE-01b: quem esta em carga nao aceita ordem
+  const ids = [...new Set(todos)].filter((id) => !emCargaIncontrolavel(state.unidades.porId[id], dados));
+  const alvo = state.unidades.porId[idDoAlvo];
+  if (alvo === undefined) return state;
+  // K-COMBATE-ATIRAR-POR-ORDEM: os que atiram tomam posicao; os de corpo a corpo vao ao alvo
+  const atiradores = ids.filter((id) => ehADistancia(state.unidades.porId[id]?.tipo ?? '', dados));
+  const posicionados = atiradores.length === 0 ? state : mandarAtirar(state, atiradores, alvo, dados);
+  if (posicionados === null && atiradores.length === ids.length) return null;
+  const deFrente = ids.filter((id) => !atiradores.includes(id));
+  let atual = darOrdem(posicionados ?? state, deFrente, { tipo: 'atacar-unidade', alvo: idDoAlvo }, dados).state;
+  for (const id of deFrente) {
+    const u = atual.unidades.porId[id];
+    if (u !== undefined) atual = comUnidade(atual, { ...semRetomar(u), fsm: FSM_INDO_LUTAR, fsmData: { alvoUnidade: idDoAlvo } });
+  }
+  return atual;
 }
 
 /** C6 — volta a marchar para o destino guardado; o campo some. */
@@ -133,13 +148,30 @@ function passoIndoLutar(state: GameState, u: Unidade, alvo: Unidade, dados: Game
   let atual = u;
   const caminho = u.fsmData.caminho ?? [];
   const proximo = caminho[0];
+  // K-COMBATE-PERSEGUICAO: atras de quem anda, a rota nova espera a conferida da ordem, e mais ainda se ele esta longe
+  const { ticksParaConferirAOrdem, perseguicao_tilesPorEspera } = dados.combate.grupo;
+  const espera = ticksParaConferirAOrdem * Math.max(1, Math.floor(distanciaEmTiles(u, alvo) / perseguicao_tilesPorEspera));
   const alvoAndou = u.fsmData.alvoTile === undefined || u.fsmData.alvoTile.gx !== alvo.gx || u.fsmData.alvoTile.gy !== alvo.gy;
-  if (proximo === undefined || alvoAndou || !passoAndavel(state, noTile(u), proximo, 'livre', dados)) {
+  // K-COMBATE-SOCORRO: preso atras de alguem, com o lugar para onde ia ja tomado: procura outro
+  const lugar = caminho[caminho.length - 1];
+  const perdeuOLugar = (u.fsmData.bloqueado ?? 0) > 0 && lugar !== undefined && militarOcupa(state, lugar, u.id, dados);
+  if (proximo === undefined || perdeuOLugar || (alvoAndou && state.tick % espera === 0) || !passoAndavel(state, noTile(u), proximo, 'livre', dados)) {
+    // o lugar em volta do alvo que ninguem tomou; todos tomados, vai para perto e espera vagar
     const vizinhos = alvosDeAproximacao(state, alvo, dados).filter((t) => encostadas(t, alvo));
-    const rota = buscarCaminho(state, noTile(u), vizinhos, 'livre', dados);
+    const livres = vizinhos.filter((t) => !militarOcupa(state, t, u.id, dados));
+    // no meio de um passo, ele o termina, e a rota nova sai de la: refazer do zero a cada conferida o deixaria para tras
+    const passo = proximo !== undefined && (u.fsmData.progresso ?? 0) > 0 && u.fsmData.bloqueado === undefined
+      && passoAndavel(state, noTile(u), proximo, 'livre', dados) ? proximo : null;
+    const rota = buscarCaminho(state, passo ?? noTile(u), livres.length > 0 ? livres : vizinhos, 'livre', dados);
     if (rota === null) return comUnidade(state, ocioso(u));
-    atual = { ...u, fsmData: { alvoUnidade: alvo.id, alvoTile: { gx: alvo.gx, gy: alvo.gy }, caminho: rota.tiles, progresso: 0 } };
-    if (rota.tiles.length === 0) return comUnidade(state, lutarCom(atual, alvo, dados));
+    atual = {
+      ...u,
+      fsmData: {
+        alvoUnidade: alvo.id, alvoTile: { gx: alvo.gx, gy: alvo.gy }, caminho: passo === null ? rota.tiles : [passo, ...rota.tiles],
+        progresso: passo === null ? 0 : u.fsmData.progresso ?? 0,
+      },
+    };
+    if (passo === null && rota.tiles.length === 0) return comUnidade(state, lutarCom(atual, alvo, dados));
   }
   const andou = viradaPeloPasso(noTile(atual), andar(state, atual, dados));
   return comUnidade(state, encostadas(andou, alvo) ? lutarCom(andou, alvo, dados) : andou);

@@ -16,6 +16,7 @@ import { aplicarSetStorehouseAccept } from './systems/armazem';
 import { aplicarSetWareDistribution } from './systems/distribuicao';
 import { sistemaDaRegeneracao } from './systems/regeneracao';
 import { aplicarTrainSoldier } from './systems/quartel';
+import { aplicarOrdemDeBando, sistemaDosGrupos } from './systems/grupos';
 import { aplicarMoveUnits, sistemaDaMarcha } from './systems/marcha';
 import { aplicarStormAttack, sistemaDaCarga } from './systems/carga';
 import { aplicarFeedUnits } from './systems/alimentar';
@@ -178,6 +179,15 @@ function passo(state: GameState, commands: readonly ComandoComLado[], dados: Gam
         events.push(...resultado.events);
         break;
       }
+      // K-COMBATE-PARAR-DIVIDIR-JUNTAR
+      case 'HaltGroup':
+      case 'SplitGroup':
+      case 'LinkGroups': {
+        const resultado = etapa(aplicarOrdemDeBando)(atual, command, dados);
+        atual = resultado.state;
+        events.push(...resultado.events);
+        break;
+      }
       case 'FeedUnits': {
         const resultado = etapa(aplicarFeedUnits)(atual, command, dados);
         atual = resultado.state;
@@ -329,6 +339,10 @@ function passo(state: GameState, commands: readonly ComandoComLado[], dados: Gam
   // Identidade num tick sem conclusao.
   atual = etapa(registrarConclusoes)(atual, events);
 
+  // K-COMBATE-GRUPO-PERMANENTE: os bandos se acertam no FIM do passo, com as mortes, as conversoes e os soldados novos dele:
+  // assim nenhum estado sai do `step` com bando que tem morto, ou com soldado sem bando
+  atual = etapa(sistemaDosGrupos)(atual, state, dados, tick);
+
   // I-COMIDA-AVISO-DA-TROPA-COM-FOME: a tropa com fome avisa o dono (e o lembrete enquanto dura)
   const aviso = avisosDaTropaComFome(atual, tick, dados);
   events.push(...aviso.eventos);
@@ -373,6 +387,7 @@ function passo(state: GameState, commands: readonly ComandoComLado[], dados: Gam
     ...(atual.times === undefined ? {} : { times: atual.times }),
     ...(atual.nevoaSeparada === undefined ? {} : { nevoaSeparada: atual.nevoaSeparada }),
     jobs: atual.jobs,
+    ...(atual.grupos === undefined ? {} : { grupos: atual.grupos }),
     treino: atual.treino,
     // F-T2a: a colheita ja aconteceu dentro dos sistemas (quem colhe e o
     // especialista, em `especialistas.ts`). O que sobra aqui e o regime

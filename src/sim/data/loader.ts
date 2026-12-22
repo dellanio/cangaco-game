@@ -743,7 +743,40 @@ export function loadGameData(raw: RawGameData): GameData {
         paraTicksDeDuracao(raw.combat.padre.recarga_segundos_base, 'segundos', escalaCombate, tickHz),
       ),
     },
-    stormAttack: raw.combat.stormAttack,
+    stormAttack: {
+      multiplicadorVelocidade: raw.combat.stormAttack.multiplicadorVelocidade,
+      distancia_tiles: raw.combat.stormAttack.distancia_tiles,
+      apenas: raw.combat.stormAttack.apenas,
+      incontrolavel: raw.combat.stormAttack.incontrolavel,
+      ticksDeAtrasoPorFileira: registrar(
+        'combat.stormAttack.atrasoPorFileira_segundos_base', raw.combat.escala, raw.combat.stormAttack.atrasoPorFileira_segundos_base, 'segundos',
+        paraTicksDeDuracao(raw.combat.stormAttack.atrasoPorFileira_segundos_base, 'segundos', escalaCombate, tickHz),
+      ),
+    },
+    // K-COMBATE-ATIRAR-POR-ORDEM: o passo do bando, em ticks
+    grupo: {
+      raioParaJuntar_tiles: raw.combat.grupo.raioParaJuntar_tiles,
+      perseguicao_tilesPorEspera: raw.combat.grupo.perseguicao_tilesPorEspera,
+      conferidasDaFileira: raw.combat.grupo.conferidasDaFileira,
+      ticksParaConferirAOrdem: registrar(
+        'combat.grupo.conferirOrdem_segundos_base', raw.combat.escala, raw.combat.grupo.conferirOrdem_segundos_base, 'segundos',
+        paraTicksDeDuracao(raw.combat.grupo.conferirOrdem_segundos_base, 'segundos', escalaCombate, tickHz),
+      ),
+      ticksParaSocorrer: registrar(
+        'combat.grupo.socorro_segundos_base', raw.combat.escala, raw.combat.grupo.socorro_segundos_base, 'segundos',
+        paraTicksDeDuracao(raw.combat.grupo.socorro_segundos_base, 'segundos', escalaCombate, tickHz),
+      ),
+    },
+    ataqueDaIA: {
+      reuniao_tilesDoAlvo: raw.combat.ataqueDaIA.reuniao_tilesDoAlvo,
+      lance_tiles: raw.combat.ataqueDaIA.lance_tiles,
+      contato_tilesDoAlvo: raw.combat.ataqueDaIA.contato_tilesDoAlvo,
+      ameaca_tiles: raw.combat.ataqueDaIA.ameaca_tiles,
+      ticksDePrazo: registrar(
+        'combat.ataqueDaIA.prazo_segundos_base', raw.combat.escala, raw.combat.ataqueDaIA.prazo_segundos_base, 'segundos',
+        paraTicksDeDuracao(raw.combat.ataqueDaIA.prazo_segundos_base, 'segundos', escalaCombate, tickHz),
+      ),
+    },
     ataqueAPredio: {
       danoCorpoACorpo: raw.combat.ataqueAPredio.danoCorpoACorpo,
       danoProjetil: raw.combat.ataqueAPredio.danoProjetil,

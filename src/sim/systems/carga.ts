@@ -20,6 +20,7 @@ import { FSM_EM_CARGA, carregaNaInvestida, custoDoPassoDaUnidade } from '../carg
 import { comUnidade, militarOcupa, noTile, ocioso } from '../units/movimento';
 import type { ResultadoDeSistema } from './jobs';
 import { semRetomar } from './combate';
+import { darOrdem } from './grupos';
 import { primeiroQueOcupa } from '../indice-por-tile';
 
 export type StormAttack = Extract<Command, { readonly type: 'StormAttack' }>;
@@ -54,7 +55,11 @@ export function aplicarStormAttack(state: GameState, comando: StormAttack, dados
   const lider = state.unidades.porId[ids[0] ?? ''] as Unidade;
   const direcao = direcaoDe(lider);
   const { min, max } = dados.combate.stormAttack.distancia_tiles;
-  let atual = state;
+  // K-COMBATE-GRUPO-PERMANENTE: investe quem carrega; o resto do bando fica com a ordem que tinha
+  const ordem = darOrdem(state, ids.filter((id) => carregaNaInvestida(state.unidades.porId[id]?.tipo ?? '', dados)), { tipo: 'investir' }, dados);
+  let atual = ordem.state;
+  // K-COMBATE-INVESTIDA-POR-FILEIRAS: a fileira e a do homem no bando
+  const fileira = new Map(ordem.grupos.flatMap((g) => g.membros.map((id, i) => [id, Math.floor(i / g.colunas)] as const)));
   for (const id of ids) {
     const u = atual.unidades.porId[id];
     if (u === undefined || u.fsm === FSM_EM_CARGA || !carregaNaInvestida(u.tipo, dados)) continue;
@@ -64,7 +69,8 @@ export function aplicarStormAttack(state: GameState, comando: StormAttack, dados
     // para tras)
     const indo = u.fsmData.caminho?.[0];
     const progresso = u.fsmData.progresso ?? 0;
-    const carga = { cargaRestante: sorteio.value, cargaDirecao: direcao };
+    const espera = (fileira.get(id) ?? 0) * dados.combate.stormAttack.ticksDeAtrasoPorFileira;
+    const carga = { cargaRestante: sorteio.value, cargaDirecao: direcao, ...(espera > 0 ? { cargaEspera: espera } : {}) };
     atual = comUnidade({ ...atual, rng: sorteio.rng }, {
       ...semRetomar(u), fsm: FSM_EM_CARGA, direcao,
       fsmData: indo !== undefined && progresso > 0
@@ -86,7 +92,14 @@ function fimDaCarga(u: Unidade): Unidade {
   return { ...ocioso(u), direcao: u.fsmData.cargaDirecao ?? direcaoDe(u) };
 }
 
-function passoEmCarga(state: GameState, u: Unidade, dados: GameData): GameState {
+function passoEmCarga(state: GameState, antes: Unidade, dados: GameData): GameState {
+  let u = antes;
+  if (u.fsmData.cargaEspera !== undefined) {
+    // a fileira de tras espera a vez; so termina o passo que ja tinha comecado
+    const { cargaEspera, ...resto } = u.fsmData;
+    u = { ...u, fsmData: cargaEspera > 1 ? { ...resto, cargaEspera: cargaEspera - 1 } : resto };
+    if ((resto.caminho ?? []).length === 0) return comUnidade(state, u);
+  }
   let caminho = u.fsmData.caminho ?? [];
   let progresso = u.fsmData.progresso ?? 0;
   const restante = u.fsmData.cargaRestante ?? 0;

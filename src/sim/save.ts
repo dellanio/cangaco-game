@@ -2,6 +2,7 @@ import type { Colecao, GameState } from './state';
 import { LADO_DO_JOGADOR } from './state';
 import type { GameData } from './data/types';
 import { gameData } from './data';
+import { comGruposFormados } from './grupos';
 
 /**
  * F23 — save e load.
@@ -48,8 +49,10 @@ import { gameData } from './data';
  *    a nevoa calcula visao por lado), e `donoDoTile` (opcional: ausente = do jogador). A versao 4 e migrada
  *    (`migrarDaVersao4`: `ladosHumanos: [LADO_DO_JOGADOR]`; rua e rocado ficam sem dono = do jogador), e a 3 e a 2
  *    passam pela 4 antes.
+ * - 6: K-COMBATE-GRUPO-PERMANENTE. `GameState.grupos` nasceu (os bandos militares). Um save da versao 5 e migrado: os
+ *    bandos nascem da tropa que ele tem, por classe e proximidade (`comGruposFormados`), sempre do mesmo jeito.
  */
-export const VERSAO_DO_SAVE = 5;
+export const VERSAO_DO_SAVE = 6;
 
 export interface Save {
   readonly versao: number;
@@ -111,7 +114,7 @@ export function carregar(texto: string, dados: GameData = gameData): GameState {
   if (typeof (estado as { tick?: unknown }).tick !== 'number') {
     return recusar('o estado do save nao tem tick');
   }
-  return migrar === undefined ? (estado as GameState) : migrar(estado as GameState);
+  return migrar === undefined ? (estado as GameState) : comGruposFormados(migrar(estado as GameState), dados);
 }
 
 /** Versao 2 -> 3: todo predio e toda unidade de uma partida anterior ao `lado` eram
@@ -152,4 +155,6 @@ const MIGRACOES: Readonly<Record<string, (estado: GameState) => GameState>> = {
   '2': (estado) => migrarDaVersao4(migrarDaVersao3(migrarDaVersao2(estado))),
   '3': (estado) => migrarDaVersao4(migrarDaVersao3(estado)),
   '4': migrarDaVersao4,
+  // 5 -> 6 (K-COMBATE-GRUPO-PERMANENTE): so faltam os bandos, que `carregar` forma depois de toda migracao
+  '5': (estado) => estado,
 };

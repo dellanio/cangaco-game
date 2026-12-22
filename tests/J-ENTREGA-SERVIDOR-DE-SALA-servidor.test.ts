@@ -10,7 +10,7 @@ import { criarSessaoEmRede } from '../src/rede/sessao-em-rede';
 import type { SessaoEmRede } from '../src/rede/sessao-em-rede';
 import { criarCanal, transporteDoLockstep } from '../src/rede/transporte-ws';
 import type { Canal } from '../src/rede/transporte-ws';
-import type { DaSalaParaCliente, MensagemDoServidor } from '../src/rede/protocolo-da-sala';
+import { VERSAO_DO_PROTOCOLO, type DaSalaParaCliente, type MensagemDoServidor } from '../src/rede/protocolo-da-sala';
 import { criarPartidaEmRede } from '../src/sim/cenario';
 import type { Command } from '../src/sim/commands';
 import { gameData } from '../src/sim/data';
@@ -233,8 +233,8 @@ describe('J-ENTREGA-SERVIDOR-DE-SALA — a borda do servidor', () => {
 
   it('sala inexistente, versao errada, formato invalido e comando desconhecido devolvem o erro certo', async () => {
     const c = await bruto();
-    c.ws.send(JSON.stringify({ v: 1, t: 'entrar', codigo: 'ZZZZ', nome: 'Ana' }));
-    c.ws.send(JSON.stringify({ v: 2, t: 'criar', nome: 'Ana' }));
+    c.ws.send(JSON.stringify({ v: VERSAO_DO_PROTOCOLO, t: 'entrar', codigo: 'ZZZZ', nome: 'Ana' }));
+    c.ws.send(JSON.stringify({ v: VERSAO_DO_PROTOCOLO - 1, t: 'criar', nome: 'Ana' }));
     c.ws.send('isto nao e json');
     await aguardar(150);
     expect(c.msgs.map((m) => m['codigo'])).toEqual(['sala-inexistente', 'versao', 'mensagem-invalida']);
@@ -243,7 +243,7 @@ describe('J-ENTREGA-SERVIDOR-DE-SALA — a borda do servidor', () => {
 
   it('tres erros seguidos fecham a conexao; o comando de tipo desconhecido e mensagem-invalida', async () => {
     const c = await bruto();
-    c.ws.send(JSON.stringify({ v: 1, t: 'pacote', tick: 3, comandos: [{ type: 'ApagarTudo' }] }));
+    c.ws.send(JSON.stringify({ v: VERSAO_DO_PROTOCOLO, t: 'pacote', tick: 3, comandos: [{ type: 'ApagarTudo' }] }));
     c.ws.send('x');
     c.ws.send('y');
     await c.fechou;
@@ -252,14 +252,14 @@ describe('J-ENTREGA-SERVIDOR-DE-SALA — a borda do servidor', () => {
 
   it('mensagem acima do tamanho e recusada', async () => {
     const c = await bruto();
-    c.ws.send(JSON.stringify({ v: 1, t: 'criar', nome: 'x'.repeat(20_000) }));
+    c.ws.send(JSON.stringify({ v: VERSAO_DO_PROTOCOLO, t: 'criar', nome: 'x'.repeat(20_000) }));
     await aguardar(150);
     expect(c.msgs[0]?.['codigo']).toBe('mensagem-invalida');
   });
 
   it('mais que o limite por segundo e recusado', async () => {
     const c = await bruto();
-    for (let i = 0; i < 60; i += 1) c.ws.send(JSON.stringify({ v: 1, t: 'sair' }));
+    for (let i = 0; i < 60; i += 1) c.ws.send(JSON.stringify({ v: VERSAO_DO_PROTOCOLO, t: 'sair' }));
     await aguardar(300);
     expect(c.msgs.some((m) => m['texto'] === 'mensagens demais por segundo')).toBe(true);
   });

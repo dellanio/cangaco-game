@@ -25,7 +25,8 @@ import { chaveDeTile, predioLigadoAoArmazem, tilesDaPorta } from '../src/sim/est
 import { caixaDeTipo } from '../src/sim/footprint';
 import { receitaDoTipo } from '../src/sim/producao';
 import { tilesDeColheita } from '../src/sim/recursos';
-import { carregar, salvar } from '../src/sim/save';
+import { classeDaUnidade } from '../src/sim/condicao';
+import { carregar, salvar, VERSAO_DO_SAVE } from '../src/sim/save';
 import { alertasDoEstado } from '../src/sim/selectors';
 import { comProdutorOcupado, pedreiraDaVila } from './helpers/producao-cenario';
 import { aberturaDaFaseA } from './helpers/abertura';
@@ -278,4 +279,21 @@ describe('o save de teste do operador (vila pronta)', () => {
     expect(chegou).not.toBeNull();
     expect(chegou as number).toBeLessThanOrEqual(TETO_DO_ACEITE);
   }, 60_000);
+
+  it('o save da versao 5, de antes dos bandos, ainda carrega: a tropa ganha bandos e a partida segue', () => {
+    const antigo = readFileSync('tests/fixtures/save-v5-vila-pronta.txt', 'utf8');
+    expect((JSON.parse(antigo) as { versao: number }).versao).toBe(5);
+    if ((JSON.parse(antigo) as { hashDoMapa: string }).hashDoMapa !== gameData.mapa.hash) {
+      expect(() => carregar(antigo, gameData)).toThrow(/mudou desde o save/);
+      return;
+    }
+    let s = carregar(antigo, gameData);
+    const militares = s.unidades.ordem.filter((id) => classeDaUnidade(s.unidades.porId[id]?.tipo ?? '', gameData) === 'militar');
+    expect(militares.length).toBeGreaterThan(0);
+    expect((s.grupos?.lista ?? []).flatMap((g) => g.membros).sort()).toEqual([...militares].sort());
+    const antes = s.tick;
+    for (let t = 0; t < 300; t += 1) s = step(s, [], gameData);
+    expect(s.tick).toBe(antes + 300);
+    expect(JSON.parse(salvar(s, gameData))).toMatchObject({ versao: VERSAO_DO_SAVE });
+  });
 });
