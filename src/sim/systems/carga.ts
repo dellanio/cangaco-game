@@ -20,6 +20,7 @@ import { FSM_EM_CARGA, carregaNaInvestida, custoDoPassoDaUnidade } from '../carg
 import { comUnidade, militarOcupa, noTile, ocioso } from '../units/movimento';
 import type { ResultadoDeSistema } from './jobs';
 import { semRetomar } from './combate';
+import { primeiroQueOcupa } from '../indice-por-tile';
 
 export type StormAttack = Extract<Command, { readonly type: 'StormAttack' }>;
 
@@ -77,14 +78,7 @@ export function aplicarStormAttack(state: GameState, comando: StormAttack, dados
 /** O tile esta com um companheiro que tambem carrega: quem vem atras espera ele sair, em vez
  *  de parar (a fileira de tras da formacao carrega junto com a da frente). */
 function companheiroEmCarga(state: GameState, tile: { gx: number; gy: number }, u: Unidade): boolean {
-  for (const id of state.unidades.ordem) {
-    const o = state.unidades.porId[id];
-    if (o === undefined || id === u.id || o.fsm !== FSM_EM_CARGA || o.lado !== u.lado) continue;
-    const indo = o.fsmData.caminho?.[0];
-    const aqui = indo !== undefined && (o.fsmData.progresso ?? 0) > 0 ? indo : noTile(o);
-    if (aqui.gx === tile.gx && aqui.gy === tile.gy) return true;
-  }
-  return false;
+  return primeiroQueOcupa(state, tile.gx, tile.gy, (o) => o.id !== u.id && o.fsm === FSM_EM_CARGA && o.lado === u.lado) !== null;
 }
 
 /** A carga acaba: ocioso, virado para onde carregava. */

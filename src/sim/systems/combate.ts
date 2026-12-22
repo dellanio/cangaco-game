@@ -30,6 +30,7 @@ import { ordemDoJogadorSemVista, unidadeNaVista } from '../nevoa';
 import { FSM_MARCHANDO } from './marcha';
 import { FSM_ATACANDO, FSM_INDO_ATACAR } from './cerco';
 import { ehAlvoDeCaptura } from '../fase';
+import { maisPertoNoRaio, primeiroEmVolta, primeiroNoTile } from '../indice-por-tile';
 
 export type AttackUnit = Extract<Command, { readonly type: 'AttackUnit' }>;
 
@@ -116,17 +117,9 @@ function lutarCom(u: Unidade, alvo: Unidade, dados: GameData): Unidade {
 function inimigoEncostado(state: GameState, u: Unidade, dados: GameData): Unidade | null {
   // BUG-CAPTURADO-MORRE-NA-LUTA-AUTOMATICA: o capturado nao engaja, e ninguem engaja nele
   if (ehAlvoDeCaptura(state, u, dados)) return null;
-  for (const id of state.unidades.ordem) {
-    const outro = state.unidades.porId[id];
-    // a distancia primeiro: e a checagem barata, e a que quase sempre falha. A ordem das condicoes nao muda
-    // qual unidade sai (a primeira de `unidades.ordem` que passa em todas), so o custo com muita tropa.
-    if (outro === undefined || !encostadas(u, outro)) continue;
-    if (!saoInimigos(state, u.lado, outro.lado)) continue;
-    if (ehAlvoDeCaptura(state, outro, dados)) continue;
-    if (hpMaximoDoTipo(outro.tipo, dados) === null) continue;
-    return outro;
-  }
-  return null;
+  // encostado e estar num dos 8 tiles em volta (`encostadas`): so eles sao olhados
+  return primeiroEmVolta(state, u.gx, u.gy, (outro) => saoInimigos(state, u.lado, outro.lado)
+    && !ehAlvoDeCaptura(state, outro, dados) && hpMaximoDoTipo(outro.tipo, dados) !== null);
 }
 
 function passoIndoLutar(state: GameState, u: Unidade, alvo: Unidade, dados: GameData): GameState {
@@ -195,16 +188,11 @@ function atira(u: Unidade, dados: GameData): boolean {
  * atacar" (combat.json) — quem o vira e o passo da marcha.
  */
 function alvoDoAtirador(state: GameState, u: Unidade, dados: GameData): Unidade | null {
-  let melhor: { alvo: Unidade; d: number } | null = null;
-  for (const id of state.unidades.ordem) {
-    const outro = state.unidades.porId[id];
-    if (outro === undefined || !saoInimigos(state, u.lado, outro.lado) || hpMaximoDoTipo(outro.tipo, dados) === null) continue;
-    if (ehAlvoDeCaptura(state, outro, dados)) continue;
-    if (!noAlcance(u, outro, dados) || !noArco(u, outro, dados)) continue;
-    const d = distanciaEmTiles(u, outro);
-    if (melhor === null || d < melhor.d) melhor = { alvo: outro, d };
-  }
-  return melhor === null ? null : melhor.alvo;
+  return maisPertoNoRaio(state, u.gx, u.gy, dados.combate.aDistancia.alcanceMaximo_tiles, (outro) => {
+    if (!saoInimigos(state, u.lado, outro.lado) || !noAlcance(u, outro, dados) || !noArco(u, outro, dados)) return null;
+    if (hpMaximoDoTipo(outro.tipo, dados) === null || ehAlvoDeCaptura(state, outro, dados)) return null;
+    return distanciaEmTiles(u, outro);
+  });
 }
 
 /**
@@ -214,11 +202,7 @@ function alvoDoAtirador(state: GameState, u: Unidade, dados: GameData): Unidade 
  * projetil cai no tick do disparo (PARA REVISAO).
  */
 export function quemEstaNoPonto(state: GameState, tile: TileDeGrid, dados: GameData): Unidade | null {
-  for (const id of state.unidades.ordem) {
-    const u = state.unidades.porId[id];
-    if (u !== undefined && u.gx === tile.gx && u.gy === tile.gy && hpMaximoDoTipo(u.tipo, dados) !== null) return u;
-  }
-  return null;
+  return primeiroNoTile(state, tile.gx, tile.gy, (u) => hpMaximoDoTipo(u.tipo, dados) !== null);
 }
 
 /** Tira `vitima` do estado (HP zero) ou grava o HP novo. */

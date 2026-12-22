@@ -33,6 +33,7 @@ import { semOPredio } from './demolicao';
 import { soltarRecrutas } from './quartel';
 import type { ResultadoDeSistema } from './jobs';
 import { ordemDoJogadorSemVista, predioNaVista } from '../nevoa';
+import { primeiroNoTile } from '../indice-por-tile';
 
 export type AttackBuilding = Extract<Command, { readonly type: 'AttackBuilding' }>;
 
@@ -166,12 +167,7 @@ function comecarAGolpear(state: GameState, u: Unidade, dados: GameData): GameSta
 
 /** BUG-Q — alguma OUTRA unidade parada (sem caminho a andar) ocupa o tile? */
 function paradoNoTile(state: GameState, tile: TileDeGrid, quem: string): boolean {
-  for (const id of state.unidades.ordem) {
-    if (id === quem) continue;
-    const o = state.unidades.porId[id];
-    if (o !== undefined && o.gx === tile.gx && o.gy === tile.gy && (o.fsmData.caminho ?? []).length === 0) return true;
-  }
-  return false;
+  return primeiroNoTile(state, tile.gx, tile.gy, (o) => o.id !== quem && (o.fsmData.caminho ?? []).length === 0) !== null;
 }
 
 function passoIndoAtacar(state: GameState, u: Unidade, dados: GameData): ResultadoDeSistema {

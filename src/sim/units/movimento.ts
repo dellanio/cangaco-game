@@ -13,6 +13,7 @@ import type { TileDeGrid } from '../estradas';
 import { passoAndavel } from '../pathfinding';
 import { classeDaUnidade } from '../condicao';
 import { colisaoCivilLigada, largadaCivil, largou } from '../colisao';
+import { abrirIndice, acompanharTroca, fecharIndice, primeiroNoTile, primeiroQueOcupa } from '../indice-por-tile';
 import type { ResultadoDeSistema } from '../systems/jobs';
 
 type Passo = ResultadoDeSistema;
@@ -41,8 +42,8 @@ export function dadosDaFsm(d: {
 let geracao = 0;
 let dentroDoStep = false;
 const copiadoNaGeracao = new WeakMap<object, number>();
-export function abrirTickDeEscrita(): void { geracao += 1; dentroDoStep = true; }
-export function fecharTickDeEscrita(): void { dentroDoStep = false; }
+export function abrirTickDeEscrita(): void { geracao += 1; dentroDoStep = true; abrirIndice(); }
+export function fecharTickDeEscrita(): void { dentroDoStep = false; fecharIndice(); }
 /** Uma etapa nova dentro do tick (um sistema, um comando): o que a etapa anterior copiou nao muda mais. */
 export function novaEtapaDeEscrita(): void { geracao += 1; }
 
@@ -50,10 +51,11 @@ export function comUnidade(state: GameState, unidade: Unidade): GameState {
   const porId = state.unidades.porId;
   if (dentroDoStep && copiadoNaGeracao.get(porId) === geracao) {
     (porId as Record<string, Unidade>)[unidade.id] = unidade;
+    acompanharTroca(porId, porId, unidade);
     return { ...state, unidades: { ...state.unidades, porId } };
   }
   const novo = { ...porId, [unidade.id]: unidade };
-  if (dentroDoStep) copiadoNaGeracao.set(novo, geracao);
+  if (dentroDoStep) { copiadoNaGeracao.set(novo, geracao); acompanharTroca(porId, novo, unidade); }
   return { ...state, unidades: { ...state.unidades, porId: novo } };
 }
 
@@ -78,40 +80,25 @@ export function ficarOcioso(state: GameState, u: Unidade, eventos: readonly Game
  * liberou o de onde sai; quem esta parado ocupa o proprio tile. Assim a coluna flui colada.
  */
 export function militarOcupa(state: GameState, tile: TileDeGrid, quem: string, dados: GameData): boolean {
-  for (const id of state.unidades.ordem) {
-    if (id === quem) continue;
-    const o = state.unidades.porId[id];
-    if (o === undefined || classeDaUnidade(o.tipo, dados) !== 'militar') continue;
-    const indo = o.fsmData.caminho?.[0];
-    const aqui = indo !== undefined && (o.fsmData.progresso ?? 0) > 0 ? indo : noTile(o);
-    if (aqui.gx === tile.gx && aqui.gy === tile.gy) return true;
-  }
-  return false;
+  return primeiroQueOcupa(state, tile.gx, tile.gy, (o) => o.id !== quem && classeDaUnidade(o.tipo, dados) === 'militar') !== null;
 }
 
 /** C-MOVIMENTO-01 — todo OUTRO militar no tile ja o deixou (esta no meio de um passo para
  *  fora) e ainda nao chegou ao ponto de segurar: o tile se libera sozinho, sem desvio. */
 function saiAndandoLivre(state: GameState, tile: TileDeGrid, quem: string, dados: GameData): boolean {
-  for (const id of state.unidades.ordem) {
-    if (id === quem) continue;
-    const o = state.unidades.porId[id];
-    if (o === undefined || o.gx !== tile.gx || o.gy !== tile.gy || classeDaUnidade(o.tipo, dados) !== 'militar') continue;
+  return primeiroNoTile(state, tile.gx, tile.gy, (o) => {
+    if (o.id === quem || classeDaUnidade(o.tipo, dados) !== 'militar') return false;
     const saindo = o.fsmData.caminho?.[0] !== undefined && (o.fsmData.progresso ?? 0) > 0;
-    if (!saindo || (o.fsmData.bloqueado ?? 0) > 0) return false;
-  }
-  return true;
+    return !saindo || (o.fsmData.bloqueado ?? 0) > 0;
+  }) === null;
 }
 
 /** C5 — algum OUTRO militar esta no tile? (GDD §6.4: "militares colidem"; civil nao conta.) */
 function temOutroMilitar(
   state: GameState, tile: TileDeGrid, quem: string, dados: GameData, parceiro: string | null = null,
 ): boolean {
-  for (const id of state.unidades.ordem) {
-    if (id === quem || id === parceiro) continue;
-    const o = state.unidades.porId[id];
-    if (o !== undefined && o.gx === tile.gx && o.gy === tile.gy && classeDaUnidade(o.tipo, dados) === 'militar') return true;
-  }
-  return false;
+  return primeiroNoTile(state, tile.gx, tile.gy,
+    (o) => o.id !== quem && o.id !== parceiro && classeDaUnidade(o.tipo, dados) === 'militar') !== null;
 }
 
 const VIZINHOS_8: readonly TileDeGrid[] = [
@@ -121,15 +108,10 @@ const VIZINHOS_8: readonly TileDeGrid[] = [
 
 /** C5 — o militar que esta PARADO (sem caminho) no tile, ou null. */
 export function militarParadoEm(state: GameState, tile: TileDeGrid, quem: string, dados: GameData): Unidade | null {
-  for (const id of state.unidades.ordem) {
-    if (id === quem) continue;
-    const o = state.unidades.porId[id];
-    if (o !== undefined && o.gx === tile.gx && o.gy === tile.gy && classeDaUnidade(o.tipo, dados) === 'militar'
-      // C-MOVIMENTO-02: quem tem `alvoTile` so esta entre duas rotas (acabou de receber a
-      // ordem ou a troca de vaga), nao parado: trata-lo como parado largava o vizinho longe
-      && (o.fsmData.caminho ?? []).length === 0 && o.fsmData.alvoTile === undefined) return o;
-  }
-  return null;
+  return primeiroNoTile(state, tile.gx, tile.gy, (o) => o.id !== quem && classeDaUnidade(o.tipo, dados) === 'militar'
+    // C-MOVIMENTO-02: quem tem `alvoTile` so esta entre duas rotas (acabou de receber a
+    // ordem ou a troca de vaga), nao parado: trata-lo como parado largava o vizinho longe
+    && (o.fsmData.caminho ?? []).length === 0 && o.fsmData.alvoTile === undefined);
 }
 
 /**
@@ -142,13 +124,10 @@ export function militarParadoEm(state: GameState, tile: TileDeGrid, quem: string
 function desvio(
   state: GameState, u: Unidade, destino: TileDeGrid, dados: GameData, soParados = false,
 ): readonly TileDeGrid[] | null {
-  const ocupado = new Set<string>();
-  for (const id of state.unidades.ordem) {
-    const o = state.unidades.porId[id];
-    if (o === undefined || id === u.id || classeDaUnidade(o.tipo, dados) !== 'militar') continue;
-    // C-MOVIMENTO-02: `soParados` pergunta pela PAREDE, sem contar quem esta de passagem
-    if (!soParados || militarParadoEm(state, noTile(o), u.id, dados) !== null) ocupado.add(`${o.gx},${o.gy}`);
-  }
+  // C-MOVIMENTO-02: `soParados` pergunta pela PAREDE, sem contar quem esta de passagem
+  const ocupado = (t: TileDeGrid): boolean => (soParados
+    ? militarParadoEm(state, t, u.id, dados) !== null
+    : temOutroMilitar(state, t, u.id, dados));
   const m = dados.movimento.margemDoDesvioMilitar;
   const x0 = Math.min(u.gx, destino.gx) - m;
   const x1 = Math.max(u.gx, destino.gx) + m;
@@ -166,7 +145,7 @@ function desvio(
     }
     for (const d of VIZINHOS_8) {
       const t = { gx: aqui.gx + d.gx, gy: aqui.gy + d.gy };
-      if (t.gx < x0 || t.gx > x1 || t.gy < y0 || t.gy > y1 || veio.has(chave(t)) || ocupado.has(chave(t))) continue;
+      if (t.gx < x0 || t.gx > x1 || t.gy < y0 || t.gy > y1 || veio.has(chave(t)) || ocupado(t)) continue;
       if (!passoAndavel(state, aqui, t, 'livre', dados)) continue;
       veio.set(chave(t), aqui);
       fila.push(t);

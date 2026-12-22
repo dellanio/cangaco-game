@@ -17,6 +17,7 @@ import { passoAndavel } from './pathfinding';
 import type { ModoDeBusca } from './pathfinding';
 import { classeDaUnidade } from './condicao';
 import { caminhoAteOPosto, postoLivreDaObra } from './jobs';
+import { primeiroComLargada, primeiroNoTile, todosQueOcupam, trocarUnidades } from './indice-por-tile';
 
 /**
  * Onde a unidade esta, para a colisao, em CADA estado de FSM do jogo. `dentro` e quem esta
@@ -122,14 +123,14 @@ function cederOPosto(state: GameState, o: Unidade, w: Unidade, dados: GameData):
   if (outro !== undefined && caminho !== null && caminho.tiles.length > 0
     && !(w.fsmData.caminho ?? []).some((c) => caminho.tiles.some((t) => mesmoTile(c, t) && !mesmoTile(c, outro)))) {
     const indo: Unidade = { ...semMarcas(o), fsm: 'indo_a_obra', fsmData: { tarefa: o.fsmData.tarefa as string, posto: outro, caminho: caminho.tiles, progresso: 0 } };
-    return { ...state, unidades: { ...state.unidades, porId: { ...state.unidades.porId, [o.id]: indo } } };
+    return trocarUnidades(state, indo);
   }
   // sem posto livre fora do caminho: troca de lugar com quem espera, os dois andando, e volta ao posto
   if ((w.fsmData.progresso ?? 0) !== 0 || !passoAndavel(state, o, w, 'livre', dados)) return state;
   const posto = o.fsmData.posto as TileDeGrid;
   const trocado: Unidade = { ...semMarcas(o), fsm: 'indo_a_obra', fsmData: { tarefa: o.fsmData.tarefa as string, posto, caminho: [{ gx: w.gx, gy: w.gy }, posto], progresso: 0, largada: true } };
   const quemEspera: Unidade = { ...w, fsmData: { ...w.fsmData, largada: true } };
-  return { ...state, unidades: { ...state.unidades, porId: { ...state.unidades.porId, [o.id]: trocado, [w.id]: quemEspera } } };
+  return trocarUnidades(state, trocado, quemEspera);
 }
 
 /** Civil "fora", esteja ou nao esperando a porta. */
@@ -157,13 +158,7 @@ export function tileOcupado(u: Unidade): TileDeGrid {
 
 /** Os civis "fora" que ocupam o tile (ocupacao logica), menos `quem`, na ordem de `unidades.ordem`. */
 export function civisNoTile(state: GameState, tile: TileDeGrid, quem: string, dados: GameData): Unidade[] {
-  const r: Unidade[] = [];
-  for (const id of state.unidades.ordem) {
-    if (id === quem) continue;
-    const o = state.unidades.porId[id];
-    if (o !== undefined && mesmoTile(tileOcupado(o), tile) && ehCivilQueOcupa(o, dados)) r.push(o);
-  }
-  return r;
+  return todosQueOcupam(state, tile.gx, tile.gy, (o) => o.id !== quem && ehCivilQueOcupa(o, dados));
 }
 
 const VIZINHOS_8: readonly TileDeGrid[] = [
@@ -203,12 +198,8 @@ export function custoDeUnidadesNaRota(
  */
 function portaTemPrioridade(state: GameState, u: Unidade, tile: TileDeGrid, dados: GameData): boolean {
   const teto = dados.movimento.colisaoCivil.ticksPrioridadeDaPorta;
-  for (const id of state.unidades.ordem) {
-    if (id === u.id) continue;
-    const x = state.unidades.porId[id];
-    if (x !== undefined && x.saindo !== undefined && x.saindo >= teto && mesmoTile(x, tile) && classeDaUnidade(x.tipo, dados) === 'civil') return true;
-  }
-  return false;
+  return primeiroNoTile(state, tile.gx, tile.gy,
+    (x) => x.id !== u.id && x.saindo !== undefined && x.saindo >= teto && classeDaUnidade(x.tipo, dados) === 'civil') !== null;
 }
 
 function semEspera(d: DadosDaFsm): DadosDaFsm {
@@ -250,14 +241,11 @@ export function largadaCivil(state: GameState, u: Unidade, dados: GameData): Uni
  * um instante e largava junto (medido: dois no tile na vila pronta, tick 114).
  */
 function reservadoPorCiclo(state: GameState, u: Unidade, tile: TileDeGrid, dados: GameData): boolean {
-  for (const id of state.unidades.ordem) {
-    if (id === u.id) continue;
-    const x = state.unidades.porId[id];
-    if (x === undefined || x.fsmData.largada !== true || !ehCivilQueOcupa(x, dados)) continue;
+  return primeiroComLargada(state, (x) => {
+    if (x.id === u.id || !ehCivilQueOcupa(x, dados)) return false;
     const alvo = x.fsmData.caminho?.[0];
-    if (alvo !== undefined && mesmoTile(alvo, tile)) return true;
-  }
-  return false;
+    return alvo !== undefined && mesmoTile(alvo, tile);
+  }) !== null;
 }
 
 /** I-MOVIMENTO-FILA-DE-CIVIS — os campos da espera saem quando o passo comeca. */
@@ -307,12 +295,8 @@ export function sistemaDaLargadaEmCiclo(state: GameState, dados: GameData): Game
       cur = o;
     }
     if (!fechou || ciclo.length < 2) continue;
-    const porId = { ...atual.unidades.porId };
-    for (const x of ciclo) {
-      porId[x.id] = { ...x, fsmData: { ...x.fsmData, largada: true } };
-      marcados.add(x.id);
-    }
-    atual = { ...atual, unidades: { ...atual.unidades, porId } };
+    for (const x of ciclo) marcados.add(x.id);
+    atual = trocarUnidades(atual, ...ciclo.map((x) => ({ ...x, fsmData: { ...x.fsmData, largada: true } })));
   }
   return atual;
 }
@@ -355,7 +339,7 @@ function lugarLivre(state: GameState, o: Unidade, evitar: TileDeGrid | null, dad
 
 function empurrar(state: GameState, o: Unidade, para: TileDeGrid): GameState {
   const movido: Unidade = { ...semMarcas(o), gx: para.gx, gy: para.gy };
-  return { ...state, unidades: { ...state.unidades, porId: { ...state.unidades.porId, [o.id]: movido } } };
+  return trocarUnidades(state, movido);
 }
 
 
@@ -373,7 +357,7 @@ export function ehPassoDeLado(d: DadosDaFsm): boolean {
  *  `andar` da FSM dele (`passoDeLado`, `units/movimento.ts`). Nunca teletransporte. */
 function darPassoDeLado(state: GameState, o: Unidade, para: TileDeGrid, largada = false): GameState {
   const movido: Unidade = { ...semMarcas(o), fsmData: { ...o.fsmData, caminho: [para], progresso: 0, ...(largada ? { largada: true } : {}) } };
-  return { ...state, unidades: { ...state.unidades, porId: { ...state.unidades.porId, [o.id]: movido } } };
+  return trocarUnidades(state, movido);
 }
 
 /**
@@ -405,7 +389,7 @@ export function sistemaDoEmpurrao(state: GameState, dados: GameData): GameState 
       if ((w.fsmData.progresso ?? 0) !== 0 || !passoAndavel(atual, o, w, 'livre', dados)) continue;
       const ocioso: Unidade = { ...semMarcas(o), fsmData: { ...o.fsmData, caminho: [{ gx: w.gx, gy: w.gy }], progresso: 0, largada: true } };
       const quemEspera: Unidade = { ...w, fsmData: { ...w.fsmData, largada: true } };
-      atual = { ...atual, unidades: { ...atual.unidades, porId: { ...atual.unidades.porId, [o.id]: ocioso, [w.id]: quemEspera } } };
+      atual = trocarUnidades(atual, ocioso, quemEspera);
     }
   }
   return sistemaDoEmpilhamento(atual, dados);
@@ -425,16 +409,11 @@ export function sistemaDoEmpilhamento(state: GameState, dados: GameData, depoisD
     if (o === undefined || !ehEmpurravel(o) || !ehCivilFora(o, dados)) continue;
     // conta quem espera a porta (`saindo`) no tile, como antes: o ocioso parado na porta de quem quer
     // sair e o que trancava (medido: dois obreiros na porta do lenhador, 400 ticks)
-    const noTile: Unidade[] = [];
-    for (const outroId of atual.unidades.ordem) {
-      const x = atual.unidades.porId[outroId];
-      // a ocupacao LOGICA (`tileOcupado`): quem esta entrando no tile ja o tem (medido: serf injetado no
-      // tile que outro reservou, no caos do F09)
-      // quem ja tem a largada marcada esta saindo do tile neste tick: nao conta (medido: dois obreiros
-      // que sairam da obra juntos, e o segundo era teleportado)
-      // o tile primeiro (barato): a ordem das condicoes nao muda quem entra, so o custo com muita gente
-      if (x !== undefined && mesmoTile(tileOcupado(x), o) && x.fsmData.largada !== true && ehCivilFora(x, dados)) noTile.push(x);
-    }
+    // a ocupacao LOGICA (`tileOcupado`): quem esta entrando no tile ja o tem (medido: serf injetado no
+    // tile que outro reservou, no caos do F09)
+    // quem ja tem a largada marcada esta saindo do tile neste tick: nao conta (medido: dois obreiros
+    // que sairam da obra juntos, e o segundo era teleportado)
+    const noTile = todosQueOcupam(atual, o.gx, o.gy, (x) => x.fsmData.largada !== true && ehCivilFora(x, dados));
     if (noTile.length < 2) continue;
     // na porta de quem quer sair (`saindo`), quem sai tem o tile: o ocioso parado ali da um passo de
     // lado ANDANDO (medido: tres recem-treinados presos 1 000 ticks atras do ocioso na porta da escola)
@@ -506,7 +485,7 @@ export function comPassoComecadoTerminado(state: GameState, antes: Unidade, dado
   // o custo do passo pode ter mudado (estrada assentada no meio dele): o progresso fica abaixo dele
   const teto = custoDoPassoDaUnidade(state, u, t, dados) - 1;
   const termina: Unidade = { ...u, fsmData: { ...u.fsmData, caminho: [t, ...resto], progresso: Math.max(1, Math.min(progresso, teto)) } };
-  return { ...state, unidades: { ...state.unidades, porId: { ...state.unidades.porId, [u.id]: termina } } };
+  return trocarUnidades(state, termina);
 }
 
 
@@ -538,7 +517,7 @@ export function sistemaDaPorta(antes: GameState, depois: GameState, dados: GameD
       const saiu = eraAntes === undefined || (POSICAO_DO_ESTADO[eraAntes.fsm] === 'dentro' && ocupaTile(u));
       if (saiu && ocupaTile(u) && ocupantes.length > 0) novo = { ...u, saindo: 0 };
     }
-    if (novo !== null) atual = { ...atual, unidades: { ...atual.unidades, porId: { ...atual.unidades.porId, [id]: novo } } };
+    if (novo !== null) atual = trocarUnidades(atual, novo);
   }
   return atual;
 }

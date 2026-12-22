@@ -16,6 +16,7 @@ import { classeDaUnidade } from '../condicao';
 import { buscarCaminho, passoAndavel, tileAndavel } from '../pathfinding';
 import { andar, chegou, comUnidade, militarOcupa, militarParadoEm, noTile, ocioso, semContorno, vagaEmparedadaPor } from '../units/movimento';
 import { emCargaIncontrolavel } from '../carga';
+import { primeiroNoTile } from '../indice-por-tile';
 import type { ResultadoDeSistema } from './jobs';
 import { semRetomar, viradaPeloPasso } from './combate';
 import { DIRECAO_PADRAO, direcaoAproximada, direcaoDe, direcaoEntre, passoDaDirecao } from '../combate';
@@ -365,17 +366,13 @@ export function vagaTomadaPor(state: GameState, u: Unidade, dados: GameData): Un
   const alvo = u.fsmData.alvoTile;
   if (proximo === undefined || alvo === undefined || proximo.gx !== alvo.gx || proximo.gy !== alvo.gy) return null;
   if ((u.fsmData.progresso ?? 0) !== 0 || (u.fsmData.bloqueado ?? 0) + 1 < dados.movimento.ticksDesvioMilitar) return null;
-  for (const id of state.unidades.ordem) {
-    const o = state.unidades.porId[id];
-    if (o === undefined || id === u.id || o.gx !== alvo.gx || o.gy !== alvo.gy) continue;
-    if (o.fsm !== FSM_MARCHANDO || o.lado !== u.lado || (o.fsmData.progresso ?? 0) !== 0) continue;
+  return primeiroNoTile(state, alvo.gx, alvo.gy, (o) => {
+    if (o.id === u.id || o.fsm !== FSM_MARCHANDO || o.lado !== u.lado || (o.fsmData.progresso ?? 0) !== 0) return false;
     const dele = o.fsmData.alvoTile;
     const seguinte = o.fsmData.caminho?.[0];
-    if (dele === undefined || (dele.gx === alvo.gx && dele.gy === alvo.gy) || seguinte === undefined) continue;
-    if (paradoDaTrocaForcada(state, o, dados) !== null) continue;
-    if (cadeiaTerminaEmParado(state, o, dados)) return o;
-  }
-  return null;
+    if (dele === undefined || (dele.gx === alvo.gx && dele.gy === alvo.gy) || seguinte === undefined) return false;
+    return paradoDaTrocaForcada(state, o, dados) === null && cadeiaTerminaEmParado(state, o, dados);
+  });
 }
 
 /** BUG-TROPA-DE-24-PRESA: seguir ocupacao fisica, sem passo em curso nem ciclo.
@@ -390,10 +387,9 @@ function cadeiaTerminaEmParado(state: GameState, inicio: Unidade, dados: GameDat
     if (seguinte === undefined) return false;
     const parado = militarParadoEm(state, seguinte, atual.id, dados);
     if (parado !== null) return parado.lado === inicio.lado;
-    const ocupante = state.unidades.ordem.map(id => state.unidades.porId[id]).find(o =>
-      o !== undefined && o.id !== atual.id && o.gx === seguinte.gx && o.gy === seguinte.gy
-      && classeDaUnidade(o.tipo, dados) === 'militar');
-    if (ocupante === undefined || ocupante.lado !== inicio.lado || ocupante.fsm !== FSM_MARCHANDO
+    const quem = atual.id;
+    const ocupante = primeiroNoTile(state, seguinte.gx, seguinte.gy, (o) => o.id !== quem && classeDaUnidade(o.tipo, dados) === 'militar');
+    if (ocupante === null || ocupante.lado !== inicio.lado || ocupante.fsm !== FSM_MARCHANDO
       || (ocupante.fsmData.progresso ?? 0) !== 0 || (ocupante.fsmData.bloqueado ?? 0) === 0) return false;
     atual = ocupante;
   }
@@ -411,14 +407,11 @@ function cadeiaTerminaEmParado(state: GameState, inicio: Unidade, dados: GameDat
 export function trocaMutuaCom(state: GameState, u: Unidade, dados: GameData): Unidade | null {
   const proximo = u.fsmData.caminho?.[0];
   if (proximo === undefined || u.fsm !== FSM_MARCHANDO || classeDaUnidade(u.tipo, dados) !== 'militar') return null;
-  for (const id of state.unidades.ordem) {
-    const o = state.unidades.porId[id];
-    if (o === undefined || id === u.id || o.gx !== proximo.gx || o.gy !== proximo.gy) continue;
-    if (o.fsm !== FSM_MARCHANDO || o.lado !== u.lado || classeDaUnidade(o.tipo, dados) !== 'militar') continue;
+  return primeiroNoTile(state, proximo.gx, proximo.gy, (o) => {
+    if (o.id === u.id || o.fsm !== FSM_MARCHANDO || o.lado !== u.lado || classeDaUnidade(o.tipo, dados) !== 'militar') return false;
     const dele = o.fsmData.caminho?.[0];
-    if (dele !== undefined && dele.gx === u.gx && dele.gy === u.gy) return o;
-  }
-  return null;
+    return dele !== undefined && dele.gx === u.gx && dele.gy === u.gy;
+  });
 }
 
 /**
@@ -518,19 +511,18 @@ export function dodgeDe(state: GameState, u: Unidade, dados: GameData): Unidade 
     const [dx, dy] = passoDaDirecao(direcao + giro);
     const lado = { gx: u.gx + dx, gy: u.gy + dy };
     if (!passoAndavel(state, noTile(u), lado, 'livre', dados) || !passoAndavel(state, lado, proximo, 'livre', dados)) continue;
-    for (const id of state.unidades.ordem) {
-      const o = state.unidades.porId[id];
-      if (o === undefined || id === u.id || o.gx !== lado.gx || o.gy !== lado.gy) continue;
-      if (o.fsm !== FSM_MARCHANDO || o.lado !== u.lado || classeDaUnidade(o.tipo, dados) !== 'militar') continue;
+    const troca = primeiroNoTile(state, lado.gx, lado.gy, (o) => {
+      if (o.id === u.id || o.fsm !== FSM_MARCHANDO || o.lado !== u.lado || classeDaUnidade(o.tipo, dados) !== 'militar') return false;
       const dele = o.fsmData.caminho?.[0];
-      if ((o.fsmData.progresso ?? 0) !== 0 || dele === undefined || dele.gx !== u.gx || dele.gy !== u.gy) continue;
-      const { bloqueado: _b, ...semEspera } = u.fsmData;
-      void _b;
-      // o tile do lado ja e o segundo passo: so pula o primeiro
-      const segundo = caminho[1];
-      const novo = segundo !== undefined && segundo.gx === lado.gx && segundo.gy === lado.gy ? caminho.slice(1) : [lado, ...caminho];
-      return { ...u, fsmData: { ...semEspera, caminho: novo, progresso: 0 } };
-    }
+      return (o.fsmData.progresso ?? 0) === 0 && dele !== undefined && dele.gx === u.gx && dele.gy === u.gy;
+    });
+    if (troca === null) continue;
+    const { bloqueado: _b, ...semEspera } = u.fsmData;
+    void _b;
+    // o tile do lado ja e o segundo passo: so pula o primeiro
+    const segundo = caminho[1];
+    const novo = segundo !== undefined && segundo.gx === lado.gx && segundo.gy === lado.gy ? caminho.slice(1) : [lado, ...caminho];
+    return { ...u, fsmData: { ...semEspera, caminho: novo, progresso: 0 } };
   }
   return null;
 }
@@ -551,14 +543,11 @@ export function vagaCruzadaCom(state: GameState, u: Unidade, dados: GameData): U
   if ((u.fsmData.progresso ?? 0) !== 0 || (u.fsmData.bloqueado ?? 0) + 1 < dados.movimento.ticksDesvioMilitar) return null;
   const parado = militarParadoEm(state, proximo, u.id, dados);
   if (parado === null || parado.lado !== u.lado) return null;
-  for (const id of state.unidades.ordem) {
-    const o = state.unidades.porId[id];
-    if (o === undefined || id === u.id || o.gx !== destino.gx || o.gy !== destino.gy) continue;
-    if (o.fsm !== FSM_MARCHANDO || o.lado !== u.lado || (o.fsmData.progresso ?? 0) !== 0) continue;
+  return primeiroNoTile(state, destino.gx, destino.gy, (o) => {
+    if (o.id === u.id || o.fsm !== FSM_MARCHANDO || o.lado !== u.lado || (o.fsmData.progresso ?? 0) !== 0) return false;
     const dele = o.fsmData.alvoTile;
-    if (dele !== undefined && dele.gx === u.gx && dele.gy === u.gy) return o;
-  }
-  return null;
+    return dele !== undefined && dele.gx === u.gx && dele.gy === u.gy;
+  });
 }
 
 /** O passo de `u` termina neste tick (`progresso + 1` alcanca o custo do passo). */

@@ -50,6 +50,7 @@ import { FSM_ATIRANDO, FSM_INDO_LUTAR, FSM_LUTANDO } from './combate';
 import { aplicarEnqueueTraining } from './escolas';
 import { ehTickDaRevisao, pedidosDoPrefeito } from '../prefeito';
 import { ehAlvoDeCaptura } from '../fase';
+import { todosNoEstado } from '../indice-por-tile';
 import { rodarRoteiroDaIA } from './ia-campanha';
 
 const lutando = (u: Unidade): boolean => u.fsm === FSM_INDO_LUTAR || u.fsm === FSM_LUTANDO || u.fsm === FSM_ATIRANDO;
@@ -104,13 +105,11 @@ function guarnecer(state: GameState, lado: number, ia: IADoLado, dados: GameData
  * operador e que a IA tente defender sempre que tiver tropa.
  */
 function agressoresDosPredios(state: GameState, lado: number, de: { gx: number; gy: number }, dados: GameData): Unidade[] {
-  return state.unidades.ordem
-    .map((id) => state.unidades.porId[id])
-    .filter((u): u is Unidade => {
-      if (u === undefined || !saoInimigos(state, lado, u.lado) || u.fsm !== FSM_ATACANDO || hpMaximoDoTipo(u.tipo, dados) === null) return false;
-      const alvo = u.fsmData.alvo;
-      return alvo !== undefined && state.predios.porId[alvo]?.lado === lado;
-    })
+  return todosNoEstado(state, FSM_ATACANDO, (u) => {
+    if (!saoInimigos(state, lado, u.lado) || hpMaximoDoTipo(u.tipo, dados) === null) return false;
+    const alvo = u.fsmData.alvo;
+    return alvo !== undefined && state.predios.porId[alvo]?.lado === lado;
+  })
     .map((u, i) => ({ u, i, d: distanciaEmTiles(de, u) }))
     .sort((a, b) => a.d - b.d || a.i - b.i)
     .map(({ u }) => u);

@@ -22,6 +22,7 @@ import { alvosDeAproximacao } from '../aproximacao';
 import { buscarCaminho, passoAndavel } from '../pathfinding';
 import { andar, comUnidade, noTile } from '../units/movimento';
 import { liberar } from '../jobs';
+import { primeiroDoTipo } from '../indice-por-tile';
 import { ehTarefaDeComidaParaTropa } from '../state';
 import type { ResultadoDeSistema } from './jobs';
 
@@ -35,12 +36,7 @@ export type ConvertUnit = Extract<Command, { readonly type: 'ConvertUnit' }>;
 export function abencoado(state: GameState, u: Unidade, dados: GameData = gameData): boolean {
   if (classeDaUnidade(u.tipo, dados) !== 'militar') return false;
   const raio = dados.combate.padre.raioDaBencao_tiles;
-  for (const id of state.unidades.ordem) {
-    const p = state.unidades.porId[id];
-    if (p === undefined || p.tipo !== ID_DO_PADRE || p.lado !== u.lado) continue;
-    if (distanciaEmTiles(p, u) <= raio) return true;
-  }
-  return false;
+  return primeiroDoTipo(state, ID_DO_PADRE, (p) => p.lado === u.lado && distanciaEmTiles(p, u) <= raio) !== null;
 }
 
 /** O multiplicador da defesa do alvo no acerto: `1 + resistencia` se abencoado, senao 1. */

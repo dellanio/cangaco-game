@@ -2975,3 +2975,21 @@ com upstream em `origin/3d/claude-igreja`; portão de envio ligado neste reposit
   - **Verificado:** `npm run test:transladado` saiu 0 (3.642 testes; na base, 24 falhas). `F18c-1c-mundo-transladado` afirma que cada
     árvore deslocada tem a espécie que tinha. No mapa publicado nada muda: a origem ausente vale o canto, e os hashes das duas
     gravações e dos dez cenários continuam os da base.
+- **K-MOVIMENTO-INDICE-POR-TILE (quem está neste tile, sem percorrer o mapa) — concluído.** `src/sim/indice-por-tile.ts` monta, a
+  partir do estado, quem está e quem ocupa cada tile, e o atualiza a cada troca de unidade. Fica fora do `GameState` e do save. As
+  buscas de colisão, combate, carga, cerco, padre, marcha e IA consultam o índice, com o desempate de `unidades.ordem`.
+  - **Verificado (mesmo resultado):** 117 hashes iguais aos da base, nos mesmos passos, nos oito cenários (120, 300, 600 e 1.000
+    unidades, três batalhas e os empates) e nas duas gravações. `K-MOVIMENTO-INDICE-POR-TILE` compara cada busca com a varredura
+    completa em estados sorteados e confere os hashes guardados em `tests/fixtures/hashes-da-base-b0.json`.
+  - **Verificado (custo por passo, máquina livre, mediana / p95 em ms; `docs/propostas/evidencias/b1/simulacao.json`):**
+
+    | Cenário | Base | Agora | Meta |
+    |---|---:|---:|---:|
+    | 120 unidades | 1,6 / 2,3 | 0,9 / 1,4 | — |
+    | 300 unidades | 7,8 / 8,8 | 2,2 / 2,9 | 8 |
+    | 600 unidades | 31,5 / 34,3 | 4,5 / 6,0 | 20 |
+    | 1.000 unidades | 100,2 / 111,2 | 8,1 / 12,3 | 45 |
+    | batalha 150 × 150 | 27,6 / 58,4 | 4,1 / 6,6 | — |
+    | batalha 300 × 300 | 169,3 / 318,6 | 9,1 / 16,5 | — |
+  - **Parei aqui:** o perfil novo é plano. A função mais cara é o desvio da marcha, com 7% na batalha de 300 × 300, e nenhuma outra
+    passa de 6%.
