@@ -76,7 +76,9 @@ async function jogar(escolha: EscolhaDaPartida, ajuda: Ajuda | null): Promise<vo
   // o menu so oferece o save que abre; se ele sumiu entre o menu e o clique, o jogo livre
   let estado = partida.ok ? partida.estado : estadoNovo({ modo: 'livre' });
   // a cena de prova do piloto: regras e comandos de verdade, montada so quando a URL pede
-  if (new URLSearchParams(location.search).has('recorte')) estado = (await import('./recorte')).criarRecorte(gameData.economia.estadoInicial.semente);
+  const busca = new URLSearchParams(location.search);
+  // `?recorte&semente=N`: a segunda situacao de controle das rodadas de arte usa outro sorteio
+  if (busca.has('recorte')) estado = (await import('./recorte')).criarRecorte(Number(busca.get('semente') ?? gameData.economia.estadoInicial.semente));
   // I-TELA-MENU-DA-CAMPANHA: a partida de campanha (nova ou carregada) troca o mapa da pagina ANTES
   // do `main.ts`, para o render e a UI ja nascerem lendo o da fase
   if (estado.fase !== undefined) usarDadosDaFase(estado.fase.id, dadosDaFase(estado.fase.id));

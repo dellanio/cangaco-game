@@ -21,7 +21,7 @@ export const RECORTE = { ...naVila(23, 24), largura: 24, altura: 18 } as const;
 
 interface Posto { readonly tipo: string; readonly gx: number; readonly gy: number; readonly entrada?: Record<string, number>; readonly saida?: Record<string, number> }
 const PREDIOS: readonly Posto[] = [
-  { tipo: 'storehouse', gx: 29, gy: 30, saida: { timber: 24, stone: 30, tree_trunk: 4, loaves: 12, wine: 6, gold: 10 } },
+  { tipo: 'storehouse', gx: 29, gy: 30, saida: { timber: 24, stone: 30, tree_trunk: 24, loaves: 12, wine: 6, gold: 10 } },
   { tipo: 'farm', gx: 23, gy: 31, saida: { corn: 2 } },
   { tipo: 'mill', gx: 39, gy: 28, entrada: { corn: 2 } },
   { tipo: 'bakery', gx: 34, gy: 31, entrada: { flour: 1 } },
@@ -29,11 +29,16 @@ const PREDIOS: readonly Posto[] = [
 const OBRA = { tipo: 'sawmill', gx: 41, gy: 32 } as const;
 /** A rua do meio, os ramais das portas e a bifurcacao que sobe para o moinho. */
 const RUA: readonly (readonly [number, number, number, number])[] = [[23, 34, 44, 34], [30, 33, 30, 33], [40, 31, 40, 33], [37, 35, 37, 37]];
-const ROCADO: readonly (readonly [number, number])[] = [24, 25, 26, 27].flatMap((gx) => [35, 36, 37].map((gy) => [gx, gy] as const));
+/** Cada leira com a sua idade, em fracao do tempo de crescer: no ponto ao sul da rua, verde e broto ao lado da casa. O Rocado so
+ *  alcanca duas celulas a partir do lote (data/production.json): roca mais longe ficaria no pe para sempre. */
+const ROCADO: readonly (readonly [number, number, number])[] = [
+  ...[21, 22, 23, 24, 25, 26, 27].map((gx) => [gx, 35, 1.6] as const),
+  ...[27, 28].flatMap((gx) => [[gx, 31, 0.4], [gx, 32, 0.75], [gx, 33, 1.1]] as const),
+];
 const PLANTAS: readonly (readonly [number, number])[] = [[33, 29], [45, 29], [38, 26], [27, 28], [46, 36], [32, 40], [24, 40], [45, 40]];
 const CIVIS: readonly (readonly [string, number, number])[] = [
   ['serf', 31, 34], ['serf', 33, 34], ['serf', 38, 34], ['serf', 28, 34], ['laborer', 41, 34], ['laborer', 43, 35],
-  ['farmer', 25, 34], ['baker', 35, 35], ['baker', 39, 32], ['woodcutter', 32, 35],
+  ['farmer', 25, 34], ['baker', 35, 35], ['baker', 39, 32], ['carpenter', 40, 34],
 ];
 
 export function criarRecorte(semente: number): GameState {
@@ -54,11 +59,8 @@ export function criarRecorte(semente: number): GameState {
   const milho = dados.recursos.tipos['corn'];
   const mato = dados.recursos.tipos['tree'];
   if (milho === undefined || mato === undefined) throw new Error('recorte: faltam milho e arvore em data/resources.json');
-  for (const [gx, gy] of ROCADO) {
-    const crescer = milho.reposicao?.ticksDeCrescer ?? 0;
-    // cada fileira numa idade: broto, verde e no ponto
-    recursos[chaveDeTile(naVila(gx, gy))] = { tipo: 'corn', quantidade: milho.rendimentoPorTile, semeadoEm: -Math.round(crescer * [0.4, 0.75, 1.6][gy - 35]!) };
-  }
+  const crescer = milho.reposicao?.ticksDeCrescer ?? 0;
+  for (const [gx, gy, idade] of ROCADO) recursos[chaveDeTile(naVila(gx, gy))] = { tipo: 'corn', quantidade: milho.rendimentoPorTile, semeadoEm: -Math.round(crescer * idade) };
   for (const [gx, gy] of PLANTAS) recursos[chaveDeTile(naVila(gx, gy))] = { tipo: 'tree', quantidade: mato.rendimentoPorTile };
   const unidades: Unidade[] = [];
   const nascer = (lado: number, tipo: string, gx: number, gy: number, direcao?: number): void => {
@@ -72,7 +74,7 @@ export function criarRecorte(semente: number): GameState {
     ...base, estradas, recursos, proximoId: n + 1,
     predios: { porId: Object.fromEntries(predios.map((p) => [p.id, p])), ordem: predios.map((p) => p.id) },
     unidades: { porId: Object.fromEntries(unidades.map((u) => [u.id, u])), ordem: unidades.map((u) => u.id) },
-    // a serraria da obra pede o lenhador; so o historico da sessao de prova muda, nao a regra
+    // a serraria da obra pede a casa do lenhador; so o historico da sessao de prova muda, nao a regra
     tiposJaConstruidos: [...new Set(['schoolhouse', 'woodcutters', ...predios.filter((p) => p.estado === 'completo').map((p) => p.tipo)])],
   };
   // a obra entra pela porta de todo mundo: o comando de planta, no primeiro passo

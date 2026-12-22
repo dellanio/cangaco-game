@@ -70,7 +70,8 @@ describe('K-ARTE-PILOTO-RECORTE a leitura da tela', () => {
   });
 
   it('roca crescendo nao e parada; sem roca nenhuma ao alcance, a placa pede o milho', () => {
-    let s = inicial;
+    // a roca inteira semeada agora: ha milho ao alcance, e nenhum no ponto
+    let s: GameState = { ...inicial, recursos: Object.fromEntries(Object.entries(inicial.recursos).map(([k, r]) => [k, r.tipo === 'corn' ? { ...r, semeadoEm: inicial.tick } : r])) };
     for (let i = 0; i < 400; i += 1) s = step(s, []);
     const esperando = oficioDoPredio(s, doTipo(s, 'farm'));
     expect(esperando).toMatchObject({ anda: false, causa: null });
@@ -97,7 +98,8 @@ describe('K-ARTE-PILOTO-RECORTE a leitura da tela', () => {
   });
 
   it('o armazem guarda a vaga de cada mercadoria e mostra no maximo quatro', () => {
-    const a = doTipo(inicial, 'storehouse');
+    const daCena = doTipo(inicial, 'storehouse');
+    const a: PredioCompleto = { ...daCena, estoque: { ...daCena.estoque, saida: { timber: 24, stone: 30, tree_trunk: 4, loaves: 12, wine: 6, gold: 10 } } };
     const vagas = vagasDoArmazem(a, []);
     expect(vagas).toEqual(['stone', 'timber', 'loaves', 'gold']);
     const mais: PredioCompleto = { ...a, estoque: { ...a.estoque, saida: { ...a.estoque.saida, loaves: 90, gold: 3 } } };
