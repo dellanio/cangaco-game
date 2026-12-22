@@ -9,6 +9,7 @@ import type { Acervo } from '../acervo';
 import type { CamadaDeGente } from '../gente/camada';
 import type { Ambiente } from '../materia/ambiente';
 import { GLSL_AMBIENTE } from '../materia/ambiente';
+import type { Golpe } from '../efeitos/golpes';
 import type { Alturas } from '../mundo/alturas';
 import type { Quadro } from '../nucleo/camada';
 import type { CamadaDePredios } from '../predios/camada';
@@ -19,10 +20,12 @@ const TETO = 256;
 /** Passos com o ciclo no mesmo ponto antes de a placa subir: a espera curta entre duas entregas nao pisca. Conta desde que o
  *  ciclo parou, e nao desde a ultima troca de motivo: quem ja esperava gente e agora espera tora continua parado. */
 const PACIENCIA = 25;
+/** Passos em que fica no alto o aviso de quem levou tiro do proprio lado. */
+const DOI = 30;
 
 export type Placa = string;
 /** O nome de cada desenho do quadro de placas, na ordem em que ele e pintado. */
-export const PLACAS: readonly Placa[] = ['pausado', 'sem-gente', 'fome', ...gameData.economia.mercadorias.flatMap((m) => [`falta:${m}`, `cheia:${m}`])];
+export const PLACAS: readonly Placa[] = ['pausado', 'sem-gente', 'fome', 'fogo-amigo', ...gameData.economia.mercadorias.flatMap((m) => [`falta:${m}`, `cheia:${m}`])];
 const INDICE = new Map(PLACAS.map((n, i) => [n, i]));
 
 /** A placa de um predio parado, ou `null`. `falta` e o insumo que esta em falta; `cheia`, o produto que nao cabe. */
@@ -60,6 +63,13 @@ export function pintarPlacas(imagens: ReadonlyMap<string, CanvasImageSource>): H
       c.lineWidth = 5; c.strokeStyle = '#7a4a1c'; c.beginPath(); c.ellipse(42, 42, 20, 17, 0, 0, 7); c.stroke();
       c.lineWidth = 3; c.beginPath(); c.ellipse(42, 42, 11, 9, 0, 0, 7); c.stroke();
       c.lineWidth = 5; c.beginPath(); c.moveTo(71, 34); c.lineTo(71, 60); c.stroke(); c.fillStyle = '#7a4a1c'; c.beginPath(); c.ellipse(71, 26, 6, 9, 0, 0, 7); c.fill();
+    } else if (tipo === 'fogo-amigo') {
+      // o chapeu de couro de aba virada, varado por uma flecha
+      c.fillStyle = '#6b4423'; c.strokeStyle = '#24150c'; c.lineWidth = 3;
+      c.beginPath(); c.moveTo(18, 46); c.quadraticCurveTo(24, 22, 48, 26); c.quadraticCurveTo(72, 22, 78, 46); c.quadraticCurveTo(48, 60, 18, 46); c.closePath(); c.fill(); c.stroke();
+      c.beginPath(); c.moveTo(48, 31); c.lineTo(51, 38); c.lineTo(58, 38); c.lineTo(52.5, 42.5); c.lineTo(55, 50); c.lineTo(48, 45.5); c.lineTo(41, 50); c.lineTo(43.5, 42.5); c.lineTo(38, 38); c.lineTo(45, 38); c.closePath(); c.fillStyle = '#e7c580'; c.fill();
+      c.lineCap = 'round'; c.beginPath(); c.moveTo(22, 63); c.lineTo(74, 18); c.lineWidth = 9; c.strokeStyle = '#f1dfb9'; c.stroke(); c.lineWidth = 5; c.strokeStyle = '#c4432f'; c.stroke();
+      c.beginPath(); c.moveTo(80, 13); c.lineTo(64, 17); c.lineTo(75, 29); c.closePath(); c.fillStyle = '#c4432f'; c.fill();
     } else {
       // o chapeu sem ninguem embaixo
       c.fillStyle = '#d9b45c'; c.strokeStyle = '#7a4a1c'; c.lineWidth = 3;
@@ -101,7 +111,9 @@ void main() {
 export interface CamadaDePlacas {
   /** O que esta escrito sobre cada predio agora. */
   readonly noAlto: ReadonlyMap<string, Placa>;
-  sincronizar(estado: GameState, lado: number): void;
+  /** Quem acabou de levar tiro do proprio lado, e ha quantos passos. */
+  readonly feridosPorNos: ReadonlyMap<string, number>;
+  sincronizar(estado: GameState, lado: number, golpes: readonly Golpe[]): void;
   desenhar(q: Quadro): void;
   reiniciar(): void;
   descartar(): void;
@@ -127,10 +139,13 @@ export function criarPlacas(cena: Scene, a: Ambiente, fracao: IUniform<number>, 
   const espera = new Map<string, { progresso: number; ha: number }>();
   const noAlto = new Map<string, Placa>();
   let famintos: string[] = [];
+  const feridosPorNos = new Map<string, number>();
   let ladoLocal = 0;
   return {
-    noAlto,
-    sincronizar(estado, lado) {
+    noAlto, feridosPorNos,
+    sincronizar(estado, lado, golpes) {
+      for (const [id, idade] of feridosPorNos) if (idade >= DOI || estado.unidades.porId[id] === undefined) feridosPorNos.delete(id); else feridosPorNos.set(id, idade + 1);
+      for (const g of golpes) if (g.amigo && g.tipo === 'acerto' && !g.matou && g.alvo !== null) feridosPorNos.set(g.alvo, 0);
       ladoLocal = lado;
       noAlto.clear();
       for (const id of espera.keys()) if (!predios.naTela.has(id)) espera.delete(id);
@@ -162,16 +177,19 @@ export function criarPlacas(cena: Scene, a: Ambiente, fracao: IUniform<number>, 
         const y = alturas.em(v.cx, v.cz) + (altos.get(v.tipo) ?? 1.6) * 0.9 + sobe;
         por(v.cx, y, v.cz, v.cx, y, v.cz, placa, false);
       }
-      for (const id of famintos) {
+      const sobre = (id: string, placa: Placa): void => {
         const c = gente.vivos.get(id);
-        if (c === undefined || c.lado !== ladoLocal) continue;
+        if (c === undefined) return;
         const alto = c.familia === 'montado' ? 1.55 : 1.05;
-        por(c.x0, alturas.em(c.x0, c.z0) + alto, c.z0, c.x1, alturas.em(c.x1, c.z1) + alto, c.z1, 'fome', true);
-      }
+        por(c.x0, alturas.em(c.x0, c.z0) + alto, c.z0, c.x1, alturas.em(c.x1, c.z1) + alto, c.z1, placa, true);
+      };
+      // o tiro nas costas passa na frente da fome: e o que ainda da para parar agora
+      for (const id of feridosPorNos.keys()) sobre(id, 'fogo-amigo');
+      for (const id of famintos) if (!feridosPorNos.has(id) && gente.vivos.get(id)?.lado === ladoLocal) sobre(id, 'fome');
       malha.visible = n > 0; g.instanceCount = n;
       if (n > 0) for (const at of [de, para]) { at.clearUpdateRanges(); at.addUpdateRange(0, n * 4); at.needsUpdate = true; }
     },
-    reiniciar() { espera.clear(); noAlto.clear(); famintos = []; malha.visible = false; },
+    reiniciar() { espera.clear(); noAlto.clear(); famintos = []; feridosPorNos.clear(); malha.visible = false; },
     descartar() { malha.removeFromParent(); g.dispose(); m.dispose(); textura.dispose(); plano.dispose(); },
   };
 }

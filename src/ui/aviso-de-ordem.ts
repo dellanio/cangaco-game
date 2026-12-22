@@ -9,6 +9,7 @@
 //
 // D-PRODUCAO-03b: sem recusa no tick, o mesmo aviso diz a encomenda de oficina cumprida
 // (`textoDaEncomendaCumprida`). A recusa ganha: e resposta ao gesto que o jogador acabou de fazer.
+import { LADO_DO_JOGADOR } from '../sim/state';
 import type { GameEvent, GameState } from '../sim/state';
 import { segundosDePazRestantes } from '../sim/paz';
 import { mmss } from './contador-de-paz';
@@ -80,7 +81,8 @@ export interface AvisoDeOrdem {
 
 /** Liga o `#aviso-de-ordem` do index.html. Some `segundosNaTela` depois da ultima recusa
  *  (relogio de parede: e tela, nao jogo). Recusa nova reinicia a conta. */
-export function montarAvisoDeOrdem(): AvisoDeOrdem {
+/** `ehMinha`: a recusa e de um comando desta pagina. Sem ela, toda recusa do passo conta (a partida solo das paginas antigas). */
+export function montarAvisoDeOrdem(lado: number = LADO_DO_JOGADOR, ehMinha: (e: GameEvent, tick: number) => boolean = () => true): AvisoDeOrdem {
   const elemento = document.getElementById('aviso-de-ordem');
   if (!elemento) throw new Error('aviso-de-ordem: #aviso-de-ordem nao existe no index.html');
   let apagar: ReturnType<typeof setTimeout> | null = null;
@@ -88,8 +90,8 @@ export function montarAvisoDeOrdem(): AvisoDeOrdem {
   const nomeDoTipo = (tipo: string): string => temaDePredios[tipo]?.nome ?? tipo;
   return {
     atualizar(estado) {
-      const texto = textoDaRecusa(estado.events, segundosDePazRestantes(estado))
-        ?? textoDaEncomendaCumprida(estado, temaSertao.ordem.encomendaCumprida, nomeDoTipo);
+      const texto = textoDaRecusa(estado.events.filter((e) => ehMinha(e, estado.tick)), segundosDePazRestantes(estado))
+        ?? textoDaEncomendaCumprida(estado, temaSertao.ordem.encomendaCumprida, nomeDoTipo, lado);
       if (texto === null) return;
       elemento.textContent = texto;
       elemento.hidden = false;

@@ -49,6 +49,8 @@ export interface Vegetacao {
   refazer(gx: number, gz: number): void;
   /** Canteiros refeitos desde o comeco: mexer numa rua nao pode refazer o mapa. So para teste e diagnostico. */
   readonly refeitos: number;
+  /** Quanto do capim nasce, de 0 a 1: enfeite, que o perfil leve corta. */
+  ralear(quanto: number): void;
   readonly fatias: FamiliaDePecas['fatias'];
   reiniciar(): void;
   descartar(): void;
@@ -75,6 +77,7 @@ export function criarVegetacao(cena: Scene, a: Ambiente, acervo: Acervo, alturas
   };
   const daCelulaAoCanteiro = (gx: number, gz: number): number => Math.floor(gz / CANTEIRO) * colunas + Math.floor(gx / CANTEIRO);
   let refeitos = 0;
+  let capim = 1;
   let enchendo: Canteiro | null = null;
   function por(peca: number, x: number, y: number, z: number, giro: number, escala: number, r: number, g: number, b: number, extra: number): void {
     let l = enchendo!.pecas.get(peca);
@@ -180,7 +183,7 @@ export function criarVegetacao(cena: Scene, a: Ambiente, acervo: Acervo, alturas
     contato.limpar();
     // de longe o capim vira textura do chao
     const nivelDoCapim = familia.nivelDe(CAPIM);
-    const denso = nivelDoCapim === 0 ? 3 : nivelDoCapim === 1 ? 2 : 0;
+    const denso = Math.round((nivelDoCapim === 0 ? 3 : nivelDoCapim === 1 ? 2 : 0) * capim);
     for (let l = l0; l <= l1; l += 1) for (let c = c0; c <= c1; c += 1) {
       const numero = l * colunas + c;
       const k = canteiroEm(numero);
@@ -234,6 +237,7 @@ export function criarVegetacao(cena: Scene, a: Ambiente, acervo: Acervo, alturas
       }
     },
     get refeitos() { return refeitos; },
+    ralear(quanto) { if (quanto !== capim) { capim = quanto; sujo = true; } },
     get fatias() { return familia.fatias; },
     reiniciar() { canteiros.clear(); rocado.clear(); versao = -1; tickLido = -1; sujo = true; },
     descartar() { canteiros.clear(); familia.descartar(); },

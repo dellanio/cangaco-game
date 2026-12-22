@@ -84,8 +84,20 @@ const ehNoChao = (c: Command): c is NoChao => c.type === 'PlaceBlueprint' || c.t
 /** Passos que um pedido espera a resposta: em rede o comando so vale alguns passos depois. */
 const ESPERA = 60;
 
-/** Os pedidos desta mao a espera da regra. O evento da recusa nao diz de quem e: a de outro bando nao pode soar aqui. */
-export function criarPedidos(): { pedir(c: Command, tick: number): void; ouvir(estado: GameState, visao: VisaoLocal): RecusaNoChao | null; reiniciar(): void } {
+export interface Pedidos {
+  pedir(c: Command, tick: number): void;
+  ouvir(estado: GameState, visao: VisaoLocal): RecusaNoChao | null;
+  /** Esta recusa responde a um comando que saiu desta mao ha pouco? */
+  minha(e: GameEvent, tick: number): boolean;
+  reiniciar(): void;
+}
+
+/**
+ * Os pedidos desta mao a espera da regra. O evento da recusa nao diz de quem e: a de outro bando nao pode soar nem escrever aqui.
+ * `demora`: em quantos passos a resposta vem, no maximo (1 no solo; em rede, o atraso do comando).
+ */
+export function criarPedidos(demora: number = ESPERA): Pedidos {
+  const ultimo = new Map<string, number>();
   let lista: { readonly c: NoChao; readonly desde: number }[] = [];
   const casa = (c: NoChao, e: GameEvent): Celula | null => {
     if (e.type !== 'command-rejected' || e.command !== c.type) return null;
@@ -95,7 +107,8 @@ export function criarPedidos(): { pedir(c: Command, tick: number): void; ouvir(e
     return c.tiles.some((t) => t.gx === tile.gx && t.gy === tile.gy) ? tile : null;
   };
   return {
-    pedir(c, tick) { if (ehNoChao(c)) lista.push({ c, desde: tick }); },
+    pedir(c, tick) { ultimo.set(c.type, tick); if (ehNoChao(c)) lista.push({ c, desde: tick }); },
+    minha: (e, tick) => e.type === 'command-rejected' && tick - (ultimo.get(e.command) ?? -Infinity) <= demora,
     ouvir(estado, visao) {
       lista = lista.filter((p) => estado.tick - p.desde <= ESPERA);
       if (lista.length === 0) return null;
@@ -115,6 +128,6 @@ export function criarPedidos(): { pedir(c: Command, tick: number): void; ouvir(e
       }
       return recusa;
     },
-    reiniciar() { lista = []; },
+    reiniciar() { lista = []; ultimo.clear(); },
   };
 }
