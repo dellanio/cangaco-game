@@ -11,7 +11,7 @@
       "hashFinalDaVila": "b258bfa0f06a0d6b",
       "passosDaVila": 300,
       "hashInicialDaTropa": "15fa9e9e3b549164",
-      "hashFinalDaTropa": "614e62ed4af9a406",
+      "hashFinalDaTropa": "48850d689fa68bcc",
       "passosDaTropa": 200,
       "tropa": 27,
       "comandos": 3
@@ -25,7 +25,7 @@
       "hashFinalDaVila": "b258bfa0f06a0d6b",
       "passosDaVila": 300,
       "hashInicialDaTropa": "15fa9e9e3b549164",
-      "hashFinalDaTropa": "614e62ed4af9a406",
+      "hashFinalDaTropa": "48850d689fa68bcc",
       "passosDaTropa": 200,
       "tropa": 27,
       "comandos": 3
@@ -39,12 +39,12 @@
       "hashFinalDaVila": "b258bfa0f06a0d6b",
       "passosDaVila": 300,
       "hashInicialDaTropa": "15fa9e9e3b549164",
-      "hashFinalDaTropa": "614e62ed4af9a406",
+      "hashFinalDaTropa": "48850d689fa68bcc",
       "passosDaTropa": 200,
       "tropa": 27,
       "comandos": 3
     }
   },
-  "requisicoes": 1316,
+  "requisicoes": 1334,
   "requisicoesAntigas": 0
 }

@@ -1,0 +1,32 @@
+{
+  "150 cabras": {
+    "passos": 600,
+    "vencedor": 0,
+    "vivos": [
+      23,
+      0
+    ],
+    "golpes": 4907,
+    "tiros": 0,
+    "recusas": {},
+    "maisParado": {
+      "passos": 0,
+      "quem": ""
+    }
+  },
+  "150 misturados": {
+    "passos": 1538,
+    "vencedor": 0,
+    "vivos": [
+      13,
+      0
+    ],
+    "golpes": 7130,
+    "tiros": 4360,
+    "recusas": {},
+    "maisParado": {
+      "passos": 22,
+      "quem": "passo 283: bando g6 (antiCavalo, lado 1, 2 homens), alvo a019 a 3.6 tiles: pikeman indo_lutar@35,51 pikeman indo_lutar@36,51"
+    }
+  }
+}

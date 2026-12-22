@@ -1,0 +1,220 @@
+{
+  "barra": {
+    "alto": 108,
+    "base": 720,
+    "janela": 720,
+    "dicaPorCima": false,
+    "botoes": [
+      {
+        "acao": "alimentar",
+        "texto": "Alimentar",
+        "apagado": false,
+        "motivo": "",
+        "x": 904,
+        "y": 626,
+        "l": 84,
+        "a": 38,
+        "cabe": true
+      },
+      {
+        "acao": "menos-colunas",
+        "texto": "−",
+        "apagado": false,
+        "motivo": "",
+        "x": 994,
+        "y": 626,
+        "l": 30,
+        "a": 38,
+        "cabe": true
+      },
+      {
+        "acao": "mais-colunas",
+        "texto": "+",
+        "apagado": false,
+        "motivo": "",
+        "x": 1138,
+        "y": 626,
+        "l": 30,
+        "a": 38,
+        "cabe": true
+      },
+      {
+        "acao": "parar",
+        "texto": "Parar",
+        "apagado": false,
+        "motivo": "",
+        "x": 904,
+        "y": 670,
+        "l": 84,
+        "a": 38,
+        "cabe": true
+      },
+      {
+        "acao": "dividir",
+        "texto": "Dividir",
+        "apagado": false,
+        "motivo": "",
+        "x": 994,
+        "y": 670,
+        "l": 84,
+        "a": 38,
+        "cabe": true
+      },
+      {
+        "acao": "juntar",
+        "texto": "Juntar",
+        "apagado": true,
+        "motivo": "Escolha homens de dois bandos do mesmo tipo de luta",
+        "x": 1084,
+        "y": 670,
+        "l": 84,
+        "a": 38,
+        "cabe": true
+      },
+      {
+        "acao": "investida",
+        "texto": "Investida",
+        "apagado": false,
+        "motivo": "",
+        "x": 1174,
+        "y": 626,
+        "l": 84,
+        "a": 38,
+        "cabe": true
+      }
+    ]
+  },
+  "frenteEmPosicao": 115,
+  "atiradoresEmPosicao": 120,
+  "tiro": {
+    "distanciaAntes": 14,
+    "disparos": [
+      {
+        "de": "u25",
+        "lado": 0,
+        "distancia": 11,
+        "tick": 329
+      },
+      {
+        "de": "u25",
+        "lado": 0,
+        "distancia": 11,
+        "tick": 338
+      },
+      {
+        "de": "u25",
+        "lado": 0,
+        "distancia": 11,
+        "tick": 347
+      },
+      {
+        "de": "u25",
+        "lado": 0,
+        "distancia": 11,
+        "tick": 357
+      },
+      {
+        "de": "u25",
+        "lado": 0,
+        "distancia": 11,
+        "tick": 366
+      },
+      {
+        "de": "u25",
+        "lado": 0,
+        "distancia": 11,
+        "tick": 375
+      },
+      {
+        "de": "u25",
+        "lado": 0,
+        "distancia": 11,
+        "tick": 383
+      },
+      {
+        "de": "u25",
+        "lado": 0,
+        "distancia": 11,
+        "tick": 390
+      }
+    ]
+  },
+  "capturaDoSocorro": 697,
+  "fimDaLuta": 817,
+  "socorro": {
+    "primeiroGolpe": 685,
+    "acudiram": 6,
+    "tickDoSocorro": 687,
+    "baixas": {
+      "nossas": 1,
+      "deles": 5
+    },
+    "arrumou": true
+  },
+  "fileira": {
+    "bandos": [
+      {
+        "id": "g1",
+        "classe": "corpoACorpo",
+        "homens": 5,
+        "colunas": 3,
+        "direcao": 2,
+        "lugar": {
+          "gx": 49,
+          "gy": 44
+        },
+        "ordem": null,
+        "agressores": 0,
+        "arrumando": 0,
+        "membros": [
+          "u24",
+          "u28",
+          "u26",
+          "u32",
+          "u30"
+        ]
+      }
+    ],
+    "homens": [
+      {
+        "id": "u24",
+        "gx": 49,
+        "gy": 44,
+        "fsm": "ocioso",
+        "direcao": 2
+      },
+      {
+        "id": "u26",
+        "gx": 49,
+        "gy": 43,
+        "fsm": "ocioso",
+        "direcao": 2
+      },
+      {
+        "id": "u28",
+        "gx": 49,
+        "gy": 45,
+        "fsm": "ocioso",
+        "direcao": 2,
+        "hp": 4
+      },
+      {
+        "id": "u30",
+        "gx": 48,
+        "gy": 45,
+        "fsm": "ocioso",
+        "direcao": 2
+      },
+      {
+        "id": "u32",
+        "gx": 48,
+        "gy": 44,
+        "fsm": "ocioso",
+        "direcao": 2,
+        "hp": 4
+      }
+    ]
+  },
+  "tickFinal": 822,
+  "hashFinal": "95e3243e6f27eb2c"
+}
