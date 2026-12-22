@@ -11134,3 +11134,115 @@ Continuação de `I-TELA-VISUAL-PINTADO-PADRAO`. Sem sim, sem `GameState`, `asse
 6. **Regressão.** `npm run verify:rapido` verde. Os testes e roteiros que afirmavam o ícone antigo na URL normal passam a abrir `&arte=antiga` ou afirmam o novo, com a asserção mais estrita.
 
 - **Emenda (2026-10-20, antes do código):** a primeira versão deste aceite dizia 29 do manifesto mais `grapes` e 30 arquivos. O manifesto tem 28 ids reais (a 29ª chave é `_doc`), então são 29 PNG. Número corrigido nas linhas acima.
+
+---
+
+## Fase K — a reconstrução do sertão em Three.js (pedido do operador, 2026-12-22)
+
+O pedido, as autorizações, as decisões fechadas e os blocos B0 a B8 estão em
+`docs/propostas/prompt-goal-reconstrucao-pianco.md`. A letra K é a fase nova; as áreas seguem os 12 módulos.
+Simulação e tela vão em commits separados: primeiro a simulação. O jogo novo mora em `sertao.html`,
+`src/three/sertao/` e `public/sertao-novo/`; `/` (2D) e `/three.html` (3D anterior) continuam funcionando.
+
+### Bloco B0 — base e medição
+
+#### K-ENTREGA-PLACAR — o placar que confere provas, e não promessas
+**Aceite (escrito antes do código):**
+1. `node tools/sertao/placar.mjs` compara, por **conjunto de ids**, as linhas do `docs/propostas/placar-reconstrucao.json`
+   com `predios[].id` de `data/buildings.json` (30), `tipos[].id` de civis, militares e mercenários de `data/units.json`
+   (29), `mercadorias[]` de `data/economy.json` (28), o `id` de cada fase de `data/campanha/` (10) e os oito ids de batalha
+   de B2. Linha repetida não cobre outra, e id que não existe no dado reprova.
+2. Cada linha aponta uma execução registrada: comando, código de saída, testes que de fato rodaram, commit da implementação,
+   hash das entradas (código, dados e arte de que a prova depende) e arquivos de prova com SHA-256. Imagem traz câmera, lado,
+   semente, tick, clima e resolução, e o estado **observado** tem de ser o declarado antes da rodada.
+3. Reprovam, cada um por um teste próprio: id ausente, id repetido, id inventado, teste que não rodou, arquivo de prova
+   vazio, hash trocado, imagem de outro estado, e resultado antigo (as entradas mudaram depois da prova).
+4. Sem `--final` mostra o progresso e sai 0. Com `--final` sai diferente de 0 se faltar qualquer aceite técnico de B0 a B8
+   ou o registro externo do fechamento (`test-output/fechamento-sertao.json`) não for do HEAD, com a árvore limpa e todas as
+   saídas 0. Validação humana, metas de esforço e envio ficam em campos separados e não reprovam.
+
+#### K-TELA-SERTAO-PAGINA — a página nova abre a mesma partida, sem nada do visual antigo
+**Aceite (escrito antes do código):**
+1. `sertao.html` abre pelo menu e por URL a mesma partida de `/` e de `/three.html`: mesmo mapa, lado, estado inicial e, após
+   a mesma sequência de comandos, o mesmo hash do estado no mesmo tick, nas três páginas.
+2. Nenhum arquivo do visual antigo entra: um teste segue os imports transitivos a partir da entrada, os `url()` do CSS e as
+   entradas do build, e reprova `phaser`, `src/three/` fora de `src/three/sertao/`, `public/meshy/`, `assets/sprites/` e
+   `assets/depuracao/`. O roteiro confere o mesmo nas requisições do navegador. O teste reprova uma violação plantada.
+3. A regra do HUD (`src/ui/estilo.css`) fica byte a byte igual, e a página nova troca só as imagens: um passo do Vite
+   (`tools/sertao/pele.mjs`), aplicado apenas ao pedido `estilo.css?sertao`, reescreve cada `assets/sprites/ui/` para
+   `sertao-novo/ui/`. Um teste afirma que nenhum `url()` antigo sobra e que todo arquivo apontado existe em
+   `public/sertao-novo/ui/`; imagem ainda não feita fica numa lista declarada, que o `--final` do placar exige vazia.
+4. `npm run build:sertao` gera `dist-sertao/` e sai 0.
+
+#### K-ENTREGA-BASE-DE-MEDIDAS — os números do ponto de partida
+**Aceite (escrito antes do código):** `docs/propostas/evidencias/base-b0/` guarda, com commit, máquina e condições: os
+resultados de `verify`, `test:longo`, `shot:todos` e `determinismo` antes de qualquer mudança; o custo por passo e o hash do
+estado final com 120, 300, 600 e 1.000 unidades; os hashes das gravações; e o desenho de `/three.html` na RTX 3060 e na
+Radeon integrada, com a placa lida do contexto WebGL. As lacunas ficam escritas. Tempo é evidência, nunca asserção.
+
+#### K-ENTREGA-ROTEIROS-HERDADOS — os roteiros que já falhavam antes da reconstrução
+A base de B0 (`2af05d4a`, clone limpo) mostrou roteiros de `shot:todos` em falha por cinco causas, todas do roteiro e não do
+jogo: o módulo `F-SPR` mudou para `tools/shots/arquivo/`; o "controle normal" da arte pintada ficou velho quando ela virou o
+padrão (`I-TELA-VISUAL-PINTADO-PADRAO`), e o caminho de voltar à antiga é `arte=antiga`; o Obreiro pintado passou a ser o do
+SpriteCook; a página de ciclos dele não é versionada e ninguém a gerava; os manifestos JSON da jazida e da mina valem no jogo
+normal.
+**Aceite (escrito antes do código):**
+1. Cada roteiro que falhou na base sai 0, rodado sob a trava, e `npm run shot:todos` sai 0 no fechamento de B2.
+2. Nenhuma asserção sai nem afrouxa: muda só o endereço aberto, o caminho do módulo, a origem declarada do atlas ou a
+   preparação do arquivo que o roteiro lê. Fonte do jogo (`src/`) fica intocada.
+3. `J-SAVE-VOLTAR-PARA-A-PARTIDA` (o B recarrega a página no meio da partida em rede) também falhou na base, por prazo, e não tem
+   nenhuma dessas causas. A causa é achada e escrita no `PROGRESS.md`. Se for do jogo, conserta-se em commit próprio, com teste.
+
+#### K-TERRENO-MUNDO-DESLOCADO — a suíte transladada volta a ficar verde
+A mesma base mostrou 24 falhas, todas na suíte transladada (o mundo deslocado K = 32): o sorteio da espécie da caatinga usa a
+coordenada absoluta do tile, e o mundo deslocado sorteia outra mata, com outras árvores cortáveis.
+**Aceite (escrito antes do código):**
+1. `especies.origem` (opcional em `data/resources.json`) é o tile a partir do qual o sorteio conta. Ausente vale `[0, 0]`: o mapa
+   do jogo fica igual tile a tile, e os hashes das gravações de `tests/fixtures/` não mudam.
+2. `tools/transladar-mundo.js` declara a origem deslocada, e um teste afirma que a espécie de cada árvore do mundo deslocado é a
+   do tile correspondente do mundo original.
+3. `npm run test:transladado` sai 0, sem `skip` novo e sem tirar arquivo da suíte. Teste com tile literal passa a deslocá-lo pelo
+   ajudante comum.
+
+#### K-COMIDA-REFEICAO-GARANTIDA — o cenário longo da refeição volta ao que promete
+`tests/BUG-Y-refeicao-garantida.longo.test.ts`, aceite 4, já falhava na base: 34 refeições contra o mínimo de 37.
+**Aceite (escrito antes do código):** a causa é encontrada por `git bisect` ou por medida, e escrita no `PROGRESS.md`. Se é defeito do
+jogo, conserta-se o jogo; se um commit posterior mudou o cenário de propósito, o cenário volta a exercitar o caso, com o número
+mínimo recalculado pela regra e não pelo resultado. `npm run test:longo` sai 0 no fechamento de B2.
+
+### Bloco B1 — a simulação rápida, com resultado idêntico
+
+#### K-MOVIMENTO-INDICE-POR-TILE — quem está neste tile, sem percorrer o mapa inteiro
+**Aceite (escrito antes do código):**
+1. `inimigoEncostado`, `sistemaDoEmpilhamento`, `civisNoTile`, `alvoDoAtirador` e as buscas equivalentes consultam um índice
+   de unidades por tile, derivado do estado, fora do `GameState` e do save.
+2. O resultado é idêntico: os hashes do estado, nos mesmos ticks, são iguais aos de B0 em todas as gravações de
+   `tests/fixtures/`, nos cenários de 120, 300, 600 e 1.000 unidades e num cenário de empates montado de propósito. A ordem
+   de desempate de `unidades.ordem` se mantém.
+3. Um teste compara, em estados sorteados pelo RNG semeado, cada busca com a varredura completa.
+4. Medida (evidência): mira 8 ms por passo com 300 unidades, 20 ms com 600 e 45 ms com 1.000; mediana e p95 registrados.
+
+### Bloco B3 — o piloto do recorte jogável (roda logo depois de B1)
+
+#### K-ARTE-PILOTO-RECORTE — 24 × 18 células para provar a leitura antes de fazer o catálogo
+**Aceite (escrito antes do código):**
+1. `sertao.html?recorte` abre uma sessão controlada com as regras e os comandos de verdade: armazém, roçado, moinho, padaria, uma
+   obra, rua bifurcada, juazeiro, mandacaru, água, carregadores, duas fileiras de tropa, um cavaleiro e uma ameaça. Um teste sem
+   tela confere o conteúdo, os lotes válidos e o mesmo hash para a mesma semente. Nada muda no que a campanha libera.
+2. O roteiro `K-ARTE-PILOTO-PERCURSOS` joga os três percursos com mouse e teclado de verdade:
+   - **obra:** prévia, custo e motivo da recusa na tela; posição recusada e cancelamento (Esc e botão direito, com e sem tropa
+     escolhida) não deixam obra, cobrança nem ordem de marcha;
+   - **economia:** milho → fubá → cuscuz; com o moinho pausado pelo painel, a padaria para e a placa dela diz o que falta; solto o
+     moinho, a carga sai da porta dele, chega à da padaria e ela volta sozinha;
+   - **tropa:** seleção por caixa, formação arrastada, mudança de ordem no caminho e luta. A frente de cada soldado na tela é a
+     da regra.
+3. `test-output/K-ARTE-PILOTO-PERCURSOS.json` registra, por gesto, a entrada, o primeiro quadro de resposta, o tick e os comandos
+   gerados. Tempo é evidência, nunca asserção.
+4. Cada rodada gera 12 vistas (80, 44 e 22 px por célula a 1080p × seca e chuva × cor e cinza) em
+   `docs/propostas/evidencias/piloto/`, com nota de 0 a 10 em silhueta, materiais, luz, legibilidade, assentamento, identidade
+   regional e vida, o pior defeito e a posição dele. Notas finais ≥ 8 ficam para a conclusão de B3, depois de B2.
+5. O desenho não mostra unidade, prédio, sombra ou placa fora do que o lado local vê. Um teste compara dois estados iguais no que
+   se conhece e diferentes no que está oculto.
+6. Todo modelo respeita os triângulos do §7 do pedido por nível. O §7 não fala de lavoura nem de minério: a célula de
+   lavoura (nove pés) tem teto próprio de 900/330/90 e a de minério (monte de pedras) de 560/260/60. Todo modelo está no manifesto com hash, origem e licença, e a falta de um
+   arquivo aparece como erro nomeado, nunca como caixa silenciosa. Um teste confere.
