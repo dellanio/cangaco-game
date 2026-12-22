@@ -46,10 +46,15 @@ describe('I-COMBATE-CAMPANHA-JOGADA', () => {
     const fase = s0.fase;
     if (fase === undefined) throw new Error('sem fase');
     const s = { ...s0, unidades: { porId: { ...s0.unidades.porId, [u.id]: u }, ordem: [...s0.unidades.ordem, u.id] }, fase: { ...fase, tropasDasOndas: [u.id] } };
-    const depois = step(s, [], dados).unidades.porId[u.id];
-    expect(depois?.fsm).toBe(FSM_INDO_ATACAR);
-    const alvo = depois?.fsmData.alvo;
-    expect(typeof alvo === 'string' ? s.predios.porId[alvo]?.lado : null).toBe(LADO_DO_JOGADOR);
+    const partiu = step(s, [], dados);
+    // K-IA-ATAQUE-EM-FORMACAO: a volta ao ataque e um ataque em formacao, que primeiro reune e so perto do alvo vira `indo_atacar`
+    const ataque = partiu.grupos?.ataques?.find((a) => partiu.grupos?.lista.some((g) => a.bandos.includes(g.id) && g.membros.includes(u.id)));
+    expect(s.predios.porId[ataque?.predio ?? '']?.lado).toBe(LADO_DO_JOGADOR);
+    expect(partiu.unidades.porId[u.id]?.fsm).toBe('marchando');
+    let depois = partiu;
+    const lutando = [FSM_INDO_ATACAR, 'atacando', 'indo_lutar', 'lutando'];
+    for (let t = 0; t < 3000 && !lutando.includes(depois.unidades.porId[u.id]?.fsm ?? 'morto'); t += 1) depois = step(depois, [], dados);
+    expect(lutando).toContain(depois.unidades.porId[u.id]?.fsm);
   });
 
   it('BUG-CAPTURADO-MORRE-NA-LUTA-AUTOMATICA: encostado no Vicente sem escolta, ele vive e a captura conta ate vencer', () => {

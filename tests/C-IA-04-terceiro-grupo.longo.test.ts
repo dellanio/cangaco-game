@@ -7,7 +7,7 @@
 import { describe, expect, it } from 'vitest';
 import { gameData } from '../src/sim/data';
 import { LADO_DA_IA, LADO_DO_JOGADOR } from '../src/sim/state';
-import type { GameState, Predio } from '../src/sim/state';
+import type { GameState, Predio, Unidade } from '../src/sim/state';
 import { step } from '../src/sim/tick';
 import { criarEscaramuca } from '../src/sim/cenario';
 import { classeDaUnidade } from '../src/sim/condicao';
@@ -40,27 +40,45 @@ describe('C-IA-04 — o terceiro grupo da IA (andaime)', () => {
     expect(new Set(tiles).size).toBe(tiles.length);
   });
 
-  it('em paz ninguem sai; no fim da paz os 9 vao atacar; e a IA chega a bater na vila do jogador', () => {
+  // K-IA-ATAQUE-EM-FORMACAO: antes os nove passavam ao lado da tropa do jogador, sem um golpe, e queimavam o armazem. Agora quem tem
+  // tropa inimiga perto da frente luta com ela primeiro. Os dois finais ficam provados: com a tropa em casa ha briga na vila; com a vila
+  // sem tropa, a IA chega e bate no predio, como o aceite pede
+  it.each([['com a tropa do jogador em casa', false], ['com a vila sem tropa', true]] as const)('em paz ninguem sai; no fim da paz os 9 vao atacar; e a IA chega a bater na vila do jogador: %s', (_nome, semTropa) => {
     const fimDaPaz = s0.pazAteTick as number;
-    let s = s0;
+    const fora = (id: string): boolean => semTropa && s0.unidades.porId[id]?.lado === LADO_DO_JOGADOR && classeDaUnidade(s0.unidades.porId[id]?.tipo ?? '', gameData) === 'militar';
+    const ordem = s0.unidades.ordem.filter((id) => !fora(id));
+    let s: GameState = { ...s0, unidades: { ordem, porId: Object.fromEntries(ordem.map((id) => [id, s0.unidades.porId[id] as Unidade])) } };
     while (s.tick < fimDaPaz - 1) s = step(s, [], gameData);
     expect(atacantes.every((id) => s.unidades.porId[id]?.fsm === 'ocioso')).toBe(true);
 
     s = step(step(s, [], gameData), [], gameData);
-    const alvos = new Set(atacantes.map((id) => s.unidades.porId[id]?.fsmData.alvo));
+    // K-IA-ATAQUE-EM-FORMACAO: a tropa sai junta, em formacao, para o lugar de se reunir; o predio e o do ataque
+    const ataques = s.grupos?.ataques ?? [];
+    expect(ataques).toHaveLength(1);
+    const noAtaque = (s.grupos?.lista ?? []).filter((g) => ataques[0]?.bandos.includes(g.id)).flatMap((g) => g.membros);
+    expect([...noAtaque].sort()).toEqual([...atacantes].sort());
+    expect(atacantes.every((id) => s.unidades.porId[id]?.fsm === 'marchando')).toBe(true);
+    const alvo = ataques[0]?.predio;
     const doJogador = new Set(prediosDoJogador(s0).map((p) => p.id));
-    expect(atacantes.every((id) => s.unidades.porId[id]?.fsm === 'indo_atacar')).toBe(true);
-    expect(alvos.size).toBe(1);
-    expect(doJogador.has([...alvos][0] as string)).toBe(true);
+    expect(doJogador.has(alvo as string)).toBe(true);
     const tickDoAtaque = s.tick;
 
     const hp0 = new Map(prediosDoJogador(s0).map((p) => [p.id, p.hp]));
     let tickDoGolpe: number | null = null;
+    let golpesNaTropa = 0;
+    let baixasDoJogador = 0;
     for (let t = 0; t < TICKS_DEPOIS_DA_PAZ && tickDoGolpe === null; t++) {
       s = step(s, [], gameData);
       if (prediosDoJogador(s).some((p) => p.hp < (hp0.get(p.id) ?? p.hp))) tickDoGolpe = s.tick;
+      golpesNaTropa += s.events.filter((e) => e.type === 'unit-struck' && atacantes.includes(e.atacante)).length;
+      baixasDoJogador += s.events.filter((e) => e.type === 'unit-killed' && e.lado === LADO_DO_JOGADOR).length;
     }
-    expect(tickDoGolpe, 'a IA deveria chegar e bater num predio do jogador').not.toBeNull();
-    gravarEvidencia('C-IA-04', { fimDaPaz, tickDoAtaque, alvo: [...alvos][0], tickDoGolpe, ticksAteOGolpe: (tickDoGolpe ?? 0) - tickDoAtaque });
+    if (semTropa) expect(tickDoGolpe, 'a IA deveria chegar e bater num predio do jogador').not.toBeNull();
+    else {
+      expect(golpesNaTropa, 'a tropa da IA deveria lutar na vila').toBeGreaterThan(9);
+      expect(baixasDoJogador).toBeGreaterThan(0);
+    }
+    gravarEvidencia(semTropa ? 'C-IA-04' : 'C-IA-04-com-a-tropa-em-casa', {
+      golpesNaTropa, baixasDoJogador, fimDaPaz, tickDoAtaque, alvo, tickDoGolpe, ticksAteOGolpe: tickDoGolpe === null ? null : tickDoGolpe - tickDoAtaque });
   }, 20_000);
 });

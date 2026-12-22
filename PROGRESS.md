@@ -3068,3 +3068,18 @@ com upstream em `origin/3d/claude-igreja`; portão de envio ligado neste reposit
   - **Custo por passo, medido (evidência da corrida, a base e o novo na mesma hora):** 120 unidades 1,35 → 1,60 ms; 300 unidades 3,08 → 3,99;
     1.000 unidades 9,79 → 14,64; batalha 300 × 300 11,64 → 14,51. Subiu de 19% a 49%, sem um ponto quente novo, e segue dentro das metas de
     B1 (8, 20 e 45 ms). A máquina estava com outros programas pesando: os números absolutos não se comparam com os da tabela de B1.
+- **K-IA-ATAQUE-EM-FORMACAO (o bando adversário chega em ordem, e não em fila) — concluído na simulação.**
+  - A IA do jogo livre, a IA das fases e as ondas mandam agora um ataque só (`src/sim/systems/ataque.ts`): a tropa se junta a 14 tiles do alvo,
+    avança em lances de 5 com o corpo a corpo à frente, quem atira atrás e a cavalaria pelo flanco, e se solta quando encontra tropa a
+    6 tiles ou chega ao alvo. A cavalaria só sai para cada parada depois que a frente chega nela. Os números estão em `data/combat.json`
+    (`ataqueDaIA`).
+  - **Diferença do KaM, de propósito:** lá cada bando vai direto ao alvo (`src/ai/KM_AIGeneral.pas`, `TKMGeneral.OrderAttack`). Juntar
+    antes é escolha de Piancó, pedida no aceite do bloco.
+  - **Verificado:** `tests/K-IA-ATAQUE-EM-FORMACAO.test.ts` mede a dispersão das ondas e a compara com a da tropa solta;
+    `tests/K-IA-DIFICULDADES-LADO-A-LADO.longo.test.ts` põe as três dificuldades na mesma situação inicial. 426 testes ligados, código 0.
+  - **O que mudou para quem joga:** no primeiro ataque do jogo livre, os nove cabras da IA passavam ao lado da tropa do jogador sem um golpe e
+    queimavam o armazém (550 batidas, 0 golpes). Agora lutam com a tropa que encontram: 87 golpes e 4 baixas do jogador, e perdem os nove.
+    Com a vila sem tropa, chegam e batem no prédio em 554 passos. Os dois finais estão em `tests/C-IA-04-terceiro-grupo.longo.test.ts`.
+  - **Quatro testes longos adaptados, sem afrouxar:** `C-IA-04`, `F-IA-DIFICULDADE` e `I-COMBATE-CAMPANHA-JOGADA` procuravam soldado em
+    `indo_atacar` no passo da ordem; a tropa agora sai em marcha de formação, e o teste lê o ataque e cobra que a luta aconteça.
+  - **Referências regravadas** de novo, pelo mesmo motivo do item anterior; o conteúdo é igual, byte a byte, ao do rascunho já testado.

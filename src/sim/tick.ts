@@ -16,6 +16,7 @@ import { aplicarSetStorehouseAccept } from './systems/armazem';
 import { aplicarSetWareDistribution } from './systems/distribuicao';
 import { sistemaDaRegeneracao } from './systems/regeneracao';
 import { aplicarTrainSoldier } from './systems/quartel';
+import { sistemaDosAtaques } from './systems/ataque';
 import { aplicarOrdemDeBando, sistemaDosGrupos } from './systems/grupos';
 import { aplicarMoveUnits, sistemaDaMarcha } from './systems/marcha';
 import { aplicarStormAttack, sistemaDaCarga } from './systems/carga';
@@ -284,7 +285,9 @@ function passo(state: GameState, commands: readonly ComandoComLado[], dados: Gam
   const comIA = etapa(sistemaDaIA)(etapa(sistemaDaRegeneracao)(noAr.state, tick, dados), dados, tick);
   events.push(...comIA.events);
   // C-COMBATE-01b: a carga depois da marcha e antes da luta, como ela
-  const lutaDaTropa = etapa(sistemaDoCombate)(etapa(sistemaDaCarga)(etapa(sistemaDaMarcha)(comIA.state, dados).state, dados).state, dados);
+  // K-IA-ATAQUE-EM-FORMACAO: os ataques da IA mandam os bandos deles, como as ordens do jogador: antes da marcha e da luta
+  const comAtaques = etapa(sistemaDosAtaques)(comIA.state, dados, tick);
+  const lutaDaTropa = etapa(sistemaDoCombate)(etapa(sistemaDaCarga)(etapa(sistemaDaMarcha)(comAtaques, dados).state, dados).state, dados);
   events.push(...lutaDaTropa.events);
   // I-COMBATE-CONVERTER: o padre anda e reza depois da luta (quem morreu nela nao e convertido)
   const luta = etapa(sistemaDoPadre)(lutaDaTropa.state, dados);

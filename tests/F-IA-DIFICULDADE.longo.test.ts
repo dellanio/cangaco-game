@@ -11,7 +11,6 @@ import { criarEscaramuca } from '../src/sim/cenario';
 import { step } from '../src/sim/tick';
 import { carregar, salvar } from '../src/sim/save';
 import { numerosDaIA } from '../src/sim/ia';
-import { FSM_INDO_ATACAR } from '../src/sim/systems/cerco';
 import { estadoNovo, opcoesDeNivelNaTela } from '../src/escolha-da-partida';
 import { rotuloDoNivel } from '../src/ui/menu-inicial';
 import { gravarEvidencia } from './helpers/evidence';
@@ -54,16 +53,15 @@ describe('F-IA-DIFICULDADE — (b) o mesmo nivel com os mesmos comandos da o mes
 });
 
 describe('F-IA-DIFICULDADE — (c) com o jogador parado, o ataque fica em ordem', () => {
-  /** O tick do primeiro tick com soldado da IA indo atacar, e quantos. `Infinity` se nao veio. */
+  /** O tick em que a tropa da IA parte para o ataque, e com quantos (K-IA-ATAQUE-EM-FORMACAO: ela sai marchando em formacao, e so vira
+   *  `indo_atacar` perto do alvo). `Infinity` se nao veio. */
   function primeiroAtaque(nivel: string, paz: number, folga: number): { tick: number; tamanho: number } {
     let s = criarEscaramuca(SEMENTE, gameData, { nivel, pazMinBase: paz });
     const limite = (s.pazAteTick ?? 0) + folga;
     while (s.tick < limite) {
       s = step(s, [], gameData);
-      const indo = s.unidades.ordem.filter((id) => {
-        const u = s.unidades.porId[id];
-        return u?.lado === LADO_DA_IA && u.fsm === FSM_INDO_ATACAR;
-      }).length;
+      const bandos = new Set((s.grupos?.ataques ?? []).filter((a) => a.lado === LADO_DA_IA).flatMap((a) => a.bandos));
+      const indo = (s.grupos?.lista ?? []).filter((g) => bandos.has(g.id)).reduce((n, g) => n + g.membros.length, 0);
       if (indo > 0) return { tick: s.tick, tamanho: indo };
     }
     return { tick: Infinity, tamanho: 0 };

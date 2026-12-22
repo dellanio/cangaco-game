@@ -60,8 +60,8 @@ describe('I-COMBATE-FASE-ONDAS-E-OBJETIVOS', () => {
       expect([FSM_INDO_ATACAR, 'marchando', 'lutando', 'indo_lutar']).toContain(u.fsm);
     }
     // o alvo do ataque e um predio do jogador
-    const primeiro = naOnda.unidades.porId[novas[0] as string] as Unidade;
-    const alvo = (primeiro.fsmData as { alvo?: string }).alvo;
+    // K-IA-ATAQUE-EM-FORMACAO: ela se junta antes, e o alvo fica no ataque, nao em cada homem
+    const alvo = naOnda.grupos?.ataques?.[0]?.predio;
     expect(alvo).toBeDefined();
     expect(naOnda.predios.porId[alvo as string]?.lado).toBe(LADO_DO_JOGADOR);
     expect(naOnda.fase?.ondasDisparadas).toBe(1);

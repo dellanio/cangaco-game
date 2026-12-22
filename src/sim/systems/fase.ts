@@ -16,7 +16,7 @@ import type { EstadoDaFase, GameEvent, GameState, Unidade } from '../state';
 import { classeDaUnidade, condicaoCheiaDoTipo } from '../condicao';
 import { faseDaCampanha, tilesParaNascer } from '../fase';
 import { alvoDoAtaque } from './ia';
-import { FSM_INDO_ATACAR } from './cerco';
+import { emAtaque, partirParaOAtaque } from './ataque';
 import type { ResultadoDeSistema } from './jobs';
 import type { FimDaPartida } from '../partida';
 
@@ -87,27 +87,27 @@ export function sistemaDaFase(state: GameState, dados: GameData, tick: number): 
       }
     }
     const alvo = alvoDoAtaque(s, nascidas, onda.lado, dados);
-    const comAlvo = nascidas.map((u) => (alvo === null ? u : { ...u, fsm: FSM_INDO_ATACAR, fsmData: { alvo } }));
+    const ids = nascidas.map((u) => u.id);
     const porId = { ...s.unidades.porId };
-    for (const u of comAlvo) porId[u.id] = u;
-    s = { ...s, proximoId: n, unidades: { porId, ordem: [...s.unidades.ordem, ...comAlvo.map((u) => u.id)] } };
-    estado = { ...estado, ondasDisparadas: estado.ondasDisparadas + 1, tropasDasOndas: [...estado.tropasDasOndas, ...comAlvo.map((u) => u.id)] };
+    for (const u of nascidas) porId[u.id] = u;
+    s = { ...s, proximoId: n, unidades: { porId, ordem: [...s.unidades.ordem, ...ids] } };
+    // K-IA-ATAQUE-EM-FORMACAO: a onda se junta, avanca em formacao e so entao ataca
+    if (alvo !== null) s = partirParaOAtaque(s, ids, { predio: alvo }, dados);
+    estado = { ...estado, ondasDisparadas: estado.ondasDisparadas + 1, tropasDasOndas: [...estado.tropasDasOndas, ...ids] };
     // I-TELA-JORNAL-ONDA-DA-FASE: o aviso da onda
-    events.push({ type: 'wave-arrived', atacante: onda.lado, unidades: comAlvo.length });
+    events.push({ type: 'wave-arrived', atacante: onda.lado, unidades: nascidas.length });
   }
 
   // BUG-ONDA-PARA-DEPOIS-DA-LUTA: a tropa da onda que ficou ociosa (o alvo caiu, ou ela lutou com quem
   // a interceptou) segue para o proximo predio do jogador, pela mesma escolha da IA
+  const noAtaque = emAtaque(s);
   const paradas = estado.tropasDasOndas
     .map((id) => s.unidades.porId[id])
-    .filter((u): u is Unidade => u !== undefined && u.fsm === 'ocioso');
+    .filter((u): u is Unidade => u !== undefined && u.fsm === 'ocioso' && !noAtaque.has(u.id));
   for (const lado of [...new Set(paradas.map((u) => u.lado))].sort((a, b) => a - b)) {
     const grupo = paradas.filter((u) => u.lado === lado);
     const alvo = alvoDoAtaque(s, grupo, lado, dados);
-    if (alvo === null) continue;
-    const porId = { ...s.unidades.porId };
-    for (const u of grupo) porId[u.id] = { ...u, fsm: FSM_INDO_ATACAR, fsmData: { alvo } };
-    s = { ...s, unidades: { ...s.unidades, porId } };
+    if (alvo !== null) s = partirParaOAtaque(s, grupo.map((u) => u.id), { predio: alvo }, dados);
   }
 
   const contagem: Record<string, number> = { ...estado.contagem };

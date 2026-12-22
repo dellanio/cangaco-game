@@ -34,7 +34,8 @@ import { saoInimigos } from '../times';
 import type { GameEvent, GameState, IADoLado, PosicaoDeDefesa, Unidade } from '../state';
 import { ehQuartelCompleto } from '../quartel';
 import { caixaDoPredio } from '../footprint';
-import { FSM_ATACANDO, FSM_INDO_ATACAR } from './cerco';
+import { FSM_ATACANDO } from './cerco';
+import { emAtaque, partirParaOAtaque } from './ataque';
 import { aplicarTrainSoldier, motivoParaFormar } from './quartel';
 import type { ResultadoDeSistema } from './jobs';
 import type { GameData } from '../data/types';
@@ -74,6 +75,7 @@ function alimentarGrupo(state: GameState, ids: readonly string[], dados: GameDat
 /** 1. guarnecer: as posicoes na ordem frente -> tras, e dentro da linha a da lista. */
 function guarnecer(state: GameState, lado: number, ia: IADoLado, dados: GameData): IADoLado {
   const tamanho = numerosDaIA(state, lado, dados).tamanhoDoGrupo;
+  const noAtaque = emAtaque(state); // K-IA-ATAQUE-EM-FORMACAO: quem espera os outros para atacar esta ocioso, mas nao a toa
   const posicoes = ia.posicoes.map((p) => ({ ...p, membros: p.membros.filter((id) => state.unidades.porId[id] !== undefined) }));
   const ordem = [...posicoes.keys()].sort((a, b) => {
     const la = posicoes[a]?.linha === 'frente' ? 0 : 1;
@@ -83,7 +85,7 @@ function guarnecer(state: GameState, lado: number, ia: IADoLado, dados: GameData
   for (const id of state.unidades.ordem) {
     const u = state.unidades.porId[id];
     if (u === undefined || u.lado !== lado || u.fsm !== 'ocioso' || classeDaUnidade(u.tipo, dados) !== 'militar') continue;
-    if (posicaoDoMembro(posicoes, id) !== null) continue;
+    if (posicaoDoMembro(posicoes, id) !== null || noAtaque.has(id)) continue;
     // I-COMBATE-FASE-INIMIGO-DEFENDE: quem a fase manda capturar nao entra em posicao (ela o mandaria lutar)
     if (ehAlvoDeCaptura(state, u, dados)) continue;
     const tipo = tipoDeGrupo(u.tipo, dados);
@@ -133,10 +135,11 @@ function alvoDaPosicao(state: GameState, p: PosicaoDeDefesa, lado: number, dados
  *  para o agressor de predio mais perto de cada um. O atirador, quem nao luta e o alvo de captura da fase ficam. */
 function defenderComASobra(state: GameState, lado: number, ia: IADoLado, dados: GameData): GameState {
   let atual = state;
+  const noAtaque = emAtaque(state);
   for (const id of state.unidades.ordem) {
     const u = atual.unidades.porId[id];
     if (u === undefined || u.lado !== lado || u.fsm !== 'ocioso' || classeDaUnidade(u.tipo, dados) !== 'militar') continue;
-    if (posicaoDoMembro(ia.posicoes, id) !== null || ehADistancia(u.tipo, dados) || naoLuta(u.tipo, dados) || ehAlvoDeCaptura(atual, u, dados)) continue;
+    if (noAtaque.has(id) || posicaoDoMembro(ia.posicoes, id) !== null || ehADistancia(u.tipo, dados) || naoLuta(u.tipo, dados) || ehAlvoDeCaptura(atual, u, dados)) continue;
     const alvo = agressoresDosPredios(atual, lado, u, dados)[0];
     if (alvo !== undefined) atual = comUnidade(atual, { ...u, fsm: FSM_INDO_LUTAR, fsmData: { alvoUnidade: alvo.id } });
   }
@@ -213,21 +216,19 @@ function reporPeloQuartel(
  * de posicao (a sobra depois do `guarnecer`) sao a forca de ataque. Com
  * `tamanhoDoGrupo` (9) ou mais deles, todos recebem a mesma ordem de ataque ao predio
  * de OUTRO lado mais perto do centro deles (distancia euclidiana ao tile mais perto do
- * footprint; no empate, a ordem de `predios.ordem`). E o estado do `AttackBuilding` do
- * jogador, dado pela IA. Caido o predio, eles voltam a ociosos, e no tick seguinte,
- * se ainda forem 9, atacam o proximo: e isso o "repetido".
+ * footprint; no empate, a ordem de `predios.ordem`). K-IA-ATAQUE-EM-FORMACAO: eles se juntam,
+ * avancam em formacao e so entao atacam (`systems/ataque.ts`). Caido o predio, voltam a ociosos,
+ * e no tick seguinte, se ainda forem 9, atacam o proximo: e isso o "repetido".
  */
 function atacarComASobra(state: GameState, lado: number, ia: IADoLado, dados: GameData): GameState {
+  const noAtaque = emAtaque(state);
   const livres = state.unidades.ordem
     .map((id) => state.unidades.porId[id])
-    .filter((u): u is Unidade => u !== undefined && u.lado === lado && u.fsm === 'ocioso'
+    .filter((u): u is Unidade => u !== undefined && u.lado === lado && u.fsm === 'ocioso' && !noAtaque.has(u.id)
       && classeDaUnidade(u.tipo, dados) === 'militar' && posicaoDoMembro(ia.posicoes, u.id) === null);
   if (livres.length < numerosDaIA(state, lado, dados).tamanhoDoGrupo) return state;
   const alvo = alvoDoAtaque(state, livres, lado, dados);
-  if (alvo === null) return state;
-  let atual = state;
-  for (const u of livres) atual = comUnidade(atual, { ...u, fsm: FSM_INDO_ATACAR, fsmData: { alvo } });
-  return atual;
+  return alvo === null ? state : partirParaOAtaque(state, livres.map((u) => u.id), { predio: alvo }, dados);
 }
 
 /**

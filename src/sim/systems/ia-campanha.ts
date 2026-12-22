@@ -24,9 +24,7 @@ import type { ResultadoDeSistema } from './jobs';
 import { ehQuartelCompleto } from '../quartel';
 import { classeDaUnidade, condicaoCheiaDoTipo } from '../condicao';
 import { posicaoDoMembro } from '../ia';
-import { comUnidade } from '../units/movimento';
-import { FSM_INDO_ATACAR } from './cerco';
-import { FSM_INDO_LUTAR } from './combate';
+import { emAtaque, partirParaOAtaque } from './ataque';
 import { saoInimigos } from '../times';
 import { tileDeSaida } from './escolas';
 import { aplicarPlaceBlueprint } from './build';
@@ -108,7 +106,8 @@ function atacar(state: GameState, lado: number, ia: IADoLado, roteiro: IADaFaseD
   alvoDoAtaque: (s: GameState, grupo: readonly Unidade[], lado: number, d: GameData) => string | null):
   { state: GameState; and: AndamentoDaIADaFase } {
   // quem a fase manda capturar nunca vai ao ataque: ele iria se entregar (BUG-CAPTURADO-MORRE-NA-LUTA-AUTOMATICA)
-  const livres = militaresDoLado(state, lado, dados).filter((u) => u.fsm === 'ocioso' && posicaoDoMembro(ia.posicoes, u.id) === null && !ehAlvoDeCaptura(state, u, dados));
+  const noAtaque = emAtaque(state);
+  const livres = militaresDoLado(state, lado, dados).filter((u) => u.fsm === 'ocioso' && !noAtaque.has(u.id) && posicaoDoMembro(ia.posicoes, u.id) === null && !ehAlvoDeCaptura(state, u, dados));
   const i = roteiro.ataques.findIndex((a, k) => {
     const ultimo = and.ultimoAtaque[k] ?? -1;
     const pode = a.repetir ? ultimo < 0 || tick - ultimo >= a.intervaloTicks : ultimo < 0;
@@ -120,10 +119,8 @@ function atacar(state: GameState, lado: number, ia: IADoLado, roteiro: IADaFaseD
   // o attClosestUnit do KaM (KM_AIAttacks.pas, TKMAIAttackTarget)
   const tropa = alvo === null ? tropaMaisPerto(state, livres, lado, dados) : null;
   if (alvo === null && tropa === null) return { state, and };
-  let atual = state;
-  for (const u of livres) {
-    atual = comUnidade(atual, alvo !== null ? { ...u, fsm: FSM_INDO_ATACAR, fsmData: { alvo } } : { ...u, fsm: FSM_INDO_LUTAR, fsmData: { alvoUnidade: tropa as string } });
-  }
+  // K-IA-ATAQUE-EM-FORMACAO: juntam-se, avancam em formacao e so entao atacam
+  const atual = partirParaOAtaque(state, livres.map((u) => u.id), alvo !== null ? { predio: alvo } : { unidade: tropa as string }, dados);
   const ultimoAtaque = [...and.ultimoAtaque];
   ultimoAtaque[i] = tick;
   return { state: atual, and: { ...and, ultimoAtaque } };
