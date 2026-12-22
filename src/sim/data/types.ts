@@ -241,6 +241,8 @@ export interface EspeciesDoRecurso {
   readonly lista: readonly string[];
   readonly cortaveis: readonly string[];
   readonly plantada: string;
+  /** O tile de onde o sorteio conta: opcional no dado, o canto do mapa quando ausente. */
+  readonly origem: { readonly gx: number; readonly gy: number };
   readonly secagem: { readonly degraus: number; readonly semente: number };
 }
 

@@ -105,6 +105,7 @@ interface RawTipoDeRecurso {
     readonly lista: readonly string[];
     readonly cortaveis: readonly string[];
     readonly plantada: string;
+    readonly origem?: { readonly gx: number; readonly gy: number };
     readonly secagem: { readonly degraus: number; readonly semente: number };
   };
 }
@@ -934,6 +935,7 @@ export function loadGameData(raw: RawGameData): GameData {
       quantidadeInicial: cru.quantidadeInicial ?? null,
       especies: cru.especies === undefined ? null : {
         lista: cru.especies.lista, cortaveis: cru.especies.cortaveis, plantada: cru.especies.plantada,
+        origem: { gx: cru.especies.origem?.gx ?? 0, gy: cru.especies.origem?.gy ?? 0 },
         secagem: { degraus: cru.especies.secagem.degraus, semente: cru.especies.secagem.semente },
       },
       // F-CAMPO-a — dois tempos, dois caminhos registrados: semear (o roceiro no
