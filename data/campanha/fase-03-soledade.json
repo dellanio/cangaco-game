@@ -91,7 +91,7 @@
       "lado": 0,
       "nome": "Moita Seca",
       "estoque": {
-        "gold": 20,
+        "gold": 28,
         "timber": 50,
         "stone": 50,
         "loaves": 15,
@@ -176,27 +176,27 @@
       "unidades": [
         {
           "tipo": "militia",
-          "quantidade": 16,
+          "quantidade": 14,
           "gx": 64,
           "gy": 72
         },
         {
           "tipo": "bowman",
-          "quantidade": 8,
+          "quantidade": 7,
           "gx": 60,
           "gy": 66
         },
         {
           "tipo": "axe_fighter",
-          "quantidade": 6,
+          "quantidade": 5,
           "gx": 70,
           "gy": 72
         }
       ],
       "ia": {
         "reforco": {
-          "segundos": 110,
-          "maximoDaSobra": 20,
+          "segundos": 200,
+          "maximoDaSobra": 8,
           "tipos": [
             "militia",
             "axe_fighter",
