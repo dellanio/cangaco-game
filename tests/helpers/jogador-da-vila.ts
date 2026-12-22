@@ -55,6 +55,10 @@ export interface PlanoDaVila {
   readonly casa?: readonly [number, number];
   /** O passo em que sai com o que tiver. */
   readonly atacarAte: number | null;
+  /** Quantas obras ficam abertas ao mesmo tempo. Sem isto, duas. */
+  readonly obrasDeUmaVez?: number;
+  /** Com quantos tiles ao alcance um veio ja vale a mina. Sem isto, tres. */
+  readonly veioMinimo?: number;
 }
 
 /** O que o jogador lembra entre uma olhada e outra. */
@@ -138,7 +142,7 @@ export function rocaDe(s: GameState, tipo: string, gx: number, gy: number, fora:
 }
 
 /** O lugar de uma obra nova: cabe, tem rua ate a rede, tem o que colher, e e o mais perto da vila. */
-export function lugarPara(s: GameState, tipo: string, dados: GameData, semGente = false): { readonly gx: number; readonly gy: number; readonly rua: TileDeGrid[] } | null {
+export function lugarPara(s: GameState, tipo: string, dados: GameData, semGente = false, veioMinimo = 3): { readonly gx: number; readonly gy: number; readonly rua: TileDeGrid[] } | null {
   const armazem = predios(s).find((p) => p.tipo === 'storehouse' && p.estado === 'completo');
   if (armazem === undefined) return null;
   if (trancadoNaFase(s, tipo, 'predios', dados) || !estaDesbloqueado(s, tipo, dados)) return null;
@@ -160,8 +164,8 @@ export function lugarPara(s: GameState, tipo: string, dados: GameData, semGente 
     const caixa = caixaDeTipo(tipo, gx, gy, dados);
     if (caixa === null) continue;
     if (aravel && rocaDe(s, tipo, gx, gy, rede, dados).length < TILES_DE_ROCA + 2) continue;
-    // tres tiles que ja dao trabalho bastam: o lenhador planta o resto
-    if (colheita !== null && !aravel && colheitaAoAlcanceDaCaixa(s, caixa, colheita, dados).tiles < 3) continue;
+    // poucos tiles que ja dao trabalho bastam: o lenhador planta o resto
+    if (colheita !== null && !aravel && colheitaAoAlcanceDaCaixa(s, caixa, colheita, dados).tiles < veioMinimo) continue;
     candidatos.push({ gx, gy, nota });
   }
   let melhor: { gx: number; gy: number; rua: TileDeGrid[]; custo: number } | null = null;
@@ -199,7 +203,7 @@ function ruasQueFaltam(s: GameState, plano: PlanoDaVila, dados: GameData): Comma
 
 function proximaObra(s: GameState, plano: PlanoDaVila, dados: GameData, lembra: Lembranca): Command[] {
   const meus = predios(s);
-  if (meus.filter((p) => p.estado !== 'completo').length >= OBRAS_AO_MESMO_TEMPO) return [];
+  if (meus.filter((p) => p.estado !== 'completo').length >= (plano.obrasDeUmaVez ?? OBRAS_AO_MESMO_TEMPO)) return [];
   const tem = new Map<string, number>();
   for (const p of meus) tem.set(p.tipo, (tem.get(p.tipo) ?? 0) + 1);
   for (const tipo of plano.obras) {
@@ -207,7 +211,7 @@ function proximaObra(s: GameState, plano: PlanoDaVila, dados: GameData, lembra: 
     if (n > 0) { tem.set(tipo, n - 1); continue; }
     // sem chao para ela, ou ainda fora do menu: pergunta de novo daqui a pouco
     if (s.tick < (lembra.semLugarAte[tipo] ?? 0)) continue;
-    const lugar = lugarPara(s, tipo, dados, plano.semGente?.includes(tipo) === true);
+    const lugar = lugarPara(s, tipo, dados, plano.semGente?.includes(tipo) === true, plano.veioMinimo);
     if (lugar === null) { lembra.semLugarAte[tipo] = s.tick + 300; continue; }
     return [{ type: 'PlaceBlueprint', buildingId: tipo, gx: lugar.gx, gy: lugar.gy }, { type: 'PlaceRoad', tiles: lugar.rua }];
   }
