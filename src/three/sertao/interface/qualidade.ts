@@ -16,3 +16,18 @@ export function montarQualidade(perfil: PerfilVivo): HTMLElement {
   linha.append(nome, lista);
   return linha;
 }
+
+/** "Menos movimento": nasce marcada para quem ja pediu isso ao sistema. */
+export function montarMovimento(perfil: PerfilVivo): HTMLElement {
+  const linha = document.createElement('label');
+  linha.className = 'campo';
+  const nome = document.createElement('span');
+  nome.textContent = temaSertao.imagem.menosMovimento;
+  const caixa = document.createElement('input');
+  caixa.type = 'checkbox';
+  caixa.dataset.opcao = 'movimento';
+  caixa.checked = perfil.calmo;
+  caixa.addEventListener('change', () => { perfil.acalmar(caixa.checked); });
+  linha.append(nome, caixa);
+  return linha;
+}

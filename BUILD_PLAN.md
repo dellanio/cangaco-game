@@ -11704,3 +11704,66 @@ de `sertao.html`, num perfil novo, como uma pessoa joga.
 6. **A vila que ele monta é de verdade.** Nas fases com economia, o jogador (`tests/helpers/jogador-da-vila.ts`) usa planta, rua, roça, escola, encomenda e quartel, com o estoque da fase.
    Um teste longo o faz vencer essas fases sem tela.
 7. Pelo menos os cliques de painel acontecem com o jogo andando e o botão apertado por 150 ms (`CLAUDE.md` §8).
+
+### Bloco B8 — acabamento, medidas e entrega
+O B8 não acrescenta conteúdo. Ele mede, corrige e prova. Tempo de relógio é evidência; o que a suíte afirma é contagem, hash e estado. As metas são as do §6 do pedido e
+não mudam para caber no resultado.
+
+#### K-ENTREGA-DESEMPENHO-NAS-DUAS-PLACAS — a matriz inteira, com combate de verdade
+**De onde vem.** O medidor do B0 mandava as ordens pela porta da página, que carimba o lado local: no "combate" só um lado marchava. A medida valia para comparar as duas páginas, e
+não prova a meta de batalha.
+**Aceite (escrito antes do código):**
+1. **A cena é o que o nome diz.** A situação sai pronta da simulação, com as ordens dos dois lados já dadas. O medidor conta quem luta no começo, no meio e no fim da corrida; "combate" com
+   menos de 1/4 da tropa lutando em alguma das três contas reprova a corrida, em vez de entrar na tabela.
+2. **A placa é a que o WebGL diz**, e o perfil é o que a página escolheu por ela: RTX no alto, Radeon no leve. Placa desconhecida ou por software fica pendente.
+3. **A matriz:** build de produção, 1920 × 1080, cinco corridas de 60 s para vila-120, combate-300, combate-600 e desenho-1000 em cada placa. Cada corrida guarda FPS, quadro p50/p95/p99, CPU
+   por quadro e por passo, passos esperados e dados, resolução interna, DPR, zoom, navegador, unidades existentes, na tela e lutando. A mediana compara, e a pior aparece ao lado.
+4. **desenho-1000 mede só o desenho:** mil pessoas de passo animado na tela, com a simulação parada. O registro diz isso.
+5. **3× à parte:** a fila de passos por dar e os passos realmente dados, nas quatro cenas.
+6. **Orçamento do quadro denso**, somados todos os passes: até 150 chamadas, 1,2 milhão de triângulos e 256 MiB de textura, com a conta da memória por textura (formato e mipmaps) no registro.
+7. Tempo da GPU só por consulta do próprio WebGL; sem ela, "indisponível".
+
+#### K-ENTREGA-SESSENTA-MINUTOS — uma hora sem crescer
+**Aceite:**
+1. Uma aba joga 60 minutos seguidos, a 3×, a mesma batalha recomeçada até o fim da hora. No mesmo estado de cada recomeço, depois de estabilizar, ela mede heap (com coleta), geometrias, texturas,
+   programas, canais de som e nós do DOM.
+2. Dez trocas de mapa pelo menu, na mesma aba: a primeira e a última visita ao mesmo mapa são comparadas do mesmo jeito.
+3. Geometria, textura, programa e canal são iguais entre a segunda medida e a última. O heap da última não passa em mais de 10% o da segunda, e a série não cresce sempre.
+
+#### K-TELA-TELAS-E-TECLADO — toda tela, em 1366 × 768 e 1920 × 1080
+**Aceite:**
+1. Menu, novo jogo, campanha, fase, carregar, opções, ajuda, partida, painel de prédio, painel da tropa, objetivos, falas, salvar, fim de partida e sala: nenhum controle fica fora da janela ou debaixo de
+   outro, e nenhum texto sai cortado, também com o maior texto de cada lugar.
+2. Só com o teclado se chega a cada botão dessas telas, o foco aparece, `Enter` aciona e `Esc` fecha o que está por cima.
+3. Painel fechado não intercepta clique no mapa. Clique, arrasto e roda sobre painel aberto não viram ordem, seleção nem zoom no chão atrás dele.
+4. O minimapa leva a câmera ao ponto, e o jogador volta de onde saiu. Os cliques de painel acontecem com o jogo andando e o botão apertado por 150 ms.
+
+#### K-TELA-AUDIO-DA-PARTIDA — o som na hora certa, uma vez só
+**Aceite:**
+1. Depois de um gesto, entrega, alerta, combate e derrota tocam. O aviso toca mesmo com o combate cheio, e o som repetido tem teto por quadro e por canal.
+2. Mudo, volume, pausa, retomada, recomeço e troca de partida não duplicam canal nem deixam som preso.
+3. Cada aviso sonoro tem um sinal na tela. A escuta por pessoa é declarada à parte, como pendente do operador.
+
+#### K-ARTE-EFEITOS-NO-LIMITE — cheio, o que informa fica
+**Aceite:**
+1. Fumaça, poeira, lasca e fagulha dividem um anel de tamanho fixo. Cheio, a poeira de passo e a fumaça cedem o lugar antes da lasca do golpe. Ordem, perigo e resultado do golpe não passam por esse anel.
+2. Quem pede movimento reduzido ao sistema (`prefers-reduced-motion`) perde pássaro, vento forte, tremor de brilho e poeira de passo, e mantém ordem, golpe e aviso. A opção também existe em Imagem.
+3. A mesma cena com e sem os enfeites, nos dois perfis, com a diferença escrita.
+
+#### K-ARTE-MANIFESTO-DA-ENTREGA — do id à malha que se desenha
+**Aceite:**
+1. Todo arquivo de `public/sertao-novo/` está no manifesto e todo registro tem arquivo, com o hash certo, a origem, a ferramenta, a licença, os créditos e os triângulos.
+2. Para cada modelo, em cada nível de detalhe, a malha desenhada é a do manifesto. O teste conta os triângulos da faixa que o lote manda.
+3. Com um arquivo que não carrega, a página para com o nome da peça que faltou. Nada vira caixa.
+
+#### K-ENTREGA-PAGINAS-ANTIGAS — `/` e `/three.html` como estavam
+**Aceite:** as duas abrem do build delas, jogam a mesma gravação até o mesmo hash que `sertao.html`, sem erro no console, e a página padrão é a de antes. `sertao.html` não pede nenhum arquivo da arte antiga, também com
+todos os painéis abertos.
+
+#### K-ENTREGA-FALHAS-HERDADAS — a causa de cada uma
+**Aceite:** a lista do B0 (`docs/propostas/evidencias/b0-base-registrada/testes.json`: 24 casos do `verify`, 2 da suíte longa e 31 roteiros) tem, linha a linha, a causa, o commit que corrigiu e a corrida em que passou. Nenhuma sai por
+exceção, `skip` ou teto alargado.
+
+#### K-ARTE-REGUA-FINAL — as dez categorias, nos dois perfis
+**Aceite:** as cenas são declaradas antes: vila, cadeia do pão, obra, batalha 60 × 60, forte, feira, cidade, chuva, seca e fim de partida, com entrada de jogador. Cada categoria tem nota antes e depois, a prova e o que falta. Mínimo por
+perfil: toda nota ≥ 2 e média ≥ 2,3. Reprovação direta: sem quadro jogável, HUD cortado, papel que se confunde, efeito que esconde modelo provisório.
