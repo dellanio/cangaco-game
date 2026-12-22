@@ -3,7 +3,7 @@
 import { materialNaObra, mercadoriasDoEstoque, TETO_DA_PILHA } from '../../../render/pilhas';
 import { gameData } from '../../../sim/data';
 import { custoDoPredio } from '../../../sim/obra';
-import { ID_DA_BODEGA, ID_DO_ARMAZEM } from '../../../sim/state';
+import { ID_DA_BODEGA, ID_DO_ARMAZEM, ID_DO_QUARTEL } from '../../../sim/state';
 import type { GameState, Predio } from '../../../sim/state';
 import type { Acervo } from '../acervo';
 import type { Ancora } from '../materia/glb';
@@ -26,6 +26,10 @@ const CONTEXTO = {
   materiaisDaObra: {}, idDoArmazem: ID_DO_ARMAZEM, idDaBodega: ID_DA_BODEGA, comidas: gameData.economia.grupos.comida,
 } as const;
 const CUSTOS = new Map(gameData.predios.map((p) => [p.id, custoDoPredio(p)]));
+/** Tudo o que o quartel pede, cada arma sempre no mesmo canto do terreiro. */
+export const ARMAS_DO_QUARTEL: readonly string[] = [...new Set(gameData.unidades.militares.tipos.flatMap((t) => t.requisitos ?? []))];
+/** Quantos pontos de cada lado tem a casa que guarda sem produzir (a feira e a maior). */
+const PONTOS_SEM_RECEITA = 3;
 
 /** Quantas pecas lado a lado cabem na largura de uma pilha. Bicho anda aos pares. */
 export const porFileira = (largoDaPeca: number, bicho: boolean): number => (bicho ? 2 : Math.max(1, Math.round(LARGO_DA_PILHA / Math.max(0.05, largoDaPeca))));
@@ -54,6 +58,17 @@ export function pilhasDaCasa(p: Predio, vagas: readonly (string | null)[]): Pilh
     vagas.forEach((m, i) => { if (m !== null) por(m, (p.estoque.entrada[m] ?? 0) + (p.estoque.saida[m] ?? 0), `estoque${i}`); });
     return pilhas;
   }
+  if (p.tipo === ID_DO_QUARTEL) {
+    ARMAS_DO_QUARTEL.forEach((m, i) => { por(m, p.estoque.entrada[m] ?? 0, `entrada${i}`); });
+    return pilhas;
+  }
+  // a escola guarda ouro, a torre guarda pedra e a feira guarda o que troca: sem receita, vale o que esta na gaveta
+  if (p.tipo !== ID_DA_BODEGA && gameData.producao.receitas[p.tipo] === undefined) {
+    for (const lado of ['entrada', 'saida'] as const) {
+      gameData.economia.mercadorias.filter((m) => (p.estoque[lado][m] ?? 0) > 0).slice(0, PONTOS_SEM_RECEITA).forEach((m, i) => { por(m, p.estoque[lado][m] ?? 0, `${lado}${i}`); });
+    }
+    return pilhas;
+  }
   const { entrada, saida } = mercadoriasDoEstoque(p, CONTEXTO);
   entrada.forEach(([m, q], i) => { por(m, q, `entrada${i}`); });
   saida.forEach(([m, q], i) => { por(m, q, `saida${i}`); });
@@ -71,6 +86,8 @@ export function pontoPadrao(onde: string, largo: number, fundo: number): Ancora 
 export interface Estoque {
   /** Centros das pilhas, para a sombra de contato: x, z alternados. */
   readonly chao: number[];
+  /** As pilhas desenhadas e onde ficou o meio de cada uma, em celulas do mapa. Para teste e diagnostico. */
+  readonly aVista: readonly { readonly predio: string; readonly mercadoria: string; readonly n: number; readonly x: number; readonly z: number }[];
   sincronizar(estado: GameState, naTela: ReadonlyMap<string, PredioNaTela>, forcar: boolean): void;
   desenhar(pxPorCelula: number): void;
   reiniciar(): void;
@@ -89,13 +106,14 @@ export function criarEstoque(familia: FamiliaDePecas, acervo: Acervo, alturas: A
   }
   const memoria = new Map<string, (string | null)[]>();
   const chao: number[] = [];
+  const aVista: { predio: string; mercadoria: string; n: number; x: number; z: number }[] = [];
   let lista: { readonly v: PredioNaTela; readonly pilhas: Pilha[] }[] = [];
   let chave = '';
   let sujo = true;
   let nivel = -1;
   function encher(): void {
     for (const i of pecas.values()) familia.limpar(i);
-    chao.length = 0;
+    chao.length = 0; aVista.length = 0;
     for (const { v, pilhas } of lista) {
       const ancoras = acervo.predios.get(v.tipo)?.ancoras ?? {};
       for (const p of pilhas) {
@@ -109,6 +127,7 @@ export function criarEstoque(familia: FamiliaDePecas, acervo: Acervo, alturas: A
         const t = v.tipo === ID_DO_ARMAZEM ? NO_ARMAZEM : 1;
         const fileira = porFileira(m.largo * t, bicho);
         if (c.y < 0.1) chao.push(x, z);
+        aVista.push({ predio: v.id, mercadoria: p.mercadoria, n, x, z });
         for (let i = 0; i < n; i += 1) {
           const camada = Math.floor(i / fileira);
           const nesta = Math.min(fileira, n - camada * fileira);
@@ -120,7 +139,7 @@ export function criarEstoque(familia: FamiliaDePecas, acervo: Acervo, alturas: A
     }
   }
   return {
-    chao,
+    chao, aVista,
     sincronizar(estado, naTela, forcar) {
       lista = [];
       let nova = '';

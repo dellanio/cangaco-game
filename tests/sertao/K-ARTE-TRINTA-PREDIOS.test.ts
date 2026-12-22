@@ -3,8 +3,9 @@
 import { describe, expect, it } from 'vitest';
 import type { BufferAttribute, BufferGeometry } from 'three';
 import { gameData } from '../../src/sim/data';
+import type { PredioCompleto } from '../../src/sim/state';
 import { ALTO_TIPICO } from '../../src/three/sertao/predios/camada';
-import { BICHOS, NO_ARMAZEM, pontoPadrao, porFileira } from '../../src/three/sertao/predios/estoque';
+import { ARMAS_DO_QUARTEL, BICHOS, NO_ARMAZEM, pilhasDaCasa, pontoPadrao, porFileira } from '../../src/three/sertao/predios/estoque';
 import { ANDAR, andarDaParte } from '../../src/three/sertao/materia/familia-de-pecas';
 import type { Modelo } from '../../src/three/sertao/materia/glb';
 import { DEGRAUS, nivelDeDetalhe } from '../../src/three/sertao/nucleo/detalhe';
@@ -121,6 +122,26 @@ describe('K-ARTE-TRINTA-PREDIOS', () => {
     }
     expect(conferidas).toBeGreaterThan(100);
     expect(erros).toEqual([]);
+  });
+
+  it('quem guarda sem produzir mostra o que guarda, cada pilha num ponto do modelo', () => {
+    const com = (tipo: string, estoque: { entrada: Record<string, number>; saida: Record<string, number> }): PredioCompleto =>
+      ({ id: 'x', lado: 0, tipo, gx: 0, gy: 0, estado: 'completo', hp: 1, estoque }) as unknown as PredioCompleto;
+    const visto = (p: PredioCompleto): string[] => pilhasDaCasa(p, []).map((q) => `${q.onde}:${q.mercadoria}x${String(q.n)}`);
+    expect(visto(com('schoolhouse', { entrada: { gold: 3 }, saida: {} }))).toEqual(['entrada0:goldx3']);
+    expect(visto(com('town_hall', { entrada: { gold: 2 }, saida: {} }))).toEqual(['entrada0:goldx2']);
+    expect(visto(com('watchtower', { entrada: { stone: 1 }, saida: {} }))).toEqual(['entrada0:stonex1']);
+    expect(visto(com('marketplace', { entrada: { timber: 2 }, saida: { gold: 1 } }))).toEqual(['entrada0:timberx2', 'saida0:goldx1']);
+    // a arma nao troca de canto quando a de antes acaba
+    const cheio = Object.fromEntries(ARMAS_DO_QUARTEL.map((m) => [m, 1]));
+    const lugar = (p: PredioCompleto, m: string): string | undefined => pilhasDaCasa(p, []).find((q) => q.mercadoria === m)?.onde;
+    const [primeira, ...resto] = ARMAS_DO_QUARTEL as [string, ...string[]];
+    for (const m of resto) expect(lugar(com('barracks', { entrada: { ...cheio, [primeira]: 0 }, saida: {} }), m)).toBe(lugar(com('barracks', { entrada: cheio, saida: {} }), m));
+    expect(ARMAS_DO_QUARTEL).toHaveLength(11);
+    for (const tipo of ['schoolhouse', 'town_hall', 'watchtower', 'marketplace', 'barracks']) {
+      const p = com(tipo, { entrada: tipo === 'barracks' ? cheio : { gold: 1 }, saida: {} });
+      for (const q of pilhasDaCasa(p, [])) expect(casa(tipo).ancoras[q.onde], `${tipo} ${q.onde}`).toBeDefined();
+    }
   });
 
   it('roda, serra, moenda, fole e sarilho sao parte movel em todos os niveis', () => {

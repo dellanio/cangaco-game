@@ -14,6 +14,7 @@ import type { CamadaDeGente } from '../gente/camada';
 import { criarCamadaDePredios } from '../predios/camada';
 import type { CamadaDePredios } from '../predios/camada';
 import { criarEstoque } from '../predios/estoque';
+import type { Estoque } from '../predios/estoque';
 import { criarEfeitos } from '../efeitos/efeitos';
 import type { Efeitos } from '../efeitos/efeitos';
 import { chuvaNoTick, criarChuva, molhadoNoTick } from '../efeitos/chuva';
@@ -38,6 +39,7 @@ export interface Mundo extends Camada {
   readonly ambiente: Ambiente;
   readonly alturas: Alturas;
   readonly predios: CamadaDePredios;
+  readonly estoque: Estoque;
   readonly gente: CamadaDeGente;
   readonly sinais: Sinais;
   readonly planos: Planos;
@@ -86,7 +88,7 @@ export function criarMundo(cena: Scene, acervo: Acervo): Mundo {
   /** O chao mudou nestas celulas: o canteiro de cada uma nasce de novo. */
   const revolver = (celulas: ReadonlySet<string>): void => { for (const c of celulas) { const [x, z] = c.split(',').map(Number) as [number, number]; vegetacao.refazer(x, z); } };
   return {
-    ambiente, alturas, predios, gente, sinais, planos, placas, efeitos,
+    ambiente, alturas, predios, estoque, gente, sinais, planos, placas, efeitos,
     fixarClima(p) { clima = p; },
     chaoPintado: () => [solo.textura, alturas.textura],
     sincronizar(antes, agora, visao) {

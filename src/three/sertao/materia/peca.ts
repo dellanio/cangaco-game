@@ -21,7 +21,7 @@ varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4
   if (parte > 0) {
     vec4 pivo = parte < 12 ? pivoDe(parte) : vec4(0.0);
     vec3 q = p - pivo.xyz;
-    // `ANDAR` em materia/familia-de-pecas.ts: 1 a 3 dao a volta num eixo, 4 e o fole, 5 a bandeira
+    // ANDAR em materia/familia-de-pecas.ts: 1 a 3 dao a volta num eixo, 4 e o fole, 5 a bandeira
     int andar = int(pivo.w + 0.5);
     float a = iEstado.z * 6.2831853; float c = cos(a); float s = sin(a);
     if (andar == 5) {

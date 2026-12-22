@@ -37,7 +37,7 @@ export function criarContato(cena: Scene, a: Ambiente, fracao: IUniform<number>)
     },
     desenhar(predios, gente, pilhas) {
       vivas.limpar(); casas.limpar();
-      for (const { lote: l } of predios.ruinas) casas.por(MARCA.mancha, (l.x0 + l.x1) / 2, (l.z0 + l.z1) / 2, (l.x0 + l.x1) / 2, (l.z0 + l.z1) / 2, (l.x1 - l.x0) / 2 - 0.2, (l.z1 - l.z0) / 2 - 0.3, 0, ...ESCURO, 0.45, 0.55);
+      for (const { lote: l } of predios.ruinas) casas.por(MARCA.mancha, (l.x0 + l.x1) / 2, (l.z0 + l.z1) / 2, (l.x0 + l.x1) / 2, (l.z0 + l.z1) / 2, (l.x1 - l.x0) / 2 - 0.2, (l.z1 - l.z0) / 2 - 0.3, 0, ER, EG, EB, 0.45, 0.55);
       for (const p of predios.naTela.values()) {
         const { x0, z0, x1, z1 } = p.lote;
         const k = Math.min(1, p.obra * 3);
