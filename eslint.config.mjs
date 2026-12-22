@@ -90,7 +90,7 @@ export default tseslint.config(
   },
   {
     // K-ARTE-PILOTO-RECORTE: o estudio dos icones roda numa pagina, dirigida pelo Playwright.
-    files: ['tools/sertao/retratos.mjs', 'tools/sertao/retratos/pagina.mjs', 'tools/sertao/navegador.mjs', 'tools/sertao/vistas.mjs', 'tools/sertao/prancha-gente.mjs', 'tools/sertao/medir-tela.mjs', 'tools/sertao/resposta.mjs', 'tools/sertao/sem-texto.mjs', 'tools/sertao/alocacao.mjs', 'tools/sertao/mundo.mjs', 'tools/sertao/ponteiro.mjs', 'tools/sertao/aliados.mjs', 'tools/sertao/rastro.mjs', 'tools/sertao/sala.mjs', 'tools/sertao/mao.mjs', 'tools/sertao/campanha.mjs'],
+    files: ['tools/sertao/retratos.mjs', 'tools/sertao/retratos/pagina.mjs', 'tools/sertao/navegador.mjs', 'tools/sertao/vistas.mjs', 'tools/sertao/prancha-gente.mjs', 'tools/sertao/medir-tela.mjs', 'tools/sertao/resposta.mjs', 'tools/sertao/sem-texto.mjs', 'tools/sertao/alocacao.mjs', 'tools/sertao/mundo.mjs', 'tools/sertao/ponteiro.mjs', 'tools/sertao/aliados.mjs', 'tools/sertao/rastro.mjs', 'tools/sertao/sala.mjs', 'tools/sertao/mao.mjs', 'tools/sertao/campanha.mjs', 'tools/sertao/foto.mjs', 'tools/sertao/elenco.mjs', 'tools/sertao/golpes.mjs', 'tools/sertao/batalha.mjs', 'tools/sertao/movimento.mjs', 'tools/sertao/dois-clientes.mjs'],
     languageOptions: { globals: { window: 'readonly', document: 'readonly', Event: 'readonly' } },
   },
   {

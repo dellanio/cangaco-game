@@ -12,7 +12,7 @@ const ACHATA = 0.79;
 const PASSOS = [[0, -1], [1, -1], [1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1]];
 
 /** `caixaDeTipo` e `posicaoDaUnidade` sao as mesmas funcoes que a tela usa: a mao precisa saber onde cada coisa esta desenhada. */
-export function criarMao(aba, { dados, caixaDeTipo, posicaoDaUnidade, ehMilitar }) {
+export function criarMao(aba, { dados, caixaDeTipo, posicaoDaUnidade, ehMilitar, lado = 0 }) {
   const ver = (f, a) => aba.evaluate(f, a);
   const quadro = () => ver(() => new Promise((r) => { window.requestAnimationFrame(() => window.requestAnimationFrame(() => r(true))); }));
   const mundo = dados.terreno.tilePx;
@@ -83,7 +83,7 @@ export function criarMao(aba, { dados, caixaDeTipo, posicaoDaUnidade, ehMilitar 
 
   // ---------------------------------------------------------------- a mao vazia e a selecao
   const naMao = async () => { await quadro(); return ver(() => ({ tropa: [...window.__cangaco.selecaoMilitar], ferramenta: window.__cangaco.ferramentaAtiva })); };
-  const doJogador = (s) => s.unidades.ordem.map((id) => s.unidades.porId[id]).filter((u) => u !== undefined && u.lado === 0 && ehMilitar(u.tipo));
+  const doJogador = (s) => s.unidades.ordem.map((id) => s.unidades.porId[id]).filter((u) => u !== undefined && u.lado === lado && ehMilitar(u.tipo));
   function ocupadas(s) {
     const cheias = new Set();
     for (const id of s.predios.ordem) {
