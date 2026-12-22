@@ -11277,6 +11277,12 @@ Hoje a sim recusa `AttackUnit` do atirador (`unidade-a-distancia`) e o clique vi
 5. Teste por tabela: abaixo do mínimo, no mínimo, no máximo e acima dele; dentro e fora do arco; alvo que recua; alvo que morre.
    Em nenhum caso um atirador chega a menos do mínimo por causa da ordem.
 6. Na tela, o botão direito no inimigo com atiradores na mão manda `AttackUnit`, e um grupo misto não é recusado.
+- **Emenda do 1 (2026-12-22, antes do código):** parado no primeiro tile que alcança o alvo, só o líder atirava, porque as pontas da
+  fileira ficam mais longe dele. O líder segue até `aDistancia.folgaDaFrente_tiles` além disso, no caminho, até a fileira da frente
+  inteira alcançar (o KaM também avança mais que o alcance do líder, `:1346-1369`). Dentro do alcance ele continua sem sair do lugar.
+- **Emenda do 3 (2026-12-22, antes do código):** "some da vista: a ordem acaba" contrariava o aceite (c), já fechado, do
+  F-COMBATE-ALVO-NA-VISTA (ordem só contra o inimigo que se vê): o alvo **já escolhido** é seguido mesmo fora da vista, como no KaM. Vale
+  a regra fechada. A ordem acaba quando ele morre ou vira aliado.
 
 #### K-COMBATE-GRUPO-PERMANENTE — a tropa é um bando com líder, fileiras, ordem e memória
 **Aceite (escrito antes do código):**
@@ -11313,6 +11319,8 @@ Hoje a sim recusa `AttackUnit` do atirador (`unidade-a-distancia`) e o clique vi
    (`:843-922`). Esquecido o último, retoma a ordem que tinha.
 3. Teste: fila de seis atacada na ponta. Sem a regra, os cinco assistem; com ela, todos entram na luta. Atirador atacado de longe não
    muda de tile. Ordem nova do jogador apaga a memória.
+- **Emenda (2026-12-22, antes do código):** o bando que atira, sem ordem, com o inimigo batendo de perto e ninguém com ele no
+  alcance, fica onde está. A fileira só se refaz depois dos golpes: refazê-la no meio deles tirava homens do lugar a cada batida.
 
 #### K-COMBATE-PERSEGUICAO — caiu o alvo, o bando segue contra o bando dele
 **Aceite (escrito antes do código):**
@@ -11321,6 +11329,9 @@ Hoje a sim recusa `AttackUnit` do atirador (`unidade-a-distancia`) e o clique vi
 2. Acabado o bando inimigo, a tropa refaz a formação onde o líder está, virada para onde lutava, ou retoma a marcha interrompida.
 3. Alvo em fuga: a rota é refeita a cada passo do bando perto dele e mais espaçada longe (a cada distância/4, `:1083-1090`).
 4. A perseguição não revela nada: alvo fora da vista do lado encerra a ordem, como a ordem do jogador já exige.
+- **Emenda do 4 (2026-12-22, antes do código):** pela mesma regra fechada do F-COMBATE-ALVO-NA-VISTA (c), o alvo já escolhido é seguido
+  fora da vista. A vista vale para o alvo **seguinte**: morto o primeiro, o bando só passa a um inimigo que o lado vê naquele passo. Sem
+  nenhum à vista, a ordem acaba.
 
 #### K-COMBATE-RECOMPOSICAO — baixas não deixam buraco na fileira
 **Aceite (escrito antes do código):**
@@ -11329,6 +11340,8 @@ Hoje a sim recusa `AttackUnit` do atirador (`unidade-a-distancia`) e o clique vi
 2. Fora de luta, a fileira se refaz sozinha; em luta, ninguém larga o adversário por causa disso.
 3. Teste: em 200 formações sorteadas pelo RNG semeado, nenhuma dupla melhora trocando de lugar entre si, e o resultado independe da
    ordem dos ids.
+- **Emenda (2026-12-22, antes do código):** só é lugar da formação o tile a que se chega a pé de onde o líder está. Uma clareira fechada no
+  meio da mata prendia homens longe do bando para sempre, sem rota. Teste com as clareiras do mapa de verdade.
 
 #### K-IA-ATAQUE-EM-FORMACAO — o bando adversário chega em ordem, e não em fila
 **Aceite (escrito antes do código):**
@@ -11338,6 +11351,9 @@ Hoje a sim recusa `AttackUnit` do atirador (`unidade-a-distancia`) e o clique vi
    que a de antes), todo atirador está atrás da linha de frente e a cavalaria está de lado.
 3. As três dificuldades partem da mesma situação: o resultado (baixas dos dois lados, passo do contato, prédios caídos) vai para
    `test-output/`, e a força cresce do fácil ao difícil.
+- **Emenda do 2 (2026-12-22, antes do código):** a comparação com "a de antes" conta todos os que lutam de perto, com a cavalaria: no ataque
+  solto quem encosta primeiro é a cavalaria sozinha, e medir só a infantaria compararia passos diferentes. A infantaria sozinha vai
+  junto na evidência.
 
 #### K-COMBATE-INVESTIDA-POR-FILEIRAS — a segunda fileira parte depois da primeira
 **Aceite (escrito antes do código):**
@@ -11347,6 +11363,16 @@ Hoje a sim recusa `AttackUnit` do atirador (`unidade-a-distancia`) e o clique vi
    no bando.
 3. Teste: três fileiras, o passo da partida de cada uma; o mesmo hash ao repetir a gravação, ao carregar no meio e em duas pontas de
    rede.
+
+#### K-COMBATE-CAVALO-NA-VELOCIDADE-DELE — quem monta anda pela tabela de quem monta
+Achado ao testar a perseguição (2026-12-22): `data/units.json` traz a velocidade de quem anda montado (GDD §6.4), convertida em passos no
+carregamento, e a simulação nunca a leu. Vaqueiro e Capitão do Bando andam a pé desde sempre, e não alcançam quem foge.
+**Aceite (escrito antes do código):**
+1. O custo do passo de quem é montado sai da tabela montada, nos dois sentidos (reto e diagonal), em todo terreno e com a estação. O de
+   quem anda a pé não muda em nenhum tile. Nenhum número novo no código.
+2. Teste: Cabra e Capitão do Bando saem juntos pela mesma reta, e os tempos dão a razão dos dados. O Capitão alcança um Cabra que foge.
+3. O caminho continua escolhido pela mesma conta (a rota não muda, só o tempo de cada passo), e isso fica dito no `PROGRESS.md`.
+4. É mudança de equilíbrio: antes e depois no `BALANCE_LOG.md`, junto dos outros números do bloco.
 
 #### K-COMBATE-FECHO-DA-BATALHA — as batalhas chegam ao fim e as pontas concordam
 **Aceite (escrito antes do código):**
