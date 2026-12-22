@@ -61,6 +61,30 @@ export function criarCenarios({ criarFase, tileAndavel, dados, k = 0 }) {
     };
   };
 
+  /**
+   * A luta que nao acaba na corrida: `porLado` e mais do que a meta, porque a meta e quanta gente ainda esta viva no fim. A ordem dos dois
+   * lados sai no segundo passo, e dali em diante ninguem manda mais nada: a pagina, que so tem um lado, continua igual ao Node.
+   */
+  const continuo = (porLado, colunas) => () => {
+    const inicial = criarFase(FASE, dados).unidades.ordem.length;
+    const estado = comUnidades(inicial + porLado * 2, (i) => {
+      const lado = i % 2;
+      const n = Math.floor(i / 2);
+      const fila = Math.floor(n / colunas);
+      return { tipo: TROPA[(n + fila) % TROPA.length], lado, gx: k + 75 - Math.floor(colunas / 2) + (n % colunas), gy: k + (lado === 0 ? 72 - fila : 82 + fila), direcao: lado === 0 ? 4 : 0 };
+    });
+    const novas = estado.unidades.ordem.slice(inicial).map((id) => estado.unidades.porId[id]);
+    const [do0, do1] = [0, 1].map((lado) => novas.filter((u) => u.lado === lado).map((u) => u.id));
+    return {
+      estado,
+      ordemAte: 2,
+      comandos: (tick) => (tick !== 2 ? [] : [
+        { type: 'AttackUnit', unidades: do0, alvo: do1[0], lado: 0 },
+        { type: 'AttackUnit', unidades: do1, alvo: do0[0], lado: 1 },
+      ]),
+    };
+  };
+
   /** Empates de proposito: varios inimigos a mesma distancia, varios no mesmo tile, a ordem da lista fora da ordem do mapa. */
   const empates = () => () => ({
     estado: comUnidades(260, (i) => {
@@ -79,5 +103,6 @@ export function criarCenarios({ criarFase, tileAndavel, dados, k = 0 }) {
   return {
     'mista-120': mista(120), 'mista-300': mista(300), 'mista-600': mista(600), 'mista-1000': mista(1000),
     'batalha-60x60': batalha(60), 'batalha-150x150': batalha(150), 'batalha-300x300': batalha(300), empates: empates(),
+    'combate-continuo-300': continuo(190, 30), 'combate-continuo-600': continuo(380, 44),
   };
 }

@@ -11688,7 +11688,8 @@ não prova a meta de batalha.
 1. **A cena é o que o nome diz.** A situação sai pronta da simulação, com as ordens dos dois lados já dadas. O medidor conta quem luta no começo, no meio e no fim da corrida; "combate" com
    menos de 1/4 da tropa lutando em alguma das três contas reprova a corrida, em vez de entrar na tabela.
 2. **A placa é a que o WebGL diz**, e o perfil é o que a página escolheu por ela: RTX no alto, Radeon no leve. Placa desconhecida ou por software fica pendente.
-3. **A matriz:** build de produção, 1920 × 1080, cinco corridas de 60 s para vila-120, combate-300, combate-600 e desenho-1000 em cada placa. Cada corrida guarda FPS, quadro p50/p95/p99, CPU
+3. **A matriz:** build de produção, 1920 × 1080, cinco corridas de 60 s para vila-viva-120 (a vila que o jogador automático montou por ordens, com as cadeias andando), vila-120 (a cena do B0, para
+   comparar), combate-300, combate-600 e desenho-1000 em cada placa. Em combate, o número é o de quem ainda está vivo no fim da corrida. Cada corrida guarda FPS, quadro p50/p95/p99, CPU
    por quadro e por passo, passos esperados e dados, resolução interna, DPR, zoom, navegador, unidades existentes, na tela e lutando. A mediana compara, e a pior aparece ao lado.
 4. **desenho-1000 mede só o desenho:** mil pessoas de passo animado na tela, com a simulação parada. O registro diz isso.
 5. **3× à parte:** a fila de passos por dar e os passos realmente dados, nas quatro cenas.

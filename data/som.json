@@ -52,6 +52,12 @@
     "music-combat": { "canal": "musica", "tetoPorQuadro": 1 }
   },
   "_docDistancia": "H-TELA-SOM-DO-TRABALHO-NA-DISTANCIA. Todo som com lugar (os eventos de predio e de unidade, o sino da Bodega, os sons de trabalho) cai com a distancia, em tiles, entre o lugar e o centro da camera: cheio no centro, zero em `raioTiles` e alem (src/render/som.ts, volumeNaDistancia). Fora do raio nao toca, e o laco que tocava para. O som sem lugar (fim da paz, vitoria, derrota, recusa, a rua, o ambiente, a musica) nao muda. Numero de TELA, sem leitor na sim.",
+  "_docVozes": "K-TELA-AUDIO-DA-PARTIDA (src/render/vozes.ts, so em `sertao.html`). `teto`: quantos sons curtos soam juntos; `porSom`: quantos do mesmo id. Os de `avisos` nao entram na conta e nunca sao cortados: e o que o jogador nao pode perder no meio da batalha.",
+  "vozes": {
+    "teto": 14,
+    "porSom": 4,
+    "avisos": ["troop-hungry", "peace-ended", "victory", "defeat", "command-rejected", "building-completed", "blueprint-placed"]
+  },
   "distancia": { "raioTiles": 18 },
   "_docTrabalho": "H-TELA-SOM-DO-TRABALHO-NA-DISTANCIA. Os sons de trabalho em laco, derivados do estado da unidade como a animacao de trabalho (src/render/som-do-trabalho.ts), sem evento na sim. `construir`: o laborer `martelando` numa obra de predio (tarefa `construir`). `estrada`: o laborer `nivelando` ou `martelando` num tile de estrada (tarefa `assentar-estrada`). `colheita`: o especialista `colhendo` no recurso da chave (a pedra do lajedo). `tetoDeVozes`: quantos lacos de trabalho tocam juntos, os mais perto do centro da camera primeiro.",
   "trabalho": {
