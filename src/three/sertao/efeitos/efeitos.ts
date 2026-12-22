@@ -55,7 +55,7 @@ export function criarEfeitos(cena: Scene, a: Ambiente, acervo: Acervo, alturas: 
         const corre = c.nome.endsWith('.correr') || c.nome.endsWith('.marchar');
         const passou = Math.floor(c.fase0 * 2) !== Math.floor(c.fase1 * 2);
         if (corre && passou && c.familia === 'montado') poeira(c.x1, c.z1, 2, 0.12, 0.42);
-        else if (corre && passou && estado.unidades.ordem.length < 200) poeira(c.x1, c.z1, 1, 0.05, 0.22);
+        else if (corre && passou && gente.vivos.size < 200) poeira(c.x1, c.z1, 1, 0.05, 0.22);
         else if (c.nome === 'civil.martelar' && passou) lascas(c.x1 + Math.sin(c.g1) * 0.3, alturas.em(c.x1, c.z1) + 0.42, c.z1 + Math.cos(c.g1) * 0.3, 2, COR.lasca);
       }
     },
