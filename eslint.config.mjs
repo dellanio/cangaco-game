@@ -26,7 +26,7 @@ const IMPORT_DO_LADO_DO_JOGADOR = {
 };
 
 export default tseslint.config(
-  { ignores: ['dist/**', 'dist-three/**', 'server/dist/**', 'node_modules/**', 'test-output/**', 'screenshots/**', '.claude/**'] },
+  { ignores: ['dist/**', 'dist-three/**', 'dist-sertao/**', 'server/dist/**', 'node_modules/**', 'test-output/**', 'screenshots/**', '.claude/**'] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {
@@ -77,6 +77,21 @@ export default tseslint.config(
     languageOptions: {
       globals: { fetch: 'readonly', setInterval: 'readonly' },
     },
+  },
+  {
+    // K-ENTREGA-PLACAR: as ferramentas da reconstrucao sao modulos ES que rodam so em Node.
+    files: ['tools/sertao/**/*.mjs'],
+    languageOptions: {
+      globals: {
+        process: 'readonly', console: 'readonly', Buffer: 'readonly', URL: 'readonly', fetch: 'readonly',
+        setTimeout: 'readonly', clearTimeout: 'readonly', performance: 'readonly',
+      },
+    },
+  },
+  {
+    // K-ARTE-PILOTO-RECORTE: o estudio dos icones roda numa pagina, dirigida pelo Playwright.
+    files: ['tools/sertao/retratos.mjs', 'tools/sertao/retratos/pagina.mjs', 'tools/sertao/navegador.mjs', 'tools/sertao/vistas.mjs', 'tools/sertao/medir-tela.mjs'],
+    languageOptions: { globals: { window: 'readonly', document: 'readonly' } },
   },
   {
     // H-ARTE-SONS-APROVADOS: tools/baixar-sons.js baixa da pagina do som em Node (`fetch` nativo).

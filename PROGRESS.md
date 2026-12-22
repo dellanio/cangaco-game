@@ -2910,3 +2910,20 @@ Aceite antes do codigo: `94c6cc7b`, com emenda `22a42e54` (sao 28 ids do manifes
 ## Perguntas em aberto
 
 - [Certo] O contrato atual de composição em CLAUDE.md §4 prevê mixer por unidade e seleção pelo plano Y=0. Para o novo renderer isolado, a aprovação permite formalizar animação coletiva na GPU e interseção com o relevo visual, mantendo a célula lógica como autoridade? A proposta detalha essas mudanças e o teste de equivalência. O adaptador vigente segue intacto.
+
+## 2026-12-22 — Reconstrução do sertão em Three.js (Fase K), bloco B0 — base e medição
+
+O operador rodou o pedido `docs/propostas/prompt-goal-reconstrucao-pianco.md`. Branch `reconstrucao-sertao`, criada do `0e0c6936`
+com upstream em `origin/3d/claude-igreja`; portão de envio ligado neste repositório (`npm run hooks:instalar`).
+
+- **Correção anterior que faltava registrar (`0e0c6936`, MIG-THREE-SALA-EM-REDE, sala em rede no 3D):** o convite abre em
+  `/three.html` e cada jogador começa na própria vila (`src/three/centro-inicial.ts`, `src/sala-na-url.ts`; teste
+  `tests/MIG-three-sala-em-rede.test.ts`).
+- **A pergunta aberta sobre animação coletiva na placa e clique no relevo está respondida:** o §2 do pedido abre as duas
+  exceções ao §4 do `CLAUDE.md`, desde que o clique devolva a mesma célula lógica.
+- **K-ENTREGA-PLACAR (o placar que confere provas) — concluído.** `node tools/sertao/placar.mjs` compara conjuntos de ids com os
+  dados do jogo e confere cada prova: comando, saída, testes que rodaram, commit, hash das entradas e SHA-256 dos arquivos.
+  `registrar.mjs` grava uma prova só com as entradas commitadas; `fechar.mjs` roda o fechamento em série e grava
+  `test-output/fechamento-sertao.json`. **Verificado:** `tests/sertao/K-ENTREGA-PLACAR.test.ts` cobre id ausente, repetido e
+  inventado, teste que não rodou, arquivo vazio, hash trocado, imagem de outro estado e resultado antigo; os oito reprovam.
+  O placar mostra hoje 0 de tudo e 159 pendências, com saída 0; com `--final` sai diferente de 0.

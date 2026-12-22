@@ -1,0 +1,675 @@
+{
+  "_doc": "Placar da reconstrucao do sertao. As linhas so valem com prova de uma execucao registrada por tools/sertao/registrar.mjs; quem confere e tools/sertao/placar.mjs.",
+  "versao": 1,
+  "linhas": {
+    "predios": [
+      {
+        "id": "storehouse",
+        "provas": []
+      },
+      {
+        "id": "schoolhouse",
+        "provas": []
+      },
+      {
+        "id": "inn",
+        "provas": []
+      },
+      {
+        "id": "quarry",
+        "provas": []
+      },
+      {
+        "id": "woodcutters",
+        "provas": []
+      },
+      {
+        "id": "watchtower",
+        "provas": []
+      },
+      {
+        "id": "sawmill",
+        "provas": []
+      },
+      {
+        "id": "farm",
+        "provas": []
+      },
+      {
+        "id": "wineyard",
+        "provas": []
+      },
+      {
+        "id": "fishermans",
+        "provas": []
+      },
+      {
+        "id": "gold_mine",
+        "provas": []
+      },
+      {
+        "id": "coal_mine",
+        "provas": []
+      },
+      {
+        "id": "iron_mine",
+        "provas": []
+      },
+      {
+        "id": "weapons_workshop",
+        "provas": []
+      },
+      {
+        "id": "barracks",
+        "provas": []
+      },
+      {
+        "id": "marketplace",
+        "provas": []
+      },
+      {
+        "id": "church",
+        "provas": []
+      },
+      {
+        "id": "reservoir",
+        "provas": []
+      },
+      {
+        "id": "mill",
+        "provas": []
+      },
+      {
+        "id": "bakery",
+        "provas": []
+      },
+      {
+        "id": "swine_farm",
+        "provas": []
+      },
+      {
+        "id": "stables",
+        "provas": []
+      },
+      {
+        "id": "butchers",
+        "provas": []
+      },
+      {
+        "id": "tannery",
+        "provas": []
+      },
+      {
+        "id": "armory_workshop",
+        "provas": []
+      },
+      {
+        "id": "metallurgists",
+        "provas": []
+      },
+      {
+        "id": "town_hall",
+        "provas": []
+      },
+      {
+        "id": "iron_smithy",
+        "provas": []
+      },
+      {
+        "id": "weapon_smithy",
+        "provas": []
+      },
+      {
+        "id": "armor_smithy",
+        "provas": []
+      }
+    ],
+    "unidades": [
+      {
+        "id": "serf",
+        "provas": []
+      },
+      {
+        "id": "laborer",
+        "provas": []
+      },
+      {
+        "id": "stonemason",
+        "provas": []
+      },
+      {
+        "id": "woodcutter",
+        "provas": []
+      },
+      {
+        "id": "carpenter",
+        "provas": []
+      },
+      {
+        "id": "farmer",
+        "provas": []
+      },
+      {
+        "id": "baker",
+        "provas": []
+      },
+      {
+        "id": "animal_breeder",
+        "provas": []
+      },
+      {
+        "id": "butcher",
+        "provas": []
+      },
+      {
+        "id": "fisherman",
+        "provas": []
+      },
+      {
+        "id": "miner",
+        "provas": []
+      },
+      {
+        "id": "metallurgist",
+        "provas": []
+      },
+      {
+        "id": "blacksmith",
+        "provas": []
+      },
+      {
+        "id": "recruit",
+        "provas": []
+      },
+      {
+        "id": "militia",
+        "provas": []
+      },
+      {
+        "id": "axe_fighter",
+        "provas": []
+      },
+      {
+        "id": "sword_fighter",
+        "provas": []
+      },
+      {
+        "id": "bowman",
+        "provas": []
+      },
+      {
+        "id": "crossbowman",
+        "provas": []
+      },
+      {
+        "id": "lance_carrier",
+        "provas": []
+      },
+      {
+        "id": "pikeman",
+        "provas": []
+      },
+      {
+        "id": "scout",
+        "provas": []
+      },
+      {
+        "id": "knight",
+        "provas": []
+      },
+      {
+        "id": "priest",
+        "provas": []
+      },
+      {
+        "id": "rebel",
+        "provas": []
+      },
+      {
+        "id": "rogue",
+        "provas": []
+      },
+      {
+        "id": "vagabond",
+        "provas": []
+      },
+      {
+        "id": "barbarian",
+        "provas": []
+      },
+      {
+        "id": "warrior",
+        "provas": []
+      }
+    ],
+    "mercadorias": [
+      {
+        "id": "tree_trunk",
+        "provas": []
+      },
+      {
+        "id": "timber",
+        "provas": []
+      },
+      {
+        "id": "stone",
+        "provas": []
+      },
+      {
+        "id": "gold_ore",
+        "provas": []
+      },
+      {
+        "id": "gold",
+        "provas": []
+      },
+      {
+        "id": "coal",
+        "provas": []
+      },
+      {
+        "id": "iron_ore",
+        "provas": []
+      },
+      {
+        "id": "iron",
+        "provas": []
+      },
+      {
+        "id": "corn",
+        "provas": []
+      },
+      {
+        "id": "flour",
+        "provas": []
+      },
+      {
+        "id": "pigs",
+        "provas": []
+      },
+      {
+        "id": "skins",
+        "provas": []
+      },
+      {
+        "id": "leather",
+        "provas": []
+      },
+      {
+        "id": "horses",
+        "provas": []
+      },
+      {
+        "id": "loaves",
+        "provas": []
+      },
+      {
+        "id": "sausages",
+        "provas": []
+      },
+      {
+        "id": "wine",
+        "provas": []
+      },
+      {
+        "id": "fish",
+        "provas": []
+      },
+      {
+        "id": "hand_axe",
+        "provas": []
+      },
+      {
+        "id": "sword",
+        "provas": []
+      },
+      {
+        "id": "lance",
+        "provas": []
+      },
+      {
+        "id": "pike",
+        "provas": []
+      },
+      {
+        "id": "longbow",
+        "provas": []
+      },
+      {
+        "id": "crossbow",
+        "provas": []
+      },
+      {
+        "id": "leather_armor",
+        "provas": []
+      },
+      {
+        "id": "iron_armor",
+        "provas": []
+      },
+      {
+        "id": "wooden_shield",
+        "provas": []
+      },
+      {
+        "id": "iron_shield",
+        "provas": []
+      }
+    ],
+    "batalha": [
+      {
+        "id": "atirar-por-ordem",
+        "provas": []
+      },
+      {
+        "id": "grupo-permanente",
+        "provas": []
+      },
+      {
+        "id": "parar-dividir-juntar",
+        "provas": []
+      },
+      {
+        "id": "socorro",
+        "provas": []
+      },
+      {
+        "id": "perseguicao",
+        "provas": []
+      },
+      {
+        "id": "recomposicao",
+        "provas": []
+      },
+      {
+        "id": "ia-em-formacao",
+        "provas": []
+      },
+      {
+        "id": "investida-por-fileiras",
+        "provas": []
+      }
+    ],
+    "fases": [
+      {
+        "id": "fase-01-pianco",
+        "provas": []
+      },
+      {
+        "id": "fase-02-patos",
+        "provas": []
+      },
+      {
+        "id": "fase-03-soledade",
+        "provas": []
+      },
+      {
+        "id": "fase-04-boqueirao",
+        "provas": []
+      },
+      {
+        "id": "fase-05-campina-grande",
+        "provas": []
+      },
+      {
+        "id": "fase-06-areia",
+        "provas": []
+      },
+      {
+        "id": "fase-07-itabaiana",
+        "provas": []
+      },
+      {
+        "id": "fase-08-santa-rita",
+        "provas": []
+      },
+      {
+        "id": "fase-09-joao-pessoa",
+        "provas": []
+      },
+      {
+        "id": "fase-10-cabedelo",
+        "provas": []
+      }
+    ],
+    "aceites": [
+      {
+        "id": "b0-mesma-partida",
+        "provas": []
+      },
+      {
+        "id": "b0-isolamento",
+        "provas": []
+      },
+      {
+        "id": "b0-base-registrada",
+        "provas": []
+      },
+      {
+        "id": "b0-verificador",
+        "provas": []
+      },
+      {
+        "id": "b1-hashes-identicos",
+        "provas": []
+      },
+      {
+        "id": "b1-custo-medido",
+        "provas": []
+      },
+      {
+        "id": "b2-batalhas-20-60-150",
+        "provas": []
+      },
+      {
+        "id": "b2-duas-partidas-em-rede",
+        "provas": []
+      },
+      {
+        "id": "b2-saves-antigos",
+        "provas": []
+      },
+      {
+        "id": "b2-fechamento",
+        "provas": []
+      },
+      {
+        "id": "b3-percurso-obra",
+        "provas": []
+      },
+      {
+        "id": "b3-percurso-pao",
+        "provas": []
+      },
+      {
+        "id": "b3-percurso-tropa",
+        "provas": []
+      },
+      {
+        "id": "b3-resposta-aos-controles",
+        "provas": []
+      },
+      {
+        "id": "b3-doze-vistas",
+        "provas": []
+      },
+      {
+        "id": "b3-duas-rodadas",
+        "provas": []
+      },
+      {
+        "id": "b4-ponte-sem-rastro",
+        "provas": []
+      },
+      {
+        "id": "b4-dez-mapas-e-salas",
+        "provas": []
+      },
+      {
+        "id": "b4-celula-tela-celula",
+        "provas": []
+      },
+      {
+        "id": "b4-sigilo-e-aliados",
+        "provas": []
+      },
+      {
+        "id": "b4-sem-alocacao-por-ator",
+        "provas": []
+      },
+      {
+        "id": "b5-prancha-em-silhueta",
+        "provas": []
+      },
+      {
+        "id": "b5-estados-do-predio",
+        "provas": []
+      },
+      {
+        "id": "b5-ciclo-visivel",
+        "provas": []
+      },
+      {
+        "id": "b5-cadeias-produtivas",
+        "provas": []
+      },
+      {
+        "id": "b5-porta-livre",
+        "provas": []
+      },
+      {
+        "id": "b6-prancha-tres-zooms",
+        "provas": []
+      },
+      {
+        "id": "b6-animacao-em-movimento",
+        "provas": []
+      },
+      {
+        "id": "b6-batalha-60x60-legivel",
+        "provas": []
+      },
+      {
+        "id": "b6-eventos-do-golpe",
+        "provas": []
+      },
+      {
+        "id": "b6-lado-local",
+        "provas": []
+      },
+      {
+        "id": "b6-dois-clientes",
+        "provas": []
+      },
+      {
+        "id": "b6-fechamento",
+        "provas": []
+      },
+      {
+        "id": "b7-alvos-da-campanha",
+        "provas": []
+      },
+      {
+        "id": "b7-campanha-pela-interface",
+        "provas": []
+      },
+      {
+        "id": "b7-derrotas-e-reinicio",
+        "provas": []
+      },
+      {
+        "id": "b7-regras-novas",
+        "provas": []
+      },
+      {
+        "id": "b7-abertura-fecho-retratos",
+        "provas": []
+      },
+      {
+        "id": "b8-desempenho-rtx-120",
+        "provas": []
+      },
+      {
+        "id": "b8-desempenho-rtx-300",
+        "provas": []
+      },
+      {
+        "id": "b8-desempenho-rtx-1000-desenho",
+        "provas": []
+      },
+      {
+        "id": "b8-desempenho-radeon-120",
+        "provas": []
+      },
+      {
+        "id": "b8-desempenho-radeon-300",
+        "provas": []
+      },
+      {
+        "id": "b8-orcamento-do-quadro",
+        "provas": []
+      },
+      {
+        "id": "b8-sessenta-minutos",
+        "provas": []
+      },
+      {
+        "id": "b8-telas-e-teclado",
+        "provas": []
+      },
+      {
+        "id": "b8-audio",
+        "provas": []
+      },
+      {
+        "id": "b8-regua-alto",
+        "provas": []
+      },
+      {
+        "id": "b8-regua-leve",
+        "provas": []
+      },
+      {
+        "id": "b8-manifesto-da-arte",
+        "provas": []
+      },
+      {
+        "id": "b8-paginas-antigas",
+        "provas": []
+      },
+      {
+        "id": "b8-hud-sem-imagem-antiga",
+        "provas": []
+      },
+      {
+        "id": "b8-falhas-herdadas",
+        "provas": []
+      }
+    ]
+  },
+  "execucoes": [],
+  "validacaoHumana": [
+    {
+      "id": "reconhecimento-500ms",
+      "situacao": "pendente do operador"
+    },
+    {
+      "id": "partida-sem-instrucoes",
+      "situacao": "pendente do operador"
+    },
+    {
+      "id": "dificuldade-e-diversao",
+      "situacao": "pendente do operador"
+    }
+  ],
+  "metasDeEsforco": [
+    {
+      "id": "rtx-600-unidades-45fps",
+      "situacao": "nao medida"
+    }
+  ],
+  "envio": {
+    "branch": "3d/reconstrucao-sertao",
+    "ultimoSha": null
+  }
+}
