@@ -11,12 +11,12 @@ import { caixaDoPredio } from '../sim/footprint';
  * tambem.
  */
 export function obrasNoArrasto(
-  estado: GameState, tiles: readonly { readonly gx: number; readonly gy: number }[], dados: GameData,
+  estado: GameState, tiles: readonly { readonly gx: number; readonly gy: number }[], dados: GameData, lado: number = LADO_DO_JOGADOR,
 ): string[] {
   const obras: string[] = [];
   for (const id of estado.predios.ordem) {
     const predio = estado.predios.porId[id];
-    if (predio === undefined || predio.estado !== 'obra' || predio.lado !== LADO_DO_JOGADOR) continue;
+    if (predio === undefined || predio.estado !== 'obra' || predio.lado !== lado) continue;
     const caixa = caixaDoPredio(predio, dados);
     if (caixa === null) continue;
     if (tiles.some((t) => t.gx >= caixa.x0 && t.gx < caixa.x1 && t.gy >= caixa.y0 && t.gy < caixa.y1)) obras.push(id);

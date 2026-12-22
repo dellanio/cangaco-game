@@ -6,7 +6,7 @@ import { GLSL_AMBIENTE } from './ambiente';
 import type { Ambiente } from './ambiente';
 import { Lote } from './lote';
 
-export const MARCA = { mancha: 0, anel: 1, lote: 2, destino: 3, seta: 4, recusa: 5, celula: 6, cal: 7, rua: 8, sulco: 9 } as const;
+export const MARCA = { mancha: 0, anel: 1, lote: 2, destino: 3, seta: 4, recusa: 5, celula: 6, cal: 7, rua: 8, sulco: 9, mira: 10, reza: 11 } as const;
 export type TipoDeMarca = keyof typeof MARCA;
 
 const VERTICE = /* glsl */`
@@ -16,7 +16,7 @@ uniform float uFracao;
 varying vec2 vLocal; varying vec2 vMeia; varying vec4 vTinta; varying float vTipo; varying vec2 vMais;
 void main() {
   // a marcacao de rua e de roca encosta na da celula vizinha: nada dela passa da borda
-  float folga = iForma.w == 0.0 ? iMais.x : iForma.w > 7.5 ? 0.0 : 0.12;
+  float folga = iForma.w == 0.0 ? iMais.x : iForma.w > 7.5 && iForma.w < 9.5 ? 0.0 : 0.12;
   vec2 q = position.xz * (iForma.xy + folga);
   float c = cos(iForma.z); float s = sin(iForma.z);
   vec2 centro = mix(iDe.xy, iDe.zw, uFracao);
@@ -44,6 +44,8 @@ float beira(int bits, float recuo, float meia) {
   float m = max(meia, w * 0.8);
   return 1.0 - smoothstep(m, m + w * 1.2, d);
 }
+/** Quanto da volta ja correu neste ponto: 0 no norte, no sentido do relogio. */
+float volta() { return fract(atan(vLocal.x, -vLocal.y) / 6.2831853 + 1.0); }
 float caixa(vec2 p, vec2 b, float r) { vec2 q = abs(p) - b + r; return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r; }
 void main() {
   int tipo = int(vTipo + 0.5);
@@ -57,6 +59,8 @@ void main() {
     float forte = traco(d, 2.4); float fora = traco(d - fwidth(d) * 2.2, 2.0);
     a = max(forte, fora * 0.75) + dentro(d) * 0.13;
     cor = mix(vTinta.rgb, vec3(0.88, 0.97, 1.0), forte);
+    // o pedaco que falta no anel e a vida que falta no homem: fica so o fio escuro
+    if (volta() < vMais.x) { cor = vec3(0.03, 0.02, 0.015); a = traco(d, 1.6) * 0.75; }
   } else if (tipo == 2 || tipo == 5) {
     float d = caixa(vLocal, vMeia, 0.06);
     float tracejado = tipo == 5 ? 1.0 : 1.0;
@@ -74,6 +78,15 @@ void main() {
     vec2 q = vLocal / vMeia;
     float d = max(abs(q.x) * 1.15 + q.y * 0.85 - 0.62, -q.y - 0.62 + abs(q.x) * 0.55) * vMeia.x;
     a = dentro(d); cor = mix(vTinta.rgb, vec3(0.05), dentro(d) * (1.0 - dentro(d + 0.035)) * 0.8);
+  } else if (tipo == 10) {
+    // a mira: so os quatro cantos do quadro
+    float d = caixa(vLocal, vMeia, 0.03); vec2 q = vMeia - abs(vLocal);
+    float canto = step(max(q.x, q.y), min(vMeia.x, vMeia.y) * 0.62);
+    a = traco(d, 4.0) * canto; cor = mix(vec3(0.05, 0.02, 0.01), vTinta.rgb, traco(d, 2.6));
+  } else if (tipo == 11) {
+    // a reza fecha a volta em torno de quem vai mudar de lado
+    float d = length(vLocal) - vMeia.x;
+    a = max(traco(d, 4.0) * step(volta(), vMais.x), traco(d, 1.4) * 0.45);
   } else if (tipo == 7) {
     // a planta riscada a cal no chao: a linha falha onde a mao falhou
     float d = abs(caixa(vLocal, vMeia, 0.02));

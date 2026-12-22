@@ -99,10 +99,10 @@ export function passosDaPartidaGuiada(dados: GameData): readonly PassoDaPartidaG
   ];
 }
 
-const doJogador = (s: GameState): Predio[] =>
+const doLado = (s: GameState, lado: number): Predio[] =>
   s.predios.ordem.flatMap((id) => {
     const p = s.predios.porId[id];
-    return p !== undefined && p.lado === LADO_DO_JOGADOR ? [p] : [];
+    return p !== undefined && p.lado === lado ? [p] : [];
   });
 
 /** A rede com a estrada planejada somada, memoizada pelas duas referencias: a tela pergunta a
@@ -117,25 +117,25 @@ function redeComPlanejadas(s: GameState): GameState['estradas'] {
 }
 
 /** A condicao vale neste estado? Pura: so le. */
-export function condicaoCumprida(condicao: CondicaoDoPasso, s: GameState, dados: GameData): boolean {
+export function condicaoCumprida(condicao: CondicaoDoPasso, s: GameState, dados: GameData, lado: number = LADO_DO_JOGADOR): boolean {
   switch (condicao.tipo) {
     case 'ligado': {
       const comRede: GameState = { ...s, estradas: redeComPlanejadas(s) };
-      return doJogador(s).some((p) => p.tipo === condicao.predio && p.estado === 'completo' && predioLigadoAoArmazem(comRede, p, dados));
+      return doLado(s, lado).some((p) => p.tipo === condicao.predio && p.estado === 'completo' && predioLigadoAoArmazem(comRede, p, dados));
     }
     case 'treino': {
       const formado = s.unidades.ordem.some((id) => {
         const u = s.unidades.porId[id];
-        return u !== undefined && u.lado === LADO_DO_JOGADOR && u.tipo === condicao.unidade;
+        return u !== undefined && u.lado === lado && u.tipo === condicao.unidade;
       });
       if (formado) return true;
-      return doJogador(s).some((p) => (s.treino[p.id] ?? []).some((i) => i.unidade === condicao.unidade));
+      return doLado(s, lado).some((p) => (s.treino[p.id] ?? []).some((i) => i.unidade === condicao.unidade));
     }
     case 'completo':
-      return doJogador(s).some((p) => p.tipo === condicao.predio && p.estado === 'completo');
+      return doLado(s, lado).some((p) => p.tipo === condicao.predio && p.estado === 'completo');
     case 'comida': {
       const tipos = new Set(predioDeComida(dados));
-      return doJogador(s).some((p) => tipos.has(p.tipo) && p.estado === 'completo');
+      return doLado(s, lado).some((p) => tipos.has(p.tipo) && p.estado === 'completo');
     }
     case 'fim':
       return false;
@@ -144,8 +144,8 @@ export function condicaoCumprida(condicao: CondicaoDoPasso, s: GameState, dados:
 
 /** O indice do passo atual: o PRIMEIRO cuja condicao ainda nao vale. Pura, e sem memoria: o que
  *  ja passou volta a pedir se o estado desfizer (o lenhador demolido pede o lenhador de novo). */
-export function passoAtual(s: GameState, dados: GameData, passos: readonly PassoDaPartidaGuiada[] = passosDaPartidaGuiada(dados)): number {
-  const i = passos.findIndex((p) => !condicaoCumprida(p.condicao, s, dados));
+export function passoAtual(s: GameState, dados: GameData, passos: readonly PassoDaPartidaGuiada[] = passosDaPartidaGuiada(dados), lado: number = LADO_DO_JOGADOR): number {
+  const i = passos.findIndex((p) => !condicaoCumprida(p.condicao, s, dados, lado));
   return i === -1 ? passos.length - 1 : i;
 }
 
@@ -199,7 +199,7 @@ export interface FaixaDePassos {
 /** Monta a faixa em `<body>` uma vez e so troca texto e `hidden` depois (o preco de recriar DOM
  *  com o jogo andando foi o BUG-B). "Pular" esconde a faixa e deixa o botao que a reabre. O dado
  *  chega de quem monta (`main.ts`): `ui/` nao le `sim/data` (guarda da F05b). */
-export function montarFaixaDePassos(dados: GameData): FaixaDePassos {
+export function montarFaixaDePassos(dados: GameData, lado: number = LADO_DO_JOGADOR): FaixaDePassos {
   const tema = temaSertao.partidaGuiada;
   const passos = passosDaPartidaGuiada(dados);
 
@@ -240,7 +240,7 @@ export function montarFaixaDePassos(dados: GameData): FaixaDePassos {
   let ultimo = -1;
   return {
     atualizar(estado) {
-      const i = passoAtual(estado, dados, passos);
+      const i = passoAtual(estado, dados, passos, lado);
       if (i === ultimo) return;
       ultimo = i;
       const t = textoDoPasso(i, passos, dados);

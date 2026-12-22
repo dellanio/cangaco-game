@@ -151,7 +151,7 @@ export function iniciarPartida(
   if (rede !== null) montarDesistir(() => { rede.desistir(); });
   const ponteDeGravacao = criarPonteDeGravacao(sessao);
   // I-TELA-JORNAL — o jornal das noticias importantes; le os eventos de cada passo
-  const jornal = montarJornal(configDoJornal as ConfigDoJornal, gameData.tempo.tickMs);
+  const jornal = montarJornal(configDoJornal as ConfigDoJornal, gameData.tempo.tickMs, window, ladoLocal);
   // H-TELA-CAMADA-DE-SOM — o som le os eventos de cada passo e toca no fim do quadro. O arquivo
   // vem do manifesto (secao `sons`) pela URL do bundler; sem arquivo, o id e silencio.
   const urlsDeSom = {
@@ -261,7 +261,7 @@ export function iniciarPartida(
       enviar(comando);
       // I-TELA-DESFAZER-RUA-E-OBRA: o arrasto do Desfazer tambem apaga as obras do jogador que ele toca
       if (comando.type === 'DemolishRoad') {
-        for (const predio of obrasNoArrasto(sessao.estado, comando.tiles, gameData)) enviar({ type: 'DemolishBuilding', predio });
+        for (const predio of obrasNoArrasto(sessao.estado, comando.tiles, gameData, ladoLocal)) enviar({ type: 'DemolishBuilding', predio });
       }
     },
     (tile) => {
@@ -361,13 +361,13 @@ export function iniciarPartida(
 
   // F22 — o aviso de predio parado. Nao tem evento nem assinatura propria: e
   // derivado do estado, entao basta ser atualizado junto dos outros.
-  const alertas = montarAlertas();
+  const alertas = montarAlertas(ladoLocal);
 
   // C-IA-03c — o contador do peacetime, no quadro do minimapa. Derivado do estado.
   const contadorDePaz = montarContadorDePaz();
 
   // C-TELA-01 — por que a ordem militar nao andou (paz, cerca da paz), sobre o mapa.
-  const avisoDeOrdem = montarAvisoDeOrdem();
+  const avisoDeOrdem = montarAvisoDeOrdem(ladoLocal);
 
   // F34 — o aviso do fim da escaramuca. Derivado do estado, como os alertas.
   // I-TELA-MENU-DA-CAMPANHA: numa fase, o aviso traz o lugar e os botoes do que vem depois. A pagina
@@ -386,7 +386,7 @@ export function iniciarPartida(
   const objetivoDaFase = montarObjetivoDaFase((s) => objetivoEmTexto(s, gameData));
 
   // I-TELA-PARTIDA-GUIADA — a faixa de passos. Derivada do estado; a sim nao sabe dela.
-  const faixaDePassos = guiada ? montarFaixaDePassos(gameData) : null;
+  const faixaDePassos = guiada ? montarFaixaDePassos(gameData, ladoLocal) : null;
 
   // UI-barra-a (docs/propostas/barra-lateral-unica.md): a barra lateral unica.
   // Ela so escreve `data-corpo` no <body> — grade, painel ou opcoes no corpo da

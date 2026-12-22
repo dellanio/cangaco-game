@@ -10,6 +10,8 @@ import { posicaoDaUnidade } from '../../sim/selectors';
 import type { Laco } from '../../laco';
 import type { Ferramenta } from '../../input/ferramenta';
 import type { Camada, Mao, Quadro, Recibo } from './nucleo/camada';
+import { ENFEITE, perfilDaPlaca } from './nucleo/perfil';
+import type { EscolhaDePerfil, Perfil } from './nucleo/perfil';
 import { resumoDaCena } from './nucleo/resumo';
 import { somarRecibo } from './sinais/recibo';
 import type { VisaoLocal } from './ponte/visao-local';
@@ -42,6 +44,8 @@ export interface OpcoesDoPalco {
   readonly predioAberto: () => string | null;
   /** Os lugares da fileira que o arrasto do botao direito esta escolhendo. */
   readonly fileira: () => Mao['fileira'];
+  /** Quem o botao direito atacaria se fosse apertado neste ponto. */
+  readonly mirar: (tile: { readonly gx: number; readonly gy: number }, ponto: PontoNoMundo) => string | null;
   readonly centro: { readonly gx: number; readonly gy: number };
 }
 
@@ -80,6 +84,10 @@ export interface Palco {
   /** So para diagnostico: o que vai para a placa agora, em marcas que se comparam entre paginas. */
   resumo(): Record<string, string>;
   readonly gpu: string;
+  readonly mira: string | null;
+  readonly perfil: Perfil;
+  /** Troca o perfil com a partida aberta: nada recarrega. */
+  usarPerfil(e: EscolhaDePerfil): void;
   descartar(): void;
 }
 
@@ -128,6 +136,10 @@ export function montarPalco(o: OpcoesDoPalco): Palco {
   let destino: Mao['destino'] = null;
   let deFoto = 0;
   let recibo: Recibo | null = null;
+  let mira: string | null = null;
+  /** De que mouse, estado, vista e tropa saiu a mira de agora: parado tudo isso, nao se pergunta de novo. */
+  let miraLida: readonly unknown[] = [];
+  let perfil: Perfil = 'alto';
 
   function posicionarCamera(nova: Vista): void {
     vista = dentroDoMapa(nova, mapa);
@@ -170,6 +182,15 @@ export function montarPalco(o: OpcoesDoPalco): Palco {
   }
   function reverPonteiro(): void {
     sobOMouse = ponteiro === null || arrastoDaCamera !== null ? null : alvo(ponteiro)?.tile ?? null;
+  }
+
+  function reverMira(tropa: readonly string[]): void {
+    const chave = [ponteiro, estado, vista, tropa.length, tropa[0], o.ferramenta.modo, arrastoDaCamera];
+    if (chave.every((x, i) => x === miraLida[i])) return;
+    miraLida = chave;
+    const a = ponteiro === null || estado === null || tropa.length === 0 || arrastoDaCamera !== null || o.ferramenta.modo !== 'nenhum' ? null : alvo(ponteiro);
+    mira = a === null ? null : o.mirar(a.tile, a.ponto);
+    canvas.style.cursor = mira === null ? '' : 'crosshair';
   }
 
   const controle = new AbortController();
@@ -262,9 +283,11 @@ export function montarPalco(o: OpcoesDoPalco): Palco {
       posicionarCamera({ ...vista, x: vista.x + andar.dx * fator, z: vista.z + andar.dy * fator });
       reverPonteiro();
     }
+    const tropa = o.visao.filtrarUnidades(o.tropa());
+    reverMira(tropa);
     const mao: Mao = {
       ferramenta: o.ferramenta, trecho: o.entrada.trecho(), caixa: o.entrada.caixa(), celula: sobOMouse,
-      tropa: o.visao.filtrarUnidades(o.tropa()), predioAberto: o.predioAberto(), destino, fileira: o.fileira(), recibo,
+      tropa, predioAberto: o.predioAberto(), destino, fileira: o.fileira(), recibo, mira,
     };
     desenharCaixa(mao.caixa);
     const q: Quadro = {
@@ -294,6 +317,7 @@ export function montarPalco(o: OpcoesDoPalco): Palco {
 
   const contexto = renderer.getContext();
   const info = contexto.getExtension('WEBGL_debug_renderer_info');
+  const gpu = info === null ? 'desconhecida' : String(contexto.getParameter(info.UNMASKED_RENDERER_WEBGL));
   const palco: Palco = {
     atualizar(novo) {
       const antes = estado;
@@ -305,6 +329,8 @@ export function montarPalco(o: OpcoesDoPalco): Palco {
       estado = null;
       destino = null;
       recibo = null;
+      mira = null;
+      miraLida = [];
       aviso.apagar();
       largarPonteiro();
       o.visao.reiniciar();
@@ -366,7 +392,15 @@ export function montarPalco(o: OpcoesDoPalco): Palco {
     celulaNaTela(x, y) { return alvo({ clientX: x, clientY: y })?.tile ?? null; },
     mundo,
     medidas,
-    gpu: info === null ? 'desconhecida' : String(contexto.getParameter(info.UNMASKED_RENDERER_WEBGL)),
+    gpu,
+    get mira() { return mira; },
+    get perfil() { return perfil; },
+    usarPerfil(e) {
+      perfil = e === 'automatico' ? perfilDaPlaca(gpu) : e;
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, ENFEITE[perfil].densidade));
+      mundo.enfeitar(ENFEITE[perfil]);
+      medir();
+    },
     descartar() {
       descartado = true;
       cancelAnimationFrame(quadroPedido);

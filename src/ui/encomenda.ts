@@ -43,12 +43,12 @@ export function semEncomenda(encomenda: NonNullable<PainelDoPredio['encomenda']>
  * o jogador nao tem de saber.
  */
 export function textoDaEncomendaCumprida(
-  estado: GameState, rotulo: string, nomeDoTipo: (tipo: string) => string,
+  estado: GameState, rotulo: string, nomeDoTipo: (tipo: string) => string, lado: number = LADO_DO_JOGADOR,
 ): string | null {
   for (const e of estado.events) {
     if (e.type !== 'production-order-completed') continue;
     const predio = estado.predios.porId[e.predio];
-    if (predio === undefined || predio.lado !== LADO_DO_JOGADOR) continue;
+    if (predio === undefined || predio.lado !== lado) continue;
     return rotulo.replace('{predio}', nomeDoTipo(predio.tipo));
   }
   return null;

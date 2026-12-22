@@ -16,6 +16,7 @@
  * (`render/tocador-de-som.ts`). O teste roda em Node.
  */
 import { LADO_DO_JOGADOR } from '../sim/state';
+import { resultadoDaPartida } from '../sim/partida';
 import type { GameEvent, GameState } from '../sim/state';
 import type { GameData } from '../sim/data/types';
 import { ehVisivel, predioNaVista, visaoDe } from '../sim/nevoa';
@@ -70,6 +71,15 @@ export function idDoSom(evento: GameEvent, tabela: TabelaDeSom): string | null {
   if (typeof linha === 'string') return linha;
   const valor = (evento as unknown as Record<string, unknown>)[linha.campo];
   return linha.por[String(valor)] ?? null;
+}
+
+/** K-TELA-LADO-LOCAL — o evento como quem ouve o entende: a tabela chama de 0 o lado da pagina, e o fim da partida e o do lado dela. */
+function paraQuemOuve(e: GameEvent, estado: GameState, lado: number): GameEvent {
+  if (e.type === 'troop-hungry') return { ...e, lado: e.lado === lado ? LADO_DO_JOGADOR : -1 };
+  if (e.type === 'match-ended' && lado !== estado.ladosHumanos[0] && estado.ladosHumanos.includes(lado)) {
+    return { ...e, fim: resultadoDaPartida(estado, lado) === 'perdeu' ? 'derrota' : 'vitoria' };
+  }
+  return e;
 }
 
 /** Onde o evento acontece: uma unidade, um predio ou um tile. `null` = sem lugar (toca sempre). */
@@ -139,7 +149,7 @@ export function pedidosDoTick(
 ): PedidoDeSom[] {
   const pedidos: PedidoDeSom[] = [];
   for (const e of depois.events) {
-    const id = idDoSom(e, tabela);
+    const id = idDoSom(paraQuemOuve(e, depois, lado), tabela);
     if (id === null) continue;
     if (e.type === 'command-rejected' && comandosDoJogador === 0) continue;
     const lugar = lugarDoEvento(e);

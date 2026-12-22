@@ -58,7 +58,7 @@ export function abrirTela(lado: number, x: number, z: number, pxPorCelula = 44):
       const q: Quadro = {
         agoraMs, deltaMs: 100, deltaDoJogoMs: 100, fracao: 1, camera: new OrthographicCamera(),
         vista: { x, z, pxPorCelula, inclinacao: 52, largura: 1920, altura: 1080 },
-        mao: { ferramenta: criarFerramenta(), celula: null, trecho: null, caixa: null, tropa: [], predioAberto: null, destino: null, fileira: null, recibo: null, ...mao },
+        mao: { ferramenta: criarFerramenta(), celula: null, trecho: null, caixa: null, tropa: [], predioAberto: null, destino: null, fileira: null, recibo: null, mira: null, ...mao },
       };
       mundo.desenhar(q);
     },

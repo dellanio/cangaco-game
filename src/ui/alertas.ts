@@ -45,7 +45,8 @@ export function causasNaFaixa(
 
 /** Monta as linhas uma vez em `#alertas` e devolve `{ atualizar }`, que so
  *  reescreve contagem e visibilidade — nunca recria o DOM, como o HUD. */
-export function montarAlertas(): Alertas {
+/** `lado`: de quem e a pagina (K-TELA-LADO-LOCAL). */
+export function montarAlertas(lado: number = LADO_DO_JOGADOR): Alertas {
   const raiz = document.getElementById('alertas');
   if (!raiz) throw new Error('alertas: #alertas nao existe no index.html');
 
@@ -99,11 +100,11 @@ export function montarAlertas(): Alertas {
 
   return {
     atualizar(estado) {
-      const alertas = alertasDoEstado(estado);
+      const alertas = alertasDoEstado(estado, undefined, lado);
       const contagens = Object.fromEntries(
         CAUSAS_DE_ALERTA.map((c) => [c, alertas.filter((a) => a.causa === c).length]),
       ) as Record<CausaDeAlerta, number>;
-      const comFome = tropaComFome(estado, LADO_DO_JOGADOR);
+      const comFome = tropaComFome(estado, lado);
       const { visiveis, sobram } = causasNaFaixa(contagens, comFome);
       tropa.hidden = comFome === 0;
       if (contagemDaTropa.textContent !== String(comFome)) contagemDaTropa.textContent = String(comFome);

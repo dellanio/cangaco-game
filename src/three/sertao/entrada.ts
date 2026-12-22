@@ -14,6 +14,9 @@ import { ID_DO_MAPA_EM_REDE } from '../../sim/cenario';
 import { dadosDaFase } from '../../sim/fase';
 import { lerProgresso, resumoDasFases } from '../../campanha';
 import { montarCarregamento } from '../../ui/carregamento';
+import { criarPerfilVivo } from './nucleo/perfil';
+import type { PerfilVivo } from './nucleo/perfil';
+import { montarQualidade } from './interface/qualidade';
 import type { Acervo } from './acervo';
 import type { Ajuda } from '../../ui/ajuda';
 import { montarOpcoesDeSom } from '../../ui/opcoes-de-som';
@@ -43,16 +46,19 @@ function gavetaDoNavegador(): Gaveta | null {
 
 /** H-TELA-OPCOES-E-VOLUME — o volume do jogador e a caixa que o muda, uma vez por pagina: o menu
  *  e o jogo usam os mesmos. */
-let som: { readonly preferencias: PreferenciasVivas; readonly opcoes: OpcoesDeSom; readonly dicas: DicasVivas } | null = null;
-function somDaPagina(): { readonly preferencias: PreferenciasVivas; readonly opcoes: OpcoesDeSom; readonly dicas: DicasVivas } {
+interface Preferencias { readonly preferencias: PreferenciasVivas; readonly opcoes: OpcoesDeSom; readonly dicas: DicasVivas; readonly perfil: PerfilVivo }
+let som: Preferencias | null = null;
+function somDaPagina(): Preferencias {
   if (som !== null) return som;
   const preferencias = criarPreferenciasVivas(gavetaDoNavegador(), tabelaDeSom.volumePadrao as VolumePadrao);
   // I-TELA-DICAS-NA-PRIMEIRA-VEZ: a chave das dicas mora na mesma caixa de Opcoes
   const dicas = criarDicasVivas(gavetaDoNavegador());
+  const perfil = criarPerfilVivo(gavetaDoNavegador());
   som = {
     preferencias,
     dicas,
-    opcoes: montarOpcoesDeSom(preferencias.atual, (p) => { preferencias.mudar(p); }, { ligadas: dicas.atual.ligadas, aoMudar: (l) => { dicas.ligar(l); } }, () => preferencias.atual),
+    perfil,
+    opcoes: montarOpcoesDeSom(preferencias.atual, (p) => { preferencias.mudar(p); }, { ligadas: dicas.atual.ligadas, aoMudar: (l) => { dicas.ligar(l); } }, () => preferencias.atual, [montarQualidade(perfil)]),
   };
   return som;
 }
@@ -91,9 +97,9 @@ async function jogar(escolha: EscolhaDaPartida, ajuda: Ajuda | null): Promise<vo
   // E-ENTREGA-BUILD: a tela de carregamento nasce antes de o `main.ts` (e o Phaser) chegar
   const carregamento = montarCarregamento();
   const [modulo, acervo] = await Promise.all([import('./partida'), abrirAcervo()]);
-  const { preferencias, opcoes, dicas } = somDaPagina();
+  const { preferencias, opcoes, dicas, perfil } = somDaPagina();
   opcoes.fechar();
-  modulo.iniciarPartida({ acervo, estadoInicial: estado, ajuda, carregamento, preferenciasDeSom: preferencias, opcoesDeSom: opcoes, guiada: escolha.modo === 'guiada', dicas, desfecho: desfecho !== null });
+  modulo.iniciarPartida({ acervo, estadoInicial: estado, ajuda, carregamento, preferenciasDeSom: preferencias, opcoesDeSom: opcoes, guiada: escolha.modo === 'guiada', dicas, perfil, desfecho: desfecho !== null });
 }
 
 /** J-TELA-SALA-POR-LINK — o nome do jogador, lembrado entre as visitas. */
@@ -148,9 +154,9 @@ async function jogarEmSala(entrada: Extract<DaSalaParaCliente, { t: 'inicio' | '
   if (entrada.t === 'retomar') await partida.alcancar();
   const carregamento = montarCarregamento();
   const [modulo, acervo] = await Promise.all([import('./partida'), abrirAcervo()]);
-  const { preferencias, opcoes, dicas } = somDaPagina();
+  const { preferencias, opcoes, dicas, perfil } = somDaPagina();
   opcoes.fechar();
-  modulo.iniciarPartida({ acervo, estadoInicial: partida.estadoInicial, ajuda, carregamento, preferenciasDeSom: preferencias, opcoesDeSom: opcoes, dicas, rede: partida });
+  modulo.iniciarPartida({ acervo, estadoInicial: partida.estadoInicial, ajuda, carregamento, preferenciasDeSom: preferencias, opcoesDeSom: opcoes, dicas, perfil, rede: partida });
 }
 
 function situacaoDoSave(): SituacaoDoSave {

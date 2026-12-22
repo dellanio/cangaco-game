@@ -26,10 +26,14 @@ export interface Corpo {
   outro: Clipe; outraFase0: number; outraFase1: number; outroRitmo: number;
   peso0: number; peso1: number;
   mostra: number; afundou: number; clarao: number;
+  /** Quanto o corpo sai do lugar para escapar de um golpe, em celulas, no comeco e no fim do passo. So desenho. */
+  dx0: number; dz0: number; dx1: number; dz1: number;
   carga: string | null;
   recarga: number | null;
   /** Passos desde o ultimo golpe dado, e desde o ultimo levado. */
   desdeOGolpe: number; desdeAPancada: number;
+  /** Passos desde que um golpe passou por ele sem pegar, e para que lado ele fugiu (1 ou -1). */
+  desdeOSusto: number; fuga: number;
 }
 
 export function acasoDe(id: string): number {
@@ -56,7 +60,7 @@ export function nascer(id: string, tipo: string, lado: number, familia: 'pe' | '
     id, tipo, lado, familia, jeito, acaso, tamanho: 0.96 + 0.09 * ((acaso * 17) % 1), r: 1, g: 1, b: 1,
     x0: g.x, z0: g.z, g0: giro, x1: g.x, z1: g.z, g1: giro,
     clipe, nome, fase0: acaso, fase1: acaso, outro: clipe, outraFase0: 0, outraFase1: 0, outroRitmo: 0, peso0: 1, peso1: 1,
-    mostra: 0, afundou: 0, clarao: 0, carga: g.carga, recarga: null, desdeOGolpe: 999, desdeAPancada: 999,
+    mostra: 0, afundou: 0, clarao: 0, dx0: 0, dz0: 0, dx1: 0, dz1: 0, carga: g.carga, recarga: null, desdeOGolpe: 999, desdeAPancada: 999, desdeOSusto: 999, fuga: 1,
   };
 }
 
@@ -69,6 +73,9 @@ export function faseDoGolpe(clipe: Clipe, recarga: number, desde: number, tickHz
   return depois < 1 ? depois : null;
 }
 
+/** Quanto o corpo se afasta nos passos depois de um golpe que nao pegou: sai num passo e volta em tres. */
+const ESQUIVA = [0.15, 0.11, 0.05, 0] as const;
+
 function trocar(c: Corpo, nome: string, clipe: Clipe, fase0: number, fase1: number): void {
   if (nome === c.nome) { c.fase0 = fase0; c.fase1 = fase1; return; }
   c.outro = c.clipe; c.outraFase0 = c.fase1; c.outroRitmo = c.fase1 - c.fase0; c.outraFase1 = c.fase1 + c.outroRitmo;
@@ -76,8 +83,8 @@ function trocar(c: Corpo, nome: string, clipe: Clipe, fase0: number, fase1: numb
   c.peso0 = 0; c.peso1 = 1 / PASSOS_DA_TROCA;
 }
 
-/** Um passo da simulacao. `apanhou`: levou golpe agora. */
-export function andar(c: Corpo, g: Gesto, clipes: Clipes, tickHz: number, apanhou: boolean): void {
+/** Um passo da simulacao. `apanhou`: levou golpe agora. `escapou`: um golpe passou por ele agora. */
+export function andar(c: Corpo, g: Gesto, clipes: Clipes, tickHz: number, apanhou: boolean, escapou = false): void {
   // o passo anterior acabou: o fim dele e o comeco deste
   c.x0 = c.x1; c.z0 = c.z1; c.g0 = c.g1; c.fase0 = c.fase1; c.outraFase0 = c.outraFase1; c.outraFase1 += c.outroRitmo;
   c.peso0 = c.peso1; c.peso1 = Math.min(1, c.peso1 + 1 / PASSOS_DA_TROCA);
@@ -103,6 +110,9 @@ export function andar(c: Corpo, g: Gesto, clipes: Clipes, tickHz: number, apanho
   c.recarga = g.recarga;
   c.desdeAPancada = apanhou ? 0 : c.desdeAPancada + 1;
   c.clarao = Math.max(0, 1 - c.desdeAPancada / 3);
+  if (escapou) { c.desdeOSusto = 0; c.fuga = -c.fuga; } else c.desdeOSusto += 1;
+  const fora = (ESQUIVA[c.desdeOSusto] ?? 0) * c.fuga;
+  c.dx0 = c.dx1; c.dz0 = c.dz1; c.dx1 = Math.cos(c.g1) * fora; c.dz1 = -Math.sin(c.g1) * fora;
   c.carga = g.carga;
 
   if (g.clipe !== null && !move) {
@@ -142,10 +152,20 @@ function parar(c: Corpo, clipes: Clipes, tickHz: number): void {
 /** Os passos que o corpo fica no chao antes de a terra o levar, e os que ela leva. */
 export const NO_CHAO = { fica: 110, afunda: 30 } as const;
 
+/** Quanto quem cai ainda gira para dar as costas ao chao do lado contrario do golpe, em radianos. */
+const GIRO_DA_QUEDA = 0.9;
+/** O golpe veio no rumo (dx, dz): o corpo se vira para quem bateu, e cai de costas para longe dele. Cada um um pouco diferente. */
+export function virarParaCair(c: Corpo, dx: number, dz: number): void {
+  if (dx === 0 && dz === 0) return;
+  let falta = (Math.atan2(-dx, -dz) - c.g1) % (Math.PI * 2);
+  if (falta > Math.PI) falta -= Math.PI * 2; else if (falta < -Math.PI) falta += Math.PI * 2;
+  c.g1 += Math.max(-GIRO_DA_QUEDA, Math.min(GIRO_DA_QUEDA, falta)) + (((c.acaso * 41) % 1) - 0.5) * 0.7;
+}
+
 /** Vira corpo caido. `idade` em passos desde a queda; devolve `false` quando acabou. */
 export function cair(c: Corpo, clipes: Clipes, tickHz: number, idade: number): boolean {
   if (idade > NO_CHAO.fica + NO_CHAO.afunda) return false;
-  c.x0 = c.x1; c.z0 = c.z1; c.g0 = c.g1;
+  c.x0 = c.x1; c.z0 = c.z1; c.g0 = c.g1; c.dx0 = c.dx1; c.dz0 = c.dz1; c.dx1 = 0; c.dz1 = 0;
   c.peso0 = c.peso1; c.peso1 = Math.min(1, c.peso1 + 1 / PASSOS_DA_TROCA);
   c.outraFase0 = c.outraFase1;
   const { nome, clipe } = clipeDe(clipes, c.jeito, 'cair');

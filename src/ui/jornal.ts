@@ -38,13 +38,13 @@ function preencher(modelo: string, evento: GameEvent): string {
  *  Regra pura. */
 export function noticiasDosEventos(
   eventos: readonly GameEvent[], tick: number, config: ConfigDoJornal,
-  textos: Readonly<Record<string, TextoDaNoticia>>,
+  textos: Readonly<Record<string, TextoDaNoticia>>, lado: number = LADO_DO_JOGADOR,
 ): Noticia[] {
   const noticias: Noticia[] = [];
   for (const e of eventos) {
     const chave = config.eventos[e.type];
     if (chave === undefined) continue;
-    if ('lado' in e && e.lado !== LADO_DO_JOGADOR) continue;
+    if ('lado' in e && e.lado !== lado) continue;
     // I-TELA-CLIMA-VISUAL: a noticia da estacao e uma por estacao (`estacao:seca`)
     const chaveDaNoticia = 'estacao' in e ? `${chave}:${e.estacao}` : chave;
     const t = textos[chaveDaNoticia];
@@ -74,14 +74,14 @@ export const MEMORIA_VAZIA: MemoriaDosVagos = { desde: {}, avisados: [] };
  * reservado ou demolido, sai da memoria (vago de novo conta do zero). Pura.
  */
 export function prediosSemTrabalhador(
-  estado: GameState, memoria: MemoriaDosVagos, limiteTicks: number,
+  estado: GameState, memoria: MemoriaDosVagos, limiteTicks: number, lado: number = LADO_DO_JOGADOR,
 ): { readonly memoria: MemoriaDosVagos; readonly novos: readonly string[] } {
   const desde: Record<string, number> = {};
   const avisados: string[] = [];
   const novos: string[] = [];
   for (const id of estado.predios.ordem) {
     const p = estado.predios.porId[id];
-    if (p === undefined || p.lado !== LADO_DO_JOGADOR || !ehPredioOcupavel(p) || vagaDeOcupacao(estado, id) <= 0) continue;
+    if (p === undefined || p.lado !== lado || !ehPredioOcupavel(p) || vagaDeOcupacao(estado, id) <= 0) continue;
     const inicio = memoria.desde[id] ?? estado.tick;
     desde[id] = inicio;
     if (memoria.avisados.includes(id)) avisados.push(id);
@@ -127,7 +127,7 @@ export interface Jornal {
 }
 
 /** Monta o icone (`#jornal-icone`) e a folha (`#jornal`), escondidos ate a primeira noticia. */
-export function montarJornal(config: ConfigDoJornal, tickMs: number, janela: Window = window): Jornal {
+export function montarJornal(config: ConfigDoJornal, tickMs: number, janela: Window = window, lado: number = LADO_DO_JOGADOR): Jornal {
   const documento = janela.document;
   const icone = documento.getElementById('jornal-icone');
   const folha = documento.getElementById('jornal');
@@ -191,9 +191,9 @@ export function montarJornal(config: ConfigDoJornal, tickMs: number, janela: Win
   const api: Jornal = {
     get aberto() { return aberto; },
     aoPasso(estado) {
-      const novas = noticiasDosEventos(estado.events, estado.tick, config, textos);
+      const novas = noticiasDosEventos(estado.events, estado.tick, config, textos, lado);
       // I-TELA-JORNAL-PREDIO-SEM-TRABALHADOR
-      const r = prediosSemTrabalhador(estado, vagos, limiteVago);
+      const r = prediosSemTrabalhador(estado, vagos, limiteVago, lado);
       vagos = r.memoria;
       const textoDoVago = textos['predioSemTrabalhador'];
       if (textoDoVago !== undefined) {
