@@ -77,8 +77,9 @@ async function jogar(escolha: EscolhaDaPartida, ajuda: Ajuda | null): Promise<vo
   let estado = partida.ok ? partida.estado : estadoNovo({ modo: 'livre' });
   // a cena de prova do piloto: regras e comandos de verdade, montada so quando a URL pede
   const busca = new URLSearchParams(location.search);
-  // `?recorte&semente=N`: a segunda situacao de controle das rodadas de arte usa outro sorteio
-  if (busca.has('recorte')) estado = (await import('./recorte')).criarRecorte(Number(busca.get('semente') ?? gameData.economia.estadoInicial.semente));
+  // `?recorte&semente=N`: a segunda situacao de controle das rodadas de arte usa outro sorteio. `&lado=1`: a cena pelos olhos do outro bando
+  const ladoDaProva = busca.has('recorte') && busca.get('lado') === '1' ? 1 : 0;
+  if (busca.has('recorte')) estado = (await import('./recorte')).criarRecorte(Number(busca.get('semente') ?? gameData.economia.estadoInicial.semente), ladoDaProva);
   // I-TELA-MENU-DA-CAMPANHA: a partida de campanha (nova ou carregada) troca o mapa da pagina ANTES
   // do `main.ts`, para o render e a UI ja nascerem lendo o da fase
   if (estado.fase !== undefined) usarDadosDaFase(estado.fase.id, dadosDaFase(estado.fase.id));
@@ -87,7 +88,7 @@ async function jogar(escolha: EscolhaDaPartida, ajuda: Ajuda | null): Promise<vo
   const [modulo, acervo] = await Promise.all([import('./partida'), abrirAcervo()]);
   const { preferencias, opcoes, dicas } = somDaPagina();
   opcoes.fechar();
-  modulo.iniciarPartida({ acervo, estadoInicial: estado, ajuda, carregamento, preferenciasDeSom: preferencias, opcoesDeSom: opcoes, guiada: escolha.modo === 'guiada', dicas });
+  modulo.iniciarPartida({ acervo, estadoInicial: estado, ajuda, carregamento, preferenciasDeSom: preferencias, opcoesDeSom: opcoes, guiada: escolha.modo === 'guiada', dicas, ladoLocal: ladoDaProva });
 }
 
 /** J-TELA-SALA-POR-LINK — o nome do jogador, lembrado entre as visitas. */

@@ -105,6 +105,8 @@ export interface OpcoesDaPartida {
   readonly dicas?: DicasVivas | null;
   /** A partida de uma sala: a sessao em rede e o lado desta maquina. Ausente = um jogador. */
   readonly rede?: PartidaDaSala | null;
+  /** O lado de quem joga fora de uma sala. So a cena de prova (`?recorte&lado=1`) muda. */
+  readonly ladoLocal?: number;
 }
 
 export function iniciarPartida(o: OpcoesDaPartida): void {
@@ -112,7 +114,7 @@ export function iniciarPartida(o: OpcoesDaPartida): void {
   const rede = o.rede ?? null;
   const opcoesDeSom = o.opcoesDeSom ?? null;
   const preferenciasDeSom = o.preferenciasDeSom ?? null;
-  const ladoLocal = rede?.ladoLocal ?? LADO_DO_JOGADOR;
+  const ladoLocal = rede?.ladoLocal ?? o.ladoLocal ?? LADO_DO_JOGADOR;
   const visao = criarVisaoLocal(ladoLocal);
   const origem = rede?.sessao ?? criarSessao(estadoInicial, { ladoLocal, gravador: criarGravador(estadoInicial), novoGravador: (e) => criarGravador(e) });
 
@@ -132,7 +134,6 @@ export function iniciarPartida(o: OpcoesDaPartida): void {
       selecaoMilitar.limpar();
       som.reiniciar();
       pedidos.reiniciar();
-      comandosDoJogador = 0;
       origem.substituir(estado);
     },
   };
@@ -140,7 +141,7 @@ export function iniciarPartida(o: OpcoesDaPartida): void {
   const avisoDeEspera = rede === null ? null : montarAvisoDeEspera();
   if (rede !== null) montarDesistir(() => { rede.desistir(); });
   const ponteDeGravacao = criarPonteDeGravacao(sessao);
-  const jornal = montarJornal(configDoJornal as ConfigDoJornal, gameData.tempo.tickMs);
+  const jornal = montarJornal(configDoJornal as ConfigDoJornal, gameData.tempo.tickMs, window, ladoLocal);
   const som = montarSom(preferenciasDeSom, visao);
   const abaDeOpcoes = document.getElementById('opcoes');
   const player = abaDeOpcoes === null || preferenciasDeSom === null ? null : montarPlayerDaTrilha(abaDeOpcoes, {
@@ -149,12 +150,9 @@ export function iniciarPartida(o: OpcoesDaPartida): void {
     alternarPausa: () => { som.fundo.alternarPausaDaTrilha(); },
   }, preferenciasDeSom);
 
-  // A conta diz ao som que a recusa do proximo passo e deste jogador.
-  let comandosDoJogador = 0;
-  const pedidos = criarPedidos();
+  const pedidos = criarPedidos(rede === null ? 1 : undefined);
   function enviar(comando: Command): void {
     sessao.enviar(comando);
-    comandosDoJogador += 1;
     pedidos.pedir(comando, sessao.estado.tick);
     const recibo = reciboDoComando(sessao.estado, visao, comando);
     if (recibo !== null) palco.confirmar(recibo);
@@ -170,12 +168,10 @@ export function iniciarPartida(o: OpcoesDaPartida): void {
 
   const laco = criarLaco({
     passo: () => {
-      const doJogador = comandosDoJogador;
-      comandosDoJogador = 0;
       const antes = sessao.estado;
       const depois = sessao.passo();
       if (rede !== null) { rede.aoPasso(antes, depois, performance.now()); avisoDeEspera?.atualizar(rede.aviso(performance.now())); }
-      som.eventos.aoPasso(depois, doJogador);
+      som.eventos.aoPasso(depois, depois.events.some((e) => pedidos.minha(e, depois.tick)) ? 1 : 0);
       jornal.aoPasso(depois);
       som.fundo.aoPasso(depois, antes);
     },
@@ -204,7 +200,7 @@ export function iniciarPartida(o: OpcoesDaPartida): void {
     enviar(comando);
     // o arrasto do Desfazer tambem apaga as obras do jogador que ele toca
     if (comando.type === 'DemolishRoad') {
-      for (const predio of obrasNoArrasto(sessao.estado, comando.tiles, gameData)) enviar({ type: 'DemolishBuilding', predio });
+      for (const predio of obrasNoArrasto(sessao.estado, comando.tiles, gameData, ladoLocal)) enviar({ type: 'DemolishBuilding', predio });
     }
   }, abrirPredioEm, {
     aoClicarVazio(tile, ponto, somar) {
@@ -259,9 +255,9 @@ export function iniciarPartida(o: OpcoesDaPartida): void {
   const barraDaTropa = montarBarraDaTropa(selecaoMilitar, soldadosDoJogador, gameData, retratosDaTropa);
   // predio e tropa nao ficam escolhidos ao mesmo tempo
   selecao.aoMudar(() => { if (selecao.predio !== null) selecaoMilitar.limpar(); });
-  const alertas = montarAlertas();
+  const alertas = montarAlertas(ladoLocal);
   const contadorDePaz = montarContadorDePaz();
-  const avisoDeOrdem = montarAvisoDeOrdem();
+  const avisoDeOrdem = montarAvisoDeOrdem(ladoLocal, pedidos.minha);
 
   const irPara = (busca: string): void => { window.location.assign(`${window.location.pathname}${busca}`); };
   const fase = estadoInicial.fase === undefined ? null : resumoDasFases().find((f) => f.id === estadoInicial.fase?.id) ?? null;
@@ -274,7 +270,7 @@ export function iniciarPartida(o: OpcoesDaPartida): void {
     },
   );
   const objetivoDaFase = montarObjetivoDaFase((s) => objetivoEmTexto(s, gameData));
-  const faixaDePassos = o.guiada === true ? montarFaixaDePassos(gameData) : null;
+  const faixaDePassos = o.guiada === true ? montarFaixaDePassos(gameData, ladoLocal) : null;
   montarBarra(selecao, () => { ajuda.abrir(); }, selecaoMilitar);
 
   const navegacao = ligarNavegacao(window, configDoMapa.camera);
@@ -304,7 +300,7 @@ export function iniciarPartida(o: OpcoesDaPartida): void {
     if (selecao.predio !== null && (!visao.predio(selecao.predio) || predioClicavel(s, selecao.predio, ladoLocal) === null)) selecao.selecionar(null);
     for (const parte of [minimapa, hud, barraRapida, relogioDoSol, estatisticas, distribuicao, menu, painel, painelGrupo, barraDaTropa, alertas, contadorDePaz, avisoDeOrdem]) parte.atualizar(s);
     // destino que ninguem vai alcancar nao fica marcado
-    if (recusaDaPaz(s.events) !== null) palco.apagarDestino();
+    if (recusaDaPaz(s.events.filter((e) => pedidos.minha(e, s.tick))) !== null) palco.apagarDestino();
     fimDePartida.atualizar(s);
     objetivoDaFase.atualizar(s);
     if (s.fase !== undefined && s.partida?.fim === 'vitoria') gravarVitoria(gavetaDoNavegador(), s.fase.numero);

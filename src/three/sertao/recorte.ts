@@ -5,7 +5,7 @@ import { condicaoCheiaDoTipo } from '../../sim/condicao';
 import { gameData } from '../../sim/data';
 import { chaveDeTile } from '../../sim/estradas';
 import { descobertoInicial } from '../../sim/nevoa';
-import { completarObra, createInitialState, ID_DO_ARMAZEM } from '../../sim/state';
+import { comDonoDoTile, completarObra, createInitialState, ID_DO_ARMAZEM } from '../../sim/state';
 import { step } from '../../sim/tick';
 import type { GameState, Predio, PredioCompleto, Unidade } from '../../sim/state';
 
@@ -41,15 +41,17 @@ const CIVIS: readonly (readonly [string, number, number])[] = [
   ['farmer', 25, 34], ['baker', 35, 35], ['baker', 39, 32], ['carpenter', 40, 34],
 ];
 
-export function criarRecorte(semente: number): GameState {
+/** `meu` e o lado de quem olha: com 1, a mesma cena com os dois bandos trocados, para provar a tela do outro jogador. */
+export function criarRecorte(semente: number, meu: 0 | 1 = 0): GameState {
   const dados = gameData;
   const base = createInitialState(semente, dados);
+  const outro = 1 - meu;
   let n = base.proximoId;
   const novo = (letra: string): string => { n += 1; return `${letra}${String(n)}`; };
   const predios: Predio[] = PREDIOS.map((p) => {
     const def = dados.predios.find((d) => d.id === p.tipo);
     if (def === undefined) throw new Error(`recorte: '${p.tipo}' nao esta em data/buildings.json`);
-    const pronto: PredioCompleto = completarObra({ id: novo('p'), lado: 0, tipo: p.tipo, ...naVila(p.gx, p.gy), estado: 'obra', hp: def.hp, obra: { faltam: {}, nivelamento: 0 } }, dados);
+    const pronto: PredioCompleto = completarObra({ id: novo('p'), lado: meu, tipo: p.tipo, ...naVila(p.gx, p.gy), estado: 'obra', hp: def.hp, obra: { faltam: {}, nivelamento: 0 } }, dados);
     return { ...pronto, estoque: { ...pronto.estoque, entrada: { ...pronto.estoque.entrada, ...p.entrada }, saida: { ...pronto.estoque.saida, ...p.saida } } };
   });
   const estradas: Record<string, true> = {};
@@ -66,17 +68,17 @@ export function criarRecorte(semente: number): GameState {
   const nascer = (lado: number, tipo: string, gx: number, gy: number, direcao?: number): void => {
     unidades.push({ id: novo('u'), lado, tipo, ...naVila(gx, gy), fsm: 'ocioso', fsmData: {}, condicao: condicaoCheiaDoTipo(tipo, dados), ...(direcao === undefined ? {} : { direcao }) });
   };
-  for (const [tipo, gx, gy] of CIVIS) nascer(0, tipo, gx, gy);
-  for (let i = 0; i < 6; i += 1) { nascer(0, 'militia', 33 + i, 39, 4); nascer(0, 'bowman', 33 + i, 38, 4); }
-  nascer(0, 'knight', 41, 38, 4);
-  for (let i = 0; i < 5; i += 1) nascer(1, 'militia', 58 + i, 44, 0);
+  for (const [tipo, gx, gy] of CIVIS) nascer(meu, tipo, gx, gy);
+  for (let i = 0; i < 6; i += 1) { nascer(meu, 'militia', 33 + i, 39, 4); nascer(meu, 'bowman', 33 + i, 38, 4); }
+  nascer(meu, 'knight', 41, 38, 4);
+  for (let i = 0; i < 5; i += 1) nascer(outro, 'militia', 58 + i, 44, 0);
   const estado: GameState = {
-    ...base, estradas, recursos, proximoId: n + 1,
+    ...comDonoDoTile(base, [...Object.keys(estradas), ...ROCADO.map(([gx, gy]) => chaveDeTile(naVila(gx, gy)))], meu), estradas, recursos, proximoId: n + 1, ladosHumanos: [meu],
     predios: { porId: Object.fromEntries(predios.map((p) => [p.id, p])), ordem: predios.map((p) => p.id) },
     unidades: { porId: Object.fromEntries(unidades.map((u) => [u.id, u])), ordem: unidades.map((u) => u.id) },
     // a serraria da obra pede a casa do lenhador; so o historico da sessao de prova muda, nao a regra
     tiposJaConstruidos: [...new Set(['schoolhouse', 'woodcutters', ...predios.filter((p) => p.estado === 'completo').map((p) => p.tipo)])],
   };
   // a obra entra pela porta de todo mundo: o comando de planta, no primeiro passo
-  return step({ ...estado, descoberto: descobertoInicial(estado, dados) }, [{ type: 'PlaceBlueprint', buildingId: OBRA.tipo, ...naVila(OBRA.gx, OBRA.gy), lado: 0 }], dados);
+  return step({ ...estado, descoberto: descobertoInicial(estado, dados) }, [{ type: 'PlaceBlueprint', buildingId: OBRA.tipo, ...naVila(OBRA.gx, OBRA.gy), lado: meu }], dados);
 }
