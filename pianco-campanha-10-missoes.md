@@ -15,7 +15,7 @@
 
 Os dois bandos vêm do mesmo tronco.
 
-**Dona Josefa** herdou a Fazenda Olho d'Água, no pé da serra em
+**Dona Esperança** herdou a Fazenda Olho d'Água, no pé da serra em
 Piancó, com a única cacimba da região que não seca em ano ruim. Teve dois
 filhos. O mais velho, **Antônio**, desceu para o litoral moço, casou-se
 com a filha de um comerciante do porto e nunca mais voltou ao sertão — de
