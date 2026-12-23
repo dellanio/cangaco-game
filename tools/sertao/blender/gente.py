@@ -315,6 +315,7 @@ def na_mao(m, osso):
 
 
 def lamina(m, comp, larga, curva=0.0, cabo=.075, cor='aco'):
+    # o fio e claro e liso: com a textura de metal a lamina saia preta na foto (medido no B5, no icone e na pilha)
     m.vara((0, 0, -cabo * .55), (0, 0, cabo * .55), .011, .012, 'tronco', lados=5, tom=mult(COR['couro_escuro'], 1.58))
     n = 4 if m.nivel == 0 else 2 if m.nivel == 1 else 1
     z0 = cabo * .55
@@ -324,7 +325,7 @@ def lamina(m, comp, larga, curva=0.0, cabo=.075, cor='aco'):
         if i == n - 1: lb *= .25
         for s in (1, -1):
             q = [(.004 * s, ya + la * .4, za), (.0045 * s, ya - la * .6, za), (.0045 * s, yb - lb * .6, zb), (.004 * s, yb + lb * .4, zb)]
-            m.face(q if s < 0 else list(reversed(q)), 'metal', tom=mult(COR[cor], 1.25 if s > 0 else 1.0), normais=[(s, -.3, .2)] * 4)
+            m.face(q if s < 0 else list(reversed(q)), 'liso', tom=mult(COR[cor], 1.32 if s > 0 else 1.1), normais=[(s, -.3, .2)] * 4)
 
 
 def cabo(m, de, ate, r=.011, cor='pau'):
@@ -350,7 +351,7 @@ def ferramenta(m, qual):
             elif qual == 'machado':
                 cabo(m, -.16, .30)
                 m.caixa(-.013, .013, -.115, .022, .215, .290, 'metal', tom=mult(COR['aco'], 0.86), chanfro=.006)
-                m.caixa(-.007, .007, -.150, -.112, .198, .308, 'metal', tom=mult(COR['aco'], 1.21))
+                m.caixa(-.007, .007, -.150, -.112, .198, .308, 'liso', tom=mult(COR['aco'], 1.21))
             elif qual == 'enxada':
                 cabo(m, -.22, .36)
                 m.caixa(-.060, .060, -.150, -.010, .340, .356, 'metal', tom=mult(COR['ferro'], 1.11), chanfro=.004)
@@ -358,7 +359,7 @@ def ferramenta(m, qual):
                 cabo(m, -.16, .30)
                 for s in (-1, 1):
                     m.vara((0, 0, .285), (0, .10 * s, .272), .017, .013, 'metal', lados=4, tom=mult(COR['ferro'], 1.11), pontas=False)
-                    m.vara((0, .10 * s, .272), (0, .175 * s, .235), .013, .003, 'metal', lados=4, tom=mult(COR['aco'], 1.07))
+                    m.vara((0, .10 * s, .272), (0, .175 * s, .235), .013, .003, 'liso', lados=4, tom=mult(COR['aco'], 1.07))
             elif qual in ('marreta', 'martelo'):
                 k = 1.0 if qual == 'marreta' else .72
                 cabo(m, -.07, .24 * k + .04)
@@ -367,7 +368,7 @@ def ferramenta(m, qual):
                 m.caixa(-.010, .010, -.030, .035, -.045, .045, 'tabua', tom=mult(COR['couro_claro'], 1.88), chanfro=.006)
                 for s in (1, -1):
                     q = [(.003 * s, .036, .04), (.003 * s, -.050, .04), (.003 * s, -.014, .36), (.003 * s, .034, .36)]
-                    m.face(q if s < 0 else list(reversed(q)), 'metal', tom=mult(COR['aco'], 1.14))
+                    m.face(q if s < 0 else list(reversed(q)), 'liso', tom=mult(COR['aco'], 1.14))
             elif qual == 'pa':
                 cabo(m, -.22, .34)
                 m.caixa(-.072, .072, -.008, .008, .33, .50, 'tabua', tom=mult(COR['palha'], 1.08), chanfro=.006)
@@ -385,11 +386,11 @@ def ferramenta(m, qual):
                 m.vara((0, -.06, .47), (0, -.10, .42), .010, .007, 'tronco', lados=5, tom=mult(COR['pau'], 1.20))
             elif qual == 'aguilhada':
                 m.vara((0, 0, -.38), (0, 0, .56), .012, .010, 'tronco', lados=5, tom=mult(COR['palha'], 0.79))
-                m.vara((0, 0, .56), (0, 0, .66), .013, .001, 'metal', lados=4, tom=mult(COR['aco'], 1.21))
+                m.vara((0, 0, .56), (0, 0, .66), .013, .001, 'liso', lados=4, tom=mult(COR['aco'], 1.21))
             elif qual == 'ferrao':
                 m.vara((0, 0, -.42), (0, 0, .92), .014, .011, 'tronco', lados=5, tom=mult(COR['pau'], 1.07))
-                m.vara((0, 0, .90), (0, 0, .95), .013, .030, 'metal', lados=4, tom=mult(COR['aco'], 1.00), pontas=False)
-                m.vara((0, 0, .95), (0, 0, 1.12), .030, .001, 'metal', lados=4, tom=mult(COR['aco'], 1.29), pontas=False)
+                m.vara((0, 0, .90), (0, 0, .95), .013, .030, 'liso', lados=4, tom=mult(COR['aco'], 1.00), pontas=False)
+                m.vara((0, 0, .95), (0, 0, 1.12), .030, .001, 'liso', lados=4, tom=mult(COR['aco'], 1.29), pontas=False)
                 with m.bando(1.0):
                     m.face([(0, .012, .87), (0, .11, .83), (0, .012, .77)], 'pano', tom=(.5, .5, .5))
                     m.face([(0, .012, .77), (0, .11, .83), (0, .012, .87)], 'pano', tom=(.5, .5, .5))
