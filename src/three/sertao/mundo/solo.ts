@@ -60,7 +60,7 @@ export function criarSolo(largura: number, altura: number): Solo {
   const dados = new Uint8Array(w * h * 4);
   const textura = new DataTexture(dados, w, h, RGBAFormat, UnsignedByteType);
   textura.magFilter = textura.minFilter = LinearFilter;
-  const retalhos = new Retalhos(textura, 4);
+  const retalhos = new Retalhos(textura);
   let ruasLidas: Readonly<Record<string, true>> = {};
   let rocadosLidos: ReadonlySet<string> = new Set();
   let lidosProntos: readonly Lote[] = [];

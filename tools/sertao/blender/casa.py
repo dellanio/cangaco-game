@@ -266,7 +266,9 @@ def pano_de_palha(m, a, b, c, d, tom=1.0, grosso=0.13, fiadas=3):
                 p = a.lerp(b, t).lerp(d.lerp(c, t), s0)
                 q = a.lerp(b, t).lerp(d.lerp(c, t), s1)
                 desce = (a - d).normalized() * (m.acaso(-0.035, 0.05) if m.nivel == 0 else 0)
-                bordas.append((p + n * (e * m.acaso(0.9, 1.1)) + desce, q + n * e * 0.42, p + desce * 0.4 - n * 0.02))
+                # de longe nao ha cumeeira: a borda de cima sobe a prumo, no mesmo plano, e as duas aguas se encontram sem fresta
+                alto = q + n * e * 0.42 if m.nivel < 2 or n.z < 0.2 else q + Vector((0, 0, e * 0.42 / n.z))
+                bordas.append((p + n * (e * m.acaso(0.9, 1.1)) + desce, alto, p + desce * 0.4 - n * 0.02))
             for i in range(k):
                 m._dano = m.acaso(0.3, 1.2) if m.nivel < 2 else 9
                 t = tom * m.acaso(0.88, 1.1) * (1 + 0.05 * j)

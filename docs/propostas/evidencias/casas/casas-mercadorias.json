@@ -1,0 +1,212 @@
+{
+  "commit": "8ccb272dbbf560576ef10310fc98c7fc83b0dd30",
+  "arvoreLimpa": false,
+  "navegador": "153.0.8010.12",
+  "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "casas": 30,
+  "mercadorias": 28,
+  "falhas": [],
+  "erros": [],
+  "grade": {
+    "storehouse": {
+      "numero": 1,
+      "linha": 1,
+      "coluna": 1,
+      "nome": "Armazém"
+    },
+    "schoolhouse": {
+      "numero": 2,
+      "linha": 1,
+      "coluna": 2,
+      "nome": "Casa do Coronel"
+    },
+    "inn": {
+      "numero": 3,
+      "linha": 1,
+      "coluna": 3,
+      "nome": "Bodega"
+    },
+    "quarry": {
+      "numero": 4,
+      "linha": 1,
+      "coluna": 4,
+      "nome": "Pedreira"
+    },
+    "woodcutters": {
+      "numero": 5,
+      "linha": 1,
+      "coluna": 5,
+      "nome": "Casa do Lenhador"
+    },
+    "watchtower": {
+      "numero": 6,
+      "linha": 1,
+      "coluna": 6,
+      "nome": "Torre de Pedra"
+    },
+    "sawmill": {
+      "numero": 7,
+      "linha": 2,
+      "coluna": 1,
+      "nome": "Serraria"
+    },
+    "farm": {
+      "numero": 8,
+      "linha": 2,
+      "coluna": 2,
+      "nome": "Roçado de Milho"
+    },
+    "wineyard": {
+      "numero": 9,
+      "linha": 2,
+      "coluna": 3,
+      "nome": "Canavial"
+    },
+    "fishermans": {
+      "numero": 10,
+      "linha": 2,
+      "coluna": 4,
+      "nome": "Casa do Pescador"
+    },
+    "gold_mine": {
+      "numero": 11,
+      "linha": 2,
+      "coluna": 5,
+      "nome": "Garimpo"
+    },
+    "coal_mine": {
+      "numero": 12,
+      "linha": 2,
+      "coluna": 6,
+      "nome": "Jazida de Carvão"
+    },
+    "iron_mine": {
+      "numero": 13,
+      "linha": 3,
+      "coluna": 1,
+      "nome": "Mina de Ferro"
+    },
+    "weapons_workshop": {
+      "numero": 14,
+      "linha": 3,
+      "coluna": 2,
+      "nome": "Casa de Armas de Madeira"
+    },
+    "barracks": {
+      "numero": 15,
+      "linha": 3,
+      "coluna": 3,
+      "nome": "Quartel do Bando"
+    },
+    "marketplace": {
+      "numero": 16,
+      "linha": 3,
+      "coluna": 4,
+      "nome": "Feira"
+    },
+    "church": {
+      "numero": 17,
+      "linha": 3,
+      "coluna": 5,
+      "nome": "Igreja"
+    },
+    "reservoir": {
+      "numero": 18,
+      "linha": 3,
+      "coluna": 6,
+      "nome": "Açude"
+    },
+    "mill": {
+      "numero": 19,
+      "linha": 4,
+      "coluna": 1,
+      "nome": "Moinho"
+    },
+    "bakery": {
+      "numero": 20,
+      "linha": 4,
+      "coluna": 2,
+      "nome": "Padaria"
+    },
+    "swine_farm": {
+      "numero": 21,
+      "linha": 4,
+      "coluna": 3,
+      "nome": "Curral"
+    },
+    "stables": {
+      "numero": 22,
+      "linha": 4,
+      "coluna": 4,
+      "nome": "Cocheira"
+    },
+    "butchers": {
+      "numero": 23,
+      "linha": 4,
+      "coluna": 5,
+      "nome": "Casa de Carne"
+    },
+    "tannery": {
+      "numero": 24,
+      "linha": 4,
+      "coluna": 6,
+      "nome": "Curtume"
+    },
+    "armory_workshop": {
+      "numero": 25,
+      "linha": 5,
+      "coluna": 1,
+      "nome": "Casa do Gibão"
+    },
+    "metallurgists": {
+      "numero": 26,
+      "linha": 5,
+      "coluna": 2,
+      "nome": "Fundição"
+    },
+    "town_hall": {
+      "numero": 27,
+      "linha": 5,
+      "coluna": 3,
+      "nome": "Mercenários"
+    },
+    "iron_smithy": {
+      "numero": 28,
+      "linha": 5,
+      "coluna": 4,
+      "nome": "Forja"
+    },
+    "weapon_smithy": {
+      "numero": 29,
+      "linha": 5,
+      "coluna": 5,
+      "nome": "Ferraria"
+    },
+    "armor_smithy": {
+      "numero": 30,
+      "linha": 5,
+      "coluna": 6,
+      "nome": "Casa do Ferro"
+    }
+  },
+  "fotos": [
+    {
+      "arquivo": "mercadorias-80px.jpg",
+      "clima": "seca",
+      "pxPorCelula": 80,
+      "sha256": "063f5674431d31ef5ee455ee4472999127b63b8187b1152b977735d4b7583c9e"
+    },
+    {
+      "arquivo": "mercadorias-44px.jpg",
+      "clima": "seca",
+      "pxPorCelula": 44,
+      "sha256": "ba966866f1405170c0462be21899db274dd7715a79085869fe0bdb0ee2abdbdb"
+    },
+    {
+      "arquivo": "mercadorias-painel.jpg",
+      "clima": "seca",
+      "pxPorCelula": 80,
+      "sha256": "17d214b80c3fc08a5fe37f6736cdf4381fc51ec36e0073d1f4539ca5900b8b42"
+    }
+  ]
+}

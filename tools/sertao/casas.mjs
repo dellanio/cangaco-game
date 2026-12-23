@@ -25,9 +25,11 @@ await sim.fechar();
 /** O canto de um retangulo de capim sem agua, serra nem recurso no mapa da partida comum: 44 x 40 celulas. */
 const CANTO = { gx: 31, gy: 39 };
 const [COLUNAS, PASSO] = [6, 6];
+/** Onde comeca cada fileira, e quantas celulas as cinco ocupam: o quartel, na terceira, e uma celula mais fundo. */
+const FILEIRAS = [0, 5, 10, 16, 21]; const ALTURA = 25;
 const TIPOS = gameData.predios.map((p) => p.id);
 const def = (tipo) => gameData.predios.find((p) => p.id === tipo);
-const lugar = (i) => ({ gx: CANTO.gx + (i % COLUNAS) * PASSO, gy: CANTO.gy + Math.floor(i / COLUNAS) * PASSO });
+const lugar = (i) => ({ gx: CANTO.gx + (i % COLUNAS) * PASSO, gy: CANTO.gy + FILEIRAS[Math.floor(i / COLUNAS)] });
 
 const obra = (tipo, i, { nivelado = 0, hp = 0, entregue = false } = {}) => ({
   id: `c${i}`, lado: 0, tipo, ...lugar(i), estado: 'obra', hp,
@@ -62,6 +64,8 @@ try {
     const { predios } = window.__sertao.palco.mundo;
     return { casas: Object.fromEntries([...predios.naTela.values()].map((v) => [v.id, v.estado])), ruinas: predios.ruinas.map((r) => r.tipo), nivel: predios.nivel };
   });
+  // a prancha e catalogo: o clima dela e fixado so no desenho, e o mostrador e o balcao contariam o da partida
+  await aba.evaluate(() => { for (const id of ['barra-rapida', 'relogio-do-sol', 'dica']) { const no = document.getElementById(id); if (no !== null) no.style.visibility = 'hidden'; } });
   /** O retangulo da prancha na pagina, e o ponto do nome de cada casa: o meio da beira sul do lote. */
   async function enquadrar(px, larguraEmCelulas, alturaEmCelulas) {
     const janela = px > 60 ? { width: Math.ceil(larguraEmCelulas * px + 340), height: Math.ceil(alturaEmCelulas * px * 0.79 + 260) } : { width: 1920, height: 1080 };
@@ -81,7 +85,7 @@ try {
   };
 
   async function fotografarAsTrinta(nome, px, extras) {
-    const mapa = await enquadrar(px, COLUNAS * PASSO, Math.ceil(TIPOS.length / COLUNAS) * PASSO);
+    const mapa = await enquadrar(px, COLUNAS * PASSO, ALTURA);
     const cantos = await pontos(TIPOS.flatMap((t, i) => { const [w, h] = def(t).tamanho; const l = lugar(i); return [{ gx: l.gx, gy: l.gy }, { gx: l.gx + w - 1, gy: l.gy + h - 1 }]; }));
     const nomes = TIPOS.map((t, i) => { const [a, b] = [cantos[i * 2], cantos[i * 2 + 1]]; return { texto: `${i + 1}. ${tema.predios[t].nome}`, x: (a.x + b.x) / 2, y: b.y + px * 0.5 }; });
     await nomear(aba, nomes);
@@ -90,6 +94,8 @@ try {
     const f = await fotografar(aba, path.join(pasta, `${nome}.jpg`), { clip, onde, nivelDeDetalhe: (await naTela()).nivel, ...extras });
     await nomear(aba);
     fotos.push(f);
+    const errados = await aba.evaluate(() => window.__sertao.palco.chaoErradoNaPlaca());
+    if (errados.some((n) => n !== 0)) afirmar(false, `${nome}: o chao da placa difere do nosso em ${errados.join(' e ')} pontos`);
     afirmar(f.semModelo.length === 0 && Math.abs(f.camera.pxPorCelula - px) < 0.01, `${nome}: ${f.camera.pxPorCelula} px, nivel ${f.nivelDeDetalhe}, sem modelo ${f.semModelo.length}`);
     return f;
   }
@@ -114,7 +120,7 @@ try {
     await aba.evaluate(() => { window.__sertao.palco.mundo.fixarClima(0); });
     for (const [estado, fazer] of ESTADOS) {
       await montar(TIPOS.map((t, i) => fazer(t, i)));
-      await enquadrar(44, COLUNAS * PASSO, 5 * PASSO);
+      await enquadrar(44, COLUNAS * PASSO, ALTURA);
       // o fogo precisa de tempo para a fumaca subir
       await andar(aba, estado === 'em-chamas' ? 30 : 2);
       const { casas } = await naTela();
@@ -124,7 +130,7 @@ try {
     }
     // a ruina: as trinta de pe, e a ordem de demolir de verdade
     await montar(TIPOS.map((t, i) => pronta(t, i)));
-    await enquadrar(44, COLUNAS * PASSO, 5 * PASSO);
+    await enquadrar(44, COLUNAS * PASSO, ALTURA);
     await andar(aba, 1);
     await aba.evaluate((n) => { for (let i = 0; i < n; i += 1) window.__sertao.enviar({ type: 'DemolishBuilding', predio: `c${i}` }); }, TIPOS.length);
     await andar(aba, 14);
@@ -152,7 +158,7 @@ try {
     for (const px of [80, 44]) {
       const mapa = await enquadrar(px, POR_FILA * LARGO, 3 * FUNDO);
       const pes = await pontos(quem);
-      await nomear(aba, quem.map((u, i) => ({ texto: px > 60 ? tema.mercadorias[u.fsmData.carga] : String(i + 1), imagem: icone(u.fsmData.carga), x: pes[i].x, y: pes[i].y + px * 0.3 })));
+      await nomear(aba, quem.map((u, i) => ({ texto: px > 60 ? tema.mercadorias[u.fsmData.carga] : String(i + 1), imagem: icone(u.fsmData.carga), x: pes[i].x, y: pes[i].y + px * 0.3, largo: px - 4 })));
       const lido = await aba.evaluate(() => {
         const { mundo } = window.__sertao.palco;
         return { cargas: [...mundo.gente.vivos.values()].map((c) => c.carga), semModelo: [...mundo.gente.semModelo] };
@@ -174,9 +180,11 @@ try {
     await aba.waitForTimeout(300);
     const painel = await aba.evaluate(() => {
       const e = document.querySelector('#painel-predio'); const r = e.getBoundingClientRect();
-      return { linhas: [...e.querySelectorAll('[data-mercadoria]')].map((x) => { const c = x.getBoundingClientRect(); return { m: x.dataset.mercadoria, dentro: c.top >= r.top - 1 && c.bottom <= Math.min(r.bottom, window.innerHeight) + 1 }; }), clip: { x: r.x, y: r.y, width: r.width, height: Math.min(r.height, window.innerHeight - r.y) } };
+      return { linhas: [...e.querySelectorAll('[data-mercadoria]')].map((x) => { const c = x.getBoundingClientRect(); const i = x.querySelector('img'); return { m: x.dataset.mercadoria, icone: i !== null && i.complete && i.naturalWidth > 0, dentro: c.top >= r.top - 1 && c.bottom <= Math.min(r.bottom, window.innerHeight) + 1 }; }), recebe: [...e.querySelectorAll('[data-aceite]')].map((x) => { const n = x.querySelector('.nome'); const i = x.querySelector('img'); return { m: x.dataset.aceite, icone: i !== null && i.complete && i.naturalWidth > 0, inteiro: n.scrollWidth <= n.clientWidth + 1 && x.scrollWidth <= x.clientWidth + 1 }; }), clip: { x: r.x, y: r.y, width: r.width, height: Math.min(r.height, window.innerHeight - r.y) } };
     });
     afirmar(MERCADORIAS.every((m) => painel.linhas.some((l) => l.m === m)), `painel do armazem: ${new Set(painel.linhas.map((l) => l.m)).size} mercadorias`);
+    const ruins = [...painel.linhas.filter((l) => !l.icone), ...painel.recebe.filter((l) => !l.icone || !l.inteiro)];
+    afirmar(painel.recebe.length === 28 && ruins.length === 0, `painel do armazem: ${ruins.length} mercadorias sem icone ou com o nome cortado${ruins.length > 0 ? ` (${ruins.map((l) => l.m).join()})` : ''}`);
     afirmar(painel.linhas.every((l) => l.dentro), `painel do armazem: ${painel.linhas.filter((l) => !l.dentro).length} linhas cortadas`);
     fotos.push(await fotografar(aba, path.join(pasta, 'mercadorias-painel.jpg'), { clip: painel.clip, onde: 'painel do armazem' }));
   }

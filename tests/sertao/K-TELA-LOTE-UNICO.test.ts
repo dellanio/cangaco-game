@@ -138,12 +138,28 @@ describe('K-TELA-LOTE-UNICO — mudanca pequena sobe so o retalho dela', () => {
   });
   it('antes da primeira subida, o retalho nao substitui a textura inteira', () => {
     const textura = { image: { width: 8, height: 8 }, updateRanges: [] as { start: number; count: number }[], needsUpdate: false, onUpdate: null as (() => void) | null, clearUpdateRanges() { this.updateRanges.length = 0; }, addUpdateRange(start: number, count: number) { this.updateRanges.push({ start, count }); } };
-    const r = new Retalhos(textura as unknown as DataTexture, 4);
+    const r = new Retalhos(textura as unknown as DataTexture);
     r.subir(1, 1, 3, 3);
     expect([textura.updateRanges.length, r.pendente]).toEqual([0, 64]);
     textura.onUpdate?.();
     r.subir(1, 1, 3, 3);
     expect(textura.updateRanges).toEqual([{ start: 36, count: 8 }, { start: 68, count: 8 }]);
     expect(r.pendente).toBe(4);
+  });
+  it('o retalho das alturas, de dois canais, cai na linha e na coluna dele pela conta do Three', () => {
+    const t = abrirTela(0, 30, 34);
+    const alturas = t.mundo.chaoPintado()[1] as DataTexture;
+    subiu(alturas);
+    const { width: w } = alturas.image;
+    t.mundo.alturas.aplainar([{ x0: 40, z0: 50, x1: 43, z1: 53 }]);
+    expect(alturas.updateRanges.length).toBeGreaterThan(0);
+    // `updateTexture` divide por quatro, tenha a textura os canais que tiver
+    const [colunas, linhas] = [new Set<number>(), new Set<number>()];
+    for (const { start, count } of alturas.updateRanges) { const de = Math.floor(start / 4); linhas.add(Math.floor(de / w)); colunas.add(de % w); colunas.add((de % w) + Math.ceil(count / 4) - 1); }
+    // o lote vai de 80 a 86 na horizontal e de 100 a 106 na vertical, em amostras, e a beira dele passa de uma celula
+    for (const [vistos, de, ate] of [[colunas, 80, 86], [linhas, 100, 106]] as const) {
+      expect(Math.min(...vistos)).toBeGreaterThanOrEqual(de - 3); expect(Math.min(...vistos)).toBeLessThanOrEqual(de);
+      expect(Math.max(...vistos)).toBeLessThanOrEqual(ate + 3); expect(Math.max(...vistos)).toBeGreaterThanOrEqual(ate);
+    }
   });
 });

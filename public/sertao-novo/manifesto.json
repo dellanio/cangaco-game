@@ -559,8 +559,8 @@
    "ferramenta": "o render do proprio jogo",
    "script": "tools/sertao/retratos.mjs",
    "licenca": "propria do projeto",
-   "bytes": 2838,
-   "sha256": "e0149396adc4f0a5bb02e0d183ccbf8b4090b45801ce34994c81bc71313bb7ba"
+   "bytes": 2326,
+   "sha256": "c04d09e9e3e7a19522a585e80bcc6ea85bfb9c2172828c5497cd8a93494638e4"
   },
   {
    "id": "icones-mercadorias/corn",
@@ -572,8 +572,8 @@
    "ferramenta": "o render do proprio jogo",
    "script": "tools/sertao/retratos.mjs",
    "licenca": "propria do projeto",
-   "bytes": 3210,
-   "sha256": "c4f4939d916a3047593d9ed0d2b90af5fe9ba3954a24697718a97fafdbea06ec"
+   "bytes": 2648,
+   "sha256": "aa29f9f96d19df68e2151ea525366e7945a661a53927bc93c6c4143ebdfa0276"
   },
   {
    "id": "icones-mercadorias/crossbow",
@@ -585,8 +585,8 @@
    "ferramenta": "o render do proprio jogo",
    "script": "tools/sertao/retratos.mjs",
    "licenca": "propria do projeto",
-   "bytes": 2858,
-   "sha256": "ca6e516fcdbe7480cfb2a77f287ff328a23462df0ddac5f962b4a8961a7ed914"
+   "bytes": 2728,
+   "sha256": "4314f28cd704735a539a2478df5486ae87364711470ad14c71c68dfe7c6abe6a"
   },
   {
    "id": "icones-mercadorias/fish",
@@ -598,8 +598,8 @@
    "ferramenta": "o render do proprio jogo",
    "script": "tools/sertao/retratos.mjs",
    "licenca": "propria do projeto",
-   "bytes": 3906,
-   "sha256": "1111d70224ce24388b43800d71cc478a5fffa584d93d8b8fc8fc9983f7adfcb5"
+   "bytes": 2962,
+   "sha256": "6f907ae1b722bba447814757af4932980e9b8d60502dea726bcd96ca7b8b3010"
   },
   {
    "id": "icones-mercadorias/flour",
@@ -611,8 +611,8 @@
    "ferramenta": "o render do proprio jogo",
    "script": "tools/sertao/retratos.mjs",
    "licenca": "propria do projeto",
-   "bytes": 2388,
-   "sha256": "cd41953adc752276cb7c35466496f866ae83d90cc844cca1e2991319973af487"
+   "bytes": 2080,
+   "sha256": "dd03bff106ce4bd065a813c55b913bba70787cc58be4247ea0b29b183a6db85a"
   },
   {
    "id": "icones-mercadorias/gold",
@@ -624,8 +624,8 @@
    "ferramenta": "o render do proprio jogo",
    "script": "tools/sertao/retratos.mjs",
    "licenca": "propria do projeto",
-   "bytes": 2732,
-   "sha256": "266738b3fedae9bd6324563524a0ca32dded288a8186ee3f06fc5d33f2748b8e"
+   "bytes": 2360,
+   "sha256": "70ea7800378029785bfb0fa25039435afe434165876875b1569efec67347a2ab"
   },
   {
    "id": "icones-mercadorias/gold_ore",
@@ -637,8 +637,8 @@
    "ferramenta": "o render do proprio jogo",
    "script": "tools/sertao/retratos.mjs",
    "licenca": "propria do projeto",
-   "bytes": 3394,
-   "sha256": "9419d36ae5fe7a5f4c4f6a26e38784608de20355d81fbe1fe6a7d87fbd482584"
+   "bytes": 2824,
+   "sha256": "60e4fb359700f9a1347e1097a8eed4871b38e187ca6b350e161f955ab533b78f"
   },
   {
    "id": "icones-mercadorias/hand_axe",
@@ -650,8 +650,8 @@
    "ferramenta": "o render do proprio jogo",
    "script": "tools/sertao/retratos.mjs",
    "licenca": "propria do projeto",
-   "bytes": 2432,
-   "sha256": "fc0e187141532a673070689f2d6252a01e2d08d2780fcc0be7eab70fa82d7808"
+   "bytes": 2360,
+   "sha256": "8f3941dcc06a37df015e786e41d077ec02c0f5d3409438edb6018a5bb16e43e8"
   },
   {
    "id": "icones-mercadorias/horses",
@@ -663,8 +663,8 @@
    "ferramenta": "o render do proprio jogo",
    "script": "tools/sertao/retratos.mjs",
    "licenca": "propria do projeto",
-   "bytes": 1764,
-   "sha256": "f7241707832851b4a9254a6349b6dae684128a18320ced9a1a7370e56c8ead6c"
+   "bytes": 2298,
+   "sha256": "0761e8cc5934a5191d83a48c3430b9a39a5e0eba5ca1475e0159d9549eeb40a8"
   },
   {
    "id": "icones-mercadorias/iron",
@@ -676,8 +676,8 @@
    "ferramenta": "o render do proprio jogo",
    "script": "tools/sertao/retratos.mjs",
    "licenca": "propria do projeto",
-   "bytes": 2308,
-   "sha256": "d164e96e12dc38bc51070e5906d2182bd6697449a2ad736fddc2cf8dc046e25d"
+   "bytes": 2102,
+   "sha256": "ec435486cbed5e80d3a5c3e7bbd24ec8e82ab306f320b3c22943a0d405086d23"
   },
   {
    "id": "icones-mercadorias/iron_armor",
@@ -689,8 +689,8 @@
    "ferramenta": "o render do proprio jogo",
    "script": "tools/sertao/retratos.mjs",
    "licenca": "propria do projeto",
-   "bytes": 2400,
-   "sha256": "be11f65b0788e8da5c04aef191123fc97a7ae676c8c483e09a39a194cefdd88c"
+   "bytes": 2728,
+   "sha256": "7093ddaa22f2cd5a6ec9032646c73a9a5c4b4c0bbd6d8505567919edc14babe9"
   },
   {
    "id": "icones-mercadorias/iron_ore",
@@ -702,8 +702,8 @@
    "ferramenta": "o render do proprio jogo",
    "script": "tools/sertao/retratos.mjs",
    "licenca": "propria do projeto",
-   "bytes": 3086,
-   "sha256": "a42b023040610945657b68ce16f3abebc6e84c43c9839ab10ea15dbce4a16a12"
+   "bytes": 2552,
+   "sha256": "5e67cf53a5ce4e2fa9615f12d6bdc6ef29a0025336a3ba207c607321865514d1"
   },
   {
    "id": "icones-mercadorias/iron_shield",
@@ -715,8 +715,8 @@
    "ferramenta": "o render do proprio jogo",
    "script": "tools/sertao/retratos.mjs",
    "licenca": "propria do projeto",
-   "bytes": 2082,
-   "sha256": "93393f2e6dd5df0f5515be37c7c3fbcbdbff9cbc7ec65e4edd2264ca73eb2cd4"
+   "bytes": 1858,
+   "sha256": "d8472fd3f05ac678ef87ea612c0b7949272817aa11097bcd37825e3ec9a653bd"
   },
   {
    "id": "icones-mercadorias/lance",
@@ -728,8 +728,8 @@
    "ferramenta": "o render do proprio jogo",
    "script": "tools/sertao/retratos.mjs",
    "licenca": "propria do projeto",
-   "bytes": 2330,
-   "sha256": "5237707cdb9c0dd12083aab7fd48459e4ed50ed3d48a76feba6cae1b413a4452"
+   "bytes": 2724,
+   "sha256": "3d1cc2a5409f65694726a7eb83fc475950a72b9412371e26ba990fec59d6bde6"
   },
   {
    "id": "icones-mercadorias/leather",
@@ -741,8 +741,8 @@
    "ferramenta": "o render do proprio jogo",
    "script": "tools/sertao/retratos.mjs",
    "licenca": "propria do projeto",
-   "bytes": 3172,
-   "sha256": "fb9e08575a20bdfcbbef18835a4e1f2ae5023ab2f1d31d8b70fe62d4c8681f0e"
+   "bytes": 2678,
+   "sha256": "8a2a82d6711f43f49bb15c16790a6c1a5efe60f8acd74e838209923f20630e53"
   },
   {
    "id": "icones-mercadorias/leather_armor",
@@ -754,8 +754,8 @@
    "ferramenta": "o render do proprio jogo",
    "script": "tools/sertao/retratos.mjs",
    "licenca": "propria do projeto",
-   "bytes": 2492,
-   "sha256": "02fdbddfe64682d1d86eaf3ffc1419400f5d810acde5df95cf4dd0f47e9adcbf"
+   "bytes": 2444,
+   "sha256": "e8deaf3fa999ae93ea8251425dfe6a2b00e784af36f4bcd5661fceb14f66f02b"
   },
   {
    "id": "icones-mercadorias/loaves",
@@ -767,8 +767,8 @@
    "ferramenta": "o render do proprio jogo",
    "script": "tools/sertao/retratos.mjs",
    "licenca": "propria do projeto",
-   "bytes": 2570,
-   "sha256": "47911c62d37f7f89905c9421d95dc6263a6f221cdc539a1cc2f74df11843f163"
+   "bytes": 1900,
+   "sha256": "0a8f2b00698645a2ff9fe48fe9088d3c29b93538a6684323e76d8bb712a86ca5"
   },
   {
    "id": "icones-mercadorias/longbow",
@@ -780,8 +780,8 @@
    "ferramenta": "o render do proprio jogo",
    "script": "tools/sertao/retratos.mjs",
    "licenca": "propria do projeto",
-   "bytes": 3696,
-   "sha256": "8dea239db2e05905af2e895277afdb350b05537b130cad65e39ac7893e29a54f"
+   "bytes": 3574,
+   "sha256": "2f963540d290377331013733f8328e168634f8df12fde61b5e5eae38c1a5a8c5"
   },
   {
    "id": "icones-mercadorias/pigs",
@@ -793,8 +793,8 @@
    "ferramenta": "o render do proprio jogo",
    "script": "tools/sertao/retratos.mjs",
    "licenca": "propria do projeto",
-   "bytes": 1834,
-   "sha256": "82f239f4678e348f86e3fb5590a9b8b51df04355b9147805f9cd2fc12f0b9421"
+   "bytes": 2312,
+   "sha256": "2e7a6a780ca9db9b4be482d16d889011441f20d0d87dda1c4843fb212943bcf4"
   },
   {
    "id": "icones-mercadorias/pike",
@@ -806,8 +806,8 @@
    "ferramenta": "o render do proprio jogo",
    "script": "tools/sertao/retratos.mjs",
    "licenca": "propria do projeto",
-   "bytes": 2104,
-   "sha256": "b96eac376eb9e06173738bd53c4e370254df581a1b8b4eb34f23f531d83720b1"
+   "bytes": 2498,
+   "sha256": "efb8fc1fa464b062ddcffe1df1549a3a1f934a3add0d5d0975b40d7c2531da3c"
   },
   {
    "id": "icones-mercadorias/sausages",
@@ -819,8 +819,8 @@
    "ferramenta": "o render do proprio jogo",
    "script": "tools/sertao/retratos.mjs",
    "licenca": "propria do projeto",
-   "bytes": 2674,
-   "sha256": "8a111bec5647a7b4a17f2bae145ac281d2aaead780feb146c1c7ac767315a7cc"
+   "bytes": 2328,
+   "sha256": "afd8d8a106e26c6fb86b6c674e3afbe3d25ea67bf21e0b71e2364b87737b9cd3"
   },
   {
    "id": "icones-mercadorias/skins",
@@ -832,8 +832,8 @@
    "ferramenta": "o render do proprio jogo",
    "script": "tools/sertao/retratos.mjs",
    "licenca": "propria do projeto",
-   "bytes": 2898,
-   "sha256": "e7df56483c908484ca317b858d1152285239a7721b57088dad4401a01fb5bf9d"
+   "bytes": 2416,
+   "sha256": "df5d83a93c3129f9a1a82d4b96153c5b42f944bec6830e79feb22754a101e373"
   },
   {
    "id": "icones-mercadorias/stone",
@@ -845,8 +845,8 @@
    "ferramenta": "o render do proprio jogo",
    "script": "tools/sertao/retratos.mjs",
    "licenca": "propria do projeto",
-   "bytes": 3584,
-   "sha256": "8aaa358a1a1d34ede4c4b0dd71c62ab19fec8b59df0e3da94a6fa5fc0980dc1e"
+   "bytes": 3042,
+   "sha256": "9dbe7123f8305d1dfad10c534b3b6cf6244107d5d8ae64445d95ed0ef199e060"
   },
   {
    "id": "icones-mercadorias/sword",
@@ -858,8 +858,8 @@
    "ferramenta": "o render do proprio jogo",
    "script": "tools/sertao/retratos.mjs",
    "licenca": "propria do projeto",
-   "bytes": 2196,
-   "sha256": "735e22e10c177e1ad4fa09f7e83c9287e503e19174a227ae711ca7de40c608f4"
+   "bytes": 2620,
+   "sha256": "a1561a1b6cab7ecf89b25a9b9ba824e77ee2038f34f1647b29664694bccbc113"
   },
   {
    "id": "icones-mercadorias/timber",
@@ -871,8 +871,8 @@
    "ferramenta": "o render do proprio jogo",
    "script": "tools/sertao/retratos.mjs",
    "licenca": "propria do projeto",
-   "bytes": 2238,
-   "sha256": "919d225fda650cf5dbb2d89534529f206ae5839f1696f8966d36c200d9b7f07d"
+   "bytes": 2162,
+   "sha256": "90dfcf479a0f00bd23ffe49fd6466aee19c0c2b33e68e22e64862a450d54748a"
   },
   {
    "id": "icones-mercadorias/tree_trunk",
@@ -884,8 +884,8 @@
    "ferramenta": "o render do proprio jogo",
    "script": "tools/sertao/retratos.mjs",
    "licenca": "propria do projeto",
-   "bytes": 1980,
-   "sha256": "0c2ba6aa05364821d5e8cc89e7c1ff6ad305f543f59dbff481ca924f576a9537"
+   "bytes": 1922,
+   "sha256": "46af3c2ed0bbd3aa392b101b507838ccfc8a65e7d09b6ce0336097149a103a66"
   },
   {
    "id": "icones-mercadorias/wine",
@@ -897,8 +897,8 @@
    "ferramenta": "o render do proprio jogo",
    "script": "tools/sertao/retratos.mjs",
    "licenca": "propria do projeto",
-   "bytes": 2662,
-   "sha256": "9df6adf2fe29ded1cc3bfd752b1c1bc688662b1e9a7909dd964936b182d5506b"
+   "bytes": 2194,
+   "sha256": "c8ff1351c300db7983524a4e8998503918a93732961e9eb95170c0621031a617"
   },
   {
    "id": "icones-mercadorias/wooden_shield",
@@ -910,8 +910,34 @@
    "ferramenta": "o render do proprio jogo",
    "script": "tools/sertao/retratos.mjs",
    "licenca": "propria do projeto",
-   "bytes": 1996,
-   "sha256": "91a0d20b56b7ed006f61fb2dd54d90848e3b584f28f76bf6154fae3d1f03470c"
+   "bytes": 1788,
+   "sha256": "b2e928ba605cad2daccc8ba4be4fa564de1d9cb8d6fbe10e4fd6aaeba02f4596"
+  },
+  {
+   "id": "icones-predios/armor_smithy",
+   "grupo": "icones-predios",
+   "nome": "armor_smithy",
+   "arquivo": "icones-predios/armor_smithy.webp",
+   "creditos": 0,
+   "origem": "foto do modelo proprio do predio",
+   "ferramenta": "o render do proprio jogo",
+   "script": "tools/sertao/retratos.mjs",
+   "licenca": "propria do projeto",
+   "bytes": 5784,
+   "sha256": "e13b0607492b80ca0e8bacdfb809f927f1a81b11729e85460e643a281ae3cb48"
+  },
+  {
+   "id": "icones-predios/armory_workshop",
+   "grupo": "icones-predios",
+   "nome": "armory_workshop",
+   "arquivo": "icones-predios/armory_workshop.webp",
+   "creditos": 0,
+   "origem": "foto do modelo proprio do predio",
+   "ferramenta": "o render do proprio jogo",
+   "script": "tools/sertao/retratos.mjs",
+   "licenca": "propria do projeto",
+   "bytes": 5216,
+   "sha256": "6781d5389032bb4d395afc562f75ad21efa0909dc34a2651f0ba25622c1c66ff"
   },
   {
    "id": "icones-predios/bakery",
@@ -923,8 +949,60 @@
    "ferramenta": "o render do proprio jogo",
    "script": "tools/sertao/retratos.mjs",
    "licenca": "propria do projeto",
-   "bytes": 4872,
-   "sha256": "d3d01078973f488252d65ef120b17661a2fb6c0663e0d81250c872dd336d3223"
+   "bytes": 4534,
+   "sha256": "16ccbbf1baf46e7fe7f416bfded225eb06cb0163c4dece16d390473a7da07d1f"
+  },
+  {
+   "id": "icones-predios/barracks",
+   "grupo": "icones-predios",
+   "nome": "barracks",
+   "arquivo": "icones-predios/barracks.webp",
+   "creditos": 0,
+   "origem": "foto do modelo proprio do predio",
+   "ferramenta": "o render do proprio jogo",
+   "script": "tools/sertao/retratos.mjs",
+   "licenca": "propria do projeto",
+   "bytes": 6986,
+   "sha256": "0185ce401a802087e39e81fbe4329e6846f58ec883167ba600a8486640682648"
+  },
+  {
+   "id": "icones-predios/butchers",
+   "grupo": "icones-predios",
+   "nome": "butchers",
+   "arquivo": "icones-predios/butchers.webp",
+   "creditos": 0,
+   "origem": "foto do modelo proprio do predio",
+   "ferramenta": "o render do proprio jogo",
+   "script": "tools/sertao/retratos.mjs",
+   "licenca": "propria do projeto",
+   "bytes": 4440,
+   "sha256": "e8c651d5f9b3c577d60238e006c62fceb50bf0a2014870b9d5d3d9f86ba5a063"
+  },
+  {
+   "id": "icones-predios/church",
+   "grupo": "icones-predios",
+   "nome": "church",
+   "arquivo": "icones-predios/church.webp",
+   "creditos": 0,
+   "origem": "foto do modelo proprio do predio",
+   "ferramenta": "o render do proprio jogo",
+   "script": "tools/sertao/retratos.mjs",
+   "licenca": "propria do projeto",
+   "bytes": 4948,
+   "sha256": "87275c91a27a90cecf5ddc452681b89af818c36d17dd60c8bbc223310165dba3"
+  },
+  {
+   "id": "icones-predios/coal_mine",
+   "grupo": "icones-predios",
+   "nome": "coal_mine",
+   "arquivo": "icones-predios/coal_mine.webp",
+   "creditos": 0,
+   "origem": "foto do modelo proprio do predio",
+   "ferramenta": "o render do proprio jogo",
+   "script": "tools/sertao/retratos.mjs",
+   "licenca": "propria do projeto",
+   "bytes": 4858,
+   "sha256": "0ffe9e27c1d3060ed8df586ab848385ffeaa28a81675ffaf9691d04134b5b5d7"
   },
   {
    "id": "icones-predios/farm",
@@ -936,8 +1014,99 @@
    "ferramenta": "o render do proprio jogo",
    "script": "tools/sertao/retratos.mjs",
    "licenca": "propria do projeto",
-   "bytes": 6054,
-   "sha256": "3b89db0a1e009525c791b8796095a12263649c7585b81b7ce31ece2e442ecc4d"
+   "bytes": 5916,
+   "sha256": "bab3d371cf52dca4ba07895c19dab94eafe95709833a061f385e31281979b16c"
+  },
+  {
+   "id": "icones-predios/fishermans",
+   "grupo": "icones-predios",
+   "nome": "fishermans",
+   "arquivo": "icones-predios/fishermans.webp",
+   "creditos": 0,
+   "origem": "foto do modelo proprio do predio",
+   "ferramenta": "o render do proprio jogo",
+   "script": "tools/sertao/retratos.mjs",
+   "licenca": "propria do projeto",
+   "bytes": 7026,
+   "sha256": "0241c602afbf69f2382e3f524d5687d935a2f758c6d810863b8bebf95d27b97e"
+  },
+  {
+   "id": "icones-predios/gold_mine",
+   "grupo": "icones-predios",
+   "nome": "gold_mine",
+   "arquivo": "icones-predios/gold_mine.webp",
+   "creditos": 0,
+   "origem": "foto do modelo proprio do predio",
+   "ferramenta": "o render do proprio jogo",
+   "script": "tools/sertao/retratos.mjs",
+   "licenca": "propria do projeto",
+   "bytes": 5256,
+   "sha256": "89ccd68d67490f2b8264df5c57065992c82932e079492e20c8c3f74c3211e8af"
+  },
+  {
+   "id": "icones-predios/inn",
+   "grupo": "icones-predios",
+   "nome": "inn",
+   "arquivo": "icones-predios/inn.webp",
+   "creditos": 0,
+   "origem": "foto do modelo proprio do predio",
+   "ferramenta": "o render do proprio jogo",
+   "script": "tools/sertao/retratos.mjs",
+   "licenca": "propria do projeto",
+   "bytes": 6192,
+   "sha256": "a012a470cbdc7abe519add6bd68ac5c33032f3431d9117888d01a7cd3eb08bc2"
+  },
+  {
+   "id": "icones-predios/iron_mine",
+   "grupo": "icones-predios",
+   "nome": "iron_mine",
+   "arquivo": "icones-predios/iron_mine.webp",
+   "creditos": 0,
+   "origem": "foto do modelo proprio do predio",
+   "ferramenta": "o render do proprio jogo",
+   "script": "tools/sertao/retratos.mjs",
+   "licenca": "propria do projeto",
+   "bytes": 6344,
+   "sha256": "7de817cedb6a38b141d4f857c6005a4dea851ee446a9e35079b4cc0c1daf3892"
+  },
+  {
+   "id": "icones-predios/iron_smithy",
+   "grupo": "icones-predios",
+   "nome": "iron_smithy",
+   "arquivo": "icones-predios/iron_smithy.webp",
+   "creditos": 0,
+   "origem": "foto do modelo proprio do predio",
+   "ferramenta": "o render do proprio jogo",
+   "script": "tools/sertao/retratos.mjs",
+   "licenca": "propria do projeto",
+   "bytes": 6364,
+   "sha256": "1db202f02c0159b9e7f33d4056c1317174a73cc6b8a988b8b844d84294256c2e"
+  },
+  {
+   "id": "icones-predios/marketplace",
+   "grupo": "icones-predios",
+   "nome": "marketplace",
+   "arquivo": "icones-predios/marketplace.webp",
+   "creditos": 0,
+   "origem": "foto do modelo proprio do predio",
+   "ferramenta": "o render do proprio jogo",
+   "script": "tools/sertao/retratos.mjs",
+   "licenca": "propria do projeto",
+   "bytes": 6736,
+   "sha256": "bf035ab9a1fae4f901f1ca1b30dba55976286129206d3197a906354b33796ed6"
+  },
+  {
+   "id": "icones-predios/metallurgists",
+   "grupo": "icones-predios",
+   "nome": "metallurgists",
+   "arquivo": "icones-predios/metallurgists.webp",
+   "creditos": 0,
+   "origem": "foto do modelo proprio do predio",
+   "ferramenta": "o render do proprio jogo",
+   "script": "tools/sertao/retratos.mjs",
+   "licenca": "propria do projeto",
+   "bytes": 5260,
+   "sha256": "64ca9948a19db7dec82df6ec15ed2912c732981418be6391dfd4141ca4c8d56d"
   },
   {
    "id": "icones-predios/mill",
@@ -949,8 +1118,34 @@
    "ferramenta": "o render do proprio jogo",
    "script": "tools/sertao/retratos.mjs",
    "licenca": "propria do projeto",
-   "bytes": 6724,
-   "sha256": "4966423c643eee41dc3e86f257b5022bb05dce6b738d97e6b34e9f69014d9f89"
+   "bytes": 6496,
+   "sha256": "0154e9479403562563b7391fa2ab095c64f9511848cbc2e3f1a7a0007908c854"
+  },
+  {
+   "id": "icones-predios/quarry",
+   "grupo": "icones-predios",
+   "nome": "quarry",
+   "arquivo": "icones-predios/quarry.webp",
+   "creditos": 0,
+   "origem": "foto do modelo proprio do predio",
+   "ferramenta": "o render do proprio jogo",
+   "script": "tools/sertao/retratos.mjs",
+   "licenca": "propria do projeto",
+   "bytes": 6178,
+   "sha256": "bee8db3416a43a5bae4bbf6588f372dd34901fb6325702184b6b38d734b38e78"
+  },
+  {
+   "id": "icones-predios/reservoir",
+   "grupo": "icones-predios",
+   "nome": "reservoir",
+   "arquivo": "icones-predios/reservoir.webp",
+   "creditos": 0,
+   "origem": "foto do modelo proprio do predio",
+   "ferramenta": "o render do proprio jogo",
+   "script": "tools/sertao/retratos.mjs",
+   "licenca": "propria do projeto",
+   "bytes": 5688,
+   "sha256": "76f514d3e0bd622b74db11d5ad60759800b8e17d8f0cebbbdc30e7c77dd8fe10"
   },
   {
    "id": "icones-predios/sawmill",
@@ -962,8 +1157,34 @@
    "ferramenta": "o render do proprio jogo",
    "script": "tools/sertao/retratos.mjs",
    "licenca": "propria do projeto",
-   "bytes": 5276,
-   "sha256": "e5455a796bb8b722dcdc19b93c5cd4982ed1171a11b0481634276c257d7e413e"
+   "bytes": 5490,
+   "sha256": "aafe9f59965b2571fc93943e3ac4eca5dec7b48516d5b8599da42eae0229fe5f"
+  },
+  {
+   "id": "icones-predios/schoolhouse",
+   "grupo": "icones-predios",
+   "nome": "schoolhouse",
+   "arquivo": "icones-predios/schoolhouse.webp",
+   "creditos": 0,
+   "origem": "foto do modelo proprio do predio",
+   "ferramenta": "o render do proprio jogo",
+   "script": "tools/sertao/retratos.mjs",
+   "licenca": "propria do projeto",
+   "bytes": 5534,
+   "sha256": "60fe99d978285d1e115e818412f7addb3b3a2f9289233a46dc872b172f101fe6"
+  },
+  {
+   "id": "icones-predios/stables",
+   "grupo": "icones-predios",
+   "nome": "stables",
+   "arquivo": "icones-predios/stables.webp",
+   "creditos": 0,
+   "origem": "foto do modelo proprio do predio",
+   "ferramenta": "o render do proprio jogo",
+   "script": "tools/sertao/retratos.mjs",
+   "licenca": "propria do projeto",
+   "bytes": 5288,
+   "sha256": "b82a2fbb94075befbbf6c8669a5b1229a41ea0a42ce0f3bed60fd3896f79d5ff"
   },
   {
    "id": "icones-predios/storehouse",
@@ -975,8 +1196,99 @@
    "ferramenta": "o render do proprio jogo",
    "script": "tools/sertao/retratos.mjs",
    "licenca": "propria do projeto",
-   "bytes": 6476,
-   "sha256": "2c8ca43e18033324feaf5df4f502eb03387e70034866374a381e1d026dd56f05"
+   "bytes": 6122,
+   "sha256": "43cb3ef02b9a70d1b39a9b21fd0e8c85f3d4c75c11d4a46557ba95abfdea9c3e"
+  },
+  {
+   "id": "icones-predios/swine_farm",
+   "grupo": "icones-predios",
+   "nome": "swine_farm",
+   "arquivo": "icones-predios/swine_farm.webp",
+   "creditos": 0,
+   "origem": "foto do modelo proprio do predio",
+   "ferramenta": "o render do proprio jogo",
+   "script": "tools/sertao/retratos.mjs",
+   "licenca": "propria do projeto",
+   "bytes": 7098,
+   "sha256": "7f6a61c7c2163b83934d39616ef9b648ce0ef1cbf0a3aacce862bc20f4dd3550"
+  },
+  {
+   "id": "icones-predios/tannery",
+   "grupo": "icones-predios",
+   "nome": "tannery",
+   "arquivo": "icones-predios/tannery.webp",
+   "creditos": 0,
+   "origem": "foto do modelo proprio do predio",
+   "ferramenta": "o render do proprio jogo",
+   "script": "tools/sertao/retratos.mjs",
+   "licenca": "propria do projeto",
+   "bytes": 6482,
+   "sha256": "907811e5658493b4064858c009f020dc802007b3e9f4b3d03d337fefc296d2b5"
+  },
+  {
+   "id": "icones-predios/town_hall",
+   "grupo": "icones-predios",
+   "nome": "town_hall",
+   "arquivo": "icones-predios/town_hall.webp",
+   "creditos": 0,
+   "origem": "foto do modelo proprio do predio",
+   "ferramenta": "o render do proprio jogo",
+   "script": "tools/sertao/retratos.mjs",
+   "licenca": "propria do projeto",
+   "bytes": 5778,
+   "sha256": "518619d5ea4677ca631c61ccbabc5fdbf1b51f3b8d689f4c161a6712f2d94cf0"
+  },
+  {
+   "id": "icones-predios/watchtower",
+   "grupo": "icones-predios",
+   "nome": "watchtower",
+   "arquivo": "icones-predios/watchtower.webp",
+   "creditos": 0,
+   "origem": "foto do modelo proprio do predio",
+   "ferramenta": "o render do proprio jogo",
+   "script": "tools/sertao/retratos.mjs",
+   "licenca": "propria do projeto",
+   "bytes": 4842,
+   "sha256": "3c33b2131c656f0c50bcbca6aff56a95b94a0ebe4925094918ed25413ff19c31"
+  },
+  {
+   "id": "icones-predios/weapon_smithy",
+   "grupo": "icones-predios",
+   "nome": "weapon_smithy",
+   "arquivo": "icones-predios/weapon_smithy.webp",
+   "creditos": 0,
+   "origem": "foto do modelo proprio do predio",
+   "ferramenta": "o render do proprio jogo",
+   "script": "tools/sertao/retratos.mjs",
+   "licenca": "propria do projeto",
+   "bytes": 6474,
+   "sha256": "0c793cf187697750752834aeba0ce9bc3a3132cee353f42371522aaea9ca15db"
+  },
+  {
+   "id": "icones-predios/weapons_workshop",
+   "grupo": "icones-predios",
+   "nome": "weapons_workshop",
+   "arquivo": "icones-predios/weapons_workshop.webp",
+   "creditos": 0,
+   "origem": "foto do modelo proprio do predio",
+   "ferramenta": "o render do proprio jogo",
+   "script": "tools/sertao/retratos.mjs",
+   "licenca": "propria do projeto",
+   "bytes": 7936,
+   "sha256": "0f588e76560da1a4c3231c20785a321e5df00434a0f823985d91e6a3f517bfca"
+  },
+  {
+   "id": "icones-predios/wineyard",
+   "grupo": "icones-predios",
+   "nome": "wineyard",
+   "arquivo": "icones-predios/wineyard.webp",
+   "creditos": 0,
+   "origem": "foto do modelo proprio do predio",
+   "ferramenta": "o render do proprio jogo",
+   "script": "tools/sertao/retratos.mjs",
+   "licenca": "propria do projeto",
+   "bytes": 5910,
+   "sha256": "e670d0c3c06ab4d60c9493d3a6cfaebca727e666d3d0936b1e7b4da7b25b1104"
   },
   {
    "id": "icones-predios/woodcutters",
@@ -988,8 +1300,8 @@
    "ferramenta": "o render do proprio jogo",
    "script": "tools/sertao/retratos.mjs",
    "licenca": "propria do projeto",
-   "bytes": 4744,
-   "sha256": "7353441c3915224217a4ebdfdaa55c2e3d74e2dfaea2707890c9b91f1634cee2"
+   "bytes": 4840,
+   "sha256": "1431d95821eef6dd7295497803c4875e9dc87d7e5640f3620d9e11d03ce5973c"
   },
   {
    "id": "mercadorias/coal",
@@ -1128,12 +1440,12 @@
    "script": "tools/sertao/blender/gerar_mercadorias.py",
    "licenca": "propria do projeto",
    "triangulos": [
-    87,
-    63,
-    14
+    105,
+    81,
+    20
    ],
-   "bytes": 24156,
-   "sha256": "6cadb73597b17a7e685dc17198aa88a10e9970127b54610113d0df304f35762c"
+   "bytes": 29336,
+   "sha256": "edecc980a9d3ed6219804ed1cea5f2a4f80acdb59353111b2d432aacb4c11e70"
   },
   {
    "id": "mercadorias/horses",
@@ -1182,12 +1494,12 @@
    "script": "tools/sertao/blender/gerar_mercadorias.py",
    "licenca": "propria do projeto",
    "triangulos": [
-    230,
-    88,
-    48
+    326,
+    120,
+    72
    ],
-   "bytes": 58700,
-   "sha256": "13292830a8fb484b25caf719ffb775f738fe9a9c6f7b05b2a1c5f87dd681066d"
+   "bytes": 80100,
+   "sha256": "3dd6a34896c5cc9b9ea34f0e06eeaf2d811d5d652003abe34c950350c0ae7d03"
   },
   {
    "id": "mercadorias/iron_ore",
@@ -1277,7 +1589,7 @@
     40
    ],
    "bytes": 41728,
-   "sha256": "e4dcfffe90f99c513071d443fd80820a88e53289c1c37a46667760029e571390"
+   "sha256": "565ab469c033870893ab7967e76a6f8a3a33f41d38d7cb6705ae7319d1d46f57"
   },
   {
    "id": "mercadorias/loaves",
@@ -1416,12 +1728,12 @@
    "script": "tools/sertao/blender/gerar_mercadorias.py",
    "licenca": "propria do projeto",
    "triangulos": [
-    87,
-    63,
-    14
+    99,
+    81,
+    20
    ],
-   "bytes": 24148,
-   "sha256": "ef7a8a47b3441fec70a6043187f0e5cd9c46b69a5614e613724b0ff092f13252"
+   "bytes": 28784,
+   "sha256": "9c7cfbd831896e961874014e2bcedd14bc1782a912e05a3f4fecfebb9ec31423"
   },
   {
    "id": "mercadorias/timber",
@@ -2190,12 +2502,12 @@
    "script": "tools/sertao/blender/gerar_predios.py",
    "licenca": "propria do projeto",
    "triangulos": [
-    1592,
-    690,
-    186
+    1590,
+    686,
+    184
    ],
-   "bytes": 276476,
-   "sha256": "2888799e61ff69b3b4883827f6f17603241518c3fa8925490e8c67ce7e60c2d8"
+   "bytes": 271592,
+   "sha256": "468700968b434b383c773e2ab0b65a3280b06c89c0e3165418427d1cf40df98c"
   },
   {
    "id": "predios/sawmill",
@@ -2423,8 +2735,8 @@
    "ferramenta": "o render do proprio jogo",
    "script": "tools/sertao/retratos.mjs",
    "licenca": "propria do projeto",
-   "bytes": 4412,
-   "sha256": "9c4a63904cbb5bdf9071370bb9190a292ded68d135bb2709fe5c2a25f71fc6d8"
+   "bytes": 4402,
+   "sha256": "f3a23c5193b7aeb6d7d81c7c77c3c362a2a37c5254185fa6279e16189142f7ab"
   },
   {
    "id": "retratos/axe_fighter",
@@ -2436,8 +2748,8 @@
    "ferramenta": "o render do proprio jogo",
    "script": "tools/sertao/retratos.mjs",
    "licenca": "propria do projeto",
-   "bytes": 4712,
-   "sha256": "a445d2eef1aa036d719c75ab23c6c5d4bc8109590775e4adde31d513197d3e8a"
+   "bytes": 4718,
+   "sha256": "7d4028b69f761521ba15c557a0bb2675bea871f13a525370e8293d1f5698f267"
   },
   {
    "id": "retratos/baker",
@@ -2449,8 +2761,8 @@
    "ferramenta": "o render do proprio jogo",
    "script": "tools/sertao/retratos.mjs",
    "licenca": "propria do projeto",
-   "bytes": 4054,
-   "sha256": "f8f4c0f7c4199612a54c898494fced55efdbbbc079507eee105f28962c8f7a13"
+   "bytes": 4016,
+   "sha256": "4cccffb969e65ace16fcb9d6c58ad69f60b8ffc954253158aac9b8f68948ebde"
   },
   {
    "id": "retratos/barbarian",
@@ -2462,8 +2774,8 @@
    "ferramenta": "o render do proprio jogo",
    "script": "tools/sertao/retratos.mjs",
    "licenca": "propria do projeto",
-   "bytes": 4112,
-   "sha256": "242482268289e36806089bb9bc8628a7b12d755ad914d6b0f2194b239af28bcf"
+   "bytes": 4044,
+   "sha256": "082f9b9ae01e553b243a79ee69b2f6ad39e3bebd50fc5f2aab377fdbb207bf18"
   },
   {
    "id": "retratos/blacksmith",
@@ -2475,8 +2787,8 @@
    "ferramenta": "o render do proprio jogo",
    "script": "tools/sertao/retratos.mjs",
    "licenca": "propria do projeto",
-   "bytes": 3554,
-   "sha256": "f137126a98b72923da5020bb31774b3dc5f3471271e426d606a79b31ea7dd0a1"
+   "bytes": 3524,
+   "sha256": "eae2e7d2b93e9b543c90b3534ef5d18bb7e3afa3b92b1370b3b0f9d91a04ecef"
   },
   {
    "id": "retratos/bowman",
@@ -2488,8 +2800,8 @@
    "ferramenta": "o render do proprio jogo",
    "script": "tools/sertao/retratos.mjs",
    "licenca": "propria do projeto",
-   "bytes": 5098,
-   "sha256": "5f6e42ce0b5dee651c1d2ea6052a93f539cd89797c2bc03190ca9f4519763e63"
+   "bytes": 5082,
+   "sha256": "06fd6c611d1b8b80d57317245843f0a4f4c7c9ed73efc9b8982ac6d35bba1020"
   },
   {
    "id": "retratos/butcher",
@@ -2501,8 +2813,8 @@
    "ferramenta": "o render do proprio jogo",
    "script": "tools/sertao/retratos.mjs",
    "licenca": "propria do projeto",
-   "bytes": 3814,
-   "sha256": "84526c7926019929a49eb5ae549ef19af10d3322adef1fd8eab18e3c413e5581"
+   "bytes": 3818,
+   "sha256": "c5399c12432b30e859acd7e7b9624b88064a0d688972412a9c66dddcb24178de"
   },
   {
    "id": "retratos/carpenter",
@@ -2514,8 +2826,8 @@
    "ferramenta": "o render do proprio jogo",
    "script": "tools/sertao/retratos.mjs",
    "licenca": "propria do projeto",
-   "bytes": 3848,
-   "sha256": "8439d93d05a32fa46536b051fd457aa13d7da832d5b716a295cab4478bb82cc6"
+   "bytes": 3820,
+   "sha256": "b49d210465273adcfa720542922f93be4e4e770ffc91e54f2c52e18f0e695065"
   },
   {
    "id": "retratos/crossbowman",
@@ -2527,8 +2839,8 @@
    "ferramenta": "o render do proprio jogo",
    "script": "tools/sertao/retratos.mjs",
    "licenca": "propria do projeto",
-   "bytes": 4440,
-   "sha256": "2cc1faea2fba07d73fc0013d9a2bcb6e6ceb3740cafced5292f5a73b6b7be8c4"
+   "bytes": 4430,
+   "sha256": "bdc8a61886f2f39b144e445c41c1f160da7e10532f8e93e3e447744c5d91b035"
   },
   {
    "id": "retratos/farmer",
@@ -2540,8 +2852,8 @@
    "ferramenta": "o render do proprio jogo",
    "script": "tools/sertao/retratos.mjs",
    "licenca": "propria do projeto",
-   "bytes": 4344,
-   "sha256": "db060a36f40bcd9c567bfce05ecfa01b9211e63c78e9238fd84826f0e1b5e23a"
+   "bytes": 4346,
+   "sha256": "915843aece31e772100f892cbceeafd677c7bf2ba38e5f3fba6414922a37002f"
   },
   {
    "id": "retratos/fisherman",
@@ -2553,8 +2865,8 @@
    "ferramenta": "o render do proprio jogo",
    "script": "tools/sertao/retratos.mjs",
    "licenca": "propria do projeto",
-   "bytes": 4840,
-   "sha256": "cac2e1ce47111391689c96f2b0627e83fe26c5f49b15d7f0d63bf8e48db041de"
+   "bytes": 4938,
+   "sha256": "80feb0897cfdb5c630cfa52290e6df38a05fe127f95076aefdfd6481b1439ad3"
   },
   {
    "id": "retratos/knight",
@@ -2566,8 +2878,8 @@
    "ferramenta": "o render do proprio jogo",
    "script": "tools/sertao/retratos.mjs",
    "licenca": "propria do projeto",
-   "bytes": 4896,
-   "sha256": "b35bc657bd8c7cd27fac6e1eeda65744e6e7c8b01e2734430abaa489390ee85e"
+   "bytes": 4878,
+   "sha256": "c8e6e0085adf189eecf576b9b83374d539b5b7513020e14f0e1e4ba4bd22ecf7"
   },
   {
    "id": "retratos/laborer",
@@ -2579,8 +2891,8 @@
    "ferramenta": "o render do proprio jogo",
    "script": "tools/sertao/retratos.mjs",
    "licenca": "propria do projeto",
-   "bytes": 4252,
-   "sha256": "90e8a14887f1659dae75c4bfd83d296621619dc13c4e9baf0267e5e9bf2fb8ae"
+   "bytes": 4288,
+   "sha256": "1c29d49e854da77ed27939dc5c7163c762375d5f0573e9f03101416e1c1ce9c7"
   },
   {
    "id": "retratos/lance_carrier",
@@ -2592,8 +2904,8 @@
    "ferramenta": "o render do proprio jogo",
    "script": "tools/sertao/retratos.mjs",
    "licenca": "propria do projeto",
-   "bytes": 4868,
-   "sha256": "425bd13c0bd23268776cc064f7df23ecc29f95724d875fe2cc0a8719a81254e6"
+   "bytes": 4858,
+   "sha256": "4d4fd5d4a3cd6168967ff77ef91f2a1396f5aa4a56600352845cc06587e7f0bd"
   },
   {
    "id": "retratos/metallurgist",
@@ -2605,8 +2917,8 @@
    "ferramenta": "o render do proprio jogo",
    "script": "tools/sertao/retratos.mjs",
    "licenca": "propria do projeto",
-   "bytes": 3628,
-   "sha256": "37c203ea7fd027bbe268a9cdeef0f25a41f89b5d6e06241898feb465b86eb7d3"
+   "bytes": 3644,
+   "sha256": "d6fc81ee1949f5fa8f2faad79aaa0f6b9773c55218af8f8bcc9c3711aaa4d2d0"
   },
   {
    "id": "retratos/militia",
@@ -2618,8 +2930,8 @@
    "ferramenta": "o render do proprio jogo",
    "script": "tools/sertao/retratos.mjs",
    "licenca": "propria do projeto",
-   "bytes": 4776,
-   "sha256": "358f96eed8ebc86f961a938f3f01e7d80ce4283966a8a56a8c7ac8d2d5b80230"
+   "bytes": 4820,
+   "sha256": "a68451a9b5a5aac6d82ff189e829558e190cff07e341ff9e280db5cbd6f4338a"
   },
   {
    "id": "retratos/miner",
@@ -2631,8 +2943,8 @@
    "ferramenta": "o render do proprio jogo",
    "script": "tools/sertao/retratos.mjs",
    "licenca": "propria do projeto",
-   "bytes": 3994,
-   "sha256": "633e767c36e80a1c844b65cd0c48c8da8e9c96e1acc46f4b761ae97c3a896e99"
+   "bytes": 3976,
+   "sha256": "3dc82f4e6d9369f075d9439b29d0746e2c4d1bf1aabf5f89a2df1315a8578fca"
   },
   {
    "id": "retratos/pikeman",
@@ -2644,8 +2956,8 @@
    "ferramenta": "o render do proprio jogo",
    "script": "tools/sertao/retratos.mjs",
    "licenca": "propria do projeto",
-   "bytes": 4594,
-   "sha256": "893fd619c86baeeeea72ed33048c4704c8dd8a2edd881f0342bd72acdc3113f7"
+   "bytes": 4608,
+   "sha256": "1074c4271a7ec8fb685540c6d4fe82ce1005bd3c3b4f069b47efbdadcb2d6371"
   },
   {
    "id": "retratos/priest",
@@ -2657,8 +2969,8 @@
    "ferramenta": "o render do proprio jogo",
    "script": "tools/sertao/retratos.mjs",
    "licenca": "propria do projeto",
-   "bytes": 3950,
-   "sha256": "5e0f669f46e26bb30db7e8aa437de82a9507cf65147c2e10104150a423cbbd52"
+   "bytes": 3960,
+   "sha256": "6a26a866b51457d42b3ce0d27e1337c00608afa2198778322754c99d62752704"
   },
   {
    "id": "retratos/rebel",
@@ -2670,8 +2982,8 @@
    "ferramenta": "o render do proprio jogo",
    "script": "tools/sertao/retratos.mjs",
    "licenca": "propria do projeto",
-   "bytes": 4952,
-   "sha256": "c85d0868ee20acbf598bfe60ea457a79e1ff014084eb8afeac03e14fc6349285"
+   "bytes": 4936,
+   "sha256": "ef79410a77b583735877eb4e4eec2c7c24e5e8cd9d2003ce370884b6b51b0fc3"
   },
   {
    "id": "retratos/recruit",
@@ -2683,8 +2995,8 @@
    "ferramenta": "o render do proprio jogo",
    "script": "tools/sertao/retratos.mjs",
    "licenca": "propria do projeto",
-   "bytes": 4186,
-   "sha256": "1b3f9a4ebdda8b885c3723d7c629261a96b49813913b9e7ce719bc21eaccaaff"
+   "bytes": 4160,
+   "sha256": "2dbc16954854aad8876f682f56e2c0ee9f204a402539b4d6217e3d97f6445bb2"
   },
   {
    "id": "retratos/rogue",
@@ -2696,8 +3008,8 @@
    "ferramenta": "o render do proprio jogo",
    "script": "tools/sertao/retratos.mjs",
    "licenca": "propria do projeto",
-   "bytes": 4208,
-   "sha256": "cedbad5cdf5af1c56825ab5f1141298b56f386dce6607d6171db737e1a2c13be"
+   "bytes": 4220,
+   "sha256": "e34e946a3813b40734727c882f80abb1c4048b2839595e7e7a45f15a3f14f4a4"
   },
   {
    "id": "retratos/scout",
@@ -2709,8 +3021,8 @@
    "ferramenta": "o render do proprio jogo",
    "script": "tools/sertao/retratos.mjs",
    "licenca": "propria do projeto",
-   "bytes": 4782,
-   "sha256": "29395eb32699bc279f755812171d6b318f40661826cf2135afcad21dbc40a29c"
+   "bytes": 4768,
+   "sha256": "a7e88162946367952ca39276bcbbdacbc44b25e27e0f3427fbeda83be895c730"
   },
   {
    "id": "retratos/serf",
@@ -2722,8 +3034,8 @@
    "ferramenta": "o render do proprio jogo",
    "script": "tools/sertao/retratos.mjs",
    "licenca": "propria do projeto",
-   "bytes": 4300,
-   "sha256": "693bb17696523a7268751d16ef58aa3f99a0eb2dd0f5b5a2cd4e8c95dc20d259"
+   "bytes": 4242,
+   "sha256": "d33c6bc2e1eeb9b200b4c8ad79ee52de7e6a2423da5c22486e401b5316389f77"
   },
   {
    "id": "retratos/stonemason",
@@ -2735,8 +3047,8 @@
    "ferramenta": "o render do proprio jogo",
    "script": "tools/sertao/retratos.mjs",
    "licenca": "propria do projeto",
-   "bytes": 3804,
-   "sha256": "08cd62fd88368f28d2ec098510f1b75a775c66d6ade60bffe5f5f8362461bb81"
+   "bytes": 3788,
+   "sha256": "48217334d369e9b10e0a6eead922cb86bf4af59dc1ca04d434879ac6c6028b51"
   },
   {
    "id": "retratos/sword_fighter",
@@ -2748,8 +3060,8 @@
    "ferramenta": "o render do proprio jogo",
    "script": "tools/sertao/retratos.mjs",
    "licenca": "propria do projeto",
-   "bytes": 4460,
-   "sha256": "19ecb1afb7ecda05810e1aa924eb8bcaf3b840ec04110f188bde9184b2b2969b"
+   "bytes": 4470,
+   "sha256": "36c7e7e0aabe1a1fb139e288b7876aab1b94945383350de8d23b6d1d672de9e6"
   },
   {
    "id": "retratos/vagabond",
@@ -2761,8 +3073,8 @@
    "ferramenta": "o render do proprio jogo",
    "script": "tools/sertao/retratos.mjs",
    "licenca": "propria do projeto",
-   "bytes": 4784,
-   "sha256": "604f4b8b708bc752b308d9fcfc0df0cfeb7ac06f96b9003a9b135809f99213b1"
+   "bytes": 4824,
+   "sha256": "4fc3ca7430b24706ac4411e4f58681ef0fc7c58e32cb12300e86562ca43acedb"
   },
   {
    "id": "retratos/warrior",
@@ -2774,8 +3086,8 @@
    "ferramenta": "o render do proprio jogo",
    "script": "tools/sertao/retratos.mjs",
    "licenca": "propria do projeto",
-   "bytes": 5240,
-   "sha256": "50511f63dfed81f536cb422401cb0138be65e1bfadbb8037f23cf11e1b613928"
+   "bytes": 5230,
+   "sha256": "63a883610faaf704eddbe986ff1850256900bc556bedb33ca7d277c420be433d"
   },
   {
    "id": "retratos/woodcutter",
@@ -2787,8 +3099,8 @@
    "ferramenta": "o render do proprio jogo",
    "script": "tools/sertao/retratos.mjs",
    "licenca": "propria do projeto",
-   "bytes": 4202,
-   "sha256": "d0be9913f0d22a59efa606defecb9cc794b368b80b7153b731572c019cf95700"
+   "bytes": 4208,
+   "sha256": "888bb2fec4ffe06c5ea3c9640d6b5aaa2e2e16933cdd6b1a3bbde68e50b25e8c"
   },
   {
    "id": "texturas/materia-cor",
@@ -2817,6 +3129,524 @@
    "licenca": "gerada para o projeto",
    "bytes": 1212974,
    "sha256": "08613f0f530c908c705612a6b70c9240aad6f0d94ed1369b211225f8b0807b46"
+  },
+  {
+   "id": "ui/build-icon-frame",
+   "grupo": "ui",
+   "nome": "build-icon-frame",
+   "arquivo": "ui/build-icon-frame.png",
+   "creditos": 0,
+   "origem": "gravura gerada para o projeto, montada com tabua, papel e quadro feitos por script",
+   "ferramenta": "Codex (imagem) + Pillow",
+   "script": "tools/sertao/hud.py",
+   "prompt": "tools/sertao/arte/hud/pedido-1.md e pedido-2.md",
+   "licenca": "gerada para o projeto",
+   "bytes": 3661,
+   "sha256": "6f4826b1d228ca14bb7223402c44a8d7a959b153d9f81ce31503f4c569021d0a"
+  },
+  {
+   "id": "ui/relogio-mostrador",
+   "grupo": "ui",
+   "nome": "relogio-mostrador",
+   "arquivo": "ui/clima/relogio-mostrador.png",
+   "creditos": 0,
+   "origem": "gravura gerada para o projeto, montada com tabua, papel e quadro feitos por script",
+   "ferramenta": "Codex (imagem) + Pillow",
+   "script": "tools/sertao/hud.py",
+   "prompt": "tools/sertao/arte/hud/pedido-1.md e pedido-2.md",
+   "licenca": "gerada para o projeto",
+   "bytes": 48446,
+   "sha256": "b36670020e33979ca23a5c3b3908f53d1305e456d7ae88ae4c8f76239af1abc2"
+  },
+  {
+   "id": "ui/relogio-ponteiro",
+   "grupo": "ui",
+   "nome": "relogio-ponteiro",
+   "arquivo": "ui/clima/relogio-ponteiro.png",
+   "creditos": 0,
+   "origem": "gravura gerada para o projeto, montada com tabua, papel e quadro feitos por script",
+   "ferramenta": "Codex (imagem) + Pillow",
+   "script": "tools/sertao/hud.py",
+   "prompt": "tools/sertao/arte/hud/pedido-1.md e pedido-2.md",
+   "licenca": "gerada para o projeto",
+   "bytes": 2522,
+   "sha256": "c2c1d1b2979db2ef03db6e73372ad0c67679a2b3d3561a7a6d313f8520764430"
+  },
+  {
+   "id": "ui/divider",
+   "grupo": "ui",
+   "nome": "divider",
+   "arquivo": "ui/divider.png",
+   "creditos": 0,
+   "origem": "gravura gerada para o projeto, montada com tabua, papel e quadro feitos por script",
+   "ferramenta": "Codex (imagem) + Pillow",
+   "script": "tools/sertao/hud.py",
+   "prompt": "tools/sertao/arte/hud/pedido-1.md e pedido-2.md",
+   "licenca": "gerada para o projeto",
+   "bytes": 6974,
+   "sha256": "9cbd48b103f2758867e66f0d02ec5f4db5ae6653be492c8ee3bfbd71ad6b958e"
+  },
+  {
+   "id": "ui/hud-comida",
+   "grupo": "ui",
+   "nome": "hud-comida",
+   "arquivo": "ui/hud-comida.png",
+   "creditos": 0,
+   "origem": "gravura gerada para o projeto, montada com tabua, papel e quadro feitos por script",
+   "ferramenta": "Codex (imagem) + Pillow",
+   "script": "tools/sertao/hud.py",
+   "prompt": "tools/sertao/arte/hud/pedido-1.md e pedido-2.md",
+   "licenca": "gerada para o projeto",
+   "bytes": 2523,
+   "sha256": "6d74fcba558d203305ff46af24a4a067ddd75f1bb3fb1a469fe5dbdea662816e"
+  },
+  {
+   "id": "ui/hud-gold",
+   "grupo": "ui",
+   "nome": "hud-gold",
+   "arquivo": "ui/hud-gold.png",
+   "creditos": 0,
+   "origem": "gravura gerada para o projeto, montada com tabua, papel e quadro feitos por script",
+   "ferramenta": "Codex (imagem) + Pillow",
+   "script": "tools/sertao/hud.py",
+   "prompt": "tools/sertao/arte/hud/pedido-1.md e pedido-2.md",
+   "licenca": "gerada para o projeto",
+   "bytes": 3065,
+   "sha256": "c12e4cd7718161c1cdca4b093433184456909bca244167f12d73f82b792f59e6"
+  },
+  {
+   "id": "ui/hud-populacao",
+   "grupo": "ui",
+   "nome": "hud-populacao",
+   "arquivo": "ui/hud-populacao.png",
+   "creditos": 0,
+   "origem": "gravura gerada para o projeto, montada com tabua, papel e quadro feitos por script",
+   "ferramenta": "Codex (imagem) + Pillow",
+   "script": "tools/sertao/hud.py",
+   "prompt": "tools/sertao/arte/hud/pedido-1.md e pedido-2.md",
+   "licenca": "gerada para o projeto",
+   "bytes": 3728,
+   "sha256": "411db334a9692a341c84eee3e12fc9edb826d805f7b365d7f08847f8efaccda9"
+  },
+  {
+   "id": "ui/hud-stone",
+   "grupo": "ui",
+   "nome": "hud-stone",
+   "arquivo": "ui/hud-stone.png",
+   "creditos": 0,
+   "origem": "gravura gerada para o projeto, montada com tabua, papel e quadro feitos por script",
+   "ferramenta": "Codex (imagem) + Pillow",
+   "script": "tools/sertao/hud.py",
+   "prompt": "tools/sertao/arte/hud/pedido-1.md e pedido-2.md",
+   "licenca": "gerada para o projeto",
+   "bytes": 4085,
+   "sha256": "2913b4594df6ab1eee7d9f688f6546cfa774e84f6a90fd0de7bbd626c817cb4c"
+  },
+  {
+   "id": "ui/hud-timber",
+   "grupo": "ui",
+   "nome": "hud-timber",
+   "arquivo": "ui/hud-timber.png",
+   "creditos": 0,
+   "origem": "gravura gerada para o projeto, montada com tabua, papel e quadro feitos por script",
+   "ferramenta": "Codex (imagem) + Pillow",
+   "script": "tools/sertao/hud.py",
+   "prompt": "tools/sertao/arte/hud/pedido-1.md e pedido-2.md",
+   "licenca": "gerada para o projeto",
+   "bytes": 2564,
+   "sha256": "97b158f0d4880c93bb099c2fb6132dd15b8d74a55d84d4695b473e63a439e917"
+  },
+  {
+   "id": "ui/locked-icon-frame",
+   "grupo": "ui",
+   "nome": "locked-icon-frame",
+   "arquivo": "ui/locked-icon-frame.png",
+   "creditos": 0,
+   "origem": "gravura gerada para o projeto, montada com tabua, papel e quadro feitos por script",
+   "ferramenta": "Codex (imagem) + Pillow",
+   "script": "tools/sertao/hud.py",
+   "prompt": "tools/sertao/arte/hud/pedido-1.md e pedido-2.md",
+   "licenca": "gerada para o projeto",
+   "bytes": 6073,
+   "sha256": "9c3ab9241d7c32c1cfbe648590bf4f7d29e9f0e4f3510fc8918ba1054b93de11"
+  },
+  {
+   "id": "ui/logo-pianco-completo",
+   "grupo": "ui",
+   "nome": "logo-pianco-completo",
+   "arquivo": "ui/logo-pianco-completo.png",
+   "creditos": 0,
+   "origem": "gravura gerada para o projeto, montada com tabua, papel e quadro feitos por script",
+   "ferramenta": "Codex (imagem) + Pillow",
+   "script": "tools/sertao/hud.py",
+   "prompt": "tools/sertao/arte/hud/pedido-1.md e pedido-2.md",
+   "licenca": "gerada para o projeto",
+   "bytes": 154333,
+   "sha256": "fa122d6a2399218ba4018bcfefbbaed56814c1760ba9c6135de5204972ded0ac"
+  },
+  {
+   "id": "ui/campanha",
+   "grupo": "ui",
+   "nome": "campanha",
+   "arquivo": "ui/menu/campanha.png",
+   "creditos": 0,
+   "origem": "gravura gerada para o projeto, montada com tabua, papel e quadro feitos por script",
+   "ferramenta": "Codex (imagem) + Pillow",
+   "script": "tools/sertao/hud.py",
+   "prompt": "tools/sertao/arte/hud/pedido-1.md e pedido-2.md",
+   "licenca": "gerada para o projeto",
+   "bytes": 4736,
+   "sha256": "f2fb885e0be232bc1cc7c579f3e82c1500642e9df26d56d72ce428e05bf1549c"
+  },
+  {
+   "id": "ui/capa",
+   "grupo": "ui",
+   "nome": "capa",
+   "arquivo": "ui/menu/capa.jpg",
+   "creditos": 0,
+   "origem": "gravura gerada para o projeto, montada com tabua, papel e quadro feitos por script",
+   "ferramenta": "Codex (imagem) + Pillow",
+   "script": "tools/sertao/hud.py",
+   "prompt": "tools/sertao/arte/hud/pedido-1.md e pedido-2.md",
+   "licenca": "gerada para o projeto",
+   "bytes": 219082,
+   "sha256": "5f03618551317301ed2176c5c0693b8470c5e69710ebb121ae6a95baed94b84a"
+  },
+  {
+   "id": "ui/cartao",
+   "grupo": "ui",
+   "nome": "cartao",
+   "arquivo": "ui/menu/cartao.png",
+   "creditos": 0,
+   "origem": "gravura gerada para o projeto, montada com tabua, papel e quadro feitos por script",
+   "ferramenta": "Codex (imagem) + Pillow",
+   "script": "tools/sertao/hud.py",
+   "prompt": "tools/sertao/arte/hud/pedido-1.md e pedido-2.md",
+   "licenca": "gerada para o projeto",
+   "bytes": 13716,
+   "sha256": "6bda1c0cf5be834b738fc289a76b361ef3b64b3fc0e045af343bc8158a3cf7f6"
+  },
+  {
+   "id": "ui/cidade",
+   "grupo": "ui",
+   "nome": "cidade",
+   "arquivo": "ui/menu/cidade.png",
+   "creditos": 0,
+   "origem": "gravura gerada para o projeto, montada com tabua, papel e quadro feitos por script",
+   "ferramenta": "Codex (imagem) + Pillow",
+   "script": "tools/sertao/hud.py",
+   "prompt": "tools/sertao/arte/hud/pedido-1.md e pedido-2.md",
+   "licenca": "gerada para o projeto",
+   "bytes": 31810,
+   "sha256": "6d2ec0b0666c868b4e7aa844649671a2ba27bce63a9c768a42074e1e72ead471"
+  },
+  {
+   "id": "ui/divisor-mandacaru",
+   "grupo": "ui",
+   "nome": "divisor-mandacaru",
+   "arquivo": "ui/menu/divisor-mandacaru.png",
+   "creditos": 0,
+   "origem": "gravura gerada para o projeto, montada com tabua, papel e quadro feitos por script",
+   "ferramenta": "Codex (imagem) + Pillow",
+   "script": "tools/sertao/hud.py",
+   "prompt": "tools/sertao/arte/hud/pedido-1.md e pedido-2.md",
+   "licenca": "gerada para o projeto",
+   "bytes": 7769,
+   "sha256": "28b10a421ee70fa0c1d27a20b7ed305ee2b93985349fa6cbf87b0f5349d0c2ed"
+  },
+  {
+   "id": "ui/enfeite-minimapa-direito",
+   "grupo": "ui",
+   "nome": "enfeite-minimapa-direito",
+   "arquivo": "ui/menu/enfeite-minimapa-direito.png",
+   "creditos": 0,
+   "origem": "gravura gerada para o projeto, montada com tabua, papel e quadro feitos por script",
+   "ferramenta": "Codex (imagem) + Pillow",
+   "script": "tools/sertao/hud.py",
+   "prompt": "tools/sertao/arte/hud/pedido-1.md e pedido-2.md",
+   "licenca": "gerada para o projeto",
+   "bytes": 24527,
+   "sha256": "778280733d93efba318b552060161249b066d53f88723a8e2082a98d6b2ff8e5"
+  },
+  {
+   "id": "ui/enfeite-minimapa-esquerdo",
+   "grupo": "ui",
+   "nome": "enfeite-minimapa-esquerdo",
+   "arquivo": "ui/menu/enfeite-minimapa-esquerdo.png",
+   "creditos": 0,
+   "origem": "gravura gerada para o projeto, montada com tabua, papel e quadro feitos por script",
+   "ferramenta": "Codex (imagem) + Pillow",
+   "script": "tools/sertao/hud.py",
+   "prompt": "tools/sertao/arte/hud/pedido-1.md e pedido-2.md",
+   "licenca": "gerada para o projeto",
+   "bytes": 24250,
+   "sha256": "526617c442f88cc1b913b12dea64e0867d935f2ddcd249b4a1112325d30b29cc"
+  },
+  {
+   "id": "ui/ferramenta-rua",
+   "grupo": "ui",
+   "nome": "ferramenta-rua",
+   "arquivo": "ui/menu/ferramenta-rua.png",
+   "creditos": 0,
+   "origem": "gravura gerada para o projeto, montada com tabua, papel e quadro feitos por script",
+   "ferramenta": "Codex (imagem) + Pillow",
+   "script": "tools/sertao/hud.py",
+   "prompt": "tools/sertao/arte/hud/pedido-1.md e pedido-2.md",
+   "licenca": "gerada para o projeto",
+   "bytes": 11446,
+   "sha256": "21b64e5a3868efda7238dc24d0b477ddb7f15c15a59a9fd8870be559e712dc63"
+  },
+  {
+   "id": "ui/rodape-sol",
+   "grupo": "ui",
+   "nome": "rodape-sol",
+   "arquivo": "ui/menu/rodape-sol.png",
+   "creditos": 0,
+   "origem": "gravura gerada para o projeto, montada com tabua, papel e quadro feitos por script",
+   "ferramenta": "Codex (imagem) + Pillow",
+   "script": "tools/sertao/hud.py",
+   "prompt": "tools/sertao/arte/hud/pedido-1.md e pedido-2.md",
+   "licenca": "gerada para o projeto",
+   "bytes": 36820,
+   "sha256": "5abd61e6bea84d0c1e6bde7ebbe1db6c87a3e9bffce8d5fc14ebcdf0766e065c"
+  },
+  {
+   "id": "ui/subaba-comer",
+   "grupo": "ui",
+   "nome": "subaba-comer",
+   "arquivo": "ui/menu/subaba-comer.png",
+   "creditos": 0,
+   "origem": "gravura gerada para o projeto, montada com tabua, papel e quadro feitos por script",
+   "ferramenta": "Codex (imagem) + Pillow",
+   "script": "tools/sertao/hud.py",
+   "prompt": "tools/sertao/arte/hud/pedido-1.md e pedido-2.md",
+   "licenca": "gerada para o projeto",
+   "bytes": 3630,
+   "sha256": "ada2a675d9fd42550a96f62ea258c69fbe69ac3e375bea6751f0432079984182"
+  },
+  {
+   "id": "ui/subaba-guerra",
+   "grupo": "ui",
+   "nome": "subaba-guerra",
+   "arquivo": "ui/menu/subaba-guerra.png",
+   "creditos": 0,
+   "origem": "gravura gerada para o projeto, montada com tabua, papel e quadro feitos por script",
+   "ferramenta": "Codex (imagem) + Pillow",
+   "script": "tools/sertao/hud.py",
+   "prompt": "tools/sertao/arte/hud/pedido-1.md e pedido-2.md",
+   "licenca": "gerada para o projeto",
+   "bytes": 5375,
+   "sha256": "c13b5ac6104f07dde1455f829a7093c0c8802d923b2dada85d09553293c22bb1"
+  },
+  {
+   "id": "ui/subaba-materia",
+   "grupo": "ui",
+   "nome": "subaba-materia",
+   "arquivo": "ui/menu/subaba-materia.png",
+   "creditos": 0,
+   "origem": "gravura gerada para o projeto, montada com tabua, papel e quadro feitos por script",
+   "ferramenta": "Codex (imagem) + Pillow",
+   "script": "tools/sertao/hud.py",
+   "prompt": "tools/sertao/arte/hud/pedido-1.md e pedido-2.md",
+   "licenca": "gerada para o projeto",
+   "bytes": 3910,
+   "sha256": "48ccbbaaffd3d0b5557aadb504427fdc5bdfb8a5809052a7671db68cb5a7b000"
+  },
+  {
+   "id": "ui/subaba-vila",
+   "grupo": "ui",
+   "nome": "subaba-vila",
+   "arquivo": "ui/menu/subaba-vila.png",
+   "creditos": 0,
+   "origem": "gravura gerada para o projeto, montada com tabua, papel e quadro feitos por script",
+   "ferramenta": "Codex (imagem) + Pillow",
+   "script": "tools/sertao/hud.py",
+   "prompt": "tools/sertao/arte/hud/pedido-1.md e pedido-2.md",
+   "licenca": "gerada para o projeto",
+   "bytes": 3316,
+   "sha256": "4d0f31bd26676f1b2f01a89f470cda453cb2c927ca95a420604f2f6e42899afe"
+  },
+  {
+   "id": "ui/titulo-mandacaru",
+   "grupo": "ui",
+   "nome": "titulo-mandacaru",
+   "arquivo": "ui/menu/titulo-mandacaru.png",
+   "creditos": 0,
+   "origem": "gravura gerada para o projeto, montada com tabua, papel e quadro feitos por script",
+   "ferramenta": "Codex (imagem) + Pillow",
+   "script": "tools/sertao/hud.py",
+   "prompt": "tools/sertao/arte/hud/pedido-1.md e pedido-2.md",
+   "licenca": "gerada para o projeto",
+   "bytes": 7017,
+   "sha256": "a868a6b8fa35a75d2be086039a9506d0480c52c54de06c0faa3868de3d3d08b8"
+  },
+  {
+   "id": "ui/minimap-compass-panel",
+   "grupo": "ui",
+   "nome": "minimap-compass-panel",
+   "arquivo": "ui/minimap-compass-panel.png",
+   "creditos": 0,
+   "origem": "gravura gerada para o projeto, montada com tabua, papel e quadro feitos por script",
+   "ferramenta": "Codex (imagem) + Pillow",
+   "script": "tools/sertao/hud.py",
+   "prompt": "tools/sertao/arte/hud/pedido-1.md e pedido-2.md",
+   "licenca": "gerada para o projeto",
+   "bytes": 11297,
+   "sha256": "d9ace133346246fb4abe4fa53036ba65f26d57a351b21925a81dcb916bd2fe1d"
+  },
+  {
+   "id": "ui/minimap-frame",
+   "grupo": "ui",
+   "nome": "minimap-frame",
+   "arquivo": "ui/minimap-frame.png",
+   "creditos": 0,
+   "origem": "gravura gerada para o projeto, montada com tabua, papel e quadro feitos por script",
+   "ferramenta": "Codex (imagem) + Pillow",
+   "script": "tools/sertao/hud.py",
+   "prompt": "tools/sertao/arte/hud/pedido-1.md e pedido-2.md",
+   "licenca": "gerada para o projeto",
+   "bytes": 37705,
+   "sha256": "4db5e29f5d42d4b414fb563de59cd704564608b400f0e89f918b8391bf40dcea"
+  },
+  {
+   "id": "ui/normal",
+   "grupo": "ui",
+   "nome": "normal",
+   "arquivo": "ui/newspaper_paper/normal.png",
+   "creditos": 0,
+   "origem": "gravura gerada para o projeto, montada com tabua, papel e quadro feitos por script",
+   "ferramenta": "Codex (imagem) + Pillow",
+   "script": "tools/sertao/hud.py",
+   "prompt": "tools/sertao/arte/hud/pedido-1.md e pedido-2.md",
+   "licenca": "gerada para o projeto",
+   "bytes": 61307,
+   "sha256": "b134326d2d7ef10f5c9969e7eca28167e9abd03a1aac039bc5c4f3677563942f"
+  },
+  {
+   "id": "ui/parchment-grain",
+   "grupo": "ui",
+   "nome": "parchment-grain",
+   "arquivo": "ui/parchment-grain.png",
+   "creditos": 0,
+   "origem": "gravura gerada para o projeto, montada com tabua, papel e quadro feitos por script",
+   "ferramenta": "Codex (imagem) + Pillow",
+   "script": "tools/sertao/hud.py",
+   "prompt": "tools/sertao/arte/hud/pedido-1.md e pedido-2.md",
+   "licenca": "gerada para o projeto",
+   "bytes": 2147,
+   "sha256": "3dc345853b01bdbe2e638df934df1c9f249a374833dbff30f0ad4ff1ecf59d96"
+  },
+  {
+   "id": "ui/resource-plank",
+   "grupo": "ui",
+   "nome": "resource-plank",
+   "arquivo": "ui/resource-plank.png",
+   "creditos": 0,
+   "origem": "gravura gerada para o projeto, montada com tabua, papel e quadro feitos por script",
+   "ferramenta": "Codex (imagem) + Pillow",
+   "script": "tools/sertao/hud.py",
+   "prompt": "tools/sertao/arte/hud/pedido-1.md e pedido-2.md",
+   "licenca": "gerada para o projeto",
+   "bytes": 14906,
+   "sha256": "c6da8ae30824d4d7304a99a8673cf06ec3f1ad8663c90dbe5bf9d44a8fb7ba0b"
+  },
+  {
+   "id": "ui/tab-active",
+   "grupo": "ui",
+   "nome": "tab-active",
+   "arquivo": "ui/tab-active.png",
+   "creditos": 0,
+   "origem": "gravura gerada para o projeto, montada com tabua, papel e quadro feitos por script",
+   "ferramenta": "Codex (imagem) + Pillow",
+   "script": "tools/sertao/hud.py",
+   "prompt": "tools/sertao/arte/hud/pedido-1.md e pedido-2.md",
+   "licenca": "gerada para o projeto",
+   "bytes": 8595,
+   "sha256": "f6bd3d9c9e08831ed648dc73a18981ce7d330262852bfe156612793eedf5f6e7"
+  },
+  {
+   "id": "ui/tab-cadeado",
+   "grupo": "ui",
+   "nome": "tab-cadeado",
+   "arquivo": "ui/tab-cadeado.png",
+   "creditos": 0,
+   "origem": "gravura gerada para o projeto, montada com tabua, papel e quadro feitos por script",
+   "ferramenta": "Codex (imagem) + Pillow",
+   "script": "tools/sertao/hud.py",
+   "prompt": "tools/sertao/arte/hud/pedido-1.md e pedido-2.md",
+   "licenca": "gerada para o projeto",
+   "bytes": 1640,
+   "sha256": "c8d0bc6132f10218c084938efe2b14815083e15933bdaba3aa3211c009674dfc"
+  },
+  {
+   "id": "ui/tab-construir-premium",
+   "grupo": "ui",
+   "nome": "tab-construir-premium",
+   "arquivo": "ui/tab-construir-premium.png",
+   "creditos": 0,
+   "origem": "gravura gerada para o projeto, montada com tabua, papel e quadro feitos por script",
+   "ferramenta": "Codex (imagem) + Pillow",
+   "script": "tools/sertao/hud.py",
+   "prompt": "tools/sertao/arte/hud/pedido-1.md e pedido-2.md",
+   "licenca": "gerada para o projeto",
+   "bytes": 11696,
+   "sha256": "dd930547f40c2f1920caad953948ed4f4e657ac84089a86684fb550ed2be71bb"
+  },
+  {
+   "id": "ui/tab-distribuicao-premium",
+   "grupo": "ui",
+   "nome": "tab-distribuicao-premium",
+   "arquivo": "ui/tab-distribuicao-premium.png",
+   "creditos": 0,
+   "origem": "gravura gerada para o projeto, montada com tabua, papel e quadro feitos por script",
+   "ferramenta": "Codex (imagem) + Pillow",
+   "script": "tools/sertao/hud.py",
+   "prompt": "tools/sertao/arte/hud/pedido-1.md e pedido-2.md",
+   "licenca": "gerada para o projeto",
+   "bytes": 10561,
+   "sha256": "c7e5b09738b632955dad5a5126725c93ae314ee24e6e1da6446de9c8bf388de5"
+  },
+  {
+   "id": "ui/tab-estatisticas-premium",
+   "grupo": "ui",
+   "nome": "tab-estatisticas-premium",
+   "arquivo": "ui/tab-estatisticas-premium.png",
+   "creditos": 0,
+   "origem": "gravura gerada para o projeto, montada com tabua, papel e quadro feitos por script",
+   "ferramenta": "Codex (imagem) + Pillow",
+   "script": "tools/sertao/hud.py",
+   "prompt": "tools/sertao/arte/hud/pedido-1.md e pedido-2.md",
+   "licenca": "gerada para o projeto",
+   "bytes": 7799,
+   "sha256": "5ffdcf1e0ee002c5b83a2656d63d6bf12d20af77f67e7e6a33fc531dbe6fcc03"
+  },
+  {
+   "id": "ui/tab-idle",
+   "grupo": "ui",
+   "nome": "tab-idle",
+   "arquivo": "ui/tab-idle.png",
+   "creditos": 0,
+   "origem": "gravura gerada para o projeto, montada com tabua, papel e quadro feitos por script",
+   "ferramenta": "Codex (imagem) + Pillow",
+   "script": "tools/sertao/hud.py",
+   "prompt": "tools/sertao/arte/hud/pedido-1.md e pedido-2.md",
+   "licenca": "gerada para o projeto",
+   "bytes": 9581,
+   "sha256": "4824c25c25a4d945cfb368112ca3c4e13e40bbdcae9592def59293adcf1f9bf2"
+  },
+  {
+   "id": "ui/tab-opcoes-premium",
+   "grupo": "ui",
+   "nome": "tab-opcoes-premium",
+   "arquivo": "ui/tab-opcoes-premium.png",
+   "creditos": 0,
+   "origem": "gravura gerada para o projeto, montada com tabua, papel e quadro feitos por script",
+   "ferramenta": "Codex (imagem) + Pillow",
+   "script": "tools/sertao/hud.py",
+   "prompt": "tools/sertao/arte/hud/pedido-1.md e pedido-2.md",
+   "licenca": "gerada para o projeto",
+   "bytes": 8150,
+   "sha256": "74c894de5a0f75ee4764cdc0835b2a0680067f3d9560fe240792a4a945673d43"
   }
  ]
 }

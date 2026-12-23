@@ -11,7 +11,7 @@ import { posicaoDaUnidade } from '../../sim/selectors';
 import type { Laco } from '../../laco';
 import type { Ferramenta } from '../../input/ferramenta';
 import type { Camada, Mao, Quadro, Recibo } from './nucleo/camada';
-import { resumoDaCena } from './nucleo/resumo';
+import { pontosErradosNaPlaca, resumoDaCena } from './nucleo/resumo';
 import { somarRecibo } from './sinais/recibo';
 import type { VisaoLocal } from './ponte/visao-local';
 import type { Acervo } from './acervo';
@@ -80,6 +80,8 @@ export interface Palco {
   readonly desenhista: WebGLRenderer;
   /** So para diagnostico: o que vai para a placa agora, em marcas que se comparam entre paginas. */
   resumo(): Record<string, string>;
+  /** Pontos das texturas do chao que na placa sao diferentes daqui. Zero e o certo; -1 e a que nunca subiu. */
+  chaoErradoNaPlaca(): readonly number[];
   readonly gpu: string;
   descartar(): void;
 }
@@ -367,6 +369,7 @@ export function montarPalco(o: OpcoesDoPalco): Palco {
     get destino() { return destino; },
     desenhista: renderer,
     resumo: () => resumoDaCena(cena, mundo.ambiente, mundo.chaoPintado()),
+    chaoErradoNaPlaca: () => mundo.chaoPintado().map((t) => pontosErradosNaPlaca(renderer, t)),
     get vista() { return vista; },
     get celulaSobOMouse() { return sobOMouse; },
     telaDaCelula(tile) {

@@ -1,0 +1,34 @@
+{
+  "camera": {
+    "pxPorCelula": 80,
+    "centro": [
+      41,
+      30.5
+    ]
+  },
+  "lado": 0,
+  "semente": 1,
+  "tick": 128,
+  "hash": "9dd8ffab9a63e4eb",
+  "clima": "seca",
+  "resolucao": [
+    1920,
+    1080
+  ],
+  "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "semModelo": [],
+  "leitura": "cor",
+  "momento": "1-com-rua",
+  "visto": {
+    "tick": 128,
+    "milho": 5,
+    "fuba": 0,
+    "progresso": 119,
+    "causa": null,
+    "anda": true,
+    "placa": null,
+    "giro": 0.03,
+    "ruas": 1
+  },
+  "sha256": "ac2d32fd64aa80390b35d65713430caadf094811b69de7f70491d9784ee0acfb"
+}

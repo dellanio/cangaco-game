@@ -43,7 +43,7 @@ export const observar = (aba) => aba.evaluate(() => {
   const j = window.__sertao; const { palco } = j; const s = j.estado(); const verde = palco.mundo.ambiente.uVerde.value;
   return {
     camera: { pxPorCelula: palco.vista.pxPorCelula, centro: [palco.vista.x, palco.vista.z] }, lado: j.lado, semente: s.rng.seed, tick: s.tick, hash: j.hash(),
-    clima: verde > 0.9 ? 'chuva' : verde < 0.1 ? 'seca' : 'passagem', resolucao: [window.innerWidth * window.devicePixelRatio, window.innerHeight * window.devicePixelRatio],
+    clima: verde > 0.9 ? 'chuva' : verde < 0.2 ? 'seca' : 'passagem', resolucao: [window.innerWidth * window.devicePixelRatio, window.innerHeight * window.devicePixelRatio],
     perfil: palco.perfil, placa: palco.gpu, semModelo: [...palco.mundo.gente.semModelo, ...palco.mundo.predios.semModelo],
   };
 });
@@ -74,7 +74,7 @@ export const nomear = (aba, rotulos = [], lado = null) => aba.evaluate(({ lista,
     const e = document.createElement('span');
     if (r.imagem !== undefined) { const i = document.createElement('img'); i.src = r.imagem; i.style.cssText = 'height:34px;display:block;margin:0 auto 2px'; e.append(i); }
     e.append(r.texto);
-    e.style.cssText = `position:absolute;left:${r.x}px;top:${r.y}px;translate:-50% 0;white-space:nowrap;text-align:center`;
+    e.style.cssText = `position:absolute;left:${r.x}px;top:${r.y}px;translate:-50% 0;white-space:${r.largo === undefined ? 'nowrap' : `normal;width:${r.largo}px`};text-align:center`;
     folha.append(e);
   }
   if (coluna !== null) {

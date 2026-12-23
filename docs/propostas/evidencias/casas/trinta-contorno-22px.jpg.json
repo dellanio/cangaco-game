@@ -1,0 +1,146 @@
+{
+  "camera": {
+    "pxPorCelula": 22,
+    "centro": [
+      48.5,
+      50.5
+    ]
+  },
+  "lado": 0,
+  "semente": 1,
+  "tick": 1,
+  "hash": "7732da8effbfd9e4",
+  "clima": "seca",
+  "resolucao": [
+    1920,
+    1080
+  ],
+  "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "semModelo": [],
+  "leitura": "cor",
+  "onde": {
+    "storehouse": [
+      48,
+      117
+    ],
+    "schoolhouse": [
+      180,
+      115
+    ],
+    "inn": [
+      323,
+      114
+    ],
+    "quarry": [
+      444,
+      96
+    ],
+    "woodcutters": [
+      576,
+      94
+    ],
+    "watchtower": [
+      697,
+      94
+    ],
+    "sawmill": [
+      59,
+      188
+    ],
+    "farm": [
+      191,
+      203
+    ],
+    "wineyard": [
+      312,
+      182
+    ],
+    "fishermans": [
+      444,
+      182
+    ],
+    "gold_mine": [
+      565,
+      164
+    ],
+    "coal_mine": [
+      708,
+      183
+    ],
+    "iron_mine": [
+      48,
+      258
+    ],
+    "weapons_workshop": [
+      191,
+      273
+    ],
+    "barracks": [
+      323,
+      302
+    ],
+    "marketplace": [
+      455,
+      282
+    ],
+    "church": [
+      576,
+      281
+    ],
+    "reservoir": [
+      719,
+      285
+    ],
+    "mill": [
+      48,
+      396
+    ],
+    "bakery": [
+      180,
+      392
+    ],
+    "swine_farm": [
+      323,
+      388
+    ],
+    "stables": [
+      455,
+      386
+    ],
+    "butchers": [
+      576,
+      386
+    ],
+    "tannery": [
+      708,
+      372
+    ],
+    "armory_workshop": [
+      48,
+      479
+    ],
+    "metallurgists": [
+      180,
+      477
+    ],
+    "town_hall": [
+      323,
+      475
+    ],
+    "iron_smithy": [
+      455,
+      455
+    ],
+    "weapon_smithy": [
+      587,
+      455
+    ],
+    "armor_smithy": [
+      719,
+      477
+    ]
+  },
+  "nivelDeDetalhe": 2,
+  "desenho": "contorno",
+  "sha256": "77c433c42d6b2d8ebc572311aa0544980a8b12d079b0024d773cc69878a9cf30"
+}

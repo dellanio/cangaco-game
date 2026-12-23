@@ -1,0 +1,146 @@
+{
+  "camera": {
+    "pxPorCelula": 44,
+    "centro": [
+      48.5,
+      50.5
+    ]
+  },
+  "lado": 0,
+  "semente": 1,
+  "tick": 1,
+  "hash": "7732da8effbfd9e4",
+  "clima": "seca",
+  "resolucao": [
+    1920,
+    1080
+  ],
+  "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "semModelo": [],
+  "leitura": "cor",
+  "onde": {
+    "storehouse": [
+      97,
+      234
+    ],
+    "schoolhouse": [
+      361,
+      231
+    ],
+    "inn": [
+      647,
+      228
+    ],
+    "quarry": [
+      889,
+      193
+    ],
+    "woodcutters": [
+      1153,
+      189
+    ],
+    "watchtower": [
+      1395,
+      189
+    ],
+    "sawmill": [
+      119,
+      377
+    ],
+    "farm": [
+      383,
+      406
+    ],
+    "wineyard": [
+      625,
+      364
+    ],
+    "fishermans": [
+      889,
+      364
+    ],
+    "gold_mine": [
+      1131,
+      327
+    ],
+    "coal_mine": [
+      1417,
+      365
+    ],
+    "iron_mine": [
+      97,
+      516
+    ],
+    "weapons_workshop": [
+      383,
+      546
+    ],
+    "barracks": [
+      647,
+      603
+    ],
+    "marketplace": [
+      911,
+      565
+    ],
+    "church": [
+      1153,
+      562
+    ],
+    "reservoir": [
+      1439,
+      571
+    ],
+    "mill": [
+      97,
+      791
+    ],
+    "bakery": [
+      361,
+      785
+    ],
+    "swine_farm": [
+      647,
+      776
+    ],
+    "stables": [
+      911,
+      772
+    ],
+    "butchers": [
+      1153,
+      772
+    ],
+    "tannery": [
+      1417,
+      745
+    ],
+    "armory_workshop": [
+      97,
+      958
+    ],
+    "metallurgists": [
+      361,
+      954
+    ],
+    "town_hall": [
+      647,
+      951
+    ],
+    "iron_smithy": [
+      911,
+      910
+    ],
+    "weapon_smithy": [
+      1175,
+      911
+    ],
+    "armor_smithy": [
+      1439,
+      954
+    ]
+  },
+  "nivelDeDetalhe": 1,
+  "desenho": "contorno",
+  "sha256": "4cfb09d8820c773c4b677c2c2b474df614e6b80c45d78ca74a102039d1be8a44"
+}

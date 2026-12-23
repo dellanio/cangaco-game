@@ -1,6 +1,7 @@
 // Um resumo de tudo o que iria para a placa: malhas a mostra, os numeros de cada copia e as texturas que o estado pinta. A ordem em
 // que cada lote nasceu nao conta, so o que ele mostra. Para teste e diagnostico: nada do jogo depende daqui.
-import type { BufferAttribute, InstancedBufferGeometry, Mesh, Scene, Texture } from 'three';
+import { DataUtils, HalfFloatType } from 'three';
+import type { BufferAttribute, DataTexture, InstancedBufferGeometry, Mesh, Scene, Texture, WebGLRenderer } from 'three';
 import type { Ambiente } from '../materia/ambiente';
 import type { Fileiras } from '../materia/lote-unico';
 
@@ -10,6 +11,30 @@ export function marcaDosBytes(a: ArrayBufferView): string {
   let h = 0x811c9dc5; let g = 0x9e3779b9;
   for (const x of b) { h = Math.imul(h ^ x, 0x01000193); g = Math.imul(g ^ x, 0x01000193) ^ (g >>> 13); }
   return `${(h >>> 0).toString(16).padStart(8, '0')}${(g >>> 0).toString(16).padStart(8, '0')}`;
+}
+
+/** Quantos pontos da textura que esta NA PLACA diferem dos numeros daqui; -1 se ela ainda nao subiu. O resumo la embaixo le os bytes
+ *  deste lado, e por isso nao viu os retalhos de altura que caiam no lugar errado: so a placa conta isso. */
+export function pontosErradosNaPlaca(renderer: WebGLRenderer, t: DataTexture): number {
+  const dona = (renderer.properties.get(t) as { __webglTexture?: WebGLTexture }).__webglTexture;
+  if (dona === undefined) return -1;
+  const gl = renderer.getContext() as WebGL2RenderingContext;
+  const { width: w, height: h } = t.image; const daqui = t.image.data as unknown as Uint8Array | Uint16Array;
+  const meia = t.type === HalfFloatType; const canais = daqui.length / (w * h);
+  const de = meia ? new Float32Array(w * h * 4) : new Uint8Array(w * h * 4);
+  const quadro = gl.createFramebuffer();
+  gl.bindFramebuffer(gl.READ_FRAMEBUFFER, quadro);
+  gl.framebufferTexture2D(gl.READ_FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, dona, 0);
+  gl.readPixels(0, 0, w, h, gl.RGBA, meia ? gl.FLOAT : gl.UNSIGNED_BYTE, de);
+  gl.bindFramebuffer(gl.READ_FRAMEBUFFER, null);
+  gl.deleteFramebuffer(quadro);
+  renderer.resetState();
+  let errados = 0;
+  for (let i = 0; i < w * h; i += 1) for (let c = 0; c < canais; c += 1) {
+    const certo = daqui[i * canais + c]!;
+    if (de[i * 4 + c] !== (meia ? DataUtils.fromHalfFloat(certo) : certo)) { errados += 1; break; }
+  }
+  return errados;
 }
 
 export function resumoDaCena(cena: Scene, ambiente: Ambiente, chao: readonly Texture[]): Record<string, string> {

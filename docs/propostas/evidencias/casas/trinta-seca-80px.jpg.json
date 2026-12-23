@@ -1,0 +1,146 @@
+{
+  "camera": {
+    "pxPorCelula": 80,
+    "centro": [
+      48.5,
+      50.5
+    ]
+  },
+  "lado": 0,
+  "semente": 1,
+  "tick": 1,
+  "hash": "7732da8effbfd9e4",
+  "clima": "seca",
+  "resolucao": [
+    3220,
+    1840
+  ],
+  "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "semModelo": [],
+  "leitura": "cor",
+  "onde": {
+    "storehouse": [
+      176,
+      379
+    ],
+    "schoolhouse": [
+      656,
+      373
+    ],
+    "inn": [
+      1176,
+      369
+    ],
+    "quarry": [
+      1616,
+      305
+    ],
+    "woodcutters": [
+      2096,
+      297
+    ],
+    "watchtower": [
+      2536,
+      298
+    ],
+    "sawmill": [
+      216,
+      639
+    ],
+    "farm": [
+      696,
+      693
+    ],
+    "wineyard": [
+      1136,
+      616
+    ],
+    "fishermans": [
+      1616,
+      615
+    ],
+    "gold_mine": [
+      2056,
+      549
+    ],
+    "coal_mine": [
+      2576,
+      618
+    ],
+    "iron_mine": [
+      176,
+      893
+    ],
+    "weapons_workshop": [
+      696,
+      946
+    ],
+    "barracks": [
+      1176,
+      1051
+    ],
+    "marketplace": [
+      1656,
+      981
+    ],
+    "church": [
+      2096,
+      977
+    ],
+    "reservoir": [
+      2616,
+      992
+    ],
+    "mill": [
+      176,
+      1393
+    ],
+    "bakery": [
+      656,
+      1380
+    ],
+    "swine_farm": [
+      1176,
+      1365
+    ],
+    "stables": [
+      1656,
+      1357
+    ],
+    "butchers": [
+      2096,
+      1358
+    ],
+    "tannery": [
+      2576,
+      1308
+    ],
+    "armory_workshop": [
+      176,
+      1697
+    ],
+    "metallurgists": [
+      656,
+      1688
+    ],
+    "town_hall": [
+      1176,
+      1683
+    ],
+    "iron_smithy": [
+      1656,
+      1609
+    ],
+    "weapon_smithy": [
+      2136,
+      1610
+    ],
+    "armor_smithy": [
+      2616,
+      1688
+    ]
+  },
+  "nivelDeDetalhe": 0,
+  "desenho": "luz do jogo",
+  "sha256": "af1d5b6fcf07ed380117b62ccded971f98360d296db67f4824e68f76f23bca25"
+}

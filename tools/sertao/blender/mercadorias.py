@@ -94,8 +94,31 @@ def feixe(m, qual, desloca):
         with m.em(Matrix.Translation((desloca, dy, 0))): arma(m, qual, g, z=.03 + .022 * i)
 
 
+def laminas(m, qual):
+    """Tres laminas deitadas com o lado para cima, que e o que a camera ve: de pe, o aco sumia num risco preto. O facao e largo e
+    de cabo de pau; a peixeira e fina, de cabo de osso, e uma delas vai na bainha de couro."""
+    facao = qual == 'facao'
+    comp, larga = (.30, .088) if facao else (.36, .046)
+    n = 3 if m.nivel == 0 else 2
+    for i, (y, g) in enumerate((((-.085, .10), (.005, -.08), (.095, .05)) if facao else ((-.070, .07), (.0, -.05), (.075, .04)))[:3 if m.nivel < 2 else 2]):
+        z = .020 + .020 * i
+        with peca(m, -.17 if facao else -.18, y, z, g):
+            m.vara((-.055, 0, 0), (.055, 0, 0), .016, .014, 'liso', lados=5 if m.nivel < 2 else 3, tom=mult(COR['pau'], 1.35) if facao else COR['branco'])
+            if m.nivel < 2: m.caixa(.050, .066, -.026, .026, -.012, .012, 'metal', tom=COR['latao'])
+            embainhada = not facao and i == 1
+            pts = [(.06 + comp * k / n, (.030 if facao else 0) * (k / n) ** 2, larga * (1 + (.18 if facao else -.12) * k / n) * (.30 if k == n else 1)) for k in range(n + 1)]
+            for (xa, ya, la), (xb, yb, lb) in zip(pts, pts[1:]):
+                q = [(xa, ya - la * .5, .004), (xb, yb - lb * .5, .004), (xb, yb + lb * .5, .004), (xa, ya + la * .5, .004)]
+                # 'liso' e claro: a camada de metal devolve o ceu, e aqui nao ha ceu para devolver
+                m.face(q, 'couro' if embainhada else 'liso', tom=mult(COR['vermelho'], 1.5) if embainhada else mult(COR['aco'], 1.12), normais=[(0, -.25, 1)] * 4)
+            if m.nivel == 0 and not embainhada:
+                fio = [(p[0], p[1] - p[2] * .5, .0055) for p in pts] + [(p[0], p[1] - p[2] * .26, .0055) for p in reversed(pts)]
+                for k in range(n): m.face([fio[k], fio[k + 1], fio[2 * n - k], fio[2 * n + 1 - k]], 'liso', tom=mult(COR['aco'], 1.55), normais=[(0, -.5, 1)] * 4)
+
+
 def gibao(m, reforcado):
-    c = COR['couro'] if reforcado else COR['couro_claro']
+    # de longe a cor separa os dois; de perto, a cruz de tiras cruas e as ombreiras de chapa
+    c = mult(COR['couro'], .78) if reforcado else mult(COR['couro_claro'], 1.55)
     m.tubo([((0, 0, .0), .135, .085, (0, 0, 1)), ((0, 0, .10), .115, .072, (0, 0, 1)), ((0, 0, .22), .132, .078, (0, 0, 1)), ((0, 0, .275), .085, .055, (0, 0, 1)), ((0, 0, .29), .050, .042, (0, 0, 1))], 'couro', mult(c, 1.1), 9)
     for x in (-1, 1): m.vara((.115 * x, 0, .245), (.185 * x, -.01, .10), .042, .034, 'couro', lados=6, tom=mult(c, 1.0))
     if m.nivel == 0:
@@ -103,6 +126,15 @@ def gibao(m, reforcado):
         if reforcado:
             for x in (-1, 1):
                 for z in (.07, .14, .21): m.bola((.062 * x, -.074, z), (.012, .009, .012), 'metal', COR['aco'], 5, 2)
+    if reforcado:
+        tira = mult(COR['branco'], .92)
+        for x in (-1, 1):
+            m.caixa(.105 * x - .034, .105 * x + .034, -.052, .052, .232, .262, 'liso', tom=mult(COR['aco'], 1.05), chanfro=.008 if m.nivel == 0 else 0)
+            if m.nivel < 2:
+                # a tira passa um tanto por fora do peito e das costas: a camera ve as costas quando ele carrega de lado
+                for y, s in ((-.090, -1), (.090, 1)):
+                    q = [(-.098 * x - .013, y, .055), (-.098 * x + .013, y, .055), (.062 * x + .013, y * .93, .245), (.062 * x - .013, y * .93, .245)]
+                    m.face(q if s < 0 else list(reversed(q)), 'liso', tom=tira, normais=[(0, s, .4)] * 4)
     if reforcado: m.tubo([((0, 0, .055), .131, .083, (0, 0, 1)), ((0, 0, .088), .126, .080, (0, 0, 1))], 'couro', mult(COR['couro_escuro'], 1.0), 9)
 
 
@@ -207,8 +239,8 @@ def montar(ident, nivel):
                 m.bola((0, 0, .008), (.125, .034, .034), 'liso', C['peixe_costas'], 6, 3, .6, 1.0)
                 if nivel < 2:
                     m.face([(.12, 0, .002), (.20, -.045, .004), (.18, 0, .003), (.20, .045, .004)], 'metal', tom=C['peixe_costas'], normais=[(0, 0, 1)] * 4)
-    elif ident == 'hand_axe': feixe(m, 'facao', -.14)
-    elif ident == 'sword': feixe(m, 'peixeira', -.18)
+    elif ident == 'hand_axe': laminas(m, 'facao')
+    elif ident == 'sword': laminas(m, 'peixeira')
     elif ident == 'lance': feixe(m, 'aguilhada', -.14)
     elif ident == 'pike': feixe(m, 'ferrao', -.33)
     elif ident == 'longbow': feixe(m, 'bodoque', 0)

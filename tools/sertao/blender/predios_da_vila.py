@@ -103,7 +103,7 @@ def acude(m):
     alto = lambda i: 0.18 + 0.26 * max(0.0, -math.sin(2 * math.pi * i / n)) ** 0.7
     with m.fase('alicerce'):
         # a cava: o barro batido que a enxada abre antes do muro
-        for i in range(n): m.face([P(i, 0.0, 0.03), P(i, 1.08, 0.03), P(i + 1, 1.08, 0.03)], 'lama', tom=m.tom(0.95, 0.06))
+        m.face([P(i, 1.08, 0.03) for i in range(n)], 'lama', tom=(0.95,) * 3)
     with m.fase('acabamento'):
         fundo, meio, margem = liso('#2c4f57'), liso('#3f6d70'), liso('#769e88')
         for i in range(n):

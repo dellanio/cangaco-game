@@ -88,6 +88,20 @@ function botaoDaGrade(classe: string, nome: string, detalhe: string | null): HTM
 }
 
 /** F35 — o nome de uma mercadoria no tema, ou o id neutro quando falta. */
+/** O endereco do icone de uma mercadoria, ou `null`: a pagina que tem os icones os entrega em `montarPainelPredio`. */
+let iconeDaMercadoria: (id: string) => string | null = () => null;
+
+/** Poe o icone antes do texto. Quem le pelo nome continua lendo: a imagem e muda para o leitor de tela. */
+function comIcone(em: HTMLElement, mercadoria: string): void {
+  const url = iconeDaMercadoria(mercadoria);
+  if (url === null) return;
+  const img = document.createElement('img');
+  img.className = 'icone-da-mercadoria';
+  img.src = url; img.alt = ''; img.decoding = 'sync'; img.draggable = false;
+  em.prepend(img);
+  em.classList.add('com-icone');
+}
+
 function nomeDaMercadoria(id: string): string {
   return temaDeMercadorias[id] ?? id;
 }
@@ -209,6 +223,7 @@ function desenharAceiteDoArmazem(
     qtd.className = 'quantidade';
     qtd.textContent = String(m.quantidade);
     botao.append(nome, qtd);
+    comIcone(botao, m.mercadoria);
     const alvo = !m.aceita;
     botao.addEventListener('click', () => {
       emitir({ type: 'SetStorehouseAccept', predio, mercadoria: m.mercadoria, aceita: alvo });
@@ -238,6 +253,7 @@ function desenharEncomenda(
   for (const s of encomenda.saidas) {
     const emCurso = encomenda.emCurso === s.mercadoria;
     const l = linha('encomenda-saida', nomeDaMercadoria(s.mercadoria), '');
+    comIcone(l, s.mercadoria);
     l.dataset.encomenda = s.mercadoria;
     l.dataset.falta = String(s.falta);
     l.dataset.emCurso = String(emCurso);
@@ -323,6 +339,7 @@ function gaveta(classe: string, rotulo: string, itens: readonly ItemDeEstoque[])
     span.className = 'item';
     span.dataset.mercadoria = item.mercadoria;
     span.textContent = `${temaDeMercadorias[item.mercadoria] ?? item.mercadoria} ${item.quantidade}`;
+    comIcone(span, item.mercadoria);
     div.append(span);
   }
   return div;
@@ -607,7 +624,10 @@ export function montarPainelPredio(
   mercadorias: readonly string[],
   /** F-REPL-d — os modos de `receitas[tipo].modos`, ou `null`; tambem da raiz. */
   modosDoTipo: (tipo: string) => ModosDoTipo | null,
+  /** K-TRANSPORTE-CADEIAS-FILMADAS — o icone de cada mercadoria; sem ele, o painel fica so com os nomes. */
+  icone: (mercadoria: string) => string | null = () => null,
 ): PainelPredio {
+  iconeDaMercadoria = icone;
   const encontrado = document.getElementById('painel-predio');
   if (encontrado === null) throw new Error('painel-predio: falta #painel-predio no index.html');
   const raiz: HTMLElement = encontrado;

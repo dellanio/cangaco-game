@@ -249,7 +249,7 @@ export function iniciarPartida(o: OpcoesDaPartida): void {
   const distribuicao = montarDistribuicao(enviar);
   const avisoDoTempo = montarAvisoDoTempo();
   const menu = montarMenuBuild(ferramenta, iconeDoPredio);
-  const painel = montarPainelPredio(selecao, enviar, gameData.economia.mercadorias, (tipo) => modosDoTipo(gameData.producao.receitas, tipo));
+  const painel = montarPainelPredio(selecao, enviar, gameData.economia.mercadorias, (tipo) => modosDoTipo(gameData.producao.receitas, tipo), iconeDaMercadoria);
   const painelGrupo = montarPainelGrupo(selecaoMilitar, enviar, soldadosDoJogador, gameData);
   document.body.classList.add('premium');
   const barraDaTropa = montarBarraDaTropa(selecaoMilitar, soldadosDoJogador, gameData, retratosDaTropa);

@@ -66,14 +66,27 @@ async function fotografar() {
     modelo.niveis[0].computeBoundingBox();
     return new Box3().copy(modelo.niveis[0].boundingBox).translate(new Vector3(x, 0, z));
   };
+  /** A caixa do modelo girado. A lanca e comprida demais para um quadrado: o icone mostra a ponta, que e o que a distingue. */
+  const COMPRIDA = 1; const PONTA = 0.62;
+  function caixaDaCarga(modelo, x, z, giro) {
+    const { min, max } = caixaDe(modelo, 0, 0);
+    const deX = max.x - min.x > COMPRIDA ? max.x - PONTA : min.x;
+    const cantos = [[deX, min.z], [deX, max.z], [max.x, min.z], [max.x, max.z]].map(([a, b]) => new Vector3(x + a * Math.cos(giro) + b * Math.sin(giro), 0, z - a * Math.sin(giro) + b * Math.cos(giro)));
+    const caixa = new Box3().setFromPoints(cantos);
+    caixa.min.y = min.y; caixa.max.y = max.y;
+    return caixa;
+  }
+  /** O bicho se reconhece de perfil; o resto, um pouco de quina. */
+  const giroDaCarga = (modelo) => { const { min, max } = caixaDe(modelo, 0, 0); return max.z - min.z > (max.x - min.x) * 1.8 ? 1.25 : 0.45; };
   const cor = corDoBando(LADO_DO_JOGADOR);
   for (const [grupo, modelos] of [['icones-predios', acervo.predios], ['icones-mercadorias', acervo.mercadorias]]) {
     for (const [id, modelo] of modelos) {
       const lote = new FamiliaDePecas(cena, ambiente, [{ nome: id, modelo, sombra: true }]);
-      lote.por(0, 4, 0, 4, grupo === 'icones-mercadorias' ? 0.45 : 0, 1, 0, 0.06, 1, cor.r, cor.g, cor.b, 0);
+      const carga = grupo === 'icones-mercadorias'; const giro = carga ? giroDaCarga(modelo) : 0;
+      lote.por(0, 4, 0, 4, giro, 1, 0, 0.06, 1, cor.r, cor.g, cor.b, 0);
       lote.enviar();
-      const caixa = caixaDe(modelo, 4, 4);
-      if (grupo === 'icones-predios') { caixa.min.y = 0; caixa.max.y = Math.min(caixa.max.y, 2.3); }
+      const caixa = carga ? caixaDaCarga(modelo, 4, 4, giro) : caixaDe(modelo, 4, 4);
+      if (grupo === 'icones-predios') { caixa.min.y = 0; caixa.max.y = Math.min(caixa.max.y, 2.5); }
       await foto(grupo, id, caixa);
       lote.descartar();
     }

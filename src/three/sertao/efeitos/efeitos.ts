@@ -8,13 +8,17 @@ import type { Alturas } from '../mundo/alturas';
 import type { Quadro } from '../nucleo/camada';
 import type { VisaoLocal } from '../ponte/visao-local';
 import type { CamadaDePredios } from '../predios/camada';
+import { focosDaCasa } from './focos';
+import type { Foco } from './focos';
 import { JEITO, Particulas } from './particulas';
 
 /** Segundos de jogo entre dois bafos da mesma chamine. */
 const BAFO = 0.34;
+/** Segundos de jogo entre duas linguas de fogo da mesma casa. */
+const ENTRE_CHAMAS = 0.035;
 /** Passos em que o entulho ainda fumega. */
 const FUMEGA = 260;
-const COR = { fumaca: [0.62, 0.57, 0.51], fuligem: [0.10, 0.085, 0.075], poeira: [0.55, 0.40, 0.26], lasca: [0.42, 0.26, 0.13], sangue: [0.30, 0.03, 0.02], fogo: [1.0, 0.36, 0.06] } as const;
+const COR = { fumaca: [0.62, 0.57, 0.51], fuligem: [0.10, 0.085, 0.075], poeira: [0.55, 0.40, 0.26], lasca: [0.42, 0.26, 0.13], sangue: [0.30, 0.03, 0.02], fogo: [1.0, 0.24, 0.025] } as const;
 
 export interface Efeitos {
   readonly particulas: Particulas;
@@ -30,6 +34,12 @@ export function criarEfeitos(cena: Scene, a: Ambiente, acervo: Acervo, alturas: 
   /** Onde cada casa estava no passo anterior: a que caiu ja saiu do estado quando o aviso chega. */
   const casas = new Map<string, { readonly x: number; readonly z: number; readonly lado: number }>();
   const s = (m: number): number => (p.acaso() - 0.5) * 2 * m;
+  const focos = new Map<string, readonly Foco[]>();
+  function queimamEm(tipo: string): readonly Foco[] {
+    let f = focos.get(tipo);
+    if (f === undefined) { const m = acervo.predios.get(tipo); f = m === undefined ? [] : focosDaCasa(m); focos.set(tipo, f); }
+    return f;
+  }
   const agora = (): number => a.uTempo.value;
   function poeira(x: number, z: number, quantas: number, raio: number, forca: number): void {
     for (let i = 0; i < quantas; i += 1) p.nascer(agora(), JEITO.poeira, x + s(raio), alturas.em(x, z) + 0.05, z + s(raio), s(0.25), 0.18 + p.acaso() * 0.2, s(0.2), 0.7 + p.acaso() * 0.6, 0.06, 0.22 + raio * 0.3, ...COR.poeira, forca);
@@ -69,12 +79,18 @@ export function criarEfeitos(cena: Scene, a: Ambiente, acervo: Acervo, alturas: 
         if ((!v.anda || ancora === undefined) && !queima) continue;
         const t = (relogio.get(v.id) ?? p.acaso() * BAFO) - dt;
         if (t > 0) { relogio.set(v.id, t); continue; }
-        relogio.set(v.id, (queima ? 0.12 : BAFO) * (0.8 + p.acaso() * 0.4));
+        relogio.set(v.id, (queima ? ENTRE_CHAMAS : BAFO) * (0.8 + p.acaso() * 0.4));
         const y = alturas.em(v.cx, v.cz);
         if (queima) {
-          const x = v.cx + s((v.lote.x1 - v.lote.x0) * 0.32); const z = v.cz + s(0.5);
-          p.nascer(agora(), JEITO.bafo, x, y + 1.3, z, s(0.1), 0.75, 0, 2.6, 0.16, 0.75, ...COR.fuligem, 0.62);
-          for (let i = 0; i < 2; i += 1) p.nascer(agora(), JEITO.poeira, x + s(0.2), y + 1.1 + p.acaso() * 0.3, z + 0.1, s(0.08), 0.7, 0, 0.5, 0.18, 0.05, ...COR.fogo, 0.9);
+          const focos = queimamEm(v.tipo);
+          const foco = focos[Math.floor(p.acaso() * focos.length)];
+          if (foco === undefined) continue;
+          const x = v.cx + foco[0] + s(0.26); const z = v.cz + foco[2] + s(0.12); const alto = y + foco[1];
+          // quanto pior a casa, maior o fogo
+          const forte = 0.75 + v.dano * 0.5;
+          p.nascer(agora(), JEITO.chama, x, alto + 0.16, z, 0, 0.30 + p.acaso() * 0.25, 0, 0.55 + p.acaso() * 0.35, (0.22 + p.acaso() * 0.20) * forte, 0, ...COR.fogo, 0.96);
+          if (p.acaso() < 0.27) p.nascer(agora(), JEITO.bafo, x, alto + 0.5, z, s(0.1), 0.75, 0, 2.6, 0.16, 0.80, ...COR.fuligem, 0.62);
+          if (p.acaso() < 0.07) p.nascer(agora(), JEITO.fagulha, x, alto + 0.3, z, s(0.5), 1.4 + p.acaso(), s(0.3), 0.9, 0.028, 0.012, ...COR.fogo, 1);
         } else if (ancora !== undefined) {
           p.nascer(agora(), JEITO.bafo, v.cx + ancora.x + s(0.03), y + ancora.y, v.cz + ancora.z + s(0.03), s(0.04), 0.46 + p.acaso() * 0.12, 0, 3.2 + p.acaso(), 0.09, 0.46, ...COR.fumaca, 0.58);
         }

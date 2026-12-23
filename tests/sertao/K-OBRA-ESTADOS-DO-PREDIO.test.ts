@@ -9,6 +9,7 @@ import { completarObra } from '../../src/sim/state';
 import type { GameState, Predio, PredioCompleto, PredioEmObra } from '../../src/sim/state';
 import { step } from '../../src/sim/tick';
 import { danoDoPredio, estadoNaTela, hpTotal, oficioDoPredio, progressoDaObra } from '../../src/three/sertao/predios/estado';
+import { focosDaCasa } from '../../src/three/sertao/efeitos/focos';
 import { RUINA } from '../../src/three/sertao/predios/camada';
 import { campoAberto, campoVazio, com, soldado } from '../helpers/campo-de-batalha';
 import { abrirTela, acervoDoDisco, resumoDaTela } from './apoio';
@@ -79,13 +80,23 @@ describe('K-OBRA-ESTADOS-DO-PREDIO', () => {
       expect(t.mundo.predios.ruinas.map((r) => [r.tipo, r.lado]), tipo).toEqual([[tipo, 0]]);
       expect(faces(tipo, 1, 1).entulho, `${tipo}: entulho`).toBeGreaterThan(8);
     }
-  });
+  // trinta mundos inteiros: a folga so impede que uma maquina ocupada pareca um travamento
+  }, 60_000);
 
   it('da primeira enxadada a ultima martelada a obra so sobe', () => {
     const subida = [...[0, 0.01, 0.3, 0.7, 1].map((nivelado) => obra('bakery', { nivelado })), ...[0.01, 0.2, 0.5, 0.8, 0.99].map((k) => obra('bakery', { nivelado: 1, hp: Math.ceil(def('bakery').hp * k) })), pronta('bakery')].map(progressoDaObra);
     subida.slice(1).forEach((n, i) => { expect(n, String(i)).toBeGreaterThan(subida[i]!); });
     expect(subida.at(-1)).toBe(1);
     expect(Math.max(...subida.slice(0, -1))).toBeLessThan(1);
+  });
+
+  it('toda casa tem tres lugares certos de queimar: no lote dela, no alto dela e longe um do outro', () => {
+    for (const [tipo, m] of acervo.predios) {
+      const focos = focosDaCasa(m); const [largo, fundo] = m.lote!;
+      expect(focos.length, tipo).toBe(3);
+      for (const [x, y, z] of focos) { expect(Math.abs(x), tipo).toBeLessThan(largo / 2 + 0.4); expect(Math.abs(z), tipo).toBeLessThan(fundo / 2 + 0.4); expect(y, tipo).toBeGreaterThan(0.2); }
+      for (let i = 0; i < 3; i += 1) for (let j = i + 1; j < 3; j += 1) expect(Math.hypot(focos[i]![0] - focos[j]![0], focos[i]![2] - focos[j]![2]), tipo).toBeGreaterThan(0.2);
+    }
   });
 
   it('o conserto desfaz a avaria na ordem inversa, peca por peca', () => {
