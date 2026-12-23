@@ -118,6 +118,22 @@ async function salaIniciada({ origem, servidor, nova }) {
  *  jogando ao lado (sem placa de video), a 2D leva ~28 s para montar as texturas; com 30 s o roteiro falhava com a volta certa. */
 const ESPERA_DA_PAGINA = 90_000;
 
+/**
+ * Espera a pagina chegar ao passo `passo` do jogo (K-ENTREGA-ESPERA-PELO-PASSO). Sem placa de video, duas paginas andam a uns 6
+ * passos por segundo, e menos com a maquina ocupada: esperar segundos fixos media a maquina, e nao o jogo. O `limite` so existe
+ * para acusar pagina travada. Devolve o passo visto e quanto levou, que vao para a evidencia e nunca para uma exigencia.
+ */
+async function esperarPasso(page, passo, { limite = ESPERA_DA_PAGINA, intervalo = 250 } = {}) {
+  const inicio = Date.now();
+  for (;;) {
+    const visto = await page.evaluate(() => window.__cangaco.tickEHash().tick);
+    const ms = Date.now() - inicio;
+    if (visto >= passo) return { passo: visto, segundos: Math.round(ms / 100) / 10 };
+    if (ms >= limite) throw new Error(`a pagina parou no passo ${visto}: esperava o ${passo} em ate ${limite / 1000} s`);
+    await new Promise((r) => setTimeout(r, intervalo));
+  }
+}
+
 /** Os ticks que as duas paginas viram em comum e os que tem hash diferente (ponte `__cangaco.hashesPorTick()`). */
 async function compararHistorias(A, B) {
   const [hA, hB] = await Promise.all([A, B].map((p) => p.evaluate(() => window.__cangaco.hashesPorTick())));
@@ -125,4 +141,4 @@ async function compararHistorias(A, B) {
   return { comuns, diferentes: comuns.filter((t) => hA[t] !== hB[t]), ultimoA: Math.max(0, ...Object.keys(hA).map(Number)), ultimoB: Math.max(0, ...Object.keys(hB).map(Number)) };
 }
 
-module.exports = { RAIZ, ESPERA_DA_PAGINA, subirServidorDeSalas, apertar, ambiente, salaIniciada, compararHistorias };
+module.exports = { RAIZ, ESPERA_DA_PAGINA, subirServidorDeSalas, apertar, ambiente, salaIniciada, esperarPasso, compararHistorias };

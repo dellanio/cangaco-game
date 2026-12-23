@@ -5,7 +5,7 @@
 // "Desistir da partida", confirmacao) e a pagina do A mostra a tela de vitoria, a do B a de derrota. Apertos com
 // mouse.down / 150 ms / mouse.up; o jogo roda despausado (CLAUDE.md §8).
 
-const { subirServidorDeSalas, apertar, ambiente, salaIniciada } = require('./_sala');
+const { subirServidorDeSalas, apertar, ambiente, salaIniciada, esperarPasso } = require('./_sala');
 const fs = require('node:fs');
 
 const tickDe = (p) => p.evaluate(() => window.__cangaco.tickEHash().tick);
@@ -17,7 +17,7 @@ async function roteiro({ page, afirmar }) {
   const amb = ambiente({ page, prefixo: 'J-TELA-PAUSA-E-DESISTENCIA' });
   try {
     const { A, B } = await salaIniciada({ origem, servidor, nova: amb.nova });
-    await A.waitForTimeout(3000);
+    const antes = await esperarPasso(A, 30);
     afirmar((await tickDe(A)) > 20, 'a partida deveria estar andando antes da pausa');
 
     // ---- pausa: o A aperta P, as duas paginas param no MESMO tick ----
@@ -36,7 +36,7 @@ async function roteiro({ page, afirmar }) {
 
     // ---- despausa: o A aperta P e as duas voltam a andar ----
     await A.keyboard.press('p');
-    await A.waitForTimeout(2500);
+    const depois = [await esperarPasso(A, a2 + 20), await esperarPasso(B, b2 + 20)];
     const [a3, b3] = [await tickDe(A), await tickDe(B)];
     afirmar(a3 > a2 + 10 && b3 > b2 + 10, `as duas deveriam voltar a andar: A ${a2}->${a3}, B ${b2}->${b3}`);
 
@@ -53,7 +53,7 @@ async function roteiro({ page, afirmar }) {
     const derrota = await amb.captura(B, 'derrota-b');
     afirmar(amb.erros.length === 0, `erros de console: ${amb.erros.join(' | ')}`);
     fs.mkdirSync('test-output', { recursive: true });
-    fs.writeFileSync('test-output/J-TELA-PAUSA-E-DESISTENCIA.json', JSON.stringify({ tickDaPausa: a1, ticksDepoisDeDespausar: [a3, b3], capturas: [pausada, confirmacao, vitoria, derrota] }, null, 2));
+    fs.writeFileSync('test-output/J-TELA-PAUSA-E-DESISTENCIA.json', JSON.stringify({ tickDaPausa: a1, ticksDepoisDeDespausar: [a3, b3], esperas: { antes, depois }, capturas: [pausada, confirmacao, vitoria, derrota] }, null, 2));
   } finally {
     await amb.fechar();
     filho.kill();

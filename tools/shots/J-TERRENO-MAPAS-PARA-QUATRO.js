@@ -8,7 +8,7 @@
 
 const fs = require('node:fs');
 const { Buffer } = require('node:buffer');
-const { subirServidorDeSalas, apertar, ambiente, compararHistorias } = require('./_sala');
+const { subirServidorDeSalas, apertar, ambiente, esperarPasso, compararHistorias } = require('./_sala');
 
 async function roteiro({ page, afirmar }) {
   const origem = new (require('node:url').URL)(page.url()).origin;
@@ -62,7 +62,7 @@ async function roteiro({ page, afirmar }) {
       }
       await p.evaluate(() => window.__cangaco.registrarHashesPorTick());
     }
-    await A.waitForTimeout(20_000);
+    const esperas = [await esperarPasso(A, 200), await esperarPasso(B, 200)];
 
     const partidaDoA = await amb.captura(A, 'partida-a');
     const partidaDoB = await amb.captura(B, 'partida-b');
@@ -93,7 +93,7 @@ async function roteiro({ page, afirmar }) {
     afirmar(diferentes.length === 0, `hashes diferentes no mesmo tick: ${diferentes.slice(0, 5).join(',')}`);
     afirmar(amb.erros.length === 0, `erros de console: ${amb.erros.join(' | ')}`);
     fs.mkdirSync('test-output', { recursive: true });
-    fs.writeFileSync('test-output/J-TERRENO-MAPAS-PARA-QUATRO-shot.json', JSON.stringify({ codigo, ticksEmComum: comuns.length, ticksDiferentes: diferentes.length, ultimoA, ultimoB, capturas: [saguao, partidaDoA, partidaDoB, minimapa, mapaInteiro] }, null, 2));
+    fs.writeFileSync('test-output/J-TERRENO-MAPAS-PARA-QUATRO-shot.json', JSON.stringify({ codigo, ticksEmComum: comuns.length, ticksDiferentes: diferentes.length, ultimoA, ultimoB, esperas, capturas: [saguao, partidaDoA, partidaDoB, minimapa, mapaInteiro] }, null, 2));
   } finally {
     await amb.fechar();
     filho.kill();
