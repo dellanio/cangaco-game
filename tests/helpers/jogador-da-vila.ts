@@ -57,8 +57,8 @@ export interface PlanoDaVila {
   readonly atacarAte: number | null;
   /** Quantas obras ficam abertas ao mesmo tempo. Sem isto, duas. */
   readonly obrasDeUmaVez?: number;
-  /** Com quantos tiles ao alcance um veio ja vale a mina. Sem isto, tres. */
-  readonly veioMinimo?: number;
+  /** Por casa: com quantos tiles ao alcance ela ja vale a obra. Sem isto, tres. */
+  readonly veioMinimo?: Readonly<Record<string, number>>;
 }
 
 /** O que o jogador lembra entre uma olhada e outra. */
@@ -211,7 +211,7 @@ function proximaObra(s: GameState, plano: PlanoDaVila, dados: GameData, lembra: 
     if (n > 0) { tem.set(tipo, n - 1); continue; }
     // sem chao para ela, ou ainda fora do menu: pergunta de novo daqui a pouco
     if (s.tick < (lembra.semLugarAte[tipo] ?? 0)) continue;
-    const lugar = lugarPara(s, tipo, dados, plano.semGente?.includes(tipo) === true, plano.veioMinimo);
+    const lugar = lugarPara(s, tipo, dados, plano.semGente?.includes(tipo) === true, plano.veioMinimo?.[tipo]);
     if (lugar === null) { lembra.semLugarAte[tipo] = s.tick + 300; continue; }
     return [{ type: 'PlaceBlueprint', buildingId: tipo, gx: lugar.gx, gy: lugar.gy }, { type: 'PlaceRoad', tiles: lugar.rua }];
   }
