@@ -1430,6 +1430,24 @@
    "sha256": "a9bf93b2dc1e0b9ad1039f0f3cde3c4d0d96d0efdd721c5c5cc36c965120a176"
   },
   {
+   "id": "mercadorias/grapes",
+   "grupo": "mercadorias",
+   "nome": "grapes",
+   "arquivo": "mercadorias/grapes.glb",
+   "creditos": 0,
+   "origem": "modelo proprio, feito por script",
+   "ferramenta": "Blender 5.2",
+   "script": "tools/sertao/blender/gerar_mercadorias.py",
+   "licenca": "propria do projeto",
+   "triangulos": [
+    392,
+    104,
+    16
+   ],
+   "bytes": 72132,
+   "sha256": "58ee4fc640fb12c382115abd193015ed864d34f89c44741464a5d1b56fb6a4a8"
+  },
+  {
    "id": "mercadorias/hand_axe",
    "grupo": "mercadorias",
    "nome": "hand_axe",

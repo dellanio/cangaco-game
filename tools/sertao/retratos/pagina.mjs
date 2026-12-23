@@ -1,6 +1,7 @@
 // O estudio: cada modelo do jogo, com o material e a luz do jogo, fotografado sobre fundo vazio para virar icone do painel.
 import { AgXToneMapping, Box3, DataTexture, FloatType, OrthographicCamera, PCFSoftShadowMap, RGFormat, Scene, Vector3, WebGLRenderer } from 'three';
 import { carregarAcervo } from '../../../src/three/sertao/acervo.ts';
+import { gameData } from '../../../src/sim/data/index.ts';
 import { LADO_DO_JOGADOR } from '../../../src/sim/state.ts';
 import { corDoBando } from '../../../src/three/sertao/cores.ts';
 import { nascer } from '../../../src/three/sertao/gente/corpo.ts';
@@ -81,8 +82,11 @@ async function fotografar() {
   const cor = corDoBando(LADO_DO_JOGADOR);
   for (const [grupo, modelos] of [['icones-predios', acervo.predios], ['icones-mercadorias', acervo.mercadorias]]) {
     for (const [id, modelo] of modelos) {
+      const carga = grupo === 'icones-mercadorias';
+      // a cana so existe nas costas do roceiro: nao tem icone de mercadoria
+      if (carga && !gameData.economia.mercadorias.includes(id)) continue;
       const lote = new FamiliaDePecas(cena, ambiente, [{ nome: id, modelo, sombra: true }]);
-      const carga = grupo === 'icones-mercadorias'; const giro = carga ? giroDaCarga(modelo) : 0;
+      const giro = carga ? giroDaCarga(modelo) : 0;
       lote.por(0, 4, 0, 4, giro, 1, 0, 0.06, 1, cor.r, cor.g, cor.b, 0);
       lote.enviar();
       const caixa = carga ? caixaDaCarga(modelo, 4, 4, giro) : caixaDe(modelo, 4, 4);
