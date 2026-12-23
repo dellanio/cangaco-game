@@ -76,7 +76,7 @@ try {
 
   // ---------------------------------------------------------------- salvar
   await apertar(usada, '#abas [data-aba="opcoes"]');
-  await apertar(usada, '#opcoes .arquivo .botoes [data-acao="salvar"]');
+  await apertar(usada, '#opcoes .arquivo .botoes [data-acao="abrir-salvar"]');
   await apertar(usada, '#gavetas [data-acao="salvar"][data-gaveta="1"]');
   await usada.waitForFunction(() => window.localStorage.length > 0);
   await usada.keyboard.press('Escape');
@@ -91,7 +91,7 @@ try {
   await usada.evaluate(() => { window.__sertao.laco.pausar(); });
 
   // ---------------------------------------------------------------- carregar a primeira
-  await apertar(usada, '#opcoes .arquivo .botoes [data-acao="carregar"]');
+  await apertar(usada, '#opcoes .arquivo .botoes [data-acao="abrir-carregar"]');
   await apertar(usada, '#gavetas [data-acao="carregar"][data-gaveta="1"]');
   await usada.waitForFunction((h) => window.__sertao.hash() === h, salvo);
   comparar('carregar a primeira', await ler(usada), await limpa('?gaveta=1&pausado'));
