@@ -2160,6 +2160,14 @@ function validarSom(som, erros, opcoes = {}) {
       e(`evento '${tipo}': a linha precisa ser um id ou {campo, por}`);
     }
   }
+  // K-TELA-AUDIO-DA-PARTIDA: as vozes juntas. A secao e opcional: sem ela, nada e cortado
+  if (som.vozes !== undefined) {
+    const v = som.vozes ?? {};
+    if (!Number.isInteger(v.teto) || v.teto < 1) e('vozes.teto precisa ser inteiro >= 1');
+    if (!Number.isInteger(v.porSom) || v.porSom < 1 || v.porSom > v.teto) e('vozes.porSom precisa ser inteiro de 1 ao teto');
+    if (!Array.isArray(v.avisos) || v.avisos.length === 0) e('vozes.avisos precisa ser uma lista nao vazia');
+    else for (const id of v.avisos) tocado(id, 'vozes.avisos');
+  }
   // H-TELA-AMBIENTE-E-MUSICA: o fundo toca so id de `sons`, no canal certo, e os tempos sao > 0
   const doCanal = (id, canal, onde) => {
     tocado(id, onde);

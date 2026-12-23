@@ -9,6 +9,7 @@
 import type { Tocador } from './som';
 import type { TocadorDeFaixa, TocadorDeLaco } from './fundo-sonoro';
 import type { TocadorDeVozes } from './som-do-trabalho';
+import type { Vozes } from './vozes';
 
 /** BUG-SOM-BAIXA-A-CADA-TOQUE — o pedaco do Web Audio que o tocador usa, para o teste injetar um falso. */
 export interface ContextoDeAudio {
@@ -16,7 +17,7 @@ export interface ContextoDeAudio {
   readonly destination: unknown;
   resume(): Promise<void>;
   decodeAudioData(dados: ArrayBuffer): Promise<unknown>;
-  createBufferSource(): { buffer: unknown; connect(destino: unknown): unknown; start(): void };
+  createBufferSource(): { buffer: unknown; onended?: (() => void) | null; connect(destino: unknown): unknown; start(): void };
   createGain(): { readonly gain: { value: number }; connect(destino: unknown): unknown };
 }
 export type BuscarArquivo = (url: string) => Promise<{ arrayBuffer(): Promise<ArrayBuffer> }>;
@@ -31,6 +32,8 @@ export type BuscarArquivo = (url: string) => Promise<{ arrayBuffer(): Promise<Ar
  */
 export function criarTocadorDeBuffers(
   urls: Readonly<Record<string, string>>, contexto: () => ContextoDeAudio | null, buscar: BuscarArquivo,
+  /** K-TELA-AUDIO-DA-PARTIDA — quantos soam juntos; sem ele, todos. */
+  vozes: Vozes | null = null,
 ): Tocador {
   const buffers = new Map<string, unknown>();
   const pedidos = new Set<string>();
@@ -56,8 +59,11 @@ export function criarTocadorDeBuffers(
       }
       const buffer = buffers.get(id);
       if (buffer === undefined) return;
+      const soltar = vozes === null ? undefined : vozes.entrar(id);
+      if (soltar === null) return;
       const fonte = ctx.createBufferSource();
       fonte.buffer = buffer;
+      if (soltar !== undefined) fonte.onended = soltar;
       const ganho = ctx.createGain();
       ganho.gain.value = Math.min(1, Math.max(0, volume));
       fonte.connect(ganho);
@@ -68,12 +74,12 @@ export function criarTocadorDeBuffers(
 }
 
 /** O tocador do jogo: um `AudioContext` so, criado no primeiro toque, e o `fetch` do navegador. */
-export function criarTocadorDoNavegador(urls: Readonly<Record<string, string>>): Tocador {
+export function criarTocadorDoNavegador(urls: Readonly<Record<string, string>>, vozes: Vozes | null = null): Tocador {
   let ctx: ContextoDeAudio | null = null;
   return criarTocadorDeBuffers(urls, () => {
     if (ctx === null && typeof window.AudioContext === 'function') ctx = new window.AudioContext() as unknown as ContextoDeAudio;
     return ctx;
-  }, (url) => window.fetch(url));
+  }, (url) => window.fetch(url), vozes);
 }
 
 /** O elemento de audio que os lacos usam: o pedaco do `HTMLAudioElement`, para o teste injetar um falso. */

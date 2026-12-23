@@ -9,6 +9,8 @@ import type { CamadaDeSom, TabelaDeSom } from '../../render/som';
 import { criarSomDoTrabalho } from '../../render/som-do-trabalho';
 import type { DadosDoTrabalho, SomDoTrabalho } from '../../render/som-do-trabalho';
 import { criarTocadorDeFaixasDoNavegador, criarTocadorDeLacoDoNavegador, criarTocadorDeVozesDoNavegador, criarTocadorDoNavegador } from '../../render/tocador-de-som';
+import { criarVozes } from '../../render/vozes';
+import type { Vozes } from '../../render/vozes';
 import { canalDoSom, volumeEfetivo } from '../../preferencias-de-som';
 import type { PreferenciasVivas } from '../../preferencias-de-som';
 import type { VisaoLocal } from './ponte/visao-local';
@@ -24,6 +26,7 @@ export interface SomDaPartida {
   readonly fundo: FundoSonoro;
   readonly trabalho: SomDoTrabalho;
   readonly trilha: ReturnType<typeof criarTocadorDeFaixasDoNavegador>;
+  readonly vozes: Vozes;
   quadro(agoraMs: number, estado: GameState, vista: VistaEmTiles | null): void;
   reiniciar(): void;
 }
@@ -34,7 +37,8 @@ export function montarSom(preferencias: PreferenciasVivas | null, visao: Pick<Vi
   const disponiveis = new Set(Object.keys(urls));
   const volume = (id: string): number => (preferencias === null ? 1 : volumeEfetivo(preferencias.atual, canalDoSom(tabela.sons, id)));
   const trilha = criarTocadorDeFaixasDoNavegador(urls);
-  const eventos = criarCamadaDeSom(tabela, disponiveis, criarTocadorDoNavegador(urls), volume, visao.lado);
+  const vozes = criarVozes(tabelaDeSom.vozes);
+  const eventos = criarCamadaDeSom(tabela, disponiveis, criarTocadorDoNavegador(urls, vozes), volume, visao.lado);
   const fundo = criarFundoSonoro({
     dados: tabelaDeSom as DadosDoFundo, disponiveis, tocador: criarTocadorDeLacoDoNavegador(urls), tocadorDaTrilha: trilha,
     volume, pedir: (id, tile) => { eventos.pedir(id, tile); }, tickMs: gameData.tempo.tickMs, lado: visao.lado,
@@ -44,7 +48,7 @@ export function montarSom(preferencias: PreferenciasVivas | null, visao: Pick<Vi
     disponiveis, tocador: criarTocadorDeVozesDoNavegador(urls), volume,
   });
   return {
-    eventos, fundo, trabalho, trilha,
+    eventos, fundo, trabalho, trilha, vozes,
     quadro(agoraMs, estado, vista) {
       const centro = vista === null ? null : { gx: (vista.x0 + vista.x1) / 2, gy: (vista.y0 + vista.y1) / 2 };
       fundo.quadro(agoraMs, estado, vista);
