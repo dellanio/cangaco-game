@@ -69,14 +69,17 @@ function entregue(estado: GameState, mercadoria: string = GRAO): number {
   return total;
 }
 
-/** A serie que o aceite mede: tick -> milho entregue desde o tick 0. */
+/** A serie que o aceite mede: tick -> milho entregue desde o tick 0. A partida anda UMA vez e e lida em cada
+ *  marco: com o passo deterministico, recomecar do tick 0 a cada marco da os mesmos numeros e custa sete vezes mais. */
 function serieDeEntrega(
   inicial: GameState, ticks: readonly number[], dados: GameData = gameData,
 ): Readonly<Record<number, number>> {
   const base = entregue(inicial);
-  return Object.fromEntries(
-    ticks.map((t) => [t, entregue(avancar(inicial, t, dados)) - base]),
-  );
+  let [estado, tick] = [inicial, 0];
+  return Object.fromEntries([...ticks].sort((a, b) => a - b).map((t) => {
+    estado = avancar(estado, t - tick, dados); tick = t;
+    return [t, entregue(estado) - base];
+  }));
 }
 
 // Os marcos da perna (b), derivados do dado e nao digitados. A janela para
@@ -218,6 +221,7 @@ describe('F18 — o custo do plantio sai da gaveta de entrada', () => {
 describe('F18 — evidencia', () => {
   it('grava a evidencia do aceite', () => {
     const semCampo = cenarioDeFazendaSemCampo();
+    const semCampoNoFim = avancar(semCampo, VOLTOU);
     const comCampo = cenarioDeFazendaDeUmTile();
     gravarEvidencia('F18', {
       feature: 'F18-rocado-de-milho',
@@ -234,8 +238,8 @@ describe('F18 — evidencia', () => {
       a_semCampo: {
         fazenda: { gx: 33, gy: 30, nota: 'na vila, longe de toda terra arada' },
         entregueEm: VOLTOU,
-        entregue: entregue(avancar(semCampo, VOLTOU)) - entregue(semCampo),
-        alertas: alertasDoEstado(avancar(semCampo, VOLTOU), gameData),
+        entregue: entregue(semCampoNoFim) - entregue(semCampo),
+        alertas: alertasDoEstado(semCampoNoFim, gameData),
       },
       b_comCampo: {
         fazenda: { gx: 112, gy: 30, nota: 'na borda do bloco aravel do nordeste, com UM tile de campo ao alcance (F-CAMPO-a)' },
