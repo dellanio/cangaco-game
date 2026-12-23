@@ -178,6 +178,14 @@ export function criarSinais(cena: Scene, a: Ambiente, fracao: IUniform<number>, 
         perto.por(MARCA.seta, c.x0 + dx, c.z0 + dz, c.x1 + dx, c.z1 + dz, 0.11, 0.11, c.g1, COR.gelo[0], COR.gelo[1], COR.gelo[2], 0.95);
       }
       desenharLuta(estado, mao, q.agoraMs);
+      // o clique pisca; o destino fica ate a tropa chegar. De longe a marca cresce para nao sumir no capim
+      const r = Math.max(0.4, 9 / q.vista.pxPorCelula);
+      for (const d of luta.destinos) {
+        const [x, z, giro] = [d.gx + 0.5, d.gy + 0.5, Math.PI - d.direcao * (Math.PI / 4)];
+        const [dx, dz] = [Math.sin(giro) * r * 1.55, Math.cos(giro) * r * 1.55];
+        perto.por(MARCA.destino, x, z, x, z, r, r, 0, COR.gelo[0], COR.gelo[1], COR.gelo[2], 1, 0);
+        perto.por(MARCA.seta, x + dx, z + dz, x + dx, z + dz, r * 0.6, r * 0.6, giro, COR.gelo[0], COR.gelo[1], COR.gelo[2], 1);
+      }
       if (mao.destino !== null) {
         const t = (q.agoraMs - mao.destino.desdeMs) / DESTINO_MS;
         if (t >= 0 && t < 1) { const x = mao.destino.gx + 0.5; const z = mao.destino.gy + 0.5; perto.por(MARCA.destino, x, z, x, z, 0.46, 0.46, 0, COR.gelo[0], COR.gelo[1], COR.gelo[2], 1, t); }

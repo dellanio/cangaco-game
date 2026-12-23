@@ -32,6 +32,8 @@ export interface Corpo {
   recarga: number | null;
   /** Passos desde o ultimo golpe dado, e desde o ultimo levado. */
   desdeOGolpe: number; desdeAPancada: number;
+  /** Quantos passos a regra deu entre o ultimo golpe e o proximo, e quantos golpes ele ja deu nesta luta. */
+  ciclo: number; vez: number;
   /** Passos desde que um golpe passou por ele sem pegar, e para que lado ele fugiu (1 ou -1). */
   desdeOSusto: number; fuga: number;
   /** Para onde a ultima pancada o empurrou. */
@@ -64,17 +66,15 @@ export function nascer(id: string, tipo: string, lado: number, familia: 'pe' | '
     id, tipo, lado, familia, jeito, acaso, tamanho: 0.96 + 0.09 * ((acaso * 17) % 1), r: 1, g: 1, b: 1,
     x0: g.x, z0: g.z, g0: giro, x1: g.x, z1: g.z, g1: giro,
     clipe, nome, fase0: acaso, fase1: acaso, outro: clipe, outraFase0: 0, outraFase1: 0, outroRitmo: 0, peso0: 1, peso1: 1,
-    mostra: 0, afundou: 0, clarao: 0, dx0: 0, dz0: 0, dx1: 0, dz1: 0, carga: g.carga, recarga: null, desdeOGolpe: 999, desdeAPancada: 999, desdeOSusto: 999, fuga: 1, rx: 0, rz: 0, reacao: 999, ritmo: 0,
+    mostra: 0, afundou: 0, clarao: 0, dx0: 0, dz0: 0, dx1: 0, dz1: 0, carga: g.carga, recarga: null, ciclo: 1, vez: 0, desdeOGolpe: 999, desdeAPancada: 999, desdeOSusto: 999, fuga: 1, rx: 0, rz: 0, reacao: 999, ritmo: 0,
   };
 }
 
-/** A fase do clipe de luta: o golpe da malha cai no passo em que a regra bate; entre um e outro, a guarda. `null` = guarda. */
-export function faseDoGolpe(clipe: Clipe, recarga: number, desde: number, tickHz: number): number | null {
-  const golpe = clipe.golpe ?? 0.5;
-  const ticks = clipe.segundos * tickHz;
-  if (recarga <= golpe * ticks) return golpe - recarga / ticks;
-  const depois = golpe + desde / ticks;
-  return depois < 1 ? depois : null;
+/** A fase do clipe de luta: o golpe da malha pega no passo em que a regra bate. Os golpes de uma volta se dividem por igual, e o
+ *  tempo de um ao outro se estica ou se aperta ate a cadencia dela (`ciclo`), entao a arma nunca para nem recomeca. */
+export function faseDoGolpe(clipe: Clipe, recarga: number, ciclo: number, vez: number): number {
+  const golpes = clipe.golpes ?? 1;
+  return ((clipe.golpe ?? 0.5) + 1 + ((vez % golpes) - Math.min(1, recarga / ciclo)) / golpes) % 1;
 }
 
 /** Quanto o corpo se afasta nos passos depois de um golpe que nao pegou: sai num passo e volta em tres. */
@@ -116,7 +116,10 @@ export function andar(c: Corpo, g: Gesto, clipes: Clipes, tickHz: number, apanho
   c.g1 = c.g0 + Math.max(-GIRO_POR_PASSO, Math.min(GIRO_POR_PASSO, falta));
   c.g0 = c.g1 - Math.max(-GIRO_POR_PASSO, Math.min(GIRO_POR_PASSO, falta));
 
-  c.desdeOGolpe = g.recarga !== null && c.recarga !== null && g.recarga > c.recarga ? 0 : c.desdeOGolpe + 1;
+  const bateu = g.recarga !== null && c.recarga !== null && g.recarga > c.recarga;
+  c.desdeOGolpe = bateu ? 0 : c.desdeOGolpe + 1;
+  if (bateu) c.vez += 1;
+  if (g.recarga !== null && (bateu || c.recarga === null)) c.ciclo = Math.max(1, g.recarga);
   c.recarga = g.recarga;
   c.desdeAPancada = apanhou ? 0 : c.desdeAPancada + 1;
   c.clarao = Math.max(0, 1 - c.desdeAPancada / 3);
@@ -130,11 +133,11 @@ export function andar(c: Corpo, g: Gesto, clipes: Clipes, tickHz: number, apanho
   if (g.clipe !== null && !move) {
     const { nome, clipe } = clipeDe(clipes, c.jeito, g.clipe);
     if (g.recarga !== null) {
-      const agora = faseDoGolpe(clipe, g.recarga, c.desdeOGolpe, tickHz);
-      if (agora !== null) {
-        const passo = 1 / (clipe.segundos * tickHz);
-        trocar(c, nome, clipe, Math.max(0, agora - passo), agora);
-      } else parar(c, clipes, tickHz);
+      const agora = faseDoGolpe(clipe, g.recarga, c.ciclo, c.vez);
+      // quem ja batia segue da pose em que estava, sempre para a frente; quem chega entra na mistura
+      const falta = nome === c.nome ? (agora - c.fase0 + 2) % 1 : 1 / (c.ciclo * (clipe.golpes ?? 1));
+      const anda = falta > 0.98 ? 0 : falta;
+      trocar(c, nome, clipe, nome === c.nome ? c.fase0 : agora - anda, nome === c.nome ? c.fase0 + anda : agora);
     } else trocar(c, nome, clipe, nome === c.nome ? c.fase0 : 0, (nome === c.nome ? c.fase0 : 0) + 1 / (clipe.segundos * tickHz));
   } else if (move) {
     const v = andou * tickHz;

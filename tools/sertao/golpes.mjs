@@ -120,7 +120,9 @@ try {
   }
 
   // ---------------------------------------------------------------- as tiras
-  /** O primeiro passo da batalha em que `quer` vale, com pouca gente em volta de quem apanhou, para a foto ler um golpe so. */
+  /** O passo da batalha em que `quer` vale com menos gente em volta de quem apanhou, para a foto ler um golpe so; e longe das cenas ja
+   *  fotografadas, para cada tira mostrar outra briga. */
+  const usados = [];
   function cena(quer) {
     ate(comeco.tick + 420);
     let melhor = null;
@@ -129,8 +131,10 @@ try {
       const c = quer(antes, agora);
       if (c === null) continue;
       const perto = agora.unidades.ordem.filter((id) => { const u = agora.unidades.porId[id]; return Math.abs(u.gx - c.gx) < 3 && Math.abs(u.gy - c.gy) < 3; }).length;
-      if (melhor === null || perto < melhor.perto) melhor = { ...c, tick: agora.tick, perto };
+      const nota = perto + (usados.some((t) => Math.abs(t - agora.tick) < 20) ? 100 : 0);
+      if (melhor === null || nota < melhor.nota) melhor = { ...c, tick: agora.tick, perto, nota };
     }
+    if (melhor !== null) usados.push(melhor.tick);
     return melhor;
   }
   const batida = (antes, agora, f) => { const e = agora.events.find((x) => x.type === 'unit-struck' && f(x, antes)); const u = e === undefined ? undefined : antes.unidades.porId[e.alvo]; return u === undefined ? null : { gx: u.gx, gy: u.gy, quem: e }; };
@@ -166,9 +170,8 @@ try {
   }
   // ---------------------------------------------------------------- a opcao, com a partida aberta
   const antes = await aba.evaluate(() => ({ hash: window.__sertao.hash(), perfil: window.__sertao.palco.perfil, marca: (window.__naoRecarregou = true) }));
-  await aba.evaluate(() => { document.querySelector('#ajuda').style.display = ''; });
-  await aba.keyboard.press('h');
-  await aba.locator('#ajuda button[data-acao="opcoes-de-som"]').first().click({ delay: 150 });
+  await aba.locator('#abas [data-aba="opcoes"]').click({ delay: 150 });
+  await aba.locator('#opcoes [data-acao="opcoes-de-som"]').click({ delay: 150 });
   const outro = antes.perfil === 'alto' ? 'leve' : 'alto';
   await aba.locator('select[data-opcao="imagem"]').first().selectOption(outro);
   const depois = await aba.evaluate(() => ({ hash: window.__sertao.hash(), perfil: window.__sertao.palco.perfil, marca: window.__naoRecarregou === true, guardado: window.localStorage.getItem('cangaco:imagem') }));

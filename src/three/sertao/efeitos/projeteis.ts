@@ -67,8 +67,10 @@ void main() {
     vMundo = q; v = viewMatrix * vec4(q, 1.0);
     vec2 rumo = (viewMatrix * vec4(adiante - q, 0.0)).xy; float n = length(rumo);
     vec2 lado = n < 1e-5 ? vec2(0.0) : vec2(-rumo.y, rumo.x) / n;
-    v.xy += lado * position.y * raio * 0.85 * (1.0 - position.x);
-    vCor = vec4(iRisco.rgb, caido ? 0.0 : (1.0 - position.x) * 0.8);
+    // fio, e nao facho: quem se le primeiro e quem atira e quem apanha
+    float some = 1.0 - position.x;
+    v.xy += lado * position.y * max(raio * 0.5, 0.8 / uPx) * some;
+    vCor = vec4(iRisco.rgb, caido ? 0.0 : some * some * 0.6);
   } else {
     // a sombra diz a altura
     vec2 chao = p.xz + position.xy * raio * 1.7;
