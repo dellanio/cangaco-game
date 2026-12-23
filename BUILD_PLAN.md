@@ -11522,6 +11522,10 @@ Três provas não se repetiam no fechamento do B6, por defeito do medidor e não
    todo pedido feito desde que a página nova começa a abrir até a próxima abrir, sem olhar o nome. O número de pedidos contados tem de ficar acima de 50.
 3. **Placa:** a medida de tela sai com código 1, e marca a linha, se a placa lida do contexto WebGL não é a pedida. A Radeon é medida no Chromium completo do Playwright, porque
    o Windows desta máquina manda o `chrome-headless-shell` sempre para a RTX. Nenhuma preferência do sistema é alterada.
+4. **Dependências (2026-12-23, achado na rodada do B6; escrito antes do código):** a medida de alocação não mexe na pasta de dependências empacotadas que o servidor dos
+   roteiros usa. Hoje ela grava ali uma lista só com o que a página nova pede, com a mesma assinatura de configuração. O roteiro seguinte confia nessa lista, descobre o que
+   falta no meio da carga, e a página cai com 504 ou estoura a espera. Um teste resolve a configuração dos dois servidores e exige pastas diferentes, com a da medida fora do
+   projeto. A prova `b0-mesma-partida`, rodada logo depois da de alocação e com a pasta apagada antes, passa.
 
 #### K-TELA-ALIADO-NAO-E-ALVO — dois aliados e um inimigo
 **Aceite (escrito antes do código):** o clique direito trata todo lado diferente como inimigo, e a regra recusa a ordem contra o aliado.
