@@ -14,8 +14,8 @@ import type { VisaoLocal } from '../ponte/visao-local';
 import type { Golpe } from '../efeitos/golpes';
 import { criarAlcance } from './alcance';
 import type { CamadaDeAlcance } from './alcance';
-import { lutaDoBando, rezas, SEM_LUTA, vidaPerdida } from './luta';
-import type { LutaDoBando } from './luta';
+import { lutaDoBando, rezas, SEM_DESVIO, SEM_LUTA, vidaPerdida } from './luta';
+import type { DesviosDaMarcha, LutaDoBando } from './luta';
 import { lerPrevia } from './previa';
 import type { Previa } from './previa';
 
@@ -55,6 +55,7 @@ export function criarSinais(cena: Scene, a: Ambiente, fracao: IUniform<number>, 
   let luta: LutaDoBando = SEM_LUTA;
   /** A mao de quando `luta` e a mancha foram lidas: so se le de novo quando ela ou o estado mudam. */
   let tropaLida: readonly string[] = [];
+  let desviosLidos: DesviosDaMarcha = SEM_DESVIO;
   let fileiraLida = '';
   let emReza: ReturnType<typeof rezas> = [];
   const convertidos = new Map<string, number>();
@@ -63,10 +64,10 @@ export function criarSinais(cena: Scene, a: Ambiente, fracao: IUniform<number>, 
   function lerLuta(e: GameState, v: VisaoLocal, mao: Quadro['mao']): void {
     // cada quadro monta outra lista de lugares: compara-se o desenho, nao o objeto
     const f = mao.fileira === null ? '' : `${mao.fileira.direcao}|${mao.fileira.lugares.length}|${mao.fileira.lugares[0]?.gx ?? 0},${mao.fileira.lugares[0]?.gy ?? 0}|${mao.fileira.lugares.at(-1)?.gx ?? 0},${mao.fileira.lugares.at(-1)?.gy ?? 0}`;
-    if (!relida && f === fileiraLida && mesmaTropa(mao.tropa)) return;
-    relida = false; fileiraLida = f; tropaLida = mao.tropa;
+    if (!relida && f === fileiraLida && mao.desvios === desviosLidos && mesmaTropa(mao.tropa)) return;
+    relida = false; fileiraLida = f; tropaLida = mao.tropa; desviosLidos = mao.desvios;
     const antes = luta.atiradores;
-    luta = lutaDoBando(e, mao.tropa, v);
+    luta = lutaDoBando(e, mao.tropa, v, mao.desvios);
     if (mao.fileira !== null) {
       const { direcao, lugares } = mao.fileira;
       const ids = new Set(luta.atiradores.map((u) => u.id));

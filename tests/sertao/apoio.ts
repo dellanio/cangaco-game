@@ -14,6 +14,7 @@ import type { Mao, Quadro } from '../../src/three/sertao/nucleo/camada';
 import { resumoDaCena } from '../../src/three/sertao/nucleo/resumo';
 import { criarVisaoLocal } from '../../src/three/sertao/ponte/visao-local';
 import type { VisaoLocal } from '../../src/three/sertao/ponte/visao-local';
+import { SEM_DESVIO } from '../../src/three/sertao/sinais/luta';
 
 export const bytes = (arquivo: string): Uint8Array => new Uint8Array(readFileSync(`public/sertao-novo/${arquivo}`));
 export const recursos = manifesto.recursos;
@@ -58,7 +59,7 @@ export function abrirTela(lado: number, x: number, z: number, pxPorCelula = 44):
       const q: Quadro = {
         agoraMs, deltaMs: 100, deltaDoJogoMs: 100, fracao: 1, camera: new OrthographicCamera(),
         vista: { x, z, pxPorCelula, inclinacao: 52, largura: 1920, altura: 1080 },
-        mao: { ferramenta: criarFerramenta(), celula: null, trecho: null, caixa: null, tropa: [], predioAberto: null, destino: null, fileira: null, recibo: null, mira: null, ...mao },
+        mao: { ferramenta: criarFerramenta(), celula: null, trecho: null, caixa: null, tropa: [], predioAberto: null, destino: null, fileira: null, recibo: null, mira: null, desvios: SEM_DESVIO, ...mao },
       };
       mundo.desenhar(q);
     },
