@@ -24,8 +24,8 @@
     "vencer": {
       "obras": ["woodcutters", "sawmill", "weapons_workshop", "barracks"],
       "semGente": ["woodcutters"],
-      "serfs": 6,
-      "laborers": 3,
+      "serfs": 4,
+      "laborers": 2,
       "tropas": ["militia"],
       "encomendas": {
         "weapons_workshop": {
@@ -33,7 +33,8 @@
         }
       },
       "atacarCom": 20,
-      "atacarAte": 9000
+      "atacarDe": 7000,
+      "atacarAte": 10000
     },
     "perder": {
       "como": "parado"
