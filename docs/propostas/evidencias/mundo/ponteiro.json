@@ -1,6 +1,6 @@
 {
-  "commit": "4433828ca3519369a4a114499f22be08b5a5179b",
-  "arvoreLimpa": false,
+  "commit": "7f915785ff7023f9e1933f58e597a92b9ff446d5",
+  "arvoreLimpa": true,
   "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
   "zooms": [
     80,

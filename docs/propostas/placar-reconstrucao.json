@@ -2225,6 +2225,108 @@
           "sha256": "5daeac1cc6b4b6480f1df80178d21de91a131658365b3c199938ba9669f21c2a"
         }
       ]
+    },
+    {
+      "caso": "b4-ponte-sem-rastro-no-build",
+      "comando": "node tools/trava-de-testes.js node tools/sertao/rastro.mjs",
+      "saida": 0,
+      "commit": "7f915785ff7023f9e1933f58e597a92b9ff446d5",
+      "quando": "2026-12-23T03:19:01.091Z",
+      "segundos": 48,
+      "hashDasEntradas": "1899f5c8405f580cf49ab10403ebd7b87e307e9c56117f7d53ec5f390c98067e",
+      "testes": [
+        {
+          "arquivo": "tests/sertao/K-ARTE-PILOTO-SIGILO.test.ts",
+          "passaram": 5,
+          "falharam": 0,
+          "pulados": 0
+        }
+      ],
+      "provas": [
+        {
+          "id": "medida",
+          "caminho": "docs/propostas/evidencias/b4-ponte-sem-rastro-no-build/rastro.json",
+          "sha256": "f3033c45b1be79eb9ef782f70cd5617f0e11ecca472b06b174aba982798d4505"
+        }
+      ]
+    },
+    {
+      "caso": "b4-celula-tela-celula-no-build",
+      "comando": "node tools/trava-de-testes.js node tools/sertao/ponteiro.mjs",
+      "saida": 0,
+      "commit": "7f915785ff7023f9e1933f58e597a92b9ff446d5",
+      "quando": "2026-12-23T03:19:49.709Z",
+      "segundos": 54,
+      "hashDasEntradas": "fd87352c910235032460982e135b750e85722efd571acd55923f20e7b2bdc257",
+      "testes": [
+        {
+          "arquivo": "tests/sertao/K-TERRENO-MUNDO-DE-DEZ-MAPAS.test.ts",
+          "passaram": 28,
+          "falharam": 0,
+          "pulados": 0
+        }
+      ],
+      "provas": [
+        {
+          "id": "medida",
+          "caminho": "docs/propostas/evidencias/b4-celula-tela-celula-no-build/ponteiro.json",
+          "sha256": "87360c018a10c6edc1c6a5c4f99702a481dc0a56d42b10631885a571f3ca09a6"
+        }
+      ]
+    },
+    {
+      "caso": "b4-sigilo-e-aliados-no-build",
+      "comando": "node tools/trava-de-testes.js node tools/sertao/aliados.mjs",
+      "saida": 0,
+      "commit": "7f915785ff7023f9e1933f58e597a92b9ff446d5",
+      "quando": "2026-12-23T03:20:44.836Z",
+      "segundos": 104,
+      "hashDasEntradas": "24db607c1d067afeeed6c012a586f9769bcb91e4a382c30fdf39fdc73b01ce2c",
+      "testes": [
+        {
+          "arquivo": "tests/sertao/K-TELA-LADO-LOCAL.test.ts",
+          "passaram": 6,
+          "falharam": 0,
+          "pulados": 0
+        },
+        {
+          "arquivo": "tests/sertao/K-TELA-SIGILO-E-ALIADOS.test.ts",
+          "passaram": 15,
+          "falharam": 0,
+          "pulados": 0
+        }
+      ],
+      "provas": [
+        {
+          "id": "medida",
+          "caminho": "docs/propostas/evidencias/b4-sigilo-e-aliados-no-build/aliados.json",
+          "sha256": "f8689332e1fbeb5630a5bf7c9264653bc0d5288e5a5ab77dda3816045d7e281c"
+        }
+      ]
+    },
+    {
+      "caso": "b4-sem-alocacao-por-ator-no-navegador",
+      "comando": "node tools/trava-de-testes.js node tools/sertao/alocacao.mjs --saida docs/propostas/evidencias/mundo/alocacao.json",
+      "saida": 0,
+      "commit": "7f915785ff7023f9e1933f58e597a92b9ff446d5",
+      "quando": "2026-12-23T03:22:29.112Z",
+      "segundos": 47,
+      "hashDasEntradas": "aa1c5ffad160cc05ac68a31966b17df48b3accdbcbc886f1ef95affaa7c29a4d",
+      "testes": [
+        {
+          "arquivo": "tests/sertao/K-TELA-LOTE-UNICO.test.ts",
+          "passaram": 8,
+          "falharam": 0,
+          "pulados": 0
+        }
+      ],
+      "provas": [
+        {
+          "id": "medida",
+          "caminho": "docs/propostas/evidencias/b4-sem-alocacao-por-ator-no-navegador/alocacao.json",
+          "sha256": "d6d2bf55dd96d558838b69d6666e2e250b73369f416fb2c05cdde1f93debf596"
+        }
+      ]
     }
   ],
   "validacaoHumana": [

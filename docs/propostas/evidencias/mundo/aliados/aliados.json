@@ -1,6 +1,6 @@
 {
-  "commit": "57b905986ebfd8ff1bb3e8b71e239f66abdc4e06",
-  "arvoreLimpa": false,
+  "commit": "7f915785ff7023f9e1933f58e597a92b9ff446d5",
+  "arvoreLimpa": true,
   "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
   "gestosComparados": 32,
   "partidas": 2,
@@ -12,7 +12,7 @@
       "gesto": "cursor em cima",
       "diferencas": [],
       "pixels": {
-        "maior": 0,
+        "maior": 1,
         "fora": 0,
         "dentro": 0
       }
@@ -32,7 +32,7 @@
       "gesto": "previa da planta",
       "diferencas": [],
       "pixels": {
-        "maior": 0,
+        "maior": 1,
         "fora": 0,
         "dentro": 0
       }
@@ -79,7 +79,7 @@
       "gesto": "cursor em cima",
       "diferencas": [],
       "pixels": {
-        "maior": 0,
+        "maior": 1,
         "fora": 0,
         "dentro": 0
       }
@@ -89,7 +89,7 @@
       "gesto": "clique esquerdo",
       "diferencas": [],
       "pixels": {
-        "maior": 0,
+        "maior": 1,
         "fora": 0,
         "dentro": 0
       }
@@ -99,7 +99,7 @@
       "gesto": "previa da planta",
       "diferencas": [],
       "pixels": {
-        "maior": 1,
+        "maior": 0,
         "fora": 0,
         "dentro": 0
       }
@@ -109,7 +109,7 @@
       "gesto": "previa da rua",
       "diferencas": [],
       "pixels": {
-        "maior": 0,
+        "maior": 1,
         "fora": 0,
         "dentro": 0
       }
@@ -146,7 +146,7 @@
       "gesto": "cursor em cima",
       "diferencas": [],
       "pixels": {
-        "maior": 1,
+        "maior": 0,
         "fora": 0,
         "dentro": 0
       }
@@ -186,7 +186,7 @@
       "gesto": "marchar para la",
       "diferencas": [],
       "pixels": {
-        "maior": 1,
+        "maior": 0,
         "fora": 0,
         "dentro": 0
       }
@@ -213,7 +213,7 @@
       "gesto": "cursor em cima",
       "diferencas": [],
       "pixels": {
-        "maior": 1,
+        "maior": 0,
         "fora": 0,
         "dentro": 0
       }
@@ -223,7 +223,7 @@
       "gesto": "clique esquerdo",
       "diferencas": [],
       "pixels": {
-        "maior": 0,
+        "maior": 1,
         "fora": 0,
         "dentro": 0
       }
@@ -243,7 +243,7 @@
       "gesto": "previa da rua",
       "diferencas": [],
       "pixels": {
-        "maior": 0,
+        "maior": 1,
         "fora": 0,
         "dentro": 0
       }
@@ -504,23 +504,23 @@
   "fotos": [
     {
       "arquivo": "casa-a-vista.jpg",
-      "sha256": "0504d3b7631c5a990d68d4e73c5326e647afb54ffdc5056804bf9cbce52d8c7d"
+      "sha256": "1c92bb99bfc38c16e5fac1924d8be522ddeea629a33215ce26b809307d57880e"
     },
     {
       "arquivo": "vista-junta-de-longe.jpg",
-      "sha256": "4f967ebd93dc52f75b04ba95c84f2b0f62c2e69187d900cf2432e8210e9db1df"
+      "sha256": "10732fa7d5646cdd13b9795846077170d9fe8b5f4960a107bc90bae22c65a0cf"
     },
     {
       "arquivo": "vista-junta-de-perto.jpg",
-      "sha256": "ba9fcd372911aa77774b0f650cdd888526c23865a4c0e31a9c8e0307c0f26ee3"
+      "sha256": "65daba3c124eeb2d7a75933b258ee24f07f3e9be088b325e085eca43b07827b3"
     },
     {
       "arquivo": "vista-separada-de-longe.jpg",
-      "sha256": "4b19dd77e304c25c74eae94d6dde75a466ae200fa2376a2439111d6646508b98"
+      "sha256": "aa4c1c0cc3dd24183fea6d1e691789ff81dc1dab5fbc3f7f5d7bb0c3edda6d98"
     },
     {
       "arquivo": "vista-separada-de-perto.jpg",
-      "sha256": "bc3e227baae92abd7ac5f2d4f9536821af5a05ab4ea2da1770087d7802ff60c0"
+      "sha256": "9d09484c680187fae150efa765eda53e415428d5bc169418be7251293223cda2"
     }
   ]
 }

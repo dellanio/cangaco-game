@@ -1,0 +1,526 @@
+{
+  "commit": "7f915785ff7023f9e1933f58e597a92b9ff446d5",
+  "arvoreLimpa": true,
+  "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "gestosComparados": 32,
+  "partidas": 2,
+  "passou": true,
+  "falhas": [],
+  "sigilo": [
+    {
+      "caso": "partida nova",
+      "gesto": "cursor em cima",
+      "diferencas": [],
+      "pixels": {
+        "maior": 1,
+        "fora": 0,
+        "dentro": 0
+      }
+    },
+    {
+      "caso": "partida nova",
+      "gesto": "clique esquerdo",
+      "diferencas": [],
+      "pixels": {
+        "maior": 1,
+        "fora": 0,
+        "dentro": 0
+      }
+    },
+    {
+      "caso": "partida nova",
+      "gesto": "previa da planta",
+      "diferencas": [],
+      "pixels": {
+        "maior": 1,
+        "fora": 0,
+        "dentro": 0
+      }
+    },
+    {
+      "caso": "partida nova",
+      "gesto": "previa da rua",
+      "diferencas": [],
+      "pixels": {
+        "maior": 0,
+        "fora": 0,
+        "dentro": 0
+      }
+    },
+    {
+      "caso": "partida nova",
+      "gesto": "marchar para la",
+      "diferencas": [],
+      "pixels": {
+        "maior": 1,
+        "fora": 0,
+        "dentro": 0
+      }
+    },
+    {
+      "caso": "partida nova",
+      "gesto": "um passo depois",
+      "diferencas": [
+        "placa"
+      ],
+      "pixels": {
+        "maior": 243,
+        "fora": 0,
+        "dentro": 7744
+      }
+    },
+    {
+      "caso": "partida nova",
+      "gesto": "ordens",
+      "iguais": false
+    },
+    {
+      "caso": "depois de carregar",
+      "gesto": "cursor em cima",
+      "diferencas": [],
+      "pixels": {
+        "maior": 1,
+        "fora": 0,
+        "dentro": 0
+      }
+    },
+    {
+      "caso": "depois de carregar",
+      "gesto": "clique esquerdo",
+      "diferencas": [],
+      "pixels": {
+        "maior": 1,
+        "fora": 0,
+        "dentro": 0
+      }
+    },
+    {
+      "caso": "depois de carregar",
+      "gesto": "previa da planta",
+      "diferencas": [],
+      "pixels": {
+        "maior": 0,
+        "fora": 0,
+        "dentro": 0
+      }
+    },
+    {
+      "caso": "depois de carregar",
+      "gesto": "previa da rua",
+      "diferencas": [],
+      "pixels": {
+        "maior": 1,
+        "fora": 0,
+        "dentro": 0
+      }
+    },
+    {
+      "caso": "depois de carregar",
+      "gesto": "marchar para la",
+      "diferencas": [],
+      "pixels": {
+        "maior": 1,
+        "fora": 0,
+        "dentro": 0
+      }
+    },
+    {
+      "caso": "depois de carregar",
+      "gesto": "um passo depois",
+      "diferencas": [
+        "placa"
+      ],
+      "pixels": {
+        "maior": 240,
+        "fora": 0,
+        "dentro": 7743
+      }
+    },
+    {
+      "caso": "depois de carregar",
+      "gesto": "ordens",
+      "iguais": false
+    },
+    {
+      "caso": "do outro lado",
+      "gesto": "cursor em cima",
+      "diferencas": [],
+      "pixels": {
+        "maior": 0,
+        "fora": 0,
+        "dentro": 0
+      }
+    },
+    {
+      "caso": "do outro lado",
+      "gesto": "clique esquerdo",
+      "diferencas": [],
+      "pixels": {
+        "maior": 0,
+        "fora": 0,
+        "dentro": 0
+      }
+    },
+    {
+      "caso": "do outro lado",
+      "gesto": "previa da planta",
+      "diferencas": [],
+      "pixels": {
+        "maior": 0,
+        "fora": 0,
+        "dentro": 0
+      }
+    },
+    {
+      "caso": "do outro lado",
+      "gesto": "previa da rua",
+      "diferencas": [],
+      "pixels": {
+        "maior": 0,
+        "fora": 0,
+        "dentro": 0
+      }
+    },
+    {
+      "caso": "do outro lado",
+      "gesto": "marchar para la",
+      "diferencas": [],
+      "pixels": {
+        "maior": 0,
+        "fora": 0,
+        "dentro": 0
+      }
+    },
+    {
+      "caso": "do outro lado",
+      "gesto": "um passo depois",
+      "diferencas": [
+        "placa"
+      ],
+      "pixels": {
+        "maior": 232,
+        "fora": 0,
+        "dentro": 7772
+      }
+    },
+    {
+      "caso": "do outro lado",
+      "gesto": "ordens",
+      "iguais": false
+    },
+    {
+      "caso": "do outro lado, depois de carregar",
+      "gesto": "cursor em cima",
+      "diferencas": [],
+      "pixels": {
+        "maior": 0,
+        "fora": 0,
+        "dentro": 0
+      }
+    },
+    {
+      "caso": "do outro lado, depois de carregar",
+      "gesto": "clique esquerdo",
+      "diferencas": [],
+      "pixels": {
+        "maior": 1,
+        "fora": 0,
+        "dentro": 0
+      }
+    },
+    {
+      "caso": "do outro lado, depois de carregar",
+      "gesto": "previa da planta",
+      "diferencas": [],
+      "pixels": {
+        "maior": 1,
+        "fora": 0,
+        "dentro": 0
+      }
+    },
+    {
+      "caso": "do outro lado, depois de carregar",
+      "gesto": "previa da rua",
+      "diferencas": [],
+      "pixels": {
+        "maior": 1,
+        "fora": 0,
+        "dentro": 0
+      }
+    },
+    {
+      "caso": "do outro lado, depois de carregar",
+      "gesto": "marchar para la",
+      "diferencas": [],
+      "pixels": {
+        "maior": 1,
+        "fora": 0,
+        "dentro": 0
+      }
+    },
+    {
+      "caso": "do outro lado, depois de carregar",
+      "gesto": "um passo depois",
+      "diferencas": [
+        "placa"
+      ],
+      "pixels": {
+        "maior": 230,
+        "fora": 0,
+        "dentro": 7771
+      }
+    },
+    {
+      "caso": "do outro lado, depois de carregar",
+      "gesto": "ordens",
+      "iguais": false
+    },
+    {
+      "caso": "casa a vista",
+      "gesto": "cursor em cima",
+      "diferencas": [
+        "placa",
+        "minimapa",
+        "sombras",
+        "pixels"
+      ],
+      "pixels": {
+        "maior": 168,
+        "fora": 27057,
+        "dentro": 0
+      }
+    },
+    {
+      "caso": "casa a vista",
+      "gesto": "cursor em cima",
+      "diferencas": [
+        "placa",
+        "minimapa",
+        "sombras",
+        "pixels"
+      ],
+      "pixels": {
+        "maior": 168,
+        "fora": 27057,
+        "dentro": 0
+      }
+    },
+    {
+      "caso": "casa a vista",
+      "gesto": "previa da planta",
+      "diferencas": [
+        "placa",
+        "minimapa",
+        "previa",
+        "etiqueta",
+        "sombras",
+        "pixels"
+      ],
+      "pixels": {
+        "maior": 214,
+        "fora": 34146,
+        "dentro": 0
+      }
+    },
+    {
+      "caso": "casa a vista",
+      "gesto": "marchar para la",
+      "diferencas": [
+        "placa",
+        "minimapa",
+        "destino",
+        "recibo",
+        "sombras",
+        "pixels"
+      ],
+      "pixels": {
+        "maior": 255,
+        "fora": 35069,
+        "dentro": 0
+      }
+    }
+  ],
+  "dois_aliados": [
+    {
+      "vista": "junta",
+      "cena": {
+        "aliado": "u37",
+        "inimigo": "u39",
+        "padre": "u34"
+      },
+      "deLonge": {
+        "aliado": true,
+        "inimigo": true,
+        "casa": true
+      },
+      "dePerto": {
+        "aliado": true,
+        "inimigo": true,
+        "casa": true
+      },
+      "cliques": {
+        "no aliado": {
+          "ordens": [
+            {
+              "type": "MoveUnits",
+              "destino": {
+                "gx": 54,
+                "gy": 39
+              },
+              "unidades": 12
+            }
+          ],
+          "recusas": []
+        },
+        "na casa do aliado": {
+          "ordens": [
+            {
+              "type": "MoveUnits",
+              "destino": {
+                "gx": 51,
+                "gy": 44
+              },
+              "unidades": 12
+            }
+          ],
+          "recusas": []
+        },
+        "no inimigo": {
+          "ordens": [
+            {
+              "type": "ConvertUnit",
+              "alvo": "u39"
+            },
+            {
+              "type": "AttackUnit",
+              "alvo": "u39",
+              "unidades": 11
+            }
+          ],
+          "recusas": []
+        },
+        "converter o aliado": {
+          "ordens": [],
+          "recusas": []
+        },
+        "converter o inimigo": {
+          "ordens": [
+            {
+              "type": "ConvertUnit",
+              "alvo": "u39"
+            }
+          ],
+          "recusas": []
+        }
+      }
+    },
+    {
+      "vista": "separada",
+      "cena": {
+        "aliado": "u37",
+        "inimigo": "u39",
+        "padre": "u34"
+      },
+      "deLonge": {
+        "aliado": false,
+        "inimigo": false,
+        "casa": false
+      },
+      "dePerto": {
+        "aliado": true,
+        "inimigo": true,
+        "casa": true
+      },
+      "cliques": {
+        "no lugar do inimigo que nao vejo": {
+          "ordens": [
+            {
+              "type": "MoveUnits",
+              "destino": {
+                "gx": 61,
+                "gy": 39
+              },
+              "unidades": 12
+            }
+          ],
+          "recusas": []
+        },
+        "no aliado": {
+          "ordens": [
+            {
+              "type": "MoveUnits",
+              "destino": {
+                "gx": 54,
+                "gy": 39
+              },
+              "unidades": 12
+            }
+          ],
+          "recusas": []
+        },
+        "na casa do aliado": {
+          "ordens": [
+            {
+              "type": "MoveUnits",
+              "destino": {
+                "gx": 51,
+                "gy": 44
+              },
+              "unidades": 12
+            }
+          ],
+          "recusas": []
+        },
+        "no inimigo": {
+          "ordens": [
+            {
+              "type": "ConvertUnit",
+              "alvo": "u39"
+            },
+            {
+              "type": "AttackUnit",
+              "alvo": "u39",
+              "unidades": 11
+            }
+          ],
+          "recusas": []
+        },
+        "converter o aliado": {
+          "ordens": [],
+          "recusas": []
+        },
+        "converter o inimigo": {
+          "ordens": [
+            {
+              "type": "ConvertUnit",
+              "alvo": "u39"
+            }
+          ],
+          "recusas": []
+        }
+      }
+    }
+  ],
+  "fotos": [
+    {
+      "arquivo": "casa-a-vista.jpg",
+      "sha256": "1c92bb99bfc38c16e5fac1924d8be522ddeea629a33215ce26b809307d57880e"
+    },
+    {
+      "arquivo": "vista-junta-de-longe.jpg",
+      "sha256": "10732fa7d5646cdd13b9795846077170d9fe8b5f4960a107bc90bae22c65a0cf"
+    },
+    {
+      "arquivo": "vista-junta-de-perto.jpg",
+      "sha256": "65daba3c124eeb2d7a75933b258ee24f07f3e9be088b325e085eca43b07827b3"
+    },
+    {
+      "arquivo": "vista-separada-de-longe.jpg",
+      "sha256": "aa4c1c0cc3dd24183fea6d1e691789ff81dc1dab5fbc3f7f5d7bb0c3edda6d98"
+    },
+    {
+      "arquivo": "vista-separada-de-perto.jpg",
+      "sha256": "9d09484c680187fae150efa765eda53e415428d5bc169418be7251293223cda2"
+    }
+  ]
+}
