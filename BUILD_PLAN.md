@@ -11553,6 +11553,30 @@ Os modelos saem de `tools/sertao/blender/predios*.py`, com o kit do piloto (taip
    que separa um do outro.
 5. Quem trabalha com peça que anda (roda, serra, moenda, fole, sarilho) tem a peça como parte móvel do modelo, em todos os níveis.
 
+#### K-COMBATE-GOLPE-NA-OBRA-FICA — o golpe em obra não se desfaz com o martelo (só sim)
+**De onde vem.** Em Santa Rita (8) a vitória pede o último prédio no chão. Onze soldados golpearam um quartel em obra por mais de 5.000 passos e ele não
+caiu: o obreiro repunha a vida perdida sem gastar material. No KaM o esforço da obra e o dano são duas contas (`src/houses/KM_Houses.pas:1173-1176`,
+`:1251` "nevermind applied damage", `:1296-1325`), e a obra ferida só se conserta depois de pronta, pelo reparo.
+**Aceite (escrito antes do código):**
+1. A obra guarda quanto já perdeu em golpes. O martelo só sobe até o que o material entregue permite, **menos** o que foi perdido. Obra que nunca
+   levou golpe fica igual a antes, byte a byte: o campo só existe depois do primeiro golpe.
+2. A obra ferida termina com o material dela, e fica pronta com a vida total menos a perdida. O reparo ligado conserta o resto, como em qualquer prédio.
+3. Com obreiros martelando e soldados golpeando a mesma obra, a vida posta nunca passa de `material entregue − perdido`, e a obra cai em tempo finito.
+   Hoje, no mesmo cenário, ela não cai: o teste falha antes do código.
+4. Obra ferida atravessa salvar e carregar, e a mesma corrida duas vezes dá o mesmo estado. Save antigo, sem o campo, carrega como obra inteira.
+5. As gravações de referência em que nenhuma obra é golpeada continuam com o mesmo hash. Se alguma mudar, a causa vai para o `PROGRESS.md` antes de regravar.
+
+#### K-TELA-CHAO-NA-PLACA — o chão aplainado chega à placa de vídeo no lugar certo
+**De onde vem.** Nas primeiras fotos dos 30 prédios, um pedaço do piso da feira e da água do açude aparecia coberto de terra, em curva. A causa é
+nossa: `materia/retalho.ts` conta cada retalho pelos canais da textura (dois, nas alturas), e o Three 0.180 conta sempre de quatro em quatro
+(`WebGLTextures.js`, `updateTexture`). O retalho do chão plano ia para a metade da linha e da coluna certas, sem erro nenhum, e o relevo antigo
+continuava debaixo da casa. O resumo do B4 não viu porque lê os números deste lado, e não os da placa.
+**Aceite (escrito antes do código):**
+1. Um teste aplaina um lote e refaz a conta do Three: as linhas e colunas enviadas são as do lote e da beira dele. Com a conta antiga, ele falha.
+2. A página sabe ler de volta as texturas do chão que estão na placa e contar os pontos diferentes dos nossos. O roteiro das casas exige zero
+   depois de cada cena montada, com 30 lotes aplainados.
+3. A foto da feira e do açude, antes e depois, na mesma câmera, é aberta e comparada.
+
 #### K-OBRA-ESTADOS-DO-PREDIO — planta, obra, casa pronta, avaria, fogo e ruína
 **Aceite (escrito antes do código):**
 1. Os sete estados saem do estado da simulação: planta riscada, chão nivelado, obra em etapas, pronto, avariado, em chamas e ruína. O
@@ -11560,6 +11584,8 @@ Os modelos saem de `tools/sertao/blender/predios*.py`, com o kit do piloto (taip
 2. A ruína é só desenho: fica no lugar por tempo limitado, não bloqueia passo, clique nem planta nova, e some sem deixar rastro ao
    carregar outra partida. Quem não via o lugar na hora da queda não ganha ruína nem fumaça.
 3. Um teste percorre os 30 tipos nos sete estados e confere o que cada um mostra. A prova traz a imagem de cada estado.
+4. (emenda de 23/12, antes do código; pelas primeiras fotos, em que o fogo era só fumaça e a ruína um borrão preto) Em chamas, a casa tem labareda em três
+   lugares fixos do telhado dela, tirados do modelo: nunca na ponta do mastro nem na água. Na ruína, o entulho se distingue do chão queimado.
 
 #### K-PRODUCAO-CICLO-VISIVEL — a oficina conta o que está acontecendo
 **Aceite (escrito antes do código):**
@@ -11574,4 +11600,18 @@ Os modelos saem de `tools/sertao/blender/predios*.py`, com o kit do piloto (taip
 1. Comida (milho, fubá, cuscuz; cana, cachaça; bode, carne de sol; peixe), couro, madeira, pedra, ouro, ferro e armas: cada cadeia é
    capturada na partida real, da coleta ao armazém, com a carga nas costas de quem leva e na pilha de quem recebe.
 2. As 28 mercadorias são reconhecíveis na mão, na pilha e no painel: a mesma forma nas três escalas, numa prancha aberta e criticada.
+   (emenda de 23/12, antes do código) No painel, cada mercadoria leva o ícone fotografado do próprio modelo e o nome inteiro: cortados, "Couro" e
+   "Couro cru" viravam a mesma palavra, e os dois gibões também. O roteiro confere ícone carregado e nome sem corte nas 28.
 3. As pilhas ficam dentro do lote e a célula da porta fica livre, conferido no modelo e na partida.
+
+#### K-TELA-PELE-DE-CORDEL — as imagens da interface nascem nesta obra
+A página nova ainda mostra vazio no lugar de 37 imagens da interface antiga (`tools/sertao/pele-pendente.json`): abas sem ícone, brasão em branco, "Rua" sem
+desenho. A lógica da interface fica; muda só o que ela pinta.
+**Aceite (escrito antes do código):**
+1. As 37 imagens têm substituta própria em `public/sertao-novo/ui/` e a lista de pendentes fica vazia. O teste do isolamento, que já compara a lista com o disco,
+   continua valendo.
+2. As gravuras (Codex) entram em `tools/sertao/arte/hud/` com o pedido e o registro. Um script versionado (`tools/sertao/hud.py`) monta todas as imagens a
+   partir delas, e rodar de novo dá os mesmos bytes. O manifesto traz origem, licença e hash.
+3. No build, a página não pede nada de `assets/sprites/`. As capturas em 1366×768 e 1920×1080 são abertas: abas com ícone e nome inteiros, madeira,
+   papel e brasão no lugar, nenhum texto cortado e nenhum retângulo vazio.
+4. `/` e `/three.html` continuam com as imagens delas, byte a byte.
