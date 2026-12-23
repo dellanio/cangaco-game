@@ -25,16 +25,13 @@ import { criarSinais } from '../sinais/sinais';
 import type { Sinais } from '../sinais/sinais';
 import { criarAgua } from './agua';
 import { criarAlturas } from './alturas';
-import type { Alturas, MapaDeRelevo } from './alturas';
+import type { Alturas } from './alturas';
 import { criarContato } from './contato';
 import { criarLuz } from './luz';
 import { criarNevoa } from './nevoa';
 import { criarSolo } from './solo';
 import { criarTerreno } from './terreno';
 import { criarVegetacao } from './vegetacao';
-
-const RELEVOS = import.meta.glob<MapaDeRelevo & { readonly id: string }>('../../../../data/maps/*.relevo.json', { eager: true, import: 'default' });
-const relevoDoMapa = (id: string): MapaDeRelevo | null => Object.values(RELEVOS).find((r) => r.id === id) ?? null;
 
 export interface Mundo extends Camada {
   readonly ambiente: Ambiente;
@@ -56,7 +53,7 @@ export function criarMundo(cena: Scene, acervo: Acervo): Mundo {
   const { codigos, tipos } = terrenoDeRender;
   const codigoDe = (t: string): number => tipos.indexOf(t as (typeof tipos)[number]);
   const ambiente = criarAmbiente(acervo.texturas, largura, altura);
-  const alturas = criarAlturas(relevoDoMapa(gameData.mapa.id), codigos, largura, altura, codigoDe);
+  const alturas = criarAlturas(gameData.mapa.id, codigos, largura, altura, codigoDe);
   const nevoa = criarNevoa(largura, altura);
   const solo = criarSolo(largura, altura);
   ambiente.uAlturas.value = alturas.textura;
@@ -66,7 +63,7 @@ export function criarMundo(cena: Scene, acervo: Acervo): Mundo {
   const agua = criarAgua(cena, ambiente, alturas);
   const fracao: IUniform<number> = { value: 1 };
   const contato = criarContato(cena, ambiente, fracao);
-  const vegetacao = criarVegetacao(cena, ambiente, acervo, alturas, solo, contato.plantas, codigos, codigoDe('grama'), codigoDe('campoArado'));
+  const vegetacao = criarVegetacao(cena, ambiente, acervo, alturas, solo, contato.plantas, codigos, codigoDe);
   const casas = new FamiliaDePecas(cena, ambiente, [
     ...[...acervo.predios].map(([nome, modelo]) => ({ nome, modelo, sombra: true })),
     ...[...acervo.mercadorias].map(([nome, modelo]) => ({ nome, modelo, sombra: false })),
@@ -115,7 +112,7 @@ export function criarMundo(cena: Scene, acervo: Acervo): Mundo {
       (ambiente.uVento.value as Vector2).set(0.82, 0.35);
       nevoa.desenhar(q.deltaMs);
       luz.enquadrar(q.vista);
-      terreno.enquadrar(q.vista, 3);
+      terreno.enquadrar(q.vista, 4);
       vegetacao.enquadrar(q.vista);
       predios.desenhar(q);
       estoque.desenhar(q.vista.pxPorCelula);

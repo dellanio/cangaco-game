@@ -99,18 +99,18 @@ function lugarDoEvento(e: GameEvent): Lugar {
 }
 
 /**
- * O lugar esta na vista do jogador AGORA (no estado `depois`). A unidade que morreu neste tick ja
+ * O lugar esta na vista de `lado` AGORA (no estado `depois`). A unidade que morreu neste tick ja
  * nao esta em `depois`: o tile dela vem de `antes`. O mesmo para o predio que caiu. O `de` do
  * projetil pode ser uma torre (predio). Sem nevoa, tudo esta na vista.
  */
-function naVista(lugar: Lugar, depois: GameState, antes: GameState | null): boolean {
+function naVista(lugar: Lugar, depois: GameState, antes: GameState | null, lado: number): boolean {
   if (lugar === null || !temNevoa(depois)) return true;
-  const v = visaoDe(depois);
+  const v = visaoDe(depois, undefined, lado);
   if ('gx' in lugar) return ehVisivel(v, lugar.gx, lugar.gy);
   const id = 'unidade' in lugar ? lugar.unidade : lugar.predio;
   const u = depois.unidades.porId[id] ?? antes?.unidades.porId[id];
-  if (u !== undefined) return u.lado === LADO_DO_JOGADOR || ehVisivel(v, u.gx, u.gy);
-  if (depois.predios.porId[id] !== undefined) return predioNaVista(depois, id);
+  if (u !== undefined) return u.lado === lado || ehVisivel(v, u.gx, u.gy);
+  if (depois.predios.porId[id] !== undefined) return predioNaVista(depois, id, undefined, lado);
   const p = antes?.predios.porId[id];
   return p !== undefined && ehVisivel(v, p.gx, p.gy);
 }
@@ -135,7 +135,7 @@ export interface PedidoDeSom {
  * comandos do jogador este tick consumiu: sem nenhum, a recusa nao e dele e nao toca.
  */
 export function pedidosDoTick(
-  depois: GameState, antes: GameState | null, tabela: TabelaDeSom, comandosDoJogador: number,
+  depois: GameState, antes: GameState | null, tabela: TabelaDeSom, comandosDoJogador: number, lado: number = LADO_DO_JOGADOR,
 ): PedidoDeSom[] {
   const pedidos: PedidoDeSom[] = [];
   for (const e of depois.events) {
@@ -143,7 +143,7 @@ export function pedidosDoTick(
     if (id === null) continue;
     if (e.type === 'command-rejected' && comandosDoJogador === 0) continue;
     const lugar = lugarDoEvento(e);
-    if (!naVista(lugar, depois, antes)) continue;
+    if (!naVista(lugar, depois, antes, lado)) continue;
     pedidos.push({ id, tile: tileDoLugar(lugar, depois, antes) });
   }
   return pedidos;
@@ -215,10 +215,11 @@ export interface CamadaDeSom {
 
 /**
  * `volume` diz o volume efetivo de um id agora (H-TELA-OPCOES-E-VOLUME: geral x canal, o mudo
- * zera). Id com volume 0 nao toca e conta como silencio.
+ * zera). Id com volume 0 nao toca e conta como silencio. `lado` e quem ouve: numa sala, o da pagina.
  */
 export function criarCamadaDeSom(
   tabela: TabelaDeSom, disponiveis: ReadonlySet<string>, tocador: Tocador, volume: (id: string) => number = () => 1,
+  lado: number = LADO_DO_JOGADOR,
 ): CamadaDeSom {
   let antes: GameState | null = null;
   let pendentes: PedidoDeSom[] = [];
@@ -230,7 +231,7 @@ export function criarCamadaDeSom(
   const fatorDaDistancia: Record<string, number> = {};
   return {
     aoPasso(estado, comandosDoJogador) {
-      pendentes.push(...pedidosDoTick(estado, antes, tabela, comandosDoJogador));
+      pendentes.push(...pedidosDoTick(estado, antes, tabela, comandosDoJogador, lado));
       antes = estado;
     },
     pedir(id, tile = null) {

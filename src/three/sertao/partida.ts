@@ -25,7 +25,7 @@ import type { PreferenciasVivas } from '../../preferencias-de-som';
 import type { PartidaDaSala } from '../../rede/partida-da-sala';
 import { lerRelato, nomeDoArquivoDoRelato, relatoDaPartida, textoDoRelato } from '../../relato';
 import type { VistaEmTiles } from '../../render/fundo-sonoro';
-import { centroDaVilaInicial, configDoMapa, terrenoDeRender } from '../../render/mapa';
+import { configDoMapa, terrenoDeRender } from '../../render/mapa';
 import { predioClicavel } from '../../render/nevoa';
 import { caixaDeTipoNoMapa } from '../../render/predios';
 import { criarSessao } from '../../sessao';
@@ -141,7 +141,7 @@ export function iniciarPartida(o: OpcoesDaPartida): void {
   if (rede !== null) montarDesistir(() => { rede.desistir(); });
   const ponteDeGravacao = criarPonteDeGravacao(sessao);
   const jornal = montarJornal(configDoJornal as ConfigDoJornal, gameData.tempo.tickMs);
-  const som = montarSom(preferenciasDeSom);
+  const som = montarSom(preferenciasDeSom, visao);
   const abaDeOpcoes = document.getElementById('opcoes');
   const player = abaDeOpcoes === null || preferenciasDeSom === null ? null : montarPlayerDaTrilha(abaDeOpcoes, {
     estado: () => som.fundo.contadores().trilha,
@@ -286,7 +286,7 @@ export function iniciarPartida(o: OpcoesDaPartida): void {
     tropa: () => selecaoMilitar.ids, predioAberto: () => selecao.predio,
     fileira: () => fileiraDaMira(visao.conhecido.ler(sessao.estado), soldadosDoJogador(selecaoMilitar.ids), entrada.mira(), painelGrupo.colunas(), gameData),
     // em rede a tela abre na vila deste lado; no solo, onde o mapa manda
-    centro: rede === null ? centroDaVilaInicial : centroDaVila(sessao.estado, gameData, ladoLocal),
+    centro: centroDaVila(sessao.estado, gameData, ladoLocal),
   });
   o.carregamento?.atualizar(1);
 

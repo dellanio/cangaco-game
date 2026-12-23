@@ -11,6 +11,7 @@ import type { DadosDoTrabalho, SomDoTrabalho } from '../../render/som-do-trabalh
 import { criarTocadorDeFaixasDoNavegador, criarTocadorDeLacoDoNavegador, criarTocadorDeVozesDoNavegador, criarTocadorDoNavegador } from '../../render/tocador-de-som';
 import { canalDoSom, volumeEfetivo } from '../../preferencias-de-som';
 import type { PreferenciasVivas } from '../../preferencias-de-som';
+import type { VisaoLocal } from './ponte/visao-local';
 import tabelaDeSom from '../../../data/som.json';
 
 const arquivos = import.meta.glob('../../../assets/sons/**/*.mp3', { eager: true, query: '?url', import: 'default' }) as Record<string, string>;
@@ -27,15 +28,16 @@ export interface SomDaPartida {
   reiniciar(): void;
 }
 
-export function montarSom(preferencias: PreferenciasVivas | null): SomDaPartida {
+/** So soa o que o lado da pagina pode saber: o martelo da vila que ninguem achou entregaria onde ela fica. */
+export function montarSom(preferencias: PreferenciasVivas | null, visao: Pick<VisaoLocal, 'lado' | 'conhecido'>): SomDaPartida {
   const tabela = tabelaDeSom as TabelaDeSom;
   const disponiveis = new Set(Object.keys(urls));
   const volume = (id: string): number => (preferencias === null ? 1 : volumeEfetivo(preferencias.atual, canalDoSom(tabela.sons, id)));
   const trilha = criarTocadorDeFaixasDoNavegador(urls);
-  const eventos = criarCamadaDeSom(tabela, disponiveis, criarTocadorDoNavegador(urls), volume);
+  const eventos = criarCamadaDeSom(tabela, disponiveis, criarTocadorDoNavegador(urls), volume, visao.lado);
   const fundo = criarFundoSonoro({
     dados: tabelaDeSom as DadosDoFundo, disponiveis, tocador: criarTocadorDeLacoDoNavegador(urls), tocadorDaTrilha: trilha,
-    volume, pedir: (id, tile) => { eventos.pedir(id, tile); }, tickMs: gameData.tempo.tickMs,
+    volume, pedir: (id, tile) => { eventos.pedir(id, tile); }, tickMs: gameData.tempo.tickMs, lado: visao.lado,
   });
   const trabalho = criarSomDoTrabalho({
     dados: (tabelaDeSom as unknown as { trabalho: DadosDoTrabalho }).trabalho, raioTiles: tabela.distancia?.raioTiles ?? 0,
@@ -47,7 +49,7 @@ export function montarSom(preferencias: PreferenciasVivas | null): SomDaPartida 
       const centro = vista === null ? null : { gx: (vista.x0 + vista.x1) / 2, gy: (vista.y0 + vista.y1) / 2 };
       fundo.quadro(agoraMs, estado, vista);
       eventos.quadro(centro);
-      trabalho.quadro(estado, centro);
+      trabalho.quadro(visao.conhecido.ler(estado), centro);
     },
     reiniciar() { eventos.reiniciar(); fundo.reiniciar(); },
   };

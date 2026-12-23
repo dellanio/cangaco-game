@@ -65,7 +65,7 @@ export function criarSolo(largura: number, altura: number): Solo {
   let lidosProntos: readonly Lote[] = [];
   let lidasObras: readonly Lote[] = [];
 
-  function refazer(canal: number, mudou: ReadonlySet<string>, tem: (gx: number, gz: number) => boolean, meia: number): void {
+  function refazer(canal: number, mudou: ReadonlySet<string>, tem: (gx: number, gz: number) => boolean): void {
     const celulas = new Set<number>();
     for (const chave of mudou) {
       const [gx, gz] = chave.split(',').map(Number) as [number, number];
@@ -79,21 +79,17 @@ export function criarSolo(largura: number, altura: number): Solo {
       retalhos.subir(gx * PONTOS, gz * PONTOS, (gx + 1) * PONTOS, (gz + 1) * PONTOS);
       for (let j = 0; j < PONTOS; j += 1) for (let i = 0; i < PONTOS; i += 1) {
         const x = gx + (i + 0.5) / PONTOS; const z = gz + (j + 0.5) / PONTOS;
-        const d = canal === 0 ? distanciaDaRua(tem, x, z) - meia : foraDaMancha(tem, x, z) - meia;
-        dados[((gz * PONTOS + j) * w + gx * PONTOS + i) * 4 + canal] = 255 * Math.min(1, Math.max(0, 0.5 - d / BEIRA));
+        const v = canal === 0 ? 0.5 - (distanciaDaRua(tem, x, z) - MEIA_RUA) / BEIRA : naMancha(tem, x, z);
+        dados[((gz * PONTOS + j) * w + gx * PONTOS + i) * 4 + canal] = 255 * Math.min(1, Math.max(0, v));
       }
     }
   }
-  /** Distancia ate a celula marcada mais perto, como quadrado cheio; negativa dentro, longe da beira. */
-  function foraDaMancha(tem: (gx: number, gz: number) => boolean, x: number, z: number): number {
-    const cx = Math.floor(x); const cz = Math.floor(z);
-    const dentro = tem(cx, cz);
-    let menor = 9;
-    for (let gz = cz - 1; gz <= cz + 1; gz += 1) for (let gx = cx - 1; gx <= cx + 1; gx += 1) {
-      if (tem(gx, gz) === dentro) continue;
-      menor = Math.min(menor, Math.hypot(Math.max(gx - x, 0, x - gx - 1), Math.max(gz - z, 0, z - gz - 1)));
-    }
-    return dentro ? -menor : menor;
+  /** Quanto o ponto e da mancha: 0,5 na beira da celula, com a quina arredondada, porque enxada nao faz esquadro. */
+  function naMancha(tem: (gx: number, gz: number) => boolean, x: number, z: number): number {
+    const cx = Math.floor(x - 0.5); const cz = Math.floor(z - 0.5);
+    const u = suave(0.16, 0.84, x - 0.5 - cx); const v = suave(0.16, 0.84, z - 0.5 - cz);
+    const de = (gx: number, gz: number): number => (tem(gx, gz) ? 1 : 0);
+    return (de(cx, cz) * (1 - u) + de(cx + 1, cz) * u) * (1 - v) + (de(cx, cz + 1) * (1 - u) + de(cx + 1, cz + 1) * u) * v + 0.03;
   }
   const diferenca = (a: Iterable<string>, temB: (k: string) => boolean, sai: Set<string>): void => { for (const k of a) if (!temB(k)) sai.add(k); };
 
@@ -105,7 +101,7 @@ export function criarSolo(largura: number, altura: number): Solo {
       diferenca(Object.keys(chaves), (k) => k in ruasLidas, mudou);
       diferenca(Object.keys(ruasLidas), (k) => k in chaves, mudou);
       ruasLidas = chaves;
-      refazer(0, mudou, (gx, gz) => `${gx},${gz}` in chaves, MEIA_RUA);
+      refazer(0, mudou, (gx, gz) => `${gx},${gz}` in chaves);
       return mudou;
     },
     rocados(celulas) {
@@ -114,7 +110,7 @@ export function criarSolo(largura: number, altura: number): Solo {
       diferenca(rocadosLidos, (k) => celulas.has(k), mudou);
       if (mudou.size === 0) return mudou;
       rocadosLidos = new Set(celulas);
-      refazer(1, mudou, (gx, gz) => rocadosLidos.has(`${gx},${gz}`), -0.04);
+      refazer(1, mudou, (gx, gz) => rocadosLidos.has(`${gx},${gz}`));
       return mudou;
     },
     terreiros(prontos, obras) {

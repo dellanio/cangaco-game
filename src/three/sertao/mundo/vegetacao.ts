@@ -54,7 +54,8 @@ export interface Vegetacao {
   descartar(): void;
 }
 
-export function criarVegetacao(cena: Scene, a: Ambiente, acervo: Acervo, alturas: Alturas, solo: Solo, contato: Contato['plantas'], codigos: Uint8Array, codigoDaGrama: number, codigoDaRoca: number): Vegetacao {
+export function criarVegetacao(cena: Scene, a: Ambiente, acervo: Acervo, alturas: Alturas, solo: Solo, contato: Contato['plantas'], codigos: Uint8Array, codigoDe: (terreno: string) => number): Vegetacao {
+  const GRAMA = codigoDe('grama'); const ROCADO = codigoDe('campoArado'); const DE_PEDRA = [codigoDe('rocha'), codigoDe('montanha')];
   const { largura, altura } = gameData.mapa;
   const familia = new FamiliaDePecas(cena, a, [...acervo.plantas].map(([nome, modelo]) => ({ nome, modelo, sombra: nome !== 'capim' })));
   const nomes = [...acervo.plantas.keys()];
@@ -142,6 +143,24 @@ export function criarVegetacao(cena: Scene, a: Ambiente, acervo: Acervo, alturas
     }
   }
 
+  /** Pedra solta no pe do lajedo e da serra: o que o tempo derrubou, e o que tira a linha reta da beira deles. */
+  function cascalho(gx: number, gz: number): void {
+    const dePedra = (x: number, z: number): boolean => x >= 0 && z >= 0 && x < largura && z < altura && DE_PEDRA.includes(codigos[z * largura + x]!);
+    if (dePedra(gx, gz)) return;
+    for (let l = 0; l < 4; l += 1) {
+      const dx = l === 0 ? 1 : l === 1 ? -1 : 0; const dz = l === 2 ? 1 : l === 3 ? -1 : 0;
+      if (!dePedra(gx + dx, gz + dz)) continue;
+      for (let k = 0; k < 2; k += 1) {
+        const s = daCelula(gx, gz, 110 + l * 8 + k);
+        if (s > 0.62) continue;
+        // encostada na beira, umas para dentro da pedra e outras rolando para fora
+        const longe = 0.5 - 0.42 * daCelula(gx, gz, 112 + l * 8 + k) + 0.10; const corre = daCelula(gx, gz, 114 + l * 8 + k) - 0.5;
+        const x = gx + 0.5 + dx * longe + (dx === 0 ? corre : 0); const z = gz + 0.5 + dz * longe + (dz === 0 ? corre : 0);
+        if (solo.ocupado(x, z) < 0.1) por(PEDRAS, x, alturas.em(x, z) - 0.04, z, s * 25, 0.55 + 0.9 * daCelula(gx, gz, 116 + l * 8 + k), 0.52, 0.51, 0.48, 1);
+      }
+    }
+  }
+
   function plantar(numero: number, k: Canteiro, denso: number): void {
     enchendo = k;
     for (const l of k.pecas.values()) l.n = 0;
@@ -159,8 +178,9 @@ export function criarVegetacao(cena: Scene, a: Ambiente, acervo: Acervo, alturas
     for (let gz = z0; gz < z1; gz += 1) for (let gx = x0; gx < x1; gx += 1) {
       if (sabidas[gz * largura + gx] !== 1) continue;
       juncoDaMargem(gx, gz, denso);
-      const solto = codigos[gz * largura + gx] === codigoDaRoca;
-      if (!solto && codigos[gz * largura + gx] !== codigoDaGrama) continue;
+      cascalho(gx, gz);
+      const solto = codigos[gz * largura + gx] === ROCADO;
+      if (!solto && codigos[gz * largura + gx] !== GRAMA) continue;
       const mata = Math.sin(gx * 0.23 + Math.sin(gz * 0.31) * 1.7) + Math.sin(gz * 0.19 + Math.sin(gx * 0.27) * 1.3);
       for (let n = 0; n < (solto ? Math.min(1, denso) : denso); n += 1) {
         const s = daCelula(gx, gz, 10 + n);

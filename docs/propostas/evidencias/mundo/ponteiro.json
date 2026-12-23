@@ -1,0 +1,541 @@
+{
+  "commit": "4433828ca3519369a4a114499f22be08b5a5179b",
+  "arvoreLimpa": false,
+  "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "zooms": [
+    80,
+    44,
+    22
+  ],
+  "quina": 0.42,
+  "conferidas": 1156,
+  "erradas": 0,
+  "passou": true,
+  "falhas": [],
+  "mapas": [
+    {
+      "mapa": "fase-01-pianco",
+      "lugares": [
+        {
+          "gx": 102,
+          "gy": 102,
+          "dobra": 1.7928155660629272
+        },
+        {
+          "gx": 72,
+          "gy": 60,
+          "dobra": 1.0409115552902222
+        }
+      ],
+      "voltas": [
+        {
+          "onde": "80 px em 102,102",
+          "pontos": 31,
+          "erradas": 0,
+          "alturas": [
+            0.34,
+            1.63
+          ]
+        },
+        {
+          "onde": "44 px em 102,102",
+          "pontos": 45,
+          "erradas": 0,
+          "alturas": [
+            0.37,
+            1.38
+          ]
+        },
+        {
+          "onde": "22 px em 102,102",
+          "pontos": 45,
+          "erradas": 0,
+          "alturas": [
+            0.31,
+            0.89
+          ]
+        },
+        {
+          "onde": "80 px em 72,60",
+          "pontos": 33,
+          "erradas": 0,
+          "alturas": [
+            -0.51,
+            0.87
+          ]
+        },
+        {
+          "onde": "44 px em 72,60",
+          "pontos": 45,
+          "erradas": 0,
+          "alturas": [
+            0.04,
+            0.62
+          ]
+        },
+        {
+          "onde": "22 px em 72,60",
+          "pontos": 45,
+          "erradas": 0,
+          "alturas": [
+            0.04,
+            0.92
+          ]
+        }
+      ],
+      "zoom": [
+        {
+          "em": {
+            "x": 1090,
+            "y": 540
+          },
+          "piorDesvioPx": 0
+        },
+        {
+          "em": {
+            "x": 758,
+            "y": 378
+          },
+          "piorDesvioPx": 0
+        },
+        {
+          "em": {
+            "x": 1422,
+            "y": 648
+          },
+          "piorDesvioPx": 0
+        }
+      ],
+      "borda": [
+        {
+          "quina": {
+            "gx": 0,
+            "gy": 0
+          },
+          "fora": null,
+          "parada": true
+        },
+        {
+          "quina": {
+            "gx": 9999,
+            "gy": 9999
+          },
+          "fora": null,
+          "parada": true
+        }
+      ],
+      "painel": {
+        "aberto": true,
+        "sobOPainel": null,
+        "volta": {
+          "onde": "44 px com o painel aberto",
+          "pontos": 45,
+          "erradas": 0,
+          "alturas": [
+            0.15,
+            0.69
+          ]
+        }
+      },
+      "caixa": {
+        "dobra": 0.77,
+        "escolhidas": 6,
+        "esperadas": 6,
+        "certa": true
+      }
+    },
+    {
+      "mapa": "fase-04-boqueirao",
+      "lugares": [
+        {
+          "gx": 84,
+          "gy": 72,
+          "dobra": 2.565863400697708
+        },
+        {
+          "gx": 42,
+          "gy": 72,
+          "dobra": 2.387054055929184
+        }
+      ],
+      "voltas": [
+        {
+          "onde": "80 px em 84,72",
+          "pontos": 34,
+          "erradas": 0,
+          "alturas": [
+            -0.53,
+            1.52
+          ]
+        },
+        {
+          "onde": "44 px em 84,72",
+          "pontos": 43,
+          "erradas": 0,
+          "alturas": [
+            -0.53,
+            1.69
+          ]
+        },
+        {
+          "onde": "22 px em 84,72",
+          "pontos": 45,
+          "erradas": 0,
+          "alturas": [
+            -0.53,
+            1.52
+          ]
+        },
+        {
+          "onde": "80 px em 42,72",
+          "pontos": 35,
+          "erradas": 0,
+          "alturas": [
+            -0.53,
+            1.18
+          ]
+        },
+        {
+          "onde": "44 px em 42,72",
+          "pontos": 43,
+          "erradas": 0,
+          "alturas": [
+            -0.53,
+            1.69
+          ]
+        },
+        {
+          "onde": "22 px em 42,72",
+          "pontos": 45,
+          "erradas": 0,
+          "alturas": [
+            -0.53,
+            1.92
+          ]
+        }
+      ],
+      "zoom": [
+        {
+          "em": {
+            "x": 1090,
+            "y": 540
+          },
+          "piorDesvioPx": 0
+        },
+        {
+          "em": {
+            "x": 758,
+            "y": 378
+          },
+          "piorDesvioPx": 0
+        },
+        {
+          "em": {
+            "x": 1422,
+            "y": 648
+          },
+          "piorDesvioPx": 0
+        }
+      ],
+      "borda": [
+        {
+          "quina": {
+            "gx": 0,
+            "gy": 0
+          },
+          "fora": null,
+          "parada": true
+        },
+        {
+          "quina": {
+            "gx": 9999,
+            "gy": 9999
+          },
+          "fora": null,
+          "parada": true
+        }
+      ],
+      "painel": {
+        "aberto": true,
+        "sobOPainel": null,
+        "volta": {
+          "onde": "44 px com o painel aberto",
+          "pontos": 43,
+          "erradas": 0,
+          "alturas": [
+            -0.53,
+            0.7
+          ]
+        }
+      },
+      "caixa": {
+        "dobra": 0.98,
+        "escolhidas": 6,
+        "esperadas": 6,
+        "certa": true
+      }
+    },
+    {
+      "mapa": "fase-06-areia",
+      "lugares": [
+        {
+          "gx": 96,
+          "gy": 36,
+          "dobra": 3.170028641819954
+        },
+        {
+          "gx": 96,
+          "gy": 96,
+          "dobra": 3.047949492931366
+        }
+      ],
+      "voltas": [
+        {
+          "onde": "80 px em 96,36",
+          "pontos": 33,
+          "erradas": 0,
+          "alturas": [
+            -0.08,
+            1.81
+          ]
+        },
+        {
+          "onde": "44 px em 96,36",
+          "pontos": 44,
+          "erradas": 0,
+          "alturas": [
+            0.2,
+            1.52
+          ]
+        },
+        {
+          "onde": "22 px em 96,36",
+          "pontos": 45,
+          "erradas": 0,
+          "alturas": [
+            0.34,
+            0.78
+          ]
+        },
+        {
+          "onde": "80 px em 96,96",
+          "pontos": 35,
+          "erradas": 0,
+          "alturas": [
+            0.24,
+            1.85
+          ]
+        },
+        {
+          "onde": "44 px em 96,96",
+          "pontos": 43,
+          "erradas": 0,
+          "alturas": [
+            0.24,
+            2.51
+          ]
+        },
+        {
+          "onde": "22 px em 96,96",
+          "pontos": 45,
+          "erradas": 0,
+          "alturas": [
+            0.44,
+            1.39
+          ]
+        }
+      ],
+      "zoom": [
+        {
+          "em": {
+            "x": 1090,
+            "y": 540
+          },
+          "piorDesvioPx": 0
+        },
+        {
+          "em": {
+            "x": 758,
+            "y": 378
+          },
+          "piorDesvioPx": 0
+        },
+        {
+          "em": {
+            "x": 1422,
+            "y": 648
+          },
+          "piorDesvioPx": 0
+        }
+      ],
+      "borda": [
+        {
+          "quina": {
+            "gx": 0,
+            "gy": 0
+          },
+          "fora": null,
+          "parada": true
+        },
+        {
+          "quina": {
+            "gx": 9999,
+            "gy": 9999
+          },
+          "fora": null,
+          "parada": true
+        }
+      ],
+      "painel": {
+        "aberto": true,
+        "sobOPainel": null,
+        "volta": {
+          "onde": "44 px com o painel aberto",
+          "pontos": 43,
+          "erradas": 0,
+          "alturas": [
+            0.32,
+            0.72
+          ]
+        }
+      },
+      "caixa": {
+        "dobra": 0.74,
+        "escolhidas": 6,
+        "esperadas": 6,
+        "certa": true
+      }
+    },
+    {
+      "mapa": "fase-08-santa-rita",
+      "lugares": [
+        {
+          "gx": 48,
+          "gy": 168,
+          "dobra": 1.3881998658180237
+        },
+        {
+          "gx": 156,
+          "gy": 162,
+          "dobra": 1.2171513438224792
+        }
+      ],
+      "voltas": [
+        {
+          "onde": "80 px em 48,168",
+          "pontos": 33,
+          "erradas": 0,
+          "alturas": [
+            -0.49,
+            0.82
+          ]
+        },
+        {
+          "onde": "44 px em 48,168",
+          "pontos": 43,
+          "erradas": 0,
+          "alturas": [
+            0.03,
+            0.78
+          ]
+        },
+        {
+          "onde": "22 px em 48,168",
+          "pontos": 45,
+          "erradas": 0,
+          "alturas": [
+            0.19,
+            0.8
+          ]
+        },
+        {
+          "onde": "80 px em 156,162",
+          "pontos": 35,
+          "erradas": 0,
+          "alturas": [
+            0.02,
+            0.77
+          ]
+        },
+        {
+          "onde": "44 px em 156,162",
+          "pontos": 45,
+          "erradas": 0,
+          "alturas": [
+            -0.01,
+            0.82
+          ]
+        },
+        {
+          "onde": "22 px em 156,162",
+          "pontos": 45,
+          "erradas": 0,
+          "alturas": [
+            -0.53,
+            0.76
+          ]
+        }
+      ],
+      "zoom": [
+        {
+          "em": {
+            "x": 1090,
+            "y": 540
+          },
+          "piorDesvioPx": 0
+        },
+        {
+          "em": {
+            "x": 758,
+            "y": 378
+          },
+          "piorDesvioPx": 0
+        },
+        {
+          "em": {
+            "x": 1422,
+            "y": 648
+          },
+          "piorDesvioPx": 0
+        }
+      ],
+      "borda": [
+        {
+          "quina": {
+            "gx": 0,
+            "gy": 0
+          },
+          "fora": null,
+          "parada": true
+        },
+        {
+          "quina": {
+            "gx": 9999,
+            "gy": 9999
+          },
+          "fora": null,
+          "parada": true
+        }
+      ],
+      "painel": {
+        "aberto": true,
+        "sobOPainel": null,
+        "volta": {
+          "onde": "44 px com o painel aberto",
+          "pontos": 45,
+          "erradas": 0,
+          "alturas": [
+            0.34,
+            0.82
+          ]
+        }
+      },
+      "caixa": {
+        "dobra": 0.41,
+        "escolhidas": 6,
+        "esperadas": 6,
+        "certa": true
+      }
+    }
+  ]
+}

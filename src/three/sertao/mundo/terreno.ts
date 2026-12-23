@@ -53,7 +53,7 @@ float entra(float peso, float alto) { return smoothstep(0.0, 1.0, clamp(peso * 2
     if (c == 1.0) barro += p; else if (c == 2.0) areia += p; else if (c == 3.0) lodo += p; else if (c >= 4.0) pedra += p;
   }
   // a terra boa de plantar nao tem quina: entra em lingua, com capim no meio
-  vec4 r5 = texture2D(uRuido, w * 0.43 + 0.37);
+  vec4 r5 = texture2D(uRuido, w * 0.43 + 0.37); vec4 r4 = texture2D(uRuido, w * 0.61);
   barro = smoothstep(0.30, 0.88, barro + ((r2.r - 0.5) * 0.9 + (r5.g - 0.5) * 0.7) * smoothstep(0.02, 0.35, barro) - 0.06);
   // a terra e o fundo de tudo; o capim entra em manchas e segue a estacao
   cor = fotoDa(0.0, w, 0.37); vec3 rel = relevoDa(0.0, w, 0.37);
@@ -101,7 +101,9 @@ float entra(float peso, float alto) { return smoothstep(0.0, 1.0, clamp(peso * 2
   if (batido > 0.01) { vec3 a = fotoDa(0.0, w + 3.7, 0.52) * vec3(1.16, 1.20, 1.20); cor = mix(cor, a, batido * 0.74); rel = mix(rel, vec3(0.5, 0.5, 0.92), batido * 0.6); }
   float revolto = smoothstep(0.20, 0.80, s.a + (r2.r - 0.5) * 0.3);
   if (revolto > 0.01) { vec3 a = fotoDa(1.0, w, 0.45) * vec3(1.62, 1.40, 1.14); cor = mix(cor, a, revolto * 0.82); rel = mix(rel, relevoDa(1.0, w, 0.45), revolto); }
-  float roca = smoothstep(0.40, 0.60, s.g + (r2.b - 0.5) * 0.18);
+  // a enxada vai torta: a beira da roca foge da celula ate um terco dela, e o buraco do meio perde o quadrado
+  float cavado = texture2D(uSolo, (w + (r2.zw - 0.5) * 1.5 + (r5.xy - 0.5) * 0.55) / uMapa).g;
+  float roca = smoothstep(0.42, 0.60, cavado + (r4.b - 0.5) * 0.42);
   vec2 leira = vec2(0.0);
   if (roca > 0.01) {
     float faz = w.y * 18.849556 + (r2.g - 0.5) * 1.4;
@@ -110,7 +112,6 @@ float entra(float peso, float alto) { return smoothstep(0.0, 1.0, clamp(peso * 2
     cor = mix(cor, a, roca); rel = mix(rel, relevoDa(1.0, w, 0.47), roca);
     leira.y = -cos(faz) * mix(0.34, 0.10, deLonge()) * roca;
   }
-  vec4 r4 = texture2D(uRuido, w * 0.61);
   // a beira se desfaz, o leito nao: rua e informacao, e o ramal de uma celula tem de se ver tanto quanto a rua larga
   float solta = 1.0 - 0.85 * smoothstep(0.55, 0.85, s.r);
   float rua = smoothstep(0.30, 0.56, s.r + ((r2.a - 0.5) * 0.46 + (r1.b - 0.5) * 0.20 + (r4.r - 0.5) * 0.42 + (texture2D(uRuido, w * 1.57).g - 0.5) * 0.20) * solta);
