@@ -22,6 +22,7 @@ import type { GameState } from '../src/sim/state';
 import { receitaDoTipo } from '../src/sim/producao';
 import { step } from '../src/sim/tick';
 import { gravarEvidencia } from './helpers/evidence';
+import { umaVez } from './helpers/uma-vez';
 import {
   cenarioDeFazenda, cenarioDeFazendaDeUmTile, cenarioDePedreira, cenarioDePescador,
   cenarioDePescadorDeUmCardume, cenarioOraculo, comEspacoNaSaida,
@@ -74,6 +75,25 @@ function produzido(inicial: GameState, dados: GameData, predio: string, janela =
     total += produziu(s, predio);
   }
   return total;
+}
+
+const JANELA_LONGA = 12000;
+type Modelo = 'agora' | 'modeloDeAntes';
+/** Os dois predios que tem cenario de um tile so, para a razao N:1. */
+const DE_UM_TILE: Readonly<Record<string, (d: GameData) => GameState>> = { farm: cenarioDeFazendaDeUmTile, fishermans: cenarioDePescadorDeUmCardume };
+/** As corridas da evidencia, cada uma feita uma vez e no caso dela. */
+const LONGAS = CASOS.flatMap((c) => (['agora', 'modeloDeAntes'] as const).flatMap((modelo: Modelo) => {
+  const dados = modelo === 'agora' ? gameData : modeloDeAntes(c.tipo, gameData);
+  const um = DE_UM_TILE[c.tipo];
+  const cenarios = um === undefined ? [{ campo: 'muitos', cenario: c.cenario }] : [{ campo: 'muitos', cenario: c.cenario }, { campo: 'um', cenario: um }];
+  return cenarios.map(({ campo, cenario }) => ({
+    nome: `${c.tipo}/${modelo}/${campo}`, correr: umaVez(() => produzido(cenario(dados), dados, c.predio, JANELA_LONGA)),
+  }));
+}));
+function longa(tipo: string, modelo: Modelo, campo: 'muitos' | 'um'): number {
+  const achada = LONGAS.find((l) => l.nome === `${tipo}/${modelo}/${campo}`);
+  if (achada === undefined) throw new Error(`fixture: sem a corrida ${tipo}/${modelo}/${campo}`);
+  return achada.correr();
 }
 
 interface Fases { readonly descanso: number; readonly noTile: number; readonly dentroDepois: number }
@@ -144,33 +164,30 @@ describe('LOTE3-b2 — os quatro colhem em fases', () => {
     }, 20_000);
   }
 
+  it.each(LONGAS)('a corrida longa de $nome anda a janela inteira e produz', ({ correr }) => {
+    expect(correr()).toBeGreaterThan(0);
+  }, 20_000);
+
   it('evidencia: fases, vazao e a razao N:1 onde ha cenario de um tile', () => {
-    const JANELA_LONGA = 12000;
     const razao = (muitos: number, um: number): number | null => (um === 0 ? null : muitos / um);
-    const deUmTile: Record<string, { cenario: (d: GameData) => GameState; muitos: (d: GameData) => GameState }> = {
-      farm: { cenario: cenarioDeFazendaDeUmTile, muitos: cenarioDeFazenda },
-      fishermans: { cenario: cenarioDePescadorDeUmCardume, muitos: cenarioDePescador },
-    };
     const porPredio: Record<string, unknown> = {};
     for (const c of CASOS) {
       const r = receitaDe(c.tipo);
-      const antes = modeloDeAntes(c.tipo, gameData);
-      const um = deUmTile[c.tipo];
       const linha: Record<string, unknown> = {
         ticksDoCiclo: r.ticksDoCiclo,
         descanso: r.colheita?.ticksDeDescanso,
         noTile: r.colheita?.ticksNoTile,
         naCasa: r.ticksDoCiclo - (r.colheita?.ticksDeDescanso ?? 0) - (r.colheita?.ticksNoTile ?? 0),
         vazao: {
-          agora: produzido(c.cenario(gameData), gameData, c.predio, JANELA_LONGA),
-          modeloDeAntes: produzido(c.cenario(antes), antes, c.predio, JANELA_LONGA),
+          agora: longa(c.tipo, 'agora', 'muitos'),
+          modeloDeAntes: longa(c.tipo, 'modeloDeAntes', 'muitos'),
         },
       };
-      if (um !== undefined) {
-        const agoraN = produzido(um.muitos(gameData), gameData, c.predio, JANELA_LONGA);
-        const agora1 = produzido(um.cenario(gameData), gameData, c.predio, JANELA_LONGA);
-        const antesN = produzido(um.muitos(antes), antes, c.predio, JANELA_LONGA);
-        const antes1 = produzido(um.cenario(antes), antes, c.predio, JANELA_LONGA);
+      if (DE_UM_TILE[c.tipo] !== undefined) {
+        const agoraN = longa(c.tipo, 'agora', 'muitos');
+        const agora1 = longa(c.tipo, 'agora', 'um');
+        const antesN = longa(c.tipo, 'modeloDeAntes', 'muitos');
+        const antes1 = longa(c.tipo, 'modeloDeAntes', 'um');
         linha.razaoN1 = {
           agora: { muitos: agoraN, um: agora1, razao: razao(agoraN, agora1) },
           modeloDeAntes: { muitos: antesN, um: antes1, razao: razao(antesN, antes1) },

@@ -22,6 +22,7 @@ import { salvar } from '../src/sim/save';
 import { FSM_INDO_ATACAR } from '../src/sim/systems/cerco';
 import { violacoesDeInvariantes } from './helpers/jobs-invariantes';
 import { gravarEvidencia } from './helpers/evidence';
+import { umaVez } from './helpers/uma-vez';
 import { predioNaVista, unidadeNaVista } from '../src/sim/nevoa';
 import { ateOFimDaPaz, doLado, militaresDaIA, osTresDaIA, PAZ, SEMENTE, tropaDoJogador } from './helpers/escaramuca-paz';
 
@@ -87,9 +88,12 @@ function jogar(): Partida {
   return { s, tropa, iaInicial, iaMaxima, violacoes, eventos, marcos };
 }
 
+/** A partida que o primeiro caso afirma; o do determinismo joga outra, do zero, e compara com ela. */
+const partida = umaVez(jogar);
+
 describe('C-IA-03b — peacetime e tropas, a partida inteira', () => {
   it('a mecanica da partida inteira: marcha no escuro, ataque ao que se ve, a IA ataca depois da paz, e a partida termina', () => {
-    const { s, tropa, iaInicial, iaMaxima, violacoes, eventos, marcos } = jogar();
+    const { s, tropa, iaInicial, iaMaxima, violacoes, eventos, marcos } = partida();
     expect(violacoes).toEqual([]);
     expect(iaMaxima, 'a IA repos tropa').toBe(iaInicial);
     // a tropa marchou pelo escuro, e atacou o que via, depois da paz
@@ -114,8 +118,9 @@ describe('C-IA-03b — peacetime e tropas, a partida inteira', () => {
   }, 40_000);
 
   it('deterministica: a mesma partida duas vezes da o mesmo estado final, byte a byte', () => {
-    const a = jogar();
+    const a = partida();
     const b = jogar();
+    expect(b.s, 'a segunda partida e outra corrida, nao a mesma guardada').not.toBe(a.s);
     expect(a.s.tick).toBe(b.s.tick);
     expect(salvar(a.s)).toBe(salvar(b.s));
   }, 40_000);

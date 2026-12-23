@@ -21,6 +21,7 @@ import { buscarCaminho } from '../src/sim/pathfinding';
 import { tileDeChave } from '../src/sim/estradas';
 import { step } from '../src/sim/tick';
 import { gravarEvidencia } from './helpers/evidence';
+import { umaVez } from './helpers/uma-vez';
 import { cenarioOraculo, comEspacoNaSaida } from './helpers/producao-cenario';
 import { type Corrida, correr as correrComFinal, mataCurta, semChaoLimpo, semEspecies, semReposicao, tilesDeW1 } from './helpers/mata-curta';
 
@@ -54,13 +55,33 @@ function ateOPrimeiroToco(dados: GameData): { s: GameState; toco: string } {
   throw new Error('fixture: w1 nunca cortou uma arvore');
 }
 
+const SEM_REPOSICAO = semReposicao(gameData);
+const TODOS = tilesDeW1(cenarioOraculo(gameData), gameData).length;
+const naMata = (dados: GameData, n: number): (() => Corrida) => umaVez(() => {
+  const m = mataCurta(dados, n);
+  return correr(m.s, m.tiles, dados);
+});
+/** As cinco corridas do arquivo, cada uma feita uma vez e no caso dela: os aceites e a evidencia so as leem. */
+const CORRIDAS = {
+  mataDe2: naMata(gameData, 2),
+  mataDe2SemReposicao: naMata(SEM_REPOSICAO, 2),
+  mataDe1: naMata(gameData, 1),
+  mataInteira: naMata(gameData, TODOS),
+  mataInteiraSemReposicao: naMata(SEM_REPOSICAO, TODOS),
+};
+/** O instante do primeiro toco: dele saem a corrida com estrada e a sem estrada. */
+const primeiroToco = umaVez(() => ateOPrimeiroToco(gameData));
+
 describe('F-REPL-a — o toco rebrota', () => {
+  it.each(['mataDe2', 'mataDe2SemReposicao', 'mataDe1', 'mataInteira', 'mataInteiraSemReposicao'] as const)('a corrida `%s` anda a janela inteira e da tronco', (nome) => {
+    expect(CORRIDAS[nome]().troncos).toBeGreaterThan(0);
+  }, 10_000);
+
   it('a mata de 2 tiles da mais que 2 x rendimento, e sem `reposicao` da exatamente isso', () => {
     const agora = mataCurta(gameData, 2);
-    const antes = mataCurta(semReposicao(gameData), 2);
     expect(agora.tiles).toHaveLength(2);
-    const r = correr(agora.s, agora.tiles, gameData);
-    const r0 = correr(antes.s, antes.tiles, semReposicao(gameData));
+    const r = CORRIDAS.mataDe2();
+    const r0 = CORRIDAS.mataDe2SemReposicao();
     const teto = agora.tiles.length * RENDIMENTO;
     // prova de que acusa, na mesma corrida: sem reposicao a mata acaba no teto
     expect(r0.troncos).toBe(teto);
@@ -77,30 +98,37 @@ describe('F-REPL-a — o toco rebrota', () => {
     // isolado (2026-09-29); o limite e ~5x.
   }, 10_000);
 
-  it('toco sob estrada nao rebrota; o mesmo toco, sem estrada, rebrota', () => {
-    const { s: s0, toco } = ateOPrimeiroToco(gameData);
+  it('toco sob estrada nao rebrota, e ninguem fica dentro de arvore', () => {
+    const { s: s0, toco } = primeiroToco();
     const estrada: Command = { type: 'PlaceRoad', tiles: [tileDeChave(toco)] };
     let comEstrada = step(s0, [estrada], gameData);
     expect(comEstrada.estradasPlanejadas[toco]).toBe(true);
-    let semEstrada = s0;
     let assentou = false;
-    let rebrotouSemEstrada = false;
     let dentro = 0;
     for (let i = 0; i < JANELA; i += 1) {
       comEstrada = comEspacoNaSaida(step(comEstrada, [], gameData), 'w1');
-      semEstrada = comEspacoNaSaida(step(semEstrada, [], gameData), 'w1');
       if (comEstrada.estradas[toco] === true) assentou = true;
       expect(comEstrada.recursos[toco]?.quantidade).toBe(0);
-      if ((semEstrada.recursos[toco]?.quantidade ?? 0) > 0) rebrotouSemEstrada = true;
       for (const u of Object.values(comEstrada.unidades.porId)) {
         const r = comEstrada.recursos[`${u.gx},${u.gy}`];
         if (r !== undefined && r.tipo === 'tree' && r.quantidade > 0) dentro += 1;
       }
     }
-    expect({ assentou, rebrotouSemEstrada }).toEqual({ assentou: true, rebrotouSemEstrada: true });
+    expect(assentou).toBe(true);
     expect(dentro).toBe(0);
-    // `timeout` NAO e assercao de tempo (§8): existe para o caso travar. Medido: 3,0 / 2,7 s
-    // isolado (2026-09-29); o limite e ~5x.
+    // `timeout` NAO e assercao de tempo (§8): existe para o caso travar. O limite e o de quando
+    // este caso e o de baixo eram um so (3,0 / 2,7 s isolado, 2026-09-29).
+  }, 15_000);
+
+  it('o mesmo toco, sem estrada, rebrota', () => {
+    const { s: s0, toco } = primeiroToco();
+    let semEstrada = s0;
+    let rebrotouSemEstrada = false;
+    for (let i = 0; i < JANELA; i += 1) {
+      semEstrada = comEspacoNaSaida(step(semEstrada, [], gameData), 'w1');
+      if ((semEstrada.recursos[toco]?.quantidade ?? 0) > 0) rebrotouSemEstrada = true;
+    }
+    expect(rebrotouSemEstrada).toBe(true);
   }, 15_000);
 
   it('quem estiver dentro de uma arvore que nasceu sai: o A* nao confere o tile de partida', () => {
@@ -114,14 +142,10 @@ describe('F-REPL-a — o toco rebrota', () => {
   });
 
   it('evidencia: mata curta, e a razao N:1 do lenhador (numero da corrida, nao aceite)', () => {
-    const r2 = correr(mataCurta(gameData, 2).s, mataCurta(gameData, 2).tiles, gameData);
-    const um = mataCurta(gameData, 1);
-    const r1 = correr(um.s, um.tiles, gameData);
-    const todos = tilesDeW1(cenarioOraculo(gameData), gameData);
-    const n = mataCurta(gameData, todos.length);
-    const rN = correr(n.s, n.tiles, gameData);
-    const n0 = mataCurta(semReposicao(gameData), todos.length);
-    const rN0 = correr(n0.s, n0.tiles, semReposicao(gameData));
+    const r2 = CORRIDAS.mataDe2();
+    const r1 = CORRIDAS.mataDe1();
+    const rN = CORRIDAS.mataInteira();
+    const rN0 = CORRIDAS.mataInteiraSemReposicao();
     const tree = gameData.recursos.tipos.tree?.reposicao;
     expect(rN.troncos).toBeGreaterThan(0);
     gravarEvidencia('F-REPL-a', {
@@ -130,7 +154,7 @@ describe('F-REPL-a — o toco rebrota', () => {
       reposicao: { ticksDeSemear: tree?.ticksDeSemear, ticksDeCrescer: tree?.ticksDeCrescer },
       mataDe2: r2,
       razaoN1: {
-        tilesAoAlcance: todos.length,
+        tilesAoAlcance: TODOS,
         muitos: rN.troncos, um: r1.troncos, razao: r1.troncos === 0 ? null : rN.troncos / r1.troncos,
       },
       mataInteiraSemReposicao: rN0,

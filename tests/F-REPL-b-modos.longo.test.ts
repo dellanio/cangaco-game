@@ -23,6 +23,7 @@ import { alertasDoEstado } from '../src/sim/selectors';
 import { createInitialState } from '../src/sim/state';
 import { step } from '../src/sim/tick';
 import { gravarEvidencia } from './helpers/evidence';
+import { umaVez } from './helpers/uma-vez';
 import { cenarioOraculo, comEspacoNaSaida } from './helpers/producao-cenario';
 import { correr, mataCurta, semChaoLimpo, semEspecies, semReposicao } from './helpers/mata-curta';
 
@@ -124,44 +125,96 @@ describe('F-REPL-b — o comando `SetBuildingMode`', () => {
   });
 });
 
+const amostra = (s: GameState): boolean => s.tick % 100 === 0;
+/** A corrida em `cortar` contra a arvore sem `reposicao`, com o registro que as outras duas comparam. */
+const contraSemReposicao = umaVez(() => {
+  const semRepo = semReposicao(gameData);
+  const b = mataCurta(semRepo, 2, [modo('w1', CORTAR)]);
+  const estados: string[] = [];
+  const eventos: string[] = [];
+  const r = correr(b.s, b.tiles, semRepo, JANELA, (s) => {
+    eventos.push(JSON.stringify(s.events));
+    if (amostra(s)) estados.push(JSON.stringify(s));
+  });
+  return { r, estados, eventos };
+});
+/** A corrida em `cortar` com o dado real, comparada passo a passo com a de cima. */
+const emCortar = umaVez(() => {
+  const { estados, eventos } = contraSemReposicao();
+  const a = mataCurta(gameData, 2, [modo('w1', CORTAR)]);
+  let i = 0;
+  let j = 0;
+  let divergeEventos = 0;
+  let divergeEstados = 0;
+  const r = correr(a.s, a.tiles, gameData, JANELA, (s) => {
+    if (JSON.stringify(s.events) !== eventos[i]) divergeEventos += 1;
+    i += 1;
+    if (amostra(s)) {
+      if (JSON.stringify(s) !== estados[j]) divergeEstados += 1;
+      j += 1;
+    }
+  });
+  return { r, tiles: a.tiles, divergeEventos, divergeEstados, amostras: j };
+});
+/** O contraste: o modo padrao, com o dado real — este TEM de divergir. */
+const noPadrao = umaVez(() => {
+  const { estados } = contraSemReposicao();
+  const c = mataCurta(gameData, 2);
+  let k = 0;
+  let primeiraDivergencia: number | null = null;
+  const r = correr(c.s, c.tiles, gameData, JANELA, (s) => {
+    if (amostra(s)) {
+      if (primeiraDivergencia === null && JSON.stringify(s) !== estados[k]) primeiraDivergencia = s.tick;
+      k += 1;
+    }
+  });
+  return { r, primeiraDivergencia };
+});
+
+/** Em `cortar`, ate o `vein-exhausted` de w1 (a mata de 2 tiles acaba), ou ate o prazo. */
+const ateEsgotar = umaVez(() => {
+  const curta = mataCurta(gameData, 2, [modo('w1', CORTAR)]);
+  const { tiles } = curta;
+  let { s } = curta;
+  let esgotou = false;
+  for (let i = 0; i < ANTES_DA_FOME && !esgotou; i += 1) {
+    s = comEspacoNaSaida(step(s, [], gameData), 'w1');
+    esgotou = s.events.some((e) => e.type === 'vein-exhausted' && e.predio === 'w1');
+  }
+  return { s, tiles, esgotou };
+});
+const plantio = (st: GameState): unknown => {
+  const p = st.predios.porId.w1;
+  return p?.estado === 'completo' ? p.producao?.plantio ?? null : null;
+};
+/** A troca para `cortar` no meio de um plantio, ate a reserva se soltar. */
+const trocaNoMeioDoPlantio = umaVez(() => {
+  let { s } = mataCurta(gameData, 2);
+  for (let i = 0; i < 20000 && plantio(s) === null; i += 1) s = comEspacoNaSaida(step(s, [], gameData), 'w1');
+  const plantava = plantio(s) !== null;
+  s = step(s, [modo('w1', CORTAR)], gameData);
+  let soltou = 0;
+  for (let i = 0; i < 3000 && plantio(s) !== null; i += 1) {
+    s = comEspacoNaSaida(step(s, [], gameData), 'w1');
+    soltou = s.tick;
+  }
+  return { s, plantava, soltou };
+});
+
 describe('F-REPL-b — o que cada modo faz', () => {
+  // as tres corridas do caso de baixo, cada uma no caso dela e com o limite que ele tem
+  it.each([['`cortar` contra a arvore sem `reposicao`', contraSemReposicao], ['`cortar`', emCortar], ['o padrao', noPadrao]] as const)('a corrida de %s anda a janela inteira e da tronco', (_nome, corrida) => {
+    expect(corrida().r.troncos).toBeGreaterThan(0);
+  }, 20_000);
+
   it('`cortar` reproduz, byte a byte e a cada instante, a corrida contra a arvore sem `reposicao`', () => {
-    const semRepo = semReposicao(gameData);
-    const a = mataCurta(gameData, 2, [modo('w1', CORTAR)]);
-    const b = mataCurta(semRepo, 2, [modo('w1', CORTAR)]);
-    // o contraste: o modo padrao, com o dado real — este TEM de divergir
-    const c = mataCurta(gameData, 2);
-    const estadosB: string[] = [];
-    const eventosB: string[] = [];
-    const amostra = (s: GameState): boolean => s.tick % 100 === 0;
-    const rb = correr(b.s, b.tiles, semRepo, JANELA, (s) => {
-      eventosB.push(JSON.stringify(s.events));
-      if (amostra(s)) estadosB.push(JSON.stringify(s));
-    });
-    let i = 0;
-    let j = 0;
-    let divergeEventos = 0;
-    let divergeEstados = 0;
-    const ra = correr(a.s, a.tiles, gameData, JANELA, (s) => {
-      if (JSON.stringify(s.events) !== eventosB[i]) divergeEventos += 1;
-      i += 1;
-      if (amostra(s)) {
-        if (JSON.stringify(s) !== estadosB[j]) divergeEstados += 1;
-        j += 1;
-      }
-    });
-    let k = 0;
-    let primeiraDivergenciaDoPadrao: number | null = null;
-    const rc = correr(c.s, c.tiles, gameData, JANELA, (s) => {
-      if (amostra(s)) {
-        if (primeiraDivergenciaDoPadrao === null && JSON.stringify(s) !== estadosB[k]) primeiraDivergenciaDoPadrao = s.tick;
-        k += 1;
-      }
-    });
+    const { r: rb } = contraSemReposicao();
+    const { r: ra, tiles, divergeEventos, divergeEstados, amostras: j } = emCortar();
+    const { r: rc, primeiraDivergencia: primeiraDivergenciaDoPadrao } = noPadrao();
     expect(j).toBeGreaterThan(0);
     expect({ divergeEventos, divergeEstados }).toEqual({ divergeEventos: 0, divergeEstados: 0 });
     expect(JSON.stringify(ra.final)).toBe(JSON.stringify(rb.final));
-    expect(ra.troncos).toBe(a.tiles.length * RENDIMENTO);
+    expect(ra.troncos).toBe(tiles.length * RENDIMENTO);
     expect(ra.replantios).toBe(0);
     // prova de que a comparacao acusa: o padrao, no mesmo cenario, diverge e da mais
     expect(primeiraDivergenciaDoPadrao).not.toBeNull();
@@ -178,16 +231,12 @@ describe('F-REPL-b — o que cada modo faz', () => {
     // isolado (2026-09-29); o limite e ~5x.
   }, 20_000);
 
+  it('em `cortar`, a mata de 2 tiles acaba e o predio se declara esgotado', () => {
+    expect(ateEsgotar().esgotou).toBe(true);
+  }, 10_000);
+
   it('em `cortar`, toco nao e trabalho nem para o alerta: o predio se declara esgotado; de volta ao padrao, replanta', () => {
-    // anda ate o `vein-exhausted` de w1: em `cortar` a mata de 2 tiles acaba
-    const curta = mataCurta(gameData, 2, [modo('w1', CORTAR)]);
-    const { tiles } = curta;
-    let { s } = curta;
-    let esgotou = false;
-    for (let i = 0; i < ANTES_DA_FOME && !esgotou; i += 1) {
-      s = comEspacoNaSaida(step(s, [], gameData), 'w1');
-      esgotou = s.events.some((e) => e.type === 'vein-exhausted' && e.predio === 'w1');
-    }
+    const { s, tiles, esgotou } = ateEsgotar();
     expect(esgotou).toBe(true);
     const w1 = s.predios.porId.w1;
     if (w1?.estado !== 'completo' || RECEITA === null) throw new Error('fixture');
@@ -213,22 +262,15 @@ describe('F-REPL-b — o que cada modo faz', () => {
     // isolado (2026-09-29); o limite e ~5x.
   }, 10_000);
 
-  it('trocar para `cortar` no meio de um plantio: a viagem termina, a reserva se solta, e nao planta mais', () => {
-    let { s } = mataCurta(gameData, 2);
-    const plantio = (st: GameState): unknown => {
-      const p = st.predios.porId.w1;
-      return p?.estado === 'completo' ? p.producao?.plantio ?? null : null;
-    };
-    for (let i = 0; i < 20000 && plantio(s) === null; i += 1) s = comEspacoNaSaida(step(s, [], gameData), 'w1');
-    expect(plantio(s)).not.toBeNull();
-    s = step(s, [modo('w1', CORTAR)], gameData);
-    let soltou = 0;
-    for (let i = 0; i < 3000 && plantio(s) !== null; i += 1) {
-      s = comEspacoNaSaida(step(s, [], gameData), 'w1');
-      soltou = s.tick;
-    }
+  it('trocar para `cortar` no meio de um plantio: a viagem termina e a reserva se solta', () => {
+    const { s, plantava, soltou } = trocaNoMeioDoPlantio();
+    expect(plantava).toBe(true);
     expect(plantio(s)).toBeNull();
     expect(soltou).toBeGreaterThan(0);
+  }, 10_000);
+
+  it('trocar para `cortar` no meio de um plantio: depois da viagem, nao planta mais', () => {
+    const { s } = trocaNoMeioDoPlantio();
     // a arvore plantada na viagem amadurece e e cortada: o lenhador esta vivo e
     // trabalhando na janela, e mesmo assim nao replanta
     const depois = correr(s, mataCurta(gameData, 2).tiles, gameData, ANTES_DA_FOME - s.tick);
