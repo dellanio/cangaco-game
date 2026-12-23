@@ -3406,3 +3406,6 @@ com upstream em `origin/3d/claude-igreja`; portão de envio ligado neste reposit
     De 11 a 14 chamadas de desenho. **O que isto não prova:** nas cenas de combate ninguém estava lutando durante a medida (`lutando 0`, a tropa em marcha), então a meta de combate do §6 fica para o B8, que segura a luta por 60 s.
     A RTX para em 60 por causa do monitor; a Radeon, no Chromium completo, não tem esse limite. A cena de 600 passa do teto de 1,2 milhão de triângulos, e é também do B8.
   - **A crítica da batalha, relida com as fotos novas abertas:** no fim os atiradores estão em três fileiras, e o texto dizia duas. Corrigido.
+  - **Depois do conserto, no commit `9a70c6e1`:** alocação, mesma partida, isolamento e batalha 60 × 60 rodaram de novo nesta ordem, com a pasta de dependências apagada antes. Os quatro saíram com código 0. Placar: 30/30 prédios, 29/29
+    unidades, 28/28 mercadorias, 8/8 itens de batalha, e completos os aceites de B0, B1, B2, B4 e B5. No B3 faltam as doze vistas e as duas rodadas comparadas: as fotos delas são de antes do B4, e a rodada nova de arte está no B8. No
+    B6 falta o fechamento.

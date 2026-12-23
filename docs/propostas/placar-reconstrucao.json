@@ -17804,6 +17804,1300 @@
           "sha256": "d107797025f3d6ee40c4f2cd089b2d203d06a13f20d7078803f5577a126f10cc"
         }
       ]
+    },
+    {
+      "caso": "b4-sem-alocacao-por-ator-no-navegador",
+      "comando": "node tools/trava-de-testes.js node tools/sertao/alocacao.mjs --saida docs/propostas/evidencias/mundo/alocacao.json",
+      "saida": 0,
+      "commit": "9a70c6e1c368d958bdbf5032698ef3f1af9cdb1b",
+      "quando": "2026-12-23T12:06:58.773Z",
+      "segundos": 53,
+      "hashDasEntradas": "61f976c057c29d65c9221830f79939f151d9fcf6ea0cd5ec813c821d7ab1e941",
+      "testes": [
+        {
+          "arquivo": "tests/sertao/K-TELA-LOTE-UNICO.test.ts",
+          "passaram": 9,
+          "falharam": 0,
+          "pulados": 0
+        }
+      ],
+      "provas": [
+        {
+          "id": "medida",
+          "caminho": "docs/propostas/evidencias/b4-sem-alocacao-por-ator-no-navegador/alocacao.json",
+          "sha256": "2b58dde53d415fe5ec2203f71b730d769b4eb96439727b53e9e73480849ebfc0"
+        }
+      ]
+    },
+    {
+      "caso": "b0-mesma-partida",
+      "comando": "npm run shot -- K-TELA-SERTAO-PAGINA",
+      "saida": 0,
+      "commit": "9a70c6e1c368d958bdbf5032698ef3f1af9cdb1b",
+      "quando": "2026-12-23T12:07:53.514Z",
+      "segundos": 317,
+      "hashDasEntradas": "12082461f7348e8d736740112ff33e32ac94be92baf3a321ad8dd5885c216e0d",
+      "testes": [],
+      "provas": [
+        {
+          "id": "tres-paginas",
+          "caminho": "docs/propostas/evidencias/b0-mesma-partida/K-TELA-SERTAO-PAGINA.json",
+          "sha256": "26e6a8809090df117980407509a6bef9912633ccf6651eb1e27506bd69964a82"
+        }
+      ]
+    },
+    {
+      "caso": "b0-isolamento",
+      "comando": "npm run build:sertao",
+      "saida": 0,
+      "commit": "9a70c6e1c368d958bdbf5032698ef3f1af9cdb1b",
+      "quando": "2026-12-23T12:13:11.040Z",
+      "segundos": 6,
+      "hashDasEntradas": "e0a8d71030873cad66f97019e3ebe1c2693830f3f348858da33c6acdbdda1a87",
+      "testes": [
+        {
+          "arquivo": "tests/sertao/K-TELA-SERTAO-ISOLAMENTO.test.ts",
+          "passaram": 8,
+          "falharam": 0,
+          "pulados": 0
+        }
+      ],
+      "provas": []
+    },
+    {
+      "caso": "b6-batalha-no-build",
+      "comando": "node tools/trava-de-testes.js node tools/sertao/batalha.mjs",
+      "saida": 0,
+      "commit": "9a70c6e1c368d958bdbf5032698ef3f1af9cdb1b",
+      "quando": "2026-12-23T12:13:18.149Z",
+      "segundos": 55,
+      "hashDasEntradas": "e4667611534d88836eddcb10f721f03cc5cf45ff4faf4238101f1d57d77ce254",
+      "testes": [
+        {
+          "arquivo": "tests/sertao/K-TELA-TROPA-LEGIVEL.test.ts",
+          "passaram": 8,
+          "falharam": 0,
+          "pulados": 0
+        }
+      ],
+      "provas": [
+        {
+          "id": "batalha",
+          "caminho": "docs/propostas/evidencias/b6-batalha-no-build/batalha.json",
+          "sha256": "48c76173009eaacfc4705846b13e293423b116ea7f00118f89889341f1f5bf08"
+        },
+        {
+          "id": "critica",
+          "caminho": "docs/propostas/evidencias/b6-batalha-no-build/critica.json",
+          "sha256": "025fd6b9a169bc0b07aaf768b7dfda5dd2fca364fd21c378bd6636e46832f386"
+        },
+        {
+          "id": "aproximacao-80px-cor",
+          "caminho": "docs/propostas/evidencias/b6-batalha-no-build/aproximacao-80px-cor.jpg",
+          "sha256": "10fbc15aa6a5b7df2fbe6d33bd5a0922c8cca71543072cc19e5352a277f75903",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 80,
+              "centro": [
+                45.5,
+                50.5
+              ]
+            },
+            "lado": 0,
+            "semente": 1,
+            "tick": 11,
+            "hash": "f17ee8d4c40c01d2",
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "perfil": "alto",
+            "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "semModelo": [],
+            "leitura": "cor",
+            "momento": "aproximacao",
+            "situacao": {
+              "nossos": 60,
+              "deles": 60,
+              "lutando": 0,
+              "frente": null,
+              "noAr": 0
+            },
+            "tela": {
+              "ameacas": 0,
+              "alvos": 0,
+              "celulasNoAlcance": 219,
+              "marcas": 129,
+              "mira": null,
+              "cursor": "",
+              "destino": {
+                "gx": 45,
+                "gy": 46
+              },
+              "contas": {
+                "disparo": 0,
+                "acerto": 0,
+                "erro": 0,
+                "chao": 0,
+                "casa": 0,
+                "conversao": 0,
+                "amigo": 0
+              },
+              "noAr": 0,
+              "noChao": 0,
+              "destinos": 4,
+              "corpos": 120,
+              "caidos": 0,
+              "naMao": 60,
+              "chamadas": 13,
+              "triangulos": 454457
+            },
+            "sha256": "10fbc15aa6a5b7df2fbe6d33bd5a0922c8cca71543072cc19e5352a277f75903"
+          }
+        },
+        {
+          "id": "aproximacao-80px-cinza",
+          "caminho": "docs/propostas/evidencias/b6-batalha-no-build/aproximacao-80px-cinza.jpg",
+          "sha256": "8e8a5ef03c6193ddc8f4b81e1519afeb2d60461b1976210e9c5f3664013774c5",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 80,
+              "centro": [
+                45.5,
+                50.5
+              ]
+            },
+            "lado": 0,
+            "semente": 1,
+            "tick": 11,
+            "hash": "f17ee8d4c40c01d2",
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "perfil": "alto",
+            "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "semModelo": [],
+            "leitura": "cinza",
+            "momento": "aproximacao",
+            "situacao": {
+              "nossos": 60,
+              "deles": 60,
+              "lutando": 0,
+              "frente": null,
+              "noAr": 0
+            },
+            "tela": {
+              "ameacas": 0,
+              "alvos": 0,
+              "celulasNoAlcance": 219,
+              "marcas": 129,
+              "mira": null,
+              "cursor": "",
+              "destino": {
+                "gx": 45,
+                "gy": 46
+              },
+              "contas": {
+                "disparo": 0,
+                "acerto": 0,
+                "erro": 0,
+                "chao": 0,
+                "casa": 0,
+                "conversao": 0,
+                "amigo": 0
+              },
+              "noAr": 0,
+              "noChao": 0,
+              "destinos": 4,
+              "corpos": 120,
+              "caidos": 0,
+              "naMao": 60,
+              "chamadas": 13,
+              "triangulos": 454457
+            },
+            "sha256": "8e8a5ef03c6193ddc8f4b81e1519afeb2d60461b1976210e9c5f3664013774c5"
+          }
+        },
+        {
+          "id": "aproximacao-44px-cor",
+          "caminho": "docs/propostas/evidencias/b6-batalha-no-build/aproximacao-44px-cor.jpg",
+          "sha256": "b0c96e29c6f512dcf8bbfa629cca1b9b2135d48424b1aa8ec7a4d2efd2278d89",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 44,
+              "centro": [
+                45.5,
+                50.5
+              ]
+            },
+            "lado": 0,
+            "semente": 1,
+            "tick": 11,
+            "hash": "f17ee8d4c40c01d2",
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "perfil": "alto",
+            "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "semModelo": [],
+            "leitura": "cor",
+            "momento": "aproximacao",
+            "situacao": {
+              "nossos": 60,
+              "deles": 60,
+              "lutando": 0,
+              "frente": null,
+              "noAr": 0
+            },
+            "tela": {
+              "ameacas": 0,
+              "alvos": 0,
+              "celulasNoAlcance": 219,
+              "marcas": 129,
+              "mira": null,
+              "cursor": "",
+              "destino": {
+                "gx": 45,
+                "gy": 46
+              },
+              "contas": {
+                "disparo": 0,
+                "acerto": 0,
+                "erro": 0,
+                "chao": 0,
+                "casa": 0,
+                "conversao": 0,
+                "amigo": 0
+              },
+              "noAr": 0,
+              "noChao": 0,
+              "destinos": 4,
+              "corpos": 120,
+              "caidos": 0,
+              "naMao": 60,
+              "chamadas": 15,
+              "triangulos": 493563
+            },
+            "sha256": "b0c96e29c6f512dcf8bbfa629cca1b9b2135d48424b1aa8ec7a4d2efd2278d89"
+          }
+        },
+        {
+          "id": "aproximacao-44px-cinza",
+          "caminho": "docs/propostas/evidencias/b6-batalha-no-build/aproximacao-44px-cinza.jpg",
+          "sha256": "8723f357032d35b63453c1061987e0d81e174bb2b2a5384307b38ba0bd195ff6",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 44,
+              "centro": [
+                45.5,
+                50.5
+              ]
+            },
+            "lado": 0,
+            "semente": 1,
+            "tick": 11,
+            "hash": "f17ee8d4c40c01d2",
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "perfil": "alto",
+            "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "semModelo": [],
+            "leitura": "cinza",
+            "momento": "aproximacao",
+            "situacao": {
+              "nossos": 60,
+              "deles": 60,
+              "lutando": 0,
+              "frente": null,
+              "noAr": 0
+            },
+            "tela": {
+              "ameacas": 0,
+              "alvos": 0,
+              "celulasNoAlcance": 219,
+              "marcas": 129,
+              "mira": null,
+              "cursor": "",
+              "destino": {
+                "gx": 45,
+                "gy": 46
+              },
+              "contas": {
+                "disparo": 0,
+                "acerto": 0,
+                "erro": 0,
+                "chao": 0,
+                "casa": 0,
+                "conversao": 0,
+                "amigo": 0
+              },
+              "noAr": 0,
+              "noChao": 0,
+              "destinos": 4,
+              "corpos": 120,
+              "caidos": 0,
+              "naMao": 60,
+              "chamadas": 15,
+              "triangulos": 493563
+            },
+            "sha256": "8723f357032d35b63453c1061987e0d81e174bb2b2a5384307b38ba0bd195ff6"
+          }
+        },
+        {
+          "id": "aproximacao-22px-cor",
+          "caminho": "docs/propostas/evidencias/b6-batalha-no-build/aproximacao-22px-cor.jpg",
+          "sha256": "10282fe44dad724120c95106ac38767b80cd2ab1813fe200974f84cfd1c0847f",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 22,
+              "centro": [
+                45.5,
+                50.5
+              ]
+            },
+            "lado": 0,
+            "semente": 1,
+            "tick": 11,
+            "hash": "f17ee8d4c40c01d2",
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "perfil": "alto",
+            "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "semModelo": [],
+            "leitura": "cor",
+            "momento": "aproximacao",
+            "situacao": {
+              "nossos": 60,
+              "deles": 60,
+              "lutando": 0,
+              "frente": null,
+              "noAr": 0
+            },
+            "tela": {
+              "ameacas": 0,
+              "alvos": 0,
+              "celulasNoAlcance": 219,
+              "marcas": 128,
+              "mira": null,
+              "cursor": "",
+              "destino": {
+                "gx": 45,
+                "gy": 46
+              },
+              "contas": {
+                "disparo": 0,
+                "acerto": 0,
+                "erro": 0,
+                "chao": 0,
+                "casa": 0,
+                "conversao": 0,
+                "amigo": 0
+              },
+              "noAr": 0,
+              "noChao": 0,
+              "destinos": 4,
+              "corpos": 120,
+              "caidos": 0,
+              "naMao": 60,
+              "chamadas": 15,
+              "triangulos": 321058
+            },
+            "sha256": "10282fe44dad724120c95106ac38767b80cd2ab1813fe200974f84cfd1c0847f"
+          }
+        },
+        {
+          "id": "aproximacao-22px-cinza",
+          "caminho": "docs/propostas/evidencias/b6-batalha-no-build/aproximacao-22px-cinza.jpg",
+          "sha256": "6598cd686a6fa4909f0fe507beed2c27db23f61e49e562b78a5e81d794c1581f",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 22,
+              "centro": [
+                45.5,
+                50.5
+              ]
+            },
+            "lado": 0,
+            "semente": 1,
+            "tick": 11,
+            "hash": "f17ee8d4c40c01d2",
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "perfil": "alto",
+            "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "semModelo": [],
+            "leitura": "cinza",
+            "momento": "aproximacao",
+            "situacao": {
+              "nossos": 60,
+              "deles": 60,
+              "lutando": 0,
+              "frente": null,
+              "noAr": 0
+            },
+            "tela": {
+              "ameacas": 0,
+              "alvos": 0,
+              "celulasNoAlcance": 219,
+              "marcas": 128,
+              "mira": null,
+              "cursor": "",
+              "destino": {
+                "gx": 45,
+                "gy": 46
+              },
+              "contas": {
+                "disparo": 0,
+                "acerto": 0,
+                "erro": 0,
+                "chao": 0,
+                "casa": 0,
+                "conversao": 0,
+                "amigo": 0
+              },
+              "noAr": 0,
+              "noChao": 0,
+              "destinos": 4,
+              "corpos": 120,
+              "caidos": 0,
+              "naMao": 60,
+              "chamadas": 15,
+              "triangulos": 321058
+            },
+            "sha256": "6598cd686a6fa4909f0fe507beed2c27db23f61e49e562b78a5e81d794c1581f"
+          }
+        },
+        {
+          "id": "choque-80px-cor",
+          "caminho": "docs/propostas/evidencias/b6-batalha-no-build/choque-80px-cor.jpg",
+          "sha256": "6161e9e7aa8791f338141bb5f38aadc23ce2f201432d48f6179c6d6e51b1d302",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 80,
+              "centro": [
+                44.614285714285714,
+                45.5
+              ]
+            },
+            "lado": 0,
+            "semente": 1,
+            "tick": 106,
+            "hash": "13e25da78ad5f38b",
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "perfil": "alto",
+            "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "semModelo": [],
+            "leitura": "cor",
+            "momento": "choque",
+            "situacao": {
+              "nossos": 59,
+              "deles": 59,
+              "lutando": 35,
+              "frente": {
+                "gx": 44.114285714285714,
+                "gy": 45
+              },
+              "noAr": 10
+            },
+            "tela": {
+              "ameacas": 5,
+              "alvos": 1,
+              "celulasNoAlcance": 174,
+              "marcas": 129,
+              "mira": "b013",
+              "cursor": "crosshair",
+              "destino": {
+                "gx": 45,
+                "gy": 46
+              },
+              "contas": {
+                "disparo": 33,
+                "acerto": 46,
+                "erro": 119,
+                "chao": 3,
+                "casa": 0,
+                "conversao": 0,
+                "amigo": 0
+              },
+              "noAr": 10,
+              "noChao": 15,
+              "destinos": 0,
+              "corpos": 118,
+              "caidos": 2,
+              "naMao": 60,
+              "chamadas": 14,
+              "triangulos": 455303
+            },
+            "sha256": "6161e9e7aa8791f338141bb5f38aadc23ce2f201432d48f6179c6d6e51b1d302"
+          }
+        },
+        {
+          "id": "choque-80px-cinza",
+          "caminho": "docs/propostas/evidencias/b6-batalha-no-build/choque-80px-cinza.jpg",
+          "sha256": "5e2264074d7e8fa90ec26da5d4e27727974e98ff7999050268c2e26606635913",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 80,
+              "centro": [
+                44.614285714285714,
+                45.5
+              ]
+            },
+            "lado": 0,
+            "semente": 1,
+            "tick": 106,
+            "hash": "13e25da78ad5f38b",
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "perfil": "alto",
+            "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "semModelo": [],
+            "leitura": "cinza",
+            "momento": "choque",
+            "situacao": {
+              "nossos": 59,
+              "deles": 59,
+              "lutando": 35,
+              "frente": {
+                "gx": 44.114285714285714,
+                "gy": 45
+              },
+              "noAr": 10
+            },
+            "tela": {
+              "ameacas": 5,
+              "alvos": 1,
+              "celulasNoAlcance": 174,
+              "marcas": 129,
+              "mira": "b013",
+              "cursor": "crosshair",
+              "destino": {
+                "gx": 45,
+                "gy": 46
+              },
+              "contas": {
+                "disparo": 33,
+                "acerto": 46,
+                "erro": 119,
+                "chao": 3,
+                "casa": 0,
+                "conversao": 0,
+                "amigo": 0
+              },
+              "noAr": 10,
+              "noChao": 15,
+              "destinos": 0,
+              "corpos": 118,
+              "caidos": 2,
+              "naMao": 60,
+              "chamadas": 14,
+              "triangulos": 455303
+            },
+            "sha256": "5e2264074d7e8fa90ec26da5d4e27727974e98ff7999050268c2e26606635913"
+          }
+        },
+        {
+          "id": "choque-44px-cor",
+          "caminho": "docs/propostas/evidencias/b6-batalha-no-build/choque-44px-cor.jpg",
+          "sha256": "89d9416bbb037bb93bfeda62bd3ce6dfbbfbe6fa1698ed10fdf869f9966a3c38",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 44,
+              "centro": [
+                44.614285714285714,
+                45.5
+              ]
+            },
+            "lado": 0,
+            "semente": 1,
+            "tick": 106,
+            "hash": "13e25da78ad5f38b",
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "perfil": "alto",
+            "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "semModelo": [],
+            "leitura": "cor",
+            "momento": "choque",
+            "situacao": {
+              "nossos": 59,
+              "deles": 59,
+              "lutando": 35,
+              "frente": {
+                "gx": 44.114285714285714,
+                "gy": 45
+              },
+              "noAr": 10
+            },
+            "tela": {
+              "ameacas": 5,
+              "alvos": 1,
+              "celulasNoAlcance": 174,
+              "marcas": 129,
+              "mira": "b013",
+              "cursor": "crosshair",
+              "destino": {
+                "gx": 45,
+                "gy": 46
+              },
+              "contas": {
+                "disparo": 33,
+                "acerto": 46,
+                "erro": 119,
+                "chao": 3,
+                "casa": 0,
+                "conversao": 0,
+                "amigo": 0
+              },
+              "noAr": 10,
+              "noChao": 15,
+              "destinos": 0,
+              "corpos": 118,
+              "caidos": 2,
+              "naMao": 60,
+              "chamadas": 16,
+              "triangulos": 515045
+            },
+            "sha256": "89d9416bbb037bb93bfeda62bd3ce6dfbbfbe6fa1698ed10fdf869f9966a3c38"
+          }
+        },
+        {
+          "id": "choque-44px-cinza",
+          "caminho": "docs/propostas/evidencias/b6-batalha-no-build/choque-44px-cinza.jpg",
+          "sha256": "34528a16631467821520e2a507ba0665ae6f2ec236ad58930855181497247aab",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 44,
+              "centro": [
+                44.614285714285714,
+                45.5
+              ]
+            },
+            "lado": 0,
+            "semente": 1,
+            "tick": 106,
+            "hash": "13e25da78ad5f38b",
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "perfil": "alto",
+            "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "semModelo": [],
+            "leitura": "cinza",
+            "momento": "choque",
+            "situacao": {
+              "nossos": 59,
+              "deles": 59,
+              "lutando": 35,
+              "frente": {
+                "gx": 44.114285714285714,
+                "gy": 45
+              },
+              "noAr": 10
+            },
+            "tela": {
+              "ameacas": 5,
+              "alvos": 1,
+              "celulasNoAlcance": 174,
+              "marcas": 129,
+              "mira": "b013",
+              "cursor": "crosshair",
+              "destino": {
+                "gx": 45,
+                "gy": 46
+              },
+              "contas": {
+                "disparo": 33,
+                "acerto": 46,
+                "erro": 119,
+                "chao": 3,
+                "casa": 0,
+                "conversao": 0,
+                "amigo": 0
+              },
+              "noAr": 10,
+              "noChao": 15,
+              "destinos": 0,
+              "corpos": 118,
+              "caidos": 2,
+              "naMao": 60,
+              "chamadas": 16,
+              "triangulos": 515045
+            },
+            "sha256": "34528a16631467821520e2a507ba0665ae6f2ec236ad58930855181497247aab"
+          }
+        },
+        {
+          "id": "choque-22px-cor",
+          "caminho": "docs/propostas/evidencias/b6-batalha-no-build/choque-22px-cor.jpg",
+          "sha256": "bd669f3309ef6d9d0d8c4883f9043b784aa4212e10d5df857f937dbf9502fe76",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 22,
+              "centro": [
+                44.614285714285714,
+                45.5
+              ]
+            },
+            "lado": 0,
+            "semente": 1,
+            "tick": 106,
+            "hash": "13e25da78ad5f38b",
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "perfil": "alto",
+            "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "semModelo": [],
+            "leitura": "cor",
+            "momento": "choque",
+            "situacao": {
+              "nossos": 59,
+              "deles": 59,
+              "lutando": 35,
+              "frente": {
+                "gx": 44.114285714285714,
+                "gy": 45
+              },
+              "noAr": 10
+            },
+            "tela": {
+              "ameacas": 5,
+              "alvos": 1,
+              "celulasNoAlcance": 174,
+              "marcas": 129,
+              "mira": "b013",
+              "cursor": "crosshair",
+              "destino": {
+                "gx": 45,
+                "gy": 46
+              },
+              "contas": {
+                "disparo": 33,
+                "acerto": 46,
+                "erro": 119,
+                "chao": 3,
+                "casa": 0,
+                "conversao": 0,
+                "amigo": 0
+              },
+              "noAr": 10,
+              "noChao": 15,
+              "destinos": 0,
+              "corpos": 118,
+              "caidos": 2,
+              "naMao": 60,
+              "chamadas": 16,
+              "triangulos": 326522
+            },
+            "sha256": "bd669f3309ef6d9d0d8c4883f9043b784aa4212e10d5df857f937dbf9502fe76"
+          }
+        },
+        {
+          "id": "choque-22px-cinza",
+          "caminho": "docs/propostas/evidencias/b6-batalha-no-build/choque-22px-cinza.jpg",
+          "sha256": "f3f3ab33b9a20ecc0d2d41010de889479a8809cf4928229c3aaeeb89a59cc960",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 22,
+              "centro": [
+                44.614285714285714,
+                45.5
+              ]
+            },
+            "lado": 0,
+            "semente": 1,
+            "tick": 106,
+            "hash": "13e25da78ad5f38b",
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "perfil": "alto",
+            "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "semModelo": [],
+            "leitura": "cinza",
+            "momento": "choque",
+            "situacao": {
+              "nossos": 59,
+              "deles": 59,
+              "lutando": 35,
+              "frente": {
+                "gx": 44.114285714285714,
+                "gy": 45
+              },
+              "noAr": 10
+            },
+            "tela": {
+              "ameacas": 5,
+              "alvos": 1,
+              "celulasNoAlcance": 174,
+              "marcas": 129,
+              "mira": "b013",
+              "cursor": "crosshair",
+              "destino": {
+                "gx": 45,
+                "gy": 46
+              },
+              "contas": {
+                "disparo": 33,
+                "acerto": 46,
+                "erro": 119,
+                "chao": 3,
+                "casa": 0,
+                "conversao": 0,
+                "amigo": 0
+              },
+              "noAr": 10,
+              "noChao": 15,
+              "destinos": 0,
+              "corpos": 118,
+              "caidos": 2,
+              "naMao": 60,
+              "chamadas": 16,
+              "triangulos": 326522
+            },
+            "sha256": "f3f3ab33b9a20ecc0d2d41010de889479a8809cf4928229c3aaeeb89a59cc960"
+          }
+        },
+        {
+          "id": "fim-80px-cor",
+          "caminho": "docs/propostas/evidencias/b6-batalha-no-build/fim-80px-cor.jpg",
+          "sha256": "00da8b53b0cce56a8d73a23cc766d43a023932b2bb4f36288b00bda5557499a3",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 80,
+              "centro": [
+                40.5,
+                44.5
+              ]
+            },
+            "lado": 0,
+            "semente": 1,
+            "tick": 1908,
+            "hash": "a07cd099a703ef4b",
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "perfil": "alto",
+            "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "semModelo": [],
+            "leitura": "cor",
+            "momento": "fim",
+            "situacao": {
+              "nossos": 10,
+              "deles": 14,
+              "lutando": 4,
+              "frente": {
+                "gx": 41.25,
+                "gy": 41.5
+              },
+              "noAr": 3
+            },
+            "tela": {
+              "ameacas": 3,
+              "alvos": 0,
+              "celulasNoAlcance": 146,
+              "marcas": 23,
+              "mira": null,
+              "cursor": "",
+              "destino": {
+                "gx": 45,
+                "gy": 46
+              },
+              "contas": {
+                "disparo": 1179,
+                "acerto": 704,
+                "erro": 2027,
+                "chao": 221,
+                "casa": 0,
+                "conversao": 0,
+                "amigo": 0
+              },
+              "noAr": 3,
+              "noChao": 15,
+              "destinos": 0,
+              "corpos": 24,
+              "caidos": 3,
+              "naMao": 10,
+              "chamadas": 15,
+              "triangulos": 157243
+            },
+            "sha256": "00da8b53b0cce56a8d73a23cc766d43a023932b2bb4f36288b00bda5557499a3"
+          }
+        },
+        {
+          "id": "fim-80px-cinza",
+          "caminho": "docs/propostas/evidencias/b6-batalha-no-build/fim-80px-cinza.jpg",
+          "sha256": "c458ce2dcbba9698dcd430d90d7051798d8b7b3b28d29cb8c6740dfa6b6df439",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 80,
+              "centro": [
+                40.5,
+                44.5
+              ]
+            },
+            "lado": 0,
+            "semente": 1,
+            "tick": 1908,
+            "hash": "a07cd099a703ef4b",
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "perfil": "alto",
+            "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "semModelo": [],
+            "leitura": "cinza",
+            "momento": "fim",
+            "situacao": {
+              "nossos": 10,
+              "deles": 14,
+              "lutando": 4,
+              "frente": {
+                "gx": 41.25,
+                "gy": 41.5
+              },
+              "noAr": 3
+            },
+            "tela": {
+              "ameacas": 3,
+              "alvos": 0,
+              "celulasNoAlcance": 146,
+              "marcas": 23,
+              "mira": null,
+              "cursor": "",
+              "destino": {
+                "gx": 45,
+                "gy": 46
+              },
+              "contas": {
+                "disparo": 1179,
+                "acerto": 704,
+                "erro": 2027,
+                "chao": 221,
+                "casa": 0,
+                "conversao": 0,
+                "amigo": 0
+              },
+              "noAr": 3,
+              "noChao": 15,
+              "destinos": 0,
+              "corpos": 24,
+              "caidos": 3,
+              "naMao": 10,
+              "chamadas": 15,
+              "triangulos": 157243
+            },
+            "sha256": "c458ce2dcbba9698dcd430d90d7051798d8b7b3b28d29cb8c6740dfa6b6df439"
+          }
+        },
+        {
+          "id": "fim-44px-cor",
+          "caminho": "docs/propostas/evidencias/b6-batalha-no-build/fim-44px-cor.jpg",
+          "sha256": "1beea1e45b942e0fbb73f6bf88c31f20c75d15f051541d2d1ac447fa45829d05",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 44,
+              "centro": [
+                40.5,
+                44.5
+              ]
+            },
+            "lado": 0,
+            "semente": 1,
+            "tick": 1908,
+            "hash": "a07cd099a703ef4b",
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "perfil": "alto",
+            "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "semModelo": [],
+            "leitura": "cor",
+            "momento": "fim",
+            "situacao": {
+              "nossos": 10,
+              "deles": 14,
+              "lutando": 4,
+              "frente": {
+                "gx": 41.25,
+                "gy": 41.5
+              },
+              "noAr": 3
+            },
+            "tela": {
+              "ameacas": 3,
+              "alvos": 0,
+              "celulasNoAlcance": 146,
+              "marcas": 23,
+              "mira": null,
+              "cursor": "",
+              "destino": {
+                "gx": 45,
+                "gy": 46
+              },
+              "contas": {
+                "disparo": 1179,
+                "acerto": 704,
+                "erro": 2027,
+                "chao": 221,
+                "casa": 0,
+                "conversao": 0,
+                "amigo": 0
+              },
+              "noAr": 3,
+              "noChao": 15,
+              "destinos": 0,
+              "corpos": 24,
+              "caidos": 3,
+              "naMao": 10,
+              "chamadas": 16,
+              "triangulos": 183019
+            },
+            "sha256": "1beea1e45b942e0fbb73f6bf88c31f20c75d15f051541d2d1ac447fa45829d05"
+          }
+        },
+        {
+          "id": "fim-44px-cinza",
+          "caminho": "docs/propostas/evidencias/b6-batalha-no-build/fim-44px-cinza.jpg",
+          "sha256": "3f7ab82101d5cc6f2656282f9ae3453da6171adf4ed072bd9953542bac5929e8",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 44,
+              "centro": [
+                40.5,
+                44.5
+              ]
+            },
+            "lado": 0,
+            "semente": 1,
+            "tick": 1908,
+            "hash": "a07cd099a703ef4b",
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "perfil": "alto",
+            "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "semModelo": [],
+            "leitura": "cinza",
+            "momento": "fim",
+            "situacao": {
+              "nossos": 10,
+              "deles": 14,
+              "lutando": 4,
+              "frente": {
+                "gx": 41.25,
+                "gy": 41.5
+              },
+              "noAr": 3
+            },
+            "tela": {
+              "ameacas": 3,
+              "alvos": 0,
+              "celulasNoAlcance": 146,
+              "marcas": 23,
+              "mira": null,
+              "cursor": "",
+              "destino": {
+                "gx": 45,
+                "gy": 46
+              },
+              "contas": {
+                "disparo": 1179,
+                "acerto": 704,
+                "erro": 2027,
+                "chao": 221,
+                "casa": 0,
+                "conversao": 0,
+                "amigo": 0
+              },
+              "noAr": 3,
+              "noChao": 15,
+              "destinos": 0,
+              "corpos": 24,
+              "caidos": 3,
+              "naMao": 10,
+              "chamadas": 16,
+              "triangulos": 183019
+            },
+            "sha256": "3f7ab82101d5cc6f2656282f9ae3453da6171adf4ed072bd9953542bac5929e8"
+          }
+        },
+        {
+          "id": "fim-22px-cor",
+          "caminho": "docs/propostas/evidencias/b6-batalha-no-build/fim-22px-cor.jpg",
+          "sha256": "0e6cc3664526a667b794683fe0e6993d69dd90e8dbf55d6cf6a9a6f850c90b69",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 22,
+              "centro": [
+                40.5,
+                44.5
+              ]
+            },
+            "lado": 0,
+            "semente": 1,
+            "tick": 1908,
+            "hash": "a07cd099a703ef4b",
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "perfil": "alto",
+            "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "semModelo": [],
+            "leitura": "cor",
+            "momento": "fim",
+            "situacao": {
+              "nossos": 10,
+              "deles": 14,
+              "lutando": 4,
+              "frente": {
+                "gx": 41.25,
+                "gy": 41.5
+              },
+              "noAr": 3
+            },
+            "tela": {
+              "ameacas": 3,
+              "alvos": 0,
+              "celulasNoAlcance": 146,
+              "marcas": 23,
+              "mira": null,
+              "cursor": "",
+              "destino": {
+                "gx": 45,
+                "gy": 46
+              },
+              "contas": {
+                "disparo": 1179,
+                "acerto": 704,
+                "erro": 2027,
+                "chao": 221,
+                "casa": 0,
+                "conversao": 0,
+                "amigo": 0
+              },
+              "noAr": 3,
+              "noChao": 15,
+              "destinos": 0,
+              "corpos": 24,
+              "caidos": 3,
+              "naMao": 10,
+              "chamadas": 16,
+              "triangulos": 165406
+            },
+            "sha256": "0e6cc3664526a667b794683fe0e6993d69dd90e8dbf55d6cf6a9a6f850c90b69"
+          }
+        },
+        {
+          "id": "fim-22px-cinza",
+          "caminho": "docs/propostas/evidencias/b6-batalha-no-build/fim-22px-cinza.jpg",
+          "sha256": "df8d50eba5397aaa448ea8cf15325df2ae8f5b2fbbd4d023f671b5378fe1522e",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 22,
+              "centro": [
+                40.5,
+                44.5
+              ]
+            },
+            "lado": 0,
+            "semente": 1,
+            "tick": 1908,
+            "hash": "a07cd099a703ef4b",
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "perfil": "alto",
+            "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "semModelo": [],
+            "leitura": "cinza",
+            "momento": "fim",
+            "situacao": {
+              "nossos": 10,
+              "deles": 14,
+              "lutando": 4,
+              "frente": {
+                "gx": 41.25,
+                "gy": 41.5
+              },
+              "noAr": 3
+            },
+            "tela": {
+              "ameacas": 3,
+              "alvos": 0,
+              "celulasNoAlcance": 146,
+              "marcas": 23,
+              "mira": null,
+              "cursor": "",
+              "destino": {
+                "gx": 45,
+                "gy": 46
+              },
+              "contas": {
+                "disparo": 1179,
+                "acerto": 704,
+                "erro": 2027,
+                "chao": 221,
+                "casa": 0,
+                "conversao": 0,
+                "amigo": 0
+              },
+              "noAr": 3,
+              "noChao": 15,
+              "destinos": 0,
+              "corpos": 24,
+              "caidos": 3,
+              "naMao": 10,
+              "chamadas": 16,
+              "triangulos": 165406
+            },
+            "sha256": "df8d50eba5397aaa448ea8cf15325df2ae8f5b2fbbd4d023f671b5378fe1522e"
+          }
+        }
+      ]
     }
   ],
   "validacaoHumana": [
