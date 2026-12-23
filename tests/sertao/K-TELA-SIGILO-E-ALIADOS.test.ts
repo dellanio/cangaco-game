@@ -117,7 +117,8 @@ describe('K-TELA-SIGILO-E-ALIADOS a promessa da tela', () => {
   });
 
   it('o mato de onde ninguem foi nao vai para a placa: o recorte dele contaria o terreno', () => {
-    const t = abrirTela(0, 50.5, 38.5, 80);
+    const beira = naVila(50.5, 38.5);
+    const t = abrirTela(0, beira.gx, beira.gy, 80);
     const copiasDeMato = (): { dentro: number; fora: number } => {
       let plantas: Fileiras | null = null;
       t.cena.traverse((o) => { plantas ??= (o.userData['copias'] as Fileiras | undefined) ?? null; });
