@@ -419,6 +419,35 @@ def cana2(m): touceira(m, 0.6, '#8c9c50')
 def cana3(m): touceira(m, 0.98, '#a58a52')
 
 
+def restolho(m, por_lado, raio, h, talo, palha):
+    """O que fica depois do corte: tocos em fila, com o corte claro em cima, e a palha deitada entre eles."""
+    with m.fase('objeto'), movel(m):
+        lado = por_lado if m.nivel == 0 else max(2, por_lado - 1)
+        for j in range(3 if m.nivel < 2 else 0):
+            for i in range(lado):
+                x, y = -0.34 + 0.68 * i / (lado - 1) + m.acaso(-0.05, 0.05), -0.333 + 0.333 * j + m.acaso(-0.02, 0.02)
+                for k in range((2 if m.nivel == 0 else 1)):
+                    b = Vector((x + 0.05 * k, y + m.acaso(-0.03, 0.03), 0))
+                    topo = b + Vector((m.acaso(-0.02, 0.02), m.acaso(-0.02, 0.02), h * m.acaso(0.7, 1.2)))
+                    m.vara(b, topo, raio, raio * 0.9, 'liso', lados=3, tom=tuple(c * m.acaso(0.85, 1.1) for c in linear(talo)), pontas=False)
+                    c = topo + Vector((0, 0, 0.004))
+                    m.face([c + Vector((raio * 1.3 * math.cos(a), raio * 1.3 * math.sin(a), 0)) for a in (0.0, 2.094, 4.189)], 'liso', tom=linear('#e2cf97'), normais=[(0, 0, 1)] * 3)
+        for i in range((22, 12, 8)[m.nivel]):
+            a, x, y = m.acaso(0, 6.28), m.acaso(-0.42, 0.42), m.acaso(-0.42, 0.42)
+            d = Vector((math.cos(a), math.sin(a), 0)) * m.acaso(0.09, 0.17) * (1, 1.25, 1.7)[m.nivel]
+            l = Vector((-d.y, d.x, 0)).normalized() * (0.011, 0.018, 0.034)[m.nivel]
+            p, z = Vector((x, y, 0.02 + 0.012 * (i % 3))), Vector((0, 0, m.acaso(0.0, 0.03)))
+            m.face([p - d + l, p - d - l, p + d + z], 'liso', tom=tuple(c * m.acaso(0.85, 1.15) for c in linear(palha)), normais=[(0, 0, 1)] * 3)
+
+
+@planta('milho-restolho', teto=(260, 110, 24))
+def restolho_de_milho(m): restolho(m, 4, 0.014, 0.12, '#a08a4d', '#cdb274')
+
+
+@planta('cana-restolho', teto=(260, 110, 24))
+def restolho_de_cana(m): restolho(m, 4, 0.022, 0.1, '#8d8548', '#c2a263')
+
+
 def bloco(m, x, y, r, mat='pedra', tom=1.0, z=0.0, alto=0.7):
     """Uma pedra: casca convexa facetada, meio enterrada."""
     s = Vector((m.acaso(0, 40),) * 3)

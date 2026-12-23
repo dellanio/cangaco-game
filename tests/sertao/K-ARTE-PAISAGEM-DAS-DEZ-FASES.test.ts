@@ -175,6 +175,29 @@ describe('K-ARTE-PAISAGEM-DAS-DEZ-FASES', () => {
     for (let k = 0; k <= 40; k += 1) { const agora = em(k / 40); expect(agora).toBeLessThanOrEqual(antes); antes = agora; }
   }, 60_000);
 
+  it('o canavial de Santa Rita abre com o restolho; semeado, o restolho some; a roca nova do jogador e terra nua', async () => {
+    const { abrirTela, estado } = await abrirFase('fase-08-santa-rita');
+    const { descoberto: _, ...aberto } = estado;
+    const roca = dados.get('fase-08-santa-rita')!.mapa.recursos['grapes']!;
+    // o pedaco de canavial mais cheio, para a janela cair em cima dele
+    const perto = (c: readonly [number, number]): number => roca.filter(([x, z]) => Math.abs(x - c[0]) < 6 && Math.abs(z - c[1]) < 5).length;
+    const meio = roca.reduce((a, b) => (perto(b) > perto(a) ? b : a));
+    const contar = (e: typeof estado): Readonly<Record<string, number>> => { const t = abrirTela(0, meio[0], meio[1]); t.passo(e); t.quadro(); return t.mundo.vegetacao.aVista(); };
+    const aberta = contar(aberto as typeof estado);
+    expect(aberta['cana-restolho']).toBeGreaterThanOrEqual(perto(meio));
+    // semeada: nada em pe ainda, e o restolho sumiu; arada pelo jogador fora do canavial: terra nua
+    const doMapa = new Set(roca.map((c) => chave([c[0], c[1]])));
+    let fora: string | null = null;
+    for (let x = meio[0] - 12; x < meio[0] + 12 && fora === null; x += 1) for (let z = meio[1] - 8; z < meio[1] + 8; z += 1) {
+      const c = chave([x, z]);
+      if (x > 0 && z > 0 && fora === null && !doMapa.has(c) && aberto.recursos[c] === undefined && tipoDoTile(x, z, dados.get('fase-08-santa-rita')!) === 'grama') fora = c;
+    }
+    if (fora === null) throw new Error('fixture: sem grama ao lado do canavial');
+    const recursos = Object.fromEntries(Object.entries(aberto.recursos).map(([k, r]) => [k, r.tipo === 'grapes' ? { ...r, quantidade: 4, semeadoEm: aberto.tick } : r]));
+    const semeada = contar({ ...aberto, recursos: { ...recursos, [fora]: { tipo: 'grapes', quantidade: 0 } } } as typeof estado);
+    expect(Object.keys(semeada).filter((m) => m.startsWith('cana'))).toEqual([]);
+  }, 180_000);
+
   it('rasteira some debaixo de rua, e o caminho batido volta quando a casa sai de cima', async () => {
     const { criarSolo, PONTOS } = await import('../../src/three/sertao/mundo/solo');
     const solo = criarSolo(32, 32);

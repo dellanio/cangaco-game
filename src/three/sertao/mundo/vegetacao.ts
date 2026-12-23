@@ -18,12 +18,14 @@ import type { Paisagem } from './paisagem';
 import type { Solo } from './solo';
 
 /** Altura tipica de cada planta em celulas: decide o nivel de detalhe. */
-const ALTURA: Readonly<Record<string, number>> = { capim: 0.8, macambira: 0.6, 'xique-xique': 0.7, muda: 0.7, toco: 0.6, carnauba: 2.0, coqueiro: 1.9, embauba: 1.8, bananeira: 1.0 };
+const ALTURA: Readonly<Record<string, number>> = { capim: 0.8, macambira: 0.6, 'milho-restolho': 0.4, 'cana-restolho': 0.4, 'xique-xique': 0.7, muda: 0.7, toco: 0.6, carnauba: 2.0, coqueiro: 1.9, embauba: 1.8, bananeira: 1.0 };
 const ESPECIE: Readonly<Record<string, string>> = { presente: 'juazeiro' };
 const CULTURA: Readonly<Record<string, Readonly<Record<string, string>>>> = {
   corn: { semeado: '', muda: 'milho-broto', verde: 'milho-verde', pronto: 'milho-maduro' },
   grapes: { semeado: '', muda: 'cana-broto', verde: 'cana-verde', pronto: 'cana-madura' },
 };
+/** A roca que ja vem no mapa sem colheita: a soca cortada e a palha, e nao terra nua. */
+const RESTOLHO: Readonly<Record<string, string>> = { corn: 'milho-restolho', grapes: 'cana-restolho' };
 const PEDRA: Readonly<Record<string, string>> = { rock: 'lajedo', coal: 'carvao', iron_ore: 'ferro', gold_ore: 'ouro' };
 /** Quanto a folha perde o verde na seca: o juazeiro quase nada, o umbuzeiro quase tudo. */
 const SECA: Readonly<Record<string, number>> = { juazeiro: 0.22, umbuzeiro: 0.9, muda: 0.4, macambira: 0.3, carnauba: 0.12, coqueiro: 0.12, embauba: 0.2, bananeira: 0.3 };
@@ -53,6 +55,8 @@ export interface Vegetacao {
   /** Quanto do capim nasce, de 0 a 1: enfeite, que o perfil leve corta. */
   ralear(quanto: number): void;
   readonly fatias: FamiliaDePecas['fatias'];
+  /** Quantos pes de cada modelo estao na janela, sem o capim nem a pedra solta. So para teste e diagnostico. */
+  aVista(): Readonly<Record<string, number>>;
   reiniciar(): void;
   descartar(): void;
 }
@@ -91,6 +95,7 @@ export function criarVegetacao(cena: Scene, a: Ambiente, acervo: Acervo, alturas
     l.n += 1;
   }
   const rocado = new Set<string>();
+  const rocaDoMapa = new Set(Object.keys(RESTOLHO).flatMap((t) => (gameData.mapa.recursos[t] ?? []).map((c) => `${String(c[0])},${String(c[1])}`)));
   const vivos = new Set<string>();
   const celulas = new Map<string, readonly [number, number]>();
   const ler = (chave: string): readonly [number, number] => {
@@ -106,12 +111,12 @@ export function criarVegetacao(cena: Scene, a: Ambiente, acervo: Acervo, alturas
   let sujo = true;
   let [c0, l0, c1, l1] = [0, 0, -1, -1];
 
-  function modeloDe(gx: number, gz: number, r: RecursoNoTile, tick: number): { modelo: string; escala: number } | null {
+  function modeloDe(chave: string, gx: number, gz: number, r: RecursoNoTile, tick: number): { modelo: string; escala: number } | null {
     const tipo = gameData.recursos.tipos[r.tipo];
     const crescer = tipo?.reposicao?.ticksDeCrescer ?? 0;
     const cultura = CULTURA[r.tipo];
     if (cultura !== undefined) {
-      if (r.quantidade <= 0) return null;
+      if (r.quantidade <= 0) return rocaDoMapa.has(chave) ? { modelo: RESTOLHO[r.tipo] ?? '', escala: 1 } : null;
       const e = estagioDaCultura(r, tick, crescer) ?? 'pronto';
       const m = cultura[e] ?? '';
       return m === '' ? null : { modelo: m, escala: 1 };
@@ -244,7 +249,7 @@ export function criarVegetacao(cena: Scene, a: Ambiente, acervo: Acervo, alturas
         if (escondidas.has(chave)) continue;
         const [gx, gz] = ler(chave);
         if (CULTURA[r.tipo] !== undefined) rocado.add(chave);
-        const m = modeloDe(gx, gz, r, tick);
+        const m = modeloDe(chave, gx, gz, r, tick);
         if (m === null) continue;
         vivos.add(chave);
         const numero = daCelulaAoCanteiro(gx, gz);
@@ -274,6 +279,11 @@ export function criarVegetacao(cena: Scene, a: Ambiente, acervo: Acervo, alturas
     get refeitos() { return refeitos; },
     ralear(quanto) { if (quanto !== capim) { capim = quanto; sujo = true; } },
     get fatias() { return familia.fatias; },
+    aVista() {
+      const n: Record<string, number> = {};
+      for (let l = l0; l <= l1; l += 1) for (let c = c0; c <= c1; c += 1) for (const p of canteiros.get(l * colunas + c)?.pes.values() ?? []) n[p.modelo] = (n[p.modelo] ?? 0) + 1;
+      return n;
+    },
     reiniciar() { canteiros.clear(); rocado.clear(); versao = -1; tickLido = -1; sabidas.fill(0); geracaoLida = -1; sujo = true; },
     descartar() { canteiros.clear(); familia.descartar(); },
   };

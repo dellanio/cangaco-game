@@ -11623,7 +11623,9 @@ caiu: o obreiro repunha a vida perdida sem gastar material. No KaM o esforço da
    chão em Campina Grande; bananeira e embaúba em Areia; a estrada da fuga, igual à rota do dado, em Itabaiana; o canavial com a bananeira na beira em Santa Rita.
 6. **Sigilo.** Peça em célula que o lado local não descobriu não é desenhada.
 7. **Custo.** As peças entram no lote das casas: nenhuma chamada de desenho a mais. Só as da janela são enviadas, e o quadro mais denso da cidade fica no orçamento do §6.
-8. Uma captura por fase, na abertura e no lugar da decisão, com o que se reconhece escrito na crítica.
+8. **Roça velha não é terra nua.** A roça que já vem no mapa sem colheita (o canavial de Santa Rita são 5.009 células) mostra o restolho: a soca cortada e a palha no chão. Semeada, o restolho some. A terra que o
+   jogador acabou de arar, fora da roça do mapa, continua nua: o restolho nunca aparece onde nada foi plantado antes, e nunca é mais alto que a cana recém-brotada.
+9. Uma captura por fase, na abertura e no lugar da decisão, com o que se reconhece escrito na crítica.
 
 #### K-TELA-ROTEIRO-DA-CAMPANHA — abertura, falas, objetivos, motivo da derrota e desfecho
 **Aceite (escrito antes do código):**

@@ -41,6 +41,7 @@ import { criarPaisagem } from './paisagem';
 import { criarSolo } from './solo';
 import { criarTerreno } from './terreno';
 import { criarVegetacao } from './vegetacao';
+import type { Vegetacao } from './vegetacao';
 
 export interface Mundo extends Camada {
   readonly ambiente: Ambiente;
@@ -48,6 +49,7 @@ export interface Mundo extends Camada {
   readonly predios: CamadaDePredios;
   readonly estoque: Estoque;
   readonly cenario: Cenario;
+  readonly vegetacao: Vegetacao;
   readonly gente: CamadaDeGente;
   readonly sinais: Sinais;
   readonly planos: Planos;
@@ -106,7 +108,7 @@ export function criarMundo(cena: Scene, acervo: Acervo): Mundo {
   /** O chao mudou nestas celulas: o canteiro de cada uma nasce de novo. */
   const revolver = (celulas: ReadonlySet<string>): void => { for (const c of celulas) { const [x, z] = c.split(',').map(Number) as [number, number]; vegetacao.refazer(x, z); } };
   return {
-    ambiente, alturas, predios, estoque, cenario, gente, sinais, planos, placas, efeitos, projeteis,
+    ambiente, alturas, predios, estoque, cenario, vegetacao, gente, sinais, planos, placas, efeitos, projeteis,
     enfeitar(e) { passaros.ligar(e.passaros); efeitos.poeiraDePasso = e.poeiraDePasso; vegetacao.ralear(e.capim); luz.sombra(true, e.sombra); vento = e.vento; },
     fixarClima(p) { clima = p; },
     chaoPintado: () => [solo.textura, alturas.textura],
