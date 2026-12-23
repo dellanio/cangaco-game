@@ -19,6 +19,7 @@ import { criarPedidos, lerPrevia } from '../../src/three/sertao/sinais/previa';
 import type { Previa } from '../../src/three/sertao/sinais/previa';
 import { fileiraDaMira, reciboDoComando } from '../../src/three/sertao/sinais/recibo';
 import type { Fileiras } from '../../src/three/sertao/materia/lote-unico';
+import { guardarDesvio, lutaDoBando, SEM_DESVIO } from '../../src/three/sertao/sinais/luta';
 import { ordemDeConversao, ordemDoBotaoDireito } from '../../src/ui/ordem-militar';
 import { abrirTela } from './apoio';
 
@@ -144,6 +145,60 @@ describe('K-TELA-SIGILO-E-ALIADOS a promessa da tela', () => {
     expect(ordem).not.toContain('oculta');
     v.sincronizar(s2);
     expect(v.conhecido.ler(s2).predios.ordem).toBe(ordem);
+  });
+});
+
+describe('K-TELA-SIGILO-E-ALIADOS a marca que dura a marcha', () => {
+  const noMeio = { gx: longe.gx + 1, gy: longe.gy };
+  const bodoqueiros = base.unidades.ordem.filter((id) => { const u = base.unidades.porId[id]!; return u.lado === 0 && u.tipo === 'bowman'; });
+  /** O clique direito em `noMeio` e um passo de regra: o que saiu da mao e o que fica marcado no chao. */
+  const mandar = (s: GameState, ids: readonly string[], formacao = {}): { comandos: readonly Command[]; marca: unknown; crua: unknown } => {
+    const { comandos } = ordemDoBotaoDireito(s, gameData, 0, ids, noMeio, [], formacao);
+    const c = comandos[0]!;
+    if (c.type !== 'MoveUnits') throw new Error('o clique devia ser marcha');
+    const desvios = guardarDesvio(SEM_DESVIO, s, ver(s), c, noMeio);
+    const depois = step(s, [...comandos]);
+    return { comandos, marca: lutaDoBando(depois, ids, ver(depois), desvios).destinos, crua: lutaDoBando(depois, ids, ver(depois), SEM_DESVIO).destinos };
+  };
+  const ordens: readonly (readonly [string, readonly string[], object])[] = [
+    ['clique simples', tropa, {}], ['frente arrastada', tropa, { direcao: 4, colunas: 3 }], ['dois bandos', [...tropa, ...bodoqueiros], {}],
+  ];
+  it.each(ordens)('%s: a mesma marca com e sem a casa que ninguem viu', (_nome, ids, formacao) => {
+    const sem = mandar(passado, ids, formacao); const com = mandar(comCasa(passado), ids, formacao);
+    expect(sem.marca).toHaveLength(ids.length > tropa.length ? 2 : 1);
+    expect(sem.marca).toEqual(sem.crua);
+    // a regra desviou para a porta, e continua desviando: o que nao pode e a marca contar
+    expect(com.crua).not.toEqual(sem.crua);
+    expect(com.comandos).not.toEqual(sem.comandos);
+    expect(com.marca).toEqual(sem.marca);
+  });
+
+  it('a casa apareceu: a marca passa ao lugar da regra; sem casa no tile, nada se guarda', () => {
+    const s = comCasa(passado);
+    const c = ordemDoBotaoDireito(s, gameData, 0, tropa, noMeio, []).comandos[0]! as Extract<Command, { type: 'MoveUnits' }>;
+    const desvios = guardarDesvio(SEM_DESVIO, s, ver(s), c, noMeio);
+    expect(desvios.size).toBe(tropa.length);
+    const depois = step(s, [c]);
+    expect(lutaDoBando(depois, tropa, { unidade: () => true, predio: () => true }, desvios).destinos).toEqual(lutaDoBando(depois, tropa, ver(depois), SEM_DESVIO).destinos);
+    expect(guardarDesvio(SEM_DESVIO, passado, ver(passado), { ...c, destino: noMeio }, noMeio)).toBe(SEM_DESVIO);
+    const aVista = { ...ver(s), predio: () => true } as VisaoLocal;
+    expect(guardarDesvio(SEM_DESVIO, s, aVista, c, noMeio)).toBe(SEM_DESVIO);
+  });
+
+  it('outra ordem saiu: ate a regra aplicar a nova, a marca da velha nao pula para a porta', () => {
+    const s = comCasa(passado);
+    const primeira = ordemDoBotaoDireito(s, gameData, 0, tropa, noMeio, []).comandos[0]! as Extract<Command, { type: 'MoveUnits' }>;
+    const guardados = guardarDesvio(SEM_DESVIO, s, ver(s), primeira, noMeio);
+    const marchando = step(s, [primeira]);
+    const marca = (e: GameState, d: typeof guardados): unknown => lutaDoBando(e, tropa, ver(e), d).destinos;
+    const lider = marchando.unidades.porId[tropa[0]!]!;
+    const segunda = { type: 'MoveUnits', unidades: tropa, destino: { gx: lider.gx, gy: lider.gy + 3 } } as const;
+    const agora = guardarDesvio(guardados, marchando, ver(marchando), segunda, segunda.destino);
+    expect(marca(marchando, agora)).toEqual(marca(marchando, guardados));
+    expect(marca(marchando, agora)).not.toEqual(marca(marchando, SEM_DESVIO));
+    const aplicada = step(marchando, [segunda]);
+    expect(marca(aplicada, agora)).toEqual([{ ...segunda.destino, direcao: expect.any(Number) as number }]);
+    expect(marca(aplicada, agora)).toEqual(marca(aplicada, SEM_DESVIO));
   });
 });
 

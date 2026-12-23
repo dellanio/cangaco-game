@@ -13,13 +13,19 @@ const PAGINAS = {
 };
 /** `--force_high_performance_gpu` so expressa preferencia: quem diz a placa usada e o contexto WebGL, lido depois. */
 const PLACA = { rtx: ['--force_high_performance_gpu'], radeon: [] };
+/** O Windows desta maquina guarda uma preferencia por programa que manda o `chrome-headless-shell` sempre para a RTX. O Chromium completo do
+ *  Playwright, da mesma versao, nao esta nela e fica com a placa do sistema: a Radeon. Nada do sistema e mudado. */
+const PROGRAMA = { rtx: {}, radeon: { channel: 'chromium' } };
+const NOME_DA_PLACA = { rtx: /NVIDIA.*RTX/i, radeon: /AMD.*Radeon/i };
+/** Medida so vale na placa pedida: preferencia ignorada, placa desconhecida ou desenho por programa reprovam. */
+export const placaCerta = (pedida, lida) => NOME_DA_PLACA[pedida]?.test(lida) === true;
 
 /** `raiz` e a arvore cujo build se quer servir (outra copia do projeto, para medir o antes). */
 export async function abrirJogo({ pagina = 'sertao.html', placa = 'rtx', largura = 1920, altura = 1080, raiz = RAIZ, semLimite = false } = {}) {
   const p = PAGINAS[pagina];
   if (!existsSync(path.join(raiz, p.saida, pagina))) throw new Error(`navegador: falta ${p.saida}/${pagina}; rode o build antes`);
   const servidor = await preview({ root: raiz, configFile: path.join(raiz, p.config), logLevel: 'error', preview: { port: p.porta, strictPort: true, open: false } });
-  const navegador = await chromium.launch({ args: ['--enable-gpu', '--use-angle=d3d11', '--ignore-gpu-blocklist', ...PLACA[placa], ...(semLimite ? ['--disable-frame-rate-limit', '--disable-gpu-vsync'] : [])] });
+  const navegador = await chromium.launch({ ...PROGRAMA[placa], args: ['--enable-gpu', '--use-angle=d3d11', '--ignore-gpu-blocklist', ...PLACA[placa], ...(semLimite ? ['--disable-frame-rate-limit', '--disable-gpu-vsync'] : [])] });
   const erros = [];
   return {
     navegador, erros, versao: navegador.version(),

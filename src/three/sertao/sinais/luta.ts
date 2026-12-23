@@ -1,13 +1,20 @@
 // O que o bando na mao precisa saber da luta: quem o ameaca, quem ele mira, quem dele atira, quem esta sendo convertido e
 // quanto de vida falta. Puro: tudo sai do estado, e nada do que o lado local nao ve.
 import { gameData } from '../../../sim/data';
+import type { Command } from '../../../sim/commands';
 import { ehADistancia } from '../../../sim/combate';
-import type { GameState, Unidade } from '../../../sim/state';
+import { grupoDaUnidade } from '../../../sim/grupos';
+import { predioNoTile } from '../../../sim/selectors';
+import type { GameState, GrupoMilitar, Unidade } from '../../../sim/state';
+import { aplicarMoveUnits } from '../../../sim/systems/marcha';
 import { FSM_CONVERTENDO, FSM_INDO_CONVERTER } from '../../../sim/systems/padre';
 import { hpMaximoDoTipo } from '../../../sim/vida';
 import type { VisaoLocal } from '../ponte/visao-local';
 
 type Olho = Pick<VisaoLocal, 'unidade' | 'predio'>;
+
+interface Tile { readonly gx: number; readonly gy: number }
+interface DestinoDoBando extends Tile { readonly direcao: number }
 
 export interface LutaDoBando {
   /** Os inimigos que lutam com o bando, pela memoria dele. */
@@ -16,23 +23,62 @@ export interface LutaDoBando {
   readonly alvos: readonly string[];
   readonly atiradores: readonly Unidade[];
   /** Para onde os bandos marcham: o lugar do lider e a frente (0..7), enquanto a ordem dura. */
-  readonly destinos: readonly { readonly gx: number; readonly gy: number; readonly direcao: number }[];
+  readonly destinos: readonly DestinoDoBando[];
 }
 export const SEM_LUTA: LutaDoBando = { ameacas: [], alvos: [], atiradores: [], destinos: [] };
 
-export function lutaDoBando(estado: GameState, tropa: readonly string[], olho: Olho): LutaDoBando {
+/** Quanto a regra tirou a marcha do lugar pedido por causa de uma casa que o lado nao ve. `de`: o lugar que a regra deu. */
+interface DesvioDaMarcha { readonly casa: string | null; readonly de: Tile; readonly dx: number; readonly dy: number; readonly giro: number }
+/** Por homem, as ultimas ordens dele: a mais nova no fim. */
+export type DesviosDaMarcha = ReadonlyMap<string, readonly DesvioDaMarcha[]>;
+export const SEM_DESVIO: DesviosDaMarcha = new Map();
+/** Quantas ordens de um homem podem estar entre o clique e a regra: em rede, a ordem leva alguns passos para valer. */
+const ORDENS_GUARDADAS = 4;
+
+/** A ordem de marcha sobre uma casa escondida vai para a porta dela, e isso e da regra. A marca no chao mostra o lugar que a
+ *  mesma ordem teria no estado como o lado o conhece. A diferenca fica guardada, com o lugar da regra a que ela pertence: entre o clique
+ *  da ordem seguinte e o passo em que ela vale, a marca ainda e a da ordem velha. */
+export function guardarDesvio(
+  atuais: DesviosDaMarcha, estado: GameState, visao: Pick<VisaoLocal, 'predio' | 'conhecido'>,
+  comando: Extract<Command, { type: 'MoveUnits' }>, clicado: Tile | null,
+): DesviosDaMarcha {
+  const sob = clicado === null ? null : predioNoTile(estado, clicado.gx, clicado.gy);
+  const casa = sob === null || visao.predio(sob) ? null : sob;
+  if (casa === null && !comando.unidades.some((id) => atuais.has(id))) return atuais;
+  const naRegra = aplicarMoveUnits(estado, comando, gameData).state;
+  const noConhecido = casa === null || clicado === null ? naRegra
+    : aplicarMoveUnits(visao.conhecido.ler(estado), { ...comando, destino: { gx: clicado.gx, gy: clicado.gy } }, gameData).state;
+  const novos = new Map(atuais);
+  for (const id of comando.unidades) {
+    const [vai, iria] = [grupoDaUnidade(naRegra, id), grupoDaUnidade(noConhecido, id)];
+    if (vai?.lugar === undefined || iria?.lugar === undefined) continue;
+    const d: DesvioDaMarcha = { casa, de: vai.lugar, dx: iria.lugar.gx - vai.lugar.gx, dy: iria.lugar.gy - vai.lugar.gy, giro: (iria.direcao - vai.direcao + 8) % 8 };
+    novos.set(id, [...(atuais.get(id) ?? []), d].slice(-ORDENS_GUARDADAS));
+  }
+  return novos;
+}
+
+/** Onde a marca do bando aparece: o lugar da regra, descontada a casa que ninguem viu. */
+function lugarDaMarca(g: GrupoMilitar, lugar: Tile, olho: Olho, desvios: DesviosDaMarcha): DestinoDoBando {
+  const guardados = desvios.size === 0 ? undefined : g.membros.map((id) => desvios.get(id)).find((d) => d !== undefined);
+  const d = guardados?.filter((k) => k.de.gx === lugar.gx && k.de.gy === lugar.gy).at(-1) ?? guardados?.at(-1);
+  if (d === undefined || d.casa === null || olho.predio(d.casa)) return { gx: lugar.gx, gy: lugar.gy, direcao: g.direcao };
+  return { gx: lugar.gx + d.dx, gy: lugar.gy + d.dy, direcao: (g.direcao + d.giro) % 8 };
+}
+
+export function lutaDoBando(estado: GameState, tropa: readonly string[], olho: Olho, desvios: DesviosDaMarcha = SEM_DESVIO): LutaDoBando {
   if (tropa.length === 0) return SEM_LUTA;
   const mao = new Set(tropa);
   const ameacas = new Set<string>();
   const alvos = new Set<string>();
-  const destinos: { gx: number; gy: number; direcao: number }[] = [];
+  const destinos: DestinoDoBando[] = [];
   const mirar = (id: string): void => { if ((estado.unidades.porId[id] !== undefined && olho.unidade(id)) || (estado.predios.porId[id] !== undefined && olho.predio(id))) alvos.add(id); };
   for (const g of estado.grupos?.lista ?? []) {
     if (!g.membros.some((id) => mao.has(id))) continue;
     for (const id of g.agressores ?? []) if (estado.unidades.porId[id] !== undefined && olho.unidade(id)) ameacas.add(id);
     if (g.ordem?.tipo === 'atacar-unidade') mirar(g.ordem.alvo);
     else if (g.ordem?.tipo === 'atacar-predio') mirar(g.ordem.predio);
-    else if (g.ordem?.tipo === 'marchar' && g.lugar !== undefined) destinos.push({ gx: g.lugar.gx, gy: g.lugar.gy, direcao: g.direcao });
+    else if (g.ordem?.tipo === 'marchar' && g.lugar !== undefined) destinos.push(lugarDaMarca(g, g.lugar, olho, desvios));
   }
   const atiradores: Unidade[] = [];
   for (const id of tropa) {
