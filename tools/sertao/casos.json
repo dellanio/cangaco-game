@@ -1115,7 +1115,8 @@
         "src/campanha.ts",
         "vite.sertao.config.mts",
         "tools/sertao/alocacao.mjs",
-        "tools/sertao/arvore-limpa.mjs"
+        "tools/sertao/arvore-limpa.mjs",
+        "tools/sertao/servidor-proprio.mjs"
       ],
       "comando": [
         "node",

@@ -3,9 +3,11 @@ import { execFileSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
+import { resolveConfig } from 'vite';
 import { afterAll, describe, expect, it } from 'vitest';
 import { arvoreLimpaSalvo } from '../tools/sertao/arvore-limpa.mjs';
 import { placaCerta } from '../tools/sertao/navegador.mjs';
+import { servidorProprio } from '../tools/sertao/servidor-proprio.mjs';
 
 const raiz = mkdtempSync(path.join(tmpdir(), 'prova-se-repete-'));
 const git = (...a: string[]): string => execFileSync('git', a, { cwd: raiz, encoding: 'utf8' });
@@ -35,6 +37,19 @@ describe('K-ENTREGA-PROVA-SE-REPETE', () => {
     rmSync(path.join(raiz, 'provas/nova.json'));
     rmSync(path.join(raiz, 'provas/outra.json'));
     expect(limpa(), 'outra prova apagada').toBe(false);
+  }, 30_000);
+
+  it('o servidor de um medidor nao mexe nas dependencias que os roteiros das paginas usam', async () => {
+    const pasta = async (c: Parameters<typeof resolveConfig>[0]): Promise<string> => path.resolve((await resolveConfig(c, 'serve')).cacheDir);
+    const dasPaginas = await pasta({ configFile: 'vite.config.mts' });
+    // com a mesma raiz e sem pasta propria, a pagina nova cairia na mesma: e o que quebrava o roteiro seguinte
+    expect(await pasta({ configFile: 'vite.sertao.config.mts' })).toBe(dasPaginas);
+    const daAlocacao = await pasta(servidorProprio('alocacao', { configFile: 'vite.sertao.config.mts' }));
+    expect(daAlocacao).not.toBe(dasPaginas);
+    // fora do projeto: sobe dele, ou esta noutro disco (ai o caminho relativo do Windows vem inteiro)
+    const doProjeto = path.relative(process.cwd(), daAlocacao);
+    expect(doProjeto.startsWith('..') || path.isAbsolute(doProjeto), doProjeto).toBe(true);
+    expect(await pasta(servidorProprio('outra', { configFile: 'vite.sertao.config.mts' }))).not.toBe(daAlocacao);
   }, 30_000);
 
   it('a placa lida tem de ser a pedida; desconhecida ou por programa nunca serve', () => {
