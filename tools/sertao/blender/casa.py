@@ -191,6 +191,7 @@ def pano_de_telha(m, a, b, c, d, tom=1.0, coluna=0.17, relevo=0.05):
     a, b, c, d = (Vector(p) for p in (a, b, c, d))
     n = (b - a).cross(d - a).normalized()
     largo = (b - a).length
+    coluna = max(coluna, getattr(m, 'coluna', 0.0))
     # sem as telhas em relevo o pano liso pega o sol inteiro: a agua que olha para o sul escurece para casar com a de perto
     cor = tom if m.nivel == 0 else tom * (0.90 if tom > 1.2 else 0.70)
     uv0 = (0.0, m.sorte.random())
@@ -198,8 +199,8 @@ def pano_de_telha(m, a, b, c, d, tom=1.0, coluna=0.17, relevo=0.05):
         if m.nivel == 2:
             m.quadro(a, b, c, d, 'telha', tom=_barro(cor), eixo_u=(b - a), uv0=uv0)
             return
-        k = max(3, round(largo / (coluna if m.nivel == 0 else 0.55)))
-        lances = max(1, round((d - a).length / 0.42)) if m.nivel == 0 else 1
+        k = max(3, round(largo / (coluna if m.nivel == 0 else max(0.55, coluna * 3.4))))
+        lances = max(1, round((d - a).length / getattr(m, 'lance', 0.42))) if m.nivel == 0 else 1
         for i in range(k):
             t0, t1 = i / k, (i + 1) / k
             e0, e1, r0, r1 = a.lerp(b, t0), a.lerp(b, t1), d.lerp(c, t0), d.lerp(c, t1)
@@ -241,7 +242,8 @@ def cumeeira_de_telha(m, a, b, tom=1.0, raio=0.075):
         for i in range(k):
             p, q = a.lerp(b, i / k), a.lerp(b, (i + 1) / k)
             m._dano = m.acaso(0.5, 1.2)
-            m.vara(p - d * 0.015, q + d * 0.015, raio * m.acaso(0.95, 1.08), raio * 0.9, 'telha', lados=6 if m.nivel == 0 else 4, tom=(tom * m.acaso(0.95, 1.2),) * 3)
+            # a ponta de cada capa fica debaixo do cordao de cal: so as duas de fora aparecem
+            m.vara(p - d * 0.015, q + d * 0.015, raio * m.acaso(0.95, 1.08), raio * 0.9, 'telha', lados=6 if m.nivel == 0 else 4, tom=(tom * m.acaso(0.95, 1.2),) * 3, pontas=i in (0, k - 1))
             if m.nivel == 0:
                 r = raio * 1.15
                 m.vara(p - d * 0.022, p + d * 0.022, r, r, 'cal', lados=6, tom=(1.0, 1.0, 1.0), pontas=True)
@@ -440,11 +442,18 @@ def cerca(m, pontos, alto=0.42, varas=2, vao=0.45):
     """Cerca de varas da caatinga, com estacas tortas."""
     for a, b in zip(pontos, pontos[1:]):
         a, b = Vector((*a, 0)), Vector((*b, 0))
-        n = max(1, round((b - a).length / vao)) if m.nivel == 0 else max(1, round((b - a).length / 1.2))
+        n = max(1, round((b - a).length / (vao if m.nivel == 0 else 1.2 if m.nivel == 1 else 2.0)))
         for i in range(n + 1):
             p = a.lerp(b, i / n)
             m.vara(p, p + Vector((m.acaso(-0.03, 0.03), m.acaso(-0.03, 0.03), alto * m.acaso(0.92, 1.12))), 0.026, 0.02, 'tronco', lados=5 if m.nivel == 0 else 3)
-        if m.nivel == 2: continue
+        if m.nivel == 2:
+            # uma vara grossa so: sem ela a cerca vira estaca solta
+            c = Vector((0, 0, alto * 0.62)); g = Vector((0, 0, 0.05))
+            if abs(b.x - a.x) > 0.01:
+                if b.x < a.x: a, b = b, a
+                m.quadro(a + c - g, b + c - g, b + c + g, a + c + g, 'tronco', tom=(1.1,) * 3)
+            else: m.quadro(*(q + c for q in ((a + Vector((-0.03, 0, 0)), a + Vector((0.03, 0, 0)), b + Vector((0.03, 0, 0)), b + Vector((-0.03, 0, 0))) if b.y > a.y else (b + Vector((-0.03, 0, 0)), b + Vector((0.03, 0, 0)), a + Vector((0.03, 0, 0)), a + Vector((-0.03, 0, 0))))), 'tronco', tom=(1.1,) * 3)
+            continue
         for j in range(varas):
             z = alto * (0.42 + 0.45 * j / max(1, varas - 1))
             m.vara(a + Vector((0, 0, z + m.acaso(-0.02, 0.02))), b + Vector((0, 0, z + m.acaso(-0.02, 0.02))), 0.016, mat='tronco', lados=4)
@@ -493,11 +502,12 @@ def marcos(m, largo, fundo):
 
 def entulho(m, x0, x1, y0, y1, quanto=14):
     """O que sobra no chao quando a casa cai: so existe na ruina."""
-    if m.nivel == 2: quanto = 4
+    if m.nivel == 2: quanto = 3
     with m.fase('ruina'):
-        for _ in range(quanto if m.nivel == 0 else max(4, quanto // 3)):
+        for _ in range(quanto if m.nivel == 0 else max(4, quanto // 3) if m.nivel == 1 else quanto):
             x, y, r = m.acaso(x0, x1), m.acaso(y0, y1), m.acaso(0.05, 0.15)
             mat = m.sorte.choice(['pedra_seca', 'taipa', 'telha', 'tronco'])
             with m.em(Matrix.Translation((x, y, 0)) @ Matrix.Rotation(m.acaso(0, 6), 4, 'Z') @ Matrix.Rotation(m.acaso(-0.3, 0.3), 4, 'X')):
                 if mat == 'tronco': m.vara((-0.4, 0, 0.04), (0.4, 0, m.acaso(0.06, 0.4)), 0.035, tom=(0.4,) * 3)
+                elif m.nivel == 2: m.vara((0, 0, 0), (0, 0, r * m.acaso(0.6, 1.2)), r * 1.1, r * 0.5, mat, lados=4, tom=(0.75,) * 3, pontas=False)
                 else: m.caixa(-r, r, -r * 0.8, r * 0.8, 0, r * m.acaso(0.5, 1.2), mat, tom=(0.75,) * 3, chanfro=0.02)

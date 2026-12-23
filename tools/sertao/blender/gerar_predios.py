@@ -30,6 +30,7 @@ def main():
             m = Malha(ident, nivel)
             desenhar(m)
             marcos(m, largo, fundo)
+            m.poupar()
             m.entortar()
             m.oclusao(raios=40 if nivel == 0 else 24)
             niveis.append((f'nivel{nivel}', m))
