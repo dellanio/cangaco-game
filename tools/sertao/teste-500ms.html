@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Piancó · teste de meio segundo</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #2a221b; color: #f1e3c4; font: 18px/1.45 system-ui, sans-serif; }
+  main { width: min(680px, 94vw); padding: 24px 0; }
+  h1 { font-size: 26px; margin: 0 0 12px; }
+  #palco { position: relative; width: 480px; height: 360px; margin: 0 auto 18px; background: #6b6250; }
+  #palco img, #palco canvas { position: absolute; inset: 0; width: 480px; height: 360px; visibility: hidden; }
+  #palco .mira { position: absolute; inset: 0; display: grid; place-items: center; font-size: 34px; }
+  button { font: inherit; padding: 10px 16px; margin: 4px; border: 2px solid #f1e3c4; background: #3b2f25; color: inherit; cursor: pointer; }
+  button:hover, button:focus-visible { background: #b4502f; outline: none; }
+  input { font: inherit; padding: 8px; }
+  table { border-collapse: collapse; width: 100%; } td, th { border-bottom: 1px solid #6b5a45; padding: 6px 8px; text-align: left; }
+  .catalogo { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; } .catalogo img { width: 100%; }
+</style>
+<main id="tela"></main>
+<script src="itens.js"></script>
+<script>
+  // Meio segundo na tela, mascara por cima, e so depois a pergunta. O tempo de resposta fica anotado a parte do tempo de exposicao.
+  const { perguntas, itens, commit } = window.TESTE;
+  const tela = document.querySelector('#tela');
+  const EXPOSICAO = 500; const MASCARA = 400; const MIRA = 900;
+  const el = (html) => { const d = document.createElement('div'); d.innerHTML = html; return d; };
+  const espera = (ms) => new Promise((r) => setTimeout(r, ms));
+  const quadro = () => new Promise((r) => requestAnimationFrame(r));
+  const embaralhar = (l) => { const a = [...l]; for (let i = a.length - 1; i > 0; i -= 1) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  // o catalogo de familiarizacao usa uma cena de cada resposta, na chuva; essas nao entram no teste
+  const doCatalogo = new Set(); const vistos = new Set();
+  for (const i of itens) { const k = `${i.pergunta}:${i.certo}`; if (i.clima === 'chuva' && !vistos.has(k)) { vistos.add(k); doCatalogo.add(i.arquivo); } }
+  const provas = itens.filter((i) => !doCatalogo.has(i.arquivo));
+
+  function inicio() {
+    tela.replaceChildren(el(`<h1>Teste de meio segundo</h1>
+      <p>Primeiro você vê um catálogo, sem pressa. Depois, ${provas.length} cenas novas aparecem por meio segundo cada uma, e você diz o que viu. "Não sei" é uma resposta boa.</p>
+      <p><label>Código de quem faz (sem nome): <input id="quem" value="P1" size="6"></label></p><button id="ir">Ver o catálogo</button>`));
+    document.querySelector('#ir').onclick = () => { catalogo(document.querySelector('#quem').value.trim() || 'P1'); };
+  }
+  function catalogo(quem) {
+    tela.replaceChildren(el(`<h1>Catálogo</h1><div class="catalogo">${itens.filter((i) => doCatalogo.has(i.arquivo)).map((i) => `<figure style="margin:0"><img src="cenas/${i.arquivo}" alt=""><figcaption>${perguntas[i.pergunta].escolhas[i.certo]}</figcaption></figure>`).join('')}</div><p><button id="ir">Começar</button></p>`));
+    document.querySelector('#ir').onclick = () => { rodar(quem); };
+  }
+  async function rodar(quem) {
+    const respostas = [];
+    const ordem = embaralhar(provas);
+    for (const [n, item] of ordem.entries()) respostas.push(await mostrar(item, n + 1, ordem.length));
+    resultado(quem, respostas);
+  }
+  async function mostrar(item, n, total) {
+    tela.replaceChildren(el(`<p>${n} de ${total}</p><div id="palco"><img src="cenas/${item.arquivo}" alt=""><canvas width="120" height="90"></canvas><div class="mira">+</div></div><div id="pergunta" style="min-height:150px"></div>`));
+    const imagem = tela.querySelector('img'); const mascara = tela.querySelector('canvas'); const mira = tela.querySelector('.mira');
+    await imagem.decode();
+    const c = mascara.getContext('2d'); const d = c.createImageData(120, 90);
+    for (let i = 0; i < d.data.length; i += 4) { const v = 40 + Math.random() * 170; d.data[i] = v; d.data[i + 1] = v * 0.9; d.data[i + 2] = v * 0.7; d.data[i + 3] = 255; }
+    c.putImageData(d, 0, 0);
+    await espera(MIRA);
+    await quadro(); mira.hidden = true; mira.style.display = 'none'; imagem.style.visibility = 'visible';
+    await quadro(); const desde = performance.now();
+    while (performance.now() - desde < EXPOSICAO - 8) await quadro();
+    imagem.style.visibility = 'hidden'; mascara.style.visibility = 'visible'; const exposto = performance.now() - desde;
+    await espera(MASCARA); mascara.style.visibility = 'hidden';
+    const p = perguntas[item.pergunta]; const caixa = tela.querySelector('#pergunta');
+    caixa.replaceChildren(el(`<p><strong>${p.texto}</strong></p>${embaralhar(Object.entries(p.escolhas)).map(([k, v]) => `<button data-r="${k}">${v}</button>`).join('')}<button data-r="">Não sei</button>`));
+    const perguntado = performance.now();
+    return new Promise((r) => { for (const b of caixa.querySelectorAll('button')) b.onclick = () => { r({ ...item, disse: b.dataset.r, acertou: b.dataset.r === item.certo, expostoMs: Math.round(exposto), respostaMs: Math.round(performance.now() - perguntado) }); }; });
+  }
+  function resultado(quem, respostas) {
+    const linhas = Object.entries(perguntas).map(([k, p]) => { const l = respostas.filter((r) => r.pergunta === k); const certos = l.filter((r) => r.acertou).length; return `<tr><td>${p.texto}</td><td>${certos} de ${l.length}</td><td>${Math.round(p.meta * 100)}%</td></tr>`; }).join('');
+    const trocas = respostas.filter((r) => !r.acertou).map((r) => `<li>${perguntas[r.pergunta].escolhas[r.certo]} (${r.clima}): disse ${r.disse === '' ? 'não sei' : perguntas[r.pergunta].escolhas[r.disse]}</li>`).join('');
+    tela.replaceChildren(el(`<h1>Resultado de ${quem.replace(/[<>&]/g, '')}</h1><table><tr><th>Pergunta</th><th>Acertos</th><th>Meta, somando todos</th></tr>${linhas}</table><h2>Confusões</h2><ul>${trocas || '<li>nenhuma</li>'}</ul>
+      <p>A meta vale para a soma de dez pessoas, e não para uma.</p><button id="guardar">Guardar o resultado</button><button id="de-novo">Outra pessoa</button>`));
+    document.querySelector('#guardar').onclick = () => {
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({ quem, commit, respostas }, null, 1)], { type: 'application/json' })); a.download = `teste-500ms-${quem.replace(/[^\w-]/g, '')}.json`; a.click();
+    };
+    document.querySelector('#de-novo').onclick = inicio;
+  }
+  inicio();
+</script>
+</html>

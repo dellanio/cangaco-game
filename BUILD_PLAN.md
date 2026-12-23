@@ -11731,3 +11731,13 @@ exceção, `skip` ou teto alargado.
 #### K-ARTE-REGUA-FINAL — as dez categorias, nos dois perfis
 **Aceite:** as cenas são declaradas antes: vila, cadeia do pão, obra, batalha 60 × 60, forte, feira, cidade, chuva, seca e fim de partida, com entrada de jogador. Cada categoria tem nota antes e depois, a prova e o que falta. Mínimo por
 perfil: toda nota ≥ 2 e média ≥ 2,3. Reprovação direta: sem quadro jogável, HUD cortado, papel que se confunde, efeito que esconde modelo provisório.
+
+#### K-ENTREGA-TESTE-COM-PESSOAS — o teste de meio segundo, pronto para o operador aplicar
+O prompt da meta (§8) pede o teste preparado; a resposta das pessoas fica pendente do operador.
+**Aceite (escrito antes do código):**
+1. `tools/sertao/teste-500ms.mjs` fotografa, no build, cenas de cinco prédios, quatro classes de tropa, dois bandos e quatro famílias de carga, na chuva e na seca, sem
+   texto, sem ícone e sem aro ou divisa no pé. Prédio e classe a 22 px por célula, bando e carga a 44. Cada cena confere no jogo quem está nela, o clima e o zoom.
+2. A página abre direto do disco: catálogo de familiarização com cenas que não entram na prova, mira, 500 ms de exposição, máscara e só então a pergunta, com "não sei".
+   Guarda à parte o tempo que a imagem ficou na tela e o tempo de resposta. O nome do arquivo não conta a resposta.
+3. O resultado sai por pergunta, com as confusões e a meta da proposta ao lado, e não vai para lugar nenhum sem a pessoa guardar o arquivo.
+4. Nenhum acerto é preenchido pelo agente. O relatório final diz que o teste está preparado e que ninguém o fez.
