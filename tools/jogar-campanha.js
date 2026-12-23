@@ -78,7 +78,9 @@ async function main() {
     for (const f of fases) porId.set(f.id, f);
     const todas = [...porId.values()].sort((a, b) => a.numero - b.numero);
     fs.mkdirSync('test-output', { recursive: true });
-    fs.writeFileSync(saida, `${JSON.stringify({ feature: 'I-COMBATE-CAMPANHA-JOGADA', fases: todas }, null, 2)}\n`);
+    // o que fica escrito conta as falhas de todas as fases do arquivo, tambem das que vieram de uma corrida anterior
+    const falhas = todas.flatMap((f) => f.alvos.filter((a) => !a.ok).map((a) => `${f.id}:${a.alvo}`));
+    fs.writeFileSync(saida, `${JSON.stringify({ feature: 'I-COMBATE-CAMPANHA-JOGADA', falhas, fases: todas }, null, 2)}\n`);
     const erros = fases.flatMap((f) => f.alvos.filter((a) => !a.ok).map((a) => `${f.id}:${a.alvo}`));
     console.log(erros.length === 0 ? 'todos os alvos ok' : `alvos errados: ${erros.join(', ')}`);
     process.exitCode = erros.length === 0 ? 0 : 1;
