@@ -1,0 +1,636 @@
+{
+  "commit": "cce3b6f36905a4381504b70fe58ecf9c12e979ca",
+  "arvoreLimpa": true,
+  "navegador": "153.0.8010.12",
+  "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "janela": [
+    1920,
+    1080
+  ],
+  "semente": 1,
+  "textoVisivel": false,
+  "capturas": [
+    {
+      "arquivo": "fuba-na-porta-do-moinho.jpg",
+      "tick": 255,
+      "lido": {
+        "sacosNaSaida": 1,
+        "moinhoAnda": true
+      },
+      "sha256": "73810c50e0b52071211e116a65950fe563e7cb4215a1db1899d5280a3139fdce"
+    },
+    {
+      "arquivo": "fuba-no-ombro-80px.jpg",
+      "tick": 306,
+      "lido": {
+        "quem": "u17",
+        "x": 39.92857142857143,
+        "z": 34.07142857142857
+      },
+      "sha256": "a0728b76b9d4ab47cb8226be89b4169dd286d363422a1aea109d018759bd195b"
+    },
+    {
+      "arquivo": "fuba-no-ombro-44px.jpg",
+      "tick": 306,
+      "lido": {
+        "quem": "u17",
+        "x": 39.92857142857143,
+        "z": 34.07142857142857
+      },
+      "sha256": "e131e0ecc716c8c35d89975fef2649b8cd76c645533f9c862a23d234a2719385"
+    },
+    {
+      "arquivo": "padaria-parada-80px.jpg",
+      "tick": 679,
+      "lido": {
+        "placa": "falta:flour",
+        "causa": "sem-insumo",
+        "falta": "flour",
+        "anda": false,
+        "fubaNaEntrada": 0
+      },
+      "sha256": "c7bcb8eec980fc4f30adb9e1efa68034a024450ebfd324a03c6e77b98eb1826c"
+    },
+    {
+      "arquivo": "padaria-parada-44px.jpg",
+      "tick": 679,
+      "lido": {
+        "placa": "falta:flour",
+        "causa": "sem-insumo",
+        "falta": "flour",
+        "anda": false,
+        "fubaNaEntrada": 0
+      },
+      "sha256": "ae8efce11c4e8f7b41ddd2425def26f16ff642e7cc09a710af0f3278b9b90147"
+    },
+    {
+      "arquivo": "padaria-parada-22px.jpg",
+      "tick": 679,
+      "lido": {
+        "placa": "falta:flour",
+        "causa": "sem-insumo",
+        "falta": "flour",
+        "anda": false,
+        "fubaNaEntrada": 0
+      },
+      "sha256": "cca5812a660a4cd048cc5b6c0b071562c193a9cd43f3a9f76606c7f6a386cc86"
+    },
+    {
+      "arquivo": "tropa-em-marcha-80px.jpg",
+      "tick": 720,
+      "lido": [
+        {
+          "id": "u24",
+          "tipo": "militia",
+          "fsm": "marchando",
+          "anda": false,
+          "rumo": 2,
+          "tela": 2
+        },
+        {
+          "id": "u25",
+          "tipo": "bowman",
+          "fsm": "marchando",
+          "anda": true,
+          "rumo": 1,
+          "tela": 1
+        },
+        {
+          "id": "u26",
+          "tipo": "militia",
+          "fsm": "marchando",
+          "anda": true,
+          "rumo": 1,
+          "tela": 1
+        },
+        {
+          "id": "u27",
+          "tipo": "bowman",
+          "fsm": "marchando",
+          "anda": true,
+          "rumo": 2,
+          "tela": 2
+        },
+        {
+          "id": "u28",
+          "tipo": "militia",
+          "fsm": "marchando",
+          "anda": true,
+          "rumo": 1,
+          "tela": 1
+        },
+        {
+          "id": "u29",
+          "tipo": "bowman",
+          "fsm": "marchando",
+          "anda": true,
+          "rumo": 1,
+          "tela": 1
+        },
+        {
+          "id": "u30",
+          "tipo": "militia",
+          "fsm": "marchando",
+          "anda": true,
+          "rumo": 2,
+          "tela": 2
+        },
+        {
+          "id": "u31",
+          "tipo": "bowman",
+          "fsm": "marchando",
+          "anda": true,
+          "rumo": 1,
+          "tela": 1
+        },
+        {
+          "id": "u32",
+          "tipo": "militia",
+          "fsm": "marchando",
+          "anda": true,
+          "rumo": 2,
+          "tela": 2
+        },
+        {
+          "id": "u33",
+          "tipo": "bowman",
+          "fsm": "marchando",
+          "anda": true,
+          "rumo": 3,
+          "tela": 3
+        },
+        {
+          "id": "u34",
+          "tipo": "militia",
+          "fsm": "marchando",
+          "anda": true,
+          "rumo": 2,
+          "tela": 2
+        },
+        {
+          "id": "u35",
+          "tipo": "bowman",
+          "fsm": "marchando",
+          "anda": true,
+          "rumo": 1,
+          "tela": 1
+        },
+        {
+          "id": "u36",
+          "tipo": "knight",
+          "fsm": "ocioso",
+          "anda": false,
+          "rumo": 2,
+          "tela": 2
+        }
+      ],
+      "sha256": "41c0c1ad8b5afa9333a14f6ff2c00f0a30782bf31c91c17b62be770d6a287773"
+    },
+    {
+      "arquivo": "tropa-em-marcha-44px.jpg",
+      "tick": 720,
+      "lido": [
+        {
+          "id": "u24",
+          "tipo": "militia",
+          "fsm": "marchando",
+          "anda": false,
+          "rumo": 2,
+          "tela": 2
+        },
+        {
+          "id": "u25",
+          "tipo": "bowman",
+          "fsm": "marchando",
+          "anda": true,
+          "rumo": 1,
+          "tela": 1
+        },
+        {
+          "id": "u26",
+          "tipo": "militia",
+          "fsm": "marchando",
+          "anda": true,
+          "rumo": 1,
+          "tela": 1
+        },
+        {
+          "id": "u27",
+          "tipo": "bowman",
+          "fsm": "marchando",
+          "anda": true,
+          "rumo": 2,
+          "tela": 2
+        },
+        {
+          "id": "u28",
+          "tipo": "militia",
+          "fsm": "marchando",
+          "anda": true,
+          "rumo": 1,
+          "tela": 1
+        },
+        {
+          "id": "u29",
+          "tipo": "bowman",
+          "fsm": "marchando",
+          "anda": true,
+          "rumo": 1,
+          "tela": 1
+        },
+        {
+          "id": "u30",
+          "tipo": "militia",
+          "fsm": "marchando",
+          "anda": true,
+          "rumo": 2,
+          "tela": 2
+        },
+        {
+          "id": "u31",
+          "tipo": "bowman",
+          "fsm": "marchando",
+          "anda": true,
+          "rumo": 1,
+          "tela": 1
+        },
+        {
+          "id": "u32",
+          "tipo": "militia",
+          "fsm": "marchando",
+          "anda": true,
+          "rumo": 2,
+          "tela": 2
+        },
+        {
+          "id": "u33",
+          "tipo": "bowman",
+          "fsm": "marchando",
+          "anda": true,
+          "rumo": 3,
+          "tela": 3
+        },
+        {
+          "id": "u34",
+          "tipo": "militia",
+          "fsm": "marchando",
+          "anda": true,
+          "rumo": 2,
+          "tela": 2
+        },
+        {
+          "id": "u35",
+          "tipo": "bowman",
+          "fsm": "marchando",
+          "anda": true,
+          "rumo": 1,
+          "tela": 1
+        },
+        {
+          "id": "u36",
+          "tipo": "knight",
+          "fsm": "ocioso",
+          "anda": false,
+          "rumo": 2,
+          "tela": 2
+        }
+      ],
+      "sha256": "d3df80f62cb757574cead672f4ff36c17ee8ed90ed744016af8ca3a97e28c78a"
+    },
+    {
+      "arquivo": "tropa-formada-leste-80px.jpg",
+      "tick": 907,
+      "lido": [
+        {
+          "id": "u24",
+          "tipo": "militia",
+          "fsm": "ocioso",
+          "anda": false,
+          "rumo": 2,
+          "tela": 2
+        },
+        {
+          "id": "u25",
+          "tipo": "bowman",
+          "fsm": "ocioso",
+          "anda": false,
+          "rumo": 2,
+          "tela": 2
+        },
+        {
+          "id": "u26",
+          "tipo": "militia",
+          "fsm": "ocioso",
+          "anda": false,
+          "rumo": 2,
+          "tela": 2
+        },
+        {
+          "id": "u27",
+          "tipo": "bowman",
+          "fsm": "ocioso",
+          "anda": false,
+          "rumo": 2,
+          "tela": 2
+        },
+        {
+          "id": "u28",
+          "tipo": "militia",
+          "fsm": "ocioso",
+          "anda": false,
+          "rumo": 2,
+          "tela": 2
+        },
+        {
+          "id": "u29",
+          "tipo": "bowman",
+          "fsm": "ocioso",
+          "anda": false,
+          "rumo": 2,
+          "tela": 2
+        },
+        {
+          "id": "u30",
+          "tipo": "militia",
+          "fsm": "ocioso",
+          "anda": false,
+          "rumo": 2,
+          "tela": 2
+        },
+        {
+          "id": "u31",
+          "tipo": "bowman",
+          "fsm": "ocioso",
+          "anda": false,
+          "rumo": 2,
+          "tela": 2
+        },
+        {
+          "id": "u32",
+          "tipo": "militia",
+          "fsm": "ocioso",
+          "anda": false,
+          "rumo": 2,
+          "tela": 2
+        },
+        {
+          "id": "u33",
+          "tipo": "bowman",
+          "fsm": "ocioso",
+          "anda": false,
+          "rumo": 2,
+          "tela": 2
+        },
+        {
+          "id": "u34",
+          "tipo": "militia",
+          "fsm": "ocioso",
+          "anda": false,
+          "rumo": 2,
+          "tela": 2
+        },
+        {
+          "id": "u35",
+          "tipo": "bowman",
+          "fsm": "ocioso",
+          "anda": false,
+          "rumo": 2,
+          "tela": 2
+        },
+        {
+          "id": "u36",
+          "tipo": "knight",
+          "fsm": "ocioso",
+          "anda": false,
+          "rumo": 2,
+          "tela": 2
+        }
+      ],
+      "sha256": "ff0e34f3c4db234e8a366110a1e54bc2bad5552fa04937a6995be26dbcd9446b"
+    },
+    {
+      "arquivo": "tropa-formada-leste-44px.jpg",
+      "tick": 907,
+      "lido": [
+        {
+          "id": "u24",
+          "tipo": "militia",
+          "fsm": "ocioso",
+          "anda": false,
+          "rumo": 2,
+          "tela": 2
+        },
+        {
+          "id": "u25",
+          "tipo": "bowman",
+          "fsm": "ocioso",
+          "anda": false,
+          "rumo": 2,
+          "tela": 2
+        },
+        {
+          "id": "u26",
+          "tipo": "militia",
+          "fsm": "ocioso",
+          "anda": false,
+          "rumo": 2,
+          "tela": 2
+        },
+        {
+          "id": "u27",
+          "tipo": "bowman",
+          "fsm": "ocioso",
+          "anda": false,
+          "rumo": 2,
+          "tela": 2
+        },
+        {
+          "id": "u28",
+          "tipo": "militia",
+          "fsm": "ocioso",
+          "anda": false,
+          "rumo": 2,
+          "tela": 2
+        },
+        {
+          "id": "u29",
+          "tipo": "bowman",
+          "fsm": "ocioso",
+          "anda": false,
+          "rumo": 2,
+          "tela": 2
+        },
+        {
+          "id": "u30",
+          "tipo": "militia",
+          "fsm": "ocioso",
+          "anda": false,
+          "rumo": 2,
+          "tela": 2
+        },
+        {
+          "id": "u31",
+          "tipo": "bowman",
+          "fsm": "ocioso",
+          "anda": false,
+          "rumo": 2,
+          "tela": 2
+        },
+        {
+          "id": "u32",
+          "tipo": "militia",
+          "fsm": "ocioso",
+          "anda": false,
+          "rumo": 2,
+          "tela": 2
+        },
+        {
+          "id": "u33",
+          "tipo": "bowman",
+          "fsm": "ocioso",
+          "anda": false,
+          "rumo": 2,
+          "tela": 2
+        },
+        {
+          "id": "u34",
+          "tipo": "militia",
+          "fsm": "ocioso",
+          "anda": false,
+          "rumo": 2,
+          "tela": 2
+        },
+        {
+          "id": "u35",
+          "tipo": "bowman",
+          "fsm": "ocioso",
+          "anda": false,
+          "rumo": 2,
+          "tela": 2
+        },
+        {
+          "id": "u36",
+          "tipo": "knight",
+          "fsm": "ocioso",
+          "anda": false,
+          "rumo": 2,
+          "tela": 2
+        }
+      ],
+      "sha256": "de9f259aa474b480bd33ea4ce26ba60e055e3eec655ef230b082aed8e7172a89"
+    },
+    {
+      "arquivo": "tropa-formada-leste-22px.jpg",
+      "tick": 907,
+      "lido": [
+        {
+          "id": "u24",
+          "tipo": "militia",
+          "fsm": "ocioso",
+          "anda": false,
+          "rumo": 2,
+          "tela": 2
+        },
+        {
+          "id": "u25",
+          "tipo": "bowman",
+          "fsm": "ocioso",
+          "anda": false,
+          "rumo": 2,
+          "tela": 2
+        },
+        {
+          "id": "u26",
+          "tipo": "militia",
+          "fsm": "ocioso",
+          "anda": false,
+          "rumo": 2,
+          "tela": 2
+        },
+        {
+          "id": "u27",
+          "tipo": "bowman",
+          "fsm": "ocioso",
+          "anda": false,
+          "rumo": 2,
+          "tela": 2
+        },
+        {
+          "id": "u28",
+          "tipo": "militia",
+          "fsm": "ocioso",
+          "anda": false,
+          "rumo": 2,
+          "tela": 2
+        },
+        {
+          "id": "u29",
+          "tipo": "bowman",
+          "fsm": "ocioso",
+          "anda": false,
+          "rumo": 2,
+          "tela": 2
+        },
+        {
+          "id": "u30",
+          "tipo": "militia",
+          "fsm": "ocioso",
+          "anda": false,
+          "rumo": 2,
+          "tela": 2
+        },
+        {
+          "id": "u31",
+          "tipo": "bowman",
+          "fsm": "ocioso",
+          "anda": false,
+          "rumo": 2,
+          "tela": 2
+        },
+        {
+          "id": "u32",
+          "tipo": "militia",
+          "fsm": "ocioso",
+          "anda": false,
+          "rumo": 2,
+          "tela": 2
+        },
+        {
+          "id": "u33",
+          "tipo": "bowman",
+          "fsm": "ocioso",
+          "anda": false,
+          "rumo": 2,
+          "tela": 2
+        },
+        {
+          "id": "u34",
+          "tipo": "militia",
+          "fsm": "ocioso",
+          "anda": false,
+          "rumo": 2,
+          "tela": 2
+        },
+        {
+          "id": "u35",
+          "tipo": "bowman",
+          "fsm": "ocioso",
+          "anda": false,
+          "rumo": 2,
+          "tela": 2
+        },
+        {
+          "id": "u36",
+          "tipo": "knight",
+          "fsm": "ocioso",
+          "anda": false,
+          "rumo": 2,
+          "tela": 2
+        }
+      ],
+      "sha256": "c383cb31441ab3d193104d1b68bc5a6d8673daf6ce87f71fec5eadcd1e16fb4b"
+    }
+  ],
+  "erros": [],
+  "falhas": []
+}

@@ -1251,6 +1251,960 @@
         }
       ],
       "provas": []
+    },
+    {
+      "caso": "b3-doze-vistas-da-vila",
+      "comando": "",
+      "saida": 0,
+      "commit": "103b8ea054df728448b64c3720685706f8973fbf",
+      "quando": "2026-12-23T00:48:50.797Z",
+      "segundos": 2,
+      "hashDasEntradas": "12523fc11bbb65fc6675cfcdab5e3dcc33b59335e2025f7bb3d7e9c950b2756e",
+      "testes": [
+        {
+          "arquivo": "tests/sertao/K-ARTE-RECORTE-RODADAS.test.ts",
+          "passaram": 5,
+          "falharam": 0,
+          "pulados": 0
+        }
+      ],
+      "provas": [
+        {
+          "id": "vila-seca-80",
+          "caminho": "docs/propostas/evidencias/b3-doze-vistas-da-vila/seca-80px-cor.jpg",
+          "sha256": "9a569a414252cdf6e7bd7d8cc26ef688f620be6c7f1e1dd723d3437ac202b596",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 80,
+              "centro": [
+                36.5,
+                34.5
+              ]
+            },
+            "lado": 0,
+            "semente": 1,
+            "tick": 250,
+            "hash": "1954f67f230c4c65",
+            "clima": "seca",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "leitura": "cor"
+          }
+        },
+        {
+          "id": "vila-seca-44",
+          "caminho": "docs/propostas/evidencias/b3-doze-vistas-da-vila/seca-44px-cor.jpg",
+          "sha256": "fd2347b658c72e4101d456039c3bba223115dd8325889368cc7b287ea09cc6c5",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 44,
+              "centro": [
+                38.5,
+                35.5
+              ]
+            },
+            "lado": 0,
+            "semente": 1,
+            "tick": 250,
+            "hash": "1954f67f230c4c65",
+            "clima": "seca",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "leitura": "cor"
+          }
+        },
+        {
+          "id": "vila-seca-22",
+          "caminho": "docs/propostas/evidencias/b3-doze-vistas-da-vila/seca-22px-cor.jpg",
+          "sha256": "e5168b3d75fa9a8a15f158af0c5c5516c6c7a07974adc3e630ef8cc3bb0c398a",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 22,
+              "centro": [
+                40.5,
+                36.5
+              ]
+            },
+            "lado": 0,
+            "semente": 1,
+            "tick": 250,
+            "hash": "1954f67f230c4c65",
+            "clima": "seca",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "leitura": "cor"
+          }
+        },
+        {
+          "id": "vila-chuva-80",
+          "caminho": "docs/propostas/evidencias/b3-doze-vistas-da-vila/chuva-80px-cor.jpg",
+          "sha256": "4a7af39c0bf1eb0f7f141edba6ddc058c9d3cd16d72740406ebf0ccc11038637",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 80,
+              "centro": [
+                36.5,
+                34.5
+              ]
+            },
+            "lado": 0,
+            "semente": 1,
+            "tick": 250,
+            "hash": "1954f67f230c4c65",
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "leitura": "cor"
+          }
+        },
+        {
+          "id": "vila-chuva-44",
+          "caminho": "docs/propostas/evidencias/b3-doze-vistas-da-vila/chuva-44px-cor.jpg",
+          "sha256": "9a963e7f175069843d1fc447f21592c2ce81f01f07e84d664fefb4c132f6362c",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 44,
+              "centro": [
+                38.5,
+                35.5
+              ]
+            },
+            "lado": 0,
+            "semente": 1,
+            "tick": 250,
+            "hash": "1954f67f230c4c65",
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "leitura": "cor"
+          }
+        },
+        {
+          "id": "vila-chuva-22",
+          "caminho": "docs/propostas/evidencias/b3-doze-vistas-da-vila/chuva-22px-cor.jpg",
+          "sha256": "f0cae58d45b2ba8cdad00091f79bd898eca34672f5b0a9256726cbfd194fb64c",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 22,
+              "centro": [
+                40.5,
+                36.5
+              ]
+            },
+            "lado": 0,
+            "semente": 1,
+            "tick": 250,
+            "hash": "1954f67f230c4c65",
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "leitura": "cor"
+          }
+        }
+      ]
+    },
+    {
+      "caso": "b3-duas-rodadas-comparadas",
+      "comando": "",
+      "saida": 0,
+      "commit": "103b8ea054df728448b64c3720685706f8973fbf",
+      "quando": "2026-12-23T00:48:53.660Z",
+      "segundos": 2,
+      "hashDasEntradas": "12523fc11bbb65fc6675cfcdab5e3dcc33b59335e2025f7bb3d7e9c950b2756e",
+      "testes": [
+        {
+          "arquivo": "tests/sertao/K-ARTE-RECORTE-RODADAS.test.ts",
+          "passaram": 5,
+          "falharam": 0,
+          "pulados": 0
+        }
+      ],
+      "provas": [
+        {
+          "id": "luta-seca-80",
+          "caminho": "docs/propostas/evidencias/b3-duas-rodadas-comparadas/seca-80px-cor.jpg",
+          "sha256": "86c3383b330591cebab742b6ea029373a089f0c4c17076389f5459a840498e5c",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 80,
+              "centro": [
+                54.5,
+                43.5
+              ]
+            },
+            "lado": 0,
+            "semente": 5,
+            "tick": 187,
+            "hash": "cd282b59b2293a0f",
+            "clima": "seca",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "leitura": "cor"
+          }
+        },
+        {
+          "id": "luta-seca-44",
+          "caminho": "docs/propostas/evidencias/b3-duas-rodadas-comparadas/seca-44px-cor.jpg",
+          "sha256": "f6118356da4fb9ca2d550e51ed817bd27458066687d6531509426c0c06277331",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 44,
+              "centro": [
+                52.5,
+                42.5
+              ]
+            },
+            "lado": 0,
+            "semente": 5,
+            "tick": 187,
+            "hash": "cd282b59b2293a0f",
+            "clima": "seca",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "leitura": "cor"
+          }
+        },
+        {
+          "id": "luta-seca-22",
+          "caminho": "docs/propostas/evidencias/b3-duas-rodadas-comparadas/seca-22px-cor.jpg",
+          "sha256": "29a3a0763d030b5ffbd2cfd4aad7acee980930e4e1fa38973571fb1602cc5054",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 22,
+              "centro": [
+                48.5,
+                40.5
+              ]
+            },
+            "lado": 0,
+            "semente": 5,
+            "tick": 187,
+            "hash": "cd282b59b2293a0f",
+            "clima": "seca",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "leitura": "cor"
+          }
+        },
+        {
+          "id": "luta-chuva-80",
+          "caminho": "docs/propostas/evidencias/b3-duas-rodadas-comparadas/chuva-80px-cor.jpg",
+          "sha256": "8e6116b1e108f1f18a0341050a95040c377e751f35dce07c3dbf9348cb30a9d5",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 80,
+              "centro": [
+                54.5,
+                43.5
+              ]
+            },
+            "lado": 0,
+            "semente": 5,
+            "tick": 187,
+            "hash": "cd282b59b2293a0f",
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "leitura": "cor"
+          }
+        },
+        {
+          "id": "luta-chuva-44",
+          "caminho": "docs/propostas/evidencias/b3-duas-rodadas-comparadas/chuva-44px-cor.jpg",
+          "sha256": "d04fde3a4523ed0c5002e71f3f38cd89a57c4627fe7709603c56c2a65a9901b8",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 44,
+              "centro": [
+                52.5,
+                42.5
+              ]
+            },
+            "lado": 0,
+            "semente": 5,
+            "tick": 187,
+            "hash": "cd282b59b2293a0f",
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "leitura": "cor"
+          }
+        },
+        {
+          "id": "luta-chuva-22",
+          "caminho": "docs/propostas/evidencias/b3-duas-rodadas-comparadas/chuva-22px-cor.jpg",
+          "sha256": "ed4e54a401a7f00fb425323331e1d02695096b14703930d959e555b71874b400",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 22,
+              "centro": [
+                48.5,
+                40.5
+              ]
+            },
+            "lado": 0,
+            "semente": 5,
+            "tick": 187,
+            "hash": "cd282b59b2293a0f",
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "leitura": "cor"
+          }
+        }
+      ]
+    },
+    {
+      "caso": "b3-resposta-aos-controles",
+      "comando": "node tools/trava-de-testes.js node tools/sertao/resposta.mjs --saida test-output/recorte-resposta",
+      "saida": 0,
+      "commit": "103b8ea054df728448b64c3720685706f8973fbf",
+      "quando": "2026-12-23T00:48:56.225Z",
+      "segundos": 38,
+      "hashDasEntradas": "e96b44db0922a3013225ac9e05a3d9f89d291c0d8b3ca2149dad5c0f13f0e42d",
+      "testes": [
+        {
+          "arquivo": "tests/F11a-laco.test.ts",
+          "passaram": 52,
+          "falharam": 0,
+          "pulados": 0
+        },
+        {
+          "arquivo": "tests/sertao/K-TELA-RESPOSTA-AOS-CONTROLES.test.ts",
+          "passaram": 8,
+          "falharam": 0,
+          "pulados": 0
+        }
+      ],
+      "provas": [
+        {
+          "id": "gestos",
+          "caminho": "docs/propostas/evidencias/b3-resposta-aos-controles/resposta.json",
+          "sha256": "a954ef4ade061d37a62f0687a81669f3e0135106da26ac3feb4cad1b3cb345f8"
+        }
+      ]
+    },
+    {
+      "caso": "b3-sem-texto",
+      "comando": "node tools/trava-de-testes.js node tools/sertao/sem-texto.mjs --saida test-output/recorte-sem-texto",
+      "saida": 0,
+      "commit": "103b8ea054df728448b64c3720685706f8973fbf",
+      "quando": "2026-12-23T00:49:34.637Z",
+      "segundos": 34,
+      "hashDasEntradas": "e4413a3c2db8af881af8f541703ee2c51a0ecc57aacad9f04c44e7035279e513",
+      "testes": [
+        {
+          "arquivo": "tests/sertao/K-ARTE-RECORTE-SEM-TEXTO.test.ts",
+          "passaram": 3,
+          "falharam": 0,
+          "pulados": 0
+        }
+      ],
+      "provas": [
+        {
+          "id": "capturas",
+          "caminho": "docs/propostas/evidencias/b3-sem-texto/sem-texto.json",
+          "sha256": "1f4a1c3f2862266c7e77bc921cb87f6d5fa4438ed415b9ebce4358c215017841"
+        },
+        {
+          "id": "padaria-parada",
+          "caminho": "docs/propostas/evidencias/b3-sem-texto/padaria-parada-44px.jpg",
+          "sha256": "979b28cc61656e09bd2e3be3504b808a871501e61b7fd13f9502903001d73dc4",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 44,
+              "centro": [
+                36.5,
+                32.5
+              ]
+            },
+            "lado": 0,
+            "semente": 1,
+            "tick": 679,
+            "hash": "a02dce1b992f3828",
+            "clima": "seca",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "textoVisivel": false,
+            "lido": {
+              "placa": "falta:flour",
+              "causa": "sem-insumo",
+              "falta": "flour",
+              "anda": false,
+              "fubaNaEntrada": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "caso": "b3-percursos-na-tela",
+      "comando": "npm run shot -- K-ARTE-PILOTO-PERCURSOS",
+      "saida": 0,
+      "commit": "103b8ea054df728448b64c3720685706f8973fbf",
+      "quando": "2026-12-23T00:50:09.222Z",
+      "segundos": 639,
+      "hashDasEntradas": "a8cd38f03d764989309bcfc48954c7a2e434dd508f9544eab4eb20994bc44cee",
+      "testes": [
+        {
+          "arquivo": "tests/K-COMBATE-BANDO-NA-MAO.test.ts",
+          "passaram": 8,
+          "falharam": 0,
+          "pulados": 0
+        },
+        {
+          "arquivo": "tests/sertao/K-ARTE-PILOTO-LEITURA.test.ts",
+          "passaram": 9,
+          "falharam": 0,
+          "pulados": 0
+        },
+        {
+          "arquivo": "tests/sertao/K-ARTE-RECORTE-SEM-TEXTO.test.ts",
+          "passaram": 3,
+          "falharam": 0,
+          "pulados": 0
+        },
+        {
+          "arquivo": "tests/sertao/K-ARTE-RECORTE-VILA-QUE-ANDA.test.ts",
+          "passaram": 5,
+          "falharam": 0,
+          "pulados": 0
+        }
+      ],
+      "provas": [
+        {
+          "id": "obra",
+          "caminho": "docs/propostas/evidencias/b3-percursos-na-tela/K-ARTE-PILOTO-PERCURSOS.json",
+          "sha256": "43741c51a258b3e0f3cbb45232f4163b78cbeaa10203d4c7d9712dc3a185b653"
+        },
+        {
+          "id": "pao",
+          "caminho": "docs/propostas/evidencias/b3-percursos-na-tela/K-ARTE-PILOTO-PERCURSOS.json",
+          "sha256": "43741c51a258b3e0f3cbb45232f4163b78cbeaa10203d4c7d9712dc3a185b653"
+        },
+        {
+          "id": "tropa",
+          "caminho": "docs/propostas/evidencias/b3-percursos-na-tela/K-ARTE-PILOTO-PERCURSOS.json",
+          "sha256": "43741c51a258b3e0f3cbb45232f4163b78cbeaa10203d4c7d9712dc3a185b653"
+        }
+      ]
+    },
+    {
+      "caso": "b3-percurso-tropa-depois-da-batalha",
+      "comando": "npm run shot -- K-COMBATE-BANDO-NA-TELA",
+      "saida": 1,
+      "commit": "103b8ea054df728448b64c3720685706f8973fbf",
+      "quando": "2026-12-23T01:00:48.412Z",
+      "segundos": 456,
+      "hashDasEntradas": "d34df74f2757fb38837e089e386ba43e8ae1dfe22358b7e1c6bb014336903e46",
+      "testes": [],
+      "provas": []
+    },
+    {
+      "caso": "b3-doze-vistas-da-vila",
+      "comando": "",
+      "saida": 0,
+      "commit": "cce3b6f36905a4381504b70fe58ecf9c12e979ca",
+      "quando": "2026-12-23T01:22:50.445Z",
+      "segundos": 2,
+      "hashDasEntradas": "39e0ec1504d668f4b3a4c076b551b546d624dfcf01c1b2d5e76efd6a57b6eac3",
+      "testes": [
+        {
+          "arquivo": "tests/sertao/K-ARTE-RECORTE-RODADAS.test.ts",
+          "passaram": 5,
+          "falharam": 0,
+          "pulados": 0
+        }
+      ],
+      "provas": [
+        {
+          "id": "vila-seca-80",
+          "caminho": "docs/propostas/evidencias/b3-doze-vistas-da-vila/seca-80px-cor.jpg",
+          "sha256": "9a569a414252cdf6e7bd7d8cc26ef688f620be6c7f1e1dd723d3437ac202b596",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 80,
+              "centro": [
+                36.5,
+                34.5
+              ]
+            },
+            "lado": 0,
+            "semente": 1,
+            "tick": 250,
+            "hash": "1954f67f230c4c65",
+            "clima": "seca",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "leitura": "cor"
+          }
+        },
+        {
+          "id": "vila-seca-44",
+          "caminho": "docs/propostas/evidencias/b3-doze-vistas-da-vila/seca-44px-cor.jpg",
+          "sha256": "fd2347b658c72e4101d456039c3bba223115dd8325889368cc7b287ea09cc6c5",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 44,
+              "centro": [
+                38.5,
+                35.5
+              ]
+            },
+            "lado": 0,
+            "semente": 1,
+            "tick": 250,
+            "hash": "1954f67f230c4c65",
+            "clima": "seca",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "leitura": "cor"
+          }
+        },
+        {
+          "id": "vila-seca-22",
+          "caminho": "docs/propostas/evidencias/b3-doze-vistas-da-vila/seca-22px-cor.jpg",
+          "sha256": "e5168b3d75fa9a8a15f158af0c5c5516c6c7a07974adc3e630ef8cc3bb0c398a",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 22,
+              "centro": [
+                40.5,
+                36.5
+              ]
+            },
+            "lado": 0,
+            "semente": 1,
+            "tick": 250,
+            "hash": "1954f67f230c4c65",
+            "clima": "seca",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "leitura": "cor"
+          }
+        },
+        {
+          "id": "vila-chuva-80",
+          "caminho": "docs/propostas/evidencias/b3-doze-vistas-da-vila/chuva-80px-cor.jpg",
+          "sha256": "4a7af39c0bf1eb0f7f141edba6ddc058c9d3cd16d72740406ebf0ccc11038637",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 80,
+              "centro": [
+                36.5,
+                34.5
+              ]
+            },
+            "lado": 0,
+            "semente": 1,
+            "tick": 250,
+            "hash": "1954f67f230c4c65",
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "leitura": "cor"
+          }
+        },
+        {
+          "id": "vila-chuva-44",
+          "caminho": "docs/propostas/evidencias/b3-doze-vistas-da-vila/chuva-44px-cor.jpg",
+          "sha256": "9a963e7f175069843d1fc447f21592c2ce81f01f07e84d664fefb4c132f6362c",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 44,
+              "centro": [
+                38.5,
+                35.5
+              ]
+            },
+            "lado": 0,
+            "semente": 1,
+            "tick": 250,
+            "hash": "1954f67f230c4c65",
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "leitura": "cor"
+          }
+        },
+        {
+          "id": "vila-chuva-22",
+          "caminho": "docs/propostas/evidencias/b3-doze-vistas-da-vila/chuva-22px-cor.jpg",
+          "sha256": "f0cae58d45b2ba8cdad00091f79bd898eca34672f5b0a9256726cbfd194fb64c",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 22,
+              "centro": [
+                40.5,
+                36.5
+              ]
+            },
+            "lado": 0,
+            "semente": 1,
+            "tick": 250,
+            "hash": "1954f67f230c4c65",
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "leitura": "cor"
+          }
+        }
+      ]
+    },
+    {
+      "caso": "b3-duas-rodadas-comparadas",
+      "comando": "",
+      "saida": 0,
+      "commit": "cce3b6f36905a4381504b70fe58ecf9c12e979ca",
+      "quando": "2026-12-23T01:22:53.603Z",
+      "segundos": 2,
+      "hashDasEntradas": "39e0ec1504d668f4b3a4c076b551b546d624dfcf01c1b2d5e76efd6a57b6eac3",
+      "testes": [
+        {
+          "arquivo": "tests/sertao/K-ARTE-RECORTE-RODADAS.test.ts",
+          "passaram": 5,
+          "falharam": 0,
+          "pulados": 0
+        }
+      ],
+      "provas": [
+        {
+          "id": "luta-seca-80",
+          "caminho": "docs/propostas/evidencias/b3-duas-rodadas-comparadas/seca-80px-cor.jpg",
+          "sha256": "86c3383b330591cebab742b6ea029373a089f0c4c17076389f5459a840498e5c",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 80,
+              "centro": [
+                54.5,
+                43.5
+              ]
+            },
+            "lado": 0,
+            "semente": 5,
+            "tick": 187,
+            "hash": "cd282b59b2293a0f",
+            "clima": "seca",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "leitura": "cor"
+          }
+        },
+        {
+          "id": "luta-seca-44",
+          "caminho": "docs/propostas/evidencias/b3-duas-rodadas-comparadas/seca-44px-cor.jpg",
+          "sha256": "f6118356da4fb9ca2d550e51ed817bd27458066687d6531509426c0c06277331",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 44,
+              "centro": [
+                52.5,
+                42.5
+              ]
+            },
+            "lado": 0,
+            "semente": 5,
+            "tick": 187,
+            "hash": "cd282b59b2293a0f",
+            "clima": "seca",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "leitura": "cor"
+          }
+        },
+        {
+          "id": "luta-seca-22",
+          "caminho": "docs/propostas/evidencias/b3-duas-rodadas-comparadas/seca-22px-cor.jpg",
+          "sha256": "29a3a0763d030b5ffbd2cfd4aad7acee980930e4e1fa38973571fb1602cc5054",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 22,
+              "centro": [
+                48.5,
+                40.5
+              ]
+            },
+            "lado": 0,
+            "semente": 5,
+            "tick": 187,
+            "hash": "cd282b59b2293a0f",
+            "clima": "seca",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "leitura": "cor"
+          }
+        },
+        {
+          "id": "luta-chuva-80",
+          "caminho": "docs/propostas/evidencias/b3-duas-rodadas-comparadas/chuva-80px-cor.jpg",
+          "sha256": "8e6116b1e108f1f18a0341050a95040c377e751f35dce07c3dbf9348cb30a9d5",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 80,
+              "centro": [
+                54.5,
+                43.5
+              ]
+            },
+            "lado": 0,
+            "semente": 5,
+            "tick": 187,
+            "hash": "cd282b59b2293a0f",
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "leitura": "cor"
+          }
+        },
+        {
+          "id": "luta-chuva-44",
+          "caminho": "docs/propostas/evidencias/b3-duas-rodadas-comparadas/chuva-44px-cor.jpg",
+          "sha256": "d04fde3a4523ed0c5002e71f3f38cd89a57c4627fe7709603c56c2a65a9901b8",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 44,
+              "centro": [
+                52.5,
+                42.5
+              ]
+            },
+            "lado": 0,
+            "semente": 5,
+            "tick": 187,
+            "hash": "cd282b59b2293a0f",
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "leitura": "cor"
+          }
+        },
+        {
+          "id": "luta-chuva-22",
+          "caminho": "docs/propostas/evidencias/b3-duas-rodadas-comparadas/chuva-22px-cor.jpg",
+          "sha256": "ed4e54a401a7f00fb425323331e1d02695096b14703930d959e555b71874b400",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 22,
+              "centro": [
+                48.5,
+                40.5
+              ]
+            },
+            "lado": 0,
+            "semente": 5,
+            "tick": 187,
+            "hash": "cd282b59b2293a0f",
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "leitura": "cor"
+          }
+        }
+      ]
+    },
+    {
+      "caso": "b3-resposta-aos-controles",
+      "comando": "node tools/trava-de-testes.js node tools/sertao/resposta.mjs --saida test-output/recorte-resposta",
+      "saida": 0,
+      "commit": "cce3b6f36905a4381504b70fe58ecf9c12e979ca",
+      "quando": "2026-12-23T01:22:57.001Z",
+      "segundos": 41,
+      "hashDasEntradas": "0c2af51e32984cfc830fea5932a58ae6bbd5dbe75adbaa1ea8beaac98055d952",
+      "testes": [
+        {
+          "arquivo": "tests/F11a-laco.test.ts",
+          "passaram": 52,
+          "falharam": 0,
+          "pulados": 0
+        },
+        {
+          "arquivo": "tests/sertao/K-TELA-RESPOSTA-AOS-CONTROLES.test.ts",
+          "passaram": 8,
+          "falharam": 0,
+          "pulados": 0
+        }
+      ],
+      "provas": [
+        {
+          "id": "gestos",
+          "caminho": "docs/propostas/evidencias/b3-resposta-aos-controles/resposta.json",
+          "sha256": "51f9139cabea955abe44c5cf4ce8125c90ccf335ad05c9ab41e5aa662f7c0670"
+        }
+      ]
+    },
+    {
+      "caso": "b3-sem-texto",
+      "comando": "node tools/trava-de-testes.js node tools/sertao/sem-texto.mjs --saida test-output/recorte-sem-texto",
+      "saida": 0,
+      "commit": "cce3b6f36905a4381504b70fe58ecf9c12e979ca",
+      "quando": "2026-12-23T01:23:38.611Z",
+      "segundos": 39,
+      "hashDasEntradas": "1a1b7ad08a5f550544207e83052dbe100f74395f56cfd83e92e329a152c24858",
+      "testes": [
+        {
+          "arquivo": "tests/sertao/K-ARTE-RECORTE-SEM-TEXTO.test.ts",
+          "passaram": 3,
+          "falharam": 0,
+          "pulados": 0
+        }
+      ],
+      "provas": [
+        {
+          "id": "capturas",
+          "caminho": "docs/propostas/evidencias/b3-sem-texto/sem-texto.json",
+          "sha256": "d37871f99af924b9adfff2582bec43b19dff259d128460a9948fa089dbf08eae"
+        },
+        {
+          "id": "padaria-parada",
+          "caminho": "docs/propostas/evidencias/b3-sem-texto/padaria-parada-44px.jpg",
+          "sha256": "ae8efce11c4e8f7b41ddd2425def26f16ff642e7cc09a710af0f3278b9b90147",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 44,
+              "centro": [
+                36.5,
+                32.5
+              ]
+            },
+            "lado": 0,
+            "semente": 1,
+            "tick": 679,
+            "hash": "a02dce1b992f3828",
+            "clima": "seca",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "textoVisivel": false,
+            "lido": {
+              "placa": "falta:flour",
+              "causa": "sem-insumo",
+              "falta": "flour",
+              "anda": false,
+              "fubaNaEntrada": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "caso": "b3-percursos-na-tela",
+      "comando": "npm run shot -- K-ARTE-PILOTO-PERCURSOS",
+      "saida": 0,
+      "commit": "cce3b6f36905a4381504b70fe58ecf9c12e979ca",
+      "quando": "2026-12-23T01:24:18.303Z",
+      "segundos": 545,
+      "hashDasEntradas": "94a31fc4cf91a7342d5249588c9fe3e695f8e3245331f654f04b3cedd4e3211d",
+      "testes": [
+        {
+          "arquivo": "tests/K-COMBATE-BANDO-NA-MAO.test.ts",
+          "passaram": 8,
+          "falharam": 0,
+          "pulados": 0
+        },
+        {
+          "arquivo": "tests/sertao/K-ARTE-PILOTO-LEITURA.test.ts",
+          "passaram": 9,
+          "falharam": 0,
+          "pulados": 0
+        },
+        {
+          "arquivo": "tests/sertao/K-ARTE-RECORTE-SEM-TEXTO.test.ts",
+          "passaram": 3,
+          "falharam": 0,
+          "pulados": 0
+        },
+        {
+          "arquivo": "tests/sertao/K-ARTE-RECORTE-VILA-QUE-ANDA.test.ts",
+          "passaram": 5,
+          "falharam": 0,
+          "pulados": 0
+        }
+      ],
+      "provas": [
+        {
+          "id": "obra",
+          "caminho": "docs/propostas/evidencias/b3-percursos-na-tela/K-ARTE-PILOTO-PERCURSOS.json",
+          "sha256": "01c48898f37c3c71c977bfecd71260508bab0ec70a9574483904d206ecdd6f0e"
+        },
+        {
+          "id": "pao",
+          "caminho": "docs/propostas/evidencias/b3-percursos-na-tela/K-ARTE-PILOTO-PERCURSOS.json",
+          "sha256": "01c48898f37c3c71c977bfecd71260508bab0ec70a9574483904d206ecdd6f0e"
+        },
+        {
+          "id": "tropa",
+          "caminho": "docs/propostas/evidencias/b3-percursos-na-tela/K-ARTE-PILOTO-PERCURSOS.json",
+          "sha256": "01c48898f37c3c71c977bfecd71260508bab0ec70a9574483904d206ecdd6f0e"
+        }
+      ]
+    },
+    {
+      "caso": "b3-percurso-tropa-depois-da-batalha",
+      "comando": "npm run shot -- K-COMBATE-BANDO-NA-TELA",
+      "saida": 0,
+      "commit": "cce3b6f36905a4381504b70fe58ecf9c12e979ca",
+      "quando": "2026-12-23T01:33:24.279Z",
+      "segundos": 352,
+      "hashDasEntradas": "4674b06e2ff155e9d8c9c89d7f8769a4a1c4c3e6ff2c0762cf6bfa64d0e22b5a",
+      "testes": [],
+      "provas": [
+        {
+          "id": "roteiro",
+          "caminho": "docs/propostas/evidencias/b3-percurso-tropa-depois-da-batalha/K-COMBATE-BANDO-NA-TELA.json",
+          "sha256": "5daeac1cc6b4b6480f1df80178d21de91a131658365b3c199938ba9669f21c2a"
+        }
+      ]
     }
   ],
   "validacaoHumana": [
@@ -1275,6 +2229,6 @@
   ],
   "envio": {
     "branch": "3d/reconstrucao-sertao",
-    "ultimoSha": "12cf1d1cddfada377cc9c2a6f5a2c165c59983cc"
+    "ultimoSha": "df0f2c9a28afa9ef79f86d2f2d099d8724acd1c3"
   }
 }
