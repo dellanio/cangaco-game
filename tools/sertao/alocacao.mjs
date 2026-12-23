@@ -8,6 +8,7 @@ import path from 'node:path';
 import { chromium } from 'playwright';
 import { createServer } from 'vite';
 import { arvoreLimpaSalvo } from './arvore-limpa.mjs';
+import { servidorProprio } from './servidor-proprio.mjs';
 import { lerPlaca, RAIZ } from './navegador.mjs';
 
 const args = process.argv.slice(2);
@@ -41,7 +42,7 @@ export function somarPerfil(raiz) {
 }
 
 async function medir() {
-  const servidor = await createServer({ root: RAIZ, configFile: path.join(RAIZ, 'vite.sertao.config.mts'), logLevel: 'error', server: { port: PORTA, strictPort: true, open: false, hmr: false, watch: null } });
+  const servidor = await createServer(servidorProprio('alocacao', { configFile: path.join(RAIZ, 'vite.sertao.config.mts'), logLevel: 'error', server: { port: PORTA, strictPort: true, open: false, hmr: false, watch: null } }));
   await servidor.listen();
   const navegador = await chromium.launch({ args: ['--enable-gpu', '--use-angle=d3d11', '--ignore-gpu-blocklist', '--force_high_performance_gpu'] });
   const linhas = []; const erros = [];
