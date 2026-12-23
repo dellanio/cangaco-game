@@ -3464,3 +3464,7 @@ com upstream em `origin/3d/claude-igreja`; portão de envio ligado neste reposit
     em 31% ou menos. Nos seis, cada partida longa agora roda uma vez, num caso dela. Cada caso separado tem limite igual ou menor que o do caso de onde saiu, e as exigências são as mesmas; entraram 26 casos.
   - **Verificado, sem tela:** as doze evidências dos onze arquivos (os cinco de antes e estes seis) são iguais campo a campo antes e depois, nas duas passadas. Depois da última separação, o pior caso de `F-REPL-b` ficou em 10% do limite, e o
     dos outros cinco em 16%. **Ressalva:** a medida de depois pegou a máquina mais calma que a de antes; a queda junta o conserto e a calma.
+- **K-ENTREGA-FECHAMENTO-RETOMAVEL (refazer só o comando derrubado do fechamento).** `node tools/sertao/fechar.mjs --refazer --motivo "<causa>"` roda de novo só o que reprovou ou faltou no registro do mesmo HEAD e, depois, sempre a suíte longa
+  e o selo. Recusa com outro HEAD, árvore suja, sem motivo escrito ou na terceira reprovação do mesmo comando. A tentativa reprovada fica guardada em `tentativas`, com motivo e log próprios, e o fim da corrida diz quantas houve.
+  - **O que não muda:** `placar-regra.mjs` continua exigindo código 0 nos seis comandos, no HEAD atual e com a árvore limpa. Exigência reprovada continua pedindo conserto e HEAD novo.
+  - **Verificado, sem tela:** 8 casos da regra em `tests/sertao/K-ENTREGA-FECHAMENTO-RETOMAVEL.test.ts`, que falharam antes de ela existir, e os 14 do placar. **Ainda não exercitado:** uma retomada inteira de verdade.
