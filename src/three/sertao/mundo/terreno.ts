@@ -45,13 +45,14 @@ float entra(float peso, float alto) { return smoothstep(0.0, 1.0, clamp(peso * 2
   vec4 r1 = texture2D(uRuido, w * 0.031); vec4 r2 = texture2D(uRuido, w * 0.17); vec4 r3 = texture2D(uRuido, w * 0.0083);
   vec2 torto = w + (r2.xy - 0.5) * 1.1 + (r1.xy - 0.5) * 0.7 - 0.5;
   ivec2 c0 = ivec2(floor(torto)); vec2 f = smoothstep(0.12, 0.88, fract(torto));
-  float areia = 0.0; float pedra = 0.0; float lodo = 0.0; float barro = 0.0;
+  float areia = 0.0; float pedra = 0.0; float serra = 0.0; float lodo = 0.0; float barro = 0.0;
   for (int i = 0; i < 4; i++) {
     ivec2 d = ivec2(i & 1, i >> 1);
     float p = (d.x == 1 ? f.x : 1.0 - f.x) * (d.y == 1 ? f.y : 1.0 - f.y);
     float c = codigoEm(c0 + d);
-    if (c == 1.0) barro += p; else if (c == 2.0) areia += p; else if (c == 3.0) lodo += p; else if (c >= 4.0) pedra += p;
+    if (c == 1.0) barro += p; else if (c == 2.0) areia += p; else if (c == 3.0) lodo += p; else if (c >= 4.0) { pedra += p; if (c >= 5.0) serra += p; }
   }
+  float pedraDaRegra = pedra;
   // a terra boa de plantar nao tem quina: entra em lingua, com capim no meio
   vec4 r5 = texture2D(uRuido, w * 0.43 + 0.37); vec4 r4 = texture2D(uRuido, w * 0.61);
   barro = smoothstep(0.30, 0.88, barro + ((r2.r - 0.5) * 0.9 + (r5.g - 0.5) * 0.7) * smoothstep(0.02, 0.35, barro) - 0.06);
@@ -81,6 +82,24 @@ float entra(float peso, float alto) { return smoothstep(0.0, 1.0, clamp(peso * 2
     vec3 a = fotoDa(4.0, w, 0.29);
     a *= mix(0.72, 1.12, smoothstep(0.0, 1.4, vMundo.y - r1.r * 0.8));
     a = mix(a, a * vec3(1.18, 0.96, 0.78), smoothstep(0.45, 0.7, r1.a));
+    // o lajedo e rente ao chao: laje escura de sol e chuva, aberta em fendas com terra e capim dentro. A serra, alta, fica clara
+    float laje = 1.0 - smoothstep(0.25, 0.75, serra / max(0.001, pedraDaRegra));
+    if (laje > 0.01) {
+      vec2 q = w * 0.72 + (r2.zw - 0.5) * 0.9 + (r4.xy - 0.5) * 0.35; vec2 ic = floor(q); float d1 = 9.0; float d2 = 9.0; float qual = 0.0;
+      for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) {
+        vec4 s = textureLod(uRuido, ((ic + vec2(i, j)) * 53.0 + 0.5) / 256.0, 0.0);
+        vec2 dd = vec2(i, j) + clamp((s.xy - 0.5) * 2.2 + 0.5, 0.05, 0.95) - fract(q); float d = dot(dd, dd);
+        if (d < d1) { d2 = d1; d1 = d; qual = s.b; } else if (d < d2) d2 = d;
+      }
+      float beiraDaLaje = sqrt(d2) - sqrt(d1);
+      float fenda = 1.0 - smoothstep(0.02, 0.10 + 0.10 * r2.g, beiraDaLaje);
+      vec3 l = a * mix(0.74, 1.02, smoothstep(0.30, 0.70, qual)) * vec3(0.96, 0.98, 1.02);
+      // o liquen pinta de claro o meio da laje, e a beira dela pega luz
+      l = mix(l, l * 1.32, smoothstep(0.56, 0.70, r5.a * 0.6 + r2.r * 0.4) * 0.7);
+      l *= 1.0 + 0.22 * smoothstep(0.10, 0.17, beiraDaLaje) * (1.0 - smoothstep(0.17, 0.32, beiraDaLaje));
+      l = mix(l, mix(vec3(0.085, 0.062, 0.042), vec3(0.070, 0.088, 0.036), uVerde * smoothstep(0.45, 0.6, r1.g)), fenda * 0.88);
+      a = mix(a, l, laje);
+    }
     float k = entra(pedra, a.r * 1.4); cor = mix(cor, a, k); rel = mix(rel, relevoDa(4.0, w, 0.29), k);
   }
   // margem: a terra escurece e vira lodo perto da agua
@@ -139,6 +158,19 @@ float entra(float peso, float alto) { return smoothstep(0.0, 1.0, clamp(peso * 2
   float encharca = max(uMolhado * (0.55 + 0.45 * r2.b), beira);
   cor *= mix(vec3(1.0), vec3(0.66, 0.63, 0.62), encharca * 0.8);
   aspero = mix(rel.b, 0.36, encharca * 0.6);
+  // a terra batida nao bebe: a agua para na rua, no terreiro e na roca, e espelha o ceu fechado
+  float baixo = 1.0 - (r2.r * 0.50 + r5.b * 0.25 + r1.g * 0.13 + r4.g * 0.12) + 0.10 * (uMolhado - 0.72);
+  float junta = smoothstep(0.25, 0.60, uMolhado) * clamp(max(rua, max(batido * 0.9, roca * 0.5)), 0.0, 1.0) * (1.0 - pedra);
+  // primeiro o barro mole em volta, que escurece aos poucos, e so no fundo dele a lamina de agua
+  float mole = smoothstep(0.47, 0.60, baixo) * junta;
+  float poca = smoothstep(0.585, 0.612, baixo) * junta;
+  cor *= mix(vec3(1.0), vec3(0.60, 0.52, 0.44), mole); aspero = mix(aspero, 0.42, mole);
+  if (poca > 0.01) {
+    // agua de barro: a cor e a da terra, e o ceu aparece em lingua, tremido pela chuva
+    float ceu = smoothstep(0.50, 0.66, texture2D(uRuido, vec2(w.x * 0.55, w.y * 1.9) + uVento * uTempo * 0.012).g + 0.10 * uChuva * (texture2D(uRuido, w * 2.3 + uTempo * 0.21).r - 0.5));
+    cor = mix(cor, mix(vec3(0.105, 0.078, 0.052), vec3(0.270, 0.275, 0.262), ceu * 0.75), poca * 0.86);
+    aspero = mix(aspero, 0.16, poca); leira *= 1.0 - poca; rel = mix(rel, vec3(0.5, 0.5, 0.3), poca);
+  }
   vec3 nm = normalize((vec4(normal, 0.0) * viewMatrix).xyz);
   nm = normalize(nm + vec3(rel.x * 2.0 - 1.0, 0.0, leira.y - (rel.y * 2.0 - 1.0)) * 0.95);
   normal = normalize((viewMatrix * vec4(nm, 0.0)).xyz);

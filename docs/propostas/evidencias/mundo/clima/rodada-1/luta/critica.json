@@ -1,0 +1,173 @@
+{
+  "resumo": "A luta nos dois climas. Lado, frente, caído e atirador se leem com chuva e em cinza.",
+  "vistas": {
+    "seca-80px-cor.jpg": {
+      "notas": {
+        "silhueta": 8,
+        "materiais": 8,
+        "luz": 8,
+        "legibilidade": 9,
+        "assentamento": 8,
+        "identidade": 8,
+        "vida": 9
+      },
+      "sinal": "facão levantado e base em divisa do inimigo",
+      "piorDefeito": "quem apanha clareia por um instante",
+      "onde": "centro da briga"
+    },
+    "seca-80px-cinza.jpg": {
+      "notas": {
+        "silhueta": 8,
+        "materiais": 8,
+        "luz": 8,
+        "legibilidade": 8,
+        "assentamento": 8,
+        "identidade": 8,
+        "vida": 8
+      },
+      "sinal": "roda e divisa separam os lados sem cor",
+      "piorDefeito": "armas finas",
+      "onde": "fila que chega"
+    },
+    "seca-44px-cor.jpg": {
+      "notas": {
+        "silhueta": 8,
+        "materiais": 8,
+        "luz": 8,
+        "legibilidade": 9,
+        "assentamento": 8,
+        "identidade": 8,
+        "vida": 8
+      },
+      "sinal": "duas colunas de atiradores e a frente da briga",
+      "piorDefeito": "caído encosta no vivo",
+      "onde": "direita da briga"
+    },
+    "seca-44px-cinza.jpg": {
+      "notas": {
+        "silhueta": 8,
+        "materiais": 8,
+        "luz": 8,
+        "legibilidade": 8,
+        "assentamento": 8,
+        "identidade": 8,
+        "vida": 8
+      },
+      "sinal": "base dos lados legível",
+      "piorDefeito": "cavaleiro sobre o inimigo",
+      "onde": "direita da briga"
+    },
+    "seca-22px-cor.jpg": {
+      "notas": {
+        "silhueta": 8,
+        "materiais": 8,
+        "luz": 8,
+        "legibilidade": 8,
+        "assentamento": 8,
+        "identidade": 8,
+        "vida": 8
+      },
+      "sinal": "vermelho e azul distintos, frente visível",
+      "piorDefeito": "divisa pequena",
+      "onde": "direita da briga"
+    },
+    "seca-22px-cinza.jpg": {
+      "notas": {
+        "silhueta": 8,
+        "materiais": 8,
+        "luz": 8,
+        "legibilidade": 8,
+        "assentamento": 8,
+        "identidade": 8,
+        "vida": 8
+      },
+      "sinal": "roda contra divisa ainda se distinguem",
+      "piorDefeito": "a divisa pede atenção",
+      "onde": "direita da briga"
+    },
+    "chuva-80px-cor.jpg": {
+      "notas": {
+        "silhueta": 8,
+        "materiais": 8,
+        "luz": 8,
+        "legibilidade": 8,
+        "assentamento": 8,
+        "identidade": 8,
+        "vida": 9
+      },
+      "sinal": "risco inclinado com o vento e anel no chão",
+      "piorDefeito": "capim denso atrás das pernas",
+      "onde": "fila que chega"
+    },
+    "chuva-80px-cinza.jpg": {
+      "notas": {
+        "silhueta": 8,
+        "materiais": 8,
+        "luz": 8,
+        "legibilidade": 8,
+        "assentamento": 8,
+        "identidade": 8,
+        "vida": 8
+      },
+      "sinal": "figura escura sobre capim médio",
+      "piorDefeito": "risco e base com o mesmo branco",
+      "onde": "atiradores"
+    },
+    "chuva-44px-cor.jpg": {
+      "notas": {
+        "silhueta": 8,
+        "materiais": 8,
+        "luz": 8,
+        "legibilidade": 9,
+        "assentamento": 8,
+        "identidade": 8,
+        "vida": 8
+      },
+      "sinal": "ninguém fica encoberto pela chuva",
+      "piorDefeito": "capim uniforme",
+      "onde": "metade de baixo"
+    },
+    "chuva-44px-cinza.jpg": {
+      "notas": {
+        "silhueta": 8,
+        "materiais": 8,
+        "luz": 8,
+        "legibilidade": 8,
+        "assentamento": 8,
+        "identidade": 8,
+        "vida": 8
+      },
+      "sinal": "frente e atiradores pela posição e pela base",
+      "piorDefeito": "caído no tom do capim",
+      "onde": "centro da briga"
+    },
+    "chuva-22px-cor.jpg": {
+      "notas": {
+        "silhueta": 8,
+        "materiais": 8,
+        "luz": 8,
+        "legibilidade": 8,
+        "assentamento": 8,
+        "identidade": 8,
+        "vida": 8
+      },
+      "sinal": "os dois lados e a frente",
+      "piorDefeito": "caído é um ponto",
+      "onde": "direita da briga"
+    },
+    "chuva-22px-cinza.jpg": {
+      "notas": {
+        "silhueta": 8,
+        "materiais": 8,
+        "luz": 8,
+        "legibilidade": 8,
+        "assentamento": 8,
+        "identidade": 8,
+        "vida": 8
+      },
+      "sinal": "base branca em roda e em divisa",
+      "piorDefeito": "a menor leitura da prancha",
+      "onde": "direita da briga"
+    }
+  }
+}

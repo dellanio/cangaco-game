@@ -1,0 +1,173 @@
+{
+  "resumo": "O par seca e chuva da vila. Na chuva a rua junta poça de barro, o risco cai com o vento e o céu fecha; na seca o chão racha em manchas e a luz volta dura.",
+  "vistas": {
+    "seca-80px-cor.jpg": {
+      "notas": {
+        "silhueta": 8,
+        "materiais": 8,
+        "luz": 9,
+        "legibilidade": 9,
+        "assentamento": 8,
+        "identidade": 9,
+        "vida": 8
+      },
+      "sinal": "rua clara sobre barro; fumaça e bandeira para o mesmo lado",
+      "piorDefeito": "a poeira rasteira quase não se vê parada",
+      "onde": "metade de baixo"
+    },
+    "seca-80px-cinza.jpg": {
+      "notas": {
+        "silhueta": 8,
+        "materiais": 8,
+        "luz": 8,
+        "legibilidade": 8,
+        "assentamento": 8,
+        "identidade": 8,
+        "vida": 8
+      },
+      "sinal": "forno, telha e palha com tons separados",
+      "piorDefeito": "rua e terreiro ficam próximos",
+      "onde": "porta da padaria"
+    },
+    "seca-44px-cor.jpg": {
+      "notas": {
+        "silhueta": 8,
+        "materiais": 8,
+        "luz": 8,
+        "legibilidade": 9,
+        "assentamento": 8,
+        "identidade": 9,
+        "vida": 8
+      },
+      "sinal": "verde só na margem do açude",
+      "piorDefeito": "capim seco em manchas parecidas",
+      "onde": "à direita"
+    },
+    "seca-44px-cinza.jpg": {
+      "notas": {
+        "silhueta": 8,
+        "materiais": 8,
+        "luz": 8,
+        "legibilidade": 8,
+        "assentamento": 8,
+        "identidade": 8,
+        "vida": 8
+      },
+      "sinal": "base branca separa a tropa do chão",
+      "piorDefeito": "roça vazia perto do tom da terra",
+      "onde": "abaixo da rua"
+    },
+    "seca-22px-cor.jpg": {
+      "notas": {
+        "silhueta": 8,
+        "materiais": 8,
+        "luz": 8,
+        "legibilidade": 8,
+        "assentamento": 8,
+        "identidade": 8,
+        "vida": 8
+      },
+      "sinal": "casas, rua e tropa em três tons",
+      "piorDefeito": "carregador é um ponto de palha",
+      "onde": "rua"
+    },
+    "seca-22px-cinza.jpg": {
+      "notas": {
+        "silhueta": 8,
+        "materiais": 8,
+        "luz": 8,
+        "legibilidade": 8,
+        "assentamento": 8,
+        "identidade": 8,
+        "vida": 8
+      },
+      "sinal": "rua branca liga as casas",
+      "piorDefeito": "água perde o azul e fica no tom do capim",
+      "onde": "açude, no alto"
+    },
+    "chuva-80px-cor.jpg": {
+      "notas": {
+        "silhueta": 8,
+        "materiais": 9,
+        "luz": 8,
+        "legibilidade": 9,
+        "assentamento": 8,
+        "identidade": 9,
+        "vida": 9
+      },
+      "sinal": "poça de barro com língua de céu na rua; anel do pingo no chão",
+      "piorDefeito": "a poça termina reta onde a rua acaba",
+      "onde": "ramal, abaixo da rua"
+    },
+    "chuva-80px-cinza.jpg": {
+      "notas": {
+        "silhueta": 8,
+        "materiais": 8,
+        "luz": 8,
+        "legibilidade": 8,
+        "assentamento": 8,
+        "identidade": 8,
+        "vida": 8
+      },
+      "sinal": "poça escura não se confunde com gente",
+      "piorDefeito": "risco da chuva tem o tom da base da tropa",
+      "onde": "fileiras"
+    },
+    "chuva-44px-cor.jpg": {
+      "notas": {
+        "silhueta": 8,
+        "materiais": 9,
+        "luz": 8,
+        "legibilidade": 9,
+        "assentamento": 8,
+        "identidade": 9,
+        "vida": 9
+      },
+      "sinal": "risco fino deixa ver ordem, carga e chapéu",
+      "piorDefeito": "capim cobre tudo com o mesmo verde",
+      "onde": "metade de baixo"
+    },
+    "chuva-44px-cinza.jpg": {
+      "notas": {
+        "silhueta": 8,
+        "materiais": 8,
+        "luz": 8,
+        "legibilidade": 8,
+        "assentamento": 8,
+        "identidade": 8,
+        "vida": 8
+      },
+      "sinal": "telhado escuro e rua clara seguem distintos",
+      "piorDefeito": "roçado e capim próximos",
+      "onde": "abaixo da rua, a oeste"
+    },
+    "chuva-22px-cor.jpg": {
+      "notas": {
+        "silhueta": 8,
+        "materiais": 8,
+        "luz": 8,
+        "legibilidade": 8,
+        "assentamento": 8,
+        "identidade": 8,
+        "vida": 8
+      },
+      "sinal": "a chuva some no afastamento e a vila fica",
+      "piorDefeito": "poças viram pontos escuros na rua",
+      "onde": "rua"
+    },
+    "chuva-22px-cinza.jpg": {
+      "notas": {
+        "silhueta": 8,
+        "materiais": 8,
+        "luz": 8,
+        "legibilidade": 8,
+        "assentamento": 8,
+        "identidade": 8,
+        "vida": 8
+      },
+      "sinal": "base branca marca cada soldado",
+      "piorDefeito": "água se lê mais pela beira do que pelo tom",
+      "onde": "açude, no alto"
+    }
+  }
+}

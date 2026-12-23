@@ -3212,3 +3212,13 @@ com upstream em `origin/3d/claude-igreja`; portão de envio ligado neste reposit
     - **Herdado, não corrigido:** `/three.html` tem o mesmo erro da câmera no solo (`src/three/centro-inicial.ts`, com teste que fixa o
       comportamento). A página antiga fica como está.
     - O som passou a receber o lado local em `som.ts` e `fundo-sonoro.ts`, com o jogador 1 como padrão para as páginas antigas.
+  - **K-ARTE-CLIMA-DO-SERTAO (seca, chuva e um vento só).** A chuva sai do tick: a mesma partida chove na mesma hora, em pancadas, só no inverno.
+    - **Verificado, sem tela:** `tests/sertao/K-ARTE-CLIMA-DO-SERTAO.test.ts` (3 casos). Um único uniforme de vento (`uVento`) chega à copa, ao
+      capim, ao pano, à fumaça, à água e à chuva.
+    - **Verificado, em captura aberta:** 24 vistas em `evidencias/mundo/clima/rodada-1/` (vila e luta, seca e chuva, 80, 44 e 22 px, cor e cinza).
+      Todas as notas são ≥ 8, com o pior defeito de cada uma em `critica.md`. **As notas são autoavaliação do agente.**
+    - **Seis solos em cinza, medido:** `tools/sertao/solos.py` lê claridade e aspereza nas fotos dos mapas inteiros. Na primeira medida
+      saiu com código 1: lajedo e capim eram iguais em cinza (diferença de 2,3 em 255 e a mesma aspereza). O lajedo ganhou laje, fenda e
+      líquen. Agora os 15 pares se separam (código 0). A medida atual usa quatro mapas e será repetida com os dez depois do B5.
+    - **Defeitos corrigidos pela captura:** risco de chuva sobre a terra desconhecida, anel do pingo que virava quadrado de longe, poça que
+      parecia remendo de cimento. A beira da névoa passou para dentro do que se conhece e não entrega costa nem serra.

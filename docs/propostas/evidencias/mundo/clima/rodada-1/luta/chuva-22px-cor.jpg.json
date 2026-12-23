@@ -1,0 +1,19 @@
+{
+  "camera": {
+    "pxPorCelula": 22,
+    "centro": [
+      48.5,
+      40.5
+    ]
+  },
+  "lado": 0,
+  "semente": 5,
+  "tick": 187,
+  "hash": "cd282b59b2293a0f",
+  "clima": "chuva",
+  "resolucao": [
+    1920,
+    1080
+  ],
+  "leitura": "cor"
+}

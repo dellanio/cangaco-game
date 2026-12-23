@@ -16,6 +16,7 @@ import type { CamadaDePredios } from '../predios/camada';
 import { criarEstoque } from '../predios/estoque';
 import { criarEfeitos } from '../efeitos/efeitos';
 import type { Efeitos } from '../efeitos/efeitos';
+import { chuvaNoTick, criarChuva, molhadoNoTick } from '../efeitos/chuva';
 import { criarPassaros } from '../efeitos/passaros';
 import { criarPlacas } from '../sinais/placas';
 import type { CamadaDePlacas } from '../sinais/placas';
@@ -76,8 +77,11 @@ export function criarMundo(cena: Scene, acervo: Acervo): Mundo {
   const placas = criarPlacas(cena, ambiente, fracao, acervo, alturas, predios, gente);
   const efeitos = criarEfeitos(cena, ambiente, acervo, alturas, predios, gente);
   const passaros = criarPassaros(cena, ambiente);
+  const chuva = criarChuva(cena, ambiente);
   let clima: number | null = null;
   let peso = 0.6;
+  let chove = 0;
+  let molhado = 0;
   let ruas: unknown = null;
   /** O chao mudou nestas celulas: o canteiro de cada uma nasce de novo. */
   const revolver = (celulas: ReadonlySet<string>): void => { for (const c of celulas) { const [x, z] = c.split(',').map(Number) as [number, number]; vegetacao.refazer(x, z); } };
@@ -88,6 +92,8 @@ export function criarMundo(cena: Scene, acervo: Acervo): Mundo {
     sincronizar(antes, agora, visao) {
       nevoa.sincronizar(visao);
       peso = pesoDoInverno(faseNoTick(agora.tick));
+      chove = chuvaNoTick(agora.tick, peso);
+      molhado = molhadoNoTick(agora.tick, peso);
       vegetacao.sincronizar(agora, visao);
       predios.sincronizar(agora, visao);
       gente.sincronizar(antes, agora, visao);
@@ -108,7 +114,10 @@ export function criarMundo(cena: Scene, acervo: Acervo): Mundo {
       ambiente.uPx.value = q.vista.pxPorCelula;
       ambiente.uTempo.value += q.deltaDoJogoMs / 1000;
       ambiente.uVerde.value = 0.12 + 0.88 * alvo;
-      ambiente.uMolhado.value = clima === null ? 0.35 * Math.max(0, alvo - 0.4) : alvo > 0.9 ? 0.75 : 0;
+      const fixo = clima !== null && clima > 0.9 ? 1 : 0;
+      ambiente.uChuva.value = clima === null ? chove : fixo;
+      ambiente.uMolhado.value = clima === null ? molhado : 0.75 * fixo;
+      luz.clima(ambiente.uChuva.value);
       (ambiente.uVento.value as Vector2).set(0.82, 0.35);
       nevoa.desenhar(q.deltaMs);
       luz.enquadrar(q.vista);
@@ -125,8 +134,9 @@ export function criarMundo(cena: Scene, acervo: Acervo): Mundo {
       placas.desenhar(q);
       efeitos.desenhar(q);
       passaros.enquadrar(q.vista);
+      chuva.enquadrar(q.vista);
     },
     reiniciar() { nevoa.reiniciar(); vegetacao.reiniciar(); predios.reiniciar(); estoque.reiniciar(); gente.reiniciar(); sinais.reiniciar(); planos.reiniciar(); placas.reiniciar(); efeitos.reiniciar(); ruas = null; },
-    descartar() { for (const x of [luz, terreno, agua, vegetacao, predios, estoque, casas, gente, contato, sinais, planos, placas, efeitos, passaros, solo, alturas, nevoa]) x.descartar(); },
+    descartar() { for (const x of [luz, terreno, agua, vegetacao, predios, estoque, casas, gente, contato, sinais, planos, placas, efeitos, passaros, chuva, solo, alturas, nevoa]) x.descartar(); },
   };
 }
