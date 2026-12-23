@@ -1,0 +1,17 @@
+{
+  "camera": {
+    "pxPorCelula": 44,
+    "centro": [
+      50.5,
+      40.5
+    ]
+  },
+  "lado": 0,
+  "semente": 1,
+  "tick": 108,
+  "clima": "Inverno (as chuvas) · 4:50",
+  "resolucao": [
+    1920,
+    1080
+  ]
+}

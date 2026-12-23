@@ -1,6 +1,7 @@
 // O palco: o canvas, a camera, o ponteiro e a ordem do quadro. Le a sessao e devolve intencoes (celula, unidade, caixa);
 // quem transforma intencao em comando e `partida.ts`.
 import { AgXToneMapping, Color, OrthographicCamera, PCFSoftShadowMap, Scene, WebGLRenderer } from 'three';
+import type { Mesh, Object3D } from 'three';
 import type { GameState } from '../../sim/state';
 import type { EntradaDoMapa, PontoNoMundo } from '../../input/colocar';
 import { atalhoDeId, casa } from '../../input/atalhos';
@@ -10,6 +11,7 @@ import { posicaoDaUnidade } from '../../sim/selectors';
 import type { Laco } from '../../laco';
 import type { Ferramenta } from '../../input/ferramenta';
 import type { Camada, Mao, Quadro, Recibo } from './nucleo/camada';
+import { resumoDaCena } from './nucleo/resumo';
 import { somarRecibo } from './sinais/recibo';
 import type { VisaoLocal } from './ponte/visao-local';
 import type { Acervo } from './acervo';
@@ -76,6 +78,8 @@ export interface Palco {
   readonly medidas: MedidasDoQuadro;
   /** So para diagnostico: memoria da placa e programas. Nada do jogo desenha por aqui. */
   readonly desenhista: WebGLRenderer;
+  /** So para diagnostico: o que vai para a placa agora, em marcas que se comparam entre paginas. */
+  resumo(): Record<string, string>;
   readonly gpu: string;
   descartar(): void;
 }
@@ -247,6 +251,15 @@ export function montarPalco(o: OpcoesDoPalco): Palco {
   }
   const altoNaTela = (): number => CORPO.altura * Math.cos((vista.inclinacao * Math.PI) / 180) * vista.pxPorCelula;
 
+  /** Manda tudo para a placa antes do primeiro quadro: programa, malha e textura de cada familia, com zero copias. Assim a primeira
+   *  poeira ou a primeira chuva nao engasga a partida, e a placa guarda o mesmo tanto em toda partida. */
+  function aquecer(): void {
+    const apagadas: Object3D[] = [];
+    cena.traverse((m) => { if ((m as Mesh).isMesh && !m.visible) { m.visible = true; apagadas.push(m); } });
+    renderer.render(cena, camera);
+    for (const m of apagadas) m.visible = false;
+  }
+
   function quadro(agora: number): void {
     if (descartado) return;
     const comeco = performance.now();
@@ -279,6 +292,7 @@ export function montarPalco(o: OpcoesDoPalco): Palco {
       etiqueta.mostrar(previa, p.x, p.y);
     }
     aviso.quadro(agora, noChao);
+    if (medidas.quadros === 0) aquecer();
     renderer.info.reset();
     renderer.render(cena, camera);
     medidas.quadros += 1;
@@ -352,6 +366,7 @@ export function montarPalco(o: OpcoesDoPalco): Palco {
     get fileira() { return o.fileira(); },
     get destino() { return destino; },
     desenhista: renderer,
+    resumo: () => resumoDaCena(cena, mundo.ambiente, mundo.chaoPintado()),
     get vista() { return vista; },
     get celulaSobOMouse() { return sobOMouse; },
     telaDaCelula(tile) {

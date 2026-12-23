@@ -1,5 +1,5 @@
 {
-  "passou": false,
+  "passou": true,
   "exige": {
     "claridade": 12,
     "ouAspereza": 1.6
@@ -7,86 +7,117 @@
   "iguais": [],
   "solos": {
     "agua": {
-      "celulas": 2122,
-      "claridade": 89.3,
-      "variaEntreCelulas": 11.5,
-      "aspereza": 13.7
+      "celulas": 4295,
+      "claridade": 91.4,
+      "variaEntreCelulas": 11.9,
+      "aspereza": 14.7
     },
     "areia": {
-      "celulas": 664,
-      "claridade": 176.3,
-      "variaEntreCelulas": 2.8,
+      "celulas": 1549,
+      "claridade": 176.1,
+      "variaEntreCelulas": 2.9,
       "aspereza": 2.0
     },
+    "campoArado": {
+      "celulas": 189,
+      "claridade": 109.2,
+      "variaEntreCelulas": 4.7,
+      "aspereza": 4.6
+    },
     "grama": {
-      "celulas": 27912,
+      "celulas": 73953,
       "claridade": 139.1,
-      "variaEntreCelulas": 8.0,
-      "aspereza": 4.8
+      "variaEntreCelulas": 8.1,
+      "aspereza": 4.7
     },
     "montanha": {
-      "celulas": 3681,
-      "claridade": 158.7,
-      "variaEntreCelulas": 4.8,
-      "aspereza": 5.9
+      "celulas": 4811,
+      "claridade": 158.5,
+      "variaEntreCelulas": 5.2,
+      "aspereza": 6.0
     },
     "rocha": {
-      "celulas": 609,
-      "claridade": 130.3,
-      "variaEntreCelulas": 7.1,
+      "celulas": 625,
+      "claridade": 130.2,
+      "variaEntreCelulas": 7.3,
       "aspereza": 15.6
     }
   },
   "pares": [
     {
       "par": "agua/areia",
-      "claridade": 87.0,
-      "aspereza": 6.85
+      "claridade": 84.7,
+      "aspereza": 7.35
+    },
+    {
+      "par": "agua/campoArado",
+      "claridade": 17.8,
+      "aspereza": 3.2
     },
     {
       "par": "agua/grama",
-      "claridade": 49.8,
-      "aspereza": 2.85
+      "claridade": 47.7,
+      "aspereza": 3.13
     },
     {
       "par": "agua/montanha",
-      "claridade": 69.4,
-      "aspereza": 2.32
+      "claridade": 67.1,
+      "aspereza": 2.45
     },
     {
       "par": "agua/rocha",
-      "claridade": 41.0,
-      "aspereza": 1.14
+      "claridade": 38.8,
+      "aspereza": 1.06
+    },
+    {
+      "par": "areia/campoArado",
+      "claridade": 66.9,
+      "aspereza": 2.3
     },
     {
       "par": "areia/grama",
-      "claridade": 37.2,
-      "aspereza": 2.4
+      "claridade": 37.0,
+      "aspereza": 2.35
     },
     {
       "par": "areia/montanha",
       "claridade": 17.6,
-      "aspereza": 2.95
+      "aspereza": 3.0
     },
     {
       "par": "areia/rocha",
-      "claridade": 46.0,
+      "claridade": 45.9,
       "aspereza": 7.8
     },
     {
+      "par": "campoArado/grama",
+      "claridade": 29.9,
+      "aspereza": 1.02
+    },
+    {
+      "par": "campoArado/montanha",
+      "claridade": 49.3,
+      "aspereza": 1.3
+    },
+    {
+      "par": "campoArado/rocha",
+      "claridade": 21.0,
+      "aspereza": 3.39
+    },
+    {
       "par": "grama/montanha",
-      "claridade": 19.6,
-      "aspereza": 1.23
+      "claridade": 19.4,
+      "aspereza": 1.28
     },
     {
       "par": "grama/rocha",
-      "claridade": 8.8,
-      "aspereza": 3.25
+      "claridade": 8.9,
+      "aspereza": 3.32
     },
     {
       "par": "montanha/rocha",
-      "claridade": 28.4,
-      "aspereza": 2.64
+      "claridade": 28.3,
+      "aspereza": 2.6
     }
   ]
 }

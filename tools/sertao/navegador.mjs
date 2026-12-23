@@ -24,14 +24,17 @@ export async function abrirJogo({ pagina = 'sertao.html', placa = 'rtx', largura
   return {
     navegador, erros, versao: navegador.version(),
     /** `filme`: pasta onde o navegador grava a tela enquanto a aba vive. `ate`: o seletor que diz que a pagina abriu, quando nao e a
-     *  partida. `contexto`: outra aba do mesmo perfil, com os mesmos saves. */
-    async abrir(busca, { filme, ate, contexto } = {}) {
+     *  partida. `contexto`: outra aba do mesmo perfil, com os mesmos saves. `relogio`: o instante (ms) em que o relogio da pagina
+     *  para depois de abrir; dai em diante so `aba.clock.runFor` anda, e duas abas desenham o mesmo quadro. */
+    async abrir(busca, { filme, ate, contexto, relogio } = {}) {
       const aba = await (contexto ?? navegador).newPage(contexto !== undefined ? {} : { viewport: { width: largura, height: altura }, deviceScaleFactor: 1, ...(filme === undefined ? {} : { recordVideo: { dir: filme, size: { width: largura, height: altura } } }) });
       aba.on('pageerror', (e) => erros.push(String(e)));
       aba.on('console', (m) => { if (m.type() === 'error') erros.push(m.text()); });
+      if (relogio !== undefined) await aba.clock.install({ time: 0 });
       await aba.goto(`http://localhost:${p.porta}/${pagina}${busca}`, { timeout: 60_000 });
       if (ate === undefined) await aba.waitForFunction(() => window.__cangaco?.pronto === true, null, { timeout: 90_000 });
       else await aba.waitForSelector(ate, { timeout: 90_000 });
+      if (relogio !== undefined) await aba.clock.pauseAt(relogio);
       return aba;
     },
     async fechar() { await navegador.close(); await servidor.close(); },

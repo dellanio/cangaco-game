@@ -1,0 +1,142 @@
+{
+  "commit": "57b905986ebfd8ff1bb3e8b71e239f66abdc4e06",
+  "arvoreLimpa": false,
+  "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "trocasConferidas": 4,
+  "passou": true,
+  "falhas": [],
+  "trocas": [
+    {
+      "troca": "outra partida",
+      "partes": 26,
+      "diferentes": [],
+      "usada": {
+        "tick": 0,
+        "hash": "15fa9e9e3b549164",
+        "lado": 0,
+        "geometrias": 17,
+        "texturas": 16,
+        "programas": 15,
+        "vozes": [],
+        "recibo": null,
+        "destino": null,
+        "aviso": null,
+        "previa": null,
+        "tropa": 0
+      },
+      "limpa": {
+        "tick": 0,
+        "hash": "15fa9e9e3b549164",
+        "lado": 0,
+        "geometrias": 17,
+        "texturas": 16,
+        "programas": 15,
+        "vozes": [],
+        "recibo": null,
+        "destino": null,
+        "aviso": null,
+        "previa": null,
+        "tropa": 0
+      }
+    },
+    {
+      "troca": "carregar a primeira",
+      "partes": 23,
+      "diferentes": [],
+      "usada": {
+        "tick": 79,
+        "hash": "4bcf357f84c53dbe",
+        "lado": 0,
+        "geometrias": 17,
+        "texturas": 16,
+        "programas": 15,
+        "vozes": [],
+        "recibo": null,
+        "destino": null,
+        "aviso": null,
+        "previa": null,
+        "tropa": 0
+      },
+      "limpa": {
+        "tick": 79,
+        "hash": "4bcf357f84c53dbe",
+        "lado": 0,
+        "geometrias": 17,
+        "texturas": 16,
+        "programas": 15,
+        "vozes": [],
+        "recibo": null,
+        "destino": null,
+        "aviso": null,
+        "previa": null,
+        "tropa": 0
+      }
+    },
+    {
+      "troca": "rever a gravacao",
+      "partes": 23,
+      "diferentes": [],
+      "usada": {
+        "tick": 79,
+        "hash": "4bcf357f84c53dbe",
+        "lado": 0,
+        "geometrias": 17,
+        "texturas": 16,
+        "programas": 15,
+        "vozes": [],
+        "recibo": null,
+        "destino": null,
+        "aviso": null,
+        "previa": null,
+        "tropa": 0
+      },
+      "limpa": {
+        "tick": 79,
+        "hash": "4bcf357f84c53dbe",
+        "lado": 0,
+        "geometrias": 17,
+        "texturas": 16,
+        "programas": 15,
+        "vozes": [],
+        "recibo": null,
+        "destino": null,
+        "aviso": null,
+        "previa": null,
+        "tropa": 0
+      }
+    },
+    {
+      "troca": "trocar de lado",
+      "partes": 28,
+      "diferentes": [],
+      "usada": {
+        "tick": 44,
+        "hash": "3e6365c29e49e5f5",
+        "lado": 1,
+        "geometrias": 17,
+        "texturas": 16,
+        "programas": 15,
+        "vozes": [],
+        "recibo": null,
+        "destino": null,
+        "aviso": null,
+        "previa": null,
+        "tropa": 0
+      },
+      "limpa": {
+        "tick": 44,
+        "hash": "3e6365c29e49e5f5",
+        "lado": 1,
+        "geometrias": 17,
+        "texturas": 16,
+        "programas": 15,
+        "vozes": [],
+        "recibo": null,
+        "destino": null,
+        "aviso": null,
+        "previa": null,
+        "tropa": 0
+      }
+    }
+  ]
+}

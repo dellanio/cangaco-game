@@ -1,8 +1,11 @@
 // A chuva sai do tick: a mesma partida chove na mesma hora, so na estacao dela, em pancadas e sem piscar.
+import { ShaderLib } from 'three';
+import type { IUniform, Material, Mesh, ShaderMaterial, WebGLRenderer } from 'three';
 import { describe, expect, it } from 'vitest';
 import { faseNoTick, pesoDoInverno, ticksDoCiclo } from '../../src/sim/clima';
 import { criarRecorte, naVila } from '../../src/three/sertao/recorte';
 import { chuvaNoTick, molhadoNoTick } from '../../src/three/sertao/efeitos/chuva';
+import { TRECHOS_DA_PECA } from '../../src/three/sertao/materia/peca';
 import { abrirTela } from './apoio';
 
 const inverno = (t: number): number => pesoDoInverno(faseNoTick(t));
@@ -48,5 +51,30 @@ describe('K-ARTE-CLIMA-DO-SERTAO', () => {
     expect(t.mundo.ambiente.uChuva.value).toBe(1);
     t.mundo.fixarClima(null); t.quadro();
     expect(t.mundo.ambiente.uChuva.value).toBeCloseTo(chove(molhada), 6);
+  });
+
+  it('um vento so: todo material que se mexe le o mesmo uniforme, e a bandeira segue a rajada do capim', () => {
+    const t = abrirTela(0, naVila(36, 34).gx, naVila(36, 34).gy);
+    t.passo(criarRecorte(7)); t.quadro();
+    const movidos = new Set<string>();
+    t.cena.traverse((o) => {
+      const malha = o as Mesh;
+      if (!malha.isMesh) return;
+      for (const m of [malha.material, malha.customDepthMaterial].flat().filter((x): x is Material => x !== undefined)) {
+        const feito = m as ShaderMaterial;
+        const s: { uniforms: Record<string, IUniform>; vertexShader: string; fragmentShader: string } = feito.isShaderMaterial
+          ? { uniforms: feito.uniforms, vertexShader: feito.vertexShader, fragmentShader: feito.fragmentShader }
+          : { uniforms: {}, vertexShader: ShaderLib.standard.vertexShader, fragmentShader: ShaderLib.standard.fragmentShader };
+        if (!feito.isShaderMaterial) m.onBeforeCompile(s as never, null as unknown as WebGLRenderer);
+        // so quem o usa, e nao quem apenas o declara
+        const usos = `${s.vertexShader}${s.fragmentShader}`.replace(/uniform vec2 uVento;/g, '').split('uVento').length - 1;
+        if (usos === 0) continue;
+        expect(s.uniforms['uVento']).toBe(t.mundo.ambiente.uVento);
+        movidos.add(m.customProgramCacheKey());
+      }
+    });
+    expect(movidos.size).toBeGreaterThanOrEqual(4);
+    const bandeira = /parte == 9\)\s*\{([\s\S]*?)\} else if/.exec(TRECHOS_DA_PECA.posicao)?.[1] ?? '';
+    expect(bandeira).toContain('balanco(');
   });
 });

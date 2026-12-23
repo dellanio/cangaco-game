@@ -1,8 +1,6 @@
 // Monta o mundo do sertao novo sem navegador: os mesmos arquivos que o jogo le, do disco, e um lapis que nao pinta.
-import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { DataArrayTexture, DataTexture, OrthographicCamera, Scene } from 'three';
-import type { BufferAttribute, InstancedBufferGeometry, Mesh } from 'three';
 import manifesto from '../../public/sertao-novo/manifesto.json';
 import { criarFerramenta } from '../../src/input/ferramenta';
 import type { GameState } from '../../src/sim/state';
@@ -10,10 +8,10 @@ import type { Acervo } from '../../src/three/sertao/acervo';
 import { juntarPoses, lerPoses } from '../../src/three/sertao/gente/poses';
 import { lerGlb } from '../../src/three/sertao/materia/glb';
 import type { Modelo } from '../../src/three/sertao/materia/glb';
-import type { Fileiras } from '../../src/three/sertao/materia/lote-unico';
 import { criarMundo } from '../../src/three/sertao/mundo/mundo';
 import type { Mundo } from '../../src/three/sertao/mundo/mundo';
 import type { Mao, Quadro } from '../../src/three/sertao/nucleo/camada';
+import { resumoDaCena } from '../../src/three/sertao/nucleo/resumo';
 import { criarVisaoLocal } from '../../src/three/sertao/ponte/visao-local';
 import type { VisaoLocal } from '../../src/three/sertao/ponte/visao-local';
 
@@ -67,31 +65,5 @@ export function abrirTela(lado: number, x: number, z: number, pxPorCelula = 44):
   };
 }
 
-/** Um resumo de tudo o que iria para a placa: malhas a mostra, os numeros de cada copia e as texturas que o estado pinta.
- *  A ordem em que cada lote nasceu nao conta: so o que ele mostra. */
-export function resumoDaTela(t: Tela): Record<string, string> {
-  const partes: Record<string, string> = {};
-  const malhas: string[] = [];
-  const de = (a: ArrayBufferView): string => createHash('sha256').update(new Uint8Array(a.buffer, a.byteOffset, a.byteLength)).digest('hex').slice(0, 12);
-  t.cena.traverse((o) => {
-    const m = o as Mesh;
-    if (!m.isMesh || !m.visible) return;
-    const unico = m.userData['copias'] as Fileiras | undefined;
-    if (unico !== undefined) {
-      unico.dados.forEach((d, i) => { const n = unico.quantas[i]!; if (n > 0) malhas.push(`lote unico, malha ${String(i)} x ${String(n)}: ${de(d.subarray(0, n * unico.passo))}`); });
-      return;
-    }
-    const g = m.geometry as InstancedBufferGeometry;
-    const copias = g.isInstancedBufferGeometry ? g.instanceCount : 1;
-    const numeros = Object.entries(g.attributes).filter(([, a]) => (a as { isInstancedBufferAttribute?: boolean }).isInstancedBufferAttribute === true)
-      .map(([nome, a]) => { const b = a as BufferAttribute; return `${nome}:${de((b.array as Float32Array).subarray(0, Math.min(copias, b.count) * b.itemSize))}`; });
-    malhas.push(`${String(g.index?.count ?? 0)} indices x ${String(copias)}: ${numeros.join(' ')}`);
-  });
-  malhas.sort().forEach((m, i) => { partes[`malha ${String(i)}`] = m; });
-  for (const [nome, u] of Object.entries(t.mundo.ambiente)) {
-    const textura = (u as { value?: unknown }).value as DataTexture | undefined;
-    if (textura?.isTexture && nome !== 'uCor' && nome !== 'uRelevo') partes[`textura ${nome}`] = de(textura.image.data as Uint8Array);
-  }
-  partes['chao'] = t.mundo.chaoPintado().map((c) => de(c.image.data as Uint8Array)).join(' ');
-  return partes;
-}
+/** O resumo do que iria para a placa: o mesmo que a pagina entrega aos roteiros. */
+export const resumoDaTela = (t: Tela): Record<string, string> => resumoDaCena(t.cena, t.mundo.ambiente, t.mundo.chaoPintado());

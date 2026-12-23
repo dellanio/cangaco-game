@@ -22,10 +22,12 @@ varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4
     vec4 pivo = parte < 12 ? pivoDe(parte) : vec4(0.0);
     vec3 q = p - pivo.xyz;
     if (parte == 9) {
-      // a bandeira ondula do mastro para a ponta
+      // a bandeira ondula do mastro para a ponta, na mesma rajada que curva o capim: sem vento ela cai, com vento ela estica
       float solta = max(0.0, q.x);
-      float onda = sin(uTela * 5.0 - solta * 9.0 + iLugar.x) * solta * 0.42;
-      q.z += onda; q.y -= solta * 0.10; n = normalize(n + vec3(-cos(uTela * 5.0 - solta * 9.0 + iLugar.x) * 0.55, 0.0, 0.0) * sign(n.z));
+      vec3 sopro = balanco(iLugar.xyz, 1.0); float forca = clamp(length(sopro.xz) * 1.6, 0.25, 1.0);
+      float volta = uTela * 5.0 - solta * 9.0 + iLugar.x;
+      q.z += (sin(volta) * 0.42 * (0.45 + 0.55 * forca) + sopro.z * 0.5) * solta; q.y -= solta * mix(0.42, 0.06, forca);
+      n = normalize(n + vec3(-cos(volta) * 0.55 * forca, 0.0, 0.0) * sign(n.z));
     } else if (parte < 10) {
       float a = iEstado.z * 6.2831853 * pivo.w; float c = cos(a); float s = sin(a);
       q.xy = mat2(c, s, -s, c) * q.xy; n.xy = mat2(c, s, -s, c) * n.xy;
