@@ -22,7 +22,7 @@ import type {
 } from './state';
 import {
   ehTarefaDeAradura, ehTarefaDeAssentamento, ehTarefaDeColheita, ehTarefaDeLaborer, ehTarefaDePedraParaCanteiro, ehTarefaDeComidaParaTropa,
-  ehTarefaDeReparo, ehTarefaDeTile, ehTarefaDoSerf, ID_DO_ARMAZEM, ID_DO_RECRUTA, MERCADORIA_DE_OURO,
+  ehTarefaDeReparo, ehTarefaDeTile, ehTarefaDoSerf, ID_DO_ARMAZEM, ID_DO_RECRUTA, ladoDoTile, MERCADORIA_DE_OURO,
 } from './state';
 import { ehQuartelCompleto } from './quartel';
 import { ehFeiraCompleta, serfsNaFeira } from './feira';
@@ -913,6 +913,14 @@ interface ConsultasDoClaim {
  * orde-la por custo de caminho: ordenar por A* a tarefa que o claim vai recusar pelo teto da
  * feira era o custo medido na F35(b) (plano da D-MOVIMENTO-01, colisao civil, secao 8). `null` = nada recusa sem caminho.
  */
+/**
+ * K-OBRA-CADA-VILA-COM-SEU-OBREIRO — a rua e a roca marcadas sao de quem as marcou (`donoDoTile`), e so o obreiro dele trabalha
+ * nelas: no KaM cada lado tem a propria lista (`src/hands/KM_HandConstructions.pas:177`).
+ */
+function tileDeOutroLado(state: GameState, tarefa: Tarefa, lado: number): boolean {
+  return ehTarefaDeTile(tarefa) && ladoDoTile(state, chaveDeTile(tarefa.destinoTile)) !== lado;
+}
+
 function recusaSemCaminho(
   state: GameState, tarefa: Tarefa, unidadeId: string, dados: GameData,
   consultas?: ConsultasDoClaim,
@@ -925,8 +933,8 @@ function recusaSemCaminho(
 
   // C7 (BUG-N1) — ninguem trabalha para o outro lado: todo predio que a tarefa toca
   // (origem e destino) tem de ser do lado da unidade. Cobre serf, laborer, recruta,
-  // especialista e quem vai comer de uma vez. Tile sem predio (estrada, campo) nao tem
-  // lado no estado e nao entra aqui (PARA REVISAO).
+  // especialista e quem vai comer de uma vez. O tile sem predio (estrada, campo) tem dono proprio.
+  if (tileDeOutroLado(state, tarefa, unidade.lado)) return 'unidade-invalida';
   for (const ponta of [('origem' in tarefa ? tarefa.origem : undefined), ('destino' in tarefa ? tarefa.destino : undefined)]) {
     const predio = ponta === undefined ? undefined : state.predios.porId[ponta];
     if (predio !== undefined && predio.lado !== unidade.lado) return 'unidade-invalida';
@@ -1369,7 +1377,7 @@ export function tarefasDoLaborerEmOrdem(
   const candidatas = state.jobs.tarefas.ordem
     .map((id) => state.jobs.tarefas.porId[id])
     .filter((t): t is TarefaDeLaborer => t !== undefined && ehTarefaDeLaborer(t) && t.estado === 'aberta')
-    .filter((t) => unidade == null || elegivelParaTarefa(t.tipo, unidade.tipo))
+    .filter((t) => unidade == null || (elegivelParaTarefa(t.tipo, unidade.tipo) && !tileDeOutroLado(state, t, unidade.lado)))
     .filter((t) => {
       // O tile ja pode ter saido do canteiro entre a criacao e agora — e cada
       // tarefa de tile olha o SEU canteiro. F18h: o do campo e outro objeto.
