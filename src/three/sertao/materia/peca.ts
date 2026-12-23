@@ -1,6 +1,7 @@
 // A familia "peca": predio, planta, mercadoria, cerca. Geometria de tools/sertao/blender, uma instancia por coisa no mapa.
 import { GLSL_NORMAL_DA_CAMADA } from './material';
 import type { Trechos } from './material';
+import { GLSL_LOTE_UNICO } from './lote-unico';
 
 /**
  * `iLugar`: x, y, z e giro. `iEstado`: obra 0..1, dano 0..1, fase do ciclo em voltas, escala. `iTinta`: a cor do bando, que so
@@ -9,15 +10,16 @@ import type { Trechos } from './material';
 export const TRECHOS_DA_PECA: Trechos = {
   vertice: /* glsl */`
 attribute vec4 aTom; attribute vec4 aDados; attribute vec2 aMarca;
-attribute vec4 iLugar; attribute vec4 iEstado; attribute vec4 iTinta;
-uniform vec4 uPivos[12];
+${GLSL_LOTE_UNICO(12)}
+vec4 iLugar; vec4 iEstado; vec4 iTinta;
 varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4 vTinta; varying float vPano; varying float vDano; varying float vPlanta;
 `,
   posicao: /* glsl */`
+  acharCopia(); iLugar = daCopia(0); iEstado = daCopia(1); iTinta = daCopia(2);
   vec3 p = position; vec3 n = normal;
   int parte = int(aMarca.x + 0.5);
   if (parte > 0) {
-    vec4 pivo = uPivos[parte];
+    vec4 pivo = parte < 12 ? pivoDe(parte) : vec4(0.0);
     vec3 q = p - pivo.xyz;
     if (parte == 9) {
       // a bandeira ondula do mastro para a ponta

@@ -2,7 +2,7 @@
 // nome dela, nunca caixa calada.
 import { carregarModelo } from './materia/glb';
 import type { Modelo } from './materia/glb';
-import { carregarPoses } from './gente/poses';
+import { carregarPoses, juntarPoses } from './gente/poses';
 import type { Poses } from './gente/poses';
 import { carregarTexturas } from './materia/texturas';
 import type { Texturas } from './materia/texturas';
@@ -33,8 +33,9 @@ export async function carregarAcervo(): Promise<Acervo> {
     carregarTexturas(`${PASTA}texturas/`, 4), juntar('plantas'), juntar('predios'), juntar('mercadorias'), juntar('gente'),
     carregarPoses(`${PASTA}gente/pe.poses`, 'pe'), carregarPoses(`${PASTA}gente/montado.poses`, 'montado'), imagens('icones-mercadorias'),
   ]);
+  const poses = juntarPoses(pe, montado);
   return {
-    texturas, plantas, predios, mercadorias, gente, icones, poses: { pe, montado },
-    descartar() { texturas.descartar(); pe.textura.dispose(); montado.textura.dispose(); for (const m of [plantas, predios, mercadorias, gente].flatMap((g) => [...g.values()])) for (const g of m.niveis) g.dispose(); },
+    texturas, plantas, predios, mercadorias, gente, icones, poses,
+    descartar() { texturas.descartar(); poses.pe.textura.dispose(); for (const m of [plantas, predios, mercadorias, gente].flatMap((g) => [...g.values()])) for (const g of m.niveis) g.dispose(); },
   };
 }

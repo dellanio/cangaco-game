@@ -3169,3 +3169,17 @@ com upstream em `origin/3d/claude-igreja`; portão de envio ligado neste reposit
     golpeava naquele passo e já estava no lugar dele ficava virado para onde lutou. O percurso da tropa passou duas vezes e reprovou na
     terceira. Sem tela, o mesmo acontecia em 66 de 366 brigas sorteadas. No KaM o homem parado no lugar se vira para a frente
     (`src/units/KM_UnitGroup.pas:1013-1021`), e agora aqui também. Teste novo com 24 brigas, visto vermelho antes.
+
+- **Bloco B4 (o núcleo e o mundo), aberto em 2026-12-22.** Aceites em commit próprio (`5ea76638`).
+  - **K-TELA-LOTE-UNICO (uma chamada por família, e nada nasce por ator).** Plantas, casas com mercadorias, gente e cargas saem em um lote cada
+    uma, com desenho múltiplo por instância (e uma volta por laço onde a placa não tem a extensão).
+    - **Verificado, imagem:** `tools/sertao/lote.mjs`, código 0. Oito vistas em cada placa (RTX 3060 e Radeon), com sombra, contra o build do
+      `cce3b6f3`: nenhum pixel diferente por mais de 8 níveis (maior diferença 1), com e sem a extensão. As chamadas caem de 60–62 para 14–15.
+      As capturas foram abertas. Prova em `evidencias/mundo/lote/`.
+    - **Verificado, sem tela:** 8 testes leem a lista de fatias e a textura como a placa lê. As cópias batem com as do lote antigo nas três
+      aproximações (259, 1.177 e 547); a única diferença é a linha das poses do cavaleiro, que mudou de lugar porque as duas folhas viraram uma.
+    - **Verificado, tamanho do setor:** o quarto de setor (8×8) manda de 30% a 58% menos triângulos de planta que o setor inteiro a 80 px, 9% a 10%
+      menos a 44 px e 16% a 26% a 22 px (`evidencias/mundo/setores.json`).
+    - **Defeito achado pela medida e corrigido:** as sombras de contato espalhavam a cor na chamada (`...ESCURO`), e isso criava uma lista por
+      pessoa a cada quadro. Com 1.000 pessoas eram 574 KB por quadro; agora são 12 KB, e a conta não cresce com o número de pessoas (antes 550
+      bytes por pessoa, teto 16). O mesmo saiu dos sinais da tropa escolhida.

@@ -34,6 +34,22 @@ export function lerPoses(dados: ArrayBuffer, nome: string): Poses {
   return { textura, ossos: c.ossos, clipes: c.clipes, pivos: c.pivos };
 }
 
+/** Os dois esqueletos numa textura so, um embaixo do outro: a gente a pe e a montada cabem na mesma chamada de desenho. */
+export function juntarPoses(pe: Poses, montado: Poses): { readonly pe: Poses; readonly montado: Poses } {
+  const [a, b] = [pe.textura.image, montado.textura.image];
+  const largura = Math.max(a.width, b.width);
+  const numeros = new Uint16Array(largura * (a.height + b.height) * 4);
+  let linha = 0;
+  for (const t of [a, b]) for (let y = 0; y < t.height; y += 1, linha += 1) numeros.set((t.data as unknown as Uint16Array).subarray(y * t.width * 4, (y + 1) * t.width * 4), linha * largura * 4);
+  const textura = new DataTexture(numeros, largura, a.height + b.height, RGBAFormat, HalfFloatType);
+  textura.minFilter = NearestFilter; textura.magFilter = NearestFilter;
+  textura.generateMipmaps = false;
+  textura.needsUpdate = true;
+  pe.textura.dispose(); montado.textura.dispose();
+  const clipes = Object.fromEntries(Object.entries(montado.clipes).map(([nome, c]) => [nome, { ...c, de: c.de + a.height }]));
+  return { pe: { ...pe, textura }, montado: { ...montado, textura, clipes } };
+}
+
 export async function carregarPoses(url: string, nome: string): Promise<Poses> {
   const r = await fetch(url);
   if (!r.ok) throw new Error(`poses ${nome}: ${r.status} em ${url}`);

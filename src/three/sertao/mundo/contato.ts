@@ -7,8 +7,9 @@ import type { Ambiente } from '../materia/ambiente';
 import { MARCA, Marcas } from '../materia/marcas';
 import type { CamadaDePredios } from '../predios/camada';
 
-const ESCURO = [0.030, 0.020, 0.014] as const;
-const CAL = [0.74, 0.68, 0.56] as const;
+// tres numeros, e nao um vetor espalhado na chamada: `...cor` cria uma lista por pessoa a cada quadro (550 bytes medidos)
+const [ER, EG, EB] = [0.030, 0.020, 0.014] as const;
+const [CR, CG, CB] = [0.74, 0.68, 0.56] as const;
 /** Ate aqui a obra ainda e so chao: o risco de cal diz onde a casa vai ficar. Apaga quando a parede sobe. */
 const RISCO_ATE = 0.4;
 
@@ -31,7 +32,7 @@ export function criarContato(cena: Scene, a: Ambiente, fracao: IUniform<number>)
   return {
     plantas: {
       limpar() { paradas.limpar(); },
-      por(x, z, raio) { paradas.por(MARCA.mancha, x, z, x, z, raio * 0.35, raio * 0.30, 0, ...ESCURO, 0.62, raio * 0.75); },
+      por(x, z, raio) { paradas.por(MARCA.mancha, x, z, x, z, raio * 0.35, raio * 0.30, 0, ER, EG, EB, 0.62, raio * 0.75); },
       enviar() { paradas.enviar(); },
     },
     desenhar(predios, gente, pilhas) {
@@ -39,20 +40,20 @@ export function criarContato(cena: Scene, a: Ambiente, fracao: IUniform<number>)
       for (const p of predios.naTela.values()) {
         const { x0, z0, x1, z1 } = p.lote;
         const k = Math.min(1, p.obra * 3);
-        if (p.obra < RISCO_ATE) casas.por(MARCA.cal, (x0 + x1) / 2, (z0 + z1) / 2, (x0 + x1) / 2, (z0 + z1) / 2, (x1 - x0) / 2 - 0.12, (z1 - z0) / 2 - 0.12, 0, ...CAL, 0.9 * (1 - p.obra / RISCO_ATE) ** 0.5);
+        if (p.obra < RISCO_ATE) casas.por(MARCA.cal, (x0 + x1) / 2, (z0 + z1) / 2, (x0 + x1) / 2, (z0 + z1) / 2, (x1 - x0) / 2 - 0.12, (z1 - z0) / 2 - 0.12, 0, CR, CG, CB, 0.9 * (1 - p.obra / RISCO_ATE) ** 0.5);
         // o corpo da casa ocupa o fundo do lote; a faixa da porta fica clara
-        casas.por(MARCA.mancha, (x0 + x1) / 2, (z0 + z1) / 2 - 0.22, (x0 + x1) / 2, (z0 + z1) / 2 - 0.22, (x1 - x0) / 2 - 0.26, (z1 - z0) / 2 - 0.42, 0, ...ESCURO, (p.obra < 1 ? 0.30 : 0.60) * k, 0.55);
+        casas.por(MARCA.mancha, (x0 + x1) / 2, (z0 + z1) / 2 - 0.22, (x0 + x1) / 2, (z0 + z1) / 2 - 0.22, (x1 - x0) / 2 - 0.26, (z1 - z0) / 2 - 0.42, 0, ER, EG, EB, (p.obra < 1 ? 0.30 : 0.60) * k, 0.55);
       }
-      for (let i = 0; i < pilhas.length; i += 2) vivas.por(MARCA.mancha, pilhas[i]!, pilhas[i + 1]!, pilhas[i]!, pilhas[i + 1]!, 0.12, 0.07, 0, ...ESCURO, 0.55, 0.2);
+      for (let i = 0; i < pilhas.length; i += 2) vivas.por(MARCA.mancha, pilhas[i]!, pilhas[i + 1]!, pilhas[i]!, pilhas[i + 1]!, 0.12, 0.07, 0, ER, EG, EB, 0.55, 0.2);
       for (const c of gente.vivos.values()) {
         const m = c.familia === 'montado';
-        vivas.por(MARCA.mancha, c.x0, c.z0, c.x1, c.z1, m ? 0.12 : 0.07, m ? 0.40 : 0.06, c.g1, ...ESCURO, 0.62, m ? 0.24 : 0.19);
+        vivas.por(MARCA.mancha, c.x0, c.z0, c.x1, c.z1, m ? 0.12 : 0.07, m ? 0.40 : 0.06, c.g1, ER, EG, EB, 0.62, m ? 0.24 : 0.19);
         if (!MILITARES.has(c.tipo)) continue;
         // ao sul do pe, sem girar com o corpo: a forma se le sempre do mesmo jeito
         const cor = corDoBando(c.lado);
         vivas.por(MARCA.lado, c.x0, c.z0 + (m ? recuoDoCavalo(c.g0) : 0.17), c.x1, c.z1 + (m ? recuoDoCavalo(c.g1) : 0.17), m ? 0.36 : 0.27, m ? 0.19 : 0.17, 0, cor.r, cor.g, cor.b, 1, c.lado);
       }
-      for (const { corpo: c } of gente.mortos) vivas.por(MARCA.mancha, c.x1, c.z1, c.x1, c.z1, 0.12, 0.30, c.g1, ...ESCURO, 0.5 * (1 - c.afundou * 3), 0.2);
+      for (const { corpo: c } of gente.mortos) vivas.por(MARCA.mancha, c.x1, c.z1, c.x1, c.z1, 0.12, 0.30, c.g1, ER, EG, EB, 0.5 * (1 - c.afundou * 3), 0.2);
       vivas.enviar(); casas.enviar();
     },
     descartar() { paradas.descartar(); vivas.descartar(); casas.descartar(); },

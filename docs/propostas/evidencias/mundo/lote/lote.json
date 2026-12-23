@@ -1,0 +1,619 @@
+{
+  "antes": "cce3b6f36905a4381504b70fe58ecf9c12e979ca",
+  "commit": "5ea766385facca3836e470fce0f6e4acb03a28fb",
+  "arvoreLimpa": false,
+  "passos": 250,
+  "niveis": 8,
+  "passou": true,
+  "falhas": [],
+  "linhas": [
+    {
+      "placa": "rtx",
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "vista": "seca-80px-36-34",
+      "piso": {
+        "pixels": 1792800,
+        "diferentes": 0,
+        "fracao": 0,
+        "maior": 0,
+        "media": 0,
+        "desenhados": 0.995
+      },
+      "unico": {
+        "pixels": 1792800,
+        "diferentes": 0,
+        "fracao": 0,
+        "maior": 1,
+        "media": 0,
+        "desenhados": 0.995
+      },
+      "semExtensao": {
+        "pixels": 1792800,
+        "diferentes": 0,
+        "fracao": 0,
+        "maior": 1,
+        "media": 0,
+        "desenhados": 0.995
+      },
+      "chamadas": {
+        "antes": 60,
+        "unico": 14,
+        "semExtensao": 60
+      },
+      "triangulos": {
+        "antes": 151693,
+        "unico": 151693
+      }
+    },
+    {
+      "placa": "rtx",
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "vista": "chuva-80px-36-34",
+      "piso": {
+        "pixels": 1792800,
+        "diferentes": 0,
+        "fracao": 0,
+        "maior": 0,
+        "media": 0,
+        "desenhados": 0.994
+      },
+      "unico": {
+        "pixels": 1792800,
+        "diferentes": 0,
+        "fracao": 0,
+        "maior": 0,
+        "media": 0,
+        "desenhados": 0.994
+      },
+      "semExtensao": {
+        "pixels": 1792800,
+        "diferentes": 0,
+        "fracao": 0,
+        "maior": 0,
+        "media": 0,
+        "desenhados": 0.994
+      },
+      "chamadas": {
+        "antes": 60,
+        "unico": 14,
+        "semExtensao": 60
+      },
+      "triangulos": {
+        "antes": 151693,
+        "unico": 151693
+      }
+    },
+    {
+      "placa": "rtx",
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "vista": "seca-44px-38-35",
+      "piso": {
+        "pixels": 1792800,
+        "diferentes": 0,
+        "fracao": 0,
+        "maior": 1,
+        "media": 0,
+        "desenhados": 0.999
+      },
+      "unico": {
+        "pixels": 1792800,
+        "diferentes": 0,
+        "fracao": 0,
+        "maior": 1,
+        "media": 0.00001,
+        "desenhados": 0.999
+      },
+      "semExtensao": {
+        "pixels": 1792800,
+        "diferentes": 0,
+        "fracao": 0,
+        "maior": 1,
+        "media": 0.00001,
+        "desenhados": 0.999
+      },
+      "chamadas": {
+        "antes": 61,
+        "unico": 15,
+        "semExtensao": 61
+      },
+      "triangulos": {
+        "antes": 129913,
+        "unico": 129913
+      }
+    },
+    {
+      "placa": "rtx",
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "vista": "chuva-44px-38-35",
+      "piso": {
+        "pixels": 1792800,
+        "diferentes": 0,
+        "fracao": 0,
+        "maior": 1,
+        "media": 0,
+        "desenhados": 0.999
+      },
+      "unico": {
+        "pixels": 1792800,
+        "diferentes": 0,
+        "fracao": 0,
+        "maior": 1,
+        "media": 0.00001,
+        "desenhados": 0.999
+      },
+      "semExtensao": {
+        "pixels": 1792800,
+        "diferentes": 0,
+        "fracao": 0,
+        "maior": 1,
+        "media": 0.00001,
+        "desenhados": 0.999
+      },
+      "chamadas": {
+        "antes": 61,
+        "unico": 15,
+        "semExtensao": 61
+      },
+      "triangulos": {
+        "antes": 129913,
+        "unico": 129913
+      }
+    },
+    {
+      "placa": "rtx",
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "vista": "seca-22px-40-36",
+      "piso": {
+        "pixels": 1792800,
+        "diferentes": 0,
+        "fracao": 0,
+        "maior": 0,
+        "media": 0,
+        "desenhados": 1
+      },
+      "unico": {
+        "pixels": 1792800,
+        "diferentes": 0,
+        "fracao": 0,
+        "maior": 1,
+        "media": 0,
+        "desenhados": 1
+      },
+      "semExtensao": {
+        "pixels": 1792800,
+        "diferentes": 0,
+        "fracao": 0,
+        "maior": 1,
+        "media": 0,
+        "desenhados": 1
+      },
+      "chamadas": {
+        "antes": 62,
+        "unico": 15,
+        "semExtensao": 62
+      },
+      "triangulos": {
+        "antes": 129480,
+        "unico": 129480
+      }
+    },
+    {
+      "placa": "rtx",
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "vista": "chuva-22px-40-36",
+      "piso": {
+        "pixels": 1792800,
+        "diferentes": 0,
+        "fracao": 0,
+        "maior": 0,
+        "media": 0,
+        "desenhados": 1
+      },
+      "unico": {
+        "pixels": 1792800,
+        "diferentes": 0,
+        "fracao": 0,
+        "maior": 1,
+        "media": 0,
+        "desenhados": 1
+      },
+      "semExtensao": {
+        "pixels": 1792800,
+        "diferentes": 0,
+        "fracao": 0,
+        "maior": 1,
+        "media": 0.00001,
+        "desenhados": 1
+      },
+      "chamadas": {
+        "antes": 62,
+        "unico": 15,
+        "semExtensao": 62
+      },
+      "triangulos": {
+        "antes": 129480,
+        "unico": 129480
+      }
+    },
+    {
+      "placa": "rtx",
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "vista": "seca-80px-37-39",
+      "piso": {
+        "pixels": 1792800,
+        "diferentes": 0,
+        "fracao": 0,
+        "maior": 0,
+        "media": 0,
+        "desenhados": 0.997
+      },
+      "unico": {
+        "pixels": 1792800,
+        "diferentes": 0,
+        "fracao": 0,
+        "maior": 0,
+        "media": 0,
+        "desenhados": 0.997
+      },
+      "semExtensao": {
+        "pixels": 1792800,
+        "diferentes": 0,
+        "fracao": 0,
+        "maior": 0,
+        "media": 0,
+        "desenhados": 0.997
+      },
+      "chamadas": {
+        "antes": 60,
+        "unico": 14,
+        "semExtensao": 58
+      },
+      "triangulos": {
+        "antes": 153743,
+        "unico": 151725
+      }
+    },
+    {
+      "placa": "rtx",
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "vista": "chuva-80px-37-39",
+      "piso": {
+        "pixels": 1792800,
+        "diferentes": 0,
+        "fracao": 0,
+        "maior": 1,
+        "media": 0,
+        "desenhados": 0.997
+      },
+      "unico": {
+        "pixels": 1792800,
+        "diferentes": 0,
+        "fracao": 0,
+        "maior": 1,
+        "media": 0,
+        "desenhados": 0.997
+      },
+      "semExtensao": {
+        "pixels": 1792800,
+        "diferentes": 0,
+        "fracao": 0,
+        "maior": 1,
+        "media": 0,
+        "desenhados": 0.997
+      },
+      "chamadas": {
+        "antes": 60,
+        "unico": 14,
+        "semExtensao": 58
+      },
+      "triangulos": {
+        "antes": 153743,
+        "unico": 151725
+      }
+    },
+    {
+      "placa": "radeon",
+      "gpu": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "vista": "seca-80px-36-34",
+      "piso": {
+        "pixels": 1792800,
+        "diferentes": 0,
+        "fracao": 0,
+        "maior": 0,
+        "media": 0,
+        "desenhados": 0.995
+      },
+      "unico": {
+        "pixels": 1792800,
+        "diferentes": 0,
+        "fracao": 0,
+        "maior": 0,
+        "media": 0,
+        "desenhados": 0.995
+      },
+      "semExtensao": {
+        "pixels": 1792800,
+        "diferentes": 0,
+        "fracao": 0,
+        "maior": 0,
+        "media": 0,
+        "desenhados": 0.995
+      },
+      "chamadas": {
+        "antes": 60,
+        "unico": 14,
+        "semExtensao": 60
+      },
+      "triangulos": {
+        "antes": 151693,
+        "unico": 151693
+      }
+    },
+    {
+      "placa": "radeon",
+      "gpu": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "vista": "chuva-80px-36-34",
+      "piso": {
+        "pixels": 1792800,
+        "diferentes": 0,
+        "fracao": 0,
+        "maior": 0,
+        "media": 0,
+        "desenhados": 0.994
+      },
+      "unico": {
+        "pixels": 1792800,
+        "diferentes": 0,
+        "fracao": 0,
+        "maior": 0,
+        "media": 0,
+        "desenhados": 0.994
+      },
+      "semExtensao": {
+        "pixels": 1792800,
+        "diferentes": 0,
+        "fracao": 0,
+        "maior": 0,
+        "media": 0,
+        "desenhados": 0.994
+      },
+      "chamadas": {
+        "antes": 60,
+        "unico": 14,
+        "semExtensao": 60
+      },
+      "triangulos": {
+        "antes": 151693,
+        "unico": 151693
+      }
+    },
+    {
+      "placa": "radeon",
+      "gpu": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "vista": "seca-44px-38-35",
+      "piso": {
+        "pixels": 1792800,
+        "diferentes": 0,
+        "fracao": 0,
+        "maior": 0,
+        "media": 0,
+        "desenhados": 0.999
+      },
+      "unico": {
+        "pixels": 1792800,
+        "diferentes": 0,
+        "fracao": 0,
+        "maior": 1,
+        "media": 0.00001,
+        "desenhados": 0.999
+      },
+      "semExtensao": {
+        "pixels": 1792800,
+        "diferentes": 0,
+        "fracao": 0,
+        "maior": 1,
+        "media": 0.00001,
+        "desenhados": 0.999
+      },
+      "chamadas": {
+        "antes": 61,
+        "unico": 15,
+        "semExtensao": 61
+      },
+      "triangulos": {
+        "antes": 129913,
+        "unico": 129913
+      }
+    },
+    {
+      "placa": "radeon",
+      "gpu": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "vista": "chuva-44px-38-35",
+      "piso": {
+        "pixels": 1792800,
+        "diferentes": 0,
+        "fracao": 0,
+        "maior": 0,
+        "media": 0,
+        "desenhados": 0.999
+      },
+      "unico": {
+        "pixels": 1792800,
+        "diferentes": 0,
+        "fracao": 0,
+        "maior": 1,
+        "media": 0.00001,
+        "desenhados": 0.999
+      },
+      "semExtensao": {
+        "pixels": 1792800,
+        "diferentes": 0,
+        "fracao": 0,
+        "maior": 1,
+        "media": 0.00001,
+        "desenhados": 0.999
+      },
+      "chamadas": {
+        "antes": 61,
+        "unico": 15,
+        "semExtensao": 61
+      },
+      "triangulos": {
+        "antes": 129913,
+        "unico": 129913
+      }
+    },
+    {
+      "placa": "radeon",
+      "gpu": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "vista": "seca-22px-40-36",
+      "piso": {
+        "pixels": 1792800,
+        "diferentes": 0,
+        "fracao": 0,
+        "maior": 0,
+        "media": 0,
+        "desenhados": 1
+      },
+      "unico": {
+        "pixels": 1792800,
+        "diferentes": 0,
+        "fracao": 0,
+        "maior": 1,
+        "media": 0,
+        "desenhados": 1
+      },
+      "semExtensao": {
+        "pixels": 1792800,
+        "diferentes": 0,
+        "fracao": 0,
+        "maior": 1,
+        "media": 0,
+        "desenhados": 1
+      },
+      "chamadas": {
+        "antes": 62,
+        "unico": 15,
+        "semExtensao": 62
+      },
+      "triangulos": {
+        "antes": 129480,
+        "unico": 129480
+      }
+    },
+    {
+      "placa": "radeon",
+      "gpu": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "vista": "chuva-22px-40-36",
+      "piso": {
+        "pixels": 1792800,
+        "diferentes": 0,
+        "fracao": 0,
+        "maior": 0,
+        "media": 0,
+        "desenhados": 1
+      },
+      "unico": {
+        "pixels": 1792800,
+        "diferentes": 0,
+        "fracao": 0,
+        "maior": 1,
+        "media": 0,
+        "desenhados": 1
+      },
+      "semExtensao": {
+        "pixels": 1792800,
+        "diferentes": 0,
+        "fracao": 0,
+        "maior": 1,
+        "media": 0,
+        "desenhados": 1
+      },
+      "chamadas": {
+        "antes": 62,
+        "unico": 15,
+        "semExtensao": 62
+      },
+      "triangulos": {
+        "antes": 129480,
+        "unico": 129480
+      }
+    },
+    {
+      "placa": "radeon",
+      "gpu": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "vista": "seca-80px-37-39",
+      "piso": {
+        "pixels": 1792800,
+        "diferentes": 0,
+        "fracao": 0,
+        "maior": 0,
+        "media": 0,
+        "desenhados": 0.997
+      },
+      "unico": {
+        "pixels": 1792800,
+        "diferentes": 0,
+        "fracao": 0,
+        "maior": 0,
+        "media": 0,
+        "desenhados": 0.997
+      },
+      "semExtensao": {
+        "pixels": 1792800,
+        "diferentes": 0,
+        "fracao": 0,
+        "maior": 0,
+        "media": 0,
+        "desenhados": 0.997
+      },
+      "chamadas": {
+        "antes": 60,
+        "unico": 14,
+        "semExtensao": 58
+      },
+      "triangulos": {
+        "antes": 153743,
+        "unico": 151725
+      }
+    },
+    {
+      "placa": "radeon",
+      "gpu": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "vista": "chuva-80px-37-39",
+      "piso": {
+        "pixels": 1792800,
+        "diferentes": 0,
+        "fracao": 0,
+        "maior": 0,
+        "media": 0,
+        "desenhados": 0.997
+      },
+      "unico": {
+        "pixels": 1792800,
+        "diferentes": 0,
+        "fracao": 0,
+        "maior": 0,
+        "media": 0,
+        "desenhados": 0.997
+      },
+      "semExtensao": {
+        "pixels": 1792800,
+        "diferentes": 0,
+        "fracao": 0,
+        "maior": 0,
+        "media": 0,
+        "desenhados": 0.997
+      },
+      "chamadas": {
+        "antes": 60,
+        "unico": 14,
+        "semExtensao": 58
+      },
+      "triangulos": {
+        "antes": 153743,
+        "unico": 151725
+      }
+    }
+  ]
+}

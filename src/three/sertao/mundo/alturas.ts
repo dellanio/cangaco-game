@@ -1,6 +1,7 @@
 // O relevo que se ve. Sai da altura emitida do mapa, com a agua rebaixada, a serra erguida e o chao dos lotes aplainado.
 // E SO desenho: a simulacao nao le nada daqui, e o clique volta a mesma celula porque a camera usa esta mesma altura.
 import { DataTexture, DataUtils, HalfFloatType, LinearFilter, RGFormat } from 'three';
+import { lotesQueMudaram, Retalhos } from '../materia/retalho';
 import { distanciaComSinal, suave } from './distancia';
 
 export interface MapaDeRelevo { readonly largura: number; readonly altura: number; readonly linhas: readonly string[] }
@@ -28,8 +29,8 @@ export interface Alturas {
   em(x: number, z: number): number;
   /** Celulas ate a agua mais perto, ate o teto de 6; negativa dentro dela. */
   daAgua(x: number, z: number): number;
-  /** Refaz o chao plano sob os lotes. Devolve true se mudou. */
-  aplainar(lotes: readonly LoteAplainado[]): boolean;
+  /** Refaz o chao plano sob os lotes. Devolve os que entraram ou sairam. */
+  aplainar(lotes: readonly LoteAplainado[]): readonly LoteAplainado[];
   descartar(): void;
 }
 
@@ -142,13 +143,12 @@ export function criarAlturas(relevo: MapaDeRelevo | null, codigos: Uint8Array, l
   const textura = new DataTexture(new Uint16Array(nx * nz * 2), nx, nz, RGFormat, HalfFloatType);
   textura.magFilter = textura.minFilter = LinearFilter;
   const meia = textura.image.data as unknown as Uint16Array;
-  function enviar(): void {
-    for (let i = 0; i < atual.length; i += 1) meia[i * 2] = DataUtils.toHalfFloat(atual[i]!);
-    textura.needsUpdate = true;
+  for (let i = 0; i < atual.length; i += 1) {
+    meia[i * 2] = DataUtils.toHalfFloat(atual[i]!);
+    meia[i * 2 + 1] = DataUtils.toHalfFloat(Number.isNaN(nivelDaAgua[i]!) ? -9 : nivelDaAgua[i]! - RECUO_DA_AGUA - 0.6 * suave(0.4, MARGEM_MOLHADA, daAgua[i]! / POR_CELULA));
   }
-  for (let i = 0; i < atual.length; i += 1) meia[i * 2 + 1] = DataUtils.toHalfFloat(Number.isNaN(nivelDaAgua[i]!) ? -9 : nivelDaAgua[i]! - RECUO_DA_AGUA - 0.6 * suave(0.4, MARGEM_MOLHADA, daAgua[i]! / POR_CELULA));
-  enviar();
-  let assinatura = '';
+  const retalhos = new Retalhos(textura, 2);
+  let lidos: readonly LoteAplainado[] = [];
   function lerDe(h: Float32Array, x: number, z: number): number {
     const u = Math.min(nx - 1, Math.max(0, x * POR_CELULA)); const v = Math.min(nz - 1, Math.max(0, z * POR_CELULA));
     const i = Math.min(nx - 2, Math.floor(u)); const j = Math.min(nz - 2, Math.floor(v));
@@ -160,23 +160,30 @@ export function criarAlturas(relevo: MapaDeRelevo | null, codigos: Uint8Array, l
     em: (x, z) => lerDe(atual, x, z),
     daAgua: (x, z) => lerDe(daAgua, x, z) / POR_CELULA,
     aplainar(lotes) {
-      const nova = lotes.map((l) => `${l.x0},${l.z0},${l.x1},${l.z1}`).join(';');
-      if (nova === assinatura) return false;
-      assinatura = nova;
-      atual.set(base);
-      for (const l of lotes) {
-        const alvo = lerDe(base, (l.x0 + l.x1) / 2, (l.z0 + l.z1) / 2);
-        const beira = BEIRA_DO_LOTE * POR_CELULA;
-        const i0 = Math.max(0, Math.floor(l.x0 * POR_CELULA - beira)); const i1 = Math.min(nx - 1, Math.ceil(l.x1 * POR_CELULA + beira));
-        const j0 = Math.max(0, Math.floor(l.z0 * POR_CELULA - beira)); const j1 = Math.min(nz - 1, Math.ceil(l.z1 * POR_CELULA + beira));
-        for (let j = j0; j <= j1; j += 1) for (let i = i0; i <= i1; i += 1) {
-          const dx = Math.max(l.x0 - i / POR_CELULA, 0, i / POR_CELULA - l.x1); const dz = Math.max(l.z0 - j / POR_CELULA, 0, j / POR_CELULA - l.z1);
-          const k = j * nx + i;
-          atual[k] = atual[k]! + (alvo - atual[k]!) * (1 - suave(0, BEIRA_DO_LOTE, Math.hypot(dx, dz)));
+      const mudaram = lotesQueMudaram(lidos, lotes);
+      lidos = [...lotes];
+      const beira = BEIRA_DO_LOTE * POR_CELULA;
+      const cercar = (l: LoteAplainado): [number, number, number, number] => [
+        Math.max(0, Math.floor(l.x0 * POR_CELULA - beira)), Math.max(0, Math.floor(l.z0 * POR_CELULA - beira)),
+        Math.min(nx - 1, Math.ceil(l.x1 * POR_CELULA + beira)), Math.min(nz - 1, Math.ceil(l.z1 * POR_CELULA + beira))];
+      for (const m of mudaram) {
+        const [mi0, mj0, mi1, mj1] = cercar(m);
+        for (let j = mj0; j <= mj1; j += 1) for (let i = mi0; i <= mi1; i += 1) atual[j * nx + i] = base[j * nx + i]!;
+        // na mesma ordem de sempre, para a beira entre dois lotes sair igual a de quem abriu a partida agora
+        for (const l of lotes) {
+          const [i0, j0, i1, j1] = cercar(l);
+          if (i0 > mi1 || i1 < mi0 || j0 > mj1 || j1 < mj0) continue;
+          const alvo = lerDe(base, (l.x0 + l.x1) / 2, (l.z0 + l.z1) / 2);
+          for (let j = Math.max(j0, mj0); j <= Math.min(j1, mj1); j += 1) for (let i = Math.max(i0, mi0); i <= Math.min(i1, mi1); i += 1) {
+            const dx = Math.max(l.x0 - i / POR_CELULA, 0, i / POR_CELULA - l.x1); const dz = Math.max(l.z0 - j / POR_CELULA, 0, j / POR_CELULA - l.z1);
+            const k = j * nx + i;
+            atual[k] = atual[k]! + (alvo - atual[k]!) * (1 - suave(0, BEIRA_DO_LOTE, Math.hypot(dx, dz)));
+          }
         }
+        for (let j = mj0; j <= mj1; j += 1) for (let i = mi0; i <= mi1; i += 1) meia[(j * nx + i) * 2] = DataUtils.toHalfFloat(atual[j * nx + i]!);
+        retalhos.subir(mi0, mj0, mi1 + 1, mj1 + 1);
       }
-      enviar();
-      return true;
+      return mudaram;
     },
     descartar() { textura.dispose(); },
   };

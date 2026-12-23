@@ -1100,6 +1100,54 @@
           }
         }
       ]
+    },
+    {
+      "id": "b4-sem-alocacao-por-ator-no-navegador",
+      "entradas": [
+        "src/sim",
+        "data",
+        "src/three/sertao",
+        "public/sertao-novo",
+        "sertao.html",
+        "src/ui",
+        "src/input",
+        "src/render",
+        "src/campanha.ts",
+        "vite.sertao.config.mts",
+        "tools/sertao/alocacao.mjs"
+      ],
+      "comando": [
+        "node",
+        "tools/trava-de-testes.js",
+        "node",
+        "tools/sertao/alocacao.mjs",
+        "--saida",
+        "docs/propostas/evidencias/mundo/alocacao.json"
+      ],
+      "testes": [
+        "tests/sertao/K-TELA-LOTE-UNICO.test.ts"
+      ],
+      "provas": [
+        {
+          "id": "medida",
+          "tipo": "dados",
+          "arquivo": "docs/propostas/evidencias/mundo/alocacao.json",
+          "exige": [
+            {
+              "campo": "passou",
+              "igual": true
+            },
+            {
+              "campo": "arvoreLimpa",
+              "igual": true
+            },
+            {
+              "campo": "porAtorPorQuadro",
+              "max": 16
+            }
+          ]
+        }
+      ]
     }
   ]
 }

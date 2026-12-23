@@ -1,0 +1,149 @@
+{
+ "oQue": "copias e triangulos de planta mandados para a placa com os dois tamanhos de retalho; vista de 1660x1080, sem nevoa",
+ "linhas": [
+  {
+   "cena": "recorte",
+   "pxPorCelula": 80,
+   "quartoDeSetor8x8": {
+    "cor": {
+     "copias": 1604,
+     "triangulos": 66445
+    },
+    "sombra": {
+     "copias": 153,
+     "triangulos": 37425
+    }
+   },
+   "setor16x16": {
+    "cor": {
+     "copias": 2737,
+     "triangulos": 94869
+    },
+    "sombra": {
+     "copias": 199,
+     "triangulos": 44109
+    }
+   }
+  },
+  {
+   "cena": "recorte",
+   "pxPorCelula": 44,
+   "quartoDeSetor8x8": {
+    "cor": {
+     "copias": 2157,
+     "triangulos": 44130
+    },
+    "sombra": {
+     "copias": 214,
+     "triangulos": 20814
+    }
+   },
+   "setor16x16": {
+    "cor": {
+     "copias": 2510,
+     "triangulos": 48974
+    },
+    "sombra": {
+     "copias": 230,
+     "triangulos": 21614
+    }
+   }
+  },
+  {
+   "cena": "recorte",
+   "pxPorCelula": 22,
+   "quartoDeSetor8x8": {
+    "cor": {
+     "copias": 346,
+     "triangulos": 25769
+    },
+    "sombra": {
+     "copias": 346,
+     "triangulos": 25769
+    }
+   },
+   "setor16x16": {
+    "cor": {
+     "copias": 461,
+     "triangulos": 34818
+    },
+    "sombra": {
+     "copias": 461,
+     "triangulos": 34818
+    }
+   }
+  },
+  {
+   "cena": "jogo-livre",
+   "pxPorCelula": 80,
+   "quartoDeSetor8x8": {
+    "cor": {
+     "copias": 1216,
+     "triangulos": 35079
+    },
+    "sombra": {
+     "copias": 69,
+     "triangulos": 12139
+    }
+   },
+   "setor16x16": {
+    "cor": {
+     "copias": 3230,
+     "triangulos": 84190
+    },
+    "sombra": {
+     "copias": 136,
+     "triangulos": 22310
+    }
+   }
+  },
+  {
+   "cena": "jogo-livre",
+   "pxPorCelula": 44,
+   "quartoDeSetor8x8": {
+    "cor": {
+     "copias": 2523,
+     "triangulos": 38341
+    },
+    "sombra": {
+     "copias": 150,
+     "triangulos": 9865
+    }
+   },
+   "setor16x16": {
+    "cor": {
+     "copias": 2811,
+     "triangulos": 42177
+    },
+    "sombra": {
+     "copias": 160,
+     "triangulos": 10365
+    }
+   }
+  },
+  {
+   "cena": "jogo-livre",
+   "pxPorCelula": 22,
+   "quartoDeSetor8x8": {
+    "cor": {
+     "copias": 294,
+     "triangulos": 20121
+    },
+    "sombra": {
+     "copias": 294,
+     "triangulos": 20121
+    }
+   },
+   "setor16x16": {
+    "cor": {
+     "copias": 341,
+     "triangulos": 24032
+    },
+    "sombra": {
+     "copias": 341,
+     "triangulos": 24032
+    }
+   }
+  }
+ ]
+}

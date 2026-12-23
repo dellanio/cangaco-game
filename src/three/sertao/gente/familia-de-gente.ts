@@ -1,0 +1,54 @@
+// A gente toda num lote unico, e outro para o que ela leva nas costas: a mesma conta de osso, com a peca presa nele.
+import type { IUniform, MeshDepthMaterial, MeshStandardMaterial, Scene } from 'three';
+import { Vector4 } from 'three';
+import type { Ambiente } from '../materia/ambiente';
+import type { Modelo } from '../materia/glb';
+import { LoteUnico } from '../materia/lote-unico';
+import { criarMaterial, criarSombra } from '../materia/material';
+import { PASSO_DA_GENTE, trechosDaGente } from './material';
+import type { Corpo } from './corpo';
+import type { Poses } from './poses';
+
+export interface PresaNoOsso { readonly osso: number; readonly escala: number }
+
+export class FamiliaDeGente {
+  private readonly lote: LoteUnico;
+  private readonly material: MeshStandardMaterial;
+  private readonly profundidade: MeshDepthMaterial;
+  private readonly indices = new Map<string, number>();
+
+  constructor(cena: Scene, a: Ambiente, fracao: IUniform<number>, modelos: ReadonlyMap<string, Modelo>, poses: Poses, presa: PresaNoOsso | null = null) {
+    const nomes = [...modelos.keys()];
+    nomes.forEach((n, i) => { this.indices.set(n, i); });
+    this.lote = new LoteUnico(nomes.map((n) => ({ niveis: modelos.get(n)!.niveis, sombra: true })), PASSO_DA_GENTE);
+    const extras: Record<string, IUniform> = { uPoses: { value: poses.textura }, uFracao: fracao, ...this.lote.uniformes };
+    if (presa !== null) {
+      const p = poses.pivos[presa.osso]!;
+      extras['uPivoDaCarga'] = { value: new Vector4(p[0], p[1], p[2], presa.escala) };
+      extras['uOssoDaCarga'] = { value: presa.osso };
+    }
+    const nome = presa === null ? 'gente' : 'carga';
+    this.material = criarMaterial(nome, a, trechosDaGente(presa !== null), {}, extras);
+    this.profundidade = criarSombra(nome, a, trechosDaGente(presa !== null), extras);
+    this.lote.entrar(cena, this.material, this.profundidade);
+  }
+  tem(nome: string): boolean { return this.indices.has(nome); }
+  usar(nivel: number): void { for (let i = 0; i < this.indices.size; i += 1) this.lote.usar(i, nivel); }
+  limpar(): void { this.lote.fileiras.limpar(); }
+  por(nome: string, c: Corpo): void {
+    const m = this.indices.get(nome);
+    if (m === undefined) return;
+    const i = this.lote.fileiras.proxima(m);
+    const d = this.lote.fileiras.dados[m]!;
+    d[i] = c.x0; d[i + 1] = c.z0; d[i + 2] = c.g0; d[i + 3] = c.acaso;
+    d[i + 4] = c.x1; d[i + 5] = c.z1; d[i + 6] = c.g1; d[i + 7] = c.tamanho;
+    d[i + 8] = c.clipe.de; d[i + 9] = c.clipe.laco ? c.clipe.quadros : -c.clipe.quadros; d[i + 10] = c.fase0; d[i + 11] = c.fase1;
+    d[i + 12] = c.outro.de; d[i + 13] = c.outro.laco ? c.outro.quadros : -c.outro.quadros; d[i + 14] = c.outraFase0; d[i + 15] = c.outraFase1;
+    d[i + 16] = c.peso0; d[i + 17] = c.peso1; d[i + 18] = c.mostra; d[i + 19] = c.afundou;
+    d[i + 20] = c.r; d[i + 21] = c.g; d[i + 22] = c.b; d[i + 23] = c.clarao;
+  }
+  enviar(): void { this.lote.enviar(); }
+  get quantos(): number { return this.lote.fileiras.total; }
+  get fatias(): LoteUnico['fatias'] { return this.lote.fatias; }
+  descartar(): void { this.lote.descartar(); this.material.dispose(); this.profundidade.dispose(); }
+}

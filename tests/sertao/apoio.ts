@@ -7,9 +7,10 @@ import manifesto from '../../public/sertao-novo/manifesto.json';
 import { criarFerramenta } from '../../src/input/ferramenta';
 import type { GameState } from '../../src/sim/state';
 import type { Acervo } from '../../src/three/sertao/acervo';
-import { lerPoses } from '../../src/three/sertao/gente/poses';
+import { juntarPoses, lerPoses } from '../../src/three/sertao/gente/poses';
 import { lerGlb } from '../../src/three/sertao/materia/glb';
 import type { Modelo } from '../../src/three/sertao/materia/glb';
+import type { Fileiras } from '../../src/three/sertao/materia/lote-unico';
 import { criarMundo } from '../../src/three/sertao/mundo/mundo';
 import type { Mundo } from '../../src/three/sertao/mundo/mundo';
 import type { Mao, Quadro } from '../../src/three/sertao/nucleo/camada';
@@ -36,7 +37,7 @@ export function acervoDoDisco(): Acervo {
   pronto = {
     texturas: { cor: camadas(), relevo: camadas(), ruido: new DataTexture(new Uint8Array(4), 1, 1), descartar() { /* nada na placa */ } },
     plantas: grupo('plantas'), predios: grupo('predios'), mercadorias: grupo('mercadorias'), gente: grupo('gente'), icones: new Map(),
-    poses: { pe: lerPoses(bytes('gente/pe.poses').buffer as ArrayBuffer, 'pe'), montado: lerPoses(bytes('gente/montado.poses').buffer as ArrayBuffer, 'montado') },
+    poses: juntarPoses(lerPoses(bytes('gente/pe.poses').buffer as ArrayBuffer, 'pe'), lerPoses(bytes('gente/montado.poses').buffer as ArrayBuffer, 'montado')),
     descartar() { /* fica para o proximo teste */ },
   };
   return pronto;
@@ -75,6 +76,11 @@ export function resumoDaTela(t: Tela): Record<string, string> {
   t.cena.traverse((o) => {
     const m = o as Mesh;
     if (!m.isMesh || !m.visible) return;
+    const unico = m.userData['copias'] as Fileiras | undefined;
+    if (unico !== undefined) {
+      unico.dados.forEach((d, i) => { const n = unico.quantas[i]!; if (n > 0) malhas.push(`lote unico, malha ${String(i)} x ${String(n)}: ${de(d.subarray(0, n * unico.passo))}`); });
+      return;
+    }
     const g = m.geometry as InstancedBufferGeometry;
     const copias = g.isInstancedBufferGeometry ? g.instanceCount : 1;
     const numeros = Object.entries(g.attributes).filter(([, a]) => (a as { isInstancedBufferAttribute?: boolean }).isInstancedBufferAttribute === true)
@@ -86,6 +92,6 @@ export function resumoDaTela(t: Tela): Record<string, string> {
     const textura = (u as { value?: unknown }).value as DataTexture | undefined;
     if (textura?.isTexture && nome !== 'uCor' && nome !== 'uRelevo') partes[`textura ${nome}`] = de(textura.image.data as Uint8Array);
   }
-  partes['chao'] = t.mundo.chaoPintado().map(de).join(' ');
+  partes['chao'] = t.mundo.chaoPintado().map((c) => de(c.image.data as Uint8Array)).join(' ');
   return partes;
 }
