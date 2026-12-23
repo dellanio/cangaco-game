@@ -2,6 +2,7 @@
 // planta na mao, painel aberto. Aqui saem as fotos, os filmes e o diagnostico do desenho; a nota e escrita depois de abrir cada uma.
 //   node tools/sertao/regua.mjs [--saida docs/propostas/evidencias/regua] [--perfis alto,leve]
 import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import path from 'node:path';
 import { montarCenas } from './cenas-da-medida.mjs';
 import { FASE } from './cenarios-sim.mjs';
@@ -9,6 +10,7 @@ import { caderno, doCommit, fotografar, olhar, opcoes } from './foto.mjs';
 import { instrumentar, memoriaDeTextura, quantis } from './medida.mjs';
 import { abrirJogo, lerPlaca, RAIZ } from './navegador.mjs';
 
+const { apertar } = createRequire(import.meta.url)('../shots/_sala.js');
 const { opcao } = opcoes();
 const pasta = path.resolve(RAIZ, opcao('--saida', 'docs/propostas/evidencias/regua'));
 const { falhas, afirmar } = caderno();
@@ -62,7 +64,7 @@ for (const perfil of opcao('--perfis', 'alto,leve').split(',')) {
       await aba.evaluate(() => { window.__sertao.laco.retomar(); });
       await aba.waitForTimeout(((c.anda ?? 60) / 10) * 1000);
       if (c.mao === 'casa') { const p = await aba.evaluate(() => { const s = window.__sertao.estado(); const m = s.predios.ordem.map((id) => s.predios.porId[id]).find((q) => q.tipo === 'mill' && q.estado === 'completo'); return m === undefined ? null : { gx: m.gx + 1, gy: m.gy }; }); if (p !== null) { const t = await naTela(aba, p); await aba.mouse.click(t.x, t.y); } }
-      if (c.mao === 'planta') { await aba.click('#menu-build [data-predio="bakery"]').catch(() => undefined); const t = await naTela(aba, { gx: 44, gy: 37 }); await aba.mouse.move(t.x, t.y); }
+      if (c.mao === 'planta') { await apertar(aba, '#menu-build .subaba[data-grupo="comida"]'); await apertar(aba, '#menu-build [data-predio="bakery"]'); const t = await naTela(aba, { gx: 44, gy: 37 }); await aba.mouse.move(t.x, t.y); }
       if (c.mao === 'tropa') {
         const u = await primeiro(aba, 'bowman');
         if (afirmar(u !== null, `${perfil}/${c.nome}: ha atirador para escolher`)) { const t = await naTela(aba, u, 12); await aba.mouse.click(t.x, t.y); const d = await naTela(aba, { gx: 80, gy: 72 }); await aba.mouse.move(d.x, d.y); }
