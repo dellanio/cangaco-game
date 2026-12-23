@@ -66,4 +66,10 @@ vec3 comNevoa(vec3 cor) {
   vec3 lembranca = mix(vec3(cinza), cor, 0.45) * vec3(0.50, 0.47, 0.44);
   return mix(uCorDaNevoa * (0.85 + grao * 0.35), mix(lembranca, cor, visto), sabido);
 }
+/** O mapa acaba no mesmo papel escuro, e nao num corte reto. So o chao e a agua desbotam: gente, casa e marca na ultima celula ficam inteiras. */
+vec3 naBeira(vec3 cor) {
+  vec2 d = min(vMundo.xz, uMapa - vMundo.xz);
+  float grao = texture2D(uRuido, vMundo.xz * 0.11).g - 0.5;
+  return mix(uCorDaNevoa * (0.85 + grao * 0.35), cor, smoothstep(0.0, 1.0, min(d.x, d.y) * (1.5 + grao * 1.8)));
+}
 `;

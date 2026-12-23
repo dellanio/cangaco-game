@@ -11626,6 +11626,7 @@ caiu: o obreiro repunha a vida perdida sem gastar material. No KaM o esforço da
 8. **Roça velha não é terra nua.** A roça que já vem no mapa sem colheita (o canavial de Santa Rita são 5.009 células) mostra o restolho: a soca cortada e a palha no chão. Semeada, o restolho some. A terra que o
    jogador acabou de arar, fora da roça do mapa, continua nua: o restolho nunca aparece onde nada foi plantado antes, e nunca é mais alto que a cana recém-brotada.
 9. Uma captura por fase, na abertura e no lugar da decisão, com o que se reconhece escrito na crítica.
+10. **O mapa não acaba num corte reto.** Na última célula, o chão e a água desbotam até o papel escuro do fundo. Gente, casa, planta na mão e marcas continuam inteiras ali.
 
 #### K-TELA-ROTEIRO-DA-CAMPANHA — abertura, falas, objetivos, motivo da derrota e desfecho
 **Aceite (escrito antes do código):**

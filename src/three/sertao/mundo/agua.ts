@@ -39,6 +39,7 @@ const TRECHOS: Trechos = {
   vec3 nm = normalize(vec3(-crespo.x, 1.0, -crespo.y));
   normal = normalize((viewMatrix * vec4(nm, 0.0)).xyz);
 `,
+  naBeira: true,
   depois: 'opaco = smoothstep(0.0, 0.075, funda) * mix(0.72, 0.97, smoothstep(0.05, 0.35, funda));',
 };
 

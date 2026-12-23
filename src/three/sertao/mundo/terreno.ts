@@ -175,6 +175,7 @@ float entra(float peso, float alto) { return smoothstep(0.0, 1.0, clamp(peso * 2
   nm = normalize(nm + vec3(rel.x * 2.0 - 1.0, 0.0, leira.y - (rel.y * 2.0 - 1.0)) * 0.95);
   normal = normalize((viewMatrix * vec4(nm, 0.0)).xyz);
 `,
+  naBeira: true,
 };
 
 export interface Terreno { enquadrar(v: Vista, folga: number): void; readonly setores: number; descartar(): void }
