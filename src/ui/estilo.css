@@ -199,6 +199,8 @@ button[aria-disabled="true"] {
   border: 2px solid var(--tinta); font: 12px/1.2 var(--fonte-display); white-space: nowrap;
 }
 #minimapa .contador-de-paz[hidden] { display: none; }
+/* K-TELA-MINIMAPA-SEM-ZONA-MORTA: os dois ficam por cima do mapa, e o clique e dele */
+#minimapa .aviso-tempo, #minimapa .contador-de-paz { pointer-events: none; }
 
 /* 4. os recursos: uma tabua escura por recurso, dois rebites cada */
 #hud { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
@@ -1012,7 +1014,7 @@ body[data-menu] #ajuda { z-index: 30; }
 /* E-TELA-CONFIGURAR-PARTIDA — a paz da escaramuca */
 #menu-inicial h2 { margin: 0; font-size: 20px; text-align: center; }
 #menu-inicial .campo { display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
-#menu-inicial select {
+#menu-inicial select, #opcoes-de-som select {
   font: 15px/1.2 var(--fonte-corpo); padding: 6px 8px; color: var(--tinta);
   background: var(--papel); border: 2px solid var(--tinta); border-radius: 0;
 }
