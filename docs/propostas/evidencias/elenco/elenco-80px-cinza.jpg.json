@@ -1,0 +1,316 @@
+{
+  "camera": {
+    "pxPorCelula": 80,
+    "centro": [
+      56.5,
+      36.5
+    ]
+  },
+  "lado": 0,
+  "semente": 1,
+  "tick": 1,
+  "hash": "ea2f7f77673483c6",
+  "clima": "chuva",
+  "resolucao": [
+    1920,
+    1080
+  ],
+  "perfil": "alto",
+  "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "semModelo": [],
+  "leitura": "cinza",
+  "nivelDeDetalhe": 0,
+  "onde": {
+    "serf": {
+      "frente": [
+        88,
+        142
+      ],
+      "costas": [
+        168,
+        141
+      ]
+    },
+    "laborer": {
+      "frente": [
+        328,
+        138
+      ],
+      "costas": [
+        408,
+        137
+      ]
+    },
+    "stonemason": {
+      "frente": [
+        568,
+        134
+      ],
+      "costas": [
+        648,
+        133
+      ]
+    },
+    "woodcutter": {
+      "frente": [
+        808,
+        130
+      ],
+      "costas": [
+        888,
+        129
+      ]
+    },
+    "carpenter": {
+      "frente": [
+        1048,
+        128
+      ],
+      "costas": [
+        1128,
+        128
+      ]
+    },
+    "farmer": {
+      "frente": [
+        1288,
+        130
+      ],
+      "costas": [
+        1368,
+        131
+      ]
+    },
+    "baker": {
+      "frente": [
+        88,
+        268
+      ],
+      "costas": [
+        168,
+        267
+      ]
+    },
+    "animal_breeder": {
+      "frente": [
+        328,
+        265
+      ],
+      "costas": [
+        408,
+        264
+      ]
+    },
+    "butcher": {
+      "frente": [
+        568,
+        262
+      ],
+      "costas": [
+        648,
+        260
+      ]
+    },
+    "fisherman": {
+      "frente": [
+        808,
+        257
+      ],
+      "costas": [
+        888,
+        256
+      ]
+    },
+    "miner": {
+      "frente": [
+        1048,
+        255
+      ],
+      "costas": [
+        1128,
+        256
+      ]
+    },
+    "metallurgist": {
+      "frente": [
+        1288,
+        258
+      ],
+      "costas": [
+        1368,
+        260
+      ]
+    },
+    "blacksmith": {
+      "frente": [
+        88,
+        395
+      ],
+      "costas": [
+        168,
+        394
+      ]
+    },
+    "recruit": {
+      "frente": [
+        328,
+        393
+      ],
+      "costas": [
+        408,
+        392
+      ]
+    },
+    "militia": {
+      "frente": [
+        568,
+        389
+      ],
+      "costas": [
+        648,
+        387
+      ]
+    },
+    "axe_fighter": {
+      "frente": [
+        808,
+        384
+      ],
+      "costas": [
+        888,
+        383
+      ]
+    },
+    "sword_fighter": {
+      "frente": [
+        1048,
+        383
+      ],
+      "costas": [
+        1128,
+        383
+      ]
+    },
+    "bowman": {
+      "frente": [
+        1288,
+        387
+      ],
+      "costas": [
+        1368,
+        389
+      ]
+    },
+    "crossbowman": {
+      "frente": [
+        88,
+        522
+      ],
+      "costas": [
+        168,
+        522
+      ]
+    },
+    "lance_carrier": {
+      "frente": [
+        328,
+        520
+      ],
+      "costas": [
+        408,
+        519
+      ]
+    },
+    "pikeman": {
+      "frente": [
+        568,
+        517
+      ],
+      "costas": [
+        648,
+        515
+      ]
+    },
+    "scout": {
+      "frente": [
+        808,
+        512
+      ],
+      "costas": [
+        888,
+        511
+      ]
+    },
+    "knight": {
+      "frente": [
+        1048,
+        511
+      ],
+      "costas": [
+        1128,
+        512
+      ]
+    },
+    "priest": {
+      "frente": [
+        1288,
+        516
+      ],
+      "costas": [
+        1368,
+        518
+      ]
+    },
+    "rebel": {
+      "frente": [
+        88,
+        649
+      ],
+      "costas": [
+        168,
+        648
+      ]
+    },
+    "rogue": {
+      "frente": [
+        328,
+        648
+      ],
+      "costas": [
+        408,
+        647
+      ]
+    },
+    "vagabond": {
+      "frente": [
+        568,
+        644
+      ],
+      "costas": [
+        648,
+        642
+      ]
+    },
+    "barbarian": {
+      "frente": [
+        808,
+        640
+      ],
+      "costas": [
+        888,
+        639
+      ]
+    },
+    "warrior": {
+      "frente": [
+        1048,
+        640
+      ],
+      "costas": [
+        1128,
+        641
+      ]
+    }
+  },
+  "sha256": "612b7a221716ff3a9c58f985dc3fcc094e9322f87729f022dbc8f104f1c7094a"
+}

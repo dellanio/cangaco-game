@@ -1,0 +1,63 @@
+{
+  "camera": {
+    "pxPorCelula": 80,
+    "centro": [
+      40.5,
+      44.5
+    ]
+  },
+  "lado": 0,
+  "semente": 1,
+  "tick": 1908,
+  "hash": "a07cd099a703ef4b",
+  "clima": "chuva",
+  "resolucao": [
+    1920,
+    1080
+  ],
+  "perfil": "alto",
+  "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "semModelo": [],
+  "leitura": "cinza",
+  "momento": "fim",
+  "situacao": {
+    "nossos": 10,
+    "deles": 14,
+    "lutando": 4,
+    "frente": {
+      "gx": 41.25,
+      "gy": 41.5
+    },
+    "noAr": 3
+  },
+  "tela": {
+    "ameacas": 3,
+    "alvos": 0,
+    "celulasNoAlcance": 146,
+    "marcas": 23,
+    "mira": null,
+    "cursor": "",
+    "destino": {
+      "gx": 45,
+      "gy": 46
+    },
+    "contas": {
+      "disparo": 1179,
+      "acerto": 704,
+      "erro": 2027,
+      "chao": 221,
+      "casa": 0,
+      "conversao": 0,
+      "amigo": 0
+    },
+    "noAr": 3,
+    "noChao": 15,
+    "destinos": 0,
+    "corpos": 24,
+    "caidos": 3,
+    "naMao": 10,
+    "chamadas": 15,
+    "triangulos": 157243
+  },
+  "sha256": "3a51a47fa7551df26e15d6a7ed3b45b5d13ec9eef7b99e483317addaaeff6347"
+}

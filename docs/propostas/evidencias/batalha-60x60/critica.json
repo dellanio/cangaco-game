@@ -13,7 +13,7 @@
       "frente": "A linha de contato corta o centro do quadro, da cavalaria vermelha a oeste ate os quatro cavaleiros a leste; as fileiras de tras ainda chegam em coluna.",
       "ameaca": "As setas vermelhas no pe dos inimigos que lutam com o bando escolhido, no centro e a sudoeste dele.",
       "destino": "A mira quadrada vermelha em volta do inimigo escolhido, no meio da linha: com ordem de ataque o destino e o alvo.",
-      "resultado": "Aneis que se abrem em quem perdeu vida, no centro da linha, e a barra curta do decimo retrato no pe da tela; o caido fica no chao sem aro."
+      "resultado": "Aneis que se abrem em quem perdeu vida, no centro da linha, e a barra curta do decimo retrato no pe da tela. O painel conta 7 Vaqueiros, um a menos que os 8 da aproximacao; o caido nao se ve neste quadro."
     },
     "fim": {
       "lados": "Dez atiradores nossos em duas fileiras ao norte, com aro; quatorze deles espalhados ao sul, com divisa. A mancha de alcance fica entre os dois.",

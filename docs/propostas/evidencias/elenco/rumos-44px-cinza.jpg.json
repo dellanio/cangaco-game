@@ -1,0 +1,128 @@
+{
+  "camera": {
+    "pxPorCelula": 44,
+    "centro": [
+      55.5,
+      34.5
+    ]
+  },
+  "lado": 0,
+  "semente": 1,
+  "tick": 1,
+  "hash": "9f41beb0446fae8d",
+  "clima": "chuva",
+  "resolucao": [
+    1920,
+    1080
+  ],
+  "perfil": "alto",
+  "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "semModelo": [],
+  "leitura": "cinza",
+  "nivelDeDetalhe": 0,
+  "onde": {
+    "militia": {
+      "norte": [
+        48,
+        78
+      ],
+      "nordeste": [
+        136,
+        77
+      ],
+      "leste": [
+        224,
+        75
+      ],
+      "sudeste": [
+        312,
+        74
+      ],
+      "sul": [
+        400,
+        72
+      ],
+      "sudoeste": [
+        488,
+        71
+      ],
+      "oeste": [
+        576,
+        70
+      ],
+      "noroeste": [
+        664,
+        71
+      ]
+    },
+    "knight": {
+      "norte": [
+        48,
+        148
+      ],
+      "nordeste": [
+        136,
+        146
+      ],
+      "leste": [
+        224,
+        145
+      ],
+      "sudeste": [
+        312,
+        144
+      ],
+      "sul": [
+        400,
+        142
+      ],
+      "sudoeste": [
+        488,
+        141
+      ],
+      "oeste": [
+        576,
+        140
+      ],
+      "noroeste": [
+        664,
+        141
+      ]
+    },
+    "serf": {
+      "norte": [
+        48,
+        217
+      ],
+      "nordeste": [
+        136,
+        216
+      ],
+      "leste": [
+        224,
+        215
+      ],
+      "sudeste": [
+        312,
+        214
+      ],
+      "sul": [
+        400,
+        212
+      ],
+      "sudoeste": [
+        488,
+        211
+      ],
+      "oeste": [
+        576,
+        210
+      ],
+      "noroeste": [
+        664,
+        212
+      ]
+    }
+  },
+  "sha256": "be0edfdecdbe32c1ddbe8b42b3732e483c0d9821bb4211d36fd6c74a01d51067"
+}

@@ -1,0 +1,257 @@
+{
+  "commit": "70d2363fef1599f09f9e0ec54f0ad1891a140e89",
+  "arvoreLimpa": true,
+  "navegador": "153.0.8010.12",
+  "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "unidades": 29,
+  "falhas": [],
+  "erros": [],
+  "grade": {
+    "serf": {
+      "numero": 1,
+      "linha": 1,
+      "coluna": 1,
+      "nome": "Carregador"
+    },
+    "laborer": {
+      "numero": 2,
+      "linha": 1,
+      "coluna": 2,
+      "nome": "Obreiro"
+    },
+    "stonemason": {
+      "numero": 3,
+      "linha": 1,
+      "coluna": 3,
+      "nome": "Cabra da Pedreira"
+    },
+    "woodcutter": {
+      "numero": 4,
+      "linha": 1,
+      "coluna": 4,
+      "nome": "Lenhador"
+    },
+    "carpenter": {
+      "numero": 5,
+      "linha": 1,
+      "coluna": 5,
+      "nome": "Carpina"
+    },
+    "farmer": {
+      "numero": 6,
+      "linha": 1,
+      "coluna": 6,
+      "nome": "Roceiro"
+    },
+    "baker": {
+      "numero": 7,
+      "linha": 2,
+      "coluna": 1,
+      "nome": "Forneiro"
+    },
+    "animal_breeder": {
+      "numero": 8,
+      "linha": 2,
+      "coluna": 2,
+      "nome": "Criador"
+    },
+    "butcher": {
+      "numero": 9,
+      "linha": 2,
+      "coluna": 3,
+      "nome": "Carneador"
+    },
+    "fisherman": {
+      "numero": 10,
+      "linha": 2,
+      "coluna": 4,
+      "nome": "Pescador"
+    },
+    "miner": {
+      "numero": 11,
+      "linha": 2,
+      "coluna": 5,
+      "nome": "Mineiro"
+    },
+    "metallurgist": {
+      "numero": 12,
+      "linha": 2,
+      "coluna": 6,
+      "nome": "Fundidor"
+    },
+    "blacksmith": {
+      "numero": 13,
+      "linha": 3,
+      "coluna": 1,
+      "nome": "Ferreiro"
+    },
+    "recruit": {
+      "numero": 14,
+      "linha": 3,
+      "coluna": 2,
+      "nome": "Aprendiz"
+    },
+    "militia": {
+      "numero": 15,
+      "linha": 3,
+      "coluna": 3,
+      "nome": "Cabra"
+    },
+    "axe_fighter": {
+      "numero": 16,
+      "linha": 3,
+      "coluna": 4,
+      "nome": "Cabra de Gibão"
+    },
+    "sword_fighter": {
+      "numero": 17,
+      "linha": 3,
+      "coluna": 5,
+      "nome": "Valente"
+    },
+    "bowman": {
+      "numero": 18,
+      "linha": 3,
+      "coluna": 6,
+      "nome": "Bodoqueiro"
+    },
+    "crossbowman": {
+      "numero": 19,
+      "linha": 4,
+      "coluna": 1,
+      "nome": "Cabra de Fogo"
+    },
+    "lance_carrier": {
+      "numero": 20,
+      "linha": 4,
+      "coluna": 2,
+      "nome": "Aguilhadeiro"
+    },
+    "pikeman": {
+      "numero": 21,
+      "linha": 4,
+      "coluna": 3,
+      "nome": "Ferrão"
+    },
+    "scout": {
+      "numero": 22,
+      "linha": 4,
+      "coluna": 4,
+      "nome": "Vaqueiro"
+    },
+    "knight": {
+      "numero": 23,
+      "linha": 4,
+      "coluna": 5,
+      "nome": "Capitão do Bando"
+    },
+    "priest": {
+      "numero": 24,
+      "linha": 4,
+      "coluna": 6,
+      "nome": "Padre"
+    },
+    "rebel": {
+      "numero": 25,
+      "linha": 5,
+      "coluna": 1,
+      "nome": "Retirante"
+    },
+    "rogue": {
+      "numero": 26,
+      "linha": 5,
+      "coluna": 2,
+      "nome": "Emboscador"
+    },
+    "vagabond": {
+      "numero": 27,
+      "linha": 5,
+      "coluna": 3,
+      "nome": "Andarilho"
+    },
+    "barbarian": {
+      "numero": 28,
+      "linha": 5,
+      "coluna": 4,
+      "nome": "Bruto do Mato"
+    },
+    "warrior": {
+      "numero": 29,
+      "linha": 5,
+      "coluna": 5,
+      "nome": "Jagunço"
+    }
+  },
+  "fotos": [
+    {
+      "arquivo": "elenco-80px-cor.jpg",
+      "leitura": "cor",
+      "pxPorCelula": 80,
+      "nivelDeDetalhe": 0,
+      "sha256": "726d7eb353da9b5ec6126a1ca3753d2eb11d151e3a0a2948755d66b012fa1ce6"
+    },
+    {
+      "arquivo": "elenco-80px-cinza.jpg",
+      "leitura": "cinza",
+      "pxPorCelula": 80,
+      "nivelDeDetalhe": 0,
+      "sha256": "612b7a221716ff3a9c58f985dc3fcc094e9322f87729f022dbc8f104f1c7094a"
+    },
+    {
+      "arquivo": "elenco-44px-cor.jpg",
+      "leitura": "cor",
+      "pxPorCelula": 44,
+      "nivelDeDetalhe": 0,
+      "sha256": "8f8cbf5cd56dffd8e4ca0870c47e90fe78b6a115c87687fcbb1575ba8be36a35"
+    },
+    {
+      "arquivo": "elenco-44px-cinza.jpg",
+      "leitura": "cinza",
+      "pxPorCelula": 44,
+      "nivelDeDetalhe": 0,
+      "sha256": "9d0eb5fd9fb55265b6126f5e48a9e079cce7e18be1f2c144348c7484b490e8d5"
+    },
+    {
+      "arquivo": "elenco-22px-cor.jpg",
+      "leitura": "cor",
+      "pxPorCelula": 22,
+      "nivelDeDetalhe": 1,
+      "sha256": "a20f07aa373c2d811aeecfc9739f01d4ea59615d71abc2b275dde1de3a44dd82"
+    },
+    {
+      "arquivo": "elenco-22px-cinza.jpg",
+      "leitura": "cinza",
+      "pxPorCelula": 22,
+      "nivelDeDetalhe": 1,
+      "sha256": "0d48ada2500d087a1517ba422250088020aed69dc54192ce8f49dc55fc83fd81"
+    },
+    {
+      "arquivo": "rumos-80px-cor.jpg",
+      "leitura": "cor",
+      "pxPorCelula": 80,
+      "nivelDeDetalhe": 0,
+      "sha256": "1bdde145f1f787ca6623ad31981a68af96c021eb9e34f1436595a8bbbe605f90"
+    },
+    {
+      "arquivo": "rumos-80px-cinza.jpg",
+      "leitura": "cinza",
+      "pxPorCelula": 80,
+      "nivelDeDetalhe": 0,
+      "sha256": "9c7b192c311ee66229ded2856c911aeb225cf8e83857d138da9386d5655dc63e"
+    },
+    {
+      "arquivo": "rumos-44px-cor.jpg",
+      "leitura": "cor",
+      "pxPorCelula": 44,
+      "nivelDeDetalhe": 0,
+      "sha256": "47bd3e0125795a9aff0cc6f87c8b3071e6bf6056267046c8edf1d7c6d53a3bd8"
+    },
+    {
+      "arquivo": "rumos-44px-cinza.jpg",
+      "leitura": "cinza",
+      "pxPorCelula": 44,
+      "nivelDeDetalhe": 0,
+      "sha256": "be0edfdecdbe32c1ddbe8b42b3732e483c0d9821bb4211d36fd6c74a01d51067"
+    }
+  ]
+}

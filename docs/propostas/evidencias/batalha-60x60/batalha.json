@@ -1,0 +1,888 @@
+{
+  "commit": "70d2363fef1599f09f9e0ec54f0ad1891a140e89",
+  "arvoreLimpa": true,
+  "navegador": "153.0.8010.12",
+  "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "semente": 1,
+  "ordens": [
+    {
+      "tick": 3,
+      "pedido": "MoveUnits",
+      "saiu": [
+        "MoveUnits"
+      ]
+    },
+    {
+      "tick": 92,
+      "pedido": "AttackUnit",
+      "saiu": [
+        "AttackUnit"
+      ]
+    },
+    {
+      "tick": 1577,
+      "pedido": "AttackUnit",
+      "saiu": [
+        "AttackUnit"
+      ]
+    },
+    {
+      "tick": 1698,
+      "pedido": "AttackUnit",
+      "saiu": [
+        "AttackUnit"
+      ]
+    }
+  ],
+  "fotos": [
+    {
+      "arquivo": "aproximacao-80px-cor.jpg",
+      "momento": "aproximacao",
+      "leitura": "cor",
+      "pxPorCelula": 80,
+      "tick": 11,
+      "hash": "f17ee8d4c40c01d2",
+      "sha256": "3b626aaa838cb4954747bdb93597b57a29b4e53a7ae057b1b46c93c2dcf02620",
+      "situacao": {
+        "nossos": 60,
+        "deles": 60,
+        "lutando": 0,
+        "frente": null,
+        "noAr": 0
+      },
+      "tela": {
+        "ameacas": 0,
+        "alvos": 0,
+        "celulasNoAlcance": 219,
+        "marcas": 129,
+        "mira": null,
+        "cursor": "",
+        "destino": {
+          "gx": 45,
+          "gy": 46
+        },
+        "contas": {
+          "disparo": 0,
+          "acerto": 0,
+          "erro": 0,
+          "chao": 0,
+          "casa": 0,
+          "conversao": 0,
+          "amigo": 0
+        },
+        "noAr": 0,
+        "noChao": 0,
+        "destinos": 4,
+        "corpos": 120,
+        "caidos": 0,
+        "naMao": 60,
+        "chamadas": 13,
+        "triangulos": 454457
+      }
+    },
+    {
+      "arquivo": "aproximacao-80px-cinza.jpg",
+      "momento": "aproximacao",
+      "leitura": "cinza",
+      "pxPorCelula": 80,
+      "tick": 11,
+      "hash": "f17ee8d4c40c01d2",
+      "sha256": "228b1753e72fad89a9620a52d78f803e76d59387b7a83be4fa310a5068a330da",
+      "situacao": {
+        "nossos": 60,
+        "deles": 60,
+        "lutando": 0,
+        "frente": null,
+        "noAr": 0
+      },
+      "tela": {
+        "ameacas": 0,
+        "alvos": 0,
+        "celulasNoAlcance": 219,
+        "marcas": 129,
+        "mira": null,
+        "cursor": "",
+        "destino": {
+          "gx": 45,
+          "gy": 46
+        },
+        "contas": {
+          "disparo": 0,
+          "acerto": 0,
+          "erro": 0,
+          "chao": 0,
+          "casa": 0,
+          "conversao": 0,
+          "amigo": 0
+        },
+        "noAr": 0,
+        "noChao": 0,
+        "destinos": 4,
+        "corpos": 120,
+        "caidos": 0,
+        "naMao": 60,
+        "chamadas": 13,
+        "triangulos": 454457
+      }
+    },
+    {
+      "arquivo": "aproximacao-44px-cor.jpg",
+      "momento": "aproximacao",
+      "leitura": "cor",
+      "pxPorCelula": 44,
+      "tick": 11,
+      "hash": "f17ee8d4c40c01d2",
+      "sha256": "fa5b33b593061c359a40d269236f3e3a5e66f5f26c728023dcc546c4b08694b9",
+      "situacao": {
+        "nossos": 60,
+        "deles": 60,
+        "lutando": 0,
+        "frente": null,
+        "noAr": 0
+      },
+      "tela": {
+        "ameacas": 0,
+        "alvos": 0,
+        "celulasNoAlcance": 219,
+        "marcas": 129,
+        "mira": null,
+        "cursor": "",
+        "destino": {
+          "gx": 45,
+          "gy": 46
+        },
+        "contas": {
+          "disparo": 0,
+          "acerto": 0,
+          "erro": 0,
+          "chao": 0,
+          "casa": 0,
+          "conversao": 0,
+          "amigo": 0
+        },
+        "noAr": 0,
+        "noChao": 0,
+        "destinos": 4,
+        "corpos": 120,
+        "caidos": 0,
+        "naMao": 60,
+        "chamadas": 15,
+        "triangulos": 493563
+      }
+    },
+    {
+      "arquivo": "aproximacao-44px-cinza.jpg",
+      "momento": "aproximacao",
+      "leitura": "cinza",
+      "pxPorCelula": 44,
+      "tick": 11,
+      "hash": "f17ee8d4c40c01d2",
+      "sha256": "1b4785299a0d529c3b654aa5756547512b353188c6b6242d39449045e864f8be",
+      "situacao": {
+        "nossos": 60,
+        "deles": 60,
+        "lutando": 0,
+        "frente": null,
+        "noAr": 0
+      },
+      "tela": {
+        "ameacas": 0,
+        "alvos": 0,
+        "celulasNoAlcance": 219,
+        "marcas": 129,
+        "mira": null,
+        "cursor": "",
+        "destino": {
+          "gx": 45,
+          "gy": 46
+        },
+        "contas": {
+          "disparo": 0,
+          "acerto": 0,
+          "erro": 0,
+          "chao": 0,
+          "casa": 0,
+          "conversao": 0,
+          "amigo": 0
+        },
+        "noAr": 0,
+        "noChao": 0,
+        "destinos": 4,
+        "corpos": 120,
+        "caidos": 0,
+        "naMao": 60,
+        "chamadas": 15,
+        "triangulos": 493563
+      }
+    },
+    {
+      "arquivo": "aproximacao-22px-cor.jpg",
+      "momento": "aproximacao",
+      "leitura": "cor",
+      "pxPorCelula": 22,
+      "tick": 11,
+      "hash": "f17ee8d4c40c01d2",
+      "sha256": "48a8a5130e22cbfca8623c42ac36f329b3e34c1fda01751c6010e417e1529370",
+      "situacao": {
+        "nossos": 60,
+        "deles": 60,
+        "lutando": 0,
+        "frente": null,
+        "noAr": 0
+      },
+      "tela": {
+        "ameacas": 0,
+        "alvos": 0,
+        "celulasNoAlcance": 219,
+        "marcas": 128,
+        "mira": null,
+        "cursor": "",
+        "destino": {
+          "gx": 45,
+          "gy": 46
+        },
+        "contas": {
+          "disparo": 0,
+          "acerto": 0,
+          "erro": 0,
+          "chao": 0,
+          "casa": 0,
+          "conversao": 0,
+          "amigo": 0
+        },
+        "noAr": 0,
+        "noChao": 0,
+        "destinos": 4,
+        "corpos": 120,
+        "caidos": 0,
+        "naMao": 60,
+        "chamadas": 15,
+        "triangulos": 321058
+      }
+    },
+    {
+      "arquivo": "aproximacao-22px-cinza.jpg",
+      "momento": "aproximacao",
+      "leitura": "cinza",
+      "pxPorCelula": 22,
+      "tick": 11,
+      "hash": "f17ee8d4c40c01d2",
+      "sha256": "853a77807b6e9365f30da2f04d53d2b31bdccc4587992e7c0c4bef0f03fb9b14",
+      "situacao": {
+        "nossos": 60,
+        "deles": 60,
+        "lutando": 0,
+        "frente": null,
+        "noAr": 0
+      },
+      "tela": {
+        "ameacas": 0,
+        "alvos": 0,
+        "celulasNoAlcance": 219,
+        "marcas": 128,
+        "mira": null,
+        "cursor": "",
+        "destino": {
+          "gx": 45,
+          "gy": 46
+        },
+        "contas": {
+          "disparo": 0,
+          "acerto": 0,
+          "erro": 0,
+          "chao": 0,
+          "casa": 0,
+          "conversao": 0,
+          "amigo": 0
+        },
+        "noAr": 0,
+        "noChao": 0,
+        "destinos": 4,
+        "corpos": 120,
+        "caidos": 0,
+        "naMao": 60,
+        "chamadas": 15,
+        "triangulos": 321058
+      }
+    },
+    {
+      "arquivo": "choque-80px-cor.jpg",
+      "momento": "choque",
+      "leitura": "cor",
+      "pxPorCelula": 80,
+      "tick": 106,
+      "hash": "13e25da78ad5f38b",
+      "sha256": "d6c8fd619049bc29670b89ee24c982d0401c6c55f0719a3d0df9af3a3d79807b",
+      "situacao": {
+        "nossos": 59,
+        "deles": 59,
+        "lutando": 35,
+        "frente": {
+          "gx": 44.114285714285714,
+          "gy": 45
+        },
+        "noAr": 10
+      },
+      "tela": {
+        "ameacas": 5,
+        "alvos": 1,
+        "celulasNoAlcance": 174,
+        "marcas": 129,
+        "mira": "b013",
+        "cursor": "crosshair",
+        "destino": {
+          "gx": 45,
+          "gy": 46
+        },
+        "contas": {
+          "disparo": 33,
+          "acerto": 46,
+          "erro": 119,
+          "chao": 3,
+          "casa": 0,
+          "conversao": 0,
+          "amigo": 0
+        },
+        "noAr": 10,
+        "noChao": 15,
+        "destinos": 0,
+        "corpos": 118,
+        "caidos": 2,
+        "naMao": 60,
+        "chamadas": 14,
+        "triangulos": 455303
+      }
+    },
+    {
+      "arquivo": "choque-80px-cinza.jpg",
+      "momento": "choque",
+      "leitura": "cinza",
+      "pxPorCelula": 80,
+      "tick": 106,
+      "hash": "13e25da78ad5f38b",
+      "sha256": "b753a7460871bc6f7149f83983f56360f4faeafbc9b32911dadecdee2bfb66f2",
+      "situacao": {
+        "nossos": 59,
+        "deles": 59,
+        "lutando": 35,
+        "frente": {
+          "gx": 44.114285714285714,
+          "gy": 45
+        },
+        "noAr": 10
+      },
+      "tela": {
+        "ameacas": 5,
+        "alvos": 1,
+        "celulasNoAlcance": 174,
+        "marcas": 129,
+        "mira": "b013",
+        "cursor": "crosshair",
+        "destino": {
+          "gx": 45,
+          "gy": 46
+        },
+        "contas": {
+          "disparo": 33,
+          "acerto": 46,
+          "erro": 119,
+          "chao": 3,
+          "casa": 0,
+          "conversao": 0,
+          "amigo": 0
+        },
+        "noAr": 10,
+        "noChao": 15,
+        "destinos": 0,
+        "corpos": 118,
+        "caidos": 2,
+        "naMao": 60,
+        "chamadas": 14,
+        "triangulos": 455303
+      }
+    },
+    {
+      "arquivo": "choque-44px-cor.jpg",
+      "momento": "choque",
+      "leitura": "cor",
+      "pxPorCelula": 44,
+      "tick": 106,
+      "hash": "13e25da78ad5f38b",
+      "sha256": "357e9ba969e530ac46feae2765d6d8bb0ac576219822cc4b54bead0804c41db4",
+      "situacao": {
+        "nossos": 59,
+        "deles": 59,
+        "lutando": 35,
+        "frente": {
+          "gx": 44.114285714285714,
+          "gy": 45
+        },
+        "noAr": 10
+      },
+      "tela": {
+        "ameacas": 5,
+        "alvos": 1,
+        "celulasNoAlcance": 174,
+        "marcas": 129,
+        "mira": "b013",
+        "cursor": "crosshair",
+        "destino": {
+          "gx": 45,
+          "gy": 46
+        },
+        "contas": {
+          "disparo": 33,
+          "acerto": 46,
+          "erro": 119,
+          "chao": 3,
+          "casa": 0,
+          "conversao": 0,
+          "amigo": 0
+        },
+        "noAr": 10,
+        "noChao": 15,
+        "destinos": 0,
+        "corpos": 118,
+        "caidos": 2,
+        "naMao": 60,
+        "chamadas": 16,
+        "triangulos": 515045
+      }
+    },
+    {
+      "arquivo": "choque-44px-cinza.jpg",
+      "momento": "choque",
+      "leitura": "cinza",
+      "pxPorCelula": 44,
+      "tick": 106,
+      "hash": "13e25da78ad5f38b",
+      "sha256": "830df2989d7307ab2789b454f0c5dad4ab8e1287d968d9bf9236cd476c6228dc",
+      "situacao": {
+        "nossos": 59,
+        "deles": 59,
+        "lutando": 35,
+        "frente": {
+          "gx": 44.114285714285714,
+          "gy": 45
+        },
+        "noAr": 10
+      },
+      "tela": {
+        "ameacas": 5,
+        "alvos": 1,
+        "celulasNoAlcance": 174,
+        "marcas": 129,
+        "mira": "b013",
+        "cursor": "crosshair",
+        "destino": {
+          "gx": 45,
+          "gy": 46
+        },
+        "contas": {
+          "disparo": 33,
+          "acerto": 46,
+          "erro": 119,
+          "chao": 3,
+          "casa": 0,
+          "conversao": 0,
+          "amigo": 0
+        },
+        "noAr": 10,
+        "noChao": 15,
+        "destinos": 0,
+        "corpos": 118,
+        "caidos": 2,
+        "naMao": 60,
+        "chamadas": 16,
+        "triangulos": 515045
+      }
+    },
+    {
+      "arquivo": "choque-22px-cor.jpg",
+      "momento": "choque",
+      "leitura": "cor",
+      "pxPorCelula": 22,
+      "tick": 106,
+      "hash": "13e25da78ad5f38b",
+      "sha256": "7a4fbf0f4eca8658a3d7238fbd49ee53244f8fced994cec010322a9d893d68bc",
+      "situacao": {
+        "nossos": 59,
+        "deles": 59,
+        "lutando": 35,
+        "frente": {
+          "gx": 44.114285714285714,
+          "gy": 45
+        },
+        "noAr": 10
+      },
+      "tela": {
+        "ameacas": 5,
+        "alvos": 1,
+        "celulasNoAlcance": 174,
+        "marcas": 129,
+        "mira": "b013",
+        "cursor": "crosshair",
+        "destino": {
+          "gx": 45,
+          "gy": 46
+        },
+        "contas": {
+          "disparo": 33,
+          "acerto": 46,
+          "erro": 119,
+          "chao": 3,
+          "casa": 0,
+          "conversao": 0,
+          "amigo": 0
+        },
+        "noAr": 10,
+        "noChao": 15,
+        "destinos": 0,
+        "corpos": 118,
+        "caidos": 2,
+        "naMao": 60,
+        "chamadas": 16,
+        "triangulos": 326522
+      }
+    },
+    {
+      "arquivo": "choque-22px-cinza.jpg",
+      "momento": "choque",
+      "leitura": "cinza",
+      "pxPorCelula": 22,
+      "tick": 106,
+      "hash": "13e25da78ad5f38b",
+      "sha256": "bcdec7945640726a81a5b0b197d7834f4f200d4bba5832802c697a5a99dc0e5b",
+      "situacao": {
+        "nossos": 59,
+        "deles": 59,
+        "lutando": 35,
+        "frente": {
+          "gx": 44.114285714285714,
+          "gy": 45
+        },
+        "noAr": 10
+      },
+      "tela": {
+        "ameacas": 5,
+        "alvos": 1,
+        "celulasNoAlcance": 174,
+        "marcas": 129,
+        "mira": "b013",
+        "cursor": "crosshair",
+        "destino": {
+          "gx": 45,
+          "gy": 46
+        },
+        "contas": {
+          "disparo": 33,
+          "acerto": 46,
+          "erro": 119,
+          "chao": 3,
+          "casa": 0,
+          "conversao": 0,
+          "amigo": 0
+        },
+        "noAr": 10,
+        "noChao": 15,
+        "destinos": 0,
+        "corpos": 118,
+        "caidos": 2,
+        "naMao": 60,
+        "chamadas": 16,
+        "triangulos": 326522
+      }
+    },
+    {
+      "arquivo": "fim-80px-cor.jpg",
+      "momento": "fim",
+      "leitura": "cor",
+      "pxPorCelula": 80,
+      "tick": 1908,
+      "hash": "a07cd099a703ef4b",
+      "sha256": "b2194585641ed9ecac7212f32bb9b5c7292e6ff9532b2a0529662e96d64e3a4b",
+      "situacao": {
+        "nossos": 10,
+        "deles": 14,
+        "lutando": 4,
+        "frente": {
+          "gx": 41.25,
+          "gy": 41.5
+        },
+        "noAr": 3
+      },
+      "tela": {
+        "ameacas": 3,
+        "alvos": 0,
+        "celulasNoAlcance": 146,
+        "marcas": 23,
+        "mira": null,
+        "cursor": "",
+        "destino": {
+          "gx": 45,
+          "gy": 46
+        },
+        "contas": {
+          "disparo": 1179,
+          "acerto": 704,
+          "erro": 2027,
+          "chao": 221,
+          "casa": 0,
+          "conversao": 0,
+          "amigo": 0
+        },
+        "noAr": 3,
+        "noChao": 15,
+        "destinos": 0,
+        "corpos": 24,
+        "caidos": 3,
+        "naMao": 10,
+        "chamadas": 15,
+        "triangulos": 157243
+      }
+    },
+    {
+      "arquivo": "fim-80px-cinza.jpg",
+      "momento": "fim",
+      "leitura": "cinza",
+      "pxPorCelula": 80,
+      "tick": 1908,
+      "hash": "a07cd099a703ef4b",
+      "sha256": "3a51a47fa7551df26e15d6a7ed3b45b5d13ec9eef7b99e483317addaaeff6347",
+      "situacao": {
+        "nossos": 10,
+        "deles": 14,
+        "lutando": 4,
+        "frente": {
+          "gx": 41.25,
+          "gy": 41.5
+        },
+        "noAr": 3
+      },
+      "tela": {
+        "ameacas": 3,
+        "alvos": 0,
+        "celulasNoAlcance": 146,
+        "marcas": 23,
+        "mira": null,
+        "cursor": "",
+        "destino": {
+          "gx": 45,
+          "gy": 46
+        },
+        "contas": {
+          "disparo": 1179,
+          "acerto": 704,
+          "erro": 2027,
+          "chao": 221,
+          "casa": 0,
+          "conversao": 0,
+          "amigo": 0
+        },
+        "noAr": 3,
+        "noChao": 15,
+        "destinos": 0,
+        "corpos": 24,
+        "caidos": 3,
+        "naMao": 10,
+        "chamadas": 15,
+        "triangulos": 157243
+      }
+    },
+    {
+      "arquivo": "fim-44px-cor.jpg",
+      "momento": "fim",
+      "leitura": "cor",
+      "pxPorCelula": 44,
+      "tick": 1908,
+      "hash": "a07cd099a703ef4b",
+      "sha256": "6724d01aa1bedb211ddb1967d438da745a9420eeb993ba9366dc568bab6f5d62",
+      "situacao": {
+        "nossos": 10,
+        "deles": 14,
+        "lutando": 4,
+        "frente": {
+          "gx": 41.25,
+          "gy": 41.5
+        },
+        "noAr": 3
+      },
+      "tela": {
+        "ameacas": 3,
+        "alvos": 0,
+        "celulasNoAlcance": 146,
+        "marcas": 23,
+        "mira": null,
+        "cursor": "",
+        "destino": {
+          "gx": 45,
+          "gy": 46
+        },
+        "contas": {
+          "disparo": 1179,
+          "acerto": 704,
+          "erro": 2027,
+          "chao": 221,
+          "casa": 0,
+          "conversao": 0,
+          "amigo": 0
+        },
+        "noAr": 3,
+        "noChao": 15,
+        "destinos": 0,
+        "corpos": 24,
+        "caidos": 3,
+        "naMao": 10,
+        "chamadas": 16,
+        "triangulos": 183019
+      }
+    },
+    {
+      "arquivo": "fim-44px-cinza.jpg",
+      "momento": "fim",
+      "leitura": "cinza",
+      "pxPorCelula": 44,
+      "tick": 1908,
+      "hash": "a07cd099a703ef4b",
+      "sha256": "b6ebed5e1ad9d287a1ea64adbe223ac3ed7ba91f45af0684b5e8f9e254da690e",
+      "situacao": {
+        "nossos": 10,
+        "deles": 14,
+        "lutando": 4,
+        "frente": {
+          "gx": 41.25,
+          "gy": 41.5
+        },
+        "noAr": 3
+      },
+      "tela": {
+        "ameacas": 3,
+        "alvos": 0,
+        "celulasNoAlcance": 146,
+        "marcas": 23,
+        "mira": null,
+        "cursor": "",
+        "destino": {
+          "gx": 45,
+          "gy": 46
+        },
+        "contas": {
+          "disparo": 1179,
+          "acerto": 704,
+          "erro": 2027,
+          "chao": 221,
+          "casa": 0,
+          "conversao": 0,
+          "amigo": 0
+        },
+        "noAr": 3,
+        "noChao": 15,
+        "destinos": 0,
+        "corpos": 24,
+        "caidos": 3,
+        "naMao": 10,
+        "chamadas": 16,
+        "triangulos": 183019
+      }
+    },
+    {
+      "arquivo": "fim-22px-cor.jpg",
+      "momento": "fim",
+      "leitura": "cor",
+      "pxPorCelula": 22,
+      "tick": 1908,
+      "hash": "a07cd099a703ef4b",
+      "sha256": "35ee6a15f3dff47083b554231ad2bede84269911ad5ab0b7b8f87d3e315c0ded",
+      "situacao": {
+        "nossos": 10,
+        "deles": 14,
+        "lutando": 4,
+        "frente": {
+          "gx": 41.25,
+          "gy": 41.5
+        },
+        "noAr": 3
+      },
+      "tela": {
+        "ameacas": 3,
+        "alvos": 0,
+        "celulasNoAlcance": 146,
+        "marcas": 23,
+        "mira": null,
+        "cursor": "",
+        "destino": {
+          "gx": 45,
+          "gy": 46
+        },
+        "contas": {
+          "disparo": 1179,
+          "acerto": 704,
+          "erro": 2027,
+          "chao": 221,
+          "casa": 0,
+          "conversao": 0,
+          "amigo": 0
+        },
+        "noAr": 3,
+        "noChao": 15,
+        "destinos": 0,
+        "corpos": 24,
+        "caidos": 3,
+        "naMao": 10,
+        "chamadas": 16,
+        "triangulos": 165406
+      }
+    },
+    {
+      "arquivo": "fim-22px-cinza.jpg",
+      "momento": "fim",
+      "leitura": "cinza",
+      "pxPorCelula": 22,
+      "tick": 1908,
+      "hash": "a07cd099a703ef4b",
+      "sha256": "52d5b1bb0fc8c6116cfe5cd246517b2c51811ab453874829e3df648c64a17705",
+      "situacao": {
+        "nossos": 10,
+        "deles": 14,
+        "lutando": 4,
+        "frente": {
+          "gx": 41.25,
+          "gy": 41.5
+        },
+        "noAr": 3
+      },
+      "tela": {
+        "ameacas": 3,
+        "alvos": 0,
+        "celulasNoAlcance": 146,
+        "marcas": 23,
+        "mira": null,
+        "cursor": "",
+        "destino": {
+          "gx": 45,
+          "gy": 46
+        },
+        "contas": {
+          "disparo": 1179,
+          "acerto": 704,
+          "erro": 2027,
+          "chao": 221,
+          "casa": 0,
+          "conversao": 0,
+          "amigo": 0
+        },
+        "noAr": 3,
+        "noChao": 15,
+        "destinos": 0,
+        "corpos": 24,
+        "caidos": 3,
+        "naMao": 10,
+        "chamadas": 16,
+        "triangulos": 165406
+      }
+    }
+  ],
+  "hashRefeito": true,
+  "falhas": [],
+  "erros": []
+}

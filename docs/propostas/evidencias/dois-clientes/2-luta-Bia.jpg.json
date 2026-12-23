@@ -1,0 +1,36 @@
+{
+  "camera": {
+    "pxPorCelula": 44,
+    "centro": [
+      49.5,
+      58.5
+    ]
+  },
+  "lado": 1,
+  "semente": 1538497472,
+  "tick": 6093,
+  "hash": "d03d88a6e8f07f60",
+  "clima": "seca",
+  "resolucao": [
+    1600,
+    900
+  ],
+  "perfil": "alto",
+  "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "semModelo": [],
+  "leitura": "cor",
+  "quem": "Bia",
+  "lutando": 8,
+  "alertas": "Avisos\nSem quem trabalhe\n3",
+  "jornal": "",
+  "contas": {
+    "disparo": 5,
+    "acerto": 1,
+    "erro": 0,
+    "chao": 1,
+    "casa": 0,
+    "conversao": 0,
+    "amigo": 0
+  },
+  "sha256": "12dd22df69d9353d3e5f0dc95db9c3893c642cd89174b0135c7a175e4a447a3e"
+}

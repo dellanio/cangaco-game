@@ -1,0 +1,419 @@
+{
+  "commit": "70d2363fef1599f09f9e0ec54f0ad1891a140e89",
+  "arvoreLimpa": true,
+  "navegador": "153.0.8010.12",
+  "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "semente": 1,
+  "doPasso": 14,
+  "rodadas": [
+    {
+      "nome": "1x-alto",
+      "velocidade": 1,
+      "imagem": "alto",
+      "camera": false,
+      "mudo": false,
+      "ticks": 249,
+      "quadros": 1501,
+      "quadrosTortos": 0,
+      "maiorSaltoDePassos": 1,
+      "hashIgual": true,
+      "contas": {
+        "disparo": 712,
+        "acerto": 548,
+        "erro": 1720,
+        "chao": 103,
+        "casa": 0,
+        "conversao": 0,
+        "amigo": 0
+      },
+      "eventos": {
+        "disparo": 712,
+        "acerto": 548,
+        "erro": 1720,
+        "chao": 103,
+        "casa": 0,
+        "conversao": 0,
+        "amigo": 0
+      },
+      "noArParado": 22,
+      "som": {
+        "shot-sling": 205,
+        "strike-miss": 225,
+        "shot-gun": 165,
+        "strike-hit": 199,
+        "unit-killed": 62
+      }
+    },
+    {
+      "nome": "3x-alto-camera-andando",
+      "velocidade": 3,
+      "imagem": "alto",
+      "camera": true,
+      "mudo": false,
+      "ticks": 749,
+      "quadros": 1501,
+      "quadrosTortos": 0,
+      "maiorSaltoDePassos": 1,
+      "hashIgual": true,
+      "contas": {
+        "disparo": 1219,
+        "acerto": 694,
+        "erro": 2127,
+        "chao": 249,
+        "casa": 0,
+        "conversao": 0,
+        "amigo": 5
+      },
+      "eventos": {
+        "disparo": 1219,
+        "acerto": 694,
+        "erro": 2127,
+        "chao": 249,
+        "casa": 0,
+        "conversao": 0,
+        "amigo": 5
+      },
+      "noArParado": 0,
+      "som": {
+        "shot-sling": 416,
+        "strike-miss": 395,
+        "shot-gun": 235,
+        "strike-hit": 288,
+        "unit-killed": 84
+      }
+    },
+    {
+      "nome": "1x-leve-mudo",
+      "velocidade": 1,
+      "imagem": "leve",
+      "camera": false,
+      "mudo": true,
+      "ticks": 249,
+      "quadros": 1501,
+      "quadrosTortos": 0,
+      "maiorSaltoDePassos": 1,
+      "hashIgual": true,
+      "contas": {
+        "disparo": 712,
+        "acerto": 548,
+        "erro": 1720,
+        "chao": 103,
+        "casa": 0,
+        "conversao": 0,
+        "amigo": 0
+      },
+      "eventos": {
+        "disparo": 712,
+        "acerto": 548,
+        "erro": 1720,
+        "chao": 103,
+        "casa": 0,
+        "conversao": 0,
+        "amigo": 0
+      },
+      "noArParado": 22,
+      "som": {
+        "shot-sling": 205,
+        "strike-miss": 225,
+        "shot-gun": 165,
+        "strike-hit": 199,
+        "unit-killed": 62
+      }
+    },
+    {
+      "nome": "3x-leve-mudo-camera-andando",
+      "velocidade": 3,
+      "imagem": "leve",
+      "camera": true,
+      "mudo": true,
+      "ticks": 749,
+      "quadros": 1501,
+      "quadrosTortos": 0,
+      "maiorSaltoDePassos": 1,
+      "hashIgual": true,
+      "contas": {
+        "disparo": 1219,
+        "acerto": 694,
+        "erro": 2127,
+        "chao": 249,
+        "casa": 0,
+        "conversao": 0,
+        "amigo": 5
+      },
+      "eventos": {
+        "disparo": 1219,
+        "acerto": 694,
+        "erro": 2127,
+        "chao": 249,
+        "casa": 0,
+        "conversao": 0,
+        "amigo": 5
+      },
+      "noArParado": 0,
+      "som": {
+        "shot-sling": 416,
+        "strike-miss": 395,
+        "shot-gun": 235,
+        "strike-hit": 288,
+        "unit-killed": 84
+      }
+    }
+  ],
+  "tiras": [
+    {
+      "arquivo": "flecha-que-acerta-1-preparacao.jpg",
+      "cena": "flecha-que-acerta",
+      "momento": "preparacao",
+      "tick": 268,
+      "passosDoGolpe": -10,
+      "sha256": "6e52ce58336f50d13b762cf6f5f202f2c088bda6bf4fa5795778eb35ae53978e"
+    },
+    {
+      "arquivo": "flecha-que-acerta-2-voo.jpg",
+      "cena": "flecha-que-acerta",
+      "momento": "voo",
+      "tick": 275,
+      "passosDoGolpe": -3,
+      "sha256": "506a3c316f5249bd87c2bd902582542880bc376bd002a404f9e922c20e6209bf"
+    },
+    {
+      "arquivo": "flecha-que-acerta-3-chegada.jpg",
+      "cena": "flecha-que-acerta",
+      "momento": "chegada",
+      "tick": 278,
+      "passosDoGolpe": 0,
+      "sha256": "2ebb3b099160be3d3441c50e643f4f05ab87f330094375aa3123eb419e0c8ffa"
+    },
+    {
+      "arquivo": "flecha-que-acerta-4-logo-depois.jpg",
+      "cena": "flecha-que-acerta",
+      "momento": "logo depois",
+      "tick": 280,
+      "passosDoGolpe": 2,
+      "sha256": "72fc6afd610b1d9170dfaadd00ca087f491bc8195529ce9aa5c1c2da32cf3921"
+    },
+    {
+      "arquivo": "flecha-que-acerta-5-recuperacao.jpg",
+      "cena": "flecha-que-acerta",
+      "momento": "recuperacao",
+      "tick": 285,
+      "passosDoGolpe": 7,
+      "sha256": "fd6623bf1582c1dd0ae8df3b972545ec1f5fc416f216910e8773a22ac88089c1"
+    },
+    {
+      "arquivo": "flecha-no-chao-1-preparacao.jpg",
+      "cena": "flecha-no-chao",
+      "momento": "preparacao",
+      "tick": 365,
+      "passosDoGolpe": -10,
+      "sha256": "663356f561e1819e8d8545dd12ae180c94f33ec309d738a16a05ad5250b23502"
+    },
+    {
+      "arquivo": "flecha-no-chao-2-voo.jpg",
+      "cena": "flecha-no-chao",
+      "momento": "voo",
+      "tick": 372,
+      "passosDoGolpe": -3,
+      "sha256": "4416b3e3b05ac4ebe237a7b63a674164c31dca413caa424539c16cd5b3dbc04e"
+    },
+    {
+      "arquivo": "flecha-no-chao-3-chegada.jpg",
+      "cena": "flecha-no-chao",
+      "momento": "chegada",
+      "tick": 375,
+      "passosDoGolpe": 0,
+      "sha256": "5b5207d68ff64e8de416153af5a43f5e7303b4af0529f9db74b2bcfd8a73e265"
+    },
+    {
+      "arquivo": "flecha-no-chao-4-logo-depois.jpg",
+      "cena": "flecha-no-chao",
+      "momento": "logo depois",
+      "tick": 377,
+      "passosDoGolpe": 2,
+      "sha256": "f696b21a3f66ffb2d9fd8621484edf83c962dbd4f2458450211ea8195fed64a6"
+    },
+    {
+      "arquivo": "flecha-no-chao-5-recuperacao.jpg",
+      "cena": "flecha-no-chao",
+      "momento": "recuperacao",
+      "tick": 382,
+      "passosDoGolpe": 7,
+      "sha256": "1b53ac0565bb0d9aec02730d4b3a19f6b48fb61a0b5fdc3471599e38fb7b020d"
+    },
+    {
+      "arquivo": "golpe-que-acerta-1-preparacao.jpg",
+      "cena": "golpe-que-acerta",
+      "momento": "preparacao",
+      "tick": 245,
+      "passosDoGolpe": -5,
+      "sha256": "81d85b25047e36f42b0a95781050f59cb1dbf62e81763061f724446ab4cf14ed"
+    },
+    {
+      "arquivo": "golpe-que-acerta-2-vespera.jpg",
+      "cena": "golpe-que-acerta",
+      "momento": "vespera",
+      "tick": 249,
+      "passosDoGolpe": -1,
+      "sha256": "2ccc0bf7b5ab5f4733e6a7ddc73b2649c0f78f91ca220506444d1e2c6b703e01"
+    },
+    {
+      "arquivo": "golpe-que-acerta-3-golpe.jpg",
+      "cena": "golpe-que-acerta",
+      "momento": "golpe",
+      "tick": 250,
+      "passosDoGolpe": 0,
+      "sha256": "8196cf23ea7aa53f3d95713f02ab6bdf56e98c3a556f0049dfcf0dbcfab3c0e9"
+    },
+    {
+      "arquivo": "golpe-que-acerta-4-logo-depois.jpg",
+      "cena": "golpe-que-acerta",
+      "momento": "logo depois",
+      "tick": 252,
+      "passosDoGolpe": 2,
+      "sha256": "05d33dd18907c2cdd6e229d93dc19bf8b7724207aa2287f171ce361ad7ccd313"
+    },
+    {
+      "arquivo": "golpe-que-acerta-5-recuperacao.jpg",
+      "cena": "golpe-que-acerta",
+      "momento": "recuperacao",
+      "tick": 257,
+      "passosDoGolpe": 7,
+      "sha256": "6718dbd8acf3a730ea991546e59bd072ce40c26d52b7c93e97b4e15becb762b0"
+    },
+    {
+      "arquivo": "golpe-que-erra-1-preparacao.jpg",
+      "cena": "golpe-que-erra",
+      "momento": "preparacao",
+      "tick": 305,
+      "passosDoGolpe": -5,
+      "sha256": "ef1873e04198645d4ee4d2a404deb7510363dffc9861b676dbb0ef712a08b897"
+    },
+    {
+      "arquivo": "golpe-que-erra-2-vespera.jpg",
+      "cena": "golpe-que-erra",
+      "momento": "vespera",
+      "tick": 309,
+      "passosDoGolpe": -1,
+      "sha256": "643ea82981581b0b2416193ba00e74f988fcba53daeb2525ab93a8f5d2e7fc5b"
+    },
+    {
+      "arquivo": "golpe-que-erra-3-golpe.jpg",
+      "cena": "golpe-que-erra",
+      "momento": "golpe",
+      "tick": 310,
+      "passosDoGolpe": 0,
+      "sha256": "134b06f4d22981c4e4000b82a15a265bde73212930db5c5dcba2f29792d302b2"
+    },
+    {
+      "arquivo": "golpe-que-erra-4-logo-depois.jpg",
+      "cena": "golpe-que-erra",
+      "momento": "logo depois",
+      "tick": 312,
+      "passosDoGolpe": 2,
+      "sha256": "d701c889c3fe90f5c94b436819c2819bc781517931a42bf6f1ad81e63055f51e"
+    },
+    {
+      "arquivo": "golpe-que-erra-5-recuperacao.jpg",
+      "cena": "golpe-que-erra",
+      "momento": "recuperacao",
+      "tick": 317,
+      "passosDoGolpe": 7,
+      "sha256": "df01f24ee6ecc17c56018dd7f2b08348a183c612d521accba1a977240b714506"
+    },
+    {
+      "arquivo": "golpe-que-mata-1-preparacao.jpg",
+      "cena": "golpe-que-mata",
+      "momento": "preparacao",
+      "tick": 466,
+      "passosDoGolpe": -5,
+      "sha256": "d8661d4368559aff93224d6e0cde746b07e43383c173f3a4e1fb9f1838de4ecf"
+    },
+    {
+      "arquivo": "golpe-que-mata-2-vespera.jpg",
+      "cena": "golpe-que-mata",
+      "momento": "vespera",
+      "tick": 470,
+      "passosDoGolpe": -1,
+      "sha256": "cba9d0db629ece1885470b3e0a9b6c8753f836274b92e93288bf8b166b188498"
+    },
+    {
+      "arquivo": "golpe-que-mata-3-golpe.jpg",
+      "cena": "golpe-que-mata",
+      "momento": "golpe",
+      "tick": 471,
+      "passosDoGolpe": 0,
+      "sha256": "75ebe391cfa242ee93ca0d48ce0b5475b365df17aa29aa72bd28e2e812fe96d4"
+    },
+    {
+      "arquivo": "golpe-que-mata-4-logo-depois.jpg",
+      "cena": "golpe-que-mata",
+      "momento": "logo depois",
+      "tick": 473,
+      "passosDoGolpe": 2,
+      "sha256": "0183c18002cb367abd1f9f879664073caa45c80db380763922320fa62d43f25c"
+    },
+    {
+      "arquivo": "golpe-que-mata-5-recuperacao.jpg",
+      "cena": "golpe-que-mata",
+      "momento": "recuperacao",
+      "tick": 478,
+      "passosDoGolpe": 7,
+      "sha256": "2763f443c6bfa5a413d2795d881a3f82ae3434f607a3d6736f4f891da1b3e419"
+    },
+    {
+      "arquivo": "fogo-amigo-1-preparacao.jpg",
+      "cena": "fogo-amigo",
+      "momento": "preparacao",
+      "tick": 304,
+      "passosDoGolpe": -10,
+      "sha256": "46fd14f7d87f4e39f53879b1905b7761f8317b1727d9b49e621e4163e56c99ed"
+    },
+    {
+      "arquivo": "fogo-amigo-2-voo.jpg",
+      "cena": "fogo-amigo",
+      "momento": "voo",
+      "tick": 311,
+      "passosDoGolpe": -3,
+      "sha256": "98127e5165cde5ee12f929055c98e9df2a202f01ad1c068229b0322f6d8f2769"
+    },
+    {
+      "arquivo": "fogo-amigo-3-chegada.jpg",
+      "cena": "fogo-amigo",
+      "momento": "chegada",
+      "tick": 314,
+      "passosDoGolpe": 0,
+      "sha256": "9759a25d8c3ed06efd1a9657639b9e83ce0b7a59f71e16527a3756e1b009b969"
+    },
+    {
+      "arquivo": "fogo-amigo-4-logo-depois.jpg",
+      "cena": "fogo-amigo",
+      "momento": "logo depois",
+      "tick": 316,
+      "passosDoGolpe": 2,
+      "sha256": "6f59db50b892cf468375b59000fe4bb63812b59c5fcfc15a40e07ecccef28a84"
+    },
+    {
+      "arquivo": "fogo-amigo-5-recuperacao.jpg",
+      "cena": "fogo-amigo",
+      "momento": "recuperacao",
+      "tick": 321,
+      "passosDoGolpe": 7,
+      "sha256": "1779902866ce6252604424823e672b6fdd282d256716849d8a82e2878442c13d"
+    }
+  ],
+  "opcao": {
+    "antes": {
+      "hash": "465d3347dda520f1",
+      "perfil": "alto",
+      "marca": true
+    },
+    "depois": {
+      "hash": "465d3347dda520f1",
+      "perfil": "leve",
+      "marca": true,
+      "guardado": "leve"
+    }
+  },
+  "falhas": [],
+  "erros": []
+}

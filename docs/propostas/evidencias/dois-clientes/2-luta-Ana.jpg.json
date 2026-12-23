@@ -1,0 +1,36 @@
+{
+  "camera": {
+    "pxPorCelula": 44,
+    "centro": [
+      49.5,
+      58.5
+    ]
+  },
+  "lado": 0,
+  "semente": 1538497472,
+  "tick": 6094,
+  "hash": "91a8b7d0911a5612",
+  "clima": "seca",
+  "resolucao": [
+    1600,
+    900
+  ],
+  "perfil": "alto",
+  "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "semModelo": [],
+  "leitura": "cor",
+  "quem": "Ana",
+  "lutando": 8,
+  "alertas": "AvisosTropa com fome0Sem quem trabalhe0Sem estrada até o armazém0O veio secou0Sem terra de plantio ao alcance0+0",
+  "jornal": "",
+  "contas": {
+    "disparo": 4,
+    "acerto": 2,
+    "erro": 0,
+    "chao": 1,
+    "casa": 0,
+    "conversao": 0,
+    "amigo": 0
+  },
+  "sha256": "bab46b8a012b669b9b827b7547bbf836276b1e94be6d72b55578a73a6facc9a4"
+}

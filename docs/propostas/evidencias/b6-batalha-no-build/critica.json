@@ -1,0 +1,28 @@
+{
+  "resumo": "Escrita depois de abrir as 18 fotos de batalha.mjs, em cor e em cinza. Diz onde cada coisa se ve; o que nao se ve entra em ambiguidades.",
+  "momentos": {
+    "aproximacao": {
+      "lados": "Os nossos ao norte, com aro redondo vermelho no pe; os deles ao sul, com divisa azul em seta. Em cinza sobram o aro e a seta, que nao se confundem nem a 22 px.",
+      "frente": "As duas primeiras fileiras se encaram com o campo hachurado no meio; as astes levantadas do inimigo e a setinha clara no pe de cada um dos nossos dizem para onde olham.",
+      "ameaca": "A tropa inteira do sul a frente da mancha de alcance: quem passar da linha amarela entra no tiro dos nossos bodoqueiros e bacamartes.",
+      "destino": "Os aneis claros com ponto no meio e seta para o sul, logo a frente da primeira fileira e atras dela: um por bando, o lugar do lider e a frente. A 22 px crescem e continuam legiveis.",
+      "resultado": "Ainda nao houve golpe: aneis de vida inteiros nos 60 da mao e retratos com a barra verde cheia no pe da tela."
+    },
+    "choque": {
+      "lados": "Vermelho com aro ao norte e azul com divisa ao sul, misturados na linha de contato; o pano no ombro e a manta do cavalo repetem a cor, e a forma da base decide em cinza.",
+      "frente": "A linha de contato corta o centro do quadro, da cavalaria vermelha a oeste ate os quatro cavaleiros a leste; as fileiras de tras ainda chegam em coluna.",
+      "ameaca": "As setas vermelhas no pe dos inimigos que lutam com o bando escolhido, no centro e a sudoeste dele.",
+      "destino": "A mira quadrada vermelha em volta do inimigo escolhido, no meio da linha: com ordem de ataque o destino e o alvo.",
+      "resultado": "Aneis que se abrem em quem perdeu vida, no centro da linha, e a barra curta do decimo retrato no pe da tela. O painel conta 7 Vaqueiros, um a menos que os 8 da aproximacao; o caido nao se ve neste quadro."
+    },
+    "fim": {
+      "lados": "Dez atiradores nossos em duas fileiras ao norte, com aro; quatorze deles espalhados ao sul, com divisa. A mancha de alcance fica entre os dois.",
+      "frente": "As duas fileiras olham para o sul por cima da borda da mancha; os deles vem subindo e os primeiros ja pisam na linha amarela.",
+      "ameaca": "As setas vermelhas no pe dos primeiros inimigos, na borda sul da mancha, dizem com quem o bando luta.",
+      "destino": "Nao ha marcha: a tropa esta parada atirando, e por isso nenhum anel de destino aparece, so os fios das pelotas que voam para o sul.",
+      "resultado": "O painel mostra o que sobrou, 4 Bodoqueiros e 6 Cabras de Fogo; um corpo no chao a direita da fileira, sem aro, e os aneis abertos em quem se feriu."
+    }
+  },
+  "ambiguidades": [],
+  "piorDefeito": "Na linha de contato, a 22 px, dois cavalos de lados diferentes na mesma celula viram uma mancha so; a base ainda separa os lados, a arma nao."
+}
