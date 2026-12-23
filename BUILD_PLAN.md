@@ -11515,6 +11515,16 @@ fica vermelha sobre a casa que ninguém achou, o destino pula para a porta dela,
 2. Jogada no navegador com dois aliados e um inimigo, com a vista junta e com a separada (`nevoaSeparada`): o que cada lado vê, o que o clique faz e o
    que a regra responde vão para a evidência, com captura das duas.
 
+#### K-TELA-LADO-LOCAL — cada um lê a própria vila
+Estava previsto para o B6 e veio para cá em 2026-12-23: `aliados.mjs` mostrou, pelo lado 1, que a caixa de alertas conta os prédios parados do
+lado 0, inclusive uma casa que ninguém viu. Sem isto o `b4-sigilo-e-aliados` não vale depois de trocar de lado.
+**Aceite (escrito antes do código):**
+1. Alertas, jornal, encomenda cumprida, desfazer, passos da partida guiada e o som da tropa com fome usam o lado de quem está na página. Com o lado 1, o
+   prédio parado, a notícia, a obra apagada, a encomenda e a fome contados são os do lado 1, e nenhum do lado 0. Sem dizer o lado, tudo segue como hoje.
+2. O som do fim da partida é o do resultado de quem ouve.
+3. Um teste varre `src/ui/` e `src/three/sertao/`: quem usa `LADO_DO_JOGADOR` só pode usá-lo como valor padrão de um parâmetro.
+4. No build, aberto pelo lado 1, a janela inteira (barra lateral incluída) é a mesma com e sem a casa do outro bando que ninguém viu.
+
 #### K-TELA-PONTE-SEM-RASTRO — trocar de partida não deixa nada para trás
 **Aceite (escrito antes do código):** (`b4-ponte-sem-rastro`) no build, em sequência: jogar, salvar, abrir outra partida, carregar a primeira, rever a
 gravação e trocar de lado. Depois de cada troca, o resumo do que vai para a placa é igual ao de uma página recém-aberta no mesmo estado; geometrias,
