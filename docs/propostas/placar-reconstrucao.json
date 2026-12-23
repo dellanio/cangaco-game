@@ -2327,6 +2327,30 @@
           "sha256": "d6d2bf55dd96d558838b69d6666e2e250b73369f416fb2c05cdde1f93debf596"
         }
       ]
+    },
+    {
+      "caso": "b4-sem-alocacao-por-ator-no-navegador",
+      "comando": "node tools/trava-de-testes.js node tools/sertao/alocacao.mjs --saida docs/propostas/evidencias/mundo/alocacao.json",
+      "saida": 0,
+      "commit": "0fd1a071314ad59214028734025eb871442eb859",
+      "quando": "2026-12-23T03:25:20.217Z",
+      "segundos": 47,
+      "hashDasEntradas": "aa1c5ffad160cc05ac68a31966b17df48b3accdbcbc886f1ef95affaa7c29a4d",
+      "testes": [
+        {
+          "arquivo": "tests/sertao/K-TELA-LOTE-UNICO.test.ts",
+          "passaram": 8,
+          "falharam": 0,
+          "pulados": 0
+        }
+      ],
+      "provas": [
+        {
+          "id": "medida",
+          "caminho": "docs/propostas/evidencias/b4-sem-alocacao-por-ator-no-navegador/alocacao.json",
+          "sha256": "f8cf4fe237f8dad6e3cf582f023adf688f9f7154c86e12236576e4ae1c1cf73c"
+        }
+      ]
     }
   ],
   "validacaoHumana": [
