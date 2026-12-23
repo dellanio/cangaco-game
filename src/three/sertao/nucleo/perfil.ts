@@ -6,6 +6,7 @@ export type Perfil = 'alto' | 'leve';
 export type EscolhaDePerfil = 'automatico' | Perfil;
 export const ESCOLHAS: readonly EscolhaDePerfil[] = ['automatico', 'alto', 'leve'];
 export const CHAVE_DA_IMAGEM = 'cangaco:imagem';
+export const CHAVE_DO_MOVIMENTO = 'cangaco:movimento';
 
 /** Na ordem em que se abre mao: passaro e poeira, capim, sombra, resolucao. */
 export interface Enfeite {
@@ -18,11 +19,15 @@ export interface Enfeite {
   readonly sombra: number;
   /** O maior numero de pixels desenhados por pixel da pagina. */
   readonly densidade: number;
+  /** A forca do vento na planta, na agua e na fumaca, de 0 a 1. */
+  readonly vento: number;
 }
 export const ENFEITE: Readonly<Record<Perfil, Enfeite>> = {
-  alto: { passaros: true, poeiraDePasso: true, capim: 1, sombra: 2048, densidade: 2 },
-  leve: { passaros: false, poeiraDePasso: false, capim: 0.4, sombra: 1024, densidade: 1 },
+  alto: { passaros: true, poeiraDePasso: true, capim: 1, sombra: 2048, densidade: 2, vento: 1 },
+  leve: { passaros: false, poeiraDePasso: false, capim: 0.4, sombra: 1024, densidade: 1, vento: 1 },
 };
+/** Movimento reduzido: sai o que se mexe sem informar. Ordem, golpe, gente e aviso ficam como estao. */
+export const comCalma = (e: Enfeite, calmo: boolean): Enfeite => (calmo ? { ...e, passaros: false, poeiraDePasso: false, vento: 0.25 } : e);
 
 /** Placa dedicada conhecida fica com o alto; a integrada, a de software e a que o navegador esconde, com o leve. */
 export function perfilDaPlaca(gpu: string): Perfil {
@@ -38,23 +43,41 @@ export function lerEscolha(gaveta: Gaveta | null): EscolhaDePerfil {
   } catch { return 'automatico'; }
 }
 
-export interface PerfilVivo {
-  readonly escolha: EscolhaDePerfil;
-  mudar(e: EscolhaDePerfil): void;
-  /** Chama ja com a escolha de agora, e depois a cada troca. */
-  ouvir(f: (e: EscolhaDePerfil) => void): void;
+/** O que o jogador escolheu; sem escolha, o que ele pediu ao sistema. */
+export function lerMovimento(gaveta: Gaveta | null, sistemaPedeCalma: boolean): boolean {
+  try {
+    const lido = gaveta?.getItem(CHAVE_DO_MOVIMENTO) ?? null;
+    return lido === 'reduzido' ? true : lido === 'inteiro' ? false : sistemaPedeCalma;
+  } catch { return sistemaPedeCalma; }
 }
 
-export function criarPerfilVivo(gaveta: Gaveta | null): PerfilVivo {
+export interface PerfilVivo {
+  readonly escolha: EscolhaDePerfil;
+  readonly calmo: boolean;
+  mudar(e: EscolhaDePerfil): void;
+  acalmar(calmo: boolean): void;
+  /** Chama ja com a escolha de agora, e depois a cada troca. */
+  ouvir(f: (e: EscolhaDePerfil, calmo: boolean) => void): void;
+}
+
+export function criarPerfilVivo(gaveta: Gaveta | null, sistemaPedeCalma = false): PerfilVivo {
   let escolha = lerEscolha(gaveta);
-  const ouvintes: ((e: EscolhaDePerfil) => void)[] = [];
+  let calmo = lerMovimento(gaveta, sistemaPedeCalma);
+  const ouvintes: ((e: EscolhaDePerfil, calmo: boolean) => void)[] = [];
+  const avisar = (): void => { for (const f of ouvintes) f(escolha, calmo); };
   return {
     get escolha() { return escolha; },
+    get calmo() { return calmo; },
     mudar(e) {
       escolha = e;
       try { gaveta?.setItem(CHAVE_DA_IMAGEM, e); } catch { /* sem gaveta, vale so nesta visita */ }
-      for (const f of ouvintes) f(e);
+      avisar();
     },
-    ouvir(f) { ouvintes.push(f); f(escolha); },
+    acalmar(c) {
+      calmo = c;
+      try { gaveta?.setItem(CHAVE_DO_MOVIMENTO, c ? 'reduzido' : 'inteiro'); } catch { /* sem gaveta, vale so nesta visita */ }
+      avisar();
+    },
+    ouvir(f) { ouvintes.push(f); f(escolha, calmo); },
   };
 }

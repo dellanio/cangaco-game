@@ -91,7 +91,9 @@ export function criarEfeitos(cena: Scene, a: Ambiente, acervo: Acervo, alturas: 
           if (v !== undefined && (v.lado === visao.lado || visao.vejo(v.x, v.z))) for (let i = 0; i < 12; i += 1) poeira(v.x + s(1.2), v.z + s(0.9), 3, 0.5, 0.75);
         }
       }
+      p.golpe = true;
       for (const g of golpes) { contas[g.tipo] += 1; if (g.amigo) contas.amigo += 1; golpear(g); }
+      p.golpe = false;
       casas.clear();
       for (const v of predios.naTela.values()) casas.set(v.id, { x: v.cx, z: v.cz, lado: v.lado });
       // marca de martelo e casco, no ritmo da regra e nao do quadro

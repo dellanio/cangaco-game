@@ -926,7 +926,8 @@
   "imagem": {
     "_doc": "K-TELA-PERFIL-ALTO-E-LEVE. A linha da qualidade da imagem na caixa de opcoes de `sertao.html` (src/three/sertao/interface/qualidade.ts). As chaves de `escolhas` sao as de `ESCOLHAS` (src/three/sertao/nucleo/perfil.ts).",
     "titulo": "Qualidade da imagem",
-    "escolhas": { "automatico": "Automática", "alto": "Alta", "leve": "Leve" }
+    "escolhas": { "automatico": "Automática", "alto": "Alta", "leve": "Leve" },
+    "menosMovimento": "Menos movimento"
   },
   "som": {
     "_doc": "H-TELA-OPCOES-E-VOLUME. A caixa de opcoes de som (src/ui/opcoes-de-som.ts), aberta pelo menu inicial e pela ajuda em jogo. As chaves de `canais` sao os canais de data/som.json.",

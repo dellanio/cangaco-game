@@ -16,7 +16,7 @@ import { lerProgresso, resumoDasFases } from '../../campanha';
 import { montarCarregamento } from '../../ui/carregamento';
 import { criarPerfilVivo } from './nucleo/perfil';
 import type { PerfilVivo } from './nucleo/perfil';
-import { montarQualidade } from './interface/qualidade';
+import { montarMovimento, montarQualidade } from './interface/qualidade';
 import type { Acervo } from './acervo';
 import type { Ajuda } from '../../ui/ajuda';
 import { montarOpcoesDeSom } from '../../ui/opcoes-de-som';
@@ -53,12 +53,12 @@ function somDaPagina(): Preferencias {
   const preferencias = criarPreferenciasVivas(gavetaDoNavegador(), tabelaDeSom.volumePadrao as VolumePadrao);
   // I-TELA-DICAS-NA-PRIMEIRA-VEZ: a chave das dicas mora na mesma caixa de Opcoes
   const dicas = criarDicasVivas(gavetaDoNavegador());
-  const perfil = criarPerfilVivo(gavetaDoNavegador());
+  const perfil = criarPerfilVivo(gavetaDoNavegador(), window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   som = {
     preferencias,
     dicas,
     perfil,
-    opcoes: montarOpcoesDeSom(preferencias.atual, (p) => { preferencias.mudar(p); }, { ligadas: dicas.atual.ligadas, aoMudar: (l) => { dicas.ligar(l); } }, () => preferencias.atual, [montarQualidade(perfil)]),
+    opcoes: montarOpcoesDeSom(preferencias.atual, (p) => { preferencias.mudar(p); }, { ligadas: dicas.atual.ligadas, aoMudar: (l) => { dicas.ligar(l); } }, () => preferencias.atual, [montarQualidade(perfil), montarMovimento(perfil)]),
   };
   return som;
 }

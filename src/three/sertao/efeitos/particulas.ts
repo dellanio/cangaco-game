@@ -1,11 +1,14 @@
 // Um anel so de 4.096 particulas para fumaca, poeira, lasca e fagulha. Cada uma escreve seus numeros ao nascer; o caminho e
-// conta do shader, no tempo de jogo: pausou o jogo, parou a fumaca. Cheio o anel, morre a mais velha.
+// conta do shader, no tempo de jogo: pausou o jogo, parou a fumaca. Cheio, morre a mais velha do mesmo pedaco: o golpe tem o dele, e
+// nem a fumaca de trinta casas apaga a lasca de quem apanhou.
 import { DynamicDrawUsage, InstancedBufferAttribute, InstancedBufferGeometry, Mesh, PlaneGeometry, ShaderMaterial } from 'three';
 import type { Scene } from 'three';
 import { GLSL_AMBIENTE } from '../materia/ambiente';
 import type { Ambiente } from '../materia/ambiente';
 
 export const TETO_DO_ANEL = 4096;
+/** Os primeiros lugares do anel, so do golpe. */
+export const DO_GOLPE = 1024;
 export const JEITO = { bafo: 0, poeira: 1, lasca: 2, fagulha: 3, chama: 4 } as const;
 
 const VERTICE = /* glsl */`
@@ -74,9 +77,10 @@ export class Particulas {
   private readonly malha: Mesh;
   private readonly atributos: readonly InstancedBufferAttribute[];
   private readonly dados: readonly Float32Array[];
-  private proxima = 0;
-  private de = TETO_DO_ANEL;
-  private ate = 0;
+  /** De cada pedaco: o proximo lugar, e a faixa que mudou desde o ultimo envio. */
+  private readonly pedacos = [{ x0: 0, x1: DO_GOLPE, proxima: 0, de: DO_GOLPE, ate: 0 }, { x0: DO_GOLPE, x1: TETO_DO_ANEL, proxima: DO_GOLPE, de: TETO_DO_ANEL, ate: 0 }];
+  /** Ligado, o que nasce vai para o pedaco do golpe. */
+  golpe = false;
   private morreEm = 0;
   private sorte = 1;
   /** Quantas nasceram desde o comeco: diagnostico. */
@@ -104,23 +108,37 @@ export class Particulas {
   /** 0..1, da casa: enfeite nao mexe no sorteio da simulacao. */
   acaso(): number { this.sorte = Math.imul(this.sorte ^ (this.sorte >>> 15), 0x2c1b3c6d) + 0x6d2b79f5 | 0; return ((this.sorte ^ (this.sorte >>> 13)) >>> 0) / 4294967296; }
   nascer(agora: number, jeito: number, x: number, y: number, z: number, vx: number, vy: number, vz: number, vida: number, r0: number, r1: number, r: number, g: number, b: number, forca: number): void {
-    const n = this.proxima; const i = n * 4;
-    this.proxima = (n + 1) % TETO_DO_ANEL;
+    const c = this.pedacos[this.golpe ? 0 : 1]!;
+    const n = c.proxima; const i = n * 4;
+    c.proxima = n + 1 < c.x1 ? n + 1 : c.x0;
     const [onde, rumo, cor, forma] = this.dados as [Float32Array, Float32Array, Float32Array, Float32Array];
     onde[i] = x; onde[i + 1] = y; onde[i + 2] = z; onde[i + 3] = agora;
     rumo[i] = vx; rumo[i + 1] = vy; rumo[i + 2] = vz; rumo[i + 3] = vida;
     cor[i] = r; cor[i + 1] = g; cor[i + 2] = b; cor[i + 3] = forca;
     forma[i] = r0; forma[i + 1] = r1; forma[i + 2] = jeito; forma[i + 3] = this.acaso();
-    this.de = Math.min(this.de, n); this.ate = Math.max(this.ate, n + 1);
+    c.de = Math.min(c.de, n); c.ate = Math.max(c.ate, n + 1);
     this.morreEm = Math.max(this.morreEm, agora + vida);
     this.nascidas += 1;
   }
   enviar(agora: number): void {
     this.malha.visible = agora < this.morreEm;
-    if (this.ate <= this.de) return;
-    for (const at of this.atributos) { at.clearUpdateRanges(); at.addUpdateRange(this.de * 4, (this.ate - this.de) * 4); at.needsUpdate = true; }
-    this.de = TETO_DO_ANEL; this.ate = 0;
+    if (this.pedacos.every((c) => c.ate <= c.de)) return;
+    for (const at of this.atributos) {
+      at.clearUpdateRanges();
+      for (const c of this.pedacos) if (c.ate > c.de) at.addUpdateRange(c.de * 4, (c.ate - c.de) * 4);
+      at.needsUpdate = true;
+    }
+    for (const c of this.pedacos) { c.de = c.x1; c.ate = c.x0; }
   }
-  limpar(): void { this.dados[0]!.fill(-1e6); this.de = 0; this.ate = TETO_DO_ANEL; this.morreEm = 0; this.proxima = 0; }
+  /** Quantas ainda vivem no pedaco do golpe e no do enfeite. Para teste e diagnostico. */
+  vivas(agora: number): { golpe: number; enfeite: number } {
+    const conta = (c: { readonly x0: number; readonly x1: number }): number => {
+      let n = 0;
+      for (let i = c.x0; i < c.x1; i += 1) if (agora - this.dados[0]![i * 4 + 3]! < this.dados[1]![i * 4 + 3]!) n += 1;
+      return n;
+    };
+    return { golpe: conta(this.pedacos[0]!), enfeite: conta(this.pedacos[1]!) };
+  }
+  limpar(): void { this.dados[0]!.fill(-1e6); this.morreEm = 0; for (const c of this.pedacos) { c.de = c.proxima = c.x0; c.ate = c.x1; } }
   descartar(): void { this.malha.removeFromParent(); this.geometria.dispose(); this.material.dispose(); }
 }
