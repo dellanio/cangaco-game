@@ -15,20 +15,24 @@ export interface LutaDoBando {
   /** Unidades e predios que a ordem do bando manda atacar ou converter. */
   readonly alvos: readonly string[];
   readonly atiradores: readonly Unidade[];
+  /** Para onde os bandos marcham: o lugar do lider e a frente (0..7), enquanto a ordem dura. */
+  readonly destinos: readonly { readonly gx: number; readonly gy: number; readonly direcao: number }[];
 }
-export const SEM_LUTA: LutaDoBando = { ameacas: [], alvos: [], atiradores: [] };
+export const SEM_LUTA: LutaDoBando = { ameacas: [], alvos: [], atiradores: [], destinos: [] };
 
 export function lutaDoBando(estado: GameState, tropa: readonly string[], olho: Olho): LutaDoBando {
   if (tropa.length === 0) return SEM_LUTA;
   const mao = new Set(tropa);
   const ameacas = new Set<string>();
   const alvos = new Set<string>();
+  const destinos: { gx: number; gy: number; direcao: number }[] = [];
   const mirar = (id: string): void => { if ((estado.unidades.porId[id] !== undefined && olho.unidade(id)) || (estado.predios.porId[id] !== undefined && olho.predio(id))) alvos.add(id); };
   for (const g of estado.grupos?.lista ?? []) {
     if (!g.membros.some((id) => mao.has(id))) continue;
     for (const id of g.agressores ?? []) if (estado.unidades.porId[id] !== undefined && olho.unidade(id)) ameacas.add(id);
     if (g.ordem?.tipo === 'atacar-unidade') mirar(g.ordem.alvo);
     else if (g.ordem?.tipo === 'atacar-predio') mirar(g.ordem.predio);
+    else if (g.ordem?.tipo === 'marchar' && g.lugar !== undefined) destinos.push({ gx: g.lugar.gx, gy: g.lugar.gy, direcao: g.direcao });
   }
   const atiradores: Unidade[] = [];
   for (const id of tropa) {
@@ -37,7 +41,7 @@ export function lutaDoBando(estado: GameState, tropa: readonly string[], olho: O
     if (ehADistancia(u.tipo, gameData)) atiradores.push(u);
     if ((u.fsm === FSM_CONVERTENDO || u.fsm === FSM_INDO_CONVERTER) && u.fsmData.alvoUnidade !== undefined) mirar(u.fsmData.alvoUnidade);
   }
-  return { ameacas: [...ameacas], alvos: [...alvos], atiradores };
+  return { ameacas: [...ameacas], alvos: [...alvos], atiradores, destinos };
 }
 
 /** 0 = inteiro, 1 = morto; `null` para quem nao tem vida de combate. */

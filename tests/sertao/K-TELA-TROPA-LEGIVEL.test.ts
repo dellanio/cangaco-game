@@ -79,6 +79,22 @@ describe('K-TELA-TROPA-LEGIVEL ameaca, alvo e vida', () => {
     expect(lutaDoBando(emLuta, [], tudo)).toMatchObject({ ameacas: [], alvos: [], atiradores: [] });
   });
 
+  it('o destino da marcha fica no chao, com a frente, enquanto a ordem dura', () => {
+    const { x, y } = { x: 16, y: 9 };
+    let s = correr(com(base, homem('bom', 'militia', 0, 7, 7)), [{ type: 'MoveUnits', unidades: ['bom'], destino: em(x, y), direcao: OESTE }], 5);
+    expect(lutaDoBando(s, ['bom'], tudo).destinos).toEqual([{ ...em(x, y), direcao: OESTE }]);
+    expect(lutaDoBando(s, [], tudo).destinos).toEqual([]);
+    const tela = abrirTela(0, canto.gx + 8, canto.gy + 7);
+    tela.passo(s); tela.quadro({ tropa: ['bom'] });
+    const marchando = tela.mundo.sinais.marcas;
+    for (let t = 0; t < 200 && s.grupos!.lista[0]!.ordem !== undefined; t += 1) s = step(s, []);
+    expect(s.unidades.porId['bom']).toMatchObject(em(x, y));
+    expect(lutaDoBando(s, ['bom'], tudo).destinos).toEqual([]);
+    tela.passo(s); tela.quadro({ tropa: ['bom'] });
+    // o lugar e a seta da frente
+    expect(marchando - tela.mundo.sinais.marcas).toBe(2);
+  }, 30_000);
+
   it('a mira diz exatamente o que o botao direito faria', () => {
     const s = step(com(base, nosso, inimigo, homem('padre', 'priest', 0, 6, 7), homem('aliado', 'militia', 2, 8, 9)), []);
     const comTimes: GameState = { ...s, times: { '0': 0, '1': 1, '2': 0 } };

@@ -50,10 +50,17 @@ try {
     return { nossos: doLado(s, 0).length, deles: doLado(s, 1).length, lutando: lutando.length, frente: lutando.length === 0 ? null : media(lutando), noAr: (s.projeteis ?? []).length };
   };
 
+  const entreOsLados = (s) => {
+    let par = null;
+    for (const a of doLado(s, 0)) for (const b of doLado(s, 1)) { const d = Math.hypot(a.gx - b.gx, a.gy - b.gy); if (par === null || d < par.d) par = { d, a, b }; }
+    return par === null ? media([...doLado(s, 0), ...doLado(s, 1)]) : media([par.a, par.b]);
+  };
+
   async function momento(nome, porPonteiro) {
     const s = await ler();
     const n = contar(s);
-    const centro = n.frente ?? media([...doLado(s, 0), ...doLado(s, 1)]);
+    // sem ninguem lutando neste passo, o meio do caminho entre os dois mais proximos: a 80 px o quadro tem de pegar os dois lados
+    const centro = n.frente !== null && nome !== 'fim' ? n.frente : entreOsLados(s);
     for (const px of [80, 44, 22]) {
       await olhar(aba, { ...centro, px });
       if (porPonteiro !== undefined) {
@@ -69,7 +76,7 @@ try {
         return {
           ameacas: luta.ameacas.length, alvos: luta.alvos.length, celulasNoAlcance: alcance.celulas, marcas, mira: palco.mira, cursor: palco.desenhista.domElement.style.cursor,
           destino: palco.destino === null ? null : { gx: palco.destino.gx, gy: palco.destino.gy }, contas: { ...mundo.efeitos.contas }, noAr: mundo.projeteis.noAr, noChao: mundo.projeteis.caidos,
-          corpos: mundo.gente.vivos.size, caidos: mundo.gente.mortos.length, naMao: window.__cangaco.selecaoMilitar.length, chamadas: palco.medidas.chamadas, triangulos: palco.medidas.triangulos,
+          destinos: luta.destinos.length, corpos: mundo.gente.vivos.size, caidos: mundo.gente.mortos.length, naMao: window.__cangaco.selecaoMilitar.length, chamadas: palco.medidas.chamadas, triangulos: palco.medidas.triangulos,
         };
       });
       for (const cinza of [false, true]) {
@@ -90,6 +97,7 @@ try {
   await momento('aproximacao');
   const primeira = fotos.at(-1);
   afirmar(primeira.tela.destino !== null && primeira.tela.naMao === 60, `aproximacao: ${primeira.tela.naMao} na mao, destino ${JSON.stringify(primeira.tela.destino)}`);
+  afirmar(fotos.every((f) => f.tela.destinos > 0), `aproximacao: ${primeira.tela.destinos} destinos marcados em toda foto`);
   afirmar(primeira.tela.celulasNoAlcance > 0, `aproximacao: ${primeira.tela.celulasNoAlcance} celulas no alcance dos atiradores`);
 
   // ---------------------------------------------------------------- 2. o choque

@@ -17,7 +17,7 @@ TETO, TETO_MONTADO = (1800, 600, 300), (3200, 900, 450)
 def main():
     pedidos = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
     os.makedirs(SAIDA, exist_ok=True)
-    ruim = poses.conferir_apoio()
+    ruim = poses.conferir_apoio() + poses.conferir_ritmo()
     if not pedidos or 'poses' in pedidos: print('POSES', poses.gravar_tudo(SAIDA))
     todas = {**CIVIS, **MILITARES, **MERCENARIOS}
     for ident in [p for p in pedidos if p != 'poses'] or ([] if pedidos else todas):

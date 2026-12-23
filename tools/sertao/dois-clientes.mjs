@@ -26,7 +26,7 @@ const ehMilitar = (t) => classeDaUnidade(t, gameData) === 'militar' && t !== 'pr
 const jogo = await abrirJogo({ placa: opcao('--placa', 'rtx') });
 const servidor = await abrirServidor();
 const { falhas, afirmar } = caderno();
-const fotos = []; const ordens = [];
+const fotos = []; const ordens = []; const minimapa = [];
 try {
   mkdirSync(pasta, { recursive: true });
   const paginas = [];
@@ -37,7 +37,7 @@ try {
     await aba.fill('#saguao-nome', nome);
     await apertar(aba, nome === 'Ana' ? '[data-acao="criar-sala"]' : '[data-acao="entrar-na-sala"]');
     await aba.waitForSelector('#saguao-link');
-    paginas.push({ nome, aba, codigo: ((await aba.locator('#saguao-link').textContent()) ?? '').slice(-4) });
+    paginas.push({ nome, aba, codigo: new URL((await aba.locator('#saguao-link').textContent()) ?? '').searchParams.get('entrar') });
   }
   const [A, B] = paginas;
   await A.aba.selectOption('[data-campo="velocidade"]', '3');
@@ -69,11 +69,29 @@ try {
     fotos.push(await fotografar(p.aba, path.join(pasta, `1-vila-${p.nome}.jpg`), { quem: p.nome }));
   }
 
+  // ---------------------------------------------------------------- K-TELA-MINIMAPA-SEM-ZONA-MORTA: o clique em cima das placas e do mapa
+  for (const classe of ['aviso-tempo', 'contador-de-paz']) {
+    const q = await A.aba.evaluate((c) => {
+      const e = document.querySelector('#minimapa canvas'); const m = e.getBoundingClientRect(); const b = document.querySelector(`#minimapa .${c}`)?.getBoundingClientRect();
+      if (b === undefined || b.width === 0) return null;
+      const [x, y] = [b.x + b.width / 2, b.y + b.height / 2]; const px = Number(e.dataset.pxPorTile);
+      return { x, y, gx: (x - m.x - e.clientLeft - Number(e.dataset.x0)) / px, gy: (y - m.y - e.clientTop - Number(e.dataset.y0)) / px };
+    }, classe);
+    if (q === null) { afirmar(false, `${classe} devia estar por cima do minimapa`); continue; }
+    await A.aba.mouse.click(q.x, q.y);
+    await A.mao.quadro();
+    const v = await A.aba.evaluate(() => ({ gx: window.__sertao.palco.vista.x, gy: window.__sertao.palco.vista.z }));
+    minimapa.push({ classe, clicado: { gx: q.gx, gy: q.gy }, camera: v });
+    afirmar(Math.hypot(v.gx - q.gx, v.gy - q.gy) < 2, `clique no ${classe}: celula ${q.gx.toFixed(1)},${q.gy.toFixed(1)}, camera em ${v.gx.toFixed(1)},${v.gy.toFixed(1)}`);
+  }
+
   // ---------------------------------------------------------------- as duas tropas marcham para o meio do caminho
   const tropa = (s, lado) => s.unidades.ordem.map((id) => s.unidades.porId[id]).filter((u) => u.lado === lado && ehMilitar(u.tipo));
   const caminho = buscarCaminho(s0, tropa(s0, 0)[0], [{ gx: tropa(s0, 1)[0].gx, gy: tropa(s0, 1)[0].gy }], 'livre', gameData).tiles;
   const meio = Math.floor(caminho.length / 2);
-  const paradas = [caminho[meio - 6], caminho[meio + 6]];
+  // na paz, longe do tiro uma da outra: quem atira escolhe alvo sozinho, tambem na paz (PROGRESS, Perguntas em aberto)
+  const paradas = [caminho[meio - 7], caminho[meio + 7]];
+  const encontro = [caminho[meio - 2], caminho[meio + 2]];
   const quantos = [];
   for (const [i, p] of paginas.entries()) {
     const s = await p.ler();
@@ -89,6 +107,19 @@ try {
   // ---------------------------------------------------------------- a paz acaba, e cada uma manda atacar
   const paz = s0.pazAteTick ?? 0;
   await A.aba.waitForFunction((t) => window.__sertao.estado().tick > t + 5, paz, { timeout: 420_000 });
+  const noFimDaPaz = await A.ler();
+  const vivos = [tropa(noFimDaPaz, 0).length, tropa(noFimDaPaz, 1).length];
+  afirmar(vivos[0] === quantos[0] && vivos[1] === quantos[1], `ninguem caiu na paz: ${vivos.join(' e ')} homens`);
+  for (const [i, p] of paginas.entries()) {
+    const s = await p.ler();
+    const ids = tropa(s, p.lado).map((u) => u.id);
+    await p.mao.executar(s, { type: 'MoveUnits', unidades: ids, destino: { gx: encontro[i].gx, gy: encontro[i].gy } });
+    ordens.push({ quem: p.nome, tick: await p.tick(), pedido: 'MoveUnits', homens: ids.length, destino: encontro[i] });
+  }
+  for (const p of paginas) await p.aba.waitForFunction((eu) => {
+    const s = window.__sertao.estado();
+    return window.__sertao.autorizadas().unidades.some((id) => s.unidades.porId[id]?.lado === 1 - eu);
+  }, p.lado, { timeout: 60_000 }).catch(() => undefined);
   for (const p of paginas) {
     for (let tentativa = 0; tentativa < 4; tentativa += 1) {
       const s = await p.ler();
@@ -104,17 +135,19 @@ try {
     }
   }
   const daLuta = await A.tick();
-  await A.aba.waitForFunction((t) => window.__sertao.estado().tick > t, daLuta + LUTA / 2, { timeout: 120_000 });
-  for (const p of paginas) {
+  // a foto e da luta em curso, nas duas paginas ao mesmo tempo
+  await Promise.all(paginas.map(async (p) => {
+    await p.aba.waitForFunction((n) => { const s = window.__sertao.estado(); return s.unidades.ordem.filter((id) => s.unidades.porId[id].fsm === 'lutando').length >= n; }, 6, { timeout: 60_000 }).catch(() => undefined);
     const s = await p.ler();
-    const lutando = s.unidades.ordem.map((id) => s.unidades.porId[id]).filter((u) => ['lutando', 'atirando'].includes(u.fsm));
+    const lutando = s.unidades.ordem.map((id) => s.unidades.porId[id]).filter((u) => u.fsm === 'lutando');
+    afirmar(lutando.length > 0, `${p.nome} fotografa a luta em curso: ${lutando.length} homens`);
     if (lutando.length > 0) await p.mao.enquadrar([{ gx: Math.round(lutando.reduce((n, u) => n + u.gx, 0) / lutando.length), gy: Math.round(lutando.reduce((n, u) => n + u.gy, 0) / lutando.length) }]);
     await p.mao.quadro();
     const avisos = await p.aba.evaluate(() => ({ alertas: document.querySelector('#alertas')?.innerText ?? '', jornal: document.querySelector('#jornal')?.innerText ?? '', contas: { ...window.__sertao.palco.mundo.efeitos.contas } }));
-    p.avisos = avisos;
+    p.avisos = avisos; p.lutando = lutando.length;
     fotos.push(await fotografar(p.aba, path.join(pasta, `2-luta-${p.nome}.jpg`), { quem: p.nome, lutando: lutando.length, ...avisos }));
     afirmar(avisos.contas.acerto + avisos.contas.erro > 0, `${p.nome} viu a luta: ${JSON.stringify(avisos.contas)}`);
-  }
+  }));
   await A.aba.waitForFunction((t) => window.__sertao.estado().tick > t, daLuta + LUTA, { timeout: 120_000 });
   const fimDaLuta = await A.ler();
   const sobraram = [tropa(fimDaLuta, 0).length, tropa(fimDaLuta, 1).length];
@@ -135,7 +168,7 @@ try {
   afirmar(historias.comuns.length > paz && historias.diferentes.length === 0, `hash igual em ${historias.comuns.length} passos vistos pelas duas; diferentes: ${historias.diferentes.slice(0, 5).join(', ') || 'nenhum'}`);
   afirmar(jogo.erros.length === 0, `erros do navegador: ${jogo.erros.slice(0, 3).join(' | ') || 'nenhum'}`);
   writeFileSync(path.join(pasta, 'dois-clientes.json'), `${JSON.stringify({
-    ...doCommit(), navegador: jogo.versao, placa, mapa: await A.aba.evaluate(() => window.__sertao.mapa()), semente: s0.rng.seed, velocidade: 3, paz, ordens, homens: quantos, sobraram,
+    ...doCommit(), navegador: jogo.versao, placa, mapa: await A.aba.evaluate(() => window.__sertao.mapa()), semente: s0.rng.seed, velocidade: 3, paz, minimapa, ordens, homens: quantos, noFimDaPaz: vivos, lutandoNaFoto: paginas.map((p) => p.lutando), sobraram,
     passosComparados: historias.comuns.length, passosDiferentes: historias.diferentes.length, avisos: { Ana: A.avisos, Bia: B.avisos },
     fotos: fotos.map(({ arquivo, quem, lado, tick, sha256 }) => ({ arquivo, quem, lado, tick, sha256 })), falhas, erros: jogo.erros,
   }, null, 2)}\n`);
