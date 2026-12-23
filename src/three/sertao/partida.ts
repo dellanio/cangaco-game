@@ -11,6 +11,7 @@ import { gravarVitoria, objetivoEmTexto, proximaFase, resumoDasFases } from '../
 import { COMMIT_DO_BUILD } from '../../commit-do-build';
 import { criarGravador } from '../../gravacao';
 import { criarEntradaDoMapa } from '../../input/colocar';
+import type { TileClicado } from '../../input/colocar';
 import { criarFerramenta } from '../../input/ferramenta';
 import { ligarNavegacao } from '../../input/navegacao';
 import { criarSelecao } from '../../input/selecao';
@@ -79,6 +80,7 @@ import { ligarDiagnostico } from './diagnostico';
 import { iconeDaMercadoria, iconeDoPredio, retratosDaTropa } from './interface/icones';
 import { montarPalco } from './palco';
 import type { Palco } from './palco';
+import { guardarDesvio } from './sinais/luta';
 import { criarPedidos } from './sinais/previa';
 import { alvoDosComandos, fileiraDaMira, reciboDoComando } from './sinais/recibo';
 import type { PerfilVivo } from './nucleo/perfil';
@@ -155,9 +157,11 @@ export function iniciarPartida(o: OpcoesDaPartida): void {
   }, preferenciasDeSom);
 
   const pedidos = criarPedidos(rede === null ? 1 : undefined);
-  function enviar(comando: Command): void {
+  /** `clicado`: a celula do clique, quando a ordem veio do mapa. */
+  function enviar(comando: Command, clicado: TileClicado | null = null): void {
     sessao.enviar(comando);
     pedidos.pedir(comando, sessao.estado.tick);
+    if (comando.type === 'MoveUnits') palco.desviarMarca((atuais) => guardarDesvio(atuais, sessao.estado, visao, comando, clicado));
     const recibo = reciboDoComando(sessao.estado, visao, comando);
     if (recibo !== null) palco.confirmar(recibo);
     if (comando.type === 'PlaceBlueprint') som.eventos.pedirPlanta();
@@ -237,8 +241,8 @@ export function iniciarPartida(o: OpcoesDaPartida): void {
         ponto === null ? [] : palco.unidadesNoPonto(ponto),
         { ...(direcao === null ? {} : { direcao }), ...(colunas === null ? {} : { colunas }) },
       );
-      for (const comando of ordem.comandos) enviar(comando);
-      // a ordem desvia para a porta da casa que ninguem viu; a marca fica onde o jogador clicou, para nao contar que ela existe
+      for (const comando of ordem.comandos) enviar(comando, tile);
+      // a ordem desvia para a porta da casa que ninguem viu; as marcas ficam onde o jogador clicou, para nao contar que ela existe
       const casa = predioNoTile(sessao.estado, tile.gx, tile.gy);
       if (ordem.marcarDestino !== null) palco.marcarDestino(casa !== null && !visao.predio(casa) ? tile : ordem.marcarDestino);
     },

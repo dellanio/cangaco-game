@@ -4,6 +4,7 @@ import type { Ferramenta } from '../../../input/ferramenta';
 import type { PontoNoMundo, TileClicado } from '../../../input/colocar';
 import type { GameState } from '../../../sim/state';
 import type { VisaoLocal } from '../ponte/visao-local';
+import type { DesviosDaMarcha } from '../sinais/luta';
 import type { Vista } from '../visao/camera';
 
 /** O sinal de que a ordem saiu da mao: aparece no quadro do gesto, antes de a regra decidir no proximo passo. */
@@ -33,6 +34,8 @@ export interface Mao {
   /** Quem o botao direito mandaria atacar ou converter agora: unidade ou predio inimigo sob o ponteiro. */
   readonly mira: string | null;
   readonly recibo: Recibo | null;
+  /** O que a marca do destino desconta para nao denunciar a casa que o lado nao ve. */
+  readonly desvios: DesviosDaMarcha;
 }
 
 export interface Quadro {
