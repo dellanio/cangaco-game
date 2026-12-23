@@ -1,5 +1,5 @@
 {
-  "commit": "b9622e3549d5603f9c602d0226fd5069442f1caa",
+  "commit": "23ab39d14734dce4aafc2c575c6084d9ec426f99",
   "arvoreLimpa": true,
   "navegador": "153.0.8010.12",
   "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
@@ -477,7 +477,7 @@
         "giro": 0.03,
         "ruas": 1
       },
-      "sha256": "77d456855571bf152ca47b1124064a1efa41193e945c7e9dd7ff7bb5dc01c130"
+      "sha256": "8d16766080eeadbdec3b28f13aab67693b6b69d9a7e665640e3423a7a0e8bd76"
     },
     {
       "arquivo": "2-cortada-produzindo.jpg",
@@ -495,7 +495,7 @@
         "giro": 0.648,
         "ruas": 0
       },
-      "sha256": "85083ddbae4df73bc793a6cda59e311d64da34eb35591f247ebdb59e9e8644e1"
+      "sha256": "23fed35495948b20bc5034eaec2296e9358cb4ea54f817fd8bb39b7155d47ffb"
     },
     {
       "arquivo": "3-cheia-e-parada.jpg",
@@ -513,7 +513,7 @@
         "giro": 0.862,
         "ruas": 0
       },
-      "sha256": "8f2dd16f61816354d896b21b8014f76ba91ebd397844def2c6f1b2afea1bc804"
+      "sha256": "52f7b1c026fc03defd1d0fe17c21134a5d97d697b4c8cd6f3c62a7ea3138e4f6"
     },
     {
       "arquivo": "4-religada.jpg",
@@ -531,7 +531,7 @@
         "giro": 0.906,
         "ruas": 1
       },
-      "sha256": "353bb36e15cca6586789b7b1618580785f47b19ca0804ec109eb1aed75944811"
+      "sha256": "9166748fed4f4f499eb0b0a72a83decf63f073c24ebd45281d5bc7567a267d42"
     }
   ]
 }

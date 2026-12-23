@@ -93,19 +93,13 @@
         "de": "u25",
         "lado": 0,
         "distancia": 11,
-        "tick": 329
+        "tick": 339
       },
       {
         "de": "u25",
         "lado": 0,
         "distancia": 11,
-        "tick": 338
-      },
-      {
-        "de": "u25",
-        "lado": 0,
-        "distancia": 11,
-        "tick": 347
+        "tick": 348
       },
       {
         "de": "u25",
@@ -117,34 +111,46 @@
         "de": "u25",
         "lado": 0,
         "distancia": 11,
-        "tick": 366
+        "tick": 367
       },
       {
         "de": "u25",
         "lado": 0,
         "distancia": 11,
-        "tick": 375
+        "tick": 376
       },
       {
         "de": "u25",
         "lado": 0,
         "distancia": 11,
-        "tick": 383
+        "tick": 385
       },
       {
         "de": "u25",
         "lado": 0,
         "distancia": 11,
-        "tick": 390
+        "tick": 393
+      },
+      {
+        "de": "u25",
+        "lado": 0,
+        "distancia": 11,
+        "tick": 400
+      },
+      {
+        "de": "u25",
+        "lado": 0,
+        "distancia": 11,
+        "tick": 407
       }
     ]
   },
-  "capturaDoSocorro": 697,
-  "fimDaLuta": 817,
+  "capturaDoSocorro": 712,
+  "fimDaLuta": 777,
   "socorro": {
-    "primeiroGolpe": 685,
+    "primeiroGolpe": 694,
     "acudiram": 6,
-    "tickDoSocorro": 687,
+    "tickDoSocorro": 696,
     "baixas": {
       "nossas": 1,
       "deles": 5
@@ -181,7 +187,8 @@
         "gx": 49,
         "gy": 44,
         "fsm": "ocioso",
-        "direcao": 2
+        "direcao": 2,
+        "hp": 5
       },
       {
         "id": "u26",
@@ -196,7 +203,7 @@
         "gy": 45,
         "fsm": "ocioso",
         "direcao": 2,
-        "hp": 4
+        "hp": 2
       },
       {
         "id": "u30",
@@ -211,10 +218,10 @@
         "gy": 44,
         "fsm": "ocioso",
         "direcao": 2,
-        "hp": 4
+        "hp": 3
       }
     ]
   },
-  "tickFinal": 822,
-  "hashFinal": "95e3243e6f27eb2c"
+  "tickFinal": 782,
+  "hashFinal": "fecd3e65c212ce7a"
 }

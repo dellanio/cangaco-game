@@ -93,37 +93,25 @@
         "de": "u25",
         "lado": 0,
         "distancia": 11,
-        "tick": 329
+        "tick": 346
       },
       {
         "de": "u25",
         "lado": 0,
         "distancia": 11,
-        "tick": 338
+        "tick": 355
       },
       {
         "de": "u25",
         "lado": 0,
         "distancia": 11,
-        "tick": 347
+        "tick": 364
       },
       {
         "de": "u25",
         "lado": 0,
         "distancia": 11,
-        "tick": 357
-      },
-      {
-        "de": "u25",
-        "lado": 0,
-        "distancia": 11,
-        "tick": 366
-      },
-      {
-        "de": "u25",
-        "lado": 0,
-        "distancia": 11,
-        "tick": 375
+        "tick": 374
       },
       {
         "de": "u25",
@@ -135,18 +123,36 @@
         "de": "u25",
         "lado": 0,
         "distancia": 11,
-        "tick": 390
+        "tick": 392
+      },
+      {
+        "de": "u25",
+        "lado": 0,
+        "distancia": 11,
+        "tick": 400
+      },
+      {
+        "de": "u25",
+        "lado": 0,
+        "distancia": 11,
+        "tick": 407
+      },
+      {
+        "de": "u25",
+        "lado": 0,
+        "distancia": 11,
+        "tick": 414
       }
     ]
   },
-  "capturaDoSocorro": 697,
-  "fimDaLuta": 817,
+  "capturaDoSocorro": 719,
+  "fimDaLuta": 799,
   "socorro": {
-    "primeiroGolpe": 685,
+    "primeiroGolpe": 701,
     "acudiram": 6,
-    "tickDoSocorro": 687,
+    "tickDoSocorro": 702,
     "baixas": {
-      "nossas": 1,
+      "nossas": 2,
       "deles": 5
     },
     "arrumou": true
@@ -156,8 +162,8 @@
       {
         "id": "g1",
         "classe": "corpoACorpo",
-        "homens": 5,
-        "colunas": 3,
+        "homens": 4,
+        "colunas": 2,
         "direcao": 2,
         "lugar": {
           "gx": 49,
@@ -168,10 +174,9 @@
         "arrumando": 0,
         "membros": [
           "u24",
-          "u28",
           "u26",
-          "u32",
-          "u30"
+          "u30",
+          "u32"
         ]
       }
     ],
@@ -181,40 +186,32 @@
         "gx": 49,
         "gy": 44,
         "fsm": "ocioso",
-        "direcao": 2
+        "direcao": 2,
+        "hp": 5
       },
       {
         "id": "u26",
         "gx": 49,
-        "gy": 43,
+        "gy": 45,
         "fsm": "ocioso",
         "direcao": 2
       },
       {
-        "id": "u28",
-        "gx": 49,
-        "gy": 45,
-        "fsm": "ocioso",
-        "direcao": 2,
-        "hp": 4
-      },
-      {
         "id": "u30",
         "gx": 48,
-        "gy": 45,
+        "gy": 44,
         "fsm": "ocioso",
         "direcao": 2
       },
       {
         "id": "u32",
         "gx": 48,
-        "gy": 44,
+        "gy": 45,
         "fsm": "ocioso",
-        "direcao": 2,
-        "hp": 4
+        "direcao": 2
       }
     ]
   },
-  "tickFinal": 822,
-  "hashFinal": "3b2e4dc29fba41c0"
+  "tickFinal": 804,
+  "hashFinal": "2d1b28352b2b01e9"
 }

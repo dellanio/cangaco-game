@@ -7,9 +7,9 @@
     ]
   },
   "lado": 0,
-  "semente": 1538497472,
-  "tick": 5,
-  "hash": "718c71c2c1c9e87b",
+  "semente": 1312543299,
+  "tick": 7,
+  "hash": "e0c23df74614d978",
   "clima": "chuva",
   "resolucao": [
     1600,
@@ -20,5 +20,5 @@
   "semModelo": [],
   "leitura": "cor",
   "quem": "Ana",
-  "sha256": "6da6575315050defb324a2922110eb93c94fb57c6808fc90d4b2d6a657d3aa12"
+  "sha256": "d4063d1820f3471d51e818cc1a30c9df290b86377c54d6d587e74dfe58e15087"
 }

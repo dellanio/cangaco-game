@@ -1,5 +1,5 @@
 {
-  "commit": "b9622e3549d5603f9c602d0226fd5069442f1caa",
+  "commit": "23ab39d14734dce4aafc2c575c6084d9ec426f99",
   "arvoreLimpa": true,
   "navegador": "153.0.8010.12",
   "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
@@ -196,7 +196,7 @@
       "pxPorCelula": 80,
       "desenho": "contorno",
       "nivelDeDetalhe": 0,
-      "sha256": "ad0d91844809967937155f16f6757e0ce3d8c6999524ce99a9dea107cf8a8648"
+      "sha256": "c4fbb1b10f2074fde15dbff468454c2edcca8e6a923f5085c59c5486e593b85a"
     },
     {
       "arquivo": "trinta-chuva-80px.jpg",
@@ -204,7 +204,7 @@
       "pxPorCelula": 80,
       "desenho": "luz do jogo",
       "nivelDeDetalhe": 0,
-      "sha256": "8cae7e7c94ac69f715565d7de19dc92c5d21694bbbede357e45183874bce8d77"
+      "sha256": "847b24d93c0b58cf274d1f117ba24d68f604d26f2606d3133c6321a31dc3d69f"
     },
     {
       "arquivo": "trinta-seca-80px.jpg",
@@ -212,7 +212,7 @@
       "pxPorCelula": 80,
       "desenho": "luz do jogo",
       "nivelDeDetalhe": 0,
-      "sha256": "5666004cf98126b7ba7f2db66bb822150862cf213759699b0b6a29a6b88f4bb6"
+      "sha256": "2ae17c224b6a742a5fd0e2c623587bfdf93b1b8e3e91f5112382b4c913a75de4"
     },
     {
       "arquivo": "trinta-contorno-44px.jpg",
@@ -220,7 +220,7 @@
       "pxPorCelula": 44,
       "desenho": "contorno",
       "nivelDeDetalhe": 1,
-      "sha256": "b500b55639d95f69ece26c1e94fe285a634310a43db752a4d28c18f697495048"
+      "sha256": "36f4eb2ae1e0ee5bfd3a287e95ed6635eadc0897203e264fd7fdc71c42d6b85d"
     },
     {
       "arquivo": "trinta-chuva-44px.jpg",
@@ -228,7 +228,7 @@
       "pxPorCelula": 44,
       "desenho": "luz do jogo",
       "nivelDeDetalhe": 1,
-      "sha256": "e599754fa30828f3ed84340e20ac6756420fa514da4f1f0dd45da818798bfb57"
+      "sha256": "577fe5fec65ccc25a38fd5e77db31bec6a39a8d56077ca876d0148672c268395"
     },
     {
       "arquivo": "trinta-seca-44px.jpg",
@@ -236,7 +236,7 @@
       "pxPorCelula": 44,
       "desenho": "luz do jogo",
       "nivelDeDetalhe": 1,
-      "sha256": "823e6f5c12d68f28483eaf33980a7fa54d15e15b2c0c765c5f582425b5b55b77"
+      "sha256": "7efecac4db112af3616caa12a82d99008afeb7f712a80787ab8d33f46ef61588"
     },
     {
       "arquivo": "trinta-contorno-22px.jpg",
@@ -244,7 +244,7 @@
       "pxPorCelula": 22,
       "desenho": "contorno",
       "nivelDeDetalhe": 2,
-      "sha256": "9aafb4fae11c33af53348081521a67f3d07d9e2fe1778b0c60c5fdd564757733"
+      "sha256": "7949fc35e18da570c78759890c1d07a0974d0811f6138f36d3020da29ed0bb23"
     },
     {
       "arquivo": "trinta-chuva-22px.jpg",
@@ -252,7 +252,7 @@
       "pxPorCelula": 22,
       "desenho": "luz do jogo",
       "nivelDeDetalhe": 2,
-      "sha256": "f885b05b4d0c210cebcaad290b4173ad4a0d812b18fac496b353ea7c0c98c3d4"
+      "sha256": "59c176945c5435f9fa28c1a2319816f36f6eab02c7c86b261e1e214765dd4f2d"
     },
     {
       "arquivo": "trinta-seca-22px.jpg",
@@ -260,7 +260,7 @@
       "pxPorCelula": 22,
       "desenho": "luz do jogo",
       "nivelDeDetalhe": 2,
-      "sha256": "7d423d323190244956ac6439c19364c5c2823eae4023d4836d950278c979c262"
+      "sha256": "10bba267f282c48f4a8fc8f2e7946157034a4d4ea555e8612fbb82132ecb3e9a"
     },
     {
       "arquivo": "estado-planta-44px.jpg",
@@ -268,7 +268,7 @@
       "pxPorCelula": 44,
       "estado": "planta",
       "nivelDeDetalhe": 1,
-      "sha256": "461fb3d097113dc24da0996831c96e4f5c5a39715c8dcc33cf6da2cb53de2c65"
+      "sha256": "c878c25304b598e0bc91fc0cb4d6170d1afde3f67b97065f46dccae1828db2c9"
     },
     {
       "arquivo": "estado-nivelando-44px.jpg",
@@ -276,7 +276,7 @@
       "pxPorCelula": 44,
       "estado": "nivelando",
       "nivelDeDetalhe": 1,
-      "sha256": "8eaff133a81f6e0268b2f1037e3dde0e8758440e1bdf2b5aa16cf4004383ea59"
+      "sha256": "bb22e184f1fd907bbf19733961dc2fb509d885cedf03beb52180a1261e1eb2a8"
     },
     {
       "arquivo": "estado-obra-44px.jpg",
@@ -284,7 +284,7 @@
       "pxPorCelula": 44,
       "estado": "obra",
       "nivelDeDetalhe": 1,
-      "sha256": "af5339b2372ab943ea7ea1274ba6e3db8ce389d191ee1eeed0ca3a8a444c39f3"
+      "sha256": "23f857235b245003e798fb7ce15031cbbc366886af8d2a7795d357b495477acd"
     },
     {
       "arquivo": "estado-pronto-44px.jpg",
@@ -292,7 +292,7 @@
       "pxPorCelula": 44,
       "estado": "pronto",
       "nivelDeDetalhe": 1,
-      "sha256": "aa115a916e76379c5fbd33b33b658d14adb7b4187e9dfd7a62fde339a4e5baaa"
+      "sha256": "7bf9a60414a11e3d76deb104c7bc67216096bfd167ce5eef9460e7d785ec8ca0"
     },
     {
       "arquivo": "estado-avariado-44px.jpg",
@@ -300,7 +300,7 @@
       "pxPorCelula": 44,
       "estado": "avariado",
       "nivelDeDetalhe": 1,
-      "sha256": "0627d3897122dbb91d0a11bfd33c30d4c4a7e4cb0127b1dc19d465bbba8ee829"
+      "sha256": "0b39554cf47ef6f92707e87e61d1021749c09c0e5acd5c2bf1e9b81f2718d4f3"
     },
     {
       "arquivo": "estado-em-chamas-44px.jpg",
@@ -308,7 +308,7 @@
       "pxPorCelula": 44,
       "estado": "em-chamas",
       "nivelDeDetalhe": 1,
-      "sha256": "1a0abfe3e895b677594200cc8c926f19ad4f9252329f38498aa9edd295fe8aa0"
+      "sha256": "32a4bcfe955bfbe4f3c71db8bacb0329de8c4e6730bc218992c30cb9a5257e0a"
     },
     {
       "arquivo": "estado-ruina-44px.jpg",
@@ -316,19 +316,19 @@
       "pxPorCelula": 44,
       "estado": "ruina",
       "nivelDeDetalhe": 1,
-      "sha256": "4782ee3a9bad2dd071f74d7ee86306b8e13232a6f41e8c28d0a360fd44b844d5"
+      "sha256": "2330684d0f6c5c65841cfc78c9354649969897a40467244ea1cd411417ee1cb6"
     },
     {
       "arquivo": "mercadorias-80px.jpg",
       "clima": "seca",
       "pxPorCelula": 80,
-      "sha256": "2819bd494253dc71a1ef0ecd6e3abbdc7ec16db55609ea50221c75e6e73338f3"
+      "sha256": "99546d7ec9851b57857da21610686b26027802579d9fcb94f7366cd8db23076b"
     },
     {
       "arquivo": "mercadorias-44px.jpg",
       "clima": "seca",
       "pxPorCelula": 44,
-      "sha256": "c1f9a59aaa6898b7a1625b0341cbc0ecb06a26130395db8c191ddad65a03380c"
+      "sha256": "7c53d6cef12de7189fd0eca4eadbcaa6ff002eb3d887e005f0abc05c9ed1d9e4"
     },
     {
       "arquivo": "mercadorias-painel.jpg",
@@ -341,14 +341,14 @@
       "clima": "seca",
       "pxPorCelula": 80,
       "estado": "conta antiga",
-      "sha256": "cae926c837fd11aa399d225b3a614d4ea3eefef36a9475089d28c23e13695e92"
+      "sha256": "3c4bce1ce7a9b9bc56994b6981c7bb47cf55108927512c6b9a6451be1cfea5f2"
     },
     {
       "arquivo": "chao-depois.jpg",
       "clima": "seca",
       "pxPorCelula": 80,
       "estado": "conta de agora",
-      "sha256": "f074d52ae4ee52c06541f5743140ab525fc60533aa7a9acb27e4822ff2eb5b3e"
+      "sha256": "f470b98dfb9298c90e51f159309c667f463cf8ab43c84b0ebac72d33c4f3d8e0"
     }
   ]
 }

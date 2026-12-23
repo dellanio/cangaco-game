@@ -15,6 +15,7 @@
     1920,
     1080
   ],
+  "perfil": "alto",
   "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
   "semModelo": [],
   "leitura": "cor",
@@ -30,5 +31,5 @@
     "giro": 0.906,
     "ruas": 1
   },
-  "sha256": "353bb36e15cca6586789b7b1618580785f47b19ca0804ec109eb1aed75944811"
+  "sha256": "9166748fed4f4f499eb0b0a72a83decf63f073c24ebd45281d5bc7567a267d42"
 }

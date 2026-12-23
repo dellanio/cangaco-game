@@ -1,5 +1,5 @@
 {
-  "commit": "70d2363fef1599f09f9e0ec54f0ad1891a140e89",
+  "commit": "23ab39d14734dce4aafc2c575c6084d9ec426f99",
   "arvoreLimpa": true,
   "navegador": "153.0.8010.12",
   "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
@@ -42,7 +42,7 @@
       "pxPorCelula": 80,
       "tick": 11,
       "hash": "f17ee8d4c40c01d2",
-      "sha256": "3b626aaa838cb4954747bdb93597b57a29b4e53a7ae057b1b46c93c2dcf02620",
+      "sha256": "404789c82d6d1a353ba43e589878a163cfd284baed57d2868f1c14e99d0c197f",
       "situacao": {
         "nossos": 60,
         "deles": 60,
@@ -87,7 +87,7 @@
       "pxPorCelula": 80,
       "tick": 11,
       "hash": "f17ee8d4c40c01d2",
-      "sha256": "228b1753e72fad89a9620a52d78f803e76d59387b7a83be4fa310a5068a330da",
+      "sha256": "2bd06673c6f1305e78a604e4698893b66950d4c88f6d3d36a63833ffb84aa069",
       "situacao": {
         "nossos": 60,
         "deles": 60,
@@ -132,7 +132,7 @@
       "pxPorCelula": 44,
       "tick": 11,
       "hash": "f17ee8d4c40c01d2",
-      "sha256": "fa5b33b593061c359a40d269236f3e3a5e66f5f26c728023dcc546c4b08694b9",
+      "sha256": "6fefb20557f01e1fb8dae438a2b090bb0d361e9d485d0cb82ec4ed22a148df1c",
       "situacao": {
         "nossos": 60,
         "deles": 60,
@@ -177,7 +177,7 @@
       "pxPorCelula": 44,
       "tick": 11,
       "hash": "f17ee8d4c40c01d2",
-      "sha256": "1b4785299a0d529c3b654aa5756547512b353188c6b6242d39449045e864f8be",
+      "sha256": "5751ca04a99c0982dc91bec8ee4a4251c063c725302d90236c2fc4af04569bc2",
       "situacao": {
         "nossos": 60,
         "deles": 60,
@@ -222,7 +222,7 @@
       "pxPorCelula": 22,
       "tick": 11,
       "hash": "f17ee8d4c40c01d2",
-      "sha256": "48a8a5130e22cbfca8623c42ac36f329b3e34c1fda01751c6010e417e1529370",
+      "sha256": "3ec505fa31212cb86776bc4c231c2e8af2ebfeb5390b79f86fa58847df57a368",
       "situacao": {
         "nossos": 60,
         "deles": 60,
@@ -267,7 +267,7 @@
       "pxPorCelula": 22,
       "tick": 11,
       "hash": "f17ee8d4c40c01d2",
-      "sha256": "853a77807b6e9365f30da2f04d53d2b31bdccc4587992e7c0c4bef0f03fb9b14",
+      "sha256": "e4dcc4fb27abd971d32ef5c7a6bb28930c28a83568bb85c87e6c50827549b150",
       "situacao": {
         "nossos": 60,
         "deles": 60,
@@ -312,7 +312,7 @@
       "pxPorCelula": 80,
       "tick": 106,
       "hash": "13e25da78ad5f38b",
-      "sha256": "d6c8fd619049bc29670b89ee24c982d0401c6c55f0719a3d0df9af3a3d79807b",
+      "sha256": "dae5fb16a11128e2f8df07b69a8b370672eb1b1fcbfe957e37de060efd29c885",
       "situacao": {
         "nossos": 59,
         "deles": 59,
@@ -360,7 +360,7 @@
       "pxPorCelula": 80,
       "tick": 106,
       "hash": "13e25da78ad5f38b",
-      "sha256": "b753a7460871bc6f7149f83983f56360f4faeafbc9b32911dadecdee2bfb66f2",
+      "sha256": "ac880dbe5c3fbbddf7ce06c2161d274cc743ee924f2c63cb58b2226df3dbc0d4",
       "situacao": {
         "nossos": 59,
         "deles": 59,
@@ -408,7 +408,7 @@
       "pxPorCelula": 44,
       "tick": 106,
       "hash": "13e25da78ad5f38b",
-      "sha256": "357e9ba969e530ac46feae2765d6d8bb0ac576219822cc4b54bead0804c41db4",
+      "sha256": "dbf5144324eab742e40c81f3ac784fa393c6713269265f27aaf8b419976f486d",
       "situacao": {
         "nossos": 59,
         "deles": 59,
@@ -456,7 +456,7 @@
       "pxPorCelula": 44,
       "tick": 106,
       "hash": "13e25da78ad5f38b",
-      "sha256": "830df2989d7307ab2789b454f0c5dad4ab8e1287d968d9bf9236cd476c6228dc",
+      "sha256": "ef63f24918f9bc78e7934e00edb3c411efa9667cc590866aa41a16a3c9f6204c",
       "situacao": {
         "nossos": 59,
         "deles": 59,
@@ -504,7 +504,7 @@
       "pxPorCelula": 22,
       "tick": 106,
       "hash": "13e25da78ad5f38b",
-      "sha256": "7a4fbf0f4eca8658a3d7238fbd49ee53244f8fced994cec010322a9d893d68bc",
+      "sha256": "d77872efd9e88afbf7a6cb61ad7485eb0e169119a58df81ccdc24b0ad384bb53",
       "situacao": {
         "nossos": 59,
         "deles": 59,
@@ -552,7 +552,7 @@
       "pxPorCelula": 22,
       "tick": 106,
       "hash": "13e25da78ad5f38b",
-      "sha256": "bcdec7945640726a81a5b0b197d7834f4f200d4bba5832802c697a5a99dc0e5b",
+      "sha256": "de165438c3c2b5ad21862dd85233cdc8ef8c56f194865f0c47e43359f545dbe5",
       "situacao": {
         "nossos": 59,
         "deles": 59,
@@ -600,7 +600,7 @@
       "pxPorCelula": 80,
       "tick": 1908,
       "hash": "a07cd099a703ef4b",
-      "sha256": "b2194585641ed9ecac7212f32bb9b5c7292e6ff9532b2a0529662e96d64e3a4b",
+      "sha256": "38409473f4a498c3eee6c8831207ea2e19f23158401ad449efd3c64b2819a1c9",
       "situacao": {
         "nossos": 10,
         "deles": 14,
@@ -648,7 +648,7 @@
       "pxPorCelula": 80,
       "tick": 1908,
       "hash": "a07cd099a703ef4b",
-      "sha256": "3a51a47fa7551df26e15d6a7ed3b45b5d13ec9eef7b99e483317addaaeff6347",
+      "sha256": "266dbceadcb979b2f0d6d2b28ed094b1f1cb4b00e4c85b372d0a4b1dcd0dcc93",
       "situacao": {
         "nossos": 10,
         "deles": 14,
@@ -696,7 +696,7 @@
       "pxPorCelula": 44,
       "tick": 1908,
       "hash": "a07cd099a703ef4b",
-      "sha256": "6724d01aa1bedb211ddb1967d438da745a9420eeb993ba9366dc568bab6f5d62",
+      "sha256": "27181f04069b3363e93cf54ec52dfdb5329ef778d6bbc9253dfa83100da86740",
       "situacao": {
         "nossos": 10,
         "deles": 14,
@@ -744,7 +744,7 @@
       "pxPorCelula": 44,
       "tick": 1908,
       "hash": "a07cd099a703ef4b",
-      "sha256": "b6ebed5e1ad9d287a1ea64adbe223ac3ed7ba91f45af0684b5e8f9e254da690e",
+      "sha256": "f99c87b0922bb1be5560e1a0e502d790bb744bf0d80ac7653310d22161c28872",
       "situacao": {
         "nossos": 10,
         "deles": 14,
@@ -792,7 +792,7 @@
       "pxPorCelula": 22,
       "tick": 1908,
       "hash": "a07cd099a703ef4b",
-      "sha256": "35ee6a15f3dff47083b554231ad2bede84269911ad5ab0b7b8f87d3e315c0ded",
+      "sha256": "aff0bed7fc78132a420ec0c49801a0462750cf316747dde019c3d7fdcb789ca6",
       "situacao": {
         "nossos": 10,
         "deles": 14,
@@ -840,7 +840,7 @@
       "pxPorCelula": 22,
       "tick": 1908,
       "hash": "a07cd099a703ef4b",
-      "sha256": "52d5b1bb0fc8c6116cfe5cd246517b2c51811ab453874829e3df648c64a17705",
+      "sha256": "0f1e1b64486a62db78e7e544113744a74c254e8b174f108799e815ee261aff56",
       "situacao": {
         "nossos": 10,
         "deles": 14,

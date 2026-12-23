@@ -1,5 +1,5 @@
 {
-  "commit": "7f915785ff7023f9e1933f58e597a92b9ff446d5",
+  "commit": "23ab39d14734dce4aafc2c575c6084d9ec426f99",
   "arvoreLimpa": true,
   "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
   "gestosComparados": 32,
@@ -12,7 +12,7 @@
       "gesto": "cursor em cima",
       "diferencas": [],
       "pixels": {
-        "maior": 1,
+        "maior": 0,
         "fora": 0,
         "dentro": 0
       }
@@ -22,7 +22,7 @@
       "gesto": "clique esquerdo",
       "diferencas": [],
       "pixels": {
-        "maior": 1,
+        "maior": 0,
         "fora": 0,
         "dentro": 0
       }
@@ -32,7 +32,7 @@
       "gesto": "previa da planta",
       "diferencas": [],
       "pixels": {
-        "maior": 1,
+        "maior": 0,
         "fora": 0,
         "dentro": 0
       }
@@ -66,7 +66,7 @@
       "pixels": {
         "maior": 243,
         "fora": 0,
-        "dentro": 7744
+        "dentro": 7746
       }
     },
     {
@@ -79,7 +79,7 @@
       "gesto": "cursor em cima",
       "diferencas": [],
       "pixels": {
-        "maior": 1,
+        "maior": 0,
         "fora": 0,
         "dentro": 0
       }
@@ -89,7 +89,7 @@
       "gesto": "clique esquerdo",
       "diferencas": [],
       "pixels": {
-        "maior": 1,
+        "maior": 0,
         "fora": 0,
         "dentro": 0
       }
@@ -133,7 +133,7 @@
       "pixels": {
         "maior": 240,
         "fora": 0,
-        "dentro": 7743
+        "dentro": 7746
       }
     },
     {
@@ -146,7 +146,7 @@
       "gesto": "cursor em cima",
       "diferencas": [],
       "pixels": {
-        "maior": 0,
+        "maior": 1,
         "fora": 0,
         "dentro": 0
       }
@@ -166,7 +166,7 @@
       "gesto": "previa da planta",
       "diferencas": [],
       "pixels": {
-        "maior": 0,
+        "maior": 1,
         "fora": 0,
         "dentro": 0
       }
@@ -176,7 +176,7 @@
       "gesto": "previa da rua",
       "diferencas": [],
       "pixels": {
-        "maior": 0,
+        "maior": 1,
         "fora": 0,
         "dentro": 0
       }
@@ -186,7 +186,7 @@
       "gesto": "marchar para la",
       "diferencas": [],
       "pixels": {
-        "maior": 0,
+        "maior": 1,
         "fora": 0,
         "dentro": 0
       }
@@ -200,7 +200,7 @@
       "pixels": {
         "maior": 232,
         "fora": 0,
-        "dentro": 7772
+        "dentro": 7773
       }
     },
     {
@@ -233,7 +233,7 @@
       "gesto": "previa da planta",
       "diferencas": [],
       "pixels": {
-        "maior": 1,
+        "maior": 0,
         "fora": 0,
         "dentro": 0
       }
@@ -267,7 +267,7 @@
       "pixels": {
         "maior": 230,
         "fora": 0,
-        "dentro": 7771
+        "dentro": 7773
       }
     },
     {
@@ -285,8 +285,8 @@
         "pixels"
       ],
       "pixels": {
-        "maior": 168,
-        "fora": 27057,
+        "maior": 169,
+        "fora": 29752,
         "dentro": 0
       }
     },
@@ -300,8 +300,8 @@
         "pixels"
       ],
       "pixels": {
-        "maior": 168,
-        "fora": 27057,
+        "maior": 169,
+        "fora": 29752,
         "dentro": 0
       }
     },
@@ -318,7 +318,7 @@
       ],
       "pixels": {
         "maior": 214,
-        "fora": 34146,
+        "fora": 36754,
         "dentro": 0
       }
     },
@@ -328,6 +328,7 @@
       "diferencas": [
         "placa",
         "minimapa",
+        "cursor",
         "destino",
         "recibo",
         "sombras",
@@ -335,7 +336,7 @@
       ],
       "pixels": {
         "maior": 255,
-        "fora": 35069,
+        "fora": 37802,
         "dentro": 0
       }
     }
@@ -504,23 +505,23 @@
   "fotos": [
     {
       "arquivo": "casa-a-vista.jpg",
-      "sha256": "1c92bb99bfc38c16e5fac1924d8be522ddeea629a33215ce26b809307d57880e"
+      "sha256": "5704b0bcfa57fabc4ac3c44c2bdf1ce1332b3669c467cbd2204955eeed1ecff0"
     },
     {
       "arquivo": "vista-junta-de-longe.jpg",
-      "sha256": "10732fa7d5646cdd13b9795846077170d9fe8b5f4960a107bc90bae22c65a0cf"
+      "sha256": "527a6bec839cf154f1ec51fff7800626e1ff387bbe568ecc63c5994a9212c4b7"
     },
     {
       "arquivo": "vista-junta-de-perto.jpg",
-      "sha256": "65daba3c124eeb2d7a75933b258ee24f07f3e9be088b325e085eca43b07827b3"
+      "sha256": "ac852afad534fa5ee091e273c7e07ee0e76dc14655f390ea13b3317bc59002c7"
     },
     {
       "arquivo": "vista-separada-de-longe.jpg",
-      "sha256": "aa4c1c0cc3dd24183fea6d1e691789ff81dc1dab5fbc3f7f5d7bb0c3edda6d98"
+      "sha256": "a0e7a6c901b33a09cfd8dd7b669fc7a90bf9684601d5dbc664f9b5eac98801f3"
     },
     {
       "arquivo": "vista-separada-de-perto.jpg",
-      "sha256": "9d09484c680187fae150efa765eda53e415428d5bc169418be7251293223cda2"
+      "sha256": "96d0f5535a38be15e50d8060a838ffed6b56c3ff5c85bce5d9347705737b82ee"
     }
   ]
 }

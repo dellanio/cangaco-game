@@ -7,9 +7,9 @@
     ]
   },
   "lado": 0,
-  "semente": 1538497472,
-  "tick": 6581,
-  "hash": "ff853fea6127b223",
+  "semente": 1312543299,
+  "tick": 6591,
+  "hash": "de6bbc89db27e7f2",
   "clima": "seca",
   "resolucao": [
     1600,
@@ -21,5 +21,5 @@
   "leitura": "cor",
   "quem": "Ana",
   "fim": "vitoria",
-  "sha256": "22fd69be76cf21c952cc091e13204d869017c10b655074bea91e32eadca1a2fe"
+  "sha256": "6b8e376135aacb06e0f4a39daede439cbb7a265b7b17a30918aa7df06354e2ca"
 }

@@ -1,5 +1,5 @@
 {
-  "commit": "b9622e3549d5603f9c602d0226fd5069442f1caa",
+  "commit": "23ab39d14734dce4aafc2c575c6084d9ec426f99",
   "arvoreLimpa": true,
   "navegador": "153.0.8010.12",
   "rotulos": 404,
@@ -92,6 +92,7 @@
           1366,
           768
         ],
+        "perfil": "alto",
         "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
         "semModelo": []
       }
@@ -182,6 +183,7 @@
           1920,
           1080
         ],
+        "perfil": "alto",
         "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
         "semModelo": []
       }

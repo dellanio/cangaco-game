@@ -7,9 +7,9 @@
     ]
   },
   "lado": 1,
-  "semente": 1538497472,
-  "tick": 6581,
-  "hash": "ff853fea6127b223",
+  "semente": 1312543299,
+  "tick": 6591,
+  "hash": "de6bbc89db27e7f2",
   "clima": "seca",
   "resolucao": [
     1600,
@@ -21,5 +21,5 @@
   "leitura": "cor",
   "quem": "Bia",
   "fim": "derrota",
-  "sha256": "88214cd7dad9a12fcb74f72964b804a2bf6fa3af2861cb57aa4c2e500c2eddab"
+  "sha256": "ae5f12c4d97f24948fdc2a9190b6466deadc6568f5c525320d4e9e4a2e8bce2a"
 }
