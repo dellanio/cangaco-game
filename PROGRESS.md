@@ -3409,3 +3409,18 @@ com upstream em `origin/3d/claude-igreja`; portão de envio ligado neste reposit
   - **Depois do conserto, no commit `9a70c6e1`:** alocação, mesma partida, isolamento e batalha 60 × 60 rodaram de novo nesta ordem, com a pasta de dependências apagada antes. Os quatro saíram com código 0. Placar: 30/30 prédios, 29/29
     unidades, 28/28 mercadorias, 8/8 itens de batalha, e completos os aceites de B0, B1, B2, B4 e B5. No B3 faltam as doze vistas e as duas rodadas comparadas: as fotos delas são de antes do B4, e a rodada nova de arte está no B8. No
     B6 falta o fechamento.
+- **Pausa pedida pelo operador em 2026-12-23, 10:44 (para gravar um vídeo; a meta continua depois).** O fechamento do B6 sobre `0c502865` foi interrompido por mim e já estava reprovado:
+  - `npm run verify` saiu com código 1 em 1.155 s. A primeira passada teve 3.952 testes verdes; a passada com o mapa transladado teve 2 falhas em 4.041: `K-TELA-LOTE-UNICO` ("quem faz sombra a manda, e so a mercadoria no chao fica sem ela",
+    `tests/sertao/K-TELA-LOTE-UNICO.test.ts:90`, esperava mais de 3 e veio 0) e `K-TELA-SIGILO-E-ALIADOS` ("o mato de onde ninguem foi nao vai para a placa", `tests/sertao/K-TELA-SIGILO-E-ALIADOS.test.ts:130`, esperava mais de 100 e veio 1).
+  - `npm run build:sertao` saiu com código 0. `npm run shot:todos` foi cortado no meio, com 46 roteiros OK e nenhum reprovado até ali. Determinismo, testes longos e selo não rodaram; os logs deles em `test-output/fechamento/` são do B2.
+  - **Causa das duas falhas: ainda não investigada.** Só se sabe que aparecem na passada transladada, e não na comum.
+  - **Ao retomar:** achar a causa, consertar com os testes como estão, e refazer o fechamento inteiro do B6 num HEAD novo. Nada do B6 foi enviado ao GitHub.
+- **As duas falhas do fechamento do B6 (retomada em 2026-12-23, 11:31).** O defeito estava na câmera de dois testes, e não no jogo.
+  - **Causa:** a passada do mundo deslocado leva a vila 32 células para o lado. `K-TELA-LOTE-UNICO` olhava sempre para a célula 36,5 × 36,5 e `K-TELA-SIGILO-E-ALIADOS` (o caso do mato) para 50,5 × 38,5: no mundo deslocado, isso é mato vazio. Sem casa
+    na vista, 0 casas com sombra; na beira do mapa, 1 planta descoberta. Os dois testes são do B4, e a passada deslocada só roda no `verify` completo, que não rodava desde o B2. Por isso o erro esperou o fechamento.
+  - **Reproduzido isolado:** os dois arquivos passam no mundo comum (31 de 31) e reprovam só esses dois casos no deslocado.
+  - **Conserto:** a vista usa `naVila`, a função do recorte que acompanha a vila, como os outros testes já faziam. Nenhuma exigência mudou. As outras duas vistas de número fixo (`K-ARTE-RECORTE-SEM-TEXTO` e a conta do retalho em
+    `K-TELA-LOTE-UNICO`) ficaram: a primeira só lê as placas, que não dependem da câmera, e a segunda confere a textura inteira.
+  - **Para não esperar outro fechamento:** o roteiro de envio passa a rodar `tests/sertao` no mundo deslocado antes de cada push.
+  - **Verificado, sem tela:** `tests/sertao` inteiro no mundo deslocado, 223 de 223, com 2 processos. Uma corrida anterior, com mais processos e a conferência de tipos ao lado, estourou o limite de 5 s em 5 casos, sem nenhuma exigência
+    reprovada; nenhum limite mudou.
