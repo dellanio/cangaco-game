@@ -17,6 +17,7 @@ import type { GameState } from '../src/sim/state';
 import { receitaDoTipo } from '../src/sim/producao';
 import { step } from '../src/sim/tick';
 import { gravarEvidencia } from './helpers/evidence';
+import { umaVez } from './helpers/uma-vez';
 import {
   cenarioDePedreira, comEspacoNaSaida, comJazida, comRendimentoPorTile, rochaDaPedreiraDaVila,
 } from './helpers/producao-cenario';
@@ -71,6 +72,23 @@ function correr(inicial: GameState, dados: GameData, janela = JANELA): Corrida {
 
 const um = umPorViagem(gameData);
 
+/** O rendimento injetado grande: com ele o tile unico nunca acaba dentro da janela. */
+const FARTO = 1500;
+const pedreira = (dados: GameData): (() => Corrida) => umaVez(() => correr(cenarioDePedreira(dados), dados));
+const comUmTile = (dados: GameData, rendimento: number): GameData => comJazida(dados, 'rock', [rochaDaPedreiraDaVila()], rendimento);
+const RENDIMENTO = gameData.recursos.tipos.rock?.rendimentoPorTile ?? 0;
+/** As seis corridas do arquivo, cada uma feita uma vez e no caso dela: a taxa e a evidencia so as leem. */
+const CORRIDAS = {
+  agora: pedreira(gameData),
+  antes: pedreira(um),
+  // N:1 com o dado de verdade: o tile unico (15 pedras) ESGOTA dentro da janela, entao a razao mede o veio, nao o ciclo
+  agora1: pedreira(comUmTile(gameData, RENDIMENTO)),
+  antes1: pedreira(comUmTile(um, RENDIMENTO)),
+  // N:1 sem esgotar
+  agoraFartoN: pedreira(comRendimentoPorTile(gameData, 'rock', FARTO)),
+  agoraFarto1: pedreira(comUmTile(gameData, FARTO)),
+};
+
 describe('LOTE3-c — o pedreiro traz um lote por viagem', () => {
   it('o dado: lote de 3, e a taxa declarada e a do pedreiro de um bloco (+-1 tick por pedra)', () => {
     const r = receitaDaPedreira(gameData);
@@ -79,9 +97,13 @@ describe('LOTE3-c — o pedreiro traz um lote por viagem', () => {
     expect(Math.abs(r.ticksDoCiclo / LOTE - r1.ticksDoCiclo)).toBeLessThanOrEqual(1);
   });
 
+  it.each(['agora', 'antes', 'agora1', 'antes1', 'agoraFartoN', 'agoraFarto1'] as const)('a corrida `%s` anda a janela inteira e entrega pedra', (nome) => {
+    expect(CORRIDAS[nome]().entregue).toBeGreaterThan(0);
+  }, 5_000);
+
   it('a taxa ENTREGUE sobe: a viagem e paga uma vez por lote, e a caminhada por pedra cai a um terco', () => {
-    const agora = correr(cenarioDePedreira(gameData), gameData);
-    const antes = correr(cenarioDePedreira(um), um);
+    const agora = CORRIDAS.agora();
+    const antes = CORRIDAS.antes();
     // o piso fica entre o medido (60 contra 46, 1,30) e o do pedreiro de um bloco
     // (1,0): com `porViagem` 1 as duas corridas sao a mesma e isto reprova
     expect(agora.entregue).toBeGreaterThanOrEqual(antes.entregue * 1.2);
@@ -92,21 +114,12 @@ describe('LOTE3-c — o pedreiro traz um lote por viagem', () => {
   }, 5_000);
 
   it('evidencia: entregue, caminhada por pedra e a razao N:1 com rocha', () => {
-    const agora = correr(cenarioDePedreira(gameData), gameData);
-    const antes = correr(cenarioDePedreira(um), um);
-    // N:1 com o dado de verdade: o tile unico (15 pedras) ESGOTA dentro da janela,
-    // entao a razao mede o veio, nao o ciclo
-    const rendimento = gameData.recursos.tipos.rock?.rendimentoPorTile ?? 0;
-    const umTile = comJazida(gameData, 'rock', [rochaDaPedreiraDaVila()], rendimento);
-    const umTileAntes = comJazida(um, 'rock', [rochaDaPedreiraDaVila()], rendimento);
-    const agora1 = correr(cenarioDePedreira(umTile), umTile);
-    const antes1 = correr(cenarioDePedreira(umTileAntes), umTileAntes);
-    // N:1 sem esgotar: rendimento injetado grande, o tile unico nunca acaba
-    const FARTO = 1500;
-    const farto = comRendimentoPorTile(gameData, 'rock', FARTO);
-    const farto1 = comJazida(gameData, 'rock', [rochaDaPedreiraDaVila()], FARTO);
-    const agoraFartoN = correr(cenarioDePedreira(farto), farto);
-    const agoraFarto1 = correr(cenarioDePedreira(farto1), farto1);
+    const agora = CORRIDAS.agora();
+    const antes = CORRIDAS.antes();
+    const agora1 = CORRIDAS.agora1();
+    const antes1 = CORRIDAS.antes1();
+    const agoraFartoN = CORRIDAS.agoraFartoN();
+    const agoraFarto1 = CORRIDAS.agoraFarto1();
     const razao = (n: number, d: number): number | null => (d === 0 ? null : n / d);
     expect(agora.entregue).toBeGreaterThan(0);
     gravarEvidencia('LOTE3-c-pedreiro-lote', {

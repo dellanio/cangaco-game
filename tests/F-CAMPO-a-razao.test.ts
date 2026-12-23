@@ -33,6 +33,7 @@ import { receitaDoTipo } from '../src/sim/producao';
 import { tilesDeColheita } from '../src/sim/recursos';
 import { step } from '../src/sim/tick';
 import { gravarEvidencia } from './helpers/evidence';
+import { umaVez } from './helpers/uma-vez';
 import {
   cenarioDeFazenda, cenarioDeFazendaDeUmTile, comEspacoNaSaida,
 } from './helpers/producao-cenario';
@@ -84,10 +85,20 @@ function correr(inicial: GameState): Corrida {
   return { tilesAoAlcance: tiles.length, produzido, tilesColhidos: colhidos.size, primeiroMilho };
 }
 
+/** As duas corridas, cada uma feita uma vez e no caso dela: a razao, embaixo, so as le. */
+const CORRIDAS = {
+  um: umaVez(() => correr(cenarioDeFazendaDeUmTile())),
+  cheia: umaVez(() => correr(cenarioDeFazenda())),
+};
+
 describe('F-CAMPO-a — varios tiles ao alcance rendem mais que um', () => {
+  it.each(['um', 'cheia'] as const)('a corrida `%s` anda a janela inteira e produz', (nome) => {
+    expect(CORRIDAS[nome]().produzido).toBeGreaterThan(0);
+  }, 5_000);
+
   it(`com a fazenda cheia, a producao em ${JANELA} ticks e >= ${PISO_DA_RAZAO}x a de um tile`, () => {
-    const um = correr(cenarioDeFazendaDeUmTile());
-    const cheia = correr(cenarioDeFazenda());
+    const um = CORRIDAS.um();
+    const cheia = CORRIDAS.cheia();
 
     // o PONTO DE PARTIDA, afirmado: um cenario tem 1 tile, o outro mais.
     expect(um.tilesAoAlcance).toBe(1);

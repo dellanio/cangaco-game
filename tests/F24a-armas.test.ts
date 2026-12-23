@@ -32,6 +32,7 @@ import { escolaDoCenario, pedir } from './helpers/escola-cenario';
 import { aberturaDaFaseA } from './helpers/abertura';
 import { compararComESemSave } from './helpers/determinism';
 import { gravarEvidencia } from './helpers/evidence';
+import { umaVez } from './helpers/uma-vez';
 import type { TileDeGrid } from '../src/sim/estradas';
 import { LADO_DO_JOGADOR } from '../src/sim/state';
 
@@ -159,24 +160,43 @@ function contarEntregas(e: GameState, entregues: Record<string, number>): void {
   }
 }
 
-describe('F24a — as seis armas e as duas protecoes de ferro, pelo caminho real', () => {
-  it('cada uma das oito saidas chega ao armazem partindo do estado inicial', () => {
-    const { inicial, plantas, comandos } = montar();
-    let s = inicial;
-    const entregues: Record<string, number> = Object.fromEntries(SAIDAS.map((m) => [m, 0]));
-    const primeiraEm: Record<string, number> = {};
-    const produzidas: Record<string, number> = {};
-    const feitas = new Set<string>();
-    for (let t = 0; t < TICKS; t += 1) {
-      s = step(s, t === 0 ? comandos : encomendasDoTick(s, feitas));
-      contarEntregas(s, entregues);
-      for (const ev of s.events as readonly GameEvent[]) {
-        if (ev.type === 'goods-produced' && SAIDAS.includes(ev.mercadoria)) {
-          produzidas[ev.mercadoria] = (produzidas[ev.mercadoria] ?? 0) + ev.quantidade;
-        }
+/**
+ * A corrida do caminho real, uma so para o arquivo: cada caso a leva ate o tick de que precisa. `porTick` guarda em que tick
+ * saiu cada encomenda, que e o que o caso do save/load repete.
+ */
+const corridaReal = umaVez(() => {
+  const { inicial, plantas, comandos } = montar();
+  return {
+    inicial, plantas, comandos, s: inicial, t: 0, feitas: new Set<string>(), porTick: new Map<number, Command[]>(),
+    entregues: Object.fromEntries(SAIDAS.map((m) => [m, 0])) as Record<string, number>,
+    primeiraEm: {} as Record<string, number>, produzidas: {} as Record<string, number>,
+  };
+});
+function corridaRealAte(ticks: number): ReturnType<typeof corridaReal> {
+  const r = corridaReal();
+  for (; r.t < ticks; r.t += 1) {
+    const c = r.t === 0 ? r.comandos : encomendasDoTick(r.s, r.feitas);
+    if (r.t > 0 && c.length > 0) r.porTick.set(r.s.tick, [...c]);
+    r.s = step(r.s, c);
+    contarEntregas(r.s, r.entregues);
+    for (const ev of r.s.events as readonly GameEvent[]) {
+      if (ev.type === 'goods-produced' && SAIDAS.includes(ev.mercadoria)) {
+        r.produzidas[ev.mercadoria] = (r.produzidas[ev.mercadoria] ?? 0) + ev.quantidade;
       }
-      for (const m of SAIDAS) if ((entregues[m] ?? 0) > 0 && primeiraEm[m] === undefined) primeiraEm[m] = s.tick;
     }
+    for (const m of SAIDAS) if ((r.entregues[m] ?? 0) > 0 && r.primeiraEm[m] === undefined) r.primeiraEm[m] = r.s.tick;
+  }
+  return r;
+}
+
+describe('F24a — as seis armas e as duas protecoes de ferro, pelo caminho real', () => {
+  it('na primeira metade da corrida as tres oficinas ja estao de pe', () => {
+    const { s } = corridaRealAte(TICKS / 2);
+    for (const tipo of OFICINAS) expect(predioDoTipo(s, tipo), tipo).not.toBeNull();
+  }, 5_000);
+
+  it('cada uma das oito saidas chega ao armazem partindo do estado inicial', () => {
+    const { s, plantas, entregues, produzidas, primeiraEm } = corridaRealAte(TICKS);
     evidencia['caminhoReal'] = { plantas, ticks: TICKS, entregues, produzidas, primeiraEntregaNoTick: primeiraEm };
     for (const tipo of OFICINAS) expect(predioDoTipo(s, tipo), tipo).not.toBeNull();
     expect(SAIDAS.length).toBe(8);
@@ -323,19 +343,10 @@ describe('F24a — dado', () => {
 
 describe('F24a — determinismo', () => {
   it('save/load no meio do rodizio da o mesmo estado', () => {
-    const { inicial, comandos } = montar();
-    // D-PRODUCAO-03a — os ticks das encomendas saem de uma corrida previa (a sim e
+    // D-PRODUCAO-03a — os ticks das encomendas saem da corrida do caminho real (a sim e
     // deterministica): o `comandosNoTick` so recebe o tick.
-    const porTick = new Map<number, Command[]>();
-    {
-      let e = inicial;
-      const feitas = new Set<string>();
-      for (let t = 0; t < 2600; t += 1) {
-        const c = t === 0 ? comandos : encomendasDoTick(e, feitas);
-        if (t > 0 && c.length > 0) porTick.set(e.tick, [...c]);
-        e = step(e, c);
-      }
-    }
+    const { inicial, comandos, porTick: todas } = corridaRealAte(2600);
+    const porTick = new Map([...todas].filter(([tick]) => tick < inicial.tick + 2600));
     expect(porTick.size).toBe(OFICINAS.length);
     // `compararComESemSave` parte do createInitialState: o fixture entra pelo antesDoStep, no tick 0.
     const { direto, comSave } = compararComESemSave({

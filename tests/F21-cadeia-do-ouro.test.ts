@@ -28,6 +28,7 @@ import {
 import { violacoesDeInvariantes } from './helpers/jobs-invariantes';
 import { violacoesDaFsmDoEspecialista } from './helpers/especialista-invariantes';
 import { gravarEvidencia } from './helpers/evidence';
+import { umaVez } from './helpers/uma-vez';
 
 const DADOS: GameData = gameData;
 
@@ -92,6 +93,15 @@ function rodarAte(
   throw new Error(`${oQue} nao aconteceu em ${teto} ticks`);
 }
 
+/** A cadeia sem um dos insumos, ate o teto: o aceite 2 afirma sobre ela e a evidencia a le. */
+const ateOTeto = (cenario: () => GameState): (() => GameState) => umaVez(() => {
+  let s = cenario();
+  for (let t = 1; t <= TETO_DA_CADEIA; t += 1) s = step(s, [], DADOS);
+  return s;
+});
+const semCarvaoNoFim = ateOTeto(cenarioDoOuroSemCarvao);
+const semMinaNoFim = ateOTeto(cenarioDoOuroSemMina);
+
 describe('F21, aceite 1 — a cadeia do ouro fecha sozinha', () => {
   it('minerio e carvao viram ouro no armazem, e o ouro nao existia antes', () => {
     const inicio = cenarioDaCadeiaDoOuro();
@@ -129,16 +139,14 @@ describe('F21, aceite 1 — a cadeia do ouro fecha sozinha', () => {
 
 describe('F21, aceite 2 — sem os dois insumos nao ha ouro', () => {
   it('sem a mina de carvao, a metalurgia nao fabrica ouro nenhum', () => {
-    let s = cenarioDoOuroSemCarvao();
-    for (let t = 1; t <= TETO_DA_CADEIA; t += 1) s = step(s, [], DADOS);
+    const s = semCarvaoNoFim();
     expect(totalNoMundo(s, 'gold')).toBe(0);
     expect(totalNoMundo(s, 'gold_ore')).toBeGreaterThan(0);
     expect(totalNoMundo(s, 'coal')).toBe(0);
   });
 
   it('sem a mina de ouro tambem nao: as duas entradas sao obrigatorias', () => {
-    let s = cenarioDoOuroSemMina();
-    for (let t = 1; t <= TETO_DA_CADEIA; t += 1) s = step(s, [], DADOS);
+    const s = semMinaNoFim();
     expect(totalNoMundo(s, 'gold')).toBe(0);
     expect(totalNoMundo(s, 'coal')).toBeGreaterThan(0);
     expect(totalNoMundo(s, 'gold_ore')).toBe(0);
@@ -194,12 +202,8 @@ describe('F21 — a evidencia', () => {
       pedido, (e) => unidadesDoTipo(e, 'stonemason') > 0, 6000, 'o treino pago com ouro minerado',
     );
 
-    let semCarvao = cenarioDoOuroSemCarvao();
-    let semMina = cenarioDoOuroSemMina();
-    for (let t = 1; t <= TETO_DA_CADEIA; t += 1) {
-      semCarvao = step(semCarvao, [], DADOS);
-      semMina = step(semMina, [], DADOS);
-    }
+    const semCarvao = semCarvaoNoFim();
+    const semMina = semMinaNoFim();
 
     gravarEvidencia('F21', {
       feature: 'F21 — a cadeia do ouro: gold_mine + coal_mine -> metallurgists -> escola',

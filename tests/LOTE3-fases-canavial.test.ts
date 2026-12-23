@@ -17,6 +17,7 @@ import { ehTarefaDeColheita } from '../src/sim/state';
 import { receitaDoTipo } from '../src/sim/producao';
 import { step } from '../src/sim/tick';
 import { gravarEvidencia } from './helpers/evidence';
+import { umaVez } from './helpers/uma-vez';
 import { cenarioDeCanavial, comEspacoNaSaida } from './helpers/producao-cenario';
 
 const RECEITA = receitaDoTipo('wineyard', gameData);
@@ -78,6 +79,15 @@ function produzido(inicial: GameState, dados: GameData): number {
   }
   return total;
 }
+
+const ANTES = modeloDeAntes(gameData);
+/** As quatro corridas da vazao, cada uma feita uma vez e no caso dela: a comparacao, no fim, so as le. */
+const VAZAO = {
+  agora12: umaVez(() => produzido(cenarioDeCanavial(gameData, 12), gameData)),
+  antes12: umaVez(() => produzido(cenarioDeCanavial(ANTES, 12), ANTES)),
+  agora1: umaVez(() => produzido(cenarioDeCanavial(gameData, 1), gameData)),
+  antes1: umaVez(() => produzido(cenarioDeCanavial(ANTES, 1), ANTES)),
+};
 
 describe('LOTE3-b1 — o canavieiro colhe no tile e trabalha na casa', () => {
   it('o dado declara as fases: ciclo = tile + casa + descanso, uma cachaca por viagem', () => {
@@ -184,12 +194,12 @@ describe('LOTE3-b1 — o canavieiro colhe no tile e trabalha na casa', () => {
     // isolado (2026-09-29); 5x daria menos, e o limite fica no piso, o padrao do Vitest.
   }, 5_000);
 
+  it.each(['agora12', 'antes12', 'agora1', 'antes1'] as const)('a corrida `%s` anda a janela inteira e produz', (nome) => {
+    expect(VAZAO[nome]()).toBeGreaterThan(0);
+  }, 5_000);
+
   it(`a vazao em ${JANELA} ticks e a do modelo de antes (+-1), e a razao 12:1 vai para a evidencia`, () => {
-    const antes = modeloDeAntes(gameData);
-    const agora12 = produzido(cenarioDeCanavial(gameData, 12), gameData);
-    const antes12 = produzido(cenarioDeCanavial(antes, 12), antes);
-    const agora1 = produzido(cenarioDeCanavial(gameData, 1), gameData);
-    const antes1 = produzido(cenarioDeCanavial(antes, 1), antes);
+    const [agora12, antes12, agora1, antes1] = [VAZAO.agora12(), VAZAO.antes12(), VAZAO.agora1(), VAZAO.antes1()];
     expect(Math.abs(agora12 - antes12)).toBeLessThanOrEqual(1);
     expect(Math.abs(agora1 - antes1)).toBeLessThanOrEqual(1);
     gravarEvidencia('LOTE3-fases', {
