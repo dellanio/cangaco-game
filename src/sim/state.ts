@@ -818,6 +818,11 @@ export interface Obra {
    * area do footprint; nao guardado aqui, para nao haver duas fontes de verdade.
    */
   readonly nivelamento: number;
+  /**
+   * K-COMBATE-GOLPE-NA-OBRA-FICA — quanta vida esta obra ja perdeu em golpes. O martelo nao a repoe: no KaM o esforco
+   * da obra e o dano sao contas separadas (`src/houses/KM_Houses.pas:1173`, `:1251`, `:1306`). Ausente = nunca levou golpe.
+   */
+  readonly ferida?: number;
 }
 
 export interface PredioEmObra extends PredioBase {

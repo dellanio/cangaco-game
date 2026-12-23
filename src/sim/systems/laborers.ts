@@ -42,7 +42,7 @@ import {
   caminhoAteOPosto, caminhoDoLaborer, cancelarConstrucoesDe, postoLivreDaObra, liberar, reclamarMelhorDoLaborer, removerTarefa, TIPO_QUE_CONSTROI,
 } from '../jobs';
 import type { MotivoDeLiberacao } from '../jobs';
-import { alvoDeNivelamento, hpTotalDoTipo, obraNivelada, obraTrabalhavel, tetoDeHp } from '../obra';
+import { alvoDeNivelamento, esforcoDaObra, hpTotalDoTipo, obraNivelada, obraTrabalhavel, temOQuePregar, tetoDeHp } from '../obra';
 import { passoAndavel } from '../pathfinding';
 import type { TileDeGrid } from '../estradas';
 import { andar, chegou, comPredio, comUnidade, dadosDaFsm, ficarOcioso, noTile, ocioso, passoDeLado } from '../units/movimento';
@@ -80,7 +80,7 @@ function liberarTarefa(state: GameState, tarefaId: string, motivo: MotivoDeLiber
  *  topo do arquivo: a ordem no tick e o que torna isso seguro). */
 function reavaliar(obra: PredioEmObra, u: Unidade, tarefa: TarefaConstruir, dados: GameData): Unidade {
   if (!obraNivelada(obra, dados)) return { ...u, fsm: 'nivelando', fsmData: dadosDaFsm({ posto: u.fsmData.posto, tarefa: tarefa.id }) };
-  if (obra.hp < tetoDeHp(obra, dados)) return { ...u, fsm: 'martelando', fsmData: dadosDaFsm({ posto: u.fsmData.posto, tarefa: tarefa.id, progresso: 0 }) };
+  if (temOQuePregar(obra, dados)) return { ...u, fsm: 'martelando', fsmData: dadosDaFsm({ posto: u.fsmData.posto, tarefa: tarefa.id, progresso: 0 }) };
   return { ...u, fsm: 'esperando_material', fsmData: dadosDaFsm({ posto: u.fsmData.posto, tarefa: tarefa.id }) };
 }
 
@@ -238,7 +238,7 @@ function passoEsperandoMaterial(state: GameState, u: Unidade, dados: GameData): 
   const obra = obraDaTarefa(state, tarefa);
   if (obra === null) return ficarOcioso(state, u);
 
-  if (obra.hp < tetoDeHp(obra, dados)) {
+  if (temOQuePregar(obra, dados)) {
     return semEventos(comUnidade(state, { ...u, fsm: 'martelando', fsmData: dadosDaFsm({ posto: u.fsmData.posto, tarefa: tarefa.id, progresso: 0 }) }));
   }
   if (!obraTrabalhavel(state, obra.id, dados)) {
@@ -265,9 +265,13 @@ function passoMartelando(state: GameState, u: Unidade, dados: GameData): Passo {
   }
 
   const hpTotal = hpTotalDoTipo(obra.tipo, dados);
-  const hp = Math.min(obra.hp + dados.construcao.hpPorMartelada, hpTotal);
+  // o que a obra perdeu em golpes nao volta com o martelo: ela acaba com o material dela, e ferida
+  // (sem ferida nada muda: a martelada que ja estava no ar quando o material acabou continua valendo)
+  const ferida = obra.obra.ferida ?? 0;
+  const limite = ferida === 0 ? hpTotal : tetoDeHp(obra, dados) - ferida;
+  const hp = Math.max(obra.hp, Math.min(obra.hp + dados.construcao.hpPorMartelada, limite));
   const martelada: PredioEmObra = { ...obra, hp };
-  if (hp >= hpTotal) {
+  if (esforcoDaObra(martelada) >= hpTotal) {
     // D-TRANSPORTE-01a: o armazem novo herda o que o primeiro do lado bloqueia
     const completo = herdarNaoAceita(state, completarObra(martelada, dados));
     const semATarefa = removerTarefa(comPredio(state, completo), tarefa.id);
@@ -284,7 +288,7 @@ function passoMartelando(state: GameState, u: Unidade, dados: GameData): Passo {
     };
   }
   const comAMartelada = comPredio(state, martelada);
-  const proximo = martelada.hp >= tetoDeHp(martelada, dados)
+  const proximo = !temOQuePregar(martelada, dados)
     ? { ...u, fsm: 'esperando_material' as const, fsmData: dadosDaFsm({ posto: u.fsmData.posto, tarefa: tarefa.id }) }
     : { ...u, fsmData: dadosDaFsm({ posto: u.fsmData.posto, tarefa: tarefa.id, progresso: 0 }) };
   return semEventos(comUnidade(comAMartelada, proximo));
