@@ -656,23 +656,43 @@
       },
       {
         "id": "b4-ponte-sem-rastro",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b4-ponte-sem-rastro-no-build"
+          }
+        ]
       },
       {
         "id": "b4-dez-mapas-e-salas",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b4-dez-mapas-e-salas-no-build"
+          }
+        ]
       },
       {
         "id": "b4-celula-tela-celula",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b4-celula-tela-celula-no-build"
+          }
+        ]
       },
       {
         "id": "b4-sigilo-e-aliados",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b4-sigilo-e-aliados-no-build"
+          }
+        ]
       },
       {
         "id": "b4-sem-alocacao-por-ator",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b4-sem-alocacao-por-ator-no-navegador"
+          }
+        ]
       },
       {
         "id": "b5-prancha-em-silhueta",
@@ -2229,6 +2249,6 @@
   ],
   "envio": {
     "branch": "3d/reconstrucao-sertao",
-    "ultimoSha": "df0f2c9a28afa9ef79f86d2f2d099d8724acd1c3"
+    "ultimoSha": "8a102c63736ddc2264fa6ba5012024fdf7f1a6c7"
   }
 }
