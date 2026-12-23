@@ -5,123 +5,453 @@
     "predios": [
       {
         "id": "storehouse",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b5-casas-no-build",
+            "prova": "trinta-contorno-44px",
+            "onde": "casa 1 da prancha, linha 1, coluna 1: Armazém"
+          },
+          {
+            "caso": "b5-casas-no-build",
+            "prova": "trinta-seca-44px",
+            "onde": "casa 1 da prancha, linha 1, coluna 1: Armazém"
+          }
+        ]
       },
       {
         "id": "schoolhouse",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b5-casas-no-build",
+            "prova": "trinta-contorno-44px",
+            "onde": "casa 2 da prancha, linha 1, coluna 2: Casa do Coronel"
+          },
+          {
+            "caso": "b5-casas-no-build",
+            "prova": "trinta-seca-44px",
+            "onde": "casa 2 da prancha, linha 1, coluna 2: Casa do Coronel"
+          }
+        ]
       },
       {
         "id": "inn",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b5-casas-no-build",
+            "prova": "trinta-contorno-44px",
+            "onde": "casa 3 da prancha, linha 1, coluna 3: Bodega"
+          },
+          {
+            "caso": "b5-casas-no-build",
+            "prova": "trinta-seca-44px",
+            "onde": "casa 3 da prancha, linha 1, coluna 3: Bodega"
+          }
+        ]
       },
       {
         "id": "quarry",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b5-casas-no-build",
+            "prova": "trinta-contorno-44px",
+            "onde": "casa 4 da prancha, linha 1, coluna 4: Pedreira"
+          },
+          {
+            "caso": "b5-casas-no-build",
+            "prova": "trinta-seca-44px",
+            "onde": "casa 4 da prancha, linha 1, coluna 4: Pedreira"
+          }
+        ]
       },
       {
         "id": "woodcutters",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b5-casas-no-build",
+            "prova": "trinta-contorno-44px",
+            "onde": "casa 5 da prancha, linha 1, coluna 5: Casa do Lenhador"
+          },
+          {
+            "caso": "b5-casas-no-build",
+            "prova": "trinta-seca-44px",
+            "onde": "casa 5 da prancha, linha 1, coluna 5: Casa do Lenhador"
+          }
+        ]
       },
       {
         "id": "watchtower",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b5-casas-no-build",
+            "prova": "trinta-contorno-44px",
+            "onde": "casa 6 da prancha, linha 1, coluna 6: Torre de Pedra"
+          },
+          {
+            "caso": "b5-casas-no-build",
+            "prova": "trinta-seca-44px",
+            "onde": "casa 6 da prancha, linha 1, coluna 6: Torre de Pedra"
+          }
+        ]
       },
       {
         "id": "sawmill",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b5-casas-no-build",
+            "prova": "trinta-contorno-44px",
+            "onde": "casa 7 da prancha, linha 2, coluna 1: Serraria"
+          },
+          {
+            "caso": "b5-casas-no-build",
+            "prova": "trinta-seca-44px",
+            "onde": "casa 7 da prancha, linha 2, coluna 1: Serraria"
+          }
+        ]
       },
       {
         "id": "farm",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b5-casas-no-build",
+            "prova": "trinta-contorno-44px",
+            "onde": "casa 8 da prancha, linha 2, coluna 2: Roçado de Milho"
+          },
+          {
+            "caso": "b5-casas-no-build",
+            "prova": "trinta-seca-44px",
+            "onde": "casa 8 da prancha, linha 2, coluna 2: Roçado de Milho"
+          }
+        ]
       },
       {
         "id": "wineyard",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b5-casas-no-build",
+            "prova": "trinta-contorno-44px",
+            "onde": "casa 9 da prancha, linha 2, coluna 3: Canavial"
+          },
+          {
+            "caso": "b5-casas-no-build",
+            "prova": "trinta-seca-44px",
+            "onde": "casa 9 da prancha, linha 2, coluna 3: Canavial"
+          }
+        ]
       },
       {
         "id": "fishermans",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b5-casas-no-build",
+            "prova": "trinta-contorno-44px",
+            "onde": "casa 10 da prancha, linha 2, coluna 4: Casa do Pescador"
+          },
+          {
+            "caso": "b5-casas-no-build",
+            "prova": "trinta-seca-44px",
+            "onde": "casa 10 da prancha, linha 2, coluna 4: Casa do Pescador"
+          }
+        ]
       },
       {
         "id": "gold_mine",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b5-casas-no-build",
+            "prova": "trinta-contorno-44px",
+            "onde": "casa 11 da prancha, linha 2, coluna 5: Garimpo"
+          },
+          {
+            "caso": "b5-casas-no-build",
+            "prova": "trinta-seca-44px",
+            "onde": "casa 11 da prancha, linha 2, coluna 5: Garimpo"
+          }
+        ]
       },
       {
         "id": "coal_mine",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b5-casas-no-build",
+            "prova": "trinta-contorno-44px",
+            "onde": "casa 12 da prancha, linha 2, coluna 6: Jazida de Carvão"
+          },
+          {
+            "caso": "b5-casas-no-build",
+            "prova": "trinta-seca-44px",
+            "onde": "casa 12 da prancha, linha 2, coluna 6: Jazida de Carvão"
+          }
+        ]
       },
       {
         "id": "iron_mine",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b5-casas-no-build",
+            "prova": "trinta-contorno-44px",
+            "onde": "casa 13 da prancha, linha 3, coluna 1: Mina de Ferro"
+          },
+          {
+            "caso": "b5-casas-no-build",
+            "prova": "trinta-seca-44px",
+            "onde": "casa 13 da prancha, linha 3, coluna 1: Mina de Ferro"
+          }
+        ]
       },
       {
         "id": "weapons_workshop",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b5-casas-no-build",
+            "prova": "trinta-contorno-44px",
+            "onde": "casa 14 da prancha, linha 3, coluna 2: Casa de Armas de Madeira"
+          },
+          {
+            "caso": "b5-casas-no-build",
+            "prova": "trinta-seca-44px",
+            "onde": "casa 14 da prancha, linha 3, coluna 2: Casa de Armas de Madeira"
+          }
+        ]
       },
       {
         "id": "barracks",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b5-casas-no-build",
+            "prova": "trinta-contorno-44px",
+            "onde": "casa 15 da prancha, linha 3, coluna 3: Quartel do Bando"
+          },
+          {
+            "caso": "b5-casas-no-build",
+            "prova": "trinta-seca-44px",
+            "onde": "casa 15 da prancha, linha 3, coluna 3: Quartel do Bando"
+          }
+        ]
       },
       {
         "id": "marketplace",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b5-casas-no-build",
+            "prova": "trinta-contorno-44px",
+            "onde": "casa 16 da prancha, linha 3, coluna 4: Feira"
+          },
+          {
+            "caso": "b5-casas-no-build",
+            "prova": "trinta-seca-44px",
+            "onde": "casa 16 da prancha, linha 3, coluna 4: Feira"
+          }
+        ]
       },
       {
         "id": "church",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b5-casas-no-build",
+            "prova": "trinta-contorno-44px",
+            "onde": "casa 17 da prancha, linha 3, coluna 5: Igreja"
+          },
+          {
+            "caso": "b5-casas-no-build",
+            "prova": "trinta-seca-44px",
+            "onde": "casa 17 da prancha, linha 3, coluna 5: Igreja"
+          }
+        ]
       },
       {
         "id": "reservoir",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b5-casas-no-build",
+            "prova": "trinta-contorno-44px",
+            "onde": "casa 18 da prancha, linha 3, coluna 6: Açude"
+          },
+          {
+            "caso": "b5-casas-no-build",
+            "prova": "trinta-seca-44px",
+            "onde": "casa 18 da prancha, linha 3, coluna 6: Açude"
+          }
+        ]
       },
       {
         "id": "mill",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b5-casas-no-build",
+            "prova": "trinta-contorno-44px",
+            "onde": "casa 19 da prancha, linha 4, coluna 1: Moinho"
+          },
+          {
+            "caso": "b5-casas-no-build",
+            "prova": "trinta-seca-44px",
+            "onde": "casa 19 da prancha, linha 4, coluna 1: Moinho"
+          }
+        ]
       },
       {
         "id": "bakery",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b5-casas-no-build",
+            "prova": "trinta-contorno-44px",
+            "onde": "casa 20 da prancha, linha 4, coluna 2: Padaria"
+          },
+          {
+            "caso": "b5-casas-no-build",
+            "prova": "trinta-seca-44px",
+            "onde": "casa 20 da prancha, linha 4, coluna 2: Padaria"
+          }
+        ]
       },
       {
         "id": "swine_farm",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b5-casas-no-build",
+            "prova": "trinta-contorno-44px",
+            "onde": "casa 21 da prancha, linha 4, coluna 3: Curral"
+          },
+          {
+            "caso": "b5-casas-no-build",
+            "prova": "trinta-seca-44px",
+            "onde": "casa 21 da prancha, linha 4, coluna 3: Curral"
+          }
+        ]
       },
       {
         "id": "stables",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b5-casas-no-build",
+            "prova": "trinta-contorno-44px",
+            "onde": "casa 22 da prancha, linha 4, coluna 4: Cocheira"
+          },
+          {
+            "caso": "b5-casas-no-build",
+            "prova": "trinta-seca-44px",
+            "onde": "casa 22 da prancha, linha 4, coluna 4: Cocheira"
+          }
+        ]
       },
       {
         "id": "butchers",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b5-casas-no-build",
+            "prova": "trinta-contorno-44px",
+            "onde": "casa 23 da prancha, linha 4, coluna 5: Casa de Carne"
+          },
+          {
+            "caso": "b5-casas-no-build",
+            "prova": "trinta-seca-44px",
+            "onde": "casa 23 da prancha, linha 4, coluna 5: Casa de Carne"
+          }
+        ]
       },
       {
         "id": "tannery",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b5-casas-no-build",
+            "prova": "trinta-contorno-44px",
+            "onde": "casa 24 da prancha, linha 4, coluna 6: Curtume"
+          },
+          {
+            "caso": "b5-casas-no-build",
+            "prova": "trinta-seca-44px",
+            "onde": "casa 24 da prancha, linha 4, coluna 6: Curtume"
+          }
+        ]
       },
       {
         "id": "armory_workshop",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b5-casas-no-build",
+            "prova": "trinta-contorno-44px",
+            "onde": "casa 25 da prancha, linha 5, coluna 1: Casa do Gibão"
+          },
+          {
+            "caso": "b5-casas-no-build",
+            "prova": "trinta-seca-44px",
+            "onde": "casa 25 da prancha, linha 5, coluna 1: Casa do Gibão"
+          }
+        ]
       },
       {
         "id": "metallurgists",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b5-casas-no-build",
+            "prova": "trinta-contorno-44px",
+            "onde": "casa 26 da prancha, linha 5, coluna 2: Fundição"
+          },
+          {
+            "caso": "b5-casas-no-build",
+            "prova": "trinta-seca-44px",
+            "onde": "casa 26 da prancha, linha 5, coluna 2: Fundição"
+          }
+        ]
       },
       {
         "id": "town_hall",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b5-casas-no-build",
+            "prova": "trinta-contorno-44px",
+            "onde": "casa 27 da prancha, linha 5, coluna 3: Mercenários"
+          },
+          {
+            "caso": "b5-casas-no-build",
+            "prova": "trinta-seca-44px",
+            "onde": "casa 27 da prancha, linha 5, coluna 3: Mercenários"
+          }
+        ]
       },
       {
         "id": "iron_smithy",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b5-casas-no-build",
+            "prova": "trinta-contorno-44px",
+            "onde": "casa 28 da prancha, linha 5, coluna 4: Forja"
+          },
+          {
+            "caso": "b5-casas-no-build",
+            "prova": "trinta-seca-44px",
+            "onde": "casa 28 da prancha, linha 5, coluna 4: Forja"
+          }
+        ]
       },
       {
         "id": "weapon_smithy",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b5-casas-no-build",
+            "prova": "trinta-contorno-44px",
+            "onde": "casa 29 da prancha, linha 5, coluna 5: Ferraria"
+          },
+          {
+            "caso": "b5-casas-no-build",
+            "prova": "trinta-seca-44px",
+            "onde": "casa 29 da prancha, linha 5, coluna 5: Ferraria"
+          }
+        ]
       },
       {
         "id": "armor_smithy",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b5-casas-no-build",
+            "prova": "trinta-contorno-44px",
+            "onde": "casa 30 da prancha, linha 5, coluna 6: Casa do Ferro"
+          },
+          {
+            "caso": "b5-casas-no-build",
+            "prova": "trinta-seca-44px",
+            "onde": "casa 30 da prancha, linha 5, coluna 6: Casa do Ferro"
+          }
+        ]
       }
     ],
     "unidades": [
@@ -245,115 +575,423 @@
     "mercadorias": [
       {
         "id": "tree_trunk",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b5-casas-no-build",
+            "prova": "mercadorias-44px",
+            "onde": "nas costas do carregador em (53, 196) da prancha, com o icone embaixo e a pilha na casa logo acima"
+          },
+          {
+            "caso": "b5-cadeias-no-build",
+            "prova": "cadeias",
+            "onde": "tira cadeia-madeira.jpg"
+          }
+        ]
       },
       {
         "id": "timber",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b5-casas-no-build",
+            "prova": "mercadorias-44px",
+            "onde": "nas costas do carregador em (97, 196) da prancha, com o icone embaixo e a pilha na casa logo acima"
+          },
+          {
+            "caso": "b5-cadeias-no-build",
+            "prova": "cadeias",
+            "onde": "tira cadeia-madeira.jpg"
+          }
+        ]
       },
       {
         "id": "stone",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b5-casas-no-build",
+            "prova": "mercadorias-44px",
+            "onde": "nas costas do carregador em (141, 196) da prancha, com o icone embaixo e a pilha na casa logo acima"
+          },
+          {
+            "caso": "b5-cadeias-no-build",
+            "prova": "cadeias",
+            "onde": "tira cadeia-pedra.jpg"
+          }
+        ]
       },
       {
         "id": "gold_ore",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b5-casas-no-build",
+            "prova": "mercadorias-44px",
+            "onde": "nas costas do carregador em (185, 196) da prancha, com o icone embaixo e a pilha na casa logo acima"
+          },
+          {
+            "caso": "b5-cadeias-no-build",
+            "prova": "cadeias",
+            "onde": "tira cadeia-ouro.jpg"
+          }
+        ]
       },
       {
         "id": "gold",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b5-casas-no-build",
+            "prova": "mercadorias-44px",
+            "onde": "nas costas do carregador em (317, 193) da prancha, com o icone embaixo e a pilha na casa logo acima"
+          },
+          {
+            "caso": "b5-cadeias-no-build",
+            "prova": "cadeias",
+            "onde": "tira cadeia-ouro.jpg"
+          }
+        ]
       },
       {
         "id": "coal",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b5-casas-no-build",
+            "prova": "mercadorias-44px",
+            "onde": "nas costas do carregador em (361, 191) da prancha, com o icone embaixo e a pilha na casa logo acima"
+          },
+          {
+            "caso": "b5-cadeias-no-build",
+            "prova": "cadeias",
+            "onde": "tira cadeia-ferro.jpg"
+          }
+        ]
       },
       {
         "id": "iron_ore",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b5-casas-no-build",
+            "prova": "mercadorias-44px",
+            "onde": "nas costas do carregador em (405, 190) da prancha, com o icone embaixo e a pilha na casa logo acima"
+          },
+          {
+            "caso": "b5-cadeias-no-build",
+            "prova": "cadeias",
+            "onde": "tira cadeia-ferro.jpg"
+          }
+        ]
       },
       {
         "id": "iron",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b5-casas-no-build",
+            "prova": "mercadorias-44px",
+            "onde": "nas costas do carregador em (449, 189) da prancha, com o icone embaixo e a pilha na casa logo acima"
+          },
+          {
+            "caso": "b5-cadeias-no-build",
+            "prova": "cadeias",
+            "onde": "tira cadeia-ferro.jpg"
+          }
+        ]
       },
       {
         "id": "corn",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b5-casas-no-build",
+            "prova": "mercadorias-44px",
+            "onde": "nas costas do carregador em (581, 186) da prancha, com o icone embaixo e a pilha na casa logo acima"
+          },
+          {
+            "caso": "b5-cadeias-no-build",
+            "prova": "cadeias",
+            "onde": "tira cadeia-cavalos.jpg"
+          }
+        ]
       },
       {
         "id": "flour",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b5-casas-no-build",
+            "prova": "mercadorias-44px",
+            "onde": "nas costas do carregador em (625, 186) da prancha, com o icone embaixo e a pilha na casa logo acima"
+          },
+          {
+            "caso": "b5-cadeias-no-build",
+            "prova": "cadeias",
+            "onde": "tira cadeia-cuscuz.jpg"
+          }
+        ]
       },
       {
         "id": "pigs",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b5-casas-no-build",
+            "prova": "mercadorias-44px",
+            "onde": "nas costas do carregador em (669, 185) da prancha, com o icone embaixo e a pilha na casa logo acima"
+          },
+          {
+            "caso": "b5-cadeias-no-build",
+            "prova": "cadeias",
+            "onde": "tira cadeia-carne-de-sol.jpg"
+          }
+        ]
       },
       {
         "id": "skins",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b5-casas-no-build",
+            "prova": "mercadorias-44px",
+            "onde": "nas costas do carregador em (713, 185) da prancha, com o icone embaixo e a pilha na casa logo acima"
+          },
+          {
+            "caso": "b5-cadeias-no-build",
+            "prova": "cadeias",
+            "onde": "tira cadeia-couro.jpg"
+          }
+        ]
       },
       {
         "id": "leather",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b5-casas-no-build",
+            "prova": "mercadorias-44px",
+            "onde": "nas costas do carregador em (53, 475) da prancha, com o icone embaixo e a pilha na casa logo acima"
+          },
+          {
+            "caso": "b5-cadeias-no-build",
+            "prova": "cadeias",
+            "onde": "tira cadeia-couro.jpg"
+          }
+        ]
       },
       {
         "id": "horses",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b5-casas-no-build",
+            "prova": "mercadorias-44px",
+            "onde": "nas costas do carregador em (97, 474) da prancha, com o icone embaixo e a pilha na casa logo acima"
+          },
+          {
+            "caso": "b5-cadeias-no-build",
+            "prova": "cadeias",
+            "onde": "tira cadeia-cavalos.jpg"
+          }
+        ]
       },
       {
         "id": "loaves",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b5-casas-no-build",
+            "prova": "mercadorias-44px",
+            "onde": "nas costas do carregador em (141, 474) da prancha, com o icone embaixo e a pilha na casa logo acima"
+          },
+          {
+            "caso": "b5-cadeias-no-build",
+            "prova": "cadeias",
+            "onde": "tira cadeia-cuscuz.jpg"
+          }
+        ]
       },
       {
         "id": "sausages",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b5-casas-no-build",
+            "prova": "mercadorias-44px",
+            "onde": "nas costas do carregador em (185, 473) da prancha, com o icone embaixo e a pilha na casa logo acima"
+          },
+          {
+            "caso": "b5-cadeias-no-build",
+            "prova": "cadeias",
+            "onde": "tira cadeia-carne-de-sol.jpg"
+          }
+        ]
       },
       {
         "id": "wine",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b5-casas-no-build",
+            "prova": "mercadorias-44px",
+            "onde": "nas costas do carregador em (317, 471) da prancha, com o icone embaixo e a pilha na casa logo acima"
+          },
+          {
+            "caso": "b5-cadeias-no-build",
+            "prova": "cadeias",
+            "onde": "tira cadeia-cachaca.jpg"
+          }
+        ]
       },
       {
         "id": "fish",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b5-casas-no-build",
+            "prova": "mercadorias-44px",
+            "onde": "nas costas do carregador em (361, 470) da prancha, com o icone embaixo e a pilha na casa logo acima"
+          },
+          {
+            "caso": "b5-cadeias-no-build",
+            "prova": "cadeias",
+            "onde": "tira cadeia-peixe.jpg"
+          }
+        ]
       },
       {
         "id": "hand_axe",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b5-casas-no-build",
+            "prova": "mercadorias-44px",
+            "onde": "nas costas do carregador em (405, 469) da prancha, com o icone embaixo e a pilha na casa logo acima"
+          },
+          {
+            "caso": "b5-cadeias-no-build",
+            "prova": "cadeias",
+            "onde": "tira cadeia-armas-de-madeira-e-couro.jpg"
+          }
+        ]
       },
       {
         "id": "sword",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b5-casas-no-build",
+            "prova": "mercadorias-44px",
+            "onde": "nas costas do carregador em (449, 467) da prancha, com o icone embaixo e a pilha na casa logo acima"
+          },
+          {
+            "caso": "b5-cadeias-no-build",
+            "prova": "cadeias",
+            "onde": "tira cadeia-armas-de-ferro.jpg"
+          }
+        ]
       },
       {
         "id": "lance",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b5-casas-no-build",
+            "prova": "mercadorias-44px",
+            "onde": "nas costas do carregador em (581, 460) da prancha, com o icone embaixo e a pilha na casa logo acima"
+          },
+          {
+            "caso": "b5-cadeias-no-build",
+            "prova": "cadeias",
+            "onde": "tira cadeia-armas-de-madeira-e-couro.jpg"
+          }
+        ]
       },
       {
         "id": "pike",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b5-casas-no-build",
+            "prova": "mercadorias-44px",
+            "onde": "nas costas do carregador em (625, 459) da prancha, com o icone embaixo e a pilha na casa logo acima"
+          },
+          {
+            "caso": "b5-cadeias-no-build",
+            "prova": "cadeias",
+            "onde": "tira cadeia-armas-de-ferro.jpg"
+          }
+        ]
       },
       {
         "id": "longbow",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b5-casas-no-build",
+            "prova": "mercadorias-44px",
+            "onde": "nas costas do carregador em (669, 457) da prancha, com o icone embaixo e a pilha na casa logo acima"
+          },
+          {
+            "caso": "b5-cadeias-no-build",
+            "prova": "cadeias",
+            "onde": "tira cadeia-armas-de-madeira-e-couro.jpg"
+          }
+        ]
       },
       {
         "id": "crossbow",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b5-casas-no-build",
+            "prova": "mercadorias-44px",
+            "onde": "nas costas do carregador em (713, 456) da prancha, com o icone embaixo e a pilha na casa logo acima"
+          },
+          {
+            "caso": "b5-cadeias-no-build",
+            "prova": "cadeias",
+            "onde": "tira cadeia-armas-de-ferro.jpg"
+          }
+        ]
       },
       {
         "id": "leather_armor",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b5-casas-no-build",
+            "prova": "mercadorias-44px",
+            "onde": "nas costas do carregador em (53, 747) da prancha, com o icone embaixo e a pilha na casa logo acima"
+          },
+          {
+            "caso": "b5-cadeias-no-build",
+            "prova": "cadeias",
+            "onde": "tira cadeia-armas-de-madeira-e-couro.jpg"
+          }
+        ]
       },
       {
         "id": "iron_armor",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b5-casas-no-build",
+            "prova": "mercadorias-44px",
+            "onde": "nas costas do carregador em (97, 747) da prancha, com o icone embaixo e a pilha na casa logo acima"
+          },
+          {
+            "caso": "b5-cadeias-no-build",
+            "prova": "cadeias",
+            "onde": "tira cadeia-armas-de-ferro.jpg"
+          }
+        ]
       },
       {
         "id": "wooden_shield",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b5-casas-no-build",
+            "prova": "mercadorias-44px",
+            "onde": "nas costas do carregador em (141, 746) da prancha, com o icone embaixo e a pilha na casa logo acima"
+          },
+          {
+            "caso": "b5-cadeias-no-build",
+            "prova": "cadeias",
+            "onde": "tira cadeia-armas-de-madeira-e-couro.jpg"
+          }
+        ]
       },
       {
         "id": "iron_shield",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b5-casas-no-build",
+            "prova": "mercadorias-44px",
+            "onde": "nas costas do carregador em (185, 745) da prancha, com o icone embaixo e a pilha na casa logo acima"
+          },
+          {
+            "caso": "b5-cadeias-no-build",
+            "prova": "cadeias",
+            "onde": "tira cadeia-armas-de-ferro.jpg"
+          }
+        ]
       }
     ],
     "batalha": [
@@ -696,23 +1334,83 @@
       },
       {
         "id": "b5-prancha-em-silhueta",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b5-casas-no-build",
+            "prova": "trinta-contorno-44px"
+          },
+          {
+            "caso": "b5-casas-no-build",
+            "prova": "casas"
+          }
+        ]
       },
       {
         "id": "b5-estados-do-predio",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b5-casas-no-build",
+            "prova": "estado-planta"
+          },
+          {
+            "caso": "b5-casas-no-build",
+            "prova": "estado-nivelando"
+          },
+          {
+            "caso": "b5-casas-no-build",
+            "prova": "estado-obra"
+          },
+          {
+            "caso": "b5-casas-no-build",
+            "prova": "estado-pronto"
+          },
+          {
+            "caso": "b5-casas-no-build",
+            "prova": "estado-avariado"
+          },
+          {
+            "caso": "b5-casas-no-build",
+            "prova": "estado-em-chamas"
+          },
+          {
+            "caso": "b5-casas-no-build",
+            "prova": "estado-ruina"
+          },
+          {
+            "caso": "b5-golpe-na-obra"
+          }
+        ]
       },
       {
         "id": "b5-ciclo-visivel",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b5-ciclo-no-build",
+            "prova": "ciclo"
+          }
+        ]
       },
       {
         "id": "b5-cadeias-produtivas",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b5-cadeias-no-build",
+            "prova": "cadeias"
+          }
+        ]
       },
       {
         "id": "b5-porta-livre",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b5-casas-no-build",
+            "prova": "casas"
+          },
+          {
+            "caso": "b5-cadeias-no-build",
+            "prova": "cadeias"
+          }
+        ]
       },
       {
         "id": "b6-prancha-tres-zooms",
