@@ -16,7 +16,7 @@ uniform float uFracao;
 varying vec2 vLocal; varying vec2 vMeia; varying vec4 vTinta; varying float vTipo; varying vec2 vMais;
 void main() {
   // a marcacao de rua e de roca encosta na da celula vizinha: nada dela passa da borda
-  float folga = iForma.w == 0.0 ? iMais.x : iForma.w > 7.5 ? 0.0 : 0.12;
+  float folga = iForma.w == 0.0 ? iMais.x : iForma.w > 7.5 && iForma.w < 9.5 ? 0.0 : 0.12;
   vec2 q = position.xz * (iForma.xy + folga);
   float c = cos(iForma.z); float s = sin(iForma.z);
   vec2 centro = mix(iDe.xy, iDe.zw, uFracao);
