@@ -3342,3 +3342,8 @@ com upstream em `origin/3d/claude-igreja`; portão de envio ligado neste reposit
     devia. Mudei a declaração para o que o jogo confirma e refiz o caso. As fotos de chuva e de seca à luz do jogo continuam com o clima conferido, cada uma no seu.
   - **Verificado, em captura aberta:** a tira do cuscuz (do roçado à bodega, com a carga na mão e a pilha na porta), Areia na seca (armazém, Casa do Coronel, bodega e quartel com contornos
     distintos) e Cabedelo na chuva. Defeito visto e anotado para o B8: na borda oeste do mapa de Cabedelo o chão claro termina num corte reto.
+- **K-ENTREGA-GDD-DECISOES (o GDD de acordo com as decisões de 22/12).** A revisão adotada listava onde o GDD contradizia o que está decidido ou já existe. Só texto, nenhuma regra mudou.
+  - **O que mudou no GDD:** o sertão por volta de 1930 no lugar de "época atemporal" (a tela continua sem data); a luz de cima, levemente do sul; a câmera do 3D novo; o relevo só visual;
+    as oito direções e os estados da casa no 3D; o botão direito, `Q`, `X` e `J` com a tropa; o bando permanente, o socorro, a perseguição, a investida por fileiras e o tiro por ordem, que
+    entraram no B2; e o multiplayer por sala, que existe desde a Fase I enquanto o texto dizia que não.
+  - **O que não mudou:** as regras da arte 2D (quatro direções e duas imagens por casa) continuam escritas e valem para a página antiga.

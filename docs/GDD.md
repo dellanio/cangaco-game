@@ -107,9 +107,8 @@ decide antes:
 1. **Com ferramenta ativa** (planta de prédio, estrada, demolir estrada), o
    botão direito **larga a ferramenta** e nada mais acontece — nenhum comando é
    emitido e o arrasto em curso é descartado.
-2. **De mão vazia**, o botão direito não faz nada hoje. É esta a fatia que sobra
-   inteira para a ordem de movimento, o giro de formação e o ataque das linhas
-   acima, quando a F26 os implementar.
+2. **De mão vazia**, o botão direito dá a ordem da tropa escolhida: marchar,
+   girar a formação (segurar e arrastar) ou atacar, como nas linhas acima.
 
 Quem aplica a regra é `input/colocar.ts` (`aoClicarDireito`), que devolve se
 consumiu o gesto; a cena só encaminha. A F26 recebe os gestos que voltarem
@@ -128,7 +127,8 @@ inventário que a tela de ajuda lê. Esta seção descreve; ela não decide.
 `H` ou `F1` ajuda · `Esc` cancela (e fecha a ajuda primeiro, se estiver aberta) ·
 `R` estrada · `P` pausa · `+`/`-` velocidade de jogo ·
 **setas** ou `WASD` andam com a câmera (segurar acelera até um teto) ·
-`Espaço` **segurado + arrastar** anda com a câmera, mesmo com planta na mão.
+`Espaço` **segurado + arrastar** anda com a câmera, mesmo com planta na mão ·
+`Q` para, `X` divide e `J` junta o bando escolhido.
 
 A pausa também é automática ao ocultar a aba do navegador, mas voltar à aba
 **não** retoma: o jogador despausa com `P`.
@@ -157,9 +157,11 @@ acrescenta ao inventário — não aqui.
 
 | Comando | Efeito | Confiança |
 |---|---|---|
-| **Storm attack** | Só infantaria corpo a corpo. Acelera (×1,5) e carrega em linha reta, incontrolável, por **12 a 13 tiles** — o fim é por distância, não por tempo (`KM_UnitActionStormAttack.pas:41-49`). Serve para escapar de flechas e torres | [fonte] |
+| **Storm attack** | Só infantaria corpo a corpo. Acelera (×1,5) e carrega em linha reta, incontrolável, por **12 a 13 tiles** — o fim é por distância, não por tempo (`KM_UnitActionStormAttack.pas:41-49`). Cada fileira espera a da frente sair (0,5 s por fileira, `data/combat.json`; `:48`). Serve para escapar de flechas e torres | [fonte] |
 | Formação (+/− colunas) | Homens por fileira de 1 ao tamanho do grupo (`KM_UnitGroup.pas:661-666`). Sem tamanho recomendado | [fonte] |
-| Halt, Split, Link | Parar, dividir, unir | [geral] |
+| Halt, Split, Link | Parar (`Q`), dividir (`X`) e unir (`J`), em botão e em tecla. Só se unem bandos do mesmo tipo de grupo; bando misto se divide por tipo (`KM_UnitGroup.pas:1466-1784`) | [fonte] |
+| Bando permanente | O grupo guarda membros, líder, colunas, frente, ordem e quem o atacou, no save, no replay e na rede. Morto o líder ou aberta a fileira, ele se recompõe | [fonte] |
+| Socorro e perseguição | Quem está ocioso no bando atacado acode contra os agressores; o atirador responde sem sair do lugar. Abatido o alvo, o bando segue contra o bando dele e depois retoma a ordem | [fonte] |
 | Feed | Serfs levam comida ao grupo em campo | [fonte] |
 | Arqueiros | Só atiram na direção em que estão virados: setor de **90° no total**, 45° para cada lado (`KM_Terrain.pas:2021-2033`) | [fonte] |
 
@@ -471,8 +473,9 @@ ordem (`AttackUnit`) ou por contato (inimigo militar encostado). O alvo morto, s
 do próprio lado devolve a `ocioso`.
 
 **Atirador** (F28d, **[proposta]**) — `ocioso → atirando → ocioso`, sozinho, quando há
-inimigo no alcance (4 a 11 tiles) e no arco de 90° da direção em que ele olha. Ele não se
-vira para o alvo: quem o vira é o passo.
+inimigo no alcance (4 a 11 tiles) e no arco de 90° da direção em que ele olha. Sozinho, ele
+não se vira para o alvo. **Por ordem de ataque**, ele anda até entrar no alcance, para, vira,
+atira e acompanha o recuo, sem encostar no alvo.
 
 **Militar, marcha** (F26a, **[proposta]**) — `ocioso → marchando → ocioso`, só por ordem
 do jogador (`MoveUnits`); cada soldado vai a um tile próprio em volta do ponto.
@@ -690,8 +693,10 @@ jogador vê vêm de `data/theme-sertao.json`. Trocar de tema é trocar esse arqu
 
 ### 9.1 Premissas do tema
 
-- **Época atemporal**, sem data. Registro de literatura de cordel, não
-  reconstituição histórica. Arma de fogo existe, mas é rara e cara.
+- **Sertão paraibano por volta de 1930** (decisão do operador, 2026-12-22; antes,
+  "época atemporal"). O ano é referência de material, roupa e casa: a tela não diz
+  data. Registro de literatura de cordel, não reconstituição histórica. Arma de fogo
+  existe, mas é rara e cara.
 - **Dois bandos rivais** disputando o mesmo sertão. Não é cangaceiro contra
   polícia — a escolha evita tomar partido num tema historicamente contestado e,
   de quebra, corta a conta de arte quase pela metade: **mesma arquitetura e
@@ -724,14 +729,18 @@ redecididos:
   em losango.
 - **Tile**: 64×64 px. Um prédio N×M ocupa N×M tiles, retangular.
 - **Ancoragem**: borda inferior do footprint.
-- **Câmera**: fixa, sem rotação de mundo. Zoom apenas.
-- **Elevação de terreno está fora de escopo.** No original, diferença de altura
+- **Câmera**: norte para cima, sem rotação de mundo. No 3D novo (`sertao.html`) ela é
+  ortográfica, com inclinação inicial de 52° e zoom no ponto sob o cursor.
+- **O relevo é só visual** (decisão do operador, 2026-12-22). O 3D novo desenha chão com
+  altura, e o clique devolve a mesma célula lógica. Caminho, custo, construção e combate
+  não mudam: na regra, o mapa continua plano. No original, diferença de altura
   maior ou igual a 25 entre os vértices de um tile impedia andar e construir
   estrada, e 18 impedia casas **[fonte]**. Registrado para o futuro.
 
 ### 9.4 Aparência
 
-- **Luz**: de cima à esquerda. Sombra para baixo e à direita, sempre.
+- **Luz**: uma só, de cima e levemente do sul, sem componente leste-oeste (decisão do
+  operador, 2026-10-01; antes, "de cima à esquerda").
 - **Paleta** (valores em `data/theme-sertao.json`): terra e ocre no chão,
   terracota mais alaranjada que a europeia nas telhas, branco de cal nas
   paredes, bege de algodão cru nas roupas, verde-acinzentado seco na vegetação,
@@ -759,6 +768,8 @@ redecididos:
   civis para 8 é polimento, não bloqueio.
 - Com espelhamento horizontal, 8 direções custam 5 desenhos: norte, nordeste,
   leste, sudeste, sul. O lado oeste é o espelho.
+- Isto vale para a arte 2D. No 3D novo cada unidade é um modelo articulado, e civis e
+  militares viram para os oito rumos.
 
 ### 9.6 Estados de prédio
 
@@ -768,6 +779,9 @@ Antes da primeira martelada, o canteiro sendo aplainado mostra a obra (decisão 
 operador, 2026-09-26; `BUILD_PLAN.md` F17g). Isso revoga a regra das três imagens e
 os seis estágios da F17e.
 Variante danificada entra na Fase C.
+
+No 3D novo a casa passa por planta, terreno aplainado, obra em etapas, pronta, avariada, em
+chamas e ruína, tudo no mesmo modelo.
 
 ### 9.7 Interface
 
@@ -1002,10 +1016,13 @@ Lista de recusa. Se uma ideia cair aqui, sai de escopo sem discussão.
 - Não é medieval europeu. Nada de castelo, cota de malha, espada longa ou gótico.
 - Não tem controle direto de civil, em nenhuma circunstância.
 - Não é isométrico. Grid ortogonal, arte em 3/4.
-- Não tem elevação de terreno no escopo atual.
+- Não tem elevação de terreno na regra. O relevo do 3D novo é só desenho (§9.3).
 - Não tem construção instantânea nem compra de prédio pronto.
 - Não tem limite de população por casa: a comida é o limite.
-- Não tem multiplayer no escopo atual.
+- Não tem servidor de partidas nem ranking. O multiplayer que existe é por sala, com
+  convite, passo a passo igual em todas as máquinas. (Até 2026-12-22 esta linha dizia que
+  não havia multiplayer, e havia.)
+- Não tem moral nem veterania de tropa.
 - Não tem geração procedural de mapa no MVP: mapas feitos à mão.
 - Não reutiliza nenhum asset do jogo original.
 
