@@ -6,5 +6,6 @@
   "mercadorias/*": {"origem": "modelo proprio, feito por script", "ferramenta": "Blender 5.2", "script": "tools/sertao/blender/gerar_mercadorias.py", "licenca": "propria do projeto"},
   "icones-predios/*": {"origem": "foto do modelo proprio do predio", "ferramenta": "o render do proprio jogo", "script": "tools/sertao/retratos.mjs", "licenca": "propria do projeto"},
   "icones-mercadorias/*": {"origem": "foto do modelo proprio da mercadoria", "ferramenta": "o render do proprio jogo", "script": "tools/sertao/retratos.mjs", "licenca": "propria do projeto"},
-  "retratos/*": {"origem": "foto do modelo proprio da unidade", "ferramenta": "o render do proprio jogo", "script": "tools/sertao/retratos.mjs", "licenca": "propria do projeto"}
+  "retratos/*": {"origem": "foto do modelo proprio da unidade", "ferramenta": "o render do proprio jogo", "script": "tools/sertao/retratos.mjs", "licenca": "propria do projeto"},
+  "ui/*": {"origem": "gravura gerada para o projeto, montada com tabua, papel e quadro feitos por script", "ferramenta": "Codex (imagem) + Pillow", "script": "tools/sertao/hud.py", "prompt": "tools/sertao/arte/hud/pedido-1.md e pedido-2.md", "licenca": "gerada para o projeto"}
 }

@@ -1,0 +1,190 @@
+{
+  "commit": "0f8d8f4d5f09423bbfdb879554a306e8e9ecd539",
+  "arvoreLimpa": false,
+  "navegador": "153.0.8010.12",
+  "rotulos": 404,
+  "falhas": [],
+  "erros": [],
+  "fotos": [
+    {
+      "arquivo": "1366-menu.jpg",
+      "resolucao": "1366x768",
+      "rotulos": 7
+    },
+    {
+      "arquivo": "1366-menu-novo.jpg",
+      "resolucao": "1366x768",
+      "rotulos": 4
+    },
+    {
+      "arquivo": "1366-menu-campanha.jpg",
+      "resolucao": "1366x768",
+      "rotulos": 11
+    },
+    {
+      "arquivo": "1366-jogo.jpg",
+      "resolucao": "1366x768",
+      "rotulos": 19
+    },
+    {
+      "arquivo": "1366-aba-comida.jpg",
+      "resolucao": "1366x768",
+      "rotulos": 15
+    },
+    {
+      "arquivo": "1366-aba-materia.jpg",
+      "resolucao": "1366x768",
+      "rotulos": 16
+    },
+    {
+      "arquivo": "1366-aba-guerra.jpg",
+      "resolucao": "1366x768",
+      "rotulos": 17
+    },
+    {
+      "arquivo": "1366-aba-vila.jpg",
+      "resolucao": "1366x768",
+      "rotulos": 19
+    },
+    {
+      "arquivo": "1366-aba-distribuicao.jpg",
+      "resolucao": "1366x768",
+      "rotulos": 15
+    },
+    {
+      "arquivo": "1366-aba-estatisticas.jpg",
+      "resolucao": "1366x768",
+      "rotulos": 8
+    },
+    {
+      "arquivo": "1366-aba-opcoes.jpg",
+      "resolucao": "1366x768",
+      "rotulos": 13
+    },
+    {
+      "arquivo": "1366-aba-construir.jpg",
+      "resolucao": "1366x768",
+      "rotulos": 19
+    },
+    {
+      "arquivo": "1366-painel-escola.jpg",
+      "resolucao": "1366x768",
+      "rotulos": 20
+    },
+    {
+      "arquivo": "1366-ajuda.jpg",
+      "resolucao": "1366x768",
+      "rotulos": 19,
+      "estado": {
+        "camera": {
+          "pxPorCelula": 44,
+          "centro": [
+            33.5,
+            32
+          ]
+        },
+        "lado": 0,
+        "semente": 20260920,
+        "tick": 0,
+        "hash": "29b7149c8a43e003",
+        "clima": "chuva",
+        "resolucao": [
+          1366,
+          768
+        ],
+        "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "semModelo": []
+      }
+    },
+    {
+      "arquivo": "1920-menu.jpg",
+      "resolucao": "1920x1080",
+      "rotulos": 7
+    },
+    {
+      "arquivo": "1920-menu-novo.jpg",
+      "resolucao": "1920x1080",
+      "rotulos": 4
+    },
+    {
+      "arquivo": "1920-menu-campanha.jpg",
+      "resolucao": "1920x1080",
+      "rotulos": 11
+    },
+    {
+      "arquivo": "1920-jogo.jpg",
+      "resolucao": "1920x1080",
+      "rotulos": 19
+    },
+    {
+      "arquivo": "1920-aba-comida.jpg",
+      "resolucao": "1920x1080",
+      "rotulos": 15
+    },
+    {
+      "arquivo": "1920-aba-materia.jpg",
+      "resolucao": "1920x1080",
+      "rotulos": 16
+    },
+    {
+      "arquivo": "1920-aba-guerra.jpg",
+      "resolucao": "1920x1080",
+      "rotulos": 17
+    },
+    {
+      "arquivo": "1920-aba-vila.jpg",
+      "resolucao": "1920x1080",
+      "rotulos": 19
+    },
+    {
+      "arquivo": "1920-aba-distribuicao.jpg",
+      "resolucao": "1920x1080",
+      "rotulos": 15
+    },
+    {
+      "arquivo": "1920-aba-estatisticas.jpg",
+      "resolucao": "1920x1080",
+      "rotulos": 8
+    },
+    {
+      "arquivo": "1920-aba-opcoes.jpg",
+      "resolucao": "1920x1080",
+      "rotulos": 13
+    },
+    {
+      "arquivo": "1920-aba-construir.jpg",
+      "resolucao": "1920x1080",
+      "rotulos": 19
+    },
+    {
+      "arquivo": "1920-painel-escola.jpg",
+      "resolucao": "1920x1080",
+      "rotulos": 20
+    },
+    {
+      "arquivo": "1920-ajuda.jpg",
+      "resolucao": "1920x1080",
+      "rotulos": 19,
+      "estado": {
+        "camera": {
+          "pxPorCelula": 44,
+          "centro": [
+            33.5,
+            32
+          ]
+        },
+        "lado": 0,
+        "semente": 20260920,
+        "tick": 0,
+        "hash": "29b7149c8a43e003",
+        "clima": "chuva",
+        "resolucao": [
+          1920,
+          1080
+        ],
+        "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "semModelo": []
+      }
+    }
+  ]
+}

@@ -3316,3 +3316,8 @@ com upstream em `origin/3d/claude-igreja`; portão de envio ligado neste reposit
     `cpu-guard` deixa livres estavam a 100%, com até 83 tarefas na fila; um processo de outra sessão usava quase 8. `LoadPercentage`, que eu lia para esperar a calma, dizia 31%. O
     portão agora lê a ocupação dos núcleos e a fila, e repete a mesma corrida quando toda falha é de tempo. Nenhum prazo mudou. O teste do ciclo, novo e pesado, foi dividido em um caso por
     casa, com as mesmas afirmações.
+  - **K-TELA-PELE-DE-CORDEL.** 37 imagens novas do HUD (801 KiB), montadas por `tools/sertao/hud.py` a partir de 24 gravuras geradas pelo Codex. Duas execuções dão os mesmos bytes.
+    A lista `pele-pendente.json` ficou vazia: nenhuma imagem antiga na página nova.
+    - **Texto que não se lia, achado nas fotos:** abas em letra de 6 px com o losango por cima do nome, "Mercenários" partido no meio, o cadeado em cima do
+      nome das casas e nomes com reticências em Distribuição. Corrigido só na página nova (`src/three/sertao/interface/pele.css`); `/` e `/three.html` ficam como estavam.
+    - **Verificado:** `tools/sertao/pele-na-tela.mjs` mede cada rótulo em 14 telas, a 1366×768 e 1920×1080: 28 fotos, nenhum cortado ou partido.
