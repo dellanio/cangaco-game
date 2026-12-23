@@ -1874,6 +1874,42 @@
    "sha256": "3dfda0042cfa4154e7673ee67c5642900013756d6442f38c609951eb3237a499"
   },
   {
+   "id": "predios/armor_smithy",
+   "grupo": "predios",
+   "nome": "armor_smithy",
+   "arquivo": "predios/armor_smithy.glb",
+   "creditos": 0,
+   "origem": "modelo proprio, feito por script",
+   "ferramenta": "Blender 5.2",
+   "script": "tools/sertao/blender/gerar_predios.py",
+   "licenca": "propria do projeto",
+   "triangulos": [
+    4206,
+    1137,
+    172
+   ],
+   "bytes": 616400,
+   "sha256": "9b60002e78136194fac1fec0da5a0feca67b2e2d9deb6751ffef5cc8986ace74"
+  },
+  {
+   "id": "predios/armory_workshop",
+   "grupo": "predios",
+   "nome": "armory_workshop",
+   "arquivo": "predios/armory_workshop.glb",
+   "creditos": 0,
+   "origem": "modelo proprio, feito por script",
+   "ferramenta": "Blender 5.2",
+   "script": "tools/sertao/blender/gerar_predios.py",
+   "licenca": "propria do projeto",
+   "triangulos": [
+    2764,
+    691,
+    158
+   ],
+   "bytes": 401696,
+   "sha256": "26caea93b3a2072827f4c91b8de57503ad5929e9a22fc032f75d5880b2a58a9c"
+  },
+  {
    "id": "predios/bakery",
    "grupo": "predios",
    "nome": "bakery",
@@ -1884,12 +1920,84 @@
    "script": "tools/sertao/blender/gerar_predios.py",
    "licenca": "propria do projeto",
    "triangulos": [
-    3536,
+    3494,
     863,
-    180
+    128
    ],
-   "bytes": 512296,
-   "sha256": "d72a4c550ff52bb13227ae9aface8318ae0eb2b99091e7be49371eef32dd6e49"
+   "bytes": 502524,
+   "sha256": "a47dfac5dcb275fd2a0f117295785341705466bf46a045b7019378808e534f74"
+  },
+  {
+   "id": "predios/barracks",
+   "grupo": "predios",
+   "nome": "barracks",
+   "arquivo": "predios/barracks.glb",
+   "creditos": 0,
+   "origem": "modelo proprio, feito por script",
+   "ferramenta": "Blender 5.2",
+   "script": "tools/sertao/blender/gerar_predios.py",
+   "licenca": "propria do projeto",
+   "triangulos": [
+    4833,
+    1134,
+    134
+   ],
+   "bytes": 680164,
+   "sha256": "fee0adaabf4a3fddee697c44e4075b04f6d327fe40f77609bfe505c2afdeed82"
+  },
+  {
+   "id": "predios/butchers",
+   "grupo": "predios",
+   "nome": "butchers",
+   "arquivo": "predios/butchers.glb",
+   "creditos": 0,
+   "origem": "modelo proprio, feito por script",
+   "ferramenta": "Blender 5.2",
+   "script": "tools/sertao/blender/gerar_predios.py",
+   "licenca": "propria do projeto",
+   "triangulos": [
+    3319,
+    880,
+    121
+   ],
+   "bytes": 480100,
+   "sha256": "2a5fe69d3f22fc419eaa995965f9ef1d2a04f377cb56994e9cc1dd5434614bd5"
+  },
+  {
+   "id": "predios/church",
+   "grupo": "predios",
+   "nome": "church",
+   "arquivo": "predios/church.glb",
+   "creditos": 0,
+   "origem": "modelo proprio, feito por script",
+   "ferramenta": "Blender 5.2",
+   "script": "tools/sertao/blender/gerar_predios.py",
+   "licenca": "propria do projeto",
+   "triangulos": [
+    3370,
+    951,
+    177
+   ],
+   "bytes": 500556,
+   "sha256": "d628dcf02a01aa66fb1958542bd59bc979da958154dae98e6509c620f12e04d0"
+  },
+  {
+   "id": "predios/coal_mine",
+   "grupo": "predios",
+   "nome": "coal_mine",
+   "arquivo": "predios/coal_mine.glb",
+   "creditos": 0,
+   "origem": "modelo proprio, feito por script",
+   "ferramenta": "Blender 5.2",
+   "script": "tools/sertao/blender/gerar_predios.py",
+   "licenca": "propria do projeto",
+   "triangulos": [
+    1578,
+    611,
+    145
+   ],
+   "bytes": 269192,
+   "sha256": "98219f30a34c22a8991c1d0117f2043143ae461bb74baf793a919767fac96508"
   },
   {
    "id": "predios/farm",
@@ -1904,10 +2012,136 @@
    "triangulos": [
     3413,
     1130,
-    170
+    132
    ],
-   "bytes": 531616,
-   "sha256": "1029fba06a8b482f72179d513c5f62e52ad1bf2a54d06241c5fecf4d2c205aef"
+   "bytes": 527432,
+   "sha256": "826776b28a02d971c5c0b3775f5bb191c16cbb11b6c10cacbe87274e817cd976"
+  },
+  {
+   "id": "predios/fishermans",
+   "grupo": "predios",
+   "nome": "fishermans",
+   "arquivo": "predios/fishermans.glb",
+   "creditos": 0,
+   "origem": "modelo proprio, feito por script",
+   "ferramenta": "Blender 5.2",
+   "script": "tools/sertao/blender/gerar_predios.py",
+   "licenca": "propria do projeto",
+   "triangulos": [
+    2575,
+    979,
+    132
+   ],
+   "bytes": 414100,
+   "sha256": "6b665053c6b3c1d176677821cb244293cf1b02587c549009af96c1a0b9bb4f55"
+  },
+  {
+   "id": "predios/gold_mine",
+   "grupo": "predios",
+   "nome": "gold_mine",
+   "arquivo": "predios/gold_mine.glb",
+   "creditos": 0,
+   "origem": "modelo proprio, feito por script",
+   "ferramenta": "Blender 5.2",
+   "script": "tools/sertao/blender/gerar_predios.py",
+   "licenca": "propria do projeto",
+   "triangulos": [
+    777,
+    427,
+    125
+   ],
+   "bytes": 153948,
+   "sha256": "0a1d2a6f9927664970b5870d09af74b0f5b87f8d1a37e57d195964def8319e5c"
+  },
+  {
+   "id": "predios/inn",
+   "grupo": "predios",
+   "nome": "inn",
+   "arquivo": "predios/inn.glb",
+   "creditos": 0,
+   "origem": "modelo proprio, feito por script",
+   "ferramenta": "Blender 5.2",
+   "script": "tools/sertao/blender/gerar_predios.py",
+   "licenca": "propria do projeto",
+   "triangulos": [
+    4615,
+    1180,
+    124
+   ],
+   "bytes": 656456,
+   "sha256": "51853afb3ed0458e167d56a9273870c7519346345faf3446bae2a8b9819adbcb"
+  },
+  {
+   "id": "predios/iron_mine",
+   "grupo": "predios",
+   "nome": "iron_mine",
+   "arquivo": "predios/iron_mine.glb",
+   "creditos": 0,
+   "origem": "modelo proprio, feito por script",
+   "ferramenta": "Blender 5.2",
+   "script": "tools/sertao/blender/gerar_predios.py",
+   "licenca": "propria do projeto",
+   "triangulos": [
+    1260,
+    472,
+    152
+   ],
+   "bytes": 218428,
+   "sha256": "dfd8a2dc3e3f6133ac444eeca57d26759a4e886ceceea3528622825dcf9dcc5f"
+  },
+  {
+   "id": "predios/iron_smithy",
+   "grupo": "predios",
+   "nome": "iron_smithy",
+   "arquivo": "predios/iron_smithy.glb",
+   "creditos": 0,
+   "origem": "modelo proprio, feito por script",
+   "ferramenta": "Blender 5.2",
+   "script": "tools/sertao/blender/gerar_predios.py",
+   "licenca": "propria do projeto",
+   "triangulos": [
+    2761,
+    793,
+    173
+   ],
+   "bytes": 420312,
+   "sha256": "438af39e066cc7b026e0f12da6dbcea3c5443e59ce5940beff195ebaf08b13d0"
+  },
+  {
+   "id": "predios/marketplace",
+   "grupo": "predios",
+   "nome": "marketplace",
+   "arquivo": "predios/marketplace.glb",
+   "creditos": 0,
+   "origem": "modelo proprio, feito por script",
+   "ferramenta": "Blender 5.2",
+   "script": "tools/sertao/blender/gerar_predios.py",
+   "licenca": "propria do projeto",
+   "triangulos": [
+    2781,
+    939,
+    162
+   ],
+   "bytes": 450196,
+   "sha256": "2f1e7d115b3e8a89a5eafca3035b3b19ccf0454cf7f120d98feacb1852546dd4"
+  },
+  {
+   "id": "predios/metallurgists",
+   "grupo": "predios",
+   "nome": "metallurgists",
+   "arquivo": "predios/metallurgists.glb",
+   "creditos": 0,
+   "origem": "modelo proprio, feito por script",
+   "ferramenta": "Blender 5.2",
+   "script": "tools/sertao/blender/gerar_predios.py",
+   "licenca": "propria do projeto",
+   "triangulos": [
+    2797,
+    900,
+    157
+   ],
+   "bytes": 432252,
+   "sha256": "347dda5b3bf4a0001402ff9497f30a1861e68649690c61e61a61ce0aeb4a839b"
   },
   {
    "id": "predios/mill",
@@ -1920,12 +2154,48 @@
    "script": "tools/sertao/blender/gerar_predios.py",
    "licenca": "propria do projeto",
    "triangulos": [
-    3686,
+    3646,
     859,
-    192
+    158
    ],
-   "bytes": 526416,
-   "sha256": "483f1f9f96975e8521aaf33c037b29ebb4ce63004bde64afaecbf3c2f5a54399"
+   "bytes": 519004,
+   "sha256": "216173d4ea16a8db40cdb1c08d58f0d77aec88280eedd2036779b46611f9bfcb"
+  },
+  {
+   "id": "predios/quarry",
+   "grupo": "predios",
+   "nome": "quarry",
+   "arquivo": "predios/quarry.glb",
+   "creditos": 0,
+   "origem": "modelo proprio, feito por script",
+   "ferramenta": "Blender 5.2",
+   "script": "tools/sertao/blender/gerar_predios.py",
+   "licenca": "propria do projeto",
+   "triangulos": [
+    1989,
+    740,
+    116
+   ],
+   "bytes": 323852,
+   "sha256": "cadfdf75b0c2ee3af954ec73d66e7af15a2ab514000a5669813874d8abbbd93d"
+  },
+  {
+   "id": "predios/reservoir",
+   "grupo": "predios",
+   "nome": "reservoir",
+   "arquivo": "predios/reservoir.glb",
+   "creditos": 0,
+   "origem": "modelo proprio, feito por script",
+   "ferramenta": "Blender 5.2",
+   "script": "tools/sertao/blender/gerar_predios.py",
+   "licenca": "propria do projeto",
+   "triangulos": [
+    1568,
+    676,
+    180
+   ],
+   "bytes": 269664,
+   "sha256": "1c2600d2c03664fc73942b817ccfb1f7a71c0d0cac48746224fee46559cdb53e"
   },
   {
    "id": "predios/sawmill",
@@ -1938,12 +2208,48 @@
    "script": "tools/sertao/blender/gerar_predios.py",
    "licenca": "propria do projeto",
    "triangulos": [
-    2415,
+    2387,
     680,
+    134
+   ],
+   "bytes": 355548,
+   "sha256": "d7962e82b589a02b105f4ae4d685c78faa2320ee854c674b4f726334b6c8cc52"
+  },
+  {
+   "id": "predios/schoolhouse",
+   "grupo": "predios",
+   "nome": "schoolhouse",
+   "arquivo": "predios/schoolhouse.glb",
+   "creditos": 0,
+   "origem": "modelo proprio, feito por script",
+   "ferramenta": "Blender 5.2",
+   "script": "tools/sertao/blender/gerar_predios.py",
+   "licenca": "propria do projeto",
+   "triangulos": [
+    4939,
+    917,
+    130
+   ],
+   "bytes": 669648,
+   "sha256": "a81cd30c25e5a4bf088d7ae55d9130705915703118c1fbe62b6640d596b1da31"
+  },
+  {
+   "id": "predios/stables",
+   "grupo": "predios",
+   "nome": "stables",
+   "arquivo": "predios/stables.glb",
+   "creditos": 0,
+   "origem": "modelo proprio, feito por script",
+   "ferramenta": "Blender 5.2",
+   "script": "tools/sertao/blender/gerar_predios.py",
+   "licenca": "propria do projeto",
+   "triangulos": [
+    2511,
+    888,
     188
    ],
-   "bytes": 361972,
-   "sha256": "ca746f6e4ac91a262c8650403115ba2d8793ec0c56a2c7bdd0bc1240ba8272d0"
+   "bytes": 396140,
+   "sha256": "23490bf0b17bdaeb442a04421babf052b9f99b2dd26567132773bf34ee1fda3b"
   },
   {
    "id": "predios/storehouse",
@@ -1956,12 +2262,138 @@
    "script": "tools/sertao/blender/gerar_predios.py",
    "licenca": "propria do projeto",
    "triangulos": [
-    4941,
+    4855,
     953,
-    134
+    94
    ],
-   "bytes": 669020,
-   "sha256": "71f1302751bee902746526a3bda752b8cf3408b9b6412318755be6e8dbd9976d"
+   "bytes": 657652,
+   "sha256": "7e51eab2a521d2177bc679ae12643a6905234b0e51e334d831539a2e150855a1"
+  },
+  {
+   "id": "predios/swine_farm",
+   "grupo": "predios",
+   "nome": "swine_farm",
+   "arquivo": "predios/swine_farm.glb",
+   "creditos": 0,
+   "origem": "modelo proprio, feito por script",
+   "ferramenta": "Blender 5.2",
+   "script": "tools/sertao/blender/gerar_predios.py",
+   "licenca": "propria do projeto",
+   "triangulos": [
+    2458,
+    1164,
+    200
+   ],
+   "bytes": 426308,
+   "sha256": "95bd0c8846a944b9e548b8a427cd0d89e37f0c48ad9170e52199766e48949a03"
+  },
+  {
+   "id": "predios/tannery",
+   "grupo": "predios",
+   "nome": "tannery",
+   "arquivo": "predios/tannery.glb",
+   "creditos": 0,
+   "origem": "modelo proprio, feito por script",
+   "ferramenta": "Blender 5.2",
+   "script": "tools/sertao/blender/gerar_predios.py",
+   "licenca": "propria do projeto",
+   "triangulos": [
+    1896,
+    684,
+    133
+   ],
+   "bytes": 304996,
+   "sha256": "211eca42c15a6e96ccb0903dbf977506aeaac41fb9779ca195f954d8be8f6eed"
+  },
+  {
+   "id": "predios/town_hall",
+   "grupo": "predios",
+   "nome": "town_hall",
+   "arquivo": "predios/town_hall.glb",
+   "creditos": 0,
+   "origem": "modelo proprio, feito por script",
+   "ferramenta": "Blender 5.2",
+   "script": "tools/sertao/blender/gerar_predios.py",
+   "licenca": "propria do projeto",
+   "triangulos": [
+    2827,
+    849,
+    168
+   ],
+   "bytes": 429020,
+   "sha256": "477b9068b96fdeb6ef6f70d6342dc411131872a96eb5e46102947a7e42aefc33"
+  },
+  {
+   "id": "predios/watchtower",
+   "grupo": "predios",
+   "nome": "watchtower",
+   "arquivo": "predios/watchtower.glb",
+   "creditos": 0,
+   "origem": "modelo proprio, feito por script",
+   "ferramenta": "Blender 5.2",
+   "script": "tools/sertao/blender/gerar_predios.py",
+   "licenca": "propria do projeto",
+   "triangulos": [
+    3360,
+    476,
+    112
+   ],
+   "bytes": 442244,
+   "sha256": "b2acd089a2c8231e433f909023f497936aff55a11e8bfaba857a8adaf38b002e"
+  },
+  {
+   "id": "predios/weapon_smithy",
+   "grupo": "predios",
+   "nome": "weapon_smithy",
+   "arquivo": "predios/weapon_smithy.glb",
+   "creditos": 0,
+   "origem": "modelo proprio, feito por script",
+   "ferramenta": "Blender 5.2",
+   "script": "tools/sertao/blender/gerar_predios.py",
+   "licenca": "propria do projeto",
+   "triangulos": [
+    2941,
+    829,
+    179
+   ],
+   "bytes": 438196,
+   "sha256": "c40eb3e75d6348278d982f45ed4ecece01d482ce3e4dbd112d1842cd53982e15"
+  },
+  {
+   "id": "predios/weapons_workshop",
+   "grupo": "predios",
+   "nome": "weapons_workshop",
+   "arquivo": "predios/weapons_workshop.glb",
+   "creditos": 0,
+   "origem": "modelo proprio, feito por script",
+   "ferramenta": "Blender 5.2",
+   "script": "tools/sertao/blender/gerar_predios.py",
+   "licenca": "propria do projeto",
+   "triangulos": [
+    2242,
+    824,
+    132
+   ],
+   "bytes": 358900,
+   "sha256": "d5f2a703a19932c098e817ea6d5efbc32976964a091213c979877ec90b05603c"
+  },
+  {
+   "id": "predios/wineyard",
+   "grupo": "predios",
+   "nome": "wineyard",
+   "arquivo": "predios/wineyard.glb",
+   "creditos": 0,
+   "origem": "modelo proprio, feito por script",
+   "ferramenta": "Blender 5.2",
+   "script": "tools/sertao/blender/gerar_predios.py",
+   "licenca": "propria do projeto",
+   "triangulos": [
+    2380,
+    860,
+    179
+   ],
+   "bytes": 384560,
+   "sha256": "9f23ccc0d67d982414b57f3663a3f03de509dccdd2d7b3c4c636298fb43c3402"
   },
   {
    "id": "predios/woodcutters",
@@ -1976,10 +2408,10 @@
    "triangulos": [
     1910,
     612,
-    171
+    123
    ],
-   "bytes": 290304,
-   "sha256": "40af05edacf3f7ae918cc650cbffeb278879fcf1e252e79fecb4aa6f8c899401"
+   "bytes": 284972,
+   "sha256": "2164d64b1a5a2a4f51a29d77aef9748f6f5adcfa4cf8483e54043a0317251dcf"
   },
   {
    "id": "retratos/animal_breeder",
