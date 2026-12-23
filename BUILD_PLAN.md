@@ -11508,6 +11508,20 @@ fica vermelha sobre a casa que ninguém achou, o destino pula para a porta dela,
    mesma casa **à vista** muda tudo isso. Vale depois de carregar uma partida e de trocar de lado.
 3. Sobre terra nunca vista a prévia não promete nem recusa: fica âmbar, "Terra ainda não vista", sem dizer água nem serra.
 4. A ordem que sai do clique não muda: a navegação e a descoberta continuam as mesmas (mesmo hash com e sem a mudança).
+5. **A marca que fica (somado em 23/12: a repetição do `b4-sigilo-e-aliados` pegou).** A marca do destino que dura a marcha (K-TELA-TROPA-LEGIVEL, item 7) mostra o
+   lugar e a frente que a ordem teria se a casa que o lado não vê não existisse, até a casa aparecer ou outra ordem sair. Com a casa à vista, vale o lugar
+   da regra. Um teste compara a marca com e sem a casa em três ordens: clique simples, frente arrastada e dois bandos de classes diferentes. A ordem
+   enviada continua a mesma, e o `b4-sigilo-e-aliados` volta a passar no build sem mudar a comparação dele.
+
+#### K-ENTREGA-PROVA-SE-REPETE — a prova que passou uma vez passa de novo no mesmo conteúdo
+Três provas não se repetiam no fechamento do B6, por defeito do medidor e não do jogo.
+**Aceite (escrito antes do código):**
+1. **Alocação:** o registro apaga a prova antiga antes de medir, e o script lia isso como árvore suja. A conferência passa a ignorar só o arquivo que ele mesmo
+   escreve. Qualquer outro arquivo mudado, novo ou apagado continua reprovando. Um teste cobre os quatro casos num repositório falso.
+2. **Mesma partida:** o roteiro contava como pedido da página nova todo endereço com a palavra "sertao", e o mapa das páginas antigas se chama `sertao-128`. Passa a contar
+   todo pedido feito desde que a página nova começa a abrir até a próxima abrir, sem olhar o nome. O número de pedidos contados tem de ficar acima de 50.
+3. **Placa:** a medida de tela sai com código 1, e marca a linha, se a placa lida do contexto WebGL não é a pedida. A Radeon é medida no Chromium completo do Playwright, porque
+   o Windows desta máquina manda o `chrome-headless-shell` sempre para a RTX. Nenhuma preferência do sistema é alterada.
 
 #### K-TELA-ALIADO-NAO-E-ALVO — dois aliados e um inimigo
 **Aceite (escrito antes do código):** o clique direito trata todo lado diferente como inimigo, e a regra recusa a ordem contra o aliado.
