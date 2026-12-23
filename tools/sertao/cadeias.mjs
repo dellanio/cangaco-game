@@ -1,7 +1,7 @@
 // K-TRANSPORTE-CADEIAS-FILMADAS — do insumo ao produto, na partida de verdade: um jogador automatico monta a vila inteira a partir do jogo livre,
 // so com os comandos da pagina. Primeiro ele joga no Node, e dali saem os passos em que cada mercadoria foi feita, levada e recebida; depois a pagina
 // joga a MESMA lista de comandos, do mesmo comeco, e e fotografada nesses passos. No fim os dois estados tem de ter o mesmo hash.
-//   node tools/trava-de-testes.js node tools/sertao/cadeias.mjs [--saida docs/propostas/evidencias/cadeias] [--placa rtx] [--teto 30000]
+//   node tools/trava-de-testes.js node tools/sertao/cadeias.mjs [--saida docs/propostas/evidencias/cadeias] [--placa rtx] [--teto 45000]
 //   --sem-tela: so a partida no Node, para acertar o plano.
 // Precisa do build (`npm run build:sertao`).
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -12,18 +12,29 @@ import { abrirJogo, lerPlaca, RAIZ } from './navegador.mjs';
 const { opcao, tem } = opcoes();
 const pasta = path.resolve(RAIZ, opcao('--saida', 'docs/propostas/evidencias/cadeias'));
 const quadros = path.join(RAIZ, 'test-output', 'cadeias');
-const TETO = Number(opcao('--teto', '30000'));
+const TETO = Number(opcao('--teto', '45000'));
 const tema = JSON.parse(readFileSync(path.join(RAIZ, 'data', 'theme-sertao.json'), 'utf8'));
 
-/** O que o jogador levanta, na ordem em que o menu abre. O quartel fica por ultimo: antes dele, a arma pronta vai para o armazem. */
+/** O que o jogador levanta. A pedreira vem primeiro: cada celula de rua custa uma pedra, e com tres obras abertas de uma vez a pedra do comeco acabava
+ *  com a propria pedreira a uma pedra de ficar pronta. Dali em diante falta madeira, e por isso dois lenhadores, cada um com tres arvores ao alcance.
+ *  O quartel fica por ultimo: antes dele, a arma pronta vai para o armazem. */
 const PLANO = {
-  obras: ['woodcutters', 'quarry', 'sawmill', 'farm', 'gold_mine', 'coal_mine', 'metallurgists', 'mill', 'bakery', 'inn', 'fishermans', 'wineyard', 'iron_mine', 'iron_smithy',
+  obras: ['quarry', 'woodcutters', 'sawmill', 'quarry', 'woodcutters', 'farm', 'gold_mine', 'coal_mine', 'metallurgists', 'mill', 'bakery', 'inn', 'fishermans', 'wineyard', 'iron_mine', 'iron_smithy',
     'swine_farm', 'butchers', 'tannery', 'weapons_workshop', 'armory_workshop', 'farm', 'stables', 'weapon_smithy', 'armor_smithy', 'barracks'],
-  serfs: 10, laborers: 5, tropas: [], atacarCom: null, atacarAte: null, obrasDeUmaVez: 3, veioMinimo: 1,
-  encomendas: {
-    weapons_workshop: { hand_axe: 4, lance: 4, longbow: 4 }, armory_workshop: { leather_armor: 4, wooden_shield: 4 },
-    weapon_smithy: { sword: 4, pike: 4, crossbow: 4 }, armor_smithy: { iron_armor: 4, iron_shield: 4 },
-  },
+  serfs: 10, laborers: 5, tropas: [], atacarCom: null, atacarAte: null, obrasDeUmaVez: 2, veioMinimo: { gold_mine: 1, coal_mine: 1, iron_mine: 1, fishermans: 1 },
+  encomendas: {},
+};
+/** Encomendas de uma vez so, sem repor: o veio de carvao ao pe da vila tem 45, e a fundicao, a forja e as duas casas de ferro bebem dele. */
+const ENCOMENDAS = {
+  weapons_workshop: { hand_axe: 3, lance: 3, longbow: 3 }, armory_workshop: { leather_armor: 3, wooden_shield: 3 },
+  weapon_smithy: { sword: 1, pike: 1, crossbow: 1 }, armor_smithy: { iron_armor: 1, iron_shield: 1 },
+};
+/** Ferro que basta: um por arma de ferro, e folga para uma perna perdida. Feito esse tanto, a forja para, e o carvao que resta e das armas. */
+const FERRO = 7;
+/** Obra que so abre depois que estas mercadorias ja chegaram ao armazem: com a casa que as consome de pe, elas iriam direto para ela. */
+const ESPERA = {
+  butchers: ['pigs'], armory_workshop: ['leather'],
+  barracks: ['hand_axe', 'lance', 'longbow', 'leather_armor', 'wooden_shield', 'sword', 'pike', 'crossbow', 'iron_armor', 'iron_shield', 'horses'],
 };
 /** As cadeias do aceite. O que esta em `fim` tambem e visto chegando ao armazem. */
 const CADEIAS = {
@@ -51,16 +62,24 @@ const FINAIS = new Set(Object.values(CADEIAS).flatMap((c) => c.fim));
 const quemFaz = (m) => Object.entries(gameData.producao.receitas).filter(([, r]) => r !== undefined && r.sai[m] !== undefined).map(([id]) => id);
 
 // ---------------------------------------------------------------- a partida no Node
-/** Uma viagem que serve de prova: feita na casa de origem, levada por um carregador e recebida onde a pilha aparece. */
+/** As provas de cada mercadoria: feita e levada sao da mesma viagem, a que sai da casa de origem; recebida e a primeira entrega que a casa de destino
+ *  mostra numa pilha (o armazem mostra quatro de cada vez, e o acougue gasta o bode na hora se estiver parado). */
 const provas = Object.fromEntries(MERCADORIAS.map((m) => [m, { feita: null, levada: null, recebida: null, armazem: null }]));
 const cumprida = (m) => { const p = provas[m]; return p.feita !== null && p.levada !== null && p.recebida !== null && (!FINAIS.has(m) || p.armazem !== null); };
 const comeco = estadoNovo({ modo: 'livre' });
 let s = comeco;
 const entradas = []; const recusas = {};
 {
-  const lembra = lembrancaNova(); const viagens = new Map(); const colhendo = new Map(); const fez = new Map(); const vagas = new Map();
+  const lembra = lembrancaNova(); const guardadas = new Set(); const encomendadas = new Set(); let ferro = 0; const viagens = new Map(); const colhendo = new Map(); const fez = new Map(); const vagas = new Map();
   while (s.tick < TETO && !MERCADORIAS.every(cumprida)) {
-    const ordens = ordensDaVila(s, gameData, PLANO, lembra).map((c) => ({ ...c, lado: 0 }));
+    const plano = { ...PLANO, obras: PLANO.obras.filter((t) => (ESPERA[t] ?? []).every((m) => guardadas.has(m))) };
+    const ordens = ordensDaVila(s, gameData, plano, lembra).map((c) => ({ ...c, lado: 0 }));
+    for (const id of s.predios.ordem) {
+      const p = s.predios.porId[id]; const cota = ENCOMENDAS[p.tipo];
+      if (p.estado !== 'completo') continue;
+      if (cota !== undefined && !encomendadas.has(id)) { encomendadas.add(id); ordens.push({ type: 'SetProductionQuota', predio: id, cota, lado: 0 }); }
+      if (p.tipo === 'iron_smithy' && ferro >= FERRO && !encomendadas.has(id)) { encomendadas.add(id); ordens.push({ type: 'SetBuildingPaused', predio: id, pausado: true, lado: 0 }); }
+    }
     const antes = s;
     s = step(s, ordens, gameData);
     if (ordens.length > 0) entradas.push({ tick: s.tick, comandos: ordens });
@@ -76,6 +95,7 @@ const entradas = []; const recusas = {};
     for (const e of s.events) {
       if (e.type === 'command-rejected') { const k = `${e.command}:${e.motivo}`; recusas[k] = (recusas[k] ?? 0) + 1; }
       if (e.type === 'goods-produced') {
+        if (e.mercadoria === 'iron') ferro += e.quantidade;
         const p = s.predios.porId[e.predio]; const c = p.ocupante === null ? undefined : colhendo.get(p.ocupante);
         const naRoca = c !== undefined && s.tick - c.ate < 600 && c.ate - c.de >= 8;
         fez.set(`${e.predio}:${e.mercadoria}`, naRoca ? { tick: Math.round((c.de + c.ate) / 2), quem: p.ocupante, predio: e.predio, gx: c.gx, gy: c.gy, saiu: s.tick } : { tick: s.tick - 12, quem: null, predio: e.predio, gx: p.gx + 1, gy: p.gy + 1, saiu: s.tick });
@@ -85,19 +105,18 @@ const entradas = []; const recusas = {};
       if (v === undefined) continue;
       viagens.delete(v.serf);
       const m = v.mercadoria; const prova = provas[m]; const origem = s.predios.porId[v.origem]; const destino = s.predios.porId[v.destino];
-      if (origem === undefined || destino === undefined || !quemFaz(m).includes(origem.tipo) || s.tick - v.saiu < 24) continue;
-      const feita = fez.get(`${v.origem}:${m}`);
-      if (feita === undefined || feita.saiu > v.saiu) continue;
+      if (origem === undefined || destino === undefined) continue;
+      if (destino.tipo === 'storehouse') guardadas.add(m);
       const casa = { predio: v.destino, tipo: destino.tipo };
+      if (prova.recebida === null && prova.levada !== null && pilhasDaCasa(destino, vagas.get(v.destino) ?? []).some((q) => q.mercadoria === m)) prova.recebida = { tick: s.tick + 1, de: origem.tipo, ...casa };
+      if (!quemFaz(m).includes(origem.tipo) || s.tick - v.saiu < 24) continue;
       if (destino.tipo === 'storehouse' && prova.armazem === null && FINAIS.has(m)) {
         const conta = (q) => { const a = q.predios.porId[v.destino].estoque; return (a.entrada[m] ?? 0) + (a.saida[m] ?? 0); };
         prova.armazem = { tick: s.tick - 6, chegou: s.tick, serf: v.serf, ...casa, antes: conta(antes), depois: conta(s) };
       }
-      if (prova.recebida !== null) continue;
-      if (!pilhasDaCasa(destino, vagas.get(v.destino) ?? []).some((q) => q.mercadoria === m)) continue;
-      Object.assign(prova, {
-        feita: { ...feita, tipo: origem.tipo }, levada: { tick: Math.round((v.saiu + s.tick) / 2), serf: v.serf, de: origem.tipo, para: destino.tipo }, recebida: { tick: s.tick + 1, ...casa },
-      });
+      const feita = fez.get(`${v.origem}:${m}`);
+      if (prova.levada !== null || feita === undefined || feita.saiu > v.saiu) continue;
+      Object.assign(prova, { feita: { ...feita, tipo: origem.tipo }, levada: { tick: Math.round((v.saiu + s.tick) / 2), serf: v.serf, de: origem.tipo, para: destino.tipo } });
     }
   }
 }
@@ -203,7 +222,7 @@ try {
   const tiras = [];
   for (const [cadeia, { elos }] of Object.entries(CADEIAS)) {
     const linhas = elos.map((m) => {
-      const celulas = ['feita', 'levada', 'recebida', 'armazem'].map((momento) => fotos.find((f) => f.mercadoria === m && f.momento === momento)).filter((f) => f !== undefined).map((f) => {
+      const celulas = fotos.filter((f) => f.mercadoria === m).sort((a, b) => a.tick - b.tick).map((f) => {
         const onde = f.momento === 'levada' || f.momento === 'armazem' ? '' : ` ${tema.predios[f.casa]?.nome ?? ''}`;
         return `<figure><img src="data:image/jpeg;base64,${readFileSync(f.arquivo).toString('base64')}"><figcaption>${DIZ[f.momento]}${onde} · passo ${f.tick}</figcaption></figure>`;
       }).join('');

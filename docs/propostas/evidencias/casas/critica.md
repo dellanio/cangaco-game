@@ -8,7 +8,7 @@ lote; o teto do aceite é 0,88. O número é o maior dos três zooms.
 
 | Par | Em comum | O que separa, sem cor nem texto |
 |---|---:|---|
-| Armazém × Casa do Coronel | 0,876 | O armazém tem **dois bicos** no telhado e o tablado de carga na frente. A do Coronel tem o topo reto, com platibanda, e o alpendre corrido. |
+| Armazém × Casa do Coronel | 0,877 | O armazém tem **dois bicos** no telhado e o tablado de carga na frente. A do Coronel tem o topo reto, com platibanda, e o alpendre corrido. |
 | Bodega × Cocheira | 0,81 | A bodega tem a **ponta avançada** à esquerda e o vão aberto à direita. A cocheira é uma barra só, com a manjedoura e o cocho soltos no sul. |
 | Cocheira × Casa do Ferro | 0,80 | A Casa do Ferro tem o **degrau alto** da forja à direita, com a chapa clara, e três couraças em fila no chão. |
 | Casa do Coronel × Igreja | 0,76 | A igreja é um **bico único** com a torre sineira à esquerda e a cruz. |
@@ -27,7 +27,7 @@ lote; o teto do aceite é 0,88. O número é o maior dos três zooms.
 | Moinho × Casa do Gibão | 0,70 | Bico alto e estreito com roda contra bico largo e baixo com os couros. |
 | Moinho × Padaria | abaixo de 0,70 | Bico, roda e puxado de um lado; topo reto, chaminé e forno redondo do outro. |
 
-O par mais apertado, Armazém × Casa do Coronel, fica a 0,004 do teto. A 22 px os dois bicos do armazém ainda aparecem inteiros no contorno, e é
+O par mais apertado, Armazém × Casa do Coronel, fica a 0,003 do teto. A 22 px os dois bicos do armazém ainda aparecem inteiros no contorno, e é
 esse o sinal que decide; a cor (platibanda azul) só confirma.
 
 ## Defeitos achados nas pranchas, e o que se fez
@@ -35,6 +35,7 @@ esse o sinal que decide; a cor (platibanda azul) só confirma.
 1. **Piso da Feira e água do Açude cobertos de terra.** O retalho do relevo ia para o lugar errado da textura (o Three conta de quatro em quatro). Corrigido em
    `materia/retalho.ts`, com teste e leitura de volta da placa.
 2. **Fogo que era só fumaça; depois, labareda na ponta do mastro e em cima da água.** A chama nasce agora em três lugares do telhado, tirados do modelo.
+   Na mina de ferro, dois focos caíam no trilho, rente ao chão, a menos de um palmo um do outro: abaixo de 0,25 de altura já não nasce fogo.
 3. **Ruína como borrão preto.** Cinza e carvão no chão, brasa na beira enquanto cai, entulho claro por cima.
 4. **Facão e Peixeira pretos, os dois gibões iguais.** Lâmina clara e deitada; o gibão reforçado é escuro, com ombreiras de aço e tiras em X.
 5. **Nomes cortados no painel** ("Couro" e "Couro cru" viravam a mesma palavra). Ícone do modelo e nome inteiro.

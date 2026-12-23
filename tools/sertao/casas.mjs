@@ -2,7 +2,8 @@
 //   trinta       as 30 casas prontas, em contorno preto e na luz do jogo, na chuva e na seca, em tres zooms;
 //   estados      as 30 em cada um dos sete estados; a ruina vem da regra (a ordem de demolir), e nao de um estado montado;
 //   mercadorias  cada mercadoria na mao, na pilha e no icone, e o painel do armazem com as 28.
-//   node tools/trava-de-testes.js node tools/sertao/casas.mjs [--so trinta|estados|mercadorias] [--saida docs/propostas/evidencias/casas] [--placa rtx]
+//   chao         K-TELA-CHAO-NA-PLACA: a feira e o acude na mesma camera, com a conta antiga do retalho reposta na pagina e com a de agora.
+//   node tools/trava-de-testes.js node tools/sertao/casas.mjs [--so trinta|estados|mercadorias|chao] [--saida docs/propostas/evidencias/casas] [--placa rtx]
 // Precisa do build (`npm run build:sertao`).
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
@@ -52,7 +53,7 @@ try {
   const placa = await lerPlaca(aba);
 
   /** So estas casas e esta gente em cena, sem rua, sem roca e sem nevoa. */
-  const montar = (predios, unidades = []) => aba.evaluate(({ casas, gente }) => {
+  const montar = (predios, unidades = [], pagina = aba) => pagina.evaluate(({ casas, gente }) => {
     const j = window.__sertao; const { grupos: _g, descoberto: _d, projeteis: _p, ...s } = j.estado();
     j.substituir({
       ...s, estradas: {}, estradasPlanejadas: {}, camposPlanejados: {}, recursos: {},
@@ -187,6 +188,28 @@ try {
     afirmar(painel.recebe.length === 28 && ruins.length === 0, `painel do armazem: ${ruins.length} mercadorias sem icone ou com o nome cortado${ruins.length > 0 ? ` (${ruins.map((l) => l.m).join()})` : ''}`);
     afirmar(painel.linhas.every((l) => l.dentro), `painel do armazem: ${painel.linhas.filter((l) => !l.dentro).length} linhas cortadas`);
     fotos.push(await fotografar(aba, path.join(pasta, 'mercadorias-painel.jpg'), { clip: painel.clip, onde: 'painel do armazem' }));
+  }
+
+  if (so === null || so === 'chao') {
+    // o Three conta o retalho de quatro em quatro numeros, e as alturas tem dois por ponto: dividir por dois refaz a conta de antes
+    for (const [nome, antiga] of [['chao-antes', true], ['chao-depois', false]]) {
+      const outra = await jogo.abrir('?recorte&pausado&semente=1');
+      await sossegar(outra);
+      await outra.evaluate((velha) => {
+        const { mundo } = window.__sertao.palco; mundo.fixarClima(0);
+        const alturas = mundo.chaoPintado()[1]; const certo = alturas.addUpdateRange.bind(alturas);
+        if (velha) alturas.addUpdateRange = (de, n) => { certo(de / 2, n / 2); };
+        for (const id of ['barra-rapida', 'relogio-do-sol', 'dica']) { const no = document.getElementById(id); if (no !== null) no.style.visibility = 'hidden'; }
+      }, antiga);
+      await montar(['marketplace', 'reservoir'].map((t, i) => pronta(t, i)), [], outra);
+      await olhar(outra, { gx: CANTO.gx + 4.5, gy: CANTO.gy + 1, px: 80 });
+      await outra.waitForTimeout(500);
+      const meio = await outra.evaluate(() => { const r = document.querySelector('#jogo canvas').getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; });
+      fotos.push(await fotografar(outra, path.join(pasta, `${nome}.jpg`), { clip: { x: Math.round(meio.x - 480), y: Math.round(meio.y - 210), width: 960, height: 420 }, estado: antiga ? 'conta antiga' : 'conta de agora' }));
+      const errados = await outra.evaluate(() => window.__sertao.palco.chaoErradoNaPlaca());
+      afirmar(antiga ? errados[1] > 0 : errados.every((n) => n === 0), `${nome}: pontos da placa diferentes dos nossos: ${errados.join(' e ')}`);
+      await outra.close();
+    }
   }
 
   afirmar(jogo.erros.length === 0, `erros do navegador: ${jogo.erros.slice(0, 3).join(' | ') || 'nenhum'}`);
