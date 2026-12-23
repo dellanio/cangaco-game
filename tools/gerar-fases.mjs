@@ -347,9 +347,9 @@ const FASES = [
       const inimigo = [predio(p, 'barracks', 56, 56), predio(p, 'watchtower', 62, 58), predio(p, 'barracks', 68, 66), predio(p, 'watchtower', 74, 68)];
       return {
         lados: [
-          { lado: 0, nome: BANDO_DO_JOGADOR, estoque: { gold: 20, timber: 50, stone: 50, loaves: 15, sausages: 13 }, predios: jogador,
+          { lado: 0, nome: BANDO_DO_JOGADOR, estoque: { gold: 28, timber: 50, stone: 50, loaves: 15, sausages: 13 }, predios: jogador,
             unidades: [tropa(p, 'serf', 6, 8, 68), tropa(p, 'laborer', 3, 14, 68), tropa(p, 'militia', 10, 24, 70), tropa(p, 'axe_fighter', 4, 30, 70), tropa(p, 'bowman', 4, 36, 70)] },
-          { lado: 1, nome: BANDO_INIMIGO, estoque: {}, predios: inimigo, unidades: [tropa(p, 'militia', 16, 64, 72), tropa(p, 'bowman', 8, 60, 66), tropa(p, 'axe_fighter', 6, 70, 72)] },
+          { lado: 1, nome: BANDO_INIMIGO, estoque: {}, predios: inimigo, unidades: [tropa(p, 'militia', 14, 64, 72), tropa(p, 'bowman', 7, 60, 66), tropa(p, 'axe_fighter', 5, 70, 72)] },
         ],
       };
     },
@@ -475,9 +475,9 @@ const FASES = [
       const inimigo = [predio(p, 'metallurgists', 114, 52), predio(p, 'storehouse', 114, 62), predio(p, 'barracks', 112, 72)];
       return {
         lados: [
-          { lado: 0, nome: BANDO_DO_JOGADOR, estoque: { gold: 30, timber: 40, stone: 35, loaves: 20, sausages: 20 }, predios: jogador,
+          { lado: 0, nome: BANDO_DO_JOGADOR, estoque: { gold: 36, timber: 60, stone: 50, loaves: 20, sausages: 20 }, predios: jogador,
             unidades: [tropa(p, 'serf', 8, 14, 80), tropa(p, 'laborer', 3, 20, 80), tropa(p, 'militia', 12, 30, 84), tropa(p, 'axe_fighter', 6, 36, 84), tropa(p, 'bowman', 6, 42, 84), tropa(p, 'lance_carrier', 4, 48, 84)] },
-          { lado: 1, nome: BANDO_INIMIGO, estoque: {}, predios: inimigo, unidades: [tropa(p, 'sword_fighter', 8, 108, 62), tropa(p, 'crossbowman', 6, 118, 70), tropa(p, 'militia', 10, 106, 54), tropa(p, 'axe_fighter', 4, 110, 76)] },
+          { lado: 1, nome: BANDO_INIMIGO, estoque: {}, predios: inimigo, unidades: [tropa(p, 'sword_fighter', 7, 108, 62), tropa(p, 'crossbowman', 4, 118, 70), tropa(p, 'militia', 8, 106, 54), tropa(p, 'axe_fighter', 3, 110, 76)] },
         ],
       };
     },
