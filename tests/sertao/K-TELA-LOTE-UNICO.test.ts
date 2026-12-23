@@ -11,7 +11,7 @@ import type { GameState } from '../../src/sim/state';
 import type { LoteUnico } from '../../src/three/sertao/materia/lote-unico';
 import type { Modelo } from '../../src/three/sertao/materia/glb';
 import { Retalhos } from '../../src/three/sertao/materia/retalho';
-import { criarRecorte } from '../../src/three/sertao/recorte';
+import { criarRecorte, naVila } from '../../src/three/sertao/recorte';
 import { DEGRAUS, nivelDeDetalhe } from '../../src/three/sertao/nucleo/detalhe';
 import { abrirTela, acervoDoDisco } from './apoio';
 import type { Tela } from './apoio';
@@ -39,7 +39,9 @@ const familias = (): { readonly nome: string; readonly modelos: readonly Modelo[
     { nome: 'gente', modelos: [...a.gente.values()] }, { nome: 'cargas', modelos: [...a.mercadorias.values()] },
   ];
 };
-const naTela = (px: number): Tela => { const t = abrirTela(0, 36.5, 36.5, px); t.passo(cena); t.quadro(); return t; };
+/** A vista acompanha a vila: com numero fixo, a passada do mundo deslocado olharia para o mato vazio. */
+const centro = naVila(36.5, 36.5);
+const naTela = (px: number): Tela => { const t = abrirTela(0, centro.gx, centro.gy, px); t.passo(cena); t.quadro(); return t; };
 
 describe('K-TELA-LOTE-UNICO — o que a placa le e o que as camadas pediram', () => {
   it.each([80, 44, 22])('a %i px: cada copia sai com a malha, o nivel e os numeros dela, na cor e na sombra', (px) => {
