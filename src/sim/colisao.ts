@@ -468,6 +468,9 @@ export function sistemaDoPassoComecado(antes: GameState, depois: GameState, dado
  * da unidade seguinte: senao quem vem depois ve o tile que ela soltou e larga para la, e o passo
  * restaurado no fim do tick a poe junto dele (medido no caos do F09). `antes` e a unidade antes do
  * passo da FSM.
+ *
+ * K-MOVIMENTO-PLANTA-NO-MEIO-DO-PASSO: plantaram uma casa em T no meio do passo. Ele nao tem mais como terminar, e devolve-lo desfazia
+ * a cada tick o contorno que a FSM acabou de achar: o civil parava ali para sempre. Fica valendo o caminho novo, do tile onde ele esta.
  */
 export function comPassoComecadoTerminado(state: GameState, antes: Unidade, dados: GameData): GameState {
   if (!colisaoCivilLigada(dados)) return state;
@@ -476,6 +479,7 @@ export function comPassoComecadoTerminado(state: GameState, antes: Unidade, dado
   const t = antes.fsmData.caminho?.[0];
   const progresso = antes.fsmData.progresso ?? 0;
   if (t === undefined || progresso <= 0 || mesmoTile(u, t) || !mesmoTile(u, antes) || mesmoTile(tileOcupado(u), t)) return state;
+  if (!passoAndavel(state, u, t, 'livre', dados)) return state;
   const vizinho = (a: TileDeGrid, b: TileDeGrid): boolean => Math.max(Math.abs(a.gx - b.gx), Math.abs(a.gy - b.gy)) === 1;
   const novo = u.fsmData.caminho ?? [];
   const resto = novo.length === 0 ? []
