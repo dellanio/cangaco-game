@@ -117,3 +117,13 @@ export function casa(atalho: AtalhoDeTeclado, evento: EventoComparavel): boolean
 export function atalhoDeId(id: string): AtalhoDeTeclado | undefined {
   return ATALHOS.find((a) => a.id === id);
 }
+
+/** O que esta impresso em cada tecla no teclado de quem joga, e nao o nome que o navegador da a ela. */
+const IMPRESSO: Readonly<Record<string, string>> = { Escape: 'Esc', ' ': 'Espaço', ArrowUp: '↑', ArrowDown: '↓', ArrowLeft: '←', ArrowRight: '→' };
+
+/** As teclas de um atalho, como a ajuda as mostra: `H ou F1`. As oito da camera sao dois jogos de quatro: `↑ ↓ ← → ou W A S D`. */
+export function nomeDasTeclas(teclas: readonly string[]): string {
+  const nomes = teclas.map((t) => IMPRESSO[t] ?? (t.length === 1 ? t.toUpperCase() : t));
+  if (teclas.length < 8) return nomes.join(' ou ');
+  return `${nomes.slice(0, 4).join(' ')} ou ${nomes.slice(4).join(' ')}`;
+}

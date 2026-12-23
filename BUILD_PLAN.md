@@ -11694,6 +11694,7 @@ não prova a meta de batalha.
 2. Só com o teclado se chega a cada botão dessas telas, o foco aparece, `Enter` aciona e `Esc` fecha o que está por cima.
 3. Painel fechado não intercepta clique no mapa. Clique, arrasto e roda sobre painel aberto não viram ordem, seleção nem zoom no chão atrás dele.
 4. O minimapa leva a câmera ao ponto, e o jogador volta de onde saiu. Os cliques de painel acontecem com o jogo andando e o botão apertado por 150 ms.
+5. A ajuda chama cada tecla pelo que está impresso nela (`↑ ↓ ← → ou W A S D`, `Espaço`), nunca pelo nome que o navegador lhe dá.
 
 #### K-TELA-AUDIO-DA-PARTIDA — o som na hora certa, uma vez só
 **Aceite:**
