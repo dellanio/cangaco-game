@@ -11664,6 +11664,8 @@ pela prancha, e a tela passa a contar a luta inteira: preparação, disparo, voo
 4. **Vida.** O anel da tropa escolhida se abre conforme a vida perdida. Quem levou golpe há pouco mostra o anel dele, amigo ou inimigo à vista, por dois segundos.
 5. **Conversão.** A reza mostra um anel que se fecha sobre o alvo, e a conversão, um clarão e a cor nova. **Investida:** poeira na carreira, em toda distância. **Fome:** a placa que já existe.
 6. Nada disso depende só da cor: mira, seta, anel aberto, hachura e placa têm forma própria, conferida em cinza.
+7. **Destino (somado em 23/12, depois de abrir as fotos da batalha).** O bando escolhido que marcha mostra no chão o lugar do líder e a seta da frente enquanto a ordem dura, em toda distância. Parado, sem a tropa na
+   mão ou com ordem de ataque, a marca some. Um teste confere o começo, o meio e a chegada pela regra (`grupo.ordem`, `lugar` e `direcao`); a batalha confere a marca nas seis fotos da aproximação.
 
 #### K-TELA-PERFIL-ALTO-E-LEVE — a mesma informação com menos enfeite
 **Aceite (escrito antes do código):**
@@ -11686,3 +11688,9 @@ pela prancha, e a tela passa a contar a luta inteira: preparação, disparo, voo
    diz onde cada um está na imagem.
 2. O mesmo momento em cinza ainda separa os dois lados, pelo chapéu, pela bandeira ou pelo pano.
 3. Dois clientes jogam uma sala no 3D novo: comandos dos dois lados, luta, e o mesmo hash nos mesmos passos. Cada página mostra a própria vila, os próprios avisos e o próprio fim.
+
+#### K-TELA-MINIMAPA-SEM-ZONA-MORTA — o clique no minimapa vale nele todo
+Achado pelo roteiro dos dois clientes: a 2× ou 3× e durante a paz, o carimbo da velocidade e o contador ficam por cima do meio do minimapa e engolem o clique. Vale nas três páginas.
+**Aceite (escrito antes do código):**
+1. O carimbo e o contador deixam o clique passar para o mapa. Um teste confere a regra de estilo das duas classes que a tela usa.
+2. No roteiro dos dois clientes, a 3× e em paz, o clique no meio do minimapa leva a câmera à célula clicada.
