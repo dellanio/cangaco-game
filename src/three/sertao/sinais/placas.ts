@@ -16,7 +16,8 @@ import type { CamadaDePredios } from '../predios/camada';
 const CELULA = 96;
 const COLUNAS = 8;
 const TETO = 256;
-/** Passos parado antes de a placa subir: a espera curta entre duas entregas nao pisca. */
+/** Passos com o ciclo no mesmo ponto antes de a placa subir: a espera curta entre duas entregas nao pisca. Conta desde que o
+ *  ciclo parou, e nao desde a ultima troca de motivo: quem ja esperava gente e agora espera tora continua parado. */
 const PACIENCIA = 25;
 
 export type Placa = string;
@@ -123,7 +124,7 @@ export function criarPlacas(cena: Scene, a: Ambiente, fracao: IUniform<number>, 
   cena.add(malha);
   const altos = new Map<string, number>();
   for (const [id, modelo] of acervo.predios) { modelo.niveis[0]!.computeBoundingBox(); altos.set(id, Math.min(2.1, modelo.niveis[0]!.boundingBox!.max.y)); }
-  const espera = new Map<string, number>();
+  const espera = new Map<string, { progresso: number; ha: number }>();
   const noAlto = new Map<string, Placa>();
   let famintos: string[] = [];
   let ladoLocal = 0;
@@ -132,11 +133,14 @@ export function criarPlacas(cena: Scene, a: Ambiente, fracao: IUniform<number>, 
     sincronizar(estado, lado) {
       ladoLocal = lado;
       noAlto.clear();
+      for (const id of espera.keys()) if (!predios.naTela.has(id)) espera.delete(id);
       for (const v of predios.naTela.values()) {
         const placa = v.lado === lado ? placaDaCausa(v.causa, v.falta, v.cheia) : null;
-        const n = placa === null ? 0 : (espera.get(v.id) ?? 0) + 1;
-        espera.set(v.id, n);
-        if (placa !== null && (n > PACIENCIA || v.causa === 'pausado')) noAlto.set(v.id, placa);
+        let e = espera.get(v.id);
+        if (e === undefined) { e = { progresso: v.progresso, ha: 0 }; espera.set(v.id, e); }
+        else if (e.progresso !== v.progresso || v.obra < 1) { e.progresso = v.progresso; e.ha = 0; }
+        else e.ha += 1;
+        if (placa !== null && (e.ha >= PACIENCIA || v.causa === 'pausado')) noAlto.set(v.id, placa);
       }
       famintos = [];
       for (const c of gente.vivos.values()) { const u = c.lado === lado ? estado.unidades.porId[c.id] : undefined; if (u !== undefined && emAlertaDeFome(u)) famintos.push(c.id); }

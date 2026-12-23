@@ -21,7 +21,8 @@ const ALTO_TIPICO = 2.6;
 export interface PredioNaTela {
   readonly id: string; readonly tipo: string; readonly lado: number;
   readonly cx: number; readonly cz: number; readonly lote: LoteAplainado;
-  obra: number; dano: number; anda: boolean; giro: number;
+  /** `progresso` e o ponto do ciclo, em passos da simulacao. */
+  obra: number; dano: number; anda: boolean; progresso: number; giro: number;
   /** O que falta, para o sinal sobre a casa. */
   causa: string | null; falta: string | null; cheia: string | null;
 }
@@ -59,13 +60,13 @@ export function criarCamadaDePredios(cena: Scene, a: Ambiente, acervo: Acervo, a
         if (v === undefined || v.tipo !== p.tipo || v.lado !== p.lado) {
           const c = caixaDoPredio(p, gameData);
           if (c === null) continue;
-          v = { id, tipo: p.tipo, lado: p.lado, cx: (c.x0 + c.x1) / 2, cz: (c.y0 + c.y1) / 2, lote: { x0: c.x0, z0: c.y0, x1: c.x1, z1: c.y1 }, obra: 0, dano: 0, anda: false, giro: (id.length * 0.13) % 1, causa: null, falta: null, cheia: null };
+          v = { id, tipo: p.tipo, lado: p.lado, cx: (c.x0 + c.x1) / 2, cz: (c.y0 + c.y1) / 2, lote: { x0: c.x0, z0: c.y0, x1: c.x1, z1: c.y1 }, obra: 0, dano: 0, anda: false, progresso: 0, giro: (id.length * 0.13) % 1, causa: null, falta: null, cheia: null };
           naTela.set(id, v);
         }
         v.obra = progressoDaObra(p);
         v.dano = danoDoPredio(p);
         const o = oficioDoPredio(estado, p);
-        v.anda = o.anda; v.causa = o.causa; v.falta = o.falta; v.cheia = o.cheia;
+        v.anda = o.anda; v.progresso = o.progresso; v.causa = o.causa; v.falta = o.falta; v.cheia = o.cheia;
         (p.estado === 'completo' ? prontos : obras).push(v.lote);
         if (!lotes.has(p.tipo)) semModelo.add(p.tipo);
       }

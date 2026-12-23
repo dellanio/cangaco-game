@@ -20,6 +20,9 @@ export interface Contato {
   descartar(): void;
 }
 
+/** O quanto a pata mais ao sul passa do centro: o corpo do cavalo e comprido, entao depende de para onde ele olha. */
+const recuoDoCavalo = (giro: number): number => 0.18 + 0.30 * Math.abs(Math.cos(giro));
+
 export function criarContato(cena: Scene, a: Ambiente, fracao: IUniform<number>): Contato {
   const paradas = new Marcas(cena, a, fracao, 4000, 1, 1, false);
   const vivas = new Marcas(cena, a, fracao, 1800, 1, 2, false);
@@ -46,8 +49,8 @@ export function criarContato(cena: Scene, a: Ambiente, fracao: IUniform<number>)
         vivas.por(MARCA.mancha, c.x0, c.z0, c.x1, c.z1, m ? 0.12 : 0.07, m ? 0.40 : 0.06, c.g1, ...ESCURO, 0.62, m ? 0.24 : 0.19);
         if (!MILITARES.has(c.tipo)) continue;
         // ao sul do pe, sem girar com o corpo: a forma se le sempre do mesmo jeito
-        const s = m ? 0.48 : 0.17; const cor = corDoBando(c.lado);
-        vivas.por(MARCA.lado, c.x0, c.z0 + s, c.x1, c.z1 + s, m ? 0.36 : 0.27, m ? 0.19 : 0.17, 0, cor.r, cor.g, cor.b, 1, c.lado);
+        const cor = corDoBando(c.lado);
+        vivas.por(MARCA.lado, c.x0, c.z0 + (m ? recuoDoCavalo(c.g0) : 0.17), c.x1, c.z1 + (m ? recuoDoCavalo(c.g1) : 0.17), m ? 0.36 : 0.27, m ? 0.19 : 0.17, 0, cor.r, cor.g, cor.b, 1, c.lado);
       }
       for (const { corpo: c } of gente.mortos) vivas.por(MARCA.mancha, c.x1, c.z1, c.x1, c.z1, 0.12, 0.30, c.g1, ...ESCURO, 0.5 * (1 - c.afundou * 3), 0.2);
       vivas.enviar(); casas.enviar();

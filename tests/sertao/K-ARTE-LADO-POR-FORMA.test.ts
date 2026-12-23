@@ -40,6 +40,19 @@ describe('K-ARTE-RECORTE-RODADAS o lado tem forma', () => {
     expect(new Set(achados.map((r) => r.forma))).toEqual(new Set([0, 1, 2, 3]));
   });
 
+  it('o risco do cavalo encosta nas patas: longe quando ele olha para o sul, perto quando esta de perfil', () => {
+    const recuo = (direcao: number): number => {
+      const t = abrirTela(0, centro.gx, centro.gy);
+      const cavalo = { ...quem('x3', 'knight', 3, 2), direcao } as Unidade;
+      for (let i = 0; i < 6; i += 1) t.passo({ ...com(base, cavalo), tick: i });
+      t.quadro();
+      const c = t.mundo.gente.vivos.get('x3')!;
+      return riscos(t).find((r) => r.forma === 3)!.z - c.z1;
+    };
+    expect(recuo(4)).toBeGreaterThan(0.4);
+    for (const perfil of [2, 6]) expect(recuo(perfil), String(perfil)).toBeLessThan(0.25);
+  });
+
   it('quem sai da vista leva o risco junto', () => {
     const t = abrirTela(0, centro.gx, centro.gy);
     t.passo(estado); t.quadro();
