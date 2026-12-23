@@ -1,0 +1,23 @@
+{
+  "camera": {
+    "pxPorCelula": 80,
+    "centro": [
+      40.5,
+      30.5
+    ]
+  },
+  "lado": 0,
+  "semente": 1,
+  "tick": 255,
+  "hash": "560084609ad968d2",
+  "clima": "seca",
+  "resolucao": [
+    1920,
+    1080
+  ],
+  "textoVisivel": false,
+  "lido": {
+    "sacosNaSaida": 1,
+    "moinhoAnda": true
+  }
+}

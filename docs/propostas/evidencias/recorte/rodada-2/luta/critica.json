@@ -1,0 +1,173 @@
+{
+ "resumo": "Quem apanha mantém a cor do bando. Em cinza os lados continuam iguais, e isso muda a decisão: reprovada.",
+ "vistas": {
+  "seca-80px-cor.jpg": {
+   "notas": {
+    "silhueta": 7,
+    "materiais": 8,
+    "luz": 8,
+    "legibilidade": 7,
+    "assentamento": 8,
+    "identidade": 8,
+    "vida": 8
+   },
+   "sinal": "atingidos seguem azuis e vermelhos; respingo no golpe",
+   "piorDefeito": "cavaleiro de frente parece motocicleta",
+   "onde": "à direita da briga"
+  },
+  "seca-80px-cinza.jpg": {
+   "notas": {
+    "silhueta": 7,
+    "materiais": 8,
+    "luz": 8,
+    "legibilidade": 5,
+    "assentamento": 8,
+    "identidade": 8,
+    "vida": 8
+   },
+   "sinal": "facões separados do corpo",
+   "piorDefeito": "vermelho e azul têm o mesmo cinza",
+   "onde": "toda a briga, à direita"
+  },
+  "seca-44px-cor.jpg": {
+   "notas": {
+    "silhueta": 7,
+    "materiais": 8,
+    "luz": 8,
+    "legibilidade": 7,
+    "assentamento": 8,
+    "identidade": 8,
+    "vida": 8
+   },
+   "sinal": "caído de um lado só, com a cor dele",
+   "piorDefeito": "atirador e cabra quase iguais de costas",
+   "onde": "colunas a oeste"
+  },
+  "seca-44px-cinza.jpg": {
+   "notas": {
+    "silhueta": 7,
+    "materiais": 8,
+    "luz": 8,
+    "legibilidade": 5,
+    "assentamento": 8,
+    "identidade": 8,
+    "vida": 8
+   },
+   "sinal": "corpo caído reconhecível",
+   "piorDefeito": "lados iguais",
+   "onde": "toda a briga, à direita"
+  },
+  "seca-22px-cor.jpg": {
+   "notas": {
+    "silhueta": 7,
+    "materiais": 8,
+    "luz": 8,
+    "legibilidade": 7,
+    "assentamento": 8,
+    "identidade": 8,
+    "vida": 8
+   },
+   "sinal": "azul e vermelho distintos",
+   "piorDefeito": "sombra de urubu junto da briga",
+   "onde": "acima da briga"
+  },
+  "seca-22px-cinza.jpg": {
+   "notas": {
+    "silhueta": 6,
+    "materiais": 8,
+    "luz": 8,
+    "legibilidade": 4,
+    "assentamento": 8,
+    "identidade": 8,
+    "vida": 8
+   },
+   "sinal": "colunas dos atiradores",
+   "piorDefeito": "lados iguais",
+   "onde": "toda a briga, à direita"
+  },
+  "chuva-80px-cor.jpg": {
+   "notas": {
+    "silhueta": 7,
+    "materiais": 8,
+    "luz": 8,
+    "legibilidade": 7,
+    "assentamento": 8,
+    "identidade": 8,
+    "vida": 8
+   },
+   "sinal": "manchas de sombra no capim",
+   "piorDefeito": "cavaleiro de frente parece motocicleta",
+   "onde": "à direita da briga"
+  },
+  "chuva-80px-cinza.jpg": {
+   "notas": {
+    "silhueta": 7,
+    "materiais": 8,
+    "luz": 8,
+    "legibilidade": 5,
+    "assentamento": 8,
+    "identidade": 8,
+    "vida": 8
+   },
+   "sinal": "facões separados do corpo",
+   "piorDefeito": "lados iguais",
+   "onde": "toda a briga, à direita"
+  },
+  "chuva-44px-cor.jpg": {
+   "notas": {
+    "silhueta": 7,
+    "materiais": 8,
+    "luz": 8,
+    "legibilidade": 7,
+    "assentamento": 8,
+    "identidade": 8,
+    "vida": 8
+   },
+   "sinal": "azul e vermelho distintos",
+   "piorDefeito": "cavaleiro estreito de frente",
+   "onde": "à direita da briga"
+  },
+  "chuva-44px-cinza.jpg": {
+   "notas": {
+    "silhueta": 7,
+    "materiais": 8,
+    "luz": 8,
+    "legibilidade": 5,
+    "assentamento": 8,
+    "identidade": 8,
+    "vida": 8
+   },
+   "sinal": "corpo caído reconhecível",
+   "piorDefeito": "lados iguais",
+   "onde": "toda a briga, à direita"
+  },
+  "chuva-22px-cor.jpg": {
+   "notas": {
+    "silhueta": 7,
+    "materiais": 8,
+    "luz": 8,
+    "legibilidade": 7,
+    "assentamento": 8,
+    "identidade": 8,
+    "vida": 8
+   },
+   "sinal": "fila de cabras chegando",
+   "piorDefeito": "urubus escuros em volta da briga",
+   "onde": "acima e abaixo da briga"
+  },
+  "chuva-22px-cinza.jpg": {
+   "notas": {
+    "silhueta": 6,
+    "materiais": 8,
+    "luz": 8,
+    "legibilidade": 4,
+    "assentamento": 8,
+    "identidade": 8,
+    "vida": 8
+   },
+   "sinal": "colunas dos atiradores",
+   "piorDefeito": "lados iguais e urubus parecidos com gente",
+   "onde": "toda a vista"
+  }
+ }
+}

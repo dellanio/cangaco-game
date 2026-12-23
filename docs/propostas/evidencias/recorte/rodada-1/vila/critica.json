@@ -1,0 +1,173 @@
+{
+ "resumo": "Visual do piloto na vila que anda. As casas já se separam pela forma; o chão, o cavaleiro e o lado da tropa ainda não.",
+ "vistas": {
+  "seca-80px-cor.jpg": {
+   "notas": {
+    "silhueta": 7,
+    "materiais": 8,
+    "luz": 7,
+    "legibilidade": 7,
+    "assentamento": 7,
+    "identidade": 8,
+    "vida": 7
+   },
+   "sinal": "forno redondo ao lado do telhado da padaria; roda no moinho",
+   "piorDefeito": "rua é uma faixa lisa e clara, sem pó nem pisada",
+   "onde": "faixa horizontal no meio da vista"
+  },
+  "seca-80px-cinza.jpg": {
+   "notas": {
+    "silhueta": 7,
+    "materiais": 7,
+    "luz": 7,
+    "legibilidade": 6,
+    "assentamento": 7,
+    "identidade": 8,
+    "vida": 7
+   },
+   "sinal": "telhado, forno e chapéu têm tons separados",
+   "piorDefeito": "as duas fileiras têm o mesmo cinza de cima a baixo",
+   "onde": "tropa, embaixo e no centro"
+  },
+  "seca-44px-cor.jpg": {
+   "notas": {
+    "silhueta": 6,
+    "materiais": 7,
+    "luz": 7,
+    "legibilidade": 6,
+    "assentamento": 7,
+    "identidade": 8,
+    "vida": 7
+   },
+   "sinal": "fumaça sai da chaminé da padaria; sacos na porta do moinho",
+   "piorDefeito": "cavaleiro de frente é uma mancha escura estreita",
+   "onde": "à direita da tropa"
+  },
+  "seca-44px-cinza.jpg": {
+   "notas": {
+    "silhueta": 6,
+    "materiais": 7,
+    "luz": 7,
+    "legibilidade": 5,
+    "assentamento": 7,
+    "identidade": 8,
+    "vida": 7
+   },
+   "sinal": "chapéu de palha claro separa civil de militar",
+   "piorDefeito": "cavaleiro não se reconhece como cavalo",
+   "onde": "à direita da tropa"
+  },
+  "seca-22px-cor.jpg": {
+   "notas": {
+    "silhueta": 6,
+    "materiais": 7,
+    "luz": 7,
+    "legibilidade": 6,
+    "assentamento": 7,
+    "identidade": 7,
+    "vida": 6
+   },
+   "sinal": "telha, palha e obra continuam distintas",
+   "piorDefeito": "roça vazia aparece como retângulo marrom",
+   "onde": "abaixo da ponta oeste da rua"
+  },
+  "seca-22px-cinza.jpg": {
+   "notas": {
+    "silhueta": 5,
+    "materiais": 7,
+    "luz": 7,
+    "legibilidade": 5,
+    "assentamento": 7,
+    "identidade": 7,
+    "vida": 6
+   },
+   "sinal": "rua clara liga as casas",
+   "piorDefeito": "cavaleiro e soldado só diferem no tamanho",
+   "onde": "embaixo, à direita"
+  },
+  "chuva-80px-cor.jpg": {
+   "notas": {
+    "silhueta": 7,
+    "materiais": 6,
+    "luz": 7,
+    "legibilidade": 7,
+    "assentamento": 7,
+    "identidade": 7,
+    "vida": 7
+   },
+   "sinal": "capim cobre a terra e a rua some menos",
+   "piorDefeito": "capim é um tapete de um tom só",
+   "onde": "metade de baixo da vista"
+  },
+  "chuva-80px-cinza.jpg": {
+   "notas": {
+    "silhueta": 7,
+    "materiais": 6,
+    "luz": 7,
+    "legibilidade": 6,
+    "assentamento": 7,
+    "identidade": 7,
+    "vida": 7
+   },
+   "sinal": "casas saem do capim pelo contraste do telhado",
+   "piorDefeito": "fileiras presas no tom do capim",
+   "onde": "tropa, embaixo e no centro"
+  },
+  "chuva-44px-cor.jpg": {
+   "notas": {
+    "silhueta": 6,
+    "materiais": 6,
+    "luz": 7,
+    "legibilidade": 6,
+    "assentamento": 6,
+    "identidade": 7,
+    "vida": 7
+   },
+   "sinal": "açude e lajedo situam a vila",
+   "piorDefeito": "água borrada, com mancha escura e beira marrom mole",
+   "onde": "açude, no alto"
+  },
+  "chuva-44px-cinza.jpg": {
+   "notas": {
+    "silhueta": 6,
+    "materiais": 6,
+    "luz": 7,
+    "legibilidade": 5,
+    "assentamento": 6,
+    "identidade": 7,
+    "vida": 7
+   },
+   "sinal": "obra em esqueleto se distingue das casas prontas",
+   "piorDefeito": "retângulo de barro com quina de célula",
+   "onde": "abaixo da rua, a oeste"
+  },
+  "chuva-22px-cor.jpg": {
+   "notas": {
+    "silhueta": 6,
+    "materiais": 6,
+    "luz": 7,
+    "legibilidade": 6,
+    "assentamento": 6,
+    "identidade": 7,
+    "vida": 6
+   },
+   "sinal": "pontos claros dos chapéus marcam os carregadores na rua",
+   "piorDefeito": "barro retangular chama mais que a tropa",
+   "onde": "abaixo da rua, a oeste"
+  },
+  "chuva-22px-cinza.jpg": {
+   "notas": {
+    "silhueta": 5,
+    "materiais": 6,
+    "luz": 7,
+    "legibilidade": 5,
+    "assentamento": 6,
+    "identidade": 7,
+    "vida": 6
+   },
+   "sinal": "casas ainda separadas umas das outras",
+   "piorDefeito": "cavaleiro vira um traço preto",
+   "onde": "embaixo, à direita"
+  }
+ }
+}

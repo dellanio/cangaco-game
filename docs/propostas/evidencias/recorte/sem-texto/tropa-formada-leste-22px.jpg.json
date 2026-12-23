@@ -1,0 +1,125 @@
+{
+  "camera": {
+    "pxPorCelula": 22,
+    "centro": [
+      47.5,
+      41.5
+    ]
+  },
+  "lado": 0,
+  "semente": 1,
+  "tick": 907,
+  "hash": "94206fd90b085f9b",
+  "clima": "seca",
+  "resolucao": [
+    1920,
+    1080
+  ],
+  "textoVisivel": false,
+  "lido": [
+    {
+      "id": "u24",
+      "tipo": "militia",
+      "fsm": "ocioso",
+      "anda": false,
+      "rumo": 2,
+      "tela": 2
+    },
+    {
+      "id": "u25",
+      "tipo": "bowman",
+      "fsm": "ocioso",
+      "anda": false,
+      "rumo": 2,
+      "tela": 2
+    },
+    {
+      "id": "u26",
+      "tipo": "militia",
+      "fsm": "ocioso",
+      "anda": false,
+      "rumo": 2,
+      "tela": 2
+    },
+    {
+      "id": "u27",
+      "tipo": "bowman",
+      "fsm": "ocioso",
+      "anda": false,
+      "rumo": 2,
+      "tela": 2
+    },
+    {
+      "id": "u28",
+      "tipo": "militia",
+      "fsm": "ocioso",
+      "anda": false,
+      "rumo": 2,
+      "tela": 2
+    },
+    {
+      "id": "u29",
+      "tipo": "bowman",
+      "fsm": "ocioso",
+      "anda": false,
+      "rumo": 2,
+      "tela": 2
+    },
+    {
+      "id": "u30",
+      "tipo": "militia",
+      "fsm": "ocioso",
+      "anda": false,
+      "rumo": 2,
+      "tela": 2
+    },
+    {
+      "id": "u31",
+      "tipo": "bowman",
+      "fsm": "ocioso",
+      "anda": false,
+      "rumo": 2,
+      "tela": 2
+    },
+    {
+      "id": "u32",
+      "tipo": "militia",
+      "fsm": "ocioso",
+      "anda": false,
+      "rumo": 2,
+      "tela": 2
+    },
+    {
+      "id": "u33",
+      "tipo": "bowman",
+      "fsm": "ocioso",
+      "anda": false,
+      "rumo": 2,
+      "tela": 2
+    },
+    {
+      "id": "u34",
+      "tipo": "militia",
+      "fsm": "ocioso",
+      "anda": false,
+      "rumo": 2,
+      "tela": 2
+    },
+    {
+      "id": "u35",
+      "tipo": "bowman",
+      "fsm": "ocioso",
+      "anda": false,
+      "rumo": 2,
+      "tela": 2
+    },
+    {
+      "id": "u36",
+      "tipo": "knight",
+      "fsm": "ocioso",
+      "anda": false,
+      "rumo": 2,
+      "tela": 2
+    }
+  ]
+}

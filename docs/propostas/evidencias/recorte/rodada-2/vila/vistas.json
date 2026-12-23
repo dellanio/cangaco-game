@@ -1,0 +1,149 @@
+{
+  "commit": "9b9c3bd80c1690c076ee8e10db24a73bcc208c9f",
+  "arvoreLimpa": true,
+  "navegador": "153.0.8010.12",
+  "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "janela": [
+    1920,
+    1080
+  ],
+  "situacao": "vila",
+  "semente": 1,
+  "cena": {
+    "tick": 250,
+    "hash": "1954f67f230c4c65",
+    "lado": 0,
+    "mapa": {
+      "id": "sertao-128",
+      "hash": "265c573b"
+    }
+  },
+  "custo": {
+    "segundos": 8.01,
+    "quadros": 480,
+    "cpuP50": 1,
+    "cpuP95": 1.4,
+    "chamadas": 63,
+    "triangulos": 129449,
+    "texturas": 11,
+    "geometrias": 80,
+    "fps": 59.9
+  },
+  "filme": {
+    "arquivo": "filme.webm",
+    "escolhidos": 13,
+    "velocidade": 1
+  },
+  "vistas": [
+    {
+      "arquivo": "seca-80px-cor.jpg",
+      "clima": "seca",
+      "leitura": "cor",
+      "pxPorCelula": 80,
+      "chamadas": 61,
+      "triangulos": 151715,
+      "sha256": "907383dcf2f8efa7651d9cb55c624d52ea6bddbdf60c717d852ae3278b84fc43"
+    },
+    {
+      "arquivo": "seca-80px-cinza.jpg",
+      "clima": "seca",
+      "leitura": "cinza",
+      "pxPorCelula": 80,
+      "chamadas": 61,
+      "triangulos": 151715,
+      "sha256": "506585eb5a376279430aa2521a642f8dea1f864abec3cc7c254e69e91ea64436"
+    },
+    {
+      "arquivo": "seca-44px-cor.jpg",
+      "clima": "seca",
+      "leitura": "cor",
+      "pxPorCelula": 44,
+      "chamadas": 61,
+      "triangulos": 129983,
+      "sha256": "13bd49fe522873189ddf11446c3876f6b3a811c4f25e724fcc4106bb48564f4e"
+    },
+    {
+      "arquivo": "seca-44px-cinza.jpg",
+      "clima": "seca",
+      "leitura": "cinza",
+      "pxPorCelula": 44,
+      "chamadas": 61,
+      "triangulos": 129983,
+      "sha256": "3603577b4d8502c8ada9d3f0dfcb0cff88924ae94990175ff56071f25521396d"
+    },
+    {
+      "arquivo": "seca-22px-cor.jpg",
+      "clima": "seca",
+      "leitura": "cor",
+      "pxPorCelula": 22,
+      "chamadas": 62,
+      "triangulos": 129814,
+      "sha256": "5b99033d481a2d5f3b50245664efbcecac0c752fa65d1bdad61c54ac5669bc46"
+    },
+    {
+      "arquivo": "seca-22px-cinza.jpg",
+      "clima": "seca",
+      "leitura": "cinza",
+      "pxPorCelula": 22,
+      "chamadas": 62,
+      "triangulos": 129814,
+      "sha256": "eed71a442da22960da8cb625761876da86b5f5bf4c0bf366523a2cf0bf9908f0"
+    },
+    {
+      "arquivo": "chuva-80px-cor.jpg",
+      "clima": "chuva",
+      "leitura": "cor",
+      "pxPorCelula": 80,
+      "chamadas": 61,
+      "triangulos": 151715,
+      "sha256": "7484a5154bcae5936e4d0245ae63b440908c1bcc699a349d15023735d58dca5b"
+    },
+    {
+      "arquivo": "chuva-80px-cinza.jpg",
+      "clima": "chuva",
+      "leitura": "cinza",
+      "pxPorCelula": 80,
+      "chamadas": 61,
+      "triangulos": 151715,
+      "sha256": "1a2018993a8836fcbb492bd451a9bcedcfcf5c917fc6065c275caf4e04a8fc00"
+    },
+    {
+      "arquivo": "chuva-44px-cor.jpg",
+      "clima": "chuva",
+      "leitura": "cor",
+      "pxPorCelula": 44,
+      "chamadas": 61,
+      "triangulos": 129983,
+      "sha256": "94d2bfa0ded804ac1a94634a4deab3a771e24971b5971081baf0c2d9c28f9e42"
+    },
+    {
+      "arquivo": "chuva-44px-cinza.jpg",
+      "clima": "chuva",
+      "leitura": "cinza",
+      "pxPorCelula": 44,
+      "chamadas": 61,
+      "triangulos": 129983,
+      "sha256": "60d3f47bab32a797fd4e619dc9cf7e061d3c8e14e07fc50deb7373e667867447"
+    },
+    {
+      "arquivo": "chuva-22px-cor.jpg",
+      "clima": "chuva",
+      "leitura": "cor",
+      "pxPorCelula": 22,
+      "chamadas": 62,
+      "triangulos": 129814,
+      "sha256": "59ae0c84d3d981460692f3c590a5b568171f90bdee9a9775f97446995de8a187"
+    },
+    {
+      "arquivo": "chuva-22px-cinza.jpg",
+      "clima": "chuva",
+      "leitura": "cinza",
+      "pxPorCelula": 22,
+      "chamadas": 62,
+      "triangulos": 129814,
+      "sha256": "f70205e4f7b6bc35bf6059d2326eb9781b4dcc0747f6dcdd1152aa4fa94d75f4"
+    }
+  ],
+  "erros": [],
+  "falhas": []
+}

@@ -1,0 +1,173 @@
+{
+ "resumo": "Chão com pó, pisada e capim em mancha, margem com junco, cavalo claro. Faltam o lado em cinza, o cavalo de frente e a quina da roça.",
+ "vistas": {
+  "seca-80px-cor.jpg": {
+   "notas": {
+    "silhueta": 7,
+    "materiais": 8,
+    "luz": 8,
+    "legibilidade": 7,
+    "assentamento": 8,
+    "identidade": 8,
+    "vida": 8
+   },
+   "sinal": "pisadas no terreiro e na rua; junco verde na margem seca",
+   "piorDefeito": "cavaleiro de frente parece motocicleta: a cabeça tapa as patas",
+   "onde": "à direita da tropa"
+  },
+  "seca-80px-cinza.jpg": {
+   "notas": {
+    "silhueta": 7,
+    "materiais": 8,
+    "luz": 8,
+    "legibilidade": 7,
+    "assentamento": 8,
+    "identidade": 8,
+    "vida": 8
+   },
+   "sinal": "a borda escura do corpo solta uma fileira da outra",
+   "piorDefeito": "cavaleiro de frente parece motocicleta",
+   "onde": "à direita da tropa"
+  },
+  "seca-44px-cor.jpg": {
+   "notas": {
+    "silhueta": 7,
+    "materiais": 8,
+    "luz": 8,
+    "legibilidade": 7,
+    "assentamento": 8,
+    "identidade": 8,
+    "vida": 8
+   },
+   "sinal": "verde só perto da água na seca",
+   "piorDefeito": "quina reta no barro da roça",
+   "onde": "abaixo da rua, a oeste"
+  },
+  "seca-44px-cinza.jpg": {
+   "notas": {
+    "silhueta": 7,
+    "materiais": 8,
+    "luz": 8,
+    "legibilidade": 7,
+    "assentamento": 8,
+    "identidade": 8,
+    "vida": 8
+   },
+   "sinal": "chapéus de palha claros na rua",
+   "piorDefeito": "cavaleiro de frente estreito e sem patas",
+   "onde": "à direita da tropa"
+  },
+  "seca-22px-cor.jpg": {
+   "notas": {
+    "silhueta": 7,
+    "materiais": 8,
+    "luz": 8,
+    "legibilidade": 7,
+    "assentamento": 8,
+    "identidade": 8,
+    "vida": 7
+   },
+   "sinal": "fumaça e carregadores visíveis de longe",
+   "piorDefeito": "urubus escuros do tamanho de um soldado",
+   "onde": "oeste e leste da vila"
+  },
+  "seca-22px-cinza.jpg": {
+   "notas": {
+    "silhueta": 7,
+    "materiais": 8,
+    "luz": 8,
+    "legibilidade": 6,
+    "assentamento": 8,
+    "identidade": 8,
+    "vida": 7
+   },
+   "sinal": "rua clara liga as casas",
+   "piorDefeito": "urubu se confunde com gente",
+   "onde": "oeste e leste da vila"
+  },
+  "chuva-80px-cor.jpg": {
+   "notas": {
+    "silhueta": 7,
+    "materiais": 8,
+    "luz": 8,
+    "legibilidade": 7,
+    "assentamento": 8,
+    "identidade": 8,
+    "vida": 8
+   },
+   "sinal": "capim com mancha de sombra",
+   "piorDefeito": "quina reta no barro da roça",
+   "onde": "abaixo da rua, a oeste"
+  },
+  "chuva-80px-cinza.jpg": {
+   "notas": {
+    "silhueta": 7,
+    "materiais": 8,
+    "luz": 8,
+    "legibilidade": 7,
+    "assentamento": 8,
+    "identidade": 8,
+    "vida": 8
+   },
+   "sinal": "fileiras separadas pela borda escura",
+   "piorDefeito": "cavaleiro de frente parece motocicleta",
+   "onde": "à direita da tropa"
+  },
+  "chuva-44px-cor.jpg": {
+   "notas": {
+    "silhueta": 7,
+    "materiais": 7,
+    "luz": 8,
+    "legibilidade": 7,
+    "assentamento": 8,
+    "identidade": 8,
+    "vida": 8
+   },
+   "sinal": "junco em volta do açude",
+   "piorDefeito": "água ainda borrada, sem sinal de vento",
+   "onde": "açude, no alto"
+  },
+  "chuva-44px-cinza.jpg": {
+   "notas": {
+    "silhueta": 7,
+    "materiais": 7,
+    "luz": 8,
+    "legibilidade": 7,
+    "assentamento": 8,
+    "identidade": 8,
+    "vida": 8
+   },
+   "sinal": "obra e casas distintas",
+   "piorDefeito": "água em cinza parece terra lisa",
+   "onde": "açude, no alto"
+  },
+  "chuva-22px-cor.jpg": {
+   "notas": {
+    "silhueta": 7,
+    "materiais": 7,
+    "luz": 8,
+    "legibilidade": 7,
+    "assentamento": 8,
+    "identidade": 8,
+    "vida": 7
+   },
+   "sinal": "telha, palha e obra distintas",
+   "piorDefeito": "retângulo de barro",
+   "onde": "abaixo da rua, a oeste"
+  },
+  "chuva-22px-cinza.jpg": {
+   "notas": {
+    "silhueta": 7,
+    "materiais": 7,
+    "luz": 8,
+    "legibilidade": 6,
+    "assentamento": 8,
+    "identidade": 8,
+    "vida": 7
+   },
+   "sinal": "rua clara liga as casas",
+   "piorDefeito": "urubu se confunde com gente",
+   "onde": "em volta da vila"
+  }
+ }
+}

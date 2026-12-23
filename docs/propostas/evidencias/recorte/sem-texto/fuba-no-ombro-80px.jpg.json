@@ -1,0 +1,24 @@
+{
+  "camera": {
+    "pxPorCelula": 80,
+    "centro": [
+      39.5,
+      33.5
+    ]
+  },
+  "lado": 0,
+  "semente": 1,
+  "tick": 306,
+  "hash": "3ed8abe783b0cdad",
+  "clima": "seca",
+  "resolucao": [
+    1920,
+    1080
+  ],
+  "textoVisivel": false,
+  "lido": {
+    "quem": "u17",
+    "x": 39.92857142857143,
+    "z": 34.07142857142857
+  }
+}

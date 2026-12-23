@@ -1,0 +1,125 @@
+{
+  "camera": {
+    "pxPorCelula": 80,
+    "centro": [
+      40.5,
+      40.5
+    ]
+  },
+  "lado": 0,
+  "semente": 1,
+  "tick": 720,
+  "hash": "6f479552f563fa16",
+  "clima": "seca",
+  "resolucao": [
+    1920,
+    1080
+  ],
+  "textoVisivel": false,
+  "lido": [
+    {
+      "id": "u24",
+      "tipo": "militia",
+      "fsm": "marchando",
+      "anda": false,
+      "rumo": 2,
+      "tela": 2
+    },
+    {
+      "id": "u25",
+      "tipo": "bowman",
+      "fsm": "marchando",
+      "anda": true,
+      "rumo": 1,
+      "tela": 1
+    },
+    {
+      "id": "u26",
+      "tipo": "militia",
+      "fsm": "marchando",
+      "anda": true,
+      "rumo": 1,
+      "tela": 1
+    },
+    {
+      "id": "u27",
+      "tipo": "bowman",
+      "fsm": "marchando",
+      "anda": true,
+      "rumo": 2,
+      "tela": 2
+    },
+    {
+      "id": "u28",
+      "tipo": "militia",
+      "fsm": "marchando",
+      "anda": true,
+      "rumo": 1,
+      "tela": 1
+    },
+    {
+      "id": "u29",
+      "tipo": "bowman",
+      "fsm": "marchando",
+      "anda": true,
+      "rumo": 1,
+      "tela": 1
+    },
+    {
+      "id": "u30",
+      "tipo": "militia",
+      "fsm": "marchando",
+      "anda": true,
+      "rumo": 2,
+      "tela": 2
+    },
+    {
+      "id": "u31",
+      "tipo": "bowman",
+      "fsm": "marchando",
+      "anda": true,
+      "rumo": 1,
+      "tela": 1
+    },
+    {
+      "id": "u32",
+      "tipo": "militia",
+      "fsm": "marchando",
+      "anda": true,
+      "rumo": 2,
+      "tela": 2
+    },
+    {
+      "id": "u33",
+      "tipo": "bowman",
+      "fsm": "marchando",
+      "anda": true,
+      "rumo": 3,
+      "tela": 3
+    },
+    {
+      "id": "u34",
+      "tipo": "militia",
+      "fsm": "marchando",
+      "anda": true,
+      "rumo": 2,
+      "tela": 2
+    },
+    {
+      "id": "u35",
+      "tipo": "bowman",
+      "fsm": "marchando",
+      "anda": true,
+      "rumo": 1,
+      "tela": 1
+    },
+    {
+      "id": "u36",
+      "tipo": "knight",
+      "fsm": "ocioso",
+      "anda": false,
+      "rumo": 2,
+      "tela": 2
+    }
+  ]
+}

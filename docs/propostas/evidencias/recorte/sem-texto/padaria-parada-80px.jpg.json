@@ -1,0 +1,26 @@
+{
+  "camera": {
+    "pxPorCelula": 80,
+    "centro": [
+      36.5,
+      32.5
+    ]
+  },
+  "lado": 0,
+  "semente": 1,
+  "tick": 679,
+  "hash": "a02dce1b992f3828",
+  "clima": "seca",
+  "resolucao": [
+    1920,
+    1080
+  ],
+  "textoVisivel": false,
+  "lido": {
+    "placa": "falta:flour",
+    "causa": "sem-insumo",
+    "falta": "flour",
+    "anda": false,
+    "fubaNaEntrada": 0
+  }
+}

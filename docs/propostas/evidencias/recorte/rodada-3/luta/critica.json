@@ -1,0 +1,173 @@
+{
+ "resumo": "Base redonda contra divisa em V: o lado se lê em cinza nos três zooms, sem depender da cor.",
+ "vistas": {
+  "seca-80px-cor.jpg": {
+   "notas": {
+    "silhueta": 9,
+    "materiais": 8,
+    "luz": 8,
+    "legibilidade": 9,
+    "assentamento": 8,
+    "identidade": 8,
+    "vida": 8
+   },
+   "sinal": "redonda vermelha contra divisa azul; respingo no golpe",
+   "piorDefeito": "cavaleiro cobre parte do inimigo que está ao pé dele",
+   "onde": "à direita da briga"
+  },
+  "seca-80px-cinza.jpg": {
+   "notas": {
+    "silhueta": 8,
+    "materiais": 8,
+    "luz": 8,
+    "legibilidade": 8,
+    "assentamento": 8,
+    "identidade": 8,
+    "vida": 8
+   },
+   "sinal": "divisa e aro com desenhos diferentes",
+   "piorDefeito": "aro fino no capim seco claro",
+   "onde": "cabras no meio da mancha de capim"
+  },
+  "seca-44px-cor.jpg": {
+   "notas": {
+    "silhueta": 8,
+    "materiais": 8,
+    "luz": 8,
+    "legibilidade": 9,
+    "assentamento": 8,
+    "identidade": 8,
+    "vida": 8
+   },
+   "sinal": "caído sem base: não conta mais como ameaça",
+   "piorDefeito": "atirador e cabra parecidos de costas",
+   "onde": "colunas a oeste"
+  },
+  "seca-44px-cinza.jpg": {
+   "notas": {
+    "silhueta": 8,
+    "materiais": 8,
+    "luz": 8,
+    "legibilidade": 8,
+    "assentamento": 8,
+    "identidade": 8,
+    "vida": 8
+   },
+   "sinal": "três divisas em V contra seis aros",
+   "piorDefeito": "a divisa ao pé do cavalo encosta no aro dele",
+   "onde": "à direita da briga"
+  },
+  "seca-22px-cor.jpg": {
+   "notas": {
+    "silhueta": 8,
+    "materiais": 8,
+    "luz": 8,
+    "legibilidade": 9,
+    "assentamento": 8,
+    "identidade": 8,
+    "vida": 8
+   },
+   "sinal": "os dois lados contados de relance",
+   "piorDefeito": "facão com um ou dois pixels",
+   "onde": "cabras, no centro"
+  },
+  "seca-22px-cinza.jpg": {
+   "notas": {
+    "silhueta": 8,
+    "materiais": 8,
+    "luz": 8,
+    "legibilidade": 8,
+    "assentamento": 8,
+    "identidade": 8,
+    "vida": 8
+   },
+   "sinal": "V e aro legíveis em tamanho nativo",
+   "piorDefeito": "capim seco claro disputa com o aro",
+   "onde": "abaixo da briga"
+  },
+  "chuva-80px-cor.jpg": {
+   "notas": {
+    "silhueta": 9,
+    "materiais": 8,
+    "luz": 8,
+    "legibilidade": 9,
+    "assentamento": 8,
+    "identidade": 8,
+    "vida": 8
+   },
+   "sinal": "sombra no capim deixa a tropa em evidência",
+   "piorDefeito": "moitas repetem o mesmo desenho",
+   "onde": "a vista inteira"
+  },
+  "chuva-80px-cinza.jpg": {
+   "notas": {
+    "silhueta": 8,
+    "materiais": 8,
+    "luz": 8,
+    "legibilidade": 8,
+    "assentamento": 8,
+    "identidade": 8,
+    "vida": 8
+   },
+   "sinal": "divisa e aro com desenhos diferentes",
+   "piorDefeito": "sombra do urubu passa perto da briga",
+   "onde": "no alto, à direita"
+  },
+  "chuva-44px-cor.jpg": {
+   "notas": {
+    "silhueta": 8,
+    "materiais": 8,
+    "luz": 8,
+    "legibilidade": 9,
+    "assentamento": 8,
+    "identidade": 8,
+    "vida": 8
+   },
+   "sinal": "azul em V, vermelho redondo",
+   "piorDefeito": "cavaleiro estreito de frente",
+   "onde": "à direita da briga"
+  },
+  "chuva-44px-cinza.jpg": {
+   "notas": {
+    "silhueta": 8,
+    "materiais": 8,
+    "luz": 8,
+    "legibilidade": 8,
+    "assentamento": 8,
+    "identidade": 8,
+    "vida": 8
+   },
+   "sinal": "aro claro sobre capim escuro",
+   "piorDefeito": "a divisa ao pé do cavalo encosta no aro dele",
+   "onde": "à direita da briga"
+  },
+  "chuva-22px-cor.jpg": {
+   "notas": {
+    "silhueta": 8,
+    "materiais": 8,
+    "luz": 8,
+    "legibilidade": 9,
+    "assentamento": 8,
+    "identidade": 8,
+    "vida": 8
+   },
+   "sinal": "fila que chega e briga separadas",
+   "piorDefeito": "facão com um ou dois pixels",
+   "onde": "cabras, no centro"
+  },
+  "chuva-22px-cinza.jpg": {
+   "notas": {
+    "silhueta": 8,
+    "materiais": 8,
+    "luz": 8,
+    "legibilidade": 8,
+    "assentamento": 8,
+    "identidade": 8,
+    "vida": 8
+   },
+   "sinal": "V e aro legíveis em tamanho nativo",
+   "piorDefeito": "urubu escuro perto da briga",
+   "onde": "acima da briga"
+  }
+ }
+}

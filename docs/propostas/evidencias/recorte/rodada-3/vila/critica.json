@@ -1,0 +1,173 @@
+{
+ "resumo": "A base no pé dá forma ao lado, o cavalo vira a cabeça e mostra as patas, a roça perde a quina, a água tem risco de vento. Uma primeira tentativa desta rodada apagou a rua; foi refeita antes de entrar aqui.",
+ "vistas": {
+  "seca-80px-cor.jpg": {
+   "notas": {
+    "silhueta": 9,
+    "materiais": 8,
+    "luz": 8,
+    "legibilidade": 9,
+    "assentamento": 8,
+    "identidade": 9,
+    "vida": 8
+   },
+   "sinal": "cabeça do cavalo em perfil e duas patas à mostra; pisada na rua",
+   "piorDefeito": "pisadas do terreiro têm todas o mesmo tamanho",
+   "onde": "em volta do armazém e da padaria"
+  },
+  "seca-80px-cinza.jpg": {
+   "notas": {
+    "silhueta": 8,
+    "materiais": 8,
+    "luz": 8,
+    "legibilidade": 8,
+    "assentamento": 8,
+    "identidade": 9,
+    "vida": 8
+   },
+   "sinal": "base clara no pé separa as duas fileiras",
+   "piorDefeito": "chapéu da fila de trás encosta na base da frente",
+   "onde": "tropa, embaixo e no centro"
+  },
+  "seca-44px-cor.jpg": {
+   "notas": {
+    "silhueta": 8,
+    "materiais": 8,
+    "luz": 8,
+    "legibilidade": 9,
+    "assentamento": 8,
+    "identidade": 9,
+    "vida": 8
+   },
+   "sinal": "verde só na margem; ramal do armazém visível",
+   "piorDefeito": "cavaleiro fica estreito quando está de frente",
+   "onde": "à direita da tropa"
+  },
+  "seca-44px-cinza.jpg": {
+   "notas": {
+    "silhueta": 8,
+    "materiais": 8,
+    "luz": 8,
+    "legibilidade": 8,
+    "assentamento": 8,
+    "identidade": 8,
+    "vida": 8
+   },
+   "sinal": "cabeça clara do cavalo sobre o corpo escuro",
+   "piorDefeito": "ramal do armazém é o trecho mais fraco da rua",
+   "onde": "porta do armazém"
+  },
+  "seca-22px-cor.jpg": {
+   "notas": {
+    "silhueta": 8,
+    "materiais": 8,
+    "luz": 8,
+    "legibilidade": 8,
+    "assentamento": 8,
+    "identidade": 8,
+    "vida": 8
+   },
+   "sinal": "base vermelha diz bando e lugar de cada soldado",
+   "piorDefeito": "atirador e cabra só se separam pela fileira",
+   "onde": "tropa, embaixo e no centro"
+  },
+  "seca-22px-cinza.jpg": {
+   "notas": {
+    "silhueta": 8,
+    "materiais": 8,
+    "luz": 8,
+    "legibilidade": 8,
+    "assentamento": 8,
+    "identidade": 8,
+    "vida": 8
+   },
+   "sinal": "aro claro no militar, chapéu claro no civil",
+   "piorDefeito": "risco da roça some nesta distância",
+   "onde": "abaixo da rua, a oeste"
+  },
+  "chuva-80px-cor.jpg": {
+   "notas": {
+    "silhueta": 9,
+    "materiais": 8,
+    "luz": 8,
+    "legibilidade": 9,
+    "assentamento": 8,
+    "identidade": 9,
+    "vida": 8
+   },
+   "sinal": "barro da roça entra em língua no capim",
+   "piorDefeito": "moitas repetem o mesmo desenho",
+   "onde": "metade de baixo da vista"
+  },
+  "chuva-80px-cinza.jpg": {
+   "notas": {
+    "silhueta": 8,
+    "materiais": 8,
+    "luz": 8,
+    "legibilidade": 8,
+    "assentamento": 8,
+    "identidade": 8,
+    "vida": 8
+   },
+   "sinal": "rua clara sobre o capim escuro",
+   "piorDefeito": "base do soldado quase some atrás da moita",
+   "onde": "fileira da frente, a leste"
+  },
+  "chuva-44px-cor.jpg": {
+   "notas": {
+    "silhueta": 8,
+    "materiais": 8,
+    "luz": 8,
+    "legibilidade": 9,
+    "assentamento": 8,
+    "identidade": 9,
+    "vida": 8
+   },
+   "sinal": "risco de vento na água; junco na beira",
+   "piorDefeito": "beira marrom do açude ainda larga",
+   "onde": "açude, no alto"
+  },
+  "chuva-44px-cinza.jpg": {
+   "notas": {
+    "silhueta": 8,
+    "materiais": 8,
+    "luz": 8,
+    "legibilidade": 8,
+    "assentamento": 8,
+    "identidade": 8,
+    "vida": 8
+   },
+   "sinal": "água se separa da terra pelo risco claro",
+   "piorDefeito": "névoa de lugar visto tem borda larga",
+   "onde": "leste da vila"
+  },
+  "chuva-22px-cor.jpg": {
+   "notas": {
+    "silhueta": 8,
+    "materiais": 8,
+    "luz": 8,
+    "legibilidade": 8,
+    "assentamento": 8,
+    "identidade": 8,
+    "vida": 8
+   },
+   "sinal": "rua, casas e tropa separadas de relance",
+   "piorDefeito": "atirador e cabra só se separam pela fileira",
+   "onde": "tropa, embaixo e no centro"
+  },
+  "chuva-22px-cinza.jpg": {
+   "notas": {
+    "silhueta": 8,
+    "materiais": 8,
+    "luz": 8,
+    "legibilidade": 8,
+    "assentamento": 8,
+    "identidade": 8,
+    "vida": 8
+   },
+   "sinal": "aro claro no militar, chapéu claro no civil",
+   "piorDefeito": "roça vazia quase some",
+   "onde": "abaixo da rua, a oeste"
+  }
+ }
+}

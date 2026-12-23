@@ -1,0 +1,173 @@
+{
+ "resumo": "A luta no visual do piloto. Em cor os lados se separam; em cinza não, e quem apanha perde a cor do bando.",
+ "vistas": {
+  "seca-80px-cor.jpg": {
+   "notas": {
+    "silhueta": 6,
+    "materiais": 7,
+    "luz": 7,
+    "legibilidade": 6,
+    "assentamento": 7,
+    "identidade": 8,
+    "vida": 7
+   },
+   "sinal": "atiradores em duas colunas, cabras em fila andando para o inimigo",
+   "piorDefeito": "clarão do golpe deixa o soldado quase branco, sem lado",
+   "onde": "no centro da briga"
+  },
+  "seca-80px-cinza.jpg": {
+   "notas": {
+    "silhueta": 6,
+    "materiais": 7,
+    "luz": 7,
+    "legibilidade": 4,
+    "assentamento": 7,
+    "identidade": 8,
+    "vida": 7
+   },
+   "sinal": "facão na mão separa quem ataca",
+   "piorDefeito": "vermelho e azul têm o mesmo cinza",
+   "onde": "toda a briga, à direita"
+  },
+  "seca-44px-cor.jpg": {
+   "notas": {
+    "silhueta": 6,
+    "materiais": 7,
+    "luz": 7,
+    "legibilidade": 6,
+    "assentamento": 7,
+    "identidade": 8,
+    "vida": 7
+   },
+   "sinal": "caído deitado se separa de quem está em pé",
+   "piorDefeito": "cavaleiro é uma coluna escura",
+   "onde": "à direita da briga"
+  },
+  "seca-44px-cinza.jpg": {
+   "notas": {
+    "silhueta": 5,
+    "materiais": 7,
+    "luz": 7,
+    "legibilidade": 4,
+    "assentamento": 7,
+    "identidade": 8,
+    "vida": 7
+   },
+   "sinal": "capim seco claro deixa ver as figuras",
+   "piorDefeito": "não dá para dizer quem é inimigo",
+   "onde": "toda a briga, à direita"
+  },
+  "seca-22px-cor.jpg": {
+   "notas": {
+    "silhueta": 5,
+    "materiais": 7,
+    "luz": 7,
+    "legibilidade": 5,
+    "assentamento": 7,
+    "identidade": 7,
+    "vida": 7
+   },
+   "sinal": "azul e vermelho ainda se distinguem",
+   "piorDefeito": "atingidos em rosa pálido parecem um terceiro lado",
+   "onde": "no centro da briga"
+  },
+  "seca-22px-cinza.jpg": {
+   "notas": {
+    "silhueta": 5,
+    "materiais": 7,
+    "luz": 7,
+    "legibilidade": 3,
+    "assentamento": 7,
+    "identidade": 7,
+    "vida": 7
+   },
+   "sinal": "colunas dos atiradores se leem pela posição",
+   "piorDefeito": "os dois lados são iguais",
+   "onde": "toda a briga, à direita"
+  },
+  "chuva-80px-cor.jpg": {
+   "notas": {
+    "silhueta": 6,
+    "materiais": 6,
+    "luz": 7,
+    "legibilidade": 6,
+    "assentamento": 7,
+    "identidade": 7,
+    "vida": 7
+   },
+   "sinal": "tropa vermelha salta do verde",
+   "piorDefeito": "capim de um tom só, sem sombra",
+   "onde": "a vista inteira"
+  },
+  "chuva-80px-cinza.jpg": {
+   "notas": {
+    "silhueta": 6,
+    "materiais": 6,
+    "luz": 7,
+    "legibilidade": 4,
+    "assentamento": 7,
+    "identidade": 7,
+    "vida": 7
+   },
+   "sinal": "posição de ataque se vê no facão",
+   "piorDefeito": "lados iguais em cinza",
+   "onde": "toda a briga, à direita"
+  },
+  "chuva-44px-cor.jpg": {
+   "notas": {
+    "silhueta": 6,
+    "materiais": 6,
+    "luz": 7,
+    "legibilidade": 6,
+    "assentamento": 7,
+    "identidade": 7,
+    "vida": 7
+   },
+   "sinal": "azul e vermelho distintos",
+   "piorDefeito": "quem apanha fica bege",
+   "onde": "no centro da briga"
+  },
+  "chuva-44px-cinza.jpg": {
+   "notas": {
+    "silhueta": 5,
+    "materiais": 6,
+    "luz": 7,
+    "legibilidade": 4,
+    "assentamento": 7,
+    "identidade": 7,
+    "vida": 7
+   },
+   "sinal": "corpo caído reconhecível",
+   "piorDefeito": "lados iguais em cinza",
+   "onde": "toda a briga, à direita"
+  },
+  "chuva-22px-cor.jpg": {
+   "notas": {
+    "silhueta": 5,
+    "materiais": 6,
+    "luz": 7,
+    "legibilidade": 5,
+    "assentamento": 7,
+    "identidade": 7,
+    "vida": 7
+   },
+   "sinal": "fila de cabras chegando",
+   "piorDefeito": "cavaleiro sem cavalo",
+   "onde": "à direita da briga"
+  },
+  "chuva-22px-cinza.jpg": {
+   "notas": {
+    "silhueta": 4,
+    "materiais": 6,
+    "luz": 7,
+    "legibilidade": 3,
+    "assentamento": 7,
+    "identidade": 7,
+    "vida": 7
+   },
+   "sinal": "colunas dos atiradores",
+   "piorDefeito": "não se separa lado nem arma",
+   "onde": "toda a briga, à direita"
+  }
+ }
+}

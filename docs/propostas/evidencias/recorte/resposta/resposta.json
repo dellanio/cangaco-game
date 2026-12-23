@@ -1,0 +1,544 @@
+{
+  "commit": "e487b65befaf87bc34c1a1ba98957c92b1bf30b1",
+  "arvoreLimpa": true,
+  "navegador": "153.0.8010.12",
+  "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "janela": [
+    1920,
+    1080
+  ],
+  "semente": 1,
+  "quadrosAceitos": 2,
+  "gestos": 26,
+  "piorEmQuadros": 1,
+  "foraDaConta": 0,
+  "volta": {
+    "meio": "evento de aba oculta disparado pelo roteiro",
+    "passoAoSair": 197,
+    "passoAoVoltar": 197,
+    "maiorSaltoPorQuadro": 1
+  },
+  "registro": [
+    {
+      "gesto": "pegar a rua (R)",
+      "entrada": {
+        "tipo": "keydown",
+        "tecla": "r",
+        "botao": null,
+        "tick": 1,
+        "quadro": 3
+      },
+      "primeiroQuadro": 4,
+      "quadros": 1,
+      "mudou": [
+        "ferramenta",
+        "aviso"
+      ],
+      "marcasNoChao": 0,
+      "comandos": [],
+      "tickDaDecisao": null,
+      "resultado": "nenhuma ordem"
+    },
+    {
+      "gesto": "previa da rua",
+      "entrada": {
+        "tipo": "pointermove",
+        "tecla": null,
+        "botao": -1,
+        "tick": 3,
+        "quadro": 20
+      },
+      "primeiroQuadro": 21,
+      "quadros": 1,
+      "mudou": [
+        "previa"
+      ],
+      "marcasNoChao": 3,
+      "comandos": [],
+      "tickDaDecisao": null,
+      "resultado": "nenhuma ordem"
+    },
+    {
+      "gesto": "Esc no meio da rua",
+      "entrada": {
+        "tipo": "keydown",
+        "tecla": "Escape",
+        "botao": null,
+        "tick": 7,
+        "quadro": 43
+      },
+      "primeiroQuadro": 44,
+      "quadros": 1,
+      "mudou": [
+        "previa",
+        "ferramenta"
+      ],
+      "marcasNoChao": 0,
+      "comandos": [],
+      "tickDaDecisao": null,
+      "resultado": "nenhuma ordem"
+    },
+    {
+      "gesto": "soltar depois do Esc",
+      "entrada": {
+        "tipo": "pointerup",
+        "tecla": null,
+        "botao": 0,
+        "tick": 11,
+        "quadro": 65
+      },
+      "primeiroQuadro": null,
+      "quadros": null,
+      "mudou": [],
+      "marcasNoChao": null,
+      "comandos": [],
+      "tickDaDecisao": null,
+      "resultado": "nenhuma ordem"
+    },
+    {
+      "gesto": "soltar a rua",
+      "entrada": {
+        "tipo": "pointerup",
+        "tecla": null,
+        "botao": 0,
+        "tick": 17,
+        "quadro": 99
+      },
+      "primeiroQuadro": 100,
+      "quadros": 1,
+      "mudou": [
+        "previa"
+      ],
+      "marcasNoChao": 1,
+      "comandos": [
+        "PlaceRoad"
+      ],
+      "tickDaDecisao": 18,
+      "resultado": "aceito"
+    },
+    {
+      "gesto": "previa da obra na roca",
+      "entrada": {
+        "tipo": "pointermove",
+        "tecla": null,
+        "botao": -1,
+        "tick": 27,
+        "quadro": 162
+      },
+      "primeiroQuadro": 163,
+      "quadros": 1,
+      "mudou": [
+        "previa"
+      ],
+      "marcasNoChao": 2,
+      "comandos": [],
+      "tickDaDecisao": null,
+      "resultado": "nenhuma ordem"
+    },
+    {
+      "gesto": "clicar onde nao cabe",
+      "entrada": {
+        "tipo": "pointerdown",
+        "tecla": null,
+        "botao": 0,
+        "tick": 31,
+        "quadro": 178
+      },
+      "primeiroQuadro": 179,
+      "quadros": 1,
+      "mudou": [
+        "recibo"
+      ],
+      "marcasNoChao": 3,
+      "comandos": [
+        "PlaceBlueprint"
+      ],
+      "tickDaDecisao": 32,
+      "resultado": "recusado: roca"
+    },
+    {
+      "gesto": "previa da obra no chao limpo",
+      "entrada": {
+        "tipo": "pointermove",
+        "tecla": null,
+        "botao": -1,
+        "tick": 35,
+        "quadro": 204
+      },
+      "primeiroQuadro": 205,
+      "quadros": 1,
+      "mudou": [
+        "previa"
+      ],
+      "marcasNoChao": 3,
+      "comandos": [],
+      "tickDaDecisao": null,
+      "resultado": "nenhuma ordem"
+    },
+    {
+      "gesto": "botao direito com a planta na mao",
+      "entrada": {
+        "tipo": "pointerdown",
+        "tecla": null,
+        "botao": 2,
+        "tick": 39,
+        "quadro": 227
+      },
+      "primeiroQuadro": 228,
+      "quadros": 1,
+      "mudou": [
+        "previa",
+        "ferramenta"
+      ],
+      "marcasNoChao": 0,
+      "comandos": [],
+      "tickDaDecisao": null,
+      "resultado": "nenhuma ordem"
+    },
+    {
+      "gesto": "plantar a obra",
+      "entrada": {
+        "tipo": "pointerdown",
+        "tecla": null,
+        "botao": 0,
+        "tick": 47,
+        "quadro": 274
+      },
+      "primeiroQuadro": 275,
+      "quadros": 1,
+      "mudou": [
+        "recibo"
+      ],
+      "marcasNoChao": 3,
+      "comandos": [
+        "PlaceBlueprint"
+      ],
+      "tickDaDecisao": 48,
+      "resultado": "aceito"
+    },
+    {
+      "gesto": "botao direito sem nada na mao",
+      "entrada": {
+        "tipo": "pointerdown",
+        "tecla": null,
+        "botao": 2,
+        "tick": 52,
+        "quadro": 307
+      },
+      "primeiroQuadro": null,
+      "quadros": null,
+      "mudou": [],
+      "marcasNoChao": null,
+      "comandos": [],
+      "tickDaDecisao": null,
+      "resultado": "nenhuma ordem"
+    },
+    {
+      "gesto": "caixa da tropa",
+      "entrada": {
+        "tipo": "pointerup",
+        "tecla": null,
+        "botao": 0,
+        "tick": 60,
+        "quadro": 350
+      },
+      "primeiroQuadro": 351,
+      "quadros": 1,
+      "mudou": [
+        "escolhidos"
+      ],
+      "marcasNoChao": 26,
+      "comandos": [],
+      "tickDaDecisao": null,
+      "resultado": "nenhuma ordem"
+    },
+    {
+      "gesto": "arrastar a formacao",
+      "entrada": {
+        "tipo": "pointermove",
+        "tecla": null,
+        "botao": -1,
+        "tick": 64,
+        "quadro": 374
+      },
+      "primeiroQuadro": 375,
+      "quadros": 1,
+      "mudou": [
+        "fileira"
+      ],
+      "marcasNoChao": 43,
+      "comandos": [],
+      "tickDaDecisao": null,
+      "resultado": "nenhuma ordem"
+    },
+    {
+      "gesto": "Esc no meio da formacao",
+      "entrada": {
+        "tipo": "keydown",
+        "tecla": "Escape",
+        "botao": null,
+        "tick": 69,
+        "quadro": 401
+      },
+      "primeiroQuadro": 402,
+      "quadros": 1,
+      "mudou": [
+        "fileira"
+      ],
+      "marcasNoChao": 26,
+      "comandos": [],
+      "tickDaDecisao": null,
+      "resultado": "nenhuma ordem"
+    },
+    {
+      "gesto": "soltar a formacao depois do Esc",
+      "entrada": {
+        "tipo": "pointerup",
+        "tecla": null,
+        "botao": 2,
+        "tick": 72,
+        "quadro": 423
+      },
+      "primeiroQuadro": null,
+      "quadros": null,
+      "mudou": [],
+      "marcasNoChao": null,
+      "comandos": [],
+      "tickDaDecisao": null,
+      "resultado": "nenhuma ordem"
+    },
+    {
+      "gesto": "soltar a formacao",
+      "entrada": {
+        "tipo": "pointerup",
+        "tecla": null,
+        "botao": 2,
+        "tick": 78,
+        "quadro": 456
+      },
+      "primeiroQuadro": 457,
+      "quadros": 1,
+      "mudou": [
+        "fileira",
+        "recibo",
+        "destino"
+      ],
+      "marcasNoChao": 40,
+      "comandos": [
+        "MoveUnits"
+      ],
+      "tickDaDecisao": 79,
+      "resultado": "aceito"
+    },
+    {
+      "gesto": "marchar com um clique",
+      "entrada": {
+        "tipo": "pointerup",
+        "tecla": null,
+        "botao": 2,
+        "tick": 82,
+        "quadro": 483
+      },
+      "primeiroQuadro": 484,
+      "quadros": 1,
+      "mudou": [
+        "recibo",
+        "destino"
+      ],
+      "marcasNoChao": 39,
+      "comandos": [
+        "MoveUnits"
+      ],
+      "tickDaDecisao": 83,
+      "resultado": "aceito"
+    },
+    {
+      "gesto": "parar (Q)",
+      "entrada": {
+        "tipo": "keydown",
+        "tecla": "q",
+        "botao": null,
+        "tick": 95,
+        "quadro": 559
+      },
+      "primeiroQuadro": 560,
+      "quadros": 1,
+      "mudou": [
+        "recibo"
+      ],
+      "marcasNoChao": 40,
+      "comandos": [
+        "HaltGroup",
+        "HaltGroup",
+        "HaltGroup"
+      ],
+      "tickDaDecisao": 96,
+      "resultado": "aceito"
+    },
+    {
+      "gesto": "clique num soldado",
+      "entrada": {
+        "tipo": "pointerdown",
+        "tecla": null,
+        "botao": 0,
+        "tick": 104,
+        "quadro": 616
+      },
+      "primeiroQuadro": 617,
+      "quadros": 1,
+      "mudou": [
+        "escolhidos",
+        "aviso"
+      ],
+      "marcasNoChao": 12,
+      "comandos": [],
+      "tickDaDecisao": null,
+      "resultado": "nenhuma ordem"
+    },
+    {
+      "gesto": "dividir (X)",
+      "entrada": {
+        "tipo": "keydown",
+        "tecla": "x",
+        "botao": null,
+        "tick": 170,
+        "quadro": 1011
+      },
+      "primeiroQuadro": 1012,
+      "quadros": 1,
+      "mudou": [
+        "recibo"
+      ],
+      "marcasNoChao": 18,
+      "comandos": [
+        "SplitGroup"
+      ],
+      "tickDaDecisao": 171,
+      "resultado": "aceito"
+    },
+    {
+      "gesto": "caixa com Shift",
+      "entrada": {
+        "tipo": "pointerup",
+        "tecla": null,
+        "botao": 0,
+        "tick": 175,
+        "quadro": 1043
+      },
+      "primeiroQuadro": 1044,
+      "quadros": 1,
+      "mudou": [
+        "escolhidos"
+      ],
+      "marcasNoChao": 12,
+      "comandos": [],
+      "tickDaDecisao": null,
+      "resultado": "nenhuma ordem"
+    },
+    {
+      "gesto": "juntar (J)",
+      "entrada": {
+        "tipo": "keydown",
+        "tecla": "j",
+        "botao": null,
+        "tick": 179,
+        "quadro": 1065
+      },
+      "primeiroQuadro": 1066,
+      "quadros": 1,
+      "mudou": [
+        "recibo"
+      ],
+      "marcasNoChao": 18,
+      "comandos": [
+        "LinkGroups"
+      ],
+      "tickDaDecisao": 180,
+      "resultado": "aceito"
+    },
+    {
+      "gesto": "marchar para o inimigo ainda na nevoa",
+      "entrada": {
+        "tipo": "pointerup",
+        "tecla": null,
+        "botao": 2,
+        "tick": 184,
+        "quadro": 1120
+      },
+      "primeiroQuadro": 1121,
+      "quadros": 1,
+      "mudou": [
+        "recibo",
+        "destino"
+      ],
+      "marcasNoChao": 19,
+      "comandos": [
+        "MoveUnits"
+      ],
+      "tickDaDecisao": 185,
+      "resultado": "aceito"
+    },
+    {
+      "gesto": "pausar (P)",
+      "entrada": {
+        "tipo": "keydown",
+        "tecla": "p",
+        "botao": null,
+        "tick": 189,
+        "quadro": 1147
+      },
+      "primeiroQuadro": 1148,
+      "quadros": 1,
+      "mudou": [
+        "pausa",
+        "aviso"
+      ],
+      "marcasNoChao": 19,
+      "comandos": [],
+      "tickDaDecisao": null,
+      "resultado": "nenhuma ordem"
+    },
+    {
+      "gesto": "retomar (P)",
+      "entrada": {
+        "tipo": "keydown",
+        "tecla": "p",
+        "botao": null,
+        "tick": 189,
+        "quadro": 1211
+      },
+      "primeiroQuadro": 1212,
+      "quadros": 1,
+      "mudou": [
+        "pausa",
+        "aviso"
+      ],
+      "marcasNoChao": 12,
+      "comandos": [],
+      "tickDaDecisao": null,
+      "resultado": "nenhuma ordem"
+    },
+    {
+      "gesto": "retomar depois de voltar (P)",
+      "entrada": {
+        "tipo": "keydown",
+        "tecla": "p",
+        "botao": null,
+        "tick": 197,
+        "quadro": 1535
+      },
+      "primeiroQuadro": 1536,
+      "quadros": 1,
+      "mudou": [
+        "pausa",
+        "aviso"
+      ],
+      "marcasNoChao": 12,
+      "comandos": [],
+      "tickDaDecisao": null,
+      "resultado": "nenhuma ordem"
+    }
+  ],
+  "erros": [],
+  "falhas": []
+}
