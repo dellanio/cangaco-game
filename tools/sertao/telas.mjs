@@ -21,7 +21,7 @@ const conferir = (aba, dentro = 'body') => aba.evaluate(async (raiz) => {
   if (topo === null) return { controles: 0, textos: 0, problemas: [`sem ${raiz}`] };
   const aVista = (e) => e.checkVisibility({ opacityProperty: true, visibilityProperty: true }) && e.getBoundingClientRect().width > 0;
   const nome = (e) => `${e.tagName.toLowerCase()}${e.id ? `#${e.id}` : ''}${Object.entries(e.dataset).slice(0, 2).map(([k, v]) => `[${k}=${v}]`).join('')} "${(e.textContent ?? '').trim().slice(0, 40)}"`;
-  const rola = (e) => { const c = getComputedStyle(e); return /(auto|scroll)/.test(c.overflowY + c.overflowX) && (e.scrollHeight > e.clientHeight + 1 || e.scrollWidth > e.clientWidth + 1); };
+  const rola = (e) => { const c = window.getComputedStyle(e); return /(auto|scroll)/.test(c.overflowY + c.overflowX) && (e.scrollHeight > e.clientHeight + 1 || e.scrollWidth > e.clientWidth + 1); };
   const problemas = [];
   const controles = [...topo.querySelectorAll('button, select, input, textarea, a[href]')].filter(aVista);
   for (const e of controles) {
@@ -34,7 +34,7 @@ const conferir = (aba, dentro = 'body') => aba.evaluate(async (raiz) => {
     if (quem !== e && !e.contains(quem) && e.closest('label')?.contains(quem) !== true) problemas.push(`coberto: ${nome(e)} por ${quem === null ? 'nada' : nome(quem)}`);
   }
   let textos = 0;
-  const passeio = document.createTreeWalker(topo, NodeFilter.SHOW_TEXT);
+  const passeio = document.createTreeWalker(topo, window.NodeFilter.SHOW_TEXT);
   for (let n = passeio.nextNode(); n !== null; n = passeio.nextNode()) {
     if ((n.textContent ?? '').trim() === '' || n.parentElement === null || !aVista(n.parentElement) || n.parentElement.closest('option, script, style') !== null) continue;
     textos += 1;
@@ -43,7 +43,7 @@ const conferir = (aba, dentro = 'body') => aba.evaluate(async (raiz) => {
     let livre = false;
     for (let pai = n.parentElement; pai !== null && !livre; pai = pai.parentElement) {
       if (rola(pai)) { livre = true; break; }
-      const c = getComputedStyle(pai);
+      const c = window.getComputedStyle(pai);
       if (c.overflowX === 'visible' && c.overflowY === 'visible') continue;
       const p = pai.getBoundingClientRect();
       if (caixas.some((q) => q.left < p.left - 2 || q.right > p.right + 2 || q.top < p.top - 4 || q.bottom > p.bottom + 4)) { problemas.push(`texto cortado: ${nome(n.parentElement)}`); livre = true; }
@@ -67,7 +67,7 @@ async function comTab(aba, dentro) {
     const f = await aba.evaluate(() => {
       const e = document.activeElement;
       if (e === null || e.dataset?.telaTab === undefined) return null;
-      const c = getComputedStyle(e); const marca = (c.outlineStyle !== 'none' && parseFloat(c.outlineWidth) > 0) || c.boxShadow !== 'none';
+      const c = window.getComputedStyle(e); const marca = (c.outlineStyle !== 'none' && parseFloat(c.outlineWidth) > 0) || c.boxShadow !== 'none';
       return { n: e.dataset.telaTab, marca, nome: `${e.tagName} ${e.id} ${e.textContent?.trim().slice(0, 30)}` };
     });
     if (f === null || vistos.has(f.n)) continue;
@@ -205,7 +205,7 @@ for (const [largura, altura] of JANELAS) {
         const e = document.elementFromPoint(x, y);
         if (e === null || e.tagName === 'CANVAS' || e.closest('#jogo') !== null) continue;
         let dono = e; while (dono.parentElement !== null && dono.parentElement !== document.body) dono = dono.parentElement;
-        const c = getComputedStyle(e);
+        const c = window.getComputedStyle(e);
         const seVe = dono.checkVisibility({ opacityProperty: true, visibilityProperty: true }) && (e.textContent.trim() !== '' || c.backgroundImage !== 'none' || c.backgroundColor !== 'rgba(0, 0, 0, 0)' || c.borderTopWidth !== '0px' || e.tagName === 'IMG');
         if (!seVe) maus.add(`${dono.id || dono.tagName} > ${e.tagName}.${e.className}`);
       }

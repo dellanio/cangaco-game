@@ -65,7 +65,7 @@ try {
   await hud.waitForSelector('#fim-de-partida:visible');
   const antigas = violacoesDasRequisicoes(pedidas);
   // e o que o CSS manda desenhar, ainda que o navegador nao tenha pedido: a pele inteira
-  const imagens = await hud.evaluate(() => [...document.querySelectorAll('*')].flatMap((e) => ['', '::before', '::after'].map((q) => getComputedStyle(e, q === '' ? undefined : q).backgroundImage)).filter((b) => b.includes('url(')).map((b) => b.slice(0, 200)));
+  const imagens = await hud.evaluate(() => [...document.querySelectorAll('*')].flatMap((e) => ['', '::before', '::after'].map((q) => window.getComputedStyle(e, q === '' ? undefined : q).backgroundImage)).filter((b) => b.includes('url(')).map((b) => b.slice(0, 200)));
   const naPele = violacoesDasRequisicoes(imagens.flatMap((b) => [...b.matchAll(/url\("?([^")]+)/g)].map((m) => m[1])).filter((u) => !u.startsWith('data:')));
   afirmar(antigas.length === 0 && naPele.length === 0, `pagina nova: ${pedidas.length} pedidos, ${antigas.length} da arte antiga, ${naPele.length} na pele ${JSON.stringify([...antigas, ...naPele].slice(0, 3))}`);
   await hud.close();
