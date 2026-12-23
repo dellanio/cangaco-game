@@ -40,8 +40,8 @@ export class FamiliaDeGente {
     if (m === undefined) return;
     const i = this.lote.fileiras.proxima(m);
     const d = this.lote.fileiras.dados[m]!;
-    d[i] = c.x0; d[i + 1] = c.z0; d[i + 2] = c.g0; d[i + 3] = c.acaso;
-    d[i + 4] = c.x1; d[i + 5] = c.z1; d[i + 6] = c.g1; d[i + 7] = c.tamanho;
+    d[i] = c.x0 + c.dx0; d[i + 1] = c.z0 + c.dz0; d[i + 2] = c.g0; d[i + 3] = c.acaso;
+    d[i + 4] = c.x1 + c.dx1; d[i + 5] = c.z1 + c.dz1; d[i + 6] = c.g1; d[i + 7] = c.tamanho;
     d[i + 8] = c.clipe.de; d[i + 9] = c.clipe.laco ? c.clipe.quadros : -c.clipe.quadros; d[i + 10] = c.fase0; d[i + 11] = c.fase1;
     d[i + 12] = c.outro.de; d[i + 13] = c.outro.laco ? c.outro.quadros : -c.outro.quadros; d[i + 14] = c.outraFase0; d[i + 15] = c.outraFase1;
     d[i + 16] = c.peso0; d[i + 17] = c.peso1; d[i + 18] = c.mostra; d[i + 19] = c.afundou;

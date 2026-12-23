@@ -1012,7 +1012,7 @@ body[data-menu] #ajuda { z-index: 30; }
 /* E-TELA-CONFIGURAR-PARTIDA — a paz da escaramuca */
 #menu-inicial h2 { margin: 0; font-size: 20px; text-align: center; }
 #menu-inicial .campo { display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
-#menu-inicial select {
+#menu-inicial select, #opcoes-de-som select {
   font: 15px/1.2 var(--fonte-corpo); padding: 6px 8px; color: var(--tinta);
   background: var(--papel); border: 2px solid var(--tinta); border-radius: 0;
 }
