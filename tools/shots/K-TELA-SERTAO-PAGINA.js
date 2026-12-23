@@ -103,9 +103,12 @@ async function tropa(page, nome) {
 async function roteiro({ page, capturar, afirmar }) {
   const { violacoesDasRequisicoes } = await import(pathToFileURL(path.resolve('tools/sertao/isolamento.mjs')).href);
   const pedidas = [];
-  page.on('request', (r) => { if (page.url().includes('sertao.html') || r.url().includes('sertao')) pedidas.push(r.url()); });
+  // conta tudo o que e pedido desde que a pagina nova comeca a abrir ate a proxima abrir, seja qual for o nome do arquivo
+  let naNova = false;
+  page.on('request', (r) => { if (naNova) pedidas.push(r.url()); });
   const medidas = {};
   for (const { nome, caminho } of PAGINAS) {
+    naNova = nome === 'sertao';
     await abrir(page, caminho, '?livre&pausado');
     const mapa = await mapaDaPagina(page);
     const inicial = await page.evaluate(() => window.__cangaco.hashDoEstado());

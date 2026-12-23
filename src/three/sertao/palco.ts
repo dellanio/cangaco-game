@@ -14,12 +14,14 @@ import type { Camada, Mao, Quadro, Recibo } from './nucleo/camada';
 import { comCalma, ENFEITE, perfilDaPlaca } from './nucleo/perfil';
 import type { EscolhaDePerfil, Perfil } from './nucleo/perfil';
 import { pontosErradosNaPlaca, resumoDaCena } from './nucleo/resumo';
+import { SEM_DESVIO } from './sinais/luta';
 import { somarRecibo } from './sinais/recibo';
 import type { VisaoLocal } from './ponte/visao-local';
 import type { Acervo } from './acervo';
 import { criarMundo } from './mundo/mundo';
 import type { Mundo } from './mundo/mundo';
 import { montarAvisoNoChao, montarEtiqueta } from './interface/etiqueta';
+import type { DesviosDaMarcha } from './sinais/luta';
 import type { RecusaNoChao } from './sinais/previa';
 import { criarProvisorio } from './provisorio';
 import { aproximar, chaoSob, dentroDoMapa, INCLINACAO_INICIAL, noPlano, projetar, PX_POR_CELULA, retanguloVisto } from './visao/camera';
@@ -65,6 +67,8 @@ export interface Palco {
   tempoDeFoto(ms: number): void;
   marcarDestino(tile: { readonly gx: number; readonly gy: number }): void;
   apagarDestino(): void;
+  /** Troca o que a marca do destino desconta: recebe o guardado, devolve o novo. */
+  desviarMarca(trocar: (atuais: DesviosDaMarcha) => DesviosDaMarcha): void;
   /** A ordem saiu da mao: o sinal dela entra no proximo quadro. */
   confirmar(recibo: Omit<Recibo, 'desdeMs'>): void;
   /** A regra disse nao: a recusa aparece em cima do lugar pedido. */
@@ -137,6 +141,7 @@ export function montarPalco(o: OpcoesDoPalco): Palco {
   let quadroPedido = 0;
   let descartado = false;
   let destino: Mao['destino'] = null;
+  let desvios: DesviosDaMarcha = SEM_DESVIO;
   let deFoto = 0;
   let recibo: Recibo | null = null;
   let mira: string | null = null;
@@ -299,7 +304,7 @@ export function montarPalco(o: OpcoesDoPalco): Palco {
     reverMira(tropa);
     const mao: Mao = {
       ferramenta: o.ferramenta, trecho: o.entrada.trecho(), caixa: o.entrada.caixa(), celula: sobOMouse,
-      tropa, predioAberto: o.predioAberto(), destino, fileira: o.fileira(), recibo, mira,
+      tropa, predioAberto: o.predioAberto(), destino, fileira: o.fileira(), recibo, mira, desvios,
     };
     desenharCaixa(mao.caixa);
     const q: Quadro = {
@@ -341,6 +346,7 @@ export function montarPalco(o: OpcoesDoPalco): Palco {
     reiniciar() {
       estado = null;
       destino = null;
+      desvios = SEM_DESVIO;
       recibo = null;
       mira = null;
       miraLida = [];
@@ -383,6 +389,7 @@ export function montarPalco(o: OpcoesDoPalco): Palco {
     tempoDeFoto(ms) { deFoto += ms; },
     marcarDestino(tile) { destino = { gx: tile.gx, gy: tile.gy, desdeMs: performance.now() }; },
     apagarDestino() { destino = null; },
+    desviarMarca(trocar) { desvios = trocar(desvios); },
     confirmar(novo) { recibo = somarRecibo(recibo, novo, performance.now()); },
     recusar(r) {
       const agoraMs = performance.now();
