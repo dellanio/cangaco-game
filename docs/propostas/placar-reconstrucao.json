@@ -599,27 +599,60 @@
       },
       {
         "id": "b3-percurso-obra",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b3-percursos-na-tela",
+            "prova": "obra"
+          }
+        ]
       },
       {
         "id": "b3-percurso-pao",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b3-percursos-na-tela",
+            "prova": "pao"
+          },
+          {
+            "caso": "b3-sem-texto"
+          }
+        ]
       },
       {
         "id": "b3-percurso-tropa",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b3-percursos-na-tela",
+            "prova": "tropa"
+          },
+          {
+            "caso": "b3-percurso-tropa-depois-da-batalha"
+          }
+        ]
       },
       {
         "id": "b3-resposta-aos-controles",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b3-resposta-aos-controles"
+          }
+        ]
       },
       {
         "id": "b3-doze-vistas",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b3-doze-vistas-da-vila"
+          }
+        ]
       },
       {
         "id": "b3-duas-rodadas",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b3-duas-rodadas-comparadas"
+          }
+        ]
       },
       {
         "id": "b4-ponte-sem-rastro",

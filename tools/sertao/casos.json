@@ -537,6 +537,569 @@
           ]
         }
       ]
+    },
+    {
+      "id": "b3-percursos-na-tela",
+      "entradas": [
+        "src/sim",
+        "data",
+        "src/three/sertao",
+        "public/sertao-novo",
+        "sertao.html",
+        "src/ui",
+        "src/input",
+        "tools/shots/K-ARTE-PILOTO-PERCURSOS.js"
+      ],
+      "comando": [
+        "npm",
+        "run",
+        "shot",
+        "--",
+        "K-ARTE-PILOTO-PERCURSOS"
+      ],
+      "testes": [
+        "tests/sertao/K-ARTE-PILOTO-LEITURA.test.ts",
+        "tests/sertao/K-ARTE-RECORTE-VILA-QUE-ANDA.test.ts",
+        "tests/sertao/K-ARTE-RECORTE-SEM-TEXTO.test.ts",
+        "tests/K-COMBATE-BANDO-NA-MAO.test.ts"
+      ],
+      "provas": [
+        {
+          "id": "obra",
+          "tipo": "dados",
+          "arquivo": "test-output/K-ARTE-PILOTO-PERCURSOS.json",
+          "exige": [
+            {
+              "campo": "percursos.obra.pedrasDaRua",
+              "igual": 3
+            },
+            {
+              "campo": "percursos.obra.motivoDaRecusa",
+              "igual": "roca"
+            },
+            {
+              "campo": "percursos.obra.comandosAoCancelar",
+              "igual": 0
+            },
+            {
+              "campo": "percursos.obra.obrasDepoisDeCancelar",
+              "igual": 0
+            },
+            {
+              "campo": "percursos.obra.obraPlantada",
+              "igual": "bakery"
+            }
+          ]
+        },
+        {
+          "id": "pao",
+          "tipo": "dados",
+          "arquivo": "test-output/K-ARTE-PILOTO-PERCURSOS.json",
+          "exige": [
+            {
+              "campo": "percursos.pao.placaParada",
+              "igual": "falta:flour"
+            },
+            {
+              "campo": "percursos.pao.fubaNaParada",
+              "igual": 0
+            },
+            {
+              "campo": "percursos.pao.sacoNaOrigem",
+              "igual": true
+            },
+            {
+              "campo": "percursos.pao.sacoNoDestino",
+              "igual": true
+            },
+            {
+              "campo": "percursos.pao.voltouSozinha",
+              "igual": true
+            },
+            {
+              "campo": "percursos.pao.cuscuzSaiu",
+              "igual": true
+            }
+          ]
+        },
+        {
+          "id": "tropa",
+          "tipo": "dados",
+          "arquivo": "test-output/K-ARTE-PILOTO-PERCURSOS.json",
+          "exige": [
+            {
+              "campo": "percursos.tropa.escolhidos",
+              "igual": 13
+            },
+            {
+              "campo": "percursos.tropa.ordensDaMarcha",
+              "igual": 1
+            },
+            {
+              "campo": "percursos.tropa.direcaoDaOrdem",
+              "igual": 2
+            },
+            {
+              "campo": "percursos.tropa.trocaDeOrdem",
+              "igual": 1
+            },
+            {
+              "campo": "percursos.tropa.olhandoParaOLeste",
+              "igual": 13
+            },
+            {
+              "campo": "percursos.tropa.regraIgualATela",
+              "igual": true
+            },
+            {
+              "campo": "percursos.tropa.golpes",
+              "min": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b3-percurso-tropa-depois-da-batalha",
+      "entradas": [
+        "src/sim",
+        "data",
+        "src/three/sertao",
+        "public/sertao-novo",
+        "sertao.html",
+        "src/ui",
+        "src/input",
+        "tools/shots/K-COMBATE-BANDO-NA-TELA.js"
+      ],
+      "comando": [
+        "npm",
+        "run",
+        "shot",
+        "--",
+        "K-COMBATE-BANDO-NA-TELA"
+      ],
+      "testes": [],
+      "provas": [
+        {
+          "id": "roteiro",
+          "tipo": "dados",
+          "arquivo": "test-output/K-COMBATE-BANDO-NA-TELA.json",
+          "exige": [
+            {
+              "campo": "tiro.disparos.length",
+              "min": 6
+            },
+            {
+              "campo": "socorro.acudiram",
+              "min": 4
+            },
+            {
+              "campo": "socorro.arrumou",
+              "igual": true
+            },
+            {
+              "campo": "fileira.bandos.length",
+              "igual": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b3-resposta-aos-controles",
+      "entradas": [
+        "src/sim",
+        "data",
+        "src/three/sertao",
+        "public/sertao-novo",
+        "sertao.html",
+        "src/ui",
+        "src/input",
+        "src/laco.ts",
+        "tools/sertao/resposta.mjs"
+      ],
+      "comando": [
+        "node",
+        "tools/trava-de-testes.js",
+        "node",
+        "tools/sertao/resposta.mjs",
+        "--saida",
+        "test-output/recorte-resposta"
+      ],
+      "testes": [
+        "tests/sertao/K-TELA-RESPOSTA-AOS-CONTROLES.test.ts",
+        "tests/F11a-laco.test.ts"
+      ],
+      "provas": [
+        {
+          "id": "gestos",
+          "tipo": "dados",
+          "arquivo": "test-output/recorte-resposta/resposta.json",
+          "exige": [
+            {
+              "campo": "falhas.length",
+              "igual": 0
+            },
+            {
+              "campo": "erros.length",
+              "igual": 0
+            },
+            {
+              "campo": "gestos",
+              "min": 24
+            },
+            {
+              "campo": "piorEmQuadros",
+              "max": 2
+            },
+            {
+              "campo": "volta.maiorSaltoPorQuadro",
+              "max": 1
+            },
+            {
+              "campo": "arvoreLimpa",
+              "igual": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b3-sem-texto",
+      "entradas": [
+        "src/sim",
+        "data",
+        "src/three/sertao",
+        "public/sertao-novo",
+        "sertao.html",
+        "tools/sertao/sem-texto.mjs"
+      ],
+      "comando": [
+        "node",
+        "tools/trava-de-testes.js",
+        "node",
+        "tools/sertao/sem-texto.mjs",
+        "--saida",
+        "test-output/recorte-sem-texto"
+      ],
+      "testes": [
+        "tests/sertao/K-ARTE-RECORTE-SEM-TEXTO.test.ts"
+      ],
+      "provas": [
+        {
+          "id": "capturas",
+          "tipo": "dados",
+          "arquivo": "test-output/recorte-sem-texto/sem-texto.json",
+          "exige": [
+            {
+              "campo": "falhas.length",
+              "igual": 0
+            },
+            {
+              "campo": "erros.length",
+              "igual": 0
+            },
+            {
+              "campo": "textoVisivel",
+              "igual": false
+            },
+            {
+              "campo": "capturas.length",
+              "min": 10
+            }
+          ]
+        },
+        {
+          "id": "padaria-parada",
+          "tipo": "imagem",
+          "arquivo": "test-output/recorte-sem-texto/padaria-parada-44px.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 44
+            },
+            "lado": 0,
+            "semente": 1,
+            "tick": {
+              "min": 1,
+              "max": 6000
+            },
+            "clima": "seca",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "textoVisivel": false,
+            "lido": {
+              "placa": "falta:flour",
+              "causa": "sem-insumo",
+              "anda": false,
+              "fubaNaEntrada": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "b3-doze-vistas-da-vila",
+      "entradas": [
+        "src/sim",
+        "data",
+        "src/three/sertao",
+        "public/sertao-novo",
+        "sertao.html",
+        "docs/propostas/evidencias/recorte"
+      ],
+      "comando": [],
+      "testes": [
+        "tests/sertao/K-ARTE-RECORTE-RODADAS.test.ts"
+      ],
+      "provas": [
+        {
+          "id": "vila-seca-80",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/recorte/rodada-3/vila/seca-80px-cor.jpg",
+          "gerada": false,
+          "estado": {
+            "camera": {
+              "pxPorCelula": 80
+            },
+            "lado": 0,
+            "semente": 1,
+            "tick": 250,
+            "clima": "seca",
+            "resolucao": [
+              1920,
+              1080
+            ]
+          }
+        },
+        {
+          "id": "vila-seca-44",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/recorte/rodada-3/vila/seca-44px-cor.jpg",
+          "gerada": false,
+          "estado": {
+            "camera": {
+              "pxPorCelula": 44
+            },
+            "lado": 0,
+            "semente": 1,
+            "tick": 250,
+            "clima": "seca",
+            "resolucao": [
+              1920,
+              1080
+            ]
+          }
+        },
+        {
+          "id": "vila-seca-22",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/recorte/rodada-3/vila/seca-22px-cor.jpg",
+          "gerada": false,
+          "estado": {
+            "camera": {
+              "pxPorCelula": 22
+            },
+            "lado": 0,
+            "semente": 1,
+            "tick": 250,
+            "clima": "seca",
+            "resolucao": [
+              1920,
+              1080
+            ]
+          }
+        },
+        {
+          "id": "vila-chuva-80",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/recorte/rodada-3/vila/chuva-80px-cor.jpg",
+          "gerada": false,
+          "estado": {
+            "camera": {
+              "pxPorCelula": 80
+            },
+            "lado": 0,
+            "semente": 1,
+            "tick": 250,
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ]
+          }
+        },
+        {
+          "id": "vila-chuva-44",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/recorte/rodada-3/vila/chuva-44px-cor.jpg",
+          "gerada": false,
+          "estado": {
+            "camera": {
+              "pxPorCelula": 44
+            },
+            "lado": 0,
+            "semente": 1,
+            "tick": 250,
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ]
+          }
+        },
+        {
+          "id": "vila-chuva-22",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/recorte/rodada-3/vila/chuva-22px-cor.jpg",
+          "gerada": false,
+          "estado": {
+            "camera": {
+              "pxPorCelula": 22
+            },
+            "lado": 0,
+            "semente": 1,
+            "tick": 250,
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "b3-duas-rodadas-comparadas",
+      "entradas": [
+        "src/sim",
+        "data",
+        "src/three/sertao",
+        "public/sertao-novo",
+        "sertao.html",
+        "docs/propostas/evidencias/recorte"
+      ],
+      "comando": [],
+      "testes": [
+        "tests/sertao/K-ARTE-RECORTE-RODADAS.test.ts"
+      ],
+      "provas": [
+        {
+          "id": "luta-seca-80",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/recorte/rodada-3/luta/seca-80px-cor.jpg",
+          "gerada": false,
+          "estado": {
+            "camera": {
+              "pxPorCelula": 80
+            },
+            "lado": 0,
+            "semente": 5,
+            "tick": 187,
+            "clima": "seca",
+            "resolucao": [
+              1920,
+              1080
+            ]
+          }
+        },
+        {
+          "id": "luta-seca-44",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/recorte/rodada-3/luta/seca-44px-cor.jpg",
+          "gerada": false,
+          "estado": {
+            "camera": {
+              "pxPorCelula": 44
+            },
+            "lado": 0,
+            "semente": 5,
+            "tick": 187,
+            "clima": "seca",
+            "resolucao": [
+              1920,
+              1080
+            ]
+          }
+        },
+        {
+          "id": "luta-seca-22",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/recorte/rodada-3/luta/seca-22px-cor.jpg",
+          "gerada": false,
+          "estado": {
+            "camera": {
+              "pxPorCelula": 22
+            },
+            "lado": 0,
+            "semente": 5,
+            "tick": 187,
+            "clima": "seca",
+            "resolucao": [
+              1920,
+              1080
+            ]
+          }
+        },
+        {
+          "id": "luta-chuva-80",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/recorte/rodada-3/luta/chuva-80px-cor.jpg",
+          "gerada": false,
+          "estado": {
+            "camera": {
+              "pxPorCelula": 80
+            },
+            "lado": 0,
+            "semente": 5,
+            "tick": 187,
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ]
+          }
+        },
+        {
+          "id": "luta-chuva-44",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/recorte/rodada-3/luta/chuva-44px-cor.jpg",
+          "gerada": false,
+          "estado": {
+            "camera": {
+              "pxPorCelula": 44
+            },
+            "lado": 0,
+            "semente": 5,
+            "tick": 187,
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ]
+          }
+        },
+        {
+          "id": "luta-chuva-22",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/recorte/rodada-3/luta/chuva-22px-cor.jpg",
+          "gerada": false,
+          "estado": {
+            "camera": {
+              "pxPorCelula": 22
+            },
+            "lado": 0,
+            "semente": 5,
+            "tick": 187,
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ]
+          }
+        }
+      ]
     }
   ]
 }
