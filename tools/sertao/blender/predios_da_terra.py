@@ -69,12 +69,12 @@ def carrinho(m, x, y, carga, tom, giro=0.0):
 def pedreira(m):
     """Telheiro de palha sobre pedra bruta e, no terreiro, o guincho de tres paus com o bloco no ar."""
     m.alto = 1.2
-    x0, x1, y0, y1, z0, z1 = -1.34, -0.12, -0.2, 0.84, 0.1, 0.98
+    x0, x1, y0, y1, z0, z1 = -1.34, -0.12, -0.2, 0.84, 0.1, 1.08
     alicerce(m, x0, x1, y0, y1, z0)
     t = casa(m, x0, x1, y0, y1, z0, z1, 'pedra_seca', tom=(1.12, 1.06, 0.98), sul=[(0.36, 0.86, 0.0, 0.84, 'porta-crua')], leste=[(0.4, 0.72, 0.36, 0.7, 'janela-crua')])
-    for a, b in (((x1, y0), (x1, y1)), ((x0, y1), (x0, y0))): empena(m, a, b, z1, 1.52, 'pedra_seca', tom=t)
-    telhado_duas_aguas(m, x0, x1, y0, y1, z1, 1.52, 'palha', beiral=0.18, oitao=0.14, tom=0.95)
-    faixa_do_bando(m, -0.98, -0.48, y0 - 0.02, 0.98, 1.05)
+    for a, b in (((x1, y0), (x1, y1)), ((x0, y1), (x0, y0))): empena(m, a, b, z1, 1.58, 'pedra_seca', tom=t)
+    telhado_duas_aguas(m, x0, x1, y0, y1, z1, 1.58, 'palha', beiral=0.16, oitao=0.14, tom=0.95)
+    faixa_do_bando(m, -0.98, -0.48, y0 - 0.02, 0.99, 1.06)
     topo = Vector((0.78, 0.0, 1.78))
     with m.fase('objeto'):
         # o tripe: tres paus roliços amarrados no alto
@@ -108,12 +108,12 @@ def pedreira(m):
 def canavial(m):
     """A moenda de tres rolos em pe, com a almanjarra atravessada, e o feixe alto de cana."""
     m.alto = 1.15
-    x0, x1, y0, y1, z0, z1 = -1.36, -0.22, -0.16, 0.84, 0.1, 0.94
+    x0, x1, y0, y1, z0, z1 = -1.36, -0.22, -0.16, 0.84, 0.1, 1.06
     alicerce(m, x0, x1, y0, y1, z0)
     t = casa(m, x0, x1, y0, y1, z0, z1, 'taipa', tom=(1.08, 1.0, 0.9), sul=[(0.34, 0.82, 0.0, 0.82, 'porta-verde')], leste=[(0.34, 0.66, 0.34, 0.68, 'janela-verde')])
-    for a, b in (((x1, y0), (x1, y1)), ((x0, y1), (x0, y0))): empena(m, a, b, z1, 1.48, 'taipa', tom=t)
-    telhado_duas_aguas(m, x0, x1, y0, y1, z1, 1.48, 'palha', beiral=0.17, oitao=0.14, tom=1.1)
-    faixa_do_bando(m, -1.0, -0.52, y0 - 0.02, 0.95, 1.02)
+    for a, b in (((x1, y0), (x1, y1)), ((x0, y1), (x0, y0))): empena(m, a, b, z1, 1.56, 'taipa', tom=t)
+    telhado_duas_aguas(m, x0, x1, y0, y1, z1, 1.56, 'palha', beiral=0.15, oitao=0.14, tom=1.1)
+    faixa_do_bando(m, -1.0, -0.52, y0 - 0.02, 0.96, 1.03)
     cx, cy = 0.62, -0.06
     with m.fase('objeto'):
         # o banco e os esteios da moenda
@@ -162,16 +162,16 @@ def canavial(m):
 def pescador(m):
     """Casinha de tabua, a canoa emborcada no cavalete e as redes estendidas em V, mais altas que o telhado."""
     m.alto = 1.15
-    x0, x1, y0, y1, z0, z1 = -0.62, 0.52, -0.10, 0.84, 0.22, 1.02
+    x0, x1, y0, y1, z0, z1 = -0.62, 0.52, -0.10, 0.84, 0.15, 1.08
     with m.fase('alicerce'):
         # sobre estacas: a cheia passa por baixo
         for x in (x0 + 0.06, 0, x1 - 0.06) if m.nivel < 2 else (x0 + 0.06, x1 - 0.06):
             for y in (y0 + 0.05, y1 - 0.05): m.vara((x, y, 0), (x, y, z0), 0.05, lados=5 if m.nivel == 0 else 3)
         m.caixa(x0 - 0.06, x1 + 0.06, y0 - 0.22, y1 + 0.04, z0 - 0.05, z0, 'tabua', tom=(1.0,) * 3, eixo_u=(1, 0, 0))
     t = casa(m, x0, x1, y0, y1, z0, z1, 'tabua', tom=(1.12, 1.16, 1.14), sul=[(0.32, 0.80, 0.0, 0.76, 'porta-azul')], oeste=[(0.3, 0.6, 0.3, 0.6, 'janela-azul')])
-    for a, b in (((x1, y0), (x1, y1)), ((x0, y1), (x0, y0))): empena(m, a, b, z1, 1.50, 'tabua', tom=t)
-    telhado_duas_aguas(m, x0, x1, y0, y1, z1, 1.50, 'palha', beiral=0.16, oitao=0.13, tom=0.82)
-    faixa_do_bando(m, -0.28, 0.16, y0 - 0.02, 1.02, 1.09)
+    for a, b in (((x1, y0), (x1, y1)), ((x0, y1), (x0, y0))): empena(m, a, b, z1, 1.54, 'tabua', tom=t)
+    telhado_duas_aguas(m, x0, x1, y0, y1, z1, 1.54, 'palha', beiral=0.13, oitao=0.13, tom=0.82)
+    faixa_do_bando(m, -0.28, 0.16, y0 - 0.02, 1.0, 1.07)
     with m.fase('objeto'):
         m.face([(-0.30, -0.56, 0.005), (0.18, -0.56, 0.005), (0.18, -0.30, z0), (-0.30, -0.30, z0)], 'tabua', tom=(1.15,) * 3, eixo_u=(0, 1, 0))
         # as redes: tres varas altas e o pano de malha entre elas, em V
@@ -222,9 +222,13 @@ def garimpo(m):
     """Boca estreita no barranco, a roldana no alto e a calha de lavar com a bateia."""
     m.alto = 1.0
     morro(m, -0.96, 0.44, -0.02, 0.47, 0.96, 0, 1.12)
-    boca_de_mina(m, -0.34, -0.10, 0.46, 0.72)
+    boca_de_mina(m, -0.34, -0.10, 0.46, 0.82)
     with m.fase('telhado'):
-        m.caixa(-0.70, 0.02, -0.24, 0.10, 0.76, 0.82, 'palha', tom=(1.05,) * 3)
+        feixes = (6, 3, 1)[m.nivel]
+        for i in range(feixes):
+            m._dano = 0.15 + 0.75 * ((i * 5) % feixes + 0.5) / feixes
+            a, b = -0.70 + 0.72 * i / feixes, -0.70 + 0.72 * (i + 1) / feixes
+            m.caixa(a, b, -0.24, 0.10, 0.88 + 0.012 * (i % 2), 0.94 + 0.012 * (i % 2), 'palha', tom=m.tom(1.05, 0.08))
     c = Vector((0.24, -0.06, 1.42))
     with m.fase('objeto'):
         # a cabrilha: dois paus cruzados e a roldana
@@ -297,7 +301,7 @@ def mina_de_ferro(m):
     """Travessa alta de madeira sobre a boca larga, trilho e carrinho de minerio vermelho ao lado."""
     m.alto = 1.15
     morro(m, -1.46, 0.30, 0.02, 0.47, 0.84, 0, 0.92)
-    boca_de_mina(m, -0.60, -0.08, 0.74, 0.78)
+    boca_de_mina(m, -0.60, -0.08, 0.74, 0.82)
     c = Vector((-0.60, -0.14, 1.36))
     with m.fase('esqueleto'):
         # o portico: dois esteios altos e a travessa que passa por cima do barranco
@@ -305,9 +309,18 @@ def mina_de_ferro(m):
         m.vara((-1.44, -0.14, 1.50), (0.30, -0.14, 1.50), 0.060, lados=6 if m.nivel == 0 else 4, tom=(1.1,) * 3)
         if m.nivel < 2:
             for x, s in ((-1.24, 1), (0.06, -1)): m.vara((x, -0.14, 1.12), (x + s * 0.30, -0.14, 1.48), 0.032, lados=4, tom=(1.0,) * 3)
+    with m.fase('telhado'):
+        # o telheiro da boca, de tabua solta: do portico ao barranco
+        tabuas = (8, 4, 1)[m.nivel]
+        for i in range(tabuas):
+            m._dano = 0.15 + 0.75 * ((i * 3) % tabuas + 0.5) / tabuas
+            a, b = -1.30 + 1.42 * i / tabuas, -1.30 + 1.42 * (i + 0.93) / tabuas
+            z = 1.50 + m.acaso(0.0, 0.02)
+            m.face([(a, -0.06, z), (b, -0.06, z), (b, 0.42, z - 0.36), (a, 0.42, z - 0.36)], 'tabua', tom=m.tom(1.05, 0.1), eixo_u=(0, 1, 0))
+            m.face([(b, -0.06, z - 0.02), (a, -0.06, z - 0.02), (a, 0.42, z - 0.38), (b, 0.42, z - 0.38)], 'tabua', tom=(0.5,) * 3, eixo_u=(0, 1, 0))
     with m.fase('objeto'):
-        corda(m, (-0.60, -0.14, 1.30), (-0.60, -0.14, 0.62), 0.012)
-        if m.nivel < 2: m.torno((-0.60, -0.14, 0.46), [(0.08, 0), (0.11, 0.17), (0.09, 0.17), (0.0, 0.10)], 'metal', lados=7, tom=(0.7,) * 3)
+        corda(m, (-0.60, -0.14, 1.30), (-0.60, -0.14, 1.08), 0.012)
+        if m.nivel < 2: m.torno((-0.60, -0.14, 0.92), [(0.08, 0), (0.11, 0.17), (0.09, 0.17), (0.0, 0.10)], 'metal', lados=7, tom=(0.7,) * 3)
         # trilho de madeira e o carrinho
         for y in (-0.36, -0.16): m.caixa(0.30, 1.42, y - 0.02, y + 0.02, 0.0, 0.045, 'metal', tom=(0.7,) * 3)
         if m.nivel == 0:

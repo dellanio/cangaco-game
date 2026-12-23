@@ -77,11 +77,11 @@ def casa_de_carne(m):
 def curtume(m):
     """Telheiro baixo de palha, tres tanques redondos na frente e os couros esticados em varas, de cara para o sol."""
     m.alto = 1.0
-    x0, x1, y0, y1, z0, z1 = -1.32, 0.10, 0.12, 0.88, 0.08, 0.98
+    x0, x1, y0, y1, z0, z1 = -1.32, 0.10, 0.12, 0.88, 0.08, 1.07
     alicerce(m, x0, x1, y0, y1, z0)
     t = casa(m, x0, x1, y0, y1, z0, z1, 'taipa', tom=(1.0, 0.93, 0.85), sul=[(0.20, 0.66, 0.0, 0.84, 'porta-crua')])
-    for a, b in (((x1, y0), (x1, y1)), ((x0, y1), (x0, y0))): empena(m, a, b, z1, 1.42, 'taipa', tom=t)
-    telhado_duas_aguas(m, x0, x1, y0, y1, z1, 1.42, 'palha', beiral=0.14, oitao=0.12, tom=1.08)
+    for a, b in (((x1, y0), (x1, y1)), ((x0, y1), (x0, y0))): empena(m, a, b, z1, 1.48, 'taipa', tom=t)
+    telhado_duas_aguas(m, x0, x1, y0, y1, z1, 1.48, 'palha', beiral=0.13, oitao=0.12, tom=1.08)
     with m.fase('objeto'):
         for x, y, r, c in ((-0.36, -0.42, 0.24, '#8a5a2c'), (0.20, -0.36, 0.24, '#5c3a22'), (-0.08, -0.80, 0.19, '#b9a27a')):
             tacho(m, x, y, 0, r, 0.26, c, 'pedra_seca', (1.05,) * 3)
@@ -90,11 +90,12 @@ def curtume(m):
         couro_na_armacao(m, 0.86, -0.34, 0.04, 0.78, 0.92, (1.45, 1.20, 0.95), 0.12)
         couro_na_armacao(m, 0.92, 0.36, 0.04, 0.72, 0.98, (1.05, 0.72, 0.52), -0.10)
         if m.nivel == 0:
-            m.vara((-0.92, -0.20, 0.52), (-0.92, -0.62, 0.30), 0.075, mat='tronco', lados=8, tom=(1.1,) * 3)
-            for y, z in ((-0.24, 0.48), (-0.58, 0.30)): m.vara((-1.0, y, 0), (-0.92, y, z), 0.022, lados=4); m.vara((-0.84, y, 0), (-0.92, y, z), 0.022, lados=4)
+            # o cavalete de raspar fica do outro lado do terreiro: na frente da porta passa gente
+            m.vara((1.30, -0.50, 0.52), (1.30, -0.92, 0.30), 0.075, mat='tronco', lados=8, tom=(1.1,) * 3)
+            for y, z in ((-0.54, 0.48), (-0.88, 0.30)): m.vara((1.22, y, 0), (1.30, y, z), 0.022, lados=4); m.vara((1.38, y, 0), (1.30, y, z), 0.022, lados=4)
     bandeira(m, x0 - 0.04, y1 + 0.04, 0.0, 2.0)
     andaime(m, x0, x1, y0, y1, 1.0)
-    entulho(m, -1.2, 0.2, 0.0, 0.8, 10)
+    entulho(m, -1.1, 0.2, 0.0, 0.6, 10)
     m.ancora('porta', -0.89, 0.08, 0)
     m.ancora('entrada0', -1.30, -0.62, 0)
     m.ancora('saida0', 0.62, -0.80, 0)

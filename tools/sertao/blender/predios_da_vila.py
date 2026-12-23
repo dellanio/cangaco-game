@@ -101,6 +101,9 @@ def acude(m):
     P = lambda i, k, z: Vector((cx + a * k * math.cos(2 * math.pi * i / n), cy + b * k * math.sin(2 * math.pi * i / n), z))
     # quanto o muro sobe em cada lado: alto no sul, quase nada no norte, onde a agua entra
     alto = lambda i: 0.18 + 0.26 * max(0.0, -math.sin(2 * math.pi * i / n)) ** 0.7
+    with m.fase('alicerce'):
+        # a cava: o barro batido que a enxada abre antes do muro
+        for i in range(n): m.face([P(i, 0.0, 0.03), P(i, 1.08, 0.03), P(i + 1, 1.08, 0.03)], 'lama', tom=m.tom(0.95, 0.06))
     with m.fase('acabamento'):
         fundo, meio, margem = liso('#2c4f57'), liso('#3f6d70'), liso('#769e88')
         for i in range(n):
@@ -119,13 +122,17 @@ def acude(m):
         for i in range(lados(m, 9, 4, 0)):
             ang = math.pi * (1.12 + 0.76 * (i + 0.5) / lados(m, 9, 4, 1))
             if abs(math.cos(ang)) < 0.16: continue
+            m._dano = 0.2 + 0.7 * ((i * 4) % 9) / 9
             penedo(m, cx + a * 0.98 * math.cos(ang), cy + b * 0.98 * math.sin(ang), 0.40, m.acaso(0.08, 0.13), m.acaso(0.08, 0.13), 6)
+        m._dano = 9
         # a comporta: dois mouroes, a trave e a tabua
         ys = cy - b * 0.97
         for s in (-1, 1): m.vara((s * 0.25, ys, 0), (s * 0.25, ys, 0.98), 0.05, lados=lados(m, 6, 4, 3), tom=(1.1,) * 3)
+        m._dano = 0.5
         m.vara((-0.36, ys, 0.95), (0.36, ys, 0.95), 0.045, lados=lados(m, 6, 4, 3), tom=(1.15,) * 3)
         m.caixa(-0.20, 0.20, ys - 0.03, ys + 0.03, 0.22, 0.66, 'tabua', tom=(1.3,) * 3, chanfro=0.01 if m.nivel == 0 else 0)
         m.vara((0, ys, 0.64), (0, ys, 1.16), 0.022, lados=4, tom=(1.0,) * 3)
+        m._dano = 9
         # a bica e o cocho
         m.caixa(-0.10, 0.10, -1.16, ys - 0.02, 0.20, 0.26, 'tabua', tom=(1.1,) * 3, eixo_u=(1, 0, 0))
         m.caixa(-0.34, 0.34, -1.40, -1.14, 0, 0.17, 'tronco', tom=(1.1,) * 3, chanfro=0.02 if m.nivel == 0 else 0)

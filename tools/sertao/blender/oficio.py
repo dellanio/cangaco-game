@@ -156,11 +156,14 @@ def toldo(m, x0, x1, y0, y1, z, cor, tabuleiro=None):
         for i in range(faixas):
             v0, v1 = y0 - b + (y1 - y0 + 2 * b) * i / faixas, y0 - b + (y1 - y0 + 2 * b) * (i + 1) / faixas
             t = cor if i % 2 == 0 else claro
+            # o pano rasga por faixa: a avaria mostra as varas
+            m._dano = 0.15 + 0.75 * ((i * 5 + round(x0 * 7)) % faixas + 0.5) / faixas
             for xa, xb, za, zb in ((x0 - b, xm, z - 0.05, z + 0.30), (xm, x1 + b, z + 0.30, z - 0.05)):
                 q = [(xa, v0, za), (xb, v0, zb), (xb, v1, zb), (xa, v1, za)]
                 m.face(q, 'pano', tom=t)
                 if m.nivel == 0: m.face(q[::-1], 'pano', tom=tuple(k * 0.55 for k in t))
         # a saia da frente
+        m._dano = 0.6
         for xa, xb, za, zb in ((x0 - b, xm, z - 0.05, z + 0.30), (xm, x1 + b, z + 0.30, z - 0.05)):
             m.face([(xa, y0 - b, za - 0.09), (xb, y0 - b, zb - 0.09), (xb, y0 - b, zb), (xa, y0 - b, za)], 'pano', tom=tuple(k * 0.9 for k in cor))
     if tabuleiro is not None:

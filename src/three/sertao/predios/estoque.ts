@@ -83,6 +83,22 @@ export function pontoPadrao(onde: string, largo: number, fundo: number): Ancora 
   return { x: (largo / 2 - 0.3) * (leste ? 1 : -1), y: 0, z: fundo / 2 - 0.28 - 0.32 * fila };
 }
 
+/** Folga da passagem de cada lado do meio da porta, e quanto a pilha pode passar da beira do lote. */
+const PASSAGEM = 0.13;
+const SOBRA = { x: 0.12, z: 0.06 } as const;
+/** Onde a pilha fica de verdade, e em que tamanho: o ponto do modelo, trazido para dentro do lote e para fora da porta quando a
+ *  mercadoria e grande demais para ele. A feira troca de tudo: um ferrao tem uma celula e meia, e um cavalo quase isso de fundo. */
+export function encaixe(c: Ancora, peca: { readonly largo: number; readonly fundo: number }, bicho: boolean, escala: number, lote: readonly [number, number], porta: Ancora | undefined): { x: number; z: number; escala: number; fileira: number } {
+  const fileira = porFileira(peca.largo * escala, bicho);
+  let meia = (fileira * peca.largo * escala * 1.04) / 2;
+  if (porta !== undefined && c.y < 0.5 && c.z > porta.z) {
+    const livre = Math.abs(c.x - porta.x) - PASSAGEM;
+    if (meia > livre) { escala *= livre / meia; meia = livre; }
+  }
+  const [bx, bz] = [lote[0] / 2 + SOBRA.x - meia, lote[1] / 2 + SOBRA.z - (peca.fundo * escala) / 2];
+  return { x: Math.min(bx, Math.max(-bx, c.x)), z: Math.min(bz, Math.max(-bz, c.z)), escala, fileira };
+}
+
 export interface Estoque {
   /** Centros das pilhas, para a sombra de contato: x, z alternados. */
   readonly chao: number[];
@@ -116,16 +132,17 @@ export function criarEstoque(familia: FamiliaDePecas, acervo: Acervo, alturas: A
     chao.length = 0; aVista.length = 0;
     for (const { v, pilhas } of lista) {
       const ancoras = acervo.predios.get(v.tipo)?.ancoras ?? {};
+      const lote = [v.lote.x1 - v.lote.x0, v.lote.z1 - v.lote.z0] as const;
       for (const p of pilhas) {
         const peca = pecas.get(p.mercadoria); const m = medidas.get(p.mercadoria);
         if (peca === undefined || m === undefined) continue;
-        const c = ancoras[p.onde] ?? pontoPadrao(p.onde, v.lote.x1 - v.lote.x0, v.lote.z1 - v.lote.z0);
-        const x = v.cx + c.x; const z = v.cz + c.z;
+        const c = ancoras[p.onde] ?? pontoPadrao(p.onde, ...lote);
         const y = alturas.em(v.cx, v.cz) + c.y;
         const bicho = BICHOS.has(p.mercadoria);
         const n = bicho ? Math.min(2, p.n) : p.n;
-        const t = v.tipo === ID_DO_ARMAZEM ? NO_ARMAZEM : 1;
-        const fileira = porFileira(m.largo * t, bicho);
+        // na obra a porta ainda nao existe
+        const { x: dx, z: dz, escala: t, fileira } = encaixe(c, m, bicho, v.tipo === ID_DO_ARMAZEM ? NO_ARMAZEM : 1, lote, p.onde.startsWith('obra') ? undefined : ancoras['porta']);
+        const x = v.cx + dx; const z = v.cz + dz;
         if (c.y < 0.1) chao.push(x, z);
         aVista.push({ predio: v.id, mercadoria: p.mercadoria, n, x, z });
         for (let i = 0; i < n; i += 1) {

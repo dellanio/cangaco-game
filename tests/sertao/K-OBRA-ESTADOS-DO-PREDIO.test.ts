@@ -32,17 +32,18 @@ const cena = (p: Predio | null, tick: number, s: GameState = base): GameState =>
   ...s, tick, events: [], predios: p === null ? { porId: {}, ordem: [] } : { porId: { [p.id]: p }, ordem: [p.id] },
 });
 
-/** Quantas faces do modelo a placa desenharia: a mesma conta do vertice (`materia/peca.ts`). */
-function faces(tipo: string, comoEsta: number, dano: number): { de: number; entulho: number } {
+/** Quantas faces do modelo a placa desenharia: a mesma conta do vertice (`materia/peca.ts`). `daObra` sao os marcos e o andaime,
+ *  que somem antes do fim; `de` sao as que ficam. */
+function faces(tipo: string, comoEsta: number, dano: number): { de: number; daObra: number; entulho: number } {
   const g = acervo.predios.get(tipo)!.niveis[0]!; const d = g.getAttribute('aDados') as BufferAttribute; const ix = g.index!;
   const caiu = dano >= 0.98;
-  let de = 0; let entulho = 0;
+  let de = 0; let daObra = 0; let entulho = 0;
   for (let k = 0; k < ix.count; k += 3) {
     const i = ix.getX(k);
     if (d.getY(i) === 0) { if (caiu) entulho += 1; continue; }
-    if (comoEsta >= d.getY(i) && comoEsta <= d.getZ(i) && (caiu ? 8 : dano) < d.getW(i)) de += 1;
+    if (comoEsta >= d.getY(i) && comoEsta <= d.getZ(i) && (caiu ? 8 : dano) < d.getW(i)) { if (d.getZ(i) < 1) daObra += 1; else de += 1; }
   }
-  return { de, entulho };
+  return { de, daObra, entulho };
 }
 
 describe('K-OBRA-ESTADOS-DO-PREDIO', () => {
@@ -58,15 +59,17 @@ describe('K-OBRA-ESTADOS-DO-PREDIO', () => {
       const vistos = passos.map(([, p], i) => {
         t.passo(cena(p, i + 1)); t.quadro();
         const v = t.mundo.predios.naTela.get('casa')!;
-        return { estado: v.estado, faces: faces(tipo, v.obra, v.dano).de, obra: v.obra };
+        return { estado: v.estado, faces: faces(tipo, v.obra, v.dano), obra: v.obra };
       });
       expect(vistos.map((v) => v.estado), tipo).toEqual(passos.map(([nome]) => nome));
-      const [planta, nivelando, meia, inteira, avariada, queimando] = vistos.map((v) => v.faces) as [number, number, number, number, number, number];
-      // a planta tem so os marcos; o alicerce aparece com a enxada; a parede, com o martelo
-      expect(planta, `${tipo}: planta`).toBeGreaterThan(0);
+      const [planta, nivelando, meia, inteira, avariada, queimando] = vistos.map((v) => v.faces.de) as [number, number, number, number, number, number];
+      // a planta tem so os marcos; o alicerce aparece com a enxada; a parede, com o martelo; e pronta ela nao guarda marco nem andaime
+      expect(vistos[0]!.faces.daObra, `${tipo}: planta`).toBeGreaterThan(0);
+      expect(planta, `${tipo}: planta`).toBe(0);
+      expect(vistos[3]!.faces.daObra, `${tipo}: pronta`).toBe(0);
       expect(nivelando, `${tipo}: chao`).toBeGreaterThan(planta);
       expect(meia, `${tipo}: obra`).toBeGreaterThan(nivelando);
-      expect(inteira, `${tipo}: pronta`).toBeGreaterThan(planta * 4);
+      expect(inteira, `${tipo}: pronta`).toBeGreaterThan(meia);
       // a avaria tira pedaco, e o fogo tira mais
       expect(queimando, `${tipo}: fogo`).toBeLessThan(inteira);
       expect(avariada, `${tipo}: avaria`).toBeLessThanOrEqual(inteira);
@@ -147,7 +150,8 @@ describe('K-OBRA-ESTADOS-DO-PREDIO', () => {
     it('nao muda a regra: a mesma celula aceita planta, e a planta tira o entulho', () => {
       const t = cair();
       const limpo = cena(null, 5);
-      const depois = step(limpo, [{ type: 'PlaceBlueprint', buildingId: 'mill', ...lugar }]);
+      // a casa do coronel tem o mesmo lote e so pede o armazem, que esta partida ja teve
+      const depois = step(limpo, [{ type: 'PlaceBlueprint', buildingId: 'schoolhouse', ...lugar }]);
       expect(depois.predios.ordem).toHaveLength(1);
       expect(t.visao.predio('casa')).toBe(false);
       t.passo(depois); t.quadro();

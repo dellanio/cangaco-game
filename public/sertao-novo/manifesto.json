@@ -2010,12 +2010,12 @@
    "script": "tools/sertao/blender/gerar_predios.py",
    "licenca": "propria do projeto",
    "triangulos": [
-    3413,
-    1130,
+    3328,
+    1105,
     132
    ],
-   "bytes": 527432,
-   "sha256": "826776b28a02d971c5c0b3775f5bb191c16cbb11b6c10cacbe87274e817cd976"
+   "bytes": 514136,
+   "sha256": "ebb79e4008a044133448ddc9be7882922e368bd69b7859c0fa7ae948aa392816"
   },
   {
    "id": "predios/fishermans",
@@ -2032,8 +2032,8 @@
     979,
     132
    ],
-   "bytes": 414100,
-   "sha256": "6b665053c6b3c1d176677821cb244293cf1b02587c549009af96c1a0b9bb4f55"
+   "bytes": 414204,
+   "sha256": "0ba6f45cb253a67ef74de1f6a7732cbf48135617c5aea909486df6f1136e9118"
   },
   {
    "id": "predios/gold_mine",
@@ -2046,12 +2046,12 @@
    "script": "tools/sertao/blender/gerar_predios.py",
    "licenca": "propria do projeto",
    "triangulos": [
-    777,
-    427,
+    857,
+    451,
     125
    ],
-   "bytes": 153948,
-   "sha256": "0a1d2a6f9927664970b5870d09af74b0f5b87f8d1a37e57d195964def8319e5c"
+   "bytes": 166220,
+   "sha256": "b16e48fce6a699196921dd5c418ec2c4c3e4e213495fb56721388865b7c85166"
   },
   {
    "id": "predios/inn",
@@ -2082,12 +2082,12 @@
    "script": "tools/sertao/blender/gerar_predios.py",
    "licenca": "propria do projeto",
    "triangulos": [
-    1260,
-    472,
-    152
+    1302,
+    486,
+    156
    ],
-   "bytes": 218428,
-   "sha256": "dfd8a2dc3e3f6133ac444eeca57d26759a4e886ceceea3528622825dcf9dcc5f"
+   "bytes": 225760,
+   "sha256": "e92a484badb1b9a264de8e4b456d699380a78d098b382e10f46d74660eb30dbb"
   },
   {
    "id": "predios/iron_smithy",
@@ -2122,8 +2122,8 @@
     939,
     162
    ],
-   "bytes": 450196,
-   "sha256": "2f1e7d115b3e8a89a5eafca3035b3b19ccf0454cf7f120d98feacb1852546dd4"
+   "bytes": 450192,
+   "sha256": "2ba92130caba07f14840edb974cfd3c59dbedc0cf7b9ed041d9b6d4240874316"
   },
   {
    "id": "predios/metallurgists",
@@ -2176,8 +2176,8 @@
     740,
     116
    ],
-   "bytes": 323852,
-   "sha256": "cadfdf75b0c2ee3af954ec73d66e7af15a2ab514000a5669813874d8abbbd93d"
+   "bytes": 323696,
+   "sha256": "0ad4f0a638b4123b2243ec2e2285d90b99192ec4a710678ef99de05a8872e0d3"
   },
   {
    "id": "predios/reservoir",
@@ -2190,12 +2190,12 @@
    "script": "tools/sertao/blender/gerar_predios.py",
    "licenca": "propria do projeto",
    "triangulos": [
-    1568,
-    676,
-    180
+    1592,
+    690,
+    186
    ],
-   "bytes": 269664,
-   "sha256": "1c2600d2c03664fc73942b817ccfb1f7a71c0d0cac48746224fee46559cdb53e"
+   "bytes": 276476,
+   "sha256": "2888799e61ff69b3b4883827f6f17603241518c3fa8925490e8c67ce7e60c2d8"
   },
   {
    "id": "predios/sawmill",
@@ -2302,8 +2302,8 @@
     684,
     133
    ],
-   "bytes": 304996,
-   "sha256": "211eca42c15a6e96ccb0903dbf977506aeaac41fb9779ca195f954d8be8f6eed"
+   "bytes": 304944,
+   "sha256": "2ad33a511230fdaaf5de6746a1ff3c734bea7253929100feee1ccd846d099c4f"
   },
   {
    "id": "predios/town_hall",
@@ -2392,8 +2392,8 @@
     860,
     179
    ],
-   "bytes": 384560,
-   "sha256": "9f23ccc0d67d982414b57f3663a3f03de509dccdd2d7b3c4c636298fb43c3402"
+   "bytes": 384456,
+   "sha256": "caecf14677d3a19eb02e90b9453fba189451ab35c217d91674242499723c49cf"
   },
   {
    "id": "predios/woodcutters",
@@ -2410,8 +2410,8 @@
     612,
     123
    ],
-   "bytes": 284972,
-   "sha256": "2164d64b1a5a2a4f51a29d77aef9748f6f5adcfa4cf8483e54043a0317251dcf"
+   "bytes": 284816,
+   "sha256": "e296a19ff4150bf49ebd72b7c941b87d4bf70231d4d44bdb36518014747ccb76"
   },
   {
    "id": "retratos/animal_breeder",

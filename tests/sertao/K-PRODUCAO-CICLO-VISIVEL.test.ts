@@ -46,7 +46,11 @@ describe('K-PRODUCAO-CICLO-VISIVEL', () => {
       linha['sem-gente'] = placaEm({ ...s, predios: { ...s.predios, porId: { casa: { ...aCasa(s), ocupante: null } } } });
       const vazia = casa(tipo, { estoque: { entrada: Object.fromEntries(Object.keys(receita.entra).map((m) => [m, 0])), saida: { ...aCasa(s).estoque.saida } } });
       // a casa de colheita nao tem o que colher: o campo da prova nao tem roca, mata nem veio
-      linha['sem-insumo'] = placaEm(step({ ...vazia, recursos: {} }, []));
+      const semNada = { ...vazia, recursos: {} };
+      const soColhe = Object.entries(receita.modos?.porModo ?? {}).find(([, m]) => !m.planta)?.[0];
+      // o lenhador que planta tem trabalho no chao limpo: ele so fica sem insumo no modo de so cortar
+      if (soColhe !== undefined) expect(placaEm(step(semNada, [])), `${tipo} planta`).toBeNull();
+      linha['sem-insumo'] = placaEm(step(soColhe === undefined ? semNada : mudar(semNada, { producao: { ...aCasa(semNada).producao!, modo: soColhe } }), []));
       const primeira = Object.keys(receita.sai)[0]!;
       const lotada = mudar(casa(tipo), { estoque: { entrada: aCasa(casa(tipo)).estoque.entrada, saida: { ...aCasa(s).estoque.saida, [primeira]: gameData.producao.estoqueInternoPorPredio.saida } }, producao: { ...aCasa(s).producao!, progresso: receita.ticksDoCiclo, ...(receita.escolheSaida ? { escolha: { ...aCasa(s).producao!.escolha!, emCurso: primeira } } : {}) } });
       if (receita.colheita === null) linha['saida-cheia'] = placaEm(step(lotada, []));

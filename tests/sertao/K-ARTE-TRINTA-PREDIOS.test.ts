@@ -5,7 +5,7 @@ import type { BufferAttribute, BufferGeometry } from 'three';
 import { gameData } from '../../src/sim/data';
 import type { PredioCompleto } from '../../src/sim/state';
 import { ALTO_TIPICO } from '../../src/three/sertao/predios/camada';
-import { ARMAS_DO_QUARTEL, BICHOS, NO_ARMAZEM, pilhasDaCasa, pontoPadrao, porFileira } from '../../src/three/sertao/predios/estoque';
+import { ARMAS_DO_QUARTEL, BICHOS, encaixe, NO_ARMAZEM, pilhasDaCasa, pontoPadrao } from '../../src/three/sertao/predios/estoque';
 import { ANDAR, andarDaParte } from '../../src/three/sertao/materia/familia-de-pecas';
 import type { Modelo } from '../../src/three/sertao/materia/glb';
 import { DEGRAUS, nivelDeDetalhe } from '../../src/three/sertao/nucleo/detalhe';
@@ -61,6 +61,19 @@ function parecidas(a: Vulto, b: Vulto): number {
   return comum / soma;
 }
 
+/** Cada mercadoria que o jogo pode por em cada ponto da casa, lida da propria regra das pilhas com a gaveta cheia. */
+function oQueCabeVer(id: string): (readonly [string, string])[] {
+  const tudo = gameData.economia.mercadorias;
+  const pares: (readonly [string, string])[] = [['obra0', 'timber'], ['obra1', 'stone']];
+  // o armazem guarda de tudo em qualquer vaga, e a feira troca de tudo em qualquer banca
+  if (id === 'storehouse') return [...pares, ...[0, 1, 2, 3].flatMap((i) => tudo.map((m) => [`estoque${String(i)}`, m] as const))];
+  if (id === 'marketplace') return [...pares, ...['entrada', 'saida'].flatMap((l) => [0, 1, 2].flatMap((i) => tudo.map((m) => [`${l}${String(i)}`, m] as const)))];
+  const guarda: Readonly<Record<string, readonly string[]>> = { schoolhouse: ['gold'], town_hall: ['gold'], watchtower: ['stone'], church: [], reservoir: [] };
+  const cheia = Object.fromEntries((guarda[id] ?? tudo).map((m) => [m, 5]));
+  const p = { id: 'x', lado: 0, tipo: id, gx: 0, gy: 0, estado: 'completo', hp: 1, estoque: { entrada: cheia, saida: guarda[id] === undefined ? cheia : {} } } as unknown as PredioCompleto;
+  return [...pares, ...pilhasDaCasa(p, []).map((q) => [q.onde, q.mercadoria] as const)];
+}
+
 describe('K-ARTE-TRINTA-PREDIOS', () => {
   it('o catalogo inteiro tem casa propria, com script e hash; nada sobra', () => {
     const ids = gameData.predios.map((p) => p.id).sort();
@@ -102,22 +115,21 @@ describe('K-ARTE-TRINTA-PREDIOS', () => {
     let conferidas = 0;
     for (const [id, m] of acervo.predios) {
       const [largo, fundo] = loteDe(id) as [number, number];
-      const receita = gameData.producao.receitas[id];
-      const tudo = gameData.economia.mercadorias;
-      const onde: [string, readonly string[]][] = [['obra0', ['timber']], ['obra1', ['stone']]];
-      Object.keys(receita?.entra ?? {}).forEach((x, i) => onde.push([`entrada${String(i)}`, [x]]));
-      Object.keys(receita?.sai ?? {}).forEach((x, i) => onde.push([`saida${String(i)}`, [x]]));
-      for (const nome of Object.keys(m.ancoras)) if (/^(estoque|entrada|saida)\d+$/.test(nome) && !onde.some(([o]) => o === nome)) onde.push([nome, tudo]);
       const porta = m.ancoras['porta']!;
-      for (const [nome, quais] of onde) for (const q of quais) {
+      for (const [nome, q] of oQueCabeVer(id)) {
         const c = m.ancoras[nome] ?? pontoPadrao(nome, largo, fundo);
-        const t = id === 'storehouse' ? NO_ARMAZEM : 1;
         const peca = medida.get(q)!; const bicho = BICHOS.has(q);
-        const meia = (porFileira(peca.largo * t, bicho) * peca.largo * t * 1.04) / 2;
+        const naObra = nome.startsWith('obra');
+        const inteira = id === 'storehouse' ? NO_ARMAZEM : 1;
+        const e = encaixe(c, peca, bicho, inteira, [largo, fundo], naObra ? undefined : porta);
+        const meia = (e.fileira * peca.largo * e.escala * 1.04) / 2;
         conferidas += 1;
-        if (Math.abs(c.x) + meia > largo / 2 + 0.12 || Math.abs(c.z) + (peca.fundo * t) / 2 > fundo / 2 + 0.06) erros.push(`${id} ${nome} ${q} sai do lote`);
+        if (Math.abs(e.x) + meia > largo / 2 + 0.121 || Math.abs(e.z) + (peca.fundo * e.escala) / 2 > fundo / 2 + 0.061) erros.push(`${id} ${nome} ${q} sai do lote`);
         // a pilha da obra some quando a casa fica pronta: a porta ainda nem existe
-        if (!nome.startsWith('obra') && c.y < 0.5 && c.z > porta.z && Math.abs(c.x - porta.x) < meia + 0.13) erros.push(`${id} ${nome} ${q} na frente da porta`);
+        if (!naObra && c.y < 0.5 && e.z > porta.z && Math.abs(e.x - porta.x) < meia + 0.129) erros.push(`${id} ${nome} ${q} na frente da porta`);
+        // encolhida demais ela deixa de ser a mesma peca
+        if (e.escala < inteira * 0.6) erros.push(`${id} ${nome} ${q} encolhida a ${e.escala.toFixed(2)}`);
+        if (Math.hypot(e.x - c.x, e.z - c.z) > 0.3) erros.push(`${id} ${nome} ${q} longe do ponto dela`);
       }
     }
     expect(conferidas).toBeGreaterThan(100);

@@ -42,7 +42,7 @@ import {
   caminhoAteOPosto, caminhoDoLaborer, cancelarConstrucoesDe, postoLivreDaObra, liberar, reclamarMelhorDoLaborer, removerTarefa, TIPO_QUE_CONSTROI,
 } from '../jobs';
 import type { MotivoDeLiberacao } from '../jobs';
-import { alvoDeNivelamento, esforcoDaObra, hpTotalDoTipo, obraNivelada, obraTrabalhavel, temOQuePregar } from '../obra';
+import { alvoDeNivelamento, esforcoDaObra, hpTotalDoTipo, obraNivelada, obraTrabalhavel, temOQuePregar, tetoDeHp } from '../obra';
 import { passoAndavel } from '../pathfinding';
 import type { TileDeGrid } from '../estradas';
 import { andar, chegou, comPredio, comUnidade, dadosDaFsm, ficarOcioso, noTile, ocioso, passoDeLado } from '../units/movimento';
@@ -266,7 +266,10 @@ function passoMartelando(state: GameState, u: Unidade, dados: GameData): Passo {
 
   const hpTotal = hpTotalDoTipo(obra.tipo, dados);
   // o que a obra perdeu em golpes nao volta com o martelo: ela acaba com o material dela, e ferida
-  const hp = Math.min(obra.hp + dados.construcao.hpPorMartelada, hpTotal - (obra.obra.ferida ?? 0));
+  // (sem ferida nada muda: a martelada que ja estava no ar quando o material acabou continua valendo)
+  const ferida = obra.obra.ferida ?? 0;
+  const limite = ferida === 0 ? hpTotal : tetoDeHp(obra, dados) - ferida;
+  const hp = Math.max(obra.hp, Math.min(obra.hp + dados.construcao.hpPorMartelada, limite));
   const martelada: PredioEmObra = { ...obra, hp };
   if (esforcoDaObra(martelada) >= hpTotal) {
     // D-TRANSPORTE-01a: o armazem novo herda o que o primeiro do lado bloqueia

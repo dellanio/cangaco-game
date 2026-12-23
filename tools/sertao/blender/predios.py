@@ -188,17 +188,18 @@ def rocado(m):
     for a, b in (((x1, y0), (x1, y1)), ((x0, y1), (x0, y0))): empena(m, a, b, z1, 1.66, 'taipa', tom=t)
     telhado_duas_aguas(m, x0, x1, y0, y1, z1, 1.66, 'palha', beiral=0.14, oitao=0.16)
     # o alpendre
-    telhado_uma_agua(m, x0, x1, -0.62, y0 + 0.02, 0.84, 1.02, 'palha', beiral=0.1, oitao=0.12, tom=0.95)
+    telhado_uma_agua(m, x0, x1, -0.62, y0 + 0.02, 0.96, 1.08, 'palha', beiral=0.08, oitao=0.12, tom=0.95)
     with m.fase('esqueleto'):
-        for x in (-1.72, -0.94, -0.18, 0.54) if m.nivel < 2 else (-1.72, 0.54): m.vara((x, -0.6, 0), (x, -0.6, 0.86), 0.042, tom=(0.95,) * 3)
-        m.vara((-1.86, -0.6, 0.83), (0.68, -0.6, 0.83), 0.034, tom=(0.9,) * 3)
+        for x in (-1.72, -0.84, -0.14, 0.54) if m.nivel < 2 else (-1.72, 0.54): m.vara((x, -0.6, 0), (x, -0.6, 0.98), 0.042, tom=(0.95,) * 3)
+        m.vara((-1.86, -0.6, 0.94), (0.68, -0.6, 0.94), 0.034, tom=(0.9,) * 3)
     with m.fase('objeto'):
         # espigas penduradas na trave
         if m.nivel < 2:
             for i in range(13 if m.nivel == 0 else 5):
                 x = -1.62 + 2.05 * i / (12 if m.nivel == 0 else 4)
                 h = m.acaso(0.13, 0.19)
-                m.torno((x, -0.67, 0.8 - h), [(0.0, 0.0), (0.03, 0.035), (0.034, h * 0.6), (0.012, h)], 'liso', lados=5, tom=tuple(k * m.acaso(0.9, 1.15) for k in linear('#e0b040')))
+                if abs(x + 1.14) < 0.22: continue  # na frente da porta passa gente
+                m.torno((x, -0.67, 0.91 - h), [(0.0, 0.0), (0.03, 0.035), (0.034, h * 0.6), (0.012, h)], 'liso', lados=5, tom=tuple(k * m.acaso(0.9, 1.15) for k in linear('#e0b040')))
         # enxada e cocho
         m.vara((0.66, -0.5, 0.0), (0.72, 0.06, 0.92), 0.015, lados=4, tom=(1.2,) * 3)
         m.caixa(0.6, 0.76, -0.58, -0.5, 0.0, 0.03, 'metal')
@@ -248,7 +249,7 @@ def lenhador(m):
             a, b, c = (x, y0, 0.98), (x, y1, 0.98), (x, y1, 1.5)
             m.face([a, b, c] if s > 0 else [b, a, c], 'tabua', tom=(0.9,) * 3)
         m.quadro((x1, y1, 0.98), (x0, y1, 0.98), (x0, y1, 1.5), (x1, y1, 1.5), 'tabua', tom=(0.9,) * 3)
-    telhado_uma_agua(m, x0, x1, y0 - 0.06, y1 + 0.08, 0.98, 1.56, 'palha', beiral=0.2, oitao=0.14, tom=0.78)
+    telhado_uma_agua(m, x0, x1, y0 - 0.06, y1 + 0.08, 1.05, 1.60, 'palha', beiral=0.16, oitao=0.14, tom=0.78)
     with m.fase('objeto'):
         m.torno((0.86, -0.42, 0), [(0.17, 0), (0.155, 0.27), (0, 0.27)], 'tronco', lados=9, tom=(1.0,) * 3)
         m.vara((0.82, -0.42, 0.26), (1.14, -0.52, 0.56), 0.017, lados=4, tom=(1.3,) * 3)
