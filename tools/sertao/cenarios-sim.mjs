@@ -62,16 +62,18 @@ export function criarCenarios({ criarFase, tileAndavel, dados, k = 0 }) {
   };
 
   /**
-   * A luta que nao acaba na corrida: `porLado` e mais do que a meta, porque a meta e quanta gente ainda esta viva no fim. A ordem dos dois
-   * lados sai no segundo passo, e dali em diante ninguem manda mais nada: a pagina, que so tem um lado, continua igual ao Node.
+   * A luta que nao acaba na corrida. Com a vida normal, 190 contra 190 viram 98 pessoas em 60 s: o fim da corrida mediria uma vila vazia.
+   * Aqui cada soldado comeca com `folego` golpes de vida, muito mais que os 2 a 8 da regra, para a briga durar o que a medida dura. So a vida
+   * inicial muda: golpe, tiro, busca de alvo e morte sao os do jogo. A ordem dos dois lados sai no segundo passo, e dali em diante ninguem
+   * manda mais nada: a pagina, que so tem um lado, continua igual ao Node.
    */
-  const continuo = (porLado, colunas) => () => {
+  const continuo = (porLado, colunas, folego) => () => {
     const inicial = criarFase(FASE, dados).unidades.ordem.length;
     const estado = comUnidades(inicial + porLado * 2, (i) => {
       const lado = i % 2;
       const n = Math.floor(i / 2);
       const fila = Math.floor(n / colunas);
-      return { tipo: TROPA[(n + fila) % TROPA.length], lado, gx: k + 75 - Math.floor(colunas / 2) + (n % colunas), gy: k + (lado === 0 ? 72 - fila : 82 + fila), direcao: lado === 0 ? 4 : 0 };
+      return { tipo: TROPA[(n + fila) % TROPA.length], lado, gx: k + 75 - Math.floor(colunas / 2) + (n % colunas), gy: k + (lado === 0 ? 74 - fila : 80 + fila), direcao: lado === 0 ? 4 : 0, hp: folego };
     });
     const novas = estado.unidades.ordem.slice(inicial).map((id) => estado.unidades.porId[id]);
     const [do0, do1] = [0, 1].map((lado) => novas.filter((u) => u.lado === lado).map((u) => u.id));
@@ -103,6 +105,6 @@ export function criarCenarios({ criarFase, tileAndavel, dados, k = 0 }) {
   return {
     'mista-120': mista(120), 'mista-300': mista(300), 'mista-600': mista(600), 'mista-1000': mista(1000),
     'batalha-60x60': batalha(60), 'batalha-150x150': batalha(150), 'batalha-300x300': batalha(300), empates: empates(),
-    'combate-continuo-300': continuo(190, 30), 'combate-continuo-600': continuo(380, 44),
+    'combate-continuo-300': continuo(170, 34, 60), 'combate-continuo-600': continuo(345, 46, 60),
   };
 }

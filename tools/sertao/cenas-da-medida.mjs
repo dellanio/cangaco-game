@@ -19,8 +19,8 @@ export const BRIGA_MINIMA = 0.25;
 export const CENAS = {
   'vila-120': { cenario: 'mista-120', camera: { gx: 95, gy: 66 }, gente: 100, briga: false },
   'vila-viva-120': { salvo: 'docs/propostas/evidencias/cadeias/vila.json', camera: { gx: 32, gy: 35 }, gente: 110, briga: false },
-  'combate-300': { cenario: 'combate-continuo-300', camera: { gx: 75, gy: 77 }, gente: 300, briga: true },
-  'combate-600': { cenario: 'combate-continuo-600', camera: { gx: 75, gy: 77 }, gente: 600, briga: true },
+  'combate-300': { cenario: 'combate-continuo-300', camera: { gx: 75, gy: 77 }, gente: 300, briga: true, folego: 60 },
+  'combate-600': { cenario: 'combate-continuo-600', camera: { gx: 75, gy: 77 }, gente: 600, briga: true, folego: 60 },
   'desenho-1000': { cenario: 'mista-1000', camera: { gx: 95, gy: 85 }, gente: 1000, briga: false, parada: true },
 };
 

@@ -11672,7 +11672,8 @@ não mudam para caber no resultado.
 não prova a meta de batalha.
 **Aceite (escrito antes do código):**
 1. **A cena é o que o nome diz.** A situação sai pronta da simulação, com as ordens dos dois lados já dadas. O medidor conta quem luta no começo, no meio e no fim da corrida; "combate" com
-   menos de 1/4 da tropa lutando em alguma das três contas reprova a corrida, em vez de entrar na tabela.
+   menos de 1/4 da tropa lutando em alguma das três contas reprova a corrida, em vez de entrar na tabela. Os soldados dessas duas cenas começam com 60 golpes de vida (a regra dá de
+   2 a 8): com a vida da regra, 380 pessoas viram 98 em 60 s, e o fim da corrida mediria um campo vazio. Só a vida inicial muda, e o registro diz isso.
 2. **A placa é a que o WebGL diz**, e o perfil é o que a página escolheu por ela: RTX no alto, Radeon no leve. Placa desconhecida ou por software fica pendente.
 3. **A matriz:** build de produção, 1920 × 1080, cinco corridas de 60 s para vila-viva-120 (a vila que o jogador automático montou por ordens, com as cadeias andando), vila-120 (a cena do B0, para
    comparar), combate-300, combate-600 e desenho-1000 em cada placa. Em combate, o número é o de quem ainda está vivo no fim da corrida. Cada corrida guarda FPS, quadro p50/p95/p99, CPU

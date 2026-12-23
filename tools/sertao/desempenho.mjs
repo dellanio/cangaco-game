@@ -95,7 +95,7 @@ async function correr(jogo, placa, caso, corrida) {
   const linha = {
     placaPedida: placa, gpu, caso, corrida, fps: Number((quadros.length / medido.duracao).toFixed(1)), quadroMs: quantis(quadros), cpuPorQuadroMs: quantis(cpu), cpuPorPassoMs: quantis(passo),
     desenhoMs: quantis(desenho), gpuMs: daPlaca.length > 0 ? quantis(daPlaca) : consulta, ...resto, duracao: Number(medido.duracao.toFixed(1)),
-    passosEsperados: cena.parada === true ? 0 : Math.round(medido.duracao * 10 * velocidade), texturaMiB: textura.MiB, comeco, meio, fim, soDesenho: cena.parada === true,
+    passosEsperados: cena.parada === true ? 0 : Math.round(medido.duracao * 10 * velocidade), texturaMiB: textura.MiB, comeco, meio, fim, soDesenho: cena.parada === true, golpesDeVidaNoComeco: cena.folego ?? null,
   };
   const nome = `${placa}/${caso}, corrida ${corrida}`;
   afirmar(PLACAS[placa].nome.test(gpu), `${nome}: placa ${gpu}`);
