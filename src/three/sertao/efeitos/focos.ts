@@ -9,6 +9,8 @@ const QUANTOS = 3;
 const DO_MEIO = 0.5;
 /** Mais perto que isto, dois focos viram uma labareda so. */
 const SEPARADOS = 0.22;
+/** Abaixo disto e trilho, degrau ou soleira: fogo rente ao chao se le como fogueira, e nao como casa em chamas. */
+const RENTE = 0.25;
 /** Agua e coisa lisa: nunca pega fogo, nem na falta de outra. */
 const LISO = 17;
 /** Tabua, tronco, telha (o ripado arde por baixo), palha, pano, couro e ramo. Pedra, barro e agua nao pegam fogo. */
@@ -29,8 +31,9 @@ export function focosDaCasa(m: Modelo): readonly Foco[] {
     const area = Math.abs((p.getX(b) - p.getX(a)) * (p.getZ(c) - p.getZ(a)) - (p.getX(c) - p.getX(a)) * (p.getZ(b) - p.getZ(a))) / 2;
     if (area < FACE_MINIMA) continue;
     const materia = Math.round(d.getX(a));
-    if (materia === LISO) continue;
-    (ARDE.has(materia) ? ardem : resto).push([(p.getX(a) + p.getX(b) + p.getX(c)) / 3, (p.getY(a) + p.getY(b) + p.getY(c)) / 3, (p.getZ(a) + p.getZ(b) + p.getZ(c)) / 3]);
+    const y = (p.getY(a) + p.getY(b) + p.getY(c)) / 3;
+    if (materia === LISO || y < RENTE) continue;
+    (ARDE.has(materia) ? ardem : resto).push([(p.getX(a) + p.getX(b) + p.getX(c)) / 3, y, (p.getZ(a) + p.getZ(b) + p.getZ(c)) / 3]);
   }
   const alto = Math.max(0, ...ardem.map((f) => f[1]));
   const focos: Foco[] = [];

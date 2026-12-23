@@ -35,6 +35,10 @@ def linear(hexa):
     return tuple(canal(int(hexa[i:i + 2], 16)) for i in (1, 3, 5))
 
 
+# onde o empeno le o ruido para leste, norte e alto
+DESVIOS = (Vector((9.3, -1.5, -7.9)), Vector((0, 0, 0)), Vector((6.3, 0.2, -2.7)))
+
+
 class Malha:
     def __init__(self, nome, nivel=0, semente=1):
         self.nome, self.nivel = nome, nivel
@@ -265,13 +269,16 @@ class Malha:
 
     # ---- acabamento de tudo
     def entortar(self, quanto=0.02, passo=1.1):
-        """Casa de mao: um empeno suave e unico para o lote inteiro (sem abrir fresta). Peca movel fica reta."""
+        """Casa de mao: um empeno suave e unico para o lote inteiro (sem abrir fresta). Peca movel fica reta.
+
+        `noise.noise_vector` faria o mesmo, mas sorteia o deslocamento a cada processo: o mesmo script dava outro arquivo a cada vez."""
         if self.nivel == 2: return
         semente = Vector((self.sorte.uniform(0, 50), self.sorte.uniform(0, 50), 0))
         for f in self.faces:
             if f['parte']: continue
             for i, p in enumerate(f['p']):
-                d = noise.noise_vector(p * passo + semente)
+                q = p * passo + semente
+                d = Vector([noise.noise(q + o) for o in DESVIOS])
                 k = min(1.0, max(0.0, p.z) / 0.25)
                 f['p'][i] = p + Vector((d.x * k, d.y * k, d.z * k * 0.8)) * quanto
 

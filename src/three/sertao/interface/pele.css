@@ -1,0 +1,24 @@
+/* K-TELA-PELE-DE-CORDEL — os acertos de texto da pagina nova sobre src/ui/estilo.css. So `sertao.html` carrega esta folha: `/` e
+   `/three.html` ficam como estao. O `body` na frente vence a regra de la sem depender da ordem em que as folhas chegam. */
+
+/* as abas na largura toda da barra, na mesma altura: a 6 px ninguem lia o nome, e o losango da ativa passava por cima dele */
+body #abas { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px; padding-left: 4px; padding-right: 4px; }
+body #abas button {
+  height: 56px; border-width: 2px; outline-offset: -4px; grid-template-rows: 34px 1fr;
+  font: 700 8.5px/1 var(--fonte-corpo); letter-spacing: -0.04em;
+}
+body #abas button::before { width: 33px; height: 33px; }
+body #abas button[aria-pressed="true"]::after { bottom: -11px; }
+
+/* o cadeado no alto do cartao, onde so ha pergaminho: embaixo ele tapava o nome da casa */
+body #menu-build .grade[data-grupo] .icone[aria-disabled="true"]::after { right: 4px; top: 4px; bottom: auto; }
+/* palavra nenhuma se parte no meio ("Mercenario|s") */
+body #menu-build .grade[data-grupo] .icone .nome { font-size: 8.6px; letter-spacing: -0.02em; overflow-wrap: normal; }
+body #menu-build .ferramentas .icone { height: 64px; }
+body #menu-build .ferramentas .icone .nome { font-size: 8px; overflow-wrap: normal; }
+
+/* nome comprido quebra a linha em vez de acabar em reticencias */
+body #distribuicao .nome, body #estatisticas .lista-estatistica .nome { white-space: normal; overflow: visible; line-height: 1.1; }
+
+/* os volumes na cor da casa, e nao no azul do navegador */
+body input[type="range"], body input[type="checkbox"] { accent-color: var(--terracota); }
