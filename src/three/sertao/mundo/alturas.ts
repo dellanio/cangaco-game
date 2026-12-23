@@ -131,7 +131,7 @@ export function criarAlturas(idDoMapa: string, codigos: Uint8Array, largura: num
     meia[i * 2] = DataUtils.toHalfFloat(atual[i]!);
     meia[i * 2 + 1] = DataUtils.toHalfFloat(Number.isNaN(nivelDaAgua[i]!) ? -9 : nivelDaAgua[i]! - RECUO_DA_AGUA - 0.6 * suave(0.4, MARGEM_MOLHADA, daAgua[i]! / POR_CELULA));
   }
-  const retalhos = new Retalhos(textura, 2);
+  const retalhos = new Retalhos(textura);
   let lidos: readonly LoteAplainado[] = [];
   function lerDe(h: Float32Array, x: number, z: number): number {
     const u = Math.min(nx - 1, Math.max(0, x * POR_CELULA)); const v = Math.min(nz - 1, Math.max(0, z * POR_CELULA));
