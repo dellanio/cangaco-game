@@ -1,0 +1,150 @@
+{
+  "fase-01-pianco": {
+    "obras": [
+      "woodcutters",
+      "sawmill",
+      "weapons_workshop",
+      "barracks",
+      "inn"
+    ],
+    "semGente": [
+      "woodcutters"
+    ],
+    "serfs": 4,
+    "laborers": 2,
+    "tropas": [
+      "militia"
+    ],
+    "encomendas": {
+      "weapons_workshop": {
+        "hand_axe": 20
+      }
+    },
+    "atacarCom": 18,
+    "atacarAte": 9000,
+    "atacarDe": 6000
+  },
+  "fase-02-patos": {
+    "obras": [
+      "woodcutters",
+      "sawmill",
+      "weapons_workshop",
+      "barracks"
+    ],
+    "semGente": [
+      "woodcutters"
+    ],
+    "serfs": 6,
+    "laborers": 3,
+    "tropas": [
+      "militia"
+    ],
+    "encomendas": {
+      "weapons_workshop": {
+        "hand_axe": 20
+      }
+    },
+    "atacarCom": 20,
+    "atacarAte": 9000
+  },
+  "fase-03-soledade": {
+    "obras": [
+      "woodcutters",
+      "sawmill",
+      "weapons_workshop",
+      "weapons_workshop"
+    ],
+    "serfs": 6,
+    "laborers": 3,
+    "tropas": [
+      "militia"
+    ],
+    "encomendas": {
+      "weapons_workshop": {
+        "hand_axe": 20
+      }
+    },
+    "atacarCom": 30,
+    "atacarDe": 4600,
+    "atacarAte": 7500
+  },
+  "fase-04-boqueirao": {
+    "obras": [
+      "quarry",
+      "woodcutters",
+      "sawmill",
+      "weapons_workshop"
+    ],
+    "serfs": 6,
+    "laborers": 3,
+    "tropas": [
+      "militia"
+    ],
+    "encomendas": {
+      "weapons_workshop": {
+        "hand_axe": 20
+      }
+    },
+    "atacarCom": null,
+    "atacarAte": null,
+    "casa": [
+      64,
+      68
+    ]
+  },
+  "fase-06-areia": {
+    "obras": [
+      "quarry",
+      "woodcutters",
+      "sawmill",
+      "weapons_workshop",
+      "woodcutters",
+      "weapons_workshop"
+    ],
+    "serfs": 8,
+    "laborers": 3,
+    "tropas": [
+      "militia"
+    ],
+    "encomendas": {
+      "weapons_workshop": {
+        "hand_axe": 20
+      }
+    },
+    "atacarCom": 50,
+    "atacarAte": 9500,
+    "atacarDe": 4500
+  },
+  "fase-08-santa-rita": {
+    "obras": [],
+    "serfs": 6,
+    "laborers": 3,
+    "tropas": [
+      "militia"
+    ],
+    "encomendas": {},
+    "atacarCom": 10,
+    "atacarAte": 0,
+    "firme": true
+  },
+  "fase-05-campina-grande": {
+    "obras": [
+      "quarry",
+      "woodcutters",
+      "sawmill",
+      "weapons_workshop"
+    ],
+    "serfs": 6,
+    "laborers": 3,
+    "tropas": [
+      "militia"
+    ],
+    "encomendas": {
+      "weapons_workshop": {
+        "hand_axe": 20
+      }
+    },
+    "atacarCom": null,
+    "atacarAte": null
+  }
+}
