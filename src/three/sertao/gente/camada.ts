@@ -29,6 +29,8 @@ export interface CamadaDeGente {
   readonly vivos: ReadonlyMap<string, Corpo>;
   readonly mortos: readonly { readonly corpo: Corpo; idade: number }[];
   readonly semModelo: ReadonlySet<string>;
+  /** O nivel de detalhe em que a gente esta desenhada agora: 0 e o mais perto. So para diagnostico. */
+  readonly nivel: number;
   /** Quantas fatias cada lote mandou por ultimo: corpos e cargas. So para diagnostico. */
   readonly fatias: readonly FamiliaDeGente['fatias'][];
   /** `golpes`: o que a luta fez neste passo, ja lido por quem monta a cena. */
@@ -44,7 +46,7 @@ export function criarCamadaDeGente(cena: Scene, a: Ambiente, acervo: Acervo, fra
   const vivos = new Map<string, Corpo>();
   const mortos: { corpo: Corpo; idade: number }[] = [];
   const semModelo = new Set<string>();
-  const apanharam = new Set<string>();
+  const apanharam = new Map<string, Golpe>();
   const escaparam = new Set<string>();
   /** Quem morreu neste passo, e o golpe que o derrubou (`null`: a fome). */
   const morreram = new Map<string, Golpe | null>();
@@ -65,7 +67,7 @@ export function criarCamadaDeGente(cena: Scene, a: Ambiente, acervo: Acervo, fra
       }
       for (const g of golpes) {
         if (g.alvo === null) continue;
-        if (g.tipo === 'acerto') { apanharam.add(g.alvo); if (g.matou) morreram.set(g.alvo, g); } else if (g.tipo === 'erro') escaparam.add(g.alvo);
+        if (g.tipo === 'acerto') { apanharam.set(g.alvo, g); if (g.matou) morreram.set(g.alvo, g); } else if (g.tipo === 'erro') escaparam.add(g.alvo);
       }
       let fica = 0;
       for (const m of mortos) { m.idade += 1; if (cair(m.corpo, clipesDe(m.corpo), HZ, m.idade)) mortos[fica++] = m; }
@@ -93,7 +95,7 @@ export function criarCamadaDeGente(cena: Scene, a: Ambiente, acervo: Acervo, fra
           c.r = cor.r; c.g = cor.g; c.b = cor.b;
           vivos.set(id, c);
         }
-        andar(c, g, clipesDe(c), HZ, apanharam.has(id), escaparam.has(id));
+        andar(c, g, clipesDe(c), HZ, apanharam.has(id), escaparam.has(id), apanharam.get(id) ?? null);
       }
       sujo = true;
     },
@@ -115,6 +117,7 @@ export function criarCamadaDeGente(cena: Scene, a: Ambiente, acervo: Acervo, fra
       corpos.enviar(); cargas.enviar();
     },
     reiniciar() { vivos.clear(); mortos.length = 0; semModelo.clear(); sujo = true; },
+    get nivel() { return nivel; },
     get fatias() { return [corpos.fatias, cargas.fatias]; },
     descartar() { corpos.descartar(); cargas.descartar(); },
   };
