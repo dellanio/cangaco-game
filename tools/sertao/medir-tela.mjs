@@ -6,7 +6,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { cpus, tmpdir } from 'node:os';
 import path from 'node:path';
 import { createServer } from 'vite';
-import { abrirJogo, lerPlaca, RAIZ } from './navegador.mjs';
+import { abrirJogo, lerPlaca, placaCerta, RAIZ } from './navegador.mjs';
 import { criarCenarios, FASE } from './cenarios-sim.mjs';
 
 const args = process.argv.slice(2);
@@ -75,7 +75,7 @@ for (const placa of opcao('--placas', 'rtx,radeon').split(',')) {
           };
         }, segundos);
         const { quadros, cpu, ...resto } = m;
-        const linha = { pagina, caso, placaPedida: placa, gpu, corrida, fps: Number((quadros.length / m.duracao).toFixed(1)), quadroMs: quantis(quadros), cpuMs: quantis(cpu), ticksEsperados: Math.round(m.duracao * 10 * Number(opcao('--velocidade', '1'))), ...resto, duracao: Number(m.duracao.toFixed(1)) };
+        const linha = { pagina, caso, placaPedida: placa, gpu, placaCerta: placaCerta(placa, gpu), corrida, fps: Number((quadros.length / m.duracao).toFixed(1)), quadroMs: quantis(quadros), cpuMs: quantis(cpu), ticksEsperados: Math.round(m.duracao * 10 * Number(opcao('--velocidade', '1'))), ...resto, duracao: Number(m.duracao.toFixed(1)) };
         linhas.push(linha);
         console.log(JSON.stringify(linha));
         await aba.close();
@@ -87,3 +87,5 @@ for (const placa of opcao('--placas', 'rtx,radeon').split(',')) {
 const saida = opcao('--saida', 'test-output/medir-tela.json');
 mkdirSync(path.dirname(saida), { recursive: true });
 writeFileSync(saida, `${JSON.stringify({ commit: execFileSync('git', ['rev-parse', 'HEAD'], { cwd: raiz, encoding: 'utf8' }).trim(), maquina: cpus()[0].model, segundos, janela: [1920, 1080], linhas }, null, 2)}\n`);
+const foraDaPlaca = linhas.filter((l) => l.placaCerta === false);
+if (foraDaPlaca.length > 0) { console.error(`medir-tela: ${foraDaPlaca.length} medidas fora da placa pedida (${foraDaPlaca[0].placaPedida} pedida, ${foraDaPlaca[0].gpu} usada)`); process.exitCode = 1; }

@@ -7,6 +7,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { chromium } from 'playwright';
 import { createServer } from 'vite';
+import { arvoreLimpaSalvo } from './arvore-limpa.mjs';
 import { lerPlaca, RAIZ } from './navegador.mjs';
 
 const args = process.argv.slice(2);
@@ -93,7 +94,7 @@ async function medir() {
   const porAtorPorQuadro = Number(((b.porQuadro - a.porQuadro) / (b.naTela - a.naTela)).toFixed(2));
   const saida = opcao('--saida', 'test-output/alocacao.json');
   mkdirSync(path.dirname(saida), { recursive: true });
-  const arvoreLimpa = execFileSync('git', ['status', '--short'], { cwd: RAIZ, encoding: 'utf8' }).trim() === '';
+  const arvoreLimpa = arvoreLimpaSalvo(RAIZ, saida);
   writeFileSync(saida, `${JSON.stringify({ commit: execFileSync('git', ['rev-parse', 'HEAD'], { cwd: RAIZ, encoding: 'utf8' }).trim(), arvoreLimpa, segundos, tetoPorAtor: TETO_POR_ATOR, porAtorPorQuadro, passou: porAtorPorQuadro < TETO_POR_ATOR && erros.length === 0, erros, linhas }, null, 2)}\n`);
   console.log(`por ator e por quadro: ${String(porAtorPorQuadro)} bytes (teto ${String(TETO_POR_ATOR)})`);
   if (porAtorPorQuadro >= TETO_POR_ATOR || erros.length > 0) process.exitCode = 1;
