@@ -111,7 +111,9 @@ float entra(float peso, float alto) { return smoothstep(0.0, 1.0, clamp(peso * 2
     leira.y = -cos(faz) * mix(0.34, 0.10, deLonge()) * roca;
   }
   vec4 r4 = texture2D(uRuido, w * 0.61);
-  float rua = smoothstep(0.34, 0.64, s.r + (r2.a - 0.5) * 0.46 + (r1.b - 0.5) * 0.20 + (r4.r - 0.5) * 0.42 + (texture2D(uRuido, w * 1.57).g - 0.5) * 0.20);
+  // a beira se desfaz, o leito nao: rua e informacao, e o ramal de uma celula tem de se ver tanto quanto a rua larga
+  float solta = 1.0 - 0.85 * smoothstep(0.55, 0.85, s.r);
+  float rua = smoothstep(0.30, 0.56, s.r + ((r2.a - 0.5) * 0.46 + (r1.b - 0.5) * 0.20 + (r4.r - 0.5) * 0.42 + (texture2D(uRuido, w * 1.57).g - 0.5) * 0.20) * solta);
   // o pe e o vento levam o po para fora da rua, em lingua, e o capim come a beira
   float po = smoothstep(0.02, 0.48, s.r + (r2.b - 0.5) * 0.52 + (r1.a - 0.5) * 0.30) * (1.0 - rua);
   if (po > 0.01) cor = mix(cor, fotoDa(5.0, w, 0.52) * vec3(0.84, 0.76, 0.66), po * 0.46);
@@ -119,13 +121,13 @@ float entra(float peso, float alto) { return smoothstep(0.0, 1.0, clamp(peso * 2
   if (cascalho > 0.01) cor = mix(cor, vec3(0.227, 0.168, 0.100) * (0.72 + r2.g * 0.6), cascalho * 0.70);
   if (rua > 0.01) {
     vec3 a = fotoDa(5.0, w, 0.52);
-    a *= mix(vec3(0.62, 0.57, 0.50), vec3(0.86, 0.82, 0.76), smoothstep(0.46, 0.95, s.r + (r4.g - 0.5) * 0.3)) * (0.80 + r1.g * 0.38);
+    a *= mix(vec3(0.74, 0.69, 0.62), vec3(1.00, 0.97, 0.91), smoothstep(0.46, 0.95, s.r + (r4.g - 0.5) * 0.3)) * (0.80 + r1.g * 0.38);
     // dois sulcos de roda de carro de boi, falhados, e o meio com terra e capim pisado
     float falha = smoothstep(0.46, 0.68, r2.r * 0.45 + r1.a * 0.62);
     float sulco = (1.0 - smoothstep(0.03, 0.17, abs(s.r - 0.90 + (r2.g - 0.5) * 0.22))) * falha * (1.0 - 0.85 * deLonge());
     a = mix(a, a * vec3(0.62, 0.55, 0.47), sulco * 0.72);
     float sujo = smoothstep(0.52, 0.80, r2.b * 0.55 + r1.r * 0.55);
-    a = mix(a, fotoDa(0.0, w, 0.52) * vec3(1.12, 1.10, 1.06), sujo * 0.72);
+    a = mix(a, fotoDa(0.0, w, 0.52) * vec3(1.12, 1.10, 1.06), sujo * 0.42);
     cor = mix(cor, a, rua); rel = mix(rel, relevoDa(5.0, w, 0.52), rua * (1.0 - sujo * 0.5));
     leira.y -= sulco * 0.12 * rua;
   }
