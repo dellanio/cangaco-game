@@ -13,7 +13,7 @@ const pasta = path.resolve(RAIZ, opcao('--saida', 'docs/propostas/evidencias/aud
 const { falhas, afirmar } = caderno();
 const cenas = await montarCenas(RAIZ, ['combate-300'], 200);
 const jogo = await abrirJogo({ placa: opcao('--placa', 'rtx') });
-const registro = {}; let placa = null;
+const registro = {}; let placa;
 const sons = (aba) => aba.evaluate(() => ({ ...window.__cangacoSom.contadores(), trilha: window.__cangacoSom.trilha(), audio: window.__audio }));
 /** Conta o que o navegador criou: um contexto e um elemento por laco, por mais que a partida troque. */
 const vigiar = (contexto) => contexto.addInitScript(() => {

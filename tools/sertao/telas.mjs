@@ -85,7 +85,7 @@ for (const [largura, altura] of JANELAS) {
   const jogo = await abrirJogo({ placa: opcao('--placa', 'rtx'), largura, altura });
   const servidor = await abrirServidor();
   const onde = path.join(pasta, String(largura)); mkdirSync(onde, { recursive: true });
-  let placa = null;
+  let placa;
   /** Uma tela: a foto, a conferencia e, onde ha botao, a volta do Tab. */
   const tela = async (aba, nome, { dentro = 'body', tab = true } = {}) => {
     const visto = await conferir(aba, dentro);
