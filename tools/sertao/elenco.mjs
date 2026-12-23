@@ -12,6 +12,8 @@ const pasta = path.resolve(RAIZ, opcao('--saida', 'docs/propostas/evidencias/ele
 const ler = (nome) => JSON.parse(readFileSync(path.join(RAIZ, 'data', nome), 'utf8'));
 const unidades = ler('units.json'); const tema = ler('theme-sertao.json');
 const TIPOS = ['civis', 'militares', 'mercenarios'].flatMap((g) => unidades[g].tipos.map((t) => t.id));
+/** O aro de quem monta e maior: o nome desce mais para nao encostar nele. */
+const MONTADOS = ['scout', 'knight', 'vagabond'];
 const nomeDe = (id) => ['civis', 'militares', 'mercenarios'].map((g) => tema[g]?.[id]?.nome).find((n) => n !== undefined) ?? id;
 const ZOOMS = [80, 44, 22];
 /** Celulas de um tipo ao outro; de frente e de costas ficam lado a lado, a uma celula. */
@@ -96,7 +98,7 @@ try {
       const [cx1, cy1] = [Math.min(mapa.x + mapa.w, Math.max(...pes.map((p) => p.x)) + px * 1.3), Math.min(mapa.y + mapa.h, Math.max(...pes.map((p) => p.y)) + px * 1.0 + 12)];
       const lista = legenda ? { x: cx1 + 6, y: cy0, w: 330, linhas: rotulo.linhas } : null;
       const clip = { x: cx0, y: cy0, width: cx1 - cx0 + (legenda ? 342 : 0), height: Math.max(cy1 - cy0, legenda ? 270 : 0) };
-      await nomear(rotulo.pontos.map((r) => { const [a, b] = [em(r.de), em(r.ate)]; return { texto: legenda ? r.numero : r.texto, x: (a.x + b.x) / 2, y: a.y + Math.max(6, px * 0.32) }; }), lista);
+      await nomear(rotulo.pontos.map((r) => { const [a, b] = [em(r.de), em(r.ate)]; return { texto: legenda ? r.numero : r.texto, x: (a.x + b.x) / 2, y: a.y + Math.max(6, px * (r.montado ? 0.56 : 0.32)) }; }), lista);
       const onde = {};
       for (const p of pecas) { const q = em(p.id); (onde[p.tipo] ??= {})[p.vista] = [Math.round(q.x - clip.x), Math.round(q.y - clip.y)]; }
       for (const cinza of [false, true]) {
@@ -111,7 +113,7 @@ try {
 
   await prancha('elenco', elenco, ZOOMS, {
     linhas: TIPOS.map((t, i) => `${i + 1}. ${nomeDe(t)}`),
-    pontos: TIPOS.map((t, i) => ({ de: `p${i}frente`, ate: `p${i}costas`, texto: nomeDe(t), numero: String(i + 1) })),
+    pontos: TIPOS.map((t, i) => ({ de: `p${i}frente`, ate: `p${i}costas`, texto: nomeDe(t), numero: String(i + 1), montado: MONTADOS.includes(t) })),
   });
   await prancha('rumos', rumos, [80, 44], { linhas: RUMOS, pontos: RUMOS.map((r, d) => ({ de: `r2${d}`, ate: `r2${d}`, texto: r, numero: String(d) })) });
   afirmar(new Set(elenco.map((p) => p.tipo)).size === 29, `${new Set(elenco.map((p) => p.tipo)).size} unidades na prancha`);

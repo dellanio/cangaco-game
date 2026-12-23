@@ -6,6 +6,7 @@ import type { ComandoComLado } from '../../src/sim/commands';
 import { step } from '../../src/sim/tick';
 import type { Corpo } from '../../src/three/sertao/gente/corpo';
 import type { Clipe } from '../../src/three/sertao/gente/poses';
+import { camadaDe } from '../../src/three/sertao/materia/texturas';
 import { gravarEvidencia } from '../helpers/evidence';
 import { MISTURADA, tropasFrenteAFrente } from '../helpers/batalha-ate-o-fim';
 import { abrirTela, acervoDoDisco } from './apoio';
@@ -54,6 +55,22 @@ describe('K-ARTE-VINTE-E-NOVE-UNIDADES o elenco', () => {
       const teto = m!.familia === 'montado' ? [3200, 900, 450] : [1800, 600, 300];
       expect(tri, id).toHaveLength(3);
       tri.forEach((t, i) => { expect(t, `${id} nivel ${String(i)}`).toBeLessThanOrEqual(teto[i]!); });
+    }
+  });
+
+  it('palha e chapeu de civil, couro de aba virada e de militar, em todo nivel de detalhe (GDD 9.5)', () => {
+    /** Quantos vertices presos a cabeca usam a materia pedida. */
+    const naCabeca = (id: string, nivel: number, camada: number): number => {
+      const g = acervo.gente.get(id)!.niveis[nivel]!;
+      const [dados, ossos] = [g.attributes['aDados']!, g.attributes['aOssos']!];
+      let n = 0;
+      for (let i = 0; i < dados.count; i += 1) if (ossos.getX(i) === OSSO.cabeca && Math.round(dados.getX(i)) === camada) n += 1;
+      return n;
+    };
+    for (const nivel of [0, 1, 2]) {
+      for (const { id } of unidades.civis.tipos) expect(naCabeca(id, nivel, camadaDe('palha')), `${id} nivel ${String(nivel)}`).toBeGreaterThan(0);
+      for (const { id } of unidades.militares.tipos) expect(naCabeca(id, nivel, camadaDe('couro')), `${id} nivel ${String(nivel)}`).toBeGreaterThan(0);
+      for (const { id } of [...unidades.militares.tipos, ...unidades.mercenarios.tipos]) expect(naCabeca(id, nivel, camadaDe('palha')), `${id} nivel ${String(nivel)}: parece civil`).toBe(0);
     }
   });
 });
@@ -121,6 +138,7 @@ describe('K-ARTE-VINTE-E-NOVE-UNIDADES o movimento', () => {
     const nomes = new Set<string>();
     let conferidos = 0; let queda = 0;
     let pior = { quanto: 0, quem: '' };
+    let golpes = 0;
     for (let t = 0; t < 360; t += 1) {
       const antes = new Map<Corpo, { fim: Ponto[]; nome: string }>();
       for (const c of [...gente.vivos.values(), ...gente.mortos.map((m) => m.corpo)]) antes.set(c, { fim: lugares(c, 1), nome: c.nome });
@@ -132,6 +150,13 @@ describe('K-ARTE-VINTE-E-NOVE-UNIDADES o movimento', () => {
         const a = antes.get(c);
         if (a === undefined) continue;
         nomes.add(c.nome); conferidos += 1; if (mortos.has(c)) queda += 1;
+        // no passo em que a regra bate, a arma da malha chega ao golpe do clipe
+        if (c.nome.endsWith('.atacar') && c.desdeOGolpe === 0 && c.peso0 >= 1 && !mortos.has(c)) {
+          golpes += 1;
+          const n = c.clipe.golpes ?? 1;
+          const fora = ((c.fase1 - c.clipe.golpe!) * n) % 1;
+          expect(Math.min(Math.abs(fora), 1 - Math.abs(fora)), `passo ${String(s.tick)}: ${c.tipo} bate fora do golpe`).toBeLessThan(1e-6);
+        }
         lugares(c, 0).forEach((p, i) => {
           const d = distancia(p, a.fim[i]!);
           if (d > pior.quanto) pior = { quanto: d, quem: `passo ${String(s.tick)}: ${c.tipo} ${olhar[i]![0]}, de ${a.nome} para ${c.nome} (reacao ${String(c.reacao)})` };
@@ -140,6 +165,7 @@ describe('K-ARTE-VINTE-E-NOVE-UNIDADES o movimento', () => {
     }
     expect(conferidos).toBeGreaterThan(5000);
     expect(queda).toBeGreaterThan(200);
+    expect(golpes).toBeGreaterThan(200);
     for (const acao of ['atacar', 'cair', 'parado']) expect([...nomes].some((n) => n.endsWith(`.${acao}`)), acao).toBe(true);
     expect(pior.quanto, pior.quem).toBeLessThan(0.03);
   }, 60_000);

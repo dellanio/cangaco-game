@@ -45,6 +45,13 @@ def alinhar(de, para, polo=None):
     return de.rotation_difference(para).to_matrix().to_4x4()
 
 
+def no_plano(u, normal):
+    """A base de um osso do braco: ao longo dele e no plano do cotovelo. E o que impede o antebraco de torcer sozinho."""
+    u = u.normalized()
+    n = (normal - u * normal.dot(u)).normalized()
+    return Matrix((u, n, u.cross(n))).transposed()
+
+
 def dois_ossos(raiz, alvo, l1, l2, polo):
     """A articulacao do meio (joelho, cotovelo) que leva a ponta ao alvo, dobrada para o lado do polo."""
     d = alvo - raiz
@@ -59,7 +66,7 @@ def dois_ossos(raiz, alvo, l1, l2, polo):
 
 BASE = {
     'quadril': (0, 0, 0), 'giro': (0, 0, 0), 'tronco': (0, 0, 0), 'cabeca': (0, 0, 0),
-    'maoD': (-.19, -.03, .41), 'maoE': (.19, -.03, .41), 'cotD': (-.4, .5, -.1), 'cotE': (.4, .5, -.1),
+    'maoD': (-.19, -.03, .41), 'maoE': (.19, -.03, .41), 'cotD': (-.5, .35, -.45), 'cotE': (.5, .35, -.45),
     'arma': (0, -.25, 1), 'arma2': (0, 0, 1),
     'peD': (-.066, 0, .055), 'peE': (.066, 0, .055), 'bicoD': 0, 'bicoE': 0, 'joelho': (0, -1, .12),
     'carga': (0, 0, 0), 'giroCarga': (0, 0, 0),
@@ -72,22 +79,34 @@ def pose(base=None, **k):
     return p
 
 
+def em_arco(ombro, a, b, t):
+    """A mao vai de `a` a `b` girando em volta do ombro: em linha reta ela passaria rente a ele e o cotovelo estalaria."""
+    u, v = Vector(a) - ombro, Vector(b) - ombro
+    if min(u.length, v.length) < .03 or u.angle(v) < .01: return tuple(x + (y - x) * t for x, y in zip(a, b))
+    lado = Vector((0, -1, 0)) - u.normalized() * -u.normalized().y  # quando as duas se opoem, a volta e pela frente
+    return tuple(ombro + u.normalized().slerp(v.normalized(), t, lado.normalized()) * (u.length + (v.length - u.length) * t))
+
+
 def misturar(a, b, t):
     r = {}
     for k in a:
+        if k in ('maoD', 'maoE'):
+            r[k] = em_arco(PIVO[BRACO_D if k == 'maoD' else BRACO_E], a[k], b[k], t)
+            continue
         r[k] = tuple(x + (y - x) * t for x, y in zip(a[k], b[k])) if isinstance(a[k], tuple) else a[k] + (b[k] - a[k]) * t
     return r
 
 
 def chaves(t, quadros, laco=True):
-    """Poses-chave [(instante, pose, suavidade)]. Suavidade 'golpe' acelera ate a chave; 'lisa' entra e sai macia."""
+    """Poses-chave [(instante, pose, suavidade)]. Suavidade 'golpe' acelera ate a chave e para nela; 'corta' acelera
+    ate a chave e 'solta' sai dela na mesma velocidade, freando; 'lisa' entra e sai macia."""
     q = sorted(quadros, key=lambda x: x[0])
     if laco: q = q + [(q[0][0] + 1, *q[0][1:])]
     for i in range(len(q) - 1):
         if q[i][0] <= t <= q[i + 1][0]:
             u = (t - q[i][0]) / max(1e-6, q[i + 1][0] - q[i][0])
             jeito = q[i + 1][2] if len(q[i + 1]) > 2 else 'lisa'
-            u = u * u * u if jeito == 'golpe' else 1 - (1 - u) ** 2.2 if jeito == 'solta' else u * u * (3 - 2 * u)
+            u = u * u * u if jeito == 'golpe' else u ** 2.2 if jeito == 'corta' else 1 - (1 - u) ** 2.2 if jeito == 'solta' else u * u * (3 - 2 * u)
             return misturar(q[i][1], q[i + 1][1], u)
     return q[-1][1] if t > q[-1][0] else q[0][1]
 
@@ -106,8 +125,10 @@ def ossos_da_pose(p, sela=None):
         r = peito @ PIVO[ombro]
         l1, l2 = (PIVO[cot] - PIVO[ombro]).length, (PIVO[mao] - PIVO[cot]).length
         meio, ponta = dois_ossos(r, peito @ Vector(alvo), l1, l2, giro @ Vector(polo))
-        q1 = alinhar(giro @ (PIVO[cot] - PIVO[ombro]), meio - r) @ giro.to_4x4()
-        q2 = alinhar(q1.to_3x3() @ (PIVO[mao] - PIVO[cot]), ponta - meio) @ q1
+        solto = (PIVO[mao] - PIVO[ombro]).cross(Vector(BASE['cotD' if ombro == BRACO_D else 'cotE']))
+        dobra = (ponta - r).cross(meio - r)
+        q1 = (no_plano(meio - r, dobra) @ no_plano(PIVO[cot] - PIVO[ombro], solto).transposed()).to_4x4()
+        q2 = (no_plano(ponta - meio, dobra) @ no_plano(PIVO[mao] - PIVO[cot], solto).transposed()).to_4x4()
         m[ombro], m[cot], m[mao] = T(r) @ q1, T(meio) @ q2, T(ponta) @ q2
     raizes = m[QUADRIL] @ T(-PIVO[QUADRIL])
     for (coxa, canela, pe), alvo, bico in (((COXA_D, CANELA_D, PE_D), p['peD'], p['bicoD']), ((COXA_E, CANELA_E, PE_E), p['peE'], p['bicoE'])):
@@ -121,7 +142,7 @@ def ossos_da_pose(p, sela=None):
         q1 = alinhar(rg @ (PIVO[canela] - PIVO[coxa]), meio - r) @ rg.to_4x4()
         q2 = alinhar(q1.to_3x3() @ (PIVO[pe] - PIVO[canela]), ponta - meio) @ q1
         chao = Matrix.Identity(4) if sela is None else sela.to_3x3().to_4x4()
-        m[coxa], m[canela], m[pe] = T(r) @ q1, T(meio) @ q2, T(ponta) @ chao @ rot((bico, 0, p['giro'][2]))
+        m[coxa], m[canela], m[pe] = T(r) @ q1, T(meio) @ q2, T(ponta) @ chao @ rot((bico, 0, 0))  # o quadril gira, o pe apoiado nao: girar com ele e escorregar
     for osso, mao, d in ((ARMA, MAO_D, p['arma']), (ARMA2, MAO_E, p['arma2'])):
         m[osso] = T(m[mao].translation) @ giro.to_4x4() @ alinhar(Vector((0, 0, 1)), Vector(d).normalized())
     m[CARGA] = peito @ T(PIVO[CARGA] + Vector(p['carga'])) @ rot(p['giroCarga'])
@@ -129,16 +150,34 @@ def ossos_da_pose(p, sela=None):
 
 
 # ---- passadas
-def passo(t, passada, alto, apoio, x, y0=0.0, calcanhar=26):
-    """O tornozelo num ciclo: no apoio anda para tras em linha reta e velocidade fixa; no ar volta por cima."""
+# a sola vista do tornozelo: onde estao a ponta e o calcanhar, e a altura do tornozelo com o pe chato
+SOLA = (-.094, .040, .055)
+CASCO = (-.055, .031, .070)
+
+
+def rolar(graus, sola):
+    """Com a ponta para baixo o pe se apoia nela; com a ponta para cima, no calcanhar. Devolve quanto o tornozelo anda e a que
+    altura fica para esse ponto de apoio nao sair do lugar nem entrar no chao."""
+    a = graus * GRAU
+    y = sola[0] if a > 0 else sola[1]
+    return y - (y * math.cos(a) + sola[2] * math.sin(a)), sola[2] * math.cos(a) - y * math.sin(a)
+
+
+def passo(t, passada, alto, apoio, x, y0=0.0, saida=26, chegada=14, sola=SOLA):
+    """O tornozelo num ciclo. No apoio, o ponto que pisa anda para tras em velocidade fixa: chega de calcanhar, assenta e sai pela
+    ponta. No ar volta por cima. A rotacao positiva abaixa a ponta."""
     t %= 1
     curso = passada * apoio
     if t < apoio:
         u = t / apoio
-        return (x, y0 - curso / 2 + curso * u, .055 + (max(0, u - .72) / .28) ** 2 * alto * .55), -calcanhar * (max(0, u - .62) / .38) ** 1.5 + 14 * max(0, 1 - u / .16)
+        graus = saida * (max(0, u - .60) / .40) ** 1.6 - chegada * max(0, 1 - u / .20) ** 1.4
+        dy, z = rolar(graus, sola)
+        return (x, y0 - curso / 2 + curso * u + dy, z), graus
     u = (t - apoio) / (1 - apoio)
     s = u * u * (3 - 2 * u)
-    return (x, y0 + curso / 2 - curso * s, .055 + alto * math.sin(math.pi * min(1, u * .92 + .10)) * (1 - .25 * u)), -calcanhar * (1 - s) ** 1.4 + 14 * s
+    graus = saida * (1 - s) ** 1.4 - chegada * s
+    dy, z = rolar(graus, sola)
+    return (x, y0 + curso / 2 - curso * s + dy, z + alto * math.sin(math.pi * u) * (1.12 - .3 * u)), graus
 
 
 def andando(t, base, passada=.52, alto=.075, apoio=.58, balanco=.10, inclina=4, sobe=.010, bracos=True):
@@ -200,10 +239,11 @@ MONTA = pose(peD=(-.155, -.045, .115), peE=(.155, -.045, .115), bicoD=6, bicoE=6
 
 def bater(t, base=CIVIL):
     """Machado, picareta, marreta: sobe por cima do ombro, desce com o corpo."""
+    base = pose(base, cotD=(-1, .2, -.1), cotE=(.3, .5, -1))
     alto = pose(base, maoD=(-.06, .02, .84), maoE=(.03, .05, .78), arma=(.05, .85, .55), tronco=(-13, 0, -10), quadril=(0, .01, .01), cabeca=(6, 0, 6), peD=(-.08, .05, .055), peE=(.08, -.05, .055))
     baixo = pose(base, maoD=(-.03, -.27, .47), maoE=(.03, -.20, .45), arma=(0, -1, -.35), tronco=(31, 0, 5), quadril=(0, .035, -.05), cabeca=(-12, 0, 0), peD=(-.08, .05, .055), peE=(.08, -.05, .055))
     volta = pose(baixo, maoD=(-.04, -.24, .52), arma=(0, -1, -.05), tronco=(25, 0, 3))
-    return chaves(t, [(0, alto), (.10, alto), (.34, baixo, 'golpe'), (.48, volta, 'solta'), (.60, volta)])
+    return chaves(t, [(0, alto), (.10, alto), (.38, baixo, 'corta'), (.50, volta, 'solta'), (.62, volta)])
 
 
 def cavar(t, base=CIVIL):
@@ -218,7 +258,7 @@ def martelar(t, base=CIVIL):
     """Golpes curtos na altura da parede."""
     a = pose(base, maoD=(-.15, -.06, .72), arma=(-.1, .25, 1), maoE=(.10, -.20, .55), tronco=(8, 0, -8), peD=(-.08, .04, .055), peE=(.08, -.04, .055))
     b = pose(a, maoD=(-.05, -.25, .58), arma=(.05, -1, .25), tronco=(15, 0, 6))
-    return chaves(t, [(0, a), (.30, b, 'golpe'), (.42, b), (.75, a)])
+    return chaves(t, [(0, a), (.34, b, 'corta'), (.44, b), (.80, a)])
 
 
 def semear(t, base=CIVIL):
@@ -250,55 +290,74 @@ def comer(t, base=CIVIL):
     return chaves(t, [(0, a), (.35, b), (.55, b)])
 
 
+# A regra bate a cada tres passos: um golpe inteiro nao cabe em 0,3 s sem virar tremor. Por isso a arma branca anda em ida e
+# volta, e pega nas duas: cada volta do clipe tem dois golpes, e a arma nunca para nem recomeca.
+def ida_e_volta(t, a, ida, b, volta):
+    return chaves(t, [(0, a), (.25, ida, 'corta'), (.5, b, 'solta'), (.75, volta, 'corta'), (1, a, 'solta')], laco=False)
+
+
 def cortar(t):
-    """Facao: por cima do ombro direito e atravessado."""
-    b = LAMINA
-    arma = pose(b, maoD=(-.17, .05, .80), arma=(-.35, .75, .65), tronco=(-7, 0, -24), quadril=(0, .02, 0), giro=(0, 0, -14), peD=(-.08, .07, .055), peE=(.08, -.06, .055))
-    corte = pose(b, maoD=(.05, -.27, .50), arma=(.55, -.80, -.10), maoE=(.22, .05, .50), tronco=(17, 0, 26), quadril=(0, -.045, -.03), giro=(0, 0, 10), peD=(-.08, .07, .055), peE=(.08, -.10, .055))
-    return chaves(t, [(0, b), (.26, arma), (.34, arma), (.46, corte, 'golpe'), (.62, corte, 'solta')])
+    """Facao: desce atravessado da direita para a esquerda e volta subindo de reves."""
+    pes = dict(peD=(-.08, .07, .055), peE=(.08, -.09, .055))
+    a = pose(LAMINA, maoD=(-.27, -.12, .59), arma=(-.75, .30, .60), maoE=(.17, -.09, .50), tronco=(2, 0, -28), quadril=(0, .01, -.01), giro=(0, 0, -10), **pes)
+    ida = pose(LAMINA, maoD=(-.11, -.19, .56), arma=(.05, -1, .02), maoE=(.20, -.02, .48), tronco=(13, 0, 2), quadril=(0, -.03, -.02), **pes)
+    b = pose(LAMINA, maoD=(-.04, -.17, .53), arma=(.90, -.45, -.12), maoE=(.21, .03, .50), tronco=(11, 0, 28), quadril=(0, -.02, -.025), giro=(0, 0, 8), **pes)
+    volta = pose(ida, maoD=(-.12, -.19, .59), arma=(-.10, -1, .22), tronco=(9, 0, -2))
+    return ida_e_volta(t, a, ida, b, volta)
 
 
 def estocar(t):
-    b = pose(HASTE, maoD=(-.17, .02, .52), maoE=(.02, -.20, .56), arma=(.10, -1, .08), tronco=(8, 0, -22), peD=(-.08, .08, .055), peE=(.08, -.08, .055))
-    tras = pose(b, maoD=(-.19, .12, .54), maoE=(-.02, -.12, .57), quadril=(0, .03, -.015), tronco=(3, 0, -30))
-    vai = pose(b, maoD=(-.11, -.20, .56), maoE=(.06, -.28, .57), quadril=(0, -.055, -.035), tronco=(17, 0, -8), peE=(.08, -.15, .055))
-    return chaves(t, [(0, b), (.24, tras), (.32, tras), (.44, vai, 'golpe'), (.58, vai, 'solta')])
+    """Aguilhada e ferrao: duas estocadas por volta, uma na altura do peito e outra na da barriga."""
+    pes = dict(peD=(-.08, .08, .055), peE=(.08, -.11, .055))
+    a = pose(HASTE, maoD=(-.19, .03, .55), maoE=(.01, -.13, .59), arma=(.10, -1, .06), tronco=(5, 0, -24), quadril=(0, .02, -.02), **pes)
+    ida = pose(a, maoD=(-.13, -.12, .56), maoE=(.05, -.20, .60), arma=(.08, -1, .10), tronco=(15, 0, -9), quadril=(0, -.045, -.035))
+    b = pose(a, maoD=(-.19, .03, .57), maoE=(.01, -.13, .58), arma=(.10, -1, -.06))
+    volta = pose(ida, maoD=(-.13, -.12, .57), maoE=(.05, -.20, .57), arma=(.08, -1, -.12), tronco=(17, 0, -9))
+    return ida_e_volta(t, a, ida, b, volta)
 
 
 def atirar_cano(t):
+    """Bacamarte: ergue, firma a mira, o tiro sai em .5, o coice, e baixa para socar a carga."""
     b = CANO
     mira = pose(b, maoD=(-.09, -.10, .66), maoE=(.01, -.25, .67), cotD=(-1, .2, -.35), arma=(.03, -1, .02), tronco=(4, 0, -16), cabeca=(2, 8, 12), peD=(-.09, .08, .055), peE=(.08, -.07, .055))
     coice = pose(mira, maoD=(-.10, -.05, .68), maoE=(.01, -.20, .70), arma=(.03, -1, .22), tronco=(-6, 0, -18), quadril=(0, .02, 0))
-    carga = pose(b, maoD=(.02, -.21, .60), maoE=(.09, -.17, .50), arma=(.35, -.25, .9), tronco=(12, 0, 6), cabeca=(12, 0, 0))
-    return chaves(t, [(0, b), (.20, mira), (.42, mira), (.45, coice, 'solta'), (.54, mira), (.68, carga), (.86, carga)])
+    carga = pose(b, maoD=(.02, -.21, .60), maoE=(.09, -.17, .50), arma=(.35, -.25, .9), tronco=(12, 0, 6), cabeca=(12, 0, 0), peD=(-.09, .08, .055), peE=(.08, -.07, .055))
+    return chaves(t, [(0, carga), (.28, mira), (.50, mira), (.57, coice, 'solta'), (.82, carga)])
 
 
 def atirar_bodoque(t):
+    """Bodoque: encaixa, puxa, solta em .5 e busca a pelota na bolsa sem baixar o arco."""
     b = BODOQUE
     mira = pose(b, maoE=(.06, -.27, .64), maoD=(.02, -.20, .63), arma2=(.12, 0, 1), tronco=(2, 0, 26), cabeca=(0, 0, -22), peD=(-.09, .07, .055), peE=(.08, -.07, .055))
-    puxa = pose(mira, maoD=(-.12, -.02, .67), cotD=(-1, .4, .05), tronco=(-2, 0, 22))
-    solta = pose(mira, maoD=(-.17, .05, .66), tronco=(-1, 0, 18))
-    return chaves(t, [(0, b), (.18, mira), (.40, puxa), (.50, puxa), (.53, solta, 'solta'), (.66, solta)])
+    puxa = pose(mira, maoD=(-.10, -.11, .67), cotD=(-1, .4, .05), tronco=(-2, 0, 22))
+    solta = pose(mira, maoD=(-.14, -.11, .69), cotD=(-1, .4, .05), tronco=(-1, 0, 18))
+    bolsa = pose(mira, maoD=(-.17, -.06, .47), maoE=(.09, -.24, .60), tronco=(5, 0, 16), cabeca=(6, 0, -12))
+    return chaves(t, [(0, mira), (.30, puxa), (.50, puxa), (.56, solta, 'solta'), (.80, bolsa)])
 
 
 def rodar_funda(t):
-    a = 2 * math.pi * t * 3
-    k = min(1, t / .1) * (1 if t < .66 else max(0, 1 - (t - .66) / .2))
-    p = misturar(LAMINA, pose(LAMINA, maoD=(-.16 + .04 * math.cos(a), .02 + .05 * math.sin(a), .84), tronco=(-4, 0, -10)), k)
-    p['arma'] = tuple(misturar({'v': LAMINA['arma']}, {'v': (math.cos(a), math.sin(a), .35)}, k)['v']) if t < .66 else (0, -1, .1)
-    if .66 <= t: p['maoD'], p['tronco'] = tuple(misturar({'v': (-.02, -.26, .62)}, {'v': LAMINA['maoD']}, (t - .66) / .34)['v']), (14 * (1 - (t - .66) / .34), 0, 14 * (1 - (t - .66) / .34))
-    return p
+    """Funda: duas voltas e tres quartos por cima da cabeca e solta em .66, com o braco ja indo para a frente."""
+    solta, voltas = .66, 2.75
+    a = 2 * math.pi * voltas * min(t, solta) / solta
+    macio = lambda u: (lambda k: k * k * (3 - 2 * k))(max(0, min(1, u)))
+    entra, lanca, desce = macio(t / .26), macio((t - .52) / .24), macio((t - .76) / .24)
+    gira = pose(LAMINA, cotD=(-1, .1, -.2), maoD=(-.16 + .04 * math.cos(a), .02 + .05 * math.sin(a), .84), tronco=(-4, 0, -10), arma=(math.cos(a), math.sin(a), .35))
+    frente = pose(LAMINA, cotD=(-1, .1, -.2), maoD=(-.05, -.22, .64), tronco=(14, 0, 14), arma=(0, -1, .10))
+    p = misturar(misturar(LAMINA, gira, entra), frente, lanca)
+    if t < solta: p['arma'] = misturar(LAMINA, gira, entra)['arma']
+    return misturar(p, LAMINA, desce)
 
 
 def reagir(t, base):
-    r = pose(base, tronco=(-20, 6, 16), cabeca=(-14, 0, -8), quadril=(0, .05, -.03), maoE=(.24, .02, .56), peD=(-.09, .11, .055), peE=(.08, .0, .055))
-    return chaves(t, [(0, base), (.22, r, 'solta'), (1, base)], laco=False)
+    solto = misturar(base, pose(base, maoE=(.24, .02, .56)), .45)['maoE']
+    r = pose(base, tronco=(-20, 6, 16), cabeca=(-14, 0, -8), quadril=(0, .05, -.03), maoE=solto, peD=(-.09, .11, .055), peE=(.08, .0, .055))
+    return chaves(t, [(0, base), (.32, r, 'solta'), (1, base)], laco=False)
 
 
 def cair(t, base):
     """Joelhos cedem, gira e deita de costas. O ultimo quadro e o corpo no chao."""
     cede = pose(base, quadril=(.02, .04, -.14), tronco=(-14, 8, 10), cabeca=(-16, 0, 0), maoD=(-.26, .0, .50), maoE=(.25, -.02, .54), peD=(-.10, .03, .055), peE=(.09, -.03, .055))
-    senta = pose(base, quadril=(.03, .16, -.30), giro=(-48, 0, 8), tronco=(-16, 0, 6), cabeca=(-10, 0, 0), maoD=(-.32, .02, .60), maoE=(.32, .0, .60), peD=(-.13, -.12, .06), peE=(.12, -.10, .06), bicoD=-30, bicoE=-30, arma=(-1, -.1, -.1))
+    senta = pose(base, cotD=(-.2, 1, .2), cotE=(.2, 1, .2), quadril=(.03, .16, -.30), giro=(-48, 0, 8), tronco=(-16, 0, 6), cabeca=(-10, 0, 0), maoD=(-.32, .02, .60), maoE=(.32, .0, .60), peD=(-.13, -.12, .06), peE=(.12, -.10, .06), bicoD=-30, bicoE=-30, arma=(-1, -.1, -.1))
     deita = pose(senta, quadril=(.03, .22, -.345), giro=(-86, 0, 10), tronco=(-3, 0, 3), cabeca=(4, 0, 18), maoD=(-.36, .05, .62), maoE=(.33, .08, .52), peD=(-.15, -.18, .05), peE=(.10, -.20, .05), bicoD=-70, bicoE=-62, arma=(-1, .3, .0))
     return chaves(t, [(0, base), (.26, cede, 'solta'), (.56, senta, 'golpe'), (.80, deita, 'golpe'), (1, deita)], laco=False)
 
@@ -341,8 +400,8 @@ def cascos(t, passada, alto, apoio, fases):
     for i, f in enumerate(fases):
         x = PIVO_CAVALO[6 + 3 * i].x
         y = H_FRENTE if i < 2 else H_TRAS
-        (px, py, pz), b = passo(t + f, passada, alto, apoio, x, y, 34)
-        pes.append((px, py, pz + .015))
+        p, b = passo(t + f, passada, alto, apoio, x, y, 34, 14, CASCO)
+        pes.append(p)
         bicos.append(b)
     return pes, tuple(bicos)
 
@@ -357,9 +416,11 @@ def montado(t, gente, andar='parado'):
         c = cavalo((0, 0, -.02 + .020 * math.cos(4 * math.pi * t)), (1.2 * math.cos(4 * math.pi * t), 0, 0), 6 + 4 * math.cos(4 * math.pi * t), -4, (24, 8 * s), pes, b, 10)
         dz, inc = .016 * math.cos(4 * math.pi * t + .7), 5
     else:
-        pes, b = cascos(t, 1.75, .19, .30, (.12, 0, .62, .50))
-        k = math.sin(2 * math.pi * t + .8)
-        c = cavalo((0, 0, -.02 + .045 * k), (7 * math.cos(2 * math.pi * t + .8), 0, 0), 20 + 9 * k, -12, (52, 6 * s), pes, b, 5)
+        # a frente baixa enquanto as maos do cavalo pisam, a garupa enquanto pisam os pes; no meio, ele voa
+        pes, b = cascos(t, 1.75, .19, .28, (.12, 0, .62, .50))
+        pisa = 2 * math.pi * (t - .08)
+        k = -math.cos(2 * pisa)
+        c = cavalo((0, 0, -.055 + .020 * k), (5.5 * math.cos(pisa), 0, 0), 20 + 9 * k, -12, (52, 6 * s), pes, b, 5)
         dz, inc = .022 * k, 14
     ossos, lombo = ossos_do_cavalo(c)
     g = dict(gente)
@@ -371,7 +432,7 @@ def montado(t, gente, andar='parado'):
 
 def montado_cai(t):
     """O cavalo ajoelha e tomba de lado; o cavaleiro cai com ele e fica ao lado."""
-    u = min(1, t / .75)
+    u = min(1, t / .85)
     k = u * u * (3 - 2 * u)
     b = [(p.x + .16 * k * (1 if p.x > 0 else 1.5), p.y * (1 + .22 * k), .07 + .16 * k * (1 if p.x > 0 else .25)) for p in (PIVO_CAVALO[6 + 3 * i] for i in range(4))]
     ossos, lombo = ossos_do_cavalo(cavalo((.10 * k, 0, -.40 * k), (0, 82 * k, 0), 18 * k, 10 * k, (10, 0), b, (0, 0, 0, 0)))
@@ -380,12 +441,18 @@ def montado_cai(t):
 
 
 def golpe_montado(t):
-    a = pose(MONTA, maoD=(-.22, .04, .84), arma=(-.40, .55, .75), tronco=(-4, 0, -20))
-    b = pose(MONTA, maoD=(-.27, -.20, .47), arma=(-.45, -.85, -.35), tronco=(20, -12, 12))
-    return chaves(t, [(0, MONTA), (.28, a), (.36, a), (.48, b, 'golpe'), (.62, b, 'solta')])
+    """Do alto da sela, sempre do lado direito do cavalo: desce cortando para a frente e volta de reves."""
+    sela = pose(MONTA, cotD=(-.1, .9, -.5))
+    a = pose(sela, maoD=(-.28, -.02, .68), arma=(-.55, .50, .70), tronco=(-2, 0, -24))
+    ida = pose(sela, maoD=(-.27, -.11, .55), arma=(-1, -.35, -.22), tronco=(10, -8, -4))
+    b = pose(sela, maoD=(-.20, -.19, .54), arma=(-.30, -1, .02), tronco=(17, -8, 10))
+    volta = pose(sela, maoD=(-.27, -.11, .59), arma=(-1, -.35, .12), tronco=(8, -5, -4))
+    return ida_e_volta(t, a, ida, b, volta)
 
 
-# nome: (funcao de 0 a 1, quadros, segundos, em laco, instante do golpe ou None)
+# nome: (funcao de 0 a 1, quadros, segundos, em laco, instante do golpe ou None, golpes por volta)
+# Os segundos dos golpes sao a cadencia da regra (data/combat.json x a escala de combate): a tela estica ou aperta o clipe para o
+# golpe pegar no passo certo, e o teste mede a velocidade dos ossos nesse ritmo.
 def _classe(nome, b, ataque, seg, golpe, bracos):
     return {
         f'{nome}.parado': (lambda t: respirando(t, b), 24, 3.4, True, None),
@@ -406,21 +473,22 @@ PE = {
     'civil.segurar': (lambda t: respirando(t, CARREGA), 24, 3.4, True, None),
     'civil.reagir': (lambda t: reagir(t, CIVIL), 12, .45, False, None),
     'civil.cair': (lambda t: cair(t, CIVIL), 26, 1.1, False, None),
-    'civil.bater': (bater, 30, 1.5, True, .34), 'civil.cavar': (cavar, 28, 1.6, True, .24), 'civil.martelar': (martelar, 20, .8, True, .30),
+    'civil.bater': (bater, 30, 1.5, True, .38), 'civil.cavar': (cavar, 28, 1.6, True, .24), 'civil.martelar': (martelar, 20, .9, True, .34),
     'civil.semear': (semear, 24, 1.3, True, None), 'civil.colher': (colher, 24, 1.4, True, None), 'civil.pescar': (pescar, 30, 3.2, True, None),
     'civil.serrar': (serrar, 16, .9, True, None), 'civil.comer': (comer, 24, 1.8, True, None),
-    **_classe('lamina', LAMINA, cortar, 1.0, .46, 'E'), **_classe('haste', HASTE, estocar, 1.0, .44, 'E'),
-    **_classe('cano', CANO, atirar_cano, 2.0, .43, False), **_classe('bodoque', BODOQUE, atirar_bodoque, 1.6, .51, 'D'),
-    'funda.atacar': (rodar_funda, 36, 1.4, True, .66), 'padre.converter': (converter, 30, 2.4, True, None),
+    **_classe('lamina', LAMINA, cortar, .6, .25, 'E'), **_classe('haste', HASTE, estocar, .6, .25, 'E'),
+    **_classe('cano', CANO, atirar_cano, 1.1, .50, False), **_classe('bodoque', BODOQUE, atirar_bodoque, .85, .50, 'D'),
+    'funda.atacar': (rodar_funda, 36, 1.2, True, .66), 'padre.converter': (converter, 30, 2.4, True, None),
 }
 MONTADO = {
     'monta.parado': (lambda t: montado(t, respirando(t, MONTA)), 24, 3.6, True, None),
     'monta.andar': (lambda t: montado(t, MONTA, 'trote'), 24, .8, True, None),
     'monta.correr': (lambda t: montado(t, MONTA, 'galope'), 20, .55, True, None),
-    'monta.atacar': (lambda t: montado(t, golpe_montado(t)), 30, 1.0, True, .48),
+    'monta.atacar': (lambda t: montado(t, golpe_montado(t)), 30, .6, True, .25),
     'monta.reagir': (lambda t: montado(t, reagir(t, MONTA) | {'peD': MONTA['peD'], 'peE': MONTA['peE'], 'quadril': (0, 0, 0)}), 12, .45, False, None),
-    'monta.cair': (montado_cai, 26, 1.2, False, None),
+    'monta.cair': (montado_cai, 28, 1.35, False, None),
 }
+DOIS_GOLPES = {'lamina.atacar', 'haste.atacar', 'monta.atacar'}
 PASSADA = {'andar': .52, 'marchar': 1.12, 'carregar': 1.02, 'correr': 1.50}
 PASSADA_MONTADO = {'andar': .95, 'correr': 1.75}
 
@@ -435,6 +503,7 @@ def gravar(caminho, clipes, pivos, passadas, montar):
     for nome, (f, quadros, seg, laco, golpe) in clipes.items():
         tabela[nome] = {'de': n, 'quadros': quadros, 'segundos': seg, 'laco': laco}
         if golpe is not None: tabela[nome]['golpe'] = golpe
+        if nome in DOIS_GOLPES: tabela[nome]['golpes'] = 2
         jeito = nome.split('.')[1]
         if jeito in passadas: tabela[nome]['passada'] = passadas[jeito]
         for i in range(quadros + 1):
@@ -456,14 +525,40 @@ def gravar_tudo(pasta):
 
 
 def conferir_apoio():
-    """O pe apoiado anda para tras em velocidade fixa e na altura do chao: e a prova de que nao desliza."""
+    """Quem anda, pisa: em todo apoio, de gente e de cavalo, o ponto que toca o chao fica na altura dele, anda para tras na
+    velocidade do corpo e esta ao alcance da perna (senao a cinematica encurta a passada e o pe desliza)."""
     ruim = []
-    for nome, jeito in (('civil.andar', 'andar'), ('lamina.andar', 'andar'), ('civil.marchar', 'marchar'), ('haste.marchar', 'marchar'), ('civil.carregar', 'carregar'), ('lamina.correr', 'correr')):
-        f, passada = PE[nome][0], PASSADA[jeito]
-        apoio = {'andar': .58, 'marchar': .35, 'carregar': .38, 'correr': .26}[jeito]
-        for i in range(1, 12):
-            t0, t1 = apoio * i / 14, apoio * (i + 1) / 14
-            a, b = ossos_da_pose(f(t0))[PE_D].translation, ossos_da_pose(f(t1))[PE_D].translation
-            erro = abs((b.y - a.y) - passada * (t1 - t0))
-            if erro > .004: ruim.append(f'{nome} t={t0:.2f} desliza {erro:.4f}')
+    gente = [(n, PE[n][0], PASSADA[n.split('.')[1]], [(PE_D, 0), (PE_E, .5)], SOLA, ossos_da_pose, PIVO) for n in PE if n.split('.')[1] in PASSADA]
+    cavalo_ = [(n, MONTADO[n][0], PASSADA_MONTADO[n.split('.')[1]], [(24 + 3 * i, None) for i in range(4)], CASCO, lambda m: m, PIVO + PIVO_CAVALO) for n in MONTADO if n.split('.')[1] in PASSADA_MONTADO]
+    for nome, f, passada, pes, (ponta, calcanhar, _), montar, pivos in gente + cavalo_:
+        n = 96
+        quadros = [montar(f(i / n)) for i in range(n + 1)]
+        for osso, _fase in pes:
+            m0 = pivos[osso]
+            cantos = [Vector((0, y, -m0.z if osso < 18 else -.070)) for y in (ponta, calcanhar)]
+            pontos = [[q[osso] @ c for c in cantos] for q in quadros]
+            fundo = min(p.z for linha in pontos for p in linha)
+            if fundo < -.004: ruim.append(f'{nome} osso {osso}: a sola entra {-fundo:.4f} no chao')
+            soma = pior = pisa = 0
+            for a, b in zip(pontos, pontos[1:]):
+                d = [abs((q.y - p.y) - passada / n) for p, q in zip(a, b) if p.z < .006 and q.z < .006]
+                if not d: soma = 0; continue
+                pisa += 1 / n; soma += min(d); pior = max(pior, soma)
+            if pior > .03: ruim.append(f'{nome} osso {osso}: desliza {pior:.4f} num apoio')
+            if pisa < .15: ruim.append(f'{nome} osso {osso}: so pisa {pisa:.2f} da volta')
+    return ruim
+
+
+def conferir_ritmo(limite=1100, limite_da_arma=2200):
+    """Graus por segundo de cada osso, no ritmo em que o clipe toca."""
+    ruim = []
+    for familia, montar in ((PE, ossos_da_pose), (MONTADO, lambda m: m)):
+        for nome, (f, quadros, seg, laco, _) in familia.items():
+            linhas = [montar(f((i / quadros) % 1 if laco else i / quadros)) for i in range(quadros + 1)]
+            for osso in range(len(linhas[0])):
+                q = [m[osso].to_3x3().to_quaternion() for m in linhas]
+                giros = [a.rotation_difference(b).angle for a, b in zip(q, q[1:])]
+                maior = max(min(g, 2 * math.pi - g) for g in giros) / GRAU / (seg / quadros)
+                teto = limite_da_arma if osso in (ARMA, ARMA2) else limite
+                if maior > teto: ruim.append(f'{nome} osso {osso}: {maior:.0f} graus/s')
     return ruim

@@ -178,7 +178,8 @@ def chapeu(m, tipo, r):
     if tipo == 'nenhum': return
     with m.osso(P.CABECA):
         if tipo == 'palha':
-            c = COR['palha']
+            # a palha escurece com o oficio: nova no aprendiz, tisnada na forja
+            c = mult(COR['palha'], r.get('palha', 1.0))
             aba = r.get('aba', .165)
             n = 14 if m.nivel == 0 else 9 if m.nivel == 1 else 6
             def onda(a, k): return .842 + k * (.016 * math.sin(2 * a + .6) - .018)
@@ -286,6 +287,9 @@ def vestir(m, r):
             p = [(-.088, -.088, .46), (-.086, -.092, .245), (0, -.098, .240), (0, -.096, .46)]
             if x > 0: p = [(-a, b, z) for a, b, z in reversed(p)]
             m.face(p, mat, tom=mult(c, k * .95), normais=[(-.35 * -x * -1, -1, 0)] * 4, pesos=[(Q, Q, 1) if q[2] > .4 else (cx, Q, .65) for q in p])
+    if r.get('couro_nas_costas') and m.nivel < 2:
+        with m.osso(TR), m.em(Matrix.Translation((0, .092, .560)) @ Matrix.Rotation(-math.pi / 2 + .12, 4, 'X')):
+            m.torno((0, 0, 0), [(.100, 0), (.096, .010), (.050, .016), (.044, .044), (0, .050)], 'couro', lados=10 if m.nivel == 0 else 7, tom=mult(COR['couro_claro'], 1.15))
     if r.get('alforje') and m.nivel < 2:
         with m.osso(Q, TR, .6):
             for x in ((1,) if r['alforje'] == 1 else (1, -1)):
@@ -418,18 +422,19 @@ def ferramenta(m, qual):
 CIVIS = {
     'serf': dict(camisa='algodao', calca='brim_claro', chapeu='palha', aba=.150, arma=None, faixa=True),
     'laborer': dict(camisa='azul', calca='brim', chapeu='palha', arma='marreta', cinto=True),
-    'stonemason': dict(camisa='cinza', calca='brim', chapeu='pano', arma='picareta', avental='couro', barba=1),
+    'stonemason': dict(camisa='cinza', calca='brim', chapeu='palha', aba=.146, palha=.90, arma='picareta', avental='couro', barba=1),
     'woodcutter': dict(camisa='vermelho', calca='brim', chapeu='palha', aba=.155, arma='machado', barba=1, manga='longa'),
-    'carpenter': dict(camisa='cru', calca='terra', chapeu='pano', arma='serrote', avental='couro_claro', bigode=True),
+    'carpenter': dict(camisa='cru', calca='terra', chapeu='palha', aba=.152, palha=1.04, arma='serrote', avental='couro_claro', bigode=True),
     'farmer': dict(camisa='cru', calca='brim_claro', chapeu='palha', aba=.195, arma='enxada'),
-    'baker': dict(camisa='branco', calca='brim_claro', chapeu='pano', arma='pa', avental='branco'),
+    'baker': dict(camisa='branco', calca='brim_claro', chapeu='palha', aba=.142, palha=1.10, arma='pa', avental='branco'),
     'animal_breeder': dict(camisa='verde', calca='terra', chapeu='palha', aba=.175, arma='cambito', alforje=1, cor_alforje='cru'),
-    'butcher': dict(camisa='algodao', calca='brim', chapeu='pano', arma='faca', avental='vermelho', bigode=True),
+    'butcher': dict(camisa='algodao', calca='brim', chapeu='palha', aba=.150, arma='faca', avental='vermelho', bigode=True),
     'fisherman': dict(camisa='azul', calca='algodao', chapeu='palha', aba=.185, arma='vara', alforje=1, cor_alforje='palha'),
-    'miner': dict(camisa='cinza', calca='brim', chapeu='nenhum', arma='picareta', barba=1, faixa=True, alforje=1),
-    'metallurgist': dict(camisa='terra', calca='brim', chapeu='nenhum', arma='tenaz', avental='couro_escuro', manga='longa', bigode=True),
-    'blacksmith': dict(camisa='cinza', calca='brim', chapeu='pano', arma='martelo', avental='couro_escuro', massa=1.10, barba=1),
-    'recruit': dict(camisa='caqui', calca='caqui', chapeu='couro', cor_chapeu='couro_claro', arma=None, perneira=True, manga='longa'),
+    'miner': dict(camisa='cinza', calca='brim', chapeu='palha', aba=.138, palha=.70, arma='picareta', barba=1, faixa=True, alforje=1),
+    'metallurgist': dict(camisa='terra', calca='brim', chapeu='palha', aba=.148, palha=.62, arma='tenaz', avental='couro_escuro', manga='longa', bigode=True),
+    'blacksmith': dict(camisa='cinza', calca='brim', chapeu='palha', aba=.156, palha=.74, arma='martelo', avental='couro_escuro', massa=1.10, barba=1),
+    # o chapeu de couro novo do aprendiz ainda vai nas costas: quem o tem na cabeca recebe ordem, e ele nao recebe
+    'recruit': dict(camisa='caqui', calca='caqui', chapeu='palha', aba=.150, palha=1.10, couro_nas_costas=True, arma=None, perneira=True, manga='longa'),
 }
 MILITARES = {
     'militia': dict(camisa='caqui', calca='brim', chapeu='couro', arma='facao', faixa=True, lenco_grande=True, alforje=1, manga='longa', massa=1.08),
@@ -442,11 +447,12 @@ MILITARES = {
     'scout': dict(camisa='cru', calca='couro_claro', chapeu='couro', arma='facao', gibao=True, ombro=True, lenco_grande=True, perneira=True, massa=1.08, cavalo='castanho'),
     'knight': dict(camisa='branco', calca='brim', chapeu='couro', cor_chapeu='couro_escuro', arma='peixeira', gibao=True, cor_gibao='couro', peitoral=True, cartucheira=2, ombro=True, lenco_grande=True, perneira=True, massa=1.16, barba=1, cavalo='tordilho'),
 }
+# palha e chapeu de civil (GDD §9.5): quem luta por contrato usa couro, pano ou nada
 MERCENARIOS = {
     'priest': dict(batina=True, chapeu='padre', arma='cruz', cinto=False, calca='preto'),
-    'rebel': dict(camisa='algodao', calca='algodao', chapeu='palha', aba=.170, arma='aguilhada', faixa=True, lenco_grande=True, manta=True, barba=1),
+    'rebel': dict(camisa='algodao', calca='algodao', chapeu='couro', cor_chapeu='couro_claro', arma='aguilhada', faixa=True, lenco_grande=True, manta=True, barba=1),
     'rogue': dict(camisa='verde', calca='brim', chapeu='pano', arma='funda', faixa=True, lenco_grande=True, alforje=1, manga='longa'),
-    'vagabond': dict(camisa='terra', calca='brim_claro', chapeu='palha', aba=.175, arma='facao', faixa=True, lenco_grande=True, barba=1, cavalo='baio'),
+    'vagabond': dict(camisa='terra', calca='brim_claro', chapeu='couro', cor_chapeu='couro_claro', arma='facao', faixa=True, lenco_grande=True, barba=1, cavalo='baio'),
     'barbarian': dict(camisa='terra', calca='brim', chapeu='nenhum', arma='porrete', faixa=True, ombro=True, lenco_grande=True, massa=1.28, barba=1),
     'warrior': dict(camisa='branco', calca='caqui', chapeu='couro', arma='facao', cartucheira=2, faixa=True, ombro=True, lenco_grande=True, perneira=True, massa=1.14, manga='longa', bigode=True),
 }
