@@ -20,7 +20,7 @@ export class FamiliaDeGente {
   constructor(cena: Scene, a: Ambiente, fracao: IUniform<number>, modelos: ReadonlyMap<string, Modelo>, poses: Poses, presa: PresaNoOsso | null = null) {
     const nomes = [...modelos.keys()];
     nomes.forEach((n, i) => { this.indices.set(n, i); });
-    this.lote = new LoteUnico(nomes.map((n) => ({ niveis: modelos.get(n)!.niveis, sombra: true })), PASSO_DA_GENTE);
+    this.lote = new LoteUnico(nomes.map((n) => ({ niveis: modelos.get(n)!.niveis, sombra: true, sombraLeve: true })), PASSO_DA_GENTE);
     const extras: Record<string, IUniform> = { uPoses: { value: poses.textura }, uFracao: fracao, ...this.lote.uniformes };
     if (presa !== null) {
       const p = poses.pivos[presa.osso]!;
