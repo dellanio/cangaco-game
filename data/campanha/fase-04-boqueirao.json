@@ -144,6 +144,38 @@
       ]
     }
   ],
+  "marcos": [
+    {
+      "id": "primeira-chega",
+      "quando": {
+        "tipo": "tempo",
+        "aos_segundos": 240
+      }
+    },
+    {
+      "id": "metade",
+      "quando": {
+        "tipo": "onda-vencida",
+        "onda": 3
+      }
+    },
+    {
+      "id": "ultima-chega",
+      "quando": {
+        "tipo": "tempo",
+        "aos_segundos": 1440
+      }
+    },
+    {
+      "id": "acude-ferido",
+      "quando": {
+        "tipo": "predio-ferido",
+        "lado": 0,
+        "predio": "reservoir",
+        "porcento": 60
+      }
+    }
+  ],
   "lados": [
     {
       "lado": 0,

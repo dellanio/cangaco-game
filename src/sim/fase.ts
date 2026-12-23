@@ -14,7 +14,7 @@ import { deepFreeze } from './freeze';
 import { loadGameData } from './data/loader';
 import { rawGameData } from './data/raw';
 import type { RawGameData } from './data/raw';
-import type { FaseData, GameData } from './data/types';
+import type { FaseData, GameData, PortaoDaFaseData } from './data/types';
 import { completarObra, createInitialState, ID_DO_ARMAZEM, LADO_DO_JOGADOR } from './state';
 import type { GameState, IADoLado, PosicaoDeDefesa, Predio, Unidade } from './state';
 import { classeDaUnidade, condicaoCheiaDoTipo } from './condicao';
@@ -143,6 +143,18 @@ export function ehLadoDaIADaFase(state: GameState, lado: number): boolean {
   return state.fase !== undefined && lado !== LADO_DO_JOGADOR;
 }
 
+/** K-COMBATE-FASE-COM-MARCOS — os tiles do portao, como `state.recursos` os nomeia. */
+export const chavesDoPortao = (p: PortaoDaFaseData): string[] => p.tiles.map(([gx, gy]) => `${String(gx)},${String(gy)}`);
+
+/** O portao trancado: um recurso cheio em cada tile. */
+export function comPortaoTrancado(s: GameState, p: PortaoDaFaseData, dados: GameData): GameState {
+  const quantidade = dados.recursos.tipos[p.recurso]?.rendimentoPorTile;
+  if (quantidade === undefined) throw new Error(`portao: o recurso '${p.recurso}' nao existe em data/resources.json`);
+  const recursos = { ...s.recursos };
+  for (const k of chavesDoPortao(p)) recursos[k] = { tipo: p.recurso, quantidade };
+  return { ...s, recursos };
+}
+
 /** O estado inicial da fase `id`. `dados` precisa ser o da fase (`dadosDaFase`): e o mapa dele. */
 export function criarFase(id: string, dados: GameData): GameState {
   const fase = faseDaCampanha(id, dados);
@@ -205,7 +217,11 @@ export function criarFase(id: string, dados: GameData): GameState {
     unidades: { porId: unidades, ordem: ordemU },
     proximoId: n,
     ...(Object.keys(ia).length === 0 ? {} : { ia }),
-    fase: { id, numero: fase.numero, inicio: base.tick, ondasDisparadas: 0, tropasDasOndas: [], contagem: {} },
+    fase: {
+      id, numero: fase.numero, inicio: base.tick, ondasDisparadas: 0, tropasDasOndas: [], contagem: {},
+      ...(fase.portao === undefined ? {} : { portao: 'trancado' as const }),
+    },
   };
-  return { ...estado, descoberto: descobertoInicial(estado, dados) };
+  const pronto = fase.portao === undefined ? estado : comPortaoTrancado(estado, fase.portao, dados);
+  return { ...pronto, descoberto: descobertoInicial(pronto, dados) };
 }

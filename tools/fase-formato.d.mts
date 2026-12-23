@@ -29,6 +29,24 @@ export interface OndaDaFase {
   de: { gx: number; gy: number };
   tropas: { tipo: string; quantidade: number }[];
 }
+export interface FugaDaFase {
+  lado: number;
+  unidade: string;
+  raioDaAmeaca_tiles: number;
+  preparo_segundos: number;
+  raioDoCerco_tiles: number;
+  rota: { gx: number; gy: number }[];
+  raioDoPonto_tiles: number;
+}
+export interface PortaoDaFase {
+  tiles: [number, number][];
+  recurso: string;
+  avisa_segundos: number;
+  abre_segundos: number;
+  vaiFechar_segundos: number;
+  fecha_segundos: number;
+}
+export interface MarcoDaFase { id: string; quando: { tipo: string } & Record<string, unknown> }
 export interface Fase {
   id: string;
   fase: number;
@@ -45,6 +63,9 @@ export interface Fase {
   libera: { predios: string[]; tropas: string[] };
   objetivos: { vitoria: ObjetivoDaFase[]; derrota: ObjetivoDaFase[] };
   ondas: OndaDaFase[];
+  fuga?: FugaDaFase;
+  portao?: PortaoDaFase;
+  marcos?: MarcoDaFase[];
   lados: LadoDaFase[];
   mapa: MapaDaFase;
 }

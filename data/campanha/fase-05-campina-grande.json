@@ -217,6 +217,38 @@
       ]
     }
   ],
+  "marcos": [
+    {
+      "id": "primeiro-assedio",
+      "quando": {
+        "tipo": "tempo",
+        "aos_segundos": 200
+      }
+    },
+    {
+      "id": "metade",
+      "quando": {
+        "tipo": "tempo",
+        "aos_segundos": 900
+      }
+    },
+    {
+      "id": "falta-pouco",
+      "quando": {
+        "tipo": "tempo",
+        "aos_segundos": 1500
+      }
+    },
+    {
+      "id": "feira-ferida",
+      "quando": {
+        "tipo": "predio-ferido",
+        "lado": 0,
+        "predio": "marketplace",
+        "porcento": 70
+      }
+    }
+  ],
   "lados": [
     {
       "lado": 0,
