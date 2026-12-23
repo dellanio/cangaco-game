@@ -184,7 +184,7 @@ for (const [largura, altura] of JANELAS) {
     }
 
     // ------------------------------------------------------------ o painel nao vaza para o mapa, com o jogo andando
-    const retrato = () => aba.evaluate(() => { const { palco } = window.__sertao; const g = window.__cangaco.gravacao(); return { vista: [palco.vista.x, palco.vista.z, palco.vista.pxPorCelula], ordens: g === null ? 0 : g.entradas.length, tropa: [...window.__cangaco.selecaoMilitar], ferramenta: window.__cangaco.ferramentaAtiva }; });
+    const retrato = () => aba.evaluate(() => { const { palco } = window.__sertao; const texto = window.__cangaco.gravacao(); const g = texto === null ? null : JSON.parse(texto); return { vista: [palco.vista.x, palco.vista.z, palco.vista.pxPorCelula], ordens: g === null ? 0 : g.entradas.length, tropa: [...window.__cangaco.selecaoMilitar], ferramenta: window.__cangaco.ferramentaAtiva }; });
     await aba.keyboard.press('p');
     const antes = await retrato();
     const barra = await aba.locator('#corpo-aba').boundingBox();
