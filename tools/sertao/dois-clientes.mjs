@@ -145,6 +145,9 @@ try {
     await p.mao.quadro();
     const avisos = await p.aba.evaluate(() => ({ alertas: document.querySelector('#alertas')?.innerText ?? '', jornal: document.querySelector('#jornal')?.innerText ?? '', contas: { ...window.__sertao.palco.mundo.efeitos.contas } }));
     p.avisos = avisos; p.lutando = lutando.length;
+    // K-TELA-RETRATO-DO-BANDO: cada pagina mostra a propria cor na barra da tropa e no menu
+    const imagens = await p.aba.evaluate(() => [...document.querySelectorAll('#barra-da-tropa img, #menu-build img.retrato')].map((e) => e.getAttribute('src') ?? ''));
+    afirmar(imagens.length > 0 && imagens.every((u) => u.includes(`-${p.lado}.`)), `${p.nome} ve ${imagens.length} retratos, todos do lado ${p.lado}`);
     fotos.push(await fotografar(p.aba, path.join(pasta, `2-luta-${p.nome}.jpg`), { quem: p.nome, lutando: lutando.length, ...avisos }));
     afirmar(avisos.contas.acerto + avisos.contas.erro > 0, `${p.nome} viu a luta: ${JSON.stringify(avisos.contas)}`);
   }));

@@ -261,11 +261,11 @@ export function iniciarPartida(o: OpcoesDaPartida): void {
   const estatisticas = montarEstatisticas();
   const distribuicao = montarDistribuicao(enviar);
   const avisoDoTempo = montarAvisoDoTempo();
-  const menu = montarMenuBuild(ferramenta, iconeDoPredio);
+  const menu = montarMenuBuild(ferramenta, iconeDoPredio(ladoLocal));
   const painel = montarPainelPredio(selecao, enviar, gameData.economia.mercadorias, (tipo) => modosDoTipo(gameData.producao.receitas, tipo), iconeDaMercadoria);
   const painelGrupo = montarPainelGrupo(selecaoMilitar, enviar, soldadosDoJogador, gameData);
   document.body.classList.add('premium');
-  const barraDaTropa = montarBarraDaTropa(selecaoMilitar, soldadosDoJogador, gameData, retratosDaTropa);
+  const barraDaTropa = montarBarraDaTropa(selecaoMilitar, soldadosDoJogador, gameData, retratosDaTropa(ladoLocal));
   // predio e tropa nao ficam escolhidos ao mesmo tempo
   selecao.aoMudar(() => { if (selecao.predio !== null) selecaoMilitar.limpar(); });
   const alertas = montarAlertas(ladoLocal);
