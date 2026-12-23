@@ -51,7 +51,7 @@ try {
   afirmar(tocando(depois).length <= 2, `trilha: ${tocando(depois).join(', ')}`);
 
   // mudo: nada mais toca, e os contadores dizem silencio; de volta, toca de novo
-  const mudo = async (quer) => { await vila.keyboard.press('h'); await vila.click('#ajuda button[data-acao="opcoes-de-som"]'); await vila.setChecked('[data-volume="mudo"]', quer); await vila.keyboard.press('Escape'); await vila.keyboard.press('Escape'); };
+  const mudo = async (quer) => { await vila.click('#abas [data-aba="opcoes"]', { delay: 150 }); await vila.click('#opcoes [data-acao="opcoes-de-som"]', { delay: 150 }); await vila.setChecked('[data-volume="mudo"]', quer); await vila.keyboard.press('Escape'); await vila.keyboard.press('Escape'); };
   await mudo(true); const calado0 = await sons(vila); await vila.waitForTimeout(6000); const calado = await sons(vila);
   afirmar(calado.audio.fontes === calado0.audio.fontes, `mudo: ${calado.audio.fontes - calado0.audio.fontes} fontes novas em 6 s`);
   afirmar(tocando(calado).every((k) => calado.trilha[k].volume === 0), 'mudo: a trilha esta a zero');
