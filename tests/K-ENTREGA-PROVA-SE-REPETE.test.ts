@@ -46,7 +46,9 @@ describe('K-ENTREGA-PROVA-SE-REPETE', () => {
     expect(await pasta({ configFile: 'vite.sertao.config.mts' })).toBe(dasPaginas);
     const daAlocacao = await pasta(servidorProprio('alocacao', { configFile: 'vite.sertao.config.mts' }));
     expect(daAlocacao).not.toBe(dasPaginas);
-    expect(path.relative(process.cwd(), daAlocacao).startsWith('..')).toBe(true);
+    // fora do projeto: sobe dele, ou esta noutro disco (ai o caminho relativo do Windows vem inteiro)
+    const doProjeto = path.relative(process.cwd(), daAlocacao);
+    expect(doProjeto.startsWith('..') || path.isAbsolute(doProjeto), doProjeto).toBe(true);
     expect(await pasta(servidorProprio('outra', { configFile: 'vite.sertao.config.mts' }))).not.toBe(daAlocacao);
   }, 30_000);
 
