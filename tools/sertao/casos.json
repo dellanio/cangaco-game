@@ -1823,6 +1823,983 @@
           ]
         }
       ]
+    },
+    {
+      "id": "b6-elenco-no-build",
+      "entradas": [
+        "src/sim",
+        "data",
+        "src/three/sertao",
+        "public/sertao-novo",
+        "sertao.html",
+        "src/ui",
+        "src/input",
+        "src/render",
+        "src/campanha.ts",
+        "vite.sertao.config.mts",
+        "tools/sertao/navegador.mjs",
+        "tools/sertao/foto.mjs",
+        "tools/sertao/elenco.mjs"
+      ],
+      "comando": [
+        "node",
+        "tools/trava-de-testes.js",
+        "node",
+        "tools/sertao/elenco.mjs"
+      ],
+      "testes": [
+        "tests/sertao/K-ARTE-VINTE-E-NOVE-UNIDADES.test.ts"
+      ],
+      "provas": [
+        {
+          "id": "elenco",
+          "tipo": "dados",
+          "arquivo": "docs/propostas/evidencias/elenco/elenco.json",
+          "exige": [
+            {
+              "campo": "falhas.length",
+              "igual": 0
+            },
+            {
+              "campo": "erros.length",
+              "igual": 0
+            },
+            {
+              "campo": "arvoreLimpa",
+              "igual": true
+            },
+            {
+              "campo": "unidades",
+              "igual": 29
+            }
+          ]
+        },
+        {
+          "id": "elenco-80px-cor",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/elenco/elenco-80px-cor.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 80
+            },
+            "lado": 0,
+            "semente": 1,
+            "tick": 1,
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "leitura": "cor"
+          }
+        },
+        {
+          "id": "elenco-80px-cinza",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/elenco/elenco-80px-cinza.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 80
+            },
+            "lado": 0,
+            "semente": 1,
+            "tick": 1,
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "leitura": "cinza"
+          }
+        },
+        {
+          "id": "elenco-44px-cor",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/elenco/elenco-44px-cor.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 44
+            },
+            "lado": 0,
+            "semente": 1,
+            "tick": 1,
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "leitura": "cor"
+          }
+        },
+        {
+          "id": "elenco-44px-cinza",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/elenco/elenco-44px-cinza.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 44
+            },
+            "lado": 0,
+            "semente": 1,
+            "tick": 1,
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "leitura": "cinza"
+          }
+        },
+        {
+          "id": "elenco-22px-cor",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/elenco/elenco-22px-cor.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 22
+            },
+            "lado": 0,
+            "semente": 1,
+            "tick": 1,
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "leitura": "cor"
+          }
+        },
+        {
+          "id": "elenco-22px-cinza",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/elenco/elenco-22px-cinza.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 22
+            },
+            "lado": 0,
+            "semente": 1,
+            "tick": 1,
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "leitura": "cinza"
+          }
+        },
+        {
+          "id": "rumos-80px-cor",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/elenco/rumos-80px-cor.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 80
+            },
+            "lado": 0,
+            "semente": 1,
+            "tick": 1,
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "leitura": "cor"
+          }
+        },
+        {
+          "id": "rumos-44px-cor",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/elenco/rumos-44px-cor.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 44
+            },
+            "lado": 0,
+            "semente": 1,
+            "tick": 1,
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "leitura": "cor"
+          }
+        }
+      ]
+    },
+    {
+      "id": "b6-golpes-no-build",
+      "entradas": [
+        "src/sim",
+        "data",
+        "src/three/sertao",
+        "public/sertao-novo",
+        "sertao.html",
+        "src/ui",
+        "src/input",
+        "src/render",
+        "src/campanha.ts",
+        "vite.sertao.config.mts",
+        "tools/sertao/navegador.mjs",
+        "tools/sertao/foto.mjs",
+        "tools/sertao/golpes.mjs",
+        "tests/helpers/batalha-ate-o-fim.ts"
+      ],
+      "comando": [
+        "node",
+        "tools/trava-de-testes.js",
+        "node",
+        "tools/sertao/golpes.mjs"
+      ],
+      "testes": [
+        "tests/sertao/K-TELA-GOLPE-A-GOLPE.test.ts",
+        "tests/sertao/K-TELA-PERFIL-ALTO-E-LEVE.test.ts"
+      ],
+      "provas": [
+        {
+          "id": "golpes",
+          "tipo": "dados",
+          "arquivo": "docs/propostas/evidencias/golpes/golpes.json",
+          "exige": [
+            {
+              "campo": "falhas.length",
+              "igual": 0
+            },
+            {
+              "campo": "erros.length",
+              "igual": 0
+            },
+            {
+              "campo": "arvoreLimpa",
+              "igual": true
+            },
+            {
+              "campo": "rodadas.length",
+              "igual": 4
+            },
+            {
+              "campo": "rodadas.0.quadrosTortos",
+              "igual": 0
+            },
+            {
+              "campo": "rodadas.1.quadrosTortos",
+              "igual": 0
+            },
+            {
+              "campo": "rodadas.2.quadrosTortos",
+              "igual": 0
+            },
+            {
+              "campo": "rodadas.3.quadrosTortos",
+              "igual": 0
+            },
+            {
+              "campo": "rodadas.0.hashIgual",
+              "igual": true
+            },
+            {
+              "campo": "rodadas.1.hashIgual",
+              "igual": true
+            },
+            {
+              "campo": "rodadas.2.hashIgual",
+              "igual": true
+            },
+            {
+              "campo": "rodadas.3.hashIgual",
+              "igual": true
+            },
+            {
+              "campo": "tiras.length",
+              "igual": 30
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b6-batalha-no-build",
+      "entradas": [
+        "src/sim",
+        "data",
+        "src/three/sertao",
+        "public/sertao-novo",
+        "sertao.html",
+        "src/ui",
+        "src/input",
+        "src/render",
+        "src/campanha.ts",
+        "vite.sertao.config.mts",
+        "tools/sertao/navegador.mjs",
+        "tools/sertao/foto.mjs",
+        "tools/sertao/batalha.mjs",
+        "tools/sertao/mao.mjs",
+        "tests/helpers/batalha-ate-o-fim.ts"
+      ],
+      "comando": [
+        "node",
+        "tools/trava-de-testes.js",
+        "node",
+        "tools/sertao/batalha.mjs"
+      ],
+      "testes": [
+        "tests/sertao/K-TELA-TROPA-LEGIVEL.test.ts"
+      ],
+      "provas": [
+        {
+          "id": "batalha",
+          "tipo": "dados",
+          "arquivo": "docs/propostas/evidencias/batalha-60x60/batalha.json",
+          "exige": [
+            {
+              "campo": "falhas.length",
+              "igual": 0
+            },
+            {
+              "campo": "erros.length",
+              "igual": 0
+            },
+            {
+              "campo": "arvoreLimpa",
+              "igual": true
+            },
+            {
+              "campo": "hashRefeito",
+              "igual": true
+            },
+            {
+              "campo": "fotos.length",
+              "igual": 18
+            },
+            {
+              "campo": "fotos.0.tela.destinos",
+              "min": 1
+            },
+            {
+              "campo": "fotos.5.tela.destinos",
+              "min": 1
+            }
+          ]
+        },
+        {
+          "id": "critica",
+          "tipo": "dados",
+          "arquivo": "docs/propostas/evidencias/batalha-60x60/critica.json",
+          "exige": [
+            {
+              "campo": "momentos.aproximacao.lados.length",
+              "min": 20
+            },
+            {
+              "campo": "momentos.aproximacao.frente.length",
+              "min": 20
+            },
+            {
+              "campo": "momentos.aproximacao.ameaca.length",
+              "min": 20
+            },
+            {
+              "campo": "momentos.aproximacao.destino.length",
+              "min": 20
+            },
+            {
+              "campo": "momentos.aproximacao.resultado.length",
+              "min": 20
+            },
+            {
+              "campo": "momentos.choque.lados.length",
+              "min": 20
+            },
+            {
+              "campo": "momentos.choque.frente.length",
+              "min": 20
+            },
+            {
+              "campo": "momentos.choque.ameaca.length",
+              "min": 20
+            },
+            {
+              "campo": "momentos.choque.destino.length",
+              "min": 20
+            },
+            {
+              "campo": "momentos.choque.resultado.length",
+              "min": 20
+            },
+            {
+              "campo": "momentos.fim.lados.length",
+              "min": 20
+            },
+            {
+              "campo": "momentos.fim.frente.length",
+              "min": 20
+            },
+            {
+              "campo": "momentos.fim.ameaca.length",
+              "min": 20
+            },
+            {
+              "campo": "momentos.fim.destino.length",
+              "min": 20
+            },
+            {
+              "campo": "momentos.fim.resultado.length",
+              "min": 20
+            },
+            {
+              "campo": "ambiguidades.length",
+              "igual": 0
+            }
+          ],
+          "gerada": false
+        },
+        {
+          "id": "aproximacao-80px-cor",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/batalha-60x60/aproximacao-80px-cor.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 80
+            },
+            "lado": 0,
+            "semente": 1,
+            "tick": {
+              "min": 0,
+              "max": 411
+            },
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "leitura": "cor"
+          }
+        },
+        {
+          "id": "aproximacao-80px-cinza",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/batalha-60x60/aproximacao-80px-cinza.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 80
+            },
+            "lado": 0,
+            "semente": 1,
+            "tick": {
+              "min": 0,
+              "max": 411
+            },
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "leitura": "cinza"
+          }
+        },
+        {
+          "id": "aproximacao-44px-cor",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/batalha-60x60/aproximacao-44px-cor.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 44
+            },
+            "lado": 0,
+            "semente": 1,
+            "tick": {
+              "min": 0,
+              "max": 411
+            },
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "leitura": "cor"
+          }
+        },
+        {
+          "id": "aproximacao-44px-cinza",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/batalha-60x60/aproximacao-44px-cinza.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 44
+            },
+            "lado": 0,
+            "semente": 1,
+            "tick": {
+              "min": 0,
+              "max": 411
+            },
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "leitura": "cinza"
+          }
+        },
+        {
+          "id": "aproximacao-22px-cor",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/batalha-60x60/aproximacao-22px-cor.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 22
+            },
+            "lado": 0,
+            "semente": 1,
+            "tick": {
+              "min": 0,
+              "max": 411
+            },
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "leitura": "cor"
+          }
+        },
+        {
+          "id": "aproximacao-22px-cinza",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/batalha-60x60/aproximacao-22px-cinza.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 22
+            },
+            "lado": 0,
+            "semente": 1,
+            "tick": {
+              "min": 0,
+              "max": 411
+            },
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "leitura": "cinza"
+          }
+        },
+        {
+          "id": "choque-80px-cor",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/batalha-60x60/choque-80px-cor.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 80
+            },
+            "lado": 0,
+            "semente": 1,
+            "tick": {
+              "min": 0,
+              "max": 506
+            },
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "leitura": "cor"
+          }
+        },
+        {
+          "id": "choque-80px-cinza",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/batalha-60x60/choque-80px-cinza.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 80
+            },
+            "lado": 0,
+            "semente": 1,
+            "tick": {
+              "min": 0,
+              "max": 506
+            },
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "leitura": "cinza"
+          }
+        },
+        {
+          "id": "choque-44px-cor",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/batalha-60x60/choque-44px-cor.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 44
+            },
+            "lado": 0,
+            "semente": 1,
+            "tick": {
+              "min": 0,
+              "max": 506
+            },
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "leitura": "cor"
+          }
+        },
+        {
+          "id": "choque-44px-cinza",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/batalha-60x60/choque-44px-cinza.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 44
+            },
+            "lado": 0,
+            "semente": 1,
+            "tick": {
+              "min": 0,
+              "max": 506
+            },
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "leitura": "cinza"
+          }
+        },
+        {
+          "id": "choque-22px-cor",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/batalha-60x60/choque-22px-cor.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 22
+            },
+            "lado": 0,
+            "semente": 1,
+            "tick": {
+              "min": 0,
+              "max": 506
+            },
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "leitura": "cor"
+          }
+        },
+        {
+          "id": "choque-22px-cinza",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/batalha-60x60/choque-22px-cinza.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 22
+            },
+            "lado": 0,
+            "semente": 1,
+            "tick": {
+              "min": 0,
+              "max": 506
+            },
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "leitura": "cinza"
+          }
+        },
+        {
+          "id": "fim-80px-cor",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/batalha-60x60/fim-80px-cor.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 80
+            },
+            "lado": 0,
+            "semente": 1,
+            "tick": {
+              "min": 1508,
+              "max": 2308
+            },
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "leitura": "cor"
+          }
+        },
+        {
+          "id": "fim-80px-cinza",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/batalha-60x60/fim-80px-cinza.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 80
+            },
+            "lado": 0,
+            "semente": 1,
+            "tick": {
+              "min": 1508,
+              "max": 2308
+            },
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "leitura": "cinza"
+          }
+        },
+        {
+          "id": "fim-44px-cor",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/batalha-60x60/fim-44px-cor.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 44
+            },
+            "lado": 0,
+            "semente": 1,
+            "tick": {
+              "min": 1508,
+              "max": 2308
+            },
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "leitura": "cor"
+          }
+        },
+        {
+          "id": "fim-44px-cinza",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/batalha-60x60/fim-44px-cinza.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 44
+            },
+            "lado": 0,
+            "semente": 1,
+            "tick": {
+              "min": 1508,
+              "max": 2308
+            },
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "leitura": "cinza"
+          }
+        },
+        {
+          "id": "fim-22px-cor",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/batalha-60x60/fim-22px-cor.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 22
+            },
+            "lado": 0,
+            "semente": 1,
+            "tick": {
+              "min": 1508,
+              "max": 2308
+            },
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "leitura": "cor"
+          }
+        },
+        {
+          "id": "fim-22px-cinza",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/batalha-60x60/fim-22px-cinza.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 22
+            },
+            "lado": 0,
+            "semente": 1,
+            "tick": {
+              "min": 1508,
+              "max": 2308
+            },
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "leitura": "cinza"
+          }
+        }
+      ]
+    },
+    {
+      "id": "b6-movimento-no-build",
+      "entradas": [
+        "src/sim",
+        "data",
+        "src/three/sertao",
+        "public/sertao-novo",
+        "sertao.html",
+        "src/ui",
+        "src/input",
+        "src/render",
+        "src/campanha.ts",
+        "vite.sertao.config.mts",
+        "tools/sertao/navegador.mjs",
+        "tools/sertao/foto.mjs",
+        "tools/sertao/movimento.mjs",
+        "tools/sertao/mao.mjs"
+      ],
+      "comando": [
+        "node",
+        "tools/trava-de-testes.js",
+        "node",
+        "tools/sertao/movimento.mjs"
+      ],
+      "testes": [
+        "tests/sertao/K-ARTE-VINTE-E-NOVE-UNIDADES.test.ts"
+      ],
+      "provas": [
+        {
+          "id": "movimento",
+          "tipo": "dados",
+          "arquivo": "docs/propostas/evidencias/movimento/movimento.json",
+          "exige": [
+            {
+              "campo": "falhas.length",
+              "igual": 0
+            },
+            {
+              "campo": "erros.length",
+              "igual": 0
+            },
+            {
+              "campo": "arvoreLimpa",
+              "igual": true
+            },
+            {
+              "campo": "filme.velocidade",
+              "igual": 1
+            },
+            {
+              "campo": "saltos.length",
+              "igual": 0
+            },
+            {
+              "campo": "viradas",
+              "min": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b6-lado-local",
+      "entradas": [
+        "src/ui",
+        "src/three/sertao",
+        "src/sim",
+        "data"
+      ],
+      "comando": [],
+      "testes": [
+        "tests/sertao/K-TELA-LADO-LOCAL.test.ts"
+      ],
+      "provas": []
+    },
+    {
+      "id": "b6-dois-clientes-no-build",
+      "entradas": [
+        "src/sim",
+        "data",
+        "src/three/sertao",
+        "public/sertao-novo",
+        "sertao.html",
+        "src/ui",
+        "src/input",
+        "src/render",
+        "src/campanha.ts",
+        "vite.sertao.config.mts",
+        "tools/sertao/navegador.mjs",
+        "tools/sertao/foto.mjs",
+        "src/rede",
+        "tools/sertao/dois-clientes.mjs",
+        "tools/sertao/sala.mjs"
+      ],
+      "comando": [
+        "node",
+        "tools/trava-de-testes.js",
+        "node",
+        "tools/sertao/dois-clientes.mjs"
+      ],
+      "testes": [
+        "tests/K-TELA-MINIMAPA-SEM-ZONA-MORTA.test.ts"
+      ],
+      "provas": [
+        {
+          "id": "dois-clientes",
+          "tipo": "dados",
+          "arquivo": "docs/propostas/evidencias/dois-clientes/dois-clientes.json",
+          "exige": [
+            {
+              "campo": "falhas.length",
+              "igual": 0
+            },
+            {
+              "campo": "erros.length",
+              "igual": 0
+            },
+            {
+              "campo": "arvoreLimpa",
+              "igual": true
+            },
+            {
+              "campo": "passosDiferentes",
+              "igual": 0
+            },
+            {
+              "campo": "passosComparados",
+              "min": 600
+            },
+            {
+              "campo": "fotos.length",
+              "igual": 6
+            },
+            {
+              "campo": "minimapa.length",
+              "igual": 2
+            },
+            {
+              "campo": "lutandoNaFoto.0",
+              "min": 1
+            },
+            {
+              "campo": "lutandoNaFoto.1",
+              "min": 1
+            }
+          ]
+        }
+      ]
     }
   ]
 }

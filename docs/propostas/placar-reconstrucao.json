@@ -457,119 +457,583 @@
     "unidades": [
       {
         "id": "serf",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b6-elenco-no-build",
+            "prova": "elenco-80px-cor",
+            "onde": "unidade 1 da prancha, linha 1, coluna 1, de frente e de costas: Carregador"
+          },
+          {
+            "caso": "b6-elenco-no-build",
+            "prova": "elenco-44px-cor",
+            "onde": "unidade 1 da prancha, linha 1, coluna 1, de frente e de costas: Carregador"
+          },
+          {
+            "caso": "b6-elenco-no-build",
+            "prova": "elenco-22px-cor",
+            "onde": "unidade 1 da prancha, linha 1, coluna 1, de frente e de costas: Carregador"
+          }
+        ]
       },
       {
         "id": "laborer",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b6-elenco-no-build",
+            "prova": "elenco-80px-cor",
+            "onde": "unidade 2 da prancha, linha 1, coluna 2, de frente e de costas: Obreiro"
+          },
+          {
+            "caso": "b6-elenco-no-build",
+            "prova": "elenco-44px-cor",
+            "onde": "unidade 2 da prancha, linha 1, coluna 2, de frente e de costas: Obreiro"
+          },
+          {
+            "caso": "b6-elenco-no-build",
+            "prova": "elenco-22px-cor",
+            "onde": "unidade 2 da prancha, linha 1, coluna 2, de frente e de costas: Obreiro"
+          }
+        ]
       },
       {
         "id": "stonemason",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b6-elenco-no-build",
+            "prova": "elenco-80px-cor",
+            "onde": "unidade 3 da prancha, linha 1, coluna 3, de frente e de costas: Cabra da Pedreira"
+          },
+          {
+            "caso": "b6-elenco-no-build",
+            "prova": "elenco-44px-cor",
+            "onde": "unidade 3 da prancha, linha 1, coluna 3, de frente e de costas: Cabra da Pedreira"
+          },
+          {
+            "caso": "b6-elenco-no-build",
+            "prova": "elenco-22px-cor",
+            "onde": "unidade 3 da prancha, linha 1, coluna 3, de frente e de costas: Cabra da Pedreira"
+          }
+        ]
       },
       {
         "id": "woodcutter",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b6-elenco-no-build",
+            "prova": "elenco-80px-cor",
+            "onde": "unidade 4 da prancha, linha 1, coluna 4, de frente e de costas: Lenhador"
+          },
+          {
+            "caso": "b6-elenco-no-build",
+            "prova": "elenco-44px-cor",
+            "onde": "unidade 4 da prancha, linha 1, coluna 4, de frente e de costas: Lenhador"
+          },
+          {
+            "caso": "b6-elenco-no-build",
+            "prova": "elenco-22px-cor",
+            "onde": "unidade 4 da prancha, linha 1, coluna 4, de frente e de costas: Lenhador"
+          }
+        ]
       },
       {
         "id": "carpenter",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b6-elenco-no-build",
+            "prova": "elenco-80px-cor",
+            "onde": "unidade 5 da prancha, linha 1, coluna 5, de frente e de costas: Carpina"
+          },
+          {
+            "caso": "b6-elenco-no-build",
+            "prova": "elenco-44px-cor",
+            "onde": "unidade 5 da prancha, linha 1, coluna 5, de frente e de costas: Carpina"
+          },
+          {
+            "caso": "b6-elenco-no-build",
+            "prova": "elenco-22px-cor",
+            "onde": "unidade 5 da prancha, linha 1, coluna 5, de frente e de costas: Carpina"
+          }
+        ]
       },
       {
         "id": "farmer",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b6-elenco-no-build",
+            "prova": "elenco-80px-cor",
+            "onde": "unidade 6 da prancha, linha 1, coluna 6, de frente e de costas: Roceiro"
+          },
+          {
+            "caso": "b6-elenco-no-build",
+            "prova": "elenco-44px-cor",
+            "onde": "unidade 6 da prancha, linha 1, coluna 6, de frente e de costas: Roceiro"
+          },
+          {
+            "caso": "b6-elenco-no-build",
+            "prova": "elenco-22px-cor",
+            "onde": "unidade 6 da prancha, linha 1, coluna 6, de frente e de costas: Roceiro"
+          }
+        ]
       },
       {
         "id": "baker",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b6-elenco-no-build",
+            "prova": "elenco-80px-cor",
+            "onde": "unidade 7 da prancha, linha 2, coluna 1, de frente e de costas: Forneiro"
+          },
+          {
+            "caso": "b6-elenco-no-build",
+            "prova": "elenco-44px-cor",
+            "onde": "unidade 7 da prancha, linha 2, coluna 1, de frente e de costas: Forneiro"
+          },
+          {
+            "caso": "b6-elenco-no-build",
+            "prova": "elenco-22px-cor",
+            "onde": "unidade 7 da prancha, linha 2, coluna 1, de frente e de costas: Forneiro"
+          }
+        ]
       },
       {
         "id": "animal_breeder",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b6-elenco-no-build",
+            "prova": "elenco-80px-cor",
+            "onde": "unidade 8 da prancha, linha 2, coluna 2, de frente e de costas: Criador"
+          },
+          {
+            "caso": "b6-elenco-no-build",
+            "prova": "elenco-44px-cor",
+            "onde": "unidade 8 da prancha, linha 2, coluna 2, de frente e de costas: Criador"
+          },
+          {
+            "caso": "b6-elenco-no-build",
+            "prova": "elenco-22px-cor",
+            "onde": "unidade 8 da prancha, linha 2, coluna 2, de frente e de costas: Criador"
+          }
+        ]
       },
       {
         "id": "butcher",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b6-elenco-no-build",
+            "prova": "elenco-80px-cor",
+            "onde": "unidade 9 da prancha, linha 2, coluna 3, de frente e de costas: Carneador"
+          },
+          {
+            "caso": "b6-elenco-no-build",
+            "prova": "elenco-44px-cor",
+            "onde": "unidade 9 da prancha, linha 2, coluna 3, de frente e de costas: Carneador"
+          },
+          {
+            "caso": "b6-elenco-no-build",
+            "prova": "elenco-22px-cor",
+            "onde": "unidade 9 da prancha, linha 2, coluna 3, de frente e de costas: Carneador"
+          }
+        ]
       },
       {
         "id": "fisherman",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b6-elenco-no-build",
+            "prova": "elenco-80px-cor",
+            "onde": "unidade 10 da prancha, linha 2, coluna 4, de frente e de costas: Pescador"
+          },
+          {
+            "caso": "b6-elenco-no-build",
+            "prova": "elenco-44px-cor",
+            "onde": "unidade 10 da prancha, linha 2, coluna 4, de frente e de costas: Pescador"
+          },
+          {
+            "caso": "b6-elenco-no-build",
+            "prova": "elenco-22px-cor",
+            "onde": "unidade 10 da prancha, linha 2, coluna 4, de frente e de costas: Pescador"
+          }
+        ]
       },
       {
         "id": "miner",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b6-elenco-no-build",
+            "prova": "elenco-80px-cor",
+            "onde": "unidade 11 da prancha, linha 2, coluna 5, de frente e de costas: Mineiro"
+          },
+          {
+            "caso": "b6-elenco-no-build",
+            "prova": "elenco-44px-cor",
+            "onde": "unidade 11 da prancha, linha 2, coluna 5, de frente e de costas: Mineiro"
+          },
+          {
+            "caso": "b6-elenco-no-build",
+            "prova": "elenco-22px-cor",
+            "onde": "unidade 11 da prancha, linha 2, coluna 5, de frente e de costas: Mineiro"
+          }
+        ]
       },
       {
         "id": "metallurgist",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b6-elenco-no-build",
+            "prova": "elenco-80px-cor",
+            "onde": "unidade 12 da prancha, linha 2, coluna 6, de frente e de costas: Fundidor"
+          },
+          {
+            "caso": "b6-elenco-no-build",
+            "prova": "elenco-44px-cor",
+            "onde": "unidade 12 da prancha, linha 2, coluna 6, de frente e de costas: Fundidor"
+          },
+          {
+            "caso": "b6-elenco-no-build",
+            "prova": "elenco-22px-cor",
+            "onde": "unidade 12 da prancha, linha 2, coluna 6, de frente e de costas: Fundidor"
+          }
+        ]
       },
       {
         "id": "blacksmith",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b6-elenco-no-build",
+            "prova": "elenco-80px-cor",
+            "onde": "unidade 13 da prancha, linha 3, coluna 1, de frente e de costas: Ferreiro"
+          },
+          {
+            "caso": "b6-elenco-no-build",
+            "prova": "elenco-44px-cor",
+            "onde": "unidade 13 da prancha, linha 3, coluna 1, de frente e de costas: Ferreiro"
+          },
+          {
+            "caso": "b6-elenco-no-build",
+            "prova": "elenco-22px-cor",
+            "onde": "unidade 13 da prancha, linha 3, coluna 1, de frente e de costas: Ferreiro"
+          }
+        ]
       },
       {
         "id": "recruit",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b6-elenco-no-build",
+            "prova": "elenco-80px-cor",
+            "onde": "unidade 14 da prancha, linha 3, coluna 2, de frente e de costas: Aprendiz"
+          },
+          {
+            "caso": "b6-elenco-no-build",
+            "prova": "elenco-44px-cor",
+            "onde": "unidade 14 da prancha, linha 3, coluna 2, de frente e de costas: Aprendiz"
+          },
+          {
+            "caso": "b6-elenco-no-build",
+            "prova": "elenco-22px-cor",
+            "onde": "unidade 14 da prancha, linha 3, coluna 2, de frente e de costas: Aprendiz"
+          }
+        ]
       },
       {
         "id": "militia",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b6-elenco-no-build",
+            "prova": "elenco-80px-cor",
+            "onde": "unidade 15 da prancha, linha 3, coluna 3, de frente e de costas: Cabra"
+          },
+          {
+            "caso": "b6-elenco-no-build",
+            "prova": "elenco-44px-cor",
+            "onde": "unidade 15 da prancha, linha 3, coluna 3, de frente e de costas: Cabra"
+          },
+          {
+            "caso": "b6-elenco-no-build",
+            "prova": "elenco-22px-cor",
+            "onde": "unidade 15 da prancha, linha 3, coluna 3, de frente e de costas: Cabra"
+          }
+        ]
       },
       {
         "id": "axe_fighter",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b6-elenco-no-build",
+            "prova": "elenco-80px-cor",
+            "onde": "unidade 16 da prancha, linha 3, coluna 4, de frente e de costas: Cabra de Gibão"
+          },
+          {
+            "caso": "b6-elenco-no-build",
+            "prova": "elenco-44px-cor",
+            "onde": "unidade 16 da prancha, linha 3, coluna 4, de frente e de costas: Cabra de Gibão"
+          },
+          {
+            "caso": "b6-elenco-no-build",
+            "prova": "elenco-22px-cor",
+            "onde": "unidade 16 da prancha, linha 3, coluna 4, de frente e de costas: Cabra de Gibão"
+          }
+        ]
       },
       {
         "id": "sword_fighter",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b6-elenco-no-build",
+            "prova": "elenco-80px-cor",
+            "onde": "unidade 17 da prancha, linha 3, coluna 5, de frente e de costas: Valente"
+          },
+          {
+            "caso": "b6-elenco-no-build",
+            "prova": "elenco-44px-cor",
+            "onde": "unidade 17 da prancha, linha 3, coluna 5, de frente e de costas: Valente"
+          },
+          {
+            "caso": "b6-elenco-no-build",
+            "prova": "elenco-22px-cor",
+            "onde": "unidade 17 da prancha, linha 3, coluna 5, de frente e de costas: Valente"
+          }
+        ]
       },
       {
         "id": "bowman",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b6-elenco-no-build",
+            "prova": "elenco-80px-cor",
+            "onde": "unidade 18 da prancha, linha 3, coluna 6, de frente e de costas: Bodoqueiro"
+          },
+          {
+            "caso": "b6-elenco-no-build",
+            "prova": "elenco-44px-cor",
+            "onde": "unidade 18 da prancha, linha 3, coluna 6, de frente e de costas: Bodoqueiro"
+          },
+          {
+            "caso": "b6-elenco-no-build",
+            "prova": "elenco-22px-cor",
+            "onde": "unidade 18 da prancha, linha 3, coluna 6, de frente e de costas: Bodoqueiro"
+          }
+        ]
       },
       {
         "id": "crossbowman",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b6-elenco-no-build",
+            "prova": "elenco-80px-cor",
+            "onde": "unidade 19 da prancha, linha 4, coluna 1, de frente e de costas: Cabra de Fogo"
+          },
+          {
+            "caso": "b6-elenco-no-build",
+            "prova": "elenco-44px-cor",
+            "onde": "unidade 19 da prancha, linha 4, coluna 1, de frente e de costas: Cabra de Fogo"
+          },
+          {
+            "caso": "b6-elenco-no-build",
+            "prova": "elenco-22px-cor",
+            "onde": "unidade 19 da prancha, linha 4, coluna 1, de frente e de costas: Cabra de Fogo"
+          }
+        ]
       },
       {
         "id": "lance_carrier",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b6-elenco-no-build",
+            "prova": "elenco-80px-cor",
+            "onde": "unidade 20 da prancha, linha 4, coluna 2, de frente e de costas: Aguilhadeiro"
+          },
+          {
+            "caso": "b6-elenco-no-build",
+            "prova": "elenco-44px-cor",
+            "onde": "unidade 20 da prancha, linha 4, coluna 2, de frente e de costas: Aguilhadeiro"
+          },
+          {
+            "caso": "b6-elenco-no-build",
+            "prova": "elenco-22px-cor",
+            "onde": "unidade 20 da prancha, linha 4, coluna 2, de frente e de costas: Aguilhadeiro"
+          }
+        ]
       },
       {
         "id": "pikeman",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b6-elenco-no-build",
+            "prova": "elenco-80px-cor",
+            "onde": "unidade 21 da prancha, linha 4, coluna 3, de frente e de costas: Ferrão"
+          },
+          {
+            "caso": "b6-elenco-no-build",
+            "prova": "elenco-44px-cor",
+            "onde": "unidade 21 da prancha, linha 4, coluna 3, de frente e de costas: Ferrão"
+          },
+          {
+            "caso": "b6-elenco-no-build",
+            "prova": "elenco-22px-cor",
+            "onde": "unidade 21 da prancha, linha 4, coluna 3, de frente e de costas: Ferrão"
+          }
+        ]
       },
       {
         "id": "scout",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b6-elenco-no-build",
+            "prova": "elenco-80px-cor",
+            "onde": "unidade 22 da prancha, linha 4, coluna 4, de frente e de costas: Vaqueiro"
+          },
+          {
+            "caso": "b6-elenco-no-build",
+            "prova": "elenco-44px-cor",
+            "onde": "unidade 22 da prancha, linha 4, coluna 4, de frente e de costas: Vaqueiro"
+          },
+          {
+            "caso": "b6-elenco-no-build",
+            "prova": "elenco-22px-cor",
+            "onde": "unidade 22 da prancha, linha 4, coluna 4, de frente e de costas: Vaqueiro"
+          }
+        ]
       },
       {
         "id": "knight",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b6-elenco-no-build",
+            "prova": "elenco-80px-cor",
+            "onde": "unidade 23 da prancha, linha 4, coluna 5, de frente e de costas: Capitão do Bando"
+          },
+          {
+            "caso": "b6-elenco-no-build",
+            "prova": "elenco-44px-cor",
+            "onde": "unidade 23 da prancha, linha 4, coluna 5, de frente e de costas: Capitão do Bando"
+          },
+          {
+            "caso": "b6-elenco-no-build",
+            "prova": "elenco-22px-cor",
+            "onde": "unidade 23 da prancha, linha 4, coluna 5, de frente e de costas: Capitão do Bando"
+          }
+        ]
       },
       {
         "id": "priest",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b6-elenco-no-build",
+            "prova": "elenco-80px-cor",
+            "onde": "unidade 24 da prancha, linha 4, coluna 6, de frente e de costas: Padre"
+          },
+          {
+            "caso": "b6-elenco-no-build",
+            "prova": "elenco-44px-cor",
+            "onde": "unidade 24 da prancha, linha 4, coluna 6, de frente e de costas: Padre"
+          },
+          {
+            "caso": "b6-elenco-no-build",
+            "prova": "elenco-22px-cor",
+            "onde": "unidade 24 da prancha, linha 4, coluna 6, de frente e de costas: Padre"
+          }
+        ]
       },
       {
         "id": "rebel",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b6-elenco-no-build",
+            "prova": "elenco-80px-cor",
+            "onde": "unidade 25 da prancha, linha 5, coluna 1, de frente e de costas: Retirante"
+          },
+          {
+            "caso": "b6-elenco-no-build",
+            "prova": "elenco-44px-cor",
+            "onde": "unidade 25 da prancha, linha 5, coluna 1, de frente e de costas: Retirante"
+          },
+          {
+            "caso": "b6-elenco-no-build",
+            "prova": "elenco-22px-cor",
+            "onde": "unidade 25 da prancha, linha 5, coluna 1, de frente e de costas: Retirante"
+          }
+        ]
       },
       {
         "id": "rogue",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b6-elenco-no-build",
+            "prova": "elenco-80px-cor",
+            "onde": "unidade 26 da prancha, linha 5, coluna 2, de frente e de costas: Emboscador"
+          },
+          {
+            "caso": "b6-elenco-no-build",
+            "prova": "elenco-44px-cor",
+            "onde": "unidade 26 da prancha, linha 5, coluna 2, de frente e de costas: Emboscador"
+          },
+          {
+            "caso": "b6-elenco-no-build",
+            "prova": "elenco-22px-cor",
+            "onde": "unidade 26 da prancha, linha 5, coluna 2, de frente e de costas: Emboscador"
+          }
+        ]
       },
       {
         "id": "vagabond",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b6-elenco-no-build",
+            "prova": "elenco-80px-cor",
+            "onde": "unidade 27 da prancha, linha 5, coluna 3, de frente e de costas: Andarilho"
+          },
+          {
+            "caso": "b6-elenco-no-build",
+            "prova": "elenco-44px-cor",
+            "onde": "unidade 27 da prancha, linha 5, coluna 3, de frente e de costas: Andarilho"
+          },
+          {
+            "caso": "b6-elenco-no-build",
+            "prova": "elenco-22px-cor",
+            "onde": "unidade 27 da prancha, linha 5, coluna 3, de frente e de costas: Andarilho"
+          }
+        ]
       },
       {
         "id": "barbarian",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b6-elenco-no-build",
+            "prova": "elenco-80px-cor",
+            "onde": "unidade 28 da prancha, linha 5, coluna 4, de frente e de costas: Bruto do Mato"
+          },
+          {
+            "caso": "b6-elenco-no-build",
+            "prova": "elenco-44px-cor",
+            "onde": "unidade 28 da prancha, linha 5, coluna 4, de frente e de costas: Bruto do Mato"
+          },
+          {
+            "caso": "b6-elenco-no-build",
+            "prova": "elenco-22px-cor",
+            "onde": "unidade 28 da prancha, linha 5, coluna 4, de frente e de costas: Bruto do Mato"
+          }
+        ]
       },
       {
         "id": "warrior",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b6-elenco-no-build",
+            "prova": "elenco-80px-cor",
+            "onde": "unidade 29 da prancha, linha 5, coluna 5, de frente e de costas: Jagunço"
+          },
+          {
+            "caso": "b6-elenco-no-build",
+            "prova": "elenco-44px-cor",
+            "onde": "unidade 29 da prancha, linha 5, coluna 5, de frente e de costas: Jagunço"
+          },
+          {
+            "caso": "b6-elenco-no-build",
+            "prova": "elenco-22px-cor",
+            "onde": "unidade 29 da prancha, linha 5, coluna 5, de frente e de costas: Jagunço"
+          }
+        ]
       }
     ],
     "mercadorias": [
@@ -1414,27 +1878,156 @@
       },
       {
         "id": "b6-prancha-tres-zooms",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b6-elenco-no-build",
+            "prova": "elenco-80px-cor"
+          },
+          {
+            "caso": "b6-elenco-no-build",
+            "prova": "elenco-80px-cinza"
+          },
+          {
+            "caso": "b6-elenco-no-build",
+            "prova": "elenco-44px-cor"
+          },
+          {
+            "caso": "b6-elenco-no-build",
+            "prova": "elenco-44px-cinza"
+          },
+          {
+            "caso": "b6-elenco-no-build",
+            "prova": "elenco-22px-cor"
+          },
+          {
+            "caso": "b6-elenco-no-build",
+            "prova": "elenco-22px-cinza"
+          },
+          {
+            "caso": "b6-elenco-no-build",
+            "prova": "elenco"
+          }
+        ]
       },
       {
         "id": "b6-animacao-em-movimento",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b6-movimento-no-build",
+            "prova": "movimento"
+          }
+        ]
       },
       {
         "id": "b6-batalha-60x60-legivel",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b6-batalha-no-build",
+            "prova": "batalha"
+          },
+          {
+            "caso": "b6-batalha-no-build",
+            "prova": "critica"
+          },
+          {
+            "caso": "b6-batalha-no-build",
+            "prova": "aproximacao-80px-cor"
+          },
+          {
+            "caso": "b6-batalha-no-build",
+            "prova": "aproximacao-80px-cinza"
+          },
+          {
+            "caso": "b6-batalha-no-build",
+            "prova": "aproximacao-44px-cor"
+          },
+          {
+            "caso": "b6-batalha-no-build",
+            "prova": "aproximacao-44px-cinza"
+          },
+          {
+            "caso": "b6-batalha-no-build",
+            "prova": "aproximacao-22px-cor"
+          },
+          {
+            "caso": "b6-batalha-no-build",
+            "prova": "aproximacao-22px-cinza"
+          },
+          {
+            "caso": "b6-batalha-no-build",
+            "prova": "choque-80px-cor"
+          },
+          {
+            "caso": "b6-batalha-no-build",
+            "prova": "choque-80px-cinza"
+          },
+          {
+            "caso": "b6-batalha-no-build",
+            "prova": "choque-44px-cor"
+          },
+          {
+            "caso": "b6-batalha-no-build",
+            "prova": "choque-44px-cinza"
+          },
+          {
+            "caso": "b6-batalha-no-build",
+            "prova": "choque-22px-cor"
+          },
+          {
+            "caso": "b6-batalha-no-build",
+            "prova": "choque-22px-cinza"
+          },
+          {
+            "caso": "b6-batalha-no-build",
+            "prova": "fim-80px-cor"
+          },
+          {
+            "caso": "b6-batalha-no-build",
+            "prova": "fim-80px-cinza"
+          },
+          {
+            "caso": "b6-batalha-no-build",
+            "prova": "fim-44px-cor"
+          },
+          {
+            "caso": "b6-batalha-no-build",
+            "prova": "fim-44px-cinza"
+          },
+          {
+            "caso": "b6-batalha-no-build",
+            "prova": "fim-22px-cor"
+          },
+          {
+            "caso": "b6-batalha-no-build",
+            "prova": "fim-22px-cinza"
+          }
+        ]
       },
       {
         "id": "b6-eventos-do-golpe",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b6-golpes-no-build",
+            "prova": "golpes"
+          }
+        ]
       },
       {
         "id": "b6-lado-local",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b6-lado-local"
+          }
+        ]
       },
       {
         "id": "b6-dois-clientes",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b6-dois-clientes-no-build",
+            "prova": "dois-clientes"
+          }
+        ]
       },
       {
         "id": "b6-fechamento",
