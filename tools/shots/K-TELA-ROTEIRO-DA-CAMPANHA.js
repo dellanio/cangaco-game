@@ -2,6 +2,7 @@
 // K-TELA-ROTEIRO-DA-CAMPANHA pela pagina nova: a abertura segura o jogo, a fala do marco vem no canto, reler, os lugares, o objetivo cumprido, a
 // derrota com motivo, o fecho e a volta a Pianco. Cabedelo (fase 10) tem tudo isso numa fase so.
 // Os botoes sao apertados com o mouse. O roteiro so encurta a espera (o relogio perto do prazo) e derruba os predios pela sessao.
+const { mkdirSync, writeFileSync } = require('node:fs');
 const { URL } = require('node:url');
 const { pontoParaApertar } = require('./_canvas');
 const roteiro10 = require('../../data/roteiro-da-campanha.json').fases['fase-10-cabedelo'];
@@ -124,6 +125,9 @@ async function roteiro({ page, capturar, afirmar }) {
   await capturar('ultima-fala');
   await Promise.all([page.waitForNavigation({ timeout: ESPERA }), apertar(CONTINUAR)]);
   await page.waitForSelector('#menu-inicial', { timeout: ESPERA });
+  // o que cada passo leu na tela; chega aqui so quem passou por todos
+  mkdirSync('test-output', { recursive: true });
+  writeFileSync('test-output/K-TELA-ROTEIRO-DA-CAMPANHA.json', `${JSON.stringify({ aberturaParou: true, retrato, andouDepoisDaAbertura: andou, cliquePorBaixoDaFala: porBaixo, relidas: ditas, objetivosFeitos: feitos, motivoDaDerrota: derrota, desfecho: cena, ateOFim: true }, null, 2)}\n`);
 }
 
 module.exports = { roteiro };
