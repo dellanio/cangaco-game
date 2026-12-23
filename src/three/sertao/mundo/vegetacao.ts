@@ -85,8 +85,6 @@ export function criarVegetacao(cena: Scene, a: Ambiente, acervo: Acervo, alturas
     d[i] = x; d[i + 1] = y; d[i + 2] = z; d[i + 3] = giro; d[i + 4] = 1; d[i + 5] = 0; d[i + 6] = 0; d[i + 7] = escala; d[i + 8] = r; d[i + 9] = g; d[i + 10] = b; d[i + 11] = extra;
     l.n += 1;
   }
-  /** O que o lado local viu por ultimo em cada celula. */
-  const lembrados = new Map<string, RecursoNoTile>();
   const rocado = new Set<string>();
   const vivos = new Set<string>();
   const celulas = new Map<string, readonly [number, number]>();
@@ -95,10 +93,11 @@ export function criarVegetacao(cena: Scene, a: Ambiente, acervo: Acervo, alturas
     if (c === undefined) { const [x, z] = chave.split(',').map(Number) as [number, number]; c = [x, z]; celulas.set(chave, c); }
     return c;
   };
-  let lidos: GameState['recursos'] | null = null;
-  let planejados: GameState['camposPlanejados'] | null = null;
-  let geracao = -1;
+  let versao = -1;
   let tickLido = -1;
+  /** O que o lado ja descobriu: o mato de onde ninguem foi nao nasce, porque o recorte dele no escuro contaria o terreno. */
+  const sabidas = new Uint8Array(largura * altura);
+  let geracaoLida = -1;
   let sujo = true;
   let [c0, l0, c1, l1] = [0, 0, -1, -1];
 
@@ -158,6 +157,7 @@ export function criarVegetacao(cena: Scene, a: Ambiente, acervo: Acervo, alturas
     const x0 = (numero % colunas) * CANTEIRO; const z0 = Math.floor(numero / colunas) * CANTEIRO;
     const x1 = Math.min(largura, x0 + CANTEIRO); const z1 = Math.min(altura, z0 + CANTEIRO);
     for (let gz = z0; gz < z1; gz += 1) for (let gx = x0; gx < x1; gx += 1) {
+      if (sabidas[gz * largura + gx] !== 1) continue;
       juncoDaMargem(gx, gz, denso);
       const solto = codigos[gz * largura + gx] === codigoDaRoca;
       if (!solto && codigos[gz * largura + gx] !== codigoDaGrama) continue;
@@ -201,21 +201,21 @@ export function criarVegetacao(cena: Scene, a: Ambiente, acervo: Acervo, alturas
     rocado,
     sincronizar(estado, visao) {
       const { tick } = estado;
-      const mudouOMundo = estado.recursos !== lidos || visao.geracao !== geracao || estado.camposPlanejados !== planejados;
-      // a planta cresce sozinha: rever o estagio uma vez por segundo basta
-      if (!mudouOMundo && tick - tickLido < 10 && tick >= tickLido) return;
-      lidos = estado.recursos; geracao = visao.geracao; planejados = estado.camposPlanejados; tickLido = tick;
-      if (mudouOMundo) {
-        for (const chave of Object.keys(estado.recursos)) {
-          const [gx, gz] = ler(chave);
-          if (visao.vejo(gx, gz) || (visao.conheco(gx, gz) && !lembrados.has(chave))) lembrados.set(chave, estado.recursos[chave]!);
+      if (visao.geracao !== geracaoLida) {
+        geracaoLida = visao.geracao;
+        for (let i = 0; i < sabidas.length; i += 1) {
+          if (sabidas[i] === visao.descoberto[i]) continue;
+          sabidas[i] = visao.descoberto[i]!;
+          canteiroEm(daCelulaAoCanteiro(i % largura, Math.floor(i / largura))).sujo = true; sujo = true;
         }
-        for (const chave of [...lembrados.keys()]) if (!(chave in estado.recursos)) { const [gx, gz] = ler(chave); if (visao.vejo(gx, gz)) lembrados.delete(chave); }
       }
+      // a planta cresce sozinha: rever o estagio uma vez por segundo basta
+      if (visao.versaoDosRecursos === versao && tick - tickLido < 10 && tick >= tickLido) return;
+      versao = visao.versaoDosRecursos; tickLido = tick;
       rocado.clear();
       const mexer = (numero: number): void => { canteiroEm(numero).sujo = true; sujo = true; };
       vivos.clear();
-      for (const [chave, r] of lembrados) {
+      for (const [chave, r] of visao.recursos) {
         const [gx, gz] = ler(chave);
         if (CULTURA[r.tipo] !== undefined) rocado.add(chave);
         const m = modeloDe(gx, gz, r, tick);
@@ -247,7 +247,7 @@ export function criarVegetacao(cena: Scene, a: Ambiente, acervo: Acervo, alturas
     },
     get refeitos() { return refeitos; },
     get fatias() { return familia.fatias; },
-    reiniciar() { lembrados.clear(); canteiros.clear(); rocado.clear(); lidos = null; planejados = null; geracao = -1; tickLido = -1; sujo = true; },
+    reiniciar() { canteiros.clear(); rocado.clear(); versao = -1; tickLido = -1; sabidas.fill(0); geracaoLida = -1; sujo = true; },
     descartar() { canteiros.clear(); familia.descartar(); },
   };
 }

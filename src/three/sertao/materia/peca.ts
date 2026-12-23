@@ -63,6 +63,7 @@ varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4
   }
 `,
   varyings: 'vUvDaCamada = uv; vTom = aTom; vCamada = aDados.x; vTinta = vec4(iTinta.rgb, iLugar.y); vPano = aMarca.y; vDano = iEstado.y; vPlanta = iTinta.a;',
+  clara: 'vPlanta > 2.5',
   superficie: /* glsl */`
   vec3 foto = texture(uCor, vec3(vUvDaCamada, cam)).rgb;
   bool neutra = cam == 17.0 || cam == 14.0;

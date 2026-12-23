@@ -3,7 +3,9 @@
 import { gameData } from '../../../sim/data';
 import { caixaDoPredio } from '../../../sim/footprint';
 import { visaoDe } from '../../../sim/nevoa';
-import type { GameState } from '../../../sim/state';
+import type { GameState, RecursoNoTile } from '../../../sim/state';
+import { criarConhecido } from './conhecido';
+import type { Conhecido } from './conhecido';
 
 export interface VisaoLocal {
   readonly lado: number;
@@ -17,6 +19,12 @@ export interface VisaoLocal {
   readonly descoberto: Uint8Array;
   /** As ruas como o lado as viu por ultimo: a que o outro abre no escuro so entra aqui quando alguem nosso a ve. */
   readonly estradas: Readonly<Record<string, true>>;
+  /** Arvore, pedra e roca como o lado as viu por ultimo, pela chave `gx,gy`. */
+  readonly recursos: ReadonlyMap<string, RecursoNoTile>;
+  /** Anda quando `recursos` muda: e o que diz a quem copia ou desenha que ha o que refazer. */
+  readonly versaoDosRecursos: number;
+  /** O estado sem o que este lado nao pode saber: e com ele que a tela pergunta a regra. */
+  readonly conhecido: Conhecido;
   vejo(gx: number, gy: number): boolean;
   conheco(gx: number, gy: number): boolean;
   unidade(id: string): boolean;
@@ -39,6 +47,18 @@ export function criarVisaoLocal(lado: number): VisaoLocal {
   let duvidas: { readonly chave: string; readonly onde: number }[] = [];
   let bitsLidos: readonly number[] | null | undefined = null;
   let pronta = false;
+  const recursos = new Map<string, RecursoNoTile>();
+  let recursosLidos: GameState['recursos'] | null = null;
+  let geracaoDosRecursos = -1;
+  let versaoDosRecursos = 0;
+  /** 1 por celula descoberta cujo recurso ja foi lido uma vez: dai em diante, so um olho nela traz novidade. */
+  const lidas = new Uint8Array(largura * altura);
+  const lugares = new Map<string, number>();
+  function lugarDe(chave: string): number {
+    let onde = lugares.get(chave);
+    if (onde === undefined) { const [x, y] = chave.split(',').map(Number) as [number, number]; onde = celula(x, y); lugares.set(chave, onde); }
+    return onde;
+  }
 
   function celula(gx: number, gy: number): number {
     const x = Math.floor(gx);
@@ -70,6 +90,21 @@ export function criarVisaoLocal(lado: number): VisaoLocal {
     estradas = novas;
   }
 
+  function lerRecursos(estado: GameState): void {
+    if (estado.recursos === recursosLidos && geracao === geracaoDosRecursos) return;
+    recursosLidos = estado.recursos; geracaoDosRecursos = geracao;
+    let mudou = false;
+    for (const chave of Object.keys(estado.recursos)) {
+      const onde = lugarDe(chave);
+      const r = estado.recursos[chave]!;
+      if (recursos.get(chave) === r) continue;
+      if (visivel[onde] === 1 || (descoberto[onde] === 1 && lidas[onde] === 0)) { recursos.set(chave, r); mudou = true; }
+    }
+    for (const chave of recursos.keys()) if (!(chave in estado.recursos) && visivel[lugarDe(chave)] === 1) { recursos.delete(chave); mudou = true; }
+    lidas.set(descoberto);
+    if (mudou) versaoDosRecursos += 1;
+  }
+
   function lerMapa(estado: GameState): void {
     const bits = estado.descoberto?.[String(lado)];
     if (bits === undefined) {
@@ -89,8 +124,9 @@ export function criarVisaoLocal(lado: number): VisaoLocal {
     geracao += 1;
   }
 
-  return {
-    lado, largura, altura, visivel, descoberto,
+  const visao: Omit<VisaoLocal, 'conhecido'> = {
+    lado, largura, altura, visivel, descoberto, recursos,
+    get versaoDosRecursos() { return versaoDosRecursos; },
     get geracao() { return geracao; },
     get estradas() { return estradas; },
     vejo: (gx, gy) => visivel[celula(gx, gy)] === 1,
@@ -101,6 +137,7 @@ export function criarVisaoLocal(lado: number): VisaoLocal {
     sincronizar(estado) {
       lerMapa(estado);
       lerRuas(estado);
+      lerRecursos(estado);
       pronta = true;
       unidades.clear();
       for (const id of estado.unidades.ordem) {
@@ -126,7 +163,12 @@ export function criarVisaoLocal(lado: number): VisaoLocal {
       unidades.clear();
       predios.clear();
       estradas = {}; estradasLidas = null; duvidas = [];
+      recursos.clear(); recursosLidos = null; lidas.fill(0); versaoDosRecursos += 1;
       geracao += 1;
+      conhecido.reiniciar();
     },
   };
+  const conhecido = criarConhecido(visao);
+  // os numeros que andam ficam nos `get`: copiar o objeto os congelaria
+  return Object.defineProperty(visao, 'conhecido', { value: conhecido, enumerable: true }) as VisaoLocal;
 }

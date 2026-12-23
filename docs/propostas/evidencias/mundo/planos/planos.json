@@ -1,0 +1,170 @@
+{
+  "passou": true,
+  "commit": "4c546f7e31b9284ce9a721c868a81be53171d455",
+  "arvoreLimpa": false,
+  "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "fotos": [
+    {
+      "arquivo": "rua-1-marcada.jpg",
+      "camera": {
+        "pxPorCelula": 80,
+        "centro": [
+          35.5,
+          37.5
+        ]
+      },
+      "lado": 0,
+      "semente": 1,
+      "tick": 2,
+      "hash": "157e43b2b4fd960b",
+      "clima": "chuva",
+      "resolucao": [
+        1920,
+        1080
+      ],
+      "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "semModelo": [],
+      "leitura": "cor",
+      "sha256": "288e53747fa1960cd53df56914f4ff700afa375947a253eb7a4c55e498c38433"
+    },
+    {
+      "arquivo": "rua-2-com-pedra.jpg",
+      "camera": {
+        "pxPorCelula": 80,
+        "centro": [
+          35.5,
+          37.5
+        ]
+      },
+      "lado": 0,
+      "semente": 1,
+      "tick": 52,
+      "hash": "b9754ddbbf497ec6",
+      "clima": "chuva",
+      "resolucao": [
+        1920,
+        1080
+      ],
+      "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "semModelo": [],
+      "leitura": "cor",
+      "sha256": "bc587aa5e48d5587b95b0ec5662ba89397178fa7982732fa801221c6d3a71113"
+    },
+    {
+      "arquivo": "rua-3-obreiro-batendo.jpg",
+      "camera": {
+        "pxPorCelula": 80,
+        "centro": [
+          35.5,
+          37.5
+        ]
+      },
+      "lado": 0,
+      "semente": 1,
+      "tick": 470,
+      "hash": "266bf2f5440a3a05",
+      "clima": "chuva",
+      "resolucao": [
+        1920,
+        1080
+      ],
+      "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "semModelo": [],
+      "leitura": "cor",
+      "sha256": "9486a012f96fee5a054fc9b1818e1f5fe0bae6ed5f081903e91471c10dc44c75"
+    },
+    {
+      "arquivo": "rua-4-pronta.jpg",
+      "camera": {
+        "pxPorCelula": 80,
+        "centro": [
+          35.5,
+          37.5
+        ]
+      },
+      "lado": 0,
+      "semente": 1,
+      "tick": 541,
+      "hash": "eb5f9fc077136c36",
+      "clima": "chuva",
+      "resolucao": [
+        1920,
+        1080
+      ],
+      "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "semModelo": [],
+      "leitura": "cor",
+      "sha256": "2761ace9480575a1f10579320bc30f915a46570207e6dc11dfb671ec2f6e6e9c"
+    },
+    {
+      "arquivo": "roca-marcada.jpg",
+      "camera": {
+        "pxPorCelula": 80,
+        "centro": [
+          34.5,
+          39.5
+        ]
+      },
+      "lado": 0,
+      "semente": 1,
+      "tick": 542,
+      "hash": "2b6518f2e7fb7371",
+      "clima": "chuva",
+      "resolucao": [
+        1920,
+        1080
+      ],
+      "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "semModelo": [],
+      "leitura": "cor",
+      "sha256": "61e90ed104802c00b12cdd22d9ff3e80d3a5f39be6455d55c76f0dffe2dc4765"
+    },
+    {
+      "arquivo": "recusa-no-lugar.jpg",
+      "camera": {
+        "pxPorCelula": 60,
+        "centro": [
+          27.5,
+          36.5
+        ]
+      },
+      "lado": 0,
+      "semente": 1,
+      "tick": 543,
+      "hash": "ef26cc5eded5fd34",
+      "clima": "chuva",
+      "resolucao": [
+        1920,
+        1080
+      ],
+      "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "semModelo": [],
+      "leitura": "cor",
+      "sha256": "6200e8f3a905541bc9803aa9ca49065ceb34765a62125bded0365a079aceed81"
+    },
+    {
+      "arquivo": "planta-em-terra-nunca-vista.jpg",
+      "camera": {
+        "pxPorCelula": 44,
+        "centro": [
+          52.5,
+          34.5
+        ]
+      },
+      "lado": 0,
+      "semente": 1,
+      "tick": 543,
+      "hash": "ef26cc5eded5fd34",
+      "clima": "chuva",
+      "resolucao": [
+        1920,
+        1080
+      ],
+      "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "semModelo": [],
+      "leitura": "cor",
+      "sha256": "ec9d7b7368464f4dd78307336f50e76a4d5c0127f3b16d5e6e60af0a05589afc"
+    }
+  ],
+  "falhas": []
+}

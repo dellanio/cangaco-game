@@ -6,7 +6,7 @@ import { GLSL_AMBIENTE } from './ambiente';
 import type { Ambiente } from './ambiente';
 import { Lote } from './lote';
 
-export const MARCA = { mancha: 0, anel: 1, lote: 2, destino: 3, seta: 4, recusa: 5, celula: 6, cal: 7, lado: 12 } as const;
+export const MARCA = { mancha: 0, anel: 1, lote: 2, destino: 3, seta: 4, recusa: 5, celula: 6, cal: 7, rua: 8, sulco: 9, lado: 12 } as const;
 export type TipoDeMarca = keyof typeof MARCA;
 
 const VERTICE = /* glsl */`
@@ -15,7 +15,8 @@ attribute vec4 iDe; attribute vec4 iForma; attribute vec4 iCor; attribute vec2 i
 uniform float uFracao;
 varying vec2 vLocal; varying vec2 vMeia; varying vec4 vTinta; varying float vTipo; varying vec2 vMais;
 void main() {
-  float folga = iForma.w == 0.0 ? iMais.x : 0.12;
+  // a marcacao de rua e de roca encosta na da celula vizinha: nada dela passa da borda
+  float folga = iForma.w == 0.0 ? iMais.x : iForma.w > 7.5 && iForma.w < 9.5 ? 0.0 : 0.12;
   vec2 q = position.xz * (iForma.xy + folga);
   float c = cos(iForma.z); float s = sin(iForma.z);
   vec2 centro = mix(iDe.xy, iDe.zw, uFracao);
@@ -31,6 +32,33 @@ varying vec2 vLocal; varying vec2 vMeia; varying vec4 vTinta; varying float vTip
 /** Traco de espessura fixa em pixels em volta de d = 0. */
 float traco(float d, float px) { float w = fwidth(d); return 1.0 - smoothstep(px * 0.5 - 0.5, px * 0.5 + 0.5, abs(d) / max(w, 1e-5)); }
 float dentro(float d) { return 1.0 - smoothstep(-0.5, 0.5, d / max(fwidth(d), 1e-5)); }
+/** 1 perto das beiras marcadas em bits (norte 1, leste 2, sul 4, oeste 8), na celula de lado 1. */
+float beira(int bits, float recuo, float meia) {
+  float d = 9.0;
+  if ((bits & 1) != 0) d = min(d, abs(vLocal.y + 0.5 - recuo));
+  if ((bits & 2) != 0) d = min(d, abs(vLocal.x - 0.5 + recuo));
+  if ((bits & 4) != 0) d = min(d, abs(vLocal.y - 0.5 + recuo));
+  if ((bits & 8) != 0) d = min(d, abs(vLocal.x + 0.5 - recuo));
+  float w = max(fwidth(vLocal.x), 1e-5);
+  // de longe a linha engrossa para nao sumir no pixel
+  float m = max(meia, w * 0.8);
+  return 1.0 - smoothstep(m, m + w * 1.2, d);
+}
+/** O monte de pedra solta: x = o quanto e pedra, y = a luz de cima nela, z = a sombra em volta. */
+vec3 pedras(vec2 p, float mao) {
+  vec4 lista[7] = vec4[7](vec4(-0.20, 0.10, 0.115, 0.085), vec4(0.02, 0.15, 0.125, 0.090), vec4(0.21, 0.09, 0.105, 0.080), vec4(-0.10, -0.01, 0.120, 0.090),
+    vec4(0.12, -0.01, 0.115, 0.085), vec4(0.01, -0.12, 0.110, 0.080), vec4(-0.26, -0.13, 0.070, 0.055));
+  vec3 r = vec3(0.0);
+  for (int i = 0; i < 7; i += 1) {
+    vec2 q = (p - lista[i].xy) / lista[i].zw; q += (mao - 0.5) * 0.35;
+    float d = length(q); float w = max(fwidth(d), 1e-4);
+    float dentroDela = 1.0 - smoothstep(1.0 - w, 1.0 + w, d);
+    r.z = max(r.z, 1.0 - smoothstep(0.9, 1.7, length(q - vec2(0.0, 0.35))));
+    // a de cima (mais ao norte no monte) fica por cima das outras
+    r.y = mix(r.y, 1.0 - smoothstep(-0.7, 0.9, q.y + d * 0.25), dentroDela); r.x = max(r.x, dentroDela);
+  }
+  return r;
+}
 float caixa(vec2 p, vec2 b, float r) { vec2 q = abs(p) - b + r; return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r; }
 void main() {
   int tipo = int(vTipo + 0.5);
@@ -78,12 +106,45 @@ void main() {
     float d = abs(caixa(vLocal, vMeia, 0.02));
     float mao = texture2D(uRuido, vMundo.xz * 0.9).g;
     a = (1.0 - smoothstep(0.022, 0.055, d)) * smoothstep(0.22, 0.52, mao + 0.12);
+  } else if (tipo == 8) {
+    // a rua marcada: cal tracejada nas beiras; com a pedra entregue, o monte dela; com o obreiro batendo, a calha escura que vai sendo calcada
+    float mao = texture2D(uRuido, vMundo.xz * 0.9).g;
+    float corre = step(0.36, fract((vMundo.x + vMundo.z) * 1.5));
+    float linha = beira(int(vMais.x + 0.5), 0.09, 0.028) * corre * smoothstep(0.16, 0.42, mao + 0.12);
+    cor = vec3(0.50, 0.38, 0.25); a = 0.22 * (0.75 + 0.5 * mao);
+    if (vMais.y > 0.4) {
+      float w = max(fwidth(vLocal.x), 1e-5);
+      float cava = 1.0 - smoothstep(0.40 - w, 0.40 + w, max(abs(vLocal.x), abs(vLocal.y)) + (mao - 0.5) * 0.10);
+      cor = mix(cor, vec3(0.085, 0.055, 0.032), cava); a = max(a, cava * 0.88);
+      // o calcamento avanca de norte para sul, em dentes
+      float feito = vMais.y > 0.75 ? 0.24 : -0.10;
+      float pronto = cava * (1.0 - smoothstep(-0.02, 0.02, vLocal.y - feito + (floor(fract(vLocal.x * 3.0 + 0.5) * 2.0) - 0.5) * 0.10));
+      cor = mix(cor, vec3(0.50, 0.42, 0.29) * (0.82 + 0.36 * mao), pronto); a = max(a, pronto * 0.96);
+    } else if (vMais.y > 0.1) {
+      vec3 p = pedras(vLocal, mao);
+      cor = mix(cor, vec3(0.06, 0.045, 0.03), p.z * 0.9); a = max(a, p.z * 0.55);
+      cor = mix(cor, mix(vec3(0.15, 0.145, 0.13), vec3(0.62, 0.59, 0.52), p.y), p.x); a = max(a, p.x);
+    }
+    cor = mix(cor, vTinta.rgb, linha); a = max(a, linha * 0.95);
+  } else if (tipo == 9) {
+    // a roca marcada: sulco escuro com o lombo claro do lado, deitado no milho e em pe na cana
+    float s = (vMais.y > 0.5 ? vMundo.x : vMundo.z) * 3.0;
+    float onda = sin(s * 6.2832 + sin((vMais.y > 0.5 ? vMundo.z : vMundo.x) * 2.3) * 0.35);
+    float mao = texture2D(uRuido, vMundo.xz * 0.9).g;
+    float linha = beira(int(vMais.x + 0.5), 0.08, 0.026) * smoothstep(0.16, 0.42, mao + 0.12);
+    cor = mix(mix(vec3(0.115, 0.075, 0.045), vec3(0.46, 0.34, 0.21), smoothstep(-0.35, 0.65, onda)), vTinta.rgb, linha);
+    a = max(linha * 0.95, 0.62);
   } else {
     float d = caixa(vLocal, vMeia, 0.10);
     a = dentro(d) * 0.42 + traco(d, 2.0) * 0.6;
   }
   vec2 n = texture2D(uNevoa, vMundo.xz / uMapa).rg;
+  // o que a mao do jogador marca ele ve em qualquer lugar; o que esta no mundo, so onde ja se passou
+#ifdef DA_MAO
+  a *= vTinta.a;
+#else
   a *= vTinta.a * smoothstep(0.22, 0.6, n.g);
+#endif
   if (a < 0.004) discard;
   gl_FragColor = vec4(cor, min(a, 1.0));
   #include <colorspace_fragment>
@@ -96,9 +157,11 @@ export class Marcas {
   private readonly plano: PlaneGeometry;
   private readonly lote: Lote;
 
-  /** `divisoes`: quantas vezes o quadro se dobra para deitar no relevo. `ordem`: quem pinta por cima. */
-  constructor(cena: Scene, a: Ambiente, fracao: IUniform<number>, teto: number, divisoes: number, ordem: number, porCima: boolean) {
+  /** `divisoes`: quantas vezes o quadro se dobra para deitar no relevo. `ordem`: quem pinta por cima.
+   *  `daMao`: marca que o jogador poe, e que por isso a nevoa nao cobre. */
+  constructor(cena: Scene, a: Ambiente, fracao: IUniform<number>, teto: number, divisoes: number, ordem: number, porCima: boolean, daMao = false) {
     this.material = new ShaderMaterial({
+      defines: daMao ? { DA_MAO: 1 } : {},
       vertexShader: VERTICE, fragmentShader: FRAGMENTO, uniforms: { ...a, uFracao: fracao },
       transparent: true, depthWrite: false, depthTest: !porCima, blending: NormalBlending, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2,
     });
@@ -109,14 +172,14 @@ export class Marcas {
   }
   get quantos(): number { return this.lote.quantos; }
   limpar(): void { this.lote.limpar(); }
-  por(tipo: number, x0: number, z0: number, x1: number, z1: number, meiaX: number, meiaZ: number, giro: number, r: number, g: number, b: number, forca: number, mais = 0): void {
+  por(tipo: number, x0: number, z0: number, x1: number, z1: number, meiaX: number, meiaZ: number, giro: number, r: number, g: number, b: number, forca: number, mais = 0, jeito = 0): void {
     const n = this.lote.proximo();
     if (n < 0) return;
     const i = n * 4; const { iDe, iForma, iCor, iMais } = this.lote.dados as Record<keyof typeof ATRIBUTOS, Float32Array>;
     iDe[i] = x0; iDe[i + 1] = z0; iDe[i + 2] = x1; iDe[i + 3] = z1;
     iForma[i] = meiaX; iForma[i + 1] = meiaZ; iForma[i + 2] = giro; iForma[i + 3] = tipo;
     iCor[i] = r; iCor[i + 1] = g; iCor[i + 2] = b; iCor[i + 3] = forca;
-    iMais[n * 2] = mais; iMais[n * 2 + 1] = 0;
+    iMais[n * 2] = mais; iMais[n * 2 + 1] = jeito;
   }
   enviar(): void { this.lote.enviar(); }
   descartar(): void { this.lote.descartar(); this.plano.dispose(); this.material.dispose(); }

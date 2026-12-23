@@ -8,12 +8,14 @@ import type { GameState, PredioCompleto } from '../../src/sim/state';
 import { step } from '../../src/sim/tick';
 import { hashDoEstado } from '../../src/sim/hash-do-estado';
 import { linhasDaPrevia, textoDaRecusa } from '../../src/three/sertao/interface/etiqueta';
-import type { Mao, Quadro } from '../../src/three/sertao/nucleo/camada';
+import type { Mao } from '../../src/three/sertao/nucleo/camada';
 import { oficioDoPredio } from '../../src/three/sertao/predios/estado';
 import { pilhasDaCasa, pontoPadrao, vagasDoArmazem } from '../../src/three/sertao/predios/estoque';
 import { criarRecorte, naVila } from '../../src/three/sertao/recorte';
 import { PLACAS, placaDaCausa } from '../../src/three/sertao/sinais/placas';
-import { lerPrevia } from '../../src/three/sertao/sinais/sinais';
+import { criarVisaoLocal } from '../../src/three/sertao/ponte/visao-local';
+import { lerPrevia as lerDaVisao } from '../../src/three/sertao/sinais/previa';
+import type { Previa } from '../../src/three/sertao/sinais/previa';
 
 const inicial = criarRecorte(7);
 const doTipo = (s: GameState, tipo: string): PredioCompleto => {
@@ -22,9 +24,10 @@ const doTipo = (s: GameState, tipo: string): PredioCompleto => {
   return p;
 };
 const comPredio = (s: GameState, p: PredioCompleto): GameState => ({ ...s, predios: { ...s.predios, porId: { ...s.predios.porId, [p.id]: p } } });
-const mao = (ferramenta: Partial<Mao['ferramenta']>, celula: Mao['celula'], trecho: Mao['trecho'] = null): Quadro => ({
-  mao: { ferramenta: { modo: 'nenhum', predioAtivo: null, culturaAtiva: null, ...ferramenta }, celula, trecho, caixa: null, tropa: [], predioAberto: null, destino: null },
-} as unknown as Quadro);
+const mao = (ferramenta: Partial<Mao['ferramenta']>, celula: Mao['celula'], trecho: Mao['trecho'] = null): Mao => ({
+  ferramenta: { modo: 'nenhum', predioAtivo: null, culturaAtiva: null, ...ferramenta }, celula, trecho, caixa: null, tropa: [], predioAberto: null, destino: null,
+} as unknown as Mao);
+const lerPrevia = (s: GameState, m: Mao): Previa | null => { const v = criarVisaoLocal(0); v.sincronizar(s); return lerDaVisao(s, v, m); };
 
 describe('K-ARTE-PILOTO-RECORTE a leitura da tela', () => {
   it('nenhum motivo de recusa da regra fica sem texto', () => {

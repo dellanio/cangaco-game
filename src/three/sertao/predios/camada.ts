@@ -33,7 +33,7 @@ export interface CamadaDePredios {
   /** Tipos presentes na partida e sem modelo no acervo: aparecem no diagnostico, nunca viram caixa calada. */
   readonly semModelo: ReadonlySet<string>;
   /** A planta na mao, desenhada vazada. `null` tira. */
-  fantasma: { readonly tipo: string; readonly x: number; readonly z: number; readonly cabe: boolean } | null;
+  fantasma: { readonly tipo: string; readonly x: number; readonly z: number; readonly cor: readonly [number, number, number] } | null;
   sincronizar(estado: GameState, visao: VisaoLocal): void;
   desenhar(q: Quadro): void;
   reiniciar(): void;
@@ -85,9 +85,9 @@ export function criarCamadaDePredios(familia: FamiliaDePecas, acervo: Acervo, al
       }
       const f = this.fantasma;
       if (f !== null) {
-        const [r, g, b] = f.cabe ? [0.30, 0.95, 0.50] : [1.0, 0.18, 0.12];
+        const [r, g, b] = f.cor;
         const i = pecas.get(f.tipo);
-        if (i !== undefined) familia.por(i, f.x, alturas.em(f.x, f.z) + 0.02, f.z, 0, 1, 0, 0, 1, r!, g!, b!, 3);
+        if (i !== undefined) familia.por(i, f.x, alturas.em(f.x, f.z) + 0.02, f.z, 0, 1, 0, 0, 1, r, g, b, 3);
       }
     },
     reiniciar() { naTela.clear(); prontos.length = 0; obras.length = 0; semModelo.clear(); },

@@ -29,7 +29,8 @@ const lotesDa = (cena: Scene): LoteUnico[] => {
 const porDentro = (l: LoteUnico): PorDentro => l as unknown as PorDentro;
 
 const andar = (s: GameState, n: number): GameState => { let atual = s; for (let i = 0; i < n; i += 1) atual = step(atual, [], gameData); return atual; };
-const cena = andar(criarRecorte(1), 60);
+/** Sem nevoa: o mato so nasce onde o lado ja foi, e aqui interessa a vista cheia. */
+const { descoberto: _nevoa, ...cena } = andar(criarRecorte(1), 60);
 /** Os modelos de cada familia, na ordem em que o mundo as monta. */
 const familias = (): { readonly nome: string; readonly modelos: readonly Modelo[] }[] => {
   const a = acervoDoDisco();
