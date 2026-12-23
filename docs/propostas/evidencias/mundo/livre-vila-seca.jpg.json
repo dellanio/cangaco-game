@@ -1,0 +1,18 @@
+{
+  "camera": {
+    "pxPorCelula": 44,
+    "centro": [
+      33.5,
+      32
+    ]
+  },
+  "lado": 0,
+  "semente": 20260920,
+  "tick": 3,
+  "clima": "seca",
+  "resolucao": [
+    1920,
+    1080
+  ],
+  "mapa": "livre"
+}

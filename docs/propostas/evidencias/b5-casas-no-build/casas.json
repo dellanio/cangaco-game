@@ -1,0 +1,354 @@
+{
+  "commit": "b9622e3549d5603f9c602d0226fd5069442f1caa",
+  "arvoreLimpa": true,
+  "navegador": "153.0.8010.12",
+  "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "casas": 30,
+  "mercadorias": 28,
+  "falhas": [],
+  "erros": [],
+  "grade": {
+    "storehouse": {
+      "numero": 1,
+      "linha": 1,
+      "coluna": 1,
+      "nome": "Armazém"
+    },
+    "schoolhouse": {
+      "numero": 2,
+      "linha": 1,
+      "coluna": 2,
+      "nome": "Casa do Coronel"
+    },
+    "inn": {
+      "numero": 3,
+      "linha": 1,
+      "coluna": 3,
+      "nome": "Bodega"
+    },
+    "quarry": {
+      "numero": 4,
+      "linha": 1,
+      "coluna": 4,
+      "nome": "Pedreira"
+    },
+    "woodcutters": {
+      "numero": 5,
+      "linha": 1,
+      "coluna": 5,
+      "nome": "Casa do Lenhador"
+    },
+    "watchtower": {
+      "numero": 6,
+      "linha": 1,
+      "coluna": 6,
+      "nome": "Torre de Pedra"
+    },
+    "sawmill": {
+      "numero": 7,
+      "linha": 2,
+      "coluna": 1,
+      "nome": "Serraria"
+    },
+    "farm": {
+      "numero": 8,
+      "linha": 2,
+      "coluna": 2,
+      "nome": "Roçado de Milho"
+    },
+    "wineyard": {
+      "numero": 9,
+      "linha": 2,
+      "coluna": 3,
+      "nome": "Canavial"
+    },
+    "fishermans": {
+      "numero": 10,
+      "linha": 2,
+      "coluna": 4,
+      "nome": "Casa do Pescador"
+    },
+    "gold_mine": {
+      "numero": 11,
+      "linha": 2,
+      "coluna": 5,
+      "nome": "Garimpo"
+    },
+    "coal_mine": {
+      "numero": 12,
+      "linha": 2,
+      "coluna": 6,
+      "nome": "Jazida de Carvão"
+    },
+    "iron_mine": {
+      "numero": 13,
+      "linha": 3,
+      "coluna": 1,
+      "nome": "Mina de Ferro"
+    },
+    "weapons_workshop": {
+      "numero": 14,
+      "linha": 3,
+      "coluna": 2,
+      "nome": "Casa de Armas de Madeira"
+    },
+    "barracks": {
+      "numero": 15,
+      "linha": 3,
+      "coluna": 3,
+      "nome": "Quartel do Bando"
+    },
+    "marketplace": {
+      "numero": 16,
+      "linha": 3,
+      "coluna": 4,
+      "nome": "Feira"
+    },
+    "church": {
+      "numero": 17,
+      "linha": 3,
+      "coluna": 5,
+      "nome": "Igreja"
+    },
+    "reservoir": {
+      "numero": 18,
+      "linha": 3,
+      "coluna": 6,
+      "nome": "Açude"
+    },
+    "mill": {
+      "numero": 19,
+      "linha": 4,
+      "coluna": 1,
+      "nome": "Moinho"
+    },
+    "bakery": {
+      "numero": 20,
+      "linha": 4,
+      "coluna": 2,
+      "nome": "Padaria"
+    },
+    "swine_farm": {
+      "numero": 21,
+      "linha": 4,
+      "coluna": 3,
+      "nome": "Curral"
+    },
+    "stables": {
+      "numero": 22,
+      "linha": 4,
+      "coluna": 4,
+      "nome": "Cocheira"
+    },
+    "butchers": {
+      "numero": 23,
+      "linha": 4,
+      "coluna": 5,
+      "nome": "Casa de Carne"
+    },
+    "tannery": {
+      "numero": 24,
+      "linha": 4,
+      "coluna": 6,
+      "nome": "Curtume"
+    },
+    "armory_workshop": {
+      "numero": 25,
+      "linha": 5,
+      "coluna": 1,
+      "nome": "Casa do Gibão"
+    },
+    "metallurgists": {
+      "numero": 26,
+      "linha": 5,
+      "coluna": 2,
+      "nome": "Fundição"
+    },
+    "town_hall": {
+      "numero": 27,
+      "linha": 5,
+      "coluna": 3,
+      "nome": "Mercenários"
+    },
+    "iron_smithy": {
+      "numero": 28,
+      "linha": 5,
+      "coluna": 4,
+      "nome": "Forja"
+    },
+    "weapon_smithy": {
+      "numero": 29,
+      "linha": 5,
+      "coluna": 5,
+      "nome": "Ferraria"
+    },
+    "armor_smithy": {
+      "numero": 30,
+      "linha": 5,
+      "coluna": 6,
+      "nome": "Casa do Ferro"
+    }
+  },
+  "fotos": [
+    {
+      "arquivo": "trinta-contorno-80px.jpg",
+      "clima": "chuva",
+      "pxPorCelula": 80,
+      "desenho": "contorno",
+      "nivelDeDetalhe": 0,
+      "sha256": "ad0d91844809967937155f16f6757e0ce3d8c6999524ce99a9dea107cf8a8648"
+    },
+    {
+      "arquivo": "trinta-chuva-80px.jpg",
+      "clima": "chuva",
+      "pxPorCelula": 80,
+      "desenho": "luz do jogo",
+      "nivelDeDetalhe": 0,
+      "sha256": "8cae7e7c94ac69f715565d7de19dc92c5d21694bbbede357e45183874bce8d77"
+    },
+    {
+      "arquivo": "trinta-seca-80px.jpg",
+      "clima": "seca",
+      "pxPorCelula": 80,
+      "desenho": "luz do jogo",
+      "nivelDeDetalhe": 0,
+      "sha256": "5666004cf98126b7ba7f2db66bb822150862cf213759699b0b6a29a6b88f4bb6"
+    },
+    {
+      "arquivo": "trinta-contorno-44px.jpg",
+      "clima": "seca",
+      "pxPorCelula": 44,
+      "desenho": "contorno",
+      "nivelDeDetalhe": 1,
+      "sha256": "b500b55639d95f69ece26c1e94fe285a634310a43db752a4d28c18f697495048"
+    },
+    {
+      "arquivo": "trinta-chuva-44px.jpg",
+      "clima": "chuva",
+      "pxPorCelula": 44,
+      "desenho": "luz do jogo",
+      "nivelDeDetalhe": 1,
+      "sha256": "e599754fa30828f3ed84340e20ac6756420fa514da4f1f0dd45da818798bfb57"
+    },
+    {
+      "arquivo": "trinta-seca-44px.jpg",
+      "clima": "seca",
+      "pxPorCelula": 44,
+      "desenho": "luz do jogo",
+      "nivelDeDetalhe": 1,
+      "sha256": "823e6f5c12d68f28483eaf33980a7fa54d15e15b2c0c765c5f582425b5b55b77"
+    },
+    {
+      "arquivo": "trinta-contorno-22px.jpg",
+      "clima": "seca",
+      "pxPorCelula": 22,
+      "desenho": "contorno",
+      "nivelDeDetalhe": 2,
+      "sha256": "9aafb4fae11c33af53348081521a67f3d07d9e2fe1778b0c60c5fdd564757733"
+    },
+    {
+      "arquivo": "trinta-chuva-22px.jpg",
+      "clima": "chuva",
+      "pxPorCelula": 22,
+      "desenho": "luz do jogo",
+      "nivelDeDetalhe": 2,
+      "sha256": "f885b05b4d0c210cebcaad290b4173ad4a0d812b18fac496b353ea7c0c98c3d4"
+    },
+    {
+      "arquivo": "trinta-seca-22px.jpg",
+      "clima": "seca",
+      "pxPorCelula": 22,
+      "desenho": "luz do jogo",
+      "nivelDeDetalhe": 2,
+      "sha256": "7d423d323190244956ac6439c19364c5c2823eae4023d4836d950278c979c262"
+    },
+    {
+      "arquivo": "estado-planta-44px.jpg",
+      "clima": "seca",
+      "pxPorCelula": 44,
+      "estado": "planta",
+      "nivelDeDetalhe": 1,
+      "sha256": "461fb3d097113dc24da0996831c96e4f5c5a39715c8dcc33cf6da2cb53de2c65"
+    },
+    {
+      "arquivo": "estado-nivelando-44px.jpg",
+      "clima": "seca",
+      "pxPorCelula": 44,
+      "estado": "nivelando",
+      "nivelDeDetalhe": 1,
+      "sha256": "8eaff133a81f6e0268b2f1037e3dde0e8758440e1bdf2b5aa16cf4004383ea59"
+    },
+    {
+      "arquivo": "estado-obra-44px.jpg",
+      "clima": "seca",
+      "pxPorCelula": 44,
+      "estado": "obra",
+      "nivelDeDetalhe": 1,
+      "sha256": "af5339b2372ab943ea7ea1274ba6e3db8ce389d191ee1eeed0ca3a8a444c39f3"
+    },
+    {
+      "arquivo": "estado-pronto-44px.jpg",
+      "clima": "seca",
+      "pxPorCelula": 44,
+      "estado": "pronto",
+      "nivelDeDetalhe": 1,
+      "sha256": "aa115a916e76379c5fbd33b33b658d14adb7b4187e9dfd7a62fde339a4e5baaa"
+    },
+    {
+      "arquivo": "estado-avariado-44px.jpg",
+      "clima": "seca",
+      "pxPorCelula": 44,
+      "estado": "avariado",
+      "nivelDeDetalhe": 1,
+      "sha256": "0627d3897122dbb91d0a11bfd33c30d4c4a7e4cb0127b1dc19d465bbba8ee829"
+    },
+    {
+      "arquivo": "estado-em-chamas-44px.jpg",
+      "clima": "seca",
+      "pxPorCelula": 44,
+      "estado": "em-chamas",
+      "nivelDeDetalhe": 1,
+      "sha256": "1a0abfe3e895b677594200cc8c926f19ad4f9252329f38498aa9edd295fe8aa0"
+    },
+    {
+      "arquivo": "estado-ruina-44px.jpg",
+      "clima": "seca",
+      "pxPorCelula": 44,
+      "estado": "ruina",
+      "nivelDeDetalhe": 1,
+      "sha256": "4782ee3a9bad2dd071f74d7ee86306b8e13232a6f41e8c28d0a360fd44b844d5"
+    },
+    {
+      "arquivo": "mercadorias-80px.jpg",
+      "clima": "seca",
+      "pxPorCelula": 80,
+      "sha256": "2819bd494253dc71a1ef0ecd6e3abbdc7ec16db55609ea50221c75e6e73338f3"
+    },
+    {
+      "arquivo": "mercadorias-44px.jpg",
+      "clima": "seca",
+      "pxPorCelula": 44,
+      "sha256": "c1f9a59aaa6898b7a1625b0341cbc0ecb06a26130395db8c191ddad65a03380c"
+    },
+    {
+      "arquivo": "mercadorias-painel.jpg",
+      "clima": "seca",
+      "pxPorCelula": 80,
+      "sha256": "d7b1a78db445f8d254cb0a36e88809139363ac36863731629ccce33daeb0cdc2"
+    },
+    {
+      "arquivo": "chao-antes.jpg",
+      "clima": "seca",
+      "pxPorCelula": 80,
+      "estado": "conta antiga",
+      "sha256": "cae926c837fd11aa399d225b3a614d4ea3eefef36a9475089d28c23e13695e92"
+    },
+    {
+      "arquivo": "chao-depois.jpg",
+      "clima": "seca",
+      "pxPorCelula": 80,
+      "estado": "conta de agora",
+      "sha256": "f074d52ae4ee52c06541f5743140ab525fc60533aa7a9acb27e4822ff2eb5b3e"
+    }
+  ]
+}

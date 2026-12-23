@@ -1406,7 +1406,7 @@
               "min": 0,
               "max": 200
             },
-            "clima": "chuva",
+            "clima": "seca",
             "resolucao": [
               1920,
               1080

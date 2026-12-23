@@ -1,6 +1,6 @@
 {
-  "commit": "b79367f2c2ec336b88816112e950deb811150600",
-  "arvoreLimpa": false,
+  "commit": "b9622e3549d5603f9c602d0226fd5069442f1caa",
+  "arvoreLimpa": true,
   "navegador": "153.0.8010.12",
   "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
   "semente": 20260920,

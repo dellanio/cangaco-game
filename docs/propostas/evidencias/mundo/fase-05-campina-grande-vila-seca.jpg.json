@@ -1,0 +1,18 @@
+{
+  "camera": {
+    "pxPorCelula": 44,
+    "centro": [
+      40.5,
+      62
+    ]
+  },
+  "lado": 0,
+  "semente": 101005,
+  "tick": 3,
+  "clima": "seca",
+  "resolucao": [
+    1920,
+    1080
+  ],
+  "mapa": "fase-05-campina-grande"
+}

@@ -1,0 +1,18 @@
+{
+  "camera": {
+    "pxPorCelula": 22,
+    "centro": [
+      64,
+      64
+    ]
+  },
+  "lado": 0,
+  "semente": 101010,
+  "tick": 3,
+  "clima": "seca",
+  "resolucao": [
+    3076,
+    2310
+  ],
+  "mapa": "fase-10-cabedelo"
+}

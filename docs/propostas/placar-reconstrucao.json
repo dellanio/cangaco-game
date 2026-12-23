@@ -3049,6 +3049,3481 @@
           "sha256": "f8cf4fe237f8dad6e3cf582f023adf688f9f7154c86e12236576e4ae1c1cf73c"
         }
       ]
+    },
+    {
+      "caso": "b5-golpe-na-obra",
+      "comando": "",
+      "saida": 0,
+      "commit": "b9622e3549d5603f9c602d0226fd5069442f1caa",
+      "quando": "2026-12-23T07:36:45.580Z",
+      "segundos": 4,
+      "hashDasEntradas": "f330dae2f091fd3afa1523124b4670334de68211d63402988edb1c0bc15f8ead",
+      "testes": [
+        {
+          "arquivo": "tests/K-COMBATE-GOLPE-NA-OBRA-FICA.test.ts",
+          "passaram": 4,
+          "falharam": 0,
+          "pulados": 0
+        }
+      ],
+      "provas": []
+    },
+    {
+      "caso": "b5-casas-no-build",
+      "comando": "node tools/trava-de-testes.js node tools/sertao/casas.mjs",
+      "saida": 0,
+      "commit": "b9622e3549d5603f9c602d0226fd5069442f1caa",
+      "quando": "2026-12-23T07:36:50.481Z",
+      "segundos": 45,
+      "hashDasEntradas": "27addebdc4a061ac0bdfdf30bdd7637874da638ecc6a9a77ea81b82a737ff715",
+      "testes": [
+        {
+          "arquivo": "tests/sertao/K-ARTE-TRINTA-PREDIOS.test.ts",
+          "passaram": 7,
+          "falharam": 0,
+          "pulados": 0
+        },
+        {
+          "arquivo": "tests/sertao/K-OBRA-ESTADOS-DO-PREDIO.test.ts",
+          "passaram": 10,
+          "falharam": 0,
+          "pulados": 0
+        }
+      ],
+      "provas": [
+        {
+          "id": "casas",
+          "caminho": "docs/propostas/evidencias/b5-casas-no-build/casas.json",
+          "sha256": "a1c1c4c1ebf17b7b6d7aafada0c8b8dccb0eccc35a5abeba9284151ef917a1a4"
+        },
+        {
+          "id": "trinta-contorno-44px",
+          "caminho": "docs/propostas/evidencias/b5-casas-no-build/trinta-contorno-44px.jpg",
+          "sha256": "d821b61d81d318a3ad313c68a9c9fda19aa6b400efe1bc2f61e08796cad7963b",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 44,
+              "centro": [
+                48.5,
+                50.5
+              ]
+            },
+            "lado": 0,
+            "semente": 1,
+            "tick": 1,
+            "hash": "7732da8effbfd9e4",
+            "clima": "seca",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "semModelo": [],
+            "leitura": "cor",
+            "onde": {
+              "storehouse": [
+                97,
+                234
+              ],
+              "schoolhouse": [
+                361,
+                231
+              ],
+              "inn": [
+                647,
+                228
+              ],
+              "quarry": [
+                889,
+                193
+              ],
+              "woodcutters": [
+                1153,
+                189
+              ],
+              "watchtower": [
+                1395,
+                189
+              ],
+              "sawmill": [
+                119,
+                377
+              ],
+              "farm": [
+                383,
+                406
+              ],
+              "wineyard": [
+                625,
+                364
+              ],
+              "fishermans": [
+                889,
+                364
+              ],
+              "gold_mine": [
+                1131,
+                327
+              ],
+              "coal_mine": [
+                1417,
+                365
+              ],
+              "iron_mine": [
+                97,
+                516
+              ],
+              "weapons_workshop": [
+                383,
+                546
+              ],
+              "barracks": [
+                647,
+                603
+              ],
+              "marketplace": [
+                911,
+                565
+              ],
+              "church": [
+                1153,
+                562
+              ],
+              "reservoir": [
+                1439,
+                571
+              ],
+              "mill": [
+                97,
+                791
+              ],
+              "bakery": [
+                361,
+                785
+              ],
+              "swine_farm": [
+                647,
+                776
+              ],
+              "stables": [
+                911,
+                772
+              ],
+              "butchers": [
+                1153,
+                772
+              ],
+              "tannery": [
+                1417,
+                745
+              ],
+              "armory_workshop": [
+                97,
+                958
+              ],
+              "metallurgists": [
+                361,
+                954
+              ],
+              "town_hall": [
+                647,
+                951
+              ],
+              "iron_smithy": [
+                911,
+                910
+              ],
+              "weapon_smithy": [
+                1175,
+                911
+              ],
+              "armor_smithy": [
+                1439,
+                954
+              ]
+            },
+            "nivelDeDetalhe": 1,
+            "desenho": "contorno",
+            "sha256": "d821b61d81d318a3ad313c68a9c9fda19aa6b400efe1bc2f61e08796cad7963b"
+          }
+        },
+        {
+          "id": "trinta-chuva-44px",
+          "caminho": "docs/propostas/evidencias/b5-casas-no-build/trinta-chuva-44px.jpg",
+          "sha256": "ac6a38660a410bf48f26c9f1fa554382c05bc7de2f633f1d9642ced5d6475bd3",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 44,
+              "centro": [
+                48.5,
+                50.5
+              ]
+            },
+            "lado": 0,
+            "semente": 1,
+            "tick": 1,
+            "hash": "7732da8effbfd9e4",
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "semModelo": [],
+            "leitura": "cor",
+            "onde": {
+              "storehouse": [
+                97,
+                234
+              ],
+              "schoolhouse": [
+                361,
+                231
+              ],
+              "inn": [
+                647,
+                228
+              ],
+              "quarry": [
+                889,
+                193
+              ],
+              "woodcutters": [
+                1153,
+                189
+              ],
+              "watchtower": [
+                1395,
+                189
+              ],
+              "sawmill": [
+                119,
+                377
+              ],
+              "farm": [
+                383,
+                406
+              ],
+              "wineyard": [
+                625,
+                364
+              ],
+              "fishermans": [
+                889,
+                364
+              ],
+              "gold_mine": [
+                1131,
+                327
+              ],
+              "coal_mine": [
+                1417,
+                365
+              ],
+              "iron_mine": [
+                97,
+                516
+              ],
+              "weapons_workshop": [
+                383,
+                546
+              ],
+              "barracks": [
+                647,
+                603
+              ],
+              "marketplace": [
+                911,
+                565
+              ],
+              "church": [
+                1153,
+                562
+              ],
+              "reservoir": [
+                1439,
+                571
+              ],
+              "mill": [
+                97,
+                791
+              ],
+              "bakery": [
+                361,
+                785
+              ],
+              "swine_farm": [
+                647,
+                776
+              ],
+              "stables": [
+                911,
+                772
+              ],
+              "butchers": [
+                1153,
+                772
+              ],
+              "tannery": [
+                1417,
+                745
+              ],
+              "armory_workshop": [
+                97,
+                958
+              ],
+              "metallurgists": [
+                361,
+                954
+              ],
+              "town_hall": [
+                647,
+                951
+              ],
+              "iron_smithy": [
+                911,
+                910
+              ],
+              "weapon_smithy": [
+                1175,
+                911
+              ],
+              "armor_smithy": [
+                1439,
+                954
+              ]
+            },
+            "nivelDeDetalhe": 1,
+            "desenho": "luz do jogo",
+            "sha256": "ac6a38660a410bf48f26c9f1fa554382c05bc7de2f633f1d9642ced5d6475bd3"
+          }
+        },
+        {
+          "id": "trinta-seca-44px",
+          "caminho": "docs/propostas/evidencias/b5-casas-no-build/trinta-seca-44px.jpg",
+          "sha256": "473b9773d709e8bb8d204cbea049e0fb4ad135a4a0b25e17664f953cba2065b2",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 44,
+              "centro": [
+                48.5,
+                50.5
+              ]
+            },
+            "lado": 0,
+            "semente": 1,
+            "tick": 1,
+            "hash": "7732da8effbfd9e4",
+            "clima": "seca",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "semModelo": [],
+            "leitura": "cor",
+            "onde": {
+              "storehouse": [
+                97,
+                234
+              ],
+              "schoolhouse": [
+                361,
+                231
+              ],
+              "inn": [
+                647,
+                228
+              ],
+              "quarry": [
+                889,
+                193
+              ],
+              "woodcutters": [
+                1153,
+                189
+              ],
+              "watchtower": [
+                1395,
+                189
+              ],
+              "sawmill": [
+                119,
+                377
+              ],
+              "farm": [
+                383,
+                406
+              ],
+              "wineyard": [
+                625,
+                364
+              ],
+              "fishermans": [
+                889,
+                364
+              ],
+              "gold_mine": [
+                1131,
+                327
+              ],
+              "coal_mine": [
+                1417,
+                365
+              ],
+              "iron_mine": [
+                97,
+                516
+              ],
+              "weapons_workshop": [
+                383,
+                546
+              ],
+              "barracks": [
+                647,
+                603
+              ],
+              "marketplace": [
+                911,
+                565
+              ],
+              "church": [
+                1153,
+                562
+              ],
+              "reservoir": [
+                1439,
+                571
+              ],
+              "mill": [
+                97,
+                791
+              ],
+              "bakery": [
+                361,
+                785
+              ],
+              "swine_farm": [
+                647,
+                776
+              ],
+              "stables": [
+                911,
+                772
+              ],
+              "butchers": [
+                1153,
+                772
+              ],
+              "tannery": [
+                1417,
+                745
+              ],
+              "armory_workshop": [
+                97,
+                958
+              ],
+              "metallurgists": [
+                361,
+                954
+              ],
+              "town_hall": [
+                647,
+                951
+              ],
+              "iron_smithy": [
+                911,
+                910
+              ],
+              "weapon_smithy": [
+                1175,
+                911
+              ],
+              "armor_smithy": [
+                1439,
+                954
+              ]
+            },
+            "nivelDeDetalhe": 1,
+            "desenho": "luz do jogo",
+            "sha256": "473b9773d709e8bb8d204cbea049e0fb4ad135a4a0b25e17664f953cba2065b2"
+          }
+        },
+        {
+          "id": "estado-planta",
+          "caminho": "docs/propostas/evidencias/b5-casas-no-build/estado-planta-44px.jpg",
+          "sha256": "12dea5314b63ab198dabc4253c53d36bc855f4294690c2e52e3b7707a5a04ff7",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 44,
+              "centro": [
+                48.5,
+                50.5
+              ]
+            },
+            "lado": 0,
+            "semente": 1,
+            "tick": 3,
+            "hash": "d1877e712d4dda79",
+            "clima": "seca",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "semModelo": [],
+            "leitura": "cor",
+            "onde": {
+              "storehouse": [
+                97,
+                234
+              ],
+              "schoolhouse": [
+                361,
+                231
+              ],
+              "inn": [
+                647,
+                228
+              ],
+              "quarry": [
+                889,
+                193
+              ],
+              "woodcutters": [
+                1153,
+                189
+              ],
+              "watchtower": [
+                1395,
+                189
+              ],
+              "sawmill": [
+                119,
+                377
+              ],
+              "farm": [
+                383,
+                406
+              ],
+              "wineyard": [
+                625,
+                364
+              ],
+              "fishermans": [
+                889,
+                364
+              ],
+              "gold_mine": [
+                1131,
+                327
+              ],
+              "coal_mine": [
+                1417,
+                365
+              ],
+              "iron_mine": [
+                97,
+                516
+              ],
+              "weapons_workshop": [
+                383,
+                546
+              ],
+              "barracks": [
+                647,
+                603
+              ],
+              "marketplace": [
+                911,
+                565
+              ],
+              "church": [
+                1153,
+                562
+              ],
+              "reservoir": [
+                1439,
+                571
+              ],
+              "mill": [
+                97,
+                791
+              ],
+              "bakery": [
+                361,
+                785
+              ],
+              "swine_farm": [
+                647,
+                776
+              ],
+              "stables": [
+                911,
+                772
+              ],
+              "butchers": [
+                1153,
+                772
+              ],
+              "tannery": [
+                1417,
+                745
+              ],
+              "armory_workshop": [
+                97,
+                958
+              ],
+              "metallurgists": [
+                361,
+                954
+              ],
+              "town_hall": [
+                647,
+                951
+              ],
+              "iron_smithy": [
+                911,
+                910
+              ],
+              "weapon_smithy": [
+                1175,
+                911
+              ],
+              "armor_smithy": [
+                1439,
+                954
+              ]
+            },
+            "nivelDeDetalhe": 1,
+            "estado": "planta",
+            "sha256": "12dea5314b63ab198dabc4253c53d36bc855f4294690c2e52e3b7707a5a04ff7"
+          }
+        },
+        {
+          "id": "estado-nivelando",
+          "caminho": "docs/propostas/evidencias/b5-casas-no-build/estado-nivelando-44px.jpg",
+          "sha256": "16237227cf89bba0c03ec9d57c2ce78e42cb8ac32c4b2c4edc7f9115e33f398a",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 44,
+              "centro": [
+                48.5,
+                50.5
+              ]
+            },
+            "lado": 0,
+            "semente": 1,
+            "tick": 5,
+            "hash": "402d500661bb1b48",
+            "clima": "seca",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "semModelo": [],
+            "leitura": "cor",
+            "onde": {
+              "storehouse": [
+                97,
+                234
+              ],
+              "schoolhouse": [
+                361,
+                231
+              ],
+              "inn": [
+                647,
+                228
+              ],
+              "quarry": [
+                889,
+                193
+              ],
+              "woodcutters": [
+                1153,
+                189
+              ],
+              "watchtower": [
+                1395,
+                189
+              ],
+              "sawmill": [
+                119,
+                377
+              ],
+              "farm": [
+                383,
+                406
+              ],
+              "wineyard": [
+                625,
+                364
+              ],
+              "fishermans": [
+                889,
+                364
+              ],
+              "gold_mine": [
+                1131,
+                327
+              ],
+              "coal_mine": [
+                1417,
+                365
+              ],
+              "iron_mine": [
+                97,
+                516
+              ],
+              "weapons_workshop": [
+                383,
+                546
+              ],
+              "barracks": [
+                647,
+                603
+              ],
+              "marketplace": [
+                911,
+                565
+              ],
+              "church": [
+                1153,
+                562
+              ],
+              "reservoir": [
+                1439,
+                571
+              ],
+              "mill": [
+                97,
+                791
+              ],
+              "bakery": [
+                361,
+                785
+              ],
+              "swine_farm": [
+                647,
+                776
+              ],
+              "stables": [
+                911,
+                772
+              ],
+              "butchers": [
+                1153,
+                772
+              ],
+              "tannery": [
+                1417,
+                745
+              ],
+              "armory_workshop": [
+                97,
+                958
+              ],
+              "metallurgists": [
+                361,
+                954
+              ],
+              "town_hall": [
+                647,
+                951
+              ],
+              "iron_smithy": [
+                911,
+                910
+              ],
+              "weapon_smithy": [
+                1175,
+                911
+              ],
+              "armor_smithy": [
+                1439,
+                954
+              ]
+            },
+            "nivelDeDetalhe": 1,
+            "estado": "nivelando",
+            "sha256": "16237227cf89bba0c03ec9d57c2ce78e42cb8ac32c4b2c4edc7f9115e33f398a"
+          }
+        },
+        {
+          "id": "estado-obra",
+          "caminho": "docs/propostas/evidencias/b5-casas-no-build/estado-obra-44px.jpg",
+          "sha256": "636090f95604ffba053ffbe124e6217b7b41e21385adfbb190f611007101bab5",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 44,
+              "centro": [
+                48.5,
+                50.5
+              ]
+            },
+            "lado": 0,
+            "semente": 1,
+            "tick": 7,
+            "hash": "fab2d3d9875dc750",
+            "clima": "seca",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "semModelo": [],
+            "leitura": "cor",
+            "onde": {
+              "storehouse": [
+                97,
+                234
+              ],
+              "schoolhouse": [
+                361,
+                231
+              ],
+              "inn": [
+                647,
+                228
+              ],
+              "quarry": [
+                889,
+                193
+              ],
+              "woodcutters": [
+                1153,
+                189
+              ],
+              "watchtower": [
+                1395,
+                189
+              ],
+              "sawmill": [
+                119,
+                377
+              ],
+              "farm": [
+                383,
+                406
+              ],
+              "wineyard": [
+                625,
+                364
+              ],
+              "fishermans": [
+                889,
+                364
+              ],
+              "gold_mine": [
+                1131,
+                327
+              ],
+              "coal_mine": [
+                1417,
+                365
+              ],
+              "iron_mine": [
+                97,
+                516
+              ],
+              "weapons_workshop": [
+                383,
+                546
+              ],
+              "barracks": [
+                647,
+                603
+              ],
+              "marketplace": [
+                911,
+                565
+              ],
+              "church": [
+                1153,
+                562
+              ],
+              "reservoir": [
+                1439,
+                571
+              ],
+              "mill": [
+                97,
+                791
+              ],
+              "bakery": [
+                361,
+                785
+              ],
+              "swine_farm": [
+                647,
+                776
+              ],
+              "stables": [
+                911,
+                772
+              ],
+              "butchers": [
+                1153,
+                772
+              ],
+              "tannery": [
+                1417,
+                745
+              ],
+              "armory_workshop": [
+                97,
+                958
+              ],
+              "metallurgists": [
+                361,
+                954
+              ],
+              "town_hall": [
+                647,
+                951
+              ],
+              "iron_smithy": [
+                911,
+                910
+              ],
+              "weapon_smithy": [
+                1175,
+                911
+              ],
+              "armor_smithy": [
+                1439,
+                954
+              ]
+            },
+            "nivelDeDetalhe": 1,
+            "estado": "obra",
+            "sha256": "636090f95604ffba053ffbe124e6217b7b41e21385adfbb190f611007101bab5"
+          }
+        },
+        {
+          "id": "estado-pronto",
+          "caminho": "docs/propostas/evidencias/b5-casas-no-build/estado-pronto-44px.jpg",
+          "sha256": "4a4800dab16c8ee040b0188e66e567b1534edcd03161c3027ecb88089663048a",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 44,
+              "centro": [
+                48.5,
+                50.5
+              ]
+            },
+            "lado": 0,
+            "semente": 1,
+            "tick": 9,
+            "hash": "438963270330e4b7",
+            "clima": "seca",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "semModelo": [],
+            "leitura": "cor",
+            "onde": {
+              "storehouse": [
+                97,
+                234
+              ],
+              "schoolhouse": [
+                361,
+                231
+              ],
+              "inn": [
+                647,
+                228
+              ],
+              "quarry": [
+                889,
+                193
+              ],
+              "woodcutters": [
+                1153,
+                189
+              ],
+              "watchtower": [
+                1395,
+                189
+              ],
+              "sawmill": [
+                119,
+                377
+              ],
+              "farm": [
+                383,
+                406
+              ],
+              "wineyard": [
+                625,
+                364
+              ],
+              "fishermans": [
+                889,
+                364
+              ],
+              "gold_mine": [
+                1131,
+                327
+              ],
+              "coal_mine": [
+                1417,
+                365
+              ],
+              "iron_mine": [
+                97,
+                516
+              ],
+              "weapons_workshop": [
+                383,
+                546
+              ],
+              "barracks": [
+                647,
+                603
+              ],
+              "marketplace": [
+                911,
+                565
+              ],
+              "church": [
+                1153,
+                562
+              ],
+              "reservoir": [
+                1439,
+                571
+              ],
+              "mill": [
+                97,
+                791
+              ],
+              "bakery": [
+                361,
+                785
+              ],
+              "swine_farm": [
+                647,
+                776
+              ],
+              "stables": [
+                911,
+                772
+              ],
+              "butchers": [
+                1153,
+                772
+              ],
+              "tannery": [
+                1417,
+                745
+              ],
+              "armory_workshop": [
+                97,
+                958
+              ],
+              "metallurgists": [
+                361,
+                954
+              ],
+              "town_hall": [
+                647,
+                951
+              ],
+              "iron_smithy": [
+                911,
+                910
+              ],
+              "weapon_smithy": [
+                1175,
+                911
+              ],
+              "armor_smithy": [
+                1439,
+                954
+              ]
+            },
+            "nivelDeDetalhe": 1,
+            "estado": "pronto",
+            "sha256": "4a4800dab16c8ee040b0188e66e567b1534edcd03161c3027ecb88089663048a"
+          }
+        },
+        {
+          "id": "estado-avariado",
+          "caminho": "docs/propostas/evidencias/b5-casas-no-build/estado-avariado-44px.jpg",
+          "sha256": "8a539c346d3f1581c1461edd4ee61e1b00330454d50d87d1cbe5a7844f6181d1",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 44,
+              "centro": [
+                48.5,
+                50.5
+              ]
+            },
+            "lado": 0,
+            "semente": 1,
+            "tick": 11,
+            "hash": "8ba31f6a5dbf767a",
+            "clima": "seca",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "semModelo": [],
+            "leitura": "cor",
+            "onde": {
+              "storehouse": [
+                97,
+                234
+              ],
+              "schoolhouse": [
+                361,
+                231
+              ],
+              "inn": [
+                647,
+                228
+              ],
+              "quarry": [
+                889,
+                193
+              ],
+              "woodcutters": [
+                1153,
+                189
+              ],
+              "watchtower": [
+                1395,
+                189
+              ],
+              "sawmill": [
+                119,
+                377
+              ],
+              "farm": [
+                383,
+                406
+              ],
+              "wineyard": [
+                625,
+                364
+              ],
+              "fishermans": [
+                889,
+                364
+              ],
+              "gold_mine": [
+                1131,
+                327
+              ],
+              "coal_mine": [
+                1417,
+                365
+              ],
+              "iron_mine": [
+                97,
+                516
+              ],
+              "weapons_workshop": [
+                383,
+                546
+              ],
+              "barracks": [
+                647,
+                603
+              ],
+              "marketplace": [
+                911,
+                565
+              ],
+              "church": [
+                1153,
+                562
+              ],
+              "reservoir": [
+                1439,
+                571
+              ],
+              "mill": [
+                97,
+                791
+              ],
+              "bakery": [
+                361,
+                785
+              ],
+              "swine_farm": [
+                647,
+                776
+              ],
+              "stables": [
+                911,
+                772
+              ],
+              "butchers": [
+                1153,
+                772
+              ],
+              "tannery": [
+                1417,
+                745
+              ],
+              "armory_workshop": [
+                97,
+                958
+              ],
+              "metallurgists": [
+                361,
+                954
+              ],
+              "town_hall": [
+                647,
+                951
+              ],
+              "iron_smithy": [
+                911,
+                910
+              ],
+              "weapon_smithy": [
+                1175,
+                911
+              ],
+              "armor_smithy": [
+                1439,
+                954
+              ]
+            },
+            "nivelDeDetalhe": 1,
+            "estado": "avariado",
+            "sha256": "8a539c346d3f1581c1461edd4ee61e1b00330454d50d87d1cbe5a7844f6181d1"
+          }
+        },
+        {
+          "id": "estado-em-chamas",
+          "caminho": "docs/propostas/evidencias/b5-casas-no-build/estado-em-chamas-44px.jpg",
+          "sha256": "c906cc4bd02552f2bb8eeabb0a90b9ae57f280158f1c6d46870eeb6758ac38e2",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 44,
+              "centro": [
+                48.5,
+                50.5
+              ]
+            },
+            "lado": 0,
+            "semente": 1,
+            "tick": 41,
+            "hash": "222d32b23fbee609",
+            "clima": "seca",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "semModelo": [],
+            "leitura": "cor",
+            "onde": {
+              "storehouse": [
+                97,
+                234
+              ],
+              "schoolhouse": [
+                361,
+                231
+              ],
+              "inn": [
+                647,
+                228
+              ],
+              "quarry": [
+                889,
+                193
+              ],
+              "woodcutters": [
+                1153,
+                189
+              ],
+              "watchtower": [
+                1395,
+                189
+              ],
+              "sawmill": [
+                119,
+                377
+              ],
+              "farm": [
+                383,
+                406
+              ],
+              "wineyard": [
+                625,
+                364
+              ],
+              "fishermans": [
+                889,
+                364
+              ],
+              "gold_mine": [
+                1131,
+                327
+              ],
+              "coal_mine": [
+                1417,
+                365
+              ],
+              "iron_mine": [
+                97,
+                516
+              ],
+              "weapons_workshop": [
+                383,
+                546
+              ],
+              "barracks": [
+                647,
+                603
+              ],
+              "marketplace": [
+                911,
+                565
+              ],
+              "church": [
+                1153,
+                562
+              ],
+              "reservoir": [
+                1439,
+                571
+              ],
+              "mill": [
+                97,
+                791
+              ],
+              "bakery": [
+                361,
+                785
+              ],
+              "swine_farm": [
+                647,
+                776
+              ],
+              "stables": [
+                911,
+                772
+              ],
+              "butchers": [
+                1153,
+                772
+              ],
+              "tannery": [
+                1417,
+                745
+              ],
+              "armory_workshop": [
+                97,
+                958
+              ],
+              "metallurgists": [
+                361,
+                954
+              ],
+              "town_hall": [
+                647,
+                951
+              ],
+              "iron_smithy": [
+                911,
+                910
+              ],
+              "weapon_smithy": [
+                1175,
+                911
+              ],
+              "armor_smithy": [
+                1439,
+                954
+              ]
+            },
+            "nivelDeDetalhe": 1,
+            "estado": "em-chamas",
+            "sha256": "c906cc4bd02552f2bb8eeabb0a90b9ae57f280158f1c6d46870eeb6758ac38e2"
+          }
+        },
+        {
+          "id": "estado-ruina",
+          "caminho": "docs/propostas/evidencias/b5-casas-no-build/estado-ruina-44px.jpg",
+          "sha256": "0a22054cb2760298c09bb700c898a5242ec886d8ec9d73184ce83adf88d67f97",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 44,
+              "centro": [
+                48.5,
+                50.5
+              ]
+            },
+            "lado": 0,
+            "semente": 1,
+            "tick": 56,
+            "hash": "ec56bd4f474989b4",
+            "clima": "seca",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "semModelo": [],
+            "leitura": "cor",
+            "onde": {
+              "storehouse": [
+                97,
+                234
+              ],
+              "schoolhouse": [
+                361,
+                231
+              ],
+              "inn": [
+                647,
+                228
+              ],
+              "quarry": [
+                889,
+                193
+              ],
+              "woodcutters": [
+                1153,
+                189
+              ],
+              "watchtower": [
+                1395,
+                189
+              ],
+              "sawmill": [
+                119,
+                377
+              ],
+              "farm": [
+                383,
+                406
+              ],
+              "wineyard": [
+                625,
+                364
+              ],
+              "fishermans": [
+                889,
+                364
+              ],
+              "gold_mine": [
+                1131,
+                327
+              ],
+              "coal_mine": [
+                1417,
+                365
+              ],
+              "iron_mine": [
+                97,
+                516
+              ],
+              "weapons_workshop": [
+                383,
+                546
+              ],
+              "barracks": [
+                647,
+                603
+              ],
+              "marketplace": [
+                911,
+                565
+              ],
+              "church": [
+                1153,
+                562
+              ],
+              "reservoir": [
+                1439,
+                571
+              ],
+              "mill": [
+                97,
+                791
+              ],
+              "bakery": [
+                361,
+                785
+              ],
+              "swine_farm": [
+                647,
+                776
+              ],
+              "stables": [
+                911,
+                772
+              ],
+              "butchers": [
+                1153,
+                772
+              ],
+              "tannery": [
+                1417,
+                745
+              ],
+              "armory_workshop": [
+                97,
+                958
+              ],
+              "metallurgists": [
+                361,
+                954
+              ],
+              "town_hall": [
+                647,
+                951
+              ],
+              "iron_smithy": [
+                911,
+                910
+              ],
+              "weapon_smithy": [
+                1175,
+                911
+              ],
+              "armor_smithy": [
+                1439,
+                954
+              ]
+            },
+            "nivelDeDetalhe": 1,
+            "estado": "ruina",
+            "sha256": "0a22054cb2760298c09bb700c898a5242ec886d8ec9d73184ce83adf88d67f97"
+          }
+        },
+        {
+          "id": "mercadorias-44px",
+          "caminho": "docs/propostas/evidencias/b5-casas-no-build/mercadorias-44px.jpg",
+          "sha256": "01976b4bd3b8d7ddafc6a18443e60fe3a48a48ad6c46be665a7bb33be03e1edd",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 44,
+              "centro": [
+                39.5,
+                50
+              ]
+            },
+            "lado": 0,
+            "semente": 1,
+            "tick": 56,
+            "hash": "a6cdcc29549d255e",
+            "clima": "seca",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "semModelo": [],
+            "leitura": "cor",
+            "onde": {
+              "tree_trunk": [
+                53,
+                196
+              ],
+              "timber": [
+                97,
+                196
+              ],
+              "stone": [
+                141,
+                196
+              ],
+              "gold_ore": [
+                185,
+                196
+              ],
+              "gold": [
+                317,
+                193
+              ],
+              "coal": [
+                361,
+                191
+              ],
+              "iron_ore": [
+                405,
+                190
+              ],
+              "iron": [
+                449,
+                189
+              ],
+              "corn": [
+                581,
+                186
+              ],
+              "flour": [
+                625,
+                186
+              ],
+              "pigs": [
+                669,
+                185
+              ],
+              "skins": [
+                713,
+                185
+              ],
+              "leather": [
+                53,
+                475
+              ],
+              "horses": [
+                97,
+                474
+              ],
+              "loaves": [
+                141,
+                474
+              ],
+              "sausages": [
+                185,
+                473
+              ],
+              "wine": [
+                317,
+                471
+              ],
+              "fish": [
+                361,
+                470
+              ],
+              "hand_axe": [
+                405,
+                469
+              ],
+              "sword": [
+                449,
+                467
+              ],
+              "lance": [
+                581,
+                460
+              ],
+              "pike": [
+                625,
+                459
+              ],
+              "longbow": [
+                669,
+                457
+              ],
+              "crossbow": [
+                713,
+                456
+              ],
+              "leather_armor": [
+                53,
+                747
+              ],
+              "iron_armor": [
+                97,
+                747
+              ],
+              "wooden_shield": [
+                141,
+                746
+              ],
+              "iron_shield": [
+                185,
+                745
+              ]
+            },
+            "sha256": "01976b4bd3b8d7ddafc6a18443e60fe3a48a48ad6c46be665a7bb33be03e1edd"
+          }
+        }
+      ]
+    },
+    {
+      "caso": "b5-ciclo-no-build",
+      "comando": "node tools/trava-de-testes.js node tools/sertao/ciclo.mjs",
+      "saida": 0,
+      "commit": "b9622e3549d5603f9c602d0226fd5069442f1caa",
+      "quando": "2026-12-23T07:37:36.711Z",
+      "segundos": 44,
+      "hashDasEntradas": "9c16ae807081027f2ddd28ec8bad4acca22b84bb9c0d6f28bcfc7341aa83f190",
+      "testes": [
+        {
+          "arquivo": "tests/sertao/K-PRODUCAO-CICLO-VISIVEL.test.ts",
+          "passaram": 17,
+          "falharam": 0,
+          "pulados": 0
+        }
+      ],
+      "provas": [
+        {
+          "id": "ciclo",
+          "caminho": "docs/propostas/evidencias/b5-ciclo-no-build/ciclo.json",
+          "sha256": "72ac8686df28512a7f881f8f5e617fed0e99a1ba2783e25773bf3a5f7ae6de9f"
+        }
+      ]
+    },
+    {
+      "caso": "b5-pele-no-build",
+      "comando": "node tools/trava-de-testes.js node tools/sertao/pele-na-tela.mjs",
+      "saida": 0,
+      "commit": "b9622e3549d5603f9c602d0226fd5069442f1caa",
+      "quando": "2026-12-23T07:38:21.856Z",
+      "segundos": 35,
+      "hashDasEntradas": "78995bb443cbb403aea3d75d70f700e71fc8e3df8d54414e8db852b2d79aa1e0",
+      "testes": [
+        {
+          "arquivo": "tests/sertao/K-TELA-SERTAO-ISOLAMENTO.test.ts",
+          "passaram": 8,
+          "falharam": 0,
+          "pulados": 0
+        }
+      ],
+      "provas": [
+        {
+          "id": "pele",
+          "caminho": "docs/propostas/evidencias/b5-pele-no-build/pele.json",
+          "sha256": "3c9b58c268f67d60ced3acdb0c16668dbc061fa68d0a03e7700e0c0c80cb7e70"
+        }
+      ]
+    },
+    {
+      "caso": "b4-dez-mapas-e-salas-no-build",
+      "comando": "node tools/trava-de-testes.js node tools/sertao/mundo.mjs",
+      "saida": 0,
+      "commit": "b9622e3549d5603f9c602d0226fd5069442f1caa",
+      "quando": "2026-12-23T07:38:57.978Z",
+      "segundos": 91,
+      "hashDasEntradas": "cb055f11f221df6034b1d84252611324e21b91c057cc5f2069cad61546ca9d0f",
+      "testes": [
+        {
+          "arquivo": "tests/sertao/K-ARTE-CLIMA-DO-SERTAO.test.ts",
+          "passaram": 4,
+          "falharam": 0,
+          "pulados": 0
+        },
+        {
+          "arquivo": "tests/sertao/K-TERRENO-MUNDO-DE-DEZ-MAPAS.test.ts",
+          "passaram": 28,
+          "falharam": 0,
+          "pulados": 0
+        }
+      ],
+      "provas": [
+        {
+          "id": "medida",
+          "caminho": "docs/propostas/evidencias/b4-dez-mapas-e-salas-no-build/mapas.json",
+          "sha256": "e849d5ce8e692411bac4b014a14493c3580558782ed5dbc001247833b49369d0"
+        }
+      ]
+    },
+    {
+      "caso": "b5-cadeias-no-build",
+      "comando": "node tools/trava-de-testes.js node tools/sertao/cadeias.mjs",
+      "saida": 0,
+      "commit": "b9622e3549d5603f9c602d0226fd5069442f1caa",
+      "quando": "2026-12-23T07:40:30.288Z",
+      "segundos": 188,
+      "hashDasEntradas": "7de87265d0583a43923dee1569d746ebc5ffc3a40f2b0b46662dff3ad917a0d0",
+      "testes": [],
+      "provas": [
+        {
+          "id": "cadeias",
+          "caminho": "docs/propostas/evidencias/b5-cadeias-no-build/cadeias.json",
+          "sha256": "9f02b4061c5863fa7deca1009fda822a1777f4153b5ee3cb938b902c88cc20c5"
+        }
+      ]
+    },
+    {
+      "caso": "b5-casas-no-build",
+      "comando": "node tools/trava-de-testes.js node tools/sertao/casas.mjs",
+      "saida": 0,
+      "commit": "b9622e3549d5603f9c602d0226fd5069442f1caa",
+      "quando": "2026-12-23T07:44:01.119Z",
+      "segundos": 41,
+      "hashDasEntradas": "27addebdc4a061ac0bdfdf30bdd7637874da638ecc6a9a77ea81b82a737ff715",
+      "testes": [
+        {
+          "arquivo": "tests/sertao/K-ARTE-TRINTA-PREDIOS.test.ts",
+          "passaram": 7,
+          "falharam": 0,
+          "pulados": 0
+        },
+        {
+          "arquivo": "tests/sertao/K-OBRA-ESTADOS-DO-PREDIO.test.ts",
+          "passaram": 10,
+          "falharam": 0,
+          "pulados": 0
+        }
+      ],
+      "provas": [
+        {
+          "id": "casas",
+          "caminho": "docs/propostas/evidencias/b5-casas-no-build/casas.json",
+          "sha256": "93d710434006c4ff6e0efc4d33dccffb9c2ae46a2bcea994ec5369fd07e647e7"
+        },
+        {
+          "id": "trinta-contorno-44px",
+          "caminho": "docs/propostas/evidencias/b5-casas-no-build/trinta-contorno-44px.jpg",
+          "sha256": "b500b55639d95f69ece26c1e94fe285a634310a43db752a4d28c18f697495048",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 44,
+              "centro": [
+                48.5,
+                50.5
+              ]
+            },
+            "lado": 0,
+            "semente": 1,
+            "tick": 1,
+            "hash": "7732da8effbfd9e4",
+            "clima": "seca",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "semModelo": [],
+            "leitura": "cor",
+            "onde": {
+              "storehouse": [
+                97,
+                234
+              ],
+              "schoolhouse": [
+                361,
+                231
+              ],
+              "inn": [
+                647,
+                228
+              ],
+              "quarry": [
+                889,
+                193
+              ],
+              "woodcutters": [
+                1153,
+                189
+              ],
+              "watchtower": [
+                1395,
+                189
+              ],
+              "sawmill": [
+                119,
+                377
+              ],
+              "farm": [
+                383,
+                406
+              ],
+              "wineyard": [
+                625,
+                364
+              ],
+              "fishermans": [
+                889,
+                364
+              ],
+              "gold_mine": [
+                1131,
+                327
+              ],
+              "coal_mine": [
+                1417,
+                365
+              ],
+              "iron_mine": [
+                97,
+                516
+              ],
+              "weapons_workshop": [
+                383,
+                546
+              ],
+              "barracks": [
+                647,
+                603
+              ],
+              "marketplace": [
+                911,
+                565
+              ],
+              "church": [
+                1153,
+                562
+              ],
+              "reservoir": [
+                1439,
+                571
+              ],
+              "mill": [
+                97,
+                791
+              ],
+              "bakery": [
+                361,
+                785
+              ],
+              "swine_farm": [
+                647,
+                776
+              ],
+              "stables": [
+                911,
+                772
+              ],
+              "butchers": [
+                1153,
+                772
+              ],
+              "tannery": [
+                1417,
+                745
+              ],
+              "armory_workshop": [
+                97,
+                958
+              ],
+              "metallurgists": [
+                361,
+                954
+              ],
+              "town_hall": [
+                647,
+                951
+              ],
+              "iron_smithy": [
+                911,
+                910
+              ],
+              "weapon_smithy": [
+                1175,
+                911
+              ],
+              "armor_smithy": [
+                1439,
+                954
+              ]
+            },
+            "nivelDeDetalhe": 1,
+            "desenho": "contorno",
+            "sha256": "b500b55639d95f69ece26c1e94fe285a634310a43db752a4d28c18f697495048"
+          }
+        },
+        {
+          "id": "trinta-chuva-44px",
+          "caminho": "docs/propostas/evidencias/b5-casas-no-build/trinta-chuva-44px.jpg",
+          "sha256": "e599754fa30828f3ed84340e20ac6756420fa514da4f1f0dd45da818798bfb57",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 44,
+              "centro": [
+                48.5,
+                50.5
+              ]
+            },
+            "lado": 0,
+            "semente": 1,
+            "tick": 1,
+            "hash": "7732da8effbfd9e4",
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "semModelo": [],
+            "leitura": "cor",
+            "onde": {
+              "storehouse": [
+                97,
+                234
+              ],
+              "schoolhouse": [
+                361,
+                231
+              ],
+              "inn": [
+                647,
+                228
+              ],
+              "quarry": [
+                889,
+                193
+              ],
+              "woodcutters": [
+                1153,
+                189
+              ],
+              "watchtower": [
+                1395,
+                189
+              ],
+              "sawmill": [
+                119,
+                377
+              ],
+              "farm": [
+                383,
+                406
+              ],
+              "wineyard": [
+                625,
+                364
+              ],
+              "fishermans": [
+                889,
+                364
+              ],
+              "gold_mine": [
+                1131,
+                327
+              ],
+              "coal_mine": [
+                1417,
+                365
+              ],
+              "iron_mine": [
+                97,
+                516
+              ],
+              "weapons_workshop": [
+                383,
+                546
+              ],
+              "barracks": [
+                647,
+                603
+              ],
+              "marketplace": [
+                911,
+                565
+              ],
+              "church": [
+                1153,
+                562
+              ],
+              "reservoir": [
+                1439,
+                571
+              ],
+              "mill": [
+                97,
+                791
+              ],
+              "bakery": [
+                361,
+                785
+              ],
+              "swine_farm": [
+                647,
+                776
+              ],
+              "stables": [
+                911,
+                772
+              ],
+              "butchers": [
+                1153,
+                772
+              ],
+              "tannery": [
+                1417,
+                745
+              ],
+              "armory_workshop": [
+                97,
+                958
+              ],
+              "metallurgists": [
+                361,
+                954
+              ],
+              "town_hall": [
+                647,
+                951
+              ],
+              "iron_smithy": [
+                911,
+                910
+              ],
+              "weapon_smithy": [
+                1175,
+                911
+              ],
+              "armor_smithy": [
+                1439,
+                954
+              ]
+            },
+            "nivelDeDetalhe": 1,
+            "desenho": "luz do jogo",
+            "sha256": "e599754fa30828f3ed84340e20ac6756420fa514da4f1f0dd45da818798bfb57"
+          }
+        },
+        {
+          "id": "trinta-seca-44px",
+          "caminho": "docs/propostas/evidencias/b5-casas-no-build/trinta-seca-44px.jpg",
+          "sha256": "823e6f5c12d68f28483eaf33980a7fa54d15e15b2c0c765c5f582425b5b55b77",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 44,
+              "centro": [
+                48.5,
+                50.5
+              ]
+            },
+            "lado": 0,
+            "semente": 1,
+            "tick": 1,
+            "hash": "7732da8effbfd9e4",
+            "clima": "seca",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "semModelo": [],
+            "leitura": "cor",
+            "onde": {
+              "storehouse": [
+                97,
+                234
+              ],
+              "schoolhouse": [
+                361,
+                231
+              ],
+              "inn": [
+                647,
+                228
+              ],
+              "quarry": [
+                889,
+                193
+              ],
+              "woodcutters": [
+                1153,
+                189
+              ],
+              "watchtower": [
+                1395,
+                189
+              ],
+              "sawmill": [
+                119,
+                377
+              ],
+              "farm": [
+                383,
+                406
+              ],
+              "wineyard": [
+                625,
+                364
+              ],
+              "fishermans": [
+                889,
+                364
+              ],
+              "gold_mine": [
+                1131,
+                327
+              ],
+              "coal_mine": [
+                1417,
+                365
+              ],
+              "iron_mine": [
+                97,
+                516
+              ],
+              "weapons_workshop": [
+                383,
+                546
+              ],
+              "barracks": [
+                647,
+                603
+              ],
+              "marketplace": [
+                911,
+                565
+              ],
+              "church": [
+                1153,
+                562
+              ],
+              "reservoir": [
+                1439,
+                571
+              ],
+              "mill": [
+                97,
+                791
+              ],
+              "bakery": [
+                361,
+                785
+              ],
+              "swine_farm": [
+                647,
+                776
+              ],
+              "stables": [
+                911,
+                772
+              ],
+              "butchers": [
+                1153,
+                772
+              ],
+              "tannery": [
+                1417,
+                745
+              ],
+              "armory_workshop": [
+                97,
+                958
+              ],
+              "metallurgists": [
+                361,
+                954
+              ],
+              "town_hall": [
+                647,
+                951
+              ],
+              "iron_smithy": [
+                911,
+                910
+              ],
+              "weapon_smithy": [
+                1175,
+                911
+              ],
+              "armor_smithy": [
+                1439,
+                954
+              ]
+            },
+            "nivelDeDetalhe": 1,
+            "desenho": "luz do jogo",
+            "sha256": "823e6f5c12d68f28483eaf33980a7fa54d15e15b2c0c765c5f582425b5b55b77"
+          }
+        },
+        {
+          "id": "estado-planta",
+          "caminho": "docs/propostas/evidencias/b5-casas-no-build/estado-planta-44px.jpg",
+          "sha256": "461fb3d097113dc24da0996831c96e4f5c5a39715c8dcc33cf6da2cb53de2c65",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 44,
+              "centro": [
+                48.5,
+                50.5
+              ]
+            },
+            "lado": 0,
+            "semente": 1,
+            "tick": 3,
+            "hash": "d1877e712d4dda79",
+            "clima": "seca",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "semModelo": [],
+            "leitura": "cor",
+            "onde": {
+              "storehouse": [
+                97,
+                234
+              ],
+              "schoolhouse": [
+                361,
+                231
+              ],
+              "inn": [
+                647,
+                228
+              ],
+              "quarry": [
+                889,
+                193
+              ],
+              "woodcutters": [
+                1153,
+                189
+              ],
+              "watchtower": [
+                1395,
+                189
+              ],
+              "sawmill": [
+                119,
+                377
+              ],
+              "farm": [
+                383,
+                406
+              ],
+              "wineyard": [
+                625,
+                364
+              ],
+              "fishermans": [
+                889,
+                364
+              ],
+              "gold_mine": [
+                1131,
+                327
+              ],
+              "coal_mine": [
+                1417,
+                365
+              ],
+              "iron_mine": [
+                97,
+                516
+              ],
+              "weapons_workshop": [
+                383,
+                546
+              ],
+              "barracks": [
+                647,
+                603
+              ],
+              "marketplace": [
+                911,
+                565
+              ],
+              "church": [
+                1153,
+                562
+              ],
+              "reservoir": [
+                1439,
+                571
+              ],
+              "mill": [
+                97,
+                791
+              ],
+              "bakery": [
+                361,
+                785
+              ],
+              "swine_farm": [
+                647,
+                776
+              ],
+              "stables": [
+                911,
+                772
+              ],
+              "butchers": [
+                1153,
+                772
+              ],
+              "tannery": [
+                1417,
+                745
+              ],
+              "armory_workshop": [
+                97,
+                958
+              ],
+              "metallurgists": [
+                361,
+                954
+              ],
+              "town_hall": [
+                647,
+                951
+              ],
+              "iron_smithy": [
+                911,
+                910
+              ],
+              "weapon_smithy": [
+                1175,
+                911
+              ],
+              "armor_smithy": [
+                1439,
+                954
+              ]
+            },
+            "nivelDeDetalhe": 1,
+            "estado": "planta",
+            "sha256": "461fb3d097113dc24da0996831c96e4f5c5a39715c8dcc33cf6da2cb53de2c65"
+          }
+        },
+        {
+          "id": "estado-nivelando",
+          "caminho": "docs/propostas/evidencias/b5-casas-no-build/estado-nivelando-44px.jpg",
+          "sha256": "8eaff133a81f6e0268b2f1037e3dde0e8758440e1bdf2b5aa16cf4004383ea59",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 44,
+              "centro": [
+                48.5,
+                50.5
+              ]
+            },
+            "lado": 0,
+            "semente": 1,
+            "tick": 5,
+            "hash": "402d500661bb1b48",
+            "clima": "seca",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "semModelo": [],
+            "leitura": "cor",
+            "onde": {
+              "storehouse": [
+                97,
+                234
+              ],
+              "schoolhouse": [
+                361,
+                231
+              ],
+              "inn": [
+                647,
+                228
+              ],
+              "quarry": [
+                889,
+                193
+              ],
+              "woodcutters": [
+                1153,
+                189
+              ],
+              "watchtower": [
+                1395,
+                189
+              ],
+              "sawmill": [
+                119,
+                377
+              ],
+              "farm": [
+                383,
+                406
+              ],
+              "wineyard": [
+                625,
+                364
+              ],
+              "fishermans": [
+                889,
+                364
+              ],
+              "gold_mine": [
+                1131,
+                327
+              ],
+              "coal_mine": [
+                1417,
+                365
+              ],
+              "iron_mine": [
+                97,
+                516
+              ],
+              "weapons_workshop": [
+                383,
+                546
+              ],
+              "barracks": [
+                647,
+                603
+              ],
+              "marketplace": [
+                911,
+                565
+              ],
+              "church": [
+                1153,
+                562
+              ],
+              "reservoir": [
+                1439,
+                571
+              ],
+              "mill": [
+                97,
+                791
+              ],
+              "bakery": [
+                361,
+                785
+              ],
+              "swine_farm": [
+                647,
+                776
+              ],
+              "stables": [
+                911,
+                772
+              ],
+              "butchers": [
+                1153,
+                772
+              ],
+              "tannery": [
+                1417,
+                745
+              ],
+              "armory_workshop": [
+                97,
+                958
+              ],
+              "metallurgists": [
+                361,
+                954
+              ],
+              "town_hall": [
+                647,
+                951
+              ],
+              "iron_smithy": [
+                911,
+                910
+              ],
+              "weapon_smithy": [
+                1175,
+                911
+              ],
+              "armor_smithy": [
+                1439,
+                954
+              ]
+            },
+            "nivelDeDetalhe": 1,
+            "estado": "nivelando",
+            "sha256": "8eaff133a81f6e0268b2f1037e3dde0e8758440e1bdf2b5aa16cf4004383ea59"
+          }
+        },
+        {
+          "id": "estado-obra",
+          "caminho": "docs/propostas/evidencias/b5-casas-no-build/estado-obra-44px.jpg",
+          "sha256": "af5339b2372ab943ea7ea1274ba6e3db8ce389d191ee1eeed0ca3a8a444c39f3",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 44,
+              "centro": [
+                48.5,
+                50.5
+              ]
+            },
+            "lado": 0,
+            "semente": 1,
+            "tick": 7,
+            "hash": "fab2d3d9875dc750",
+            "clima": "seca",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "semModelo": [],
+            "leitura": "cor",
+            "onde": {
+              "storehouse": [
+                97,
+                234
+              ],
+              "schoolhouse": [
+                361,
+                231
+              ],
+              "inn": [
+                647,
+                228
+              ],
+              "quarry": [
+                889,
+                193
+              ],
+              "woodcutters": [
+                1153,
+                189
+              ],
+              "watchtower": [
+                1395,
+                189
+              ],
+              "sawmill": [
+                119,
+                377
+              ],
+              "farm": [
+                383,
+                406
+              ],
+              "wineyard": [
+                625,
+                364
+              ],
+              "fishermans": [
+                889,
+                364
+              ],
+              "gold_mine": [
+                1131,
+                327
+              ],
+              "coal_mine": [
+                1417,
+                365
+              ],
+              "iron_mine": [
+                97,
+                516
+              ],
+              "weapons_workshop": [
+                383,
+                546
+              ],
+              "barracks": [
+                647,
+                603
+              ],
+              "marketplace": [
+                911,
+                565
+              ],
+              "church": [
+                1153,
+                562
+              ],
+              "reservoir": [
+                1439,
+                571
+              ],
+              "mill": [
+                97,
+                791
+              ],
+              "bakery": [
+                361,
+                785
+              ],
+              "swine_farm": [
+                647,
+                776
+              ],
+              "stables": [
+                911,
+                772
+              ],
+              "butchers": [
+                1153,
+                772
+              ],
+              "tannery": [
+                1417,
+                745
+              ],
+              "armory_workshop": [
+                97,
+                958
+              ],
+              "metallurgists": [
+                361,
+                954
+              ],
+              "town_hall": [
+                647,
+                951
+              ],
+              "iron_smithy": [
+                911,
+                910
+              ],
+              "weapon_smithy": [
+                1175,
+                911
+              ],
+              "armor_smithy": [
+                1439,
+                954
+              ]
+            },
+            "nivelDeDetalhe": 1,
+            "estado": "obra",
+            "sha256": "af5339b2372ab943ea7ea1274ba6e3db8ce389d191ee1eeed0ca3a8a444c39f3"
+          }
+        },
+        {
+          "id": "estado-pronto",
+          "caminho": "docs/propostas/evidencias/b5-casas-no-build/estado-pronto-44px.jpg",
+          "sha256": "aa115a916e76379c5fbd33b33b658d14adb7b4187e9dfd7a62fde339a4e5baaa",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 44,
+              "centro": [
+                48.5,
+                50.5
+              ]
+            },
+            "lado": 0,
+            "semente": 1,
+            "tick": 9,
+            "hash": "438963270330e4b7",
+            "clima": "seca",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "semModelo": [],
+            "leitura": "cor",
+            "onde": {
+              "storehouse": [
+                97,
+                234
+              ],
+              "schoolhouse": [
+                361,
+                231
+              ],
+              "inn": [
+                647,
+                228
+              ],
+              "quarry": [
+                889,
+                193
+              ],
+              "woodcutters": [
+                1153,
+                189
+              ],
+              "watchtower": [
+                1395,
+                189
+              ],
+              "sawmill": [
+                119,
+                377
+              ],
+              "farm": [
+                383,
+                406
+              ],
+              "wineyard": [
+                625,
+                364
+              ],
+              "fishermans": [
+                889,
+                364
+              ],
+              "gold_mine": [
+                1131,
+                327
+              ],
+              "coal_mine": [
+                1417,
+                365
+              ],
+              "iron_mine": [
+                97,
+                516
+              ],
+              "weapons_workshop": [
+                383,
+                546
+              ],
+              "barracks": [
+                647,
+                603
+              ],
+              "marketplace": [
+                911,
+                565
+              ],
+              "church": [
+                1153,
+                562
+              ],
+              "reservoir": [
+                1439,
+                571
+              ],
+              "mill": [
+                97,
+                791
+              ],
+              "bakery": [
+                361,
+                785
+              ],
+              "swine_farm": [
+                647,
+                776
+              ],
+              "stables": [
+                911,
+                772
+              ],
+              "butchers": [
+                1153,
+                772
+              ],
+              "tannery": [
+                1417,
+                745
+              ],
+              "armory_workshop": [
+                97,
+                958
+              ],
+              "metallurgists": [
+                361,
+                954
+              ],
+              "town_hall": [
+                647,
+                951
+              ],
+              "iron_smithy": [
+                911,
+                910
+              ],
+              "weapon_smithy": [
+                1175,
+                911
+              ],
+              "armor_smithy": [
+                1439,
+                954
+              ]
+            },
+            "nivelDeDetalhe": 1,
+            "estado": "pronto",
+            "sha256": "aa115a916e76379c5fbd33b33b658d14adb7b4187e9dfd7a62fde339a4e5baaa"
+          }
+        },
+        {
+          "id": "estado-avariado",
+          "caminho": "docs/propostas/evidencias/b5-casas-no-build/estado-avariado-44px.jpg",
+          "sha256": "0627d3897122dbb91d0a11bfd33c30d4c4a7e4cb0127b1dc19d465bbba8ee829",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 44,
+              "centro": [
+                48.5,
+                50.5
+              ]
+            },
+            "lado": 0,
+            "semente": 1,
+            "tick": 11,
+            "hash": "8ba31f6a5dbf767a",
+            "clima": "seca",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "semModelo": [],
+            "leitura": "cor",
+            "onde": {
+              "storehouse": [
+                97,
+                234
+              ],
+              "schoolhouse": [
+                361,
+                231
+              ],
+              "inn": [
+                647,
+                228
+              ],
+              "quarry": [
+                889,
+                193
+              ],
+              "woodcutters": [
+                1153,
+                189
+              ],
+              "watchtower": [
+                1395,
+                189
+              ],
+              "sawmill": [
+                119,
+                377
+              ],
+              "farm": [
+                383,
+                406
+              ],
+              "wineyard": [
+                625,
+                364
+              ],
+              "fishermans": [
+                889,
+                364
+              ],
+              "gold_mine": [
+                1131,
+                327
+              ],
+              "coal_mine": [
+                1417,
+                365
+              ],
+              "iron_mine": [
+                97,
+                516
+              ],
+              "weapons_workshop": [
+                383,
+                546
+              ],
+              "barracks": [
+                647,
+                603
+              ],
+              "marketplace": [
+                911,
+                565
+              ],
+              "church": [
+                1153,
+                562
+              ],
+              "reservoir": [
+                1439,
+                571
+              ],
+              "mill": [
+                97,
+                791
+              ],
+              "bakery": [
+                361,
+                785
+              ],
+              "swine_farm": [
+                647,
+                776
+              ],
+              "stables": [
+                911,
+                772
+              ],
+              "butchers": [
+                1153,
+                772
+              ],
+              "tannery": [
+                1417,
+                745
+              ],
+              "armory_workshop": [
+                97,
+                958
+              ],
+              "metallurgists": [
+                361,
+                954
+              ],
+              "town_hall": [
+                647,
+                951
+              ],
+              "iron_smithy": [
+                911,
+                910
+              ],
+              "weapon_smithy": [
+                1175,
+                911
+              ],
+              "armor_smithy": [
+                1439,
+                954
+              ]
+            },
+            "nivelDeDetalhe": 1,
+            "estado": "avariado",
+            "sha256": "0627d3897122dbb91d0a11bfd33c30d4c4a7e4cb0127b1dc19d465bbba8ee829"
+          }
+        },
+        {
+          "id": "estado-em-chamas",
+          "caminho": "docs/propostas/evidencias/b5-casas-no-build/estado-em-chamas-44px.jpg",
+          "sha256": "1a0abfe3e895b677594200cc8c926f19ad4f9252329f38498aa9edd295fe8aa0",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 44,
+              "centro": [
+                48.5,
+                50.5
+              ]
+            },
+            "lado": 0,
+            "semente": 1,
+            "tick": 41,
+            "hash": "222d32b23fbee609",
+            "clima": "seca",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "semModelo": [],
+            "leitura": "cor",
+            "onde": {
+              "storehouse": [
+                97,
+                234
+              ],
+              "schoolhouse": [
+                361,
+                231
+              ],
+              "inn": [
+                647,
+                228
+              ],
+              "quarry": [
+                889,
+                193
+              ],
+              "woodcutters": [
+                1153,
+                189
+              ],
+              "watchtower": [
+                1395,
+                189
+              ],
+              "sawmill": [
+                119,
+                377
+              ],
+              "farm": [
+                383,
+                406
+              ],
+              "wineyard": [
+                625,
+                364
+              ],
+              "fishermans": [
+                889,
+                364
+              ],
+              "gold_mine": [
+                1131,
+                327
+              ],
+              "coal_mine": [
+                1417,
+                365
+              ],
+              "iron_mine": [
+                97,
+                516
+              ],
+              "weapons_workshop": [
+                383,
+                546
+              ],
+              "barracks": [
+                647,
+                603
+              ],
+              "marketplace": [
+                911,
+                565
+              ],
+              "church": [
+                1153,
+                562
+              ],
+              "reservoir": [
+                1439,
+                571
+              ],
+              "mill": [
+                97,
+                791
+              ],
+              "bakery": [
+                361,
+                785
+              ],
+              "swine_farm": [
+                647,
+                776
+              ],
+              "stables": [
+                911,
+                772
+              ],
+              "butchers": [
+                1153,
+                772
+              ],
+              "tannery": [
+                1417,
+                745
+              ],
+              "armory_workshop": [
+                97,
+                958
+              ],
+              "metallurgists": [
+                361,
+                954
+              ],
+              "town_hall": [
+                647,
+                951
+              ],
+              "iron_smithy": [
+                911,
+                910
+              ],
+              "weapon_smithy": [
+                1175,
+                911
+              ],
+              "armor_smithy": [
+                1439,
+                954
+              ]
+            },
+            "nivelDeDetalhe": 1,
+            "estado": "em-chamas",
+            "sha256": "1a0abfe3e895b677594200cc8c926f19ad4f9252329f38498aa9edd295fe8aa0"
+          }
+        },
+        {
+          "id": "estado-ruina",
+          "caminho": "docs/propostas/evidencias/b5-casas-no-build/estado-ruina-44px.jpg",
+          "sha256": "4782ee3a9bad2dd071f74d7ee86306b8e13232a6f41e8c28d0a360fd44b844d5",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 44,
+              "centro": [
+                48.5,
+                50.5
+              ]
+            },
+            "lado": 0,
+            "semente": 1,
+            "tick": 56,
+            "hash": "ec56bd4f474989b4",
+            "clima": "seca",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "semModelo": [],
+            "leitura": "cor",
+            "onde": {
+              "storehouse": [
+                97,
+                234
+              ],
+              "schoolhouse": [
+                361,
+                231
+              ],
+              "inn": [
+                647,
+                228
+              ],
+              "quarry": [
+                889,
+                193
+              ],
+              "woodcutters": [
+                1153,
+                189
+              ],
+              "watchtower": [
+                1395,
+                189
+              ],
+              "sawmill": [
+                119,
+                377
+              ],
+              "farm": [
+                383,
+                406
+              ],
+              "wineyard": [
+                625,
+                364
+              ],
+              "fishermans": [
+                889,
+                364
+              ],
+              "gold_mine": [
+                1131,
+                327
+              ],
+              "coal_mine": [
+                1417,
+                365
+              ],
+              "iron_mine": [
+                97,
+                516
+              ],
+              "weapons_workshop": [
+                383,
+                546
+              ],
+              "barracks": [
+                647,
+                603
+              ],
+              "marketplace": [
+                911,
+                565
+              ],
+              "church": [
+                1153,
+                562
+              ],
+              "reservoir": [
+                1439,
+                571
+              ],
+              "mill": [
+                97,
+                791
+              ],
+              "bakery": [
+                361,
+                785
+              ],
+              "swine_farm": [
+                647,
+                776
+              ],
+              "stables": [
+                911,
+                772
+              ],
+              "butchers": [
+                1153,
+                772
+              ],
+              "tannery": [
+                1417,
+                745
+              ],
+              "armory_workshop": [
+                97,
+                958
+              ],
+              "metallurgists": [
+                361,
+                954
+              ],
+              "town_hall": [
+                647,
+                951
+              ],
+              "iron_smithy": [
+                911,
+                910
+              ],
+              "weapon_smithy": [
+                1175,
+                911
+              ],
+              "armor_smithy": [
+                1439,
+                954
+              ]
+            },
+            "nivelDeDetalhe": 1,
+            "estado": "ruina",
+            "sha256": "4782ee3a9bad2dd071f74d7ee86306b8e13232a6f41e8c28d0a360fd44b844d5"
+          }
+        },
+        {
+          "id": "mercadorias-44px",
+          "caminho": "docs/propostas/evidencias/b5-casas-no-build/mercadorias-44px.jpg",
+          "sha256": "c1f9a59aaa6898b7a1625b0341cbc0ecb06a26130395db8c191ddad65a03380c",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 44,
+              "centro": [
+                39.5,
+                50
+              ]
+            },
+            "lado": 0,
+            "semente": 1,
+            "tick": 56,
+            "hash": "a6cdcc29549d255e",
+            "clima": "seca",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "semModelo": [],
+            "leitura": "cor",
+            "onde": {
+              "tree_trunk": [
+                53,
+                196
+              ],
+              "timber": [
+                97,
+                196
+              ],
+              "stone": [
+                141,
+                196
+              ],
+              "gold_ore": [
+                185,
+                196
+              ],
+              "gold": [
+                317,
+                193
+              ],
+              "coal": [
+                361,
+                191
+              ],
+              "iron_ore": [
+                405,
+                190
+              ],
+              "iron": [
+                449,
+                189
+              ],
+              "corn": [
+                581,
+                186
+              ],
+              "flour": [
+                625,
+                186
+              ],
+              "pigs": [
+                669,
+                185
+              ],
+              "skins": [
+                713,
+                185
+              ],
+              "leather": [
+                53,
+                475
+              ],
+              "horses": [
+                97,
+                474
+              ],
+              "loaves": [
+                141,
+                474
+              ],
+              "sausages": [
+                185,
+                473
+              ],
+              "wine": [
+                317,
+                471
+              ],
+              "fish": [
+                361,
+                470
+              ],
+              "hand_axe": [
+                405,
+                469
+              ],
+              "sword": [
+                449,
+                467
+              ],
+              "lance": [
+                581,
+                460
+              ],
+              "pike": [
+                625,
+                459
+              ],
+              "longbow": [
+                669,
+                457
+              ],
+              "crossbow": [
+                713,
+                456
+              ],
+              "leather_armor": [
+                53,
+                747
+              ],
+              "iron_armor": [
+                97,
+                747
+              ],
+              "wooden_shield": [
+                141,
+                746
+              ],
+              "iron_shield": [
+                185,
+                745
+              ]
+            },
+            "sha256": "c1f9a59aaa6898b7a1625b0341cbc0ecb06a26130395db8c191ddad65a03380c"
+          }
+        }
+      ]
     }
   ],
   "validacaoHumana": [

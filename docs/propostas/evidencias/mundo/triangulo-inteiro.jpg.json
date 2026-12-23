@@ -1,0 +1,18 @@
+{
+  "camera": {
+    "pxPorCelula": 22,
+    "centro": [
+      72,
+      72
+    ]
+  },
+  "lado": 0,
+  "semente": 1789674898,
+  "tick": 29,
+  "clima": "seca",
+  "resolucao": [
+    3428,
+    2587
+  ],
+  "mapa": "triangulo"
+}

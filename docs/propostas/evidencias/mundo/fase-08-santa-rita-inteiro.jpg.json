@@ -1,0 +1,18 @@
+{
+  "camera": {
+    "pxPorCelula": 22,
+    "centro": [
+      96,
+      96
+    ]
+  },
+  "lado": 0,
+  "semente": 101008,
+  "tick": 3,
+  "clima": "seca",
+  "resolucao": [
+    4484,
+    3419
+  ],
+  "mapa": "fase-08-santa-rita"
+}
