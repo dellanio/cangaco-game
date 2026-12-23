@@ -90,6 +90,7 @@ try {
     await aba.mouse.move(meio.x, meio.y); await aba.waitForTimeout(100);
     lista['cursor em cima'] = await perceber(aba);
     await clicar(aba, meio); lista['clique esquerdo'] = await perceber(aba);
+    await apertar(aba, '.subaba[data-grupo="comida"]');
     await apertar(aba, '[data-predio="bakery"]');
     const canto = await tela(aba, LONGE.gx, LONGE.gy);
     await aba.mouse.move(canto.x, canto.y); await aba.waitForTimeout(120);
