@@ -11663,6 +11663,8 @@ de `sertao.html`, num perfil novo, como uma pessoa joga.
 6. **A vila que ele monta é de verdade.** Nas fases com economia, o jogador (`tests/helpers/jogador-da-vila.ts`) usa planta, rua, roça, escola, encomenda e quartel, com o estoque da fase.
    Um teste longo o faz vencer essas fases sem tela.
 7. Pelo menos os cliques de painel acontecem com o jogo andando e o botão apertado por 150 ms (`CLAUDE.md` §8).
+8. **A foto tirada com o jogo andando** declara no placar a faixa de passos e a lista das estações que valem. Fora da lista, sem estação ou com a lista vazia, a prova reprova. Lado, semente, fase,
+   aproximação e tamanho continuam exatos.
 
 ### Bloco B8 — acabamento, medidas e entrega
 O B8 não acrescenta conteúdo. Ele mede, corrige e prova. Tempo de relógio é evidência; o que a suíte afirma é contagem, hash e estado. As metas são as do §6 do pedido e

@@ -1,7 +1,7 @@
 // K-ENTREGA-PLACAR — o verificador reprova o que nao esta provado. Um teste por fraude possivel.
 import { readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { ACEITES, conferirPlacar, conjuntosEsperados, COMANDOS_DO_FECHAMENTO, ITENS_DE_BATALHA, motivoDaExecucao, TOTAIS } from '../../tools/sertao/placar-regra.mjs';
+import { ACEITES, confere, conferirPlacar, conjuntosEsperados, COMANDOS_DO_FECHAMENTO, ITENS_DE_BATALHA, motivoDaExecucao, TOTAIS } from '../../tools/sertao/placar-regra.mjs';
 import type { Caso, Contexto, Execucao, Fechamento, Placar } from '../../tools/sertao/placar-regra.mjs';
 
 const ESTADO = { camera: { gx: 24, gy: 30, pxPorCelula: 44 }, lado: 0, semente: 7, tick: 1200, clima: 'seca', resolucao: [1920, 1080] };
@@ -92,6 +92,12 @@ describe('K-ENTREGA-PLACAR — o que reprova', () => {
     const { observado: _o, ...semEstado } = prancha!;
     expect(reprova({ provas: [semEstado, medida!] })).toBe('prova prancha: sem estado observado');
     expect(reprova({}, {}, { provas: [{ ...caso.provas[0]!, estado: { camera: ESTADO.camera } }, caso.provas[1]!] })).toContain('nao declarou lado, semente, tick, clima, resolucao');
+  });
+  it('estado declarado por lista: so vale o que esta nela', () => {
+    expect(confere({ clima: { umDe: ['seca', 'inverno'] } }, { clima: 'inverno' })).toBe(true);
+    for (const visto of ['transicao', '', null, undefined, 1]) expect(confere({ clima: { umDe: ['seca', 'inverno'] } }, { clima: visto }), String(visto)).toBe(false);
+    expect(confere({ clima: { umDe: [] } }, { clima: 'seca' })).toBe(false);
+    expect(confere({ clima: { umDe: 'seca' } }, { clima: 'seca' })).toBe(false);
   });
   it('resultado antigo usado como atual', () => {
     expect(reprova({}, { hashDasEntradas: () => 'h2' })).toBe('resultado antigo: as entradas mudaram depois da rodada');

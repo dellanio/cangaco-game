@@ -51,9 +51,11 @@ function valorEm(objeto, caminho) {
   return caminho.split('.').reduce((o, k) => (o === null || o === undefined ? undefined : o[k]), objeto);
 }
 
-/** O declarado bate com o observado? Numero aceita `{min,max}`; objeto compara campo a campo do declarado. */
+/** O declarado bate com o observado? Numero aceita `{min,max}`; texto, `{umDe:[...]}`; objeto compara campo a campo do declarado. */
 export function confere(declarado, observado) {
   if (declarado !== null && typeof declarado === 'object' && !Array.isArray(declarado)) {
+    // foto tirada com o jogo andando: a estacao depende do passo, e o caso diz quais valem
+    if ('umDe' in declarado) return Array.isArray(declarado.umDe) && typeof observado === 'string' && declarado.umDe.includes(observado);
     if (('min' in declarado || 'max' in declarado) && typeof observado === 'number') {
       return observado >= (declarado.min ?? -Infinity) && observado <= (declarado.max ?? Infinity);
     }
