@@ -23,7 +23,7 @@ const cenas = await montarCenas(RAIZ, ['combate-300'], 200);
 const { estado } = cenas['combate-300'];
 const jogo = await abrirJogo({ placa: opcao('--placa', 'rtx') });
 const daHora = []; const dasTrocas = [];
-let placa = null; let passos = 0;
+let placa; let passos = 0;
 /** Recomeca a cena e espera ela assentar, parada, antes de medir. */
 const recomecar = (aba) => aba.evaluate(async (s) => {
   const { laco, substituir, palco } = window.__sertao;

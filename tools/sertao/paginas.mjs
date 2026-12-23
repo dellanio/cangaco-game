@@ -31,7 +31,7 @@ const servidor = createServer((pedido, resposta) => {
 });
 await new Promise((r) => { servidor.listen(PORTA, '127.0.0.1', r); });
 const navegador = await chromium.launch({ args: ['--enable-gpu', '--use-angle=d3d11', '--ignore-gpu-blocklist', ...(opcao('--placa', 'rtx') === 'rtx' ? ['--force_high_performance_gpu'] : [])] });
-let placa = null; const erros = []; const base = `http://127.0.0.1:${PORTA}`; let comparadas = null; let recusa = null; let pedidas = [];
+let placa; const erros = []; const base = `http://127.0.0.1:${PORTA}`; let comparadas; let recusa; let pedidas = [];
 const abrirAba = async () => {
   const aba = await navegador.newPage({ viewport: { width: 1280, height: 720 } });
   aba.on('pageerror', (e) => erros.push(String(e))); aba.on('console', (m) => { if (m.type() === 'error') erros.push(m.text()); });

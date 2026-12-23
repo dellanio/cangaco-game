@@ -55,7 +55,7 @@ describe('K-ARTE-PAISAGEM-DAS-DEZ-FASES', () => {
     }
     const portas = new Set<string>();
     for (const lado of faseDaCampanha(id, d).lados) for (const casa of lado.predios) {
-      const [w, h] = d.predios.find((x) => x.id === casa.id)!.tamanho;
+      const [w = 0, h = 0] = d.predios.find((x) => x.id === casa.id)!.tamanho;
       for (let x = casa.gx; x < casa.gx + w; x += 1) portas.add(chave([x, casa.gy + h]));
     }
     for (const s of p.pecas) if (s.rasteira) for (const c of s.celulas) expect(portas.has(chave(c)), `${s.peca} na porta ${chave(c)}`).toBe(false);
