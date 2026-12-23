@@ -9,7 +9,8 @@ import type { Ambiente } from '../materia/ambiente';
 import type { Quadro } from '../nucleo/camada';
 import { DEGRAUS, nivelDeDetalhe } from '../nucleo/detalhe';
 import type { VisaoLocal } from '../ponte/visao-local';
-import { andar, cair, nascer } from './corpo';
+import type { Golpe } from '../efeitos/golpes';
+import { andar, cair, nascer, virarParaCair } from './corpo';
 import type { Corpo } from './corpo';
 import { gestoDaUnidade } from './gesto';
 import { FamiliaDeGente } from './familia-de-gente';
@@ -28,9 +29,12 @@ export interface CamadaDeGente {
   readonly vivos: ReadonlyMap<string, Corpo>;
   readonly mortos: readonly { readonly corpo: Corpo; idade: number }[];
   readonly semModelo: ReadonlySet<string>;
+  /** O nivel de detalhe em que a gente esta desenhada agora: 0 e o mais perto. So para diagnostico. */
+  readonly nivel: number;
   /** Quantas fatias cada lote mandou por ultimo: corpos e cargas. So para diagnostico. */
   readonly fatias: readonly FamiliaDeGente['fatias'][];
-  sincronizar(antes: GameState | null, estado: GameState, visao: VisaoLocal): void;
+  /** `golpes`: o que a luta fez neste passo, ja lido por quem monta a cena. */
+  sincronizar(antes: GameState | null, estado: GameState, visao: VisaoLocal, golpes: readonly Golpe[]): void;
   desenhar(q: Quadro): void;
   reiniciar(): void;
   descartar(): void;
@@ -42,8 +46,10 @@ export function criarCamadaDeGente(cena: Scene, a: Ambiente, acervo: Acervo, fra
   const vivos = new Map<string, Corpo>();
   const mortos: { corpo: Corpo; idade: number }[] = [];
   const semModelo = new Set<string>();
-  const apanharam = new Set<string>();
-  const morreram = new Set<string>();
+  const apanharam = new Map<string, Golpe>();
+  const escaparam = new Set<string>();
+  /** Quem morreu neste passo, e o golpe que o derrubou (`null`: a fome). */
+  const morreram = new Map<string, Golpe | null>();
   let nivel = 0;
   let sujo = true;
 
@@ -54,11 +60,14 @@ export function criarCamadaDeGente(cena: Scene, a: Ambiente, acervo: Acervo, fra
 
   return {
     vivos, mortos, semModelo,
-    sincronizar(antes, estado, visao) {
-      apanharam.clear(); morreram.clear();
+    sincronizar(antes, estado, visao, golpes) {
+      apanharam.clear(); escaparam.clear(); morreram.clear();
       if (antes !== null) for (const e of estado.events) {
-        if (e.type === 'unit-struck' && e.acertou) apanharam.add(e.alvo);
-        else if (e.type === 'unit-killed' || e.type === 'unit-starved') morreram.add(e.unidade);
+        if (e.type === 'unit-killed' || e.type === 'unit-starved') morreram.set(e.unidade, null);
+      }
+      for (const g of golpes) {
+        if (g.alvo === null) continue;
+        if (g.tipo === 'acerto') { apanharam.set(g.alvo, g); if (g.matou) morreram.set(g.alvo, g); } else if (g.tipo === 'erro') escaparam.add(g.alvo);
       }
       let fica = 0;
       for (const m of mortos) { m.idade += 1; if (cair(m.corpo, clipesDe(m.corpo), HZ, m.idade)) mortos[fica++] = m; }
@@ -67,7 +76,8 @@ export function criarCamadaDeGente(cena: Scene, a: Ambiente, acervo: Acervo, fra
         if (estado.unidades.porId[id] !== undefined) continue;
         vivos.delete(id);
         // so cai a vista de quem esta vendo o lugar
-        if (morreram.has(id) && visao.vejo(c.x1, c.z1)) { cair(c, clipesDe(c), HZ, 0); mortos.push({ corpo: c, idade: 0 }); }
+        const golpe = morreram.get(id);
+        if (golpe !== undefined && visao.vejo(c.x1, c.z1)) { cair(c, clipesDe(c), HZ, 0); if (golpe !== null) virarParaCair(c, golpe.dx, golpe.dz); mortos.push({ corpo: c, idade: 0 }); }
       }
       const dentro = unidadesInvisiveis(estado);
       for (const id of estado.unidades.ordem) {
@@ -85,7 +95,7 @@ export function criarCamadaDeGente(cena: Scene, a: Ambiente, acervo: Acervo, fra
           c.r = cor.r; c.g = cor.g; c.b = cor.b;
           vivos.set(id, c);
         }
-        andar(c, g, clipesDe(c), HZ, apanharam.has(id));
+        andar(c, g, clipesDe(c), HZ, apanharam.has(id), escaparam.has(id), apanharam.get(id) ?? null);
       }
       sujo = true;
     },
@@ -107,6 +117,7 @@ export function criarCamadaDeGente(cena: Scene, a: Ambiente, acervo: Acervo, fra
       corpos.enviar(); cargas.enviar();
     },
     reiniciar() { vivos.clear(); mortos.length = 0; semModelo.clear(); sujo = true; },
+    get nivel() { return nivel; },
     get fatias() { return [corpos.fatias, cargas.fatias]; },
     descartar() { corpos.descartar(); cargas.descartar(); },
   };

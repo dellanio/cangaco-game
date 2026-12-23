@@ -29,7 +29,9 @@ export interface Mao {
   readonly predioAberto: string | null;
   readonly destino: { readonly gx: number; readonly gy: number; readonly desdeMs: number } | null;
   /** Os lugares que a tropa tomaria se o botao direito fosse solto agora, e a frente dela (0 a 7). */
-  readonly fileira: { readonly direcao: number; readonly lugares: readonly TileClicado[] } | null;
+  readonly fileira: { readonly direcao: number; readonly lugares: readonly (TileClicado & { readonly id: string })[] } | null;
+  /** Quem o botao direito mandaria atacar ou converter agora: unidade ou predio inimigo sob o ponteiro. */
+  readonly mira: string | null;
   readonly recibo: Recibo | null;
 }
 

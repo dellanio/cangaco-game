@@ -9,6 +9,7 @@ import { criarAmbiente } from '../materia/ambiente';
 import type { Ambiente } from '../materia/ambiente';
 import { FamiliaDePecas } from '../materia/familia-de-pecas';
 import type { Camada } from '../nucleo/camada';
+import type { Enfeite } from '../nucleo/perfil';
 import { criarCamadaDeGente } from '../gente/camada';
 import type { CamadaDeGente } from '../gente/camada';
 import { criarCamadaDePredios } from '../predios/camada';
@@ -18,7 +19,10 @@ import type { Estoque } from '../predios/estoque';
 import { criarEfeitos } from '../efeitos/efeitos';
 import type { Efeitos } from '../efeitos/efeitos';
 import { chuvaNoTick, criarChuva, molhadoNoTick } from '../efeitos/chuva';
+import { golpesAVista, lerGolpes } from '../efeitos/golpes';
 import { criarPassaros } from '../efeitos/passaros';
+import { criarProjeteis } from '../efeitos/projeteis';
+import type { CamadaDeProjeteis } from '../efeitos/projeteis';
 import { criarPlacas } from '../sinais/placas';
 import type { CamadaDePlacas } from '../sinais/placas';
 import { criarPlanos } from '../sinais/planos';
@@ -47,6 +51,9 @@ export interface Mundo extends Camada {
   readonly efeitos: Efeitos;
   /** As texturas que o estado pinta no chao: rua, rocado e terreiro numa, a altura na outra. Para teste e diagnostico. */
   chaoPintado(): readonly DataTexture[];
+  readonly projeteis: CamadaDeProjeteis;
+  /** O perfil da imagem: so mexe no enfeite. */
+  enfeitar(e: Enfeite): void;
   /** Forca o clima do desenho (0 seca, 1 inverno); `null` volta a seguir a estacao. So para prancha e diagnostico. */
   fixarClima(peso: number | null): void;
 }
@@ -78,6 +85,7 @@ export function criarMundo(cena: Scene, acervo: Acervo): Mundo {
   const planos = criarPlanos(cena, ambiente, fracao);
   const placas = criarPlacas(cena, ambiente, fracao, acervo, alturas, predios, gente);
   const efeitos = criarEfeitos(cena, ambiente, acervo, alturas, predios, gente);
+  const projeteis = criarProjeteis(cena, ambiente, fracao, acervo, alturas);
   const passaros = criarPassaros(cena, ambiente);
   const chuva = criarChuva(cena, ambiente);
   let clima: number | null = null;
@@ -88,7 +96,8 @@ export function criarMundo(cena: Scene, acervo: Acervo): Mundo {
   /** O chao mudou nestas celulas: o canteiro de cada uma nasce de novo. */
   const revolver = (celulas: ReadonlySet<string>): void => { for (const c of celulas) { const [x, z] = c.split(',').map(Number) as [number, number]; vegetacao.refazer(x, z); } };
   return {
-    ambiente, alturas, predios, estoque, gente, sinais, planos, placas, efeitos,
+    ambiente, alturas, predios, estoque, gente, sinais, planos, placas, efeitos, projeteis,
+    enfeitar(e) { passaros.ligar(e.passaros); efeitos.poeiraDePasso = e.poeiraDePasso; vegetacao.ralear(e.capim); luz.sombra(true, e.sombra); },
     fixarClima(p) { clima = p; },
     chaoPintado: () => [solo.textura, alturas.textura],
     sincronizar(antes, agora, visao) {
@@ -96,13 +105,15 @@ export function criarMundo(cena: Scene, acervo: Acervo): Mundo {
       peso = pesoDoInverno(faseNoTick(agora.tick));
       chove = chuvaNoTick(agora.tick, peso);
       molhado = molhadoNoTick(agora.tick, peso);
+      const golpes = antes === null ? [] : golpesAVista(lerGolpes(antes, agora), visao);
       vegetacao.sincronizar(agora, visao);
       predios.sincronizar(agora, visao);
-      gente.sincronizar(antes, agora, visao);
-      sinais.sincronizar(agora, visao);
+      gente.sincronizar(antes, agora, visao, golpes);
+      sinais.sincronizar(agora, visao, golpes);
       planos.sincronizar(agora, visao);
-      placas.sincronizar(agora, visao.lado);
-      efeitos.sincronizar(antes, agora, visao);
+      placas.sincronizar(agora, visao.lado, golpes);
+      efeitos.sincronizar(antes, agora, visao, golpes);
+      projeteis.sincronizar(agora, golpes, visao);
       if (visao.estradas !== ruas) { ruas = visao.estradas; revolver(solo.ruas(visao.estradas)); }
       revolver(solo.rocados(vegetacao.rocado));
       const cavados = solo.terreiros(predios.prontos, predios.obras);
@@ -139,7 +150,7 @@ export function criarMundo(cena: Scene, acervo: Acervo): Mundo {
       chuva.enquadrar(q.vista);
     },
     // o relogio do jogo volta ao zero com a partida: a particula conta a idade por ele
-    reiniciar() { ambiente.uTempo.value = 0; nevoa.reiniciar(); vegetacao.reiniciar(); predios.reiniciar(); estoque.reiniciar(); gente.reiniciar(); sinais.reiniciar(); planos.reiniciar(); placas.reiniciar(); efeitos.reiniciar(); ruas = null; },
-    descartar() { for (const x of [luz, terreno, agua, vegetacao, predios, estoque, casas, gente, contato, sinais, planos, placas, efeitos, passaros, chuva, solo, alturas, nevoa]) x.descartar(); },
+    reiniciar() { ambiente.uTempo.value = 0; nevoa.reiniciar(); vegetacao.reiniciar(); predios.reiniciar(); estoque.reiniciar(); gente.reiniciar(); sinais.reiniciar(); planos.reiniciar(); placas.reiniciar(); efeitos.reiniciar(); projeteis.reiniciar(); ruas = null; },
+    descartar() { for (const x of [luz, terreno, agua, vegetacao, predios, estoque, casas, gente, contato, sinais, planos, placas, efeitos, projeteis, passaros, chuva, solo, alturas, nevoa]) x.descartar(); },
   };
 }

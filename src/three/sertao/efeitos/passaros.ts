@@ -57,7 +57,7 @@ function malhaDoUrubu(): BufferGeometry {
   return g;
 }
 
-export interface Passaros { enquadrar(v: Vista): void; readonly quantos: number; descartar(): void }
+export interface Passaros { enquadrar(v: Vista): void; ligar(sim: boolean): void; readonly quantos: number; descartar(): void }
 
 export function criarPassaros(cena: Scene, a: Ambiente): Passaros {
   const material = new ShaderMaterial({ uniforms: { ...a }, vertexShader: VERTICE, fragmentShader: FRAGMENTO, transparent: true, depthWrite: false, side: 2 });
@@ -65,8 +65,11 @@ export function criarPassaros(cena: Scene, a: Ambiente): Passaros {
   const lote = new Lote(cena, malha, material, null, { iRoda: 4, iJeito: 2 }, TETO);
   lote.malha.renderOrder = 6;
   let ultima = '';
+  let ligados = true;
   return {
+    ligar(sim) { if (sim === ligados) return; ligados = sim; ultima = ''; if (!sim) { lote.limpar(); lote.enviar(); } },
     enquadrar(v) {
+      if (!ligados) return;
       const r = retanguloVisto(v);
       const x0 = Math.floor((r.x0 - 4) / QUADRO); const x1 = Math.floor((r.x1 + 4) / QUADRO);
       const z0 = Math.floor((r.z0 - 4) / QUADRO); const z1 = Math.floor((r.z1 + 8) / QUADRO);

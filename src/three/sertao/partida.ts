@@ -78,8 +78,10 @@ import type { Acervo } from './acervo';
 import { ligarDiagnostico } from './diagnostico';
 import { iconeDaMercadoria, iconeDoPredio, retratosDaTropa } from './interface/icones';
 import { montarPalco } from './palco';
+import type { Palco } from './palco';
 import { criarPedidos } from './sinais/previa';
-import { fileiraDaMira, reciboDoComando } from './sinais/recibo';
+import { alvoDosComandos, fileiraDaMira, reciboDoComando } from './sinais/recibo';
+import type { PerfilVivo } from './nucleo/perfil';
 import { criarVisaoLocal } from './ponte/visao-local';
 import { montarSom } from './som';
 
@@ -100,6 +102,8 @@ export interface OpcoesDaPartida {
   readonly ajuda?: Ajuda | null;
   readonly carregamento?: TelaDeCarregamento | null;
   readonly preferenciasDeSom?: PreferenciasVivas | null;
+  /** A qualidade da imagem que o jogador escolheu; sem ela, o perfil alto. */
+  readonly perfil?: PerfilVivo;
   readonly opcoesDeSom?: OpcoesDeSom | null;
   readonly guiada?: boolean;
   readonly dicas?: DicasVivas | null;
@@ -276,14 +280,22 @@ export function iniciarPartida(o: OpcoesDaPartida): void {
   const navegacao = ligarNavegacao(window, configDoMapa.camera);
   const pai = document.getElementById('jogo');
   if (pai === null) throw new Error('sertao: a pagina nao tem #jogo');
-  const palco = montarPalco({
+  const palco: Palco = montarPalco({
     acervo: o.acervo,
     pai, entrada, navegacao, laco, visao, ferramenta,
     tropa: () => selecaoMilitar.ids, predioAberto: () => selecao.predio,
     fileira: () => fileiraDaMira(visao.conhecido.ler(sessao.estado), soldadosDoJogador(selecaoMilitar.ids), entrada.mira(), painelGrupo.colunas(), gameData),
+    mirar(tile, ponto) {
+      const tropa = soldadosDoJogador(selecaoMilitar.ids);
+      const sobre = palco.unidadesNoPonto(ponto);
+      // com o Converter armado, o clique esquerdo so converte
+      if (painelGrupo.mirandoConversao()) return alvoDosComandos(ordemDeConversao(sessao.estado, gameData, ladoLocal, tropa, sobre));
+      return alvoDosComandos(ordemDoBotaoDireito(sessao.estado, gameData, ladoLocal, tropa, tile, sobre).comandos);
+    },
     // em rede a tela abre na vila deste lado; no solo, onde o mapa manda
     centro: centroDaVila(sessao.estado, gameData, ladoLocal),
   });
+  if (o.perfil !== undefined) o.perfil.ouvir((e) => { palco.usarPerfil(e); });
   o.carregamento?.atualizar(1);
 
   const minimapa = montarMinimapa({

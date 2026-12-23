@@ -29,6 +29,8 @@ export function montarOpcoesDeSom(
   inicial: PreferenciasDeSom, aoMudar: (p: PreferenciasDeSom) => void, dicas: ChaveDasDicas | null = null,
   /** I-TELA-TRILHA-SONORA — a preferencia de agora: o player da trilha tambem a muda, e a caixa a rele ao abrir. */
   atual: (() => PreferenciasDeSom) | null = null,
+  /** K-TELA-PERFIL-ALTO-E-LEVE — as linhas que so uma das paginas tem, antes do Fechar. */
+  linhasDaPagina: readonly HTMLElement[] = [],
 ): OpcoesDeSom {
   let prefs = inicial;
   const entradas: HTMLInputElement[] = [];
@@ -97,6 +99,8 @@ export function montarOpcoesDeSom(
     linhaDasDicas.append(chave, nomeDasDicas);
     raiz.append(linhaDasDicas);
   }
+
+  raiz.append(...linhasDaPagina);
 
   const fechar = document.createElement('button');
   fechar.type = 'button';

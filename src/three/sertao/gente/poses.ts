@@ -11,6 +11,8 @@ export interface Clipe {
   readonly laco: boolean;
   /** O instante, de 0 a 1, em que o golpe pega ou o tiro sai. */
   readonly golpe?: number;
+  /** Quantos golpes ha numa volta, separados por igual a partir de `golpe`; um, se nao diz. */
+  readonly golpes?: number;
   /** Celulas andadas numa volta do clipe, para o pe nao escorregar. */
   readonly passada?: number;
 }

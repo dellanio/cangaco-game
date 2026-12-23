@@ -33,6 +33,15 @@ export function reciboDoComando(estado: GameState, visao: VisaoLocal, c: Command
   }
 }
 
+/** Quem estes comandos atacam ou convertem: o que a mira mostra antes do clique e exatamente o que o clique mandaria. */
+export function alvoDosComandos(comandos: readonly Command[]): string | null {
+  for (const c of comandos) {
+    if (c.type === 'AttackUnit' || c.type === 'ConvertUnit') return c.alvo;
+    if (c.type === 'AttackBuilding') return c.predio;
+  }
+  return null;
+}
+
 /** Duas ordens do mesmo gesto (dois bandos parando) sao um sinal so. */
 export function somarRecibo(antes: Recibo | null, novo: SemHora, agoraMs: number): Recibo {
   if (antes === null || antes.desdeMs !== agoraMs || antes.tipo !== novo.tipo) return { ...novo, desdeMs: agoraMs };
