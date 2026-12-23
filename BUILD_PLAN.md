@@ -11624,6 +11624,7 @@ caiu: o obreiro repunha a vida perdida sem gastar material. No KaM o esforço da
 6. **Sigilo.** Peça em célula que o lado local não descobriu não é desenhada.
 7. **Custo.** As peças entram no lote das casas: nenhuma chamada de desenho a mais. Só as da janela são enviadas, e o quadro mais denso da cidade fica no orçamento do §6.
 8. Uma captura por fase, na abertura e no lugar da decisão, com o que se reconhece escrito na crítica.
+9. **O mapa não acaba num corte reto.** Na última célula, o chão e a água desbotam até o papel escuro do fundo. Gente, casa, planta na mão e marcas continuam inteiras ali.
 
 #### K-TELA-ROTEIRO-DA-CAMPANHA — abertura, falas, objetivos, motivo da derrota e desfecho
 **Aceite (escrito antes do código):**
