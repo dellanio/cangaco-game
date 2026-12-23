@@ -75,27 +75,24 @@ describe('K-PRODUCAO-CICLO-VISIVEL', () => {
     expect(placaEm(step(so({ leather_armor: 2, wooden_shield: 0 }), []))).toBe('falta:leather');
   });
 
-  it('casa com insumo anda, solta fumaca e gira; parada, nem uma coisa nem outra', () => {
-    for (const [tipo, receita] of RECEITAS) {
-      if (receita.colheita !== null) continue;
-      const t = abrirTela(0, lugar.gx, lugar.gy);
-      let s = step(casa(tipo), []);
-      t.passo(s); t.quadro();
-      const v = t.mundo.predios.naTela.get('casa')!;
-      expect(v.anda, `${tipo} trabalhando`).toBe(true);
-      const antes = { giro: v.giro, nascidas: t.mundo.efeitos.particulas.nascidas };
-      for (let i = 0; i < 20; i += 1) { s = step(s, []); t.passo(s); t.quadro(); }
-      expect(v.giro, tipo).not.toBe(antes.giro);
-      const temChamine = t.mundo.efeitos.particulas.nascidas > antes.nascidas;
-      for (const parada of [mudar(s, { pausado: true }), mudar(s, { ocupante: null })]) {
-        t.passo(parada); t.quadro();
-        const ali = { giro: v.giro, nascidas: t.mundo.efeitos.particulas.nascidas };
-        for (let i = 0; i < 10; i += 1) t.quadro();
-        expect(v.anda, `${tipo} parada`).toBe(false);
-        expect({ giro: v.giro, nascidas: t.mundo.efeitos.particulas.nascidas }, `${tipo} parada`).toEqual(ali);
-      }
-      if (['bakery', 'metallurgists', 'iron_smithy', 'weapon_smithy', 'armor_smithy'].includes(tipo)) expect(temChamine, `${tipo} sem fumaca`).toBe(true);
+  it.each([...RECEITAS].filter(([, r]) => r.colheita === null).map(([tipo]) => tipo))('%s: com insumo anda, solta fumaca e gira; parada, nem uma coisa nem outra', (tipo) => {
+    const t = abrirTela(0, lugar.gx, lugar.gy);
+    let s = step(casa(tipo), []);
+    t.passo(s); t.quadro();
+    const v = t.mundo.predios.naTela.get('casa')!;
+    expect(v.anda, 'trabalhando').toBe(true);
+    const antes = { giro: v.giro, nascidas: t.mundo.efeitos.particulas.nascidas };
+    for (let i = 0; i < 20; i += 1) { s = step(s, []); t.passo(s); t.quadro(); }
+    expect(v.giro).not.toBe(antes.giro);
+    const temChamine = t.mundo.efeitos.particulas.nascidas > antes.nascidas;
+    for (const parada of [mudar(s, { pausado: true }), mudar(s, { ocupante: null })]) {
+      t.passo(parada); t.quadro();
+      const ali = { giro: v.giro, nascidas: t.mundo.efeitos.particulas.nascidas };
+      for (let i = 0; i < 10; i += 1) t.quadro();
+      expect(v.anda, 'parada').toBe(false);
+      expect({ giro: v.giro, nascidas: t.mundo.efeitos.particulas.nascidas }, 'parada').toEqual(ali);
     }
+    if (['bakery', 'metallurgists', 'iron_smithy', 'weapon_smithy', 'armor_smithy'].includes(tipo)) expect(temChamine, 'sem fumaca').toBe(true);
   });
 
   it('a moenda so gira com a cana em casa: no descanso e no canavial ela para', () => {
