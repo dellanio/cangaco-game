@@ -89,12 +89,18 @@ async function jogar(escolha: EscolhaDaPartida, ajuda: Ajuda | null): Promise<vo
   // I-TELA-MENU-DA-CAMPANHA: a partida de campanha (nova ou carregada) troca o mapa da pagina ANTES
   // do `main.ts`, para o render e a UI ja nascerem lendo o da fase
   if (estado.fase !== undefined) usarDadosDaFase(estado.fase.id, dadosDaFase(estado.fase.id));
+  // a volta a Pianco, depois da fase 10: o mapa da fase 1 com a vila de pe
+  const desfecho = busca.has('desfecho') ? await import('./desfecho') : null;
+  if (desfecho !== null) {
+    usarDadosDaFase(desfecho.FASE_DO_DESFECHO, dadosDaFase(desfecho.FASE_DO_DESFECHO));
+    estado = desfecho.criarDesfecho(gameData);
+  }
   // E-ENTREGA-BUILD: a tela de carregamento nasce antes de o `main.ts` (e o Phaser) chegar
   const carregamento = montarCarregamento();
   const [modulo, acervo] = await Promise.all([import('./partida'), abrirAcervo()]);
   const { preferencias, opcoes, dicas, perfil } = somDaPagina();
   opcoes.fechar();
-  modulo.iniciarPartida({ acervo, estadoInicial: estado, ajuda, carregamento, preferenciasDeSom: preferencias, opcoesDeSom: opcoes, guiada: escolha.modo === 'guiada', dicas, ladoLocal: ladoDaProva, perfil });
+  modulo.iniciarPartida({ acervo, estadoInicial: estado, ajuda, carregamento, preferenciasDeSom: preferencias, opcoesDeSom: opcoes, guiada: escolha.modo === 'guiada', dicas, ladoLocal: ladoDaProva, perfil, desfecho: desfecho !== null });
 }
 
 /** J-TELA-SALA-POR-LINK — o nome do jogador, lembrado entre as visitas. */

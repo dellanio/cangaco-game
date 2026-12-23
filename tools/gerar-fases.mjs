@@ -238,10 +238,10 @@ const MARCOS = {
   5: [noTempo('primeiro-assedio', 200), noTempo('metade', 900), noTempo('falta-pouco', 1500), ferido('feira-ferida', 0, 'marketplace', 70)],
   6: [noTempo('vem-gente', 480), naArea('fundicao-a-vista', 114, 60, 16), comACasa('quartel-caiu', 'barracks')],
   7: [naArea('rota-cortada', 116, 60, 7), naFuga('vicente-se-assusta', 'preparo'), naFuga('vicente-corre', 'correndo'), naFuga('vicente-cercado', 'cercada')],
-  8: [comACasa('primeiro-engenho', 'mill'), comACasa('segundo-engenho', 'mill', 2), noTempo('dois-tercos', 1200), noTempo('quase-no-fim', 1560)],
+  8: [comACasa('primeiro-moinho', 'mill'), comACasa('segundo-moinho', 'mill', 2), noTempo('dois-tercos', 1200), noTempo('quase-no-fim', 1560)],
   9: [
     noPortao('portao-avisa', 'aviso'), noPortao('portao-abre', 'aberto'), noPortao('portao-vai-fechar', 'fechando'), noPortao('portao-fecha', 'fechado'),
-    naArea('dentro-dos-muros', 74, 64, 10), ferido('casa-grande-ferida', 1, 'schoolhouse', 80), comACasa('primeiro-mirante', 'watchtower'),
+    naArea('dentro-dos-muros', 74, 64, 10), ferido('casa-grande-ferida', 1, 'schoolhouse', 80), comACasa('primeira-torre', 'watchtower'),
   ],
   10: [
     noTempo('embarque-comeca', 20), noTempo('embarque-metade', 750), noTempo('embarque-perto', 1200), noTempo('embarque-ultimo', 1380),

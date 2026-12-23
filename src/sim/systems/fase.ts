@@ -173,6 +173,13 @@ export function motivoDaDerrota(state: GameState, dados: GameData, tick = state.
   return faseDaCampanha(f.id, dados).objetivos.derrota.find((o) => derrotaVale(state, o, f, tick, dados)) ?? null;
 }
 
+/** Quais objetivos de vitoria valem agora, na ordem do dado: a lista que a tela marca. */
+export function objetivosCumpridos(state: GameState, dados: GameData): boolean[] {
+  const f = state.fase;
+  if (f === undefined) return [];
+  return faseDaCampanha(f.id, dados).objetivos.vitoria.map((o, i) => vitoriaVale(state, o, i, f, dados));
+}
+
 /** O fim da fase no estado, no tick `tick`, ou `null` enquanto ela corre. */
 export function resultadoDaFase(state: GameState, dados: GameData, tick: number): FimDaPartida | null {
   const f = state.fase;

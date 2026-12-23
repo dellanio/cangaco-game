@@ -1,0 +1,420 @@
+{
+  "_doc": "K-TELA-ROTEIRO-DA-CAMPANHA. As falas das dez fases (pianco-campanha-10-missoes.md, encurtadas para caber na tela). So a tela le este arquivo: a sim emite o marco (data/campanha/*.json, `marcos`) e a tela procura a fala dele aqui. `quem` e um id de `personagens`. `desfecho` e a cena final, em Pianco, sob chuva.",
+  "leitura": {
+    "_doc": "Quanto uma fala fica no canto da tela, em segundos: a base e mais tanto por letra.",
+    "base_segundos": 3,
+    "porLetra_segundos": 0.05
+  },
+  "textos": {
+    "continuar": "Continuar",
+    "pular": "Pular",
+    "comecar": "Começar",
+    "fechar": "Fechar",
+    "reler": "Reler",
+    "relerTitulo": "O que já foi dito",
+    "abertura": "Abertura",
+    "fecho": "Fecho",
+    "andamento": {
+      "predios": "caíram {n} de {total} prédios",
+      "ondas": "{n} de {total} já vieram",
+      "tempo": "faltam {tempo}",
+      "captura": "prendendo: {n}%"
+    },
+    "verLugar": "Ver {lugar} no mapa",
+    "voltarAPianco": "Voltar a Piancó",
+    "fim": "Fim"
+  },
+  "personagens": {
+    "narrador": { "nome": "", "retrato": null },
+    "severino": { "nome": "Capitão Severino", "retrato": "severino" },
+    "esperanca": { "nome": "Dona Esperança", "retrato": "esperanca" },
+    "januaria": { "nome": "Januária", "retrato": "januaria" },
+    "vicente": { "nome": "Vicente Cabo Branco", "retrato": "vicente" },
+    "antonio": { "nome": "Coronel Antônio", "retrato": "antonio" }
+  },
+  "derrotas": {
+    "perder": "A vila caiu: sem Armazém e sem Casa do Coronel, não há quem reerga nada.",
+    "perderTropas": "Não sobrou ninguém armado no bando.",
+    "perderUnidade": "O homem que era para prender morreu.",
+    "proteger": "O que era para ficar de pé caiu.",
+    "prazo": "O prazo acabou antes do serviço.",
+    "fugir": "Ele escapou."
+  },
+  "fases": {
+    "fase-01-pianco": {
+      "objetivos": [
+        "Derrube o acampamento do Cabo Branco"
+      ],
+      "lugares": [
+        { "nome": "Acampamento", "gx": 82, "gy": 57 }
+      ],
+      "abertura": [
+        { "quem": "esperanca", "texto": "Tem gente de lenço azul bebendo na minha cacimba, Severino. E não pediu." },
+        { "quem": "severino", "texto": "É homem de Antônio. Meu irmão mandou tomar o que é da nossa mãe." },
+        { "quem": "narrador", "texto": "Levante a vila, treine os cabras e derrube o acampamento do Olho d'Água." }
+      ],
+      "marcos": {
+        "gente-vindo": [
+          { "quem": "severino", "texto": "Poeira no nascente. São poucos, mas vêm. Junta os cabras perto do armazém." }
+        ],
+        "primeira-vencida": [
+          { "quem": "severino", "texto": "Esses não voltam. Mas quem mandou tem mais." }
+        ],
+        "acampamento-a-vista": [
+          { "quem": "severino", "texto": "Olha o acampamento. Primeiro a guarda, depois as casas." }
+        ],
+        "ultima-vencida": [
+          { "quem": "esperanca", "texto": "Aqui fora acabou a gente deles. Agora vá buscar minha água." }
+        ],
+        "quartel-caiu": [
+          { "quem": "severino", "texto": "O quartel deles caiu. Daí não sai mais ninguém armado." }
+        ]
+      },
+      "fecho": [
+        { "quem": "narrador", "texto": "Nos bolsos dos mortos, ordens escritas. Vieram de Patos." },
+        { "quem": "severino", "texto": "Se o vento vem do nascente, é pro nascente que nós vamos." }
+      ],
+      "derrota": {}
+    },
+    "fase-02-patos": {
+      "objetivos": [
+        "Derrube o entreposto"
+      ],
+      "prazo": "Anoitece em {tempo}",
+      "lugares": [
+        { "nome": "Entreposto", "gx": 89, "gy": 92 }
+      ],
+      "abertura": [
+        { "quem": "narrador", "texto": "Atrás dos que fugiram, o bando acha em Patos um entreposto do Cabo Branco, e um emissário." },
+        { "quem": "narrador", "texto": "A proposta: Januária casa com Vicente, a cacimba vira dote, e ninguém mais morre." },
+        { "quem": "esperanca", "texto": "Dote de terra minha, quem dá sou eu. E eu não dei." },
+        { "quem": "severino", "texto": "O entreposto cai antes de anoitecer. Mas esse povo todo precisa comer primeiro." }
+      ],
+      "marcos": {
+        "proposta": [
+          { "quem": "januaria", "texto": "E se eu disser que sim, tio? Quantos deixam de morrer?" },
+          { "quem": "severino", "texto": "Nenhum, Januária. Quem toma água não para no dote." }
+        ],
+        "entreposto-a-vista": [
+          { "quem": "severino", "texto": "É ali. Derruba tudo que tiver lenço azul na porta." }
+        ],
+        "entardece": [
+          { "quem": "severino", "texto": "O sol já virou. O entreposto tem de cair antes do escuro." }
+        ],
+        "quase-noite": [
+          { "quem": "severino", "texto": "Está escurecendo. Quem puder andar, marcha agora." }
+        ],
+        "quartel-caiu": [
+          { "quem": "severino", "texto": "O quartel deles caiu. Falta o resto do entreposto." }
+        ]
+      },
+      "fecho": [
+        { "quem": "narrador", "texto": "O entreposto cai. Januária já partiu para o litoral, de livre vontade, antes que alguém pudesse impedir." },
+        { "quem": "narrador", "texto": "Dona Esperança não diz uma palavra. O bando decide que a moça se vendeu." }
+      ],
+      "derrota": {
+        "prazo": "Anoiteceu com o entreposto de pé."
+      }
+    },
+    "fase-03-soledade": {
+      "objetivos": [
+        "Derrube os dois postos do estreito"
+      ],
+      "lugares": [
+        { "nome": "Primeiro posto", "gx": 59, "gy": 58 },
+        { "nome": "Segundo posto", "gx": 71, "gy": 68 }
+      ],
+      "abertura": [
+        { "quem": "severino", "texto": "Soledade é passagem obrigatória, e Antônio pagou os coronéis para fechar a estrada." },
+        { "quem": "esperanca", "texto": "Cavalo é bicho de rico, meu filho. Não corra atrás dele: espere." },
+        { "quem": "narrador", "texto": "Abra a estrada: derrube os dois postos que guardam o estreito." }
+      ],
+      "marcos": {
+        "poeira-na-serra": [
+          { "quem": "severino", "texto": "Cavalo na serra, e são três! Tropa perto de quem carrega saca." }
+        ],
+        "vaqueiros-vencidos": [
+          { "quem": "severino", "texto": "Cavalo também cai. Guardem isso." }
+        ],
+        "posto-a-vista": [
+          { "quem": "severino", "texto": "O primeiro posto está logo ali. Cuidado com a torre." }
+        ],
+        "primeiro-posto": [
+          { "quem": "severino", "texto": "Um quartel a menos. Falta o outro posto." }
+        ]
+      },
+      "fecho": [
+        { "quem": "narrador", "texto": "Um vaqueiro ferido, antes de morrer: “O moço Vicente mandou dizer que a moça tá bem.”" }
+      ],
+      "derrota": {}
+    },
+    "fase-04-boqueirao": {
+      "objetivos": [
+        "Aguente as seis investidas"
+      ],
+      "lugares": [
+        { "nome": "Açude", "gx": 64, "gy": 66 }
+      ],
+      "abertura": [
+        { "quem": "narrador", "texto": "O açude de Boqueirão é o segundo maior da região, e o Cabo Branco quer os dois." },
+        { "quem": "esperanca", "texto": "Quem segura a água segura a terra. Não solte esse açude." },
+        { "quem": "severino", "texto": "São seis investidas até o fim do dia, e ninguém vem ajudar. O peixe segura a fome." }
+      ],
+      "marcos": {
+        "primeira-chega": [
+          { "quem": "severino", "texto": "Vêm pelo sul, pela entrada larga. Todo mundo no lugar." }
+        ],
+        "metade": [
+          { "quem": "severino", "texto": "Três já foram. Faltam três." }
+        ],
+        "ultima-chega": [
+          { "quem": "severino", "texto": "É a última, e é a maior. Depois dela, a água é nossa." }
+        ],
+        "acude-ferido": [
+          { "quem": "severino", "texto": "Estão quebrando o açude! Corre todo mundo para a parede!" }
+        ]
+      },
+      "fecho": [
+        { "quem": "narrador", "texto": "Entre os prisioneiros, um rapaz de Piancó que trocou de lenço por comida." },
+        { "quem": "narrador", "texto": "Severino o solta. O bando não gosta." }
+      ],
+      "derrota": {
+        "proteger": "O açude caiu, e com ele a água."
+      }
+    },
+    "fase-05-campina-grande": {
+      "objetivos": [
+        "Segure a feira de pé"
+      ],
+      "lugares": [
+        { "nome": "Feira", "gx": 64, "gy": 64 }
+      ],
+      "abertura": [
+        { "quem": "narrador", "texto": "Campina Grande não pertence a ninguém. Quem controla a feira controla o que passa entre o sertão e o mar." },
+        { "quem": "severino", "texto": "Não viemos tomar a cidade. Viemos fazer a feira amanhecer de pé." },
+        { "quem": "narrador", "texto": "Segure a feira até o fim do prazo. Faça duas ruas para cada coisa: eles cortam uma." }
+      ],
+      "marcos": {
+        "primeiro-assedio": [
+          { "quem": "severino", "texto": "Vêm em bando pequeno, do norte e do nascente. Não larguem os carregadores." }
+        ],
+        "metade": [
+          { "quem": "severino", "texto": "Metade do prazo, e a feira vendendo." }
+        ],
+        "falta-pouco": [
+          { "quem": "severino", "texto": "Falta pouco. Ninguém sai do lugar agora." }
+        ],
+        "feira-ferida": [
+          { "quem": "severino", "texto": "Estão batendo na feira! Acode, que sem ela não tem mais nada!" }
+        ]
+      },
+      "fecho": [
+        { "quem": "narrador", "texto": "Um mascate conta que viu a moça de Piancó na casa grande do Coronel, de vestido, mandando em gente." },
+        { "quem": "narrador", "texto": "O bando cospe no chão." }
+      ],
+      "derrota": {
+        "proteger": "A feira caiu, e Campina Grande mudou de dono."
+      }
+    },
+    "fase-06-areia": {
+      "objetivos": [
+        "Derrube a fundição"
+      ],
+      "lugares": [
+        { "nome": "Fundição", "gx": 115, "gy": 54 }
+      ],
+      "abertura": [
+        { "quem": "narrador", "texto": "Areia é outro mundo: chove, tem verde, tem cana. E tem a primeira fábrica que o bando vê na vida." },
+        { "quem": "severino", "texto": "Eles têm gibão reforçado e bacamarte. Nós temos mais gente, a ladeira e a investida." },
+        { "quem": "esperanca", "texto": "O papel da terra está bem guardado. Volte inteiro, Severino." }
+      ],
+      "marcos": {
+        "vem-gente": [
+          { "quem": "severino", "texto": "Lá vêm eles. Não aceitem luta parada na frente do bacamarte." }
+        ],
+        "fundicao-a-vista": [
+          { "quem": "severino", "texto": "A fumaça é da fundição. É ela que tem de cair, o resto pode ficar." }
+        ],
+        "quartel-caiu": [
+          { "quem": "severino", "texto": "Um quartel deles caiu. Agora a fundição está sozinha." }
+        ]
+      },
+      "fecho": [
+        { "quem": "narrador", "texto": "Chega a notícia: Dona Esperança morreu em Piancó, dormindo. Não disse onde estava o título." },
+        { "quem": "narrador", "texto": "Sem o papel, a terra é de quem tomar. E Severino percebe que virou o que está caçando." }
+      ],
+      "derrota": {}
+    },
+    "fase-07-itabaiana": {
+      "objetivos": [
+        "Prenda Vicente vivo"
+      ],
+      "lugares": [
+        { "nome": "Posto de Vicente", "gx": 88, "gy": 62 },
+        { "nome": "Corredor do leste", "gx": 112, "gy": 60 }
+      ],
+      "abertura": [
+        { "quem": "severino", "texto": "Todo posto que achamos está de depósito vazio e guarda trocada tarde. Alguém anda passando informação." },
+        { "quem": "vicente", "texto": "Se o Moita Seca aparecer na porta, eu saio pelo leste. Comandante preso não serve a ninguém." },
+        { "quem": "narrador", "texto": "Prenda Vicente vivo. Feche o corredor do leste com um grupo antes de bater na porta da frente." }
+      ],
+      "marcos": {
+        "rota-cortada": [
+          { "quem": "severino", "texto": "O corredor do leste é nosso. Agora pode bater na porta da frente." }
+        ],
+        "vicente-se-assusta": [
+          { "quem": "vicente", "texto": "É o Moita Seca! Selem meu cavalo, depressa!" }
+        ],
+        "vicente-corre": [
+          { "quem": "severino", "texto": "Vicente montou! Está saindo pelo leste!" }
+        ],
+        "vicente-cercado": [
+          { "quem": "severino", "texto": "Parou. Cheguem perto e afastem a guarda: eu quero ele vivo." }
+        ]
+      },
+      "fecho": [
+        { "quem": "vicente", "texto": "Foi ela. Sempre foi ela." },
+        { "quem": "narrador", "texto": "Januária casou para chegar perto do papel do porto. Esvazia depósito, atrasa guarda e escreve cartas que ninguém soube ler." },
+        { "quem": "narrador", "texto": "Ela não se vendeu. Ela se infiltrou, e ninguém do lado dela sabia." }
+      ],
+      "derrota": {
+        "fugir": "Vicente escapou pelo corredor do leste. Feche a saída antes de atacar pela frente.",
+        "perderUnidade": "Vicente morreu. Era para prender vivo."
+      }
+    },
+    "fase-08-santa-rita": {
+      "objetivos": [
+        "Derrube os dois moinhos, o armazém e a cocheira"
+      ],
+      "prazo": "O reforço chega em {tempo}",
+      "lugares": [
+        { "nome": "Moinho do norte", "gx": 145, "gy": 32 },
+        { "nome": "Moinho do sul", "gx": 91, "gy": 131 },
+        { "nome": "Armazém", "gx": 163, "gy": 116 },
+        { "nome": "Cocheira", "gx": 38, "gy": 137 }
+      ],
+      "abertura": [
+        { "quem": "januaria", "texto": "Tio, tudo que eles comem, vestem e atiram sai de Santa Rita. Vão agora, que a guarda está espalhada." },
+        { "quem": "severino", "texto": "São quatro alvos, um longe do outro. Só cavalo chega a tempo, e cavalo morre na aguilhada." },
+        { "quem": "narrador", "texto": "Destrua os dois moinhos, o armazém e a cocheira antes que venha reforço do porto." }
+      ],
+      "marcos": {
+        "primeiro-moinho": [
+          { "quem": "severino", "texto": "Um moinho parou. Não esperem a fumaça baixar: ao próximo." }
+        ],
+        "segundo-moinho": [
+          { "quem": "severino", "texto": "Acabou o fubá deles. Agora o armazém e a cocheira." }
+        ],
+        "dois-tercos": [
+          { "quem": "januaria", "texto": "O reforço já saiu do porto, tio. O tempo está acabando." }
+        ],
+        "quase-no-fim": [
+          { "quem": "januaria", "texto": "Estão chegando na ponte. É agora." }
+        ]
+      },
+      "fecho": [
+        { "quem": "narrador", "texto": "Com o abastecimento cortado, o Cabo Branco recolhe tudo para a capital. A guerra tem endereço." }
+      ],
+      "derrota": {
+        "prazo": "O reforço do porto chegou antes de o abastecimento cair."
+      }
+    },
+    "fase-09-joao-pessoa": {
+      "objetivos": [
+        "Acabe com a tropa da capital",
+        "Derrube as quatro torres"
+      ],
+      "proteger": "Não derrube a Casa do Coronel",
+      "lugares": [
+        { "nome": "Portão do poente", "gx": 56, "gy": 64 },
+        { "nome": "Casa do Coronel", "gx": 85, "gy": 62 }
+      ],
+      "abertura": [
+        { "quem": "januaria", "texto": "Consigo abrir uma porta, tio. Uma só, a do poente, e por pouco tempo." },
+        { "quem": "severino", "texto": "A casa grande fica de pé. É lá que está o cofre com os papéis da terra." },
+        { "quem": "narrador", "texto": "Espere no portão do poente. Acabe com a tropa e as torres, e não toque na Casa do Coronel." }
+      ],
+      "marcos": {
+        "portao-avisa": [
+          { "quem": "januaria", "texto": "Estou no portão do poente. Chega perto, que eu já abro." }
+        ],
+        "portao-abre": [
+          { "quem": "januaria", "texto": "Abriu! Entra todo mundo, que não demora a fechar!" }
+        ],
+        "portao-vai-fechar": [
+          { "quem": "januaria", "texto": "Eles me viram, tio. O portão vai fechar!" }
+        ],
+        "portao-fecha": [
+          { "quem": "severino", "texto": "Fechou. Quem ficou de fora entra pela passagem estreita do norte." }
+        ],
+        "dentro-dos-muros": [
+          { "quem": "severino", "texto": "Estamos dentro. Rua estreita é ruim de tiro: facão na frente." }
+        ],
+        "casa-grande-ferida": [
+          { "quem": "januaria", "texto": "A casa grande não, tio! Os papéis estão lá dentro!" }
+        ],
+        "primeira-torre": [
+          { "quem": "severino", "texto": "Uma torre a menos. Elas matam de uma pedrada só: chega junto e derruba." }
+        ]
+      },
+      "fecho": [
+        { "quem": "narrador", "texto": "O cofre está aberto e vazio. Januária esteve lá primeiro." }
+      ],
+      "derrota": {
+        "proteger": "A casa grande caiu com o cofre e os papéis da terra."
+      }
+    },
+    "fase-10-cabedelo": {
+      "objetivos": [
+        "Tome o forte",
+        "Tome o ancoradouro"
+      ],
+      "prazo": "O navio larga em {tempo}",
+      "lugares": [
+        { "nome": "Forte", "gx": 105, "gy": 51 },
+        { "nome": "Ancoradouro", "gx": 97, "gy": 86 }
+      ],
+      "abertura": [
+        { "quem": "narrador", "texto": "O forte na barra, o mar atrás, e Antônio embarcando o que resta. É o fim do leste." },
+        { "quem": "antonio", "texto": "Carreguem o que couber. Quando a maré virar, o navio larga." },
+        { "quem": "severino", "texto": "O forte pela terra e o ancoradouro pela areia, e gente que não dá para os dois. Escolham bem." }
+      ],
+      "marcos": {
+        "embarque-comeca": [
+          { "quem": "antonio", "texto": "Primeiro as sacas, depois os papéis. Andem!" }
+        ],
+        "embarque-metade": [
+          { "quem": "antonio", "texto": "Metade da carga já está no porão." }
+        ],
+        "embarque-perto": [
+          { "quem": "severino", "texto": "O navio está quase cheio. Não dá mais para esperar." }
+        ],
+        "embarque-ultimo": [
+          { "quem": "antonio", "texto": "Soltem os cabos! Vamos com o que tem!" }
+        ],
+        "forte-a-vista": [
+          { "quem": "severino", "texto": "Olha o forte. Torre dos dois lados e o quartel no meio." }
+        ],
+        "ancoradouro-caiu": [
+          { "quem": "severino", "texto": "O ancoradouro é nosso. Agora só embarca quem sair do forte." }
+        ],
+        "quartel-do-forte-caiu": [
+          { "quem": "severino", "texto": "O quartel do forte caiu. Agora as torres." }
+        ]
+      },
+      "fecho": [
+        { "quem": "narrador", "texto": "Januária espera no cais, com o título da Fazenda Olho d'Água na mão. Achou o papel antes de partir, e guardou." },
+        { "quem": "januaria", "texto": "A cacimba é sua desde o começo, tio. Tudo isso aqui foi o quê?" },
+        { "quem": "narrador", "texto": "Antônio está velho no convés, e não vale uma bala." }
+      ],
+      "derrota": {
+        "prazo": "O navio partiu antes de o forte e o ancoradouro caírem."
+      }
+    }
+  },
+  "desfecho": [
+    { "quem": "narrador", "texto": "O bando volta para o sertão. Chove em Piancó, e a cacimba está cheia." },
+    { "quem": "narrador", "texto": "Nenhum dos vinte que saíram de lá reconhece o capitão que voltou." },
+    { "quem": "narrador", "texto": "O ferro chega com os trilhos. A água, essa, já era daqui." }
+  ]
+}

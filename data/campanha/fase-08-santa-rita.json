@@ -38,7 +38,7 @@
   "ondas": [],
   "marcos": [
     {
-      "id": "primeiro-engenho",
+      "id": "primeiro-moinho",
       "quando": {
         "tipo": "predio-caido",
         "lado": 1,
@@ -47,7 +47,7 @@
       }
     },
     {
-      "id": "segundo-engenho",
+      "id": "segundo-moinho",
       "quando": {
         "tipo": "predio-caido",
         "lado": 1,

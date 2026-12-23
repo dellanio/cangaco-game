@@ -11607,3 +11607,20 @@ caiu: o obreiro repunha a vida perdida sem gastar material. No KaM o esforço da
 5. A mesma fase com os mesmos comandos dá o mesmo hash. O mapa sai da fonte Tiled e do gerador, que continuam batendo com o disco.
 6. O jogador automático que ataca passa a cortar a rota em Itabaiana e a esperar o portão em João Pessoa. Os alvos A a E de
    `tools/jogar-campanha.js` são conferidos nas dez fases.
+
+#### K-TELA-ROTEIRO-DA-CAMPANHA — abertura, falas, objetivos, motivo da derrota e desfecho
+**Aceite (escrito antes do código):**
+1. **O roteiro é dado da tela.** `data/roteiro-da-campanha.json` tem abertura, fecho, objetivos, lugares e uma fala para cada marco das dez fases. A sim não o lê.
+   O validador recusa fala sem personagem conhecido, marco sem fala, fala de marco que a fase não tem, número de objetivos diferente do da fase,
+   lugar fora do mapa e fala com mais de 130 letras.
+2. **Abertura e fecho.** Uma fase nova abre com as falas da abertura, com o jogo parado. `Continuar` passa uma fala, `Pular` e `Esc` fecham, e só então o jogo anda. O fecho
+   aparece na vitória, antes dos botões do fim. Fase carregada de um save no meio não repete a abertura. Enquanto a caixa está aberta, tecla nem clique chegam ao mapa.
+3. **Falas no meio da partida.** O marco do passo mostra a fala no canto, com o retrato de quem fala, sem parar o jogo e sem pegar clique. Duas falas no mesmo passo entram em fila. Com o jogo
+   parado a fala não some.
+4. **Reler.** Um botão mostra a abertura e tudo o que já foi dito, na ordem em que aconteceu. A lista vem do estado, e por isso sobrevive a salvar e carregar.
+5. **Objetivos à vista.** Cada objetivo aparece com o andamento (prédios caídos, ondas, tempo que falta, captura) e marcado quando cumprido. O prazo de derrota aparece com o tempo que falta e muda de forma
+   quando aperta. Cada lugar da fase tem um botão que leva a câmera até ele. O texto não conta quantos inimigos vivos existem.
+6. **Motivo da derrota.** O fim diz por que se perdeu, em cada tipo de derrota das dez fases.
+7. **Retratos.** Severino, Dona Esperança, Januária, Vicente e Antônio têm retrato em xilogravura, próprio e registrado no manifesto. Nenhum é da arte antiga.
+8. **Desfecho.** Depois da fase 10, Januária entrega o título e faz a pergunta dela; a volta a Piancó mostra a vila no jogo, sob chuva, com as últimas falas.
+9. As páginas `/` e `/three.html` seguem jogando a campanha, com os objetivos novos em texto.
