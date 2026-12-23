@@ -10,7 +10,7 @@ import { grupoDaUnidade } from '../src/sim/grupos';
 import { createRng, nextInt } from '../src/sim/rng';
 import type { GameState, GrupoMilitar, Unidade } from '../src/sim/state';
 import { step } from '../src/sim/tick';
-import { campoAberto, campoVazio, com, OESTE, soldado, SUL } from './helpers/campo-de-batalha';
+import { campoAberto, campoVazio, com, LESTE, OESTE, soldado, SUL } from './helpers/campo-de-batalha';
 
 interface Ponto { readonly gx: number; readonly gy: number }
 const d2 = (a: Ponto, b: Ponto): number => (a.gx - b.gx) ** 2 + (a.gy - b.gy) ** 2;
@@ -135,5 +135,38 @@ describe('K-COMBATE-RECOMPOSICAO — na partida', () => {
     s = andar(sem(s, cai), 1);
     expect(ficam.map((id) => s.unidades.porId[id]?.fsm)).toEqual(ficam.map(() => 'lutando'));
     expect(ficam.map((id) => s.unidades.porId[id]?.fsmData.alvoUnidade)).toEqual(antes);
+  });
+});
+
+describe('K-COMBATE-RECOMPOSICAO — acabada a briga', () => {
+  // 24 brigas de seis contra cinco, com o ataque vindo do leste, do norte, do sudeste e do sudoeste
+  it('quem ja estava no lugar dele tambem volta a olhar para a frente da fileira', () => {
+    const base = campoVazio();
+    const canto = campoAberto(base, 30, 24);
+    const em = (dx: number, dy: number): Ponto => ({ gx: canto.gx + 4 + dx, gy: canto.gy + 5 + dy });
+    const nossos = Array.from({ length: 6 }, (_, i) => soldado(`a${i}`, 'militia', 0, em(6 + (i % 2), 0).gx, em(0, 5 + Math.floor(i / 2)).gy, LESTE));
+    const DE_ONDE = [[13, 0], [0, -5], [10, 9], [-1, 8]] as const;
+    let conferidas = 0;
+    for (let semente = 1; semente <= 24; semente += 1) {
+      const [dx, dy] = DE_ONDE[semente % 4] as readonly [number, number];
+      const deles = Array.from({ length: 5 }, (_, i) => soldado(`x${i}`, 'militia', 1, em(dx + (semente % 3) + (i % 2), 0).gx, em(0, 5 + dy + Math.floor(i / 2)).gy, OESTE));
+      let s: GameState = { ...com(base, ...nossos, ...deles), rng: { seed: semente, cursor: 0 } };
+      const vivos = (letra: string): Unidade[] => s.unidades.ordem.filter((id) => id.startsWith(letra)).map((id) => s.unidades.porId[id] as Unidade);
+      s = step(s, [{ type: 'MoveUnits', unidades: nossos.map((x) => x.id), destino: em(8, 6), direcao: LESTE, colunas: 2 }], gameData);
+      for (let i = 0; i < 40; i += 1) s = step(s, [], gameData);
+      s = step(s, [{ type: 'AttackUnit', unidades: deles.map((x) => x.id), alvo: `a${semente % 6}`, lado: 1 }], gameData);
+      const assentou = (): boolean => {
+        const [um] = vivos('a');
+        const g = um === undefined ? null : grupoDaUnidade(s, um.id);
+        return vivos('x').length === 0 && g !== null && g.arrumando === undefined && g.agressores === undefined && g.ordem === undefined && vivos('a').every((x) => x.fsm === 'ocioso');
+      };
+      for (let i = 0; i < 900 && vivos('a').length > 0 && !assentou(); i += 1) s = step(s, [], gameData);
+      if (vivos('a').length === 0) continue; // esta briga foi do outro lado
+      expect(assentou(), `briga ${String(semente)}: a tropa parou`).toBe(true);
+      const frente = grupoDaUnidade(s, (vivos('a')[0] as Unidade).id)?.direcao;
+      expect(vivos('a').map((x) => [x.id, x.direcao]), `briga ${String(semente)}`).toEqual(vivos('a').map((x) => [x.id, frente]));
+      conferidas += 1;
+    }
+    expect(conferidas).toBeGreaterThan(16);
   });
 });

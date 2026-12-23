@@ -137,9 +137,11 @@ const guarneceUmPosto = (state: GameState, g: GrupoMilitar): boolean =>
 /**
  * K-COMBATE-RECOMPOSICAO — a tropa parou: cada um esta no lugar dele? Quem ficou de fora (o caminho estava cheio de gente) vai para
  * a vaga mais perto. Com todos dentro e o lider fora do primeiro lugar, ele troca de lugar com o vizinho que esta mais perto de la, um
- * por vez. `null`: a fileira esta feita, ou acabaram as conferidas.
+ * por vez. Quem ja esta num lugar da formacao olha para a frente dela (`KM_UnitGroup.pas:1013-1021`): e o que ainda golpeava quando a
+ * briga acabou. `null`: a fileira esta feita, ou acabaram as conferidas.
  */
-function acertarFileira(state: GameState, g: GrupoMilitar, dados: GameData): GameState | null {
+function acertarFileira(recebido: GameState, g: GrupoMilitar, dados: GameData): GameState | null {
+  let state = recebido;
   const homens = homensDe(state, g);
   const [lider] = homens;
   if (g.arrumando === undefined || g.arrumando <= 0 || g.lugar === undefined || lider === undefined || guarneceUmPosto(state, g)) return null;
@@ -149,6 +151,7 @@ function acertarFileira(state: GameState, g: GrupoMilitar, dados: GameData): Gam
   const parados = homens.filter((u) => u.fsm === 'ocioso');
   const indo = homens.flatMap((u) => (u.fsm === FSM_MARCHANDO && u.fsmData.alvoTile !== undefined ? [u.fsmData.alvoTile] : []));
   const seguinte = (atual: GameState): GameState => comGrupo(atual, { ...g, arrumando: (g.arrumando as number) - 1 });
+  for (const u of parados) if (direcaoDe(u) !== g.direcao && tiles.some((t) => mesmoTile(u, t))) state = comUnidade(state, parado(u, g.direcao));
   const vagas = tiles.filter((t) => militarParadoEm(state, t, '', dados) === null && !indo.some((d) => mesmoTile(d, t)));
   const deFora = parados.filter((u) => !tiles.some((t) => mesmoTile(u, t)));
   if (vagas.length > 0 && deFora.length > 0) {
@@ -167,7 +170,7 @@ function acertarFileira(state: GameState, g: GrupoMilitar, dados: GameData): Gam
     .filter((u) => u !== lider && Math.abs(u.gx - lider.gx) <= 1 && Math.abs(u.gy - lider.gy) <= 1
       && distanciaEmTiles(u, frente) < distanciaEmTiles(lider, frente) && passoAndavel(state, noTile(lider), noTile(u), 'livre', dados))
     .reduce<Unidade | null>((a, b) => (a === null || distanciaEmTiles(b, frente) < distanciaEmTiles(a, frente) ? b : a), null);
-  if (vizinho === null) return null;
+  if (vizinho === null) return state === recebido ? null : seguinte(state);
   return seguinte(comUnidade(comUnidade(state, marchandoPara(lider, noTile(vizinho), g.direcao)), marchandoPara(vizinho, noTile(lider), g.direcao)));
 }
 

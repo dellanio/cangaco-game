@@ -3165,3 +3165,7 @@ com upstream em `origin/3d/claude-igreja`; portão de envio ligado neste reposit
   - **Verificado, percursos:** `K-ARTE-PILOTO-PERCURSOS`, código 0, com as 11 capturas abertas. Rua com custo, recusa "Tem roça no lugar", nenhum comando ao
     cancelar, padaria parada e de volta sem comandar civil, 13 da tropa numa ordem só, 27 golpes na luta.
   - **Fica para B5 e B8:** faltam ícones de 24 prédios e o desenho das abas; a caixa de dica cobre o canto de baixo do mapa, inclusive uma luta.
+  - **Defeito de regra achado ao registrar as provas, e corrigido (K-COMBATE-RECOMPOSICAO, a fileira que se refaz):** acabada a briga, quem ainda
+    golpeava naquele passo e já estava no lugar dele ficava virado para onde lutou. O percurso da tropa passou duas vezes e reprovou na
+    terceira. Sem tela, o mesmo acontecia em 66 de 366 brigas sorteadas. No KaM o homem parado no lugar se vira para a frente
+    (`src/units/KM_UnitGroup.pas:1013-1021`), e agora aqui também. Teste novo com 24 brigas, visto vermelho antes.
