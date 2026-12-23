@@ -1,0 +1,136 @@
+{
+  "camera": {
+    "pxPorCelula": 44,
+    "centro": [
+      39.5,
+      50
+    ]
+  },
+  "lado": 0,
+  "semente": 1,
+  "tick": 56,
+  "hash": "a6cdcc29549d255e",
+  "clima": "seca",
+  "resolucao": [
+    1920,
+    1080
+  ],
+  "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "semModelo": [],
+  "leitura": "cor",
+  "onde": {
+    "tree_trunk": [
+      53,
+      196
+    ],
+    "timber": [
+      97,
+      196
+    ],
+    "stone": [
+      141,
+      196
+    ],
+    "gold_ore": [
+      185,
+      196
+    ],
+    "gold": [
+      317,
+      193
+    ],
+    "coal": [
+      361,
+      191
+    ],
+    "iron_ore": [
+      405,
+      190
+    ],
+    "iron": [
+      449,
+      189
+    ],
+    "corn": [
+      581,
+      186
+    ],
+    "flour": [
+      625,
+      186
+    ],
+    "pigs": [
+      669,
+      185
+    ],
+    "skins": [
+      713,
+      185
+    ],
+    "leather": [
+      53,
+      475
+    ],
+    "horses": [
+      97,
+      474
+    ],
+    "loaves": [
+      141,
+      474
+    ],
+    "sausages": [
+      185,
+      473
+    ],
+    "wine": [
+      317,
+      471
+    ],
+    "fish": [
+      361,
+      470
+    ],
+    "hand_axe": [
+      405,
+      469
+    ],
+    "sword": [
+      449,
+      467
+    ],
+    "lance": [
+      581,
+      460
+    ],
+    "pike": [
+      625,
+      459
+    ],
+    "longbow": [
+      669,
+      457
+    ],
+    "crossbow": [
+      713,
+      456
+    ],
+    "leather_armor": [
+      53,
+      747
+    ],
+    "iron_armor": [
+      97,
+      747
+    ],
+    "wooden_shield": [
+      141,
+      746
+    ],
+    "iron_shield": [
+      185,
+      745
+    ]
+  },
+  "sha256": "4f54dfb15584f6ed147d9a13410e00138a6dd1482cddb28bb72754edc662d771"
+}

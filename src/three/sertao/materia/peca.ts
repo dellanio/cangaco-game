@@ -21,23 +21,29 @@ varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4
   if (parte > 0) {
     vec4 pivo = parte < 12 ? pivoDe(parte) : vec4(0.0);
     vec3 q = p - pivo.xyz;
-    if (parte == 9) {
+    // ANDAR em materia/familia-de-pecas.ts: 1 a 3 dao a volta num eixo, 4 e o fole, 5 a bandeira
+    int andar = int(pivo.w + 0.5);
+    float a = iEstado.z * 6.2831853; float c = cos(a); float s = sin(a);
+    if (andar == 5) {
       // a bandeira ondula do mastro para a ponta, na mesma rajada que curva o capim: sem vento ela cai, com vento ela estica
       float solta = max(0.0, q.x);
       vec3 sopro = balanco(iLugar.xyz, 1.0); float forca = clamp(length(sopro.xz) * 1.6, 0.25, 1.0);
       float volta = uTela * 5.0 - solta * 9.0 + iLugar.x;
       q.z += (sin(volta) * 0.42 * (0.45 + 0.55 * forca) + sopro.z * 0.5) * solta; q.y -= solta * mix(0.42, 0.06, forca);
       n = normalize(n + vec3(-cos(volta) * 0.55 * forca, 0.0, 0.0) * sign(n.z));
-    } else if (parte < 10) {
-      float a = iEstado.z * 6.2831853 * pivo.w; float c = cos(a); float s = sin(a);
-      q.xy = mat2(c, s, -s, c) * q.xy; n.xy = mat2(c, s, -s, c) * n.xy;
-    }
+    } else if (andar == 1) { q.xy = mat2(c, s, -s, c) * q.xy; n.xy = mat2(c, s, -s, c) * n.xy; }
+    else if (andar == 2) { q.xz = mat2(c, s, -s, c) * q.xz; n.xz = mat2(c, s, -s, c) * n.xz; }
+    else if (andar == 3) { q.yz = mat2(c, s, -s, c) * q.yz; n.yz = mat2(c, s, -s, c) * n.yz; }
+    // o fole enche e esvazia, com o fundo preso no cavalete
+    else if (andar == 4) q.y *= 0.62 + 0.38 * c;
     p = q + pivo.xyz;
   }
   bool ruina = aDados.y == 0.0;
   bool caiu = iEstado.y >= 0.98;
   // a parede que caiu vira um toco de altura irregular
-  if (caiu && !ruina) p.y = min(p.y, 0.10 + 0.26 * fract(sin(dot(floor(p.xz * 3.0), vec2(12.9898, 78.233))) * 43758.5453));
+  if (caiu && !ruina) { float toco = fract(sin(dot(floor(p.xz * 3.0), vec2(12.9898, 78.233))) * 43758.5453); p.y = min(p.y, 0.05 + 0.30 * toco * toco); }
+  // o entulho fica por cima do telhado que desabou
+  if (ruina) p.y = p.y * 1.5 + 0.04;
   float cg = cos(iLugar.w); float sg = sin(iLugar.w);
   mat3 giro = mat3(cg, 0.0, -sg, 0.0, 1.0, 0.0, sg, 0.0, cg);
   lugar = giro * p * iEstado.w + iLugar.xyz;
@@ -64,7 +70,7 @@ varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4
     rel = vec3(rel.r, rel.b, 0.78);
   }
 `,
-  varyings: 'vUvDaCamada = uv; vTom = aTom; vCamada = aDados.x; vTinta = vec4(iTinta.rgb, iLugar.y); vPano = aMarca.y; vDano = iEstado.y; vPlanta = iTinta.a;',
+  varyings: 'vUvDaCamada = uv; vTom = aTom; vCamada = aDados.x; vTinta = vec4(iTinta.rgb, iLugar.y); vPano = aMarca.y; vDano = aDados.y == 0.0 ? 0.30 : iEstado.y; vPlanta = iTinta.a;',
   clara: 'vPlanta > 2.5',
   superficie: /* glsl */`
   vec3 foto = texture(uCor, vec3(vUvDaCamada, cam)).rgb;
@@ -86,12 +92,16 @@ varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4
   cor = mix(cor, vec3(0.262, 0.165, 0.085), barra * 0.42);
   cor *= 0.90 + 0.2 * grao.g;
   float queima = smoothstep(0.95 - vDano, 1.25 - vDano, grao.b * 0.7 + grao.r * 0.3 + 0.18);
-  cor = mix(cor, cor * 0.16, queima * step(0.01, vDano));
+  // a casa que caiu e cinza e carvao, e nao um buraco preto: o entulho tem de aparecer sobre ela
+  vec3 carvao = vDano > 0.97 ? mix(cor * 0.40, vec3(0.150, 0.128, 0.108), 0.25 + 0.45 * grao.r) : cor * 0.16;
+  cor = mix(cor, carvao, queima * step(0.01, vDano));
+  // em chamas, a beira do queimado e brasa viva, que respira
+  float brasa = vDano >= 0.5 && vDano < 0.98 ? smoothstep(0.10, 0.45, queima) * (1.0 - smoothstep(0.45, 0.95, queima)) * (0.55 + 0.45 * sin(uTempo * 5.0 + grao.g * 25.0)) : 0.0;
   // a agua do telhado que olha para o sul devolve a luz direto para a camera: barro e palha ficam foscos, molhados ou nao
   bool cobertura = cam == 11.0 || cam == 12.0;
   if (cobertura) aspero = max(aspero, 0.90);
   aspero = mix(aspero, cobertura ? 0.78 : max(0.46, aspero * 0.62), uMolhado * smoothstep(0.35, 0.9, normalize((vec4(normal, 0.0) * viewMatrix).xyz).y));
   cor *= 1.0 - 0.22 * uMolhado;
 `,
-  depois: 'opaco = cobre;',
+  depois: 'opaco = cobre; saida += vec3(1.25, 0.26, 0.03) * brasa;',
 };

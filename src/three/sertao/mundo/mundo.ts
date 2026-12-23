@@ -14,6 +14,7 @@ import type { CamadaDeGente } from '../gente/camada';
 import { criarCamadaDePredios } from '../predios/camada';
 import type { CamadaDePredios } from '../predios/camada';
 import { criarEstoque } from '../predios/estoque';
+import type { Estoque } from '../predios/estoque';
 import { criarEfeitos } from '../efeitos/efeitos';
 import type { Efeitos } from '../efeitos/efeitos';
 import { chuvaNoTick, criarChuva, molhadoNoTick } from '../efeitos/chuva';
@@ -38,6 +39,7 @@ export interface Mundo extends Camada {
   readonly ambiente: Ambiente;
   readonly alturas: Alturas;
   readonly predios: CamadaDePredios;
+  readonly estoque: Estoque;
   readonly gente: CamadaDeGente;
   readonly sinais: Sinais;
   readonly planos: Planos;
@@ -68,7 +70,7 @@ export function criarMundo(cena: Scene, acervo: Acervo): Mundo {
   const casas = new FamiliaDePecas(cena, ambiente, [
     ...[...acervo.predios].map(([nome, modelo]) => ({ nome, modelo, sombra: true })),
     ...[...acervo.mercadorias].map(([nome, modelo]) => ({ nome, modelo, sombra: false })),
-  ]);
+  ], 'casas');
   const predios = criarCamadaDePredios(casas, acervo, alturas);
   const estoque = criarEstoque(casas, acervo, alturas);
   const gente = criarCamadaDeGente(cena, ambiente, acervo, fracao);
@@ -86,7 +88,7 @@ export function criarMundo(cena: Scene, acervo: Acervo): Mundo {
   /** O chao mudou nestas celulas: o canteiro de cada uma nasce de novo. */
   const revolver = (celulas: ReadonlySet<string>): void => { for (const c of celulas) { const [x, z] = c.split(',').map(Number) as [number, number]; vegetacao.refazer(x, z); } };
   return {
-    ambiente, alturas, predios, gente, sinais, planos, placas, efeitos,
+    ambiente, alturas, predios, estoque, gente, sinais, planos, placas, efeitos,
     fixarClima(p) { clima = p; },
     chaoPintado: () => [solo.textura, alturas.textura],
     sincronizar(antes, agora, visao) {
@@ -103,9 +105,9 @@ export function criarMundo(cena: Scene, acervo: Acervo): Mundo {
       efeitos.sincronizar(antes, agora, visao);
       if (visao.estradas !== ruas) { ruas = visao.estradas; revolver(solo.ruas(visao.estradas)); }
       revolver(solo.rocados(vegetacao.rocado));
-      solo.terreiros(predios.prontos, predios.obras);
-      const mexidos = alturas.aplainar([...predios.prontos, ...predios.obras]);
-      for (const l of mexidos) for (let z = l.z0 - 1; z <= l.z1; z += 1) for (let x = l.x0 - 1; x <= l.x1; x += 1) vegetacao.refazer(x, z);
+      const cavados = solo.terreiros(predios.prontos, predios.obras);
+      const mexidos = alturas.aplainar([...predios.prontos, ...predios.obras, ...predios.plantas]);
+      for (const l of [...cavados, ...mexidos]) for (let z = l.z0 - 1; z <= l.z1; z += 1) for (let x = l.x0 - 1; x <= l.x1; x += 1) vegetacao.refazer(x, z);
       estoque.sincronizar(agora, predios.naTela, mexidos.length > 0);
     },
     desenhar(q) {

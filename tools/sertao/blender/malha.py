@@ -35,6 +35,10 @@ def linear(hexa):
     return tuple(canal(int(hexa[i:i + 2], 16)) for i in (1, 3, 5))
 
 
+# onde o empeno le o ruido para leste, norte e alto
+DESVIOS = (Vector((9.3, -1.5, -7.9)), Vector((0, 0, 0)), Vector((6.3, 0.2, -2.7)))
+
+
 class Malha:
     def __init__(self, nome, nivel=0, semente=1):
         self.nome, self.nivel = nome, nivel
@@ -103,8 +107,11 @@ class Malha:
         raise ValueError(f)
 
     # ---- faces
-    def face(self, pontos, mat, tom=(1, 1, 1), normais=None, eixo_u=None, uv0=None, ini=None):
-        """Um poligono convexo, no sentido anti-horario visto de fora. `eixo_u` alinha a textura (a fibra corre no v)."""
+    def face(self, pontos, mat, tom=(1, 1, 1), normais=None, eixo_u=None, uv0=None, ini=None, pesos=None):
+        """Um poligono convexo, no sentido anti-horario visto de fora. `eixo_u` alinha a textura (a fibra corre no v).
+
+        `pesos` so serve ao corpo articulado (`gente.Corpo`); o bicho parado do lote usa a mesma peca e nao tem osso."""
+        del pesos
         ps = [self._m @ Vector(p) for p in pontos]
         n = Vector((0, 0, 0))
         for i in range(1, len(ps) - 1):
@@ -235,6 +242,9 @@ class Malha:
         """Superficie de revolucao: `perfil` e a lista (raio, altura) de baixo para cima."""
         cx, cy, cz = centro
         lados = max(5, lados if self.nivel == 0 else int(lados * 0.6)) if self.nivel < 2 else 5
+        if self.nivel == 2 and len(perfil) > 3:
+            # de longe bastam a base, o bojo e a boca
+            perfil = [perfil[0], max(perfil[1:-1], key=lambda p: p[0]), perfil[-1]]
         t = self.tom() if tom is None else tom
         a0, a1 = arco
         n = lados if a1 - a0 >= 0.999 else max(3, int(lados * (a1 - a0)))
@@ -259,13 +269,16 @@ class Malha:
 
     # ---- acabamento de tudo
     def entortar(self, quanto=0.02, passo=1.1):
-        """Casa de mao: um empeno suave e unico para o lote inteiro (sem abrir fresta). Peca movel fica reta."""
+        """Casa de mao: um empeno suave e unico para o lote inteiro (sem abrir fresta). Peca movel fica reta.
+
+        `noise.noise_vector` faria o mesmo, mas sorteia o deslocamento a cada processo: o mesmo script dava outro arquivo a cada vez."""
         if self.nivel == 2: return
         semente = Vector((self.sorte.uniform(0, 50), self.sorte.uniform(0, 50), 0))
         for f in self.faces:
             if f['parte']: continue
             for i, p in enumerate(f['p']):
-                d = noise.noise_vector(p * passo + semente)
+                q = p * passo + semente
+                d = Vector([noise.noise(q + o) for o in DESVIOS])
                 k = min(1.0, max(0.0, p.z) / 0.25)
                 f['p'][i] = p + Vector((d.x * k, d.y * k, d.z * k * 0.8)) * quanto
 
@@ -305,6 +318,17 @@ class Malha:
                         livre += 1.0 if d is None else (d / alcance) ** 1.5
                     guardado[chave] = livre / raios
                 f['ao'].append(guardado[chave])
+
+    def poupar(self):
+        """Tira do nivel de longe o que nenhuma vista mostra: a camera nao gira e o sol nao tem leste nem oeste, entao parede virada
+        para leste ou oeste fica exatamente de perfil para as duas. Em todos os niveis sai a sola deitada no chao."""
+        def sobra(f):
+            if f['parte']: return False
+            ps = f['p']
+            n = (ps[1] - ps[0]).cross(ps[2] - ps[0]).normalized()
+            if n.z < -0.99 and max(p.z for p in ps) < 0.004: return True
+            return self.nivel == 2 and abs(n.x) > 0.9995
+        self.faces = [f for f in self.faces if not sobra(f)]
 
     def triangulos(self):
         return sum(len(f['p']) - 2 for f in self.faces)

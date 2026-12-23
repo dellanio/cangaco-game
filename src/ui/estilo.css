@@ -693,6 +693,12 @@ body:not([data-corpo="opcoes"]) #opcoes { display: none; }
 #painel-predio .grade-de-aceite button.aceite .nome {
   min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
+/* com icone, duas colunas e o nome inteiro: cortado, "Couro" e "Couro cru" viravam a mesma palavra */
+#painel-predio .icone-da-mercadoria { width: 18px; height: 18px; flex: none; object-fit: contain; pointer-events: none; }
+#painel-predio .item.com-icone { display: inline-flex; align-items: center; gap: 3px; }
+#painel-predio .grade-de-aceite:has(.com-icone) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#painel-predio .grade-de-aceite button.aceite.com-icone { align-items: center; justify-content: flex-start; text-align: left; }
+#painel-predio .grade-de-aceite button.aceite.com-icone .nome { flex: 1; white-space: normal; overflow: visible; line-height: 1.05; }
 #painel-predio .grade-de-aceite button.aceite.bloqueada {
   opacity: 0.45; text-decoration: line-through; box-shadow: none;
 }

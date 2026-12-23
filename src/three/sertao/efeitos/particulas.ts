@@ -6,7 +6,7 @@ import { GLSL_AMBIENTE } from '../materia/ambiente';
 import type { Ambiente } from '../materia/ambiente';
 
 export const TETO_DO_ANEL = 4096;
-export const JEITO = { bafo: 0, poeira: 1, lasca: 2, fagulha: 3 } as const;
+export const JEITO = { bafo: 0, poeira: 1, lasca: 2, fagulha: 3, chama: 4 } as const;
 
 const VERTICE = /* glsl */`
 ${GLSL_AMBIENTE}
@@ -18,7 +18,10 @@ void main() {
   if (k < 0.0 || k >= 1.0) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); vMundo = vec3(0.0); return; }
   vec3 p = iOnde.xyz + iRumo.xyz * idade;
   float r = mix(iForma.x, iForma.y, iForma.z < 1.5 ? sqrt(k) : k);
-  if (iForma.z < 1.5) {
+  if (iForma.z > 3.5) {
+    // a lingua de fogo nasce larga e some na ponta, deitada pelo vento
+    r = iForma.x * (1.0 - 0.45 * k); p.xz += uVento * idade * 0.22;
+  } else if (iForma.z < 1.5) {
     // o bafo larga o rumo da chamine e vai com o vento, devagar
     float leve = iForma.z < 0.5 ? 1.0 : 0.35;
     p.xz += uVento * idade * idade * 0.16 * leve;
@@ -30,8 +33,8 @@ void main() {
   }
   vMundo = p;
   vec4 v = viewMatrix * vec4(p, 1.0);
-  float a = iForma.w * 6.28 + (iForma.z < 1.5 ? idade * 0.35 : idade * 9.0); float c = cos(a); float s = sin(a);
-  v.xy += mat2(c, s, -s, c) * position.xy * r * (iForma.z > 1.5 ? vec2(1.0, 0.45) : vec2(1.0));
+  float a = iForma.z > 3.5 ? 0.0 : iForma.w * 6.28 + (iForma.z < 1.5 ? idade * 0.35 : idade * 9.0); float c = cos(a); float s = sin(a);
+  v.xy += mat2(c, s, -s, c) * position.xy * r * (iForma.z > 3.5 ? vec2(0.80, 1.15) : iForma.z > 1.5 ? vec2(1.0, 0.45) : vec2(1.0));
   gl_Position = projectionMatrix * v;
 }`;
 const FRAGMENTO = /* glsl */`
@@ -40,7 +43,15 @@ varying vec2 vQ; varying vec4 vC; varying float vJeito; varying float vK; varyin
 void main() {
   float d = length(vQ); float a;
   vec3 cor = vC.rgb;
-  if (vJeito < 1.5) {
+  if (vJeito > 3.5) {
+    // a gota de fogo: gorda embaixo, em ponta em cima, comida pelo ruido que sobe
+    float alto = vQ.y * 0.5 + 0.5;
+    float come = texture2D(uRuido, vec2(vQ.x * 0.16 + vSemente * 5.0, vQ.y * 0.12 - uTempo * 0.42 + vSemente)).r - 0.5;
+    float corpo = (0.92 * sqrt(max(0.0, 1.0 - alto)) * smoothstep(0.0, 0.16, alto) - abs(vQ.x + come * 0.55 * alto)) + come * 0.32;
+    a = smoothstep(0.0, 0.16, corpo) * smoothstep(0.0, 0.14, vK) * (1.0 - smoothstep(0.62, 1.0, vK));
+    cor = mix(vec3(0.62, 0.055, 0.006), vC.rgb, smoothstep(0.05, 0.30, corpo));
+    cor = mix(cor, vec3(1.0, 0.60, 0.13), smoothstep(0.26, 0.62, corpo) * (1.0 - alto * 0.7));
+  } else if (vJeito < 1.5) {
     if (d > 1.0) discard;
     float nuvem = texture2D(uRuido, vQ * 0.21 + vSemente * 7.0 + vK * 0.05).r * 0.65 + texture2D(uRuido, vQ * 0.55 + vSemente * 3.0).g * 0.35;
     a = smoothstep(1.0, 0.15, d + (nuvem - 0.5) * 0.9);

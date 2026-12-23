@@ -16,6 +16,9 @@ pedidos = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
 os.makedirs(SAIDA, exist_ok=True)
 ruim = []
 dado = [x if isinstance(x, str) else x['id'] for x in json.load(open(os.path.join(RAIZ, 'data', 'economy.json'), encoding='utf8'))['mercadorias']]
+# a colheita que volta do campo nas costas e nao e mercadoria: a cana, que vira cachaca dentro da casa
+for carga in json.load(open(os.path.join(RAIZ, 'data', 'gesto-do-trabalho.json'), encoding='utf8'))['colheitaPorPredio'].values():
+    if carga not in dado: dado.append(carga)
 if set(dado) - set(TODAS): ruim.append(f'sem modelo: {sorted(set(dado) - set(TODAS))}')
 for ident in pedidos or dado:
     niveis, contas = [], []

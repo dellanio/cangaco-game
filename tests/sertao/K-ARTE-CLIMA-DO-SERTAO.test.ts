@@ -74,7 +74,7 @@ describe('K-ARTE-CLIMA-DO-SERTAO', () => {
       }
     });
     expect(movidos.size).toBeGreaterThanOrEqual(4);
-    const bandeira = /parte == 9\)\s*\{([\s\S]*?)\} else if/.exec(TRECHOS_DA_PECA.posicao)?.[1] ?? '';
+    const bandeira = /andar == 5\)\s*\{([\s\S]*?)\} else if/.exec(TRECHOS_DA_PECA.posicao)?.[1] ?? '';
     expect(bandeira).toContain('balanco(');
   });
 });

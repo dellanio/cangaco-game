@@ -3,7 +3,7 @@
 import { materialNaObra, mercadoriasDoEstoque, TETO_DA_PILHA } from '../../../render/pilhas';
 import { gameData } from '../../../sim/data';
 import { custoDoPredio } from '../../../sim/obra';
-import { ID_DA_BODEGA, ID_DO_ARMAZEM } from '../../../sim/state';
+import { ID_DA_BODEGA, ID_DO_ARMAZEM, ID_DO_QUARTEL } from '../../../sim/state';
 import type { GameState, Predio } from '../../../sim/state';
 import type { Acervo } from '../acervo';
 import type { Ancora } from '../materia/glb';
@@ -14,10 +14,10 @@ import type { PredioNaTela } from './camada';
 
 /** Largura que uma pilha pode ocupar diante da casa, em celulas. */
 const LARGO_DA_PILHA = 0.36;
-const BICHOS: ReadonlySet<string> = new Set(['pigs', 'horses']);
+export const BICHOS: ReadonlySet<string> = new Set(['pigs', 'horses']);
 const VAGAS_DO_ARMAZEM = 4;
 /** No jirau do armazem cabem quatro pilhas lado a lado se cada uma encolher um pouco. */
-const NO_ARMAZEM = 0.74;
+export const NO_ARMAZEM = 0.74;
 const CONTEXTO = {
   mercadorias: gameData.economia.mercadorias,
   receitas: Object.fromEntries(Object.entries(gameData.producao.receitas).flatMap(([id, r]) => (r === undefined ? [] : [[id, {
@@ -26,6 +26,13 @@ const CONTEXTO = {
   materiaisDaObra: {}, idDoArmazem: ID_DO_ARMAZEM, idDaBodega: ID_DA_BODEGA, comidas: gameData.economia.grupos.comida,
 } as const;
 const CUSTOS = new Map(gameData.predios.map((p) => [p.id, custoDoPredio(p)]));
+/** Tudo o que o quartel pede, cada arma sempre no mesmo canto do terreiro. */
+export const ARMAS_DO_QUARTEL: readonly string[] = [...new Set(gameData.unidades.militares.tipos.flatMap((t) => t.requisitos ?? []))];
+/** Quantos pontos de cada lado tem a casa que guarda sem produzir (a feira e a maior). */
+const PONTOS_SEM_RECEITA = 3;
+
+/** Quantas pecas lado a lado cabem na largura de uma pilha. Bicho anda aos pares. */
+export const porFileira = (largoDaPeca: number, bicho: boolean): number => (bicho ? 2 : Math.max(1, Math.round(LARGO_DA_PILHA / Math.max(0.05, largoDaPeca))));
 
 export interface Pilha { readonly mercadoria: string; readonly n: number; readonly onde: string }
 
@@ -51,6 +58,17 @@ export function pilhasDaCasa(p: Predio, vagas: readonly (string | null)[]): Pilh
     vagas.forEach((m, i) => { if (m !== null) por(m, (p.estoque.entrada[m] ?? 0) + (p.estoque.saida[m] ?? 0), `estoque${i}`); });
     return pilhas;
   }
+  if (p.tipo === ID_DO_QUARTEL) {
+    ARMAS_DO_QUARTEL.forEach((m, i) => { por(m, p.estoque.entrada[m] ?? 0, `entrada${i}`); });
+    return pilhas;
+  }
+  // a escola guarda ouro, a torre guarda pedra e a feira guarda o que troca: sem receita, vale o que esta na gaveta
+  if (p.tipo !== ID_DA_BODEGA && gameData.producao.receitas[p.tipo] === undefined) {
+    for (const lado of ['entrada', 'saida'] as const) {
+      gameData.economia.mercadorias.filter((m) => (p.estoque[lado][m] ?? 0) > 0).slice(0, PONTOS_SEM_RECEITA).forEach((m, i) => { por(m, p.estoque[lado][m] ?? 0, `${lado}${i}`); });
+    }
+    return pilhas;
+  }
   const { entrada, saida } = mercadoriasDoEstoque(p, CONTEXTO);
   entrada.forEach(([m, q], i) => { por(m, q, `entrada${i}`); });
   saida.forEach(([m, q], i) => { por(m, q, `saida${i}`); });
@@ -65,9 +83,27 @@ export function pontoPadrao(onde: string, largo: number, fundo: number): Ancora 
   return { x: (largo / 2 - 0.3) * (leste ? 1 : -1), y: 0, z: fundo / 2 - 0.28 - 0.32 * fila };
 }
 
+/** Folga da passagem de cada lado do meio da porta, e quanto a pilha pode passar da beira do lote. */
+const PASSAGEM = 0.13;
+const SOBRA = { x: 0.12, z: 0.06 } as const;
+/** Onde a pilha fica de verdade, e em que tamanho: o ponto do modelo, trazido para dentro do lote e para fora da porta quando a
+ *  mercadoria e grande demais para ele. A feira troca de tudo: um ferrao tem uma celula e meia, e um cavalo quase isso de fundo. */
+export function encaixe(c: Ancora, peca: { readonly largo: number; readonly fundo: number }, bicho: boolean, escala: number, lote: readonly [number, number], porta: Ancora | undefined): { x: number; z: number; escala: number; fileira: number } {
+  const fileira = porFileira(peca.largo * escala, bicho);
+  let meia = (fileira * peca.largo * escala * 1.04) / 2;
+  if (porta !== undefined && c.y < 0.5 && c.z > porta.z) {
+    const livre = Math.abs(c.x - porta.x) - PASSAGEM;
+    if (meia > livre) { escala *= livre / meia; meia = livre; }
+  }
+  const [bx, bz] = [lote[0] / 2 + SOBRA.x - meia, lote[1] / 2 + SOBRA.z - (peca.fundo * escala) / 2];
+  return { x: Math.min(bx, Math.max(-bx, c.x)), z: Math.min(bz, Math.max(-bz, c.z)), escala, fileira };
+}
+
 export interface Estoque {
   /** Centros das pilhas, para a sombra de contato: x, z alternados. */
   readonly chao: number[];
+  /** As pilhas desenhadas e onde ficou o meio de cada uma, em celulas do mapa. Para teste e diagnostico. */
+  readonly aVista: readonly { readonly predio: string; readonly mercadoria: string; readonly n: number; readonly x: number; readonly z: number }[];
   sincronizar(estado: GameState, naTela: ReadonlyMap<string, PredioNaTela>, forcar: boolean): void;
   desenhar(pxPorCelula: number): void;
   reiniciar(): void;
@@ -86,30 +122,33 @@ export function criarEstoque(familia: FamiliaDePecas, acervo: Acervo, alturas: A
   }
   const memoria = new Map<string, (string | null)[]>();
   const chao: number[] = [];
+  const aVista: { predio: string; mercadoria: string; n: number; x: number; z: number }[] = [];
   let lista: { readonly v: PredioNaTela; readonly pilhas: Pilha[] }[] = [];
   let chave = '';
   let sujo = true;
   let nivel = -1;
   function encher(): void {
     for (const i of pecas.values()) familia.limpar(i);
-    chao.length = 0;
+    chao.length = 0; aVista.length = 0;
     for (const { v, pilhas } of lista) {
       const ancoras = acervo.predios.get(v.tipo)?.ancoras ?? {};
+      const lote = [v.lote.x1 - v.lote.x0, v.lote.z1 - v.lote.z0] as const;
       for (const p of pilhas) {
         const peca = pecas.get(p.mercadoria); const m = medidas.get(p.mercadoria);
         if (peca === undefined || m === undefined) continue;
-        const c = ancoras[p.onde] ?? pontoPadrao(p.onde, v.lote.x1 - v.lote.x0, v.lote.z1 - v.lote.z0);
-        const x = v.cx + c.x; const z = v.cz + c.z;
+        const c = ancoras[p.onde] ?? pontoPadrao(p.onde, ...lote);
         const y = alturas.em(v.cx, v.cz) + c.y;
         const bicho = BICHOS.has(p.mercadoria);
         const n = bicho ? Math.min(2, p.n) : p.n;
-        const t = v.tipo === ID_DO_ARMAZEM ? NO_ARMAZEM : 1;
-        const porFileira = bicho ? 2 : Math.max(1, Math.round(LARGO_DA_PILHA / Math.max(0.05, m.largo * t)));
+        // na obra a porta ainda nao existe
+        const { x: dx, z: dz, escala: t, fileira } = encaixe(c, m, bicho, v.tipo === ID_DO_ARMAZEM ? NO_ARMAZEM : 1, lote, p.onde.startsWith('obra') ? undefined : ancoras['porta']);
+        const x = v.cx + dx; const z = v.cz + dz;
         if (c.y < 0.1) chao.push(x, z);
+        aVista.push({ predio: v.id, mercadoria: p.mercadoria, n, x, z });
         for (let i = 0; i < n; i += 1) {
-          const camada = Math.floor(i / porFileira);
-          const nesta = Math.min(porFileira, n - camada * porFileira);
-          const u = (i % porFileira) - (nesta - 1) / 2;
+          const camada = Math.floor(i / fileira);
+          const nesta = Math.min(fileira, n - camada * fileira);
+          const u = (i % fileira) - (nesta - 1) / 2;
           const s = acasoDe(`${v.id}${p.onde}${i}`);
           familia.por(peca, x + u * m.largo * t * 1.04, y + (bicho ? 0 : camada * m.alto * t * 0.88), z + (s - 0.5) * 0.05, bicho ? 0.2 : (s - 0.5) * 0.3, 1, 0, 0, t, 1, 1, 1, 0);
         }
@@ -117,7 +156,7 @@ export function criarEstoque(familia: FamiliaDePecas, acervo: Acervo, alturas: A
     }
   }
   return {
-    chao,
+    chao, aVista,
     sincronizar(estado, naTela, forcar) {
       lista = [];
       let nova = '';

@@ -17,7 +17,7 @@ try {
   const pagina = await navegador.newPage({ viewport: { width: 1000, height: 800 } });
   const recados = [];
   pagina.on('console', (m) => { if (m.type() === 'error') recados.push(m.text()); });
-  await pagina.goto('http://localhost:5441/tools/sertao/retratos/index.html');
+  await pagina.goto('http://localhost:5441/tools/sertao/retratos/index.html', { timeout: 180_000 });
   await pagina.waitForFunction(() => window.__retratos !== undefined, null, { timeout: 60_000 });
   const fotos = await pagina.evaluate(() => window.__retratos);
   if (fotos.erro !== undefined || recados.length > 0) throw new Error([fotos.erro, ...recados].filter(Boolean).join('\n'));
