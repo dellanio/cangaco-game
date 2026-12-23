@@ -64,6 +64,12 @@ const quemFaz = (m) => Object.entries(gameData.producao.receitas).filter(([, r])
 // ---------------------------------------------------------------- a partida no Node
 /** As provas de cada mercadoria: feita e levada sao da mesma viagem, a que sai da casa de origem; recebida e a primeira entrega que a casa de destino
  *  mostra numa pilha (o armazem mostra quatro de cada vez, e o acougue gasta o bode na hora se estiver parado). */
+/** Quem anda nas duas fileiras logo ao norte de uma casa fica atras do telhado dela: a foto espera quem leva sair dali. */
+const atrasDeCasa = (u) => s.predios.ordem.some((id) => {
+  const p = s.predios.porId[id]; const [largo] = gameData.predios.find((d) => d.id === p.tipo).tamanho;
+  return u.gx >= p.gx - 1 && u.gx <= p.gx + largo && p.gy - u.gy >= 1 && p.gy - u.gy <= 2;
+});
+const maisPerto = (ticks, alvo) => ticks.reduce((a, b) => (Math.abs(b - alvo) < Math.abs(a - alvo) ? b : a), ticks[0] ?? alvo);
 const provas = Object.fromEntries(MERCADORIAS.map((m) => [m, { feita: null, levada: null, recebida: null, armazem: null }]));
 const cumprida = (m) => { const p = provas[m]; return p.feita !== null && p.levada !== null && p.recebida !== null && (!FINAIS.has(m) || p.armazem !== null); };
 const comeco = estadoNovo({ modo: 'livre' });
@@ -90,7 +96,8 @@ const entradas = []; const recusas = {};
       if (u.tipo !== 'serf') continue;
       const v = viagens.get(id); const carga = u.fsmData.carga ?? null;
       const t = u.fsmData.tarefa === undefined ? undefined : s.jobs.tarefas.porId[u.fsmData.tarefa];
-      if (carga !== null && t !== undefined && (v === undefined || v.tarefa !== t.id)) viagens.set(id, { tarefa: t.id, serf: id, mercadoria: carga, origem: t.origem, destino: t.destino, saiu: s.tick });
+      if (carga !== null && t !== undefined && (v === undefined || v.tarefa !== t.id)) viagens.set(id, { tarefa: t.id, serf: id, mercadoria: carga, origem: t.origem, destino: t.destino, saiu: s.tick, vistos: [] });
+      else if (v !== undefined && t !== undefined && v.tarefa === t.id && !atrasDeCasa(u)) v.vistos.push(s.tick);
     }
     for (const e of s.events) {
       if (e.type === 'command-rejected') { const k = `${e.command}:${e.motivo}`; recusas[k] = (recusas[k] ?? 0) + 1; }
@@ -112,14 +119,17 @@ const entradas = []; const recusas = {};
       if (!quemFaz(m).includes(origem.tipo) || s.tick - v.saiu < 24) continue;
       if (destino.tipo === 'storehouse' && prova.armazem === null && FINAIS.has(m)) {
         const conta = (q) => { const a = q.predios.porId[v.destino].estoque; return (a.entrada[m] ?? 0) + (a.saida[m] ?? 0); };
-        prova.armazem = { tick: s.tick - 6, chegou: s.tick, serf: v.serf, ...casa, antes: conta(antes), depois: conta(s) };
+        const chegando = v.vistos.at(-1) ?? 0;
+        prova.armazem = { tick: chegando > s.tick - 60 && chegando < s.tick ? chegando : s.tick - 6, chegou: s.tick, serf: v.serf, ...casa, antes: conta(antes), depois: conta(s) };
       }
       const feita = fez.get(`${v.origem}:${m}`);
       if (prova.levada !== null || feita === undefined || feita.saiu > v.saiu) continue;
-      Object.assign(prova, { feita: { ...feita, tipo: origem.tipo }, levada: { tick: Math.round((v.saiu + s.tick) / 2), serf: v.serf, de: origem.tipo, para: destino.tipo } });
+      Object.assign(prova, { feita: { ...feita, tipo: origem.tipo }, levada: { tick: maisPerto(v.vistos, Math.round((v.saiu + s.tick) / 2)), serf: v.serf, de: origem.tipo, para: destino.tipo } });
     }
   }
 }
+// a ultima pilha se ve um passo depois da entrega: a pagina joga esse passo, e o Node tambem
+s = step(s, [], gameData);
 const faltam = MERCADORIAS.filter((m) => !cumprida(m));
 const predios = s.predios.ordem.map((id) => s.predios.porId[id]);
 console.log(`Node: ${s.tick} passos, ${predios.filter((p) => p.estado === 'completo').length} casas prontas, ${entradas.length} entradas, recusas ${JSON.stringify(recusas)}`);
@@ -218,7 +228,7 @@ try {
 
   // ---------------------------------------------------------------- uma tira por cadeia, do insumo ao produto
   const folha = await jogo.navegador.newPage({ viewport: { width: 1400, height: 900 }, deviceScaleFactor: 1 });
-  const DIZ = { feita: 'feita em', levada: 'levada', recebida: 'recebida em', armazem: 'chega ao armazém' };
+  const DIZ = { feita: 'feita em', levada: 'levada', recebida: 'recebida em', armazem: 'a caminho do armazém' };
   const tiras = [];
   for (const [cadeia, { elos }] of Object.entries(CADEIAS)) {
     const linhas = elos.map((m) => {

@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import type { BufferAttribute, BufferGeometry } from 'three';
+import gestos from '../../data/gesto-do-trabalho.json';
 import manifesto from '../../public/sertao-novo/manifesto.json';
 import { classeDaUnidade } from '../../src/sim/condicao';
 import { gameData } from '../../src/sim/data';
@@ -53,10 +54,12 @@ describe('K-ARTE-PILOTO-RECORTE os modelos no disco', () => {
     }
   });
 
-  it('a gente e as mercadorias cobrem o catalogo inteiro; nada fora dele', () => {
+  it('a gente e as mercadorias cobrem o catalogo inteiro, com a colheita que volta do campo nas costas; nada fora dele', () => {
     const { civis, militares, mercenarios } = gameData.unidades;
     expect(GENTE.map(([id]) => id).sort()).toEqual([...civis.tipos, ...militares.tipos, ...mercenarios.tipos].map((u) => u.id).sort());
-    expect(MERCADORIAS.map(([id]) => id).sort()).toEqual([...gameData.economia.mercadorias].sort());
+    // a cana nao e mercadoria: volta do campo nas costas do roceiro e vira cachaca dentro da casa
+    const cargas = new Set([...gameData.economia.mercadorias, ...Object.values(gestos.colheitaPorPredio)]);
+    expect(MERCADORIAS.map(([id]) => id).sort()).toEqual([...cargas].sort());
     const catalogo = gameData.predios.map((p) => p.id);
     for (const [id] of PREDIOS) expect(catalogo).toContain(id);
   });
