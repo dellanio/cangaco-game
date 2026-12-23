@@ -17,3 +17,4 @@ export function validarSom(
 export function validarCampanha(dados: Record<string, unknown>, fases: Record<string, unknown>): string[];
 /** K-TELA-ROTEIRO-DA-CAMPANHA — data/roteiro-da-campanha.json contra as fases. */
 export function validarRoteiroDaCampanha(fases: Record<string, unknown>, roteiro: unknown): string[];
+export function validarPaisagemDaCampanha(dados: Record<string, unknown>, fases: Record<string, unknown>, paisagem: unknown): string[];

@@ -7,6 +7,8 @@ import { suave } from './distancia';
 export const PONTOS = 8;
 /** Meia largura da rua, em celulas. */
 const MEIA_RUA = 0.4;
+/** Meia largura do caminho batido, ate onde ele some, e a forca dele: menos que a rua, que e de quem constroi. */
+const TRILHA = { meia: 0.55, some: 1.25, forca: 0.62 } as const;
 /** Quanto o borrado da beira ocupa: o valor 0,5 cai exatamente na beira. */
 const BEIRA = 0.45;
 
@@ -48,6 +50,8 @@ export interface Solo {
   rocados(celulas: ReadonlySet<string>): ReadonlySet<string>;
   /** Devolve os lotes que apareceram ou sumiram. */
   terreiros(prontos: readonly Lote[], obras: readonly Lote[]): readonly Lote[];
+  /** Os caminhos batidos da paisagem: pintam o mesmo canal do terreiro, mais fracos, e ficam por baixo dele. */
+  trilhas(linhas: readonly (readonly (readonly [number, number])[])[]): void;
   /** Quanto de rua, rocado ou terreiro ha no ponto, de 0 a 1: onde o capim nao nasce. */
   ocupado(x: number, z: number): number;
   /** Pontos da textura a espera de subir. So para teste. */
@@ -65,6 +69,8 @@ export function criarSolo(largura: number, altura: number): Solo {
   let rocadosLidos: ReadonlySet<string> = new Set();
   let lidosProntos: readonly Lote[] = [];
   let lidasObras: readonly Lote[] = [];
+  /** O caminho batido de cada ponto: o que fica no canal do terreiro quando a casa sai de cima. */
+  let batido: Uint8Array | null = null;
 
   function refazer(canal: number, mudou: ReadonlySet<string>, tem: (gx: number, gz: number) => boolean): void {
     const celulas = new Set<number>();
@@ -123,7 +129,7 @@ export function criarSolo(largura: number, altura: number): Solo {
         Math.min(w, Math.ceil((l.x1 + folga) * PONTOS)), Math.min(h, Math.ceil((l.z1 + folga) * PONTOS))];
       for (const m of mudaram) {
         const [mx0, mz0, mx1, mz1] = cercar(m);
-        for (let j = mz0; j < mz1; j += 1) for (let i = mx0; i < mx1; i += 1) { dados[(j * w + i) * 4 + 2] = 0; dados[(j * w + i) * 4 + 3] = 0; }
+        for (let j = mz0; j < mz1; j += 1) for (let i = mx0; i < mx1; i += 1) { dados[(j * w + i) * 4 + 2] = batido?.[j * w + i] ?? 0; dados[(j * w + i) * 4 + 3] = 0; }
         for (const [lista, canal] of [[prontos, 2], [obras, 3]] as const) for (const l of lista) {
           const [x0, z0, x1, z1] = cercar(l);
           for (let j = Math.max(z0, mz0); j < Math.min(z1, mz1); j += 1) for (let i = Math.max(x0, mx0); i < Math.min(x1, mx1); i += 1) {
@@ -138,6 +144,24 @@ export function criarSolo(largura: number, altura: number): Solo {
         retalhos.subir(mx0, mz0, mx1, mz1);
       }
       return mudaram;
+    },
+    trilhas(linhas) {
+      if (linhas.length === 0) return;
+      batido = new Uint8Array(w * h);
+      for (const pontos of linhas) for (let k = 0; k + 1 < pontos.length; k += 1) {
+        const [ax, az] = pontos[k]!; const [bx, bz] = pontos[k + 1]!;
+        const i0 = Math.max(0, Math.floor((Math.min(ax, bx) - 2) * PONTOS)); const i1 = Math.min(w, Math.ceil((Math.max(ax, bx) + 2) * PONTOS));
+        const j0 = Math.max(0, Math.floor((Math.min(az, bz) - 2) * PONTOS)); const j1 = Math.min(h, Math.ceil((Math.max(az, bz) + 2) * PONTOS));
+        for (let j = j0; j < j1; j += 1) for (let i = i0; i < i1; i += 1) {
+          const x = (i + 0.5) / PONTOS; const z = (j + 0.5) / PONTOS;
+          // o pe nao anda em linha reta: o caminho serpenteia menos de meia celula
+          const torto = 0.35 * Math.sin(x * 0.61 + z * 0.37) + 0.18 * Math.sin(x * 1.7 - z * 1.3);
+          const v = 255 * TRILHA.forca * (1 - suave(TRILHA.meia, TRILHA.some, ateOSegmento(x + torto, z + torto, ax, az, bx, bz)));
+          const o = j * w + i;
+          if (v > batido[o]!) { batido[o] = v; if (v > dados[o * 4 + 2]!) dados[o * 4 + 2] = v; }
+        }
+      }
+      retalhos.tudo();
     },
     ocupado(x, z) {
       const i = Math.min(w - 1, Math.max(0, Math.floor(x * PONTOS))); const j = Math.min(h - 1, Math.max(0, Math.floor(z * PONTOS)));
