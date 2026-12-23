@@ -11383,6 +11383,10 @@ Hoje a sim recusa `AttackUnit` do atirador (`unidade-a-distancia`) e o clique vi
    ordem dos ids.
 - **Emenda (2026-12-22, antes do código):** só é lugar da formação o tile a que se chega a pé de onde o líder está. Uma clareira fechada no
   meio da mata prendia homens longe do bando para sempre, sem rota. Teste com as clareiras do mapa de verdade.
+- **Emenda 2 (2026-12-22, antes do código):** quem já está no lugar dele quando a briga acaba também olha para a frente da fileira
+  (`KM_UnitGroup.pas:1013-1021`). Hoje quem ainda golpeava naquele passo fica virado para onde lutou: 66 de 366 brigas sorteadas
+  terminam assim, e foi o que reprovou o percurso da tropa numa corrida em cada tantas. Teste: 24 brigas, com o ataque vindo de quatro lados; parada
+  a tropa, todos olham para a frente do bando. Em luta, ninguém se vira por causa disso.
 
 #### K-IA-ATAQUE-EM-FORMACAO — o bando adversário chega em ordem, e não em fila
 **Aceite (escrito antes do código):**
