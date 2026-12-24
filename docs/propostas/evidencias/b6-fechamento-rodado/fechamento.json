@@ -1,0 +1,52 @@
+{
+  "commit": "50724a69fe3684b06c3243803590eb4961b9a19c",
+  "arvoreLimpa": true,
+  "inicio": "2026-12-23T23:27:23.691Z",
+  "comandos": [
+    {
+      "comando": "npm run verify",
+      "saida": 0,
+      "segundos": 798,
+      "log": "test-output/fechamento/verify-2.log"
+    },
+    {
+      "comando": "npm run build:sertao",
+      "saida": 0,
+      "segundos": 2,
+      "log": "test-output/fechamento/build-sertao.log"
+    },
+    {
+      "comando": "npm run shot:todos",
+      "saida": 0,
+      "segundos": 9651,
+      "log": "test-output/fechamento/shot-todos.log"
+    },
+    {
+      "comando": "npm run determinismo -- tests/fixtures/gravacao-combate-20min.json --ate 12000",
+      "saida": 0,
+      "segundos": 25,
+      "log": "test-output/fechamento/determinismo-tests-fixtures-gravacao-com.log"
+    },
+    {
+      "comando": "npm run test:longo",
+      "saida": 0,
+      "segundos": 295,
+      "log": "test-output/fechamento/test-longo-2.log"
+    },
+    {
+      "comando": "npm run selo:longo",
+      "saida": 0,
+      "segundos": 1,
+      "log": "test-output/fechamento/selo-longo-2.log"
+    }
+  ],
+  "tentativas": [
+    {
+      "comando": "npm run verify",
+      "saida": 1,
+      "segundos": 934,
+      "log": "test-output/fechamento/verify.log",
+      "motivo": "tres testes do verify passaram do tempo limite na passada deslocada (20h35 a 20h43), com o navegador do operador em ate 77% da CPU e a trava do cpu-guard ligada; nenhuma afirmacao falhou"
+    }
+  ]
+}

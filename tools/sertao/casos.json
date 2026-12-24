@@ -2802,6 +2802,56 @@
           ]
         }
       ]
+    },
+    {
+      "id": "b6-fechamento-rodado",
+      "entradas": [
+        "docs/propostas/evidencias/b6-fechamento-rodado/fechamento.json"
+      ],
+      "comando": [],
+      "testes": [],
+      "provas": [
+        {
+          "id": "comandos",
+          "tipo": "dados",
+          "gerada": false,
+          "arquivo": "docs/propostas/evidencias/b6-fechamento-rodado/fechamento.json",
+          "exige": [
+            {
+              "campo": "arvoreLimpa",
+              "igual": true
+            },
+            {
+              "campo": "comandos.length",
+              "igual": 6
+            },
+            {
+              "campo": "comandos.0.saida",
+              "igual": 0
+            },
+            {
+              "campo": "comandos.1.saida",
+              "igual": 0
+            },
+            {
+              "campo": "comandos.2.saida",
+              "igual": 0
+            },
+            {
+              "campo": "comandos.3.saida",
+              "igual": 0
+            },
+            {
+              "campo": "comandos.4.saida",
+              "igual": 0
+            },
+            {
+              "campo": "comandos.5.saida",
+              "igual": 0
+            }
+          ]
+        }
+      ]
     }
   ]
 }

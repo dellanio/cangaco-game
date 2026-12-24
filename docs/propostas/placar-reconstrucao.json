@@ -2031,7 +2031,11 @@
       },
       {
         "id": "b6-fechamento",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b6-fechamento-rodado"
+          }
+        ]
       },
       {
         "id": "b7-alvos-da-campanha",
@@ -19122,6 +19126,6 @@
   ],
   "envio": {
     "branch": "3d/reconstrucao-sertao",
-    "ultimoSha": "501c412622a5e8dc3d76cb7f2fad2b4b93adb14d"
+    "ultimoSha": "50724a69fe3684b06c3243803590eb4961b9a19c"
   }
 }
