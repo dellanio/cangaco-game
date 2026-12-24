@@ -1,0 +1,170 @@
+{
+  "fase-01-pianco": {
+    "vencer": {
+      "obras": ["woodcutters", "sawmill", "weapons_workshop", "barracks", "inn"],
+      "semGente": ["woodcutters"],
+      "serfs": 4,
+      "laborers": 2,
+      "tropas": ["militia"],
+      "encomendas": {
+        "weapons_workshop": {
+          "hand_axe": 20
+        }
+      },
+      "atacarCom": 20,
+      "atacarAte": 12500,
+      "atacarDe": 9500
+    },
+    "perder": {
+      "como": "derrubar",
+      "predios": ["schoolhouse", "storehouse"]
+    }
+  },
+  "fase-02-patos": {
+    "vencer": {
+      "obras": ["woodcutters", "sawmill", "weapons_workshop", "barracks"],
+      "semGente": ["woodcutters"],
+      "serfs": 4,
+      "laborers": 2,
+      "tropas": ["militia"],
+      "encomendas": {
+        "weapons_workshop": {
+          "hand_axe": 20
+        }
+      },
+      "atacarCom": 20,
+      "atacarDe": 9000,
+      "atacarAte": 11000
+    },
+    "perder": {
+      "como": "parado"
+    }
+  },
+  "fase-03-soledade": {
+    "vencer": {
+      "obras": ["woodcutters", "sawmill", "weapons_workshop", "weapons_workshop"],
+      "serfs": 6,
+      "laborers": 3,
+      "tropas": ["militia"],
+      "encomendas": {
+        "weapons_workshop": {
+          "hand_axe": 20
+        }
+      },
+      "atacarCom": 30,
+      "atacarDe": 4600,
+      "atacarAte": 7500
+    },
+    "perder": {
+      "como": "ataque"
+    }
+  },
+  "fase-04-boqueirao": {
+    "vencer": {
+      "obras": ["quarry", "woodcutters", "sawmill", "weapons_workshop"],
+      "serfs": 6,
+      "laborers": 3,
+      "tropas": ["militia"],
+      "encomendas": {
+        "weapons_workshop": {
+          "hand_axe": 20
+        }
+      },
+      "atacarCom": null,
+      "atacarAte": null,
+      "casa": [64, 68]
+    },
+    "perder": {
+      "como": "parado"
+    }
+  },
+  "fase-05-campina-grande": {
+    "vencer": {
+      "obras": ["quarry", "woodcutters", "sawmill", "weapons_workshop"],
+      "serfs": 6,
+      "laborers": 3,
+      "tropas": ["militia"],
+      "encomendas": {
+        "weapons_workshop": {
+          "hand_axe": 20
+        }
+      },
+      "atacarCom": null,
+      "atacarAte": null
+    },
+    "perder": {
+      "como": "parado"
+    }
+  },
+  "fase-06-areia": {
+    "vencer": {
+      "obras": ["quarry", "woodcutters", "sawmill", "weapons_workshop", "woodcutters", "weapons_workshop"],
+      "serfs": 8,
+      "laborers": 3,
+      "tropas": ["militia"],
+      "encomendas": {
+        "weapons_workshop": {
+          "hand_axe": 20
+        }
+      },
+      "atacarCom": 50,
+      "atacarAte": 9500,
+      "atacarDe": 4500
+    },
+    "perder": {
+      "como": "ataque"
+    }
+  },
+  "fase-07-itabaiana": {
+    "vencer": {
+      "robo": "ataque"
+    },
+    "perder": {
+      "como": "frente"
+    }
+  },
+  "fase-08-santa-rita": {
+    "vencer": {
+      "obras": ["quarry", "woodcutters", "sawmill", "weapons_workshop"],
+      "serfs": 6,
+      "laborers": 3,
+      "tropas": ["militia"],
+      "encomendas": {
+        "weapons_workshop": {
+          "hand_axe": 20
+        }
+      },
+      "atacarCom": 26,
+      "atacarDe": 4000,
+      "atacarAte": 6000,
+      "firme": true,
+      "soQuemSaiu": true,
+      "passada": 60,
+      "alvos": [[36, 135], [90, 129], [162, 114]],
+      "segundaTurma": {
+        "com": 12,
+        "alvos": [[144, 30]]
+      }
+    },
+    "perder": {
+      "como": "parado"
+    }
+  },
+  "fase-09-joao-pessoa": {
+    "vencer": {
+      "robo": "ataque"
+    },
+    "perder": {
+      "como": "contra",
+      "predios": ["schoolhouse"]
+    }
+  },
+  "fase-10-cabedelo": {
+    "vencer": {
+      "robo": "ataque"
+    },
+    "perder": {
+      "como": "parado"
+    }
+  }
+}

@@ -3559,3 +3559,10 @@ com upstream em `origin/3d/claude-igreja`; portão de envio ligado neste reposit
   - **Verificado, em captura aberta:** as dez fases no build, na abertura e no lugar da decisão, com 7 a 15 chamadas e até 272 mil triângulos por quadro. A foto oficial, que entra no placar, é a da última corrida do bloco, com a árvore limpa.
   - **Blender na nuvem:** a versão 5.2.6 LTS para Linux gera, byte a byte, os mesmos GLB que a máquina do operador gerou nas peças que não mudaram.
   - **Navegador na nuvem:** com `CANGACO_CHROMIUM`, `tools/sertao/navegador.mjs` desenha por programa. `placaCerta` recusa essa placa, e por isso nenhuma medida daqui serve de prova da RTX ou da Radeon.
+- **K-ENTREGA-CAMPANHA-PELA-INTERFACE (campanha pela interface), 2026-12-24, na nuvem: o robô, os planos e a prova sem tela.** Quarta etapa do B7. A corrida oficial das dez fases fica para o fim, porque toda mudança do B8 em `src/` invalidaria a prova.
+  - **O que entrou:** `tools/sertao/campanha.mjs` (joga com mouse e teclado, do menu ao desfecho), `tests/helpers/estrategias-da-campanha.ts` e `planos-da-campanha.json` (como cada fase se ganha e se perde), a prova longa sem tela, os tempos de cada fase e a lista de
+    estações no placar (aceite 8).
+  - **Verificado, sem tela:** 21 de 21 na suíte longa deste item. As dez fases se vencem com o plano delas e se perdem do jeito natural, em 133.433 passos ao todo. `tools/jogar-campanha.js`: todos os alvos A a F conferidos, código 0.
+  - **Verificado, no build:** ensaio de Itabaiana com mouse e teclado: vitória no passo 1.472, sem gesto perdido, e a gravação refeita só pela simulação dá o mesmo passo e o mesmo hash.
+  - **Sem placa de vídeo o quadro inteiro custa 2,7 s**, e a 3× o jogo dá no máximo 10 passos por quadro. O robô ganhou `--pontos 0.25`: a janela, a moldura e os cliques continuam em 1920 × 1080, o mundo é desenhado com um quarto da densidade enquanto ele joga, e cada
+    captura sai na densidade inteira. O número fica no registro (`pontosPorPonto`). Na máquina do operador, sem a opção, nada muda.
