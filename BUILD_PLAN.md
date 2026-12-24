@@ -11757,6 +11757,19 @@ passo seguinte ele tentava o mesmo posto, para sempre. No KaM o lugar é sortead
 3. Com todos os postos alcançáveis, a escolha é a de antes, na mesma ordem: as gravações e referências não mudam. A que mudar é explicada no `PROGRESS.md` antes de regravada.
 4. Nenhum posto repetido entre obreiros, nenhum tile com dois civis fora, e as invariantes de tarefa e de máquina de estados valem em todo passo, nos dois casos.
 
+#### K-MOVIMENTO-RODA-FECHADA — três soldados não se prendem um no lugar do outro
+Achado nas partidas sem tela do B7. Em Patos, três cabras do jogador ficaram do passo 7.057 até o fim da fase em "marchando", sem sair do lugar, e nenhuma ordem nova os soltou. O alvo morreu com o da frente no meio de um passo; ele largou o passo
+e voltou à célula que o segundo já estava ocupando, e a ordem seguinte o mandou para a célula do terceiro. Cada um ficou no fim do passo, esperando o da frente sair. A regra de espera trata quem está saindo como caminho livre
+(`saiAndandoLivre`), não conta a espera e nunca desvia. A ordem nova manda terminar o passo antes, e o passo nunca termina. A troca mútua do BUG-T resolve dois; três ou mais, não. Entre civis a roda já se resolve
+(I-MOVIMENTO-FILA-DE-CIVIS, a largada em ciclo). No KaM a célula é reservada no começo do passo e solta no fim (`src/terrain/KM_Terrain.pas:4266-4279`), e a roda de passos começados não chega a existir.
+**Aceite (escrito antes do código), só simulação:**
+1. Uma roda de três militares do mesmo lado, todos segurados no fim do passo, se resolve no próprio passo em que o último chegaria: cada um entra na célula para onde ia, juntos, e segue a ordem dele. Vale também para quatro, e para quem vai
+   lutar ou atacar prédio, não só para quem marcha. O mesmo teste reprova no código de antes.
+2. A roda que nasce em jogo (o alvo morre com o da frente no meio do passo, e vem a ordem de mover) termina com os três no destino.
+3. Nenhuma célula fica com dois militares no fim de passo nenhum, e ninguém ganha tempo: quem ainda anda dentro da roda anda o passo inteiro antes.
+4. Fila que termina em alguém parado, em quem anda ou em célula livre não é roda, e segue como antes. Roda com inimigo no meio também não troca, como na troca mútua.
+5. Sem roda fechada, nada muda: as gravações e referências continuam iguais. A que mudar é explicada no `PROGRESS.md` antes de regravada. O mesmo começo e os mesmos comandos continuam dando o mesmo estado.
+
 ### Bloco B7 — dez fases e roteiro
 
 #### K-COMBATE-FASE-COM-MARCOS — a fuga, o portão e os momentos em que o roteiro fala (só sim e dados)
@@ -11777,6 +11790,7 @@ passo seguinte ele tentava o mesmo posto, para sempre. No KaM o lugar é sortead
    `tools/jogar-campanha.js` são conferidos nas dez fases.
 7. **Fase de construir se constrói.** Toda fase de modo `construir` começa com armazém, carregador e obreiro do jogador. Em cada uma, uma rua e uma obra encomendadas no começo ficam prontas.
    (Achado em Santa Rita: quatro prédios sem rua e nenhum obreiro; nada do menu saía do chão, e o ouro não chegava à escola que formaria o obreiro.)
+8. **Toda investida pode sair.** Nenhuma investida do roteiro do inimigo pede mais homens que o teto da sobra dele. Acima do teto ela nunca acontece, e a pressão que a fase promete some calada.
 
 #### K-ARTE-PAISAGEM-DAS-DEZ-FASES — cada fase num lugar que se reconhece (só tela e dado de tela; a muralha de Cabedelo é dado de mapa, em commit próprio)
 **De onde vem.** O B7 pede uma paisagem por fase. A decisão, a pista e a pressão de cada uma estão em `docs/planos/2026-12-22-K-decisoes-por-fase.md`, e a paisagem conta onde a decisão acontece.
