@@ -11829,6 +11829,9 @@ e voltou à célula que o segundo já estava ocupando, e a ordem seguinte o mand
 8. **Desfecho.** Depois da fase 10, Januária entrega o título e faz a pergunta dela; a volta a Piancó mostra a vila no jogo, sob chuva, com as últimas falas.
 9. As páginas `/` e `/three.html` seguem jogando a campanha, com os objetivos novos em texto.
 10. **A dica espera a fala.** Com a caixa da abertura, do fecho ou de reler aberta, a caixa de dica não aparece por baixo dela. Fechada a caixa, a dica que estava aberta volta.
+11. **O botão do lugar mostra o lugar** (emenda de 2026-12-24, antes do código; as capturas mostraram o ancoradouro como uma tela toda escura). Apertado o botão, uma placa com o nome do lugar finca no ponto dele, por cima da névoa,
+    por 6 s de tela, também com o jogo parado; outro lugar troca a placa, e partida trocada a tira. Ela só usa o nome e o ponto do roteiro: não diz o que há lá. Fora disso o mapa segue sem nome escrito.
+12. **O fim cala o canto** (mesma emenda). Na vitória ou na derrota, a fala do canto e a fila dela somem no passo em que a partida acaba.
 
 #### K-ENTREGA-CAMPANHA-PELA-INTERFACE — as dez fases jogadas de ponta a ponta com mouse e teclado
 **De onde vem.** O aceite de B7 pede duas provas. Os alvos A a E são de `tools/jogar-campanha.js`, sem tela. Esta é a segunda: a campanha inteira no build
