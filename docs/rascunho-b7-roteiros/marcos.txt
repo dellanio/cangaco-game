@@ -1,0 +1,31 @@
+  frente t242 marco vicente-se-assusta
+  frente t322 marco vicente-corre
+frente: tick 470 fim derrota motivo {"tipo":"fugir"} fuga {"momento":"escapou","desde":470,"trecho":2} portao undefined vicente 124,60 marchando 828 ms
+    800 v 88 62 ocioso | meus 111,47marc 110,49marc 109,47marc 116,47marc 111,49marc 113,47marc 125,45marc 125,44marc 126,45marc 126,44marc
+    840 v 88 62 ocioso | meus 116,51marc 114,52marc 114,49marc 121,50marc 115,47marc 117,50marc 127,51marc 124,51marc 124,54marc 124,52marc
+  rota cortada t853 marco rota-cortada
+    880 v 88 62 ocioso | meus 121,52marc 120,52marc 119,52marc 124,54marc 120,49marc 123,52marc 122,57marc 122,56marc 121,57ocio 121,56ocio
+    920 v 88 62 ocioso | meus 124,55marc 124,54marc 124,51marc 121,59marc 124,52marc 124,56marc 120,57ocio 120,56ocio 121,57ocio 121,56ocio
+    960 v 88 62 ocioso | meus 121,58marc 124,58marc 124,55marc 121,60ocio 126,56marc 121,59ocio 120,57ocio 120,56ocio 121,57ocio 121,56ocio
+    1000 v 88 62 ocioso | meus 120,60ocio 120,61ocio 120,59ocio 121,60ocio 121,61ocio 121,59ocio 120,57ocio 120,56ocio 121,57ocio 121,56ocio
+    1040 v 88 62 ocioso | meus 120,60ocio 120,61ocio 120,59ocio 121,60ocio 121,61ocio 121,59ocio 120,57ocio 120,56ocio 121,57ocio 121,56ocio
+    1080 v 88 62 ocioso | meus 120,60ocio 120,61ocio 120,59ocio 121,60ocio 121,61ocio 121,59ocio 120,57ocio 120,56ocio 121,57ocio 121,56ocio
+    1120 v 88 62 ocioso | meus 120,60ocio 120,61ocio 120,59ocio 121,60ocio 121,61ocio 121,59ocio 120,57ocio 120,56ocio 121,57ocio 121,56ocio
+    1160 v 88 62 ocioso | meus 120,60ocio 120,61ocio 120,59ocio 121,60ocio 121,61ocio 121,59ocio 120,57ocio 120,56ocio 121,57ocio 121,56ocio
+    1200 v 88 62 ocioso | meus 120,60ocio 120,61ocio 120,59ocio 121,60ocio 121,61ocio 121,59ocio 120,57ocio 120,56ocio 121,57ocio 121,56ocio
+    1240 v 88 62 ocioso | meus 120,60ocio 120,61ocio 120,59ocio 121,60ocio 121,61ocio 121,59ocio 120,57ocio 120,56ocio 121,57ocio 121,56ocio
+    1280 v 88 62 ocioso | meus 120,60ocio 120,61ocio 120,59ocio 121,60ocio 121,61ocio 121,59ocio 120,57ocio 120,56ocio 121,57ocio 121,56ocio
+    1320 v 88 62 ocioso | meus 120,60ocio 120,61ocio 120,59ocio 121,60ocio 121,61ocio 121,59ocio 120,57ocio 120,56ocio 121,57ocio 121,56ocio
+    1360 v 88 62 ocioso | meus 120,60ocio 120,61ocio 120,59ocio 121,60ocio 121,61ocio 121,59ocio 120,57ocio 120,56ocio 121,57ocio 121,56ocio
+    1400 v 88 62 ocioso | meus 120,60ocio 120,61ocio 120,59ocio 121,60ocio 121,61ocio 121,59ocio 120,57ocio 120,56ocio 121,57ocio 121,56ocio
+  rota cortada t1418 marco vicente-se-assusta
+    1440 v 88 62 ocioso | meus 120,60ocio 120,61ocio 120,59ocio 121,60ocio 121,61ocio 121,59ocio 120,57ocio 120,56ocio 121,57ocio 121,56ocio
+    1480 v 88 62 ocioso | meus 120,60ocio 120,61ocio 120,59ocio 121,60ocio 121,61ocio 121,59ocio 120,57ocio 120,56ocio 121,57ocio 121,56ocio
+  rota cortada t1498 marco vicente-corre
+    1520 v 92 60 marchando | meus 120,60ocio 120,61ocio 120,59ocio 121,60ocio 121,61ocio 121,59ocio 120,57ocio 120,56ocio 121,57ocio 121,56ocio
+    1560 v 102 60 marchando | meus 120,60ocio 120,61ocio 120,59ocio 121,60ocio 121,61ocio 121,59ocio 120,57ocio 120,56ocio 121,57ocio 121,56ocio
+    1600 v 112 60 marchando | meus 120,60ocio 120,61ocio 120,59ocio 121,60ocio 121,61ocio 121,59ocio 120,57ocio 120,56ocio 121,57ocio 121,56ocio
+  rota cortada t1614 marco vicente-cercado
+    1640 v 116 60 ocioso | meus 117,60ocio 120,61ocio 120,59ocio 121,60ocio 121,61ocio 121,59ocio 120,57ocio 120,56ocio 121,57ocio 121,56ocio
+    1680 v 116 60 ocioso | meus 117,60ocio 120,61ocio 120,59ocio 121,60ocio 121,61ocio 121,59ocio 120,57ocio 120,56ocio 121,57ocio 121,56ocio
+rota cortada: tick 1706 fim vitoria motivo null fuga {"momento":"cercada","desde":1614,"trecho":2} portao undefined vicente 116,60 ocioso 1433 ms

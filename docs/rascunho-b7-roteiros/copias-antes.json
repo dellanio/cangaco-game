@@ -1,0 +1,368 @@
+{
+ "22": {
+  "costas/corn@1": [
+   1,
+   "bdd4bbae123578ec"
+  ],
+  "costas/timber@1": [
+   1,
+   "331015b4c0986e25"
+  ],
+  "gente/bowman@1": [
+   6,
+   "c7bb707c1c9d7f46"
+  ],
+  "gente/carpenter@1": [
+   1,
+   "c52b95d316e1c5b3"
+  ],
+  "gente/farmer@1": [
+   1,
+   "f93806122f10edcf"
+  ],
+  "gente/knight@1": [
+   1,
+   "16ed4a9bbb28d6ad"
+  ],
+  "gente/laborer@1": [
+   2,
+   "dad6262c59ccde59"
+  ],
+  "gente/militia@1": [
+   6,
+   "a78184867d395672"
+  ],
+  "gente/serf@1": [
+   4,
+   "a6ebb3718f65aecd"
+  ],
+  "mercadorias/corn@2": [
+   2,
+   "64c4cdea269b3b4b"
+  ],
+  "mercadorias/loaves@2": [
+   5,
+   "ee2f3fa69ac363d3"
+  ],
+  "mercadorias/stone@2": [
+   5,
+   "f1b15f6ed8f8416d"
+  ],
+  "mercadorias/timber@2": [
+   5,
+   "6e8ee5403870167e"
+  ],
+  "mercadorias/tree_trunk@2": [
+   5,
+   "0d46eceb004bb44c"
+  ],
+  "plantas/carvao@1": [
+   1,
+   "60a935844e989e5a"
+  ],
+  "plantas/facheiro@1": [
+   1,
+   "55cb279dff9f3f30"
+  ],
+  "plantas/juazeiro@1": [
+   6,
+   "618bf6c0578a18fd"
+  ],
+  "plantas/lajedo@1": [
+   13,
+   "00a5ec43eece4f57"
+  ],
+  "plantas/macambira@2": [
+   4,
+   "fec7319315f73703"
+  ],
+  "plantas/mandacaru@1": [
+   1,
+   "8b4e748e019edfcb"
+  ],
+  "plantas/milho-broto@1": [
+   2,
+   "a0a97ee19abe69df"
+  ],
+  "plantas/milho-maduro@1": [
+   9,
+   "2a593a59f55f5c88"
+  ],
+  "plantas/milho-verde@1": [
+   2,
+   "7c51e748b4effe5c"
+  ],
+  "plantas/pedras@1": [
+   165,
+   "4153f491863f2ecb"
+  ],
+  "plantas/umbuzeiro@1": [
+   2,
+   "9b22ae4cd7f01601"
+  ],
+  "plantas/xique-xique@2": [
+   3,
+   "4856091fad37bd47"
+  ],
+  "predios/bakery@2": [
+   1,
+   "6bf99bef37c35f65"
+  ],
+  "predios/farm@2": [
+   1,
+   "5167299f4b3bc901"
+  ],
+  "predios/mill@2": [
+   1,
+   "8b91b43c85b0aa9c"
+  ],
+  "predios/sawmill@2": [
+   1,
+   "13411ea91f50fb48"
+  ],
+  "predios/storehouse@2": [
+   1,
+   "7bb5d70248ccabef"
+  ]
+ },
+ "44": {
+  "costas/corn@0": [
+   1,
+   "bdd4bbae123578ec"
+  ],
+  "costas/timber@0": [
+   1,
+   "331015b4c0986e25"
+  ],
+  "gente/bowman@0": [
+   6,
+   "c7bb707c1c9d7f46"
+  ],
+  "gente/carpenter@0": [
+   1,
+   "c52b95d316e1c5b3"
+  ],
+  "gente/farmer@0": [
+   1,
+   "f93806122f10edcf"
+  ],
+  "gente/knight@0": [
+   1,
+   "16ed4a9bbb28d6ad"
+  ],
+  "gente/laborer@0": [
+   2,
+   "dad6262c59ccde59"
+  ],
+  "gente/militia@0": [
+   6,
+   "a78184867d395672"
+  ],
+  "gente/serf@0": [
+   4,
+   "a6ebb3718f65aecd"
+  ],
+  "mercadorias/corn@1": [
+   2,
+   "64c4cdea269b3b4b"
+  ],
+  "mercadorias/loaves@1": [
+   5,
+   "ee2f3fa69ac363d3"
+  ],
+  "mercadorias/stone@1": [
+   5,
+   "f1b15f6ed8f8416d"
+  ],
+  "mercadorias/timber@1": [
+   5,
+   "6e8ee5403870167e"
+  ],
+  "mercadorias/tree_trunk@1": [
+   5,
+   "0d46eceb004bb44c"
+  ],
+  "plantas/capim@1": [
+   1031,
+   "e28a0b010d56f8d7"
+  ],
+  "plantas/facheiro@1": [
+   1,
+   "55cb279dff9f3f30"
+  ],
+  "plantas/juazeiro@1": [
+   6,
+   "618bf6c0578a18fd"
+  ],
+  "plantas/lajedo@1": [
+   13,
+   "00a5ec43eece4f57"
+  ],
+  "plantas/macambira@1": [
+   4,
+   "fec7319315f73703"
+  ],
+  "plantas/mandacaru@1": [
+   1,
+   "8b4e748e019edfcb"
+  ],
+  "plantas/milho-broto@1": [
+   2,
+   "a0a97ee19abe69df"
+  ],
+  "plantas/milho-maduro@1": [
+   9,
+   "2a593a59f55f5c88"
+  ],
+  "plantas/milho-verde@1": [
+   2,
+   "7c51e748b4effe5c"
+  ],
+  "plantas/pedras@1": [
+   53,
+   "3de327190e51d39b"
+  ],
+  "plantas/umbuzeiro@1": [
+   2,
+   "9b22ae4cd7f01601"
+  ],
+  "plantas/xique-xique@1": [
+   3,
+   "4856091fad37bd47"
+  ],
+  "predios/bakery@1": [
+   1,
+   "6bf99bef37c35f65"
+  ],
+  "predios/farm@1": [
+   1,
+   "5167299f4b3bc901"
+  ],
+  "predios/mill@1": [
+   1,
+   "8b91b43c85b0aa9c"
+  ],
+  "predios/sawmill@1": [
+   1,
+   "13411ea91f50fb48"
+  ],
+  "predios/storehouse@1": [
+   1,
+   "7bb5d70248ccabef"
+  ]
+ },
+ "80": {
+  "costas/corn@0": [
+   1,
+   "bdd4bbae123578ec"
+  ],
+  "costas/timber@0": [
+   1,
+   "331015b4c0986e25"
+  ],
+  "gente/bowman@0": [
+   6,
+   "c7bb707c1c9d7f46"
+  ],
+  "gente/carpenter@0": [
+   1,
+   "c52b95d316e1c5b3"
+  ],
+  "gente/knight@0": [
+   1,
+   "16ed4a9bbb28d6ad"
+  ],
+  "gente/laborer@0": [
+   2,
+   "dad6262c59ccde59"
+  ],
+  "gente/militia@0": [
+   6,
+   "a78184867d395672"
+  ],
+  "gente/serf@0": [
+   4,
+   "a6ebb3718f65aecd"
+  ],
+  "mercadorias/corn@1": [
+   2,
+   "64c4cdea269b3b4b"
+  ],
+  "mercadorias/loaves@1": [
+   5,
+   "ee2f3fa69ac363d3"
+  ],
+  "mercadorias/stone@1": [
+   5,
+   "f1b15f6ed8f8416d"
+  ],
+  "mercadorias/timber@1": [
+   5,
+   "6e8ee5403870167e"
+  ],
+  "mercadorias/tree_trunk@1": [
+   5,
+   "0d46eceb004bb44c"
+  ],
+  "plantas/capim@0": [
+   464,
+   "078b5488dda0f7e4"
+  ],
+  "plantas/facheiro@0": [
+   1,
+   "55cb279dff9f3f30"
+  ],
+  "plantas/juazeiro@0": [
+   3,
+   "6a281aec0c90e4e5"
+  ],
+  "plantas/lajedo@0": [
+   4,
+   "090bed3860bb3390"
+  ],
+  "plantas/macambira@1": [
+   1,
+   "3a9af637516811af"
+  ],
+  "plantas/milho-broto@0": [
+   2,
+   "a0a97ee19abe69df"
+  ],
+  "plantas/milho-maduro@0": [
+   6,
+   "a85d4fc93fa829fe"
+  ],
+  "plantas/milho-verde@0": [
+   2,
+   "7c51e748b4effe5c"
+  ],
+  "plantas/pedras@0": [
+   13,
+   "2893ba64b1672bbc"
+  ],
+  "plantas/xique-xique@1": [
+   2,
+   "60aca93adf660faa"
+  ],
+  "predios/bakery@0": [
+   1,
+   "6bf99bef37c35f65"
+  ],
+  "predios/farm@0": [
+   1,
+   "5167299f4b3bc901"
+  ],
+  "predios/mill@0": [
+   1,
+   "8b91b43c85b0aa9c"
+  ],
+  "predios/sawmill@0": [
+   1,
+   "13411ea91f50fb48"
+  ],
+  "predios/storehouse@0": [
+   1,
+   "7bb5d70248ccabef"
+  ]
+ }
+}

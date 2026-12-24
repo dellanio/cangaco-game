@@ -1,0 +1,77 @@
+{
+  "commit": "1a6a790053214f0c04d01109b2226923f214995b",
+  "maquina": "AMD Ryzen 7 5800H with Radeon Graphics         ",
+  "segundos": 5,
+  "janela": [
+    1920,
+    1080
+  ],
+  "linhas": [
+    {
+      "pagina": "sertao.html",
+      "caso": "vila-120",
+      "placaPedida": "radeon",
+      "gpu": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "placaCerta": true,
+      "corrida": 1,
+      "fps": 125.9,
+      "quadroMs": {
+        "p50": 6.1,
+        "p95": 12.2,
+        "p99": 18.2
+      },
+      "cpuMs": {
+        "p50": 0.7,
+        "p95": 8,
+        "p99": 13.9
+      },
+      "ticksEsperados": 50,
+      "ticks": 50,
+      "duracao": 5,
+      "chamadas": 13,
+      "triangulos": 261399,
+      "unidades": 114,
+      "lutando": 5,
+      "visiveis": 114,
+      "resolucao": [
+        1660,
+        1080
+      ],
+      "dpr": 1,
+      "heapMB": 103
+    },
+    {
+      "pagina": "sertao.html",
+      "caso": "vila-120",
+      "placaPedida": "rtx",
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "placaCerta": true,
+      "corrida": 1,
+      "fps": 60,
+      "quadroMs": {
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8
+      },
+      "cpuMs": {
+        "p50": 0.6,
+        "p95": 1.3,
+        "p99": 1.8
+      },
+      "ticksEsperados": 50,
+      "ticks": 50,
+      "duracao": 5,
+      "chamadas": 14,
+      "triangulos": 269959,
+      "unidades": 114,
+      "lutando": 5,
+      "visiveis": 114,
+      "resolucao": [
+        1660,
+        1080
+      ],
+      "dpr": 1,
+      "heapMB": 104
+    }
+  ]
+}

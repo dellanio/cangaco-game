@@ -1,0 +1,2 @@
+data/campanha/fase-10-cabedelo.json
+tools/tiled/fases/fase-10-cabedelo.tmj

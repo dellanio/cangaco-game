@@ -1,0 +1,86 @@
+500  meus 14 em 22,14 (fome 17500..17500) mortos 0 | deles 24 mortos 0 | moedas 38 facoes 0 tabua 32 pao 25 | civis labo,labo,labo,serf,serf,serf,serf,serf,serf,ston,wood | predios store,schoo,barra,stabl,quarr*,woodc* | deles 4 
+1000  meus 14 em 22,14 (fome 17000..17000) mortos 0 | deles 24 mortos 0 | moedas 38 facoes 0 tabua 29 pao 25 | civis labo,labo,labo,serf,serf,serf,serf,serf,serf,ston,wood | predios store,schoo,barra,stabl,quarr,woodc* | deles 4 
+1500  meus 14 em 22,14 (fome 16500..16500) mortos 0 | deles 24 mortos 0 | moedas 38 facoes 0 tabua 29 pao 25 | civis labo,labo,labo,serf,serf,serf,serf,serf,serf,ston,wood | predios store,schoo,barra,stabl,quarr,woodc* | deles 4 
+2000  meus 14 em 22,14 (fome 16000..16000) mortos 0 | deles 24 mortos 0 | moedas 37 facoes 0 tabua 25 pao 25 | civis carp,labo,labo,labo,serf,serf,serf,serf,serf,serf,ston,wood | predios store,schoo,barra,stabl,quarr,woodc,sawmi* | deles 5 
+2500  meus 14 em 22,14 (fome 15500..15500) mortos 0 | deles 24 mortos 0 | moedas 37 facoes 0 tabua 25 pao 25 | civis carp,labo,labo,labo,serf,serf,serf,serf,serf,serf,ston,wood | predios store,schoo,barra,stabl,quarr,woodc,sawmi | deles 5 
+3000  meus 14 em 22,14 (fome 15000..15000) mortos 0 | deles 24 mortos 0 | moedas 36 facoes 0 tabua 23 pao 25 | civis carp,carp,labo,labo,labo,serf,serf,serf,serf,serf,serf,ston,wood | predios store,schoo,barra,stabl,quarr,woodc,sawmi,weapo* | deles 5 
+3500  meus 14 em 22,14 (fome 14500..14500) mortos 0 | deles 24 mortos 0 | moedas 36 facoes 0 tabua 25 pao 25 | civis carp,carp,labo,labo,labo,serf,serf,serf,serf,serf,serf,ston,wood | predios store,schoo,barra,stabl,quarr,woodc,sawmi,weapo* | deles 6 
+4000  meus 14 em 22,14 (fome 14000..14000) mortos 0 | deles 24 mortos 0 | moedas 34 facoes 1 tabua 22 pao 25 | civis carp,carp,labo,labo,labo,serf,serf,serf,serf,serf,serf,ston,wood | predios store,schoo,barra,stabl,quarr,woodc,sawmi,weapo | deles 6 
+4500  meus 15 em 22,15 (fome 13500..17670) mortos 0 | deles 24 mortos 0 | moedas 34 facoes 1 tabua 21 pao 25 | civis carp,carp,labo,labo,labo,serf,serf,serf,serf,serf,serf,ston,wood | predios store,schoo,barra,stabl,quarr,woodc,sawmi,weapo | deles 6 
+5000  meus 17 em 22,15 (fome 13000..17920) mortos 0 | deles 25 mortos 0 | moedas 33 facoes 0 tabua 21 pao 25 | civis carp,carp,labo,labo,labo,serf,serf,serf,serf,serf,serf,ston,wood | predios store,schoo,barra,stabl,quarr,woodc,sawmi,weapo | deles 6 
+5312 SAIU meus 18 em 22,15 (fome 12688..17998) mortos 0 | deles 25 mortos 0 | moedas 32 facoes 0 tabua 19 pao 25 | civis carp,carp,labo,labo,labo,serf,serf,serf,serf,serf,serf,ston,wood | predios store,schoo,barra,stabl,quarr,woodc,sawmi,weapo | deles 6 
+5321 ociosos 0/18 caixa 18..26 11..19 inimigos perto 0 outros  | MoveUnits 18 {"gx":34,"gy":75}
+5500  meus 18 em 32,35 (fome 12500..17810) mortos 0 | deles 26 mortos 0 | moedas 31 facoes 1 tabua 16 pao 25 | civis carp,carp,labo,labo,labo,serf,serf,serf,serf,serf,serf,ston,wood | predios store,schoo,barra,stabl,quarr,woodc,sawmi,weapo | deles 7 
+5921 ociosos 1/19 caixa 18..37 12..88 inimigos perto 0 outros  | MoveUnits 18 {"gx":30,"gy":79}
+6000  meus 19 em 25,80 (fome 12000..17670) mortos 0 | deles 26 mortos 0 | moedas 30 facoes 1 tabua 15 pao 25 | civis carp,carp,labo,labo,labo,serf,serf,serf,serf,serf,serf,ston,wood | predios store,schoo,barra,stabl,quarr,woodc,sawmi,weapo | deles 7 
+6001 ociosos 1/19 caixa 17..33 12..92 inimigos perto 0 outros  | MoveUnits 18 {"gx":34,"gy":109}
+6281 ociosos 2/20 caixa 17..37 12..122 inimigos perto 0 outros  | MoveUnits 18 {"gx":29,"gy":113}
+6361 ociosos 2/20 caixa 16..32 12..126 inimigos perto 0 outros  | MoveUnits 18 {"gx":28,"gy":121}
+6461 ociosos 3/21 caixa 15..30 10..134 inimigos perto 0 outros  | MoveUnits 18 {"gx":23,"gy":125}
+6500  meus 21 em 19,112 (fome 11500..17920) mortos 0 | deles 27 mortos 0 | moedas 29 facoes 0 tabua 13 pao 25 | civis carp,carp,labo,labo,labo,serf,serf,serf,serf,serf,serf,ston,wood | predios store,schoo,barra,stabl,quarr,woodc,sawmi,weapo | deles 7 
+6521 ociosos 3/21 caixa 10..26 10..138 inimigos perto 0 outros  | MoveUnits 18 {"gx":23,"gy":131}
+6581 ociosos 3/21 caixa 10..26 10..144 inimigos perto 0 outros  | MoveUnits 18 {"gx":18,"gy":135}
+6661 ociosos 3/21 caixa 17..19 10..148 inimigos perto 0 outros  | MoveUnits 18 {"gx":22,"gy":138}
+6781 ociosos 3/21 caixa 17..34 10..150 inimigos perto 6 outros  | MoveUnits 18 {"gx":26,"gy":142}
+6901 ociosos 4/22 caixa 13..29 10..155 inimigos perto 6 outros u18/indo_atacar@17,151 u19/indo_atacar@18,150 u20/indo_atacar@13,155 u21/indo_atacar@19,149 u22/indo_atacar@20,148 u23/indo_atacar@16,152 | AttackBuilding 18 "p8"
+7000  meus 22 em 26,117 (fome 11000..17810) mortos 0 | deles 28 mortos 0 | moedas 27 facoes 0 tabua 7 pao 25 | civis carp,carp,labo,labo,labo,serf,serf,serf,serf,serf,serf,ston,wood | predios store,schoo,barra,stabl,quarr,woodc,sawmi,weapo | deles 7 
+7181 ociosos 7/19 caixa 17..36 10..140 inimigos perto 1 outros u18/indo_lutar@35,132 u19/indo_lutar@35,135 u20/indo_lutar@35,136 u21/indo_lutar@35,134 u22/indo_lutar@36,134 u23/indo_lutar@34,133 | AttackUnit 3 "u55"
+7421 ociosos 5/19 caixa 17..40 10..140 inimigos perto 0 outros  | MoveUnits 14 {"gx":60,"gy":132}
+7500  meus 19 em 41,103 (fome 10500..17670) mortos 4 | deles 22 mortos 6 | moedas 26 facoes 1 tabua 7 pao 25 | civis carp,carp,labo,labo,labo,serf,serf,serf,serf,serf,serf,ston,wood | predios store,schoo,barra,stabl,quarr,woodc,sawmi,weapo | deles 6 
+7621 ociosos 6/20 caixa 17..71 10..143 inimigos perto 3 outros  | MoveUnits 14 {"gx":64,"gy":137}
+7701 ociosos 6/20 caixa 17..66 10..148 inimigos perto 3 outros  | MoveUnits 14 {"gx":62,"gy":145}
+7761 ociosos 8/20 caixa 17..64 10..156 inimigos perto 3 outros u18/indo_lutar@54,153 u20/indo_lutar@51,156 u21/indo_lutar@57,150 u22/indo_lutar@56,151 u23/indo_lutar@53,152 u24/indo_lutar@52,155 | AttackUnit 8 "u299"
+7781 ociosos 6/20 caixa 17..64 10..154 inimigos perto 3 outros u18/indo_lutar@57,150 u20/indo_lutar@53,154 u21/indo_lutar@59,148 u22/indo_lutar@58,149 u23/indo_lutar@56,149 u24/indo_lutar@54,153 | AttackUnit 5 "u299"
+7801 ociosos 6/20 caixa 17..63 10..153 inimigos perto 2 outros u18/indo_lutar@60,149 u19/indo_lutar@54,153 u21/indo_lutar@61,149 u26/indo_lutar@63,147 u300/indo_lutar@61,147 | AttackUnit 5 "u321"
+7821 ociosos 6/20 caixa 17..64 10..150 inimigos perto 2 outros u18/lutando@62,150 u19/indo_lutar@57,150 u20/indo_lutar@58,149 u21/lutando@62,149 u22/indo_lutar@60,149 u23/indo_lutar@59,148 | AttackUnit 4 "u380"
+7841 ociosos 6/20 caixa 17..64 10..152 inimigos perto 1 outros u18/lutando@62,150 u19/indo_lutar@60,152 u20/lutando@61,152 u21/lutando@63,150 u22/lutando@61,150 u23/indo_lutar@60,151 | AttackUnit 6 "u380"
+7901 ociosos 7/21 caixa 17..64 9..154 inimigos perto 0 outros  | MoveUnits 14 {"gx":66,"gy":146}
+7961 ociosos 7/21 caixa 17..75 9..157 inimigos perto 0 outros  | MoveUnits 14 {"gx":74,"gy":147}
+8000  meus 21 em 57,105 (fome 10000..17890) mortos 4 | deles 20 mortos 9 | moedas 25 facoes 0 tabua 5 pao 25 | civis carp,carp,labo,labo,labo,serf,serf,serf,serf,serf,serf,ston,wood | predios store,schoo,barra,stabl,quarr,woodc,sawmi,weapo | deles 6 
+8021 ociosos 7/21 caixa 17..85 9..158 inimigos perto 6 outros  | MoveUnits 14 {"gx":83,"gy":148}
+8101 ociosos 7/21 caixa 17..94 9..159 inimigos perto 6 outros  | MoveUnits 14 {"gx":90,"gy":149}
+8131 ociosos 11/21 caixa 17..101 9..160 inimigos perto 7 outros  | FeedUnits 2 ""
+8161 ociosos 7/21 caixa 17..101 9..160 inimigos perto 7 outros  | MoveUnits 14 {"gx":98,"gy":151}
+8201 ociosos 7/21 caixa 17..109 9..162 inimigos perto 7 outros u18/indo_lutar@106,159 u19/indo_lutar@108,161 u20/indo_lutar@104,157 u21/indo_lutar@105,158 u22/indo_lutar@109,162 u23/indo_lutar@107,160 | AttackUnit 8 "u38"
+8221 ociosos 7/21 caixa 17..106 9..159 inimigos perto 7 outros u18/indo_lutar@104,156 u19/indo_lutar@105,158 u20/indo_lutar@102,155 u21/indo_lutar@103,155 u22/indo_lutar@106,159 u23/indo_lutar@105,157 | AttackUnit 2 "u38"
+8241 ociosos 7/21 caixa 17..104 9..156 inimigos perto 7 outros u18/indo_lutar@100,152 u19/indo_lutar@103,155 u20/indo_lutar@101,155 u21/indo_lutar@99,151 u22/indo_lutar@104,156 u23/indo_lutar@101,153 | AttackUnit 4 "u38"
+8361 ociosos 8/17 caixa 16..99 9..150 inimigos perto 3 outros u18/lutando@96,148 u19/indo_lutar@96,145 u22/indo_lutar@98,150 u23/lutando@95,147 u24/indo_lutar@98,146 u26/indo_lutar@99,148 | AttackUnit 1 "u42"
+8381 ociosos 8/17 caixa 16..99 9..150 inimigos perto 2 outros u18/indo_lutar@96,148 u19/indo_lutar@96,147 u22/indo_lutar@96,150 u23/indo_lutar@95,148 u24/indo_lutar@96,146 u26/indo_lutar@99,148 | AttackUnit 6 "u39"
+8441 ociosos 8/16 caixa 16..97 9..149 inimigos perto 1 outros u18/indo_atacar@97,147 u19/indo_atacar@97,145 u22/indo_atacar@97,149 u23/indo_atacar@97,148 u24/indo_atacar@97,146 u26/indo_atacar@96,147 | AttackBuilding 8 "p6"
+8500  meus 16 em 56,74 (fome 9500..17780) mortos 10 | deles 14 mortos 15 | moedas 23 facoes 0 tabua 1 pao 23 | civis carp,carp,labo,labo,labo,serf,serf,serf,serf,serf,serf,ston,wood | predios store,schoo,barra,stabl,quarr,woodc,sawmi,weapo | deles 6 
+8731 ociosos 12/17 caixa 16..92 8..134 inimigos perto 0 outros u18/indo_atacar@89,134 u19/atacando@91,132 u24/atacando@92,132 u285/atacando@89,131 u300/atacando@90,132 | FeedUnits 2 ""
+8841 ociosos 9/17 caixa 16..92 8..132 inimigos perto 0 outros  | MoveUnits 8 {"gx":132,"gy":120}
+9000  meus 17 em 65,64 (fome 9000..17640) mortos 10 | deles 14 mortos 16 | moedas 22 facoes 1 tabua 1 pao 21 | civis carp,carp,labo,labo,labo,serf,serf,serf,serf,serf,serf,ston,wood | predios store,schoo,barra,stabl,quarr,woodc,sawmi,weapo | deles 5 
+9201 ociosos 10/18 caixa 16..139 9..127 inimigos perto 0 outros  | MoveUnits 8 {"gx":139,"gy":120}
+9261 ociosos 10/18 caixa 16..146 9..127 inimigos perto 2 outros  | MoveUnits 8 {"gx":145,"gy":120}
+9321 ociosos 10/18 caixa 16..152 9..127 inimigos perto 6 outros  | MoveUnits 8 {"gx":151,"gy":121}
+9361 ociosos 10/18 caixa 16..158 9..128 inimigos perto 9 outros u18/indo_lutar@156,126 u19/indo_lutar@157,127 u22/indo_lutar@154,124 u23/indo_lutar@155,125 u24/indo_lutar@158,128 | FeedUnits 2 "" ; AttackUnit 5 "u459"
+9381 ociosos 10/18 caixa 16..156 9..124 inimigos perto 9 outros u18/lutando@156,121 u19/indo_lutar@156,123 u22/lutando@154,121 u23/indo_lutar@155,122 u24/indo_lutar@156,124 u26/indo_lutar@151,121 | AttackUnit 3 "u459"
+9421 ociosos 10/18 caixa 16..158 9..123 inimigos perto 8 outros u18/indo_lutar@156,121 u19/indo_lutar@158,119 u22/indo_lutar@154,123 u23/indo_lutar@155,122 u24/indo_lutar@157,120 u26/indo_lutar@153,120 | AttackUnit 8 "u359"
+9441 ociosos 11/18 caixa 16..158 9..120 inimigos perto 7 outros u18/lutando@156,117 u19/lutando@158,117 u22/indo_lutar@156,120 u23/indo_lutar@156,119 u24/lutando@157,117 u26/indo_lutar@154,119 | AttackUnit 1 "u432"
+9500  meus 19 em 75,56 (fome 8500..17950) mortos 10 | deles 12 mortos 19 | moedas 21 facoes 0 tabua 3 pao 19 | civis carp,carp,labo,labo,labo,serf,serf,serf,serf,serf,serf,ston,wood | predios store,schoo,barra,stabl,quarr,woodc,sawmi,weapo | deles 5 
+9501 ociosos 11/19 caixa 16..158 8..120 inimigos perto 6 outros  | MoveUnits 8 {"gx":158,"gy":121}
+9561 ociosos 11/19 caixa 16..159 8..127 inimigos perto 6 outros  | MoveUnits 8 {"gx":159,"gy":125}
+9601 ociosos 12/19 caixa 16..160 8..132 inimigos perto 6 outros  | MoveUnits 8 {"gx":159,"gy":125}
+9641 ociosos 11/19 caixa 16..164 8..132 inimigos perto 6 outros u26/indo_lutar@159,125 u285/indo_lutar@160,126 u300/indo_lutar@158,124 | AttackUnit 3 "u45"
+9661 ociosos 11/19 caixa 16..166 8..132 inimigos perto 6 outros u18/indo_lutar@164,130 u19/indo_lutar@165,130 u22/indo_lutar@166,132 u23/indo_lutar@162,128 u24/indo_lutar@163,129 u26/lutando@161,124 | AttackUnit 5 "u44"
+9681 ociosos 11/19 caixa 16..165 8..129 inimigos perto 5 outros u18/lutando@163,128 u19/indo_lutar@164,129 u22/indo_lutar@165,129 u23/lutando@162,128 u24/lutando@164,128 u26/lutando@161,124 | AttackUnit 2 "u46" ; AttackUnit 1 "u44"
+9701 ociosos 11/18 caixa 16..165 8..128 inimigos perto 4 outros u18/lutando@163,128 u19/lutando@165,128 u22/lutando@165,127 u23/lutando@162,128 u24/lutando@164,128 u26/lutando@161,124 | AttackUnit 1 "u47"
+9801 ociosos 11/17 caixa 16..166 8..127 inimigos perto 0 outros u18/indo_atacar@164,125 u19/indo_atacar@166,127 u22/indo_atacar@165,126 u23/indo_atacar@163,124 u24/indo_atacar@165,125 u300/indo_atacar@161,125 | AttackBuilding 6 "p7"
+10000  meus 17 em 69,48 (fome 8000..17941) mortos 12 | deles 6 mortos 25 | moedas 21 facoes 0 tabua 3 pao 19 | civis carp,carp,labo,labo,labo,serf,serf,serf,serf,serf,serf,ston,wood | predios store,schoo,barra,stabl,quarr,woodc,sawmi,weapo | deles 5 
+10241 ociosos 11/16 caixa 16..165 8..117 inimigos perto 1 outros u18/indo_lutar@164,117 u19/indo_lutar@162,117 u22/indo_lutar@165,116 u23/indo_lutar@163,117 u24/indo_lutar@165,117 | AttackUnit 5 "u479"
+10341 ociosos 11/16 caixa 16..162 8..120 inimigos perto 0 outros  | MoveUnits 5 {"gx":147,"gy":63}
+10500  meus 16 em 60,34 (fome 7500..17854) mortos 13 | deles 6 mortos 26 | moedas 21 facoes 0 tabua 3 pao 19 | civis carp,carp,labo,labo,labo,serf,serf,serf,serf,serf,serf,ston,wood | predios store,schoo,barra,stabl,quarr,woodc,sawmi,weapo | deles 4 
+10621 ociosos 11/16 caixa 16..149 8..65 inimigos perto 0 outros  | MoveUnits 5 {"gx":146,"gy":51}
+10681 ociosos 11/16 caixa 16..148 8..52 inimigos perto 6 outros  | MoveUnits 5 {"gx":148,"gy":48}
+10701 ociosos 11/16 caixa 16..150 8..50 inimigos perto 6 outros u18/indo_lutar@148,48 u19/indo_lutar@149,49 u23/indo_lutar@150,50 | AttackUnit 3 "u32"
+10841 ociosos 0/11 caixa 16..20 8..12 inimigos perto 0 outros  | MoveUnits 11 {"gx":76,"gy":31}
+11000  meus 11 em 37,15 (fome 12670..16450) mortos 18 | deles 6 mortos 27 | moedas 21 facoes 0 tabua 3 pao 20 | civis carp,carp,labo,labo,labo,serf,serf,serf,serf,serf,serf,ston,wood | predios store,schoo,barra,stabl,quarr,woodc,sawmi,weapo | deles 4 
+11341 ociosos 0/11 caixa 73..78 26..34 inimigos perto 0 outros  | MoveUnits 11 {"gx":114,"gy":31}
+11500  meus 11 em 93,31 (fome 12170..15950) mortos 18 | deles 6 mortos 27 | moedas 21 facoes 0 tabua 3 pao 20 | civis carp,carp,labo,labo,labo,serf,serf,serf,serf,serf,serf,ston,wood | predios store,schoo,barra,stabl,quarr,woodc,sawmi,weapo | deles 4 
+11741 ociosos 0/11 caixa 111..117 29..34 inimigos perto 0 outros  | MoveUnits 11 {"gx":118,"gy":32}
+11801 ociosos 0/11 caixa 115..121 30..35 inimigos perto 0 outros  | MoveUnits 11 {"gx":121,"gy":34}
+11861 ociosos 0/11 caixa 118..124 32..37 inimigos perto 0 outros  | MoveUnits 11 {"gx":125,"gy":34}
+11901 ociosos 0/11 caixa 121..128 32..37 inimigos perto 0 outros  | MoveUnits 11 {"gx":129,"gy":33}
+11961 ociosos 0/12 caixa 18..132 12..36 inimigos perto 0 outros  | MoveUnits 12 {"gx":119,"gy":32}
+12000  meus 12 em 116,31 (fome 11670..17910) mortos 18 | deles 7 mortos 27 | moedas 20 facoes 0 tabua 5 pao 22 | civis carp,carp,ston,wood | predios store,schoo,barra,stabl,quarr,woodc,sawmi,weapo | deles 4 derrota

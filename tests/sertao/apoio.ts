@@ -35,7 +35,7 @@ export function acervoDoDisco(): Acervo {
   const camadas = (): DataArrayTexture => new DataArrayTexture(new Uint8Array(4), 1, 1, 1);
   pronto = {
     texturas: { cor: camadas(), relevo: camadas(), ruido: new DataTexture(new Uint8Array(4), 1, 1), descartar() { /* nada na placa */ } },
-    plantas: grupo('plantas'), predios: grupo('predios'), mercadorias: grupo('mercadorias'), gente: grupo('gente'), icones: new Map(),
+    plantas: grupo('plantas'), predios: grupo('predios'), mercadorias: grupo('mercadorias'), gente: grupo('gente'), cenario: grupo('cenario'), icones: new Map(),
     poses: juntarPoses(lerPoses(bytes('gente/pe.poses').buffer as ArrayBuffer, 'pe'), lerPoses(bytes('gente/montado.poses').buffer as ArrayBuffer, 'montado')),
     descartar() { /* fica para o proximo teste */ },
   };

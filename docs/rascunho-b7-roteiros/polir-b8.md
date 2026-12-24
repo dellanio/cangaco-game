@@ -1,0 +1,1 @@
+- borda do mapa: chao iluminado cortado reto na borda (fase 10, oeste, x=298 na foto vila-chuva); desvanecer nas 2 ultimas celulas

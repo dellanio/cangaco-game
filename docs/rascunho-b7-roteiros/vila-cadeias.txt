@@ -1,0 +1,120 @@
+== A plano como esta
+  31 planta woodcutters em 25,31, rua de 3
+  61 planta quarry em 28,27, rua de 5
+  91 planta inn em 38,30, rua de 5
+  631 planta sawmill em 32,27, rua de 5
+ t1000 armazem pedra 4 tabua 30 tora 0 ouro 9 | ruas 17 planejadas 2 canteiro 2
+    obras: quarry obra hp0 {"faltam":{"timber":3,"stone":2},"nivelamento":60} ; sawmill obra hp0 {"faltam":{"timber":4,"stone":3},"nivelamento":80}
+    gente: {serf/indo_buscar:2,serf/indo_entregar:2,laborer/esperando_material:5,woodcutter/indo_colher:1,stonemason/ocioso:1}
+    tarefas: {assentar-estrada::aberta:2,construir::reclamada:5,construir::aberta:3,comer::aberta:5,material-para-obra:timber:aberta:4,material-para-obra:stone:aberta:5,material-para-obra:timber:carregando:1,material-para-obra:timber:reclamada:2,colher::reclamada:1,ouro-para-escola:gold:carregando:1}
+    fez: {}
+  1351 planta farm em 20,30, rua de 5
+  1381 planta gold_mine em 17,32, rua de 6
+ t2000 armazem pedra 0 tabua 17 tora 0 ouro 3 | ruas 19 planejadas 9 canteiro 0
+    obras: quarry obra hp210 {"faltam":{"timber":0,"stone":1},"nivelamento":60} ; farm obra hp215 {"faltam":{"timber":0,"stone":3},"nivelamento":120} ; gold_mine obra hp165 {"faltam":{"timber":0,"stone":2},"nivelamento":20}
+    gente: {serf/carregando:1,serf/indo_buscar:1,serf/ocioso:5,laborer/ocioso:5,woodcutter/colhendo:1,stonemason/ocioso:1,carpenter/esperando_insumo:1,farmer/ocioso:1,miner/ocioso:1}
+    tarefas: {construir::aberta:12,comer::aberta:5,assentar-estrada::aberta:9,colher::reclamada:1,saida-cheia-para-armazem:timber:reclamada:2}
+    fez: {tree_trunk:1,timber:2}
+ t3000 armazem pedra 0 tabua 21 tora 0 ouro 1 | ruas 19 planejadas 9 canteiro 0
+    obras: quarry obra hp210 {"faltam":{"timber":0,"stone":1},"nivelamento":60} ; farm obra hp215 {"faltam":{"timber":0,"stone":3},"nivelamento":120} ; gold_mine obra hp165 {"faltam":{"timber":0,"stone":2},"nivelamento":20}
+    gente: {serf/indo_entregar:1,serf/ocioso:9,laborer/ocioso:5,woodcutter/trabalhando:1,stonemason/ocioso:1,carpenter/esperando_insumo:1,farmer/ocioso:1,miner/ocioso:1}
+    tarefas: {construir::aberta:12,comer::aberta:5,assentar-estrada::aberta:9,colher::reclamada:1,insumo-producao-parada:tree_trunk:carregando:1}
+    fez: {tree_trunk:3,timber:4}
+ t4000 armazem pedra 0 tabua 23 tora 0 ouro 1 | ruas 19 planejadas 9 canteiro 0
+    obras: quarry obra hp210 {"faltam":{"timber":0,"stone":1},"nivelamento":60} ; farm obra hp215 {"faltam":{"timber":0,"stone":3},"nivelamento":120} ; gold_mine obra hp165 {"faltam":{"timber":0,"stone":2},"nivelamento":20}
+    gente: {serf/indo_buscar:2,serf/ocioso:8,laborer/ocioso:5,woodcutter/voltando:1,stonemason/ocioso:1,carpenter/esperando_insumo:1,farmer/ocioso:1,miner/ocioso:1}
+    tarefas: {construir::aberta:12,comer::aberta:5,assentar-estrada::aberta:9,saida-cheia-para-armazem:timber:reclamada:2}
+    fez: {tree_trunk:4,timber:8}
+ t5000 armazem pedra 0 tabua 25 tora 0 ouro 1 | ruas 19 planejadas 9 canteiro 0
+    obras: quarry obra hp210 {"faltam":{"timber":0,"stone":1},"nivelamento":60} ; farm obra hp215 {"faltam":{"timber":0,"stone":3},"nivelamento":120} ; gold_mine obra hp165 {"faltam":{"timber":0,"stone":2},"nivelamento":20}
+    gente: {serf/ocioso:10,laborer/ocioso:5,woodcutter/indo_semear:1,stonemason/ocioso:1,carpenter/esperando_insumo:1,farmer/ocioso:1,miner/ocioso:1}
+    tarefas: {construir::aberta:12,comer::aberta:5,assentar-estrada::aberta:9}
+    fez: {tree_trunk:4,timber:8}
+ t6000 armazem pedra 0 tabua 25 tora 0 ouro 1 | ruas 19 planejadas 9 canteiro 0
+    obras: quarry obra hp210 {"faltam":{"timber":0,"stone":1},"nivelamento":60} ; farm obra hp215 {"faltam":{"timber":0,"stone":3},"nivelamento":120} ; gold_mine obra hp165 {"faltam":{"timber":0,"stone":2},"nivelamento":20}
+    gente: {serf/indo_comer:4,laborer/indo_comer:1,laborer/ocioso:4,woodcutter/semeando:1,stonemason/ocioso:1,carpenter/esperando_insumo:1,serf/ocioso:6,farmer/ocioso:1,miner/ocioso:1}
+    tarefas: {construir::aberta:12,comer::reclamada:5,assentar-estrada::aberta:9}
+    fez: {tree_trunk:4,timber:8}
+ t7000 armazem pedra 0 tabua 25 tora 0 ouro 1 | ruas 19 planejadas 9 canteiro 0
+    obras: quarry obra hp210 {"faltam":{"timber":0,"stone":1},"nivelamento":60} ; farm obra hp215 {"faltam":{"timber":0,"stone":3},"nivelamento":120} ; gold_mine obra hp165 {"faltam":{"timber":0,"stone":2},"nivelamento":20}
+    gente: {serf/indo_entregar:1,serf/ocioso:9,laborer/ocioso:5,woodcutter/comendo:1,stonemason/comendo:1,carpenter/esperando_insumo:1,farmer/ocioso:1,miner/ocioso:1}
+    tarefas: {construir::aberta:12,assentar-estrada::aberta:9,comer::aberta:3,ocupar::aberta:1,comida-para-inn:loaves:carregando:1}
+    fez: {tree_trunk:4,timber:8}
+ t8000 armazem pedra 0 tabua 25 tora 0 ouro 1 | ruas 19 planejadas 9 canteiro 0
+    obras: quarry obra hp210 {"faltam":{"timber":0,"stone":1},"nivelamento":60} ; farm obra hp215 {"faltam":{"timber":0,"stone":3},"nivelamento":120} ; gold_mine obra hp165 {"faltam":{"timber":0,"stone":2},"nivelamento":20}
+    gente: {serf/ocioso:10,laborer/ocioso:5,woodcutter/colhendo:1,stonemason/ocioso:1,carpenter/esperando_insumo:1,farmer/ocioso:1,miner/ocioso:1}
+    tarefas: {construir::aberta:12,assentar-estrada::aberta:9,colher::reclamada:1}
+    fez: {tree_trunk:4,timber:8}
+ prontos: woodcutters@630 inn@734 sawmill@1126
+== B pedreira primeiro, uma obra por vez
+  31 planta quarry em 25,31, rua de 3
+  421 planta woodcutters em 28,27, rua de 5
+  631 planta sawmill em 32,27, rua de 5
+  901 planta farm em 20,30, rua de 5
+  1261 planta gold_mine em 17,32, rua de 6
+  2161 planta coal_mine em 19,34, rua de 5
+  2791 planta metallurgists em 38,30, rua de 5
+ t3000 armazem pedra 0 tabua 24 tora 0 ouro 0 | ruas 25 planejadas 7 canteiro 0
+    obras: metallurgists obra hp0 {"faltam":{"timber":4,"stone":3},"nivelamento":90}
+    gente: {serf/entregando:1,serf/indo_entregar:1,serf/indo_buscar:4,laborer/esperando_material:4,laborer/ocioso:1,stonemason/trabalhando:1,woodcutter/trabalhando:1,carpenter/esperando_insumo:1,farmer/trabalhando:1,miner/trabalhando:2,serf/ocioso:4,metallurgist/ocioso:1}
+    tarefas: {assentar-estrada::aberta:7,colher::reclamada:4,construir::reclamada:4,saida-cheia-para-armazem:gold_ore:carregando:1,insumo-producao-parada:tree_trunk:carregando:1,material-para-obra:timber:reclamada:4,saida-cheia-para-armazem:corn:aberta:1}
+    fez: {stone:9,tree_trunk:3,timber:4,gold_ore:2,corn:1}
+  4711 planta mill em 31,34, rua de 6
+ t6000 armazem pedra 0 tabua 20 tora 0 ouro 0 | ruas 33 planejadas 5 canteiro 1
+    obras: mill obra hp260 {"faltam":{"timber":0,"stone":1},"nivelamento":90}
+    gente: {serf/ocioso:9,serf/indo_entregar:1,laborer/martelando:4,laborer/esperando_material:1,stonemason/trabalhando:1,woodcutter/voltando:1,carpenter/esperando_insumo:1,farmer/voltando:1,miner/trabalhando:2,metallurgist/esperando_insumo:1,baker/ocioso:1}
+    tarefas: {assentar-estrada::aberta:3,assentar-estrada::reclamada:2,construir::reclamada:3,construir::aberta:1,colher::reclamada:4,pedra-para-canteiro:stone:carregando:1}
+    fez: {stone:24,tree_trunk:4,timber:8,gold_ore:12,corn:13,coal:9}
+  6751 planta bakery em 27,37, rua de 5
+  8611 planta inn em 31,38, rua de 3
+ t9000 armazem pedra 0 tabua 12 tora 0 ouro 1 | ruas 43 planejadas 1 canteiro 0
+    obras: inn obra hp315 {"faltam":{"timber":0,"stone":5},"nivelamento":120}
+    gente: {serf/indo_entregar:2,serf/indo_buscar:2,laborer/ocioso:5,stonemason/trabalhando:1,woodcutter/indo_colher:1,carpenter/trabalhando:1,farmer/trabalhando:1,serf/ocioso:6,miner/esperando_insumo:1,miner/trabalhando:1,metallurgist/trabalhando:1,baker/trabalhando:2}
+    tarefas: {colher::reclamada:4,assentar-estrada::aberta:1,construir::aberta:4,saida-cheia-para-armazem:loaves:carregando:2,insumo-producao-baixa:flour:reclamada:1,saida-cheia-para-armazem:corn:reclamada:1}
+    fez: {stone:36,tree_trunk:6,timber:10,gold_ore:16,corn:28,coal:21,flour:8,gold:4,loaves:2}
+  9871 planta fishermans em 25,24, rua de 5
+  11491 planta wineyard em 23,35, rua de 6
+ t12000 armazem pedra 0 tabua 12 tora 0 ouro 7 | ruas 47 planejadas 6 canteiro 0
+    obras: wineyard obra hp215 {"faltam":{"timber":0,"stone":3},"nivelamento":60}
+    gente: {serf/indo_entregar:6,serf/indo_buscar:4,laborer/indo_a_obra:4,laborer/ocioso:1,stonemason/indo_colher:1,woodcutter/indo_semear:1,carpenter/esperando_insumo:1,farmer/indo_semear:1,miner/esperando_insumo:1,miner/trabalhando:1,metallurgist/trabalhando:1,baker/trabalhando:2,fisherman/voltando:1,farmer/ocioso:1}
+    tarefas: {assentar-estrada::aberta:6,comer::aberta:5,construir::reclamada:4,colher::reclamada:3,saida-cheia-para-armazem:gold:reclamada:2,insumo-producao-baixa:gold_ore:carregando:1,saida-cheia-para-armazem:loaves:carregando:2,material-para-obra:stone:carregando:3,saida-cheia-para-armazem:corn:reclamada:1,saida-cheia-para-armazem:coal:reclamada:1}
+    fez: {stone:51,tree_trunk:9,timber:18,gold_ore:16,corn:40,coal:33,flour:20,gold:14,loaves:26}
+  12061 planta iron_mine em 15,34, rua de 2
+  12721 planta iron_smithy em 29,42, rua de 7
+ t15000 armazem pedra 0 tabua 5 tora 0 ouro 15 | ruas 57 planejadas 3 canteiro 0
+    obras: iron_smithy obra hp205 {"faltam":{"timber":0,"stone":3},"nivelamento":80}
+    gente: {serf/indo_entregar:2,serf/indo_buscar:2,serf/ocioso:6,laborer/ocioso:5,stonemason/trabalhando:1,woodcutter/indo_semear:1,carpenter/esperando_insumo:1,farmer/colhendo:2,miner/esperando_insumo:1,miner/trabalhando:2,metallurgist/ocioso:1,baker/trabalhando:2,fisherman/colhendo:1,metallurgist/trabalhando:1}
+    tarefas: {assentar-estrada::aberta:3,construir::aberta:4,comer::aberta:5,colher::reclamada:6,saida-cheia-para-armazem:gold:carregando:1,saida-cheia-para-armazem:gold:reclamada:1,insumo-producao-baixa:gold_ore:carregando:1,saida-cheia-para-armazem:iron_ore:reclamada:1}
+    fez: {stone:63,tree_trunk:9,timber:18,gold_ore:16,corn:41,coal:43,flour:32,gold:24,loaves:48,fish:7,iron_ore:7}
+  15931 planta swine_farm em 42,30, rua de 5
+  17371 planta butchers em 25,20, rua de 8
+ t18000 armazem pedra 0 tabua 1 tora 0 ouro 23 | ruas 65 planejadas 6 canteiro 0
+    obras: butchers obra hp255 {"faltam":{"timber":0,"stone":2},"nivelamento":90}
+    gente: {serf/indo_entregar:3,serf/indo_buscar:6,laborer/ocioso:4,laborer/indo_a_obra:1,stonemason/colhendo:1,woodcutter/colhendo:1,carpenter/trabalhando:1,farmer/trabalhando:2,miner/esperando_insumo:2,serf/ocioso:1,metallurgist/trabalhando:1,baker/trabalhando:2,fisherman/colhendo:1,miner/trabalhando:1,metallurgist/esperando_insumo:1,animal_breeder/esperando_insumo:1,butcher/ocioso:1}
+    tarefas: {assentar-estrada::aberta:6,comer::aberta:5,construir::aberta:3,construir::reclamada:1,colher::reclamada:6,saida-cheia-para-armazem:iron:carregando:1,insumo-producao-baixa:coal:carregando:1,saida-cheia-para-armazem:iron_ore:reclamada:1,saida-cheia-para-armazem:flour:reclamada:1,insumo-producao-baixa:corn:reclamada:1,saida-cheia-para-armazem:loaves:reclamada:1,saida-cheia-para-armazem:loaves:carregando:1,insumo-producao-baixa:flour:reclamada:1,saida-cheia-para-armazem:corn:reclamada:1}
+    fez: {stone:78,tree_trunk:12,timber:22,gold_ore:16,corn:54,coal:45,flour:44,gold:32,loaves:74,fish:13,iron_ore:17,wine:4,iron:6}
+  19231 planta tannery em 37,27, rua de 5
+ t21000 armazem pedra 0 tabua 3 tora 0 ouro 22 | ruas 73 planejadas 2 canteiro 0
+    obras: tannery obra hp315 {"faltam":{"timber":0,"stone":1},"nivelamento":60}
+    gente: {serf/indo_buscar:3,serf/comendo:1,serf/indo_entregar:5,laborer/ocioso:4,laborer/comendo:1,stonemason/comendo:1,woodcutter/indo_comer:1,carpenter/indo_comer:1,farmer/trabalhando:1,miner/esperando_insumo:3,serf/ocioso:1,metallurgist/trabalhando:1,baker/trabalhando:2,fisherman/trabalhando:1,farmer/colhendo:1,metallurgist/esperando_insumo:1,animal_breeder/esperando_insumo:1,butcher/esperando_insumo:1,butcher/ocioso:1}
+    tarefas: {assentar-estrada::aberta:2,construir::aberta:4,comer::reclamada:2,saida-cheia-para-armazem:wine:carregando:1,colher::reclamada:3,ocupar::aberta:3,saida-cheia-para-armazem:flour:carregando:1,insumo-producao-baixa:corn:carregando:1,comida-para-inn:loaves:carregando:2,saida-cheia-para-armazem:corn:reclamada:1,comer::aberta:1,saida-cheia-para-armazem:fish:reclamada:1,comida-para-inn:loaves:reclamada:1}
+    fez: {stone:90,tree_trunk:14,timber:28,gold_ore:16,corn:68,coal:45,flour:56,gold:32,loaves:96,fish:21,iron_ore:24,wine:9,iron:15}
+  21511 planta weapons_workshop em 29,21, rua de 5
+ t24000 armazem pedra 5 tabua 0 tora 0 ouro 21 | ruas 79 planejadas 0 canteiro 0
+    obras: weapons_workshop obra hp315 {"faltam":{"timber":1,"stone":0},"nivelamento":80}
+    gente: {serf/indo_entregar:3,serf/indo_buscar:2,laborer/ocioso:5,stonemason/colhendo:1,woodcutter/indo_colher:1,carpenter/esperando_insumo:1,farmer/colhendo:1,serf/ocioso:5,miner/esperando_insumo:3,metallurgist/esperando_insumo:2,baker/trabalhando:2,fisherman/indo_colher:1,farmer/trabalhando:1,animal_breeder/esperando_insumo:1,butcher/esperando_insumo:2,carpenter/ocioso:1}
+    tarefas: {construir::aberta:4,comer::aberta:5,colher::reclamada:5,insumo-producao-baixa:corn:carregando:1,insumo-producao-parada:tree_trunk:carregando:1,saida-cheia-para-armazem:fish:carregando:1,saida-cheia-para-armazem:leather:reclamada:2}
+    fez: {stone:105,tree_trunk:15,timber:28,gold_ore:16,corn:79,coal:45,flour:67,gold:32,loaves:120,fish:27,iron_ore:24,wine:13,iron:24,pigs:2,skins:2,sausages:6,leather:4}
+  24691 planta armory_workshop em 25,41, rua de 2
+  26521 planta farm em 28,16, rua de 5
+ t27000 armazem pedra 10 tabua 0 tora 0 ouro 19 | ruas 84 planejadas 0 canteiro 0
+    obras: farm obra hp40 {"faltam":{"timber":4,"stone":2},"nivelamento":120}
+    gente: {serf/indo_entregar:4,serf/ocioso:5,serf/indo_buscar:1,laborer/martelando:4,laborer/comendo:1,stonemason/indo_comer:1,woodcutter/trabalhando:1,carpenter/esperando_insumo:2,farmer/voltando:1,miner/esperando_insumo:3,metallurgist/esperando_insumo:2,baker/trabalhando:2,fisherman/colhendo:1,farmer/trabalhando:1,animal_breeder/esperando_insumo:1,butcher/esperando_insumo:2,carpenter/trabalhando:1,farmer/ocioso:1}
+    tarefas: {comer::reclamada:1,comer::aberta:4,colher::reclamada:4,construir::reclamada:4,arar::aberta:10,material-para-obra:stone:reclamada:1,material-para-obra:stone:carregando:1,saida-cheia-para-armazem:leather_armor:carregando:1,insumo-producao-parada:tree_trunk:carregando:1,comida-para-inn:fish:carregando:1,ocupar::aberta:1,comida-para-inn:loaves:aberta:1}
+    fez: {stone:120,tree_trunk:19,timber:36,gold_ore:16,corn:86,coal:45,flour:74,gold:32,loaves:144,fish:34,iron_ore:24,wine:17,iron:24,pigs:2,skins:2,sausages:6,leather:4,hand_axe:1,leather_armor:1}
+ t30000 armazem pedra 24 tabua 0 tora 0 ouro 19 | ruas 84 planejadas 0 canteiro 0
+    obras: farm obra hp265 {"faltam":{"timber":2,"stone":0},"nivelamento":120}
+    gente: {serf/ocioso:8,serf/indo_buscar:1,laborer/ocioso:5,stonemason/colhendo:1,woodcutter/esperando_insumo:1,carpenter/esperando_insumo:3,farmer/trabalhando:1,miner/esperando_insumo:3,serf/indo_entregar:1,metallurgist/esperando_insumo:2,baker/trabalhando:2,fisherman/indo_colher:1,farmer/ocioso:1,animal_breeder/esperando_insumo:1,butcher/indo_ocupar:1,butcher/esperando_insumo:1,farmer/colhendo:1}
+    tarefas: {construir::aberta:4,comer::aberta:5,ocupar::reclamada:1,colher::reclamada:4,insumo-producao-baixa:corn:carregando:1,saida-cheia-para-armazem:fish:reclamada:1}
+    fez: {stone:135,tree_trunk:19,timber:38,gold_ore:16,corn:99,coal:45,flour:85,gold:32,loaves:168,fish:41,iron_ore:24,wine:22,iron:24,pigs:2,skins:2,sausages:6,leather:4,hand_axe:1,leather_armor:4}
+ prontos: quarry@411 woodcutters@628 sawmill@897 farm@1246 gold_mine@2142 coal_mine@2776 metallurgists@4709 mill@6743 bakery@8605 inn@9870 fishermans@11465 wineyard@12049 iron_mine@12696 iron_smithy@15913 swine_farm@17347 butchers@19230 tannery@21507 weapons_workshop@24685 armory_workshop@26497

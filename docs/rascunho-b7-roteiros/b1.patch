@@ -1,0 +1,898 @@
+diff --git a/src/sim/colisao.ts b/src/sim/colisao.ts
+index c5a4c407..5103412b 100644
+--- a/src/sim/colisao.ts
++++ b/src/sim/colisao.ts
+@@ -17,6 +17,7 @@ import { passoAndavel } from './pathfinding';
+ import type { ModoDeBusca } from './pathfinding';
+ import { classeDaUnidade } from './condicao';
+ import { caminhoAteOPosto, postoLivreDaObra } from './jobs';
++import { primeiroComLargada, primeiroNoTile, todosQueOcupam, trocarUnidades } from './indice-por-tile';
+ 
+ /**
+  * Onde a unidade esta, para a colisao, em CADA estado de FSM do jogo. `dentro` e quem esta
+@@ -122,14 +123,14 @@ function cederOPosto(state: GameState, o: Unidade, w: Unidade, dados: GameData):
+   if (outro !== undefined && caminho !== null && caminho.tiles.length > 0
+     && !(w.fsmData.caminho ?? []).some((c) => caminho.tiles.some((t) => mesmoTile(c, t) && !mesmoTile(c, outro)))) {
+     const indo: Unidade = { ...semMarcas(o), fsm: 'indo_a_obra', fsmData: { tarefa: o.fsmData.tarefa as string, posto: outro, caminho: caminho.tiles, progresso: 0 } };
+-    return { ...state, unidades: { ...state.unidades, porId: { ...state.unidades.porId, [o.id]: indo } } };
++    return trocarUnidades(state, indo);
+   }
+   // sem posto livre fora do caminho: troca de lugar com quem espera, os dois andando, e volta ao posto
+   if ((w.fsmData.progresso ?? 0) !== 0 || !passoAndavel(state, o, w, 'livre', dados)) return state;
+   const posto = o.fsmData.posto as TileDeGrid;
+   const trocado: Unidade = { ...semMarcas(o), fsm: 'indo_a_obra', fsmData: { tarefa: o.fsmData.tarefa as string, posto, caminho: [{ gx: w.gx, gy: w.gy }, posto], progresso: 0, largada: true } };
+   const quemEspera: Unidade = { ...w, fsmData: { ...w.fsmData, largada: true } };
+-  return { ...state, unidades: { ...state.unidades, porId: { ...state.unidades.porId, [o.id]: trocado, [w.id]: quemEspera } } };
++  return trocarUnidades(state, trocado, quemEspera);
+ }
+ 
+ /** Civil "fora", esteja ou nao esperando a porta. */
+@@ -157,13 +158,7 @@ export function tileOcupado(u: Unidade): TileDeGrid {
+ 
+ /** Os civis "fora" que ocupam o tile (ocupacao logica), menos `quem`, na ordem de `unidades.ordem`. */
+ export function civisNoTile(state: GameState, tile: TileDeGrid, quem: string, dados: GameData): Unidade[] {
+-  const r: Unidade[] = [];
+-  for (const id of state.unidades.ordem) {
+-    if (id === quem) continue;
+-    const o = state.unidades.porId[id];
+-    if (o !== undefined && mesmoTile(tileOcupado(o), tile) && ehCivilQueOcupa(o, dados)) r.push(o);
+-  }
+-  return r;
++  return todosQueOcupam(state, tile.gx, tile.gy, (o) => o.id !== quem && ehCivilQueOcupa(o, dados));
+ }
+ 
+ const VIZINHOS_8: readonly TileDeGrid[] = [
+@@ -203,12 +198,8 @@ export function custoDeUnidadesNaRota(
+  */
+ function portaTemPrioridade(state: GameState, u: Unidade, tile: TileDeGrid, dados: GameData): boolean {
+   const teto = dados.movimento.colisaoCivil.ticksPrioridadeDaPorta;
+-  for (const id of state.unidades.ordem) {
+-    if (id === u.id) continue;
+-    const x = state.unidades.porId[id];
+-    if (x !== undefined && x.saindo !== undefined && x.saindo >= teto && mesmoTile(x, tile) && classeDaUnidade(x.tipo, dados) === 'civil') return true;
+-  }
+-  return false;
++  return primeiroNoTile(state, tile.gx, tile.gy,
++    (x) => x.id !== u.id && x.saindo !== undefined && x.saindo >= teto && classeDaUnidade(x.tipo, dados) === 'civil') !== null;
+ }
+ 
+ function semEspera(d: DadosDaFsm): DadosDaFsm {
+@@ -250,14 +241,11 @@ export function largadaCivil(state: GameState, u: Unidade, dados: GameData): Uni
+  * um instante e largava junto (medido: dois no tile na vila pronta, tick 114).
+  */
+ function reservadoPorCiclo(state: GameState, u: Unidade, tile: TileDeGrid, dados: GameData): boolean {
+-  for (const id of state.unidades.ordem) {
+-    if (id === u.id) continue;
+-    const x = state.unidades.porId[id];
+-    if (x === undefined || x.fsmData.largada !== true || !ehCivilQueOcupa(x, dados)) continue;
++  return primeiroComLargada(state, (x) => {
++    if (x.id === u.id || !ehCivilQueOcupa(x, dados)) return false;
+     const alvo = x.fsmData.caminho?.[0];
+-    if (alvo !== undefined && mesmoTile(alvo, tile)) return true;
+-  }
+-  return false;
++    return alvo !== undefined && mesmoTile(alvo, tile);
++  }) !== null;
+ }
+ 
+ /** I-MOVIMENTO-FILA-DE-CIVIS — os campos da espera saem quando o passo comeca. */
+@@ -307,12 +295,8 @@ export function sistemaDaLargadaEmCiclo(state: GameState, dados: GameData): Game
+       cur = o;
+     }
+     if (!fechou || ciclo.length < 2) continue;
+-    const porId = { ...atual.unidades.porId };
+-    for (const x of ciclo) {
+-      porId[x.id] = { ...x, fsmData: { ...x.fsmData, largada: true } };
+-      marcados.add(x.id);
+-    }
+-    atual = { ...atual, unidades: { ...atual.unidades, porId } };
++    for (const x of ciclo) marcados.add(x.id);
++    atual = trocarUnidades(atual, ...ciclo.map((x) => ({ ...x, fsmData: { ...x.fsmData, largada: true } })));
+   }
+   return atual;
+ }
+@@ -355,7 +339,7 @@ function lugarLivre(state: GameState, o: Unidade, evitar: TileDeGrid | null, dad
+ 
+ function empurrar(state: GameState, o: Unidade, para: TileDeGrid): GameState {
+   const movido: Unidade = { ...semMarcas(o), gx: para.gx, gy: para.gy };
+-  return { ...state, unidades: { ...state.unidades, porId: { ...state.unidades.porId, [o.id]: movido } } };
++  return trocarUnidades(state, movido);
+ }
+ 
+ 
+@@ -373,7 +357,7 @@ export function ehPassoDeLado(d: DadosDaFsm): boolean {
+  *  `andar` da FSM dele (`passoDeLado`, `units/movimento.ts`). Nunca teletransporte. */
+ function darPassoDeLado(state: GameState, o: Unidade, para: TileDeGrid, largada = false): GameState {
+   const movido: Unidade = { ...semMarcas(o), fsmData: { ...o.fsmData, caminho: [para], progresso: 0, ...(largada ? { largada: true } : {}) } };
+-  return { ...state, unidades: { ...state.unidades, porId: { ...state.unidades.porId, [o.id]: movido } } };
++  return trocarUnidades(state, movido);
+ }
+ 
+ /**
+@@ -405,7 +389,7 @@ export function sistemaDoEmpurrao(state: GameState, dados: GameData): GameState
+       if ((w.fsmData.progresso ?? 0) !== 0 || !passoAndavel(atual, o, w, 'livre', dados)) continue;
+       const ocioso: Unidade = { ...semMarcas(o), fsmData: { ...o.fsmData, caminho: [{ gx: w.gx, gy: w.gy }], progresso: 0, largada: true } };
+       const quemEspera: Unidade = { ...w, fsmData: { ...w.fsmData, largada: true } };
+-      atual = { ...atual, unidades: { ...atual.unidades, porId: { ...atual.unidades.porId, [o.id]: ocioso, [w.id]: quemEspera } } };
++      atual = trocarUnidades(atual, ocioso, quemEspera);
+     }
+   }
+   return sistemaDoEmpilhamento(atual, dados);
+@@ -425,16 +409,11 @@ export function sistemaDoEmpilhamento(state: GameState, dados: GameData, depoisD
+     if (o === undefined || !ehEmpurravel(o) || !ehCivilFora(o, dados)) continue;
+     // conta quem espera a porta (`saindo`) no tile, como antes: o ocioso parado na porta de quem quer
+     // sair e o que trancava (medido: dois obreiros na porta do lenhador, 400 ticks)
+-    const noTile: Unidade[] = [];
+-    for (const outroId of atual.unidades.ordem) {
+-      const x = atual.unidades.porId[outroId];
+-      // a ocupacao LOGICA (`tileOcupado`): quem esta entrando no tile ja o tem (medido: serf injetado no
+-      // tile que outro reservou, no caos do F09)
+-      // quem ja tem a largada marcada esta saindo do tile neste tick: nao conta (medido: dois obreiros
+-      // que sairam da obra juntos, e o segundo era teleportado)
+-      // o tile primeiro (barato): a ordem das condicoes nao muda quem entra, so o custo com muita gente
+-      if (x !== undefined && mesmoTile(tileOcupado(x), o) && x.fsmData.largada !== true && ehCivilFora(x, dados)) noTile.push(x);
+-    }
++    // a ocupacao LOGICA (`tileOcupado`): quem esta entrando no tile ja o tem (medido: serf injetado no
++    // tile que outro reservou, no caos do F09)
++    // quem ja tem a largada marcada esta saindo do tile neste tick: nao conta (medido: dois obreiros
++    // que sairam da obra juntos, e o segundo era teleportado)
++    const noTile = todosQueOcupam(atual, o.gx, o.gy, (x) => x.fsmData.largada !== true && ehCivilFora(x, dados));
+     if (noTile.length < 2) continue;
+     // na porta de quem quer sair (`saindo`), quem sai tem o tile: o ocioso parado ali da um passo de
+     // lado ANDANDO (medido: tres recem-treinados presos 1 000 ticks atras do ocioso na porta da escola)
+@@ -506,7 +485,7 @@ export function comPassoComecadoTerminado(state: GameState, antes: Unidade, dado
+   // o custo do passo pode ter mudado (estrada assentada no meio dele): o progresso fica abaixo dele
+   const teto = custoDoPassoDaUnidade(state, u, t, dados) - 1;
+   const termina: Unidade = { ...u, fsmData: { ...u.fsmData, caminho: [t, ...resto], progresso: Math.max(1, Math.min(progresso, teto)) } };
+-  return { ...state, unidades: { ...state.unidades, porId: { ...state.unidades.porId, [u.id]: termina } } };
++  return trocarUnidades(state, termina);
+ }
+ 
+ 
+@@ -538,7 +517,7 @@ export function sistemaDaPorta(antes: GameState, depois: GameState, dados: GameD
+       const saiu = eraAntes === undefined || (POSICAO_DO_ESTADO[eraAntes.fsm] === 'dentro' && ocupaTile(u));
+       if (saiu && ocupaTile(u) && ocupantes.length > 0) novo = { ...u, saindo: 0 };
+     }
+-    if (novo !== null) atual = { ...atual, unidades: { ...atual.unidades, porId: { ...atual.unidades.porId, [id]: novo } } };
++    if (novo !== null) atual = trocarUnidades(atual, novo);
+   }
+   return atual;
+ }
+diff --git a/src/sim/indice-por-tile.ts b/src/sim/indice-por-tile.ts
+new file mode 100644
+index 00000000..764b49da
+--- /dev/null
++++ b/src/sim/indice-por-tile.ts
+@@ -0,0 +1,304 @@
++/**
++ * K-MOVIMENTO-INDICE-POR-TILE — quem esta em cada tile, sem varrer `unidades.ordem`.
++ *
++ * E MEMORIA DERIVADA, como a visao da nevoa (`sim/nevoa.ts`): mora fora do `GameState`, por referencia do mapa
++ * `unidades.porId`, nao vai para o save e nao entra em hash nenhum. Vale so DENTRO de um `step`: cada passo monta o dele,
++ * entao o resultado nunca depende do que rodou antes. Fora do `step` (tela, teste) a mesma pergunta varre o proprio
++ * estado, como antes: e tambem a conferencia do teste, os dois caminhos tem de responder igual.
++ * Perder o indice so custa tempo; quem escreve unidades por outro caminho nao erra, paga a montagem de novo.
++ *
++ * A ordem e a regra. As buscas de antes devolviam "o primeiro de `unidades.ordem`". Aqui a unidade e o POSTO dela nessa
++ * ordem (um inteiro), toda lista fica em ordem de posto, e o desempate sai igual.
++ */
++import type { GameState, Unidade } from './state';
++
++type PorId = GameState['unidades']['porId'];
++
++/** Lado do quadrado grosso, em tiles: o das perguntas com alcance (o tiro). E so custo, nunca resultado. */
++const LADO_DO_QUADRO = 8;
++
++interface Indice {
++  readonly sessao: number;
++  /** A `unidades.ordem` que este indice descreve: outra referencia, outro indice. */
++  readonly ordem: readonly string[];
++  readonly posto: ReadonlyMap<string, number>;
++  /** Pelo tile da unidade (`gx`, `gy`). */
++  readonly porTile: Map<number, number[]>;
++  /** Pela ocupacao logica: quem comecou o passo ja ocupa o tile seguinte (`tileOcupado`, `sim/colisao.ts`). */
++  readonly porOcupado: Map<number, number[]>;
++  readonly porQuadro: Map<number, number[]>;
++  readonly porFsm: Map<string, number[]>;
++  readonly porTipo: ReadonlyMap<string, number[]>;
++  /** Quem tem `fsmData.largada`: poucos, e so durante o passo. */
++  readonly largadas: number[];
++  readonly tileDe: Int32Array;
++  readonly ocupadoDe: Int32Array;
++  readonly quadroDe: Int32Array;
++  readonly fsmDe: (string | undefined)[];
++  readonly tipoDe: (string | undefined)[];
++}
++
++let sessao = 0;
++let aberta = false;
++let montagens = 0;
++const indices = new WeakMap<object, Indice>();
++const NINGUEM: readonly number[] = [];
++const VAZIO = -1;
++
++/** O passo comeca: os indices do passo anterior nao valem mais. */
++export function abrirIndice(): void { sessao += 1; aberta = true; montagens = 0; }
++export function fecharIndice(): void { aberta = false; }
++/** Quantas vezes o indice foi montado do zero no ultimo passo: o eixo deterministico do custo. */
++export function montagensDoIndice(): number { return montagens; }
++
++const chave = (gx: number, gy: number): number => (gy + 1) * 4096 + gx + 1;
++const chaveDoQuadro = (gx: number, gy: number): number => chave(Math.floor(gx / LADO_DO_QUADRO), Math.floor(gy / LADO_DO_QUADRO));
++
++function chaveDoOcupado(u: Unidade): number {
++  const indo = u.fsmData.caminho?.[0];
++  return indo !== undefined && (u.fsmData.progresso ?? 0) > 0 ? chave(indo.gx, indo.gy) : chave(u.gx, u.gy);
++}
++
++/** Poe o posto na lista, mantendo a ordem crescente. */
++function inserir(lista: number[], posto: number): void {
++  let i = lista.length;
++  while (i > 0 && (lista[i - 1] as number) > posto) i -= 1;
++  if (i === lista.length) lista.push(posto); else lista.splice(i, 0, posto);
++}
++
++function por<C>(mapa: Map<C, number[]>, onde: C, posto: number): void {
++  const lista = mapa.get(onde);
++  if (lista === undefined) mapa.set(onde, [posto]); else inserir(lista, posto);
++}
++
++function tirar(lista: number[] | undefined, posto: number): void {
++  if (lista === undefined) return;
++  const i = lista.indexOf(posto);
++  if (i >= 0) lista.splice(i, 1);
++}
++
++function montar(state: GameState): Indice {
++  montagens += 1;
++  const { ordem, porId } = state.unidades;
++  const n = ordem.length;
++  const posto = new Map<string, number>();
++  const porTile = new Map<number, number[]>();
++  const porOcupado = new Map<number, number[]>();
++  const porQuadro = new Map<number, number[]>();
++  const porFsm = new Map<string, number[]>();
++  const porTipo = new Map<string, number[]>();
++  const largadas: number[] = [];
++  const tileDe = new Int32Array(n).fill(VAZIO);
++  const ocupadoDe = new Int32Array(n).fill(VAZIO);
++  const quadroDe = new Int32Array(n).fill(VAZIO);
++  const fsmDe: (string | undefined)[] = new Array<string | undefined>(n).fill(undefined);
++  const tipoDe: (string | undefined)[] = new Array<string | undefined>(n).fill(undefined);
++  for (let i = 0; i < n; i += 1) {
++    const id = ordem[i] as string;
++    posto.set(id, i);
++    const u = porId[id];
++    if (u === undefined) continue;
++    const tile = chave(u.gx, u.gy);
++    const ocupado = chaveDoOcupado(u);
++    const quadro = chaveDoQuadro(u.gx, u.gy);
++    tileDe[i] = tile; ocupadoDe[i] = ocupado; quadroDe[i] = quadro; fsmDe[i] = u.fsm; tipoDe[i] = u.tipo;
++    por(porTile, tile, i); por(porOcupado, ocupado, i); por(porQuadro, quadro, i); por(porFsm, u.fsm, i); por(porTipo, u.tipo, i);
++    if (u.fsmData.largada === true) largadas.push(i);
++  }
++  return { sessao, ordem, posto, porTile, porOcupado, porQuadro, porFsm, porTipo, largadas, tileDe, ocupadoDe, quadroDe, fsmDe, tipoDe };
++}
++
++function indiceDe(state: GameState): Indice {
++  const { porId, ordem } = state.unidades;
++  const pronto = indices.get(porId);
++  if (pronto !== undefined && pronto.sessao === sessao && pronto.ordem === ordem) return pronto;
++  const novo = montar(state);
++  indices.set(porId, novo);
++  return novo;
++}
++
++/** A unidade mudou. Devolve falso quando o indice nao sabe descreve-la (nasceu fora da ordem dele, mudou de tipo). */
++function atualizar(x: Indice, u: Unidade): boolean {
++  const i = x.posto.get(u.id);
++  if (i === undefined || x.tipoDe[i] !== u.tipo) return false;
++  const tile = chave(u.gx, u.gy);
++  const tileAntes = x.tileDe[i] as number;
++  if (tileAntes !== tile) {
++    tirar(x.porTile.get(tileAntes), i); por(x.porTile, tile, i); x.tileDe[i] = tile;
++    const quadro = chaveDoQuadro(u.gx, u.gy);
++    const quadroAntes = x.quadroDe[i] as number;
++    if (quadroAntes !== quadro) { tirar(x.porQuadro.get(quadroAntes), i); por(x.porQuadro, quadro, i); x.quadroDe[i] = quadro; }
++  }
++  const ocupado = chaveDoOcupado(u);
++  const ocupadoAntes = x.ocupadoDe[i] as number;
++  if (ocupadoAntes !== ocupado) { tirar(x.porOcupado.get(ocupadoAntes), i); por(x.porOcupado, ocupado, i); x.ocupadoDe[i] = ocupado; }
++  const fsmAntes = x.fsmDe[i] as string;
++  if (fsmAntes !== u.fsm) { tirar(x.porFsm.get(fsmAntes), i); por(x.porFsm, u.fsm, i); x.fsmDe[i] = u.fsm; }
++  const tinha = x.largadas.includes(i);
++  if (tinha !== (u.fsmData.largada === true)) { if (tinha) tirar(x.largadas, i); else inserir(x.largadas, i); }
++  return true;
++}
++
++/**
++ * O mapa `de` virou `para` (a mesma referencia, na escrita no lugar do `comUnidade`) com `u` trocada: o indice acompanha.
++ * Ele SAI de `de`: se alguem ainda perguntar pelo estado velho, a conta e refeita do proprio estado.
++ */
++export function acompanharTroca(de: PorId, para: PorId, u: Unidade): void {
++  const x = indices.get(de);
++  if (x === undefined) return;
++  const vale = x.sessao === sessao && atualizar(x, u);
++  if (de !== para || !vale) indices.delete(de);
++  if (vale) indices.set(para, x);
++}
++
++/** Troca unidades num mapa NOVO (nunca no lugar), com o indice acompanhando. */
++export function trocarUnidades(state: GameState, ...trocadas: readonly Unidade[]): GameState {
++  const de = state.unidades.porId;
++  const para: Record<string, Unidade> = { ...de };
++  let anterior = de;
++  for (const u of trocadas) { para[u.id] = u; acompanharTroca(anterior, para, u); anterior = para; }
++  return { ...state, unidades: { ...state.unidades, porId: para } };
++}
++
++const aUnidade = (state: GameState, x: Indice, posto: number): Unidade | undefined => state.unidades.porId[x.ordem[posto] as string];
++
++/** Fora do `step`: a varredura inteira, na ordem de `unidades.ordem`. */
++function varrer(state: GameState, serve: (u: Unidade) => boolean): Unidade | null {
++  for (const id of state.unidades.ordem) {
++    const u = state.unidades.porId[id];
++    if (u !== undefined && serve(u)) return u;
++  }
++  return null;
++}
++function varrerTodos(state: GameState, serve: (u: Unidade) => boolean): Unidade[] {
++  const r: Unidade[] = [];
++  for (const id of state.unidades.ordem) {
++    const u = state.unidades.porId[id];
++    if (u !== undefined && serve(u)) r.push(u);
++  }
++  return r;
++}
++
++function primeiroDa(state: GameState, x: Indice, lista: readonly number[], serve: (u: Unidade) => boolean): Unidade | null {
++  for (const posto of lista) {
++    const u = aUnidade(state, x, posto);
++    if (u !== undefined && serve(u)) return u;
++  }
++  return null;
++}
++
++/** A primeira unidade de `unidades.ordem` que esta no tile e passa em `serve`. */
++export function primeiroNoTile(state: GameState, gx: number, gy: number, serve: (u: Unidade) => boolean): Unidade | null {
++  if (!aberta) return varrer(state, (u) => u.gx === gx && u.gy === gy && serve(u));
++  const x = indiceDe(state);
++  return primeiroDa(state, x, x.porTile.get(chave(gx, gy)) ?? NINGUEM, serve);
++}
++
++/** A primeira de `unidades.ordem` que OCUPA o tile (quem comecou o passo ocupa o seguinte) e passa em `serve`. */
++export function primeiroQueOcupa(state: GameState, gx: number, gy: number, serve: (u: Unidade) => boolean): Unidade | null {
++  if (!aberta) return varrer(state, (u) => chaveDoOcupado(u) === chave(gx, gy) && serve(u));
++  const x = indiceDe(state);
++  return primeiroDa(state, x, x.porOcupado.get(chave(gx, gy)) ?? NINGUEM, serve);
++}
++
++function todosDa(state: GameState, x: Indice, lista: readonly number[], serve: (u: Unidade) => boolean): Unidade[] {
++  const r: Unidade[] = [];
++  for (const posto of lista) {
++    const u = aUnidade(state, x, posto);
++    if (u !== undefined && serve(u)) r.push(u);
++  }
++  return r;
++}
++
++/** Todas as que ocupam o tile e passam em `serve`, na ordem de `unidades.ordem`. */
++export function todosQueOcupam(state: GameState, gx: number, gy: number, serve: (u: Unidade) => boolean): Unidade[] {
++  if (!aberta) return varrerTodos(state, (u) => chaveDoOcupado(u) === chave(gx, gy) && serve(u));
++  const x = indiceDe(state);
++  return todosDa(state, x, x.porOcupado.get(chave(gx, gy)) ?? NINGUEM, serve);
++}
++
++/** Todas as que estao no estado de FSM e passam em `serve`, na ordem de `unidades.ordem`. */
++export function todosNoEstado(state: GameState, fsm: string, serve: (u: Unidade) => boolean): Unidade[] {
++  if (!aberta) return varrerTodos(state, (u) => u.fsm === fsm && serve(u));
++  const x = indiceDe(state);
++  return todosDa(state, x, x.porFsm.get(fsm) ?? NINGUEM, serve);
++}
++
++/** A primeira do tipo que passa em `serve`, na ordem de `unidades.ordem`. */
++export function primeiroDoTipo(state: GameState, tipo: string, serve: (u: Unidade) => boolean): Unidade | null {
++  if (!aberta) return varrer(state, (u) => u.tipo === tipo && serve(u));
++  const x = indiceDe(state);
++  return primeiroDa(state, x, x.porTipo.get(tipo) ?? NINGUEM, serve);
++}
++
++/** A primeira com a largada marcada que passa em `serve`, na ordem de `unidades.ordem`. */
++export function primeiroComLargada(state: GameState, serve: (u: Unidade) => boolean): Unidade | null {
++  if (!aberta) return varrer(state, (u) => u.fsmData.largada === true && serve(u));
++  const x = indiceDe(state);
++  return primeiroDa(state, x, x.largadas, serve);
++}
++
++/** A primeira de `unidades.ordem`, entre as dos 8 tiles em volta, que passa em `serve`. */
++export function primeiroEmVolta(state: GameState, gx: number, gy: number, serve: (u: Unidade) => boolean): Unidade | null {
++  if (!aberta) return varrer(state, (u) => Math.max(Math.abs(u.gx - gx), Math.abs(u.gy - gy)) === 1 && serve(u));
++  const x = indiceDe(state);
++  let melhor: Unidade | null = null;
++  let postoDoMelhor = Infinity;
++  for (let dy = -1; dy <= 1; dy += 1) {
++    for (let dx = -1; dx <= 1; dx += 1) {
++      if (dx === 0 && dy === 0) continue;
++      const lista = x.porTile.get(chave(gx + dx, gy + dy));
++      if (lista === undefined) continue;
++      for (const posto of lista) {
++        if (posto >= postoDoMelhor) break;
++        const u = aUnidade(state, x, posto);
++        if (u === undefined || !serve(u)) continue;
++        melhor = u;
++        postoDoMelhor = posto;
++        break;
++      }
++    }
++  }
++  return melhor;
++}
++
++/**
++ * A unidade com a menor `distancia`, entre as que estao a ate `raio` tiles em cada eixo; no empate, a primeira de
++ * `unidades.ordem`. `distancia` devolve `null` para quem nao serve.
++ */
++export function maisPertoNoRaio(state: GameState, gx: number, gy: number, raio: number, distancia: (u: Unidade) => number | null): Unidade | null {
++  const noRaio = (u: Unidade): number | null => (Math.abs(u.gx - gx) > raio || Math.abs(u.gy - gy) > raio ? null : distancia(u));
++  if (!aberta) {
++    let perto: Unidade | null = null;
++    let menorDe = Infinity;
++    varrer(state, (u) => {
++      const d = noRaio(u);
++      if (d !== null && d < menorDe) { perto = u; menorDe = d; }
++      return false;
++    });
++    return perto;
++  }
++  const x = indiceDe(state);
++  const x0 = Math.floor((gx - raio) / LADO_DO_QUADRO);
++  const x1 = Math.floor((gx + raio) / LADO_DO_QUADRO);
++  const y0 = Math.floor((gy - raio) / LADO_DO_QUADRO);
++  const y1 = Math.floor((gy + raio) / LADO_DO_QUADRO);
++  let melhor: Unidade | null = null;
++  let menor = Infinity;
++  let postoDoMelhor = Infinity;
++  for (let qy = Math.max(0, y0); qy <= y1; qy += 1) {
++    for (let qx = Math.max(0, x0); qx <= x1; qx += 1) {
++      const lista = x.porQuadro.get(chave(qx, qy));
++      if (lista === undefined) continue;
++      for (const posto of lista) {
++        const u = aUnidade(state, x, posto);
++        const d = u === undefined ? null : noRaio(u);
++        if (u === undefined || d === null || d > menor || (d === menor && posto > postoDoMelhor)) continue;
++        melhor = u;
++        menor = d;
++        postoDoMelhor = posto;
++      }
++    }
++  }
++  return melhor;
++}
+diff --git a/src/sim/systems/carga.ts b/src/sim/systems/carga.ts
+index 5e043bae..a0d38369 100644
+--- a/src/sim/systems/carga.ts
++++ b/src/sim/systems/carga.ts
+@@ -20,6 +20,7 @@ import { FSM_EM_CARGA, carregaNaInvestida, custoDoPassoDaUnidade } from '../carg
+ import { comUnidade, militarOcupa, noTile, ocioso } from '../units/movimento';
+ import type { ResultadoDeSistema } from './jobs';
+ import { semRetomar } from './combate';
++import { primeiroQueOcupa } from '../indice-por-tile';
+ 
+ export type StormAttack = Extract<Command, { readonly type: 'StormAttack' }>;
+ 
+@@ -77,14 +78,7 @@ export function aplicarStormAttack(state: GameState, comando: StormAttack, dados
+ /** O tile esta com um companheiro que tambem carrega: quem vem atras espera ele sair, em vez
+  *  de parar (a fileira de tras da formacao carrega junto com a da frente). */
+ function companheiroEmCarga(state: GameState, tile: { gx: number; gy: number }, u: Unidade): boolean {
+-  for (const id of state.unidades.ordem) {
+-    const o = state.unidades.porId[id];
+-    if (o === undefined || id === u.id || o.fsm !== FSM_EM_CARGA || o.lado !== u.lado) continue;
+-    const indo = o.fsmData.caminho?.[0];
+-    const aqui = indo !== undefined && (o.fsmData.progresso ?? 0) > 0 ? indo : noTile(o);
+-    if (aqui.gx === tile.gx && aqui.gy === tile.gy) return true;
+-  }
+-  return false;
++  return primeiroQueOcupa(state, tile.gx, tile.gy, (o) => o.id !== u.id && o.fsm === FSM_EM_CARGA && o.lado === u.lado) !== null;
+ }
+ 
+ /** A carga acaba: ocioso, virado para onde carregava. */
+diff --git a/src/sim/systems/cerco.ts b/src/sim/systems/cerco.ts
+index 8be86c81..f128c5a8 100644
+--- a/src/sim/systems/cerco.ts
++++ b/src/sim/systems/cerco.ts
+@@ -33,6 +33,7 @@ import { semOPredio } from './demolicao';
+ import { soltarRecrutas } from './quartel';
+ import type { ResultadoDeSistema } from './jobs';
+ import { ordemDoJogadorSemVista, predioNaVista } from '../nevoa';
++import { primeiroNoTile } from '../indice-por-tile';
+ 
+ export type AttackBuilding = Extract<Command, { readonly type: 'AttackBuilding' }>;
+ 
+@@ -166,12 +167,7 @@ function comecarAGolpear(state: GameState, u: Unidade, dados: GameData): GameSta
+ 
+ /** BUG-Q — alguma OUTRA unidade parada (sem caminho a andar) ocupa o tile? */
+ function paradoNoTile(state: GameState, tile: TileDeGrid, quem: string): boolean {
+-  for (const id of state.unidades.ordem) {
+-    if (id === quem) continue;
+-    const o = state.unidades.porId[id];
+-    if (o !== undefined && o.gx === tile.gx && o.gy === tile.gy && (o.fsmData.caminho ?? []).length === 0) return true;
+-  }
+-  return false;
++  return primeiroNoTile(state, tile.gx, tile.gy, (o) => o.id !== quem && (o.fsmData.caminho ?? []).length === 0) !== null;
+ }
+ 
+ function passoIndoAtacar(state: GameState, u: Unidade, dados: GameData): ResultadoDeSistema {
+diff --git a/src/sim/systems/combate.ts b/src/sim/systems/combate.ts
+index 43b4ddef..a18bbcce 100644
+--- a/src/sim/systems/combate.ts
++++ b/src/sim/systems/combate.ts
+@@ -30,6 +30,7 @@ import { ordemDoJogadorSemVista, unidadeNaVista } from '../nevoa';
+ import { FSM_MARCHANDO } from './marcha';
+ import { FSM_ATACANDO, FSM_INDO_ATACAR } from './cerco';
+ import { ehAlvoDeCaptura } from '../fase';
++import { maisPertoNoRaio, primeiroEmVolta, primeiroNoTile } from '../indice-por-tile';
+ 
+ export type AttackUnit = Extract<Command, { readonly type: 'AttackUnit' }>;
+ 
+@@ -116,17 +117,9 @@ function lutarCom(u: Unidade, alvo: Unidade, dados: GameData): Unidade {
+ function inimigoEncostado(state: GameState, u: Unidade, dados: GameData): Unidade | null {
+   // BUG-CAPTURADO-MORRE-NA-LUTA-AUTOMATICA: o capturado nao engaja, e ninguem engaja nele
+   if (ehAlvoDeCaptura(state, u, dados)) return null;
+-  for (const id of state.unidades.ordem) {
+-    const outro = state.unidades.porId[id];
+-    // a distancia primeiro: e a checagem barata, e a que quase sempre falha. A ordem das condicoes nao muda
+-    // qual unidade sai (a primeira de `unidades.ordem` que passa em todas), so o custo com muita tropa.
+-    if (outro === undefined || !encostadas(u, outro)) continue;
+-    if (!saoInimigos(state, u.lado, outro.lado)) continue;
+-    if (ehAlvoDeCaptura(state, outro, dados)) continue;
+-    if (hpMaximoDoTipo(outro.tipo, dados) === null) continue;
+-    return outro;
+-  }
+-  return null;
++  // encostado e estar num dos 8 tiles em volta (`encostadas`): so eles sao olhados
++  return primeiroEmVolta(state, u.gx, u.gy, (outro) => saoInimigos(state, u.lado, outro.lado)
++    && !ehAlvoDeCaptura(state, outro, dados) && hpMaximoDoTipo(outro.tipo, dados) !== null);
+ }
+ 
+ function passoIndoLutar(state: GameState, u: Unidade, alvo: Unidade, dados: GameData): GameState {
+@@ -195,16 +188,11 @@ function atira(u: Unidade, dados: GameData): boolean {
+  * atacar" (combat.json) — quem o vira e o passo da marcha.
+  */
+ function alvoDoAtirador(state: GameState, u: Unidade, dados: GameData): Unidade | null {
+-  let melhor: { alvo: Unidade; d: number } | null = null;
+-  for (const id of state.unidades.ordem) {
+-    const outro = state.unidades.porId[id];
+-    if (outro === undefined || !saoInimigos(state, u.lado, outro.lado) || hpMaximoDoTipo(outro.tipo, dados) === null) continue;
+-    if (ehAlvoDeCaptura(state, outro, dados)) continue;
+-    if (!noAlcance(u, outro, dados) || !noArco(u, outro, dados)) continue;
+-    const d = distanciaEmTiles(u, outro);
+-    if (melhor === null || d < melhor.d) melhor = { alvo: outro, d };
+-  }
+-  return melhor === null ? null : melhor.alvo;
++  return maisPertoNoRaio(state, u.gx, u.gy, dados.combate.aDistancia.alcanceMaximo_tiles, (outro) => {
++    if (!saoInimigos(state, u.lado, outro.lado) || !noAlcance(u, outro, dados) || !noArco(u, outro, dados)) return null;
++    if (hpMaximoDoTipo(outro.tipo, dados) === null || ehAlvoDeCaptura(state, outro, dados)) return null;
++    return distanciaEmTiles(u, outro);
++  });
+ }
+ 
+ /**
+@@ -214,11 +202,7 @@ function alvoDoAtirador(state: GameState, u: Unidade, dados: GameData): Unidade
+  * projetil cai no tick do disparo (PARA REVISAO).
+  */
+ export function quemEstaNoPonto(state: GameState, tile: TileDeGrid, dados: GameData): Unidade | null {
+-  for (const id of state.unidades.ordem) {
+-    const u = state.unidades.porId[id];
+-    if (u !== undefined && u.gx === tile.gx && u.gy === tile.gy && hpMaximoDoTipo(u.tipo, dados) !== null) return u;
+-  }
+-  return null;
++  return primeiroNoTile(state, tile.gx, tile.gy, (u) => hpMaximoDoTipo(u.tipo, dados) !== null);
+ }
+ 
+ /** Tira `vitima` do estado (HP zero) ou grava o HP novo. */
+diff --git a/src/sim/systems/ia.ts b/src/sim/systems/ia.ts
+index 15b4a5f6..1fbe56cd 100644
+--- a/src/sim/systems/ia.ts
++++ b/src/sim/systems/ia.ts
+@@ -50,6 +50,7 @@ import { FSM_ATIRANDO, FSM_INDO_LUTAR, FSM_LUTANDO } from './combate';
+ import { aplicarEnqueueTraining } from './escolas';
+ import { ehTickDaRevisao, pedidosDoPrefeito } from '../prefeito';
+ import { ehAlvoDeCaptura } from '../fase';
++import { todosNoEstado } from '../indice-por-tile';
+ import { rodarRoteiroDaIA } from './ia-campanha';
+ 
+ const lutando = (u: Unidade): boolean => u.fsm === FSM_INDO_LUTAR || u.fsm === FSM_LUTANDO || u.fsm === FSM_ATIRANDO;
+@@ -104,13 +105,11 @@ function guarnecer(state: GameState, lado: number, ia: IADoLado, dados: GameData
+  * operador e que a IA tente defender sempre que tiver tropa.
+  */
+ function agressoresDosPredios(state: GameState, lado: number, de: { gx: number; gy: number }, dados: GameData): Unidade[] {
+-  return state.unidades.ordem
+-    .map((id) => state.unidades.porId[id])
+-    .filter((u): u is Unidade => {
+-      if (u === undefined || !saoInimigos(state, lado, u.lado) || u.fsm !== FSM_ATACANDO || hpMaximoDoTipo(u.tipo, dados) === null) return false;
+-      const alvo = u.fsmData.alvo;
+-      return alvo !== undefined && state.predios.porId[alvo]?.lado === lado;
+-    })
++  return todosNoEstado(state, FSM_ATACANDO, (u) => {
++    if (!saoInimigos(state, lado, u.lado) || hpMaximoDoTipo(u.tipo, dados) === null) return false;
++    const alvo = u.fsmData.alvo;
++    return alvo !== undefined && state.predios.porId[alvo]?.lado === lado;
++  })
+     .map((u, i) => ({ u, i, d: distanciaEmTiles(de, u) }))
+     .sort((a, b) => a.d - b.d || a.i - b.i)
+     .map(({ u }) => u);
+diff --git a/src/sim/systems/marcha.ts b/src/sim/systems/marcha.ts
+index 11818622..ddb9be21 100644
+--- a/src/sim/systems/marcha.ts
++++ b/src/sim/systems/marcha.ts
+@@ -16,6 +16,7 @@ import { classeDaUnidade } from '../condicao';
+ import { buscarCaminho, passoAndavel, tileAndavel } from '../pathfinding';
+ import { andar, chegou, comUnidade, militarOcupa, militarParadoEm, noTile, ocioso, semContorno, vagaEmparedadaPor } from '../units/movimento';
+ import { emCargaIncontrolavel } from '../carga';
++import { primeiroNoTile } from '../indice-por-tile';
+ import type { ResultadoDeSistema } from './jobs';
+ import { semRetomar, viradaPeloPasso } from './combate';
+ import { DIRECAO_PADRAO, direcaoAproximada, direcaoDe, direcaoEntre, passoDaDirecao } from '../combate';
+@@ -365,17 +366,13 @@ export function vagaTomadaPor(state: GameState, u: Unidade, dados: GameData): Un
+   const alvo = u.fsmData.alvoTile;
+   if (proximo === undefined || alvo === undefined || proximo.gx !== alvo.gx || proximo.gy !== alvo.gy) return null;
+   if ((u.fsmData.progresso ?? 0) !== 0 || (u.fsmData.bloqueado ?? 0) + 1 < dados.movimento.ticksDesvioMilitar) return null;
+-  for (const id of state.unidades.ordem) {
+-    const o = state.unidades.porId[id];
+-    if (o === undefined || id === u.id || o.gx !== alvo.gx || o.gy !== alvo.gy) continue;
+-    if (o.fsm !== FSM_MARCHANDO || o.lado !== u.lado || (o.fsmData.progresso ?? 0) !== 0) continue;
++  return primeiroNoTile(state, alvo.gx, alvo.gy, (o) => {
++    if (o.id === u.id || o.fsm !== FSM_MARCHANDO || o.lado !== u.lado || (o.fsmData.progresso ?? 0) !== 0) return false;
+     const dele = o.fsmData.alvoTile;
+     const seguinte = o.fsmData.caminho?.[0];
+-    if (dele === undefined || (dele.gx === alvo.gx && dele.gy === alvo.gy) || seguinte === undefined) continue;
+-    if (paradoDaTrocaForcada(state, o, dados) !== null) continue;
+-    if (cadeiaTerminaEmParado(state, o, dados)) return o;
+-  }
+-  return null;
++    if (dele === undefined || (dele.gx === alvo.gx && dele.gy === alvo.gy) || seguinte === undefined) return false;
++    return paradoDaTrocaForcada(state, o, dados) === null && cadeiaTerminaEmParado(state, o, dados);
++  });
+ }
+ 
+ /** BUG-TROPA-DE-24-PRESA: seguir ocupacao fisica, sem passo em curso nem ciclo.
+@@ -390,10 +387,9 @@ function cadeiaTerminaEmParado(state: GameState, inicio: Unidade, dados: GameDat
+     if (seguinte === undefined) return false;
+     const parado = militarParadoEm(state, seguinte, atual.id, dados);
+     if (parado !== null) return parado.lado === inicio.lado;
+-    const ocupante = state.unidades.ordem.map(id => state.unidades.porId[id]).find(o =>
+-      o !== undefined && o.id !== atual.id && o.gx === seguinte.gx && o.gy === seguinte.gy
+-      && classeDaUnidade(o.tipo, dados) === 'militar');
+-    if (ocupante === undefined || ocupante.lado !== inicio.lado || ocupante.fsm !== FSM_MARCHANDO
++    const quem = atual.id;
++    const ocupante = primeiroNoTile(state, seguinte.gx, seguinte.gy, (o) => o.id !== quem && classeDaUnidade(o.tipo, dados) === 'militar');
++    if (ocupante === null || ocupante.lado !== inicio.lado || ocupante.fsm !== FSM_MARCHANDO
+       || (ocupante.fsmData.progresso ?? 0) !== 0 || (ocupante.fsmData.bloqueado ?? 0) === 0) return false;
+     atual = ocupante;
+   }
+@@ -411,14 +407,11 @@ function cadeiaTerminaEmParado(state: GameState, inicio: Unidade, dados: GameDat
+ export function trocaMutuaCom(state: GameState, u: Unidade, dados: GameData): Unidade | null {
+   const proximo = u.fsmData.caminho?.[0];
+   if (proximo === undefined || u.fsm !== FSM_MARCHANDO || classeDaUnidade(u.tipo, dados) !== 'militar') return null;
+-  for (const id of state.unidades.ordem) {
+-    const o = state.unidades.porId[id];
+-    if (o === undefined || id === u.id || o.gx !== proximo.gx || o.gy !== proximo.gy) continue;
+-    if (o.fsm !== FSM_MARCHANDO || o.lado !== u.lado || classeDaUnidade(o.tipo, dados) !== 'militar') continue;
++  return primeiroNoTile(state, proximo.gx, proximo.gy, (o) => {
++    if (o.id === u.id || o.fsm !== FSM_MARCHANDO || o.lado !== u.lado || classeDaUnidade(o.tipo, dados) !== 'militar') return false;
+     const dele = o.fsmData.caminho?.[0];
+-    if (dele !== undefined && dele.gx === u.gx && dele.gy === u.gy) return o;
+-  }
+-  return null;
++    return dele !== undefined && dele.gx === u.gx && dele.gy === u.gy;
++  });
+ }
+ 
+ /**
+@@ -518,19 +511,18 @@ export function dodgeDe(state: GameState, u: Unidade, dados: GameData): Unidade
+     const [dx, dy] = passoDaDirecao(direcao + giro);
+     const lado = { gx: u.gx + dx, gy: u.gy + dy };
+     if (!passoAndavel(state, noTile(u), lado, 'livre', dados) || !passoAndavel(state, lado, proximo, 'livre', dados)) continue;
+-    for (const id of state.unidades.ordem) {
+-      const o = state.unidades.porId[id];
+-      if (o === undefined || id === u.id || o.gx !== lado.gx || o.gy !== lado.gy) continue;
+-      if (o.fsm !== FSM_MARCHANDO || o.lado !== u.lado || classeDaUnidade(o.tipo, dados) !== 'militar') continue;
++    const troca = primeiroNoTile(state, lado.gx, lado.gy, (o) => {
++      if (o.id === u.id || o.fsm !== FSM_MARCHANDO || o.lado !== u.lado || classeDaUnidade(o.tipo, dados) !== 'militar') return false;
+       const dele = o.fsmData.caminho?.[0];
+-      if ((o.fsmData.progresso ?? 0) !== 0 || dele === undefined || dele.gx !== u.gx || dele.gy !== u.gy) continue;
+-      const { bloqueado: _b, ...semEspera } = u.fsmData;
+-      void _b;
+-      // o tile do lado ja e o segundo passo: so pula o primeiro
+-      const segundo = caminho[1];
+-      const novo = segundo !== undefined && segundo.gx === lado.gx && segundo.gy === lado.gy ? caminho.slice(1) : [lado, ...caminho];
+-      return { ...u, fsmData: { ...semEspera, caminho: novo, progresso: 0 } };
+-    }
++      return (o.fsmData.progresso ?? 0) === 0 && dele !== undefined && dele.gx === u.gx && dele.gy === u.gy;
++    });
++    if (troca === null) continue;
++    const { bloqueado: _b, ...semEspera } = u.fsmData;
++    void _b;
++    // o tile do lado ja e o segundo passo: so pula o primeiro
++    const segundo = caminho[1];
++    const novo = segundo !== undefined && segundo.gx === lado.gx && segundo.gy === lado.gy ? caminho.slice(1) : [lado, ...caminho];
++    return { ...u, fsmData: { ...semEspera, caminho: novo, progresso: 0 } };
+   }
+   return null;
+ }
+@@ -551,14 +543,11 @@ export function vagaCruzadaCom(state: GameState, u: Unidade, dados: GameData): U
+   if ((u.fsmData.progresso ?? 0) !== 0 || (u.fsmData.bloqueado ?? 0) + 1 < dados.movimento.ticksDesvioMilitar) return null;
+   const parado = militarParadoEm(state, proximo, u.id, dados);
+   if (parado === null || parado.lado !== u.lado) return null;
+-  for (const id of state.unidades.ordem) {
+-    const o = state.unidades.porId[id];
+-    if (o === undefined || id === u.id || o.gx !== destino.gx || o.gy !== destino.gy) continue;
+-    if (o.fsm !== FSM_MARCHANDO || o.lado !== u.lado || (o.fsmData.progresso ?? 0) !== 0) continue;
++  return primeiroNoTile(state, destino.gx, destino.gy, (o) => {
++    if (o.id === u.id || o.fsm !== FSM_MARCHANDO || o.lado !== u.lado || (o.fsmData.progresso ?? 0) !== 0) return false;
+     const dele = o.fsmData.alvoTile;
+-    if (dele !== undefined && dele.gx === u.gx && dele.gy === u.gy) return o;
+-  }
+-  return null;
++    return dele !== undefined && dele.gx === u.gx && dele.gy === u.gy;
++  });
+ }
+ 
+ /** O passo de `u` termina neste tick (`progresso + 1` alcanca o custo do passo). */
+diff --git a/src/sim/systems/padre.ts b/src/sim/systems/padre.ts
+index c33b25f8..cf97c2ad 100644
+--- a/src/sim/systems/padre.ts
++++ b/src/sim/systems/padre.ts
+@@ -22,6 +22,7 @@ import { alvosDeAproximacao } from '../aproximacao';
+ import { buscarCaminho, passoAndavel } from '../pathfinding';
+ import { andar, comUnidade, noTile } from '../units/movimento';
+ import { liberar } from '../jobs';
++import { primeiroDoTipo } from '../indice-por-tile';
+ import { ehTarefaDeComidaParaTropa } from '../state';
+ import type { ResultadoDeSistema } from './jobs';
+ 
+@@ -35,12 +36,7 @@ export type ConvertUnit = Extract<Command, { readonly type: 'ConvertUnit' }>;
+ export function abencoado(state: GameState, u: Unidade, dados: GameData = gameData): boolean {
+   if (classeDaUnidade(u.tipo, dados) !== 'militar') return false;
+   const raio = dados.combate.padre.raioDaBencao_tiles;
+-  for (const id of state.unidades.ordem) {
+-    const p = state.unidades.porId[id];
+-    if (p === undefined || p.tipo !== ID_DO_PADRE || p.lado !== u.lado) continue;
+-    if (distanciaEmTiles(p, u) <= raio) return true;
+-  }
+-  return false;
++  return primeiroDoTipo(state, ID_DO_PADRE, (p) => p.lado === u.lado && distanciaEmTiles(p, u) <= raio) !== null;
+ }
+ 
+ /** O multiplicador da defesa do alvo no acerto: `1 + resistencia` se abencoado, senao 1. */
+diff --git a/src/sim/units/movimento.ts b/src/sim/units/movimento.ts
+index dcadc7e8..7b1fdd44 100644
+--- a/src/sim/units/movimento.ts
++++ b/src/sim/units/movimento.ts
+@@ -13,6 +13,7 @@ import type { TileDeGrid } from '../estradas';
+ import { passoAndavel } from '../pathfinding';
+ import { classeDaUnidade } from '../condicao';
+ import { colisaoCivilLigada, largadaCivil, largou } from '../colisao';
++import { abrirIndice, acompanharTroca, fecharIndice, primeiroNoTile, primeiroQueOcupa } from '../indice-por-tile';
+ import type { ResultadoDeSistema } from '../systems/jobs';
+ 
+ type Passo = ResultadoDeSistema;
+@@ -41,8 +42,8 @@ export function dadosDaFsm(d: {
+ let geracao = 0;
+ let dentroDoStep = false;
+ const copiadoNaGeracao = new WeakMap<object, number>();
+-export function abrirTickDeEscrita(): void { geracao += 1; dentroDoStep = true; }
+-export function fecharTickDeEscrita(): void { dentroDoStep = false; }
++export function abrirTickDeEscrita(): void { geracao += 1; dentroDoStep = true; abrirIndice(); }
++export function fecharTickDeEscrita(): void { dentroDoStep = false; fecharIndice(); }
+ /** Uma etapa nova dentro do tick (um sistema, um comando): o que a etapa anterior copiou nao muda mais. */
+ export function novaEtapaDeEscrita(): void { geracao += 1; }
+ 
+@@ -50,10 +51,11 @@ export function comUnidade(state: GameState, unidade: Unidade): GameState {
+   const porId = state.unidades.porId;
+   if (dentroDoStep && copiadoNaGeracao.get(porId) === geracao) {
+     (porId as Record<string, Unidade>)[unidade.id] = unidade;
++    acompanharTroca(porId, porId, unidade);
+     return { ...state, unidades: { ...state.unidades, porId } };
+   }
+   const novo = { ...porId, [unidade.id]: unidade };
+-  if (dentroDoStep) copiadoNaGeracao.set(novo, geracao);
++  if (dentroDoStep) { copiadoNaGeracao.set(novo, geracao); acompanharTroca(porId, novo, unidade); }
+   return { ...state, unidades: { ...state.unidades, porId: novo } };
+ }
+ 
+@@ -78,40 +80,25 @@ export function ficarOcioso(state: GameState, u: Unidade, eventos: readonly Game
+  * liberou o de onde sai; quem esta parado ocupa o proprio tile. Assim a coluna flui colada.
+  */
+ export function militarOcupa(state: GameState, tile: TileDeGrid, quem: string, dados: GameData): boolean {
+-  for (const id of state.unidades.ordem) {
+-    if (id === quem) continue;
+-    const o = state.unidades.porId[id];
+-    if (o === undefined || classeDaUnidade(o.tipo, dados) !== 'militar') continue;
+-    const indo = o.fsmData.caminho?.[0];
+-    const aqui = indo !== undefined && (o.fsmData.progresso ?? 0) > 0 ? indo : noTile(o);
+-    if (aqui.gx === tile.gx && aqui.gy === tile.gy) return true;
+-  }
+-  return false;
++  return primeiroQueOcupa(state, tile.gx, tile.gy, (o) => o.id !== quem && classeDaUnidade(o.tipo, dados) === 'militar') !== null;
+ }
+ 
+ /** C-MOVIMENTO-01 — todo OUTRO militar no tile ja o deixou (esta no meio de um passo para
+  *  fora) e ainda nao chegou ao ponto de segurar: o tile se libera sozinho, sem desvio. */
+ function saiAndandoLivre(state: GameState, tile: TileDeGrid, quem: string, dados: GameData): boolean {
+-  for (const id of state.unidades.ordem) {
+-    if (id === quem) continue;
+-    const o = state.unidades.porId[id];
+-    if (o === undefined || o.gx !== tile.gx || o.gy !== tile.gy || classeDaUnidade(o.tipo, dados) !== 'militar') continue;
++  return primeiroNoTile(state, tile.gx, tile.gy, (o) => {
++    if (o.id === quem || classeDaUnidade(o.tipo, dados) !== 'militar') return false;
+     const saindo = o.fsmData.caminho?.[0] !== undefined && (o.fsmData.progresso ?? 0) > 0;
+-    if (!saindo || (o.fsmData.bloqueado ?? 0) > 0) return false;
+-  }
+-  return true;
++    return !saindo || (o.fsmData.bloqueado ?? 0) > 0;
++  }) === null;
+ }
+ 
+ /** C5 — algum OUTRO militar esta no tile? (GDD §6.4: "militares colidem"; civil nao conta.) */
+ function temOutroMilitar(
+   state: GameState, tile: TileDeGrid, quem: string, dados: GameData, parceiro: string | null = null,
+ ): boolean {
+-  for (const id of state.unidades.ordem) {
+-    if (id === quem || id === parceiro) continue;
+-    const o = state.unidades.porId[id];
+-    if (o !== undefined && o.gx === tile.gx && o.gy === tile.gy && classeDaUnidade(o.tipo, dados) === 'militar') return true;
+-  }
+-  return false;
++  return primeiroNoTile(state, tile.gx, tile.gy,
++    (o) => o.id !== quem && o.id !== parceiro && classeDaUnidade(o.tipo, dados) === 'militar') !== null;
+ }
+ 
+ const VIZINHOS_8: readonly TileDeGrid[] = [
+@@ -121,15 +108,10 @@ const VIZINHOS_8: readonly TileDeGrid[] = [
+ 
+ /** C5 — o militar que esta PARADO (sem caminho) no tile, ou null. */
+ export function militarParadoEm(state: GameState, tile: TileDeGrid, quem: string, dados: GameData): Unidade | null {
+-  for (const id of state.unidades.ordem) {
+-    if (id === quem) continue;
+-    const o = state.unidades.porId[id];
+-    if (o !== undefined && o.gx === tile.gx && o.gy === tile.gy && classeDaUnidade(o.tipo, dados) === 'militar'
+-      // C-MOVIMENTO-02: quem tem `alvoTile` so esta entre duas rotas (acabou de receber a
+-      // ordem ou a troca de vaga), nao parado: trata-lo como parado largava o vizinho longe
+-      && (o.fsmData.caminho ?? []).length === 0 && o.fsmData.alvoTile === undefined) return o;
+-  }
+-  return null;
++  return primeiroNoTile(state, tile.gx, tile.gy, (o) => o.id !== quem && classeDaUnidade(o.tipo, dados) === 'militar'
++    // C-MOVIMENTO-02: quem tem `alvoTile` so esta entre duas rotas (acabou de receber a
++    // ordem ou a troca de vaga), nao parado: trata-lo como parado largava o vizinho longe
++    && (o.fsmData.caminho ?? []).length === 0 && o.fsmData.alvoTile === undefined);
+ }
+ 
+ /**
+@@ -142,13 +124,10 @@ export function militarParadoEm(state: GameState, tile: TileDeGrid, quem: string
+ function desvio(
+   state: GameState, u: Unidade, destino: TileDeGrid, dados: GameData, soParados = false,
+ ): readonly TileDeGrid[] | null {
+-  const ocupado = new Set<string>();
+-  for (const id of state.unidades.ordem) {
+-    const o = state.unidades.porId[id];
+-    if (o === undefined || id === u.id || classeDaUnidade(o.tipo, dados) !== 'militar') continue;
+-    // C-MOVIMENTO-02: `soParados` pergunta pela PAREDE, sem contar quem esta de passagem
+-    if (!soParados || militarParadoEm(state, noTile(o), u.id, dados) !== null) ocupado.add(`${o.gx},${o.gy}`);
+-  }
++  // C-MOVIMENTO-02: `soParados` pergunta pela PAREDE, sem contar quem esta de passagem
++  const ocupado = (t: TileDeGrid): boolean => (soParados
++    ? militarParadoEm(state, t, u.id, dados) !== null
++    : temOutroMilitar(state, t, u.id, dados));
+   const m = dados.movimento.margemDoDesvioMilitar;
+   const x0 = Math.min(u.gx, destino.gx) - m;
+   const x1 = Math.max(u.gx, destino.gx) + m;
+@@ -166,7 +145,7 @@ function desvio(
+     }
+     for (const d of VIZINHOS_8) {
+       const t = { gx: aqui.gx + d.gx, gy: aqui.gy + d.gy };
+-      if (t.gx < x0 || t.gx > x1 || t.gy < y0 || t.gy > y1 || veio.has(chave(t)) || ocupado.has(chave(t))) continue;
++      if (t.gx < x0 || t.gx > x1 || t.gy < y0 || t.gy > y1 || veio.has(chave(t)) || ocupado(t)) continue;
+       if (!passoAndavel(state, aqui, t, 'livre', dados)) continue;
+       veio.set(chave(t), aqui);
+       fila.push(t);

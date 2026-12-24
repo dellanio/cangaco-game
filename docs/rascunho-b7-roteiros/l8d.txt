@@ -1,0 +1,49 @@
+4000  meus 14 em 22,14 (fome 14000..14000) mortos 0 | deles 24 mortos 0 | moedas 34 facoes 1 tabua 22 pao 25 | civis carp,carp,labo,labo,labo,serf,serf,serf,serf,serf,serf,ston,wood | predios store,schoo,barra,stabl,quarr,woodc,sawmi,weapo | deles 6 
+8000  meus 25 em 21,16 (fome 10000..17890) mortos 0 | deles 33 mortos 0 | moedas 25 facoes 0 tabua 5 pao 25 | civis carp,carp,labo,labo,labo,serf,serf,serf,serf,serf,serf,ston,wood | predios store,schoo,barra,stabl,quarr,woodc,sawmi,weapo | deles 7 
+8501 ociosos 0/26 caixa 17..26 11..20 inimigos perto 2 outros  | MoveUnits 26 {"gx":24,"gy":14}
+8501 SAIU meus 26 em 21,16 (fome 9499..17961) mortos 0 | deles 34 mortos 0 | moedas 23 facoes 1 tabua 1 pao 13 | civis carp,carp,labo,labo,labo,serf,serf,serf,serf,serf,serf,ston,wood | predios store,schoo,barra,stabl,quarr,woodc,sawmi,weapo | deles 7 
+8581 ociosos 2/26 caixa 20..37 8..28 inimigos perto 8 outros u18/indo_lutar@34,24 u20/indo_lutar@31,21 u21/indo_lutar@33,23 u26/indo_lutar@24,14 u27/indo_lutar@21,13 u28/indo_lutar@29,19 | AttackUnit 21 "u286"
+8601 ociosos 0/26 caixa 23..38 10..28 inimigos perto 8 outros u18/indo_lutar@33,22 u19/indo_lutar@32,22 u20/indo_lutar@30,18 u21/indo_lutar@30,20 u22/indo_lutar@36,26 u23/indo_lutar@35,25 | AttackUnit 4 "u344"
+8621 ociosos 0/26 caixa 24..37 11..24 inimigos perto 7 outros u18/indo_lutar@33,18 u19/indo_lutar@33,19 u20/lutando@32,16 u21/indo_lutar@29,18 u22/indo_lutar@35,22 u23/indo_lutar@34,21 | AttackUnit 1 "u344"
+8681 ociosos 0/26 caixa 18..36 10..19 inimigos perto 4 outros u18/lutando@33,17 u19/lutando@33,16 u20/indo_lutar@33,19 u21/lutando@34,15 u22/lutando@35,17 u23/lutando@34,17 | AttackUnit 1 "u401"
+8721 ociosos 0/25 caixa 22..35 11..18 inimigos perto 2 outros u19/indo_lutar@33,16 u21/indo_lutar@34,15 u23/indo_lutar@33,17 u25/indo_lutar@35,15 u26/indo_lutar@31,15 u31/indo_lutar@32,14 | AttackUnit 10 "u319"
+8741 ociosos 0/25 caixa 25..37 11..20 inimigos perto 2 outros u19/indo_lutar@36,14 u21/lutando@37,14 u23/indo_lutar@35,17 u25/lutando@37,15 u26/indo_lutar@32,16 u30/indo_lutar@29,17 | AttackUnit 5 "u319"
+8761 ociosos 0/24 caixa 27..38 12..19 inimigos perto 1 outros u19/lutando@37,13 u21/lutando@37,14 u22/indo_lutar@33,17 u23/lutando@38,15 u24/indo_lutar@33,16 u25/indo_lutar@37,15 | AttackUnit 3 "u319"
+8861 ociosos 0/24 caixa 28..37 13..18 inimigos perto 0 outros  | MoveUnits 24 {"gx":44,"gy":24}
+9021 ociosos 0/24 caixa 32..48 20..36 inimigos perto 0 outros  | MoveUnits 24 {"gx":41,"gy":26}
+9061 ociosos 1/25 caixa 18..46 12..38 inimigos perto 0 outros  | MoveUnits 24 {"gx":46,"gy":40}
+9221 ociosos 0/25 caixa 18..50 12..52 inimigos perto 0 outros  | MoveUnits 25 {"gx":42,"gy":41}
+9261 ociosos 0/25 caixa 22..46 16..53 inimigos perto 0 outros  | MoveUnits 25 {"gx":48,"gy":54}
+9401 ociosos 0/25 caixa 36..52 32..66 inimigos perto 0 outros  | MoveUnits 25 {"gx":45,"gy":55}
+9441 ociosos 0/25 caixa 33..49 36..67 inimigos perto 0 outros  | MoveUnits 25 {"gx":54,"gy":69}
+9581 ociosos 0/26 caixa 18..58 12..81 inimigos perto 0 outros  | MoveUnits 26 {"gx":50,"gy":68}
+9621 ociosos 0/26 caixa 22..54 16..81 inimigos perto 0 outros  | MoveUnits 26 {"gx":58,"gy":80}
+9741 ociosos 0/26 caixa 35..62 29..93 inimigos perto 0 outros  | MoveUnits 26 {"gx":54,"gy":81}
+9781 ociosos 0/26 caixa 40..58 34..94 inimigos perto 0 outros  | MoveUnits 26 {"gx":62,"gy":94}
+9921 ociosos 0/26 caixa 49..66 50..107 inimigos perto 0 outros  | MoveUnits 26 {"gx":58,"gy":95}
+9961 ociosos 0/26 caixa 45..62 55..108 inimigos perto 0 outros  | MoveUnits 26 {"gx":64,"gy":108}
+10101 ociosos 0/27 caixa 18..68 12..121 inimigos perto 0 outros  | MoveUnits 27 {"gx":59,"gy":106}
+10221 ociosos 0/27 caixa 31..64 25..110 inimigos perto 0 outros  | MoveUnits 27 {"gx":65,"gy":111}
+10341 ociosos 0/27 caixa 44..69 38..124 inimigos perto 0 outros  | MoveUnits 27 {"gx":61,"gy":111}
+10441 ociosos 0/27 caixa 48..66 50..115 inimigos perto 0 outros  | MoveUnits 27 {"gx":54,"gy":109}
+10521 ociosos 0/27 caixa 41..60 61..113 inimigos perto 0 outros  | MoveUnits 27 {"gx":51,"gy":104}
+10581 ociosos 0/28 caixa 18..56 12..108 inimigos perto 0 outros  | MoveUnits 28 {"gx":40,"gy":108}
+10701 ociosos 0/28 caixa 27..45 25..112 inimigos perto 0 outros  | MoveUnits 28 {"gx":37,"gy":101}
+10801 ociosos 0/28 caixa 24..42 39..105 inimigos perto 0 outros  | MoveUnits 28 {"gx":35,"gy":108}
+10941 ociosos 0/28 caixa 22..39 58..121 inimigos perto 0 outros  | MoveUnits 28 {"gx":32,"gy":109}
+10981 ociosos 0/28 caixa 19..35 63..122 inimigos perto 0 outros  | MoveUnits 28 {"gx":33,"gy":114}
+11021 ociosos 0/28 caixa 20..37 69..127 inimigos perto 0 outros  | MoveUnits 28 {"gx":30,"gy":115}
+11061 ociosos 0/28 caixa 17..34 75..128 inimigos perto 0 outros  | MoveUnits 28 {"gx":27,"gy":119}
+11121 ociosos 0/28 caixa 14..31 82..132 inimigos perto 0 outros  | MoveUnits 28 {"gx":24,"gy":120}
+11161 ociosos 0/28 caixa 11..28 87..133 inimigos perto 0 outros  | MoveUnits 28 {"gx":25,"gy":125}
+11201 ociosos 0/28 caixa 12..29 93..138 inimigos perto 0 outros  | MoveUnits 28 {"gx":22,"gy":126}
+11241 ociosos 0/28 caixa 9..28 98..139 inimigos perto 0 outros  | MoveUnits 28 {"gx":23,"gy":131}
+11281 ociosos 0/28 caixa 10..27 104..144 inimigos perto 0 outros  | MoveUnits 28 {"gx":20,"gy":132}
+11321 ociosos 0/28 caixa 7..24 109..145 inimigos perto 0 outros  | MoveUnits 28 {"gx":21,"gy":138}
+11381 ociosos 2/28 caixa 8..24 117..151 inimigos perto 0 outros  | MoveUnits 28 {"gx":17,"gy":140}
+11481 ociosos 0/28 caixa 12..30 127..153 inimigos perto 6 outros  | MoveUnits 28 {"gx":21,"gy":146}
+11601 ociosos 0/29 caixa 8..25 12..159 inimigos perto 2 outros  | MoveUnits 29 {"gx":18,"gy":144}
+11701 ociosos 0/29 caixa 13..31 22..157 inimigos perto 6 outros  | MoveUnits 29 {"gx":22,"gy":143}
+11801 ociosos 0/29 caixa 9..26 33..156 inimigos perto 4 outros  | MoveUnits 29 {"gx":18,"gy":142}
+11901 ociosos 0/29 caixa 13..31 43..155 inimigos perto 6 outros  | MoveUnits 29 {"gx":23,"gy":144}
+12000  meus 30 em 20,139 (fome 10170..17970) mortos 3 | deles 33 mortos 8 | moedas 17 facoes 0 tabua 1 pao 13 | civis carp,carp,ston,wood | predios store,schoo,barra,stabl,quarr,woodc,sawmi,weapo | deles 7 derrota

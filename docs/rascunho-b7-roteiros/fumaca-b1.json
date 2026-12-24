@@ -1,0 +1,80 @@
+{
+ "raiz": "arvore indicada",
+ "fase": "fase-08-santa-rita",
+ "node": "v24.20.0",
+ "cpu": "AMD Ryzen 7 5800H with Radeon Graphics",
+ "casos": {
+  "mista-300": {
+   "unidadesNoInicio": 300,
+   "unidadesNoFim": 288,
+   "passos": 60,
+   "msPorPasso": {
+    "mediana": 5.097,
+    "p95": 12.547,
+    "maximo": 13.27
+   },
+   "hashes": [
+    [
+     0,
+     "19a37a3852602486"
+    ],
+    [
+     50,
+     "575ec39ee8537f02"
+    ],
+    [
+     80,
+     "4e909d0cbf742c6f"
+    ]
+   ]
+  },
+  "batalha-150x150": {
+   "unidadesNoInicio": 346,
+   "unidadesNoFim": 346,
+   "passos": 60,
+   "msPorPasso": {
+    "mediana": 8.641,
+    "p95": 16.668,
+    "maximo": 17.663
+   },
+   "hashes": [
+    [
+     0,
+     "95c375ec17baabb9"
+    ],
+    [
+     50,
+     "3bc867cd9996ac9c"
+    ],
+    [
+     80,
+     "b37a31002dbde3f6"
+    ]
+   ]
+  },
+  "empates": {
+   "unidadesNoInicio": 260,
+   "unidadesNoFim": 228,
+   "passos": 60,
+   "msPorPasso": {
+    "mediana": 3.935,
+    "p95": 7.447,
+    "maximo": 14.414
+   },
+   "hashes": [
+    [
+     0,
+     "fe865e5a1044d4cc"
+    ],
+    [
+     50,
+     "723bc459109c651c"
+    ],
+    [
+     80,
+     "a14483dc496cc3cc"
+    ]
+   ]
+  }
+ }
+}

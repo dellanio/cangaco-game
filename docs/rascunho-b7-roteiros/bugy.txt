@@ -1,0 +1,30 @@
+9df9a34 0 {"ticks":20000,"refeicoes":37,"saidasSemComer":0,"chegadasComPrateleiraVazia":0,"refeicoesDaBase":37} feat(D-TELA-LUZ-RELEVO): chave true, o operador ligou o relevo (2026-1
+cac6c7e3 0 {"ticks":20000,"refeicoes":37,"saidasSemComer":0,"chegadasComPrateleiraVazia":0,"refeicoesDaBase":37} feat(I-TERRENO-PEDRA-EM-TODAS-AS-FASES): um lajedo a vista perto de ca
+92d65ae1 0 {"ticks":20000,"refeicoes":37,"saidasSemComer":0,"chegadasComPrateleiraVazia":0,"refeicoesDaBase":37} feat(I-TELA-ACUDE-NA-ABA-VILA): o Acude sai de De Comer e vai para a s
+488d56e5 1 {"ticks":20000,"refeicoes":36,"saidasSemComer":0,"chegadasComPrateleiraVazia":0,"refeicoesDaBase":37} feat(I-OBRA-RUA-TRES-BATIDAS): o tile de rua tem tempo proprio, segund
+cca7e03a 1 {"ticks":20000,"refeicoes":36,"saidasSemComer":0,"chegadasComPrateleiraVazia":0,"refeicoesDaBase":37} feat(I-COMIDA-REFEICAO-COM-TEMPO): a refeicao na Bodega dura o tempo d
+8cabde13 1 {"ticks":20000,"refeicoes":36,"saidasSemComer":0,"chegadasComPrateleiraVazia":0,"refeicoesDaBase":37} feat(I-TELA-LENHA-NO-DEQUE-DO-LENHADOR): a lenha da cabana no deque da
+6a5212cd 1 {"ticks":20000,"refeicoes":36,"saidasSemComer":0,"chegadasComPrateleiraVazia":0,"refeicoesDaBase":37} feat(I-TELA-OBREIRO-NIVELA-O-LOTE): o obreiro que nivela e desenhado d
+114ff7af 1 {"ticks":20000,"refeicoes":36,"saidasSemComer":0,"chegadasComPrateleiraVazia":0,"refeicoesDaBase":37} feat(I-TELA-OBRA-EM-ORDEM-DE-CONSTRUCAO): a obra da cabana do lenhador
+82c53015 1 {"ticks":20000,"refeicoes":36,"saidasSemComer":0,"chegadasComPrateleiraVazia":0,"refeicoesDaBase":37} feat(I-TELA-LENHADOR-CORTA-E-DERRUBA): o lenhador corta junto ao tronc
+889aac0c 1 {"ticks":20000,"refeicoes":36,"saidasSemComer":0,"chegadasComPrateleiraVazia":0,"refeicoesDaBase":37} fix(I-TELA-RUA-SENDO-ASSENTADA, I-TELA-PREMIUM-PROTOTIPO, I-ARTE-UNIDA
+2b20e81f 1 {"ticks":20000,"refeicoes":36,"saidasSemComer":0,"chegadasComPrateleiraVazia":0,"refeicoesDaBase":37} feat(I-TERRENO-ESTOQUE-POR-DIFICULDADE): o estoque de pedra e madeira 
+887b354f 1 {"ticks":20000,"refeicoes":36,"saidasSemComer":0,"chegadasComPrateleiraVazia":0,"refeicoesDaBase":37} feat(I-TELA-ENFEITES-EM-SITIOS): os enfeites de gente so em 3 sitios a
+8af3c8f6 1 {"ticks":20000,"refeicoes":36,"saidasSemComer":0,"chegadasComPrateleiraVazia":0,"refeicoesDaBase":37} feat(I-TELA-VENTO-SO-NA-COPA): o vento mexe so a copa do juazeiro; o t
+c55811e1 1 {"ticks":20000,"refeicoes":36,"saidasSemComer":0,"chegadasComPrateleiraVazia":0,"refeicoesDaBase":37} feat(I-TELA-PARTIDA-NAS-OPCOES): os controles da partida na aba Opcoes
+46460416 1 {"ticks":20000,"refeicoes":36,"saidasSemComer":0,"chegadasComPrateleiraVazia":0,"refeicoesDaBase":37} feat(I-TELA-TERRENO-NATURAL): na fase 1, a borda da areia arredondada 
+aa115685 1 {"ticks":20000,"refeicoes":36,"saidasSemComer":0,"chegadasComPrateleiraVazia":0,"refeicoesDaBase":37} feat(I-TELA-GAVETA-MOSTRA-A-FASE): a gaveta de um save da campanha diz
+20aaad40 1 {"ticks":20000,"refeicoes":36,"saidasSemComer":0,"chegadasComPrateleiraVazia":0,"refeicoesDaBase":37} feat(I-TELA-DESFAZER-RUA-E-OBRA): o botao se chama Desfazer e o arrast
+17f93798 1 {"ticks":20000,"refeicoes":36,"saidasSemComer":0,"chegadasComPrateleiraVazia":0,"refeicoesDaBase":37} feat(I-OBRA-COMIDA-LIBERADA-DESDE-A-FASE-1): roca, canavial, moinho e 
+fbd4025e 1 {"ticks":20000,"refeicoes":36,"saidasSemComer":0,"chegadasComPrateleiraVazia":0,"refeicoesDaBase":37} feat(I-COMBATE-FASE-1-COM-12-CABRAS): o jogador comeca a fase 1 com 12
+881d3365 1 {"ticks":20000,"refeicoes":36,"saidasSemComer":0,"chegadasComPrateleiraVazia":0,"refeicoesDaBase":37} feat(I-PRODUCAO-LENHADOR-SO-CORTA-JUAZEIRO-VERDE): o lenhador corta so
+23a89ea8 1 {"ticks":20000,"refeicoes":36,"saidasSemComer":0,"chegadasComPrateleiraVazia":0,"refeicoesDaBase":37} feat(I-COMBATE-IA-DEFENDE-O-PREDIO-ATACADO): quem golpeia um predio da
+a47de0dc 1 {"ticks":20000,"refeicoes":36,"saidasSemComer":0,"chegadasComPrateleiraVazia":0,"refeicoesDaBase":37} feat(I-ARTE-ENFEITES-NOVOS-NA-FASE-1): cupinzeiro, galhada seca, potes
+b0b63691 1 {"ticks":20000,"refeicoes":18,"saidasSemComer":0,"chegadasComPrateleiraVazia":0,"refeicoesDaBase":37} feat(I-PRODUCAO-LENHADOR-PLANTA-EM-CHAO-LIMPO-SORTEADO): o lenhador pl
+e6074638 1 {"ticks":20000,"refeicoes":34,"saidasSemComer":0,"chegadasComPrateleiraVazia":0,"refeicoesDaBase":37} feat(I-PRODUCAO-LENHADOR-NAO-PLANTA-NA-VILA): a muda do lenhador nunca
+1fce1872 1 {"ticks":20000,"refeicoes":34,"saidasSemComer":0,"chegadasComPrateleiraVazia":0,"refeicoesDaBase":37} chore: limpeza da revisao de arquitetura (CSS duplicado, comentarios v
+e1e48850 1 {"ticks":20000,"refeicoes":34,"saidasSemComer":0,"chegadasComPrateleiraVazia":0,"refeicoesDaBase":37} feat(I-TELA-TRILHA-SONORA): a quarta faixa do operador (Toada do Serta
+50573bbe 1 {"ticks":20000,"refeicoes":34,"saidasSemComer":0,"chegadasComPrateleiraVazia":0,"refeicoesDaBase":37} feat(I-TELA-ARVORES-BALANCAM-DIFERENTE): umas arvores paradas (so a ra
+ffa7cbc 1 {"ticks":20000,"refeicoes":34,"saidasSemComer":0,"chegadasComPrateleiraVazia":0,"refeicoesDaBase":37} docs(J): especificacao do multiplayer para construir (docs/specs/multi
+2af05d4a 1 {"ticks":20000,"refeicoes":34,"saidasSemComer":0,"chegadasComPrateleiraVazia":0,"refeicoesDaBase":37} docs(sertao): proposta, revisao critica e prompt da reconstrucao visua
+fim

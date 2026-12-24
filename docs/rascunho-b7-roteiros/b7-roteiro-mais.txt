@@ -1,0 +1,9 @@
+tools/sertao/arte/origem.json
+src/three/sertao/interface/etiqueta.ts
+src/three/sertao/palco.ts
+src/three/sertao/partida.ts
+src/ui/estilo.css
+src/ui/falas.ts
+tests/sertao/K-TELA-ROTEIRO-DA-CAMPANHA.test.ts
+tools/shots/K-TELA-ROTEIRO-DA-CAMPANHA.js
+data/roteiro-da-campanha.json

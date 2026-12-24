@@ -1,0 +1,5 @@
+8+4, meus 10                       | ataque derrota 1600s 0x16 | reforco derrota 1423s 0x19 | vila{} vitoria 11113 (7x0)
+8+4, meus 12                       | ataque vitoria 191s 7x0 | reforco vitoria 423s 2x0 | vila{} vitoria 11808 (6x0)
+7+3, meus 10                       | ataque derrota 1398s 0x18 | reforco vitoria 244s 7x0 | vila{} vitoria 11064 (7x0)
+6+4, meus 10                       | ataque derrota 1600s 0x13 | reforco vitoria 157s 13x0 | vila{} vitoria 10168 (11x0)
+6+4                                | vila{"atacarCom":24} derrota 16000 (3x9) | vila{"atacarDe":8000,"atacarAte":11000} derrota 16000 (2x11)

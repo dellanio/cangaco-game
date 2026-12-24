@@ -1,0 +1,5 @@
+{"sorteios":8,"casos":[
+{"fase":"fase-02-patos","joga":"ataque","nome":"f2 teto 5 ataque","troca":{"reforco":{"segundos":180,"maximoDaSobra":5}}},
+{"fase":"fase-02-patos","joga":"reforco","nome":"f2 teto 5 reforco","troca":{"reforco":{"segundos":180,"maximoDaSobra":5}}},
+{"fase":"fase-02-patos","joga":"vila","nome":"f2 teto 5 vila","troca":{"reforco":{"segundos":180,"maximoDaSobra":5}}},
+{"fase":"fase-02-patos","joga":"passivo","nome":"f2 teto 5 passivo","troca":{"reforco":{"segundos":180,"maximoDaSobra":5}}}]}

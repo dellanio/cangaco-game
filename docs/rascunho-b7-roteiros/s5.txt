@@ -1,0 +1,8 @@
+ 0/4 f8 guarda 6 plano 1            vila | d12000(0x9 saiu 6501:14) d12000(0x22 saiu 6501:14) d12000(0x25 saiu 6501:14) d12000(8x14 saiu 6501:14)
+ 0/4 f8 guarda 6 plano 2            vila | d12000(0x19 saiu 5001:14) d12000(0x30 saiu 5001:14) d12000(0x18 saiu 5001:14) d12000(0x28 saiu 5001:14)
+ 0/4 f8 guarda 6 plano 3            vila | d12000(0x9 saiu 6501:14) d12000(0x22 saiu 6501:14) d12000(0x25 saiu 6501:14) d12000(8x14 saiu 6501:14)
+ 0/4 f8 guarda 6 plano 4            vila | d12000(0x33 saiu 6501:14) d12000(0x34 saiu 6501:14) d12000(0x32 saiu 6501:14) d12000(0x30 saiu 6501:14)
+ 0/4 f8 guarda 6 timber 55 stone 45 plano 1 vila | d12000(0x9 saiu 6501:14) d12000(0x22 saiu 6501:14) d12000(0x25 saiu 6501:14) d12000(8x14 saiu 6501:14)
+ 0/4 f8 guarda 6 timber 55 stone 45 plano 2 vila | d12000(0x19 saiu 5001:14) d12000(0x30 saiu 5001:14) d12000(0x18 saiu 5001:14) d12000(0x28 saiu 5001:14)
+ 0/4 f8 guarda 6 timber 55 stone 45 plano 3 vila | d12000(0x9 saiu 6501:14) d12000(0x22 saiu 6501:14) d12000(0x25 saiu 6501:14) d12000(8x14 saiu 6501:14)
+ 0/4 f8 guarda 6 timber 55 stone 45 plano 4 vila | d12000(0x33 saiu 6501:14) d12000(0x34 saiu 6501:14) d12000(0x32 saiu 6501:14) d12000(0x30 saiu 6501:14)

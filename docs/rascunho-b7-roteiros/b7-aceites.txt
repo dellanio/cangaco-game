@@ -1,0 +1,3 @@
+BUILD_PLAN.md
+docs/planos/2026-12-22-K-decisoes-por-fase.md
+pianco-campanha-10-missoes.md

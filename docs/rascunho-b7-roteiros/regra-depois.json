@@ -1,0 +1,488 @@
+{
+ "raiz": "arvore atual",
+ "fase": "fase-08-santa-rita",
+ "node": "v24.20.0",
+ "cpu": "AMD Ryzen 7 5800H with Radeon Graphics",
+ "casos": {
+  "mista-120": {
+   "unidadesNoInicio": 120,
+   "unidadesNoFim": 110,
+   "passos": 300,
+   "msPorPasso": {
+    "mediana": 2.489,
+    "p95": 15.941,
+    "maximo": 52.767
+   },
+   "hashes": [
+    [
+     0,
+     "7b44cbef45b22d95"
+    ],
+    [
+     50,
+     "8906aeea86034c25"
+    ],
+    [
+     100,
+     "338ac053cca90d50"
+    ],
+    [
+     150,
+     "f1b4d33771ae0caf"
+    ],
+    [
+     200,
+     "951bcfbffdb81e7e"
+    ],
+    [
+     250,
+     "1284f60a079a6e21"
+    ],
+    [
+     300,
+     "aa1b9ee6ee5bcbe7"
+    ],
+    [
+     320,
+     "93e8f667b17f75af"
+    ]
+   ]
+  },
+  "mista-300": {
+   "unidadesNoInicio": 300,
+   "unidadesNoFim": 264,
+   "passos": 300,
+   "msPorPasso": {
+    "mediana": 6.218,
+    "p95": 39.676,
+    "maximo": 127.281
+   },
+   "hashes": [
+    [
+     0,
+     "19a37a3852602486"
+    ],
+    [
+     50,
+     "920db932f4c903bd"
+    ],
+    [
+     100,
+     "0afbc6068c97428a"
+    ],
+    [
+     150,
+     "08871205383c9602"
+    ],
+    [
+     200,
+     "e8fb14d7722a085c"
+    ],
+    [
+     250,
+     "23f3f8ac481332df"
+    ],
+    [
+     300,
+     "1f9e74de9c5dea04"
+    ],
+    [
+     320,
+     "8457dc5d4b77d5fb"
+    ]
+   ]
+  },
+  "mista-600": {
+   "unidadesNoInicio": 600,
+   "unidadesNoFim": 504,
+   "passos": 300,
+   "msPorPasso": {
+    "mediana": 15.8,
+    "p95": 79.775,
+    "maximo": 273.455
+   },
+   "hashes": [
+    [
+     0,
+     "e059b84068888e28"
+    ],
+    [
+     50,
+     "eb72e9a7d346ab87"
+    ],
+    [
+     100,
+     "efa5c558b57e4b0e"
+    ],
+    [
+     150,
+     "b6aa451e8fdc7e16"
+    ],
+    [
+     200,
+     "8c5ce37283ef2314"
+    ],
+    [
+     250,
+     "8bec2baf687fcfd3"
+    ],
+    [
+     300,
+     "4e146dae0924c965"
+    ],
+    [
+     320,
+     "8ff7cce547c6a051"
+    ]
+   ]
+  },
+  "mista-1000": {
+   "unidadesNoInicio": 1000,
+   "unidadesNoFim": 855,
+   "passos": 300,
+   "msPorPasso": {
+    "mediana": 34.283,
+    "p95": 136.06,
+    "maximo": 274.063
+   },
+   "hashes": [
+    [
+     0,
+     "d3911e07cb81afd3"
+    ],
+    [
+     50,
+     "65728687115934f4"
+    ],
+    [
+     100,
+     "6d970a7cf27c2e4c"
+    ],
+    [
+     150,
+     "960f3eaf6704c940"
+    ],
+    [
+     200,
+     "c86d26dc716aa90e"
+    ],
+    [
+     250,
+     "219adbe6911eecfa"
+    ],
+    [
+     300,
+     "8ce85450c22e62b3"
+    ],
+    [
+     320,
+     "8bd50f2fe9b45dfe"
+    ]
+   ]
+  },
+  "batalha-60x60": {
+   "unidadesNoInicio": 166,
+   "unidadesNoFim": 107,
+   "passos": 300,
+   "msPorPasso": {
+    "mediana": 3.52,
+    "p95": 16.673,
+    "maximo": 83.794
+   },
+   "hashes": [
+    [
+     0,
+     "201245e8fa72c433"
+    ],
+    [
+     50,
+     "345b316679a34b7b"
+    ],
+    [
+     100,
+     "ca44b8531816283e"
+    ],
+    [
+     150,
+     "51ad85f75d594bcb"
+    ],
+    [
+     200,
+     "d33eda68c1121c78"
+    ],
+    [
+     250,
+     "3913ecd7e138b0f9"
+    ],
+    [
+     300,
+     "5058afd020cbbc88"
+    ],
+    [
+     320,
+     "d4ba978b90c8626d"
+    ]
+   ]
+  },
+  "batalha-150x150": {
+   "unidadesNoInicio": 346,
+   "unidadesNoFim": 267,
+   "passos": 300,
+   "msPorPasso": {
+    "mediana": 12.366,
+    "p95": 62.461,
+    "maximo": 149.417
+   },
+   "hashes": [
+    [
+     0,
+     "95c375ec17baabb9"
+    ],
+    [
+     50,
+     "7ff60b7f3059f8a3"
+    ],
+    [
+     100,
+     "d4e2e221c71aa4c4"
+    ],
+    [
+     150,
+     "fd09f2550fb7d9fc"
+    ],
+    [
+     200,
+     "6c848e316964ccd7"
+    ],
+    [
+     250,
+     "65cbf23fb84feae7"
+    ],
+    [
+     300,
+     "b4d135adea39024e"
+    ],
+    [
+     320,
+     "7f965f6e6548e4c8"
+    ]
+   ]
+  },
+  "batalha-300x300": {
+   "unidadesNoInicio": 646,
+   "unidadesNoFim": 541,
+   "passos": 300,
+   "msPorPasso": {
+    "mediana": 38.687,
+    "p95": 169.41,
+    "maximo": 277.957
+   },
+   "hashes": [
+    [
+     0,
+     "879ad309f44d109c"
+    ],
+    [
+     50,
+     "650a0c3f2aafdafc"
+    ],
+    [
+     100,
+     "bcdcd781225b6fc8"
+    ],
+    [
+     150,
+     "895e13b9bcd4f603"
+    ],
+    [
+     200,
+     "852615250fc74c0e"
+    ],
+    [
+     250,
+     "80d380d821e5f3ca"
+    ],
+    [
+     300,
+     "eae2ba9e47281edd"
+    ],
+    [
+     320,
+     "fd5d7b2feb447247"
+    ]
+   ]
+  },
+  "empates": {
+   "unidadesNoInicio": 260,
+   "unidadesNoFim": 199,
+   "passos": 300,
+   "msPorPasso": {
+    "mediana": 3.326,
+    "p95": 16.36,
+    "maximo": 102.948
+   },
+   "hashes": [
+    [
+     0,
+     "fe865e5a1044d4cc"
+    ],
+    [
+     50,
+     "7bcb1838b5483be2"
+    ],
+    [
+     100,
+     "0381e164e423f2eb"
+    ],
+    [
+     150,
+     "0eafcd426f3f4602"
+    ],
+    [
+     200,
+     "99d655826c9bd48f"
+    ],
+    [
+     250,
+     "5a6dbba2d99ac03e"
+    ],
+    [
+     300,
+     "4aeeba227dc5e1ea"
+    ],
+    [
+     320,
+     "ee8b7c01ba3be9c7"
+    ]
+   ]
+  },
+  "gravacao-combate": {
+   "passos": 12000,
+   "segundos": 21.827,
+   "hashes": [
+    [
+     500,
+     "35f5a5db1aa408d1"
+    ],
+    [
+     1000,
+     "839ebba5142594ce"
+    ],
+    [
+     1500,
+     "5f1a8b3d91e2d1d3"
+    ],
+    [
+     2000,
+     "f1ba985ec168d200"
+    ],
+    [
+     2500,
+     "e6d0173bf53785b6"
+    ],
+    [
+     3000,
+     "129c9137617fb50d"
+    ],
+    [
+     3500,
+     "395e1c0d45498c05"
+    ],
+    [
+     4000,
+     "0e69d2b1988b1dd4"
+    ],
+    [
+     4500,
+     "3face1849aec5a36"
+    ],
+    [
+     5000,
+     "5824c75032c834f7"
+    ],
+    [
+     5500,
+     "5e9f76f77f8f4d22"
+    ],
+    [
+     6000,
+     "95a04a71b585f2e9"
+    ],
+    [
+     6500,
+     "54944c1080c17820"
+    ],
+    [
+     7000,
+     "0dee0f60b4c282ec"
+    ],
+    [
+     7500,
+     "83bc0c79329fa678"
+    ],
+    [
+     8000,
+     "9a0971ef30727379"
+    ],
+    [
+     8500,
+     "1b55c5911c1c0dd8"
+    ],
+    [
+     9000,
+     "57ef0b2e5b0c12d8"
+    ],
+    [
+     9500,
+     "67faa352ae806862"
+    ],
+    [
+     10000,
+     "061ea7603c42da00"
+    ],
+    [
+     10500,
+     "3e527bb0dbf6e4f5"
+    ],
+    [
+     11000,
+     "e6c442b1a4277c4c"
+    ],
+    [
+     11500,
+     "4ee968a538e90ca8"
+    ],
+    [
+     12000,
+     "045c507c0d6aea3c"
+    ]
+   ]
+  },
+  "gravacao-solo": {
+   "passos": 2900,
+   "segundos": 6.691,
+   "hashes": [
+    [
+     500,
+     "e9233520338c6302"
+    ],
+    [
+     1000,
+     "475c91501ece1e05"
+    ],
+    [
+     1500,
+     "475059f86028a484"
+    ],
+    [
+     2000,
+     "0911a906bbfa1b66"
+    ],
+    [
+     2500,
+     "fe65a60f84f5d265"
+    ]
+   ]
+  }
+ }
+}

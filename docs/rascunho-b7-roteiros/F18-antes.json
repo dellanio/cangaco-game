@@ -1,0 +1,65 @@
+{
+  "feature": "F18-rocado-de-milho",
+  "aceite": "BUILD_PLAN.md F18: fazenda sem tile aravel alcancavel nao produz",
+  "derivadoDoDado": {
+    "recurso": "corn",
+    "ticksDePlantio": 45,
+    "ticksDeCrescer": 1650,
+    "ticksDoCiclo": 150,
+    "rendimentoPorTile": 4,
+    "alcanceEmTiles": 2,
+    "custoDePlantio": {}
+  },
+  "a_semCampo": {
+    "fazenda": {
+      "gx": 33,
+      "gy": 30,
+      "nota": "na vila, longe de toda terra arada"
+    },
+    "entregueEm": 4555,
+    "entregue": 0,
+    "alertas": [
+      {
+        "predio": "f1",
+        "tipo": "farm",
+        "causa": "sem-campo"
+      }
+    ]
+  },
+  "b_comCampo": {
+    "fazenda": {
+      "gx": 112,
+      "gy": 30,
+      "nota": "na borda do bloco aravel do nordeste, com UM tile de campo ao alcance (F-CAMPO-a)"
+    },
+    "marcos": {
+      "SEMEADO_EM": 80,
+      "MADURO": 1730,
+      "PRIMEIRA": 1949,
+      "SECOU": 2606,
+      "PARADA": 2664,
+      "VOLTOU": 4555
+    },
+    "voltaInteiraFT3": {
+      "ticks": 219,
+      "transicao": 1,
+      "idaAteOTile": 35,
+      "relogioNoTile": 150,
+      "voltaAtePorta": 33,
+      "nota": "F-T3: o roceiro sai da fazenda; o milho entra na gaveta no tick da chegada, e o intervalo entre colheitas passou de 246 para 351 ticks (F-CAMPO-a, alcance 2: 169)"
+    },
+    "serieDeEntrega": {
+      "0": 0,
+      "45": 0,
+      "1730": 0,
+      "1949": 1,
+      "2606": 4,
+      "2664": 4,
+      "4555": 5
+    },
+    "alertasNoPatamar": []
+  },
+  "custoDePlantioInjetado": {
+    "nota": "o milho publicado custa {}; o ramo que cobra e exercitado com timber: 1"
+  }
+}

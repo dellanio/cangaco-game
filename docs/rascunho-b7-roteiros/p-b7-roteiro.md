@@ -1,0 +1,9 @@
+- **K-TELA-ROTEIRO-DA-CAMPANHA (abertura, falas, objetivos, motivo da derrota e desfecho), 2026-12-24. Só tela.** Segunda etapa do B7. O texto mora em `data/roteiro-da-campanha.json`; a simulação não o lê.
+  - **O que entrou:** abertura e fecho nas dez fases, com o jogo parado até a última fala; fala no canto a cada marco, sem parar o jogo e sem pegar clique; reler tudo o que já foi dito; cada objetivo com o andamento e um botão que leva a câmera ao lugar;
+    o prazo que muda de forma quando aperta; o motivo escrito em cada tipo de derrota; o retrato em xilogravura dos cinco personagens; e a volta a Piancó, com a vila de pé sob chuva.
+  - **Verificado, sem tela:** nove casos em `tests/sertao/K-TELA-ROTEIRO-DA-CAMPANHA.test.ts`. O validador recusa fala longa demais, personagem ou lugar que não existe, e marco sem fala.
+  - **Verificado, em captura aberta:** `npm run shot -- K-TELA-ROTEIRO-DA-CAMPANHA`, código 0, nove imagens de Cabedelo abertas: abertura, fala no canto, ancoradouro, reler, prazo que aperta, derrota com motivo, fecho, volta a Piancó e última fala. O roteiro também
+    confere a regra da caixa de dica em Santa Rita.
+  - **O que as imagens mostraram, e foi corrigido antes do commit** (aceites 11 e 12, escritos em commit próprio): o botão do ancoradouro levava a uma tela toda escura, e agora uma placa com o nome finca no ponto por 6 s; a fala do canto ficava ao lado da
+    derrota, e agora some com o fim. As duas afirmações falharam sem o conserto. O texto da derrota dizia que os dois lugares ficaram de pé mesmo com um já tomado; agora diz "o forte ou o ancoradouro".
+  - **Falta ver:** as aberturas das outras nove fases na tela, que a campanha jogada pela interface fotografa, e a caixa da fala por cima do painel lateral a 1024×768 (fica para o B8, com as telas).

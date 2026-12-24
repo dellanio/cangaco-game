@@ -1,0 +1,7 @@
+ 0/4 f8 guarda 6 ataque | d1200(0x28) d1200(0x29) d1200(0x29) d1200(0x23)
+ 4/4 f8 guarda 6 reforco | v358(16x0) v377(15x0) v354(17x0) v365(14x0)
+ 0/4 f8 guarda 6 oficina vila | d12000(0x16 saiu 7001:14) d12000(0x26 saiu 7001:14) d12000(4x14 saiu 7001:14) d12000(0x15 saiu 7001:14)
+ 0/4 f8 guarda 7 ataque | d1200(0x33) d1200(0x30) d1200(0x37) d1200(0x36)
+ 2/4 f8 guarda 7 reforco | v447(10x0) v468(6x1) d1200(0x23) d1200(0x21)
+ 0/4 f8 guarda 7 oficina vila | d12000(0x24 saiu 7001:14) d12000(0x24 saiu 7001:14) d12000(0x24 saiu 7001:14) d12000(0x24 saiu 7001:14)
+ 4/4 f6 robo consertado vila | v11844(12x6 saiu 7352:50) v11673(25x5 saiu 7322:50) v11999(21x5 saiu 7352:50) v11954(19x5 saiu 7352:50)

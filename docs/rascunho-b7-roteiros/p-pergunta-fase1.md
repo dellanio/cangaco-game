@@ -1,0 +1,3 @@
+- **K-ENTREGA-CAMPANHA-PELA-INTERFACE (campanha pela interface), fase 1, 2026-12-24: a partida que não acaba.** Piancó não tem veio de ouro. Quem perde a tropa e gasta as moedas não forma mais ninguém, e a fase só se perde quando caem o
+  armazém e a escola. Como o acampamento não ataca a vila depois da terceira leva, a partida pode seguir sem vitória nem derrota. Visto na prova sem tela: 40.000 passos com 0 homens nossos e 17 deles.
+  **Pergunta ao operador:** nesse caso a fase deve terminar em derrota ("sem gente e sem com que formar"), ou o acampamento deve vir até a vila? **Até a resposta:** a regra fica como está, e o jogador sai por "Desistir", nas opções.

@@ -1,0 +1,3 @@
+- **Na fila, para depois do B8 (pedido do operador de 2026-12-23, recebido por outra sessão).** Não muda a ordem dos blocos nem o escopo da meta em curso. (1) Replanejar a HUD inteira para combinar com a temática, com o Codex da máquina
+  para as imagens de referência e, se preciso, para as peças; Blender e Meshy disponíveis. (2) Refazer em 3D a imagem antiga do vale e usá-la como capa da tela inicial. **Hipótese, a confirmar com o operador:** a imagem é
+  `assets/sprites/ui/menu/capa.jpg` (`3008e7e5`, 2026-10-15). Também a confirmar: em qual página a capa entra e o teto de créditos do Meshy, que o pedido não menciona.

@@ -1,0 +1,233 @@
+{
+  "casos": [
+    {
+      "id": "b4-ponte-sem-rastro-no-build",
+      "entradas": [
+        "src/sim",
+        "data",
+        "src/three/sertao",
+        "public/sertao-novo",
+        "sertao.html",
+        "src/ui",
+        "src/input",
+        "src/render",
+        "src/campanha.ts",
+        "vite.sertao.config.mts",
+        "tools/sertao/rastro.mjs",
+        "tools/sertao/sala.mjs"
+      ],
+      "comando": [
+        "node",
+        "tools/trava-de-testes.js",
+        "node",
+        "tools/sertao/rastro.mjs"
+      ],
+      "testes": [
+        "tests/sertao/K-ARTE-PILOTO-SIGILO.test.ts"
+      ],
+      "provas": [
+        {
+          "id": "medida",
+          "tipo": "dados",
+          "arquivo": "docs/propostas/evidencias/mundo/rastro.json",
+          "exige": [
+            {
+              "campo": "passou",
+              "igual": true
+            },
+            {
+              "campo": "arvoreLimpa",
+              "igual": true
+            },
+            {
+              "campo": "trocasConferidas",
+              "igual": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b4-dez-mapas-e-salas-no-build",
+      "entradas": [
+        "src/sim",
+        "data",
+        "src/three/sertao",
+        "public/sertao-novo",
+        "sertao.html",
+        "src/ui",
+        "src/input",
+        "src/render",
+        "src/campanha.ts",
+        "vite.sertao.config.mts",
+        "tools/sertao/mundo.mjs",
+        "tools/sertao/sala.mjs"
+      ],
+      "comando": [
+        "node",
+        "tools/trava-de-testes.js",
+        "node",
+        "tools/sertao/mundo.mjs"
+      ],
+      "testes": [
+        "tests/sertao/K-TERRENO-MUNDO-DE-DEZ-MAPAS.test.ts",
+        "tests/sertao/K-ARTE-CLIMA-DO-SERTAO.test.ts"
+      ],
+      "provas": [
+        {
+          "id": "medida",
+          "tipo": "dados",
+          "arquivo": "docs/propostas/evidencias/mundo/mapas.json",
+          "exige": [
+            {
+              "campo": "passou",
+              "igual": true
+            },
+            {
+              "campo": "arvoreLimpa",
+              "igual": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b4-celula-tela-celula-no-build",
+      "entradas": [
+        "src/sim",
+        "data",
+        "src/three/sertao",
+        "public/sertao-novo",
+        "sertao.html",
+        "src/ui",
+        "src/input",
+        "src/render",
+        "src/campanha.ts",
+        "vite.sertao.config.mts",
+        "tools/sertao/ponteiro.mjs"
+      ],
+      "comando": [
+        "node",
+        "tools/trava-de-testes.js",
+        "node",
+        "tools/sertao/ponteiro.mjs"
+      ],
+      "testes": [
+        "tests/sertao/K-TERRENO-MUNDO-DE-DEZ-MAPAS.test.ts"
+      ],
+      "provas": [
+        {
+          "id": "medida",
+          "tipo": "dados",
+          "arquivo": "docs/propostas/evidencias/mundo/ponteiro.json",
+          "exige": [
+            {
+              "campo": "passou",
+              "igual": true
+            },
+            {
+              "campo": "arvoreLimpa",
+              "igual": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b4-sigilo-e-aliados-no-build",
+      "entradas": [
+        "src/sim",
+        "data",
+        "src/three/sertao",
+        "public/sertao-novo",
+        "sertao.html",
+        "src/ui",
+        "src/input",
+        "src/render",
+        "src/campanha.ts",
+        "vite.sertao.config.mts",
+        "tools/sertao/aliados.mjs"
+      ],
+      "comando": [
+        "node",
+        "tools/trava-de-testes.js",
+        "node",
+        "tools/sertao/aliados.mjs"
+      ],
+      "testes": [
+        "tests/sertao/K-TELA-SIGILO-E-ALIADOS.test.ts"
+      ],
+      "provas": [
+        {
+          "id": "medida",
+          "tipo": "dados",
+          "arquivo": "docs/propostas/evidencias/mundo/aliados/aliados.json",
+          "exige": [
+            {
+              "campo": "passou",
+              "igual": true
+            },
+            {
+              "campo": "arvoreLimpa",
+              "igual": true
+            },
+            {
+              "campo": "partidas",
+              "igual": 2
+            },
+            {
+              "campo": "gestosComparados",
+              "min": 16
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b4-sem-alocacao-por-ator-no-navegador",
+      "entradas": [
+        "src/sim",
+        "data",
+        "src/three/sertao",
+        "public/sertao-novo",
+        "sertao.html",
+        "src/ui",
+        "src/input",
+        "src/render",
+        "src/campanha.ts",
+        "vite.sertao.config.mts",
+        "tools/sertao/alocacao.mjs"
+      ],
+      "comando": [
+        "node",
+        "tools/trava-de-testes.js",
+        "node",
+        "tools/sertao/alocacao.mjs",
+        "--saida",
+        "docs/propostas/evidencias/mundo/alocacao.json"
+      ],
+      "testes": [],
+      "provas": [
+        {
+          "id": "medida",
+          "tipo": "dados",
+          "arquivo": "docs/propostas/evidencias/mundo/alocacao.json",
+          "exige": [
+            {
+              "campo": "passou",
+              "igual": true
+            },
+            {
+              "campo": "arvoreLimpa",
+              "igual": true
+            },
+            {
+              "campo": "porAtorPorQuadro",
+              "max": 16
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

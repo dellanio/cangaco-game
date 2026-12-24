@@ -1,0 +1,77 @@
+{
+ "canteiro": 8,
+ "linhas": [
+  {
+   "cena": "recorte",
+   "pxPorCelula": 80,
+   "cor": {
+    "copias": 1604,
+    "triangulos": 66445
+   },
+   "sombra": {
+    "copias": 153,
+    "triangulos": 37425
+   }
+  },
+  {
+   "cena": "recorte",
+   "pxPorCelula": 44,
+   "cor": {
+    "copias": 2157,
+    "triangulos": 44130
+   },
+   "sombra": {
+    "copias": 214,
+    "triangulos": 20814
+   }
+  },
+  {
+   "cena": "recorte",
+   "pxPorCelula": 22,
+   "cor": {
+    "copias": 346,
+    "triangulos": 25769
+   },
+   "sombra": {
+    "copias": 346,
+    "triangulos": 25769
+   }
+  },
+  {
+   "cena": "jogo-livre",
+   "pxPorCelula": 80,
+   "cor": {
+    "copias": 1216,
+    "triangulos": 35079
+   },
+   "sombra": {
+    "copias": 69,
+    "triangulos": 12139
+   }
+  },
+  {
+   "cena": "jogo-livre",
+   "pxPorCelula": 44,
+   "cor": {
+    "copias": 2523,
+    "triangulos": 38341
+   },
+   "sombra": {
+    "copias": 150,
+    "triangulos": 9865
+   }
+  },
+  {
+   "cena": "jogo-livre",
+   "pxPorCelula": 22,
+   "cor": {
+    "copias": 294,
+    "triangulos": 20121
+   },
+   "sombra": {
+    "copias": 294,
+    "triangulos": 20121
+   }
+  }
+ ]
+}

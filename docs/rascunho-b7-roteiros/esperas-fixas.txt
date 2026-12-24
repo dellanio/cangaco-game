@@ -1,0 +1,6 @@
+J-SAVE-VOLTAR-PARA-A-PARTIDA.js:20 espera 8000 -> :22 afirmar(tickAntes > 40, `a partida deveria estar andando antes do F5, o B estava no tick ${tickAntes}`);
+J-SAVE-VOLTAR-PARA-A-PARTIDA.js:34 espera 12_000 -> :37 afirmar(ultimoB > voltou + 60, `o B deveria seguir andando depois do F5 (do ${voltou} ao ${ultimoB})`);
+J-TELA-PAUSA-E-DESISTENCIA.js:20 espera 3000 -> :21 afirmar((await tickDe(A)) > 20, 'a partida deveria estar andando antes da pausa');
+J-TELA-PAUSA-E-DESISTENCIA.js:27 espera 1200 -> :41 afirmar(a3 > a2 + 10 && b3 > b2 + 10, `as duas deveriam voltar a andar: A ${a2}->${a3}, B ${b2}->${b3}`);
+J-TELA-PAUSA-E-DESISTENCIA.js:29 espera 1500 -> :41 afirmar(a3 > a2 + 10 && b3 > b2 + 10, `as duas deveriam voltar a andar: A ${a2}->${a3}, B ${b2}->${b3}`);
+J-TELA-PAUSA-E-DESISTENCIA.js:39 espera 2500 -> :41 afirmar(a3 > a2 + 10 && b3 > b2 + 10, `as duas deveriam voltar a andar: A ${a2}->${a3}, B ${b2}->${b3}`);

@@ -1,0 +1,1 @@
+gerar-fases: 10 fases em C:\Users\della\AppData\Local\Temp\claude\s\918598257043\scratchpad\b6\data\campanha e C:\Users\della\AppData\Local\Temp\claude\s\918598257043\scratchpad\b6\tools\tiled\fases

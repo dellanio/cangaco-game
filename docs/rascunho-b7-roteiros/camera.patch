@@ -1,0 +1,38 @@
+diff --git a/tests/sertao/K-TELA-LOTE-UNICO.test.ts b/tests/sertao/K-TELA-LOTE-UNICO.test.ts
+index 9e672e6b..b11adbb4 100644
+--- a/tests/sertao/K-TELA-LOTE-UNICO.test.ts
++++ b/tests/sertao/K-TELA-LOTE-UNICO.test.ts
+@@ -11,7 +11,7 @@ import type { GameState } from '../../src/sim/state';
+ import type { LoteUnico } from '../../src/three/sertao/materia/lote-unico';
+ import type { Modelo } from '../../src/three/sertao/materia/glb';
+ import { Retalhos } from '../../src/three/sertao/materia/retalho';
+-import { criarRecorte } from '../../src/three/sertao/recorte';
++import { criarRecorte, naVila } from '../../src/three/sertao/recorte';
+ import { DEGRAUS, nivelDeDetalhe } from '../../src/three/sertao/nucleo/detalhe';
+ import { abrirTela, acervoDoDisco } from './apoio';
+ import type { Tela } from './apoio';
+@@ -39,7 +39,9 @@ const familias = (): { readonly nome: string; readonly modelos: readonly Modelo[
+     { nome: 'gente', modelos: [...a.gente.values()] }, { nome: 'cargas', modelos: [...a.mercadorias.values()] },
+   ];
+ };
+-const naTela = (px: number): Tela => { const t = abrirTela(0, 36.5, 36.5, px); t.passo(cena); t.quadro(); return t; };
++/** A vista acompanha a vila: com numero fixo, a passada do mundo deslocado olharia para o mato vazio. */
++const centro = naVila(36.5, 36.5);
++const naTela = (px: number): Tela => { const t = abrirTela(0, centro.gx, centro.gy, px); t.passo(cena); t.quadro(); return t; };
+ 
+ describe('K-TELA-LOTE-UNICO — o que a placa le e o que as camadas pediram', () => {
+   it.each([80, 44, 22])('a %i px: cada copia sai com a malha, o nivel e os numeros dela, na cor e na sombra', (px) => {
+diff --git a/tests/sertao/K-TELA-SIGILO-E-ALIADOS.test.ts b/tests/sertao/K-TELA-SIGILO-E-ALIADOS.test.ts
+index 86b5563a..b1593b15 100644
+--- a/tests/sertao/K-TELA-SIGILO-E-ALIADOS.test.ts
++++ b/tests/sertao/K-TELA-SIGILO-E-ALIADOS.test.ts
+@@ -117,7 +117,8 @@ describe('K-TELA-SIGILO-E-ALIADOS a promessa da tela', () => {
+   });
+ 
+   it('o mato de onde ninguem foi nao vai para a placa: o recorte dele contaria o terreno', () => {
+-    const t = abrirTela(0, 50.5, 38.5, 80);
++    const beira = naVila(50.5, 38.5);
++    const t = abrirTela(0, beira.gx, beira.gy, 80);
+     const copiasDeMato = (): { dentro: number; fora: number } => {
+       let plantas: Fileiras | null = null;
+       t.cena.traverse((o) => { plantas ??= (o.userData['copias'] as Fileiras | undefined) ?? null; });

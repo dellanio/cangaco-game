@@ -1,0 +1,36 @@
+[
+  {
+    "cenario": "fase-01-pianco",
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "fps": 60,
+    "qualidade": {
+      "medianaMs": 16.7,
+      "ao": true
+    },
+    "quadrosDoJogo": 481,
+    "cpuMsMediana": 5.1,
+    "cpuMsP95": 6.6,
+    "chamadas": 130,
+    "triangulos": 4091632,
+    "heapMB": 273,
+    "unidades": 37,
+    "erros": []
+  },
+  {
+    "cenario": "carga: 300 unidades andando (fase-08)",
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "fps": 41.4,
+    "qualidade": {
+      "medianaMs": 50,
+      "ao": false
+    },
+    "quadrosDoJogo": 331,
+    "cpuMsMediana": 18.2,
+    "cpuMsP95": 25.8,
+    "chamadas": 609,
+    "triangulos": 3032172,
+    "heapMB": 368,
+    "unidades": 346,
+    "erros": []
+  }
+]

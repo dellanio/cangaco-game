@@ -1,0 +1,11 @@
+src/sim/systems/ataque.ts
+src/sim/systems/fase.ts
+src/sim/systems/ia-campanha.ts
+src/sim/systems/ia.ts
+tests/C-IA-04-terceiro-grupo.longo.test.ts
+tests/F-IA-DIFICULDADE.longo.test.ts
+tests/I-COMBATE-CAMPANHA-JOGADA.longo.test.ts
+tests/I-COMBATE-FASE-ONDAS-E-OBJETIVOS.test.ts
+tests/K-IA-ATAQUE-EM-FORMACAO.test.ts
+tests/K-IA-DIFICULDADES-LADO-A-LADO.longo.test.ts
+tests/LONGO-lista.test.ts

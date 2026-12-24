@@ -1,0 +1,6 @@
+tests/K-ENTREGA-CAMPANHA-PELA-INTERFACE.longo.test.ts
+tests/LONGO-lista.test.ts
+tests/helpers/estrategias-da-campanha.ts
+tools/sertao/campanha.mjs
+tools/sertao/tempos-da-campanha.mjs
+tests/helpers/planos-da-campanha.json

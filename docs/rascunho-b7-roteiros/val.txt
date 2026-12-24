@@ -1,0 +1,1 @@
+validate:data — 39 arquivos e 10 fases da campanha, 0 erros. OK.

@@ -1,0 +1,68 @@
+[
+ {
+  "id": "b2-fechamento-rodado",
+  "entradas": [
+   "docs/propostas/evidencias/b2-fechamento-rodado/fechamento.json"
+  ],
+  "comando": [],
+  "testes": [],
+  "provas": [
+   {
+    "id": "comandos",
+    "tipo": "dados",
+    "gerada": false,
+    "arquivo": "docs/propostas/evidencias/b2-fechamento-rodado/fechamento.json",
+    "exige": [
+     {
+      "campo": "arvoreLimpa",
+      "igual": true
+     },
+     {
+      "campo": "comandos.length",
+      "igual": 6
+     },
+     {
+      "campo": "comandos.0.saida",
+      "igual": 0
+     },
+     {
+      "campo": "comandos.1.saida",
+      "igual": 0
+     },
+     {
+      "campo": "comandos.2.saida",
+      "igual": 0
+     },
+     {
+      "campo": "comandos.3.saida",
+      "igual": 0
+     },
+     {
+      "campo": "comandos.4.saida",
+      "igual": 0
+     },
+     {
+      "campo": "comandos.5.saida",
+      "igual": 0
+     }
+    ]
+   }
+  ]
+ }
+]
+[
+ {
+  "id": "b2-fechamento",
+  "provas": [
+   {
+    "caso": "b2-fechamento-rodado"
+   }
+  ]
+ },
+ {
+  "id": "b6-fechamento",
+  "provas": []
+ }
+]
+['_doc', 'versao', 'linhas', 'execucoes', 'validacaoHumana', 'metasDeEsforco', 'envio']
+{"branch": "3d/reconstrucao-sertao", "ultimoSha": "501c412622a5e8dc3d76cb7f2fad2b4b93adb14d"}

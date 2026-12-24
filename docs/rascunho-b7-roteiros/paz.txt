@@ -1,0 +1,33 @@
+paz ate 6000 homens 27 21
+1 27x21 ["ocioso"] ["ocioso"]
+400 25x21 ["ocioso"] ["ocioso","atirando"]
+600 23x21 ["ocioso"] ["ocioso","atirando"]
+800 21x21 ["ocioso"] ["ocioso","atirando"]
+1000 19x21 ["ocioso"] ["ocioso","atirando"]
+1200 17x21 ["ocioso"] ["ocioso","atirando"]
+1400 15x21 ["ocioso"] ["ocioso","atirando"]
+1600 13x21 ["ocioso"] ["ocioso","atirando"]
+1800 11x21 ["ocioso"] ["ocioso","atirando"]
+2000 9x21 ["ocioso"] ["ocioso","atirando"]
+2200 7x21 ["ocioso","marchando"] ["ocioso"]
+2400 6x21 ["ocioso"] ["ocioso","atirando"]
+2600 5x21 ["ocioso"] ["ocioso","atirando"]
+2800 4x21 ["ocioso"] ["ocioso"]
+{
+ "projectile-fired/undefined/undefined": {
+  "primeiro": 173,
+  "naPaz": 274,
+  "depois": 0
+ },
+ "unit-struck/1/bowman": {
+  "primeiro": 182,
+  "naPaz": 256,
+  "depois": 0
+ },
+ "unit-killed/undefined/undefined": {
+  "primeiro": 289,
+  "naPaz": 23,
+  "depois": 0
+ }
+}
+fim 4 21

@@ -1,0 +1,3 @@
+8+8, 10 moedas (hoje)              | vila{"atacarDe":9500,"atacarAte":11000} null 40000 (0x17) | vila{"atacarDe":9500,"atacarAte":12500,"atacarCom":16} null 40000 (0x18)
+8+8, 14 moedas                     | reforco vitoria 115s 18x0 | vila{"atacarDe":9500,"atacarAte":11000} vitoria 19480 (11x0) | vila{"atacarDe":9500,"atacarAte":12500,"atacarCom":20} vitoria 19799 (11x0) | vila{"atacarDe":10500,"atacarAte":12500} vitoria 19799 (11x0)
+8+8, 18 moedas                     | vila{"atacarDe":9500,"atacarAte":11000} vitoria 20156 (16x0) | vila{"atacarDe":9500,"atacarAte":12500,"atacarCom":22} vitoria 20156 (16x0)

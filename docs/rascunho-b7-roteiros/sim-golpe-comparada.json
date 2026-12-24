@@ -1,0 +1,121 @@
+{
+  "base": "C:/Users/della/AppData/Local/Temp/claude/s/918598257043/scratchpad/sim-antes-golpe.json",
+  "agora": "C:/Users/della/AppData/Local/Temp/claude/s/918598257043/scratchpad/sim-depois-golpe.json",
+  "casos": 10,
+  "hashesIguais": 93,
+  "hashesDiferentes": 0,
+  "diferentes": [],
+  "metasCumpridas": true,
+  "custo": {
+    "mista-120": {
+      "antes": {
+        "mediana": 2.085,
+        "p95": 3.392,
+        "maximo": 4.54
+      },
+      "depois": {
+        "mediana": 2.617,
+        "p95": 5.611,
+        "maximo": 21.578
+      },
+      "vezes": 0.8
+    },
+    "mista-300": {
+      "antes": {
+        "mediana": 5.233,
+        "p95": 7.793,
+        "maximo": 12.518
+      },
+      "depois": {
+        "mediana": 5.783,
+        "p95": 11.426,
+        "maximo": 24.37
+      },
+      "vezes": 0.9,
+      "meta": 8,
+      "naMeta": true
+    },
+    "mista-600": {
+      "antes": {
+        "mediana": 11.145,
+        "p95": 18.087,
+        "maximo": 55.76
+      },
+      "depois": {
+        "mediana": 11.395,
+        "p95": 21.497,
+        "maximo": 50.35
+      },
+      "vezes": 1,
+      "meta": 20,
+      "naMeta": true
+    },
+    "mista-1000": {
+      "antes": {
+        "mediana": 22.733,
+        "p95": 83.945,
+        "maximo": 307.948
+      },
+      "depois": {
+        "mediana": 21.296,
+        "p95": 50.165,
+        "maximo": 288.196
+      },
+      "vezes": 1.1,
+      "meta": 45,
+      "naMeta": true
+    },
+    "batalha-60x60": {
+      "antes": {
+        "mediana": 2.573,
+        "p95": 4.613,
+        "maximo": 6.921
+      },
+      "depois": {
+        "mediana": 2.923,
+        "p95": 5.089,
+        "maximo": 6.205
+      },
+      "vezes": 0.9
+    },
+    "batalha-150x150": {
+      "antes": {
+        "mediana": 9.857,
+        "p95": 18.867,
+        "maximo": 37.604
+      },
+      "depois": {
+        "mediana": 9.335,
+        "p95": 14.03,
+        "maximo": 22.989
+      },
+      "vezes": 1.1
+    },
+    "batalha-300x300": {
+      "antes": {
+        "mediana": 23.785,
+        "p95": 41.333,
+        "maximo": 93.956
+      },
+      "depois": {
+        "mediana": 24.295,
+        "p95": 53.188,
+        "maximo": 112.826
+      },
+      "vezes": 1
+    },
+    "empates": {
+      "antes": {
+        "mediana": 3.737,
+        "p95": 6.327,
+        "maximo": 43.205
+      },
+      "depois": {
+        "mediana": 3.066,
+        "p95": 5.947,
+        "maximo": 17.677
+      },
+      "vezes": 1.2
+    }
+  }
+}

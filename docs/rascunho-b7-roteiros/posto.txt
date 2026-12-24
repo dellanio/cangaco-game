@@ -1,0 +1,13 @@
+
+ RUN  v5.0.1 C:/Users/della/AppData/Local/Temp/claude/s/918598257043/scratchpad/b6
+
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  03:57:33
+   Duration  3.13s (transform 77%, tests 11%, import 11%)
+
+  Transform  transforming modules took 2.25s · 77% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

@@ -1,0 +1,2 @@
+- **Os dois arquivos que caíram no sexto fechamento, separados (2026-12-24).** `I-ARTE-TOCO-PINTADO` cortava a árvore até o toco e replantava no mesmo caso; `K-TERRENO-MUNDO-DE-DEZ-MAPAS` percorria os três zooms de um mapa no mesmo caso. Agora o corte roda uma vez, num caso dele, e o replantio segue dali; cada mapa tem um caso por zoom, sobre o mesmo chão, feito uma vez. Nenhum limite mudou. As exigências são as mesmas.
+  - **Verificado, sem tela:** __CASOS__ As quatro partidas salvas e o ciclo do toco são iguais byte a byte antes e depois, nas duas passadas.

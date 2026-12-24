@@ -1,0 +1,79 @@
+{
+ "raiz": "arvore indicada",
+ "fase": "fase-08-santa-rita",
+ "node": "v24.20.0",
+ "cpu": "AMD Ryzen 7 5800H with Radeon Graphics",
+ "casos": {
+  "mista-1000": {
+   "unidadesNoInicio": 1000,
+   "unidadesNoFim": 915,
+   "passos": 300,
+   "msPorPasso": {
+    "mediana": 12.407,
+    "p95": 21.19,
+    "maximo": 53.992
+   },
+   "hashes": [
+    [
+     0,
+     "d3911e07cb81afd3"
+    ],
+    [
+     50,
+     "46e70532567de8d1"
+    ],
+    [
+     100,
+     "a5fc5ddeb4d26662"
+    ],
+    [
+     150,
+     "3527bb1208825b40"
+    ],
+    [
+     200,
+     "5d94b26d30e1c69b"
+    ],
+    [
+     250,
+     "322f13ca3ae5a402"
+    ],
+    [
+     300,
+     "388460704eff5377"
+    ],
+    [
+     320,
+     "1e06a46cee45c281"
+    ]
+   ],
+   "perfil": [
+    "13.3% comUnidade units/movimento.ts:63",
+    "4.4% alvoDaPosicao systems/ia.ts:163",
+    "3.9% aUnidade sim/indice-por-tile.ts:189",
+    "3.7% trabalhadorDoTipo sim/ocupacao.ts:14",
+    "3.4% defDaTropa sim/combate.ts:86",
+    "3.2% serializacaoCanonica sim/hash-do-estado.ts:6",
+    "3.0% (anonima) sim/ia.ts:36",
+    "2.6% sistemaDoCombate systems/combate.ts:420",
+    "2.5% sistemaDoEmpilhamento sim/colisao.ts:512",
+    "2.1% maisPertoNoRaio sim/indice-por-tile.ts:284",
+    "2.0% (anonima) sim/tick.ts:116",
+    "1.7% post node:inspector:115",
+    "1.6% montar :61",
+    "1.5% sistemaDoEmpurrao sim/colisao.ts:460",
+    "1.5% sistemaDaFome systems/fome.ts:252",
+    "1.5% passoDeFome systems/fome.ts:222",
+    "1.3% (anonima) systems/ia-campanha.ts:44",
+    "1.3% sistemaDaPorta sim/colisao.ts:615",
+    "1.3% classeDaUnidade :58",
+    "1.2% (garbage collector) :0",
+    "1.2% defenderComASobra systems/ia.ts:176",
+    "1.1% sistemaDoPassoComecado sim/colisao.ts:566",
+    "1.1% guarnecer systems/ia.ts:110",
+    "1.0% tropaComFomePorLado sim/condicao.ts:202",
+    "1.0% sistemaDosEspecialistas systems/especialistas.ts:1075"
+   ]
+  }
+ }
+}

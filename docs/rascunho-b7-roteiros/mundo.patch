@@ -1,0 +1,501 @@
+diff --git a/src/render/caatinga.ts b/src/render/caatinga.ts
+index 2a5f8046..4a4b1dd4 100644
+--- a/src/render/caatinga.ts
++++ b/src/render/caatinga.ts
+@@ -1,10 +1,11 @@
+ import type { FaseDoClima } from '../sim/clima';
+-import { degrauDaSecagem, especiesDoTipo, secoNoDegrau } from '../sim/caatinga';
++import { degrauDaSecagem, especiesDoTipo, origemDoSorteio, secoNoDegrau } from '../sim/caatinga';
+ 
+ /** A secagem da arvore. Era `data/caatinga-visual.json`, so da tela; desde a I-PRODUCAO-LENHADOR-SO-CORTA-JUAZEIRO-VERDE
+  *  e regra de jogo (o lenhador nao corta a arvore seca) e mora em `data/resources.json: tipos.tree.especies.secagem`. */
+ const secagem = especiesDoTipo('tree')?.secagem ?? { degraus: 1, semente: 0 };
+ export const configDaCaatinga = secagem;
++const origem = origemDoSorteio('tree');
+ 
+ /** Quantizacao de tela: nao usa relogio real e nao muda o GameState. */
+ export function degrauDaCaatinga(fase: FaseDoClima | null): number {
+@@ -13,7 +14,7 @@ export function degrauDaCaatinga(fase: FaseDoClima | null): number {
+ 
+ /** A ordem de cada tile e fixa em ambos os sentidos da transicao (a mesma regra da sim). */
+ export function vegetacaoSeca(gx: number, gy: number, degrau: number): boolean {
+-  return secoNoDegrau(gx, gy, degrau, secagem);
++  return secoNoDegrau(gx - origem.gx, gy - origem.gy, degrau, secagem);
+ }
+ 
+ /** Sem PNG sazonal carregado, conserva o normal. */
+diff --git a/src/sim/caatinga.ts b/src/sim/caatinga.ts
+index 6ff4a608..4fcd50b7 100644
+--- a/src/sim/caatinga.ts
++++ b/src/sim/caatinga.ts
+@@ -27,6 +27,14 @@ export function especiesDoTipo(tipo: string, dados: GameData = gameData): Especi
+   return dados.recursos.tipos[tipo]?.especies ?? null;
+ }
+ 
++/** Onde comeca a contagem do sorteio por tile (`especies.origem`; ausente no dado, o canto do mapa). A mata e do MUNDO, e
++ *  nao do canto da grade: quem desloca o mapa inteiro (`tools/transladar-mundo.js`) desloca a origem, e cada arvore continua
++ *  a mesma. */
++const CANTO_DO_MAPA = { gx: 0, gy: 0 };
++export function origemDoSorteio(tipo: string, dados: GameData = gameData): { readonly gx: number; readonly gy: number } {
++  return especiesDoTipo(tipo, dados)?.origem ?? CANTO_DO_MAPA;
++}
++
+ /** A especie da arvore no tile, ou `null` para o tipo sem especies. A plantada pelo lenhador e sempre `plantada`. */
+ export function especieNoTile(
+   gx: number, gy: number, recurso: Pick<RecursoNoTile, 'tipo' | 'semeadoEm'>, dados: GameData = gameData,
+@@ -34,7 +42,8 @@ export function especieNoTile(
+   const especies = especiesDoTipo(recurso.tipo, dados);
+   if (especies === null || especies.lista.length === 0) return null;
+   if (recurso.semeadoEm !== undefined) return especies.plantada;
+-  return especies.lista[hashDaEspecie(gx, gy) % especies.lista.length] ?? null;
++  const { origem } = especies;
++  return especies.lista[hashDaEspecie(gx - origem.gx, gy - origem.gy) % especies.lista.length] ?? null;
+ }
+ 
+ /** Quantos dos `degraus` da secagem a fase ja andou: 0 no inverno, todos na seca. */
+@@ -42,7 +51,8 @@ export function degrauDaSecagem(fase: FaseDoClima | null, secagem: EspeciesDoRec
+   return fase === null ? 0 : Math.floor((1 - pesoDoInverno(fase)) * secagem.degraus);
+ }
+ 
+-/** O tile ja secou no degrau: cada tile tem a sua vez, fixa nos dois sentidos da transicao. */
++/** O tile ja secou no degrau: cada tile tem a sua vez, fixa nos dois sentidos da transicao. `gx` e `gy` contam da origem do
++ *  sorteio (`origemDoSorteio`). */
+ export function secoNoDegrau(gx: number, gy: number, degrau: number, secagem: EspeciesDoRecurso['secagem']): boolean {
+   return degrau > 0 && hashComSemente(gx, gy, secagem.semente) / 0x100000000 < degrau / secagem.degraus;
+ }
+@@ -51,7 +61,8 @@ export function secoNoDegrau(gx: number, gy: number, degrau: number, secagem: Es
+ export function secaNoTick(gx: number, gy: number, tipo: string, tick: number, dados: GameData = gameData): boolean {
+   const especies = especiesDoTipo(tipo, dados);
+   if (especies === null) return false;
+-  return secoNoDegrau(gx, gy, degrauDaSecagem(faseNoTick(tick, dados), especies.secagem), especies.secagem);
++  const { origem } = especies;
++  return secoNoDegrau(gx - origem.gx, gy - origem.gy, degrauDaSecagem(faseNoTick(tick, dados), especies.secagem), especies.secagem);
+ }
+ 
+ /** O lenhador pode cortar: especie cortavel e nao seca no tick. O tipo sem especies nao tem essa restricao. */
+diff --git a/src/sim/data/loader.ts b/src/sim/data/loader.ts
+index e10d7a9e..e71800bf 100644
+--- a/src/sim/data/loader.ts
++++ b/src/sim/data/loader.ts
+@@ -105,6 +105,7 @@ interface RawTipoDeRecurso {
+     readonly lista: readonly string[];
+     readonly cortaveis: readonly string[];
+     readonly plantada: string;
++    readonly origem?: { readonly gx: number; readonly gy: number };
+     readonly secagem: { readonly degraus: number; readonly semente: number };
+   };
+ }
+@@ -934,6 +935,7 @@ export function loadGameData(raw: RawGameData): GameData {
+       quantidadeInicial: cru.quantidadeInicial ?? null,
+       especies: cru.especies === undefined ? null : {
+         lista: cru.especies.lista, cortaveis: cru.especies.cortaveis, plantada: cru.especies.plantada,
++        origem: { gx: cru.especies.origem?.gx ?? 0, gy: cru.especies.origem?.gy ?? 0 },
+         secagem: { degraus: cru.especies.secagem.degraus, semente: cru.especies.secagem.semente },
+       },
+       // F-CAMPO-a — dois tempos, dois caminhos registrados: semear (o roceiro no
+diff --git a/src/sim/data/types.ts b/src/sim/data/types.ts
+index 4b4348b0..f44fe23a 100644
+--- a/src/sim/data/types.ts
++++ b/src/sim/data/types.ts
+@@ -241,6 +241,8 @@ export interface EspeciesDoRecurso {
+   readonly lista: readonly string[];
+   readonly cortaveis: readonly string[];
+   readonly plantada: string;
++  /** O tile de onde o sorteio conta: opcional no dado, o canto do mapa quando ausente. */
++  readonly origem: { readonly gx: number; readonly gy: number };
+   readonly secagem: { readonly degraus: number; readonly semente: number };
+ }
+ 
+diff --git a/tests/F18c-1c-mundo-transladado.test.ts b/tests/F18c-1c-mundo-transladado.test.ts
+index 0bfdb484..ddcc7334 100644
+--- a/tests/F18c-1c-mundo-transladado.test.ts
++++ b/tests/F18c-1c-mundo-transladado.test.ts
+@@ -9,6 +9,10 @@
+  */
+ import { readFileSync } from 'node:fs';
+ import { describe, expect, it } from 'vitest';
++import apoio from '../data/apoio-geologico-serra-pintada.json';
++import serra from '../data/serra-oeste-pintada-piloto.json';
++import { alturasDoMapa } from '../src/render/relevo';
++import { especieNoTile, origemDoSorteio } from '../src/sim/caatinga';
+ import { gameData } from '../src/sim/data';
+ import { ancoraDaVila } from './helpers/ancoras';
+ 
+@@ -31,6 +35,7 @@ describe('F18c-1c — o mundo que a suite ve', () => {
+       const fs = { largura, altura };
+       expect({ largura: gameData.mapa.largura, altura: gameData.mapa.altura }).toEqual(fs);
+       expect(gameData.terreno.mapaPadrao).toEqual(fs);
++      expect(origemDoSorteio('tree')).toEqual({ gx: 0, gy: 0 });
+     });
+     return;
+   }
+@@ -53,6 +58,28 @@ describe('F18c-1c — o mundo que a suite ve', () => {
+     expect(ancoraDaVila()).toEqual({ gx: armazem?.gx, gy: armazem?.gy });
+   });
+ 
++  // K-TERRENO-MUNDO-DESLOCADO
++  it('a mata andou inteira: cada arvore tem a especie que tinha, e a serra pintada continua sobre a serra', () => {
++    const raiz = { ...gameData, recursos: { ...gameData.recursos, tipos: { ...gameData.recursos.tipos } } };
++    const arvore = gameData.recursos.tipos['tree'];
++    if (arvore?.especies == null) throw new Error('a arvore perdeu as especies');
++    raiz.recursos.tipos['tree'] = { ...arvore, especies: { ...arvore.especies, origem: { gx: 0, gy: 0 } } };
++    expect(origemDoSorteio('tree')).toEqual({ gx: v.k, gy: v.k });
++    const recurso = { tipo: 'tree' };
++    for (const [gx, gy] of gameData.mapa.recursos['tree'] ?? []) {
++      expect(especieNoTile(gx, gy, recurso), `${gx},${gy}`).toBe(especieNoTile(gx - v.k, gy - v.k, recurso, raiz));
++    }
++    const { linhas, legenda } = gameData.mapa;
++    for (const t of serra.tiles) expect(legenda[linhas[t.gy]?.[t.gx] ?? '']).toBe('montanha');
++    expect(apoio.geometria).toMatchObject({ gx: serra.tiles[0]!.gx - 1, gy: serra.tiles[0]!.gy - 1 });
++  });
++
++  it('a altura de render cresceu com o mapa, e a faixa nova repete a borda', () => {
++    const a = alturasDoMapa(gameData.mapa.id);
++    expect([a.largura, a.altura]).toEqual([gameData.mapa.largura + 1, gameData.mapa.altura + 1]);
++    for (let y = 0; y < a.altura; y += 1) expect(a.h[y * a.largura]).toBe(a.h[y * a.largura + v.k]);
++  });
++
+   it('o que se le por fs e o mesmo mundo transladado do import', () => {
+     expect(lidoPorFs()).toMatchObject({ largura: v.largura + v.k, altura: v.altura + v.k });
+   });
+diff --git a/tests/I-ARTE-APOIO-GEOLOGICO-SERRA.test.ts b/tests/I-ARTE-APOIO-GEOLOGICO-SERRA.test.ts
+index 38835670..258a865d 100644
+--- a/tests/I-ARTE-APOIO-GEOLOGICO-SERRA.test.ts
++++ b/tests/I-ARTE-APOIO-GEOLOGICO-SERRA.test.ts
+@@ -60,7 +60,7 @@ describe('I-ARTE-APOIO-GEOLOGICO-SERRA — raster nativo e preservacao',()=>{
+  });
+  it('exige geometria real,solo vizinho correto e todos os assets antes de ativar',()=>{
+   expect(suporteDoApoioValido(configDoMapa.idDoMapa,terrenoDeRender)).toBe(true);expect(suporteDoApoioValido('outra',terrenoDeRender)).toBe(false);
+-  const codigos=new Uint8Array(terrenoDeRender.codigos);codigos[31*terrenoDeRender.largura+7]=terrenoDeRender.tipos.indexOf('agua');expect(suporteDoApoioValido(configDoMapa.idDoMapa,{...terrenoDeRender,codigos})).toBe(false);
++  const codigos=new Uint8Array(terrenoDeRender.codigos);codigos[cfg.geometria.gy*terrenoDeRender.largura+cfg.geometria.gx]=terrenoDeRender.tipos.indexOf('agua');expect(suporteDoApoioValido(configDoMapa.idDoMapa,{...terrenoDeRender,codigos})).toBe(false);
+   expect(apoioDisponivel(true,64,()=>true)).toBe(true);expect(apoioDisponivel(false,64,()=>true)).toBe(false);expect(apoioDisponivel(true,32,()=>true)).toBe(false);
+   for(const key of[cfg.saia.key,...cfg.materiais.map(m=>m.key)])expect(apoioDisponivel(true,64,k=>k!==key)).toBe(false);
+  });
+diff --git a/tests/I-ARTE-ARVORE-DERRUBADA-PINTADA.test.ts b/tests/I-ARTE-ARVORE-DERRUBADA-PINTADA.test.ts
+index 8d89c37e..d3330848 100644
+--- a/tests/I-ARTE-ARVORE-DERRUBADA-PINTADA.test.ts
++++ b/tests/I-ARTE-ARVORE-DERRUBADA-PINTADA.test.ts
+@@ -15,6 +15,9 @@ import {carregar,salvar} from '../src/sim/save';
+ import {step} from '../src/sim/tick';
+ import {gameData} from '../src/sim/data';
+ import {especieColhivel} from '../src/sim/caatinga';
++import {naVila} from './helpers/ancoras';
++// a arvore da fixture, contada do armazem
++const alvo=naVila(8,-7),ALVO=`${alvo.gx},${alvo.gy}`;
+ const sha=(p:string)=>createHash('sha256').update(readFileSync('assets/'+p)).digest('hex');
+ function medir(p:string){const a=decodePng(readFileSync('assets/'+p));let n=0,x0=a.width,y0=a.height,x1=-1,y1=-1,alcance=0,centro=0;const[xc,yc]=cfg.corteTextura;
+  for(let y=0;y<a.height;y++)for(let x=0;x<a.width;x++)if(a.data[(y*a.width+x)*4+3]!>=cfg.limiar){n++;x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y);alcance=Math.max(alcance,Math.hypot(x-xc!,y-yc!));if(Math.abs(x-xc!)<cfg.regiaoDoCorte/2&&Math.abs(y-yc!)<cfg.regiaoDoCorte/2)centro++;}
+@@ -46,9 +49,9 @@ describe('I-ARTE-ARVORE-DERRUBADA-PINTADA — quatro estagios registrados',()=>{
+   // Fixture isola uma arvore madura para percorrer todos os estagios, sem mudar o mapa normal.
+   // Comandos reais: cortar sem plantar; segunda cabana pausada evita duas coletas simultaneas.
+   const salvo=JSON.parse(readFileSync('saves/teste-operador-vila-pronta.txt','utf8'));
+-  for(const key of Object.keys(salvo.estado.recursos)){if(salvo.estado.recursos[key].tipo==='tree'&&key!=='37,23')delete salvo.estado.recursos[key];}
++  for(const key of Object.keys(salvo.estado.recursos)){if(salvo.estado.recursos[key].tipo==='tree'&&key!==ALVO)delete salvo.estado.recursos[key];}
+   const inicial=step(carregar(JSON.stringify(salvo)),[{type:'SetBuildingMode',predio:'woodcutters-1',modo:'cortar'},{type:'SetBuildingPaused',predio:'woodcutters-2',pausado:true}]);let s=inicial,key:string|null=null;const vistos=new Set<string>(),marcos:unknown[]=[];
+-  expect(especieColhivel(37,23,inicial.recursos['37,23']!,inicial.tick)).toBe(true);
++  expect(especieColhivel(alvo.gx,alvo.gy,inicial.recursos[ALVO]!,inicial.tick)).toBe(true);
+   const rendimento=gameData.recursos.tipos.tree!.rendimentoPorTile!;
+   for(let i=0;i<6000;i++){s=step(s,[]);const u=s.unidades.porId['woodcutter-1'];if(key===null&&u){const a=arvoreQueCorta(s,u);if(a)key=`${a.gx},${a.gy}`;}if(key===null)continue;const r=s.recursos[key],q=r?.tipo==='tree'?r.quantidade:0,naTela=arvoreNaTela(q,rendimento,troncosACaminho(s,key));const estado=naTela.tipo==='caida'?'caida_'+naTela.troncos:naTela.tipo;if(!vistos.has(estado)){vistos.add(estado);marcos.push({tick:s.tick,key,q,estado});}if(q===0)break;}
+   expect(key).not.toBeNull();expect(vistos.has('caida_3')).toBe(true);expect(vistos.has('caida_2')).toBe(true);expect(vistos.has('caida_1')).toBe(true);expect(vistos.has('toco')).toBe(true);expect(s.recursos[key!]?.quantidade??0).toBe(0);
+diff --git a/tests/I-ARTE-JUAZEIRO-JUVENIL-PINTADO.test.ts b/tests/I-ARTE-JUAZEIRO-JUVENIL-PINTADO.test.ts
+index 910a975b..a49cf04a 100644
+--- a/tests/I-ARTE-JUAZEIRO-JUVENIL-PINTADO.test.ts
++++ b/tests/I-ARTE-JUAZEIRO-JUVENIL-PINTADO.test.ts
+@@ -18,6 +18,7 @@ import {gameData} from '../src/sim/data';
+ import {step} from '../src/sim/tick';
+ import {salvar,carregar} from '../src/sim/save';
+ import {especieNoTile} from '../src/sim/caatinga';
++import {naVila} from './helpers/ancoras';
+ import {condicaoCheiaDoTipo} from '../src/sim/condicao';
+ import {estadoDeCrescimento,temArteJuvenilDaEspecie} from '../src/render/crescimento';
+ const sha=(p:string):string=>createHash('sha256').update(readFileSync('assets/'+p)).digest('hex');
+@@ -39,7 +40,7 @@ describe('I-ARTE-JUAZEIRO-JUVENIL-PINTADO — tres desenhos proprios no relogio
+   expect(b.h).toBe(v.altura);expect(b.w).toBeLessThanOrEqual(v.larguraMax);expect(b.y1).toBe(cfg.pe);expect(b.x0).toBeGreaterThan(0);expect(b.x1).toBeLessThan(a.width-1);expect(b.y0).toBeGreaterThan(0);expect(b.y1).toBeLessThan(a.height-1);
+  });
+  it('mesmo tile percorre os4estados por step;quantidade e semeadura preservadas',()=>{
+-  const inicial=createInitialState(1),key='37,23',gx=37,gy=23,original=inicial.recursos[key]!;
++  const inicial=createInitialState(1),{gx,gy}=naVila(8,-7),key=`${gx},${gy}`,original=inicial.recursos[key]!;
+   expect(original.tipo).toBe('tree');expect(especieNoTile(gx,gy,original)).toBe('presente');expect(temArteJuvenilDaEspecie('tree','presente')).toBe(true);
+   // Fixture isola vizinhos;nenhuma alteracao no mapa de jogo.
+   const recursos=Object.fromEntries(Object.entries(inicial.recursos).filter(([k])=>{if(k===key)return true;const[x,y]=k.split(',').map(Number) as[number,number];return Math.abs(x-gx)>3||Math.abs(y-gy)>3;}));recursos[key]={...original,semeadoEm:0};
+diff --git a/tests/I-ARTE-SERRA-OESTE-PINTADA.test.ts b/tests/I-ARTE-SERRA-OESTE-PINTADA.test.ts
+index e93f5fe7..029d927f 100644
+--- a/tests/I-ARTE-SERRA-OESTE-PINTADA.test.ts
++++ b/tests/I-ARTE-SERRA-OESTE-PINTADA.test.ts
+@@ -23,6 +23,9 @@ const image = (p: string) => decodePng(readFileSync('assets/' + p));
+ function measure(p: string) { const png = image(p); let x0=png.width,y0=png.height,x1=-1,y1=-1,border=0,area=0; for(let y=0;y<png.height;y++)for(let x=0;x<png.width;x++){const a=png.data[(y*png.width+x)*4+3]!;if(x===0||y===0||x===png.width-1||y===png.height-1)border=Math.max(border,a);if(a>=128){area++;x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y)}}return{png,x0,y0,x1,y1,w:x1-x0+1,h:y1-y0+1,border,area} }
+ const resources = (q: number) => Object.fromEntries(cfg.positions.map(p=>[`${p.gx},${p.gy}`,{tipo:p.type,quantidade:q}]));
+ const yields = {iron_ore:30,gold_ore:30};
++// K-TERRENO-MUNDO-DESLOCADO: o tile conta do canto noroeste da serra, que anda com o mapa
++const canto = {gx:Math.min(...cfg.tiles.map(t=>t.gx)),gy:Math.min(...cfg.tiles.map(t=>t.gy))};
++const naSerra = (dx: number, dy: number) => `${canto.gx+dx},${canto.gy+dy}`;
+ describe('I-ARTE-SERRA-OESTE-PINTADA — fontes e composicao regional',()=>{
+  itFontes('mede sete fontes/derivados/masters e preserva manifesto normal',()=>{
+   expect(cfg.images).toHaveLength(7);expect(manifest.assets).toHaveLength(3);
+@@ -36,10 +39,10 @@ describe('I-ARTE-SERRA-OESTE-PINTADA — fontes e composicao regional',()=>{
+  });
+  it('os39tiles coincidem com o componente real e outros mapas conservam fallback',()=>{
+   expect(cfg.tiles).toHaveLength(39);expect(new Set(cfg.tiles.map(t=>`${t.gx},${t.gy}`)).size).toBe(39);expect(geometriaDaSerraOesteValida(configDoMapa.idDoMapa,terrenoDeRender)).toBe(true);
+-  expect(geometriaDaSerraOesteValida('outra-fase',terrenoDeRender)).toBe(false);expect(tileDaSerraOeste('14,35')).toBe(false);expect(tileDaSerraOeste('13,35')).toBe(true);
+-  const codes=new Uint8Array(terrenoDeRender.codigos);codes[32*terrenoDeRender.largura+8]=terrenoDeRender.tipos.indexOf('agua');expect(geometriaDaSerraOesteValida(configDoMapa.idDoMapa,{...terrenoDeRender,codigos:codes})).toBe(false);
++  expect(geometriaDaSerraOesteValida('outra-fase',terrenoDeRender)).toBe(false);expect(tileDaSerraOeste(naSerra(6,3))).toBe(false);expect(tileDaSerraOeste(naSerra(5,3))).toBe(true);
++  const codes=new Uint8Array(terrenoDeRender.codigos);codes[canto.gy*terrenoDeRender.largura+canto.gx]=terrenoDeRender.tipos.indexOf('agua');expect(geometriaDaSerraOesteValida(configDoMapa.idDoMapa,{...terrenoDeRender,codigos:codes})).toBe(false);
+  });
+- it('a mesma cobertura retira montinhos e marcadores esgotados apenas dos quatro veios',()=>{for(const p of cfg.positions){const k=`${p.gx},${p.gy}`;expect(fonteAntigaSubstituidaPelaSerra(k,p.type,true)).toBe(true);expect(fonteAntigaSubstituidaPelaSerra(k,undefined,true)).toBe(true);expect(fonteAntigaSubstituidaPelaSerra(k,p.type,false)).toBe(false);expect(fonteAntigaSubstituidaPelaSerra(k,'coal',true)).toBe(false)}expect(fonteAntigaSubstituidaPelaSerra('14,35','iron_ore',true)).toBe(false)});
++ it('a mesma cobertura retira montinhos e marcadores esgotados apenas dos quatro veios',()=>{for(const p of cfg.positions){const k=`${p.gx},${p.gy}`;expect(fonteAntigaSubstituidaPelaSerra(k,p.type,true)).toBe(true);expect(fonteAntigaSubstituidaPelaSerra(k,undefined,true)).toBe(true);expect(fonteAntigaSubstituidaPelaSerra(k,p.type,false)).toBe(false);expect(fonteAntigaSubstituidaPelaSerra(k,'coal',true)).toBe(false)}expect(fonteAntigaSubstituidaPelaSerra(naSerra(6,3),'iron_ore',true)).toBe(false)});
+  it('loader exige exatamente as sete texturas antes de suprimir o caminho anterior',()=>{
+   expect(Object.keys(texturasDaSerraOeste).sort()).toEqual(cfg.images.map(i=>i.key).sort());expect(texturasAdicionaisDaSerraOeste({})).toEqual([]);expect(texturasAdicionaisDaSerraOeste({...texturasDaSerraOeste,invasora:'fora'})).toHaveLength(7);expect(texturasDaSerraOesteCompletas(texturasDaSerraOeste,()=>true)).toBe(true);
+   for(const s of cfg.images){expect(texturasDaSerraOesteCompletas(texturasDaSerraOeste,k=>k!==s.key)).toBe(false);const urls={...texturasDaSerraOeste};delete urls[s.key];expect(texturasDaSerraOesteCompletas(urls,()=>true)).toBe(false)}
+@@ -51,8 +54,8 @@ describe('I-ARTE-SERRA-OESTE-PINTADA — fontes e composicao regional',()=>{
+ });
+ describe('I-ARTE-SERRA-OESTE-PINTADA — fases locais e custo deterministico',()=>{
+  it.each([[30,'presente'],[15,'reduzido'],[5,'remanescente']]as const)('quantidade %s usa %s sem alterar recursos',(q,fase)=>{const r=resources(q),before=JSON.stringify(r),a=veiosDaSerraOeste(r,yields);expect(a).toHaveLength(4);expect(a.every(v=>v.fase===fase)).toBe(true);expect(veiosDaSerraOeste(r,yields)).toEqual(a);expect(JSON.stringify(r)).toBe(before)});
+- it('zero e ausencia retiram somente veios, nao a formacao permanente',()=>{const r=resources(30);r['13,37']!.quantidade=0;expect(veiosDaSerraOeste(r,yields).map(v=>v.tile)).toEqual(['13,35','13,36','13,38']);expect(veiosDaSerraOeste(resources(0),yields)).toEqual([]);expect(tileDaSerraOeste('13,37')).toBe(true);expect(geometriaDaSerraOesteValida(configDoMapa.idDoMapa,terrenoDeRender)).toBe(true);expect(veiosDaSerraOeste({},yields)).toEqual([])});
+- it('misturas nao afetam outros veios e recurso de outro tipo nao e pintado',()=>{const r=resources(30);r['13,35']!.quantidade=5;r['13,38']!.quantidade=15;r['13,37']!.tipo='coal';expect(veiosDaSerraOeste(r,yields).map(v=>[v.tile,v.fase])).toEqual([['13,35','remanescente'],['13,36','presente'],['13,38','reduzido']])});
++ it('zero e ausencia retiram somente veios, nao a formacao permanente',()=>{const r=resources(30);r[naSerra(5,5)]!.quantidade=0;expect(veiosDaSerraOeste(r,yields).map(v=>v.tile)).toEqual([naSerra(5,3),naSerra(5,4),naSerra(5,6)]);expect(veiosDaSerraOeste(resources(0),yields)).toEqual([]);expect(tileDaSerraOeste(naSerra(5,5))).toBe(true);expect(geometriaDaSerraOesteValida(configDoMapa.idDoMapa,terrenoDeRender)).toBe(true);expect(veiosDaSerraOeste({},yields)).toEqual([])});
++ it('misturas nao afetam outros veios e recurso de outro tipo nao e pintado',()=>{const r=resources(30);r[naSerra(5,3)]!.quantidade=5;r[naSerra(5,6)]!.quantidade=15;r[naSerra(5,5)]!.tipo='coal';expect(veiosDaSerraOeste(r,yields).map(v=>[v.tile,v.fase])).toEqual([[naSerra(5,3),'remanescente'],[naSerra(5,4),'presente'],[naSerra(5,6),'reduzido']])});
+  it('quadros repetidos nao leem; mesmo patamar nao recompoe; nova partida no mesmo tick e lida',()=>{const m=new MemoriaDaSerraOeste(),r=resources(30);expect(m.atualizar(r,0,yields)).toBe(true);expect(m.atualizar(r,0,yields)).toBe(false);expect(m.leituras).toBe(1);expect(m.recomposicoes).toBe(1);expect(m.atualizar(resources(29),1,yields)).toBe(false);expect(m.leituras).toBe(2);expect(m.recomposicoes).toBe(1);expect(m.atualizar(resources(15),1,yields)).toBe(true);expect(m.recomposicoes).toBe(2);expect(m.atualizar(resources(0),2,yields)).toBe(true);expect(m.veios).toEqual([])});
+ });
+ it('mina adjacente aceita pelo canPlace extrai o veio oeste pelo step e prepara evidencia',()=>{
+diff --git a/tests/I-ARTE-TOCO-PINTADO.test.ts b/tests/I-ARTE-TOCO-PINTADO.test.ts
+index a4da0487..e8b998c3 100644
+--- a/tests/I-ARTE-TOCO-PINTADO.test.ts
++++ b/tests/I-ARTE-TOCO-PINTADO.test.ts
+@@ -14,6 +14,7 @@ import type { ContextoDasCamadas } from '../src/render/manifesto-camadas';
+ import { carregar, salvar } from '../src/sim/save';
+ import { step } from '../src/sim/tick';
+ import { gameData } from '../src/sim/data';
++import { naVila } from './helpers/ancoras';
+ import { chaoLimpoParaPlantio } from '../src/sim/recursos';
+ import { LADO_DO_JOGADOR } from '../src/sim/state';
+ import { arvoreNaTela, troncosACaminho } from '../src/render/corte-da-arvore';
+@@ -86,12 +87,13 @@ describe('I-ARTE-TOCO-PINTADO — toco e retorno da muda', () => {
+   it('step real esgota e replanta o mesmo exemplar mediante comando de modo', () => {
+     // Cenario isolado: outras arvores removidas; chao limpo recebe cultura esgotada
+     // para que o unico tile elegivel ao plantio seja o toco. Nenhuma regra normal muda.
++    const alvo=naVila(8,-7),key=`${alvo.gx},${alvo.gy}`,{largura,altura}=gameData.mapa;
+     const salvo=JSON.parse(readFileSync('saves/teste-operador-vila-pronta.txt','utf8'));
+-    for(const k of Object.keys(salvo.estado.recursos))if(salvo.estado.recursos[k].tipo==='tree'&&k!=='37,23')delete salvo.estado.recursos[k];
++    for(const k of Object.keys(salvo.estado.recursos))if(salvo.estado.recursos[k].tipo==='tree'&&k!==key)delete salvo.estado.recursos[k];
+     const lido=carregar(JSON.stringify(salvo)),chao=gameData.recursos.tipos.tree!.reposicao!.chaoLimpo!;
+-    for(let gy=0;gy<128;gy++)for(let gx=0;gx<128;gx++){const k=gx+','+gy;if(chaoLimpoParaPlantio(lido,k,chao,LADO_DO_JOGADOR,gameData))salvo.estado.recursos[k]={tipo:'corn',quantidade:0};}
++    for(let gy=0;gy<altura;gy++)for(let gx=0;gx<largura;gx++){const k=gx+','+gy;if(chaoLimpoParaPlantio(lido,k,chao,LADO_DO_JOGADOR,gameData))salvo.estado.recursos[k]={tipo:'corn',quantidade:0};}
+     const inicial=step(carregar(JSON.stringify(salvo)),[{type:'SetBuildingMode',predio:'woodcutters-1',modo:'cortar'},{type:'SetBuildingPaused',predio:'woodcutters-2',pausado:true}]);
+-    let s=inicial;const key='37,23',rendimento=gameData.recursos.tipos.tree!.rendimentoPorTile!;let ultima=false;
++    let s=inicial;const rendimento=gameData.recursos.tipos.tree!.rendimentoPorTile!;let ultima=false;
+     for(let i=0;i<6000;i++){s=step(s,[]);const r=s.recursos[key]!;if(r.quantidade===1&&arvoreNaTela(r.quantidade,rendimento,troncosACaminho(s,key)).tipo==='toco')ultima=true;if(r.quantidade===0)break;}
+     expect(ultima).toBe(true);expect(s.recursos[key]!.quantidade).toBe(0);const esgotado=s;
+     s=step(s,[{type:'SetBuildingMode',predio:'woodcutters-1',modo:'cortar_e_plantar'}]);const plantio=s;
+diff --git a/tests/I-TELA-ENFEITES-EM-SITIOS.test.ts b/tests/I-TELA-ENFEITES-EM-SITIOS.test.ts
+index 70d6cead..2ee9db9a 100644
+--- a/tests/I-TELA-ENFEITES-EM-SITIOS.test.ts
++++ b/tests/I-TELA-ENFEITES-EM-SITIOS.test.ts
+@@ -15,7 +15,8 @@ const DE_GENTE = new Set(configDosEnfeites.sitios.arranjo.map((p) => p.id));
+ describe('I-TELA-ENFEITES-EM-SITIOS', () => {
+   it('poucos sitios, longe um do outro, o arranjo inteiro em chao fora da vila', () => {
+     const quantidade = Math.round(configDosEnfeites.sitios.quantidadePorArea * terreno.largura * terreno.altura);
+-    expect(quantidade).toBe(3);
++    // tres por mapa publicado (128 x 128); num mapa de outra area, na mesma proporcao
++    expect(Math.round(configDosEnfeites.sitios.quantidadePorArea * 128 * 128)).toBe(3);
+     expect(sitios.length).toBeGreaterThan(0);
+     expect(sitios.length).toBeLessThanOrEqual(quantidade);
+     for (let i = 0; i < sitios.length; i++) for (let j = i + 1; j < sitios.length; j++) {
+diff --git a/tests/MIG-characterization.test.ts b/tests/MIG-characterization.test.ts
+index 2cdcb8e7..64d1a084 100644
+--- a/tests/MIG-characterization.test.ts
++++ b/tests/MIG-characterization.test.ts
+@@ -2,7 +2,16 @@ import { expect, it } from 'vitest';
+ import { estadoNovo } from '../src/escolha-da-partida';
+ import { criarSessao } from '../src/sessao';
+ import type { Command } from '../src/sim/commands';
+-import ref from './fixtures/MIG-ciclo-referencia.json';
++import { gameData } from '../src/sim/data';
++import publicada from './fixtures/MIG-ciclo-referencia.json';
++import { deslocar, estadoTransladado } from './helpers/fixture-save-transladado';
++// A referencia foi gravada no mundo versionado; na corrida transladada ela anda de +K com ele (K-TERRENO-MUNDO-DESLOCADO).
++const versionado = process.env['CANGACO_MUNDO_VERSIONADO'];
++const mundo = versionado === undefined ? null : JSON.parse(versionado) as { k: number; largura: number; altura: number };
++const ref = mundo === null ? publicada : {
++ ...publicada, comandos: deslocar(publicada.comandos, mundo.k) as typeof publicada.comandos,
++ dumps: publicada.dumps.map(d => ({ ...d, estado: estadoTransladado(d.estado, mundo, gameData.mapa, mundo.k) })),
++};
+ it('MIG-A: menu seed e dez estados integrais da referencia Phaser', () => {
+  const s = criarSessao(estadoNovo({modo:'escaramuca'}));
+  expect(s.estado).toEqual(ref.dumps[0]!.estado);
+diff --git a/tests/helpers/fixture-save-transladado.ts b/tests/helpers/fixture-save-transladado.ts
+index 40197c62..c54909d7 100644
+--- a/tests/helpers/fixture-save-transladado.ts
++++ b/tests/helpers/fixture-save-transladado.ts
+@@ -1,12 +1,15 @@
+ /** Adapta a fixture de teste ao mundo deslocado; não migra saves de produção. */
+-interface MundoDaFixture {
+-  readonly id: string;
+-  readonly hash: string;
++interface TamanhoDoMundo {
+   readonly largura: number;
+   readonly altura: number;
+ }
++interface MundoDaFixture extends TamanhoDoMundo {
++  readonly id: string;
++  readonly hash: string;
++}
+ 
+-function deslocar(valor: unknown, k: number): unknown {
++/** Todo `gx`/`gy` e toda chave ou valor "gx,gy" do valor, andados de +K. */
++export function deslocar(valor: unknown, k: number): unknown {
+   if (Array.isArray(valor)) return valor.map((v: unknown) => deslocar(v, k));
+   if (typeof valor === 'string' && /^\d+,\d+$/.test(valor)) {
+     const [x, y] = valor.split(',').map(Number);
+@@ -28,8 +31,16 @@ export function fixtureSaveTransladado(texto: string, origem: MundoDaFixture, de
+     || destino.largura !== origem.largura + k || destino.altura !== origem.altura + k) {
+     throw new Error('fixture transladada: deslocamento ou dimensões incompatíveis');
+   }
+-  const descoberto = envelope.estado['descoberto'] as Record<string, number[]> | undefined;
+-  const estado = deslocar(envelope.estado, k) as Record<string, unknown>;
++  const estado = estadoTransladado(envelope.estado, origem, destino, k);
++  return JSON.stringify({ ...envelope, hashDoMapa: destino.hash, estado });
++}
++
++/** O `GameState` inteiro no mundo deslocado: as posicoes e a mascara do que cada lado descobriu. */
++export function estadoTransladado(
++  original: Record<string, unknown>, origem: TamanhoDoMundo, destino: TamanhoDoMundo, k: number,
++): Record<string, unknown> {
++  const descoberto = original['descoberto'] as Record<string, number[]> | undefined;
++  const estado = deslocar(original, k) as Record<string, unknown>;
+   if (descoberto !== undefined) {
+     estado['descoberto'] = Object.fromEntries(Object.entries(descoberto).map(([lado, palavras]) => {
+       const novas = Array<number>(Math.ceil(destino.largura * destino.altura / 32)).fill(0);
+@@ -43,5 +54,5 @@ export function fixtureSaveTransladado(texto: string, origem: MundoDaFixture, de
+       return [lado, novas];
+     }));
+   }
+-  return JSON.stringify({ ...envelope, hashDoMapa: destino.hash, estado });
++  return estado;
+ }
+diff --git a/tests/helpers/mundo-transladado.ts b/tests/helpers/mundo-transladado.ts
+index 43948c44..8b12e936 100644
+--- a/tests/helpers/mundo-transladado.ts
++++ b/tests/helpers/mundo-transladado.ts
+@@ -15,8 +15,9 @@ import { hashDeTexto } from '../../src/sim/data/hash';
+ import { fixtureSaveTransladado } from './fixture-save-transladado';
+ 
+ const require = createRequire(import.meta.url);
+-const { ARQ, transladarTextos } = require('../../tools/transladar-mundo.js') as {
++const { ARQ, SO_NO_IMPORT, transladarTextos } = require('../../tools/transladar-mundo.js') as {
+   ARQ: Record<string, string>;
++  SO_NO_IMPORT: readonly string[];
+   transladarTextos: (originais: Record<string, string>, k: number) => Record<string, string>;
+ };
+ 
+@@ -28,7 +29,7 @@ const textos = transladarTextos(
+   Object.fromEntries(Object.entries(ARQ).map(([id, f]) => [id, original(f, 'utf8')])),
+   k,
+ );
+-const porCaminho = new Map(Object.entries(ARQ).map(([id, f]) => [resolve(f).toLowerCase(), textos[id] as string]));
++const porCaminho = new Map(Object.entries(ARQ).filter(([id]) => !SO_NO_IMPORT.includes(id)).map(([id, f]) => [resolve(f).toLowerCase(), textos[id] as string]));
+ 
+ // Somente esta fixture versionada acompanha o mapa; saves arbitrários continuam
+ // sujeitos às recusas de produção e o arquivo do operador nunca é regravado.
+diff --git a/tools/transladar-mundo.js b/tools/transladar-mundo.js
+index 88060dcf..33af80d8 100644
+--- a/tools/transladar-mundo.js
++++ b/tools/transladar-mundo.js
+@@ -31,7 +31,19 @@ const ARQ = {
+   // C-COMBATE-02: a escaramuca tem coordenada de mapa (vila da IA, tropa, posicoes). Fora da
+   // translacao, a vila do jogador andava +K e caia em cima da vila da IA.
+   escaramuca: path.join(RAIZ, 'data', 'escaramuca.json'),
++  // K-TERRENO-MUNDO-DESLOCADO: a especie e a seca de cada arvore saem de um sorteio por tile; a origem dele anda com o mundo
++  recursos: path.join(RAIZ, 'data', 'resources.json'),
++  // e a serra pintada do sertao-128, com o apoio dela: posicoes de tela de um pedaco do mapa publicado
++  serraPintada: path.join(RAIZ, 'data', 'serra-oeste-pintada-piloto.json'),
++  apoioDaSerra: path.join(RAIZ, 'data', 'apoio-geologico-serra-pintada.json'),
+ };
++/** Os que so se trocam no `import`: o teste de autoria confere o sha256 do arquivo versionado, lido do disco. */
++const SO_NO_IMPORT = ['serraPintada', 'apoioDaSerra'];
++// K-TERRENO-MUNDO-DESLOCADO: a altura de render emitida para cada mapa (um vertice a mais que os tiles)
++const PASTA_DOS_MAPAS = path.join(RAIZ, 'data', 'maps');
++for (const nome of fs.readdirSync(PASTA_DOS_MAPAS).filter((n) => n.endsWith('.relevo.json')).sort()) {
++  ARQ[`relevo:${nome}`] = path.join(PASTA_DOS_MAPAS, nome);
++}
+ // I-TERRENO-DEZ-MAPAS-DA-CAMPANHA (emenda de 2026-10-11): as fases tem mapa do tamanho do `mapaPadrao`
+ // e coordenada de missao. Fora da translacao, eram recusadas pelo tamanho no mundo de N+K.
+ const PASTA_DA_CAMPANHA = path.join(RAIZ, 'data', 'campanha');
+@@ -73,7 +85,40 @@ function transladarMapa(original, k) {
+   return m;
+ }
+ 
+-/** Os tres textos transladados de +K. Pura: nao le nem escreve arquivo. */
++/** O relevo deslocado: a faixa nova repete a altura da borda, e nenhum declive novo aparece. */
++function transladarRelevo(original, k) {
++  const linhas = original.linhas.map((l) => l[0].repeat(k) + l);
++  return {
++    ...original, largura: original.largura + k, altura: original.altura + k,
++    linhas: [...Array.from({ length: k }, () => linhas[0]), ...linhas],
++  };
++}
++
++/** A serra pintada: tiles, corpo e veios (`worldX`/`worldY` em px de mundo) andam com o mapa. */
++function transladarSerra(original, k) {
++  const px = k * original.referenceTilePx;
++  const andar = (t) => ({ ...t, gx: t.gx + k, gy: t.gy + k });
++  return {
++    ...original, mapWidth: original.mapWidth + k, mapHeight: original.mapHeight + k,
++    tiles: original.tiles.map(andar), body: andar(original.body),
++    positions: original.positions.map((p) => ({ ...andar(p), worldX: p.worldX + px, worldY: p.worldY + px })),
++  };
++}
++
++function transladarApoio(original, k) {
++  const andar = (t) => ({ ...t, gx: t.gx + k, gy: t.gy + k });
++  const chaves = (o) => Object.fromEntries(Object.entries(o).map(([c, v]) => {
++    const [x, y] = c.split(',').map(Number);
++    return [`${x + k},${y + k}`, v];
++  }));
++  const { variantesSolo, indicesOriginais } = original.baseline;
++  return {
++    ...original, geometria: andar(original.geometria), saia: andar(original.saia),
++    baseline: { ...original.baseline, variantesSolo: chaves(variantesSolo), indicesOriginais: chaves(indicesOriginais) },
++  };
++}
++
++/** Os textos transladados de +K. Pura: nao le nem escreve arquivo. */
+ function transladarTextos(originais, k) {
+   const e =JSON.parse(originais.economia);
+   for (const p of e.estadoInicial.predios) { p.gx += k; p.gy += k; }
+@@ -99,6 +144,17 @@ function transladarTextos(originais, k) {
+   esc.producao.civis.ponto.gx += k;
+   esc.producao.civis.ponto.gy += k;
+ 
++  const rec = JSON.parse(originais.recursos);
++  for (const tipo of Object.values(rec.tipos)) {
++    if (tipo === null || typeof tipo !== 'object' || tipo.especies === undefined) continue;
++    const { gx = 0, gy = 0 } = tipo.especies.origem ?? {};
++    tipo.especies.origem = { gx: gx + k, gy: gy + k };
++  }
++  const relevos = {};
++  for (const id of Object.keys(originais).filter((i) => i.startsWith('relevo:'))) {
++    relevos[id] = JSON.stringify(transladarRelevo(JSON.parse(originais[id]), k));
++  }
++
+   const fases = {};
+   for (const id of Object.keys(originais).filter((i) => i.startsWith('campanha:'))) {
+     // o formato canonico da fase (cada par [gx,gy] numa linha), o mesmo do gerador e do Tiled
+@@ -109,7 +165,9 @@ function transladarTextos(originais, k) {
+   }
+   return {
+     economia: `${JSON.stringify(e, null, 2)}\n`, mapa: JSON.stringify(m), terreno,
+-    escaramuca: `${JSON.stringify(esc, null, 2)}\n`, ...fases,
++    escaramuca: `${JSON.stringify(esc, null, 2)}\n`, recursos: `${JSON.stringify(rec, null, 2)}\n`,
++    serraPintada: JSON.stringify(transladarSerra(JSON.parse(originais.serraPintada), k)),
++    apoioDaSerra: JSON.stringify(transladarApoio(JSON.parse(originais.apoioDaSerra), k)), ...relevos, ...fases,
+   };
+ }
+ /** Uma fase da campanha deslocada de +K: o mapa (com a faixa de grama), os predios, as unidades e as ondas. */
+@@ -177,6 +235,6 @@ function main() {
+   process.stdout.write(`${texto}\n`);
+ }
+ 
+-module.exports = { ARQ, transladarTextos, transladarMapa };
++module.exports = { ARQ, SO_NO_IMPORT, transladarTextos, transladarMapa };
+ 
+ if (require.main === module) main();

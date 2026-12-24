@@ -1,0 +1,184 @@
+{
+ "raiz": "arvore indicada",
+ "fase": "fase-08-santa-rita",
+ "node": "v24.20.0",
+ "cpu": "AMD Ryzen 7 5800H with Radeon Graphics",
+ "casos": {
+  "mista-120": {
+   "unidadesNoInicio": 120,
+   "unidadesNoFim": 116,
+   "passos": 300,
+   "msPorPasso": {
+    "mediana": 1.353,
+    "p95": 1.996,
+    "maximo": 3.388
+   },
+   "hashes": [
+    [
+     0,
+     "7b44cbef45b22d95"
+    ],
+    [
+     50,
+     "57a645b79bb95132"
+    ],
+    [
+     100,
+     "d85d20da8c73c89e"
+    ],
+    [
+     150,
+     "7b66c85d4b44a811"
+    ],
+    [
+     200,
+     "5641d95c242066a5"
+    ],
+    [
+     250,
+     "bbb8a9887f996ae2"
+    ],
+    [
+     300,
+     "f6502f7a050d7524"
+    ],
+    [
+     320,
+     "e7bf5954b696cdba"
+    ]
+   ]
+  },
+  "mista-300": {
+   "unidadesNoInicio": 300,
+   "unidadesNoFim": 279,
+   "passos": 300,
+   "msPorPasso": {
+    "mediana": 3.077,
+    "p95": 4.35,
+    "maximo": 7.721
+   },
+   "hashes": [
+    [
+     0,
+     "19a37a3852602486"
+    ],
+    [
+     50,
+     "575ec39ee8537f02"
+    ],
+    [
+     100,
+     "284494e6720e9a25"
+    ],
+    [
+     150,
+     "3dcb5d43783097df"
+    ],
+    [
+     200,
+     "17ed98496e7c8eb4"
+    ],
+    [
+     250,
+     "533286c3e2c41be5"
+    ],
+    [
+     300,
+     "e48d3ad648fcda00"
+    ],
+    [
+     320,
+     "bd101fad57e594fe"
+    ]
+   ]
+  },
+  "mista-1000": {
+   "unidadesNoInicio": 1000,
+   "unidadesNoFim": 915,
+   "passos": 300,
+   "msPorPasso": {
+    "mediana": 9.794,
+    "p95": 17.264,
+    "maximo": 43.68
+   },
+   "hashes": [
+    [
+     0,
+     "d3911e07cb81afd3"
+    ],
+    [
+     50,
+     "46e70532567de8d1"
+    ],
+    [
+     100,
+     "a5fc5ddeb4d26662"
+    ],
+    [
+     150,
+     "3527bb1208825b40"
+    ],
+    [
+     200,
+     "5d94b26d30e1c69b"
+    ],
+    [
+     250,
+     "322f13ca3ae5a402"
+    ],
+    [
+     300,
+     "388460704eff5377"
+    ],
+    [
+     320,
+     "1e06a46cee45c281"
+    ]
+   ]
+  },
+  "batalha-300x300": {
+   "unidadesNoInicio": 646,
+   "unidadesNoFim": 601,
+   "passos": 300,
+   "msPorPasso": {
+    "mediana": 11.642,
+    "p95": 22.045,
+    "maximo": 27.871
+   },
+   "hashes": [
+    [
+     0,
+     "879ad309f44d109c"
+    ],
+    [
+     50,
+     "5db7207fba576de8"
+    ],
+    [
+     100,
+     "5d9bb4dc6945d5c6"
+    ],
+    [
+     150,
+     "8b0382976ea2dd54"
+    ],
+    [
+     200,
+     "cf5aab4ecb5ea0bf"
+    ],
+    [
+     250,
+     "b2f42fd8eda499b7"
+    ],
+    [
+     300,
+     "e75fd8c496ab1353"
+    ],
+    [
+     320,
+     "5344872bf79dd4af"
+    ]
+   ]
+  }
+ }
+}

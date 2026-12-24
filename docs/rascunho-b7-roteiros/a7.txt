@@ -1,0 +1,43 @@
+
+ RUN  v5.0.1 C:/Users/della/AppData/Local/Temp/claude/s/918598257043/scratchpad/b6
+
+ ❯ tests/K-COMBATE-FASE-COM-MARCOS.test.ts (10 tests | 1 failed | 9 skipped) 8406ms
+   ❯ K-COMBATE-FASE-COM-MARCOS (10)
+     × aceite 7: toda fase de construir comeca com quem construa, e a primeira rua e a primeira obra ficam prontas 8403ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/K-COMBATE-FASE-COM-MARCOS.test.ts > K-COMBATE-FASE-COM-MARCOS > aceite 7: toda fase de construir comeca com quem construa, e a primeira rua e a primeira obra ficam prontas
+AssertionError: expected [ [ 'fase-06-areia', -1 ] ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   [
++     "fase-06-areia",
++     -1,
++   ],
++ ]
+
+ ❯ tests/K-COMBATE-FASE-COM-MARCOS.test.ts:229:61
+    227|     }
+    228|     gravarEvidencia('K-COMBATE-FASE-COM-MARCOS-obra', { feitas });
+    229|     expect(Object.entries(feitas).filter(([, t]) => t < 0)).toEqual([]…
+       |                                                             ^
+    230|   });
+    231|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 skipped (10)
+   Start at  03:45:17
+   Duration  12.03s (tests 71%, transform 25%, import 3%)
+
+  Transform  transforming modules took 2.96s · 25% of tracked time, re-done on every run
+             persist transforms across runs with fsModuleCache: true
+             learn more: https://vitest.dev/guide/improving-performance#caching-between-reruns
+

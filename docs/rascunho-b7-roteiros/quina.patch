@@ -1,0 +1,143 @@
+diff --git a/src/sim/colisao.ts b/src/sim/colisao.ts
+index e321147a..40332abe 100644
+--- a/src/sim/colisao.ts
++++ b/src/sim/colisao.ts
+@@ -13,7 +13,7 @@ import { custoDoPassoDaUnidade } from './carga';
+ import type { GameData } from './data/types';
+ import type { DadosDaFsm, GameState, Unidade } from './state';
+ import type { TileDeGrid } from './estradas';
+-import { passoAndavel } from './pathfinding';
++import { passoAndavel, passoNovoAndavel } from './pathfinding';
+ import type { ModoDeBusca } from './pathfinding';
+ import { classeDaUnidade } from './condicao';
+ import { caminhoAteOPosto, postoLivreDaObra } from './jobs';
+@@ -305,7 +305,7 @@ export function sistemaDaLargadaEmCiclo(state: GameState, dados: GameData): Game
+ function vizinhoLivre(state: GameState, o: Unidade, evitar: TileDeGrid | null, dados: GameData): TileDeGrid | undefined {
+   return VIZINHOS_8
+     .map((d) => ({ gx: o.gx + d.gx, gy: o.gy + d.gy }))
+-    .find((t) => (evitar === null || !mesmoTile(t, evitar)) && passoAndavel(state, o, t, 'livre', dados)
++    .find((t) => (evitar === null || !mesmoTile(t, evitar)) && passoNovoAndavel(state, o, t, 'livre', dados)
+       && civisNoTile(state, t, o.id, dados).length === 0 && !reservadoPorCiclo(state, o, t, dados));
+ }
+ 
+@@ -329,7 +329,7 @@ function lugarLivre(state: GameState, o: Unidade, evitar: TileDeGrid | null, dad
+       const t = { gx: aqui.gx + d.gx, gy: aqui.gy + d.gy };
+       if (Math.abs(t.gx - o.gx) > m || Math.abs(t.gy - o.gy) > m || visto.has(chave(t))) continue;
+       visto.add(chave(t));
+-      if (!passoAndavel(state, aqui, t, 'livre', dados)) continue;
++      if (!passoNovoAndavel(state, aqui, t, 'livre', dados)) continue;
+       if ((evitar === null || !mesmoTile(t, evitar)) && civisNoTile(state, t, o.id, dados).length === 0) return t;
+       fila.push(t);
+     }
+diff --git a/src/sim/pathfinding.ts b/src/sim/pathfinding.ts
+index 30fa4184..2d71e957 100644
+--- a/src/sim/pathfinding.ts
++++ b/src/sim/pathfinding.ts
+@@ -332,6 +332,23 @@ export function passoAndavel(
+   return footprintsDe(state, dados).caixas.some((c) => dentro(de, c) && dentro(proximo, c));
+ }
+ 
++/**
++ * K-MOVIMENTO-PASSO-SEM-CORTAR-QUINA — quem ESCOLHE um passo fora do A* (o desvio, o passo de lado, a investida, a troca de lugar) pergunta
++ * por aqui: o `passoAndavel` e, na diagonal, a mesma quina do A* (`quinaLivre`): arvore, agua, serra ou predio num dos dois lados fecha.
++ * Sem isto o desvio passava entre duas arvores e prendia o soldado onde a marcha nao o tirava. No KaM todo passo pergunta por
++ * `CanWalkDiagonally` (`src/units/actions/KM_UnitActionWalkTo.pas:587`, `:867`). Conferir um passo ja comecado continua com o
++ * `passoAndavel`: ninguem volta atras no meio dele.
++ */
++export function passoNovoAndavel(
++  state: Pick<GameState, 'predios' | 'estradas' | 'recursos'>, de: TileDeGrid, proximo: TileDeGrid,
++  modo: ModoDeBusca, dados: GameData = gameData,
++): boolean {
++  if (!passoAndavel(state, de, proximo, modo, dados)) return false;
++  if (de.gx === proximo.gx || de.gy === proximo.gy) return true;
++  return passoAndavel(state, de, { gx: proximo.gx, gy: de.gy }, 'livre', dados)
++    && passoAndavel(state, de, { gx: de.gx, gy: proximo.gy }, 'livre', dados);
++}
++
+ /** F-T1 — o tile e transponivel no MAPA? Fora da grade do mapa, nao. Indexado pela
+  *  largura DO MAPA, que nao e obrigatoriamente a de `mapaPadrao`: teste que
+  *  redeclara o tamanho do mundo (F17c) segue com o mapa carregado de 128. */
+diff --git a/src/sim/systems/carga.ts b/src/sim/systems/carga.ts
+index 9a076b48..8188b112 100644
+--- a/src/sim/systems/carga.ts
++++ b/src/sim/systems/carga.ts
+@@ -13,7 +13,7 @@ import type { Command } from '../commands';
+ import type { GameState, MotivoDeRecusaDeCarga, Unidade } from '../state';
+ import type { GameData } from '../data/types';
+ import { classeDaUnidade } from '../condicao';
+-import { passoAndavel } from '../pathfinding';
++import { passoNovoAndavel } from '../pathfinding';
+ import { nextInt } from '../rng';
+ import { direcaoDe, passoDaDirecao } from '../combate';
+ import { FSM_EM_CARGA, carregaNaInvestida, custoDoPassoDaUnidade } from '../carga';
+@@ -108,7 +108,7 @@ function passoEmCarga(state: GameState, antes: Unidade, dados: GameData): GameSt
+     if (restante <= 0) return comUnidade(state, fimDaCarga(u));
+     const [dx, dy] = passoDaDirecao(u.fsmData.cargaDirecao ?? direcaoDe(u));
+     const frente = { gx: u.gx + dx, gy: u.gy + dy };
+-    if (!passoAndavel(state, noTile(u), frente, 'livre', dados)) return comUnidade(state, fimDaCarga(u));
++    if (!passoNovoAndavel(state, noTile(u), frente, 'livre', dados)) return comUnidade(state, fimDaCarga(u));
+     if (militarOcupa(state, frente, u.id, dados)) {
+       return companheiroEmCarga(state, frente, u) ? state : comUnidade(state, fimDaCarga(u));
+     }
+diff --git a/src/sim/systems/marcha.ts b/src/sim/systems/marcha.ts
+index 84e16725..a991145b 100644
+--- a/src/sim/systems/marcha.ts
++++ b/src/sim/systems/marcha.ts
+@@ -14,7 +14,7 @@ import type { GameData } from '../data/types';
+ import type { TileDeGrid } from '../estradas';
+ import { componenteAPe } from '../alcance';
+ import { classeDaUnidade } from '../condicao';
+-import { buscarCaminho, passoAndavel, tileAndavel } from '../pathfinding';
++import { buscarCaminho, passoAndavel, passoNovoAndavel, tileAndavel } from '../pathfinding';
+ import { andar, chegou, comUnidade, militarOcupa, militarParadoEm, noTile, ocioso, semContorno, vagaEmparedadaPor } from '../units/movimento';
+ import { emCargaIncontrolavel } from '../carga';
+ import { primeiroNoTile } from '../indice-por-tile';
+@@ -491,7 +491,7 @@ export function dodgeDe(state: GameState, u: Unidade, dados: GameData): Unidade
+   for (const giro of [-1, 1]) {
+     const [dx, dy] = passoDaDirecao(direcao + giro);
+     const lado = { gx: u.gx + dx, gy: u.gy + dy };
+-    if (!passoAndavel(state, noTile(u), lado, 'livre', dados) || !passoAndavel(state, lado, proximo, 'livre', dados)) continue;
++    if (!passoNovoAndavel(state, noTile(u), lado, 'livre', dados) || !passoNovoAndavel(state, lado, proximo, 'livre', dados)) continue;
+     const troca = primeiroNoTile(state, lado.gx, lado.gy, (o) => {
+       if (o.id === u.id || o.fsm !== FSM_MARCHANDO || o.lado !== u.lado || classeDaUnidade(o.tipo, dados) !== 'militar') return false;
+       const dele = o.fsmData.caminho?.[0];
+diff --git a/src/sim/units/movimento.ts b/src/sim/units/movimento.ts
+index 7b1fdd44..2295c12a 100644
+--- a/src/sim/units/movimento.ts
++++ b/src/sim/units/movimento.ts
+@@ -10,7 +10,7 @@ import { custoDoPassoDaUnidade } from '../carga';
+ import type { DadosDaFsm, GameEvent, GameState, Predio, Unidade } from '../state';
+ import type { GameData } from '../data/types';
+ import type { TileDeGrid } from '../estradas';
+-import { passoAndavel } from '../pathfinding';
++import { passoNovoAndavel } from '../pathfinding';
+ import { classeDaUnidade } from '../condicao';
+ import { colisaoCivilLigada, largadaCivil, largou } from '../colisao';
+ import { abrirIndice, acompanharTroca, fecharIndice, primeiroNoTile, primeiroQueOcupa } from '../indice-por-tile';
+@@ -118,7 +118,7 @@ export function militarParadoEm(state: GameState, tile: TileDeGrid, quem: string
+  * C5 — o DESVIO do KaM ("Go around busy units", `AVOID_TIMEOUT`): uma busca em largura do
+  * tile atual ao destino que trata os tiles de militares como bloqueados, numa caixa que cobre
+  * os dois com `margemDoDesvioMilitar` tiles de folga (limite de busca). Vizinhanca 8 em ordem
+- * fixa, passo pelo `passoAndavel` do A*: deterministico. Devolve o caminho SEM o tile atual,
++ * fixa, passo pelo `passoNovoAndavel` (a quina do A* tambem): deterministico. Devolve o caminho SEM o tile atual,
+  * ou `null` se nao ha como contornar dentro da caixa.
+  */
+ function desvio(
+@@ -146,7 +146,7 @@ function desvio(
+     for (const d of VIZINHOS_8) {
+       const t = { gx: aqui.gx + d.gx, gy: aqui.gy + d.gy };
+       if (t.gx < x0 || t.gx > x1 || t.gy < y0 || t.gy > y1 || veio.has(chave(t)) || ocupado(t)) continue;
+-      if (!passoAndavel(state, aqui, t, 'livre', dados)) continue;
++      if (!passoNovoAndavel(state, aqui, t, 'livre', dados)) continue;
+       veio.set(chave(t), aqui);
+       fila.push(t);
+     }
+@@ -185,7 +185,7 @@ export function semContorno(state: GameState, u: Unidade, destino: TileDeGrid, d
+ function cercadoPorParados(state: GameState, tile: TileDeGrid, quem: string, dados: GameData): boolean {
+   for (const d of VIZINHOS_8) {
+     const t = { gx: tile.gx + d.gx, gy: tile.gy + d.gy };
+-    if (passoAndavel(state, t, tile, 'livre', dados) && militarParadoEm(state, t, quem, dados) === null) return false;
++    if (passoNovoAndavel(state, t, tile, 'livre', dados) && militarParadoEm(state, t, quem, dados) === null) return false;
+   }
+   return true;
+ }
