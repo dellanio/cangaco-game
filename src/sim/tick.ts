@@ -18,7 +18,7 @@ import { sistemaDaRegeneracao } from './systems/regeneracao';
 import { aplicarTrainSoldier } from './systems/quartel';
 import { sistemaDosAtaques } from './systems/ataque';
 import { aplicarOrdemDeBando, sistemaDosGrupos } from './systems/grupos';
-import { aplicarMoveUnits, sistemaDaMarcha } from './systems/marcha';
+import { aplicarMoveUnits, sistemaDaMarcha, sistemaDaRodaFechada } from './systems/marcha';
 import { aplicarStormAttack, sistemaDaCarga } from './systems/carga';
 import { aplicarFeedUnits } from './systems/alimentar';
 import { aplicarAttackUnit, sistemaDoCombate } from './systems/combate';
@@ -298,7 +298,8 @@ function passo(state: GameState, commands: readonly ComandoComLado[], dados: Gam
   const cerco = etapa(sistemaDoCerco)(torre.state, dados);
   events.push(...cerco.events);
   // I-COMBATE-FASE-ONDAS-E-OBJETIVOS: as ondas da fase e as contagens dos objetivos, depois do cerco
-  const missao = etapa(sistemaDaFase)(cerco.state, dados, tick);
+  // K-MOVIMENTO-RODA-FECHADA: depois de todos os que movem militar, a roda que se prendeu gira junta
+  const missao = etapa(sistemaDaFase)(etapa(sistemaDaRodaFechada)(state, cerco.state, dados), dados, tick);
   events.push(...missao.events);
   const saneado = sanearTarefas(missao.state, dados);
   // F20b: a fome ANTES das tres familias e depois do saneamento. Antes, porque o

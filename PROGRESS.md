@@ -3509,3 +3509,14 @@ com upstream em `origin/3d/claude-igreja`; portão de envio ligado neste reposit
   - **Verificado, sem tela:** três casos no teste novo (bolso, volta toda fechada, volta aberta), com os postos, a colisão e as invariantes conferidos em todo passo, no mundo normal e no deslocado. Os dois primeiros reprovavam antes. A bodega
     de Areia fica pronta no passo 625; antes, não ficava em 6.000.
   - **Salas:** o protocolo continua 3. A versão 3 (regra da quina) ainda não saiu desta máquina, e esta regra vai junto com ela.
+- **K-MOVIMENTO-RODA-FECHADA (três soldados não se prendem um no lugar do outro), 2026-12-24. Só simulação.** Achado nas partidas sem tela do B7: em Patos, três cabras do jogador ficaram do passo 7.057 até o prazo da fase em
+  "marchando", sem sair do lugar, e as ordens seguintes não os soltavam. A tropa ia e voltava esperando por eles, e a fase se perdia por prazo com 26 homens vivos.
+  - **Causa, conferida passo a passo:** os três iam lutar em fila. O alvo morreu no passo 7.047 com o da frente no meio de um passo; ele largou o passo e voltou à célula que o segundo já vinha ocupar. A ordem seguinte o mandou para a célula
+    do terceiro. Fechou-se uma roda, cada um no fim do passo para o lugar do outro. `saiAndandoLivre` trata quem está saindo como caminho livre e não conta a espera, então ninguém desviava; e a ordem nova manda terminar o passo antes.
+    A troca mútua do BUG-T (tropa travada) só resolve dois. A regra da quina não tem parte nisso.
+  - **Conserto:** depois de todos os sistemas que movem militar, quem devia ter entrado neste passo e ficou segurado numa roda do mesmo lado entra junto com os outros. Quem ainda anda dentro da roda anda o passo inteiro antes, então ninguém
+    ganha tempo. É a mesma ideia da largada em ciclo dos civis (I-MOVIMENTO-FILA-DE-CIVIS). No KaM a célula é reservada no começo do passo (`src/terrain/KM_Terrain.pas:4266-4279`), e essa roda não se forma.
+  - **Verificado, sem tela:** cinco casos em `tests/K-MOVIMENTO-RODA-FECHADA.test.ts` (roda de três e de quatro, quem vai lutar e quem vai atacar prédio, a roda nascida em jogo, quem ainda anda, fila e inimigo no meio), sem dois militares na
+    mesma célula em passo nenhum. Antes do conserto, os quatro primeiros reprovavam pelo motivo descrito. Na partida de Patos os três se soltam no passo 7.058, e a fase passa de derrota por prazo a vitória no 11.239.
+  - **Fica como está, anotado:** quem perde o alvo no meio de um passo ainda volta ao centro da célula de onde saiu. É assim desde antes, aparece como um recuo de menos de uma célula, e mudar isso mexeria em toda luta gravada.
+  - **Salas:** o protocolo continua 3, pelo mesmo motivo do posto do obreiro: a versão 3 ainda não saiu desta máquina.
