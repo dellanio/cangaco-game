@@ -1,0 +1,30 @@
+{
+  "_doc": "K-ENTREGA-FALHAS-HERDADAS: a causa de cada falha que ja existia na base (docs/propostas/evidencias/base-b0/testes.json) e o commit que a corrigiu. Cada linha da base cai em UM grupo; `prefixo` e o comeco do nome na lista da base.",
+  "grupos": [
+    {
+      "id": "mundo-deslocado", "suite": "verify", "conserto": "6bd4ab41", "regra": "c1091aac",
+      "causa": "A especie e a seca de cada arvore saiam de um sorteio pela coordenada absoluta do tile. A suite deslocada move o mapa 32 celulas e sorteava outra mata, com outras arvores cortaveis: vila, lenhador, serra e saves de prova mudavam junto. O sorteio passou a contar de uma origem declarada no dado, e o mundo deslocado leva a origem com ele.",
+      "prefixos": [""]
+    },
+    {
+      "id": "refeicao-garantida", "suite": "testLongo", "conserto": "1b49c96c",
+      "causa": "O teste comparava as refeicoes com um numero fixo de outra vila. Tres regras novas de proposito mudaram o passo em que a vila fica pronta (488d56e5, b0b63691, e6074638). O teste passou a correr a vila com e sem a garantia e a tirar o minimo dos limiares do dado.",
+      "prefixos": ["tests/BUG-Y-refeicao-garantida.longo.test.ts"]
+    },
+    {
+      "id": "oferta-demanda-deslocada", "suite": "testLongo", "conserto": "6bd4ab41", "regra": "c1091aac",
+      "causa": "Mesma causa do grupo mundo-deslocado: so falhava na suite longa deslocada, onde a mata sorteada era outra.",
+      "prefixos": ["tests/D-TRANSPORTE-03-T2-oferta-demanda.longo.test.ts"]
+    },
+    {
+      "id": "volta-da-partida-em-rede", "suite": "shotTodos", "conserto": "e5119d7c",
+      "causa": "Sem placa de video e com a outra partida desenhando ao lado, a pagina recarregada fica pronta entre 23 e 29 s, rente aos 30 s da espera. O servidor manda o retomar em cerca de 1 s. A espera, que so existe para o caso de travar, passou a 90 s; as conferencias sao as mesmas.",
+      "prefixos": ["J-SAVE-VOLTAR-PARA-A-PARTIDA"]
+    },
+    {
+      "id": "roteiro-que-nao-acompanhou", "suite": "shotTodos", "conserto": "e5119d7c",
+      "causa": "O roteiro lia uma tela que ja tinha mudado de proposito: as cinco causas estao no aceite de K-ENTREGA-ROTEIROS-HERDADOS, no BUILD_PLAN.md. O conserto e so do roteiro; nenhuma conferencia saiu.",
+      "prefixos": [""]
+    }
+  ]
+}

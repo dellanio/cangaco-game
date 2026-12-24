@@ -22,7 +22,7 @@ export const placaCerta = (pedida, lida) => NOME_DA_PLACA[pedida]?.test(lida) ==
 
 /** Na nuvem (`CLAUDE.md` §13) nao ha Direct3D nem placa: o Chromium que ja esta la desenha por programa, e a placa lida diz isso. Prova de
  *  comportamento e foto valem; medida de placa nao, porque `placaCerta` recusa. */
-const NUVEM = process.env.CANGACO_CHROMIUM === undefined ? null : { executablePath: process.env.CANGACO_CHROMIUM, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] };
+export const NUVEM = process.env.CANGACO_CHROMIUM === undefined ? null : { executablePath: process.env.CANGACO_CHROMIUM, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] };
 
 /** `raiz` e a arvore cujo build se quer servir (outra copia do projeto, para medir o antes). `pontos`: quantos pontos o jogo desenha por ponto da
  *  pagina. Menos de 1 so serve a robo em maquina sem placa: a janela, a moldura e os cliques sao os mesmos, e a foto sai inteira (`fotoInteira`). */

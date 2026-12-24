@@ -1,5 +1,6 @@
 // As duas colunas de textura do sertao (tools/sertao/texturas.py) viram duas texturas em camadas. Uma so ligacao de
 // textura serve a predios, chao, plantas e gente, e por isso um lote inteiro sai numa chamada.
+import { buscarArte } from './buscar';
 import { DataArrayTexture, DataTexture, LinearFilter, LinearMipmapLinearFilter, NoColorSpace, RepeatWrapping, RGBAFormat, SRGBColorSpace, UnsignedByteType } from 'three';
 
 const LADO = 512;
@@ -12,8 +13,7 @@ export const camadaDe = (nome: NomeDaCamada): number => CAMADAS.indexOf(nome);
 export interface Texturas { readonly cor: DataArrayTexture; readonly relevo: DataArrayTexture; readonly ruido: DataTexture; descartar(): void }
 
 async function coluna(url: string): Promise<Uint8Array<ArrayBuffer>> {
-  const resposta = await fetch(url);
-  if (!resposta.ok) throw new Error(`textura ${url}: ${resposta.status}`);
+  const resposta = await buscarArte(url, 'textura');
   const foto = await createImageBitmap(await resposta.blob(), { colorSpaceConversion: 'none', premultiplyAlpha: 'none' });
   if (foto.width !== LADO || foto.height !== LADO * CAMADAS.length) {
     throw new Error(`textura ${url}: ${foto.width}x${foto.height}, esperava ${LADO}x${LADO * CAMADAS.length}`);

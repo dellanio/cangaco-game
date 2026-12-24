@@ -2,7 +2,7 @@
 import { readdirSync } from 'node:fs';
 import path from 'node:path';
 import { Scene } from 'three';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import manifesto from '../../public/sertao-novo/manifesto.json';
 import { nascer } from '../../src/three/sertao/gente/corpo';
 import { FamiliaDeGente } from '../../src/three/sertao/gente/familia-de-gente';
@@ -70,5 +70,20 @@ describe('K-ARTE-MANIFESTO-DA-ENTREGA', () => {
     expect(() => lerGlb(new ArrayBuffer(8), 'predios/mill')).toThrow(/predios\/mill/);
     const torto = inteiro.slice(); torto[0] = 0;
     expect(() => lerGlb(torto.buffer, bom!.id)).toThrow(new RegExp(bom!.id));
+  });
+
+  it('arquivo que nao chega diz o nome da peca, na rede caida e no 404', async () => {
+    const { carregarModelo } = await import('../../src/three/sertao/materia/glb');
+    const { carregarPoses } = await import('../../src/three/sertao/gente/poses');
+    const { carregarTexturas } = await import('../../src/three/sertao/materia/texturas');
+    const pedidos = [['predios/mill', () => carregarModelo('/predios/mill.glb', 'predios/mill')], ['montado', () => carregarPoses('/gente/montado.poses', 'montado')], ['/texturas/', () => carregarTexturas('/texturas/', 4)]] as const;
+    try {
+      for (const [nome, pedir] of pedidos) {
+        vi.stubGlobal('fetch', () => Promise.reject(new TypeError('Failed to fetch')));
+        await expect(pedir(), `${nome}, rede caida`).rejects.toThrow(nome);
+        vi.stubGlobal('fetch', () => Promise.resolve({ ok: false, status: 404 }));
+        await expect(pedir(), `${nome}, 404`).rejects.toThrow(nome);
+      }
+    } finally { vi.unstubAllGlobals(); }
   });
 });

@@ -1,5 +1,6 @@
 // Os clipes da gente e do cavalo, calculados em `tools/sertao/blender/poses.py`: uma textura com uma linha por quadro e tres
 // texels por osso. Quem anima e a placa; a CPU so diz de que quadro a que quadro ir em cada passo da simulacao.
+import { buscarArte } from '../materia/buscar';
 import { DataTexture, HalfFloatType, NearestFilter, RGBAFormat } from 'three';
 
 export interface Clipe {
@@ -53,7 +54,5 @@ export function juntarPoses(pe: Poses, montado: Poses): { readonly pe: Poses; re
 }
 
 export async function carregarPoses(url: string, nome: string): Promise<Poses> {
-  const r = await fetch(url);
-  if (!r.ok) throw new Error(`poses ${nome}: ${r.status} em ${url}`);
-  return lerPoses(await r.arrayBuffer(), nome);
+  return lerPoses(await (await buscarArte(url, `poses ${nome}`)).arrayBuffer(), nome);
 }

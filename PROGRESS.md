@@ -3585,3 +3585,8 @@ com upstream em `origin/3d/claude-igreja`; portão de envio ligado neste reposit
 - **K-ARTE-EFEITOS-NO-LIMITE (cheio, o que informa fica) e K-ARTE-MANIFESTO-DA-ENTREGA (do id à malha que se desenha), na nuvem.** O golpe tem 1.024 dos 4.096 lugares do anel de partículas: nem a fumaça de trinta casas apaga a lasca de quem apanhou. **Verificado, sem tela:**
   sete casos, e `node tools/sertao/manifesto.mjs --conferir` com código 0. Cada modelo, em cada nível, sai para o desenho com os triângulos que o manifesto declara, com as peças e plantas novas do B7 na conta. **Falta:** a cena com e sem enfeites nos dois perfis
   (aceite 3 dos efeitos), que pede o perfil alto numa placa.
+- **K-ENTREGA-PAGINAS-ANTIGAS (`/` e `/three.html` como estavam) e a HUD sem imagem antiga, na nuvem.** `tools/sertao/paginas.mjs` serve os três builds e joga neles o mesmo roteiro de mouse.
+  - **Verificado:** as três páginas dão o mesmo mapa, os mesmos comandos e o mesmo hash em cada um dos 300 passos da vila e dos 200 da tropa. `sertao.html`, com todos os painéis abertos, faz 254 pedidos e nenhum à arte antiga, nem pelo CSS.
+  - **Defeito do jogo, corrigido:** com um arquivo que não chega, a página parava com "Failed to fetch", sem dizer qual. Agora diz a peça (`src/three/sertao/materia/buscar.ts`), e o teste cobre a rede caída e o 404 em modelo, pose e textura.
+  - **Aberto, depende do computador do operador:** `/three.html` pede `public/textures/rock/granite-albedo.webp`, `granite-normal-opengl.webp` e `granite-roughness.webp`, que nunca entraram no git (`src/three/layers/rock-material.ts:15`). Num clone limpo são 404, e por
+    isso `b8-paginas-antigas` reprova aqui. É preciso versionar os três arquivos, com a licença, a partir da cópia que está lá.

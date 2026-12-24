@@ -1,5 +1,6 @@
 // Le os GLB que `tools/sertao/blender/malha.py` grava: um no por nivel de detalhe, atributos em blocos proprios, sem
 // extensao alem da quantizacao. Qualquer outra coisa e erro com nome, nunca caixa no lugar da peca.
+import { buscarArte } from './buscar';
 import { BufferAttribute, BufferGeometry } from 'three';
 
 export interface Ancora { readonly x: number; readonly y: number; readonly z: number }
@@ -70,7 +71,5 @@ export function lerGlb(dados: ArrayBuffer, nome: string): Modelo {
 }
 
 export async function carregarModelo(url: string, nome: string): Promise<Modelo> {
-  const r = await fetch(url);
-  if (!r.ok) throw new Error(`modelo ${nome}: ${r.status} em ${url}`);
-  return lerGlb(await r.arrayBuffer(), nome);
+  return lerGlb(await (await buscarArte(url, `modelo ${nome}`)).arrayBuffer(), nome);
 }
