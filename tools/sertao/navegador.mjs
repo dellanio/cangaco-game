@@ -20,12 +20,16 @@ const NOME_DA_PLACA = { rtx: /NVIDIA.*RTX/i, radeon: /AMD.*Radeon/i };
 /** Medida so vale na placa pedida: preferencia ignorada, placa desconhecida ou desenho por programa reprovam. */
 export const placaCerta = (pedida, lida) => NOME_DA_PLACA[pedida]?.test(lida) === true;
 
+/** Na nuvem (`CLAUDE.md` §13) nao ha Direct3D nem placa: o Chromium que ja esta la desenha por programa, e a placa lida diz isso. Prova de
+ *  comportamento e foto valem; medida de placa nao, porque `placaCerta` recusa. */
+const NUVEM = process.env.CANGACO_CHROMIUM === undefined ? null : { executablePath: process.env.CANGACO_CHROMIUM, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] };
+
 /** `raiz` e a arvore cujo build se quer servir (outra copia do projeto, para medir o antes). */
 export async function abrirJogo({ pagina = 'sertao.html', placa = 'rtx', largura = 1920, altura = 1080, raiz = RAIZ, semLimite = false } = {}) {
   const p = PAGINAS[pagina];
   if (!existsSync(path.join(raiz, p.saida, pagina))) throw new Error(`navegador: falta ${p.saida}/${pagina}; rode o build antes`);
   const servidor = await preview({ root: raiz, configFile: path.join(raiz, p.config), logLevel: 'error', preview: { port: p.porta, strictPort: true, open: false } });
-  const navegador = await chromium.launch({ ...PROGRAMA[placa], args: ['--enable-gpu', '--use-angle=d3d11', '--ignore-gpu-blocklist', ...PLACA[placa], ...(semLimite ? ['--disable-frame-rate-limit', '--disable-gpu-vsync'] : [])] });
+  const navegador = await chromium.launch(NUVEM ?? { ...PROGRAMA[placa], args: ['--enable-gpu', '--use-angle=d3d11', '--ignore-gpu-blocklist', ...PLACA[placa], ...(semLimite ? ['--disable-frame-rate-limit', '--disable-gpu-vsync'] : [])] });
   const erros = [];
   return {
     navegador, erros, versao: navegador.version(),

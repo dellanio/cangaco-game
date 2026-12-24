@@ -13,6 +13,8 @@ export interface Ambiente {
   readonly uVento: IUniform<Vector2>;
   /** 0 na seca, 1 no inverno: o verde do capim e da copa. */
   readonly uVerde: IUniform<number>;
+  /** Quanto o lugar e verde por natureza: 0 na caatinga, 1 no brejo. Fixo na fase. */
+  readonly uVico: IUniform<number>;
   /** 0 seco, 1 encharcado: escurece e lustra o chao. */
   readonly uMolhado: IUniform<number>;
   /** 0 sem chuva, 1 pancada forte. */
@@ -27,7 +29,7 @@ export function criarAmbiente(t: Texturas, largura: number, altura: number): Amb
     uCor: { value: t.cor }, uRelevo: { value: t.relevo }, uRuido: { value: t.ruido },
     uAlturas: { value: null }, uNevoa: { value: null }, uMapa: { value: new Vector2(largura, altura) },
     uTempo: { value: 0 }, uTela: { value: 0 }, uVento: { value: new Vector2(0.82, 0.35) },
-    uVerde: { value: 0.6 }, uMolhado: { value: 0 }, uChuva: { value: 0 }, uCorDaNevoa: { value: new Color('#2a221b') }, uPx: { value: 44 },
+    uVerde: { value: 0.6 }, uVico: { value: 0 }, uMolhado: { value: 0 }, uChuva: { value: 0 }, uCorDaNevoa: { value: new Color('#2a221b') }, uPx: { value: 44 },
   };
 }
 
@@ -36,7 +38,7 @@ export const GLSL_AMBIENTE = /* glsl */`
 precision highp sampler2DArray;
 uniform sampler2DArray uCor; uniform sampler2DArray uRelevo; uniform sampler2D uRuido;
 uniform sampler2D uAlturas; uniform sampler2D uNevoa; uniform vec2 uMapa;
-uniform float uTempo; uniform float uTela; uniform vec2 uVento; uniform float uVerde; uniform float uMolhado; uniform float uChuva; uniform vec3 uCorDaNevoa; uniform float uPx;
+uniform float uTempo; uniform float uTela; uniform vec2 uVento; uniform float uVerde; uniform float uVico; uniform float uMolhado; uniform float uChuva; uniform vec3 uCorDaNevoa; uniform float uPx;
 varying vec3 vMundo;
 // duas amostras por celula, com a amostra NO canto da celula
 vec2 chaoEAgua(vec2 p) { return texture2D(uAlturas, (p * 2.0 + 0.5) / (uMapa * 2.0 + 1.0)).rg; }
@@ -65,5 +67,11 @@ vec3 comNevoa(vec3 cor) {
   float cinza = dot(cor, vec3(0.2126, 0.7152, 0.0722));
   vec3 lembranca = mix(vec3(cinza), cor, 0.45) * vec3(0.50, 0.47, 0.44);
   return mix(uCorDaNevoa * (0.85 + grao * 0.35), mix(lembranca, cor, visto), sabido);
+}
+/** O mapa acaba no mesmo papel escuro, e nao num corte reto. So o chao e a agua desbotam: gente, casa e marca na ultima celula ficam inteiras. */
+vec3 naBeira(vec3 cor) {
+  vec2 d = min(vMundo.xz, uMapa - vMundo.xz);
+  float grao = texture2D(uRuido, vMundo.xz * 0.11).g - 0.5;
+  return mix(uCorDaNevoa * (0.85 + grao * 0.35), cor, smoothstep(0.0, 1.0, min(d.x, d.y) * (1.5 + grao * 1.8)));
 }
 `;

@@ -5,7 +5,7 @@ import type { Scene } from 'three';
 import { GLSL_AMBIENTE } from '../materia/ambiente';
 import type { Ambiente } from '../materia/ambiente';
 import { Lote } from '../materia/lote';
-import { daCelula } from '../mundo/vegetacao';
+import { daCelula } from '../nucleo/sorteio';
 import type { Vista } from '../visao/camera';
 import { retanguloVisto } from '../visao/camera';
 

@@ -35,7 +35,7 @@ const { descoberto: _nevoa, ...cena } = andar(criarRecorte(1), 60);
 const familias = (): { readonly nome: string; readonly modelos: readonly Modelo[] }[] => {
   const a = acervoDoDisco();
   return [
-    { nome: 'plantas', modelos: [...a.plantas.values()] }, { nome: 'casas', modelos: [...a.predios.values(), ...a.mercadorias.values()] },
+    { nome: 'plantas', modelos: [...a.plantas.values()] }, { nome: 'casas', modelos: [...a.predios.values(), ...a.mercadorias.values(), ...a.cenario.values()] },
     { nome: 'gente', modelos: [...a.gente.values()] }, { nome: 'cargas', modelos: [...a.mercadorias.values()] },
   ];
 };

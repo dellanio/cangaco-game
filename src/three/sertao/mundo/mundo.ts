@@ -33,17 +33,23 @@ import { criarAgua } from './agua';
 import { criarAlturas } from './alturas';
 import type { Alturas } from './alturas';
 import { criarContato } from './contato';
+import { criarCenario, portaoDoMapa } from './cenario';
+import type { Cenario } from './cenario';
 import { criarLuz } from './luz';
 import { criarNevoa } from './nevoa';
+import { criarPaisagem } from './paisagem';
 import { criarSolo } from './solo';
 import { criarTerreno } from './terreno';
 import { criarVegetacao } from './vegetacao';
+import type { Vegetacao } from './vegetacao';
 
 export interface Mundo extends Camada {
   readonly ambiente: Ambiente;
   readonly alturas: Alturas;
   readonly predios: CamadaDePredios;
   readonly estoque: Estoque;
+  readonly cenario: Cenario;
+  readonly vegetacao: Vegetacao;
   readonly gente: CamadaDeGente;
   readonly sinais: Sinais;
   readonly planos: Planos;
@@ -73,13 +79,19 @@ export function criarMundo(cena: Scene, acervo: Acervo): Mundo {
   const agua = criarAgua(cena, ambiente, alturas);
   const fracao: IUniform<number> = { value: 1 };
   const contato = criarContato(cena, ambiente, fracao);
-  const vegetacao = criarVegetacao(cena, ambiente, acervo, alturas, solo, contato.plantas, codigos, codigoDe);
+  const paisagem = criarPaisagem(gameData.mapa.id, (x, z) => x >= 0 && z >= 0 && x < largura && z < altura && codigos[z * largura + x] === codigoDe('rocha'));
+  const portao = paisagem.temPortao ? portaoDoMapa() : null;
+  solo.trilhas(paisagem.trilhas);
+  ambiente.uVico.value = paisagem.vico;
+  const vegetacao = criarVegetacao(cena, ambiente, acervo, alturas, solo, contato.plantas, codigos, codigoDe, paisagem, portao?.chaves ?? new Set());
   const casas = new FamiliaDePecas(cena, ambiente, [
     ...[...acervo.predios].map(([nome, modelo]) => ({ nome, modelo, sombra: true })),
     ...[...acervo.mercadorias].map(([nome, modelo]) => ({ nome, modelo, sombra: false })),
+    ...[...acervo.cenario].map(([nome, modelo]) => ({ nome, modelo, sombra: true })),
   ], 'casas');
   const predios = criarCamadaDePredios(casas, acervo, alturas);
   const estoque = criarEstoque(casas, acervo, alturas);
+  const cenario = criarCenario(casas, acervo, alturas, paisagem, portao);
   const gente = criarCamadaDeGente(cena, ambiente, acervo, fracao);
   const sinais = criarSinais(cena, ambiente, fracao, predios, gente);
   const planos = criarPlanos(cena, ambiente, fracao);
@@ -96,7 +108,7 @@ export function criarMundo(cena: Scene, acervo: Acervo): Mundo {
   /** O chao mudou nestas celulas: o canteiro de cada uma nasce de novo. */
   const revolver = (celulas: ReadonlySet<string>): void => { for (const c of celulas) { const [x, z] = c.split(',').map(Number) as [number, number]; vegetacao.refazer(x, z); } };
   return {
-    ambiente, alturas, predios, estoque, gente, sinais, planos, placas, efeitos, projeteis,
+    ambiente, alturas, predios, estoque, cenario, vegetacao, gente, sinais, planos, placas, efeitos, projeteis,
     enfeitar(e) { passaros.ligar(e.passaros); efeitos.poeiraDePasso = e.poeiraDePasso; vegetacao.ralear(e.capim); luz.sombra(true, e.sombra); },
     fixarClima(p) { clima = p; },
     chaoPintado: () => [solo.textura, alturas.textura],
@@ -120,13 +132,15 @@ export function criarMundo(cena: Scene, acervo: Acervo): Mundo {
       const mexidos = alturas.aplainar([...predios.prontos, ...predios.obras, ...predios.plantas]);
       for (const l of [...cavados, ...mexidos]) for (let z = l.z0 - 1; z <= l.z1; z += 1) for (let x = l.x0 - 1; x <= l.x1; x += 1) vegetacao.refazer(x, z);
       estoque.sincronizar(agora, predios.naTela, mexidos.length > 0);
+      cenario.sincronizar(agora, visao, [...predios.prontos, ...predios.obras, ...predios.plantas]);
     },
     desenhar(q) {
       const alvo = clima ?? peso;
       ambiente.uTela.value = q.agoraMs / 1000;
       ambiente.uPx.value = q.vista.pxPorCelula;
       ambiente.uTempo.value += q.deltaDoJogoMs / 1000;
-      ambiente.uVerde.value = 0.12 + 0.88 * alvo;
+      // o brejo guarda agua: na estiagem ele amarela, mas nao vira palha
+      ambiente.uVerde.value = Math.max(0.12 + 0.88 * alvo, 0.72 * paisagem.vico);
       const fixo = clima !== null && clima > 0.9 ? 1 : 0;
       ambiente.uChuva.value = clima === null ? chove : fixo;
       ambiente.uMolhado.value = clima === null ? molhado : 0.75 * fixo;
@@ -138,6 +152,7 @@ export function criarMundo(cena: Scene, acervo: Acervo): Mundo {
       vegetacao.enquadrar(q.vista);
       predios.desenhar(q);
       estoque.desenhar(q.vista.pxPorCelula);
+      cenario.desenhar(q.vista, q.deltaMs);
       casas.enviar();
       fracao.value = q.fracao;
       gente.desenhar(q);
@@ -150,7 +165,7 @@ export function criarMundo(cena: Scene, acervo: Acervo): Mundo {
       chuva.enquadrar(q.vista);
     },
     // o relogio do jogo volta ao zero com a partida: a particula conta a idade por ele
-    reiniciar() { ambiente.uTempo.value = 0; nevoa.reiniciar(); vegetacao.reiniciar(); predios.reiniciar(); estoque.reiniciar(); gente.reiniciar(); sinais.reiniciar(); planos.reiniciar(); placas.reiniciar(); efeitos.reiniciar(); projeteis.reiniciar(); ruas = null; },
-    descartar() { for (const x of [luz, terreno, agua, vegetacao, predios, estoque, casas, gente, contato, sinais, planos, placas, efeitos, projeteis, passaros, chuva, solo, alturas, nevoa]) x.descartar(); },
+    reiniciar() { ambiente.uTempo.value = 0; nevoa.reiniciar(); vegetacao.reiniciar(); predios.reiniciar(); estoque.reiniciar(); cenario.reiniciar(); gente.reiniciar(); sinais.reiniciar(); planos.reiniciar(); placas.reiniciar(); efeitos.reiniciar(); projeteis.reiniciar(); ruas = null; },
+    descartar() { for (const x of [luz, terreno, agua, vegetacao, predios, estoque, cenario, casas, gente, contato, sinais, planos, placas, efeitos, projeteis, passaros, chuva, solo, alturas, nevoa]) x.descartar(); },
   };
 }

@@ -217,6 +217,108 @@ def macambira(m):
                 m.face([meio + l * 0.8, meio - l * 0.8, ponta], 'liso', tom=roxo, normais=[(d * 0.5 + Vector((0, 0, 1))).normalized()] * 3)
 
 
+def palma(m, topo, n, comprido, cai, largo, verde, dobras):
+    """Coroa de folhas de palmeira: cada folha sai do topo, arqueia e cai, dobrada na nervura."""
+    topo = Vector(topo)
+    for i in range(n):
+        a = 2.39996 * i + m.acaso(-0.15, 0.15)
+        d = Vector((math.cos(a), math.sin(a), 0))
+        l = Vector((-d.y, d.x, 0))
+        sobe = m.acaso(0.10, 0.75) if i % 2 else m.acaso(-0.25, 0.35)
+        c = comprido * m.acaso(0.86, 1.1)
+        t = tuple(k * m.acaso(0.86, 1.16) for k in linear(verde))
+        def ponto(s): return topo + d * c * s * (1 - 0.18 * s) + Vector((0, 0, c * (sobe * s - cai * s * s)))
+        for j in range(dobras):
+            s0, s1 = j / dobras, (j + 1) / dobras
+            p0, p1 = ponto(s0), ponto(s1)
+            w0, w1 = largo * math.sin(math.pi * (0.12 + 0.80 * s0)), largo * math.sin(math.pi * (0.12 + 0.80 * s1))
+            for sinal in (-1, 1):
+                b = [p0, p0 + l * w0 * sinal - Vector((0, 0, w0 * 0.55)), p1 + l * w1 * sinal - Vector((0, 0, w1 * 0.55)), p1]
+                if sinal > 0: b = b[::-1]
+                luz = (Vector((0, 0, 1)) + l * sinal * 0.45 + d * 0.3 * s1).normalized()
+                k = 0.78 + 0.3 * s1
+                m.face(b, 'liso', tom=tuple(x * k for x in t), normais=[luz] * 4)
+                if m.nivel == 0: m.face(b[::-1], 'liso', tom=tuple(x * 0.55 for x in t), normais=[luz * 0.4 + Vector((0, 0, -0.6))] * 4)
+
+
+def leque(m, c, d, longe, r, dedos, abre, cor, avesso):
+    """A folha da carnauba: o talo sai do topo e a mao se abre em dedos soltos, com o recorte ate perto da palma."""
+    d = d.normalized()
+    n = Vector((m.acaso(-0.35, 0.35), m.acaso(-0.35, 0.35), 1.0)); n = n - d * n.dot(d)
+    n = n.normalized() if n.length > 0.05 else d.orthogonal().normalized()
+    l = n.cross(d)
+    palma_da_mao = c + d * longe
+    if m.nivel == 0: m.vara(c, palma_da_mao, 0.011, 0.008, 'liso', lados=3, tom=linear('#6f7a4c'), pontas=False)
+    for k in range(dedos):
+        a = abre * (2 * k / (dedos - 1) - 1)
+        meio = abre / (dedos - 1) * 0.72
+        def ponta(ang, q): return palma_da_mao + (d * math.cos(ang) + l * math.sin(ang)) * q
+        comprido = r * (1.0 - 0.22 * abs(a) / abre)
+        bico = ponta(a, comprido) - n * comprido * 0.22
+        q = [palma_da_mao, ponta(a - meio, comprido * 0.62), bico, ponta(a + meio, comprido * 0.62)]
+        luz = (n + d * 0.35 + Vector((0, 0, 0.25))).normalized()
+        t = tuple(x * (0.92 if k % 2 else 1.10) for x in cor)
+        # dois panos: o dedo dobra na nervura
+        m.face([q[0], q[1], q[2]], 'liso', tom=t, normais=[luz] * 3)
+        m.face([q[0], q[2], q[3]], 'liso', tom=tuple(x * 0.86 for x in t), normais=[luz] * 3)
+        if avesso: m.face([q[0], q[3], q[1]], 'liso', tom=tuple(x * 0.5 for x in t), normais=[(luz * 0.3 - n).normalized()] * 3)
+
+
+@planta('carnauba')
+def carnauba(m):
+    """Carnauba: fuste reto e fino, com a saia de talo velho no meio e a coroa em bola, de leques recortados e azulados de cera."""
+    with m.fase('objeto'), movel(m):
+        m.vara((0, 0, 0), (0.03, 0.02, 1.62), 0.062, 0.045, 'tronco', lados=(6, 4, 3)[m.nivel], tom=(1.2,) * 3, pontas=False)
+        if m.nivel == 0:
+            for z in (0.26, 0.52, 0.78): m.torno((0.01, 0.0, z), [(0.058, 0), (0.084, 0.05), (0.056, 0.09)], 'tronco', lados=5, tom=(0.95,) * 3)
+        c = Vector((0.03, 0.02, 1.64))
+        quantas, dedos = ((18, 7), (11, 6), (5, 3))[m.nivel]
+        for i in range(quantas):
+            z = 0.96 - 1.42 * (i + 0.5) / quantas
+            a = 2.39996 * i + m.acaso(-0.2, 0.2); s = math.sqrt(1 - z * z)
+            d = Vector((s * math.cos(a), s * math.sin(a), z))
+            claro = 0.58 + 0.42 * (z + 0.46) / 1.42
+            cor = tuple(k * claro * m.acaso(0.90, 1.12) for k in linear('#8fa886' if z > -0.1 else '#a39a68'))
+            leque(m, c, d, 0.16, m.acaso(0.40, 0.48) * (1.0, 1.05, 1.2)[m.nivel], dedos, 1.25, cor, m.nivel == 0 and z > 0.1)
+
+
+@planta('coqueiro')
+def coqueiro(m):
+    """Coqueiro de praia: tronco torto do vento, coroa larga de folha comprida que cai, e o cacho no meio."""
+    with m.fase('objeto'), movel(m):
+        pts = [Vector((0, 0, 0)), Vector((0.10, 0.03, 0.5)), Vector((0.24, 0.05, 1.0)), Vector((0.34, 0.05, 1.5))]
+        if m.nivel == 2: pts = [pts[0], pts[-1]]
+        for i in range(len(pts) - 1):
+            m.vara(pts[i], pts[i + 1], 0.07 - 0.010 * i, 0.06 - 0.010 * i, 'tronco', lados=(6, 5, 3)[m.nivel], tom=(1.25 - 0.07 * i,) * 3, pontas=False)
+        palma(m, pts[-1], (11, 8, 4)[m.nivel], 0.78, 0.72, (0.11, 0.12, 0.17)[m.nivel], '#7f9a4e', (5, 3, 2)[m.nivel])
+        if m.nivel == 0:
+            for a in (0.4, 1.9, 3.3, 4.8): m.torno(pts[-1] + Vector((0.08 * math.cos(a), 0.08 * math.sin(a), -0.12)), [(0.0, 0.0), (0.045, 0.04), (0.0, 0.09)], 'liso', lados=5, tom=linear('#8b7a3f'))
+
+
+@planta('bananeira')
+def bananeira(m):
+    """Touceira de bananeira: tres pes grossos e verdes, folha larga rasgada e o cacho pendurado."""
+    with m.fase('objeto'), movel(m):
+        for x, y, h in ((0.0, 0.04, 0.72), (0.24, -0.14, 0.54), (-0.22, -0.10, 0.46))[:3 if m.nivel < 2 else 1]:
+            m.vara((x, y, 0), (x, y, h), 0.055, 0.035, 'liso', lados=(6, 4, 3)[m.nivel], tom=tuple(k * m.acaso(0.9, 1.1) for k in linear('#8c9a58')), pontas=False)
+            palma(m, (x, y, h), (6, 4, 5)[m.nivel], 0.56, 0.62, (0.13, 0.14, 0.18)[m.nivel], '#74984a', (3, 2, 1)[m.nivel])
+        if m.nivel == 0: m.torno((0.12, -0.08, 0.44), [(0.0, 0.0), (0.05, 0.04), (0.06, 0.14), (0.0, 0.2)], 'liso', lados=6, tom=linear('#b7b04a'))
+
+
+@planta('embauba')
+def embauba(m):
+    """Embauba do brejo: tronco claro, liso e fino, que so abre la em cima, em mesas de folha prateada."""
+    with m.fase('objeto'), movel(m):
+        cor = tuple(k for k in linear('#b9b19c'))
+        m.vara((0, 0, 0), (0.02, 0.0, 1.30), 0.055, 0.035, 'liso', lados=(6, 5, 3)[m.nivel], tom=cor, pontas=False)
+        bolas = [(0.02, 0.0, 1.62, 0.30)]
+        for a, r, z in ((0.5, 0.42, 1.40), (2.6, 0.40, 1.46), (4.6, 0.44, 1.36))[:3 if m.nivel < 2 else 0]:
+            p = (r * math.cos(a), r * math.sin(a), z)
+            if m.nivel == 0: m.vara((0.02, 0, 1.05), p, 0.028, 0.016, 'liso', lados=4, tom=cor, pontas=False)
+            bolas.append((p[0], p[1], p[2] + 0.06, 0.25))
+        copa(m, bolas, (64, 24, 5)[m.nivel], (0.40, 0.58, 0.95)[m.nivel], 0, 1.16, 0.42, 0.66, (1.04, 1.10, 1.02))
+
+
 @planta('muda')
 def muda(m):
     with m.fase('objeto'), movel(m):
@@ -336,6 +438,35 @@ def cana2(m): touceira(m, 0.6, '#8c9c50')
 def cana3(m): touceira(m, 0.98, '#a58a52')
 
 
+def restolho(m, por_lado, raio, h, talo, palha):
+    """O que fica depois do corte: tocos em fila, com o corte claro em cima, e a palha deitada entre eles."""
+    with m.fase('objeto'), movel(m):
+        lado = por_lado if m.nivel == 0 else max(2, por_lado - 1)
+        for j in range(3 if m.nivel < 2 else 0):
+            for i in range(lado):
+                x, y = -0.34 + 0.68 * i / (lado - 1) + m.acaso(-0.05, 0.05), -0.333 + 0.333 * j + m.acaso(-0.02, 0.02)
+                for k in range((2 if m.nivel == 0 else 1)):
+                    b = Vector((x + 0.05 * k, y + m.acaso(-0.03, 0.03), 0))
+                    topo = b + Vector((m.acaso(-0.02, 0.02), m.acaso(-0.02, 0.02), h * m.acaso(0.7, 1.2)))
+                    m.vara(b, topo, raio, raio * 0.9, 'liso', lados=3, tom=tuple(c * m.acaso(0.85, 1.1) for c in linear(talo)), pontas=False)
+                    c = topo + Vector((0, 0, 0.004))
+                    m.face([c + Vector((raio * 1.3 * math.cos(a), raio * 1.3 * math.sin(a), 0)) for a in (0.0, 2.094, 4.189)], 'liso', tom=linear('#e2cf97'), normais=[(0, 0, 1)] * 3)
+        for i in range((22, 12, 8)[m.nivel]):
+            a, x, y = m.acaso(0, 6.28), m.acaso(-0.42, 0.42), m.acaso(-0.42, 0.42)
+            d = Vector((math.cos(a), math.sin(a), 0)) * m.acaso(0.09, 0.17) * (1, 1.25, 1.7)[m.nivel]
+            l = Vector((-d.y, d.x, 0)).normalized() * (0.011, 0.018, 0.034)[m.nivel]
+            p, z = Vector((x, y, 0.02 + 0.012 * (i % 3))), Vector((0, 0, m.acaso(0.0, 0.03)))
+            m.face([p - d + l, p - d - l, p + d + z], 'liso', tom=tuple(c * m.acaso(0.85, 1.15) for c in linear(palha)), normais=[(0, 0, 1)] * 3)
+
+
+@planta('milho-restolho', teto=(260, 110, 24))
+def restolho_de_milho(m): restolho(m, 4, 0.014, 0.12, '#a08a4d', '#cdb274')
+
+
+@planta('cana-restolho', teto=(260, 110, 24))
+def restolho_de_cana(m): restolho(m, 4, 0.022, 0.1, '#8d8548', '#c2a263')
+
+
 def bloco(m, x, y, r, mat='pedra', tom=1.0, z=0.0, alto=0.7):
     """Uma pedra: casca convexa facetada, meio enterrada."""
     s = Vector((m.acaso(0, 40),) * 3)
@@ -367,6 +498,49 @@ def lajedo(m):
     with m.fase('objeto'):
         for x, y, r, h in ((-0.14, 0.12, 0.36, 0.95), (0.26, -0.08, 0.27, 0.9), (-0.2, -0.28, 0.2, 0.8), (0.24, 0.3, 0.18, 0.7), (0.02, -0.36, 0.1, 0.7))[:5 if m.nivel == 0 else 3 if m.nivel == 1 else 1]:
             bloco(m, x, y, r, 'pedra', 1.05, alto=h)
+
+
+def matacao(m, x, y, r, alto, z=0.0, tom=1.0, tomba=(0.0, 0.0), gomos=8):
+    """Granito em pe, lavrado pela chuva: o corpo em gomos que afina para cima, escuro no pe e claro no topo."""
+    s = Vector((m.acaso(0, 40),) * 3)
+    k = (gomos, 6, 4)[m.nivel]
+    aneis = (((1.0, -0.06), (1.06, 0.18), (0.92, 0.46), (0.74, 0.74), (0.42, 0.94), (0.0, 1.0)), ((1.0, -0.06), (1.04, 0.24), (0.80, 0.66), (0.0, 1.0)), ((1.05, 0.0), (0.74, 0.62), (0.0, 1.0)))[m.nivel]
+    a0 = m.acaso(0, 6)
+    def p(i, j):
+        e, h = aneis[i]
+        a = a0 + 2 * math.pi * (j % k) / k + (0.18 if i % 2 else 0.0)
+        g = 1 + 0.34 * noise.noise(Vector((math.cos(a) * 1.6, math.sin(a) * 1.6, h * 0.7)) + s) + 0.10 * noise.noise(Vector((math.cos(a) * 4.0, math.sin(a) * 4.0, h * 2.0)) + s)
+        return Vector((x + tomba[0] * h + r * e * g * math.cos(a), y + tomba[1] * h + r * e * g * math.sin(a), z + alto * h * (1 + 0.10 * noise.noise(Vector((a, h, 0)) + s))))
+    for i in range(len(aneis) - 1):
+        for j in range(k):
+            q = [p(i, j), p(i, j + 1), p(i + 1, j + 1), p(i + 1, j)]
+            if aneis[i + 1][0] == 0: q = q[:3]
+            h = (aneis[i][1] + aneis[i + 1][1]) / 2
+            # a agua escorre preta pelo sulco, e o alto fica lavado de sol
+            t = tom * (0.62 + 0.62 * max(0.0, h)) * m.acaso(0.90, 1.08)
+            m.face(q, 'pedra', tom=(t * 1.05, t * 0.98, t * 0.88))
+
+
+@planta('penha', balanca=False, teto=(560, 240, 60))
+def penha(m):
+    """A pedra em pe da serra: um dedo alto, dois ombros e o entulho no pe."""
+    with m.fase('objeto'):
+        matacao(m, 0.0, 0.06, 0.26, 1.42, tomba=(0.03, 0.02))
+        if m.nivel < 2: matacao(m, -0.20, -0.08, 0.20, 0.86, tom=0.96)
+        matacao(m, 0.20, -0.14, 0.19, 0.60, tom=1.02)
+        if m.nivel == 0:
+            for x, y, r in ((-0.30, -0.30, 0.09), (0.05, -0.38, 0.08), (0.36, 0.14, 0.08)): bloco(m, x, y, r, 'pedra', 0.9, alto=0.9)
+
+
+@planta('penha-larga', balanca=False, teto=(560, 240, 60))
+def penha_larga(m):
+    """O lombo de granito, mais largo que alto, com o degrau na frente."""
+    with m.fase('objeto'):
+        matacao(m, 0.0, 0.10, 0.36, 0.86, gomos=9)
+        if m.nivel < 2: matacao(m, 0.26, -0.16, 0.22, 0.52, tom=0.98)
+        matacao(m, -0.24, -0.20, 0.22, 0.42, tom=1.04)
+        if m.nivel == 0:
+            for x, y, r in ((0.02, -0.40, 0.09), (-0.44, 0.02, 0.07)): bloco(m, x, y, r, 'pedra', 0.9, alto=0.9)
 
 
 def veio(m, cor, brilho):

@@ -24,6 +24,8 @@ export interface Trechos {
   readonly depois?: string;
   /** Condicao em GLSL do que a nevoa nao cobre: a planta na mao do jogador, que ele ve onde quer que a ponha. */
   readonly clara?: string;
+  /** O chao e a agua desbotam na beira do mapa. */
+  readonly naBeira?: true;
 }
 
 const CAPA_DO_VERTICE = (t: Trechos): string => `${GLSL_AMBIENTE}${GLSL_VENTO}${t.vertice}`;
@@ -55,7 +57,7 @@ export function criarMaterial(nome: string, a: Ambiente, t: Trechos, opcoes: Mes
         ${t.depois ?? ''}
         // o AgX guarda o matiz do barro e da telha, mas lava: a cor e o contraste voltam antes dele
         saida = pow(max(vec3(0.0), mix(vec3(dot(saida, vec3(0.2126, 0.7152, 0.0722))), saida, 1.30)), vec3(1.16)) * 1.10;
-        outgoingLight = ${t.clara === undefined ? 'comNevoa(saida)' : `${t.clara} ? saida : comNevoa(saida)`}; diffuseColor.a = opaco;
+        outgoingLight = ${t.clara === undefined ? 'comNevoa(saida)' : `${t.clara} ? saida : comNevoa(saida)`}; diffuseColor.a = opaco;${t.naBeira === true ? ' outgoingLight = naBeira(outgoingLight);' : ''}
         #include <opaque_fragment>`);
   };
   m.customProgramCacheKey = () => `sertao-${nome}`;

@@ -3548,3 +3548,14 @@ com upstream em `origin/3d/claude-igreja`; portão de envio ligado neste reposit
   - **O que as imagens mostraram, e foi corrigido antes do commit** (aceites 11 e 12, escritos em commit próprio): o botão do ancoradouro levava a uma tela toda escura, e agora uma placa com o nome finca no ponto por 6 s; a fala do canto ficava ao lado da
     derrota, e agora some com o fim. As duas afirmações falharam sem o conserto. O texto da derrota dizia que os dois lugares ficaram de pé mesmo com um já tomado; agora diz "o forte ou o ancoradouro".
   - **Falta ver:** as aberturas das outras nove fases na tela, que a campanha jogada pela interface fotografa, e a caixa da fala por cima do painel lateral a 1024×768 (fica para o B8, com as telas).
+- **K-ARTE-PAISAGEM-DAS-DEZ-FASES (cada fase num lugar que se reconhece), 2026-12-24, feito na nuvem. Só tela, dado de tela e arte.** Terceira etapa do B7, a partir da tag `rascunho-b7-paisagem-2026-12-24`.
+  - **O que entrou:** `data/paisagem-da-campanha.json` (plantas do lugar, caminhos batidos, muros, casario, peças soltas, viço), 16 peças de cenário, 6 plantas novas, 2 penhas de serra e a carnaúba refeita. A simulação não lê nada disto.
+  - **Os defeitos que as primeiras fotos mostraram, corrigidos** (aceites 11 a 15): barcaça, trapiche e sacas se apoiam no espelho da água; a serra tem penhas em pé, grota escura e crista clara, e nenhuma penha cobre célula de andar; a copa da carnaúba é de
+    leques recortados; Areia tem viço; a saca não vira caixote no zoom inicial.
+  - **Defeito achado nas fotos desta sessão:** o passeio do muro, de tijoleira laranja, parecia estrada entre dois trilhos. Agora é laje cinza.
+  - **`tools/sertao/paisagens.mjs` preso mais de uma hora:** a espera pedia o passo 9.200 de Cabedelo, e a partida acaba antes. `tools/sertao/espera.mjs` reprova na hora, com o passo e o resultado, e as horas pedidas agora cabem na partida (2.700 e 5.200). A espera do
+    portão também mudou: espera a folha parar, e não 2,2 s de relógio, que numa máquina lenta acabavam no meio do giro.
+  - **Verificado, sem tela:** 37 casos em `tests/sertao/K-ARTE-PAISAGEM-DAS-DEZ-FASES.test.ts`. O caso do parapeito foi refeito: aceitava o próprio parapeito como passeio e procurava a quina no lugar errado.
+  - **Verificado, em captura aberta:** as dez fases no build, na abertura e no lugar da decisão, com 7 a 15 chamadas e até 272 mil triângulos por quadro. A foto oficial, que entra no placar, é a da última corrida do bloco, com a árvore limpa.
+  - **Blender na nuvem:** a versão 5.2.6 LTS para Linux gera, byte a byte, os mesmos GLB que a máquina do operador gerou nas peças que não mudaram.
+  - **Navegador na nuvem:** com `CANGACO_CHROMIUM`, `tools/sertao/navegador.mjs` desenha por programa. `placaCerta` recusa essa placa, e por isso nenhuma medida daqui serve de prova da RTX ou da Radeon.

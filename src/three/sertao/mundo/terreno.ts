@@ -66,11 +66,12 @@ float entra(float peso, float alto) { return smoothstep(0.0, 1.0, clamp(peso * 2
   float greta = smoothstep(0.60, 0.74, r3.a * 0.6 + r1.g * 0.5) * (1.0 - uVerde);
   cor = mix(cor, fotoDa(1.0, w, 0.30) * vec3(1.55, 1.34, 1.14), greta * 0.55); rel = mix(rel, relevoDa(1.0, w, 0.30), greta * 0.8);
   float mancha = r1.b * 0.55 + r2.a * 0.30 + r3.r * 0.35;
-  float cobre = smoothstep(0.50, 0.74, mancha + (uVerde - 0.5) * 0.42) * (1.0 - areia) * (1.0 - pedra) * (1.0 - barro * 0.45);
+  float cobre = smoothstep(0.50, 0.74, mancha + (uVerde - 0.5) * 0.42 + uVico * 0.30) * (1.0 - areia) * (1.0 - pedra) * (1.0 - barro * 0.45);
   if (cobre > 0.01) {
     vec3 capim = fotoDa(3.0, w, 0.41);
     vec3 seco = dot(capim, vec3(0.30, 0.59, 0.11)) * vec3(1.62, 1.22, 0.60);
     capim = mix(seco, capim * vec3(1.0, 1.02, 0.92), smoothstep(0.1, 0.9, uVerde + (r1.g - 0.5) * 0.5));
+    capim *= mix(vec3(1.0), vec3(0.66, 0.92, 0.58), uVico);
     // touceira faz sombra: o miolo da mancha e fundo, a beira e palha clara
     capim *= mix(1.10, 0.62, smoothstep(0.42, 0.68, r2.r * 0.6 + r1.a * 0.4) * smoothstep(0.2, 0.9, cobre));
     float k = entra(cobre, dot(capim, vec3(0.9)) + 0.3) * 0.92;
@@ -99,6 +100,17 @@ float entra(float peso, float alto) { return smoothstep(0.0, 1.0, clamp(peso * 2
       l *= 1.0 + 0.22 * smoothstep(0.10, 0.17, beiraDaLaje) * (1.0 - smoothstep(0.17, 0.32, beiraDaLaje));
       l = mix(l, mix(vec3(0.085, 0.062, 0.042), vec3(0.070, 0.088, 0.036), uVerde * smoothstep(0.45, 0.6, r1.g)), fenda * 0.88);
       a = mix(a, l, laje);
+    }
+    // a serra tem corpo: a grota escura, a crista clara de sol e o mato onde ela e mansa. Sem isso, de cima, a faixa dela parece calcamento
+    if (laje < 0.99) {
+      float aqui = alturaDoChao(w);
+      float volta = 0.25 * (alturaDoChao(w + vec2(0.9, 0.0)) + alturaDoChao(w - vec2(0.9, 0.0)) + alturaDoChao(w + vec2(0.0, 0.9)) + alturaDoChao(w - vec2(0.0, 0.9))) - aqui;
+      float torta = volta + (r2.g - 0.5) * 0.14 + (r4.r - 0.5) * 0.06;
+      float grota = smoothstep(0.00, 0.16, torta); float crista = smoothstep(0.00, 0.18, -torta);
+      vec3 s = a * vec3(0.98, 0.84, 0.70) * mix(1.0, 1.26, crista) * mix(1.0, 0.46, grota);
+      float manso = smoothstep(0.40, 0.58, r2.r * 0.55 + r1.g * 0.45) * (1.0 - 0.75 * crista) * smoothstep(0.55, 0.85, (vec4(normal, 0.0) * viewMatrix).y);
+      vec3 m = fotoDa(3.0, w, 0.41); m = mix(dot(m, vec3(0.30, 0.59, 0.11)) * vec3(1.30, 1.02, 0.56), m * vec3(0.72, 0.84, 0.58), smoothstep(0.1, 0.8, max(uVerde, uVico))) * 0.78;
+      a = mix(a, mix(s, m, manso * 0.86), 1.0 - laje);
     }
     float k = entra(pedra, a.r * 1.4); cor = mix(cor, a, k); rel = mix(rel, relevoDa(4.0, w, 0.29), k);
   }
@@ -175,6 +187,7 @@ float entra(float peso, float alto) { return smoothstep(0.0, 1.0, clamp(peso * 2
   nm = normalize(nm + vec3(rel.x * 2.0 - 1.0, 0.0, leira.y - (rel.y * 2.0 - 1.0)) * 0.95);
   normal = normalize((viewMatrix * vec4(nm, 0.0)).xyz);
 `,
+  naBeira: true,
 };
 
 export interface Terreno { enquadrar(v: Vista, folga: number): void; readonly setores: number; descartar(): void }
