@@ -17,6 +17,8 @@ export interface Malha {
   /** `PIVOS` vezes quatro numeros, ou nada: o que o vertice precisa saber desta malha e nao muda. */
   readonly fixo?: Float32Array;
   readonly sombra: boolean;
+  /** A sombra sai com a malha do nivel seguinte: no chao o contorno e o mesmo, e a conta da sombra cai para um terco. */
+  readonly sombraLeve?: boolean;
 }
 
 /** As copias de cada malha, em numeros soltos: cresce em dobro e nunca encolhe, entao depois de aquecida nao aloca. */
@@ -167,6 +169,10 @@ export class LoteUnico {
     return true;
   }
   nivelDe(malha: number): number { return this.nivel[malha]!; }
+  nivelDaSombra(malha: number): number {
+    const n = this.nivel[malha]!;
+    return this.malhas[malha]!.sombraLeve === true ? Math.min(n + 1, this.indices[malha]!.length - 1) : n;
+  }
 
   /** Arruma as copias na textura e a lista de fatias. Chama-se quando algo mudou, nunca por copia. */
   enviar(): void {
@@ -191,7 +197,10 @@ export class LoteUnico {
       for (let i = 0, fim = n * passo; i < fim; i += 1) alvo[de + i] = fonte[i]!;
       alvo[fatia * 4] = copia; alvo[fatia * 4 + 1] = m;
       this.anotar(this.cor, fatia, comeco, conta, n);
-      if (volta === 0) this.anotar(this.sombra, fatia, comeco, conta, n);
+      if (volta === 0) {
+        const daSombra = this.indices[m]![this.nivelDaSombra(m)]!;
+        this.anotar(this.sombra, fatia, daSombra.comeco, daSombra.conta, n);
+      }
       copia += n; fatia += 1;
     }
     if (this.malha !== null) { this.malha.visible = fatia > 0; }

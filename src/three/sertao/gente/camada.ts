@@ -7,7 +7,7 @@ import type { Acervo } from '../acervo';
 import { corDoBando } from '../cores';
 import type { Ambiente } from '../materia/ambiente';
 import type { Quadro } from '../nucleo/camada';
-import { DEGRAUS, nivelDeDetalhe } from '../nucleo/detalhe';
+import { DEGRAUS, ehMultidao, nivelDeDetalhe } from '../nucleo/detalhe';
 import type { VisaoLocal } from '../ponte/visao-local';
 import type { Golpe } from '../efeitos/golpes';
 import { andar, cair, nascer, virarParaCair } from './corpo';
@@ -51,6 +51,7 @@ export function criarCamadaDeGente(cena: Scene, a: Ambiente, acervo: Acervo, fra
   /** Quem morreu neste passo, e o golpe que o derrubou (`null`: a fome). */
   const morreram = new Map<string, Golpe | null>();
   let nivel = 0;
+  let multidao = false;
   let sujo = true;
 
   /** O que a vista cobre, em degraus: fora disso ninguem vai para a placa. */
@@ -100,7 +101,7 @@ export function criarCamadaDeGente(cena: Scene, a: Ambiente, acervo: Acervo, fra
       sujo = true;
     },
     desenhar(q) {
-      const novo = nivelDeDetalhe(q.vista.pxPorCelula, nivel, DEGRAUS.pessoa);
+      const novo = nivelDeDetalhe(q.vista.pxPorCelula, nivel, multidao ? DEGRAUS.multidao : DEGRAUS.pessoa);
       if (novo !== nivel) { nivel = novo; corpos.usar(nivel); cargas.usar(nivel); sujo = true; }
       const r = retanguloVisto(q.vista);
       const [a0, b0, a1, b1] = [Math.floor((r.x0 - FOLGA) / DEGRAU) * DEGRAU, Math.floor((r.z0 - FOLGA) / DEGRAU) * DEGRAU, Math.ceil((r.x1 + FOLGA) / DEGRAU) * DEGRAU, Math.ceil((r.z1 + FOLGA) / DEGRAU) * DEGRAU];
@@ -115,8 +116,10 @@ export function criarCamadaDeGente(cena: Scene, a: Ambiente, acervo: Acervo, fra
       }
       for (const m of mortos) if (aVista(m.corpo)) corpos.por(m.corpo.tipo, m.corpo);
       corpos.enviar(); cargas.enviar();
+      // o proximo quadro ja escolhe o nivel com a conta certa
+      multidao = ehMultidao(corpos.quantos, multidao);
     },
-    reiniciar() { vivos.clear(); mortos.length = 0; semModelo.clear(); sujo = true; },
+    reiniciar() { vivos.clear(); mortos.length = 0; semModelo.clear(); multidao = false; sujo = true; },
     get nivel() { return nivel; },
     get fatias() { return [corpos.fatias, cargas.fatias]; },
     descartar() { corpos.descartar(); cargas.descartar(); },

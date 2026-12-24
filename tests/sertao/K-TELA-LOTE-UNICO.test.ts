@@ -75,8 +75,15 @@ describe('K-TELA-LOTE-UNICO — o que a placa le e o que as camadas pediram', ()
         copiasVistas += copias;
       }
       expect([...desenhadas], nome).toEqual([...lote.fileiras.quantas]);
-      // a sombra usa as mesmas fatias, com o mesmo numero: e por ele que o vertice acha a copia
-      for (let f = 0; f < sombra.n; f += 1) expect([sombra.contagens[f], sombra.comecos[f], sombra.copias[f]]).toEqual([cor.contagens[f], cor.comecos[f], cor.copias[f]]);
+      // a sombra usa as mesmas fatias, com o mesmo numero: e por ele que o vertice acha a copia. A gente a faz com a malha do nivel seguinte
+      for (let f = 0; f < sombra.n; f += 1) {
+        const m = texels[f * 4 + 1] as number; const nivel = lote.nivelDaSombra(m);
+        expect(nivel, nome).toBe(nome === 'gente' || nome === 'cargas' ? Math.min(lote.nivelDe(m) + 1, 2) : lote.nivelDe(m));
+        const g = (modelos[m] as Modelo).niveis[nivel] as BufferGeometry;
+        expect([sombra.contagens[f], sombra.copias[f]]).toEqual([g.index!.count, cor.copias[f]]);
+        const comeco = (sombra.comecos[f] as number) / 4; const [aqui, la] = [indice.array[comeco] as number, g.index!.array[0] as number];
+        expect([posicoes.getX(aqui), posicoes.getY(aqui), posicoes.getZ(aqui)]).toEqual([g.getAttribute('position').getX(la), g.getAttribute('position').getY(la), g.getAttribute('position').getZ(la)]);
+      }
     });
     expect(copiasVistas).toBeGreaterThan(300);
     if (px === 22) expect(Math.max(...niveis)).toBe(2);

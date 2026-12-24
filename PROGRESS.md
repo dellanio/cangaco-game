@@ -3566,3 +3566,7 @@ com upstream em `origin/3d/claude-igreja`; portão de envio ligado neste reposit
   - **Verificado, no build:** ensaio de Itabaiana com mouse e teclado: vitória no passo 1.472, sem gesto perdido, e a gravação refeita só pela simulação dá o mesmo passo e o mesmo hash.
   - **Sem placa de vídeo o quadro inteiro custa 2,7 s**, e a 3× o jogo dá no máximo 10 passos por quadro. O robô ganhou `--pontos 0.25`: a janela, a moldura e os cliques continuam em 1920 × 1080, o mundo é desenhado com um quarto da densidade enquanto ele joga, e cada
     captura sai na densidade inteira. O número fica no registro (`pontosPorPonto`). Na máquina do operador, sem a opção, nada muda.
+- **Bloco B8 na nuvem, 2026-12-24: só código e teste que não dependem de placa.** Os aceites vieram do rascunho `rascunho-b8-2026-12-24` em commit próprio. As etapas seguintes trazem o código dele por partes, cada uma com o teste dela.
+- **K-ENTREGA-DESEMPENHO-NAS-DUAS-PLACAS (a matriz de medidas), código e medidor; NADA MEDIDO.** Com mais de 360 pessoas na vista, o detalhe de perto só volta de muito perto (folga até 300), e a sombra da gente sai com a malha do nível seguinte. O medidor
+  (`tools/sertao/desempenho.mjs`, `medida.mjs`, `cenas-da-medida.mjs`) monta o combate com ordens dos dois lados. **Verificado, sem tela:** o teste do item e o do lote único, que confere a sombra ponto a ponto. **Falta, na máquina do operador:** a matriz inteira na RTX e
+  na Radeon, o orçamento do quadro, a corrida a 3× e o olhar na sombra e na multidão.
