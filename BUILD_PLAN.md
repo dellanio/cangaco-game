@@ -11746,3 +11746,93 @@ quem está parado atrás de outro militar, o "cercado por parados", o passo de l
 3. Teste de invariante numa luta no meio das árvores: em todo passo do jogo, quem muda de célula na diagonal tem as duas quinas livres. O mesmo teste reprova no código de antes.
 4. A partida de Piancó que achou o defeito, jogada de novo pelo jogador automático, não deixa ninguém preso.
 5. As referências gravadas que mudarem são regravadas só depois de explicada a diferença no `PROGRESS.md`. O mesmo começo e os mesmos comandos continuam dando o mesmo estado.
+
+#### K-OBRA-POSTO-ONDE-SE-CHEGA — o obreiro só escolhe posto aonde consegue chegar
+Achado na prova sem tela do B7. Em Areia, uma bodega com rua pronta e material no armazém ficou 6.000 passos parada, com três obreiros ociosos ao lado. O obreiro trabalha num posto em volta da obra
+(I-MOVIMENTO-OBREIRO-OCUPA-O-CANTEIRO), e o jogo pega o primeiro posto pisável na ordem de leitura, sem conferir se há caminho. O primeiro era um bolso entre juazeiros. O caminho falhava, a tarefa voltava ao quadro, e no
+passo seguinte ele tentava o mesmo posto, para sempre. No KaM o lugar é sorteado a cada tentativa (`src/units/tasks/KM_UnitTaskBuild.pas:793` e `:858`), e um lugar ruim não trava a obra.
+**Aceite (escrito antes do código), só simulação:**
+1. Com o primeiro posto da ordem fechado num bolso de árvores, o obreiro vai a outro posto e a obra fica pronta. O mesmo teste reprova no código de antes.
+2. Com a volta inteira fechada e só a porta livre, a porta serve de posto, primeiro fora da rua, e a obra fica pronta com a rua ligada ao armazém e o material passando.
+3. Com todos os postos alcançáveis, a escolha é a de antes, na mesma ordem: as gravações e referências não mudam. A que mudar é explicada no `PROGRESS.md` antes de regravada.
+4. Nenhum posto repetido entre obreiros, nenhum tile com dois civis fora, e as invariantes de tarefa e de máquina de estados valem em todo passo, nos dois casos.
+
+### Bloco B7 — dez fases e roteiro
+
+#### K-COMBATE-FASE-COM-MARCOS — a fuga, o portão e os momentos em que o roteiro fala (só sim e dados)
+**Aceite (escrito antes do código):**
+1. **Marcos em dados.** Cada fase declara os momentos dela: tempo, prédio ferido, prédio caído, onda vencida, área alcançada, fuga e portão.
+   Cada marco acontece uma vez, no passo em que a condição vale, sai num evento e fica no estado. Atravessa salvar, carregar e repetir a partida.
+   A sim não conhece o texto. As dez fases têm marcos, e o validador recusa marco que aponta o que a fase não tem.
+2. **Itabaiana (7).** Vicente foge quando a tropa do jogador chega a 12 células dele: primeiro o preparo, com aviso, e depois a corrida pela rota
+   declarada, que passa pelo corredor do leste. Entrar pela frente com a tropa toda perde: ele escapa, e escapar é derrota com motivo
+   próprio. Com um grupo no corredor antes do susto, ele para cercado e a captura termina em vitória. Quando o cerco se abre, volta a correr. Vicente morto
+   também é derrota, porque a fase não teria mais como ser vencida.
+3. **João Pessoa (9).** O portão do oeste começa trancado. Avisa, abre, avisa que vai fechar e fecha, nos tempos do dado. Fechado, ninguém
+   passa por ele nem acha caminho por ele; aberto, sim. Ele não fecha em cima de ninguém. A passagem estreita do norte fica aberta: perder o
+   portão custa caro, mas a fase continua possível. A casa grande ferida tem aviso antes da derrota.
+4. **Cabedelo (10).** São dois objetivos, o forte e o ancoradouro, e a vitória pede os dois. O embarque avisa no meio, perto do fim e no fim do prazo.
+5. A mesma fase com os mesmos comandos dá o mesmo hash. O mapa sai da fonte Tiled e do gerador, que continuam batendo com o disco.
+6. O jogador automático que ataca passa a cortar a rota em Itabaiana e a esperar o portão em João Pessoa. Os alvos A a E de
+   `tools/jogar-campanha.js` são conferidos nas dez fases.
+7. **Fase de construir se constrói.** Toda fase de modo `construir` começa com armazém, carregador e obreiro do jogador. Em cada uma, uma rua e uma obra encomendadas no começo ficam prontas.
+   (Achado em Santa Rita: quatro prédios sem rua e nenhum obreiro; nada do menu saía do chão, e o ouro não chegava à escola que formaria o obreiro.)
+
+#### K-ARTE-PAISAGEM-DAS-DEZ-FASES — cada fase num lugar que se reconhece (só tela e dado de tela; a muralha de Cabedelo é dado de mapa, em commit próprio)
+**De onde vem.** O B7 pede uma paisagem por fase. A decisão, a pista e a pressão de cada uma estão em `docs/planos/2026-12-22-K-decisoes-por-fase.md`, e a paisagem conta onde a decisão acontece.
+**Aceite (escrito antes do código):**
+1. **A paisagem é dado da tela.** `data/paisagem-da-campanha.json` diz, por fase, as plantas do lugar, os caminhos batidos, os muros, o casario e as peças soltas. A sim não o lê, e o validador
+   recusa fase, peça, planta e tipo de terreno que não existem, ponto fora do mapa e árvore de corte trocada: o juazeiro, que o lenhador corta, é o mesmo nas dez fases.
+2. **Nada engana.** Peça alta só fica em célula que não se pisa (rocha, água). Peça rasteira pode ficar onde se anda, nunca na faixa da porta de um prédio da fase, e some debaixo de rua, roça,
+   obra e casa. A paisagem não muda célula nenhuma: o estado e o hash são os mesmos com ela e sem ela.
+3. **João Pessoa (9)** tem muro caiado com guarita nas quinas, casario em todos os quarteirões, sem célula de rocha nua dentro da cidade e sem casa fora da rocha. O portão é uma porta de duas folhas que
+   abre e fecha com o portão da fase, como o lado local o viu por último. A casa grande tem um cordão de pedra caiada em volta.
+4. **Cabedelo (10)** tem o mar a leste, o forte murado na barra e, no ancoradouro, o trapiche com a barcaça e as sacas, que diminuem com o prazo do embarque. A muralha é rocha no mapa, com duas bocas largas:
+   o forte continua alcançável a pé pelo oeste e pelo sul, e os alvos da campanha continuam valendo.
+5. **As outras:** caatinga aberta em Piancó; carnaúba na beira do riacho seco e vau pisado em Patos; cacto de serra e o caminho do vale em Soledade; o açude em Boqueirão; caminhos de todos os lados e feira de
+   chão em Campina Grande; bananeira e embaúba em Areia; a estrada da fuga, igual à rota do dado, em Itabaiana; o canavial com a bananeira na beira em Santa Rita.
+6. **Sigilo.** Peça em célula que o lado local não descobriu não é desenhada.
+7. **Custo.** As peças entram no lote das casas: nenhuma chamada de desenho a mais. Só as da janela são enviadas, e o quadro mais denso da cidade fica no orçamento do §6.
+8. **Roça velha não é terra nua.** A roça que já vem no mapa sem colheita (o canavial de Santa Rita são 5.009 células) mostra o restolho: a soca cortada e a palha no chão. Semeada, o restolho some. A terra que o
+   jogador acabou de arar, fora da roça do mapa, continua nua: o restolho nunca aparece onde nada foi plantado antes, e nunca é mais alto que a cana recém-brotada.
+9. Uma captura por fase, na abertura e no lugar da decisão, com o que se reconhece escrito na crítica.
+10. **O mapa não acaba num corte reto.** Na última célula, o chão e a água desbotam até o papel escuro do fundo. Gente, casa, planta na mão e marcas continuam inteiras ali.
+
+#### K-TELA-ROTEIRO-DA-CAMPANHA — abertura, falas, objetivos, motivo da derrota e desfecho
+**Aceite (escrito antes do código):**
+1. **O roteiro é dado da tela.** `data/roteiro-da-campanha.json` tem abertura, fecho, objetivos, lugares e uma fala para cada marco das dez fases. A sim não o lê.
+   O validador recusa fala sem personagem conhecido, marco sem fala, fala de marco que a fase não tem, número de objetivos diferente do da fase,
+   lugar fora do mapa e fala com mais de 130 letras.
+2. **Abertura e fecho.** Uma fase nova abre com as falas da abertura, com o jogo parado. `Continuar` passa uma fala, `Pular` e `Esc` fecham, e só então o jogo anda. O fecho
+   aparece na vitória, antes dos botões do fim. Fase carregada de um save no meio não repete a abertura. Enquanto a caixa está aberta, tecla nem clique chegam ao mapa.
+3. **Falas no meio da partida.** O marco do passo mostra a fala no canto, com o retrato de quem fala, sem parar o jogo e sem pegar clique. Duas falas no mesmo passo entram em fila. Com o jogo
+   parado a fala não some.
+4. **Reler.** Um botão mostra a abertura e tudo o que já foi dito, na ordem em que aconteceu. A lista vem do estado, e por isso sobrevive a salvar e carregar.
+5. **Objetivos à vista.** Cada objetivo aparece com o andamento (prédios caídos, ondas, tempo que falta, captura) e marcado quando cumprido. O prazo de derrota aparece com o tempo que falta e muda de forma
+   quando aperta. Cada lugar da fase tem um botão que leva a câmera até ele. O texto não conta quantos inimigos vivos existem.
+6. **Motivo da derrota.** O fim diz por que se perdeu, em cada tipo de derrota das dez fases.
+7. **Retratos.** Severino, Dona Esperança, Januária, Vicente e Antônio têm retrato em xilogravura, próprio e registrado no manifesto. Nenhum é da arte antiga.
+8. **Desfecho.** Depois da fase 10, Januária entrega o título e faz a pergunta dela; a volta a Piancó mostra a vila no jogo, sob chuva, com as últimas falas.
+9. As páginas `/` e `/three.html` seguem jogando a campanha, com os objetivos novos em texto.
+10. **A dica espera a fala.** Com a caixa da abertura, do fecho ou de reler aberta, a caixa de dica não aparece por baixo dela. Fechada a caixa, a dica que estava aberta volta.
+
+#### K-ENTREGA-CAMPANHA-PELA-INTERFACE — as dez fases jogadas de ponta a ponta com mouse e teclado
+**De onde vem.** O aceite de B7 pede duas provas. Os alvos A a E são de `tools/jogar-campanha.js`, sem tela. Esta é a segunda: a campanha inteira no build
+de `sertao.html`, num perfil novo, como uma pessoa joga.
+**Aceite (escrito antes do código):**
+1. **A mão só tem mouse e teclado.** `tools/sertao/campanha.mjs` lê o estado para decidir e aponta, clica, arrasta, rola e aperta tecla. As portas de
+   ordem do diagnóstico (`enviar`, `substituir`, `avancar`) são trocadas, assim que a página abre, por uma que conta e recusa. A contagem termina em zero.
+   O jogo corre no máximo a 3×, a velocidade dele, e pode ser pausado com `P`.
+2. **Do menu ao desfecho.** O perfil começa vazio, com só a fase 1 aberta. Cada vitória abre a seguinte, e só ela. Depois da fase 3 a página é
+   recarregada e a fase 4 continua aberta, com a 5 trancada. Numa fase, a partida é salva no meio, a página é recarregada, e a partida volta do
+   mesmo passo. Depois da fase 10 aparece o desfecho.
+3. **Uma derrota por fase, antes da vitória**, pelo jeito natural de perder nela. O registro guarda o motivo escrito na tela. O botão de tentar de novo recomeça
+   a fase no passo zero, e a tropa volta a obedecer a uma ordem do mouse.
+4. **O que se registra:** objetivos na tela, ação decisiva, passo e resultado de cada tentativa, ordens por tipo, recusas, gestos que não pegaram e capturas da
+   abertura, do meio e do fecho. O prazo do robô esgotado é falha, nunca desfecho.
+5. **A partida se repete sem a tela.** A gravação de cada vitória, reproduzida só pela simulação, chega ao mesmo passo, ao mesmo resultado e ao mesmo hash que a página mostrou.
+6. **A vila que ele monta é de verdade.** Nas fases com economia, o jogador (`tests/helpers/jogador-da-vila.ts`) usa planta, rua, roça, escola, encomenda e quartel, com o estoque da fase.
+   Um teste longo o faz vencer essas fases sem tela.
+7. Pelo menos os cliques de painel acontecem com o jogo andando e o botão apertado por 150 ms (`CLAUDE.md` §8).
+8. **A foto tirada com o jogo andando** declara no placar a faixa de passos e a lista das estações que valem. Fora da lista, sem estação ou com a lista vazia, a prova reprova. Lado, semente, fase,
+   aproximação e tamanho continuam exatos.
