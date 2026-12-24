@@ -6,8 +6,9 @@
  */
 import type { DoCliente, DoServidor } from './protocolo';
 
-/** 2: a batalha em bandos (Fase K, bloco B2). Cliente de outra regra nao entra na sala: as duas simulacoes divergiriam. */
-export const VERSAO_DO_PROTOCOLO = 2;
+/** 2: a batalha em bandos (Fase K, bloco B2). 3: nenhum passo corta a quina fechada (K-MOVIMENTO-PASSO-SEM-CORTAR-QUINA). Cliente de outra regra nao
+ *  entra na sala: as duas simulacoes divergiriam. */
+export const VERSAO_DO_PROTOCOLO = 3;
 
 export type TipoDeVaga = 'aberta' | 'ia-facil' | 'ia-medio' | 'ia-dificil' | 'fechada';
 

@@ -45853,7 +45853,7 @@
               },
               "ocupante": "u139",
               "producao": {
-                "progresso": 14,
+                "progresso": 13,
                 "plantio": null,
                 "modo": "cortar_e_plantar",
                 "cursor": "37,23"
@@ -45922,7 +45922,7 @@
               "lado": 0,
               "tipo": "laborer",
               "gx": 32,
-              "gy": 32,
+              "gy": 34,
               "fsm": "ocioso",
               "fsmData": {},
               "condicao": 11000
@@ -51966,7 +51966,7 @@
               },
               "ocupante": "u139",
               "producao": {
-                "progresso": 26,
+                "progresso": 25,
                 "plantio": null,
                 "cursor": "37,23",
                 "modo": "cortar_e_plantar"
@@ -52017,7 +52017,7 @@
                     "gy": 29
                   }
                 ],
-                "progresso": 3
+                "progresso": 2
               },
               "condicao": 10400
             },
@@ -52056,7 +52056,7 @@
               "lado": 0,
               "tipo": "laborer",
               "gx": 32,
-              "gy": 32,
+              "gy": 34,
               "fsm": "ocioso",
               "fsmData": {},
               "condicao": 10400
@@ -58139,7 +58139,7 @@
               },
               "ocupante": "u139",
               "producao": {
-                "progresso": 165,
+                "progresso": 164,
                 "plantio": null,
                 "cursor": "37,23",
                 "modo": "cortar_e_plantar"
@@ -58208,7 +58208,7 @@
               "lado": 0,
               "tipo": "laborer",
               "gx": 32,
-              "gy": 32,
+              "gy": 34,
               "fsm": "ocioso",
               "fsmData": {},
               "condicao": 9600

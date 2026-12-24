@@ -569,7 +569,8 @@ describe('J-SAVE-LADO-DO-COMANDO — aceite 6: o solo nao mudou', () => {
     }
     let s = carregar(gravacao.inicial);
     expect(s.ladosHumanos).toEqual([LADO_DO_JOGADOR]);
-    // gravados com a simulacao de `5f53e92a`, antes das regras de batalha: a vila tem de andar igual ate o fim
+    // gravados com a simulacao de `5f53e92a`, antes das regras de batalha: a vila tem de andar igual ate o fim. Quatro linhas (2500, 2700,
+    // 2900 e 3000) foram regravadas em K-MOVIMENTO-PASSO-SEM-CORTAR-QUINA: no 2433 um civil cortava a quina de uma casa (PROGRESS, 2026-12-24)
     const daVila = (JSON.parse(readFileSync('tests/fixtures/gravacao-solo-referencia.hashes-da-vila.json', 'utf8')) as string[]).map((l) => l.split(' ') as [string, string]);
     const obtido: Array<[string, string]> = [];
     const vila: Array<[string, string]> = [];

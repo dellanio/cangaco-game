@@ -13,7 +13,7 @@ import { custoDoPassoDaUnidade } from './carga';
 import type { GameData } from './data/types';
 import type { DadosDaFsm, GameState, Unidade } from './state';
 import type { TileDeGrid } from './estradas';
-import { passoAndavel } from './pathfinding';
+import { passoAndavel, passoNovoAndavel } from './pathfinding';
 import type { ModoDeBusca } from './pathfinding';
 import { classeDaUnidade } from './condicao';
 import { caminhoAteOPosto, postoLivreDaObra } from './jobs';
@@ -305,7 +305,7 @@ export function sistemaDaLargadaEmCiclo(state: GameState, dados: GameData): Game
 function vizinhoLivre(state: GameState, o: Unidade, evitar: TileDeGrid | null, dados: GameData): TileDeGrid | undefined {
   return VIZINHOS_8
     .map((d) => ({ gx: o.gx + d.gx, gy: o.gy + d.gy }))
-    .find((t) => (evitar === null || !mesmoTile(t, evitar)) && passoAndavel(state, o, t, 'livre', dados)
+    .find((t) => (evitar === null || !mesmoTile(t, evitar)) && passoNovoAndavel(state, o, t, 'livre', dados)
       && civisNoTile(state, t, o.id, dados).length === 0 && !reservadoPorCiclo(state, o, t, dados));
 }
 
@@ -329,7 +329,7 @@ function lugarLivre(state: GameState, o: Unidade, evitar: TileDeGrid | null, dad
       const t = { gx: aqui.gx + d.gx, gy: aqui.gy + d.gy };
       if (Math.abs(t.gx - o.gx) > m || Math.abs(t.gy - o.gy) > m || visto.has(chave(t))) continue;
       visto.add(chave(t));
-      if (!passoAndavel(state, aqui, t, 'livre', dados)) continue;
+      if (!passoNovoAndavel(state, aqui, t, 'livre', dados)) continue;
       if ((evitar === null || !mesmoTile(t, evitar)) && civisNoTile(state, t, o.id, dados).length === 0) return t;
       fila.push(t);
     }
@@ -484,7 +484,8 @@ export function comPassoComecadoTerminado(state: GameState, antes: Unidade, dado
   const novo = u.fsmData.caminho ?? [];
   const resto = novo.length === 0 ? []
     : mesmoTile(novo[0] as TileDeGrid, t) ? novo.slice(1)
-      : vizinho(novo[0] as TileDeGrid, t) ? novo
+      // K-MOVIMENTO-PASSO-SEM-CORTAR-QUINA: a rota nova sai de `u`, e emendar nela a partir de `t` tambem e passo escolhido aqui
+      : vizinho(novo[0] as TileDeGrid, t) && passoNovoAndavel(state, t, novo[0] as TileDeGrid, 'livre', dados) ? novo
         : [{ gx: u.gx, gy: u.gy }, ...novo];
   // o custo do passo pode ter mudado (estrada assentada no meio dele): o progresso fica abaixo dele
   const teto = custoDoPassoDaUnidade(state, u, t, dados) - 1;

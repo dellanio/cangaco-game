@@ -26,6 +26,7 @@ function naOnda(n: number): { readonly s: GameState; readonly tropa: readonly st
   const s = step({ ...s0, fase: { ...fase, ondasDisparadas: n, inicio: s0.tick + 1 - (ondas[n]?.tick ?? 0) } }, [], dados);
   return { s, tropa: s.fase?.tropasDasOndas ?? [] };
 }
+type Tile = { readonly gx: number; readonly gy: number };
 const ataqueDe = (s: GameState): AtaqueEmFormacao | undefined => s.grupos?.ataques?.[0];
 const vivos = (s: GameState, ids: readonly string[]): Unidade[] => ids.flatMap((id) => s.unidades.porId[id] ?? []);
 const encosta = (u: Unidade): boolean => u.fsm === FSM_LUTANDO || u.fsm === FSM_ATACANDO;
@@ -35,18 +36,20 @@ const deCorpo = (u: Unidade): boolean => daFrente(u) || classeDeTropa(u.tipo, da
 const espalhados = (us: readonly Unidade[]): number => Math.max(0, ...us.flatMap((a) => us.map((b) => distanciaEmTiles(a, b))));
 
 /** Anda ate o primeiro homem da tropa encostar em alguem (ou num predio). */
-function ateEncostar(s0: GameState, tropa: readonly string[], teto = 3000): { readonly s: GameState; readonly direcao: number; readonly aVista: GameState } {
+function ateEncostar(s0: GameState, tropa: readonly string[], teto = 3000): { readonly s: GameState; readonly direcao: number; readonly aVista: GameState; readonly parados: readonly { readonly s: GameState; readonly direcao: number }[] } {
   let s = s0;
   let aVista = s0;
   let direcao = 0;
+  const parados: { readonly s: GameState; readonly direcao: number }[] = [];
   for (let i = 0; i < teto; i += 1) {
     const solto = ataqueDe(s)?.solto;
     if (solto === undefined) {
       aVista = s;
       direcao = s.grupos?.lista.find((g) => g.membros.includes(tropa[0] ?? ''))?.direcao ?? direcao;
+      if (ataqueDe(s) !== undefined && vivos(s, tropa).every((u) => u.fsm === 'ocioso')) parados.push({ s, direcao });
     }
     s = step(s, [], dados);
-    if (vivos(s, tropa).some(encosta)) return { s, direcao, aVista };
+    if (vivos(s, tropa).some(encosta)) return { s, direcao, aVista, parados };
   }
   throw new Error('a tropa nunca encostou');
 }
@@ -71,10 +74,14 @@ describe('K-IA-ATAQUE-EM-FORMACAO', () => {
   it('no passo em que o primeiro encosta: a frente junta, quem atira atras dela, a cavalaria de lado', () => {
     const tabela = [4, 5].map((n) => {
       const { s: s0, tropa } = naOnda(n);
-      const { s, direcao, aVista } = ateEncostar(s0, tropa);
-      const [fx, fy] = passoDaDirecao(direcao);
-      const adiante = (u: Unidade): number => u.gx * fx + u.gy * fy;
-      const deLado = (u: Unidade): number => u.gx * -fy + u.gy * fx;
+      const { s, direcao, aVista, parados } = ateEncostar(s0, tropa);
+      const eixo = (d: number): { adiante: (t: Tile) => number; deLado: (t: Tile) => number } => {
+        const [fx, fy] = passoDaDirecao(d);
+        return { adiante: (t) => t.gx * fx + t.gy * fy, deLado: (t) => t.gx * -fy + t.gy * fx };
+      };
+      const { adiante, deLado } = eixo(direcao);
+      /** O lugar de cada um na formacao: onde esta parado, ou para onde marcha. Entre duas paradas quem contorna uma arvore sai da fila. */
+      const lugar = (u: Unidade): Tile => u.fsmData.caminho?.at(-1) ?? u;
       const frente = vivos(s, tropa).filter(daFrente);
       const atiradores = vivos(s, tropa).filter((u) => classeDeTropa(u.tipo, dados) === 'distancia');
       // antes: a mesma onda, com a ordem direta ao predio
@@ -84,11 +91,24 @@ describe('K-IA-ATAQUE-EM-FORMACAO', () => {
       expect(agora, `onda ${String(n)}`).toBeLessThan(solta);
       const primeiraLinha = Math.max(...frente.map(adiante));
       for (const u of atiradores) expect(adiante(u), `${u.id} na onda ${String(n)}`).toBeLessThan(primeiraLinha);
-      // a cavalaria: na linha da frente ou atras dela, fora da largura da infantaria, no ultimo passo em formacao
+      // a cavalaria: fora da largura da infantaria, no ultimo passo em formacao
       const emFormacao = vivos(aVista, tropa);
-      const largura = emFormacao.filter(daFrente).map(deLado);
+      const largura = emFormacao.filter(daFrente).map((u) => deLado(lugar(u)));
       for (const u of emFormacao.filter((x) => classeDeTropa(x.tipo, dados) === 'montado')) {
-        expect(deLado(u) > Math.max(...largura) || deLado(u) < Math.min(...largura), `${u.id} na onda ${String(n)}`).toBe(true);
+        expect(deLado(lugar(u)) > Math.max(...largura) || deLado(lugar(u)) < Math.min(...largura), `${u.id} na onda ${String(n)}`).toBe(true);
+      }
+      // e com todos parados no lugar, onde cada um esta de fato: a frente, quem atira atras dela, a cavalaria de lado e na linha da frente
+      expect(parados.length, `onda ${String(n)}`).toBeGreaterThan(0);
+      for (const p of parados) {
+        const e = eixo(p.direcao);
+        const daqui = vivos(p.s, tropa);
+        const linha = Math.max(...daqui.filter(daFrente).map(e.adiante));
+        const lados = daqui.filter(daFrente).map(e.deLado);
+        for (const u of daqui.filter((x) => !daFrente(x))) {
+          const montado = classeDeTropa(u.tipo, dados) === 'montado';
+          expect(montado ? e.deLado(u) > Math.max(...lados) || e.deLado(u) < Math.min(...lados) : e.adiante(u) < linha, `${u.id} no passo ${String(p.s.tick)}, onda ${String(n)}`).toBe(true);
+          if (montado) expect(e.adiante(u), `${u.id} no passo ${String(p.s.tick)}`).toBeLessThanOrEqual(linha);
+        }
       }
       return { onda: n, emFormacao: agora, solta, soInfantaria: { emFormacao: espalhados(frente), solta: espalhados(vivos(direto.s, tropa).filter(daFrente)) } };
     });

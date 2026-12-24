@@ -13,7 +13,7 @@ import type { Command } from '../commands';
 import type { GameState, MotivoDeRecusaDeCarga, Unidade } from '../state';
 import type { GameData } from '../data/types';
 import { classeDaUnidade } from '../condicao';
-import { passoAndavel } from '../pathfinding';
+import { passoNovoAndavel } from '../pathfinding';
 import { nextInt } from '../rng';
 import { direcaoDe, passoDaDirecao } from '../combate';
 import { FSM_EM_CARGA, carregaNaInvestida, custoDoPassoDaUnidade } from '../carga';
@@ -108,7 +108,7 @@ function passoEmCarga(state: GameState, antes: Unidade, dados: GameData): GameSt
     if (restante <= 0) return comUnidade(state, fimDaCarga(u));
     const [dx, dy] = passoDaDirecao(u.fsmData.cargaDirecao ?? direcaoDe(u));
     const frente = { gx: u.gx + dx, gy: u.gy + dy };
-    if (!passoAndavel(state, noTile(u), frente, 'livre', dados)) return comUnidade(state, fimDaCarga(u));
+    if (!passoNovoAndavel(state, noTile(u), frente, 'livre', dados)) return comUnidade(state, fimDaCarga(u));
     if (militarOcupa(state, frente, u.id, dados)) {
       return companheiroEmCarga(state, frente, u) ? state : comUnidade(state, fimDaCarga(u));
     }

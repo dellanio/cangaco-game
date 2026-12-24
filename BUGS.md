@@ -30,15 +30,6 @@ Registre com `/bug` ou edite à mão. Se não souber a feature, escreva `?`.
 
 ## Abertos
 
-## BUG-PASSO-CORTA-QUINA — o desvio e o socorro atravessam a diagonal entre duas árvores e prendem o soldado
-- feature: F18e (a quina fechada proíbe a diagonal) e C5 (o desvio de militares)
-- severidade: trava
-- repro: Piancó (`fase-01-pianco`) com o jogador que monta vila; no passo 9.283 o `u17` vai de (31,23) para (32,22), com árvore em (31,22) e em (32,23)
-- esperado: a diagonal pede as duas quinas livres, como na marcha
-- observado: ele entra num bolso cercado e nenhuma marcha o tira de lá; o grupo espera até ele morrer de fome
-- evidência: `PROGRESS.md`, 2026-12-24
-- status: aberto; conserto em `K-MOVIMENTO-PASSO-SEM-CORTAR-QUINA`
-
 ## Polimento
 
 Os três bugs de oscilação de tempo que moravam aqui (BUG-D na F-T1, BUG-E na F-T2b e,

@@ -14,7 +14,7 @@ import type { GameData } from '../data/types';
 import type { TileDeGrid } from '../estradas';
 import { componenteAPe } from '../alcance';
 import { classeDaUnidade } from '../condicao';
-import { buscarCaminho, passoAndavel, tileAndavel } from '../pathfinding';
+import { buscarCaminho, passoAndavel, passoNovoAndavel, tileAndavel } from '../pathfinding';
 import { andar, chegou, comUnidade, militarOcupa, militarParadoEm, noTile, ocioso, semContorno, vagaEmparedadaPor } from '../units/movimento';
 import { emCargaIncontrolavel } from '../carga';
 import { primeiroNoTile } from '../indice-por-tile';
@@ -491,7 +491,7 @@ export function dodgeDe(state: GameState, u: Unidade, dados: GameData): Unidade 
   for (const giro of [-1, 1]) {
     const [dx, dy] = passoDaDirecao(direcao + giro);
     const lado = { gx: u.gx + dx, gy: u.gy + dy };
-    if (!passoAndavel(state, noTile(u), lado, 'livre', dados) || !passoAndavel(state, lado, proximo, 'livre', dados)) continue;
+    if (!passoNovoAndavel(state, noTile(u), lado, 'livre', dados) || !passoNovoAndavel(state, lado, proximo, 'livre', dados)) continue;
     const troca = primeiroNoTile(state, lado.gx, lado.gy, (o) => {
       if (o.id === u.id || o.fsm !== FSM_MARCHANDO || o.lado !== u.lado || classeDaUnidade(o.tipo, dados) !== 'militar') return false;
       const dele = o.fsmData.caminho?.[0];

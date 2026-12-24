@@ -7,6 +7,7 @@ import type { GameState } from '../src/sim/state';
 import publicada from './fixtures/MIG-ciclo-referencia.json';
 import { deslocar, estadoTransladado } from './helpers/fixture-save-transladado';
 // A referencia foi gravada no mundo versionado; na corrida transladada ela anda de +K com ele (K-TERRENO-MUNDO-DESLOCADO).
+// Os estados do 1000 em diante foram regravados em K-MOVIMENTO-PASSO-SEM-CORTAR-QUINA (PROGRESS, 2026-12-24): no 758 um obreiro cortava a quina do armazem.
 const versionado = process.env['CANGACO_MUNDO_VERSIONADO'];
 const mundo = versionado === undefined ? null : JSON.parse(versionado) as { k: number; largura: number; altura: number };
 const ref = mundo === null ? publicada : {

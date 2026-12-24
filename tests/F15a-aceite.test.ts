@@ -58,7 +58,9 @@ const TETO_DA_GAVETA = gameData.producao.estoqueInternoPorPredio.saida;
 // Lajedo ao norte, pedreira recuada: o trajeto novo tem quatro ticks de fila.
 // I-MOVIMENTO-OBREIRO-OCUPA-O-CANTEIRO (2026-10-11): o obreiro trabalha num posto em volta da obra e
 // o ocupa; remedido: 5 ticks (o intervalo entre depositos nao muda).
-const ATRASO_DA_COLISAO = colisaoCivilLigada(gameData) ? 5 : 0;
+// K-MOVIMENTO-PASSO-SEM-CORTAR-QUINA (2026-12-24): o ocioso nao sai mais de lado pela quina da casa, e para noutro
+// tile; remedido: 2 ticks. Qual espera sumiu da primeira viagem nao foi isolado.
+const ATRASO_DA_COLISAO = colisaoCivilLigada(gameData) ? 2 : 0;
 const CICLO = gameData.producao.receitas.quarry?.ticksDoCiclo ?? 0;
 /**
  * F-T3 — entre um deposito e o seguinte ha agora a IDA ao tile e a VOLTA. O

@@ -15,7 +15,9 @@ it('MIG-A wood-stone-delivery: marcos MIG-B',()=>{
  let s=estadoNovo({modo:'livre'}); const a=aberturaDaFaseA(s), m=criarMedidor(s,a);
  for(let t=0;t<4500;t++){s=step(s,comandosNoTick(s,a,t));m.observar(s);}
  const r=m.resultado(); expect(r.recusas).toEqual([]);
- expect(r.marcos['primeira-entrega:stone']).toBe(1853); expect(r.marcos['primeira-entrega:timber']).toBe(2019);
+ // K-MOVIMENTO-PASSO-SEM-CORTAR-QUINA: eram 1853 e 2019; do passo 171 em diante o ocioso nao sai mais pela quina do armazem,
+ // e as obras mudam de ordem (medido: a pedreira fica pronta no 741, e nao no 1156; o lenhador no 665, e nao no 482)
+ expect(r.marcos['primeira-entrega:stone']).toBe(1526); expect(r.marcos['primeira-entrega:timber']).toBe(1884);
  expect(r.entregueAoArmazem['stone']).toBe(15); expect(r.entregueAoArmazem['timber']).toBe(16);
 });
 it('MIG-A training-formation-peace',()=>{

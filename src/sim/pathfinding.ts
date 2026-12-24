@@ -332,6 +332,23 @@ export function passoAndavel(
   return footprintsDe(state, dados).caixas.some((c) => dentro(de, c) && dentro(proximo, c));
 }
 
+/**
+ * K-MOVIMENTO-PASSO-SEM-CORTAR-QUINA — quem ESCOLHE um passo fora do A* (o desvio, o passo de lado, a investida, a troca de lugar) pergunta
+ * por aqui: o `passoAndavel` e, na diagonal, a mesma quina do A* (`quinaLivre`): arvore, agua, serra ou predio num dos dois lados fecha.
+ * Sem isto o desvio passava entre duas arvores e prendia o soldado onde a marcha nao o tirava. No KaM todo passo pergunta por
+ * `CanWalkDiagonally` (`src/units/actions/KM_UnitActionWalkTo.pas:587`, `:867`). Conferir um passo ja comecado continua com o
+ * `passoAndavel`: ninguem volta atras no meio dele.
+ */
+export function passoNovoAndavel(
+  state: Pick<GameState, 'predios' | 'estradas' | 'recursos'>, de: TileDeGrid, proximo: TileDeGrid,
+  modo: ModoDeBusca, dados: GameData = gameData,
+): boolean {
+  if (!passoAndavel(state, de, proximo, modo, dados)) return false;
+  if (de.gx === proximo.gx || de.gy === proximo.gy) return true;
+  return passoAndavel(state, de, { gx: proximo.gx, gy: de.gy }, 'livre', dados)
+    && passoAndavel(state, de, { gx: de.gx, gy: proximo.gy }, 'livre', dados);
+}
+
 /** F-T1 — o tile e transponivel no MAPA? Fora da grade do mapa, nao. Indexado pela
  *  largura DO MAPA, que nao e obrigatoriamente a de `mapaPadrao`: teste que
  *  redeclara o tamanho do mundo (F17c) segue com o mapa carregado de 128. */

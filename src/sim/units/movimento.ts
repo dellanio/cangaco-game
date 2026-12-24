@@ -10,7 +10,7 @@ import { custoDoPassoDaUnidade } from '../carga';
 import type { DadosDaFsm, GameEvent, GameState, Predio, Unidade } from '../state';
 import type { GameData } from '../data/types';
 import type { TileDeGrid } from '../estradas';
-import { passoAndavel } from '../pathfinding';
+import { passoNovoAndavel } from '../pathfinding';
 import { classeDaUnidade } from '../condicao';
 import { colisaoCivilLigada, largadaCivil, largou } from '../colisao';
 import { abrirIndice, acompanharTroca, fecharIndice, primeiroNoTile, primeiroQueOcupa } from '../indice-por-tile';
@@ -118,7 +118,7 @@ export function militarParadoEm(state: GameState, tile: TileDeGrid, quem: string
  * C5 — o DESVIO do KaM ("Go around busy units", `AVOID_TIMEOUT`): uma busca em largura do
  * tile atual ao destino que trata os tiles de militares como bloqueados, numa caixa que cobre
  * os dois com `margemDoDesvioMilitar` tiles de folga (limite de busca). Vizinhanca 8 em ordem
- * fixa, passo pelo `passoAndavel` do A*: deterministico. Devolve o caminho SEM o tile atual,
+ * fixa, passo pelo `passoNovoAndavel` (a quina do A* tambem): deterministico. Devolve o caminho SEM o tile atual,
  * ou `null` se nao ha como contornar dentro da caixa.
  */
 function desvio(
@@ -146,7 +146,7 @@ function desvio(
     for (const d of VIZINHOS_8) {
       const t = { gx: aqui.gx + d.gx, gy: aqui.gy + d.gy };
       if (t.gx < x0 || t.gx > x1 || t.gy < y0 || t.gy > y1 || veio.has(chave(t)) || ocupado(t)) continue;
-      if (!passoAndavel(state, aqui, t, 'livre', dados)) continue;
+      if (!passoNovoAndavel(state, aqui, t, 'livre', dados)) continue;
       veio.set(chave(t), aqui);
       fila.push(t);
     }
@@ -185,7 +185,7 @@ export function semContorno(state: GameState, u: Unidade, destino: TileDeGrid, d
 function cercadoPorParados(state: GameState, tile: TileDeGrid, quem: string, dados: GameData): boolean {
   for (const d of VIZINHOS_8) {
     const t = { gx: tile.gx + d.gx, gy: tile.gy + d.gy };
-    if (passoAndavel(state, t, tile, 'livre', dados) && militarParadoEm(state, t, quem, dados) === null) return false;
+    if (passoNovoAndavel(state, t, tile, 'livre', dados) && militarParadoEm(state, t, quem, dados) === null) return false;
   }
   return true;
 }

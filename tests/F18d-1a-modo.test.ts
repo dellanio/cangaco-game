@@ -232,7 +232,8 @@ describe('F18d-1a — o aceite do BUILD_PLAN', () => {
       // CHAVE da colisao civil (decisao do operador; a faixa foi recusada porque aceitaria
       // deriva futura sem avisar). Ligada, chega 4 ticks ANTES (medido): HIPOTESE, o ocioso
       // empurrado da porta fica mais perto. Acaso da geometria, nao ganho de desenho.
-      escoouNoTick: colisaoCivilLigada(gameData) ? 39 : 43,
+      // K-MOVIMENTO-PASSO-SEM-CORTAR-QUINA (2026-12-24): o serf nao corta mais a quina da casa; remedido 40 (era 39)
+      escoouNoTick: colisaoCivilLigada(gameData) ? 40 : 43,
       pedreiro: 'esperando_insumo', // sem rocha ao alcance, nao ha ciclo novo
       pedraNaGavetaDaPedreira: 0,
       pedraNoArmazem: STONE_INICIAL - 2 + 5, // e nada mais: nao houve producao nova

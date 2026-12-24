@@ -7,7 +7,8 @@
 //                                                              `donoDoTile`) e o hash da base e o do estado SEM eles: o teste do M1 compara contra ela
 //   tests/fixtures/gravacao-solo-referencia.hashes-da-vila.json  o estado SEM a tropa e sem a nevoa, gravado com a simulacao de `5f53e92a`
 //                                                              (antes das regras de batalha do B2 da Fase K). Nao se regrava daqui: e a prova de
-//                                                              que so a tropa mudou. A gravacao passou a `versao: 2` sem mudar comando nenhum
+//                                                              que so a tropa mudou. A gravacao passou a `versao: 2` sem mudar comando nenhum.
+//                                                              Do 2500 em diante, a de K-MOVIMENTO-PASSO-SEM-CORTAR-QUINA (PROGRESS, 2026-12-24)
 //   tests/fixtures/gravacao-solo-referencia.hashes-atual.json  os hashes do estado de HOJE (o que `npm run replay` imprime)
 // Sem argumento: reproduz a gravacao que ja esta no disco e regrava so o `-atual`. `--regravar-tudo`: grava a partida de novo
 // (gravacao + base): so de proposito. A base e a prova de nao-regressao do M1 e do M2: hash que muda sem a sim ter mudado de
