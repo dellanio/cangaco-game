@@ -89,6 +89,9 @@ def parede(m, a, b, z0, z1, mat, furos=(), fundo=0.1, tom=None, pe=True, passo_z
 
 def _cx(m, x0, x1, w0, w1, z0, z1, mat, fora, **k):
     y0, y1 = sorted((w0 * fora, w1 * fora))
+    # a casa do cenario e muita e nao se aproxima: sem o chanfro da moldura, que nela tem um ponto de tela, e sem a face encostada na parede
+    if getattr(m, 'de_cenario', False):
+        k.pop('chanfro', None); k['sem'] = (*k.get('sem', ()), 'y+' if fora < 0 else 'y-')
     m.caixa(x0, x1, y0, y1, z0, z1, mat, **k)
 
 
@@ -296,7 +299,8 @@ def cumeeira_de_palha(m, a, b, raio=0.12, tom=1.12):
 
 def caibros(m, x0, x1, y_beiral, z_beiral, y_alto, z_alto, vao=0.42):
     """As pontas dos caibros sob o beiral, e o madeirame que aparece quando a telha cai."""
-    if m.nivel == 2: return
+    # a casa do cenario nao cai: o madeirame dela nunca aparece
+    if m.nivel == 2 or getattr(m, 'de_cenario', False): return
     n = max(2, round((x1 - x0) / (vao if m.nivel == 0 else 1.2)))
     with m.fase('esqueleto'):
         for i in range(n + 1):

@@ -135,7 +135,7 @@
         },
         {
           "tipo": "axe_fighter",
-          "quantidade": 3
+          "quantidade": 2
         },
         {
           "tipo": "bowman",
@@ -229,7 +229,7 @@
         },
         {
           "tipo": "militia",
-          "quantidade": 8,
+          "quantidade": 10,
           "gx": 60,
           "gy": 93
         },

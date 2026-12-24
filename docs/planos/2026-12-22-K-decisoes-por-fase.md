@@ -9,7 +9,7 @@ Os tempos de marcha saem de `node tools/sertao/tempos-da-campanha.mjs`, que usa 
 nunca muda a célula lógica. Se um enfeite parecer obstáculo e não for, sai.
 
 ## 1. Piancó — caatinga em volta da cacimba
-- **Decisão:** crescer antes de atacar. Doze cabras não derrubam o acampamento de treze com quartel; com machado e quartel, derrubam.
+- **Decisão:** crescer antes de atacar. Doze cabras não derrubam o acampamento de dezesseis; com oficina, quartel e uns vinte homens, derrubam.
 - **Pista:** a fala de Severino na abertura, o objetivo com o andamento e o lajedo único ao lado da vila: pedra acaba.
 - **Primeira pressão:** três cabras pelo leste no passo 2.800, com aviso no 2.400 ("gente vindo").
 - **Reação:** 400 passos entre o aviso e a chegada ao mapa, mais a travessia inteira. A tropa inicial segura as três levas se ficar em casa.
@@ -58,7 +58,7 @@ nunca muda a célula lógica. Se um enfeite parecer obstáculo e não for, sai.
 - **Paisagem:** morro com o posto em cima, corredor entre duas serras até a borda, poeira clara na estrada da fuga.
 
 ## 8. Santa Rita — o canavial
-- **Decisão:** em que ordem derrubar quatro alvos longe um do outro, e com quem.
+- **Decisão:** em que ordem derrubar quatro alvos longe um do outro, e com quem: só a tropa do começo, ou mais facão da oficina, que custa prazo.
 - **Pista:** os quatro lugares têm botão. A guarda é de lança: cavalo de frente morre.
 - **Primeira pressão:** o prazo de 12.000, com avisos no 8.000 e no 10.400.
 - **Reação:** a cavalaria escolhe o próximo alvo depois de cada queda; o facão a pé abre a guarda de lança.

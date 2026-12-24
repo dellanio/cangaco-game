@@ -293,8 +293,9 @@ function casaDaTropa(s: GameState, plano: PlanoDaVila, dados: GameData): TileDeG
 
 /** Quantos tiles a tropa anda de cada vez antes de esperar os de tras. */
 const LANCE = 12;
-/** Tropa junta: ninguem mais longe que isto do meio. */
+/** Tropa junta: ninguem mais longe que isto do meio. A fileira de 50 homens ocupa mais chao: com a folga da pequena ela se juntava e avancava sem fim, no mesmo lugar. */
 const JUNTOS = 6;
+const juntos = (homens: number): number => Math.max(JUNTOS, Math.ceil(homens / 5));
 /** Daqui para dentro os lances encurtam: o alvo tem guarda, e a guarda pode estar na nevoa. */
 const PERTO_DO_ALVO = 30;
 const RAIO_DO_PERIGO = 13;
@@ -367,7 +368,7 @@ export function ordensDaSaida(s: GameState, dados: GameData, lembra: Lembranca, 
   const objetivo = alvoDaSaida(s, dados, meio);
   const alvo = naFrente ?? objetivo;
   if (alvo === null) return [];
-  const espalhada = tropa.filter((u) => longe(u, meio) > JUNTOS).length > tropa.length * 0.1;
+  const espalhada = tropa.filter((u) => longe(u, meio) > juntos(tropa.length)).length > tropa.length * 0.1;
   const direcao = direcaoEntre(meio, alvo) ?? 0;
   if (espalhada && lembra.alvo !== 'juntar') {
     const t = piso(meio);

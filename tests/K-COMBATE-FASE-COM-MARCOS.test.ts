@@ -18,12 +18,14 @@ import { quemFoge } from '../src/sim/systems/marcos-da-fase';
 import { step } from '../src/sim/tick';
 import { validarCampanha } from '../tools/data-rules.js';
 import { gravarEvidencia } from './helpers/evidence';
+import { lugarPara } from './helpers/jogador-da-vila';
 
 type Marco = readonly [tick: number, id: string];
 const LADO_INIMIGO = 1;
 const ITABAIANA = 'fase-07-itabaiana';
 const JOAO_PESSOA = 'fase-09-joao-pessoa';
 const CABEDELO = 'fase-10-cabedelo';
+const DE_CONSTRUIR = readdirSync('data/campanha').map((a) => JSON.parse(readFileSync(`data/campanha/${a}`, 'utf8')) as { id: string; modo: string }).filter((f) => f.modo === 'construir').map((f) => f.id);
 
 const doJogador = (s: GameState, dados: GameData): Unidade[] => s.unidades.ordem.map((id) => s.unidades.porId[id])
   .filter((u): u is Unidade => u?.lado === LADO_DO_JOGADOR && classeDaUnidade(u.tipo, dados) === 'militar');
@@ -209,6 +211,24 @@ describe('K-COMBATE-FASE-COM-MARCOS', () => {
     expect(hashDoEstado(carregado)).toBe(hashDoEstado(inteiro));
   });
 
+  it('aceite 7: toda fase de construir comeca com quem construa, e a primeira rua e a primeira obra ficam prontas', () => {
+    const feitas: Record<string, number> = {};
+    for (const id of DE_CONSTRUIR) {
+      const dados = dadosDaFase(id);
+      let s = criarFase(id, dados);
+      const meus = Object.values(s.unidades.porId).filter((u) => u.lado === LADO_DO_JOGADOR).map((u) => u.tipo);
+      expect(meus, id).toEqual(expect.arrayContaining(['serf', 'laborer']));
+      const lugar = lugarPara(s, 'inn', dados);
+      if (lugar === null) throw new Error(`${id}: a bodega nao tem lugar nem rua ate o armazem`);
+      s = step(s, [{ type: 'PlaceBlueprint', buildingId: 'inn', gx: lugar.gx, gy: lugar.gy }, { type: 'PlaceRoad', tiles: lugar.rua }], dados);
+      const pronta = (): boolean => Object.values(s.predios.porId).some((p) => p.gx === lugar.gx && p.gy === lugar.gy && p.estado === 'completo');
+      while (!pronta() && s.tick < 2700) s = step(s, [], dados);
+      feitas[id] = pronta() ? s.tick : -1;
+    }
+    gravarEvidencia('K-COMBATE-FASE-COM-MARCOS-obra', { feitas });
+    expect(Object.entries(feitas).filter(([, t]) => t < 0)).toEqual([]);
+  });
+
   it('aceite 1: as dez fases tem marcos com nome proprio, e o validador recusa o que a fase nao tem', () => {
     const { fases } = dadosDaFase(ITABAIANA).campanha;
     expect(fases).toHaveLength(10);
@@ -222,6 +242,9 @@ describe('K-COMBATE-FASE-COM-MARCOS', () => {
     const erros = (troca: Record<string, unknown>, id = ITABAIANA): string[] => validarCampanha(cru, { ...brutas, [id]: { ...brutas[id], ...troca } });
     expect(erros({})).toEqual([]);
     const marco = (q: Record<string, unknown>): Record<string, unknown> => ({ marcos: [{ id: 'x', quando: q }] });
+    // a serra do corredor, como o mapa a tem
+    const serra = (brutas[ITABAIANA]?.mapa as { linhas: string[] }).linhas[53]!.indexOf('m');
+    expect(serra).toBeGreaterThan(0);
     const ruins: [string, Record<string, unknown>][] = [
       ['tipo de fora', marco({ tipo: 'lua-cheia' })],
       ['predio que ninguem tem', marco({ tipo: 'predio-caido', lado: 1, predio: 'church', quantos: 1 })],
@@ -230,8 +253,9 @@ describe('K-COMBATE-FASE-COM-MARCOS', () => {
       ['area fora do mapa', marco({ tipo: 'area-alcancada', lado: 0, gx: 400, gy: 3, raio_tiles: 4 })],
       ['portao em fase sem portao', marco({ tipo: 'portao', momento: 'aberto' })],
       ['fuga sem quem fuja', { fuga: { ...(brutas[ITABAIANA]?.fuga as object), unidade: 'priest' } }],
-      ['rota pela pedra', { fuga: { ...(brutas[ITABAIANA]?.fuga as object), rota: [{ gx: 98, gy: 53 }] } }],
+      ['rota pela pedra', { fuga: { ...(brutas[ITABAIANA]?.fuga as object), rota: [{ gx: serra, gy: 53 }] } }],
     ];
+    expect(erros(ruins.at(-1)![1])).toEqual([expect.stringContaining('fora de chao livre')]);
     for (const [nome, troca] of ruins) expect(erros(troca), nome).not.toEqual([]);
     const portao = brutas[JOAO_PESSOA]?.portao as object;
     expect(erros({ portao: { ...portao, abre_segundos: 10 } }, JOAO_PESSOA)).not.toEqual([]);

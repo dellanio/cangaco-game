@@ -23,6 +23,15 @@ async function roteiro({ page, capturar, afirmar }) {
   }
   const CONTINUAR = '#falas [data-acao="continuar"]';
 
+  // 0. a dica espera a fala: em Santa Rita ela ja nasce com a fase, e so aparece depois da abertura
+  await page.goto(`${origem}/sertao.html?campanha=fase-08-santa-rita`);
+  await pronta();
+  await page.waitForFunction(() => window.document.querySelector('#dica')?.hidden === false, { timeout: ESPERA });
+  const mostraDica = () => ver(() => window.getComputedStyle(window.document.querySelector('#dica')).display !== 'none');
+  afirmar(await caixaAberta() && !(await mostraDica()), 'com a fala aberta a dica nao aparece por baixo');
+  await page.keyboard.press('Escape');
+  afirmar(!(await caixaAberta()) && await mostraDica(), 'fechada a fala, a dica volta');
+
   // 1. a abertura: o jogo espera, e nem tecla nem clique passam dela
   await page.goto(`${origem}/sertao.html?campanha=fase-10-cabedelo`);
   await pronta();

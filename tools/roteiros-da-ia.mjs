@@ -16,7 +16,7 @@ const at = (aPartirDe_segundos, homens, intervalo_segundos) => (intervalo_segund
   ? { aPartirDe_segundos, homens } : { repetir: true, aPartirDe_segundos, homens, intervalo_segundos });
 
 export const ROTEIROS = {
-  'fase-01-pianco': { reforco: { segundos: 150, maximoDaSobra: 4, tipos: ['militia'] }, ataques: [],
+  'fase-01-pianco': { reforco: { segundos: 150, maximoDaSobra: 0, tipos: ['militia'] }, ataques: [],
     obras: [{ id: 'woodcutters', gx: 83, gy: 51, aPartirDe_segundos: 240 }, { id: 'farm', gx: 90, gy: 55, aPartirDe_segundos: 600 }, { id: 'watchtower', gx: 80, gy: 59, aPartirDe_segundos: 900 }] },
   'fase-02-patos': { reforco: { segundos: 140, maximoDaSobra: 8, tipos: ['militia', 'bowman'] }, ataques: [at(900, 5, 420)],
     obras: [{ id: 'watchtower', gx: 86, gy: 85, aPartirDe_segundos: 300 }, { id: 'swine_farm', gx: 81, gy: 92, aPartirDe_segundos: 600 }, { id: 'watchtower', gx: 91, gy: 95, aPartirDe_segundos: 1000 }] },
@@ -30,7 +30,7 @@ export const ROTEIROS = {
   'fase-10-cabedelo': { reforco: { segundos: 60, maximoDaSobra: 32, tipos: ['sword_fighter', 'crossbowman', 'pikeman', 'knight'] }, ataques: [at(240, 10, 200)], obras: [] },
 };
 /** Tropa a mais no comeco, onde a fase estava fraca demais (o jogador so de ataque vencia a fase 1). */
-const TROPA_A_MAIS = { 'fase-01-pianco': [{ tipo: 'militia', quantidade: 7, gx: 88, gy: 62 }] };
+const TROPA_A_MAIS = { 'fase-01-pianco': [{ tipo: 'militia', quantidade: 8, gx: 88, gy: 62 }] };
 /** Quem constroi as obras e o material delas, no armazem do inimigo. */
 const OBREIROS = [{ tipo: 'laborer', quantidade: 3 }, { tipo: 'serf', quantidade: 3 }];
 const MATERIAL = { timber: 30, stone: 30 };

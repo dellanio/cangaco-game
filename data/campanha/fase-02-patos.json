@@ -132,7 +132,7 @@
         },
         {
           "tipo": "militia",
-          "quantidade": 8,
+          "quantidade": 10,
           "gx": 32,
           "gy": 40
         }
@@ -165,7 +165,7 @@
       "unidades": [
         {
           "tipo": "militia",
-          "quantidade": 8,
+          "quantidade": 6,
           "gx": 96,
           "gy": 102
         },

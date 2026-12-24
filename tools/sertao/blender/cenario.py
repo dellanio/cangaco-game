@@ -100,8 +100,8 @@ def fachada(m, x0, x1, y, alto, furos, cunhal=True):
     with m.bando(1.0):
         parede(m, (x0, y), (x1, y), 0.10, alto, 'cal', furos, tom=(1.0,) * 3, passo_z=0.7)
     with m.fase('objeto'):
-        m.caixa(x0 - 0.01, x1 + 0.01, y - 0.03, y + 0.2, FUNDO, 0.12, 'pedra', tom=(0.92,) * 3, sem=('x-', 'x+'))
-        m.caixa(x0, x1, y - 0.06, y, alto - 0.08, alto + 0.01, 'cal', tom=(1.15, 1.12, 1.05), sem=('x-', 'x+'))
+        m.caixa(x0 - 0.01, x1 + 0.01, y - 0.03, y + 0.2, FUNDO, 0.12, 'pedra', tom=(0.92,) * 3, sem=('x-', 'x+', 'y+', 'z-'))
+        m.caixa(x0, x1, y - 0.06, y, alto - 0.08, alto + 0.01, 'cal', tom=(1.15, 1.12, 1.05), sem=('x-', 'x+', 'y+'))
         if cunhal and m.nivel < 2:
             for x in (x0, x1 - 0.09): m.caixa(x, x + 0.09, y - 0.025, y, 0.12, alto - 0.08, 'cal', tom=(1.12, 1.09, 1.02), sem=('z-', 'z+', 'y+'))
 
@@ -114,33 +114,33 @@ def costas(m, x0, x1, y, alto):
 def sobrado(m):
     """Dois pavimentos: tres portas embaixo, tres janelas de pulpito em cima com sacada corrida de ferro."""
     x0, x1, y0, y1 = -1.42, 1.42, -1.32, 1.06
-    m.coluna, m.lance = 0.30, 0.8
+    m.coluna, m.lance, m.de_cenario = 0.30, 0.8, True
     portas = [(0.30 + 0.88 * i, 0.68 + 0.88 * i, 0.0, 0.74, 'porta-verde' if i != 1 else 'porta-azul') for i in range(3)]
-    janelas = [(0.30 + 0.88 * i, 0.66 + 0.88 * i, 0.98, 1.56, 'janela-verde') for i in range(3)]
+    janelas = [(0.30 + 0.88 * i, 0.68 + 0.88 * i, 0.98, 1.56, 'janela-verde') for i in range(3)]
     fachada(m, x0, x1, y0, 1.86, portas + janelas)
     costas(m, x0, x1, y1, 1.70)
     with m.fase('objeto'):
-        m.caixa(x0 + 0.12, x1 - 0.12, y0 - 0.24, y0, 0.98, 1.05, 'pedra', tom=(1.05,) * 3)
+        m.caixa(x0 + 0.12, x1 - 0.12, y0 - 0.24, y0, 0.98, 1.05, 'pedra', tom=(1.05,) * 3, sem=('y+', 'z-'))
         if m.nivel < 2:
-            m.caixa(x0 + 0.12, x1 - 0.12, y0 - 0.235, y0 - 0.215, 1.32, 1.35, 'metal', tom=(0.4,) * 3)
+            m.caixa(x0 + 0.12, x1 - 0.12, y0 - 0.235, y0 - 0.215, 1.32, 1.35, 'metal', tom=(0.4,) * 3, sem=() if m.nivel == 0 else ('y+', 'z-', 'z+', 'x-', 'x+'))
         if m.nivel == 0:
             for i in range(14):
                 x = x0 + 0.14 + (x1 - x0 - 0.28) * i / 13
                 m.vara((x, y0 - 0.225, 1.05), (x, y0 - 0.225, 1.33), 0.008, mat='metal', lados=3, tom=(0.4,) * 3, pontas=False)
-    telhado_duas_aguas(m, x0, x1, y0, y1, 1.84, 2.32, 'telha', beiral=0.16, oitao=0.05, meio=0.55, tom=0.98)
+    telhado_duas_aguas(m, x0, x1, y0, y1, 1.84, 2.32, 'telha', beiral=0.16, oitao=0.05, meio=0.55, tom=0.98, forro=False)
 
 
 @peca('porta-e-janela', (1500, 420, 90))
 def porta_e_janela(m):
     """Duas casas geminadas de porta e janela, baixas, debaixo do mesmo telhado, com o quintal nas costas."""
     x0, x1, y0, y1 = -1.49, 1.49, -1.30, 0.86
-    m.coluna, m.lance = 0.30, 0.8
+    m.coluna, m.lance, m.de_cenario = 0.30, 0.8, True
     furos = [(0.22, 0.58, 0.0, 0.78, 'porta-crua'), (0.86, 1.22, 0.30, 0.76, 'janela-azul'), (1.74, 2.10, 0.0, 0.78, 'porta-azul'), (2.38, 2.74, 0.30, 0.76, 'janela-crua')]
     fachada(m, x0, x1, y0, 1.08, furos)
     if m.nivel < 2:
         with m.fase('objeto'): m.caixa(-0.05, 0.05, y0 - 0.03, y0, 0.12, 1.0, 'cal', tom=(1.12, 1.09, 1.02), sem=('z-', 'z+', 'y+'))
     costas(m, x0, x1, y1, 0.98)
-    telhado_duas_aguas(m, x0, x1, y0, y1, 1.10, 1.58, 'telha', beiral=0.18, oitao=0.0, meio=0.52, tom=1.02)
+    telhado_duas_aguas(m, x0, x1, y0, y1, 1.10, 1.58, 'telha', beiral=0.18, oitao=0.0, meio=0.52, tom=1.02, forro=False)
     with m.fase('objeto'):
         # o quintal: muro baixo de tijolo cru e a bacia de lavar
         m.caixa(x0, x1, 1.34, 1.44, FUNDO, 0.34, 'taipa', tom=(0.95,) * 3, sem=('x-', 'x+'))
@@ -151,7 +151,7 @@ def porta_e_janela(m):
 def platibanda(m):
     """Casa de platibanda: a fachada passa do telhado em degraus, com friso de cal, e a agua cai para tras."""
     x0, x1, y0, y1 = -1.44, 1.44, -1.32, 0.92
-    m.coluna, m.lance = 0.30, 0.8
+    m.coluna, m.lance, m.de_cenario = 0.30, 0.8, True
     furos = [(0.26, 0.62, 0.22, 0.80, 'janela-crua'), (1.18, 1.70, 0.0, 0.86, 'porta-verde'), (2.24, 2.60, 0.22, 0.80, 'janela-crua')]
     fachada(m, x0, x1, y0, 1.12, furos)
     perfil = [(x0, 0.0), (x1, 0.0), (x1, 0.24), (0.86, 0.24), (0.70, 0.40), (0.30, 0.40), (0.0, 0.54), (-0.30, 0.40), (-0.70, 0.40), (-0.86, 0.24), (x0, 0.24)]
@@ -265,7 +265,7 @@ def esteira_de_fruta(m):
     with m.fase('objeto'):
         montes = ((-0.32, 0.12, '#8d9a45'), (0.02, 0.14, '#c98a35'), (0.34, 0.10, '#b5532f'), (-0.18, -0.16, '#c9a23c'), (0.18, -0.16, '#8d9a45'))
         for x, y, cor in montes[:5 if m.nivel == 0 else 3]:
-            if m.nivel == 2: m.caixa(x - 0.12, x + 0.12, y - 0.10, y + 0.10, 0.018, 0.10, 'liso', tom=linear(cor))
+            if m.nivel == 2: m.caixa(x - 0.12, x + 0.12, y - 0.10, y + 0.10, 0.018, 0.10, 'liso', tom=linear(cor), sem=('z-', 'x-', 'x+', 'y+'))
             else: m.torno((x, y, 0.018), [(0.13, 0.0), (0.115, 0.05), (0.06, 0.10), (0.0, 0.12)], 'liso', lados=7, tom=linear(cor))
         if m.nivel == 0: m.torno((0.44, -0.18, 0.018), [(0.07, 0.0), (0.10, 0.12), (0.085, 0.12), (0.06, 0.03), (0.0, 0.03)], 'palha', lados=8, tom=(1.1,) * 3)
 
@@ -280,4 +280,5 @@ def cordao(m):
         for i in range(4):
             x = -0.375 + 0.25 * i
             r = m.acaso(0.075, 0.095)
-            m.torno((x, m.acaso(-0.015, 0.015), 0), [(r, 0.0), (r * 0.95, 0.05), (r * 0.5, 0.10), (0.0, 0.115)], 'liso', lados=5, tom=tuple(m.acaso(0.80, 0.95) * k for k in (1.0, 0.97, 0.90)))
+            perfil = [(r, 0.0), (r * 0.95, 0.05), (r * 0.5, 0.10), (0.0, 0.115)] if m.nivel == 0 else [(r, 0.0), (r * 0.8, 0.075), (0.0, 0.115)]
+            m.torno((x, m.acaso(-0.015, 0.015), 0), perfil, 'liso', lados=5 if m.nivel == 0 else 4, tom=tuple(m.acaso(0.80, 0.95) * k for k in (1.0, 0.97, 0.90)))

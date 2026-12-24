@@ -41,7 +41,7 @@ import type { TileDeGrid } from './estradas';
 import { ehCampoPlanejado } from './campos';
 import { obraTrabalhavel } from './obra';
 import { alvosDeAproximacao } from './aproximacao';
-import { alcancavelAPe } from './alcance';
+import { alcancavelAPe, componenteAPe } from './alcance';
 import { buscarCaminho, tileAndavel } from './pathfinding';
 import type { Caminho, ModoDeBusca } from './pathfinding';
 import {
@@ -781,8 +781,22 @@ function postosTomados(state: GameState, predioId: string, quem: string): Set<st
   return r;
 }
 
-/** O primeiro posto livre da obra para `quem`, fora de `evitar`. O posto nao e reserva a parte: vive
- *  no `fsmData` de quem o tem, e sai com ele em todo ramo (ocioso, morto, tarefa liberada). */
+/** `quem` chega a pe ao tile? Pelo indice de alcance, sem busca; so quem esta debaixo de um lote (fora do grafo) paga o A*. */
+function chegaAoTile(state: GameState, quem: string, dados: GameData): (t: TileDeGrid) => boolean {
+  const u = state.unidades.porId[quem];
+  if (u === undefined) return () => true;
+  const aqui = componenteAPe(state, u, dados);
+  return aqui === -1 ? (t) => caminhoAteOPosto(state, quem, t, dados) !== null : (t) => componenteAPe(state, t, dados) === aqui;
+}
+
+/**
+ * O primeiro posto livre da obra para `quem`, fora de `evitar`. O posto nao e reserva a parte: vive
+ * no `fsmData` de quem o tem, e sai com ele em todo ramo (ocioso, morto, tarefa liberada).
+ *
+ * K-OBRA-POSTO-ONDE-SE-CHEGA — so conta o posto aonde ele chega: a ordem e fixa, e um bolso entre arvores
+ * no comeco dela era tentado de novo a cada passo, para sempre. Sem nenhum posto na volta, a porta serve,
+ * primeiro fora da rua, que e por onde o material passa.
+ */
 export function postoLivreDaObra(
   state: GameState, predioId: string, quem: string, dados: GameData = gameData,
   evitar: (t: TileDeGrid) => boolean = () => false,
@@ -790,7 +804,12 @@ export function postoLivreDaObra(
   const predio = state.predios.porId[predioId];
   if (predio === undefined || predio.estado !== 'obra') return undefined;
   const tomados = postosTomados(state, predioId, quem);
-  return postosDaObra(state, predio, dados).find((t) => !tomados.has(chaveDeTile(t)) && !evitar(t));
+  const chega = chegaAoTile(state, quem, dados);
+  const naVolta = postosDaObra(state, predio, dados).filter(chega);
+  const porta = naVolta.length > 0 ? [] : tilesDaPorta(predio, dados).filter(chega);
+  const naRua = (t: TileDeGrid): boolean => ehEstrada(state.estradas, t) || ehPlanejada(state.estradasPlanejadas, t);
+  const postos = naVolta.length > 0 ? naVolta : [...porta.filter((t) => !naRua(t)), ...porta.filter(naRua)];
+  return postos.find((t) => !tomados.has(chaveDeTile(t)) && !evitar(t));
 }
 
 /** O caminho a pe do obreiro ate o posto dele. */

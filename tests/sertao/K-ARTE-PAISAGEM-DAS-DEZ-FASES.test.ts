@@ -148,6 +148,37 @@ describe('K-ARTE-PAISAGEM-DAS-DEZ-FASES', () => {
     expect(longe.mundo.cenario.portao).toBe(0);
   }, 120_000);
 
+  it('quem descobre o portao ja o acha no lugar, e quem o deixou de ver guarda a ultima vista', async () => {
+    const { abrirTela, estado } = await abrirFase(JOAO_PESSOA);
+    const { portaoDoMapa } = await import('../../src/three/sertao/mundo/cenario');
+    const portao = portaoDoMapa()!;
+    const [gx, gy] = portao.celulas[0]!;
+    const semPedra = (s: typeof estado): typeof estado => ({ ...s, recursos: Object.fromEntries(Object.entries(s.recursos).filter(([c]) => !portao.chaves.has(c))) });
+    const homem = estado.unidades.porId[estado.unidades.ordem.find((id) => estado.unidades.porId[id]!.lado === 0)!]!;
+    const largura = (await import('../../src/sim/data')).gameData.mapa.largura;
+    /** Um homem na boca do portao, e a nevoa aberta em volta dele. */
+    const naBoca = (s: typeof estado): typeof estado => {
+      const bits = [...(s.descoberto?.['0'] ?? [])];
+      for (let z = gy - 4; z <= gy + 6; z += 1) for (let x = gx - 6; x <= gx + 4; x += 1) { const i = z * largura + x; bits[i >>> 5] = ((bits[i >>> 5] ?? 0) | (1 << (i & 31))) >>> 0; }
+      return { ...s, descoberto: { ...s.descoberto, 0: bits }, unidades: { ...s.unidades, porId: { ...s.unidades.porId, [homem.id]: { ...homem, gx: gx - 2, gy } } } };
+    };
+    const t = abrirTela(0, portao.x, portao.z0);
+    t.passo(estado); t.quadro();
+    expect(t.mundo.cenario.portao).toBe(0);
+    // chega com o portao aberto: a folha ja esta aberta no primeiro quadro
+    t.passo(naBoca(semPedra(estado))); t.quadro();
+    expect(t.mundo.cenario.portao).toBe(1);
+    // o homem vai embora e a regra fecha: para este lado, continua como ele viu
+    const foi = { ...naBoca(estado), unidades: estado.unidades };
+    t.passo(foi);
+    for (let i = 0; i < 25; i += 1) t.quadro();
+    expect(t.mundo.cenario.portao).toBe(1);
+    // e quando volta, a folha gira ate fechar
+    t.passo(naBoca(estado));
+    for (let i = 0; i < 25; i += 1) t.quadro();
+    expect(t.mundo.cenario.portao).toBe(0);
+  }, 120_000);
+
   it('so entra no lote a peca de lugar descoberto e dentro da janela, sem chamada a mais e sem mexer no estado', async () => {
     const { abrirTela, estado } = await abrirFase(JOAO_PESSOA);
     const antes = hashDoEstado(estado);

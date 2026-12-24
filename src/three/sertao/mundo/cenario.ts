@@ -77,8 +77,11 @@ export function criarCenario(familia: FamiliaDePecas, acervo: Acervo, alturas: A
     sincronizar(estado, visao, casas) {
       sacas = sacasNoTrapiche(estado, paisagem.sacas.length);
       if (portao !== null) {
-        alvo = [...portao.chaves].some((c) => visao.recursos.has(c)) ? 0 : 1;
-        if (!pronto) aberto = alvo;
+        // quem nunca viu o portao nao sabe dele; a primeira vista ja mostra a folha onde ela esta, sem girar na frente de quem chega
+        const conhecido = portao.celulas.some(([x, z]) => visao.conheco(x, z));
+        alvo = !conhecido || [...portao.chaves].some((c) => visao.recursos.has(c)) ? 0 : 1;
+        if (!pronto || !portaoConhecido) aberto = alvo;
+        portaoConhecido = conhecido;
       }
       const mudaramAsCasas = lotes.length !== casas.length || lotes.some((l, i) => l.x0 !== casas[i]!.x0 || l.z0 !== casas[i]!.z0);
       if (pronto && visao.geracao === geracao && visao.estradas === ruas && !mudaramAsCasas) return;
@@ -89,7 +92,6 @@ export function criarCenario(familia: FamiliaDePecas, acervo: Acervo, alturas: A
         if (p.rasteira && (debaixoDeCasa(p) || p.celulas.some(([x, z]) => `${x},${z}` in visao.estradas || visao.recursos.has(`${x},${z}`)))) continue;
         conhecidas.push(p);
       }
-      portaoConhecido = portao !== null && portao.celulas.some(([x, z]) => visao.conheco(x, z));
     },
     desenhar(v, deltaMs) {
       desenhadas = 0;

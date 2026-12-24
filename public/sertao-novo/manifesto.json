@@ -2,6 +2,276 @@
  "_doc": "Gerado por tools/sertao/manifesto.mjs. A pagina carrega so o que esta aqui.",
  "recursos": [
   {
+   "id": "cenario/barcaca",
+   "grupo": "cenario",
+   "nome": "barcaca",
+   "arquivo": "cenario/barcaca.glb",
+   "creditos": 0,
+   "origem": "modelo proprio, feito por script",
+   "ferramenta": "Blender 5.2",
+   "script": "tools/sertao/blender/gerar_cenario.py",
+   "licenca": "propria do projeto",
+   "triangulos": [
+    514,
+    212,
+    74
+   ],
+   "bytes": 90148,
+   "sha256": "686762fe86948ef9547b4b0a8f0f3266be8366fd22099feb9c49902a3d0a9fa1"
+  },
+  {
+   "id": "cenario/cordao",
+   "grupo": "cenario",
+   "nome": "cordao",
+   "arquivo": "cenario/cordao.glb",
+   "creditos": 0,
+   "origem": "modelo proprio, feito por script",
+   "ferramenta": "Blender 5.2",
+   "script": "tools/sertao/blender/gerar_cenario.py",
+   "licenca": "propria do projeto",
+   "triangulos": [
+    100,
+    60,
+    10
+   ],
+   "bytes": 24620,
+   "sha256": "705163be5180ee07442474bd4d3aff75b5d40ff0a1174b732b2315caad0ce838"
+  },
+  {
+   "id": "cenario/esteira-de-fruta",
+   "grupo": "cenario",
+   "nome": "esteira-de-fruta",
+   "arquivo": "cenario/esteira-de-fruta.glb",
+   "creditos": 0,
+   "origem": "modelo proprio, feito por script",
+   "ferramenta": "Blender 5.2",
+   "script": "tools/sertao/blender/gerar_cenario.py",
+   "licenca": "propria do projeto",
+   "triangulos": [
+    261,
+    105,
+    22
+   ],
+   "bytes": 47824,
+   "sha256": "43967e496a5f03cceef53675032ff579330500c8054453570fa8edbeb5daab2e"
+  },
+  {
+   "id": "cenario/esteira-de-louca",
+   "grupo": "cenario",
+   "nome": "esteira-de-louca",
+   "arquivo": "cenario/esteira-de-louca.glb",
+   "creditos": 0,
+   "origem": "modelo proprio, feito por script",
+   "ferramenta": "Blender 5.2",
+   "script": "tools/sertao/blender/gerar_cenario.py",
+   "licenca": "propria do projeto",
+   "triangulos": [
+    822,
+    250,
+    22
+   ],
+   "bytes": 128892,
+   "sha256": "ac17af3c29dc604338b6cb65187c5e48d68a009ebc4e601c96460b34ee3ed66b"
+  },
+  {
+   "id": "cenario/folha-do-portao",
+   "grupo": "cenario",
+   "nome": "folha-do-portao",
+   "arquivo": "cenario/folha-do-portao.glb",
+   "creditos": 0,
+   "origem": "modelo proprio, feito por script",
+   "ferramenta": "Blender 5.2",
+   "script": "tools/sertao/blender/gerar_cenario.py",
+   "licenca": "propria do projeto",
+   "triangulos": [
+    144,
+    60,
+    12
+   ],
+   "bytes": 27596,
+   "sha256": "e396ad92c7fd64c824c0bf5a840584c9ce54754cd6bc131946337d6998d15fc4"
+  },
+  {
+   "id": "cenario/muro-fino",
+   "grupo": "cenario",
+   "nome": "muro-fino",
+   "arquivo": "cenario/muro-fino.glb",
+   "creditos": 0,
+   "origem": "modelo proprio, feito por script",
+   "ferramenta": "Blender 5.2",
+   "script": "tools/sertao/blender/gerar_cenario.py",
+   "licenca": "propria do projeto",
+   "triangulos": [
+    42,
+    30,
+    30
+   ],
+   "bytes": 15016,
+   "sha256": "3410d118784156900fcf110406ef12599678f7887f0654df1a517501f1628ff9"
+  },
+  {
+   "id": "cenario/muro-gasto",
+   "grupo": "cenario",
+   "nome": "muro-gasto",
+   "arquivo": "cenario/muro-gasto.glb",
+   "creditos": 0,
+   "origem": "modelo proprio, feito por script",
+   "ferramenta": "Blender 5.2",
+   "script": "tools/sertao/blender/gerar_cenario.py",
+   "licenca": "propria do projeto",
+   "triangulos": [
+    58,
+    44,
+    30
+   ],
+   "bytes": 18332,
+   "sha256": "67eb81bc54f6679fcc8f7d3cac6f401182dd26a9cfdcf9221eebb4716a5e6530"
+  },
+  {
+   "id": "cenario/muro",
+   "grupo": "cenario",
+   "nome": "muro",
+   "arquivo": "cenario/muro.glb",
+   "creditos": 0,
+   "origem": "modelo proprio, feito por script",
+   "ferramenta": "Blender 5.2",
+   "script": "tools/sertao/blender/gerar_cenario.py",
+   "licenca": "propria do projeto",
+   "triangulos": [
+    42,
+    30,
+    30
+   ],
+   "bytes": 15012,
+   "sha256": "e65c6042ea43b594c0e6f432c2df27e86be4706c21be154636028af4e3aac367"
+  },
+  {
+   "id": "cenario/platibanda",
+   "grupo": "cenario",
+   "nome": "platibanda",
+   "arquivo": "cenario/platibanda.glb",
+   "creditos": 0,
+   "origem": "modelo proprio, feito por script",
+   "ferramenta": "Blender 5.2",
+   "script": "tools/sertao/blender/gerar_cenario.py",
+   "licenca": "propria do projeto",
+   "triangulos": [
+    670,
+    292,
+    40
+   ],
+   "bytes": 108524,
+   "sha256": "2bcdfe7d24468c31aa1bb8d5ee9061b25f25a1e1f4de48bfe131e1721dd236d0"
+  },
+  {
+   "id": "cenario/porta-e-janela",
+   "grupo": "cenario",
+   "nome": "porta-e-janela",
+   "arquivo": "cenario/porta-e-janela.glb",
+   "creditos": 0,
+   "origem": "modelo proprio, feito por script",
+   "ferramenta": "Blender 5.2",
+   "script": "tools/sertao/blender/gerar_cenario.py",
+   "licenca": "propria do projeto",
+   "triangulos": [
+    1267,
+    344,
+    32
+   ],
+   "bytes": 179424,
+   "sha256": "4ec80b8fea355bd65b787ee8c2a7d4557029aa8b97e08177ccaa995aadf06a66"
+  },
+  {
+   "id": "cenario/quina",
+   "grupo": "cenario",
+   "nome": "quina",
+   "arquivo": "cenario/quina.glb",
+   "creditos": 0,
+   "origem": "modelo proprio, feito por script",
+   "ferramenta": "Blender 5.2",
+   "script": "tools/sertao/blender/gerar_cenario.py",
+   "licenca": "propria do projeto",
+   "triangulos": [
+    246,
+    126,
+    45
+   ],
+   "bytes": 51164,
+   "sha256": "11a8bec5049872268dde782488087ca90554e9c90cc81eff4fd9bc058b7ff5bb"
+  },
+  {
+   "id": "cenario/saca",
+   "grupo": "cenario",
+   "nome": "saca",
+   "arquivo": "cenario/saca.glb",
+   "creditos": 0,
+   "origem": "modelo proprio, feito por script",
+   "ferramenta": "Blender 5.2",
+   "script": "tools/sertao/blender/gerar_cenario.py",
+   "licenca": "propria do projeto",
+   "triangulos": [
+    252,
+    30,
+    10
+   ],
+   "bytes": 36160,
+   "sha256": "e6b66f9936a89fa60099b7f9089e03d079c4e639da33562f88da829c29dc1bba"
+  },
+  {
+   "id": "cenario/sobrado",
+   "grupo": "cenario",
+   "nome": "sobrado",
+   "arquivo": "cenario/sobrado.glb",
+   "creditos": 0,
+   "origem": "modelo proprio, feito por script",
+   "ferramenta": "Blender 5.2",
+   "script": "tools/sertao/blender/gerar_cenario.py",
+   "licenca": "propria do projeto",
+   "triangulos": [
+    1410,
+    420,
+    38
+   ],
+   "bytes": 205208,
+   "sha256": "8d059bb6923f33cd5fd0ca0d620a60e20b86b4f4bb9f33846f165efbbc82272f"
+  },
+  {
+   "id": "cenario/trapiche",
+   "grupo": "cenario",
+   "nome": "trapiche",
+   "arquivo": "cenario/trapiche.glb",
+   "creditos": 0,
+   "origem": "modelo proprio, feito por script",
+   "ferramenta": "Blender 5.2",
+   "script": "tools/sertao/blender/gerar_cenario.py",
+   "licenca": "propria do projeto",
+   "triangulos": [
+    417,
+    164,
+    48
+   ],
+   "bytes": 71376,
+   "sha256": "f7270b46b70d49bbbcbfd93378ca24721671d5b136d3550f614db95268a3d094"
+  },
+  {
+   "id": "cenario/umbral",
+   "grupo": "cenario",
+   "nome": "umbral",
+   "arquivo": "cenario/umbral.glb",
+   "creditos": 0,
+   "origem": "modelo proprio, feito por script",
+   "ferramenta": "Blender 5.2",
+   "script": "tools/sertao/blender/gerar_cenario.py",
+   "licenca": "propria do projeto",
+   "triangulos": [
+    132,
+    65,
+    30
+   ],
+   "bytes": 29988,
+   "sha256": "125e42ecb78fdb4408728a16cebd787fd3e98c077a6944a58597670aee6a999d"
+  },
+  {
    "id": "gente/animal_breeder",
    "grupo": "gente",
    "nome": "animal_breeder",
@@ -1844,6 +2114,24 @@
    "sha256": "41d97ba66ed1694da9a68ea1c0f512083773753d424edfbb9cb0580d6063b3bb"
   },
   {
+   "id": "plantas/bananeira",
+   "grupo": "plantas",
+   "nome": "bananeira",
+   "arquivo": "plantas/bananeira.glb",
+   "creditos": 0,
+   "origem": "modelo proprio, feito por script",
+   "ferramenta": "Blender 5.2",
+   "script": "tools/sertao/blender/gerar_plantas.py",
+   "licenca": "propria do projeto",
+   "triangulos": [
+    492,
+    120,
+    26
+   ],
+   "bytes": 74668,
+   "sha256": "83cf7fc3fafd4c47cba09084b2d5e948ef93d9587608df895e8de3e190c6c73a"
+  },
+  {
    "id": "plantas/cana-broto",
    "grupo": "plantas",
    "nome": "cana-broto",
@@ -1878,6 +2166,24 @@
    ],
    "bytes": 67520,
    "sha256": "41af26a35bc9f3a7d9dc4229ccf828915c98a3ace52bf5628871aae626953172"
+  },
+  {
+   "id": "plantas/cana-restolho",
+   "grupo": "plantas",
+   "nome": "cana-restolho",
+   "arquivo": "plantas/cana-restolho.glb",
+   "creditos": 0,
+   "origem": "modelo proprio, feito por script",
+   "ferramenta": "Blender 5.2",
+   "script": "tools/sertao/blender/gerar_plantas.py",
+   "licenca": "propria do projeto",
+   "triangulos": [
+    190,
+    75,
+    8
+   ],
+   "bytes": 37804,
+   "sha256": "72e5ae28355a4e84d064f1064b427e678fb28d3a889341b1a3f89cc749f0541f"
   },
   {
    "id": "plantas/cana-verde",
@@ -1916,6 +2222,24 @@
    "sha256": "dafbfa2d10102c615a9b5e0bf05ddbaac94c1c0733b6e06b310f6398750639d5"
   },
   {
+   "id": "plantas/carnauba",
+   "grupo": "plantas",
+   "nome": "carnauba",
+   "arquivo": "plantas/carnauba.glb",
+   "creditos": 0,
+   "origem": "modelo proprio, feito por script",
+   "ferramenta": "Blender 5.2",
+   "script": "tools/sertao/blender/gerar_plantas.py",
+   "licenca": "propria do projeto",
+   "triangulos": [
+    380,
+    82,
+    16
+   ],
+   "bytes": 48340,
+   "sha256": "0ac54b15bba40527f54f5cc5141d85044dcccab34cb5c3ebc64e5a93b5de2489"
+  },
+  {
    "id": "plantas/carvao",
    "grupo": "plantas",
    "nome": "carvao",
@@ -1932,6 +2256,42 @@
    ],
    "bytes": 87740,
    "sha256": "059d334bb3fa25eaecd836272c8356a2df27ff612f33b8d516daba0e826ba4b3"
+  },
+  {
+   "id": "plantas/coqueiro",
+   "grupo": "plantas",
+   "nome": "coqueiro",
+   "arquivo": "plantas/coqueiro.glb",
+   "creditos": 0,
+   "origem": "modelo proprio, feito por script",
+   "ferramenta": "Blender 5.2",
+   "script": "tools/sertao/blender/gerar_plantas.py",
+   "licenca": "propria do projeto",
+   "triangulos": [
+    516,
+    126,
+    38
+   ],
+   "bytes": 80768,
+   "sha256": "f33aec03b042019c647ed51106b6b9c0d2bb6141d86171705d1f2ab42211982c"
+  },
+  {
+   "id": "plantas/embauba",
+   "grupo": "plantas",
+   "nome": "embauba",
+   "arquivo": "plantas/embauba.glb",
+   "creditos": 0,
+   "origem": "modelo proprio, feito por script",
+   "ferramenta": "Blender 5.2",
+   "script": "tools/sertao/blender/gerar_plantas.py",
+   "licenca": "propria do projeto",
+   "triangulos": [
+    260,
+    154,
+    32
+   ],
+   "bytes": 58344,
+   "sha256": "15d65bd26198142f2b6fc6653d86e4b7460425503f8bb47799efd30734ccb7a0"
   },
   {
    "id": "plantas/facheiro",
@@ -2076,6 +2436,24 @@
    ],
    "bytes": 122712,
    "sha256": "5412afb024735cab263d99a5727bf209b0d88a5acf6cb3da836e1ac6a56b45be"
+  },
+  {
+   "id": "plantas/milho-restolho",
+   "grupo": "plantas",
+   "nome": "milho-restolho",
+   "arquivo": "plantas/milho-restolho.glb",
+   "creditos": 0,
+   "origem": "modelo proprio, feito por script",
+   "ferramenta": "Blender 5.2",
+   "script": "tools/sertao/blender/gerar_plantas.py",
+   "licenca": "propria do projeto",
+   "triangulos": [
+    190,
+    75,
+    8
+   ],
+   "bytes": 37808,
+   "sha256": "4ac63b5d698ff40d5a5d8d0d2702d079bbdac5840da90adca690533e0a803866"
   },
   {
    "id": "plantas/milho-verde",

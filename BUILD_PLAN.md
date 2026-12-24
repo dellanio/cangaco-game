@@ -11607,6 +11607,8 @@ caiu: o obreiro repunha a vida perdida sem gastar material. No KaM o esforço da
 5. A mesma fase com os mesmos comandos dá o mesmo hash. O mapa sai da fonte Tiled e do gerador, que continuam batendo com o disco.
 6. O jogador automático que ataca passa a cortar a rota em Itabaiana e a esperar o portão em João Pessoa. Os alvos A a E de
    `tools/jogar-campanha.js` são conferidos nas dez fases.
+7. **Fase de construir se constrói.** Toda fase de modo `construir` começa com armazém, carregador e obreiro do jogador. Em cada uma, uma rua e uma obra encomendadas no começo ficam prontas.
+   (Achado em Santa Rita: quatro prédios sem rua e nenhum obreiro; nada do menu saía do chão, e o ouro não chegava à escola que formaria o obreiro.)
 
 #### K-ARTE-PAISAGEM-DAS-DEZ-FASES — cada fase num lugar que se reconhece (só tela e dado de tela; a muralha de Cabedelo é dado de mapa, em commit próprio)
 **De onde vem.** O B7 pede uma paisagem por fase. A decisão, a pista e a pressão de cada uma estão em `docs/planos/2026-12-22-K-decisoes-por-fase.md`, e a paisagem conta onde a decisão acontece.
@@ -11644,6 +11646,7 @@ caiu: o obreiro repunha a vida perdida sem gastar material. No KaM o esforço da
 7. **Retratos.** Severino, Dona Esperança, Januária, Vicente e Antônio têm retrato em xilogravura, próprio e registrado no manifesto. Nenhum é da arte antiga.
 8. **Desfecho.** Depois da fase 10, Januária entrega o título e faz a pergunta dela; a volta a Piancó mostra a vila no jogo, sob chuva, com as últimas falas.
 9. As páginas `/` e `/three.html` seguem jogando a campanha, com os objetivos novos em texto.
+10. **A dica espera a fala.** Com a caixa da abertura, do fecho ou de reler aberta, a caixa de dica não aparece por baixo dela. Fechada a caixa, a dica que estava aberta volta.
 
 #### K-ENTREGA-CAMPANHA-PELA-INTERFACE — as dez fases jogadas de ponta a ponta com mouse e teclado
 **De onde vem.** O aceite de B7 pede duas provas. Os alvos A a E são de `tools/jogar-campanha.js`, sem tela. Esta é a segunda: a campanha inteira no build

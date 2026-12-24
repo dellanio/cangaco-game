@@ -11,9 +11,9 @@
           "hand_axe": 20
         }
       },
-      "atacarCom": 18,
-      "atacarAte": 9000,
-      "atacarDe": 6000
+      "atacarCom": 20,
+      "atacarAte": 12500,
+      "atacarDe": 9500
     },
     "perder": {
       "como": "derrubar",
@@ -125,7 +125,7 @@
   },
   "fase-08-santa-rita": {
     "vencer": {
-      "obras": [],
+      "obras": ["inn"],
       "serfs": 6,
       "laborers": 3,
       "tropas": ["militia"],
