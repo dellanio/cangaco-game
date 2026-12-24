@@ -1,0 +1,9 @@
+{
+  "commit": "20806ff532c81dc52d377847f680fc586be3c120",
+  "arvoreLimpa": true,
+  "so": "hud",
+  "pedidos": 252,
+  "recusa": "Não foi possível abrir o jogo: modelo predios/mill: nao chegou de ./sertao-novo/predios/mill.glb (Failed to fetch)",
+  "falhas": [],
+  "erros": []
+}

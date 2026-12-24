@@ -1,0 +1,322 @@
+{
+  "commit": "20806ff532c81dc52d377847f680fc586be3c120",
+  "arvoreLimpa": true,
+  "navegador": "159.0.8154.112",
+  "pontosPorPonto": 0.125,
+  "placa": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "escutaPorPessoa": "pendente do operador",
+  "registro": {
+    "vila": {
+      "pedidos": 6,
+      "tocados": 6,
+      "emSilencio": 0,
+      "porId": {
+        "goods-produced": 3,
+        "building-completed": 1,
+        "blueprint-placed": 1,
+        "command-rejected": 1
+      },
+      "foraDoRaio": 0,
+      "fatorDaDistancia": {
+        "goods-produced": 0.20456549648464717,
+        "building-completed": 0.7515480025000234,
+        "blueprint-placed": 1,
+        "command-rejected": 1
+      },
+      "fundo": {
+        "ambienteLigado": [
+          "ambient-wind",
+          "ambient-cicada"
+        ],
+        "quadrosComAmbiente": 69,
+        "faixa": "paz",
+        "niveis": {
+          "paz": 1,
+          "combate": 0
+        },
+        "sinos": 0,
+        "trilha": {
+          "indice": 0,
+          "pausada": false,
+          "faixa": "music-pianco-01"
+        }
+      },
+      "trabalho": {
+        "vozes": [],
+        "quadrosComVoz": 29
+      },
+      "vozes": {
+        "vivas": 0,
+        "pico": 1,
+        "cortadas": 0
+      },
+      "trilha": {
+        "music-pianco-01": {
+          "tocando": true,
+          "tempo": 12.326722,
+          "volume": 0.4
+        }
+      },
+      "audio": {
+        "contextos": 1,
+        "fontes": 2,
+        "elementos": 5
+      }
+    },
+    "mudo": {
+      "calado": {
+        "contextos": 1,
+        "fontes": 5,
+        "elementos": 5
+      },
+      "devolta": {
+        "contextos": 1,
+        "fontes": 9,
+        "elementos": 5
+      }
+    },
+    "batalha": {
+      "rodadas": [
+        {
+          "pedidos": 106,
+          "tocados": 106,
+          "emSilencio": 0,
+          "porId": {
+            "strike-miss": 26,
+            "strike-hit": 26,
+            "shot-sling": 26,
+            "shot-gun": 26,
+            "unit-killed": 2
+          },
+          "foraDoRaio": 365,
+          "fatorDaDistancia": {
+            "strike-miss": 1,
+            "strike-hit": 0.9214325798681614,
+            "shot-sling": 0.5520967917611916,
+            "shot-gun": 0.6666666666666667,
+            "unit-killed": 0.5
+          },
+          "fundo": {
+            "ambienteLigado": [
+              "ambient-wind",
+              "ambient-cicada"
+            ],
+            "quadrosComAmbiente": 34,
+            "faixa": "paz",
+            "niveis": {
+              "paz": 1,
+              "combate": 0
+            },
+            "sinos": 0,
+            "trilha": {
+              "indice": 0,
+              "pausada": false,
+              "faixa": "music-pianco-01"
+            }
+          },
+          "trabalho": {
+            "vozes": [],
+            "quadrosComVoz": 0
+          },
+          "vozes": {
+            "vivas": 11,
+            "pico": 12,
+            "cortadas": 9
+          },
+          "trilha": {
+            "music-pianco-01": {
+              "tocando": true,
+              "tempo": 11.590128,
+              "volume": 0.4
+            }
+          },
+          "audio": {
+            "contextos": 1,
+            "fontes": 79,
+            "elementos": 3
+          }
+        },
+        {
+          "pedidos": 217,
+          "tocados": 217,
+          "emSilencio": 0,
+          "porId": {
+            "strike-miss": 53,
+            "strike-hit": 53,
+            "shot-sling": 53,
+            "shot-gun": 53,
+            "unit-killed": 5
+          },
+          "foraDoRaio": 733,
+          "fatorDaDistancia": {
+            "strike-miss": 1,
+            "strike-hit": 0.9214325798681614,
+            "shot-sling": 0.7709385763545744,
+            "shot-gun": 0.4016483547628328,
+            "unit-killed": 0.5
+          },
+          "fundo": {
+            "ambienteLigado": [
+              "ambient-wind",
+              "ambient-cicada"
+            ],
+            "quadrosComAmbiente": 62,
+            "faixa": "paz",
+            "niveis": {
+              "paz": 1,
+              "combate": 0
+            },
+            "sinos": 0,
+            "trilha": {
+              "indice": 0,
+              "pausada": false,
+              "faixa": "music-pianco-01"
+            }
+          },
+          "trabalho": {
+            "vozes": [],
+            "quadrosComVoz": 0
+          },
+          "vozes": {
+            "vivas": 10,
+            "pico": 13,
+            "cortadas": 21
+          },
+          "trilha": {
+            "music-pianco-01": {
+              "tocando": true,
+              "tempo": 24.368862,
+              "volume": 0.4
+            }
+          },
+          "audio": {
+            "contextos": 1,
+            "fontes": 178,
+            "elementos": 3
+          }
+        },
+        {
+          "pedidos": 335,
+          "tocados": 335,
+          "emSilencio": 0,
+          "porId": {
+            "strike-miss": 82,
+            "strike-hit": 82,
+            "shot-sling": 82,
+            "shot-gun": 81,
+            "unit-killed": 8
+          },
+          "foraDoRaio": 1101,
+          "fatorDaDistancia": {
+            "strike-miss": 1,
+            "strike-hit": 0.9214325798681614,
+            "shot-sling": 0.7709385763545744,
+            "shot-gun": 0.4016483547628328,
+            "unit-killed": 0.5
+          },
+          "fundo": {
+            "ambienteLigado": [
+              "ambient-wind",
+              "ambient-cicada"
+            ],
+            "quadrosComAmbiente": 92,
+            "faixa": "paz",
+            "niveis": {
+              "paz": 1,
+              "combate": 0
+            },
+            "sinos": 0,
+            "trilha": {
+              "indice": 0,
+              "pausada": false,
+              "faixa": "music-pianco-01"
+            }
+          },
+          "trabalho": {
+            "vozes": [],
+            "quadrosComVoz": 0
+          },
+          "vozes": {
+            "vivas": 9,
+            "pico": 14,
+            "cortadas": 36
+          },
+          "trilha": {
+            "music-pianco-01": {
+              "tocando": true,
+              "tempo": 37.308139,
+              "volume": 0.4
+            }
+          },
+          "audio": {
+            "contextos": 1,
+            "fontes": 281,
+            "elementos": 3
+          }
+        }
+      ],
+      "derrota": {
+        "pedidos": 345,
+        "tocados": 345,
+        "emSilencio": 0,
+        "porId": {
+          "strike-miss": 84,
+          "strike-hit": 84,
+          "shot-sling": 84,
+          "shot-gun": 83,
+          "unit-killed": 9,
+          "defeat": 1
+        },
+        "foraDoRaio": 1121,
+        "fatorDaDistancia": {
+          "strike-miss": 1,
+          "strike-hit": 0.8243179077684234,
+          "shot-sling": 0.7709385763545744,
+          "shot-gun": 0.029763933523723418,
+          "unit-killed": 0.7222222222222222,
+          "defeat": 1
+        },
+        "fundo": {
+          "ambienteLigado": [
+            "ambient-wind",
+            "ambient-cicada"
+          ],
+          "quadrosComAmbiente": 99,
+          "faixa": null,
+          "niveis": {
+            "paz": 0.2944666666666671,
+            "combate": 0
+          },
+          "sinos": 0,
+          "trilha": {
+            "indice": 0,
+            "pausada": false,
+            "faixa": "music-pianco-01"
+          }
+        },
+        "trabalho": {
+          "vozes": [],
+          "quadrosComVoz": 0
+        },
+        "vozes": {
+          "vivas": 1,
+          "pico": 14,
+          "cortadas": 36
+        },
+        "trilha": {
+          "music-pianco-01": {
+            "tocando": true,
+            "tempo": 40.275368,
+            "volume": 0.11778666666666684
+          }
+        },
+        "audio": {
+          "contextos": 1,
+          "fontes": 290,
+          "elementos": 3
+        }
+      }
+    }
+  },
+  "falhas": []
+}

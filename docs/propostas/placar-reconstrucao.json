@@ -20770,6 +20770,72 @@
           }
         }
       ]
+    },
+    {
+      "caso": "b8-manifesto",
+      "comando": "node tools/sertao/manifesto.mjs --conferir",
+      "saida": 0,
+      "commit": "20806ff532c81dc52d377847f680fc586be3c120",
+      "quando": "2026-12-24T22:58:30.201Z",
+      "segundos": 2,
+      "hashDasEntradas": "377ef6bdb9119e75a793bf5366fe58e139b78e94d2cf8185e5d89aa3943f9c5e",
+      "testes": [
+        {
+          "arquivo": "tests/sertao/K-ARTE-MANIFESTO-DA-ENTREGA.test.ts",
+          "passaram": 5,
+          "falharam": 0,
+          "pulados": 0
+        }
+      ],
+      "provas": []
+    },
+    {
+      "caso": "b8-som-da-partida",
+      "comando": "node tools/trava-de-testes.js node tools/sertao/som-da-partida.mjs",
+      "saida": 0,
+      "commit": "20806ff532c81dc52d377847f680fc586be3c120",
+      "quando": "2026-12-24T22:58:32.780Z",
+      "segundos": 112,
+      "hashDasEntradas": "e4370895ed2af4ac75d2d6e991d288dac7353b59678d24c06e936db3e298e2d0",
+      "testes": [
+        {
+          "arquivo": "tests/sertao/K-TELA-AUDIO-DA-PARTIDA.test.ts",
+          "passaram": 3,
+          "falharam": 0,
+          "pulados": 0
+        }
+      ],
+      "provas": [
+        {
+          "id": "audio",
+          "caminho": "docs/propostas/evidencias/b8-som-da-partida/audio.json",
+          "sha256": "4a64cf5f1d6f5afb9dc06d3d9e0c95a13ab04d84bb3c365a659f0cbc0b63c413"
+        }
+      ]
+    },
+    {
+      "caso": "b8-hud",
+      "comando": "node tools/trava-de-testes.js node tools/sertao/paginas.mjs --so hud",
+      "saida": 0,
+      "commit": "20806ff532c81dc52d377847f680fc586be3c120",
+      "quando": "2026-12-24T23:00:25.518Z",
+      "segundos": 160,
+      "hashDasEntradas": "d7a5eb5a02c623aade421c02eb2027564a65f4ce92f25ec6926ee6f8d83fe92d",
+      "testes": [
+        {
+          "arquivo": "tests/sertao/K-TELA-SERTAO-ISOLAMENTO.test.ts",
+          "passaram": 8,
+          "falharam": 0,
+          "pulados": 0
+        }
+      ],
+      "provas": [
+        {
+          "id": "hud",
+          "caminho": "docs/propostas/evidencias/b8-hud/hud.json",
+          "sha256": "c1b5b01808ae18222d165e6ad977a99fe90969546f743e345b1d67e93211c696"
+        }
+      ]
     }
   ],
   "validacaoHumana": [
