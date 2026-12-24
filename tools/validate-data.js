@@ -8,7 +8,7 @@
 
 const fs = require('node:fs');
 const path = require('node:path');
-const { validarTudo, validarInterface, validarCampanha } = require('./data-rules');
+const { validarTudo, validarInterface, validarCampanha, validarRoteiroDaCampanha } = require('./data-rules');
 const { ARQUIVOS, ARQUIVOS_DA_INTERFACE } = require('./data-schema');
 
 function lerArgs(argv) {
@@ -44,7 +44,7 @@ function main() {
   // le, mas eles apontam ids de buildings, e id pendurado e erro de dado.
   const interfaceUi = carregarDados(dir, ARQUIVOS_DA_INTERFACE);
   const campanha = carregarCampanha(dir);
-  const erros = [...validarTudo(dados), ...validarInterface(dados, interfaceUi), ...validarCampanha(dados, campanha)];
+  const erros = [...validarTudo(dados), ...validarInterface(dados, interfaceUi), ...validarCampanha(dados, campanha), ...validarRoteiroDaCampanha(campanha, interfaceUi['roteiro-da-campanha'])];
 
   if (erros.length === 0) {
     console.log(`validate:data — ${ARQUIVOS.length + ARQUIVOS_DA_INTERFACE.length} arquivos e ${Object.keys(campanha).length} fases da campanha, 0 erros. OK.`);

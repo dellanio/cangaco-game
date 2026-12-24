@@ -24,6 +24,10 @@ export interface FaseNoFim {
   readonly local: string;
   /** `null` na ultima fase. */
   readonly proxima: string | null;
+  /** K-TELA-ROTEIRO-DA-CAMPANHA — por que se perdeu; `null` usa o texto comum. */
+  readonly motivo?: (estado: GameState) => string | null;
+  /** O botao da vitoria na ultima fase (a volta a Pianco). Ausente: a ultima fase so tem o menu. */
+  readonly desfecho?: string;
 }
 
 /** As acoes dos botoes do fim de uma fase. */
@@ -48,7 +52,7 @@ export function textoDoFim(estado: GameState, rotulos = temaSertao.partida, fase
   if (estado.partida === undefined) return null;
   if (fase !== null) {
     const doLugar = (t: string): string => t.replace('{local}', fase.local).replace('{n}', String(fase.numero));
-    if (estado.partida.fim === 'derrota') return { titulo: doLugar(campanha.derrota), descricao: doLugar(campanha.derrotaDesc) };
+    if (estado.partida.fim === 'derrota') return { titulo: doLugar(campanha.derrota), descricao: fase.motivo?.(estado) ?? doLugar(campanha.derrotaDesc) };
     return { titulo: doLugar(campanha.vitoria), descricao: fase.proxima === null ? campanha.fimDaCampanha : doLugar(campanha.vitoriaDesc) };
   }
   return fimDoLado(estado, ladoLocal) === 'vitoria'
@@ -77,7 +81,7 @@ export function montarFimDePartida(fase: FaseNoFim | null = null, acoes: AcoesDo
     return b;
   };
   const textos = temaSertao.campanha;
-  const proxima = acoes === null ? null : botao('proxima', textos.proxima, () => { acoes.aoProxima(); });
+  const proxima = acoes === null ? null : botao('proxima', fase?.proxima === null && fase.desfecho !== undefined ? fase.desfecho : textos.proxima, () => { acoes.aoProxima(); });
   const tentar = acoes === null ? null : botao('tentar-de-novo', textos.tentarDeNovo, () => { acoes.aoTentarDeNovo(); });
   const menu = acoes === null ? null : botao('menu', textos.menu, () => { acoes.aoMenu(); });
   if (fase !== null && proxima !== null && tentar !== null && menu !== null) {
@@ -96,7 +100,7 @@ export function montarFimDePartida(fase: FaseNoFim | null = null, acoes: AcoesDo
       elemento.dataset.fim = chave ?? '';
       titulo.textContent = texto?.titulo ?? '';
       descricao.textContent = texto?.descricao ?? '';
-      if (proxima !== null) proxima.hidden = chave !== 'vitoria' || fase?.proxima === null;
+      if (proxima !== null) proxima.hidden = chave !== 'vitoria' || (fase?.proxima === null && fase.desfecho === undefined);
       if (tentar !== null) tentar.hidden = chave !== 'derrota';
     },
   };

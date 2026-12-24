@@ -20,7 +20,8 @@ import type { VisaoLocal } from './ponte/visao-local';
 import type { Acervo } from './acervo';
 import { criarMundo } from './mundo/mundo';
 import type { Mundo } from './mundo/mundo';
-import { montarAvisoNoChao, montarEtiqueta } from './interface/etiqueta';
+import { montarAvisoNoChao, montarEtiqueta, montarPlacaDoLugar } from './interface/etiqueta';
+import type { LugarNoMapa } from './interface/etiqueta';
 import type { DesviosDaMarcha } from './sinais/luta';
 import type { RecusaNoChao } from './sinais/previa';
 import { criarProvisorio } from './provisorio';
@@ -62,6 +63,8 @@ export interface Palco {
   unidadesNaCaixa(a: PontoNoMundo, b: PontoNoMundo): string[];
   vistaDaCamera(): { readonly x: number; readonly y: number; readonly width: number; readonly height: number };
   centrarEm(tile: { readonly gx: number; readonly gy: number }): void;
+  /** Leva a camera ao lugar e finca nele a placa com o nome, por uns segundos. */
+  mostrarLugar(lugar: LugarNoMapa): void;
   definirZoom(pxPorCelula: number): void;
   /** Soma tempo de jogo ao proximo quadro com o laco parado: a foto sai com a fumaca no ar e se repete igual. So para captura. */
   tempoDeFoto(ms: number): void;
@@ -118,6 +121,7 @@ export function montarPalco(o: OpcoesDoPalco): Palco {
   vidro.append(caixaNaTela);
   const etiqueta = montarEtiqueta(vidro);
   const aviso = montarAvisoNoChao(vidro);
+  const placaDoLugar = montarPlacaDoLugar(vidro);
   moldura.append(canvas, vidro);
   o.pai.append(moldura);
   const cena = new Scene();
@@ -322,6 +326,7 @@ export function montarPalco(o: OpcoesDoPalco): Palco {
       etiqueta.mostrar(previa, p.x, p.y);
     }
     aviso.quadro(agora, noChao);
+    placaDoLugar.quadro(agora, noChao);
     if (medidas.quadros === 0) aquecer();
     renderer.info.reset();
     renderer.render(cena, camera);
@@ -351,6 +356,7 @@ export function montarPalco(o: OpcoesDoPalco): Palco {
       mira = null;
       miraLida = [];
       aviso.apagar();
+      placaDoLugar.apagar();
       largarPonteiro();
       o.visao.reiniciar();
       for (const camada of camadas) camada.reiniciar();
@@ -385,6 +391,7 @@ export function montarPalco(o: OpcoesDoPalco): Palco {
       return { x: r.x0 * PX, y: r.z0 * PX, width: (r.x1 - r.x0) * PX, height: (r.z1 - r.z0) * PX };
     },
     centrarEm(tile) { posicionarCamera({ ...vista, x: tile.gx + 0.5, z: tile.gy + 0.5 }); reverPonteiro(); },
+    mostrarLugar(lugar) { palco.centrarEm(lugar); placaDoLugar.fincar(lugar, performance.now()); },
     definirZoom(px) { posicionarCamera({ ...vista, pxPorCelula: Math.min(PX_POR_CELULA.max, Math.max(PX_POR_CELULA.min, px)) }); },
     tempoDeFoto(ms) { deFoto += ms; },
     marcarDestino(tile) { destino = { gx: tile.gx, gy: tile.gy, desdeMs: performance.now() }; },

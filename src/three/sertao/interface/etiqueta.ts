@@ -51,6 +51,33 @@ export function montarAvisoNoChao(vidro: HTMLElement): AvisoNoChao {
   };
 }
 
+export const PLACA_DO_LUGAR_MS = 6000;
+export interface LugarNoMapa { readonly nome: string; readonly gx: number; readonly gy: number }
+export interface PlacaDoLugar { fincar(l: LugarNoMapa, agoraMs: number): void; quadro(agoraMs: number, onde: (x: number, z: number) => { readonly x: number; readonly y: number }): void; apagar(): void; readonly nome: string | null }
+
+/** K-TELA-ROTEIRO-DA-CAMPANHA — a placa que o botao do lugar finca no ponto dele: no escuro da nevoa, e ela que diz onde se chegou. So o nome. */
+export function montarPlacaDoLugar(vidro: HTMLElement): PlacaDoLugar {
+  const caixa = document.createElement('div');
+  caixa.dataset.placaDoLugar = '';
+  caixa.hidden = true;
+  caixa.setAttribute('role', 'status');
+  const tabua = caixa.appendChild(document.createElement('b'));
+  vidro.append(caixa);
+  let atual: { l: LugarNoMapa; ate: number } | null = null;
+  const apagar = (): void => { atual = null; caixa.hidden = true; };
+  return {
+    get nome() { return atual === null ? null : atual.l.nome; },
+    apagar,
+    fincar(l, agoraMs) { atual = { l, ate: agoraMs + PLACA_DO_LUGAR_MS }; tabua.textContent = l.nome; caixa.hidden = false; },
+    quadro(agoraMs, onde) {
+      if (atual === null) return;
+      if (agoraMs > atual.ate) { apagar(); return; }
+      const p = onde(atual.l.gx + 0.5, atual.l.gy + 0.5);
+      caixa.style.marginLeft = `${Math.round(p.x - caixa.offsetWidth / 2)}px`; caixa.style.marginTop = `${Math.round(p.y - caixa.offsetHeight)}px`;
+    },
+  };
+}
+
 export interface Etiqueta { mostrar(p: Previa | null, x: number, y: number): void }
 
 export function montarEtiqueta(vidro: HTMLElement): Etiqueta {

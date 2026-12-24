@@ -3539,3 +3539,12 @@ com upstream em `origin/3d/claude-igreja`; portão de envio ligado neste reposit
   **Pergunta ao operador:** nesse caso a fase deve terminar em derrota ("sem gente e sem com que formar"), ou o acampamento deve vir até a vila? **Até a resposta:** a regra fica como está, e o jogador sai por "Desistir", nas opções.
   **Junto dela:** no passo 18.000 a tropa que ninguém alimentou morre de fome, dos dois lados, e o acampamento repõe a guarda aos poucos. Vale desde antes, e só aparece em Piancó, a única fase de ataque sem prazo. Quem monta vila vence
   antes, entre os passos 12.000 e 15.400.
+- **K-TELA-ROTEIRO-DA-CAMPANHA (abertura, falas, objetivos, motivo da derrota e desfecho), 2026-12-24. Só tela.** Segunda etapa do B7. O texto mora em `data/roteiro-da-campanha.json`; a simulação não o lê.
+  - **O que entrou:** abertura e fecho nas dez fases, com o jogo parado até a última fala; fala no canto a cada marco, sem parar o jogo e sem pegar clique; reler tudo o que já foi dito; cada objetivo com o andamento e um botão que leva a câmera ao lugar;
+    o prazo que muda de forma quando aperta; o motivo escrito em cada tipo de derrota; o retrato em xilogravura dos cinco personagens; e a volta a Piancó, com a vila de pé sob chuva.
+  - **Verificado, sem tela:** nove casos em `tests/sertao/K-TELA-ROTEIRO-DA-CAMPANHA.test.ts`. O validador recusa fala longa demais, personagem ou lugar que não existe, e marco sem fala.
+  - **Verificado, em captura aberta:** `npm run shot -- K-TELA-ROTEIRO-DA-CAMPANHA`, código 0, nove imagens de Cabedelo abertas: abertura, fala no canto, ancoradouro, reler, prazo que aperta, derrota com motivo, fecho, volta a Piancó e última fala. O roteiro também
+    confere a regra da caixa de dica em Santa Rita.
+  - **O que as imagens mostraram, e foi corrigido antes do commit** (aceites 11 e 12, escritos em commit próprio): o botão do ancoradouro levava a uma tela toda escura, e agora uma placa com o nome finca no ponto por 6 s; a fala do canto ficava ao lado da
+    derrota, e agora some com o fim. As duas afirmações falharam sem o conserto. O texto da derrota dizia que os dois lugares ficaram de pé mesmo com um já tomado; agora diz "o forte ou o ancoradouro".
+  - **Falta ver:** as aberturas das outras nove fases na tela, que a campanha jogada pela interface fotografa, e a caixa da fala por cima do painel lateral a 1024×768 (fica para o B8, com as telas).
