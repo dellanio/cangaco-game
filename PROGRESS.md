@@ -3582,3 +3582,6 @@ com upstream em `origin/3d/claude-igreja`; portão de envio ligado neste reposit
   - **Verificado, no navegador, contando vozes e canais:** entrega, obra pronta e recusa tocam; pausar seis vezes, recomeçar três vezes e voltar do mudo não dobram canal; a derrota toca uma vez com a batalha cheia e aparece na tela; depois do fim não sobra voz. O roteiro
     supunha que perder tropa e casas derrotava em Santa Rita, onde só o prazo derrota; agora o prazo vence com a luta cheia.
   - **Ninguém escutou.** A escuta por pessoa é do operador.
+- **K-ARTE-EFEITOS-NO-LIMITE (cheio, o que informa fica) e K-ARTE-MANIFESTO-DA-ENTREGA (do id à malha que se desenha), na nuvem.** O golpe tem 1.024 dos 4.096 lugares do anel de partículas: nem a fumaça de trinta casas apaga a lasca de quem apanhou. **Verificado, sem tela:**
+  sete casos, e `node tools/sertao/manifesto.mjs --conferir` com código 0. Cada modelo, em cada nível, sai para o desenho com os triângulos que o manifesto declara, com as peças e plantas novas do B7 na conta. **Falta:** a cena com e sem enfeites nos dois perfis
+  (aceite 3 dos efeitos), que pede o perfil alto numa placa.
