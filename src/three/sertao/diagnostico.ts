@@ -63,7 +63,7 @@ export function ligarDiagnostico(o: {
     terreno: (gx, gy) => gameData.mapa.legenda[gameData.mapa.linhas[gy]?.[gx] ?? ''] ?? null,
   };
   window.__cangacoSom = {
-    contadores: () => ({ ...o.som.eventos.contadores(), fundo: o.som.fundo.contadores(), trabalho: o.som.trabalho.contadores() }),
+    contadores: () => ({ ...o.som.eventos.contadores(), fundo: o.som.fundo.contadores(), trabalho: o.som.trabalho.contadores(), vozes: o.som.vozes.contadores() }),
     trilha: () => o.som.trilha.inspecionar(),
   };
 }

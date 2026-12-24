@@ -3577,3 +3577,8 @@ com upstream em `origin/3d/claude-igreja`; portão de envio ligado neste reposit
   - **Foto do robô com `--pontos`:** a segunda foto em diante saía em miniatura, e o robô passava a jogar com o desenho inteiro. `fotoInteira` agora guarda a sessão e reprova foto de tamanho errado. O ensaio de Itabaiana rodou com esse defeito; o resultado dele (passo e
     hash) não depende disso.
   - **Teste que só passava no Windows:** `I-ARTE-UNIDADES-PINTADAS-COMPLETAS` comparava o hash de 29 atlas de texto gravado com quebra de linha CRLF. Conferido: os 29 batem com CRLF e nenhum difere no conteúdo. O teste agora compara numa forma só, nos dois sistemas.
+- **K-TELA-AUDIO-DA-PARTIDA (o som na hora certa, uma vez só), na nuvem.** Até 14 vozes juntas e 4 do mesmo som; os avisos (fome, fim da paz, vitória, derrota, recusa, obra pronta, planta posta) nunca são cortados. Vale só em `sertao.html`; as outras páginas tocam como antes.
+  - **Verificado, sem tela:** três casos (o teto, a batalha de 60 por lado com a derrota por cima, a lista de avisos). O caso da batalha nunca tocava nada: só esperava os arquivos nos 20 primeiros passos, antes do primeiro golpe.
+  - **Verificado, no navegador, contando vozes e canais:** entrega, obra pronta e recusa tocam; pausar seis vezes, recomeçar três vezes e voltar do mudo não dobram canal; a derrota toca uma vez com a batalha cheia e aparece na tela; depois do fim não sobra voz. O roteiro
+    supunha que perder tropa e casas derrotava em Santa Rita, onde só o prazo derrota; agora o prazo vence com a luta cheia.
+  - **Ninguém escutou.** A escuta por pessoa é do operador.
