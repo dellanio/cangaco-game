@@ -90,7 +90,7 @@ async function comTab(aba, dentro) {
 }
 
 for (const [largura, altura] of JANELAS) {
-  const jogo = await abrirJogo({ placa: opcao('--placa', 'rtx'), largura, altura, pontos: Number(opcao('--pontos', '1')) });
+  const jogo = await abrirJogo({ placa: opcao('--placa', 'rtx'), largura, altura, pontos: Number(opcao('--pontos', process.env.CANGACO_PONTOS ?? '1')) });
   const servidor = await abrirServidor();
   const onde = path.join(pasta, String(largura)); mkdirSync(onde, { recursive: true });
   let placa;
@@ -275,6 +275,6 @@ for (const [largura, altura] of JANELAS) {
     }
     afirmar(jogo.erros.length === 0, `${largura}: ${jogo.erros.length} erros no console ${jogo.erros[0] ?? ''}`);
   } finally { servidor.fechar(); await jogo.fechar(); }
-  writeFileSync(path.join(onde, 'telas.json'), `${JSON.stringify({ ...doCommit(), navegador: jogo.versao, pontosPorPonto: Number(opcao('--pontos', '1')), ensaio: partes !== null, placa, janela: [largura, altura], telas: linhas.filter((l) => l.largura === largura), falhas: falhas.filter((f) => f.startsWith(String(largura))), erros: jogo.erros }, null, 2)}\n`);
+  writeFileSync(path.join(onde, 'telas.json'), `${JSON.stringify({ ...doCommit(), navegador: jogo.versao, pontosPorPonto: Number(opcao('--pontos', process.env.CANGACO_PONTOS ?? '1')), ensaio: partes !== null, placa, janela: [largura, altura], telas: linhas.filter((l) => l.largura === largura), falhas: falhas.filter((f) => f.startsWith(String(largura))), erros: jogo.erros }, null, 2)}\n`);
 }
 if (falhas.length > 0) process.exitCode = 1;

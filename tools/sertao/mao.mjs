@@ -4,7 +4,7 @@
 
 /** `CLAUDE.md` §8: o botao fica apertado entre quadros, para um redesenho sob o dedo aparecer. */
 const SEGURAR_MS = 150;
-const ZOOM = { min: 22, perto: 44 };
+export const ZOOM = { min: 22, perto: 44 };
 /** O que a moldura cobre em volta do mapa, em pixels: as bordas, a barra da tropa embaixo. */
 const FOLGA = { lado: 90, cima: 90, baixo: 190 };
 /** Cada celula aparece mais baixa que larga: a camera olha de cima com 52 graus. */
@@ -12,7 +12,8 @@ const ACHATA = 0.79;
 const PASSOS = [[0, -1], [1, -1], [1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1]];
 
 /** `caixaDeTipo` e `posicaoDaUnidade` sao as mesmas funcoes que a tela usa: a mao precisa saber onde cada coisa esta desenhada. */
-export function criarMao(aba, { dados, caixaDeTipo, posicaoDaUnidade, ehMilitar, lado = 0 }) {
+/** `trabalha`: a aproximacao em que a mao joga. Em `ZOOM.min` a roda bate no fim do curso, e a foto tem sempre a mesma aproximacao, exata. */
+export function criarMao(aba, { dados, caixaDeTipo, posicaoDaUnidade, ehMilitar, lado = 0, trabalha = ZOOM.perto }) {
   const ver = (f, a) => aba.evaluate(f, a);
   const quadro = () => ver(() => new Promise((r) => { window.requestAnimationFrame(() => window.requestAnimationFrame(() => r(true))); }));
   const mundo = dados.terreno.tilePx;
@@ -57,14 +58,14 @@ export function criarMao(aba, { dados, caixaDeTipo, posicaoDaUnidade, ehMilitar,
     for (let i = 0; i < 24; i += 1) {
       const t = await ver(() => { const { palco } = window.__sertao; const r = palco.desenhista.domElement.getBoundingClientRect(); return { px: palco.vista.pxPorCelula, x: r.x + r.width / 2, y: r.y + r.height * 0.4 }; });
       const passo = Math.log(quer / t.px) / Math.log(1.14);
-      if (Math.abs(passo) < 0.6) return;
+      if (quer === ZOOM.min ? t.px === ZOOM.min : Math.abs(passo) < 0.6) return;
       await aba.mouse.move(t.x, t.y);
       await aba.mouse.wheel(0, passo > 0 ? -120 : 120);
       await quadro();
     }
   }
   /** Poe as celulas a vista, sem nada da moldura por cima. Longe demais uma da outra, afasta ate caber. */
-  async function enquadrar(celulas, { perto = ZOOM.perto } = {}) {
+  async function enquadrar(celulas, { perto = trabalha } = {}) {
     const xs = celulas.map((c) => c.gx); const ys = celulas.map((c) => c.gy);
     const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
     const t = await ver(() => { const r = window.__sertao.palco.desenhista.domElement.getBoundingClientRect(); return { w: r.width, h: r.height }; });

@@ -19,6 +19,15 @@ const git = (...args) => spawnSync('git', args, { cwd: RAIZ, encoding: 'utf8' })
 /** O primeiro grupo da suite cujo prefixo casa: os especificos vem antes do geral. */
 const grupoDe = (suite, nome) => grupos.find((g) => g.suite === suite && g.prefixos.some((p) => nome.startsWith(p)));
 
+/** O nome de hoje. O conserto pode ter trocado o titulo do teste: so vale se o PROPRIO commit do conserto tirou um e pos o outro. */
+function nomeDeHoje(suite, nome) {
+  const g = grupoDe(suite, nome); const troca = g?.renomeou;
+  if (troca === undefined || !nome.endsWith(troca.de)) return nome;
+  const mudanca = git('show', '--format=', g.conserto, '--', nome.split(' > ')[0]).stdout.split('\n');
+  const provou = mudanca.some((l) => l.startsWith('-') && l.includes(`'${troca.de}'`)) && mudanca.some((l) => l.startsWith('+') && l.includes(`'${troca.para}'`));
+  return provou ? nome.slice(0, -troca.de.length) + troca.para : nome;
+}
+
 /** Roda so os arquivos da lista e devolve nome -> resultado, com o nome como a base o escreveu. */
 function correr(config, arquivos) {
   const saida = path.join(RAIZ, 'test-output', `herdadas-${path.basename(config, '.mts')}.json`);
@@ -39,7 +48,7 @@ const anotar = (suite, nome, resultado, corrida) => {
 };
 const doTeste = (suite, lista, corridas) => {
   for (const nome of lista) {
-    const achados = corridas.map((c) => c.nomes.get(nome));
+    const achados = corridas.map((c) => c.nomes.get(nomeDeHoje(suite, nome)));
     anotar(suite, nome, achados.includes(undefined) ? 'nao existe mais com este nome' : achados.every((s) => s === 'passed') ? 'passou' : achados.join(' e '), corridas.map((c) => c.config));
   }
   for (const c of corridas) afirmar(c.codigo === 0, `${c.config}: codigo ${c.codigo}`);
@@ -55,6 +64,7 @@ if (tem('--rodar-roteiros')) {
   for (const nome of base.shotTodos.falhas) {
     const r = spawnSync('node', ['tools/shot.js', nome], { cwd: RAIZ, encoding: 'utf8', maxBuffer: 2 ** 28 });
     anotar('shotTodos', nome, r.status === 0 ? 'passou' : `codigo ${r.status}`, ['tools/shot.js']);
+    if (r.status !== 0) console.log(`${r.stdout}\n${r.stderr}`.split('\n').filter((l) => /erro|falh|timeout|shot:/i.test(l)).slice(-4).join('\n'));
   }
 } else {
   const todos = ler('test-output/shot-todos.json');

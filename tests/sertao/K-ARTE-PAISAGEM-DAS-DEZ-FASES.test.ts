@@ -23,6 +23,8 @@ const brutas = Object.fromEntries(fases.map((id) => [id, JSON.parse(readFileSync
 const dados = new Map<string, GameData>(fases.map((id) => [id, dadosDaFase(id)]));
 const deFase = (id: string): Paisagem => { const d = dados.get(id)!; return criarPaisagem(id, (x, z) => tipoDoTile(x, z, d) === 'rocha'); };
 const chave = (c: readonly [number, number]): string => `${String(c[0])},${String(c[1])}`;
+/** Zero no mundo comum; na passada deslocada, quanto o mapa da fase andou. */
+const K = Number(process.env['CANGACO_TRANSLADO_K'] ?? 0);
 const tipos: readonly string[] = terrenoDeRender.tipos;
 /** O chao desenhado de uma fase, sem abrir o mundo dela. */
 function chaoDe(id: string): Alturas {
@@ -57,8 +59,8 @@ describe('K-ARTE-PAISAGEM-DAS-DEZ-FASES', () => {
     expect(conferir((p) => { p.fases['fase-02-patos'].plantas[0]!.vira = 'juazeiro'; })).toEqual([expect.stringContaining('arvore de corte')]);
     expect(conferir((p) => { p.fases['fase-05-campina-grande'].soltas[0]!.peca = 'castelo'; })).toEqual([expect.stringContaining('castelo')]);
     expect(conferir((p) => { p.fases['fase-05-campina-grande'].soltas[0]!.peca = 'sobrado'; })).toEqual([expect.stringContaining('onde se anda')]);
-    expect(conferir((p) => { p.fases['fase-07-itabaiana'].trilhas[0]![0]![0] = 400; })).toEqual([expect.stringContaining('trilha 0')]);
-    expect(conferir((p) => { p.fases[JOAO_PESSOA].umbrais[0] = [60, 64]; })).toEqual([expect.stringContaining('fora da rocha')]);
+    expect(conferir((p) => { p.fases['fase-07-itabaiana'].trilhas[0]![0]![0] = 4000; })).toEqual([expect.stringContaining('trilha 0')]);
+    expect(conferir((p) => { p.fases[JOAO_PESSOA].umbrais[0] = [60 + K, 64 + K]; })).toEqual([expect.stringContaining('fora da rocha')]);
     expect(conferir((p) => { p.fases[JOAO_PESSOA].portao = false; })).toEqual([expect.stringContaining('portao')]);
     expect(conferir((p) => { p.fases['fase-06-areia'].vico = 1.4; })).toEqual([expect.stringContaining('vico')]);
   });
@@ -119,7 +121,7 @@ describe('K-ARTE-PAISAGEM-DAS-DEZ-FASES', () => {
     const vezes = new Map<string, number>();
     for (const s of p.pecas) if (!s.rasteira) for (const c of s.celulas) vezes.set(chave(c), (vezes.get(chave(c)) ?? 0) + 1);
     const nuas: string[] = [];
-    for (let z = 30; z <= 100; z += 1) for (let x = 56; x <= 120; x += 1) if (tipoDoTile(x, z, d) === 'rocha' && !vezes.has(chave([x, z]))) nuas.push(chave([x, z]));
+    for (let z = 30 + K; z <= 100 + K; z += 1) for (let x = 56 + K; x <= 120 + K; x += 1) if (tipoDoTile(x, z, d) === 'rocha' && !vezes.has(chave([x, z]))) nuas.push(chave([x, z]));
     expect(nuas).toEqual([]);
     expect([...vezes].filter(([, n]) => n > 1)).toEqual([]);
     const quantas = (nome: string): number => p.pecas.filter((s) => s.peca === nome).length;
@@ -134,8 +136,8 @@ describe('K-ARTE-PAISAGEM-DAS-DEZ-FASES', () => {
     const d = (await import('../../src/sim/data')).gameData;
     const muro = new Set(deFase(CABEDELO).pecas.filter((s) => !s.rasteira).flatMap((s) => s.celulas.map(chave)));
     expect(muro.size).toBeGreaterThan(20);
-    for (const [de, boca] of [[{ gx: 80, gy: 51 }, (gx: number, gy: number) => gx <= 100 && gy >= 48 && gy <= 53], [{ gx: 104, gy: 72 }, (gx: number, gy: number) => gx >= 104 && gy >= 58 && gy <= 60]] as const) {
-      const caminho = buscarCaminho(estado, de, [{ gx: 105, gy: 54 }], 'livre', d);
+    for (const [de, boca] of [[{ gx: 80 + K, gy: 51 + K }, (gx: number, gy: number) => gx <= 100 + K && gy >= 48 + K && gy <= 53 + K], [{ gx: 104 + K, gy: 72 + K }, (gx: number, gy: number) => gx >= 104 + K && gy >= 58 + K && gy <= 60 + K]] as const) {
+      const caminho = buscarCaminho(estado, de, [{ gx: 105 + K, gy: 54 + K }], 'livre', d);
       expect(caminho).not.toBeNull();
       expect(caminho!.tiles.some((t) => boca(t.gx, t.gy))).toBe(true);
     }

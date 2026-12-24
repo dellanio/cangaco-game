@@ -3590,3 +3590,11 @@ com upstream em `origin/3d/claude-igreja`; portão de envio ligado neste reposit
   - **Defeito do jogo, corrigido:** com um arquivo que não chega, a página parava com "Failed to fetch", sem dizer qual. Agora diz a peça (`src/three/sertao/materia/buscar.ts`), e o teste cobre a rede caída e o 404 em modelo, pose e textura.
   - **Aberto, depende do computador do operador:** `/three.html` pede `public/textures/rock/granite-albedo.webp`, `granite-normal-opengl.webp` e `granite-roughness.webp`, que nunca entraram no git (`src/three/layers/rock-material.ts:15`). Num clone limpo são 404, e por
     isso `b8-paginas-antigas` reprova aqui. É preciso versionar os três arquivos, com a licença, a partir da cópia que está lá.
+- **O mundo deslocado não acompanhava o B7, 2026-12-24, na nuvem.** O `verify:rapido` não roda a passada deslocada, e o fechamento no computador do operador reprovaria nela: 18 casos da campanha e da paisagem, desde `9da9f133` nos do roteiro e da fuga.
+  - **Causa:** `tools/transladar-mundo.js` andava com mapa, prédios, tropa e ondas de cada fase, e deixava para trás a rota da fuga, as células do portão, as áreas dos marcos, os lugares do roteiro e a paisagem. Três testes e a cena da volta a Piancó também tinham
+    coordenada fixa.
+  - **Conserto:** o deslocador leva os campos novos; a volta a Piancó conta a partir do armazém da fase 1; os testes somam o deslocamento. No mundo comum nada mudou de lugar. **Verificado:** os arquivos do B7 passam nas duas passadas.
+  - **Mais quatro testes que só passavam no Windows** (hash de texto gravado com CRLF: `CIVIS-PINTADOS`, `LAJEDO-CINZA`, `VISUAL-PINTADO` e `TOCO`) comparam agora na forma gravada.
+  - **Sobra da suíte inteira na nuvem:** só o aceite 7 dos marcos, por tempo (5,4 s para um limite de 5 s, com quatro processos). Sozinho passa. O limite não mudou.
+- **K-ENTREGA-FALHAS-HERDADAS (a causa de cada uma):** `tools/sertao/herdadas.mjs` roda de novo as 57 falhas da base. O teste da refeição (BUG-Y) mudou de título no próprio commit do conserto; a ferramenta aceita o título novo só porque o git mostra essa troca nesse commit.
+  Os roteiros leem saves que a suíte grava em `test-output/`: num clone novo, rode `npm run test` antes.

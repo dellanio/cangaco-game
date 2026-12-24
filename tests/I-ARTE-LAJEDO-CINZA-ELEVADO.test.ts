@@ -17,7 +17,7 @@ describe('I-ARTE-LAJEDO-CINZA-ELEVADO — candidata auditada, sem integracao',()
  it('registra ambas tentativas reprovadas e conserva fontes aplicadas',()=>{
   expect(cfg.aplicado).toBe(false);expect(cfg.tentativas).toHaveLength(2);
   for(const t of cfg.tentativas){expect(t.aptoFinal).toBe(false);expect(t.sha256).toMatch(/^[a-f0-9]{64}$/);expect(avaliarCandidataGeologica(t.medidas,cfg.limites).rasterApto).toBe(false);}
-  const sha=(b:Buffer)=>createHash('sha256').update(b).digest('hex');expect(sha(readFileSync('assets/manifest.json'))).toBe(previa.preserved.normalManifestSha256);
+  const sha=(b:Buffer)=>createHash('sha256').update(b).digest('hex');/* SHA da copia do Windows, com CRLF: o texto se compara na forma gravada */expect(sha(Buffer.from(readFileSync('assets/manifest.json','utf8').replaceAll('\r\n','\n').replaceAll('\n','\r\n')))).toBe(previa.preserved.normalManifestSha256);
   for(const a of previa.images.filter(a=>a.id.startsWith('lajedo')||a.id.includes('ouro')||a.id.includes('ferro')))expect(sha(readFileSync('assets/'+a.file))).toBe(a.sha256);
  });
 });

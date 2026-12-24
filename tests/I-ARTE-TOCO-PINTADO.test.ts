@@ -54,7 +54,8 @@ describe('I-ARTE-TOCO-PINTADO — toco e retorno da muda', () => {
     expect(sha(cfg.base)).toBe(cfg.sha256Fonte); expect(readFileSync('assets/'+cfg.prompt,'utf8').length).toBeGreaterThan(0); expect(cfg.geracao).toMatch(/^exec-/);
   });
   it('guarda historica conserva o SHA anterior e acusa quatro sondas negativas', () => {
-    const texto=readFileSync('assets/manifest.json','utf8');
+    // o SHA guardado e da copia do Windows, com CRLF; o git entrega LF em outro sistema. O texto se compara na forma gravada
+    const texto=readFileSync('assets/manifest.json','utf8').replaceAll('\r\n','\n').replaceAll('\n','\r\n');
     const preservacao=JSON.parse(readFileSync('assets/base/units/pintados-piloto/antes-da-carga-sem-bolsa/preservacao.json','utf8'));
     const esperado=preservacao['assets/manifest.json'];
     const antes=manifestoAntesDoToco(Buffer.from(texto));expect(hash(Buffer.from(antes))).toBe(esperado);

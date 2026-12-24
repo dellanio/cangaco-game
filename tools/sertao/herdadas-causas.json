@@ -9,6 +9,7 @@
     {
       "id": "refeicao-garantida", "suite": "testLongo", "conserto": "1b49c96c",
       "causa": "O teste comparava as refeicoes com um numero fixo de outra vila. Tres regras novas de proposito mudaram o passo em que a vila fica pronta (488d56e5, b0b63691, e6074638). O teste passou a correr a vila com e sem a garantia e a tirar o minimo dos limiares do dado.",
+      "renomeou": { "de": "zero chegadas com a prateleira vazia, e refeicoes >= a base", "para": "zero chegadas com a prateleira vazia, e ninguem passa fome por isso" },
       "prefixos": ["tests/BUG-Y-refeicao-garantida.longo.test.ts"]
     },
     {

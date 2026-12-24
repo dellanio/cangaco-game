@@ -20,6 +20,9 @@ import { validarCampanha } from '../tools/data-rules.js';
 import { gravarEvidencia } from './helpers/evidence';
 import { lugarPara } from './helpers/jogador-da-vila';
 
+/** Zero no mundo comum; na passada deslocada, quanto o mapa da fase andou. */
+const K = Number(process.env['CANGACO_TRANSLADO_K'] ?? 0);
+
 type Marco = readonly [tick: number, id: string];
 const LADO_INIMIGO = 1;
 const ITABAIANA = 'fase-07-itabaiana';
@@ -82,7 +85,7 @@ describe('K-COMBATE-FASE-COM-MARCOS', () => {
     const vicente = quemFoge(s0, fuga) as Unidade;
     const [batedor, ...outros] = doJogador(s0, itabaiana).filter((u) => u.tipo === 'scout' || u.tipo === 'axe_fighter');
     const corte = outros.slice(0, 5);
-    const lugares = Object.fromEntries(corte.map((u, i) => [u.id, [116, 58 + i] as const]));
+    const lugares = Object.fromEntries(corte.map((u, i) => [u.id, [116 + K, 58 + K + i] as const]));
     const armado = comPosicao(s0, { ...lugares, [batedor?.id ?? '']: [vicente.gx - fuga.raioDaAmeaca_tiles, vicente.gy - 2] });
     const prender = (s: GameState): Command[] => {
       const v = quemFoge(s, fuga);
@@ -123,7 +126,7 @@ describe('K-COMBATE-FASE-COM-MARCOS', () => {
     const dados = dadosDaFase(JOAO_PESSOA);
     const portao = faseDaCampanha(JOAO_PESSOA, dados).portao as NonNullable<FaseData['portao']>;
     const s0 = criarFase(JOAO_PESSOA, dados);
-    const [de, para] = [{ gx: 50, gy: 64 }, { gx: 60, gy: 64 }];
+    const [de, para] = [{ gx: 50 + K, gy: 64 + K }, { gx: 60 + K, gy: 64 + K }];
     const passos = (s: GameState): number => buscarCaminho(s, de, [para], 'livre', dados)?.tiles.length ?? Infinity;
     // trancado: so pela passagem do norte
     expect(passos(s0)).toBeGreaterThan(60);
@@ -186,7 +189,7 @@ describe('K-COMBATE-FASE-COM-MARCOS', () => {
     });
     const dados = com([
       { id: 'tempo', quando: { tipo: 'tempo', tick: 3 } },
-      { id: 'area', quando: { tipo: 'area-alcancada', lado: LADO_DO_JOGADOR, gx: 12, gy: 52, raio_tiles: 6 } },
+      { id: 'area', quando: { tipo: 'area-alcancada', lado: LADO_DO_JOGADOR, gx: 12 + K, gy: 52 + K, raio_tiles: 6 } },
       { id: 'caiu', quando: { tipo: 'predio-caido', lado: LADO_INIMIGO, predio: 'watchtower', quantos: 1 } },
     ]);
     const um = correr(base, dados, 6);
@@ -249,7 +252,7 @@ describe('K-COMBATE-FASE-COM-MARCOS', () => {
     expect(erros({})).toEqual([]);
     const marco = (q: Record<string, unknown>): Record<string, unknown> => ({ marcos: [{ id: 'x', quando: q }] });
     // a serra do corredor, como o mapa a tem
-    const serra = (brutas[ITABAIANA]?.mapa as { linhas: string[] }).linhas[53]!.indexOf('m');
+    const serra = (brutas[ITABAIANA]?.mapa as { linhas: string[] }).linhas[53 + K]!.indexOf('m');
     expect(serra).toBeGreaterThan(0);
     const ruins: [string, Record<string, unknown>][] = [
       ['tipo de fora', marco({ tipo: 'lua-cheia' })],
@@ -259,7 +262,7 @@ describe('K-COMBATE-FASE-COM-MARCOS', () => {
       ['area fora do mapa', marco({ tipo: 'area-alcancada', lado: 0, gx: 400, gy: 3, raio_tiles: 4 })],
       ['portao em fase sem portao', marco({ tipo: 'portao', momento: 'aberto' })],
       ['fuga sem quem fuja', { fuga: { ...(brutas[ITABAIANA]?.fuga as object), unidade: 'priest' } }],
-      ['rota pela pedra', { fuga: { ...(brutas[ITABAIANA]?.fuga as object), rota: [{ gx: serra, gy: 53 }] } }],
+      ['rota pela pedra', { fuga: { ...(brutas[ITABAIANA]?.fuga as object), rota: [{ gx: serra, gy: 53 + K }] } }],
     ];
     expect(erros(ruins.at(-1)![1])).toEqual([expect.stringContaining('fora de chao livre')]);
     for (const [nome, troca] of ruins) expect(erros(troca), nome).not.toEqual([]);

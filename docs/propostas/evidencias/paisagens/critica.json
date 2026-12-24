@@ -1,0 +1,55 @@
+{
+ "quem": "o agente, abrindo as fotos; não é avaliação de pessoa",
+ "fases": {
+  "fase-01-pianco": {
+   "reconhece": "Caatinga aberta: mandacaru e facheiro soltos, moitas ralas, manchas de areia e um poço ao lado do quartel do acampamento.",
+   "piorDefeito": "As manchas de areia são grandes e lisas perto do poço.",
+   "defeitoQueImpede": null
+  },
+  "fase-02-patos": {
+   "reconhece": "Leito de areia clara com poços alongados; o vau é a faixa seca entre dois poços, com o caminho pisado passando no meio; carnaúba azulada na beira.",
+   "piorDefeito": "O fim de cada poço ainda tem quina quase reta.",
+   "defeitoQueImpede": null
+  },
+  "fase-03-soledade": {
+   "reconhece": "A serra tem penhas de pedra em pé dos dois lados, e o atalho é o corredor de terra entre elas; os dois postos ficam no vale, na estrada, cada um com torre.",
+   "piorDefeito": "A faixa de lajedo no pé da serra ainda lembra calçamento, embora não se pise nela.",
+   "defeitoQueImpede": null
+  },
+  "fase-04-boqueirao": {
+   "reconhece": "Espelho de água do tamanho da vista, margem molhada, o açude de pedra na ponta e as três casas da vila encostadas.",
+   "piorDefeito": "A água aberta é grande e tem pouca variação longe da margem.",
+   "defeitoQueImpede": null
+  },
+  "fase-05-campina-grande": {
+   "reconhece": "Quatro caminhos batidos chegam à feira, que tem as barracas listradas no meio e esteiras de louça e fruta no chão em volta.",
+   "piorDefeito": "As esteiras são pequenas: de longe só se vê a cor.",
+   "defeitoQueImpede": null
+  },
+  "fase-06-areia": {
+   "reconhece": "Verde cheio e contínuo, embaúba de tronco claro, bananeira baixa e a fundição com o forno redondo, atrás de duas serras.",
+   "piorDefeito": "O lajedo dos dois lados da serra tem beira reta.",
+   "defeitoQueImpede": null
+  },
+  "fase-07-itabaiana": {
+   "reconhece": "A estrada da fuga corre para o leste no meio de duas serras estreitas de penhas, que não se confundem com ela.",
+   "piorDefeito": "As duas serras têm largura muito igual.",
+   "defeitoQueImpede": null
+  },
+  "fase-08-santa-rita": {
+   "reconhece": "Canavial cortado em leiras, com a palha clara no chão, do tamanho de um quarteirão, e bananeira e embaúba em volta.",
+   "piorDefeito": "A palha segue um padrão regular quando vista de longe.",
+   "defeitoQueImpede": null
+  },
+  "fase-09-joao-pessoa": {
+   "reconhece": "Muro caiado com passeio de laje e guarita na quina, quarteirões de casas de cor com telhado de barro, o portão de duas folhas e o cordão de pedra caiada em volta da casa grande.",
+   "piorDefeito": "Os telhados têm todos o mesmo vermelho: a cor de cada casa só aparece na fachada.",
+   "defeitoQueImpede": null
+  },
+  "fase-10-cabedelo": {
+   "reconhece": "Mar a leste com margem recortada, forte murado com guaritas na barra e, no ancoradouro, trapiche com sacas e a barcaça ao lado, tudo acima da água.",
+   "piorDefeito": "O pano de muro do forte é curto e deixa a boca do sul muito larga.",
+   "defeitoQueImpede": null
+  }
+ }
+}

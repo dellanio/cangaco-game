@@ -74,7 +74,8 @@ describe('I-ARTE-CIVIS-PINTADOS-PILOTO — previa reversivel dos dois civis', ()
       const atlasBytes = readFileSync(`assets/${entradaNormal.atlas}`);
       const anterior = JSON.parse(atlasBytes.toString()) as Atlas;
       const anteriorBytes = readFileSync(`assets/sprites/units/${id}/${id}.png`);
-      expect(sha(atlasBytes)).toBe(registro[id].jsonAnteriorSha256);
+      // SHA da copia do Windows, com CRLF: o texto se compara na forma gravada
+      expect(sha(Buffer.from(atlasBytes.toString().replaceAll('\r\n','\n').replaceAll('\n','\r\n')))).toBe(registro[id].jsonAnteriorSha256);
       expect(sha(anteriorBytes)).toBe(registro[id].atlasAnteriorSha256);
       const antiga = decodePng(anteriorBytes);
       const poses: Record<string, unknown> = dado.poses;

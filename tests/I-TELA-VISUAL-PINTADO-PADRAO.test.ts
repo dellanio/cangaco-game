@@ -59,7 +59,8 @@ describe('I-TELA-VISUAL-PINTADO-PADRAO — o registro pelo padrao, sem URL (acei
   });
 
   it('o manifesto normal nao mudou (o SHA e o de antes do item)', () => {
-    expect(createHash('sha256').update(readFileSync('assets/manifest.json')).digest('hex')).toBe(previa.preserved.normalManifestSha256);
+    // SHA da copia do Windows, com CRLF: o texto se compara na forma gravada
+    expect(createHash('sha256').update(readFileSync('assets/manifest.json', 'utf8').replaceAll('\r\n','\n').replaceAll('\n','\r\n')).digest('hex')).toBe(previa.preserved.normalManifestSha256);
     // a Pedreira do manifesto normal continua a original
     expect(normal.assets.some((a) => a.id === 'quarry')).toBe(true);
   });

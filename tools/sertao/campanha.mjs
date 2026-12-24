@@ -2,13 +2,13 @@
 // Em cada fase: uma derrota pelo jeito natural de perder, o motivo na tela, o tentar de novo, a tropa obedecendo outra vez, e a vitoria.
 // As portas de ordem do diagnostico sao trocadas por uma que conta e recusa; no fim a gravacao de cada vitoria e refeita so pela simulacao.
 //   node tools/trava-de-testes.js node tools/sertao/campanha.mjs [--saida docs/propostas/evidencias/campanha] [--placa rtx]
-//   sem placa de video, o robo joga com menos pontos por ponto da pagina e fotografa inteiro: --pontos 0.25 (fica no registro)
+//   sem placa de video, o robo joga com menos pontos por ponto da pagina e fotografa inteiro: --pontos 0.25 ou CANGACO_PONTOS=0.25 (fica no registro)
 //   ensaio de uma fase, fora da ordem e sem valer como prova: --so fase-03-soledade [--quer vencer|perder] (grava em test-output/)
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { createServer } from 'vite';
-import { criarMao } from './mao.mjs';
+import { criarMao, ZOOM } from './mao.mjs';
 import { abrirJogo, fotoInteira, lerPlaca, RAIZ } from './navegador.mjs';
 
 const args = process.argv.slice(2);
@@ -39,7 +39,7 @@ const { step } = await carregarTs('/src/sim/tick.ts');
 const { hashDoEstado } = await carregarTs('/src/sim/hash-do-estado.ts');
 const FASES = rawGameData.fases.map((f) => ({ id: f.id, numero: f.numero })).sort((a, b) => a.numero - b.numero);
 
-const pontos = Number(opcao('--pontos', '1'));
+const pontos = Number(opcao('--pontos', process.env.CANGACO_PONTOS ?? '1'));
 const jogo = await abrirJogo({ placa: opcao('--placa', 'rtx'), pontos });
 const falhas = []; const registro = []; let portas = {};
 const afirmar = (certo, texto) => { if (!certo) falhas.push(texto); console.log(`${certo ? 'ok  ' : 'NAO '} ${texto}`); return certo; };
@@ -119,7 +119,7 @@ async function jogar(aba, fase, intencao, { salvarNoMeio = false } = {}) {
   const def = faseDaCampanha(fase.id, dados);
   const teto = (def.objetivos.derrota.find((o) => o.tipo === 'prazo')?.ticks ?? TETO) + 600;
   const ehMilitar = (tipo) => tipo !== undefined && classeDaUnidade(tipo, dados) === 'militar';
-  const mao = criarMao(aba, { dados, caixaDeTipo, posicaoDaUnidade, ehMilitar });
+  const mao = criarMao(aba, { dados, caixaDeTipo, posicaoDaUnidade, ehMilitar, trabalha: ZOOM.min });
   const estrategia = criarEstrategia(fase.id, intencao, dados);
   const r = { fase: fase.id, numero: fase.numero, intencao, capturas: {}, pedidas: [], gestosQueNaoPegaram: [], decisivas: [], salvou: null };
   const inicio = Date.now();
@@ -135,6 +135,8 @@ async function jogar(aba, fase, intencao, { salvarNoMeio = false } = {}) {
   const correr = async () => { await mao.pausar(true); for (let i = 0; i < 4 && await aba.evaluate(() => window.__sertao.laco.velocidade) < 3; i += 1) await aba.keyboard.press('+'); };
   await correr();
   r.obedece = await obedece(aba, mao);
+  // dai em diante toda foto sai no afastamento maximo, com a aproximacao exata que o placar declara
+  await mao.zoom(ZOOM.min);
   let proxima = OLHADA; let meio = false; let salvo = !salvarNoMeio;
   for (;;) {
     let agora = await relogio(aba);

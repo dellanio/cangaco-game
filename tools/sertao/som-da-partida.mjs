@@ -12,7 +12,7 @@ const { opcao } = opcoes();
 const pasta = path.resolve(RAIZ, opcao('--saida', 'docs/propostas/evidencias/audio'));
 const { falhas, afirmar } = caderno();
 const cenas = await montarCenas(RAIZ, ['combate-300'], 200);
-const pontos = Number(opcao('--pontos', '1'));
+const pontos = Number(opcao('--pontos', process.env.CANGACO_PONTOS ?? '1'));
 const jogo = await abrirJogo({ placa: opcao('--placa', 'rtx') });
 const registro = {}; let placa;
 const sons = (aba) => aba.evaluate(() => ({ ...window.__cangacoSom.contadores(), trilha: window.__cangacoSom.trilha(), audio: window.__audio }));

@@ -36,6 +36,9 @@ const ARQ = {
   // e a serra pintada do sertao-128, com o apoio dela: posicoes de tela de um pedaco do mapa publicado
   serraPintada: path.join(RAIZ, 'data', 'serra-oeste-pintada-piloto.json'),
   apoioDaSerra: path.join(RAIZ, 'data', 'apoio-geologico-serra-pintada.json'),
+  // Fase K, bloco B7: os lugares do roteiro e a paisagem de cada fase apontam celulas do mapa dela
+  roteiroDaCampanha: path.join(RAIZ, 'data', 'roteiro-da-campanha.json'),
+  paisagemDaCampanha: path.join(RAIZ, 'data', 'paisagem-da-campanha.json'),
 };
 /** Os que so se trocam no `import`: o teste de autoria confere o sha256 do arquivo versionado, lido do disco. */
 const SO_NO_IMPORT = ['serraPintada', 'apoioDaSerra'];
@@ -167,7 +170,9 @@ function transladarTextos(originais, k) {
     economia: `${JSON.stringify(e, null, 2)}\n`, mapa: JSON.stringify(m), terreno,
     escaramuca: `${JSON.stringify(esc, null, 2)}\n`, recursos: `${JSON.stringify(rec, null, 2)}\n`,
     serraPintada: JSON.stringify(transladarSerra(JSON.parse(originais.serraPintada), k)),
-    apoioDaSerra: JSON.stringify(transladarApoio(JSON.parse(originais.apoioDaSerra), k)), ...relevos, ...fases,
+    apoioDaSerra: JSON.stringify(transladarApoio(JSON.parse(originais.apoioDaSerra), k)),
+    roteiroDaCampanha: JSON.stringify(transladarRoteiro(JSON.parse(originais.roteiroDaCampanha), k)),
+    paisagemDaCampanha: JSON.stringify(transladarPaisagem(JSON.parse(originais.paisagemDaCampanha), k)), ...relevos, ...fases,
   };
 }
 /** Uma fase da campanha deslocada de +K: o mapa (com a faixa de grama), os predios, as unidades e as ondas. */
@@ -179,7 +184,34 @@ function transladarFase(original, k) {
     for (const u of lado.unidades ?? []) { u.gx += k; u.gy += k; }
   }
   for (const o of f.ondas ?? []) { o.de.gx += k; o.de.gy += k; }
+  // K-COMBATE-FASE-COM-MARCOS: a rota da fuga, as celulas do portao e as areas dos marcos
+  for (const p of f.fuga?.rota ?? []) { p.gx += k; p.gy += k; }
+  if (f.portao !== undefined) f.portao.tiles = f.portao.tiles.map(([x, y]) => [x + k, y + k]);
+  for (const m of f.marcos ?? []) if (m.quando.gx !== undefined) { m.quando.gx += k; m.quando.gy += k; }
   return f;
+}
+
+/** Os lugares que os botoes da fase mostram. */
+function transladarRoteiro(original, k) {
+  const r = JSON.parse(JSON.stringify(original));
+  for (const fase of Object.values(r.fases)) for (const l of fase.lugares ?? []) { l.gx += k; l.gy += k; }
+  return r;
+}
+
+/** A paisagem: caminhos, muros, casario e pecas soltas andam com o mapa. O `vao` do cordao e uma faixa de colunas. */
+function transladarPaisagem(original, k) {
+  const p = JSON.parse(JSON.stringify(original));
+  const anda = (ponto) => ponto.map((v) => v + k);
+  const faixa = (f) => { f.de = anda(f.de); f.ate = anda(f.ate); };
+  for (const f of Object.values(p.fases)) {
+    if (f.trilhas !== undefined) f.trilhas = f.trilhas.map((linha) => linha.map(anda));
+    for (const campo of ['quinas', 'umbrais']) if (f[campo] !== undefined) f[campo] = f[campo].map(anda);
+    for (const m of f.muros ?? []) faixa(m);
+    for (const campo of ['casario', 'cordao', 'sacas']) if (f[campo] !== undefined) faixa(f[campo]);
+    if (f.cordao !== undefined) f.cordao.vao = anda(f.cordao.vao);
+    for (const s of f.soltas ?? []) { s.x += k; s.z += k; }
+  }
+  return p;
 }
 
 function transladar(originais, k) {

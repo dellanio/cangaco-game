@@ -1,6 +1,7 @@
 // K-TELA-ROTEIRO-DA-CAMPANHA — a volta a Pianco: a vila de pe em volta da cacimba do Olho d'Agua, no mapa da fase 1, com o bando
 // chegando pela rua do sul. So a pagina `?desfecho` monta esta cena; a sim segue as regras de sempre e a chuva e so da tela.
 import { condicaoCheiaDoTipo } from '../../sim/condicao';
+import { gameData } from '../../sim/data';
 import type { GameData } from '../../sim/data/types';
 import { chaveDeTile } from '../../sim/estradas';
 import { criarFase } from '../../sim/fase';
@@ -8,10 +9,14 @@ import { completarObra } from '../../sim/state';
 import type { GameState, Predio, PredioCompleto, Unidade } from '../../sim/state';
 
 export const FASE_DO_DESFECHO = 'fase-01-pianco';
+/** A cena foi desenhada com o armazem da fase 1 em (18, 20). Tudo aqui conta a partir dele: se o mapa andar, a vila anda junto. */
+const ARMAZEM = gameData.campanha.fases.find((f) => f.id === FASE_DO_DESFECHO)?.lados[0]?.predios.find((p) => p.id === 'storehouse');
+if (ARMAZEM === undefined) throw new Error('desfecho: a fase 1 nao tem armazem');
+const [DX, DY] = [ARMAZEM.gx - 18, ARMAZEM.gy - 20];
 /** Onde a camera para: entre a igreja e a beira da cacimba. */
-export const CENTRO_DO_DESFECHO = { gx: 52, gy: 64 } as const;
+export const CENTRO_DO_DESFECHO = { gx: 52 + DX, gy: 64 + DY } as const;
 /** Onde o bando para: na boca da rua, entre a bodega e a padaria. */
-export const PARADA_DO_BANDO = { gx: 44, gy: 66 } as const;
+export const PARADA_DO_BANDO = { gx: 44 + DX, gy: 66 + DY } as const;
 
 const PREDIOS: readonly { readonly tipo: string; readonly gx: number; readonly gy: number; readonly saida?: Record<string, number>; readonly entrada?: Record<string, number> }[] = [
   { tipo: 'farm', gx: 34, gy: 60, saida: { corn: 3 } },
@@ -21,9 +26,9 @@ const PREDIOS: readonly { readonly tipo: string; readonly gx: number; readonly g
   { tipo: 'inn', gx: 39, gy: 66 },
   { tipo: 'bakery', gx: 46, gy: 66, entrada: { flour: 4 } },
   { tipo: 'mill', gx: 51, gy: 66, entrada: { corn: 4 } },
-];
-const RUA: readonly (readonly [number, number, number, number])[] = [[34, 63, 57, 63], [36, 69, 56, 69], [44, 64, 44, 78]];
-const ROCADO: readonly (readonly [number, number])[] = [35, 36, 37, 38].flatMap((gx) => [[gx, 64], [gx, 65]] as const);
+].map((p) => ({ ...p, gx: p.gx + DX, gy: p.gy + DY }));
+const RUA: readonly (readonly [number, number, number, number])[] = [[34, 63, 57, 63], [36, 69, 56, 69], [44, 64, 44, 78]].map(([x0, y0, x1, y1]) => [x0! + DX, y0! + DY, x1! + DX, y1! + DY] as const);
+const ROCADO: readonly (readonly [number, number])[] = [35, 36, 37, 38].flatMap((gx) => [[gx + DX, 64 + DY], [gx + DX, 65 + DY]] as const);
 const CIVIS: readonly (readonly [string, number, number])[] = [
   ['serf', 48, 63], ['serf', 43, 63], ['serf', 52, 69], ['laborer', 56, 63], ['laborer', 41, 69], ['farmer', 37, 63], ['baker', 47, 69], ['baker', 52, 63], ['farmer', 57, 64],
 ];
@@ -53,9 +58,9 @@ export function criarDesfecho(dados: GameData): GameState {
   const recursos = Object.fromEntries(Object.entries(base.recursos).filter(([chave]) => !ocupada(chave)));
   const milho = dados.recursos.tipos['corn'];
   if (milho === undefined) throw new Error('desfecho: falta o milho em data/resources.json');
-  for (const [gx, gy] of ROCADO) recursos[chaveDeTile({ gx, gy })] = { tipo: 'corn', quantidade: milho.rendimentoPorTile, semeadoEm: -Math.round((milho.reposicao?.ticksDeCrescer ?? 0) * (0.5 + (gx - 35) * 0.2)) };
+  for (const [gx, gy] of ROCADO) recursos[chaveDeTile({ gx, gy })] = { tipo: 'corn', quantidade: milho.rendimentoPorTile, semeadoEm: -Math.round((milho.reposicao?.ticksDeCrescer ?? 0) * (0.5 + (gx - DX - 35) * 0.2)) };
   const unidades: Unidade[] = [...CIVIS, ...BANDO].map(([tipo, gx, gy]) => ({
-    id: novo('u'), lado: 0, tipo, gx, gy, fsm: 'ocioso', fsmData: {}, condicao: condicaoCheiaDoTipo(tipo, dados), direcao: 0,
+    id: novo('u'), lado: 0, tipo, gx: gx + DX, gy: gy + DY, fsm: 'ocioso', fsmData: {}, condicao: condicaoCheiaDoTipo(tipo, dados), direcao: 0,
   }));
   return {
     ...base, estradas, recursos, proximoId: n + 1,
