@@ -19102,6 +19102,23 @@
           }
         }
       ]
+    },
+    {
+      "caso": "b6-fechamento-rodado",
+      "comando": "",
+      "saida": 0,
+      "commit": "c08fa96dd3ce8d57f5fa64a4ab1ebc0a5f44b75c",
+      "quando": "2026-12-24T02:52:52.035Z",
+      "segundos": 0,
+      "hashDasEntradas": "f8068ea91ce96709543511c559f14a92bcbc32c0930432ea79797c441e7848fc",
+      "testes": [],
+      "provas": [
+        {
+          "id": "comandos",
+          "caminho": "docs/propostas/evidencias/b6-fechamento-rodado/fechamento.json",
+          "sha256": "cc33148adc5357070dca78302acb69dd9fbd9411a672cec53e162d88e6642408"
+        }
+      ]
     }
   ],
   "validacaoHumana": [
