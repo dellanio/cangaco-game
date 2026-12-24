@@ -42,7 +42,8 @@ describe('I-TERRENO-FASE-NA-SIM', () => {
       }
       const total = fase.lados.reduce((n, l) => n + l.unidades.reduce((m, u) => m + u.quantidade, 0), 0);
       expect(unidades).toHaveLength(total);
-      expect(s.fase).toEqual({ id: fase.id, numero: fase.fase, inicio: 0, ondasDisparadas: 0, tropasDasOndas: [], contagem: {} });
+      // K-COMBATE-FASE-COM-MARCOS: a fase que tem portao comeca com ele trancado
+      expect(s.fase).toEqual({ id: fase.id, numero: fase.fase, inicio: 0, ondasDisparadas: 0, tropasDasOndas: [], contagem: {}, ...('portao' in fase ? { portao: 'trancado' } : {}) });
       resumo[fase.id] = { predios: predios.length, unidades: unidades.length };
     }
     gravarEvidencia('I-TERRENO-FASE-NA-SIM', { aceite1: resumo });

@@ -229,7 +229,13 @@
         },
         {
           "tipo": "militia",
-          "quantidade": 10,
+          "quantidade": 2,
+          "gx": 60,
+          "gy": 89
+        },
+        {
+          "tipo": "militia",
+          "quantidade": 8,
           "gx": 60,
           "gy": 93
         },

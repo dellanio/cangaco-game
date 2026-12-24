@@ -125,7 +125,7 @@
   },
   "fase-08-santa-rita": {
     "vencer": {
-      "obras": ["woodcutters", "sawmill", "weapons_workshop", "weapons_workshop"],
+      "obras": ["quarry", "woodcutters", "sawmill", "weapons_workshop"],
       "serfs": 6,
       "laborers": 3,
       "tropas": ["militia"],
@@ -135,7 +135,7 @@
         }
       },
       "atacarCom": 26,
-      "atacarDe": 5000,
+      "atacarDe": 4000,
       "atacarAte": 6000,
       "firme": true,
       "soQuemSaiu": true,

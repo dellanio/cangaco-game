@@ -311,7 +311,7 @@ const FASES = [
       const inimigo = [predio(p, 'storehouse', 86, 90), predio(p, 'barracks', 92, 90), predio(p, 'farm', 86, 97)];
       return {
         lados: [
-          { lado: 0, nome: BANDO_DO_JOGADOR, estoque: { gold: 20, timber: 55, stone: 55, loaves: 12, sausages: 6 }, predios: jogador,
+          { lado: 0, nome: BANDO_DO_JOGADOR, estoque: { gold: 20, timber: 55, stone: 55, loaves: 14, sausages: 6 }, predios: jogador,
             unidades: [tropa(p, 'serf', 6, 20, 36), tropa(p, 'laborer', 3, 26, 36), tropa(p, 'militia', 10, 32, 40)] },
           { lado: 1, nome: BANDO_INIMIGO, estoque: {}, predios: inimigo, unidades: [tropa(p, 'militia', 7, 96, 102), tropa(p, 'bowman', 4, 90, 104)] },
         ],
@@ -399,7 +399,7 @@ const FASES = [
       return {
         lados: [
           { lado: 0, nome: BANDO_DO_JOGADOR, estoque: { gold: 25, timber: 45, stone: 45, loaves: 20, sausages: 10 }, predios: jogador,
-            unidades: [tropa(p, 'serf', 6, 64, 88), tropa(p, 'laborer', 3, 70, 88), tropa(p, 'militia', 10, 60, 93), tropa(p, 'axe_fighter', 4, 66, 93), tropa(p, 'bowman', 4, 72, 92)] },
+            unidades: [tropa(p, 'serf', 6, 64, 88), tropa(p, 'laborer', 3, 70, 88), tropa(p, 'militia', 2, 60, 89), tropa(p, 'militia', 8, 60, 93), tropa(p, 'axe_fighter', 4, 66, 93), tropa(p, 'bowman', 4, 72, 92)] },
           { lado: 1, nome: BANDO_INIMIGO, estoque: {}, predios: [], unidades: [] },
         ],
       };
@@ -475,7 +475,7 @@ const FASES = [
       const inimigo = [predio(p, 'metallurgists', 114, 52), predio(p, 'storehouse', 114, 62), predio(p, 'barracks', 112, 72)];
       return {
         lados: [
-          { lado: 0, nome: BANDO_DO_JOGADOR, estoque: { gold: 36, timber: 60, stone: 50, loaves: 20, sausages: 20 }, predios: jogador,
+          { lado: 0, nome: BANDO_DO_JOGADOR, estoque: { gold: 36, timber: 40, stone: 35, loaves: 20, sausages: 20, hand_axe: 6 }, predios: jogador,
             unidades: [tropa(p, 'serf', 8, 14, 80), tropa(p, 'laborer', 3, 20, 80), tropa(p, 'militia', 12, 30, 84), tropa(p, 'axe_fighter', 6, 36, 84), tropa(p, 'bowman', 6, 42, 84), tropa(p, 'lance_carrier', 4, 48, 84)] },
           { lado: 1, nome: BANDO_INIMIGO, estoque: {}, predios: inimigo, unidades: [tropa(p, 'sword_fighter', 7, 108, 62), tropa(p, 'crossbowman', 4, 118, 70), tropa(p, 'militia', 7, 106, 54), tropa(p, 'axe_fighter', 3, 110, 76)] },
         ],
@@ -547,7 +547,7 @@ const FASES = [
       const inimigo = [predio(p, 'mill', 144, 30), predio(p, 'mill', 90, 129), predio(p, 'storehouse', 162, 114), predio(p, 'stables', 36, 135)];
       return {
         lados: [
-          { lado: 0, nome: BANDO_DO_JOGADOR, estoque: { gold: 40, timber: 60, stone: 50, loaves: 25, sausages: 15 }, predios: jogador,
+          { lado: 0, nome: BANDO_DO_JOGADOR, estoque: { gold: 40, timber: 35, stone: 30, loaves: 25, sausages: 15, hand_axe: 14 }, predios: jogador,
             unidades: [tropa(p, 'serf', 6, 12, 18), tropa(p, 'laborer', 3, 18, 18), tropa(p, 'scout', 6, 24, 20), tropa(p, 'knight', 2, 30, 20), tropa(p, 'militia', 6, 36, 20)] },
           { lado: 1, nome: BANDO_INIMIGO, estoque: {}, predios: inimigo,
             unidades: [tropa(p, 'lance_carrier', 6, 150, 42), tropa(p, 'lance_carrier', 6, 96, 141), tropa(p, 'lance_carrier', 6, 168, 126), tropa(p, 'lance_carrier', 6, 42, 147)] },

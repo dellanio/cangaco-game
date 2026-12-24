@@ -76,10 +76,11 @@
       "nome": "Moita Seca",
       "estoque": {
         "gold": 40,
-        "timber": 60,
-        "stone": 50,
+        "timber": 35,
+        "stone": 30,
         "loaves": 25,
-        "sausages": 15
+        "sausages": 15,
+        "hand_axe": 14
       },
       "predios": [
         {
