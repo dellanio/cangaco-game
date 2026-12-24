@@ -22,3 +22,10 @@ body #distribuicao .nome, body #estatisticas .lista-estatistica .nome { white-sp
 
 /* os volumes na cor da casa, e nao no azul do navegador */
 body input[type="range"], body input[type="checkbox"] { accent-color: var(--terracota); }
+
+/* o foco do teclado aparece em todo controle: as ferramentas e os campos o apagavam com `outline: 0`, e o contorno fixo de enfeite de outros
+   botoes o escondia. O `!important` vence os seletores de id de la. Em cima da telha, a marca e da cor do papel. */
+body :is(button, select, input, textarea, a[href]):focus-visible { outline: 3px dashed var(--terracota) !important; outline-offset: -1px !important; }
+body :is(button[aria-pressed="true"], [aria-selected="true"], .ativa):focus-visible { outline-color: var(--papel) !important; }
+/* no quartel e no armazem, o nome comprido ("Capitao do Bando") quebra em vez de acabar em reticencias */
+body #painel-predio .grade-de-botoes button .nome, body #painel-predio .grade-de-aceite button.aceite .nome { white-space: normal; overflow: visible; line-height: 1.1; text-align: left; }

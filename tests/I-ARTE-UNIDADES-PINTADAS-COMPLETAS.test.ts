@@ -7,6 +7,8 @@ import tema from '../data/theme-sertao.json';
 import manifesto from '../assets/manifest.json';
 import fila from '../docs/planos/2026-10-18-inventario-unidades-pintadas.json';
 const sha=(p:string):string=>createHash('sha256').update(readFileSync(p)).digest('hex');
+// o inventario gravou o hash da copia do Windows, com CRLF; o git entrega LF em outro sistema. O texto e comparado sempre na forma gravada
+const shaTexto=(p:string):string=>createHash('sha256').update(readFileSync(p,'utf8').replaceAll('\r\n','\n').replaceAll('\n','\r\n')).digest('hex');
 describe('I-ARTE-UNIDADES-PINTADAS-COMPLETAS — inventario real e preservacao',()=>{
  it('inclui exatamente todos os trabalhadores, militares e mercenarios, sem esquecer o padre',()=>{
   const reais=[...dados.civis.tipos,...dados.militares.tipos,...dados.mercenarios.tipos].map(u=>u.id).sort();
@@ -34,7 +36,7 @@ describe('I-ARTE-UNIDADES-PINTADAS-COMPLETAS — inventario real e preservacao',
   }
  });
  it('a preparacao do redesenho preserva os atlas normais byte a byte',()=>{
-  for(const u of fila.unidades){const p=join('assets',u.normal.atlas);expect(existsSync(p)).toBe(true);expect(sha(p),u.id).toBe(u.normal.shaAtlas);
+  for(const u of fila.unidades){const p=join('assets',u.normal.atlas);expect(existsSync(p)).toBe(true);expect(shaTexto(p),u.id).toBe(u.normal.shaAtlas);
    const atlas=JSON.parse(readFileSync(p,'utf8')) as {meta:{image:string}};expect(sha(join(dirname(p),atlas.meta.image)),u.id).toBe(u.normal.shaPng);
   }
  });

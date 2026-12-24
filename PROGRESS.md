@@ -3570,3 +3570,10 @@ com upstream em `origin/3d/claude-igreja`; portão de envio ligado neste reposit
 - **K-ENTREGA-DESEMPENHO-NAS-DUAS-PLACAS (a matriz de medidas), código e medidor; NADA MEDIDO.** Com mais de 360 pessoas na vista, o detalhe de perto só volta de muito perto (folga até 300), e a sombra da gente sai com a malha do nível seguinte. O medidor
   (`tools/sertao/desempenho.mjs`, `medida.mjs`, `cenas-da-medida.mjs`) monta o combate com ordens dos dois lados. **Verificado, sem tela:** o teste do item e o do lote único, que confere a sombra ponto a ponto. **Falta, na máquina do operador:** a matriz inteira na RTX e
   na Radeon, o orçamento do quadro, a corrida a 3× e o olhar na sombra e na multidão.
+- **K-TELA-TELAS-E-TECLADO (toda tela, em 1366 × 768 e 1920 × 1080), na nuvem.** Entraram o roteiro `tools/sertao/telas.mjs`, "Menos movimento" em Imagem (que nasce marcada para quem pediu isso ao sistema) e as teclas da ajuda pelo que está impresso nelas.
+  - **Defeitos do jogo achados pelo roteiro e corrigidos, só em `sertao.html`:** Rua, Desfazer, Milho e Cana não mostravam o foco do teclado; "Capitão do Bando" saía com reticências no quartel.
+  - **Defeitos da medida, corrigidos:** o clique na casa somava a margem do mapa duas vezes; o minimapa lia pontos como células; texto só para leitor de tela contava como cortado. A conferência do foco ficou mais exigente: vale o que muda no foco, e não um contorno que
+    já estava lá.
+  - **Foto do robô com `--pontos`:** a segunda foto em diante saía em miniatura, e o robô passava a jogar com o desenho inteiro. `fotoInteira` agora guarda a sessão e reprova foto de tamanho errado. O ensaio de Itabaiana rodou com esse defeito; o resultado dele (passo e
+    hash) não depende disso.
+  - **Teste que só passava no Windows:** `I-ARTE-UNIDADES-PINTADAS-COMPLETAS` comparava o hash de 29 atlas de texto gravado com quebra de linha CRLF. Conferido: os 29 batem com CRLF e nenhum difere no conteúdo. O teste agora compara numa forma só, nos dois sistemas.

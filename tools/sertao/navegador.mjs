@@ -58,12 +58,16 @@ export const lerPlaca = (aba) => aba.evaluate(() => {
   return e ? String(g.getParameter(e.UNMASKED_RENDERER_WEBGL)) : 'desconhecida';
 });
 
+/** Uma sessao por aba, aberta ate o fim: fechada, o navegador esquece a densidade pedida, e o robo passaria a jogar com o desenho inteiro. */
+const sessoes = new WeakMap();
+
 /** A foto com um ponto por ponto da pagina, mesmo quando o robo joga com menos: sobe a densidade, espera o quadro, fotografa e devolve. */
 export async function fotoInteira(aba, opcoesDaFoto) {
   const pontos = await aba.evaluate(() => window.devicePixelRatio);
   if (pontos >= 1) return aba.screenshot(opcoesDaFoto);
   const { width, height } = aba.viewportSize();
-  const cdp = await aba.context().newCDPSession(aba);
+  if (!sessoes.has(aba)) sessoes.set(aba, await aba.context().newCDPSession(aba));
+  const cdp = sessoes.get(aba);
   const usar = async (deviceScaleFactor) => {
     await cdp.send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor, mobile: false });
     // a densidade do desenho se le de novo junto com o perfil; so enfeite, nada da partida
@@ -77,6 +81,9 @@ export async function fotoInteira(aba, opcoesDaFoto) {
     const { data } = await cdp.send('Page.captureScreenshot', { format: 'jpeg', quality: opcoesDaFoto.quality ?? 84 });
     const foto = Buffer.from(data, 'base64');
     if (opcoesDaFoto.path !== undefined) writeFileSync(opcoesDaFoto.path, foto);
+    // largura e altura do JPEG (marca SOF): miniatura nao passa por foto
+    const sof = foto.findIndex((b, i) => b === 0xff && [0xc0, 0xc2].includes(foto[i + 1]));
+    if (foto.readUInt16BE(sof + 5) !== height || foto.readUInt16BE(sof + 7) !== width) throw new Error(`foto: saiu ${foto.readUInt16BE(sof + 7)} x ${foto.readUInt16BE(sof + 5)}, e a pagina tem ${width} x ${height}`);
     return foto;
-  } finally { await usar(pontos); await cdp.detach(); }
+  } finally { await usar(pontos); }
 }

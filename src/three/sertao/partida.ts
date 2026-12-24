@@ -320,7 +320,7 @@ export function iniciarPartida(o: OpcoesDaPartida): void {
     // em rede a tela abre na vila deste lado; no solo, onde o mapa manda
     centro: o.desfecho === true ? CENTRO_DO_DESFECHO : centroDaVila(sessao.estado, gameData, ladoLocal),
   });
-  if (o.perfil !== undefined) o.perfil.ouvir((e) => { palco.usarPerfil(e); });
+  if (o.perfil !== undefined) o.perfil.ouvir((e, calmo) => { palco.usarPerfil(e, calmo); });
   o.carregamento?.atualizar(1);
 
   const minimapa = montarMinimapa({

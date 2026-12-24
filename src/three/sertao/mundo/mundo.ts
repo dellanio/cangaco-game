@@ -101,6 +101,7 @@ export function criarMundo(cena: Scene, acervo: Acervo): Mundo {
   const passaros = criarPassaros(cena, ambiente);
   const chuva = criarChuva(cena, ambiente);
   let clima: number | null = null;
+  let vento = 1;
   let peso = 0.6;
   let chove = 0;
   let molhado = 0;
@@ -109,7 +110,7 @@ export function criarMundo(cena: Scene, acervo: Acervo): Mundo {
   const revolver = (celulas: ReadonlySet<string>): void => { for (const c of celulas) { const [x, z] = c.split(',').map(Number) as [number, number]; vegetacao.refazer(x, z); } };
   return {
     ambiente, alturas, predios, estoque, cenario, vegetacao, gente, sinais, planos, placas, efeitos, projeteis,
-    enfeitar(e) { passaros.ligar(e.passaros); efeitos.poeiraDePasso = e.poeiraDePasso; vegetacao.ralear(e.capim); luz.sombra(true, e.sombra); },
+    enfeitar(e) { passaros.ligar(e.passaros); efeitos.poeiraDePasso = e.poeiraDePasso; vegetacao.ralear(e.capim); luz.sombra(true, e.sombra); vento = e.vento; },
     fixarClima(p) { clima = p; },
     chaoPintado: () => [solo.textura, alturas.textura],
     sincronizar(antes, agora, visao) {
@@ -145,7 +146,7 @@ export function criarMundo(cena: Scene, acervo: Acervo): Mundo {
       ambiente.uChuva.value = clima === null ? chove : fixo;
       ambiente.uMolhado.value = clima === null ? molhado : 0.75 * fixo;
       luz.clima(ambiente.uChuva.value);
-      (ambiente.uVento.value as Vector2).set(0.82, 0.35);
+      (ambiente.uVento.value as Vector2).set(0.82 * vento, 0.35 * vento);
       nevoa.desenhar(q.deltaMs);
       luz.enquadrar(q.vista);
       terreno.enquadrar(q.vista, 4);

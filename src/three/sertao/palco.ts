@@ -11,7 +11,7 @@ import { posicaoDaUnidade } from '../../sim/selectors';
 import type { Laco } from '../../laco';
 import type { Ferramenta } from '../../input/ferramenta';
 import type { Camada, Mao, Quadro, Recibo } from './nucleo/camada';
-import { ENFEITE, perfilDaPlaca } from './nucleo/perfil';
+import { comCalma, ENFEITE, perfilDaPlaca } from './nucleo/perfil';
 import type { EscolhaDePerfil, Perfil } from './nucleo/perfil';
 import { pontosErradosNaPlaca, resumoDaCena } from './nucleo/resumo';
 import { SEM_DESVIO } from './sinais/luta';
@@ -97,7 +97,7 @@ export interface Palco {
   readonly mira: string | null;
   readonly perfil: Perfil;
   /** Troca o perfil com a partida aberta: nada recarrega. */
-  usarPerfil(e: EscolhaDePerfil): void;
+  usarPerfil(e: EscolhaDePerfil, calmo?: boolean): void;
   descartar(): void;
 }
 
@@ -423,10 +423,10 @@ export function montarPalco(o: OpcoesDoPalco): Palco {
     gpu,
     get mira() { return mira; },
     get perfil() { return perfil; },
-    usarPerfil(e) {
+    usarPerfil(e, calmo = false) {
       perfil = e === 'automatico' ? perfilDaPlaca(gpu) : e;
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, ENFEITE[perfil].densidade));
-      mundo.enfeitar(ENFEITE[perfil]);
+      mundo.enfeitar(comCalma(ENFEITE[perfil], calmo));
       medir();
     },
     descartar() {

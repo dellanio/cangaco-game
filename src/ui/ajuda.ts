@@ -8,7 +8,7 @@
 // que os ouvintes de teclado usam para casar a tecla — e por isso que a tela nao
 // pode anunciar tecla que nao existe. Os textos vem do tema (CLAUDE.md §9); o
 // nome da tecla, nao: `Esc` e `F1` e o que esta escrito no teclado do jogador.
-import { ATALHOS, GESTOS } from '../input/atalhos';
+import { ATALHOS, GESTOS, nomeDasTeclas } from '../input/atalhos';
 import type { GrupoDeAtalho } from '../input/atalhos';
 import type { AjudaParaTeclado } from '../input/teclado';
 import type { GameState } from '../sim/state';
@@ -33,14 +33,6 @@ export interface Ajuda extends AjudaParaTeclado {
   /** I-TELA-AJUDA-DAS-CADEIAS — o "requer X" dos predios bloqueados neste estado. So mexe no DOM com
    *  a ajuda aberta. */
   atualizar(estado: GameState): void;
-}
-
-/** O que sai impresso na tecla. `Escape` vira `Esc` porque e o que esta escrito
- *  no teclado; letra solta vira maiuscula pelo mesmo motivo. */
-function capDaTecla(tecla: string): string {
-  if (tecla === 'Escape') return 'Esc';
-  if (tecla === ' ') return 'Espaco';
-  return tecla.length === 1 ? tecla.toUpperCase() : tecla;
 }
 
 /** Guarda minimo do `localStorage`: em contexto sem ele (ou com ele bloqueado
@@ -191,7 +183,7 @@ export function montarAjuda(dados: GameData, marca: Marca = marcaNoNavegador()):
       if (atalho.grupo !== grupo) continue;
       // `h` e `F1` viram "H ou F1" numa linha so: sao o mesmo atalho, e duas
       // linhas fariam o jogador procurar a diferenca que nao existe.
-      bloco.append(linha(atalho.teclas.map(capDaTecla).join(' ou '), ROTULOS[atalho.id] ?? atalho.id, atalho.id));
+      bloco.append(linha(nomeDasTeclas(atalho.teclas), ROTULOS[atalho.id] ?? atalho.id, atalho.id));
     }
     for (const gesto of GESTOS) {
       if (gesto.grupo !== grupo) continue;
