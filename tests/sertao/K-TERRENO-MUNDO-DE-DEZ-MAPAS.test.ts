@@ -10,6 +10,7 @@ import { terrenoDeRender } from '../../src/render/mapa';
 import { criarAlturas, POR_CELULA, RECUO_DA_AGUA } from '../../src/three/sertao/mundo/alturas';
 import type { Alturas } from '../../src/three/sertao/mundo/alturas';
 import { chaoSob, PX_POR_CELULA, projetar } from '../../src/three/sertao/visao/camera';
+import { umaVez } from '../helpers/uma-vez';
 
 const tipos: readonly string[] = terrenoDeRender.tipos;
 const codigoDe = (t: string): number => tipos.indexOf(t);
@@ -21,6 +22,15 @@ function chaoDe(dados: GameData, id = dados.mapa.id): { alturas: Alturas; codigo
 }
 const fases = readdirSync('data/campanha').filter((f) => /^fase-\d\d-.*\.json$/.test(f)).map((f) => (JSON.parse(readFileSync(`data/campanha/${f}`, 'utf8')) as { id: string }).id);
 const mapas: readonly (readonly [string, GameData])[] = [['jogo livre', gameData], ...fases.map((id) => [id, dadosDaFase(id)] as const), ...MAPAS_DE_SALA.map((m) => [m.id, dadosDaSala(m.id)] as const)];
+
+/** Cada mapa com lotes aplainados, feito uma vez: o chao muda, e o clique tem de acompanhar. Os tres zooms so o leem. */
+const comLotes = new Map(mapas.map(([nome, dados]) => [nome, umaVez(() => {
+  const { alturas } = chaoDe(dados);
+  alturas.aplainar([20, 50, 80, 110].flatMap((x) => [24, 60, 96].map((z) => ({ x0: x, z0: z, x1: x + 3, z1: z + 3 }))));
+  return alturas;
+})] as const));
+const zooms = [PX_POR_CELULA.max, PX_POR_CELULA.inicial, PX_POR_CELULA.min];
+const mapasPorZoom = mapas.flatMap(([nome, dados]) => zooms.map((px) => [nome, px, dados] as const));
 
 describe('K-TERRENO-MUNDO-DE-DEZ-MAPAS', () => {
   it('sao os dez mapas da campanha, o jogo livre e as salas', () => {
@@ -54,21 +64,17 @@ describe('K-TERRENO-MUNDO-DE-DEZ-MAPAS', () => {
     expect(alturas.faixa.max - alturas.faixa.min).toBeGreaterThan(0.6);
   });
 
-  it.each(mapas)('%s: celula, tela e a mesma celula, no centro e perto dos cantos, nos tres zooms', (_nome, dados) => {
-    const { alturas } = chaoDe(dados);
+  it.each(mapasPorZoom)('%s a %i px: celula, tela e a mesma celula, no centro e perto dos cantos', (nome, pxPorCelula, dados) => {
+    const alturas = comLotes.get(nome)!();
     const { largura, altura } = dados.mapa;
-    // lotes aplainados mudam o chao; o clique tem de acompanhar
-    alturas.aplainar([20, 50, 80, 110].flatMap((x) => [24, 60, 96].map((z) => ({ x0: x, z0: z, x1: x + 3, z1: z + 3 }))));
     const erradas: string[] = [];
-    for (const pxPorCelula of [PX_POR_CELULA.max, PX_POR_CELULA.inicial, PX_POR_CELULA.min]) {
-      const vista = { x: largura / 2, z: altura / 2, pxPorCelula, inclinacao: 52, largura: 1920, altura: 1080 };
-      for (let gz = 1; gz < altura - 1; gz += 1) for (let gx = 1 + (gz % 2); gx < largura - 1; gx += 2) {
-        if (!ehTransponivel(gx, gz, dados)) continue;
-        for (const [u, w] of [[0.5, 0.5], [0.08, 0.08], [0.92, 0.08], [0.08, 0.92], [0.92, 0.92]] as const) {
-          const [x, z] = [gx + u, gz + w];
-          const p = chaoSob(vista, projetar(vista, x, alturas.em(x, z), z), alturas.em, alturas.faixa);
-          if (Math.floor(p.x) !== gx || Math.floor(p.z) !== gz) erradas.push(`${String(gx)},${String(gz)} a ${String(pxPorCelula)} px: ${p.x.toFixed(2)},${p.z.toFixed(2)}`);
-        }
+    const vista = { x: largura / 2, z: altura / 2, pxPorCelula, inclinacao: 52, largura: 1920, altura: 1080 };
+    for (let gz = 1; gz < altura - 1; gz += 1) for (let gx = 1 + (gz % 2); gx < largura - 1; gx += 2) {
+      if (!ehTransponivel(gx, gz, dados)) continue;
+      for (const [u, w] of [[0.5, 0.5], [0.08, 0.08], [0.92, 0.08], [0.08, 0.92], [0.92, 0.92]] as const) {
+        const [x, z] = [gx + u, gz + w];
+        const p = chaoSob(vista, projetar(vista, x, alturas.em(x, z), z), alturas.em, alturas.faixa);
+        if (Math.floor(p.x) !== gx || Math.floor(p.z) !== gz) erradas.push(`${String(gx)},${String(gz)} a ${String(pxPorCelula)} px: ${p.x.toFixed(2)},${p.z.toFixed(2)}`);
       }
     }
     expect(erradas).toEqual([]);

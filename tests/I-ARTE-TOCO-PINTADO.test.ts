@@ -15,6 +15,7 @@ import { carregar, salvar } from '../src/sim/save';
 import { step } from '../src/sim/tick';
 import { gameData } from '../src/sim/data';
 import { naVila } from './helpers/ancoras';
+import { umaVez } from './helpers/uma-vez';
 import { chaoLimpoParaPlantio } from '../src/sim/recursos';
 import { LADO_DO_JOGADOR } from '../src/sim/state';
 import { arvoreNaTela, troncosACaminho } from '../src/render/corte-da-arvore';
@@ -25,6 +26,23 @@ const hash = (v: string | Buffer) => createHash('sha256').update(v).digest('hex'
 const sha = (p: string) => hash(readFileSync('assets/' + p));
 const entrada = normal.assets.find(e => e.id === cfg.id)! as unknown as EntradaDeCamada;
 const ctx: ContextoDasCamadas = {mercadorias:[],receitas:{},materiaisDaObra:{},idDoArmazem:'storehouse',idDaBodega:'inn',comidas:[]};
+/** O cenario isolado, feito uma vez. */
+const cenario = umaVez(() => {
+  // Cenario isolado: outras arvores removidas; chao limpo recebe cultura esgotada
+  // para que o unico tile elegivel ao plantio seja o toco. Nenhuma regra normal muda.
+  const alvo=naVila(8,-7),key=`${alvo.gx},${alvo.gy}`,{largura,altura}=gameData.mapa;
+  const salvo=JSON.parse(readFileSync('saves/teste-operador-vila-pronta.txt','utf8'));
+  for(const k of Object.keys(salvo.estado.recursos))if(salvo.estado.recursos[k].tipo==='tree'&&k!==key)delete salvo.estado.recursos[k];
+  const lido=carregar(JSON.stringify(salvo)),chao=gameData.recursos.tipos.tree!.reposicao!.chaoLimpo!;
+  for(let gy=0;gy<altura;gy++)for(let gx=0;gx<largura;gx++){const k=gx+','+gy;if(chaoLimpoParaPlantio(lido,k,chao,LADO_DO_JOGADOR,gameData))salvo.estado.recursos[k]={tipo:'corn',quantidade:0};}
+  return {key,inicial:step(carregar(JSON.stringify(salvo)),[{type:'SetBuildingMode',predio:'woodcutters-1',modo:'cortar'},{type:'SetBuildingPaused',predio:'woodcutters-2',pausado:true}])};
+});
+/** O corte ate o toco: o caso dele o afirma, e o do replantio segue dali. */
+const ateOToco = umaVez(() => {
+  const {key,inicial}=cenario();let s=inicial;const rendimento=gameData.recursos.tipos.tree!.rendimentoPorTile!;let ultima=false;
+  for(let i=0;i<6000;i++){s=step(s,[]);const r=s.recursos[key]!;if(r.quantidade===1&&arvoreNaTela(r.quantidade,rendimento,troncosACaminho(s,key)).tipo==='toco')ultima=true;if(r.quantidade===0)break;}
+  return {key,inicial,ultima,esgotado:s};
+});
 describe('I-ARTE-TOCO-PINTADO — toco e retorno da muda', () => {
   itFontes('preserva todas as entradas anteriores e acrescenta apenas o asset neutro', () => {
     expect(normal.assets.filter(e => e.id === cfg.id)).toHaveLength(1);
@@ -84,18 +102,18 @@ describe('I-ARTE-TOCO-PINTADO — toco e retorno da muda', () => {
     const fila=texturasParaCarregar(m,urls,new Set(),undefined,{...texturasDoTocoPintado,'trabalho:tree_stump:toco_2':'invalido'});
     expect(fila).toHaveLength(1);expect(fila[0]!.url).toContain(cfg.arquivo2x);
   });
+  it('o cenario isola a arvore: ela e a unica do mapa, e inteira', () => {
+    const {key,inicial}=cenario();
+    expect(Object.keys(inicial.recursos).filter(k=>inicial.recursos[k]!.tipo==='tree')).toEqual([key]);
+    expect(inicial.recursos[key]!.quantidade).toBeGreaterThan(1);
+  },30000);
+  it('step real esgota a arvore: a ultima tora sai e fica o toco', () => {
+    const {key,ultima,esgotado}=ateOToco();
+    expect(ultima).toBe(true);expect(esgotado.recursos[key]!.quantidade).toBe(0);
+  },30000);
   it('step real esgota e replanta o mesmo exemplar mediante comando de modo', () => {
-    // Cenario isolado: outras arvores removidas; chao limpo recebe cultura esgotada
-    // para que o unico tile elegivel ao plantio seja o toco. Nenhuma regra normal muda.
-    const alvo=naVila(8,-7),key=`${alvo.gx},${alvo.gy}`,{largura,altura}=gameData.mapa;
-    const salvo=JSON.parse(readFileSync('saves/teste-operador-vila-pronta.txt','utf8'));
-    for(const k of Object.keys(salvo.estado.recursos))if(salvo.estado.recursos[k].tipo==='tree'&&k!==key)delete salvo.estado.recursos[k];
-    const lido=carregar(JSON.stringify(salvo)),chao=gameData.recursos.tipos.tree!.reposicao!.chaoLimpo!;
-    for(let gy=0;gy<altura;gy++)for(let gx=0;gx<largura;gx++){const k=gx+','+gy;if(chaoLimpoParaPlantio(lido,k,chao,LADO_DO_JOGADOR,gameData))salvo.estado.recursos[k]={tipo:'corn',quantidade:0};}
-    const inicial=step(carregar(JSON.stringify(salvo)),[{type:'SetBuildingMode',predio:'woodcutters-1',modo:'cortar'},{type:'SetBuildingPaused',predio:'woodcutters-2',pausado:true}]);
-    let s=inicial;const rendimento=gameData.recursos.tipos.tree!.rendimentoPorTile!;let ultima=false;
-    for(let i=0;i<6000;i++){s=step(s,[]);const r=s.recursos[key]!;if(r.quantidade===1&&arvoreNaTela(r.quantidade,rendimento,troncosACaminho(s,key)).tipo==='toco')ultima=true;if(r.quantidade===0)break;}
-    expect(ultima).toBe(true);expect(s.recursos[key]!.quantidade).toBe(0);const esgotado=s;
+    const {key,inicial,ultima,esgotado}=ateOToco();let s=esgotado;
+    expect(ultima).toBe(true);expect(s.recursos[key]!.quantidade).toBe(0);
     s=step(s,[{type:'SetBuildingMode',predio:'woodcutters-1',modo:'cortar_e_plantar'}]);const plantio=s;
     for(let i=0;i<4000;i++){s=step(s,[]);if(s.recursos[key]!.quantidade>0&&s.recursos[key]!.semeadoEm!==undefined)break;}
     expect(s.recursos[key]!.quantidade).toBeGreaterThan(0);expect(s.recursos[key]!.semeadoEm).toBeGreaterThan(esgotado.tick);expect(mostrarToco(s.recursos[key],undefined)).toBe(false);
