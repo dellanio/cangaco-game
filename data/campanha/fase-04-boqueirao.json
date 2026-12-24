@@ -135,13 +135,45 @@
         },
         {
           "tipo": "axe_fighter",
-          "quantidade": 3
+          "quantidade": 2
         },
         {
           "tipo": "bowman",
           "quantidade": 2
         }
       ]
+    }
+  ],
+  "marcos": [
+    {
+      "id": "primeira-chega",
+      "quando": {
+        "tipo": "tempo",
+        "aos_segundos": 240
+      }
+    },
+    {
+      "id": "metade",
+      "quando": {
+        "tipo": "onda-vencida",
+        "onda": 3
+      }
+    },
+    {
+      "id": "ultima-chega",
+      "quando": {
+        "tipo": "tempo",
+        "aos_segundos": 1440
+      }
+    },
+    {
+      "id": "acude-ferido",
+      "quando": {
+        "tipo": "predio-ferido",
+        "lado": 0,
+        "predio": "reservoir",
+        "porcento": 60
+      }
     }
   ],
   "lados": [
@@ -194,6 +226,12 @@
           "quantidade": 3,
           "gx": 70,
           "gy": 88
+        },
+        {
+          "tipo": "militia",
+          "quantidade": 2,
+          "gx": 60,
+          "gy": 89
         },
         {
           "tipo": "militia",

@@ -51,6 +51,15 @@ export interface PlanoDaVila {
   readonly golpe?: boolean;
   /** Quem ja esta no cerco nao o larga: serve contra guarda espalhada, que chega de poucos em poucos. */
   readonly firme?: boolean;
+  /** A ordem em que os predios caem, pelo canto de cada um. Sem isto, o mais perto da tropa, perguntado a cada lance. */
+  readonly alvos?: readonly (readonly [number, number])[];
+  /** De quantos em quantos tiles a tropa anda longe do inimigo, antes de esperar os de tras. Sem isto, doze: com prazo e alvo longe, a espera custa a
+   *  fase. Quem anda assim tambem nao se aproxima passo a passo de guarda com menos da metade dos homens dele: entra. */
+  readonly passada?: number;
+  /** Os que se formam depois da saida viram uma segunda turma, com os alvos dela, quando chegam a tantos homens. */
+  readonly segundaTurma?: { readonly com: number; readonly alvos: readonly (readonly [number, number])[] };
+  /** So vai quem estava pronto na saida; quem se forma depois fica guardando a vila. */
+  readonly soQuemSaiu?: boolean;
   /** Onde a tropa espera. Sem isto, diante do quartel, ou do armazem. */
   readonly casa?: readonly [number, number];
   /** O passo em que sai com o que tiver. */
@@ -62,8 +71,8 @@ export interface PlanoDaVila {
 }
 
 /** O que o jogador lembra entre uma olhada e outra. */
-export interface Lembranca { saiu: boolean; comeuEm: number; alvo: string | null; alvoEm: number; semLugarAte: Record<string, number>; naRota: number }
-export const lembrancaNova = (): Lembranca => ({ saiu: false, comeuEm: -Infinity, alvo: null, alvoEm: -Infinity, semLugarAte: {}, naRota: 0 });
+export interface Lembranca { saiu: boolean; comeuEm: number; alvo: string | null; alvoEm: number; semLugarAte: Record<string, number>; naRota: number; quem: readonly string[] | null; segunda: Lembranca | null }
+export const lembrancaNova = (): Lembranca => ({ saiu: false, comeuEm: -Infinity, alvo: null, alvoEm: -Infinity, semLugarAte: {}, naRota: 0, quem: null, segunda: null });
 
 /** De quantos em quantos passos ele olha a vila (3 s). */
 export const CADA_OLHADA = 30;
@@ -293,8 +302,9 @@ function casaDaTropa(s: GameState, plano: PlanoDaVila, dados: GameData): TileDeG
 
 /** Quantos tiles a tropa anda de cada vez antes de esperar os de tras. */
 const LANCE = 12;
-/** Tropa junta: ninguem mais longe que isto do meio. */
+/** Tropa junta: ninguem mais longe que isto do meio. A fileira de 50 homens ocupa mais chao: com a folga da pequena ela se juntava e avancava sem fim, no mesmo lugar. */
 const JUNTOS = 6;
+const juntos = (homens: number): number => Math.max(JUNTOS, Math.ceil(homens / 5));
 /** Daqui para dentro os lances encurtam: o alvo tem guarda, e a guarda pode estar na nevoa. */
 const PERTO_DO_ALVO = 30;
 const RAIO_DO_PERIGO = 13;
@@ -304,14 +314,15 @@ const CONTATO = 4;
 const VISTA = 9;
 const longe = (a: TileDeGrid, b: TileDeGrid): number => Math.max(Math.abs(a.gx - b.gx), Math.abs(a.gy - b.gy));
 
-/** O alvo da saida: o primeiro objetivo de derrubar que falta; sem predio, a tropa. */
-function alvoDaSaida(s: GameState, dados: GameData, de: TileDeGrid): TileDeGrid | null {
+/** O alvo da saida: o primeiro objetivo de derrubar que falta, na ordem do plano; sem predio, a tropa. */
+function alvoDaSaida(s: GameState, dados: GameData, de: TileDeGrid, ordem: PlanoDaVila['alvos'] = []): TileDeGrid | null {
   if (s.fase === undefined) return null;
   const perto = <T extends TileDeGrid>(l: readonly T[]): T | null => l.reduce<T | null>((m, x) => (m === null || longe(x, de) < longe(m, de) ? x : m), null);
   for (const o of faseDaCampanha(s.fase.id, dados).objetivos.vitoria) {
     if (o.tipo !== 'destruir') continue;
     const deles = s.predios.ordem.map((id) => s.predios.porId[id]).filter((p): p is Predio => p !== undefined && p.lado === o.lado && (o.predios === undefined || o.predios.includes(p.tipo)));
-    const alvo = o.alvo === 'tropas' ? perto(militares(s, dados)) : perto(deles);
+    const daOrdem = ordem.map(([gx, gy]) => deles.find((p) => p.gx === gx && p.gy === gy)).find((p) => p !== undefined);
+    const alvo = o.alvo === 'tropas' ? perto(militares(s, dados)) : daOrdem ?? perto(deles);
     if (alvo !== null) return alvo;
   }
   return null;
@@ -321,9 +332,11 @@ function alvoDaSaida(s: GameState, dados: GameData, de: TileDeGrid): TileDeGrid 
  * A saida da tropa em lances: anda junta, espera os de tras, e perto do inimigo avanca em fileira, a passos curtos, para receber quem vier ja formada.
  * So com o inimigo encostando e que manda atacar. Sem inimigo por perto, o proximo lance ou o predio.
  */
-export function ordensDaSaida(s: GameState, dados: GameData, lembra: Lembranca, plano: Pick<PlanoDaVila, 'rota' | 'golpe' | 'firme'> = {}): Command[] {
+export function ordensDaSaida(s: GameState, dados: GameData, lembra: Lembranca, plano: Pick<PlanoDaVila, 'rota' | 'golpe' | 'firme' | 'alvos' | 'passada'> = {}): Command[] {
   if (s.tick % CADA_TICKS !== 0) return [];
-  const tropa = militares(s, dados, LADO_DO_JOGADOR);
+  const todos = militares(s, dados, LADO_DO_JOGADOR);
+  const levados = todos.filter((u) => lembra.quem?.includes(u.id) !== false);
+  const tropa = levados.length > 0 ? levados : todos; // caiu a primeira leva: vai quem houver
   if (tropa.length === 0) return [];
   const meio = { gx: Math.round(tropa.reduce((a, u) => a + u.gx, 0) / tropa.length), gy: Math.round(tropa.reduce((a, u) => a + u.gy, 0) / tropa.length) };
   const ociosos = tropa.filter((u) => u.fsm === 'ocioso');
@@ -344,7 +357,7 @@ export function ordensDaSaida(s: GameState, dados: GameData, lembra: Lembranca, 
     return t === undefined ? [] : novo(`rota${lembra.naRota}`, [{ type: 'MoveUnits', unidades: ids, destino: t, direcao: direcaoEntre(meio, destino) ?? 0, colunas }]);
   }
   if (plano.golpe === true) {
-    const o = alvoDaSaida(s, dados, meio);
+    const o = alvoDaSaida(s, dados, meio, plano.alvos);
     const p = o === null ? undefined : s.predios.ordem.map((id) => s.predios.porId[id]).find((x) => x !== undefined && x.gx === o.gx && x.gy === o.gy);
     const livres = tropa.filter((u) => u.fsm !== FSM_ATACANDO && u.fsm !== 'indo_atacar').map((u) => u.id);
     if (p !== undefined && predioNaVista(s, p.id, dados)) return livres.length === 0 ? [] : novo(p.id, [{ type: 'AttackBuilding', unidades: livres, predio: p.id }]);
@@ -364,10 +377,13 @@ export function ordensDaSaida(s: GameState, dados: GameData, lembra: Lembranca, 
   }
   if (ociosos.length < tropa.length * 0.85 && s.tick - lembra.alvoEm < 600) return [];
   const naFrente = maisPerto(inimigos.filter((e) => tropa.some((u) => longe(u, e) <= RAIO_DO_PERIGO + 3)), meio);
-  const objetivo = alvoDaSaida(s, dados, meio);
+  if (naFrente !== null && plano.passada !== undefined && inimigos.filter((e) => longe(e, naFrente) <= VISTA).length * 2 < tropa.length) {
+    return novo('entrar', [{ type: 'AttackUnit', unidades: ids, alvo: naFrente.id }]);
+  }
+  const objetivo = alvoDaSaida(s, dados, meio, plano.alvos);
   const alvo = naFrente ?? objetivo;
   if (alvo === null) return [];
-  const espalhada = tropa.filter((u) => longe(u, meio) > JUNTOS).length > tropa.length * 0.1;
+  const espalhada = tropa.filter((u) => longe(u, meio) > juntos(tropa.length)).length > tropa.length * 0.1;
   const direcao = direcaoEntre(meio, alvo) ?? 0;
   if (espalhada && lembra.alvo !== 'juntar') {
     const t = piso(meio);
@@ -379,7 +395,7 @@ export function ordensDaSaida(s: GameState, dados: GameData, lembra: Lembranca, 
   const portas = predio === undefined ? [{ gx: alvo.gx, gy: alvo.gy }] : tilesDaPorta(predio, dados);
   const caminho = de === undefined ? null : buscarCaminho(s, de, portas, 'livre', dados);
   if (caminho === null) return [];
-  const passo = caminho.tiles[Math.min(naFrente !== null ? AVANCO : longe(meio, alvo) > PERTO_DO_ALVO ? LANCE : LANCE / 3, caminho.tiles.length) - 1];
+  const passo = caminho.tiles[Math.min(naFrente !== null ? AVANCO : longe(meio, alvo) > PERTO_DO_ALVO ? Math.min(plano.passada ?? LANCE, Math.max(LANCE, caminho.tiles.length - PERTO_DO_ALVO)) : LANCE / 3, caminho.tiles.length) - 1];
   return passo === undefined ? [] : novo('lance', [{ type: 'MoveUnits', unidades: ids, destino: { gx: passo.gx, gy: passo.gy }, direcao, colunas }]);
 }
 
@@ -421,7 +437,16 @@ export function ordensDaVila(s: GameState, dados: GameData, plano: PlanoDaVila, 
   }
   const tropa = militares(s, dados, LADO_DO_JOGADOR);
   const emLuta = militares(s, dados).some((e) => tropa.some((u) => longe(u, e) <= RAIO_DO_PERIGO));
-  if (!lembra.saiu && ((plano.atacarCom !== null && tropa.length >= plano.atacarCom && s.tick >= (plano.atacarDe ?? 0) && !emLuta) || (plano.atacarAte !== null && s.tick >= plano.atacarAte))) lembra.saiu = true;
+  if (!lembra.saiu && ((plano.atacarCom !== null && tropa.length >= plano.atacarCom && s.tick >= (plano.atacarDe ?? 0) && !emLuta) || (plano.atacarAte !== null && s.tick >= plano.atacarAte))) {
+    lembra.saiu = true;
+    lembra.quem = plano.soQuemSaiu === true ? tropa.map((u) => u.id) : null;
+  }
+  const turma = plano.segundaTurma;
+  if (turma !== undefined && lembra.quem !== null && lembra.segunda === null) {
+    const emCasa = tropa.filter((u) => lembra.quem?.includes(u.id) === false).map((u) => u.id);
+    if (emCasa.length >= turma.com) lembra.segunda = { ...lembrancaNova(), saiu: true, quem: emCasa };
+  }
+  if (turma !== undefined && lembra.segunda !== null) cmds.push(...ordensDaSaida(s, dados, lembra.segunda, { ...plano, alvos: turma.alvos }));
   cmds.push(...(lembra.saiu ? ordensDaSaida(s, dados, lembra, plano) : ordensDaGuarda(s, dados, casaDaTropa(s, plano, dados), lembra)));
   return cmds;
 }

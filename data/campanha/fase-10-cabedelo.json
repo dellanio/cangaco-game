@@ -20,17 +20,90 @@
       {
         "tipo": "destruir",
         "lado": 1,
-        "alvo": "predios"
+        "predios": [
+          "barracks",
+          "watchtower"
+        ]
+      },
+      {
+        "tipo": "destruir",
+        "lado": 1,
+        "predios": [
+          "storehouse"
+        ]
       }
     ],
     "derrota": [
       {
         "tipo": "prazo",
         "segundos": 1500
+      },
+      {
+        "tipo": "perder",
+        "lado": 0,
+        "alvo": "tropas"
       }
     ]
   },
   "ondas": [],
+  "marcos": [
+    {
+      "id": "embarque-comeca",
+      "quando": {
+        "tipo": "tempo",
+        "aos_segundos": 20
+      }
+    },
+    {
+      "id": "embarque-metade",
+      "quando": {
+        "tipo": "tempo",
+        "aos_segundos": 750
+      }
+    },
+    {
+      "id": "embarque-perto",
+      "quando": {
+        "tipo": "tempo",
+        "aos_segundos": 1200
+      }
+    },
+    {
+      "id": "embarque-ultimo",
+      "quando": {
+        "tipo": "tempo",
+        "aos_segundos": 1380
+      }
+    },
+    {
+      "id": "forte-a-vista",
+      "quando": {
+        "tipo": "area-alcancada",
+        "lado": 0,
+        "gx": 104,
+        "gy": 50,
+        "raio_tiles": 14
+      }
+    },
+    {
+      "id": "ancoradouro-caiu",
+      "quando": {
+        "tipo": "predio-caido",
+        "lado": 1,
+        "predio": "storehouse",
+        "quantos": 1
+      }
+    },
+    {
+      "id": "quartel-do-forte-caiu",
+      "quando": {
+        "tipo": "predio-caido",
+        "lado": 1,
+        "predio": "barracks",
+        "quantos": 1
+      }
+    }
+  ],
   "lados": [
     {
       "lado": 0,
@@ -117,7 +190,7 @@
         },
         {
           "tipo": "pikeman",
-          "quantidade": 3,
+          "quantidade": 2,
           "gx": 96,
           "gy": 50
         },
@@ -233,20 +306,20 @@
       "ggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggwwwgggggggwwwwwwwwwwwwww",
       "ggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggwwwgggggggwwwwwwwwwwwwww",
       "ggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggwwwgggggggwwwwwwwwwwwwww",
-      "gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggaaaawggggggggggggwwwwwwwwwwwwww",
-      "ggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggawggggggggggggwwwwwwwwwwwwww",
+      "gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggarrrwggggggggggggwwwwwwwwwwwwww",
+      "ggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggrrrwggggggggggggwwwwwwwwwwwwww",
       "ggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggaagggggggggggggwwwwwwwwwwwww",
       "ggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggaggggggggggggggggwwwwwwwwwww",
       "gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggwwwwwwwwwww",
       "ggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggwwwwwwwwww",
       "ggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggwwwwwwwwww",
       "gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggwwwwwwwwwww",
-      "gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggwwwwwwwwwww",
-      "ggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggwwwwwwwwwwww",
-      "ggggggggggggggggggggggggggggggggggggggaaaaaagggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggwwwwwwwwwwwww",
-      "ggggggggggggggggggggggggggggggggggggggaaaaaagggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggwwwwwwwwwwwwwww",
-      "ggggggggggggggggggggggggggggggggggggggaaaaaaaaaaaaaaaaaaagggggggggggggggggggggggggggggggggggggggggggggggggggggwwwwwwwwwwwwwwwwww",
-      "gggggggggggggaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaggggggggggggggggggggggggggggggaagggggggwwwwwwwwwwwwwwwwww",
+      "ggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggrrgggggggggggggggggwwwwwwwwwww",
+      "ggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggrrggggggggggggggggwwwwwwwwwwww",
+      "ggggggggggggggggggggggggggggggggggggggaaaaaaggggggggggggggggggggggggggggggggggggggggggggggggggggggrrgggggggggggggggwwwwwwwwwwwww",
+      "ggggggggggggggggggggggggggggggggggggggaaaaaaggggggggggggggggggggggggggggggggggggggggggggggggggggggrrgggggggggggggwwwwwwwwwwwwwww",
+      "ggggggggggggggggggggggggggggggggggggggaaaaaaaaaaaaaaaaaaagggggggggggggggggggggggggggggggggggggggggrrrrrrggggggwwwwwwwwwwwwwwwwww",
+      "gggggggggggggaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaagggggggggggggggggggggggggggrrrrrrggggggwwwwwwwwwwwwwwwwww",
       "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaawwwwwwwwwwwwwaaaaaaaaaaaaaaaaaaaaaaaaaaagggggggggggggggggaagggggggwwwwwwwwwwwwwwwwww",
       "aaaaaaaaaaaaawwwwwwwwwwwwwwwwwwwwwwwwwaaaaaawwwwwwwwwwwwwwwwwwwwwwwwwwwaaaaaaaaaaaaaaaaaaaaaaaaaaagggaagggggggwwwwwwwwwwwwwwwwww",
       "wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwaaaaaawwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwaaaaaaaaaaaaaaaaaaaaaaawwwwwwwwwwwwwwwwwwwww",

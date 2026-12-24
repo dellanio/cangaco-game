@@ -29,7 +29,8 @@ describe('I-IA-CAMPANHA', () => {
   });
 
   it('o reforco equipa pelo quartel, a sobra para no teto, e para sem quartel', () => {
-    const id = 'fase-01-pianco';
+    // Patos, e nao mais Pianco: em Pianco o teto da sobra agora e zero (o caso seguinte)
+    const id = 'fase-02-patos';
     const d = dadosDaFase(id);
     const ia = d.campanha.fases.find((f) => f.id === id)!.lados.find((l) => l.lado === 1)!.ia!;
     const s0 = criarFase(id, d);
@@ -43,6 +44,24 @@ describe('I-IA-CAMPANHA', () => {
     // sem quartel, nenhum reforco
     const semQuartel: GameState = { ...s0, predios: { ...s0.predios, ordem: s0.predios.ordem.filter((p) => !(s0.predios.porId[p]!.lado === 1 && s0.predios.porId[p]!.tipo === 'barracks')) } };
     expect(militares(correr(semQuartel, ia.reforco!.ticks + 2, d), 1, d).length).toBe(antes);
+  }, 120_000);
+
+  it('com teto zero o reforco so repoe a guarda: inteira, ninguem nasce; falta um, volta um', () => {
+    const id = 'fase-01-pianco';
+    const d = dadosDaFase(id);
+    const { reforco } = d.campanha.fases.find((f) => f.id === id)!.lados.find((l) => l.lado === 1)!.ia!;
+    expect(reforco!.maximoDaSobra).toBe(0);
+    const s0 = criarFase(id, d);
+    const guarda = militares(s0, 1, d);
+    const primeiraLeva = Math.min(...d.campanha.fases.find((f) => f.id === id)!.ondas.map((o) => o.tick));
+    expect(reforco!.ticks * 2).toBeLessThan(primeiraLeva);
+    expect(militares(correr(s0, reforco!.ticks * 2, d), 1, d)).toHaveLength(guarda.length);
+    // um a menos: a vaga dele volta a encher, e para ai
+    const caiu = guarda[0]!.id;
+    const porId = Object.fromEntries(Object.entries(s0.unidades.porId).filter(([k]) => k !== caiu));
+    const semUm: GameState = { ...s0, unidades: { ...s0.unidades, porId, ordem: s0.unidades.ordem.filter((k) => k !== caiu) } };
+    expect(militares(semUm, 1, d)).toHaveLength(guarda.length - 1);
+    expect(militares(correr(semUm, reforco!.ticks * 2, d), 1, d)).toHaveLength(guarda.length);
   }, 120_000);
 
   it('as obras viram plantas do lado da IA depois do tick delas', () => {

@@ -51,12 +51,47 @@
       ]
     }
   ],
+  "marcos": [
+    {
+      "id": "poeira-na-serra",
+      "quando": {
+        "tipo": "tempo",
+        "aos_segundos": 540
+      }
+    },
+    {
+      "id": "vaqueiros-vencidos",
+      "quando": {
+        "tipo": "onda-vencida",
+        "onda": 1
+      }
+    },
+    {
+      "id": "posto-a-vista",
+      "quando": {
+        "tipo": "area-alcancada",
+        "lado": 0,
+        "gx": 60,
+        "gy": 58,
+        "raio_tiles": 14
+      }
+    },
+    {
+      "id": "primeiro-posto",
+      "quando": {
+        "tipo": "predio-caido",
+        "lado": 1,
+        "predio": "barracks",
+        "quantos": 1
+      }
+    }
+  ],
   "lados": [
     {
       "lado": 0,
       "nome": "Moita Seca",
       "estoque": {
-        "gold": 20,
+        "gold": 28,
         "timber": 50,
         "stone": 50,
         "loaves": 15,
@@ -141,27 +176,27 @@
       "unidades": [
         {
           "tipo": "militia",
-          "quantidade": 16,
+          "quantidade": 14,
           "gx": 64,
           "gy": 72
         },
         {
           "tipo": "bowman",
-          "quantidade": 8,
+          "quantidade": 7,
           "gx": 60,
           "gy": 66
         },
         {
           "tipo": "axe_fighter",
-          "quantidade": 6,
+          "quantidade": 5,
           "gx": 70,
           "gy": 72
         }
       ],
       "ia": {
         "reforco": {
-          "segundos": 110,
-          "maximoDaSobra": 20,
+          "segundos": 200,
+          "maximoDaSobra": 8,
           "tipos": [
             "militia",
             "axe_fighter",

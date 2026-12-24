@@ -5,7 +5,7 @@ import { gameData } from './data';
 // entao nao existe ciclo em tempo de execucao. O motivo de ela existir: a unidade
 // nasce com condicao cheia, e o numero e do dado, nao deste arquivo.
 import { condicaoCheiaDoTipo } from './condicao';
-import type { GameData } from './data/types';
+import type { GameData, MomentoDaFuga, MomentoDoPortao } from './data/types';
 import type { Command } from './commands';
 import type { MotivoDeRecusa } from './placement';
 import type { MotivoDeRecusaDeEstrada, TileDeGrid } from './estradas';
@@ -503,6 +503,11 @@ export type GameEvent =
       readonly type: 'wave-arrived';
       readonly atacante: number;
       readonly unidades: number;
+    }
+  | {
+      /** K-COMBATE-FASE-COM-MARCOS — um marco da fase aconteceu neste tick; o texto dele e da tela. */
+      readonly type: 'phase-milestone';
+      readonly marco: string;
     }
   | {
       /** I-CLIMA-ESTACAO — a estacao do ano mudou neste tick (`sim/clima.ts`). */
@@ -1643,6 +1648,12 @@ export interface EstadoDaFase {
   readonly tropasDasOndas: readonly string[];
   /** Ticks seguidos de cada objetivo de vitoria com tempo (`manter`, `capturar`), pelo indice dele. */
   readonly contagem: Readonly<Record<string, number>>;
+  /** K-COMBATE-FASE-COM-MARCOS — o tick em que cada marco da fase aconteceu. */
+  readonly marcos?: Readonly<Record<string, number>>;
+  /** Ausente: ninguem ameacou ainda quem a fase manda capturar. */
+  readonly fuga?: { readonly momento: MomentoDaFuga; readonly desde: number; readonly trecho: number };
+  /** So na fase que tem portao. */
+  readonly portao?: MomentoDoPortao | 'trancado';
 }
 
 /**

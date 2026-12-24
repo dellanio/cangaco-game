@@ -36,6 +36,40 @@
     ]
   },
   "ondas": [],
+  "marcos": [
+    {
+      "id": "primeiro-moinho",
+      "quando": {
+        "tipo": "predio-caido",
+        "lado": 1,
+        "predio": "mill",
+        "quantos": 1
+      }
+    },
+    {
+      "id": "segundo-moinho",
+      "quando": {
+        "tipo": "predio-caido",
+        "lado": 1,
+        "predio": "mill",
+        "quantos": 2
+      }
+    },
+    {
+      "id": "dois-tercos",
+      "quando": {
+        "tipo": "tempo",
+        "aos_segundos": 1200
+      }
+    },
+    {
+      "id": "quase-no-fim",
+      "quando": {
+        "tipo": "tempo",
+        "aos_segundos": 1560
+      }
+    }
+  ],
   "lados": [
     {
       "lado": 0,
@@ -45,7 +79,8 @@
         "timber": 35,
         "stone": 30,
         "loaves": 25,
-        "sausages": 15
+        "sausages": 15,
+        "hand_axe": 14
       },
       "predios": [
         {
@@ -74,6 +109,12 @@
           "tipo": "serf",
           "quantidade": 6,
           "gx": 12,
+          "gy": 18
+        },
+        {
+          "tipo": "laborer",
+          "quantidade": 3,
+          "gx": 18,
           "gy": 18
         },
         {
@@ -128,25 +169,25 @@
       "unidades": [
         {
           "tipo": "lance_carrier",
-          "quantidade": 5,
+          "quantidade": 6,
           "gx": 150,
           "gy": 42
         },
         {
           "tipo": "lance_carrier",
-          "quantidade": 5,
+          "quantidade": 6,
           "gx": 96,
           "gy": 141
         },
         {
           "tipo": "lance_carrier",
-          "quantidade": 5,
+          "quantidade": 6,
           "gx": 168,
           "gy": 126
         },
         {
           "tipo": "lance_carrier",
-          "quantidade": 5,
+          "quantidade": 6,
           "gx": 42,
           "gy": 147
         },
@@ -2738,10 +2779,6 @@
         [6, 19],
         [7, 19],
         [8, 19],
-        [16, 19],
-        [17, 19],
-        [18, 19],
-        [19, 19],
         [108, 19],
         [110, 19],
         [111, 19],
@@ -2765,10 +2802,6 @@
         [183, 19],
         [5, 20],
         [7, 20],
-        [16, 20],
-        [17, 20],
-        [19, 20],
-        [20, 20],
         [71, 20],
         [76, 20],
         [77, 20],
@@ -2798,11 +2831,6 @@
         [5, 21],
         [6, 21],
         [8, 21],
-        [16, 21],
-        [17, 21],
-        [18, 21],
-        [19, 21],
-        [20, 21],
         [70, 21],
         [71, 21],
         [72, 21],

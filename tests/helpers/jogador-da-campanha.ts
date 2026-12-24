@@ -9,22 +9,26 @@
  *  - capturar: ataca a escolta perto do alvo; sem escolta, marcha para o lado do alvo;
  *  - defender (sobreviver, manter, proteger): so o inimigo a ate `RAIO_DE_REACAO` de um predio nosso.
  *
+ * K-COMBATE-FASE-COM-MARCOS: onde a fase tem fuga ou portao, o `ataque` planeja (um grupo corta a rota antes de a frente avancar;
+ * a tropa espera o portao abrir), e o `frente` faz o que um jogador novo faria: vai direto ao alvo.
+ *
  * Estes numeros sao do JOGADOR de teste, nao do jogo: nao entram em `data/`.
  */
 import type { Command } from '../../src/sim/commands';
-import type { GameData } from '../../src/sim/data/types';
+import type { FaseData, FugaDaFaseData, GameData } from '../../src/sim/data/types';
 import type { GameState, Predio, Unidade } from '../../src/sim/state';
 import { LADO_DO_JOGADOR } from '../../src/sim/state';
 import { classeDaUnidade, condicaoCheiaDoTipo } from '../../src/sim/condicao';
-import { ehADistancia } from '../../src/sim/combate';
+import { defDaTropa, ehADistancia } from '../../src/sim/combate';
 import { predioNaVista, unidadeNaVista } from '../../src/sim/nevoa';
 import { tilesDaPorta } from '../../src/sim/estradas';
 import { tileAndavel } from '../../src/sim/pathfinding';
 import { faseDaCampanha, tilesParaNascer } from '../../src/sim/fase';
 import { step } from '../../src/sim/tick';
-import { resultadoDaFase } from '../../src/sim/systems/fase';
+import { motivoDaDerrota, resultadoDaFase } from '../../src/sim/systems/fase';
+import { quemFoge } from '../../src/sim/systems/marcos-da-fase';
 
-export type Jogador = 'passivo' | 'ataque' | 'reforco';
+export type Jogador = 'passivo' | 'ataque' | 'reforco' | 'frente';
 
 /** De quantos em quantos ticks o `ataque` olha o exercito (2 s a 10 Hz). */
 export const CADA_TICKS = 20;
@@ -86,8 +90,65 @@ function atacarPredio(s: GameState, ids: readonly string[], alvo: Predio, de: { 
   return porta === undefined ? [] : [{ type: 'MoveUnits', unidades: ids, destino: { gx: porta.gx, gy: porta.gy } }];
 }
 
-/** As ordens do jogador `ataque` neste estado (vazio fora do tick de olhar). */
-export function ordensDoAtaque(s: GameState, dados: GameData): Command[] {
+/** Quem corta a rota da fuga: a cavalaria, ou os quatro primeiros. */
+function grupoDoCorte(meus: readonly Unidade[], dados: GameData): Unidade[] {
+  const montados = meus.filter((u) => defDaTropa(u.tipo, dados)?.montado === true);
+  return montados.length > 0 ? montados : meus.slice(0, 4);
+}
+
+/** A volta por fora do raio do susto: oeste, norte, leste, e entao o corredor. */
+function ordensDoCorte(ociosos: readonly Unidade[], foge: Unidade, fuga: FugaDaFaseData): Command[] {
+  const saida = fuga.rota.at(-1) as { gx: number; gy: number };
+  const tampa = fuga.rota.at(-2) ?? saida;
+  const norte = foge.gy - fuga.raioDaAmeaca_tiles - 6;
+  const cmds: Command[] = [];
+  const grupos = new Map<string, { readonly destino: { gx: number; gy: number }; readonly ids: string[] }>();
+  for (const u of ociosos) {
+    const cercada = cheb(u, foge) <= fuga.raioDoCerco_tiles + 2;
+    if (!cercada && cheb(u, tampa) <= 3) continue;
+    const destino = cercada ? { gx: foge.gx + 1, gy: foge.gy }
+      : u.gx < foge.gx - fuga.raioDaAmeaca_tiles - 8 && u.gy > norte + 2 ? { gx: foge.gx - fuga.raioDaAmeaca_tiles - 14, gy: norte }
+        : u.gx < saida.gx - 14 && u.gy <= norte + 6 ? { gx: saida.gx - 2, gy: norte }
+          : tampa;
+    if (cheb(u, destino) <= 1) continue;
+    const k = `${destino.gx},${destino.gy}`;
+    const g = grupos.get(k) ?? { destino, ids: [] as string[] };
+    g.ids.push(u.id);
+    grupos.set(k, g);
+  }
+  for (const g of grupos.values()) cmds.push({ type: 'MoveUnits', unidades: g.ids, destino: g.destino });
+  return cmds;
+}
+
+/** O que o jogador que planeja faz antes do ataque: corta a rota, ou espera o portao. `null`: hora do ataque comum. */
+function ordensDoPlano(s: GameState, fase: FaseData, meus: readonly Unidade[], ociosos: readonly Unidade[], inimigos: readonly Unidade[], dados: GameData): Command[] | null {
+  const ameacado = (u: Unidade): boolean => inimigos.some((e) => cheb(u, e) <= RAIO_DE_REACAO);
+  if (fase.portao !== undefined && (s.fase?.portao === 'trancado' || s.fase?.portao === 'aviso')) {
+    const xs = fase.portao.tiles.map(([gx]) => gx);
+    const ys = fase.portao.tiles.map(([, gy]) => gy);
+    const espera = { gx: Math.min(...xs) - 8, gy: Math.round((Math.min(...ys) + Math.max(...ys)) / 2) };
+    const longe = ociosos.filter((u) => cheb(u, espera) > 8 && !ameacado(u)).map((u) => u.id);
+    if (ociosos.some(ameacado)) return null;
+    return longe.length === 0 ? [] : [{ type: 'MoveUnits', unidades: longe, destino: espera }];
+  }
+  if (fase.fuga === undefined) return null;
+  const foge = quemFoge(s, fase.fuga);
+  if (foge === null) return null;
+  const corte = grupoDoCorte(meus, dados);
+  const doCorte = new Set(corte.map((u) => u.id));
+  const tampa = fase.fuga.rota.at(-2) ?? (fase.fuga.rota.at(-1) as { gx: number; gy: number });
+  const pronto = corte.length === 0 || corte.some((u) => cheb(u, tampa) <= 3) || s.fase?.fuga !== undefined;
+  const cmds = ordensDoCorte(ociosos.filter((u) => doCorte.has(u.id)), foge, fase.fuga);
+  const resto = ociosos.filter((u) => !doCorte.has(u.id));
+  if (resto.length === 0 || (!pronto && !resto.some(ameacado))) return cmds;
+  const alvos = inimigos.filter((e) => cheb(e, foge) <= RAIO_DE_REACAO || resto.some((m) => cheb(m, e) <= RAIO_DE_REACAO));
+  const alvo = maisPerto(centro(resto), alvos);
+  const ids = resto.map((u) => u.id);
+  return [...cmds, ...(alvo !== undefined ? atacarUnidade(s, ids, alvo, dados) : [{ type: 'MoveUnits' as const, unidades: ids, destino: { gx: foge.gx, gy: foge.gy + 1 } }])];
+}
+
+/** As ordens do jogador `ataque` neste estado (vazio fora do tick de olhar). `planeja` falso e o jogador `frente`. */
+export function ordensDoAtaque(s: GameState, dados: GameData, planeja = true): Command[] {
   if (s.fase === undefined || s.tick % CADA_TICKS !== 0) return [];
   const fase = faseDaCampanha(s.fase.id, dados);
   const meus = militares(s, dados, LADO_DO_JOGADOR);
@@ -99,6 +160,8 @@ export function ordensDoAtaque(s: GameState, dados: GameData): Command[] {
   const protegidos = fase.objetivos.derrota.filter((o) => o.tipo === 'proteger' && o.lado !== LADO_DO_JOGADOR);
   const ehProtegido = (p: Predio): boolean => protegidos.some((o) => p.lado === o.lado && (o.predios ?? []).includes(p.tipo));
   const inimigos = militares(s, dados).filter((u) => !ehCapturado(u));
+  const plano = planeja ? ordensDoPlano(s, fase, meus, ociosos, inimigos, dados) : null;
+  if (plano !== null) return plano;
   const nossosPredios = predios(s).filter((p) => p.lado === LADO_DO_JOGADOR);
   const deles = predios(s).filter((p) => p.lado !== LADO_DO_JOGADOR && !ehProtegido(p));
   // emenda 1: o primeiro objetivo de vitoria ainda nao cumprido
@@ -181,6 +244,9 @@ export interface CorridaDaFase {
   readonly ondasDisparadas: number;
   readonly ordens: number;
   readonly recusas: Record<string, number>;
+  /** O objetivo de derrota que valeu, ou `null`. */
+  readonly motivo: string | null;
+  readonly marcos: Readonly<Record<string, number>>;
 }
 
 /** Joga `ticks` ticks de `s` com o `jogador`; para no fim da fase. */
@@ -189,7 +255,7 @@ export function jogar(s0: GameState, jogador: Jogador, ticks: number, dados: Gam
   let ordens = 0;
   const recusas: Record<string, number> = {};
   for (let i = 0; i < ticks; i++) {
-    const cmds = jogador === 'passivo' ? [] : ordensDoAtaque(s, dados);
+    const cmds = jogador === 'passivo' ? [] : ordensDoAtaque(s, dados, jogador !== 'frente');
     ordens += cmds.length;
     s = step(s, cmds, dados);
     for (const e of s.events) {
@@ -215,6 +281,8 @@ export function jogar(s0: GameState, jogador: Jogador, ticks: number, dados: Gam
       ondasDisparadas: s.fase?.ondasDisparadas ?? 0,
       ordens,
       recusas,
+      motivo: motivoDaDerrota(s, dados)?.tipo ?? null,
+      marcos: s.fase?.marcos ?? {},
     },
   };
 }

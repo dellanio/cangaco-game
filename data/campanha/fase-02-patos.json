@@ -47,15 +47,57 @@
     ]
   },
   "ondas": [],
+  "marcos": [
+    {
+      "id": "proposta",
+      "quando": {
+        "tipo": "tempo",
+        "aos_segundos": 300
+      }
+    },
+    {
+      "id": "entreposto-a-vista",
+      "quando": {
+        "tipo": "area-alcancada",
+        "lado": 0,
+        "gx": 89,
+        "gy": 92,
+        "raio_tiles": 16
+      }
+    },
+    {
+      "id": "entardece",
+      "quando": {
+        "tipo": "tempo",
+        "aos_segundos": 1500
+      }
+    },
+    {
+      "id": "quase-noite",
+      "quando": {
+        "tipo": "tempo",
+        "aos_segundos": 2100
+      }
+    },
+    {
+      "id": "quartel-caiu",
+      "quando": {
+        "tipo": "predio-caido",
+        "lado": 1,
+        "predio": "barracks",
+        "quantos": 1
+      }
+    }
+  ],
   "lados": [
     {
       "lado": 0,
       "nome": "Moita Seca",
       "estoque": {
-        "gold": 15,
+        "gold": 20,
         "timber": 55,
         "stone": 55,
-        "loaves": 12,
+        "loaves": 14,
         "sausages": 6
       },
       "predios": [
@@ -90,7 +132,7 @@
         },
         {
           "tipo": "militia",
-          "quantidade": 8,
+          "quantidade": 10,
           "gx": 32,
           "gy": 40
         }
@@ -123,7 +165,7 @@
       "unidades": [
         {
           "tipo": "militia",
-          "quantidade": 8,
+          "quantidade": 7,
           "gx": 96,
           "gy": 102
         },
@@ -148,8 +190,8 @@
       ],
       "ia": {
         "reforco": {
-          "segundos": 140,
-          "maximoDaSobra": 8,
+          "segundos": 180,
+          "maximoDaSobra": 5,
           "tipos": [
             "militia",
             "bowman"
@@ -175,12 +217,6 @@
             "gx": 81,
             "gy": 92,
             "aPartirDe_segundos": 600
-          },
-          {
-            "id": "watchtower",
-            "gx": 91,
-            "gy": 95,
-            "aPartirDe_segundos": 1000
           }
         ]
       }

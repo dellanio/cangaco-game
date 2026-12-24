@@ -2417,7 +2417,7 @@ function validarTudo(dados) {
 // por isso sao validadas a parte, com o vocabulario da sim. Um erro aqui apareceria tarde, na missao
 // rodando: peixe na terra, predio na agua, tropa de um tipo que nao existe.
 const MODOS_DA_FASE = ['construir', 'lutar'];
-const OBJETIVOS_DA_FASE = ['destruir', 'perder', 'sobreviver', 'manter', 'proteger', 'capturar', 'prazo'];
+const OBJETIVOS_DA_FASE = ['destruir', 'perder', 'sobreviver', 'manter', 'proteger', 'capturar', 'prazo', 'fugir'];
 const RECURSO_NA_ROCHA = new Set(['rock', 'coal', 'iron_ore', 'gold_ore']);
 
 /** Onde cada recurso pode ficar, pelo tipo de terreno (o padrao do `sertao-128`). */
@@ -2537,6 +2537,41 @@ function validarCampanha(dados, fases) {
       if (!idsDeLado.has(onda.lado)) err(`onda do lado ${onda.lado}, que nao existe`);
       if (!onda.de || !livre(onda.de.gx, onda.de.gy)) err(`onda nasce em ${JSON.stringify(onda.de)}, fora de chao livre`);
       for (const t of onda.tropas || []) if (!tiposDeUnidade.has(t.tipo)) err(`onda com a unidade '${t.tipo}', que nao existe`);
+    }
+    // K-COMBATE-FASE-COM-MARCOS: a fuga, o portao e os marcos apontam so o que existe na fase
+    const fuga = fase.fuga;
+    const foge = (objetivos.derrota || []).some((o) => o.tipo === 'fugir');
+    if (foge !== (fuga !== undefined)) err("a fuga e o objetivo 'fugir' andam juntos");
+    if (fuga !== undefined) {
+      if (!(lados.find((l) => l.lado === fuga.lado)?.unidades || []).some((u) => u.tipo === fuga.unidade)) err(`fuga de '${fuga.unidade}', que o lado ${fuga.lado} nao tem`);
+      for (const k of ['raioDaAmeaca_tiles', 'raioDoCerco_tiles', 'raioDoPonto_tiles', 'preparo_segundos']) if (!(fuga[k] > 0)) err(`fuga com ${k} invalido`);
+      if (!Array.isArray(fuga.rota) || fuga.rota.length === 0) err('fuga sem rota');
+      for (const t of fuga.rota || []) if (!livre(t.gx, t.gy)) err(`a rota da fuga passa em (${t.gx},${t.gy}), fora de chao livre`);
+    }
+    const portao = fase.portao;
+    if (portao !== undefined) {
+      const def = dados.resources.tipos[portao.recurso];
+      if (!def || def.bloqueiaPasso !== true) err(`portao de '${portao.recurso}', que nao fecha o passo`);
+      if (!Array.isArray(portao.tiles) || portao.tiles.length === 0) err('portao sem tiles');
+      for (const [gx, gy] of portao.tiles || []) if (!livre(gx, gy)) err(`portao em (${gx},${gy}), fora de chao livre`);
+      const tempos = ['avisa_segundos', 'abre_segundos', 'vaiFechar_segundos', 'fecha_segundos'].map((k) => portao[k]);
+      if (!tempos.every((t, i) => t > (i === 0 ? 0 : tempos[i - 1]))) err('portao: avisa < abre < vaiFechar < fecha');
+    }
+    const idsDosMarcos = new Set();
+    for (const m of fase.marcos || []) {
+      const q = m.quando || {};
+      if (!m.id || idsDosMarcos.has(m.id)) err(`marco '${m.id}' sem id ou repetido`);
+      idsDosMarcos.add(m.id);
+      const certo = {
+        tempo: () => q.aos_segundos > 0,
+        'predio-caido': () => (lados.find((l) => l.lado === q.lado)?.predios || []).filter((p) => p.id === q.predio).length >= q.quantos && q.quantos >= 1,
+        'predio-ferido': () => (lados.find((l) => l.lado === q.lado)?.predios || []).some((p) => p.id === q.predio) && q.porcento > 0 && q.porcento < 100,
+        'onda-vencida': () => Number.isInteger(q.onda) && q.onda >= 1 && q.onda <= (fase.ondas || []).length,
+        'area-alcancada': () => idsDeLado.has(q.lado) && dentro(q.gx, q.gy) && q.raio_tiles > 0,
+        fuga: () => fuga !== undefined && ['preparo', 'correndo', 'cercada', 'escapou'].includes(q.momento),
+        portao: () => portao !== undefined && ['aviso', 'aberto', 'fechando', 'fechado'].includes(q.momento),
+      }[q.tipo];
+      if (certo === undefined || !certo()) err(`marco '${m.id}' com condicao invalida: ${JSON.stringify(q)}`);
     }
   }
   return erros;

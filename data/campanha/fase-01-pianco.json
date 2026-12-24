@@ -92,12 +92,54 @@
       ]
     }
   ],
+  "marcos": [
+    {
+      "id": "gente-vindo",
+      "quando": {
+        "tipo": "tempo",
+        "aos_segundos": 360
+      }
+    },
+    {
+      "id": "primeira-vencida",
+      "quando": {
+        "tipo": "onda-vencida",
+        "onda": 1
+      }
+    },
+    {
+      "id": "acampamento-a-vista",
+      "quando": {
+        "tipo": "area-alcancada",
+        "lado": 0,
+        "gx": 82,
+        "gy": 57,
+        "raio_tiles": 14
+      }
+    },
+    {
+      "id": "ultima-vencida",
+      "quando": {
+        "tipo": "onda-vencida",
+        "onda": 3
+      }
+    },
+    {
+      "id": "quartel-caiu",
+      "quando": {
+        "tipo": "predio-caido",
+        "lado": 1,
+        "predio": "barracks",
+        "quantos": 1
+      }
+    }
+  ],
   "lados": [
     {
       "lado": 0,
       "nome": "Moita Seca",
       "estoque": {
-        "gold": 10,
+        "gold": 18,
         "timber": 60,
         "stone": 60,
         "loaves": 18
@@ -157,13 +199,13 @@
       "unidades": [
         {
           "tipo": "militia",
-          "quantidade": 6,
+          "quantidade": 8,
           "gx": 82,
           "gy": 62
         },
         {
           "tipo": "militia",
-          "quantidade": 7,
+          "quantidade": 8,
           "gx": 88,
           "gy": 62
         },
@@ -183,7 +225,7 @@
       "ia": {
         "reforco": {
           "segundos": 150,
-          "maximoDaSobra": 4,
+          "maximoDaSobra": 0,
           "tipos": [
             "militia"
           ]

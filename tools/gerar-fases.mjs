@@ -219,6 +219,36 @@ const BANDO_INIMIGO = 'Cabo Branco';
 const DOC = 'EMITIDO por tools/gerar-fases.mjs; depois de emitido, a fonte e o .tmj em tools/tiled/fases/ (editar no Tiled e rodar `node tools/mapa-tiled.mjs importar`). Desenho em docs/planos/2026-10-10-campanha-dez-fases.md.';
 
 // ---------- as dez fases ----------
+/** O vao do muro a oeste de Joao Pessoa: 2 tiles de muro por 4 de rua. */
+const PORTAO_DE_JOAO_PESSOA = [63, 64, 65, 66].flatMap((y) => [[56, y], [57, y]]);
+
+/** K-COMBATE-FASE-COM-MARCOS — os momentos em que o roteiro fala, por fase. As falas sao de `data/roteiro-da-campanha.json`. */
+const noTempo = (id, aos_segundos) => ({ id, quando: { tipo: 'tempo', aos_segundos } });
+const naArea = (id, gx, gy, raio_tiles) => ({ id, quando: { tipo: 'area-alcancada', lado: 0, gx, gy, raio_tiles } });
+const comACasa = (id, predio, quantos = 1) => ({ id, quando: { tipo: 'predio-caido', lado: 1, predio, quantos } });
+const venceu = (id, onda) => ({ id, quando: { tipo: 'onda-vencida', onda } });
+const ferido = (id, lado, predio, porcento) => ({ id, quando: { tipo: 'predio-ferido', lado, predio, porcento } });
+const naFuga = (id, momento) => ({ id, quando: { tipo: 'fuga', momento } });
+const noPortao = (id, momento) => ({ id, quando: { tipo: 'portao', momento } });
+const MARCOS = {
+  1: [noTempo('gente-vindo', 360), venceu('primeira-vencida', 1), naArea('acampamento-a-vista', 82, 57, 14), venceu('ultima-vencida', 3), comACasa('quartel-caiu', 'barracks')],
+  2: [noTempo('proposta', 300), naArea('entreposto-a-vista', 89, 92, 16), noTempo('entardece', 1500), noTempo('quase-noite', 2100), comACasa('quartel-caiu', 'barracks')],
+  3: [noTempo('poeira-na-serra', 540), venceu('vaqueiros-vencidos', 1), naArea('posto-a-vista', 60, 58, 14), comACasa('primeiro-posto', 'barracks')],
+  4: [noTempo('primeira-chega', 240), venceu('metade', 3), noTempo('ultima-chega', 1440), ferido('acude-ferido', 0, 'reservoir', 60)],
+  5: [noTempo('primeiro-assedio', 200), noTempo('metade', 900), noTempo('falta-pouco', 1500), ferido('feira-ferida', 0, 'marketplace', 70)],
+  6: [noTempo('vem-gente', 480), naArea('fundicao-a-vista', 114, 60, 16), comACasa('quartel-caiu', 'barracks')],
+  7: [naArea('rota-cortada', 116, 60, 7), naFuga('vicente-se-assusta', 'preparo'), naFuga('vicente-corre', 'correndo'), naFuga('vicente-cercado', 'cercada')],
+  8: [comACasa('primeiro-moinho', 'mill'), comACasa('segundo-moinho', 'mill', 2), noTempo('dois-tercos', 1200), noTempo('quase-no-fim', 1560)],
+  9: [
+    noPortao('portao-avisa', 'aviso'), noPortao('portao-abre', 'aberto'), noPortao('portao-vai-fechar', 'fechando'), noPortao('portao-fecha', 'fechado'),
+    naArea('dentro-dos-muros', 74, 64, 10), ferido('casa-grande-ferida', 1, 'schoolhouse', 80), comACasa('primeira-torre', 'watchtower'),
+  ],
+  10: [
+    noTempo('embarque-comeca', 20), noTempo('embarque-metade', 750), noTempo('embarque-perto', 1200), noTempo('embarque-ultimo', 1380),
+    naArea('forte-a-vista', 104, 50, 14), comACasa('ancoradouro-caiu', 'storehouse'), comACasa('quartel-do-forte-caiu', 'barracks'),
+  ],
+};
+
 const FASES = [
   {
     n: 1, slug: 'pianco', local: 'Piancó', titulo: 'O que é nosso', ato: 'I', modo: 'construir', semente: 101001,
@@ -243,9 +273,9 @@ const FASES = [
       const inimigo = [predio(p, 'barracks', 78, 54), predio(p, 'storehouse', 85, 56)];
       return {
         lados: [
-          { lado: 0, nome: BANDO_DO_JOGADOR, estoque: { gold: 10, timber: 60, stone: 60, loaves: 18 }, predios: jogador,
+          { lado: 0, nome: BANDO_DO_JOGADOR, estoque: { gold: 18, timber: 60, stone: 60, loaves: 18 }, predios: jogador,
             unidades: [tropa(p, 'serf', 4, 21, 27), tropa(p, 'laborer', 2, 25, 27), tropa(p, 'militia', 12, 30, 30)] },
-          { lado: 1, nome: BANDO_INIMIGO, estoque: {}, predios: inimigo, unidades: [tropa(p, 'militia', 6, 82, 62)] },
+          { lado: 1, nome: BANDO_INIMIGO, estoque: {}, predios: inimigo, unidades: [tropa(p, 'militia', 8, 82, 62)] },
         ],
       };
     },
@@ -281,9 +311,9 @@ const FASES = [
       const inimigo = [predio(p, 'storehouse', 86, 90), predio(p, 'barracks', 92, 90), predio(p, 'farm', 86, 97)];
       return {
         lados: [
-          { lado: 0, nome: BANDO_DO_JOGADOR, estoque: { gold: 15, timber: 55, stone: 55, loaves: 12, sausages: 6 }, predios: jogador,
-            unidades: [tropa(p, 'serf', 6, 20, 36), tropa(p, 'laborer', 3, 26, 36), tropa(p, 'militia', 8, 32, 40)] },
-          { lado: 1, nome: BANDO_INIMIGO, estoque: {}, predios: inimigo, unidades: [tropa(p, 'militia', 8, 96, 102), tropa(p, 'bowman', 4, 90, 104)] },
+          { lado: 0, nome: BANDO_DO_JOGADOR, estoque: { gold: 20, timber: 55, stone: 55, loaves: 14, sausages: 6 }, predios: jogador,
+            unidades: [tropa(p, 'serf', 6, 20, 36), tropa(p, 'laborer', 3, 26, 36), tropa(p, 'militia', 10, 32, 40)] },
+          { lado: 1, nome: BANDO_INIMIGO, estoque: {}, predios: inimigo, unidades: [tropa(p, 'militia', 7, 96, 102), tropa(p, 'bowman', 4, 90, 104)] },
         ],
       };
     },
@@ -317,9 +347,9 @@ const FASES = [
       const inimigo = [predio(p, 'barracks', 56, 56), predio(p, 'watchtower', 62, 58), predio(p, 'barracks', 68, 66), predio(p, 'watchtower', 74, 68)];
       return {
         lados: [
-          { lado: 0, nome: BANDO_DO_JOGADOR, estoque: { gold: 20, timber: 50, stone: 50, loaves: 15, sausages: 13 }, predios: jogador,
+          { lado: 0, nome: BANDO_DO_JOGADOR, estoque: { gold: 28, timber: 50, stone: 50, loaves: 15, sausages: 13 }, predios: jogador,
             unidades: [tropa(p, 'serf', 6, 8, 68), tropa(p, 'laborer', 3, 14, 68), tropa(p, 'militia', 10, 24, 70), tropa(p, 'axe_fighter', 4, 30, 70), tropa(p, 'bowman', 4, 36, 70)] },
-          { lado: 1, nome: BANDO_INIMIGO, estoque: {}, predios: inimigo, unidades: [tropa(p, 'militia', 16, 64, 72), tropa(p, 'bowman', 8, 60, 66), tropa(p, 'axe_fighter', 6, 70, 72)] },
+          { lado: 1, nome: BANDO_INIMIGO, estoque: {}, predios: inimigo, unidades: [tropa(p, 'militia', 14, 64, 72), tropa(p, 'bowman', 7, 60, 66), tropa(p, 'axe_fighter', 5, 70, 72)] },
         ],
       };
     },
@@ -336,8 +366,8 @@ const FASES = [
       { aos_segundos: 780, lado: 1, de: { gx: 125, gy: 80 }, tropas: [{ tipo: 'axe_fighter', quantidade: 3 }] },
       { aos_segundos: 1020, lado: 1, de: { gx: 64, gy: 126 }, tropas: [{ tipo: 'scout', quantidade: 3 }, { tipo: 'militia', quantidade: 3 }] },
       { aos_segundos: 1260, lado: 1, de: { gx: 2, gy: 80 }, tropas: [{ tipo: 'axe_fighter', quantidade: 3 }, { tipo: 'bowman', quantidade: 3 }] },
-      // ultima onda aliviada (4 -> 3 machados, 3 -> 2 arqueiros): com a caatinga nova o jogador de reforco perdia por 0 x 3 (jogar-campanha)
-      { aos_segundos: 1500, lado: 1, de: { gx: 64, gy: 126 }, tropas: [{ tipo: 'scout', quantidade: 3 }, { tipo: 'axe_fighter', quantidade: 3 }, { tipo: 'bowman', quantidade: 2 }] },
+      // ultima onda aliviada duas vezes (4 -> 3 -> 2 machados, 3 -> 2 arqueiros): BALANCE_LOG, lote das fases no B7
+      { aos_segundos: 1500, lado: 1, de: { gx: 64, gy: 126 }, tropas: [{ tipo: 'scout', quantidade: 3 }, { tipo: 'axe_fighter', quantidade: 2 }, { tipo: 'bowman', quantidade: 2 }] },
     ],
     desenhar(p) {
       p.elipse(64, 36, 34, 20, 'w', 0.3); // o acude
@@ -369,7 +399,7 @@ const FASES = [
       return {
         lados: [
           { lado: 0, nome: BANDO_DO_JOGADOR, estoque: { gold: 25, timber: 45, stone: 45, loaves: 20, sausages: 10 }, predios: jogador,
-            unidades: [tropa(p, 'serf', 6, 64, 88), tropa(p, 'laborer', 3, 70, 88), tropa(p, 'militia', 8, 60, 93), tropa(p, 'axe_fighter', 4, 66, 93), tropa(p, 'bowman', 4, 72, 92)] },
+            unidades: [tropa(p, 'serf', 6, 64, 88), tropa(p, 'laborer', 3, 70, 88), tropa(p, 'militia', 2, 60, 89), tropa(p, 'militia', 8, 60, 93), tropa(p, 'axe_fighter', 4, 66, 93), tropa(p, 'bowman', 4, 72, 92)] },
           { lado: 1, nome: BANDO_INIMIGO, estoque: {}, predios: [], unidades: [] },
         ],
       };
@@ -445,9 +475,9 @@ const FASES = [
       const inimigo = [predio(p, 'metallurgists', 114, 52), predio(p, 'storehouse', 114, 62), predio(p, 'barracks', 112, 72)];
       return {
         lados: [
-          { lado: 0, nome: BANDO_DO_JOGADOR, estoque: { gold: 30, timber: 40, stone: 35, loaves: 20, sausages: 20 }, predios: jogador,
+          { lado: 0, nome: BANDO_DO_JOGADOR, estoque: { gold: 36, timber: 40, stone: 35, loaves: 20, sausages: 20, hand_axe: 6 }, predios: jogador,
             unidades: [tropa(p, 'serf', 8, 14, 80), tropa(p, 'laborer', 3, 20, 80), tropa(p, 'militia', 12, 30, 84), tropa(p, 'axe_fighter', 6, 36, 84), tropa(p, 'bowman', 6, 42, 84), tropa(p, 'lance_carrier', 4, 48, 84)] },
-          { lado: 1, nome: BANDO_INIMIGO, estoque: {}, predios: inimigo, unidades: [tropa(p, 'sword_fighter', 8, 108, 62), tropa(p, 'crossbowman', 6, 118, 70), tropa(p, 'militia', 10, 106, 54), tropa(p, 'axe_fighter', 4, 110, 76)] },
+          { lado: 1, nome: BANDO_INIMIGO, estoque: {}, predios: inimigo, unidades: [tropa(p, 'sword_fighter', 7, 108, 62), tropa(p, 'crossbowman', 4, 118, 70), tropa(p, 'militia', 7, 106, 54), tropa(p, 'axe_fighter', 3, 110, 76)] },
         ],
       };
     },
@@ -457,8 +487,10 @@ const FASES = [
     narrativa: 'O bando está longe demais de casa e perto demais do mar. E alguém tem passado informação.',
     desafio: 'Capturar, não destruir. Vicente foge pela rota do leste se ela não for cortada antes: a primeira missão com dois grupos fazendo coisas diferentes.',
     libera: { predios: ['weapon_smithy', 'armor_smithy'], tropas: ['sword_fighter', 'pikeman', 'crossbowman'] },
-    objetivos: { vitoria: [{ tipo: 'capturar', lado: 1, unidade: 'knight' }], derrota: [{ tipo: 'perder', lado: 0, alvo: 'tropas' }] },
+    objetivos: { vitoria: [{ tipo: 'capturar', lado: 1, unidade: 'knight' }], derrota: [{ tipo: 'fugir' }, { tipo: 'perder', lado: 1, unidade: 'knight' }, { tipo: 'perder', lado: 0, alvo: 'tropas' }] },
     ondas: [],
+    // K-COMBATE-FASE-COM-MARCOS: a volta por fora do morro passa a mais de 12 tiles dele; o preparo da para alcancar a rota quem ja esta perto dela
+    fuga: { lado: 1, unidade: 'knight', raioDaAmeaca_tiles: 12, preparo_segundos: 12, raioDoCerco_tiles: 4, rota: [{ gx: 101, gy: 60 }, { gx: 114, gy: 60 }, { gx: 126, gy: 60 }], raioDoPonto_tiles: 2 },
     desenhar(p) {
       p.manchas('a', 18, 0, 0, L, A, 2, 4);
       // o morro do posto (centro 88,60): anel de rocha, com entradas a oeste, ao sul e a leste (a fuga)
@@ -515,10 +547,10 @@ const FASES = [
       const inimigo = [predio(p, 'mill', 144, 30), predio(p, 'mill', 90, 129), predio(p, 'storehouse', 162, 114), predio(p, 'stables', 36, 135)];
       return {
         lados: [
-          { lado: 0, nome: BANDO_DO_JOGADOR, estoque: { gold: 40, timber: 35, stone: 30, loaves: 25, sausages: 15 }, predios: jogador,
-            unidades: [tropa(p, 'serf', 6, 12, 18), tropa(p, 'scout', 6, 24, 20), tropa(p, 'knight', 2, 30, 20), tropa(p, 'militia', 6, 36, 20)] },
+          { lado: 0, nome: BANDO_DO_JOGADOR, estoque: { gold: 40, timber: 35, stone: 30, loaves: 25, sausages: 15, hand_axe: 14 }, predios: jogador,
+            unidades: [tropa(p, 'serf', 6, 12, 18), tropa(p, 'laborer', 3, 18, 18), tropa(p, 'scout', 6, 24, 20), tropa(p, 'knight', 2, 30, 20), tropa(p, 'militia', 6, 36, 20)] },
           { lado: 1, nome: BANDO_INIMIGO, estoque: {}, predios: inimigo,
-            unidades: [tropa(p, 'lance_carrier', 5, 150, 42), tropa(p, 'lance_carrier', 5, 96, 141), tropa(p, 'lance_carrier', 5, 168, 126), tropa(p, 'lance_carrier', 5, 42, 147)] },
+            unidades: [tropa(p, 'lance_carrier', 6, 150, 42), tropa(p, 'lance_carrier', 6, 96, 141), tropa(p, 'lance_carrier', 6, 168, 126), tropa(p, 'lance_carrier', 6, 42, 147)] },
         ],
       };
     },
@@ -533,11 +565,13 @@ const FASES = [
       derrota: [{ tipo: 'proteger', lado: 1, predios: ['schoolhouse'] }, { tipo: 'perder', lado: 0, alvo: 'tropas' }],
     },
     ondas: [],
+    // K-COMBATE-FASE-COM-MARCOS: Januaria abre o portao do oeste por 90 s; a passagem estreita do norte continua aberta
+    portao: { tiles: PORTAO_DE_JOAO_PESSOA, recurso: 'rock', avisa_segundos: 45, abre_segundos: 75, vaiFechar_segundos: 135, fecha_segundos: 165 },
     desenhar(p) {
       p.manchas('a', 14, 0, 0, 50, A, 2, 4);
       // o muro: retangulo de rocha de 2 tiles, com o portao a oeste e uma passagem estreita ao norte
       for (let y = 30; y <= 100; y++) for (let x = 56; x <= 120; x++) if (x <= 57 || x >= 119 || y <= 31 || y >= 99) p.set(x, y, 'r');
-      p.retangulo(56, 63, 57, 66, 'g');
+      for (const [x, y] of PORTAO_DE_JOAO_PESSOA) p.set(x, y, 'g');
       p.retangulo(88, 30, 88, 31, 'g');
       // os quarteiroes de rocha, com ruas de 2 tiles, menos a praca da Casa do Coronel e os cantos das torres
       for (let by = 36; by <= 90; by += 8) {
@@ -570,7 +604,10 @@ const FASES = [
     narrativa: 'O forte na barra, o mar atrás, e Antônio embarcando o que resta. É o fim do leste.',
     desafio: 'Duas frentes, o forte pela terra e o ancoradouro pela areia, com tropa insuficiente para as duas. O inimigo tem todas as unidades do jogo.',
     libera: { predios: [], tropas: [] },
-    objetivos: { vitoria: [{ tipo: 'destruir', lado: 1, alvo: 'predios' }], derrota: [{ tipo: 'prazo', segundos: 1500 }] },
+    objetivos: {
+      vitoria: [{ tipo: 'destruir', lado: 1, predios: ['barracks', 'watchtower'] }, { tipo: 'destruir', lado: 1, predios: ['storehouse'] }],
+      derrota: [{ tipo: 'prazo', segundos: 1500 }, { tipo: 'perder', lado: 0, alvo: 'tropas' }],
+    },
     ondas: [],
     desenhar(p) {
       // o mar a leste, com a costa ondulada e a praia de areia
@@ -594,17 +631,21 @@ const FASES = [
         predio(p, 'barracks', 104, 48), predio(p, 'watchtower', 111, 50), predio(p, 'watchtower', 101, 54),
         predio(p, 'storehouse', 96, 84),
       ];
-      return {
+      const fase = {
         lados: [
           { lado: 0, nome: BANDO_DO_JOGADOR, estoque: {}, predios: [],
             unidades: [tropa(p, 'militia', 10, 12, 78), tropa(p, 'axe_fighter', 6, 18, 78), tropa(p, 'bowman', 6, 12, 86), tropa(p, 'scout', 4, 18, 86), tropa(p, 'knight', 2, 24, 82)] },
           { lado: 1, nome: BANDO_INIMIGO, estoque: {}, predios: inimigo,
             unidades: [
-              tropa(p, 'militia', 4, 100, 42), tropa(p, 'axe_fighter', 3, 110, 44), tropa(p, 'sword_fighter', 3, 106, 58), tropa(p, 'pikeman', 3, 96, 50),
+              tropa(p, 'militia', 4, 100, 42), tropa(p, 'axe_fighter', 3, 110, 44), tropa(p, 'sword_fighter', 3, 106, 58), tropa(p, 'pikeman', 2, 96, 50),
               tropa(p, 'bowman', 4, 92, 92), tropa(p, 'crossbowman', 3, 98, 92), tropa(p, 'lance_carrier', 3, 90, 80), tropa(p, 'scout', 2, 88, 88), tropa(p, 'knight', 1, 100, 78),
             ] },
         ],
       };
+      // K-ARTE-PAISAGEM-DAS-DEZ-FASES: a muralha do forte, de 2 tiles, do mar do norte ate a barra, com uma boca de 6 para o oeste
+      // e outra entre o muro e o mar, ao sul. Vem depois da tropa, que limpa o chao de onde nasce
+      for (const [x0, y0, x1, y1] of [[98, 46, 100, 47], [98, 54, 99, 59], [100, 58, 103, 59]]) p.retangulo(x0, y0, x1, y1, 'r');
+      return fase;
     },
   },
 ];
@@ -619,11 +660,29 @@ export function gerarFase(def) {
     fase: def.n, local: def.local, titulo: def.titulo, ato: def.ato, modo: def.modo, escala: 'combate',
     semente: def.semente, gerador: 'tools/gerar-fases.mjs', _doc: DOC,
     narrativa: def.narrativa, desafio: def.desafio, libera: def.libera, objetivos: def.objetivos, ondas: def.ondas,
-    lados, mapa: mapaDe(p),
+    fuga: def.fuga, portao: def.portao, marcos: MARCOS[def.n], lados, mapa: mapaDe(p),
   };
   // revisao das fases no 3D (2026-10-31): a caatinga adensada e o roteiro da IA (com a tropa e as obras dele)
   // entram aqui, no mesmo gerador, para o `--conferir` continuar dizendo a verdade
-  return comRoteiro(adensar(fase));
+  return comRoteiro(comARotaAberta(adensar(fase)));
+}
+
+/** A caatinga adensada fechava a saida leste do morro de Itabaiana: a rota da fuga fica limpa, com um tile de cada lado. */
+function comARotaAberta(fase) {
+  if (fase.fuga === undefined) return fase;
+  const { unidade, lado, rota } = fase.fuga;
+  const pontos = [fase.lados.find((l) => l.lado === lado).unidades.find((u) => u.tipo === unidade), ...rota];
+  const limpa = new Set();
+  for (let i = 1; i < pontos.length; i++) {
+    const [a, b] = [pontos[i - 1], pontos[i]];
+    const passos = Math.max(Math.abs(b.gx - a.gx), Math.abs(b.gy - a.gy));
+    for (let n = 0; n <= passos; n++) {
+      const [x, y] = [Math.round(a.gx + ((b.gx - a.gx) * n) / passos), Math.round(a.gy + ((b.gy - a.gy) * n) / passos)];
+      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) limpa.add(`${x + dx},${y + dy}`);
+    }
+  }
+  const recursos = Object.fromEntries(Object.entries(fase.mapa.recursos).map(([tipo, tiles]) => [tipo, tiles.filter(([x, y]) => !limpa.has(`${x},${y}`))]));
+  return { ...fase, mapa: { ...fase.mapa, recursos } };
 }
 
 export function gerarTodas() {

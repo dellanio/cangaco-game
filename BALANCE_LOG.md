@@ -1623,3 +1623,87 @@ em 389 e 615, 150 × 150 em 600 e 1.538. O bando que mais ficou parado com ordem
 o lado nem o lugar. Vale olhar antes de um campeonato entre pessoas; a saída provável é alternar o sentido da varredura a cada passo, o que
 muda todos os hashes.
 
+## 2026-12-22 — Soledade (3) e Areia (6) para quem monta vila (Fase K, bloco B7), antes e depois
+
+Um lote só, nas duas fases. O jogador automático que monta vila (`tests/helpers/jogador-da-vila.ts`) usa os mesmos comandos do mouse e não
+recebe nada de graça. Com os números antigos ele perdia as duas: o ouro acabava antes de a tropa passar a guarda, e o reforço do inimigo
+repunha mais do que ele formava. Nenhuma regra de luta, custo ou tempo mudou; só estoque inicial, guarda e reforço destas duas fases.
+
+| fase | número | antes | depois |
+|---|---|---:|---:|
+| 3 Soledade | ouro no começo | 20 | 28 |
+| 3 Soledade | guarda: cabras / bodoqueiros / cabras de gibão | 16 / 8 / 6 | 14 / 7 / 5 |
+| 3 Soledade | reforço: intervalo, teto da sobra | 110 s, 20 | 200 s, 8 |
+| 6 Areia | ouro / madeira / pedra no começo | 30 / 40 / 35 | 36 / 60 / 50 (tábua e pedra voltaram a 40 / 35 no lote de 2026-12-24) |
+| 6 Areia | guarda: valentes / cabras de fogo / cabras / cabras de gibão | 8 / 6 / 10 / 4 | 7 / 4 / 8 / 3 |
+| 6 Areia | reforço: intervalo, teto da sobra | 90 s, 24 | 180 s, 8 |
+
+| quem joga | Soledade antes | Soledade depois | Areia antes | Areia depois |
+|---|---|---|---|---|
+| monta vila e sai com a tropa formada | derrota, passo 8.608 | vitória, 8.258, com 14 | derrota, 13.553 | vitória, 15.772, com 24 |
+| parado | — | derrota, 10.606 | — | derrota, 18.000 |
+| ataca logo com a tropa inicial | — | derrota, 556 | — | derrota, 751 |
+
+- Os alvos da campanha continuam valendo: parado perde, atacar na hora perde, e com o reforço do roteiro as duas são vencidas (passos 1.536 e 1.131).
+- Em Areia, uma guarda de 20 deixava a tropa inicial vencer sozinha, sem vila; por isso ficou em 22.
+- "—" não foi medido neste lote. Os números são de sonda em Node, no mesmo dia; a prova permanente é a do item da campanha.
+
+## 2026-12-24 — As fases da campanha depois da quina fechada e do posto alcançável (Fase K, bloco B7), antes e depois
+
+Três consertos da simulação mudaram a campanha: nenhum passo corta a quina fechada (K-MOVIMENTO-PASSO-SEM-CORTAR-QUINA), o obreiro só escolhe posto aonde chega (K-OBRA-POSTO-ONDE-SE-CHEGA) e três soldados não se prendem mais em roda (K-MOVIMENTO-RODA-FECHADA). Seis fases erraram o
+alvo ou deixaram de se vencer montando vila. Um lote só. Nenhuma regra de luta, custo ou tempo mudou; só tropa, estoque inicial, leva e reforço destas fases.
+
+**Como se mediu, daqui em diante:** cada caso é jogado com oito sorteios de golpe (o mesmo começo, outra semente no RNG do estado), porque uma partida só engana. A primeira das partidas é a oficial, com a semente do dado.
+
+| fase | número | antes | depois |
+|---|---|---:|---:|
+| 1 Piancó | moedas no começo | 10 | 18 |
+| 1 Piancó | guarda do acampamento, em cabras | 6 + 7 | 8 + 8 |
+| 1 Piancó | teto da sobra do inimigo | 4 | 0 (só repõe a guarda) |
+| 2 Patos | moedas, cuscuz e cabras do jogador | 15, 12, 8 | 20, 14, 10 |
+| 2 Patos | guarda: cabras / bodoqueiros | 8 / 4 | 7 / 4 |
+| 2 Patos | reforço: intervalo, teto da sobra | 140 s, 8 | 180 s, 5 |
+| 2 Patos | segunda torre do inimigo, aos 1.000 s | sim | não |
+| 4 Boqueirão | cabras do jogador; cabras de gibão na última leva | 8; 3 | 10; 2 |
+| 6 Areia | cabras da guarda de cima; facões no armazém | 8; 0 | 7; 6 |
+| 8 Santa Rita | obreiros do jogador | 0 | 3 |
+| 8 Santa Rita | facões no armazém | 0 | 14 |
+| 8 Santa Rita | lanças em cada um dos quatro lugares | 5 | 6 |
+| 10 Cabedelo | ferrões na guarda da frente | 3 | 2 |
+
+Vitórias em oito partidas ("—": a fase não usa essa estratégia como alvo):
+
+| fase | ataca logo, antes → depois | com o reforço do roteiro, antes → depois | monta vila, antes → depois |
+|---|---|---|---|
+| 1 Piancó | 2 → 0 | 8 → 8 | 1 → 8 |
+| 2 Patos | 0 → 1 | 2 → 6 | 1 → 8 |
+| 4 Boqueirão | — | 2 → 7 | 8 → 8 |
+| 6 Areia | 0 → 0 | 7 → 8 | 5 → 8 |
+| 8 Santa Rita | 2 → 0 | 8 → 8 | não montava → 8 |
+| 10 Cabedelo | 7 → 8 | — | — |
+
+- **Pedra e tábua não mudam.** O estoque por fase é pedido do operador (I-TERRENO-ESTOQUE-POR-DIFICULDADE, 2026-10-16): cai de fase em fase, com 35 e 40 em Areia e 30 e 35 em Santa Rita. Um ensaio deste lote subia as duas para 50 e 60, e o
+  teste daquele item recusou. O equilíbrio veio de facões no armazém, que armam gente mas não levantam casa.
+- **Santa Rita não se construía.** A fase é de construir, mas começava sem obreiro e sem rua: nada saía do chão, e o ouro não chegava à escola que formaria o obreiro. Agora tem três obreiros. Os 14 facões armam a primeira turma, que vai pelo sul;
+  a pedreira e uma oficina armam a segunda, que derruba o moinho do leste. O ritmo do inimigo não mudou.
+- **Boqueirão:** os dois cabras a mais nascem perto do quartel, longe da entrada do sul. Junto dos outros, ficavam no alcance do bodoque da última leva, e ela perdia a formação antes de avançar.
+- **O teto da sobra não pode ficar abaixo da investida.** Um ensaio com teto 4 em Patos deixava a investida de cinco homens impossível, e ninguém avisava. Agora um teste compara os dois números nas dez fases.
+- **Patos** sai no passo 9.000, e não no 8.000: com a investida do inimigo já rebatida em casa, a vila vence oito de oito; saindo antes, seis.
+- O jogador automático mudou em duas coisas, sem receber nada de graça: a folga da tropa "junta" cresce com o tamanho dela, e o plano pode dizer a ordem dos alvos, a passada longa e a segunda turma.
+
+**Conferência das dez fases com os números finais** (oito sorteios por caso; 264 partidas, e as fases 2, 4, 6 e 8 jogadas de novo depois do último ajuste, mais 120):
+
+| fase | parado | ataca logo | reforço | monta vila ou plano da fase |
+|---|---:|---:|---:|---:|
+| 1 Piancó | 0 | 0 | 8 | 8 |
+| 2 Patos | 0 | 1 | 6 | 8 |
+| 3 Soledade | 0 | 1 | 8 | 6 |
+| 4 Boqueirão | 0 | — | 7 | 8 |
+| 5 Campina Grande | 0 | — | 8 | 8 |
+| 6 Areia | 0 | 0 | 8 | 8 |
+| 7 Itabaiana | 0 | 8 | — | 8 |
+| 8 Santa Rita | 0 | 0 | 8 | 8 |
+| 9 João Pessoa | 0 | 8 | — | — |
+| 10 Cabedelo | 0 | 8 | — | — |
+
+Parado, ninguém vence fase nenhuma. A partida de Boqueirão que falta não foi perdida: acabou o tempo da medida com um inimigo vivo e nenhum soldado nosso. Nas fases 7, 9 e 10 atacar é a resposta certa, com o corte da rota, a espera do portão e os dois alvos.
