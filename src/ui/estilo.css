@@ -961,6 +961,15 @@ body:not([data-corpo="distribuicao"]) #distribuicao { display: none; }
 #fala-no-canto .retrato { width: 84px; height: 84px; }
 body.premium:has(#barra-da-tropa:not([hidden])) #fala-no-canto { margin-bottom: 160px; }
 
+/* A placa fincada no lugar da fase: tabua de papel num pau. O ponto dela e o pe do pau. */
+[data-placa-do-lugar] { grid-area: 1/1; pointer-events: none; white-space: nowrap; }
+[data-placa-do-lugar] b {
+  display: block; padding: 6px 14px; color: var(--tinta); font: 400 15px/1.2 var(--fonte-display);
+  background-color: var(--papel); background-image: var(--grao); border: var(--traco) solid var(--tinta); box-shadow: 3px 3px 0 var(--terracota);
+}
+[data-placa-do-lugar]::after { content: ''; display: block; width: 6px; height: 24px; margin: 0 auto; background: var(--madeira-clara); border: solid var(--tinta); border-width: 0 1.5px 1.5px; }
+[data-placa-do-lugar][hidden] { display: none; }
+
 /* A cena final: so o mapa, a chuva e as falas. */
 body[data-desfecho] { --largura-barra: 0px; }
 body[data-desfecho] :is(#barra, #barra-rapida, #relogio-do-sol, #jornal-icone, #dica, #aviso-de-ordem) { display: none; }

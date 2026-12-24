@@ -3,7 +3,7 @@
  * derrota e a cena final. A caixa, o canto e os botoes sao provados na pagina (`tools/shots/K-TELA-ROTEIRO-DA-CAMPANHA.js`).
  */
 import { readFileSync } from 'node:fs';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import roteiro from '../../data/roteiro-da-campanha.json';
 import manifesto from '../../public/sertao-novo/manifesto.json';
 import { objetivoEmTexto, resumoDasFases } from '../../src/campanha';
@@ -17,6 +17,7 @@ import { carregar, salvar } from '../../src/sim/save';
 import type { EstadoDaFase, GameState } from '../../src/sim/state';
 import { step } from '../../src/sim/tick';
 import { bandoDoDesfecho, criarDesfecho, FASE_DO_DESFECHO, PARADA_DO_BANDO } from '../../src/three/sertao/desfecho';
+import { montarPlacaDoLugar, PLACA_DO_LUGAR_MS } from '../../src/three/sertao/interface/etiqueta';
 import { textoDoFim } from '../../src/ui/fim-de-partida';
 import { validarRoteiroDaCampanha } from '../../tools/data-rules.js';
 import { gravarEvidencia } from '../helpers/evidence';
@@ -173,6 +174,27 @@ describe('K-TELA-ROTEIRO-DA-CAMPANHA', () => {
     for (let i = 0; i < 200; i++) s = step(s, [], dados);
     expect(longe(s)).toBeLessThan(antes);
     expect(s.partida).toBe(undefined);
+  });
+
+  it('aceite 11: a placa do lugar fica o tempo de ler, troca com o lugar e sai com a partida', () => {
+    const folha = (): Record<string, unknown> => ({ style: {}, dataset: {}, hidden: false, textContent: '', offsetWidth: 100, offsetHeight: 40, append: () => undefined, appendChild: (f: unknown) => f, setAttribute: () => undefined });
+    vi.stubGlobal('document', { createElement: folha });
+    try {
+      const placa = montarPlacaDoLugar(folha() as unknown as HTMLElement);
+      const onde = (x: number, z: number): { x: number; y: number } => ({ x: x * 10, y: z * 10 });
+      expect(placa.nome).toBeNull();
+      placa.fincar({ nome: 'Forte', gx: 4, gy: 5 }, 1000);
+      placa.quadro(1000 + PLACA_DO_LUGAR_MS, onde);
+      expect(placa.nome).toBe('Forte');
+      placa.fincar({ nome: 'Ancoradouro', gx: 9, gy: 9 }, 5000);
+      placa.quadro(1001 + PLACA_DO_LUGAR_MS, onde);
+      expect(placa.nome).toBe('Ancoradouro');
+      placa.quadro(5001 + PLACA_DO_LUGAR_MS, onde);
+      expect(placa.nome).toBeNull();
+      placa.fincar({ nome: 'Forte', gx: 4, gy: 5 }, 9000);
+      placa.apagar();
+      expect(placa.nome).toBeNull();
+    } finally { vi.unstubAllGlobals(); }
   });
 
   it('aceite 9: a linha de texto das paginas antigas diz os dois objetivos de Cabedelo', () => {

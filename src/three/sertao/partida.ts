@@ -296,7 +296,7 @@ export function iniciarPartida(o: OpcoesDaPartida): void {
     abrir(() => { if (andava) laco.retomar(); });
   }
   const objetivos = montarObjetivos(textosDoRoteiro, {
-    aoVerLugar(lugar) { palco.centrarEm(lugar); },
+    aoVerLugar(lugar) { palco.mostrarLugar(lugar); },
     aoReler() { comOJogoParado((aoFim) => { falas.reler(falasJaDitas(sessao.estado), aoFim); }); },
   });
   const faixaDePassos = o.guiada === true ? montarFaixaDePassos(gameData, ladoLocal) : null;
@@ -340,7 +340,8 @@ export function iniciarPartida(o: OpcoesDaPartida): void {
     if (recusaDaPaz(s.events.filter((e) => pedidos.minha(e, s.tick))) !== null) palco.apagarDestino();
     fimDePartida.atualizar(s);
     objetivos.atualizar(objetivosNaTela(s, gameData));
-    falas.noCanto(falasDoPasso(s));
+    // acabou: quem fala agora e o fim. A fala deste passo continua em reler
+    if (s.partida === undefined) falas.noCanto(falasDoPasso(s)); else falas.calarCanto();
     if (s.fase !== undefined && s.partida?.fim === 'vitoria') gravarVitoria(gavetaDoNavegador(), s.fase.numero);
     faixaDePassos?.atualizar(s);
     caixaDeDica.atualizar(s);

@@ -19,6 +19,8 @@ export interface Falas {
   reler(falas: readonly Fala[], aoFim: () => void): void;
   /** Poe na fila do canto. */
   noCanto(falas: readonly Fala[]): void;
+  /** Tira a fala do canto e a fila dela. */
+  calarCanto(): void;
   /** Uma vez por quadro. Com o jogo parado o tempo da fala nao corre. */
   tique(agoraMs: number, parado: boolean): void;
   readonly aberta: boolean;
@@ -139,6 +141,8 @@ export function montarFalas(o: OpcoesDasFalas, janela: Window = window): Falas {
     canto.replaceChildren(desenharFala(o, f));
   }
 
+  function calarCanto(): void { fila = []; proximaDoCanto(); }
+
   return {
     abrir(novas, botaoFinal, fim) {
       if (aoFim !== null) fechar();
@@ -177,10 +181,10 @@ export function montarFalas(o: OpcoesDasFalas, janela: Window = window): Falas {
       if (resta <= 0) proximaDoCanto();
     },
     get aberta() { return !fundo.hidden; },
+    calarCanto,
     reiniciar() {
       if (aoFim !== null) fechar();
-      fila = [];
-      proximaDoCanto();
+      calarCanto();
     },
   };
 }

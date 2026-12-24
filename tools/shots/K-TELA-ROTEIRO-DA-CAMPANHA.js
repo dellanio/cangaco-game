@@ -71,7 +71,17 @@ async function roteiro({ page, capturar, afirmar }) {
   await apertar('#objetivos-da-fase [title*="Ancoradouro"]');
   const naTela = await ver((l) => window.__sertao.palco.telaDaCelula(l), ancoradouro);
   afirmar(Math.abs(naTela.x - (260 + 1280) / 2) < 60 && Math.abs(naTela.y - 360) < 60, `o botao leva a camera ao ancoradouro: ${JSON.stringify(naTela)}`);
+  // aceite 11: a placa do lugar, por cima da nevoa, com o jogo parado; troca de lugar e some sozinha
+  const placa = () => ver(() => { const p = window.document.querySelector('[data-placa-do-lugar]'); if (p === null || p.hidden) return null; const r = p.getBoundingClientRect(); return { nome: p.textContent, x: r.left + r.width / 2, pe: r.bottom }; });
+  const fincada = await placa();
+  afirmar(fincada?.nome === 'Ancoradouro' && Math.abs(fincada.x - naTela.x) < 4 && Math.abs(fincada.pe - naTela.y) < 4, `a placa do ancoradouro finca no ponto dele: ${JSON.stringify(fincada)} em ${JSON.stringify(naTela)}`);
   await capturar('ancoradouro');
+  await apertar('#objetivos-da-fase [title*="Forte"]');
+  await espera(100);
+  afirmar((await placa())?.nome === 'Forte', 'outro lugar troca a placa');
+  await espera(6500);
+  afirmar(await placa() === null, 'a placa some sozinha');
+  await apertar('#objetivos-da-fase [title*="Ancoradouro"]');
   await apertar('#objetivos-da-fase [data-acao="reler"]');
   const ditas = await ver(() => window.document.querySelectorAll('#falas .fala').length);
   afirmar(ditas === roteiro10.abertura.length + 1, `reler mostra a abertura e a fala do embarque: ${ditas}`);
@@ -92,13 +102,14 @@ async function roteiro({ page, capturar, afirmar }) {
   const guardado = await ver(() => JSON.stringify(window.__sertao.estado()));
 
   // 5. o prazo: aperta, vence, e o fim diz por que
-  const limite = await ver(async () => { const { gameData } = await import('/src/sim/data/index.ts'); return gameData.fases.find((f) => f.id === 'fase-10-cabedelo').objetivos.derrota.find((o) => o.tipo === 'prazo').ticks; });
+  const limite = await ver(async () => { const { gameData } = await import('/src/sim/data/index.ts'); return gameData.campanha.fases.find((f) => f.id === 'fase-10-cabedelo').objetivos.derrota.find((o) => o.tipo === 'prazo').ticks; });
   await ver((t) => { window.__sertao.substituir({ ...window.__sertao.estado(), tick: t }); window.__cangaco.avancar(1); }, limite - 40);
   afirmar(await ver(() => window.document.querySelector('#objetivos-da-fase .prazo').classList.contains('aperta')), 'perto do fim o prazo muda de forma');
   await capturar('prazo-aperta');
   await ver(() => { window.__cangaco.avancar(45); });
   await espera(200);
   const derrota = await texto('#fim-de-partida');
+  afirmar(await texto('#fala-no-canto') === null, 'aceite 12: com a partida acabada, a fala do canto some');
   afirmar(derrota.includes('O navio partiu'), `a derrota diz o motivo: ${derrota}`);
   await capturar('derrota-com-motivo');
   await Promise.all([page.waitForNavigation({ timeout: ESPERA }), apertar('#fim-de-partida [data-acao="tentar-de-novo"]')]);
