@@ -33,8 +33,8 @@
         }
       },
       "atacarCom": 20,
-      "atacarDe": 7000,
-      "atacarAte": 10000
+      "atacarDe": 9000,
+      "atacarAte": 11000
     },
     "perder": {
       "como": "parado"
@@ -125,14 +125,26 @@
   },
   "fase-08-santa-rita": {
     "vencer": {
-      "obras": ["inn"],
+      "obras": ["woodcutters", "sawmill", "weapons_workshop", "weapons_workshop"],
       "serfs": 6,
       "laborers": 3,
       "tropas": ["militia"],
-      "encomendas": {},
-      "atacarCom": 10,
-      "atacarAte": 0,
-      "firme": true
+      "encomendas": {
+        "weapons_workshop": {
+          "hand_axe": 20
+        }
+      },
+      "atacarCom": 26,
+      "atacarDe": 5000,
+      "atacarAte": 6000,
+      "firme": true,
+      "soQuemSaiu": true,
+      "passada": 60,
+      "alvos": [[36, 135], [90, 129], [162, 114]],
+      "segundaTurma": {
+        "com": 12,
+        "alvos": [[144, 30]]
+      }
     },
     "perder": {
       "como": "parado"

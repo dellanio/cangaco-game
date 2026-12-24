@@ -311,9 +311,9 @@ const FASES = [
       const inimigo = [predio(p, 'storehouse', 86, 90), predio(p, 'barracks', 92, 90), predio(p, 'farm', 86, 97)];
       return {
         lados: [
-          { lado: 0, nome: BANDO_DO_JOGADOR, estoque: { gold: 15, timber: 55, stone: 55, loaves: 12, sausages: 6 }, predios: jogador,
+          { lado: 0, nome: BANDO_DO_JOGADOR, estoque: { gold: 20, timber: 55, stone: 55, loaves: 12, sausages: 6 }, predios: jogador,
             unidades: [tropa(p, 'serf', 6, 20, 36), tropa(p, 'laborer', 3, 26, 36), tropa(p, 'militia', 10, 32, 40)] },
-          { lado: 1, nome: BANDO_INIMIGO, estoque: {}, predios: inimigo, unidades: [tropa(p, 'militia', 6, 96, 102), tropa(p, 'bowman', 4, 90, 104)] },
+          { lado: 1, nome: BANDO_INIMIGO, estoque: {}, predios: inimigo, unidades: [tropa(p, 'militia', 7, 96, 102), tropa(p, 'bowman', 4, 90, 104)] },
         ],
       };
     },
@@ -547,10 +547,10 @@ const FASES = [
       const inimigo = [predio(p, 'mill', 144, 30), predio(p, 'mill', 90, 129), predio(p, 'storehouse', 162, 114), predio(p, 'stables', 36, 135)];
       return {
         lados: [
-          { lado: 0, nome: BANDO_DO_JOGADOR, estoque: { gold: 40, timber: 35, stone: 30, loaves: 25, sausages: 15 }, predios: jogador,
+          { lado: 0, nome: BANDO_DO_JOGADOR, estoque: { gold: 40, timber: 60, stone: 50, loaves: 25, sausages: 15 }, predios: jogador,
             unidades: [tropa(p, 'serf', 6, 12, 18), tropa(p, 'laborer', 3, 18, 18), tropa(p, 'scout', 6, 24, 20), tropa(p, 'knight', 2, 30, 20), tropa(p, 'militia', 6, 36, 20)] },
           { lado: 1, nome: BANDO_INIMIGO, estoque: {}, predios: inimigo,
-            unidades: [tropa(p, 'lance_carrier', 5, 150, 42), tropa(p, 'lance_carrier', 5, 96, 141), tropa(p, 'lance_carrier', 5, 168, 126), tropa(p, 'lance_carrier', 5, 42, 147)] },
+            unidades: [tropa(p, 'lance_carrier', 6, 150, 42), tropa(p, 'lance_carrier', 6, 96, 141), tropa(p, 'lance_carrier', 6, 168, 126), tropa(p, 'lance_carrier', 6, 42, 147)] },
         ],
       };
     },

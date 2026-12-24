@@ -76,8 +76,8 @@
       "nome": "Moita Seca",
       "estoque": {
         "gold": 40,
-        "timber": 35,
-        "stone": 30,
+        "timber": 60,
+        "stone": 50,
         "loaves": 25,
         "sausages": 15
       },
@@ -168,25 +168,25 @@
       "unidades": [
         {
           "tipo": "lance_carrier",
-          "quantidade": 5,
+          "quantidade": 6,
           "gx": 150,
           "gy": 42
         },
         {
           "tipo": "lance_carrier",
-          "quantidade": 5,
+          "quantidade": 6,
           "gx": 96,
           "gy": 141
         },
         {
           "tipo": "lance_carrier",
-          "quantidade": 5,
+          "quantidade": 6,
           "gx": 168,
           "gy": 126
         },
         {
           "tipo": "lance_carrier",
-          "quantidade": 5,
+          "quantidade": 6,
           "gx": 42,
           "gy": 147
         },

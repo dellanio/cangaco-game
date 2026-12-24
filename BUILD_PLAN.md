@@ -11609,6 +11609,7 @@ caiu: o obreiro repunha a vida perdida sem gastar material. No KaM o esforço da
    `tools/jogar-campanha.js` são conferidos nas dez fases.
 7. **Fase de construir se constrói.** Toda fase de modo `construir` começa com armazém, carregador e obreiro do jogador. Em cada uma, uma rua e uma obra encomendadas no começo ficam prontas.
    (Achado em Santa Rita: quatro prédios sem rua e nenhum obreiro; nada do menu saía do chão, e o ouro não chegava à escola que formaria o obreiro.)
+8. **Toda investida pode sair.** Nenhuma investida do roteiro do inimigo pede mais homens que o teto da sobra dele. Acima do teto ela nunca acontece, e a pressão que a fase promete some calada.
 
 #### K-ARTE-PAISAGEM-DAS-DEZ-FASES — cada fase num lugar que se reconhece (só tela e dado de tela; a muralha de Cabedelo é dado de mapa, em commit próprio)
 **De onde vem.** O B7 pede uma paisagem por fase. A decisão, a pista e a pressão de cada uma estão em `docs/planos/2026-12-22-K-decisoes-por-fase.md`, e a paisagem conta onde a decisão acontece.

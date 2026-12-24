@@ -229,6 +229,12 @@ describe('K-COMBATE-FASE-COM-MARCOS', () => {
     expect(Object.entries(feitas).filter(([, t]) => t < 0)).toEqual([]);
   });
 
+  it('aceite 8: nenhuma investida do inimigo pede mais homens que o teto da sobra dele', () => {
+    const nuncaSaem = dadosDaFase(ITABAIANA).campanha.fases.flatMap((f) => f.lados.flatMap((l) => (l.ia?.reforco === undefined ? [] : l.ia.ataques
+      .filter((a) => a.homens > (l.ia?.reforco?.maximoDaSobra ?? Infinity)).map((a) => `${f.id}: pede ${a.homens}, o teto e ${l.ia?.reforco?.maximoDaSobra}`))));
+    expect(nuncaSaem).toEqual([]);
+  });
+
   it('aceite 1: as dez fases tem marcos com nome proprio, e o validador recusa o que a fase nao tem', () => {
     const { fases } = dadosDaFase(ITABAIANA).campanha;
     expect(fases).toHaveLength(10);

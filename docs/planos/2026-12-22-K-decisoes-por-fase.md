@@ -58,7 +58,7 @@ nunca muda a célula lógica. Se um enfeite parecer obstáculo e não for, sai.
 - **Paisagem:** morro com o posto em cima, corredor entre duas serras até a borda, poeira clara na estrada da fuga.
 
 ## 8. Santa Rita — o canavial
-- **Decisão:** em que ordem derrubar quatro alvos longe um do outro, e com quem: só a tropa do começo, ou mais facão da oficina, que custa prazo.
+- **Decisão:** em que ordem derrubar quatro alvos longe um do outro, e quem vai a cada um. A tropa do começo sozinha não abre as quatro guardas, e cada leva de facão da oficina custa prazo.
 - **Pista:** os quatro lugares têm botão. A guarda é de lança: cavalo de frente morre.
 - **Primeira pressão:** o prazo de 12.000, com avisos no 8.000 e no 10.400.
 - **Reação:** a cavalaria escolhe o próximo alvo depois de cada queda; o facão a pé abre a guarda de lança.
