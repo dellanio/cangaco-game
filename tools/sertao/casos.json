@@ -2852,6 +2852,2170 @@
           ]
         }
       ]
+    },
+    {
+      "id": "b7-alvos-sem-tela",
+      "entradas": [
+        "src/sim",
+        "data",
+        "tools/jogar-campanha.js",
+        "tests/helpers/jogador-da-campanha.ts"
+      ],
+      "comando": [
+        "node",
+        "tools/trava-de-testes.js",
+        "node",
+        "tools/jogar-campanha.js"
+      ],
+      "testes": [
+        "tests/K-COMBATE-FASE-COM-MARCOS.test.ts"
+      ],
+      "provas": [
+        {
+          "id": "alvos",
+          "tipo": "dados",
+          "arquivo": "test-output/I-COMBATE-CAMPANHA-JOGADA.json",
+          "exige": [
+            {
+              "campo": "falhas.length",
+              "igual": 0
+            },
+            {
+              "campo": "fases.length",
+              "igual": 10
+            },
+            {
+              "campo": "fases.0.alvos.length",
+              "igual": 4
+            },
+            {
+              "campo": "fases.1.alvos.length",
+              "igual": 4
+            },
+            {
+              "campo": "fases.2.alvos.length",
+              "igual": 3
+            },
+            {
+              "campo": "fases.3.alvos.length",
+              "igual": 2
+            },
+            {
+              "campo": "fases.4.alvos.length",
+              "igual": 2
+            },
+            {
+              "campo": "fases.5.alvos.length",
+              "igual": 3
+            },
+            {
+              "campo": "fases.6.alvos.length",
+              "igual": 3
+            },
+            {
+              "campo": "fases.7.alvos.length",
+              "igual": 4
+            },
+            {
+              "campo": "fases.8.alvos.length",
+              "igual": 2
+            },
+            {
+              "campo": "fases.9.alvos.length",
+              "igual": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b7-regras-novas",
+      "entradas": [
+        "src/sim",
+        "data",
+        "tools/data-rules.js",
+        "tools/gerar-fases.mjs",
+        "tools/roteiros-da-ia.mjs",
+        "tools/tiled/fases"
+      ],
+      "comando": [
+        "node",
+        "tools/gerar-fases.mjs",
+        "--conferir"
+      ],
+      "testes": [
+        "tests/K-COMBATE-FASE-COM-MARCOS.test.ts"
+      ],
+      "provas": [
+        {
+          "id": "fuga",
+          "tipo": "dados",
+          "arquivo": "test-output/K-COMBATE-FASE-COM-MARCOS-fuga.json",
+          "exige": [
+            {
+              "campo": "fim",
+              "min": 1
+            },
+            {
+              "campo": "marcos.length",
+              "min": 2
+            }
+          ]
+        },
+        {
+          "id": "portao",
+          "tipo": "dados",
+          "arquivo": "test-output/K-COMBATE-FASE-COM-MARCOS-portao.json",
+          "exige": [
+            {
+              "campo": "trancado",
+              "min": 61
+            },
+            {
+              "campo": "aberto",
+              "max": 12
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b7-roteiro-na-tela",
+      "entradas": [
+        "src/sim",
+        "data",
+        "src/three/sertao",
+        "public/sertao-novo",
+        "sertao.html",
+        "src/ui",
+        "src/input",
+        "src/render",
+        "src/campanha.ts",
+        "src/roteiro-da-campanha.ts",
+        "vite.sertao.config.mts",
+        "tools/sertao/navegador.mjs",
+        "tools/sertao/foto.mjs",
+        "tools/shots/K-TELA-ROTEIRO-DA-CAMPANHA.js"
+      ],
+      "comando": [
+        "npm",
+        "run",
+        "shot",
+        "--",
+        "K-TELA-ROTEIRO-DA-CAMPANHA"
+      ],
+      "testes": [
+        "tests/sertao/K-TELA-ROTEIRO-DA-CAMPANHA.test.ts"
+      ],
+      "provas": [
+        {
+          "id": "roteiro",
+          "tipo": "dados",
+          "arquivo": "test-output/K-TELA-ROTEIRO-DA-CAMPANHA.json",
+          "exige": [
+            {
+              "campo": "ateOFim",
+              "igual": true
+            },
+            {
+              "campo": "aberturaParou",
+              "igual": true
+            },
+            {
+              "campo": "andouDepoisDaAbertura",
+              "min": 1
+            },
+            {
+              "campo": "retrato.largura",
+              "min": 1
+            },
+            {
+              "campo": "cliquePorBaixoDaFala",
+              "igual": "CANVAS"
+            },
+            {
+              "campo": "relidas",
+              "min": 4
+            },
+            {
+              "campo": "objetivosFeitos.1",
+              "igual": "true"
+            },
+            {
+              "campo": "motivoDaDerrota.length",
+              "min": 20
+            },
+            {
+              "campo": "desfecho.chuva",
+              "min": 0.9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b7-paisagens-no-build",
+      "entradas": [
+        "src/sim",
+        "data",
+        "src/three/sertao",
+        "public/sertao-novo",
+        "sertao.html",
+        "src/ui",
+        "src/input",
+        "src/render",
+        "src/campanha.ts",
+        "src/roteiro-da-campanha.ts",
+        "vite.sertao.config.mts",
+        "tools/sertao/navegador.mjs",
+        "tools/sertao/foto.mjs",
+        "tools/sertao/paisagens.mjs",
+        "tools/sertao/espera.mjs"
+      ],
+      "comando": [
+        "node",
+        "tools/trava-de-testes.js",
+        "node",
+        "tools/sertao/paisagens.mjs"
+      ],
+      "testes": [
+        "tests/sertao/K-ARTE-PAISAGEM-DAS-DEZ-FASES.test.ts"
+      ],
+      "provas": [
+        {
+          "id": "paisagens",
+          "tipo": "dados",
+          "arquivo": "docs/propostas/evidencias/paisagens/paisagens.json",
+          "exige": [
+            {
+              "campo": "falhas.length",
+              "igual": 0
+            },
+            {
+              "campo": "arvoreLimpa",
+              "igual": true
+            },
+            {
+              "campo": "fases.length",
+              "igual": 10
+            },
+            {
+              "campo": "fases.0.erros.length",
+              "igual": 0
+            },
+            {
+              "campo": "fases.1.erros.length",
+              "igual": 0
+            },
+            {
+              "campo": "fases.2.erros.length",
+              "igual": 0
+            },
+            {
+              "campo": "fases.3.erros.length",
+              "igual": 0
+            },
+            {
+              "campo": "fases.4.erros.length",
+              "igual": 0
+            },
+            {
+              "campo": "fases.5.erros.length",
+              "igual": 0
+            },
+            {
+              "campo": "fases.6.erros.length",
+              "igual": 0
+            },
+            {
+              "campo": "fases.7.erros.length",
+              "igual": 0
+            },
+            {
+              "campo": "fases.8.erros.length",
+              "igual": 0
+            },
+            {
+              "campo": "fases.9.erros.length",
+              "igual": 0
+            }
+          ]
+        },
+        {
+          "id": "critica",
+          "tipo": "dados",
+          "arquivo": "docs/propostas/evidencias/paisagens/critica.json",
+          "exige": [
+            {
+              "campo": "fases.fase-01-pianco.reconhece.length",
+              "min": 20
+            },
+            {
+              "campo": "fases.fase-02-patos.reconhece.length",
+              "min": 20
+            },
+            {
+              "campo": "fases.fase-03-soledade.reconhece.length",
+              "min": 20
+            },
+            {
+              "campo": "fases.fase-04-boqueirao.reconhece.length",
+              "min": 20
+            },
+            {
+              "campo": "fases.fase-05-campina-grande.reconhece.length",
+              "min": 20
+            },
+            {
+              "campo": "fases.fase-06-areia.reconhece.length",
+              "min": 20
+            },
+            {
+              "campo": "fases.fase-07-itabaiana.reconhece.length",
+              "min": 20
+            },
+            {
+              "campo": "fases.fase-08-santa-rita.reconhece.length",
+              "min": 20
+            },
+            {
+              "campo": "fases.fase-09-joao-pessoa.reconhece.length",
+              "min": 20
+            },
+            {
+              "campo": "fases.fase-10-cabedelo.reconhece.length",
+              "min": 20
+            },
+            {
+              "campo": "fases.fase-01-pianco.defeitoQueImpede",
+              "igual": null
+            },
+            {
+              "campo": "fases.fase-02-patos.defeitoQueImpede",
+              "igual": null
+            },
+            {
+              "campo": "fases.fase-03-soledade.defeitoQueImpede",
+              "igual": null
+            },
+            {
+              "campo": "fases.fase-04-boqueirao.defeitoQueImpede",
+              "igual": null
+            },
+            {
+              "campo": "fases.fase-05-campina-grande.defeitoQueImpede",
+              "igual": null
+            },
+            {
+              "campo": "fases.fase-06-areia.defeitoQueImpede",
+              "igual": null
+            },
+            {
+              "campo": "fases.fase-07-itabaiana.defeitoQueImpede",
+              "igual": null
+            },
+            {
+              "campo": "fases.fase-08-santa-rita.defeitoQueImpede",
+              "igual": null
+            },
+            {
+              "campo": "fases.fase-09-joao-pessoa.defeitoQueImpede",
+              "igual": null
+            },
+            {
+              "campo": "fases.fase-10-cabedelo.defeitoQueImpede",
+              "igual": null
+            }
+          ],
+          "gerada": false
+        },
+        {
+          "id": "fase-01-pianco-abertura",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/paisagens/fase-01-pianco-abertura.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 44
+            },
+            "lado": 0,
+            "semente": 101001,
+            "tick": 3,
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ]
+          }
+        },
+        {
+          "id": "fase-01-pianco-acampamento",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/paisagens/fase-01-pianco-acampamento.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 44
+            },
+            "lado": 0,
+            "semente": 101001,
+            "tick": 3,
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ]
+          }
+        },
+        {
+          "id": "fase-02-patos-abertura",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/paisagens/fase-02-patos-abertura.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 44
+            },
+            "lado": 0,
+            "semente": 101002,
+            "tick": 3,
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ]
+          }
+        },
+        {
+          "id": "fase-02-patos-segundo-vau",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/paisagens/fase-02-patos-segundo-vau.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 44
+            },
+            "lado": 0,
+            "semente": 101002,
+            "tick": 3,
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ]
+          }
+        },
+        {
+          "id": "fase-02-patos-vau",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/paisagens/fase-02-patos-vau.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 44
+            },
+            "lado": 0,
+            "semente": 101002,
+            "tick": 3,
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ]
+          }
+        },
+        {
+          "id": "fase-03-soledade-abertura",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/paisagens/fase-03-soledade-abertura.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 44
+            },
+            "lado": 0,
+            "semente": 101003,
+            "tick": 3,
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ]
+          }
+        },
+        {
+          "id": "fase-03-soledade-atalho",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/paisagens/fase-03-soledade-atalho.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 44
+            },
+            "lado": 0,
+            "semente": 101003,
+            "tick": 3,
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ]
+          }
+        },
+        {
+          "id": "fase-03-soledade-postos",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/paisagens/fase-03-soledade-postos.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 44
+            },
+            "lado": 0,
+            "semente": 101003,
+            "tick": 3,
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ]
+          }
+        },
+        {
+          "id": "fase-04-boqueirao-abertura",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/paisagens/fase-04-boqueirao-abertura.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 44
+            },
+            "lado": 0,
+            "semente": 101004,
+            "tick": 3,
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ]
+          }
+        },
+        {
+          "id": "fase-04-boqueirao-acude",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/paisagens/fase-04-boqueirao-acude.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 44
+            },
+            "lado": 0,
+            "semente": 101004,
+            "tick": 3,
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ]
+          }
+        },
+        {
+          "id": "fase-05-campina-grande-abertura",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/paisagens/fase-05-campina-grande-abertura.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 44
+            },
+            "lado": 0,
+            "semente": 101005,
+            "tick": 3,
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ]
+          }
+        },
+        {
+          "id": "fase-05-campina-grande-feira",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/paisagens/fase-05-campina-grande-feira.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 44
+            },
+            "lado": 0,
+            "semente": 101005,
+            "tick": 3,
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ]
+          }
+        },
+        {
+          "id": "fase-06-areia-abertura",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/paisagens/fase-06-areia-abertura.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 44
+            },
+            "lado": 0,
+            "semente": 101006,
+            "tick": 3,
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ]
+          }
+        },
+        {
+          "id": "fase-06-areia-fundicao",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/paisagens/fase-06-areia-fundicao.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 44
+            },
+            "lado": 0,
+            "semente": 101006,
+            "tick": 3,
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ]
+          }
+        },
+        {
+          "id": "fase-07-itabaiana-abertura",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/paisagens/fase-07-itabaiana-abertura.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 44
+            },
+            "lado": 0,
+            "semente": 101007,
+            "tick": 3,
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ]
+          }
+        },
+        {
+          "id": "fase-07-itabaiana-corredor",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/paisagens/fase-07-itabaiana-corredor.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 44
+            },
+            "lado": 0,
+            "semente": 101007,
+            "tick": 3,
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ]
+          }
+        },
+        {
+          "id": "fase-08-santa-rita-abertura",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/paisagens/fase-08-santa-rita-abertura.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 44
+            },
+            "lado": 0,
+            "semente": 101008,
+            "tick": 3,
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ]
+          }
+        },
+        {
+          "id": "fase-08-santa-rita-canavial",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/paisagens/fase-08-santa-rita-canavial.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 44
+            },
+            "lado": 0,
+            "semente": 101008,
+            "tick": 3,
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ]
+          }
+        },
+        {
+          "id": "fase-09-joao-pessoa-abertura",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/paisagens/fase-09-joao-pessoa-abertura.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 44
+            },
+            "lado": 0,
+            "semente": 101009,
+            "tick": 3,
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ]
+          }
+        },
+        {
+          "id": "fase-09-joao-pessoa-casa-grande",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/paisagens/fase-09-joao-pessoa-casa-grande.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 44
+            },
+            "lado": 0,
+            "semente": 101009,
+            "tick": 3,
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ]
+          }
+        },
+        {
+          "id": "fase-09-joao-pessoa-cidade",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/paisagens/fase-09-joao-pessoa-cidade.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 22
+            },
+            "lado": 0,
+            "semente": 101009,
+            "tick": 3,
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ]
+          }
+        },
+        {
+          "id": "fase-09-joao-pessoa-portao-aberto",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/paisagens/fase-09-joao-pessoa-portao-aberto.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 80
+            },
+            "lado": 0,
+            "semente": 101009,
+            "tick": 520,
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ]
+          }
+        },
+        {
+          "id": "fase-09-joao-pessoa-portao-fechado",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/paisagens/fase-09-joao-pessoa-portao-fechado.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 80
+            },
+            "lado": 0,
+            "semente": 101009,
+            "tick": 3,
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ]
+          }
+        },
+        {
+          "id": "fase-09-joao-pessoa-portao-fechado-de-novo",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/paisagens/fase-09-joao-pessoa-portao-fechado-de-novo.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 80
+            },
+            "lado": 0,
+            "semente": 101009,
+            "tick": 1120,
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ]
+          }
+        },
+        {
+          "id": "fase-10-cabedelo-abertura",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/paisagens/fase-10-cabedelo-abertura.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 44
+            },
+            "lado": 0,
+            "semente": 101010,
+            "tick": 3,
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ]
+          }
+        },
+        {
+          "id": "fase-10-cabedelo-embarque-comeco",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/paisagens/fase-10-cabedelo-embarque-comeco.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 80
+            },
+            "lado": 0,
+            "semente": 101010,
+            "tick": 10,
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ]
+          }
+        },
+        {
+          "id": "fase-10-cabedelo-embarque-fim",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/paisagens/fase-10-cabedelo-embarque-fim.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 80
+            },
+            "lado": 0,
+            "semente": 101010,
+            "tick": 5200,
+            "clima": "seca",
+            "resolucao": [
+              1920,
+              1080
+            ]
+          }
+        },
+        {
+          "id": "fase-10-cabedelo-embarque-metade",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/paisagens/fase-10-cabedelo-embarque-metade.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 80
+            },
+            "lado": 0,
+            "semente": 101010,
+            "tick": 2700,
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ]
+          }
+        },
+        {
+          "id": "fase-10-cabedelo-forte",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/paisagens/fase-10-cabedelo-forte.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 44
+            },
+            "lado": 0,
+            "semente": 101010,
+            "tick": 3,
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "b7-campanha-sem-tela",
+      "entradas": [
+        "src/sim",
+        "data",
+        "tests/K-ENTREGA-CAMPANHA-PELA-INTERFACE.longo.test.ts",
+        "tests/helpers/jogador-da-campanha.ts",
+        "tests/helpers/jogador-da-vila.ts",
+        "tests/helpers/estrategias-da-campanha.ts",
+        "tests/helpers/planos-da-campanha.json"
+      ],
+      "comando": [
+        "node",
+        "tools/trava-de-testes.js",
+        "npx",
+        "vitest",
+        "run",
+        "--config",
+        "vitest.longo.config.mts",
+        "tests/K-ENTREGA-CAMPANHA-PELA-INTERFACE.longo.test.ts"
+      ],
+      "testes": [],
+      "provas": [
+        {
+          "id": "campanha",
+          "tipo": "dados",
+          "arquivo": "test-output/K-ENTREGA-CAMPANHA-SEM-TELA.json",
+          "exige": [
+            {
+              "campo": "fase-01-pianco:vencer.fim",
+              "igual": "vitoria"
+            },
+            {
+              "campo": "fase-02-patos:vencer.fim",
+              "igual": "vitoria"
+            },
+            {
+              "campo": "fase-03-soledade:vencer.fim",
+              "igual": "vitoria"
+            },
+            {
+              "campo": "fase-04-boqueirao:vencer.fim",
+              "igual": "vitoria"
+            },
+            {
+              "campo": "fase-05-campina-grande:vencer.fim",
+              "igual": "vitoria"
+            },
+            {
+              "campo": "fase-06-areia:vencer.fim",
+              "igual": "vitoria"
+            },
+            {
+              "campo": "fase-07-itabaiana:vencer.fim",
+              "igual": "vitoria"
+            },
+            {
+              "campo": "fase-08-santa-rita:vencer.fim",
+              "igual": "vitoria"
+            },
+            {
+              "campo": "fase-09-joao-pessoa:vencer.fim",
+              "igual": "vitoria"
+            },
+            {
+              "campo": "fase-10-cabedelo:vencer.fim",
+              "igual": "vitoria"
+            },
+            {
+              "campo": "fase-01-pianco:perder.fim",
+              "igual": "derrota"
+            },
+            {
+              "campo": "fase-02-patos:perder.fim",
+              "igual": "derrota"
+            },
+            {
+              "campo": "fase-03-soledade:perder.fim",
+              "igual": "derrota"
+            },
+            {
+              "campo": "fase-04-boqueirao:perder.fim",
+              "igual": "derrota"
+            },
+            {
+              "campo": "fase-05-campina-grande:perder.fim",
+              "igual": "derrota"
+            },
+            {
+              "campo": "fase-06-areia:perder.fim",
+              "igual": "derrota"
+            },
+            {
+              "campo": "fase-07-itabaiana:perder.fim",
+              "igual": "derrota"
+            },
+            {
+              "campo": "fase-08-santa-rita:perder.fim",
+              "igual": "derrota"
+            },
+            {
+              "campo": "fase-09-joao-pessoa:perder.fim",
+              "igual": "derrota"
+            },
+            {
+              "campo": "fase-10-cabedelo:perder.fim",
+              "igual": "derrota"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b7-campanha-no-build",
+      "entradas": [
+        "src/sim",
+        "data",
+        "src/three/sertao",
+        "public/sertao-novo",
+        "sertao.html",
+        "src/ui",
+        "src/input",
+        "src/render",
+        "src/campanha.ts",
+        "src/roteiro-da-campanha.ts",
+        "vite.sertao.config.mts",
+        "tools/sertao/navegador.mjs",
+        "tools/sertao/foto.mjs",
+        "tools/sertao/campanha.mjs",
+        "tools/sertao/mao.mjs",
+        "tests/helpers/jogador-da-campanha.ts",
+        "tests/helpers/jogador-da-vila.ts",
+        "tests/helpers/estrategias-da-campanha.ts",
+        "tests/helpers/planos-da-campanha.json"
+      ],
+      "comando": [
+        "node",
+        "tools/trava-de-testes.js",
+        "node",
+        "tools/sertao/campanha.mjs"
+      ],
+      "testes": [],
+      "provas": [
+        {
+          "id": "campanha",
+          "tipo": "dados",
+          "arquivo": "docs/propostas/evidencias/campanha/campanha.json",
+          "exige": [
+            {
+              "campo": "falhas.length",
+              "igual": 0
+            },
+            {
+              "campo": "erros.length",
+              "igual": 0
+            },
+            {
+              "campo": "arvoreLimpa",
+              "igual": true
+            },
+            {
+              "campo": "ensaio",
+              "igual": false
+            },
+            {
+              "campo": "vitorias.length",
+              "igual": 10
+            },
+            {
+              "campo": "derrotas.length",
+              "igual": 10
+            }
+          ]
+        },
+        {
+          "id": "fase-01-pianco-abertura",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/campanha/fase-01-pianco/abertura.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 44
+            },
+            "lado": 0,
+            "semente": 101001,
+            "tick": 0,
+            "clima": "inverno",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "fase": "fase-01-pianco"
+          }
+        },
+        {
+          "id": "fase-01-pianco-meio",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/campanha/fase-01-pianco/meio.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 22
+            },
+            "lado": 0,
+            "semente": 101001,
+            "tick": {
+              "min": 300,
+              "max": 18262
+            },
+            "clima": {
+              "umDe": [
+                "inverno",
+                "transicaoSeca",
+                "seca",
+                "transicaoChuva"
+              ]
+            },
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "fase": "fase-01-pianco"
+          }
+        },
+        {
+          "id": "fase-01-pianco-fecho",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/campanha/fase-01-pianco/fecho.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 22
+            },
+            "lado": 0,
+            "semente": 101001,
+            "tick": {
+              "min": 1,
+              "max": 18262
+            },
+            "clima": {
+              "umDe": [
+                "inverno",
+                "transicaoSeca",
+                "seca",
+                "transicaoChuva"
+              ]
+            },
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "fase": "fase-01-pianco"
+          }
+        },
+        {
+          "id": "fase-01-pianco-derrota",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/campanha/fase-01-pianco/derrota.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 22
+            },
+            "lado": 0,
+            "semente": 101001,
+            "tick": {
+              "min": 1,
+              "max": 6021
+            },
+            "clima": {
+              "umDe": [
+                "inverno",
+                "transicaoSeca",
+                "seca",
+                "transicaoChuva"
+              ]
+            },
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "fase": "fase-01-pianco"
+          }
+        },
+        {
+          "id": "fase-02-patos-abertura",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/campanha/fase-02-patos/abertura.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 44
+            },
+            "lado": 0,
+            "semente": 101002,
+            "tick": 0,
+            "clima": "inverno",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "fase": "fase-02-patos"
+          }
+        },
+        {
+          "id": "fase-02-patos-meio",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/campanha/fase-02-patos/meio.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 22
+            },
+            "lado": 0,
+            "semente": 101002,
+            "tick": {
+              "min": 300,
+              "max": 18333
+            },
+            "clima": {
+              "umDe": [
+                "inverno",
+                "transicaoSeca",
+                "seca",
+                "transicaoChuva"
+              ]
+            },
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "fase": "fase-02-patos"
+          }
+        },
+        {
+          "id": "fase-02-patos-fecho",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/campanha/fase-02-patos/fecho.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 22
+            },
+            "lado": 0,
+            "semente": 101002,
+            "tick": {
+              "min": 1,
+              "max": 18333
+            },
+            "clima": {
+              "umDe": [
+                "inverno",
+                "transicaoSeca",
+                "seca",
+                "transicaoChuva"
+              ]
+            },
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "fase": "fase-02-patos"
+          }
+        },
+        {
+          "id": "fase-02-patos-derrota",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/campanha/fase-02-patos/derrota.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 22
+            },
+            "lado": 0,
+            "semente": 101002,
+            "tick": {
+              "min": 1,
+              "max": 17118
+            },
+            "clima": {
+              "umDe": [
+                "inverno",
+                "transicaoSeca",
+                "seca",
+                "transicaoChuva"
+              ]
+            },
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "fase": "fase-02-patos"
+          }
+        },
+        {
+          "id": "fase-03-soledade-abertura",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/campanha/fase-03-soledade/abertura.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 44
+            },
+            "lado": 0,
+            "semente": 101003,
+            "tick": 0,
+            "clima": "inverno",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "fase": "fase-03-soledade"
+          }
+        },
+        {
+          "id": "fase-03-soledade-meio",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/campanha/fase-03-soledade/meio.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 22
+            },
+            "lado": 0,
+            "semente": 101003,
+            "tick": {
+              "min": 300,
+              "max": 14828
+            },
+            "clima": {
+              "umDe": [
+                "inverno",
+                "transicaoSeca",
+                "seca",
+                "transicaoChuva"
+              ]
+            },
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "fase": "fase-03-soledade"
+          }
+        },
+        {
+          "id": "fase-03-soledade-fecho",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/campanha/fase-03-soledade/fecho.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 22
+            },
+            "lado": 0,
+            "semente": 101003,
+            "tick": {
+              "min": 1,
+              "max": 14828
+            },
+            "clima": {
+              "umDe": [
+                "inverno",
+                "transicaoSeca",
+                "seca",
+                "transicaoChuva"
+              ]
+            },
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "fase": "fase-03-soledade"
+          }
+        },
+        {
+          "id": "fase-03-soledade-derrota",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/campanha/fase-03-soledade/derrota.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 22
+            },
+            "lado": 0,
+            "semente": 101003,
+            "tick": {
+              "min": 1,
+              "max": 17163
+            },
+            "clima": {
+              "umDe": [
+                "inverno",
+                "transicaoSeca",
+                "seca",
+                "transicaoChuva"
+              ]
+            },
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "fase": "fase-03-soledade"
+          }
+        },
+        {
+          "id": "fase-04-boqueirao-abertura",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/campanha/fase-04-boqueirao/abertura.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 44
+            },
+            "lado": 0,
+            "semente": 101004,
+            "tick": 0,
+            "clima": "inverno",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "fase": "fase-04-boqueirao"
+          }
+        },
+        {
+          "id": "fase-04-boqueirao-meio",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/campanha/fase-04-boqueirao/meio.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 22
+            },
+            "lado": 0,
+            "semente": 101004,
+            "tick": {
+              "min": 300,
+              "max": 16773
+            },
+            "clima": {
+              "umDe": [
+                "inverno",
+                "transicaoSeca",
+                "seca",
+                "transicaoChuva"
+              ]
+            },
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "fase": "fase-04-boqueirao"
+          }
+        },
+        {
+          "id": "fase-04-boqueirao-fecho",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/campanha/fase-04-boqueirao/fecho.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 22
+            },
+            "lado": 0,
+            "semente": 101004,
+            "tick": {
+              "min": 1,
+              "max": 16773
+            },
+            "clima": {
+              "umDe": [
+                "inverno",
+                "transicaoSeca",
+                "seca",
+                "transicaoChuva"
+              ]
+            },
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "fase": "fase-04-boqueirao"
+          }
+        },
+        {
+          "id": "fase-04-boqueirao-derrota",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/campanha/fase-04-boqueirao/derrota.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 22
+            },
+            "lado": 0,
+            "semente": 101004,
+            "tick": {
+              "min": 1,
+              "max": 13167
+            },
+            "clima": {
+              "umDe": [
+                "inverno",
+                "transicaoSeca",
+                "seca",
+                "transicaoChuva"
+              ]
+            },
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "fase": "fase-04-boqueirao"
+          }
+        },
+        {
+          "id": "fase-05-campina-grande-abertura",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/campanha/fase-05-campina-grande/abertura.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 44
+            },
+            "lado": 0,
+            "semente": 101005,
+            "tick": 0,
+            "clima": "inverno",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "fase": "fase-05-campina-grande"
+          }
+        },
+        {
+          "id": "fase-05-campina-grande-meio",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/campanha/fase-05-campina-grande/meio.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 22
+            },
+            "lado": 0,
+            "semente": 101005,
+            "tick": {
+              "min": 300,
+              "max": 18000
+            },
+            "clima": {
+              "umDe": [
+                "inverno",
+                "transicaoSeca",
+                "seca",
+                "transicaoChuva"
+              ]
+            },
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "fase": "fase-05-campina-grande"
+          }
+        },
+        {
+          "id": "fase-05-campina-grande-fecho",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/campanha/fase-05-campina-grande/fecho.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 22
+            },
+            "lado": 0,
+            "semente": 101005,
+            "tick": {
+              "min": 1,
+              "max": 18000
+            },
+            "clima": {
+              "umDe": [
+                "inverno",
+                "transicaoSeca",
+                "seca",
+                "transicaoChuva"
+              ]
+            },
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "fase": "fase-05-campina-grande"
+          }
+        },
+        {
+          "id": "fase-05-campina-grande-derrota",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/campanha/fase-05-campina-grande/derrota.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 22
+            },
+            "lado": 0,
+            "semente": 101005,
+            "tick": {
+              "min": 1,
+              "max": 10256
+            },
+            "clima": {
+              "umDe": [
+                "inverno",
+                "transicaoSeca",
+                "seca",
+                "transicaoChuva"
+              ]
+            },
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "fase": "fase-05-campina-grande"
+          }
+        },
+        {
+          "id": "fase-06-areia-abertura",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/campanha/fase-06-areia/abertura.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 44
+            },
+            "lado": 0,
+            "semente": 101006,
+            "tick": 0,
+            "clima": "inverno",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "fase": "fase-06-areia"
+          }
+        },
+        {
+          "id": "fase-06-areia-meio",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/campanha/fase-06-areia/meio.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 22
+            },
+            "lado": 0,
+            "semente": 101006,
+            "tick": {
+              "min": 300,
+              "max": 21510
+            },
+            "clima": {
+              "umDe": [
+                "inverno",
+                "transicaoSeca",
+                "seca",
+                "transicaoChuva"
+              ]
+            },
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "fase": "fase-06-areia"
+          }
+        },
+        {
+          "id": "fase-06-areia-fecho",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/campanha/fase-06-areia/fecho.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 22
+            },
+            "lado": 0,
+            "semente": 101006,
+            "tick": {
+              "min": 1,
+              "max": 21510
+            },
+            "clima": {
+              "umDe": [
+                "inverno",
+                "transicaoSeca",
+                "seca",
+                "transicaoChuva"
+              ]
+            },
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "fase": "fase-06-areia"
+          }
+        },
+        {
+          "id": "fase-06-areia-derrota",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/campanha/fase-06-areia/derrota.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 22
+            },
+            "lado": 0,
+            "semente": 101006,
+            "tick": {
+              "min": 1,
+              "max": 6807
+            },
+            "clima": {
+              "umDe": [
+                "inverno",
+                "transicaoSeca",
+                "seca",
+                "transicaoChuva"
+              ]
+            },
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "fase": "fase-06-areia"
+          }
+        },
+        {
+          "id": "fase-07-itabaiana-abertura",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/campanha/fase-07-itabaiana/abertura.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 44
+            },
+            "lado": 0,
+            "semente": 101007,
+            "tick": 0,
+            "clima": "inverno",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "fase": "fase-07-itabaiana"
+          }
+        },
+        {
+          "id": "fase-07-itabaiana-meio",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/campanha/fase-07-itabaiana/meio.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 22
+            },
+            "lado": 0,
+            "semente": 101007,
+            "tick": {
+              "min": 300,
+              "max": 7240
+            },
+            "clima": {
+              "umDe": [
+                "inverno",
+                "transicaoSeca",
+                "seca",
+                "transicaoChuva"
+              ]
+            },
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "fase": "fase-07-itabaiana"
+          }
+        },
+        {
+          "id": "fase-07-itabaiana-fecho",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/campanha/fase-07-itabaiana/fecho.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 22
+            },
+            "lado": 0,
+            "semente": 101007,
+            "tick": {
+              "min": 1,
+              "max": 7240
+            },
+            "clima": {
+              "umDe": [
+                "inverno",
+                "transicaoSeca",
+                "seca",
+                "transicaoChuva"
+              ]
+            },
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "fase": "fase-07-itabaiana"
+          }
+        },
+        {
+          "id": "fase-07-itabaiana-derrota",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/campanha/fase-07-itabaiana/derrota.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 22
+            },
+            "lado": 0,
+            "semente": 101007,
+            "tick": {
+              "min": 1,
+              "max": 6472
+            },
+            "clima": {
+              "umDe": [
+                "inverno",
+                "transicaoSeca",
+                "seca",
+                "transicaoChuva"
+              ]
+            },
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "fase": "fase-07-itabaiana"
+          }
+        },
+        {
+          "id": "fase-08-santa-rita-abertura",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/campanha/fase-08-santa-rita/abertura.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 44
+            },
+            "lado": 0,
+            "semente": 101008,
+            "tick": 0,
+            "clima": "inverno",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "fase": "fase-08-santa-rita"
+          }
+        },
+        {
+          "id": "fase-08-santa-rita-meio",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/campanha/fase-08-santa-rita/meio.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 22
+            },
+            "lado": 0,
+            "semente": 101008,
+            "tick": {
+              "min": 300,
+              "max": 15717
+            },
+            "clima": {
+              "umDe": [
+                "inverno",
+                "transicaoSeca",
+                "seca",
+                "transicaoChuva"
+              ]
+            },
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "fase": "fase-08-santa-rita"
+          }
+        },
+        {
+          "id": "fase-08-santa-rita-fecho",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/campanha/fase-08-santa-rita/fecho.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 22
+            },
+            "lado": 0,
+            "semente": 101008,
+            "tick": {
+              "min": 1,
+              "max": 15717
+            },
+            "clima": {
+              "umDe": [
+                "inverno",
+                "transicaoSeca",
+                "seca",
+                "transicaoChuva"
+              ]
+            },
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "fase": "fase-08-santa-rita"
+          }
+        },
+        {
+          "id": "fase-08-santa-rita-derrota",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/campanha/fase-08-santa-rita/derrota.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 22
+            },
+            "lado": 0,
+            "semente": 101008,
+            "tick": {
+              "min": 1,
+              "max": 18000
+            },
+            "clima": {
+              "umDe": [
+                "inverno",
+                "transicaoSeca",
+                "seca",
+                "transicaoChuva"
+              ]
+            },
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "fase": "fase-08-santa-rita"
+          }
+        },
+        {
+          "id": "fase-09-joao-pessoa-abertura",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/campanha/fase-09-joao-pessoa/abertura.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 44
+            },
+            "lado": 0,
+            "semente": 101009,
+            "tick": 0,
+            "clima": "inverno",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "fase": "fase-09-joao-pessoa"
+          }
+        },
+        {
+          "id": "fase-09-joao-pessoa-meio",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/campanha/fase-09-joao-pessoa/meio.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 22
+            },
+            "lado": 0,
+            "semente": 101009,
+            "tick": {
+              "min": 300,
+              "max": 10505
+            },
+            "clima": {
+              "umDe": [
+                "inverno",
+                "transicaoSeca",
+                "seca",
+                "transicaoChuva"
+              ]
+            },
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "fase": "fase-09-joao-pessoa"
+          }
+        },
+        {
+          "id": "fase-09-joao-pessoa-fecho",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/campanha/fase-09-joao-pessoa/fecho.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 22
+            },
+            "lado": 0,
+            "semente": 101009,
+            "tick": {
+              "min": 1,
+              "max": 10505
+            },
+            "clima": {
+              "umDe": [
+                "inverno",
+                "transicaoSeca",
+                "seca",
+                "transicaoChuva"
+              ]
+            },
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "fase": "fase-09-joao-pessoa"
+          }
+        },
+        {
+          "id": "fase-09-joao-pessoa-derrota",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/campanha/fase-09-joao-pessoa/derrota.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 22
+            },
+            "lado": 0,
+            "semente": 101009,
+            "tick": {
+              "min": 1,
+              "max": 7202
+            },
+            "clima": {
+              "umDe": [
+                "inverno",
+                "transicaoSeca",
+                "seca",
+                "transicaoChuva"
+              ]
+            },
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "fase": "fase-09-joao-pessoa"
+          }
+        },
+        {
+          "id": "fase-10-cabedelo-abertura",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/campanha/fase-10-cabedelo/abertura.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 44
+            },
+            "lado": 0,
+            "semente": 101010,
+            "tick": 0,
+            "clima": "inverno",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "fase": "fase-10-cabedelo"
+          }
+        },
+        {
+          "id": "fase-10-cabedelo-meio",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/campanha/fase-10-cabedelo/meio.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 22
+            },
+            "lado": 0,
+            "semente": 101010,
+            "tick": {
+              "min": 300,
+              "max": 8381
+            },
+            "clima": {
+              "umDe": [
+                "inverno",
+                "transicaoSeca",
+                "seca",
+                "transicaoChuva"
+              ]
+            },
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "fase": "fase-10-cabedelo"
+          }
+        },
+        {
+          "id": "fase-10-cabedelo-fecho",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/campanha/fase-10-cabedelo/fecho.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 22
+            },
+            "lado": 0,
+            "semente": 101010,
+            "tick": {
+              "min": 1,
+              "max": 8381
+            },
+            "clima": {
+              "umDe": [
+                "inverno",
+                "transicaoSeca",
+                "seca",
+                "transicaoChuva"
+              ]
+            },
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "fase": "fase-10-cabedelo"
+          }
+        },
+        {
+          "id": "fase-10-cabedelo-derrota",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/campanha/fase-10-cabedelo/derrota.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 22
+            },
+            "lado": 0,
+            "semente": 101010,
+            "tick": {
+              "min": 1,
+              "max": 11442
+            },
+            "clima": {
+              "umDe": [
+                "inverno",
+                "transicaoSeca",
+                "seca",
+                "transicaoChuva"
+              ]
+            },
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "fase": "fase-10-cabedelo"
+          }
+        },
+        {
+          "id": "desfecho",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/campanha/desfecho/cena.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 44
+            },
+            "lado": 0,
+            "semente": 101001,
+            "tick": {
+              "min": 0,
+              "max": 600
+            },
+            "clima": {
+              "umDe": [
+                "inverno",
+                "transicaoSeca",
+                "seca",
+                "transicaoChuva"
+              ]
+            },
+            "resolucao": [
+              1920,
+              1080
+            ]
+          }
+        }
+      ]
     }
   ]
 }

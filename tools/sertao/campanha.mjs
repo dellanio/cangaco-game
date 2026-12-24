@@ -119,7 +119,7 @@ async function jogar(aba, fase, intencao, { salvarNoMeio = false } = {}) {
   const def = faseDaCampanha(fase.id, dados);
   const teto = (def.objetivos.derrota.find((o) => o.tipo === 'prazo')?.ticks ?? TETO) + 600;
   const ehMilitar = (tipo) => tipo !== undefined && classeDaUnidade(tipo, dados) === 'militar';
-  const mao = criarMao(aba, { dados, caixaDeTipo, posicaoDaUnidade, ehMilitar, trabalha: ZOOM.min });
+  const mao = criarMao(aba, { dados, caixaDeTipo, posicaoDaUnidade, ehMilitar });
   const estrategia = criarEstrategia(fase.id, intencao, dados);
   const r = { fase: fase.id, numero: fase.numero, intencao, capturas: {}, pedidas: [], gestosQueNaoPegaram: [], decisivas: [], salvou: null };
   const inicio = Date.now();
@@ -135,15 +135,19 @@ async function jogar(aba, fase, intencao, { salvarNoMeio = false } = {}) {
   const correr = async () => { await mao.pausar(true); for (let i = 0; i < 4 && await aba.evaluate(() => window.__sertao.laco.velocidade) < 3; i += 1) await aba.keyboard.press('+'); };
   await correr();
   r.obedece = await obedece(aba, mao);
-  // dai em diante toda foto sai no afastamento maximo, com a aproximacao exata que o placar declara
+  // o jogo so corre no afastamento maximo: a foto do fim sai com a aproximacao exata que o placar declara, acabe a partida quando acabar
   await mao.zoom(ZOOM.min);
+  let avisar = 1500;
   let proxima = OLHADA; let meio = false; let salvo = !salvarNoMeio;
   for (;;) {
     let agora = await relogio(aba);
     if (agora.fim !== null) break;
+    if (agora.tick >= avisar) { avisar = agora.tick + 1500; console.log(`     ${fase.id} (${intencao}): passo ${agora.tick}, ${Math.round((Date.now() - inicio) / 1000)} s, ${r.pedidas.length} ordens, ${r.gestosQueNaoPegaram.length} gestos nao pegaram`); }
     if (agora.tick > teto) { r.desistiu = agora.tick; break; }
     if (agora.tick < proxima) {
-      await mao.pausar(false);
+      await mao.zoom(ZOOM.min);
+      // a partida pode acabar entre a olhada e a tecla: ai o P ja nao anda, e nao e gesto perdido
+      try { await mao.pausar(false); } catch (e) { if ((await relogio(aba)).fim !== null) break; throw e; }
       await aba.waitForFunction((t) => { const s = window.__sertao.estado(); return s.tick >= t || s.partida !== undefined; }, proxima, { timeout: 120_000, polling: 50 });
       agora = await relogio(aba);
       if (agora.fim !== null) break;
@@ -162,14 +166,16 @@ async function jogar(aba, fase, intencao, { salvarNoMeio = false } = {}) {
       if (!r.pedidas.includes(c.type)) r.decisivas.push({ tick: s.tick, ordem: c.type });
       r.pedidas.push(c.type);
       try { await mao.executar(s, c); } catch (e) {
-        r.gestosQueNaoPegaram.push({ tick: s.tick, ordem: c.type, porque: String(e.message ?? e).split('\n')[0].slice(0, 160) });
+        const perdido = { tick: s.tick, ordem: c.type, porque: String(e.message ?? e).split('\n')[0].slice(0, 160) };
+        r.gestosQueNaoPegaram.push(perdido);
+        console.log(`     ${fase.id}: nao pegou, passo ${perdido.tick}, ${perdido.ordem}: ${perdido.porque}`);
         await aba.keyboard.press('Escape');
         if ((await relogio(aba)).fim !== null) break;
         await mao.pausar(true);
       }
       if ((await relogio(aba)).fim !== null) break;
     }
-    if (!meio && estrategia.saiu && s.tick > 300) { meio = true; r.decisivas.push({ tick: s.tick, ordem: 'a tropa saiu de casa' }); r.capturas.meio = await capturar(aba, fase.id, 'meio'); }
+    if (!meio && estrategia.saiu && s.tick > 300) { meio = true; await mao.zoom(ZOOM.min); r.decisivas.push({ tick: s.tick, ordem: 'a tropa saiu de casa' }); r.capturas.meio = await capturar(aba, fase.id, 'meio'); }
   }
   const fim = await ler(aba);
   Object.assign(r, { resultado: fim.partida?.fim ?? 'em-curso', tick: fim.tick - (fim.fase?.inicio ?? 0), hash: await aba.evaluate(() => window.__sertao.hash()), marcos: fim.fase?.marcos ?? {}, segundosDeRelogio: Math.round((Date.now() - inicio) / 1000) });

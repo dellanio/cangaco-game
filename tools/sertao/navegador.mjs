@@ -1,5 +1,5 @@
 // Abre uma pagina do jogo, servida do build, num navegador com placa de verdade. Comum as medidas de tela e as pranchas.
-import { existsSync, writeFileSync } from 'node:fs';
+import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
@@ -24,7 +24,13 @@ export const placaCerta = (pedida, lida) => NOME_DA_PLACA[pedida]?.test(lida) ==
  *  comportamento e foto valem; medida de placa nao, porque `placaCerta` recusa. */
 export const NUVEM = process.env.CANGACO_CHROMIUM === undefined ? null : { executablePath: process.env.CANGACO_CHROMIUM, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] };
 
-/** `raiz` e a arvore cujo build se quer servir (outra copia do projeto, para medir o antes). `pontos`: quantos pontos o jogo desenha por ponto da
+/** So o desenho do mundo le a densidade da janela: a moldura e o texto continuam com a da pagina, sem borda engrossada. */
+export const comMenosPontos = (onde, pontos) => onde.addInitScript((n) => {
+  window.__pontosDoRobo = n;
+  Object.defineProperty(window, 'devicePixelRatio', { configurable: true, get: () => window.__pontosDoRobo });
+}, pontos);
+
+/** `raiz` e a arvore cujo build se quer servir (outra copia do projeto, para medir o antes). `pontos`: quantos pontos o MUNDO tem por ponto da
  *  pagina. Menos de 1 so serve a robo em maquina sem placa: a janela, a moldura e os cliques sao os mesmos, e a foto sai inteira (`fotoInteira`). */
 export async function abrirJogo({ pagina = 'sertao.html', placa = 'rtx', largura = 1920, altura = 1080, raiz = RAIZ, semLimite = false, pontos = 1 } = {}) {
   const p = PAGINAS[pagina];
@@ -38,9 +44,10 @@ export async function abrirJogo({ pagina = 'sertao.html', placa = 'rtx', largura
      *  partida. `contexto`: outra aba do mesmo perfil, com os mesmos saves. `relogio`: o instante (ms) em que o relogio da pagina
      *  para depois de abrir; dai em diante so `aba.clock.runFor` anda, e duas abas desenham o mesmo quadro. */
     async abrir(busca, { filme, ate, contexto, relogio } = {}) {
-      const aba = await (contexto ?? navegador).newPage(contexto !== undefined ? {} : { viewport: { width: largura, height: altura }, deviceScaleFactor: pontos, ...(filme === undefined ? {} : { recordVideo: { dir: filme, size: { width: largura, height: altura } } }) });
+      const aba = await (contexto ?? navegador).newPage(contexto !== undefined ? {} : { viewport: { width: largura, height: altura }, deviceScaleFactor: 1, ...(filme === undefined ? {} : { recordVideo: { dir: filme, size: { width: largura, height: altura } } }) });
       aba.on('pageerror', (e) => erros.push(String(e)));
       aba.on('console', (m) => { if (m.type() === 'error') erros.push(m.text()); });
+      if (pontos < 1) await comMenosPontos(aba, pontos);
       if (relogio !== undefined) await aba.clock.install({ time: 0 });
       await aba.goto(`http://localhost:${p.porta}/${pagina}${busca}`, { timeout: 60_000 });
       if (ate === undefined) await aba.waitForFunction(() => window.__cangaco?.pronto === true, null, { timeout: 90_000 });
@@ -58,32 +65,19 @@ export const lerPlaca = (aba) => aba.evaluate(() => {
   return e ? String(g.getParameter(e.UNMASKED_RENDERER_WEBGL)) : 'desconhecida';
 });
 
-/** Uma sessao por aba, aberta ate o fim: fechada, o navegador esquece a densidade pedida, e o robo passaria a jogar com o desenho inteiro. */
-const sessoes = new WeakMap();
-
-/** A foto com um ponto por ponto da pagina, mesmo quando o robo joga com menos: sobe a densidade, espera o quadro, fotografa e devolve. */
+/** A foto com um ponto por ponto da pagina, mesmo quando o robo joga com menos: sobe a densidade do mundo, espera o quadro, fotografa e devolve. */
 export async function fotoInteira(aba, opcoesDaFoto) {
-  const pontos = await aba.evaluate(() => window.devicePixelRatio);
-  if (pontos >= 1) return aba.screenshot(opcoesDaFoto);
-  const { width, height } = aba.viewportSize();
-  if (!sessoes.has(aba)) sessoes.set(aba, await aba.context().newCDPSession(aba));
-  const cdp = sessoes.get(aba);
-  const usar = async (deviceScaleFactor) => {
-    await cdp.send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor, mobile: false });
-    // a densidade do desenho se le de novo junto com o perfil; so enfeite, nada da partida
-    await aba.evaluate(async () => {
-      window.__sertao?.palco.usarPerfil('automatico');
-      for (let i = 0; i < 2; i += 1) await new Promise((r) => { window.requestAnimationFrame(r); });
-    });
-  };
-  try {
-    await usar(1);
-    const { data } = await cdp.send('Page.captureScreenshot', { format: 'jpeg', quality: opcoesDaFoto.quality ?? 84 });
-    const foto = Buffer.from(data, 'base64');
-    if (opcoesDaFoto.path !== undefined) writeFileSync(opcoesDaFoto.path, foto);
-    // largura e altura do JPEG (marca SOF): miniatura nao passa por foto
-    const sof = foto.findIndex((b, i) => b === 0xff && [0xc0, 0xc2].includes(foto[i + 1]));
-    if (foto.readUInt16BE(sof + 5) !== height || foto.readUInt16BE(sof + 7) !== width) throw new Error(`foto: saiu ${foto.readUInt16BE(sof + 7)} x ${foto.readUInt16BE(sof + 5)}, e a pagina tem ${width} x ${height}`);
-    return foto;
-  } finally { await usar(pontos); }
+  const usar = (quantos) => aba.evaluate(async (n) => {
+    if (window.__pontosDoRobo === undefined || window.__sertao === undefined) return null;
+    const antes = window.__pontosDoRobo;
+    window.__pontosDoRobo = n;
+    // a densidade se le de novo junto com o perfil; so enfeite, nada da partida
+    window.__sertao.palco.usarPerfil('automatico');
+    // o quadro so acabou quando um ponto dele se deixa ler: sem isso, o desenho inteiro ficava na fila e o proximo clique esperava por ele
+    const g = window.__sertao.palco.desenhista.getContext();
+    for (let i = 0; i < 2; i += 1) { await new Promise((r) => { window.requestAnimationFrame(r); }); g.readPixels(0, 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, new Uint8Array(4)); }
+    return antes;
+  }, quantos);
+  const antes = await usar(1);
+  try { return await aba.screenshot(opcoesDaFoto); } finally { if (antes !== null) await usar(antes); }
 }

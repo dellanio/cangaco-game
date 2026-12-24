@@ -12,8 +12,7 @@ const ACHATA = 0.79;
 const PASSOS = [[0, -1], [1, -1], [1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1]];
 
 /** `caixaDeTipo` e `posicaoDaUnidade` sao as mesmas funcoes que a tela usa: a mao precisa saber onde cada coisa esta desenhada. */
-/** `trabalha`: a aproximacao em que a mao joga. Em `ZOOM.min` a roda bate no fim do curso, e a foto tem sempre a mesma aproximacao, exata. */
-export function criarMao(aba, { dados, caixaDeTipo, posicaoDaUnidade, ehMilitar, lado = 0, trabalha = ZOOM.perto }) {
+export function criarMao(aba, { dados, caixaDeTipo, posicaoDaUnidade, ehMilitar, lado = 0 }) {
   const ver = (f, a) => aba.evaluate(f, a);
   const quadro = () => ver(() => new Promise((r) => { window.requestAnimationFrame(() => window.requestAnimationFrame(() => r(true))); }));
   const mundo = dados.terreno.tilePx;
@@ -58,14 +57,17 @@ export function criarMao(aba, { dados, caixaDeTipo, posicaoDaUnidade, ehMilitar,
     for (let i = 0; i < 24; i += 1) {
       const t = await ver(() => { const { palco } = window.__sertao; const r = palco.desenhista.domElement.getBoundingClientRect(); return { px: palco.vista.pxPorCelula, x: r.x + r.width / 2, y: r.y + r.height * 0.4 }; });
       const passo = Math.log(quer / t.px) / Math.log(1.14);
+      // no fim do curso a roda para num numero exato
       if (quer === ZOOM.min ? t.px === ZOOM.min : Math.abs(passo) < 0.6) return;
       await aba.mouse.move(t.x, t.y);
-      await aba.mouse.wheel(0, passo > 0 ? -120 : 120);
+      // os dentes da roda que faltam, de uma vez, como quem gira ate chegar; depois se olha onde parou
+      const dentes = Math.max(1, quer === ZOOM.min ? Math.ceil(Math.abs(passo)) : Math.round(Math.abs(passo)));
+      for (let k = 0; k < dentes; k += 1) await aba.mouse.wheel(0, passo > 0 ? -120 : 120);
       await quadro();
     }
   }
   /** Poe as celulas a vista, sem nada da moldura por cima. Longe demais uma da outra, afasta ate caber. */
-  async function enquadrar(celulas, { perto = trabalha } = {}) {
+  async function enquadrar(celulas, { perto = ZOOM.perto } = {}) {
     const xs = celulas.map((c) => c.gx); const ys = celulas.map((c) => c.gy);
     const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
     const t = await ver(() => { const r = window.__sertao.palco.desenhista.domElement.getBoundingClientRect(); return { w: r.width, h: r.height }; });
@@ -147,7 +149,32 @@ export function criarMao(aba, { dados, caixaDeTipo, posicaoDaUnidade, ehMilitar,
   // ---------------------------------------------------------------- os paineis
   /** Aperta um botao da moldura como o dedo: 150 ms, com o jogo andando. */
   async function apertar(seletor, { shift = false } = {}) {
-    await aba.locator(seletor).first().click({ delay: SEGURAR_MS, modifiers: shift ? ['Shift'] : [], timeout: 8000 });
+    // o painel se redesenha com o jogo andando: o dedo mira um lugar da tela, e nao um no da pagina, que pode ja ser outro no quadro seguinte
+    const onde = () => ver((s) => {
+      const e = document.querySelector(s);
+      if (e === null || !e.checkVisibility({ visibilityProperty: true })) return null;
+      const r = e.getBoundingClientRect(); const x = r.x + r.width / 2; const y = r.y + r.height / 2;
+      const q = document.elementFromPoint(x, y);
+      let lista = e.parentElement;
+      while (lista !== null && !(/(auto|scroll)/.test(window.getComputedStyle(lista).overflowY) && lista.scrollHeight > lista.clientHeight + 1)) lista = lista.parentElement;
+      const l = lista?.getBoundingClientRect();
+      return { x, y, livre: q !== null && e.contains(q), lista: l === undefined ? null : { x: l.x + l.width / 2, y: l.y + l.height / 2 }, por: q === null ? 'nada' : `${q.tagName}#${q.id}` };
+    }, seletor);
+    const ate = Date.now() + 8000;
+    let p = await onde();
+    while (p === null || !p.livre) {
+      if (Date.now() > ate) throw new Error(`mao: ${seletor} ${p === null ? 'nao apareceu' : `esta coberto por ${p.por}`}`);
+      // fora da janela da lista: rola a roda por cima dela, como quem procura
+      if (p !== null && p.lista !== null) { await aba.mouse.move(p.lista.x, p.lista.y); await aba.mouse.wheel(0, p.y > p.lista.y ? 60 : -60); }
+      await quadro();
+      p = await onde();
+    }
+    await aba.mouse.move(p.x, p.y);
+    if (shift) await aba.keyboard.down('Shift');
+    await aba.mouse.down();
+    await aba.waitForTimeout(SEGURAR_MS);
+    await aba.mouse.up();
+    if (shift) await aba.keyboard.up('Shift');
   }
   function lote(p) {
     const c = caixaDeTipo(p.tipo, p.gx, p.gy, dados); const lista = [];

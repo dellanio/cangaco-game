@@ -6,7 +6,7 @@ import path from 'node:path';
 import { montarCenas } from './cenas-da-medida.mjs';
 import { FASE } from './cenarios-sim.mjs';
 import { caderno, doCommit, opcoes } from './foto.mjs';
-import { abrirJogo, lerPlaca, RAIZ } from './navegador.mjs';
+import { abrirJogo, comMenosPontos, lerPlaca, RAIZ } from './navegador.mjs';
 
 const { opcao } = opcoes();
 const pasta = path.resolve(RAIZ, opcao('--saida', 'docs/propostas/evidencias/audio'));
@@ -24,7 +24,7 @@ const vigiar = (contexto) => contexto.addInitScript(() => {
   window.Audio = function Audio(...a) { m.elementos += 1; return new A(...a); };
 });
 const abrir = async (busca) => {
-  const contexto = await jogo.navegador.newContext({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: pontos }); await vigiar(contexto);
+  const contexto = await jogo.navegador.newContext({ viewport: { width: 1920, height: 1080 } }); if (pontos < 1) await comMenosPontos(contexto, pontos); await vigiar(contexto);
   const aba = await jogo.abrir(busca, { contexto });
   await aba.keyboard.press('Escape');
   await aba.mouse.click(900, 40); // o gesto que o navegador pede para soltar o som

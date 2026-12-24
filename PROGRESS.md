@@ -3598,3 +3598,8 @@ com upstream em `origin/3d/claude-igreja`; portão de envio ligado neste reposit
   - **Sobra da suíte inteira na nuvem:** só o aceite 7 dos marcos, por tempo (5,4 s para um limite de 5 s, com quatro processos). Sozinho passa. O limite não mudou.
 - **K-ENTREGA-FALHAS-HERDADAS (a causa de cada uma):** `tools/sertao/herdadas.mjs` roda de novo as 57 falhas da base. O teste da refeição (BUG-Y) mudou de título no próprio commit do conserto; a ferramenta aceita o título novo só porque o git mostra essa troca nesse commit.
   Os roteiros leem saves que a suíte grava em `test-output/`: num clone novo, rode `npm run test` antes.
+- **K-ENTREGA-CAMPANHA-PELA-INTERFACE, 2026-12-24, na nuvem: o que os ensaios ensinaram ao robô.**
+  - **Perder em Soledade** era "atacar logo", que vence uma vez em oito; num ensaio venceu. Agora é ficar parado, que perde sempre. A prova sem tela passa de novo, 21 de 21.
+  - **Botão de painel com o jogo andando:** o clique do Playwright exige o botão parado por dois quadros, e o painel se redesenha a cada um. A mão agora mira um lugar da tela, segura 150 ms e solta (`CLAUDE.md` §8). De 82 gestos perdidos em 108 ordens para 1 em 131.
+  - **`--pontos` (ou `CANGACO_PONTOS`)** agora só muda a densidade do mundo. A moldura e o texto continuam iguais aos de uma tela comum. O jogo corre no afastamento máximo, para a foto do fim ter a aproximação exata que o placar declara.
+  - **Os casos do B7 no placar foram declarados antes da corrida:** passos pela prova sem tela, com 6.000 de folga; lado, semente, fase, aproximação e tamanho, exatos.

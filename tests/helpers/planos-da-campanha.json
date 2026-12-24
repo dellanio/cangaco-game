@@ -56,7 +56,7 @@
       "atacarAte": 7500
     },
     "perder": {
-      "como": "ataque"
+      "como": "parado"
     }
   },
   "fase-04-boqueirao": {

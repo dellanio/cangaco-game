@@ -1560,43 +1560,398 @@
     "fases": [
       {
         "id": "fase-01-pianco",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b7-campanha-no-build",
+            "prova": "fase-01-pianco-abertura",
+            "onde": "a fala de abertura, com o jogo parado no passo zero"
+          },
+          {
+            "caso": "b7-campanha-no-build",
+            "prova": "fase-01-pianco-meio",
+            "onde": "a partida depois de a tropa sair"
+          },
+          {
+            "caso": "b7-campanha-no-build",
+            "prova": "fase-01-pianco-fecho",
+            "onde": "a vitória com a fala do fecho"
+          },
+          {
+            "caso": "b7-campanha-no-build",
+            "prova": "fase-01-pianco-derrota",
+            "onde": "a derrota com o motivo escrito"
+          },
+          {
+            "caso": "b7-paisagens-no-build",
+            "prova": "fase-01-pianco-abertura",
+            "onde": "o lugar abertura, a vista inteira"
+          },
+          {
+            "caso": "b7-paisagens-no-build",
+            "prova": "fase-01-pianco-acampamento",
+            "onde": "o lugar acampamento, a vista inteira"
+          }
+        ]
       },
       {
         "id": "fase-02-patos",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b7-campanha-no-build",
+            "prova": "fase-02-patos-abertura",
+            "onde": "a fala de abertura, com o jogo parado no passo zero"
+          },
+          {
+            "caso": "b7-campanha-no-build",
+            "prova": "fase-02-patos-meio",
+            "onde": "a partida depois de a tropa sair"
+          },
+          {
+            "caso": "b7-campanha-no-build",
+            "prova": "fase-02-patos-fecho",
+            "onde": "a vitória com a fala do fecho"
+          },
+          {
+            "caso": "b7-campanha-no-build",
+            "prova": "fase-02-patos-derrota",
+            "onde": "a derrota com o motivo escrito"
+          },
+          {
+            "caso": "b7-paisagens-no-build",
+            "prova": "fase-02-patos-abertura",
+            "onde": "o lugar abertura, a vista inteira"
+          },
+          {
+            "caso": "b7-paisagens-no-build",
+            "prova": "fase-02-patos-segundo-vau",
+            "onde": "o lugar segundo-vau, a vista inteira"
+          },
+          {
+            "caso": "b7-paisagens-no-build",
+            "prova": "fase-02-patos-vau",
+            "onde": "o lugar vau, a vista inteira"
+          }
+        ]
       },
       {
         "id": "fase-03-soledade",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b7-campanha-no-build",
+            "prova": "fase-03-soledade-abertura",
+            "onde": "a fala de abertura, com o jogo parado no passo zero"
+          },
+          {
+            "caso": "b7-campanha-no-build",
+            "prova": "fase-03-soledade-meio",
+            "onde": "a partida depois de a tropa sair"
+          },
+          {
+            "caso": "b7-campanha-no-build",
+            "prova": "fase-03-soledade-fecho",
+            "onde": "a vitória com a fala do fecho"
+          },
+          {
+            "caso": "b7-campanha-no-build",
+            "prova": "fase-03-soledade-derrota",
+            "onde": "a derrota com o motivo escrito"
+          },
+          {
+            "caso": "b7-paisagens-no-build",
+            "prova": "fase-03-soledade-abertura",
+            "onde": "o lugar abertura, a vista inteira"
+          },
+          {
+            "caso": "b7-paisagens-no-build",
+            "prova": "fase-03-soledade-atalho",
+            "onde": "o lugar atalho, a vista inteira"
+          },
+          {
+            "caso": "b7-paisagens-no-build",
+            "prova": "fase-03-soledade-postos",
+            "onde": "o lugar postos, a vista inteira"
+          }
+        ]
       },
       {
         "id": "fase-04-boqueirao",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b7-campanha-no-build",
+            "prova": "fase-04-boqueirao-abertura",
+            "onde": "a fala de abertura, com o jogo parado no passo zero"
+          },
+          {
+            "caso": "b7-campanha-no-build",
+            "prova": "fase-04-boqueirao-meio",
+            "onde": "a partida depois de a tropa sair"
+          },
+          {
+            "caso": "b7-campanha-no-build",
+            "prova": "fase-04-boqueirao-fecho",
+            "onde": "a vitória com a fala do fecho"
+          },
+          {
+            "caso": "b7-campanha-no-build",
+            "prova": "fase-04-boqueirao-derrota",
+            "onde": "a derrota com o motivo escrito"
+          },
+          {
+            "caso": "b7-paisagens-no-build",
+            "prova": "fase-04-boqueirao-abertura",
+            "onde": "o lugar abertura, a vista inteira"
+          },
+          {
+            "caso": "b7-paisagens-no-build",
+            "prova": "fase-04-boqueirao-acude",
+            "onde": "o lugar acude, a vista inteira"
+          }
+        ]
       },
       {
         "id": "fase-05-campina-grande",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b7-campanha-no-build",
+            "prova": "fase-05-campina-grande-abertura",
+            "onde": "a fala de abertura, com o jogo parado no passo zero"
+          },
+          {
+            "caso": "b7-campanha-no-build",
+            "prova": "fase-05-campina-grande-meio",
+            "onde": "a partida depois de a tropa sair"
+          },
+          {
+            "caso": "b7-campanha-no-build",
+            "prova": "fase-05-campina-grande-fecho",
+            "onde": "a vitória com a fala do fecho"
+          },
+          {
+            "caso": "b7-campanha-no-build",
+            "prova": "fase-05-campina-grande-derrota",
+            "onde": "a derrota com o motivo escrito"
+          },
+          {
+            "caso": "b7-paisagens-no-build",
+            "prova": "fase-05-campina-grande-abertura",
+            "onde": "o lugar abertura, a vista inteira"
+          },
+          {
+            "caso": "b7-paisagens-no-build",
+            "prova": "fase-05-campina-grande-feira",
+            "onde": "o lugar feira, a vista inteira"
+          }
+        ]
       },
       {
         "id": "fase-06-areia",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b7-campanha-no-build",
+            "prova": "fase-06-areia-abertura",
+            "onde": "a fala de abertura, com o jogo parado no passo zero"
+          },
+          {
+            "caso": "b7-campanha-no-build",
+            "prova": "fase-06-areia-meio",
+            "onde": "a partida depois de a tropa sair"
+          },
+          {
+            "caso": "b7-campanha-no-build",
+            "prova": "fase-06-areia-fecho",
+            "onde": "a vitória com a fala do fecho"
+          },
+          {
+            "caso": "b7-campanha-no-build",
+            "prova": "fase-06-areia-derrota",
+            "onde": "a derrota com o motivo escrito"
+          },
+          {
+            "caso": "b7-paisagens-no-build",
+            "prova": "fase-06-areia-abertura",
+            "onde": "o lugar abertura, a vista inteira"
+          },
+          {
+            "caso": "b7-paisagens-no-build",
+            "prova": "fase-06-areia-fundicao",
+            "onde": "o lugar fundicao, a vista inteira"
+          }
+        ]
       },
       {
         "id": "fase-07-itabaiana",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b7-campanha-no-build",
+            "prova": "fase-07-itabaiana-abertura",
+            "onde": "a fala de abertura, com o jogo parado no passo zero"
+          },
+          {
+            "caso": "b7-campanha-no-build",
+            "prova": "fase-07-itabaiana-meio",
+            "onde": "a partida depois de a tropa sair"
+          },
+          {
+            "caso": "b7-campanha-no-build",
+            "prova": "fase-07-itabaiana-fecho",
+            "onde": "a vitória com a fala do fecho"
+          },
+          {
+            "caso": "b7-campanha-no-build",
+            "prova": "fase-07-itabaiana-derrota",
+            "onde": "a derrota com o motivo escrito"
+          },
+          {
+            "caso": "b7-paisagens-no-build",
+            "prova": "fase-07-itabaiana-abertura",
+            "onde": "o lugar abertura, a vista inteira"
+          },
+          {
+            "caso": "b7-paisagens-no-build",
+            "prova": "fase-07-itabaiana-corredor",
+            "onde": "o lugar corredor, a vista inteira"
+          }
+        ]
       },
       {
         "id": "fase-08-santa-rita",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b7-campanha-no-build",
+            "prova": "fase-08-santa-rita-abertura",
+            "onde": "a fala de abertura, com o jogo parado no passo zero"
+          },
+          {
+            "caso": "b7-campanha-no-build",
+            "prova": "fase-08-santa-rita-meio",
+            "onde": "a partida depois de a tropa sair"
+          },
+          {
+            "caso": "b7-campanha-no-build",
+            "prova": "fase-08-santa-rita-fecho",
+            "onde": "a vitória com a fala do fecho"
+          },
+          {
+            "caso": "b7-campanha-no-build",
+            "prova": "fase-08-santa-rita-derrota",
+            "onde": "a derrota com o motivo escrito"
+          },
+          {
+            "caso": "b7-paisagens-no-build",
+            "prova": "fase-08-santa-rita-abertura",
+            "onde": "o lugar abertura, a vista inteira"
+          },
+          {
+            "caso": "b7-paisagens-no-build",
+            "prova": "fase-08-santa-rita-canavial",
+            "onde": "o lugar canavial, a vista inteira"
+          }
+        ]
       },
       {
         "id": "fase-09-joao-pessoa",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b7-campanha-no-build",
+            "prova": "fase-09-joao-pessoa-abertura",
+            "onde": "a fala de abertura, com o jogo parado no passo zero"
+          },
+          {
+            "caso": "b7-campanha-no-build",
+            "prova": "fase-09-joao-pessoa-meio",
+            "onde": "a partida depois de a tropa sair"
+          },
+          {
+            "caso": "b7-campanha-no-build",
+            "prova": "fase-09-joao-pessoa-fecho",
+            "onde": "a vitória com a fala do fecho"
+          },
+          {
+            "caso": "b7-campanha-no-build",
+            "prova": "fase-09-joao-pessoa-derrota",
+            "onde": "a derrota com o motivo escrito"
+          },
+          {
+            "caso": "b7-paisagens-no-build",
+            "prova": "fase-09-joao-pessoa-abertura",
+            "onde": "o lugar abertura, a vista inteira"
+          },
+          {
+            "caso": "b7-paisagens-no-build",
+            "prova": "fase-09-joao-pessoa-casa-grande",
+            "onde": "o lugar casa-grande, a vista inteira"
+          },
+          {
+            "caso": "b7-paisagens-no-build",
+            "prova": "fase-09-joao-pessoa-cidade",
+            "onde": "o lugar cidade, a vista inteira"
+          },
+          {
+            "caso": "b7-paisagens-no-build",
+            "prova": "fase-09-joao-pessoa-portao-aberto",
+            "onde": "o lugar portao-aberto, a vista inteira"
+          },
+          {
+            "caso": "b7-paisagens-no-build",
+            "prova": "fase-09-joao-pessoa-portao-fechado",
+            "onde": "o lugar portao-fechado, a vista inteira"
+          },
+          {
+            "caso": "b7-paisagens-no-build",
+            "prova": "fase-09-joao-pessoa-portao-fechado-de-novo",
+            "onde": "o lugar portao-fechado-de-novo, a vista inteira"
+          }
+        ]
       },
       {
         "id": "fase-10-cabedelo",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b7-campanha-no-build",
+            "prova": "fase-10-cabedelo-abertura",
+            "onde": "a fala de abertura, com o jogo parado no passo zero"
+          },
+          {
+            "caso": "b7-campanha-no-build",
+            "prova": "fase-10-cabedelo-meio",
+            "onde": "a partida depois de a tropa sair"
+          },
+          {
+            "caso": "b7-campanha-no-build",
+            "prova": "fase-10-cabedelo-fecho",
+            "onde": "a vitória com a fala do fecho"
+          },
+          {
+            "caso": "b7-campanha-no-build",
+            "prova": "fase-10-cabedelo-derrota",
+            "onde": "a derrota com o motivo escrito"
+          },
+          {
+            "caso": "b7-paisagens-no-build",
+            "prova": "fase-10-cabedelo-abertura",
+            "onde": "o lugar abertura, a vista inteira"
+          },
+          {
+            "caso": "b7-paisagens-no-build",
+            "prova": "fase-10-cabedelo-embarque-comeco",
+            "onde": "o lugar embarque-comeco, a vista inteira"
+          },
+          {
+            "caso": "b7-paisagens-no-build",
+            "prova": "fase-10-cabedelo-embarque-fim",
+            "onde": "o lugar embarque-fim, a vista inteira"
+          },
+          {
+            "caso": "b7-paisagens-no-build",
+            "prova": "fase-10-cabedelo-embarque-metade",
+            "onde": "o lugar embarque-metade, a vista inteira"
+          },
+          {
+            "caso": "b7-paisagens-no-build",
+            "prova": "fase-10-cabedelo-forte",
+            "onde": "o lugar forte, a vista inteira"
+          }
+        ]
       }
     ],
     "aceites": [
@@ -2039,23 +2394,192 @@
       },
       {
         "id": "b7-alvos-da-campanha",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b7-alvos-sem-tela",
+            "prova": "alvos"
+          }
+        ]
       },
       {
         "id": "b7-campanha-pela-interface",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b7-campanha-no-build",
+            "prova": "campanha"
+          },
+          {
+            "caso": "b7-campanha-no-build",
+            "prova": "desfecho"
+          },
+          {
+            "caso": "b7-campanha-sem-tela",
+            "prova": "campanha"
+          }
+        ]
       },
       {
         "id": "b7-derrotas-e-reinicio",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b7-campanha-no-build",
+            "prova": "campanha"
+          },
+          {
+            "caso": "b7-campanha-sem-tela",
+            "prova": "campanha"
+          },
+          {
+            "caso": "b7-campanha-no-build",
+            "prova": "fase-01-pianco-derrota"
+          },
+          {
+            "caso": "b7-campanha-no-build",
+            "prova": "fase-02-patos-derrota"
+          },
+          {
+            "caso": "b7-campanha-no-build",
+            "prova": "fase-03-soledade-derrota"
+          },
+          {
+            "caso": "b7-campanha-no-build",
+            "prova": "fase-04-boqueirao-derrota"
+          },
+          {
+            "caso": "b7-campanha-no-build",
+            "prova": "fase-05-campina-grande-derrota"
+          },
+          {
+            "caso": "b7-campanha-no-build",
+            "prova": "fase-06-areia-derrota"
+          },
+          {
+            "caso": "b7-campanha-no-build",
+            "prova": "fase-07-itabaiana-derrota"
+          },
+          {
+            "caso": "b7-campanha-no-build",
+            "prova": "fase-08-santa-rita-derrota"
+          },
+          {
+            "caso": "b7-campanha-no-build",
+            "prova": "fase-09-joao-pessoa-derrota"
+          },
+          {
+            "caso": "b7-campanha-no-build",
+            "prova": "fase-10-cabedelo-derrota"
+          }
+        ]
       },
       {
         "id": "b7-regras-novas",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b7-regras-novas",
+            "prova": "fuga"
+          },
+          {
+            "caso": "b7-regras-novas",
+            "prova": "portao"
+          }
+        ]
       },
       {
         "id": "b7-abertura-fecho-retratos",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b7-roteiro-na-tela",
+            "prova": "roteiro"
+          },
+          {
+            "caso": "b7-paisagens-no-build",
+            "prova": "paisagens"
+          },
+          {
+            "caso": "b7-paisagens-no-build",
+            "prova": "critica"
+          },
+          {
+            "caso": "b7-campanha-no-build",
+            "prova": "fase-01-pianco-abertura"
+          },
+          {
+            "caso": "b7-campanha-no-build",
+            "prova": "fase-01-pianco-fecho"
+          },
+          {
+            "caso": "b7-campanha-no-build",
+            "prova": "fase-02-patos-abertura"
+          },
+          {
+            "caso": "b7-campanha-no-build",
+            "prova": "fase-02-patos-fecho"
+          },
+          {
+            "caso": "b7-campanha-no-build",
+            "prova": "fase-03-soledade-abertura"
+          },
+          {
+            "caso": "b7-campanha-no-build",
+            "prova": "fase-03-soledade-fecho"
+          },
+          {
+            "caso": "b7-campanha-no-build",
+            "prova": "fase-04-boqueirao-abertura"
+          },
+          {
+            "caso": "b7-campanha-no-build",
+            "prova": "fase-04-boqueirao-fecho"
+          },
+          {
+            "caso": "b7-campanha-no-build",
+            "prova": "fase-05-campina-grande-abertura"
+          },
+          {
+            "caso": "b7-campanha-no-build",
+            "prova": "fase-05-campina-grande-fecho"
+          },
+          {
+            "caso": "b7-campanha-no-build",
+            "prova": "fase-06-areia-abertura"
+          },
+          {
+            "caso": "b7-campanha-no-build",
+            "prova": "fase-06-areia-fecho"
+          },
+          {
+            "caso": "b7-campanha-no-build",
+            "prova": "fase-07-itabaiana-abertura"
+          },
+          {
+            "caso": "b7-campanha-no-build",
+            "prova": "fase-07-itabaiana-fecho"
+          },
+          {
+            "caso": "b7-campanha-no-build",
+            "prova": "fase-08-santa-rita-abertura"
+          },
+          {
+            "caso": "b7-campanha-no-build",
+            "prova": "fase-08-santa-rita-fecho"
+          },
+          {
+            "caso": "b7-campanha-no-build",
+            "prova": "fase-09-joao-pessoa-abertura"
+          },
+          {
+            "caso": "b7-campanha-no-build",
+            "prova": "fase-09-joao-pessoa-fecho"
+          },
+          {
+            "caso": "b7-campanha-no-build",
+            "prova": "fase-10-cabedelo-abertura"
+          },
+          {
+            "caso": "b7-campanha-no-build",
+            "prova": "fase-10-cabedelo-fecho"
+          }
+        ]
       },
       {
         "id": "b8-desempenho-rtx-120",
