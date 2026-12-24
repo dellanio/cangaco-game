@@ -1,0 +1,25 @@
+{
+  "camera": {
+    "pxPorCelula": 44,
+    "centro": [
+      62.5,
+      122.5
+    ]
+  },
+  "lado": 0,
+  "semente": 101008,
+  "tick": 3,
+  "hash": "71a920281d569295",
+  "clima": "chuva",
+  "resolucao": [
+    1920,
+    1080
+  ],
+  "perfil": "leve",
+  "placa": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "semModelo": [],
+  "leitura": "cor",
+  "nevoa": false,
+  "sinal": "o canavial cortado, em leira, com a palha no chao e a bananeira na beira",
+  "sha256": "68689013b58d31588d0e0cb2a63d626d609d40560bda35f5d1993d9fcea35a98"
+}

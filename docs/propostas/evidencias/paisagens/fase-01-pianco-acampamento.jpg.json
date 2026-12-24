@@ -1,0 +1,25 @@
+{
+  "camera": {
+    "pxPorCelula": 44,
+    "centro": [
+      80.5,
+      56.5
+    ]
+  },
+  "lado": 0,
+  "semente": 101001,
+  "tick": 3,
+  "hash": "9cc1204a08ff1d1c",
+  "clima": "chuva",
+  "resolucao": [
+    1920,
+    1080
+  ],
+  "perfil": "leve",
+  "placa": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "semModelo": [],
+  "leitura": "cor",
+  "nevoa": false,
+  "sinal": "caatinga aberta em volta do acampamento",
+  "sha256": "4d3d66ebbb48dfc65523bc0acf4ba269599e2130897ce752c4689fba7ddbfc39"
+}

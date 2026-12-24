@@ -1,0 +1,25 @@
+{
+  "camera": {
+    "pxPorCelula": 44,
+    "centro": [
+      110.5,
+      60.5
+    ]
+  },
+  "lado": 0,
+  "semente": 101006,
+  "tick": 3,
+  "hash": "7d505c4639cb2327",
+  "clima": "chuva",
+  "resolucao": [
+    1920,
+    1080
+  ],
+  "perfil": "leve",
+  "placa": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "semModelo": [],
+  "leitura": "cor",
+  "nevoa": false,
+  "sinal": "o verde fechado, bananeira e embauba, a fundicao",
+  "sha256": "25e5909dd0f0cb1111c800756e280a64205826b18ce549fe2c3c3e52d74433d0"
+}

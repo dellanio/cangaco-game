@@ -1,0 +1,248 @@
+{
+  "fase-01-pianco:vencer": {
+    "fim": "vitoria",
+    "tick": 12262,
+    "motivo": null,
+    "ordens": {
+      "PlaceRoad": 6,
+      "MoveUnits": 15,
+      "PlaceBlueprint": 5,
+      "EnqueueTraining": 20,
+      "SetProductionQuota": 1,
+      "TrainSoldier": 16,
+      "AttackUnit": 18,
+      "FeedUnits": 1,
+      "AttackBuilding": 5
+    },
+    "recusas": {},
+    "hash": "49ff746731eb8ece"
+  },
+  "fase-02-patos:vencer": {
+    "fim": "vitoria",
+    "tick": 12333,
+    "motivo": null,
+    "ordens": {
+      "PlaceRoad": 6,
+      "MoveUnits": 15,
+      "PlaceBlueprint": 4,
+      "EnqueueTraining": 21,
+      "SetProductionQuota": 2,
+      "TrainSoldier": 18,
+      "AttackUnit": 31,
+      "FeedUnits": 2,
+      "AttackBuilding": 6
+    },
+    "recusas": {},
+    "hash": "66e8c28f79051469"
+  },
+  "fase-03-soledade:vencer": {
+    "fim": "vitoria",
+    "tick": 8828,
+    "motivo": null,
+    "ordens": {
+      "PlaceRoad": 6,
+      "MoveUnits": 17,
+      "PlaceBlueprint": 4,
+      "EnqueueTraining": 26,
+      "SetProductionQuota": 2,
+      "TrainSoldier": 22,
+      "AttackUnit": 48,
+      "AttackBuilding": 5,
+      "FeedUnits": 1
+    },
+    "recusas": {},
+    "hash": "d2cd969b9a8a181e"
+  },
+  "fase-04-boqueirao:vencer": {
+    "fim": "vitoria",
+    "tick": 10773,
+    "motivo": null,
+    "ordens": {
+      "PlaceRoad": 8,
+      "MoveUnits": 28,
+      "PlaceBlueprint": 4,
+      "EnqueueTraining": 24,
+      "AttackUnit": 18,
+      "SetProductionQuota": 2,
+      "TrainSoldier": 19,
+      "FeedUnits": 2
+    },
+    "recusas": {},
+    "hash": "9fbc837451a3bd69"
+  },
+  "fase-05-campina-grande:vencer": {
+    "fim": "vitoria",
+    "tick": 12000,
+    "motivo": null,
+    "ordens": {
+      "PlaceRoad": 6,
+      "MoveUnits": 13,
+      "PlaceBlueprint": 2,
+      "EnqueueTraining": 2,
+      "AttackUnit": 33,
+      "FeedUnits": 1
+    },
+    "recusas": {},
+    "hash": "3efecc241855f766"
+  },
+  "fase-06-areia:vencer": {
+    "fim": "vitoria",
+    "tick": 15510,
+    "motivo": null,
+    "ordens": {
+      "PlaceRoad": 9,
+      "EnqueueTraining": 38,
+      "MoveUnits": 127,
+      "PlaceBlueprint": 6,
+      "TrainSoldier": 30,
+      "SetProductionQuota": 2,
+      "FeedUnits": 5,
+      "AttackUnit": 54,
+      "AttackBuilding": 2
+    },
+    "recusas": {},
+    "hash": "863bf39e75c8d7b3"
+  },
+  "fase-07-itabaiana:vencer": {
+    "fim": "vitoria",
+    "tick": 1240,
+    "motivo": null,
+    "ordens": {
+      "MoveUnits": 10
+    },
+    "recusas": {},
+    "hash": "697d65212dc2e5d0"
+  },
+  "fase-08-santa-rita:vencer": {
+    "fim": "vitoria",
+    "tick": 9717,
+    "motivo": null,
+    "ordens": {
+      "PlaceRoad": 7,
+      "EnqueueTraining": 33,
+      "MoveUnits": 28,
+      "PlaceBlueprint": 4,
+      "TrainSoldier": 29,
+      "SetProductionQuota": 1,
+      "AttackUnit": 13,
+      "AttackBuilding": 8,
+      "FeedUnits": 2
+    },
+    "recusas": {},
+    "hash": "e5896b8abdd808ff"
+  },
+  "fase-09-joao-pessoa:vencer": {
+    "fim": "vitoria",
+    "tick": 4505,
+    "motivo": null,
+    "ordens": {
+      "MoveUnits": 111,
+      "AttackUnit": 46,
+      "AttackBuilding": 24
+    },
+    "recusas": {},
+    "hash": "48b42404bfab2419"
+  },
+  "fase-10-cabedelo:vencer": {
+    "fim": "vitoria",
+    "tick": 2381,
+    "motivo": null,
+    "ordens": {
+      "MoveUnits": 10,
+      "AttackUnit": 25,
+      "AttackBuilding": 12
+    },
+    "recusas": {},
+    "hash": "73dcb6c395353295"
+  },
+  "fase-01-pianco:perder": {
+    "fim": "derrota",
+    "tick": 21,
+    "motivo": "perder",
+    "ordens": {
+      "DemolishBuilding": 2
+    },
+    "recusas": {},
+    "hash": "7c2a4e9d3aad0ea0"
+  },
+  "fase-02-patos:perder": {
+    "fim": "derrota",
+    "tick": 11118,
+    "motivo": "perder",
+    "ordens": {},
+    "recusas": {},
+    "hash": "2d69edcbbed03670"
+  },
+  "fase-03-soledade:perder": {
+    "fim": "derrota",
+    "tick": 11163,
+    "motivo": "perder",
+    "ordens": {},
+    "recusas": {},
+    "hash": "b6194185f676dac8"
+  },
+  "fase-04-boqueirao:perder": {
+    "fim": "derrota",
+    "tick": 7167,
+    "motivo": "proteger",
+    "ordens": {},
+    "recusas": {},
+    "hash": "bbc7c906035cfcfa"
+  },
+  "fase-05-campina-grande:perder": {
+    "fim": "derrota",
+    "tick": 4256,
+    "motivo": "perder",
+    "ordens": {},
+    "recusas": {},
+    "hash": "98090ed9ff3c2cb6"
+  },
+  "fase-06-areia:perder": {
+    "fim": "derrota",
+    "tick": 807,
+    "motivo": "perder",
+    "ordens": {
+      "MoveUnits": 1,
+      "AttackUnit": 1
+    },
+    "recusas": {},
+    "hash": "006d546cc76ab984"
+  },
+  "fase-07-itabaiana:perder": {
+    "fim": "derrota",
+    "tick": 472,
+    "motivo": "fugir",
+    "ordens": {
+      "MoveUnits": 1
+    },
+    "recusas": {},
+    "hash": "c4c7008a5b9124bb"
+  },
+  "fase-08-santa-rita:perder": {
+    "fim": "derrota",
+    "tick": 12000,
+    "motivo": "prazo",
+    "ordens": {},
+    "recusas": {},
+    "hash": "b3eb5fe64341886c"
+  },
+  "fase-09-joao-pessoa:perder": {
+    "fim": "derrota",
+    "tick": 1202,
+    "motivo": "proteger",
+    "ordens": {
+      "MoveUnits": 1,
+      "AttackBuilding": 10
+    },
+    "recusas": {},
+    "hash": "c97ace9485be0ca0"
+  },
+  "fase-10-cabedelo:perder": {
+    "fim": "derrota",
+    "tick": 5442,
+    "motivo": "perder",
+    "ordens": {},
+    "recusas": {},
+    "hash": "d5407cb45efc4d0f"
+  }
+}

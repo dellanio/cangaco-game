@@ -1,0 +1,25 @@
+{
+  "camera": {
+    "pxPorCelula": 44,
+    "centro": [
+      62.5,
+      62.5
+    ]
+  },
+  "lado": 0,
+  "semente": 101004,
+  "tick": 3,
+  "hash": "6bc9ced468bd2c3c",
+  "clima": "chuva",
+  "resolucao": [
+    1920,
+    1080
+  ],
+  "perfil": "leve",
+  "placa": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "semModelo": [],
+  "leitura": "cor",
+  "nevoa": false,
+  "sinal": "o espelho d agua cheio, a margem molhada e a vila encostada nele",
+  "sha256": "c2d931d17dffbc8d60440e22690fa1f2cfa99d2bd53973d8eb051a32587ba04f"
+}

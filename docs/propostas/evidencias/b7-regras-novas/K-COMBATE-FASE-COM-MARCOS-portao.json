@@ -1,0 +1,14 @@
+{
+  "marcos": [
+    [
+      300,
+      "portao-avisa"
+    ],
+    [
+      500,
+      "portao-abre"
+    ]
+  ],
+  "trancado": 117,
+  "aberto": 10
+}

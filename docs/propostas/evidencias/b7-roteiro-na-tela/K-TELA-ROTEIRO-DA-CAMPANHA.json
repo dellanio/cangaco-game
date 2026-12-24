@@ -1,0 +1,22 @@
+{
+  "aberturaParou": true,
+  "retrato": {
+    "url": "/sertao-novo/retratos-da-campanha/antonio.png",
+    "largura": 384
+  },
+  "andouDepoisDaAbertura": 10,
+  "cliquePorBaixoDaFala": "CANVAS",
+  "relidas": 4,
+  "objetivosFeitos": [
+    "false",
+    "true"
+  ],
+  "motivoDaDerrota": "Derrota em CabedeloO navio partiu com o forte ou o ancoradouro ainda de pé.Voltar a PiancóTentar de novoVoltar ao menu",
+  "desfecho": {
+    "chuva": 1,
+    "predios": 7,
+    "barra": "none",
+    "tick": 20
+  },
+  "ateOFim": true
+}

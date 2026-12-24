@@ -1,7 +1,7 @@
 // K-ENTREGA-PAGINAS-ANTIGAS — os tres builds na mesma origem, e neles o mesmo roteiro que compara as tres paginas no servidor de desenvolvimento
 // (`tools/shots/K-TELA-SERTAO-PAGINA.js`): o mesmo mouse, os mesmos comandos, o mesmo hash a cada passo. E a pagina nova com todos os paineis
 // abertos, sem pedir nada da arte antiga; e com uma peca que nao chega, dizendo qual.
-//   node tools/sertao/paginas.mjs [--saida docs/propostas/evidencias/paginas] [--placa rtx]
+//   node tools/sertao/paginas.mjs [--saida docs/propostas/evidencias/paginas] [--placa rtx] [--so hud]
 // Precisa dos tres builds, npm run build, build:three e build:sertao.
 import { createReadStream, existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
@@ -14,6 +14,8 @@ import { lerPlaca, NUVEM, RAIZ } from './navegador.mjs';
 
 const { opcao } = opcoes();
 const pasta = path.resolve(RAIZ, opcao('--saida', 'docs/propostas/evidencias/paginas'));
+/** `hud`: so a pagina nova, que nao depende das texturas da pagina antiga. */
+const so = opcao('--so', null);
 const PORTA = 5446;
 const BUILDS = ['dist', 'dist-three', 'dist-sertao'];
 const TIPOS = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.mp3': 'audio/mpeg', '.glb': 'model/gltf-binary', '.woff2': 'font/woff2' };
@@ -42,13 +44,15 @@ const abrirAba = async () => {
 };
 try {
   mkdirSync(pasta, { recursive: true });
-  const aba = await abrirAba();
-  await aba.goto(`${base}/`);
-  afirmar(await aba.evaluate(() => document.querySelector('script[src*="sertao"]') === null), 'a pagina padrao nao e a nova');
-  await roteiro({ page: aba, capturar: (nome) => aba.screenshot({ path: path.join(pasta, `sertao-${nome}.jpg`), type: 'jpeg', quality: 84 }), afirmar });
-  placa = await lerPlaca(aba);
-  comparadas = JSON.parse(readFileSync(path.join(RAIZ, 'test-output/K-TELA-SERTAO-PAGINA.json'), 'utf8'));
-  await aba.close();
+  if (so !== 'hud') {
+    const aba = await abrirAba();
+    await aba.goto(`${base}/`);
+    afirmar(await aba.evaluate(() => document.querySelector('script[src*="sertao"]') === null), 'a pagina padrao nao e a nova');
+    await roteiro({ page: aba, capturar: (nome) => aba.screenshot({ path: path.join(pasta, `sertao-${nome}.jpg`), type: 'jpeg', quality: 84 }), afirmar });
+    placa = await lerPlaca(aba);
+    comparadas = JSON.parse(readFileSync(path.join(RAIZ, 'test-output/K-TELA-SERTAO-PAGINA.json'), 'utf8'));
+    await aba.close();
+  }
 
   // todos os paineis da pagina nova, e nenhum pedido ao que e antigo
   const hud = await abrirAba();
@@ -84,5 +88,5 @@ try {
   await quebrada.screenshot({ path: path.join(pasta, 'peca-que-faltou.jpg'), type: 'jpeg', quality: 84 });
   await quebrada.close();
 } finally { await navegador.close(); await new Promise((r) => { servidor.close(r); }); }
-writeFileSync(path.join(pasta, 'paginas.json'), `${JSON.stringify({ ...doCommit(), placa, comparadas, pedidos: pedidas.length, recusa, falhas, erros }, null, 2)}\n`);
+writeFileSync(path.join(pasta, so === 'hud' ? 'hud.json' : 'paginas.json'), `${JSON.stringify({ ...doCommit(), so, placa, comparadas, pedidos: pedidas.length, recusa, falhas, erros }, null, 2)}\n`);
 if (falhas.length > 0) process.exitCode = 1;

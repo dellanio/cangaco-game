@@ -1,0 +1,25 @@
+{
+  "camera": {
+    "pxPorCelula": 44,
+    "centro": [
+      104.5,
+      60.5
+    ]
+  },
+  "lado": 0,
+  "semente": 101007,
+  "tick": 3,
+  "hash": "a5b40bb156b1f4bc",
+  "clima": "chuva",
+  "resolucao": [
+    1920,
+    1080
+  ],
+  "perfil": "leve",
+  "placa": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "semModelo": [],
+  "leitura": "cor",
+  "nevoa": false,
+  "sinal": "a estrada da fuga entre as duas serras",
+  "sha256": "1038abb2da5b70dbd7865d2ecb92b339db804dd3bbf51d233a0a036acd96d0a2"
+}

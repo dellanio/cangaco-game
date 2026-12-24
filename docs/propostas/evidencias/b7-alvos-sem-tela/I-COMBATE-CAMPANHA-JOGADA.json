@@ -1,0 +1,892 @@
+{
+  "feature": "I-COMBATE-CAMPANHA-JOGADA",
+  "falhas": [],
+  "fases": [
+    {
+      "id": "fase-01-pianco",
+      "numero": 1,
+      "modo": "construir",
+      "objetivo": "destruir",
+      "ticksDaCorrida": 18000,
+      "corridas": {
+        "passivo": {
+          "fase": "fase-01-pianco",
+          "jogador": "passivo",
+          "resultado": "em-curso",
+          "tick": 18000,
+          "segundosDeJogo": 1800,
+          "militaresDoJogador": 0,
+          "militaresInimigos": 0,
+          "prediosInimigos": 5,
+          "ondasDisparadas": 3,
+          "ordens": 0,
+          "recusas": {},
+          "motivo": null,
+          "marcos": {
+            "gente-vindo": 2400,
+            "primeira-vencida": 3654,
+            "ultima-vencida": 9324
+          },
+          "segundosDeParede": 5.7
+        },
+        "ataque": {
+          "fase": "fase-01-pianco",
+          "jogador": "ataque",
+          "resultado": "derrota",
+          "tick": 5249,
+          "segundosDeJogo": 525,
+          "militaresDoJogador": 0,
+          "militaresInimigos": 12,
+          "prediosInimigos": 4,
+          "ondasDisparadas": 1,
+          "ordens": 9,
+          "recusas": {},
+          "motivo": "perder",
+          "marcos": {
+            "acampamento-a-vista": 332,
+            "gente-vindo": 2400
+          },
+          "segundosDeParede": 1.3
+        },
+        "reforco": {
+          "fase": "fase-01-pianco",
+          "jogador": "reforco",
+          "resultado": "vitoria",
+          "tick": 1224,
+          "segundosDeJogo": 122,
+          "militaresDoJogador": 12,
+          "militaresInimigos": 0,
+          "prediosInimigos": 0,
+          "ondasDisparadas": 0,
+          "ordens": 9,
+          "recusas": {},
+          "motivo": null,
+          "marcos": {
+            "acampamento-a-vista": 292,
+            "quartel-caiu": 1224
+          },
+          "segundosDeParede": 0.7
+        }
+      },
+      "alvos": [
+        {
+          "alvo": "A",
+          "ok": true,
+          "medida": "passivo: em-curso"
+        },
+        {
+          "alvo": "C",
+          "ok": true,
+          "medida": "passivo: em-curso aos 1800 s"
+        },
+        {
+          "alvo": "D",
+          "ok": true,
+          "medida": "ataque: derrota aos 525 s, sobram 0 x 12"
+        },
+        {
+          "alvo": "E",
+          "ok": true,
+          "medida": "reforco: vitoria aos 122 s, sobram 12 x 0"
+        }
+      ]
+    },
+    {
+      "id": "fase-02-patos",
+      "numero": 2,
+      "modo": "construir",
+      "objetivo": "destruir",
+      "ticksDaCorrida": 16001,
+      "corridas": {
+        "passivo": {
+          "fase": "fase-02-patos",
+          "jogador": "passivo",
+          "resultado": "derrota",
+          "tick": 11118,
+          "segundosDeJogo": 1112,
+          "militaresDoJogador": 0,
+          "militaresInimigos": 16,
+          "prediosInimigos": 5,
+          "ondasDisparadas": 0,
+          "ordens": 0,
+          "recusas": {},
+          "motivo": "perder",
+          "marcos": {
+            "proposta": 2000,
+            "entardece": 10000
+          },
+          "segundosDeParede": 4
+        },
+        "ataque": {
+          "fase": "fase-02-patos",
+          "jogador": "ataque",
+          "resultado": "derrota",
+          "tick": 16000,
+          "segundosDeJogo": 1600,
+          "militaresDoJogador": 0,
+          "militaresInimigos": 15,
+          "prediosInimigos": 5,
+          "ondasDisparadas": 0,
+          "ordens": 11,
+          "recusas": {},
+          "motivo": "prazo",
+          "marcos": {
+            "entreposto-a-vista": 506,
+            "proposta": 2000,
+            "entardece": 10000,
+            "quase-noite": 14000
+          },
+          "segundosDeParede": 3.4
+        },
+        "reforco": {
+          "fase": "fase-02-patos",
+          "jogador": "reforco",
+          "resultado": "vitoria",
+          "tick": 2302,
+          "segundosDeJogo": 230,
+          "militaresDoJogador": 6,
+          "militaresInimigos": 0,
+          "prediosInimigos": 0,
+          "ondasDisparadas": 0,
+          "ordens": 26,
+          "recusas": {},
+          "motivo": null,
+          "marcos": {
+            "entreposto-a-vista": 501,
+            "proposta": 2000,
+            "quartel-caiu": 2258
+          },
+          "segundosDeParede": 1.2
+        }
+      },
+      "alvos": [
+        {
+          "alvo": "A",
+          "ok": true,
+          "medida": "passivo: derrota"
+        },
+        {
+          "alvo": "C",
+          "ok": true,
+          "medida": "passivo: derrota aos 1112 s"
+        },
+        {
+          "alvo": "D",
+          "ok": true,
+          "medida": "ataque: derrota aos 1600 s, sobram 0 x 15"
+        },
+        {
+          "alvo": "E",
+          "ok": true,
+          "medida": "reforco: vitoria aos 230 s, sobram 6 x 0"
+        }
+      ]
+    },
+    {
+      "id": "fase-03-soledade",
+      "numero": 3,
+      "modo": "construir",
+      "objetivo": "destruir",
+      "ticksDaCorrida": 18000,
+      "corridas": {
+        "passivo": {
+          "fase": "fase-03-soledade",
+          "jogador": "passivo",
+          "resultado": "derrota",
+          "tick": 11163,
+          "segundosDeJogo": 1116,
+          "militaresDoJogador": 0,
+          "militaresInimigos": 34,
+          "prediosInimigos": 4,
+          "ondasDisparadas": 1,
+          "ordens": 0,
+          "recusas": {},
+          "motivo": "perder",
+          "marcos": {
+            "poeira-na-serra": 3600
+          },
+          "segundosDeParede": 6.1
+        },
+        "ataque": {
+          "fase": "fase-03-soledade",
+          "jogador": "ataque",
+          "resultado": "derrota",
+          "tick": 1399,
+          "segundosDeJogo": 140,
+          "militaresDoJogador": 0,
+          "militaresInimigos": 5,
+          "prediosInimigos": 4,
+          "ondasDisparadas": 0,
+          "ordens": 50,
+          "recusas": {},
+          "motivo": "perder",
+          "marcos": {
+            "posto-a-vista": 77
+          },
+          "segundosDeParede": 0.8
+        },
+        "reforco": {
+          "fase": "fase-03-soledade",
+          "jogador": "reforco",
+          "resultado": "vitoria",
+          "tick": 1470,
+          "segundosDeJogo": 147,
+          "militaresDoJogador": 21,
+          "militaresInimigos": 0,
+          "prediosInimigos": 0,
+          "ondasDisparadas": 0,
+          "ordens": 37,
+          "recusas": {},
+          "motivo": null,
+          "marcos": {
+            "posto-a-vista": 77,
+            "primeiro-posto": 870
+          },
+          "segundosDeParede": 1.1
+        }
+      },
+      "alvos": [
+        {
+          "alvo": "A",
+          "ok": true,
+          "medida": "passivo: derrota"
+        },
+        {
+          "alvo": "D",
+          "ok": true,
+          "medida": "ataque: derrota aos 140 s, sobram 0 x 5"
+        },
+        {
+          "alvo": "E",
+          "ok": true,
+          "medida": "reforco: vitoria aos 147 s, sobram 21 x 0"
+        }
+      ]
+    },
+    {
+      "id": "fase-04-boqueirao",
+      "numero": 4,
+      "modo": "construir",
+      "objetivo": "sobreviver",
+      "ticksDaCorrida": 18000,
+      "corridas": {
+        "passivo": {
+          "fase": "fase-04-boqueirao",
+          "jogador": "passivo",
+          "resultado": "derrota",
+          "tick": 7167,
+          "segundosDeJogo": 717,
+          "militaresDoJogador": 13,
+          "militaresInimigos": 13,
+          "prediosInimigos": 0,
+          "ondasDisparadas": 4,
+          "ordens": 0,
+          "recusas": {},
+          "motivo": "proteger",
+          "marcos": {
+            "primeira-chega": 1600,
+            "acude-ferido": 6963
+          },
+          "segundosDeParede": 1.9
+        },
+        "ataque": {
+          "fase": "fase-04-boqueirao",
+          "jogador": "ataque",
+          "resultado": "derrota",
+          "tick": 9788,
+          "segundosDeJogo": 979,
+          "militaresDoJogador": 0,
+          "militaresInimigos": 12,
+          "prediosInimigos": 0,
+          "ondasDisparadas": 5,
+          "ordens": 161,
+          "recusas": {},
+          "motivo": "proteger",
+          "marcos": {
+            "primeira-chega": 1600,
+            "metade": 5901,
+            "ultima-chega": 9600,
+            "acude-ferido": 9672
+          },
+          "segundosDeParede": 3.5
+        },
+        "reforco": {
+          "fase": "fase-04-boqueirao",
+          "jogador": "reforco",
+          "resultado": "vitoria",
+          "tick": 10633,
+          "segundosDeJogo": 1063,
+          "militaresDoJogador": 8,
+          "militaresInimigos": 0,
+          "prediosInimigos": 0,
+          "ondasDisparadas": 6,
+          "ordens": 424,
+          "recusas": {},
+          "motivo": null,
+          "marcos": {
+            "primeira-chega": 1600,
+            "metade": 5922,
+            "ultima-chega": 9600
+          },
+          "segundosDeParede": 6
+        }
+      },
+      "alvos": [
+        {
+          "alvo": "C",
+          "ok": true,
+          "medida": "passivo: derrota aos 717 s"
+        },
+        {
+          "alvo": "E",
+          "ok": true,
+          "medida": "reforco: vitoria aos 1063 s, sobram 8 x 0"
+        }
+      ]
+    },
+    {
+      "id": "fase-05-campina-grande",
+      "numero": 5,
+      "modo": "construir",
+      "objetivo": "manter",
+      "ticksDaCorrida": 18000,
+      "corridas": {
+        "passivo": {
+          "fase": "fase-05-campina-grande",
+          "jogador": "passivo",
+          "resultado": "derrota",
+          "tick": 4256,
+          "segundosDeJogo": 426,
+          "militaresDoJogador": 18,
+          "militaresInimigos": 11,
+          "prediosInimigos": 0,
+          "ondasDisparadas": 4,
+          "ordens": 0,
+          "recusas": {},
+          "motivo": "perder",
+          "marcos": {
+            "primeiro-assedio": 1333
+          },
+          "segundosDeParede": 0.9
+        },
+        "ataque": {
+          "fase": "fase-05-campina-grande",
+          "jogador": "ataque",
+          "resultado": "vitoria",
+          "tick": 12000,
+          "segundosDeJogo": 1200,
+          "militaresDoJogador": 5,
+          "militaresInimigos": 0,
+          "prediosInimigos": 0,
+          "ondasDisparadas": 12,
+          "ordens": 199,
+          "recusas": {},
+          "motivo": null,
+          "marcos": {
+            "primeiro-assedio": 1333,
+            "metade": 6000,
+            "falta-pouco": 10000
+          },
+          "segundosDeParede": 3.2
+        },
+        "reforco": {
+          "fase": "fase-05-campina-grande",
+          "jogador": "reforco",
+          "resultado": "vitoria",
+          "tick": 12000,
+          "segundosDeJogo": 1200,
+          "militaresDoJogador": 29,
+          "militaresInimigos": 0,
+          "prediosInimigos": 0,
+          "ondasDisparadas": 12,
+          "ordens": 433,
+          "recusas": {},
+          "motivo": null,
+          "marcos": {
+            "primeiro-assedio": 1333,
+            "metade": 6000,
+            "falta-pouco": 10000
+          },
+          "segundosDeParede": 8
+        }
+      },
+      "alvos": [
+        {
+          "alvo": "C",
+          "ok": true,
+          "medida": "passivo: derrota aos 426 s"
+        },
+        {
+          "alvo": "E",
+          "ok": true,
+          "medida": "reforco: vitoria aos 1200 s, sobram 29 x 0"
+        }
+      ]
+    },
+    {
+      "id": "fase-06-areia",
+      "numero": 6,
+      "modo": "construir",
+      "objetivo": "destruir",
+      "ticksDaCorrida": 18000,
+      "corridas": {
+        "passivo": {
+          "fase": "fase-06-areia",
+          "jogador": "passivo",
+          "resultado": "derrota",
+          "tick": 18000,
+          "segundosDeJogo": 1800,
+          "militaresDoJogador": 0,
+          "militaresInimigos": 8,
+          "prediosInimigos": 6,
+          "ondasDisparadas": 0,
+          "ordens": 0,
+          "recusas": {},
+          "motivo": "perder",
+          "marcos": {
+            "vem-gente": 3200
+          },
+          "segundosDeParede": 14.3
+        },
+        "ataque": {
+          "fase": "fase-06-areia",
+          "jogador": "ataque",
+          "resultado": "derrota",
+          "tick": 807,
+          "segundosDeJogo": 81,
+          "militaresDoJogador": 0,
+          "militaresInimigos": 17,
+          "prediosInimigos": 3,
+          "ondasDisparadas": 0,
+          "ordens": 2,
+          "recusas": {},
+          "motivo": "perder",
+          "marcos": {
+            "fundicao-a-vista": 408
+          },
+          "segundosDeParede": 1
+        },
+        "reforco": {
+          "fase": "fase-06-areia",
+          "jogador": "reforco",
+          "resultado": "vitoria",
+          "tick": 1581,
+          "segundosDeJogo": 158,
+          "militaresDoJogador": 2,
+          "militaresInimigos": 4,
+          "prediosInimigos": 2,
+          "ondasDisparadas": 0,
+          "ordens": 10,
+          "recusas": {},
+          "motivo": null,
+          "marcos": {
+            "fundicao-a-vista": 408
+          },
+          "segundosDeParede": 2.1
+        }
+      },
+      "alvos": [
+        {
+          "alvo": "A",
+          "ok": true,
+          "medida": "passivo: derrota"
+        },
+        {
+          "alvo": "D",
+          "ok": true,
+          "medida": "ataque: derrota aos 81 s, sobram 0 x 17"
+        },
+        {
+          "alvo": "E",
+          "ok": true,
+          "medida": "reforco: vitoria aos 158 s, sobram 2 x 4"
+        }
+      ]
+    },
+    {
+      "id": "fase-07-itabaiana",
+      "numero": 7,
+      "modo": "lutar",
+      "objetivo": "capturar",
+      "ticksDaCorrida": 18000,
+      "corridas": {
+        "passivo": {
+          "fase": "fase-07-itabaiana",
+          "jogador": "passivo",
+          "resultado": "derrota",
+          "tick": 8379,
+          "segundosDeJogo": 838,
+          "militaresDoJogador": 0,
+          "militaresInimigos": 28,
+          "prediosInimigos": 2,
+          "ondasDisparadas": 0,
+          "ordens": 0,
+          "recusas": {},
+          "motivo": "perder",
+          "marcos": {},
+          "segundosDeParede": 3.5
+        },
+        "ataque": {
+          "fase": "fase-07-itabaiana",
+          "jogador": "ataque",
+          "resultado": "vitoria",
+          "tick": 1240,
+          "segundosDeJogo": 124,
+          "militaresDoJogador": 20,
+          "militaresInimigos": 15,
+          "prediosInimigos": 2,
+          "ondasDisparadas": 0,
+          "ordens": 10,
+          "recusas": {},
+          "motivo": null,
+          "marcos": {
+            "rota-cortada": 550,
+            "vicente-se-assusta": 999,
+            "vicente-corre": 1079,
+            "vicente-cercado": 1166
+          },
+          "segundosDeParede": 0.8
+        },
+        "reforco": {
+          "fase": "fase-07-itabaiana",
+          "jogador": "reforco",
+          "resultado": "vitoria",
+          "tick": 1240,
+          "segundosDeJogo": 124,
+          "militaresDoJogador": 43,
+          "militaresInimigos": 11,
+          "prediosInimigos": 2,
+          "ondasDisparadas": 0,
+          "ordens": 16,
+          "recusas": {},
+          "motivo": null,
+          "marcos": {
+            "rota-cortada": 550,
+            "vicente-se-assusta": 999,
+            "vicente-corre": 1079,
+            "vicente-cercado": 1166
+          },
+          "segundosDeParede": 1.7
+        },
+        "frente": {
+          "fase": "fase-07-itabaiana",
+          "jogador": "frente",
+          "resultado": "derrota",
+          "tick": 472,
+          "segundosDeJogo": 47,
+          "militaresDoJogador": 20,
+          "militaresInimigos": 21,
+          "prediosInimigos": 2,
+          "ondasDisparadas": 0,
+          "ordens": 1,
+          "recusas": {},
+          "motivo": "fugir",
+          "marcos": {
+            "vicente-se-assusta": 244,
+            "vicente-corre": 324
+          },
+          "segundosDeParede": 0.4
+        }
+      },
+      "alvos": [
+        {
+          "alvo": "A",
+          "ok": true,
+          "medida": "passivo: derrota"
+        },
+        {
+          "alvo": "B",
+          "ok": true,
+          "medida": "ataque: vitoria aos 124 s"
+        },
+        {
+          "alvo": "F",
+          "ok": true,
+          "medida": "frente: derrota (fugir) aos 47 s"
+        }
+      ]
+    },
+    {
+      "id": "fase-08-santa-rita",
+      "numero": 8,
+      "modo": "construir",
+      "objetivo": "destruir",
+      "ticksDaCorrida": 12001,
+      "corridas": {
+        "passivo": {
+          "fase": "fase-08-santa-rita",
+          "jogador": "passivo",
+          "resultado": "derrota",
+          "tick": 12000,
+          "segundosDeJogo": 1200,
+          "militaresDoJogador": 13,
+          "militaresInimigos": 41,
+          "prediosInimigos": 7,
+          "ondasDisparadas": 0,
+          "ordens": 0,
+          "recusas": {},
+          "motivo": "prazo",
+          "marcos": {
+            "dois-tercos": 8000,
+            "quase-no-fim": 10400
+          },
+          "segundosDeParede": 11
+        },
+        "ataque": {
+          "fase": "fase-08-santa-rita",
+          "jogador": "ataque",
+          "resultado": "derrota",
+          "tick": 12000,
+          "segundosDeJogo": 1200,
+          "militaresDoJogador": 0,
+          "militaresInimigos": 28,
+          "prediosInimigos": 5,
+          "ondasDisparadas": 0,
+          "ordens": 28,
+          "recusas": {},
+          "motivo": "prazo",
+          "marcos": {
+            "primeiro-moinho": 957,
+            "dois-tercos": 8000,
+            "quase-no-fim": 10400
+          },
+          "segundosDeParede": 6.9
+        },
+        "reforco": {
+          "fase": "fase-08-santa-rita",
+          "jogador": "reforco",
+          "resultado": "vitoria",
+          "tick": 3580,
+          "segundosDeJogo": 358,
+          "militaresDoJogador": 16,
+          "militaresInimigos": 0,
+          "prediosInimigos": 0,
+          "ondasDisparadas": 0,
+          "ordens": 60,
+          "recusas": {},
+          "motivo": null,
+          "marcos": {
+            "primeiro-moinho": 1004,
+            "segundo-moinho": 2668
+          },
+          "segundosDeParede": 4.6
+        }
+      },
+      "alvos": [
+        {
+          "alvo": "A",
+          "ok": true,
+          "medida": "passivo: derrota"
+        },
+        {
+          "alvo": "C",
+          "ok": true,
+          "medida": "passivo: derrota aos 1200 s"
+        },
+        {
+          "alvo": "D",
+          "ok": true,
+          "medida": "ataque: derrota aos 1200 s, sobram 0 x 28"
+        },
+        {
+          "alvo": "E",
+          "ok": true,
+          "medida": "reforco: vitoria aos 358 s, sobram 16 x 0"
+        }
+      ]
+    },
+    {
+      "id": "fase-09-joao-pessoa",
+      "numero": 9,
+      "modo": "lutar",
+      "objetivo": "destruir",
+      "ticksDaCorrida": 18000,
+      "corridas": {
+        "passivo": {
+          "fase": "fase-09-joao-pessoa",
+          "jogador": "passivo",
+          "resultado": "derrota",
+          "tick": 6923,
+          "segundosDeJogo": 692,
+          "militaresDoJogador": 0,
+          "militaresInimigos": 29,
+          "prediosInimigos": 6,
+          "ondasDisparadas": 0,
+          "ordens": 0,
+          "recusas": {},
+          "motivo": "perder",
+          "marcos": {
+            "portao-avisa": 300,
+            "portao-abre": 500,
+            "portao-vai-fechar": 900,
+            "portao-fecha": 1100
+          },
+          "segundosDeParede": 4.2
+        },
+        "ataque": {
+          "fase": "fase-09-joao-pessoa",
+          "jogador": "ataque",
+          "resultado": "vitoria",
+          "tick": 4505,
+          "segundosDeJogo": 451,
+          "militaresDoJogador": 25,
+          "militaresInimigos": 0,
+          "prediosInimigos": 2,
+          "ondasDisparadas": 0,
+          "ordens": 181,
+          "recusas": {},
+          "motivo": null,
+          "marcos": {
+            "portao-avisa": 300,
+            "portao-abre": 500,
+            "dentro-dos-muros": 604,
+            "portao-vai-fechar": 900,
+            "portao-fecha": 1100,
+            "primeira-torre": 1912
+          },
+          "segundosDeParede": 3.3
+        },
+        "reforco": {
+          "fase": "fase-09-joao-pessoa",
+          "jogador": "reforco",
+          "resultado": "vitoria",
+          "tick": 3737,
+          "segundosDeJogo": 374,
+          "militaresDoJogador": 64,
+          "militaresInimigos": 0,
+          "prediosInimigos": 2,
+          "ondasDisparadas": 0,
+          "ordens": 181,
+          "recusas": {},
+          "motivo": null,
+          "marcos": {
+            "portao-avisa": 300,
+            "portao-abre": 500,
+            "dentro-dos-muros": 616,
+            "portao-vai-fechar": 900,
+            "portao-fecha": 1369,
+            "primeira-torre": 1680
+          },
+          "segundosDeParede": 7.3
+        },
+        "frente": {
+          "fase": "fase-09-joao-pessoa",
+          "jogador": "frente",
+          "resultado": "vitoria",
+          "tick": 5581,
+          "segundosDeJogo": 558,
+          "militaresDoJogador": 19,
+          "militaresInimigos": 0,
+          "prediosInimigos": 2,
+          "ondasDisparadas": 0,
+          "ordens": 161,
+          "recusas": {},
+          "motivo": null,
+          "marcos": {
+            "portao-avisa": 300,
+            "portao-abre": 500,
+            "dentro-dos-muros": 696,
+            "portao-vai-fechar": 900,
+            "portao-fecha": 1100,
+            "primeira-torre": 3207
+          },
+          "segundosDeParede": 4.8
+        }
+      },
+      "alvos": [
+        {
+          "alvo": "A",
+          "ok": true,
+          "medida": "passivo: derrota"
+        },
+        {
+          "alvo": "B",
+          "ok": true,
+          "medida": "ataque: vitoria aos 451 s"
+        }
+      ]
+    },
+    {
+      "id": "fase-10-cabedelo",
+      "numero": 10,
+      "modo": "lutar",
+      "objetivo": "destruir",
+      "ticksDaCorrida": 10001,
+      "corridas": {
+        "passivo": {
+          "fase": "fase-10-cabedelo",
+          "jogador": "passivo",
+          "resultado": "derrota",
+          "tick": 5442,
+          "segundosDeJogo": 544,
+          "militaresDoJogador": 0,
+          "militaresInimigos": 35,
+          "prediosInimigos": 4,
+          "ondasDisparadas": 0,
+          "ordens": 0,
+          "recusas": {},
+          "motivo": "perder",
+          "marcos": {
+            "embarque-comeca": 133,
+            "embarque-metade": 5000
+          },
+          "segundosDeParede": 4.7
+        },
+        "ataque": {
+          "fase": "fase-10-cabedelo",
+          "jogador": "ataque",
+          "resultado": "vitoria",
+          "tick": 2381,
+          "segundosDeJogo": 238,
+          "militaresDoJogador": 10,
+          "militaresInimigos": 0,
+          "prediosInimigos": 0,
+          "ondasDisparadas": 0,
+          "ordens": 47,
+          "recusas": {},
+          "motivo": null,
+          "marcos": {
+            "embarque-comeca": 133,
+            "forte-a-vista": 334,
+            "quartel-do-forte-caiu": 1285,
+            "ancoradouro-caiu": 2381
+          },
+          "segundosDeParede": 2.7
+        },
+        "reforco": {
+          "fase": "fase-10-cabedelo",
+          "jogador": "reforco",
+          "resultado": "vitoria",
+          "tick": 2396,
+          "segundosDeJogo": 240,
+          "militaresDoJogador": 46,
+          "militaresInimigos": 0,
+          "prediosInimigos": 0,
+          "ondasDisparadas": 0,
+          "ordens": 85,
+          "recusas": {},
+          "motivo": null,
+          "marcos": {
+            "embarque-comeca": 133,
+            "forte-a-vista": 334,
+            "quartel-do-forte-caiu": 1166,
+            "ancoradouro-caiu": 2396
+          },
+          "segundosDeParede": 4.8
+        }
+      },
+      "alvos": [
+        {
+          "alvo": "A",
+          "ok": true,
+          "medida": "passivo: derrota"
+        },
+        {
+          "alvo": "B",
+          "ok": true,
+          "medida": "ataque: vitoria aos 238 s"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "camera": {
+    "pxPorCelula": 44,
+    "centro": [
+      64.5,
+      63.5
+    ]
+  },
+  "lado": 0,
+  "semente": 101005,
+  "tick": 3,
+  "hash": "6a2af91148ec9dc2",
+  "clima": "chuva",
+  "resolucao": [
+    1920,
+    1080
+  ],
+  "perfil": "leve",
+  "placa": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "semModelo": [],
+  "leitura": "cor",
+  "nevoa": false,
+  "sinal": "a feira de chao e os caminhos que chegam",
+  "sha256": "cfd3fe79a3d5ee6b0ad93faca4d6f966c607f69ecffdf9d235a61d7b6d0f8165"
+}

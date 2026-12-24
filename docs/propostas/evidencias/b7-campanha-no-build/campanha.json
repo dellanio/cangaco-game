@@ -1,0 +1,164 @@
+{
+  "commit": "1e4d6df0041cd831624618a489ec1d648f0de1e6",
+  "arvoreLimpa": true,
+  "navegador": "159.0.8154.112",
+  "pontosPorPonto": 0.125,
+  "ensaio": false,
+  "placa": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "portasUsadas": {},
+  "vitorias": [
+    "fase-01-pianco"
+  ],
+  "derrotas": [
+    "fase-01-pianco"
+  ],
+  "falhas": [
+    "vencida a fase undefined, o menu abre ate a NaN (1, 2)",
+    "parou: locator.click: Timeout 15000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#menu-inicial [data-tela=\"campanha\"] [data-acao=\"fase-NaN\"]').first()\u001b[22m\n\n    at clicar (/home/user/cangaco-game/tools/sertao/campanha.mjs:75:63)\n    at comecarPeloMenu (/home/user/cangaco-game/tools/sertao/campanha.mjs:101:9)\n    at /home/user/cangaco-game/tools/sertao/campanha.mjs:321:13"
+  ],
+  "erros": [],
+  "tentativas": [
+    {
+      "fase": "fase-01-pianco",
+      "intencao": "perder",
+      "capturas": {
+        "derrota": "fase-01-pianco/derrota.jpg"
+      },
+      "pedidas": {
+        "DemolishBuilding": 2
+      },
+      "gestosQueNaoPegaram": [],
+      "decisivas": [
+        {
+          "tick": 117,
+          "ordem": "DemolishBuilding"
+        }
+      ],
+      "salvou": null,
+      "abertura": "Dona Esperança\n\nTem gente de lenço azul bebendo na minha cacimba, Severino. E não pediu.",
+      "objetivos": [
+        "Derrube o acampamento do Cabo Branco (caíram 0 de 2 prédios)"
+      ],
+      "obedece": true,
+      "resultado": "derrota",
+      "tick": 186,
+      "hash": "17324787614b5090",
+      "marcos": {},
+      "segundosDeRelogio": 44,
+      "naTela": "DERROTA EM PIANCÓ | A vila caiu: sem Armazém e sem Casa do Coronel, não há quem reerga nada. | Tentar de novo | Voltar ao menu",
+      "ordens": {
+        "MoveUnits": 1,
+        "DemolishBuilding": 2
+      },
+      "recusas": {},
+      "refeita": {
+        "tick": 186,
+        "fim": "derrota",
+        "hash": "17324787614b5090"
+      },
+      "repete": true
+    },
+    {
+      "fase": "fase-01-pianco",
+      "intencao": "vencer",
+      "capturas": {
+        "abertura": "fase-01-pianco/abertura.jpg",
+        "meio": "fase-01-pianco/meio.jpg",
+        "fecho": "fase-01-pianco/fecho.jpg"
+      },
+      "pedidas": {
+        "PlaceRoad": 9,
+        "MoveUnits": 20,
+        "PlaceBlueprint": 7,
+        "EnqueueTraining": 20,
+        "SetProductionQuota": 1,
+        "TrainSoldier": 16,
+        "AttackUnit": 6,
+        "FeedUnits": 1,
+        "AttackBuilding": 7
+      },
+      "gestosQueNaoPegaram": [],
+      "decisivas": [
+        {
+          "tick": 125,
+          "ordem": "PlaceRoad"
+        },
+        {
+          "tick": 125,
+          "ordem": "MoveUnits"
+        },
+        {
+          "tick": 230,
+          "ordem": "PlaceBlueprint"
+        },
+        {
+          "tick": 782,
+          "ordem": "EnqueueTraining"
+        },
+        {
+          "tick": 2292,
+          "ordem": "SetProductionQuota"
+        },
+        {
+          "tick": 3136,
+          "ordem": "TrainSoldier"
+        },
+        {
+          "tick": 3591,
+          "ordem": "AttackUnit"
+        },
+        {
+          "tick": 8172,
+          "ordem": "FeedUnits"
+        },
+        {
+          "tick": 9584,
+          "ordem": "a tropa saiu de casa"
+        },
+        {
+          "tick": 11152,
+          "ordem": "AttackBuilding"
+        }
+      ],
+      "salvou": null,
+      "abertura": "Dona Esperança\n\nTem gente de lenço azul bebendo na minha cacimba, Severino. E não pediu.",
+      "objetivos": [
+        "Derrube o acampamento do Cabo Branco (caíram 0 de 2 prédios)"
+      ],
+      "obedece": true,
+      "resultado": "vitoria",
+      "tick": 13023,
+      "hash": "cea6da8963dc7dc5",
+      "marcos": {
+        "gente-vindo": 2400,
+        "primeira-vencida": 3848,
+        "ultima-vencida": 9358,
+        "acampamento-a-vista": 10944,
+        "quartel-caiu": 12138
+      },
+      "segundosDeRelogio": 1602,
+      "fecho": "Nos bolsos dos mortos, ordens escritas. Vieram de Patos.",
+      "naTela": "VITÓRIA EM PIANCÓ | A fase 1 está vencida, e a próxima já está aberta no menu. | Próxima fase | Voltar ao menu",
+      "ordens": {
+        "MoveUnits": 23,
+        "PlaceRoad": 9,
+        "PlaceBlueprint": 7,
+        "EnqueueTraining": 20,
+        "SetProductionQuota": 2,
+        "TrainSoldier": 16,
+        "AttackUnit": 4,
+        "FeedUnits": 1,
+        "AttackBuilding": 7
+      },
+      "recusas": {
+        "PlaceBlueprint:sobreposicao": 2
+      },
+      "refeita": {
+        "tick": 13023,
+        "fim": "vitoria",
+        "hash": "cea6da8963dc7dc5"
+      },
+      "repete": true
+    }
+  ]
+}

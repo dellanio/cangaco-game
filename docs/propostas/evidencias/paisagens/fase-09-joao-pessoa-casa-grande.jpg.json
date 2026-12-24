@@ -1,0 +1,25 @@
+{
+  "camera": {
+    "pxPorCelula": 44,
+    "centro": [
+      85.5,
+      62.5
+    ]
+  },
+  "lado": 0,
+  "semente": 101009,
+  "tick": 3,
+  "hash": "392178af3d274a17",
+  "clima": "chuva",
+  "resolucao": [
+    1920,
+    1080
+  ],
+  "perfil": "leve",
+  "placa": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "semModelo": [],
+  "leitura": "cor",
+  "nevoa": false,
+  "sinal": "a casa grande com o cordao, no meio do casario",
+  "sha256": "fdf9f29e917240d797803624b1c7591e97a8b707a4fb1332d1367a011e668c0e"
+}

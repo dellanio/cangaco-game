@@ -1,0 +1,24 @@
+{
+  "camera": {
+    "pxPorCelula": 44,
+    "centro": [
+      16.363636363636363,
+      61
+    ]
+  },
+  "lado": 0,
+  "semente": 101007,
+  "tick": 3,
+  "hash": "a5b40bb156b1f4bc",
+  "clima": "chuva",
+  "resolucao": [
+    1920,
+    1080
+  ],
+  "perfil": "leve",
+  "placa": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "semModelo": [],
+  "leitura": "cor",
+  "nevoa": true,
+  "sha256": "7e92bbdaf3d93b6896129e818516d949f6803a29a2686653ce172f7318a6968f"
+}

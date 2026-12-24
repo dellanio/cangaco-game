@@ -37,7 +37,7 @@ const { faseNoTick } = await carregarTs('/src/sim/clima.ts');
 const { carregar } = await carregarTs('/src/sim/save.ts');
 const { step } = await carregarTs('/src/sim/tick.ts');
 const { hashDoEstado } = await carregarTs('/src/sim/hash-do-estado.ts');
-const FASES = rawGameData.fases.map((f) => ({ id: f.id, numero: f.numero })).sort((a, b) => a.numero - b.numero);
+const FASES = rawGameData.fases.map((f) => ({ id: f.id, numero: f.fase })).sort((a, b) => a.numero - b.numero);
 
 const pontos = Number(opcao('--pontos', process.env.CANGACO_PONTOS ?? '1'));
 const jogo = await abrirJogo({ placa: opcao('--placa', 'rtx'), pontos });
