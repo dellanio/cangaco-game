@@ -37,21 +37,21 @@
   },
   "fase-03-soledade:vencer": {
     "fim": "vitoria",
-    "tick": 8828,
+    "tick": 11736,
     "motivo": null,
     "ordens": {
       "PlaceRoad": 6,
-      "MoveUnits": 17,
+      "MoveUnits": 13,
       "PlaceBlueprint": 4,
-      "EnqueueTraining": 26,
+      "EnqueueTraining": 29,
       "SetProductionQuota": 2,
-      "TrainSoldier": 22,
-      "AttackUnit": 48,
-      "AttackBuilding": 5,
-      "FeedUnits": 1
+      "TrainSoldier": 24,
+      "AttackUnit": 52,
+      "FeedUnits": 1,
+      "AttackBuilding": 5
     },
     "recusas": {},
-    "hash": "d2cd969b9a8a181e"
+    "hash": "1681f46fb54bc6c1"
   },
   "fase-04-boqueirao:vencer": {
     "fim": "vitoria",

@@ -33,8 +33,11 @@ for (const id of pedidos) {
   }));
   const pasta = `${EVIDENCIAS}/${id}`;
   mkdirSync(pasta, { recursive: true });
+  // duas provas com o mesmo nome de arquivo (uma foto `abertura.jpg` por fase) cairiam uma por cima da outra: ai vale o nome da prova
+  const nomes = caso.provas.map((p) => path.basename(p.arquivo));
+  const guardada = (p) => { const nome = path.basename(p.arquivo); return nomes.filter((n) => n === nome).length > 1 ? `${p.id}${path.extname(nome)}` : nome; };
   const provas = caso.provas.filter((p) => existsSync(p.arquivo)).map((p) => {
-    const caminho = `${pasta}/${path.basename(p.arquivo)}`;
+    const caminho = `${pasta}/${guardada(p)}`;
     if (path.resolve(caminho) !== path.resolve(p.arquivo)) copyFileSync(p.arquivo, caminho);
     const lateral = `${p.arquivo}.json`;
     return { id: p.id, caminho, sha256: lerProva(caminho).sha256, ...(existsSync(lateral) ? { observado: JSON.parse(readFileSync(lateral, 'utf8')) } : {}) };

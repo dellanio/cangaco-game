@@ -1,0 +1,659 @@
+{
+  "commit": "4535fb65f1b23783d4d0e92482c17ebaf9a24dae",
+  "arvoreLimpa": true,
+  "base": "2af05d4a835d21aefe9ebf6981a6a7fb608c9430",
+  "total": 57,
+  "passaram": 57,
+  "grupos": [
+    {
+      "id": "mundo-deslocado",
+      "suite": "verify",
+      "conserto": "6bd4ab41",
+      "regra": "c1091aac",
+      "causa": "A especie e a seca de cada arvore saiam de um sorteio pela coordenada absoluta do tile. A suite deslocada move o mapa 32 celulas e sorteava outra mata, com outras arvores cortaveis: vila, lenhador, serra e saves de prova mudavam junto. O sorteio passou a contar de uma origem declarada no dado, e o mundo deslocado leva a origem com ele.",
+      "prefixos": [
+        ""
+      ]
+    },
+    {
+      "id": "refeicao-garantida",
+      "suite": "testLongo",
+      "conserto": "1b49c96c",
+      "causa": "O teste comparava as refeicoes com um numero fixo de outra vila. Tres regras novas de proposito mudaram o passo em que a vila fica pronta (488d56e5, b0b63691, e6074638). O teste passou a correr a vila com e sem a garantia e a tirar o minimo dos limiares do dado.",
+      "renomeou": {
+        "de": "zero chegadas com a prateleira vazia, e refeicoes >= a base",
+        "para": "zero chegadas com a prateleira vazia, e ninguem passa fome por isso"
+      },
+      "prefixos": [
+        "tests/BUG-Y-refeicao-garantida.longo.test.ts"
+      ]
+    },
+    {
+      "id": "oferta-demanda-deslocada",
+      "suite": "testLongo",
+      "conserto": "6bd4ab41",
+      "regra": "c1091aac",
+      "causa": "Mesma causa do grupo mundo-deslocado: so falhava na suite longa deslocada, onde a mata sorteada era outra.",
+      "prefixos": [
+        "tests/D-TRANSPORTE-03-T2-oferta-demanda.longo.test.ts"
+      ]
+    },
+    {
+      "id": "volta-da-partida-em-rede",
+      "suite": "shotTodos",
+      "conserto": "e5119d7c",
+      "causa": "Sem placa de video e com a outra partida desenhando ao lado, a pagina recarregada fica pronta entre 23 e 29 s, rente aos 30 s da espera. O servidor manda o retomar em cerca de 1 s. A espera, que so existe para o caso de travar, passou a 90 s; as conferencias sao as mesmas.",
+      "prefixos": [
+        "J-SAVE-VOLTAR-PARA-A-PARTIDA"
+      ]
+    },
+    {
+      "id": "roteiro-que-nao-acompanhou",
+      "suite": "shotTodos",
+      "conserto": "e5119d7c",
+      "causa": "O roteiro lia uma tela que ja tinha mudado de proposito: as cinco causas estao no aceite de K-ENTREGA-ROTEIROS-HERDADOS, no BUILD_PLAN.md. O conserto e so do roteiro; nenhuma conferencia saiu.",
+      "prefixos": [
+        ""
+      ]
+    }
+  ],
+  "linhas": [
+    {
+      "suite": "verify",
+      "nome": "tests/D-SAVE-VILA-PRONTA.test.ts > o save de teste do operador (vila pronta) > o arquivo versionado e o que a montagem gera, e o carregar do jogo o aceita",
+      "grupo": "mundo-deslocado",
+      "conserto": "6bd4ab41",
+      "resultado": "passou",
+      "corrida": [
+        "vitest.config.mts",
+        "vitest.transladado.config.mts"
+      ]
+    },
+    {
+      "suite": "verify",
+      "nome": "tests/D-TELA-05c.test.ts > D-TELA-05c - acao e morte > colheita e construcao reais avancam; direcao vem da tarefa e nao inventa alvo",
+      "grupo": "mundo-deslocado",
+      "conserto": "6bd4ab41",
+      "resultado": "passou",
+      "corrida": [
+        "vitest.config.mts",
+        "vitest.transladado.config.mts"
+      ]
+    },
+    {
+      "suite": "verify",
+      "nome": "tests/D-TELA-LUZ-RELEVO.test.ts > D-TELA-LUZ-RELEVO — a luz do relevo > cada mapa desenha a altura emitida para ele: o sertao e as dez fases, cada uma do seu tamanho",
+      "grupo": "mundo-deslocado",
+      "conserto": "6bd4ab41",
+      "resultado": "passou",
+      "corrida": [
+        "vitest.config.mts",
+        "vitest.transladado.config.mts"
+      ]
+    },
+    {
+      "suite": "verify",
+      "nome": "tests/F-CAL-a-cenario.test.ts > F-CAL-a — a vila da cadeia da comida > a vila inteira sobe por comando: oito completos, sete ocupados, campo arado, zero recusa",
+      "grupo": "mundo-deslocado",
+      "conserto": "6bd4ab41",
+      "resultado": "passou",
+      "corrida": [
+        "vitest.config.mts",
+        "vitest.transladado.config.mts"
+      ]
+    },
+    {
+      "suite": "verify",
+      "nome": "tests/F-CAL-b-calibracao.test.ts > F-CAL-b1 — a calibracao medida na abertura > (b) moinho e padaria ficam abaixo de 10 % dos ticks em esperando_insumo",
+      "grupo": "mundo-deslocado",
+      "conserto": "6bd4ab41",
+      "resultado": "passou",
+      "corrida": [
+        "vitest.config.mts",
+        "vitest.transladado.config.mts"
+      ]
+    },
+    {
+      "suite": "verify",
+      "nome": "tests/F-CAL-b-calibracao.test.ts > F-CAL-b1 — a calibracao medida na abertura > (d) com os civis da abertura mais os que 20 de ouro treinam, ninguem morre de fome em 36 000 ticks",
+      "grupo": "mundo-deslocado",
+      "conserto": "6bd4ab41",
+      "resultado": "passou",
+      "corrida": [
+        "vitest.config.mts",
+        "vitest.transladado.config.mts"
+      ]
+    },
+    {
+      "suite": "verify",
+      "nome": "tests/F-CAL-b-calibracao.test.ts > F-CAL-b1 — a calibracao medida na abertura > a fazenda entregou milho durante a corrida inteira (a medida de (a) e (c) nao e de uma vila parada)",
+      "grupo": "mundo-deslocado",
+      "conserto": "6bd4ab41",
+      "resultado": "passou",
+      "corrida": [
+        "vitest.config.mts",
+        "vitest.transladado.config.mts"
+      ]
+    },
+    {
+      "suite": "verify",
+      "nome": "tests/F-CAL-b-calibracao.test.ts > F-CAL-b1 — a calibracao medida na abertura > a vila sobe sem uma recusa de comando, e o ouro inteiro vira gente",
+      "grupo": "mundo-deslocado",
+      "conserto": "6bd4ab41",
+      "resultado": "passou",
+      "corrida": [
+        "vitest.config.mts",
+        "vitest.transladado.config.mts"
+      ]
+    },
+    {
+      "suite": "verify",
+      "nome": "tests/F-REPL-e-arvore.test.ts > F-REPL-e — a partida que o roteiro carrega > um toco replantado pelo lenhador, gravado no tick do plantio",
+      "grupo": "mundo-deslocado",
+      "conserto": "6bd4ab41",
+      "resultado": "passou",
+      "corrida": [
+        "vitest.config.mts",
+        "vitest.transladado.config.mts"
+      ]
+    },
+    {
+      "suite": "verify",
+      "nome": "tests/F-T4b-lenhador.test.ts > F-T4b — o lenhador da abertura sai, colhe e a tora chega > (a) sai da casa, colhe e volta, e nunca salta mais de um tile por tick",
+      "grupo": "mundo-deslocado",
+      "conserto": "6bd4ab41",
+      "resultado": "passou",
+      "corrida": [
+        "vitest.config.mts",
+        "vitest.transladado.config.mts"
+      ]
+    },
+    {
+      "suite": "verify",
+      "nome": "tests/F-T4b-lenhador.test.ts > F-T4b — o lenhador da abertura sai, colhe e a tora chega > (b) colhe DE FORA da casa, encostado na arvore, de tile que se pisa",
+      "grupo": "mundo-deslocado",
+      "conserto": "6bd4ab41",
+      "resultado": "passou",
+      "corrida": [
+        "vitest.config.mts",
+        "vitest.transladado.config.mts"
+      ]
+    },
+    {
+      "suite": "verify",
+      "nome": "tests/F-T4b-lenhador.test.ts > F-T4b — o lenhador da abertura sai, colhe e a tora chega > (c) a tora sai da casa e a tabua dela chega ao armazem",
+      "grupo": "mundo-deslocado",
+      "conserto": "6bd4ab41",
+      "resultado": "passou",
+      "corrida": [
+        "vitest.config.mts",
+        "vitest.transladado.config.mts"
+      ]
+    },
+    {
+      "suite": "verify",
+      "nome": "tests/F-T4b-lenhador.test.ts > F-T4b — o lenhador da abertura sai, colhe e a tora chega > (d) e a abertura continua exercitando CAMINHADA: a mata nao encosta na casa",
+      "grupo": "mundo-deslocado",
+      "conserto": "6bd4ab41",
+      "resultado": "passou",
+      "corrida": [
+        "vitest.config.mts",
+        "vitest.transladado.config.mts"
+      ]
+    },
+    {
+      "suite": "verify",
+      "nome": "tests/F17-aceite.test.ts > F17 — aceite da Fase A > a vila abre inteira por comando: quatro predios completos, ocupados, ligados, e timber entregue",
+      "grupo": "mundo-deslocado",
+      "conserto": "6bd4ab41",
+      "resultado": "passou",
+      "corrida": [
+        "vitest.config.mts",
+        "vitest.transladado.config.mts"
+      ]
+    },
+    {
+      "suite": "verify",
+      "nome": "tests/I-ARTE-APOIO-GEOLOGICO-SERRA.test.ts > I-ARTE-APOIO-GEOLOGICO-SERRA — raster nativo e preservacao > exige geometria real,solo vizinho correto e todos os assets antes de ativar",
+      "grupo": "mundo-deslocado",
+      "conserto": "6bd4ab41",
+      "resultado": "passou",
+      "corrida": [
+        "vitest.config.mts",
+        "vitest.transladado.config.mts"
+      ]
+    },
+    {
+      "suite": "verify",
+      "nome": "tests/I-ARTE-ARVORE-DERRUBADA-PINTADA.test.ts > I-ARTE-ARVORE-DERRUBADA-PINTADA — quatro estagios registrados > step real produz queda,3/2/1 e esgotamento;grava a partida inicial para o roteiro",
+      "grupo": "mundo-deslocado",
+      "conserto": "6bd4ab41",
+      "resultado": "passou",
+      "corrida": [
+        "vitest.config.mts",
+        "vitest.transladado.config.mts"
+      ]
+    },
+    {
+      "suite": "verify",
+      "nome": "tests/I-ARTE-JUAZEIRO-JUVENIL-PINTADO.test.ts > I-ARTE-JUAZEIRO-JUVENIL-PINTADO — tres desenhos proprios no relogio real > mesmo tile percorre os4estados por step;quantidade e semeadura preservadas",
+      "grupo": "mundo-deslocado",
+      "conserto": "6bd4ab41",
+      "resultado": "passou",
+      "corrida": [
+        "vitest.config.mts",
+        "vitest.transladado.config.mts"
+      ]
+    },
+    {
+      "suite": "verify",
+      "nome": "tests/I-ARTE-SERRA-OESTE-PINTADA.test.ts > I-ARTE-SERRA-OESTE-PINTADA — fases locais e custo deterministico > zero e ausencia retiram somente veios, nao a formacao permanente",
+      "grupo": "mundo-deslocado",
+      "conserto": "6bd4ab41",
+      "resultado": "passou",
+      "corrida": [
+        "vitest.config.mts",
+        "vitest.transladado.config.mts"
+      ]
+    },
+    {
+      "suite": "verify",
+      "nome": "tests/I-ARTE-SERRA-OESTE-PINTADA.test.ts > I-ARTE-SERRA-OESTE-PINTADA — fontes e composicao regional > os39tiles coincidem com o componente real e outros mapas conservam fallback",
+      "grupo": "mundo-deslocado",
+      "conserto": "6bd4ab41",
+      "resultado": "passou",
+      "corrida": [
+        "vitest.config.mts",
+        "vitest.transladado.config.mts"
+      ]
+    },
+    {
+      "suite": "verify",
+      "nome": "tests/I-ARTE-SERRA-OESTE-PINTADA.test.ts > mina adjacente aceita pelo canPlace extrai o veio oeste pelo step e prepara evidencia",
+      "grupo": "mundo-deslocado",
+      "conserto": "6bd4ab41",
+      "resultado": "passou",
+      "corrida": [
+        "vitest.config.mts",
+        "vitest.transladado.config.mts"
+      ]
+    },
+    {
+      "suite": "verify",
+      "nome": "tests/I-ARTE-TOCO-PINTADO.test.ts > I-ARTE-TOCO-PINTADO — toco e retorno da muda > step real esgota e replanta o mesmo exemplar mediante comando de modo",
+      "grupo": "mundo-deslocado",
+      "conserto": "6bd4ab41",
+      "resultado": "passou",
+      "corrida": [
+        "vitest.config.mts",
+        "vitest.transladado.config.mts"
+      ]
+    },
+    {
+      "suite": "verify",
+      "nome": "tests/I-TELA-ENFEITES-EM-SITIOS.test.ts > I-TELA-ENFEITES-EM-SITIOS > poucos sitios, longe um do outro, o arranjo inteiro em chao fora da vila",
+      "grupo": "mundo-deslocado",
+      "conserto": "6bd4ab41",
+      "resultado": "passou",
+      "corrida": [
+        "vitest.config.mts",
+        "vitest.transladado.config.mts"
+      ]
+    },
+    {
+      "suite": "verify",
+      "nome": "tests/MIG-characterization.test.ts > MIG-A: menu seed e dez estados integrais da referencia Phaser",
+      "grupo": "mundo-deslocado",
+      "conserto": "6bd4ab41",
+      "resultado": "passou",
+      "corrida": [
+        "vitest.config.mts",
+        "vitest.transladado.config.mts"
+      ]
+    },
+    {
+      "suite": "verify",
+      "nome": "tests/MIG-contracts.test.ts > MIG-A wood-stone-delivery: marcos MIG-B",
+      "grupo": "mundo-deslocado",
+      "conserto": "6bd4ab41",
+      "resultado": "passou",
+      "corrida": [
+        "vitest.config.mts",
+        "vitest.transladado.config.mts"
+      ]
+    },
+    {
+      "suite": "testLongo",
+      "nome": "tests/BUG-Y-refeicao-garantida.longo.test.ts > BUG-Y aceite 4 — a vila da calibracao, 20 000 ticks > zero chegadas com a prateleira vazia, e refeicoes >= a base",
+      "grupo": "refeicao-garantida",
+      "conserto": "1b49c96c",
+      "resultado": "passou",
+      "corrida": [
+        "vitest.longo.config.mts",
+        "vitest.longo.transladado.config.mts"
+      ]
+    },
+    {
+      "suite": "testLongo",
+      "nome": "tests/D-TRANSPORTE-03-T2-oferta-demanda.longo.test.ts > D-TRANSPORTE-03 T2 — o cenario longo > 2: cenario longo — a vila nao para: toda cadeia produz, e produz mais a cada janela",
+      "grupo": "oferta-demanda-deslocada",
+      "conserto": "6bd4ab41",
+      "resultado": "passou",
+      "corrida": [
+        "vitest.longo.config.mts",
+        "vitest.longo.transladado.config.mts"
+      ]
+    },
+    {
+      "suite": "shotTodos",
+      "nome": "D-TELA-05b",
+      "grupo": "roteiro-que-nao-acompanhou",
+      "conserto": "e5119d7c",
+      "resultado": "passou",
+      "corrida": [
+        "tools/shot.js"
+      ]
+    },
+    {
+      "suite": "shotTodos",
+      "nome": "I-ARTE-AGUA-PINTADA",
+      "grupo": "roteiro-que-nao-acompanhou",
+      "conserto": "e5119d7c",
+      "resultado": "passou",
+      "corrida": [
+        "tools/shot.js"
+      ]
+    },
+    {
+      "suite": "shotTodos",
+      "nome": "I-ARTE-CARGAS-PINTADAS",
+      "grupo": "roteiro-que-nao-acompanhou",
+      "conserto": "e5119d7c",
+      "resultado": "passou",
+      "corrida": [
+        "tools/shot.js"
+      ]
+    },
+    {
+      "suite": "shotTodos",
+      "nome": "I-ARTE-CIVIS-PINTADOS-PILOTO",
+      "grupo": "roteiro-que-nao-acompanhou",
+      "conserto": "e5119d7c",
+      "resultado": "passou",
+      "corrida": [
+        "tools/shot.js"
+      ]
+    },
+    {
+      "suite": "shotTodos",
+      "nome": "I-ARTE-OBREIRO-SPRITECOOK",
+      "grupo": "roteiro-que-nao-acompanhou",
+      "conserto": "e5119d7c",
+      "resultado": "passou",
+      "corrida": [
+        "tools/shot.js"
+      ]
+    },
+    {
+      "suite": "shotTodos",
+      "nome": "I-ARTE-SOLO-SECO-PINTADO",
+      "grupo": "roteiro-que-nao-acompanhou",
+      "conserto": "e5119d7c",
+      "resultado": "passou",
+      "corrida": [
+        "tools/shot.js"
+      ]
+    },
+    {
+      "suite": "shotTodos",
+      "nome": "I-ARTE-TOCO-PINTADO",
+      "grupo": "roteiro-que-nao-acompanhou",
+      "conserto": "e5119d7c",
+      "resultado": "passou",
+      "corrida": [
+        "tools/shot.js"
+      ]
+    },
+    {
+      "suite": "shotTodos",
+      "nome": "I-ARTE-UNIDADES-PIXELLAB-V2",
+      "grupo": "roteiro-que-nao-acompanhou",
+      "conserto": "e5119d7c",
+      "resultado": "passou",
+      "corrida": [
+        "tools/shot.js"
+      ]
+    },
+    {
+      "suite": "shotTodos",
+      "nome": "I-TELA-AGUILHADEIRO-PINTADO-NO-JOGO",
+      "grupo": "roteiro-que-nao-acompanhou",
+      "conserto": "e5119d7c",
+      "resultado": "passou",
+      "corrida": [
+        "tools/shot.js"
+      ]
+    },
+    {
+      "suite": "shotTodos",
+      "nome": "I-TELA-ANDARILHO-PINTADO-NO-JOGO",
+      "grupo": "roteiro-que-nao-acompanhou",
+      "conserto": "e5119d7c",
+      "resultado": "passou",
+      "corrida": [
+        "tools/shot.js"
+      ]
+    },
+    {
+      "suite": "shotTodos",
+      "nome": "I-TELA-APRENDIZ-PINTADO-NO-JOGO",
+      "grupo": "roteiro-que-nao-acompanhou",
+      "conserto": "e5119d7c",
+      "resultado": "passou",
+      "corrida": [
+        "tools/shot.js"
+      ]
+    },
+    {
+      "suite": "shotTodos",
+      "nome": "I-TELA-BASES-PINTADAS-NO-JOGO",
+      "grupo": "roteiro-que-nao-acompanhou",
+      "conserto": "e5119d7c",
+      "resultado": "passou",
+      "corrida": [
+        "tools/shot.js"
+      ]
+    },
+    {
+      "suite": "shotTodos",
+      "nome": "I-TELA-BODOQUEIRO-PINTADO-NO-JOGO",
+      "grupo": "roteiro-que-nao-acompanhou",
+      "conserto": "e5119d7c",
+      "resultado": "passou",
+      "corrida": [
+        "tools/shot.js"
+      ]
+    },
+    {
+      "suite": "shotTodos",
+      "nome": "I-TELA-BRUTO-DO-MATO-PINTADO-NO-JOGO",
+      "grupo": "roteiro-que-nao-acompanhou",
+      "conserto": "e5119d7c",
+      "resultado": "passou",
+      "corrida": [
+        "tools/shot.js"
+      ]
+    },
+    {
+      "suite": "shotTodos",
+      "nome": "I-TELA-CABRA-DE-FOGO-PINTADO-NO-JOGO",
+      "grupo": "roteiro-que-nao-acompanhou",
+      "conserto": "e5119d7c",
+      "resultado": "passou",
+      "corrida": [
+        "tools/shot.js"
+      ]
+    },
+    {
+      "suite": "shotTodos",
+      "nome": "I-TELA-CABRA-DE-GIBAO-PINTADO-NO-JOGO",
+      "grupo": "roteiro-que-nao-acompanhou",
+      "conserto": "e5119d7c",
+      "resultado": "passou",
+      "corrida": [
+        "tools/shot.js"
+      ]
+    },
+    {
+      "suite": "shotTodos",
+      "nome": "I-TELA-CABRA-PINTADO-NO-JOGO",
+      "grupo": "roteiro-que-nao-acompanhou",
+      "conserto": "e5119d7c",
+      "resultado": "passou",
+      "corrida": [
+        "tools/shot.js"
+      ]
+    },
+    {
+      "suite": "shotTodos",
+      "nome": "I-TELA-CAPITAO-PINTADO-NO-JOGO",
+      "grupo": "roteiro-que-nao-acompanhou",
+      "conserto": "e5119d7c",
+      "resultado": "passou",
+      "corrida": [
+        "tools/shot.js"
+      ]
+    },
+    {
+      "suite": "shotTodos",
+      "nome": "I-TELA-CHAO-PINTADO-SEM-QUADRICULADO",
+      "grupo": "roteiro-que-nao-acompanhou",
+      "conserto": "e5119d7c",
+      "resultado": "passou",
+      "corrida": [
+        "tools/shot.js"
+      ]
+    },
+    {
+      "suite": "shotTodos",
+      "nome": "I-TELA-EMBOSCADOR-PINTADO-NO-JOGO",
+      "grupo": "roteiro-que-nao-acompanhou",
+      "conserto": "e5119d7c",
+      "resultado": "passou",
+      "corrida": [
+        "tools/shot.js"
+      ]
+    },
+    {
+      "suite": "shotTodos",
+      "nome": "I-TELA-FERRAO-PINTADO-NO-JOGO",
+      "grupo": "roteiro-que-nao-acompanhou",
+      "conserto": "e5119d7c",
+      "resultado": "passou",
+      "corrida": [
+        "tools/shot.js"
+      ]
+    },
+    {
+      "suite": "shotTodos",
+      "nome": "I-TELA-FERREIRO-PINTADO-NO-JOGO",
+      "grupo": "roteiro-que-nao-acompanhou",
+      "conserto": "e5119d7c",
+      "resultado": "passou",
+      "corrida": [
+        "tools/shot.js"
+      ]
+    },
+    {
+      "suite": "shotTodos",
+      "nome": "I-TELA-FUNDIDOR-PINTADO-NO-JOGO",
+      "grupo": "roteiro-que-nao-acompanhou",
+      "conserto": "e5119d7c",
+      "resultado": "passou",
+      "corrida": [
+        "tools/shot.js"
+      ]
+    },
+    {
+      "suite": "shotTodos",
+      "nome": "I-TELA-JAGUNCO-PINTADO-NO-JOGO",
+      "grupo": "roteiro-que-nao-acompanhou",
+      "conserto": "e5119d7c",
+      "resultado": "passou",
+      "corrida": [
+        "tools/shot.js"
+      ]
+    },
+    {
+      "suite": "shotTodos",
+      "nome": "I-TELA-MINEIRO-PINTADO-NO-JOGO",
+      "grupo": "roteiro-que-nao-acompanhou",
+      "conserto": "e5119d7c",
+      "resultado": "passou",
+      "corrida": [
+        "tools/shot.js"
+      ]
+    },
+    {
+      "suite": "shotTodos",
+      "nome": "I-TELA-PADRE-PINTADO-NO-JOGO",
+      "grupo": "roteiro-que-nao-acompanhou",
+      "conserto": "e5119d7c",
+      "resultado": "passou",
+      "corrida": [
+        "tools/shot.js"
+      ]
+    },
+    {
+      "suite": "shotTodos",
+      "nome": "I-TELA-RETIRANTE-PINTADO-NO-JOGO",
+      "grupo": "roteiro-que-nao-acompanhou",
+      "conserto": "e5119d7c",
+      "resultado": "passou",
+      "corrida": [
+        "tools/shot.js"
+      ]
+    },
+    {
+      "suite": "shotTodos",
+      "nome": "I-TELA-ROCADOS-CONTORNO-IRREGULAR",
+      "grupo": "roteiro-que-nao-acompanhou",
+      "conserto": "e5119d7c",
+      "resultado": "passou",
+      "corrida": [
+        "tools/shot.js"
+      ]
+    },
+    {
+      "suite": "shotTodos",
+      "nome": "I-TELA-VALENTE-PINTADO-NO-JOGO",
+      "grupo": "roteiro-que-nao-acompanhou",
+      "conserto": "e5119d7c",
+      "resultado": "passou",
+      "corrida": [
+        "tools/shot.js"
+      ]
+    },
+    {
+      "suite": "shotTodos",
+      "nome": "I-TELA-VAQUEIRO-PINTADO-NO-JOGO",
+      "grupo": "roteiro-que-nao-acompanhou",
+      "conserto": "e5119d7c",
+      "resultado": "passou",
+      "corrida": [
+        "tools/shot.js"
+      ]
+    },
+    {
+      "suite": "shotTodos",
+      "nome": "J-SAVE-VOLTAR-PARA-A-PARTIDA",
+      "grupo": "volta-da-partida-em-rede",
+      "conserto": "e5119d7c",
+      "resultado": "passou",
+      "corrida": [
+        "tools/shot.js"
+      ]
+    }
+  ],
+  "falhas": []
+}

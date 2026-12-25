@@ -1,0 +1,87 @@
+{
+  "commit": "4535fb65f1b23783d4d0e92482c17ebaf9a24dae",
+  "arvoreLimpa": true,
+  "so": null,
+  "placa": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "comparadas": {
+    "iguais": true,
+    "lado": 0,
+    "paginas": {
+      "2d": {
+        "mapa": {
+          "id": "sertao-128",
+          "hash": "265c573b"
+        },
+        "hashInicial": "29b7149c8a43e003",
+        "hashFinalDaVila": "b258bfa0f06a0d6b",
+        "passosDaVila": 300,
+        "hashInicialDaTropa": "15fa9e9e3b549164",
+        "hashFinalDaTropa": "48850d689fa68bcc",
+        "passosDaTropa": 200,
+        "tropa": 27,
+        "comandos": 3
+      },
+      "3d-anterior": {
+        "mapa": {
+          "id": "sertao-128",
+          "hash": "265c573b"
+        },
+        "hashInicial": "29b7149c8a43e003",
+        "hashFinalDaVila": "b258bfa0f06a0d6b",
+        "passosDaVila": 300,
+        "hashInicialDaTropa": "15fa9e9e3b549164",
+        "hashFinalDaTropa": "48850d689fa68bcc",
+        "passosDaTropa": 200,
+        "tropa": 27,
+        "comandos": 3
+      },
+      "sertao": {
+        "mapa": {
+          "id": "sertao-128",
+          "hash": "265c573b"
+        },
+        "hashInicial": "29b7149c8a43e003",
+        "hashFinalDaVila": "b258bfa0f06a0d6b",
+        "passosDaVila": 300,
+        "hashInicialDaTropa": "15fa9e9e3b549164",
+        "hashFinalDaTropa": "48850d689fa68bcc",
+        "passosDaTropa": 200,
+        "tropa": 27,
+        "comandos": 3
+      }
+    },
+    "requisicoes": 703,
+    "requisicoesAntigas": 0
+  },
+  "pedidos": 252,
+  "recusa": "Não foi possível abrir o jogo: modelo predios/mill: nao chegou de ./sertao-novo/predios/mill.glb (Failed to fetch)",
+  "falhas": [
+    "24 erros no console 404 em /textures/rock/granite-albedo.webp | Failed to load resource: the server responded with a status of 404 (Not Found) | 404 em /textures/rock/granite-normal-opengl.webp | 404 em /textures/rock/granite-roughness.webp | 404 em /textures/wood/weathered_planks_diff_1k.jpg | 404 em /textures/wood/weathered_planks_nor_gl_1k.jpg"
+  ],
+  "erros": [
+    "404 em /textures/rock/granite-albedo.webp",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "404 em /textures/rock/granite-normal-opengl.webp",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "404 em /textures/rock/granite-roughness.webp",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "404 em /textures/wood/weathered_planks_diff_1k.jpg",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "404 em /textures/wood/weathered_planks_nor_gl_1k.jpg",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "404 em /textures/wood/weathered_planks_rough_1k.jpg",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "404 em /textures/rock/granite-albedo.webp",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "404 em /textures/rock/granite-normal-opengl.webp",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "404 em /textures/rock/granite-roughness.webp",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "404 em /textures/wood/weathered_planks_diff_1k.jpg",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "404 em /textures/wood/weathered_planks_rough_1k.jpg",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "404 em /textures/wood/weathered_planks_nor_gl_1k.jpg",
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ]
+}

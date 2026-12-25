@@ -3610,3 +3610,9 @@ com upstream em `origin/3d/claude-igreja`; portão de envio ligado neste reposit
   - **Causa, medida sem tela com a cadência do robô** (uma olhada a cada 60 passos ou pouco mais, um gesto em quarenta perdido): o plano de Soledade vencia 1 de 8. As outras nove fases vencem de 6 a 8 de 8.
   - **Plano novo:** espera o ataque do passo 6.000 em casa, sai com 36 e derruba os prédios numa ordem fixa. 23 de 32 sorteios; nos 24 que não serviram para escolher o plano, 16. É o jogador automático que mudou, não a fase.
 - **K-TELA-TELAS-E-TECLADO no placar:** as duas janelas, com todas as telas, sem controle fora, coberto ou sem foco. As fotos inteiras ficaram fora do git (são mais de cem); entraram quatro por janela.
+- **Terceira corrida oficial (2026-12-25): Piancó vencida, Patos perdido três vezes no prazo, e o robô parou, como deve.** O limite de três tentativas não mudou; mudou o plano.
+  - **O erro foi de medida:** oito sorteios por plano são poucos. Agora cada plano passa por 16 a 32, com 5, 12 ou 20 passos escapando a cada clique de painel (o que uma máquina lenta deixa passar).
+  - **Vitórias medidas assim, por tentativa:** Piancó 15 de 16, Patos 29 de 32 (sai mais cedo e anda em lances longos), Soledade 18 de 24, Boqueirão 8 de 8, Campina Grande 8 de 8, Areia 13 de 16 (lances longos), Santa Rita 12 de 16, João Pessoa 14 de 16, Cabedelo 15 de 16.
+- **O registro do placar guardava uma prova por cima da outra** quando duas tinham o mesmo nome de arquivo. Foi o que invalidou a prova das telas (1366 e 1920 passaram, mas só um resultado ficou guardado), e invalidaria a da campanha. `registrar.mjs` agora usa o nome da
+  prova nesse caso. **As telas ainda não valem no placar:** falta repetir a corrida.
+- **K-ENTREGA-FALHAS-HERDADAS: 57 de 57 passam na nuvem**, com os 31 roteiros de tela. Como o plano da campanha mudou depois, a prova é refeita no fim.

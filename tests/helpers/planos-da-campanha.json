@@ -33,8 +33,9 @@
         }
       },
       "atacarCom": 20,
-      "atacarDe": 9000,
-      "atacarAte": 11000
+      "atacarDe": 8000,
+      "atacarAte": 10000,
+      "passada": 60
     },
     "perder": {
       "como": "parado"
@@ -111,7 +112,8 @@
       },
       "atacarCom": 50,
       "atacarAte": 9500,
-      "atacarDe": 4500
+      "atacarDe": 4500,
+      "passada": 60
     },
     "perder": {
       "como": "ataque"

@@ -21157,6 +21157,249 @@
           "sha256": "45fda8b8e02a6cf68fcfc0d51a2a2660de5e572efec75d06e0bc9b0cb3f218a8"
         }
       ]
+    },
+    {
+      "caso": "b7-campanha-sem-tela",
+      "comando": "node tools/trava-de-testes.js npx vitest run --config vitest.longo.config.mts tests/K-ENTREGA-CAMPANHA-PELA-INTERFACE.longo.test.ts",
+      "saida": 0,
+      "commit": "4535fb65f1b23783d4d0e92482c17ebaf9a24dae",
+      "quando": "2026-12-25T02:21:59.584Z",
+      "segundos": 149,
+      "hashDasEntradas": "471c52fb4e5d94a9f1f36a4f11306acfc1cfad0b149063c18165c660d8fcca48",
+      "testes": [],
+      "provas": [
+        {
+          "id": "campanha",
+          "caminho": "docs/propostas/evidencias/b7-campanha-sem-tela/K-ENTREGA-CAMPANHA-SEM-TELA.json",
+          "sha256": "855a78af8b413a0292c4d9a01c685cd452f66c670640b7d9bbf8cb5adc9a7465"
+        }
+      ]
+    },
+    {
+      "caso": "b7-campanha-no-build",
+      "comando": "node tools/trava-de-testes.js node tools/sertao/campanha.mjs",
+      "saida": 1,
+      "commit": "4535fb65f1b23783d4d0e92482c17ebaf9a24dae",
+      "quando": "2026-12-25T02:24:28.394Z",
+      "segundos": 8819,
+      "hashDasEntradas": "5c1bd526f5aefb51cc63f0867326100dc5a4595f84b79b5405a95c46b884169b",
+      "testes": [],
+      "provas": [
+        {
+          "id": "campanha",
+          "caminho": "docs/propostas/evidencias/b7-campanha-no-build/campanha.json",
+          "sha256": "e4b840705c601bd4b3065ee72329d7016f44e5730e63ff21df6e8d4188d87578"
+        },
+        {
+          "id": "fase-01-pianco-abertura",
+          "caminho": "docs/propostas/evidencias/b7-campanha-no-build/abertura.jpg",
+          "sha256": "a24ced93b65c17896371f829e7c67010b6785a485c24bf2cdd48e9c45073789d",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 44,
+              "centro": [
+                22.5,
+                22
+              ]
+            },
+            "lado": 0,
+            "semente": 101001,
+            "tick": 0,
+            "hash": "bad09e322d39151f",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "clima": "inverno",
+            "fase": "fase-01-pianco",
+            "momento": "abertura"
+          }
+        },
+        {
+          "id": "fase-01-pianco-meio",
+          "caminho": "docs/propostas/evidencias/b7-campanha-no-build/meio.jpg",
+          "sha256": "9200e0e517a26c76272eb7e52cecd78d649e37ade97b981a2cd11a4a24431009",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 22,
+              "centro": [
+                41.5,
+                28.64862891541784
+              ]
+            },
+            "lado": 0,
+            "semente": 101001,
+            "tick": 9588,
+            "hash": "c6e05f44d72f863f",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "clima": "inverno",
+            "fase": "fase-01-pianco",
+            "momento": "meio"
+          }
+        },
+        {
+          "id": "fase-01-pianco-fecho",
+          "caminho": "docs/propostas/evidencias/b7-campanha-no-build/fecho.jpg",
+          "sha256": "d284e70196fda5a910ef3c9a69a252a97520aa014352af108d39dd0e1343d204",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 22,
+              "centro": [
+                84.5,
+                56.49420142379556
+              ]
+            },
+            "lado": 0,
+            "semente": 101001,
+            "tick": 12575,
+            "hash": "a416d78aab1a24d3",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "clima": "seca",
+            "fase": "fase-01-pianco",
+            "momento": "fecho"
+          }
+        },
+        {
+          "id": "fase-01-pianco-derrota",
+          "caminho": "docs/propostas/evidencias/b7-campanha-no-build/derrota.jpg",
+          "sha256": "a414c73d2f05fdb3661aa2c24de925f76fd29989d0b1245d0f0cc5ac7c83e5a2",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 42.359120812799986,
+              "centro": [
+                19.5,
+                22.5
+              ]
+            },
+            "lado": 0,
+            "semente": 101001,
+            "tick": 176,
+            "hash": "ddc8e17b08449600",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "clima": "inverno",
+            "fase": "fase-01-pianco",
+            "momento": "derrota"
+          }
+        },
+        {
+          "id": "fase-02-patos-abertura",
+          "caminho": "docs/propostas/evidencias/b7-campanha-no-build/abertura.jpg",
+          "sha256": "f659acb5ddf0c5aa72425f39119581dfc4d8b485fd215f1443d228b83a347647",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 44,
+              "centro": [
+                23.5,
+                30
+              ]
+            },
+            "lado": 0,
+            "semente": 101002,
+            "tick": 0,
+            "hash": "2889c65a99e06afc",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "clima": "inverno",
+            "fase": "fase-02-patos",
+            "momento": "abertura"
+          }
+        },
+        {
+          "id": "fase-02-patos-meio",
+          "caminho": "docs/propostas/evidencias/b7-campanha-no-build/meio.jpg",
+          "sha256": "726947df7324c9cd8232635785b70b65441b3b645cb92eeb6d7d6ca3ea55b1f1",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 22,
+              "centro": [
+                35.22727272727273,
+                48.49420142379555
+              ]
+            },
+            "lado": 0,
+            "semente": 101002,
+            "tick": 9369,
+            "hash": "ff4769d87ee089e8",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "clima": "inverno",
+            "fase": "fase-02-patos",
+            "momento": "meio"
+          }
+        },
+        {
+          "id": "fase-02-patos-derrota",
+          "caminho": "docs/propostas/evidencias/b7-campanha-no-build/derrota.jpg",
+          "sha256": "54b711cf0f4692f8b8f9936ce577e46473869469235e57657cec1b049f23997d",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 22,
+              "centro": [
+                35.22727272727273,
+                46.61486289154178
+              ]
+            },
+            "lado": 0,
+            "semente": 101002,
+            "tick": 11186,
+            "hash": "e26f573df68e8577",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "clima": "transicaoSeca",
+            "fase": "fase-02-patos",
+            "momento": "derrota"
+          }
+        }
+      ]
+    },
+    {
+      "caso": "b8-falhas-herdadas",
+      "comando": "node tools/trava-de-testes.js node tools/sertao/herdadas.mjs --rodar-roteiros",
+      "saida": 0,
+      "commit": "4535fb65f1b23783d4d0e92482c17ebaf9a24dae",
+      "quando": "2026-12-25T04:51:27.310Z",
+      "segundos": 1764,
+      "hashDasEntradas": "d14bddeebec0644ed8f11902b9dacbe65176dbdf58bfc107dde85b5fec6eed77",
+      "testes": [],
+      "provas": [
+        {
+          "id": "herdadas",
+          "caminho": "docs/propostas/evidencias/b8-falhas-herdadas/herdadas.json",
+          "sha256": "a1a55627efcd26ab945963029d9f852dd26c6ce9f174c102ee2012f22a0ca9a7"
+        }
+      ]
+    },
+    {
+      "caso": "b8-paginas",
+      "comando": "node tools/trava-de-testes.js node tools/sertao/paginas.mjs",
+      "saida": 1,
+      "commit": "4535fb65f1b23783d4d0e92482c17ebaf9a24dae",
+      "quando": "2026-12-25T05:20:51.274Z",
+      "segundos": 615,
+      "hashDasEntradas": "15c5570d703a026ebe08a90560547cdd0ac5e2903cfbe705fec01a917a5c156d",
+      "testes": [],
+      "provas": [
+        {
+          "id": "paginas",
+          "caminho": "docs/propostas/evidencias/b8-paginas/paginas.json",
+          "sha256": "288fd26bff3e7361814e8da0c0d1bb157b4b53d638da47e979061bbd4b9641a2"
+        }
+      ]
     }
   ],
   "validacaoHumana": [
