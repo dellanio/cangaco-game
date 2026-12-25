@@ -51,9 +51,11 @@
           "hand_axe": 20
         }
       },
-      "atacarCom": 30,
-      "atacarDe": 4600,
-      "atacarAte": 7500
+      "atacarCom": 36,
+      "atacarDe": 6600,
+      "atacarAte": 9000,
+      "passada": 60,
+      "alvos": [[56, 56], [62, 58], [68, 66], [74, 68]]
     },
     "perder": {
       "como": "parado"

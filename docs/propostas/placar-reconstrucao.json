@@ -20836,6 +20836,327 @@
           "sha256": "c1b5b01808ae18222d165e6ad977a99fe90969546f743e345b1d67e93211c696"
         }
       ]
+    },
+    {
+      "caso": "b7-campanha-no-build",
+      "comando": "node tools/trava-de-testes.js node tools/sertao/campanha.mjs",
+      "saida": 130,
+      "commit": "2527590e93b3496e3f02ad3f481c155a36a1f274",
+      "quando": "2026-12-24T23:04:52.777Z",
+      "segundos": 7309,
+      "hashDasEntradas": "0892e499a79cef86a7464cd859d4702bd1d5c448a136d98b5fab7150fecec2f3",
+      "testes": [],
+      "provas": [
+        {
+          "id": "campanha",
+          "caminho": "docs/propostas/evidencias/b7-campanha-no-build/campanha.json",
+          "sha256": "70a8e4598c89a4190ff8d3a743c556fcdf0efedc4cf6c147a0967712e2fe0204"
+        },
+        {
+          "id": "fase-01-pianco-abertura",
+          "caminho": "docs/propostas/evidencias/b7-campanha-no-build/abertura.jpg",
+          "sha256": "98cd45d2c6219325886224256d350f425d70401150bb314c416f8453030b1152",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 44,
+              "centro": [
+                22.5,
+                22
+              ]
+            },
+            "lado": 0,
+            "semente": 101001,
+            "tick": 0,
+            "hash": "bad09e322d39151f",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "clima": "inverno",
+            "fase": "fase-01-pianco",
+            "momento": "abertura"
+          }
+        },
+        {
+          "id": "fase-01-pianco-meio",
+          "caminho": "docs/propostas/evidencias/b7-campanha-no-build/meio.jpg",
+          "sha256": "f69ac17b64c69741d16952829771c635ae159a4936808cc49525d5563c89360b",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 22,
+              "centro": [
+                39.5,
+                28.64862891541784
+              ]
+            },
+            "lado": 0,
+            "semente": 101001,
+            "tick": 12582,
+            "hash": "bad0b4de0224848d",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "clima": "seca",
+            "fase": "fase-01-pianco",
+            "momento": "meio"
+          }
+        },
+        {
+          "id": "fase-01-pianco-fecho",
+          "caminho": "docs/propostas/evidencias/b7-campanha-no-build/fecho.jpg",
+          "sha256": "b012098bed000d63a62210c59bdc350f051beda1d1d174e028e11f9a2d35f093",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 22,
+              "centro": [
+                84.5,
+                56.49420142379556
+              ]
+            },
+            "lado": 0,
+            "semente": 101001,
+            "tick": 15725,
+            "hash": "14cc601c4d8db19b",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "clima": "inverno",
+            "fase": "fase-01-pianco",
+            "momento": "fecho"
+          }
+        },
+        {
+          "id": "fase-01-pianco-derrota",
+          "caminho": "docs/propostas/evidencias/b7-campanha-no-build/derrota.jpg",
+          "sha256": "8eaa5adb364c4e733d752fe404882d3b698c886f47519d234b8b5225181dec54",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 42.359120812799986,
+              "centro": [
+                19.5,
+                22.5
+              ]
+            },
+            "lado": 0,
+            "semente": 101001,
+            "tick": 194,
+            "hash": "2e89a142f9c3141c",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "clima": "inverno",
+            "fase": "fase-01-pianco",
+            "momento": "derrota"
+          }
+        },
+        {
+          "id": "fase-02-patos-abertura",
+          "caminho": "docs/propostas/evidencias/b7-campanha-no-build/abertura.jpg",
+          "sha256": "4ee8353f7c22c819dc34b77c7e30b9a22c03d072f5ff75796411276b678496f0",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 44,
+              "centro": [
+                23.5,
+                30
+              ]
+            },
+            "lado": 0,
+            "semente": 101002,
+            "tick": 0,
+            "hash": "2889c65a99e06afc",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "clima": "inverno",
+            "fase": "fase-02-patos",
+            "momento": "abertura"
+          }
+        },
+        {
+          "id": "fase-02-patos-meio",
+          "caminho": "docs/propostas/evidencias/b7-campanha-no-build/meio.jpg",
+          "sha256": "2633a7fd93b5fd2b83b3b9e77521491703f68ffe5e356f99f31e910260cfee72",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 22,
+              "centro": [
+                35.22727272727273,
+                47.49420142379554
+              ]
+            },
+            "lado": 0,
+            "semente": 101002,
+            "tick": 9494,
+            "hash": "3c938c7839aa1201",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "clima": "inverno",
+            "fase": "fase-02-patos",
+            "momento": "meio"
+          }
+        },
+        {
+          "id": "fase-02-patos-fecho",
+          "caminho": "docs/propostas/evidencias/b7-campanha-no-build/fecho.jpg",
+          "sha256": "465d46dec0264879ed038323aefc22467637e260428f42707b64ead28322f6ef",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 22,
+              "centro": [
+                87.5,
+                90.49420142379554
+              ]
+            },
+            "lado": 0,
+            "semente": 101002,
+            "tick": 14308,
+            "hash": "61473d12961d513f",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "clima": "seca",
+            "fase": "fase-02-patos",
+            "momento": "fecho"
+          }
+        },
+        {
+          "id": "fase-02-patos-derrota",
+          "caminho": "docs/propostas/evidencias/b7-campanha-no-build/derrota.jpg",
+          "sha256": "7c09486946ca20f966190b344a5110ed9877f09e3f3cd696db2a50765b41e43a",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 22,
+              "centro": [
+                35.22727272727273,
+                46.61486289154178
+              ]
+            },
+            "lado": 0,
+            "semente": 101002,
+            "tick": 11186,
+            "hash": "e26f573df68e8577",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "clima": "transicaoSeca",
+            "fase": "fase-02-patos",
+            "momento": "derrota"
+          }
+        },
+        {
+          "id": "fase-03-soledade-abertura",
+          "caminho": "docs/propostas/evidencias/b7-campanha-no-build/abertura.jpg",
+          "sha256": "48d67bc0ec71c8eb5889aeb91f5aa031d2a1582c429013c894f06ffad985e58f",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 44,
+              "centro": [
+                16.363636363636363,
+                60.5
+              ]
+            },
+            "lado": 0,
+            "semente": 101003,
+            "tick": 0,
+            "hash": "57af8d6c45125558",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "clima": "inverno",
+            "fase": "fase-03-soledade",
+            "momento": "abertura"
+          }
+        },
+        {
+          "id": "fase-03-soledade-meio",
+          "caminho": "docs/propostas/evidencias/b7-campanha-no-build/meio.jpg",
+          "sha256": "a36fb04d5e3a63a6b34a77e8f74aa51334c9efd4110d8e92fb08c136c669f192",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 22,
+              "centro": [
+                35.22727272727273,
+                63.49420142379556
+              ]
+            },
+            "lado": 0,
+            "semente": 101003,
+            "tick": 7560,
+            "hash": "355c74a2573dc8db",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "clima": "transicaoChuva",
+            "fase": "fase-03-soledade",
+            "momento": "meio"
+          }
+        },
+        {
+          "id": "fase-03-soledade-derrota",
+          "caminho": "docs/propostas/evidencias/b7-campanha-no-build/derrota.jpg",
+          "sha256": "4faf1c1ad312014d7f553c2d23a4c3f9d50ed1d1f7b102fa3474307f9aca4982",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 22,
+              "centro": [
+                35.22727272727273,
+                76.6148628915418
+              ]
+            },
+            "lado": 0,
+            "semente": 101003,
+            "tick": 13387,
+            "hash": "133532be386a4f6f",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "clima": "seca",
+            "fase": "fase-03-soledade",
+            "momento": "derrota"
+          }
+        }
+      ]
+    },
+    {
+      "caso": "b8-telas-e-teclado",
+      "comando": "node tools/trava-de-testes.js node tools/sertao/telas.mjs",
+      "saida": 0,
+      "commit": "2527590e93b3496e3f02ad3f481c155a36a1f274",
+      "quando": "2026-12-25T01:06:41.713Z",
+      "segundos": 4430,
+      "hashDasEntradas": "36a70a1944e32b5273463ff12793e6e5657e48ba862db236d829e5f524e09b1c",
+      "testes": [
+        {
+          "arquivo": "tests/K-TELA-TELAS-E-TECLADO.test.ts",
+          "passaram": 2,
+          "falharam": 0,
+          "pulados": 0
+        }
+      ],
+      "provas": [
+        {
+          "id": "telas-1366",
+          "caminho": "docs/propostas/evidencias/b8-telas-e-teclado/telas.json",
+          "sha256": "410fb24d8712fc0f115cf3f266eb2b5fd992e12420f271d774d0be2297529abb"
+        },
+        {
+          "id": "telas-1920",
+          "caminho": "docs/propostas/evidencias/b8-telas-e-teclado/telas.json",
+          "sha256": "45fda8b8e02a6cf68fcfc0d51a2a2660de5e572efec75d06e0bc9b0cb3f218a8"
+        }
+      ]
     }
   ],
   "validacaoHumana": [

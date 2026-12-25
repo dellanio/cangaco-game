@@ -1,0 +1,1300 @@
+{
+  "commit": "2527590e93b3496e3f02ad3f481c155a36a1f274",
+  "arvoreLimpa": true,
+  "navegador": "159.0.8154.112",
+  "pontosPorPonto": 0.125,
+  "ensaio": false,
+  "placa": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "janela": [
+    1920,
+    1080
+  ],
+  "telas": [
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "menu",
+      "controles": 7,
+      "textos": 9,
+      "problemas": [],
+      "teclado": {
+        "pedidos": 7,
+        "alcancados": 7,
+        "faltam": [],
+        "semMarca": []
+      }
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "menu-novo",
+      "controles": 4,
+      "textos": 5,
+      "problemas": [],
+      "teclado": {
+        "pedidos": 4,
+        "alcancados": 4,
+        "faltam": [],
+        "semMarca": []
+      }
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "menu-carregar",
+      "controles": 4,
+      "textos": 8,
+      "problemas": [],
+      "teclado": {
+        "pedidos": 4,
+        "alcancados": 4,
+        "faltam": [],
+        "semMarca": []
+      }
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "menu-opcoes",
+      "controles": 9,
+      "textos": 10,
+      "problemas": [],
+      "teclado": {
+        "pedidos": 9,
+        "alcancados": 9,
+        "faltam": [],
+        "semMarca": []
+      }
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "menu-ajuda",
+      "controles": 2,
+      "textos": 42,
+      "problemas": [],
+      "teclado": {
+        "pedidos": 2,
+        "alcancados": 2,
+        "faltam": [],
+        "semMarca": []
+      }
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "menu-campanha",
+      "controles": 11,
+      "textos": 13,
+      "problemas": [],
+      "teclado": {
+        "pedidos": 11,
+        "alcancados": 11,
+        "faltam": [],
+        "semMarca": []
+      }
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "menu-fase-1",
+      "controles": 2,
+      "textos": 7,
+      "problemas": [],
+      "teclado": {
+        "pedidos": 2,
+        "alcancados": 2,
+        "faltam": [],
+        "semMarca": []
+      }
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "menu-fase-2",
+      "controles": 2,
+      "textos": 7,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "menu-fase-3",
+      "controles": 2,
+      "textos": 7,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "menu-fase-4",
+      "controles": 2,
+      "textos": 7,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "menu-fase-5",
+      "controles": 2,
+      "textos": 7,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "menu-fase-6",
+      "controles": 2,
+      "textos": 7,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "menu-fase-7",
+      "controles": 2,
+      "textos": 7,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "menu-fase-8",
+      "controles": 2,
+      "textos": 7,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "menu-fase-9",
+      "controles": 2,
+      "textos": 7,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "menu-fase-10",
+      "controles": 2,
+      "textos": 7,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "fase-01-pianco-fala-1",
+      "controles": 2,
+      "textos": 4,
+      "problemas": [],
+      "teclado": {
+        "pedidos": 2,
+        "alcancados": 2,
+        "faltam": [],
+        "semMarca": []
+      }
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "fase-01-pianco-fala-2",
+      "controles": 2,
+      "textos": 4,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "fase-01-pianco-fala-3",
+      "controles": 1,
+      "textos": 2,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "fase-01-pianco-partida",
+      "controles": 21,
+      "textos": 37,
+      "problemas": [],
+      "teclado": {
+        "pedidos": 21,
+        "alcancados": 21,
+        "faltam": [],
+        "semMarca": []
+      }
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "fase-01-pianco-derrota",
+      "controles": 2,
+      "textos": 4,
+      "problemas": [],
+      "teclado": {
+        "pedidos": 2,
+        "alcancados": 2,
+        "faltam": [],
+        "semMarca": []
+      }
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "fase-01-pianco-fecho-1",
+      "controles": 2,
+      "textos": 3,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "fase-01-pianco-fecho-2",
+      "controles": 1,
+      "textos": 3,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "fase-01-pianco-vitoria",
+      "controles": 2,
+      "textos": 4,
+      "problemas": [],
+      "teclado": {
+        "pedidos": 2,
+        "alcancados": 2,
+        "faltam": [],
+        "semMarca": []
+      }
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "fase-02-patos-fala-1",
+      "controles": 2,
+      "textos": 3,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "fase-02-patos-fala-2",
+      "controles": 2,
+      "textos": 3,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "fase-02-patos-fala-3",
+      "controles": 2,
+      "textos": 4,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "fase-02-patos-fala-4",
+      "controles": 1,
+      "textos": 3,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "fase-02-patos-partida",
+      "controles": 21,
+      "textos": 38,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "fase-02-patos-derrota",
+      "controles": 2,
+      "textos": 4,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "fase-02-patos-fecho-1",
+      "controles": 2,
+      "textos": 3,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "fase-02-patos-fecho-2",
+      "controles": 1,
+      "textos": 2,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "fase-02-patos-vitoria",
+      "controles": 2,
+      "textos": 4,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "fase-03-soledade-fala-1",
+      "controles": 2,
+      "textos": 4,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "fase-03-soledade-fala-2",
+      "controles": 2,
+      "textos": 4,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "fase-03-soledade-fala-3",
+      "controles": 1,
+      "textos": 2,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "fase-03-soledade-partida",
+      "controles": 24,
+      "textos": 44,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "fase-03-soledade-derrota",
+      "controles": 2,
+      "textos": 4,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "fase-03-soledade-fecho-1",
+      "controles": 1,
+      "textos": 2,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "fase-03-soledade-vitoria",
+      "controles": 2,
+      "textos": 4,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "fase-04-boqueirao-fala-1",
+      "controles": 2,
+      "textos": 3,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "fase-04-boqueirao-fala-2",
+      "controles": 2,
+      "textos": 4,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "fase-04-boqueirao-fala-3",
+      "controles": 1,
+      "textos": 3,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "fase-04-boqueirao-partida",
+      "controles": 23,
+      "textos": 43,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "fase-04-boqueirao-derrota",
+      "controles": 2,
+      "textos": 4,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "fase-04-boqueirao-fecho-1",
+      "controles": 2,
+      "textos": 3,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "fase-04-boqueirao-fecho-2",
+      "controles": 1,
+      "textos": 2,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "fase-04-boqueirao-vitoria",
+      "controles": 2,
+      "textos": 4,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "fase-05-campina-grande-fala-1",
+      "controles": 2,
+      "textos": 3,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "fase-05-campina-grande-fala-2",
+      "controles": 2,
+      "textos": 4,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "fase-05-campina-grande-fala-3",
+      "controles": 1,
+      "textos": 2,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "fase-05-campina-grande-partida",
+      "controles": 23,
+      "textos": 43,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "fase-05-campina-grande-derrota",
+      "controles": 2,
+      "textos": 4,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "fase-05-campina-grande-fecho-1",
+      "controles": 2,
+      "textos": 3,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "fase-05-campina-grande-fecho-2",
+      "controles": 1,
+      "textos": 2,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "fase-05-campina-grande-vitoria",
+      "controles": 2,
+      "textos": 4,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "fase-06-areia-fala-1",
+      "controles": 2,
+      "textos": 3,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "fase-06-areia-fala-2",
+      "controles": 2,
+      "textos": 4,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "fase-06-areia-fala-3",
+      "controles": 1,
+      "textos": 3,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "fase-06-areia-partida",
+      "controles": 23,
+      "textos": 43,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "fase-06-areia-derrota",
+      "controles": 2,
+      "textos": 4,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "fase-06-areia-fecho-1",
+      "controles": 2,
+      "textos": 3,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "fase-06-areia-fecho-2",
+      "controles": 1,
+      "textos": 2,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "fase-06-areia-vitoria",
+      "controles": 2,
+      "textos": 4,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "fase-07-itabaiana-fala-1",
+      "controles": 2,
+      "textos": 4,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "fase-07-itabaiana-fala-2",
+      "controles": 2,
+      "textos": 4,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "fase-07-itabaiana-fala-3",
+      "controles": 1,
+      "textos": 2,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "fase-07-itabaiana-partida",
+      "controles": 22,
+      "textos": 38,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "fase-07-itabaiana-derrota",
+      "controles": 2,
+      "textos": 4,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "fase-07-itabaiana-fecho-1",
+      "controles": 2,
+      "textos": 4,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "fase-07-itabaiana-fecho-2",
+      "controles": 2,
+      "textos": 3,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "fase-07-itabaiana-fecho-3",
+      "controles": 1,
+      "textos": 2,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "fase-07-itabaiana-vitoria",
+      "controles": 2,
+      "textos": 4,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "fase-08-santa-rita-fala-1",
+      "controles": 2,
+      "textos": 4,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "fase-08-santa-rita-fala-2",
+      "controles": 2,
+      "textos": 4,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "fase-08-santa-rita-fala-3",
+      "controles": 1,
+      "textos": 2,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "fase-08-santa-rita-partida",
+      "controles": 26,
+      "textos": 49,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "fase-08-santa-rita-derrota",
+      "controles": 2,
+      "textos": 4,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "fase-08-santa-rita-fecho-1",
+      "controles": 1,
+      "textos": 2,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "fase-08-santa-rita-vitoria",
+      "controles": 2,
+      "textos": 4,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "fase-09-joao-pessoa-fala-1",
+      "controles": 2,
+      "textos": 4,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "fase-09-joao-pessoa-fala-2",
+      "controles": 2,
+      "textos": 4,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "fase-09-joao-pessoa-fala-3",
+      "controles": 1,
+      "textos": 2,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "fase-09-joao-pessoa-partida",
+      "controles": 22,
+      "textos": 40,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "fase-09-joao-pessoa-derrota",
+      "controles": 2,
+      "textos": 4,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "fase-09-joao-pessoa-fecho-1",
+      "controles": 1,
+      "textos": 2,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "fase-09-joao-pessoa-vitoria",
+      "controles": 2,
+      "textos": 4,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "fase-10-cabedelo-fala-1",
+      "controles": 2,
+      "textos": 3,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "fase-10-cabedelo-fala-2",
+      "controles": 2,
+      "textos": 4,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "fase-10-cabedelo-fala-3",
+      "controles": 1,
+      "textos": 3,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "fase-10-cabedelo-partida",
+      "controles": 22,
+      "textos": 40,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "fase-10-cabedelo-derrota",
+      "controles": 2,
+      "textos": 4,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "fase-10-cabedelo-fecho-1",
+      "controles": 2,
+      "textos": 3,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "fase-10-cabedelo-fecho-2",
+      "controles": 2,
+      "textos": 4,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "fase-10-cabedelo-fecho-3",
+      "controles": 1,
+      "textos": 2,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "fase-10-cabedelo-vitoria",
+      "controles": 2,
+      "textos": 4,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "aba-construir",
+      "controles": 21,
+      "textos": 43,
+      "problemas": [],
+      "teclado": {
+        "pedidos": 21,
+        "alcancados": 21,
+        "faltam": [],
+        "semMarca": []
+      }
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "aba-distribuicao",
+      "controles": 28,
+      "textos": 74,
+      "problemas": [],
+      "teclado": {
+        "pedidos": 17,
+        "alcancados": 17,
+        "faltam": [],
+        "semMarca": []
+      }
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "aba-estatisticas",
+      "controles": 6,
+      "textos": 114,
+      "problemas": [],
+      "teclado": {
+        "pedidos": 6,
+        "alcancados": 6,
+        "faltam": [],
+        "semMarca": []
+      }
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "aba-opcoes",
+      "controles": 20,
+      "textos": 42,
+      "problemas": [],
+      "teclado": {
+        "pedidos": 20,
+        "alcancados": 20,
+        "faltam": [],
+        "semMarca": []
+      }
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "salvar",
+      "controles": 4,
+      "textos": 8,
+      "problemas": [],
+      "teclado": {
+        "pedidos": 4,
+        "alcancados": 4,
+        "faltam": [],
+        "semMarca": []
+      }
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "carregar",
+      "controles": 4,
+      "textos": 8,
+      "problemas": [],
+      "teclado": {
+        "pedidos": 4,
+        "alcancados": 4,
+        "faltam": [],
+        "semMarca": []
+      }
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "painel-storehouse-completo",
+      "controles": 34,
+      "textos": 85,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "painel-schoolhouse-completo",
+      "controles": 20,
+      "textos": 43,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "painel-quarry-completo",
+      "controles": 7,
+      "textos": 26,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "painel-woodcutters-completo",
+      "controles": 9,
+      "textos": 30,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "painel-sawmill-completo",
+      "controles": 7,
+      "textos": 25,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "painel-farm-completo",
+      "controles": 7,
+      "textos": 26,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "painel-gold_mine-completo",
+      "controles": 7,
+      "textos": 26,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "painel-coal_mine-completo",
+      "controles": 7,
+      "textos": 26,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "painel-metallurgists-completo",
+      "controles": 7,
+      "textos": 25,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "painel-inn-completo",
+      "controles": 6,
+      "textos": 23,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "painel-fishermans-completo",
+      "controles": 7,
+      "textos": 26,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "painel-wineyard-completo",
+      "controles": 7,
+      "textos": 26,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "painel-iron_mine-completo",
+      "controles": 7,
+      "textos": 26,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "painel-mill-completo",
+      "controles": 7,
+      "textos": 25,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "painel-iron_smithy-completo",
+      "controles": 7,
+      "textos": 27,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "painel-bakery-completo",
+      "controles": 7,
+      "textos": 25,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "painel-swine_farm-completo",
+      "controles": 7,
+      "textos": 25,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "painel-weapons_workshop-completo",
+      "controles": 13,
+      "textos": 38,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "painel-tannery-completo",
+      "controles": 7,
+      "textos": 25,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "painel-stables-completo",
+      "controles": 7,
+      "textos": 25,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "painel-weapon_smithy-completo",
+      "controles": 13,
+      "textos": 39,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "painel-butchers-completo",
+      "controles": 7,
+      "textos": 25,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "painel-armory_workshop-completo",
+      "controles": 11,
+      "textos": 36,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "painel-armor_smithy-completo",
+      "controles": 11,
+      "textos": 36,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "painel-barracks-completo",
+      "controles": 15,
+      "textos": 52,
+      "problemas": [],
+      "teclado": null
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "tropa",
+      "controles": 20,
+      "textos": 41,
+      "problemas": [],
+      "teclado": {
+        "pedidos": 18,
+        "alcancados": 18,
+        "faltam": [],
+        "semMarca": []
+      }
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "aprender",
+      "controles": 20,
+      "textos": 37,
+      "problemas": [],
+      "teclado": {
+        "pedidos": 20,
+        "alcancados": 20,
+        "faltam": [],
+        "semMarca": []
+      }
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "sala-nome",
+      "controles": 3,
+      "textos": 3,
+      "problemas": [],
+      "teclado": {
+        "pedidos": 3,
+        "alcancados": 3,
+        "faltam": [],
+        "semMarca": []
+      }
+    },
+    {
+      "largura": 1920,
+      "altura": 1080,
+      "nome": "sala-quatro-vagas",
+      "controles": 11,
+      "textos": 16,
+      "problemas": [],
+      "teclado": {
+        "pedidos": 11,
+        "alcancados": 11,
+        "faltam": [],
+        "semMarca": []
+      }
+    }
+  ],
+  "falhas": [],
+  "erros": []
+}

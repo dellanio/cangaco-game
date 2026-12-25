@@ -3606,3 +3606,7 @@ com upstream em `origin/3d/claude-igreja`; portão de envio ligado neste reposit
   - **Primeira corrida oficial, interrompida depois da fase 1:** Piancó foi perdida e vencida pela interface (vitória no passo 13.023, 85 ordens, nenhum gesto perdido, a gravação refeita sem tela com o mesmo hash). O robô parou no menu porque lia `numero`, e o dado
     chama `fase`. Corrigido, e as dez passagens de fase, o recarregar, o salvar no meio e o desfecho foram ensaiados com uma cópia que pula as partidas.
 - **Provas do B7 já registradas no placar:** `b7-alvos-da-campanha` e `b7-regras-novas`. As outras três dependem da campanha inteira.
+- **Segunda corrida oficial da campanha, parada por mim em Soledade (2026-12-25):** Piancó e Patos foram perdidas e vencidas pela interface; Soledade perdeu a primeira tentativa de vencer.
+  - **Causa, medida sem tela com a cadência do robô** (uma olhada a cada 60 passos ou pouco mais, um gesto em quarenta perdido): o plano de Soledade vencia 1 de 8. As outras nove fases vencem de 6 a 8 de 8.
+  - **Plano novo:** espera o ataque do passo 6.000 em casa, sai com 36 e derruba os prédios numa ordem fixa. 23 de 32 sorteios; nos 24 que não serviram para escolher o plano, 16. É o jogador automático que mudou, não a fase.
+- **K-TELA-TELAS-E-TECLADO no placar:** as duas janelas, com todas as telas, sem controle fora, coberto ou sem foco. As fotos inteiras ficaram fora do git (são mais de cem); entraram quatro por janela.
