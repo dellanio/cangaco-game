@@ -15,8 +15,9 @@ import { CADA_TICKS, militares, ordensDoAtaque } from './jogador-da-campanha';
 import { lembrancaNova, ordensDaVila } from './jogador-da-vila';
 import type { Lembranca, PlanoDaVila } from './jogador-da-vila';
 
-/** `robo`: so ordens de tropa. Senao, um plano de vila. */
-type PlanoDeVencer = { readonly robo: 'ataque' | 'frente' } | PlanoDaVila;
+/** `robo`: so ordens de tropa; com `reune`, a tropa se junta uma vez naquele ponto antes do ataque, para quem vai a cavalo nao chegar sozinho. Senao, um
+ *  plano de vila. */
+type PlanoDeVencer = { readonly robo: 'ataque' | 'frente'; readonly reune?: readonly [number, number] } | PlanoDaVila;
 /**
  * O jeito natural de perder a fase:
  *  - `parado`: ninguem da ordem nenhuma;
@@ -53,6 +54,21 @@ function ordensContra(s: GameState, tipos: readonly string[], dados: GameData): 
   return porta === undefined ? [] : [{ type: 'MoveUnits', unidades, destino: { gx: porta.gx, gy: porta.gy } }];
 }
 
+/** Ate que distancia do ponto de encontro a tropa conta como junta, e que parte dela basta. */
+const JUNTA = { tiles: 9, parte: 0.85 } as const;
+
+/** Todos ao ponto de encontro. `null`: ja se juntaram, ou o inimigo apareceu, e o ataque comeca. */
+function ordensDoEncontro(s: GameState, [gx, gy]: readonly [number, number], dados: GameData): Command[] | null {
+  if (s.tick % CADA_TICKS !== 0) return [];
+  const tropa = militares(s, dados, LADO_DO_JOGADOR);
+  const longe = (a: { readonly gx: number; readonly gy: number }, b: { readonly gx: number; readonly gy: number }): number => Math.max(Math.abs(a.gx - b.gx), Math.abs(a.gy - b.gy));
+  const fora = tropa.filter((u) => longe(u, { gx, gy }) > JUNTA.tiles);
+  const ameaca = militares(s, dados).some((e) => tropa.some((u) => longe(u, e) <= JUNTA.tiles));
+  if (ameaca || fora.length <= tropa.length * (1 - JUNTA.parte)) return null;
+  const parados = fora.filter((u) => u.fsm === 'ocioso').map((u) => u.id);
+  return parados.length === 0 ? [] : [{ type: 'MoveUnits', unidades: parados, destino: { gx, gy } }];
+}
+
 function ordensDePerder(s: GameState, p: PlanoDePerder, dados: GameData): Command[] {
   if (p.como === 'parado') return [];
   if (p.como === 'ataque' || p.como === 'frente') return ordensDoAtaque(s, dados, p.como === 'ataque');
@@ -67,6 +83,11 @@ export function criarEstrategia(fase: string, quer: 'vencer' | 'perder', dados: 
   let lembra: Lembranca = lembrancaNova();
   const pensar = (s: GameState, l: Lembranca): readonly Command[] => {
     if (quer === 'perder') return ordensDePerder(s, plano.perder, dados);
+    if ('robo' in plano.vencer && plano.vencer.reune !== undefined && !l.saiu) {
+      const encontro = ordensDoEncontro(s, plano.vencer.reune, dados);
+      if (encontro !== null) return encontro;
+      l.saiu = true;
+    }
     return 'robo' in plano.vencer ? ordensDoAtaque(s, dados, plano.vencer.robo === 'ataque') : ordensDaVila(s, dados, plano.vencer, l);
   };
   return {

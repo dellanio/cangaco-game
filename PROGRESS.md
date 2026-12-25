@@ -3619,3 +3619,8 @@ com upstream em `origin/3d/claude-igreja`; portão de envio ligado neste reposit
 - **Quarta corrida oficial (2026-12-25): Piancó e Patos vencidas, Soledade perdida três vezes.**
   - **Causa:** o plano pede a tropa em fileiras largas, e a mão marchava com a largura padrão. Medido sem tela, tirar as fileiras derruba Soledade de 18 para 13 em 24 e Patos de 90% para 81%. A tropa chegava em fila e apanhava aos poucos.
   - **Conserto:** a mão aperta "− / + por fileira" no painel da tropa antes de marchar, como faz quem joga. No ensaio seguinte, Soledade foi vencida na primeira tentativa. O robô guarda a gravação de cada tentativa em `test-output/campanha-gravacoes/`.
+- **Quinta corrida oficial (2026-12-25): nove das dez fases vencidas pela interface, todas na primeira tentativa, das 09h48 às 15h13; Cabedelo perdido três vezes.** Também passaram: uma derrota por fase com o motivo, tentar de novo, a recarga depois da fase 3 e o salvar no meio
+  da fase 5. A prova exige as dez numa corrida só, e por isso nada disto está no placar.
+  - **Causa em Cabedelo:** a tropa marchava direto ao forte, e quem vai a cavalo chegava antes e morria sozinho. O plano agora reúne o bando uma vez fora do alcance do forte: 60 vitórias em 64.
+  - **A medida anterior enganava:** variava o sorteio do combate, que na fase é fixo. A medida certa mantém a semente da fase e varia o tempo dos gestos (45 a 100 passos entre olhadas). Por ela, vitória por tentativa: Piancó 23 de 24, Patos 21 de 24, Soledade 17 de 24,
+    Areia 15 de 24, Santa Rita 20 de 24 (sai mais cedo; antes 13), João Pessoa 45 de 48. Os números das corridas anteriores acima, com outro método, valem menos que estes.

@@ -5004,7 +5004,7 @@
             "semente": 101008,
             "tick": {
               "min": 300,
-              "max": 15717
+              "max": 15634
             },
             "clima": {
               "umDe": [
@@ -5033,7 +5033,7 @@
             "semente": 101008,
             "tick": {
               "min": 1,
-              "max": 15717
+              "max": 15634
             },
             "clima": {
               "umDe": [
@@ -5216,7 +5216,7 @@
             "semente": 101010,
             "tick": {
               "min": 300,
-              "max": 8381
+              "max": 9040
             },
             "clima": {
               "umDe": [
@@ -5245,7 +5245,7 @@
             "semente": 101010,
             "tick": {
               "min": 1,
-              "max": 8381
+              "max": 9040
             },
             "clima": {
               "umDe": [

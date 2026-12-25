@@ -138,9 +138,9 @@
           "hand_axe": 20
         }
       },
-      "atacarCom": 26,
-      "atacarDe": 4000,
-      "atacarAte": 6000,
+      "atacarCom": 22,
+      "atacarDe": 3000,
+      "atacarAte": 4800,
       "firme": true,
       "soQuemSaiu": true,
       "passada": 60,
@@ -165,7 +165,8 @@
   },
   "fase-10-cabedelo": {
     "vencer": {
-      "robo": "ataque"
+      "robo": "ataque",
+      "reune": [82, 51]
     },
     "perder": {
       "como": "parado"
