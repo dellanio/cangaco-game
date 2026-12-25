@@ -270,9 +270,21 @@ export function criarMao(aba, { dados, caixaDeTipo, posicaoDaUnidade, ehMilitar,
     }
     await comFerramenta('campo', async () => { for (const linha of linhas) await arrastar(linha); });
   }
+  /** Quantos por fileira, nos botoes de mais e menos do painel da tropa. O bando guarda a escolha: so a primeira marcha aperta varias vezes. */
+  async function emFileiras(quer) {
+    const agora = () => ver(() => Number(/\d+/.exec(document.querySelector('#painel-grupo [data-grupo="colunas"]')?.textContent ?? '')?.[0] ?? NaN));
+    for (let i = 0, antes = NaN; i < 14; i += 1) {
+      const n = await agora();
+      if (Number.isNaN(n) || n === quer || n === antes) return;
+      antes = n;
+      await apertar(`#painel-grupo [data-acao="${n < quer ? 'mais' : 'menos'}-colunas"]`);
+      await quadro();
+    }
+  }
   /** O botao direito no chao, com o arrasto que escolhe a frente. */
   async function marchar(s, c) {
     await escolher(s, c.unidades);
+    if (c.colunas !== undefined) await emFileiras(c.colunas);
     const passo = c.direcao === undefined ? null : PASSOS[c.direcao];
     const frente = passo === null ? [] : [{ gx: c.destino.gx + passo[0] * 2, gy: c.destino.gy + passo[1] * 2 }];
     const [de, ate] = await enquadrar([c.destino, ...frente]);

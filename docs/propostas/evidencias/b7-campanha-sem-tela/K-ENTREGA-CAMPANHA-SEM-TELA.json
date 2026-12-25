@@ -19,21 +19,21 @@
   },
   "fase-02-patos:vencer": {
     "fim": "vitoria",
-    "tick": 12333,
+    "tick": 11320,
     "motivo": null,
     "ordens": {
       "PlaceRoad": 6,
-      "MoveUnits": 15,
+      "MoveUnits": 20,
       "PlaceBlueprint": 4,
       "EnqueueTraining": 21,
       "SetProductionQuota": 2,
       "TrainSoldier": 18,
-      "AttackUnit": 31,
+      "AttackUnit": 33,
       "FeedUnits": 2,
       "AttackBuilding": 6
     },
     "recusas": {},
-    "hash": "66e8c28f79051469"
+    "hash": "246b172d66f4dd28"
   },
   "fase-03-soledade:vencer": {
     "fim": "vitoria",
@@ -87,21 +87,21 @@
   },
   "fase-06-areia:vencer": {
     "fim": "vitoria",
-    "tick": 15510,
+    "tick": 12535,
     "motivo": null,
     "ordens": {
       "PlaceRoad": 9,
-      "EnqueueTraining": 38,
-      "MoveUnits": 127,
+      "EnqueueTraining": 36,
+      "MoveUnits": 28,
       "PlaceBlueprint": 6,
       "TrainSoldier": 30,
       "SetProductionQuota": 2,
       "FeedUnits": 5,
-      "AttackUnit": 54,
-      "AttackBuilding": 2
+      "AttackUnit": 36,
+      "AttackBuilding": 1
     },
     "recusas": {},
-    "hash": "863bf39e75c8d7b3"
+    "hash": "d828e9697e3afa2e"
   },
   "fase-07-itabaiana:vencer": {
     "fim": "vitoria",

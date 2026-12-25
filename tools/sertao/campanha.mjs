@@ -187,7 +187,11 @@ async function jogar(aba, fase, intencao, { salvarNoMeio = false } = {}) {
     }
     r.naTela = (await texto(aba, '#fim-de-partida')).replace(/\s*\n\s*/g, ' | ');
     if (r.resultado === 'derrota') r.capturas.derrota = await capturar(aba, fase.id, intencao === 'perder' ? 'derrota' : 'derrota-sem-querer');
-    Object.assign(r, refazer(JSON.parse(await aba.evaluate(() => window.__cangaco.gravacao())), dados, r));
+    const gravada = await aba.evaluate(() => window.__cangaco.gravacao());
+    // fora do git: para entender depois uma tentativa perdida
+    mkdirSync(path.join(RAIZ, 'test-output/campanha-gravacoes'), { recursive: true });
+    writeFileSync(path.join(RAIZ, `test-output/campanha-gravacoes/${fase.id}-${intencao}-${Date.now()}.json`), gravada ?? 'null');
+    Object.assign(r, refazer(JSON.parse(gravada), dados, r));
   }
   r.pedidas = contar(r.pedidas);
   console.log(`     ${fase.id} (${intencao}): ${r.resultado} no passo ${r.tick}; ${r.segundosDeRelogio} s; ${r.gestosQueNaoPegaram.length} gestos nao pegaram; recusas ${JSON.stringify(r.recusas ?? {})}`);

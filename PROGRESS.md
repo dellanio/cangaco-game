@@ -3616,3 +3616,6 @@ com upstream em `origin/3d/claude-igreja`; portão de envio ligado neste reposit
 - **O registro do placar guardava uma prova por cima da outra** quando duas tinham o mesmo nome de arquivo. Foi o que invalidou a prova das telas (1366 e 1920 passaram, mas só um resultado ficou guardado), e invalidaria a da campanha. `registrar.mjs` agora usa o nome da
   prova nesse caso. **As telas ainda não valem no placar:** falta repetir a corrida.
 - **K-ENTREGA-FALHAS-HERDADAS: 57 de 57 passam na nuvem**, com os 31 roteiros de tela. Como o plano da campanha mudou depois, a prova é refeita no fim.
+- **Quarta corrida oficial (2026-12-25): Piancó e Patos vencidas, Soledade perdida três vezes.**
+  - **Causa:** o plano pede a tropa em fileiras largas, e a mão marchava com a largura padrão. Medido sem tela, tirar as fileiras derruba Soledade de 18 para 13 em 24 e Patos de 90% para 81%. A tropa chegava em fila e apanhava aos poucos.
+  - **Conserto:** a mão aperta "− / + por fileira" no painel da tropa antes de marchar, como faz quem joga. No ensaio seguinte, Soledade foi vencida na primeira tentativa. O robô guarda a gravação de cada tentativa em `test-output/campanha-gravacoes/`.

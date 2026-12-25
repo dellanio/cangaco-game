@@ -1,9 +1,9 @@
 {
-  "commit": "4535fb65f1b23783d4d0e92482c17ebaf9a24dae",
+  "commit": "48916a59afa5bc4120de457939c7630589bcbaf9",
   "arvoreLimpa": true,
   "base": "2af05d4a835d21aefe9ebf6981a6a7fb608c9430",
   "total": 57,
-  "passaram": 57,
+  "passaram": 56,
   "grupos": [
     {
       "id": "mundo-deslocado",
@@ -369,7 +369,7 @@
       "nome": "I-ARTE-CARGAS-PINTADAS",
       "grupo": "roteiro-que-nao-acompanhou",
       "conserto": "e5119d7c",
-      "resultado": "passou",
+      "resultado": "codigo 1",
       "corrida": [
         "tools/shot.js"
       ]
@@ -655,5 +655,8 @@
       ]
     }
   ],
-  "falhas": []
+  "falhas": [
+    "shotTodos: I-ARTE-CARGAS-PINTADAS — codigo 1",
+    "56 de 57 falhas da base passam"
+  ]
 }
