@@ -11757,6 +11757,17 @@ passo seguinte ele tentava o mesmo posto, para sempre. No KaM o lugar é sortead
 3. Com todos os postos alcançáveis, a escolha é a de antes, na mesma ordem: as gravações e referências não mudam. A que mudar é explicada no `PROGRESS.md` antes de regravada.
 4. Nenhum posto repetido entre obreiros, nenhum tile com dois civis fora, e as invariantes de tarefa e de máquina de estados valem em todo passo, nos dois casos.
 
+#### K-OBRA-SAIDA-DO-CANTEIRO — quem a planta pegou por baixo consegue sair, com o obreiro no caminho
+Achado na campanha jogada pela interface, em Areia: em três de sete tentativas a casa de armas nunca ficou pronta. A planta foi marcada em cima de dois carregadores ociosos. Eles receberam a tarefa de buscar a última tábua, e a
+saída passava pela célula do obreiro que esperava essa tábua. O obreiro cede o lugar indo a outro posto ou trocando de célula com quem espera (I-MOVIMENTO-OBREIRO-OCUPA-O-CANTEIRO). Não havia outro posto fora do caminho, e a troca é
+proibida, porque a célula de quem espera é da planta. Ninguém se mexia mais, e a obra parava para sempre.
+**Aceite (escrito antes do código), só simulação:**
+1. Carregador dentro da planta, com o obreiro no posto por onde ele sai e nenhum outro posto livre: o obreiro dá um passo de lado para fora do caminho, o carregador sai, e o obreiro volta ao mesmo posto sem largar a tarefa.
+   O mesmo teste reprova no código de antes.
+2. A gravação de Areia em que a obra parou, refeita com a regra nova, termina a casa de armas.
+3. Onde já havia outro posto ou a troca cabia, nada muda.
+4. Nenhum tile com dois civis fora, e as invariantes de tarefa e de máquina de estados valem em todo passo.
+
 #### K-MOVIMENTO-RODA-FECHADA — três soldados não se prendem um no lugar do outro
 Achado nas partidas sem tela do B7. Em Patos, três cabras do jogador ficaram do passo 7.057 até o fim da fase em "marchando", sem sair do lugar, e nenhuma ordem nova os soltou. O alvo morreu com o da frente no meio de um passo; ele largou o passo
 e voltou à célula que o segundo já estava ocupando, e a ordem seguinte o mandou para a célula do terceiro. Cada um ficou no fim do passo, esperando o da frente sair. A regra de espera trata quem está saindo como caminho livre
