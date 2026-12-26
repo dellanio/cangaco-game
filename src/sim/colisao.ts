@@ -111,7 +111,7 @@ export function ehObreiroNoPosto(u: Unidade): boolean {
  * I-MOVIMENTO-OBREIRO-OCUPA-O-CANTEIRO (opcao (a) do operador, 2026-10-11) — o obreiro no posto CEDE o
  * lugar a quem espera o tile dele: vai, andando, a outro posto livre da mesma obra (fora do caminho de
  * quem espera), sem largar a tarefa; sem posto livre, troca de lugar com quem espera e volta ao mesmo
- * posto depois. Em `indo_a_obra`, ao chegar, a FSM reavalia a obra (o progresso da obra fica).
+ * posto depois; se nem a troca cabe, da um passo de lado e volta. Em `indo_a_obra`, ao chegar, a FSM reavalia a obra (o progresso da obra fica).
  */
 function cederOPosto(state: GameState, o: Unidade, w: Unidade, dados: GameData): GameState {
   const obraId = o.fsmData.tarefa === undefined ? undefined : state.jobs.tarefas.porId[o.fsmData.tarefa];
@@ -126,8 +126,15 @@ function cederOPosto(state: GameState, o: Unidade, w: Unidade, dados: GameData):
     return trocarUnidades(state, indo);
   }
   // sem posto livre fora do caminho: troca de lugar com quem espera, os dois andando, e volta ao posto
-  if ((w.fsmData.progresso ?? 0) !== 0 || !passoAndavel(state, o, w, 'livre', dados)) return state;
+  if ((w.fsmData.progresso ?? 0) !== 0) return state;
   const posto = o.fsmData.posto as TileDeGrid;
+  // K-OBRA-SAIDA-DO-CANTEIRO: quem espera esta dentro da planta, marcada em cima dele, e ali o obreiro nao pisa
+  if (!passoAndavel(state, o, w, 'livre', dados)) {
+    const lado = VIZINHOS_8.map((d) => ({ gx: o.gx + d.gx, gy: o.gy + d.gy })).find((t) => !noCaminho(t) && !reservadoPorCiclo(state, o, t, dados)
+      && passoNovoAndavel(state, o, t, 'livre', dados) && passoNovoAndavel(state, t, posto, 'livre', dados));
+    if (lado === undefined) return state;
+    return trocarUnidades(state, { ...semMarcas(o), fsm: 'indo_a_obra', fsmData: { tarefa: o.fsmData.tarefa as string, posto, caminho: [lado, posto], progresso: 0 } });
+  }
   const trocado: Unidade = { ...semMarcas(o), fsm: 'indo_a_obra', fsmData: { tarefa: o.fsmData.tarefa as string, posto, caminho: [{ gx: w.gx, gy: w.gy }, posto], progresso: 0, largada: true } };
   const quemEspera: Unidade = { ...w, fsmData: { ...w.fsmData, largada: true } };
   return trocarUnidades(state, trocado, quemEspera);
