@@ -3624,3 +3624,9 @@ com upstream em `origin/3d/claude-igreja`; portão de envio ligado neste reposit
   - **Causa em Cabedelo:** a tropa marchava direto ao forte, e quem vai a cavalo chegava antes e morria sozinho. O plano agora reúne o bando uma vez fora do alcance do forte: 60 vitórias em 64.
   - **A medida anterior enganava:** variava o sorteio do combate, que na fase é fixo. A medida certa mantém a semente da fase e varia o tempo dos gestos (45 a 100 passos entre olhadas). Por ela, vitória por tentativa: Piancó 23 de 24, Patos 21 de 24, Soledade 17 de 24,
     Areia 15 de 24, Santa Rita 20 de 24 (sai mais cedo; antes 13), João Pessoa 45 de 48. Os números das corridas anteriores acima, com outro método, valem menos que estes.
+- **Sexta corrida oficial (2026-12-25, 16h51 a 00h05): as dez fases perdidas e vencidas pela interface, numa corrida só, com a volta a Piancó no fim; o registro recusou.** Faltavam duas fotos: o meio de Boqueirão e o de Campina Grande.
+  - **Causa:** defeito do robô. Ele fotografava o meio quando a tropa saía de casa, e essas duas fases se vencem defendendo. **Conserto:** nelas o meio é a primeira ordem de ataque à tropa (`tools/sertao/meio.mjs`, com teste), e vitória sem a foto reprova na própria fase.
+  - Santa Rita só foi vencida na terceira tentativa, a última permitida (passo 10.420 de 12.000).
+- **Sétima corrida (2026-12-26): sete fases vencidas, com as fotos que faltavam, e a máquina da nuvem foi desligada.** Horas depois ela caiu de novo, no meio da prova das telas.
+  - **Aceite 9, novo:** a campanha interrompida continua do começo da fase em que parou, com o perfil que o jogo gravou, só com o mesmo código, build, navegador e densidade. Derrota sofrida continua gasta, e cada interrupção fica em `campanha.json`. A regra está em
+    `tools/sertao/retomada.mjs`, com teste.
