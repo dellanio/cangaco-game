@@ -9,6 +9,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { createServer } from 'vite';
 import { criarMao, ZOOM } from './mao.mjs';
+import { horaDoMeio, soDefende } from './meio.mjs';
 import { abrirJogo, fotoInteira, lerPlaca, RAIZ } from './navegador.mjs';
 
 const args = process.argv.slice(2);
@@ -27,7 +28,7 @@ const SALVAR_NO_MEIO_DE = 5;
 
 const node = await createServer({ root: RAIZ, configFile: false, server: { middlewareMode: true, hmr: false, watch: null, ws: false }, appType: 'custom', logLevel: 'error', optimizeDeps: { noDiscovery: true } });
 const carregarTs = (m) => node.ssrLoadModule(m);
-const { criarEstrategia } = await carregarTs('/tests/helpers/estrategias-da-campanha.ts');
+const { criarEstrategia, PLANOS } = await carregarTs('/tests/helpers/estrategias-da-campanha.ts');
 const { dadosDaFase, faseDaCampanha } = await carregarTs('/src/sim/fase.ts');
 const { rawGameData } = await carregarTs('/src/sim/data/raw.ts');
 const { caixaDeTipo } = await carregarTs('/src/sim/footprint.ts');
@@ -138,6 +139,7 @@ async function jogar(aba, fase, intencao, { salvarNoMeio = false } = {}) {
   // o jogo so corre no afastamento maximo: a foto do fim sai com a aproximacao exata que o placar declara, acabe a partida quando acabar
   await mao.zoom(ZOOM.min);
   let avisar = 1500;
+  const defende = intencao === 'vencer' && soDefende(PLANOS[fase.id].vencer);
   let proxima = OLHADA; let meio = false; let salvo = !salvarNoMeio;
   for (;;) {
     let agora = await relogio(aba);
@@ -175,7 +177,7 @@ async function jogar(aba, fase, intencao, { salvarNoMeio = false } = {}) {
       }
       if ((await relogio(aba)).fim !== null) break;
     }
-    if (!meio && estrategia.saiu && s.tick > 300) { meio = true; await mao.zoom(ZOOM.min); r.decisivas.push({ tick: s.tick, ordem: 'a tropa saiu de casa' }); r.capturas.meio = await capturar(aba, fase.id, 'meio'); }
+    if (!meio && horaDoMeio({ passo: s.tick, saiu: estrategia.saiu, defende, mandouAtacar: r.pedidas.includes('AttackUnit') })) { meio = true; await mao.zoom(ZOOM.min); r.decisivas.push({ tick: s.tick, ordem: defende ? 'a tropa enfrenta o ataque' : 'a tropa saiu de casa' }); r.capturas.meio = await capturar(aba, fase.id, 'meio'); }
   }
   const fim = await ler(aba);
   Object.assign(r, { resultado: fim.partida?.fim ?? 'em-curso', tick: fim.tick - (fim.fase?.inicio ?? 0), hash: await aba.evaluate(() => window.__sertao.hash()), marcos: fim.fase?.marcos ?? {}, segundosDeRelogio: Math.round((Date.now() - inicio) / 1000) });
@@ -274,6 +276,8 @@ async function faseInteira(aba, fase, querem = ['perder', 'vencer']) {
       if (t.desistiu !== undefined) { afirmar(false, `${fase.id}: o prazo do robo acabou no passo ${t.desistiu} sem desfecho (${intencao})`); return false; }
       afirmar(t.repete === true, `${fase.id}: a gravacao refeita sem tela da o mesmo fim (${JSON.stringify(t.refeita)})`);
       venceu = t.resultado === 'vitoria';
+      // sem a foto a prova nao vale: melhor parar aqui do que descobrir no registro, seis horas depois
+      if (venceu && !afirmar(t.capturas.meio !== undefined, `${fase.id}: ha foto do meio da partida`)) return false;
       if (intencao === 'perder' && !afirmar(t.resultado === 'derrota' && t.naTela.length > 20, `${fase.id}: a derrota aparece com o motivo: ${t.naTela}`)) return venceu;
       if (t.resultado === 'derrota' && (intencao === 'perder' ? querem.length > 1 : n < TENTATIVAS)) {
         await irPor(aba, '#fim-de-partida [data-acao="tentar-de-novo"]');

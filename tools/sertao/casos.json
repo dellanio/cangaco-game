@@ -4187,6 +4187,7 @@
         "tools/sertao/foto.mjs",
         "tools/sertao/campanha.mjs",
         "tools/sertao/mao.mjs",
+        "tools/sertao/meio.mjs",
         "tests/helpers/jogador-da-campanha.ts",
         "tests/helpers/jogador-da-vila.ts",
         "tests/helpers/estrategias-da-campanha.ts",
