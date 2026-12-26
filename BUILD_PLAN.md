@@ -11866,6 +11866,9 @@ de `sertao.html`, num perfil novo, como uma pessoa joga.
 7. Pelo menos os cliques de painel acontecem com o jogo andando e o botão apertado por 150 ms (`CLAUDE.md` §8).
 8. **A foto tirada com o jogo andando** declara no placar a faixa de passos e a lista das estações que valem. Fora da lista, sem estação ou com a lista vazia, a prova reprova. Lado, semente, fase,
    aproximação e tamanho continuam exatos.
+9. **Máquina desligada no meio não apaga o que já foi jogado (2026-12-26, antes do código; a da nuvem caiu duas vezes numa manhã).** A corrida retomada recomeça no início da fase em que
+   parou, pelo menu, com o perfil que o próprio jogo gravou. Só retoma com as mesmas entradas do caso, o mesmo navegador e a mesma densidade; senão, começa do zero. Derrota já sofrida continua contando nas três
+   tentativas. Falha já registrada continua registrada, e corrida que reprovou não se retoma. Cada interrupção fica em `campanha.json`, com a fase e a hora.
 
 ### Bloco B8 — acabamento, medidas e entrega
 O B8 não acrescenta conteúdo. Ele mede, corrige e prova. Tempo de relógio é evidência; o que a suíte afirma é contagem, hash e estado. As metas são as do §6 do pedido e
