@@ -23677,6 +23677,1049 @@
           "sha256": "49567ca88ada3063dda8fc7d55a7fffc7c843831574dcd876f4766ef0e99fa07"
         }
       ]
+    },
+    {
+      "caso": "b8-manifesto",
+      "comando": "node tools/sertao/manifesto.mjs --conferir",
+      "saida": 0,
+      "commit": "6ee7247228275002f826dfcc257d8d72865dae2e",
+      "quando": "2026-12-26T22:36:15.566Z",
+      "segundos": 2,
+      "hashDasEntradas": "377ef6bdb9119e75a793bf5366fe58e139b78e94d2cf8185e5d89aa3943f9c5e",
+      "testes": [
+        {
+          "arquivo": "tests/sertao/K-ARTE-MANIFESTO-DA-ENTREGA.test.ts",
+          "passaram": 5,
+          "falharam": 0,
+          "pulados": 0
+        }
+      ],
+      "provas": []
+    },
+    {
+      "caso": "b7-regras-novas",
+      "comando": "node tools/gerar-fases.mjs --conferir",
+      "saida": 0,
+      "commit": "6ee7247228275002f826dfcc257d8d72865dae2e",
+      "quando": "2026-12-26T22:36:18.224Z",
+      "segundos": 7,
+      "hashDasEntradas": "1c1fed643c587359dc3040dd7cbf9077f9d14733c8d568293a8f92ae204245f3",
+      "testes": [
+        {
+          "arquivo": "tests/K-COMBATE-FASE-COM-MARCOS.test.ts",
+          "passaram": 11,
+          "falharam": 0,
+          "pulados": 0
+        }
+      ],
+      "provas": [
+        {
+          "id": "fuga",
+          "caminho": "docs/propostas/evidencias/b7-regras-novas/K-COMBATE-FASE-COM-MARCOS-fuga.json",
+          "sha256": "598af31c984d8107bc1531f682e2197bcd188754c3bfae3ba9602f3d7fa581e6"
+        },
+        {
+          "id": "portao",
+          "caminho": "docs/propostas/evidencias/b7-regras-novas/K-COMBATE-FASE-COM-MARCOS-portao.json",
+          "sha256": "668f707c833dfafb18c8babd53d27ece4cc87b28d5fd852be0a031346c17781f"
+        }
+      ]
+    },
+    {
+      "caso": "b7-alvos-sem-tela",
+      "comando": "node tools/trava-de-testes.js node tools/jogar-campanha.js",
+      "saida": 0,
+      "commit": "6ee7247228275002f826dfcc257d8d72865dae2e",
+      "quando": "2026-12-26T22:36:25.689Z",
+      "segundos": 172,
+      "hashDasEntradas": "b355a5b84afc34cc2377d245235ac62f6f7b43ca4a629e7129ae1ba2426ea8e1",
+      "testes": [
+        {
+          "arquivo": "tests/K-COMBATE-FASE-COM-MARCOS.test.ts",
+          "passaram": 11,
+          "falharam": 0,
+          "pulados": 0
+        }
+      ],
+      "provas": [
+        {
+          "id": "alvos",
+          "caminho": "docs/propostas/evidencias/b7-alvos-sem-tela/I-COMBATE-CAMPANHA-JOGADA.json",
+          "sha256": "b0e7948b9fec70e951488a0a27c78c29ae4b2cb2de9ca8dcf1212004551a52c1"
+        }
+      ]
+    },
+    {
+      "caso": "b7-campanha-sem-tela",
+      "comando": "node tools/trava-de-testes.js npx vitest run --config vitest.longo.config.mts tests/K-ENTREGA-CAMPANHA-PELA-INTERFACE.longo.test.ts",
+      "saida": 0,
+      "commit": "6ee7247228275002f826dfcc257d8d72865dae2e",
+      "quando": "2026-12-26T22:39:17.775Z",
+      "segundos": 170,
+      "hashDasEntradas": "c46b3db630a6e7facde232c68e76a0c119e0b304da565deae8df1501d0f5c72e",
+      "testes": [],
+      "provas": [
+        {
+          "id": "campanha",
+          "caminho": "docs/propostas/evidencias/b7-campanha-sem-tela/K-ENTREGA-CAMPANHA-SEM-TELA.json",
+          "sha256": "d6080add109d44f2116453b9117b5f46e04ccbffdebca394b92e9d4d3f2fb0ef"
+        }
+      ]
+    },
+    {
+      "caso": "b7-roteiro-na-tela",
+      "comando": "npm run shot -- K-TELA-ROTEIRO-DA-CAMPANHA",
+      "saida": 0,
+      "commit": "6ee7247228275002f826dfcc257d8d72865dae2e",
+      "quando": "2026-12-26T22:42:08.118Z",
+      "segundos": 437,
+      "hashDasEntradas": "f900e2f1249205319862e20294cd7d90e1b584815631b808de688dca074c1637",
+      "testes": [
+        {
+          "arquivo": "tests/sertao/K-TELA-ROTEIRO-DA-CAMPANHA.test.ts",
+          "passaram": 9,
+          "falharam": 0,
+          "pulados": 0
+        }
+      ],
+      "provas": [
+        {
+          "id": "roteiro",
+          "caminho": "docs/propostas/evidencias/b7-roteiro-na-tela/K-TELA-ROTEIRO-DA-CAMPANHA.json",
+          "sha256": "149423cfbab09d6bf55603c007368b44764140625a8e8dfaeba3bbff82e56125"
+        }
+      ]
+    },
+    {
+      "caso": "b8-hud",
+      "comando": "node tools/trava-de-testes.js node tools/sertao/paginas.mjs --so hud",
+      "saida": 0,
+      "commit": "6ee7247228275002f826dfcc257d8d72865dae2e",
+      "quando": "2026-12-26T22:49:25.160Z",
+      "segundos": 192,
+      "hashDasEntradas": "7f799512975345702046c3c69d3f276ad4e3170f8e92b367790ec39fb32b3147",
+      "testes": [
+        {
+          "arquivo": "tests/sertao/K-TELA-SERTAO-ISOLAMENTO.test.ts",
+          "passaram": 8,
+          "falharam": 0,
+          "pulados": 0
+        }
+      ],
+      "provas": [
+        {
+          "id": "hud",
+          "caminho": "docs/propostas/evidencias/b8-hud/hud.json",
+          "sha256": "c911d3c2fd5931a1140d16ec032a614f4c9d3d278b43b8c769da9f367c7ef4f6"
+        }
+      ]
+    },
+    {
+      "caso": "b8-som-da-partida",
+      "comando": "node tools/trava-de-testes.js node tools/sertao/som-da-partida.mjs",
+      "saida": 0,
+      "commit": "6ee7247228275002f826dfcc257d8d72865dae2e",
+      "quando": "2026-12-26T22:52:37.477Z",
+      "segundos": 115,
+      "hashDasEntradas": "9b0c54690b58d364a4baa975ea36a3487b9d49808a08cdc8d36cacfd15e6ea1e",
+      "testes": [
+        {
+          "arquivo": "tests/sertao/K-TELA-AUDIO-DA-PARTIDA.test.ts",
+          "passaram": 3,
+          "falharam": 0,
+          "pulados": 0
+        }
+      ],
+      "provas": [
+        {
+          "id": "audio",
+          "caminho": "docs/propostas/evidencias/b8-som-da-partida/audio.json",
+          "sha256": "c073b926cc071e36a6dfdf2dae4e54e5b7ee05ae3a75ed29cb54774fb7c220a0"
+        }
+      ]
+    },
+    {
+      "caso": "b7-paisagens-no-build",
+      "comando": "node tools/trava-de-testes.js node tools/sertao/paisagens.mjs",
+      "saida": 0,
+      "commit": "6ee7247228275002f826dfcc257d8d72865dae2e",
+      "quando": "2026-12-26T22:54:32.564Z",
+      "segundos": 1892,
+      "hashDasEntradas": "1fd92fe3f23e35f4150d78c83252aac80066016a82813d711937b4fd28804fa1",
+      "testes": [
+        {
+          "arquivo": "tests/sertao/K-ARTE-PAISAGEM-DAS-DEZ-FASES.test.ts",
+          "passaram": 37,
+          "falharam": 0,
+          "pulados": 0
+        }
+      ],
+      "provas": [
+        {
+          "id": "paisagens",
+          "caminho": "docs/propostas/evidencias/b7-paisagens-no-build/paisagens.json",
+          "sha256": "750f90945c42f70a7ccef9ac0a14ed801e5c5760a1a4fbd5a791820c1314e004"
+        },
+        {
+          "id": "critica",
+          "caminho": "docs/propostas/evidencias/b7-paisagens-no-build/critica.json",
+          "sha256": "bb160de685268a86f21372bf882cf08927494d219d7453c17cf7ae414757569b"
+        },
+        {
+          "id": "fase-01-pianco-abertura",
+          "caminho": "docs/propostas/evidencias/b7-paisagens-no-build/fase-01-pianco-abertura.jpg",
+          "sha256": "6e488a67c79eb37de95d0963ae66d4a9d4468e64661b5ad1762901f2298dfecd",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 44,
+              "centro": [
+                22.5,
+                22
+              ]
+            },
+            "lado": 0,
+            "semente": 101001,
+            "tick": 3,
+            "hash": "9cc1204a08ff1d1c",
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "perfil": "leve",
+            "placa": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "semModelo": [],
+            "leitura": "cor",
+            "nevoa": true,
+            "sha256": "6e488a67c79eb37de95d0963ae66d4a9d4468e64661b5ad1762901f2298dfecd"
+          }
+        },
+        {
+          "id": "fase-01-pianco-acampamento",
+          "caminho": "docs/propostas/evidencias/b7-paisagens-no-build/fase-01-pianco-acampamento.jpg",
+          "sha256": "6365646f311f4559f41b3a14098ce5d01ae4ec1e33daa3dff442132bd6f6ca0f",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 44,
+              "centro": [
+                80.5,
+                56.5
+              ]
+            },
+            "lado": 0,
+            "semente": 101001,
+            "tick": 3,
+            "hash": "9cc1204a08ff1d1c",
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "perfil": "leve",
+            "placa": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "semModelo": [],
+            "leitura": "cor",
+            "nevoa": false,
+            "sinal": "caatinga aberta em volta do acampamento",
+            "sha256": "6365646f311f4559f41b3a14098ce5d01ae4ec1e33daa3dff442132bd6f6ca0f"
+          }
+        },
+        {
+          "id": "fase-02-patos-abertura",
+          "caminho": "docs/propostas/evidencias/b7-paisagens-no-build/fase-02-patos-abertura.jpg",
+          "sha256": "3fb539922434c95244d5db20db4f8fb5595d4f6e742a34c13daa396417ac542f",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 44,
+              "centro": [
+                23.5,
+                30
+              ]
+            },
+            "lado": 0,
+            "semente": 101002,
+            "tick": 3,
+            "hash": "d71e5d335db0d5e5",
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "perfil": "leve",
+            "placa": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "semModelo": [],
+            "leitura": "cor",
+            "nevoa": true,
+            "sha256": "3fb539922434c95244d5db20db4f8fb5595d4f6e742a34c13daa396417ac542f"
+          }
+        },
+        {
+          "id": "fase-02-patos-segundo-vau",
+          "caminho": "docs/propostas/evidencias/b7-paisagens-no-build/fase-02-patos-segundo-vau.jpg",
+          "sha256": "a0e0a95035417d1a26e9acfe1049e7ce399fb1977c259636a16d1d90bb949dd6",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 44,
+              "centro": [
+                98.5,
+                65.5
+              ]
+            },
+            "lado": 0,
+            "semente": 101002,
+            "tick": 3,
+            "hash": "d71e5d335db0d5e5",
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "perfil": "leve",
+            "placa": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "semModelo": [],
+            "leitura": "cor",
+            "nevoa": false,
+            "sinal": "o outro vau, mais perto do entreposto",
+            "sha256": "a0e0a95035417d1a26e9acfe1049e7ce399fb1977c259636a16d1d90bb949dd6"
+          }
+        },
+        {
+          "id": "fase-02-patos-vau",
+          "caminho": "docs/propostas/evidencias/b7-paisagens-no-build/fase-02-patos-vau.jpg",
+          "sha256": "f2c3e5ded242e8df8df089142bef728c48ff4741da4c5bdb5ce5e657d8ed722a",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 44,
+              "centro": [
+                40.5,
+                67.5
+              ]
+            },
+            "lado": 0,
+            "semente": 101002,
+            "tick": 3,
+            "hash": "d71e5d335db0d5e5",
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "perfil": "leve",
+            "placa": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "semModelo": [],
+            "leitura": "cor",
+            "nevoa": false,
+            "sinal": "leito de areia, pocos e carnauba; o vau com o caminho pisado",
+            "sha256": "f2c3e5ded242e8df8df089142bef728c48ff4741da4c5bdb5ce5e657d8ed722a"
+          }
+        },
+        {
+          "id": "fase-03-soledade-abertura",
+          "caminho": "docs/propostas/evidencias/b7-paisagens-no-build/fase-03-soledade-abertura.jpg",
+          "sha256": "73aa2139c207dc86fc4b552e9990e762b246a9294c08220ac87e91629d2ddc46",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 44,
+              "centro": [
+                16.363636363636363,
+                60.5
+              ]
+            },
+            "lado": 0,
+            "semente": 101003,
+            "tick": 3,
+            "hash": "2ce0c06e7f9e088b",
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "perfil": "leve",
+            "placa": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "semModelo": [],
+            "leitura": "cor",
+            "nevoa": true,
+            "sha256": "73aa2139c207dc86fc4b552e9990e762b246a9294c08220ac87e91629d2ddc46"
+          }
+        },
+        {
+          "id": "fase-03-soledade-atalho",
+          "caminho": "docs/propostas/evidencias/b7-paisagens-no-build/fase-03-soledade-atalho.jpg",
+          "sha256": "875afd157b0c0ef31fdb6efa9a576f09138de43cfea1e1e215f1eab2a7902fd0",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 44,
+              "centro": [
+                96.5,
+                40.5
+              ]
+            },
+            "lado": 0,
+            "semente": 101003,
+            "tick": 3,
+            "hash": "2ce0c06e7f9e088b",
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "perfil": "leve",
+            "placa": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "semModelo": [],
+            "leitura": "cor",
+            "nevoa": false,
+            "sinal": "a boca do atalho entre as serras",
+            "sha256": "875afd157b0c0ef31fdb6efa9a576f09138de43cfea1e1e215f1eab2a7902fd0"
+          }
+        },
+        {
+          "id": "fase-03-soledade-postos",
+          "caminho": "docs/propostas/evidencias/b7-paisagens-no-build/fase-03-soledade-postos.jpg",
+          "sha256": "ddd709fa821421facf6a771cb0c838e6d0d811e8e4656fc285295c087a2f1146",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 44,
+              "centro": [
+                62.5,
+                60.5
+              ]
+            },
+            "lado": 0,
+            "semente": 101003,
+            "tick": 3,
+            "hash": "2ce0c06e7f9e088b",
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "perfil": "leve",
+            "placa": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "semModelo": [],
+            "leitura": "cor",
+            "nevoa": false,
+            "sinal": "os postos no vale, com a torre",
+            "sha256": "ddd709fa821421facf6a771cb0c838e6d0d811e8e4656fc285295c087a2f1146"
+          }
+        },
+        {
+          "id": "fase-04-boqueirao-abertura",
+          "caminho": "docs/propostas/evidencias/b7-paisagens-no-build/fase-04-boqueirao-abertura.jpg",
+          "sha256": "aea83182a50b574c0cd2751746096f0fd4f0bae54a074ed3e23b08136b7bb2c9",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 44,
+              "centro": [
+                59.5,
+                77.5
+              ]
+            },
+            "lado": 0,
+            "semente": 101004,
+            "tick": 3,
+            "hash": "6bc9ced468bd2c3c",
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "perfil": "leve",
+            "placa": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "semModelo": [],
+            "leitura": "cor",
+            "nevoa": true,
+            "sha256": "aea83182a50b574c0cd2751746096f0fd4f0bae54a074ed3e23b08136b7bb2c9"
+          }
+        },
+        {
+          "id": "fase-04-boqueirao-acude",
+          "caminho": "docs/propostas/evidencias/b7-paisagens-no-build/fase-04-boqueirao-acude.jpg",
+          "sha256": "8684cf300d2ff8cace53c7428d9644e2ac9c2582b10d2ebaa9644b1b3fe784e1",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 44,
+              "centro": [
+                62.5,
+                62.5
+              ]
+            },
+            "lado": 0,
+            "semente": 101004,
+            "tick": 3,
+            "hash": "6bc9ced468bd2c3c",
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "perfil": "leve",
+            "placa": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "semModelo": [],
+            "leitura": "cor",
+            "nevoa": false,
+            "sinal": "o espelho d agua cheio, a margem molhada e a vila encostada nele",
+            "sha256": "8684cf300d2ff8cace53c7428d9644e2ac9c2582b10d2ebaa9644b1b3fe784e1"
+          }
+        },
+        {
+          "id": "fase-05-campina-grande-abertura",
+          "caminho": "docs/propostas/evidencias/b7-paisagens-no-build/fase-05-campina-grande-abertura.jpg",
+          "sha256": "d6d55a1b51c29f1563849b54b9a76e5da53fac530f23b4893ba8aac9fda07cd4",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 44,
+              "centro": [
+                40.5,
+                62
+              ]
+            },
+            "lado": 0,
+            "semente": 101005,
+            "tick": 3,
+            "hash": "6a2af91148ec9dc2",
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "perfil": "leve",
+            "placa": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "semModelo": [],
+            "leitura": "cor",
+            "nevoa": true,
+            "sha256": "d6d55a1b51c29f1563849b54b9a76e5da53fac530f23b4893ba8aac9fda07cd4"
+          }
+        },
+        {
+          "id": "fase-05-campina-grande-feira",
+          "caminho": "docs/propostas/evidencias/b7-paisagens-no-build/fase-05-campina-grande-feira.jpg",
+          "sha256": "cf468369006cd273d8e278f660707df6fbc669088bd83d45f4e9d9f92a23416a",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 44,
+              "centro": [
+                64.5,
+                63.5
+              ]
+            },
+            "lado": 0,
+            "semente": 101005,
+            "tick": 3,
+            "hash": "6a2af91148ec9dc2",
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "perfil": "leve",
+            "placa": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "semModelo": [],
+            "leitura": "cor",
+            "nevoa": false,
+            "sinal": "a feira de chao e os caminhos que chegam",
+            "sha256": "cf468369006cd273d8e278f660707df6fbc669088bd83d45f4e9d9f92a23416a"
+          }
+        },
+        {
+          "id": "fase-06-areia-abertura",
+          "caminho": "docs/propostas/evidencias/b7-paisagens-no-build/fase-06-areia-abertura.jpg",
+          "sha256": "825429e82c7843a8afd64e0011887b3af6ed582b5fe4a518886ad9378cced420",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 44,
+              "centro": [
+                20.5,
+                72.5
+              ]
+            },
+            "lado": 0,
+            "semente": 101006,
+            "tick": 3,
+            "hash": "7d505c4639cb2327",
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "perfil": "leve",
+            "placa": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "semModelo": [],
+            "leitura": "cor",
+            "nevoa": true,
+            "sha256": "825429e82c7843a8afd64e0011887b3af6ed582b5fe4a518886ad9378cced420"
+          }
+        },
+        {
+          "id": "fase-06-areia-fundicao",
+          "caminho": "docs/propostas/evidencias/b7-paisagens-no-build/fase-06-areia-fundicao.jpg",
+          "sha256": "2bf4cf76edeb192d466c62381fe1324b47511c73923f39075ed7d0fe5cd13bf5",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 44,
+              "centro": [
+                110.5,
+                60.5
+              ]
+            },
+            "lado": 0,
+            "semente": 101006,
+            "tick": 3,
+            "hash": "7d505c4639cb2327",
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "perfil": "leve",
+            "placa": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "semModelo": [],
+            "leitura": "cor",
+            "nevoa": false,
+            "sinal": "o verde fechado, bananeira e embauba, a fundicao",
+            "sha256": "2bf4cf76edeb192d466c62381fe1324b47511c73923f39075ed7d0fe5cd13bf5"
+          }
+        },
+        {
+          "id": "fase-07-itabaiana-abertura",
+          "caminho": "docs/propostas/evidencias/b7-paisagens-no-build/fase-07-itabaiana-abertura.jpg",
+          "sha256": "2d88def7c04bbea79d5e18b619f47069a3e0e7f44ef30e1556ab955cfbe93fc8",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 44,
+              "centro": [
+                16.363636363636363,
+                61
+              ]
+            },
+            "lado": 0,
+            "semente": 101007,
+            "tick": 3,
+            "hash": "a5b40bb156b1f4bc",
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "perfil": "leve",
+            "placa": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "semModelo": [],
+            "leitura": "cor",
+            "nevoa": true,
+            "sha256": "2d88def7c04bbea79d5e18b619f47069a3e0e7f44ef30e1556ab955cfbe93fc8"
+          }
+        },
+        {
+          "id": "fase-07-itabaiana-corredor",
+          "caminho": "docs/propostas/evidencias/b7-paisagens-no-build/fase-07-itabaiana-corredor.jpg",
+          "sha256": "474f2c168bc8b04da685e43b448ea4e5b823ff5a46dee7415a03408ee59b826e",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 44,
+              "centro": [
+                104.5,
+                60.5
+              ]
+            },
+            "lado": 0,
+            "semente": 101007,
+            "tick": 3,
+            "hash": "a5b40bb156b1f4bc",
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "perfil": "leve",
+            "placa": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "semModelo": [],
+            "leitura": "cor",
+            "nevoa": false,
+            "sinal": "a estrada da fuga entre as duas serras",
+            "sha256": "474f2c168bc8b04da685e43b448ea4e5b823ff5a46dee7415a03408ee59b826e"
+          }
+        },
+        {
+          "id": "fase-08-santa-rita-abertura",
+          "caminho": "docs/propostas/evidencias/b7-paisagens-no-build/fase-08-santa-rita-abertura.jpg",
+          "sha256": "9f333164afca493a8658c0a883b8d66e40467388d2fc78f97e1a10ff3cab7a52",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 44,
+              "centro": [
+                18.5,
+                13.07431445770892
+              ]
+            },
+            "lado": 0,
+            "semente": 101008,
+            "tick": 3,
+            "hash": "71a920281d569295",
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "perfil": "leve",
+            "placa": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "semModelo": [],
+            "leitura": "cor",
+            "nevoa": true,
+            "sha256": "9f333164afca493a8658c0a883b8d66e40467388d2fc78f97e1a10ff3cab7a52"
+          }
+        },
+        {
+          "id": "fase-08-santa-rita-canavial",
+          "caminho": "docs/propostas/evidencias/b7-paisagens-no-build/fase-08-santa-rita-canavial.jpg",
+          "sha256": "fc696c754f10307339f345728beba70b7c9d2938b9e720db6ce28b1cfefc63ae",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 44,
+              "centro": [
+                62.5,
+                122.5
+              ]
+            },
+            "lado": 0,
+            "semente": 101008,
+            "tick": 3,
+            "hash": "71a920281d569295",
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "perfil": "leve",
+            "placa": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "semModelo": [],
+            "leitura": "cor",
+            "nevoa": false,
+            "sinal": "o canavial cortado, em leira, com a palha no chao e a bananeira na beira",
+            "sha256": "fc696c754f10307339f345728beba70b7c9d2938b9e720db6ce28b1cfefc63ae"
+          }
+        },
+        {
+          "id": "fase-09-joao-pessoa-abertura",
+          "caminho": "docs/propostas/evidencias/b7-paisagens-no-build/fase-09-joao-pessoa-abertura.jpg",
+          "sha256": "2d820852b8dddcc3c15417b8a7ef204d09f92b9af80de63c52e85c391b7cbe52",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 44,
+              "centro": [
+                29.5,
+                63.5
+              ]
+            },
+            "lado": 0,
+            "semente": 101009,
+            "tick": 3,
+            "hash": "392178af3d274a17",
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "perfil": "leve",
+            "placa": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "semModelo": [],
+            "leitura": "cor",
+            "nevoa": true,
+            "sha256": "2d820852b8dddcc3c15417b8a7ef204d09f92b9af80de63c52e85c391b7cbe52"
+          }
+        },
+        {
+          "id": "fase-09-joao-pessoa-casa-grande",
+          "caminho": "docs/propostas/evidencias/b7-paisagens-no-build/fase-09-joao-pessoa-casa-grande.jpg",
+          "sha256": "fee698ff7d9b95966a0c038ec43b9ce7b2622f4d27d204595ab64f5dcce11fe5",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 44,
+              "centro": [
+                85.5,
+                62.5
+              ]
+            },
+            "lado": 0,
+            "semente": 101009,
+            "tick": 3,
+            "hash": "392178af3d274a17",
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "perfil": "leve",
+            "placa": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "semModelo": [],
+            "leitura": "cor",
+            "nevoa": false,
+            "sinal": "a casa grande com o cordao, no meio do casario",
+            "sha256": "fee698ff7d9b95966a0c038ec43b9ce7b2622f4d27d204595ab64f5dcce11fe5"
+          }
+        },
+        {
+          "id": "fase-09-joao-pessoa-cidade",
+          "caminho": "docs/propostas/evidencias/b7-paisagens-no-build/fase-09-joao-pessoa-cidade.jpg",
+          "sha256": "8e5407e1541c155c1ae8f36e9b5232b9e7bf391f0f8501fc79256f80591b359c",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 22,
+              "centro": [
+                76.5,
+                84.5
+              ]
+            },
+            "lado": 0,
+            "semente": 101009,
+            "tick": 3,
+            "hash": "392178af3d274a17",
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "perfil": "leve",
+            "placa": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "semModelo": [],
+            "leitura": "cor",
+            "nevoa": false,
+            "sinal": "os quarteiroes e a muralha",
+            "sha256": "8e5407e1541c155c1ae8f36e9b5232b9e7bf391f0f8501fc79256f80591b359c"
+          }
+        },
+        {
+          "id": "fase-09-joao-pessoa-portao-aberto",
+          "caminho": "docs/propostas/evidencias/b7-paisagens-no-build/fase-09-joao-pessoa-portao-aberto.jpg",
+          "sha256": "8ca0481fb7e505775eceec278c856d060e2cc62032fad1c3cd9ad0b2c73c1bc9",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 80,
+              "centro": [
+                58.5,
+                64.5
+              ]
+            },
+            "lado": 0,
+            "semente": 101009,
+            "tick": 520,
+            "hash": "b4169e63b3a7fab9",
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "perfil": "leve",
+            "placa": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "semModelo": [],
+            "leitura": "cor",
+            "nevoa": false,
+            "sha256": "8ca0481fb7e505775eceec278c856d060e2cc62032fad1c3cd9ad0b2c73c1bc9"
+          }
+        },
+        {
+          "id": "fase-09-joao-pessoa-portao-fechado",
+          "caminho": "docs/propostas/evidencias/b7-paisagens-no-build/fase-09-joao-pessoa-portao-fechado.jpg",
+          "sha256": "12ef59b0e193fe95fc8077d457192df37c7c2a2775d64c1c07a57cc13bff0b04",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 80,
+              "centro": [
+                58.5,
+                64.5
+              ]
+            },
+            "lado": 0,
+            "semente": 101009,
+            "tick": 3,
+            "hash": "392178af3d274a17",
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "perfil": "leve",
+            "placa": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "semModelo": [],
+            "leitura": "cor",
+            "nevoa": false,
+            "sha256": "12ef59b0e193fe95fc8077d457192df37c7c2a2775d64c1c07a57cc13bff0b04"
+          }
+        },
+        {
+          "id": "fase-09-joao-pessoa-portao-fechado-de-novo",
+          "caminho": "docs/propostas/evidencias/b7-paisagens-no-build/fase-09-joao-pessoa-portao-fechado-de-novo.jpg",
+          "sha256": "5b0262c58a69431111f82488fa3d091baa8068a77bf6f5036426aab758e37207",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 80,
+              "centro": [
+                58.5,
+                64.5
+              ]
+            },
+            "lado": 0,
+            "semente": 101009,
+            "tick": 1120,
+            "hash": "678f8b11281fbbb5",
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "perfil": "leve",
+            "placa": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "semModelo": [],
+            "leitura": "cor",
+            "nevoa": false,
+            "sha256": "5b0262c58a69431111f82488fa3d091baa8068a77bf6f5036426aab758e37207"
+          }
+        },
+        {
+          "id": "fase-10-cabedelo-abertura",
+          "caminho": "docs/propostas/evidencias/b7-paisagens-no-build/fase-10-cabedelo-abertura.jpg",
+          "sha256": "f5ff4c31bb099d8de446ee4b43e94b0a58fa26ad5f9750193f56cf60b8ac0935",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 44,
+              "centro": [
+                18,
+                82
+              ]
+            },
+            "lado": 0,
+            "semente": 101010,
+            "tick": 3,
+            "hash": "618c9e1386f9e22d",
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "perfil": "leve",
+            "placa": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "semModelo": [],
+            "leitura": "cor",
+            "nevoa": true,
+            "sha256": "f5ff4c31bb099d8de446ee4b43e94b0a58fa26ad5f9750193f56cf60b8ac0935"
+          }
+        },
+        {
+          "id": "fase-10-cabedelo-embarque-comeco",
+          "caminho": "docs/propostas/evidencias/b7-paisagens-no-build/fase-10-cabedelo-embarque-comeco.jpg",
+          "sha256": "fdb20c68431abcd738543b2ba7c6e8b0d5542955e3a874b6533801e61a43ff3f",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 80,
+              "centro": [
+                103.5,
+                85.5
+              ]
+            },
+            "lado": 0,
+            "semente": 101010,
+            "tick": 10,
+            "hash": "ede0eae7a9cda06c",
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "perfil": "leve",
+            "placa": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "semModelo": [],
+            "leitura": "cor",
+            "nevoa": false,
+            "sha256": "fdb20c68431abcd738543b2ba7c6e8b0d5542955e3a874b6533801e61a43ff3f"
+          }
+        },
+        {
+          "id": "fase-10-cabedelo-embarque-fim",
+          "caminho": "docs/propostas/evidencias/b7-paisagens-no-build/fase-10-cabedelo-embarque-fim.jpg",
+          "sha256": "0794f86bfac2a4be7311dc55126b6181b8cce744d14d3cd7be4d36c16c0060c5",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 80,
+              "centro": [
+                103.5,
+                85.5
+              ]
+            },
+            "lado": 0,
+            "semente": 101010,
+            "tick": 5200,
+            "hash": "b6046dbb60af2b86",
+            "clima": "seca",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "perfil": "leve",
+            "placa": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "semModelo": [],
+            "leitura": "cor",
+            "nevoa": false,
+            "sha256": "0794f86bfac2a4be7311dc55126b6181b8cce744d14d3cd7be4d36c16c0060c5"
+          }
+        },
+        {
+          "id": "fase-10-cabedelo-embarque-metade",
+          "caminho": "docs/propostas/evidencias/b7-paisagens-no-build/fase-10-cabedelo-embarque-metade.jpg",
+          "sha256": "0286e22569c717889dfd905f4d402dfd73425e122dc47b90fe6bb454db1c01c0",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 80,
+              "centro": [
+                103.5,
+                85.5
+              ]
+            },
+            "lado": 0,
+            "semente": 101010,
+            "tick": 2700,
+            "hash": "c6e3d212efe14aee",
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "perfil": "leve",
+            "placa": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "semModelo": [],
+            "leitura": "cor",
+            "nevoa": false,
+            "sha256": "0286e22569c717889dfd905f4d402dfd73425e122dc47b90fe6bb454db1c01c0"
+          }
+        },
+        {
+          "id": "fase-10-cabedelo-forte",
+          "caminho": "docs/propostas/evidencias/b7-paisagens-no-build/fase-10-cabedelo-forte.jpg",
+          "sha256": "7b3ed47e3d23d599bb3cea0b67ec30360a35de5c2b0ab2f5080a1c567dc19015",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 44,
+              "centro": [
+                104.5,
+                52.5
+              ]
+            },
+            "lado": 0,
+            "semente": 101010,
+            "tick": 3,
+            "hash": "618c9e1386f9e22d",
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "perfil": "leve",
+            "placa": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+            "semModelo": [],
+            "leitura": "cor",
+            "nevoa": false,
+            "sinal": "o forte murado entre o mar e a barra",
+            "sha256": "7b3ed47e3d23d599bb3cea0b67ec30360a35de5c2b0ab2f5080a1c567dc19015"
+          }
+        }
+      ]
     }
   ],
   "validacaoHumana": [

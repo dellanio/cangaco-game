@@ -1,5 +1,5 @@
 {
-  "commit": "1e4d6df0041cd831624618a489ec1d648f0de1e6",
+  "commit": "6ee7247228275002f826dfcc257d8d72865dae2e",
   "arvoreLimpa": true,
   "navegador": "159.0.8154.112",
   "placa": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
@@ -30,7 +30,7 @@
           "semModelo": [],
           "leitura": "cor",
           "nevoa": true,
-          "sha256": "80276504c44fa580cda183c7f54123175c33c37b38f89fa62f724bb60180002b",
+          "sha256": "6e488a67c79eb37de95d0963ae66d4a9d4468e64661b5ad1762901f2298dfecd",
           "custo": {
             "chamadas": 10,
             "triangulos": 77325,
@@ -65,7 +65,7 @@
           "leitura": "cor",
           "nevoa": false,
           "sinal": "caatinga aberta em volta do acampamento",
-          "sha256": "4d3d66ebbb48dfc65523bc0acf4ba269599e2130897ce752c4689fba7ddbfc39",
+          "sha256": "6365646f311f4559f41b3a14098ce5d01ae4ec1e33daa3dff442132bd6f6ca0f",
           "custo": {
             "chamadas": 11,
             "triangulos": 104717,
@@ -105,7 +105,7 @@
           "semModelo": [],
           "leitura": "cor",
           "nevoa": true,
-          "sha256": "24cf1a6c138eefb7e7f20ef524168db4e946154a115bdd7222eebb44d372fb65",
+          "sha256": "3fb539922434c95244d5db20db4f8fb5595d4f6e742a34c13daa396417ac542f",
           "custo": {
             "chamadas": 11,
             "triangulos": 75394,
@@ -140,7 +140,7 @@
           "leitura": "cor",
           "nevoa": false,
           "sinal": "leito de areia, pocos e carnauba; o vau com o caminho pisado",
-          "sha256": "7929e4c7dbf4592abd0fbc5fce915f049ab1774b0edb31fb9b80fc5519752957",
+          "sha256": "f2c3e5ded242e8df8df089142bef728c48ff4741da4c5bdb5ce5e657d8ed722a",
           "custo": {
             "chamadas": 8,
             "triangulos": 64653,
@@ -175,7 +175,7 @@
           "leitura": "cor",
           "nevoa": false,
           "sinal": "o outro vau, mais perto do entreposto",
-          "sha256": "42d31466e6e1906ee1f550554eaa4821498377d6bc41d5455f7ef8554c93397b",
+          "sha256": "a0e0a95035417d1a26e9acfe1049e7ce399fb1977c259636a16d1d90bb949dd6",
           "custo": {
             "chamadas": 8,
             "triangulos": 74025,
@@ -215,7 +215,7 @@
           "semModelo": [],
           "leitura": "cor",
           "nevoa": true,
-          "sha256": "f3f722d7093d063128a5d1ff28d8b3b0b7277fbc0d16f00cfef9d96e20a0ad63",
+          "sha256": "73aa2139c207dc86fc4b552e9990e762b246a9294c08220ac87e91629d2ddc46",
           "custo": {
             "chamadas": 10,
             "triangulos": 99204,
@@ -250,7 +250,7 @@
           "leitura": "cor",
           "nevoa": false,
           "sinal": "a boca do atalho entre as serras",
-          "sha256": "a23231ca6aaa24f91d0087d4f667bddc22a921f3e7a07f236bf211bd57bf936c",
+          "sha256": "875afd157b0c0ef31fdb6efa9a576f09138de43cfea1e1e215f1eab2a7902fd0",
           "custo": {
             "chamadas": 7,
             "triangulos": 237623,
@@ -285,7 +285,7 @@
           "leitura": "cor",
           "nevoa": false,
           "sinal": "os postos no vale, com a torre",
-          "sha256": "419e560d218ebfdd15c0ebf7c7b3ae9202c9d5f49f12ed6560713ef9e169e975",
+          "sha256": "ddd709fa821421facf6a771cb0c838e6d0d811e8e4656fc285295c087a2f1146",
           "custo": {
             "chamadas": 10,
             "triangulos": 252909,
@@ -325,7 +325,7 @@
           "semModelo": [],
           "leitura": "cor",
           "nevoa": true,
-          "sha256": "ff4424b2609f6ec9f8fabe4e62828385c448ac789952ecd2e38c2406240987b7",
+          "sha256": "aea83182a50b574c0cd2751746096f0fd4f0bae54a074ed3e23b08136b7bb2c9",
           "custo": {
             "chamadas": 11,
             "triangulos": 128114,
@@ -360,7 +360,7 @@
           "leitura": "cor",
           "nevoa": false,
           "sinal": "o espelho d agua cheio, a margem molhada e a vila encostada nele",
-          "sha256": "c2d931d17dffbc8d60440e22690fa1f2cfa99d2bd53973d8eb051a32587ba04f",
+          "sha256": "8684cf300d2ff8cace53c7428d9644e2ac9c2582b10d2ebaa9644b1b3fe784e1",
           "custo": {
             "chamadas": 9,
             "triangulos": 110917,
@@ -400,7 +400,7 @@
           "semModelo": [],
           "leitura": "cor",
           "nevoa": true,
-          "sha256": "d58eb909ee691084eaeaade92fae2a58dec2443272fa210e4976f9976491b23c",
+          "sha256": "d6d55a1b51c29f1563849b54b9a76e5da53fac530f23b4893ba8aac9fda07cd4",
           "custo": {
             "chamadas": 10,
             "triangulos": 90178,
@@ -435,7 +435,7 @@
           "leitura": "cor",
           "nevoa": false,
           "sinal": "a feira de chao e os caminhos que chegam",
-          "sha256": "cfd3fe79a3d5ee6b0ad93faca4d6f966c607f69ecffdf9d235a61d7b6d0f8165",
+          "sha256": "cf468369006cd273d8e278f660707df6fbc669088bd83d45f4e9d9f92a23416a",
           "custo": {
             "chamadas": 10,
             "triangulos": 102715,
@@ -475,7 +475,7 @@
           "semModelo": [],
           "leitura": "cor",
           "nevoa": true,
-          "sha256": "8dacb887370e5a2608cd2b65047eb21ee0c85aebddab1f3d6a027baf28c97ffd",
+          "sha256": "825429e82c7843a8afd64e0011887b3af6ed582b5fe4a518886ad9378cced420",
           "custo": {
             "chamadas": 11,
             "triangulos": 135124,
@@ -510,7 +510,7 @@
           "leitura": "cor",
           "nevoa": false,
           "sinal": "o verde fechado, bananeira e embauba, a fundicao",
-          "sha256": "25e5909dd0f0cb1111c800756e280a64205826b18ce549fe2c3c3e52d74433d0",
+          "sha256": "2bf4cf76edeb192d466c62381fe1324b47511c73923f39075ed7d0fe5cd13bf5",
           "custo": {
             "chamadas": 11,
             "triangulos": 218041,
@@ -550,7 +550,7 @@
           "semModelo": [],
           "leitura": "cor",
           "nevoa": true,
-          "sha256": "7e92bbdaf3d93b6896129e818516d949f6803a29a2686653ce172f7318a6968f",
+          "sha256": "2d88def7c04bbea79d5e18b619f47069a3e0e7f44ef30e1556ab955cfbe93fc8",
           "custo": {
             "chamadas": 7,
             "triangulos": 110680,
@@ -585,7 +585,7 @@
           "leitura": "cor",
           "nevoa": false,
           "sinal": "a estrada da fuga entre as duas serras",
-          "sha256": "1038abb2da5b70dbd7865d2ecb92b339db804dd3bbf51d233a0a036acd96d0a2",
+          "sha256": "474f2c168bc8b04da685e43b448ea4e5b823ff5a46dee7415a03408ee59b826e",
           "custo": {
             "chamadas": 10,
             "triangulos": 150009,
@@ -625,7 +625,7 @@
           "semModelo": [],
           "leitura": "cor",
           "nevoa": true,
-          "sha256": "24623fed13bda636cc86db59f80a0ee89386ae0d728b10a977e1e84ddfccaca8",
+          "sha256": "9f333164afca493a8658c0a883b8d66e40467388d2fc78f97e1a10ff3cab7a52",
           "custo": {
             "chamadas": 10,
             "triangulos": 98362,
@@ -660,7 +660,7 @@
           "leitura": "cor",
           "nevoa": false,
           "sinal": "o canavial cortado, em leira, com a palha no chao e a bananeira na beira",
-          "sha256": "68689013b58d31588d0e0cb2a63d626d609d40560bda35f5d1993d9fcea35a98",
+          "sha256": "fc696c754f10307339f345728beba70b7c9d2938b9e720db6ce28b1cfefc63ae",
           "custo": {
             "chamadas": 8,
             "triangulos": 68149,
@@ -700,7 +700,7 @@
           "semModelo": [],
           "leitura": "cor",
           "nevoa": true,
-          "sha256": "63fd919e04c56205c911cce34dcaf114e7a9d1fd975c7f60b1ef8d1d0c4f4f23",
+          "sha256": "2d820852b8dddcc3c15417b8a7ef204d09f92b9af80de63c52e85c391b7cbe52",
           "custo": {
             "chamadas": 7,
             "triangulos": 157062,
@@ -735,7 +735,7 @@
           "leitura": "cor",
           "nevoa": false,
           "sinal": "a casa grande com o cordao, no meio do casario",
-          "sha256": "fdf9f29e917240d797803624b1c7591e97a8b707a4fb1332d1367a011e668c0e",
+          "sha256": "fee698ff7d9b95966a0c038ec43b9ce7b2622f4d27d204595ab64f5dcce11fe5",
           "custo": {
             "chamadas": 10,
             "triangulos": 159402,
@@ -770,7 +770,7 @@
           "leitura": "cor",
           "nevoa": false,
           "sinal": "os quarteiroes e a muralha",
-          "sha256": "95daa6c29027236e9ccb4c919a3754f959653c570157288418be8093dfb64e54",
+          "sha256": "8e5407e1541c155c1ae8f36e9b5232b9e7bf391f0f8501fc79256f80591b359c",
           "custo": {
             "chamadas": 10,
             "triangulos": 197958,
@@ -804,7 +804,7 @@
           "semModelo": [],
           "leitura": "cor",
           "nevoa": false,
-          "sha256": "24c357ebb46ed462d57c4cb33cd76210a45e6933105823e59b8d67e6d82f4a45",
+          "sha256": "12ef59b0e193fe95fc8077d457192df37c7c2a2775d64c1c07a57cc13bff0b04",
           "custo": {
             "chamadas": 8,
             "triangulos": 77902,
@@ -838,7 +838,7 @@
           "semModelo": [],
           "leitura": "cor",
           "nevoa": false,
-          "sha256": "fb2ab26bd8c8f8789105f02728db0c7fad43b9c189670ef916cca8bc4ee3e649",
+          "sha256": "8ca0481fb7e505775eceec278c856d060e2cc62032fad1c3cd9ad0b2c73c1bc9",
           "custo": {
             "chamadas": 8,
             "triangulos": 77906,
@@ -872,7 +872,7 @@
           "semModelo": [],
           "leitura": "cor",
           "nevoa": false,
-          "sha256": "125d5504b715afe04af77677dbae996e4f33ec33be788baacd42d9d1fa6c7ade",
+          "sha256": "5b0262c58a69431111f82488fa3d091baa8068a77bf6f5036426aab758e37207",
           "custo": {
             "chamadas": 9,
             "triangulos": 81310,
@@ -912,7 +912,7 @@
           "semModelo": [],
           "leitura": "cor",
           "nevoa": true,
-          "sha256": "79317b1315bbfa2fb64689ce6cc90d5e2aa18d9b386c4b61ea33b26125c392fb",
+          "sha256": "f5ff4c31bb099d8de446ee4b43e94b0a58fa26ad5f9750193f56cf60b8ac0935",
           "custo": {
             "chamadas": 8,
             "triangulos": 117664,
@@ -947,7 +947,7 @@
           "leitura": "cor",
           "nevoa": false,
           "sinal": "o forte murado entre o mar e a barra",
-          "sha256": "8ee35d5b29e2abfe6a5709bf78ce12bd903ba972b99bdddd8f2ca047e9cf9743",
+          "sha256": "7b3ed47e3d23d599bb3cea0b67ec30360a35de5c2b0ab2f5080a1c567dc19015",
           "custo": {
             "chamadas": 11,
             "triangulos": 76729,
@@ -981,7 +981,7 @@
           "semModelo": [],
           "leitura": "cor",
           "nevoa": false,
-          "sha256": "a17ef6747a3033791c356daaa60898cd18b69efd6d202a3a326cfc78fe84ec93",
+          "sha256": "fdb20c68431abcd738543b2ba7c6e8b0d5542955e3a874b6533801e61a43ff3f",
           "custo": {
             "chamadas": 11,
             "triangulos": 81463,
@@ -1015,7 +1015,7 @@
           "semModelo": [],
           "leitura": "cor",
           "nevoa": false,
-          "sha256": "31d7d340c91caecc4e0409da5fc657ca782032f59ecdd824afacf04b72106585",
+          "sha256": "0286e22569c717889dfd905f4d402dfd73425e122dc47b90fe6bb454db1c01c0",
           "custo": {
             "chamadas": 12,
             "triangulos": 83339,
@@ -1049,7 +1049,7 @@
           "semModelo": [],
           "leitura": "cor",
           "nevoa": false,
-          "sha256": "b7142c481a2fc2158c3840825898ade04e0062a31c5f153c5842a4093923dd31",
+          "sha256": "0794f86bfac2a4be7311dc55126b6181b8cce744d14d3cd7be4d36c16c0060c5",
           "custo": {
             "chamadas": 15,
             "triangulos": 89877,
