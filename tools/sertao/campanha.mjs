@@ -3,14 +3,17 @@
 // As portas de ordem do diagnostico sao trocadas por uma que conta e recusa; no fim a gravacao de cada vitoria e refeita so pela simulacao.
 //   node tools/trava-de-testes.js node tools/sertao/campanha.mjs [--saida docs/propostas/evidencias/campanha] [--placa rtx]
 //   sem placa de video, o robo joga com menos pontos por ponto da pagina e fotografa inteiro: --pontos 0.25 ou CANGACO_PONTOS=0.25 (fica no registro)
+//   maquina que cai no meio: a mesma linha de comando continua do inicio da fase em que parou (aceite 9); --do-zero esquece a corrida parada
 //   ensaio de uma fase, fora da ordem e sem valer como prova: --so fase-03-soledade [--quer vencer|perder] (grava em test-output/)
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { createServer } from 'vite';
+import { CASOS, hashDasEntradas, lerJson, sha256 } from './arquivos.mjs';
 import { criarMao, ZOOM } from './mao.mjs';
 import { horaDoMeio, soDefende } from './meio.mjs';
 import { abrirJogo, fotoInteira, lerPlaca, RAIZ } from './navegador.mjs';
+import { deOndeRetoma, porqueNaoRetoma } from './retomada.mjs';
 
 const args = process.argv.slice(2);
 const opcao = (nome, padrao) => { const i = args.indexOf(nome); return i < 0 ? padrao : args[i + 1]; };
@@ -42,7 +45,32 @@ const FASES = rawGameData.fases.map((f) => ({ id: f.id, numero: f.fase })).sort(
 
 const pontos = Number(opcao('--pontos', process.env.CANGACO_PONTOS ?? '1'));
 const jogo = await abrirJogo({ placa: opcao('--placa', 'rtx'), pontos });
-const falhas = []; const registro = []; let portas = {};
+const falhas = []; const registro = []; let portas = {}; let interrupcoes = [];
+
+// ------------------------------------------------------------------ a corrida parada
+/** Fora do git: o que a corrida ja provou, as fotos e o perfil que o jogo gravou no navegador. So existe enquanto a campanha nao acaba. */
+const PARADA = path.join(RAIZ, 'test-output/campanha-parada');
+const MARCA = so !== null ? null : {
+  entradas: hashDasEntradas(lerJson(CASOS).casos.find((c) => c.id === 'b7-campanha-no-build').entradas),
+  build: sha256(readFileSync(path.join(RAIZ, 'dist-sertao/sertao.html'))), navegador: jogo.versao, pontos,
+};
+/** Guarda depois de cada tentativa e de cada fase. A troca do arquivo e de uma vez: cair no meio deixa o anterior inteiro. */
+async function guardarParada(aba) {
+  if (MARCA === null) return;
+  mkdirSync(PARADA, { recursive: true });
+  cpSync(pasta, path.join(PARADA, 'fotos'), { recursive: true });
+  const perfil = await aba.context().storageState();
+  writeFileSync(path.join(PARADA, 'parada.novo'), JSON.stringify({ ...MARCA, quando: new Date().toISOString(), perfil, registro, portas, falhas, erros: jogo.erros, interrupcoes }));
+  renameSync(path.join(PARADA, 'parada.novo'), path.join(PARADA, 'parada.json'));
+}
+function lerParada() {
+  const arquivo = path.join(PARADA, 'parada.json');
+  if (MARCA === null || args.includes('--do-zero') || !existsSync(arquivo)) return null;
+  const parada = JSON.parse(readFileSync(arquivo, 'utf8'));
+  const porque = porqueNaoRetoma(parada, MARCA);
+  if (porque !== null) { console.log(`     a corrida parada nao serve: ${porque}`); return null; }
+  return parada;
+}
 const afirmar = (certo, texto) => { if (!certo) falhas.push(texto); console.log(`${certo ? 'ok  ' : 'NAO '} ${texto}`); return certo; };
 const contar = (lista) => lista.reduce((o, x) => ({ ...o, [x]: (o[x] ?? 0) + 1 }), {});
 
@@ -258,20 +286,21 @@ function gravar(extra = {}) {
   const git = (...a) => execFileSync('git', a, { cwd: RAIZ, encoding: 'utf8' }).trim();
   writeFileSync(path.join(pasta, 'campanha.json'), `${JSON.stringify({
     commit: git('rev-parse', 'HEAD'), arvoreLimpa: git('status', '--short', '--', 'src', 'data', 'public', 'tests', 'tools') === '', navegador: jogo.versao, pontosPorPonto: pontos, ensaio: so !== null,
-    ...extra, portasUsadas: portas, vitorias: registro.filter((t) => t.intencao === 'vencer' && t.resultado === 'vitoria').map((t) => t.fase),
+    ...extra, interrupcoes, portasUsadas: portas, vitorias: registro.filter((t) => t.intencao === 'vencer' && t.resultado === 'vitoria').map((t) => t.fase),
     derrotas: registro.filter((t) => t.intencao === 'perder' && t.resultado === 'derrota').map((t) => t.fase), falhas, erros: jogo.erros, tentativas: registro,
   }, null, 2)}\n`);
 }
 
 // ------------------------------------------------------------------ a campanha
 /** A fase inteira: perder, tentar de novo, vencer. Entra com a partida na abertura e sai com o aviso da vitoria na tela. */
-async function faseInteira(aba, fase, querem = ['perder', 'vencer']) {
+async function faseInteira(aba, fase, querem = ['perder', 'vencer'], gastas = 0) {
   for (const intencao of querem) {
     let venceu = false;
-    for (let n = 1; n <= (intencao === 'vencer' ? TENTATIVAS : 1) && !venceu; n += 1) {
+    for (let n = intencao === 'vencer' ? gastas + 1 : 1; n <= (intencao === 'vencer' ? TENTATIVAS : 1) && !venceu; n += 1) {
       const t = await jogar(aba, fase, intencao, { salvarNoMeio: so === null && intencao === 'vencer' && fase.numero === SALVAR_NO_MEIO_DE });
       registro.push(t);
       gravar();
+      await guardarParada(aba);
       afirmar(t.obedece, `${fase.id}: a tropa obedece ao mouse no comeco (${intencao}, ${n})`);
       if (t.desistiu !== undefined) { afirmar(false, `${fase.id}: o prazo do robo acabou no passo ${t.desistiu} sem desfecho (${intencao})`); return false; }
       afirmar(t.repete === true, `${fase.id}: a gravacao refeita sem tela da o mesmo fim (${JSON.stringify(t.refeita)})`);
@@ -302,15 +331,34 @@ try {
     await faseInteira(aba, fase, quer === null ? undefined : [quer]);
     await somarPortas(aba);
   } else {
-    const aba = await jogo.abrir('', { ate: '#menu-inicial' });
+    const parada = lerParada();
+    const contexto = await jogo.navegador.newContext({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1, ...(parada === null ? {} : { storageState: parada.perfil }) });
+    const aba = await jogo.abrir('', { ate: '#menu-inicial', contexto });
     placa = await lerPlaca(aba);
-    const perfil = await aba.evaluate(() => window.localStorage.getItem('cangaco.campanha'));
-    afirmar(perfil === null, 'o perfil comeca vazio');
-    let abertas = await listaDoMenu(aba);
-    afirmar(JSON.stringify(abertas) === JSON.stringify([1]), `no menu novo so a fase 1 esta aberta (${abertas.join(', ')})`);
-    await comecarPeloMenu(aba, 1);
-    for (const fase of FASES) {
-      if (!await faseInteira(aba, fase)) break;
+    let onde = { indice: 0, perdeu: false, gastas: 0 };
+    let abertas;
+    if (parada === null) {
+      rmSync(PARADA, { recursive: true, force: true });
+      const perfil = await aba.evaluate(() => window.localStorage.getItem('cangaco.campanha'));
+      afirmar(perfil === null, 'o perfil comeca vazio');
+      abertas = await listaDoMenu(aba);
+      afirmar(JSON.stringify(abertas) === JSON.stringify([1]), `no menu novo so a fase 1 esta aberta (${abertas.join(', ')})`);
+    } else {
+      registro.push(...parada.registro); portas = parada.portas;
+      onde = deOndeRetoma(registro, FASES.map((f) => f.id));
+      // vencida a ultima, so faltava o desfecho: joga-se a ultima de novo, porque o botao que leva a ele esta no aviso da vitoria
+      if (onde.indice === FASES.length) onde = { ...onde, indice: FASES.length - 1 };
+      const fase = FASES[onde.indice];
+      interrupcoes = [...parada.interrupcoes, { ultimoRegistro: parada.quando, voltouEm: new Date().toISOString(), fase: fase.id, tentativasJaPerdidas: onde.gastas }];
+      cpSync(path.join(PARADA, 'fotos'), pasta, { recursive: true });
+      abertas = await listaDoMenu(aba);
+      afirmar(JSON.stringify(abertas) === JSON.stringify(ate(fase.numero)), `retomada na fase ${fase.numero}: o perfil gravado abre ate ela (${abertas.join(', ')})`);
+      if (onde.gastas >= TENTATIVAS) afirmar(false, `${fase.id}: vitoria pela interface`);
+    }
+    if (falhas.length === 0) await comecarPeloMenu(aba, FASES[onde.indice].numero);
+    for (const fase of falhas.length === 0 ? FASES.slice(onde.indice) : []) {
+      const parou = fase === FASES[onde.indice] && parada !== null;
+      if (!await faseInteira(aba, fase, parou && onde.perdeu ? ['vencer'] : undefined, parou ? onde.gastas : 0)) break;
       if (fase.numero === FASES.length) {
         await irPor(aba, '#fim-de-partida [data-acao="proxima"]');
         await aba.waitForFunction(() => window.__cangaco?.pronto === true, null, { timeout: 90_000 });
@@ -321,15 +369,16 @@ try {
         break;
       }
       // a primeira passagem vai pelo botao de proxima fase; as outras voltam ao menu, que mostra o que abriu
-      if (fase.numero === 1) { await irPor(aba, '#fim-de-partida [data-acao="proxima"]'); await partidaPronta(aba); continue; }
+      if (fase.numero === 1) { await irPor(aba, '#fim-de-partida [data-acao="proxima"]'); await partidaPronta(aba); await guardarParada(aba); continue; }
       await irPor(aba, '#fim-de-partida [data-acao="menu"]');
       if (fase.numero === RECARREGAR_DEPOIS_DE) await aba.reload({ timeout: 60_000 });
       abertas = await listaDoMenu(aba);
       afirmar(JSON.stringify(abertas) === JSON.stringify(ate(fase.numero + 1)), `vencida a fase ${fase.numero}${fase.numero === RECARREGAR_DEPOIS_DE ? ' e recarregada a pagina' : ''}, o menu abre ate a ${fase.numero + 1} (${abertas.join(', ')})`);
+      await guardarParada(aba);
       await comecarPeloMenu(aba, fase.numero + 1);
     }
     await somarPortas(aba);
-    afirmar(registro.filter((t) => t.intencao === 'vencer' && t.resultado === 'vitoria').length === FASES.length, 'as dez fases vencidas');
+    afirmar(new Set(registro.filter((t) => t.intencao === 'vencer' && t.resultado === 'vitoria').map((t) => t.fase)).size === FASES.length, 'as dez fases vencidas');
   }
   afirmar(Object.keys(portas).length === 0, `nenhuma ordem entrou por dentro (${JSON.stringify(portas)})`);
   afirmar(jogo.erros.length === 0, `a pagina nao deu erro (${jogo.erros.slice(0, 3).join(' / ')})`);
@@ -337,6 +386,8 @@ try {
   afirmar(false, `parou: ${String(e.stack ?? e).slice(0, 600)}`);
 } finally {
   gravar({ placa });
+  // chegou ao fim, aprovada ou reprovada: nao ha o que retomar. Se foi o navegador que caiu, a parada fica
+  if (MARCA !== null && jogo.navegador.isConnected()) rmSync(PARADA, { recursive: true, force: true });
   await jogo.fechar();
   await node.close();
 }
