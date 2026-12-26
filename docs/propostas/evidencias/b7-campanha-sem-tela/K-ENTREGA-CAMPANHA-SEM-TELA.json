@@ -115,21 +115,21 @@
   },
   "fase-08-santa-rita:vencer": {
     "fim": "vitoria",
-    "tick": 9717,
+    "tick": 9634,
     "motivo": null,
     "ordens": {
       "PlaceRoad": 7,
       "EnqueueTraining": 33,
-      "MoveUnits": 28,
+      "MoveUnits": 27,
       "PlaceBlueprint": 4,
       "TrainSoldier": 29,
       "SetProductionQuota": 1,
-      "AttackUnit": 13,
+      "AttackUnit": 9,
       "AttackBuilding": 8,
       "FeedUnits": 2
     },
     "recusas": {},
-    "hash": "e5896b8abdd808ff"
+    "hash": "2cfdc00aa929fc66"
   },
   "fase-09-joao-pessoa:vencer": {
     "fim": "vitoria",
@@ -145,15 +145,15 @@
   },
   "fase-10-cabedelo:vencer": {
     "fim": "vitoria",
-    "tick": 2381,
+    "tick": 3040,
     "motivo": null,
     "ordens": {
-      "MoveUnits": 10,
-      "AttackUnit": 25,
-      "AttackBuilding": 12
+      "MoveUnits": 5,
+      "AttackBuilding": 14,
+      "AttackUnit": 23
     },
     "recusas": {},
-    "hash": "73dcb6c395353295"
+    "hash": "71e452449d8ffbff"
   },
   "fase-01-pianco:perder": {
     "fim": "derrota",
