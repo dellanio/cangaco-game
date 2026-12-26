@@ -3630,3 +3630,12 @@ com upstream em `origin/3d/claude-igreja`; portão de envio ligado neste reposit
 - **Sétima corrida (2026-12-26): sete fases vencidas, com as fotos que faltavam, e a máquina da nuvem foi desligada.** Horas depois ela caiu de novo, no meio da prova das telas.
   - **Aceite 9, novo:** a campanha interrompida continua do começo da fase em que parou, com o perfil que o jogo gravou, só com o mesmo código, build, navegador e densidade. Derrota sofrida continua gasta, e cada interrupção fica em `campanha.json`. A regra está em
     `tools/sertao/retomada.mjs`, com teste.
+- **K-OBRA-SAIDA-DO-CANTEIRO (a obra que parava para sempre), 2026-12-26, na nuvem. Só simulação. Defeito do jogo, não do robô.** Na oitava corrida Areia foi perdida três vezes. Em três de sete tentativas gravadas a casa de armas nunca ficava pronta, e o bando
+  passava 6.000 passos sem um homem novo.
+  - **Causa, conferida passo a passo na gravação:** a planta foi marcada em cima de dois carregadores ociosos. Para buscar a última tábua eles tinham de sair pela célula do obreiro que a esperava. O obreiro não tinha outro posto fora do caminho e não podia trocar de célula com
+    quem está dentro da planta, e a regra não previa mais nada. Podia acontecer com qualquer jogador que marcasse casa em cima da própria gente.
+  - **Conserto:** nesse caso o obreiro dá um passo de lado e volta ao posto, sem largar a tarefa (`src/sim/colisao.ts`). **Verificado:** o teste novo reprovava antes; as três gravações terminam a casa de armas; 2.839 testes ligados à simulação passam e nenhuma referência
+    mudou.
+  - **Efeito medido, com o mesmo plano:** Areia passa de 15 para 22 vitórias em 24.
+  - **Salas:** o protocolo continua 3, pelo motivo de sempre: a versão 3 ainda não saiu para jogadores.
+  - **Consequência:** a simulação mudou, e todas as provas da nuvem são refeitas nesta árvore.
