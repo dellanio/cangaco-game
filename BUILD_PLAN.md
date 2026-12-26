@@ -11858,6 +11858,8 @@ de `sertao.html`, num perfil novo, como uma pessoa joga.
    a fase no passo zero, e a tropa volta a obedecer a uma ordem do mouse.
 4. **O que se registra:** objetivos na tela, ação decisiva, passo e resultado de cada tentativa, ordens por tipo, recusas, gestos que não pegaram e capturas da
    abertura, do meio e do fecho. O prazo do robô esgotado é falha, nunca desfecho.
+   - **Emenda (2026-12-26, antes do código; pela corrida de 2026-12-25):** o meio é a saída da tropa, nas fases em que ela ataca. Nas fases que se vencem
+     defendendo (4 e 5) ela nunca sai: ali o meio é a primeira ordem dada à tropa contra o inimigo. Vitória sem a foto do meio reprova na hora, na própria fase.
 5. **A partida se repete sem a tela.** A gravação de cada vitória, reproduzida só pela simulação, chega ao mesmo passo, ao mesmo resultado e ao mesmo hash que a página mostrou.
 6. **A vila que ele monta é de verdade.** Nas fases com economia, o jogador (`tests/helpers/jogador-da-vila.ts`) usa planta, rua, roça, escola, encomenda e quartel, com o estoque da fase.
    Um teste longo o faz vencer essas fases sem tela.
