@@ -23660,6 +23660,23 @@
           }
         }
       ]
+    },
+    {
+      "caso": "b8-falhas-herdadas",
+      "comando": "node tools/trava-de-testes.js node tools/sertao/herdadas.mjs --rodar-roteiros",
+      "saida": 0,
+      "commit": "f5021232cd59b8bc4de25d0f2a563d094453d6f8",
+      "quando": "2026-12-26T10:12:43.472Z",
+      "segundos": 1376,
+      "hashDasEntradas": "275123cab1c8426294dcf65e9962be09cf9b21cd309e6535d44440fc8b80ea26",
+      "testes": [],
+      "provas": [
+        {
+          "id": "herdadas",
+          "caminho": "docs/propostas/evidencias/b8-falhas-herdadas/herdadas.json",
+          "sha256": "49567ca88ada3063dda8fc7d55a7fffc7c843831574dcd876f4766ef0e99fa07"
+        }
+      ]
     }
   ],
   "validacaoHumana": [

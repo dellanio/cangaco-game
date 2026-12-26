@@ -1,5 +1,5 @@
 {
-  "commit": "0c57e58cd3e959437377af1f83d610211bd8b27f",
+  "commit": "f5021232cd59b8bc4de25d0f2a563d094453d6f8",
   "arvoreLimpa": true,
   "base": "2af05d4a835d21aefe9ebf6981a6a7fb608c9430",
   "total": 57,
@@ -655,7 +655,5 @@
       ]
     }
   ],
-  "falhas": [
-    "vitest.config.mts: codigo null"
-  ]
+  "falhas": []
 }
