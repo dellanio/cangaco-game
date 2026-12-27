@@ -16,8 +16,10 @@
 /* Google Fonts: UMA fonte de display, so para titulo, valor e botao. Tipo de
    madeira pesado, como as capas de cordel. O corpo fica numa serifa do
    sistema, legivel a 13-14 px em papel. Se a fonte nao carregar, o fallback
-   e a mesma pilha de serifa: a tela nunca quebra por fonte faltando. */
-@import url('https://fonts.googleapis.com/css2?family=Alfa+Slab+One&display=swap');
+   e a mesma pilha de serifa: a tela nunca quebra por fonte faltando.
+   Quem a pede e src/ui/fonte-do-titulo.ts, depois de a pagina carregar: um
+   @import de fora aqui prende a abertura do jogo enquanto o endereco nao
+   responde (K-TELA-FONTE-NAO-PRENDE-A-PAGINA). */
 
 :root {
   /* A barra: fixa em 260 px (decisao do operador, 2026-09-26). A grade de

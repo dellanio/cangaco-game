@@ -185,7 +185,8 @@ async function main() {
     }
 
     page.on('console', (msg) => {
-      if (msg.type() === 'error') errosDeConsole.push(msg.text());
+      // "Failed to load resource" nao diz o endereco: sem ele nao se sabe se faltou arquivo do jogo ou coisa de fora
+      if (msg.type() === 'error') errosDeConsole.push(msg.text().startsWith('Failed to load resource') ? `${msg.text()} (${msg.location().url})` : msg.text());
     });
     page.on('pageerror', (erro) => {
       errosDeConsole.push(String(erro));

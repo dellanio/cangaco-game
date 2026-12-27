@@ -46,12 +46,15 @@ export async function abrirJogo({ pagina = 'sertao.html', placa = 'rtx', largura
     async abrir(busca, { filme, ate, contexto, relogio } = {}) {
       const aba = await (contexto ?? navegador).newPage(contexto !== undefined ? {} : { viewport: { width: largura, height: altura }, deviceScaleFactor: 1, ...(filme === undefined ? {} : { recordVideo: { dir: filme, size: { width: largura, height: altura } } }) });
       aba.on('pageerror', (e) => erros.push(String(e)));
-      aba.on('console', (m) => { if (m.type() === 'error') erros.push(m.text()); });
+      // o navegador diz "Failed to load resource" sem o endereco: sem ele nao se sabe se faltou arquivo do jogo ou coisa de fora
+      aba.on('console', (m) => { if (m.type() === 'error') erros.push(m.text().startsWith('Failed to load resource') ? `${m.text()} (${m.location().url})` : m.text()); });
       if (pontos < 1) await comMenosPontos(aba, pontos);
       if (relogio !== undefined) await aba.clock.install({ time: 0 });
       await aba.goto(`http://localhost:${p.porta}/${pagina}${busca}`, { timeout: 60_000 });
       if (ate === undefined) await aba.waitForFunction(() => window.__cangaco?.pronto === true, null, { timeout: 90_000 });
       else await aba.waitForSelector(ate, { timeout: 90_000 });
+      // a fonte do titulo chega depois da pagina (src/ui/fonte-do-titulo.ts): a foto espera um pouco por ela, e segue sem ela se nao vier
+      await aba.waitForFunction(() => [...document.fonts].some((f) => /Alfa Slab One/.test(f.family) && f.status === 'loaded'), null, { timeout: 5_000 }).catch(() => undefined);
       if (relogio !== undefined) await aba.clock.pauseAt(relogio);
       return aba;
     },

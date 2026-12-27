@@ -17,6 +17,7 @@ import type { Gaveta } from '../arquivo-da-partida';
 import { montarMenuInicial } from '../ui/menu-inicial';
 import type { SituacaoDoSave } from '../ui/menu-inicial';
 import { montarAjuda } from '../ui/ajuda';
+import { pedirFonteDoTitulo } from '../ui/fonte-do-titulo';
 import { gameData, usarDadosDaFase } from '../sim/data';
 import { dadosDaSala, MAPAS_DE_SALA, mapaDeSala } from '../sim/mapas-de-sala';
 import { ID_DO_MAPA_EM_REDE } from '../sim/cenario';
@@ -169,6 +170,8 @@ function abrirMenu(): Promise<void> {
     });
   });
 }
+
+pedirFonteDoTitulo(document, window);
 
 // E-ENTREGA-BUILD: a depuracao e a vitrine sao do dev server. No `npm run build` o `DEV` e falso,
 // os dois `import()` saem como codigo morto, e as paginas de depuracao nao entram no `dist/`.

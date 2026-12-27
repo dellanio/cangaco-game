@@ -9,6 +9,7 @@ import type { Gaveta } from '../../arquivo-da-partida';
 import { montarMenuInicial } from '../../ui/menu-inicial';
 import type { SituacaoDoSave } from '../../ui/menu-inicial';
 import { montarAjuda } from '../../ui/ajuda';
+import { pedirFonteDoTitulo } from '../../ui/fonte-do-titulo';
 import { gameData, usarDadosDaFase } from '../../sim/data';
 import { dadosDaSala, MAPAS_DE_SALA, mapaDeSala } from '../../sim/mapas-de-sala';
 import { ID_DO_MAPA_EM_REDE } from '../../sim/cenario';
@@ -191,6 +192,8 @@ function abrirMenu(): Promise<void> {
     });
   });
 }
+
+pedirFonteDoTitulo(document, window);
 
 void iniciarSeHouverWebgl(document, async () => {
   // ?entrar=<CODIGO> abre direto no saguao dessa sala; ?sala=nova, no pedido de nome para criar uma

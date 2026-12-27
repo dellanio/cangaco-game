@@ -3696,3 +3696,12 @@ com upstream em `origin/3d/claude-igreja`; portão de envio ligado neste reposit
   - **Causa, conferida passo a passo:** o roteiro fotografava 12 passos antes do aviso de mercadoria feita. Com a saída cheia, o produto fica pronto e espera a vaga: a mina parou no passo 9201 com 5 minérios na porta, e o aviso só veio no 9409, quando um
     carregador levou um. A casa parada na foto estava certa.
   - **Conserto:** a foto é do fim do último serviço da casa, e não de antes do aviso. **Verificado sem tela:** as 23 fotos de "feita" dentro de casa caem em passo de trabalho; 21 delas no mesmo passo de antes.
+- **K-TRANSPORTE-CADEIAS-FILMADAS, refeita no navegador:** código 0 às 19:23, com as fotos no instante certo.
+- **K-TELA-FONTE-NAO-PRENDE-A-PAGINA (o jogo abre mesmo com a fonte de fora travada) — concluído.** Defeito do jogo, achado porque `b0-mesma-partida` reprovou por tempo esgotado, com uma conexão expirada no registro.
+  - **Causa, medida no build:** `src/ui/estilo.css` importava a fonte do título do Google, e o navegador só roda o jogo com a folha inteira. Fonte recusada na hora: abre em 0,9 s. Fonte que não responde: não abriu nos 25 s do teste, duas vezes em duas.
+    Vale para as três páginas; em `/` o roteiro esperou 60 s.
+  - **Conserto:** `src/ui/fonte-do-titulo.ts` pede a fonte depois do `load`. Até ela chegar, o título usa a serifa do sistema, como o CSS já previa.
+  - **Verificado:** o roteiro `K-TELA-FONTE-NAO-PRENDE-A-PAGINA` falhava antes e passa agora nas três páginas (15 afirmações), com a fonte presa e o clique na barra respondendo; o teste do mesmo nome proíbe folha de fora no HTML e nos CSS de `src/`.
+  - **Hipótese, não provada:** que esta seja a causa da página que não ficou pronta em 90 s no teste de meio segundo. O sintoma é o mesmo. Na falha de hoje houve também um erro ao buscar `src/main.ts` do servidor local, que a fonte não explica;
+    o registro de falhas passa a trazer o endereço, para a próxima vez.
+  - **Preço, aceito:** a mudança está em entradas de 41 provas, inclusive a campanha pela interface. Todas são refeitas, antes das medidas longas.

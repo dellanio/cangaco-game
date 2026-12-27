@@ -6,6 +6,7 @@
 // Phaser) so e importado depois da escolha. Com parametro, o jogo direto, como antes
 // (`escolha-da-partida.ts`).
 import { iniciarSeHouverWebgl } from './render/webgl';
+import { pedirFonteDoTitulo } from './ui/fonte-do-titulo';
 import { depuracaoDeUnidade, tiposDeDepuracao, chaveDoAtlas } from './render/animacao-de-unidade';
 import { registrarDepuracao } from './render/registro-de-depuracao';
 import { arteAntiga, pilotoPintado } from './render/piloto-pintado-regra';
@@ -167,6 +168,8 @@ function abrirMenu(): Promise<void> {
     });
   });
 }
+
+pedirFonteDoTitulo(document, window);
 
 // E-ENTREGA-BUILD: a depuracao e a vitrine sao do dev server. No `npm run build` o `DEV` e falso,
 // os dois `import()` saem como codigo morto, e as paginas de depuracao nao entram no `dist/`.
