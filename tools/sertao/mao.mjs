@@ -198,6 +198,8 @@ export function criarMao(aba, { dados, caixaDeTipo, posicaoDaUnidade, ehMilitar,
     await clicar(await celulaDoPredio(p, s));
     await quadro();
     if (await aberto() !== id) throw new Error(`mao: cliquei em ${p.tipo} e abriu ${String(await aberto())}`);
+    // o botao do painel solta o jogo, e a partida pode acabar ali: a foto do fim pede o afastamento maximo
+    await zoom(ZOOM.min);
   }
   /** Botao de painel se aperta com o jogo andando; depois, para de novo. */
   async function noPainel(seletor, opcoes) {

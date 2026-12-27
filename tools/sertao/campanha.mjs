@@ -12,6 +12,7 @@ import { createServer } from 'vite';
 import { CASOS, hashDasEntradas, lerJson, sha256 } from './arquivos.mjs';
 import { criarMao, ZOOM } from './mao.mjs';
 import { horaDoMeio, soDefende } from './meio.mjs';
+import { confere } from './placar-regra.mjs';
 import { abrirJogo, fotoInteira, lerPlaca, RAIZ } from './navegador.mjs';
 import { deOndeRetoma, porqueNaoRetoma } from './retomada.mjs';
 
@@ -50,8 +51,9 @@ const falhas = []; const registro = []; let portas = {}; let interrupcoes = [];
 // ------------------------------------------------------------------ a corrida parada
 /** Fora do git: o que a corrida ja provou, as fotos e o perfil que o jogo gravou no navegador. So existe enquanto a campanha nao acaba. */
 const PARADA = path.join(RAIZ, 'test-output/campanha-parada');
+const CASO = lerJson(CASOS).casos.find((c) => c.id === 'b7-campanha-no-build');
 const MARCA = so !== null ? null : {
-  entradas: hashDasEntradas(lerJson(CASOS).casos.find((c) => c.id === 'b7-campanha-no-build').entradas),
+  entradas: hashDasEntradas(CASO.entradas),
   build: sha256(readFileSync(path.join(RAIZ, 'dist-sertao/sertao.html'))), navegador: jogo.versao, pontos,
 };
 /** Guarda depois de cada tentativa e de cada fase. A troca do arquivo e de uma vez: cair no meio deixa o anterior inteiro. */
@@ -112,7 +114,11 @@ async function capturar(aba, fase, nome) {
     return { camera: { pxPorCelula: palco.vista.pxPorCelula, centro: [palco.vista.x, palco.vista.z] }, lado, semente: s.rng.seed, tick: s.tick, hash: window.__sertao.hash(), resolucao: [window.innerWidth, window.innerHeight] };
   });
   await fotoInteira(aba, { path: path.join(pasta, arquivo), type: 'jpeg', quality: 84 });
-  writeFileSync(path.join(pasta, `${arquivo}.json`), `${JSON.stringify({ ...e, clima: faseNoTick(e.tick)?.id ?? 'sem', fase, momento: nome }, null, 2)}\n`);
+  const observado = { ...e, clima: faseNoTick(e.tick)?.id ?? 'sem', fase, momento: nome };
+  writeFileSync(path.join(pasta, `${arquivo}.json`), `${JSON.stringify(observado, null, 2)}\n`);
+  // a mesma conferencia do placar, na hora: foto que nao serve nao espera o fim da campanha para reprovar
+  const declarada = CASO.provas.find((p) => p.tipo === 'imagem' && p.arquivo.endsWith(`/campanha/${arquivo}`));
+  if (declarada !== undefined && !confere(declarada.estado, observado)) afirmar(false, `${arquivo}: a foto nao e a declarada no placar (${JSON.stringify(e.camera)}, passo ${e.tick})`);
   return arquivo;
 }
 
@@ -305,6 +311,7 @@ async function faseInteira(aba, fase, querem = ['perder', 'vencer'], gastas = 0)
       if (t.desistiu !== undefined) { afirmar(false, `${fase.id}: o prazo do robo acabou no passo ${t.desistiu} sem desfecho (${intencao})`); return false; }
       afirmar(t.repete === true, `${fase.id}: a gravacao refeita sem tela da o mesmo fim (${JSON.stringify(t.refeita)})`);
       venceu = t.resultado === 'vitoria';
+      if (falhas.length > 0) return false;
       // sem a foto a prova nao vale: melhor parar aqui do que descobrir no registro, seis horas depois
       if (venceu && !afirmar(t.capturas.meio !== undefined, `${fase.id}: ha foto do meio da partida`)) return false;
       if (intencao === 'perder' && !afirmar(t.resultado === 'derrota' && t.naTela.length > 20, `${fase.id}: a derrota aparece com o motivo: ${t.naTela}`)) return venceu;

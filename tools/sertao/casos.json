@@ -4189,6 +4189,8 @@
         "tools/sertao/mao.mjs",
         "tools/sertao/meio.mjs",
         "tools/sertao/retomada.mjs",
+        "tools/sertao/arquivos.mjs",
+        "tools/sertao/placar-regra.mjs",
         "tests/helpers/jogador-da-campanha.ts",
         "tests/helpers/jogador-da-vila.ts",
         "tests/helpers/estrategias-da-campanha.ts",
