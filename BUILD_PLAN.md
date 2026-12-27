@@ -11901,6 +11901,8 @@ não prova a meta de batalha.
    por quadro e por passo, passos esperados e dados, resolução interna, DPR, zoom, navegador, unidades existentes, na tela e lutando. A mediana compara, e a pior aparece ao lado.
 4. **desenho-1000 mede só o desenho:** mil pessoas de passo animado na tela, com a simulação parada. O registro diz isso.
 5. **3× à parte:** a fila de passos por dar e os passos realmente dados, nas quatro cenas.
+   (2026-12-27, antes da corrida) Cinco corridas de 15 s por cena. O pedido fixa 60 s só para a tabela de 1×; a 3× são 660 passos com o aquecimento, quase os 690 de uma corrida de 60 s a 1×. Com
+   60 s seriam 2.010, e a batalha acaba antes: ensaiado, sobram 118 pessoas das 300.
 6. **Orçamento do quadro denso**, somados todos os passes: até 150 chamadas, 1,2 milhão de triângulos e 256 MiB de textura, com a conta da memória por textura (formato e mipmaps) no registro.
 7. Tempo da GPU só por consulta do próprio WebGL; sem ela, "indisponível".
 
