@@ -3666,3 +3666,10 @@ com upstream em `origin/3d/claude-igreja`; portão de envio ligado neste reposit
 
 **Decisão do operador em aberto:** a partida de Piancó que não acaba (ver a pergunta em K-ENTREGA-CAMPANHA-PELA-INTERFACE, fase 1).
 **Não trazido do rascunho do B8, por falta de aceite ou de imagem:** o retrato do bando na tela e o teste dos 500 ms.
+
+## De volta ao computador do operador (2026-12-27, a partir de `c2e02bda`)
+- **K-ENTREGA-PLACAR, aceite 5 (o mesmo commit, o mesmo hash nas duas máquinas):** a prova das falhas herdadas valia na nuvem e aparecia velha aqui.
+  - **Causa, verificada:** `src/three/performance/integracao.patch` ganhava CRLF no checkout do Windows, e o placar não o tratava como texto. Normalizando só esse arquivo, o hash local ficou igual ao da nuvem.
+  - **Conserto:** `*.patch` e `*.txt` ficam com LF pelo `.gitattributes` (92 arquivos regravados, nenhum com conteúdo mudado). `tools/sertao/arquivos.mjs` ficou como estava, porque é entrada da campanha pela interface.
+  - O teste novo está em `tests/`, que é entrada das falhas herdadas: essa prova será refeita no fim, como já ia ser.
+- **Cuidado que vale até o fechamento:** `src/`, `data/`, `public/sertao-novo` e sete arquivos de `tools/sertao` são entradas da campanha de dez horas. Mudança neles só entra se for necessária, e toda junta, antes de refazer provas.

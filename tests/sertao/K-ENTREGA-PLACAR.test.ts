@@ -1,4 +1,5 @@
 // K-ENTREGA-PLACAR — o verificador reprova o que nao esta provado. Um teste por fraude possivel.
+import { execFileSync } from 'node:child_process';
 import { readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { ACEITES, confere, conferirPlacar, conjuntosEsperados, COMANDOS_DO_FECHAMENTO, ITENS_DE_BATALHA, motivoDaExecucao, TOTAIS } from '../../tools/sertao/placar-regra.mjs';
@@ -115,4 +116,17 @@ describe('K-ENTREGA-PLACAR — o que reprova', () => {
     expect(conferir({ fechamento: { ...fechamento, comandos: fechamento.comandos.slice(1) } }).faltas[0]).toContain('nao rodou: npm run verify');
     expect(conferir({ fechamento: { ...fechamento, comandos: fechamento.comandos.map((c, i) => (i === 2 ? { ...c, saida: 1 } : c)) } }).faltas[0]).toContain('saiu com codigo 1');
   });
+});
+
+describe('K-ENTREGA-PLACAR — o mesmo commit, o mesmo hash nas duas maquinas', () => {
+  it('todo texto das entradas ou e normalizado pelo placar, ou fica com LF no checkout', () => {
+    const regra = /const TEXTO = \/(.+)\/;/.exec(readFileSync('tools/sertao/arquivos.mjs', 'utf8'));
+    const normalizado = new RegExp(regra![1]!);
+    const { casos } = JSON.parse(readFileSync('tools/sertao/casos.json', 'utf8')) as { casos: Caso[] };
+    const entradas = [...new Set(casos.flatMap((c) => c.entradas))];
+    // `i/lf`: o git guarda como texto com LF. `eol=lf`: o checkout do Windows nao o troca por CRLF
+    const linhasDoGit = execFileSync('git', ['ls-files', '--eol', '--', ...entradas], { encoding: 'utf8', maxBuffer: 1 << 28 }).split('\n').filter((l) => l.startsWith('i/lf'));
+    expect(linhasDoGit.length).toBeGreaterThan(1000);
+    expect(linhasDoGit.filter((l) => !normalizado.test(l.split('\t')[1]!) && !/eol=lf/.test(l.split('\t')[0]!)).map((l) => l.split('\t')[1])).toEqual([]);
+  }, 60_000);
 });
