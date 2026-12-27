@@ -11881,6 +11881,17 @@ de `sertao.html`, num perfil novo, como uma pessoa joga.
    parou, pelo menu, com o perfil que o próprio jogo gravou. Só retoma com as mesmas entradas do caso, o mesmo navegador e a mesma densidade; senão, começa do zero. Derrota já sofrida continua contando nas três
    tentativas. Falha já registrada continua registrada, e corrida que reprovou não se retoma. Cada interrupção fica em `campanha.json`, com a fase e a hora.
 
+#### K-IA-INVESTIDA-FINAL — sem tropa e sem ouro, o acampamento vem até a vila
+**Decisão do operador (2026-12-27):** em Piancó, quem fica sem tropa e sem ouro para formar mais não ganha nem perde, e a partida não acaba. O acampamento passa a atacar a vila.
+**Aceite (escrito antes do código):**
+1. A regra mora no dado da fase (`investidaFinal` no roteiro da IA), só em Piancó. As outras nove fases andam igual, passo a passo, e o validador recusa número inválido.
+2. Dispara uma vez, só depois da última leva, e só quando o jogador não tem **nenhum** militar, nenhum recruta (andando, no quartel ou em treino) e nenhum ouro que ainda sirva: na gaveta, no armazém ou nas mãos de alguém.
+   Ouro sem escola de pé e sem obreiro para levantá-la não serve. Com qualquer um deles, o acampamento fica em casa como hoje.
+3. Ao disparar, a guarda toda larga os postos, avança em formação contra a vila e, derrubado um prédio, segue para o próximo. O quartel deles continua mandando gente, até um teto que está no dado.
+4. A partida de Piancó em que o jogador perde a tropa e gasta o ouro termina em derrota, pelo motivo que já existe (a vila caiu).
+5. O jogador é avisado: marco próprio, com fala na tela, e notícia no jornal.
+6. Salvar e carregar no meio da investida dá o mesmo fim e o mesmo hash. Vale no mundo comum e no deslocado.
+
 ### Bloco B8 — acabamento, medidas e entrega
 O B8 não acrescenta conteúdo. Ele mede, corrige e prova. Tempo de relógio é evidência; o que a suíte afirma é contagem, hash e estado. As metas são as do §6 do pedido e
 não mudam para caber no resultado.
