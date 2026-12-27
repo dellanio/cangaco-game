@@ -3682,3 +3682,13 @@ com upstream em `origin/3d/claude-igreja`; portão de envio ligado neste reposit
 - **K-ENTREGA-SESSENTA-MINUTOS, ensaio de 3 minutos com as dez trocas de mapa:** geometrias, texturas, programas e nós iguais do começo ao fim, heap estável em 17,7 MiB. Os ouvintes de evento variavam de 292 a 299; conferido à parte,
   acompanham as vozes de som ainda tocando e param em 295. Não é vazamento.
 - **Casos declarados no placar antes das corridas oficiais:** oito de desempenho e um dos sessenta minutos. Os de 600 pessoas e os da Radeon além da meta entram só no orçamento do quadro e no registro.
+- **K-ARTE-REGUA-FINAL, o roteiro das cenas (2026-12-27; ensaio nos dois perfis, código 0; não é a prova):** doze cenas declaradas, cada uma com um gesto de mouse que o roteiro confere no jogo: painel do moinho aberto, padaria na mão na célula
+  certa, 60 homens na mão e a ordem de ataque gravada, derrota declarada pela regra do prazo.
+  - **Defeito do rascunho, consertado:** ele somava duas vezes o deslocamento da moldura e clicava 260 pontos ao lado. O painel não abria, a tropa não era escolhida, e o rascunho aprovava assim mesmo. Agora gesto que não pega reprova a cena.
+  - A batalha passou de 300 pessoas para a 60 × 60 do aceite. O clima é o do passo da partida, o mesmo do relógio do sol; antes ele era forçado, e o relógio dizia seca com chuva na tela.
+  - Vila e batalha saem também sem os enfeites, no mesmo passo: quem está na tela, ameaças e alvos são iguais (K-ARTE-EFEITOS-NO-LIMITE, aceite 3).
+  - A nota entra depois das fotos oficiais, com o teste que a prende às fotos julgadas.
+- **K-ENTREGA-TESTE-COM-PESSOAS, aceite 1:** o roteiro prepara 60 cenas, todas com a gente, o clima e o zoom conferidos no jogo. Ninguém fez o teste ainda.
+- **Observação sem causa achada:** na primeira corrida desse roteiro a página não ficou pronta em 90 s. Depois disso abriu em 3 a 6 s em 22 aberturas seguidas, 18 delas com navegador e servidor novos, sem erro nem pedido pendente. É hipótese que tenha sido
+  a máquina, e não o carregamento do jogo; se repetir, investigar antes de fechar.
+- **Ordem das provas, por dependência:** as medidas de desempenho e a régua usam `docs/propostas/evidencias/cadeias/vila.json`, que as cadeias do B5 regravam. Por isso B0 a B6 vêm antes da matriz. Uma matriz começada antes foi parada com um minuto.

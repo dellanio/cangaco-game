@@ -2680,11 +2680,21 @@
       },
       {
         "id": "b8-regua-alto",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b8-regua-cenas-alto",
+            "prova": "regua"
+          }
+        ]
       },
       {
         "id": "b8-regua-leve",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b8-regua-cenas-leve",
+            "prova": "regua"
+          }
+        ]
       },
       {
         "id": "b8-manifesto-da-arte",

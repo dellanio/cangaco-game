@@ -6026,6 +6026,628 @@
           ]
         }
       ]
+    },
+    {
+      "id": "b8-regua-cenas-alto",
+      "entradas": [
+        "src/sim",
+        "data",
+        "src/three/sertao",
+        "public/sertao-novo",
+        "sertao.html",
+        "src/ui",
+        "src/input",
+        "src/render",
+        "src/campanha.ts",
+        "src/roteiro-da-campanha.ts",
+        "vite.sertao.config.mts",
+        "tools/sertao/navegador.mjs",
+        "tools/sertao/foto.mjs",
+        "tools/sertao/mao.mjs",
+        "tools/sertao/medida.mjs",
+        "tools/sertao/cenarios-sim.mjs",
+        "tools/sertao/regua.mjs",
+        "tests/helpers/batalha-ate-o-fim.ts",
+        "tests/helpers/campo-de-batalha.ts",
+        "docs/propostas/evidencias/cadeias/vila.json"
+      ],
+      "comando": [
+        "node",
+        "tools/trava-de-testes.js",
+        "node",
+        "tools/sertao/regua.mjs",
+        "--perfil",
+        "alto"
+      ],
+      "testes": [],
+      "provas": [
+        {
+          "id": "regua",
+          "tipo": "dados",
+          "arquivo": "docs/propostas/evidencias/regua/alto/regua.json",
+          "exige": [
+            {
+              "campo": "falhas.length",
+              "igual": 0
+            },
+            {
+              "campo": "arvoreLimpa",
+              "igual": true
+            },
+            {
+              "campo": "perfil",
+              "igual": "alto"
+            },
+            {
+              "campo": "cenas.length",
+              "igual": 12
+            }
+          ]
+        },
+        {
+          "id": "vila",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/regua/alto/vila.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 44
+            },
+            "lado": 0,
+            "semente": 20260920,
+            "tick": {
+              "min": 20000,
+              "max": 80000
+            },
+            "clima": "seca",
+            "resolucao": [
+              1920,
+              1080
+            ]
+          }
+        },
+        {
+          "id": "cadeia-do-pao",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/regua/alto/cadeia-do-pao.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 80
+            },
+            "lado": 0,
+            "semente": 20260920,
+            "tick": {
+              "min": 120,
+              "max": 400
+            },
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ]
+          }
+        },
+        {
+          "id": "obra",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/regua/alto/obra.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 60
+            },
+            "lado": 0,
+            "semente": 20260920,
+            "tick": {
+              "min": 200,
+              "max": 500
+            },
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ]
+          }
+        },
+        {
+          "id": "batalha",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/regua/alto/batalha.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 44
+            },
+            "lado": 0,
+            "semente": 1,
+            "tick": {
+              "min": 40,
+              "max": 700
+            },
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ]
+          }
+        },
+        {
+          "id": "batalha-perto",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/regua/alto/batalha-perto.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 80
+            },
+            "lado": 0,
+            "semente": 1,
+            "tick": {
+              "min": 40,
+              "max": 700
+            },
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ]
+          }
+        },
+        {
+          "id": "batalha-longe",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/regua/alto/batalha-longe.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 22
+            },
+            "lado": 0,
+            "semente": 1,
+            "tick": {
+              "min": 40,
+              "max": 700
+            },
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ]
+          }
+        },
+        {
+          "id": "forte",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/regua/alto/forte.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 44
+            },
+            "lado": 0,
+            "semente": 101010,
+            "tick": {
+              "min": 1,
+              "max": 300
+            },
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ]
+          }
+        },
+        {
+          "id": "feira",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/regua/alto/feira.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 60
+            },
+            "lado": 0,
+            "semente": 101005,
+            "tick": {
+              "min": 1,
+              "max": 300
+            },
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ]
+          }
+        },
+        {
+          "id": "cidade",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/regua/alto/cidade.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 22
+            },
+            "lado": 0,
+            "semente": 101009,
+            "tick": {
+              "min": 1,
+              "max": 300
+            },
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ]
+          }
+        },
+        {
+          "id": "chuva",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/regua/alto/chuva.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 44
+            },
+            "lado": 0,
+            "semente": 20260920,
+            "tick": {
+              "min": 300,
+              "max": 600
+            },
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ]
+          }
+        },
+        {
+          "id": "seca",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/regua/alto/seca.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 44
+            },
+            "lado": 0,
+            "semente": 20260920,
+            "tick": {
+              "min": 5000,
+              "max": 5400
+            },
+            "clima": "seca",
+            "resolucao": [
+              1920,
+              1080
+            ]
+          }
+        },
+        {
+          "id": "fim",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/regua/alto/fim.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 44
+            },
+            "lado": 0,
+            "semente": 101008,
+            "tick": {
+              "min": 1,
+              "max": 300
+            },
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "b8-regua-cenas-leve",
+      "entradas": [
+        "src/sim",
+        "data",
+        "src/three/sertao",
+        "public/sertao-novo",
+        "sertao.html",
+        "src/ui",
+        "src/input",
+        "src/render",
+        "src/campanha.ts",
+        "src/roteiro-da-campanha.ts",
+        "vite.sertao.config.mts",
+        "tools/sertao/navegador.mjs",
+        "tools/sertao/foto.mjs",
+        "tools/sertao/mao.mjs",
+        "tools/sertao/medida.mjs",
+        "tools/sertao/cenarios-sim.mjs",
+        "tools/sertao/regua.mjs",
+        "tests/helpers/batalha-ate-o-fim.ts",
+        "tests/helpers/campo-de-batalha.ts",
+        "docs/propostas/evidencias/cadeias/vila.json"
+      ],
+      "comando": [
+        "node",
+        "tools/trava-de-testes.js",
+        "node",
+        "tools/sertao/regua.mjs",
+        "--perfil",
+        "leve"
+      ],
+      "testes": [],
+      "provas": [
+        {
+          "id": "regua",
+          "tipo": "dados",
+          "arquivo": "docs/propostas/evidencias/regua/leve/regua.json",
+          "exige": [
+            {
+              "campo": "falhas.length",
+              "igual": 0
+            },
+            {
+              "campo": "arvoreLimpa",
+              "igual": true
+            },
+            {
+              "campo": "perfil",
+              "igual": "leve"
+            },
+            {
+              "campo": "cenas.length",
+              "igual": 12
+            }
+          ]
+        },
+        {
+          "id": "vila",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/regua/leve/vila.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 44
+            },
+            "lado": 0,
+            "semente": 20260920,
+            "tick": {
+              "min": 20000,
+              "max": 80000
+            },
+            "clima": "seca",
+            "resolucao": [
+              1920,
+              1080
+            ]
+          }
+        },
+        {
+          "id": "cadeia-do-pao",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/regua/leve/cadeia-do-pao.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 80
+            },
+            "lado": 0,
+            "semente": 20260920,
+            "tick": {
+              "min": 120,
+              "max": 400
+            },
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ]
+          }
+        },
+        {
+          "id": "obra",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/regua/leve/obra.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 60
+            },
+            "lado": 0,
+            "semente": 20260920,
+            "tick": {
+              "min": 200,
+              "max": 500
+            },
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ]
+          }
+        },
+        {
+          "id": "batalha",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/regua/leve/batalha.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 44
+            },
+            "lado": 0,
+            "semente": 1,
+            "tick": {
+              "min": 40,
+              "max": 700
+            },
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ]
+          }
+        },
+        {
+          "id": "batalha-perto",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/regua/leve/batalha-perto.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 80
+            },
+            "lado": 0,
+            "semente": 1,
+            "tick": {
+              "min": 40,
+              "max": 700
+            },
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ]
+          }
+        },
+        {
+          "id": "batalha-longe",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/regua/leve/batalha-longe.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 22
+            },
+            "lado": 0,
+            "semente": 1,
+            "tick": {
+              "min": 40,
+              "max": 700
+            },
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ]
+          }
+        },
+        {
+          "id": "forte",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/regua/leve/forte.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 44
+            },
+            "lado": 0,
+            "semente": 101010,
+            "tick": {
+              "min": 1,
+              "max": 300
+            },
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ]
+          }
+        },
+        {
+          "id": "feira",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/regua/leve/feira.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 60
+            },
+            "lado": 0,
+            "semente": 101005,
+            "tick": {
+              "min": 1,
+              "max": 300
+            },
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ]
+          }
+        },
+        {
+          "id": "cidade",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/regua/leve/cidade.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 22
+            },
+            "lado": 0,
+            "semente": 101009,
+            "tick": {
+              "min": 1,
+              "max": 300
+            },
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ]
+          }
+        },
+        {
+          "id": "chuva",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/regua/leve/chuva.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 44
+            },
+            "lado": 0,
+            "semente": 20260920,
+            "tick": {
+              "min": 300,
+              "max": 600
+            },
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ]
+          }
+        },
+        {
+          "id": "seca",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/regua/leve/seca.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 44
+            },
+            "lado": 0,
+            "semente": 20260920,
+            "tick": {
+              "min": 5000,
+              "max": 5400
+            },
+            "clima": "seca",
+            "resolucao": [
+              1920,
+              1080
+            ]
+          }
+        },
+        {
+          "id": "fim",
+          "tipo": "imagem",
+          "arquivo": "docs/propostas/evidencias/regua/leve/fim.jpg",
+          "estado": {
+            "camera": {
+              "pxPorCelula": 44
+            },
+            "lado": 0,
+            "semente": 101008,
+            "tick": {
+              "min": 1,
+              "max": 300
+            },
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ]
+          }
+        }
+      ]
     }
   ]
 }
