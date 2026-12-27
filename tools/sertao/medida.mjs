@@ -54,14 +54,15 @@ export const memoriaDeTextura = (aba) => aba.evaluate(() => {
     const i = t.image ?? {}; const [w, h, d] = [i.width ?? 0, i.height ?? 0, i.depth ?? 1];
     const temMips = t.generateMipmaps === true || (t.mipmaps?.length ?? 0) > 1;
     const bytes = w * h * d * (CANAIS[t.format] ?? 4) * (BYTES[t.type] ?? 1) * (temMips ? 4 / 3 : 1);
-    vistas.set(t.uuid, { nome: t.name || nome, w, h, camadas: d, formato: t.format, tipo: t.type, mipmaps: temMips, MiB: Number((bytes / 1048576).toFixed(3)) });
+    vistas.set(t.uuid, { nome: t.name || nome, w, h, camadas: d, formato: t.format, tipo: t.type, mipmaps: temMips, naPlaca: desenhista.properties.get(t).__webglTexture !== undefined, MiB: Number((bytes / 1048576).toFixed(3)) });
   };
   juntar(cena.environment, 'ceu'); juntar(cena.background, 'fundo');
   cena.traverse((o) => {
     for (const m of [o.material, o.customDepthMaterial].flat()) {
       if (m === undefined || m === null) continue;
       for (const [k, v] of Object.entries(m)) juntar(v, k);
-      for (const [k, u] of Object.entries(m.uniforms ?? m.userData?.uniforms ?? {})) juntar(u?.value, k);
+      // as nossas texturas entram no shader ja montado (`onBeforeCompile`), e nao aparecem no material: quem as conhece e o desenhista
+      for (const [k, u] of Object.entries(desenhista.properties.get(m).uniforms ?? m.uniforms ?? {})) for (const v of [u?.value].flat()) juntar(v, k);
     }
     if (o.isLight && o.shadow?.map) { juntar(o.shadow.map.texture, 'sombra'); juntar(o.shadow.map.depthTexture, 'sombra-profundidade'); }
   });
@@ -70,7 +71,7 @@ export const memoriaDeTextura = (aba) => aba.evaluate(() => {
   const amostras = desenhista.getContext().getContextAttributes().antialias ? 4 : 1;
   const tela = Number(((c.width * c.height * 8 * amostras) / 1048576).toFixed(1));
   const texturas = [...vistas.values()].sort((a, b) => b.MiB - a.MiB);
-  return { MiB: Number(texturas.reduce((s, t) => s + t.MiB, 0).toFixed(1)), naPlaca: desenhista.info.memory.textures, contadas: texturas.length, telaMiB: tela, texturas };
+  return { MiB: Number(texturas.reduce((s, t) => s + t.MiB, 0).toFixed(1)), naPlaca: desenhista.info.memory.textures, contadas: texturas.filter((x) => x.naPlaca).length, telaMiB: tela, texturas };
 });
 
 /** O que nao pode crescer com o uso. O heap sai depois de duas coletas pedidas ao navegador. */

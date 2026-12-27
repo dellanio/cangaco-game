@@ -2583,31 +2583,78 @@
       },
       {
         "id": "b8-desempenho-rtx-120",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b8-desempenho-rtx-120",
+            "prova": "medida"
+          }
+        ]
       },
       {
         "id": "b8-desempenho-rtx-300",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b8-desempenho-rtx-300",
+            "prova": "medida"
+          }
+        ]
       },
       {
         "id": "b8-desempenho-rtx-1000-desenho",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b8-desempenho-rtx-1000",
+            "prova": "medida"
+          }
+        ]
       },
       {
         "id": "b8-desempenho-radeon-120",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b8-desempenho-radeon-120",
+            "prova": "medida"
+          }
+        ]
       },
       {
         "id": "b8-desempenho-radeon-300",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b8-desempenho-radeon-300",
+            "prova": "medida"
+          }
+        ]
       },
       {
         "id": "b8-orcamento-do-quadro",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b8-desempenho-rtx-300",
+            "prova": "medida"
+          },
+          {
+            "caso": "b8-desempenho-radeon-300",
+            "prova": "medida"
+          },
+          {
+            "caso": "b8-desempenho-rtx-600",
+            "prova": "medida"
+          },
+          {
+            "caso": "b8-desempenho-radeon-registro",
+            "prova": "medida"
+          }
+        ]
       },
       {
         "id": "b8-sessenta-minutos",
-        "provas": []
+        "provas": [
+          {
+            "caso": "b8-sessenta-minutos",
+            "prova": "hora"
+          }
+        ]
       },
       {
         "id": "b8-telas-e-teclado",

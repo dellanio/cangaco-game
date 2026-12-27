@@ -3673,3 +3673,12 @@ com upstream em `origin/3d/claude-igreja`; portão de envio ligado neste reposit
   - **Conserto:** `*.patch` e `*.txt` ficam com LF pelo `.gitattributes` (92 arquivos regravados, nenhum com conteúdo mudado). `tools/sertao/arquivos.mjs` ficou como estava, porque é entrada da campanha pela interface.
   - O teste novo está em `tests/`, que é entrada das falhas herdadas: essa prova será refeita no fim, como já ia ser.
 - **Cuidado que vale até o fechamento:** `src/`, `data/`, `public/sertao-novo` e sete arquivos de `tools/sertao` são entradas da campanha de dez horas. Mudança neles só entra se for necessária, e toda junta, antes de refazer provas.
+- **K-ENTREGA-DESEMPENHO-NAS-DUAS-PLACAS, sonda antes da matriz (2026-12-27, uma corrida curta por cena; não é a prova):** todas as metas do §6 passam, e o jogo não precisa mudar.
+  - A 1× (12 s): RTX 3060 no perfil alto com 59,9 FPS na vila viva, 59,9 com 300 em combate (CPU p95 11 ms, meta 12) e 60 com 1.000 só no desenho; Radeon no leve com 67,1 (meta 45), 49,5 (meta 30) e 55,5 (registro).
+  - A 3× (15 s): a fila de passos ficou em zero nas duas placas, também com 600. A CPU p95 com 300 na RTX vai a 13,3 ms; a meta de 12 ms é da tabela de 1×.
+  - **Ponto de atenção:** 11 ms de 12 é folga pequena, e a máquina tem outros programas abertos. A matriz decide.
+  - **Defeito do medidor, consertado:** `medida.mjs` contava 8 das 16 texturas da placa, porque procurava as nossas no material e elas entram no shader já montado. Agora pergunta ao desenhista e conta 16 de 16. A conta certa é
+    maior e segue longe do teto de 256 MiB: 81,2 MiB no alto e 69,1 no leve.
+- **K-ENTREGA-SESSENTA-MINUTOS, ensaio de 3 minutos com as dez trocas de mapa:** geometrias, texturas, programas e nós iguais do começo ao fim, heap estável em 17,7 MiB. Os ouvintes de evento variavam de 292 a 299; conferido à parte,
+  acompanham as vozes de som ainda tocando e param em 295. Não é vazamento.
+- **Casos declarados no placar antes das corridas oficiais:** oito de desempenho e um dos sessenta minutos. Os de 600 pessoas e os da Radeon além da meta entram só no orçamento do quadro e no registro.
