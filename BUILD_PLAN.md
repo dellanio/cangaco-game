@@ -11160,6 +11160,9 @@ Simulação e tela vão em commits separados: primeiro a simulação. O jogo nov
 4. Sem `--final` mostra o progresso e sai 0. Com `--final` sai diferente de 0 se faltar qualquer aceite técnico de B0 a B8
    ou o registro externo do fechamento (`test-output/fechamento-sertao.json`) não for do HEAD, com a árvore limpa e todas as
    saídas 0. Validação humana, metas de esforço e envio ficam em campos separados e não reprovam.
+5. **O mesmo commit dá o mesmo hash no Windows e no Linux** (2026-12-27; a prova das falhas herdadas valia na nuvem e aparecia velha no Windows, porque um `.patch` ganha CRLF no checkout e a regra não
+   o tratava como texto). Todo arquivo que o git guarda como texto com LF debaixo das entradas de um caso é lido com LF, e um teste percorre as entradas de todos os casos e reprova extensão de fora.
+6. O placar lê cada arquivo e a lista do git uma vez só por execução, com os mesmos hashes de antes.
 
 #### K-TELA-SERTAO-PAGINA — a página nova abre a mesma partida, sem nada do visual antigo
 **Aceite (escrito antes do código):**
