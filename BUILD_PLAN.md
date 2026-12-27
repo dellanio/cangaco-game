@@ -11969,3 +11969,10 @@ O título usa uma fonte do Google, pedida por `@import` dentro de `src/ui/estilo
 2. Com a fonte respondendo, o título continua na Alfa Slab One nas três páginas.
 3. Teste permanente: nenhum CSS de `src/` importa endereço de fora, nenhuma das três páginas tem folha de estilo de fora no HTML, e a fonte só é pedida depois de a página carregar.
 4. Pedido que falha aparece com o endereço no registro de `tools/shot.js` e de `tools/sertao/navegador.mjs`: em 2026-12-27 uma prova reprovou por conexão expirada, e o registro não dizia de quem.
+
+#### K-ENTREGA-PAGINA-ABRE-SEMPRE — o roteiro não perde a página por uma conexão local que expira
+Em 2026-12-27 `b0-mesma-partida` reprovou três vezes em três. O navegador perdeu uma conexão com o servidor do próprio roteiro, em `localhost`, e um módulo do jogo não carregou. O registro de rede do Chromium mostra um caso igual: `[::1]` expirou em 1 s (erro 10060 do Windows) e a segunda tentativa, em `127.0.0.1`, foi recusada, porque o Vite só escutava em IPv6.
+**Aceite (escrito antes do código):**
+1. `tools/shot.js`, `tools/sertao/navegador.mjs` e `tools/sertao/alocacao.mjs` sobem o servidor em `127.0.0.1` e abrem a página por esse endereço. O `shot.js` continua recusando a porta ocupada em qualquer dos dois endereços.
+2. Nos roteiros `K-*` de `tools/shots/`, o prazo escrito numa espera é o que vale. Hoje quatro passam `{ timeout }` no lugar do argumento da função, e 60 s viram 30 s; `/three.html` levou até 31,4 s para abrir. Os roteiros mais antigos têm o mesmo engano com prazos de 10 a 20 s: consertar ali apertaria a espera, e eles ficam como estão.
+3. `b0-mesma-partida` sai com código 0 três vezes seguidas.
