@@ -132,6 +132,13 @@
         "predio": "barracks",
         "quantos": 1
       }
+    },
+    {
+      "id": "acampamento-vem",
+      "quando": {
+        "tipo": "investida-final",
+        "lado": 1
+      }
     }
   ],
   "lados": [
@@ -229,6 +236,9 @@
           "tipos": [
             "militia"
           ]
+        },
+        "investidaFinal": {
+          "maximoDaSobra": 12
         },
         "ataques": [],
         "obras": [

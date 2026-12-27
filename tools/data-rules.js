@@ -2516,6 +2516,10 @@ function validarCampanha(dados, fases) {
         if (!livre(un.gx, un.gy)) err(`lado ${lado.lado}: '${un.tipo}' nasce em (${un.gx},${un.gy}), fora de chao livre`);
       }
     }
+    for (const { lado, ia } of lados) {
+      const teto = ia && ia.investidaFinal && ia.investidaFinal.maximoDaSobra;
+      if (ia && ia.investidaFinal !== undefined && !(Number.isInteger(teto) && teto >= 1)) err(`lado ${lado}: investidaFinal.maximoDaSobra precisa ser inteiro >= 1`);
+    }
     // o armazem adicional (fase 5) e a unica liberacao repetida de proposito: e a permissao de ter
     // mais de um, e nao o predio
     for (const id of (fase.libera && fase.libera.predios) || []) {
@@ -2578,6 +2582,7 @@ function validarCampanha(dados, fases) {
         'area-alcancada': () => idsDeLado.has(q.lado) && dentro(q.gx, q.gy) && q.raio_tiles > 0,
         fuga: () => fuga !== undefined && ['preparo', 'correndo', 'cercada', 'escapou'].includes(q.momento),
         portao: () => portao !== undefined && ['aviso', 'aberto', 'fechando', 'fechado'].includes(q.momento),
+        'investida-final': () => (lados.find((l) => l.lado === q.lado) || {}).ia?.investidaFinal !== undefined,
       }[q.tipo];
       if (certo === undefined || !certo()) err(`marco '${m.id}' com condicao invalida: ${JSON.stringify(q)}`);
     }

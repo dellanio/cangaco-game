@@ -393,6 +393,7 @@ interface IADaFaseCru {
   readonly reforco?: { readonly segundos: number; readonly maximoDaSobra: number; readonly tipos: readonly string[] };
   readonly ataques?: readonly { readonly repetir?: boolean; readonly aPartirDe_segundos: number; readonly homens: number; readonly intervalo_segundos?: number }[];
   readonly obras?: readonly { readonly id: string; readonly gx: number; readonly gy: number; readonly aPartirDe_segundos: number }[];
+  readonly investidaFinal?: { readonly maximoDaSobra: number };
 }
 
 /** K-COMBATE-FASE-COM-MARCOS — os marcos, a fuga e o portao como o JSON da fase os escreve. */
@@ -451,6 +452,7 @@ function carregarCampanha(
           maximoDaSobra: ia.reforco.maximoDaSobra, tipos: ia.reforco.tipos } };
         return { ...(l as LadoDaFaseData), ia: {
           ...reforco,
+          ...(ia.investidaFinal === undefined ? {} : { investidaFinal: ia.investidaFinal }),
           ataques: (ia.ataques ?? []).map((a, i) => ({
             repetir: a.repetir === true, homens: a.homens,
             aPartirDoTick: emTicks(`${c}.ataques[${i}].aPartirDe_segundos`, a.aPartirDe_segundos),
