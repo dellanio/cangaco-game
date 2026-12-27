@@ -55,6 +55,7 @@ const { estadoNovo } = await sim.carregar('/src/escolha-da-partida.ts');
 const { ordensDaVila, lembrancaNova } = await sim.carregar('/tests/helpers/jogador-da-vila.ts');
 const { pilhasDaCasa, vagasDoArmazem } = await sim.carregar('/src/three/sertao/predios/estoque.ts');
 const { tilesDaPorta } = await sim.carregar('/src/sim/estradas.ts');
+const { oficioDoPredio } = await sim.carregar('/src/three/sertao/predios/estado.ts');
 const { salvar } = await sim.carregar('/src/sim/save.ts');
 
 const MERCADORIAS = gameData.economia.mercadorias;
@@ -76,7 +77,7 @@ const comeco = estadoNovo({ modo: 'livre' });
 let s = comeco;
 const entradas = []; const recusas = {};
 {
-  const lembra = lembrancaNova(); const guardadas = new Set(); const encomendadas = new Set(); let ferro = 0; const viagens = new Map(); const colhendo = new Map(); const fez = new Map(); const vagas = new Map();
+  const lembra = lembrancaNova(); const guardadas = new Set(); const encomendadas = new Set(); let ferro = 0; const viagens = new Map(); const colhendo = new Map(); const fez = new Map(); const vagas = new Map(); const trabalhou = new Map();
   while (s.tick < TETO && !MERCADORIAS.every(cumprida)) {
     const plano = { ...PLANO, obras: PLANO.obras.filter((t) => (ESPERA[t] ?? []).every((m) => guardadas.has(m))) };
     const ordens = ordensDaVila(s, gameData, plano, lembra).map((c) => ({ ...c, lado: 0 }));
@@ -102,10 +103,11 @@ const entradas = []; const recusas = {};
     for (const e of s.events) {
       if (e.type === 'command-rejected') { const k = `${e.command}:${e.motivo}`; recusas[k] = (recusas[k] ?? 0) + 1; }
       if (e.type === 'goods-produced') {
+        // com a saida cheia o produto fica pronto e espera a vaga: a foto da casa trabalhando e do fim do servico, e nao de antes do aviso
         if (e.mercadoria === 'iron') ferro += e.quantidade;
         const p = s.predios.porId[e.predio]; const c = p.ocupante === null ? undefined : colhendo.get(p.ocupante);
         const naRoca = c !== undefined && s.tick - c.ate < 600 && c.ate - c.de >= 8;
-        fez.set(`${e.predio}:${e.mercadoria}`, naRoca ? { tick: Math.round((c.de + c.ate) / 2), quem: p.ocupante, predio: e.predio, gx: c.gx, gy: c.gy, saiu: s.tick } : { tick: s.tick - 12, quem: null, predio: e.predio, gx: p.gx + 1, gy: p.gy + 1, saiu: s.tick });
+        fez.set(`${e.predio}:${e.mercadoria}`, naRoca ? { tick: Math.round((c.de + c.ate) / 2), quem: p.ocupante, predio: e.predio, gx: c.gx, gy: c.gy, saiu: s.tick } : { tick: Math.min(s.tick, (trabalhou.get(e.predio) ?? s.tick) + 1) - 12, quem: null, predio: e.predio, gx: p.gx + 1, gy: p.gy + 1, saiu: s.tick });
       }
       if (e.type !== 'task-completed') continue;
       const v = [...viagens.values()].find((x) => x.tarefa === e.tarefa);
@@ -126,6 +128,8 @@ const entradas = []; const recusas = {};
       if (prova.levada !== null || feita === undefined || feita.saiu > v.saiu) continue;
       Object.assign(prova, { feita: { ...feita, tipo: origem.tipo }, levada: { tick: maisPerto(v.vistos, Math.round((v.saiu + s.tick) / 2)), serf: v.serf, de: origem.tipo, para: destino.tipo } });
     }
+    // depois dos avisos: no passo em que a vaga abre a casa ja volta a contar como trabalhando
+    for (const id of s.predios.ordem) if (oficioDoPredio(s, s.predios.porId[id]).dentro) trabalhou.set(id, s.tick);
   }
 }
 // a ultima pilha se ve um passo depois da entrega: a pagina joga esse passo, e o Node tambem

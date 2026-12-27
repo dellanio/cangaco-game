@@ -3692,3 +3692,7 @@ com upstream em `origin/3d/claude-igreja`; portão de envio ligado neste reposit
 - **Observação sem causa achada:** na primeira corrida desse roteiro a página não ficou pronta em 90 s. Depois disso abriu em 3 a 6 s em 22 aberturas seguidas, 18 delas com navegador e servidor novos, sem erro nem pedido pendente. É hipótese que tenha sido
   a máquina, e não o carregamento do jogo; se repetir, investigar antes de fechar.
 - **Ordem das provas, por dependência:** as medidas de desempenho e a régua usam `docs/propostas/evidencias/cadeias/vila.json`, que as cadeias do B5 regravam. Por isso B0 a B6 vêm antes da matriz. Uma matriz começada antes foi parada com um minuto.
+- **K-TRANSPORTE-CADEIAS-FILMADAS, a prova refeita reprovou em duas fotos, por erro do roteiro e não do jogo:** minério e carne de sol apareciam "feitos" com a casa parada.
+  - **Causa, conferida passo a passo:** o roteiro fotografava 12 passos antes do aviso de mercadoria feita. Com a saída cheia, o produto fica pronto e espera a vaga: a mina parou no passo 9201 com 5 minérios na porta, e o aviso só veio no 9409, quando um
+    carregador levou um. A casa parada na foto estava certa.
+  - **Conserto:** a foto é do fim do último serviço da casa, e não de antes do aviso. **Verificado sem tela:** as 23 fotos de "feita" dentro de casa caem em passo de trabalho; 21 delas no mesmo passo de antes.
