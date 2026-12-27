@@ -1,0 +1,20 @@
+{
+  "camera": {
+    "pxPorCelula": 22,
+    "centro": [
+      35.22727272727273,
+      76.61486289154178
+    ]
+  },
+  "lado": 0,
+  "semente": 101005,
+  "tick": 4256,
+  "hash": "c3c692e51361e0a1",
+  "resolucao": [
+    1920,
+    1080
+  ],
+  "clima": "seca",
+  "fase": "fase-05-campina-grande",
+  "momento": "derrota"
+}

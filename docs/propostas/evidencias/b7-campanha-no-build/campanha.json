@@ -1,0 +1,1647 @@
+{
+  "commit": "00794307f84101f08febffe175a5aca8c3b6d067",
+  "arvoreLimpa": true,
+  "navegador": "159.0.8154.112",
+  "pontosPorPonto": 0.125,
+  "ensaio": false,
+  "placa": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "interrupcoes": [],
+  "portasUsadas": {},
+  "vitorias": [
+    "fase-01-pianco",
+    "fase-02-patos",
+    "fase-03-soledade",
+    "fase-04-boqueirao",
+    "fase-05-campina-grande",
+    "fase-06-areia",
+    "fase-07-itabaiana",
+    "fase-08-santa-rita",
+    "fase-09-joao-pessoa",
+    "fase-10-cabedelo"
+  ],
+  "derrotas": [
+    "fase-01-pianco",
+    "fase-02-patos",
+    "fase-03-soledade",
+    "fase-04-boqueirao",
+    "fase-05-campina-grande",
+    "fase-06-areia",
+    "fase-07-itabaiana",
+    "fase-08-santa-rita",
+    "fase-09-joao-pessoa",
+    "fase-10-cabedelo"
+  ],
+  "falhas": [],
+  "erros": [],
+  "tentativas": [
+    {
+      "fase": "fase-01-pianco",
+      "numero": 1,
+      "intencao": "perder",
+      "capturas": {
+        "derrota": "fase-01-pianco/derrota.jpg"
+      },
+      "pedidas": {
+        "DemolishBuilding": 2
+      },
+      "gestosQueNaoPegaram": [],
+      "decisivas": [
+        {
+          "tick": 124,
+          "ordem": "DemolishBuilding"
+        }
+      ],
+      "salvou": null,
+      "abertura": "Dona Esperança\n\nTem gente de lenço azul bebendo na minha cacimba, Severino. E não pediu.",
+      "objetivos": [
+        "Derrube o acampamento do Cabo Branco (caíram 0 de 2 prédios)"
+      ],
+      "obedece": true,
+      "resultado": "derrota",
+      "tick": 242,
+      "hash": "0b5c989350458a0c",
+      "marcos": {},
+      "segundosDeRelogio": 68,
+      "naTela": "DERROTA EM PIANCÓ | A vila caiu: sem Armazém e sem Casa do Coronel, não há quem reerga nada. | Tentar de novo | Voltar ao menu",
+      "ordens": {
+        "MoveUnits": 1,
+        "DemolishBuilding": 2
+      },
+      "recusas": {},
+      "refeita": {
+        "tick": 242,
+        "fim": "derrota",
+        "hash": "0b5c989350458a0c"
+      },
+      "repete": true
+    },
+    {
+      "fase": "fase-01-pianco",
+      "numero": 1,
+      "intencao": "vencer",
+      "capturas": {
+        "abertura": "fase-01-pianco/abertura.jpg",
+        "meio": "fase-01-pianco/meio.jpg",
+        "fecho": "fase-01-pianco/fecho.jpg"
+      },
+      "pedidas": {
+        "PlaceRoad": 10,
+        "MoveUnits": 19,
+        "PlaceBlueprint": 8,
+        "EnqueueTraining": 20,
+        "SetProductionQuota": 1,
+        "TrainSoldier": 16,
+        "AttackUnit": 7,
+        "FeedUnits": 1,
+        "AttackBuilding": 9
+      },
+      "gestosQueNaoPegaram": [
+        {
+          "tick": 9206,
+          "ordem": "AttackUnit",
+          "porque": "mao: escolhi 16 de 24 soldados"
+        }
+      ],
+      "decisivas": [
+        {
+          "tick": 125,
+          "ordem": "PlaceRoad"
+        },
+        {
+          "tick": 125,
+          "ordem": "MoveUnits"
+        },
+        {
+          "tick": 223,
+          "ordem": "PlaceBlueprint"
+        },
+        {
+          "tick": 840,
+          "ordem": "EnqueueTraining"
+        },
+        {
+          "tick": 2298,
+          "ordem": "SetProductionQuota"
+        },
+        {
+          "tick": 3198,
+          "ordem": "TrainSoldier"
+        },
+        {
+          "tick": 3617,
+          "ordem": "AttackUnit"
+        },
+        {
+          "tick": 8133,
+          "ordem": "FeedUnits"
+        },
+        {
+          "tick": 9605,
+          "ordem": "a tropa saiu de casa"
+        },
+        {
+          "tick": 10852,
+          "ordem": "AttackBuilding"
+        }
+      ],
+      "salvou": null,
+      "abertura": "Dona Esperança\n\nTem gente de lenço azul bebendo na minha cacimba, Severino. E não pediu.",
+      "objetivos": [
+        "Derrube o acampamento do Cabo Branco (caíram 0 de 2 prédios)"
+      ],
+      "obedece": true,
+      "resultado": "vitoria",
+      "tick": 12703,
+      "hash": "f5d4e98c072769fd",
+      "marcos": {
+        "gente-vindo": 2400,
+        "primeira-vencida": 3853,
+        "ultima-vencida": 9377,
+        "acampamento-a-vista": 10600,
+        "quartel-caiu": 11808
+      },
+      "segundosDeRelogio": 1953,
+      "fecho": "Nos bolsos dos mortos, ordens escritas. Vieram de Patos.",
+      "naTela": "VITÓRIA EM PIANCÓ | A fase 1 está vencida, e a próxima já está aberta no menu. | Próxima fase | Voltar ao menu",
+      "ordens": {
+        "MoveUnits": 25,
+        "PlaceRoad": 10,
+        "PlaceBlueprint": 8,
+        "EnqueueTraining": 20,
+        "SetProductionQuota": 2,
+        "TrainSoldier": 16,
+        "AttackUnit": 5,
+        "FeedUnits": 1,
+        "AttackBuilding": 9
+      },
+      "recusas": {
+        "PlaceBlueprint:sobreposicao": 3
+      },
+      "refeita": {
+        "tick": 12703,
+        "fim": "vitoria",
+        "hash": "f5d4e98c072769fd"
+      },
+      "repete": true
+    },
+    {
+      "fase": "fase-02-patos",
+      "numero": 2,
+      "intencao": "perder",
+      "capturas": {
+        "derrota": "fase-02-patos/derrota.jpg"
+      },
+      "pedidas": {},
+      "gestosQueNaoPegaram": [],
+      "decisivas": [],
+      "salvou": null,
+      "abertura": "Atrás dos que fugiram, o bando acha em Patos um entreposto do Cabo Branco, e um emissário.",
+      "objetivos": [
+        "Derrube o entreposto (caíram 0 de 3 prédios)"
+      ],
+      "obedece": true,
+      "resultado": "derrota",
+      "tick": 11186,
+      "hash": "e26f573df68e8577",
+      "marcos": {
+        "proposta": 2000,
+        "entardece": 10000
+      },
+      "segundosDeRelogio": 413,
+      "naTela": "DERROTA EM PATOS | A vila caiu: sem Armazém e sem Casa do Coronel, não há quem reerga nada. | Tentar de novo | Voltar ao menu",
+      "ordens": {
+        "MoveUnits": 1
+      },
+      "recusas": {},
+      "refeita": {
+        "tick": 11186,
+        "fim": "derrota",
+        "hash": "e26f573df68e8577"
+      },
+      "repete": true
+    },
+    {
+      "fase": "fase-02-patos",
+      "numero": 2,
+      "intencao": "vencer",
+      "capturas": {
+        "abertura": "fase-02-patos/abertura.jpg",
+        "meio": "fase-02-patos/meio.jpg",
+        "fecho": "fase-02-patos/fecho.jpg"
+      },
+      "pedidas": {
+        "PlaceRoad": 10,
+        "MoveUnits": 22,
+        "PlaceBlueprint": 7,
+        "EnqueueTraining": 21,
+        "SetProductionQuota": 2,
+        "TrainSoldier": 18,
+        "AttackUnit": 11,
+        "FeedUnits": 1,
+        "AttackBuilding": 11
+      },
+      "gestosQueNaoPegaram": [
+        {
+          "tick": 6980,
+          "ordem": "AttackUnit",
+          "porque": "mao: escolhi 3 de 22 soldados"
+        }
+      ],
+      "decisivas": [
+        {
+          "tick": 122,
+          "ordem": "PlaceRoad"
+        },
+        {
+          "tick": 122,
+          "ordem": "MoveUnits"
+        },
+        {
+          "tick": 312,
+          "ordem": "PlaceBlueprint"
+        },
+        {
+          "tick": 892,
+          "ordem": "EnqueueTraining"
+        },
+        {
+          "tick": 1634,
+          "ordem": "SetProductionQuota"
+        },
+        {
+          "tick": 2603,
+          "ordem": "TrainSoldier"
+        },
+        {
+          "tick": 6914,
+          "ordem": "AttackUnit"
+        },
+        {
+          "tick": 8112,
+          "ordem": "FeedUnits"
+        },
+        {
+          "tick": 8112,
+          "ordem": "a tropa saiu de casa"
+        },
+        {
+          "tick": 11048,
+          "ordem": "AttackBuilding"
+        }
+      ],
+      "salvou": null,
+      "abertura": "Atrás dos que fugiram, o bando acha em Patos um entreposto do Cabo Branco, e um emissário.",
+      "objetivos": [
+        "Derrube o entreposto (caíram 0 de 3 prédios)"
+      ],
+      "obedece": true,
+      "resultado": "vitoria",
+      "tick": 13231,
+      "hash": "edcd5aff40fc5623",
+      "marcos": {
+        "proposta": 2000,
+        "entardece": 10000,
+        "entreposto-a-vista": 10878,
+        "quartel-caiu": 12810
+      },
+      "segundosDeRelogio": 2280,
+      "fecho": "O entreposto cai. Januária já partiu para o litoral, de livre vontade, antes que alguém pudesse impedir.",
+      "naTela": "VITÓRIA EM PATOS | A fase 2 está vencida, e a próxima já está aberta no menu. | Próxima fase | Voltar ao menu",
+      "ordens": {
+        "MoveUnits": 36,
+        "PlaceRoad": 10,
+        "PlaceBlueprint": 7,
+        "EnqueueTraining": 21,
+        "SetProductionQuota": 13,
+        "TrainSoldier": 18,
+        "AttackUnit": 9,
+        "FeedUnits": 1,
+        "AttackBuilding": 11
+      },
+      "recusas": {
+        "PlaceBlueprint:sobreposicao": 3
+      },
+      "refeita": {
+        "tick": 13231,
+        "fim": "vitoria",
+        "hash": "edcd5aff40fc5623"
+      },
+      "repete": true
+    },
+    {
+      "fase": "fase-03-soledade",
+      "numero": 3,
+      "intencao": "perder",
+      "capturas": {
+        "derrota": "fase-03-soledade/derrota.jpg"
+      },
+      "pedidas": {},
+      "gestosQueNaoPegaram": [],
+      "decisivas": [],
+      "salvou": null,
+      "abertura": "Capitão Severino\n\nSoledade é passagem obrigatória, e Antônio pagou os coronéis para fechar a estrada.",
+      "objetivos": [
+        "Derrube os dois postos do estreito (caíram 0 de 4 prédios)"
+      ],
+      "obedece": true,
+      "resultado": "derrota",
+      "tick": 13387,
+      "hash": "133532be386a4f6f",
+      "marcos": {
+        "poeira-na-serra": 3600,
+        "vaqueiros-vencidos": 8338
+      },
+      "segundosDeRelogio": 546,
+      "naTela": "DERROTA EM SOLEDADE | Não sobrou ninguém armado no bando. | Tentar de novo | Voltar ao menu",
+      "ordens": {
+        "MoveUnits": 1
+      },
+      "recusas": {},
+      "refeita": {
+        "tick": 13387,
+        "fim": "derrota",
+        "hash": "133532be386a4f6f"
+      },
+      "repete": true
+    },
+    {
+      "fase": "fase-03-soledade",
+      "numero": 3,
+      "intencao": "vencer",
+      "capturas": {
+        "abertura": "fase-03-soledade/abertura.jpg",
+        "meio": "fase-03-soledade/meio.jpg",
+        "fecho": "fase-03-soledade/fecho.jpg"
+      },
+      "pedidas": {
+        "PlaceRoad": 8,
+        "MoveUnits": 12,
+        "PlaceBlueprint": 5,
+        "EnqueueTraining": 29,
+        "SetProductionQuota": 2,
+        "TrainSoldier": 24,
+        "AttackUnit": 11,
+        "FeedUnits": 3,
+        "AttackBuilding": 7
+      },
+      "gestosQueNaoPegaram": [
+        {
+          "tick": 4577,
+          "ordem": "AttackUnit",
+          "porque": "mao: escolhi 2 de 25 soldados"
+        },
+        {
+          "tick": 4717,
+          "ordem": "AttackUnit",
+          "porque": "mao: escolhi 2 de 3 soldados"
+        },
+        {
+          "tick": 4927,
+          "ordem": "MoveUnits",
+          "porque": "mao: escolhi 3 de 24 soldados"
+        },
+        {
+          "tick": 11117,
+          "ordem": "AttackBuilding",
+          "porque": "mao: escolhi 2 de 19 soldados"
+        }
+      ],
+      "decisivas": [
+        {
+          "tick": 118,
+          "ordem": "PlaceRoad"
+        },
+        {
+          "tick": 118,
+          "ordem": "MoveUnits"
+        },
+        {
+          "tick": 308,
+          "ordem": "PlaceBlueprint"
+        },
+        {
+          "tick": 428,
+          "ordem": "EnqueueTraining"
+        },
+        {
+          "tick": 1638,
+          "ordem": "SetProductionQuota"
+        },
+        {
+          "tick": 2528,
+          "ordem": "TrainSoldier"
+        },
+        {
+          "tick": 4447,
+          "ordem": "AttackUnit"
+        },
+        {
+          "tick": 8167,
+          "ordem": "FeedUnits"
+        },
+        {
+          "tick": 9079,
+          "ordem": "a tropa saiu de casa"
+        },
+        {
+          "tick": 10559,
+          "ordem": "AttackBuilding"
+        }
+      ],
+      "salvou": null,
+      "abertura": "Capitão Severino\n\nSoledade é passagem obrigatória, e Antônio pagou os coronéis para fechar a estrada.",
+      "objetivos": [
+        "Derrube os dois postos do estreito (caíram 0 de 4 prédios)"
+      ],
+      "obedece": true,
+      "resultado": "vitoria",
+      "tick": 12075,
+      "hash": "52c792a569f8a5c5",
+      "marcos": {
+        "poeira-na-serra": 3600,
+        "vaqueiros-vencidos": 4820,
+        "posto-a-vista": 9820,
+        "primeiro-posto": 11307
+      },
+      "segundosDeRelogio": 2884,
+      "fecho": "Um vaqueiro ferido, antes de morrer: “O moço Vicente mandou dizer que a moça tá bem.”",
+      "naTela": "VITÓRIA EM SOLEDADE | A fase 3 está vencida, e a próxima já está aberta no menu. | Próxima fase | Voltar ao menu",
+      "ordens": {
+        "MoveUnits": 35,
+        "PlaceRoad": 8,
+        "PlaceBlueprint": 5,
+        "EnqueueTraining": 29,
+        "SetProductionQuota": 4,
+        "TrainSoldier": 24,
+        "FeedUnits": 3,
+        "AttackUnit": 4,
+        "AttackBuilding": 6
+      },
+      "recusas": {
+        "PlaceBlueprint:sobreposicao": 1
+      },
+      "refeita": {
+        "tick": 12075,
+        "fim": "vitoria",
+        "hash": "52c792a569f8a5c5"
+      },
+      "repete": true
+    },
+    {
+      "fase": "fase-04-boqueirao",
+      "numero": 4,
+      "intencao": "perder",
+      "capturas": {
+        "derrota": "fase-04-boqueirao/derrota.jpg"
+      },
+      "pedidas": {},
+      "gestosQueNaoPegaram": [],
+      "decisivas": [],
+      "salvou": null,
+      "abertura": "O açude de Boqueirão é o segundo maior da região, e o Cabo Branco quer os dois.",
+      "objetivos": [
+        "Aguente as seis investidas (0 de 6 já vieram)"
+      ],
+      "obedece": true,
+      "resultado": "derrota",
+      "tick": 7177,
+      "hash": "200340d4603f60a1",
+      "marcos": {
+        "primeira-chega": 1600,
+        "acude-ferido": 6972
+      },
+      "segundosDeRelogio": 322,
+      "naTela": "DERROTA EM BOQUEIRÃO | O açude caiu, e com ele a água. | Tentar de novo | Voltar ao menu",
+      "ordens": {
+        "MoveUnits": 1
+      },
+      "recusas": {},
+      "refeita": {
+        "tick": 7177,
+        "fim": "derrota",
+        "hash": "200340d4603f60a1"
+      },
+      "repete": true
+    },
+    {
+      "fase": "fase-04-boqueirao",
+      "numero": 4,
+      "intencao": "vencer",
+      "capturas": {
+        "abertura": "fase-04-boqueirao/abertura.jpg",
+        "meio": "fase-04-boqueirao/meio.jpg",
+        "fecho": "fase-04-boqueirao/fecho.jpg"
+      },
+      "pedidas": {
+        "PlaceRoad": 13,
+        "MoveUnits": 18,
+        "PlaceBlueprint": 7,
+        "EnqueueTraining": 22,
+        "AttackUnit": 18,
+        "SetProductionQuota": 2,
+        "TrainSoldier": 17,
+        "FeedUnits": 1
+      },
+      "gestosQueNaoPegaram": [
+        {
+          "tick": 9612,
+          "ordem": "TrainSoldier",
+          "porque": "mao: cliquei em barracks e abriu null"
+        }
+      ],
+      "decisivas": [
+        {
+          "tick": 128,
+          "ordem": "PlaceRoad"
+        },
+        {
+          "tick": 128,
+          "ordem": "MoveUnits"
+        },
+        {
+          "tick": 498,
+          "ordem": "PlaceBlueprint"
+        },
+        {
+          "tick": 598,
+          "ordem": "EnqueueTraining"
+        },
+        {
+          "tick": 2348,
+          "ordem": "AttackUnit"
+        },
+        {
+          "tick": 2348,
+          "ordem": "a tropa enfrenta o ataque"
+        },
+        {
+          "tick": 2528,
+          "ordem": "SetProductionQuota"
+        },
+        {
+          "tick": 3448,
+          "ordem": "TrainSoldier"
+        },
+        {
+          "tick": 8168,
+          "ordem": "FeedUnits"
+        }
+      ],
+      "salvou": null,
+      "abertura": "O açude de Boqueirão é o segundo maior da região, e o Cabo Branco quer os dois.",
+      "objetivos": [
+        "Aguente as seis investidas (0 de 6 já vieram)"
+      ],
+      "obedece": true,
+      "resultado": "vitoria",
+      "tick": 10998,
+      "hash": "836cc99ccebd594f",
+      "marcos": {
+        "primeira-chega": 1600,
+        "metade": 5981,
+        "ultima-chega": 9600
+      },
+      "segundosDeRelogio": 3184,
+      "fecho": "Entre os prisioneiros, um rapaz de Piancó que trocou de lenço por comida.",
+      "naTela": "VITÓRIA EM BOQUEIRÃO | A fase 4 está vencida, e a próxima já está aberta no menu. | Próxima fase | Voltar ao menu",
+      "ordens": {
+        "MoveUnits": 21,
+        "PlaceRoad": 13,
+        "PlaceBlueprint": 7,
+        "EnqueueTraining": 22,
+        "AttackUnit": 16,
+        "SetProductionQuota": 12,
+        "TrainSoldier": 16,
+        "FeedUnits": 1
+      },
+      "recusas": {
+        "PlaceBlueprint:sobreposicao": 3
+      },
+      "refeita": {
+        "tick": 10998,
+        "fim": "vitoria",
+        "hash": "836cc99ccebd594f"
+      },
+      "repete": true
+    },
+    {
+      "fase": "fase-05-campina-grande",
+      "numero": 5,
+      "intencao": "perder",
+      "capturas": {
+        "derrota": "fase-05-campina-grande/derrota.jpg"
+      },
+      "pedidas": {},
+      "gestosQueNaoPegaram": [],
+      "decisivas": [],
+      "salvou": null,
+      "abertura": "Campina Grande não pertence a ninguém. Quem controla a feira controla o que passa entre o sertão e o mar.",
+      "objetivos": [
+        "Segure a feira de pé (faltam 20:00)"
+      ],
+      "obedece": true,
+      "resultado": "derrota",
+      "tick": 4256,
+      "hash": "c3c692e51361e0a1",
+      "marcos": {
+        "primeiro-assedio": 1333
+      },
+      "segundosDeRelogio": 216,
+      "naTela": "DERROTA EM CAMPINA GRANDE | A vila caiu: sem Armazém e sem Casa do Coronel, não há quem reerga nada. | Tentar de novo | Voltar ao menu",
+      "ordens": {
+        "MoveUnits": 1
+      },
+      "recusas": {},
+      "refeita": {
+        "tick": 4256,
+        "fim": "derrota",
+        "hash": "c3c692e51361e0a1"
+      },
+      "repete": true
+    },
+    {
+      "fase": "fase-05-campina-grande",
+      "numero": 5,
+      "intencao": "vencer",
+      "capturas": {
+        "abertura": "fase-05-campina-grande/abertura.jpg",
+        "meio": "fase-05-campina-grande/meio.jpg",
+        "fecho": "fase-05-campina-grande/fecho.jpg"
+      },
+      "pedidas": {
+        "PlaceRoad": 9,
+        "MoveUnits": 7,
+        "PlaceBlueprint": 2,
+        "EnqueueTraining": 2,
+        "AttackUnit": 26,
+        "FeedUnits": 1
+      },
+      "gestosQueNaoPegaram": [],
+      "decisivas": [
+        {
+          "tick": 123,
+          "ordem": "PlaceRoad"
+        },
+        {
+          "tick": 123,
+          "ordem": "MoveUnits"
+        },
+        {
+          "tick": 533,
+          "ordem": "PlaceBlueprint"
+        },
+        {
+          "tick": 613,
+          "ordem": "EnqueueTraining"
+        },
+        {
+          "tick": 2173,
+          "ordem": "AttackUnit"
+        },
+        {
+          "tick": 2173,
+          "ordem": "a tropa enfrenta o ataque"
+        },
+        {
+          "tick": 8173,
+          "ordem": "FeedUnits"
+        }
+      ],
+      "salvou": {
+        "tick": 2453,
+        "hash": "9b45e12bd4011a62",
+        "voltouEm": 2466
+      },
+      "abertura": "Campina Grande não pertence a ninguém. Quem controla a feira controla o que passa entre o sertão e o mar.",
+      "objetivos": [
+        "Segure a feira de pé (faltam 20:00)"
+      ],
+      "obedece": true,
+      "resultado": "vitoria",
+      "tick": 12000,
+      "hash": "4b9a61c21b4076cb",
+      "marcos": {
+        "primeiro-assedio": 1333,
+        "metade": 6000,
+        "falta-pouco": 10000
+      },
+      "segundosDeRelogio": 1555,
+      "fecho": "Um mascate conta que viu a moça de Piancó na casa grande do Coronel, de vestido, mandando em gente.",
+      "naTela": "VITÓRIA EM CAMPINA GRANDE | A fase 5 está vencida, e a próxima já está aberta no menu. | Próxima fase | Voltar ao menu",
+      "ordens": {
+        "AttackUnit": 24,
+        "MoveUnits": 6,
+        "FeedUnits": 1
+      },
+      "recusas": {},
+      "refeita": {
+        "tick": 12000,
+        "fim": "vitoria",
+        "hash": "4b9a61c21b4076cb"
+      },
+      "repete": true
+    },
+    {
+      "fase": "fase-06-areia",
+      "numero": 6,
+      "intencao": "perder",
+      "capturas": {
+        "derrota": "fase-06-areia/derrota.jpg"
+      },
+      "pedidas": {
+        "MoveUnits": 2
+      },
+      "gestosQueNaoPegaram": [],
+      "decisivas": [
+        {
+          "tick": 129,
+          "ordem": "MoveUnits"
+        }
+      ],
+      "salvou": null,
+      "abertura": "Areia é outro mundo: chove, tem verde, tem cana. E tem a primeira fábrica que o bando vê na vida.",
+      "objetivos": [
+        "Derrube a fundição"
+      ],
+      "obedece": true,
+      "resultado": "derrota",
+      "tick": 898,
+      "hash": "40c8a6866d497c9d",
+      "marcos": {
+        "fundicao-a-vista": 537
+      },
+      "segundosDeRelogio": 102,
+      "naTela": "DERROTA EM AREIA | Não sobrou ninguém armado no bando. | Tentar de novo | Voltar ao menu",
+      "ordens": {
+        "MoveUnits": 3
+      },
+      "recusas": {},
+      "refeita": {
+        "tick": 898,
+        "fim": "derrota",
+        "hash": "40c8a6866d497c9d"
+      },
+      "repete": true
+    },
+    {
+      "fase": "fase-06-areia",
+      "numero": 6,
+      "intencao": "vencer",
+      "capturas": {
+        "abertura": "fase-06-areia/abertura.jpg",
+        "meio": "fase-06-areia/meio.jpg",
+        "derrota": "fase-06-areia/derrota-sem-querer.jpg"
+      },
+      "pedidas": {
+        "PlaceRoad": 11,
+        "EnqueueTraining": 38,
+        "MoveUnits": 27,
+        "PlaceBlueprint": 8,
+        "TrainSoldier": 30,
+        "SetProductionQuota": 3,
+        "FeedUnits": 4,
+        "AttackUnit": 27,
+        "AttackBuilding": 2
+      },
+      "gestosQueNaoPegaram": [
+        {
+          "tick": 9592,
+          "ordem": "MoveUnits",
+          "porque": "mao: escolhi 25 de 34 soldados"
+        },
+        {
+          "tick": 11017,
+          "ordem": "MoveUnits",
+          "porque": "mao: escolhi 9 de 39 soldados"
+        }
+      ],
+      "decisivas": [
+        {
+          "tick": 127,
+          "ordem": "PlaceRoad"
+        },
+        {
+          "tick": 127,
+          "ordem": "EnqueueTraining"
+        },
+        {
+          "tick": 127,
+          "ordem": "MoveUnits"
+        },
+        {
+          "tick": 357,
+          "ordem": "PlaceBlueprint"
+        },
+        {
+          "tick": 777,
+          "ordem": "TrainSoldier"
+        },
+        {
+          "tick": 3447,
+          "ordem": "SetProductionQuota"
+        },
+        {
+          "tick": 8167,
+          "ordem": "FeedUnits"
+        },
+        {
+          "tick": 9037,
+          "ordem": "AttackUnit"
+        },
+        {
+          "tick": 9592,
+          "ordem": "a tropa saiu de casa"
+        },
+        {
+          "tick": 14946,
+          "ordem": "AttackBuilding"
+        }
+      ],
+      "salvou": null,
+      "abertura": "Areia é outro mundo: chove, tem verde, tem cana. E tem a primeira fábrica que o bando vê na vida.",
+      "objetivos": [
+        "Derrube a fundição"
+      ],
+      "obedece": true,
+      "resultado": "derrota",
+      "tick": 15417,
+      "hash": "9915767245949886",
+      "marcos": {
+        "vem-gente": 3200,
+        "fundicao-a-vista": 12247
+      },
+      "segundosDeRelogio": 4690,
+      "naTela": "DERROTA EM AREIA | Não sobrou ninguém armado no bando. | Tentar de novo | Voltar ao menu",
+      "ordens": {
+        "MoveUnits": 87,
+        "PlaceRoad": 11,
+        "EnqueueTraining": 38,
+        "PlaceBlueprint": 8,
+        "TrainSoldier": 30,
+        "SetProductionQuota": 15,
+        "FeedUnits": 4,
+        "AttackUnit": 23,
+        "AttackBuilding": 2
+      },
+      "recusas": {
+        "PlaceBlueprint:sobreposicao": 2
+      },
+      "refeita": {
+        "tick": 15417,
+        "fim": "derrota",
+        "hash": "9915767245949886"
+      },
+      "repete": true
+    },
+    {
+      "fase": "fase-06-areia",
+      "numero": 6,
+      "intencao": "vencer",
+      "capturas": {
+        "abertura": "fase-06-areia/abertura.jpg",
+        "meio": "fase-06-areia/meio.jpg",
+        "fecho": "fase-06-areia/fecho.jpg"
+      },
+      "pedidas": {
+        "PlaceRoad": 10,
+        "EnqueueTraining": 38,
+        "MoveUnits": 21,
+        "PlaceBlueprint": 7,
+        "TrainSoldier": 30,
+        "SetProductionQuota": 2,
+        "FeedUnits": 5,
+        "AttackUnit": 24,
+        "AttackBuilding": 4
+      },
+      "gestosQueNaoPegaram": [
+        {
+          "tick": 9366,
+          "ordem": "AttackUnit",
+          "porque": "mao: escolhi 3 de 4 soldados"
+        },
+        {
+          "tick": 9606,
+          "ordem": "MoveUnits",
+          "porque": "mao: escolhi 25 de 40 soldados"
+        },
+        {
+          "tick": 10277,
+          "ordem": "MoveUnits",
+          "porque": "mao: escolhi 28 de 42 soldados"
+        },
+        {
+          "tick": 12262,
+          "ordem": "AttackUnit",
+          "porque": "mao: escolhi 5 de 7 soldados"
+        }
+      ],
+      "decisivas": [
+        {
+          "tick": 123,
+          "ordem": "PlaceRoad"
+        },
+        {
+          "tick": 123,
+          "ordem": "EnqueueTraining"
+        },
+        {
+          "tick": 123,
+          "ordem": "MoveUnits"
+        },
+        {
+          "tick": 353,
+          "ordem": "PlaceBlueprint"
+        },
+        {
+          "tick": 773,
+          "ordem": "TrainSoldier"
+        },
+        {
+          "tick": 3443,
+          "ordem": "SetProductionQuota"
+        },
+        {
+          "tick": 8113,
+          "ordem": "FeedUnits"
+        },
+        {
+          "tick": 9009,
+          "ordem": "AttackUnit"
+        },
+        {
+          "tick": 9606,
+          "ordem": "a tropa saiu de casa"
+        },
+        {
+          "tick": 14112,
+          "ordem": "AttackBuilding"
+        }
+      ],
+      "salvou": null,
+      "abertura": "Areia é outro mundo: chove, tem verde, tem cana. E tem a primeira fábrica que o bando vê na vida.",
+      "objetivos": [
+        "Derrube a fundição"
+      ],
+      "obedece": true,
+      "resultado": "vitoria",
+      "tick": 14758,
+      "hash": "33e728c84b0adb3c",
+      "marcos": {
+        "vem-gente": 3200,
+        "fundicao-a-vista": 11002
+      },
+      "segundosDeRelogio": 4690,
+      "fecho": "Chega a notícia: Dona Esperança morreu em Piancó, dormindo. Não disse onde estava o título.",
+      "naTela": "VITÓRIA EM AREIA | A fase 6 está vencida, e a próxima já está aberta no menu. | Próxima fase | Voltar ao menu",
+      "ordens": {
+        "MoveUnits": 65,
+        "PlaceRoad": 10,
+        "EnqueueTraining": 38,
+        "PlaceBlueprint": 7,
+        "TrainSoldier": 30,
+        "SetProductionQuota": 4,
+        "FeedUnits": 5,
+        "AttackUnit": 16,
+        "AttackBuilding": 4
+      },
+      "recusas": {
+        "PlaceBlueprint:sobreposicao": 1
+      },
+      "refeita": {
+        "tick": 14758,
+        "fim": "vitoria",
+        "hash": "33e728c84b0adb3c"
+      },
+      "repete": true
+    },
+    {
+      "fase": "fase-07-itabaiana",
+      "numero": 7,
+      "intencao": "perder",
+      "capturas": {
+        "derrota": "fase-07-itabaiana/derrota.jpg"
+      },
+      "pedidas": {
+        "MoveUnits": 2
+      },
+      "gestosQueNaoPegaram": [],
+      "decisivas": [
+        {
+          "tick": 126,
+          "ordem": "MoveUnits"
+        }
+      ],
+      "salvou": null,
+      "abertura": "Capitão Severino\n\nTodo posto que achamos está de depósito vazio e guarda trocada tarde. Alguém anda passando informação.",
+      "objetivos": [
+        "Prenda Vicente vivo"
+      ],
+      "obedece": true,
+      "resultado": "derrota",
+      "tick": 598,
+      "hash": "2a6a02131cbde88b",
+      "marcos": {
+        "vicente-se-assusta": 370,
+        "vicente-corre": 450
+      },
+      "segundosDeRelogio": 79,
+      "naTela": "DERROTA EM ITABAIANA | Vicente escapou pelo corredor do leste. Feche a saída antes de atacar pela frente. | Tentar de novo | Voltar ao menu",
+      "ordens": {
+        "MoveUnits": 3
+      },
+      "recusas": {},
+      "refeita": {
+        "tick": 598,
+        "fim": "derrota",
+        "hash": "2a6a02131cbde88b"
+      },
+      "repete": true
+    },
+    {
+      "fase": "fase-07-itabaiana",
+      "numero": 7,
+      "intencao": "vencer",
+      "capturas": {
+        "abertura": "fase-07-itabaiana/abertura.jpg",
+        "meio": "fase-07-itabaiana/meio.jpg",
+        "fecho": "fase-07-itabaiana/fecho.jpg"
+      },
+      "pedidas": {
+        "MoveUnits": 10
+      },
+      "gestosQueNaoPegaram": [],
+      "decisivas": [
+        {
+          "tick": 125,
+          "ordem": "MoveUnits"
+        },
+        {
+          "tick": 384,
+          "ordem": "a tropa saiu de casa"
+        }
+      ],
+      "salvou": null,
+      "abertura": "Capitão Severino\n\nTodo posto que achamos está de depósito vazio e guarda trocada tarde. Alguém anda passando informação.",
+      "objetivos": [
+        "Prenda Vicente vivo"
+      ],
+      "obedece": true,
+      "resultado": "vitoria",
+      "tick": 1542,
+      "hash": "eb4df9eefc1009c1",
+      "marcos": {
+        "rota-cortada": 734,
+        "vicente-se-assusta": 1273,
+        "vicente-corre": 1353,
+        "vicente-cercado": 1441
+      },
+      "segundosDeRelogio": 292,
+      "fecho": "Vicente Cabo Branco\n\nFoi ela. Sempre foi ela.",
+      "naTela": "VITÓRIA EM ITABAIANA | A fase 7 está vencida, e a próxima já está aberta no menu. | Próxima fase | Voltar ao menu",
+      "ordens": {
+        "MoveUnits": 11
+      },
+      "recusas": {},
+      "refeita": {
+        "tick": 1542,
+        "fim": "vitoria",
+        "hash": "eb4df9eefc1009c1"
+      },
+      "repete": true
+    },
+    {
+      "fase": "fase-08-santa-rita",
+      "numero": 8,
+      "intencao": "perder",
+      "capturas": {
+        "derrota": "fase-08-santa-rita/derrota.jpg"
+      },
+      "pedidas": {},
+      "gestosQueNaoPegaram": [],
+      "decisivas": [],
+      "salvou": null,
+      "abertura": "Januária\n\nTio, tudo que eles comem, vestem e atiram sai de Santa Rita. Vão agora, que a guarda está espalhada.",
+      "objetivos": [
+        "Derrube os dois moinhos, o armazém e a cocheira (caíram 0 de 4 prédios)"
+      ],
+      "obedece": true,
+      "resultado": "derrota",
+      "tick": 12000,
+      "hash": "828390371c71baee",
+      "marcos": {
+        "dois-tercos": 8000,
+        "quase-no-fim": 10400
+      },
+      "segundosDeRelogio": 481,
+      "naTela": "DERROTA EM SANTA RITA | O reforço do porto chegou antes de o abastecimento cair. | Tentar de novo | Voltar ao menu",
+      "ordens": {
+        "MoveUnits": 1
+      },
+      "recusas": {},
+      "refeita": {
+        "tick": 12000,
+        "fim": "derrota",
+        "hash": "828390371c71baee"
+      },
+      "repete": true
+    },
+    {
+      "fase": "fase-08-santa-rita",
+      "numero": 8,
+      "intencao": "vencer",
+      "capturas": {
+        "abertura": "fase-08-santa-rita/abertura.jpg",
+        "meio": "fase-08-santa-rita/meio.jpg",
+        "derrota": "fase-08-santa-rita/derrota-sem-querer.jpg"
+      },
+      "pedidas": {
+        "PlaceRoad": 8,
+        "EnqueueTraining": 37,
+        "MoveUnits": 52,
+        "PlaceBlueprint": 4,
+        "TrainSoldier": 32,
+        "SetProductionQuota": 2,
+        "AttackBuilding": 6,
+        "AttackUnit": 10,
+        "FeedUnits": 2
+      },
+      "gestosQueNaoPegaram": [
+        {
+          "tick": 5570,
+          "ordem": "AttackUnit",
+          "porque": "mao: escolhi 1 de 19 soldados"
+        },
+        {
+          "tick": 5970,
+          "ordem": "MoveUnits",
+          "porque": "mao: escolhi 0 de 19 soldados"
+        },
+        {
+          "tick": 7536,
+          "ordem": "MoveUnits",
+          "porque": "mao: escolhi 0 de 15 soldados"
+        },
+        {
+          "tick": 8955,
+          "ordem": "MoveUnits",
+          "porque": "mao: escolhi 0 de 12 soldados"
+        },
+        {
+          "tick": 8955,
+          "ordem": "MoveUnits",
+          "porque": "mao: escolhi 3 de 15 soldados"
+        },
+        {
+          "tick": 9655,
+          "ordem": "MoveUnits",
+          "porque": "mao: escolhi 1 de 16 soldados"
+        },
+        {
+          "tick": 11275,
+          "ordem": "SetProductionQuota",
+          "porque": "page.waitForFunction: Timeout 4000ms exceeded."
+        }
+      ],
+      "decisivas": [
+        {
+          "tick": 122,
+          "ordem": "PlaceRoad"
+        },
+        {
+          "tick": 122,
+          "ordem": "EnqueueTraining"
+        },
+        {
+          "tick": 122,
+          "ordem": "MoveUnits"
+        },
+        {
+          "tick": 262,
+          "ordem": "PlaceBlueprint"
+        },
+        {
+          "tick": 841,
+          "ordem": "TrainSoldier"
+        },
+        {
+          "tick": 2631,
+          "ordem": "SetProductionQuota"
+        },
+        {
+          "tick": 3061,
+          "ordem": "a tropa saiu de casa"
+        },
+        {
+          "tick": 4261,
+          "ordem": "AttackBuilding"
+        },
+        {
+          "tick": 5250,
+          "ordem": "AttackUnit"
+        },
+        {
+          "tick": 8105,
+          "ordem": "FeedUnits"
+        }
+      ],
+      "salvou": null,
+      "abertura": "Januária\n\nTio, tudo que eles comem, vestem e atiram sai de Santa Rita. Vão agora, que a guarda está espalhada.",
+      "objetivos": [
+        "Derrube os dois moinhos, o armazém e a cocheira (caíram 0 de 4 prédios)"
+      ],
+      "obedece": true,
+      "resultado": "derrota",
+      "tick": 12000,
+      "hash": "1f49cc810b492cd2",
+      "marcos": {
+        "primeiro-moinho": 6822,
+        "dois-tercos": 8000,
+        "quase-no-fim": 10400,
+        "segundo-moinho": 11570
+      },
+      "segundosDeRelogio": 3904,
+      "naTela": "DERROTA EM SANTA RITA | O reforço do porto chegou antes de o abastecimento cair. | Tentar de novo | Voltar ao menu",
+      "ordens": {
+        "MoveUnits": 115,
+        "PlaceRoad": 8,
+        "EnqueueTraining": 37,
+        "PlaceBlueprint": 4,
+        "TrainSoldier": 32,
+        "SetProductionQuota": 7,
+        "AttackBuilding": 6,
+        "AttackUnit": 5,
+        "FeedUnits": 2
+      },
+      "recusas": {},
+      "refeita": {
+        "tick": 12000,
+        "fim": "derrota",
+        "hash": "1f49cc810b492cd2"
+      },
+      "repete": true
+    },
+    {
+      "fase": "fase-08-santa-rita",
+      "numero": 8,
+      "intencao": "vencer",
+      "capturas": {
+        "abertura": "fase-08-santa-rita/abertura.jpg",
+        "meio": "fase-08-santa-rita/meio.jpg",
+        "fecho": "fase-08-santa-rita/fecho.jpg"
+      },
+      "pedidas": {
+        "PlaceRoad": 8,
+        "EnqueueTraining": 33,
+        "MoveUnits": 42,
+        "PlaceBlueprint": 5,
+        "TrainSoldier": 27,
+        "SetProductionQuota": 1,
+        "AttackUnit": 20,
+        "AttackBuilding": 15,
+        "FeedUnits": 5
+      },
+      "gestosQueNaoPegaram": [
+        {
+          "tick": 4472,
+          "ordem": "MoveUnits",
+          "porque": "mao: escolhi 1 de 28 soldados"
+        },
+        {
+          "tick": 5290,
+          "ordem": "MoveUnits",
+          "porque": "mao: escolhi 6 de 28 soldados"
+        },
+        {
+          "tick": 6797,
+          "ordem": "AttackUnit",
+          "porque": "mao: escolhi 2 de 26 soldados"
+        },
+        {
+          "tick": 7215,
+          "ordem": "AttackUnit",
+          "porque": "mao: escolhi 0 de 26 soldados"
+        },
+        {
+          "tick": 8593,
+          "ordem": "MoveUnits",
+          "porque": "mao: escolhi 0 de 25 soldados"
+        },
+        {
+          "tick": 8870,
+          "ordem": "MoveUnits",
+          "porque": "mao: escolhi 0 de 25 soldados"
+        },
+        {
+          "tick": 8940,
+          "ordem": "AttackUnit",
+          "porque": "mao: escolhi 13 de 22 soldados"
+        }
+      ],
+      "decisivas": [
+        {
+          "tick": 121,
+          "ordem": "PlaceRoad"
+        },
+        {
+          "tick": 121,
+          "ordem": "EnqueueTraining"
+        },
+        {
+          "tick": 121,
+          "ordem": "MoveUnits"
+        },
+        {
+          "tick": 261,
+          "ordem": "PlaceBlueprint"
+        },
+        {
+          "tick": 791,
+          "ordem": "TrainSoldier"
+        },
+        {
+          "tick": 3005,
+          "ordem": "a tropa saiu de casa"
+        },
+        {
+          "tick": 3625,
+          "ordem": "SetProductionQuota"
+        },
+        {
+          "tick": 5450,
+          "ordem": "AttackUnit"
+        },
+        {
+          "tick": 5829,
+          "ordem": "AttackBuilding"
+        },
+        {
+          "tick": 8235,
+          "ordem": "FeedUnits"
+        }
+      ],
+      "salvou": null,
+      "abertura": "Januária\n\nTio, tudo que eles comem, vestem e atiram sai de Santa Rita. Vão agora, que a guarda está espalhada.",
+      "objetivos": [
+        "Derrube os dois moinhos, o armazém e a cocheira (caíram 0 de 4 prédios)"
+      ],
+      "obedece": true,
+      "resultado": "vitoria",
+      "tick": 11434,
+      "hash": "ed6d2f907ea7c45a",
+      "marcos": {
+        "primeiro-moinho": 7837,
+        "dois-tercos": 8000,
+        "quase-no-fim": 10400,
+        "segundo-moinho": 10829
+      },
+      "segundosDeRelogio": 3722,
+      "fecho": "Com o abastecimento cortado, o Cabo Branco recolhe tudo para a capital. A guerra tem endereço.",
+      "naTela": "VITÓRIA EM SANTA RITA | A fase 8 está vencida, e a próxima já está aberta no menu. | Próxima fase | Voltar ao menu",
+      "ordens": {
+        "MoveUnits": 107,
+        "PlaceRoad": 8,
+        "EnqueueTraining": 33,
+        "PlaceBlueprint": 5,
+        "TrainSoldier": 27,
+        "SetProductionQuota": 2,
+        "AttackUnit": 12,
+        "AttackBuilding": 15,
+        "FeedUnits": 5
+      },
+      "recusas": {
+        "PlaceBlueprint:sobreposicao": 1
+      },
+      "refeita": {
+        "tick": 11434,
+        "fim": "vitoria",
+        "hash": "ed6d2f907ea7c45a"
+      },
+      "repete": true
+    },
+    {
+      "fase": "fase-09-joao-pessoa",
+      "numero": 9,
+      "intencao": "perder",
+      "capturas": {
+        "derrota": "fase-09-joao-pessoa/derrota.jpg"
+      },
+      "pedidas": {
+        "MoveUnits": 2,
+        "AttackBuilding": 7
+      },
+      "gestosQueNaoPegaram": [],
+      "decisivas": [
+        {
+          "tick": 122,
+          "ordem": "MoveUnits"
+        },
+        {
+          "tick": 1102,
+          "ordem": "AttackBuilding"
+        }
+      ],
+      "salvou": null,
+      "abertura": "Januária\n\nConsigo abrir uma porta, tio. Uma só, a do poente, e por pouco tempo.",
+      "objetivos": [
+        "Acabe com a tropa da capital",
+        "Derrube as quatro torres (caíram 0 de 4 prédios)",
+        "Não derrube a Casa do Coronel"
+      ],
+      "obedece": true,
+      "resultado": "derrota",
+      "tick": 1399,
+      "hash": "c85e68763b75a63d",
+      "marcos": {
+        "portao-avisa": 300,
+        "portao-abre": 500,
+        "dentro-dos-muros": 740,
+        "portao-vai-fechar": 900,
+        "portao-fecha": 1100,
+        "casa-grande-ferida": 1255
+      },
+      "segundosDeRelogio": 304,
+      "naTela": "DERROTA EM JOÃO PESSOA | A casa grande caiu com o cofre e os papéis da terra. | Tentar de novo | Voltar ao menu",
+      "ordens": {
+        "MoveUnits": 3,
+        "AttackBuilding": 7
+      },
+      "recusas": {},
+      "refeita": {
+        "tick": 1399,
+        "fim": "derrota",
+        "hash": "c85e68763b75a63d"
+      },
+      "repete": true
+    },
+    {
+      "fase": "fase-09-joao-pessoa",
+      "numero": 9,
+      "intencao": "vencer",
+      "capturas": {
+        "abertura": "fase-09-joao-pessoa/abertura.jpg",
+        "meio": "fase-09-joao-pessoa/meio.jpg",
+        "fecho": "fase-09-joao-pessoa/fecho.jpg"
+      },
+      "pedidas": {
+        "MoveUnits": 53,
+        "AttackUnit": 22,
+        "AttackBuilding": 14
+      },
+      "gestosQueNaoPegaram": [],
+      "decisivas": [
+        {
+          "tick": 124,
+          "ordem": "MoveUnits"
+        },
+        {
+          "tick": 384,
+          "ordem": "a tropa saiu de casa"
+        },
+        {
+          "tick": 924,
+          "ordem": "AttackUnit"
+        },
+        {
+          "tick": 1873,
+          "ordem": "AttackBuilding"
+        }
+      ],
+      "salvou": null,
+      "abertura": "Januária\n\nConsigo abrir uma porta, tio. Uma só, a do poente, e por pouco tempo.",
+      "objetivos": [
+        "Acabe com a tropa da capital",
+        "Derrube as quatro torres (caíram 0 de 4 prédios)",
+        "Não derrube a Casa do Coronel"
+      ],
+      "obedece": true,
+      "resultado": "vitoria",
+      "tick": 5101,
+      "hash": "5edc3eab1f862799",
+      "marcos": {
+        "portao-avisa": 300,
+        "portao-abre": 500,
+        "dentro-dos-muros": 711,
+        "portao-vai-fechar": 900,
+        "portao-fecha": 1100,
+        "primeira-torre": 2032
+      },
+      "segundosDeRelogio": 2366,
+      "fecho": "O cofre está aberto e vazio. Januária esteve lá primeiro.",
+      "naTela": "VITÓRIA EM JOÃO PESSOA | A fase 9 está vencida, e a próxima já está aberta no menu. | Próxima fase | Voltar ao menu",
+      "ordens": {
+        "MoveUnits": 40,
+        "AttackUnit": 36,
+        "AttackBuilding": 14
+      },
+      "recusas": {},
+      "refeita": {
+        "tick": 5101,
+        "fim": "vitoria",
+        "hash": "5edc3eab1f862799"
+      },
+      "repete": true
+    },
+    {
+      "fase": "fase-10-cabedelo",
+      "numero": 10,
+      "intencao": "perder",
+      "capturas": {
+        "derrota": "fase-10-cabedelo/derrota.jpg"
+      },
+      "pedidas": {},
+      "gestosQueNaoPegaram": [],
+      "decisivas": [],
+      "salvou": null,
+      "abertura": "O forte na barra, o mar atrás, e Antônio embarcando o que resta. É o fim do leste.",
+      "objetivos": [
+        "Tome o forte (caíram 0 de 3 prédios)",
+        "Tome o ancoradouro"
+      ],
+      "obedece": true,
+      "resultado": "derrota",
+      "tick": 5446,
+      "hash": "4ab21c946f9a5c1e",
+      "marcos": {
+        "embarque-comeca": 133,
+        "embarque-metade": 5000
+      },
+      "segundosDeRelogio": 233,
+      "naTela": "DERROTA EM CABEDELO | Não sobrou ninguém armado no bando. | Tentar de novo | Voltar ao menu",
+      "ordens": {
+        "MoveUnits": 1
+      },
+      "recusas": {},
+      "refeita": {
+        "tick": 5446,
+        "fim": "derrota",
+        "hash": "4ab21c946f9a5c1e"
+      },
+      "repete": true
+    },
+    {
+      "fase": "fase-10-cabedelo",
+      "numero": 10,
+      "intencao": "vencer",
+      "capturas": {
+        "abertura": "fase-10-cabedelo/abertura.jpg",
+        "meio": "fase-10-cabedelo/meio.jpg",
+        "fecho": "fase-10-cabedelo/fecho.jpg"
+      },
+      "pedidas": {
+        "MoveUnits": 14,
+        "AttackUnit": 13,
+        "AttackBuilding": 9
+      },
+      "gestosQueNaoPegaram": [],
+      "decisivas": [
+        {
+          "tick": 127,
+          "ordem": "MoveUnits"
+        },
+        {
+          "tick": 857,
+          "ordem": "a tropa saiu de casa"
+        },
+        {
+          "tick": 967,
+          "ordem": "AttackUnit"
+        },
+        {
+          "tick": 1517,
+          "ordem": "AttackBuilding"
+        }
+      ],
+      "salvou": null,
+      "abertura": "O forte na barra, o mar atrás, e Antônio embarcando o que resta. É o fim do leste.",
+      "objetivos": [
+        "Tome o forte (caíram 0 de 3 prédios)",
+        "Tome o ancoradouro"
+      ],
+      "obedece": true,
+      "resultado": "vitoria",
+      "tick": 3794,
+      "hash": "f777716d3d5dd82a",
+      "marcos": {
+        "embarque-comeca": 133,
+        "forte-a-vista": 895,
+        "quartel-do-forte-caiu": 1843,
+        "ancoradouro-caiu": 3794
+      },
+      "segundosDeRelogio": 1042,
+      "fecho": "Januária espera no cais, com o título da Fazenda Olho d'Água na mão. Achou o papel antes de partir, e guardou.",
+      "naTela": "VITÓRIA EM CABEDELO | A campanha acabou: o sertão é seu. | Voltar a Piancó | Voltar ao menu",
+      "ordens": {
+        "MoveUnits": 9,
+        "AttackUnit": 19,
+        "AttackBuilding": 9
+      },
+      "recusas": {},
+      "refeita": {
+        "tick": 3794,
+        "fim": "vitoria",
+        "hash": "f777716d3d5dd82a"
+      },
+      "repete": true
+    }
+  ]
+}

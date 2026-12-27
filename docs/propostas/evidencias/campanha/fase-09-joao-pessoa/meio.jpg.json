@@ -1,0 +1,20 @@
+{
+  "camera": {
+    "pxPorCelula": 22,
+    "centro": [
+      48.5,
+      69.49420142379554
+    ]
+  },
+  "lado": 0,
+  "semente": 101009,
+  "tick": 384,
+  "hash": "cb828fc1a6b02f47",
+  "resolucao": [
+    1920,
+    1080
+  ],
+  "clima": "inverno",
+  "fase": "fase-09-joao-pessoa",
+  "momento": "meio"
+}

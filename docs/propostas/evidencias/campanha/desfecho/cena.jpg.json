@@ -1,0 +1,20 @@
+{
+  "camera": {
+    "pxPorCelula": 44,
+    "centro": [
+      52.5,
+      64.5
+    ]
+  },
+  "lado": 0,
+  "semente": 101001,
+  "tick": 39,
+  "hash": "08a0978f6ece3149",
+  "resolucao": [
+    1920,
+    1080
+  ],
+  "clima": "inverno",
+  "fase": "desfecho",
+  "momento": "cena"
+}

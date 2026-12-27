@@ -1,0 +1,20 @@
+{
+  "camera": {
+    "pxPorCelula": 44,
+    "centro": [
+      40.5,
+      62
+    ]
+  },
+  "lado": 0,
+  "semente": 101005,
+  "tick": 0,
+  "hash": "55740358ac5be864",
+  "resolucao": [
+    1920,
+    1080
+  ],
+  "clima": "inverno",
+  "fase": "fase-05-campina-grande",
+  "momento": "abertura"
+}

@@ -1,0 +1,20 @@
+{
+  "camera": {
+    "pxPorCelula": 22,
+    "centro": [
+      35.22727272727273,
+      46.61486289154178
+    ]
+  },
+  "lado": 0,
+  "semente": 101002,
+  "tick": 11186,
+  "hash": "e26f573df68e8577",
+  "resolucao": [
+    1920,
+    1080
+  ],
+  "clima": "transicaoSeca",
+  "fase": "fase-02-patos",
+  "momento": "derrota"
+}

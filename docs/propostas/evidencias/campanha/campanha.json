@@ -1,18 +1,11 @@
 {
-  "commit": "137614e70d8eec6872b42c6ca2e72c7ad8168227",
+  "commit": "00794307f84101f08febffe175a5aca8c3b6d067",
   "arvoreLimpa": true,
   "navegador": "159.0.8154.112",
   "pontosPorPonto": 0.125,
   "ensaio": false,
   "placa": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
-  "interrupcoes": [
-    {
-      "ultimoRegistro": "2026-12-27T02:49:24.875Z",
-      "voltouEm": "2026-12-27T03:00:54.146Z",
-      "fase": "fase-05-campina-grande",
-      "tentativasJaPerdidas": 0
-    }
-  ],
+  "interrupcoes": [],
   "portasUsadas": {},
   "vitorias": [
     "fase-01-pianco",
@@ -65,10 +58,10 @@
       ],
       "obedece": true,
       "resultado": "derrota",
-      "tick": 207,
-      "hash": "800ada462e3eea20",
+      "tick": 242,
+      "hash": "0b5c989350458a0c",
       "marcos": {},
-      "segundosDeRelogio": 56,
+      "segundosDeRelogio": 68,
       "naTela": "DERROTA EM PIANCÓ | A vila caiu: sem Armazém e sem Casa do Coronel, não há quem reerga nada. | Tentar de novo | Voltar ao menu",
       "ordens": {
         "MoveUnits": 1,
@@ -76,9 +69,9 @@
       },
       "recusas": {},
       "refeita": {
-        "tick": 207,
+        "tick": 242,
         "fim": "derrota",
-        "hash": "800ada462e3eea20"
+        "hash": "0b5c989350458a0c"
       },
       "repete": true
     },
@@ -92,56 +85,62 @@
         "fecho": "fase-01-pianco/fecho.jpg"
       },
       "pedidas": {
-        "PlaceRoad": 9,
-        "MoveUnits": 17,
-        "PlaceBlueprint": 7,
+        "PlaceRoad": 10,
+        "MoveUnits": 19,
+        "PlaceBlueprint": 8,
         "EnqueueTraining": 20,
         "SetProductionQuota": 1,
         "TrainSoldier": 16,
-        "AttackUnit": 9,
+        "AttackUnit": 7,
         "FeedUnits": 1,
-        "AttackBuilding": 11
+        "AttackBuilding": 9
       },
-      "gestosQueNaoPegaram": [],
+      "gestosQueNaoPegaram": [
+        {
+          "tick": 9206,
+          "ordem": "AttackUnit",
+          "porque": "mao: escolhi 16 de 24 soldados"
+        }
+      ],
       "decisivas": [
         {
-          "tick": 123,
+          "tick": 125,
           "ordem": "PlaceRoad"
         },
         {
-          "tick": 123,
+          "tick": 125,
           "ordem": "MoveUnits"
         },
         {
-          "tick": 233,
+          "tick": 223,
           "ordem": "PlaceBlueprint"
         },
         {
-          "tick": 903,
+          "tick": 840,
           "ordem": "EnqueueTraining"
         },
         {
-          "tick": 2176,
+          "tick": 2298,
           "ordem": "SetProductionQuota"
         },
         {
-          "tick": 3022,
+          "tick": 3198,
           "ordem": "TrainSoldier"
         },
         {
-          "tick": 3666,
+          "tick": 3617,
           "ordem": "AttackUnit"
         },
         {
-          "tick": 8187,
+          "tick": 8133,
           "ordem": "FeedUnits"
         },
         {
-          "tick": 9619,
+          "tick": 9605,
           "ordem": "a tropa saiu de casa"
         },
         {
-          "tick": 10819,
+          "tick": 10852,
           "ordem": "AttackBuilding"
         }
       ],
@@ -152,36 +151,36 @@
       ],
       "obedece": true,
       "resultado": "vitoria",
-      "tick": 12707,
-      "hash": "c1800dc6c3715bb5",
+      "tick": 12703,
+      "hash": "f5d4e98c072769fd",
       "marcos": {
         "gente-vindo": 2400,
-        "primeira-vencida": 3908,
-        "ultima-vencida": 9267,
-        "acampamento-a-vista": 10658,
-        "quartel-caiu": 11824
+        "primeira-vencida": 3853,
+        "ultima-vencida": 9377,
+        "acampamento-a-vista": 10600,
+        "quartel-caiu": 11808
       },
-      "segundosDeRelogio": 2087,
+      "segundosDeRelogio": 1953,
       "fecho": "Nos bolsos dos mortos, ordens escritas. Vieram de Patos.",
       "naTela": "VITÓRIA EM PIANCÓ | A fase 1 está vencida, e a próxima já está aberta no menu. | Próxima fase | Voltar ao menu",
       "ordens": {
-        "MoveUnits": 23,
-        "PlaceRoad": 9,
-        "PlaceBlueprint": 7,
+        "MoveUnits": 25,
+        "PlaceRoad": 10,
+        "PlaceBlueprint": 8,
         "EnqueueTraining": 20,
         "SetProductionQuota": 2,
         "TrainSoldier": 16,
-        "AttackUnit": 8,
+        "AttackUnit": 5,
         "FeedUnits": 1,
-        "AttackBuilding": 11
+        "AttackBuilding": 9
       },
       "recusas": {
-        "PlaceBlueprint:sobreposicao": 2
+        "PlaceBlueprint:sobreposicao": 3
       },
       "refeita": {
-        "tick": 12707,
+        "tick": 12703,
         "fim": "vitoria",
-        "hash": "c1800dc6c3715bb5"
+        "hash": "f5d4e98c072769fd"
       },
       "repete": true
     },
@@ -208,7 +207,7 @@
         "proposta": 2000,
         "entardece": 10000
       },
-      "segundosDeRelogio": 484,
+      "segundosDeRelogio": 413,
       "naTela": "DERROTA EM PATOS | A vila caiu: sem Armazém e sem Casa do Coronel, não há quem reerga nada. | Tentar de novo | Voltar ao menu",
       "ordens": {
         "MoveUnits": 1
@@ -232,61 +231,61 @@
       },
       "pedidas": {
         "PlaceRoad": 10,
-        "MoveUnits": 23,
+        "MoveUnits": 22,
         "PlaceBlueprint": 7,
         "EnqueueTraining": 21,
         "SetProductionQuota": 2,
         "TrainSoldier": 18,
-        "AttackUnit": 12,
-        "FeedUnits": 2,
-        "AttackBuilding": 12
+        "AttackUnit": 11,
+        "FeedUnits": 1,
+        "AttackBuilding": 11
       },
       "gestosQueNaoPegaram": [
         {
-          "tick": 7203,
+          "tick": 6980,
           "ordem": "AttackUnit",
-          "porque": "mao: escolhi 9 de 13 soldados"
+          "porque": "mao: escolhi 3 de 22 soldados"
         }
       ],
       "decisivas": [
         {
-          "tick": 121,
+          "tick": 122,
           "ordem": "PlaceRoad"
         },
         {
-          "tick": 121,
+          "tick": 122,
           "ordem": "MoveUnits"
         },
         {
-          "tick": 311,
+          "tick": 312,
           "ordem": "PlaceBlueprint"
         },
         {
-          "tick": 841,
+          "tick": 892,
           "ordem": "EnqueueTraining"
         },
         {
-          "tick": 1764,
+          "tick": 1634,
           "ordem": "SetProductionQuota"
         },
         {
-          "tick": 2580,
+          "tick": 2603,
           "ordem": "TrainSoldier"
         },
         {
-          "tick": 6904,
+          "tick": 6914,
           "ordem": "AttackUnit"
         },
         {
-          "tick": 8106,
+          "tick": 8112,
           "ordem": "FeedUnits"
         },
         {
-          "tick": 8435,
+          "tick": 8112,
           "ordem": "a tropa saiu de casa"
         },
         {
-          "tick": 10936,
+          "tick": 11048,
           "ordem": "AttackBuilding"
         }
       ],
@@ -297,15 +296,15 @@
       ],
       "obedece": true,
       "resultado": "vitoria",
-      "tick": 13524,
-      "hash": "fff23ef9951ed4be",
+      "tick": 13231,
+      "hash": "edcd5aff40fc5623",
       "marcos": {
         "proposta": 2000,
         "entardece": 10000,
-        "entreposto-a-vista": 10865,
-        "quartel-caiu": 12267
+        "entreposto-a-vista": 10878,
+        "quartel-caiu": 12810
       },
-      "segundosDeRelogio": 2364,
+      "segundosDeRelogio": 2280,
       "fecho": "O entreposto cai. Januária já partiu para o litoral, de livre vontade, antes que alguém pudesse impedir.",
       "naTela": "VITÓRIA EM PATOS | A fase 2 está vencida, e a próxima já está aberta no menu. | Próxima fase | Voltar ao menu",
       "ordens": {
@@ -313,19 +312,19 @@
         "PlaceRoad": 10,
         "PlaceBlueprint": 7,
         "EnqueueTraining": 21,
-        "SetProductionQuota": 11,
+        "SetProductionQuota": 13,
         "TrainSoldier": 18,
-        "AttackUnit": 11,
-        "FeedUnits": 2,
-        "AttackBuilding": 12
+        "AttackUnit": 9,
+        "FeedUnits": 1,
+        "AttackBuilding": 11
       },
       "recusas": {
         "PlaceBlueprint:sobreposicao": 3
       },
       "refeita": {
-        "tick": 13524,
+        "tick": 13231,
         "fim": "vitoria",
-        "hash": "fff23ef9951ed4be"
+        "hash": "edcd5aff40fc5623"
       },
       "repete": true
     },
@@ -352,7 +351,7 @@
         "poeira-na-serra": 3600,
         "vaqueiros-vencidos": 8338
       },
-      "segundosDeRelogio": 610,
+      "segundosDeRelogio": 546,
       "naTela": "DERROTA EM SOLEDADE | Não sobrou ninguém armado no bando. | Tentar de novo | Voltar ao menu",
       "ordens": {
         "MoveUnits": 1
@@ -375,34 +374,49 @@
         "fecho": "fase-03-soledade/fecho.jpg"
       },
       "pedidas": {
-        "PlaceRoad": 9,
-        "MoveUnits": 9,
-        "PlaceBlueprint": 6,
-        "EnqueueTraining": 30,
+        "PlaceRoad": 8,
+        "MoveUnits": 12,
+        "PlaceBlueprint": 5,
+        "EnqueueTraining": 29,
         "SetProductionQuota": 2,
         "TrainSoldier": 24,
-        "AttackUnit": 18,
-        "FeedUnits": 2,
+        "AttackUnit": 11,
+        "FeedUnits": 3,
         "AttackBuilding": 7
       },
       "gestosQueNaoPegaram": [
         {
-          "tick": 4702,
+          "tick": 4577,
           "ordem": "AttackUnit",
-          "porque": "mao: escolhi 0 de 1 soldados"
+          "porque": "mao: escolhi 2 de 25 soldados"
+        },
+        {
+          "tick": 4717,
+          "ordem": "AttackUnit",
+          "porque": "mao: escolhi 2 de 3 soldados"
+        },
+        {
+          "tick": 4927,
+          "ordem": "MoveUnits",
+          "porque": "mao: escolhi 3 de 24 soldados"
+        },
+        {
+          "tick": 11117,
+          "ordem": "AttackBuilding",
+          "porque": "mao: escolhi 2 de 19 soldados"
         }
       ],
       "decisivas": [
         {
-          "tick": 128,
+          "tick": 118,
           "ordem": "PlaceRoad"
         },
         {
-          "tick": 128,
+          "tick": 118,
           "ordem": "MoveUnits"
         },
         {
-          "tick": 318,
+          "tick": 308,
           "ordem": "PlaceBlueprint"
         },
         {
@@ -410,27 +424,27 @@
           "ordem": "EnqueueTraining"
         },
         {
-          "tick": 1642,
+          "tick": 1638,
           "ordem": "SetProductionQuota"
         },
         {
-          "tick": 2361,
+          "tick": 2528,
           "ordem": "TrainSoldier"
         },
         {
-          "tick": 4423,
+          "tick": 4447,
           "ordem": "AttackUnit"
         },
         {
-          "tick": 8171,
+          "tick": 8167,
           "ordem": "FeedUnits"
         },
         {
-          "tick": 9040,
+          "tick": 9079,
           "ordem": "a tropa saiu de casa"
         },
         {
-          "tick": 10992,
+          "tick": 10559,
           "ordem": "AttackBuilding"
         }
       ],
@@ -441,35 +455,35 @@
       ],
       "obedece": true,
       "resultado": "vitoria",
-      "tick": 12423,
-      "hash": "b432806b27469bae",
+      "tick": 12075,
+      "hash": "52c792a569f8a5c5",
       "marcos": {
         "poeira-na-serra": 3600,
-        "vaqueiros-vencidos": 4882,
-        "posto-a-vista": 9604,
-        "primeiro-posto": 11354
+        "vaqueiros-vencidos": 4820,
+        "posto-a-vista": 9820,
+        "primeiro-posto": 11307
       },
-      "segundosDeRelogio": 2567,
+      "segundosDeRelogio": 2884,
       "fecho": "Um vaqueiro ferido, antes de morrer: “O moço Vicente mandou dizer que a moça tá bem.”",
       "naTela": "VITÓRIA EM SOLEDADE | A fase 3 está vencida, e a próxima já está aberta no menu. | Próxima fase | Voltar ao menu",
       "ordens": {
-        "MoveUnits": 25,
-        "PlaceRoad": 9,
-        "PlaceBlueprint": 6,
-        "EnqueueTraining": 30,
+        "MoveUnits": 35,
+        "PlaceRoad": 8,
+        "PlaceBlueprint": 5,
+        "EnqueueTraining": 29,
         "SetProductionQuota": 4,
         "TrainSoldier": 24,
-        "AttackUnit": 12,
-        "FeedUnits": 2,
-        "AttackBuilding": 7
+        "FeedUnits": 3,
+        "AttackUnit": 4,
+        "AttackBuilding": 6
       },
       "recusas": {
-        "PlaceBlueprint:sobreposicao": 2
+        "PlaceBlueprint:sobreposicao": 1
       },
       "refeita": {
-        "tick": 12423,
+        "tick": 12075,
         "fim": "vitoria",
-        "hash": "b432806b27469bae"
+        "hash": "52c792a569f8a5c5"
       },
       "repete": true
     },
@@ -496,7 +510,7 @@
         "primeira-chega": 1600,
         "acude-ferido": 6972
       },
-      "segundosDeRelogio": 337,
+      "segundosDeRelogio": 322,
       "naTela": "DERROTA EM BOQUEIRÃO | O açude caiu, e com ele a água. | Tentar de novo | Voltar ao menu",
       "ordens": {
         "MoveUnits": 1
@@ -519,57 +533,57 @@
         "fecho": "fase-04-boqueirao/fecho.jpg"
       },
       "pedidas": {
-        "PlaceRoad": 14,
-        "MoveUnits": 16,
+        "PlaceRoad": 13,
+        "MoveUnits": 18,
         "PlaceBlueprint": 7,
         "EnqueueTraining": 22,
+        "AttackUnit": 18,
         "SetProductionQuota": 2,
-        "AttackUnit": 31,
         "TrainSoldier": 17,
         "FeedUnits": 1
       },
       "gestosQueNaoPegaram": [
         {
-          "tick": 9975,
+          "tick": 9612,
           "ordem": "TrainSoldier",
           "porque": "mao: cliquei em barracks e abriu null"
         }
       ],
       "decisivas": [
         {
-          "tick": 130,
+          "tick": 128,
           "ordem": "PlaceRoad"
         },
         {
-          "tick": 130,
+          "tick": 128,
           "ordem": "MoveUnits"
         },
         {
-          "tick": 540,
+          "tick": 498,
           "ordem": "PlaceBlueprint"
         },
         {
-          "tick": 650,
+          "tick": 598,
           "ordem": "EnqueueTraining"
         },
         {
-          "tick": 2351,
-          "ordem": "SetProductionQuota"
-        },
-        {
-          "tick": 2351,
+          "tick": 2348,
           "ordem": "AttackUnit"
         },
         {
-          "tick": 2351,
+          "tick": 2348,
           "ordem": "a tropa enfrenta o ataque"
         },
         {
-          "tick": 3854,
+          "tick": 2528,
+          "ordem": "SetProductionQuota"
+        },
+        {
+          "tick": 3448,
           "ordem": "TrainSoldier"
         },
         {
-          "tick": 8143,
+          "tick": 8168,
           "ordem": "FeedUnits"
         }
       ],
@@ -580,23 +594,23 @@
       ],
       "obedece": true,
       "resultado": "vitoria",
-      "tick": 11389,
-      "hash": "8696329c7fb4af17",
+      "tick": 10998,
+      "hash": "836cc99ccebd594f",
       "marcos": {
         "primeira-chega": 1600,
-        "metade": 6129,
+        "metade": 5981,
         "ultima-chega": 9600
       },
-      "segundosDeRelogio": 2671,
+      "segundosDeRelogio": 3184,
       "fecho": "Entre os prisioneiros, um rapaz de Piancó que trocou de lenço por comida.",
       "naTela": "VITÓRIA EM BOQUEIRÃO | A fase 4 está vencida, e a próxima já está aberta no menu. | Próxima fase | Voltar ao menu",
       "ordens": {
-        "MoveUnits": 22,
-        "PlaceRoad": 14,
+        "MoveUnits": 21,
+        "PlaceRoad": 13,
         "PlaceBlueprint": 7,
         "EnqueueTraining": 22,
-        "SetProductionQuota": 13,
-        "AttackUnit": 26,
+        "AttackUnit": 16,
+        "SetProductionQuota": 12,
         "TrainSoldier": 16,
         "FeedUnits": 1
       },
@@ -604,9 +618,9 @@
         "PlaceBlueprint:sobreposicao": 3
       },
       "refeita": {
-        "tick": 11389,
+        "tick": 10998,
         "fim": "vitoria",
-        "hash": "8696329c7fb4af17"
+        "hash": "836cc99ccebd594f"
       },
       "repete": true
     },
@@ -632,7 +646,7 @@
       "marcos": {
         "primeiro-assedio": 1333
       },
-      "segundosDeRelogio": 187,
+      "segundosDeRelogio": 216,
       "naTela": "DERROTA EM CAMPINA GRANDE | A vila caiu: sem Armazém e sem Casa do Coronel, não há quem reerga nada. | Tentar de novo | Voltar ao menu",
       "ordens": {
         "MoveUnits": 1
@@ -655,48 +669,48 @@
         "fecho": "fase-05-campina-grande/fecho.jpg"
       },
       "pedidas": {
-        "PlaceRoad": 10,
-        "MoveUnits": 8,
-        "PlaceBlueprint": 3,
+        "PlaceRoad": 9,
+        "MoveUnits": 7,
+        "PlaceBlueprint": 2,
         "EnqueueTraining": 2,
-        "AttackUnit": 27,
+        "AttackUnit": 26,
         "FeedUnits": 1
       },
       "gestosQueNaoPegaram": [],
       "decisivas": [
         {
-          "tick": 128,
+          "tick": 123,
           "ordem": "PlaceRoad"
         },
         {
-          "tick": 128,
+          "tick": 123,
           "ordem": "MoveUnits"
         },
         {
-          "tick": 545,
+          "tick": 533,
           "ordem": "PlaceBlueprint"
         },
         {
-          "tick": 655,
+          "tick": 613,
           "ordem": "EnqueueTraining"
         },
         {
-          "tick": 2178,
+          "tick": 2173,
           "ordem": "AttackUnit"
         },
         {
-          "tick": 2178,
+          "tick": 2173,
           "ordem": "a tropa enfrenta o ataque"
         },
         {
-          "tick": 8164,
+          "tick": 8173,
           "ordem": "FeedUnits"
         }
       ],
       "salvou": {
-        "tick": 2458,
-        "hash": "8247c391762aac33",
-        "voltouEm": 2471
+        "tick": 2453,
+        "hash": "9b45e12bd4011a62",
+        "voltouEm": 2466
       },
       "abertura": "Campina Grande não pertence a ninguém. Quem controla a feira controla o que passa entre o sertão e o mar.",
       "objetivos": [
@@ -705,25 +719,25 @@
       "obedece": true,
       "resultado": "vitoria",
       "tick": 12000,
-      "hash": "f2d2e84361cf880f",
+      "hash": "4b9a61c21b4076cb",
       "marcos": {
         "primeiro-assedio": 1333,
         "metade": 6000,
         "falta-pouco": 10000
       },
-      "segundosDeRelogio": 1512,
+      "segundosDeRelogio": 1555,
       "fecho": "Um mascate conta que viu a moça de Piancó na casa grande do Coronel, de vestido, mandando em gente.",
       "naTela": "VITÓRIA EM CAMPINA GRANDE | A fase 5 está vencida, e a próxima já está aberta no menu. | Próxima fase | Voltar ao menu",
       "ordens": {
-        "AttackUnit": 25,
-        "MoveUnits": 7,
+        "AttackUnit": 24,
+        "MoveUnits": 6,
         "FeedUnits": 1
       },
       "recusas": {},
       "refeita": {
         "tick": 12000,
         "fim": "vitoria",
-        "hash": "f2d2e84361cf880f"
+        "hash": "4b9a61c21b4076cb"
       },
       "repete": true
     },
@@ -735,18 +749,13 @@
         "derrota": "fase-06-areia/derrota.jpg"
       },
       "pedidas": {
-        "MoveUnits": 2,
-        "AttackUnit": 2
+        "MoveUnits": 2
       },
       "gestosQueNaoPegaram": [],
       "decisivas": [
         {
-          "tick": 120,
+          "tick": 129,
           "ordem": "MoveUnits"
-        },
-        {
-          "tick": 1090,
-          "ordem": "AttackUnit"
         }
       ],
       "salvou": null,
@@ -756,22 +765,21 @@
       ],
       "obedece": true,
       "resultado": "derrota",
-      "tick": 1138,
-      "hash": "2bfc618e6e405b5d",
+      "tick": 898,
+      "hash": "40c8a6866d497c9d",
       "marcos": {
-        "fundicao-a-vista": 528
+        "fundicao-a-vista": 537
       },
-      "segundosDeRelogio": 145,
+      "segundosDeRelogio": 102,
       "naTela": "DERROTA EM AREIA | Não sobrou ninguém armado no bando. | Tentar de novo | Voltar ao menu",
       "ordens": {
-        "MoveUnits": 3,
-        "AttackUnit": 2
+        "MoveUnits": 3
       },
       "recusas": {},
       "refeita": {
-        "tick": 1138,
+        "tick": 898,
         "fim": "derrota",
-        "hash": "2bfc618e6e405b5d"
+        "hash": "40c8a6866d497c9d"
       },
       "repete": true
     },
@@ -787,66 +795,66 @@
       "pedidas": {
         "PlaceRoad": 11,
         "EnqueueTraining": 38,
-        "MoveUnits": 31,
+        "MoveUnits": 27,
         "PlaceBlueprint": 8,
         "TrainSoldier": 30,
-        "SetProductionQuota": 2,
-        "FeedUnits": 5,
-        "AttackUnit": 33
+        "SetProductionQuota": 3,
+        "FeedUnits": 4,
+        "AttackUnit": 27,
+        "AttackBuilding": 2
       },
       "gestosQueNaoPegaram": [
         {
-          "tick": 9491,
-          "ordem": "AttackUnit",
-          "porque": "mao: escolhi 17 de 33 soldados"
+          "tick": 9592,
+          "ordem": "MoveUnits",
+          "porque": "mao: escolhi 25 de 34 soldados"
         },
         {
-          "tick": 10331,
+          "tick": 11017,
           "ordem": "MoveUnits",
-          "porque": "mao: escolhi 19 de 38 soldados"
-        },
-        {
-          "tick": 11000,
-          "ordem": "MoveUnits",
-          "porque": "mao: escolhi 24 de 40 soldados"
+          "porque": "mao: escolhi 9 de 39 soldados"
         }
       ],
       "decisivas": [
         {
-          "tick": 125,
+          "tick": 127,
           "ordem": "PlaceRoad"
         },
         {
-          "tick": 125,
+          "tick": 127,
           "ordem": "EnqueueTraining"
         },
         {
-          "tick": 125,
+          "tick": 127,
           "ordem": "MoveUnits"
         },
         {
-          "tick": 301,
+          "tick": 357,
           "ordem": "PlaceBlueprint"
         },
         {
-          "tick": 917,
+          "tick": 777,
           "ordem": "TrainSoldier"
         },
         {
-          "tick": 3745,
+          "tick": 3447,
           "ordem": "SetProductionQuota"
         },
         {
-          "tick": 8115,
+          "tick": 8167,
           "ordem": "FeedUnits"
         },
         {
-          "tick": 9001,
+          "tick": 9037,
           "ordem": "AttackUnit"
         },
         {
-          "tick": 9557,
+          "tick": 9592,
           "ordem": "a tropa saiu de casa"
+        },
+        {
+          "tick": 14946,
+          "ordem": "AttackBuilding"
         }
       ],
       "salvou": null,
@@ -856,31 +864,32 @@
       ],
       "obedece": true,
       "resultado": "derrota",
-      "tick": 14373,
-      "hash": "39f21d9112e48f8c",
+      "tick": 15417,
+      "hash": "9915767245949886",
       "marcos": {
         "vem-gente": 3200,
-        "fundicao-a-vista": 12212
+        "fundicao-a-vista": 12247
       },
-      "segundosDeRelogio": 4011,
+      "segundosDeRelogio": 4690,
       "naTela": "DERROTA EM AREIA | Não sobrou ninguém armado no bando. | Tentar de novo | Voltar ao menu",
       "ordens": {
-        "MoveUnits": 90,
+        "MoveUnits": 87,
         "PlaceRoad": 11,
         "EnqueueTraining": 38,
         "PlaceBlueprint": 8,
         "TrainSoldier": 30,
-        "SetProductionQuota": 4,
-        "FeedUnits": 5,
-        "AttackUnit": 32
+        "SetProductionQuota": 15,
+        "FeedUnits": 4,
+        "AttackUnit": 23,
+        "AttackBuilding": 2
       },
       "recusas": {
         "PlaceBlueprint:sobreposicao": 2
       },
       "refeita": {
-        "tick": 14373,
+        "tick": 15417,
         "fim": "derrota",
-        "hash": "39f21d9112e48f8c"
+        "hash": "9915767245949886"
       },
       "repete": true
     },
@@ -894,67 +903,77 @@
         "fecho": "fase-06-areia/fecho.jpg"
       },
       "pedidas": {
-        "PlaceRoad": 12,
+        "PlaceRoad": 10,
         "EnqueueTraining": 38,
-        "MoveUnits": 23,
-        "PlaceBlueprint": 8,
-        "TrainSoldier": 29,
+        "MoveUnits": 21,
+        "PlaceBlueprint": 7,
+        "TrainSoldier": 30,
         "SetProductionQuota": 2,
-        "FeedUnits": 4,
-        "AttackUnit": 20,
-        "AttackBuilding": 1
+        "FeedUnits": 5,
+        "AttackUnit": 24,
+        "AttackBuilding": 4
       },
       "gestosQueNaoPegaram": [
         {
-          "tick": 10522,
-          "ordem": "MoveUnits",
-          "porque": "mao: escolhi 11 de 47 soldados"
+          "tick": 9366,
+          "ordem": "AttackUnit",
+          "porque": "mao: escolhi 3 de 4 soldados"
         },
         {
-          "tick": 12230,
+          "tick": 9606,
+          "ordem": "MoveUnits",
+          "porque": "mao: escolhi 25 de 40 soldados"
+        },
+        {
+          "tick": 10277,
+          "ordem": "MoveUnits",
+          "porque": "mao: escolhi 28 de 42 soldados"
+        },
+        {
+          "tick": 12262,
           "ordem": "AttackUnit",
-          "porque": "mao: escolhi 4 de 8 soldados"
+          "porque": "mao: escolhi 5 de 7 soldados"
         }
       ],
       "decisivas": [
         {
-          "tick": 128,
+          "tick": 123,
           "ordem": "PlaceRoad"
         },
         {
-          "tick": 128,
+          "tick": 123,
           "ordem": "EnqueueTraining"
         },
         {
-          "tick": 128,
+          "tick": 123,
           "ordem": "MoveUnits"
         },
         {
-          "tick": 426,
+          "tick": 353,
           "ordem": "PlaceBlueprint"
         },
         {
-          "tick": 848,
+          "tick": 773,
           "ordem": "TrainSoldier"
         },
         {
-          "tick": 3490,
+          "tick": 3443,
           "ordem": "SetProductionQuota"
         },
         {
-          "tick": 8109,
+          "tick": 8113,
           "ordem": "FeedUnits"
         },
         {
-          "tick": 9067,
+          "tick": 9009,
           "ordem": "AttackUnit"
         },
         {
-          "tick": 9598,
+          "tick": 9606,
           "ordem": "a tropa saiu de casa"
         },
         {
-          "tick": 13910,
+          "tick": 14112,
           "ordem": "AttackBuilding"
         }
       ],
@@ -965,33 +984,33 @@
       ],
       "obedece": true,
       "resultado": "vitoria",
-      "tick": 14240,
-      "hash": "21328035dc23d7b2",
+      "tick": 14758,
+      "hash": "33e728c84b0adb3c",
       "marcos": {
         "vem-gente": 3200,
-        "fundicao-a-vista": 11676
+        "fundicao-a-vista": 11002
       },
-      "segundosDeRelogio": 3518,
+      "segundosDeRelogio": 4690,
       "fecho": "Chega a notícia: Dona Esperança morreu em Piancó, dormindo. Não disse onde estava o título.",
       "naTela": "VITÓRIA EM AREIA | A fase 6 está vencida, e a próxima já está aberta no menu. | Próxima fase | Voltar ao menu",
       "ordens": {
-        "MoveUnits": 101,
-        "PlaceRoad": 12,
+        "MoveUnits": 65,
+        "PlaceRoad": 10,
         "EnqueueTraining": 38,
-        "PlaceBlueprint": 8,
-        "TrainSoldier": 29,
+        "PlaceBlueprint": 7,
+        "TrainSoldier": 30,
         "SetProductionQuota": 4,
-        "FeedUnits": 4,
-        "AttackUnit": 17,
-        "AttackBuilding": 1
+        "FeedUnits": 5,
+        "AttackUnit": 16,
+        "AttackBuilding": 4
       },
       "recusas": {
-        "PlaceBlueprint:sobreposicao": 2
+        "PlaceBlueprint:sobreposicao": 1
       },
       "refeita": {
-        "tick": 14240,
+        "tick": 14758,
         "fim": "vitoria",
-        "hash": "21328035dc23d7b2"
+        "hash": "33e728c84b0adb3c"
       },
       "repete": true
     },
@@ -1008,7 +1027,7 @@
       "gestosQueNaoPegaram": [],
       "decisivas": [
         {
-          "tick": 127,
+          "tick": 126,
           "ordem": "MoveUnits"
         }
       ],
@@ -1019,22 +1038,22 @@
       ],
       "obedece": true,
       "resultado": "derrota",
-      "tick": 599,
-      "hash": "29796cb80b935e58",
+      "tick": 598,
+      "hash": "2a6a02131cbde88b",
       "marcos": {
-        "vicente-se-assusta": 371,
-        "vicente-corre": 451
+        "vicente-se-assusta": 370,
+        "vicente-corre": 450
       },
-      "segundosDeRelogio": 83,
+      "segundosDeRelogio": 79,
       "naTela": "DERROTA EM ITABAIANA | Vicente escapou pelo corredor do leste. Feche a saída antes de atacar pela frente. | Tentar de novo | Voltar ao menu",
       "ordens": {
         "MoveUnits": 3
       },
       "recusas": {},
       "refeita": {
-        "tick": 599,
+        "tick": 598,
         "fim": "derrota",
-        "hash": "29796cb80b935e58"
+        "hash": "2a6a02131cbde88b"
       },
       "repete": true
     },
@@ -1053,11 +1072,11 @@
       "gestosQueNaoPegaram": [],
       "decisivas": [
         {
-          "tick": 120,
+          "tick": 125,
           "ordem": "MoveUnits"
         },
         {
-          "tick": 378,
+          "tick": 384,
           "ordem": "a tropa saiu de casa"
         }
       ],
@@ -1068,15 +1087,15 @@
       ],
       "obedece": true,
       "resultado": "vitoria",
-      "tick": 1596,
-      "hash": "5b71dfc475e301c5",
+      "tick": 1542,
+      "hash": "eb4df9eefc1009c1",
       "marcos": {
-        "rota-cortada": 738,
-        "vicente-se-assusta": 1277,
-        "vicente-corre": 1357,
-        "vicente-cercado": 1445
+        "rota-cortada": 734,
+        "vicente-se-assusta": 1273,
+        "vicente-corre": 1353,
+        "vicente-cercado": 1441
       },
-      "segundosDeRelogio": 291,
+      "segundosDeRelogio": 292,
       "fecho": "Vicente Cabo Branco\n\nFoi ela. Sempre foi ela.",
       "naTela": "VITÓRIA EM ITABAIANA | A fase 7 está vencida, e a próxima já está aberta no menu. | Próxima fase | Voltar ao menu",
       "ordens": {
@@ -1084,9 +1103,9 @@
       },
       "recusas": {},
       "refeita": {
-        "tick": 1596,
+        "tick": 1542,
         "fim": "vitoria",
-        "hash": "5b71dfc475e301c5"
+        "hash": "eb4df9eefc1009c1"
       },
       "repete": true
     },
@@ -1113,7 +1132,7 @@
         "dois-tercos": 8000,
         "quase-no-fim": 10400
       },
-      "segundosDeRelogio": 493,
+      "segundosDeRelogio": 481,
       "naTela": "DERROTA EM SANTA RITA | O reforço do porto chegou antes de o abastecimento cair. | Tentar de novo | Voltar ao menu",
       "ordens": {
         "MoveUnits": 1
@@ -1136,72 +1155,92 @@
         "derrota": "fase-08-santa-rita/derrota-sem-querer.jpg"
       },
       "pedidas": {
-        "PlaceRoad": 7,
+        "PlaceRoad": 8,
         "EnqueueTraining": 37,
-        "MoveUnits": 59,
+        "MoveUnits": 52,
         "PlaceBlueprint": 4,
         "TrainSoldier": 32,
         "SetProductionQuota": 2,
-        "AttackBuilding": 4,
-        "AttackUnit": 3,
+        "AttackBuilding": 6,
+        "AttackUnit": 10,
         "FeedUnits": 2
       },
       "gestosQueNaoPegaram": [
         {
-          "tick": 8273,
-          "ordem": "AttackBuilding",
-          "porque": "mao: escolhi 0 de 9 soldados"
+          "tick": 5570,
+          "ordem": "AttackUnit",
+          "porque": "mao: escolhi 1 de 19 soldados"
         },
         {
-          "tick": 9061,
+          "tick": 5970,
           "ordem": "MoveUnits",
-          "porque": "mao: escolhi 1 de 13 soldados"
+          "porque": "mao: escolhi 0 de 19 soldados"
         },
         {
-          "tick": 10452,
+          "tick": 7536,
           "ordem": "MoveUnits",
-          "porque": "mao: escolhi 13 de 17 soldados"
+          "porque": "mao: escolhi 0 de 15 soldados"
+        },
+        {
+          "tick": 8955,
+          "ordem": "MoveUnits",
+          "porque": "mao: escolhi 0 de 12 soldados"
+        },
+        {
+          "tick": 8955,
+          "ordem": "MoveUnits",
+          "porque": "mao: escolhi 3 de 15 soldados"
+        },
+        {
+          "tick": 9655,
+          "ordem": "MoveUnits",
+          "porque": "mao: escolhi 1 de 16 soldados"
+        },
+        {
+          "tick": 11275,
+          "ordem": "SetProductionQuota",
+          "porque": "page.waitForFunction: Timeout 4000ms exceeded."
         }
       ],
       "decisivas": [
         {
-          "tick": 127,
+          "tick": 122,
           "ordem": "PlaceRoad"
         },
         {
-          "tick": 127,
+          "tick": 122,
           "ordem": "EnqueueTraining"
         },
         {
-          "tick": 127,
+          "tick": 122,
           "ordem": "MoveUnits"
         },
         {
-          "tick": 218,
+          "tick": 262,
           "ordem": "PlaceBlueprint"
         },
         {
-          "tick": 892,
+          "tick": 841,
           "ordem": "TrainSoldier"
         },
         {
-          "tick": 3069,
-          "ordem": "a tropa saiu de casa"
-        },
-        {
-          "tick": 3667,
+          "tick": 2631,
           "ordem": "SetProductionQuota"
         },
         {
-          "tick": 4394,
+          "tick": 3061,
+          "ordem": "a tropa saiu de casa"
+        },
+        {
+          "tick": 4261,
           "ordem": "AttackBuilding"
         },
         {
-          "tick": 7577,
+          "tick": 5250,
           "ordem": "AttackUnit"
         },
         {
-          "tick": 8227,
+          "tick": 8105,
           "ordem": "FeedUnits"
         }
       ],
@@ -1213,30 +1252,31 @@
       "obedece": true,
       "resultado": "derrota",
       "tick": 12000,
-      "hash": "57d7774dc3ca84f4",
+      "hash": "1f49cc810b492cd2",
       "marcos": {
-        "primeiro-moinho": 6459,
+        "primeiro-moinho": 6822,
         "dois-tercos": 8000,
-        "quase-no-fim": 10400
+        "quase-no-fim": 10400,
+        "segundo-moinho": 11570
       },
-      "segundosDeRelogio": 2915,
+      "segundosDeRelogio": 3904,
       "naTela": "DERROTA EM SANTA RITA | O reforço do porto chegou antes de o abastecimento cair. | Tentar de novo | Voltar ao menu",
       "ordens": {
-        "MoveUnits": 132,
-        "PlaceRoad": 7,
+        "MoveUnits": 115,
+        "PlaceRoad": 8,
         "EnqueueTraining": 37,
         "PlaceBlueprint": 4,
         "TrainSoldier": 32,
-        "SetProductionQuota": 12,
-        "AttackBuilding": 3,
-        "AttackUnit": 3,
+        "SetProductionQuota": 7,
+        "AttackBuilding": 6,
+        "AttackUnit": 5,
         "FeedUnits": 2
       },
       "recusas": {},
       "refeita": {
         "tick": 12000,
         "fim": "derrota",
-        "hash": "57d7774dc3ca84f4"
+        "hash": "1f49cc810b492cd2"
       },
       "repete": true
     },
@@ -1250,67 +1290,92 @@
         "fecho": "fase-08-santa-rita/fecho.jpg"
       },
       "pedidas": {
-        "PlaceRoad": 7,
-        "EnqueueTraining": 32,
-        "MoveUnits": 39,
-        "PlaceBlueprint": 4,
-        "TrainSoldier": 26,
+        "PlaceRoad": 8,
+        "EnqueueTraining": 33,
+        "MoveUnits": 42,
+        "PlaceBlueprint": 5,
+        "TrainSoldier": 27,
         "SetProductionQuota": 1,
-        "AttackUnit": 15,
-        "AttackBuilding": 11,
-        "FeedUnits": 3
+        "AttackUnit": 20,
+        "AttackBuilding": 15,
+        "FeedUnits": 5
       },
       "gestosQueNaoPegaram": [
         {
-          "tick": 4548,
+          "tick": 4472,
           "ordem": "MoveUnits",
-          "porque": "mao: escolhi 0 de 27 soldados"
+          "porque": "mao: escolhi 1 de 28 soldados"
         },
         {
-          "tick": 5988,
+          "tick": 5290,
+          "ordem": "MoveUnits",
+          "porque": "mao: escolhi 6 de 28 soldados"
+        },
+        {
+          "tick": 6797,
           "ordem": "AttackUnit",
-          "porque": "mao: escolhi 7 de 19 soldados"
+          "porque": "mao: escolhi 2 de 26 soldados"
+        },
+        {
+          "tick": 7215,
+          "ordem": "AttackUnit",
+          "porque": "mao: escolhi 0 de 26 soldados"
+        },
+        {
+          "tick": 8593,
+          "ordem": "MoveUnits",
+          "porque": "mao: escolhi 0 de 25 soldados"
+        },
+        {
+          "tick": 8870,
+          "ordem": "MoveUnits",
+          "porque": "mao: escolhi 0 de 25 soldados"
+        },
+        {
+          "tick": 8940,
+          "ordem": "AttackUnit",
+          "porque": "mao: escolhi 13 de 22 soldados"
         }
       ],
       "decisivas": [
         {
-          "tick": 120,
+          "tick": 121,
           "ordem": "PlaceRoad"
         },
         {
-          "tick": 120,
+          "tick": 121,
           "ordem": "EnqueueTraining"
         },
         {
-          "tick": 120,
+          "tick": 121,
           "ordem": "MoveUnits"
         },
         {
-          "tick": 209,
+          "tick": 261,
           "ordem": "PlaceBlueprint"
         },
         {
-          "tick": 796,
+          "tick": 791,
           "ordem": "TrainSoldier"
         },
         {
-          "tick": 3003,
+          "tick": 3005,
           "ordem": "a tropa saiu de casa"
         },
         {
-          "tick": 3610,
+          "tick": 3625,
           "ordem": "SetProductionQuota"
         },
         {
-          "tick": 5104,
+          "tick": 5450,
           "ordem": "AttackUnit"
         },
         {
-          "tick": 5388,
+          "tick": 5829,
           "ordem": "AttackBuilding"
         },
         {
-          "tick": 8237,
+          "tick": 8235,
           "ordem": "FeedUnits"
         }
       ],
@@ -1321,32 +1386,35 @@
       ],
       "obedece": true,
       "resultado": "vitoria",
-      "tick": 10318,
-      "hash": "16ca1e49390f74a2",
+      "tick": 11434,
+      "hash": "ed6d2f907ea7c45a",
       "marcos": {
-        "primeiro-moinho": 7136,
+        "primeiro-moinho": 7837,
         "dois-tercos": 8000,
-        "segundo-moinho": 10318
+        "quase-no-fim": 10400,
+        "segundo-moinho": 10829
       },
-      "segundosDeRelogio": 2387,
+      "segundosDeRelogio": 3722,
       "fecho": "Com o abastecimento cortado, o Cabo Branco recolhe tudo para a capital. A guerra tem endereço.",
       "naTela": "VITÓRIA EM SANTA RITA | A fase 8 está vencida, e a próxima já está aberta no menu. | Próxima fase | Voltar ao menu",
       "ordens": {
-        "MoveUnits": 93,
-        "PlaceRoad": 7,
-        "EnqueueTraining": 32,
-        "PlaceBlueprint": 4,
-        "TrainSoldier": 26,
+        "MoveUnits": 107,
+        "PlaceRoad": 8,
+        "EnqueueTraining": 33,
+        "PlaceBlueprint": 5,
+        "TrainSoldier": 27,
         "SetProductionQuota": 2,
-        "AttackUnit": 13,
-        "AttackBuilding": 11,
-        "FeedUnits": 3
+        "AttackUnit": 12,
+        "AttackBuilding": 15,
+        "FeedUnits": 5
       },
-      "recusas": {},
+      "recusas": {
+        "PlaceBlueprint:sobreposicao": 1
+      },
       "refeita": {
-        "tick": 10318,
+        "tick": 11434,
         "fim": "vitoria",
-        "hash": "16ca1e49390f74a2"
+        "hash": "ed6d2f907ea7c45a"
       },
       "repete": true
     },
@@ -1364,11 +1432,11 @@
       "gestosQueNaoPegaram": [],
       "decisivas": [
         {
-          "tick": 123,
+          "tick": 122,
           "ordem": "MoveUnits"
         },
         {
-          "tick": 1093,
+          "tick": 1102,
           "ordem": "AttackBuilding"
         }
       ],
@@ -1381,17 +1449,17 @@
       ],
       "obedece": true,
       "resultado": "derrota",
-      "tick": 1409,
-      "hash": "35cb0e36063fd216",
+      "tick": 1399,
+      "hash": "c85e68763b75a63d",
       "marcos": {
         "portao-avisa": 300,
         "portao-abre": 500,
-        "dentro-dos-muros": 741,
+        "dentro-dos-muros": 740,
         "portao-vai-fechar": 900,
         "portao-fecha": 1100,
-        "casa-grande-ferida": 1241
+        "casa-grande-ferida": 1255
       },
-      "segundosDeRelogio": 289,
+      "segundosDeRelogio": 304,
       "naTela": "DERROTA EM JOÃO PESSOA | A casa grande caiu com o cofre e os papéis da terra. | Tentar de novo | Voltar ao menu",
       "ordens": {
         "MoveUnits": 3,
@@ -1399,9 +1467,9 @@
       },
       "recusas": {},
       "refeita": {
-        "tick": 1409,
+        "tick": 1399,
         "fim": "derrota",
-        "hash": "35cb0e36063fd216"
+        "hash": "c85e68763b75a63d"
       },
       "repete": true
     },
@@ -1415,26 +1483,26 @@
         "fecho": "fase-09-joao-pessoa/fecho.jpg"
       },
       "pedidas": {
-        "MoveUnits": 63,
-        "AttackUnit": 27,
-        "AttackBuilding": 13
+        "MoveUnits": 53,
+        "AttackUnit": 22,
+        "AttackBuilding": 14
       },
       "gestosQueNaoPegaram": [],
       "decisivas": [
         {
-          "tick": 120,
+          "tick": 124,
           "ordem": "MoveUnits"
         },
         {
-          "tick": 370,
+          "tick": 384,
           "ordem": "a tropa saiu de casa"
         },
         {
-          "tick": 1070,
+          "tick": 924,
           "ordem": "AttackUnit"
         },
         {
-          "tick": 1918,
+          "tick": 1873,
           "ordem": "AttackBuilding"
         }
       ],
@@ -1447,29 +1515,29 @@
       ],
       "obedece": true,
       "resultado": "vitoria",
-      "tick": 5324,
-      "hash": "0a413fd231accf60",
+      "tick": 5101,
+      "hash": "5edc3eab1f862799",
       "marcos": {
         "portao-avisa": 300,
         "portao-abre": 500,
-        "dentro-dos-muros": 699,
+        "dentro-dos-muros": 711,
         "portao-vai-fechar": 900,
         "portao-fecha": 1100,
-        "primeira-torre": 2341
+        "primeira-torre": 2032
       },
-      "segundosDeRelogio": 2447,
+      "segundosDeRelogio": 2366,
       "fecho": "O cofre está aberto e vazio. Januária esteve lá primeiro.",
       "naTela": "VITÓRIA EM JOÃO PESSOA | A fase 9 está vencida, e a próxima já está aberta no menu. | Próxima fase | Voltar ao menu",
       "ordens": {
-        "MoveUnits": 42,
-        "AttackUnit": 49,
-        "AttackBuilding": 13
+        "MoveUnits": 40,
+        "AttackUnit": 36,
+        "AttackBuilding": 14
       },
       "recusas": {},
       "refeita": {
-        "tick": 5324,
+        "tick": 5101,
         "fim": "vitoria",
-        "hash": "0a413fd231accf60"
+        "hash": "5edc3eab1f862799"
       },
       "repete": true
     },
@@ -1497,7 +1565,7 @@
         "embarque-comeca": 133,
         "embarque-metade": 5000
       },
-      "segundosDeRelogio": 212,
+      "segundosDeRelogio": 233,
       "naTela": "DERROTA EM CABEDELO | Não sobrou ninguém armado no bando. | Tentar de novo | Voltar ao menu",
       "ordens": {
         "MoveUnits": 1
@@ -1520,26 +1588,26 @@
         "fecho": "fase-10-cabedelo/fecho.jpg"
       },
       "pedidas": {
-        "MoveUnits": 16,
-        "AttackUnit": 17,
-        "AttackBuilding": 11
+        "MoveUnits": 14,
+        "AttackUnit": 13,
+        "AttackBuilding": 9
       },
       "gestosQueNaoPegaram": [],
       "decisivas": [
         {
-          "tick": 114,
+          "tick": 127,
           "ordem": "MoveUnits"
         },
         {
-          "tick": 824,
+          "tick": 857,
           "ordem": "a tropa saiu de casa"
         },
         {
-          "tick": 904,
+          "tick": 967,
           "ordem": "AttackUnit"
         },
         {
-          "tick": 1383,
+          "tick": 1517,
           "ordem": "AttackBuilding"
         }
       ],
@@ -1551,27 +1619,27 @@
       ],
       "obedece": true,
       "resultado": "vitoria",
-      "tick": 3193,
-      "hash": "79a69166193a620c",
+      "tick": 3794,
+      "hash": "f777716d3d5dd82a",
       "marcos": {
         "embarque-comeca": 133,
-        "forte-a-vista": 862,
-        "quartel-do-forte-caiu": 1895,
-        "ancoradouro-caiu": 3193
+        "forte-a-vista": 895,
+        "quartel-do-forte-caiu": 1843,
+        "ancoradouro-caiu": 3794
       },
-      "segundosDeRelogio": 1091,
+      "segundosDeRelogio": 1042,
       "fecho": "Januária espera no cais, com o título da Fazenda Olho d'Água na mão. Achou o papel antes de partir, e guardou.",
       "naTela": "VITÓRIA EM CABEDELO | A campanha acabou: o sertão é seu. | Voltar a Piancó | Voltar ao menu",
       "ordens": {
-        "MoveUnits": 6,
-        "AttackUnit": 28,
-        "AttackBuilding": 11
+        "MoveUnits": 9,
+        "AttackUnit": 19,
+        "AttackBuilding": 9
       },
       "recusas": {},
       "refeita": {
-        "tick": 3193,
+        "tick": 3794,
         "fim": "vitoria",
-        "hash": "79a69166193a620c"
+        "hash": "f777716d3d5dd82a"
       },
       "repete": true
     }

@@ -1,0 +1,20 @@
+{
+  "camera": {
+    "pxPorCelula": 22,
+    "centro": [
+      92.77272727272728,
+      52.49420142379556
+    ]
+  },
+  "lado": 0,
+  "semente": 101009,
+  "tick": 5101,
+  "hash": "5edc3eab1f862799",
+  "resolucao": [
+    1920,
+    1080
+  ],
+  "clima": "seca",
+  "fase": "fase-09-joao-pessoa",
+  "momento": "fecho"
+}

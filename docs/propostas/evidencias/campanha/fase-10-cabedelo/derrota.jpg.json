@@ -1,0 +1,20 @@
+{
+  "camera": {
+    "pxPorCelula": 22,
+    "centro": [
+      35.22727272727273,
+      84.61486289154179
+    ]
+  },
+  "lado": 0,
+  "semente": 101010,
+  "tick": 5446,
+  "hash": "4ab21c946f9a5c1e",
+  "resolucao": [
+    1920,
+    1080
+  ],
+  "clima": "seca",
+  "fase": "fase-10-cabedelo",
+  "momento": "derrota"
+}

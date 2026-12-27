@@ -3639,3 +3639,30 @@ com upstream em `origin/3d/claude-igreja`; portão de envio ligado neste reposit
   - **Efeito medido, com o mesmo plano:** Areia passa de 15 para 22 vitórias em 24.
   - **Salas:** o protocolo continua 3, pelo motivo de sempre: a versão 3 ainda não saiu para jogadores.
   - **Consequência:** a simulação mudou, e todas as provas da nuvem são refeitas nesta árvore.
+- **Nona corrida oficial (2026-12-26 23h32 a 2026-12-27 08h36), já com a regra nova: as dez fases perdidas e vencidas pela interface, o desfecho, nenhuma ordem por dentro, nenhum erro de página; o registro recusou por uma foto.** A máquina caiu uma vez, na fase 5, e a corrida
+  continuou dali (aceite 9). Areia e Santa Rita venceram na segunda tentativa, as outras oito na primeira.
+  - **A foto:** na derrota de Piancó a escola caiu com a câmera ainda perto (42 pontos por célula, declarados 22). O declarado não mudou. O robô agora volta ao afastamento máximo antes de apertar botão de painel, e confere cada foto com o declarado na hora.
+
+- **Décima corrida oficial (2026-12-27, 10h27 a 20h36, commit `00794307`, sem interrupção): vale. O B7 fecha com as cinco provas no placar, e as dez linhas de fase também.**
+  - Dez derrotas e dez vitórias pela interface, do menu à volta a Piancó sob chuva, nenhuma ordem por dentro, nenhum erro de página, cada gravação refeita sem tela com o mesmo passo e o mesmo hash. Areia e Santa Rita venceram na segunda tentativa, as outras na primeira.
+  - **Verificado em imagem aberta:** derrota de Piancó, meio de Boqueirão, Campina Grande e Areia, fecho de Santa Rita e o desfecho. As demais fotos foram conferidas só pelo estado declarado.
+  - Jogada com o mundo desenhado a 0,125 da densidade enquanto o robô joga; as fotos saem inteiras. Prova comportamento, não desempenho.
+
+## Retomar no computador do operador (B7 e B8), escrito em 2026-12-27
+**Branch:** `3d/reconstrucao-sertao`, tudo enviado em avanço direto. `git pull`, `npm ci` se o `package-lock.json` mudou, `npm run build:sertao`.
+
+**Pronto e provado na nuvem** (vale enquanto as entradas de cada caso não mudarem; confira com `node tools/sertao/placar.mjs`):
+- **B7: 5 de 5**, e as dez fases: `b7-alvos-da-campanha`, `b7-regras-novas`, `b7-campanha-pela-interface`, `b7-derrotas-e-reinicio`, `b7-abertura-fecho-retratos`.
+- **B8: 5 de 15:** manifesto, som contado, HUD sem imagem antiga, telas e teclado nas duas janelas, falhas herdadas (57 de 57).
+
+**Só no computador do operador:**
+1. **Medidas das placas**, RTX e Radeon: `tools/sertao/desempenho.mjs` (120, 300 e 1.000 pessoas, 3×) e o orçamento do quadro. Nada disto foi medido na nuvem.
+2. **Sessenta minutos de partida** e **régua nos perfis alto e leve**: os roteiros `sessenta-minutos.mjs` e `regua.mjs` estão só na tag `rascunho-b8-2026-12-24`; não foram trazidos porque não dava para rodá-los aqui.
+3. **Páginas antigas:** `b8-paginas-antigas` reprova até entrarem no git, com a licença, `public/textures/rock/granite-albedo.webp`, `granite-normal-opengl.webp` e `granite-roughness.webp`. Depois: `node tools/sertao/registrar.mjs b8-paginas`.
+4. **Efeitos no limite, aceite 3:** a cena com e sem enfeites no perfil alto.
+5. **Provas de B0 a B6:** a simulação mudou, e as que dependem dela são refeitas aí.
+6. **Pessoas:** escuta do som, reconhecimento em 500 ms, partida sem instruções, dificuldade e diversão.
+7. **Fechamento do B8:** `npm run verify`, `npm run test:longo`, `npm run shot:todos`, `npm run determinismo`, `npm run selo:longo` e `node tools/sertao/placar.mjs --final`. A suíte transladada inteira não foi repetida depois dos consertos do mundo deslocado.
+
+**Decisão do operador em aberto:** a partida de Piancó que não acaba (ver a pergunta em K-ENTREGA-CAMPANHA-PELA-INTERFACE, fase 1).
+**Não trazido do rascunho do B8, por falta de aceite ou de imagem:** o retrato do bando na tela e o teste dos 500 ms.
