@@ -11961,3 +11961,11 @@ O prompt da meta (§8) pede o teste preparado; a resposta das pessoas fica pende
    Guarda à parte o tempo que a imagem ficou na tela e o tempo de resposta. O nome do arquivo não conta a resposta.
 3. O resultado sai por pergunta, com as confusões e a meta da proposta ao lado, e não vai para lugar nenhum sem a pessoa guardar o arquivo.
 4. Nenhum acerto é preenchido pelo agente. O relatório final diz que o teste está preparado e que ninguém o fez.
+
+#### K-TELA-FONTE-NAO-PRENDE-A-PAGINA — o jogo abre mesmo com a fonte de fora travada
+O título usa uma fonte do Google, pedida por `@import` dentro de `src/ui/estilo.css`. O navegador segura o jogo até a folha inteira chegar. Medido no build em 2026-12-27: com o servidor da fonte sem responder, a página não abre.
+**Aceite (escrito antes do código):**
+1. Com `fonts.googleapis.com` e `fonts.gstatic.com` sem nunca responder, `/`, `/three.html` e `/sertao.html` abrem a partida e aceitam um clique na barra. O roteiro `K-TELA-FONTE-NAO-PRENDE-A-PAGINA` prova nas três; antes do conserto ele falha.
+2. Com a fonte respondendo, o título continua na Alfa Slab One nas três páginas.
+3. Teste permanente: nenhum CSS de `src/` importa endereço de fora, nenhuma das três páginas tem folha de estilo de fora no HTML, e a fonte só é pedida depois de a página carregar.
+4. Pedido que falha aparece com o endereço no registro de `tools/shot.js` e de `tools/sertao/navegador.mjs`: em 2026-12-27 uma prova reprovou por conexão expirada, e o registro não dizia de quem.
