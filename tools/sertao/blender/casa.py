@@ -60,7 +60,7 @@ def parede(m, a, b, z0, z1, mat, furos=(), fundo=0.1, tom=None, pe=True, passo_z
             m.quadro(P(0, 0), P(largo, 0), P(largo, alto), P(0, alto), mat, tom=t, uv0=uv0)
             for u0, u1, v0, v1, *resto in furos:
                 tinta = liso('#4a626d') if resto and resto[0] == 'porta-azul' else ESCURO
-                m.quadro(P(u0, v0, 0.012), P(u1, v0, 0.012), P(u1, v1, 0.012), P(u0, v1, 0.012), 'liso', tom=tinta)
+                with m.bando(0.0): m.quadro(P(u0, v0, 0.012), P(u1, v0, 0.012), P(u1, v1, 0.012), P(u0, v1, 0.012), 'liso', tom=tinta)
         return
     def vazado(u, v): return any(f[0] < u < f[1] and f[2] < v < f[3] for f in furos)
     with m.fase('parede'):
@@ -75,13 +75,14 @@ def parede(m, a, b, z0, z1, mat, furos=(), fundo=0.1, tom=None, pe=True, passo_z
             for q in ([P(u0, v0), P(u0, v0, -fundo), P(u0, v1, -fundo), P(u0, v1)], [P(u1, v0, -fundo), P(u1, v0), P(u1, v1), P(u1, v1, -fundo)],
                       [P(u0, v1, -fundo), P(u1, v1, -fundo), P(u1, v1), P(u0, v1)], [P(u0, v0), P(u1, v0), P(u1, v0, -fundo), P(u0, v0, -fundo)]):
                 m.face(list(reversed(q)), mat, tom=tuple(k * 0.8 for k in t), uv0=uv0)
-            m.quadro(P(u0, v0, -fundo), P(u1, v0, -fundo), P(u1, v1, -fundo), P(u0, v1, -fundo), 'liso', tom=ESCURO)
+            # a tinta e da parede: o vao, a porta e a janela ficam na cor deles
+            with m.bando(0.0): m.quadro(P(u0, v0, -fundo), P(u1, v0, -fundo), P(u1, v1, -fundo), P(u0, v1, -fundo), 'liso', tom=ESCURO)
     # esquadrias
     base = Matrix.Translation(a) @ Matrix(((d.x, n.x, 0, 0), (d.y, n.y, 0, 0), (0, 0, 1, z0), (0, 0, 0, 1)))
     # no quadro local: x ao longo da parede, y para FORA (e -y do kit); espelha para manter a mao direita
     base = base @ Matrix.Diagonal((1, -1, 1, 1)) if (Matrix(((d.x, n.x), (d.y, n.y))).determinant() < 0) else base
     fora = -1 if Matrix(((d.x, n.x), (d.y, n.y))).determinant() < 0 else 1
-    with m.em(base), m.fase('acabamento'):
+    with m.em(base), m.fase('acabamento'), m.bando(0.0):
         for u0, u1, v0, v1, *resto in furos:
             tipo = resto[0] if resto else 'janela'
             esquadria(m, u0, u1, v0, v1, tipo, fora)

@@ -8,9 +8,11 @@ import math
 
 from mathutils import Matrix, Vector
 
-from casa import ESCURO, barril, liso, parede, pote, saco, telhado_duas_aguas, telhado_uma_agua
+from casa import ESCURO, barril, caixote, liso, parede, pote, saco, telhado_duas_aguas, telhado_quatro_aguas, telhado_uma_agua
 from malha import linear
-from oficio import lados
+from oficio import corda, degraus, lados
+from plantas import copa, galho, movel, palma
+from predios_da_vila import bicho, cruz
 
 CENARIO = {}
 FUNDO = -0.35
@@ -140,6 +142,11 @@ def fachada(m, x0, x1, y, alto, furos, cunhal=True):
             for x in (x0, x1 - 0.09): m.caixa(x, x + 0.09, y - 0.025, y, 0.12, alto - 0.08, 'cal', tom=(1.12, 1.09, 1.02), sem=('z-', 'z+', 'y+'))
 
 
+def telha_da_casa(m):
+    """O telhado puxa um pouco para a cor da casa: sem isso, cem telhados do mesmo barro viram um carimbo."""
+    return m.bando(0.09)
+
+
 def costas(m, x0, x1, y, alto):
     with m.fase('objeto'), m.bando(0.85): m.face([(x1, y, FUNDO), (x0, y, FUNDO), (x0, y, alto), (x1, y, alto)], 'cal', tom=(0.92,) * 3)
 
@@ -161,7 +168,7 @@ def sobrado(m):
             for i in range(14):
                 x = x0 + 0.14 + (x1 - x0 - 0.28) * i / 13
                 m.vara((x, y0 - 0.225, 1.05), (x, y0 - 0.225, 1.33), 0.008, mat='metal', lados=3, tom=(0.4,) * 3, pontas=False)
-    telhado_duas_aguas(m, x0, x1, y0, y1, 1.84, 2.32, 'telha', beiral=0.16, oitao=0.05, meio=0.55, tom=0.98, forro=False)
+    with telha_da_casa(m): telhado_duas_aguas(m, x0, x1, y0, y1, 1.84, 2.32, 'telha', beiral=0.16, oitao=0.05, meio=0.55, tom=0.90, forro=False)
 
 
 @peca('porta-e-janela', (1500, 420, 90))
@@ -174,7 +181,7 @@ def porta_e_janela(m):
     if m.nivel < 2:
         with m.fase('objeto'): m.caixa(-0.05, 0.05, y0 - 0.03, y0, 0.12, 1.0, 'cal', tom=(1.12, 1.09, 1.02), sem=('z-', 'z+', 'y+'))
     costas(m, x0, x1, y1, 0.98)
-    telhado_duas_aguas(m, x0, x1, y0, y1, 1.10, 1.58, 'telha', beiral=0.18, oitao=0.0, meio=0.52, tom=1.02, forro=False)
+    with telha_da_casa(m): telhado_duas_aguas(m, x0, x1, y0, y1, 1.10, 1.58, 'telha', beiral=0.18, oitao=0.0, meio=0.52, tom=1.08, forro=False)
     with m.fase('objeto'):
         # o quintal: muro baixo de tijolo cru e a bacia de lavar
         m.caixa(x0, x1, 1.34, 1.44, FUNDO, 0.34, 'taipa', tom=(0.95,) * 3, sem=('x-', 'x+'))
@@ -201,9 +208,157 @@ def platibanda(m):
             if m.nivel < 2: m.face([(xb, y0 - 0.02, 1.07 + zb), (xa, y0 - 0.02, 1.07 + za), (xa, y0 - 0.02, 1.12 + za), (xb, y0 - 0.02, 1.12 + zb)], 'cal', tom=(1.12, 1.09, 1.02))
     costas(m, x0, x1, y1, 0.94)
     # a agua cai para o norte: vira o telhado de uma agua so
-    with m.em(Matrix.Rotation(math.pi, 4, 'Z')):
+    with m.em(Matrix.Rotation(math.pi, 4, 'Z')), telha_da_casa(m):
         telhado_uma_agua(m, x0, x1, -y1, -(y0 + 0.10), 0.96, 1.34, 'telha', beiral=0.12, oitao=0.02, tom=1.0)
     with m.fase('objeto'): m.caixa(x0, x1, 1.34, 1.44, FUNDO, 0.34, 'taipa', tom=(0.95,) * 3, sem=('x-', 'x+'))
+
+
+@peca('sobrado-de-mirante', (2200, 680, 110))
+def sobrado_de_mirante(m):
+    """O sobrado do comerciante: quatro aguas e, no alto, a camarinha de onde se ve o rio. E o telhado mais alto da rua."""
+    x0, x1, y0, y1 = -1.36, 1.36, -1.30, 1.00
+    m.coluna, m.lance, m.de_cenario = 0.44, 1.5, True
+    portas = [(0.24, 0.60, 0.0, 0.72, 'porta-crua'), (1.12, 1.60, 0.0, 0.80, 'porta-verde'), (2.12, 2.48, 0.0, 0.72, 'porta-crua')]
+    janelas = [(0.26 + 0.92 * i, 0.62 + 0.92 * i, 1.00, 1.50, 'janela-azul') for i in range(3)]
+    fachada(m, x0, x1, y0, 1.76, portas + janelas)
+    costas(m, x0, x1, y1, 1.70)
+    with telha_da_casa(m): telhado_quatro_aguas(m, x0, x1, y0, y1, 1.76, 2.18, beiral=0.13, tom=0.82)
+    # a camarinha sai da cumeeira
+    a0, a1, b0, b1 = -0.52, 0.52, -0.52, 0.22
+    with m.bando(1.0): parede(m, (a0, b0), (a1, b0), 1.90, 2.52, 'cal', [(0.30, 0.74, 0.24, 0.54, 'janela-azul')], tom=(1.0,) * 3, passo_z=0.9)
+    with m.fase('objeto'): m.caixa(a0 - 0.02, a1 + 0.02, b0 - 0.04, b0, 2.46, 2.53, 'cal', tom=(1.15, 1.12, 1.05), sem=('x-', 'x+', 'y+'))
+    with telha_da_casa(m): telhado_duas_aguas(m, a0, a1, b0, b1, 2.52, 2.72, 'telha', beiral=0.10, oitao=0.08, tom=0.86, forro=False)
+
+
+@peca('meia-morada', (1700, 480, 110))
+def meia_morada(m):
+    """Casa terrea de porao alto, de um lado so do lote; do outro, o quintal murado com a mangueira e a roupa no varal."""
+    x0, x1, y0, y1 = -1.44, 0.42, -1.28, 0.90
+    m.coluna, m.lance, m.de_cenario = 0.30, 0.8, True
+    furos = [(0.18, 0.50, 0.44, 0.98, 'janela-verde'), (0.76, 1.14, 0.22, 1.02, 'porta-azul'), (1.38, 1.70, 0.44, 0.98, 'janela-verde')]
+    fachada(m, x0, x1, y0, 1.30, furos)
+    costas(m, x0, x1, y1, 1.20)
+    with m.fase('objeto'):
+        degraus(m, x0 + 0.95, y0, 0.46, 0.22, 2, 0.10)
+        # o oitao que da para o quintal olha para leste, e so o muro aparece
+        m.caixa(x1, 1.46, y0 + 0.02, y0 + 0.12, FUNDO, 0.50, 'cal', tom=(1.02, 0.97, 0.88), sem=('x-', 'x+'))
+        m.caixa(x1, 1.48, y0, y0 + 0.14, 0.50, 0.56, 'telha', tom=(0.9,) * 3, sem=('x-', 'x+'))
+        m.caixa(x0, 1.46, 1.34, 1.44, FUNDO, 0.34, 'taipa', tom=(0.95,) * 3, sem=('x-', 'x+'))
+        m.face([(x1, y0 + 0.12, 0.015), (1.46, y0 + 0.12, 0.015), (1.46, 1.34, 0.015), (x1, 1.34, 0.015)], 'terra', tom=(1.0, 0.96, 0.9))
+        if m.nivel == 0:
+            corda(m, (0.52, -0.70, 0.62), (1.40, -0.62, 0.62))
+            for i, cor in enumerate(('#e4d3ab', '#8fa3a8', '#d9c7a0')):
+                x = 0.62 + 0.27 * i
+                m.face([(x, -0.69, 0.62), (x, -0.70, 0.34), (x + 0.20, -0.69, 0.34), (x + 0.20, -0.68, 0.62)], 'pano', tom=tuple(1.4 * k for k in linear(cor)))
+            pote(m, 0.62, 1.08, 0.015, 0.09, 0.2)
+    with telha_da_casa(m): telhado_duas_aguas(m, x0, x1, y0, y1, 1.32, 1.84, 'telha', beiral=0.16, oitao=0.03, meio=0.5, tom=1.18, forro=False)
+    with m.fase('objeto'), movel(m):
+        galho(m, (0.98, 0.48, 0), (1.0, 0.46, 0.80), 0.06, 0.045)
+        copa(m, [(0.98, 0.46, 1.16, 0.40), (0.76, 0.62, 1.02, 0.26), (1.18, 0.30, 1.02, 0.26)][:3 if m.nivel < 2 else 1], (70, 26, 7)[m.nivel], (0.27, 0.40, 0.62)[m.nivel], 0, 0.95)
+
+
+@peca('platibanda-reta', (1500, 420, 100))
+def platibanda_reta(m):
+    """Loja de esquina: platibanda reta com balaustres e jarras, tres portas largas e o toldo de pano na calcada."""
+    x0, x1, y0, y1 = -1.45, 1.45, -1.32, 0.94
+    m.coluna, m.lance, m.de_cenario = 0.30, 0.8, True
+    furos = [(0.24 + 0.88 * i, 0.72 + 0.88 * i, 0.0, 0.84, 'porta-azul' if i == 1 else 'porta-verde') for i in range(3)]
+    fachada(m, x0, x1, y0, 1.26, furos)
+    with m.fase('objeto'):
+        m.caixa(x0, x1, y0 - 0.02, y0 + 0.09, 1.27, 1.33, 'cal', tom=(1.08, 1.05, 0.98), sem=('x-', 'x+', 'z-'))
+        k = (12, 5, 0)[m.nivel]
+        for i in range(k):
+            x = x0 + 0.08 + (x1 - x0 - 0.16) * (i + 0.5) / k
+            m.caixa(x - 0.035, x + 0.035, y0 + 0.01, y0 + 0.07, 1.33, 1.50, 'cal', tom=(1.10, 1.07, 1.0), sem=('z-', 'z+', 'y+'))
+        if m.nivel == 2: m.face([(x0, y0 + 0.05, 1.33), (x1, y0 + 0.05, 1.33), (x1, y0 + 0.05, 1.50), (x0, y0 + 0.05, 1.50)], 'cal', tom=(0.92, 0.89, 0.82))
+        m.caixa(x0, x1, y0 - 0.02, y0 + 0.10, 1.50, 1.57, 'cal', tom=(1.16, 1.12, 1.05), sem=('x-', 'x+'))
+        if m.nivel < 2:
+            for x in (x0 + 0.10, 0.0, x1 - 0.10): m.torno((x, y0 + 0.04, 1.57), [(0.05, 0.0), (0.03, 0.04), (0.085, 0.12), (0.06, 0.20), (0.0, 0.22)], 'cal', lados=7, tom=(1.12, 1.08, 1.0))
+    costas(m, x0, x1, y1, 1.0)
+    # o toldo listrado de uma das portas
+    claro, cor = linear('#e4d3ab'), linear('#6d5a3c')
+    with m.fase('objeto'):
+        f = (6, 3, 1)[m.nivel]
+        for i in range(f):
+            a, b = -0.44 + 0.88 * i / f, -0.44 + 0.88 * (i + 1) / f
+            q = [(a, y0 - 0.17, 0.80), (b, y0 - 0.17, 0.80), (b, y0 - 0.01, 0.98), (a, y0 - 0.01, 0.98)]
+            m.face(q, 'pano', tom=tuple(1.5 * k for k in (claro if i % 2 else cor)))
+    with m.em(Matrix.Rotation(math.pi, 4, 'Z')), telha_da_casa(m):
+        telhado_uma_agua(m, x0, x1, -y1, -(y0 + 0.10), 1.02, 1.42, 'telha', beiral=0.12, oitao=0.02, tom=0.84)
+    with m.fase('objeto'): m.caixa(x0, x1, 1.34, 1.44, FUNDO, 0.34, 'taipa', tom=(0.95,) * 3, sem=('x-', 'x+'))
+
+
+@peca('capela', (1700, 480, 110))
+def capela(m):
+    """Capela de bairro: frontao curvo de cal, uma porta alta, a sineira de um lado e o adro de pedra na frente."""
+    x0, x1, y0, y1 = -0.80, 0.80, -1.00, 1.30
+    m.coluna, m.lance, m.de_cenario = 0.30, 0.8, True
+    branco = (1.12, 1.08, 1.0)
+    with m.fase('objeto'): m.caixa(-1.44, 1.44, -1.46, 1.44, FUNDO, 0.06, 'pedra', tom=(1.05, 1.0, 0.92), sem=('y+', 'x-', 'x+'))
+    parede(m, (x0, y0), (x1, y0), 0.06, 1.46, 'cal', [(0.58, 1.02, 0.0, 0.86, 'porta-azul'), (0.24, 0.44, 0.94, 1.20, 'janela-azul'), (1.16, 1.36, 0.94, 1.20, 'janela-azul')], tom=branco, passo_z=0.7)
+    with m.fase('objeto'):
+        perfil = [(-0.80, 0.0), (-0.80, 0.08), (-0.56, 0.16), (-0.36, 0.42), (0.0, 0.60), (0.36, 0.42), (0.56, 0.16), (0.80, 0.08), (0.80, 0.0)]
+        if m.nivel == 2: perfil = [(-0.80, 0.0), (-0.80, 0.08), (0.0, 0.60), (0.80, 0.08), (0.80, 0.0)]
+        for (xa, za), (xb, zb) in zip(perfil, perfil[1:]):
+            if xb - xa < 0.01: continue
+            m.face([(xa, y0, 1.46), (xb, y0, 1.46), (xb, y0, 1.46 + zb), (xa, y0, 1.46 + za)], 'cal', tom=branco)
+            m.face([(xa, y0 - 0.02, 1.46 + za), (xb, y0 - 0.02, 1.46 + zb), (xb, y0 + 0.12, 1.46 + zb), (xa, y0 + 0.12, 1.46 + za)], 'pedra', tom=(1.1, 1.05, 0.96))
+        if m.nivel < 2: m.caixa(x0, x1, y0 - 0.05, y0, 1.42, 1.49, 'pedra', tom=(1.1, 1.05, 0.96), sem=('y+',))
+        cruz(m, 0.0, y0 + 0.05, 2.06, 0.30)
+        # a sineira, encostada no lado do nascente
+        m.caixa(0.84, 1.28, y0 + 0.02, y0 + 0.42, FUNDO, 1.70, 'cal', tom=(1.06, 1.02, 0.94), sem=('z-', 'y+'))
+        m.face([(0.94, y0 + 0.012, 1.26), (1.18, y0 + 0.012, 1.26), (1.18, y0 + 0.012, 1.58), (0.94, y0 + 0.012, 1.58)], 'liso', tom=ESCURO)
+        if m.nivel < 2: m.torno((1.06, y0 + 0.0, 1.32), [(0.07, 0.0), (0.05, 0.08), (0.03, 0.16), (0.0, 0.18)], 'metal', lados=7, tom=(1.1, 0.85, 0.45))
+        c = Vector((1.06, y0 + 0.22, 1.98)); q = [(0.80, y0 - 0.02, 1.70), (1.32, y0 - 0.02, 1.70), (1.32, y0 + 0.46, 1.70), (0.80, y0 + 0.46, 1.70)]
+        for i in range(4): m.face([q[i], q[(i + 1) % 4], c], 'telha', tom=(0.95,) * 3)
+    with m.fase('objeto'): m.face([(x1, y1, FUNDO), (x0, y1, FUNDO), (x0, y1, 1.30), (x1, y1, 1.30)], 'cal', tom=(0.92,) * 3)
+    with telha_da_casa(m): telhado_duas_aguas(m, x0, x1, y0 + 0.10, y1, 1.30, 1.92, 'telha', beiral=0.06, oitao=0.10, eixo='y', tom=0.80, forro=False)
+
+
+# ---- a rua: o que fica na calcada, encostado nas casas
+@peca('lampiao', (260, 100, 30))
+def lampiao(m):
+    """Poste de ferro com o lampiao de querosene."""
+    with m.fase('objeto'):
+        ferro = (0.42, 0.44, 0.46)
+        m.vara((0, 0, 0), (0, 0, 1.06), 0.026 if m.nivel < 2 else 0.036, 0.018 if m.nivel < 2 else 0.036, 'metal', lados=lados(m, 6, 4, 3), tom=ferro, pontas=False)
+        if m.nivel < 2: m.torno((0, 0, 0), [(0.07, 0.0), (0.06, 0.08), (0.03, 0.14)], 'metal', lados=6, tom=ferro)
+        m.torno((0, 0, 1.06), [(0.04, 0.0), (0.075, 0.14), (0.0, 0.14)], 'liso', lados=4, tom=tuple(1.3 * k for k in linear('#e8cf8a')))
+        m.torno((0, 0, 1.20), [(0.095, 0.0), (0.0, 0.08)], 'metal', lados=5, tom=ferro)
+
+
+@peca('banco-de-rua', (260, 100, 30))
+def banco_de_rua(m):
+    """O banco e a cadeira de tomar fresca na porta."""
+    with m.fase('objeto'):
+        m.caixa(-0.27, 0.06, -0.07, 0.07, 0.17, 0.21, 'tabua', tom=(1.15,) * 3)
+        if m.nivel < 2:
+            for x in (-0.25, 0.01): m.caixa(x, x + 0.03, -0.06, 0.06, 0, 0.17, 'tabua', tom=(0.85,) * 3, sem=('z+',))
+            m.caixa(0.12, 0.27, -0.07, 0.08, 0.17, 0.20, 'palha', tom=(1.0,) * 3)
+            m.caixa(0.12, 0.27, 0.07, 0.09, 0.20, 0.44, 'tabua', tom=(0.95,) * 3)
+            for x in (0.125, 0.245):
+                for y in (-0.06, 0.07): m.caixa(x, x + 0.02, y, y + 0.02, 0, 0.17, 'tabua', tom=(0.8,) * 3, sem=('z+',))
+
+
+@peca('barris', (420, 150, 30))
+def barris(m):
+    """Dois barris e um caixote na porta da venda."""
+    with m.fase('objeto'):
+        if m.nivel == 2:
+            for x in (-0.16, 0.04): m.caixa(x - 0.08, x + 0.08, -0.08, 0.08, 0, 0.28, 'tabua', tom=(0.85,) * 3)
+            return
+        barril(m, -0.165, 0.0, 0.0, 0.09, 0.29); barril(m, 0.03, 0.0, 0.0, 0.085, 0.25)
+        caixote(m, 0.195, 0.0, 0.0, 0.13, 0.12, 0.1)
+
+
+@peca('jarros', (420, 170, 30))
+def jarros(m):
+    """Dois jarros de barro com planta verde: a calcada de quem mora."""
+    with m.fase('objeto'):
+        for x, r in ((-0.16, 0.085), (0.16, 0.075)):
+            if m.nivel == 2: m.caixa(x - r * 0.8, x + r * 0.8, -r * 0.8, r * 0.8, 0, r * 1.9, 'liso', tom=linear('#a55d3c'), sem=('y+', 'z+'))
+            else: m.torno((x, 0, 0), [(r * 0.6, 0.0), (r, r * 1.4), (r * 0.9, r * 1.9), (0.0, r * 1.8)], 'liso', lados=8, tom=linear('#a55d3c'))
+            with movel(m): palma(m, (x, 0, r * 1.7), (6, 4, 2)[m.nivel], 0.17, 0.45, (0.06, 0.07, 0.09)[m.nivel], '#6d8f45', (2, 1, 1)[m.nivel])
 
 
 # ---- o ancoradouro
@@ -310,6 +465,95 @@ def esteira_de_fruta(m):
             if m.nivel == 2: m.caixa(x - 0.12, x + 0.12, y - 0.10, y + 0.10, 0.018, 0.10, 'liso', tom=linear(cor), sem=('z-', 'x-', 'x+', 'y+'))
             else: m.torno((x, y, 0.018), [(0.13, 0.0), (0.115, 0.05), (0.06, 0.10), (0.0, 0.12)], 'liso', lados=7, tom=linear(cor))
         if m.nivel == 0: m.torno((0.44, -0.18, 0.018), [(0.07, 0.0), (0.10, 0.12), (0.085, 0.12), (0.06, 0.03), (0.0, 0.03)], 'palha', lados=8, tom=(1.1,) * 3)
+
+
+# ---- quem veio vender: carroca, bicho e carga em volta das bancas. Gente, nao: gente na tela e sempre alguem do jogo
+def roda(m, x, y, r):
+    """Roda de carro, em pe, virada para leste e oeste."""
+    with m.em(Matrix.Translation((x, y, r)) @ Matrix.Rotation(math.pi / 2, 4, 'Y')):
+        k = lados(m, 12, 8, 6)
+        m.torno((0, 0, -0.02), [(r * 0.80, 0.0), (r, 0.0), (r, 0.04), (r * 0.80, 0.04)] if m.nivel < 2 else [(0.0, 0.0), (r, 0.0), (r, 0.04), (0.0, 0.04)], 'tabua', lados=k, tom=(0.78,) * 3)
+        if m.nivel < 2:
+            for i in range(4 if m.nivel == 0 else 2):
+                a = math.pi * i / (4 if m.nivel == 0 else 2)
+                m.vara((-r * 0.85 * math.cos(a), -r * 0.85 * math.sin(a), 0), (r * 0.85 * math.cos(a), r * 0.85 * math.sin(a), 0), 0.014, mat='tabua', lados=3, tom=(1.0,) * 3, pontas=False)
+
+
+@peca('carroca', (900, 320, 90))
+def carroca(m):
+    """Carroca de duas rodas, com os varais no chao e meia carga de sacas: quem veio vender ainda nao foi embora."""
+    with m.fase('objeto'):
+        with m.em(Matrix.Translation((0, 0.05, 0.24)) @ Matrix.Rotation(0.16, 4, 'X')):
+            m.caixa(-0.27, 0.27, -0.42, 0.42, 0.0, 0.035, 'tabua', tom=(1.1,) * 3)
+            for x in (-0.27, 0.25): m.caixa(x, x + 0.02, -0.42, 0.42, 0.035, 0.17, 'tabua', tom=(0.95,) * 3)
+            m.caixa(-0.27, 0.27, 0.40, 0.42, 0.035, 0.17, 'tabua', tom=(0.95,) * 3)
+            for x in (-0.20, 0.20): m.vara((x, -0.40, 0.01), (x, -1.02, 0.02), 0.022, 0.018, 'tronco', lados=lados(m, 5, 4, 3), tom=(1.1,) * 3)
+            if m.nivel < 2:
+                for y, z in ((0.26, 0.035), (0.06, 0.035), (0.16, 0.15)): saco(m, 0.0, y, z, 1.0, giro=0.06)
+            else: m.caixa(-0.20, 0.20, -0.04, 0.36, 0.035, 0.22, 'liso', tom=linear('#cdb079'))
+        for x in (-0.34, 0.34): roda(m, x, 0.05, 0.24)
+
+
+def cacua(m, x, alto, cor):
+    """O cacua: cesto comprido de cipo, um de cada lado da cangalha."""
+    if m.nivel == 2:
+        m.caixa(x - 0.075, x + 0.075, -0.12, 0.14, alto - 0.20, alto + 0.02, 'palha', tom=(0.80, 0.72, 0.60))
+        return
+    with m.em(Matrix.Translation((x, 0.01, 0)) @ Matrix.Diagonal((0.62, 1.0, 1.0, 1))):
+        m.torno((0, 0, alto - 0.22), [(0.085, 0.0), (0.13, 0.12), (0.145, 0.22), (0.13, 0.22)], 'palha', lados=9, tom=(0.86, 0.78, 0.64))
+        m.torno((0, 0, alto - 0.01), [(0.13, 0.0), (0.08, 0.04), (0.0, 0.055)], 'liso', lados=9, tom=linear(cor))
+
+
+@peca('jumento', (900, 360, 110))
+def jumento(m):
+    """Jumento de carga parado, com a cangalha e dois cacuas cheios."""
+    with m.fase('objeto'):
+        bicho(m, linear('#8d8175'), linear('#4a4038'), 0.62, 0.50, False)
+        m.caixa(-0.13, 0.13, -0.10, 0.12, 0.43, 0.47, 'couro', tom=(0.8,) * 3)
+        for x, cor in ((-0.185, '#b57f3a'), (0.185, '#7f8a48')): cacua(m, x, 0.44, cor)
+
+
+@peca('cabras-de-feira', (1300, 520, 130))
+def cabras_de_feira(m):
+    """Duas cabras amarradas na estaca, a espera de comprador."""
+    with m.fase('objeto'):
+        m.vara((0.0, 0.0, 0), (0.0, 0.0, 0.34), 0.022, mat='tronco', lados=4, tom=(1.0,) * 3)
+        for x, y, g, pelo in ((-0.26, 0.04, 1.1, linear('#d8c9ac')), (0.24, -0.14, 0.5, linear('#7d5136'))):
+            if m.nivel < 2: corda(m, (0, 0, 0.22), (x * 0.85, y - 0.10, 0.30))
+            with m.em(Matrix.Translation((x, y, 0)) @ Matrix.Rotation(g, 4, 'Z')): bicho(m, pelo, linear('#3c2a20'), 0.30, 0.34, True)
+
+
+@peca('capoeira-de-galinha', (520, 200, 50))
+def capoeira(m):
+    """A gaiola de vara com as galinhas dentro, em cima do caixote."""
+    with m.fase('objeto'):
+        m.caixa(-0.24, 0.24, -0.16, 0.16, 0.0, 0.05, 'tabua', tom=(0.95,) * 3)
+        if m.nivel == 2:
+            m.caixa(-0.22, 0.22, -0.14, 0.14, 0.05, 0.26, 'palha', tom=(0.8,) * 3)
+            return
+        for x, cor in ((-0.12, '#e6dcc6'), (0.02, '#a5522f'), (0.14, '#4a3a30')):
+            m.torno((x, 0.0, 0.06), [(0.0, 0.0), (0.055, 0.05), (0.03, 0.11), (0.0, 0.16)], 'liso', lados=6, tom=linear(cor))
+            m.torno((x, -0.02, 0.20), [(0.012, 0.0), (0.0, 0.03)], 'liso', lados=5, tom=linear('#c23b2a'))
+        k = 7 if m.nivel == 0 else 4
+        for i in range(k):
+            x = -0.22 + 0.44 * i / (k - 1)
+            m.vara((x, -0.15, 0.05), (x, -0.15, 0.28), 0.008, mat='tronco', lados=3, tom=(1.2,) * 3, pontas=False)
+            m.vara((x, -0.15, 0.28), (x, 0.15, 0.28), 0.008, mat='tronco', lados=3, tom=(1.2,) * 3, pontas=False)
+
+
+@peca('balaios', (900, 300, 60))
+def balaios(m):
+    """Balaios de farinha, feijao e milho, e a saca aberta ao lado."""
+    with m.fase('objeto'):
+        for x, y, r, cor in ((-0.26, 0.06, 0.15, '#ece2c8'), (0.06, 0.10, 0.14, '#6e3a26'), (-0.08, -0.18, 0.13, '#d9ae4c')):
+            if m.nivel == 2:
+                m.caixa(x - r * 0.85, x + r * 0.85, y - r * 0.85, y + r * 0.85, 0, 0.13, 'palha', tom=(0.95,) * 3, sem=('y+', 'z+'))
+                m.face([(x - r * 0.85, y - r * 0.85, 0.13), (x + r * 0.85, y - r * 0.85, 0.13), (x + r * 0.85, y + r * 0.85, 0.13), (x - r * 0.85, y + r * 0.85, 0.13)], 'liso', tom=linear(cor))
+                continue
+            m.torno((x, y, 0), [(r * 0.75, 0.0), (r, 0.13), (r * 0.94, 0.14)], 'palha', lados=lados(m, 10, 7, 5), tom=(0.95,) * 3)
+            m.torno((x, y, 0.115), [(r * 0.93, 0.0), (r * 0.5, 0.05), (0.0, 0.07)], 'liso', lados=lados(m, 10, 7, 5), tom=linear(cor))
+        if m.nivel < 2: saco(m, 0.34, -0.06, 0.0, 1.0, deitado=False)
+        else: m.caixa(0.25, 0.43, -0.15, 0.03, 0, 0.27, 'liso', tom=linear('#cdb079'))
 
 
 @peca('cordao', (160, 60, 24))

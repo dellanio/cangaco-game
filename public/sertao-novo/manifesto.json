@@ -2,6 +2,42 @@
  "_doc": "Gerado por tools/sertao/manifesto.mjs. A pagina carrega so o que esta aqui.",
  "recursos": [
   {
+   "id": "cenario/balaios",
+   "grupo": "cenario",
+   "nome": "balaios",
+   "arquivo": "cenario/balaios.glb",
+   "creditos": 0,
+   "origem": "modelo proprio, feito por script",
+   "ferramenta": "Blender 5.2",
+   "script": "tools/sertao/blender/gerar_cenario.py",
+   "licenca": "propria do projeto",
+   "triangulos": [
+    290,
+    115,
+    34
+   ],
+   "bytes": 55004,
+   "sha256": "69d9d9030faa0daefa1149fa35909a06ef5dcf0453c852ac669f8fc88fd89a00"
+  },
+  {
+   "id": "cenario/banco-de-rua",
+   "grupo": "cenario",
+   "nome": "banco-de-rua",
+   "arquivo": "cenario/banco-de-rua.glb",
+   "creditos": 0,
+   "origem": "modelo proprio, feito por script",
+   "ferramenta": "Blender 5.2",
+   "script": "tools/sertao/blender/gerar_cenario.py",
+   "licenca": "propria do projeto",
+   "triangulos": [
+    84,
+    84,
+    12
+   ],
+   "bytes": 23628,
+   "sha256": "4d504dabb3cc23cb4606c7c2f6f45d02f1bf9d164a5c5f647a570e3e9e96cda6"
+  },
+  {
    "id": "cenario/barcaca",
    "grupo": "cenario",
    "nome": "barcaca",
@@ -18,6 +54,96 @@
    ],
    "bytes": 90148,
    "sha256": "686762fe86948ef9547b4b0a8f0f3266be8366fd22099feb9c49902a3d0a9fa1"
+  },
+  {
+   "id": "cenario/barris",
+   "grupo": "cenario",
+   "nome": "barris",
+   "arquivo": "cenario/barris.glb",
+   "creditos": 0,
+   "origem": "modelo proprio, feito por script",
+   "ferramenta": "Blender 5.2",
+   "script": "tools/sertao/blender/gerar_cenario.py",
+   "licenca": "propria do projeto",
+   "triangulos": [
+    212,
+    60,
+    20
+   ],
+   "bytes": 34976,
+   "sha256": "4fad961546cc3fc07a5fcdcb353a61408e9fe63c9034570668d70306fb8d97c0"
+  },
+  {
+   "id": "cenario/cabras-de-feira",
+   "grupo": "cenario",
+   "nome": "cabras-de-feira",
+   "arquivo": "cenario/cabras-de-feira.glb",
+   "creditos": 0,
+   "origem": "modelo proprio, feito por script",
+   "ferramenta": "Blender 5.2",
+   "script": "tools/sertao/blender/gerar_cenario.py",
+   "licenca": "propria do projeto",
+   "triangulos": [
+    406,
+    326,
+    80
+   ],
+   "bytes": 93208,
+   "sha256": "643cffa1d15b6d520233a2150a946a0c0e42d83db014944fe418488f595919d0"
+  },
+  {
+   "id": "cenario/capela",
+   "grupo": "cenario",
+   "nome": "capela",
+   "arquivo": "cenario/capela.glb",
+   "creditos": 0,
+   "origem": "modelo proprio, feito por script",
+   "ferramenta": "Blender 5.2",
+   "script": "tools/sertao/blender/gerar_cenario.py",
+   "licenca": "propria do projeto",
+   "triangulos": [
+    881,
+    367,
+    52
+   ],
+   "bytes": 140536,
+   "sha256": "0ee0410762698040491b31b80641f87f091330d912ae4f5d432206aaf833ae1d"
+  },
+  {
+   "id": "cenario/capoeira-de-galinha",
+   "grupo": "cenario",
+   "nome": "capoeira-de-galinha",
+   "arquivo": "cenario/capoeira-de-galinha.glb",
+   "creditos": 0,
+   "origem": "modelo proprio, feito por script",
+   "ferramenta": "Blender 5.2",
+   "script": "tools/sertao/blender/gerar_cenario.py",
+   "licenca": "propria do projeto",
+   "triangulos": [
+    181,
+    133,
+    22
+   ],
+   "bytes": 45752,
+   "sha256": "a58e7ae97f6ea697ae9fff3fe9d5ab1e6ce1efeeb996145d64c66eeeec2a0799"
+  },
+  {
+   "id": "cenario/carroca",
+   "grupo": "cenario",
+   "nome": "carroca",
+   "arquivo": "cenario/carroca.glb",
+   "creditos": 0,
+   "origem": "modelo proprio, feito por script",
+   "ferramenta": "Blender 5.2",
+   "script": "tools/sertao/blender/gerar_cenario.py",
+   "licenca": "propria do projeto",
+   "triangulos": [
+    516,
+    180,
+    90
+   ],
+   "bytes": 87416,
+   "sha256": "863f247b118417d91efc886119ce358c667b80c7474b4bbd14cf17e9a80ae2e7"
   },
   {
    "id": "cenario/cordao",
@@ -92,6 +218,78 @@
    "sha256": "e396ad92c7fd64c824c0bf5a840584c9ce54754cd6bc131946337d6998d15fc4"
   },
   {
+   "id": "cenario/jarros",
+   "grupo": "cenario",
+   "nome": "jarros",
+   "arquivo": "cenario/jarros.glb",
+   "creditos": 0,
+   "origem": "modelo proprio, feito por script",
+   "ferramenta": "Blender 5.2",
+   "script": "tools/sertao/blender/gerar_cenario.py",
+   "licenca": "propria do projeto",
+   "triangulos": [
+    272,
+    82,
+    28
+   ],
+   "bytes": 47028,
+   "sha256": "b56be1bc33966db9b07faff641d40ea8dd46b641320f40693642ad8eadf89092"
+  },
+  {
+   "id": "cenario/jumento",
+   "grupo": "cenario",
+   "nome": "jumento",
+   "arquivo": "cenario/jumento.glb",
+   "creditos": 0,
+   "origem": "modelo proprio, feito por script",
+   "ferramenta": "Blender 5.2",
+   "script": "tools/sertao/blender/gerar_cenario.py",
+   "licenca": "propria do projeto",
+   "triangulos": [
+    370,
+    256,
+    72
+   ],
+   "bytes": 79408,
+   "sha256": "6b600232b30085c81b3341b085299b0376e680f42bf221291e5c55e3bf1a24d1"
+  },
+  {
+   "id": "cenario/lampiao",
+   "grupo": "cenario",
+   "nome": "lampiao",
+   "arquivo": "cenario/lampiao.glb",
+   "creditos": 0,
+   "origem": "modelo proprio, feito por script",
+   "ferramenta": "Blender 5.2",
+   "script": "tools/sertao/blender/gerar_cenario.py",
+   "licenca": "propria do projeto",
+   "triangulos": [
+    56,
+    48,
+    26
+   ],
+   "bytes": 18444,
+   "sha256": "b95d2a064c877c92ef4a6facf7ce0f6ff9e653fbea93a52a42ee058cee78abee"
+  },
+  {
+   "id": "cenario/meia-morada",
+   "grupo": "cenario",
+   "nome": "meia-morada",
+   "arquivo": "cenario/meia-morada.glb",
+   "creditos": 0,
+   "origem": "modelo proprio, feito por script",
+   "ferramenta": "Blender 5.2",
+   "script": "tools/sertao/blender/gerar_cenario.py",
+   "licenca": "propria do projeto",
+   "triangulos": [
+    1231,
+    476,
+    92
+   ],
+   "bytes": 200024,
+   "sha256": "202b24ee0b3f9ed2e43bc345414138f25257c6bd9108f081f0b899629aadcc9c"
+  },
+  {
    "id": "cenario/muro-fino",
    "grupo": "cenario",
    "nome": "muro-fino",
@@ -164,6 +362,24 @@
    "sha256": "9584128f161e5f93db4e32c28cfe456b4e2483447303df017c115bc6121486ed"
   },
   {
+   "id": "cenario/platibanda-reta",
+   "grupo": "cenario",
+   "nome": "platibanda-reta",
+   "arquivo": "cenario/platibanda-reta.glb",
+   "creditos": 0,
+   "origem": "modelo proprio, feito por script",
+   "ferramenta": "Blender 5.2",
+   "script": "tools/sertao/blender/gerar_cenario.py",
+   "licenca": "propria do projeto",
+   "triangulos": [
+    807,
+    331,
+    46
+   ],
+   "bytes": 135112,
+   "sha256": "c760ce83646dd91fc6c338fd2064f52f90a5eb7c7dd33d92c4c10c3f6e8399bb"
+  },
+  {
    "id": "cenario/platibanda",
    "grupo": "cenario",
    "nome": "platibanda",
@@ -179,7 +395,7 @@
     40
    ],
    "bytes": 108524,
-   "sha256": "2bcdfe7d24468c31aa1bb8d5ee9061b25f25a1e1f4de48bfe131e1721dd236d0"
+   "sha256": "339391d386b21c8cded433358b2d16a78cf321451c690e57c3a642573be3f716"
   },
   {
    "id": "cenario/porta-e-janela",
@@ -197,7 +413,7 @@
     32
    ],
    "bytes": 179424,
-   "sha256": "4ec80b8fea355bd65b787ee8c2a7d4557029aa8b97e08177ccaa995aadf06a66"
+   "sha256": "a6d610b43882b323ba8923410dc9fe5099435b211fdc06af536bfb0d7a8b9800"
   },
   {
    "id": "cenario/quina",
@@ -236,6 +452,24 @@
    "sha256": "3ec6cd15e6f003cd8b17e745de153859ec80fb8d71d08b7b77d9e6425755f5bf"
   },
   {
+   "id": "cenario/sobrado-de-mirante",
+   "grupo": "cenario",
+   "nome": "sobrado-de-mirante",
+   "arquivo": "cenario/sobrado-de-mirante.glb",
+   "creditos": 0,
+   "origem": "modelo proprio, feito por script",
+   "ferramenta": "Blender 5.2",
+   "script": "tools/sertao/blender/gerar_cenario.py",
+   "licenca": "propria do projeto",
+   "triangulos": [
+    2084,
+    630,
+    98
+   ],
+   "bytes": 298332,
+   "sha256": "b15dab81b8d1895c429517e223e32303e21cfdf1b7b07a7da825b9dfff7ccd51"
+  },
+  {
    "id": "cenario/sobrado",
    "grupo": "cenario",
    "nome": "sobrado",
@@ -251,7 +485,7 @@
     38
    ],
    "bytes": 205208,
-   "sha256": "8d059bb6923f33cd5fd0ca0d620a60e20b86b4f4bb9f33846f165efbbc82272f"
+   "sha256": "5d15b1158ce6824dcfb78ed882776a785d854bfb3f25dc64dda56d507cc96d0e"
   },
   {
    "id": "cenario/trapiche",

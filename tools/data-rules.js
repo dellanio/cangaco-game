@@ -2634,6 +2634,14 @@ function validarPaisagemDaCampanha(dados, fases, paisagem) {
   if (!paisagem || typeof paisagem.fases !== 'object' || typeof paisagem.pecas !== 'object') return ['interface/paisagem-da-campanha: precisa de `pecas` e `fases`'];
   const especies = dados.resources.tipos.tree.especies;
   const fechado = new Set(dados.terrain.intransponivel);
+  const par = (v) => Array.isArray(v) && v.length === 2 && v.every((q) => typeof q === 'number' && q > 0);
+  for (const [nome, q] of Object.entries(paisagem.pecas)) {
+    if (!(typeof q.alto === 'number' && q.alto > 0)) e(`'${nome}' precisa de \`alto\``);
+    if (q.pe !== undefined && !par(q.pe)) e(`'${nome}': \`pe\` sao duas medidas maiores que zero`);
+    // o que fica onde se anda nao pode parecer parede
+    if (q.rasteira && q.alto > 0.6) e(`'${nome}' fica onde se anda e tem ${q.alto} de alto: o teto e 0.6`);
+    if (q.calcada && (q.pe === undefined || q.rasteira)) e(`'${nome}' e de calcada: precisa de \`pe\` e nao e rasteira`);
+  }
   for (const id of Object.keys(paisagem.fases)) if (!Object.hasOwn(fases, id)) e(`fase '${id}' nao existe em data/campanha`);
   for (const [id, fase] of Object.entries(fases)) {
     const p = paisagem.fases[id];
@@ -2647,7 +2655,7 @@ function validarPaisagemDaCampanha(dados, fases, paisagem) {
       if (especies.cortaveis.includes(t.vira) || t.vira === 'juazeiro') e(`${id}: '${t.especie}' nao pode parecer a arvore de corte`);
     }
     (p.trilhas || []).forEach((l, i) => { if (l.length < 2 || !l.every(dentro)) e(`${id}: a trilha ${i} precisa de dois pontos ou mais, dentro do mapa`); });
-    for (const f of [...(p.muros || []), ...(p.casario ? [p.casario] : []), ...(p.cordao ? [p.cordao] : []), ...(p.sacas ? [p.sacas] : [])]) if (!dentro(f.de) || !dentro(f.ate)) e(`${id}: faixa fora do mapa`);
+    for (const f of [...(p.muros || []), ...(p.casario ? [p.casario] : []), ...(p.cordao ? [p.cordao] : []), ...(p.sacas ? [p.sacas] : []), ...(p.largos || [])]) if (!dentro(f.de) || !dentro(f.ate)) e(`${id}: faixa fora do mapa`);
     for (const [x, z] of [...(p.quinas || []), ...(p.umbrais || [])]) if (!fechado.has(terreno(x, z))) e(`${id}: quina ou umbral em (${x},${z}) fora da rocha`);
     for (const s of p.soltas || []) {
       const peca = paisagem.pecas[s.peca];

@@ -119,13 +119,15 @@ describe('K-ARTE-PAISAGEM-DAS-DEZ-FASES', () => {
   it('Joao Pessoa: toda rocha da cidade tem uma peca, e so uma', () => {
     const d = dados.get(JOAO_PESSOA)!; const p = deFase(JOAO_PESSOA);
     const vezes = new Map<string, number>();
-    for (const s of p.pecas) if (!s.rasteira) for (const c of s.celulas) vezes.set(chave(c), (vezes.get(chave(c)) ?? 0) + 1);
+    // o objeto de calcada acompanha a casa e fica no lote dela: quem o confere e K-ARTE-LUGAR-HABITADO
+    for (const s of p.pecas) if (!s.rasteira && PECAS[s.peca]!.calcada !== true) for (const c of s.celulas) vezes.set(chave(c), (vezes.get(chave(c)) ?? 0) + 1);
     const nuas: string[] = [];
     for (let z = 30 + K; z <= 100 + K; z += 1) for (let x = 56 + K; x <= 120 + K; x += 1) if (tipoDoTile(x, z, d) === 'rocha' && !vezes.has(chave([x, z]))) nuas.push(chave([x, z]));
     expect(nuas).toEqual([]);
     expect([...vezes].filter(([, n]) => n > 1)).toEqual([]);
     const quantas = (nome: string): number => p.pecas.filter((s) => s.peca === nome).length;
-    expect(quantas('sobrado') + quantas('porta-e-janela') + quantas('platibanda')).toBeGreaterThan(100);
+    const casas = ['sobrado', 'porta-e-janela', 'platibanda', 'sobrado-de-mirante', 'meia-morada', 'platibanda-reta', 'capela'];
+    expect(casas.reduce((n, casa) => n + quantas(casa), 0)).toBeGreaterThan(100);
     for (const casa of ['sobrado', 'porta-e-janela', 'platibanda']) expect(quantas(casa), casa).toBeGreaterThan(10);
     expect(quantas('quina')).toBe(4);
   });

@@ -13,9 +13,13 @@ const [CR, CG, CB] = [0.74, 0.68, 0.56] as const;
 /** Ate aqui a obra ainda e so chao: o risco de cal diz onde a casa vai ficar. Apaga quando a parede sobe. */
 const RISCO_ATE = 0.4;
 
+export interface ManchasDoCenario { limpar(): void; por(x: number, z: number, meiaX: number, meiaZ: number, giro: number): void; enviar(): void }
+
 export interface Contato {
   /** Uma mancha parada, refeita quando as plantas mudam. */
   readonly plantas: { limpar(): void; por(x: number, z: number, raio: number): void; enviar(): void };
+  /** A mancha das pecas do cenario, refeita a cada quadro so com as que estao na tela. */
+  readonly cenario: ManchasDoCenario;
   /** `pilhas`: x e z alternados do pe de cada pilha de mercadoria. */
   desenhar(predios: CamadaDePredios, gente: CamadaDeGente, pilhas: readonly number[]): void;
   descartar(): void;
@@ -29,11 +33,21 @@ export function criarContato(cena: Scene, a: Ambiente, fracao: IUniform<number>)
   const vivas = new Marcas(cena, a, fracao, 1800, 1, 2, false);
   // a da casa e larga: com poucos vertices o relevo furaria a mancha numa diagonal
   const casas = new Marcas(cena, a, fracao, 200, 10, 2, false);
+  const pecas = new Marcas(cena, a, fracao, 700, 6, 2, false);
   return {
     plantas: {
       limpar() { paradas.limpar(); },
       por(x, z, raio) { paradas.por(MARCA.mancha, x, z, x, z, raio * 0.35, raio * 0.30, 0, ER, EG, EB, 0.62, raio * 0.75); },
       enviar() { paradas.enviar(); },
+    },
+    cenario: {
+      limpar() { pecas.limpar(); },
+      // o escuro comeca um pouco para dentro do pe e escorre para fora: a peca larga e alta escorre mais, e a miuda so encosta
+      por(x, z, meiaX, meiaZ, giro) {
+        const fina = Math.min(meiaX, meiaZ); const s = Math.min(0.55, 0.07 + 0.5 * fina); const r = s * 0.35;
+        pecas.por(MARCA.mancha, x, z, x, z, Math.max(0.02, meiaX - r), Math.max(0.02, meiaZ - r), giro, ER, EG, EB, fina < 0.6 ? 0.46 : 0.62, s);
+      },
+      enviar() { pecas.enviar(); },
     },
     desenhar(predios, gente, pilhas) {
       vivas.limpar(); casas.limpar();
@@ -57,6 +71,6 @@ export function criarContato(cena: Scene, a: Ambiente, fracao: IUniform<number>)
       for (const { corpo: c } of gente.mortos) vivas.por(MARCA.mancha, c.x1, c.z1, c.x1, c.z1, 0.12, 0.30, c.g1, ER, EG, EB, 0.5 * (1 - c.afundou * 3), 0.2);
       vivas.enviar(); casas.enviar();
     },
-    descartar() { paradas.descartar(); vivas.descartar(); casas.descartar(); },
+    descartar() { paradas.descartar(); vivas.descartar(); casas.descartar(); pecas.descartar(); },
   };
 }

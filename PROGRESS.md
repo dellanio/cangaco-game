@@ -3751,3 +3751,12 @@ com upstream em `origin/3d/claude-igreja`; portão de envio ligado neste reposit
   - **Verificado:** `telas.mjs --partes tropa` reprovava com sete ordens repetidas e passa nas duas janelas; o Alimentar da barra, com o jogo pausado e o botão preso 150 ms, manda uma ordem só. A imagem de 1920 foi aberta.
   - Os botões do painel continuam no DOM, escondidos pela folha de `sertao.html`: são eles que mandam a ordem quando a barra ou a tecla os aperta. A folha não é carregada por `/` nem por `/three.html`.
   - Os roteiros da campanha (`mao.mjs`) e dos aliados (`aliados.mjs`) passam a clicar na barra, como quem joga. **Ainda não rodados com a troca:** vão com as provas de B4 e B7, que já precisam ser refeitas.
+- **K-ARTE-LUGAR-HABITADO (a capital e a feira deixam de parecer carimbo), código, teste e imagem (2026-12-28):**
+  - **Sombra de contato** em toda peça do cenário que encosta no chão, casa, muro ou miudeza, do tamanho do pé dela (`pe` no dado, conferido contra o modelo). Custa uma chamada de desenho.
+  - **Capital:** quatro casas novas (sobrado de mirante, meia-morada com quintal e mangueira, platibanda de balaústre, capela). O sorteio é fixo da célula e nunca repete o modelo da casa vizinha; o telhado puxa 9% para a cor da parede. Na calçada há lampião,
+    banco com cadeira, jarros e barris, dentro do lote da casa. O chão entre as casas e o da praça é batido, no lugar do capim.
+  - **Feira:** três carroças, quatro jumentos com caçuás, cabras na estaca, gaiolas de galinha e balaios em volta das barracas, fora dos caminhos e das portas. Nenhuma figura humana.
+  - **Defeito antigo, achado nas fotos de perto e consertado:** a tinta da parede cobria também portas e janelas, e a fachada era uma cor só. Os 30 prédios não usam essa tinta e não mudaram.
+  - **Verificado:** o teste guarda o chão, o que se anda e seis caminhos medidos antes de qualquer peça (`7acfa70b`), e eles continuam iguais, também no mapa deslocado. As fotos a 22, 44, 60 e 100 pontos por célula foram abertas (rascunho; a foto oficial sai com a régua).
+  - **Teste antigo ajustado:** "toda rocha da cidade tem uma peça, e só uma" não conta o objeto de calçada, que divide o lote com a casa; o teste novo exige que ele fique dentro dela.
+  - **Limite:** a carga da feira fica onde se anda, com no máximo 0,6 célula de altura, e uma tropa que passe por ali atravessa o desenho. O validador recusa peça mais alta.

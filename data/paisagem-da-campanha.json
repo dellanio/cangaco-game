@@ -1,10 +1,16 @@
 {
-  "_doc": "K-ARTE-PAISAGEM-DAS-DEZ-FASES — o que da cara a cada fase no sertao em 3D. So a tela le: a sim nao conhece este arquivo, e nada aqui muda uma celula. `plantas` troca o modelo de uma especie que NAO se corta (`resources.json: tree.especies`), no mapa todo ou ate `aguaAte` celulas da agua. `trilhas` sao caminhos batidos, ponto a ponto. `muros` sao faixas de rocha (de, ate, as duas pontas incluidas): onde a rocha falta fica o vao. `quinas` e `umbrais` tambem sao de rocha. `casario` e o retangulo em que cada quarteirao de rocha vira casa. `soltas` sao as pecas postas a mao; as rasteiras podem ficar onde se anda. Peca com `boia` se apoia no espelho da agua. `vico` (0 a 1) e o verde natural do lugar: o capim fica cheio e nao seca de todo.",
+  "_doc": "K-ARTE-PAISAGEM-DAS-DEZ-FASES — o que da cara a cada fase no sertao em 3D. So a tela le: a sim nao conhece este arquivo, e nada aqui muda uma celula. `plantas` troca o modelo de uma especie que NAO se corta (`resources.json: tree.especies`), no mapa todo ou ate `aguaAte` celulas da agua. `trilhas` sao caminhos batidos, ponto a ponto. `muros` sao faixas de rocha (de, ate, as duas pontas incluidas): onde a rocha falta fica o vao. `quinas` e `umbrais` tambem sao de rocha. `casario` e o retangulo em que cada quarteirao de rocha vira casa. `soltas` sao as pecas postas a mao; as rasteiras podem ficar onde se anda, e tem no maximo 0,6 de alto. `largos` sao faixas de chao pisado. `pe` e a meia largura e o meio fundo do que encosta no chao: a sombra de contato. `calcada` e objeto de rua: a tela o poe na frente da casa, numa das `vagas` da fachada dela. Peca com `boia` se apoia no espelho da agua. `vico` (0 a 1) e o verde natural do lugar: o capim fica cheio e nao seca de todo.",
   "pecas": {
-    "muro": { "alto": 1.2 }, "muro-gasto": { "alto": 1.2 }, "muro-gigante": { "alto": 1.3 }, "muro-fino": { "alto": 1.2 }, "quina": { "alto": 2.1 }, "umbral": { "alto": 1.7 }, "folha-do-portao": { "alto": 1.2 },
-    "sobrado": { "alto": 2.4 }, "porta-e-janela": { "alto": 1.7 }, "platibanda": { "alto": 1.7 },
+    "muro": { "alto": 1.2, "pe": [0.5, 0.86] }, "muro-gasto": { "alto": 1.2, "pe": [0.5, 0.86] }, "muro-gigante": { "alto": 1.3, "pe": [0.5, 0.95] }, "muro-fino": { "alto": 1.2, "pe": [0.5, 0.42] },
+    "quina": { "alto": 2.1, "pe": [1, 1] }, "umbral": { "alto": 1.7, "pe": [1, 0.5] }, "folha-do-portao": { "alto": 1.2 },
+    "sobrado": { "alto": 2.4, "pe": [1.42, 1.33], "vagas": [-0.49, 0.39] }, "porta-e-janela": { "alto": 1.6, "pe": [1.49, 1.44], "vagas": [-0.45, 1.07] }, "platibanda": { "alto": 1.7, "pe": [1.44, 1.44], "vagas": [-1, 0.98] },
+    "sobrado-de-mirante": { "alto": 2.7, "pe": [1.36, 1.3], "vagas": [-0.5, 0.5] }, "meia-morada": { "alto": 1.9, "pe": [1.46, 1.44], "vagas": [-1.1, 0.1, 0.95] }, "platibanda-reta": { "alto": 1.8, "pe": [1.45, 1.44], "vagas": [-0.53, 0.35] },
+    "capela": { "alto": 2.45, "pe": [1.44, 1.46] },
+    "lampiao": { "alto": 1.3, "pe": [0.07, 0.07], "calcada": true }, "banco-de-rua": { "alto": 0.45, "pe": [0.27, 0.08], "calcada": true }, "barris": { "alto": 0.3, "pe": [0.26, 0.09], "calcada": true }, "jarros": { "alto": 0.45, "pe": [0.25, 0.08], "calcada": true },
     "trapiche": { "alto": 0.6, "boia": true }, "barcaca": { "alto": 2.6, "boia": true }, "saca": { "alto": 0.4 },
-    "esteira-de-louca": { "alto": 0.3, "rasteira": true }, "esteira-de-fruta": { "alto": 0.3, "rasteira": true }, "cordao": { "alto": 0.2, "rasteira": true }
+    "esteira-de-louca": { "alto": 0.3, "rasteira": true, "pe": [0.5, 0.4] }, "esteira-de-fruta": { "alto": 0.3, "rasteira": true, "pe": [0.5, 0.4] }, "cordao": { "alto": 0.2, "rasteira": true },
+    "carroca": { "alto": 0.55, "rasteira": true, "pe": [0.36, 0.85] }, "jumento": { "alto": 0.6, "rasteira": true, "pe": [0.1, 0.25] }, "cabras-de-feira": { "alto": 0.45, "rasteira": true, "pe": [0.35, 0.2] },
+    "capoeira-de-galinha": { "alto": 0.3, "rasteira": true, "pe": [0.24, 0.16] }, "balaios": { "alto": 0.3, "rasteira": true, "pe": [0.4, 0.3] }
   },
   "fases": {
     "fase-01-pianco": {},
@@ -22,8 +28,14 @@
       "soltas": [
         { "peca": "esteira-de-louca", "x": 60.4, "z": 61.6 }, { "peca": "esteira-de-fruta", "x": 60.5, "z": 63.3, "giro": 0.2 }, { "peca": "esteira-de-louca", "x": 67.6, "z": 61.8, "giro": -0.15 },
         { "peca": "esteira-de-fruta", "x": 67.7, "z": 63.6 }, { "peca": "esteira-de-fruta", "x": 63.2, "z": 60.6, "giro": 0.1 }, { "peca": "esteira-de-louca", "x": 65.3, "z": 60.5, "giro": -0.1 },
-        { "peca": "esteira-de-louca", "x": 61.2, "z": 68.4, "giro": 0.25 }, { "peca": "esteira-de-fruta", "x": 67.4, "z": 68.3, "giro": -0.2 }
-      ]
+        { "peca": "esteira-de-louca", "x": 61.2, "z": 68.4, "giro": 0.25 }, { "peca": "esteira-de-fruta", "x": 67.4, "z": 68.3, "giro": -0.2 },
+        { "peca": "carroca", "x": 69.7, "z": 61.1, "giro": 0.5 }, { "peca": "carroca", "x": 57.6, "z": 61.1, "giro": -0.7 }, { "peca": "carroca", "x": 66.9, "z": 59.5, "giro": 1.5 },
+        { "peca": "jumento", "x": 56.5, "z": 62.4, "giro": -0.9 }, { "peca": "jumento", "x": 58.2, "z": 63.2, "giro": 0.8 }, { "peca": "jumento", "x": 62, "z": 59, "giro": 0.3 }, { "peca": "jumento", "x": 68.8, "z": 69.2, "giro": -2.2 },
+        { "peca": "cabras-de-feira", "x": 69.2, "z": 59.3, "giro": 0.2 }, { "peca": "cabras-de-feira", "x": 57.3, "z": 64.3 }, { "peca": "cabras-de-feira", "x": 66.4, "z": 69.3, "giro": -0.3 },
+        { "peca": "capoeira-de-galinha", "x": 61.7, "z": 60.3, "giro": 0.3 }, { "peca": "capoeira-de-galinha", "x": 68.9, "z": 62.6, "giro": -0.2 }, { "peca": "capoeira-de-galinha", "x": 66, "z": 67.9 },
+        { "peca": "balaios", "x": 64.4, "z": 59.5 }, { "peca": "balaios", "x": 69.2, "z": 64.1, "giro": -0.4 }, { "peca": "balaios", "x": 60.6, "z": 69.6, "giro": 0.5 }, { "peca": "balaios", "x": 58.4, "z": 59.8, "giro": 0.4 }
+      ],
+      "largos": [{ "de": [58.5, 60], "ate": [69.5, 69] }]
     },
     "fase-06-areia": {
       "plantas": [{ "especie": "umbuzeiro", "vira": "embauba" }, { "especie": "mandacaru", "vira": "bananeira" }, { "especie": "facheiro", "vira": "embauba" }, { "especie": "xique-xique", "vira": "bananeira" }],
@@ -43,6 +55,7 @@
       ],
       "quinas": [[56, 30], [119, 30], [56, 99], [119, 99]],
       "umbrais": [[56, 62], [56, 67]],
+      "largos": [{ "de": [78.5, 51.5], "ate": [100, 74] }],
       "casario": { "de": [58, 32], "ate": [118, 98] },
       "portao": true,
       "cordao": { "de": [82, 58], "ate": [89, 64], "vao": [84, 87] }

@@ -9,6 +9,8 @@ export const PONTOS = 8;
 const MEIA_RUA = 0.4;
 /** Meia largura do caminho batido, ate onde ele some, e a forca dele: menos que a rua, que e de quem constroi. */
 const TRILHA = { meia: 0.55, some: 1.25, forca: 0.62 } as const;
+/** O chao pisado da cidade e da feira: cheio ate a beira, some a esta distancia dela. */
+const LARGO = { some: 1.35, forca: 0.72 } as const;
 /** Quanto o borrado da beira ocupa: o valor 0,5 cai exatamente na beira. */
 const BEIRA = 0.45;
 
@@ -51,7 +53,7 @@ export interface Solo {
   /** Devolve os lotes que apareceram ou sumiram. */
   terreiros(prontos: readonly Lote[], obras: readonly Lote[]): readonly Lote[];
   /** Os caminhos batidos da paisagem: pintam o mesmo canal do terreiro, mais fracos, e ficam por baixo dele. */
-  trilhas(linhas: readonly (readonly (readonly [number, number])[])[]): void;
+  trilhas(linhas: readonly (readonly (readonly [number, number])[])[], largos?: readonly Lote[]): void;
   /** Quanto de rua, rocado ou terreiro ha no ponto, de 0 a 1: onde o capim nao nasce. */
   ocupado(x: number, z: number): number;
   /** Pontos da textura a espera de subir. So para teste. */
@@ -145,9 +147,21 @@ export function criarSolo(largura: number, altura: number): Solo {
       }
       return mudaram;
     },
-    trilhas(linhas) {
-      if (linhas.length === 0) return;
+    trilhas(linhas, largos = []) {
+      if (linhas.length === 0 && largos.length === 0) return;
       batido = new Uint8Array(w * h);
+      const bater = (o: number, v: number): void => { if (v > batido![o]!) { batido![o] = v; if (v > dados[o * 4 + 2]!) dados[o * 4 + 2] = v; } };
+      for (const l of largos) {
+        const i0 = Math.max(0, Math.floor((l.x0 - 2) * PONTOS)); const i1 = Math.min(w, Math.ceil((l.x1 + 2) * PONTOS));
+        const j0 = Math.max(0, Math.floor((l.z0 - 2) * PONTOS)); const j1 = Math.min(h, Math.ceil((l.z1 + 2) * PONTOS));
+        for (let j = j0; j < j1; j += 1) for (let i = i0; i < i1; i += 1) {
+          const x = (i + 0.5) / PONTOS; const z = (j + 0.5) / PONTOS;
+          // a beira do pisado nao e reta: avanca e recua com o passo de quem anda
+          const torto = 0.22 * Math.sin(x * 1.9 + z * 0.8) + 0.16 * Math.sin(z * 2.3 - x * 0.7);
+          const d = Math.hypot(Math.max(l.x0 - x, 0, x - l.x1), Math.max(l.z0 - z, 0, z - l.z1));
+          bater(j * w + i, 255 * LARGO.forca * (1 - suave(0, LARGO.some, d + (d > 0 ? torto : 0))));
+        }
+      }
       for (const pontos of linhas) for (let k = 0; k + 1 < pontos.length; k += 1) {
         const [ax, az] = pontos[k]!; const [bx, bz] = pontos[k + 1]!;
         const i0 = Math.max(0, Math.floor((Math.min(ax, bx) - 2) * PONTOS)); const i1 = Math.min(w, Math.ceil((Math.max(ax, bx) + 2) * PONTOS));
@@ -157,8 +171,7 @@ export function criarSolo(largura: number, altura: number): Solo {
           // o pe nao anda em linha reta: o caminho serpenteia menos de meia celula
           const torto = 0.35 * Math.sin(x * 0.61 + z * 0.37) + 0.18 * Math.sin(x * 1.7 - z * 1.3);
           const v = 255 * TRILHA.forca * (1 - suave(TRILHA.meia, TRILHA.some, ateOSegmento(x + torto, z + torto, ax, az, bx, bz)));
-          const o = j * w + i;
-          if (v > batido[o]!) { batido[o] = v; if (v > dados[o * 4 + 2]!) dados[o * 4 + 2] = v; }
+          bater(j * w + i, v);
         }
       }
       retalhos.tudo();

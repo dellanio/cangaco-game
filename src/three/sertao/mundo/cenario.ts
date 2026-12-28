@@ -11,6 +11,7 @@ import type { Vista } from '../visao/camera';
 import { retanguloVisto } from '../visao/camera';
 import { POR_CELULA, RECUO_DA_AGUA } from './alturas';
 import type { Alturas, LoteAplainado } from './alturas';
+import type { ManchasDoCenario } from './contato';
 import { PECAS } from './paisagem';
 import type { Paisagem, PecaDaPaisagem } from './paisagem';
 
@@ -75,7 +76,7 @@ export interface Cenario {
   descartar(): void;
 }
 
-export function criarCenario(familia: FamiliaDePecas, acervo: Acervo, alturas: Alturas, paisagem: Paisagem, portao: Portao | null): Cenario {
+export function criarCenario(familia: FamiliaDePecas, acervo: Acervo, alturas: Alturas, paisagem: Paisagem, portao: Portao | null, manchas: ManchasDoCenario): Cenario {
   const pecas = new Map<string, number>();
   for (const p of [...paisagem.pecas, ...paisagem.sacas]) pecas.set(p.peca, familia.indice(p.peca));
   if (portao !== null) pecas.set('folha-do-portao', familia.indice('folha-do-portao'));
@@ -93,6 +94,8 @@ export function criarCenario(familia: FamiliaDePecas, acervo: Acervo, alturas: A
   function por(p: PecaDaPaisagem, y = pouso.get(p) ?? alturas.em(p.x, p.z)): void {
     familia.por(pecas.get(p.peca)!, p.x, y, p.z, p.giro, 1, 0, 0, 1, p.tinta[0], p.tinta[1], p.tinta[2], 0);
     desenhadas += 1;
+    const pe = PECAS[p.peca]!.pe;
+    if (pe !== undefined) manchas.por(p.x, p.z, pe[0], pe[1], p.giro);
   }
   return {
     get pecas() { return paisagem.pecas.length; },
@@ -123,9 +126,11 @@ export function criarCenario(familia: FamiliaDePecas, acervo: Acervo, alturas: A
       if (pecas.size === 0) return;
       aberto = alvo > aberto ? Math.min(alvo, aberto + deltaMs / GIRO_DO_PORTAO_MS) : Math.max(alvo, aberto - deltaMs / GIRO_DO_PORTAO_MS);
       for (const [nome, i] of pecas) { familia.usar(i, nivelDaPeca(nome, v.pxPorCelula, familia.nivelDe(i))); familia.limpar(i); }
+      manchas.limpar();
       const r = retanguloVisto(v);
       const fora = (p: { readonly x: number; readonly z: number }): boolean => p.x < r.x0 - 3 || p.x > r.x1 + 3 || p.z < r.z0 - 3 || p.z > r.z1 + 5;
       for (const p of conhecidas) if (!fora(p)) por(p);
+      manchas.enviar();
       // embarcam primeiro as da frente da lista
       for (let i = paisagem.sacas.length - sacas; i < paisagem.sacas.length; i += 1) {
         const p = paisagem.sacas[i]!;

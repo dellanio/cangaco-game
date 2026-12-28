@@ -81,7 +81,7 @@ export function criarMundo(cena: Scene, acervo: Acervo): Mundo {
   const contato = criarContato(cena, ambiente, fracao);
   const paisagem = criarPaisagem(gameData.mapa.id, (x, z) => x >= 0 && z >= 0 && x < largura && z < altura && codigos[z * largura + x] === codigoDe('rocha'));
   const portao = paisagem.temPortao ? portaoDoMapa() : null;
-  solo.trilhas(paisagem.trilhas);
+  solo.trilhas(paisagem.trilhas, paisagem.batidos);
   ambiente.uVico.value = paisagem.vico;
   const vegetacao = criarVegetacao(cena, ambiente, acervo, alturas, solo, contato.plantas, codigos, codigoDe, paisagem, portao?.chaves ?? new Set());
   const casas = new FamiliaDePecas(cena, ambiente, [
@@ -91,7 +91,7 @@ export function criarMundo(cena: Scene, acervo: Acervo): Mundo {
   ], 'casas');
   const predios = criarCamadaDePredios(casas, acervo, alturas);
   const estoque = criarEstoque(casas, acervo, alturas);
-  const cenario = criarCenario(casas, acervo, alturas, paisagem, portao);
+  const cenario = criarCenario(casas, acervo, alturas, paisagem, portao, contato.cenario);
   const gente = criarCamadaDeGente(cena, ambiente, acervo, fracao);
   const sinais = criarSinais(cena, ambiente, fracao, predios, gente);
   const planos = criarPlanos(cena, ambiente, fracao);
