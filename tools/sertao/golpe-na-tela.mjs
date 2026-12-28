@@ -44,6 +44,21 @@ function galope() {
   return melhor;
 }
 const queda = acharGolpe((g) => g.tipo === 'acerto' && g.matou);
+/** De quem caiu a pe, o que ficou mais longe de gente em pe quando ja esta no chao: na foto, ninguem o cobre. */
+function corpoAVista() {
+  let melhor = null;
+  for (let i = 40; i < passos.length - 30; i += 1) for (const g of golpes[i]) {
+    if (!g.matou || g.alvo === null || MONTADOS.has(passos[i - 1].unidades.porId[g.alvo]?.tipo)) continue;
+    const depois = passos[i + 26];
+    const longe = depois.unidades.ordem.map((id) => depois.unidades.porId[id]).map((u) => ({ lado: u.lado, d: Math.hypot(u.gx + 0.5 - g.x, u.gy + 0.5 - g.z) }));
+    // o lado local so ve a queda perto de gente dele
+    if (!longe.some((u) => u.lado === 0 && u.d < 4)) continue;
+    const d = Math.min(...longe.map((u) => u.d));
+    if (melhor === null || d > melhor.d) melhor = { d, i: i + 26, x: g.x, z: g.z, tipo: passos[i - 1].unidades.porId[g.alvo].tipo };
+  }
+  return melhor;
+}
+const corpo = corpoAVista();
 const MOMENTOS = {
   tiro: acharGolpe((g) => g.tipo === 'disparo' && g.arma === 'virote'),
   fumaca: null,
@@ -53,6 +68,8 @@ const MOMENTOS = {
   queda: queda === null ? null : { ...queda, i: queda.i + 9 },
 };
 // tres passos depois do disparo a fumaca ja abriu
+// K-ARTE-QUEDA-DO-CORPO: o corpo ja parado no chao, de perto e no zoom de trabalho
+MOMENTOS['caido-80'] = corpo === null ? null : { ...corpo, px: 80 }; MOMENTOS['caido-44'] = corpo;
 if (MOMENTOS.tiro !== null) MOMENTOS.fumaca = { ...MOMENTOS.tiro, i: MOMENTOS.tiro.i + 3 };
 const { falhas, afirmar } = caderno();
 const fotos = []; const rodadas = [];
@@ -68,7 +85,7 @@ try {
       mkdirSync(path.join(pasta, perfil), { recursive: true });
       for (const [nome, m] of Object.entries(MOMENTOS)) {
         await aba.evaluate((e) => { window.__sertao.substituir(e); }, passos[m.i - ANTES]);
-        await olhar(aba, { gx: m.x, gy: m.z, px: PX });
+        await olhar(aba, { gx: m.x, gy: m.z, px: m.px ?? PX });
         await andar(aba, ANTES);
         const p = await aba.evaluate((t) => window.__sertao.palco.telaDaCelula(t), { gx: m.x - 0.5, gy: m.z - 0.5 });
         const clip = { x: Math.max(0, Math.round(p.x - 220)), y: Math.max(0, Math.round(p.y - 170)), width: 440, height: 300 };
@@ -81,7 +98,7 @@ try {
         const esperado = hashDoEstado(passos[m.i]);
         afirmar(par.every((f) => f.hash === esperado), `${perfil}, ${nome}: as duas fotos sao do passo ${m.i}, com o hash da simulacao`);
         afirmar(par[0].sha256 !== par[1].sha256, `${perfil}, ${nome}: a foto com os efeitos difere da foto sem eles`);
-        afirmar(par.every((f) => f.perfil === perfil && f.camera.pxPorCelula === PX), `${perfil}, ${nome}: perfil ${par[0].perfil}, ${par[0].camera.pxPorCelula} pontos por celula`);
+        afirmar(par.every((f) => f.perfil === perfil && f.camera.pxPorCelula === (m.px ?? PX)), `${perfil}, ${nome}: perfil ${par[0].perfil}, ${par[0].camera.pxPorCelula} pontos por celula`);
         fotos.push(...par);
       }
       afirmar(jogo.erros.length === 0, `${perfil}: erros do navegador: ${jogo.erros.slice(0, 3).join(' | ') || 'nenhum'}`);

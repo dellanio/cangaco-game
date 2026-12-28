@@ -3736,3 +3736,5 @@ com upstream em `origin/3d/claude-igreja`; portão de envio ligado neste reposit
   - **Verificado em imagem aberta (perfil alto):** a mesma batalha no mesmo passo, a 44 pontos, com e sem os efeitos (`tools/sertao/golpe-na-tela.mjs`). A primeira versão da estrela, com 36 pontos, escondia o homem; ficou em cerca de 25.
   - **Defeito antigo do jogo, achado por essas fotos e consertado:** ao carregar um save ou trocar de partida, partículas da partida anterior voltavam a aparecer. A limpeza marcava o anel para envio num quadro em que a malha estava apagada, e o Three.js
     não envia malha apagada. O teste reproduz (40 partículas velhas acesas) e passa com o conserto.
+- **K-ARTE-QUEDA-DO-CORPO (quem morre cai, e não deita de braços abertos) — código, teste e imagem (2026-12-28):** a mão direita termina ao lado do corpo e a esquerda sobre o peito. A conta dos ossos dava 0,363 célula do eixo do tronco nos cinco jeitos a pé e
+  passa a ficar abaixo de 0,30. **Verificado em imagem aberta:** a queda passo a passo a 80 pontos, e o corpo parado a 80 e a 44.

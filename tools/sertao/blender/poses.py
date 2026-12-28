@@ -355,10 +355,10 @@ def reagir(t, base):
 
 
 def cair(t, base):
-    """Joelhos cedem, gira e deita de costas. O ultimo quadro e o corpo no chao."""
+    """Joelhos cedem, gira e deita de costas. O ultimo quadro e o corpo no chao: a mao direita ao lado, a esquerda sobre o peito."""
     cede = pose(base, quadril=(.02, .04, -.14), tronco=(-14, 8, 10), cabeca=(-16, 0, 0), maoD=(-.26, .0, .50), maoE=(.25, -.02, .54), peD=(-.10, .03, .055), peE=(.09, -.03, .055))
-    senta = pose(base, cotD=(-.2, 1, .2), cotE=(.2, 1, .2), quadril=(.03, .16, -.30), giro=(-48, 0, 8), tronco=(-16, 0, 6), cabeca=(-10, 0, 0), maoD=(-.32, .02, .60), maoE=(.32, .0, .60), peD=(-.13, -.12, .06), peE=(.12, -.10, .06), bicoD=-30, bicoE=-30, arma=(-1, -.1, -.1))
-    deita = pose(senta, quadril=(.03, .22, -.345), giro=(-86, 0, 10), tronco=(-3, 0, 3), cabeca=(4, 0, 18), maoD=(-.36, .05, .62), maoE=(.33, .08, .52), peD=(-.15, -.18, .05), peE=(.10, -.20, .05), bicoD=-70, bicoE=-62, arma=(-1, .3, .0))
+    senta = pose(base, cotD=(-.2, 1, .2), cotE=(.2, 1, .2), quadril=(.03, .16, -.30), giro=(-48, 0, 8), tronco=(-16, 0, 6), cabeca=(-10, 0, 0), maoD=(-.25, .02, .46), maoE=(.24, -.10, .56), peD=(-.13, -.12, .06), peE=(.12, -.10, .06), bicoD=-30, bicoE=-30, arma=(-1, -.1, -.1))
+    deita = pose(senta, quadril=(.03, .22, -.345), giro=(-86, 0, 10), tronco=(-3, 0, 3), cabeca=(4, 0, 18), cotD=(-1, .5, 0), cotE=(1, .2, -.2), maoD=(-.225, .035, .425), maoE=(.01, -.115, .55), peD=(-.15, -.18, .05), peE=(.10, -.20, .05), bicoD=-70, bicoE=-62, arma=(-.45, .12, -1))
     return chaves(t, [(0, base), (.26, cede, 'solta'), (.56, senta, 'golpe'), (.80, deita, 'golpe'), (1, deita)], laco=False)
 
 
