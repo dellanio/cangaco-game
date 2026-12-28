@@ -1,30 +1,40 @@
-// Um anel so de 4.096 particulas para fumaca, poeira, lasca e fagulha. Cada uma escreve seus numeros ao nascer; o caminho e
+// Um anel so de 4.096 particulas para fumaca, poeira, lasca, fagulha e as marcas do golpe. Cada uma escreve seus numeros ao nascer; o caminho e
 // conta do shader, no tempo de jogo: pausou o jogo, parou a fumaca. Cheio, morre a mais velha do mesmo pedaco: o golpe tem o dele, e
 // nem a fumaca de trinta casas apaga a lasca de quem apanhou.
 import { DynamicDrawUsage, InstancedBufferAttribute, InstancedBufferGeometry, Mesh, PlaneGeometry, ShaderMaterial } from 'three';
 import type { Scene } from 'three';
 import { GLSL_AMBIENTE } from '../materia/ambiente';
 import type { Ambiente } from '../materia/ambiente';
+import { CRESCE, CRESCE_ENTRE, JEITO, MARCA_INTEIRA, PISO_DO_MIUDO } from './receitas';
+
+export { JEITO };
 
 export const TETO_DO_ANEL = 4096;
 /** Os primeiros lugares do anel, so do golpe. */
 export const DO_GOLPE = 1024;
-export const JEITO = { bafo: 0, poeira: 1, lasca: 2, fagulha: 3, chama: 4 } as const;
 
 const VERTICE = /* glsl */`
 ${GLSL_AMBIENTE}
 attribute vec4 iOnde; attribute vec4 iRumo; attribute vec4 iCor; attribute vec4 iForma;
 varying vec2 vQ; varying vec4 vC; varying float vJeito; varying float vK; varying float vSemente;
+const float CRESCE = ${CRESCE.toFixed(3)};
 void main() {
   float idade = uTempo - iOnde.w; float k = idade / iRumo.w;
   vQ = position.xy; vC = iCor; vJeito = iForma.z; vK = k; vSemente = iForma.w;
   if (k < 0.0 || k >= 1.0) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); vMundo = vec3(0.0); return; }
   vec3 p = iOnde.xyz + iRumo.xyz * idade;
   float r = mix(iForma.x, iForma.y, iForma.z < 1.5 ? sqrt(k) : k);
-  if (iForma.z > 3.5) {
+  bool marca = iForma.z > 4.5; bool chama = iForma.z > 3.5 && !marca; bool nuvem = iForma.z < 1.5;
+  // vista de longe, a resposta do golpe cresce: sem isto a lasca tem um ponto e a fumaca do tiro some no chapeu
+  if (iForma.z > 0.5 && !chama) r *= 1.0 + CRESCE * (1.0 - smoothstep(${CRESCE_ENTRE[0].toFixed(1)}, ${CRESCE_ENTRE[1].toFixed(1)}, uPx));
+  if (!nuvem && !chama && !marca) r = max(r, ${PISO_DO_MIUDO.toFixed(2)} / uPx);
+  if (marca) {
+    // a marca abre num estalo e fica no lugar
+    r *= 0.55 + 0.45 * smoothstep(0.0, 0.22, k);
+  } else if (chama) {
     // a lingua de fogo nasce larga e some na ponta, deitada pelo vento
     r = iForma.x * (1.0 - 0.45 * k); p.xz += uVento * idade * 0.22;
-  } else if (iForma.z < 1.5) {
+  } else if (nuvem) {
     // o bafo larga o rumo da chamine e vai com o vento, devagar
     float leve = iForma.z < 0.5 ? 1.0 : 0.35;
     p.xz += uVento * idade * idade * 0.16 * leve;
@@ -36,8 +46,10 @@ void main() {
   }
   vMundo = p;
   vec4 v = viewMatrix * vec4(p, 1.0);
-  float a = iForma.z > 3.5 ? 0.0 : iForma.w * 6.28 + (iForma.z < 1.5 ? idade * 0.35 : idade * 9.0); float c = cos(a); float s = sin(a);
-  v.xy += mat2(c, s, -s, c) * position.xy * r * (iForma.z > 3.5 ? vec2(0.80, 1.15) : iForma.z > 1.5 ? vec2(1.0, 0.45) : vec2(1.0));
+  // a marca vira com o golpe (iForma.w e o giro dela) e fica por cima do corpo
+  float a = chama ? 0.0 : iForma.w * 6.28318 + (marca ? 0.0 : nuvem ? idade * 0.35 : idade * 9.0); float c = cos(a); float s = sin(a);
+  v.xy += mat2(c, s, -s, c) * position.xy * r * (chama ? vec2(0.80, 1.15) : nuvem || marca ? vec2(1.0) : vec2(1.0, 0.45));
+  if (marca) v.z += 0.9;
   gl_Position = projectionMatrix * v;
 }`;
 const FRAGMENTO = /* glsl */`
@@ -46,7 +58,25 @@ varying vec2 vQ; varying vec4 vC; varying float vJeito; varying float vK; varyin
 void main() {
   float d = length(vQ); float a;
   vec3 cor = vC.rgb;
-  if (vJeito > 3.5) {
+  if (vJeito > 4.5) {
+    // o talho da xilogravura: miolo claro, beira escura
+    if (d > 1.0) discard;
+    float ang = atan(vQ.y, vQ.x); float beira; float miolo;
+    if (vJeito < 5.5) {
+      // a estrela da pancada: pontas compridas e curtas
+      float ponta = pow(abs(cos(ang * 3.5)), 2.2); float curta = pow(abs(sin(ang * 3.5)), 3.0);
+      float alcance = 0.34 + 0.62 * ponta + 0.24 * curta;
+      beira = 1.0 - smoothstep(alcance - 0.05, alcance, d);
+      miolo = 1.0 - smoothstep(alcance * 0.70 - 0.05, alcance * 0.70, d);
+    } else {
+      // o risco do erro: uma foice fina, aberta para onde a arma foi
+      float abre = 1.0 - smoothstep(0.75, 1.25, abs(ang)); float grosso = 0.23 * abre;
+      beira = (1.0 - smoothstep(grosso - 0.05, grosso, abs(d - 0.74))) * step(0.01, abre);
+      miolo = (1.0 - smoothstep(grosso * 0.5 - 0.04, grosso * 0.5, abs(d - 0.74))) * step(0.01, abre);
+    }
+    a = beira * (1.0 - smoothstep(${MARCA_INTEIRA.toFixed(2)}, 1.0, vK));
+    cor = mix(vec3(0.045, 0.024, 0.016), vC.rgb, miolo);
+  } else if (vJeito > 3.5) {
     // a gota de fogo: gorda embaixo, em ponta em cima, comida pelo ruido que sobe
     float alto = vQ.y * 0.5 + 0.5;
     float come = texture2D(uRuido, vec2(vQ.x * 0.16 + vSemente * 5.0, vQ.y * 0.12 - uTempo * 0.42 + vSemente)).r - 0.5;
@@ -107,7 +137,7 @@ export class Particulas {
   }
   /** 0..1, da casa: enfeite nao mexe no sorteio da simulacao. */
   acaso(): number { this.sorte = Math.imul(this.sorte ^ (this.sorte >>> 15), 0x2c1b3c6d) + 0x6d2b79f5 | 0; return ((this.sorte ^ (this.sorte >>> 13)) >>> 0) / 4294967296; }
-  nascer(agora: number, jeito: number, x: number, y: number, z: number, vx: number, vy: number, vz: number, vida: number, r0: number, r1: number, r: number, g: number, b: number, forca: number): void {
+  nascer(agora: number, jeito: number, x: number, y: number, z: number, vx: number, vy: number, vz: number, vida: number, r0: number, r1: number, r: number, g: number, b: number, forca: number, giro: number | null = null): void {
     const c = this.pedacos[this.golpe ? 0 : 1]!;
     const n = c.proxima; const i = n * 4;
     c.proxima = n + 1 < c.x1 ? n + 1 : c.x0;
@@ -115,13 +145,15 @@ export class Particulas {
     onde[i] = x; onde[i + 1] = y; onde[i + 2] = z; onde[i + 3] = agora;
     rumo[i] = vx; rumo[i + 1] = vy; rumo[i + 2] = vz; rumo[i + 3] = vida;
     cor[i] = r; cor[i + 1] = g; cor[i + 2] = b; cor[i + 3] = forca;
-    forma[i] = r0; forma[i + 1] = r1; forma[i + 2] = jeito; forma[i + 3] = this.acaso();
+    forma[i] = r0; forma[i + 1] = r1; forma[i + 2] = jeito; forma[i + 3] = giro ?? this.acaso();
     c.de = Math.min(c.de, n); c.ate = Math.max(c.ate, n + 1);
     this.morreEm = Math.max(this.morreEm, agora + vida);
     this.nascidas += 1;
   }
   enviar(agora: number): void {
     this.malha.visible = agora < this.morreEm;
+    // malha apagada nao vai para a placa: a faixa espera marcada, senao a limpeza da troca de partida se perde e o golpe velho volta
+    if (!this.malha.visible) return;
     if (this.pedacos.every((c) => c.ate <= c.de)) return;
     for (const at of this.atributos) {
       at.clearUpdateRanges();

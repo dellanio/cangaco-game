@@ -1,5 +1,6 @@
 // Com o anel de particulas cheio, o golpe continua a vista; e quem pede menos movimento perde so o que nao informa.
 import { Scene } from 'three';
+import type { InstancedBufferAttribute, Mesh } from 'three';
 import { describe, expect, it } from 'vitest';
 import type { Gaveta } from '../../src/arquivo-da-partida';
 import { step } from '../../src/sim/tick';
@@ -26,6 +27,22 @@ describe('K-ARTE-EFEITOS-NO-LIMITE', () => {
     expect(p.vivas(12).enfeite).toBe(0);
     p.limpar();
     expect(p.vivas(4)).toEqual({ golpe: 0, enfeite: 0 });
+  });
+
+  it('partida trocada: a particula da anterior sai da placa mesmo com a camada apagada no quadro da limpeza', () => {
+    const { mundo } = abrirTela(0, 30, 30);
+    const cena = new Scene();
+    const p = new Particulas(cena, mundo.ambiente);
+    const malha = cena.children[0] as Mesh;
+    // o que o desenhista faz: so manda a faixa marcada, e so quando a malha aparece
+    const naPlaca = new Float32Array(TETO_DO_ANEL * 4); const nascidaEm = malha.geometry.getAttribute('iOnde') as InstancedBufferAttribute;
+    const quadro = (agora: number): void => { p.enviar(agora); if (!malha.visible) return; for (const f of nascidaEm.updateRanges) naPlaca.set((nascidaEm.array as Float32Array).subarray(f.start, f.start + f.count), f.start); };
+    p.golpe = true; nascer(p, 40, JEITO.estrela, 1.4, 0.3); p.golpe = false; quadro(1.4);
+    p.limpar(); quadro(0);
+    p.golpe = true; nascer(p, 1, JEITO.estrela, 1.4, 0.3); quadro(1.4);
+    let acesas = 0;
+    for (let i = 0; i < TETO_DO_ANEL; i += 1) if (Math.abs(naPlaca[i * 4 + 3]! - 1.4) < 0.01) acesas += 1;
+    expect(acesas).toBe(1);
   });
 
   it('menos movimento: o sistema decide ate o jogador escolher, e a escolha fica guardada', () => {

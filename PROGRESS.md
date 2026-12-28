@@ -3727,3 +3727,12 @@ com upstream em `origin/3d/claude-igreja`; portão de envio ligado neste reposit
   - A 3× (cinco de 15 s): a RTX segura 60 FPS em todas as cenas, sem fila de passos.
   - **Amostra ruim, sem causa provada:** a 3×, com 600 em combate na Radeon, a quarta corrida caiu a 10,3 FPS, com 333 de 495 passos feitos. As outras quatro ficaram entre 48,5 e 68,4, com os passos em dia. É hipótese que tenha sido a máquina, que tinha
     outros programas em uso (21 a 52% de CPU antes da matriz). O cenário não tem meta, e a amostra fica no registro.
+- **K-ARTE-REGUA-FINAL, primeira avaliação: reprovada (2026-12-27).** Quem avaliou não viu as minhas notas nem este diário. Deu 1,9 nos dois perfis (mínimo 2,3), com 1 em movimento e efeitos. A minha nota, guardada antes, era 2,3. Vale a de quem avaliou.
+  - A corrida de 60 minutos que estava em curso foi parada por mim: o desenho ia mudar e ela nasceria velha.
+  - As correções são cinco itens novos no `BUILD_PLAN.md`, com o aceite commitado antes do código (`55881d3f`).
+- **K-ARTE-GOLPE-QUE-SE-LE (tiro, pancada, erro, investida e queda legíveis no zoom de trabalho), código e teste (2026-12-28):**
+  - O tamanho de cada resposta mora em `efeitos/receitas.ts`; o shader e o teste leem as mesmas constantes. Pancada é uma estrela amarela no corpo, erro é um arco claro ao lado, morte é uma estrela vermelha com poeira na queda, tiro tem clarão e
+    fumaça, e o cavalo a galope levanta poeira também no perfil leve.
+  - **Verificado em imagem aberta (perfil alto):** a mesma batalha no mesmo passo, a 44 pontos, com e sem os efeitos (`tools/sertao/golpe-na-tela.mjs`). A primeira versão da estrela, com 36 pontos, escondia o homem; ficou em cerca de 25.
+  - **Defeito antigo do jogo, achado por essas fotos e consertado:** ao carregar um save ou trocar de partida, partículas da partida anterior voltavam a aparecer. A limpeza marcava o anel para envio num quadro em que a malha estava apagada, e o Three.js
+    não envia malha apagada. O teste reproduz (40 partículas velhas acesas) e passa com o conserto.
