@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "scripts": {
     "dev": "node tools/dev.js",
-    "build": "vite build --base=./ --manifest && node tools/conferir-dist.js",
+    "build": "vite build --base=./ --manifest && node tools/conferir-dist.js && node tools/sertao/build-atual.mjs dist",
     "build:servidor": "vite build --base=/ --manifest && node tools/conferir-dist.js",
     "preview": "vite preview",
     "publicar": "node tools/publicar.js",
@@ -27,8 +27,8 @@
     "verify:rapido": "node tools/trava-de-testes.js node scripts/verify-rapido.js",
     "verify": "node tools/trava-de-testes.js node scripts/verify.js",
     "hooks:instalar": "git config core.hooksPath .githooks",
-    "build:three": "vite build -c vite.three.config.mts --base=./",
-    "build:sertao": "vite build -c vite.sertao.config.mts --base=./ && node tools/sertao/conferir-build.mjs",
+    "build:three": "vite build -c vite.three.config.mts --base=./ && node tools/sertao/build-atual.mjs dist-three",
+    "build:sertao": "vite build -c vite.sertao.config.mts --base=./ && node tools/sertao/conferir-build.mjs && node tools/sertao/build-atual.mjs dist-sertao",
     "assets:three": "node tools/MIG-asset-budget.cjs"
   },
   "devDependencies": {

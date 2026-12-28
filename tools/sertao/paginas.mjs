@@ -9,6 +9,7 @@ import { createRequire } from 'node:module';
 import path from 'node:path';
 import { chromium } from 'playwright';
 import { argumentosDaConexao } from '../_conexao-local.js';
+import { exigirBuildAtual } from './build-atual.mjs';
 import { caderno, doCommit, opcoes } from './foto.mjs';
 import { violacoesDasRequisicoes } from './isolamento.mjs';
 import { lerPlaca, NUVEM, RAIZ } from './navegador.mjs';
@@ -22,7 +23,7 @@ const BUILDS = ['dist', 'dist-three', 'dist-sertao'];
 const TIPOS = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.mp3': 'audio/mpeg', '.glb': 'model/gltf-binary', '.woff2': 'font/woff2' };
 const { falhas, afirmar } = caderno();
 const { roteiro } = createRequire(import.meta.url)('../shots/K-TELA-SERTAO-PAGINA.js');
-for (const [b, pagina] of [['dist', 'index.html'], ['dist-three', 'three.html'], ['dist-sertao', 'sertao.html']]) if (!existsSync(path.join(RAIZ, b, pagina))) throw new Error(`paginas: falta ${b}/${pagina}; rode o build antes`);
+for (const b of so === 'hud' ? ['dist-sertao'] : BUILDS) exigirBuildAtual(b);
 
 /** Cada pagina do build dela; o arquivo com hash no nome so existe em um. */
 const servidor = createServer((pedido, resposta) => {

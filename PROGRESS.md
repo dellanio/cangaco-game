@@ -3716,3 +3716,9 @@ com upstream em `origin/3d/claude-igreja`; portão de envio ligado neste reposit
   - **Defeito vizinho, consertado:** quatro roteiros `K-*` passavam o prazo no lugar do argumento da função, e os 60 s escritos valiam 30.
   - **Verificado:** depois do conserto, `K-TELA-SERTAO-PAGINA` saiu com código 0 três vezes seguidas (21:01, 21:06 e 21:12 de 27/12); antes, uma em oito. O teste novo tem 8 casos e falhava em 4 deles antes do código.
   - **Preço, aceito:** `tools/sertao/navegador.mjs` é entrada de quase todas as provas de tela; elas já estavam para refazer por causa da fonte. O ajuste novo entrou nas entradas de 32 casos.
+- **K-ENTREGA-PROVA-NO-BUILD-ATUAL (a prova de tela só roda no build do código que está na árvore) — concluído.** Correção de um registro meu: a prova das cadeias das 19:39 de 27/12 foi dada como válida para o conserto da fonte, e rodou no `dist-sertao`
+  das 18:32, de antes dele.
+  - **Verificado:** o CSS daquele build ainda importava a fonte do Google. O placar comparava o código-fonte e não o build; `b5-cadeias-no-build` já estava velha por outro motivo e é refeita.
+  - **Conserto:** cada build guarda em `test-output/build-<pasta>.json` o hash das fontes e o da página; `navegador.mjs` e `paginas.mjs` recusam build sem registro, de outras fontes ou trocado. Visto recusar o build velho de verdade e aceitar o novo.
+  - `paginas.mjs --so hud` passou a pedir só o build que usa; antes exigia os três.
+  - **Limite:** o registro mora fora do git. Em máquina nova, ou com `test-output/` apagado, o build tem de ser refeito, e a mensagem diz qual.
