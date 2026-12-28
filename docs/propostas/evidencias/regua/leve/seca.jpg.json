@@ -1,0 +1,28 @@
+{
+  "camera": {
+    "pxPorCelula": 44,
+    "centro": [
+      33.5,
+      33.5
+    ]
+  },
+  "lado": 0,
+  "semente": 20260920,
+  "tick": 5068,
+  "hash": "809f3c53769ee0ff",
+  "clima": "seca",
+  "resolucao": [
+    1920,
+    1080
+  ],
+  "perfil": "leve",
+  "placa": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "semModelo": [],
+  "leitura": "cor",
+  "cena": "seca",
+  "gesto": {
+    "dica": false
+  },
+  "chuva": 0,
+  "sha256": "d3d410c400a0b52e31079e9bee9c00bbdd2b96dc4b7f24ea598e1bcfa53e9d13"
+}

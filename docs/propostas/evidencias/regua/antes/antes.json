@@ -1,0 +1,53 @@
+{
+  "commit": "3e0e4b6155ac699adeb8584783b9e1ba28aef206",
+  "arvoreLimpa": true,
+  "fotos": [
+    {
+      "cena": "vila",
+      "arquivo": "vila-rtx.jpg",
+      "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "chamadas": 656,
+      "triangulos": 2179270,
+      "tick": 29070,
+      "sha256": "05c4d4122edacafbae87f8f9c960031e96d2ea934e4721eb4dc5b408ee258600"
+    },
+    {
+      "cena": "batalha",
+      "arquivo": "batalha-rtx.jpg",
+      "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "chamadas": 1170,
+      "triangulos": 1168160,
+      "tick": 108,
+      "sha256": "aa4e6106cf306c7db908324d34bea18e04903972684341b7066358eba2f81f79"
+    },
+    {
+      "cena": "vila",
+      "arquivo": "vila-radeon.jpg",
+      "placa": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "chamadas": 720,
+      "triangulos": 3344009,
+      "tick": 29066,
+      "sha256": "4c6ca95e97127355776732e35b246c800f8c0f0ca87c606d01c176062292123b"
+    },
+    {
+      "cena": "batalha",
+      "arquivo": "batalha-radeon.jpg",
+      "placa": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "chamadas": 1162,
+      "triangulos": 1170176,
+      "tick": 108,
+      "sha256": "a476fa1957714325c62875309f210560c13ba83e9642627831960e32a9cf6cb5"
+    }
+  ],
+  "faltou": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found) (http://localhost:5444/textures/rock/granite-albedo.webp)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found) (http://localhost:5444/textures/rock/granite-normal-opengl.webp)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found) (http://localhost:5444/textures/rock/granite-roughness.webp)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found) (http://localhost:5444/textures/wood/weathered_planks_diff_1k.jpg)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found) (http://localhost:5444/textures/wood/weathered_planks_nor_gl_1k.jpg)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found) (http://localhost:5444/textures/wood/weathered_planks_rough_1k.jpg)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found) (http://localhost:5444/textures/wood/bark_brown_02_diff_1k.jpg)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found) (http://localhost:5444/textures/wood/bark_brown_02_nor_gl_1k.jpg)",
+    "Failed to load resource: the server responded with a status of 404 (Not Found) (http://localhost:5444/textures/wood/bark_brown_02_rough_1k.jpg)"
+  ]
+}

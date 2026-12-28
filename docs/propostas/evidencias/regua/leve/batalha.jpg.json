@@ -1,0 +1,31 @@
+{
+  "camera": {
+    "pxPorCelula": 44,
+    "centro": [
+      41.833333333333336,
+      50.541666666666664
+    ]
+  },
+  "lado": 0,
+  "semente": 1,
+  "tick": 113,
+  "hash": "180bc04acb68479a",
+  "clima": "chuva",
+  "resolucao": [
+    1920,
+    1080
+  ],
+  "perfil": "leve",
+  "placa": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "semModelo": [],
+  "leitura": "cor",
+  "cena": "batalha",
+  "gesto": {
+    "naMao": 60,
+    "comandos": [
+      "AttackUnit"
+    ]
+  },
+  "chuva": 0,
+  "sha256": "3654a8b30db89fa0d45f82de693a5c21006c2266ada8afb1b85bdf1b5ec4ff06"
+}

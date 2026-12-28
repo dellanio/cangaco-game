@@ -1,0 +1,32 @@
+{
+  "camera": {
+    "pxPorCelula": 60,
+    "centro": [
+      42.5,
+      34.5
+    ]
+  },
+  "lado": 0,
+  "semente": 20260920,
+  "tick": 280,
+  "hash": "f6495a1159a4c128",
+  "clima": "chuva",
+  "resolucao": [
+    1920,
+    1080
+  ],
+  "perfil": "leve",
+  "placa": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "semModelo": [],
+  "leitura": "cor",
+  "cena": "obra",
+  "gesto": {
+    "ferramenta": "bakery",
+    "celula": {
+      "gx": 44,
+      "gy": 37
+    }
+  },
+  "chuva": 0,
+  "sha256": "dfdafd61959e47aa8d5c5f3354d34e969c23d5ccc619d220f30dc01fc038f396"
+}

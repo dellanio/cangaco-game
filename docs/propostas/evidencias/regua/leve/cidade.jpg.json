@@ -1,0 +1,28 @@
+{
+  "camera": {
+    "pxPorCelula": 22,
+    "centro": [
+      78.5,
+      70.5
+    ]
+  },
+  "lado": 0,
+  "semente": 101009,
+  "tick": 66,
+  "hash": "553acb2491aaba52",
+  "clima": "chuva",
+  "resolucao": [
+    1920,
+    1080
+  ],
+  "perfil": "leve",
+  "placa": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "semModelo": [],
+  "leitura": "cor",
+  "cena": "cidade",
+  "gesto": {
+    "dica": false
+  },
+  "chuva": 0,
+  "sha256": "592b4ee699bff12a34dd4f49b6479ef051037f6e22b2074cb29df1713098881d"
+}

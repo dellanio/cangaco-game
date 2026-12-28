@@ -1,0 +1,934 @@
+{
+  "commit": "1b107faf912602f0137e87c73d23a253fde39f47",
+  "arvoreLimpa": true,
+  "navegador": "153.0.8010.12",
+  "placa": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "perfil": "leve",
+  "cenas": [
+    {
+      "cena": "vila",
+      "foto": {
+        "arquivo": "vila.jpg",
+        "camera": {
+          "pxPorCelula": 44,
+          "centro": [
+            33.5,
+            34.5
+          ]
+        },
+        "lado": 0,
+        "semente": 20260920,
+        "tick": 29081,
+        "hash": "09cddfb99c15de5a",
+        "clima": "seca",
+        "resolucao": [
+          1920,
+          1080
+        ],
+        "perfil": "leve",
+        "placa": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "semModelo": [],
+        "leitura": "cor",
+        "cena": "vila",
+        "gesto": {
+          "painel": "p475"
+        },
+        "chuva": 0,
+        "sha256": "cafd0bf0ff6e2e26640eb54be315d3b0550a125d82557cb9a4c89b3f8f57b7e2"
+      },
+      "gesto": {
+        "painel": "p475"
+      },
+      "chuva": 0,
+      "custo": {
+        "fps": 65.5,
+        "quadroMs": {
+          "p50": 12.2,
+          "p95": 24.3,
+          "p99": 30.3,
+          "pior": 60.5,
+          "amostras": 262
+        },
+        "cpuMs": {
+          "p50": 12.5,
+          "p95": 20,
+          "p99": 26.3,
+          "pior": 62.2,
+          "amostras": 263
+        },
+        "gpuMs": {
+          "p50": 8.57,
+          "p95": 11.17,
+          "p99": 15.28,
+          "pior": 16.65,
+          "amostras": 262
+        },
+        "chamadas": 16,
+        "triangulos": 168276,
+        "texturaMiB": 63.6
+      },
+      "semEnfeites": {
+        "foto": {
+          "arquivo": "vila-sem-enfeites.jpg",
+          "camera": {
+            "pxPorCelula": 44,
+            "centro": [
+              33.5,
+              34.5
+            ]
+          },
+          "lado": 0,
+          "semente": 20260920,
+          "tick": 29081,
+          "hash": "09cddfb99c15de5a",
+          "clima": "seca",
+          "resolucao": [
+            1920,
+            1080
+          ],
+          "perfil": "leve",
+          "placa": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "semModelo": [],
+          "leitura": "cor",
+          "cena": "vila-sem-enfeites",
+          "sha256": "bfcb4e06931a95c79f251f9c8e3fc1f82f2f335b27816d0fea8498af63379eb2"
+        },
+        "informa": {
+          "com": {
+            "gente": 16,
+            "predios": 28,
+            "destinos": 0,
+            "ameacas": 0,
+            "alvos": 0
+          },
+          "sem": {
+            "gente": 16,
+            "predios": 28,
+            "destinos": 0,
+            "ameacas": 0,
+            "alvos": 0
+          }
+        },
+        "custo": {
+          "fps": 75.3,
+          "quadroMs": {
+            "p50": 12.1,
+            "p95": 18.2,
+            "p99": 24.1,
+            "pior": 24.3,
+            "amostras": 301
+          },
+          "cpuMs": {
+            "p50": 11.1,
+            "p95": 17.4,
+            "p99": 19.4,
+            "pior": 20.7,
+            "amostras": 302
+          },
+          "gpuMs": {
+            "p50": 7.67,
+            "p95": 8.78,
+            "p99": 9.4,
+            "pior": 10.57,
+            "amostras": 302
+          },
+          "chamadas": 16,
+          "triangulos": 163897
+        }
+      },
+      "filme": "vila.webm"
+    },
+    {
+      "cena": "cadeia-do-pao",
+      "foto": {
+        "arquivo": "cadeia-do-pao.jpg",
+        "camera": {
+          "pxPorCelula": 80,
+          "centro": [
+            35.5,
+            32.5
+          ]
+        },
+        "lado": 0,
+        "semente": 20260920,
+        "tick": 186,
+        "hash": "a6ce40ea977f3650",
+        "clima": "chuva",
+        "resolucao": [
+          1920,
+          1080
+        ],
+        "perfil": "leve",
+        "placa": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "semModelo": [],
+        "leitura": "cor",
+        "cena": "cadeia-do-pao",
+        "gesto": {
+          "dica": true
+        },
+        "chuva": 0,
+        "sha256": "a491b1f1cf94a6302f945d0ff4e2dc93e09dff64676be4597aaeef1bccb70bd7"
+      },
+      "gesto": {
+        "dica": true
+      },
+      "chuva": 0,
+      "custo": {
+        "fps": 57.5,
+        "quadroMs": {
+          "p50": 18.1,
+          "p95": 36.5,
+          "p99": 48.5,
+          "pior": 48.5,
+          "amostras": 228
+        },
+        "cpuMs": {
+          "p50": 14.3,
+          "p95": 31.8,
+          "p99": 44.4,
+          "pior": 45.9,
+          "amostras": 229
+        },
+        "gpuMs": {
+          "p50": 13.28,
+          "p95": 15.85,
+          "p99": 17.13,
+          "pior": 18.61,
+          "amostras": 229
+        },
+        "chamadas": 14,
+        "triangulos": 131990,
+        "texturaMiB": 63.6
+      }
+    },
+    {
+      "cena": "obra",
+      "foto": {
+        "arquivo": "obra.jpg",
+        "camera": {
+          "pxPorCelula": 60,
+          "centro": [
+            42.5,
+            34.5
+          ]
+        },
+        "lado": 0,
+        "semente": 20260920,
+        "tick": 280,
+        "hash": "f6495a1159a4c128",
+        "clima": "chuva",
+        "resolucao": [
+          1920,
+          1080
+        ],
+        "perfil": "leve",
+        "placa": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "semModelo": [],
+        "leitura": "cor",
+        "cena": "obra",
+        "gesto": {
+          "ferramenta": "bakery",
+          "celula": {
+            "gx": 44,
+            "gy": 37
+          }
+        },
+        "chuva": 0,
+        "sha256": "dfdafd61959e47aa8d5c5f3354d34e969c23d5ccc619d220f30dc01fc038f396"
+      },
+      "gesto": {
+        "ferramenta": "bakery",
+        "celula": {
+          "gx": 44,
+          "gy": 37
+        }
+      },
+      "chuva": 0,
+      "custo": {
+        "fps": 39.2,
+        "quadroMs": {
+          "p50": 24.2,
+          "p95": 37,
+          "p99": 54.7,
+          "pior": 66.5,
+          "amostras": 156
+        },
+        "cpuMs": {
+          "p50": 20.8,
+          "p95": 35.4,
+          "p99": 41.2,
+          "pior": 50.5,
+          "amostras": 157
+        },
+        "gpuMs": {
+          "p50": 14.35,
+          "p95": 24.23,
+          "p99": 29.14,
+          "pior": 37.7,
+          "amostras": 157
+        },
+        "chamadas": 17,
+        "triangulos": 105117,
+        "texturaMiB": 63.6
+      }
+    },
+    {
+      "cena": "batalha",
+      "foto": {
+        "arquivo": "batalha.jpg",
+        "camera": {
+          "pxPorCelula": 44,
+          "centro": [
+            41.833333333333336,
+            50.541666666666664
+          ]
+        },
+        "lado": 0,
+        "semente": 1,
+        "tick": 113,
+        "hash": "180bc04acb68479a",
+        "clima": "chuva",
+        "resolucao": [
+          1920,
+          1080
+        ],
+        "perfil": "leve",
+        "placa": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "semModelo": [],
+        "leitura": "cor",
+        "cena": "batalha",
+        "gesto": {
+          "naMao": 60,
+          "comandos": [
+            "AttackUnit"
+          ]
+        },
+        "chuva": 0,
+        "sha256": "3654a8b30db89fa0d45f82de693a5c21006c2266ada8afb1b85bdf1b5ec4ff06"
+      },
+      "gesto": {
+        "naMao": 60,
+        "comandos": [
+          "AttackUnit"
+        ]
+      },
+      "chuva": 0,
+      "custo": {
+        "fps": 58.2,
+        "quadroMs": {
+          "p50": 18.1,
+          "p95": 36.3,
+          "p99": 42.4,
+          "pior": 42.5,
+          "amostras": 232
+        },
+        "cpuMs": {
+          "p50": 14.5,
+          "p95": 26.6,
+          "p99": 30.2,
+          "pior": 39.1,
+          "amostras": 233
+        },
+        "gpuMs": {
+          "p50": 12.86,
+          "p95": 15.28,
+          "p99": 17.05,
+          "pior": 17.53,
+          "amostras": 233
+        },
+        "chamadas": 16,
+        "triangulos": 372769,
+        "texturaMiB": 63.6
+      },
+      "semEnfeites": {
+        "foto": {
+          "arquivo": "batalha-sem-enfeites.jpg",
+          "camera": {
+            "pxPorCelula": 44,
+            "centro": [
+              41.833333333333336,
+              50.541666666666664
+            ]
+          },
+          "lado": 0,
+          "semente": 1,
+          "tick": 113,
+          "hash": "180bc04acb68479a",
+          "clima": "chuva",
+          "resolucao": [
+            1920,
+            1080
+          ],
+          "perfil": "leve",
+          "placa": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "semModelo": [],
+          "leitura": "cor",
+          "cena": "batalha-sem-enfeites",
+          "sha256": "3c9069dd57422235731872ea7021568e2bcc30410a5c9683764950bd69a4429b"
+        },
+        "informa": {
+          "com": {
+            "gente": 104,
+            "predios": 2,
+            "destinos": 0,
+            "ameacas": 13,
+            "alvos": 1
+          },
+          "sem": {
+            "gente": 104,
+            "predios": 2,
+            "destinos": 0,
+            "ameacas": 13,
+            "alvos": 1
+          }
+        },
+        "custo": {
+          "fps": 61.5,
+          "quadroMs": {
+            "p50": 18.1,
+            "p95": 30.4,
+            "p99": 42.4,
+            "pior": 42.6,
+            "amostras": 245
+          },
+          "cpuMs": {
+            "p50": 14,
+            "p95": 23.9,
+            "p99": 31.2,
+            "pior": 37.3,
+            "amostras": 246
+          },
+          "gpuMs": {
+            "p50": 12.54,
+            "p95": 13.41,
+            "p99": 14.04,
+            "pior": 14.46,
+            "amostras": 245
+          },
+          "chamadas": 15,
+          "triangulos": 363155
+        }
+      },
+      "filme": "batalha.webm"
+    },
+    {
+      "cena": "batalha-perto",
+      "foto": {
+        "arquivo": "batalha-perto.jpg",
+        "camera": {
+          "pxPorCelula": 80,
+          "centro": [
+            41.833333333333336,
+            50.541666666666664
+          ]
+        },
+        "lado": 0,
+        "semente": 1,
+        "tick": 112,
+        "hash": "5ee858c949a9e273",
+        "clima": "chuva",
+        "resolucao": [
+          1920,
+          1080
+        ],
+        "perfil": "leve",
+        "placa": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "semModelo": [],
+        "leitura": "cor",
+        "cena": "batalha-perto",
+        "gesto": {
+          "naMao": 60,
+          "comandos": [
+            "AttackUnit"
+          ]
+        },
+        "chuva": 0,
+        "sha256": "46441e2c107265d2761e0e00fce9e3512ae6b7eed12cad267716a4797987ed64"
+      },
+      "gesto": {
+        "naMao": 60,
+        "comandos": [
+          "AttackUnit"
+        ]
+      },
+      "chuva": 0,
+      "custo": {
+        "fps": 62.2,
+        "quadroMs": {
+          "p50": 12.3,
+          "p95": 30.3,
+          "p99": 48.5,
+          "pior": 60.5,
+          "amostras": 249
+        },
+        "cpuMs": {
+          "p50": 1.5,
+          "p95": 18.2,
+          "p99": 30,
+          "pior": 44.3,
+          "amostras": 250
+        },
+        "gpuMs": {
+          "p50": 10.6,
+          "p95": 15.65,
+          "p99": 18.98,
+          "pior": 26.2,
+          "amostras": 250
+        },
+        "chamadas": 15,
+        "triangulos": 347425,
+        "texturaMiB": 63.6
+      }
+    },
+    {
+      "cena": "batalha-longe",
+      "foto": {
+        "arquivo": "batalha-longe.jpg",
+        "camera": {
+          "pxPorCelula": 22,
+          "centro": [
+            41.833333333333336,
+            50.541666666666664
+          ]
+        },
+        "lado": 0,
+        "semente": 1,
+        "tick": 114,
+        "hash": "aeeedde9afc717cd",
+        "clima": "chuva",
+        "resolucao": [
+          1920,
+          1080
+        ],
+        "perfil": "leve",
+        "placa": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "semModelo": [],
+        "leitura": "cor",
+        "cena": "batalha-longe",
+        "gesto": {
+          "naMao": 60,
+          "comandos": [
+            "AttackUnit"
+          ]
+        },
+        "chuva": 0,
+        "sha256": "15d07367e07af75302bde2aff63210f618f2e850930afcf2df96026651d82f63"
+      },
+      "gesto": {
+        "naMao": 60,
+        "comandos": [
+          "AttackUnit"
+        ]
+      },
+      "chuva": 0,
+      "custo": {
+        "fps": 59.3,
+        "quadroMs": {
+          "p50": 12.2,
+          "p95": 36.4,
+          "p99": 42.5,
+          "pior": 42.5,
+          "amostras": 237
+        },
+        "cpuMs": {
+          "p50": 14.4,
+          "p95": 30.9,
+          "p99": 40,
+          "pior": 42.6,
+          "amostras": 238
+        },
+        "gpuMs": {
+          "p50": 13.26,
+          "p95": 14.05,
+          "p99": 14.43,
+          "pior": 14.46,
+          "amostras": 238
+        },
+        "chamadas": 15,
+        "triangulos": 292038,
+        "texturaMiB": 63.6
+      }
+    },
+    {
+      "cena": "forte",
+      "foto": {
+        "arquivo": "forte.jpg",
+        "camera": {
+          "pxPorCelula": 44,
+          "centro": [
+            104.5,
+            52.5
+          ]
+        },
+        "lado": 0,
+        "semente": 101010,
+        "tick": 65,
+        "hash": "0ef44dd1ce824ec4",
+        "clima": "chuva",
+        "resolucao": [
+          1920,
+          1080
+        ],
+        "perfil": "leve",
+        "placa": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "semModelo": [],
+        "leitura": "cor",
+        "cena": "forte",
+        "gesto": {
+          "dica": false
+        },
+        "chuva": 0,
+        "sha256": "e4516c8d734ebcb7d1b5560be6ba2080acf7807abe59d6f9fcb663c5817dfa22"
+      },
+      "gesto": {
+        "dica": false
+      },
+      "chuva": 0,
+      "custo": {
+        "fps": 67.6,
+        "quadroMs": {
+          "p50": 12.1,
+          "p95": 36.3,
+          "p99": 42.4,
+          "pior": 42.4,
+          "amostras": 269
+        },
+        "cpuMs": {
+          "p50": 12.7,
+          "p95": 27.5,
+          "p99": 37.6,
+          "pior": 39.9,
+          "amostras": 270
+        },
+        "gpuMs": {
+          "p50": 11.74,
+          "p95": 12.43,
+          "p99": 13.03,
+          "pior": 13.5,
+          "amostras": 271
+        },
+        "chamadas": 11,
+        "triangulos": 76729,
+        "texturaMiB": 63.6
+      }
+    },
+    {
+      "cena": "feira",
+      "foto": {
+        "arquivo": "feira.jpg",
+        "camera": {
+          "pxPorCelula": 60,
+          "centro": [
+            64.5,
+            63.5
+          ]
+        },
+        "lado": 0,
+        "semente": 101005,
+        "tick": 68,
+        "hash": "292182f0e6d10b04",
+        "clima": "chuva",
+        "resolucao": [
+          1920,
+          1080
+        ],
+        "perfil": "leve",
+        "placa": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "semModelo": [],
+        "leitura": "cor",
+        "cena": "feira",
+        "gesto": {
+          "dica": false
+        },
+        "chuva": 0,
+        "sha256": "a8f80346bc108a4402480b6707d7839a645e54f6192ff7de1f4a95568c9810d4"
+      },
+      "gesto": {
+        "dica": false
+      },
+      "chuva": 0,
+      "custo": {
+        "fps": 63.5,
+        "quadroMs": {
+          "p50": 18,
+          "p95": 30.4,
+          "p99": 42.5,
+          "pior": 48.5,
+          "amostras": 254
+        },
+        "cpuMs": {
+          "p50": 13.7,
+          "p95": 26.7,
+          "p99": 34.2,
+          "pior": 41.2,
+          "amostras": 255
+        },
+        "gpuMs": {
+          "p50": 12.4,
+          "p95": 14.53,
+          "p99": 15.05,
+          "pior": 15.38,
+          "amostras": 254
+        },
+        "chamadas": 10,
+        "triangulos": 86047,
+        "texturaMiB": 63.6
+      }
+    },
+    {
+      "cena": "cidade",
+      "foto": {
+        "arquivo": "cidade.jpg",
+        "camera": {
+          "pxPorCelula": 22,
+          "centro": [
+            78.5,
+            70.5
+          ]
+        },
+        "lado": 0,
+        "semente": 101009,
+        "tick": 66,
+        "hash": "553acb2491aaba52",
+        "clima": "chuva",
+        "resolucao": [
+          1920,
+          1080
+        ],
+        "perfil": "leve",
+        "placa": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "semModelo": [],
+        "leitura": "cor",
+        "cena": "cidade",
+        "gesto": {
+          "dica": false
+        },
+        "chuva": 0,
+        "sha256": "592b4ee699bff12a34dd4f49b6479ef051037f6e22b2074cb29df1713098881d"
+      },
+      "gesto": {
+        "dica": false
+      },
+      "chuva": 0,
+      "custo": {
+        "fps": 50.6,
+        "quadroMs": {
+          "p50": 18.2,
+          "p95": 36.5,
+          "p99": 48.4,
+          "pior": 54.7,
+          "amostras": 201
+        },
+        "cpuMs": {
+          "p50": 17.6,
+          "p95": 36.2,
+          "p99": 38.6,
+          "pior": 41,
+          "amostras": 202
+        },
+        "gpuMs": {
+          "p50": 15.4,
+          "p95": 16.66,
+          "p99": 17.85,
+          "pior": 18.8,
+          "amostras": 202
+        },
+        "chamadas": 10,
+        "triangulos": 225226,
+        "texturaMiB": 63.6
+      }
+    },
+    {
+      "cena": "chuva",
+      "foto": {
+        "arquivo": "chuva.jpg",
+        "camera": {
+          "pxPorCelula": 44,
+          "centro": [
+            33.5,
+            33.5
+          ]
+        },
+        "lado": 0,
+        "semente": 20260920,
+        "tick": 1068,
+        "hash": "36a4720440a8032b",
+        "clima": "chuva",
+        "resolucao": [
+          1920,
+          1080
+        ],
+        "perfil": "leve",
+        "placa": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "semModelo": [],
+        "leitura": "cor",
+        "cena": "chuva",
+        "gesto": {
+          "dica": false
+        },
+        "chuva": 1,
+        "sha256": "839724727cb022f8780c9ace2a482e1b80f08cb6e16fc50fc6c110be80d99594"
+      },
+      "gesto": {
+        "dica": false
+      },
+      "chuva": 1,
+      "custo": {
+        "fps": 97.9,
+        "quadroMs": {
+          "p50": 6.2,
+          "p95": 18.3,
+          "p99": 24.3,
+          "pior": 30.3,
+          "amostras": 391
+        },
+        "cpuMs": {
+          "p50": 8.3,
+          "p95": 18.5,
+          "p99": 25.3,
+          "pior": 27.5,
+          "amostras": 392
+        },
+        "gpuMs": {
+          "p50": 6.82,
+          "p95": 7.28,
+          "p99": 7.65,
+          "pior": 7.93,
+          "amostras": 392
+        },
+        "chamadas": 15,
+        "triangulos": 115627,
+        "texturaMiB": 63.6
+      }
+    },
+    {
+      "cena": "seca",
+      "foto": {
+        "arquivo": "seca.jpg",
+        "camera": {
+          "pxPorCelula": 44,
+          "centro": [
+            33.5,
+            33.5
+          ]
+        },
+        "lado": 0,
+        "semente": 20260920,
+        "tick": 5068,
+        "hash": "809f3c53769ee0ff",
+        "clima": "seca",
+        "resolucao": [
+          1920,
+          1080
+        ],
+        "perfil": "leve",
+        "placa": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "semModelo": [],
+        "leitura": "cor",
+        "cena": "seca",
+        "gesto": {
+          "dica": false
+        },
+        "chuva": 0,
+        "sha256": "d3d410c400a0b52e31079e9bee9c00bbdd2b96dc4b7f24ea598e1bcfa53e9d13"
+      },
+      "gesto": {
+        "dica": false
+      },
+      "chuva": 0,
+      "custo": {
+        "fps": 73.9,
+        "quadroMs": {
+          "p50": 12.1,
+          "p95": 24.3,
+          "p99": 36.3,
+          "pior": 36.4,
+          "amostras": 295
+        },
+        "cpuMs": {
+          "p50": 11.8,
+          "p95": 22.5,
+          "p99": 33.1,
+          "pior": 35.6,
+          "amostras": 296
+        },
+        "gpuMs": {
+          "p50": 9.6,
+          "p95": 10.3,
+          "p99": 10.87,
+          "pior": 11.25,
+          "amostras": 296
+        },
+        "chamadas": 15,
+        "triangulos": 110535,
+        "texturaMiB": 63.6
+      }
+    },
+    {
+      "cena": "fim",
+      "foto": {
+        "arquivo": "fim.jpg",
+        "camera": {
+          "pxPorCelula": 44,
+          "centro": [
+            24.5,
+            24.5
+          ]
+        },
+        "lado": 0,
+        "semente": 101008,
+        "tick": 1,
+        "hash": "e59a6eaa61fb3f28",
+        "clima": "chuva",
+        "resolucao": [
+          1920,
+          1080
+        ],
+        "perfil": "leve",
+        "placa": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "semModelo": [],
+        "leitura": "cor",
+        "cena": "fim",
+        "gesto": {
+          "fim": "derrota",
+          "quadro": true
+        },
+        "chuva": 0,
+        "sha256": "f0e4508b661df27b8f14850a50a9b81e2c4c34f0fa6b637ae2b2a4812e51f4ab"
+      },
+      "gesto": {
+        "fim": "derrota",
+        "quadro": true
+      },
+      "chuva": 0,
+      "custo": {
+        "fps": 70.1,
+        "quadroMs": {
+          "p50": 12.2,
+          "p95": 18.2,
+          "p99": 18.3,
+          "pior": 18.3,
+          "amostras": 280
+        },
+        "cpuMs": {
+          "p50": 13.6,
+          "p95": 14.8,
+          "p99": 15.6,
+          "pior": 17.6,
+          "amostras": 281
+        },
+        "gpuMs": {
+          "p50": 11.5,
+          "p95": 11.93,
+          "p99": 12.42,
+          "pior": 13.12,
+          "amostras": 281
+        },
+        "chamadas": 10,
+        "triangulos": 100976,
+        "texturaMiB": 69
+      }
+    }
+  ],
+  "falhas": []
+}

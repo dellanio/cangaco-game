@@ -1,0 +1,32 @@
+{
+  "camera": {
+    "pxPorCelula": 60,
+    "centro": [
+      42.5,
+      34.5
+    ]
+  },
+  "lado": 0,
+  "semente": 20260920,
+  "tick": 274,
+  "hash": "138a043b8ac53e44",
+  "clima": "chuva",
+  "resolucao": [
+    1920,
+    1080
+  ],
+  "perfil": "alto",
+  "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "semModelo": [],
+  "leitura": "cor",
+  "cena": "obra",
+  "gesto": {
+    "ferramenta": "bakery",
+    "celula": {
+      "gx": 44,
+      "gy": 37
+    }
+  },
+  "chuva": 0,
+  "sha256": "36d988f5667b78a6a7c24ac37b2bb6933abac64ee8ca2957bc98ff70870da502"
+}
