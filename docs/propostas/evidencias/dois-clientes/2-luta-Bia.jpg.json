@@ -7,9 +7,9 @@
     ]
   },
   "lado": 1,
-  "semente": 1312543299,
-  "tick": 6104,
-  "hash": "07d4b046a4178a4a",
+  "semente": 72405648,
+  "tick": 6099,
+  "hash": "fd03cacd6a62ea85",
   "clima": "seca",
   "resolucao": [
     1600,
@@ -20,17 +20,17 @@
   "semModelo": [],
   "leitura": "cor",
   "quem": "Bia",
-  "lutando": 6,
+  "lutando": 7,
   "alertas": "Avisos\nSem quem trabalhe\n3",
   "jornal": "",
   "contas": {
-    "disparo": 6,
-    "acerto": 6,
-    "erro": 7,
-    "chao": 3,
+    "disparo": 5,
+    "acerto": 0,
+    "erro": 6,
+    "chao": 1,
     "casa": 0,
     "conversao": 0,
     "amigo": 0
   },
-  "sha256": "654f42fc1a5ade862100f0c8411a4df9d4e85329aed9d6f2a49a1f2deadf8e15"
+  "sha256": "6b0b06b056556116f414afcc9a840295f2a05cd75d98e5d820fb292b0547759e"
 }

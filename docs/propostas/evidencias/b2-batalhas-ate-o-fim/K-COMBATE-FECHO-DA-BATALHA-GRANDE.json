@@ -1,12 +1,12 @@
 {
   "150 cabras": {
-    "passos": 600,
+    "passos": 677,
     "vencedor": 0,
     "vivos": [
-      23,
+      16,
       0
     ],
-    "golpes": 4907,
+    "golpes": 4983,
     "tiros": 0,
     "recusas": {},
     "maisParado": {

@@ -1,5 +1,5 @@
 {
-  "commit": "23ab39d14734dce4aafc2c575c6084d9ec426f99",
+  "commit": "ef67e15e25c4713c6d9c2d4772b2fb8bb2555e59",
   "arvoreLimpa": true,
   "navegador": "153.0.8010.12",
   "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
@@ -188,70 +188,70 @@
       "leitura": "cor",
       "pxPorCelula": 80,
       "nivelDeDetalhe": 0,
-      "sha256": "14dd52a4dd6e87f1edb04f40e9559ee97e75a4c69c694afca810ef633a3f49dc"
+      "sha256": "98de65e9c8981a309c6b6f9bd2a63f79fadc760b37345310fec135e4823bf453"
     },
     {
       "arquivo": "elenco-80px-cinza.jpg",
       "leitura": "cinza",
       "pxPorCelula": 80,
       "nivelDeDetalhe": 0,
-      "sha256": "e92ad045298e1888c29f753fe24719311e14c194f34531149ed6844dd9f7d42b"
+      "sha256": "7b81ebcd7328344e3989f7b998af9d8f06ca092dab05926f8c6d1974c7a90622"
     },
     {
       "arquivo": "elenco-44px-cor.jpg",
       "leitura": "cor",
       "pxPorCelula": 44,
       "nivelDeDetalhe": 0,
-      "sha256": "14225c831e8a256b491d684453b5183fbbc7e19d9af179fa0acdb1e26b3e7571"
+      "sha256": "84d226a6566077b5b94ae1cb980dbc4734d1c32cb0398414c3999265e2648720"
     },
     {
       "arquivo": "elenco-44px-cinza.jpg",
       "leitura": "cinza",
       "pxPorCelula": 44,
       "nivelDeDetalhe": 0,
-      "sha256": "3ecc293eed31bc4c7f8b553b649487af7b82f6d53850933757da0d26b3aba2c6"
+      "sha256": "1125259ab8c66cce592d45ef6970661ff32872dfd727b23ae718a28bcc123b32"
     },
     {
       "arquivo": "elenco-22px-cor.jpg",
       "leitura": "cor",
       "pxPorCelula": 22,
       "nivelDeDetalhe": 1,
-      "sha256": "a951b60a5995f17203f46375682612bc6bea5699ff747266925e9475fe25e2a2"
+      "sha256": "813066d1a26f70d4333f148c1f486dd4472c5d74b23fbcfff6575e9710373d1c"
     },
     {
       "arquivo": "elenco-22px-cinza.jpg",
       "leitura": "cinza",
       "pxPorCelula": 22,
       "nivelDeDetalhe": 1,
-      "sha256": "ddb2d2c75cc868ab88551b23aa157e78eaafc330a91a9ab1ccad484bfb706a86"
+      "sha256": "b3a50e8157ee10d49edd75f0935933baba9e3cb95299d9743da71c0e16eab726"
     },
     {
       "arquivo": "rumos-80px-cor.jpg",
       "leitura": "cor",
       "pxPorCelula": 80,
       "nivelDeDetalhe": 0,
-      "sha256": "4990aefce8059c9498db35db01ba033af9ac5f2d52336016478c6591f897d3ba"
+      "sha256": "ce4a4099a28dcafa3969485899b0fec228aca77f7e42fadc13f84769ed81954b"
     },
     {
       "arquivo": "rumos-80px-cinza.jpg",
       "leitura": "cinza",
       "pxPorCelula": 80,
       "nivelDeDetalhe": 0,
-      "sha256": "0f0281e7bc59ee0cf0b862afe68a39f106783482057911d3af91771a4d5c71f0"
+      "sha256": "dabc914b867b937a5e23dcdd1aeced72cd2facea67c3631d0205c0483adc65a1"
     },
     {
       "arquivo": "rumos-44px-cor.jpg",
       "leitura": "cor",
       "pxPorCelula": 44,
       "nivelDeDetalhe": 0,
-      "sha256": "85d27a6dff51e32569638aedfa910fa390af0bc149077a4c1ba90ca47f015dac"
+      "sha256": "40f49bc1d17a2dc5fdb883396c1dd39c72faadd7e45cb43b693dbcc3730ac9eb"
     },
     {
       "arquivo": "rumos-44px-cinza.jpg",
       "leitura": "cinza",
       "pxPorCelula": 44,
       "nivelDeDetalhe": 0,
-      "sha256": "0885bc898a08aab1d3f04bab5eb4af520bdd58b25929e4d39275f13067187538"
+      "sha256": "cc14749aab85b47141e0ada270f4bfc53a3ca15a47fa5f1e3a632a91d429b65f"
     }
   ]
 }

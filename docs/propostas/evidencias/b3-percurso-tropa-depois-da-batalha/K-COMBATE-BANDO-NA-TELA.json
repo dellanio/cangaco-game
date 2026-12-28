@@ -93,62 +93,62 @@
         "de": "u25",
         "lado": 0,
         "distancia": 11,
-        "tick": 346
+        "tick": 344
       },
       {
         "de": "u25",
         "lado": 0,
         "distancia": 11,
-        "tick": 355
+        "tick": 353
       },
       {
         "de": "u25",
         "lado": 0,
         "distancia": 11,
-        "tick": 364
+        "tick": 362
       },
       {
         "de": "u25",
         "lado": 0,
         "distancia": 11,
-        "tick": 374
+        "tick": 372
       },
       {
         "de": "u25",
         "lado": 0,
         "distancia": 11,
-        "tick": 383
+        "tick": 381
       },
       {
         "de": "u25",
         "lado": 0,
         "distancia": 11,
-        "tick": 392
+        "tick": 390
       },
       {
         "de": "u25",
         "lado": 0,
         "distancia": 11,
-        "tick": 400
+        "tick": 398
       },
       {
         "de": "u25",
         "lado": 0,
         "distancia": 11,
-        "tick": 407
+        "tick": 405
       },
       {
         "de": "u25",
         "lado": 0,
         "distancia": 11,
-        "tick": 414
+        "tick": 412
       }
     ]
   },
-  "capturaDoSocorro": 719,
-  "fimDaLuta": 799,
+  "capturaDoSocorro": 717,
+  "fimDaLuta": 802,
   "socorro": {
-    "primeiroGolpe": 701,
+    "primeiroGolpe": 700,
     "acudiram": 6,
     "tickDoSocorro": 702,
     "baixas": {
@@ -175,8 +175,8 @@
         "membros": [
           "u24",
           "u26",
-          "u30",
-          "u32"
+          "u32",
+          "u30"
         ]
       }
     ],
@@ -187,7 +187,7 @@
         "gy": 44,
         "fsm": "ocioso",
         "direcao": 2,
-        "hp": 5
+        "hp": 3
       },
       {
         "id": "u26",
@@ -199,19 +199,19 @@
       {
         "id": "u30",
         "gx": 48,
-        "gy": 44,
+        "gy": 45,
         "fsm": "ocioso",
         "direcao": 2
       },
       {
         "id": "u32",
         "gx": 48,
-        "gy": 45,
+        "gy": 44,
         "fsm": "ocioso",
         "direcao": 2
       }
     ]
   },
-  "tickFinal": 804,
-  "hashFinal": "2d1b28352b2b01e9"
+  "tickFinal": 807,
+  "hashFinal": "3443e5b86cf5fb15"
 }

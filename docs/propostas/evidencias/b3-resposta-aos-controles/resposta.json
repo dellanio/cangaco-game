@@ -1,5 +1,5 @@
 {
-  "commit": "23ab39d14734dce4aafc2c575c6084d9ec426f99",
+  "commit": "ef67e15e25c4713c6d9c2d4772b2fb8bb2555e59",
   "arvoreLimpa": true,
   "navegador": "153.0.8010.12",
   "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
@@ -14,8 +14,8 @@
   "foraDaConta": 0,
   "volta": {
     "meio": "evento de aba oculta disparado pelo roteiro",
-    "passoAoSair": 215,
-    "passoAoVoltar": 215,
+    "passoAoSair": 200,
+    "passoAoVoltar": 200,
     "maiorSaltoPorQuadro": 1
   },
   "registro": [
@@ -26,12 +26,13 @@
         "tecla": "r",
         "botao": null,
         "tick": 1,
-        "quadro": 20
+        "quadro": 15
       },
-      "primeiroQuadro": 21,
+      "primeiroQuadro": 16,
       "quadros": 1,
       "mudou": [
-        "ferramenta"
+        "ferramenta",
+        "aviso"
       ],
       "marcasNoChao": 0,
       "comandos": [],
@@ -44,10 +45,10 @@
         "tipo": "pointermove",
         "tecla": null,
         "botao": -1,
-        "tick": 6,
-        "quadro": 45
+        "tick": 5,
+        "quadro": 42
       },
-      "primeiroQuadro": 46,
+      "primeiroQuadro": 43,
       "quadros": 1,
       "mudou": [
         "previa"
@@ -63,10 +64,10 @@
         "tipo": "keydown",
         "tecla": "Escape",
         "botao": null,
-        "tick": 10,
-        "quadro": 69
+        "tick": 9,
+        "quadro": 65
       },
-      "primeiroQuadro": 70,
+      "primeiroQuadro": 66,
       "quadros": 1,
       "mudou": [
         "previa",
@@ -83,8 +84,8 @@
         "tipo": "pointerup",
         "tecla": null,
         "botao": 0,
-        "tick": 14,
-        "quadro": 94
+        "tick": 12,
+        "quadro": 87
       },
       "primeiroQuadro": null,
       "quadros": null,
@@ -100,10 +101,10 @@
         "tipo": "pointerup",
         "tecla": null,
         "botao": 0,
-        "tick": 20,
-        "quadro": 130
+        "tick": 18,
+        "quadro": 120
       },
-      "primeiroQuadro": 131,
+      "primeiroQuadro": 121,
       "quadros": 1,
       "mudou": [
         "previa"
@@ -112,7 +113,7 @@
       "comandos": [
         "PlaceRoad"
       ],
-      "tickDaDecisao": 21,
+      "tickDaDecisao": 19,
       "resultado": "aceito"
     },
     {
@@ -121,10 +122,10 @@
         "tipo": "pointermove",
         "tecla": null,
         "botao": -1,
-        "tick": 32,
-        "quadro": 200
+        "tick": 28,
+        "quadro": 183
       },
-      "primeiroQuadro": 201,
+      "primeiroQuadro": 184,
       "quadros": 1,
       "mudou": [
         "previa"
@@ -140,10 +141,10 @@
         "tipo": "pointerdown",
         "tecla": null,
         "botao": 0,
-        "tick": 36,
-        "quadro": 226
+        "tick": 32,
+        "quadro": 207
       },
-      "primeiroQuadro": 227,
+      "primeiroQuadro": 208,
       "quadros": 1,
       "mudou": [
         "recibo"
@@ -152,7 +153,7 @@
       "comandos": [
         "PlaceBlueprint"
       ],
-      "tickDaDecisao": 37,
+      "tickDaDecisao": 33,
       "resultado": "recusado: roca"
     },
     {
@@ -161,10 +162,10 @@
         "tipo": "pointermove",
         "tecla": null,
         "botao": -1,
-        "tick": 41,
-        "quadro": 255
+        "tick": 37,
+        "quadro": 233
       },
-      "primeiroQuadro": 256,
+      "primeiroQuadro": 234,
       "quadros": 1,
       "mudou": [
         "previa"
@@ -180,10 +181,10 @@
         "tipo": "pointerdown",
         "tecla": null,
         "botao": 2,
-        "tick": 45,
-        "quadro": 280
+        "tick": 41,
+        "quadro": 257
       },
-      "primeiroQuadro": 281,
+      "primeiroQuadro": 258,
       "quadros": 1,
       "mudou": [
         "previa",
@@ -200,10 +201,10 @@
         "tipo": "pointerdown",
         "tecla": null,
         "botao": 0,
-        "tick": 54,
-        "quadro": 332
+        "tick": 49,
+        "quadro": 305
       },
-      "primeiroQuadro": 333,
+      "primeiroQuadro": 306,
       "quadros": 1,
       "mudou": [
         "recibo"
@@ -212,7 +213,7 @@
       "comandos": [
         "PlaceBlueprint"
       ],
-      "tickDaDecisao": 55,
+      "tickDaDecisao": 50,
       "resultado": "aceito"
     },
     {
@@ -221,8 +222,8 @@
         "tipo": "pointerdown",
         "tecla": null,
         "botao": 2,
-        "tick": 60,
-        "quadro": 370
+        "tick": 54,
+        "quadro": 338
       },
       "primeiroQuadro": null,
       "quadros": null,
@@ -238,10 +239,10 @@
         "tipo": "pointerup",
         "tecla": null,
         "botao": 0,
-        "tick": 68,
-        "quadro": 416
+        "tick": 61,
+        "quadro": 381
       },
-      "primeiroQuadro": 417,
+      "primeiroQuadro": 382,
       "quadros": 1,
       "mudou": [
         "escolhidos"
@@ -257,10 +258,10 @@
         "tipo": "pointermove",
         "tecla": null,
         "botao": -1,
-        "tick": 73,
-        "quadro": 436
+        "tick": 66,
+        "quadro": 403
       },
-      "primeiroQuadro": 437,
+      "primeiroQuadro": 404,
       "quadros": 1,
       "mudou": [
         "fileira"
@@ -276,10 +277,10 @@
         "tipo": "keydown",
         "tecla": "Escape",
         "botao": null,
-        "tick": 78,
-        "quadro": 467
+        "tick": 70,
+        "quadro": 430
       },
-      "primeiroQuadro": 468,
+      "primeiroQuadro": 431,
       "quadros": 1,
       "mudou": [
         "fileira"
@@ -295,8 +296,8 @@
         "tipo": "pointerup",
         "tecla": null,
         "botao": 2,
-        "tick": 82,
-        "quadro": 491
+        "tick": 74,
+        "quadro": 452
       },
       "primeiroQuadro": null,
       "quadros": null,
@@ -312,10 +313,10 @@
         "tipo": "pointerup",
         "tecla": null,
         "botao": 2,
-        "tick": 88,
-        "quadro": 526
+        "tick": 79,
+        "quadro": 485
       },
-      "primeiroQuadro": 527,
+      "primeiroQuadro": 486,
       "quadros": 1,
       "mudou": [
         "fileira",
@@ -326,7 +327,7 @@
       "comandos": [
         "MoveUnits"
       ],
-      "tickDaDecisao": 89,
+      "tickDaDecisao": 80,
       "resultado": "aceito"
     },
     {
@@ -335,10 +336,10 @@
         "tipo": "pointerup",
         "tecla": null,
         "botao": 2,
-        "tick": 93,
-        "quadro": 553
+        "tick": 84,
+        "quadro": 514
       },
-      "primeiroQuadro": 554,
+      "primeiroQuadro": 515,
       "quadros": 1,
       "mudou": [
         "recibo",
@@ -348,7 +349,7 @@
       "comandos": [
         "MoveUnits"
       ],
-      "tickDaDecisao": 94,
+      "tickDaDecisao": 85,
       "resultado": "aceito"
     },
     {
@@ -357,21 +358,21 @@
         "tipo": "keydown",
         "tecla": "q",
         "botao": null,
-        "tick": 106,
-        "quadro": 633
+        "tick": 97,
+        "quadro": 590
       },
-      "primeiroQuadro": 634,
+      "primeiroQuadro": 591,
       "quadros": 1,
       "mudou": [
         "recibo"
       ],
-      "marcasNoChao": 34,
+      "marcasNoChao": 46,
       "comandos": [
         "HaltGroup",
         "HaltGroup",
         "HaltGroup"
       ],
-      "tickDaDecisao": 107,
+      "tickDaDecisao": 98,
       "resultado": "aceito"
     },
     {
@@ -380,13 +381,14 @@
         "tipo": "pointerdown",
         "tecla": null,
         "botao": 0,
-        "tick": 115,
-        "quadro": 692
+        "tick": 106,
+        "quadro": 646
       },
-      "primeiroQuadro": 693,
+      "primeiroQuadro": 647,
       "quadros": 1,
       "mudou": [
-        "escolhidos"
+        "escolhidos",
+        "aviso"
       ],
       "marcasNoChao": 14,
       "comandos": [],
@@ -399,10 +401,10 @@
         "tipo": "keydown",
         "tecla": "x",
         "botao": null,
-        "tick": 183,
-        "quadro": 1095
+        "tick": 172,
+        "quadro": 1044
       },
-      "primeiroQuadro": 1096,
+      "primeiroQuadro": 1045,
       "quadros": 1,
       "mudou": [
         "recibo"
@@ -411,7 +413,7 @@
       "comandos": [
         "SplitGroup"
       ],
-      "tickDaDecisao": 184,
+      "tickDaDecisao": 173,
       "resultado": "aceito"
     },
     {
@@ -420,10 +422,10 @@
         "tipo": "pointerup",
         "tecla": null,
         "botao": 0,
-        "tick": 189,
-        "quadro": 1130
+        "tick": 177,
+        "quadro": 1075
       },
-      "primeiroQuadro": 1131,
+      "primeiroQuadro": 1076,
       "quadros": 1,
       "mudou": [
         "escolhidos"
@@ -439,10 +441,10 @@
         "tipo": "keydown",
         "tecla": "j",
         "botao": null,
-        "tick": 193,
-        "quadro": 1153
+        "tick": 181,
+        "quadro": 1096
       },
-      "primeiroQuadro": 1154,
+      "primeiroQuadro": 1097,
       "quadros": 1,
       "mudou": [
         "recibo"
@@ -451,7 +453,7 @@
       "comandos": [
         "LinkGroups"
       ],
-      "tickDaDecisao": 194,
+      "tickDaDecisao": 182,
       "resultado": "aceito"
     },
     {
@@ -460,10 +462,10 @@
         "tipo": "pointerup",
         "tecla": null,
         "botao": 2,
-        "tick": 199,
-        "quadro": 1211
+        "tick": 187,
+        "quadro": 1153
       },
-      "primeiroQuadro": 1212,
+      "primeiroQuadro": 1154,
       "quadros": 1,
       "mudou": [
         "recibo",
@@ -473,7 +475,7 @@
       "comandos": [
         "MoveUnits"
       ],
-      "tickDaDecisao": 200,
+      "tickDaDecisao": 188,
       "resultado": "aceito"
     },
     {
@@ -482,16 +484,16 @@
         "tipo": "keydown",
         "tecla": "p",
         "botao": null,
-        "tick": 204,
-        "quadro": 1243
+        "tick": 191,
+        "quadro": 1181
       },
-      "primeiroQuadro": 1244,
+      "primeiroQuadro": 1182,
       "quadros": 1,
       "mudou": [
         "pausa",
         "aviso"
       ],
-      "marcasNoChao": 15,
+      "marcasNoChao": 21,
       "comandos": [],
       "tickDaDecisao": null,
       "resultado": "nenhuma ordem"
@@ -502,10 +504,10 @@
         "tipo": "keydown",
         "tecla": "p",
         "botao": null,
-        "tick": 204,
-        "quadro": 1310
+        "tick": 191,
+        "quadro": 1245
       },
-      "primeiroQuadro": 1311,
+      "primeiroQuadro": 1246,
       "quadros": 1,
       "mudou": [
         "pausa",
@@ -522,10 +524,10 @@
         "tipo": "keydown",
         "tecla": "p",
         "botao": null,
-        "tick": 215,
-        "quadro": 1643
+        "tick": 200,
+        "quadro": 1569
       },
-      "primeiroQuadro": 1644,
+      "primeiroQuadro": 1570,
       "quadros": 1,
       "mudou": [
         "pausa",

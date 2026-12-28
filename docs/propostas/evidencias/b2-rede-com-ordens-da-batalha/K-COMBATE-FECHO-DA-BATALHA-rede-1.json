@@ -2,7 +2,7 @@
   "nome": "dois jogadores e uma IA que ataca em formacao",
   "passos": 1100,
   "mandadas": {
-    "AttackUnit": 14,
+    "AttackUnit": 19,
     "StormAttack": 2,
     "HaltGroup": 2,
     "SplitGroup": 2,
@@ -11,18 +11,18 @@
   },
   "hashes": 45,
   "eventos": {
-    "projectile-fired": 699,
-    "unit-struck": 1840,
-    "unit-killed": 62
+    "projectile-fired": 612,
+    "unit-struck": 1568,
+    "unit-killed": 58
   },
   "recusas": {},
   "vistos": {
-    "comAgressor": 3347,
-    "arrumando": 2543,
-    "alvoDoMesmoBando": 2506,
+    "comAgressor": 3110,
+    "arrumando": 2908,
+    "alvoDoMesmoBando": 2950,
     "investindo": 79,
-    "ataqueDaIA": 1090,
-    "golpesDaIA": 483
+    "ataqueDaIA": 1089,
+    "golpesDaIA": 354
   },
-  "ultimoHash": "4a2a7040fe5b6068"
+  "ultimoHash": "c1813ab39675b527"
 }

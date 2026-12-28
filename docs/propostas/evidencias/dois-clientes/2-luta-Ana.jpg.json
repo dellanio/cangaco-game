@@ -7,9 +7,9 @@
     ]
   },
   "lado": 0,
-  "semente": 1312543299,
-  "tick": 6104,
-  "hash": "07d4b046a4178a4a",
+  "semente": 72405648,
+  "tick": 6099,
+  "hash": "fd03cacd6a62ea85",
   "clima": "seca",
   "resolucao": [
     1600,
@@ -20,17 +20,17 @@
   "semModelo": [],
   "leitura": "cor",
   "quem": "Ana",
-  "lutando": 6,
+  "lutando": 7,
   "alertas": "AvisosTropa com fome0Sem quem trabalhe0Sem estrada até o armazém0O veio secou0Sem terra de plantio ao alcance0+0",
   "jornal": "",
   "contas": {
-    "disparo": 5,
-    "acerto": 6,
-    "erro": 7,
-    "chao": 3,
+    "disparo": 4,
+    "acerto": 0,
+    "erro": 6,
+    "chao": 1,
     "casa": 0,
     "conversao": 0,
     "amigo": 0
   },
-  "sha256": "46bd4680843e522b15703ddc87f52a9cc28e3ecf9c4bf088de844dddb7edfd0c"
+  "sha256": "5011f6364b9404f08cc07d2e9b35b3052614843d6d89d8389b8fe4475143dbe2"
 }

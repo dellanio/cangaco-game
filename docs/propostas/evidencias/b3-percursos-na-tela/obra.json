@@ -1,0 +1,206 @@
+{
+  "percursos": {
+    "obra": {
+      "pedrasDaRua": 3,
+      "motivoDaRecusa": "roca",
+      "etiquetaDaRecusa": "Padaria\nTábua 4 · Pedra 3\nTem roça no lugar",
+      "comandosAoCancelar": 0,
+      "obrasDepoisDeCancelar": 0,
+      "obraPlantada": "bakery"
+    },
+    "pao": {
+      "placaParada": "falta:flour",
+      "causa": "sem-insumo",
+      "fubaNaParada": 0,
+      "sacoNaOrigem": true,
+      "sacoNoDestino": true,
+      "vistasDoSaco": 44,
+      "voltouSozinha": true,
+      "cuscuzSaiu": true
+    },
+    "tropa": {
+      "escolhidos": 13,
+      "ordensDaMarcha": 1,
+      "direcaoDaOrdem": 2,
+      "trocaDeOrdem": 1,
+      "olhandoParaOLeste": 13,
+      "regraIgualATela": true,
+      "golpes": 27,
+      "inimigoAVista": true
+    }
+  },
+  "passos": [
+    {
+      "nome": "previa da rua",
+      "respostaMs": 639.2,
+      "quadros": 1,
+      "tick": 2,
+      "comandos": [],
+      "resultado": {
+        "tipo": "estrada",
+        "predio": null,
+        "cabe": true,
+        "motivo": null,
+        "incerto": false,
+        "pedras": 3,
+        "celulas": 3
+      }
+    },
+    {
+      "nome": "rua solta",
+      "respostaMs": 539.3,
+      "quadros": 1,
+      "tick": 3,
+      "comandos": [
+        "PlaceRoad"
+      ]
+    },
+    {
+      "nome": "posicao invalida",
+      "respostaMs": 452.8,
+      "quadros": 1,
+      "tick": 5,
+      "comandos": [],
+      "resultado": {
+        "tipo": "predio",
+        "predio": "bakery",
+        "cabe": false,
+        "motivo": "roca",
+        "incerto": false,
+        "pedras": 0,
+        "celulas": 1
+      }
+    },
+    {
+      "nome": "posicao valida",
+      "respostaMs": 516,
+      "quadros": 1,
+      "tick": 8,
+      "comandos": [],
+      "resultado": {
+        "tipo": "predio",
+        "predio": "bakery",
+        "cabe": true,
+        "motivo": null,
+        "incerto": false,
+        "pedras": 0,
+        "celulas": 1
+      }
+    },
+    {
+      "nome": "cancelar pelo botao direito",
+      "respostaMs": 490.9,
+      "quadros": 1,
+      "tick": 9,
+      "comandos": [],
+      "resultado": null
+    },
+    {
+      "nome": "cancelar a planta pelo botao direito",
+      "respostaMs": 525.4,
+      "quadros": 1,
+      "tick": 10,
+      "comandos": [],
+      "resultado": null
+    },
+    {
+      "nome": "cancelar pelo Esc",
+      "respostaMs": 667.2,
+      "quadros": 1,
+      "tick": 11,
+      "comandos": [],
+      "resultado": null
+    },
+    {
+      "nome": "plantar a obra",
+      "respostaMs": null,
+      "quadros": 1,
+      "tick": 14,
+      "comandos": [
+        "PlaceBlueprint"
+      ]
+    },
+    {
+      "nome": "abrir o moinho",
+      "respostaMs": 663.7,
+      "quadros": 1,
+      "tick": 16,
+      "comandos": []
+    },
+    {
+      "nome": "pausar o moinho",
+      "respostaMs": null,
+      "quadros": 1,
+      "tick": 85,
+      "comandos": [
+        "SetBuildingPaused"
+      ]
+    },
+    {
+      "nome": "soltar o moinho",
+      "respostaMs": null,
+      "quadros": 1,
+      "tick": 337,
+      "comandos": [
+        "SetBuildingPaused"
+      ]
+    },
+    {
+      "nome": "caixa da tropa",
+      "respostaMs": 482.8,
+      "quadros": 1,
+      "tick": 878,
+      "comandos": [],
+      "resultado": 13
+    },
+    {
+      "nome": "marchar olhando para o leste",
+      "respostaMs": 669.1,
+      "quadros": 1,
+      "tick": 879,
+      "comandos": [
+        "MoveUnits"
+      ],
+      "resultado": {
+        "gx": 44,
+        "gy": 41,
+        "desdeMs": 447671.09999999404
+      }
+    },
+    {
+      "nome": "mudar a ordem no caminho",
+      "respostaMs": 381.2,
+      "quadros": 1,
+      "tick": 900,
+      "comandos": [
+        "MoveUnits"
+      ]
+    },
+    {
+      "nome": "de volta para o leste",
+      "respostaMs": 547.7,
+      "quadros": 1,
+      "tick": 931,
+      "comandos": [
+        "MoveUnits"
+      ]
+    },
+    {
+      "nome": "avancar sobre a ameaca",
+      "respostaMs": 513.8,
+      "quadros": 1,
+      "tick": 1038,
+      "comandos": [
+        "MoveUnits"
+      ]
+    }
+  ],
+  "maisDeDoisQuadros": [],
+  "hashFinal": "37af41f4fc61460f",
+  "tickFinal": 1190,
+  "golpes": 27,
+  "inimigos": [
+    5,
+    2
+  ]
+}

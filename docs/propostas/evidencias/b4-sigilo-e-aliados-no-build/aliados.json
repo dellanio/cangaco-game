@@ -1,5 +1,5 @@
 {
-  "commit": "23ab39d14734dce4aafc2c575c6084d9ec426f99",
+  "commit": "ef67e15e25c4713c6d9c2d4772b2fb8bb2555e59",
   "arvoreLimpa": true,
   "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
   "gestosComparados": 32,
@@ -12,7 +12,7 @@
       "gesto": "cursor em cima",
       "diferencas": [],
       "pixels": {
-        "maior": 0,
+        "maior": 1,
         "fora": 0,
         "dentro": 0
       }
@@ -22,7 +22,7 @@
       "gesto": "clique esquerdo",
       "diferencas": [],
       "pixels": {
-        "maior": 0,
+        "maior": 1,
         "fora": 0,
         "dentro": 0
       }
@@ -166,7 +166,7 @@
       "gesto": "previa da planta",
       "diferencas": [],
       "pixels": {
-        "maior": 1,
+        "maior": 0,
         "fora": 0,
         "dentro": 0
       }
@@ -213,7 +213,7 @@
       "gesto": "cursor em cima",
       "diferencas": [],
       "pixels": {
-        "maior": 0,
+        "maior": 1,
         "fora": 0,
         "dentro": 0
       }
@@ -505,23 +505,23 @@
   "fotos": [
     {
       "arquivo": "casa-a-vista.jpg",
-      "sha256": "5704b0bcfa57fabc4ac3c44c2bdf1ce1332b3669c467cbd2204955eeed1ecff0"
+      "sha256": "1f5396c81779fc34cb3a1a347cbdca7b8aa41e20f44f97381761d79028e5e035"
     },
     {
       "arquivo": "vista-junta-de-longe.jpg",
-      "sha256": "527a6bec839cf154f1ec51fff7800626e1ff387bbe568ecc63c5994a9212c4b7"
+      "sha256": "d618d5b19e953bbacf0aabcae287890e1e1abce5097a33726473b1237789fed6"
     },
     {
       "arquivo": "vista-junta-de-perto.jpg",
-      "sha256": "ac852afad534fa5ee091e273c7e07ee0e76dc14655f390ea13b3317bc59002c7"
+      "sha256": "f2bfaec0b3d7f86143415840d559fa409774973a86fc991a32703209dca5c0e2"
     },
     {
       "arquivo": "vista-separada-de-longe.jpg",
-      "sha256": "a0e7a6c901b33a09cfd8dd7b669fc7a90bf9684601d5dbc664f9b5eac98801f3"
+      "sha256": "da2cc80e9ee74b8834cd9f7ed0997ac232ba20fbd85a4adb2ee17b020405f2d2"
     },
     {
       "arquivo": "vista-separada-de-perto.jpg",
-      "sha256": "96d0f5535a38be15e50d8060a838ffed6b56c3ff5c85bce5d9347705737b82ee"
+      "sha256": "817740918e0b21fdd4820efe9a4ccb551f5377f5f4587c9a5d583384d2977480"
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
-  "commit": "23ab39d14734dce4aafc2c575c6084d9ec426f99",
+  "commit": "aaaccdf3c1e8144bf9d916c17cc58028b615661d",
   "arvoreLimpa": true,
   "navegador": "153.0.8010.12",
   "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
@@ -49,18 +49,18 @@
   },
   "hashInicial": "29b7149c8a43e003",
   "fim": {
-    "tick": 30165,
-    "hash": "f4b8200bc7ed02e5"
+    "tick": 29010,
+    "hash": "ab0a861f0b9657c7"
   },
   "fimNoNode": {
-    "tick": 30165,
-    "hash": "f4b8200bc7ed02e5"
+    "tick": 29010,
+    "hash": "ab0a861f0b9657c7"
   },
   "casas": 28,
   "mercadorias": 28,
   "recusas": {},
   "portas": {
-    "conferidas": 1711,
+    "conferidas": 1811,
     "tapadas": []
   },
   "tiras": [
@@ -76,57 +76,57 @@
         [
           {
             "momento": "feita",
-            "tick": 8655,
-            "hash": "99c65cbc7cae8d99"
+            "tick": 7114,
+            "hash": "913b9e87c9d2c99f"
           },
           {
             "momento": "levada",
-            "tick": 8837,
-            "hash": "f27091416c0c4928"
+            "tick": 7256,
+            "hash": "5f3899e3c3959381"
           },
           {
             "momento": "recebida",
-            "tick": 9723,
-            "hash": "f840a47810c3a047"
+            "tick": 7820,
+            "hash": "a0d9dda3a9c7a691"
           }
         ],
         [
           {
             "momento": "feita",
-            "tick": 9240,
-            "hash": "68ec4f017a6af0dc"
+            "tick": 10656,
+            "hash": "bac208fe51cffbe3"
           },
           {
             "momento": "levada",
-            "tick": 9400,
-            "hash": "dd3746b98072f9b5"
+            "tick": 10762,
+            "hash": "bf992b624c008c58"
           },
           {
             "momento": "recebida",
-            "tick": 10564,
-            "hash": "65df17289f234ea0"
+            "tick": 11713,
+            "hash": "deb01094abb9b9d7"
           }
         ],
         [
           {
             "momento": "feita",
-            "tick": 10928,
-            "hash": "48053e12804d83ff"
+            "tick": 11056,
+            "hash": "8329ee40b58d42de"
           },
           {
             "momento": "levada",
-            "tick": 11067,
-            "hash": "70feb7f627a2525c"
+            "tick": 11279,
+            "hash": "3a2c6b9ecaad2969"
           },
           {
             "momento": "armazem",
-            "tick": 11122,
-            "hash": "5ce454973c00dfe2"
+            "tick": 11289,
+            "hash": "d1b297ca40c4dd88"
           },
           {
             "momento": "recebida",
-            "tick": 11173,
-            "hash": "f34cbcb26089882d"
+            "tick": 11342,
+            "hash": "9bbca7be6eb998a2"
           }
         ]
       ]
@@ -141,23 +141,23 @@
         [
           {
             "momento": "feita",
-            "tick": 8893,
-            "hash": "dd00c6eea7077e6a"
+            "tick": 9009,
+            "hash": "8fbbbe2980b79f65"
           },
           {
             "momento": "levada",
-            "tick": 9457,
-            "hash": "be3345c945ee657b"
+            "tick": 9703,
+            "hash": "5ff7659ce76e10c3"
           },
           {
             "momento": "armazem",
-            "tick": 9495,
-            "hash": "de2e2db33d203380"
+            "tick": 9745,
+            "hash": "4dcf416fb921d245"
           },
           {
             "momento": "recebida",
-            "tick": 9543,
-            "hash": "93455e5c20d7acca"
+            "tick": 9796,
+            "hash": "923d844449e30a24"
           }
         ]
       ]
@@ -174,57 +174,57 @@
         [
           {
             "momento": "feita",
-            "tick": 8655,
-            "hash": "99c65cbc7cae8d99"
+            "tick": 7114,
+            "hash": "913b9e87c9d2c99f"
           },
           {
             "momento": "levada",
-            "tick": 8837,
-            "hash": "f27091416c0c4928"
+            "tick": 7256,
+            "hash": "5f3899e3c3959381"
           },
           {
             "momento": "recebida",
-            "tick": 9723,
-            "hash": "f840a47810c3a047"
+            "tick": 7820,
+            "hash": "a0d9dda3a9c7a691"
           }
         ],
         [
           {
             "momento": "feita",
-            "tick": 13709,
-            "hash": "2db5114c3a5614c5"
+            "tick": 11273,
+            "hash": "2d196d77c3843adb"
           },
           {
             "momento": "levada",
-            "tick": 14429,
-            "hash": "46bf66f87ddddaed"
+            "tick": 11374,
+            "hash": "b8d6f18a2bead7d9"
           },
           {
             "momento": "recebida",
-            "tick": 17953,
-            "hash": "89673bf86be61069"
+            "tick": 16800,
+            "hash": "4f45a6ae2773846f"
           }
         ],
         [
           {
             "momento": "feita",
-            "tick": 18132,
-            "hash": "baaa0149d64526e2"
+            "tick": 17253,
+            "hash": "e3b3c76eecea1532"
           },
           {
             "momento": "levada",
-            "tick": 18278,
-            "hash": "9e5c2c8bc4b9196e"
+            "tick": 17664,
+            "hash": "c7fe8cf53d3aa116"
           },
           {
             "momento": "armazem",
-            "tick": 18291,
-            "hash": "114af0ecc3da0cad"
+            "tick": 17704,
+            "hash": "4a84158e8ffbfb92"
           },
           {
             "momento": "recebida",
-            "tick": 18377,
-            "hash": "9b964d8c4581e459"
+            "tick": 17765,
+            "hash": "3da3605111300fde"
           }
         ]
       ]
@@ -239,23 +239,23 @@
         [
           {
             "momento": "feita",
-            "tick": 6518,
-            "hash": "03cd3e176d653513"
+            "tick": 6125,
+            "hash": "7525ec95e9974595"
           },
           {
             "momento": "levada",
-            "tick": 7086,
-            "hash": "eb05e77610673823"
+            "tick": 6753,
+            "hash": "50bcda2cd46d0957"
           },
           {
             "momento": "armazem",
-            "tick": 7097,
-            "hash": "4d6ca2b27716790c"
+            "tick": 6772,
+            "hash": "91b2b5a41a23233e"
           },
           {
             "momento": "recebida",
-            "tick": 7128,
-            "hash": "c76dfb67cb218265"
+            "tick": 6857,
+            "hash": "aa126d0bc73372e1"
           }
         ]
       ]
@@ -271,40 +271,40 @@
         [
           {
             "momento": "feita",
-            "tick": 13709,
-            "hash": "2db5114c3a5614c5"
+            "tick": 11273,
+            "hash": "2d196d77c3843adb"
           },
           {
             "momento": "levada",
-            "tick": 13833,
-            "hash": "cac6ecc69a0356a1"
+            "tick": 11690,
+            "hash": "0a190efdd547bc2d"
           },
           {
             "momento": "recebida",
-            "tick": 30165,
-            "hash": "f4b8200bc7ed02e5"
+            "tick": 12461,
+            "hash": "d7199269e57703e6"
           }
         ],
         [
           {
             "momento": "feita",
-            "tick": 14494,
-            "hash": "b31b1deb48685638"
-          },
-          {
-            "momento": "levada",
-            "tick": 14833,
-            "hash": "32050c6630209df7"
+            "tick": 13730,
+            "hash": "7fcb063c39c473ec"
           },
           {
             "momento": "armazem",
-            "tick": 14873,
-            "hash": "ae999daccb7ace1d"
+            "tick": 13777,
+            "hash": "2baaa426aa9b940a"
+          },
+          {
+            "momento": "levada",
+            "tick": 14083,
+            "hash": "a7dff2954930dab1"
           },
           {
             "momento": "recebida",
-            "tick": 19229,
-            "hash": "ef652153091eb624"
+            "tick": 19345,
+            "hash": "59d5f939b46d76e3"
           }
         ]
       ]
@@ -320,40 +320,40 @@
         [
           {
             "momento": "feita",
-            "tick": 1483,
-            "hash": "3c05cdf2ec5f2332"
+            "tick": 1489,
+            "hash": "1a22fddb7e841dd8"
           },
           {
             "momento": "levada",
-            "tick": 1854,
-            "hash": "5454a51c09b6b5be"
+            "tick": 1860,
+            "hash": "93f7f6efc973fa5e"
           },
           {
             "momento": "recebida",
-            "tick": 2634,
-            "hash": "2c808d53c90bdbb3"
+            "tick": 2641,
+            "hash": "c3e67a65ae4ffe81"
           }
         ],
         [
           {
             "momento": "feita",
-            "tick": 2146,
-            "hash": "75851f8ce2919aca"
+            "tick": 2152,
+            "hash": "3e155ba014ed34c6"
           },
           {
             "momento": "levada",
-            "tick": 2254,
-            "hash": "e821fa0c4b3cbdf7"
+            "tick": 2259,
+            "hash": "040554335521a1c5"
           },
           {
             "momento": "armazem",
-            "tick": 2255,
-            "hash": "e6f05d4795df29e0"
+            "tick": 2260,
+            "hash": "7c7c9a307afc8d0d"
           },
           {
             "momento": "recebida",
-            "tick": 2275,
-            "hash": "f378a5979dc518ce"
+            "tick": 2289,
+            "hash": "82eef43fc9e2e491"
           }
         ]
       ]
@@ -368,23 +368,23 @@
         [
           {
             "momento": "feita",
-            "tick": 1001,
-            "hash": "015c408e181ab616"
+            "tick": 1009,
+            "hash": "02400d07c5227167"
           },
           {
             "momento": "levada",
-            "tick": 1479,
-            "hash": "09a169442c41e404"
+            "tick": 1486,
+            "hash": "bdcc1564f0d50a3c"
           },
           {
             "momento": "recebida",
-            "tick": 1537,
-            "hash": "c0b58ad11e74de6a"
+            "tick": 1541,
+            "hash": "c6a30720df4f618c"
           },
           {
             "momento": "armazem",
-            "tick": 14658,
-            "hash": "f6b6c5c67ac91064"
+            "tick": 14237,
+            "hash": "51632c06fc54a8f9"
           }
         ]
       ]
@@ -401,57 +401,57 @@
         [
           {
             "momento": "feita",
-            "tick": 3046,
-            "hash": "bb1ed89d9b8c8802"
+            "tick": 3036,
+            "hash": "12561aeaa7510ce7"
           },
           {
             "momento": "levada",
-            "tick": 3168,
-            "hash": "ef876a74b7f28366"
+            "tick": 3134,
+            "hash": "1f3b228adcb5ec99"
           },
           {
             "momento": "recebida",
-            "tick": 3201,
-            "hash": "87523195dfc2462c"
+            "tick": 3198,
+            "hash": "5cd20d1ff224df3a"
           }
         ],
         [
           {
             "momento": "feita",
-            "tick": 3548,
-            "hash": "9189a6fdb34b47ac"
+            "tick": 3274,
+            "hash": "f2a343ab7a37b557"
           },
           {
             "momento": "levada",
-            "tick": 3621,
-            "hash": "eafd340e66732a78"
+            "tick": 3480,
+            "hash": "4eb8784c79620992"
           },
           {
             "momento": "recebida",
-            "tick": 4156,
-            "hash": "18a8b21cf2ff33cd"
+            "tick": 4193,
+            "hash": "c7c1a26a7d42c8e4"
           }
         ],
         [
           {
             "momento": "feita",
-            "tick": 4760,
-            "hash": "51070b513161a2a1"
+            "tick": 4805,
+            "hash": "cff6e91158fbf4ef"
           },
           {
             "momento": "levada",
-            "tick": 4844,
-            "hash": "43511af8c047f2f0"
+            "tick": 4892,
+            "hash": "7780fcdd245447f4"
           },
           {
             "momento": "armazem",
-            "tick": 4846,
-            "hash": "9b7472d5aa52a947"
+            "tick": 4892,
+            "hash": "7780fcdd245447f4"
           },
           {
             "momento": "recebida",
-            "tick": 4891,
-            "hash": "d5a599c5957c44bd"
+            "tick": 4937,
+            "hash": "20f4897c35f02253"
           }
         ]
       ]
@@ -468,57 +468,57 @@
         [
           {
             "momento": "feita",
-            "tick": 6769,
-            "hash": "b11b28331d674807"
+            "tick": 9189,
+            "hash": "0cbf0613d4d7e0ca"
           },
           {
             "momento": "levada",
-            "tick": 6894,
-            "hash": "f19eedb2d5614c59"
+            "tick": 9425,
+            "hash": "b2d47f61311bb13d"
           },
           {
             "momento": "recebida",
-            "tick": 6991,
-            "hash": "efd76b18965cb033"
+            "tick": 9604,
+            "hash": "857f08f6bdcb814f"
           }
         ],
         [
           {
             "momento": "feita",
-            "tick": 3548,
-            "hash": "9189a6fdb34b47ac"
+            "tick": 3274,
+            "hash": "f2a343ab7a37b557"
           },
           {
             "momento": "levada",
-            "tick": 3621,
-            "hash": "eafd340e66732a78"
+            "tick": 3480,
+            "hash": "4eb8784c79620992"
           },
           {
             "momento": "recebida",
-            "tick": 4156,
-            "hash": "18a8b21cf2ff33cd"
+            "tick": 4193,
+            "hash": "c7c1a26a7d42c8e4"
           }
         ],
         [
           {
             "momento": "feita",
-            "tick": 15005,
-            "hash": "2dfe6bd3acacc323"
+            "tick": 10129,
+            "hash": "b6c2f1c085316492"
           },
           {
             "momento": "levada",
-            "tick": 15101,
-            "hash": "1a3a67aafe203a08"
+            "tick": 10299,
+            "hash": "a6bef1011cea14f7"
           },
           {
             "momento": "armazem",
-            "tick": 15130,
-            "hash": "cd5ddf62da44042d"
+            "tick": 10350,
+            "hash": "50b20551c3a0a30e"
           },
           {
             "momento": "recebida",
-            "tick": 20295,
-            "hash": "1b9dd08fe11e2d94"
+            "tick": 11322,
+            "hash": "08a4564fd071e82b"
           }
         ]
       ]
@@ -537,111 +537,111 @@
         [
           {
             "momento": "feita",
-            "tick": 13141,
-            "hash": "657f75a37a613189"
+            "tick": 24605,
+            "hash": "368933bc4e0b560b"
           },
           {
             "momento": "levada",
-            "tick": 15226,
-            "hash": "f9adfb5f2582ffe5"
+            "tick": 24726,
+            "hash": "49c0449290152cd1"
           },
           {
             "momento": "armazem",
-            "tick": 15357,
-            "hash": "3648359aa67bb096"
+            "tick": 24761,
+            "hash": "a223e81f529bcd42"
           },
           {
             "momento": "recebida",
-            "tick": 28022,
-            "hash": "995ac43784c21627"
+            "tick": 28239,
+            "hash": "e9830f4da6a3ed5b"
           }
         ],
         [
           {
             "momento": "feita",
-            "tick": 24466,
-            "hash": "47fe7c376bce2b41"
+            "tick": 25024,
+            "hash": "3e1606a90206c811"
           },
           {
             "momento": "levada",
-            "tick": 24673,
-            "hash": "0fe8dc7249c9a599"
+            "tick": 25116,
+            "hash": "3c5103eb2103c426"
           },
           {
             "momento": "armazem",
-            "tick": 24734,
-            "hash": "6f67e839417edc44"
+            "tick": 25157,
+            "hash": "3028150f0981dc47"
           },
           {
             "momento": "recebida",
-            "tick": 27998,
-            "hash": "414e177be3b18899"
+            "tick": 28419,
+            "hash": "2be78d7d1c063be7"
           }
         ],
         [
           {
             "momento": "feita",
-            "tick": 25186,
-            "hash": "90584594048f9bac"
+            "tick": 25399,
+            "hash": "6c6a7d65ecfdef02"
           },
           {
             "momento": "levada",
-            "tick": 25428,
-            "hash": "6be275ab52d6bc56"
+            "tick": 25507,
+            "hash": "bc61e158ca8c33b8"
           },
           {
             "momento": "armazem",
-            "tick": 25493,
-            "hash": "4391982892ccbf38"
+            "tick": 25546,
+            "hash": "706f3321629ace4d"
           },
           {
             "momento": "recebida",
-            "tick": 28106,
-            "hash": "d4897d69612ed388"
+            "tick": 28511,
+            "hash": "57e265d5f5a98084"
           }
         ],
         [
           {
             "momento": "feita",
-            "tick": 19732,
-            "hash": "ef6f7b0942705ec6"
-          },
-          {
-            "momento": "levada",
-            "tick": 19827,
-            "hash": "7b69d01804fe135e"
+            "tick": 21568,
+            "hash": "3d4ef708b5e9e840"
           },
           {
             "momento": "armazem",
-            "tick": 19880,
-            "hash": "c15e34a90ec46e2a"
+            "tick": 21613,
+            "hash": "24b93d28f18c92f3"
+          },
+          {
+            "momento": "levada",
+            "tick": 22059,
+            "hash": "d39be4757269ea61"
           },
           {
             "momento": "recebida",
-            "tick": 28206,
-            "hash": "c94fd07690adf3dd"
+            "tick": 28729,
+            "hash": "8720e352c6a407ce"
           }
         ],
         [
           {
             "momento": "feita",
-            "tick": 20753,
-            "hash": "69d8bf509817ec9a"
-          },
-          {
-            "momento": "levada",
-            "tick": 21384,
-            "hash": "6c9ddb822f6cb6c7"
+            "tick": 20968,
+            "hash": "fefc859ca260f82f"
           },
           {
             "momento": "armazem",
-            "tick": 21440,
-            "hash": "9006d9a889088001"
+            "tick": 21161,
+            "hash": "c3baf603ae80dc97"
+          },
+          {
+            "momento": "levada",
+            "tick": 21434,
+            "hash": "d788186e6c7964d2"
           },
           {
             "momento": "recebida",
-            "tick": 28218,
-            "hash": "bc78555f0d7f7e62"
+            "tick": 28924,
+            "hash": "2050dd3258a7b9be"
           }
         ]
       ]
@@ -660,111 +660,111 @@
         [
           {
             "momento": "feita",
-            "tick": 21303,
-            "hash": "88ee55a5526eac11"
+            "tick": 18915,
+            "hash": "e4083073e8d1b097"
           },
           {
             "momento": "levada",
-            "tick": 21622,
-            "hash": "84b612982de37cab"
+            "tick": 19034,
+            "hash": "14f191a61dfbba85"
           },
           {
             "momento": "armazem",
-            "tick": 21683,
-            "hash": "5a2b3e914c2133e9"
+            "tick": 19074,
+            "hash": "c7216e54d900b5bb"
           },
           {
             "momento": "recebida",
-            "tick": 28046,
-            "hash": "894193dee2c7a49f"
+            "tick": 28203,
+            "hash": "32dd58102ff49efd"
           }
         ],
         [
           {
             "momento": "feita",
-            "tick": 21678,
-            "hash": "52bc4ebba4c19950"
+            "tick": 19290,
+            "hash": "b4723b305ab0a969"
           },
           {
             "momento": "levada",
-            "tick": 21801,
-            "hash": "0c20938142768a34"
+            "tick": 19484,
+            "hash": "0fcd29d4d756f0d3"
           },
           {
             "momento": "armazem",
-            "tick": 21857,
-            "hash": "8b5987e12dabc7b4"
+            "tick": 19532,
+            "hash": "25f8ba75b5523186"
           },
           {
             "momento": "recebida",
-            "tick": 28058,
-            "hash": "772990969dcf3f6d"
+            "tick": 28619,
+            "hash": "a4c8419739d5c97c"
           }
         ],
         [
           {
             "momento": "feita",
-            "tick": 22053,
-            "hash": "ce071605a558ec65"
+            "tick": 19665,
+            "hash": "c4ebcde7d27f1cfe"
           },
           {
             "momento": "levada",
-            "tick": 22406,
-            "hash": "5031c32d3788c61b"
+            "tick": 19836,
+            "hash": "58f068fc4131db00"
           },
           {
             "momento": "armazem",
-            "tick": 22466,
-            "hash": "e405e53454420ca3"
+            "tick": 19889,
+            "hash": "6c7ca297bdff483a"
           },
           {
             "momento": "recebida",
-            "tick": 28186,
-            "hash": "a938f8250a172316"
+            "tick": 28535,
+            "hash": "f485eeb54582c508"
           }
         ],
         [
           {
             "momento": "feita",
-            "tick": 20865,
-            "hash": "afda8ac61aa4b47c"
+            "tick": 20072,
+            "hash": "20620352b9d383ee"
           },
           {
             "momento": "levada",
-            "tick": 21063,
-            "hash": "3178d90d08cfc689"
+            "tick": 20383,
+            "hash": "9213c976cc4fbe18"
           },
           {
             "momento": "armazem",
-            "tick": 21098,
-            "hash": "1264e3dd98062335"
+            "tick": 20432,
+            "hash": "5504103466ffa41a"
           },
           {
             "momento": "recebida",
-            "tick": 28243,
-            "hash": "00777786e9675a5c"
+            "tick": 29010,
+            "hash": "ab0a861f0b9657c7"
           }
         ],
         [
           {
             "momento": "feita",
-            "tick": 21240,
-            "hash": "b42f31caf221ae61"
+            "tick": 20447,
+            "hash": "d6e72a868055b236"
           },
           {
             "momento": "levada",
-            "tick": 21448,
-            "hash": "f29ebab7f4251176"
+            "tick": 20843,
+            "hash": "1c19c3b4026e8138"
           },
           {
             "momento": "armazem",
-            "tick": 21483,
-            "hash": "72468d53808f97b1"
+            "tick": 20892,
+            "hash": "18844abdd78fb46c"
           },
           {
             "momento": "recebida",
-            "tick": 28279,
-            "hash": "18c1176ab688d19f"
+            "tick": 28950,
+            "hash": "3431bcaaa2b5826e"
           }
         ]
       ]
@@ -780,40 +780,40 @@
         [
           {
             "momento": "feita",
-            "tick": 8655,
-            "hash": "99c65cbc7cae8d99"
+            "tick": 7114,
+            "hash": "913b9e87c9d2c99f"
           },
           {
             "momento": "levada",
-            "tick": 8837,
-            "hash": "f27091416c0c4928"
+            "tick": 7256,
+            "hash": "5f3899e3c3959381"
           },
           {
             "momento": "recebida",
-            "tick": 9723,
-            "hash": "f840a47810c3a047"
+            "tick": 7820,
+            "hash": "a0d9dda3a9c7a691"
           }
         ],
         [
           {
             "momento": "feita",
-            "tick": 20673,
-            "hash": "907f924e5c7069b3"
+            "tick": 26010,
+            "hash": "7fb1606caa568577"
           },
           {
             "momento": "levada",
-            "tick": 21251,
-            "hash": "13337d91bf02e929"
+            "tick": 26085,
+            "hash": "da1417ad7a101c3b"
           },
           {
             "momento": "armazem",
-            "tick": 21287,
-            "hash": "6433beb621bf1382"
+            "tick": 26144,
+            "hash": "cfce7b06aa730b96"
           },
           {
             "momento": "recebida",
-            "tick": 27805,
-            "hash": "9b58bf0bce5ed4bb"
+            "tick": 28192,
+            "hash": "2fcca233e63a05d9"
           }
         ]
       ]
@@ -823,12 +823,12 @@
     {
       "mercadoria": "stone",
       "momento": "feita",
-      "tick": 1001,
-      "hash": "015c408e181ab616",
+      "tick": 1009,
+      "hash": "02400d07c5227167",
       "clima": "chuva",
       "casa": "quarry",
       "visto": {
-        "tick": 1001,
+        "tick": 1009,
         "carga": null,
         "clipe": "civil.bater",
         "trabalha": false,
@@ -850,12 +850,12 @@
     {
       "mercadoria": "stone",
       "momento": "levada",
-      "tick": 1479,
-      "hash": "09a169442c41e404",
+      "tick": 1486,
+      "hash": "bdcc1564f0d50a3c",
       "clima": "chuva",
       "casa": "quarry > sawmill",
       "visto": {
-        "tick": 1479,
+        "tick": 1486,
         "carga": "stone",
         "clipe": "civil.carregar",
         "trabalha": null,
@@ -877,12 +877,12 @@
     {
       "mercadoria": "tree_trunk",
       "momento": "feita",
-      "tick": 1483,
-      "hash": "3c05cdf2ec5f2332",
+      "tick": 1489,
+      "hash": "1a22fddb7e841dd8",
       "clima": "chuva",
       "casa": "woodcutters",
       "visto": {
-        "tick": 1483,
+        "tick": 1489,
         "carga": null,
         "clipe": "civil.bater",
         "trabalha": false,
@@ -904,12 +904,12 @@
     {
       "mercadoria": "stone",
       "momento": "recebida",
-      "tick": 1537,
-      "hash": "c0b58ad11e74de6a",
+      "tick": 1541,
+      "hash": "c6a30720df4f618c",
       "clima": "chuva",
       "casa": "sawmill",
       "visto": {
-        "tick": 1537,
+        "tick": 1541,
         "carga": null,
         "clipe": null,
         "trabalha": false,
@@ -931,12 +931,12 @@
     {
       "mercadoria": "tree_trunk",
       "momento": "levada",
-      "tick": 1854,
-      "hash": "5454a51c09b6b5be",
+      "tick": 1860,
+      "hash": "93f7f6efc973fa5e",
       "clima": "chuva",
       "casa": "woodcutters > sawmill",
       "visto": {
-        "tick": 1854,
+        "tick": 1860,
         "carga": "tree_trunk",
         "clipe": "civil.carregar",
         "trabalha": null,
@@ -958,12 +958,12 @@
     {
       "mercadoria": "timber",
       "momento": "feita",
-      "tick": 2146,
-      "hash": "75851f8ce2919aca",
+      "tick": 2152,
+      "hash": "3e155ba014ed34c6",
       "clima": "chuva",
       "casa": "sawmill",
       "visto": {
-        "tick": 2146,
+        "tick": 2152,
         "carga": null,
         "clipe": null,
         "trabalha": true,
@@ -985,12 +985,12 @@
     {
       "mercadoria": "timber",
       "momento": "levada",
-      "tick": 2254,
-      "hash": "e821fa0c4b3cbdf7",
+      "tick": 2259,
+      "hash": "040554335521a1c5",
       "clima": "chuva",
       "casa": "sawmill > storehouse",
       "visto": {
-        "tick": 2254,
+        "tick": 2259,
         "carga": "timber",
         "clipe": "civil.carregar",
         "trabalha": null,
@@ -1012,12 +1012,12 @@
     {
       "mercadoria": "timber",
       "momento": "armazem",
-      "tick": 2255,
-      "hash": "e6f05d4795df29e0",
+      "tick": 2260,
+      "hash": "7c7c9a307afc8d0d",
       "clima": "chuva",
       "casa": "storehouse",
       "visto": {
-        "tick": 2255,
+        "tick": 2260,
         "carga": "timber",
         "clipe": "civil.carregar",
         "trabalha": false,
@@ -1039,12 +1039,12 @@
     {
       "mercadoria": "timber",
       "momento": "recebida",
-      "tick": 2275,
-      "hash": "f378a5979dc518ce",
+      "tick": 2289,
+      "hash": "82eef43fc9e2e491",
       "clima": "chuva",
       "casa": "storehouse",
       "visto": {
-        "tick": 2275,
+        "tick": 2289,
         "carga": null,
         "clipe": null,
         "trabalha": false,
@@ -1066,12 +1066,12 @@
     {
       "mercadoria": "tree_trunk",
       "momento": "recebida",
-      "tick": 2634,
-      "hash": "2c808d53c90bdbb3",
+      "tick": 2641,
+      "hash": "c3e67a65ae4ffe81",
       "clima": "chuva",
       "casa": "sawmill",
       "visto": {
-        "tick": 2634,
+        "tick": 2641,
         "carga": null,
         "clipe": null,
         "trabalha": true,
@@ -1093,12 +1093,12 @@
     {
       "mercadoria": "gold_ore",
       "momento": "feita",
-      "tick": 3046,
-      "hash": "bb1ed89d9b8c8802",
+      "tick": 3036,
+      "hash": "12561aeaa7510ce7",
       "clima": "chuva",
       "casa": "gold_mine",
       "visto": {
-        "tick": 3046,
+        "tick": 3036,
         "carga": null,
         "clipe": null,
         "trabalha": true,
@@ -1120,26 +1120,26 @@
     {
       "mercadoria": "gold_ore",
       "momento": "levada",
-      "tick": 3168,
-      "hash": "ef876a74b7f28366",
+      "tick": 3134,
+      "hash": "1f3b228adcb5ec99",
       "clima": "passagem",
       "casa": "gold_mine > storehouse",
       "visto": {
-        "tick": 3168,
+        "tick": 3134,
         "carga": "gold_ore",
         "clipe": "civil.carregar",
         "trabalha": null,
         "estadoDaCasa": null,
         "pilha": 0,
         "foco": {
-          "x": 25.3,
+          "x": 24.7,
           "z": 33.5
         }
       },
       "camera": {
         "pxPorCelula": 80,
         "centro": [
-          25.3,
+          24.7,
           33.5
         ]
       }
@@ -1147,12 +1147,12 @@
     {
       "mercadoria": "gold_ore",
       "momento": "recebida",
-      "tick": 3201,
-      "hash": "87523195dfc2462c",
+      "tick": 3198,
+      "hash": "5cd20d1ff224df3a",
       "clima": "passagem",
       "casa": "storehouse",
       "visto": {
-        "tick": 3201,
+        "tick": 3198,
         "carga": null,
         "clipe": null,
         "trabalha": false,
@@ -1174,17 +1174,17 @@
     {
       "mercadoria": "coal",
       "momento": "feita",
-      "tick": 3548,
-      "hash": "9189a6fdb34b47ac",
-      "clima": "seca",
+      "tick": 3274,
+      "hash": "f2a343ab7a37b557",
+      "clima": "passagem",
       "casa": "coal_mine",
       "visto": {
-        "tick": 3548,
+        "tick": 3274,
         "carga": null,
         "clipe": null,
         "trabalha": true,
         "estadoDaCasa": "pronto",
-        "pilha": 1,
+        "pilha": 0,
         "foco": {
           "x": 20.5,
           "z": 30
@@ -1201,26 +1201,26 @@
     {
       "mercadoria": "coal",
       "momento": "levada",
-      "tick": 3621,
-      "hash": "eafd340e66732a78",
-      "clima": "seca",
+      "tick": 3480,
+      "hash": "4eb8784c79620992",
+      "clima": "passagem",
       "casa": "coal_mine > storehouse",
       "visto": {
-        "tick": 3621,
+        "tick": 3480,
         "carga": "coal",
         "clipe": "civil.carregar",
         "trabalha": null,
         "estadoDaCasa": null,
         "pilha": 0,
         "foco": {
-          "x": 25,
+          "x": 24.9,
           "z": 33.5
         }
       },
       "camera": {
         "pxPorCelula": 80,
         "centro": [
-          25,
+          24.9,
           33.5
         ]
       }
@@ -1228,12 +1228,12 @@
     {
       "mercadoria": "coal",
       "momento": "recebida",
-      "tick": 4156,
-      "hash": "18a8b21cf2ff33cd",
+      "tick": 4193,
+      "hash": "c7c1a26a7d42c8e4",
       "clima": "seca",
       "casa": "metallurgists",
       "visto": {
-        "tick": 4156,
+        "tick": 4193,
         "carga": null,
         "clipe": null,
         "trabalha": false,
@@ -1255,12 +1255,12 @@
     {
       "mercadoria": "gold",
       "momento": "feita",
-      "tick": 4760,
-      "hash": "51070b513161a2a1",
+      "tick": 4805,
+      "hash": "cff6e91158fbf4ef",
       "clima": "seca",
       "casa": "metallurgists",
       "visto": {
-        "tick": 4760,
+        "tick": 4805,
         "carga": null,
         "clipe": null,
         "trabalha": true,
@@ -1282,26 +1282,26 @@
     {
       "mercadoria": "gold",
       "momento": "levada",
-      "tick": 4844,
-      "hash": "43511af8c047f2f0",
+      "tick": 4892,
+      "hash": "7780fcdd245447f4",
       "clima": "seca",
       "casa": "metallurgists > storehouse",
       "visto": {
-        "tick": 4844,
+        "tick": 4892,
         "carga": "gold",
         "clipe": "civil.carregar",
         "trabalha": null,
         "estadoDaCasa": null,
         "pilha": 0,
         "foco": {
-          "x": 35,
+          "x": 34.666666666666664,
           "z": 33.5
         }
       },
       "camera": {
         "pxPorCelula": 80,
         "centro": [
-          35,
+          34.666666666666664,
           33.5
         ]
       }
@@ -1309,12 +1309,12 @@
     {
       "mercadoria": "gold",
       "momento": "armazem",
-      "tick": 4846,
-      "hash": "9b7472d5aa52a947",
+      "tick": 4892,
+      "hash": "7780fcdd245447f4",
       "clima": "seca",
       "casa": "storehouse",
       "visto": {
-        "tick": 4846,
+        "tick": 4892,
         "carga": "gold",
         "clipe": "civil.carregar",
         "trabalha": false,
@@ -1336,12 +1336,12 @@
     {
       "mercadoria": "gold",
       "momento": "recebida",
-      "tick": 4891,
-      "hash": "d5a599c5957c44bd",
+      "tick": 4937,
+      "hash": "20f4897c35f02253",
       "clima": "seca",
       "casa": "schoolhouse",
       "visto": {
-        "tick": 4891,
+        "tick": 4937,
         "carga": null,
         "clipe": null,
         "trabalha": false,
@@ -1363,17 +1363,17 @@
     {
       "mercadoria": "fish",
       "momento": "feita",
-      "tick": 6518,
-      "hash": "03cd3e176d653513",
+      "tick": 6125,
+      "hash": "7525ec95e9974595",
       "clima": "seca",
       "casa": "fishermans",
       "visto": {
-        "tick": 6518,
+        "tick": 6125,
         "carga": null,
         "clipe": "civil.pescar",
         "trabalha": false,
         "estadoDaCasa": "pronto",
-        "pilha": 1,
+        "pilha": 0,
         "foco": {
           "x": 32.5,
           "z": 23.5
@@ -1388,122 +1388,41 @@
       }
     },
     {
-      "mercadoria": "iron_ore",
-      "momento": "feita",
-      "tick": 6769,
-      "hash": "b11b28331d674807",
-      "clima": "seca",
-      "casa": "iron_mine",
-      "visto": {
-        "tick": 6769,
-        "carga": null,
-        "clipe": null,
-        "trabalha": true,
-        "estadoDaCasa": "pronto",
-        "pilha": 1,
-        "foco": {
-          "x": 19.5,
-          "z": 34.5
-        }
-      },
-      "camera": {
-        "pxPorCelula": 80,
-        "centro": [
-          19.5,
-          34.1
-        ]
-      }
-    },
-    {
-      "mercadoria": "iron_ore",
-      "momento": "levada",
-      "tick": 6894,
-      "hash": "f19eedb2d5614c59",
-      "clima": "seca",
-      "casa": "iron_mine > storehouse",
-      "visto": {
-        "tick": 6894,
-        "carga": "iron_ore",
-        "clipe": "civil.carregar",
-        "trabalha": null,
-        "estadoDaCasa": null,
-        "pilha": 0,
-        "foco": {
-          "x": 22.5,
-          "z": 33.666666666666664
-        }
-      },
-      "camera": {
-        "pxPorCelula": 80,
-        "centro": [
-          22.5,
-          33.666666666666664
-        ]
-      }
-    },
-    {
-      "mercadoria": "iron_ore",
-      "momento": "recebida",
-      "tick": 6991,
-      "hash": "efd76b18965cb033",
-      "clima": "seca",
-      "casa": "storehouse",
-      "visto": {
-        "tick": 6991,
-        "carga": null,
-        "clipe": null,
-        "trabalha": false,
-        "estadoDaCasa": "pronto",
-        "pilha": 2,
-        "foco": {
-          "x": 30.9,
-          "z": 32.69
-        }
-      },
-      "camera": {
-        "pxPorCelula": 80,
-        "centro": [
-          30.9,
-          32.29
-        ]
-      }
-    },
-    {
       "mercadoria": "fish",
       "momento": "levada",
-      "tick": 7086,
-      "hash": "eb05e77610673823",
+      "tick": 6753,
+      "hash": "50bcda2cd46d0957",
       "clima": "seca",
       "casa": "fishermans > storehouse",
       "visto": {
-        "tick": 7086,
+        "tick": 6753,
         "carga": "fish",
         "clipe": "civil.carregar",
         "trabalha": null,
         "estadoDaCasa": null,
         "pilha": 0,
         "foco": {
-          "x": 36.5,
-          "z": 33.5
+          "x": 37.5,
+          "z": 33.166666666666664
         }
       },
       "camera": {
         "pxPorCelula": 80,
         "centro": [
-          36.5,
-          33.5
+          37.5,
+          33.166666666666664
         ]
       }
     },
     {
       "mercadoria": "fish",
       "momento": "armazem",
-      "tick": 7097,
-      "hash": "4d6ca2b27716790c",
+      "tick": 6772,
+      "hash": "91b2b5a41a23233e",
       "clima": "seca",
       "casa": "storehouse",
       "visto": {
-        "tick": 7097,
+        "tick": 6772,
         "carga": "fish",
         "clipe": "civil.carregar",
         "trabalha": false,
@@ -1525,39 +1444,39 @@
     {
       "mercadoria": "fish",
       "momento": "recebida",
-      "tick": 7128,
-      "hash": "c76dfb67cb218265",
+      "tick": 6857,
+      "hash": "aa126d0bc73372e1",
       "clima": "seca",
-      "casa": "storehouse",
+      "casa": "inn",
       "visto": {
-        "tick": 7128,
+        "tick": 6857,
         "carga": null,
         "clipe": null,
         "trabalha": false,
         "estadoDaCasa": "pronto",
         "pilha": 1,
         "foco": {
-          "x": 31.5,
-          "z": 32.38
+          "x": 25.28,
+          "z": 25.86249999463558
         }
       },
       "camera": {
         "pxPorCelula": 80,
         "centro": [
-          31.5,
-          31.980000000000004
+          25.28,
+          25.462499994635582
         ]
       }
     },
     {
       "mercadoria": "corn",
       "momento": "feita",
-      "tick": 8655,
-      "hash": "99c65cbc7cae8d99",
-      "clima": "chuva",
+      "tick": 7114,
+      "hash": "913b9e87c9d2c99f",
+      "clima": "seca",
       "casa": "farm",
       "visto": {
-        "tick": 8655,
+        "tick": 7114,
         "carga": null,
         "clipe": "civil.colher",
         "trabalha": false,
@@ -1579,120 +1498,174 @@
     {
       "mercadoria": "corn",
       "momento": "levada",
-      "tick": 8837,
-      "hash": "f27091416c0c4928",
-      "clima": "chuva",
-      "casa": "farm > mill",
+      "tick": 7256,
+      "hash": "5f3899e3c3959381",
+      "clima": "passagem",
+      "casa": "farm > storehouse",
       "visto": {
-        "tick": 8837,
+        "tick": 7256,
         "carga": "corn",
         "clipe": "civil.carregar",
         "trabalha": null,
         "estadoDaCasa": null,
         "pilha": 0,
         "foco": {
-          "x": 26.7,
-          "z": 33.5
+          "x": 31.5,
+          "z": 36.7
         }
       },
       "camera": {
         "pxPorCelula": 80,
         "centro": [
-          26.7,
-          33.5
+          31.5,
+          36.7
+        ]
+      }
+    },
+    {
+      "mercadoria": "corn",
+      "momento": "recebida",
+      "tick": 7820,
+      "hash": "a0d9dda3a9c7a691",
+      "clima": "chuva",
+      "casa": "storehouse",
+      "visto": {
+        "tick": 7820,
+        "carga": null,
+        "clipe": null,
+        "trabalha": false,
+        "estadoDaCasa": "pronto",
+        "pilha": 3,
+        "foco": {
+          "x": 30.9,
+          "z": 32.69
+        }
+      },
+      "camera": {
+        "pxPorCelula": 80,
+        "centro": [
+          30.9,
+          32.29
         ]
       }
     },
     {
       "mercadoria": "wine",
       "momento": "feita",
-      "tick": 8893,
-      "hash": "dd00c6eea7077e6a",
+      "tick": 9009,
+      "hash": "8fbbbe2980b79f65",
       "clima": "chuva",
       "casa": "wineyard",
       "visto": {
-        "tick": 8893,
+        "tick": 9009,
         "carga": null,
         "clipe": "civil.colher",
         "trabalha": false,
         "estadoDaCasa": "pronto",
         "pilha": 0,
         "foco": {
-          "x": 22.5,
-          "z": 32.5
+          "x": 23.5,
+          "z": 37.5
         }
       },
       "camera": {
         "pxPorCelula": 80,
         "centro": [
-          22.5,
-          32.1
+          23.5,
+          37.1
         ]
       }
     },
     {
-      "mercadoria": "flour",
+      "mercadoria": "iron_ore",
       "momento": "feita",
-      "tick": 9240,
-      "hash": "68ec4f017a6af0dc",
+      "tick": 9189,
+      "hash": "0cbf0613d4d7e0ca",
       "clima": "chuva",
-      "casa": "mill",
+      "casa": "iron_mine",
       "visto": {
-        "tick": 9240,
+        "tick": 9189,
         "carga": null,
         "clipe": null,
         "trabalha": true,
         "estadoDaCasa": "pronto",
-        "pilha": 0,
+        "pilha": 5,
         "foco": {
-          "x": 25.5,
-          "z": 38.5
+          "x": 19.5,
+          "z": 34.5
         }
       },
       "camera": {
         "pxPorCelula": 80,
         "centro": [
-          25.5,
-          38.1
+          19.5,
+          34.1
         ]
       }
     },
     {
-      "mercadoria": "flour",
+      "mercadoria": "iron_ore",
       "momento": "levada",
-      "tick": 9400,
-      "hash": "dd3746b98072f9b5",
+      "tick": 9425,
+      "hash": "b2d47f61311bb13d",
       "clima": "chuva",
-      "casa": "mill > storehouse",
+      "casa": "iron_mine > storehouse",
       "visto": {
-        "tick": 9400,
-        "carga": "flour",
+        "tick": 9425,
+        "carga": "iron_ore",
         "clipe": "civil.carregar",
         "trabalha": null,
         "estadoDaCasa": null,
         "pilha": 0,
         "foco": {
           "x": 22.5,
-          "z": 33.9
+          "z": 33.7
         }
       },
       "camera": {
         "pxPorCelula": 80,
         "centro": [
           22.5,
-          33.9
+          33.7
+        ]
+      }
+    },
+    {
+      "mercadoria": "iron_ore",
+      "momento": "recebida",
+      "tick": 9604,
+      "hash": "857f08f6bdcb814f",
+      "clima": "chuva",
+      "casa": "storehouse",
+      "visto": {
+        "tick": 9604,
+        "carga": null,
+        "clipe": null,
+        "trabalha": false,
+        "estadoDaCasa": "pronto",
+        "pilha": 5,
+        "foco": {
+          "x": 30.9,
+          "z": 32.38
+        }
+      },
+      "camera": {
+        "pxPorCelula": 80,
+        "centro": [
+          30.9,
+          31.980000000000004
         ]
       }
     },
     {
       "mercadoria": "wine",
       "momento": "levada",
-      "tick": 9457,
-      "hash": "be3345c945ee657b",
+      "tick": 9703,
+      "hash": "5ff7659ce76e10c3",
       "clima": "chuva",
       "casa": "wineyard > storehouse",
       "visto": {
-        "tick": 9457,
+        "tick": 9703,
         "carga": "wine",
         "clipe": "civil.carregar",
         "trabalha": null,
@@ -1714,12 +1687,12 @@
     {
       "mercadoria": "wine",
       "momento": "armazem",
-      "tick": 9495,
-      "hash": "de2e2db33d203380",
+      "tick": 9745,
+      "hash": "4dcf416fb921d245",
       "clima": "chuva",
       "casa": "storehouse",
       "visto": {
-        "tick": 9495,
+        "tick": 9745,
         "carga": "wine",
         "clipe": "civil.carregar",
         "trabalha": false,
@@ -1741,12 +1714,12 @@
     {
       "mercadoria": "wine",
       "momento": "recebida",
-      "tick": 9543,
-      "hash": "93455e5c20d7acca",
+      "tick": 9796,
+      "hash": "923d844449e30a24",
       "clima": "chuva",
       "casa": "inn",
       "visto": {
-        "tick": 9543,
+        "tick": 9796,
         "carga": null,
         "clipe": null,
         "trabalha": false,
@@ -1766,122 +1739,257 @@
       }
     },
     {
-      "mercadoria": "corn",
-      "momento": "recebida",
-      "tick": 9723,
-      "hash": "f840a47810c3a047",
-      "clima": "chuva",
-      "casa": "mill",
-      "visto": {
-        "tick": 9723,
-        "carga": null,
-        "clipe": null,
-        "trabalha": true,
-        "estadoDaCasa": "pronto",
-        "pilha": 1,
-        "foco": {
-          "x": 24.32,
-          "z": 39.48
-        }
-      },
-      "camera": {
-        "pxPorCelula": 80,
-        "centro": [
-          24.32,
-          39.08
-        ]
-      }
-    },
-    {
-      "mercadoria": "flour",
-      "momento": "recebida",
-      "tick": 10564,
-      "hash": "65df17289f234ea0",
-      "clima": "chuva",
-      "casa": "storehouse",
-      "visto": {
-        "tick": 10564,
-        "carga": null,
-        "clipe": null,
-        "trabalha": false,
-        "estadoDaCasa": "pronto",
-        "pilha": 4,
-        "foco": {
-          "x": 30.9,
-          "z": 32.38
-        }
-      },
-      "camera": {
-        "pxPorCelula": 80,
-        "centro": [
-          30.9,
-          31.980000000000004
-        ]
-      }
-    },
-    {
-      "mercadoria": "loaves",
+      "mercadoria": "iron",
       "momento": "feita",
-      "tick": 10928,
-      "hash": "48053e12804d83ff",
-      "clima": "passagem",
-      "casa": "bakery",
+      "tick": 10129,
+      "hash": "b6c2f1c085316492",
+      "clima": "chuva",
+      "casa": "iron_smithy",
       "visto": {
-        "tick": 10928,
+        "tick": 10129,
         "carga": null,
         "clipe": null,
         "trabalha": true,
         "estadoDaCasa": "pronto",
         "pilha": 0,
         "foco": {
-          "x": 28.5,
-          "z": 20.5
+          "x": 29,
+          "z": 21
         }
       },
       "camera": {
         "pxPorCelula": 80,
         "centro": [
-          28.5,
-          20.1
+          29,
+          20.6
         ]
       }
     },
     {
-      "mercadoria": "loaves",
+      "mercadoria": "iron",
       "momento": "levada",
-      "tick": 11067,
-      "hash": "70feb7f627a2525c",
-      "clima": "passagem",
-      "casa": "bakery > storehouse",
+      "tick": 10299,
+      "hash": "a6bef1011cea14f7",
+      "clima": "chuva",
+      "casa": "iron_smithy > storehouse",
       "visto": {
-        "tick": 11067,
-        "carga": "loaves",
+        "tick": 10299,
+        "carga": "iron",
         "clipe": "civil.carregar",
         "trabalha": null,
         "estadoDaCasa": null,
         "pilha": 0,
         "foco": {
-          "x": 24.9,
+          "x": 25.3,
           "z": 26.5
         }
       },
       "camera": {
         "pxPorCelula": 80,
         "centro": [
-          24.9,
+          25.3,
           26.5
+        ]
+      }
+    },
+    {
+      "mercadoria": "iron",
+      "momento": "armazem",
+      "tick": 10350,
+      "hash": "50b20551c3a0a30e",
+      "clima": "chuva",
+      "casa": "storehouse",
+      "visto": {
+        "tick": 10350,
+        "carga": "iron",
+        "clipe": "civil.carregar",
+        "trabalha": false,
+        "estadoDaCasa": "pronto",
+        "pilha": 0,
+        "foco": {
+          "x": 29.5,
+          "z": 33.5
+        }
+      },
+      "camera": {
+        "pxPorCelula": 80,
+        "centro": [
+          29.5,
+          33.1
+        ]
+      }
+    },
+    {
+      "mercadoria": "flour",
+      "momento": "feita",
+      "tick": 10656,
+      "hash": "bac208fe51cffbe3",
+      "clima": "chuva",
+      "casa": "mill",
+      "visto": {
+        "tick": 10656,
+        "carga": null,
+        "clipe": null,
+        "trabalha": true,
+        "estadoDaCasa": "pronto",
+        "pilha": 0,
+        "foco": {
+          "x": 29.5,
+          "z": 41.5
+        }
+      },
+      "camera": {
+        "pxPorCelula": 80,
+        "centro": [
+          29.5,
+          41.1
+        ]
+      }
+    },
+    {
+      "mercadoria": "flour",
+      "momento": "levada",
+      "tick": 10762,
+      "hash": "bf992b624c008c58",
+      "clima": "chuva",
+      "casa": "mill > bakery",
+      "visto": {
+        "tick": 10762,
+        "carga": "flour",
+        "clipe": "civil.carregar",
+        "trabalha": null,
+        "estadoDaCasa": null,
+        "pilha": 0,
+        "foco": {
+          "x": 29.5,
+          "z": 33.5
+        }
+      },
+      "camera": {
+        "pxPorCelula": 80,
+        "centro": [
+          29.5,
+          33.5
+        ]
+      }
+    },
+    {
+      "mercadoria": "loaves",
+      "momento": "feita",
+      "tick": 11056,
+      "hash": "8329ee40b58d42de",
+      "clima": "passagem",
+      "casa": "bakery",
+      "visto": {
+        "tick": 11056,
+        "carga": null,
+        "clipe": null,
+        "trabalha": true,
+        "estadoDaCasa": "pronto",
+        "pilha": 0,
+        "foco": {
+          "x": 16.5,
+          "z": 31.5
+        }
+      },
+      "camera": {
+        "pxPorCelula": 80,
+        "centro": [
+          16.5,
+          31.1
+        ]
+      }
+    },
+    {
+      "mercadoria": "pigs",
+      "momento": "feita",
+      "tick": 11273,
+      "hash": "2d196d77c3843adb",
+      "clima": "passagem",
+      "casa": "swine_farm",
+      "visto": {
+        "tick": 11273,
+        "carga": null,
+        "clipe": null,
+        "trabalha": true,
+        "estadoDaCasa": "pronto",
+        "pilha": 0,
+        "foco": {
+          "x": 34,
+          "z": 42.5
+        }
+      },
+      "camera": {
+        "pxPorCelula": 80,
+        "centro": [
+          34,
+          42.1
+        ]
+      }
+    },
+    {
+      "mercadoria": "skins",
+      "momento": "feita",
+      "tick": 11273,
+      "hash": "2d196d77c3843adb",
+      "clima": "passagem",
+      "casa": "swine_farm",
+      "visto": {
+        "tick": 11273,
+        "carga": null,
+        "clipe": null,
+        "trabalha": true,
+        "estadoDaCasa": "pronto",
+        "pilha": 0,
+        "foco": {
+          "x": 34,
+          "z": 42.5
+        }
+      },
+      "camera": {
+        "pxPorCelula": 80,
+        "centro": [
+          34,
+          42.1
+        ]
+      }
+    },
+    {
+      "mercadoria": "loaves",
+      "momento": "levada",
+      "tick": 11279,
+      "hash": "3a2c6b9ecaad2969",
+      "clima": "passagem",
+      "casa": "bakery > storehouse",
+      "visto": {
+        "tick": 11279,
+        "carga": "loaves",
+        "clipe": "civil.carregar",
+        "trabalha": null,
+        "estadoDaCasa": null,
+        "pilha": 0,
+        "foco": {
+          "x": 27.5,
+          "z": 33.5
+        }
+      },
+      "camera": {
+        "pxPorCelula": 80,
+        "centro": [
+          27.5,
+          33.5
         ]
       }
     },
     {
       "mercadoria": "loaves",
       "momento": "armazem",
-      "tick": 11122,
-      "hash": "5ce454973c00dfe2",
+      "tick": 11289,
+      "hash": "d1b297ca40c4dd88",
       "clima": "passagem",
       "casa": "storehouse",
       "visto": {
-        "tick": 11122,
+        "tick": 11289,
         "carga": "loaves",
         "clipe": "civil.carregar",
         "trabalha": false,
@@ -1901,14 +2009,41 @@
       }
     },
     {
+      "mercadoria": "iron",
+      "momento": "recebida",
+      "tick": 11322,
+      "hash": "08a4564fd071e82b",
+      "clima": "passagem",
+      "casa": "storehouse",
+      "visto": {
+        "tick": 11322,
+        "carga": null,
+        "clipe": null,
+        "trabalha": false,
+        "estadoDaCasa": "pronto",
+        "pilha": 4,
+        "foco": {
+          "x": 30.9,
+          "z": 32.69
+        }
+      },
+      "camera": {
+        "pxPorCelula": 80,
+        "centro": [
+          30.9,
+          32.29
+        ]
+      }
+    },
+    {
       "mercadoria": "loaves",
       "momento": "recebida",
-      "tick": 11173,
-      "hash": "f34cbcb26089882d",
+      "tick": 11342,
+      "hash": "9bbca7be6eb998a2",
       "clima": "passagem",
       "casa": "inn",
       "visto": {
-        "tick": 11173,
+        "tick": 11342,
         "carga": null,
         "clipe": null,
         "trabalha": false,
@@ -1928,312 +2063,312 @@
       }
     },
     {
-      "mercadoria": "hand_axe",
-      "momento": "feita",
-      "tick": 13141,
-      "hash": "657f75a37a613189",
-      "clima": "seca",
-      "casa": "weapons_workshop",
-      "visto": {
-        "tick": 13141,
-        "carga": null,
-        "clipe": null,
-        "trabalha": true,
-        "estadoDaCasa": "pronto",
-        "pilha": 0,
-        "foco": {
-          "x": 33,
-          "z": 21
-        }
-      },
-      "camera": {
-        "pxPorCelula": 80,
-        "centro": [
-          33,
-          20.6
-        ]
-      }
-    },
-    {
-      "mercadoria": "pigs",
-      "momento": "feita",
-      "tick": 13709,
-      "hash": "2db5114c3a5614c5",
-      "clima": "seca",
-      "casa": "swine_farm",
-      "visto": {
-        "tick": 13709,
-        "carga": null,
-        "clipe": null,
-        "trabalha": true,
-        "estadoDaCasa": "pronto",
-        "pilha": 0,
-        "foco": {
-          "x": 16,
-          "z": 31.5
-        }
-      },
-      "camera": {
-        "pxPorCelula": 80,
-        "centro": [
-          16,
-          31.1
-        ]
-      }
-    },
-    {
-      "mercadoria": "skins",
-      "momento": "feita",
-      "tick": 13709,
-      "hash": "2db5114c3a5614c5",
-      "clima": "seca",
-      "casa": "swine_farm",
-      "visto": {
-        "tick": 13709,
-        "carga": null,
-        "clipe": null,
-        "trabalha": true,
-        "estadoDaCasa": "pronto",
-        "pilha": 0,
-        "foco": {
-          "x": 16,
-          "z": 31.5
-        }
-      },
-      "camera": {
-        "pxPorCelula": 80,
-        "centro": [
-          16,
-          31.1
-        ]
-      }
-    },
-    {
-      "mercadoria": "skins",
-      "momento": "levada",
-      "tick": 13833,
-      "hash": "cac6ecc69a0356a1",
-      "clima": "seca",
-      "casa": "swine_farm > tannery",
-      "visto": {
-        "tick": 13833,
-        "carga": "skins",
-        "clipe": "civil.carregar",
-        "trabalha": null,
-        "estadoDaCasa": null,
-        "pilha": 0,
-        "foco": {
-          "x": 28.5,
-          "z": 32
-        }
-      },
-      "camera": {
-        "pxPorCelula": 80,
-        "centro": [
-          28.5,
-          32
-        ]
-      }
-    },
-    {
       "mercadoria": "pigs",
       "momento": "levada",
-      "tick": 14429,
-      "hash": "46bf66f87ddddaed",
+      "tick": 11374,
+      "hash": "b8d6f18a2bead7d9",
       "clima": "seca",
       "casa": "swine_farm > storehouse",
       "visto": {
-        "tick": 14429,
+        "tick": 11374,
         "carga": "pigs",
         "clipe": "civil.carregar",
         "trabalha": null,
         "estadoDaCasa": null,
         "pilha": 0,
         "foco": {
-          "x": 27.5,
-          "z": 33.5
-        }
-      },
-      "camera": {
-        "pxPorCelula": 80,
-        "centro": [
-          27.5,
-          33.5
-        ]
-      }
-    },
-    {
-      "mercadoria": "leather",
-      "momento": "feita",
-      "tick": 14494,
-      "hash": "b31b1deb48685638",
-      "clima": "seca",
-      "casa": "tannery",
-      "visto": {
-        "tick": 14494,
-        "carga": null,
-        "clipe": null,
-        "trabalha": true,
-        "estadoDaCasa": "pronto",
-        "pilha": 0,
-        "foco": {
-          "x": 21.5,
-          "z": 25
-        }
-      },
-      "camera": {
-        "pxPorCelula": 80,
-        "centro": [
-          21.5,
-          24.6
-        ]
-      }
-    },
-    {
-      "mercadoria": "stone",
-      "momento": "armazem",
-      "tick": 14658,
-      "hash": "f6b6c5c67ac91064",
-      "clima": "seca",
-      "casa": "storehouse",
-      "visto": {
-        "tick": 14658,
-        "carga": "stone",
-        "clipe": "civil.carregar",
-        "trabalha": false,
-        "estadoDaCasa": "pronto",
-        "pilha": 1,
-        "foco": {
-          "x": 29.5,
-          "z": 33.5
-        }
-      },
-      "camera": {
-        "pxPorCelula": 80,
-        "centro": [
-          29.5,
-          33.1
-        ]
-      }
-    },
-    {
-      "mercadoria": "leather",
-      "momento": "levada",
-      "tick": 14833,
-      "hash": "32050c6630209df7",
-      "clima": "seca",
-      "casa": "tannery > storehouse",
-      "visto": {
-        "tick": 14833,
-        "carga": "leather",
-        "clipe": "civil.carregar",
-        "trabalha": null,
-        "estadoDaCasa": null,
-        "pilha": 0,
-        "foco": {
-          "x": 27.5,
-          "z": 28.333333333333332
-        }
-      },
-      "camera": {
-        "pxPorCelula": 80,
-        "centro": [
-          27.5,
-          28.333333333333332
-        ]
-      }
-    },
-    {
-      "mercadoria": "leather",
-      "momento": "armazem",
-      "tick": 14873,
-      "hash": "ae999daccb7ace1d",
-      "clima": "seca",
-      "casa": "storehouse",
-      "visto": {
-        "tick": 14873,
-        "carga": "leather",
-        "clipe": "civil.carregar",
-        "trabalha": false,
-        "estadoDaCasa": "pronto",
-        "pilha": 0,
-        "foco": {
-          "x": 29.5,
-          "z": 33.5
-        }
-      },
-      "camera": {
-        "pxPorCelula": 80,
-        "centro": [
-          29.5,
-          33.1
-        ]
-      }
-    },
-    {
-      "mercadoria": "iron",
-      "momento": "feita",
-      "tick": 15005,
-      "hash": "2dfe6bd3acacc323",
-      "clima": "seca",
-      "casa": "iron_smithy",
-      "visto": {
-        "tick": 15005,
-        "carga": null,
-        "clipe": null,
-        "trabalha": true,
-        "estadoDaCasa": "pronto",
-        "pilha": 0,
-        "foco": {
-          "x": 32,
-          "z": 42
-        }
-      },
-      "camera": {
-        "pxPorCelula": 80,
-        "centro": [
-          32,
-          41.6
-        ]
-      }
-    },
-    {
-      "mercadoria": "iron",
-      "momento": "levada",
-      "tick": 15101,
-      "hash": "1a3a67aafe203a08",
-      "clima": "passagem",
-      "casa": "iron_smithy > storehouse",
-      "visto": {
-        "tick": 15101,
-        "carga": "iron",
-        "clipe": "civil.carregar",
-        "trabalha": null,
-        "estadoDaCasa": null,
-        "pilha": 0,
-        "foco": {
           "x": 31.5,
-          "z": 38.5
+          "z": 37.5
         }
       },
       "camera": {
         "pxPorCelula": 80,
         "centro": [
           31.5,
-          38.5
+          37.5
         ]
       }
     },
     {
-      "mercadoria": "iron",
+      "mercadoria": "skins",
+      "momento": "levada",
+      "tick": 11690,
+      "hash": "0a190efdd547bc2d",
+      "clima": "seca",
+      "casa": "swine_farm > storehouse",
+      "visto": {
+        "tick": 11690,
+        "carga": "skins",
+        "clipe": "civil.segurar",
+        "trabalha": null,
+        "estadoDaCasa": null,
+        "pilha": 0,
+        "foco": {
+          "x": 31.5,
+          "z": 37.5
+        }
+      },
+      "camera": {
+        "pxPorCelula": 80,
+        "centro": [
+          31.5,
+          37.5
+        ]
+      }
+    },
+    {
+      "mercadoria": "flour",
+      "momento": "recebida",
+      "tick": 11713,
+      "hash": "deb01094abb9b9d7",
+      "clima": "seca",
+      "casa": "bakery",
+      "visto": {
+        "tick": 11713,
+        "carga": null,
+        "clipe": null,
+        "trabalha": true,
+        "estadoDaCasa": "pronto",
+        "pilha": 1,
+        "foco": {
+          "x": 15.2,
+          "z": 32.45
+        }
+      },
+      "camera": {
+        "pxPorCelula": 80,
+        "centro": [
+          15.2,
+          32.050000000000004
+        ]
+      }
+    },
+    {
+      "mercadoria": "skins",
+      "momento": "recebida",
+      "tick": 12461,
+      "hash": "d7199269e57703e6",
+      "clima": "seca",
+      "casa": "tannery",
+      "visto": {
+        "tick": 12461,
+        "carga": null,
+        "clipe": null,
+        "trabalha": false,
+        "estadoDaCasa": "pronto",
+        "pilha": 1,
+        "foco": {
+          "x": 24.2,
+          "z": 38.62
+        }
+      },
+      "camera": {
+        "pxPorCelula": 80,
+        "centro": [
+          24.2,
+          38.22
+        ]
+      }
+    },
+    {
+      "mercadoria": "leather",
+      "momento": "feita",
+      "tick": 13730,
+      "hash": "7fcb063c39c473ec",
+      "clima": "seca",
+      "casa": "tannery",
+      "visto": {
+        "tick": 13730,
+        "carga": null,
+        "clipe": null,
+        "trabalha": true,
+        "estadoDaCasa": "pronto",
+        "pilha": 0,
+        "foco": {
+          "x": 25.5,
+          "z": 38
+        }
+      },
+      "camera": {
+        "pxPorCelula": 80,
+        "centro": [
+          25.5,
+          37.6
+        ]
+      }
+    },
+    {
+      "mercadoria": "leather",
       "momento": "armazem",
-      "tick": 15130,
-      "hash": "cd5ddf62da44042d",
-      "clima": "passagem",
+      "tick": 13777,
+      "hash": "2baaa426aa9b940a",
+      "clima": "seca",
       "casa": "storehouse",
       "visto": {
-        "tick": 15130,
-        "carga": "iron",
+        "tick": 13777,
+        "carga": "leather",
+        "clipe": "civil.carregar",
+        "trabalha": false,
+        "estadoDaCasa": "pronto",
+        "pilha": 0,
+        "foco": {
+          "x": 29.5,
+          "z": 33.5
+        }
+      },
+      "camera": {
+        "pxPorCelula": 80,
+        "centro": [
+          29.5,
+          33.1
+        ]
+      }
+    },
+    {
+      "mercadoria": "leather",
+      "momento": "levada",
+      "tick": 14083,
+      "hash": "a7dff2954930dab1",
+      "clima": "seca",
+      "casa": "tannery > storehouse",
+      "visto": {
+        "tick": 14083,
+        "carga": "leather",
+        "clipe": "civil.carregar",
+        "trabalha": null,
+        "estadoDaCasa": null,
+        "pilha": 0,
+        "foco": {
+          "x": 22.5,
+          "z": 33.666666666666664
+        }
+      },
+      "camera": {
+        "pxPorCelula": 80,
+        "centro": [
+          22.5,
+          33.666666666666664
+        ]
+      }
+    },
+    {
+      "mercadoria": "stone",
+      "momento": "armazem",
+      "tick": 14237,
+      "hash": "51632c06fc54a8f9",
+      "clima": "seca",
+      "casa": "storehouse",
+      "visto": {
+        "tick": 14237,
+        "carga": "stone",
+        "clipe": "civil.carregar",
+        "trabalha": false,
+        "estadoDaCasa": "pronto",
+        "pilha": 0,
+        "foco": {
+          "x": 29.5,
+          "z": 33.5
+        }
+      },
+      "camera": {
+        "pxPorCelula": 80,
+        "centro": [
+          29.5,
+          33.1
+        ]
+      }
+    },
+    {
+      "mercadoria": "pigs",
+      "momento": "recebida",
+      "tick": 16800,
+      "hash": "4f45a6ae2773846f",
+      "clima": "chuva",
+      "casa": "butchers",
+      "visto": {
+        "tick": 16800,
+        "carga": null,
+        "clipe": null,
+        "trabalha": false,
+        "estadoDaCasa": "pronto",
+        "pilha": 1,
+        "foco": {
+          "x": 24.24,
+          "z": 42.36
+        }
+      },
+      "camera": {
+        "pxPorCelula": 80,
+        "centro": [
+          24.24,
+          41.96
+        ]
+      }
+    },
+    {
+      "mercadoria": "sausages",
+      "momento": "feita",
+      "tick": 17253,
+      "hash": "e3b3c76eecea1532",
+      "clima": "chuva",
+      "casa": "butchers",
+      "visto": {
+        "tick": 17253,
+        "carga": null,
+        "clipe": null,
+        "trabalha": true,
+        "estadoDaCasa": "pronto",
+        "pilha": 3,
+        "foco": {
+          "x": 25.5,
+          "z": 41.5
+        }
+      },
+      "camera": {
+        "pxPorCelula": 80,
+        "centro": [
+          25.5,
+          41.1
+        ]
+      }
+    },
+    {
+      "mercadoria": "sausages",
+      "momento": "levada",
+      "tick": 17664,
+      "hash": "c7fe8cf53d3aa116",
+      "clima": "chuva",
+      "casa": "butchers > storehouse",
+      "visto": {
+        "tick": 17664,
+        "carga": "sausages",
+        "clipe": "civil.carregar",
+        "trabalha": null,
+        "estadoDaCasa": null,
+        "pilha": 0,
+        "foco": {
+          "x": 31.5,
+          "z": 40.7
+        }
+      },
+      "camera": {
+        "pxPorCelula": 80,
+        "centro": [
+          31.5,
+          40.7
+        ]
+      }
+    },
+    {
+      "mercadoria": "sausages",
+      "momento": "armazem",
+      "tick": 17704,
+      "hash": "4a84158e8ffbfb92",
+      "clima": "chuva",
+      "casa": "storehouse",
+      "visto": {
+        "tick": 17704,
+        "carga": "sausages",
         "clipe": "civil.carregar",
         "trabalha": false,
         "estadoDaCasa": "pronto",
@@ -2252,176 +2387,14 @@
       }
     },
     {
-      "mercadoria": "hand_axe",
-      "momento": "levada",
-      "tick": 15226,
-      "hash": "f9adfb5f2582ffe5",
-      "clima": "passagem",
-      "casa": "weapons_workshop > storehouse",
-      "visto": {
-        "tick": 15226,
-        "carga": "hand_axe",
-        "clipe": "civil.segurar",
-        "trabalha": null,
-        "estadoDaCasa": null,
-        "pilha": 0,
-        "foco": {
-          "x": 27.5,
-          "z": 28.5
-        }
-      },
-      "camera": {
-        "pxPorCelula": 80,
-        "centro": [
-          27.5,
-          28.5
-        ]
-      }
-    },
-    {
-      "mercadoria": "hand_axe",
-      "momento": "armazem",
-      "tick": 15357,
-      "hash": "3648359aa67bb096",
-      "clima": "passagem",
-      "casa": "storehouse",
-      "visto": {
-        "tick": 15357,
-        "carga": "hand_axe",
-        "clipe": "civil.carregar",
-        "trabalha": false,
-        "estadoDaCasa": "pronto",
-        "pilha": 0,
-        "foco": {
-          "x": 29.5,
-          "z": 33.5
-        }
-      },
-      "camera": {
-        "pxPorCelula": 80,
-        "centro": [
-          29.5,
-          33.1
-        ]
-      }
-    },
-    {
-      "mercadoria": "pigs",
-      "momento": "recebida",
-      "tick": 17953,
-      "hash": "89673bf86be61069",
-      "clima": "chuva",
-      "casa": "butchers",
-      "visto": {
-        "tick": 17953,
-        "carga": null,
-        "clipe": null,
-        "trabalha": true,
-        "estadoDaCasa": "pronto",
-        "pilha": 1,
-        "foco": {
-          "x": 43.24,
-          "z": 32.36
-        }
-      },
-      "camera": {
-        "pxPorCelula": 80,
-        "centro": [
-          43.24,
-          31.96
-        ]
-      }
-    },
-    {
-      "mercadoria": "sausages",
-      "momento": "feita",
-      "tick": 18132,
-      "hash": "baaa0149d64526e2",
-      "clima": "chuva",
-      "casa": "butchers",
-      "visto": {
-        "tick": 18132,
-        "carga": null,
-        "clipe": null,
-        "trabalha": true,
-        "estadoDaCasa": "pronto",
-        "pilha": 0,
-        "foco": {
-          "x": 44.5,
-          "z": 31.5
-        }
-      },
-      "camera": {
-        "pxPorCelula": 80,
-        "centro": [
-          44.5,
-          31.1
-        ]
-      }
-    },
-    {
-      "mercadoria": "sausages",
-      "momento": "levada",
-      "tick": 18278,
-      "hash": "9e5c2c8bc4b9196e",
-      "clima": "chuva",
-      "casa": "butchers > storehouse",
-      "visto": {
-        "tick": 18278,
-        "carga": "sausages",
-        "clipe": "civil.carregar",
-        "trabalha": null,
-        "estadoDaCasa": null,
-        "pilha": 0,
-        "foco": {
-          "x": 37.3,
-          "z": 33.5
-        }
-      },
-      "camera": {
-        "pxPorCelula": 80,
-        "centro": [
-          37.3,
-          33.5
-        ]
-      }
-    },
-    {
-      "mercadoria": "sausages",
-      "momento": "armazem",
-      "tick": 18291,
-      "hash": "114af0ecc3da0cad",
-      "clima": "chuva",
-      "casa": "storehouse",
-      "visto": {
-        "tick": 18291,
-        "carga": "sausages",
-        "clipe": "civil.carregar",
-        "trabalha": false,
-        "estadoDaCasa": "pronto",
-        "pilha": 0,
-        "foco": {
-          "x": 34.7,
-          "z": 33.5
-        }
-      },
-      "camera": {
-        "pxPorCelula": 80,
-        "centro": [
-          34.7,
-          33.1
-        ]
-      }
-    },
-    {
       "mercadoria": "sausages",
       "momento": "recebida",
-      "tick": 18377,
-      "hash": "9b964d8c4581e459",
+      "tick": 17765,
+      "hash": "3da3605111300fde",
       "clima": "chuva",
       "casa": "inn",
       "visto": {
-        "tick": 18377,
+        "tick": 17765,
         "carga": null,
         "clipe": null,
         "trabalha": false,
@@ -2441,770 +2414,743 @@
       }
     },
     {
-      "mercadoria": "leather",
-      "momento": "recebida",
-      "tick": 19229,
-      "hash": "ef652153091eb624",
-      "clima": "seca",
-      "casa": "armory_workshop",
-      "visto": {
-        "tick": 19229,
-        "carga": null,
-        "clipe": null,
-        "trabalha": true,
-        "estadoDaCasa": "pronto",
-        "pilha": 1,
-        "foco": {
-          "x": 23.22,
-          "z": 21.12
-        }
-      },
-      "camera": {
-        "pxPorCelula": 80,
-        "centro": [
-          23.22,
-          20.720000000000002
-        ]
-      }
-    },
-    {
-      "mercadoria": "leather_armor",
-      "momento": "feita",
-      "tick": 19732,
-      "hash": "ef6f7b0942705ec6",
-      "clima": "seca",
-      "casa": "armory_workshop",
-      "visto": {
-        "tick": 19732,
-        "carga": null,
-        "clipe": null,
-        "trabalha": true,
-        "estadoDaCasa": "pronto",
-        "pilha": 1,
-        "foco": {
-          "x": 24.5,
-          "z": 20.5
-        }
-      },
-      "camera": {
-        "pxPorCelula": 80,
-        "centro": [
-          24.5,
-          20.1
-        ]
-      }
-    },
-    {
-      "mercadoria": "leather_armor",
-      "momento": "levada",
-      "tick": 19827,
-      "hash": "7b69d01804fe135e",
-      "clima": "seca",
-      "casa": "armory_workshop > storehouse",
-      "visto": {
-        "tick": 19827,
-        "carga": "leather_armor",
-        "clipe": "civil.carregar",
-        "trabalha": null,
-        "estadoDaCasa": null,
-        "pilha": 0,
-        "foco": {
-          "x": 27.38888888888889,
-          "z": 27.38888888888889
-        }
-      },
-      "camera": {
-        "pxPorCelula": 80,
-        "centro": [
-          27.38888888888889,
-          27.38888888888889
-        ]
-      }
-    },
-    {
-      "mercadoria": "leather_armor",
-      "momento": "armazem",
-      "tick": 19880,
-      "hash": "c15e34a90ec46e2a",
-      "clima": "seca",
-      "casa": "storehouse",
-      "visto": {
-        "tick": 19880,
-        "carga": "leather_armor",
-        "clipe": "civil.carregar",
-        "trabalha": false,
-        "estadoDaCasa": "pronto",
-        "pilha": 0,
-        "foco": {
-          "x": 29.5,
-          "z": 33.5
-        }
-      },
-      "camera": {
-        "pxPorCelula": 80,
-        "centro": [
-          29.5,
-          33.1
-        ]
-      }
-    },
-    {
-      "mercadoria": "iron",
-      "momento": "recebida",
-      "tick": 20295,
-      "hash": "1b9dd08fe11e2d94",
-      "clima": "seca",
-      "casa": "armor_smithy",
-      "visto": {
-        "tick": 20295,
-        "carga": null,
-        "clipe": null,
-        "trabalha": false,
-        "estadoDaCasa": "pronto",
-        "pilha": 1,
-        "foco": {
-          "x": 36.3,
-          "z": 43.36
-        }
-      },
-      "camera": {
-        "pxPorCelula": 80,
-        "centro": [
-          36.3,
-          42.96
-        ]
-      }
-    },
-    {
-      "mercadoria": "horses",
-      "momento": "feita",
-      "tick": 20673,
-      "hash": "907f924e5c7069b3",
-      "clima": "seca",
-      "casa": "stables",
-      "visto": {
-        "tick": 20673,
-        "carga": null,
-        "clipe": null,
-        "trabalha": true,
-        "estadoDaCasa": "pronto",
-        "pilha": 0,
-        "foco": {
-          "x": 40,
-          "z": 38.5
-        }
-      },
-      "camera": {
-        "pxPorCelula": 80,
-        "centro": [
-          40,
-          38.1
-        ]
-      }
-    },
-    {
-      "mercadoria": "wooden_shield",
-      "momento": "feita",
-      "tick": 20753,
-      "hash": "69d8bf509817ec9a",
-      "clima": "seca",
-      "casa": "armory_workshop",
-      "visto": {
-        "tick": 20753,
-        "carga": null,
-        "clipe": null,
-        "trabalha": true,
-        "estadoDaCasa": "pronto",
-        "pilha": 0,
-        "foco": {
-          "x": 24.5,
-          "z": 20.5
-        }
-      },
-      "camera": {
-        "pxPorCelula": 80,
-        "centro": [
-          24.5,
-          20.1
-        ]
-      }
-    },
-    {
-      "mercadoria": "iron_armor",
-      "momento": "feita",
-      "tick": 20865,
-      "hash": "afda8ac61aa4b47c",
-      "clima": "seca",
-      "casa": "armor_smithy",
-      "visto": {
-        "tick": 20865,
-        "carga": null,
-        "clipe": null,
-        "trabalha": true,
-        "estadoDaCasa": "pronto",
-        "pilha": 0,
-        "foco": {
-          "x": 38,
-          "z": 42.5
-        }
-      },
-      "camera": {
-        "pxPorCelula": 80,
-        "centro": [
-          38,
-          42.1
-        ]
-      }
-    },
-    {
-      "mercadoria": "iron_armor",
-      "momento": "levada",
-      "tick": 21063,
-      "hash": "3178d90d08cfc689",
-      "clima": "seca",
-      "casa": "armor_smithy > storehouse",
-      "visto": {
-        "tick": 21063,
-        "carga": "iron_armor",
-        "clipe": "civil.carregar",
-        "trabalha": null,
-        "estadoDaCasa": null,
-        "pilha": 0,
-        "foco": {
-          "x": 31.5,
-          "z": 38.5
-        }
-      },
-      "camera": {
-        "pxPorCelula": 80,
-        "centro": [
-          31.5,
-          38.5
-        ]
-      }
-    },
-    {
-      "mercadoria": "iron_armor",
-      "momento": "armazem",
-      "tick": 21098,
-      "hash": "1264e3dd98062335",
-      "clima": "seca",
-      "casa": "storehouse",
-      "visto": {
-        "tick": 21098,
-        "carga": "iron_armor",
-        "clipe": "civil.carregar",
-        "trabalha": false,
-        "estadoDaCasa": "pronto",
-        "pilha": 0,
-        "foco": {
-          "x": 30.5,
-          "z": 33.666666666666664
-        }
-      },
-      "camera": {
-        "pxPorCelula": 80,
-        "centro": [
-          30.5,
-          33.266666666666666
-        ]
-      }
-    },
-    {
-      "mercadoria": "iron_shield",
-      "momento": "feita",
-      "tick": 21240,
-      "hash": "b42f31caf221ae61",
-      "clima": "seca",
-      "casa": "armor_smithy",
-      "visto": {
-        "tick": 21240,
-        "carga": null,
-        "clipe": null,
-        "trabalha": true,
-        "estadoDaCasa": "pronto",
-        "pilha": 0,
-        "foco": {
-          "x": 38,
-          "z": 42.5
-        }
-      },
-      "camera": {
-        "pxPorCelula": 80,
-        "centro": [
-          38,
-          42.1
-        ]
-      }
-    },
-    {
-      "mercadoria": "horses",
-      "momento": "levada",
-      "tick": 21251,
-      "hash": "13337d91bf02e929",
-      "clima": "seca",
-      "casa": "stables > storehouse",
-      "visto": {
-        "tick": 21251,
-        "carga": "horses",
-        "clipe": "civil.carregar",
-        "trabalha": null,
-        "estadoDaCasa": null,
-        "pilha": 0,
-        "foco": {
-          "x": 31.5,
-          "z": 38.5
-        }
-      },
-      "camera": {
-        "pxPorCelula": 80,
-        "centro": [
-          31.5,
-          38.5
-        ]
-      }
-    },
-    {
-      "mercadoria": "horses",
-      "momento": "armazem",
-      "tick": 21287,
-      "hash": "6433beb621bf1382",
-      "clima": "seca",
-      "casa": "storehouse",
-      "visto": {
-        "tick": 21287,
-        "carga": "horses",
-        "clipe": "civil.carregar",
-        "trabalha": false,
-        "estadoDaCasa": "pronto",
-        "pilha": 0,
-        "foco": {
-          "x": 30.5,
-          "z": 33.666666666666664
-        }
-      },
-      "camera": {
-        "pxPorCelula": 80,
-        "centro": [
-          30.5,
-          33.266666666666666
-        ]
-      }
-    },
-    {
       "mercadoria": "sword",
       "momento": "feita",
-      "tick": 21303,
-      "hash": "88ee55a5526eac11",
-      "clima": "seca",
+      "tick": 18915,
+      "hash": "e4083073e8d1b097",
+      "clima": "passagem",
       "casa": "weapon_smithy",
       "visto": {
-        "tick": 21303,
+        "tick": 18915,
         "carga": null,
         "clipe": null,
         "trabalha": true,
         "estadoDaCasa": "pronto",
         "pilha": 0,
         "foco": {
-          "x": 27,
-          "z": 42
-        }
-      },
-      "camera": {
-        "pxPorCelula": 80,
-        "centro": [
-          27,
-          41.6
-        ]
-      }
-    },
-    {
-      "mercadoria": "wooden_shield",
-      "momento": "levada",
-      "tick": 21384,
-      "hash": "6c9ddb822f6cb6c7",
-      "clima": "seca",
-      "casa": "armory_workshop > storehouse",
-      "visto": {
-        "tick": 21384,
-        "carga": "wooden_shield",
-        "clipe": "civil.segurar",
-        "trabalha": null,
-        "estadoDaCasa": null,
-        "pilha": 0,
-        "foco": {
-          "x": 27.5,
-          "z": 27.5
-        }
-      },
-      "camera": {
-        "pxPorCelula": 80,
-        "centro": [
-          27.5,
-          27.5
-        ]
-      }
-    },
-    {
-      "mercadoria": "wooden_shield",
-      "momento": "armazem",
-      "tick": 21440,
-      "hash": "9006d9a889088001",
-      "clima": "seca",
-      "casa": "storehouse",
-      "visto": {
-        "tick": 21440,
-        "carga": "wooden_shield",
-        "clipe": "civil.carregar",
-        "trabalha": false,
-        "estadoDaCasa": "pronto",
-        "pilha": 0,
-        "foco": {
-          "x": 29.5,
-          "z": 33.5
-        }
-      },
-      "camera": {
-        "pxPorCelula": 80,
-        "centro": [
-          29.5,
-          33.1
-        ]
-      }
-    },
-    {
-      "mercadoria": "iron_shield",
-      "momento": "levada",
-      "tick": 21448,
-      "hash": "f29ebab7f4251176",
-      "clima": "seca",
-      "casa": "armor_smithy > storehouse",
-      "visto": {
-        "tick": 21448,
-        "carga": "iron_shield",
-        "clipe": "civil.carregar",
-        "trabalha": null,
-        "estadoDaCasa": null,
-        "pilha": 0,
-        "foco": {
-          "x": 31.5,
-          "z": 38.5
-        }
-      },
-      "camera": {
-        "pxPorCelula": 80,
-        "centro": [
-          31.5,
-          38.5
-        ]
-      }
-    },
-    {
-      "mercadoria": "iron_shield",
-      "momento": "armazem",
-      "tick": 21483,
-      "hash": "72468d53808f97b1",
-      "clima": "seca",
-      "casa": "storehouse",
-      "visto": {
-        "tick": 21483,
-        "carga": "iron_shield",
-        "clipe": "civil.carregar",
-        "trabalha": false,
-        "estadoDaCasa": "pronto",
-        "pilha": 0,
-        "foco": {
-          "x": 30.5,
-          "z": 33.666666666666664
-        }
-      },
-      "camera": {
-        "pxPorCelula": 80,
-        "centro": [
-          30.5,
-          33.266666666666666
-        ]
-      }
-    },
-    {
-      "mercadoria": "sword",
-      "momento": "levada",
-      "tick": 21622,
-      "hash": "84b612982de37cab",
-      "clima": "seca",
-      "casa": "weapon_smithy > storehouse",
-      "visto": {
-        "tick": 21622,
-        "carga": "sword",
-        "clipe": "civil.carregar",
-        "trabalha": null,
-        "estadoDaCasa": null,
-        "pilha": 0,
-        "foco": {
-          "x": 22.5,
-          "z": 35
-        }
-      },
-      "camera": {
-        "pxPorCelula": 80,
-        "centro": [
-          22.5,
-          35
-        ]
-      }
-    },
-    {
-      "mercadoria": "pike",
-      "momento": "feita",
-      "tick": 21678,
-      "hash": "52bc4ebba4c19950",
-      "clima": "seca",
-      "casa": "weapon_smithy",
-      "visto": {
-        "tick": 21678,
-        "carga": null,
-        "clipe": null,
-        "trabalha": true,
-        "estadoDaCasa": "pronto",
-        "pilha": 0,
-        "foco": {
-          "x": 27,
-          "z": 42
-        }
-      },
-      "camera": {
-        "pxPorCelula": 80,
-        "centro": [
-          27,
-          41.6
-        ]
-      }
-    },
-    {
-      "mercadoria": "sword",
-      "momento": "armazem",
-      "tick": 21683,
-      "hash": "5a2b3e914c2133e9",
-      "clima": "seca",
-      "casa": "storehouse",
-      "visto": {
-        "tick": 21683,
-        "carga": "sword",
-        "clipe": "civil.carregar",
-        "trabalha": false,
-        "estadoDaCasa": "pronto",
-        "pilha": 0,
-        "foco": {
-          "x": 29.5,
-          "z": 33.5
-        }
-      },
-      "camera": {
-        "pxPorCelula": 80,
-        "centro": [
-          29.5,
-          33.1
-        ]
-      }
-    },
-    {
-      "mercadoria": "pike",
-      "momento": "levada",
-      "tick": 21801,
-      "hash": "0c20938142768a34",
-      "clima": "seca",
-      "casa": "weapon_smithy > storehouse",
-      "visto": {
-        "tick": 21801,
-        "carga": "pike",
-        "clipe": "civil.carregar",
-        "trabalha": null,
-        "estadoDaCasa": null,
-        "pilha": 0,
-        "foco": {
-          "x": 22.5,
-          "z": 35.833333333333336
-        }
-      },
-      "camera": {
-        "pxPorCelula": 80,
-        "centro": [
-          22.5,
-          35.833333333333336
-        ]
-      }
-    },
-    {
-      "mercadoria": "pike",
-      "momento": "armazem",
-      "tick": 21857,
-      "hash": "8b5987e12dabc7b4",
-      "clima": "seca",
-      "casa": "storehouse",
-      "visto": {
-        "tick": 21857,
-        "carga": "pike",
-        "clipe": "civil.carregar",
-        "trabalha": false,
-        "estadoDaCasa": "pronto",
-        "pilha": 0,
-        "foco": {
-          "x": 29.5,
-          "z": 33.5
-        }
-      },
-      "camera": {
-        "pxPorCelula": 80,
-        "centro": [
-          29.5,
-          33.1
-        ]
-      }
-    },
-    {
-      "mercadoria": "crossbow",
-      "momento": "feita",
-      "tick": 22053,
-      "hash": "ce071605a558ec65",
-      "clima": "seca",
-      "casa": "weapon_smithy",
-      "visto": {
-        "tick": 22053,
-        "carga": null,
-        "clipe": null,
-        "trabalha": true,
-        "estadoDaCasa": "pronto",
-        "pilha": 0,
-        "foco": {
-          "x": 27,
-          "z": 42
-        }
-      },
-      "camera": {
-        "pxPorCelula": 80,
-        "centro": [
-          27,
-          41.6
-        ]
-      }
-    },
-    {
-      "mercadoria": "crossbow",
-      "momento": "levada",
-      "tick": 22406,
-      "hash": "5031c32d3788c61b",
-      "clima": "seca",
-      "casa": "weapon_smithy > storehouse",
-      "visto": {
-        "tick": 22406,
-        "carga": "crossbow",
-        "clipe": "civil.carregar",
-        "trabalha": null,
-        "estadoDaCasa": null,
-        "pilha": 0,
-        "foco": {
-          "x": 22.5,
-          "z": 35.333333333333336
-        }
-      },
-      "camera": {
-        "pxPorCelula": 80,
-        "centro": [
-          22.5,
-          35.333333333333336
-        ]
-      }
-    },
-    {
-      "mercadoria": "crossbow",
-      "momento": "armazem",
-      "tick": 22466,
-      "hash": "e405e53454420ca3",
-      "clima": "seca",
-      "casa": "storehouse",
-      "visto": {
-        "tick": 22466,
-        "carga": "crossbow",
-        "clipe": "civil.carregar",
-        "trabalha": false,
-        "estadoDaCasa": "pronto",
-        "pilha": 0,
-        "foco": {
-          "x": 29.5,
-          "z": 33.5
-        }
-      },
-      "camera": {
-        "pxPorCelula": 80,
-        "centro": [
-          29.5,
-          33.1
-        ]
-      }
-    },
-    {
-      "mercadoria": "lance",
-      "momento": "feita",
-      "tick": 24466,
-      "hash": "47fe7c376bce2b41",
-      "clima": "chuva",
-      "casa": "weapons_workshop",
-      "visto": {
-        "tick": 24466,
-        "carga": null,
-        "clipe": null,
-        "trabalha": true,
-        "estadoDaCasa": "pronto",
-        "pilha": 0,
-        "foco": {
-          "x": 33,
+          "x": 24,
           "z": 21
         }
       },
       "camera": {
         "pxPorCelula": 80,
         "centro": [
-          33,
+          24,
           20.6
         ]
       }
     },
     {
-      "mercadoria": "lance",
+      "mercadoria": "sword",
       "momento": "levada",
-      "tick": 24673,
-      "hash": "0fe8dc7249c9a599",
-      "clima": "chuva",
-      "casa": "weapons_workshop > storehouse",
+      "tick": 19034,
+      "hash": "14f191a61dfbba85",
+      "clima": "passagem",
+      "casa": "weapon_smithy > storehouse",
       "visto": {
-        "tick": 24673,
-        "carga": "lance",
+        "tick": 19034,
+        "carga": "sword",
+        "clipe": "civil.carregar",
+        "trabalha": null,
+        "estadoDaCasa": null,
+        "pilha": 0,
+        "foco": {
+          "x": 27.071428571428573,
+          "z": 27.071428571428573
+        }
+      },
+      "camera": {
+        "pxPorCelula": 80,
+        "centro": [
+          27.071428571428573,
+          27.071428571428573
+        ]
+      }
+    },
+    {
+      "mercadoria": "sword",
+      "momento": "armazem",
+      "tick": 19074,
+      "hash": "c7216e54d900b5bb",
+      "clima": "passagem",
+      "casa": "storehouse",
+      "visto": {
+        "tick": 19074,
+        "carga": "sword",
+        "clipe": "civil.carregar",
+        "trabalha": false,
+        "estadoDaCasa": "pronto",
+        "pilha": 0,
+        "foco": {
+          "x": 29.5,
+          "z": 33.5
+        }
+      },
+      "camera": {
+        "pxPorCelula": 80,
+        "centro": [
+          29.5,
+          33.1
+        ]
+      }
+    },
+    {
+      "mercadoria": "pike",
+      "momento": "feita",
+      "tick": 19290,
+      "hash": "b4723b305ab0a969",
+      "clima": "seca",
+      "casa": "weapon_smithy",
+      "visto": {
+        "tick": 19290,
+        "carga": null,
+        "clipe": null,
+        "trabalha": true,
+        "estadoDaCasa": "pronto",
+        "pilha": 0,
+        "foco": {
+          "x": 24,
+          "z": 21
+        }
+      },
+      "camera": {
+        "pxPorCelula": 80,
+        "centro": [
+          24,
+          20.6
+        ]
+      }
+    },
+    {
+      "mercadoria": "leather",
+      "momento": "recebida",
+      "tick": 19345,
+      "hash": "59d5f939b46d76e3",
+      "clima": "seca",
+      "casa": "storehouse",
+      "visto": {
+        "tick": 19345,
+        "carga": null,
+        "clipe": null,
+        "trabalha": false,
+        "estadoDaCasa": "pronto",
+        "pilha": 5,
+        "foco": {
+          "x": 31.5,
+          "z": 32.69
+        }
+      },
+      "camera": {
+        "pxPorCelula": 80,
+        "centro": [
+          31.5,
+          32.29
+        ]
+      }
+    },
+    {
+      "mercadoria": "pike",
+      "momento": "levada",
+      "tick": 19484,
+      "hash": "0fcd29d4d756f0d3",
+      "clima": "seca",
+      "casa": "weapon_smithy > storehouse",
+      "visto": {
+        "tick": 19484,
+        "carga": "pike",
+        "clipe": "civil.carregar",
+        "trabalha": null,
+        "estadoDaCasa": null,
+        "pilha": 0,
+        "foco": {
+          "x": 27.166666666666668,
+          "z": 27.166666666666668
+        }
+      },
+      "camera": {
+        "pxPorCelula": 80,
+        "centro": [
+          27.166666666666668,
+          27.166666666666668
+        ]
+      }
+    },
+    {
+      "mercadoria": "pike",
+      "momento": "armazem",
+      "tick": 19532,
+      "hash": "25f8ba75b5523186",
+      "clima": "seca",
+      "casa": "storehouse",
+      "visto": {
+        "tick": 19532,
+        "carga": "pike",
+        "clipe": "civil.carregar",
+        "trabalha": false,
+        "estadoDaCasa": "pronto",
+        "pilha": 0,
+        "foco": {
+          "x": 29.5,
+          "z": 33.5
+        }
+      },
+      "camera": {
+        "pxPorCelula": 80,
+        "centro": [
+          29.5,
+          33.1
+        ]
+      }
+    },
+    {
+      "mercadoria": "crossbow",
+      "momento": "feita",
+      "tick": 19665,
+      "hash": "c4ebcde7d27f1cfe",
+      "clima": "seca",
+      "casa": "weapon_smithy",
+      "visto": {
+        "tick": 19665,
+        "carga": null,
+        "clipe": null,
+        "trabalha": true,
+        "estadoDaCasa": "pronto",
+        "pilha": 0,
+        "foco": {
+          "x": 24,
+          "z": 21
+        }
+      },
+      "camera": {
+        "pxPorCelula": 80,
+        "centro": [
+          24,
+          20.6
+        ]
+      }
+    },
+    {
+      "mercadoria": "crossbow",
+      "momento": "levada",
+      "tick": 19836,
+      "hash": "58f068fc4131db00",
+      "clima": "seca",
+      "casa": "weapon_smithy > storehouse",
+      "visto": {
+        "tick": 19836,
+        "carga": "crossbow",
+        "clipe": "civil.carregar",
+        "trabalha": null,
+        "estadoDaCasa": null,
+        "pilha": 0,
+        "foco": {
+          "x": 26.61111111111111,
+          "z": 26.61111111111111
+        }
+      },
+      "camera": {
+        "pxPorCelula": 80,
+        "centro": [
+          26.61111111111111,
+          26.61111111111111
+        ]
+      }
+    },
+    {
+      "mercadoria": "crossbow",
+      "momento": "armazem",
+      "tick": 19889,
+      "hash": "6c7ca297bdff483a",
+      "clima": "seca",
+      "casa": "storehouse",
+      "visto": {
+        "tick": 19889,
+        "carga": "crossbow",
+        "clipe": "civil.carregar",
+        "trabalha": false,
+        "estadoDaCasa": "pronto",
+        "pilha": 0,
+        "foco": {
+          "x": 29.5,
+          "z": 33.5
+        }
+      },
+      "camera": {
+        "pxPorCelula": 80,
+        "centro": [
+          29.5,
+          33.1
+        ]
+      }
+    },
+    {
+      "mercadoria": "iron_armor",
+      "momento": "feita",
+      "tick": 20072,
+      "hash": "20620352b9d383ee",
+      "clima": "seca",
+      "casa": "armor_smithy",
+      "visto": {
+        "tick": 20072,
+        "carga": null,
+        "clipe": null,
+        "trabalha": true,
+        "estadoDaCasa": "pronto",
+        "pilha": 0,
+        "foco": {
+          "x": 21,
+          "z": 39.5
+        }
+      },
+      "camera": {
+        "pxPorCelula": 80,
+        "centro": [
+          21,
+          39.1
+        ]
+      }
+    },
+    {
+      "mercadoria": "iron_armor",
+      "momento": "levada",
+      "tick": 20383,
+      "hash": "9213c976cc4fbe18",
+      "clima": "seca",
+      "casa": "armor_smithy > storehouse",
+      "visto": {
+        "tick": 20383,
+        "carga": "iron_armor",
+        "clipe": "civil.carregar",
+        "trabalha": null,
+        "estadoDaCasa": null,
+        "pilha": 0,
+        "foco": {
+          "x": 22.5,
+          "z": 34.666666666666664
+        }
+      },
+      "camera": {
+        "pxPorCelula": 80,
+        "centro": [
+          22.5,
+          34.666666666666664
+        ]
+      }
+    },
+    {
+      "mercadoria": "iron_armor",
+      "momento": "armazem",
+      "tick": 20432,
+      "hash": "5504103466ffa41a",
+      "clima": "seca",
+      "casa": "storehouse",
+      "visto": {
+        "tick": 20432,
+        "carga": "iron_armor",
+        "clipe": "civil.carregar",
+        "trabalha": false,
+        "estadoDaCasa": "pronto",
+        "pilha": 0,
+        "foco": {
+          "x": 29.5,
+          "z": 33.5
+        }
+      },
+      "camera": {
+        "pxPorCelula": 80,
+        "centro": [
+          29.5,
+          33.1
+        ]
+      }
+    },
+    {
+      "mercadoria": "iron_shield",
+      "momento": "feita",
+      "tick": 20447,
+      "hash": "d6e72a868055b236",
+      "clima": "seca",
+      "casa": "armor_smithy",
+      "visto": {
+        "tick": 20447,
+        "carga": null,
+        "clipe": null,
+        "trabalha": true,
+        "estadoDaCasa": "pronto",
+        "pilha": 0,
+        "foco": {
+          "x": 21,
+          "z": 39.5
+        }
+      },
+      "camera": {
+        "pxPorCelula": 80,
+        "centro": [
+          21,
+          39.1
+        ]
+      }
+    },
+    {
+      "mercadoria": "iron_shield",
+      "momento": "levada",
+      "tick": 20843,
+      "hash": "1c19c3b4026e8138",
+      "clima": "seca",
+      "casa": "armor_smithy > storehouse",
+      "visto": {
+        "tick": 20843,
+        "carga": "iron_shield",
+        "clipe": "civil.carregar",
+        "trabalha": null,
+        "estadoDaCasa": null,
+        "pilha": 0,
+        "foco": {
+          "x": 22.5,
+          "z": 34.666666666666664
+        }
+      },
+      "camera": {
+        "pxPorCelula": 80,
+        "centro": [
+          22.5,
+          34.666666666666664
+        ]
+      }
+    },
+    {
+      "mercadoria": "iron_shield",
+      "momento": "armazem",
+      "tick": 20892,
+      "hash": "18844abdd78fb46c",
+      "clima": "seca",
+      "casa": "storehouse",
+      "visto": {
+        "tick": 20892,
+        "carga": "iron_shield",
+        "clipe": "civil.carregar",
+        "trabalha": false,
+        "estadoDaCasa": "pronto",
+        "pilha": 0,
+        "foco": {
+          "x": 29.5,
+          "z": 33.5
+        }
+      },
+      "camera": {
+        "pxPorCelula": 80,
+        "centro": [
+          29.5,
+          33.1
+        ]
+      }
+    },
+    {
+      "mercadoria": "wooden_shield",
+      "momento": "feita",
+      "tick": 20968,
+      "hash": "fefc859ca260f82f",
+      "clima": "seca",
+      "casa": "armory_workshop",
+      "visto": {
+        "tick": 20968,
+        "carga": null,
+        "clipe": null,
+        "trabalha": true,
+        "estadoDaCasa": "pronto",
+        "pilha": 1,
+        "foco": {
+          "x": 33.5,
+          "z": 20.5
+        }
+      },
+      "camera": {
+        "pxPorCelula": 80,
+        "centro": [
+          33.5,
+          20.1
+        ]
+      }
+    },
+    {
+      "mercadoria": "wooden_shield",
+      "momento": "armazem",
+      "tick": 21161,
+      "hash": "c3baf603ae80dc97",
+      "clima": "seca",
+      "casa": "storehouse",
+      "visto": {
+        "tick": 21161,
+        "carga": "wooden_shield",
+        "clipe": "civil.carregar",
+        "trabalha": false,
+        "estadoDaCasa": "pronto",
+        "pilha": 0,
+        "foco": {
+          "x": 29.5,
+          "z": 33.5
+        }
+      },
+      "camera": {
+        "pxPorCelula": 80,
+        "centro": [
+          29.5,
+          33.1
+        ]
+      }
+    },
+    {
+      "mercadoria": "wooden_shield",
+      "momento": "levada",
+      "tick": 21434,
+      "hash": "d788186e6c7964d2",
+      "clima": "seca",
+      "casa": "armory_workshop > storehouse",
+      "visto": {
+        "tick": 21434,
+        "carga": "wooden_shield",
         "clipe": "civil.carregar",
         "trabalha": null,
         "estadoDaCasa": null,
         "pilha": 0,
         "foco": {
           "x": 23.5,
-          "z": 26.1
+          "z": 26.5
         }
       },
       "camera": {
         "pxPorCelula": 80,
         "centro": [
           23.5,
-          26.1
+          26.5
+        ]
+      }
+    },
+    {
+      "mercadoria": "leather_armor",
+      "momento": "feita",
+      "tick": 21568,
+      "hash": "3d4ef708b5e9e840",
+      "clima": "seca",
+      "casa": "armory_workshop",
+      "visto": {
+        "tick": 21568,
+        "carga": null,
+        "clipe": null,
+        "trabalha": true,
+        "estadoDaCasa": "pronto",
+        "pilha": 0,
+        "foco": {
+          "x": 33.5,
+          "z": 20.5
+        }
+      },
+      "camera": {
+        "pxPorCelula": 80,
+        "centro": [
+          33.5,
+          20.1
+        ]
+      }
+    },
+    {
+      "mercadoria": "leather_armor",
+      "momento": "armazem",
+      "tick": 21613,
+      "hash": "24b93d28f18c92f3",
+      "clima": "seca",
+      "casa": "storehouse",
+      "visto": {
+        "tick": 21613,
+        "carga": "leather_armor",
+        "clipe": "civil.carregar",
+        "trabalha": false,
+        "estadoDaCasa": "pronto",
+        "pilha": 0,
+        "foco": {
+          "x": 29.5,
+          "z": 33.5
+        }
+      },
+      "camera": {
+        "pxPorCelula": 80,
+        "centro": [
+          29.5,
+          33.1
+        ]
+      }
+    },
+    {
+      "mercadoria": "leather_armor",
+      "momento": "levada",
+      "tick": 22059,
+      "hash": "d39be4757269ea61",
+      "clima": "seca",
+      "casa": "armory_workshop > storehouse",
+      "visto": {
+        "tick": 22059,
+        "carga": "leather_armor",
+        "clipe": "civil.segurar",
+        "trabalha": null,
+        "estadoDaCasa": null,
+        "pilha": 0,
+        "foco": {
+          "x": 26.5,
+          "z": 26.5
+        }
+      },
+      "camera": {
+        "pxPorCelula": 80,
+        "centro": [
+          26.5,
+          26.5
+        ]
+      }
+    },
+    {
+      "mercadoria": "hand_axe",
+      "momento": "feita",
+      "tick": 24605,
+      "hash": "368933bc4e0b560b",
+      "clima": "chuva",
+      "casa": "weapons_workshop",
+      "visto": {
+        "tick": 24605,
+        "carga": null,
+        "clipe": null,
+        "trabalha": true,
+        "estadoDaCasa": "pronto",
+        "pilha": 0,
+        "foco": {
+          "x": 21,
+          "z": 27
+        }
+      },
+      "camera": {
+        "pxPorCelula": 80,
+        "centro": [
+          21,
+          26.6
+        ]
+      }
+    },
+    {
+      "mercadoria": "hand_axe",
+      "momento": "levada",
+      "tick": 24726,
+      "hash": "49c0449290152cd1",
+      "clima": "chuva",
+      "casa": "weapons_workshop > storehouse",
+      "visto": {
+        "tick": 24726,
+        "carga": "hand_axe",
+        "clipe": "civil.carregar",
+        "trabalha": null,
+        "estadoDaCasa": null,
+        "pilha": 0,
+        "foco": {
+          "x": 27.5,
+          "z": 27.9
+        }
+      },
+      "camera": {
+        "pxPorCelula": 80,
+        "centro": [
+          27.5,
+          27.9
+        ]
+      }
+    },
+    {
+      "mercadoria": "hand_axe",
+      "momento": "armazem",
+      "tick": 24761,
+      "hash": "a223e81f529bcd42",
+      "clima": "chuva",
+      "casa": "storehouse",
+      "visto": {
+        "tick": 24761,
+        "carga": "hand_axe",
+        "clipe": "civil.carregar",
+        "trabalha": false,
+        "estadoDaCasa": "pronto",
+        "pilha": 0,
+        "foco": {
+          "x": 29.5,
+          "z": 33.5
+        }
+      },
+      "camera": {
+        "pxPorCelula": 80,
+        "centro": [
+          29.5,
+          33.1
+        ]
+      }
+    },
+    {
+      "mercadoria": "lance",
+      "momento": "feita",
+      "tick": 25024,
+      "hash": "3e1606a90206c811",
+      "clima": "chuva",
+      "casa": "weapons_workshop",
+      "visto": {
+        "tick": 25024,
+        "carga": null,
+        "clipe": null,
+        "trabalha": true,
+        "estadoDaCasa": "pronto",
+        "pilha": 0,
+        "foco": {
+          "x": 21,
+          "z": 27
+        }
+      },
+      "camera": {
+        "pxPorCelula": 80,
+        "centro": [
+          21,
+          26.6
+        ]
+      }
+    },
+    {
+      "mercadoria": "lance",
+      "momento": "levada",
+      "tick": 25116,
+      "hash": "3c5103eb2103c426",
+      "clima": "chuva",
+      "casa": "weapons_workshop > storehouse",
+      "visto": {
+        "tick": 25116,
+        "carga": "lance",
+        "clipe": "civil.carregar",
+        "trabalha": null,
+        "estadoDaCasa": null,
+        "pilha": 0,
+        "foco": {
+          "x": 27.5,
+          "z": 27.7
+        }
+      },
+      "camera": {
+        "pxPorCelula": 80,
+        "centro": [
+          27.5,
+          27.7
         ]
       }
     },
     {
       "mercadoria": "lance",
       "momento": "armazem",
-      "tick": 24734,
-      "hash": "6f67e839417edc44",
+      "tick": 25157,
+      "hash": "3028150f0981dc47",
       "clima": "chuva",
       "casa": "storehouse",
       "visto": {
-        "tick": 24734,
+        "tick": 25157,
         "carga": "lance",
         "clipe": "civil.carregar",
         "trabalha": false,
@@ -3226,66 +3172,66 @@
     {
       "mercadoria": "longbow",
       "momento": "feita",
-      "tick": 25186,
-      "hash": "90584594048f9bac",
+      "tick": 25399,
+      "hash": "6c6a7d65ecfdef02",
       "clima": "chuva",
       "casa": "weapons_workshop",
       "visto": {
-        "tick": 25186,
+        "tick": 25399,
         "carga": null,
         "clipe": null,
         "trabalha": true,
         "estadoDaCasa": "pronto",
         "pilha": 0,
         "foco": {
-          "x": 33,
-          "z": 21
+          "x": 21,
+          "z": 27
         }
       },
       "camera": {
         "pxPorCelula": 80,
         "centro": [
-          33,
-          20.6
+          21,
+          26.6
         ]
       }
     },
     {
       "mercadoria": "longbow",
       "momento": "levada",
-      "tick": 25428,
-      "hash": "6be275ab52d6bc56",
+      "tick": 25507,
+      "hash": "bc61e158ca8c33b8",
       "clima": "chuva",
       "casa": "weapons_workshop > storehouse",
       "visto": {
-        "tick": 25428,
+        "tick": 25507,
         "carga": "longbow",
         "clipe": "civil.carregar",
         "trabalha": null,
         "estadoDaCasa": null,
         "pilha": 0,
         "foco": {
-          "x": 23.7,
-          "z": 26.5
+          "x": 27.5,
+          "z": 28.9
         }
       },
       "camera": {
         "pxPorCelula": 80,
         "centro": [
-          23.7,
-          26.5
+          27.5,
+          28.9
         ]
       }
     },
     {
       "mercadoria": "longbow",
       "momento": "armazem",
-      "tick": 25493,
-      "hash": "4391982892ccbf38",
+      "tick": 25546,
+      "hash": "706f3321629ace4d",
       "clima": "chuva",
       "casa": "storehouse",
       "visto": {
-        "tick": 25493,
+        "tick": 25546,
         "carga": "longbow",
         "clipe": "civil.carregar",
         "trabalha": false,
@@ -3306,325 +3252,379 @@
     },
     {
       "mercadoria": "horses",
-      "momento": "recebida",
-      "tick": 27805,
-      "hash": "9b58bf0bce5ed4bb",
-      "clima": "seca",
-      "casa": "barracks",
+      "momento": "feita",
+      "tick": 26010,
+      "hash": "7fb1606caa568577",
+      "clima": "chuva",
+      "casa": "stables",
       "visto": {
-        "tick": 27805,
+        "tick": 26010,
         "carga": null,
         "clipe": null,
-        "trabalha": false,
+        "trabalha": true,
         "estadoDaCasa": "pronto",
-        "pilha": 1,
+        "pilha": 0,
         "foco": {
-          "x": 49.76,
-          "z": 31.24
+          "x": 29,
+          "z": 17.5
         }
       },
       "camera": {
         "pxPorCelula": 80,
         "centro": [
-          49.76,
-          30.84
+          29,
+          17.1
         ]
       }
     },
     {
-      "mercadoria": "lance",
-      "momento": "recebida",
-      "tick": 27998,
-      "hash": "414e177be3b18899",
-      "clima": "seca",
-      "casa": "barracks",
+      "mercadoria": "horses",
+      "momento": "levada",
+      "tick": 26085,
+      "hash": "da1417ad7a101c3b",
+      "clima": "chuva",
+      "casa": "stables > storehouse",
       "visto": {
-        "tick": 27998,
-        "carga": null,
-        "clipe": null,
-        "trabalha": false,
-        "estadoDaCasa": "pronto",
-        "pilha": 1,
+        "tick": 26085,
+        "carga": "horses",
+        "clipe": "civil.carregar",
+        "trabalha": null,
+        "estadoDaCasa": null,
+        "pilha": 0,
         "foco": {
-          "x": 49.7,
-          "z": 30.22
+          "x": 24.5,
+          "z": 26.5
         }
       },
       "camera": {
         "pxPorCelula": 80,
         "centro": [
-          49.7,
-          29.82
+          24.5,
+          26.5
         ]
       }
     },
     {
-      "mercadoria": "hand_axe",
+      "mercadoria": "horses",
+      "momento": "armazem",
+      "tick": 26144,
+      "hash": "cfce7b06aa730b96",
+      "clima": "chuva",
+      "casa": "storehouse",
+      "visto": {
+        "tick": 26144,
+        "carga": "horses",
+        "clipe": "civil.carregar",
+        "trabalha": false,
+        "estadoDaCasa": "pronto",
+        "pilha": 0,
+        "foco": {
+          "x": 29.5,
+          "z": 33.5
+        }
+      },
+      "camera": {
+        "pxPorCelula": 80,
+        "centro": [
+          29.5,
+          33.1
+        ]
+      }
+    },
+    {
+      "mercadoria": "horses",
       "momento": "recebida",
-      "tick": 28022,
-      "hash": "995ac43784c21627",
+      "tick": 28192,
+      "hash": "2fcca233e63a05d9",
       "clima": "seca",
       "casa": "barracks",
       "visto": {
-        "tick": 28022,
+        "tick": 28192,
         "carga": null,
         "clipe": null,
         "trabalha": false,
         "estadoDaCasa": "pronto",
         "pilha": 1,
         "foco": {
-          "x": 47.4,
-          "z": 32.46
+          "x": 38.76,
+          "z": 20.24
         }
       },
       "camera": {
         "pxPorCelula": 80,
         "centro": [
-          47.4,
-          32.06
+          38.76,
+          19.84
         ]
       }
     },
     {
       "mercadoria": "sword",
       "momento": "recebida",
-      "tick": 28046,
-      "hash": "894193dee2c7a49f",
+      "tick": 28203,
+      "hash": "32dd58102ff49efd",
       "clima": "seca",
       "casa": "barracks",
       "visto": {
-        "tick": 28046,
+        "tick": 28203,
         "carga": null,
         "clipe": null,
         "trabalha": false,
         "estadoDaCasa": "pronto",
         "pilha": 1,
         "foco": {
-          "x": 49.92,
-          "z": 32.46
+          "x": 38.92,
+          "z": 21.46
         }
       },
       "camera": {
         "pxPorCelula": 80,
         "centro": [
-          49.92,
-          32.06
+          38.92,
+          21.060000000000002
         ]
       }
     },
     {
-      "mercadoria": "pike",
+      "mercadoria": "hand_axe",
       "momento": "recebida",
-      "tick": 28058,
-      "hash": "772990969dcf3f6d",
+      "tick": 28239,
+      "hash": "e9830f4da6a3ed5b",
       "clima": "seca",
       "casa": "barracks",
       "visto": {
-        "tick": 28058,
+        "tick": 28239,
         "carga": null,
         "clipe": null,
         "trabalha": false,
         "estadoDaCasa": "pronto",
         "pilha": 1,
         "foco": {
-          "x": 49.76,
-          "z": 30.54
+          "x": 36.4,
+          "z": 21.46
         }
       },
       "camera": {
         "pxPorCelula": 80,
         "centro": [
-          49.76,
-          30.14
+          36.4,
+          21.060000000000002
+        ]
+      }
+    },
+    {
+      "mercadoria": "lance",
+      "momento": "recebida",
+      "tick": 28419,
+      "hash": "2be78d7d1c063be7",
+      "clima": "seca",
+      "casa": "barracks",
+      "visto": {
+        "tick": 28419,
+        "carga": null,
+        "clipe": null,
+        "trabalha": false,
+        "estadoDaCasa": "pronto",
+        "pilha": 1,
+        "foco": {
+          "x": 38.7,
+          "z": 19.22
+        }
+      },
+      "camera": {
+        "pxPorCelula": 80,
+        "centro": [
+          38.7,
+          18.82
         ]
       }
     },
     {
       "mercadoria": "longbow",
       "momento": "recebida",
-      "tick": 28106,
-      "hash": "d4897d69612ed388",
+      "tick": 28511,
+      "hash": "57e265d5f5a98084",
       "clima": "seca",
       "casa": "barracks",
       "visto": {
-        "tick": 28106,
+        "tick": 28511,
         "carga": null,
         "clipe": null,
         "trabalha": false,
         "estadoDaCasa": "pronto",
         "pilha": 1,
         "foco": {
-          "x": 48.6,
-          "z": 30.22
+          "x": 37.6,
+          "z": 19.22
         }
       },
       "camera": {
         "pxPorCelula": 80,
         "centro": [
-          48.6,
-          29.82
+          37.6,
+          18.82
         ]
       }
     },
     {
       "mercadoria": "crossbow",
       "momento": "recebida",
-      "tick": 28186,
-      "hash": "a938f8250a172316",
+      "tick": 28535,
+      "hash": "f485eeb54582c508",
       "clima": "seca",
       "casa": "barracks",
       "visto": {
-        "tick": 28186,
+        "tick": 28535,
         "carga": null,
         "clipe": null,
         "trabalha": false,
         "estadoDaCasa": "pronto",
         "pilha": 1,
         "foco": {
-          "x": 49.4,
-          "z": 30.22
+          "x": 38.4,
+          "z": 19.22
         }
       },
       "camera": {
         "pxPorCelula": 80,
         "centro": [
-          49.4,
-          29.82
+          38.4,
+          18.82
+        ]
+      }
+    },
+    {
+      "mercadoria": "pike",
+      "momento": "recebida",
+      "tick": 28619,
+      "hash": "a4c8419739d5c97c",
+      "clima": "seca",
+      "casa": "barracks",
+      "visto": {
+        "tick": 28619,
+        "carga": null,
+        "clipe": null,
+        "trabalha": false,
+        "estadoDaCasa": "pronto",
+        "pilha": 1,
+        "foco": {
+          "x": 38.76,
+          "z": 19.54
+        }
+      },
+      "camera": {
+        "pxPorCelula": 80,
+        "centro": [
+          38.76,
+          19.14
         ]
       }
     },
     {
       "mercadoria": "leather_armor",
       "momento": "recebida",
-      "tick": 28206,
-      "hash": "c94fd07690adf3dd",
+      "tick": 28729,
+      "hash": "8720e352c6a407ce",
       "clima": "seca",
       "casa": "barracks",
       "visto": {
-        "tick": 28206,
+        "tick": 28729,
         "carga": null,
         "clipe": null,
         "trabalha": false,
         "estadoDaCasa": "pronto",
         "pilha": 1,
         "foco": {
-          "x": 47.72,
-          "z": 32.46
+          "x": 36.72,
+          "z": 21.46
         }
       },
       "camera": {
         "pxPorCelula": 80,
         "centro": [
-          47.72,
-          32.06
+          36.72,
+          21.060000000000002
         ]
       }
     },
     {
       "mercadoria": "wooden_shield",
       "momento": "recebida",
-      "tick": 28218,
-      "hash": "bc78555f0d7f7e62",
+      "tick": 28924,
+      "hash": "2050dd3258a7b9be",
       "clima": "seca",
       "casa": "barracks",
       "visto": {
-        "tick": 28218,
+        "tick": 28924,
         "carga": null,
         "clipe": null,
         "trabalha": false,
         "estadoDaCasa": "pronto",
         "pilha": 1,
         "foco": {
-          "x": 48.04,
-          "z": 32.46
+          "x": 37.04,
+          "z": 21.46
         }
       },
       "camera": {
         "pxPorCelula": 80,
         "centro": [
-          48.04,
-          32.06
-        ]
-      }
-    },
-    {
-      "mercadoria": "iron_armor",
-      "momento": "recebida",
-      "tick": 28243,
-      "hash": "00777786e9675a5c",
-      "clima": "seca",
-      "casa": "barracks",
-      "visto": {
-        "tick": 28243,
-        "carga": null,
-        "clipe": null,
-        "trabalha": false,
-        "estadoDaCasa": "pronto",
-        "pilha": 1,
-        "foco": {
-          "x": 50.24,
-          "z": 32.46
-        }
-      },
-      "camera": {
-        "pxPorCelula": 80,
-        "centro": [
-          50.24,
-          32.06
+          37.04,
+          21.060000000000002
         ]
       }
     },
     {
       "mercadoria": "iron_shield",
       "momento": "recebida",
-      "tick": 28279,
-      "hash": "18c1176ab688d19f",
+      "tick": 28950,
+      "hash": "3431bcaaa2b5826e",
       "clima": "seca",
       "casa": "barracks",
       "visto": {
-        "tick": 28279,
+        "tick": 28950,
         "carga": null,
         "clipe": null,
         "trabalha": false,
         "estadoDaCasa": "pronto",
         "pilha": 1,
         "foco": {
-          "x": 48.3,
-          "z": 30.22
+          "x": 37.3,
+          "z": 19.22
         }
       },
       "camera": {
         "pxPorCelula": 80,
         "centro": [
-          48.3,
-          29.82
+          37.3,
+          18.82
         ]
       }
     },
     {
-      "mercadoria": "skins",
+      "mercadoria": "iron_armor",
       "momento": "recebida",
-      "tick": 30165,
-      "hash": "f4b8200bc7ed02e5",
+      "tick": 29010,
+      "hash": "ab0a861f0b9657c7",
       "clima": "seca",
-      "casa": "tannery",
+      "casa": "barracks",
       "visto": {
-        "tick": 30165,
+        "tick": 29010,
         "carga": null,
         "clipe": null,
-        "trabalha": true,
+        "trabalha": false,
         "estadoDaCasa": "pronto",
         "pilha": 1,
         "foco": {
-          "x": 20.2,
-          "z": 25.62
+          "x": 39.24,
+          "z": 21.46
         }
       },
       "camera": {
         "pxPorCelula": 80,
         "centro": [
-          20.2,
-          25.220000000000002
+          39.24,
+          21.060000000000002
         ]
       }
     }

@@ -1,5 +1,5 @@
 {
-  "commit": "23ab39d14734dce4aafc2c575c6084d9ec426f99",
+  "commit": "ef67e15e25c4713c6d9c2d4772b2fb8bb2555e59",
   "arvoreLimpa": true,
   "navegador": "153.0.8010.12",
   "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
@@ -19,19 +19,19 @@
       },
       "emenda": {
         "divisas": [
-          0.862,
+          0.864,
+          0.713,
           0.792,
-          0.788,
-          0.729,
-          0.765,
-          0.763,
-          0.875
+          0.79,
+          0.758,
+          0.786,
+          0.959
         ],
-        "pior": 0.875,
-        "claridade": 17213875.46000002
+        "pior": 0.959,
+        "claridade": 17180790.43000005
       },
       "chamadas": 13,
-      "triangulos": 412668,
+      "triangulos": 416387,
       "semModelo": [],
       "tick": 3,
       "setores": null,
@@ -43,15 +43,15 @@
       "fotos": [
         {
           "arquivo": "fase-01-pianco-vila-seca.jpg",
-          "sha256": "1f35691e473b98fdf096db8dddc919e16083c652c90a364538878798640c99f6"
+          "sha256": "1395efa45a2ea971a9936dabbd7f7824c6fe37b2449965931b397224412d3380"
         },
         {
           "arquivo": "fase-01-pianco-vila-chuva.jpg",
-          "sha256": "2d796b6824d80c741b4bba9a9d081e958605c3da9cc7e5a3fd3038f4824f7dec"
+          "sha256": "00ce6fb839ccd3d9309d15b26948ec9179ef4adaa99371a4730173bf87f224fd"
         },
         {
           "arquivo": "fase-01-pianco-inteiro.jpg",
-          "sha256": "289ad207f0da2666fade3f460e6cf6b4f3a44ac8f0c5998f0ac9a4dfc15f9c11"
+          "sha256": "d88cd15b094ca3d965b2dc7117a4d020aa934ffa6da882ce5d15c3d9afab4fec"
         }
       ]
     },
@@ -61,24 +61,24 @@
         "hash": "e6ef565f"
       },
       "abertura": {
-        "meus": 20,
-        "aVista": 20
+        "meus": 22,
+        "aVista": 22
       },
       "emenda": {
         "divisas": [
-          0.853,
-          0.701,
-          0.976,
+          0.831,
+          0.677,
+          0.936,
+          0.754,
+          0.937,
           0.826,
-          0.912,
-          0.808,
-          0.984
+          0.982
         ],
-        "pior": 0.984,
-        "claridade": 17178146.430000253
+        "pior": 0.982,
+        "claridade": 17147013.530000255
       },
       "chamadas": 13,
-      "triangulos": 430660,
+      "triangulos": 434368,
       "semModelo": [],
       "tick": 3,
       "setores": null,
@@ -90,15 +90,15 @@
       "fotos": [
         {
           "arquivo": "fase-02-patos-vila-seca.jpg",
-          "sha256": "4cb00e3b2f5c5d809ab193c48518293bd89d4deaa28ddd6ccc7714323ba1499d"
+          "sha256": "ea356f218bc4cc965a9c0e3b6e562692d01f65a080490d231dd1d499e44fd08e"
         },
         {
           "arquivo": "fase-02-patos-vila-chuva.jpg",
-          "sha256": "dd4c5c69f340e707039d7000627a2dc506a15800f9ec4855b223e8e5a7947ee0"
+          "sha256": "d035df774d388df42556de2e4d44ee3ca3936a57a1c0b3ff66c6f770e4d491f7"
         },
         {
           "arquivo": "fase-02-patos-inteiro.jpg",
-          "sha256": "e91f42816129481c8ca94781b093c682fc6939830b297098da18a4f30400c6b7"
+          "sha256": "20e929e5b7d7038626040ca57f2cc61d7ad3eac769a1a5970d4149189e512fa1"
         }
       ]
     },
@@ -113,19 +113,19 @@
       },
       "emenda": {
         "divisas": [
-          0.905,
-          0.924,
-          0.685,
-          0.731,
-          0.973,
-          0.801,
-          0.943
+          1.017,
+          0.942,
+          0.885,
+          0.688,
+          1,
+          0.679,
+          0.919
         ],
-        "pior": 0.973,
-        "claridade": 17640504.529999577
+        "pior": 1.017,
+        "claridade": 16478305.670000164
       },
       "chamadas": 12,
-      "triangulos": 436854,
+      "triangulos": 770006,
       "semModelo": [],
       "tick": 3,
       "setores": null,
@@ -137,15 +137,15 @@
       "fotos": [
         {
           "arquivo": "fase-03-soledade-vila-seca.jpg",
-          "sha256": "1b1d41a35810446eba08936490b358cbcd591e7f68153c0323354978b4a36111"
+          "sha256": "bd0106654743123ab5c829baf414ccbd2998332e76afed14a4abb6903b4d2931"
         },
         {
           "arquivo": "fase-03-soledade-vila-chuva.jpg",
-          "sha256": "61fdd55ea4b4c53d42d7a413f9b34d6c5bd96587563137d364a5a17309fd91cc"
+          "sha256": "bcac192a433d3116e289e08f8e7caa1e2f0c76e4746a3424a7fe624ce9c22d13"
         },
         {
           "arquivo": "fase-03-soledade-inteiro.jpg",
-          "sha256": "1b9076f37d79b0d976340b5168a3896da1c08aba001c351d26376b63c71db3ef"
+          "sha256": "6c53c337830049e1278c467ab8412e3d21ef686f97d87949bc0d31ff1049320c"
         }
       ]
     },
@@ -155,24 +155,24 @@
         "hash": "dad3d721"
       },
       "abertura": {
-        "meus": 30,
-        "aVista": 24
+        "meus": 32,
+        "aVista": 26
       },
       "emenda": {
         "divisas": [
-          0.953,
-          0.89,
-          1.003,
-          0.704,
-          0.9,
-          0.665,
-          0.928
+          0.86,
+          0.845,
+          1.041,
+          0.637,
+          0.94,
+          0.647,
+          0.94
         ],
-        "pior": 1.003,
-        "claridade": 16126305.32999991
+        "pior": 1.041,
+        "claridade": 16063941.649999978
       },
       "chamadas": 13,
-      "triangulos": 401522,
+      "triangulos": 418855,
       "semModelo": [],
       "tick": 3,
       "setores": null,
@@ -184,15 +184,15 @@
       "fotos": [
         {
           "arquivo": "fase-04-boqueirao-vila-seca.jpg",
-          "sha256": "fc4fc53d09466aedf79ed3e6b5da44f578a3889c8faa4ce40ab0e8fcac3c9abe"
+          "sha256": "69932367ce2daa2f45faf29bdf400f46c5851f8a56515a78b1b138136727ea6d"
         },
         {
           "arquivo": "fase-04-boqueirao-vila-chuva.jpg",
-          "sha256": "f3e21a5d8adec6e2f91d6ec7da41985cbb4288e41eee203cf6e34ca7d9d25506"
+          "sha256": "77b26635b50db4e26898e8394c52c34f86828189b3f11f116063d9e22e9dc833"
         },
         {
           "arquivo": "fase-04-boqueirao-inteiro.jpg",
-          "sha256": "72e2d6e19bc1de2070c2b758e9bb678731e1d6dba6a4947ca8783a7757d71142"
+          "sha256": "86bed2ffa52af4d6ce24680d505c419c7184a76549554ef7d26358afd7f4c4a6"
         }
       ]
     },
@@ -207,19 +207,19 @@
       },
       "emenda": {
         "divisas": [
-          1.041,
-          0.878,
-          0.93,
-          0.877,
-          0.891,
-          0.907,
-          0.868
+          0.889,
+          0.805,
+          0.879,
+          0.864,
+          0.884,
+          0.918,
+          0.828
         ],
-        "pior": 1.041,
-        "claridade": 17236051.459999587
+        "pior": 0.918,
+        "claridade": 17232302.089999568
       },
       "chamadas": 13,
-      "triangulos": 416316,
+      "triangulos": 417305,
       "semModelo": [],
       "tick": 3,
       "setores": null,
@@ -231,15 +231,15 @@
       "fotos": [
         {
           "arquivo": "fase-05-campina-grande-vila-seca.jpg",
-          "sha256": "64e150871625240565519f2e8be7f7c748ae594c537dbdb7b1dc467d4193ac2d"
+          "sha256": "2e4b77341315dfef6553d9250a6e09660749d4876e44ce3e94d46a7e8013bf16"
         },
         {
           "arquivo": "fase-05-campina-grande-vila-chuva.jpg",
-          "sha256": "5d29ca0f077529a32288001841967e80d0c4a516ff6112e95707eda22c21a513"
+          "sha256": "4152f17ba350c46b0fcf0b2577f6c84ee4abc92052db80d38dd3d54fd5646d8f"
         },
         {
           "arquivo": "fase-05-campina-grande-inteiro.jpg",
-          "sha256": "ea60736156a0a1928fb4fcf963f14b5b1d73c2f847cc659045640825e9056580"
+          "sha256": "13cd061c3edeabca6fd7abc6fb8b4f92055068feb6fa273a7289570676bc80ba"
         }
       ]
     },
@@ -254,19 +254,19 @@
       },
       "emenda": {
         "divisas": [
-          0.811,
-          0.835,
-          0.831,
-          0.753,
-          0.828,
-          1.07,
-          0.932
+          0.893,
+          0.955,
+          0.887,
+          0.855,
+          0.97,
+          1.116,
+          0.939
         ],
-        "pior": 1.07,
-        "claridade": 16575028.429999985
+        "pior": 1.116,
+        "claridade": 15142074.34000022
       },
-      "chamadas": 13,
-      "triangulos": 833592,
+      "chamadas": 12,
+      "triangulos": 859484,
       "semModelo": [],
       "tick": 3,
       "setores": null,
@@ -278,22 +278,22 @@
       "fotos": [
         {
           "arquivo": "fase-06-areia-vila-seca.jpg",
-          "sha256": "83f44dbd4cad06b0fbd6b5e5b6f52677e3b9d44d3ea376686789b496bdcef61e"
+          "sha256": "fb522eae7e5f9590722dd1de2d65b5a2bb6ce1e6856454f155fa06bc7d6d0e2c"
         },
         {
           "arquivo": "fase-06-areia-vila-chuva.jpg",
-          "sha256": "d3b29c0e9ade32db7e1f337fb95a79210c5fae2f389052bebc182345e3fb98c4"
+          "sha256": "7f59cd8142a4bd10a25e5db4404e16d046fe8927da954fb6e388fbe2ba61ed60"
         },
         {
           "arquivo": "fase-06-areia-inteiro.jpg",
-          "sha256": "c4983c09f889c618bb2a84d5024cdff85155e37f27af028f896b40eb0ba2d733"
+          "sha256": "92e8a9f62b05448e69ab0de569f890f8cedf9db9c6a2719a249e91a17fadeaae"
         }
       ]
     },
     {
       "mapa": {
         "id": "fase-07-itabaiana",
-        "hash": "6aebcc1d"
+        "hash": "7007478c"
       },
       "abertura": {
         "meus": 24,
@@ -301,19 +301,19 @@
       },
       "emenda": {
         "divisas": [
-          0.86,
-          0.961,
-          0.752,
-          0.682,
-          0.993,
-          0.77,
-          0.954
+          0.895,
+          0.849,
+          0.76,
+          0.792,
+          0.947,
+          0.864,
+          0.875
         ],
-        "pior": 0.993,
-        "claridade": 17200241.929999862
+        "pior": 0.947,
+        "claridade": 17068295.279999923
       },
       "chamadas": 12,
-      "triangulos": 482174,
+      "triangulos": 508978,
       "semModelo": [],
       "tick": 3,
       "setores": null,
@@ -325,46 +325,46 @@
       "fotos": [
         {
           "arquivo": "fase-07-itabaiana-vila-seca.jpg",
-          "sha256": "dc0c5fbcadd8b1addeb968d7c948fb6f61f14612ffc1fc8c46bbf992051eba02"
+          "sha256": "e8bb5d4d7da41b5c03a08321e8ac4cc0c22547f25c5630e77e2ed61663262f5a"
         },
         {
           "arquivo": "fase-07-itabaiana-vila-chuva.jpg",
-          "sha256": "261f95287daf86e15b2c808106afd0059eead874e5b01a55b56c0fe9e7c0b158"
+          "sha256": "6bb4f458afbf1ec7efe007fafd0707ae04d00009a2a90048022923272bb60333"
         },
         {
           "arquivo": "fase-07-itabaiana-inteiro.jpg",
-          "sha256": "d7d5f40c3fe7e127925b811d6ab917ce70243e682164abdf4523ac8b6d3bdfbf"
+          "sha256": "1df6e1d7aa68385c44c421f35091c51e10237c6cd8477b360312c86202f2b594"
         }
       ]
     },
     {
       "mapa": {
         "id": "fase-08-santa-rita",
-        "hash": "8d2e5d2f"
+        "hash": "25329de1"
       },
       "abertura": {
-        "meus": 24,
-        "aVista": 22
+        "meus": 27,
+        "aVista": 25
       },
       "emenda": {
         "divisas": [
+          0.856,
+          0.926,
+          0.92,
+          0.78,
+          0.764,
+          0.929,
           0.888,
-          1.335,
-          1.031,
-          0.735,
-          0.919,
-          0.793,
-          1.026,
-          0.971,
-          0.84,
-          0.9,
-          0.895
+          0.841,
+          0.867,
+          0.815,
+          0.899
         ],
-        "pior": 1.335,
-        "claridade": 37654766.64999462
+        "pior": 0.929,
+        "claridade": 38236817.06999178
       },
       "chamadas": 13,
-      "triangulos": 709900,
+      "triangulos": 754800,
       "semModelo": [],
       "tick": 3,
       "setores": null,
@@ -376,15 +376,15 @@
       "fotos": [
         {
           "arquivo": "fase-08-santa-rita-vila-seca.jpg",
-          "sha256": "954b2976212d145b7592a90b104335b6b2dd2ec31988c68cce70b058e7943cc7"
+          "sha256": "5d0318088845bb66fab8658b61f0729f1771e7414204090795a721d9d0509d01"
         },
         {
           "arquivo": "fase-08-santa-rita-vila-chuva.jpg",
-          "sha256": "a9c897d509ee5ee271529719a23184fa4bb63709a43c997315012d3a7de73d87"
+          "sha256": "641ec1fba74cb6a917b794dbc498b81a8e66c657fbcf135e2cd0bd6bf05035bb"
         },
         {
           "arquivo": "fase-08-santa-rita-inteiro.jpg",
-          "sha256": "2b3498ef4c2f969d94ee3440efea36b72b4d2f2cdd225f4c8773e159585dc1b5"
+          "sha256": "77ebe96090e84f045bd470a4861e94bc81d9baa728d16d5f8aea9a4beb7d7c5c"
         }
       ]
     },
@@ -399,19 +399,19 @@
       },
       "emenda": {
         "divisas": [
-          1.001,
-          0.775,
-          0.865,
-          1.127,
-          0.801,
-          0.977,
-          0.849
+          0.997,
+          0.715,
+          0.886,
+          0.897,
+          0.733,
+          0.73,
+          0.934
         ],
-        "pior": 1.127,
-        "claridade": 17014995.540000245
+        "pior": 0.997,
+        "claridade": 16977302.07000034
       },
       "chamadas": 12,
-      "triangulos": 563728,
+      "triangulos": 478470,
       "semModelo": [],
       "tick": 3,
       "setores": null,
@@ -423,22 +423,22 @@
       "fotos": [
         {
           "arquivo": "fase-09-joao-pessoa-vila-seca.jpg",
-          "sha256": "e1ea31eae5437998df30b9ed8835ba5de801bfb1c5606bca4a02b8aa23a6f746"
+          "sha256": "93fd88c0b5edd51077cd25e3311870bb40c1cabcf1e98accbaae18a9bee80384"
         },
         {
           "arquivo": "fase-09-joao-pessoa-vila-chuva.jpg",
-          "sha256": "60026bb6241d71833c0591b75e7688f71c4cd3e5852c58ed3b08280a08910b67"
+          "sha256": "b86228a8c74b724ebb5943c589be24f7e31f9de0dd094ecd2c5d409cfd49db50"
         },
         {
           "arquivo": "fase-09-joao-pessoa-inteiro.jpg",
-          "sha256": "c314e67048680985073bf1a335bbe28b61be8e496e219b9af46482d0f12a90ff"
+          "sha256": "7a220684afbe654f16a66af8fc4342c0c98be987d85972799f7815490c3bc2d6"
         }
       ]
     },
     {
       "mapa": {
         "id": "fase-10-cabedelo",
-        "hash": "a92094dd"
+        "hash": "6531dd97"
       },
       "abertura": {
         "meus": 28,
@@ -446,19 +446,19 @@
       },
       "emenda": {
         "divisas": [
-          0.856,
-          0.912,
-          0.835,
-          0.675,
-          0.744,
-          0.866,
-          1.04
+          0.804,
+          0.822,
+          0.855,
+          0.639,
+          0.798,
+          0.769,
+          1.076
         ],
-        "pior": 1.04,
-        "claridade": 16188392.320002142
+        "pior": 1.076,
+        "claridade": 16214361.440002123
       },
       "chamadas": 13,
-      "triangulos": 389074,
+      "triangulos": 376369,
       "semModelo": [],
       "tick": 3,
       "setores": null,
@@ -470,15 +470,15 @@
       "fotos": [
         {
           "arquivo": "fase-10-cabedelo-vila-seca.jpg",
-          "sha256": "7fa118c31aa16811a87c3229d3a4a2a4ce0c438904a1cd0fd9444aeac0d5a7fe"
+          "sha256": "1165eb139e7d38953eb02669d6b864db5e349b7e4ef11beea917a1be5e531dad"
         },
         {
           "arquivo": "fase-10-cabedelo-vila-chuva.jpg",
-          "sha256": "52bc1e3ffd0d311071611214c24d89c2168147bbb62d69493642f9c17d1df430"
+          "sha256": "8df0c81856107eb4edc8fc9f7ab6675fb469f4f30332e9d10de1ac996126bd67"
         },
         {
           "arquivo": "fase-10-cabedelo-inteiro.jpg",
-          "sha256": "627d2d43b74bec35caa9f9708ac2d3252cb68fed4306f4b1fa53d1bb5dbda464"
+          "sha256": "0fb34baba0598d5ec84a395394282bee1c0cb5bd08d8ae139e7c8c26e47e1c3d"
         }
       ]
     },
@@ -494,18 +494,18 @@
       "emenda": {
         "divisas": [
           0.996,
-          0.864,
-          0.974,
-          0.773,
-          1.032,
-          1.118,
-          0.941
+          0.901,
+          0.964,
+          0.772,
+          0.959,
+          1.166,
+          0.869
         ],
-        "pior": 1.118,
-        "claridade": 17315144.250000443
+        "pior": 1.166,
+        "claridade": 17208514.870000537
       },
       "chamadas": 13,
-      "triangulos": 381964,
+      "triangulos": 417734,
       "semModelo": [],
       "tick": 3,
       "setores": null,
@@ -517,15 +517,15 @@
       "fotos": [
         {
           "arquivo": "livre-vila-seca.jpg",
-          "sha256": "10aefc1df66442d24ae010a1abc33d43fc5b6f41ecc43ff8c697e0345316d98a"
+          "sha256": "ee764b6454e935797bc1f0dd2178f7e9392a94eb446c8f20feeafff13eebcb74"
         },
         {
           "arquivo": "livre-vila-chuva.jpg",
-          "sha256": "5e5f6f7040cc6ba4c0ca79264b7cbcfcd5d51961337920e83743b27564c7aa54"
+          "sha256": "5172ccebc40cd1f950debfe298c6e13de25df3d418e3f118c5b9c7e7ebde16de"
         },
         {
           "arquivo": "livre-inteiro.jpg",
-          "sha256": "a6ab4d0912e3e2167077cc3f5320d5abbe242c449346bf97c921b6dcab8d612b"
+          "sha256": "1f89a6bf125cc1ddb1399b6f986c1703ade220922541d50b6c15a749277a7577"
         }
       ]
     },
@@ -540,23 +540,23 @@
       },
       "emenda": {
         "divisas": [
-          1.015,
-          0.785,
-          0.976,
-          0.759,
-          0.739,
-          0.862,
-          0.717,
-          0.777,
-          0.847
+          1.01,
+          0.755,
+          0.978,
+          0.767,
+          0.943,
+          0.965,
+          0.733,
+          0.751,
+          0.92
         ],
-        "pior": 1.015,
-        "claridade": 26889867.889996495
+        "pior": 1.01,
+        "claridade": 26521327.769996352
       },
       "chamadas": 16,
-      "triangulos": 707712,
+      "triangulos": 855030,
       "semModelo": [],
-      "tick": 51,
+      "tick": 40,
       "setores": null,
       "tamanho": {
         "largura": 160,
@@ -566,15 +566,15 @@
       "fotos": [
         {
           "arquivo": "quatro-cantos-vila-seca.jpg",
-          "sha256": "cbe06368a019b20d6bec47a83da9f027a091cdeee4857b565f142431aa428962"
+          "sha256": "e65f6b2a27bb0c9381eaf5466ee79b0dc910ab67cfb8824691b6477b28f1bdd1"
         },
         {
           "arquivo": "quatro-cantos-vila-chuva.jpg",
-          "sha256": "97de116a68e438fa92fb70f5db635e6e790cd176cf05fc7a4270add8111f9ebc"
+          "sha256": "9eeaf57c3f67bc4b27d287e04b530cfdc70243b93a520566c4cd3232f1792d7f"
         },
         {
           "arquivo": "quatro-cantos-inteiro.jpg",
-          "sha256": "61752cacd7a40371648b222ffba8c86261efc6e4ae90cdf704f638cc94e71eb3"
+          "sha256": "b91892ff9536a2773bbb687a786c23ac0c41ffc3089ca02d3001a5d04a2dde17"
         }
       ]
     },
@@ -589,22 +589,22 @@
       },
       "emenda": {
         "divisas": [
-          0.972,
-          0.751,
-          0.921,
-          1.01,
-          1.098,
-          0.737,
-          0.729,
-          0.93
+          0.96,
+          0.753,
+          0.877,
+          0.987,
+          1.089,
+          0.747,
+          0.786,
+          0.864
         ],
-        "pior": 1.098,
-        "claridade": 21648515.98999657
+        "pior": 1.089,
+        "claridade": 21375286.609996624
       },
       "chamadas": 16,
-      "triangulos": 560788,
+      "triangulos": 682984,
       "semModelo": [],
-      "tick": 41,
+      "tick": 40,
       "setores": null,
       "tamanho": {
         "largura": 144,
@@ -614,15 +614,15 @@
       "fotos": [
         {
           "arquivo": "triangulo-vila-seca.jpg",
-          "sha256": "66160058aab7fb4db1716f02ed0e42a3a33caa01affa9258e21f1bd55770954d"
+          "sha256": "9ba1877f8f23e32d656a1c5af294887d59e72f88d5cdc4e3c500ecef2782a3ef"
         },
         {
           "arquivo": "triangulo-vila-chuva.jpg",
-          "sha256": "23d986419e7c422c0b72e980588424fb03398639e789644d9e4cc7fcec059d5f"
+          "sha256": "af7fb57a5823f1e4ac8318c8510f7c4ca89fec5ad7bebf879cc6d095c4f9cb62"
         },
         {
           "arquivo": "triangulo-inteiro.jpg",
-          "sha256": "998da0f0fa36bec267cf7839b3f5b803364fcf9bea944c99c6a645a2bd897924"
+          "sha256": "3b718e9791909e534eeb8d122944c5a37f26b3e35ef4ac49f95822fbe6f3d035"
         }
       ]
     }

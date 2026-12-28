@@ -93,64 +93,58 @@
         "de": "u25",
         "lado": 0,
         "distancia": 11,
-        "tick": 339
+        "tick": 332
       },
       {
         "de": "u25",
         "lado": 0,
         "distancia": 11,
-        "tick": 348
+        "tick": 341
       },
       {
         "de": "u25",
         "lado": 0,
         "distancia": 11,
-        "tick": 357
+        "tick": 350
       },
       {
         "de": "u25",
         "lado": 0,
         "distancia": 11,
-        "tick": 367
+        "tick": 360
       },
       {
         "de": "u25",
         "lado": 0,
         "distancia": 11,
-        "tick": 376
+        "tick": 369
       },
       {
         "de": "u25",
         "lado": 0,
         "distancia": 11,
-        "tick": 385
+        "tick": 378
+      },
+      {
+        "de": "u25",
+        "lado": 0,
+        "distancia": 11,
+        "tick": 386
       },
       {
         "de": "u25",
         "lado": 0,
         "distancia": 11,
         "tick": 393
-      },
-      {
-        "de": "u25",
-        "lado": 0,
-        "distancia": 11,
-        "tick": 400
-      },
-      {
-        "de": "u25",
-        "lado": 0,
-        "distancia": 11,
-        "tick": 407
       }
     ]
   },
-  "capturaDoSocorro": 712,
-  "fimDaLuta": 777,
+  "capturaDoSocorro": 700,
+  "fimDaLuta": 815,
   "socorro": {
-    "primeiroGolpe": 694,
+    "primeiroGolpe": 688,
     "acudiram": 6,
-    "tickDoSocorro": 696,
+    "tickDoSocorro": 690,
     "baixas": {
       "nossas": 1,
       "deles": 5
@@ -187,8 +181,7 @@
         "gx": 49,
         "gy": 44,
         "fsm": "ocioso",
-        "direcao": 2,
-        "hp": 5
+        "direcao": 2
       },
       {
         "id": "u26",
@@ -203,7 +196,7 @@
         "gy": 45,
         "fsm": "ocioso",
         "direcao": 2,
-        "hp": 2
+        "hp": 4
       },
       {
         "id": "u30",
@@ -222,6 +215,6 @@
       }
     ]
   },
-  "tickFinal": 782,
-  "hashFinal": "fecd3e65c212ce7a"
+  "tickFinal": 820,
+  "hashFinal": "7954719e38b9edcb"
 }

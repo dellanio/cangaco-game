@@ -7,9 +7,9 @@
     ]
   },
   "lado": 1,
-  "semente": 1312543299,
-  "tick": 12,
-  "hash": "c252eb005b754a95",
+  "semente": 72405648,
+  "tick": 11,
+  "hash": "f3b56a79923b6c85",
   "clima": "chuva",
   "resolucao": [
     1600,
@@ -20,5 +20,5 @@
   "semModelo": [],
   "leitura": "cor",
   "quem": "Bia",
-  "sha256": "8a68632e36e0ed126d3c5d96581684de9cf78f4150af08e64584ae5d3e1ba42f"
+  "sha256": "f5e75e64bb16519c04b97e12bb53a8b926fb51b27ea3d72da1a62d3b96f67ad8"
 }

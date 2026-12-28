@@ -1,5 +1,5 @@
 {
-  "commit": "23ab39d14734dce4aafc2c575c6084d9ec426f99",
+  "commit": "ef67e15e25c4713c6d9c2d4772b2fb8bb2555e59",
   "arvoreLimpa": true,
   "navegador": "153.0.8010.12",
   "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
@@ -7,7 +7,7 @@
     "id": "sertao-128",
     "hash": "265c573b"
   },
-  "semente": 1312543299,
+  "semente": 72405648,
   "velocidade": 3,
   "paz": 6000,
   "minimapa": [
@@ -37,7 +37,7 @@
   "ordens": [
     {
       "quem": "Ana",
-      "tick": 31,
+      "tick": 24,
       "pedido": "MoveUnits",
       "homens": 27,
       "destino": {
@@ -47,7 +47,7 @@
     },
     {
       "quem": "Bia",
-      "tick": 45,
+      "tick": 34,
       "pedido": "MoveUnits",
       "homens": 21,
       "destino": {
@@ -57,7 +57,7 @@
     },
     {
       "quem": "Ana",
-      "tick": 6009,
+      "tick": 6008,
       "pedido": "MoveUnits",
       "homens": 27,
       "destino": {
@@ -84,7 +84,7 @@
     },
     {
       "quem": "Bia",
-      "tick": 6065,
+      "tick": 6062,
       "pedido": "AttackUnit",
       "homens": 21,
       "alvo": "u16"
@@ -99,24 +99,24 @@
     21
   ],
   "lutandoNaFoto": [
-    6,
-    6
+    7,
+    7
   ],
   "sobraram": [
-    1,
+    4,
     3
   ],
-  "passosComparados": 6587,
+  "passosComparados": 6583,
   "passosDiferentes": 0,
   "avisos": {
     "Ana": {
       "alertas": "AvisosTropa com fome0Sem quem trabalhe0Sem estrada até o armazém0O veio secou0Sem terra de plantio ao alcance0+0",
       "jornal": "",
       "contas": {
-        "disparo": 5,
-        "acerto": 6,
-        "erro": 7,
-        "chao": 3,
+        "disparo": 4,
+        "acerto": 0,
+        "erro": 6,
+        "chao": 1,
         "casa": 0,
         "conversao": 0,
         "amigo": 0
@@ -126,10 +126,10 @@
       "alertas": "Avisos\nSem quem trabalhe\n3",
       "jornal": "",
       "contas": {
-        "disparo": 6,
-        "acerto": 6,
-        "erro": 7,
-        "chao": 3,
+        "disparo": 5,
+        "acerto": 0,
+        "erro": 6,
+        "chao": 1,
         "casa": 0,
         "conversao": 0,
         "amigo": 0
@@ -141,43 +141,43 @@
       "arquivo": "1-vila-Ana.jpg",
       "quem": "Ana",
       "lado": 0,
-      "tick": 7,
-      "sha256": "d4063d1820f3471d51e818cc1a30c9df290b86377c54d6d587e74dfe58e15087"
+      "tick": 6,
+      "sha256": "eac12b6c55a050dd7c35f2ce3de80e14cf73f5a6bf0893e2635fd74fe6fe625d"
     },
     {
       "arquivo": "1-vila-Bia.jpg",
       "quem": "Bia",
       "lado": 1,
-      "tick": 12,
-      "sha256": "8a68632e36e0ed126d3c5d96581684de9cf78f4150af08e64584ae5d3e1ba42f"
+      "tick": 11,
+      "sha256": "f5e75e64bb16519c04b97e12bb53a8b926fb51b27ea3d72da1a62d3b96f67ad8"
     },
     {
       "arquivo": "2-luta-Bia.jpg",
       "quem": "Bia",
       "lado": 1,
-      "tick": 6104,
-      "sha256": "654f42fc1a5ade862100f0c8411a4df9d4e85329aed9d6f2a49a1f2deadf8e15"
+      "tick": 6099,
+      "sha256": "6b0b06b056556116f414afcc9a840295f2a05cd75d98e5d820fb292b0547759e"
     },
     {
       "arquivo": "2-luta-Ana.jpg",
       "quem": "Ana",
       "lado": 0,
-      "tick": 6104,
-      "sha256": "46bd4680843e522b15703ddc87f52a9cc28e3ecf9c4bf088de844dddb7edfd0c"
+      "tick": 6099,
+      "sha256": "5011f6364b9404f08cc07d2e9b35b3052614843d6d89d8389b8fe4475143dbe2"
     },
     {
       "arquivo": "3-fim-Ana.jpg",
       "quem": "Ana",
       "lado": 0,
-      "tick": 6591,
-      "sha256": "6b8e376135aacb06e0f4a39daede439cbb7a265b7b17a30918aa7df06354e2ca"
+      "tick": 6587,
+      "sha256": "9a12dd76c07370e1ba5147f4c00606c058e159853e851668d0efd741977dbe5e"
     },
     {
       "arquivo": "3-fim-Bia.jpg",
       "quem": "Bia",
       "lado": 1,
-      "tick": 6591,
-      "sha256": "ae5f12c4d97f24948fdc2a9190b6466deadc6568f5c525320d4e9e4a2e8bce2a"
+      "tick": 6587,
+      "sha256": "ab67c6b1bed87cb0a9de9bb1e5ba81aac6893cc771a9806941e5411e8cb454e8"
     }
   ],
   "falhas": [],

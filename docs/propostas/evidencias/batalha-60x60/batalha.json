@@ -1,5 +1,5 @@
 {
-  "commit": "9a70c6e1c368d958bdbf5032698ef3f1af9cdb1b",
+  "commit": "ef67e15e25c4713c6d9c2d4772b2fb8bb2555e59",
   "arvoreLimpa": true,
   "navegador": "153.0.8010.12",
   "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
@@ -42,7 +42,7 @@
       "pxPorCelula": 80,
       "tick": 11,
       "hash": "f17ee8d4c40c01d2",
-      "sha256": "10fbc15aa6a5b7df2fbe6d33bd5a0922c8cca71543072cc19e5352a277f75903",
+      "sha256": "023f01c0293d17e2e903dbb8ae47ffbb1cd1150909f3fc03729559d23ed9c8a2",
       "situacao": {
         "nossos": 60,
         "deles": 60,
@@ -77,7 +77,7 @@
         "caidos": 0,
         "naMao": 60,
         "chamadas": 13,
-        "triangulos": 454457
+        "triangulos": 330805
       }
     },
     {
@@ -87,7 +87,7 @@
       "pxPorCelula": 80,
       "tick": 11,
       "hash": "f17ee8d4c40c01d2",
-      "sha256": "8e8a5ef03c6193ddc8f4b81e1519afeb2d60461b1976210e9c5f3664013774c5",
+      "sha256": "4246cd081a14ecdf56169f1c7edb2bb32e643ad11cbb113805d913ae95985b7e",
       "situacao": {
         "nossos": 60,
         "deles": 60,
@@ -122,7 +122,7 @@
         "caidos": 0,
         "naMao": 60,
         "chamadas": 13,
-        "triangulos": 454457
+        "triangulos": 330805
       }
     },
     {
@@ -132,7 +132,7 @@
       "pxPorCelula": 44,
       "tick": 11,
       "hash": "f17ee8d4c40c01d2",
-      "sha256": "b0c96e29c6f512dcf8bbfa629cca1b9b2135d48424b1aa8ec7a4d2efd2278d89",
+      "sha256": "df4671a74eaea3a3b7d8fb2da8cc595ee57c31720b195ba1311f16696dee0e03",
       "situacao": {
         "nossos": 60,
         "deles": 60,
@@ -144,7 +144,7 @@
         "ameacas": 0,
         "alvos": 0,
         "celulasNoAlcance": 219,
-        "marcas": 129,
+        "marcas": 128,
         "mira": null,
         "cursor": "",
         "destino": {
@@ -167,7 +167,7 @@
         "caidos": 0,
         "naMao": 60,
         "chamadas": 15,
-        "triangulos": 493563
+        "triangulos": 368729
       }
     },
     {
@@ -177,7 +177,7 @@
       "pxPorCelula": 44,
       "tick": 11,
       "hash": "f17ee8d4c40c01d2",
-      "sha256": "8723f357032d35b63453c1061987e0d81e174bb2b2a5384307b38ba0bd195ff6",
+      "sha256": "2dea35a64bfd97b2a48c9f60816954ae866b98bfbcd43afa825f39fe35e9d46b",
       "situacao": {
         "nossos": 60,
         "deles": 60,
@@ -189,7 +189,7 @@
         "ameacas": 0,
         "alvos": 0,
         "celulasNoAlcance": 219,
-        "marcas": 129,
+        "marcas": 128,
         "mira": null,
         "cursor": "",
         "destino": {
@@ -212,7 +212,7 @@
         "caidos": 0,
         "naMao": 60,
         "chamadas": 15,
-        "triangulos": 493563
+        "triangulos": 368729
       }
     },
     {
@@ -222,7 +222,7 @@
       "pxPorCelula": 22,
       "tick": 11,
       "hash": "f17ee8d4c40c01d2",
-      "sha256": "10282fe44dad724120c95106ac38767b80cd2ab1813fe200974f84cfd1c0847f",
+      "sha256": "c8647108391d85acb446de15e0cbc4bd0276692125e246b5d51f785220827617",
       "situacao": {
         "nossos": 60,
         "deles": 60,
@@ -257,7 +257,7 @@
         "caidos": 0,
         "naMao": 60,
         "chamadas": 15,
-        "triangulos": 321058
+        "triangulos": 287122
       }
     },
     {
@@ -267,7 +267,7 @@
       "pxPorCelula": 22,
       "tick": 11,
       "hash": "f17ee8d4c40c01d2",
-      "sha256": "6598cd686a6fa4909f0fe507beed2c27db23f61e49e562b78a5e81d794c1581f",
+      "sha256": "2982e7947a84d2a63ece4b30af76908ec0fabc2afb0826df7afb574e03fa0357",
       "situacao": {
         "nossos": 60,
         "deles": 60,
@@ -302,7 +302,7 @@
         "caidos": 0,
         "naMao": 60,
         "chamadas": 15,
-        "triangulos": 321058
+        "triangulos": 287122
       }
     },
     {
@@ -312,7 +312,7 @@
       "pxPorCelula": 80,
       "tick": 106,
       "hash": "13e25da78ad5f38b",
-      "sha256": "6161e9e7aa8791f338141bb5f38aadc23ce2f201432d48f6179c6d6e51b1d302",
+      "sha256": "1ac1b14f07f0efa496a95d22e830640b0b721470877913221f9dd7f02b504f91",
       "situacao": {
         "nossos": 59,
         "deles": 59,
@@ -350,7 +350,7 @@
         "caidos": 2,
         "naMao": 60,
         "chamadas": 14,
-        "triangulos": 455303
+        "triangulos": 331651
       }
     },
     {
@@ -360,7 +360,7 @@
       "pxPorCelula": 80,
       "tick": 106,
       "hash": "13e25da78ad5f38b",
-      "sha256": "5e2264074d7e8fa90ec26da5d4e27727974e98ff7999050268c2e26606635913",
+      "sha256": "f53566751cf3340364971261ae69f58bfb10c5c09cfa1c9b16fbba4ed3becb52",
       "situacao": {
         "nossos": 59,
         "deles": 59,
@@ -398,7 +398,7 @@
         "caidos": 2,
         "naMao": 60,
         "chamadas": 14,
-        "triangulos": 455303
+        "triangulos": 331651
       }
     },
     {
@@ -408,7 +408,7 @@
       "pxPorCelula": 44,
       "tick": 106,
       "hash": "13e25da78ad5f38b",
-      "sha256": "89d9416bbb037bb93bfeda62bd3ce6dfbbfbe6fa1698ed10fdf869f9966a3c38",
+      "sha256": "ec67367ec773ca89bd8f064d2cccf9511dd57b68d236aecdbd4f2db995c0e532",
       "situacao": {
         "nossos": 59,
         "deles": 59,
@@ -446,7 +446,7 @@
         "caidos": 2,
         "naMao": 60,
         "chamadas": 16,
-        "triangulos": 515045
+        "triangulos": 390213
       }
     },
     {
@@ -456,7 +456,7 @@
       "pxPorCelula": 44,
       "tick": 106,
       "hash": "13e25da78ad5f38b",
-      "sha256": "34528a16631467821520e2a507ba0665ae6f2ec236ad58930855181497247aab",
+      "sha256": "c1a6fb363b5031a92af77e739d69c776722629cd2ab3246766ab93b7ef501690",
       "situacao": {
         "nossos": 59,
         "deles": 59,
@@ -494,7 +494,7 @@
         "caidos": 2,
         "naMao": 60,
         "chamadas": 16,
-        "triangulos": 515045
+        "triangulos": 390213
       }
     },
     {
@@ -504,7 +504,7 @@
       "pxPorCelula": 22,
       "tick": 106,
       "hash": "13e25da78ad5f38b",
-      "sha256": "bd669f3309ef6d9d0d8c4883f9043b784aa4212e10d5df857f937dbf9502fe76",
+      "sha256": "d54cd6547e54ccd3fc6fb862ca0f8d3c0207ec9e088708f7d949a4728d143d23",
       "situacao": {
         "nossos": 59,
         "deles": 59,
@@ -542,7 +542,7 @@
         "caidos": 2,
         "naMao": 60,
         "chamadas": 16,
-        "triangulos": 326522
+        "triangulos": 292586
       }
     },
     {
@@ -552,7 +552,7 @@
       "pxPorCelula": 22,
       "tick": 106,
       "hash": "13e25da78ad5f38b",
-      "sha256": "f3f3ab33b9a20ecc0d2d41010de889479a8809cf4928229c3aaeeb89a59cc960",
+      "sha256": "6cde69abe4eb4c3dbaa17ecff2f8c5c057d01301a8b281c71b3711dc5baa3704",
       "situacao": {
         "nossos": 59,
         "deles": 59,
@@ -590,7 +590,7 @@
         "caidos": 2,
         "naMao": 60,
         "chamadas": 16,
-        "triangulos": 326522
+        "triangulos": 292586
       }
     },
     {
@@ -600,7 +600,7 @@
       "pxPorCelula": 80,
       "tick": 1908,
       "hash": "a07cd099a703ef4b",
-      "sha256": "00da8b53b0cce56a8d73a23cc766d43a023932b2bb4f36288b00bda5557499a3",
+      "sha256": "4f4ae7b8141b4f0568417a16f5f734ba1ed3de893148254781a6868f01e249fb",
       "situacao": {
         "nossos": 10,
         "deles": 14,
@@ -638,7 +638,7 @@
         "caidos": 3,
         "naMao": 10,
         "chamadas": 15,
-        "triangulos": 157243
+        "triangulos": 133917
       }
     },
     {
@@ -648,7 +648,7 @@
       "pxPorCelula": 80,
       "tick": 1908,
       "hash": "a07cd099a703ef4b",
-      "sha256": "c458ce2dcbba9698dcd430d90d7051798d8b7b3b28d29cb8c6740dfa6b6df439",
+      "sha256": "b04914e0e141ffc165c52a767e3a3d0c878d5e2c1ff99530c2d8d178a462c93a",
       "situacao": {
         "nossos": 10,
         "deles": 14,
@@ -686,7 +686,7 @@
         "caidos": 3,
         "naMao": 10,
         "chamadas": 15,
-        "triangulos": 157243
+        "triangulos": 133917
       }
     },
     {
@@ -696,7 +696,7 @@
       "pxPorCelula": 44,
       "tick": 1908,
       "hash": "a07cd099a703ef4b",
-      "sha256": "1beea1e45b942e0fbb73f6bf88c31f20c75d15f051541d2d1ac447fa45829d05",
+      "sha256": "b429fe0943d16712bfe43f13eaeadb59a11003fe793e3f1ed4542253af5ee32c",
       "situacao": {
         "nossos": 10,
         "deles": 14,
@@ -734,7 +734,7 @@
         "caidos": 3,
         "naMao": 10,
         "chamadas": 16,
-        "triangulos": 183019
+        "triangulos": 157013
       }
     },
     {
@@ -744,7 +744,7 @@
       "pxPorCelula": 44,
       "tick": 1908,
       "hash": "a07cd099a703ef4b",
-      "sha256": "3f7ab82101d5cc6f2656282f9ae3453da6171adf4ed072bd9953542bac5929e8",
+      "sha256": "d9870b609db3f60b573caa231f0a824d485b4178d6c029c46840ae571406fb5f",
       "situacao": {
         "nossos": 10,
         "deles": 14,
@@ -782,7 +782,7 @@
         "caidos": 3,
         "naMao": 10,
         "chamadas": 16,
-        "triangulos": 183019
+        "triangulos": 157013
       }
     },
     {
@@ -792,7 +792,7 @@
       "pxPorCelula": 22,
       "tick": 1908,
       "hash": "a07cd099a703ef4b",
-      "sha256": "0e6cc3664526a667b794683fe0e6993d69dd90e8dbf55d6cf6a9a6f850c90b69",
+      "sha256": "dbcbb48c470f89b5974388e96b350a7b54bd0eb7929e8f5ce4cea44081bec299",
       "situacao": {
         "nossos": 10,
         "deles": 14,
@@ -830,7 +830,7 @@
         "caidos": 3,
         "naMao": 10,
         "chamadas": 16,
-        "triangulos": 165406
+        "triangulos": 161457
       }
     },
     {
@@ -840,7 +840,7 @@
       "pxPorCelula": 22,
       "tick": 1908,
       "hash": "a07cd099a703ef4b",
-      "sha256": "df8d50eba5397aaa448ea8cf15325df2ae8f5b2fbbd4d023f671b5378fe1522e",
+      "sha256": "2e06354b655218b7250f5f4ca9f316f3b38f0e6562d299a4fe207be72ce808ee",
       "situacao": {
         "nossos": 10,
         "deles": 14,
@@ -878,7 +878,7 @@
         "caidos": 3,
         "naMao": 10,
         "chamadas": 16,
-        "triangulos": 165406
+        "triangulos": 161457
       }
     }
   ],

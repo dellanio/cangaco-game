@@ -1,5 +1,5 @@
 {
-  "commit": "23ab39d14734dce4aafc2c575c6084d9ec426f99",
+  "commit": "ef67e15e25c4713c6d9c2d4772b2fb8bb2555e59",
   "arvoreLimpa": true,
   "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
   "zooms": [
@@ -8,7 +8,7 @@
     22
   ],
   "quina": 0.42,
-  "conferidas": 1156,
+  "conferidas": 1148,
   "erradas": 0,
   "passou": true,
   "falhas": [],
@@ -30,7 +30,7 @@
       "voltas": [
         {
           "onde": "80 px em 102,102",
-          "pontos": 31,
+          "pontos": 30,
           "erradas": 0,
           "alturas": [
             0.34,
@@ -57,7 +57,7 @@
         },
         {
           "onde": "80 px em 72,60",
-          "pontos": 33,
+          "pontos": 32,
           "erradas": 0,
           "alturas": [
             -0.51,
@@ -188,7 +188,7 @@
         },
         {
           "onde": "80 px em 42,72",
-          "pontos": 35,
+          "pontos": 34,
           "erradas": 0,
           "alturas": [
             -0.53,
@@ -292,7 +292,7 @@
       "voltas": [
         {
           "onde": "80 px em 96,36",
-          "pontos": 33,
+          "pontos": 32,
           "erradas": 0,
           "alturas": [
             -0.08,
@@ -319,7 +319,7 @@
         },
         {
           "onde": "80 px em 96,96",
-          "pontos": 35,
+          "pontos": 34,
           "erradas": 0,
           "alturas": [
             0.24,
@@ -328,7 +328,7 @@
         },
         {
           "onde": "44 px em 96,96",
-          "pontos": 43,
+          "pontos": 41,
           "erradas": 0,
           "alturas": [
             0.24,
@@ -391,7 +391,7 @@
         "sobOPainel": null,
         "volta": {
           "onde": "44 px com o painel aberto",
-          "pontos": 43,
+          "pontos": 42,
           "erradas": 0,
           "alturas": [
             0.32,

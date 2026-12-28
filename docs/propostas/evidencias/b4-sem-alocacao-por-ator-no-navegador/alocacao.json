@@ -1,9 +1,9 @@
 {
-  "commit": "9a70c6e1c368d958bdbf5032698ef3f1af9cdb1b",
+  "commit": "a955ba530daeb56ffb4957ec0576f9582967dcde",
   "arvoreLimpa": true,
   "segundos": 12,
   "tetoPorAtor": 16,
-  "porAtorPorQuadro": -7.11,
+  "porAtorPorQuadro": -5.9,
   "passou": true,
   "erros": [],
   "linhas": [
@@ -14,232 +14,232 @@
       "passos": 121,
       "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
       "bytes": {
-        "quadro": 16582188,
-        "passo": 19976832,
-        "telaOutros": 310372,
-        "sim": 54850932,
-        "resto": 7626176
+        "quadro": 16359800,
+        "passo": 20744040,
+        "telaOutros": 247780,
+        "sim": 57475404,
+        "resto": 7682508
       },
-      "porQuadro": 22809,
-      "porPasso": 165098,
+      "porQuadro": 22503,
+      "porPasso": 171438,
       "topo": [
         {
           "onde": "quadro src/three/sertao/mundo/contato.ts:36 desenhar",
-          "bytes": 6774304
+          "bytes": 6515500
         },
         {
           "onde": "passo src/three/sertao/gente/corpo.ts:31 clipeDe",
-          "bytes": 4237424
+          "bytes": 4376288
         },
         {
           "onde": "quadro :0 next",
-          "bytes": 4187492
+          "bytes": 4145572
         },
         {
           "onde": "passo src/three/sertao/gente/corpo.ts:147 andar",
-          "bytes": 3343920
+          "bytes": 3411708
         },
         {
           "onde": "passo :0 next",
-          "bytes": 2554284
+          "bytes": 2541228
         },
         {
-          "onde": "passo src/three/sertao/mundo/vegetacao.ts:308 sincronizar",
-          "bytes": 1717004
+          "onde": "passo src/three/sertao/mundo/vegetacao.ts:337 sincronizar",
+          "bytes": 1760316
         },
         {
           "onde": "passo src/three/sertao/efeitos/efeitos.ts:79 poeira",
-          "bytes": 1260464
+          "bytes": 1361148
         },
         {
           "onde": "passo src/three/sertao/gente/gesto.ts:51 gestoDaUnidade",
-          "bytes": 1181764
+          "bytes": 1228508
         },
         {
-          "onde": "passo src/three/sertao/gente/camada.ts:44 sincronizar",
-          "bytes": 1085196
+          "onde": "passo src/three/sertao/gente/camada.ts:45 sincronizar",
+          "bytes": 998564
         },
         {
           "onde": "quadro src/three/sertao/materia/lote.ts:42 enviar",
-          "bytes": 765476
+          "bytes": 788408
+        },
+        {
+          "onde": "passo src/three/sertao/mundo/vegetacao.ts:179 modeloDe",
+          "bytes": 589304
         },
         {
           "onde": "passo :0 add",
-          "bytes": 570440
+          "bytes": 581480
+        },
+        {
+          "onde": "quadro src/three/sertao/mundo/vegetacao.ts:387 enquadrar",
+          "bytes": 499608
         },
         {
           "onde": "quadro src/three/sertao/visao/camera.ts:95 retanguloVisto",
-          "bytes": 509048
+          "bytes": 496584
         },
         {
           "onde": "passo src/three/sertao/materia/retalho.ts:32 chaveDe",
-          "bytes": 493880
-        },
-        {
-          "onde": "quadro src/three/sertao/palco.ts:298 quadro",
-          "bytes": 432536
+          "bytes": 455032
         },
         {
           "onde": "passo src/three/sertao/materia/retalho.ts:37 ",
-          "bytes": 403364
-        },
-        {
-          "onde": "quadro src/three/sertao/mundo/vegetacao.ts:356 enquadrar",
-          "bytes": 400948
-        },
-        {
-          "onde": "passo src/three/sertao/mundo/solo.ts:106 terreiros",
-          "bytes": 373868
+          "bytes": 393056
         },
         {
           "onde": "quadro src/three/sertao/sinais/placas.ts:320 desenhar",
-          "bytes": 354308
+          "bytes": 379016
         },
         {
-          "onde": "quadro src/three/sertao/predios/camada.ts:119 desenhar",
-          "bytes": 343272
+          "onde": "passo src/three/sertao/mundo/solo.ts:114 terreiros",
+          "bytes": 371792
+        },
+        {
+          "onde": "quadro src/three/sertao/palco.ts:299 quadro",
+          "bytes": 358180
         },
         {
           "onde": "quadro src/three/sertao/mundo/luz.ts:26 enquadrar",
-          "bytes": 302588
+          "bytes": 315300
         },
         {
-          "onde": "passo src/three/sertao/provisorio.ts:28 sincronizar",
-          "bytes": 279900
-        },
-        {
-          "onde": "passo src/three/sertao/sinais/luta.ts:101 rezas",
-          "bytes": 271660
+          "onde": "quadro src/three/sertao/predios/camada.ts:119 desenhar",
+          "bytes": 302112
         },
         {
           "onde": "passo src/three/sertao/ponte/visao-local.ts:135 sincronizar",
-          "bytes": 261524
+          "bytes": 298572
         },
         {
-          "onde": "passo src/three/sertao/mundo/vegetacao.ts:161 modeloDe",
-          "bytes": 255936
+          "onde": "passo src/three/sertao/provisorio.ts:28 sincronizar",
+          "bytes": 281964
         },
         {
-          "onde": "quadro :0 filter",
-          "bytes": 216340
+          "onde": "passo src/three/sertao/sinais/luta.ts:101 rezas",
+          "bytes": 251096
+        },
+        {
+          "onde": "quadro src/three/sertao/gente/familia-de-gente.ts:44 por",
+          "bytes": 244456
         }
       ]
     },
     {
       "atores": 1000,
       "naTela": 1000,
-      "quadros": 613,
-      "passos": 129,
+      "quadros": 616,
+      "passos": 130,
       "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
       "bytes": {
-        "quadro": 10058440,
-        "passo": 70748480,
-        "telaOutros": 259148,
-        "sim": 682500088,
-        "resto": 11471008
+        "quadro": 10589540,
+        "passo": 71736360,
+        "telaOutros": 197696,
+        "sim": 698079080,
+        "resto": 11835304
       },
-      "porQuadro": 16409,
-      "porPasso": 548438,
+      "porQuadro": 17191,
+      "porPasso": 551818,
       "topo": [
         {
+          "onde": "passo src/three/sertao/gente/corpo.ts:31 clipeDe",
+          "bytes": 12086292
+        },
+        {
           "onde": "passo src/three/sertao/gente/corpo.ts:147 andar",
-          "bytes": 12624308
+          "bytes": 11423080
         },
         {
           "onde": "passo src/three/sertao/gente/corpo.ts:239 parar",
-          "bytes": 12529112
+          "bytes": 10529820
         },
         {
           "onde": "passo src/three/sertao/gente/gesto.ts:51 gestoDaUnidade",
-          "bytes": 9070376
-        },
-        {
-          "onde": "passo src/three/sertao/gente/corpo.ts:31 clipeDe",
-          "bytes": 8667592
+          "bytes": 8843124
         },
         {
           "onde": "passo :0 next",
-          "bytes": 8122308
+          "bytes": 8498020
         },
         {
-          "onde": "passo src/three/sertao/gente/camada.ts:44 sincronizar",
-          "bytes": 7562892
+          "onde": "passo src/three/sertao/gente/camada.ts:45 sincronizar",
+          "bytes": 7758588
         },
         {
           "onde": "quadro :0 next",
-          "bytes": 3153876
+          "bytes": 3421396
         },
         {
           "onde": "passo :0 add",
-          "bytes": 2805780
+          "bytes": 2700060
         },
         {
           "onde": "passo src/three/sertao/efeitos/efeitos.ts:79 poeira",
-          "bytes": 2128468
+          "bytes": 1949780
         },
         {
           "onde": "quadro :0 filter",
-          "bytes": 1799344
+          "bytes": 1753672
         },
         {
-          "onde": "passo src/three/sertao/mundo/vegetacao.ts:308 sincronizar",
-          "bytes": 1729344
+          "onde": "passo src/three/sertao/mundo/vegetacao.ts:337 sincronizar",
+          "bytes": 1714956
         },
         {
           "onde": "passo src/three/sertao/ponte/visao-local.ts:135 sincronizar",
-          "bytes": 961200
+          "bytes": 1008552
         },
         {
           "onde": "passo :0 hypot",
-          "bytes": 838032
+          "bytes": 919172
         },
         {
           "onde": "passo src/three/sertao/provisorio.ts:28 sincronizar",
-          "bytes": 667368
+          "bytes": 669716
         },
         {
           "onde": "quadro src/three/sertao/materia/lote.ts:42 enviar",
-          "bytes": 578840
+          "bytes": 636624
         },
         {
-          "onde": "quadro src/three/sertao/palco.ts:298 quadro",
-          "bytes": 505840
+          "onde": "passo src/three/sertao/mundo/vegetacao.ts:179 modeloDe",
+          "bytes": 609984
         },
         {
-          "onde": "quadro src/three/sertao/gente/familia-de-gente.ts:43 por",
-          "bytes": 480636
-        },
-        {
-          "onde": "quadro src/three/sertao/visao/camera.ts:95 retanguloVisto",
-          "bytes": 450680
+          "onde": "quadro src/three/sertao/gente/familia-de-gente.ts:44 por",
+          "bytes": 503260
         },
         {
           "onde": "passo src/three/sertao/materia/retalho.ts:32 chaveDe",
-          "bytes": 444524
-        },
-        {
-          "onde": "passo src/three/sertao/mundo/solo.ts:106 terreiros",
-          "bytes": 400564
+          "bytes": 452740
         },
         {
           "onde": "passo src/three/sertao/materia/retalho.ts:37 ",
-          "bytes": 386812
+          "bytes": 401288
+        },
+        {
+          "onde": "quadro src/three/sertao/palco.ts:299 quadro",
+          "bytes": 392568
+        },
+        {
+          "onde": "quadro src/three/sertao/materia/lote-unico.ts:206 enviar",
+          "bytes": 388948
+        },
+        {
+          "onde": "quadro src/three/sertao/visao/camera.ts:95 retanguloVisto",
+          "bytes": 385852
+        },
+        {
+          "onde": "passo src/three/sertao/mundo/solo.ts:114 terreiros",
+          "bytes": 347156
+        },
+        {
+          "onde": "quadro src/three/sertao/mundo/vegetacao.ts:387 enquadrar",
+          "bytes": 341344
         },
         {
           "onde": "quadro src/three/sertao/sinais/placas.ts:320 desenhar",
-          "bytes": 308920
-        },
-        {
-          "onde": "quadro src/three/sertao/mundo/vegetacao.ts:356 enquadrar",
-          "bytes": 308456
-        },
-        {
-          "onde": "passo src/three/sertao/efeitos/particulas.ts:123 nascer",
-          "bytes": 302492
-        },
-        {
-          "onde": "quadro src/three/sertao/mundo/luz.ts:26 enquadrar",
-          "bytes": 273872
+          "bytes": 325532
         }
       ]
     }

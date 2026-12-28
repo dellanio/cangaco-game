@@ -31,7 +31,7 @@
     "ameacas": 0,
     "alvos": 0,
     "celulasNoAlcance": 219,
-    "marcas": 129,
+    "marcas": 128,
     "mira": null,
     "cursor": "",
     "destino": {
@@ -54,7 +54,7 @@
     "caidos": 0,
     "naMao": 60,
     "chamadas": 15,
-    "triangulos": 493563
+    "triangulos": 368729
   },
-  "sha256": "b0c96e29c6f512dcf8bbfa629cca1b9b2135d48424b1aa8ec7a4d2efd2278d89"
+  "sha256": "df4671a74eaea3a3b7d8fb2da8cc595ee57c31720b195ba1311f16696dee0e03"
 }

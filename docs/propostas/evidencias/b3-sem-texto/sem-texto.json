@@ -1,5 +1,5 @@
 {
-  "commit": "23ab39d14734dce4aafc2c575c6084d9ec426f99",
+  "commit": "ef67e15e25c4713c6d9c2d4772b2fb8bb2555e59",
   "arvoreLimpa": true,
   "navegador": "153.0.8010.12",
   "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
@@ -17,31 +17,31 @@
         "sacosNaSaida": 1,
         "moinhoAnda": true
       },
-      "sha256": "5376b22b7f625157ff45fc802deb3ce0cf2e9e627310f3620e1f71ce3db30bed"
+      "sha256": "a7216568229cd0470fb679b27b718601c172d5ab60f9a0756ba78987b1093d9f"
     },
     {
       "arquivo": "fuba-no-ombro-80px.jpg",
-      "tick": 306,
+      "tick": 314,
       "lido": {
         "quem": "u17",
         "x": 39.92857142857143,
         "z": 34.07142857142857
       },
-      "sha256": "b387930b391eced288bb68670ff845edca563bebf83d786253cef9b02ad0b33d"
+      "sha256": "0f60d1b6a72cd45f0cac4a05591ab473f06733fbf9dd93dddd7484d4adda229c"
     },
     {
       "arquivo": "fuba-no-ombro-44px.jpg",
-      "tick": 306,
+      "tick": 314,
       "lido": {
         "quem": "u17",
         "x": 39.92857142857143,
         "z": 34.07142857142857
       },
-      "sha256": "2f919554ed70883f72b6dd7ed9a444b45bac22478ecef224712819eb155f7f9e"
+      "sha256": "c8f8b33d25c52abc8522f8f36433416ba923dd7164dd399e78cee0e0a144f7ec"
     },
     {
       "arquivo": "padaria-parada-80px.jpg",
-      "tick": 679,
+      "tick": 687,
       "lido": {
         "placa": "falta:flour",
         "causa": "sem-insumo",
@@ -49,11 +49,11 @@
         "anda": false,
         "fubaNaEntrada": 0
       },
-      "sha256": "385a71b92a6b424092546782085c02099d48dc9e69c51b17c7e01bb4ddca8fc3"
+      "sha256": "11dcc768bf481a9f681af33ba8bc7a66650af7bf7ccfce381a710b737ad49bcf"
     },
     {
       "arquivo": "padaria-parada-44px.jpg",
-      "tick": 679,
+      "tick": 687,
       "lido": {
         "placa": "falta:flour",
         "causa": "sem-insumo",
@@ -61,11 +61,11 @@
         "anda": false,
         "fubaNaEntrada": 0
       },
-      "sha256": "b658bec1d02c44b106040d79e041be97c5f33db8aac4e62cf92be6efd54f7d62"
+      "sha256": "fb815f52eda85f8eeea125e9039c6b1fc2218a5bc3c60c7e40029e341397ebfe"
     },
     {
       "arquivo": "padaria-parada-22px.jpg",
-      "tick": 679,
+      "tick": 687,
       "lido": {
         "placa": "falta:flour",
         "causa": "sem-insumo",
@@ -73,17 +73,17 @@
         "anda": false,
         "fubaNaEntrada": 0
       },
-      "sha256": "2cd7a1fbf98102cd6fe6d13c325064dc8746e987bc7f6bad83ac4d6a3999284a"
+      "sha256": "a25debd9c9f53d8af7eb01ceefd6cf3180f03ac0f180bd1cb4d63fb3efd18f3a"
     },
     {
       "arquivo": "tropa-em-marcha-80px.jpg",
-      "tick": 720,
+      "tick": 733,
       "lido": [
         {
           "id": "u24",
           "tipo": "militia",
           "fsm": "marchando",
-          "anda": false,
+          "anda": true,
           "rumo": 2,
           "tela": 2
         },
@@ -108,24 +108,24 @@
           "tipo": "bowman",
           "fsm": "marchando",
           "anda": true,
-          "rumo": 2,
-          "tela": 2
+          "rumo": 3,
+          "tela": 3
         },
         {
           "id": "u28",
           "tipo": "militia",
           "fsm": "marchando",
           "anda": true,
-          "rumo": 1,
-          "tela": 1
+          "rumo": 2,
+          "tela": 2
         },
         {
           "id": "u29",
           "tipo": "bowman",
           "fsm": "marchando",
           "anda": true,
-          "rumo": 1,
-          "tela": 1
+          "rumo": 2,
+          "tela": 2
         },
         {
           "id": "u30",
@@ -140,8 +140,8 @@
           "tipo": "bowman",
           "fsm": "marchando",
           "anda": true,
-          "rumo": 1,
-          "tela": 1
+          "rumo": 2,
+          "tela": 2
         },
         {
           "id": "u32",
@@ -172,8 +172,8 @@
           "tipo": "bowman",
           "fsm": "marchando",
           "anda": true,
-          "rumo": 1,
-          "tela": 1
+          "rumo": 2,
+          "tela": 2
         },
         {
           "id": "u36",
@@ -184,17 +184,17 @@
           "tela": 2
         }
       ],
-      "sha256": "342f40b8478c941ed8fac074a5b695ec9083dd67402e3824bd44364be1ce9daa"
+      "sha256": "fd89262bfc7945160294a5f741c9899676cf9c6a1210f0df120bcf445594e9bd"
     },
     {
       "arquivo": "tropa-em-marcha-44px.jpg",
-      "tick": 720,
+      "tick": 733,
       "lido": [
         {
           "id": "u24",
           "tipo": "militia",
           "fsm": "marchando",
-          "anda": false,
+          "anda": true,
           "rumo": 2,
           "tela": 2
         },
@@ -219,24 +219,24 @@
           "tipo": "bowman",
           "fsm": "marchando",
           "anda": true,
-          "rumo": 2,
-          "tela": 2
+          "rumo": 3,
+          "tela": 3
         },
         {
           "id": "u28",
           "tipo": "militia",
           "fsm": "marchando",
           "anda": true,
-          "rumo": 1,
-          "tela": 1
+          "rumo": 2,
+          "tela": 2
         },
         {
           "id": "u29",
           "tipo": "bowman",
           "fsm": "marchando",
           "anda": true,
-          "rumo": 1,
-          "tela": 1
+          "rumo": 2,
+          "tela": 2
         },
         {
           "id": "u30",
@@ -251,8 +251,8 @@
           "tipo": "bowman",
           "fsm": "marchando",
           "anda": true,
-          "rumo": 1,
-          "tela": 1
+          "rumo": 2,
+          "tela": 2
         },
         {
           "id": "u32",
@@ -283,8 +283,8 @@
           "tipo": "bowman",
           "fsm": "marchando",
           "anda": true,
-          "rumo": 1,
-          "tela": 1
+          "rumo": 2,
+          "tela": 2
         },
         {
           "id": "u36",
@@ -295,11 +295,11 @@
           "tela": 2
         }
       ],
-      "sha256": "1c302360ff48c61a3926ff8470c682bf91c62bfcd4e28f371bbdd1cc5fc4f49a"
+      "sha256": "f5af9a36d2161b24836c16fe01fb8094775fdc17eaf3e68d59f34b26e4edd2b0"
     },
     {
       "arquivo": "tropa-formada-leste-80px.jpg",
-      "tick": 907,
+      "tick": 895,
       "lido": [
         {
           "id": "u24",
@@ -406,11 +406,11 @@
           "tela": 2
         }
       ],
-      "sha256": "4d79a33c3dfa3430a053b1eb1dbf962c43f486109dd5de6820724cf28b5e091d"
+      "sha256": "811f6344803c1ecafbe99c9e8b7c11f3bf22f7fac70029586e7f7809f724e397"
     },
     {
       "arquivo": "tropa-formada-leste-44px.jpg",
-      "tick": 907,
+      "tick": 895,
       "lido": [
         {
           "id": "u24",
@@ -517,11 +517,11 @@
           "tela": 2
         }
       ],
-      "sha256": "16be99c79f059dcfc75628702b13d00285f48b1b3f790b1999aad890621aa89a"
+      "sha256": "41921a219a3daf074cd73401ea098c3dfb41b54b85e095bb08d40b657ad56afd"
     },
     {
       "arquivo": "tropa-formada-leste-22px.jpg",
-      "tick": 907,
+      "tick": 895,
       "lido": [
         {
           "id": "u24",
@@ -628,7 +628,7 @@
           "tela": 2
         }
       ],
-      "sha256": "5df0777f5ba6ecc40296122cdf8d85b0a76b8533dd1e0f671238008482a47f71"
+      "sha256": "d490c551192583f76c66343cb8729b945bffefa648675b11fb226606a09572cd"
     }
   ],
   "erros": [],
