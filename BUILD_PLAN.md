@@ -11990,6 +11990,24 @@ Causa medida: a 44 pontos por célula a lasca do golpe tem 1,3 ponto de raio, e 
 **Aceite (escrito antes do código):** em `sertao.html`, com tropa escolhida, cada ordem (Alimentar, fileira, Parar, Dividir, Juntar, Investida) aparece uma vez, na barra de baixo. O painel da esquerda fica com a composição e a condição do
 grupo. Atalhos e comandos continuam iguais, e `/` e `/three.html` ficam como estão.
 
+#### K-ARTE-CEU-E-CHAO — a chuva fecha o céu e o chão de longe deixa de parecer camuflagem
+Causa vista nas fotos de 27/12: com a pancada em 1,0 a cena da chuva tem quase a mesma luz da cena sem chuva, e a 22 pontos por célula a mancha de capim repete no tamanho da célula, com beira dura.
+**Aceite (escrito antes do código):**
+1. No build, a mesma vila, no mesmo passo e na mesma câmera, com a chuva em 0 e em 1: o brilho médio do chão cai pelo menos 18% e a cor esfria (a razão entre azul e vermelho sobe pelo menos 6%). A sombra das casas continua
+   visível, e o contraste entre a tropa e o chão não cai mais que 15%.
+2. A 22 pontos por célula, no mapa aberto e sem gente, a variação de brilho do chão em manchas do tamanho de 1 a 3 células cai pelo menos 35%, e a das manchas de 8 células ou mais não cai. A 44 e a 80 pontos o chão fica como está.
+3. Rua, roçado, água e a borda do que se conhece continuam legíveis: as provas de leitura do chão que já existem passam sem mudança.
+
+#### K-TELA-AVISO-QUE-SE-LE — o balão da casa parada e a mancha do alcance se explicam
+**Aceite (escrito antes do código):**
+1. A 44 pontos por célula o balão da casa parada tem pelo menos 40 pontos de lado, e o desenho da mercadoria dentro dele pelo menos 26. A 80 pontos, 54 e 34. O da gente continua menor que o da casa, e dois balões de casas vizinhas não se cobrem na vila da régua.
+2. Com atirador escolhido e a mancha do alcance no chão, a barra da tropa mostra a amostra do riscado e diz o que ele é. Sem a mancha, a linha some. Nas duas janelas a barra não corta nem cobre botão. Nada fica escrito no mapa.
+
+#### K-ENTREGA-CPU-NA-RADEON — de onde vem o processador do perfil leve
+Medido em 27/12: na Radeon a mediana do processador por quadro ficou entre 12 e 21 ms, e a cena `obra` a 39 FPS, com pior quadro de 66,5 ms.
+**Aceite (escrito antes do código):** um perfil do navegador na cena `obra` e na vila de 120, na Radeon, diz em que função o tempo é gasto e quanto dele é espera da placa. Se a causa estiver no nosso código, ela é corrigida, com o
+antes e o depois medidos do mesmo jeito. Se não estiver, a medida fica registrada com a prova. Tempo não entra em asserção.
+
 #### K-ENTREGA-TESTE-COM-PESSOAS — o teste de meio segundo, pronto para o operador aplicar
 O prompt da meta (§8) pede o teste preparado; a resposta das pessoas fica pendente do operador.
 **Aceite (escrito antes do código):**
