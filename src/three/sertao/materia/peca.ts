@@ -2,6 +2,7 @@
 import { GLSL_NORMAL_DA_CAMADA } from './material';
 import type { Trechos } from './material';
 import { GLSL_LOTE_UNICO } from './lote-unico';
+import { RUMO_NO_PIVO } from './rumo';
 
 /**
  * `iLugar`: x, y, z e giro. `iEstado`: obra 0..1, dano 0..1, fase do ciclo em voltas, escala. `iTinta`: a cor do bando, que so
@@ -21,7 +22,7 @@ varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4
   if (parte > 0) {
     vec4 pivo = parte < 12 ? pivoDe(parte) : vec4(0.0);
     vec3 q = p - pivo.xyz;
-    // ANDAR em materia/familia-de-pecas.ts: 1 a 3 dao a volta num eixo, 4 e o fole, 5 a bandeira
+    // ANDAR em materia/familia-de-pecas.ts: 1 a 3 dao a volta num eixo, 4 e o fole, 5 a bandeira, 6 a 8 o bicho, 9 e 10 o pano
     int andar = int(pivo.w + 0.5);
     float a = iEstado.z * 6.2831853; float c = cos(a); float s = sin(a);
     if (andar == 5) {
@@ -31,6 +32,30 @@ varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4
       float volta = uTela * 5.0 - solta * 9.0 + iLugar.x;
       q.z += (sin(volta) * 0.42 * (0.45 + 0.55 * forca) + sopro.z * 0.5) * solta; q.y -= solta * mix(0.42, 0.06, forca);
       n = normalize(n + vec3(-cos(volta) * 0.55 * forca, 0.0, 0.0) * sign(n.z));
+    } else if (andar >= 6 && andar <= 8) {
+      // o ciclo diz quanto a cabeca baixou; em zero o bicho esta parado, e o rabo tambem
+      float r = fract(pivo.w) * ${(2 * Math.PI / RUMO_NO_PIVO).toFixed(6)};
+      vec3 eixo = vec3(cos(r), 0.0, sin(r)); float baixou = iEstado.z; float v;
+      if (andar == 8) { eixo = vec3(-eixo.z, 0.0, eixo.x); v = baixou > 0.0 ? sin(uTempo * 3.1 + iLugar.x * 7.0 + iLugar.z * 3.0) * 0.42 : 0.0; }
+      else v = 1.45 * (andar == 6 || baixou == 0.0 ? baixou : 1.0 - baixou);
+      float cv = cos(v); float sv = sin(v);
+      q = q * cv + cross(eixo, q) * sv + eixo * dot(eixo, q) * (1.0 - cv);
+      n = n * cv + cross(eixo, n) * sv + eixo * dot(eixo, n) * (1.0 - cv);
+    } else if (andar == 9) {
+      // o pano do toldo enche e murcha entre as varas, que ficam onde estao
+      vec3 sopro = balanco(iLugar.xyz + pivo.xyz, 1.0); float forca = clamp(length(sopro.xz), 0.0, 1.2);
+      float solta = max(0.0, 1.0 - q.x * q.x * 2.1);
+      float onda = q.x * 5.0 + q.z * 4.0 - uTela * 4.2 + iLugar.x + pivo.x * 3.0;
+      q.y += solta * (forca * 0.085 + sin(onda) * 0.030 * (0.3 + forca));
+      if (q.y < -0.06) q.z += sin(onda * 1.7) * 0.05 * (0.3 + forca);
+      n = normalize(n + vec3(-cos(onda) * 0.30 * solta * (0.3 + forca), 0.0, 0.0));
+    } else if (andar == 10) {
+      // o que pende da corda balanca de baixo para cima, preso no alto
+      vec3 sopro = balanco(iLugar.xyz + pivo.xyz, 1.0); float solta = max(0.0, -q.y);
+      float onda = q.x * 8.0 - uTela * 3.6 + iLugar.x * 2.0 + iLugar.z;
+      float abre = clamp(sopro.z * 1.3 + sopro.x * 0.5, 0.0, 0.9) + sin(onda) * 0.16 * (0.25 + length(sopro.xz));
+      q.z += solta * abre; q.x += solta * sopro.x * 0.25; q.y += solta * abre * abre * 0.35;
+      n = normalize(n + vec3(-cos(onda) * 0.35, abre * 0.6, 0.0) * sign(n.z + 0.001));
     } else if (andar == 1) { q.xy = mat2(c, s, -s, c) * q.xy; n.xy = mat2(c, s, -s, c) * n.xy; }
     else if (andar == 2) { q.xz = mat2(c, s, -s, c) * q.xz; n.xz = mat2(c, s, -s, c) * n.xz; }
     else if (andar == 3) { q.yz = mat2(c, s, -s, c) * q.yz; n.yz = mat2(c, s, -s, c) * n.yz; }

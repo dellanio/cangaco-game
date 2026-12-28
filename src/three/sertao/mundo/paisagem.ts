@@ -15,6 +15,8 @@ export interface PecaDaPaisagem {
   readonly rasteira: boolean;
   /** O pano de muro a que ela pertence: as pecas do mesmo pano tem o alto na mesma linha. -1 fora de muro. */
   readonly pano: number;
+  /** Tem o fogao aceso: sai fumaca da chamine. */
+  readonly acesa?: boolean;
 }
 export type Trilha = readonly (readonly [number, number])[];
 export interface Batido { readonly x0: number; readonly z0: number; readonly x1: number; readonly z1: number }
@@ -59,6 +61,12 @@ interface PecaNoDado {
   readonly calcada?: boolean;
   /** Na casa: onde, ao longo da fachada, cabe um objeto sem tapar porta. */
   readonly vagas?: readonly number[];
+  /** Tem chamine, e em parte delas o fogao esta aceso. */
+  readonly fogao?: boolean;
+  /** Tem fogo que nunca apaga. */
+  readonly fogo?: boolean;
+  /** Tem roupa estendida. */
+  readonly varal?: boolean;
 }
 export const PECAS = paisagens.pecas as unknown as Readonly<Record<string, PecaNoDado>>;
 
@@ -75,6 +83,10 @@ const CAPELA = { chance: 0.12, longe: 26 } as const;
 const DE_RUA = ['banco-de-rua', 'jarros', 'barris'] as const;
 /** Quantas vagas de calcada, em media, tem alguma coisa. */
 const VAGA_CHEIA = 0.62;
+/** De quantas casas com chamine sai fumaca, e em quantas portas de rua ha um bicho solto. */
+const FOGAO_ACESO = 0.4;
+const BICHO_NA_RUA = 0.26;
+const NA_RUA = ['galinha', 'cabra', 'galinha', 'jumento', 'galinha'] as const;
 /** Lado da casa da cidade, em celulas. */
 const CASA = 3;
 /** Celulas de um pano de muro: no comeco de cada um ha um gigante, e e nele que o alto muda de linha quando o chao sobe. */
@@ -106,11 +118,11 @@ export function criarPaisagem(idDoMapa: string, rocha: (gx: number, gz: number) 
   const pecas: PecaDaPaisagem[] = [];
   const batidos: Batido[] = (f.largos ?? []).map((l) => ({ x0: l.de[0]!, z0: l.de[1]!, x1: l.ate[0]!, z1: l.ate[1]! }));
   const tomadas = new Set<string>();
-  const por = (peca: string, celulas: readonly (readonly [number, number])[], giro = 0, tinta: readonly [number, number, number] = SEM_TINTA, centro?: readonly [number, number], pano = -1): void => {
+  const por = (peca: string, celulas: readonly (readonly [number, number])[], giro = 0, tinta: readonly [number, number, number] = SEM_TINTA, centro?: readonly [number, number], pano = -1, acesa = false): void => {
     const xs = celulas.map((c) => c[0]); const zs = celulas.map((c) => c[1]);
     const [x, z] = centro ?? [(Math.min(...xs) + Math.max(...xs) + 1) / 2, (Math.min(...zs) + Math.max(...zs) + 1) / 2];
     for (const [cx, cz] of celulas) tomadas.add(`${cx},${cz}`);
-    pecas.push({ peca, x, z, giro, celulas, tinta, rasteira: PECAS[peca]?.rasteira === true, pano });
+    pecas.push({ peca, x, z, giro, celulas, tinta, rasteira: PECAS[peca]?.rasteira === true, pano, ...(acesa ? { acesa } : {}) });
   };
   for (const [x, z] of f.quinas ?? []) por('quina', retangulo(x!, z!, x! + 1, z! + 1));
   for (const [x, z] of f.umbrais ?? []) por('umbral', retangulo(x!, z!, x! + 1, z!));
@@ -131,6 +143,7 @@ export function criarPaisagem(idDoMapa: string, rocha: (gx: number, gz: number) 
   }
   if (f.casario !== undefined) {
     const [x0, z0] = f.casario.de as [number, number]; const [x1, z1] = f.casario.ate as [number, number];
+    const livreDeRocha = (x: number, z: number): boolean => !rocha(x, z);
     const livre = (x: number, z: number): boolean => x >= x0 && z >= z0 && x <= x1 && z <= z1 && rocha(x, z) && !tomadas.has(`${x},${z}`);
     const daCasa = new Map<string, string>(); const capelas: (readonly [number, number])[] = [];
     for (let z = z0; z <= z1; z += 1) for (let x = x0; x <= x1; x += 1) {
@@ -143,9 +156,14 @@ export function criarPaisagem(idDoMapa: string, rocha: (gx: number, gz: number) 
       if (capela) capelas.push([x, z]);
       const modelo = capela ? 'capela' : modeloDaCasa(nosFundos ? DE_FUNDOS : DE_FRENTE, sorteio(x, z, 2), vizinhas);
       daCasa.set(`${x},${z}`, modelo);
-      por(modelo, lote, 0, TINTAS[Math.floor(sorteio(x, z, 3) * TINTAS.length)]!);
+      por(modelo, lote, 0, TINTAS[Math.floor(sorteio(x, z, 3) * TINTAS.length)]!, undefined, -1, PECAS[modelo]!.fogao === true && sorteio(x, z, 20) < FOGAO_ACESO);
       batidos.push({ x0: x, z0: z, x1: x + CASA, z1: z + CASA });
       if (nosFundos) continue;
+      // na rua em frente, encostado na calcada e fora da porta: bicho solto
+      if (sorteio(x, z, 21) < BICHO_NA_RUA) {
+        const cx = x + (sorteio(x, z, 22) < 0.5 ? 0.5 : 2.5); const cz = z + CASA + 0.5; const c = [Math.floor(cx), Math.floor(cz)] as const;
+        if (livreDeRocha(c[0], c[1]) && !tomadas.has(`${c[0]},${c[1]}`)) por(NA_RUA[Math.floor(sorteio(x, z, 23) * NA_RUA.length)]!, [c], (sorteio(x, z, 24) - 0.5) * Math.PI * 2, SEM_TINTA, [cx, cz]);
+      }
       // na calcada: o lampiao na quina, e nas vagas da fachada o que a casa pos para fora
       const naCalcada = (peca: string, dx: number, giro = 0): void => { const cx = x + CASA / 2 + dx; pecas.push({ peca, x: cx, z: z + CASA - PECAS[peca]!.pe![1] - 0.01, giro, celulas: [[Math.floor(cx), z + CASA - 1]], tinta: SEM_TINTA, rasteira: false, pano: -1 }); };
       if (sorteio(x, z, 6) < 0.5) naCalcada('lampiao', sorteio(x, z, 7) < 0.5 ? -1.42 : 1.42);
@@ -157,7 +175,7 @@ export function criarPaisagem(idDoMapa: string, rocha: (gx: number, gz: number) 
     for (let x = x0; x <= x1; x += 1) { por('cordao', [[x, z0]], 0, SEM_TINTA, [x + 0.5, z0 + 0.1]); if (x < v0 || x > v1) por('cordao', [[x, z1]], 0, SEM_TINTA, [x + 0.5, z1 + 0.9]); }
     for (let z = z0; z <= z1; z += 1) { por('cordao', [[x0, z]], Math.PI / 2, SEM_TINTA, [x0 + 0.1, z + 0.5]); por('cordao', [[x1, z]], Math.PI / 2, SEM_TINTA, [x1 + 0.9, z + 0.5]); }
   }
-  for (const s of f.soltas ?? []) por(s.peca, [[Math.floor(s.x), Math.floor(s.z)]], s.giro ?? 0, SEM_TINTA, [s.x, s.z]);
+  for (const s of f.soltas ?? []) por(s.peca, [[Math.floor(s.x), Math.floor(s.z)]], s.giro ?? 0, SEM_TINTA, [s.x, s.z], -1, PECAS[s.peca]?.fogo === true);
   const sacas: PecaDaPaisagem[] = [];
   if (f.sacas !== undefined) {
     const [x0, z0] = f.sacas.de as [number, number]; const [x1, z1] = f.sacas.ate as [number, number];

@@ -11,6 +11,7 @@ import type { Vista } from '../visao/camera';
 import { retanguloVisto } from '../visao/camera';
 import { POR_CELULA, RECUO_DA_AGUA } from './alturas';
 import type { Alturas, LoteAplainado } from './alturas';
+import { andarDoBicho, BICHOS } from './bichos';
 import type { ManchasDoCenario } from './contato';
 import { PECAS } from './paisagem';
 import type { Paisagem, PecaDaPaisagem } from './paisagem';
@@ -63,6 +64,11 @@ export function nivelDaPeca(peca: string, pxPorCelula: number, atual: number): n
   return alto >= 1.5 ? nivelDeDetalhe(alto * pxPorCelula, atual, DEGRAUS.predio) : nivelDeDetalhe(pxPorCelula, atual, DEGRAUS.arvore);
 }
 
+/** De onde sai fumaca: a boca da chamine ou do tacho, em celulas. */
+export interface Fumaca { readonly chave: string; readonly x: number; readonly y: number; readonly z: number }
+/** O que se mexe a vista no ultimo quadro. `andando`: dos bichos, os que nao estao parados de vez. */
+export interface Vida { readonly bichos: number; readonly andando: number; readonly fumacas: number; readonly varais: number }
+
 export interface Cenario {
   /** Quantas pecas a paisagem tem e quantas foram mandadas no ultimo quadro. */
   readonly pecas: number;
@@ -70,8 +76,15 @@ export interface Cenario {
   /** 0 fechado, 1 aberto. */
   readonly portao: number;
   readonly sacas: number;
+  readonly vida: Vida;
+  readonly fumacas: readonly Fumaca[];
+  /** Bicho solto e fumaca do ultimo quadro, so do lugar que o lado local esta vendo. */
+  aVista(): readonly PecaDaPaisagem[];
+  /** Movimento e fumaca do cenario: sem ele a peca fica parada no lugar. */
+  animar(sim: boolean): void;
   sincronizar(estado: GameState, visao: VisaoLocal, casas: readonly LoteAplainado[]): void;
-  desenhar(v: Vista, deltaMs: number): void;
+  /** `segundos`: o relogio do jogo, que para na pausa. */
+  desenhar(v: Vista, deltaMs: number, segundos: number): void;
   reiniciar(): void;
   descartar(): void;
 }
@@ -86,6 +99,10 @@ export function criarCenario(familia: FamiliaDePecas, acervo: Acervo, alturas: A
   let desenhadas = 0;
   let geracao = -1; let ruas: unknown = null; let lotes: readonly LoteAplainado[] = [];
   const conhecidas: PecaDaPaisagem[] = [];
+  let vejo: (x: number, z: number) => boolean = () => false;
+  let animado = true;
+  const fumacas: Fumaca[] = []; const aVista: PecaDaPaisagem[] = [];
+  let bichos = 0; let andando = 0; let varais = 0;
   let portaoConhecido = false;
   const pouso = pousos(paisagem.pecas, alturas);
   const debaixoDeCasa = (p: PecaDaPaisagem): boolean => lotes.some((l) => p.x > l.x0 - 0.3 && p.x < l.x1 + 0.3 && p.z > l.z0 - 0.3 && p.z < l.z1 + 0.3);
@@ -97,12 +114,35 @@ export function criarCenario(familia: FamiliaDePecas, acervo: Acervo, alturas: A
     const pe = PECAS[p.peca]!.pe;
     if (pe !== undefined) manchas.por(p.x, p.z, pe[0], pe[1], p.giro);
   }
+  /** O bicho e do agora: quem so se lembra do lugar nao sabe onde ele anda. */
+  function porBicho(p: PecaDaPaisagem, segundos: number): void {
+    if (!p.celulas.some(([x, z]) => vejo(x, z))) return;
+    const a = andarDoBicho(p.peca, p.x, p.z, animado ? segundos : 0);
+    const x = p.x + a.dx; const z = p.z + a.dz; const giro = a.giro ?? p.giro;
+    familia.por(pecas.get(p.peca)!, x, alturas.em(x, z) + (animado ? a.dy : 0), z, giro, 1, 0, animado ? a.cabeca : 0, 1, p.tinta[0], p.tinta[1], p.tinta[2], 0);
+    const pe = PECAS[p.peca]!.pe;
+    if (pe !== undefined) manchas.por(x, z, pe[0], pe[1], giro);
+    desenhadas += 1; bichos += 1; if (animado) andando += 1;
+    aVista.push(p);
+  }
+  function soprar(p: PecaDaPaisagem): void {
+    const boca = acervo.cenario.get(p.peca)?.ancoras['fumaca'];
+    if (!animado || boca === undefined || !p.celulas.some(([x, z]) => vejo(x, z))) return;
+    const c = Math.cos(p.giro); const s = Math.sin(p.giro);
+    fumacas.push({ chave: `${p.x},${p.z}`, x: p.x + boca.x * c + boca.z * s, y: (pouso.get(p) ?? alturas.em(p.x, p.z)) + boca.y, z: p.z - boca.x * s + boca.z * c });
+    aVista.push(p);
+  }
   return {
+    get vida() { return { bichos, andando, fumacas: fumacas.length, varais }; },
+    get fumacas() { return fumacas; },
+    aVista: () => aVista,
+    animar(sim) { animado = sim; },
     get pecas() { return paisagem.pecas.length; },
     get desenhadas() { return desenhadas; },
     get portao() { return aberto; },
     get sacas() { return sacas; },
     sincronizar(estado, visao, casas) {
+      vejo = visao.vejo;
       sacas = sacasNoTrapiche(estado, paisagem.sacas.length);
       if (portao !== null) {
         // quem nunca viu o portao nao sabe dele; a primeira vista ja mostra a folha onde ela esta, sem girar na frente de quem chega
@@ -121,15 +161,21 @@ export function criarCenario(familia: FamiliaDePecas, acervo: Acervo, alturas: A
         conhecidas.push(p);
       }
     },
-    desenhar(v, deltaMs) {
-      desenhadas = 0;
+    desenhar(v, deltaMs, segundos) {
+      desenhadas = bichos = andando = varais = 0; fumacas.length = 0; aVista.length = 0;
       if (pecas.size === 0) return;
       aberto = alvo > aberto ? Math.min(alvo, aberto + deltaMs / GIRO_DO_PORTAO_MS) : Math.max(alvo, aberto - deltaMs / GIRO_DO_PORTAO_MS);
       for (const [nome, i] of pecas) { familia.usar(i, nivelDaPeca(nome, v.pxPorCelula, familia.nivelDe(i))); familia.limpar(i); }
       manchas.limpar();
       const r = retanguloVisto(v);
       const fora = (p: { readonly x: number; readonly z: number }): boolean => p.x < r.x0 - 3 || p.x > r.x1 + 3 || p.z < r.z0 - 3 || p.z > r.z1 + 5;
-      for (const p of conhecidas) if (!fora(p)) por(p);
+      for (const p of conhecidas) {
+        if (fora(p)) continue;
+        if (p.peca in BICHOS) { porBicho(p, segundos); continue; }
+        por(p);
+        if (p.acesa === true) soprar(p);
+        if (PECAS[p.peca]!.varal === true) varais += 1;
+      }
       manchas.enviar();
       // embarcam primeiro as da frente da lista
       for (let i = paisagem.sacas.length - sacas; i < paisagem.sacas.length; i += 1) {

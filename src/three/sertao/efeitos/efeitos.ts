@@ -6,6 +6,7 @@ import type { Acervo } from '../acervo';
 import type { CamadaDeGente } from '../gente/camada';
 import type { Ambiente } from '../materia/ambiente';
 import type { Alturas } from '../mundo/alturas';
+import type { Fumaca } from '../mundo/cenario';
 import type { Quadro } from '../nucleo/camada';
 import type { VisaoLocal } from '../ponte/visao-local';
 import type { CamadaDePredios } from '../predios/camada';
@@ -19,6 +20,8 @@ import type { Receita } from './receitas';
 
 /** Segundos de jogo entre dois bafos da mesma chamine. */
 const BAFO = 0.34;
+/** O mesmo, no fogao de uma casa do cenario: fumaca rala, de quem so cozinha. */
+const BAFO_DO_FOGAO = 0.62;
 /** Segundos de jogo entre duas linguas de fogo da mesma casa. */
 const ENTRE_CHAMAS = 0.035;
 /** Passos em que o entulho ainda fumega. */
@@ -32,7 +35,8 @@ export interface Efeitos {
   /** Sem ela, o passo comum nao levanta poeira. */
   poeiraDePasso: boolean;
   sincronizar(antes: GameState | null, estado: GameState, visao: VisaoLocal, golpes: readonly Golpe[]): void;
-  desenhar(q: Quadro): void;
+  /** `fogoes`: as chamines do cenario que estao a vista. */
+  desenhar(q: Quadro, fogoes: readonly Fumaca[]): void;
   reiniciar(): void;
   descartar(): void;
 }
@@ -134,7 +138,7 @@ export function criarEfeitos(cena: Scene, a: Ambiente, acervo: Acervo, alturas: 
         else if (c.nome === 'civil.martelar' && passou) lascas(c.x1 + Math.sin(c.g1) * 0.3, alturas.em(c.x1, c.z1) + 0.42, c.z1 + Math.cos(c.g1) * 0.3, 2, COR.lasca);
       }
     },
-    desenhar(q) {
+    desenhar(q, fogoes) {
       const dt = q.deltaDoJogoMs / 1000;
       if (dt > 0) for (const v of predios.naTela.values()) {
         const ancora = acervo.predios.get(v.tipo)?.ancoras['fumaca'];
@@ -157,6 +161,12 @@ export function criarEfeitos(cena: Scene, a: Ambiente, acervo: Acervo, alturas: 
         } else if (ancora !== undefined) {
           p.nascer(agora(), JEITO.bafo, v.cx + ancora.x + s(0.03), y + ancora.y, v.cz + ancora.z + s(0.03), s(0.04), 0.46 + p.acaso() * 0.12, 0, 3.2 + p.acaso(), 0.09, 0.46, ...COR.fumaca, 0.58);
         }
+      }
+      if (dt > 0) for (const f of fogoes) {
+        const t = (relogio.get(f.chave) ?? p.acaso() * BAFO_DO_FOGAO) - dt;
+        if (t > 0) { relogio.set(f.chave, t); continue; }
+        relogio.set(f.chave, BAFO_DO_FOGAO * (0.8 + p.acaso() * 0.4));
+        p.nascer(agora(), JEITO.bafo, f.x + s(0.03), f.y, f.z + s(0.03), s(0.04), 0.40 + p.acaso() * 0.12, 0, 3.6 + p.acaso(), 0.10, 0.58, ...COR.fumaca, 0.78);
       }
       if (dt > 0) for (const r of predios.ruinas) {
         if (r.idade > FUMEGA) { relogio.delete(r.id); continue; }

@@ -10,7 +10,7 @@ from mathutils import Matrix, Vector
 
 from casa import ESCURO, barril, caixote, liso, parede, pote, saco, telhado_duas_aguas, telhado_quatro_aguas, telhado_uma_agua
 from malha import linear
-from oficio import corda, degraus, lados
+from oficio import chamine, corda, degraus, lados
 from plantas import copa, galho, movel, palma
 from predios_da_vila import bicho, cruz
 
@@ -186,6 +186,8 @@ def porta_e_janela(m):
         # o quintal: muro baixo de tijolo cru e a bacia de lavar
         m.caixa(x0, x1, 1.34, 1.44, FUNDO, 0.34, 'taipa', tom=(0.95,) * 3, sem=('x-', 'x+'))
         if m.nivel == 0: pote(m, 0.7, 1.12, 0.0, 0.09, 0.2)
+        chamine(m, -0.95, 0.42, 1.10, 1.62, a=0.11, mat='taipa', tom=(0.9,) * 3, boca=m.nivel < 2)
+    m.ancora('fumaca', -0.95, 0.42, 1.74)
 
 
 @peca('platibanda', (1300, 380, 90))
@@ -210,7 +212,10 @@ def platibanda(m):
     # a agua cai para o norte: vira o telhado de uma agua so
     with m.em(Matrix.Rotation(math.pi, 4, 'Z')), telha_da_casa(m):
         telhado_uma_agua(m, x0, x1, -y1, -(y0 + 0.10), 0.96, 1.34, 'telha', beiral=0.12, oitao=0.02, tom=1.0)
-    with m.fase('objeto'): m.caixa(x0, x1, 1.34, 1.44, FUNDO, 0.34, 'taipa', tom=(0.95,) * 3, sem=('x-', 'x+'))
+    with m.fase('objeto'):
+        m.caixa(x0, x1, 1.34, 1.44, FUNDO, 0.34, 'taipa', tom=(0.95,) * 3, sem=('x-', 'x+'))
+        chamine(m, 1.02, 0.55, 0.98, 1.60, a=0.11, mat='taipa', tom=(0.9,) * 3, boca=m.nivel < 2)
+    m.ancora('fumaca', 1.02, 0.55, 1.72)
 
 
 @peca('sobrado-de-mirante', (2200, 680, 110))
@@ -245,16 +250,21 @@ def meia_morada(m):
         m.caixa(x1, 1.48, y0, y0 + 0.14, 0.50, 0.56, 'telha', tom=(0.9,) * 3, sem=('x-', 'x+'))
         m.caixa(x0, 1.46, 1.34, 1.44, FUNDO, 0.34, 'taipa', tom=(0.95,) * 3, sem=('x-', 'x+'))
         m.face([(x1, y0 + 0.12, 0.015), (1.46, y0 + 0.12, 0.015), (1.46, 1.34, 0.015), (x1, 1.34, 0.015)], 'terra', tom=(1.0, 0.96, 0.9))
-        if m.nivel == 0:
-            corda(m, (0.52, -0.70, 0.62), (1.40, -0.62, 0.62))
-            for i, cor in enumerate(('#e4d3ab', '#8fa3a8', '#d9c7a0')):
-                x = 0.62 + 0.27 * i
-                m.face([(x, -0.69, 0.62), (x, -0.70, 0.34), (x + 0.20, -0.69, 0.34), (x + 0.20, -0.68, 0.62)], 'pano', tom=tuple(1.4 * k for k in linear(cor)))
-            pote(m, 0.62, 1.08, 0.015, 0.09, 0.2)
+        # a roupa no varal, atravessada no quintal: o lencol aparece mesmo de longe
+        if m.nivel < 2:
+            corda(m, (0.46, -0.52, 0.80), (1.42, -0.52, 0.80))
+            for x in (0.46, 1.42)[:2 if m.nivel == 0 else 0]: m.vara((x, -0.52, 0.0), (x, -0.52, 0.84), 0.016, 0.012, 'tronco', lados=3, tom=(1.2,) * 3, pontas=False)
+        with m.parte(1, (0.94, -0.52, 0.80), (0, 0, 1), 'pendura'):
+            for x, w, h, cor in ((0.50, 0.36, 0.42, '#efe4c8'), (0.89, 0.20, 0.30, '#8b7c66'), (1.12, 0.27, 0.38, '#e6dcc6')):
+                k = lados(m, 3, 1, 1)
+                for i in range(k):
+                    a, b = x + w * i / k, x + w * (i + 1) / k
+                    m.face([(a, -0.52, 0.80), (a, -0.52, 0.80 - h), (b, -0.52, 0.80 - h), (b, -0.52, 0.80)], 'pano', tom=tuple(1.4 * q for q in linear(cor)))
+        if m.nivel == 0: pote(m, 0.62, 1.08, 0.015, 0.09, 0.2)
     with telha_da_casa(m): telhado_duas_aguas(m, x0, x1, y0, y1, 1.32, 1.84, 'telha', beiral=0.16, oitao=0.03, meio=0.5, tom=1.18, forro=False)
     with m.fase('objeto'), movel(m):
         galho(m, (0.98, 0.48, 0), (1.0, 0.46, 0.80), 0.06, 0.045)
-        copa(m, [(0.98, 0.46, 1.16, 0.40), (0.76, 0.62, 1.02, 0.26), (1.18, 0.30, 1.02, 0.26)][:3 if m.nivel < 2 else 1], (70, 26, 7)[m.nivel], (0.27, 0.40, 0.62)[m.nivel], 0, 0.95)
+        copa(m, [(0.98, 0.46, 1.16, 0.40), (0.76, 0.62, 1.02, 0.26), (1.18, 0.30, 1.02, 0.26)][:3 if m.nivel < 2 else 1], (70, 21, 7)[m.nivel], (0.27, 0.40, 0.62)[m.nivel], 0, 0.95)
 
 
 @peca('platibanda-reta', (1500, 420, 100))
@@ -458,12 +468,15 @@ def esteira_de_louca(m):
 @peca('esteira-de-fruta', (900, 260, 24))
 def esteira_de_fruta(m):
     """Monte de fruta e balaio: umbu verde, manga e o balaio de palha."""
+    m.redondo = True
     esteira(m, (0.95, 0.98, 0.9))
     with m.fase('objeto'):
         montes = ((-0.32, 0.12, '#8d9a45'), (0.02, 0.14, '#c98a35'), (0.34, 0.10, '#b5532f'), (-0.18, -0.16, '#c9a23c'), (0.18, -0.16, '#8d9a45'))
         for x, y, cor in montes[:5 if m.nivel == 0 else 3]:
             if m.nivel == 2: m.caixa(x - 0.12, x + 0.12, y - 0.10, y + 0.10, 0.018, 0.10, 'liso', tom=linear(cor), sem=('z-', 'x-', 'x+', 'y+'))
-            else: m.torno((x, y, 0.018), [(0.13, 0.0), (0.115, 0.05), (0.06, 0.10), (0.0, 0.12)], 'liso', lados=7, tom=linear(cor))
+            else:
+                m.torno((x, y, 0.018), [(0.135, 0.0), (0.085, 0.07)], 'liso', lados=8, tom=tuple(0.72 * q for q in linear(cor)))
+                m.torno((x, y, 0.088), [(0.085, 0.0), (0.0, 0.065)], 'liso', lados=8, tom=tuple(1.12 * q for q in linear(cor)))
         if m.nivel == 0: m.torno((0.44, -0.18, 0.018), [(0.07, 0.0), (0.10, 0.12), (0.085, 0.12), (0.06, 0.03), (0.0, 0.03)], 'palha', lados=8, tom=(1.1,) * 3)
 
 
@@ -508,7 +521,7 @@ def cacua(m, x, alto, cor):
 def jumento(m):
     """Jumento de carga parado, com a cangalha e dois cacuas cheios."""
     with m.fase('objeto'):
-        bicho(m, linear('#8d8175'), linear('#4a4038'), 0.62, 0.50, False)
+        bicho(m, linear('#8d8175'), linear('#4a4038'), 0.62, 0.50, False, partes=(1, 2))
         m.caixa(-0.13, 0.13, -0.10, 0.12, 0.43, 0.47, 'couro', tom=(0.8,) * 3)
         for x, cor in ((-0.185, '#b57f3a'), (0.185, '#7f8a48')): cacua(m, x, 0.44, cor)
 
@@ -518,9 +531,54 @@ def cabras_de_feira(m):
     """Duas cabras amarradas na estaca, a espera de comprador."""
     with m.fase('objeto'):
         m.vara((0.0, 0.0, 0), (0.0, 0.0, 0.34), 0.022, mat='tronco', lados=4, tom=(1.0,) * 3)
-        for x, y, g, pelo in ((-0.26, 0.04, 1.1, linear('#d8c9ac')), (0.24, -0.14, 0.5, linear('#7d5136'))):
+        for i, (x, y, g, pelo) in enumerate(((-0.26, 0.04, 1.1, linear('#d8c9ac')), (0.24, -0.14, 0.5, linear('#7d5136')))):
             if m.nivel < 2: corda(m, (0, 0, 0.22), (x * 0.85, y - 0.10, 0.30))
-            with m.em(Matrix.Translation((x, y, 0)) @ Matrix.Rotation(g, 4, 'Z')): bicho(m, pelo, linear('#3c2a20'), 0.30, 0.34, True)
+            with m.em(Matrix.Translation((x, y, 0)) @ Matrix.Rotation(g, 4, 'Z')): bicho(m, pelo, linear('#3c2a20'), 0.30, 0.34, True, partes=(1 + 2 * i, 2 + 2 * i))
+        # uma pasta enquanto a outra olha
+        m.partes[3]['nome'] = 'outra-cabeca'
+
+
+@peca('cabra', (700, 300, 90))
+def cabra(m):
+    """Cabra solta na rua."""
+    with m.fase('objeto'): bicho(m, linear('#b99a72'), linear('#3c2a20'), 0.32, 0.36, True, partes=(1, 2))
+
+
+@peca('galinha', (260, 120, 40))
+def galinha(m):
+    """Galinha solta, que olha para o sul: o corpo, o rabo em leque e a cabeca que desce para ciscar."""
+    pelo, escuro, crista = linear('#c98a4e'), linear('#5a3524'), linear('#a8482f')
+    with m.fase('objeto'):
+        m.vara((0, 0.075, 0.115), (0, -0.05, 0.125), 0.062, 0.045, 'liso', lados=lados(m, 7, 5, 3), tom=pelo)
+        m.face([(-0.045, 0.07, 0.13), (0.045, 0.07, 0.13), (0.035, 0.135, 0.235), (-0.035, 0.135, 0.235)], 'liso', tom=escuro)
+        m.face([(-0.035, 0.135, 0.235), (0.035, 0.135, 0.235), (0.045, 0.07, 0.13), (-0.045, 0.07, 0.13)], 'liso', tom=escuro)
+        if m.nivel < 2:
+            for x in (-0.022, 0.022): m.vara((x, 0.0, 0.08), (x, -0.01, 0.0), 0.007, 0.006, 'liso', lados=3, tom=linear('#c9a03c'), pontas=False)
+        with m.parte(1, (0, -0.04, 0.12), (1, 0, 0), 'cabeca'):
+            m.vara((0, -0.035, 0.12), (0, -0.075, 0.215), 0.034, 0.022, 'liso', lados=lados(m, 6, 4, 3), tom=pelo)
+            if m.nivel < 2:
+                m.vara((0, -0.085, 0.212), (0, -0.125, 0.200), 0.011, 0.002, 'liso', lados=3, tom=linear('#d9ae4c'), pontas=False)
+                m.vara((0, -0.055, 0.228), (0, -0.085, 0.240), 0.010, 0.008, 'liso', lados=3, tom=crista)
+
+
+@peca('tacho-no-fogo', (600, 240, 60))
+def tacho_no_fogo(m):
+    """O tacho de mungunza em cima de tres pedras, com a lenha acesa por baixo."""
+    m.redondo = True
+    with m.fase('objeto'):
+        k = lados(m, 11, 8, 5)
+        if m.nivel < 2:
+            for i in range(3):
+                a = 2.1 * i + 0.5
+                m.caixa(0.17 * math.cos(a) - 0.05, 0.17 * math.cos(a) + 0.05, 0.17 * math.sin(a) - 0.045, 0.17 * math.sin(a) + 0.045, 0, 0.12, 'pedra', tom=(0.7,) * 3, sem=('z-',))
+            for i in range(4):
+                a = 1.55 * i + 0.2
+                m.vara((0.30 * math.cos(a), 0.30 * math.sin(a), 0.025), (0.05 * math.cos(a), 0.05 * math.sin(a), 0.06), 0.022, 0.018, 'tronco', lados=4, tom=(0.7,) * 3)
+            m.torno((0, 0, 0.0), [(0.11, 0.0), (0.05, 0.05), (0.0, 0.07)], 'liso', lados=6, tom=linear('#e0602a'))
+        m.torno((0, 0, 0.12), [(0.10, 0.0), (0.19, 0.08), (0.205, 0.16), (0.18, 0.16)], 'liso', lados=k, tom=linear('#3a2c24'))
+        m.torno((0, 0, 0.255), [(0.18, 0.0), (0.0, 0.012)], 'liso', lados=k, tom=linear('#e2c178'))
+        if m.nivel == 0: m.vara((0.05, 0.03, 0.26), (0.20, 0.13, 0.50), 0.012, 0.010, 'tabua', lados=4, tom=(1.2,) * 3)
+    m.ancora('fumaca', 0.0, 0.0, 0.30)
 
 
 @peca('capoeira-de-galinha', (520, 200, 50))
@@ -544,14 +602,16 @@ def capoeira(m):
 @peca('balaios', (900, 300, 60))
 def balaios(m):
     """Balaios de farinha, feijao e milho, e a saca aberta ao lado."""
+    m.redondo = True
     with m.fase('objeto'):
         for x, y, r, cor in ((-0.26, 0.06, 0.15, '#ece2c8'), (0.06, 0.10, 0.14, '#6e3a26'), (-0.08, -0.18, 0.13, '#d9ae4c')):
             if m.nivel == 2:
                 m.caixa(x - r * 0.85, x + r * 0.85, y - r * 0.85, y + r * 0.85, 0, 0.13, 'palha', tom=(0.95,) * 3, sem=('y+', 'z+'))
                 m.face([(x - r * 0.85, y - r * 0.85, 0.13), (x + r * 0.85, y - r * 0.85, 0.13), (x + r * 0.85, y + r * 0.85, 0.13), (x - r * 0.85, y + r * 0.85, 0.13)], 'liso', tom=linear(cor))
                 continue
-            m.torno((x, y, 0), [(r * 0.75, 0.0), (r, 0.13), (r * 0.94, 0.14)], 'palha', lados=lados(m, 10, 7, 5), tom=(0.95,) * 3)
-            m.torno((x, y, 0.115), [(r * 0.93, 0.0), (r * 0.5, 0.05), (0.0, 0.07)], 'liso', lados=lados(m, 10, 7, 5), tom=linear(cor))
+            m.torno((x, y, 0), [(r * 0.75, 0.0), (r, 0.13), (r * 0.94, 0.14)], 'palha', lados=lados(m, 10, 8, 5), tom=(0.95,) * 3)
+            m.torno((x, y, 0.115), [(r * 0.93, 0.0), (r * 0.55, 0.06)], 'liso', lados=lados(m, 10, 8, 5), tom=tuple(0.72 * q for q in linear(cor)))
+            m.torno((x, y, 0.175), [(r * 0.55, 0.0), (0.0, 0.06)], 'liso', lados=lados(m, 10, 8, 5), tom=tuple(1.12 * q for q in linear(cor)))
         if m.nivel < 2: saco(m, 0.34, -0.06, 0.0, 1.0, deitado=False)
         else: m.caixa(0.25, 0.43, -0.15, 0.03, 0, 0.27, 'liso', tom=linear('#cdb079'))
 

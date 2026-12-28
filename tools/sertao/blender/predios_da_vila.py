@@ -328,22 +328,24 @@ def feira(m):
         m.caixa(-1.92, 1.92, -1.30, 1.40, 0, 0.035, 'terra', tom=(1.06, 1.0, 0.94))
     # panos de cor de terra e de anil lavado: vermelho, azul, verde e amarelo vivos sao dos bandos, e a feira nao tem lado
     cafe, roxo, linho, ferrugem = (linear(c) for c in ('#6d4a36', '#75566a', '#8b7c66', '#9a6a3c'))
-    toldo(m, -1.74, -0.52, 0.40, 1.22, 1.02, ferrugem, ('#d9ae4c', '#e7d9b4', '#d9ae4c', '#8f5a34'))
-    toldo(m, 0.52, 1.74, 0.40, 1.22, 1.02, roxo, ('#e4d3ab', '#c97f4a', '#e4d3ab', '#7d8a4e'))
-    toldo(m, -1.74, -0.52, -0.98, -0.22, 0.90, linho, ('#a8482f', '#7d8a4e', '#c9a04a', '#a8482f'))
-    toldo(m, 0.52, 1.74, -0.98, -0.22, 0.90, cafe, ('#8f5a34', '#e7d9b4', '#d9ae4c', '#8f5a34'))
+    toldo(m, -1.74, -0.52, 0.40, 1.22, 1.02, ferrugem, ('#d9ae4c', '#e7d9b4', '#d9ae4c', '#8f5a34'), parte=1)
+    toldo(m, 0.52, 1.74, 0.40, 1.22, 1.02, roxo, ('#e4d3ab', '#c97f4a', '#e4d3ab', '#7d8a4e'), parte=2)
+    toldo(m, -1.74, -0.52, -0.98, -0.22, 0.90, linho, ('#a8482f', '#7d8a4e', '#c9a04a', '#a8482f'), parte=3)
+    toldo(m, 0.52, 1.74, -0.98, -0.22, 0.90, cafe, ('#8f5a34', '#e7d9b4', '#d9ae4c', '#8f5a34'), parte=4)
     with m.fase('objeto'):
         if m.nivel < 2:
             for x, y in ((-0.30, 0.98), (0.30, 1.12), (-0.24, 1.24)): saco(m, x, y, 0.035, 0.9, deitado=False)
             caixote(m, 0.30, 0.78, 0.035, 0.24, 0.20, 0.3); caixote(m, -1.84, -0.06, 0.035, 0.2, 0.18, 0.1)
-            pote(m, 1.86, 0.02, 0.035, 0.12, 0.25); pote(m, 1.82, 0.26, 0.035, 0.09, 0.19)
+            pote(m, 1.86, 0.02, 0.035, 0.12, 0.25); 
+            if m.nivel == 0: pote(m, 1.82, 0.26, 0.035, 0.09, 0.19)
         if m.nivel == 0:
             # rede e corda penduradas entre as bancas
             corda(m, (-0.52, 0.40, 1.0), (0.52, 0.40, 1.0), 0.008)
-            for i, cor in enumerate(('#9a6a3c', '#e4d3ab', '#75566a', '#8b7c66', '#e4d3ab')):
-                x = -0.40 + 0.20 * i
-                m.face([(x - 0.07, 0.395, 0.99), (x, 0.395, 0.84), (x + 0.07, 0.395, 0.99)], 'pano', tom=linear(cor))
-                m.face([(x + 0.07, 0.40, 0.99), (x, 0.40, 0.84), (x - 0.07, 0.40, 0.99)], 'pano', tom=linear(cor))
+            with m.parte(5, (0, 0.40, 0.99), (0, 0, 1), 'pendura'):
+                for i, cor in enumerate(('#9a6a3c', '#e4d3ab', '#75566a', '#8b7c66', '#e4d3ab')):
+                    x = -0.40 + 0.20 * i
+                    m.face([(x - 0.07, 0.395, 0.99), (x, 0.395, 0.84), (x + 0.07, 0.395, 0.99)], 'pano', tom=linear(cor))
+                    m.face([(x + 0.07, 0.40, 0.99), (x, 0.40, 0.84), (x - 0.07, 0.40, 0.99)], 'pano', tom=linear(cor))
     bandeira(m, 0.0, 1.30, 0.0, 2.0)
     entulho(m, -1.6, 1.6, -0.9, 1.2)
     m.ancora('porta', 0.0, -1.32, 0)
@@ -351,16 +353,17 @@ def feira(m):
     for i, (x, y) in enumerate([(0.62, -1.22), (1.06, -1.22), (1.50, -1.22)]): m.ancora(f'saida{i}', x, y, 0.035)
 
 
-def bicho(m, pelo, escuro, comp, alto, chifre):
-    """O bode ou o cavalo do lote: o mesmo bicho da mercadoria de perto, e so o vulto de longe."""
+def bicho(m, pelo, escuro, comp, alto, chifre, partes=(0, 0)):
+    """O bode ou o cavalo do lote: o mesmo bicho da mercadoria de perto, e so o vulto de longe. `partes`: os numeros da cabeca e do rabo."""
+    from mercadorias import parte_do_bicho, quadrupede
     if m.nivel < 2:
-        from mercadorias import quadrupede
-        quadrupede(m, pelo, escuro, comp, alto, chifre)
+        quadrupede(m, pelo, escuro, comp, alto, chifre, partes)
         return
     t, k = comp, alto
     m.vara((0, t * 0.42, k * 0.70), (0, -t * 0.34, k * 0.70), k * 0.17, k * 0.19, 'liso', lados=5, tom=pelo)
-    m.vara((0, -t * 0.30, k * 0.74), (0, -t * 0.54, k * 1.04), k * 0.10, k * 0.07, 'liso', lados=3, tom=pelo, pontas=False)
-    m.vara((0, -t * 0.48, k * 1.04), (0, -t * 0.76, k * 0.88), k * 0.07, k * 0.04, 'liso', lados=4, tom=escuro if chifre else pelo)
+    with parte_do_bicho(m, partes[0], (0, -t * .34, k * .72), 'cabeca'):
+        m.vara((0, -t * 0.30, k * 0.74), (0, -t * 0.54, k * 1.04), k * 0.10, k * 0.07, 'liso', lados=3, tom=pelo, pontas=False)
+        m.vara((0, -t * 0.48, k * 1.04), (0, -t * 0.76, k * 0.88), k * 0.07, k * 0.04, 'liso', lados=4, tom=escuro if chifre else pelo)
     for y in (-t * 0.27, t * 0.31): m.vara((0, y, k * 0.62), (0, y, 0), k * 0.11, k * 0.09, 'liso', lados=3, tom=tuple(q * 0.8 for q in pelo) if chifre else escuro, pontas=False)
 
 

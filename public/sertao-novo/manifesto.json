@@ -13,11 +13,11 @@
    "licenca": "propria do projeto",
    "triangulos": [
     290,
-    115,
+    178,
     34
    ],
-   "bytes": 55004,
-   "sha256": "69d9d9030faa0daefa1149fa35909a06ef5dcf0453c852ac669f8fc88fd89a00"
+   "bytes": 62580,
+   "sha256": "8828e57a23f561fc7cc28624c90181642311a948b64385d1bf398c7d206ec67c"
   },
   {
    "id": "cenario/banco-de-rua",
@@ -74,6 +74,24 @@
    "sha256": "4fad961546cc3fc07a5fcdcb353a61408e9fe63c9034570668d70306fb8d97c0"
   },
   {
+   "id": "cenario/cabra",
+   "grupo": "cenario",
+   "nome": "cabra",
+   "arquivo": "cenario/cabra.glb",
+   "creditos": 0,
+   "origem": "modelo proprio, feito por script",
+   "ferramenta": "Blender 5.2",
+   "script": "tools/sertao/blender/gerar_cenario.py",
+   "licenca": "propria do projeto",
+   "triangulos": [
+    192,
+    152,
+    36
+   ],
+   "bytes": 45876,
+   "sha256": "10109f8ec0902e312f53fa6f499f29d897483337eabd01b75d14f3889fb5274e"
+  },
+  {
    "id": "cenario/cabras-de-feira",
    "grupo": "cenario",
    "nome": "cabras-de-feira",
@@ -88,8 +106,8 @@
     326,
     80
    ],
-   "bytes": 93208,
-   "sha256": "643cffa1d15b6d520233a2150a946a0c0e42d83db014944fe418488f595919d0"
+   "bytes": 93804,
+   "sha256": "ccfacc85bc92aaf7bcbd01e17191cee7deddb550e78f07f9a2ef5102165955e2"
   },
   {
    "id": "cenario/capela",
@@ -174,12 +192,12 @@
    "script": "tools/sertao/blender/gerar_cenario.py",
    "licenca": "propria do projeto",
    "triangulos": [
-    261,
-    105,
+    206,
+    102,
     22
    ],
-   "bytes": 47824,
-   "sha256": "43967e496a5f03cceef53675032ff579330500c8054453570fa8edbeb5daab2e"
+   "bytes": 42352,
+   "sha256": "c53bb876e7c45ea6943ca1862d509809dc9316b006e0fb39ee710dff675cd9ae"
   },
   {
    "id": "cenario/esteira-de-louca",
@@ -196,8 +214,8 @@
     250,
     22
    ],
-   "bytes": 128892,
-   "sha256": "ac17af3c29dc604338b6cb65187c5e48d68a009ebc4e601c96460b34ee3ed66b"
+   "bytes": 128916,
+   "sha256": "153ee4f5cd4368e57a1e8f3707a9758e1f95e7d8434e83d340dcfd9c769240ba"
   },
   {
    "id": "cenario/folha-do-portao",
@@ -216,6 +234,24 @@
    ],
    "bytes": 27596,
    "sha256": "e396ad92c7fd64c824c0bf5a840584c9ce54754cd6bc131946337d6998d15fc4"
+  },
+  {
+   "id": "cenario/galinha",
+   "grupo": "cenario",
+   "nome": "galinha",
+   "arquivo": "cenario/galinha.glb",
+   "creditos": 0,
+   "origem": "modelo proprio, feito por script",
+   "ferramenta": "Blender 5.2",
+   "script": "tools/sertao/blender/gerar_cenario.py",
+   "licenca": "propria do projeto",
+   "triangulos": [
+    74,
+    58,
+    16
+   ],
+   "bytes": 19800,
+   "sha256": "a8413efb2c1d4102b99b1554768fbfaaa0b41105fd013f865707f2bd4caabec0"
   },
   {
    "id": "cenario/jarros",
@@ -250,8 +286,8 @@
     256,
     72
    ],
-   "bytes": 79408,
-   "sha256": "6b600232b30085c81b3341b085299b0376e680f42bf221291e5c55e3bf1a24d1"
+   "bytes": 79516,
+   "sha256": "9ed1fe257b220ce28e607a3abb4b5eb8e528d5df0c55d8d0a5565e7f02eb7184"
   },
   {
    "id": "cenario/lampiao",
@@ -282,12 +318,12 @@
    "script": "tools/sertao/blender/gerar_cenario.py",
    "licenca": "propria do projeto",
    "triangulos": [
-    1231,
-    476,
-    92
+    1255,
+    478,
+    98
    ],
-   "bytes": 200024,
-   "sha256": "202b24ee0b3f9ed2e43bc345414138f25257c6bd9108f081f0b899629aadcc9c"
+   "bytes": 203060,
+   "sha256": "161f4da68434c0a7a34f5dc84ea3a11c7d461c6ff8096ce136820e261082e096"
   },
   {
    "id": "cenario/muro-fino",
@@ -390,12 +426,12 @@
    "script": "tools/sertao/blender/gerar_cenario.py",
    "licenca": "propria do projeto",
    "triangulos": [
-    670,
-    292,
-    40
+    724,
+    314,
+    60
    ],
-   "bytes": 108524,
-   "sha256": "339391d386b21c8cded433358b2d16a78cf321451c690e57c3a642573be3f716"
+   "bytes": 119572,
+   "sha256": "981b0e981674d4e6fae9ac6094957b2b0e50938798a7e0648339e3810a00e52a"
   },
   {
    "id": "cenario/porta-e-janela",
@@ -408,12 +444,12 @@
    "script": "tools/sertao/blender/gerar_cenario.py",
    "licenca": "propria do projeto",
    "triangulos": [
-    1267,
-    344,
-    32
+    1321,
+    366,
+    52
    ],
-   "bytes": 179424,
-   "sha256": "a6d610b43882b323ba8923410dc9fe5099435b211fdc06af536bfb0d7a8b9800"
+   "bytes": 190472,
+   "sha256": "44d8e74267116735e6bc12d3c3ac387330be7ca1e8199a3cb11ee915a51ce1b8"
   },
   {
    "id": "cenario/quina",
@@ -486,6 +522,24 @@
    ],
    "bytes": 205208,
    "sha256": "5d15b1158ce6824dcfb78ed882776a785d854bfb3f25dc64dda56d507cc96d0e"
+  },
+  {
+   "id": "cenario/tacho-no-fogo",
+   "grupo": "cenario",
+   "nome": "tacho-no-fogo",
+   "arquivo": "cenario/tacho-no-fogo.glb",
+   "creditos": 0,
+   "origem": "modelo proprio, feito por script",
+   "ferramenta": "Blender 5.2",
+   "script": "tools/sertao/blender/gerar_cenario.py",
+   "licenca": "propria do projeto",
+   "triangulos": [
+    185,
+    152,
+    25
+   ],
+   "bytes": 43176,
+   "sha256": "585e362c8a0ac0454ec6adfb6f20c67768b28b56e9eb9714f18c6a9005530001"
   },
   {
    "id": "cenario/trapiche",
@@ -3114,12 +3168,12 @@
    "script": "tools/sertao/blender/gerar_predios.py",
    "licenca": "propria do projeto",
    "triangulos": [
-    2781,
-    939,
+    3917,
+    1164,
     162
    ],
-   "bytes": 450144,
-   "sha256": "107b2a5cb7f0442da301383ea5421854cb8db638b9d6a74d0cca57c539dfe676"
+   "bytes": 633696,
+   "sha256": "1f2209428b61619e2fb476bbd41f7f73b6f1ef1ca0047c06afded380aaa6a820"
   },
   {
    "id": "predios/metallurgists",
@@ -3245,7 +3299,7 @@
     188
    ],
    "bytes": 396144,
-   "sha256": "b5083e4671adc39208dcd76b266dcd084c891a1a28f3556a2e1cdf73d04f5d3e"
+   "sha256": "2a19ae488d213627e3190c871a2d87d66a8cb380d073ced0968e0cd55b65bed0"
   },
   {
    "id": "predios/storehouse",
@@ -3281,7 +3335,7 @@
     200
    ],
    "bytes": 426308,
-   "sha256": "afdd4316f562feea1c25cfa008d29f691ad4379714f094c129a3738ec3f27268"
+   "sha256": "d7a105a3c9948bb9a83d1a09cc44281ea171c1f90812590b441e83cff9988950"
   },
   {
    "id": "predios/tannery",

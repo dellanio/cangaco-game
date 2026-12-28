@@ -183,7 +183,7 @@ try {
     afirmar(custo.chamadas <= TETOS.chamadas && custo.triangulos <= TETOS.triangulos && textura.MiB <= TETOS.texturaMiB, `${nome}: ${custo.fps} FPS, ${custo.chamadas} chamadas, ${custo.triangulos} triangulos, ${textura.MiB} MiB`);
     if (c.calma === true) {
       const com = await oQueInforma(aba);
-      await aba.evaluate(() => { window.__sertao.palco.mundo.enfeitar({ passaros: false, poeiraDePasso: false, capim: 0, sombra: 1024, densidade: 1, vento: 0 }); });
+      await aba.evaluate(() => { window.__sertao.palco.mundo.enfeitar({ passaros: false, bichos: false, poeiraDePasso: false, capim: 0, sombra: 1024, densidade: 1, vento: 0 }); });
       const sem = await oQueInforma(aba);
       const fotoSem = await fotografar(aba, path.join(onde, `${c.nome}-sem-enfeites.jpg`), { cena: `${c.nome}-sem-enfeites` });
       afirmar(JSON.stringify(com) === JSON.stringify(sem) && fotoSem.hash === foto.hash, `${nome}: sem enfeites, no mesmo passo, o que informa e o mesmo: ${JSON.stringify(sem)}`);

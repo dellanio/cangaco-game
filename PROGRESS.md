@@ -3822,3 +3822,10 @@ com upstream em `origin/3d/claude-igreja`; portão de envio ligado neste reposit
   - **Também:** o golpe que erra deixa um risco claro junto de quem bateu, e o galope solta poeira em todo passo.
   - **Verificado:** o teste novo falha com o código antigo e passa com o novo. O filme de perto do perfil alto foi aberto para cano, bodoque e montado. **Falta** o filme do perfil leve, que sai com a régua.
 - **Pergunta em aberto (2026-12-28), figurantes:** o avaliador independente pediu gente de cenário na feira e nas ruas de João Pessoa. O aceite de K-ARTE-LUGAR-HABITADO proíbe: figura humana na tela é sempre alguém do jogo, para o jogador nunca confundir enfeite com unidade. Fica a leitura conservadora: vida por bicho, fumaça e pano ao vento. Permitir figurantes é decisão do operador.
+- **K-ARTE-FEIRA-EM-MOVIMENTO (a feira e a capital têm vida sem inventar gente), código, teste e imagem (2026-12-28):**
+  - **Na feira:** jumento e cabras baixam a cabeça para pastar e balançam o rabo, oito galinhas ciscam e correm aos pulos dentro da própria célula, dois tachos soltam fumaça, e toldo e bandeirola mexem com o vento do mapa.
+  - **Na capital:** parte das casas com chaminé está com o fogão aceso, a roupa do varal balança e aparece mesmo de longe, e há bicho solto encostado nas calçadas.
+  - **Pentágonos das bancas:** a causa era o gerador de modelos, que cortava os lados de toda peça redonda no nível do meio. Agora cada monte tem saia escura e bico claro, com oito lados. A Feira ficou com 3.917, 1.164 e 162 triângulos.
+  - **Onde some:** bicho e fumaça só aparecem onde o lado local está vendo agora. No perfil leve e no movimento reduzido o bicho fica parado no lugar e a fumaça do cenário sai; o pano segue o vento.
+  - **Verificado:** o teste novo passa, e confere que os corpos desenhados são exatamente as unidades do estado nas duas fases. As fotos `feira` e `cidade` do perfil alto e uma tira de quadros de perto dos bichos, do toldo e da fumaça foram abertas: 60 FPS e 13 chamadas.
+  - **Não conferido:** a roupa do varal em movimento de perto (só parada, na foto da cidade) e o perfil leve em foto.

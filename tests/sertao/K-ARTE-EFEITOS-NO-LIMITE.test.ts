@@ -62,7 +62,7 @@ describe('K-ARTE-EFEITOS-NO-LIMITE', () => {
     const calmo = comCalma(ENFEITE.alto, true);
     expect([calmo.passaros, calmo.poeiraDePasso]).toEqual([false, false]);
     expect(calmo.vento).toBeLessThan(ENFEITE.alto.vento);
-    expect({ ...calmo, passaros: true, poeiraDePasso: true, vento: 1 }).toEqual(ENFEITE.alto);
+    expect({ ...calmo, passaros: true, bichos: true, poeiraDePasso: true, vento: 1 }).toEqual(ENFEITE.alto);
     expect(comCalma(ENFEITE.leve, false)).toBe(ENFEITE.leve);
     let s = criarRecorte(7);
     const tela = abrirTela(0, RECORTE.gx + RECORTE.largura / 2, RECORTE.gy + RECORTE.altura / 2);

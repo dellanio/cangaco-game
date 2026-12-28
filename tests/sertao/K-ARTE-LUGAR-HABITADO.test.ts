@@ -72,13 +72,13 @@ describe('K-ARTE-LUGAR-HABITADO', () => {
     const plano = { em: () => 0, nivelDaAgua: new Float32Array(0), nx: 1 };
     const c = criarCenario(familia as never, { cenario: new Map() } as never, plano as never, p, null, chao);
     const estado = criarFase(CAPITAL, dadosDaFase(CAPITAL));
-    const visao = (sei: boolean) => ({ conheco: () => sei, geracao: sei ? 1 : 2, estradas: {}, recursos: new Map() });
+    const visao = (sei: boolean) => ({ conheco: () => sei, vejo: () => sei, geracao: sei ? 1 : 2, estradas: {}, recursos: new Map() });
     const vista = { x: 78 + K, z: 70 + K, pxPorCelula: 44, inclinacao: 52, largura: 1920, altura: 1080 };
-    c.sincronizar(estado, visao(true) as never, []); c.desenhar(vista as never, 16);
+    c.sincronizar(estado, visao(true) as never, []); c.desenhar(vista as never, 16, 0);
     expect(manchas.length).toBeGreaterThan(10);
     expect(manchas.length).toBeLessThan(p.pecas.length / 2);
     expect(manchas.length).toBeLessThanOrEqual(c.desenhadas);
-    c.sincronizar(estado, visao(false) as never, []); c.desenhar(vista as never, 16);
+    c.sincronizar(estado, visao(false) as never, []); c.desenhar(vista as never, 16, 0);
     expect(manchas).toEqual([]);
     expect(abrirTela).toBeDefined();
   }, 60_000);

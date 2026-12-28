@@ -52,6 +52,8 @@ class Malha:
         self._time = 0.0
         self._dano = SEMPRE
         self.alto = 2.4
+        # o monte de fruta e o tacho sao o assunto da peca: no nivel do meio eles seguem redondos
+        self.redondo = False
 
     # ---- contexto
     @contextmanager
@@ -241,7 +243,7 @@ class Malha:
     def torno(self, centro, perfil, mat, lados=10, tom=None, arco=(0.0, 1.0)):
         """Superficie de revolucao: `perfil` e a lista (raio, altura) de baixo para cima."""
         cx, cy, cz = centro
-        lados = max(5, lados if self.nivel == 0 else int(lados * 0.6)) if self.nivel < 2 else 5
+        lados = max(5, lados if self.nivel == 0 else min(lados, 8) if self.redondo else int(lados * 0.6)) if self.nivel < 2 else 5
         if self.nivel == 2 and len(perfil) > 3:
             # de longe bastam a base, o bojo e a boca
             perfil = [perfil[0], max(perfil[1:-1], key=lambda p: p[0]), perfil[-1]]

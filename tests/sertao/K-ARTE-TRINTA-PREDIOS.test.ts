@@ -27,6 +27,9 @@ const ANDA: Readonly<Record<string, readonly [number, string, number]>> = {
   gold_mine: [1, 'roldana', ANDAR.giraDeFrente], iron_mine: [1, 'roldana', ANDAR.giraDeFrente], coal_mine: [3, 'sarilho', ANDAR.giraDeLado],
 };
 
+/** O pano que o vento mexe, e nao o oficio: so a Feira tem. */
+const PANO: Readonly<Record<string, Readonly<Record<string, string>>>> = { marketplace: { 1: 'toldo', 2: 'toldo', 3: 'toldo', 4: 'toldo', 5: 'pendura' } };
+
 interface Vulto { readonly w: number; readonly h: number; readonly cheio: Uint8Array }
 const SENO = Math.sin((INCLINACAO_INICIAL * Math.PI) / 180);
 const COSSENO = Math.cos((INCLINACAO_INICIAL * Math.PI) / 180);
@@ -174,7 +177,8 @@ describe('K-ARTE-TRINTA-PREDIOS', () => {
     for (const [id, m] of acervo.predios) for (const [n, p] of Object.entries(m.partes)) {
       expect(andarDaParte(p), `${id}: ${p.nome}`).not.toBe(ANDAR.parada);
       expect(andarDaParte(p) === ANDAR.bandeira, `${id}: ${p.nome}`).toBe(p.nome === 'bandeira');
-      if (p.nome !== 'bandeira') expect(ANDA[id]?.[0], `${id}: ${p.nome} fora da lista`).toBe(Number(n));
+      if (p.nome === 'toldo' || p.nome === 'pendura') expect(PANO[id]?.[n], `${id}: pano ${n} fora da lista`).toBe(p.nome);
+      else if (p.nome !== 'bandeira') expect(ANDA[id]?.[0], `${id}: ${p.nome} fora da lista`).toBe(Number(n));
     }
   });
 

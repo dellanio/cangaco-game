@@ -3,6 +3,7 @@
 Origem no chao, no centro. O tom do vertice e a cor final (a textura so varia em volta da media), como na gente.
 """
 import math
+from contextlib import contextmanager
 
 from mathutils import Matrix, Vector
 
@@ -55,27 +56,44 @@ def saco(m, cor_boca, alto=.30):
     if m.nivel == 0: m.torno((0, 0, alto * .83), [(.076, 0), (.084, .012), (.076, .024)], 'palha', lados=8, tom=C['corda'])
 
 
-def quadrupede(m, pelo, escuro, comp, alto, chifre):
-    """Bode ou cavalo parado, olhando para o sul."""
+@contextmanager
+def parte_do_bicho(m, numero, ponto, nome):
+    """A cabeca ou o rabo, que a tela mexe: o eixo diz para onde o bicho olha. `numero` 0: o bicho fica parado."""
+    if numero == 0:
+        yield
+        return
+    with m.parte(numero, m._m @ Vector(ponto), m._m.to_3x3() @ Vector((1, 0, 0)), nome): yield
+
+
+def quadrupede(m, pelo, escuro, comp, alto, chifre, partes=(0, 0)):
+    """Bode ou cavalo parado, olhando para o sul. `partes`: os numeros da cabeca e do rabo que se mexem."""
     k = alto
     t = comp
+    with parte_do_bicho(m, partes[0], (0, -t * .34, k * .72), 'cabeca'): cabeca_do_bicho(m, pelo, escuro, t, k, chifre)
+    with parte_do_bicho(m, partes[1], (0, t * .43, k * .78), 'rabo'):
+        if chifre: m.vara((0, t * .43, k * .78), (0, t * .50, k * .86), k * .03, k * .012, 'liso', lados=4, tom=escuro)
+        else: m.vara((0, t * .44, k * .78), (0, t * .54, k * .36), k * .04, k * .02, 'liso', lados=5, tom=escuro)
     w = (0, 0, 1)
     from gente import tubo_y
     tubo_y(m, [(Vector((0, -t * .42, k * .72)), k * .10, k * .13, w), (Vector((0, -t * .28, k * .68)), k * .16, k * .19, w), (Vector((0, t * .10, k * .66)), k * .18, k * .20, w), (Vector((0, t * .36, k * .70)), k * .14, k * .17, w), (Vector((0, t * .44, k * .72)), k * .05, k * .08, w)], 'liso', pelo, 8)
-    tubo_y(m, [(Vector((0, -t * .36, k * .76)), k * .085, k * .13, w), (Vector((0, -t * .52, k * .98)), k * .060, k * .085, w)], 'liso', pelo, 6, Vector((0, -.6, .8)).normalized())
-    tubo_y(m, [(Vector((0, -t * .47, k * 1.04)), k * .062, k * .075, w), (Vector((0, -t * .62, k * .98)), k * .055, k * .062, w), (Vector((0, -t * .76, k * .88)), k * .032, k * .036, w)], 'liso', pelo, 6, Vector((0, -.85, -.5)).normalized(), True)
     for x in (-1, 1):
         for y in (-t * .28, t * .30):
             m.vara((k * .10 * x, y, k * .62), (k * .10 * x, y, 0), k * .050, k * .030, 'liso', lados=5 if m.nivel < 2 else 3, tom=mult(pelo, .85) if chifre else escuro, pontas=False)
+
+
+def cabeca_do_bicho(m, pelo, escuro, t, k, chifre):
+    from gente import tubo_y
+    w = (0, 0, 1)
+    tubo_y(m, [(Vector((0, -t * .36, k * .76)), k * .085, k * .13, w), (Vector((0, -t * .52, k * .98)), k * .060, k * .085, w)], 'liso', pelo, 6, Vector((0, -.6, .8)).normalized())
+    tubo_y(m, [(Vector((0, -t * .47, k * 1.04)), k * .062, k * .075, w), (Vector((0, -t * .62, k * .98)), k * .055, k * .062, w), (Vector((0, -t * .76, k * .88)), k * .032, k * .036, w)], 'liso', pelo, 6, Vector((0, -.85, -.5)).normalized(), True)
+    for x in (-1, 1):
         if chifre:
             m.vara((k * .035 * x, -t * .49, k * 1.09), (k * .10 * x, -t * .38, k * 1.26), k * .022, k * .006, 'liso', lados=4, tom=C['chifre'], pontas=False)
             if m.nivel < 2: m.vara((k * .06 * x, -t * .47, k * 1.05), (k * .17 * x, -t * .46, k * .98), k * .028, k * .008, 'liso', lados=4, tom=escuro, pontas=False)
         elif m.nivel < 2: m.vara((k * .03 * x, -t * .46, k * 1.10), (k * .04 * x, -t * .45, k * 1.20), k * .02, k * .004, 'liso', lados=4, tom=pelo, pontas=False)
     if chifre:
         if m.nivel < 2: m.vara((0, -t * .72, k * .88), (0, -t * .70, k * .74), k * .022, k * .004, 'liso', lados=4, tom=escuro, pontas=False)
-        m.vara((0, t * .43, k * .78), (0, t * .50, k * .86), k * .03, k * .012, 'liso', lados=4, tom=escuro)
     else:
-        m.vara((0, t * .44, k * .78), (0, t * .54, k * .36), k * .04, k * .02, 'liso', lados=5, tom=escuro)
         if m.nivel < 2: m.vara((0, -t * .33, k * .93), (0, -t * .47, k * 1.12), k * .035, k * .03, 'liso', lados=4, tom=escuro)
         if m.nivel < 2: m.torno((0, -t * .64, k * .93), [(k * .062, 0), (k * .064, k * .03)], 'couro', lados=6, tom=mult(COR['couro_escuro'], 1.0))
 

@@ -1,5 +1,6 @@
 """Pecas que varias casas usam: mesa, tacho, chamine, bigorna, pedra, corda, armacao de couro. Tudo do kit, nada de fora."""
 import math
+from contextlib import nullcontext
 
 from mathutils import Matrix, Vector
 
@@ -143,8 +144,9 @@ def couraca(m, x, y, z):
             m.vara((0, -0.170, 0.30), (0, -0.128, 0.13), 0.012, 0.008, 'metal', lados=4, tom=(1.6,) * 3, pontas=False)
 
 
-def toldo(m, x0, x1, y0, y1, z, cor, tabuleiro=None):
-    """Quatro varas e o pano em duas aguas, listrado, com a barriga do proprio peso; embaixo, o tabuleiro da banca."""
+def toldo(m, x0, x1, y0, y1, z, cor, tabuleiro=None, parte=0):
+    """Quatro varas e o pano em duas aguas, listrado, com a barriga do proprio peso; embaixo, o tabuleiro da banca. `parte`: o numero do
+    pano que respira com o vento."""
     with m.fase('esqueleto'):
         for x in (x0, x1):
             for y in (y0, y1) if m.nivel < 2 else (y0,): m.vara((x, y, 0), (x, y, z), 0.030, lados=lados(m, 5, 3, 3), tom=(1.1,) * 3, pontas=m.nivel < 2)
@@ -152,7 +154,7 @@ def toldo(m, x0, x1, y0, y1, z, cor, tabuleiro=None):
     faixas = lados(m, 6, 4, 1)
     claro = linear('#e4d3ab')
     b = 0.07
-    with m.fase('telhado'):
+    with m.fase('telhado'), m.parte(parte, (xm, (y0 + y1) / 2, z), (0, 0, 1), 'toldo') if parte else nullcontext():
         for i in range(faixas):
             v0, v1 = y0 - b + (y1 - y0 + 2 * b) * i / faixas, y0 - b + (y1 - y0 + 2 * b) * (i + 1) / faixas
             t = cor if i % 2 == 0 else claro
@@ -177,10 +179,25 @@ def toldo(m, x0, x1, y0, y1, z, cor, tabuleiro=None):
                 m.quadro((x0 + 0.06, y0 + 0.05, 0), (x1 - 0.06, y0 + 0.05, 0), (x1 - 0.06, y0 + 0.05, 0.40), (x0 + 0.06, y0 + 0.05, 0.40), 'tabua', tom=(0.7,) * 3)
                 return
             mesa(m, x0 + 0.06, x1 - 0.06, y0 + 0.05, y0 + 0.36, 0.34)
-            for i in range(lados(m, 4, 2, 1)):
-                k = lados(m, 4, 2, 1)
+            # cada monte passa da beira do balaio e acaba em ponta: de cima, grao e fruta tem luz de um lado e sombra do outro
+            k = 4 if m.nivel == 0 else 3
+            r = (x1 - x0 - 0.16) / k * 0.46
+            m.redondo = True
+            for i in range(k):
                 xx = x0 + 0.06 + (x1 - x0 - 0.12) * (i + 0.5) / k
-                tacho(m, xx, y0 + 0.205, 0.34, (x1 - x0 - 0.16) / k * 0.42, 0.075, tabuleiro[i % len(tabuleiro)], 'palha', (0.95, 0.85, 0.7))
+                yy = y0 + 0.205 + (0.03 if i % 2 else -0.02)
+                cor = linear(tabuleiro[i % len(tabuleiro)])
+                m.torno((xx, yy, 0.34), [(r * 0.82, 0), (r, 0.06)], 'palha', lados=lados(m, 12, 8, 5), tom=(0.95, 0.85, 0.7))
+                if (i + round(x0)) % 2 == 0 or m.nivel == 1:
+                    # a saia do monte e mais escura que o bico: e o que da volume de longe
+                    m.torno((xx, yy, 0.385), [(r * 0.97, 0.0), (r * 0.60, 0.085)], 'liso', lados=lados(m, 12, 8, 5), tom=tuple(q * 0.72 for q in cor))
+                    m.torno((xx, yy, 0.470), [(r * 0.60, 0.0), (0.0, 0.085)], 'liso', lados=lados(m, 12, 8, 5), tom=tuple(q * 1.12 for q in cor))
+                else:
+                    # fruta e raiz: bolas empilhadas
+                    for j in range(7):
+                        a = 6.283 * j / 6; d = 0.0 if j == 6 else r * 0.58
+                        m.torno((xx + d * math.cos(a), yy + d * math.sin(a), 0.375 + (0.075 if j == 6 else 0.0)), [(0.0, 0.0), (r * 0.40, 0.04), (r * 0.36, 0.08), (0.0, 0.105)], 'liso', lados=6, tom=tuple(q * m.acaso(0.8, 1.15) for q in cor))
+            m.redondo = False
 
 
 def degraus(m, x, y, largo, alto, n=2, passo=0.13):

@@ -110,7 +110,7 @@ export function criarMundo(cena: Scene, acervo: Acervo): Mundo {
   const revolver = (celulas: ReadonlySet<string>): void => { for (const c of celulas) { const [x, z] = c.split(',').map(Number) as [number, number]; vegetacao.refazer(x, z); } };
   return {
     ambiente, alturas, predios, estoque, cenario, vegetacao, gente, sinais, planos, placas, efeitos, projeteis,
-    enfeitar(e) { passaros.ligar(e.passaros); efeitos.poeiraDePasso = e.poeiraDePasso; vegetacao.ralear(e.capim); luz.sombra(true, e.sombra); vento = e.vento; },
+    enfeitar(e) { passaros.ligar(e.passaros); efeitos.poeiraDePasso = e.poeiraDePasso; vegetacao.ralear(e.capim); luz.sombra(true, e.sombra); vento = e.vento; cenario.animar(e.bichos); },
     fixarClima(p) { clima = p; },
     chaoPintado: () => [solo.textura, alturas.textura],
     sincronizar(antes, agora, visao) {
@@ -153,7 +153,7 @@ export function criarMundo(cena: Scene, acervo: Acervo): Mundo {
       vegetacao.enquadrar(q.vista);
       predios.desenhar(q);
       estoque.desenhar(q.vista.pxPorCelula);
-      cenario.desenhar(q.vista, q.deltaMs);
+      cenario.desenhar(q.vista, q.deltaMs, ambiente.uTempo.value);
       casas.enviar();
       fracao.value = q.fracao;
       gente.desenhar(q);
@@ -161,7 +161,7 @@ export function criarMundo(cena: Scene, acervo: Acervo): Mundo {
       sinais.desenhar(q);
       planos.enquadrar(q.vista);
       placas.desenhar(q);
-      efeitos.desenhar(q);
+      efeitos.desenhar(q, cenario.fumacas);
       passaros.enquadrar(q.vista);
       chuva.enquadrar(q.vista);
     },

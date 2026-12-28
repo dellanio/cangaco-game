@@ -8,9 +8,11 @@ export const ESCOLHAS: readonly EscolhaDePerfil[] = ['automatico', 'alto', 'leve
 export const CHAVE_DA_IMAGEM = 'cangaco:imagem';
 export const CHAVE_DO_MOVIMENTO = 'cangaco:movimento';
 
-/** Na ordem em que se abre mao: passaro e poeira, capim, sombra, resolucao. */
+/** Na ordem em que se abre mao: passaro, bicho e poeira, capim, sombra, resolucao. */
 export interface Enfeite {
   readonly passaros: boolean;
+  /** O bicho solto e a fumaca do cenario se mexem. Sem isso o bicho fica parado no lugar. */
+  readonly bichos: boolean;
   /** A poeira do passo comum e da carreira a pe; a do golpe, da investida e da casa que cai fica sempre. */
   readonly poeiraDePasso: boolean;
   /** Quanto do capim nasce, de 0 a 1. */
@@ -23,11 +25,11 @@ export interface Enfeite {
   readonly vento: number;
 }
 export const ENFEITE: Readonly<Record<Perfil, Enfeite>> = {
-  alto: { passaros: true, poeiraDePasso: true, capim: 1, sombra: 2048, densidade: 2, vento: 1 },
-  leve: { passaros: false, poeiraDePasso: false, capim: 0.4, sombra: 1024, densidade: 1, vento: 1 },
+  alto: { passaros: true, bichos: true, poeiraDePasso: true, capim: 1, sombra: 2048, densidade: 2, vento: 1 },
+  leve: { passaros: false, bichos: false, poeiraDePasso: false, capim: 0.4, sombra: 1024, densidade: 1, vento: 1 },
 };
 /** Movimento reduzido: sai o que se mexe sem informar. Ordem, golpe, gente e aviso ficam como estao. */
-export const comCalma = (e: Enfeite, calmo: boolean): Enfeite => (calmo ? { ...e, passaros: false, poeiraDePasso: false, vento: 0.25 } : e);
+export const comCalma = (e: Enfeite, calmo: boolean): Enfeite => (calmo ? { ...e, passaros: false, bichos: false, poeiraDePasso: false, vento: 0.25 } : e);
 
 /** Placa dedicada conhecida fica com o alto; a integrada, a de software e a que o navegador esconde, com o leve. */
 export function perfilDaPlaca(gpu: string): Perfil {

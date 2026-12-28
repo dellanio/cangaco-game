@@ -7,16 +7,17 @@ import { LoteUnico, PIVOS } from './lote-unico';
 import type { Malha } from './lote-unico';
 import { criarMaterial, criarSombra } from './material';
 import { TRECHOS_DA_PECA } from './peca';
+import { RUMO_NO_PIVO } from './rumo';
 
 export const PASSO_DA_PECA = 12;
 
 /** O jeito de andar de cada parte movel, no quarto numero do pivo. O vertice (`materia/peca.ts`) usa os mesmos numeros. */
-export const ANDAR = { parada: 0, giraDeFrente: 1, giraDeitada: 2, giraDeLado: 3, fole: 4, bandeira: 5 } as const;
+export const ANDAR = { parada: 0, giraDeFrente: 1, giraDeitada: 2, giraDeLado: 3, fole: 4, bandeira: 5, cabeca: 6, outraCabeca: 7, rabo: 8, toldo: 9, pendura: 10 } as const;
+const PELO_NOME: Readonly<Record<string, number>> = { bandeira: ANDAR.bandeira, fole: ANDAR.fole, vento: ANDAR.parada, cabeca: ANDAR.cabeca, 'outra-cabeca': ANDAR.outraCabeca, rabo: ANDAR.rabo, toldo: ANDAR.toldo, pendura: ANDAR.pendura };
 /** O eixo vem nos eixos do Blender: x leste, y norte, z para cima. */
 export function andarDaParte(p: Parte): number {
-  if (p.nome === 'bandeira') return ANDAR.bandeira;
-  if (p.nome === 'fole') return ANDAR.fole;
-  if (p.nome === 'vento') return ANDAR.parada;
+  const doNome = PELO_NOME[p.nome];
+  if (doNome !== undefined) return doNome;
   const [x, y, z] = p.eixo;
   return Math.abs(y) > 0.5 ? ANDAR.giraDeFrente : Math.abs(z) > 0.5 ? ANDAR.giraDeitada : Math.abs(x) > 0.5 ? ANDAR.giraDeLado : ANDAR.parada;
 }
@@ -28,7 +29,10 @@ function pivosDe(m: Modelo): Float32Array {
   for (const [n, p] of Object.entries(m.partes)) {
     const [x, y, z] = p.pivo;
     // o arquivo guarda o pivo nos eixos do Blender
-    f.set([x, z, -y, andarDaParte(p)], Number(n) * 4);
+    const andar = andarDaParte(p); const doBicho = andar >= ANDAR.cabeca && andar <= ANDAR.rabo;
+    // o bicho olha para qualquer lado: o eixo em que a cabeca desce vai junto, como fracao de volta
+    const volta = doBicho ? (Math.atan2(-p.eixo[1], p.eixo[0]) / (2 * Math.PI) + 1) % 1 : 0;
+    f.set([x, z, -y, andar + volta * RUMO_NO_PIVO], Number(n) * 4);
   }
   return f;
 }

@@ -27,7 +27,7 @@ def main():
             niveis.append((f'nivel{nivel}', m))
             contas.append(m.triangulos())
             if contas[-1] > teto[nivel]: ruim.append(f'{ident} nivel{nivel}: {contas[-1]} > {teto[nivel]}')
-        gravar_glb(os.path.join(SAIDA, f'{ident}.glb'), niveis, {'id': ident})
+        gravar_glb(os.path.join(SAIDA, f'{ident}.glb'), niveis, {'id': ident, 'ancoras': niveis[0][1].ancoras, 'partes': niveis[0][1].partes})
         print('CENARIO', json.dumps({'id': ident, 'triangulos': contas}))
     if ruim:
         print('ESTOURO', '; '.join(ruim))
