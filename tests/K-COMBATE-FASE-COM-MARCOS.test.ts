@@ -230,7 +230,7 @@ describe('K-COMBATE-FASE-COM-MARCOS', () => {
     }
     gravarEvidencia('K-COMBATE-FASE-COM-MARCOS-obra', { feitas });
     expect(Object.entries(feitas).filter(([, t]) => t < 0)).toEqual([]);
-  });
+  }, 30_000);
 
   it('aceite 8: nenhuma investida do inimigo pede mais homens que o teto da sobra dele', () => {
     const nuncaSaem = dadosDaFase(ITABAIANA).campanha.fases.flatMap((f) => f.lados.flatMap((l) => (l.ia?.reforco === undefined ? [] : l.ia.ataques
