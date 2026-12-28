@@ -3773,3 +3773,18 @@ com upstream em `origin/3d/claude-igreja`; portão de envio ligado neste reposit
   - **Alcance:** com atirador escolhido, a barra da tropa mostra a amostra do riscado com "Alcance do tiro"; sem a mancha, a linha some. `telas.mjs --partes tropa` prova nas janelas de 1366 e 1920 que ela não corta nem cobre nome, retrato ou botão. As imagens das duas foram abertas.
     A coluna guarda o lugar da linha, e os retratos não andam quando ela entra. Nada fica escrito no mapa.
   - `telas.mjs --partes` ainda grava por cima da evidência oficial: o ensaio foi desfeito, e a oficial sai com a corrida inteira de B8.
+- **K-ENTREGA-CPU-NA-RADEON (de onde vem o processador do perfil leve), causa, conserto, teste e medida (2026-12-28):**
+  - **Causa, lida no perfil do navegador:** em cada envio parcial de textura o Three.js r180 pergunta à placa três ajustes (`UNPACK_ROW_LENGTH`, `UNPACK_SKIP_PIXELS`, `UNPACK_SKIP_ROWS`), e o processador espera a fila dela esvaziar. O lote das casas e da
+    gente envia um pedaço por quadro. Na Radeon a espera tomava 609 ms de cada segundo na `obra` e 639 ms na vila de 120; na RTX, 28 e 39. O nosso código soma poucos ms por segundo em cada função.
+  - **Conserto:** `materia/ajustes-de-envio.ts` responde esses ajustes de memória; a escrita continua indo para a placa, e o contexto restaurado volta ao valor de fábrica.
+  - **Medido (`tools/sertao/perfil-do-processador.mjs`, três rodadas alternadas no mesmo build, mediana):**
+
+    | Placa e cena | desenho por quadro, p50 | desenho, p95 | quadro, p95 | FPS |
+    |---|---|---|---|---|
+    | Radeon, obra | 9,5 → 1,2 ms | 21,4 → 1,8 ms | 24,3 → 18,1 ms | 81 → 87 |
+    | Radeon, vila | 12,3 → 0,9 ms | 25,8 → 1,3 ms | 30,3 → 12,2 ms | 69 → 103 |
+    | RTX, obra | 1,4 → 0,9 ms | 2,8 → 1,4 ms | 16,7 → 16,8 ms | 60 → 60 |
+    | RTX, vila | 1,6 → 1,0 ms | 3,2 → 1,8 ms | 16,7 → 16,7 ms | 60 → 60 |
+
+  - **Limite da medida:** o FPS da Radeon varia muito entre rodadas, porque há outros programas na máquina. Num ensaio anterior a `obra` caiu de 87 para 65 com o conserto. O que se repetiu nas duas corridas foi a espera zerada e o p95 do quadro menor.
+  - **Imagem:** a mesma cena com e sem o conserto difere tanto quanto duas corridas iguais (vento e poeira), nas duas placas; o chão lido de volta da placa não tem ponto errado, e o WebGL não acusa erro.

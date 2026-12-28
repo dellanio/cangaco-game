@@ -18,6 +18,7 @@ import { SEM_DESVIO } from './sinais/luta';
 import { somarRecibo } from './sinais/recibo';
 import type { VisaoLocal } from './ponte/visao-local';
 import type { Acervo } from './acervo';
+import { lembrarAjustesDeEnvio } from './materia/ajustes-de-envio';
 import { criarMundo } from './mundo/mundo';
 import type { Mundo } from './mundo/mundo';
 import { montarAvisoNoChao, montarEtiqueta, montarPlacaDoLugar } from './interface/etiqueta';
@@ -104,6 +105,7 @@ export interface Palco {
 export function montarPalco(o: OpcoesDoPalco): Palco {
   const mapa = gameData.mapa;
   const renderer = new WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+  lembrarAjustesDeEnvio(renderer.getContext() as WebGL2RenderingContext);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.info.autoReset = false;
   const canvas = renderer.domElement;

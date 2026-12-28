@@ -1,0 +1,3081 @@
+{
+  "commit": "0aa15d8c361b1a24c5ffaf4fead353685b2b509d",
+  "arvoreLimpa": false,
+  "segundos": 6,
+  "resumo": {
+    "radeon/obra/perguntando": {
+      "corridas": 3,
+      "fps": 81.2,
+      "quadroP95": 24.3,
+      "piorQuadro": 42.5,
+      "desenhoP50": 9.5,
+      "desenhoP95": 21.4,
+      "esperaPorSegundo": 608.9
+    },
+    "radeon/obra/lembrando": {
+      "corridas": 3,
+      "fps": 86.7,
+      "quadroP95": 18.1,
+      "piorQuadro": 24.2,
+      "desenhoP50": 1.2,
+      "desenhoP95": 1.8,
+      "esperaPorSegundo": 0
+    },
+    "radeon/vila/perguntando": {
+      "corridas": 3,
+      "fps": 68.7,
+      "quadroP95": 30.3,
+      "piorQuadro": 42.4,
+      "desenhoP50": 12.3,
+      "desenhoP95": 25.8,
+      "esperaPorSegundo": 638.5
+    },
+    "radeon/vila/lembrando": {
+      "corridas": 3,
+      "fps": 102.9,
+      "quadroP95": 12.2,
+      "piorQuadro": 18.2,
+      "desenhoP50": 0.9,
+      "desenhoP95": 1.3,
+      "esperaPorSegundo": 0
+    },
+    "rtx/obra/perguntando": {
+      "corridas": 3,
+      "fps": 60,
+      "quadroP95": 16.7,
+      "piorQuadro": 16.8,
+      "desenhoP50": 1.4,
+      "desenhoP95": 2.8,
+      "esperaPorSegundo": 28.3
+    },
+    "rtx/obra/lembrando": {
+      "corridas": 3,
+      "fps": 60,
+      "quadroP95": 16.8,
+      "piorQuadro": 16.8,
+      "desenhoP50": 0.9,
+      "desenhoP95": 1.4,
+      "esperaPorSegundo": 0
+    },
+    "rtx/vila/perguntando": {
+      "corridas": 3,
+      "fps": 60,
+      "quadroP95": 16.7,
+      "piorQuadro": 16.8,
+      "desenhoP50": 1.6,
+      "desenhoP95": 3.2,
+      "esperaPorSegundo": 39.3
+    },
+    "rtx/vila/lembrando": {
+      "corridas": 3,
+      "fps": 60,
+      "quadroP95": 16.7,
+      "piorQuadro": 16.8,
+      "desenhoP50": 1,
+      "desenhoP95": 1.8,
+      "esperaPorSegundo": 0
+    }
+  },
+  "linhas": [
+    {
+      "placa": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "cena": "obra",
+      "rodada": 1,
+      "forma": "perguntando",
+      "fps": 69.1,
+      "quadroMs": {
+        "p50": 12.1,
+        "p95": 30.3,
+        "p99": 36.7,
+        "pior": 54.9,
+        "amostras": 413
+      },
+      "desenhoMs": {
+        "p50": 10.2,
+        "p95": 26.7,
+        "p99": 34.1,
+        "pior": 45.6,
+        "amostras": 414
+      },
+      "chamadas": 15,
+      "triangulos": 101913,
+      "funcoes": [
+        {
+          "funcao": "getParameter",
+          "msPorSegundo": 608.9
+        },
+        {
+          "funcao": "(idle)",
+          "msPorSegundo": 126.4
+        },
+        {
+          "funcao": "(program)",
+          "msPorSegundo": 89.5
+        },
+        {
+          "funcao": "get clientWidth",
+          "msPorSegundo": 13.4
+        },
+        {
+          "funcao": "desenhar partida.js:22954",
+          "msPorSegundo": 12.7
+        },
+        {
+          "funcao": "texturaDaNevoa partida.js:10522",
+          "msPorSegundo": 6.4
+        },
+        {
+          "funcao": "setProgram partida.js:8995",
+          "msPorSegundo": 6.4
+        },
+        {
+          "funcao": "WebGLRenderer.renderBufferDirect partida.js:8490",
+          "msPorSegundo": 5
+        },
+        {
+          "funcao": "texSubImage2D",
+          "msPorSegundo": 4.1
+        },
+        {
+          "funcao": "drawImage",
+          "msPorSegundo": 3.6
+        },
+        {
+          "funcao": "quadro partida.js:23507",
+          "msPorSegundo": 3.3
+        },
+        {
+          "funcao": "desenhar partida.js:12925",
+          "msPorSegundo": 3.3
+        },
+        {
+          "funcao": "multiDrawElementsInstancedWEBGL",
+          "msPorSegundo": 3
+        },
+        {
+          "funcao": "borrar partida.js:21826",
+          "msPorSegundo": 2.8
+        },
+        {
+          "funcao": "bufferSubData",
+          "msPorSegundo": 2.7
+        },
+        {
+          "funcao": "now",
+          "msPorSegundo": 2.6
+        },
+        {
+          "funcao": "requestAnimationFrame",
+          "msPorSegundo": 2.4
+        },
+        {
+          "funcao": "needsUpdate partida.js:939",
+          "msPorSegundo": 2.1
+        },
+        {
+          "funcao": "bindTexture",
+          "msPorSegundo": 1.9
+        },
+        {
+          "funcao": "WebGLRenderer.render partida.js:8686",
+          "msPorSegundo": 1.7
+        },
+        {
+          "funcao": "caixaDeTipo state.js:6130",
+          "msPorSegundo": 1.7
+        },
+        {
+          "funcao": "lerRecursos partida.js:23894",
+          "msPorSegundo": 1.7
+        },
+        {
+          "funcao": "setComponents manifesto.js:15511",
+          "msPorSegundo": 1.6
+        },
+        {
+          "funcao": "setMaterial partida.js:5248",
+          "msPorSegundo": 1.5
+        },
+        {
+          "funcao": "setValue partida.js:2946",
+          "msPorSegundo": 1.5
+        }
+      ]
+    },
+    {
+      "placa": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "cena": "obra",
+      "rodada": 1,
+      "forma": "lembrando",
+      "fps": 86.7,
+      "quadroMs": {
+        "p50": 12.1,
+        "p95": 18.1,
+        "p99": 18.3,
+        "pior": 24.2,
+        "amostras": 521
+      },
+      "desenhoMs": {
+        "p50": 1.3,
+        "p95": 1.8,
+        "p99": 2.1,
+        "pior": 4.5,
+        "amostras": 522
+      },
+      "chamadas": 15,
+      "triangulos": 101913,
+      "funcoes": [
+        {
+          "funcao": "(idle)",
+          "msPorSegundo": 684.1
+        },
+        {
+          "funcao": "(program)",
+          "msPorSegundo": 115.2
+        },
+        {
+          "funcao": "get clientWidth",
+          "msPorSegundo": 15.8
+        },
+        {
+          "funcao": "desenhar partida.js:12925",
+          "msPorSegundo": 7.1
+        },
+        {
+          "funcao": "WebGLRenderer.renderBufferDirect partida.js:8490",
+          "msPorSegundo": 6.6
+        },
+        {
+          "funcao": "texturaDaNevoa partida.js:10522",
+          "msPorSegundo": 6.6
+        },
+        {
+          "funcao": "quadro partida.js:23507",
+          "msPorSegundo": 6.3
+        },
+        {
+          "funcao": "drawImage",
+          "msPorSegundo": 5.7
+        },
+        {
+          "funcao": "requestAnimationFrame",
+          "msPorSegundo": 4.4
+        },
+        {
+          "funcao": "multiDrawElementsInstancedWEBGL",
+          "msPorSegundo": 4.1
+        },
+        {
+          "funcao": "bufferSubData",
+          "msPorSegundo": 4
+        },
+        {
+          "funcao": "setProgram partida.js:8995",
+          "msPorSegundo": 3.6
+        },
+        {
+          "funcao": "desenhar partida.js:22954",
+          "msPorSegundo": 3.6
+        },
+        {
+          "funcao": "texSubImage2D",
+          "msPorSegundo": 2.7
+        },
+        {
+          "funcao": "atualizar partida.js:14407",
+          "msPorSegundo": 2.5
+        },
+        {
+          "funcao": "arraysEqual partida.js:2492",
+          "msPorSegundo": 2.4
+        },
+        {
+          "funcao": "upload partida.js:2998",
+          "msPorSegundo": 2.3
+        },
+        {
+          "funcao": "borrar partida.js:21826",
+          "msPorSegundo": 2.2
+        },
+        {
+          "funcao": "updateMatrixWorld manifesto.js:9318",
+          "msPorSegundo": 2.1
+        },
+        {
+          "funcao": "needsUpdate partida.js:939",
+          "msPorSegundo": 2
+        },
+        {
+          "funcao": "projectObject partida.js:8760",
+          "msPorSegundo": 2
+        },
+        {
+          "funcao": "setValueV1f partida.js:2509",
+          "msPorSegundo": 1.9
+        },
+        {
+          "funcao": "desenhar partida.js:17265",
+          "msPorSegundo": 1.9
+        },
+        {
+          "funcao": "desenhar partida.js:21852",
+          "msPorSegundo": 1.8
+        },
+        {
+          "funcao": "multiplyMatrices manifesto.js:7590",
+          "msPorSegundo": 1.8
+        }
+      ]
+    },
+    {
+      "placa": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "cena": "obra",
+      "rodada": 2,
+      "forma": "lembrando",
+      "fps": 58,
+      "quadroMs": {
+        "p50": 18.1,
+        "p95": 24.2,
+        "p99": 25.2,
+        "pior": 55,
+        "amostras": 348
+      },
+      "desenhoMs": {
+        "p50": 1.2,
+        "p95": 1.8,
+        "p99": 2.6,
+        "pior": 5.4,
+        "amostras": 349
+      },
+      "chamadas": 15,
+      "triangulos": 101913,
+      "funcoes": [
+        {
+          "funcao": "(idle)",
+          "msPorSegundo": 765
+        },
+        {
+          "funcao": "(program)",
+          "msPorSegundo": 94.6
+        },
+        {
+          "funcao": "get clientWidth",
+          "msPorSegundo": 10.1
+        },
+        {
+          "funcao": "texturaDaNevoa partida.js:10522",
+          "msPorSegundo": 8.2
+        },
+        {
+          "funcao": "setProgram partida.js:8995",
+          "msPorSegundo": 5.4
+        },
+        {
+          "funcao": "requestAnimationFrame",
+          "msPorSegundo": 3.9
+        },
+        {
+          "funcao": "desenhar partida.js:12925",
+          "msPorSegundo": 3.8
+        },
+        {
+          "funcao": "WebGLRenderer.renderBufferDirect partida.js:8490",
+          "msPorSegundo": 3.6
+        },
+        {
+          "funcao": "drawImage",
+          "msPorSegundo": 3.6
+        },
+        {
+          "funcao": "quadro partida.js:23507",
+          "msPorSegundo": 3.3
+        },
+        {
+          "funcao": "putImageData",
+          "msPorSegundo": 2.8
+        },
+        {
+          "funcao": "borrar partida.js:21826",
+          "msPorSegundo": 2.7
+        },
+        {
+          "funcao": "multiDrawElementsInstancedWEBGL",
+          "msPorSegundo": 2.6
+        },
+        {
+          "funcao": "bufferSubData",
+          "msPorSegundo": 2.1
+        },
+        {
+          "funcao": "desenhar partida.js:21852",
+          "msPorSegundo": 2
+        },
+        {
+          "funcao": "bindTexture",
+          "msPorSegundo": 1.8
+        },
+        {
+          "funcao": "bindBuffer",
+          "msPorSegundo": 1.8
+        },
+        {
+          "funcao": "desenhar partida.js:22954",
+          "msPorSegundo": 1.8
+        },
+        {
+          "funcao": "setup partida.js:874",
+          "msPorSegundo": 1.6
+        },
+        {
+          "funcao": "atualizar partida.js:14407",
+          "msPorSegundo": 1.5
+        },
+        {
+          "funcao": "bindVertexArray",
+          "msPorSegundo": 1.4
+        },
+        {
+          "funcao": "arraysEqual partida.js:2492",
+          "msPorSegundo": 1.4
+        },
+        {
+          "funcao": "lerRecursos partida.js:23894",
+          "msPorSegundo": 1.3
+        },
+        {
+          "funcao": "WebGLRenderer.render partida.js:8686",
+          "msPorSegundo": 1.3
+        },
+        {
+          "funcao": "desenhar partida.js:20692",
+          "msPorSegundo": 1.2
+        }
+      ]
+    },
+    {
+      "placa": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "cena": "obra",
+      "rodada": 2,
+      "forma": "perguntando",
+      "fps": 81.2,
+      "quadroMs": {
+        "p50": 12.1,
+        "p95": 24.3,
+        "p99": 36.4,
+        "pior": 42.5,
+        "amostras": 488
+      },
+      "desenhoMs": {
+        "p50": 9.3,
+        "p95": 21.4,
+        "p99": 30.7,
+        "pior": 34.4,
+        "amostras": 489
+      },
+      "chamadas": 15,
+      "triangulos": 101913,
+      "funcoes": [
+        {
+          "funcao": "getParameter",
+          "msPorSegundo": 630
+        },
+        {
+          "funcao": "(idle)",
+          "msPorSegundo": 116.8
+        },
+        {
+          "funcao": "(program)",
+          "msPorSegundo": 88.3
+        },
+        {
+          "funcao": "get clientWidth",
+          "msPorSegundo": 9.6
+        },
+        {
+          "funcao": "setProgram partida.js:8995",
+          "msPorSegundo": 6.4
+        },
+        {
+          "funcao": "texturaDaNevoa partida.js:10522",
+          "msPorSegundo": 6.2
+        },
+        {
+          "funcao": "drawImage",
+          "msPorSegundo": 5.6
+        },
+        {
+          "funcao": "WebGLRenderer.renderBufferDirect partida.js:8490",
+          "msPorSegundo": 5
+        },
+        {
+          "funcao": "desenhar partida.js:12925",
+          "msPorSegundo": 4.4
+        },
+        {
+          "funcao": "quadro partida.js:23507",
+          "msPorSegundo": 4
+        },
+        {
+          "funcao": "multiDrawElementsInstancedWEBGL",
+          "msPorSegundo": 3.7
+        },
+        {
+          "funcao": "bufferSubData",
+          "msPorSegundo": 2.9
+        },
+        {
+          "funcao": "requestAnimationFrame",
+          "msPorSegundo": 2.7
+        },
+        {
+          "funcao": "setValueT1 partida.js:2711",
+          "msPorSegundo": 2.5
+        },
+        {
+          "funcao": "texSubImage2D",
+          "msPorSegundo": 2.4
+        },
+        {
+          "funcao": "borrar partida.js:21826",
+          "msPorSegundo": 2.3
+        },
+        {
+          "funcao": "bindVertexArray",
+          "msPorSegundo": 2.3
+        },
+        {
+          "funcao": "desenhar partida.js:22954",
+          "msPorSegundo": 2
+        },
+        {
+          "funcao": "enviar partida.js:15678",
+          "msPorSegundo": 2
+        },
+        {
+          "funcao": "setValueM4 partida.js:2595",
+          "msPorSegundo": 1.9
+        },
+        {
+          "funcao": "desenhar partida.js:20692",
+          "msPorSegundo": 1.7
+        },
+        {
+          "funcao": "needsUpdate partida.js:939",
+          "msPorSegundo": 1.6
+        },
+        {
+          "funcao": "quadro partida.js:24566",
+          "msPorSegundo": 1.6
+        },
+        {
+          "funcao": "setValue partida.js:2946",
+          "msPorSegundo": 1.5
+        },
+        {
+          "funcao": "setTexture2D partida.js:5768",
+          "msPorSegundo": 1.5
+        }
+      ]
+    },
+    {
+      "placa": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "cena": "obra",
+      "rodada": 3,
+      "forma": "perguntando",
+      "fps": 84.3,
+      "quadroMs": {
+        "p50": 12.1,
+        "p95": 24.3,
+        "p99": 30.3,
+        "pior": 36.3,
+        "amostras": 505
+      },
+      "desenhoMs": {
+        "p50": 9.5,
+        "p95": 20.4,
+        "p99": 27.3,
+        "pior": 34.2,
+        "amostras": 506
+      },
+      "chamadas": 15,
+      "triangulos": 101913,
+      "funcoes": [
+        {
+          "funcao": "getParameter",
+          "msPorSegundo": 608.5
+        },
+        {
+          "funcao": "(idle)",
+          "msPorSegundo": 124.9
+        },
+        {
+          "funcao": "(program)",
+          "msPorSegundo": 95.5
+        },
+        {
+          "funcao": "get clientWidth",
+          "msPorSegundo": 13.4
+        },
+        {
+          "funcao": "texturaDaNevoa partida.js:10522",
+          "msPorSegundo": 7
+        },
+        {
+          "funcao": "setProgram partida.js:8995",
+          "msPorSegundo": 6.9
+        },
+        {
+          "funcao": "WebGLRenderer.renderBufferDirect partida.js:8490",
+          "msPorSegundo": 5.9
+        },
+        {
+          "funcao": "desenhar partida.js:12925",
+          "msPorSegundo": 4.1
+        },
+        {
+          "funcao": "drawImage",
+          "msPorSegundo": 3.7
+        },
+        {
+          "funcao": "quadro partida.js:23507",
+          "msPorSegundo": 3.4
+        },
+        {
+          "funcao": "bufferSubData",
+          "msPorSegundo": 3
+        },
+        {
+          "funcao": "requestAnimationFrame",
+          "msPorSegundo": 3
+        },
+        {
+          "funcao": "setValueT1 partida.js:2711",
+          "msPorSegundo": 3
+        },
+        {
+          "funcao": "multiDrawElementsInstancedWEBGL",
+          "msPorSegundo": 2.9
+        },
+        {
+          "funcao": "desenhar partida.js:21852",
+          "msPorSegundo": 2.4
+        },
+        {
+          "funcao": "desenhar partida.js:22954",
+          "msPorSegundo": 2.3
+        },
+        {
+          "funcao": "bindVertexArray",
+          "msPorSegundo": 2.2
+        },
+        {
+          "funcao": "atualizar partida.js:14407",
+          "msPorSegundo": 2.1
+        },
+        {
+          "funcao": "texSubImage2D",
+          "msPorSegundo": 2
+        },
+        {
+          "funcao": "needsUpdate partida.js:939",
+          "msPorSegundo": 2
+        },
+        {
+          "funcao": "quadro partida.js:24566",
+          "msPorSegundo": 2
+        },
+        {
+          "funcao": "setValueV3f partida.js:2529",
+          "msPorSegundo": 1.7
+        },
+        {
+          "funcao": "refreshUniformsCommon partida.js:7387",
+          "msPorSegundo": 1.7
+        },
+        {
+          "funcao": "borrar partida.js:21826",
+          "msPorSegundo": 1.7
+        },
+        {
+          "funcao": "WebGLRenderer.render partida.js:8686",
+          "msPorSegundo": 1.7
+        }
+      ]
+    },
+    {
+      "placa": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "cena": "obra",
+      "rodada": 3,
+      "forma": "lembrando",
+      "fps": 95.7,
+      "quadroMs": {
+        "p50": 12.1,
+        "p95": 12.2,
+        "p99": 18.1,
+        "pior": 18.2,
+        "amostras": 574
+      },
+      "desenhoMs": {
+        "p50": 1.2,
+        "p95": 1.7,
+        "p99": 1.9,
+        "pior": 2.8,
+        "amostras": 575
+      },
+      "chamadas": 15,
+      "triangulos": 101913,
+      "funcoes": [
+        {
+          "funcao": "(idle)",
+          "msPorSegundo": 680.1
+        },
+        {
+          "funcao": "(program)",
+          "msPorSegundo": 115.8
+        },
+        {
+          "funcao": "get clientWidth",
+          "msPorSegundo": 18
+        },
+        {
+          "funcao": "texturaDaNevoa partida.js:10522",
+          "msPorSegundo": 7.7
+        },
+        {
+          "funcao": "WebGLRenderer.renderBufferDirect partida.js:8490",
+          "msPorSegundo": 6.6
+        },
+        {
+          "funcao": "drawImage",
+          "msPorSegundo": 5.6
+        },
+        {
+          "funcao": "desenhar partida.js:12925",
+          "msPorSegundo": 5.5
+        },
+        {
+          "funcao": "quadro partida.js:23507",
+          "msPorSegundo": 5.3
+        },
+        {
+          "funcao": "multiDrawElementsInstancedWEBGL",
+          "msPorSegundo": 4.6
+        },
+        {
+          "funcao": "setProgram partida.js:8995",
+          "msPorSegundo": 4.4
+        },
+        {
+          "funcao": "projectObject partida.js:8760",
+          "msPorSegundo": 4.1
+        },
+        {
+          "funcao": "bufferSubData",
+          "msPorSegundo": 3.7
+        },
+        {
+          "funcao": "requestAnimationFrame",
+          "msPorSegundo": 3.6
+        },
+        {
+          "funcao": "desenhar partida.js:22954",
+          "msPorSegundo": 3.5
+        },
+        {
+          "funcao": "atualizar partida.js:14407",
+          "msPorSegundo": 3.4
+        },
+        {
+          "funcao": "upload partida.js:2998",
+          "msPorSegundo": 3.3
+        },
+        {
+          "funcao": "updateMatrixWorld manifesto.js:9318",
+          "msPorSegundo": 2.8
+        },
+        {
+          "funcao": "bindVertexArray",
+          "msPorSegundo": 2.6
+        },
+        {
+          "funcao": "arraysEqual partida.js:2492",
+          "msPorSegundo": 2.6
+        },
+        {
+          "funcao": "desenhar partida.js:21852",
+          "msPorSegundo": 2.5
+        },
+        {
+          "funcao": "desenhar partida.js:20692",
+          "msPorSegundo": 2.4
+        },
+        {
+          "funcao": "setValueV1f partida.js:2509",
+          "msPorSegundo": 2.4
+        },
+        {
+          "funcao": "renderObject partida.js:4792",
+          "msPorSegundo": 2
+        },
+        {
+          "funcao": "desenharCaixa partida.js:23481",
+          "msPorSegundo": 2
+        },
+        {
+          "funcao": "borrar partida.js:21826",
+          "msPorSegundo": 1.9
+        }
+      ]
+    },
+    {
+      "placa": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "cena": "vila",
+      "rodada": 1,
+      "forma": "perguntando",
+      "fps": 68.7,
+      "quadroMs": {
+        "p50": 12.2,
+        "p95": 30.3,
+        "p99": 36.4,
+        "pior": 42.4,
+        "amostras": 412
+      },
+      "desenhoMs": {
+        "p50": 12.3,
+        "p95": 25.8,
+        "p99": 31.4,
+        "pior": 32.7,
+        "amostras": 413
+      },
+      "chamadas": 15,
+      "triangulos": 167443,
+      "funcoes": [
+        {
+          "funcao": "getParameter",
+          "msPorSegundo": 663.1
+        },
+        {
+          "funcao": "(idle)",
+          "msPorSegundo": 102.1
+        },
+        {
+          "funcao": "(program)",
+          "msPorSegundo": 69.3
+        },
+        {
+          "funcao": "get clientWidth",
+          "msPorSegundo": 7.2
+        },
+        {
+          "funcao": "texturaDaNevoa partida.js:10522",
+          "msPorSegundo": 7
+        },
+        {
+          "funcao": "reservadoNaOrigem state.js:8244",
+          "msPorSegundo": 5.2
+        },
+        {
+          "funcao": "candidatosDoPlantio state.js:9206",
+          "msPorSegundo": 4.3
+        },
+        {
+          "funcao": "tilesDeColheitaNaCaixa state.js:9044",
+          "msPorSegundo": 4
+        },
+        {
+          "funcao": "tilesDaVila state.js:9176",
+          "msPorSegundo": 3.7
+        },
+        {
+          "funcao": "setProgram partida.js:8995",
+          "msPorSegundo": 3.7
+        },
+        {
+          "funcao": "borrar partida.js:21826",
+          "msPorSegundo": 3.6
+        },
+        {
+          "funcao": "WebGLRenderer.renderBufferDirect partida.js:8490",
+          "msPorSegundo": 3.6
+        },
+        {
+          "funcao": "caixaDeTipo state.js:6130",
+          "msPorSegundo": 3.6
+        },
+        {
+          "funcao": "desenhar partida.js:12925",
+          "msPorSegundo": 3.3
+        },
+        {
+          "funcao": "requestAnimationFrame",
+          "msPorSegundo": 2.8
+        },
+        {
+          "funcao": "tarefasPorNumero sertao.js:13187",
+          "msPorSegundo": 2.7
+        },
+        {
+          "funcao": "texSubImage2D",
+          "msPorSegundo": 2.5
+        },
+        {
+          "funcao": "drawImage",
+          "msPorSegundo": 2.1
+        },
+        {
+          "funcao": "multiDrawElementsInstancedWEBGL",
+          "msPorSegundo": 2
+        },
+        {
+          "funcao": "setValueT1 partida.js:2711",
+          "msPorSegundo": 2
+        },
+        {
+          "funcao": "bufferSubData",
+          "msPorSegundo": 1.7
+        },
+        {
+          "funcao": "origemDaArma sertao.js:13538",
+          "msPorSegundo": 1.7
+        },
+        {
+          "funcao": "desenhar partida.js:22954",
+          "msPorSegundo": 1.6
+        },
+        {
+          "funcao": "desenhar partida.js:21852",
+          "msPorSegundo": 1.6
+        },
+        {
+          "funcao": "updateMatrixWorld manifesto.js:9318",
+          "msPorSegundo": 1.5
+        }
+      ]
+    },
+    {
+      "placa": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "cena": "vila",
+      "rodada": 1,
+      "forma": "lembrando",
+      "fps": 102.9,
+      "quadroMs": {
+        "p50": 12,
+        "p95": 12.2,
+        "p99": 12.4,
+        "pior": 18.3,
+        "amostras": 618
+      },
+      "desenhoMs": {
+        "p50": 0.9,
+        "p95": 1.3,
+        "p99": 1.5,
+        "pior": 1.8,
+        "amostras": 619
+      },
+      "chamadas": 15,
+      "triangulos": 167443,
+      "funcoes": [
+        {
+          "funcao": "(idle)",
+          "msPorSegundo": 701.8
+        },
+        {
+          "funcao": "(program)",
+          "msPorSegundo": 87.1
+        },
+        {
+          "funcao": "get clientWidth",
+          "msPorSegundo": 11
+        },
+        {
+          "funcao": "texturaDaNevoa partida.js:10522",
+          "msPorSegundo": 6.4
+        },
+        {
+          "funcao": "caixaDeTipo state.js:6130",
+          "msPorSegundo": 6.2
+        },
+        {
+          "funcao": "desenhar partida.js:12925",
+          "msPorSegundo": 5.6
+        },
+        {
+          "funcao": "WebGLRenderer.renderBufferDirect partida.js:8490",
+          "msPorSegundo": 5.2
+        },
+        {
+          "funcao": "reservadoNaOrigem state.js:8244",
+          "msPorSegundo": 4
+        },
+        {
+          "funcao": "candidatosDoPlantio state.js:9206",
+          "msPorSegundo": 4
+        },
+        {
+          "funcao": "desenhar partida.js:22954",
+          "msPorSegundo": 4
+        },
+        {
+          "funcao": "quadro partida.js:23507",
+          "msPorSegundo": 4
+        },
+        {
+          "funcao": "drawImage",
+          "msPorSegundo": 3.8
+        },
+        {
+          "funcao": "multiDrawElementsInstancedWEBGL",
+          "msPorSegundo": 3.7
+        },
+        {
+          "funcao": "requestAnimationFrame",
+          "msPorSegundo": 3.6
+        },
+        {
+          "funcao": "desenhar partida.js:21852",
+          "msPorSegundo": 3.5
+        },
+        {
+          "funcao": "enviar partida.js:15678",
+          "msPorSegundo": 3.3
+        },
+        {
+          "funcao": "tilesDaVila state.js:9176",
+          "msPorSegundo": 3
+        },
+        {
+          "funcao": "bufferSubData",
+          "msPorSegundo": 2.8
+        },
+        {
+          "funcao": "borrar partida.js:21826",
+          "msPorSegundo": 2.7
+        },
+        {
+          "funcao": "upload partida.js:2998",
+          "msPorSegundo": 2.7
+        },
+        {
+          "funcao": "projectObject partida.js:8760",
+          "msPorSegundo": 2.4
+        },
+        {
+          "funcao": "setValueV1f partida.js:2509",
+          "msPorSegundo": 2.4
+        },
+        {
+          "funcao": "atualizar partida.js:14407",
+          "msPorSegundo": 2.2
+        },
+        {
+          "funcao": "arraysEqual partida.js:2492",
+          "msPorSegundo": 2.1
+        },
+        {
+          "funcao": "tilesDeColheitaNaCaixa state.js:9044",
+          "msPorSegundo": 2.1
+        }
+      ]
+    },
+    {
+      "placa": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "cena": "vila",
+      "rodada": 2,
+      "forma": "lembrando",
+      "fps": 104.8,
+      "quadroMs": {
+        "p50": 12,
+        "p95": 12.2,
+        "p99": 12.3,
+        "pior": 18.2,
+        "amostras": 629
+      },
+      "desenhoMs": {
+        "p50": 0.9,
+        "p95": 1.2,
+        "p99": 1.5,
+        "pior": 2.1,
+        "amostras": 630
+      },
+      "chamadas": 15,
+      "triangulos": 167443,
+      "funcoes": [
+        {
+          "funcao": "(idle)",
+          "msPorSegundo": 657.4
+        },
+        {
+          "funcao": "(program)",
+          "msPorSegundo": 92.1
+        },
+        {
+          "funcao": "get clientWidth",
+          "msPorSegundo": 14.2
+        },
+        {
+          "funcao": "desenhar partida.js:12925",
+          "msPorSegundo": 7.7
+        },
+        {
+          "funcao": "texturaDaNevoa partida.js:10522",
+          "msPorSegundo": 6.9
+        },
+        {
+          "funcao": "caixaDeTipo state.js:6130",
+          "msPorSegundo": 6.6
+        },
+        {
+          "funcao": "tilesDaVila state.js:9176",
+          "msPorSegundo": 5.7
+        },
+        {
+          "funcao": "reservadoNaOrigem state.js:8244",
+          "msPorSegundo": 4.9
+        },
+        {
+          "funcao": "WebGLRenderer.renderBufferDirect partida.js:8490",
+          "msPorSegundo": 4.8
+        },
+        {
+          "funcao": "drawImage",
+          "msPorSegundo": 4.4
+        },
+        {
+          "funcao": "quadro partida.js:23507",
+          "msPorSegundo": 4.3
+        },
+        {
+          "funcao": "tilesDeColheitaNaCaixa state.js:9044",
+          "msPorSegundo": 4.1
+        },
+        {
+          "funcao": "projectObject partida.js:8760",
+          "msPorSegundo": 4
+        },
+        {
+          "funcao": "bufferSubData",
+          "msPorSegundo": 3.9
+        },
+        {
+          "funcao": "borrar partida.js:21826",
+          "msPorSegundo": 3.9
+        },
+        {
+          "funcao": "desenhar partida.js:21852",
+          "msPorSegundo": 3.8
+        },
+        {
+          "funcao": "candidatosDoPlantio state.js:9206",
+          "msPorSegundo": 3.7
+        },
+        {
+          "funcao": "requestAnimationFrame",
+          "msPorSegundo": 3.4
+        },
+        {
+          "funcao": "texSubImage2D",
+          "msPorSegundo": 3.4
+        },
+        {
+          "funcao": "upload partida.js:2998",
+          "msPorSegundo": 3.3
+        },
+        {
+          "funcao": "multiDrawElementsInstancedWEBGL",
+          "msPorSegundo": 3.1
+        },
+        {
+          "funcao": "enviar partida.js:15678",
+          "msPorSegundo": 3
+        },
+        {
+          "funcao": "desenhar partida.js:22954",
+          "msPorSegundo": 2.8
+        },
+        {
+          "funcao": "updateMatrixWorld manifesto.js:9318",
+          "msPorSegundo": 2.5
+        },
+        {
+          "funcao": "tarefasPorNumero sertao.js:13187",
+          "msPorSegundo": 2.3
+        }
+      ]
+    },
+    {
+      "placa": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "cena": "vila",
+      "rodada": 2,
+      "forma": "perguntando",
+      "fps": 53.1,
+      "quadroMs": {
+        "p50": 18.1,
+        "p95": 36.4,
+        "p99": 48.4,
+        "pior": 54.4,
+        "amostras": 317
+      },
+      "desenhoMs": {
+        "p50": 14.5,
+        "p95": 33.7,
+        "p99": 37.2,
+        "pior": 40.5,
+        "amostras": 318
+      },
+      "chamadas": 15,
+      "triangulos": 167443,
+      "funcoes": [
+        {
+          "funcao": "getParameter",
+          "msPorSegundo": 638.5
+        },
+        {
+          "funcao": "(idle)",
+          "msPorSegundo": 123.2
+        },
+        {
+          "funcao": "(program)",
+          "msPorSegundo": 74.3
+        },
+        {
+          "funcao": "get clientWidth",
+          "msPorSegundo": 6.5
+        },
+        {
+          "funcao": "texturaDaNevoa partida.js:10522",
+          "msPorSegundo": 6.2
+        },
+        {
+          "funcao": "caixaDeTipo state.js:6130",
+          "msPorSegundo": 5.4
+        },
+        {
+          "funcao": "tilesDaVila state.js:9176",
+          "msPorSegundo": 5.2
+        },
+        {
+          "funcao": "candidatosDoPlantio state.js:9206",
+          "msPorSegundo": 4.5
+        },
+        {
+          "funcao": "reservadoNaOrigem state.js:8244",
+          "msPorSegundo": 4.4
+        },
+        {
+          "funcao": "setProgram partida.js:8995",
+          "msPorSegundo": 4.3
+        },
+        {
+          "funcao": "WebGLRenderer.renderBufferDirect partida.js:8490",
+          "msPorSegundo": 3.4
+        },
+        {
+          "funcao": "borrar partida.js:21826",
+          "msPorSegundo": 3.2
+        },
+        {
+          "funcao": "drawImage",
+          "msPorSegundo": 3
+        },
+        {
+          "funcao": "tilesDeColheitaNaCaixa state.js:9044",
+          "msPorSegundo": 2.6
+        },
+        {
+          "funcao": "desenhar partida.js:12925",
+          "msPorSegundo": 2.3
+        },
+        {
+          "funcao": "ehPredioOcupavel state.js:8186",
+          "msPorSegundo": 2
+        },
+        {
+          "funcao": "quadro partida.js:23507",
+          "msPorSegundo": 2
+        },
+        {
+          "funcao": "multiDrawElementsInstancedWEBGL",
+          "msPorSegundo": 1.9
+        },
+        {
+          "funcao": "texSubImage2D",
+          "msPorSegundo": 1.9
+        },
+        {
+          "funcao": "tarefasPorNumero sertao.js:13187",
+          "msPorSegundo": 1.9
+        },
+        {
+          "funcao": "lerRecursos partida.js:23894",
+          "msPorSegundo": 1.7
+        },
+        {
+          "funcao": "algumTileTrabalhavel state.js:9326",
+          "msPorSegundo": 1.7
+        },
+        {
+          "funcao": "setTexture2D partida.js:5768",
+          "msPorSegundo": 1.7
+        },
+        {
+          "funcao": "enviar partida.js:15678",
+          "msPorSegundo": 1.7
+        },
+        {
+          "funcao": "desenhar partida.js:21852",
+          "msPorSegundo": 1.6
+        }
+      ]
+    },
+    {
+      "placa": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "cena": "vila",
+      "rodada": 3,
+      "forma": "perguntando",
+      "fps": 87.8,
+      "quadroMs": {
+        "p50": 12,
+        "p95": 24.2,
+        "p99": 30.3,
+        "pior": 36.4,
+        "amostras": 526
+      },
+      "desenhoMs": {
+        "p50": 9.1,
+        "p95": 19.3,
+        "p99": 21.9,
+        "pior": 37.4,
+        "amostras": 527
+      },
+      "chamadas": 15,
+      "triangulos": 167443,
+      "funcoes": [
+        {
+          "funcao": "getParameter",
+          "msPorSegundo": 591
+        },
+        {
+          "funcao": "(idle)",
+          "msPorSegundo": 102.7
+        },
+        {
+          "funcao": "(program)",
+          "msPorSegundo": 91.4
+        },
+        {
+          "funcao": "get clientWidth",
+          "msPorSegundo": 11.2
+        },
+        {
+          "funcao": "desenhar partida.js:12925",
+          "msPorSegundo": 5.8
+        },
+        {
+          "funcao": "reservadoNaOrigem state.js:8244",
+          "msPorSegundo": 5.5
+        },
+        {
+          "funcao": "texturaDaNevoa partida.js:10522",
+          "msPorSegundo": 5.4
+        },
+        {
+          "funcao": "tilesDaVila state.js:9176",
+          "msPorSegundo": 4.9
+        },
+        {
+          "funcao": "WebGLRenderer.renderBufferDirect partida.js:8490",
+          "msPorSegundo": 4.7
+        },
+        {
+          "funcao": "caixaDeTipo state.js:6130",
+          "msPorSegundo": 4.3
+        },
+        {
+          "funcao": "multiDrawElementsInstancedWEBGL",
+          "msPorSegundo": 4.1
+        },
+        {
+          "funcao": "tilesDeColheitaNaCaixa state.js:9044",
+          "msPorSegundo": 3.6
+        },
+        {
+          "funcao": "drawImage",
+          "msPorSegundo": 3.6
+        },
+        {
+          "funcao": "setProgram partida.js:8995",
+          "msPorSegundo": 3.3
+        },
+        {
+          "funcao": "borrar partida.js:21826",
+          "msPorSegundo": 3
+        },
+        {
+          "funcao": "candidatosDoPlantio state.js:9206",
+          "msPorSegundo": 2.9
+        },
+        {
+          "funcao": "texSubImage2D",
+          "msPorSegundo": 2.7
+        },
+        {
+          "funcao": "bufferSubData",
+          "msPorSegundo": 2.5
+        },
+        {
+          "funcao": "desenhar partida.js:21852",
+          "msPorSegundo": 2.5
+        },
+        {
+          "funcao": "quadro partida.js:23507",
+          "msPorSegundo": 2.5
+        },
+        {
+          "funcao": "tileAndavel state.js:6789",
+          "msPorSegundo": 2.4
+        },
+        {
+          "funcao": "desenhar partida.js:22954",
+          "msPorSegundo": 2.4
+        },
+        {
+          "funcao": "desenhar partida.js:17265",
+          "msPorSegundo": 2.3
+        },
+        {
+          "funcao": "upload partida.js:2998",
+          "msPorSegundo": 2.2
+        },
+        {
+          "funcao": "projectObject partida.js:8760",
+          "msPorSegundo": 2.1
+        }
+      ]
+    },
+    {
+      "placa": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "cena": "vila",
+      "rodada": 3,
+      "forma": "lembrando",
+      "fps": 94.8,
+      "quadroMs": {
+        "p50": 12.1,
+        "p95": 12.2,
+        "p99": 12.3,
+        "pior": 12.4,
+        "amostras": 569
+      },
+      "desenhoMs": {
+        "p50": 1,
+        "p95": 1.3,
+        "p99": 1.6,
+        "pior": 1.8,
+        "amostras": 570
+      },
+      "chamadas": 15,
+      "triangulos": 167443,
+      "funcoes": [
+        {
+          "funcao": "(idle)",
+          "msPorSegundo": 685
+        },
+        {
+          "funcao": "(program)",
+          "msPorSegundo": 88.8
+        },
+        {
+          "funcao": "get clientWidth",
+          "msPorSegundo": 12.8
+        },
+        {
+          "funcao": "texturaDaNevoa partida.js:10522",
+          "msPorSegundo": 6.9
+        },
+        {
+          "funcao": "WebGLRenderer.renderBufferDirect partida.js:8490",
+          "msPorSegundo": 5.5
+        },
+        {
+          "funcao": "desenhar partida.js:12925",
+          "msPorSegundo": 5.3
+        },
+        {
+          "funcao": "candidatosDoPlantio state.js:9206",
+          "msPorSegundo": 5.3
+        },
+        {
+          "funcao": "reservadoNaOrigem state.js:8244",
+          "msPorSegundo": 5.2
+        },
+        {
+          "funcao": "caixaDeTipo state.js:6130",
+          "msPorSegundo": 4.8
+        },
+        {
+          "funcao": "quadro partida.js:23507",
+          "msPorSegundo": 4.7
+        },
+        {
+          "funcao": "desenhar partida.js:21852",
+          "msPorSegundo": 4.4
+        },
+        {
+          "funcao": "drawImage",
+          "msPorSegundo": 3.8
+        },
+        {
+          "funcao": "setProgram partida.js:8995",
+          "msPorSegundo": 3.7
+        },
+        {
+          "funcao": "enviar partida.js:15678",
+          "msPorSegundo": 3.6
+        },
+        {
+          "funcao": "bufferSubData",
+          "msPorSegundo": 3.4
+        },
+        {
+          "funcao": "tilesDaVila state.js:9176",
+          "msPorSegundo": 3.4
+        },
+        {
+          "funcao": "multiDrawElementsInstancedWEBGL",
+          "msPorSegundo": 3.4
+        },
+        {
+          "funcao": "projectObject partida.js:8760",
+          "msPorSegundo": 3.1
+        },
+        {
+          "funcao": "requestAnimationFrame",
+          "msPorSegundo": 3
+        },
+        {
+          "funcao": "borrar partida.js:21826",
+          "msPorSegundo": 3
+        },
+        {
+          "funcao": "arraysEqual partida.js:2492",
+          "msPorSegundo": 2.7
+        },
+        {
+          "funcao": "desenhar partida.js:22954",
+          "msPorSegundo": 2.5
+        },
+        {
+          "funcao": "tilesDeColheitaNaCaixa state.js:9044",
+          "msPorSegundo": 2.5
+        },
+        {
+          "funcao": "desenhar partida.js:20692",
+          "msPorSegundo": 2.3
+        },
+        {
+          "funcao": "upload partida.js:2998",
+          "msPorSegundo": 2.1
+        }
+      ]
+    },
+    {
+      "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "cena": "obra",
+      "rodada": 1,
+      "forma": "perguntando",
+      "fps": 60,
+      "quadroMs": {
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "pior": 16.8,
+        "amostras": 360
+      },
+      "desenhoMs": {
+        "p50": 1.5,
+        "p95": 2.8,
+        "p99": 3.6,
+        "pior": 10.3,
+        "amostras": 361
+      },
+      "chamadas": 16,
+      "triangulos": 104945,
+      "funcoes": [
+        {
+          "funcao": "(idle)",
+          "msPorSegundo": 793.3
+        },
+        {
+          "funcao": "(program)",
+          "msPorSegundo": 68.5
+        },
+        {
+          "funcao": "getParameter",
+          "msPorSegundo": 33.7
+        },
+        {
+          "funcao": "get clientWidth",
+          "msPorSegundo": 7.4
+        },
+        {
+          "funcao": "texturaDaNevoa partida.js:10522",
+          "msPorSegundo": 5
+        },
+        {
+          "funcao": "setProgram partida.js:8995",
+          "msPorSegundo": 4.2
+        },
+        {
+          "funcao": "WebGLRenderer.renderBufferDirect partida.js:8490",
+          "msPorSegundo": 3.8
+        },
+        {
+          "funcao": "bufferSubData",
+          "msPorSegundo": 2.9
+        },
+        {
+          "funcao": "desenhar partida.js:12925",
+          "msPorSegundo": 2.7
+        },
+        {
+          "funcao": "multiDrawElementsInstancedWEBGL",
+          "msPorSegundo": 2.6
+        },
+        {
+          "funcao": "drawImage",
+          "msPorSegundo": 2.1
+        },
+        {
+          "funcao": "(garbage collector)",
+          "msPorSegundo": 1.9
+        },
+        {
+          "funcao": "projectObject partida.js:8760",
+          "msPorSegundo": 1.8
+        },
+        {
+          "funcao": "texSubImage2D",
+          "msPorSegundo": 1.8
+        },
+        {
+          "funcao": "borrar partida.js:21826",
+          "msPorSegundo": 1.5
+        },
+        {
+          "funcao": "needsUpdate partida.js:939",
+          "msPorSegundo": 1.4
+        },
+        {
+          "funcao": "quadro partida.js:23507",
+          "msPorSegundo": 1.3
+        },
+        {
+          "funcao": "update partida.js:2152",
+          "msPorSegundo": 1.3
+        },
+        {
+          "funcao": "clearRect",
+          "msPorSegundo": 1.3
+        },
+        {
+          "funcao": "requestAnimationFrame",
+          "msPorSegundo": 1.2
+        },
+        {
+          "funcao": "bindBuffer",
+          "msPorSegundo": 1.1
+        },
+        {
+          "funcao": "update partida.js:2383",
+          "msPorSegundo": 1.1
+        },
+        {
+          "funcao": "atualizar partida.js:14407",
+          "msPorSegundo": 1.1
+        },
+        {
+          "funcao": "bindTexture",
+          "msPorSegundo": 1.1
+        },
+        {
+          "funcao": "setup partida.js:874",
+          "msPorSegundo": 1.1
+        }
+      ]
+    },
+    {
+      "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "cena": "obra",
+      "rodada": 1,
+      "forma": "lembrando",
+      "fps": 60,
+      "quadroMs": {
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "pior": 16.8,
+        "amostras": 360
+      },
+      "desenhoMs": {
+        "p50": 0.9,
+        "p95": 1.4,
+        "p99": 2.4,
+        "pior": 3.6,
+        "amostras": 361
+      },
+      "chamadas": 16,
+      "triangulos": 104945,
+      "funcoes": [
+        {
+          "funcao": "(idle)",
+          "msPorSegundo": 856.2
+        },
+        {
+          "funcao": "(program)",
+          "msPorSegundo": 55.4
+        },
+        {
+          "funcao": "get clientWidth",
+          "msPorSegundo": 10.5
+        },
+        {
+          "funcao": "texturaDaNevoa partida.js:10522",
+          "msPorSegundo": 5.2
+        },
+        {
+          "funcao": "drawImage",
+          "msPorSegundo": 3
+        },
+        {
+          "funcao": "desenhar partida.js:12925",
+          "msPorSegundo": 2.8
+        },
+        {
+          "funcao": "multiDrawElementsInstancedWEBGL",
+          "msPorSegundo": 2.5
+        },
+        {
+          "funcao": "bufferSubData",
+          "msPorSegundo": 2.5
+        },
+        {
+          "funcao": "setProgram partida.js:8995",
+          "msPorSegundo": 2.2
+        },
+        {
+          "funcao": "WebGLRenderer.renderBufferDirect partida.js:8490",
+          "msPorSegundo": 2
+        },
+        {
+          "funcao": "borrar partida.js:21826",
+          "msPorSegundo": 2
+        },
+        {
+          "funcao": "requestAnimationFrame",
+          "msPorSegundo": 1.8
+        },
+        {
+          "funcao": "texSubImage2D",
+          "msPorSegundo": 1.7
+        },
+        {
+          "funcao": "caixaDeTipo state.js:6130",
+          "msPorSegundo": 1.4
+        },
+        {
+          "funcao": "projectObject partida.js:8760",
+          "msPorSegundo": 1.4
+        },
+        {
+          "funcao": "bindBuffer",
+          "msPorSegundo": 1.1
+        },
+        {
+          "funcao": "setup partida.js:874",
+          "msPorSegundo": 1
+        },
+        {
+          "funcao": "clearRect",
+          "msPorSegundo": 0.9
+        },
+        {
+          "funcao": "quadro partida.js:23507",
+          "msPorSegundo": 0.9
+        },
+        {
+          "funcao": "bindVertexArray",
+          "msPorSegundo": 0.9
+        },
+        {
+          "funcao": "update partida.js:2152",
+          "msPorSegundo": 0.9
+        },
+        {
+          "funcao": "refreshUniformsCommon partida.js:7387",
+          "msPorSegundo": 0.8
+        },
+        {
+          "funcao": "arraysEqual partida.js:2492",
+          "msPorSegundo": 0.7
+        },
+        {
+          "funcao": "bindFramebuffer",
+          "msPorSegundo": 0.7
+        },
+        {
+          "funcao": "bindTexture partida.js:5313",
+          "msPorSegundo": 0.7
+        }
+      ]
+    },
+    {
+      "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "cena": "obra",
+      "rodada": 2,
+      "forma": "lembrando",
+      "fps": 60,
+      "quadroMs": {
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "pior": 16.8,
+        "amostras": 360
+      },
+      "desenhoMs": {
+        "p50": 1,
+        "p95": 1.8,
+        "p99": 2.6,
+        "pior": 9.8,
+        "amostras": 361
+      },
+      "chamadas": 16,
+      "triangulos": 104945,
+      "funcoes": [
+        {
+          "funcao": "(idle)",
+          "msPorSegundo": 840.4
+        },
+        {
+          "funcao": "(program)",
+          "msPorSegundo": 62.9
+        },
+        {
+          "funcao": "get clientWidth",
+          "msPorSegundo": 9.2
+        },
+        {
+          "funcao": "texturaDaNevoa partida.js:10522",
+          "msPorSegundo": 5.8
+        },
+        {
+          "funcao": "bufferSubData",
+          "msPorSegundo": 3.6
+        },
+        {
+          "funcao": "desenhar partida.js:12925",
+          "msPorSegundo": 3.4
+        },
+        {
+          "funcao": "drawImage",
+          "msPorSegundo": 2.4
+        },
+        {
+          "funcao": "setProgram partida.js:8995",
+          "msPorSegundo": 2.1
+        },
+        {
+          "funcao": "requestAnimationFrame",
+          "msPorSegundo": 2
+        },
+        {
+          "funcao": "multiDrawElementsInstancedWEBGL",
+          "msPorSegundo": 1.9
+        },
+        {
+          "funcao": "projectObject partida.js:8760",
+          "msPorSegundo": 1.8
+        },
+        {
+          "funcao": "update partida.js:2152",
+          "msPorSegundo": 1.7
+        },
+        {
+          "funcao": "borrar partida.js:21826",
+          "msPorSegundo": 1.7
+        },
+        {
+          "funcao": "WebGLRenderer.renderBufferDirect partida.js:8490",
+          "msPorSegundo": 1.6
+        },
+        {
+          "funcao": "quadro partida.js:23507",
+          "msPorSegundo": 1.5
+        },
+        {
+          "funcao": "lerRecursos partida.js:23894",
+          "msPorSegundo": 1.2
+        },
+        {
+          "funcao": "(sem nome) partida.js:12050",
+          "msPorSegundo": 1.2
+        },
+        {
+          "funcao": "clearRect",
+          "msPorSegundo": 1.1
+        },
+        {
+          "funcao": "bindBuffer",
+          "msPorSegundo": 1.1
+        },
+        {
+          "funcao": "setup partida.js:874",
+          "msPorSegundo": 1.1
+        },
+        {
+          "funcao": "copy manifesto.js:4877",
+          "msPorSegundo": 0.9
+        },
+        {
+          "funcao": "sincronizar partida.js:22730",
+          "msPorSegundo": 0.9
+        },
+        {
+          "funcao": "atualizar partida.js:14407",
+          "msPorSegundo": 0.8
+        },
+        {
+          "funcao": "bindTexture",
+          "msPorSegundo": 0.8
+        },
+        {
+          "funcao": "updateMatrixWorld manifesto.js:9318",
+          "msPorSegundo": 0.8
+        }
+      ]
+    },
+    {
+      "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "cena": "obra",
+      "rodada": 2,
+      "forma": "perguntando",
+      "fps": 60,
+      "quadroMs": {
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "pior": 16.8,
+        "amostras": 360
+      },
+      "desenhoMs": {
+        "p50": 1.3,
+        "p95": 2.5,
+        "p99": 2.9,
+        "pior": 3.2,
+        "amostras": 361
+      },
+      "chamadas": 16,
+      "triangulos": 104945,
+      "funcoes": [
+        {
+          "funcao": "(idle)",
+          "msPorSegundo": 814.5
+        },
+        {
+          "funcao": "(program)",
+          "msPorSegundo": 62.1
+        },
+        {
+          "funcao": "getParameter",
+          "msPorSegundo": 23.3
+        },
+        {
+          "funcao": "texturaDaNevoa partida.js:10522",
+          "msPorSegundo": 5.6
+        },
+        {
+          "funcao": "get clientWidth",
+          "msPorSegundo": 5.3
+        },
+        {
+          "funcao": "bufferSubData",
+          "msPorSegundo": 3.2
+        },
+        {
+          "funcao": "setProgram partida.js:8995",
+          "msPorSegundo": 3.2
+        },
+        {
+          "funcao": "desenhar partida.js:12925",
+          "msPorSegundo": 3.2
+        },
+        {
+          "funcao": "WebGLRenderer.renderBufferDirect partida.js:8490",
+          "msPorSegundo": 2.6
+        },
+        {
+          "funcao": "multiDrawElementsInstancedWEBGL",
+          "msPorSegundo": 2.4
+        },
+        {
+          "funcao": "drawImage",
+          "msPorSegundo": 2.4
+        },
+        {
+          "funcao": "update partida.js:2152",
+          "msPorSegundo": 2.1
+        },
+        {
+          "funcao": "bindTexture",
+          "msPorSegundo": 1.7
+        },
+        {
+          "funcao": "borrar partida.js:21826",
+          "msPorSegundo": 1.4
+        },
+        {
+          "funcao": "disable partida.js:5096",
+          "msPorSegundo": 1.4
+        },
+        {
+          "funcao": "requestAnimationFrame",
+          "msPorSegundo": 1.3
+        },
+        {
+          "funcao": "needsUpdate partida.js:939",
+          "msPorSegundo": 1.2
+        },
+        {
+          "funcao": "lerRecursos partida.js:23894",
+          "msPorSegundo": 1.2
+        },
+        {
+          "funcao": "setTexture2D partida.js:5768",
+          "msPorSegundo": 1.2
+        },
+        {
+          "funcao": "projectObject partida.js:8760",
+          "msPorSegundo": 1.1
+        },
+        {
+          "funcao": "texSubImage2D",
+          "msPorSegundo": 1.1
+        },
+        {
+          "funcao": "useProgram",
+          "msPorSegundo": 1.1
+        },
+        {
+          "funcao": "update partida.js:108",
+          "msPorSegundo": 1
+        },
+        {
+          "funcao": "bindFramebuffer",
+          "msPorSegundo": 1
+        },
+        {
+          "funcao": "atualizar partida.js:14407",
+          "msPorSegundo": 1
+        }
+      ]
+    },
+    {
+      "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "cena": "obra",
+      "rodada": 3,
+      "forma": "perguntando",
+      "fps": 60,
+      "quadroMs": {
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "pior": 16.8,
+        "amostras": 360
+      },
+      "desenhoMs": {
+        "p50": 1.4,
+        "p95": 5.1,
+        "p99": 10.9,
+        "pior": 11.6,
+        "amostras": 361
+      },
+      "chamadas": 16,
+      "triangulos": 104945,
+      "funcoes": [
+        {
+          "funcao": "(idle)",
+          "msPorSegundo": 819.6
+        },
+        {
+          "funcao": "(program)",
+          "msPorSegundo": 61.1
+        },
+        {
+          "funcao": "getParameter",
+          "msPorSegundo": 28.3
+        },
+        {
+          "funcao": "get clientWidth",
+          "msPorSegundo": 5.8
+        },
+        {
+          "funcao": "setProgram partida.js:8995",
+          "msPorSegundo": 5.7
+        },
+        {
+          "funcao": "texturaDaNevoa partida.js:10522",
+          "msPorSegundo": 5.1
+        },
+        {
+          "funcao": "WebGLRenderer.renderBufferDirect partida.js:8490",
+          "msPorSegundo": 3.2
+        },
+        {
+          "funcao": "multiDrawElementsInstancedWEBGL",
+          "msPorSegundo": 3.1
+        },
+        {
+          "funcao": "desenhar partida.js:12925",
+          "msPorSegundo": 1.8
+        },
+        {
+          "funcao": "drawImage",
+          "msPorSegundo": 1.8
+        },
+        {
+          "funcao": "bufferSubData",
+          "msPorSegundo": 1.5
+        },
+        {
+          "funcao": "borrar partida.js:21826",
+          "msPorSegundo": 1.5
+        },
+        {
+          "funcao": "atualizar partida.js:14407",
+          "msPorSegundo": 1.5
+        },
+        {
+          "funcao": "texSubImage2D",
+          "msPorSegundo": 1.3
+        },
+        {
+          "funcao": "quadro partida.js:24566",
+          "msPorSegundo": 1.2
+        },
+        {
+          "funcao": "projectObject partida.js:8760",
+          "msPorSegundo": 1.1
+        },
+        {
+          "funcao": "update partida.js:2152",
+          "msPorSegundo": 1.1
+        },
+        {
+          "funcao": "lerRecursos partida.js:23894",
+          "msPorSegundo": 1.1
+        },
+        {
+          "funcao": "setValueV1f partida.js:2509",
+          "msPorSegundo": 1.1
+        },
+        {
+          "funcao": "bindVertexArray",
+          "msPorSegundo": 1.1
+        },
+        {
+          "funcao": "setTexture2D partida.js:5768",
+          "msPorSegundo": 1
+        },
+        {
+          "funcao": "getTextureCacheKey partida.js:5750",
+          "msPorSegundo": 0.9
+        },
+        {
+          "funcao": "needsUpdate partida.js:939",
+          "msPorSegundo": 0.9
+        },
+        {
+          "funcao": "bindFramebuffer",
+          "msPorSegundo": 0.9
+        },
+        {
+          "funcao": "bindTexture partida.js:5313",
+          "msPorSegundo": 0.9
+        }
+      ]
+    },
+    {
+      "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "cena": "obra",
+      "rodada": 3,
+      "forma": "lembrando",
+      "fps": 60,
+      "quadroMs": {
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "pior": 16.8,
+        "amostras": 360
+      },
+      "desenhoMs": {
+        "p50": 0.8,
+        "p95": 1.2,
+        "p99": 1.4,
+        "pior": 2.2,
+        "amostras": 361
+      },
+      "chamadas": 16,
+      "triangulos": 104945,
+      "funcoes": [
+        {
+          "funcao": "(idle)",
+          "msPorSegundo": 860.8
+        },
+        {
+          "funcao": "(program)",
+          "msPorSegundo": 55.6
+        },
+        {
+          "funcao": "get clientWidth",
+          "msPorSegundo": 7.2
+        },
+        {
+          "funcao": "texturaDaNevoa partida.js:10522",
+          "msPorSegundo": 5.5
+        },
+        {
+          "funcao": "desenhar partida.js:12925",
+          "msPorSegundo": 3.6
+        },
+        {
+          "funcao": "drawImage",
+          "msPorSegundo": 3.1
+        },
+        {
+          "funcao": "setProgram partida.js:8995",
+          "msPorSegundo": 2.3
+        },
+        {
+          "funcao": "WebGLRenderer.renderBufferDirect partida.js:8490",
+          "msPorSegundo": 2.2
+        },
+        {
+          "funcao": "multiDrawElementsInstancedWEBGL",
+          "msPorSegundo": 2.1
+        },
+        {
+          "funcao": "bufferSubData",
+          "msPorSegundo": 1.9
+        },
+        {
+          "funcao": "borrar partida.js:21826",
+          "msPorSegundo": 1.6
+        },
+        {
+          "funcao": "texSubImage2D",
+          "msPorSegundo": 1.5
+        },
+        {
+          "funcao": "update partida.js:2383",
+          "msPorSegundo": 1.5
+        },
+        {
+          "funcao": "requestAnimationFrame",
+          "msPorSegundo": 1.4
+        },
+        {
+          "funcao": "bindBuffer",
+          "msPorSegundo": 1.2
+        },
+        {
+          "funcao": "quadro partida.js:23507",
+          "msPorSegundo": 1.1
+        },
+        {
+          "funcao": "caixaDeTipo state.js:6130",
+          "msPorSegundo": 1.1
+        },
+        {
+          "funcao": "projectObject partida.js:8760",
+          "msPorSegundo": 1.1
+        },
+        {
+          "funcao": "atualizar partida.js:14407",
+          "msPorSegundo": 1
+        },
+        {
+          "funcao": "bindTexture",
+          "msPorSegundo": 0.9
+        },
+        {
+          "funcao": "setTexture2D partida.js:5768",
+          "msPorSegundo": 0.9
+        },
+        {
+          "funcao": "setup partida.js:874",
+          "msPorSegundo": 0.8
+        },
+        {
+          "funcao": "bindVertexArray",
+          "msPorSegundo": 0.8
+        },
+        {
+          "funcao": "arraysEqual partida.js:2492",
+          "msPorSegundo": 0.7
+        },
+        {
+          "funcao": "clearRect",
+          "msPorSegundo": 0.7
+        }
+      ]
+    },
+    {
+      "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "cena": "vila",
+      "rodada": 1,
+      "forma": "perguntando",
+      "fps": 60,
+      "quadroMs": {
+        "p50": 16.7,
+        "p95": 16.8,
+        "p99": 16.8,
+        "pior": 16.8,
+        "amostras": 360
+      },
+      "desenhoMs": {
+        "p50": 1.3,
+        "p95": 2.4,
+        "p99": 2.9,
+        "pior": 4.8,
+        "amostras": 361
+      },
+      "chamadas": 16,
+      "triangulos": 181347,
+      "funcoes": [
+        {
+          "funcao": "(idle)",
+          "msPorSegundo": 762.9
+        },
+        {
+          "funcao": "(program)",
+          "msPorSegundo": 58.6
+        },
+        {
+          "funcao": "getParameter",
+          "msPorSegundo": 27.5
+        },
+        {
+          "funcao": "texturaDaNevoa partida.js:10522",
+          "msPorSegundo": 6.1
+        },
+        {
+          "funcao": "get clientWidth",
+          "msPorSegundo": 4.9
+        },
+        {
+          "funcao": "reservadoNaOrigem state.js:8244",
+          "msPorSegundo": 4.9
+        },
+        {
+          "funcao": "tilesDaVila state.js:9176",
+          "msPorSegundo": 4.4
+        },
+        {
+          "funcao": "desenhar partida.js:12925",
+          "msPorSegundo": 4.3
+        },
+        {
+          "funcao": "candidatosDoPlantio state.js:9206",
+          "msPorSegundo": 4.3
+        },
+        {
+          "funcao": "caixaDeTipo state.js:6130",
+          "msPorSegundo": 4
+        },
+        {
+          "funcao": "setProgram partida.js:8995",
+          "msPorSegundo": 3.6
+        },
+        {
+          "funcao": "WebGLRenderer.renderBufferDirect partida.js:8490",
+          "msPorSegundo": 3
+        },
+        {
+          "funcao": "tarefasPorNumero sertao.js:13187",
+          "msPorSegundo": 2.7
+        },
+        {
+          "funcao": "borrar partida.js:21826",
+          "msPorSegundo": 2.7
+        },
+        {
+          "funcao": "multiDrawElementsInstancedWEBGL",
+          "msPorSegundo": 2.7
+        },
+        {
+          "funcao": "drawImage",
+          "msPorSegundo": 2.6
+        },
+        {
+          "funcao": "texSubImage2D",
+          "msPorSegundo": 2.2
+        },
+        {
+          "funcao": "projectObject partida.js:8760",
+          "msPorSegundo": 2.2
+        },
+        {
+          "funcao": "bufferSubData",
+          "msPorSegundo": 2
+        },
+        {
+          "funcao": "update partida.js:2152",
+          "msPorSegundo": 2
+        },
+        {
+          "funcao": "requestAnimationFrame",
+          "msPorSegundo": 1.9
+        },
+        {
+          "funcao": "tilesDeColheitaNaCaixa state.js:9044",
+          "msPorSegundo": 1.8
+        },
+        {
+          "funcao": "lerRecursos partida.js:23894",
+          "msPorSegundo": 1.7
+        },
+        {
+          "funcao": "update partida.js:2383",
+          "msPorSegundo": 1.6
+        },
+        {
+          "funcao": "update partida.js:108",
+          "msPorSegundo": 1.6
+        }
+      ]
+    },
+    {
+      "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "cena": "vila",
+      "rodada": 1,
+      "forma": "lembrando",
+      "fps": 60,
+      "quadroMs": {
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "pior": 16.8,
+        "amostras": 360
+      },
+      "desenhoMs": {
+        "p50": 1,
+        "p95": 1.4,
+        "p99": 1.9,
+        "pior": 2.2,
+        "amostras": 361
+      },
+      "chamadas": 16,
+      "triangulos": 181347,
+      "funcoes": [
+        {
+          "funcao": "(idle)",
+          "msPorSegundo": 647.6
+        },
+        {
+          "funcao": "(program)",
+          "msPorSegundo": 91.6
+        },
+        {
+          "funcao": "reservadoNaOrigem state.js:8244",
+          "msPorSegundo": 12.8
+        },
+        {
+          "funcao": "texturaDaNevoa partida.js:10522",
+          "msPorSegundo": 10.3
+        },
+        {
+          "funcao": "get clientWidth",
+          "msPorSegundo": 8.5
+        },
+        {
+          "funcao": "tilesDaVila state.js:9176",
+          "msPorSegundo": 8.2
+        },
+        {
+          "funcao": "armazensPorDistancia sertao.js:13494",
+          "msPorSegundo": 7.4
+        },
+        {
+          "funcao": "candidatosDoPlantio state.js:9206",
+          "msPorSegundo": 5.9
+        },
+        {
+          "funcao": "setProgram partida.js:8995",
+          "msPorSegundo": 5.5
+        },
+        {
+          "funcao": "borrar partida.js:21826",
+          "msPorSegundo": 5.2
+        },
+        {
+          "funcao": "drawImage",
+          "msPorSegundo": 5.2
+        },
+        {
+          "funcao": "caixaDeTipo state.js:6130",
+          "msPorSegundo": 4.7
+        },
+        {
+          "funcao": "tilesDeColheitaNaCaixa state.js:9044",
+          "msPorSegundo": 4.2
+        },
+        {
+          "funcao": "WebGLRenderer.renderBufferDirect partida.js:8490",
+          "msPorSegundo": 4.2
+        },
+        {
+          "funcao": "requestAnimationFrame",
+          "msPorSegundo": 3.7
+        },
+        {
+          "funcao": "desenhar partida.js:12925",
+          "msPorSegundo": 3.7
+        },
+        {
+          "funcao": "tarefasPorNumero sertao.js:13187",
+          "msPorSegundo": 3.2
+        },
+        {
+          "funcao": "bufferSubData",
+          "msPorSegundo": 2.9
+        },
+        {
+          "funcao": "quadro partida.js:23507",
+          "msPorSegundo": 2.8
+        },
+        {
+          "funcao": "passoColhendo sertao.js:14878",
+          "msPorSegundo": 2.8
+        },
+        {
+          "funcao": "ehTarefaDeTransporte state.js:9680",
+          "msPorSegundo": 2.7
+        },
+        {
+          "funcao": "tileAndavel state.js:6789",
+          "msPorSegundo": 2.5
+        },
+        {
+          "funcao": "setValueV1f partida.js:2509",
+          "msPorSegundo": 2.4
+        },
+        {
+          "funcao": "origemDaArma sertao.js:13538",
+          "msPorSegundo": 2.4
+        },
+        {
+          "funcao": "(garbage collector)",
+          "msPorSegundo": 2.2
+        }
+      ]
+    },
+    {
+      "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "cena": "vila",
+      "rodada": 2,
+      "forma": "lembrando",
+      "fps": 59.7,
+      "quadroMs": {
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "pior": 33.4,
+        "amostras": 358
+      },
+      "desenhoMs": {
+        "p50": 1.1,
+        "p95": 2.5,
+        "p99": 4.4,
+        "pior": 6.6,
+        "amostras": 359
+      },
+      "chamadas": 16,
+      "triangulos": 181347,
+      "funcoes": [
+        {
+          "funcao": "(idle)",
+          "msPorSegundo": 739.5
+        },
+        {
+          "funcao": "(program)",
+          "msPorSegundo": 87.2
+        },
+        {
+          "funcao": "get clientWidth",
+          "msPorSegundo": 7.7
+        },
+        {
+          "funcao": "reservadoNaOrigem state.js:8244",
+          "msPorSegundo": 6
+        },
+        {
+          "funcao": "texturaDaNevoa partida.js:10522",
+          "msPorSegundo": 5.7
+        },
+        {
+          "funcao": "tilesDaVila state.js:9176",
+          "msPorSegundo": 5.2
+        },
+        {
+          "funcao": "candidatosDoPlantio state.js:9206",
+          "msPorSegundo": 4.8
+        },
+        {
+          "funcao": "desenhar partida.js:12925",
+          "msPorSegundo": 4.3
+        },
+        {
+          "funcao": "borrar partida.js:21826",
+          "msPorSegundo": 4
+        },
+        {
+          "funcao": "lerRecursos partida.js:23894",
+          "msPorSegundo": 3.9
+        },
+        {
+          "funcao": "tilesDeColheitaNaCaixa state.js:9044",
+          "msPorSegundo": 3.2
+        },
+        {
+          "funcao": "bufferSubData",
+          "msPorSegundo": 3.1
+        },
+        {
+          "funcao": "setProgram partida.js:8995",
+          "msPorSegundo": 3.1
+        },
+        {
+          "funcao": "requestAnimationFrame",
+          "msPorSegundo": 2.6
+        },
+        {
+          "funcao": "drawImage",
+          "msPorSegundo": 2.5
+        },
+        {
+          "funcao": "projectObject partida.js:8760",
+          "msPorSegundo": 2.4
+        },
+        {
+          "funcao": "tarefasPorNumero sertao.js:13187",
+          "msPorSegundo": 2.4
+        },
+        {
+          "funcao": "multiDrawElementsInstancedWEBGL",
+          "msPorSegundo": 2.4
+        },
+        {
+          "funcao": "origemDaArma sertao.js:13538",
+          "msPorSegundo": 2.2
+        },
+        {
+          "funcao": "quadro partida.js:23507",
+          "msPorSegundo": 2.1
+        },
+        {
+          "funcao": "(sem nome) sertao.js:13665",
+          "msPorSegundo": 2
+        },
+        {
+          "funcao": "caixaDeTipo state.js:6130",
+          "msPorSegundo": 2
+        },
+        {
+          "funcao": "bindVertexArray",
+          "msPorSegundo": 1.8
+        },
+        {
+          "funcao": "initTexture partida.js:5851",
+          "msPorSegundo": 1.7
+        },
+        {
+          "funcao": "tileAndavel state.js:6789",
+          "msPorSegundo": 1.7
+        }
+      ]
+    },
+    {
+      "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "cena": "vila",
+      "rodada": 2,
+      "forma": "perguntando",
+      "fps": 60,
+      "quadroMs": {
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "pior": 16.8,
+        "amostras": 360
+      },
+      "desenhoMs": {
+        "p50": 1.6,
+        "p95": 3.5,
+        "p99": 5.8,
+        "pior": 9.6,
+        "amostras": 361
+      },
+      "chamadas": 16,
+      "triangulos": 181347,
+      "funcoes": [
+        {
+          "funcao": "(idle)",
+          "msPorSegundo": 732.9
+        },
+        {
+          "funcao": "(program)",
+          "msPorSegundo": 64.3
+        },
+        {
+          "funcao": "getParameter",
+          "msPorSegundo": 39.3
+        },
+        {
+          "funcao": "get clientWidth",
+          "msPorSegundo": 6.6
+        },
+        {
+          "funcao": "texturaDaNevoa partida.js:10522",
+          "msPorSegundo": 6
+        },
+        {
+          "funcao": "tilesDaVila state.js:9176",
+          "msPorSegundo": 4.8
+        },
+        {
+          "funcao": "tilesDeColheitaNaCaixa state.js:9044",
+          "msPorSegundo": 4.7
+        },
+        {
+          "funcao": "reservadoNaOrigem state.js:8244",
+          "msPorSegundo": 4.6
+        },
+        {
+          "funcao": "desenhar partida.js:12925",
+          "msPorSegundo": 4.3
+        },
+        {
+          "funcao": "candidatosDoPlantio state.js:9206",
+          "msPorSegundo": 3.8
+        },
+        {
+          "funcao": "setProgram partida.js:8995",
+          "msPorSegundo": 3.6
+        },
+        {
+          "funcao": "bufferSubData",
+          "msPorSegundo": 3.4
+        },
+        {
+          "funcao": "WebGLRenderer.renderBufferDirect partida.js:8490",
+          "msPorSegundo": 3.3
+        },
+        {
+          "funcao": "borrar partida.js:21826",
+          "msPorSegundo": 3
+        },
+        {
+          "funcao": "caixaDeTipo state.js:6130",
+          "msPorSegundo": 3
+        },
+        {
+          "funcao": "drawImage",
+          "msPorSegundo": 2.9
+        },
+        {
+          "funcao": "requestAnimationFrame",
+          "msPorSegundo": 2.3
+        },
+        {
+          "funcao": "tileAndavel state.js:6789",
+          "msPorSegundo": 2.2
+        },
+        {
+          "funcao": "multiDrawElementsInstancedWEBGL",
+          "msPorSegundo": 1.9
+        },
+        {
+          "funcao": "tarefasPorNumero sertao.js:13187",
+          "msPorSegundo": 1.8
+        },
+        {
+          "funcao": "projectObject partida.js:8760",
+          "msPorSegundo": 1.7
+        },
+        {
+          "funcao": "texSubImage2D",
+          "msPorSegundo": 1.7
+        },
+        {
+          "funcao": "update partida.js:2383",
+          "msPorSegundo": 1.5
+        },
+        {
+          "funcao": "ehTarefaDeTransporte state.js:9680",
+          "msPorSegundo": 1.4
+        },
+        {
+          "funcao": "desenhar partida.js:22954",
+          "msPorSegundo": 1.4
+        }
+      ]
+    },
+    {
+      "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "cena": "vila",
+      "rodada": 3,
+      "forma": "perguntando",
+      "fps": 60,
+      "quadroMs": {
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "pior": 16.8,
+        "amostras": 360
+      },
+      "desenhoMs": {
+        "p50": 1.6,
+        "p95": 3.2,
+        "p99": 8.8,
+        "pior": 11.5,
+        "amostras": 361
+      },
+      "chamadas": 16,
+      "triangulos": 181347,
+      "funcoes": [
+        {
+          "funcao": "(idle)",
+          "msPorSegundo": 679.9
+        },
+        {
+          "funcao": "(program)",
+          "msPorSegundo": 75.9
+        },
+        {
+          "funcao": "getParameter",
+          "msPorSegundo": 68.2
+        },
+        {
+          "funcao": "get clientWidth",
+          "msPorSegundo": 8.7
+        },
+        {
+          "funcao": "texturaDaNevoa partida.js:10522",
+          "msPorSegundo": 6.4
+        },
+        {
+          "funcao": "candidatosDoPlantio state.js:9206",
+          "msPorSegundo": 5.8
+        },
+        {
+          "funcao": "reservadoNaOrigem state.js:8244",
+          "msPorSegundo": 5
+        },
+        {
+          "funcao": "bufferSubData",
+          "msPorSegundo": 4.6
+        },
+        {
+          "funcao": "tilesDaVila state.js:9176",
+          "msPorSegundo": 4.5
+        },
+        {
+          "funcao": "setProgram partida.js:8995",
+          "msPorSegundo": 4
+        },
+        {
+          "funcao": "WebGLRenderer.renderBufferDirect partida.js:8490",
+          "msPorSegundo": 3.5
+        },
+        {
+          "funcao": "borrar partida.js:21826",
+          "msPorSegundo": 3.4
+        },
+        {
+          "funcao": "drawImage",
+          "msPorSegundo": 3.3
+        },
+        {
+          "funcao": "desenhar partida.js:12925",
+          "msPorSegundo": 3.2
+        },
+        {
+          "funcao": "tilesDeColheitaNaCaixa state.js:9044",
+          "msPorSegundo": 3
+        },
+        {
+          "funcao": "caixaDeTipo state.js:6130",
+          "msPorSegundo": 2.5
+        },
+        {
+          "funcao": "tarefasPorNumero sertao.js:13187",
+          "msPorSegundo": 2.4
+        },
+        {
+          "funcao": "tileAndavel state.js:6789",
+          "msPorSegundo": 2.3
+        },
+        {
+          "funcao": "texSubImage2D",
+          "msPorSegundo": 2.3
+        },
+        {
+          "funcao": "multiDrawElementsInstancedWEBGL",
+          "msPorSegundo": 1.9
+        },
+        {
+          "funcao": "origemDaArma sertao.js:13538",
+          "msPorSegundo": 1.8
+        },
+        {
+          "funcao": "desenhar partida.js:22954",
+          "msPorSegundo": 1.8
+        },
+        {
+          "funcao": "requestAnimationFrame",
+          "msPorSegundo": 1.8
+        },
+        {
+          "funcao": "lerRecursos partida.js:23894",
+          "msPorSegundo": 1.7
+        },
+        {
+          "funcao": "enviar partida.js:15678",
+          "msPorSegundo": 1.7
+        }
+      ]
+    },
+    {
+      "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "cena": "vila",
+      "rodada": 3,
+      "forma": "lembrando",
+      "fps": 60,
+      "quadroMs": {
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "pior": 16.8,
+        "amostras": 360
+      },
+      "desenhoMs": {
+        "p50": 0.9,
+        "p95": 1.8,
+        "p99": 2.9,
+        "pior": 4.3,
+        "amostras": 361
+      },
+      "chamadas": 16,
+      "triangulos": 181347,
+      "funcoes": [
+        {
+          "funcao": "(idle)",
+          "msPorSegundo": 795.5
+        },
+        {
+          "funcao": "(program)",
+          "msPorSegundo": 63.9
+        },
+        {
+          "funcao": "get clientWidth",
+          "msPorSegundo": 8.1
+        },
+        {
+          "funcao": "texturaDaNevoa partida.js:10522",
+          "msPorSegundo": 5.8
+        },
+        {
+          "funcao": "tilesDaVila state.js:9176",
+          "msPorSegundo": 4.5
+        },
+        {
+          "funcao": "setProgram partida.js:8995",
+          "msPorSegundo": 3.8
+        },
+        {
+          "funcao": "reservadoNaOrigem state.js:8244",
+          "msPorSegundo": 3.6
+        },
+        {
+          "funcao": "desenhar partida.js:12925",
+          "msPorSegundo": 3.6
+        },
+        {
+          "funcao": "tilesDeColheitaNaCaixa state.js:9044",
+          "msPorSegundo": 3.4
+        },
+        {
+          "funcao": "bufferSubData",
+          "msPorSegundo": 3.2
+        },
+        {
+          "funcao": "caixaDeTipo state.js:6130",
+          "msPorSegundo": 3
+        },
+        {
+          "funcao": "candidatosDoPlantio state.js:9206",
+          "msPorSegundo": 2.7
+        },
+        {
+          "funcao": "borrar partida.js:21826",
+          "msPorSegundo": 2.5
+        },
+        {
+          "funcao": "WebGLRenderer.renderBufferDirect partida.js:8490",
+          "msPorSegundo": 2.4
+        },
+        {
+          "funcao": "multiDrawElementsInstancedWEBGL",
+          "msPorSegundo": 2
+        },
+        {
+          "funcao": "tarefasPorNumero sertao.js:13187",
+          "msPorSegundo": 2
+        },
+        {
+          "funcao": "projectObject partida.js:8760",
+          "msPorSegundo": 1.9
+        },
+        {
+          "funcao": "lerRecursos partida.js:23894",
+          "msPorSegundo": 1.8
+        },
+        {
+          "funcao": "bindBuffer",
+          "msPorSegundo": 1.7
+        },
+        {
+          "funcao": "drawImage",
+          "msPorSegundo": 1.6
+        },
+        {
+          "funcao": "update partida.js:2383",
+          "msPorSegundo": 1.5
+        },
+        {
+          "funcao": "WebGLRenderer.render partida.js:8686",
+          "msPorSegundo": 1.3
+        },
+        {
+          "funcao": "requestAnimationFrame",
+          "msPorSegundo": 1.3
+        },
+        {
+          "funcao": "origemDaArma sertao.js:13538",
+          "msPorSegundo": 1.2
+        },
+        {
+          "funcao": "bindVertexArray",
+          "msPorSegundo": 1.1
+        }
+      ]
+    }
+  ]
+}
