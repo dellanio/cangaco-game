@@ -53,8 +53,18 @@ export async function abrirJogo({ pagina = 'sertao.html', placa = 'rtx', largura
       if (pontos < 1) await comMenosPontos(aba, pontos);
       if (relogio !== undefined) await aba.clock.install({ time: 0 });
       await aba.goto(`http://localhost:${p.porta}/${pagina}${busca}`, { timeout: 60_000 });
-      if (ate === undefined) await aba.waitForFunction(() => window.__cangaco?.pronto === true, null, { timeout: 90_000 });
-      else await aba.waitForSelector(ate, { timeout: 90_000 });
+      const antes = erros.length;
+      try {
+        if (ate === undefined) await aba.waitForFunction(() => window.__cangaco?.pronto === true, null, { timeout: 90_000 });
+        else await aba.waitForSelector(ate, { timeout: 90_000 });
+      } catch (e) {
+        // a pagina que nao abre continua reprovando; o erro so passa a contar em que ponto ela parou
+        const estado = await Promise.race([
+          aba.evaluate(() => ({ leitura: document.readyState, vista: document.visibilityState, pronto: window.__cangaco?.pronto ?? null, sertao: Object.keys(window.__sertao ?? {}), texto: document.body?.innerText.slice(0, 200), pedidos: performance.getEntriesByType('resource').slice(-4).map((r) => [r.name.slice(-70), Math.round(r.responseEnd)]) })).catch(String),
+          new Promise((r) => { setTimeout(r, 10_000, 'a pagina nao respondeu em 10 s'); }),
+        ]);
+        throw new Error(`navegador: ${pagina}${busca} nao abriu. Estado: ${JSON.stringify(estado)}. Erros: ${JSON.stringify(erros.slice(antes))}`, { cause: e });
+      }
       // a fonte do titulo chega depois da pagina (src/ui/fonte-do-titulo.ts): a foto espera um pouco por ela, e segue sem ela se nao vier
       await aba.waitForFunction(() => [...document.fonts].some((f) => /Alfa Slab One/.test(f.family) && f.status === 'loaded'), null, { timeout: 5_000 }).catch(() => undefined);
       if (relogio !== undefined) await aba.clock.pauseAt(relogio);

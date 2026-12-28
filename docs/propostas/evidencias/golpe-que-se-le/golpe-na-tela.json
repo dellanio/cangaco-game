@@ -1,0 +1,937 @@
+{
+  "commit": "0ccad903aa9054985e23f6cf911d0d378fd4a820",
+  "arvoreLimpa": true,
+  "rodadas": [
+    {
+      "perfil": "alto",
+      "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "navegador": "153.0.8010.12",
+      "erros": []
+    },
+    {
+      "perfil": "leve",
+      "placa": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "navegador": "153.0.8010.12",
+      "erros": []
+    }
+  ],
+  "pontos": {
+    "fumacaDoTiro": {
+      "em44": 37,
+      "em22": 22.1
+    },
+    "clarao": {
+      "em44": 30.6,
+      "em22": 18.3
+    },
+    "pancada": {
+      "em44": 24.4,
+      "em22": 14.6
+    },
+    "erro": {
+      "em44": 22.7,
+      "em22": 13.6
+    },
+    "poeiraDaCarreira": {
+      "em44": 35.9,
+      "em22": 21.5
+    },
+    "poeiraDaQueda": {
+      "em44": 39.4,
+      "em22": 23.6
+    },
+    "lasca": {
+      "em44": 6.3,
+      "em22": 3.8
+    },
+    "fagulha": {
+      "em44": 7,
+      "em22": 4.2
+    }
+  },
+  "momentos": {
+    "tiro": {
+      "i": 40,
+      "x": 44.5,
+      "z": 55.5
+    },
+    "fumaca": {
+      "i": 43,
+      "x": 44.5,
+      "z": 55.5
+    },
+    "pancada": {
+      "i": 50,
+      "x": 37.5,
+      "z": 50.5
+    },
+    "erro": {
+      "i": 46,
+      "x": 36.5,
+      "z": 49.5
+    },
+    "galope": {
+      "d": 3.1622776601683795,
+      "i": 30,
+      "x": 36.5,
+      "z": 46.5
+    },
+    "queda": {
+      "i": 67,
+      "x": 36.5,
+      "z": 49.5
+    },
+    "caido-80": {
+      "d": 1.9404721329525545,
+      "i": 320,
+      "antes": 32,
+      "x": 38.72222222222222,
+      "z": 52.27777777777778,
+      "tipo": "sword_fighter",
+      "px": 80
+    },
+    "caido-44": {
+      "d": 1.9404721329525545,
+      "i": 320,
+      "antes": 32,
+      "x": 38.72222222222222,
+      "z": 52.27777777777778,
+      "tipo": "sword_fighter"
+    }
+  },
+  "fotos": [
+    {
+      "arquivo": "tiro-com-efeitos.jpg",
+      "camera": {
+        "pxPorCelula": 44,
+        "centro": [
+          45,
+          56
+        ]
+      },
+      "lado": 0,
+      "semente": 1,
+      "tick": 42,
+      "hash": "1890e638a92c4fa4",
+      "clima": "chuva",
+      "resolucao": [
+        1920,
+        1080
+      ],
+      "perfil": "alto",
+      "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "semModelo": [],
+      "leitura": "cor",
+      "momento": "tiro",
+      "comEfeitos": true,
+      "sha256": "faa3a44739fbe70e32c0a108fa5b63eb019b7e70394f7c29beb2a854da4e27e9"
+    },
+    {
+      "arquivo": "tiro-sem-efeitos.jpg",
+      "camera": {
+        "pxPorCelula": 44,
+        "centro": [
+          45,
+          56
+        ]
+      },
+      "lado": 0,
+      "semente": 1,
+      "tick": 42,
+      "hash": "1890e638a92c4fa4",
+      "clima": "chuva",
+      "resolucao": [
+        1920,
+        1080
+      ],
+      "perfil": "alto",
+      "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "semModelo": [],
+      "leitura": "cor",
+      "momento": "tiro",
+      "comEfeitos": false,
+      "sha256": "b6953b1c2ac2ef7437cd23d960ec65f1c8093878fbfd6106a0de17afb46bc057"
+    },
+    {
+      "arquivo": "fumaca-com-efeitos.jpg",
+      "camera": {
+        "pxPorCelula": 44,
+        "centro": [
+          45,
+          56
+        ]
+      },
+      "lado": 0,
+      "semente": 1,
+      "tick": 45,
+      "hash": "e012661e823bfad2",
+      "clima": "chuva",
+      "resolucao": [
+        1920,
+        1080
+      ],
+      "perfil": "alto",
+      "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "semModelo": [],
+      "leitura": "cor",
+      "momento": "fumaca",
+      "comEfeitos": true,
+      "sha256": "8df075f04dd0e8360efa9ec9dd83807d4ddb64e1aabd7e5a488c736a8f40e34e"
+    },
+    {
+      "arquivo": "fumaca-sem-efeitos.jpg",
+      "camera": {
+        "pxPorCelula": 44,
+        "centro": [
+          45,
+          56
+        ]
+      },
+      "lado": 0,
+      "semente": 1,
+      "tick": 45,
+      "hash": "e012661e823bfad2",
+      "clima": "chuva",
+      "resolucao": [
+        1920,
+        1080
+      ],
+      "perfil": "alto",
+      "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "semModelo": [],
+      "leitura": "cor",
+      "momento": "fumaca",
+      "comEfeitos": false,
+      "sha256": "330150f2995ea6347f860d71b19e949a6672c7edbc05eaff79c598f042e4fdec"
+    },
+    {
+      "arquivo": "pancada-com-efeitos.jpg",
+      "camera": {
+        "pxPorCelula": 44,
+        "centro": [
+          38,
+          51
+        ]
+      },
+      "lado": 0,
+      "semente": 1,
+      "tick": 52,
+      "hash": "3d20226e5f202b84",
+      "clima": "chuva",
+      "resolucao": [
+        1920,
+        1080
+      ],
+      "perfil": "alto",
+      "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "semModelo": [],
+      "leitura": "cor",
+      "momento": "pancada",
+      "comEfeitos": true,
+      "sha256": "7df1170894cf99358bccdb708d9854a9752274e889729dbcb2a8c8307bf0dfa5"
+    },
+    {
+      "arquivo": "pancada-sem-efeitos.jpg",
+      "camera": {
+        "pxPorCelula": 44,
+        "centro": [
+          38,
+          51
+        ]
+      },
+      "lado": 0,
+      "semente": 1,
+      "tick": 52,
+      "hash": "3d20226e5f202b84",
+      "clima": "chuva",
+      "resolucao": [
+        1920,
+        1080
+      ],
+      "perfil": "alto",
+      "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "semModelo": [],
+      "leitura": "cor",
+      "momento": "pancada",
+      "comEfeitos": false,
+      "sha256": "e6d521d1975ccc27e59ee70936eea59275d5dbaeb72369d1039e93b0a6ba99b1"
+    },
+    {
+      "arquivo": "erro-com-efeitos.jpg",
+      "camera": {
+        "pxPorCelula": 44,
+        "centro": [
+          37,
+          50
+        ]
+      },
+      "lado": 0,
+      "semente": 1,
+      "tick": 48,
+      "hash": "61566d87b2ef5d05",
+      "clima": "chuva",
+      "resolucao": [
+        1920,
+        1080
+      ],
+      "perfil": "alto",
+      "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "semModelo": [],
+      "leitura": "cor",
+      "momento": "erro",
+      "comEfeitos": true,
+      "sha256": "d27dbfc23097800e94d3c2d703f812512ddd6a06def02dd97d94f7abed381910"
+    },
+    {
+      "arquivo": "erro-sem-efeitos.jpg",
+      "camera": {
+        "pxPorCelula": 44,
+        "centro": [
+          37,
+          50
+        ]
+      },
+      "lado": 0,
+      "semente": 1,
+      "tick": 48,
+      "hash": "61566d87b2ef5d05",
+      "clima": "chuva",
+      "resolucao": [
+        1920,
+        1080
+      ],
+      "perfil": "alto",
+      "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "semModelo": [],
+      "leitura": "cor",
+      "momento": "erro",
+      "comEfeitos": false,
+      "sha256": "d44b82006d92dfad41fd3b612d03d7731a2902075fba15026a361b417a9e7b92"
+    },
+    {
+      "arquivo": "galope-com-efeitos.jpg",
+      "camera": {
+        "pxPorCelula": 44,
+        "centro": [
+          37,
+          47
+        ]
+      },
+      "lado": 0,
+      "semente": 1,
+      "tick": 32,
+      "hash": "aa6a348b4d0eb7fc",
+      "clima": "chuva",
+      "resolucao": [
+        1920,
+        1080
+      ],
+      "perfil": "alto",
+      "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "semModelo": [],
+      "leitura": "cor",
+      "momento": "galope",
+      "comEfeitos": true,
+      "sha256": "6cb4609e374fea6d5ed1f1e20d2e1be30ef20f0ec589e8a78ea9e62233896238"
+    },
+    {
+      "arquivo": "galope-sem-efeitos.jpg",
+      "camera": {
+        "pxPorCelula": 44,
+        "centro": [
+          37,
+          47
+        ]
+      },
+      "lado": 0,
+      "semente": 1,
+      "tick": 32,
+      "hash": "aa6a348b4d0eb7fc",
+      "clima": "chuva",
+      "resolucao": [
+        1920,
+        1080
+      ],
+      "perfil": "alto",
+      "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "semModelo": [],
+      "leitura": "cor",
+      "momento": "galope",
+      "comEfeitos": false,
+      "sha256": "1937607e2db6a44b46b92327c0169d8fb262c2dffe45375c4f440fd2ef771982"
+    },
+    {
+      "arquivo": "queda-com-efeitos.jpg",
+      "camera": {
+        "pxPorCelula": 44,
+        "centro": [
+          37,
+          50
+        ]
+      },
+      "lado": 0,
+      "semente": 1,
+      "tick": 69,
+      "hash": "f6c26fa563c86d9d",
+      "clima": "chuva",
+      "resolucao": [
+        1920,
+        1080
+      ],
+      "perfil": "alto",
+      "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "semModelo": [],
+      "leitura": "cor",
+      "momento": "queda",
+      "comEfeitos": true,
+      "sha256": "31569e22bb014d634c231e677fce97c0304f2b4905d268b98e26dfc75148c0b7"
+    },
+    {
+      "arquivo": "queda-sem-efeitos.jpg",
+      "camera": {
+        "pxPorCelula": 44,
+        "centro": [
+          37,
+          50
+        ]
+      },
+      "lado": 0,
+      "semente": 1,
+      "tick": 69,
+      "hash": "f6c26fa563c86d9d",
+      "clima": "chuva",
+      "resolucao": [
+        1920,
+        1080
+      ],
+      "perfil": "alto",
+      "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "semModelo": [],
+      "leitura": "cor",
+      "momento": "queda",
+      "comEfeitos": false,
+      "sha256": "f585665cac5670f4f0370b84541c6bcd863501503d4d2d969bd8a7ff70ee92ab"
+    },
+    {
+      "arquivo": "caido-80-com-efeitos.jpg",
+      "camera": {
+        "pxPorCelula": 80,
+        "centro": [
+          39.22222222222222,
+          52.77777777777778
+        ]
+      },
+      "lado": 0,
+      "semente": 1,
+      "tick": 322,
+      "hash": "6704c5bc4c7d21f5",
+      "clima": "chuva",
+      "resolucao": [
+        1920,
+        1080
+      ],
+      "perfil": "alto",
+      "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "semModelo": [],
+      "leitura": "cor",
+      "momento": "caido-80",
+      "comEfeitos": true,
+      "sha256": "5b111841fa0143d55c2534e1b4ae573cd6421c6e4d1a07aa19a739760e9c950a"
+    },
+    {
+      "arquivo": "caido-80-sem-efeitos.jpg",
+      "camera": {
+        "pxPorCelula": 80,
+        "centro": [
+          39.22222222222222,
+          52.77777777777778
+        ]
+      },
+      "lado": 0,
+      "semente": 1,
+      "tick": 322,
+      "hash": "6704c5bc4c7d21f5",
+      "clima": "chuva",
+      "resolucao": [
+        1920,
+        1080
+      ],
+      "perfil": "alto",
+      "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "semModelo": [],
+      "leitura": "cor",
+      "momento": "caido-80",
+      "comEfeitos": false,
+      "sha256": "f381d74b0727c0342b048ff44161a58816f64f8370e29167d38e39520fb2efd3"
+    },
+    {
+      "arquivo": "caido-44-com-efeitos.jpg",
+      "camera": {
+        "pxPorCelula": 44,
+        "centro": [
+          39.22222222222222,
+          52.77777777777778
+        ]
+      },
+      "lado": 0,
+      "semente": 1,
+      "tick": 322,
+      "hash": "6704c5bc4c7d21f5",
+      "clima": "chuva",
+      "resolucao": [
+        1920,
+        1080
+      ],
+      "perfil": "alto",
+      "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "semModelo": [],
+      "leitura": "cor",
+      "momento": "caido-44",
+      "comEfeitos": true,
+      "sha256": "5462d4ac412d31d544a1ae1aee52bd9669a9e2a92624ba87e29ba59662c33566"
+    },
+    {
+      "arquivo": "caido-44-sem-efeitos.jpg",
+      "camera": {
+        "pxPorCelula": 44,
+        "centro": [
+          39.22222222222222,
+          52.77777777777778
+        ]
+      },
+      "lado": 0,
+      "semente": 1,
+      "tick": 322,
+      "hash": "6704c5bc4c7d21f5",
+      "clima": "chuva",
+      "resolucao": [
+        1920,
+        1080
+      ],
+      "perfil": "alto",
+      "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "semModelo": [],
+      "leitura": "cor",
+      "momento": "caido-44",
+      "comEfeitos": false,
+      "sha256": "728e94d4d46fda9b3580bae84c3e8a084c280c5a61aa014219356a5902b112bd"
+    },
+    {
+      "arquivo": "tiro-com-efeitos.jpg",
+      "camera": {
+        "pxPorCelula": 44,
+        "centro": [
+          45,
+          56
+        ]
+      },
+      "lado": 0,
+      "semente": 1,
+      "tick": 42,
+      "hash": "1890e638a92c4fa4",
+      "clima": "chuva",
+      "resolucao": [
+        1920,
+        1080
+      ],
+      "perfil": "leve",
+      "placa": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "semModelo": [],
+      "leitura": "cor",
+      "momento": "tiro",
+      "comEfeitos": true,
+      "sha256": "554d43c9df25d4cc2d16af24f5a11efcacd8c26892177144c8e006bc7cf5315f"
+    },
+    {
+      "arquivo": "tiro-sem-efeitos.jpg",
+      "camera": {
+        "pxPorCelula": 44,
+        "centro": [
+          45,
+          56
+        ]
+      },
+      "lado": 0,
+      "semente": 1,
+      "tick": 42,
+      "hash": "1890e638a92c4fa4",
+      "clima": "chuva",
+      "resolucao": [
+        1920,
+        1080
+      ],
+      "perfil": "leve",
+      "placa": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "semModelo": [],
+      "leitura": "cor",
+      "momento": "tiro",
+      "comEfeitos": false,
+      "sha256": "93f3ff392057617398311d90aa65749cfe650aa69ee5e1995f0bc58a863ce946"
+    },
+    {
+      "arquivo": "fumaca-com-efeitos.jpg",
+      "camera": {
+        "pxPorCelula": 44,
+        "centro": [
+          45,
+          56
+        ]
+      },
+      "lado": 0,
+      "semente": 1,
+      "tick": 45,
+      "hash": "e012661e823bfad2",
+      "clima": "chuva",
+      "resolucao": [
+        1920,
+        1080
+      ],
+      "perfil": "leve",
+      "placa": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "semModelo": [],
+      "leitura": "cor",
+      "momento": "fumaca",
+      "comEfeitos": true,
+      "sha256": "a2f10a0f9d180ae5acf2882d75e3c08700fa90bbb88f19dbaa6ae8bdd6432c5d"
+    },
+    {
+      "arquivo": "fumaca-sem-efeitos.jpg",
+      "camera": {
+        "pxPorCelula": 44,
+        "centro": [
+          45,
+          56
+        ]
+      },
+      "lado": 0,
+      "semente": 1,
+      "tick": 45,
+      "hash": "e012661e823bfad2",
+      "clima": "chuva",
+      "resolucao": [
+        1920,
+        1080
+      ],
+      "perfil": "leve",
+      "placa": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "semModelo": [],
+      "leitura": "cor",
+      "momento": "fumaca",
+      "comEfeitos": false,
+      "sha256": "4ab4b636407c33533ff22b85c2c231e79fcc27234e77c585900c598f0618c82e"
+    },
+    {
+      "arquivo": "pancada-com-efeitos.jpg",
+      "camera": {
+        "pxPorCelula": 44,
+        "centro": [
+          38,
+          51
+        ]
+      },
+      "lado": 0,
+      "semente": 1,
+      "tick": 52,
+      "hash": "3d20226e5f202b84",
+      "clima": "chuva",
+      "resolucao": [
+        1920,
+        1080
+      ],
+      "perfil": "leve",
+      "placa": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "semModelo": [],
+      "leitura": "cor",
+      "momento": "pancada",
+      "comEfeitos": true,
+      "sha256": "ea0a9efac94dc1af048b09d0bb53c56a949f2b36d3f37941aaa5e777eb9547ee"
+    },
+    {
+      "arquivo": "pancada-sem-efeitos.jpg",
+      "camera": {
+        "pxPorCelula": 44,
+        "centro": [
+          38,
+          51
+        ]
+      },
+      "lado": 0,
+      "semente": 1,
+      "tick": 52,
+      "hash": "3d20226e5f202b84",
+      "clima": "chuva",
+      "resolucao": [
+        1920,
+        1080
+      ],
+      "perfil": "leve",
+      "placa": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "semModelo": [],
+      "leitura": "cor",
+      "momento": "pancada",
+      "comEfeitos": false,
+      "sha256": "9b047f86fcc5a9b316c58aac2a55568be2c8aede5d1fd7cb24350a6a095862f6"
+    },
+    {
+      "arquivo": "erro-com-efeitos.jpg",
+      "camera": {
+        "pxPorCelula": 44,
+        "centro": [
+          37,
+          50
+        ]
+      },
+      "lado": 0,
+      "semente": 1,
+      "tick": 48,
+      "hash": "61566d87b2ef5d05",
+      "clima": "chuva",
+      "resolucao": [
+        1920,
+        1080
+      ],
+      "perfil": "leve",
+      "placa": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "semModelo": [],
+      "leitura": "cor",
+      "momento": "erro",
+      "comEfeitos": true,
+      "sha256": "1fa34a230d2272b782dc8109174b307e85c4cefcff22fc1b4c70d1768598280e"
+    },
+    {
+      "arquivo": "erro-sem-efeitos.jpg",
+      "camera": {
+        "pxPorCelula": 44,
+        "centro": [
+          37,
+          50
+        ]
+      },
+      "lado": 0,
+      "semente": 1,
+      "tick": 48,
+      "hash": "61566d87b2ef5d05",
+      "clima": "chuva",
+      "resolucao": [
+        1920,
+        1080
+      ],
+      "perfil": "leve",
+      "placa": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "semModelo": [],
+      "leitura": "cor",
+      "momento": "erro",
+      "comEfeitos": false,
+      "sha256": "7b877695a481633a2cf117e4515d68755b208f93e2b60a53c5e9cfda5bc4f5bb"
+    },
+    {
+      "arquivo": "galope-com-efeitos.jpg",
+      "camera": {
+        "pxPorCelula": 44,
+        "centro": [
+          37,
+          47
+        ]
+      },
+      "lado": 0,
+      "semente": 1,
+      "tick": 32,
+      "hash": "aa6a348b4d0eb7fc",
+      "clima": "chuva",
+      "resolucao": [
+        1920,
+        1080
+      ],
+      "perfil": "leve",
+      "placa": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "semModelo": [],
+      "leitura": "cor",
+      "momento": "galope",
+      "comEfeitos": true,
+      "sha256": "c1d5f2c9eee8645492848b398e9ff469bf4ac0c3082ab2865c1dc963805fd427"
+    },
+    {
+      "arquivo": "galope-sem-efeitos.jpg",
+      "camera": {
+        "pxPorCelula": 44,
+        "centro": [
+          37,
+          47
+        ]
+      },
+      "lado": 0,
+      "semente": 1,
+      "tick": 32,
+      "hash": "aa6a348b4d0eb7fc",
+      "clima": "chuva",
+      "resolucao": [
+        1920,
+        1080
+      ],
+      "perfil": "leve",
+      "placa": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "semModelo": [],
+      "leitura": "cor",
+      "momento": "galope",
+      "comEfeitos": false,
+      "sha256": "1911e4c7025acbda936bf9417b47c3121aca5ef687ad71456a27b6589e0d2fd9"
+    },
+    {
+      "arquivo": "queda-com-efeitos.jpg",
+      "camera": {
+        "pxPorCelula": 44,
+        "centro": [
+          37,
+          50
+        ]
+      },
+      "lado": 0,
+      "semente": 1,
+      "tick": 69,
+      "hash": "f6c26fa563c86d9d",
+      "clima": "chuva",
+      "resolucao": [
+        1920,
+        1080
+      ],
+      "perfil": "leve",
+      "placa": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "semModelo": [],
+      "leitura": "cor",
+      "momento": "queda",
+      "comEfeitos": true,
+      "sha256": "f10933831d23a36d4925dcf404910db4ea61cfd1cf04145f8188973e754e7b3b"
+    },
+    {
+      "arquivo": "queda-sem-efeitos.jpg",
+      "camera": {
+        "pxPorCelula": 44,
+        "centro": [
+          37,
+          50
+        ]
+      },
+      "lado": 0,
+      "semente": 1,
+      "tick": 69,
+      "hash": "f6c26fa563c86d9d",
+      "clima": "chuva",
+      "resolucao": [
+        1920,
+        1080
+      ],
+      "perfil": "leve",
+      "placa": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "semModelo": [],
+      "leitura": "cor",
+      "momento": "queda",
+      "comEfeitos": false,
+      "sha256": "d9768f481a0255b281d9d9e3bc3ccc59c9ce8c3406382d06113067fdd3d3568f"
+    },
+    {
+      "arquivo": "caido-80-com-efeitos.jpg",
+      "camera": {
+        "pxPorCelula": 80,
+        "centro": [
+          39.22222222222222,
+          52.77777777777778
+        ]
+      },
+      "lado": 0,
+      "semente": 1,
+      "tick": 322,
+      "hash": "6704c5bc4c7d21f5",
+      "clima": "chuva",
+      "resolucao": [
+        1920,
+        1080
+      ],
+      "perfil": "leve",
+      "placa": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "semModelo": [],
+      "leitura": "cor",
+      "momento": "caido-80",
+      "comEfeitos": true,
+      "sha256": "a20d8e502b4dbdfca85be5e587c1afb927dd0ae84690d3769dcbfae34facb7a7"
+    },
+    {
+      "arquivo": "caido-80-sem-efeitos.jpg",
+      "camera": {
+        "pxPorCelula": 80,
+        "centro": [
+          39.22222222222222,
+          52.77777777777778
+        ]
+      },
+      "lado": 0,
+      "semente": 1,
+      "tick": 322,
+      "hash": "6704c5bc4c7d21f5",
+      "clima": "chuva",
+      "resolucao": [
+        1920,
+        1080
+      ],
+      "perfil": "leve",
+      "placa": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "semModelo": [],
+      "leitura": "cor",
+      "momento": "caido-80",
+      "comEfeitos": false,
+      "sha256": "fdb80ab937eab18ab5802339e657880b4ab145d3bdf3fc30aa4d08dba5bfb62e"
+    },
+    {
+      "arquivo": "caido-44-com-efeitos.jpg",
+      "camera": {
+        "pxPorCelula": 44,
+        "centro": [
+          39.22222222222222,
+          52.77777777777778
+        ]
+      },
+      "lado": 0,
+      "semente": 1,
+      "tick": 322,
+      "hash": "6704c5bc4c7d21f5",
+      "clima": "chuva",
+      "resolucao": [
+        1920,
+        1080
+      ],
+      "perfil": "leve",
+      "placa": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "semModelo": [],
+      "leitura": "cor",
+      "momento": "caido-44",
+      "comEfeitos": true,
+      "sha256": "f0a2ee8b8d343f393592132403a06fd5056531bdfc2dd04b2b4ee03f537c711c"
+    },
+    {
+      "arquivo": "caido-44-sem-efeitos.jpg",
+      "camera": {
+        "pxPorCelula": 44,
+        "centro": [
+          39.22222222222222,
+          52.77777777777778
+        ]
+      },
+      "lado": 0,
+      "semente": 1,
+      "tick": 322,
+      "hash": "6704c5bc4c7d21f5",
+      "clima": "chuva",
+      "resolucao": [
+        1920,
+        1080
+      ],
+      "perfil": "leve",
+      "placa": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "semModelo": [],
+      "leitura": "cor",
+      "momento": "caido-44",
+      "comEfeitos": false,
+      "sha256": "97f3f763fd09296099fbbefedfffe07fcd8001edf9d629c26beee4e747925009"
+    }
+  ],
+  "falhas": []
+}

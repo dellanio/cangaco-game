@@ -3788,3 +3788,6 @@ com upstream em `origin/3d/claude-igreja`; portão de envio ligado neste reposit
 
   - **Limite da medida:** o FPS da Radeon varia muito entre rodadas, porque há outros programas na máquina. Num ensaio anterior a `obra` caiu de 87 para 65 com o conserto. O que se repetiu nas duas corridas foi a espera zerada e o p95 do quadro menor.
   - **Imagem:** a mesma cena com e sem o conserto difere tanto quanto duas corridas iguais (vento e poeira), nas duas placas; o chão lido de volta da placa não tem ponto errado, e o WebGL não acusa erro.
+- **Provas oficiais refeitas (2026-12-28):** cadeias produtivas (`b5-cadeias-no-build`, com a mesma vila de antes) e golpe na tela (`docs/propostas/evidencias/golpe-que-se-le`, dois perfis; as pranchas foram abertas).
+  - **Falha registrada, causa desconhecida:** na primeira régua do perfil alto, com as doze fotos já tiradas, a página do filme da batalha não ficou pronta em 90 s. Não se repetiu em 12 aberturas com gravação de filme, seis delas com o endereço da fonte travado. O limite não mudou
+    e não há nova tentativa automática: `navegador.mjs` agora diz em que ponto a página parou e que erros ela deu.
