@@ -32,6 +32,13 @@ export function marcaDoGolpe(arma: string, jeito: string | null): 'talho' | 'est
 
 interface Ponto { readonly x: number; readonly z: number }
 
+/** A boca do bacamarte na mira, vista de quem atira: quanto para a direita dele, para cima e para a frente. O teste a confere no esqueleto. */
+const BOCA = { direita: 0.12, alto: 0.66, frente: 0.585 } as const;
+/** O lugar da boca do cano de quem esta em (x, z) e atira no rumo (dx, dz). */
+export function bocaDoCano(x: number, z: number, dx: number, dz: number): { readonly x: number; readonly alto: number; readonly z: number } {
+  return { x: x + dx * BOCA.frente - dz * BOCA.direita, alto: BOCA.alto, z: z + dz * BOCA.frente + dx * BOCA.direita };
+}
+
 function ondeEsta(id: string, agora: GameState, antes: GameState): Ponto | null {
   const estado = agora.unidades.porId[id] !== undefined ? agora : antes;
   const u = estado.unidades.porId[id];

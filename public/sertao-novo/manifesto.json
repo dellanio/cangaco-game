@@ -853,7 +853,7 @@
    "script": "tools/sertao/blender/gerar_gente.py",
    "licenca": "propria do projeto",
    "bytes": 481104,
-   "sha256": "ca663683bdae790871b2e7b6d7fb365cc72d637af016657ecde768c7c8ab02ce"
+   "sha256": "52aeba075c9158baa7c6236442fb2e4009c969d65d7af519a180e9c3f0bb74e0"
   },
   {
    "id": "gente/pikeman",

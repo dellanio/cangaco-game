@@ -10,7 +10,7 @@ import type { Ambiente } from '../materia/ambiente';
 import { Lote } from '../materia/lote';
 import type { Alturas } from '../mundo/alturas';
 import type { VisaoLocal } from '../ponte/visao-local';
-import { ondeCai } from './golpes';
+import { bocaDoCano, ondeCai } from './golpes';
 import type { Golpe } from './golpes';
 
 interface Jeito {
@@ -133,7 +133,7 @@ export function criarProjeteis(cena: Scene, a: Ambiente, fracao: IUniform<number
   lote.malha.renderOrder = 7;
   let caidos: { x: number; z: number; arma: string; idade: number }[] = [];
   let noAr = 0;
-  const boca = acervo.predios.get('watchtower')?.ancoras['tiro']?.y ?? ALTO_DA_TORRE;
+  const altoDaTorre = acervo.predios.get('watchtower')?.ancoras['tiro']?.y ?? ALTO_DA_TORRE;
   function por(x0: number, y0: number, z0: number, f0: number, x1: number, y1: number, z1: number, f1: number, j: Jeito, arco: number): void {
     const n = lote.proximo();
     if (n < 0) return;
@@ -154,14 +154,16 @@ export function criarProjeteis(cena: Scene, a: Ambiente, fracao: IUniform<number
         if (j === undefined) continue;
         const daTorre = p.predio !== undefined;
         const casa = daTorre ? estado.predios.porId[p.predio!] : undefined;
-        // a pedra sai do meio do lote da torre; o tiro, de um palmo a frente de quem atira
+        // a pedra sai do meio do lote da torre; o chumbo, da boca do cano; pelota e pedra, de um palmo a frente da mao
         const de = casa !== undefined ? { x: casa.gx + 1, z: casa.gy + 1 } : { x: p.origem.gx + 0.5, z: p.origem.gy + 0.5 };
         const ate = ondeCai(p, estado);
         const d = Math.hypot(ate.x - de.x, ate.z - de.z) || 1;
-        const [x0, z0] = daTorre ? [de.x, de.z] : [de.x + ((ate.x - de.x) / d) * 0.25, de.z + ((ate.z - de.z) / d) * 0.25];
+        const [ux, uz] = [(ate.x - de.x) / d, (ate.z - de.z) / d];
+        const boca = !daTorre && p.projetil === 'virote' ? bocaDoCano(de.x, de.z, ux, uz) : null;
+        const [x0, z0] = boca !== null ? [boca.x, boca.z] : daTorre ? [de.x, de.z] : [de.x + ux * 0.25, de.z + uz * 0.25];
         const voo = Math.max(1, p.voo);
         const f0 = Math.min(1, Math.max(0, (voo - p.restantes) / voo)); const f1 = Math.min(1, f0 + 1 / voo);
-        por(x0, alturas.em(x0, z0) + (daTorre ? boca : MAO), z0, f0, ate.x, alturas.em(ate.x, ate.z) + PEITO, ate.z, f1, j, ALTURA_DO_ARCO * d * j.arco);
+        por(x0, alturas.em(x0, z0) + (daTorre ? altoDaTorre : boca?.alto ?? MAO), z0, f0, ate.x, alturas.em(ate.x, ate.z) + PEITO, ate.z, f1, j, ALTURA_DO_ARCO * d * j.arco);
         if (visao.vejo(x0 + (ate.x - x0) * f1, z0 + (ate.z - z0) * f1)) noAr += 1;
       }
       let fica = 0;

@@ -67,7 +67,7 @@ def dois_ossos(raiz, alvo, l1, l2, polo):
 BASE = {
     'quadril': (0, 0, 0), 'giro': (0, 0, 0), 'tronco': (0, 0, 0), 'cabeca': (0, 0, 0),
     'maoD': (-.19, -.03, .41), 'maoE': (.19, -.03, .41), 'cotD': (-.5, .35, -.45), 'cotE': (.5, .35, -.45),
-    'arma': (0, -.25, 1), 'arma2': (0, 0, 1),
+    'arma': (0, -.25, 1), 'arma2': (0, 0, 1), 'volta2': 0,
     'peD': (-.066, 0, .055), 'peE': (.066, 0, .055), 'bicoD': 0, 'bicoE': 0, 'joelho': (0, -1, .12),
     'carga': (0, 0, 0), 'giroCarga': (0, 0, 0),
 }
@@ -143,8 +143,9 @@ def ossos_da_pose(p, sela=None):
         q2 = alinhar(q1.to_3x3() @ (PIVO[pe] - PIVO[canela]), ponta - meio) @ q1
         chao = Matrix.Identity(4) if sela is None else sela.to_3x3().to_4x4()
         m[coxa], m[canela], m[pe] = T(r) @ q1, T(meio) @ q2, T(ponta) @ chao @ rot((bico, 0, 0))  # o quadril gira, o pe apoiado nao: girar com ele e escorregar
-    for osso, mao, d in ((ARMA, MAO_D, p['arma']), (ARMA2, MAO_E, p['arma2'])):
-        m[osso] = T(m[mao].translation) @ giro.to_4x4() @ alinhar(Vector((0, 0, 1)), Vector(d).normalized())
+    # `volta2` gira o arco em volta da vara dele: com o ombro para a frente, a corda continua atras da mao
+    for osso, mao, d, volta in ((ARMA, MAO_D, p['arma'], 0), (ARMA2, MAO_E, p['arma2'], p['volta2'])):
+        m[osso] = T(m[mao].translation) @ giro.to_4x4() @ alinhar(Vector((0, 0, 1)), Vector(d).normalized()) @ rot((0, 0, volta))
     m[CARGA] = peito @ T(PIVO[CARGA] + Vector(p['carga'])) @ rot(p['giroCarga'])
     return m
 
@@ -323,11 +324,17 @@ def estocar(t):
     return ida_e_volta(t, a, ida, b, volta)
 
 
+def no_rumo(volta, sobe=.02):
+    """A arma reta para a frente do corpo quando o tronco esta torcido `volta` graus para a direita."""
+    return (math.sin(volta * GRAU), -math.cos(volta * GRAU), sobe)
+
+
 def atirar_cano(t):
     """Bacamarte: ergue, firma a mira, o tiro sai em .5, o coice, e baixa para socar a carga."""
     b = CANO
-    mira = pose(b, maoD=(-.09, -.10, .66), maoE=(.01, -.25, .67), cotD=(-1, .2, -.35), arma=(.03, -1, .02), tronco=(4, 0, -16), cabeca=(2, 8, 12), peD=(-.09, .08, .055), peE=(.08, -.07, .055))
-    coice = pose(mira, maoD=(-.10, -.05, .68), maoE=(.01, -.20, .70), arma=(.03, -1, .22), tronco=(-6, 0, -18), quadril=(0, .02, 0))
+    # o ombro esquerdo vai a frente; o cano desconta a volta do tronco e aponta para onde o corpo olha
+    mira = pose(b, maoD=(-.09, -.10, .66), maoE=(-.02, -.22, .67), cotD=(-1, .2, -.35), arma=no_rumo(24), tronco=(4, 0, -24), cabeca=(2, 8, 20), peD=(-.09, .08, .055), peE=(.08, -.07, .055))
+    coice = pose(mira, maoD=(-.10, -.05, .68), maoE=(.01, -.20, .70), arma=no_rumo(26, .22), tronco=(-6, 0, -26), quadril=(0, .02, 0))
     carga = pose(b, maoD=(.02, -.21, .60), maoE=(.09, -.17, .50), arma=(.35, -.25, .9), tronco=(12, 0, 6), cabeca=(12, 0, 0), peD=(-.09, .08, .055), peE=(.08, -.07, .055))
     return chaves(t, [(0, carga), (.28, mira), (.50, mira), (.57, coice, 'solta'), (.82, carga)])
 
@@ -335,11 +342,12 @@ def atirar_cano(t):
 def atirar_bodoque(t):
     """Bodoque: encaixa, puxa, solta em .5 e busca a pelota na bolsa sem baixar o arco."""
     b = BODOQUE
-    mira = pose(b, maoE=(.06, -.27, .64), maoD=(.02, -.20, .63), arma2=(.12, 0, 1), tronco=(2, 0, 26), cabeca=(0, 0, -22), peD=(-.09, .07, .055), peE=(.08, -.07, .055))
-    puxa = pose(mira, maoD=(-.10, -.11, .67), cotD=(-1, .4, .05), tronco=(-2, 0, 22))
-    solta = pose(mira, maoD=(-.14, -.11, .69), cotD=(-1, .4, .05), tronco=(-1, 0, 18))
-    bolsa = pose(mira, maoD=(-.17, -.06, .47), maoE=(.09, -.24, .60), tronco=(5, 0, 16), cabeca=(6, 0, -12))
-    return chaves(t, [(0, mira), (.30, puxa), (.50, puxa), (.56, solta, 'solta'), (.80, bolsa)])
+    # o ombro esquerdo vai a frente, como em quem atira de arco: a mao do arco fica no rumo do alvo
+    mira = pose(b, maoE=(.15, -.235, .65), maoD=(.02, -.17, .64), cotD=(-1, .45, .0), arma2=(.10, 0, 1), volta2=32, tronco=(2, 0, -32), cabeca=(0, 0, 28), peD=(-.09, .07, .055), peE=(.08, -.07, .055))
+    puxa = pose(mira, maoD=(-.06, -.07, .68), cotD=(-1, .5, .05), tronco=(-2, 0, -34), volta2=34)
+    solta = pose(mira, maoD=(-.12, -.05, .69), cotD=(-1, .5, .05), tronco=(-1, 0, -36), volta2=36)
+    bolsa = pose(mira, maoD=(-.16, -.09, .53), cotD=(-1, .45, -.05), maoE=(.14, -.22, .58), tronco=(5, 0, -22), volta2=22, cabeca=(6, 0, 16))
+    return chaves(t, [(0, mira), (.30, puxa), (.50, puxa), (.58, solta, 'solta'), (.80, bolsa)])
 
 
 def rodar_funda(t):

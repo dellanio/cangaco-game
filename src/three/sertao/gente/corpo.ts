@@ -6,6 +6,9 @@ import { MOSTRA } from './material';
 
 /** Quanto o giro vence por passo, em radianos: meia-volta em quatro passos. */
 const GIRO_POR_PASSO = Math.PI / 4;
+/** Quem atira ja saiu virado para o alvo: no passo do tiro o corpo termina a volta que faltava, ate um quarto de volta. */
+const GIRO_DO_TIRO = Math.PI / 2;
+const ATIRA: ReadonlySet<string> = new Set(['cano', 'bodoque', 'funda']);
 /** Um salto maior que isto (carregar partida, sair de casa longe) assenta em vez de deslizar. */
 const SALTO = 2.5;
 /** O desenho anda sozinho ate o ponto do trabalho nesta velocidade, em celulas por passo. */
@@ -115,10 +118,13 @@ export function andar(c: Corpo, g: Gesto, clipes: Clipes, tickHz: number, apanho
   const giro = move && !(g.clipe === 'atacar') ? Math.atan2(c.x1 - c.x0, c.z1 - c.z0) : g.giro ?? c.g0;
   let falta = (giro - c.g0) % (Math.PI * 2);
   if (falta > Math.PI) falta -= Math.PI * 2; else if (falta < -Math.PI) falta += Math.PI * 2;
-  c.g1 = c.g0 + Math.max(-GIRO_POR_PASSO, Math.min(GIRO_POR_PASSO, falta));
-  c.g0 = c.g1 - Math.max(-GIRO_POR_PASSO, Math.min(GIRO_POR_PASSO, falta));
-
   const bateu = g.recarga !== null && c.recarga !== null && g.recarga > c.recarga;
+  const atirou = bateu && ATIRA.has(c.jeito);
+  const vence = atirou ? GIRO_DO_TIRO : GIRO_POR_PASSO;
+  const vira = Math.max(-vence, Math.min(vence, falta));
+  c.g1 = c.g0 + vira;
+  c.g0 = c.g1 - vira;
+
   c.desdeOGolpe = bateu ? 0 : c.desdeOGolpe + 1;
   if (bateu) c.vez += 1;
   if (g.recarga !== null && (bateu || c.recarga === null)) c.ciclo = Math.max(1, g.recarga);
@@ -131,7 +137,8 @@ export function andar(c: Corpo, g: Gesto, clipes: Clipes, tickHz: number, apanho
   const recuo = RECUO[c.desdeAPancada] ?? 0;
   c.dx0 = c.dx1; c.dz0 = c.dz1; c.dx1 = Math.cos(c.g1) * fora + c.rx * recuo; c.dz1 = -Math.sin(c.g1) * fora + c.rz * recuo;
   const saiu = Math.hypot(c.dx1, c.dz1);
-  if (saiu > FORA_DO_LUGAR) { c.dx1 *= FORA_DO_LUGAR / saiu; c.dz1 *= FORA_DO_LUGAR / saiu; }
+  // quem atira esta de pe firme: o fogo nasce onde a boca da arma esta
+  if (atirou) { c.dx1 = 0; c.dz1 = 0; } else if (saiu > FORA_DO_LUGAR) { c.dx1 *= FORA_DO_LUGAR / saiu; c.dz1 *= FORA_DO_LUGAR / saiu; }
   c.carga = g.carga;
 
   if (g.clipe !== null && !move) {
@@ -152,7 +159,8 @@ export function andar(c: Corpo, g: Gesto, clipes: Clipes, tickHz: number, apanho
     trocar(c, nome, clipe, fase, fase + andou / ((clipe.passada ?? 1) * c.tamanho));
   } else parar(c, clipes, tickHz);
   // a pancada entra por cima do que o corpo fazia, sem tirar o golpe do tempo dele
-  if (c.reacao < REACAO.length - 1) c.reacao += 1; else c.reacao = apanhou && c.peso0 >= 1 ? 0 : REACAO.length;
+  // e nunca no passo do tiro: ali a arma aponta para o alvo
+  if (atirou) { c.reacao = REACAO.length; c.peso1 = 1; } else if (c.reacao < REACAO.length - 1) c.reacao += 1; else c.reacao = apanhou && c.peso0 >= 1 ? 0 : REACAO.length;
   const peso = REACAO[c.reacao];
   if (peso !== undefined) {
     const { clipe } = clipeDe(clipes, c.jeito, 'reagir');

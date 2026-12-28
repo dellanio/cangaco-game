@@ -44,7 +44,18 @@ function alvoDaTarefa(estado: GameState, t: Tarefa | undefined): { readonly x: n
   return null;
 }
 
-export function gestoDaUnidade(estado: GameState, u: Unidade, militar: boolean): Gesto {
+/**
+ * Quem atira olha para o alvo de verdade, e nao para a mais perto das oito direcoes da regra, que nao o vira a cada tiro.
+ * Alvo no escuro nao vira ninguem: o corpo de quem se ve nao denuncia quem nao se ve.
+ */
+function giroDaMira(estado: GameState, u: Unidade, vejo: (id: string) => boolean): number | null {
+  const id = u.fsm === 'atirando' ? u.fsmData.alvoUnidade : undefined;
+  const alvo = id === undefined || !vejo(id) ? undefined : estado.unidades.porId[id];
+  return alvo === undefined ? null : olhar(alvo.gx - u.gx, alvo.gy - u.gy);
+}
+
+/** `vejo`: se o lado da pagina enxerga a unidade. */
+export function gestoDaUnidade(estado: GameState, u: Unidade, militar: boolean, vejo: (id: string) => boolean): Gesto {
   const p = posicaoDaUnidade(estado, u);
   const x = p.gx + 0.5; const z = p.gy + 0.5;
   if (militar) {
@@ -53,7 +64,7 @@ export function gestoDaUnidade(estado: GameState, u: Unidade, militar: boolean):
     return {
       clipe: naLuta ? 'atacar' : reza ? 'converter' : null, x, z,
       recarga: naLuta ? u.fsmData.recarga ?? gameData.combate.ticksCadenciaDeAtaque : null,
-      giro: giroDaDirecao(u.direcao ?? 4), carga: null, ferramenta: true,
+      giro: giroDaMira(estado, u, vejo) ?? giroDaDirecao(u.direcao ?? 4), carga: null, ferramenta: true,
     };
   }
   const tarefa = u.fsmData.tarefa === undefined ? undefined : estado.jobs.tarefas.porId[u.fsmData.tarefa];

@@ -11,7 +11,7 @@ import type { VisaoLocal } from '../ponte/visao-local';
 import type { CamadaDePredios } from '../predios/camada';
 import { focosDaCasa } from './focos';
 import type { Foco } from './focos';
-import { marcaDoGolpe } from './golpes';
+import { bocaDoCano, marcaDoGolpe } from './golpes';
 import type { Golpe } from './golpes';
 import { JEITO, Particulas } from './particulas';
 import { RECEITA } from './receitas';
@@ -23,7 +23,7 @@ const BAFO = 0.34;
 const ENTRE_CHAMAS = 0.035;
 /** Passos em que o entulho ainda fumega. */
 const FUMEGA = 260;
-const COR = { fumaca: [0.62, 0.57, 0.51], fuligem: [0.10, 0.085, 0.075], poeira: [0.55, 0.40, 0.26], lasca: [0.42, 0.26, 0.13], sangue: [0.30, 0.03, 0.02], fogo: [1.0, 0.24, 0.025], brasa: [1.0, 0.62, 0.20], aco: [1.0, 0.93, 0.74], luz: [0.88, 0.95, 1.0], polvora: [0.86, 0.83, 0.77], clarao: [1.0, 0.72, 0.22], po: [0.80, 0.66, 0.47], pancada: [1.0, 0.80, 0.28], mortal: [0.90, 0.10, 0.04], risco: [1.0, 0.56, 0.06] } as const;
+const COR = { fumaca: [0.62, 0.57, 0.51], fuligem: [0.10, 0.085, 0.075], poeira: [0.55, 0.40, 0.26], lasca: [0.42, 0.26, 0.13], sangue: [0.30, 0.03, 0.02], fogo: [1.0, 0.24, 0.025], brasa: [1.0, 0.62, 0.20], aco: [1.0, 0.93, 0.74], luz: [0.88, 0.95, 1.0], polvora: [0.86, 0.83, 0.77], clarao: [1.0, 0.72, 0.22], po: [0.80, 0.66, 0.47], pancada: [1.0, 0.80, 0.28], mortal: [0.90, 0.10, 0.04], vento: [0.80, 0.88, 0.94] } as const;
 
 export interface Efeitos {
   readonly particulas: Particulas;
@@ -65,15 +65,15 @@ export function criarEfeitos(cena: Scene, a: Ambiente, acervo: Acervo, alturas: 
   const respingo = (g: Golpe, y: number, quantas: number): void => {
     for (let i = 0; i < quantas; i += 1) soltar(RECEITA.lasca, g.x + s(0.05), y + 0.6 + s(0.05), g.z + s(0.05), g.dx * 0.8 + s(0.6), 0.7 + p.acaso() * 0.8, g.dz * 0.8 + s(0.6), COR.sangue);
   };
-  /** Um golpe, uma resposta. O acerto deixa a marca da arma no corpo; erro risca um arco ao lado; no chao, so terra; quem cai levanta po. */
+  /** Um golpe, uma resposta. O acerto deixa a marca da arma no corpo; o erro, so o vento da lamina na frente de quem bateu; no chao, so terra; quem cai levanta po. */
   function golpear(g: Golpe): void {
     const y = alturas.em(g.x, g.z);
     if (g.tipo === 'disparo') {
       if (g.arma !== 'virote') return;
-      const [x, z] = [g.x + g.dx * 0.55, g.z + g.dz * 0.55];
-      soltar(RECEITA.clarao, x, y + 0.62, z, 0, 0, 0, COR.clarao, naTela(g.dx, g.dz));
-      for (let i = 0; i < 4; i += 1) soltar(RECEITA.fumacaDoTiro, x + g.dx * i * 0.13, y + 0.62, z + g.dz * i * 0.13, g.dx * (0.75 - i * 0.12) + s(0.08), 0.14 + p.acaso() * 0.14, g.dz * (0.75 - i * 0.12) + s(0.08), COR.polvora);
-      for (let i = 0; i < 3; i += 1) soltar(RECEITA.fagulha, x, y + 0.62, z, g.dx * 1.6 + s(0.7), 0.4 + p.acaso() * 0.6, g.dz * 1.6 + s(0.7), COR.brasa);
+      const boca = bocaDoCano(g.x, g.z, g.dx, g.dz); const { x, z } = boca; const alto = y + boca.alto;
+      soltar(RECEITA.clarao, x, alto, z, 0, 0, 0, COR.clarao, naTela(g.dx, g.dz));
+      for (let i = 0; i < 4; i += 1) soltar(RECEITA.fumacaDoTiro, x + g.dx * i * 0.13, alto, z + g.dz * i * 0.13, g.dx * (0.75 - i * 0.12) + s(0.08), 0.14 + p.acaso() * 0.14, g.dz * (0.75 - i * 0.12) + s(0.08), COR.polvora);
+      for (let i = 0; i < 3; i += 1) soltar(RECEITA.fagulha, x, alto, z, g.dx * 1.6 + s(0.7), 0.4 + p.acaso() * 0.6, g.dz * 1.6 + s(0.7), COR.brasa);
     } else if (g.tipo === 'acerto') {
       const marca = marcaDoGolpe(g.arma, gente.vivos.get(g.de)?.jeito ?? null); const rumo = naTela(g.dx, g.dz);
       // o talho atravessa o corpo; a estocada entra no rumo do golpe; a estrela cai de qualquer jeito
@@ -84,8 +84,10 @@ export function criarEfeitos(cena: Scene, a: Ambiente, acervo: Acervo, alturas: 
       // o corpo bate no chao meio segundo depois
       if (g.matou) for (let i = 0; i < 3; i += 1) soltar(RECEITA.poeiraDaQueda, g.x + g.dx * 0.25 + s(0.22), y + 0.06, g.z + g.dz * 0.25 + s(0.16), s(0.3), 0.12, s(0.22), COR.po, null, 0.5);
     } else if (g.tipo === 'erro') {
-      // passa ao lado: o risco sai fora do corpo, nunca em cima dele
-      if (g.arma === 'corpo') soltar(RECEITA.erro, g.x - g.dz * 0.34 - g.dx * 0.1, y + 0.55, g.z + g.dx * 0.34 - g.dz * 0.1, 0, 0, 0, COR.risco, naTela(g.dx, g.dz));
+      // o arco nasce na mao de quem bateu e nao chega ao corpo do outro: a marca quente e so de quem apanhou
+      const quem = g.arma === 'corpo' ? gente.vivos.get(g.de) : undefined;
+      const [x, z] = quem === undefined ? [g.x - g.dx * 0.75, g.z - g.dz * 0.75] : [quem.x1 + g.dx * 0.22, quem.z1 + g.dz * 0.22];
+      if (g.arma === 'corpo') soltar(RECEITA.erro, x, y + 0.55, z, 0, 0, 0, COR.vento, naTela(g.dx, g.dz));
       else poeira(g.x + g.dx * 0.42, g.z + g.dz * 0.42, 2, 0.06, 0.7);
     } else if (g.tipo === 'chao') poeira(g.x + g.dx * 0.08, g.z + g.dz * 0.08, 3, 0.07, 0.75);
     else if (g.tipo === 'casa') { lascas(g.x, y + 0.55, g.z, 3, COR.lasca); poeira(g.x - g.dx * 0.1, g.z - g.dz * 0.1, 1, 0.08, 0.6); }
@@ -124,7 +126,8 @@ export function criarEfeitos(cena: Scene, a: Ambiente, acervo: Acervo, alturas: 
         // a investida corre dentro da propria poeira, em qualquer perfil: e o que a separa da marcha
         if (corre && estado.unidades.porId[c.id]?.fsm === FSM_EM_CARGA) carreira(c.x1, c.z1, c.g1, 2, 0.12);
         // o cavalo a galope tambem: e por ela que se ve de longe de onde vem a cavalaria
-        else if (corre && passou && c.familia === 'montado' && c.nome.endsWith('.correr')) carreira(c.x1, c.z1, c.g1, 3, 0.10);
+        // um bafo por passo, e mais dois quando o casco bate: a trilha nao abre buraco
+        else if (corre && c.familia === 'montado' && c.nome.endsWith('.correr')) carreira(c.x1, c.z1, c.g1, passou ? 3 : 1, 0.08);
         else if (!poeiraDePasso && corre) continue;
         else if (corre && passou && c.familia === 'montado') poeira(c.x1, c.z1, 2, 0.12, 0.42);
         else if (corre && passou && gente.vivos.size < 200) poeira(c.x1, c.z1, 1, 0.05, 0.22);

@@ -85,7 +85,7 @@ export function criarCamadaDeGente(cena: Scene, a: Ambiente, acervo: Acervo, fra
         const u = estado.unidades.porId[id];
         if (u === undefined) continue;
         if (dentro.has(id) || !visao.unidade(id)) { vivos.delete(id); continue; }
-        const g = gestoDaUnidade(estado, u, MILITARES.has(u.tipo));
+        const g = gestoDaUnidade(estado, u, MILITARES.has(u.tipo), (quem) => visao.unidade(quem));
         let c = vivos.get(id);
         if (c === undefined || c.tipo !== u.tipo || c.lado !== u.lado) {
           const m = acervo.gente.get(u.tipo);
