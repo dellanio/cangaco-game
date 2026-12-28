@@ -22,6 +22,8 @@ const VILA = 'docs/propostas/evidencias/cadeias/vila.json';
 const TETOS = { chamadas: 150, triangulos: 1_200_000, texturaMiB: 256 };
 /** Quanto tempo o quadro e medido, e quanto a partida anda de verdade antes disso: com fumaca, poeira e golpe no ar. */
 const MEDIDA_MS = 4000; const AQUECE_MS = 2500;
+/** A forca da chuva, de 0 a 1, que a cena da chuva precisa ter no quadro da foto. */
+const CHUVA_MINIMA = 0.9;
 
 /**
  * nome -> pagina, camera e o que a mao faz. `passos`: quanto a partida anda antes de a camera chegar. `aberta`: sem nevoa, como nas partidas que a
@@ -37,7 +39,8 @@ const CENAS = [
   { nome: 'forte', busca: '?campanha=fase-10-cabedelo&pausado', aberta: true, gx: 104, gy: 52, px: 44, clima: 'chuva', mao: 'entendi' },
   { nome: 'feira', busca: '?campanha=fase-05-campina-grande&pausado', aberta: true, gx: 64, gy: 63, px: 60, clima: 'chuva', mao: 'entendi' },
   { nome: 'cidade', busca: '?campanha=fase-09-joao-pessoa&pausado', aberta: true, gx: 78, gy: 70, px: 22, clima: 'chuva', mao: 'entendi' },
-  { nome: 'chuva', busca: '?recorte&pausado', gx: 33, gy: 33, px: 44, clima: 'chuva', passos: 300, mao: 'entendi' },
+  // a partida abre com sol, e a primeira pancada so chega perto do passo 700 (efeitos/chuva.ts): aqui a camera chega no meio dela
+  { nome: 'chuva', busca: '?recorte&pausado', gx: 33, gy: 33, px: 44, clima: 'chuva', passos: 1000, chove: true, mao: 'entendi' },
   // o inverno e a transicao somam 3.600 passos: aqui a mesma vila esta no meio da seca, e o relogio do sol diz isso
   { nome: 'seca', busca: '?recorte&pausado', gx: 33, gy: 33, px: 44, clima: 'seca', passos: 5000, mao: 'entendi' },
   { nome: 'fim', busca: `?campanha=${FASE}&pausado`, gx: 24, gy: 24, px: 44, clima: 'chuva', mao: 'fim' },
@@ -168,9 +171,12 @@ try {
     await aba.evaluate(() => { window.__sertao.laco.pausar(); });
     const textura = await memoriaDeTextura(aba);
     // o carimbo de "PAUSADO" nao entra na foto: ela mostra o quadro da partida andando
-    const foto = await fotografar(aba, path.join(onde, `${c.nome}.jpg`), { cena: c.nome, gesto });
-    const linha = { cena: c.nome, foto, gesto, custo: { ...custo, texturaMiB: textura.MiB } };
+    await aba.addStyleTag({ content: '#minimapa .aviso-tempo { visibility: hidden; }' });
+    const chuva = await aba.evaluate(() => window.__sertao.palco.mundo.ambiente.uChuva.value);
+    const foto = await fotografar(aba, path.join(onde, `${c.nome}.jpg`), { cena: c.nome, gesto, chuva });
+    const linha = { cena: c.nome, foto, gesto, chuva, custo: { ...custo, texturaMiB: textura.MiB } };
     afirmar(foto.perfil === perfil && foto.camera.pxPorCelula === c.px && foto.clima === c.clima, `${nome}: perfil ${foto.perfil}, ${foto.camera.pxPorCelula} px por celula, ${foto.clima}`);
+    if (c.chove === true) afirmar(chuva >= CHUVA_MINIMA, `${nome}: chove no quadro da foto, com forca ${chuva.toFixed(2)}`);
     afirmar(foto.semModelo.length === 0, `${nome}: ${foto.semModelo.length} pecas sem modelo`);
     afirmar(custo.chamadas <= TETOS.chamadas && custo.triangulos <= TETOS.triangulos && textura.MiB <= TETOS.texturaMiB, `${nome}: ${custo.fps} FPS, ${custo.chamadas} chamadas, ${custo.triangulos} triangulos, ${textura.MiB} MiB`);
     if (c.calma === true) {
