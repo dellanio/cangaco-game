@@ -12026,6 +12026,63 @@ Segunda avaliação às cegas (28/12): 2,2 no perfil alto e 2,1 no leve, contra 
 4. Em `sertao.html`, com altura de tela para isso, o minimapa ocupa a moldura toda: num mapa quadrado sobra no máximo 10% da largura de cada lado. A 768 de altura o cartão de construir continua inteiro.
 5. Provado na tela em 1366×768 e 1920×1080, nas provas da tropa e da dica, sem texto cortado nem botão coberto.
 
+#### K-ARTE-MIRA-NO-ALVO — a arma aponta para onde o tiro vai
+Terceira avaliação independente (28/12): o cano aponta para um lado e a bala vai para outro. Medido em 1.054 disparos: o bacamarte erra o alvo em 31° na mediana e 59° no pior caso, e o arco do bodoque abre 38° do rumo do corpo. A regra só vira a tropa em oito direções; o desenho copiava.
+**Aceite (escrito antes do código):**
+1. No passo do disparo, numa luta de 60 contra 60, o cano aponta para o alvo com erro de até 10° em todo tiro, e a mão do arco fica a até 15° do rumo. Só o desenho muda: nenhum arquivo de `src/sim/` ou `data/`. Sem alvo, o corpo volta à direção da regra.
+2. Clarão, fumaça e bala do bacamarte nascem a até 0,08 célula da boca do cano, medida no esqueleto do jogo, nas oito direções e entre elas.
+3. Erro e acerto têm cor e lugar diferentes: o golpe que passa deixa um risco claro junto da arma de quem bateu, fora do corpo do outro; o que pega marca o corpo.
+4. A poeira do galope sai em todo passo da carreira, sem buraco maior que a largura de uma nuvem.
+5. As partículas continuam dentro do limite com 300 em combate. Filme de perto do cano, do bodoque e do montado aberto nos dois perfis.
+
+#### K-ARTE-FEIRA-EM-MOVIMENTO — a feira e a capital têm vida sem inventar gente
+Terceira avaliação independente (28/12): a feira de Campina Grande e as ruas de João Pessoa parecem paradas e vazias. O avaliador pediu gente. O aceite de K-ARTE-LUGAR-HABITADO diz que figura humana na tela é sempre alguém do jogo, e ele continua valendo.
+**Aceite (escrito antes do código):**
+1. Na fase 5 os bichos se mexem: o jumento e as cabras baixam a cabeça e balançam o rabo, e há galinhas soltas que ciscam e andam aos pulos. O pano dos toldos e as bandeirolas balançam com o vento único do mapa. Um tacho de comida solta fumaça.
+2. Na fase 9 há fumaça de fogão em parte das casas, roupa no varal ao vento e bicho solto na rua. Um quadro da cena `cidade` mostra pelo menos seis dessas coisas.
+3. Nada disso entra na simulação, na seleção, no minimapa ou nas contas. Nada pisa em rocha, água, casa, rua do jogador ou mercadoria. A mesma fase dá sempre o mesmo desenho, e o lado local só vê o bicho e a fumaça do lugar que está vendo agora.
+4. Movimento reduzido e perfil leve tiram o que é enfeite, na ordem que já existe, e a peça parada continua no lugar.
+5. As bancas da Feira deixam de ter pentágonos lisos: montes de grão, fruta e farinha com volume, legíveis a 44 pontos por célula, dentro do limite de triângulos do prédio.
+6. Nenhuma figura humana nova: o teste compara os corpos desenhados com as unidades do estado, nas duas fases.
+
+#### K-ARTE-CHAO-COM-DESENHO — o chão tem coisa para ver no zoom de trabalho e de longe
+O avaliador vê ruído borrado e manchas quadradas no chão vazio de `batalha`, `batalha-longe` e `forte`.
+**Aceite (escrito antes do código):**
+1. No chão aberto aparecem quatro formas que se reconhecem a 44 e a 22 pontos por célula: afloramento de lajedo rente, barro gretado, leito seco com seixo e areia lavada, e trilha de bicho. Saem do lugar no mapa, e não do estado.
+2. Num quadro da câmera de trabalho em chão aberto (40 × 24 células) há pelo menos três formas diferentes, em qualquer lugar dos dez mapas da campanha onde haja 60% de chão livre.
+3. Nenhuma parece obstáculo: tudo rente, sem sombra projetada, e some debaixo de rua, roça e casa. A pedra e a terra boa da regra continuam a se distinguir delas.
+4. As manchas de terra e capim não mostram quina reta nem quadrado da célula.
+5. O quadro continua dentro de 150 chamadas e 1,2 milhão de triângulos, e as metas de quadros por segundo dos dois perfis são medidas de novo.
+
+#### K-ARTE-MURO-SEM-VAO — a ruína do forte liga os panos de muro
+No mapa de Cabedelo o muro só existe onde a regra tem rocha, e os panos ficam soltos no capim.
+**Aceite (escrito antes do código):**
+1. Entre dois panos do mesmo muro, o vão por onde se passa mostra o alicerce do muro, rente ao chão e quebrado, de ponta a ponta. A passagem continua a se ler como passagem.
+2. Nenhuma célula muda de regra, e o alicerce some debaixo de casa e rua.
+3. Em João Pessoa as ruas entre as quadras têm calçamento desenhado, com beira e meio diferentes do chão batido da praça, e a frente das casas não forma uma linha só: de quadra para quadra ela recua até 0,3 célula, sem sair do lote.
+
+#### K-ARTE-LUZ-E-TAIPA — a sombra diz a altura, e a parede diz de que é feita
+**Aceite (escrito antes do código):**
+1. A luz continua uma só, de cima e levemente do sul, sem lado leste-oeste. No sol aberto a sombra no chão mede entre 0,5 e 0,65 da altura de quem a faz; na pancada de chuva ela quase some.
+2. As duas águas do telhado têm tom diferente no sol: a do sul pelo menos 15% mais clara que a do norte, medida na foto.
+3. A parede de taipa mostra o que é a 60 pontos por célula: vara cruzada aparente, barro gretado e reboco caído. Tábua continua tábua.
+
+#### K-TELA-BATALHA-DE-LONGE — a batalha afastada se lê por bando e por classe
+**Aceite (escrito antes do código):**
+1. Abaixo de 30 pontos por célula, cada bando de quatro ou mais mostra um só símbolo de classe no meio dele (lâmina, haste, tiro, cavalo), na cor do lado e com contorno, do mesmo tamanho na tela. O símbolo não aparece no zoom de trabalho.
+2. De longe, o anel branco de quem está escolhido é mais fino que a cor do bando dentro dele, e lascas, riscos e estrelas de golpe dão lugar à fumaça e à queda.
+3. A marca de ameaça não é vermelha, porque o jogador pode ser o bando coral: tem uma cor que nenhum dos quatro bandos usa, com contorno escuro. Só aparece em quem pode ferir a tropa escolhida agora.
+4. A linha do alcance do tiro para na beira do que o lado já descobriu.
+5. O inimigo no escuro não ganha símbolo, e o símbolo de um bando meio escondido conta só quem se vê.
+
+#### K-TELA-PAPEL-ARRUMADO — os retalhos que sobram na interface
+**Aceite (escrito antes do código):**
+1. Na tela do fim (vitória ou derrota) não há caixa nem etiqueta de dica.
+2. A palavra "Dica" não tem mais o canto preto solto ao lado.
+3. O "+N" da barra da tropa diz também quantos há de cada classe entre os que não couberam, na dica do botão e num resumo curto que cabe nele.
+4. O nome da estação tem contraste de pelo menos 4,5 para 1 com o fundo dele.
+5. Provado em 1366×768 e 1920×1080, sem texto cortado.
+
 #### K-ENTREGA-CPU-NA-RADEON — de onde vem o processador do perfil leve
 Medido em 27/12: na Radeon a mediana do processador por quadro ficou entre 12 e 21 ms, e a cena `obra` a 39 FPS, com pior quadro de 66,5 ms.
 **Aceite (escrito antes do código):** um perfil do navegador na cena `obra` e na vila de 120, na Radeon, diz em que função o tempo é gasto e quanto dele é espera da placa. Se a causa estiver no nosso código, ela é corrigida, com o
