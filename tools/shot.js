@@ -21,7 +21,6 @@ const { comSubabaAutomatica } = require('./shots/_subaba');
 const {
   derrubarServidor, portaJaResponde, mensagemDePortaOcupada, gravarRegistro, apagarRegistro, liberarViteOrfao,
 } = require('./_servidor');
-const { argumentosDaConexao } = require('./_conexao-local');
 
 // Fixa e fora da faixa padrao do vite dev, evita colisao. `CANGACO_SHOT_PORTA`
 // troca a porta para uma segunda arvore de trabalho rodar roteiro ao mesmo
@@ -172,7 +171,7 @@ async function main() {
     // pinado nao existe (sessao de nuvem: o ambiente traz outra revisao e nao
     // deixa baixar). Sem a variavel, o comportamento e o de sempre.
     const executablePath = process.env.CANGACO_CHROMIUM;
-    browser = await chromium.launch({ ...(executablePath ? { executablePath } : {}), args: [...argumentosDaConexao()] });
+    browser = await chromium.launch(executablePath ? { executablePath } : {});
     // I-TELA-SUBABAS-DO-CONSTRUIR: o botao de predio mirado pelo roteiro tem a sub-aba aberta antes
     const page = comSubabaAutomatica(await browser.newPage({ viewport: VIEWPORT }));
     // CANGACO_SHOT_NUVEM=1: a sessao de nuvem sai por um proxy que nao entrega a

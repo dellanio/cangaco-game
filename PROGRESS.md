@@ -3705,17 +3705,16 @@ com upstream em `origin/3d/claude-igreja`; portão de envio ligado neste reposit
   - **Hipótese, não provada:** que esta seja a causa da página que não ficou pronta em 90 s no teste de meio segundo. O sintoma é o mesmo. Na falha de hoje houve também um erro ao buscar `src/main.ts` do servidor local, que a fonte não explica;
     o registro de falhas passa a trazer o endereço, para a próxima vez.
   - **Preço, aceito:** a mudança está em entradas de 41 provas, inclusive a campanha pela interface. Todas são refeitas, antes das medidas longas.
-- **K-ENTREGA-PAGINA-ABRE-SEMPRE (o roteiro não perde a página por uma conexão local que expira) — concluído.** `b0-mesma-partida` reprovou sete vezes em oito neste computador: um módulo do jogo não chegava, com `net::ERR_CONNECTION_TIMED_OUT`
-  do servidor do próprio roteiro.
-  - **Verificado no registro de rede do navegador, em rodada que falhou:** uma única tentativa a `127.0.0.1:5175` expirou em 1,02 s (erro 10060 do Windows), com sete vizinhas aceitas em até 20 ms, no mesmo segundo.
-  - **Causa do prazo curto, verificada no código e no programa:** o Chromium desliga, no Windows, o reenvio do pedido de conexão com a própria máquina (`kEnableWindowsTcpLoopbackFastFail`, `net/socket/tcp_socket_win.cc`). Uma perda vira conexão
-    expirada. Medido aqui numa porta fechada: 1 a 3 ms com o ajuste, 262 a 2.031 ms sem ele.
-  - **Sem causa achada:** por que o Windows perde o primeiro pedido. Refutados com medida: a fonte do título, o IPv6, a perda geral da conexão local (nenhuma em 30.000), a pausa entre rajadas e o servidor travado por saída que ninguém lê.
-    Este último trava mesmo depois de 64 KB, mas o Vite escreve 1,7 KB por corrida.
-  - **Conserto:** `tools/_conexao-local.js` devolve ao navegador das ferramentas o reenvio normal do Windows. O jogo não muda. Um teste compara a lista com a do Playwright instalado, porque o Chromium só obedece ao último `--disable-features`.
+- **K-ENTREGA-PAGINA-ABRE-SEMPRE (o roteiro não perde a página por uma conexão local que expira) — concluído, na terceira explicação.** `b0-mesma-partida` reprovava quase sempre neste computador: um módulo do jogo, ou o canal de recarga do Vite,
+  não chegava, com `net::ERR_CONNECTION_TIMED_OUT` do servidor do próprio roteiro.
+  - **Causa, verificada na porta:** o servidor do Vite fecha a conexão ociosa aos 5 s, que é o padrão do Node. O Windows guarda aquele par de portas em `TIME_WAIT`; o navegador volta pela mesma porta de saída, e o pedido fica sem resposta. Em três
+    rodadas o olheiro de portas viu quatro pedidos presos por muitos segundos (de 32 a 130 leituras a cada 0,4 s), e nos quatro havia o mesmo par em `TIME_WAIT` do lado do servidor.
+  - **Conserto:** `tools/conexao-viva.mjs`, um plugin das três configurações do Vite: em `dev` e em `preview`, quem fecha a conexão é o navegador. O build não muda. Vale também para quem joga pelo servidor de desenvolvimento.
+  - **Verificado:** três rodadas seguidas com código 0 (21:50, 21:55 e 22:00 de 27/12), sem nenhuma conexão presa. O teste sobe os servidores de verdade; antes do conserto lia 5000 no lugar de 0.
+  - **Duas explicações minhas, erradas:** o IPv6, refutado porque a perda se repetiu em IPv4; e o Chromium, que no Windows não reenvia pedido de conexão local. Esta segunda é um fato do programa, mas não a causa: com o reenvio ligado a prova passou três
+    vezes e reprovou às 21:23. O ajuste do navegador que ela trouxe (`5bbb763e`) foi retirado. O registro daquela reprovação não ficou no placar: descartei-o junto com duas provas do mesmo minuto, que esta mudança já deixava velhas.
   - **Defeito vizinho, consertado:** quatro roteiros `K-*` passavam o prazo no lugar do argumento da função, e os 60 s escritos valiam 30.
-  - **Verificado:** depois do conserto, `K-TELA-SERTAO-PAGINA` saiu com código 0 três vezes seguidas (21:01, 21:06 e 21:12 de 27/12); antes, uma em oito. O teste novo tem 8 casos e falhava em 4 deles antes do código.
-  - **Preço, aceito:** `tools/sertao/navegador.mjs` é entrada de quase todas as provas de tela; elas já estavam para refazer por causa da fonte. O ajuste novo entrou nas entradas de 32 casos.
+  - **Hipótese, não provada:** que esta seja a página que não ficou pronta em 90 s no teste de meio segundo, em que o servidor é o de `preview`, com os mesmos 5 s.
 - **K-ENTREGA-PROVA-NO-BUILD-ATUAL (a prova de tela só roda no build do código que está na árvore) — concluído.** Correção de um registro meu: a prova das cadeias das 19:39 de 27/12 foi dada como válida para o conserto da fonte, e rodou no `dist-sertao`
   das 18:32, de antes dele.
   - **Verificado:** o CSS daquele build ainda importava a fonte do Google. O placar comparava o código-fonte e não o build; `b5-cadeias-no-build` já estava velha por outro motivo e é refeita.

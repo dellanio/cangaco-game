@@ -3,12 +3,13 @@
 import { cpSync, rmSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { defineConfig } from 'vite';
+import { conexaoViva } from './tools/conexao-viva.mjs';
 import { peleDoSertao } from './tools/sertao/pele.mjs';
 
 const commit = execFileSync('git', ['rev-parse', '--short', 'HEAD'], { encoding: 'utf8' }).trim();
 export default defineConfig({
   define: { __COMMIT_DO_BUILD__: JSON.stringify(commit) },
-  plugins: [peleDoSertao(), {
+  plugins: [peleDoSertao(), conexaoViva(), {
     name: 'so-a-arte-nova',
     apply: 'build',
     writeBundle() {

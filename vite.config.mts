@@ -3,6 +3,7 @@
 // o valor e `desconhecido`. O resto e o padrao do Vite, como antes deste arquivo existir.
 import { execSync } from 'node:child_process';
 import { defineConfig } from 'vite';
+import { conexaoViva } from './tools/conexao-viva.mjs';
 import { peleDoSertao } from './tools/sertao/pele.mjs';
 
 function commitDoBuild(): string {
@@ -15,6 +16,6 @@ function commitDoBuild(): string {
 
 export default defineConfig({
   // K-TELA-SERTAO-PAGINA: so age no pedido `estilo.css?sertao`, que so a sertao.html faz
-  plugins: [peleDoSertao()],
+  plugins: [peleDoSertao(), conexaoViva()],
   define: { __COMMIT_DO_BUILD__: JSON.stringify(commitDoBuild()) },
 });
