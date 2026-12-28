@@ -11955,6 +11955,41 @@ perfil: toda nota ≥ 2 e média ≥ 2,3. Reprovação direta: sem quadro jogáv
 foto que não tiver isso. Motivo: a partida abre com sol, e a primeira pancada só chega perto do passo 700; a cena parava perto do 360 e mostrava só o verde do inverno. O carimbo
 "PAUSADO", que cobre o minimapa enquanto a partida está parada para a foto, também sai do quadro, como o comentário da ferramenta já prometia.
 
+**A primeira avaliação reprovou (2026-12-27).** Um avaliador que não viu as notas nem o diário deu média 1,9 nos dois perfis, com nota 1 em movimento e efeitos. As minhas notas, guardadas antes de ler as
+dele, davam 2,3, o mínimo exato. Vale a dele. As correções são os cinco itens abaixo, e a régua volta a ser fotografada e avaliada do mesmo jeito: por quem não viu nota nem diário, com as fotos, os filmes e os números.
+**Emenda (2026-12-28, antes do código):** a nota gravada em `critica.json` é a menor entre a do avaliador independente e a minha, categoria por categoria, e as duas ficam escritas nele.
+
+#### K-ARTE-GOLPE-QUE-SE-LE — tiro, pancada, erro, investida e queda legíveis no zoom de trabalho
+Causa medida: a 44 pontos por célula a lasca do golpe tem 1,3 ponto de raio, e a fumaça do bacamarte, 10, já quase apagada. O galope fora da investida não levanta poeira que se veja.
+**Aceite (escrito antes do código):**
+1. Teste com a mesma conta do shader, a 44 e a 22 pontos por célula: a fumaça do tiro chega a pelo menos 18 pontos de diâmetro, o clarão da boca a 10, a marca da pancada a 14, a do erro a 12, a poeira da investida e do galope a 16 e a
+   poeira da queda a 18. Lasca e fagulha nunca têm menos de 3.
+2. Pancada e erro têm formas diferentes, e não só cores: a pancada é uma estrela de xilogravura no corpo de quem apanhou; o erro, um risco em arco ao lado dele.
+3. A marca não esconde a figura: dura até 0,35 s de jogo, e nenhum efeito do golpe passa de 0,75 de opacidade por cima do corpo além desse tempo.
+4. Um evento continua dando uma resposta só (K-TELA-GOLPE-A-GOLPE, a contagem quadro a quadro), e o anel de partículas do golpe não estoura com 300 em combate a 3×.
+5. No build, a mesma batalha no mesmo passo, a 44 pontos, com e sem os efeitos: as fotos mostram tiro, pancada, erro, galope e queda. Nos dois perfis.
+
+#### K-ARTE-QUEDA-DO-CORPO — quem morre cai, e não deita de braços abertos
+**Aceite (escrito antes do código):** no fim da queda os dois braços ficam junto do corpo ou sobre ele, um de cada jeito, e nenhuma mão passa de 0,30 célula do eixo do tronco (hoje abrem como espantalho). A prova é a conta dos ossos no
+último quadro do clipe, para todos os jeitos a pé, e a foto a 80 e a 44 pontos.
+
+#### K-ARTE-SILHUETA-POR-ARMA — a tropa a pé se distingue pelo contorno
+**Aceite (escrito antes do código):**
+1. Os papéis a pé (lâmina, haste, cano, bodoque e padre) têm contornos diferentes a 44 pontos, vistos de cima, sem cor: o tamanho e o jeito do chapéu, o comprimento da arma e o porte. A medida é a área que não coincide entre duas silhuetas
+   do mesmo giro, em repouso: pelo menos 25% da maior, para todo par de papéis.
+2. Os retratos da barra da tropa mostram a arma e o chapéu do tipo, e não há dois tipos com o mesmo retrato.
+3. O teto de triângulos por pessoa do prompt (§7) continua valendo nos três níveis.
+
+#### K-ARTE-LUGAR-HABITADO — a capital e a feira deixam de parecer carimbo
+**Aceite (escrito antes do código):**
+1. Toda casa da cidade e toda peça grande do cenário tem sombra de contato, como as casas da vila.
+2. Na capital, telhado, altura e fachada variam de casa para casa por um sorteio fixo da célula, e há objetos de rua. Nenhuma célula do jogo muda: o teste compara o mapa e os caminhos antes e depois.
+3. A feira de Campina Grande tem carga, bicho e carroça em volta das barracas. Não entra gente que a simulação não conhece: figura humana na tela é sempre alguém do jogo.
+
+#### K-TELA-ORDENS-DA-TROPA-UMA-VEZ — os comandos da tropa num lugar só
+**Aceite (escrito antes do código):** em `sertao.html`, com tropa escolhida, cada ordem (Alimentar, fileira, Parar, Dividir, Juntar, Investida) aparece uma vez, na barra de baixo. O painel da esquerda fica com a composição e a condição do
+grupo. Atalhos e comandos continuam iguais, e `/` e `/three.html` ficam como estão.
+
 #### K-ENTREGA-TESTE-COM-PESSOAS — o teste de meio segundo, pronto para o operador aplicar
 O prompt da meta (§8) pede o teste preparado; a resposta das pessoas fica pendente do operador.
 **Aceite (escrito antes do código):**
