@@ -11972,11 +11972,12 @@ O título usa uma fonte do Google, pedida por `@import` dentro de `src/ui/estilo
 
 #### K-ENTREGA-PAGINA-ABRE-SEMPRE — o roteiro não perde a página por uma conexão local que expira
 Em 2026-12-27 `b0-mesma-partida` reprovou sete vezes em oito. O navegador perdeu uma conexão com o servidor do próprio roteiro, e um módulo do jogo não carregou.
-**Emenda (antes do código).** A primeira versão deste aceite punha o servidor em `127.0.0.1`, por supor que a culpa era do IPv6. Medido e refutado: a perda se repetiu em IPv4. A causa está no Chromium: em conexão com a própria máquina, no Windows, ele desliga o reenvio (`kEnableWindowsTcpLoopbackFastFail`, `net/socket/tcp_socket_win.cc`), e uma única perda vira conexão expirada em 1 s.
+**Emendas (cada uma antes do código dela).** A primeira versão culpava o IPv6, e a perda se repetiu em IPv4. A segunda culpava o Chromium, que no Windows não reenvia pedido de conexão local; com o reenvio ligado, a prova passou três vezes e reprovou na quarta. A causa, vista na porta: o servidor do Vite fecha a conexão ociosa depois de 5 s, o Windows guarda aquele par de portas em `TIME_WAIT`, o navegador volta pela mesma porta de saída, e o pedido fica sem resposta, reenviado ou não.
 **Aceite:**
-1. `tools/shot.js` e os três abridores de `tools/sertao/` (`navegador`, `alocacao`, `paginas`) abrem o Chromium com esse ajuste desligado, sem perder nenhum dos que o Playwright já desliga. Um teste compara a nossa lista com a do Playwright instalado, porque o Chromium só obedece à última.
-2. Nos roteiros `K-*` de `tools/shots/`, o prazo escrito numa espera é o que vale. Hoje quatro passam `{ timeout }` no lugar do argumento da função, e 60 s viram 30 s; `/three.html` levou até 31,4 s para abrir. Os roteiros mais antigos têm o mesmo engano com prazos de 10 a 20 s: consertar ali apertaria a espera, e eles ficam como estão.
-3. `b0-mesma-partida` sai com código 0 três vezes seguidas.
+1. Os servidores que as provas e o desenvolvimento usam (as três configurações do Vite, em `dev` e em `preview`, e o de `tools/sertao/paginas.mjs`) não fecham conexão ociosa: quem fecha é o navegador. Teste no servidor de verdade.
+2. O ajuste do Chromium da segunda versão sai, para as provas usarem o navegador como ele é.
+3. Nos roteiros `K-*` de `tools/shots/`, o prazo escrito numa espera é o que vale. Hoje quatro passam `{ timeout }` no lugar do argumento da função, e 60 s viram 30 s; `/three.html` levou até 31,4 s para abrir. Os roteiros mais antigos têm o mesmo engano com prazos de 10 a 20 s: consertar ali apertaria a espera, e eles ficam como estão.
+4. `b0-mesma-partida` sai com código 0 três vezes seguidas, e o olheiro de portas não vê conexão presa na porta do servidor.
 
 #### K-ENTREGA-PROVA-NO-BUILD-ATUAL — a prova de tela só roda no build do código que está na árvore
 Em 2026-12-27 as cadeias do B5 foram refeitas às 19:39 e entraram no placar como prova do código novo, com o `dist-sertao` das 18:32, de antes do conserto da fonte. O placar compara o código-fonte, e nada comparava o build.
