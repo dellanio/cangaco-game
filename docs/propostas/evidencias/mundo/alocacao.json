@@ -1,245 +1,245 @@
 {
-  "commit": "a955ba530daeb56ffb4957ec0576f9582967dcde",
+  "commit": "433e36d562579238fbebb3214b176a5dd9f27a39",
   "arvoreLimpa": true,
   "segundos": 12,
   "tetoPorAtor": 16,
-  "porAtorPorQuadro": -5.9,
+  "porAtorPorQuadro": -7.21,
   "passou": true,
   "erros": [],
   "linhas": [
     {
       "atores": 100,
       "naTela": 100,
-      "quadros": 727,
+      "quadros": 725,
       "passos": 121,
       "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
       "bytes": {
-        "quadro": 16359800,
-        "passo": 20744040,
-        "telaOutros": 247780,
-        "sim": 57475404,
-        "resto": 7682508
+        "quadro": 16521688,
+        "passo": 20554540,
+        "telaOutros": 293424,
+        "sim": 57673868,
+        "resto": 7636180
       },
-      "porQuadro": 22503,
-      "porPasso": 171438,
+      "porQuadro": 22789,
+      "porPasso": 169872,
       "topo": [
         {
           "onde": "quadro src/three/sertao/mundo/contato.ts:36 desenhar",
-          "bytes": 6515500
-        },
-        {
-          "onde": "passo src/three/sertao/gente/corpo.ts:31 clipeDe",
-          "bytes": 4376288
+          "bytes": 6447696
         },
         {
           "onde": "quadro :0 next",
-          "bytes": 4145572
+          "bytes": 4219748
+        },
+        {
+          "onde": "passo src/three/sertao/gente/corpo.ts:31 clipeDe",
+          "bytes": 4214584
         },
         {
           "onde": "passo src/three/sertao/gente/corpo.ts:147 andar",
-          "bytes": 3411708
+          "bytes": 3397320
         },
         {
           "onde": "passo :0 next",
-          "bytes": 2541228
+          "bytes": 2537268
         },
         {
           "onde": "passo src/three/sertao/mundo/vegetacao.ts:337 sincronizar",
-          "bytes": 1760316
+          "bytes": 1733528
         },
         {
           "onde": "passo src/three/sertao/efeitos/efeitos.ts:79 poeira",
-          "bytes": 1361148
+          "bytes": 1338360
         },
         {
           "onde": "passo src/three/sertao/gente/gesto.ts:51 gestoDaUnidade",
-          "bytes": 1228508
+          "bytes": 1250448
         },
         {
           "onde": "passo src/three/sertao/gente/camada.ts:45 sincronizar",
-          "bytes": 998564
+          "bytes": 1039848
         },
         {
           "onde": "quadro src/three/sertao/materia/lote.ts:42 enviar",
-          "bytes": 788408
+          "bytes": 813436
         },
         {
           "onde": "passo src/three/sertao/mundo/vegetacao.ts:179 modeloDe",
-          "bytes": 589304
+          "bytes": 614100
         },
         {
           "onde": "passo :0 add",
-          "bytes": 581480
-        },
-        {
-          "onde": "quadro src/three/sertao/mundo/vegetacao.ts:387 enquadrar",
-          "bytes": 499608
+          "bytes": 613460
         },
         {
           "onde": "quadro src/three/sertao/visao/camera.ts:95 retanguloVisto",
-          "bytes": 496584
+          "bytes": 509048
         },
         {
           "onde": "passo src/three/sertao/materia/retalho.ts:32 chaveDe",
-          "bytes": 455032
+          "bytes": 448660
         },
         {
-          "onde": "passo src/three/sertao/materia/retalho.ts:37 ",
-          "bytes": 393056
+          "onde": "quadro src/three/sertao/mundo/vegetacao.ts:387 enquadrar",
+          "bytes": 435888
         },
         {
           "onde": "quadro src/three/sertao/sinais/placas.ts:320 desenhar",
-          "bytes": 379016
+          "bytes": 414064
+        },
+        {
+          "onde": "passo src/three/sertao/materia/retalho.ts:37 ",
+          "bytes": 382776
         },
         {
           "onde": "passo src/three/sertao/mundo/solo.ts:114 terreiros",
-          "bytes": 371792
+          "bytes": 378008
         },
         {
           "onde": "quadro src/three/sertao/palco.ts:299 quadro",
-          "bytes": 358180
+          "bytes": 342512
         },
         {
           "onde": "quadro src/three/sertao/mundo/luz.ts:26 enquadrar",
-          "bytes": 315300
+          "bytes": 341872
         },
         {
           "onde": "quadro src/three/sertao/predios/camada.ts:119 desenhar",
-          "bytes": 302112
+          "bytes": 308344
         },
         {
           "onde": "passo src/three/sertao/ponte/visao-local.ts:135 sincronizar",
-          "bytes": 298572
+          "bytes": 269784
         },
         {
           "onde": "passo src/three/sertao/provisorio.ts:28 sincronizar",
-          "bytes": 281964
+          "bytes": 246952
         },
         {
           "onde": "passo src/three/sertao/sinais/luta.ts:101 rezas",
-          "bytes": 251096
+          "bytes": 228448
         },
         {
           "onde": "quadro src/three/sertao/gente/familia-de-gente.ts:44 por",
-          "bytes": 244456
+          "bytes": 211560
         }
       ]
     },
     {
       "atores": 1000,
       "naTela": 1000,
-      "quadros": 616,
-      "passos": 130,
+      "quadros": 664,
+      "passos": 127,
       "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
       "bytes": {
-        "quadro": 10589540,
-        "passo": 71736360,
-        "telaOutros": 197696,
-        "sim": 698079080,
-        "resto": 11835304
+        "quadro": 10823804,
+        "passo": 72250020,
+        "telaOutros": 241496,
+        "sim": 698196872,
+        "resto": 11512648
       },
-      "porQuadro": 17191,
-      "porPasso": 551818,
+      "porQuadro": 16301,
+      "porPasso": 568898,
       "topo": [
         {
           "onde": "passo src/three/sertao/gente/corpo.ts:31 clipeDe",
-          "bytes": 12086292
+          "bytes": 12323744
         },
         {
           "onde": "passo src/three/sertao/gente/corpo.ts:147 andar",
-          "bytes": 11423080
+          "bytes": 11345800
         },
         {
           "onde": "passo src/three/sertao/gente/corpo.ts:239 parar",
-          "bytes": 10529820
+          "bytes": 10417808
         },
         {
           "onde": "passo src/three/sertao/gente/gesto.ts:51 gestoDaUnidade",
-          "bytes": 8843124
+          "bytes": 9049592
         },
         {
           "onde": "passo :0 next",
-          "bytes": 8498020
+          "bytes": 8333388
         },
         {
           "onde": "passo src/three/sertao/gente/camada.ts:45 sincronizar",
-          "bytes": 7758588
+          "bytes": 7931416
         },
         {
           "onde": "quadro :0 next",
-          "bytes": 3421396
+          "bytes": 3351196
         },
         {
           "onde": "passo :0 add",
-          "bytes": 2700060
+          "bytes": 2705020
         },
         {
           "onde": "passo src/three/sertao/efeitos/efeitos.ts:79 poeira",
-          "bytes": 1949780
+          "bytes": 2125524
         },
         {
           "onde": "quadro :0 filter",
-          "bytes": 1753672
+          "bytes": 1811240
         },
         {
           "onde": "passo src/three/sertao/mundo/vegetacao.ts:337 sincronizar",
-          "bytes": 1714956
+          "bytes": 1762332
         },
         {
           "onde": "passo src/three/sertao/ponte/visao-local.ts:135 sincronizar",
-          "bytes": 1008552
+          "bytes": 985860
         },
         {
           "onde": "passo :0 hypot",
-          "bytes": 919172
-        },
-        {
-          "onde": "passo src/three/sertao/provisorio.ts:28 sincronizar",
-          "bytes": 669716
+          "bytes": 959220
         },
         {
           "onde": "quadro src/three/sertao/materia/lote.ts:42 enviar",
-          "bytes": 636624
+          "bytes": 740812
         },
         {
           "onde": "passo src/three/sertao/mundo/vegetacao.ts:179 modeloDe",
-          "bytes": 609984
+          "bytes": 647160
         },
         {
-          "onde": "quadro src/three/sertao/gente/familia-de-gente.ts:44 por",
-          "bytes": 503260
-        },
-        {
-          "onde": "passo src/three/sertao/materia/retalho.ts:32 chaveDe",
-          "bytes": 452740
-        },
-        {
-          "onde": "passo src/three/sertao/materia/retalho.ts:37 ",
-          "bytes": 401288
+          "onde": "passo src/three/sertao/provisorio.ts:28 sincronizar",
+          "bytes": 597616
         },
         {
           "onde": "quadro src/three/sertao/palco.ts:299 quadro",
-          "bytes": 392568
+          "bytes": 561796
         },
         {
-          "onde": "quadro src/three/sertao/materia/lote-unico.ts:206 enviar",
-          "bytes": 388948
+          "onde": "passo src/three/sertao/materia/retalho.ts:32 chaveDe",
+          "bytes": 489788
         },
         {
-          "onde": "quadro src/three/sertao/visao/camera.ts:95 retanguloVisto",
-          "bytes": 385852
-        },
-        {
-          "onde": "passo src/three/sertao/mundo/solo.ts:114 terreiros",
-          "bytes": 347156
+          "onde": "quadro src/three/sertao/gente/familia-de-gente.ts:44 por",
+          "bytes": 466260
         },
         {
           "onde": "quadro src/three/sertao/mundo/vegetacao.ts:387 enquadrar",
-          "bytes": 341344
+          "bytes": 462588
+        },
+        {
+          "onde": "quadro src/three/sertao/visao/camera.ts:95 retanguloVisto",
+          "bytes": 442244
+        },
+        {
+          "onde": "passo src/three/sertao/mundo/solo.ts:114 terreiros",
+          "bytes": 435512
+        },
+        {
+          "onde": "passo src/three/sertao/materia/retalho.ts:37 ",
+          "bytes": 405356
         },
         {
           "onde": "quadro src/three/sertao/sinais/placas.ts:320 desenhar",
-          "bytes": 325532
+          "bytes": 335780
+        },
+        {
+          "onde": "quadro src/three/sertao/mundo/luz.ts:26 enquadrar",
+          "bytes": 321160
         }
       ]
     }

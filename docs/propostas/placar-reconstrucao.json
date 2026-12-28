@@ -33195,6 +33195,64 @@
           "sha256": "38fcdf5eaaea0020c96b7c8dc10daadcc5d8737cfc85c76407a5591a740a9e80"
         }
       ]
+    },
+    {
+      "caso": "b4-sem-alocacao-por-ator-no-navegador",
+      "comando": "node tools/trava-de-testes.js node tools/sertao/alocacao.mjs --saida docs/propostas/evidencias/mundo/alocacao.json",
+      "saida": 0,
+      "commit": "433e36d562579238fbebb3214b176a5dd9f27a39",
+      "quando": "2026-12-28T01:02:17.860Z",
+      "segundos": 48,
+      "hashDasEntradas": "aa77b51a28aba937bbadc148dc82dd1d4fff61cfe33f30c83b56548965f258b1",
+      "testes": [
+        {
+          "arquivo": "tests/sertao/K-TELA-LOTE-UNICO.test.ts",
+          "passaram": 9,
+          "falharam": 0,
+          "pulados": 0
+        }
+      ],
+      "provas": [
+        {
+          "id": "medida",
+          "caminho": "docs/propostas/evidencias/b4-sem-alocacao-por-ator-no-navegador/alocacao.json",
+          "sha256": "dfb84905e9036bd476409ffc0bcbaee2cecb7e933c5a8b0e281a8b837adc0753"
+        }
+      ]
+    },
+    {
+      "caso": "b0-mesma-partida",
+      "comando": "npm run shot -- K-TELA-SERTAO-PAGINA",
+      "saida": 0,
+      "commit": "433e36d562579238fbebb3214b176a5dd9f27a39",
+      "quando": "2026-12-28T01:03:06.536Z",
+      "segundos": 303,
+      "hashDasEntradas": "da1f6ba322ac46297c3f1cb182e6e64ed71bae83c9b31238c540078e1bb553c6",
+      "testes": [],
+      "provas": [
+        {
+          "id": "tres-paginas",
+          "caminho": "docs/propostas/evidencias/b0-mesma-partida/K-TELA-SERTAO-PAGINA.json",
+          "sha256": "8c322a3d0aaa4f647f05afb78c549359a6645b9c123e89f3aa31445ed40ac64d"
+        }
+      ]
+    },
+    {
+      "caso": "b5-cadeias-no-build",
+      "comando": "node tools/trava-de-testes.js node tools/sertao/cadeias.mjs",
+      "saida": 0,
+      "commit": "433e36d562579238fbebb3214b176a5dd9f27a39",
+      "quando": "2026-12-28T01:08:10.506Z",
+      "segundos": 146,
+      "hashDasEntradas": "d3d22c1d4e0d048f6b3c12411cd79679487d2ec5784f1eae112ca2dd0e5cbca4",
+      "testes": [],
+      "provas": [
+        {
+          "id": "cadeias",
+          "caminho": "docs/propostas/evidencias/b5-cadeias-no-build/cadeias.json",
+          "sha256": "437fb459f1fbf7cf735a7a7f87053a9b3db4db1efae8fe1259bb433fd9f0f9cc"
+        }
+      ]
     }
   ],
   "validacaoHumana": [
