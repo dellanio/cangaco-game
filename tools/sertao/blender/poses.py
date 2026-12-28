@@ -233,6 +233,13 @@ LAMINA = pose(maoD=(-.20, -.10, .47), maoE=(.19, -.05, .43), arma=(-.10, -.75, .
 HASTE = pose(maoD=(-.19, -.10, .50), maoE=(.18, -.04, .42), arma=(-.02, -.10, 1), peD=(-.075, .03, .055), peE=(.07, -.03, .055))
 CANO = pose(maoD=(-.12, -.13, .47), maoE=(.07, -.20, .57), cotE=(.8, .1, -.5), arma=(.62, -.30, .62), peD=(-.075, .03, .055), peE=(.07, -.03, .055))
 BODOQUE = pose(maoE=(.18, -.12, .50), maoD=(-.17, -.05, .43), arma2=(.05, -.35, 1), peD=(-.075, .03, .055), peE=(.07, -.03, .055))
+# parado, cada papel tem o porte dele: e isso, com o chapeu e a arma, que se le de longe (K-ARTE-SILHUETA-POR-ARMA)
+DE_PE = {
+    'lamina': pose(LAMINA, quadril=(0, 0, -.035), maoD=(-.27, -.13, .50), maoE=(.26, -.06, .50), cotE=(1, .4, 0), arma=(-.80, -.55, .35), peD=(-.125, .05, .055), peE=(.12, -.06, .055), tronco=(7, 0, 0)),
+    'haste': pose(HASTE, maoD=(-.22, -.10, .56), arma=(-.24, -.06, 1), maoE=(.15, -.02, .42), peD=(-.055, .0, .055), peE=(.055, -.01, .055), tronco=(-2, 0, 0)),
+    'cano': pose(CANO, maoD=(-.16, -.15, .50), maoE=(.12, -.17, .52), arma=(1, -.10, .10), peD=(-.09, .04, .055), peE=(.09, -.04, .055)),
+    'bodoque': pose(BODOQUE, quadril=(0, .02, -.115), tronco=(16, 0, 6), cabeca=(-12, 0, -4), maoE=(.17, -.22, .54), arma2=(.10, -.10, 1), maoD=(-.13, -.14, .45), peD=(-.09, .13, .055), peE=(.08, -.11, .055)),
+}
 REZA = pose(maoD=(-.05, -.14, .56), maoE=(.05, -.14, .56), arma=(0, -.2, 1))
 MONTA = pose(peD=(-.155, -.045, .115), peE=(.155, -.045, .115), bicoD=6, bicoE=6, joelho=(0, -1, .5), maoE=(.045, -.17, .52), maoD=(-.19, -.08, .50), arma=(-.12, -.55, .85), tronco=(3, 0, 0))
 
@@ -455,7 +462,7 @@ def golpe_montado(t):
 # golpe pegar no passo certo, e o teste mede a velocidade dos ossos nesse ritmo.
 def _classe(nome, b, ataque, seg, golpe, bracos):
     return {
-        f'{nome}.parado': (lambda t: respirando(t, b), 24, 3.4, True, None),
+        f'{nome}.parado': (lambda t: respirando(t, DE_PE[nome]), 24, 3.4, True, None),
         f'{nome}.andar': (lambda t: andando(t, b, bracos=bracos), 24, 1.0, True, None),
         f'{nome}.marchar': (lambda t: marchando(t, b, bracos), 24, .56, True, None),
         f'{nome}.correr': (lambda t: correndo(t, b, bracos), 20, .5, True, None),

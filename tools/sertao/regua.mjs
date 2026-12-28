@@ -2,6 +2,7 @@
 // planta na mao, tropa mandada. O clima e o do passo da partida, o mesmo do relogio do sol. Aqui saem as fotos, os filmes e o diagnostico do desenho; a
 // nota e escrita depois de abrir cada foto (critica.json), e o teste confere que ela fala destas fotos.
 //   node tools/trava-de-testes.js node tools/sertao/regua.mjs --perfil alto|leve [--saida docs/propostas/evidencias/regua]
+//   --cenas feira,cidade: rascunho, so estas cenas e sem filme, em test-output/regua-rascunho; nunca vale como prova
 import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import path from 'node:path';
@@ -16,7 +17,8 @@ const { opcao } = opcoes();
 const perfil = opcao('--perfil', 'alto');
 const PLACA = { alto: 'rtx', leve: 'radeon' };
 if (PLACA[perfil] === undefined) throw new Error(`regua: perfil desconhecido: ${perfil}`);
-const onde = path.join(path.resolve(RAIZ, opcao('--saida', 'docs/propostas/evidencias/regua')), perfil);
+const soEstas = opcao('--cenas', null)?.split(',') ?? null;
+const onde = path.join(path.resolve(RAIZ, soEstas === null ? opcao('--saida', 'docs/propostas/evidencias/regua') : 'test-output/regua-rascunho'), perfil);
 const { falhas, afirmar } = caderno();
 const VILA = 'docs/propostas/evidencias/cadeias/vila.json';
 const TETOS = { chamadas: 150, triangulos: 1_200_000, texturaMiB: 256 };
@@ -162,7 +164,7 @@ async function preparar(c, opcoesDaAba = {}) {
 
 try {
   mkdirSync(onde, { recursive: true });
-  for (const c of CENAS) {
+  for (const c of CENAS.filter((x) => soEstas === null || soEstas.includes(x.nome))) {
     const nome = `${perfil}/${c.nome}`;
     const { aba, consulta } = await preparar(c);
     const gesto = await GESTOS[c.mao](aba, nome, c);
@@ -192,7 +194,7 @@ try {
     linhas.push(linha);
   }
   // os filmes ficam por ultimo, em abas so deles: gravar a tela pesa no quadro, e a medida e sem isso
-  for (const c of CENAS.filter((x) => x.filme === true)) {
+  for (const c of CENAS.filter((x) => x.filme === true && soEstas === null)) {
     const rolo = path.join(RAIZ, 'test-output', `regua-${perfil}-${c.nome}`); rmSync(rolo, { recursive: true, force: true });
     const { aba } = await preparar(c, { filme: rolo });
     await GESTOS[c.mao](aba, `${perfil}/${c.nome}, filme`, c);

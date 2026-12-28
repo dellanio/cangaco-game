@@ -191,13 +191,21 @@ def chapeu(m, tipo, r):
             m.torno((0, 0, .846), [(.074, 0), (.071, .045), (.058, .078), (.022, .086), (0, .078)] if m.nivel == 0 else [(.074, 0), (.062, .075), (0, .084)], 'palha', lados=10, tom=mult(c, 1.12))
             with m.bando(1.0): m.torno((0, 0, .848), [(.0775, 0), (.0755, .024)], 'pano', lados=10, tom=(.5, .5, .5))
         elif tipo == 'couro':
-            # aba quebrada para cima na frente e atras: de cima, uma meia-lua larga de ombro a ombro
+            # a dobra da aba diz o papel de longe: meia-lua larga na lamina, aba curta de vaqueiro na haste, testa alta no
+            # bacamarte, lados erguidos e bico comprido no bodoque
+            dobra = r.get('dobra', 'meia-lua')
             c = mult(COR[r.get('cor_chapeu', 'couro')], 1.15)
             n = 16 if m.nivel == 0 else 10 if m.nivel == 1 else 8
             def borda(a, k):
-                f = abs(math.sin(a)) ** 1.5
-                rx, ry = .070 + k * .125, .074 + k * (.050 - .016 * f)
-                return (rx * math.cos(a), ry * math.sin(a), .848 + k * (.105 * f - .006))
+                co, se = math.cos(a), math.sin(a)
+                if dobra == 'curta': rx, ry, z = .070 + k * .046, .074 + k * .046, .020 + .012 * se * se
+                elif dobra == 'pequena': rx, ry, z = .070 + k * .070, .074 + k * (.040 - .014 * se * se), .062 * abs(se) ** 1.5 - .004  # o cabra sem protecao: a aba larga e equipamento de quem tem gibao
+                elif dobra == 'testa': rx, ry, z = .070 + k * .074, .074 + k * (.018 if se < 0 else .100), .165 * max(0, -se) ** 1.3 - .020 * max(0, se)
+                elif dobra == 'lados': rx, ry, z = .070 + k * (.040 - .014 * co * co), .074 + k * .135, .100 * abs(co) ** 1.5 - .012
+                else:
+                    f = abs(se) ** 1.5
+                    rx, ry, z = .070 + k * .125, .074 + k * (.050 - .016 * f), .105 * f - .006
+                return (rx * co, ry * se, .848 + k * z)
             for i in range(n):
                 a, b = 2 * math.pi * i / n, 2 * math.pi * (i + 1) / n
                 meio = (a + b) / 2
@@ -207,8 +215,8 @@ def chapeu(m, tipo, r):
                 m.face(list(reversed(q)), 'couro', tom=mult(c, 1.35), normais=[nn] * 4)
             m.torno((0, 0, .842), [(.074, 0), (.072, .055), (.054, .084), (0, .088)] if m.nivel < 2 else [(.074, 0), (0, .092)], 'couro', lados=9, tom=mult(c, 1.1))
             # a fita larga na copa: e o que a camera ve do bando, de cima e de longe
-            with m.bando(1.0): m.torno((0, 0, .846), [(.0800, 0), (.0785, .052), (.066, .070)] if m.nivel < 1 else [(.082, 0), (.070, .060)], 'pano', lados=9 if m.nivel < 2 else 6, tom=(.5, .5, .5))
-            if m.nivel == 0:
+            with m.bando(1.0): m.torno((0, 0, .846), [(.0800, 0), (.0790, .056), (.062, .078)] if m.nivel < 1 and dobra == 'testa' else [(.0800, 0), (.0785, .052), (.066, .070)] if m.nivel < 1 else [(.082, 0), (.070, .060)], 'pano', lados=9 if m.nivel < 2 else 6, tom=(.5, .5, .5))
+            if m.nivel == 0 and dobra == 'meia-lua':
                 # a estrela da aba
                 for i in range(6):
                     a, b = math.pi * i / 3, math.pi * (i + .5) / 3
@@ -219,7 +227,7 @@ def chapeu(m, tipo, r):
                 m.bola((0, .004, .825), (.074, .080, .066), 'pano', (.5, .5, .5), 9, 4, .42, 1.0)
                 if m.nivel == 0: m.caixa(-.03, .03, .07, .11, .80, .835, 'pano', tom=(.45, .45, .45))
         elif tipo == 'padre':
-            m.torno((0, 0, .846), [(.150, 0), (.150, .008), (.070, .012), (.066, .050), (0, .056)], 'pano', lados=12, tom=COR['preto_batina'])
+            m.torno((0, 0, .846), [(.175, 0), (.175, .008), (.070, .012), (.066, .050), (0, .056)], 'pano', lados=12, tom=COR['preto_batina'])
 
 
 def vestir(m, r):
@@ -342,15 +350,15 @@ def ferramenta(m, qual):
         if qual == 'bodoque':
             with m.osso(P.ARMA2), na_mao(m, P.ARMA2):
                 n = 8 if m.nivel == 0 else 4
-                pts = [Vector((0, .085 * (1 - math.cos(math.pi * (i / n - .5))) - .0, .27 * (2 * i / n - 1))) for i in range(n + 1)]
-                for a, b in zip(pts, pts[1:]): m.vara(a, b, .012, .010, 'tronco', lados=4, tom=mult(COR['pau'], 1.40), pontas=False)
+                pts = [Vector((0, .130 * (1 - math.cos(math.pi * (i / n - .5))) - .0, .40 * (2 * i / n - 1))) for i in range(n + 1)]
+                for a, b in zip(pts, pts[1:]): m.vara(a, b, .018, .015, 'tronco', lados=4, tom=mult(COR['pau'], 1.40), pontas=False)
                 m.vara(pts[0], pts[-1], .0035, mat='liso', lados=3, tom=COR['branco'], pontas=False)
                 if m.nivel == 0: m.caixa(-.012, .012, pts[0].y - .008, pts[0].y + .008, -.022, .022, 'couro', tom=mult(COR['couro_escuro'], 1.26))
             with m.grupo(PROJETIL), m.osso(P.MAO_D), na_mao(m, P.MAO_D): m.bola((0, -.02, -.02), (.016, .016, .016), 'liso', COR['terra'], 5, 3)
             return
         with m.osso(P.ARMA), na_mao(m, P.ARMA):
-            if qual == 'facao': lamina(m, .27, .052, .020)
-            elif qual == 'peixeira': lamina(m, .37, .046, 0)
+            if qual == 'facao': lamina(m, .36, .070, .026)
+            elif qual == 'peixeira': lamina(m, .46, .058, 0)
             elif qual == 'faca': lamina(m, .15, .034, 0)
             elif qual == 'machado':
                 cabo(m, -.16, .30)
@@ -389,21 +397,21 @@ def ferramenta(m, qual):
                 m.vara((0, 0, .40), (0, -.06, .47), .011, .010, 'tronco', lados=5, tom=mult(COR['pau'], 1.20))
                 m.vara((0, -.06, .47), (0, -.10, .42), .010, .007, 'tronco', lados=5, tom=mult(COR['pau'], 1.20))
             elif qual == 'aguilhada':
-                m.vara((0, 0, -.38), (0, 0, .56), .012, .010, 'tronco', lados=5, tom=mult(COR['palha'], 0.79))
-                m.vara((0, 0, .56), (0, 0, .66), .013, .001, 'liso', lados=4, tom=mult(COR['aco'], 1.21))
+                m.vara((0, 0, -.42), (0, 0, .78), .018, .015, 'tronco', lados=5, tom=mult(COR['palha'], 0.79))
+                m.vara((0, 0, .77), (0, 0, .93), .028, .001, 'liso', lados=4, tom=mult(COR['aco'], 1.21))
             elif qual == 'ferrao':
-                m.vara((0, 0, -.42), (0, 0, .92), .014, .011, 'tronco', lados=5, tom=mult(COR['pau'], 1.07))
-                m.vara((0, 0, .90), (0, 0, .95), .013, .030, 'liso', lados=4, tom=mult(COR['aco'], 1.00), pontas=False)
-                m.vara((0, 0, .95), (0, 0, 1.12), .030, .001, 'liso', lados=4, tom=mult(COR['aco'], 1.29), pontas=False)
+                m.vara((0, 0, -.42), (0, 0, .92), .019, .016, 'tronco', lados=5, tom=mult(COR['pau'], 1.07))
+                m.vara((0, 0, .90), (0, 0, .95), .016, .044, 'liso', lados=4, tom=mult(COR['aco'], 1.00), pontas=False)
+                m.vara((0, 0, .95), (0, 0, 1.16), .044, .001, 'liso', lados=4, tom=mult(COR['aco'], 1.29), pontas=False)
                 with m.bando(1.0):
                     m.face([(0, .012, .87), (0, .11, .83), (0, .012, .77)], 'pano', tom=(.5, .5, .5))
                     m.face([(0, .012, .77), (0, .11, .83), (0, .012, .87)], 'pano', tom=(.5, .5, .5))
             elif qual in ('bacamarte', 'espingarda'):
                 boca = qual == 'bacamarte'
-                m.caixa(-.014, .014, -.020, .046, -.20, -.06, 'tabua', tom=mult(COR['pau'], 1.00), chanfro=.006)
+                m.caixa(-.018, .018, -.026, .062, -.23, -.06, 'tabua', tom=mult(COR['pau'], 1.00), chanfro=.006)
                 m.caixa(-.012, .012, -.014, .018, -.07, .16, 'tabua', tom=mult(COR['pau'], 1.00), chanfro=.004)
-                m.vara((0, -.012, -.03), (0, -.012, .30 if boca else .40), .013, .013, 'metal', lados=6, tom=mult(COR['ferro'], 0.89))
-                if boca: m.vara((0, -.012, .28), (0, -.012, .37), .014, .036, 'metal', lados=7, tom=mult(COR['latao'], 1.20))
+                m.vara((0, -.012, -.03), (0, -.012, .40), .019, .019, 'metal', lados=6, tom=mult(COR['ferro'], 0.89))
+                if boca: m.vara((0, -.012, .37), (0, -.012, .50), .021, .055, 'metal', lados=7, tom=mult(COR['latao'], 1.20))
                 if m.nivel == 0: m.caixa(-.018, .018, -.030, .002, -.045, -.010, 'metal', tom=mult(COR['latao'], 1.00))
             elif qual == 'funda':
                 for s in (-.012, .012): m.vara((s, 0, 0), (0, 0, -.20), .004, mat='couro', lados=3, tom=mult(COR['couro_claro'], 1.12), pontas=False)
@@ -437,20 +445,20 @@ CIVIS = {
     'recruit': dict(camisa='caqui', calca='caqui', chapeu='palha', aba=.150, palha=1.10, couro_nas_costas=True, arma=None, perneira=True, manga='longa'),
 }
 MILITARES = {
-    'militia': dict(camisa='caqui', calca='brim', chapeu='couro', arma='facao', faixa=True, lenco_grande=True, alforje=1, manga='longa', massa=1.08),
+    'militia': dict(camisa='caqui', calca='brim', chapeu='couro', dobra='pequena', arma='facao', faixa=True, lenco_grande=True, alforje=1, manga='longa', massa=1.08),
     'axe_fighter': dict(camisa='caqui', calca='brim', chapeu='couro', arma='facao', gibao=True, ombro=True, lenco_grande=True, perneira=True, massa=1.12),
     'sword_fighter': dict(camisa='caqui', calca='brim', chapeu='couro', cor_chapeu='couro_escuro', arma='peixeira', gibao=True, cor_gibao='couro', peitoral=True, ombro=True, lenco_grande=True, perneira=True, massa=1.18, barba=1),
-    'bowman': dict(camisa='verde', calca='brim', chapeu='couro', arma='bodoque', gibao=True, cor_gibao='couro_claro', alforje=2, cor_alforje='cru', lenco_grande=True, perneira=True, manta=True, massa=1.05),
-    'crossbowman': dict(camisa='caqui', calca='brim', chapeu='couro', arma='bacamarte', gibao=True, cor_gibao='couro', cartucheira=2, ombro=True, lenco_grande=True, perneira=True, massa=1.12, bigode=True),
-    'lance_carrier': dict(camisa='cru', calca='brim', chapeu='couro', arma='aguilhada', gibao=True, manta=True, lenco_grande=True, perneira=True, massa=1.08),
-    'pikeman': dict(camisa='caqui', calca='brim', chapeu='couro', cor_chapeu='couro_escuro', arma='ferrao', gibao=True, cor_gibao='couro', peitoral=True, manta=True, lenco_grande=True, perneira=True, massa=1.16),
+    'bowman': dict(camisa='verde', calca='brim', chapeu='couro', dobra='lados', arma='bodoque', gibao=True, cor_gibao='couro_claro', alforje=2, cor_alforje='cru', lenco_grande=True, perneira=True, manta=True, massa=1.05),
+    'crossbowman': dict(camisa='caqui', calca='brim', chapeu='couro', dobra='testa', arma='bacamarte', gibao=True, cor_gibao='couro', cartucheira=2, alforje=2, cor_alforje='cru', ombro=True, lenco_grande=True, perneira=True, massa=1.12, bigode=True),
+    'lance_carrier': dict(camisa='cru', calca='brim', chapeu='couro', dobra='curta', arma='aguilhada', gibao=True, manta=True, lenco_grande=True, perneira=True, massa=1.08),
+    'pikeman': dict(camisa='caqui', calca='brim', chapeu='couro', dobra='curta', cor_chapeu='couro_escuro', arma='ferrao', gibao=True, cor_gibao='couro', peitoral=True, manta=True, lenco_grande=True, perneira=True, massa=1.16),
     'scout': dict(camisa='cru', calca='couro_claro', chapeu='couro', arma='facao', gibao=True, ombro=True, lenco_grande=True, perneira=True, massa=1.08, cavalo='castanho'),
     'knight': dict(camisa='branco', calca='brim', chapeu='couro', cor_chapeu='couro_escuro', arma='peixeira', gibao=True, cor_gibao='couro', peitoral=True, cartucheira=2, ombro=True, lenco_grande=True, perneira=True, massa=1.16, barba=1, cavalo='tordilho'),
 }
 # palha e chapeu de civil (GDD §9.5): quem luta por contrato usa couro, pano ou nada
 MERCENARIOS = {
     'priest': dict(batina=True, chapeu='padre', arma='cruz', cinto=False, calca='preto'),
-    'rebel': dict(camisa='algodao', calca='algodao', chapeu='couro', cor_chapeu='couro_claro', arma='aguilhada', faixa=True, lenco_grande=True, manta=True, barba=1),
+    'rebel': dict(camisa='algodao', calca='algodao', chapeu='couro', dobra='curta', arma='aguilhada', faixa=True, lenco_grande=True, manta=True, barba=1),
     'rogue': dict(camisa='verde', calca='brim', chapeu='pano', arma='funda', faixa=True, lenco_grande=True, alforje=1, manga='longa'),
     'vagabond': dict(camisa='terra', calca='brim_claro', chapeu='couro', cor_chapeu='couro_claro', arma='facao', faixa=True, lenco_grande=True, barba=1, cavalo='baio'),
     'barbarian': dict(camisa='terra', calca='brim', chapeu='nenhum', arma='porrete', faixa=True, ombro=True, lenco_grande=True, massa=1.28, barba=1),

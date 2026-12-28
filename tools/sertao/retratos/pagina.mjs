@@ -4,7 +4,7 @@ import { carregarAcervo } from '../../../src/three/sertao/acervo.ts';
 import { gameData } from '../../../src/sim/data/index.ts';
 import { LADO_DO_JOGADOR } from '../../../src/sim/state.ts';
 import { corDoBando } from '../../../src/three/sertao/cores.ts';
-import { nascer } from '../../../src/three/sertao/gente/corpo.ts';
+import { clipeDe, nascer } from '../../../src/three/sertao/gente/corpo.ts';
 import { FamiliaDeGente } from '../../../src/three/sertao/gente/familia-de-gente.ts';
 import { criarAmbiente } from '../../../src/three/sertao/materia/ambiente.ts';
 import { FamiliaDePecas } from '../../../src/three/sertao/materia/familia-de-pecas.ts';
@@ -40,6 +40,7 @@ async function fotografar() {
   const camera = new OrthographicCamera();
   const papel = document.createElement('canvas');
   const fotos = {};
+  const pequenas = new Map();
 
   /** `caixa` nas celulas do mundo; o retrato enquadra so ela. */
   async function foto(grupo, id, caixa) {
@@ -95,18 +96,48 @@ async function fotografar() {
       lote.descartar();
     }
   }
+  // quem luta aparece com a arma na mao e o chapeu inteiro: o clipe, a fase, o giro e o meio do quadro de cada jeito
+  const COM_ARMA = {
+    lamina: { acao: 'atacar', fase: 0, giro: 0.30, dx: -0.06, alto: 1.10, meio: 0.40 },
+    haste: { acao: 'parado', fase: 0.1, giro: 0.45, dx: -0.08, alto: 1.28, meio: 0.40 },
+    cano: { acao: 'parado', fase: 0.1, giro: 0.20, dx: 0.02, alto: 1.10, meio: 0.42 },
+    bodoque: { acao: 'atacar', fase: 0.45, giro: 0.75, dx: 0.08, alto: 1.10, meio: 0.40 },
+    funda: { acao: 'atacar', fase: 0.30, giro: 0.35, dx: 0, alto: 1.24, meio: 0.40 },
+    padre: { acao: 'converter', fase: 0.45, giro: 0.35, dx: -0.04, alto: 1.10, meio: 0.36 },
+    monta: { acao: 'atacar', fase: 0, giro: 0.75, dx: 0, alto: 1.62, meio: 0.62 },
+  };
   for (const [id, modelo] of acervo.gente) {
     const familia = modelo.familia === 'montado' ? 'montado' : 'pe';
     const poses = acervo.poses[familia];
-    const c = nascer(id, id, LADO_DO_JOGADOR, familia, familia === 'montado' ? 'monta' : modelo.jeito ?? 'civil', { x: 4, z: 4, giro: 0.42, clipe: null, carga: null, recarga: null, ferramenta: true }, poses.clipes);
-    Object.assign(c, { r: cor.r, g: cor.g, b: cor.b, tamanho: 1, fase0: 0.1, fase1: 0.1, mostra: 1 });
+    const jeito = familia === 'montado' ? 'monta' : modelo.jeito ?? 'civil';
+    const q = COM_ARMA[jeito] ?? { acao: 'parado', fase: 0.1, giro: 0.42, dx: 0, alto: 1.04, meio: 0.27 };
+    const c = nascer(id, id, LADO_DO_JOGADOR, familia, jeito, { x: 4, z: 4, giro: q.giro, clipe: null, carga: null, recarga: null, ferramenta: true }, poses.clipes);
+    Object.assign(c, { r: cor.r, g: cor.g, b: cor.b, tamanho: 1, clipe: clipeDe(poses.clipes, jeito, q.acao).clipe, fase0: q.fase, fase1: q.fase, mostra: jeito === 'bodoque' ? 3 : 1 });
     const lote = new FamiliaDeGente(cena, ambiente, { value: 1 }, new Map([[id, modelo]]), poses);
     lote.por(id, c); lote.enviar();
-    const alto = modelo.familia === 'montado' ? 1.5 : 1.04;
-    const meio = modelo.familia === 'montado' ? 0.36 : 0.27;
-    await foto('retratos', id, new Box3(new Vector3(4 - meio, alto - meio * 2.5, 3.98), new Vector3(4 + meio, alto + 0.02, 4.02)));
+    await foto('retratos', id, new Box3(new Vector3(4 + q.dx - q.meio, q.alto - q.meio * 2.5, 3.98), new Vector3(4 + q.dx + q.meio, q.alto + 0.02, 4.02)));
     lote.descartar();
+    // o retrato que acabou de ser tirado, sobre a cor do painel e em metade do tamanho, para a conferencia
+    const reduzido = document.createElement('canvas'); reduzido.width = 48; reduzido.height = 60;
+    const r = reduzido.getContext('2d'); r.fillStyle = '#decda6'; r.fillRect(0, 0, 48, 60); r.drawImage(papel, 0, 0, 48, 60);
+    pequenas.set(id, r.getImageData(0, 0, 48, 60).data);
   }
+  conferirRetratos(pequenas);
   return fotos;
+}
+/** Dois tipos com o mesmo retrato na barra da tropa sao um defeito: a parte da imagem que muda de um para o outro nao pode ser menor que isto. */
+const MUDA = 0.05;
+function conferirRetratos(pequenas) {
+  const nomes = [...pequenas.keys()];
+  let menor = { parte: 1, par: '' };
+  nomes.forEach((a, i) => nomes.slice(i + 1).forEach((b) => {
+    const [p, q] = [pequenas.get(a), pequenas.get(b)];
+    let n = 0;
+    for (let k = 0; k < p.length; k += 4) if (Math.max(Math.abs(p[k] - q[k]), Math.abs(p[k + 1] - q[k + 1]), Math.abs(p[k + 2] - q[k + 2])) > 40) n += 1;
+    const parte = n / (p.length / 4);
+    if (parte < menor.parte) menor = { parte, par: `${a} e ${b}` };
+  }));
+  console.log(`retratos mais parecidos: ${menor.par}, ${(menor.parte * 100).toFixed(1)}% da imagem muda`);
+  if (menor.parte < MUDA) throw new Error(`retratos iguais: ${menor.par}`);
 }
 window.__retratos = fotografar().catch((e) => ({ erro: String(e?.stack ?? e) }));

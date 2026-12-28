@@ -29,3 +29,7 @@ body :is(button, select, input, textarea, a[href]):focus-visible { outline: 3px 
 body :is(button[aria-pressed="true"], [aria-selected="true"], .ativa):focus-visible { outline-color: var(--papel) !important; }
 /* no quartel e no armazem, o nome comprido ("Capitao do Bando") quebra em vez de acabar em reticencias */
 body #painel-predio .grade-de-botoes button .nome, body #painel-predio .grade-de-aceite button.aceite .nome { white-space: normal; overflow: visible; line-height: 1.1; text-align: left; }
+
+/* K-ARTE-SILHUETA-POR-ARMA: o retrato da tropa inteiro, com o chapeu e a arma; a folha antiga o ampliava para o sprite pequeno do 2D e cortava os dois */
+html body.premium #barra-da-tropa .retrato { background-size: 100% auto; background-position: 50% 100%; background-color: #cdb58a; image-rendering: auto; }
+html body.premium #barra-da-tropa .retrato.mais { background-color: #2a1d12; }

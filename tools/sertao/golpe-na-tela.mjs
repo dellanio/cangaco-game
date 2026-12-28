@@ -54,7 +54,7 @@ function corpoAVista() {
     // o lado local so ve a queda perto de gente dele
     if (!longe.some((u) => u.lado === 0 && u.d < 4)) continue;
     const d = Math.min(...longe.map((u) => u.d));
-    if (melhor === null || d > melhor.d) melhor = { d, i: i + 26, x: g.x, z: g.z, tipo: passos[i - 1].unidades.porId[g.alvo].tipo };
+    if (melhor === null || d > melhor.d) melhor = { d, i: i + 26, antes: 32, x: g.x, z: g.z, tipo: passos[i - 1].unidades.porId[g.alvo].tipo };
   }
   return melhor;
 }
@@ -84,9 +84,9 @@ try {
       await aba.evaluate((p) => { window.__sertao.palco.usarPerfil(p); }, perfil);
       mkdirSync(path.join(pasta, perfil), { recursive: true });
       for (const [nome, m] of Object.entries(MOMENTOS)) {
-        await aba.evaluate((e) => { window.__sertao.substituir(e); }, passos[m.i - ANTES]);
+        await aba.evaluate((e) => { window.__sertao.substituir(e); }, passos[m.i - (m.antes ?? ANTES)]);
         await olhar(aba, { gx: m.x, gy: m.z, px: m.px ?? PX });
-        await andar(aba, ANTES);
+        await andar(aba, m.antes ?? ANTES);
         const p = await aba.evaluate((t) => window.__sertao.palco.telaDaCelula(t), { gx: m.x - 0.5, gy: m.z - 0.5 });
         const clip = { x: Math.max(0, Math.round(p.x - 220)), y: Math.max(0, Math.round(p.y - 170)), width: 440, height: 300 };
         const par = [];
@@ -97,6 +97,7 @@ try {
         await aba.evaluate(() => { window.__sertao.palco.mundo.efeitos.particulas.malha.layers.enable(0); });
         const esperado = hashDoEstado(passos[m.i]);
         afirmar(par.every((f) => f.hash === esperado), `${perfil}, ${nome}: as duas fotos sao do passo ${m.i}, com o hash da simulacao`);
+        if (nome.startsWith('caido')) afirmar(await aba.evaluate((q) => window.__sertao.palco.mundo.gente.mortos.some(({ corpo: c }) => Math.hypot(c.x1 - q.x, c.z1 - q.z) < 1 && c.fase1 >= 1), m), `${perfil}, ${nome}: o corpo esta no chao, no meio da foto`);
         afirmar(par[0].sha256 !== par[1].sha256, `${perfil}, ${nome}: a foto com os efeitos difere da foto sem eles`);
         afirmar(par.every((f) => f.perfil === perfil && f.camera.pxPorCelula === (m.px ?? PX)), `${perfil}, ${nome}: perfil ${par[0].perfil}, ${par[0].camera.pxPorCelula} pontos por celula`);
         fotos.push(...par);

@@ -3738,3 +3738,12 @@ com upstream em `origin/3d/claude-igreja`; portão de envio ligado neste reposit
     não envia malha apagada. O teste reproduz (40 partículas velhas acesas) e passa com o conserto.
 - **K-ARTE-QUEDA-DO-CORPO (quem morre cai, e não deita de braços abertos) — código, teste e imagem (2026-12-28):** a mão direita termina ao lado do corpo e a esquerda sobre o peito. A conta dos ossos dava 0,363 célula do eixo do tronco nos cinco jeitos a pé e
   passa a ficar abaixo de 0,30. **Verificado em imagem aberta:** a queda passo a passo a 80 pontos, e o corpo parado a 80 e a 44.
+  - **Correção do registro acima:** as fotos do corpo parado que acompanharam o commit da queda (`4a205b07`) mostravam só o chão, porque a página saltava a morte. O roteiro passou a chegar 32 passos antes e a exigir o corpo no chão, no meio da foto; as fotos refeitas
+    foram abertas e mostram o corpo de braços recolhidos, a 80 e a 44 pontos, nos dois perfis.
+- **K-ARTE-SILHUETA-POR-ARMA (a tropa a pé se distingue pelo contorno), código, teste e imagem (2026-12-28):**
+  - **Causa, medida:** dez dos onze tipos a pé tinham o mesmo chapéu em meia-lua e o mesmo porte. Entre papéis diferentes, o par pior mudava 7,3% da área; 31 pares ficavam abaixo dos 25% do aceite.
+  - **Conserto:** cada papel tem a dobra da aba dele (meia-lua larga na lâmina, curta de vaqueiro na haste, testa alta no bacamarte, lados erguidos no bodoque, disco largo no padre), um porte de descanso próprio e a arma maior. Continua couro de aba virada.
+    O Cabra, que no tema não tem proteção, usa a aba pequena: a larga é equipamento de quem veste gibão.
+  - **Verificado:** nenhum par abaixo de 25% em oito giros a 44 pontos; os três níveis dentro do teto de triângulos; a folha dos contornos, a prancha no jogo e a batalha a 80 foram abertas.
+  - **Retratos:** arma e chapéu inteiros, e o gerador recusa dois tipos com menos de 5% da imagem diferente (o par mais próximo é de civis, com 7,6%). Na barra, a folha antiga ampliava 150% e cortava os dois; em `sertao.html` o retrato aparece inteiro.
+  - `regua.mjs --cenas a,b` tira um rascunho em `test-output/`, que nunca vale como prova.

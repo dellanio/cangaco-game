@@ -16,7 +16,7 @@ try {
   navegador = await chromium.launch({ args: ['--enable-gpu', '--use-angle=d3d11', '--ignore-gpu-blocklist'] });
   const pagina = await navegador.newPage({ viewport: { width: 1000, height: 800 } });
   const recados = [];
-  pagina.on('console', (m) => { if (m.type() === 'error') recados.push(m.text()); });
+  pagina.on('console', (m) => { if (m.type() === 'error') recados.push(m.text()); else if (m.text().startsWith('retratos')) console.log(m.text()); });
   await pagina.goto('http://localhost:5441/tools/sertao/retratos/index.html', { timeout: 180_000 });
   await pagina.waitForFunction(() => window.__retratos !== undefined, null, { timeout: 60_000 });
   const fotos = await pagina.evaluate(() => window.__retratos);
