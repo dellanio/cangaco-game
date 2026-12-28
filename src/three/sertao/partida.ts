@@ -48,6 +48,7 @@ import { montarAvisoDeOrdem, recusaDaPaz } from '../../ui/aviso-de-ordem';
 import { montarAvisoDoTempo } from '../../ui/aviso-tempo';
 import { montarBarra } from '../../ui/barra';
 import { montarBarraDaTropa } from '../../ui/barra-da-tropa';
+import { criarLegendaDoAlcance } from './interface/legenda-do-alcance';
 import { montarBarraRapida } from '../../ui/barra-rapida';
 import type { ConfigDaBarra } from '../../ui/barra-rapida';
 import type { TelaDeCarregamento } from '../../ui/carregamento';
@@ -320,6 +321,8 @@ export function iniciarPartida(o: OpcoesDaPartida): void {
     // em rede a tela abre na vila deste lado; no solo, onde o mapa manda
     centro: o.desfecho === true ? CENTRO_DO_DESFECHO : centroDaVila(sessao.estado, gameData, ladoLocal),
   });
+  const barraDeBaixo = document.getElementById('barra-da-tropa');
+  if (barraDeBaixo !== null) palco.registrar(criarLegendaDoAlcance(barraDeBaixo, () => palco.mundo.sinais.alcance.celulas > 0));
   if (o.perfil !== undefined) o.perfil.ouvir((e, calmo) => { palco.usarPerfil(e, calmo); });
   o.carregamento?.atualizar(1);
 

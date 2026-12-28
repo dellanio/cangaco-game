@@ -276,6 +276,29 @@ for (const [largura, altura] of JANELAS) {
     await tropa.evaluate(() => { window.__sertao.laco.avancar(1); });
     const depois = await tropa.evaluate(() => (JSON.parse(window.__cangaco.gravacao()).entradas ?? []).flatMap((e) => e.comandos).filter((c) => c.type === 'FeedUnits').length);
     afirmar(depois === mandou + 1, `${largura}: Alimentar, na barra, manda uma ordem so (${mandou} antes, ${depois} depois)`);
+    // K-TELA-AVISO-QUE-SE-LE: com atirador na mao, a barra diz o que e o chao riscado; com a tropa de faca, nada
+    const legenda = () => tropa.evaluate(async () => {
+      for (let i = 0; i < 3; i += 1) await new Promise((r) => { window.requestAnimationFrame(r); });
+      const barra = document.querySelector('#barra-da-tropa'); const linha = barra.querySelector('.legenda-do-alcance'); const r = (e) => e.getBoundingClientRect();
+      const visivel = linha?.checkVisibility({ visibilityProperty: true }) === true;
+      const partes = [...barra.querySelectorAll('h2, .retrato, .comandos button')].filter((e) => e.checkVisibility());
+      const cobre = (a, b) => a.left < b.right - 0.5 && b.left < a.right - 0.5 && a.top < b.bottom - 0.5 && b.top < a.bottom - 0.5;
+      const amostra = linha?.querySelector('i');
+      return {
+        visivel, texto: linha?.textContent ?? '', celulas: window.__sertao.palco.mundo.sinais.alcance.celulas, riscada: amostra !== null && amostra !== undefined && window.getComputedStyle(amostra).backgroundImage.includes('gradient'),
+        cobertas: visivel ? partes.filter((e) => cobre(r(linha), r(e))).length : 0,
+        cortada: visivel && (linha.scrollWidth > linha.clientWidth + 1 || r(linha).bottom > window.innerHeight || r(linha).top < r(barra).top || r(linha).left < r(barra).left), retratos: barra.querySelectorAll('.retrato').length,
+      };
+    });
+    const semAtirador = await legenda();
+    const atirador = await tropa.evaluate(() => { const { palco, estado } = window.__sertao; const s = estado(); const u = s.unidades.ordem.map((id) => s.unidades.porId[id]).find((v) => v.tipo === 'bowman' && v.lado === 0); palco.centrarEm(u); return new Promise((r) => { window.requestAnimationFrame(() => { const t = palco.telaDaCelula(u); r({ x: t.x, y: t.y - 12 }); }); }); });
+    await tropa.mouse.click(atirador.x, atirador.y);
+    await tropa.waitForFunction(() => window.__sertao.palco.mundo.sinais.alcance.celulas > 0, null, { timeout: 4000 }).catch(() => {});
+    const comAtirador = await legenda();
+    await tela(tropa, 'tropa-com-alcance');
+    afirmar(semAtirador.celulas === 0 && !semAtirador.visivel, `${largura}: sem atirador nao ha chao riscado nem legenda`);
+    afirmar(comAtirador.celulas > 0 && comAtirador.visivel && comAtirador.riscada && /alcance/i.test(comAtirador.texto), `${largura}: ${comAtirador.celulas} celulas riscadas, e a barra diz "${comAtirador.texto}" com a amostra ao lado`);
+    afirmar(!comAtirador.cortada && comAtirador.cobertas === 0 && comAtirador.retratos > 0, `${largura}: a legenda nao corta nem cobre nome, retrato ou botao`);
     await tropa.close();
     const guiada = await jogo.abrir('?menu', { ate: '#menu-inicial button[data-acao="aprender"]' });
     await comEnter(guiada, '#menu-inicial button[data-acao="aprender"]');

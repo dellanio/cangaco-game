@@ -3767,3 +3767,9 @@ com upstream em `origin/3d/claude-igreja`; portão de envio ligado neste reposit
     8 células ou mais sobe 3,3%. A 44 e a 80 o chão sai igual ponto a ponto. As quatro imagens foram abertas: a sombra das casas continua visível na chuva.
   - O teste da luz falha com o código antigo e passa com o novo; as provas antigas de leitura do chão passam sem mudança.
   - **Ferramenta:** a suíte rápida roda com `CANGACO_TEST_WORKERS=6` nesta máquina quando há outros programas abertos. Os limites de tempo dos testes continuam os mesmos.
+- **K-TELA-AVISO-QUE-SE-LE (o balão da casa parada e a mancha do alcance se explicam), código, teste, prova na tela e imagem (2026-12-28):**
+  - **Balão:** a 44 pontos por célula o papel passa de 27 para 41 pontos de altura e a mercadoria nunca sai menor que 27; a 80, 56 e 37. O da gente tem 56% do tamanho do da casa. A mercadoria em falta aparece mais forte, com o risco mais fino, e a que não cabe mais é uma pilha de três.
+  - **Verificado:** na vila da régua, com toda casa à vista parada ao mesmo tempo, nenhum balão cobre outro, a 44 e a 80 pontos.
+  - **Alcance:** com atirador escolhido, a barra da tropa mostra a amostra do riscado com "Alcance do tiro"; sem a mancha, a linha some. `telas.mjs --partes tropa` prova nas janelas de 1366 e 1920 que ela não corta nem cobre nome, retrato ou botão. As imagens das duas foram abertas.
+    A coluna guarda o lugar da linha, e os retratos não andam quando ela entra. Nada fica escrito no mapa.
+  - `telas.mjs --partes` ainda grava por cima da evidência oficial: o ensaio foi desfeito, e a oficial sai com a corrida inteira de B8.
