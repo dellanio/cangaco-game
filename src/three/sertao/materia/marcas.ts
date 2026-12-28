@@ -6,7 +6,7 @@ import { GLSL_AMBIENTE } from './ambiente';
 import type { Ambiente } from './ambiente';
 import { Lote } from './lote';
 
-export const MARCA = { mancha: 0, anel: 1, lote: 2, destino: 3, seta: 4, recusa: 5, celula: 6, cal: 7, rua: 8, sulco: 9, mira: 10, reza: 11, lado: 12, vida: 13, atirador: 14, cavalo: 15 } as const;
+export const MARCA = { mancha: 0, anel: 1, lote: 2, destino: 3, seta: 4, recusa: 5, celula: 6, cal: 7, rua: 8, sulco: 9, mira: 10, reza: 11, lado: 12, vida: 13, atirador: 14, cavalo: 15, terra: 16 } as const;
 export type TipoDeMarca = keyof typeof MARCA;
 
 const VERTICE = /* glsl */`
@@ -118,6 +118,11 @@ void main() {
     float miolo = 1.0 - smoothstep(-0.5, 0.5, (d + 1.1 * w) / w);
     float cheia = step(vLocal.x / vMeia.x * 0.5 + 0.5, vMais.x);
     cor = mix(vec3(0.02, 0.012, 0.008), mix(vec3(0.075, 0.045, 0.030), vTinta.rgb, cheia), miolo); a = dentro(d) * 0.96;
+  } else if (tipo == 16) {
+    // a terra revolvida embaixo de quem caiu: beira torta, torrao claro
+    float mao = texture2D(uRuido, vMundo.xz * 0.55).g;
+    a = 1.0 - smoothstep(0.62, 0.98, length(vLocal / vMeia) + (mao - 0.5) * 0.7);
+    cor = vTinta.rgb * (0.72 + 0.56 * texture2D(uRuido, vMundo.xz * 1.9).r);
   } else if (tipo == 14 || tipo == 15) {
     // quem ameaca de longe leva o alvo; quem vem a cavalo, a divisa dupla de bico para ele
     vec2 q = vLocal / vMeia; float r = length(q);

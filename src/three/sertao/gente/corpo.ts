@@ -80,7 +80,9 @@ export function faseDoGolpe(clipe: Clipe, recarga: number, ciclo: number, vez: n
 /** Quanto o corpo se afasta nos passos depois de um golpe que nao pegou: sai num passo e volta em tres. */
 const ESQUIVA = [0.15, 0.11, 0.05, 0] as const;
 /** E quanto a pancada o empurra. */
-const RECUO = [0.07, 0.06, 0.03, 0] as const;
+const RECUO = [0.16, 0.12, 0.05, 0] as const;
+/** Somadas a pancada e a esquiva, o corpo nunca sai mais que isto do lugar da regra, em celulas. */
+const FORA_DO_LUGAR = 0.25;
 /** O peso do clipe de baixo no fim de cada passo da reacao: ela entra e sai aos poucos. */
 const REACAO = [0.4, 0.65, 1] as const;
 
@@ -128,6 +130,8 @@ export function andar(c: Corpo, g: Gesto, clipes: Clipes, tickHz: number, apanho
   if (apanhou) { c.rx = rumo?.dx ?? 0; c.rz = rumo?.dz ?? 0; }
   const recuo = RECUO[c.desdeAPancada] ?? 0;
   c.dx0 = c.dx1; c.dz0 = c.dz1; c.dx1 = Math.cos(c.g1) * fora + c.rx * recuo; c.dz1 = -Math.sin(c.g1) * fora + c.rz * recuo;
+  const saiu = Math.hypot(c.dx1, c.dz1);
+  if (saiu > FORA_DO_LUGAR) { c.dx1 *= FORA_DO_LUGAR / saiu; c.dz1 *= FORA_DO_LUGAR / saiu; }
   c.carga = g.carga;
 
   if (g.clipe !== null && !move) {

@@ -11,6 +11,7 @@ import type { VisaoLocal } from '../ponte/visao-local';
 import type { CamadaDePredios } from '../predios/camada';
 import { focosDaCasa } from './focos';
 import type { Foco } from './focos';
+import { marcaDoGolpe } from './golpes';
 import type { Golpe } from './golpes';
 import { JEITO, Particulas } from './particulas';
 import { RECEITA } from './receitas';
@@ -22,7 +23,7 @@ const BAFO = 0.34;
 const ENTRE_CHAMAS = 0.035;
 /** Passos em que o entulho ainda fumega. */
 const FUMEGA = 260;
-const COR = { fumaca: [0.62, 0.57, 0.51], fuligem: [0.10, 0.085, 0.075], poeira: [0.55, 0.40, 0.26], lasca: [0.42, 0.26, 0.13], sangue: [0.30, 0.03, 0.02], fogo: [1.0, 0.24, 0.025], brasa: [1.0, 0.62, 0.20], aco: [1.0, 0.93, 0.74], luz: [0.88, 0.95, 1.0], polvora: [0.86, 0.83, 0.77], clarao: [1.0, 0.72, 0.22], po: [0.80, 0.66, 0.47], pancada: [1.0, 0.66, 0.10], mortal: [0.90, 0.10, 0.04], risco: [1.0, 0.56, 0.06] } as const;
+const COR = { fumaca: [0.62, 0.57, 0.51], fuligem: [0.10, 0.085, 0.075], poeira: [0.55, 0.40, 0.26], lasca: [0.42, 0.26, 0.13], sangue: [0.30, 0.03, 0.02], fogo: [1.0, 0.24, 0.025], brasa: [1.0, 0.62, 0.20], aco: [1.0, 0.93, 0.74], luz: [0.88, 0.95, 1.0], polvora: [0.86, 0.83, 0.77], clarao: [1.0, 0.72, 0.22], po: [0.80, 0.66, 0.47], pancada: [1.0, 0.80, 0.28], mortal: [0.90, 0.10, 0.04], risco: [1.0, 0.56, 0.06] } as const;
 
 export interface Efeitos {
   readonly particulas: Particulas;
@@ -64,7 +65,7 @@ export function criarEfeitos(cena: Scene, a: Ambiente, acervo: Acervo, alturas: 
   const respingo = (g: Golpe, y: number, quantas: number): void => {
     for (let i = 0; i < quantas; i += 1) soltar(RECEITA.lasca, g.x + s(0.05), y + 0.6 + s(0.05), g.z + s(0.05), g.dx * 0.8 + s(0.6), 0.7 + p.acaso() * 0.8, g.dz * 0.8 + s(0.6), COR.sangue);
   };
-  /** Um golpe, uma resposta. Pancada estala uma estrela no corpo; erro risca um arco ao lado; no chao, so terra; quem cai levanta po. */
+  /** Um golpe, uma resposta. O acerto deixa a marca da arma no corpo; erro risca um arco ao lado; no chao, so terra; quem cai levanta po. */
   function golpear(g: Golpe): void {
     const y = alturas.em(g.x, g.z);
     if (g.tipo === 'disparo') {
@@ -74,7 +75,11 @@ export function criarEfeitos(cena: Scene, a: Ambiente, acervo: Acervo, alturas: 
       for (let i = 0; i < 4; i += 1) soltar(RECEITA.fumacaDoTiro, x + g.dx * i * 0.13, y + 0.62, z + g.dz * i * 0.13, g.dx * (0.75 - i * 0.12) + s(0.08), 0.14 + p.acaso() * 0.14, g.dz * (0.75 - i * 0.12) + s(0.08), COR.polvora);
       for (let i = 0; i < 3; i += 1) soltar(RECEITA.fagulha, x, y + 0.62, z, g.dx * 1.6 + s(0.7), 0.4 + p.acaso() * 0.6, g.dz * 1.6 + s(0.7), COR.brasa);
     } else if (g.tipo === 'acerto') {
-      soltar(RECEITA.pancada, g.x - g.dx * 0.12, y + 0.58, g.z - g.dz * 0.12, 0, 0, 0, g.matou ? COR.mortal : COR.pancada, p.acaso());
+      const marca = marcaDoGolpe(g.arma, gente.vivos.get(g.de)?.jeito ?? null); const rumo = naTela(g.dx, g.dz);
+      // o talho atravessa o corpo; a estocada entra no rumo do golpe; a estrela cai de qualquer jeito
+      const giro = marca === 'talho' ? rumo + 0.25 + s(0.08) : marca === 'estocada' ? rumo : p.acaso();
+      soltar(RECEITA[marca], g.x - g.dx * 0.12, y + 0.58, g.z - g.dz * 0.12, 0, 0, 0, g.matou ? COR.mortal : COR.pancada, giro);
+      if (marca === 'pancada') for (let i = 0; i < 2; i += 1) soltar(RECEITA.saidaDoTiro, g.x + g.dx * 0.22, y + 0.55, g.z + g.dz * 0.22, g.dx * (0.9 + i * 0.5) + s(0.12), 0.15, g.dz * (0.9 + i * 0.5) + s(0.12), COR.po);
       respingo(g, y, g.matou ? 6 : 3);
       // o corpo bate no chao meio segundo depois
       if (g.matou) for (let i = 0; i < 3; i += 1) soltar(RECEITA.poeiraDaQueda, g.x + g.dx * 0.25 + s(0.22), y + 0.06, g.z + g.dz * 0.25 + s(0.16), s(0.3), 0.12, s(0.22), COR.po, null, 0.5);

@@ -68,6 +68,16 @@ void main() {
       float alcance = 0.34 + 0.62 * ponta + 0.24 * curta;
       beira = 1.0 - smoothstep(alcance - 0.05, alcance, d);
       miolo = 1.0 - smoothstep(alcance * 0.70 - 0.05, alcance * 0.70, d);
+    } else if (vJeito > 7.5) {
+      // a estocada: ponta comprida no rumo do golpe, com um fio de haste atras
+      float g = vQ.x > 0.05 ? 0.34 * (1.0 - vQ.x) / 0.95 : 0.09 * smoothstep(-1.0, -0.5, vQ.x);
+      beira = 1.0 - smoothstep(g - 0.05, g, abs(vQ.y));
+      miolo = 1.0 - smoothstep(g * 0.55 - 0.04, g * 0.55, abs(vQ.y));
+    } else if (vJeito > 6.5) {
+      // o talho: um corte reto, gordo no meio e em ponta nos dois lados
+      float g = 0.30 * (1.0 - vQ.x * vQ.x);
+      beira = 1.0 - smoothstep(g - 0.05, g, abs(vQ.y));
+      miolo = 1.0 - smoothstep(g * 0.55 - 0.04, g * 0.55, abs(vQ.y));
     } else {
       // o risco do erro: uma foice fina, aberta para onde a arma foi
       float abre = 1.0 - smoothstep(0.75, 1.25, abs(ang)); float grosso = 0.23 * abre;

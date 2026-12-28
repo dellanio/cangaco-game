@@ -24,6 +24,12 @@ export interface Golpe {
   matou: boolean;
 }
 
+/** A marca que cada arma deixa em quem ela acerta. `jeito`: como quem bateu segura a arma; `null` se ele ja saiu da vista. */
+export function marcaDoGolpe(arma: string, jeito: string | null): 'talho' | 'estocada' | 'pancada' | 'pedrada' {
+  if (arma === 'corpo') return jeito === 'haste' ? 'estocada' : 'talho';
+  return arma === 'virote' ? 'pancada' : 'pedrada';
+}
+
 interface Ponto { readonly x: number; readonly z: number }
 
 function ondeEsta(id: string, agora: GameState, antes: GameState): Ponto | null {

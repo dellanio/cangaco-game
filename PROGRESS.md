@@ -3802,3 +3802,9 @@ com upstream em `origin/3d/claude-igreja`; portão de envio ligado neste reposit
   - **Ameaça:** com tropa na mão, o inimigo que já alcança a tropa leva o sinal da classe: triângulo (corpo a corpo), alvo (atirador) ou divisa dupla (cavalo chegando). Quem não ameaça não leva nada.
   - **Outro acerto do aceite:** as faixas eram "abaixo da metade" e "abaixo de um quarto". O miliciano tem quatro golpes de vida e, a um golpe de cair, ficaria âmbar. Agora a metade e o quarto exatos já mudam de cor.
   - **Verificado:** o teste novo falha com o código antigo e passa com o novo. As fotos da batalha a 80, 44 e 22 pontos por célula, no perfil alto, foram abertas: 60 FPS e de 16 a 18 chamadas.
+- **K-ARTE-GOLPE-POR-ARMA (a marca de cada arma e quem apanha), código, teste e imagem (2026-12-28):**
+  - **Marca:** o facão deixa um talho atravessado, a haste uma ponta comprida no rumo do golpe, o tiro uma estrela com poeira saindo pelas costas, e pedra ou flecha uma estrela pequena. A morte continua vermelha.
+  - **Quem apanha** é empurrado para longe de quem bateu e volta em até quatro passos. Só o desenho se move: a simulação não mudou.
+  - **O corpo caído** fica sobre terra clara, com a sombra por cima. A primeira versão centrava a terra nos pés, e o corpo, que tomba de costas, ficava fora dela. Isso foi visto na foto e corrigido.
+  - **Verificado:** o teste novo falha com o código antigo e passa com o novo. Foram abertas as fotos de cada arma (perfil alto), o corpo caído nos dois perfis e o filme de perto do perfil alto: 110 quadros por classe, 25 por segundo, na velocidade 1x e na maior aproximação do jogo, com passada e golpe no mesmo filme.
+  - **Falta:** o filme no perfil leve e as evidências oficiais, que saem depois dos commits.

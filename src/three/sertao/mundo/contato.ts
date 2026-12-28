@@ -9,6 +9,9 @@ import type { CamadaDePredios } from '../predios/camada';
 
 // tres numeros, e nao um vetor espalhado na chamada: `...cor` cria uma lista por pessoa a cada quadro (550 bytes medidos)
 const [ER, EG, EB] = [0.030, 0.020, 0.014] as const;
+const [TR, TG, TB] = [0.74, 0.52, 0.29] as const;
+/** Dos pes ao meio do corpo deitado, em celulas. */
+const TOMBO = 0.34;
 const [CR, CG, CB] = [0.74, 0.68, 0.56] as const;
 /** Ate aqui a obra ainda e so chao: o risco de cal diz onde a casa vai ficar. Apaga quando a parede sobe. */
 const RISCO_ATE = 0.4;
@@ -68,7 +71,14 @@ export function criarContato(cena: Scene, a: Ambiente, fracao: IUniform<number>)
         const cor = corDoBando(c.lado);
         vivas.por(MARCA.lado, c.x0, c.z0 + (m ? recuoDoCavalo(c.g0) : 0.17), c.x1, c.z1 + (m ? recuoDoCavalo(c.g1) : 0.17), m ? 0.36 : 0.27, m ? 0.19 : 0.17, 0, cor.r, cor.g, cor.b, 1, c.lado);
       }
-      for (const { corpo: c } of gente.mortos) vivas.por(MARCA.mancha, c.x1, c.z1, c.x1, c.z1, 0.12, 0.30, c.g1, ER, EG, EB, 0.5 * (1 - c.afundou * 3), 0.2);
+      // quem caiu fica sobre terra revolvida, com a sombra dele por cima
+      for (const { corpo: c } of gente.mortos) {
+        const m = c.familia === 'montado'; const fica = 1 - c.afundou * 3;
+        // a pe, ele tomba de costas: o corpo fica para tras do lugar dos pes
+        const x = c.x1 - (m ? 0 : Math.sin(c.g1) * TOMBO); const z = c.z1 - (m ? 0 : Math.cos(c.g1) * TOMBO);
+        vivas.por(MARCA.terra, x, z, x, z, m ? 0.62 : 0.50, m ? 0.92 : 0.82, c.g1, TR, TG, TB, 0.95 * fica);
+        vivas.por(MARCA.mancha, x, z + 0.03, x, z + 0.03, m ? 0.16 : 0.09, m ? 0.42 : 0.34, c.g1, ER, EG, EB, 0.62 * fica, 0.16);
+      }
       vivas.enviar(); casas.enviar();
     },
     descartar() { paradas.descartar(); vivas.descartar(); casas.descartar(); pecas.descartar(); },

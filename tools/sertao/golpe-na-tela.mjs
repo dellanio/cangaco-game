@@ -59,10 +59,14 @@ function corpoAVista() {
   return melhor;
 }
 const corpo = corpoAVista();
+/** O acerto de uma arma na mao de um tipo: quem bateu ainda esta no passo de antes. */
+const acertoDe = (arma, ...quais) => { for (let i = 40; i < golpes.length - 20; i += 1) { const g = golpes[i].find((k) => k.tipo === 'acerto' && !k.matou && k.arma === arma && (quais.length === 0 || quais.includes(passos[i - 1].unidades.porId[k.de]?.tipo))); if (g !== undefined) return { i, x: g.x, z: g.z }; } return null; };
 const MOMENTOS = {
   tiro: acharGolpe((g) => g.tipo === 'disparo' && g.arma === 'virote'),
   fumaca: null,
   pancada: acharGolpe((g) => g.tipo === 'acerto' && g.arma === 'corpo' && !g.matou),
+  // K-ARTE-GOLPE-POR-ARMA: a mesma vista para cada arma
+  'arma-facao': acertoDe('corpo', 'militia', 'sword_fighter', 'axe_fighter'), 'arma-ferrao': acertoDe('corpo', 'pikeman'), 'arma-tiro': acertoDe('virote'), 'arma-bodoque': acertoDe('flecha'),
   erro: acharGolpe((g) => g.tipo === 'erro' && g.arma === 'corpo'),
   galope: galope(),
   queda: queda === null ? null : { ...queda, i: queda.i + 9 },
