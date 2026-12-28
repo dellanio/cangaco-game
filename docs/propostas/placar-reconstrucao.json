@@ -33253,6 +33253,142 @@
           "sha256": "437fb459f1fbf7cf735a7a7f87053a9b3db4db1efae8fe1259bb433fd9f0f9cc"
         }
       ]
+    },
+    {
+      "caso": "b8-desempenho-rtx-300",
+      "comando": "node tools/trava-de-testes.js node tools/sertao/desempenho.mjs --placas rtx --casos combate-300 --saida docs/propostas/evidencias/desempenho/rtx-300",
+      "saida": 0,
+      "commit": "4ff9376f49943d025e93ac82a40b05bfb508f736",
+      "quando": "2026-12-28T01:11:43.347Z",
+      "segundos": 353,
+      "hashDasEntradas": "30411c6edb523c5b3004345dae9907258e9eb0a7ba5b7067a5ef8055c40ea7cc",
+      "testes": [],
+      "provas": [
+        {
+          "id": "medida",
+          "caminho": "docs/propostas/evidencias/b8-desempenho-rtx-300/desempenho.json",
+          "sha256": "510a37e2174d47ae995f4000102e9213c440b35c97db74f7e91425ab2791372b"
+        }
+      ]
+    },
+    {
+      "caso": "b8-desempenho-radeon-300",
+      "comando": "node tools/trava-de-testes.js node tools/sertao/desempenho.mjs --placas radeon --casos combate-300 --saida docs/propostas/evidencias/desempenho/radeon-300",
+      "saida": 0,
+      "commit": "4ff9376f49943d025e93ac82a40b05bfb508f736",
+      "quando": "2026-12-28T01:17:38.064Z",
+      "segundos": 355,
+      "hashDasEntradas": "30411c6edb523c5b3004345dae9907258e9eb0a7ba5b7067a5ef8055c40ea7cc",
+      "testes": [],
+      "provas": [
+        {
+          "id": "medida",
+          "caminho": "docs/propostas/evidencias/b8-desempenho-radeon-300/desempenho.json",
+          "sha256": "72d5d4b2a6c260688b471e5971218065f84b8ca8beaa3124e7f1416ff9096296"
+        }
+      ]
+    },
+    {
+      "caso": "b8-desempenho-rtx-120",
+      "comando": "node tools/trava-de-testes.js node tools/sertao/desempenho.mjs --placas rtx --casos vila-viva-120,vila-120 --saida docs/propostas/evidencias/desempenho/rtx-120",
+      "saida": 0,
+      "commit": "4ff9376f49943d025e93ac82a40b05bfb508f736",
+      "quando": "2026-12-28T01:23:34.437Z",
+      "segundos": 687,
+      "hashDasEntradas": "30411c6edb523c5b3004345dae9907258e9eb0a7ba5b7067a5ef8055c40ea7cc",
+      "testes": [],
+      "provas": [
+        {
+          "id": "medida",
+          "caminho": "docs/propostas/evidencias/b8-desempenho-rtx-120/desempenho.json",
+          "sha256": "0100e58aed6bf14780714899ab6c25795fe579221f65bf1233ebaf85d73e88e3"
+        }
+      ]
+    },
+    {
+      "caso": "b8-desempenho-radeon-120",
+      "comando": "node tools/trava-de-testes.js node tools/sertao/desempenho.mjs --placas radeon --casos vila-viva-120,vila-120 --saida docs/propostas/evidencias/desempenho/radeon-120",
+      "saida": 0,
+      "commit": "4ff9376f49943d025e93ac82a40b05bfb508f736",
+      "quando": "2026-12-28T01:35:03.028Z",
+      "segundos": 691,
+      "hashDasEntradas": "30411c6edb523c5b3004345dae9907258e9eb0a7ba5b7067a5ef8055c40ea7cc",
+      "testes": [],
+      "provas": [
+        {
+          "id": "medida",
+          "caminho": "docs/propostas/evidencias/b8-desempenho-radeon-120/desempenho.json",
+          "sha256": "c12083529932beb7167fb7fca5ccd232cdb46bfa32177246c2ad22dc9923907f"
+        }
+      ]
+    },
+    {
+      "caso": "b8-desempenho-rtx-1000",
+      "comando": "node tools/trava-de-testes.js node tools/sertao/desempenho.mjs --placas rtx --casos desenho-1000 --saida docs/propostas/evidencias/desempenho/rtx-1000",
+      "saida": 0,
+      "commit": "4ff9376f49943d025e93ac82a40b05bfb508f736",
+      "quando": "2026-12-28T01:46:35.302Z",
+      "segundos": 347,
+      "hashDasEntradas": "30411c6edb523c5b3004345dae9907258e9eb0a7ba5b7067a5ef8055c40ea7cc",
+      "testes": [],
+      "provas": [
+        {
+          "id": "medida",
+          "caminho": "docs/propostas/evidencias/b8-desempenho-rtx-1000/desempenho.json",
+          "sha256": "8de35f2e2e3d2f282821cede05f7f5957d293f4df3b922428074cd6f3e4af3cd"
+        }
+      ]
+    },
+    {
+      "caso": "b8-desempenho-rtx-600",
+      "comando": "node tools/trava-de-testes.js node tools/sertao/desempenho.mjs --placas rtx --casos combate-600 --saida docs/propostas/evidencias/desempenho/rtx-600",
+      "saida": 0,
+      "commit": "4ff9376f49943d025e93ac82a40b05bfb508f736",
+      "quando": "2026-12-28T01:52:23.322Z",
+      "segundos": 359,
+      "hashDasEntradas": "30411c6edb523c5b3004345dae9907258e9eb0a7ba5b7067a5ef8055c40ea7cc",
+      "testes": [],
+      "provas": [
+        {
+          "id": "medida",
+          "caminho": "docs/propostas/evidencias/b8-desempenho-rtx-600/desempenho.json",
+          "sha256": "13cbe4202716b1dffcee956d66b4a3850c8a74756b30d5a689274a34776b4be2"
+        }
+      ]
+    },
+    {
+      "caso": "b8-desempenho-radeon-registro",
+      "comando": "node tools/trava-de-testes.js node tools/sertao/desempenho.mjs --placas radeon --casos combate-600,desenho-1000 --saida docs/propostas/evidencias/desempenho/radeon-registro",
+      "saida": 0,
+      "commit": "4ff9376f49943d025e93ac82a40b05bfb508f736",
+      "quando": "2026-12-28T01:58:23.808Z",
+      "segundos": 706,
+      "hashDasEntradas": "30411c6edb523c5b3004345dae9907258e9eb0a7ba5b7067a5ef8055c40ea7cc",
+      "testes": [],
+      "provas": [
+        {
+          "id": "medida",
+          "caminho": "docs/propostas/evidencias/b8-desempenho-radeon-registro/desempenho.json",
+          "sha256": "5559424cf0caf725b5c694a61f402361f4a913239901e32f561b2f5d61b9b0ee"
+        }
+      ]
+    },
+    {
+      "caso": "b8-desempenho-3x",
+      "comando": "node tools/trava-de-testes.js node tools/sertao/desempenho.mjs --placas rtx,radeon --casos vila-viva-120,vila-120,combate-300,combate-600 --velocidade 3 --segundos 15 --saida docs/propostas/evidencias/desempenho/3x",
+      "saida": 0,
+      "commit": "4ff9376f49943d025e93ac82a40b05bfb508f736",
+      "quando": "2026-12-28T02:10:10.503Z",
+      "segundos": 968,
+      "hashDasEntradas": "30411c6edb523c5b3004345dae9907258e9eb0a7ba5b7067a5ef8055c40ea7cc",
+      "testes": [],
+      "provas": [
+        {
+          "id": "medida",
+          "caminho": "docs/propostas/evidencias/b8-desempenho-3x/desempenho-3x.json",
+          "sha256": "a4f312a8b48c98e0d723372ee739246a3e7efe84a948c16d4ec5f4f1a904d90d"
+        }
+      ]
     }
   ],
   "validacaoHumana": [

@@ -1,0 +1,702 @@
+{
+  "commit": "4ff9376f49943d025e93ac82a40b05bfb508f736",
+  "arvoreLimpa": true,
+  "maquina": {
+    "processador": "AMD Ryzen 7 5800H with Radeon Graphics         ",
+    "nucleos": 16,
+    "memoriaGiB": 63,
+    "sistema": "Windows 10.0.26300"
+  },
+  "segundos": 60,
+  "corridas": 5,
+  "velocidade": 1,
+  "janela": [
+    1920,
+    1080
+  ],
+  "cenas": {
+    "combate-600": {
+      "cenario": "combate-continuo-600",
+      "camera": {
+        "gx": 75,
+        "gy": 77
+      },
+      "gente": 600,
+      "briga": true,
+      "folego": 60,
+      "comeco": 128,
+      "noNode": {
+        "primeira": {
+          "gente": 741,
+          "tropa": 726,
+          "briga": 192
+        },
+        "ultima": {
+          "gente": 619,
+          "tropa": 604,
+          "briga": 231
+        }
+      }
+    }
+  },
+  "resumo": {
+    "rtx-combate-600": {
+      "fpsMediana": 60,
+      "fpsPior": 60,
+      "quadroP95Mediana": 16.7,
+      "quadroP99Pior": 16.8,
+      "cpuP95Mediana": 15.2,
+      "cpuP95Pior": 16.2,
+      "passoP95Mediana": 18.6,
+      "gpuP95Mediana": 4.93,
+      "filaMaior": 1,
+      "corridas": 5,
+      "meta": {
+        "fps": 45,
+        "esforco": true
+      },
+      "cumpre": true
+    }
+  },
+  "orcamento": [
+    {
+      "placa": "rtx",
+      "caso": "combate-600",
+      "chamadas": 15,
+      "triangulos": 749165,
+      "texturaMiB": 81.2,
+      "telaMiB": 54.7,
+      "texturasNaPlaca": 16,
+      "texturasContadas": 16,
+      "texturas": [
+        {
+          "nome": "uCor",
+          "w": 512,
+          "h": 512,
+          "camadas": 19,
+          "formato": 1023,
+          "tipo": 1009,
+          "mipmaps": true,
+          "naPlaca": true,
+          "MiB": 25.333
+        },
+        {
+          "nome": "uRelevo",
+          "w": 512,
+          "h": 512,
+          "camadas": 19,
+          "formato": 1023,
+          "tipo": 1009,
+          "mipmaps": true,
+          "naPlaca": true,
+          "MiB": 25.333
+        },
+        {
+          "nome": ".shadowMap",
+          "w": 2048,
+          "h": 2048,
+          "camadas": 1,
+          "formato": 1023,
+          "tipo": 1009,
+          "mipmaps": false,
+          "naPlaca": true,
+          "MiB": 16
+        },
+        {
+          "nome": "uSolo",
+          "w": 1536,
+          "h": 1536,
+          "camadas": 1,
+          "formato": 1023,
+          "tipo": 1009,
+          "mipmaps": false,
+          "naPlaca": true,
+          "MiB": 9
+        },
+        {
+          "nome": "uPlacas",
+          "w": 768,
+          "h": 768,
+          "camadas": 1,
+          "formato": 1023,
+          "tipo": 1009,
+          "mipmaps": true,
+          "naPlaca": true,
+          "MiB": 3
+        },
+        {
+          "nome": "uPoses",
+          "w": 102,
+          "h": 1249,
+          "camadas": 1,
+          "formato": 1023,
+          "tipo": 1016,
+          "mipmaps": false,
+          "naPlaca": true,
+          "MiB": 0.972
+        },
+        {
+          "nome": "uAlturas",
+          "w": 385,
+          "h": 385,
+          "camadas": 1,
+          "formato": 1030,
+          "tipo": 1016,
+          "mipmaps": false,
+          "naPlaca": true,
+          "MiB": 0.565
+        },
+        {
+          "nome": "uRuido",
+          "w": 256,
+          "h": 256,
+          "camadas": 1,
+          "formato": 1023,
+          "tipo": 1009,
+          "mipmaps": true,
+          "naPlaca": true,
+          "MiB": 0.333
+        },
+        {
+          "nome": "uCopias",
+          "w": 1024,
+          "h": 16,
+          "camadas": 1,
+          "formato": 1023,
+          "tipo": 1015,
+          "mipmaps": false,
+          "naPlaca": true,
+          "MiB": 0.25
+        },
+        {
+          "nome": "uCopias",
+          "w": 1024,
+          "h": 8,
+          "camadas": 1,
+          "formato": 1023,
+          "tipo": 1015,
+          "mipmaps": false,
+          "naPlaca": true,
+          "MiB": 0.125
+        },
+        {
+          "nome": "uNevoa",
+          "w": 192,
+          "h": 192,
+          "camadas": 1,
+          "formato": 1030,
+          "tipo": 1009,
+          "mipmaps": false,
+          "naPlaca": true,
+          "MiB": 0.07
+        },
+        {
+          "nome": "uCopias",
+          "w": 1024,
+          "h": 4,
+          "camadas": 1,
+          "formato": 1023,
+          "tipo": 1015,
+          "mipmaps": false,
+          "naPlaca": true,
+          "MiB": 0.063
+        },
+        {
+          "nome": "uCopias",
+          "w": 1024,
+          "h": 4,
+          "camadas": 1,
+          "formato": 1023,
+          "tipo": 1015,
+          "mipmaps": false,
+          "naPlaca": true,
+          "MiB": 0.063
+        },
+        {
+          "nome": "uCodigos",
+          "w": 192,
+          "h": 192,
+          "camadas": 1,
+          "formato": 1028,
+          "tipo": 1009,
+          "mipmaps": false,
+          "naPlaca": true,
+          "MiB": 0.035
+        },
+        {
+          "nome": "uAlcance",
+          "w": 192,
+          "h": 192,
+          "camadas": 1,
+          "formato": 1028,
+          "tipo": 1009,
+          "mipmaps": false,
+          "naPlaca": false,
+          "MiB": 0.035
+        },
+        {
+          "nome": "uMalhas",
+          "w": 12,
+          "h": 75,
+          "camadas": 1,
+          "formato": 1023,
+          "tipo": 1015,
+          "mipmaps": false,
+          "naPlaca": true,
+          "MiB": 0.014
+        },
+        {
+          "nome": "uMalhas",
+          "w": 12,
+          "h": 29,
+          "camadas": 1,
+          "formato": 1023,
+          "tipo": 1015,
+          "mipmaps": false,
+          "naPlaca": true,
+          "MiB": 0.005
+        },
+        {
+          "nome": "uMalhas",
+          "w": 12,
+          "h": 29,
+          "camadas": 1,
+          "formato": 1023,
+          "tipo": 1015,
+          "mipmaps": false,
+          "naPlaca": false,
+          "MiB": 0.005
+        },
+        {
+          "nome": "uMalhas",
+          "w": 12,
+          "h": 29,
+          "camadas": 1,
+          "formato": 1023,
+          "tipo": 1015,
+          "mipmaps": false,
+          "naPlaca": false,
+          "MiB": 0.005
+        }
+      ]
+    }
+  ],
+  "linhas": [
+    {
+      "placaPedida": "rtx",
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "caso": "combate-600",
+      "corrida": 1,
+      "fps": 60,
+      "quadroMs": {
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "pior": 16.8,
+        "amostras": 3600
+      },
+      "cpuPorQuadroMs": {
+        "p50": 0.8,
+        "p95": 15.5,
+        "p99": 19.1,
+        "pior": 24,
+        "amostras": 3601
+      },
+      "cpuPorPassoMs": {
+        "p50": 13.1,
+        "p95": 18.5,
+        "p99": 21.2,
+        "pior": 23.1,
+        "amostras": 600
+      },
+      "desenhoMs": {
+        "p50": 0.7,
+        "p95": 1.8,
+        "p99": 2.3,
+        "pior": 3.2,
+        "amostras": 3601
+      },
+      "gpuMs": {
+        "p50": 4.25,
+        "p95": 4.93,
+        "p99": 5.99,
+        "pior": 9.26,
+        "amostras": 3601
+      },
+      "duracao": 60,
+      "passosDados": 600,
+      "filaMaior": 0,
+      "chamadas": 15,
+      "triangulos": 749165,
+      "perfil": "alto",
+      "resolucao": [
+        1660,
+        1080
+      ],
+      "dpr": 1,
+      "zoom": 44,
+      "velocidade": 1,
+      "passosEsperados": 600,
+      "texturaMiB": 81.2,
+      "comeco": {
+        "tick": 192,
+        "gente": 733,
+        "tropa": 718,
+        "briga": 231,
+        "naTela": 733,
+        "voando": 79
+      },
+      "meio": {
+        "tick": 492,
+        "gente": 690,
+        "tropa": 675,
+        "briga": 241,
+        "naTela": 690,
+        "voando": 72
+      },
+      "fim": {
+        "tick": 793,
+        "gente": 627,
+        "tropa": 612,
+        "briga": 233,
+        "naTela": 627,
+        "voando": 74
+      },
+      "soDesenho": false,
+      "golpesDeVidaNoComeco": 60
+    },
+    {
+      "placaPedida": "rtx",
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "caso": "combate-600",
+      "corrida": 2,
+      "fps": 60,
+      "quadroMs": {
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "pior": 16.8,
+        "amostras": 3600
+      },
+      "cpuPorQuadroMs": {
+        "p50": 0.8,
+        "p95": 15,
+        "p99": 18.7,
+        "pior": 24.1,
+        "amostras": 3601
+      },
+      "cpuPorPassoMs": {
+        "p50": 12.8,
+        "p95": 18.6,
+        "p99": 21.8,
+        "pior": 23.4,
+        "amostras": 600
+      },
+      "desenhoMs": {
+        "p50": 0.7,
+        "p95": 1.7,
+        "p99": 2,
+        "pior": 3,
+        "amostras": 3601
+      },
+      "gpuMs": {
+        "p50": 4.37,
+        "p95": 4.99,
+        "p99": 6.2,
+        "pior": 9.42,
+        "amostras": 3601
+      },
+      "duracao": 60,
+      "passosDados": 600,
+      "filaMaior": 0,
+      "chamadas": 15,
+      "triangulos": 749165,
+      "perfil": "alto",
+      "resolucao": [
+        1660,
+        1080
+      ],
+      "dpr": 1,
+      "zoom": 44,
+      "velocidade": 1,
+      "passosEsperados": 600,
+      "texturaMiB": 81.2,
+      "comeco": {
+        "tick": 191,
+        "gente": 733,
+        "tropa": 718,
+        "briga": 228,
+        "naTela": 733,
+        "voando": 77
+      },
+      "meio": {
+        "tick": 491,
+        "gente": 690,
+        "tropa": 675,
+        "briga": 240,
+        "naTela": 690,
+        "voando": 78
+      },
+      "fim": {
+        "tick": 792,
+        "gente": 628,
+        "tropa": 613,
+        "briga": 231,
+        "naTela": 628,
+        "voando": 84
+      },
+      "soDesenho": false,
+      "golpesDeVidaNoComeco": 60
+    },
+    {
+      "placaPedida": "rtx",
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "caso": "combate-600",
+      "corrida": 3,
+      "fps": 60,
+      "quadroMs": {
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "pior": 16.8,
+        "amostras": 3600
+      },
+      "cpuPorQuadroMs": {
+        "p50": 0.8,
+        "p95": 16.2,
+        "p99": 19.6,
+        "pior": 27.2,
+        "amostras": 3601
+      },
+      "cpuPorPassoMs": {
+        "p50": 13.9,
+        "p95": 19.4,
+        "p99": 23.3,
+        "pior": 26.5,
+        "amostras": 600
+      },
+      "desenhoMs": {
+        "p50": 0.7,
+        "p95": 1.9,
+        "p99": 2.4,
+        "pior": 3.6,
+        "amostras": 3601
+      },
+      "gpuMs": {
+        "p50": 4.26,
+        "p95": 4.89,
+        "p99": 6.14,
+        "pior": 9.09,
+        "amostras": 3601
+      },
+      "duracao": 60,
+      "passosDados": 600,
+      "filaMaior": 0,
+      "chamadas": 15,
+      "triangulos": 749165,
+      "perfil": "alto",
+      "resolucao": [
+        1660,
+        1080
+      ],
+      "dpr": 1,
+      "zoom": 44,
+      "velocidade": 1,
+      "passosEsperados": 600,
+      "texturaMiB": 81.2,
+      "comeco": {
+        "tick": 191,
+        "gente": 733,
+        "tropa": 718,
+        "briga": 228,
+        "naTela": 733,
+        "voando": 77
+      },
+      "meio": {
+        "tick": 491,
+        "gente": 690,
+        "tropa": 675,
+        "briga": 240,
+        "naTela": 690,
+        "voando": 78
+      },
+      "fim": {
+        "tick": 792,
+        "gente": 628,
+        "tropa": 613,
+        "briga": 231,
+        "naTela": 628,
+        "voando": 84
+      },
+      "soDesenho": false,
+      "golpesDeVidaNoComeco": 60
+    },
+    {
+      "placaPedida": "rtx",
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "caso": "combate-600",
+      "corrida": 4,
+      "fps": 60,
+      "quadroMs": {
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "pior": 16.8,
+        "amostras": 3600
+      },
+      "cpuPorQuadroMs": {
+        "p50": 0.8,
+        "p95": 15.1,
+        "p99": 18.6,
+        "pior": 23.6,
+        "amostras": 3601
+      },
+      "cpuPorPassoMs": {
+        "p50": 12.5,
+        "p95": 18.5,
+        "p99": 22,
+        "pior": 22.9,
+        "amostras": 600
+      },
+      "desenhoMs": {
+        "p50": 0.7,
+        "p95": 1.7,
+        "p99": 2.1,
+        "pior": 2.6,
+        "amostras": 3601
+      },
+      "gpuMs": {
+        "p50": 4.35,
+        "p95": 5.09,
+        "p99": 6.33,
+        "pior": 9.51,
+        "amostras": 3601
+      },
+      "duracao": 60,
+      "passosDados": 600,
+      "filaMaior": 0,
+      "chamadas": 15,
+      "triangulos": 749165,
+      "perfil": "alto",
+      "resolucao": [
+        1660,
+        1080
+      ],
+      "dpr": 1,
+      "zoom": 44,
+      "velocidade": 1,
+      "passosEsperados": 600,
+      "texturaMiB": 81.2,
+      "comeco": {
+        "tick": 191,
+        "gente": 733,
+        "tropa": 718,
+        "briga": 228,
+        "naTela": 733,
+        "voando": 77
+      },
+      "meio": {
+        "tick": 491,
+        "gente": 690,
+        "tropa": 675,
+        "briga": 240,
+        "naTela": 690,
+        "voando": 78
+      },
+      "fim": {
+        "tick": 792,
+        "gente": 628,
+        "tropa": 613,
+        "briga": 231,
+        "naTela": 628,
+        "voando": 84
+      },
+      "soDesenho": false,
+      "golpesDeVidaNoComeco": 60
+    },
+    {
+      "placaPedida": "rtx",
+      "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "caso": "combate-600",
+      "corrida": 5,
+      "fps": 60,
+      "quadroMs": {
+        "p50": 16.7,
+        "p95": 16.7,
+        "p99": 16.8,
+        "pior": 16.8,
+        "amostras": 3600
+      },
+      "cpuPorQuadroMs": {
+        "p50": 0.8,
+        "p95": 15.2,
+        "p99": 19.1,
+        "pior": 24.5,
+        "amostras": 3601
+      },
+      "cpuPorPassoMs": {
+        "p50": 12.8,
+        "p95": 18.8,
+        "p99": 22.1,
+        "pior": 23.9,
+        "amostras": 600
+      },
+      "desenhoMs": {
+        "p50": 0.7,
+        "p95": 1.8,
+        "p99": 2.3,
+        "pior": 3.2,
+        "amostras": 3601
+      },
+      "gpuMs": {
+        "p50": 4.27,
+        "p95": 4.44,
+        "p99": 6.08,
+        "pior": 9.09,
+        "amostras": 3602
+      },
+      "duracao": 60,
+      "passosDados": 600,
+      "filaMaior": 1,
+      "chamadas": 15,
+      "triangulos": 749165,
+      "perfil": "alto",
+      "resolucao": [
+        1660,
+        1080
+      ],
+      "dpr": 1,
+      "zoom": 44,
+      "velocidade": 1,
+      "passosEsperados": 600,
+      "texturaMiB": 81.2,
+      "comeco": {
+        "tick": 191,
+        "gente": 733,
+        "tropa": 718,
+        "briga": 228,
+        "naTela": 733,
+        "voando": 77
+      },
+      "meio": {
+        "tick": 491,
+        "gente": 690,
+        "tropa": 675,
+        "briga": 240,
+        "naTela": 690,
+        "voando": 78
+      },
+      "fim": {
+        "tick": 791,
+        "gente": 629,
+        "tropa": 614,
+        "briga": 233,
+        "naTela": 629,
+        "voando": 82
+      },
+      "soDesenho": false,
+      "golpesDeVidaNoComeco": 60
+    }
+  ],
+  "falhas": []
+}

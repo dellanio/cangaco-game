@@ -3721,3 +3721,9 @@ com upstream em `origin/3d/claude-igreja`; portão de envio ligado neste reposit
   - **Conserto:** cada build guarda em `test-output/build-<pasta>.json` o hash das fontes e o da página; `navegador.mjs` e `paginas.mjs` recusam build sem registro, de outras fontes ou trocado. Visto recusar o build velho de verdade e aceitar o novo.
   - `paginas.mjs --so hud` passou a pedir só o build que usa; antes exigia os três.
   - **Limite:** o registro mora fora do git. Em máquina nova, ou com `test-output/` apagado, o build tem de ser refeito, e a mensagem diz qual.
+- **K-ENTREGA-DESEMPENHO-NAS-DUAS-PLACAS, matriz completa (2026-12-27, 22:11 a 23:26, build de `4ff9376f`):** as oito linhas valem, e todas as metas obrigatórias do §6 passam. Cinco corridas de 60 s por cena, mediana e pior.
+  - RTX 3060, perfil alto: vila viva de 120 a 60 FPS (pior 60); 300 em combate a 60 FPS (pior 60), CPU p95 8,8 ms (pior 9,1; meta 12); 600 em combate a 60 FPS (meta de esforço 45); 1.000 só no desenho a 60 FPS.
+  - Radeon integrada, perfil leve: vila viva de 120 a 65,7 FPS (pior 65,3; meta 45); 300 em combate a 55,3 (pior 54,4; meta 30); registro sem meta: 600 a 76,4 (pior 55) e 1.000 só no desenho a 88,9 (pior 61,5).
+  - A 3× (cinco de 15 s): a RTX segura 60 FPS em todas as cenas, sem fila de passos.
+  - **Amostra ruim, sem causa provada:** a 3×, com 600 em combate na Radeon, a quarta corrida caiu a 10,3 FPS, com 333 de 495 passos feitos. As outras quatro ficaram entre 48,5 e 68,4, com os passos em dia. É hipótese que tenha sido a máquina, que tinha
+    outros programas em uso (21 a 52% de CPU antes da matriz). O cenário não tem meta, e a amostra fica no registro.
