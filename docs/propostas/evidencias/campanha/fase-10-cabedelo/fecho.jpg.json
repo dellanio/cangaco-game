@@ -8,13 +8,13 @@
   },
   "lado": 0,
   "semente": 101010,
-  "tick": 3794,
-  "hash": "f777716d3d5dd82a",
+  "tick": 2745,
+  "hash": "3b908b811691fe0c",
   "resolucao": [
     1920,
     1080
   ],
-  "clima": "seca",
+  "clima": "inverno",
   "fase": "fase-10-cabedelo",
   "momento": "fecho"
 }

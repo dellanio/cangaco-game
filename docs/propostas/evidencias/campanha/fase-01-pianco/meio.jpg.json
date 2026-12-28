@@ -2,19 +2,19 @@
   "camera": {
     "pxPorCelula": 22,
     "centro": [
-      35.5,
+      42.5,
       28.64862891541784
     ]
   },
   "lado": 0,
   "semente": 101001,
-  "tick": 9605,
-  "hash": "d0d6869e46693aa0",
+  "tick": 12612,
+  "hash": "04d991d55fd99c2f",
   "resolucao": [
     1920,
     1080
   ],
-  "clima": "inverno",
+  "clima": "seca",
   "fase": "fase-01-pianco",
   "momento": "meio"
 }

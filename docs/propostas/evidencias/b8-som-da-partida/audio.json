@@ -1,5 +1,5 @@
 {
-  "commit": "6ee7247228275002f826dfcc257d8d72865dae2e",
+  "commit": "7cb3688d4a2de6dcab11cf85710972aa514fa8aa",
   "arvoreLimpa": true,
   "navegador": "159.0.8154.112",
   "pontosPorPonto": 0.125,
@@ -7,11 +7,11 @@
   "escutaPorPessoa": "pendente do operador",
   "registro": {
     "vila": {
-      "pedidos": 7,
-      "tocados": 7,
+      "pedidos": 6,
+      "tocados": 6,
       "emSilencio": 0,
       "porId": {
-        "goods-produced": 4,
+        "goods-produced": 3,
         "building-completed": 1,
         "blueprint-placed": 1,
         "command-rejected": 1
@@ -28,7 +28,7 @@
           "ambient-wind",
           "ambient-cicada"
         ],
-        "quadrosComAmbiente": 62,
+        "quadrosComAmbiente": 65,
         "faixa": "paz",
         "niveis": {
           "paz": 1,
@@ -43,49 +43,49 @@
       },
       "trabalho": {
         "vozes": [],
-        "quadrosComVoz": 26
+        "quadrosComVoz": 27
       },
       "vozes": {
         "vivas": 0,
-        "pico": 2,
+        "pico": 1,
         "cortadas": 0
       },
       "trilha": {
         "music-pianco-01": {
           "tocando": true,
-          "tempo": 12.242241,
+          "tempo": 12.16477,
           "volume": 0.4
         }
       },
       "audio": {
         "contextos": 1,
-        "fontes": 3,
+        "fontes": 2,
         "elementos": 5
       }
     },
     "mudo": {
       "calado": {
         "contextos": 1,
-        "fontes": 7,
+        "fontes": 5,
         "elementos": 5
       },
       "devolta": {
         "contextos": 1,
-        "fontes": 12,
+        "fontes": 10,
         "elementos": 5
       }
     },
     "batalha": {
       "rodadas": [
         {
-          "pedidos": 94,
-          "tocados": 94,
+          "pedidos": 98,
+          "tocados": 98,
           "emSilencio": 0,
           "porId": {
-            "strike-miss": 23,
-            "strike-hit": 23,
-            "shot-sling": 23,
-            "shot-gun": 23,
+            "strike-miss": 24,
+            "strike-hit": 24,
+            "shot-sling": 24,
+            "shot-gun": 24,
             "unit-killed": 2
           },
           "foraDoRaio": 358,
@@ -101,7 +101,7 @@
               "ambient-wind",
               "ambient-cicada"
             ],
-            "quadrosComAmbiente": 28,
+            "quadrosComAmbiente": 30,
             "faixa": "paz",
             "niveis": {
               "paz": 1,
@@ -119,40 +119,40 @@
             "quadrosComVoz": 0
           },
           "vozes": {
-            "vivas": 9,
+            "vivas": 8,
             "pico": 11,
-            "cortadas": 5
+            "cortadas": 7
           },
           "trilha": {
             "music-pianco-01": {
               "tocando": true,
-              "tempo": 12.021966,
+              "tempo": 12.046278,
               "volume": 0.4
             }
           },
           "audio": {
             "contextos": 1,
-            "fontes": 71,
+            "fontes": 73,
             "elementos": 3
           }
         },
         {
-          "pedidos": 201,
-          "tocados": 201,
+          "pedidos": 205,
+          "tocados": 205,
           "emSilencio": 0,
           "porId": {
-            "strike-miss": 49,
-            "strike-hit": 49,
-            "shot-sling": 49,
-            "shot-gun": 49,
+            "strike-miss": 50,
+            "strike-hit": 50,
+            "shot-sling": 50,
+            "shot-gun": 50,
             "unit-killed": 5
           },
-          "foraDoRaio": 739,
+          "foraDoRaio": 734,
           "fatorDaDistancia": {
             "strike-miss": 1,
             "strike-hit": 0.9214325798681614,
             "shot-sling": 0.7709385763545744,
-            "shot-gun": 0.6666666666666667,
+            "shot-gun": 0.5030960050000467,
             "unit-killed": 0.5
           },
           "fundo": {
@@ -160,7 +160,7 @@
               "ambient-wind",
               "ambient-cicada"
             ],
-            "quadrosComAmbiente": 55,
+            "quadrosComAmbiente": 57,
             "faixa": "paz",
             "niveis": {
               "paz": 1,
@@ -180,12 +180,12 @@
           "vozes": {
             "vivas": 11,
             "pico": 13,
-            "cortadas": 12
+            "cortadas": 16
           },
           "trilha": {
             "music-pianco-01": {
               "tocando": true,
-              "tempo": 24.97252,
+              "tempo": 24.958384,
               "volume": 0.4
             }
           },
@@ -196,22 +196,22 @@
           }
         },
         {
-          "pedidos": 308,
-          "tocados": 308,
+          "pedidos": 312,
+          "tocados": 312,
           "emSilencio": 0,
           "porId": {
-            "strike-miss": 75,
-            "strike-hit": 75,
-            "shot-sling": 75,
-            "shot-gun": 75,
+            "strike-miss": 76,
+            "strike-hit": 76,
+            "shot-sling": 76,
+            "shot-gun": 76,
             "unit-killed": 8
           },
-          "foraDoRaio": 1115,
+          "foraDoRaio": 1098,
           "fatorDaDistancia": {
             "strike-miss": 1,
             "strike-hit": 0.9214325798681614,
-            "shot-sling": 0.7709385763545744,
-            "shot-gun": 0.6666666666666667,
+            "shot-sling": 0.7515480025000234,
+            "shot-gun": 0.7222222222222222,
             "unit-killed": 0.5
           },
           "fundo": {
@@ -219,7 +219,7 @@
               "ambient-wind",
               "ambient-cicada"
             ],
-            "quadrosComAmbiente": 82,
+            "quadrosComAmbiente": 84,
             "faixa": "paz",
             "niveis": {
               "paz": 1,
@@ -237,43 +237,43 @@
             "quadrosComVoz": 0
           },
           "vozes": {
-            "vivas": 10,
+            "vivas": 8,
             "pico": 13,
-            "cortadas": 19
+            "cortadas": 26
           },
           "trilha": {
             "music-pianco-01": {
               "tocando": true,
-              "tempo": 37.978106,
+              "tempo": 37.469676,
               "volume": 0.4
             }
           },
           "audio": {
             "contextos": 1,
-            "fontes": 271,
+            "fontes": 268,
             "elementos": 3
           }
         }
       ],
       "derrota": {
-        "pedidos": 317,
-        "tocados": 317,
+        "pedidos": 321,
+        "tocados": 321,
         "emSilencio": 0,
         "porId": {
-          "strike-miss": 77,
-          "strike-hit": 77,
-          "shot-sling": 77,
-          "shot-gun": 76,
-          "unit-killed": 9,
+          "strike-miss": 78,
+          "strike-hit": 78,
+          "shot-sling": 78,
+          "shot-gun": 78,
+          "unit-killed": 8,
           "defeat": 1
         },
-        "foraDoRaio": 1136,
+        "foraDoRaio": 1117,
         "fatorDaDistancia": {
-          "strike-miss": 0.9214325798681614,
-          "strike-hit": 0.6111111111111112,
-          "shot-sling": 0.6486358155368468,
-          "shot-gun": 0.7222222222222222,
-          "unit-killed": 0.7222222222222222,
+          "strike-miss": 0.9444444444444444,
+          "strike-hit": 0.8888888888888888,
+          "shot-sling": 0.5520967917611916,
+          "shot-gun": 0.4500280590771297,
+          "unit-killed": 0.5,
           "defeat": 1
         },
         "fundo": {
@@ -281,10 +281,10 @@
             "ambient-wind",
             "ambient-cicada"
           ],
-          "quadrosComAmbiente": 89,
+          "quadrosComAmbiente": 91,
           "faixa": null,
           "niveis": {
-            "paz": 0.27223333333333477,
+            "paz": 0.2889000000000014,
             "combate": 0
           },
           "sinos": 0,
@@ -301,18 +301,18 @@
         "vozes": {
           "vivas": 1,
           "pico": 13,
-          "cortadas": 19
+          "cortadas": 27
         },
         "trilha": {
           "music-pianco-01": {
             "tocando": true,
-            "tempo": 41.064604,
-            "volume": 0.10889333333333391
+            "tempo": 40.410228,
+            "volume": 0.11556000000000055
           }
         },
         "audio": {
           "contextos": 1,
-          "fontes": 279,
+          "fontes": 275,
           "elementos": 3
         }
       }

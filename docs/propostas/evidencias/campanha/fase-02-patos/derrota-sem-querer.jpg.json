@@ -1,0 +1,20 @@
+{
+  "camera": {
+    "pxPorCelula": 22,
+    "centro": [
+      89.5,
+      99.35137108458215
+    ]
+  },
+  "lado": 0,
+  "semente": 101002,
+  "tick": 16000,
+  "hash": "0d1d68f78015b82c",
+  "resolucao": [
+    1920,
+    1080
+  ],
+  "clima": "inverno",
+  "fase": "fase-02-patos",
+  "momento": "derrota-sem-querer"
+}

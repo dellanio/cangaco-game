@@ -3656,7 +3656,10 @@ com upstream em `origin/3d/claude-igreja`; portão de envio ligado neste reposit
   - **Sobra um caso raro, sem conserto:** se o jogador derrubou o quartel deles e os dois lados ficaram sem ninguém armado, não há quem ataque, e a partida ainda não acaba. Quem ficou com recruta e sem como fazer arma também não dispara a regra.
   - **Consequência:** dado e simulação mudaram, e as provas da nuvem são refeitas outra vez.
 
-## Retomar no computador do operador (B7 e B8), escrito em 2026-12-27
+- **Provas refeitas com a investida final (2026-12-27 21h03 a 2026-12-28 08h43, commit `7cb3688d`): valem as onze da nuvem.** A décima primeira corrida da campanha venceu as dez fases sem interrupção: Patos na terceira tentativa, a última permitida, Boqueirão na segunda, as outras
+  oito na primeira.
+
+## Retomar no computador do operador (B7 e B8), atualizado em 2026-12-28
 **Branch:** `3d/reconstrucao-sertao`, tudo enviado em avanço direto. `git pull`, `npm ci` se o `package-lock.json` mudou, `npm run build:sertao`.
 
 **Pronto e provado na nuvem** (vale enquanto as entradas de cada caso não mudarem; confira com `node tools/sertao/placar.mjs`):
