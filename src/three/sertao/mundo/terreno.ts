@@ -65,15 +65,17 @@ float entra(float peso, float alto) { return smoothstep(0.0, 1.0, clamp(peso * 2
   cor = mix(cor, fotoDa(2.0, w, 0.31) * vec3(0.84, 0.80, 0.76), lavada * 0.42);
   float greta = smoothstep(0.60, 0.74, r3.a * 0.6 + r1.g * 0.5) * (1.0 - uVerde);
   cor = mix(cor, fotoDa(1.0, w, 0.30) * vec3(1.55, 1.34, 1.14), greta * 0.55); rel = mix(rel, relevoDa(1.0, w, 0.30), greta * 0.8);
-  float mancha = r1.b * 0.55 + r2.a * 0.30 + r3.r * 0.35;
-  float cobre = smoothstep(0.50, 0.74, mancha + (uVerde - 0.5) * 0.42 + uVico * 0.30) * (1.0 - areia) * (1.0 - pedra) * (1.0 - barro * 0.45);
+  // com o mapa afastado a mancha miuda vira camuflagem: quem desenha o campo passa a ser a mancha larga, de beira mansa
+  float afasta = deLonge(); float mansa = 0.06 * afasta;
+  float mancha = mix(r1.b * 0.55 + r2.a * 0.30 + r3.r * 0.35, r1.b * 0.16 + 0.04 + r3.r * 0.92, afasta);
+  float cobre = smoothstep(0.50 - mansa, 0.74 + mansa, mancha + (uVerde - 0.5) * 0.42 + uVico * 0.30) * (1.0 - areia) * (1.0 - pedra) * (1.0 - barro * 0.45);
   if (cobre > 0.01) {
     vec3 capim = fotoDa(3.0, w, 0.41);
     vec3 seco = dot(capim, vec3(0.30, 0.59, 0.11)) * vec3(1.62, 1.22, 0.60);
     capim = mix(seco, capim * vec3(1.0, 1.02, 0.92), smoothstep(0.1, 0.9, uVerde + (r1.g - 0.5) * 0.5));
     capim *= mix(vec3(1.0), vec3(0.66, 0.92, 0.58), uVico);
     // touceira faz sombra: o miolo da mancha e fundo, a beira e palha clara
-    capim *= mix(1.10, 0.62, smoothstep(0.42, 0.68, r2.r * 0.6 + r1.a * 0.4) * smoothstep(0.2, 0.9, cobre));
+    capim *= mix(1.10, 0.62, mix(smoothstep(0.42, 0.68, r2.r * 0.6 + r1.a * 0.4), 0.45, 0.80 * afasta) * smoothstep(0.2, 0.9, cobre));
     float k = entra(cobre, dot(capim, vec3(0.9)) + 0.3) * 0.92;
     cor = mix(cor, capim, k); rel = mix(rel, relevoDa(3.0, w, 0.41), k);
   }
@@ -166,7 +168,7 @@ float entra(float peso, float alto) { return smoothstep(0.0, 1.0, clamp(peso * 2
   // por onde se passa todo dia fica a marca do pe
   float gasto = max(rua, batido * 0.8) * (1.0 - deLonge());
   if (gasto > 0.05) { float m = pisadas(w, gasto); cor *= 1.0 - 0.30 * m; leira.y -= m * 0.10; }
-  cor *= 0.82 + 0.36 * r1.a;
+  cor *= 0.82 + 0.36 * mix(r1.a, r3.g, 0.65 * afasta);
   float encharca = max(uMolhado * (0.55 + 0.45 * r2.b), beira);
   cor *= mix(vec3(1.0), vec3(0.66, 0.63, 0.62), encharca * 0.8);
   aspero = mix(rel.b, 0.36, encharca * 0.6);

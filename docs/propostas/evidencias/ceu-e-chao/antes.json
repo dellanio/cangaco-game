@@ -1,0 +1,29 @@
+{
+  "rotulo": "antes",
+  "sem-chuva": {
+    "chuva": 0,
+    "tick": 101,
+    "celulas": 470,
+    "brilho": 134.43362807846094,
+    "azulPorVermelho": 0.5788283902448733,
+    "contrasteDaGente": 0.2578575708141325
+  },
+  "com-chuva": {
+    "chuva": 1,
+    "tick": 101,
+    "celulas": 470,
+    "brilho": 112.02065334952042,
+    "azulPorVermelho": 0.5413511892134941,
+    "contrasteDaGente": 0.2658108923013575
+  },
+  "chao": {
+    "22": "c347a3c700b64f9b62dae360f35c03f34d0594b0caa95d066552b25f4d988033",
+    "44": "15300f0c9620b66b18208dd7fe4dc3175d6e043170813c4d3689f5d9e810340e",
+    "80": "337d914d5762305b49abe1cfe6712cbe0d8a873dc385efcfb7c7440e7e0f327b"
+  },
+  "campo": {
+    "miudas": 3.534640247001601,
+    "grandes": 4.709974415796992,
+    "brilho": 139.8154436707445
+  }
+}

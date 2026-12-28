@@ -1,5 +1,5 @@
 // Uma luz so, de cima e levemente do sul, com a sombra presa a malha de texels para nao tremer quando a camera anda.
-import { DirectionalLight, HemisphereLight, Vector3 } from 'three';
+import { Color, DirectionalLight, HemisphereLight, Vector3 } from 'three';
 import type { Scene } from 'three';
 import type { Vista } from '../visao/camera';
 import { retanguloVisto } from '../visao/camera';
@@ -9,12 +9,17 @@ export const ALTURA_DO_SOL = 66;
 const LONGE = 60;
 const SOL = 3.3;
 const CEU = 1.45;
+/** A cor do sol aberto e a da luz coada pela nuvem: a pancada escurece e esfria, e nao so apaga. */
+const SOL_ABERTO = new Color('#fff0d6');
+const SOL_COADO = new Color('#cfdbe9');
+const CHAO_ABERTO = new Color('#a9825a');
+const CHAO_COADO = new Color('#8a857e');
 
 export interface Luz { enquadrar(v: Vista): void; /** Ceu fechado: o sol abranda e o azul de cima sobe. */ clima(chuva: number): void; sombra(ligada: boolean, lado: number): void; descartar(): void }
 
 export function criarLuz(cena: Scene): Luz {
-  const sol = new DirectionalLight('#fff0d6', SOL);
-  const ceu = new HemisphereLight('#c3d8ea', '#a9825a', CEU);
+  const sol = new DirectionalLight(SOL_ABERTO, SOL);
+  const ceu = new HemisphereLight('#c3d8ea', CHAO_ABERTO, CEU);
   const a = (ALTURA_DO_SOL * Math.PI) / 180;
   const rumo = new Vector3(0, Math.sin(a), Math.cos(a));
   // o norte da sombra na tela da luz
@@ -53,7 +58,10 @@ export function criarLuz(cena: Scene): Luz {
       sol.updateMatrixWorld();
       sol.target.updateMatrixWorld();
     },
-    clima(chuva) { sol.intensity = SOL * (1 - 0.34 * chuva); ceu.intensity = CEU * (1 + 0.10 * chuva); },
+    clima(chuva) {
+      sol.intensity = SOL * (1 - 0.38 * chuva); ceu.intensity = CEU * (1 + 0.10 * chuva);
+      sol.color.lerpColors(SOL_ABERTO, SOL_COADO, chuva); ceu.groundColor.lerpColors(CHAO_ABERTO, CHAO_COADO, chuva);
+    },
     sombra(ligada, lado) {
       sol.castShadow = ligada;
       if (sol.shadow.mapSize.x !== lado) { sol.shadow.mapSize.set(lado, lado); sol.shadow.map?.dispose(); sol.shadow.map = null; antes = ''; }

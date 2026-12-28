@@ -3760,3 +3760,10 @@ com upstream em `origin/3d/claude-igreja`; portão de envio ligado neste reposit
   - **Verificado:** o teste guarda o chão, o que se anda e seis caminhos medidos antes de qualquer peça (`7acfa70b`), e eles continuam iguais, também no mapa deslocado. As fotos a 22, 44, 60 e 100 pontos por célula foram abertas (rascunho; a foto oficial sai com a régua).
   - **Teste antigo ajustado:** "toda rocha da cidade tem uma peça, e só uma" não conta o objeto de calçada, que divide o lote com a casa; o teste novo exige que ele fique dentro dela.
   - **Limite:** a carga da feira fica onde se anda, com no máximo 0,6 célula de altura, e uma tropa que passe por ali atravessa o desenho. O validador recusa peça mais alta.
+- **K-ARTE-CEU-E-CHAO (a chuva fecha o céu e o chão de longe deixa de parecer camuflagem), código, teste, prova na tela e imagem (2026-12-28):**
+  - **Chuva:** a pancada agora baixa o sol 38% e puxa a cor dele e a do rebote do chão para o cinza-azulado. Antes só a força mudava, e a cor do chão até esquentava (azul por vermelho caía 6,5%).
+  - **Chão de longe:** abaixo de 42 pontos por célula a mancha miúda do capim dá lugar a uma mancha larga, de beira mais mansa. A 44 e a 80 pontos nada muda.
+  - **Medido no build (`tools/sertao/ceu-e-chao.mjs`, que reprova sozinho; o antes é o código de `e514730d`):** na chuva o chão escurece 23,7% e esfria 22,0%, e o contraste da gente com o chão sobe 9,7%. A 22 pontos, a variação em manchas de 1 a 3 células cai 48,4% e a de
+    8 células ou mais sobe 3,3%. A 44 e a 80 o chão sai igual ponto a ponto. As quatro imagens foram abertas: a sombra das casas continua visível na chuva.
+  - O teste da luz falha com o código antigo e passa com o novo; as provas antigas de leitura do chão passam sem mudança.
+  - **Ferramenta:** a suíte rápida roda com `CANGACO_TEST_WORKERS=6` nesta máquina quando há outros programas abertos. Os limites de tempo dos testes continuam os mesmos.

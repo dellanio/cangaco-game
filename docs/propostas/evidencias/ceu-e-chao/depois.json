@@ -1,0 +1,31 @@
+{
+  "rotulo": "depois",
+  "commit": "e514730d5612a47424cc1c90cc2ebcc89a44d23a",
+  "arvoreLimpa": false,
+  "sem-chuva": {
+    "chuva": 0,
+    "tick": 101,
+    "celulas": 470,
+    "brilho": 134.42561556383984,
+    "azulPorVermelho": 0.5787969628236206,
+    "contrasteDaGente": 0.25746974670012157
+  },
+  "com-chuva": {
+    "chuva": 1,
+    "tick": 101,
+    "celulas": 470,
+    "brilho": 102.6353153779924,
+    "azulPorVermelho": 0.7059086400135135,
+    "contrasteDaGente": 0.28213712128140517
+  },
+  "chao": {
+    "22": "d6e1fb194fa9ad5df6b59a4e8955494c3e0af8416f85f80db2a6dc81fd96ca47",
+    "44": "15300f0c9620b66b18208dd7fe4dc3175d6e043170813c4d3689f5d9e810340e",
+    "80": "337d914d5762305b49abe1cfe6712cbe0d8a873dc385efcfb7c7440e7e0f327b"
+  },
+  "campo": {
+    "miudas": 1.8240366469303197,
+    "grandes": 4.8652877795730465,
+    "brilho": 139.61233618096315
+  }
+}
