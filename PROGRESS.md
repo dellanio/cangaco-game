@@ -3653,7 +3653,8 @@ com upstream em `origin/3d/claude-igreja`; portão de envio ligado neste reposit
     levantá-la não conta. Está em `src/sim/systems/investida-final.ts`, e só Piancó a liga (`investidaFinal` no roteiro da IA).
   - **Verificado, sem tela:** seis casos no teste novo, no mundo comum e no deslocado, com salvar e carregar no meio. Uma partida inteira em que o robô joga a tropa fora cedo: a investida sai no passo 9.156 e a derrota vem no 10.923. Com o ataque na hora certa, ela nunca
     dispara e a fase se vence como antes.
-  - **Sobra um caso raro, sem conserto:** se o jogador derrubou o quartel deles e os dois lados ficaram sem ninguém armado, não há quem ataque, e a partida ainda não acaba. Quem ficou com recruta e sem como fazer arma também não dispara a regra.
+  - **Os dois lados sem ninguém armado (consertado em 2026-12-28, pedido do operador):** se a guarda acabou e não há quartel deles, a última leva da fase chega de novo, do mesmo lugar e com a mesma gente, e ataca a vila; se acabar, vem outra. Verificado sem tela, nos dois mundos.
+    **Continua de fora:** quem ainda tem recruta, mas não tem como fazer arma, não dispara a regra.
   - **Consequência:** dado e simulação mudaram, e as provas da nuvem são refeitas outra vez.
 
 - **Provas refeitas com a investida final (2026-12-27 21h03 a 2026-12-28 08h43, commit `7cb3688d`): valem as onze da nuvem.** A décima primeira corrida da campanha venceu as dez fases sem interrupção: Patos na terceira tentativa, a última permitida, Boqueirão na segunda, as outras
@@ -3675,5 +3676,5 @@ com upstream em `origin/3d/claude-igreja`; portão de envio ligado neste reposit
 6. **Pessoas:** escuta do som, reconhecimento em 500 ms, partida sem instruções, dificuldade e diversão.
 7. **Fechamento do B8:** `npm run verify`, `npm run test:longo`, `npm run shot:todos`, `npm run determinismo`, `npm run selo:longo` e `node tools/sertao/placar.mjs --final`. A suíte transladada inteira não foi repetida depois dos consertos do mundo deslocado.
 
-**Decidido em 2026-12-27:** a partida de Piancó que não acabava (K-IA-INVESTIDA-FINAL). **Em aberto:** o caso raro em que os dois lados ficam sem ninguém armado.
+**Decidido em 2026-12-27:** a partida de Piancó que não acabava (K-IA-INVESTIDA-FINAL). O caso dos dois lados sem tropa foi consertado em 2026-12-28; por isso as provas da nuvem ficaram antigas, e são refeitas de uma vez depois da HUD nova.
 **Não trazido do rascunho do B8, por falta de aceite ou de imagem:** o retrato do bando na tela e o teste dos 500 ms.

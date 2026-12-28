@@ -98,6 +98,25 @@ describe('K-IA-INVESTIDA-FINAL', () => {
     expect(s.partida?.fim).toBe('derrota');
   }, 60_000);
 
+  it('7. os dois lados sem ninguem armado e sem quartel deles: a ultima leva chega de novo, e a partida acaba', () => {
+    const base = semUnidades(indefesa(), (u) => u.lado === 1 && classeDaUnidade(u.tipo, d) === 'militar');
+    const quartel = base.predios.ordem.find((id) => base.predios.porId[id]?.lado === 1 && base.predios.porId[id]?.tipo === 'barracks');
+    const vazio: GameState = { ...base, predios: { ...base.predios, ordem: base.predios.ordem.filter((id) => id !== quartel) } };
+    const daLeva = (fase.ondas.at(-1)?.tropas ?? []).reduce((n, t) => n + t.quantidade, 0);
+    const primeiro = step(vazio, [], d);
+    expect(tropa(primeiro, 1)).toHaveLength(daLeva);
+    // com homens vivos, nenhuma outra nasce
+    expect(tropa(correr(primeiro, 200).s, 1)).toHaveLength(daLeva);
+    // a leva tambem acaba no caminho: vem outra
+    const denovo = step(semUnidades(primeiro, (u) => u.lado === 1 && classeDaUnidade(u.tipo, d) === 'militar'), [], d);
+    expect(tropa(denovo, 1)).toHaveLength(daLeva);
+    const { s, eventos } = correr(vazio, 20_000);
+    expect(s.partida?.fim).toBe('derrota');
+    expect(eventos.filter((e) => e.type === 'wave-arrived').length).toBeGreaterThan(0);
+    // com o quartel de pe ninguem nasce fora dele
+    expect(tropa(step(base, [], d), 1)).toHaveLength(0);
+  }, 60_000);
+
   it('6. salvar e carregar no meio da investida da o mesmo fim e o mesmo hash', () => {
     const meio = correr(indefesa(), 400).s;
     expect(comecou(meio)).toBe(true);

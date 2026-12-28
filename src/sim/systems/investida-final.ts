@@ -1,7 +1,8 @@
 /**
  * K-IA-INVESTIDA-FINAL (decisao do operador, 2026-12-27) — quem ficou sem tropa e sem ouro para formar mais nao ganha nem perde, e a
  * partida nao acabava. Onde o dado da fase manda (`investidaFinal` no roteiro da IA), depois da ultima onda a guarda larga os postos e vai
- * a vila, e o quartel dela manda gente ate o teto do dado. Dispara uma vez e nao volta atras: quem chegou aqui nao tem como se refazer.
+ * a vila, e o quartel dela manda gente ate o teto do dado. Sem guarda e sem quartel, a ultima onda da fase chega de novo: a partida acaba.
+ * Dispara uma vez e nao volta atras: quem chegou aqui nao tem como se refazer.
  */
 import type { AndamentoDaIADaFase, GameEvent, GameState, Unidade } from '../state';
 import type { GameData, IADaFaseData } from '../data/types';
@@ -10,6 +11,7 @@ import { custoDeTreino, filaDaEscola } from '../escola';
 import { ehAlvoDeCaptura, faseDaCampanha } from '../fase';
 import { ehQuartelCompleto, recrutasNoQuartel } from '../quartel';
 import { emAtaque, partirParaOAtaque } from './ataque';
+import { nascerOnda } from './nascer-onda';
 
 const RECRUTA = 'recruit';
 const OURO = 'gold';
@@ -47,18 +49,23 @@ export function andarAInvestida(
 ): { readonly state: GameState; readonly and: AndamentoDaIADaFase; readonly events: readonly GameEvent[] } {
   const f = state.fase;
   if (roteiro.investidaFinal === undefined || f === undefined) return { state, and, events: [] };
+  const ondas = faseDaCampanha(f.id, dados).ondas;
   const comeca = and.investidaFinal === undefined;
-  if (comeca && (f.ondasDisparadas < faseDaCampanha(f.id, dados).ondas.length || !state.ladosHumanos.every((h) => semComoReagir(state, h, dados)))) return { state, and, events: [] };
-  const homens = state.unidades.ordem.map((id) => state.unidades.porId[id])
+  if (comeca && (f.ondasDisparadas < ondas.length || !state.ladosHumanos.every((h) => semComoReagir(state, h, dados)))) return { state, and, events: [] };
+  const daGuarda = state.unidades.ordem.map((id) => state.unidades.porId[id])
     .filter((u): u is Unidade => u !== undefined && u.lado === lado && classeDaUnidade(u.tipo, dados) === 'militar' && !ehAlvoDeCaptura(state, u, dados));
   const ia = state.ia?.[String(lado)];
   let atual = comeca && ia !== undefined ? { ...state, ia: { ...state.ia, [String(lado)]: { ...ia, posicoes: [] } } } : state;
+  const ultima = ondas.at(-1);
+  const semNinguem = daGuarda.length === 0 && !state.predios.ordem.some((id) => { const p = state.predios.porId[id]; return p?.lado === lado && ehQuartelCompleto(p); });
+  let homens: readonly Unidade[] = daGuarda;
+  if (semNinguem && ultima !== undefined) ({ state: atual, nascidas: homens } = nascerOnda(atual, ultima, dados));
   const noAtaque = emAtaque(atual);
   const parados = homens.filter((u) => u.fsm === 'ocioso' && !noAtaque.has(u.id));
   const alvo = parados.length === 0 ? null : alvoDoAtaque(atual, parados, lado, dados);
   if (alvo !== null) atual = partirParaOAtaque(atual, parados.map((u) => u.id), { predio: alvo }, dados);
   return {
     state: atual, and: comeca ? { ...and, investidaFinal: tick } : and,
-    events: comeca ? [{ type: 'wave-arrived', atacante: lado, unidades: homens.length }] : [],
+    events: comeca || semNinguem ? [{ type: 'wave-arrived', atacante: lado, unidades: homens.length }] : [],
   };
 }
