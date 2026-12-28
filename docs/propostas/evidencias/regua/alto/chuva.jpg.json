@@ -8,8 +8,8 @@
   },
   "lado": 0,
   "semente": 20260920,
-  "tick": 1067,
-  "hash": "6da643de1271b646",
+  "tick": 1068,
+  "hash": "36a4720440a8032b",
   "clima": "chuva",
   "resolucao": [
     1920,
@@ -24,5 +24,5 @@
     "dica": false
   },
   "chuva": 1,
-  "sha256": "b5a460dd5153b8d6ba949abb05c3a49c40ef71abb0f256c99915c1bb9841c7c8"
+  "sha256": "5068a1dcb5c012bdf8373eb1e78ff7423aad7368b2d502f98c8631da8add4f2d"
 }
