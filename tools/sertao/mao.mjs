@@ -279,7 +279,7 @@ export function criarMao(aba, { dados, caixaDeTipo, posicaoDaUnidade, ehMilitar,
       const n = await agora();
       if (Number.isNaN(n) || n === quer || n === antes) return;
       antes = n;
-      await apertar(`#painel-grupo [data-acao="${n < quer ? 'mais' : 'menos'}-colunas"]`);
+      await apertar(`#barra-da-tropa [data-espelha="${n < quer ? 'mais' : 'menos'}-colunas"]`);
       await quadro();
     }
   }
@@ -325,7 +325,7 @@ export function criarMao(aba, { dados, caixaDeTipo, posicaoDaUnidade, ehMilitar,
         return undefined;
       }
       case 'DemolishBuilding': await abrirPredio(s, c.predio); return noPainel(`#painel-predio [data-demolir="${c.predio}"]`);
-      case 'FeedUnits': await escolher(s, c.unidades); return noPainel('#painel-grupo [data-acao="alimentar"]');
+      case 'FeedUnits': await escolher(s, c.unidades); return noPainel('#barra-da-tropa [data-espelha="alimentar"]');
       case 'MoveUnits': return marchar(s, c);
       case 'AttackUnit': return atacarUnidade(s, c);
       case 'AttackBuilding': return atacarPredio(s, c);

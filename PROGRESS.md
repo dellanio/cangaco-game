@@ -3747,3 +3747,7 @@ com upstream em `origin/3d/claude-igreja`; portão de envio ligado neste reposit
   - **Verificado:** nenhum par abaixo de 25% em oito giros a 44 pontos; os três níveis dentro do teto de triângulos; a folha dos contornos, a prancha no jogo e a batalha a 80 foram abertas.
   - **Retratos:** arma e chapéu inteiros, e o gerador recusa dois tipos com menos de 5% da imagem diferente (o par mais próximo é de civis, com 7,6%). Na barra, a folha antiga ampliava 150% e cortava os dois; em `sertao.html` o retrato aparece inteiro.
   - `regua.mjs --cenas a,b` tira um rascunho em `test-output/`, que nunca vale como prova.
+- **K-TELA-ORDENS-DA-TROPA-UMA-VEZ (cada ordem da tropa num lugar só), código, prova na tela e imagem (2026-12-28):** em `sertao.html` as ordens aparecem só na barra de baixo; o painel da esquerda fica com a composição e a condição.
+  - **Verificado:** `telas.mjs --partes tropa` reprovava com sete ordens repetidas e passa nas duas janelas; o Alimentar da barra, com o jogo pausado e o botão preso 150 ms, manda uma ordem só. A imagem de 1920 foi aberta.
+  - Os botões do painel continuam no DOM, escondidos pela folha de `sertao.html`: são eles que mandam a ordem quando a barra ou a tecla os aperta. A folha não é carregada por `/` nem por `/three.html`.
+  - Os roteiros da campanha (`mao.mjs`) e dos aliados (`aliados.mjs`) passam a clicar na barra, como quem joga. **Ainda não rodados com a troca:** vão com as provas de B4 e B7, que já precisam ser refeitas.

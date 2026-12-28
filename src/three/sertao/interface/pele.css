@@ -33,3 +33,7 @@ body #painel-predio .grade-de-botoes button .nome, body #painel-predio .grade-de
 /* K-ARTE-SILHUETA-POR-ARMA: o retrato da tropa inteiro, com o chapeu e a arma; a folha antiga o ampliava para o sprite pequeno do 2D e cortava os dois */
 html body.premium #barra-da-tropa .retrato { background-size: 100% auto; background-position: 50% 100%; background-color: #cdb58a; image-rendering: auto; }
 html body.premium #barra-da-tropa .retrato.mais { background-color: #2a1d12; }
+
+/* K-TELA-ORDENS-DA-TROPA-UMA-VEZ: as ordens moram na barra de baixo; o painel fica com a composicao e a condicao. Os botoes continuam no DOM:
+   sao eles que mandam a ordem quando a barra ou a tecla os aperta. */
+html body.premium #painel-grupo > button, html body.premium #painel-grupo > [data-grupo="colunas"] { display: none; }

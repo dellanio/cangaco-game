@@ -258,6 +258,24 @@ for (const [largura, altura] of JANELAS) {
     await tropa.mouse.click(soldado.x, soldado.y);
     afirmar(await tropa.waitForSelector('#painel-grupo:visible', { timeout: 4000 }).then(() => true, () => false), `${largura}: o clique no soldado abre o painel da tropa`);
     await tela(tropa, 'tropa');
+    // K-TELA-ORDENS-DA-TROPA-UMA-VEZ: cada ordem num lugar so, na barra de baixo, e o painel com a composicao e a condicao
+    const ordens = await tropa.evaluate(() => {
+      const aVista = (e) => e.checkVisibility({ visibilityProperty: true });
+      const onde = {};
+      for (const acao of ['alimentar', 'menos-colunas', 'mais-colunas', 'parar', 'dividir', 'juntar', 'investida', 'converter']) {
+        const [painel, barra] = [document.querySelector(`#painel-grupo [data-acao="${acao}"]`), document.querySelector(`#barra-da-tropa [data-espelha="${acao}"]`)];
+        onde[acao] = { cabe: painel !== null && !painel.hidden, painel: painel !== null && aVista(painel), barra: barra !== null && aVista(barra) };
+      }
+      return { onde, composicao: aVista(document.querySelector('#painel-grupo [data-grupo="tipos"] li')), condicao: aVista(document.querySelector('#painel-grupo [data-grupo="condicao"]')) };
+    });
+    const repetidas = Object.entries(ordens.onde).filter(([, o]) => o.painel || o.barra !== o.cabe).map(([acao]) => acao);
+    afirmar(repetidas.length === 0 && ordens.composicao && ordens.condicao, `${largura}: cada ordem da tropa aparece uma vez, na barra de baixo (fora do lugar: ${repetidas.join(', ') || 'nenhuma'}), e o painel tem a composicao e a condicao`);
+    const mandou = await tropa.evaluate(() => { const g = () => (JSON.parse(window.__cangaco.gravacao()).entradas ?? []).flatMap((e) => e.comandos).filter((c) => c.type === 'FeedUnits').length; return g(); });
+    const alimentar = await tropa.locator('#barra-da-tropa [data-espelha="alimentar"]').boundingBox();
+    await tropa.mouse.move(alimentar.x + alimentar.width / 2, alimentar.y + alimentar.height / 2); await tropa.mouse.down(); await tropa.waitForTimeout(150); await tropa.mouse.up();
+    await tropa.evaluate(() => { window.__sertao.laco.avancar(1); });
+    const depois = await tropa.evaluate(() => (JSON.parse(window.__cangaco.gravacao()).entradas ?? []).flatMap((e) => e.comandos).filter((c) => c.type === 'FeedUnits').length);
+    afirmar(depois === mandou + 1, `${largura}: Alimentar, na barra, manda uma ordem so (${mandou} antes, ${depois} depois)`);
     await tropa.close();
     const guiada = await jogo.abrir('?menu', { ate: '#menu-inicial button[data-acao="aprender"]' });
     await comEnter(guiada, '#menu-inicial button[data-acao="aprender"]');
