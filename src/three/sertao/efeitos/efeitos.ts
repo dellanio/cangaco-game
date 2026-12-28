@@ -22,7 +22,7 @@ const BAFO = 0.34;
 const ENTRE_CHAMAS = 0.035;
 /** Passos em que o entulho ainda fumega. */
 const FUMEGA = 260;
-const COR = { fumaca: [0.62, 0.57, 0.51], fuligem: [0.10, 0.085, 0.075], poeira: [0.55, 0.40, 0.26], lasca: [0.42, 0.26, 0.13], sangue: [0.30, 0.03, 0.02], fogo: [1.0, 0.24, 0.025], brasa: [1.0, 0.62, 0.20], aco: [1.0, 0.93, 0.74], luz: [0.88, 0.95, 1.0], polvora: [0.86, 0.83, 0.77], clarao: [1.0, 0.72, 0.22], po: [0.80, 0.66, 0.47], pancada: [1.0, 0.66, 0.10], mortal: [0.90, 0.10, 0.04], risco: [0.86, 0.93, 0.96] } as const;
+const COR = { fumaca: [0.62, 0.57, 0.51], fuligem: [0.10, 0.085, 0.075], poeira: [0.55, 0.40, 0.26], lasca: [0.42, 0.26, 0.13], sangue: [0.30, 0.03, 0.02], fogo: [1.0, 0.24, 0.025], brasa: [1.0, 0.62, 0.20], aco: [1.0, 0.93, 0.74], luz: [0.88, 0.95, 1.0], polvora: [0.86, 0.83, 0.77], clarao: [1.0, 0.72, 0.22], po: [0.80, 0.66, 0.47], pancada: [1.0, 0.66, 0.10], mortal: [0.90, 0.10, 0.04], risco: [1.0, 0.56, 0.06] } as const;
 
 export interface Efeitos {
   readonly particulas: Particulas;

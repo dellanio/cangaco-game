@@ -6,7 +6,7 @@ import { GLSL_AMBIENTE } from './ambiente';
 import type { Ambiente } from './ambiente';
 import { Lote } from './lote';
 
-export const MARCA = { mancha: 0, anel: 1, lote: 2, destino: 3, seta: 4, recusa: 5, celula: 6, cal: 7, rua: 8, sulco: 9, mira: 10, reza: 11, lado: 12 } as const;
+export const MARCA = { mancha: 0, anel: 1, lote: 2, destino: 3, seta: 4, recusa: 5, celula: 6, cal: 7, rua: 8, sulco: 9, mira: 10, reza: 11, lado: 12, vida: 13, atirador: 14, cavalo: 15 } as const;
 export type TipoDeMarca = keyof typeof MARCA;
 
 const VERTICE = /* glsl */`
@@ -74,8 +74,6 @@ void main() {
     float forte = traco(d, 2.4); float fora = traco(d - fwidth(d) * 2.2, 2.0);
     a = max(forte, fora * 0.75) + dentro(d) * 0.13;
     cor = mix(vTinta.rgb, vec3(0.88, 0.97, 1.0), forte);
-    // o pedaco que falta no anel e a vida que falta no homem: fica so o fio escuro
-    if (volta() < vMais.x) { cor = vec3(0.03, 0.02, 0.015); a = traco(d, 1.6) * 0.75; }
   } else if (tipo == 2 || tipo == 5) {
     float d = caixa(vLocal, vMeia, 0.06);
     float tracejado = tipo == 5 ? 1.0 : 1.0;
@@ -114,6 +112,20 @@ void main() {
     float w = max(fwidth(vLocal.y), 1e-5);
     float miolo = 1.0 - smoothstep(-0.5, 0.5, d / w); float borda = 1.0 - smoothstep(-0.5, 0.5, (d - 1.1 * w) / w);
     cor = mix(vec3(0.86, 0.74, 0.52), vTinta.rgb, miolo * 0.92); a = borda * mix(0.50, 0.95, 1.0 - smoothstep(40.0, 74.0, uPx));
+  } else if (tipo == 13) {
+    // a vida que resta, da esquerda para a direita, numa caixa escura
+    float d = caixa(vLocal, vMeia, 0.02); float w = max(fwidth(vLocal.y), 1e-5);
+    float miolo = 1.0 - smoothstep(-0.5, 0.5, (d + 1.1 * w) / w);
+    float cheia = step(vLocal.x / vMeia.x * 0.5 + 0.5, vMais.x);
+    cor = mix(vec3(0.02, 0.012, 0.008), mix(vec3(0.075, 0.045, 0.030), vTinta.rgb, cheia), miolo); a = dentro(d) * 0.96;
+  } else if (tipo == 14 || tipo == 15) {
+    // quem ameaca de longe leva o alvo; quem vem a cavalo, a divisa dupla de bico para ele
+    vec2 q = vLocal / vMeia; float r = length(q);
+    float d = tipo == 14 ? min(abs(r - 0.72) - 0.17, r - 0.27)
+      : max(min(abs(q.y + 0.62 - abs(q.x) * 0.85), abs(q.y - 0.08 - abs(q.x) * 0.85)) - 0.21, abs(q.x) - 0.90) * 0.76;
+    d *= vMeia.y;
+    float w = max(fwidth(vLocal.y), 1e-5);
+    cor = mix(vec3(0.05, 0.015, 0.010), vTinta.rgb, 1.0 - smoothstep(-0.5, 0.5, d / w)); a = 1.0 - smoothstep(-0.5, 0.5, (d - 1.2 * w) / w);
   } else if (tipo == 7) {
     // a planta riscada a cal no chao: a linha falha onde a mao falhou
     float d = abs(caixa(vLocal, vMeia, 0.02));

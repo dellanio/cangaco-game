@@ -2,11 +2,13 @@
 // quanto de vida falta. Puro: tudo sai do estado, e nada do que o lado local nao ve.
 import { gameData } from '../../../sim/data';
 import type { Command } from '../../../sim/commands';
-import { ehADistancia } from '../../../sim/combate';
+import { FSM_EM_CARGA } from '../../../sim/carga';
+import { defDaTropa, ehADistancia, noAlcance, noArco } from '../../../sim/combate';
 import { grupoDaUnidade } from '../../../sim/grupos';
 import { predioNoTile } from '../../../sim/selectors';
 import type { GameState, GrupoMilitar, Unidade } from '../../../sim/state';
 import { aplicarMoveUnits } from '../../../sim/systems/marcha';
+import { saoInimigos } from '../../../sim/times';
 import { FSM_CONVERTENDO, FSM_INDO_CONVERTER } from '../../../sim/systems/padre';
 import { hpMaximoDoTipo } from '../../../sim/vida';
 import type { VisaoLocal } from '../ponte/visao-local';
@@ -16,16 +18,21 @@ type Olho = Pick<VisaoLocal, 'unidade' | 'predio'>;
 interface Tile { readonly gx: number; readonly gy: number }
 interface DestinoDoBando extends Tile { readonly direcao: number }
 
+/** Um inimigo que ameaca a tropa na mao, e por qual arma: cada classe tem uma forma no chao. */
+export interface Ameaca { readonly id: string; readonly classe: 'mao' | 'tiro' | 'cavalo' }
+
 export interface LutaDoBando {
   /** Os inimigos que lutam com o bando, pela memoria dele. */
   readonly ameacas: readonly string[];
+  /** Quem ameaca o bando agora, tambem antes do primeiro golpe. */
+  readonly sinais: readonly Ameaca[];
   /** Unidades e predios que a ordem do bando manda atacar ou converter. */
   readonly alvos: readonly string[];
   readonly atiradores: readonly Unidade[];
   /** Para onde os bandos marcham: o lugar do lider e a frente (0..7), enquanto a ordem dura. */
   readonly destinos: readonly DestinoDoBando[];
 }
-export const SEM_LUTA: LutaDoBando = { ameacas: [], alvos: [], atiradores: [], destinos: [] };
+export const SEM_LUTA: LutaDoBando = { ameacas: [], sinais: [], alvos: [], atiradores: [], destinos: [] };
 
 /** Quanto a regra tirou a marcha do lugar pedido por causa de uma casa que o lado nao ve. `de`: o lugar que a regra deu. */
 interface DesvioDaMarcha { readonly casa: string | null; readonly de: Tile; readonly dx: number; readonly dy: number; readonly giro: number }
@@ -66,6 +73,29 @@ function lugarDaMarca(g: GrupoMilitar, lugar: Tile, olho: Olho, desvios: Desvios
   return { gx: lugar.gx + d.dx, gy: lugar.gy + d.dy, direcao: (g.direcao + d.giro) % 8 };
 }
 
+/** A distancia, em celulas, em que o cavaleiro e quem corre em carga ja contam como ameaca. */
+const CHEGANDO = 6;
+/** Quem ameaca a tropa: quem ja briga com ela, o atirador que acerta alguem dela sem se virar, e o cavaleiro ou a carga chegando. */
+export function ameacasDaTropa(estado: GameState, tropa: readonly string[], olho: Pick<Olho, 'unidade'>, agressores: ReadonlySet<string>): Ameaca[] {
+  const meus = tropa.flatMap((id) => estado.unidades.porId[id] ?? []);
+  if (meus.length === 0) return [];
+  const longe = Math.max(CHEGANDO, gameData.combate.aDistancia.alcanceMaximo_tiles);
+  const [x0, x1, y0, y1] = [Math.min(...meus.map((u) => u.gx)) - longe, Math.max(...meus.map((u) => u.gx)) + longe, Math.min(...meus.map((u) => u.gy)) - longe, Math.max(...meus.map((u) => u.gy)) + longe];
+  const lista: Ameaca[] = [];
+  for (const id of estado.unidades.ordem) {
+    const u = estado.unidades.porId[id];
+    if (u === undefined || !saoInimigos(estado, u.lado, meus[0]!.lado)) continue;
+    const briga = agressores.has(id);
+    if (!briga && (u.gx < x0 || u.gx > x1 || u.gy < y0 || u.gy > y1)) continue;
+    const def = defDaTropa(u.tipo, gameData);
+    if (def === null || !olho.unidade(id)) continue;
+    const classe = ehADistancia(u.tipo, gameData) ? 'tiro' : def.montado === true ? 'cavalo' : 'mao';
+    const chega = (): boolean => meus.some((m) => Math.max(Math.abs(m.gx - u.gx), Math.abs(m.gy - u.gy)) <= CHEGANDO);
+    if (briga || (classe === 'tiro' ? meus.some((m) => noAlcance(u, m, gameData) && noArco(u, m, gameData)) : (classe === 'cavalo' || u.fsm === FSM_EM_CARGA) && chega())) lista.push({ id, classe });
+  }
+  return lista;
+}
+
 export function lutaDoBando(estado: GameState, tropa: readonly string[], olho: Olho, desvios: DesviosDaMarcha = SEM_DESVIO): LutaDoBando {
   if (tropa.length === 0) return SEM_LUTA;
   const mao = new Set(tropa);
@@ -87,7 +117,7 @@ export function lutaDoBando(estado: GameState, tropa: readonly string[], olho: O
     if (ehADistancia(u.tipo, gameData)) atiradores.push(u);
     if ((u.fsm === FSM_CONVERTENDO || u.fsm === FSM_INDO_CONVERTER) && u.fsmData.alvoUnidade !== undefined) mirar(u.fsmData.alvoUnidade);
   }
-  return { ameacas: [...ameacas], alvos: [...alvos], atiradores, destinos };
+  return { ameacas: [...ameacas], sinais: ameacasDaTropa(estado, tropa, olho, ameacas), alvos: [...alvos], atiradores, destinos };
 }
 
 /** 0 = inteiro, 1 = morto; `null` para quem nao tem vida de combate. */

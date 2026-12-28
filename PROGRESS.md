@@ -3791,3 +3791,14 @@ com upstream em `origin/3d/claude-igreja`; portão de envio ligado neste reposit
 - **Provas oficiais refeitas (2026-12-28):** cadeias produtivas (`b5-cadeias-no-build`, com a mesma vila de antes) e golpe na tela (`docs/propostas/evidencias/golpe-que-se-le`, dois perfis; as pranchas foram abertas).
   - **Falha registrada, causa desconhecida:** na primeira régua do perfil alto, com as doze fotos já tiradas, a página do filme da batalha não ficou pronta em 90 s. Não se repetiu em 12 aberturas com gravação de filme, seis delas com o endereço da fonte travado. O limite não mudou
     e não há nova tentativa automática: `navegador.mjs` agora diz em que ponto a página parou e que erros ela deu.
+- **Régua, movimento e percursos refeitos em `4a3f7f56`, e a segunda avaliação independente (2026-12-28):**
+  - **Medido:** a régua passou nos dois perfis. Alto: 60 FPS, menos a cena da chuva (56,5). Leve: 52 a 110 FPS (vila 52,6; cidade 52). De 10 a 17 chamadas, 78 mil a 383 mil triângulos e 64 a 81 MiB.
+  - **Percursos (`b3-percursos-na-tela`):** duas corridas falharam com "Execution context was destroyed". Uma sonda mostrou a causa: o Windows suspendeu o notebook no meio. Com o computador acordado, a corrida saiu 0. As duas falhas ficam no histórico do placar.
+  - **Segunda avaliação, por quem não viu notas nem diário:** alto 2,2 e leve 2,1. O mínimo é 2,3, e nenhuma nota ficou abaixo de 2. **A régua segue reprovada.** Os três pontos escolhidos para subir são perigo na luta, efeitos por arma e interface durante a luta.
+  - **A suíte rápida falhou quatro vezes nesta manhã,** sempre por tempo esgotado (5 s) e em testes diferentes. Sozinhos, os arquivos que caíram passam em menos de 1 s por teste. A máquina está com muitos programas abertos e o `cpu-guard` ligado. Nenhum prazo mudou: a suíte volta a rodar com
+    `CANGACO_TEST_WORKERS=2`.
+- **K-ARTE-RISCO-NA-LUTA (quem está ferido e quem ameaça), código, teste e imagem (2026-12-28):**
+  - **Vida:** todo militar ferido à vista leva uma barrinha acima da cabeça, dos dois bandos: verde, âmbar na metade ou menos, vermelha num quarto ou menos. A primeira versão ficava no pé. Nas fotos ela sumia atrás de quem está logo ao sul e, posta por cima, parecia a vida dele. O aceite foi acertado antes do commit dele. O anel da seleção fica inteiro.
+  - **Ameaça:** com tropa na mão, o inimigo que já alcança a tropa leva o sinal da classe: triângulo (corpo a corpo), alvo (atirador) ou divisa dupla (cavalo chegando). Quem não ameaça não leva nada.
+  - **Outro acerto do aceite:** as faixas eram "abaixo da metade" e "abaixo de um quarto". O miliciano tem quatro golpes de vida e, a um golpe de cair, ficaria âmbar. Agora a metade e o quarto exatos já mudam de cor.
+  - **Verificado:** o teste novo falha com o código antigo e passa com o novo. As fotos da batalha a 80, 44 e 22 pontos por célula, no perfil alto, foram abertas: 60 FPS e de 16 a 18 chamadas.

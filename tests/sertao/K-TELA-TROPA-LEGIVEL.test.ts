@@ -105,7 +105,7 @@ describe('K-TELA-TROPA-LEGIVEL ameaca, alvo e vida', () => {
     expect(mirar(['bom'], [], em(15, 10))).toBeNull();
   });
 
-  it('o anel se abre com a vida perdida; quem nao luta nao tem anel de vida', () => {
+  it('a vida perdida sai da regra; quem nao luta nao tem vida para mostrar', () => {
     const cheia = hpMaximoDoTipo('militia', gameData)!;
     expect(vidaPerdida({ ...nosso, hp: cheia })).toBe(0);
     expect(vidaPerdida({ ...nosso, hp: cheia / 2 })).toBeCloseTo(0.5, 6);
@@ -130,7 +130,7 @@ describe('K-TELA-TROPA-LEGIVEL ameaca, alvo e vida', () => {
     expect(rezas(s, { unidade: (id) => id !== 'padre', predio: () => true })).toEqual([]);
   });
 
-  it('na tela, ameaca, alvo e mira somam sinais, e o que apanhou mostra o anel dele', () => {
+  it('na tela, ameaca, alvo e mira somam sinais, e o que apanhou mostra a vida que resta', () => {
     const tela = abrirTela(0, canto.gx + 8, canto.gy + 7);
     tela.passo(emLuta);
     tela.quadro();
@@ -141,9 +141,10 @@ describe('K-TELA-TROPA-LEGIVEL ameaca, alvo e vida', () => {
     expect(tela.mundo.sinais.luta.ameacas).toEqual(['mau']);
     const visao = criarVisaoLocal(0);
     visao.sincronizar(emLuta);
-    // a pancada mais recente abre o anel de quem levou, mesmo sem ninguem na mao
+    // quem levou pancada mostra a vida que resta, mesmo sem ninguem na mao
     let s = emLuta;
     for (let t = 0; t < 40; t += 1) { s = step(s, []); tela.passo(s); if (s.events.some((e) => e.type === 'unit-struck' && e.acertou)) break; }
+    tela.passo({ ...s, unidades: { ...s.unidades, porId: { ...s.unidades.porId, bom: { ...s.unidades.porId['bom']!, hp: 1 } } } });
     tela.quadro();
     expect(tela.mundo.sinais.marcas).toBeGreaterThan(semTropa);
   }, 30_000);

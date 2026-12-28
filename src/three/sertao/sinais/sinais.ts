@@ -1,6 +1,7 @@
 // O que o jogador precisa enxergar da propria mao: quem esta escolhido, para onde vai, onde a obra cabe e por que nao cabe.
 import type { IUniform, Scene } from 'three';
 import { previaDeAlcance } from '../../../render/alcance-de-colheita';
+import { faixaDaVida } from '../../../render/faixa-da-vida';
 import { gameData } from '../../../sim/data';
 import type { GameState } from '../../../sim/state';
 import { corDoBando } from '../cores';
@@ -8,6 +9,7 @@ import type { CamadaDeGente } from '../gente/camada';
 import type { Corpo } from '../gente/corpo';
 import type { Ambiente } from '../materia/ambiente';
 import { MARCA, Marcas } from '../materia/marcas';
+import { recuoDoCavalo } from '../mundo/contato';
 import type { Quadro, Recibo } from '../nucleo/camada';
 import type { CamadaDePredios } from '../predios/camada';
 import type { VisaoLocal } from '../ponte/visao-local';
@@ -24,11 +26,18 @@ import type { Previa } from './previa';
 const COR = { gelo: [0.871, 0.973, 1.0], cabe: [0.184, 0.701, 0.323], recusa: [0.956, 0.162, 0.107], alerta: [1.0, 0.462, 0.069] } as const;
 /** A tinta da casa vazada na mao, mais viva que a da moldura porque so cobre metade dos pontos. */
 const PLANTA = { cabe: [0.30, 0.95, 0.50], recusa: [1.0, 0.18, 0.12], alerta: [1.0, 0.62, 0.16] } as const;
+/** A vida que resta, por faixa. */
+const VIDA = { boa: [0.20, 0.66, 0.10], meia: [1.0, 0.48, 0.03], pouca: [0.95, 0.045, 0.025] } as const;
+/** Meia-largura e meio-fundo da barra da vida, em celulas: de longe ela nunca fica menor que onze pontos por tres. */
+export const meiaDaVida = (pxPorCelula: number, montado: boolean): { readonly x: number; readonly z: number } => ({ x: Math.max(montado ? 0.32 : 0.23, 5.5 / pxPorCelula), z: Math.max(0.06, 2.1 / pxPorCelula) });
 const DESTINO_MS = 1400;
 const RECIBO_MS = 520;
-/** Passos em que o anel da vida fica em volta de quem apanhou, mesmo sem estar escolhido, e os do clarao da conversao. */
-const MOSTRA_A_VIDA = 20;
+/** Passos do clarao da conversao. */
 const CLARAO = 9;
+/** Logo ao sul do risco do bando fica o sinal da ameaca. */
+const peDoRisco = (c: Corpo): number => (c.familia === 'montado' ? recuoDoCavalo(c.g1) + 0.21 : 0.36);
+/** Do pe ate um fio acima do chapeu, medido no chao rumo ao norte. No pe, a barra cairia na cabeca de quem esta logo ao sul e pareceria a dele. */
+export const acimaDoChapeu = (montado: boolean): number => (montado ? 1.32 : 0.92);
 const raioDe = (c: Corpo): number => (c.familia === 'montado' ? 0.52 : 0.33);
 
 export interface Sinais {
@@ -47,6 +56,8 @@ export interface Sinais {
 export function criarSinais(cena: Scene, a: Ambiente, fracao: IUniform<number>, predios: CamadaDePredios, gente: CamadaDeGente): Sinais {
   const perto = new Marcas(cena, a, fracao, 1600, 1, 4, false, true);
   const largas = new Marcas(cena, a, fracao, 24, 24, 3, false, true);
+  // a vida passa por cima de corpo e fumaca: na linha de choque, quem esta logo ao sul a cobriria
+  const vidas = new Marcas(cena, a, fracao, 1200, 1, 9, true, true);
   let estado: GameState | null = null;
   let visao: VisaoLocal | null = null;
   let previa: Previa | null = null;
@@ -87,24 +98,23 @@ export function criarSinais(cena: Scene, a: Ambiente, fracao: IUniform<number>, 
     const l = predios.naTela.get(id)?.lote;
     if (l !== undefined) largas.por(MARCA.mira, (l.x0 + l.x1) / 2, (l.z0 + l.z1) / 2, (l.x0 + l.x1) / 2, (l.z0 + l.z1) / 2, (l.x1 - l.x0) / 2 + 0.08 + folga, (l.z1 - l.z0) / 2 + 0.08 + folga, 0, cor[0], cor[1], cor[2], forca);
   }
-  function desenharLuta(e: GameState, mao: Quadro['mao'], agoraMs: number): void {
+  function desenharLuta(e: GameState, mao: Quadro['mao'], agoraMs: number, pxPorCelula: number): void {
     for (const id of luta.alvos) mirar(id, COR.recusa, 1, 0);
     if (mao.mira !== null && !luta.alvos.includes(mao.mira)) mirar(mao.mira, COR.alerta, 1, 0.05 + 0.03 * Math.sin(agoraMs / 140));
-    // a seta da ameaca vem do sul, sem anel, e bate no pe de quem luta com a tropa
+    // o sinal da ameaca fica ao sul de quem a faz, sem anel: seta na arma de mao, alvo no atirador, divisa dupla no cavaleiro
     const bate = 0.06 * Math.abs(Math.sin(agoraMs / 190));
-    for (const id of luta.ameacas) {
+    for (const { id, classe } of luta.sinais) {
       const c = gente.vivos.get(id);
       if (c === undefined) continue;
-      const s = raioDe(c) + 0.26 + bate;
-      perto.por(MARCA.seta, c.x0, c.z0 + s, c.x1, c.z1 + s, 0.2, 0.2, Math.PI, COR.recusa[0], COR.recusa[1], COR.recusa[2], 1);
+      const s = peDoRisco(c) + 0.2 + bate; const m = classe === 'mao' ? 0.26 : 0.19;
+      perto.por(classe === 'mao' ? MARCA.seta : classe === 'tiro' ? MARCA.atirador : MARCA.cavalo, c.x0, c.z0 + s, c.x1, c.z1 + s, m, m, classe === 'mao' ? Math.PI : 0, COR.recusa[0], COR.recusa[1], COR.recusa[2], 1);
     }
     for (const c of gente.vivos.values()) {
-      if (c.desdeAPancada >= MOSTRA_A_VIDA || mao.tropa.includes(c.id)) continue;
       const u = e.unidades.porId[c.id];
       const falta = u === undefined ? null : vidaPerdida(u);
-      if (falta === null) continue;
-      const cor = corDoBando(c.lado); const r = raioDe(c) * 0.9;
-      perto.por(MARCA.anel, c.x0, c.z0, c.x1, c.z1, r, r, 0, cor.r, cor.g, cor.b, Math.min(1, (MOSTRA_A_VIDA - c.desdeAPancada) / 6) * 0.9, falta);
+      if (falta === null || falta <= 0) continue;
+      const cor = VIDA[faixaDaVida(1 - falta)]; const m = meiaDaVida(pxPorCelula, c.familia === 'montado'); const s = -acimaDoChapeu(c.familia === 'montado');
+      vidas.por(MARCA.vida, c.x0, c.z0 + s, c.x1, c.z1 + s, m.x, m.z, 0, cor[0], cor[1], cor[2], 1, 1 - falta);
     }
     for (const r of emReza) {
       const c = gente.vivos.get(r.alvo);
@@ -152,7 +162,7 @@ export function criarSinais(cena: Scene, a: Ambiente, fracao: IUniform<number>, 
   }
   return {
     get previa() { return previa; },
-    get marcas() { return perto.quantos + largas.quantos; },
+    get marcas() { return perto.quantos + largas.quantos + vidas.quantos; },
     get luta() { return luta; },
     alcance,
     sincronizar(agora, v, golpes) {
@@ -162,7 +172,7 @@ export function criarSinais(cena: Scene, a: Ambiente, fracao: IUniform<number>, 
       for (const g of golpes) if (g.tipo === 'conversao' && g.alvo !== null) convertidos.set(g.alvo, 0);
     },
     desenhar(q) {
-      perto.limpar(); largas.limpar();
+      perto.limpar(); largas.limpar(); vidas.limpar();
       if (estado === null || visao === null) return;
       const { mao } = q;
       lerLuta(estado, visao, mao);
@@ -171,14 +181,13 @@ export function criarSinais(cena: Scene, a: Ambiente, fracao: IUniform<number>, 
         if (c === undefined) continue;
         const cor = corDoBando(c.lado);
         const r = raioDe(c);
-        const u = estado.unidades.porId[id];
-        perto.por(MARCA.anel, c.x0, c.z0, c.x1, c.z1, r, r, 0, cor.r, cor.g, cor.b, 1, u === undefined ? 0 : vidaPerdida(u) ?? 0);
+        perto.por(MARCA.anel, c.x0, c.z0, c.x1, c.z1, r, r, 0, cor.r, cor.g, cor.b, 1);
         // para onde ela olha: a frente decide o combate
         const s = r + 0.13;
         const dx = Math.sin(c.g1) * s; const dz = Math.cos(c.g1) * s;
         perto.por(MARCA.seta, c.x0 + dx, c.z0 + dz, c.x1 + dx, c.z1 + dz, 0.11, 0.11, c.g1, COR.gelo[0], COR.gelo[1], COR.gelo[2], 0.95);
       }
-      desenharLuta(estado, mao, q.agoraMs);
+      desenharLuta(estado, mao, q.agoraMs, q.vista.pxPorCelula);
       // o clique pisca; o destino fica ate a tropa chegar. De longe a marca cresce para nao sumir no capim
       const r = Math.max(0.4, 9 / q.vista.pxPorCelula);
       for (const d of luta.destinos) {
@@ -234,9 +243,9 @@ export function criarSinais(cena: Scene, a: Ambiente, fracao: IUniform<number>, 
         const { x0, y0, x1, y1 } = colheita.moldura;
         largas.por(MARCA.lote, (x0 + x1) / 2, (y0 + y1) / 2, (x0 + x1) / 2, (y0 + y1) / 2, (x1 - x0) / 2, (y1 - y0) / 2, 0, COR.alerta[0], COR.alerta[1], COR.alerta[2], 0.45);
       }
-      perto.enviar(); largas.enviar();
+      perto.enviar(); largas.enviar(); vidas.enviar();
     },
-    reiniciar() { estado = null; visao = null; previa = null; chaveDaPrevia = ''; luta = SEM_LUTA; tropaLida = []; fileiraLida = ''; arrastando = false; emReza = []; convertidos.clear(); alcance.reiniciar(); perto.limpar(); largas.limpar(); perto.enviar(); largas.enviar(); },
-    descartar() { perto.descartar(); largas.descartar(); alcance.descartar(); },
+    reiniciar() { estado = null; visao = null; previa = null; chaveDaPrevia = ''; luta = SEM_LUTA; tropaLida = []; fileiraLida = ''; arrastando = false; emReza = []; convertidos.clear(); alcance.reiniciar(); perto.limpar(); largas.limpar(); vidas.limpar(); perto.enviar(); largas.enviar(); vidas.enviar(); },
+    descartar() { perto.descartar(); largas.descartar(); vidas.descartar(); alcance.descartar(); },
   };
 }

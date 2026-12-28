@@ -26,7 +26,7 @@ export interface Contato {
 }
 
 /** O quanto a pata mais ao sul passa do centro: o corpo do cavalo e comprido, entao depende de para onde ele olha. */
-const recuoDoCavalo = (giro: number): number => 0.18 + 0.30 * Math.abs(Math.cos(giro));
+export const recuoDoCavalo = (giro: number): number => 0.18 + 0.30 * Math.abs(Math.cos(giro));
 
 export function criarContato(cena: Scene, a: Ambiente, fracao: IUniform<number>): Contato {
   const paradas = new Marcas(cena, a, fracao, 4000, 1, 1, false);
