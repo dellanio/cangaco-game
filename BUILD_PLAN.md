@@ -11977,3 +11977,11 @@ Em 2026-12-27 `b0-mesma-partida` reprovou sete vezes em oito. O navegador perdeu
 1. `tools/shot.js` e os três abridores de `tools/sertao/` (`navegador`, `alocacao`, `paginas`) abrem o Chromium com esse ajuste desligado, sem perder nenhum dos que o Playwright já desliga. Um teste compara a nossa lista com a do Playwright instalado, porque o Chromium só obedece à última.
 2. Nos roteiros `K-*` de `tools/shots/`, o prazo escrito numa espera é o que vale. Hoje quatro passam `{ timeout }` no lugar do argumento da função, e 60 s viram 30 s; `/three.html` levou até 31,4 s para abrir. Os roteiros mais antigos têm o mesmo engano com prazos de 10 a 20 s: consertar ali apertaria a espera, e eles ficam como estão.
 3. `b0-mesma-partida` sai com código 0 três vezes seguidas.
+
+#### K-ENTREGA-PROVA-NO-BUILD-ATUAL — a prova de tela só roda no build do código que está na árvore
+Em 2026-12-27 as cadeias do B5 foram refeitas às 19:39 e entraram no placar como prova do código novo, com o `dist-sertao` das 18:32, de antes do conserto da fonte. O placar compara o código-fonte, e nada comparava o build.
+**Aceite:**
+1. `build`, `build:three` e `build:sertao` guardam, ao terminar bem, o hash das fontes de que saíram e o da página gerada, em `test-output/`, fora do que se publica.
+2. `tools/sertao/navegador.mjs` e `tools/sertao/paginas.mjs` recusam, antes de abrir o navegador, build sem esse registro, feito de outras fontes ou trocado depois dele. A mensagem diz qual build refazer. Comparar com outra árvore (`raiz`) continua permitido, porque ali o build antigo é o que se quer.
+3. Regra pura, testada por tabela: igual passa; sem registro, fonte mudada e página trocada reprovam.
+4. O arquivo novo é entrada declarada de toda prova que abre um build.
