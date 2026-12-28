@@ -3808,3 +3808,8 @@ com upstream em `origin/3d/claude-igreja`; portão de envio ligado neste reposit
   - **O corpo caído** fica sobre terra clara, com a sombra por cima. A primeira versão centrava a terra nos pés, e o corpo, que tomba de costas, ficava fora dela. Isso foi visto na foto e corrigido.
   - **Verificado:** o teste novo falha com o código antigo e passa com o novo. Foram abertas as fotos de cada arma (perfil alto), o corpo caído nos dois perfis e o filme de perto do perfil alto: 110 quadros por classe, 25 por segundo, na velocidade 1x e na maior aproximação do jogo, com passada e golpe no mesmo filme.
   - **Falta:** o filme no perfil leve e as evidências oficiais, que saem depois dos commits.
+- **K-TELA-DICA-FORA-DA-LUTA (a interface durante a luta), código, teste e tela (2026-12-28):**
+  - **Dica:** com tropa na mão ela vira uma etiqueta de uma linha acima da barra. O clique a abre, e soltar a tropa também. As dicas de fome, casa sem estrada e casa sem trabalhador fecham sozinhas quando a causa acaba. A página 2D não muda.
+  - **Vida nos retratos:** as mesmas três cores do chão, nos mesmos pontos, com a legenda "Vida" embaixo do nome da tropa.
+  - **Minimapa:** em janela com 900 pontos de altura ou mais, ele enche a moldura. A sobra medida em 1920×1080 foi de 3,7% de cada lado.
+  - **Verificado:** o teste novo falha com o código antigo e passa com o novo. O roteiro das telas da tropa saiu 0 em 1366×768 e 1920×1080, com clique de verdade na etiqueta, e as duas fotos foram abertas.

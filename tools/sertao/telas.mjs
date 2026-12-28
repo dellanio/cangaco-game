@@ -2,11 +2,13 @@
 // alcance do Tab, com o foco a vista; o painel nao vaza clique para o mapa; o minimapa leva e traz.
 //   node tools/sertao/telas.mjs [--saida docs/propostas/evidencias/telas] [--placa rtx] [--so 1366] [--pontos 0.25, sem placa de video]
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import path from 'node:path';
 import { caderno, doCommit, opcoes } from './foto.mjs';
 import { abrirJogo, fotoInteira, lerPlaca, RAIZ } from './navegador.mjs';
 import { abrirServidor } from './sala.mjs';
 
+const { apertar } = createRequire(import.meta.url)('../shots/_sala.js');
 const { opcao } = opcoes();
 const pasta = path.resolve(RAIZ, opcao('--saida', 'docs/propostas/evidencias/telas'));
 const vila = path.join(RAIZ, 'docs/propostas/evidencias/cadeias/vila.json');
@@ -299,6 +301,37 @@ for (const [largura, altura] of JANELAS) {
     afirmar(semAtirador.celulas === 0 && !semAtirador.visivel, `${largura}: sem atirador nao ha chao riscado nem legenda`);
     afirmar(comAtirador.celulas > 0 && comAtirador.visivel && comAtirador.riscada && /alcance/i.test(comAtirador.texto), `${largura}: ${comAtirador.celulas} celulas riscadas, e a barra diz "${comAtirador.texto}" com a amostra ao lado`);
     afirmar(!comAtirador.cortada && comAtirador.cobertas === 0 && comAtirador.retratos > 0, `${largura}: a legenda nao corta nem cobre nome, retrato ou botao`);
+    // K-TELA-DICA-FORA-DA-LUTA: a vida tem nome e cor; a dica vira etiqueta com tropa na mao, abre no clique e volta sozinha; o minimapa enche a moldura
+    const vida = await tropa.evaluate(() => {
+      const barra = document.querySelector('#barra-da-tropa'); const r = (e) => e.getBoundingClientRect(); const linha = barra.querySelector('.legenda-da-vida');
+      const outros = [...barra.querySelectorAll('h2, .retrato, .comandos button, .legenda-do-alcance')].filter((e) => e.checkVisibility());
+      const cobre = (a, b) => a.left < b.right - 0.5 && b.left < a.right - 0.5 && a.top < b.bottom - 0.5 && b.top < a.bottom - 0.5;
+      const cor = (faixa) => { const i = barra.querySelector('.retrato .vida'); const era = i.dataset.vida; i.dataset.vida = faixa; const c = window.getComputedStyle(i, '::after').backgroundColor; i.dataset.vida = era; return c; };
+      return { texto: linha?.textContent, cobertas: outros.filter((e) => cobre(r(linha), r(e))).length, dentro: r(linha).top >= r(barra).top && r(linha).bottom <= r(barra).bottom, cores: ['boa', 'meia', 'pouca'].map(cor), amostras: [...linha.querySelectorAll('i')].map((i) => window.getComputedStyle(i).backgroundColor) };
+    });
+    afirmar(vida.texto === 'Vida' && vida.cobertas === 0 && vida.dentro && new Set(vida.cores).size === 3 && JSON.stringify(vida.cores) === JSON.stringify(vida.amostras), `${largura}: a barra da tropa diz o que e a vida, em tres cores, sem cobrir nada ${JSON.stringify(vida)}`);
+    const comDica = await jogo.abrir('?recorte&pausado');
+    const caixa = () => comDica.evaluate(async () => {
+      for (let i = 0; i < 2; i += 1) await new Promise((r) => { window.requestAnimationFrame(r); });
+      const d = document.querySelector('#dica'); const barra = document.querySelector('#barra-da-tropa'); const r = d.getBoundingClientRect();
+      const m = window.__sertao.palco.desenhista.domElement.getBoundingClientRect();
+      return { visivel: d.checkVisibility(), dica: d.dataset.dica ?? null, recolhida: d.classList.contains('recolhida'), altura: Math.round(r.height), parte: Math.round((1000 * r.width * r.height) / (m.width * m.height)) / 10, naBarra: barra.checkVisibility() && r.bottom > barra.getBoundingClientRect().top };
+    });
+    await comDica.evaluate(() => { window.__sertao.laco.avancar(1); });
+    const solta = await caixa();
+    const homem = await comDica.evaluate(() => { const { palco, estado } = window.__sertao; const s = estado(); const u = s.unidades.ordem.map((id) => s.unidades.porId[id]).find((v) => v.tipo === 'militia' && v.lado === 0); palco.definirZoom(60); palco.centrarEm(u); return new Promise((r) => { window.requestAnimationFrame(() => { const t = palco.telaDaCelula(u); const c = palco.desenhista.domElement.getBoundingClientRect(); r({ x: c.left + t.x, y: c.top + t.y }); }); }); });
+    await comDica.mouse.click(homem.x, homem.y); await comDica.waitForSelector('#barra-da-tropa:visible', { timeout: 4000 }).catch(() => {});
+    const naLuta = await caixa();
+    await tela(comDica, 'tropa-com-dica');
+    await apertar(comDica, '#dica .titulo');
+    const reaberta = await caixa();
+    await comDica.keyboard.press('Escape');
+    const depoisDaLuta = await caixa();
+    afirmar(solta.visivel && !solta.recolhida && naLuta.visivel && naLuta.recolhida && naLuta.altura <= 34 && !naLuta.naBarra && naLuta.dica === solta.dica, `${largura}: com tropa na mao a dica cabe numa linha, fora da barra ${JSON.stringify({ solta, naLuta })}`);
+    afirmar(reaberta.visivel && !reaberta.recolhida && reaberta.dica === solta.dica && depoisDaLuta.visivel && !depoisDaLuta.recolhida, `${largura}: o clique na etiqueta abre a caixa, e soltar a tropa tambem ${JSON.stringify({ reaberta, depoisDaLuta })}`);
+    await comDica.close();
+    const mini = await tropa.evaluate(() => { const c = document.querySelector('#minimapa canvas'); const lado = Math.min(c.width, c.height); return { largura: c.width, altura: c.height, pxPorTile: Number(c.dataset.pxPorTile), sobra: Math.round((50 * (c.width - lado)) / c.width * 10) / 10 }; });
+    if (altura >= 900) afirmar(mini.sobra <= 10, `${largura}: o minimapa enche a moldura ${JSON.stringify(mini)}`);
     await tropa.close();
     const guiada = await jogo.abrir('?menu', { ate: '#menu-inicial button[data-acao="aprender"]' });
     await comEnter(guiada, '#menu-inicial button[data-acao="aprender"]');

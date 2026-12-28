@@ -5,6 +5,7 @@
 import type { GameState } from '../sim/state';
 import type { GameData } from '../sim/data/types';
 import { hpMaximoDoTipo } from '../sim/vida';
+import { faixaDaVida } from '../render/faixa-da-vida';
 import type { SelecaoMilitar } from '../input/selecao-militar';
 import { nomeDaTropa } from './painel-grupo';
 
@@ -110,6 +111,7 @@ export function montarBarraDaTropa(
         const vida = document.createElement('i');
         vida.className = 'vida';
         vida.style.setProperty('--vida', String(r.vida));
+        vida.dataset.vida = faixaDaVida(r.vida);
         item.append(vida);
         return item;
       }));

@@ -48,6 +48,7 @@ import { montarAvisoDeOrdem, recusaDaPaz } from '../../ui/aviso-de-ordem';
 import { montarAvisoDoTempo } from '../../ui/aviso-tempo';
 import { montarBarra } from '../../ui/barra';
 import { montarBarraDaTropa } from '../../ui/barra-da-tropa';
+import { criarLegendaDaVida } from './interface/legenda-da-vida';
 import { criarLegendaDoAlcance } from './interface/legenda-do-alcance';
 import { montarBarraRapida } from '../../ui/barra-rapida';
 import type { ConfigDaBarra } from '../../ui/barra-rapida';
@@ -322,7 +323,7 @@ export function iniciarPartida(o: OpcoesDaPartida): void {
     centro: o.desfecho === true ? CENTRO_DO_DESFECHO : centroDaVila(sessao.estado, gameData, ladoLocal),
   });
   const barraDeBaixo = document.getElementById('barra-da-tropa');
-  if (barraDeBaixo !== null) palco.registrar(criarLegendaDoAlcance(barraDeBaixo, () => palco.mundo.sinais.alcance.celulas > 0));
+  if (barraDeBaixo !== null) { palco.registrar(criarLegendaDoAlcance(barraDeBaixo, () => palco.mundo.sinais.alcance.celulas > 0)); criarLegendaDaVida(barraDeBaixo); }
   if (o.perfil !== undefined) o.perfil.ouvir((e, calmo) => { palco.usarPerfil(e, calmo); });
   o.carregamento?.atualizar(1);
 
@@ -330,7 +331,8 @@ export function iniciarPartida(o: OpcoesDaPartida): void {
     terreno: terrenoDeRender, tilePx: configDoMapa.tilePx, caixaDoPredio: caixaDeTipoNoMapa,
     vista: () => palco.vistaDaCamera(), centrarEm: (tile) => { palco.centrarEm(tile); }, nevoa: configDoMapa.nevoa, lado: ladoLocal,
   });
-  const caixaDeDica = montarCaixaDeDica(gameData, o.dicas ?? criarDicasVivas(gavetaDoNavegador()), (tile) => { palco.centrarEm(tile); }, ladoLocal);
+  const caixaDeDica = montarCaixaDeDica(gameData, o.dicas ?? criarDicasVivas(gavetaDoNavegador()), (tile) => { palco.centrarEm(tile); }, ladoLocal, () => soldadosDoJogador(selecaoMilitar.ids).length > 0);
+  selecaoMilitar.aoMudar(() => { caixaDeDica.arrumar(); });
 
   function atualizar(s: GameState): void {
     // a vista deste passo vem ANTES de qualquer painel: predio inimigo que saiu dela fecha sem mostrar nada

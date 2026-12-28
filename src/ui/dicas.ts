@@ -94,6 +94,15 @@ export function dicaAMostrar(s: GameState, vistas: readonly string[], ligadas: b
   return null;
 }
 
+/** As dicas que apontam algo a consertar: acabada a causa, elas nao tem mais o que dizer. */
+const DE_CONSERTO: ReadonlySet<IdDaDica> = new Set(['fome', 'sem-estrada', 'sem-trabalhador']);
+/** O que a dica `id` pedia ja foi feito? Pura. */
+export function dicaResolvida(id: IdDaDica, s: GameState, dados: GameData, lado: number = LADO_DO_JOGADOR): boolean {
+  return DE_CONSERTO.has(id) && gatilhoDaDica(id, s, dados, lado) === null;
+}
+/** Com tropa na mao a caixa vira etiqueta, a nao ser que o jogador a tenha aberto. Pura. */
+export const dicaRecolhida = (tropaNaMao: boolean, abertaAMao: boolean): boolean => tropaNaMao && !abertaAMao;
+
 /** O texto da dica, do tema, com o `{motivo}` preenchido. Pura. */
 export function textoDaDica(dica: DicaNaTela, tema: typeof temaSertao = temaSertao): string {
   const textos = tema.dicas.textos as Readonly<Record<string, string | undefined>>;
@@ -104,20 +113,25 @@ export function textoDaDica(dica: DicaNaTela, tema: typeof temaSertao = temaSert
 
 export interface CaixaDeDica {
   atualizar(estado: GameState): void;
+  /** A mao do jogador mudou: a caixa se recolhe ou se abre na hora, tambem com o jogo pausado. */
+  arrumar(): void;
 }
 
 /** Monta a caixa da dica em `<body>` uma vez; depois so troca texto e `hidden`. A dica que aparece
  *  e marcada como vista NA HORA (fechar a pagina com ela aberta nao a repete). Fica ate "Entendi";
- *  enquanto ela esta aberta, nenhuma outra aparece. "Ver onde" centra a camera no lugar. */
+ *  enquanto ela esta aberta, nenhuma outra aparece. "Ver onde" centra a camera no lugar.
+ *  `tropaNaMao`: a pagina que o passa ganha a dica discreta, que se recolhe na luta e some com a causa. */
 export function montarCaixaDeDica(
   dados: GameData, preferencias: DicasVivas, centrarEm: (tile: TileDeGrid) => void, lado: number = LADO_DO_JOGADOR,
+  tropaNaMao: (() => boolean) | null = null,
 ): CaixaDeDica {
   const tema = temaSertao.dicas;
   const caixa = document.createElement('aside');
   caixa.id = 'dica';
   caixa.setAttribute('role', 'status');
   caixa.hidden = true;
-  const titulo = document.createElement('strong');
+  const titulo = document.createElement(tropaNaMao === null ? 'strong' : 'button');
+  if (titulo instanceof HTMLButtonElement) { titulo.type = 'button'; titulo.dataset.acao = 'abrir'; }
   titulo.className = 'titulo';
   titulo.textContent = tema.titulo;
   const texto = document.createElement('p');
@@ -137,6 +151,18 @@ export function montarCaixaDeDica(
   document.body.append(caixa);
 
   let aberta: DicaNaTela | null = null;
+  let aMao = false;
+  function arrumar(): void {
+    if (tropaNaMao === null) return;
+    const tropa = tropaNaMao();
+    if (!tropa) aMao = false;
+    const recolhida = dicaRecolhida(tropa, aMao);
+    if (caixa.classList.contains('recolhida') !== recolhida) caixa.classList.toggle('recolhida', recolhida);
+    // aberta, o titulo e so titulo: o Tab nao para nele
+    (titulo as HTMLButtonElement).disabled = !recolhida;
+    titulo.setAttribute('aria-expanded', String(!recolhida));
+  }
+  titulo.addEventListener('click', () => { aMao = true; arrumar(); });
   function fechar(): void {
     aberta = null;
     caixa.hidden = true;
@@ -158,7 +184,8 @@ export function montarCaixaDeDica(
         if (aberta !== null) fechar();
         return;
       }
-      if (aberta !== null) return;
+      if (tropaNaMao !== null && aberta !== null && dicaResolvida(aberta.id, estado, dados, lado)) fechar();
+      if (aberta !== null) { arrumar(); return; }
       const dica = dicaAMostrar(estado, preferencias.atual.vistas, true, dados, lado);
       if (dica === null) return;
       preferencias.marcar(dica.id);
@@ -166,7 +193,10 @@ export function montarCaixaDeDica(
       caixa.dataset.dica = dica.id;
       texto.textContent = textoDaDica(dica);
       ver.hidden = dica.tile === null;
+      aMao = false;
+      arrumar();
       caixa.hidden = false;
     },
+    arrumar,
   };
 }
