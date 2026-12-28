@@ -12003,6 +12003,29 @@ Causa vista nas fotos de 27/12: com a pancada em 1,0 a cena da chuva tem quase a
 1. A 44 pontos por célula o balão da casa parada tem pelo menos 40 pontos de lado, e o desenho da mercadoria dentro dele pelo menos 26. A 80 pontos, 54 e 34. O da gente continua menor que o da casa, e dois balões de casas vizinhas não se cobrem na vila da régua.
 2. Com atirador escolhido e a mancha do alcance no chão, a barra da tropa mostra a amostra do riscado e diz o que ele é. Sem a mancha, a linha some. Nas duas janelas a barra não corta nem cobre botão. Nada fica escrito no mapa.
 
+#### K-ARTE-RISCO-NA-LUTA — quem está caindo e quem ameaça a tropa se veem na luta
+Segunda avaliação às cegas (28/12): 2,2 no perfil alto e 2,1 no leve, contra o mínimo de 2,3. Na linha de choque não se sabe quem está quase caindo, o risco do erro se confunde com o anel branco da seleção, e atirador e cavalo inimigos não têm sinal próprio.
+**Aceite (escrito antes do código):**
+1. Todo militar ferido à vista, dos dois bandos, leva acima da cabeça uma barra curta com a vida que resta: verde, âmbar na metade ou menos, vermelha num quarto ou menos (a vida é contada em golpes, e o miliciano tem quatro: a um golpe de cair, ele está vermelho). Quem está inteiro, civil e quem o lado não vê não levam barra. A 44 pontos por célula ela tem pelo menos 18 por 4 pontos; a 22, 10 por 3.
+2. O anel da seleção fica inteiro: a vida deixa de sair dele. O risco do golpe que erra passa a âmbar, com a forma que já tem.
+3. Com tropa na mão, o inimigo que a ameaça leva o sinal da classe dele: triângulo na arma de mão, alvo no atirador que já pode acertar alguém da tropa, divisa dupla no cavaleiro perto ou em carga. Inimigo que não ameaça, aliado e quem está no escuro não levam sinal. A regra é pura e testada por tabela.
+4. Nenhum sinal novo muda comando, seleção ou simulação, e o quadro continua abaixo de 150 chamadas.
+
+#### K-ARTE-GOLPE-POR-ARMA — cada arma deixa a marca dela, e quem apanha sente
+**Aceite (escrito antes do código):**
+1. Facão, haste, tiro e pedra ou flecha têm resposta de forma própria no acerto: talho atravessado, ponta comprida no rumo do golpe, estrela com poeira saindo pelas costas e estrela pequena. A 44 pontos cada uma tem pelo menos 14 pontos; a 22, 10. A morte continua vermelha.
+2. Quem leva o golpe é empurrado para longe de quem bateu, pelo menos 5 pontos a 44, e volta ao lugar em até quatro passos. O corpo desenhado nunca sai mais de um quarto de célula do lugar da regra.
+3. O corpo no chão fica sobre terra revolvida clara, com a sombra dele por cima, e some junto com ele.
+4. Fotos da mesma batalha, no mesmo passo, com e sem os efeitos, para cada arma, nos dois perfis. Um filme de perto, com a partida já carregada, mostra a passada e o golpe de cada classe a 12 quadros por segundo ou mais.
+
+#### K-TELA-DICA-FORA-DA-LUTA — a interface sai da frente quando há tropa na mão
+**Aceite (escrito antes do código):**
+1. Com tropa escolhida, a caixa da dica se recolhe a uma etiqueta "Dica" de uma linha, no canto, acima da barra. O clique na etiqueta abre a caixa; soltar a tropa também. Nada se perde: a dica recolhida continua a mesma até "Entendi".
+2. Dica de casa parada (sem estrada, sem trabalhador) e de fome se fecha sozinha quando a causa acaba.
+3. Nos retratos, a barra da vida muda de cor nos mesmos pontos e com as mesmas cores do chão, e a barra da tropa diz que aquilo é a vida.
+4. Em `sertao.html`, com altura de tela para isso, o minimapa ocupa a moldura toda: num mapa quadrado sobra no máximo 10% da largura de cada lado. A 768 de altura o cartão de construir continua inteiro.
+5. Provado na tela em 1366×768 e 1920×1080, nas provas da tropa e da dica, sem texto cortado nem botão coberto.
+
 #### K-ENTREGA-CPU-NA-RADEON — de onde vem o processador do perfil leve
 Medido em 27/12: na Radeon a mediana do processador por quadro ficou entre 12 e 21 ms, e a cena `obra` a 39 FPS, com pior quadro de 66,5 ms.
 **Aceite (escrito antes do código):** um perfil do navegador na cena `obra` e na vila de 120, na Radeon, diz em que função o tempo é gasto e quanto dele é espera da placa. Se a causa estiver no nosso código, ela é corrigida, com o
