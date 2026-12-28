@@ -1,5 +1,5 @@
 {
-  "commit": "4a3f7f56ec6152e8ae3af14839381bc9d3e936a9",
+  "commit": "e4ee1fc0c12648608e750b46b6225a326845a8b7",
   "arvoreLimpa": true,
   "navegador": "153.0.8010.12",
   "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
@@ -34,7 +34,7 @@
           "painel": "p475"
         },
         "chuva": 0,
-        "sha256": "8354eb4b0e25affa44c3a03eb684be55204669ae2f5f2518fe03bb56389eb284"
+        "sha256": "cb36dc0b502aa03aaec7173a009ab470740492663f0ec66a4dcae7ecc71b3ec5"
       },
       "gesto": {
         "painel": "p475"
@@ -50,17 +50,17 @@
           "amostras": 240
         },
         "cpuMs": {
-          "p50": 0.9,
-          "p95": 6.7,
-          "p99": 7.6,
-          "pior": 8.4,
+          "p50": 0.8,
+          "p95": 7.1,
+          "p99": 8.6,
+          "pior": 9.1,
           "amostras": 241
         },
         "gpuMs": {
-          "p50": 4.14,
-          "p95": 4.57,
-          "p99": 5.78,
-          "pior": 6.21,
+          "p50": 4.09,
+          "p95": 4.52,
+          "p99": 4.58,
+          "pior": 5.74,
           "amostras": 242
         },
         "chamadas": 17,
@@ -91,7 +91,7 @@
           "semModelo": [],
           "leitura": "cor",
           "cena": "vila-sem-enfeites",
-          "sha256": "3947cbd5bbaddb94471baa4ba0153150fc224c300e949b52def8d20182af649b"
+          "sha256": "6c107470d3ceef2d66e8d8ef890431a9f974cdfc2360ad09c14b84c8f1aa993d"
         },
         "informa": {
           "com": {
@@ -113,23 +113,23 @@
           "fps": 60,
           "quadroMs": {
             "p50": 16.7,
-            "p95": 16.7,
+            "p95": 16.8,
             "p99": 16.8,
             "pior": 16.8,
             "amostras": 240
           },
           "cpuMs": {
             "p50": 0.8,
-            "p95": 5.7,
-            "p99": 7.1,
+            "p95": 6,
+            "p99": 7.7,
             "pior": 7.8,
             "amostras": 241
           },
           "gpuMs": {
-            "p50": 3.55,
-            "p95": 5.61,
-            "p99": 6.12,
-            "pior": 7.84,
+            "p50": 3.59,
+            "p95": 5.54,
+            "p99": 6.2,
+            "pior": 6.94,
             "amostras": 242
           },
           "chamadas": 17,
@@ -164,13 +164,13 @@
         "leitura": "cor",
         "cena": "cadeia-do-pao",
         "gesto": {
-          "dica": true
+          "dica": false
         },
         "chuva": 0,
-        "sha256": "4f6648b7cf4b3ae9ff4ffd96a51f7464a0a9426fc65ccc8da684b1d981dc01ee"
+        "sha256": "93574809e46baaf171fdd62c487e3f2f8e064b763cd6f198e49edae348491d38"
       },
       "gesto": {
-        "dica": true
+        "dica": false
       },
       "chuva": 0,
       "custo": {
@@ -184,16 +184,16 @@
         },
         "cpuMs": {
           "p50": 0.8,
-          "p95": 2.3,
-          "p99": 2.9,
-          "pior": 7.3,
+          "p95": 2.2,
+          "p99": 2.6,
+          "pior": 5.6,
           "amostras": 241
         },
         "gpuMs": {
-          "p50": 4.23,
-          "p95": 6.54,
-          "p99": 6.68,
-          "pior": 6.97,
+          "p50": 4.42,
+          "p95": 6.6,
+          "p99": 6.96,
+          "pior": 6.98,
           "amostras": 241
         },
         "chamadas": 14,
@@ -214,8 +214,8 @@
         },
         "lado": 0,
         "semente": 20260920,
-        "tick": 274,
-        "hash": "138a043b8ac53e44",
+        "tick": 272,
+        "hash": "2e59e6fc41a19333",
         "clima": "chuva",
         "resolucao": [
           1920,
@@ -234,7 +234,7 @@
           }
         },
         "chuva": 0,
-        "sha256": "3704b7209727813f4080ac85a6761548321808816cc39b1d71b8501d1369bf97"
+        "sha256": "e18e91a309beeb69900fa86d1ce01b9351eac54e83ed2b99a170e2f6fb77f79e"
       },
       "gesto": {
         "ferramenta": "bakery",
@@ -248,23 +248,23 @@
         "fps": 60,
         "quadroMs": {
           "p50": 16.7,
-          "p95": 16.8,
+          "p95": 16.7,
           "p99": 16.8,
           "pior": 16.8,
           "amostras": 240
         },
         "cpuMs": {
-          "p50": 0.9,
-          "p95": 2.4,
-          "p99": 3,
-          "pior": 3.2,
+          "p50": 1,
+          "p95": 2.6,
+          "p99": 3.4,
+          "pior": 3.9,
           "amostras": 241
         },
         "gpuMs": {
-          "p50": 3.59,
-          "p95": 5.58,
+          "p50": 3.52,
+          "p95": 5.49,
           "p99": 5.61,
-          "pior": 5.65,
+          "pior": 8.3,
           "amostras": 241
         },
         "chamadas": 17,
@@ -304,7 +304,7 @@
           ]
         },
         "chuva": 0,
-        "sha256": "30f42f167c2a51480442697ebb4bb2f0af2bde53cb3246f84886214b18cb1d68"
+        "sha256": "6bd134f1c57685bbf57c5d44f73b867f1ad4c59c25ad86535d462b80f0e77321"
       },
       "gesto": {
         "naMao": 60,
@@ -323,21 +323,21 @@
           "amostras": 240
         },
         "cpuMs": {
-          "p50": 1.1,
-          "p95": 6,
-          "p99": 6.8,
-          "pior": 9.9,
+          "p50": 1,
+          "p95": 5,
+          "p99": 5.9,
+          "pior": 7.7,
           "amostras": 241
         },
         "gpuMs": {
-          "p50": 4.47,
-          "p95": 4.66,
-          "p99": 6.05,
-          "pior": 7.21,
+          "p50": 4.38,
+          "p95": 4.69,
+          "p99": 6.33,
+          "pior": 8.93,
           "amostras": 241
         },
-        "chamadas": 17,
-        "triangulos": 383429,
+        "chamadas": 18,
+        "triangulos": 383523,
         "texturaMiB": 75.6
       },
       "semEnfeites": {
@@ -364,7 +364,7 @@
           "semModelo": [],
           "leitura": "cor",
           "cena": "batalha-sem-enfeites",
-          "sha256": "39439b23bc7f4682dd935fbbff174a66e1230db064f3e3d245f7c3a3ba49bce6"
+          "sha256": "390eac04d14a5f6a25628c1fb4b6774a2ee2411d0254aaf964f6b8fd11ce6e7b"
         },
         "informa": {
           "com": {
@@ -392,21 +392,21 @@
             "amostras": 240
           },
           "cpuMs": {
-            "p50": 0.8,
-            "p95": 4.4,
-            "p99": 5.1,
+            "p50": 0.9,
+            "p95": 3.9,
+            "p99": 5.2,
             "pior": 5.4,
             "amostras": 241
           },
           "gpuMs": {
-            "p50": 4.12,
-            "p95": 5.81,
-            "p99": 6.21,
-            "pior": 8.07,
-            "amostras": 241
+            "p50": 4.52,
+            "p95": 6.31,
+            "p99": 7.32,
+            "pior": 8.7,
+            "amostras": 240
           },
-          "chamadas": 15,
-          "triangulos": 364171
+          "chamadas": 16,
+          "triangulos": 364301
         }
       },
       "filme": "batalha.webm"
@@ -443,7 +443,7 @@
           ]
         },
         "chuva": 0,
-        "sha256": "5ab9f16f42c87b8efcfef350bf832f532e0ebe69c00ec3f453e7347f08d6399b"
+        "sha256": "56430d4665cfcf989151772046c27ac5aaf5d615ea9aee9c1829ae8a04a98885"
       },
       "gesto": {
         "naMao": 60,
@@ -459,24 +459,24 @@
           "p95": 16.7,
           "p99": 16.8,
           "pior": 16.8,
-          "amostras": 240
+          "amostras": 239
         },
         "cpuMs": {
-          "p50": 0.9,
-          "p95": 5.4,
-          "p99": 6.5,
-          "pior": 8.7,
-          "amostras": 241
+          "p50": 1.1,
+          "p95": 6.8,
+          "p99": 9,
+          "pior": 9.5,
+          "amostras": 240
         },
         "gpuMs": {
-          "p50": 4.74,
-          "p95": 4.98,
-          "p99": 6.21,
-          "pior": 6.8,
-          "amostras": 241
+          "p50": 2.81,
+          "p95": 4.53,
+          "p99": 5.26,
+          "pior": 6.36,
+          "amostras": 240
         },
-        "chamadas": 15,
-        "triangulos": 352823,
+        "chamadas": 16,
+        "triangulos": 352867,
         "texturaMiB": 75.6
       }
     },
@@ -493,8 +493,8 @@
         },
         "lado": 0,
         "semente": 1,
-        "tick": 112,
-        "hash": "5c01d3104c4e5903",
+        "tick": 113,
+        "hash": "8c380ec968655ecf",
         "clima": "chuva",
         "resolucao": [
           1920,
@@ -512,7 +512,7 @@
           ]
         },
         "chuva": 0,
-        "sha256": "555925e7a0f39869a7bb442a5e77055de8421688b32315fa4ebc75638e9780b6"
+        "sha256": "d3377a23ab6140ff0686345ff25720acdb2500b46063f8c2439042066147c4e4"
       },
       "gesto": {
         "naMao": 60,
@@ -531,21 +531,21 @@
           "amostras": 240
         },
         "cpuMs": {
-          "p50": 1,
-          "p95": 5.4,
-          "p99": 6.8,
-          "pior": 7.3,
+          "p50": 0.9,
+          "p95": 4.7,
+          "p99": 5.7,
+          "pior": 6.5,
           "amostras": 241
         },
         "gpuMs": {
-          "p50": 3.76,
-          "p95": 5.34,
-          "p99": 5.67,
-          "pior": 8.02,
-          "amostras": 240
+          "p50": 3.24,
+          "p95": 4.2,
+          "p99": 7.24,
+          "pior": 8.85,
+          "amostras": 241
         },
-        "chamadas": 16,
-        "triangulos": 292252,
+        "chamadas": 17,
+        "triangulos": 292578,
         "texturaMiB": 75.6
       }
     },
@@ -578,7 +578,7 @@
           "dica": false
         },
         "chuva": 0,
-        "sha256": "6b237df0e11d63c63dff3883c4772b42ea7b4f42a646e74ad2a184e4204b5def"
+        "sha256": "7f915540daa05261a775200c4867f83d3bf09f010318a5f87d9b4aebef9c80d5"
       },
       "gesto": {
         "dica": false
@@ -588,23 +588,23 @@
         "fps": 60,
         "quadroMs": {
           "p50": 16.7,
-          "p95": 16.8,
+          "p95": 16.7,
           "p99": 16.8,
           "pior": 16.8,
           "amostras": 240
         },
         "cpuMs": {
           "p50": 0.8,
-          "p95": 2.8,
-          "p99": 3.1,
-          "pior": 3.9,
+          "p95": 2.5,
+          "p99": 3.2,
+          "pior": 4,
           "amostras": 241
         },
         "gpuMs": {
-          "p50": 3.53,
-          "p95": 5.22,
-          "p99": 6.02,
-          "pior": 6.12,
+          "p50": 3.4,
+          "p95": 4.8,
+          "p99": 6.46,
+          "pior": 7.96,
           "amostras": 241
         },
         "chamadas": 13,
@@ -641,7 +641,7 @@
           "dica": false
         },
         "chuva": 0,
-        "sha256": "bfe77e12065f8f0c3a1f04b6aca16ab9283b46b91307dce556c02ca99c41bdde"
+        "sha256": "6775e4ebe766475c6a5cd2a38dd53feacd33f2ab778ef43cb33d22f73e7b6794"
       },
       "gesto": {
         "dica": false
@@ -651,23 +651,23 @@
         "fps": 60,
         "quadroMs": {
           "p50": 16.7,
-          "p95": 16.8,
+          "p95": 16.7,
           "p99": 16.8,
           "pior": 16.8,
           "amostras": 240
         },
         "cpuMs": {
-          "p50": 0.8,
-          "p95": 2.2,
-          "p99": 3.2,
-          "pior": 4.3,
+          "p50": 0.7,
+          "p95": 1.9,
+          "p99": 2.5,
+          "pior": 3.6,
           "amostras": 241
         },
         "gpuMs": {
-          "p50": 3.39,
-          "p95": 5.54,
-          "p99": 8.18,
-          "pior": 16.47,
+          "p50": 3.5,
+          "p95": 5.81,
+          "p99": 8.65,
+          "pior": 9.26,
           "amostras": 241
         },
         "chamadas": 12,
@@ -704,7 +704,7 @@
           "dica": false
         },
         "chuva": 0,
-        "sha256": "88e1582c990deee8787520099fb1f0125539e052218a2c5a5934110df9f845e4"
+        "sha256": "3dd31fc4c92bbce57462f59d8e93539b52b650db7f235497c85b64ec2bf53367"
       },
       "gesto": {
         "dica": false
@@ -720,17 +720,17 @@
           "amostras": 240
         },
         "cpuMs": {
-          "p50": 0.9,
+          "p50": 0.8,
           "p95": 2.7,
-          "p99": 3.5,
-          "pior": 3.9,
+          "p99": 3.2,
+          "pior": 4.3,
           "amostras": 241
         },
         "gpuMs": {
-          "p50": 1.86,
-          "p95": 3.69,
-          "p99": 4.88,
-          "pior": 5.29,
+          "p50": 3.8,
+          "p95": 4.82,
+          "p99": 6.34,
+          "pior": 7.41,
           "amostras": 241
         },
         "chamadas": 12,
@@ -751,8 +751,8 @@
         },
         "lado": 0,
         "semente": 20260920,
-        "tick": 1068,
-        "hash": "36a4720440a8032b",
+        "tick": 1066,
+        "hash": "51decb49cbb506e9",
         "clima": "chuva",
         "resolucao": [
           1920,
@@ -767,37 +767,37 @@
           "dica": false
         },
         "chuva": 1,
-        "sha256": "5068a1dcb5c012bdf8373eb1e78ff7423aad7368b2d502f98c8631da8add4f2d"
+        "sha256": "be53901dd089cc1f53241c0e468e87f42bb6d367e0e8e5ec9e73a6d611c9a9ea"
       },
       "gesto": {
         "dica": false
       },
       "chuva": 1,
       "custo": {
-        "fps": 56.5,
+        "fps": 60,
         "quadroMs": {
           "p50": 16.7,
           "p95": 16.8,
-          "p99": 49.9,
-          "pior": 116.7,
-          "amostras": 226
+          "p99": 16.8,
+          "pior": 16.8,
+          "amostras": 240
         },
         "cpuMs": {
-          "p50": 1.2,
-          "p95": 6.5,
-          "p99": 12.8,
-          "pior": 118.5,
-          "amostras": 227
+          "p50": 0.9,
+          "p95": 1.9,
+          "p99": 2.5,
+          "pior": 2.7,
+          "amostras": 241
         },
         "gpuMs": {
-          "p50": 3.61,
-          "p95": 5.35,
-          "p99": 7.06,
-          "pior": 7.92,
-          "amostras": 227
+          "p50": 3.51,
+          "p95": 4.86,
+          "p99": 6.03,
+          "pior": 6.96,
+          "amostras": 241
         },
         "chamadas": 15,
-        "triangulos": 119023,
+        "triangulos": 118463,
         "texturaMiB": 75.6
       }
     },
@@ -814,8 +814,8 @@
         },
         "lado": 0,
         "semente": 20260920,
-        "tick": 5068,
-        "hash": "809f3c53769ee0ff",
+        "tick": 5066,
+        "hash": "ba9ad63744c681c1",
         "clima": "seca",
         "resolucao": [
           1920,
@@ -830,7 +830,7 @@
           "dica": false
         },
         "chuva": 0,
-        "sha256": "5efdf10d7ba6726bb935de7983d172f5e68d8da7a508252640c35c4f978c48ac"
+        "sha256": "771d57f07e33d070efd3c00add0c07b9be5fa5fa9ae41af38ca15c221a5e3e61"
       },
       "gesto": {
         "dica": false
@@ -847,16 +847,16 @@
         },
         "cpuMs": {
           "p50": 0.8,
-          "p95": 1.6,
-          "p99": 1.9,
-          "pior": 2.6,
+          "p95": 1.7,
+          "p99": 2.3,
+          "pior": 2.8,
           "amostras": 241
         },
         "gpuMs": {
-          "p50": 3.4,
-          "p95": 4.94,
-          "p99": 5.09,
-          "pior": 5.16,
+          "p50": 3.32,
+          "p95": 4.6,
+          "p99": 5.08,
+          "pior": 6.94,
           "amostras": 241
         },
         "chamadas": 15,
@@ -894,7 +894,7 @@
           "quadro": true
         },
         "chuva": 0,
-        "sha256": "71b310ba2cae1cca84a48b02c62caa52501c6a49b111bff649c0ed3cfb714713"
+        "sha256": "91a49fc9bd6c9b1d49b34b8be57d24e1e912f54455deb2b50097513c7224f8b0"
       },
       "gesto": {
         "fim": "derrota",
@@ -905,23 +905,23 @@
         "fps": 60,
         "quadroMs": {
           "p50": 16.7,
-          "p95": 16.7,
+          "p95": 16.8,
           "p99": 16.8,
           "pior": 16.8,
           "amostras": 240
         },
         "cpuMs": {
-          "p50": 0.7,
-          "p95": 0.9,
-          "p99": 1.1,
-          "pior": 1.6,
+          "p50": 0.8,
+          "p95": 1.8,
+          "p99": 3.8,
+          "pior": 14.2,
           "amostras": 241
         },
         "gpuMs": {
-          "p50": 3.55,
-          "p95": 5.21,
-          "p99": 5.23,
-          "pior": 8.95,
+          "p50": 2.54,
+          "p95": 3.72,
+          "p99": 6.58,
+          "pior": 9.41,
           "amostras": 241
         },
         "chamadas": 11,

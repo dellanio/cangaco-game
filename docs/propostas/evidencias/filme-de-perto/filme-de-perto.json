@@ -1,0 +1,255 @@
+{
+  "commit": "e4ee1fc0c12648608e750b46b6225a326845a8b7",
+  "arvoreLimpa": true,
+  "filmes": [
+    {
+      "arquivo": "alto-lamina.webm",
+      "perfil": "alto",
+      "jeito": "lamina",
+      "tipo": "militia",
+      "quem": "a021",
+      "andou": 2.8284271247461903,
+      "i": 182,
+      "gx": 38.666666666666664,
+      "gy": 49.333333333333336,
+      "quadros": 110,
+      "porSegundo": 25,
+      "passos": 43,
+      "pxPorCelula": 80,
+      "clipes": {
+        "lamina.parado": 32,
+        "lamina.marchar": 30,
+        "lamina.atacar": 48
+      }
+    },
+    {
+      "arquivo": "alto-haste.webm",
+      "perfil": "alto",
+      "jeito": "haste",
+      "tipo": "pikeman",
+      "quem": "a006",
+      "andou": 4.242640687119286,
+      "i": 56,
+      "gx": 39,
+      "gy": 49,
+      "quadros": 110,
+      "porSegundo": 25,
+      "passos": 44,
+      "pxPorCelula": 80,
+      "clipes": {
+        "haste.marchar": 68,
+        "haste.atacar": 42
+      }
+    },
+    {
+      "arquivo": "alto-cano.webm",
+      "perfil": "alto",
+      "jeito": "cano",
+      "tipo": "crossbowman",
+      "quem": "a037",
+      "andou": 2.23606797749979,
+      "i": 68,
+      "gx": 45.666666666666664,
+      "gy": 41.666666666666664,
+      "quadros": 110,
+      "porSegundo": 25,
+      "passos": 44,
+      "pxPorCelula": 80,
+      "clipes": {
+        "cano.parado": 3,
+        "cano.marchar": 40,
+        "cano.atacar": 67
+      }
+    },
+    {
+      "arquivo": "alto-bodoque.webm",
+      "perfil": "alto",
+      "jeito": "bodoque",
+      "tipo": "bowman",
+      "quem": "a033",
+      "andou": 4.242640687119286,
+      "i": 34,
+      "gx": 43,
+      "gy": 44,
+      "quadros": 110,
+      "porSegundo": 25,
+      "passos": 44,
+      "pxPorCelula": 80,
+      "clipes": {
+        "bodoque.parado": 1,
+        "bodoque.marchar": 53,
+        "bodoque.atacar": 56
+      }
+    },
+    {
+      "arquivo": "alto-funda.webm",
+      "perfil": "alto",
+      "jeito": "funda",
+      "tipo": "rogue",
+      "quem": "a056",
+      "andou": 2.8284271247461903,
+      "i": 72,
+      "gx": 50.333333333333336,
+      "gy": 42.333333333333336,
+      "quadros": 110,
+      "porSegundo": 25,
+      "passos": 44,
+      "pxPorCelula": 80,
+      "clipes": {
+        "lamina.parado": 1,
+        "lamina.marchar": 38,
+        "funda.atacar": 71
+      }
+    },
+    {
+      "arquivo": "alto-monta.webm",
+      "perfil": "alto",
+      "jeito": "monta",
+      "tipo": "knight",
+      "quem": "a051",
+      "andou": 4.47213595499958,
+      "i": 233,
+      "gx": 33.333333333333336,
+      "gy": 46.333333333333336,
+      "quadros": 110,
+      "porSegundo": 25,
+      "passos": 44,
+      "pxPorCelula": 80,
+      "clipes": {
+        "monta.parado": 2,
+        "monta.correr": 60,
+        "monta.atacar": 48
+      }
+    },
+    {
+      "perfil": "alto",
+      "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "navegador": "153.0.8010.12"
+    },
+    {
+      "arquivo": "leve-lamina.webm",
+      "perfil": "leve",
+      "jeito": "lamina",
+      "tipo": "militia",
+      "quem": "a021",
+      "andou": 2.8284271247461903,
+      "i": 182,
+      "gx": 38.666666666666664,
+      "gy": 49.333333333333336,
+      "quadros": 110,
+      "porSegundo": 25,
+      "passos": 43,
+      "pxPorCelula": 80,
+      "clipes": {
+        "lamina.parado": 32,
+        "lamina.marchar": 30,
+        "lamina.atacar": 48
+      }
+    },
+    {
+      "arquivo": "leve-haste.webm",
+      "perfil": "leve",
+      "jeito": "haste",
+      "tipo": "pikeman",
+      "quem": "a006",
+      "andou": 4.242640687119286,
+      "i": 56,
+      "gx": 39,
+      "gy": 49,
+      "quadros": 110,
+      "porSegundo": 25,
+      "passos": 44,
+      "pxPorCelula": 80,
+      "clipes": {
+        "haste.marchar": 68,
+        "haste.atacar": 42
+      }
+    },
+    {
+      "arquivo": "leve-cano.webm",
+      "perfil": "leve",
+      "jeito": "cano",
+      "tipo": "crossbowman",
+      "quem": "a037",
+      "andou": 2.23606797749979,
+      "i": 68,
+      "gx": 45.666666666666664,
+      "gy": 41.666666666666664,
+      "quadros": 110,
+      "porSegundo": 25,
+      "passos": 44,
+      "pxPorCelula": 80,
+      "clipes": {
+        "cano.parado": 3,
+        "cano.marchar": 40,
+        "cano.atacar": 67
+      }
+    },
+    {
+      "arquivo": "leve-bodoque.webm",
+      "perfil": "leve",
+      "jeito": "bodoque",
+      "tipo": "bowman",
+      "quem": "a033",
+      "andou": 4.242640687119286,
+      "i": 34,
+      "gx": 43,
+      "gy": 44,
+      "quadros": 110,
+      "porSegundo": 25,
+      "passos": 44,
+      "pxPorCelula": 80,
+      "clipes": {
+        "bodoque.parado": 1,
+        "bodoque.marchar": 53,
+        "bodoque.atacar": 56
+      }
+    },
+    {
+      "arquivo": "leve-funda.webm",
+      "perfil": "leve",
+      "jeito": "funda",
+      "tipo": "rogue",
+      "quem": "a056",
+      "andou": 2.8284271247461903,
+      "i": 72,
+      "gx": 50.333333333333336,
+      "gy": 42.333333333333336,
+      "quadros": 110,
+      "porSegundo": 25,
+      "passos": 44,
+      "pxPorCelula": 80,
+      "clipes": {
+        "lamina.parado": 1,
+        "lamina.marchar": 38,
+        "funda.atacar": 71
+      }
+    },
+    {
+      "arquivo": "leve-monta.webm",
+      "perfil": "leve",
+      "jeito": "monta",
+      "tipo": "knight",
+      "quem": "a051",
+      "andou": 4.47213595499958,
+      "i": 233,
+      "gx": 33.333333333333336,
+      "gy": 46.333333333333336,
+      "quadros": 110,
+      "porSegundo": 25,
+      "passos": 44,
+      "pxPorCelula": 80,
+      "clipes": {
+        "monta.parado": 2,
+        "monta.correr": 60,
+        "monta.atacar": 48
+      }
+    },
+    {
+      "perfil": "leve",
+      "placa": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "navegador": "153.0.8010.12"
+    }
+  ],
+  "falhas": []
+}

@@ -1,5 +1,5 @@
 {
-  "commit": "0ccad903aa9054985e23f6cf911d0d378fd4a820",
+  "commit": "e4ee1fc0c12648608e750b46b6225a326845a8b7",
   "arvoreLimpa": true,
   "rodadas": [
     {
@@ -27,6 +27,22 @@
     "pancada": {
       "em44": 24.4,
       "em22": 14.6
+    },
+    "talho": {
+      "em44": 31.8,
+      "em22": 19
+    },
+    "estocada": {
+      "em44": 34.3,
+      "em22": 20.6
+    },
+    "pedrada": {
+      "em44": 18.6,
+      "em22": 11.1
+    },
+    "saidaDoTiro": {
+      "em44": 19.5,
+      "em22": 11.7
     },
     "erro": {
       "em44": 22.7,
@@ -64,6 +80,26 @@
       "i": 50,
       "x": 37.5,
       "z": 50.5
+    },
+    "arma-facao": {
+      "i": 56,
+      "x": 42.5,
+      "z": 50.5
+    },
+    "arma-ferrao": {
+      "i": 50,
+      "x": 37.5,
+      "z": 50.5
+    },
+    "arma-tiro": {
+      "i": 46,
+      "x": 43.27777777777778,
+      "z": 48.72222222222222
+    },
+    "arma-bodoque": {
+      "i": 42,
+      "x": 40.72222222222222,
+      "z": 49.27777777777778
     },
     "erro": {
       "i": 46,
@@ -124,7 +160,7 @@
       "leitura": "cor",
       "momento": "tiro",
       "comEfeitos": true,
-      "sha256": "faa3a44739fbe70e32c0a108fa5b63eb019b7e70394f7c29beb2a854da4e27e9"
+      "sha256": "0f85819c126237b10756054a2494658d48428b6765eeaa49a045fe99532329c7"
     },
     {
       "arquivo": "tiro-sem-efeitos.jpg",
@@ -150,7 +186,7 @@
       "leitura": "cor",
       "momento": "tiro",
       "comEfeitos": false,
-      "sha256": "b6953b1c2ac2ef7437cd23d960ec65f1c8093878fbfd6106a0de17afb46bc057"
+      "sha256": "e3256e60e500049ee410a9fa441ff86ca8519d2ee9b693262df08d1b977e895d"
     },
     {
       "arquivo": "fumaca-com-efeitos.jpg",
@@ -176,7 +212,7 @@
       "leitura": "cor",
       "momento": "fumaca",
       "comEfeitos": true,
-      "sha256": "8df075f04dd0e8360efa9ec9dd83807d4ddb64e1aabd7e5a488c736a8f40e34e"
+      "sha256": "d4356610b3f64cdd1dbdf76afc10488dc0835d7a6e33d48f785d6c4828fd277c"
     },
     {
       "arquivo": "fumaca-sem-efeitos.jpg",
@@ -202,7 +238,7 @@
       "leitura": "cor",
       "momento": "fumaca",
       "comEfeitos": false,
-      "sha256": "330150f2995ea6347f860d71b19e949a6672c7edbc05eaff79c598f042e4fdec"
+      "sha256": "62134f7c84c169cff9027e3778916dd7574e55e7169612640cb048832541cdbe"
     },
     {
       "arquivo": "pancada-com-efeitos.jpg",
@@ -228,7 +264,7 @@
       "leitura": "cor",
       "momento": "pancada",
       "comEfeitos": true,
-      "sha256": "7df1170894cf99358bccdb708d9854a9752274e889729dbcb2a8c8307bf0dfa5"
+      "sha256": "e5b6dd512f49c1ce93ce9d73a0b6f25563f041d7c09a5957411c2aa4f497a2fc"
     },
     {
       "arquivo": "pancada-sem-efeitos.jpg",
@@ -254,7 +290,215 @@
       "leitura": "cor",
       "momento": "pancada",
       "comEfeitos": false,
-      "sha256": "e6d521d1975ccc27e59ee70936eea59275d5dbaeb72369d1039e93b0a6ba99b1"
+      "sha256": "cd18cd777b8bf4c388c8a0cf451ce92de439766ef137b556a7a96fb32b0081ac"
+    },
+    {
+      "arquivo": "arma-facao-com-efeitos.jpg",
+      "camera": {
+        "pxPorCelula": 44,
+        "centro": [
+          43,
+          51
+        ]
+      },
+      "lado": 0,
+      "semente": 1,
+      "tick": 58,
+      "hash": "5ef2790564b49517",
+      "clima": "chuva",
+      "resolucao": [
+        1920,
+        1080
+      ],
+      "perfil": "alto",
+      "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "semModelo": [],
+      "leitura": "cor",
+      "momento": "arma-facao",
+      "comEfeitos": true,
+      "sha256": "204ac2588571fc4b07179b0b567ab70bb48d05bbfa11d90775e18c5846d3e277"
+    },
+    {
+      "arquivo": "arma-facao-sem-efeitos.jpg",
+      "camera": {
+        "pxPorCelula": 44,
+        "centro": [
+          43,
+          51
+        ]
+      },
+      "lado": 0,
+      "semente": 1,
+      "tick": 58,
+      "hash": "5ef2790564b49517",
+      "clima": "chuva",
+      "resolucao": [
+        1920,
+        1080
+      ],
+      "perfil": "alto",
+      "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "semModelo": [],
+      "leitura": "cor",
+      "momento": "arma-facao",
+      "comEfeitos": false,
+      "sha256": "0fce69341410eb3028cf34c4a4dd13f3e87eff94524a3c157d5c068826f10d39"
+    },
+    {
+      "arquivo": "arma-ferrao-com-efeitos.jpg",
+      "camera": {
+        "pxPorCelula": 44,
+        "centro": [
+          38,
+          51
+        ]
+      },
+      "lado": 0,
+      "semente": 1,
+      "tick": 52,
+      "hash": "3d20226e5f202b84",
+      "clima": "chuva",
+      "resolucao": [
+        1920,
+        1080
+      ],
+      "perfil": "alto",
+      "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "semModelo": [],
+      "leitura": "cor",
+      "momento": "arma-ferrao",
+      "comEfeitos": true,
+      "sha256": "c120007b37f3d4ea39e2b683059d0b536d5bdb696f02669cdefb4700ebcd7b49"
+    },
+    {
+      "arquivo": "arma-ferrao-sem-efeitos.jpg",
+      "camera": {
+        "pxPorCelula": 44,
+        "centro": [
+          38,
+          51
+        ]
+      },
+      "lado": 0,
+      "semente": 1,
+      "tick": 52,
+      "hash": "3d20226e5f202b84",
+      "clima": "chuva",
+      "resolucao": [
+        1920,
+        1080
+      ],
+      "perfil": "alto",
+      "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "semModelo": [],
+      "leitura": "cor",
+      "momento": "arma-ferrao",
+      "comEfeitos": false,
+      "sha256": "5cff588ab7972257bb8ff873448a0cbc915bd257e66a42f298cbb36e0d6f6b0a"
+    },
+    {
+      "arquivo": "arma-tiro-com-efeitos.jpg",
+      "camera": {
+        "pxPorCelula": 44,
+        "centro": [
+          43.77777777777778,
+          49.22222222222222
+        ]
+      },
+      "lado": 0,
+      "semente": 1,
+      "tick": 48,
+      "hash": "61566d87b2ef5d05",
+      "clima": "chuva",
+      "resolucao": [
+        1920,
+        1080
+      ],
+      "perfil": "alto",
+      "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "semModelo": [],
+      "leitura": "cor",
+      "momento": "arma-tiro",
+      "comEfeitos": true,
+      "sha256": "28561a219512a6a947e835a34ae1d51674252a9e70ec6471a937eeac002ef04d"
+    },
+    {
+      "arquivo": "arma-tiro-sem-efeitos.jpg",
+      "camera": {
+        "pxPorCelula": 44,
+        "centro": [
+          43.77777777777778,
+          49.22222222222222
+        ]
+      },
+      "lado": 0,
+      "semente": 1,
+      "tick": 48,
+      "hash": "61566d87b2ef5d05",
+      "clima": "chuva",
+      "resolucao": [
+        1920,
+        1080
+      ],
+      "perfil": "alto",
+      "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "semModelo": [],
+      "leitura": "cor",
+      "momento": "arma-tiro",
+      "comEfeitos": false,
+      "sha256": "bcd7fbdabb83ac6adde2e1f0c2221a13fd5e632384a46bb69b17f0574460cad2"
+    },
+    {
+      "arquivo": "arma-bodoque-com-efeitos.jpg",
+      "camera": {
+        "pxPorCelula": 44,
+        "centro": [
+          41.22222222222222,
+          49.77777777777778
+        ]
+      },
+      "lado": 0,
+      "semente": 1,
+      "tick": 44,
+      "hash": "17fccc40319d6dc9",
+      "clima": "chuva",
+      "resolucao": [
+        1920,
+        1080
+      ],
+      "perfil": "alto",
+      "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "semModelo": [],
+      "leitura": "cor",
+      "momento": "arma-bodoque",
+      "comEfeitos": true,
+      "sha256": "1520578c56b4e5d6d9ba61ec28c4b02e88976ce1fad07cbda248c3b10ac79f7a"
+    },
+    {
+      "arquivo": "arma-bodoque-sem-efeitos.jpg",
+      "camera": {
+        "pxPorCelula": 44,
+        "centro": [
+          41.22222222222222,
+          49.77777777777778
+        ]
+      },
+      "lado": 0,
+      "semente": 1,
+      "tick": 44,
+      "hash": "17fccc40319d6dc9",
+      "clima": "chuva",
+      "resolucao": [
+        1920,
+        1080
+      ],
+      "perfil": "alto",
+      "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "semModelo": [],
+      "leitura": "cor",
+      "momento": "arma-bodoque",
+      "comEfeitos": false,
+      "sha256": "828e1694adccc8cc8a1f6a09d0f90ffcf362ebf967bfcb58f609b9fe3a9a1e6d"
     },
     {
       "arquivo": "erro-com-efeitos.jpg",
@@ -280,7 +524,7 @@
       "leitura": "cor",
       "momento": "erro",
       "comEfeitos": true,
-      "sha256": "d27dbfc23097800e94d3c2d703f812512ddd6a06def02dd97d94f7abed381910"
+      "sha256": "76d47d9dde0d03c34a73e94076d709c7a5041b45cde2744811d3f1758e829ae6"
     },
     {
       "arquivo": "erro-sem-efeitos.jpg",
@@ -306,7 +550,7 @@
       "leitura": "cor",
       "momento": "erro",
       "comEfeitos": false,
-      "sha256": "d44b82006d92dfad41fd3b612d03d7731a2902075fba15026a361b417a9e7b92"
+      "sha256": "571f308c1dc2ed826ae12116c66c67b15f2307d9b8ff7857e6709a509cf50366"
     },
     {
       "arquivo": "galope-com-efeitos.jpg",
@@ -332,7 +576,7 @@
       "leitura": "cor",
       "momento": "galope",
       "comEfeitos": true,
-      "sha256": "6cb4609e374fea6d5ed1f1e20d2e1be30ef20f0ec589e8a78ea9e62233896238"
+      "sha256": "21aa949c90bec6ea02b5b6629c02bd3ef2466e2740744987d90c353da413b8c1"
     },
     {
       "arquivo": "galope-sem-efeitos.jpg",
@@ -358,7 +602,7 @@
       "leitura": "cor",
       "momento": "galope",
       "comEfeitos": false,
-      "sha256": "1937607e2db6a44b46b92327c0169d8fb262c2dffe45375c4f440fd2ef771982"
+      "sha256": "a8ae77c5eeeb9f42d6a6c1a33e9f09dd63fbc6a207c16bff55e64bc1570563ab"
     },
     {
       "arquivo": "queda-com-efeitos.jpg",
@@ -384,7 +628,7 @@
       "leitura": "cor",
       "momento": "queda",
       "comEfeitos": true,
-      "sha256": "31569e22bb014d634c231e677fce97c0304f2b4905d268b98e26dfc75148c0b7"
+      "sha256": "4446e9256934de505302e9268a0bce5f9902fac36a832279b7a69e3ab5224740"
     },
     {
       "arquivo": "queda-sem-efeitos.jpg",
@@ -410,7 +654,7 @@
       "leitura": "cor",
       "momento": "queda",
       "comEfeitos": false,
-      "sha256": "f585665cac5670f4f0370b84541c6bcd863501503d4d2d969bd8a7ff70ee92ab"
+      "sha256": "0a31b1edf4f41eeefdc82f4d12b2967c61651cf9cde1a04ee54e6ddd59874a18"
     },
     {
       "arquivo": "caido-80-com-efeitos.jpg",
@@ -436,7 +680,7 @@
       "leitura": "cor",
       "momento": "caido-80",
       "comEfeitos": true,
-      "sha256": "5b111841fa0143d55c2534e1b4ae573cd6421c6e4d1a07aa19a739760e9c950a"
+      "sha256": "aa182fa69a4322874724a10058ef41fbe0750a98af87739e427f1d4db18e9f2e"
     },
     {
       "arquivo": "caido-80-sem-efeitos.jpg",
@@ -462,7 +706,7 @@
       "leitura": "cor",
       "momento": "caido-80",
       "comEfeitos": false,
-      "sha256": "f381d74b0727c0342b048ff44161a58816f64f8370e29167d38e39520fb2efd3"
+      "sha256": "32eca94dcef5d728d20377bac85c7bc9ffd4c1db12817919156297befae4f0d2"
     },
     {
       "arquivo": "caido-44-com-efeitos.jpg",
@@ -488,7 +732,7 @@
       "leitura": "cor",
       "momento": "caido-44",
       "comEfeitos": true,
-      "sha256": "5462d4ac412d31d544a1ae1aee52bd9669a9e2a92624ba87e29ba59662c33566"
+      "sha256": "4cefed45a3fff1e4bcfe518614cbf05fa93a056fb108381dcc0cf816d253534e"
     },
     {
       "arquivo": "caido-44-sem-efeitos.jpg",
@@ -514,7 +758,7 @@
       "leitura": "cor",
       "momento": "caido-44",
       "comEfeitos": false,
-      "sha256": "728e94d4d46fda9b3580bae84c3e8a084c280c5a61aa014219356a5902b112bd"
+      "sha256": "9ea0d20baa01001e5c8e99668df20e1515d69bf3f8836066c44e884b451f7afc"
     },
     {
       "arquivo": "tiro-com-efeitos.jpg",
@@ -540,7 +784,7 @@
       "leitura": "cor",
       "momento": "tiro",
       "comEfeitos": true,
-      "sha256": "554d43c9df25d4cc2d16af24f5a11efcacd8c26892177144c8e006bc7cf5315f"
+      "sha256": "3063f278823c915dc3e802326f36b3700413a094f637e33c0475bea5e8025924"
     },
     {
       "arquivo": "tiro-sem-efeitos.jpg",
@@ -566,7 +810,7 @@
       "leitura": "cor",
       "momento": "tiro",
       "comEfeitos": false,
-      "sha256": "93f3ff392057617398311d90aa65749cfe650aa69ee5e1995f0bc58a863ce946"
+      "sha256": "68e301b5a3914c3b5bfc7982663658446b6ef5362118a03b890432ed460fb3be"
     },
     {
       "arquivo": "fumaca-com-efeitos.jpg",
@@ -592,7 +836,7 @@
       "leitura": "cor",
       "momento": "fumaca",
       "comEfeitos": true,
-      "sha256": "a2f10a0f9d180ae5acf2882d75e3c08700fa90bbb88f19dbaa6ae8bdd6432c5d"
+      "sha256": "d7c0383c24b71a230e21678b83db1fa1f8170db80db7e750f65787c1de883ebc"
     },
     {
       "arquivo": "fumaca-sem-efeitos.jpg",
@@ -618,7 +862,7 @@
       "leitura": "cor",
       "momento": "fumaca",
       "comEfeitos": false,
-      "sha256": "4ab4b636407c33533ff22b85c2c231e79fcc27234e77c585900c598f0618c82e"
+      "sha256": "d844986616540ae6e32c29f15f139298e3fa2f9d25983974bc3098e8ca33d616"
     },
     {
       "arquivo": "pancada-com-efeitos.jpg",
@@ -644,7 +888,7 @@
       "leitura": "cor",
       "momento": "pancada",
       "comEfeitos": true,
-      "sha256": "ea0a9efac94dc1af048b09d0bb53c56a949f2b36d3f37941aaa5e777eb9547ee"
+      "sha256": "eddddb5f50b07ab0d2845b164a49a0488ef19dd00ca2ab1a904cd3a25614bff4"
     },
     {
       "arquivo": "pancada-sem-efeitos.jpg",
@@ -670,7 +914,215 @@
       "leitura": "cor",
       "momento": "pancada",
       "comEfeitos": false,
-      "sha256": "9b047f86fcc5a9b316c58aac2a55568be2c8aede5d1fd7cb24350a6a095862f6"
+      "sha256": "2433cdc5a6434c25249b62a0fa9587e9d12b790430ac8cae1d7499109a829911"
+    },
+    {
+      "arquivo": "arma-facao-com-efeitos.jpg",
+      "camera": {
+        "pxPorCelula": 44,
+        "centro": [
+          43,
+          51
+        ]
+      },
+      "lado": 0,
+      "semente": 1,
+      "tick": 58,
+      "hash": "5ef2790564b49517",
+      "clima": "chuva",
+      "resolucao": [
+        1920,
+        1080
+      ],
+      "perfil": "leve",
+      "placa": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "semModelo": [],
+      "leitura": "cor",
+      "momento": "arma-facao",
+      "comEfeitos": true,
+      "sha256": "ac349ed6f3b0fd4d51828efb56a4ec5ac0c370b5dd855aa9442c5b0d20a5ed11"
+    },
+    {
+      "arquivo": "arma-facao-sem-efeitos.jpg",
+      "camera": {
+        "pxPorCelula": 44,
+        "centro": [
+          43,
+          51
+        ]
+      },
+      "lado": 0,
+      "semente": 1,
+      "tick": 58,
+      "hash": "5ef2790564b49517",
+      "clima": "chuva",
+      "resolucao": [
+        1920,
+        1080
+      ],
+      "perfil": "leve",
+      "placa": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "semModelo": [],
+      "leitura": "cor",
+      "momento": "arma-facao",
+      "comEfeitos": false,
+      "sha256": "033d2b49502efa7f4bc3b496a575a1461aff0789875dac798f23e77fa864335a"
+    },
+    {
+      "arquivo": "arma-ferrao-com-efeitos.jpg",
+      "camera": {
+        "pxPorCelula": 44,
+        "centro": [
+          38,
+          51
+        ]
+      },
+      "lado": 0,
+      "semente": 1,
+      "tick": 52,
+      "hash": "3d20226e5f202b84",
+      "clima": "chuva",
+      "resolucao": [
+        1920,
+        1080
+      ],
+      "perfil": "leve",
+      "placa": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "semModelo": [],
+      "leitura": "cor",
+      "momento": "arma-ferrao",
+      "comEfeitos": true,
+      "sha256": "6c8d4b5e013132a52813b36e44c4e20b29af81a4a310fe07a37e7bc2ae1a5106"
+    },
+    {
+      "arquivo": "arma-ferrao-sem-efeitos.jpg",
+      "camera": {
+        "pxPorCelula": 44,
+        "centro": [
+          38,
+          51
+        ]
+      },
+      "lado": 0,
+      "semente": 1,
+      "tick": 52,
+      "hash": "3d20226e5f202b84",
+      "clima": "chuva",
+      "resolucao": [
+        1920,
+        1080
+      ],
+      "perfil": "leve",
+      "placa": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "semModelo": [],
+      "leitura": "cor",
+      "momento": "arma-ferrao",
+      "comEfeitos": false,
+      "sha256": "ff3b6fdba44c4bdda04f421864250d0824c6ee9e11ebcb039551fce025378a5a"
+    },
+    {
+      "arquivo": "arma-tiro-com-efeitos.jpg",
+      "camera": {
+        "pxPorCelula": 44,
+        "centro": [
+          43.77777777777778,
+          49.22222222222222
+        ]
+      },
+      "lado": 0,
+      "semente": 1,
+      "tick": 48,
+      "hash": "61566d87b2ef5d05",
+      "clima": "chuva",
+      "resolucao": [
+        1920,
+        1080
+      ],
+      "perfil": "leve",
+      "placa": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "semModelo": [],
+      "leitura": "cor",
+      "momento": "arma-tiro",
+      "comEfeitos": true,
+      "sha256": "9b1d81b64836cffbdcf01e71fb16ebe98dc39485e1243b5e4d4b03707487fab9"
+    },
+    {
+      "arquivo": "arma-tiro-sem-efeitos.jpg",
+      "camera": {
+        "pxPorCelula": 44,
+        "centro": [
+          43.77777777777778,
+          49.22222222222222
+        ]
+      },
+      "lado": 0,
+      "semente": 1,
+      "tick": 48,
+      "hash": "61566d87b2ef5d05",
+      "clima": "chuva",
+      "resolucao": [
+        1920,
+        1080
+      ],
+      "perfil": "leve",
+      "placa": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "semModelo": [],
+      "leitura": "cor",
+      "momento": "arma-tiro",
+      "comEfeitos": false,
+      "sha256": "bd39bfee6eb68e4972c55c33ee8ace6823d550e44d67e46cf85959ccd70ddc94"
+    },
+    {
+      "arquivo": "arma-bodoque-com-efeitos.jpg",
+      "camera": {
+        "pxPorCelula": 44,
+        "centro": [
+          41.22222222222222,
+          49.77777777777778
+        ]
+      },
+      "lado": 0,
+      "semente": 1,
+      "tick": 44,
+      "hash": "17fccc40319d6dc9",
+      "clima": "chuva",
+      "resolucao": [
+        1920,
+        1080
+      ],
+      "perfil": "leve",
+      "placa": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "semModelo": [],
+      "leitura": "cor",
+      "momento": "arma-bodoque",
+      "comEfeitos": true,
+      "sha256": "8900a0c3c3c493d280dc2636f12b5ccdd19901c25711d298127e1502704b99af"
+    },
+    {
+      "arquivo": "arma-bodoque-sem-efeitos.jpg",
+      "camera": {
+        "pxPorCelula": 44,
+        "centro": [
+          41.22222222222222,
+          49.77777777777778
+        ]
+      },
+      "lado": 0,
+      "semente": 1,
+      "tick": 44,
+      "hash": "17fccc40319d6dc9",
+      "clima": "chuva",
+      "resolucao": [
+        1920,
+        1080
+      ],
+      "perfil": "leve",
+      "placa": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "semModelo": [],
+      "leitura": "cor",
+      "momento": "arma-bodoque",
+      "comEfeitos": false,
+      "sha256": "9b30621aaa35905c674e0048abd9c3d637c49d32f90d37a8071b9a3c6f69585c"
     },
     {
       "arquivo": "erro-com-efeitos.jpg",
@@ -696,7 +1148,7 @@
       "leitura": "cor",
       "momento": "erro",
       "comEfeitos": true,
-      "sha256": "1fa34a230d2272b782dc8109174b307e85c4cefcff22fc1b4c70d1768598280e"
+      "sha256": "0d18a4b3fdd03619ae8d4b3d9ee735e2f6af0ffee2a710671595d760d61808a8"
     },
     {
       "arquivo": "erro-sem-efeitos.jpg",
@@ -722,7 +1174,7 @@
       "leitura": "cor",
       "momento": "erro",
       "comEfeitos": false,
-      "sha256": "7b877695a481633a2cf117e4515d68755b208f93e2b60a53c5e9cfda5bc4f5bb"
+      "sha256": "7b51c14a39d53cdb32acb9674af87bf59db3a195d29d1c36bcb483efe017c453"
     },
     {
       "arquivo": "galope-com-efeitos.jpg",
@@ -748,7 +1200,7 @@
       "leitura": "cor",
       "momento": "galope",
       "comEfeitos": true,
-      "sha256": "c1d5f2c9eee8645492848b398e9ff469bf4ac0c3082ab2865c1dc963805fd427"
+      "sha256": "a7c3e74b234d52210ab7ac8ed30a174f42d0d7b4527ce23c6a643f4f046f95ad"
     },
     {
       "arquivo": "galope-sem-efeitos.jpg",
@@ -774,7 +1226,7 @@
       "leitura": "cor",
       "momento": "galope",
       "comEfeitos": false,
-      "sha256": "1911e4c7025acbda936bf9417b47c3121aca5ef687ad71456a27b6589e0d2fd9"
+      "sha256": "d29ceb5f752a33b2b804979681877bdcbcf86cfc3b75f9b0a7733c265228177d"
     },
     {
       "arquivo": "queda-com-efeitos.jpg",
@@ -800,7 +1252,7 @@
       "leitura": "cor",
       "momento": "queda",
       "comEfeitos": true,
-      "sha256": "f10933831d23a36d4925dcf404910db4ea61cfd1cf04145f8188973e754e7b3b"
+      "sha256": "3c8d3912782a1eecb76c0401614de615615183c6ac0f04a0822683fd0d0c1f6b"
     },
     {
       "arquivo": "queda-sem-efeitos.jpg",
@@ -826,7 +1278,7 @@
       "leitura": "cor",
       "momento": "queda",
       "comEfeitos": false,
-      "sha256": "d9768f481a0255b281d9d9e3bc3ccc59c9ce8c3406382d06113067fdd3d3568f"
+      "sha256": "4a8ee3f52200e23b0cf958851db1df39107a6907c5c6ed8be173051861e1782c"
     },
     {
       "arquivo": "caido-80-com-efeitos.jpg",
@@ -852,7 +1304,7 @@
       "leitura": "cor",
       "momento": "caido-80",
       "comEfeitos": true,
-      "sha256": "a20d8e502b4dbdfca85be5e587c1afb927dd0ae84690d3769dcbfae34facb7a7"
+      "sha256": "b85931afe028ce76b0373fe2b5f287c464feb9769129783f483e2d59d5bf43d6"
     },
     {
       "arquivo": "caido-80-sem-efeitos.jpg",
@@ -878,7 +1330,7 @@
       "leitura": "cor",
       "momento": "caido-80",
       "comEfeitos": false,
-      "sha256": "fdb80ab937eab18ab5802339e657880b4ab145d3bdf3fc30aa4d08dba5bfb62e"
+      "sha256": "6059867996a2068f56fa0b9a7823209901cf0d3668d7c24ebb0886ee5f5710cc"
     },
     {
       "arquivo": "caido-44-com-efeitos.jpg",
@@ -904,7 +1356,7 @@
       "leitura": "cor",
       "momento": "caido-44",
       "comEfeitos": true,
-      "sha256": "f0a2ee8b8d343f393592132403a06fd5056531bdfc2dd04b2b4ee03f537c711c"
+      "sha256": "e1e78243f6518bacc6bd34f4ebf1f8de703bcc374e4742cfe6db2c2952743cb6"
     },
     {
       "arquivo": "caido-44-sem-efeitos.jpg",
@@ -930,7 +1382,7 @@
       "leitura": "cor",
       "momento": "caido-44",
       "comEfeitos": false,
-      "sha256": "97f3f763fd09296099fbbefedfffe07fcd8001edf9d629c26beee4e747925009"
+      "sha256": "7215da10a57b4224e5868a7601f79c7b03bbd0ddf80f93d1b21448a1d2dae5f2"
     }
   ],
   "falhas": []

@@ -21,8 +21,8 @@
   "leitura": "cor",
   "cena": "cadeia-do-pao",
   "gesto": {
-    "dica": true
+    "dica": false
   },
   "chuva": 0,
-  "sha256": "4f6648b7cf4b3ae9ff4ffd96a51f7464a0a9426fc65ccc8da684b1d981dc01ee"
+  "sha256": "93574809e46baaf171fdd62c487e3f2f8e064b763cd6f198e49edae348491d38"
 }
