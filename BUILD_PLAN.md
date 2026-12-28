@@ -11951,6 +11951,9 @@ exceção, `skip` ou teto alargado.
 #### K-ARTE-REGUA-FINAL — as dez categorias, nos dois perfis
 **Aceite:** as cenas são declaradas antes: vila, cadeia do pão, obra, batalha 60 × 60, forte, feira, cidade, chuva, seca e fim de partida, com entrada de jogador. Cada categoria tem nota antes e depois, a prova e o que falta. Mínimo por
 perfil: toda nota ≥ 2 e média ≥ 2,3. Reprovação direta: sem quadro jogável, HUD cortado, papel que se confunde, efeito que esconde modelo provisório.
+**Emenda (2026-12-27, antes do código):** a cena "chuva" é fotografada no meio de uma pancada, com a força da chuva em pelo menos 0,9 no quadro da foto, e a ferramenta reprova a
+foto que não tiver isso. Motivo: a partida abre com sol, e a primeira pancada só chega perto do passo 700; a cena parava perto do 360 e mostrava só o verde do inverno. O carimbo
+"PAUSADO", que cobre o minimapa enquanto a partida está parada para a foto, também sai do quadro, como o comentário da ferramenta já prometia.
 
 #### K-ENTREGA-TESTE-COM-PESSOAS — o teste de meio segundo, pronto para o operador aplicar
 O prompt da meta (§8) pede o teste preparado; a resposta das pessoas fica pendente do operador.
