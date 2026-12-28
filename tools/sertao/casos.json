@@ -1116,7 +1116,8 @@
         "vite.sertao.config.mts",
         "tools/sertao/alocacao.mjs",
         "tools/sertao/arvore-limpa.mjs",
-        "tools/sertao/servidor-proprio.mjs"
+        "tools/sertao/servidor-proprio.mjs",
+        "tools/_conexao-local.js"
       ],
       "comando": [
         "node",
@@ -1166,7 +1167,8 @@
         "vite.sertao.config.mts",
         "tools/sertao/rastro.mjs",
         "tools/sertao/sala.mjs",
-        "tools/sertao/navegador.mjs"
+        "tools/sertao/navegador.mjs",
+        "tools/_conexao-local.js"
       ],
       "comando": [
         "node",
@@ -1214,7 +1216,8 @@
         "vite.sertao.config.mts",
         "tools/sertao/mundo.mjs",
         "tools/sertao/sala.mjs",
-        "tools/sertao/navegador.mjs"
+        "tools/sertao/navegador.mjs",
+        "tools/_conexao-local.js"
       ],
       "comando": [
         "node",
@@ -1258,7 +1261,8 @@
         "src/campanha.ts",
         "vite.sertao.config.mts",
         "tools/sertao/ponteiro.mjs",
-        "tools/sertao/navegador.mjs"
+        "tools/sertao/navegador.mjs",
+        "tools/_conexao-local.js"
       ],
       "comando": [
         "node",
@@ -1301,7 +1305,8 @@
         "src/campanha.ts",
         "vite.sertao.config.mts",
         "tools/sertao/aliados.mjs",
-        "tools/sertao/navegador.mjs"
+        "tools/sertao/navegador.mjs",
+        "tools/_conexao-local.js"
       ],
       "comando": [
         "node",
@@ -1354,7 +1359,8 @@
         "vite.sertao.config.mts",
         "tools/sertao/navegador.mjs",
         "tools/sertao/foto.mjs",
-        "tools/sertao/casas.mjs"
+        "tools/sertao/casas.mjs",
+        "tools/_conexao-local.js"
       ],
       "comando": [
         "node",
@@ -1664,7 +1670,8 @@
         "vite.sertao.config.mts",
         "tools/sertao/navegador.mjs",
         "tools/sertao/foto.mjs",
-        "tools/sertao/ciclo.mjs"
+        "tools/sertao/ciclo.mjs",
+        "tools/_conexao-local.js"
       ],
       "comando": [
         "node",
@@ -1725,7 +1732,8 @@
         "tools/sertao/navegador.mjs",
         "tools/sertao/foto.mjs",
         "tools/sertao/cadeias.mjs",
-        "tests/helpers/jogador-da-vila.ts"
+        "tests/helpers/jogador-da-vila.ts",
+        "tools/_conexao-local.js"
       ],
       "comando": [
         "node",
@@ -1785,7 +1793,8 @@
         "tools/sertao/foto.mjs",
         "tools/sertao/pele-na-tela.mjs",
         "tools/sertao/pele.mjs",
-        "tools/sertao/pele-pendente.json"
+        "tools/sertao/pele-pendente.json",
+        "tools/_conexao-local.js"
       ],
       "comando": [
         "node",
@@ -1841,7 +1850,8 @@
         "vite.sertao.config.mts",
         "tools/sertao/navegador.mjs",
         "tools/sertao/foto.mjs",
-        "tools/sertao/elenco.mjs"
+        "tools/sertao/elenco.mjs",
+        "tools/_conexao-local.js"
       ],
       "comando": [
         "node",
@@ -2046,7 +2056,8 @@
         "tools/sertao/navegador.mjs",
         "tools/sertao/foto.mjs",
         "tools/sertao/golpes.mjs",
-        "tests/helpers/batalha-ate-o-fim.ts"
+        "tests/helpers/batalha-ate-o-fim.ts",
+        "tools/_conexao-local.js"
       ],
       "comando": [
         "node",
@@ -2137,7 +2148,8 @@
         "tools/sertao/foto.mjs",
         "tools/sertao/batalha.mjs",
         "tools/sertao/mao.mjs",
-        "tests/helpers/batalha-ate-o-fim.ts"
+        "tests/helpers/batalha-ate-o-fim.ts",
+        "tools/_conexao-local.js"
       ],
       "comando": [
         "node",
@@ -2670,7 +2682,8 @@
         "tools/sertao/navegador.mjs",
         "tools/sertao/foto.mjs",
         "tools/sertao/movimento.mjs",
-        "tools/sertao/mao.mjs"
+        "tools/sertao/mao.mjs",
+        "tools/_conexao-local.js"
       ],
       "comando": [
         "node",
@@ -2746,7 +2759,8 @@
         "tools/sertao/foto.mjs",
         "src/rede",
         "tools/sertao/dois-clientes.mjs",
-        "tools/sertao/sala.mjs"
+        "tools/sertao/sala.mjs",
+        "tools/_conexao-local.js"
       ],
       "comando": [
         "node",
@@ -2869,7 +2883,8 @@
         "vite.sertao.config.mts",
         "tools/sertao/navegador.mjs",
         "tools/sertao/foto.mjs",
-        "tools/sertao/telas.mjs"
+        "tools/sertao/telas.mjs",
+        "tools/_conexao-local.js"
       ],
       "comando": [
         "node",
@@ -2955,7 +2970,8 @@
         "tools/sertao/foto.mjs",
         "tools/sertao/cenas-da-medida.mjs",
         "tools/sertao/cenarios-sim.mjs",
-        "tools/sertao/som-da-partida.mjs"
+        "tools/sertao/som-da-partida.mjs",
+        "tools/_conexao-local.js"
       ],
       "comando": [
         "node",
@@ -3013,7 +3029,8 @@
         "three.html",
         "sertao.html",
         "tools/sertao/paginas.mjs",
-        "tools/shots/K-TELA-SERTAO-PAGINA.js"
+        "tools/shots/K-TELA-SERTAO-PAGINA.js",
+        "tools/_conexao-local.js"
       ],
       "comando": [
         "node",
@@ -3069,7 +3086,8 @@
         "tools/sertao/navegador.mjs",
         "tools/sertao/foto.mjs",
         "tools/sertao/paginas.mjs",
-        "tools/sertao/isolamento.mjs"
+        "tools/sertao/isolamento.mjs",
+        "tools/_conexao-local.js"
       ],
       "comando": [
         "node",
@@ -3299,7 +3317,8 @@
         "vite.sertao.config.mts",
         "tools/sertao/navegador.mjs",
         "tools/sertao/foto.mjs",
-        "tools/shots/K-TELA-ROTEIRO-DA-CAMPANHA.js"
+        "tools/shots/K-TELA-ROTEIRO-DA-CAMPANHA.js",
+        "tools/_conexao-local.js"
       ],
       "comando": [
         "npm",
@@ -3374,7 +3393,8 @@
         "tools/sertao/navegador.mjs",
         "tools/sertao/foto.mjs",
         "tools/sertao/paisagens.mjs",
-        "tools/sertao/espera.mjs"
+        "tools/sertao/espera.mjs",
+        "tools/_conexao-local.js"
       ],
       "comando": [
         "node",
@@ -4194,7 +4214,8 @@
         "tests/helpers/jogador-da-campanha.ts",
         "tests/helpers/jogador-da-vila.ts",
         "tests/helpers/estrategias-da-campanha.ts",
-        "tests/helpers/planos-da-campanha.json"
+        "tests/helpers/planos-da-campanha.json",
+        "tools/_conexao-local.js"
       ],
       "comando": [
         "node",
@@ -5345,7 +5366,8 @@
         "tools/sertao/cenas-da-medida.mjs",
         "tools/sertao/cenarios-sim.mjs",
         "tools/sertao/desempenho.mjs",
-        "docs/propostas/evidencias/cadeias/vila.json"
+        "docs/propostas/evidencias/cadeias/vila.json",
+        "tools/_conexao-local.js"
       ],
       "comando": [
         "node",
@@ -5422,7 +5444,8 @@
         "tools/sertao/cenas-da-medida.mjs",
         "tools/sertao/cenarios-sim.mjs",
         "tools/sertao/desempenho.mjs",
-        "docs/propostas/evidencias/cadeias/vila.json"
+        "docs/propostas/evidencias/cadeias/vila.json",
+        "tools/_conexao-local.js"
       ],
       "comando": [
         "node",
@@ -5510,7 +5533,8 @@
         "tools/sertao/cenas-da-medida.mjs",
         "tools/sertao/cenarios-sim.mjs",
         "tools/sertao/desempenho.mjs",
-        "docs/propostas/evidencias/cadeias/vila.json"
+        "docs/propostas/evidencias/cadeias/vila.json",
+        "tools/_conexao-local.js"
       ],
       "comando": [
         "node",
@@ -5583,7 +5607,8 @@
         "tools/sertao/cenas-da-medida.mjs",
         "tools/sertao/cenarios-sim.mjs",
         "tools/sertao/desempenho.mjs",
-        "docs/propostas/evidencias/cadeias/vila.json"
+        "docs/propostas/evidencias/cadeias/vila.json",
+        "tools/_conexao-local.js"
       ],
       "comando": [
         "node",
@@ -5660,7 +5685,8 @@
         "tools/sertao/cenas-da-medida.mjs",
         "tools/sertao/cenarios-sim.mjs",
         "tools/sertao/desempenho.mjs",
-        "docs/propostas/evidencias/cadeias/vila.json"
+        "docs/propostas/evidencias/cadeias/vila.json",
+        "tools/_conexao-local.js"
       ],
       "comando": [
         "node",
@@ -5748,7 +5774,8 @@
         "tools/sertao/cenas-da-medida.mjs",
         "tools/sertao/cenarios-sim.mjs",
         "tools/sertao/desempenho.mjs",
-        "docs/propostas/evidencias/cadeias/vila.json"
+        "docs/propostas/evidencias/cadeias/vila.json",
+        "tools/_conexao-local.js"
       ],
       "comando": [
         "node",
@@ -5832,7 +5859,8 @@
         "tools/sertao/cenas-da-medida.mjs",
         "tools/sertao/cenarios-sim.mjs",
         "tools/sertao/desempenho.mjs",
-        "docs/propostas/evidencias/cadeias/vila.json"
+        "docs/propostas/evidencias/cadeias/vila.json",
+        "tools/_conexao-local.js"
       ],
       "comando": [
         "node",
@@ -5916,7 +5944,8 @@
         "tools/sertao/cenas-da-medida.mjs",
         "tools/sertao/cenarios-sim.mjs",
         "tools/sertao/desempenho.mjs",
-        "docs/propostas/evidencias/cadeias/vila.json"
+        "docs/propostas/evidencias/cadeias/vila.json",
+        "tools/_conexao-local.js"
       ],
       "comando": [
         "node",
@@ -5988,7 +6017,8 @@
         "tools/sertao/medida.mjs",
         "tools/sertao/cenas-da-medida.mjs",
         "tools/sertao/cenarios-sim.mjs",
-        "tools/sertao/sessenta-minutos.mjs"
+        "tools/sertao/sessenta-minutos.mjs",
+        "tools/_conexao-local.js"
       ],
       "comando": [
         "node",
@@ -6049,7 +6079,8 @@
         "tools/sertao/regua.mjs",
         "tests/helpers/batalha-ate-o-fim.ts",
         "tests/helpers/campo-de-batalha.ts",
-        "docs/propostas/evidencias/cadeias/vila.json"
+        "docs/propostas/evidencias/cadeias/vila.json",
+        "tools/_conexao-local.js"
       ],
       "comando": [
         "node",
@@ -6360,7 +6391,8 @@
         "tools/sertao/regua.mjs",
         "tests/helpers/batalha-ate-o-fim.ts",
         "tests/helpers/campo-de-batalha.ts",
-        "docs/propostas/evidencias/cadeias/vila.json"
+        "docs/propostas/evidencias/cadeias/vila.json",
+        "tools/_conexao-local.js"
       ],
       "comando": [
         "node",

@@ -3,6 +3,7 @@ import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
+import { argumentosDaConexao } from '../_conexao-local.js';
 import { preview } from 'vite';
 
 export const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -36,7 +37,7 @@ export async function abrirJogo({ pagina = 'sertao.html', placa = 'rtx', largura
   const p = PAGINAS[pagina];
   if (!existsSync(path.join(raiz, p.saida, pagina))) throw new Error(`navegador: falta ${p.saida}/${pagina}; rode o build antes`);
   const servidor = await preview({ root: raiz, configFile: path.join(raiz, p.config), logLevel: 'error', preview: { port: p.porta, strictPort: true, open: false } });
-  const navegador = await chromium.launch(NUVEM ?? { ...PROGRAMA[placa], args: ['--enable-gpu', '--use-angle=d3d11', '--ignore-gpu-blocklist', ...PLACA[placa], ...(semLimite ? ['--disable-frame-rate-limit', '--disable-gpu-vsync'] : [])] });
+  const navegador = await chromium.launch(NUVEM ?? { ...PROGRAMA[placa], args: [...argumentosDaConexao(), '--enable-gpu', '--use-angle=d3d11', '--ignore-gpu-blocklist', ...PLACA[placa], ...(semLimite ? ['--disable-frame-rate-limit', '--disable-gpu-vsync'] : [])] });
   const erros = [];
   return {
     navegador, erros, versao: navegador.version(),

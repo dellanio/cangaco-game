@@ -13,7 +13,7 @@ async function roteiro({ page, capturar, afirmar }) {
   const ver = (f, a) => page.evaluate(f, a);
   const espera = (ms) => page.waitForTimeout(ms);
   const tick = () => ver(() => window.__sertao.estado().tick);
-  const pronta = () => page.waitForFunction(() => Boolean(window.__cangaco && window.__cangaco.pronto && window.__sertao), { timeout: ESPERA });
+  const pronta = () => page.waitForFunction(() => Boolean(window.__cangaco && window.__cangaco.pronto && window.__sertao), null, { timeout: ESPERA });
   const texto = (seletor) => ver((s) => { const e = window.document.querySelector(s); return e === null || e.hidden ? null : e.textContent; }, seletor);
   const caixaAberta = () => ver(() => window.document.querySelector('#falas')?.hidden === false);
   /** Aperta com o dedo no fundo por 150 ms, entre quadros (CLAUDE.md §8). */
@@ -26,7 +26,7 @@ async function roteiro({ page, capturar, afirmar }) {
   // 0. a dica espera a fala: em Santa Rita ela ja nasce com a fase, e so aparece depois da abertura
   await page.goto(`${origem}/sertao.html?campanha=fase-08-santa-rita`);
   await pronta();
-  await page.waitForFunction(() => window.document.querySelector('#dica')?.hidden === false, { timeout: ESPERA });
+  await page.waitForFunction(() => window.document.querySelector('#dica')?.hidden === false, null, { timeout: ESPERA });
   const mostraDica = () => ver(() => window.getComputedStyle(window.document.querySelector('#dica')).display !== 'none');
   afirmar(await caixaAberta() && !(await mostraDica()), 'com a fala aberta a dica nao aparece por baixo');
   await page.keyboard.press('Escape');

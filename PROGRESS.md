@@ -3705,3 +3705,14 @@ com upstream em `origin/3d/claude-igreja`; portão de envio ligado neste reposit
   - **Hipótese, não provada:** que esta seja a causa da página que não ficou pronta em 90 s no teste de meio segundo. O sintoma é o mesmo. Na falha de hoje houve também um erro ao buscar `src/main.ts` do servidor local, que a fonte não explica;
     o registro de falhas passa a trazer o endereço, para a próxima vez.
   - **Preço, aceito:** a mudança está em entradas de 41 provas, inclusive a campanha pela interface. Todas são refeitas, antes das medidas longas.
+- **K-ENTREGA-PAGINA-ABRE-SEMPRE (o roteiro não perde a página por uma conexão local que expira) — concluído.** `b0-mesma-partida` reprovou sete vezes em oito neste computador: um módulo do jogo não chegava, com `net::ERR_CONNECTION_TIMED_OUT`
+  do servidor do próprio roteiro.
+  - **Verificado no registro de rede do navegador, em rodada que falhou:** uma única tentativa a `127.0.0.1:5175` expirou em 1,02 s (erro 10060 do Windows), com sete vizinhas aceitas em até 20 ms, no mesmo segundo.
+  - **Causa do prazo curto, verificada no código e no programa:** o Chromium desliga, no Windows, o reenvio do pedido de conexão com a própria máquina (`kEnableWindowsTcpLoopbackFastFail`, `net/socket/tcp_socket_win.cc`). Uma perda vira conexão
+    expirada. Medido aqui numa porta fechada: 1 a 3 ms com o ajuste, 262 a 2.031 ms sem ele.
+  - **Sem causa achada:** por que o Windows perde o primeiro pedido. Refutados com medida: a fonte do título, o IPv6, a perda geral da conexão local (nenhuma em 30.000), a pausa entre rajadas e o servidor travado por saída que ninguém lê.
+    Este último trava mesmo depois de 64 KB, mas o Vite escreve 1,7 KB por corrida.
+  - **Conserto:** `tools/_conexao-local.js` devolve ao navegador das ferramentas o reenvio normal do Windows. O jogo não muda. Um teste compara a lista com a do Playwright instalado, porque o Chromium só obedece ao último `--disable-features`.
+  - **Defeito vizinho, consertado:** quatro roteiros `K-*` passavam o prazo no lugar do argumento da função, e os 60 s escritos valiam 30.
+  - **Verificado:** depois do conserto, `K-TELA-SERTAO-PAGINA` saiu com código 0 três vezes seguidas (21:01, 21:06 e 21:12 de 27/12); antes, uma em oito. O teste novo tem 8 casos e falhava em 4 deles antes do código.
+  - **Preço, aceito:** `tools/sertao/navegador.mjs` é entrada de quase todas as provas de tela; elas já estavam para refazer por causa da fonte. O ajuste novo entrou nas entradas de 32 casos.

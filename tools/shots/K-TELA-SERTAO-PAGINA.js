@@ -13,7 +13,7 @@ const TILE_PX = 64;
 async function abrir(page, caminho, busca) {
   const origem = new URL(page.url()).origin;
   await page.goto(`${origem}${caminho}${busca}`);
-  await page.waitForFunction(() => Boolean(window.__cangaco && window.__cangaco.pronto && window.__cangaco.hashDoEstado), { timeout: 60_000 });
+  await page.waitForFunction(() => Boolean(window.__cangaco && window.__cangaco.pronto && window.__cangaco.hashDoEstado), null, { timeout: 60_000 });
   await page.keyboard.press('Escape');
   await page.waitForTimeout(150);
 }

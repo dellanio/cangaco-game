@@ -8,6 +8,7 @@ import { createServer } from 'node:http';
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import { chromium } from 'playwright';
+import { argumentosDaConexao } from '../_conexao-local.js';
 import { caderno, doCommit, opcoes } from './foto.mjs';
 import { violacoesDasRequisicoes } from './isolamento.mjs';
 import { lerPlaca, NUVEM, RAIZ } from './navegador.mjs';
@@ -32,7 +33,7 @@ const servidor = createServer((pedido, resposta) => {
   resposta.writeHead(200, { 'content-type': TIPOS[path.extname(arquivo)] ?? 'application/octet-stream' }); createReadStream(arquivo).pipe(resposta);
 });
 await new Promise((r) => { servidor.listen(PORTA, '127.0.0.1', r); });
-const navegador = await chromium.launch(NUVEM ?? { args: ['--enable-gpu', '--use-angle=d3d11', '--ignore-gpu-blocklist', ...(opcao('--placa', 'rtx') === 'rtx' ? ['--force_high_performance_gpu'] : [])] });
+const navegador = await chromium.launch(NUVEM ?? { args: [...argumentosDaConexao(), '--enable-gpu', '--use-angle=d3d11', '--ignore-gpu-blocklist', ...(opcao('--placa', 'rtx') === 'rtx' ? ['--force_high_performance_gpu'] : [])] });
 let placa; const erros = []; const base = `http://127.0.0.1:${PORTA}`; let comparadas; let recusa; let pedidas = [];
 const abrirAba = async () => {
   const aba = await navegador.newPage({ viewport: { width: 1280, height: 720 } });

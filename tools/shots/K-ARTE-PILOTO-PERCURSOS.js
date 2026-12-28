@@ -13,7 +13,7 @@ async function roteiro({ page, capturar, afirmar }) {
   /** O que cada percurso provou, para o placar: so entra aqui o que foi lido do jogo. */
   const percursos = { obra: {}, pao: {}, tropa: {} };
   await page.goto(`${new URL(page.url()).origin}/sertao.html?recorte&pausado`);
-  await page.waitForFunction(() => Boolean(window.__cangaco && window.__cangaco.pronto && window.__sertao), { timeout: 60_000 });
+  await page.waitForFunction(() => Boolean(window.__cangaco && window.__cangaco.pronto && window.__sertao), null, { timeout: 60_000 });
   await page.keyboard.press('Escape');
 
   // o espiao dos quadros: a hora do ultimo movimento do gesto e a do primeiro quadro em que a tela mudou por causa dele
