@@ -11891,6 +11891,8 @@ de `sertao.html`, num perfil novo, como uma pessoa joga.
 4. A partida de Piancó em que o jogador perde a tropa e gasta o ouro termina em derrota, pelo motivo que já existe (a vila caiu).
 5. O jogador é avisado: marco próprio, com fala na tela, e notícia no jornal.
 6. Salvar e carregar no meio da investida dá o mesmo fim e o mesmo hash. Vale no mundo comum e no deslocado.
+7. **(2026-12-28, pedido do operador; antes do código)** Os dois lados sem ninguém armado: se a guarda acabou e não há quartel deles que forme mais, a última leva da fase chega de novo, do mesmo lugar e com a
+   mesma gente, e ataca a vila. Se ela também acabar antes de a vila cair, vem outra. A partida sempre termina. Com quartel de pé, ou com um homem deles vivo, nenhuma leva extra nasce.
 
 ### Bloco B8 — acabamento, medidas e entrega
 O B8 não acrescenta conteúdo. Ele mede, corrige e prova. Tempo de relógio é evidência; o que a suíte afirma é contagem, hash e estado. As metas são as do §6 do pedido e
