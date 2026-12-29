@@ -12310,3 +12310,8 @@ Como no KaM, `src/minimap/KM_MinimapGame.pas:113-123`: a célula com unidade gan
 2. Preservar contagem de recrutas, vida, reparo, entradas e saída. Manter os insumos discretos e separar Derrubar das cartas e de Ligar reparo. Sem mudar a simulação, os comandos ou as páginas antigas.
 3. No build com a vila das fotos, em 1366 × 768 e 1920 × 1080, mesa de até 220 px de altura, margem de pelo menos 16 px, letra de pelo menos 14 px e contraste de pelo menos 4,5 para 1 nos nomes. Conferir fotos antes e depois, sem cortes nem sobreposição. Provar também foco, bloqueio e formação com recruta no jogo rodando. Se faltarem insumos distintos, o painel pode crescer para manter os motivos legíveis.
 4. Aguardar aprovação do operador antes da próxima revisão. Sem autoavaliação.
+
+#### K-TELA-HUD-GIBAO-ABAS — seleção na mesa de construção
+1. Só em sertao.html, aproximar as abas de categoria, unir a ativa à mesa em terracota e arrematar as pontas com volutas discretas. Destacar a carta escolhida também pela forma. Preservar retratos, custos, bloqueios, foco de teclado, ferramentas e comandos.
+2. Na vila compilada em 1366 × 768 e 1920 × 1080, conferir os grupos, alternar categoria, selecionar uma carta, verificar seleção única, leitura de nomes e custos sem cortes, letra de pelo menos 14 px e margem de tela de pelo menos 16 px. Registrar antes e depois da mesma seleção em ambas as resoluções.
+3. Preservar as artes existentes e as páginas antigas. Aguardar aprovação antes da revisão de papel e botões. Sem provas longas ou nota própria.
