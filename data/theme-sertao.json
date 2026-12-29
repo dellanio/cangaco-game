@@ -792,7 +792,8 @@
       "predios": "Prédios",
       "gente": "Gente",
       "emObra": "+{n} em obra",
-      "ociosos": "{n} parados"
+      "ociosos": "{n} parados",
+      "umOcioso": "1 parado"
     }
   },
   "ajuda": {

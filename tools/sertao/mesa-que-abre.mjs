@@ -76,6 +76,7 @@ async function filmar(aba, onde, nome, seletor) {
     await fotoInteira(aba, { path: path.join(onde, `${nome}-${i}.png`) });
   }
   await aba.evaluate(() => { for (const a of window.__entradas) a.finish(); });
+  await aba.waitForFunction(() => !document.body.hasAttribute('data-mesa-saindo'));
   return { quantas, dura, respondeu };
 }
 
@@ -107,7 +108,35 @@ for (const [largura, altura] of [[1366, 768], [1920, 1080]].filter(([w]) => opca
       afirmar(f.quantas > 0 && f.dura > 0 && f.dura <= 200 && quer(f.respondeu), `${largura} ${nome}: responde no clique e entra em ${f.dura} ms ${JSON.stringify(f)}`);
       linhas[nome] = f;
     }
+    // ---- a saida: segura o clique, nada nela responde, e abrir no meio a deixa aberta
     await aba.click('#abas [data-aba="construir"]');
+    await aba.waitForFunction(() => document.getAnimations().every((a) => a.constructor.name !== 'Animation'));
+    await segurar(aba, '#recolher-mesa');
+    await aba.evaluate(() => { document.addEventListener('click', () => { for (const a of document.getAnimations()) if (a.constructor.name === 'Animation') { a.pause(); a.currentTime = 60; } }, { once: true }); });
+    await aba.mouse.up();
+    linhas.saida = await aba.evaluate(() => {
+      const m = document.getElementById('corpo-aba'); const r = m.getBoundingClientRect(); const alvo = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+      return { saindo: document.body.hasAttribute('data-mesa-saindo'), dura: Math.max(0, ...document.getAnimations().filter((a) => a.constructor.name === 'Animation').map((a) => a.effect.getComputedTiming().endTime)), quemRecebe: alvo?.id ?? '', opacidade: Number(window.getComputedStyle(m).opacity) };
+    });
+    afirmar(linhas.saida.saindo && linhas.saida.dura <= 150 && linhas.saida.quemRecebe === 'corpo-aba' && linhas.saida.opacidade < 1, `${largura}: a mesa sai em ate 150 ms e segura o clique ${JSON.stringify(linhas.saida)}`);
+    await aba.click('#abas [data-aba="construir"]');
+    await aba.waitForTimeout(260);
+    afirmar(await aba.evaluate(() => !document.body.hasAttribute('data-mesa-saindo') && !document.body.hasAttribute('data-mesa-recolhida') && document.getElementById('menu-build').checkVisibility()), `${largura}: aberta no meio da saida, a mesa fica`);
+    // ---- os icones escuros se soltam do couro da barra
+    linhas.contorno = {};
+    for (const nome of ['Carvão', 'Ferro', 'Armaduras']) {
+      const png = (await aba.locator(`#barra-rapida .item[title="${nome}"] img`).screenshot()).toString('base64');
+      linhas.contorno[nome] = await aba.evaluate(async (b64) => {
+        const i = new window.Image(); i.src = `data:image/png;base64,${b64}`; await i.decode();
+        const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const g = c.getContext('2d'); g.drawImage(i, 0, 0); const d = g.getImageData(0, 0, i.width, i.height).data;
+        const luz = (x, y) => { const k = (y * i.width + x) * 4; return 0.3 * d[k] + 0.59 * d[k + 1] + 0.11 * d[k + 2]; };
+        // de cada beira para dentro, o primeiro salto: o couro esta em volta e o contorno e o que vem depois dele
+        const saltos = [];
+        for (let y = 6; y < i.height - 6; y += 1) for (const passo of [1, -1]) { const de = passo === 1 ? 0 : i.width - 1; const couro = luz(de, y); for (let x = de; x >= 0 && x < i.width; x += passo) if (Math.abs(luz(x, y) - couro) > 12) { saltos.push(Math.max(...[0, 1, 2].map((n) => luz(Math.min(i.width - 1, Math.max(0, x + n * passo)), y))) - couro); break; } }
+        saltos.sort((a, b) => a - b); return Math.round(saltos[saltos.length >> 1] ?? 0);
+      }, png);
+    }
+    afirmar(Object.values(linhas.contorno).every((v) => v >= 40), `${largura}: contorno claro nos icones escuros ${JSON.stringify(linhas.contorno)}`);
     await aba.waitForFunction(() => document.getAnimations().every((a) => a.constructor.name !== 'Animation'));
     await aba.emulateMedia({ reducedMotion: 'reduce' });
     await segurar(aba, '#recolher-mesa'); await aba.mouse.up();
@@ -189,7 +218,10 @@ for (const [largura, altura] of [[1366, 768], [1920, 1080]].filter(([w]) => opca
     await cerco.evaluate(() => { const j = window.__sertao; const s = j.estado(); j.substituir({ ...s, partida: { fim: 'derrota', tick: s.tick } }); });
     await cerco.waitForSelector('#fim-de-partida:visible', { timeout: 5000 });
     await semEmenda('fim', cerco); await semTampa('fim', cerco);
-    linhas.emenda = {};
+    const fim = await cerco.evaluate(() => ({ aVista: ['corpo-aba', 'abas', 'faixa-alertas'].filter((id) => document.getElementById(id)?.checkVisibility()), sombra: window.getComputedStyle(document.getElementById('fim-de-partida')).boxShadow !== 'none',
+      botoes: [...document.querySelectorAll('#fim-de-partida button')].filter((b) => b.checkVisibility()).map((b) => { const r = b.getBoundingClientRect(); return b.contains(document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2)); }) }));
+    afirmar(fim.aVista.length === 0 && fim.sombra && fim.botoes.length > 0 && fim.botoes.every(Boolean), `${largura}: no fim, a mesa sai, o campo escurece e os botoes respondem ${JSON.stringify(fim)}`);
+    linhas.fim = fim; linhas.emenda = {};
     for (const q of ['#fim-de-partida', '#fim-de-partida .botoes-do-fim button:not([hidden])']) {
       const v = await emendaNaFoto(cerco, `${q} >> nth=0`); linhas.emenda[q] = v;
       afirmar(v <= 4, `${largura}: a coluna do corte em ${q} difere ${v} em 255 das vizinhas`);

@@ -3974,3 +3974,10 @@ Verificado em 1366×768 e 1920×1080, por `telas.mjs --partes tropa` (ensaio em 
 - o centro e os quatro cantos do botão respondem a ele, e o clique de 150 ms com o jogo andando abre a folha;
 - **segundo defeito, visto só na foto:** o botão era uma moldura vazia. A moldura de nove cortes pinta por cima do fundo do botão, e o desenho da folha ficava embaixo. O jornal agora é desenhado por cima dela.
 - **Falta:** a foto no perfil leve sai na próxima rodada completa.
+## 2026-12-29 — K-TELA-ACABAMENTO-DA-MESA (a mesa sai à vista, o singular certo e o fim em primeiro plano)
+
+**Verificado** (`mesa-que-abre.mjs` com código 0 em 1920×1080 e 1366×768, perfil alto; fotos e quadros abertos; teste próprio do texto):
+- ao recolher, a mesa desce e some em 130 ms. Nesse tempo ela segura o clique, para ele não virar ordem no campo, e nada dentro dela responde. Abrir de novo no meio da saída a deixa aberta. Com movimento reduzido, some na hora;
+- a estatística diz "1 parado" e "2 parados";
+- todos os ícones da barra de recursos ganharam contorno claro. Em carvão, ferro e armaduras a beira se separa do couro por 137 a 144 pontos de 255 (o aceite pede 40);
+- no fim da fase, a mesa, as abas, o tempo e os avisos saem, o campo escurece e os botões do quadro respondem. No jogo livre o quadro não tem botões; ali as abas ficam, senão a pessoa não teria como sair.

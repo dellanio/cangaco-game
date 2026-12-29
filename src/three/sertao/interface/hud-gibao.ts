@@ -115,6 +115,13 @@ function entrar(peca: Element | null, sobe: number): void {
   peca.animate({ translate: [`0 ${String(sobe)}px`, '0 0'], opacity: [0.35, 1] }, { duration: ENTRA, easing: 'cubic-bezier(0.2, 0.8, 0.3, 1)' });
 }
 
+/** Quanto dura a saida, em ms: mais curta que a entrada, quem fecha ja quer o campo. */
+const SAI = 130;
+function sair(peca: Element, desce: number): Animation | null {
+  if (typeof peca.animate !== 'function' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return null;
+  return peca.animate({ translate: ['0 0', `0 ${String(desce)}px`], opacity: [1, 0] }, { duration: SAI, easing: 'cubic-bezier(0.5, 0, 0.9, 0.5)' });
+}
+
 /** A mesa se recolhe pelo botao; escolher aba, casa ou tropa a abre de novo. Devolve quem a abre e a recolhe. */
 function montarMesa(aoMudar: () => void): (aberta: boolean) => void {
   const corpo = document.getElementById('corpo-aba');
@@ -123,10 +130,22 @@ function montarMesa(aoMudar: () => void): (aberta: boolean) => void {
   const botao = criar('button', 'recolher');
   botao.type = 'button';
   botao.id = 'recolher-mesa';
+  let saida: Animation | null = null;
+  const pararDeSair = (): void => { saida = null; document.body.removeAttribute('data-mesa-saindo'); };
   const mostrar = (aberta: boolean): void => {
     const mudou = document.body.hasAttribute('data-mesa-recolhida') === aberta;
     document.body.toggleAttribute('data-mesa-recolhida', !aberta);
-    if (mudou) entrar(corpo, aberta ? 34 : 14);
+    if (mudou) {
+      const vinha = saida; pararDeSair(); vinha?.cancel();
+      const vai = aberta ? null : sair(corpo, 34);
+      if (vai === null) entrar(corpo, aberta ? 34 : 14);
+      else {
+        // recolhida para a regra desde o clique; o desenho dela ainda desce, e so depois o botao pequeno entra
+        saida = vai;
+        document.body.setAttribute('data-mesa-saindo', '');
+        vai.onfinish = () => { if (saida !== vai) return; pararDeSair(); entrar(corpo, 14); aoMudar(); };
+      }
+    }
     botao.title = aberta ? textos.recolher : textos.abrir;
     botao.setAttribute('aria-label', botao.title);
     botao.setAttribute('aria-expanded', String(aberta));

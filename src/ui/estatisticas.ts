@@ -75,6 +75,12 @@ function montarLista(raiz: HTMLElement, chave: 'predios' | 'gente', titulo: stri
   };
 }
 
+/** "1 parado", "2 parados"; ninguem parado, nada. */
+export function textoDosOciosos(quantos: number | null): string {
+  if (quantos === null || quantos <= 0) return '';
+  return quantos === 1 ? textos.umOcioso : textos.ociosos.replace('{n}', String(quantos));
+}
+
 /** Monta as duas listas uma vez em `#estatisticas`, depois do `#hud`. */
 export function montarEstatisticas(): Estatisticas {
   const raiz = document.getElementById('estatisticas');
@@ -94,7 +100,7 @@ export function montarEstatisticas(): Estatisticas {
       gente(est.gente.map((l) => ({
         tipo: l.tipo,
         numero: String(l.total),
-        detalhe: l.ociosos !== null && l.ociosos > 0 ? textos.ociosos.replace('{n}', String(l.ociosos)) : '',
+        detalhe: textoDosOciosos(l.ociosos),
         ociosos: l.ociosos,
       })));
     },
