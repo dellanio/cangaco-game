@@ -109,6 +109,24 @@ varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4
     float murcha = (vPlanta - 1.0) * (1.0 - uVerde);
     cor = mix(cor, dot(cor, vec3(0.3, 0.55, 0.15)) * vec3(1.75, 1.25, 0.62), murcha * 0.85);
   }
+  // a taipa mostra de que e feita: barro claro e gretado, reboco caido e, no buraco dele, a trama de varas em pe e deitadas
+  if (cam == 6.0) {
+    vec2 q = vUvDaCamada * 1.7; float fino = 1.0 - smoothstep(0.018, 0.046, max(fwidth(q.x), fwidth(q.y)));
+    vec4 m1 = texture2D(uRuido, q * 0.11 + 0.21); vec4 m2 = texture2D(uRuido, q * 0.47);
+    // barro seco e ocre claro, sem o veio nem o vermelho da madeira
+    float luz = dot(cor, vec3(0.30, 0.59, 0.11));
+    cor = mix(vec3(luz), vec3(0.36, 0.235, 0.125), 0.55) * vec3(1.50, 1.42, 1.28) * (0.88 + 0.24 * m1.g);
+    float caiu = smoothstep(0.530, 0.560, m1.r * 0.45 + m2.g * 0.55);
+    float ax = (fract(q.x / 0.19 + (m2.b - 0.5) * 0.10) - 0.5) * 0.19;
+    float ay = (fract(q.y / 0.19 + (m2.r - 0.5) * 0.10) - 0.5) * 0.19;
+    float emPe = 1.0 - smoothstep(0.022, 0.032, abs(ax));
+    float deitada = 1.0 - smoothstep(0.022, 0.032, abs(ay));
+    vec3 miolo = mix(vec3(0.050, 0.030, 0.018), vec3(0.205, 0.130, 0.072) * (1.0 + 12.0 * ax), emPe);
+    miolo = mix(miolo, vec3(0.300, 0.200, 0.115) * (1.0 + 14.0 * ay), deitada);
+    float greta = (1.0 - smoothstep(0.004, 0.022, abs(m2.a - 0.5))) * (1.0 - caiu) * fino;
+    cor *= 1.0 - 0.42 * greta;
+    cor = mix(cor, mix(cor * 0.60, miolo, fino), caiu) * (1.0 - 1.2 * caiu * (1.0 - caiu) * fino);
+  }
   aspero = rel.b; metal = cam == 15.0 ? 0.55 : 0.0; oclusao = vTom.a;
   normal = inclinar(normal, vUvDaCamada, rel, 0.85);
   // poeira que sobe do terreiro e mancha a barra; fuligem com o dano

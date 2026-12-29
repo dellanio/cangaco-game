@@ -3868,3 +3868,12 @@ Verificado:
 - `sertao.html` só. Duas peças novas do Blender (110 e 70 triângulos de perto). Sem crédito.
 - 7 casos que falhavam antes passam; `tests/sertao` inteira passa. Fotos abertas: forte a 44 px por célula, cidade a 60 e a 100.
 - Correção depois da foto: a sombra de contato inteira fazia o alicerce parecer uma vala; a peça com menos de 0,2 de altura leva um terço dela.
+
+### K-ARTE-LUZ-E-TAIPA (a sombra diz a altura no sol, some na chuva, e a parede de taipa mostra as varas) (2026-12-29)
+Verificado:
+- Luz única, sem lado leste-oeste. No sol aberto a sombra mede 0,58 da altura; na pancada fica com 18% da força e volta inteira depois. Dois casos de teste, que falhavam antes.
+- Água sul do telhado contra a norte, medida na foto do build, no sol, em três casas de João Pessoa a 60 px por célula: 23%, 26% e 29% mais clara na tela. Na chuva, 29% a 38%.
+- Parede de taipa a 60 e a 100 px por célula: barro ocre gretado, reboco caído e, no buraco, a trama de varas em pé e deitadas. A casa de tábua não muda.
+- Primeira versão reprovada na foto: a cor continuava de madeira e só as varas deitadas apareciam, o que lia como tábua. A segunda clareou o barro e deu o mesmo peso às duas direções.
+- A chaminé das casas de João Pessoa passou de taipa para reboco: pequena demais para a trama, virava sujeira.
+- `sertao.html` só, sem crédito.

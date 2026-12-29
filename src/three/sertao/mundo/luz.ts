@@ -4,8 +4,10 @@ import type { Scene } from 'three';
 import type { Vista } from '../visao/camera';
 import { retanguloVisto } from '../visao/camera';
 
-/** Altura do sol sobre o horizonte, em graus. */
-export const ALTURA_DO_SOL = 66;
+/** Altura do sol sobre o horizonte, em graus: a sombra no chao tem 0,58 da altura de quem a faz. */
+export const ALTURA_DO_SOL = 60;
+/** Quanto da sombra a pancada de chuva apaga: a luz coada vem de todo lado. */
+const SOMBRA_COADA = 0.82;
 const LONGE = 60;
 const SOL = 3.3;
 const CEU = 1.45;
@@ -59,6 +61,7 @@ export function criarLuz(cena: Scene): Luz {
       sol.target.updateMatrixWorld();
     },
     clima(chuva) {
+      sol.shadow.intensity = 1 - SOMBRA_COADA * chuva;
       sol.intensity = SOL * (1 - 0.38 * chuva); ceu.intensity = CEU * (1 + 0.10 * chuva);
       sol.color.lerpColors(SOL_ABERTO, SOL_COADO, chuva); ceu.groundColor.lerpColors(CHAO_ABERTO, CHAO_COADO, chuva);
     },

@@ -212,7 +212,7 @@ def porta_e_janela(m):
         # o quintal: muro baixo de tijolo cru e a bacia de lavar
         m.caixa(x0, x1, 1.34, 1.44, FUNDO, 0.34, 'taipa', tom=(0.95,) * 3, sem=('x-', 'x+'))
         if m.nivel == 0: pote(m, 0.7, 1.12, 0.0, 0.09, 0.2)
-        chamine(m, -0.95, 0.42, 1.10, 1.62, a=0.11, mat='taipa', tom=(0.9,) * 3, boca=m.nivel < 2)
+        chamine(m, -0.95, 0.42, 1.10, 1.62, a=0.11, mat='cal', tom=(0.74, 0.60, 0.46), boca=m.nivel < 2)
     m.ancora('fumaca', -0.95, 0.42, 1.74)
 
 
@@ -240,7 +240,7 @@ def platibanda(m):
         telhado_uma_agua(m, x0, x1, -y1, -(y0 + 0.10), 0.96, 1.34, 'telha', beiral=0.12, oitao=0.02, tom=1.0)
     with m.fase('objeto'):
         m.caixa(x0, x1, 1.34, 1.44, FUNDO, 0.34, 'taipa', tom=(0.95,) * 3, sem=('x-', 'x+'))
-        chamine(m, 1.02, 0.55, 0.98, 1.60, a=0.11, mat='taipa', tom=(0.9,) * 3, boca=m.nivel < 2)
+        chamine(m, 1.02, 0.55, 0.98, 1.60, a=0.11, mat='cal', tom=(0.74, 0.60, 0.46), boca=m.nivel < 2)
     m.ancora('fumaca', 1.02, 0.55, 1.72)
 
 
