@@ -1,0 +1,41 @@
+// K-TELA-HUD-GIBAO — as contas da HUD: o que ela cobre, a camera que tira a beira do mapa de baixo dela, e a tropa por tipo.
+import { describe, expect, it, vi } from 'vitest';
+import type { GameState } from '../../src/sim/state';
+import { hpMaximoDoTipo } from '../../src/sim/vida';
+import { cobertoPelaHud, corDaVida, tropaPorTipo } from '../../src/three/sertao/interface/hud-gibao';
+import { dentroDoMapa, INCLINACAO_INICIAL, NADA_COBERTO, projetar } from '../../src/three/sertao/visao/camera';
+import { gameData } from '../../src/sim/data';
+
+vi.mock('../../src/three/sertao/interface/icones', () => ({ iconeDaMercadoria: () => null }));
+
+const r = (left: number, top: number, right: number, bottom: number) => ({ left, top, right, bottom });
+const mapa = { largura: 128, altura: 128 };
+
+describe('K-TELA-HUD-GIBAO', () => {
+  it('cada beira conta a ilha que mais entra na janela, e sem ilha nada e coberto', () => {
+    const c = cobertoPelaHud({ largura: 1920, altura: 1080 }, { cima: [r(500, 0, 1400, 72)], esquerda: [r(12, 10, 312, 92), r(14, 700, 210, 764)], baixo: [r(10, 770, 310, 1070), r(520, 840, 1580, 1070)], direita: [r(1788, 690, 1910, 1070)] });
+    expect(c).toEqual({ cima: 72, esquerda: 312, baixo: 310, direita: 132 });
+    expect(cobertoPelaHud({ largura: 800, altura: 600 }, { cima: [], esquerda: [], baixo: [], direita: [] })).toEqual(NADA_COBERTO);
+  });
+  it('com a mesa aberta, a camera tira os quatro cantos do mapa de baixo da HUD, em todo zoom e nas duas janelas', () => {
+    const coberto = { cima: 72, esquerda: 312, baixo: 310, direita: 132 };
+    for (const [largura, altura] of [[1366, 768], [1920, 1080]] as const) for (const pxPorCelula of [22, 44, 90]) for (const [x, z] of [[-99, -99], [999, -99], [-99, 999], [999, 999]] as const) {
+      const v = dentroDoMapa({ x, z, pxPorCelula, inclinacao: INCLINACAO_INICIAL, largura, altura }, mapa, coberto);
+      const p = projetar(v, x < 0 ? 0.5 : 127.5, 0, z < 0 ? 0.5 : 127.5);
+      const onde = `${String(largura)} ${String(pxPorCelula)} ${String(x)},${String(z)}`;
+      expect(p.x, onde).toBeGreaterThan(coberto.esquerda); expect(p.x, onde).toBeLessThan(largura - coberto.direita);
+      expect(p.y, onde).toBeGreaterThan(coberto.cima); expect(p.y, onde).toBeLessThan(altura - coberto.baixo);
+    }
+  });
+  it('sem nada coberto, a camera e a de antes', () => {
+    const v = { x: 3, z: 120, pxPorCelula: 44, inclinacao: INCLINACAO_INICIAL, largura: 1500, altura: 900 };
+    expect(dentroDoMapa(v, mapa, NADA_COBERTO)).toEqual(dentroDoMapa(v, mapa));
+  });
+  it('a tropa vem por tipo, com quantos e a vida media; quem morreu nao conta', () => {
+    const maximo = hpMaximoDoTipo('militia', gameData) ?? 0;
+    const porId = { a: { tipo: 'militia', hp: maximo }, b: { tipo: 'militia', hp: maximo / 2 }, c: { tipo: 'bowman' } };
+    const lista = tropaPorTipo({ unidades: { porId } } as unknown as GameState, ['a', 'c', 'b', 'morto'], gameData);
+    expect(lista).toEqual([{ tipo: 'militia', homens: 2, vida: 0.75 }, { tipo: 'bowman', homens: 1, vida: 1 }]);
+    expect([1, 0.51, 0.5, 0.26, 0.25, 0].map(corDaVida)).toEqual(['verde', 'verde', 'ambar', 'ambar', 'vermelho', 'vermelho']);
+  });
+});

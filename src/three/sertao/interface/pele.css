@@ -30,46 +30,9 @@ body :is(button[aria-pressed="true"], [aria-selected="true"], .ativa):focus-visi
 /* no quartel e no armazem, o nome comprido ("Capitao do Bando") quebra em vez de acabar em reticencias */
 body #painel-predio .grade-de-botoes button .nome, body #painel-predio .grade-de-aceite button.aceite .nome { white-space: normal; overflow: visible; line-height: 1.1; text-align: left; }
 
-/* K-ARTE-SILHUETA-POR-ARMA: o retrato da tropa inteiro, com o chapeu e a arma; a folha antiga o ampliava para o sprite pequeno do 2D e cortava os dois */
-html body.premium #barra-da-tropa .retrato { background-size: 100% auto; background-position: 50% 100%; background-color: #cdb58a; image-rendering: auto; }
-html body.premium #barra-da-tropa .retrato.mais { background-color: #2a1d12; }
-
-/* K-TELA-ORDENS-DA-TROPA-UMA-VEZ: as ordens moram na barra de baixo; o painel fica com a composicao e a condicao. Os botoes continuam no DOM:
-   sao eles que mandam a ordem quando a barra ou a tecla os aperta. */
-html body.premium #painel-grupo > button, html body.premium #painel-grupo > [data-grupo="colunas"] { display: none; }
-
-/* K-TELA-AVISO-QUE-SE-LE: embaixo do nome da tropa, o que e o chao riscado. A coluna guarda o lugar da linha: ela entra e sai sem mexer nos retratos. */
-html body.premium #barra-da-tropa:not([hidden]) { grid-template-columns: minmax(158px, auto) 1fr auto; }
-html body.premium #barra-da-tropa > * { grid-row: 1; }
-html body.premium #barra-da-tropa > h2 { grid-column: 1; }
-html body.premium #barra-da-tropa > h2 { align-self: start; margin-top: 6px; }
-html body.premium #barra-da-tropa .legenda-do-alcance {
-  grid-column: 1; align-self: end; margin: 0 0 4px; display: flex; align-items: center; gap: 8px; white-space: nowrap;
-  color: #ecd9b0; font: 13px/1.1 var(--fonte-corpo);
-}
-html body.premium #barra-da-tropa .legenda-do-alcance[hidden] { display: none; }
-html body.premium #barra-da-tropa .legenda-do-alcance i {
-  flex: none; width: 34px; height: 18px; box-sizing: border-box; border: 2px solid #ffce81; border-radius: 3px;
-  background: repeating-linear-gradient(135deg, rgba(255, 206, 129, 0.62) 0 3px, rgba(255, 206, 129, 0.16) 3px 8px), #7d7a45;
-}
-
-/* K-TELA-DICA-FORA-DA-LUTA: a vida dos retratos nas mesmas cores do chao, e o nome dela embaixo do nome da tropa */
-html body.premium #barra-da-tropa .retrato .vida { height: 6px; box-shadow: 0 0 0 1px #1a100a; }
-html body.premium #barra-da-tropa .retrato .vida::after, html body.premium #barra-da-tropa .legenda-da-vida i { background: #7cc24d; }
-html body.premium #barra-da-tropa .retrato .vida[data-vida="meia"]::after, html body.premium #barra-da-tropa .legenda-da-vida i[data-vida="meia"] { background: #ffb52e; }
-html body.premium #barra-da-tropa .retrato .vida[data-vida="pouca"]::after, html body.premium #barra-da-tropa .legenda-da-vida i[data-vida="pouca"] { background: #f73f2c; }
-html body.premium #barra-da-tropa .legenda-da-vida {
-  grid-column: 1; align-self: center; margin: 0; display: flex; align-items: center; gap: 2px; white-space: nowrap; color: #ecd9b0; font: 13px/1.1 var(--fonte-corpo);
-}
-html body.premium #barra-da-tropa .legenda-da-vida i { flex: none; width: 10px; height: 6px; box-shadow: 0 0 0 1px #1a100a; }
-html body.premium #barra-da-tropa .legenda-da-vida i:last-of-type { margin-right: 6px; }
-
 /* com tropa na mao, a dica vira uma etiqueta no canto; o clique nela abre a caixa */
 body #dica button.titulo { margin: 0; padding: 0; border: 0; background: none; font: 11px/1.35 var(--fonte-corpo); cursor: pointer; }
 body #dica button.titulo:disabled { cursor: default; opacity: 1; }
 body #dica.recolhida { width: auto; padding: 0; box-shadow: 2px 2px 0 var(--terracota); }
 body #dica.recolhida > :not(.titulo) { display: none; }
 body #dica.recolhida button.titulo { padding: 5px 12px; }
-
-/* na janela alta sobra lugar embaixo das abas: o mapa pequeno enche a moldura */
-@media (min-height: 900px) { body #minimapa { height: 172px; } }

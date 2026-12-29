@@ -221,7 +221,7 @@ for (const [largura, altura] of JANELAS) {
         if (e === null || e.tagName === 'CANVAS' || e.closest('#jogo') !== null) continue;
         let dono = e; while (dono.parentElement !== null && dono.parentElement !== document.body) dono = dono.parentElement;
         const c = window.getComputedStyle(e);
-        const seVe = dono.checkVisibility({ opacityProperty: true, visibilityProperty: true }) && (e.textContent.trim() !== '' || c.backgroundImage !== 'none' || c.backgroundColor !== 'rgba(0, 0, 0, 0)' || c.borderTopWidth !== '0px' || e.tagName === 'IMG');
+        const seVe = dono.checkVisibility({ opacityProperty: true, visibilityProperty: true }) && (e.textContent.trim() !== '' || c.backgroundImage !== 'none' || c.backgroundColor !== 'rgba(0, 0, 0, 0)' || c.borderTopWidth !== '0px' || c.borderImageSource !== 'none' || window.getComputedStyle(e, '::before').backgroundImage !== 'none' || e.tagName === 'IMG');
         if (!seVe) maus.add(`${dono.id || dono.tagName} > ${e.tagName}.${e.className}`);
       }
       return [...maus];
@@ -249,6 +249,27 @@ for (const [largura, altura] of JANELAS) {
     const devolta = await ir(casa);
     const perto = (a, b, folga) => Math.abs(a.gx - b.gx) <= folga && Math.abs(a.gy - b.gy) <= folga;
     afirmar(perto(longe, { gx: 90, gy: 90 }, 3) && perto(devolta, casa, 3), `${largura}: minimapa de ${JSON.stringify(casa)} a ${JSON.stringify(longe)} e de volta a ${JSON.stringify(devolta)}`);
+    // K-TELA-HUD-GIBAO: os quatro cantos do mapa valem, mesmo debaixo do aro redondo
+    for (const [gx, gy] of [[2, 2], [125, 2], [2, 125], [125, 125]]) {
+      const c = await ir({ gx, gy });
+      afirmar(Math.abs(c.gx - gx) < 45 && Math.abs(c.gy - gy) < 45, `${largura}: o canto ${gx},${gy} do minimapa leva a camera a ${JSON.stringify(c)}`);
+    }
+    await ir(casa);
+
+    // ------------------------------------------------------------ o tempo e a mesa da HUD
+    const tempo = () => aba.evaluate(() => ({ pausado: window.__sertao.laco.pausado, velocidade: window.__sertao.laco.velocidade, vivos: [...document.querySelectorAll('#tempo [aria-pressed="true"]')].map((b) => b.dataset.tempo) }));
+    for (const [botao, quer] of [['3', { pausado: true, velocidade: 3, vivos: ['pausa', '3'] }], ['pausa', { pausado: false, velocidade: 3, vivos: ['3'] }], ['1', { pausado: false, velocidade: 1, vivos: ['1'] }], ['pausa', { pausado: true, velocidade: 1, vivos: ['pausa', '1'] }]]) {
+      await aba.click(`#tempo [data-tempo="${botao}"]`); await aba.waitForTimeout(300);
+      const deu = await tempo();
+      afirmar(JSON.stringify(deu) === JSON.stringify(quer), `${largura}: o botao ${botao} do tempo deixa ${JSON.stringify(deu)}`);
+    }
+    const mesa = () => aba.locator('#menu-build').isVisible();
+    await aba.click('#recolher-mesa');
+    const some = !await mesa();
+    await aba.click('#abas [data-aba="construir"]');
+    const volta = await mesa();
+    await aba.click('#recolher-mesa'); await aba.click('#recolher-mesa');
+    afirmar(some && volta && await mesa(), `${largura}: a mesa se recolhe, e volta pela aba e pelo botao`);
     await aba.close();
 
     }
@@ -260,36 +281,36 @@ for (const [largura, altura] of JANELAS) {
     await tropa.mouse.click(soldado.x, soldado.y);
     afirmar(await tropa.waitForSelector('#painel-grupo:visible', { timeout: 4000 }).then(() => true, () => false), `${largura}: o clique no soldado abre o painel da tropa`);
     await tela(tropa, 'tropa');
-    // K-TELA-ORDENS-DA-TROPA-UMA-VEZ: cada ordem num lugar so, na barra de baixo, e o painel com a composicao e a condicao
+    // K-TELA-ORDENS-DA-TROPA-UMA-VEZ: cada ordem num lugar so, na mesa, com a tropa por tipo e a condicao
     const ordens = await tropa.evaluate(() => {
       const aVista = (e) => e.checkVisibility({ visibilityProperty: true });
       const onde = {};
       for (const acao of ['alimentar', 'menos-colunas', 'mais-colunas', 'parar', 'dividir', 'juntar', 'investida', 'converter']) {
-        const [painel, barra] = [document.querySelector(`#painel-grupo [data-acao="${acao}"]`), document.querySelector(`#barra-da-tropa [data-espelha="${acao}"]`)];
-        onde[acao] = { cabe: painel !== null && !painel.hidden, painel: painel !== null && aVista(painel), barra: barra !== null && aVista(barra) };
+        const botoes = [...document.querySelectorAll(`[data-acao="${acao}"], [data-espelha="${acao}"]`)];
+        onde[acao] = { cabe: document.querySelector(`#painel-grupo [data-acao="${acao}"]`)?.hidden === false, vistos: botoes.filter(aVista).length };
       }
-      return { onde, composicao: aVista(document.querySelector('#painel-grupo [data-grupo="tipos"] li')), condicao: aVista(document.querySelector('#painel-grupo [data-grupo="condicao"]')) };
+      return { onde, composicao: aVista(document.querySelector('#painel-grupo .tropa-por-tipo li')), condicao: aVista(document.querySelector('#painel-grupo [data-grupo="condicao"]')) };
     });
-    const repetidas = Object.entries(ordens.onde).filter(([, o]) => o.painel || o.barra !== o.cabe).map(([acao]) => acao);
-    afirmar(repetidas.length === 0 && ordens.composicao && ordens.condicao, `${largura}: cada ordem da tropa aparece uma vez, na barra de baixo (fora do lugar: ${repetidas.join(', ') || 'nenhuma'}), e o painel tem a composicao e a condicao`);
+    const repetidas = Object.entries(ordens.onde).filter(([, o]) => o.vistos !== (o.cabe ? 1 : 0)).map(([acao]) => acao);
+    afirmar(repetidas.length === 0 && ordens.composicao && ordens.condicao, `${largura}: cada ordem da tropa aparece uma vez, na mesa (fora do lugar: ${repetidas.join(', ') || 'nenhuma'}), com a tropa por tipo e a condicao`);
     const mandou = await tropa.evaluate(() => { const g = () => (JSON.parse(window.__cangaco.gravacao()).entradas ?? []).flatMap((e) => e.comandos).filter((c) => c.type === 'FeedUnits').length; return g(); });
-    const alimentar = await tropa.locator('#barra-da-tropa [data-espelha="alimentar"]').boundingBox();
+    const alimentar = await tropa.locator('#painel-grupo [data-acao="alimentar"]').boundingBox();
     await tropa.mouse.move(alimentar.x + alimentar.width / 2, alimentar.y + alimentar.height / 2); await tropa.mouse.down(); await tropa.waitForTimeout(150); await tropa.mouse.up();
     await tropa.evaluate(() => { window.__sertao.laco.avancar(1); });
     const depois = await tropa.evaluate(() => (JSON.parse(window.__cangaco.gravacao()).entradas ?? []).flatMap((e) => e.comandos).filter((c) => c.type === 'FeedUnits').length);
-    afirmar(depois === mandou + 1, `${largura}: Alimentar, na barra, manda uma ordem so (${mandou} antes, ${depois} depois)`);
+    afirmar(depois === mandou + 1, `${largura}: Alimentar, na mesa, manda uma ordem so (${mandou} antes, ${depois} depois)`);
     // K-TELA-AVISO-QUE-SE-LE: com atirador na mao, a barra diz o que e o chao riscado; com a tropa de faca, nada
     const legenda = () => tropa.evaluate(async () => {
       for (let i = 0; i < 3; i += 1) await new Promise((r) => { window.requestAnimationFrame(r); });
-      const barra = document.querySelector('#barra-da-tropa'); const linha = barra.querySelector('.legenda-do-alcance'); const r = (e) => e.getBoundingClientRect();
+      const barra = document.querySelector('#corpo-aba'); const linha = barra.querySelector('.legenda-do-alcance'); const r = (e) => e.getBoundingClientRect();
       const visivel = linha?.checkVisibility({ visibilityProperty: true }) === true;
-      const partes = [...barra.querySelectorAll('h2, .retrato, .comandos button')].filter((e) => e.checkVisibility());
+      const partes = [...barra.querySelectorAll('#painel-grupo :is(h2, .tropa-por-tipo li, button, .legenda-da-vida)')].filter((e) => e.checkVisibility());
       const cobre = (a, b) => a.left < b.right - 0.5 && b.left < a.right - 0.5 && a.top < b.bottom - 0.5 && b.top < a.bottom - 0.5;
       const amostra = linha?.querySelector('i');
       return {
         visivel, texto: linha?.textContent ?? '', celulas: window.__sertao.palco.mundo.sinais.alcance.celulas, riscada: amostra !== null && amostra !== undefined && window.getComputedStyle(amostra).backgroundImage.includes('gradient'),
         cobertas: visivel ? partes.filter((e) => cobre(r(linha), r(e))).length : 0,
-        cortada: visivel && (linha.scrollWidth > linha.clientWidth + 1 || r(linha).bottom > window.innerHeight || r(linha).top < r(barra).top || r(linha).left < r(barra).left), retratos: barra.querySelectorAll('.retrato').length,
+        cortada: visivel && (linha.scrollWidth > linha.clientWidth + 1 || r(linha).bottom > window.innerHeight || r(linha).top < r(barra).top || r(linha).left < r(barra).left), retratos: barra.querySelectorAll('.tropa-por-tipo li').length,
       };
     });
     const semAtirador = await legenda();
@@ -303,24 +324,24 @@ for (const [largura, altura] of JANELAS) {
     afirmar(!comAtirador.cortada && comAtirador.cobertas === 0 && comAtirador.retratos > 0, `${largura}: a legenda nao corta nem cobre nome, retrato ou botao`);
     // K-TELA-DICA-FORA-DA-LUTA: a vida tem nome e cor; a dica vira etiqueta com tropa na mao, abre no clique e volta sozinha; o minimapa enche a moldura
     const vida = await tropa.evaluate(() => {
-      const barra = document.querySelector('#barra-da-tropa'); const r = (e) => e.getBoundingClientRect(); const linha = barra.querySelector('.legenda-da-vida');
-      const outros = [...barra.querySelectorAll('h2, .retrato, .comandos button, .legenda-do-alcance')].filter((e) => e.checkVisibility());
+      const barra = document.querySelector('#corpo-aba'); const r = (e) => e.getBoundingClientRect(); const linha = barra.querySelector('.legenda-da-vida');
+      const outros = [...barra.querySelectorAll('#painel-grupo :is(h2, .tropa-por-tipo li, button, .legenda-do-alcance)')].filter((e) => e.checkVisibility());
       const cobre = (a, b) => a.left < b.right - 0.5 && b.left < a.right - 0.5 && a.top < b.bottom - 0.5 && b.top < a.bottom - 0.5;
-      const cor = (faixa) => { const i = barra.querySelector('.retrato .vida'); const era = i.dataset.vida; i.dataset.vida = faixa; const c = window.getComputedStyle(i, '::after').backgroundColor; i.dataset.vida = era; return c; };
-      return { texto: linha?.textContent, cobertas: outros.filter((e) => cobre(r(linha), r(e))).length, dentro: r(linha).top >= r(barra).top && r(linha).bottom <= r(barra).bottom, cores: ['boa', 'meia', 'pouca'].map(cor), amostras: [...linha.querySelectorAll('i')].map((i) => window.getComputedStyle(i).backgroundColor) };
+      const cor = (faixa) => { const i = barra.querySelector('.tropa-por-tipo .medida i'); const era = i.className; i.className = faixa; const c = window.getComputedStyle(i).borderImageSource; i.className = era; return c; };
+      return { texto: linha?.textContent, cobertas: outros.filter((e) => cobre(r(linha), r(e))).length, dentro: r(linha).top >= r(barra).top && r(linha).bottom <= r(barra).bottom, cores: ['verde', 'ambar', 'vermelho'].map(cor), amostras: [...linha.querySelectorAll('i')].map((i) => window.getComputedStyle(i).borderImageSource) };
     });
     afirmar(vida.texto === 'Vida' && vida.cobertas === 0 && vida.dentro && new Set(vida.cores).size === 3 && JSON.stringify(vida.cores) === JSON.stringify(vida.amostras), `${largura}: a barra da tropa diz o que e a vida, em tres cores, sem cobrir nada ${JSON.stringify(vida)}`);
     const comDica = await jogo.abrir('?recorte&pausado');
     const caixa = () => comDica.evaluate(async () => {
       for (let i = 0; i < 2; i += 1) await new Promise((r) => { window.requestAnimationFrame(r); });
-      const d = document.querySelector('#dica'); const barra = document.querySelector('#barra-da-tropa'); const r = d.getBoundingClientRect();
+      const d = document.querySelector('#dica'); const barra = document.querySelector('#corpo-aba'); const r = d.getBoundingClientRect();
       const m = window.__sertao.palco.desenhista.domElement.getBoundingClientRect();
       return { visivel: d.checkVisibility(), dica: d.dataset.dica ?? null, recolhida: d.classList.contains('recolhida'), altura: Math.round(r.height), parte: Math.round((1000 * r.width * r.height) / (m.width * m.height)) / 10, naBarra: barra.checkVisibility() && r.bottom > barra.getBoundingClientRect().top };
     });
     await comDica.evaluate(() => { window.__sertao.laco.avancar(1); });
     const solta = await caixa();
     const homem = await comDica.evaluate(() => { const { palco, estado } = window.__sertao; const s = estado(); const u = s.unidades.ordem.map((id) => s.unidades.porId[id]).find((v) => v.tipo === 'militia' && v.lado === 0); palco.definirZoom(60); palco.centrarEm(u); return new Promise((r) => { window.requestAnimationFrame(() => { const t = palco.telaDaCelula(u); const c = palco.desenhista.domElement.getBoundingClientRect(); r({ x: c.left + t.x, y: c.top + t.y }); }); }); });
-    await comDica.mouse.click(homem.x, homem.y); await comDica.waitForSelector('#barra-da-tropa:visible', { timeout: 4000 }).catch(() => {});
+    await comDica.mouse.click(homem.x, homem.y); await comDica.waitForSelector('#painel-grupo:visible', { timeout: 4000 }).catch(() => {});
     const naLuta = await caixa();
     await tela(comDica, 'tropa-com-dica');
     await apertar(comDica, '#dica .titulo');

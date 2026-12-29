@@ -64,18 +64,23 @@ export function chaoSob(v: Vista, tela: PontoDaTela, altura: AlturaDoChao = CHAO
   return noPlano(v, tela, (alto + baixo) / 2);
 }
 
-function prender(valor: number, metade: number, tamanho: number): number {
-  const min = metade - FOLGA;
-  const max = tamanho - metade + FOLGA;
+/** Quanto da janela a interface cobre em cada beira, em pixels: a camera passa da borda do mapa mais isto, e nenhuma celula fica presa embaixo dela. */
+export interface Coberto { readonly cima: number; readonly direita: number; readonly baixo: number; readonly esquerda: number }
+export const NADA_COBERTO: Coberto = { cima: 0, direita: 0, baixo: 0, esquerda: 0 };
+
+function prender(valor: number, metade: number, tamanho: number, antes: number, depois: number): number {
+  const min = metade - FOLGA - antes;
+  const max = tamanho - metade + FOLGA + depois;
   return min > max ? tamanho / 2 : Math.min(max, Math.max(min, valor));
 }
 
 /** A vista com o centro preso ao mapa. Mapa menor que a tela fica centrado. */
-export function dentroDoMapa(v: Vista, mapa: { readonly largura: number; readonly altura: number }): Vista {
+export function dentroDoMapa(v: Vista, mapa: { readonly largura: number; readonly altura: number }, coberto: Coberto = NADA_COBERTO): Vista {
+  const px = v.pxPorCelula;
   return {
     ...v,
-    x: prender(v.x, v.largura / 2 / v.pxPorCelula, mapa.largura),
-    z: prender(v.z, v.altura / 2 / v.pxPorCelula / seno(v), mapa.altura),
+    x: prender(v.x, v.largura / 2 / px, mapa.largura, coberto.esquerda / px, coberto.direita / px),
+    z: prender(v.z, v.altura / 2 / px / seno(v), mapa.altura, coberto.cima / px / seno(v), coberto.baixo / px / seno(v)),
   };
 }
 

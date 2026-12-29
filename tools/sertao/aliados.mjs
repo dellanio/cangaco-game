@@ -226,7 +226,7 @@ try {
     for (const [quem, id, previsto] of [['aliado', cena.aliado, 0], ['inimigo', cena.inimigo, 1]]) {
       if ((await lugar(id)) === null) { falhas.push(`vista ${nome}: ${quem} sumiu antes da conversao`); continue; }
       if (await aba.evaluate((p) => !window.__cangaco.selecaoMilitar.includes(p), cena.padre)) await clicar(aba, await naTela(cena.padre));
-      await apertar(aba, '#barra-da-tropa [data-espelha="converter"]');
+      await apertar(aba, '#painel-grupo [data-acao="converter"]');
       const antes = (await comandos(aba)).length;
       await clicar(aba, await naTela(id));
       const recusas = await andar(aba, 1);

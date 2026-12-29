@@ -47,7 +47,6 @@ import { montarAvisoDeEspera } from '../../ui/aviso-de-espera';
 import { montarAvisoDeOrdem, recusaDaPaz } from '../../ui/aviso-de-ordem';
 import { montarAvisoDoTempo } from '../../ui/aviso-tempo';
 import { montarBarra } from '../../ui/barra';
-import { montarBarraDaTropa } from '../../ui/barra-da-tropa';
 import { criarLegendaDaVida } from './interface/legenda-da-vida';
 import { criarLegendaDoAlcance } from './interface/legenda-do-alcance';
 import { montarBarraRapida } from '../../ui/barra-rapida';
@@ -83,6 +82,7 @@ import type { Acervo } from './acervo';
 import { ligarDiagnostico } from './diagnostico';
 import { bandoDoDesfecho, CENTRO_DO_DESFECHO, PARADA_DO_BANDO } from './desfecho';
 import { iconeDaMercadoria, iconeDoPredio, retratoDoPersonagem, retratosDaTropa } from './interface/icones';
+import { montarHudGibao } from './interface/hud-gibao';
 import { montarPalco } from './palco';
 import type { Palco } from './palco';
 import { guardarDesvio } from './sinais/luta';
@@ -271,7 +271,6 @@ export function iniciarPartida(o: OpcoesDaPartida): void {
   const painel = montarPainelPredio(selecao, enviar, gameData.economia.mercadorias, (tipo) => modosDoTipo(gameData.producao.receitas, tipo), iconeDaMercadoria);
   const painelGrupo = montarPainelGrupo(selecaoMilitar, enviar, soldadosDoJogador, gameData);
   document.body.classList.add('premium');
-  const barraDaTropa = montarBarraDaTropa(selecaoMilitar, soldadosDoJogador, gameData, retratosDaTropa);
   // predio e tropa nao ficam escolhidos ao mesmo tempo
   selecao.aoMudar(() => { if (selecao.predio !== null) selecaoMilitar.limpar(); });
   const alertas = montarAlertas(ladoLocal);
@@ -322,8 +321,18 @@ export function iniciarPartida(o: OpcoesDaPartida): void {
     // em rede a tela abre na vila deste lado; no solo, onde o mapa manda
     centro: o.desfecho === true ? CENTRO_DO_DESFECHO : centroDaVila(sessao.estado, gameData, ladoLocal),
   });
-  const barraDeBaixo = document.getElementById('barra-da-tropa');
-  if (barraDeBaixo !== null) { palco.registrar(criarLegendaDoAlcance(barraDeBaixo, () => palco.mundo.sinais.alcance.celulas > 0)); criarLegendaDaVida(barraDeBaixo); }
+  const hudGibao = montarHudGibao({
+    dados: gameData, selecaoMilitar, soldados: soldadosDoJogador, retratos: retratosDaTropa, cobrir: (beiras) => { palco.cobrir(beiras); },
+    relogio: {
+      pausado: () => laco.pausado, velocidade: () => laco.velocidade, velocidades: gameData.tempo.velocidadeDeJogo.opcoes,
+      alternarPausa: () => { (rede === null ? laco : rede.controleDoTempo).alternarPausa(); },
+      irPara: rede !== null ? null : (v) => {
+        for (let i = 0; i < gameData.tempo.velocidadeDeJogo.opcoes.length && laco.velocidade !== v; i += 1) if (laco.velocidade < v) laco.acelerar(); else laco.desacelerar();
+      },
+    },
+  });
+  const painelDaTropa = document.getElementById('painel-grupo');
+  if (painelDaTropa !== null) { criarLegendaDaVida(painelDaTropa); palco.registrar(criarLegendaDoAlcance(painelDaTropa, () => palco.mundo.sinais.alcance.celulas > 0)); }
   if (o.perfil !== undefined) o.perfil.ouvir((e, calmo) => { palco.usarPerfil(e, calmo); });
   o.carregamento?.atualizar(1);
 
@@ -340,7 +349,7 @@ export function iniciarPartida(o: OpcoesDaPartida): void {
     const recusa = pedidos.ouvir(s, visao);
     if (recusa !== null) palco.recusar(recusa);
     if (selecao.predio !== null && (!visao.predio(selecao.predio) || predioClicavel(s, selecao.predio, ladoLocal) === null)) selecao.selecionar(null);
-    for (const parte of [minimapa, hud, barraRapida, relogioDoSol, estatisticas, distribuicao, menu, painel, painelGrupo, barraDaTropa, alertas, contadorDePaz, avisoDeOrdem]) parte.atualizar(s);
+    for (const parte of [minimapa, hud, barraRapida, relogioDoSol, estatisticas, distribuicao, menu, painel, painelGrupo, alertas, contadorDePaz, avisoDeOrdem, hudGibao]) parte.atualizar(s);
     // destino que ninguem vai alcancar nao fica marcado
     if (recusaDaPaz(s.events.filter((e) => pedidos.minha(e, s.tick))) !== null) palco.apagarDestino();
     fimDePartida.atualizar(s);
@@ -416,6 +425,7 @@ export function iniciarPartida(o: OpcoesDaPartida): void {
     som.quadro(agoraMs, sessao.estado, vistaEmTiles());
     player?.atualizar();
     avisoDoTempo.atualizar(laco.pausado, laco.velocidade);
+    hudGibao.tempo();
     falas.tique(agoraMs, laco.pausado);
     requestAnimationFrame(quadro);
   }

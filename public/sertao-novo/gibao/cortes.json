@@ -1,0 +1,300 @@
+{
+ "janela": {
+  "largura": 480,
+  "altura": 340,
+  "corte": [
+   58,
+   108,
+   58,
+   108
+  ]
+ },
+ "caixa": {
+  "largura": 240,
+  "altura": 120,
+  "corte": [
+   24,
+   24,
+   24,
+   24
+  ]
+ },
+ "mesa": {
+  "largura": 320,
+  "altura": 180,
+  "corte": [
+   42,
+   42,
+   42,
+   42
+  ]
+ },
+ "faixa": {
+  "largura": 240,
+  "altura": 60,
+  "corte": [
+   18,
+   26,
+   18,
+   26
+  ]
+ },
+ "titulo": {
+  "largura": 300,
+  "altura": 84,
+  "corte": [
+   26,
+   60,
+   26,
+   60
+  ]
+ },
+ "recursos": {
+  "largura": 620,
+  "altura": 76,
+  "corte": [
+   20,
+   92,
+   22,
+   92
+  ]
+ },
+ "aba": {
+  "largura": 170,
+  "altura": 46,
+  "corte": [
+   16,
+   38,
+   14,
+   38
+  ]
+ },
+ "aba-viva": {
+  "largura": 170,
+  "altura": 46,
+  "corte": [
+   16,
+   38,
+   14,
+   38
+  ]
+ },
+ "cartao": {
+  "largura": 150,
+  "altura": 180,
+  "corte": [
+   25,
+   25,
+   25,
+   25
+  ]
+ },
+ "cartao-vivo": {
+  "largura": 150,
+  "altura": 180,
+  "corte": [
+   25,
+   25,
+   25,
+   25
+  ]
+ },
+ "aro": {
+  "largura": 300,
+  "altura": 300
+ },
+ "medalhao": {
+  "largura": 100,
+  "altura": 100
+ },
+ "botao-terracota": {
+  "largura": 220,
+  "altura": 60,
+  "corte": [
+   22,
+   24,
+   22,
+   24
+  ]
+ },
+ "botao-pergaminho": {
+  "largura": 220,
+  "altura": 60,
+  "corte": [
+   22,
+   24,
+   22,
+   24
+  ]
+ },
+ "botao-escuro": {
+  "largura": 220,
+  "altura": 60,
+  "corte": [
+   22,
+   24,
+   22,
+   24
+  ]
+ },
+ "botao-ferrugem": {
+  "largura": 220,
+  "altura": 60,
+  "corte": [
+   22,
+   24,
+   22,
+   24
+  ]
+ },
+ "quadro-escuro": {
+  "largura": 80,
+  "altura": 80,
+  "corte": [
+   20,
+   20,
+   20,
+   20
+  ]
+ },
+ "quadro-vivo": {
+  "largura": 80,
+  "altura": 80,
+  "corte": [
+   20,
+   20,
+   20,
+   20
+  ]
+ },
+ "quadro-pergaminho": {
+  "largura": 80,
+  "altura": 80,
+  "corte": [
+   20,
+   20,
+   20,
+   20
+  ]
+ },
+ "redondo": {
+  "largura": 64,
+  "altura": 64
+ },
+ "barra-sol": {
+  "largura": 320,
+  "altura": 60
+ },
+ "barra-couro": {
+  "largura": 200,
+  "altura": 30,
+  "corte": [
+   10,
+   22,
+   10,
+   22
+  ]
+ },
+ "cheio-verde": {
+  "largura": 80,
+  "altura": 20,
+  "corte": [
+   6,
+   6,
+   6,
+   6
+  ]
+ },
+ "cheio-ambar": {
+  "largura": 80,
+  "altura": 20,
+  "corte": [
+   6,
+   6,
+   6,
+   6
+  ]
+ },
+ "cheio-vermelho": {
+  "largura": 80,
+  "altura": 20,
+  "corte": [
+   6,
+   6,
+   6,
+   6
+  ]
+ },
+ "trilho": {
+  "largura": 260,
+  "altura": 30,
+  "corte": [
+   10,
+   26,
+   10,
+   26
+  ]
+ },
+ "pino": {
+  "largura": 30,
+  "altura": 30
+ },
+ "marcar": {
+  "largura": 34,
+  "altura": 34
+ },
+ "marcado": {
+  "largura": 34,
+  "altura": 34
+ },
+ "chave": {
+  "largura": 62,
+  "altura": 34
+ },
+ "chave-ligada": {
+  "largura": 62,
+  "altura": 34
+ },
+ "lista": {
+  "largura": 240,
+  "altura": 46,
+  "corte": [
+   16,
+   44,
+   16,
+   22
+  ]
+ },
+ "divisor-sol": {
+  "largura": 480,
+  "altura": 64
+ },
+ "divisor": {
+  "largura": 400,
+  "altura": 20
+ },
+ "cantoneira": {
+  "largura": 56,
+  "altura": 56
+ },
+ "contador": {
+  "largura": 34,
+  "altura": 34
+ },
+ "selo": {
+  "largura": 76,
+  "altura": 76
+ },
+ "cursor": {
+  "largura": 40,
+  "altura": 40
+ },
+ "seta": {
+  "largura": 40,
+  "altura": 40
+ },
+ "placa": {
+  "largura": 480,
+  "altura": 300
+ }
+}

@@ -5,8 +5,8 @@
 /** `CLAUDE.md` §8: o botao fica apertado entre quadros, para um redesenho sob o dedo aparecer. */
 const SEGURAR_MS = 150;
 export const ZOOM = { min: 22, perto: 44 };
-/** O que a moldura cobre em volta do mapa, em pixels: as bordas, a barra da tropa embaixo. */
-const FOLGA = { lado: 90, cima: 90, baixo: 190 };
+/** O respiro entre o que se quer ver e as ilhas da HUD, em pixels. */
+const RESPIRO = 24;
 /** Cada celula aparece mais baixa que larga: a camera olha de cima com 52 graus. */
 const ACHATA = 0.79;
 const PASSOS = [[0, -1], [1, -1], [1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1]];
@@ -70,13 +70,20 @@ export function criarMao(aba, { dados, caixaDeTipo, posicaoDaUnidade, ehMilitar,
   async function enquadrar(celulas, { perto = ZOOM.perto } = {}) {
     const xs = celulas.map((c) => c.gx); const ys = celulas.map((c) => c.gy);
     const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
-    const t = await ver(() => { const r = window.__sertao.palco.desenhista.domElement.getBoundingClientRect(); return { w: r.width, h: r.height }; });
-    const px = Math.max(ZOOM.min, Math.min(perto, (t.w - FOLGA.lado * 2) / (x1 - x0 + 2), (t.h - FOLGA.cima - FOLGA.baixo) / ((y1 - y0 + 2) * ACHATA)));
+    // o que sobra do mapa entre as ilhas: o minimapa a esquerda, as abas a direita, os recursos em cima, a mesa embaixo
+    const t = await ver((respiro) => {
+      const m = window.__sertao.palco.desenhista.domElement.getBoundingClientRect();
+      const ilha = (id) => { const e = document.getElementById(id); return e === null || !e.checkVisibility() ? null : e.getBoundingClientRect(); };
+      const [x0, x1] = [Math.max(m.left, ilha('minimapa')?.right ?? 0) + respiro, Math.min(m.right, ilha('abas')?.left ?? m.right) - respiro];
+      const [y0, y1] = [Math.max(m.top, ilha('barra-rapida')?.bottom ?? 0) + respiro, Math.min(m.bottom, ilha('corpo-aba')?.top ?? m.bottom) - respiro];
+      return { w: x1 - x0, h: y1 - y0, dx: (m.left + m.right - x0 - x1) / 2, dy: (m.top + m.bottom - y0 - y1) / 2 };
+    }, RESPIRO);
+    const px = Math.max(ZOOM.min, Math.min(perto, t.w / (x1 - x0 + 2), t.h / ((y1 - y0 + 2) * ACHATA)));
     await zoom(px);
     const meio = { gx: (x0 + x1) / 2, gy: (y0 + y1) / 2 };
-    const desce = (FOLGA.baixo - FOLGA.cima) / 2 / px / ACHATA;
+    const [anda, desce] = [t.dx / px, t.dy / px / ACHATA];
     let pontos = [];
-    for (const [dx, dy] of [[0, desce], [0, 0], [6, desce], [-6, desce], [0, desce + 5], [0, desce - 5]]) {
+    for (const [dx, dy] of [[anda, desce], [0, 0], [anda + 6, desce], [anda - 6, desce], [anda, desce + 5], [anda, desce - 5]]) {
       await centrar({ gx: meio.gx + dx, gy: meio.gy + dy });
       pontos = await onde(celulas);
       if (pontos.every((p) => p.livre)) return pontos;
@@ -279,7 +286,7 @@ export function criarMao(aba, { dados, caixaDeTipo, posicaoDaUnidade, ehMilitar,
       const n = await agora();
       if (Number.isNaN(n) || n === quer || n === antes) return;
       antes = n;
-      await apertar(`#barra-da-tropa [data-espelha="${n < quer ? 'mais' : 'menos'}-colunas"]`);
+      await apertar(`#painel-grupo [data-acao="${n < quer ? 'mais' : 'menos'}-colunas"]`);
       await quadro();
     }
   }
@@ -325,7 +332,7 @@ export function criarMao(aba, { dados, caixaDeTipo, posicaoDaUnidade, ehMilitar,
         return undefined;
       }
       case 'DemolishBuilding': await abrirPredio(s, c.predio); return noPainel(`#painel-predio [data-demolir="${c.predio}"]`);
-      case 'FeedUnits': await escolher(s, c.unidades); return noPainel('#barra-da-tropa [data-espelha="alimentar"]');
+      case 'FeedUnits': await escolher(s, c.unidades); return noPainel('#painel-grupo [data-acao="alimentar"]');
       case 'MoveUnits': return marchar(s, c);
       case 'AttackUnit': return atacarUnidade(s, c);
       case 'AttackBuilding': return atacarPredio(s, c);

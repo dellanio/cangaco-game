@@ -1,10 +1,10 @@
-// K-TELA-DICA-FORA-DA-LUTA — o que e a barrinha dos retratos: a mesma cor do chao, com o nome ao lado, embaixo do nome da tropa.
+// K-TELA-DICA-FORA-DA-LUTA — o que e a barrinha dos cartoes da tropa: a mesma tinta dela, com o nome ao lado.
 export function criarLegendaDaVida(barra: HTMLElement): void {
   const linha = document.createElement('p');
   linha.className = 'legenda-da-vida';
-  for (const faixa of ['boa', 'meia', 'pouca']) {
+  for (const cor of ['verde', 'ambar', 'vermelho']) {
     const amostra = document.createElement('i');
-    amostra.dataset.vida = faixa;
+    amostra.className = cor;
     amostra.setAttribute('aria-hidden', 'true');
     linha.append(amostra);
   }

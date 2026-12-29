@@ -11897,6 +11897,37 @@ de `sertao.html`, num perfil novo, como uma pessoa joga.
 7. **(2026-12-28, pedido do operador; antes do código)** Os dois lados sem ninguém armado: se a guarda acabou e não há quartel deles que forme mais, a última leva da fase chega de novo, do mesmo lugar e com a
    mesma gente, e ataca a vila. Se ela também acabar antes de a vila cair, vem outra. A partida sempre termina. Com quartel de pé, ou com um homem deles vivo, nenhuma leva extra nasce.
 
+### A HUD de gibão de couro (pedido do operador, 2026-12-28 e 2026-12-29; antes do resto do B8)
+O operador escolheu a proposta B e mandou a referência (`assets/base/hud-gibao/`). Vale só em `sertao.html`: `/` e `/three.html` ficam como estão. Isto revoga, nesta página, a barra lateral única de 2026-09-26.
+
+#### K-ARTE-KIT-DO-GIBAO — as peças da HUD, modeladas em 3D
+**Aceite (escrito antes do código):**
+1. Cada peça é um modelo 3D próprio, feito por script no Blender (`tools/sertao/blender/gerar_hud.py`), e a imagem que a página usa é o desenho dele, com fundo transparente e luz única de cima. Rodar o script de novo dá as mesmas
+   medidas. Nenhum pedaço das imagens do operador entra na página, e nenhum crédito é gasto.
+2. Estão as peças dos dois blocos: placa do título, barra de recursos, janela, caixa pequena, aba ativa e inativa, cartão normal e escolhido, aro do minimapa, medalhão; botões terracota, pergaminho, escuro e ferrugem; botão quadrado
+   escuro, aceso e pergaminho, e o redondo; as duas molduras de barra e os três enchimentos; trilho e pino, caixa de marcar, chave, lista; dois divisores, cantoneira, contador, selo, cursor e seta.
+3. A peça que estica declara o corte (os cantos e as bordas que não esticam), e um teste confere que o corte cabe nela e que cada peça usada pela folha de estilo existe e está no manifesto, com origem e licença.
+4. Uma prancha com todas as peças é aberta e comparada com a referência.
+
+#### K-TELA-HUD-GIBAO — a partida e os menus com a HUD nova
+**Aceite (escrito antes do código):**
+1. O mapa ocupa a janela inteira. A HUD são ilhas: objetivo em cima à esquerda, recursos em cima no meio, avisos em cima à direita, minimapa redondo embaixo à esquerda com a estação e o tempo, a mesa embaixo no meio e as quatro abas embaixo à direita.
+2. A mesa mostra uma coisa por vez, a de sempre: construções, casa escolhida, tropa, distribuição, estatísticas ou opções. Ela se recolhe por um botão e reabre ao escolher aba, casa ou tropa. A tropa aparece num lugar só.
+3. Todo texto e número vem do jogo. O cartão da construção mostra o preço, e cada recurso mostra o nome. Nenhum texto da HUD tem menos de 11 px.
+4. O tempo tem botões: pausa e as velocidades do dado, com o mesmo efeito das teclas, e a marca no que está valendo. Numa sala, a velocidade continua sendo a do dono.
+5. Nada fica escondido para sempre: a câmera chega a pôr qualquer célula da borda do mapa fora de baixo da HUD, com a mesa aberta. No minimapa redondo, os quatro cantos aparecem com o mouse em cima, e o clique neles vale sempre.
+6. Onde não há ilha, o mapa recebe o clique; na ilha, clique, roda e arrasto não passam para o mapa.
+7. Tudo cabe em 1366 × 768 e em 1920 × 1080, no pior caso de cada tela, sem controle fora, coberto ou sem foco (`K-TELA-TELAS-E-TECLADO`). O texto tem contraste de pelo menos 4,5 para 1 sobre a peça.
+8. Menu inicial, fases, sala, falas, fim de partida, gavetas, som, ajuda, jornal, dicas e avisos usam as mesmas peças. O menu não ganha botão que o jogo não tem.
+9. As páginas antigas não mudam: `b8-paginas` compara os três builds como hoje, e o teste do isolamento passa.
+10. Provas em imagem aberta, nas duas janelas: construir (a categoria com mais casas), quartel, tropa, recolhida, fala, fim, menu e opções.
+
+#### K-ARTE-CAPA-EM-3D — a tela inicial com o vale em 3D
+**Aceite (escrito antes do código):**
+1. A capa é uma cena 3D montada por script com os modelos do próprio jogo (casas, plantas, gente, serra, cacimba), com céu e luz de fim de tarde, inspirada em `menu.jpg`. Sem Meshy e sem crédito.
+2. O lado esquerdo é calmo, para o menu; nada importante some no corte de 1366 × 768, 1920 × 1080 nem 21:9. O arquivo tem no máximo 600 KB.
+3. A capa antiga sai de `public/sertao-novo` e continua nas páginas antigas.
+
 ### Bloco B8 — acabamento, medidas e entrega
 O B8 não acrescenta conteúdo. Ele mede, corrige e prova. Tempo de relógio é evidência; o que a suíte afirma é contagem, hash e estado. As metas são as do §6 do pedido e
 não mudam para caber no resultado.

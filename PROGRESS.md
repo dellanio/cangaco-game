@@ -3848,3 +3848,12 @@ com upstream em `origin/3d/claude-igreja`; portão de envio ligado neste reposit
   - **Primeira versão reprovada na foto:** de longe, leitos e trilhas repetidos pareciam minhocas. Há menos formas agora, as pontas afinam, e a quadra escolhe a que menos aparece em volta.
   - **Seixo que não aparecia:** `fract(sorteio * 7.0)` dentro do laço devolvia sempre menos de 0,5 na RTX. O sorteio passou a ser lido direto. **Hipótese, não conferida:** otimização do compilador do driver.
   - **Verificado:** fotos `batalha-longe`, `forte`, `feira` e `cidade` tiradas nos dois perfis; abertas as três primeiras no alto e a `cidade` no leve, mais recortes a 80, 44 e 22 pontos por célula. Alto: 59,5 a 60 FPS. Leve: 51 a 92. No máximo 18 chamadas e 293 mil triângulos. A matriz oficial de desempenho é refeita depois dos itens visuais.
+
+### Junção com a HUD de gibão feita na nuvem (2026-12-29)
+Verificado:
+- O remoto recebeu três commits da sessão da nuvem (até `c66fef33`): K-TELA-HUD-GIBAO (a HUD de gibão de couro), K-ARTE-KIT-DO-GIBAO (as peças dela, modeladas) e K-ARTE-CAPA-EM-3D (a capa do menu). O pedido do operador da HUD nova e da capa em 3D está sendo feito lá, na mesma branch, e não mais "depois do B8".
+- Conflito em um arquivo só, `src/three/sertao/partida.ts`. Ficou a HUD da nuvem. As duas legendas daqui (o que é a barra da vida, o que é o chão riscado) mudaram da barra antiga para o painel da tropa da HUD nova, e as regras de estilo da barra antiga saíram de `pele.css`.
+- `aliados.mjs`, `mao.mjs` e `telas.mjs` clicam no painel novo. `telas.mjs --partes tropa` saiu 0 em 1366 e em 1920: cada ordem aparece uma vez, Alimentar manda uma ordem só, a legenda do alcance aparece só com atirador, a dica com tropa na mão tem 31 px de altura. Foi ensaio: a evidência oficial das telas não foi regravada.
+- Divisão combinada por mensagem com a sessão da nuvem (sem resposta até aqui): ela mexe na interface, no kit e na capa; esta mexe no mundo, nos sinais, nos materiais e nos efeitos.
+
+Aberto: do aceite K-TELA-PAPEL-ARRUMADO, a HUD nova já resolve o "+N" (a tropa aparece por tipo, com a conta). A caixa de dica sobre o fim de partida, o canto preto e o contraste da estação ainda não foram conferidos nela.
