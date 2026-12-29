@@ -12245,3 +12245,17 @@ Achado da quinta avaliação visual (2026-12-29): em `sertao.html`, `#jornal-ico
 3. A beira da aba do chapéu de couro é mais clara que o resto da aba.
 4. Quem cai escurece e perde a viveza da cor do bando: o olho vai para quem está de pé.
 5. A tremonha do moinho deixa de ser um quadrado amarelo liso: tábua em volta e milho com grão.
+
+#### K-TELA-MENU-DIZ-O-QUE-ESTA-ABERTO — o botão da direita só acende com o quadro dele à vista
+**Aceite (escrito antes do código):**
+1. Com o quadro da casa ou da tropa na mesa, nenhum dos quatro botões fica aceso. Largada a escolha, a grade volta e Construir acende.
+2. Com a grade, a distribuição, as estatísticas ou as opções na mesa, acende só o botão desse quadro.
+3. Com a mesa recolhida, nenhum fica aceso à vista. O clique em cada botão continua fazendo o que fazia.
+
+#### K-TELA-TROPA-NO-MINIMAPA — as unidades no minimapa, na cor do bando (GDD §8, "Terreno, prédios, unidades, câmera")
+Como no KaM, `src/minimap/KM_MinimapGame.pas:113-123`: a célula com unidade ganha a cor do dono, e só onde a névoa deixa ver.
+**Aceite (escrito antes do código):**
+1. Toda unidade do lado local que está no mapa tem um ponto na cor do bando dela, na célula dela, de 2 pontos de tela ou mais. Quem está dentro de casa não aparece.
+2. Unidade de outro lado só aparece à vista agora. Fora da vista ela não é pintada nem contada nos números que a tela publica (GDD 6.5).
+3. O clique no minimapa continua levando a câmera à célula certa.
+4. A lista se refaz uma vez por estado novo, e não por quadro.

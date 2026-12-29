@@ -4013,4 +4013,7 @@ Verificado em 1366×768 e 1920×1080, por `telas.mjs --partes tropa` (ensaio em 
 **Verificado:** golpe, filme de perto, régua nos dois perfis, movimento, mesa e sequência jogada saíram com código 0; as cinco matrizes de desempenho também, e todas cumprem a meta.
 
 - **Radeon com 300 em combate: mediana 45,1 quadros por segundo (pior 38,5), contra 66,3 da rodada anterior.** A meta é 30. O passo da simulação subiu junto (p95 de 11,3 para 23,5 ms), e o código dela não mudou entre as duas.
-- Repetida uma hora depois, fora do placar (`test-output/radeon-300-de-novo`), o passo voltou para perto de 11 ms. A primeira medida pegou a máquina ocupada; o que a ocupava não foi apurado. No placar fica a primeira, a pior das duas.
+- Repetida uma hora depois, fora do placar (`test-output/radeon-300-de-novo`), o passo voltou para 11 ms, mas a mediana ficou em 47,8 quadros por segundo (pior 47,6), com a placa em 18,4 ms (12,4 na rodada anterior). No placar fica a primeira, a pior das duas.
+- **Por que a mediana pula:** a placa integrada trabalha em dois patamares por corrida, perto de 12,0 ou de 18,0 ms por quadro (66 ou 48 quadros por segundo). Nas matrizes de `2ee67358` e `de973fee` já era assim. A mediana depende de quantas das cinco corridas caem em cada um.
+- **O desenho novo não pesou:** no mesmo patamar, a placa foi de 12,0 para 12,3 ms e de 18,0 para 18,1 ms.
+- **Hipótese:** o patamar é o relógio da placa integrada. A primeira medida desta rodada foi ainda pior (processador e placa) por causa da máquina, e o que a ocupava não foi apurado.
