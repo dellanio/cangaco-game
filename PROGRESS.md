@@ -4177,3 +4177,10 @@ Faça um inventário em português do Brasil do Piancó 3D em dellanio/cangaco-g
 **Hipótese.** A consulta imediata de visibilidade do roteiro geral pode reprovar durante a animação mesmo com o painel inativo. A sonda anterior viu o menu ainda desenhado durante a saída, em ambas as resoluções.
 
 **Falta.** A prova curta não aprova b8-telas-e-teclado. Não alterei a regra, o teste geral ou a animação. Antes da prova longa, conciliar com o operador a consulta de visibilidade imediata e o aceite de saída animada de até 150 ms. Nenhuma prova de placa.
+
+### 2026-12-29 — T05, comparação para decisão do operador
+**Verificado.** Build de 1b9b9a8d e captura com saída 0. Conferidas as quatro imagens em docs/propostas/evidencias/hud-gibao/decisoes-t05 no passo 29010 da vila pausada. Nas duas resoluções, “atual” conserva placa e Apagar roça. “proposta” oculta #logo e exibe Apagar apenas no navegador da captura. Nenhuma das duas alterações entrou no produto.
+
+**Hipótese.** Retirar a placa libera terreno no alto à esquerda. Apagar roça comunica o alvo da ação com mais precisão que Apagar. A cena não comprova compreensão por jogadores.
+
+**Falta.** Confirmar as duas decisões antes de prosseguir com Papel e Botões. Mantidos os limites de congelamento, avaliação independente e medições locais.
