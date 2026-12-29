@@ -492,3 +492,34 @@
   }
   #gibao #painel-predio[data-tipo="barracks"] .grade-de-botoes button.formar { font-size: 14px; padding-inline: 9px; }
 }
+
+/* Construir. A aba ativa cobre só a emenda da mesa. As pontas não recebem cliques. */
+#gibao #menu-build .subabas {
+  --encaixe: 27px;
+  --ponta: 42px;
+  z-index: 1;
+  padding-right: var(--encaixe);
+}
+#gibao #menu-build .subaba { position: relative; margin-right: calc(-1 * var(--encaixe)); }
+#gibao #menu-build .subabas::before, #gibao #menu-build .subabas::after {
+  content: ""; position: absolute; bottom: 9px; width: var(--ponta); height: calc(var(--ponta) * .84);
+  background: url('/sertao-novo/gibao/cantoneira.webp') center / contain no-repeat;
+  pointer-events: none; transform: rotate(180deg);
+}
+#gibao #menu-build .subabas::before { right: calc(100% - 18px); }
+#gibao #menu-build .subabas::after { left: calc(100% - 18px); transform: scaleY(-1); }
+#gibao #menu-build .subaba[aria-selected="true"]::after {
+  content: ""; position: absolute; inset: auto 16px 0; height: 12px; pointer-events: none;
+  background: linear-gradient(transparent, #a64a1f 30%, #65301a 87%, transparent);
+  clip-path: polygon(4% 0, 96% 0, 100% 100%, 0 100%);
+}
+#gibao #menu-build .grade[data-grupo] .icone { position: relative; }
+#gibao #menu-build .grade[data-grupo] .icone[aria-pressed="true"]:not([aria-disabled="true"])::after {
+  content: ""; position: absolute; top: 4px; right: 10px; width: 18px; height: 25px;
+  background: linear-gradient(90deg, #78280e, #ca5621 22%, #a33914 78%, #6e240e);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 74%, 0 100%); pointer-events: none;
+}
+@media (max-width: 1500px), (max-height: 860px) {
+  #gibao #menu-build .subabas { --encaixe: 22px; --ponta: 32px; }
+  #gibao #menu-build .subaba[aria-selected="true"]::after { inset-inline: 12px; }
+}
