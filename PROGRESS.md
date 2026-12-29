@@ -3944,3 +3944,9 @@ letra do menu, abas, fala, botão de recolher), sem novo julgamento. O que ele a
 **Decidido não fazer:** recolher a dica por padrão (é regra de `src/ui/dicas.ts`, com aceite próprio); "Apagar" no lugar de "Apagar roça"; tirar a placa do nome.
 
 **Verificado:** letra de 14 px ou mais; contraste mínimo e cobertura medidos em 1366 (36% com a construção aberta, 41% com as estatísticas); ensaio de `telas.mjs` com menu e tropa em 1366, 63 afirmações sem falha, feito antes do último lote.
+
+## 2026-12-29 — sessão da nuvem encerrada, revisão da HUD segue por outro caminho
+**Pedido do operador:** encerrar a prova da campanha pela interface e commitar tudo; ele faz a revisão de melhorias em outra ferramenta.
+**Interrompido:** `b7-campanha-no-build` parou na fase 1, sem resultado; não é prova. As evidências anteriores da pasta foram devolvidas como estavam.
+**Corrigido depois do registro acima:** a aba acesa vazava e o título da dica saía cortado em 1366; consertados em 58701bc7. O pior contraste medido depois foi 5,1:1.
+**Onde retomar:** `docs/propostas/2026-12-29-revisao-da-hud.md` traz as notas, os dez pedidos do avaliador com a situação de cada um, as ferramentas (`tools/sertao/hud/`) e as provas que valem e as que faltam.
