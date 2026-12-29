@@ -3915,3 +3915,18 @@ Verificado em 1366×768 e 1920×1080, por `telas.mjs --partes tropa` (ensaio em 
 **Conserto:** com 7 classes ou mais (6 em 1366) o cartão deita e a lista quebra em fileiras; com 9 ou mais ele encolhe. Com poucas fica como estava.
 **Prova:** `node tools/sertao/telas.mjs --partes tropa`, com a caixa do mouse e 6, 8 e 13 classes em 1366 e 1920. A mesma conferência deu código 1 na versão de antes (5 das 6 misturas reprovadas) e 0 agora.
 **Junto:** "Entra" e "Sai" do painel do prédio ficam na altura do meio da etiqueta da mercadoria.
+## 2026-12-29 — quarta avaliação visual e K-TELA-MESA-SEM-EMENDA (a interface sem linha de emenda, e a mesa que abre e fecha à vista)
+
+**Quarta avaliação (verificado, 79 arquivos abertos por um avaliador independente).** Ele deu 2,3 nos dois perfis; as minhas notas, escritas antes de ver as dele, foram 2,7 no alto e 2,6 no leve. Vale a menor de cada categoria:
+**alto 2,3 (passa), leve 2,2 (não passa; o mínimo é 2,3)**. Nenhuma reprovação automática. Os pedidos dele viraram quatro itens, com os aceites no commit `c49993c1`: K-TELA-MESA-SEM-EMENDA (interface), K-TELA-AMEACA-POR-CIMA
+(marca da ameaça), K-ARTE-IMPACTO-POR-ARMA (impacto por arma) e K-ARTE-REDONDO-NO-ZOOM (peças redondas e muro gasto).
+
+**K-TELA-MESA-SEM-EMENDA, verificado no build pela `tools/sertao/mesa-que-abre.mjs`, em 1366×768 e 1920×1080, na RTX:**
+- **Causa das linhas de emenda, medida:** as caixas centradas usavam deslocamento de 50%, que parava em fração de ponto (o cartão do fim em -273,125). Ali cada pedaço da moldura desbota na beira e o fundo escuro aparece. A coluna do corte
+  diferia 16,7 em 255 das vizinhas no cartão e 12,3 no botão; com o deslocamento arredondado, até 1. A mesma prova reprova a versão de antes nesses e nos outros pontos.
+- "Apagar roça" ganhou folga: 12,2 pontos em 1366 e 15,7 em 1920 (o aceite pede 5).
+- A casa aberta mostra o retrato de quem trabalha nela; sem ninguém, o ofício que falta em cinza. Dois erros meus no caminho, pegos na foto e no console: o endereço relativo dava 404, e a moldura cobria o retrato. A prova passou a olhar os pontos
+  da imagem e a caixa dela acima do nome.
+- Na fase de cerco, sem nada liberado, a mesa nasce recolhida, e volta pelo botão e pela aba.
+- Abrir, trocar e recolher levam 180 ms, com a resposta já no clique. Com movimento reduzido no sistema, nada se mexe.
+- **Ainda não medido:** o perfil leve (Radeon). A prova oficial dos dois perfis sai junto com as fotos da próxima rodada.
