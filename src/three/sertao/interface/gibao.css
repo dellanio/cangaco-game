@@ -342,7 +342,7 @@
 /* ---- por baixo das pecas ----------------------------------------------------- */
 /* Uma ilha centralizada cai em meio pixel, e o mapa vazava pela fresta entre as fatias da peca: por baixo vai a cor do miolo dela. */
 #gibao:not([data-mesa-recolhida]):is([data-corpo="grade"], [data-corpo="painel"], [data-corpo="grupo"]) #corpo-aba, #gibao :is(#logo, #tempo, #abas), #gibao #relogio-do-sol .legenda, #gibao #barra .dica-ajuda, #gibao #menu-inicial .saguao-vaga { background: linear-gradient(#512f1e, #512f1e) center / calc(100% - 12px) calc(100% - 12px) no-repeat; }
-#gibao #menu-build .subaba { background: linear-gradient(#512f1e, #512f1e) center / calc(100% - 60px) calc(100% - 14px) no-repeat; } #gibao #menu-build .subaba[aria-selected="true"] { background-image: linear-gradient(#a0451b, #a0451b); }
+#gibao #menu-build .subaba { background: linear-gradient(#512f1e, #512f1e) center / calc(100% - 60px) calc(100% - 14px) no-repeat; } #gibao #menu-build .subaba[aria-selected="true"] { background: linear-gradient(#a0451b, #a0451b) center / calc(100% - 60px) calc(100% - 14px) no-repeat; }
 #gibao #barra-rapida { background: linear-gradient(#512f1e, #512f1e) center / calc(100% - 144px) calc(100% - 12px) no-repeat; }
 #gibao #menu-build .grade[data-grupo] .icone, #gibao #painel-grupo .tropa-por-tipo li, #gibao :is(#dica, #partida-guiada, #fala-no-canto) { background: linear-gradient(#ead6b0, #ead6b0) center / calc(100% - 18px) calc(100% - 18px) no-repeat; }
 #gibao:not([data-mesa-recolhida]):is([data-corpo="distribuicao"], [data-corpo="estatisticas"], [data-corpo="opcoes"]) #corpo-aba, #gibao :is(#ajuda, #gavetas, #opcoes-de-som, #falas .caixa, #fim-de-partida) { background: linear-gradient(#ead6b0, #ead6b0) center / calc(100% - 60px) calc(100% - 60px) no-repeat; }
@@ -379,11 +379,14 @@
   #gibao:is([data-corpo="distribuicao"], [data-corpo="estatisticas"], [data-corpo="opcoes"]) #corpo-aba { width: 620px; padding: 32px 32px 30px; }
   #gibao :is(#estatisticas .lista-estatistica, #distribuicao .mercadoria-disputada) ul { grid-template-columns: repeat(3, 1fr); gap: 3px 8px; } #gibao :is(#estatisticas .lista-estatistica, #distribuicao .mercadoria-disputada) li { padding: 3px 7px; }
   #gibao :is(#distribuicao, #estatisticas, #opcoes) { max-height: 336px; }
-  #gibao #dica:not(.recolhida) { width: 290px; padding: 9px 14px 9px; border-image-width: 14px 20px; font-size: 14px; line-height: 1.28; }
+  #gibao #dica:not(.recolhida) { width: 290px; padding: 14px 15px 10px; border-image-width: 14px 20px; font-size: 14px; line-height: 1.28; }
   #gibao #dica:not(.recolhida) button:not(.titulo) { min-height: 34px; padding: 6px 12px 7px; }
+  /* uma dica de cada vez */
+  #gibao:has(#dica:not([hidden], .recolhida)) #barra .dica-ajuda { visibility: hidden; }
   /* janela de leitura aberta em tela pequena: a dica espera a vez */
   #gibao:is([data-corpo="distribuicao"], [data-corpo="estatisticas"], [data-corpo="opcoes"]):not([data-mesa-recolhida]) #dica { visibility: hidden; }
   #gibao:is([data-corpo="distribuicao"], [data-corpo="estatisticas"], [data-corpo="opcoes"]):has(#dica:not([hidden])) :is(#distribuicao, #estatisticas, #opcoes) { max-height: 336px; }
   #gibao button#recolher-mesa { right: 6px; top: -20px; }
   #gibao #menu-build .ferramentas .icone .nome { letter-spacing: -0.03em; }
+  #gibao #alertas .mais { bottom: 7px; }
 }
