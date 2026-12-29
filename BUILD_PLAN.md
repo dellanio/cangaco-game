@@ -12119,6 +12119,8 @@ No mapa de Cabedelo o muro só existe onde a regra tem rocha, e os panos ficam s
 4. A linha do alcance do tiro para na beira do que o lado já descobriu.
 5. O inimigo no escuro não ganha símbolo, e o símbolo de um bando meio escondido conta só quem se vê.
 
+**Emenda (2026-12-29, antes do código):** o item 2 revoga uma parte de dois aceites anteriores. `K-ARTE-GOLPE-QUE-SE-LE` (item 1) e `K-ARTE-GOLPE-POR-ARMA` (item 1) pediam a marca do golpe com 10 a 14 pontos também a 22 pontos por célula. A terceira avaliação leu a batalha afastada como um amontoado de riscos. Por isso, abaixo de 30 pontos por célula a marca da pancada, do talho, da estocada, da pedrada, do erro, a lasca, a fagulha e o clarão não se desenham. A fumaça do tiro, a poeira da investida e a da queda seguem com os tamanhos já pedidos a 22. Os tamanhos pedidos para as marcas passam a valer a 36 pontos, o menor zoom em que elas aparecem inteiras, e a 44, como antes.
+
 #### K-TELA-PAPEL-ARRUMADO — os retalhos que sobram na interface
 **Aceite (escrito antes do código):**
 1. Na tela do fim (vitória ou derrota) não há caixa nem etiqueta de dica.
