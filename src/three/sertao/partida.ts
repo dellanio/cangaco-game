@@ -81,9 +81,10 @@ import { montarRelogioDoSol } from '../../ui/relogio-do-sol';
 import type { Acervo } from './acervo';
 import { ligarDiagnostico } from './diagnostico';
 import { bandoDoDesfecho, CENTRO_DO_DESFECHO, PARADA_DO_BANDO } from './desfecho';
-import { iconeDaMercadoria, iconeDoPredio, retratoDoPersonagem, retratosDaTropa } from './interface/icones';
+import { iconeDoPredio, iconeDoRecurso, iconeNoPainel, retratoDoPersonagem, retratosDaTropa } from './interface/icones';
 import { montarHudGibao } from './interface/hud-gibao';
 import { criarLegendaDaAmeaca } from './interface/legenda-da-ameaca';
+import { arteDoMinimapa } from './interface/arte-do-minimapa';
 import { montarPalco } from './palco';
 import type { Palco } from './palco';
 import { guardarDesvio } from './sinais/luta';
@@ -264,12 +265,12 @@ export function iniciarPartida(o: OpcoesDaPartida): void {
   const hud = montarHud();
   const relogioDoSol = montarRelogioDoSol(gameData.clima.ciclo.length, gameData.tempo.tickMs);
   const grupos = Object.fromEntries(Object.entries(gameData.economia.grupos).filter((par): par is [string, string[]] => Array.isArray(par[1])));
-  const barraRapida = montarBarraRapida(configDaBarraRapida as ConfigDaBarra, grupos, iconeDaMercadoria);
+  const barraRapida = montarBarraRapida(configDaBarraRapida as ConfigDaBarra, grupos, iconeDoRecurso);
   const estatisticas = montarEstatisticas();
   const distribuicao = montarDistribuicao(enviar);
   const avisoDoTempo = montarAvisoDoTempo();
   const menu = montarMenuBuild(ferramenta, iconeDoPredio);
-  const painel = montarPainelPredio(selecao, enviar, gameData.economia.mercadorias, (tipo) => modosDoTipo(gameData.producao.receitas, tipo), iconeDaMercadoria);
+  const painel = montarPainelPredio(selecao, enviar, gameData.economia.mercadorias, (tipo) => modosDoTipo(gameData.producao.receitas, tipo), iconeNoPainel);
   const painelGrupo = montarPainelGrupo(selecaoMilitar, enviar, soldadosDoJogador, gameData);
   document.body.classList.add('premium');
   // predio e tropa nao ficam escolhidos ao mesmo tempo
@@ -338,6 +339,7 @@ export function iniciarPartida(o: OpcoesDaPartida): void {
   o.carregamento?.atualizar(1);
 
   const minimapa = montarMinimapa({
+    arte: arteDoMinimapa(),
     terreno: terrenoDeRender, tilePx: configDoMapa.tilePx, caixaDoPredio: caixaDeTipoNoMapa,
     vista: () => palco.vistaDaCamera(), centrarEm: (tile) => { palco.centrarEm(tile); }, nevoa: configDoMapa.nevoa, lado: ladoLocal,
   });

@@ -15,7 +15,17 @@ import { corDoBando } from '../render/cor-do-bando';
 import { enquadrar, ladoDoPonto, pixelsDoTerreno, retanguloNoMinimapa, tileDoMinimapa, unidadesNoMinimapa, vistaEmTiles } from '../render/minimapa';
 import type { Enquadro, PontoDaUnidade, RetanguloEmTiles } from '../render/minimapa';
 
+/** O desenho que uma pagina acrescenta: sem ele, o minimapa e o de sempre. */
+export interface ArteDoMinimapa {
+  /** Terreno sem serrilhado. */
+  readonly suave: boolean;
+  readonly tracoDaVista: number;
+  /** Entre o terreno e a nevoa: o que nao foi visto continua coberto. */
+  pintar(pincel: CanvasRenderingContext2D, enquadro: Enquadro, estado: GameState): void;
+}
+
 export interface FonteDoMinimapa {
+  readonly arte?: ArteDoMinimapa;
   readonly terreno: {
     readonly codigos: Uint8Array; readonly cores: readonly string[];
     readonly largura: number; readonly altura: number;
@@ -82,8 +92,10 @@ export function montarMinimapa(fonte: FonteDoMinimapa): Minimapa {
     enquadro = enquadrar(largura, altura, { largura: w, altura: h });
     const e = enquadro;
     pincel.clearRect(0, 0, w, h);
-    pincel.imageSmoothingEnabled = false;
+    pincel.imageSmoothingEnabled = fonte.arte?.suave === true;
     pincel.drawImage(terreno, e.x0, e.y0, largura * e.pxPorTile, altura * e.pxPorTile);
+
+    if (ultimo !== null) fonte.arte?.pintar(pincel, e, ultimo);
 
     // F-TELA-NEVOA: o escuro da nevoa por cima do terreno (um px por tile, repintado so quando o
     // estado muda), e o predio inimigo fora da vista nao entra
@@ -124,7 +136,7 @@ export function montarMinimapa(fonte: FonteDoMinimapa): Minimapa {
     if (worldView !== null) {
       const v = retanguloNoMinimapa(vistaEmTiles(worldView, fonte.tilePx), e);
       pincel.strokeStyle = COR_DA_VISTA;
-      pincel.lineWidth = 1;
+      pincel.lineWidth = fonte.arte?.tracoDaVista ?? 1;
       pincel.strokeRect(Math.round(v.x) + 0.5, Math.round(v.y) + 0.5, Math.round(v.largura), Math.round(v.altura));
       canvas.dataset.vista = [v.x, v.y, v.largura, v.altura].map((n) => n.toFixed(1)).join(',');
     }

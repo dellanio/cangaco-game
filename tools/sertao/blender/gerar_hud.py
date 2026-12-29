@@ -16,8 +16,8 @@ from mathutils import Vector
 
 DOBRO = 2
 U = 0.01  # um pixel da tela, em unidades do Blender
-COURO, COURO_CLARO, COURO_ESCURO, TERRACOTA, FERRUGEM = '#40210f', '#6e3a1c', '#271710', '#a04517', '#7d2118'
-MADEIRA, LATAO, FERRO, PAPEL, LINHA = '#5c3418', '#c08a4c', '#6d6a66', '#e6d6b6', '#cf9d5c'
+COURO, COURO_CLARO, COURO_ESCURO, TERRACOTA, FERRUGEM = '#50290f', '#7d3f1c', '#40200c', '#a3430f', '#84251b'
+MADEIRA, LATAO, FERRO, PAPEL, LINHA = '#5e3216', '#a47a48', '#6d6a66', '#eadcbd', '#a87a45'
 
 
 def linear(h):
@@ -25,9 +25,12 @@ def linear(h):
     return tuple(x / 12.92 if x <= 0.04045 else ((x + 0.055) / 1.055) ** 2.4 for x in c) + (1,)
 
 
+ALTURA = [100]  # a altura da peca que se desenha, em pixels: a luz do couro vai por ela
+
+
 # ------------------------------------------------------------------ materiais
-def material(nome, cor, aspero=0.6, metal=0.0, grao=(), brilho=0.0, mancha=0.18, escala_mancha=1.6, estica=None):
-    """`grao`: (tipo, escala, forca) do relevo fino; `mancha`: quanto a cor varia."""
+def material(nome, cor, aspero=0.6, metal=0.0, grao=(), brilho=0.0, mancha=0.18, escala_mancha=1.6, estica=None, fundo=0.0, espelho=0.5, luz=0.0, gasto=0.0):
+    """`grao`: (tipo, escala, forca) do relevo fino; `mancha`: quanto a cor varia; `fundo`: quanto escurece onde a luz nao chega (sujeira, vinco)."""
     m = bpy.data.materials.new(nome)
     m.use_nodes = True
     n, liga = m.node_tree.nodes, m.node_tree.links
@@ -44,7 +47,22 @@ def material(nome, cor, aspero=0.6, metal=0.0, grao=(), brilho=0.0, mancha=0.18,
     for i, k in ((0, 1 - mancha), (1, 1 + mancha)):
         rampa.color_ramp.elements[i].color = tuple(min(1, c * k) for c in base[:3]) + (1,)
         rampa.color_ramp.elements[i].position = (0.3, 0.7)[i]
-    liga.new(ruido.outputs[0], rampa.inputs[0]); liga.new(rampa.outputs[0], p.inputs['Base Color'])
+    liga.new(ruido.outputs[0], rampa.inputs[0]); cor_final = rampa.outputs[0]
+    if fundo > 0:
+        ao = n.new('ShaderNodeAmbientOcclusion'); ao.inputs['Distance'].default_value = 0.09; ao.samples = 8
+        suja = n.new('ShaderNodeValToRGB'); suja.color_ramp.elements[0].color, suja.color_ramp.elements[1].color = (1 - fundo, 1 - fundo, 1 - fundo, 1), (1, 1, 1, 1); suja.color_ramp.elements[0].position, suja.color_ramp.elements[1].position = .35, .95
+        vezes = n.new('ShaderNodeMix'); vezes.data_type, vezes.blend_type = 'RGBA', 'MULTIPLY'; vezes.inputs[0].default_value = 1
+        liga.new(ao.outputs['AO'], suja.inputs[0]); liga.new(cor_final, vezes.inputs[6]); liga.new(suja.outputs[0], vezes.inputs[7]); cor_final = vezes.outputs[2]
+    def vezes_cinza(fator, cor):
+        v = n.new('ShaderNodeMix'); v.data_type, v.blend_type = 'RGBA', 'MULTIPLY'; v.inputs[0].default_value = 1; liga.new(cor, v.inputs[6]); liga.new(fator, v.inputs[7]); return v.outputs[2]
+    if luz > 0:  # mais claro em cima, mais escuro embaixo: na altura da peca, e por isso a peca nunca se repete na vertical
+        lugar = n.new('ShaderNodeSeparateXYZ'); liga.new(n.new('ShaderNodeNewGeometry').outputs['Position'], lugar.inputs[0])
+        faixa = n.new('ShaderNodeMapRange'); faixa.inputs[1].default_value, faixa.inputs[2].default_value = -ALTURA[0] / 2 * U, ALTURA[0] / 2 * U; faixa.inputs[3].default_value, faixa.inputs[4].default_value = 1 - luz, 1 + luz; liga.new(lugar.outputs[1], faixa.inputs[0])
+        cor_final = vezes_cinza(faixa.outputs[0], cor_final)
+    if gasto > 0:  # riscos e pontos claros miudos
+        g = n.new('ShaderNodeTexNoise'); g.inputs['Scale'].default_value, g.inputs['Detail'].default_value, g.inputs['Roughness'].default_value = 17, 8, .72; liga.new(onde, g.inputs['Vector'])
+        c = n.new('ShaderNodeMapRange'); c.inputs[1].default_value, c.inputs[2].default_value, c.inputs[3].default_value, c.inputs[4].default_value = .38, .68, 1 - gasto, 1 + gasto; liga.new(g.outputs[0], c.inputs[0]); cor_final = vezes_cinza(c.outputs[0], cor_final)
+    liga.new(cor_final, p.inputs['Base Color']); p.inputs['Specular IOR Level'].default_value = espelho
     antes = None
     for tipo, escala, forca in grao:
         t = n.new('ShaderNodeTexVoronoi' if tipo == 'poro' else 'ShaderNodeTexNoise'); t.inputs['Scale'].default_value = escala
@@ -60,16 +78,19 @@ def material(nome, cor, aspero=0.6, metal=0.0, grao=(), brilho=0.0, mancha=0.18,
 
 
 def materiais():
-    couro = (('poro', 44, 0.15), ('ruido', 9, 0.14))
+    couro = (('poro', 58, 0.11), ('ruido', 7, 0.10)); pele = dict(fundo=.55, espelho=.16, mancha=.025, escala_mancha=2.4, luz=.46, gasto=.22)  # couro que estica nao pode ter mancha: a emenda aparece
     return {
-        'couro': material('couro', COURO, 0.55, grao=couro), 'claro': material('claro', COURO_CLARO, 0.5, grao=couro),
-        'escuro': material('escuro', COURO_ESCURO, 0.6, grao=couro), 'terracota': material('terracota', TERRACOTA, 0.42, grao=couro, mancha=0.22),
-        'aceso': material('aceso', '#8c3b10', 0.45, grao=couro), 'ferrugem': material('ferrugem', FERRUGEM, 0.45, grao=couro, mancha=0.22),
-        'madeira': material('madeira', MADEIRA, 0.5, grao=(('ruido', 7, 0.5),), mancha=0.3, escala_mancha=5, estica=(0.12, 1, 1)),
-        'madeira_v': material('madeira_v', MADEIRA, 0.5, grao=(('ruido', 7, 0.5),), mancha=0.3, escala_mancha=5, estica=(1, 0.12, 1)),
-        'latao': material('latao', LATAO, 0.34, 0.92, grao=(('ruido', 16, 0.12),), mancha=0.22, escala_mancha=4),
-        'ouro': material('ouro', '#e9b765', 0.4, 0.55, mancha=0.12, brilho=0.16),
-        'ferro': material('ferro', FERRO, 0.5, 0.8, grao=(('ruido', 12, 0.35),), mancha=0.35, escala_mancha=4),
+        'couro': material('couro', COURO, 0.62, grao=couro, **pele), 'claro': material('claro', COURO_CLARO, 0.58, grao=couro, **pele),
+        'escuro': material('escuro', COURO_ESCURO, 0.66, grao=couro, **pele), 'terracota': material('terracota', TERRACOTA, 0.5, grao=couro, **pele),
+        'aceso': material('aceso', '#a3440f', 0.5, grao=couro, **pele), 'placa': material('placa', '#6a3015', 0.55, grao=couro, **pele), 'gravado': material('gravado', '#8a4a24', 0.5, grao=couro, **pele), 'sulco': material('sulco', '#2a1308', 0.8), 'ferrugem': material('ferrugem', FERRUGEM, 0.5, grao=couro, **pele),
+        'madeira': material('madeira', MADEIRA, 0.55, grao=(('ruido', 7, 0.35),), mancha=0.25, escala_mancha=5, estica=(0.12, 1, 1), fundo=.5, espelho=.2),
+        'madeira_v': material('madeira_v', MADEIRA, 0.55, grao=(('ruido', 7, 0.35),), mancha=0.25, escala_mancha=5, estica=(1, 0.12, 1), fundo=.5, espelho=.2),
+        'latao': material('latao', LATAO, 0.42, 0.8, grao=(('ruido', 16, 0.2),), mancha=0.32, escala_mancha=5, fundo=.8, gasto=.25),
+        'bronze': material('bronze', '#7d5630', 0.5, 0.45, grao=(('ruido', 14, 0.15),), mancha=0.25, escala_mancha=5, fundo=.8),
+        'ouro': material('ouro', '#dba75a', 0.42, 0.55, grao=(('ruido', 20, .3),), mancha=0.18, escala_mancha=7, fundo=.6, luz=.5, gasto=.28, brilho=.05), 'barro': material('barro', '#b9572c', 0.6, mancha=.2, fundo=.6), 'pedra': material('pedra', '#a8a49c', 0.85, grao=(('ruido', 9, .4),), mancha=.2, fundo=.6),
+        'carvao': material('carvao', '#3c3a3d', 0.45, grao=(('ruido', 12, .5),), mancha=.4, fundo=.5), 'brasa': material('brasa', '#e8622a', 0.6, brilho=.7), 'aco': material('aco', '#d5d9dc', 0.28, .75, mancha=.12, fundo=.5), 'tabua': material('tabua', '#c98a4b', 0.65, grao=(('ruido', 6, .4),), mancha=.28, escala_mancha=6, estica=(.15, 1, 1), fundo=.5),
+        'pepita': material('pepita', '#f3bf3c', 0.3, .6, grao=(('ruido', 8, .3),), mancha=.2, fundo=.5, brilho=.06),
+        'ferro': material('ferro', FERRO, 0.5, 0.8, grao=(('ruido', 12, 0.35),), mancha=0.35, escala_mancha=4, fundo=.6),
         'papel': material('papel', PAPEL, 0.95, grao=(('ruido', 5, 0.12), ('ruido', 40, 0.06)), mancha=0.07, escala_mancha=2.2),
         'linha': material('linha', LINHA, 0.8, mancha=0.1), 'fundo': material('fundo', '#1a0f09', 0.9),
         'fio': material('fio', '#f08a2c', 0.4, brilho=1.3), 'tinta': material('tinta', '#9a7a4c', 1.0),
@@ -127,7 +148,7 @@ class Peca:
         o = bpy.data.objects.new('f', c); o.data.materials.append(self.m[mat]); bpy.context.collection.objects.link(o)
         return o
 
-    def costura(self, contorno, z, ponto=6, vao=4.5, grosso=0.9, mat='linha', fechado=True):
+    def costura(self, contorno, z, ponto=5, vao=3.2, grosso=0.62, mat='linha', fechado=True):
         """Pontos de linha ao longo do contorno, todos do mesmo tamanho."""
         pts = [Vector(p) for p in contorno] + ([Vector(contorno[0])] if fechado else [])
         anda = [0.0]
@@ -151,7 +172,7 @@ class Peca:
                 pts = [(px * sx, py * sy) for px, py in pts]
                 self.chapa(pts if sx * sy > 0 else pts[::-1], z, 4.5, mat, 1.4)
                 r = max(1.5, t * .085)
-                self.rebite(sx * (x - t * .2), sy * (y - t * .2), z + 4.6, r, mat)
+                if rebites: self.rebite(sx * (x - t * .2), sy * (y - t * .2), z + 4.6, r, mat)
                 if rebites > 1:
                     self.rebite(sx * (x - t * .8), sy * (y - t * .11), z + 4.6, r * .7, mat); self.rebite(sx * (x - t * .11), sy * (y - t * .8), z + 4.6, r * .7, mat)
 
@@ -164,6 +185,27 @@ class Peca:
         dx, dy = math.cos(giro - math.pi / 2), math.sin(giro - math.pi / 2)
         inicio = pts[0]; rabo = [(inicio[0] + sx * dx * r * cauda * k + sx * math.cos(giro) * r * .5 * k * k, inicio[1] + dy * r * cauda * k + math.sin(giro) * r * .5 * k * k) for k in (1, .75, .5, .25)]
         self.fios([rabo + pts], z, grosso, mat, afina=True); self.rebite(*pts[-1], z, grosso * .9, mat)
+
+    def folha(self, x, y, comprido, giro, z, mat='gravado', gorda=.26):
+        """Uma folha entalhada, com o sulco no meio."""
+        c, s = math.cos(giro), math.sin(giro); lado = [(k / 10, gorda * math.sin(math.pi * (k / 10) ** .8)) for k in range(11)]
+        pts = [(u, v) for u, v in lado] + [(u, -v) for u, v in lado[-2:0:-1]]
+        self.chapa([(x + comprido * (u * c - v * s), y + comprido * (u * s + v * c)) for u, v in pts][::-1], z, 3.4, mat, 1.5)
+        self.fios([[(x + comprido * u * c, y + comprido * u * s) for u in (.08, .5, .9)]], z + 3.4, .55, 'sulco', afina=True)
+
+    def mandacaru(self, x, y, alto, z, mat='gravado'):
+        """O mandacaru entalhado: tronco e dois bracos, com as quinas marcadas."""
+        g = alto * .085; e = alto * .2
+        bracos = [[(x, y - alto * .5), (x, y + alto * .5)], [(x, y - alto * .16), (x - e * .7, y - alto * .13), (x - e, y - alto * .02), (x - e, y + alto * .22)], [(x, y - alto * .04), (x + e * .7, y - alto * .01), (x + e, y + alto * .1), (x + e, y + alto * .34)]]
+        for i, b in enumerate(bracos): self.fios([b], z, g if i == 0 else g * .78, mat)
+        for i, b in enumerate(bracos):
+            for d in (-.42, .42): self.fios([[(px + d * (g if i == 0 else g * .78), py) for px, py in (b if i == 0 else b[2:])]], z + g * .82, .5, 'sulco')
+
+    def florao(self, x, y, r, z, sx=1, sy=1, mat='gravado'):
+        """Canto entalhado: dois caracois e tres folhas que abrem do canto."""
+        self.voluta(x, y - sy * r * .95, r * .42, z, r * .10, mat, giro=.5 * sy, sx=sx, cauda=1.3); self.voluta(x - sx * r * .95, y, r * .42, z, r * .10, mat, giro=2.2 * sy, sx=sx, cauda=1.2)
+        for a, k in ((225, 1.15), (196, .85), (254, .85)):
+            g = math.radians(a); self.folha(x + sx * r * .1, y + sy * r * .1, r * k, math.atan2(math.sin(g) * sy, math.cos(g) * sx), z, mat)
 
     def ramo(self, x, y, comprido, z, mat='latao', sx=1, sy=1, grosso=1.6):
         """O arabesco deitado: a haste em onda com caracois dos dois lados."""
@@ -212,8 +254,9 @@ def janela(p, w, h):
 @peca('caixa', 240, 120, (24, 24, 24, 24))
 def caixa(p, w, h):
     w, h = w - 6, h - 6
-    p.chapa(redondo(w, h, 11), 0, 13, 'couro', 4); p.chapa(redondo(w - 26, h - 26, 5), 12, 2.4, 'couro', 1.2)
-    p.costura(redondo(w - 13, h - 13, 7), 13)
+    p.chapa(redondo(w, h, 11), 0, 13, 'couro', 4);
+    p.moldura_de_couro(w, h, 6, 0, 16, 'couro', 11, costura=False)
+    p.costura(redondo(w - 19, h - 19, 7), 13)
     for sx in (1, -1):
         for sy in (1, -1): p.rebite(sx * (w / 2 - 8.5), sy * (h / 2 - 8.5), 13, 3)
 
@@ -222,7 +265,7 @@ def caixa(p, w, h):
 def mesa(p, w, h):
     w, h = w - 8, h - 8
     p.chapa(redondo(w, h, 9), 0, 12, 'couro', 4); p.moldura_de_couro(w, h, 12, 0, 16, 'couro', 9, costura=False); p.costura(redondo(w - 13, h - 13, 6), 16)
-    p.chapa(redondo(w - 34, h - 34, 4), 11, 2.2, 'couro', 1.1); p.cantoneiras(w, h, 34, 15, rebites=3, folga=2)
+    p.cantoneiras(w, h, 34, 15, rebites=3, folga=2)
 
 
 @peca('faixa', 240, 60, (18, 26, 18, 26))
@@ -231,12 +274,28 @@ def faixa(p, w, h):
     p.moldura_de_couro(w, h, 9, 0, 13, 'couro', 6, costura=False); p.chapa(rasgado(w - 14, h - 14, 2.2, 8, 9), 3, 4, 'papel', 1); p.cantoneiras(w, h, 17, 12)
 
 
+@peca('tira', 240, 48, (14, 20, 14, 20))
+def tira(p, w, h):
+    p.chapa(rasgado(w - 8, h - 10, 3.2, 7, 12), 0, 4, 'papel', 1.4); p.fios([redondo(w - 20, h - 22, 2)], 4, .4, 'tinta', fechado=True)
+    for sx in (1, -1):
+        for sy in (1, -1): p.rebite(sx * (w / 2 - 10), sy * (h / 2 - 11), 4, 2.1)
+
+
+@peca('folha', 300, 150, (26, 30, 26, 30))
+def folha(p, w, h):
+    """O papel do objetivo, que pende da placa: aberto em cima, com cantoneira so embaixo."""
+    p.chapa(rasgado(w - 18, h - 8, 3, 8, 5), 3, 4, 'papel', 1.3)
+    for sx in (1, -1):
+        p.chapa(redondo(9, h - 4, 3, dx=sx * (w / 2 - 6)), 0, 11, 'couro', 3)
+        pts = [(sx * (w / 2 - 1), -h / 2 + 1), (sx * (w / 2 - 1), -h / 2 + 24), (sx * (w / 2 - 9), -h / 2 + 18), (sx * (w / 2 - 17), -h / 2 + 10), (sx * (w / 2 - 25), -h / 2 + 1)]; p.chapa(pts if sx > 0 else pts[::-1], 10, 4, 'latao', 1.4); p.rebite(sx * (w / 2 - 7), -h / 2 + 7, 14, 2.2)
+    p.chapa(redondo(w - 4, 9, 3, dy=-h / 2 + 6), 0, 11, 'couro', 3)
+
+
 @peca('titulo', 300, 84, (26, 60, 26, 60))
 def titulo(p, w, h):
     w, h = w - 6, h - 6
-    p.chapa(redondo(w, h, 9), 0, 13, 'couro', 4); p.moldura_de_couro(w, h, 8, 0, 17, 'couro', 9, costura=False); p.costura(redondo(w - 26, h - 26, 5), 13)
-    for sx in (1, -1):
-        for sy in (1, -1): p.voluta(sx * (w / 2 - 22), sy * (h / 2 - 21), 8, 14, 1.5, giro=.6 * sy, sx=sx, cauda=1.5); p.voluta(sx * (w / 2 - 41), sy * (h / 2 - 17), 5, 14, 1.1, giro=2.4 * sy, sx=sx, cauda=1.2)
+    p.chapa(redondo(w, h, 9), 0, 13, 'couro', 4); p.moldura_de_couro(w, h, 8, 0, 17, 'couro', 9, costura=False); p.costura(redondo(w - 23, h - 23, 5), 13)
+    for sy in (1, -1): p.florao(w / 2 - 15, sy * (h / 2 - 15), 15, 13, 1, sy)
 
 
 @peca('recursos', 620, 76, (20, 92, 22, 92))
@@ -249,20 +308,20 @@ def recursos(p, w, h):
         p.voluta(x + sx * 15, y - 17, 8.5, 9, 1.9, giro=.4, sx=sx, cauda=.8); p.voluta(x + sx * 34, y - 9, 5.5, 9, 1.5, giro=.4, sx=sx, cauda=.8); p.voluta(x + sx * 7, y - 36, 5.5, 9, 1.5, giro=.4, sx=sx, cauda=.6)
         p.fios([[(x, y - 1.5), (x + sx * 56, y - 1.5)]], 9, 1.7, 'latao', afina=True)
     p.chapa(redondo(corpo, alto, 6), 0, 14, 'couro', 4); p.moldura_de_couro(corpo, alto, 8, 0, 18, 'madeira', 6, costura=False)
-    p.costura(redondo(corpo - 24, alto - 24, 3), 14); p.cantoneiras(corpo, alto, 22, 17, rebites=2, folga=1)
+    p.cantoneiras(corpo, alto, 22, 17, rebites=2, folga=1)
 
 
 def aba(p, w, h, mat, viva):
     y0 = -h / 2 + 3; topo = h / 2 - 4; m = w / 2 - 16
     corpo = [(m - 8, topo), (-m + 8, topo), (-m, topo - 3), (-m, y0 + 14), (-m - 5, y0 + 6), (-w / 2 + 3, y0 + 4), (-w / 2 + 3, y0), (w / 2 - 3, y0), (w / 2 - 3, y0 + 4), (m + 5, y0 + 6), (m, y0 + 14), (m, topo - 3)]
     p.chapa(corpo, 0, 13 if viva else 9, mat, 3.4); p.fios([[(-w / 2 + 4, y0 + 3), (w / 2 - 4, y0 + 3)]], 13, 2.4, 'madeira')
-    p.costura([(m - 7, y0 + 10), (m - 7, topo - 7), (-m + 7, topo - 7), (-m + 7, y0 + 10)], 13 if viva else 9, fechado=False)
+    dentro = [(m - 13, topo - 5), (-m + 13, topo - 5), (-m + 5, topo - 8), (-m + 5, y0 + 9), (m - 5, y0 + 9), (m - 5, topo - 8)]
+    p.fios([dentro], 13 if viva else 9, .8, 'claro' if viva else 'escuro', fechado=True)
     if viva: p.fios([[(-m + 3, y0 + 9), (-m + 3, topo - 3), (m - 3, topo - 3), (m - 3, y0 + 9)]], 13, .9, 'fio')
-    for sx in (1, -1): p.rebite(sx * (m - 7), topo - 7, 13 if viva else 9, 2.6)
 
 
 @peca('aba', 170, 46, (16, 38, 14, 38))
-def aba_parada(p, w, h): aba(p, w, h, 'escuro', False)
+def aba_parada(p, w, h): aba(p, w, h, 'couro', False)
 
 
 @peca('aba-viva', 170, 46, (16, 38, 14, 38))
@@ -271,10 +330,13 @@ def aba_viva(p, w, h): aba(p, w, h, 'aceso', True)
 
 def cartao(p, w, h, vivo):
     w, h = w - 8, h - 8
-    p.chapa(redondo(w, h, 7), 0, 6, 'fundo', 2); p.moldura_de_couro(w, h, 12, 0, 14, 'aceso' if vivo else 'couro', 8)
-    p.chapa(rasgado(w - 20, h - 20, 2.4, 8, 7), 5, 3, 'papel', 1)
-    if vivo: p.fios([redondo(w - 24, h - 24, 3)], 13, 1.5, 'fio', fechado=True)
-    p.cantoneiras(w, h, 19, 13, folga=1)
+    p.chapa(redondo(w, h, 7), 0, 6, 'fundo', 2); p.chapa(redondo(w, h, 7), 0, 13, 'claro' if vivo else 'bronze', 3.4, [redondo(w - 17, h - 17, 3)[::-1]])
+    a, b, c = (w - 15) / 2, (h - 15) / 2, 11
+    arco = lambda sx, sy, raio, de: [(sx * a + raio * math.cos(math.radians(de - 15 * k)), sy * b + raio * math.sin(math.radians(de - 15 * k))) for k in range(7)]
+    cantos = ((1, 1, 270), (-1, 1, 360), (-1, -1, 90), (1, -1, 180))
+    p.chapa([q for sx, sy, de in cantos for q in arco(sx, sy, c, de)], 5, 3, 'papel', 1)
+    for sx, sy, de in cantos: p.chapa([(sx * a, sy * b)] + arco(sx, sy, c - 1, de)[::-1], 4, 5, 'claro' if vivo else 'bronze', 1); p.fios([arco(sx, sy, c, de)], 8.6, 1.1, 'latao'); p.rebite(sx * (a - 3), sy * (b - 3), 9, 2.4, 'latao')
+    if vivo: p.fios([redondo(w - 5, h - 5, 6)], 13, 1.7, 'fio', fechado=True)
 
 
 @peca('cartao', 150, 180, (25, 25, 25, 25))
@@ -292,7 +354,7 @@ def aro(p, w, h):
     p.moldura_de_couro(w - 12, h - 12, 7, 0, 12, 'madeira', 9, costura=False)
     p.chapa(circulo(r, 128), 4, 15, 'couro', 4, [circulo(r - 24, 128)[::-1]])
     for q in (r - 1, r - 23): p.chapa(circulo(q, 128), 4, 18, 'latao', 1.6, [circulo(q - 3.6, 128)[::-1]])
-    p.costura(circulo(r - 12, 128), 19)
+    p.fios([circulo(r - 12, 128)], 18.4, 1.0, 'escuro', fechado=True)
     for i in range(16):
         if i % 4: a = math.tau * i / 16; p.rebite((r - 12) * math.cos(a), (r - 12) * math.sin(a), 19, 2.6)
     for i in range(4):
@@ -302,14 +364,14 @@ def aro(p, w, h):
     for sx in (1, -1):
         for sy in (1, -1):
             x, y = sx * 121, sy * 121
-            if (sx, sy) == (-1, 1): p.sol(x - 1, y + 1, 15, 8)
-            else: p.rebite(x, y, 8, 5.5); p.voluta(x - sx * 19, y + sy * 8, 7, 9, 1.4, giro=.5 * sy, sx=sx, cauda=1.1); p.voluta(x + sx * 8, y - sy * 19, 7, 9, 1.4, giro=2.0 * sy, sx=sx, cauda=1.1)
+            if (sx, sy) == (-1, 1): p.sol(x - 1, y + 1, 16, 8, fundo='couro')
+            else: p.rebite(x, y, 8, 5.5); p.voluta(x - sx * 19, y + sy * 8, 7.5, 9, 1.8, 'claro', giro=.5 * sy, sx=sx, cauda=1.1); p.voluta(x + sx * 8, y - sy * 19, 7.5, 9, 1.8, 'claro', giro=2.0 * sy, sx=sx, cauda=1.1)
 
 
 @peca('medalhao', 100, 100)
 def medalhao(p, w, h):
     r = 46
-    p.chapa(circulo(r, 96), 0, 13, 'terracota', 4, [circulo(r - 14, 96)[::-1]])
+    p.chapa(circulo(r, 96), 0, 13, 'couro', 4, [circulo(r - 14, 96)[::-1]])
     for q, g in ((r + 1, 3.6), (r - 12, 3)): p.chapa(circulo(q, 96), 0, 16, 'latao', 1.5, [circulo(q - g, 96)[::-1]])
     for i in range(28):
         a = math.tau * i / 28; p.fios([[((r - 9) * math.cos(a), (r - 9) * math.sin(a)), ((r - 5) * math.cos(a + .09), (r - 5) * math.sin(a + .09))]], 13, 1.1, 'claro')
@@ -319,9 +381,7 @@ def medalhao(p, w, h):
 def botao(p, w, h, miolo, borda='couro', canto='latao', papel=False, liso=False):
     w, h = w - 8, h - 8
     if liso:
-        p.chapa(redondo(w, h, 8), 0, 13, miolo, 4); p.costura(redondo(w - 15, h - 15, 4), 13, 5, 4, .8)
-        for sx in (1, -1):
-            for sy in (1, -1): p.rebite(sx * (w / 2 - 7), sy * (h / 2 - 7), 13, 2.3)
+        p.chapa(redondo(w, h, 9), 0, 13, 'couro', 4.5, [redondo(w - 11, h - 11, 5)[::-1]]); p.chapa(redondo(w - 9, h - 9, 6), 0, 9, miolo, 2.5)
         return
     p.moldura_de_couro(w, h, 9, 0, 14, borda, 6, costura=False); p.chapa(redondo(w - 12, h - 12, 3), 0, 6, 'fundo', 1)
     if papel: p.chapa(rasgado(w - 15, h - 15, 1.8, 8, 3), 5, 3.4, 'papel', 1); p.fios([redondo(w - 27, h - 27, 2)], 8.6, .45, 'tinta', fechado=True)
@@ -337,17 +397,46 @@ def b2(p, w, h): botao(p, w, h, 'papel', papel=True)
 def b3(p, w, h): botao(p, w, h, 'escuro', liso=True)
 @peca('botao-ferrugem', 220, 60, (22, 24, 22, 24))
 def b4(p, w, h): botao(p, w, h, 'ferrugem', 'ferro', 'ferro')
+def grande(p, w, h, miolo):
+    w, h = w - 8, h - 8; t_ = 30
+    p.chapa(redondo(w, h, 6), 0, 6, 'fundo', 1); p.moldura_de_couro(w, h, 14, 0, 15, 'couro', 7, costura=False); p.costura(redondo(w - 14, h - 14, 3), 14.6, 4.6, 3, .75)
+    a, b, c = (w - 26) / 2, (h - 26) / 2, 8
+    arco = lambda sx, sy, de, k=1.0: [(sx * a * 1.0 + c * k * math.cos(math.radians(de - 15 * q)), sy * b + c * k * math.sin(math.radians(de - 15 * q))) for q in range(7)]
+    cantos = ((1, 1, 270), (-1, 1, 360), (-1, -1, 90), (1, -1, 180)); contorno = [q for sx, sy, de in cantos for q in arco(sx, sy, de)]
+    if miolo == 'papel':
+        p.chapa(rasgado(w - 25, h - 25, 2.2, 8, 3), 4, 4, 'papel', 1.2); p.fios([[(x * .965, y * .84) for x, y in contorno]], 8, .5, 'tinta', fechado=True)
+        for sx in (1, -1):
+            for sy in (1, -1): p.voluta(sx * (a - 15), sy * (b - 10), 5, 8, .7, 'tinta', giro=.5 * sy, sx=sx, cauda=1.6); p.voluta(sx * (a - 27), sy * (b - 8), 3.4, 8, .55, 'tinta', giro=2.2 * sy, sx=sx, cauda=1.4)
+    else:
+        p.chapa(contorno, 3, 9, miolo, 3.4); p.fios([[(x * .972, y * .86) for x, y in contorno]], 12, .8, 'sulco' if miolo == 'escuro' else 'claro', fechado=True)
+    p.cantoneiras(w, h, t_, 14, rebites=2, folga=2)
+    for sx in (1, -1):
+        for sy in (1, -1): p.fios([[(sx * (w / 2 - t_ + 3), sy * (h / 2 - 3)), (sx * (w / 2 - 14), sy * (h / 2 - 9)), (sx * (w / 2 - 9), sy * (h / 2 - 14)), (sx * (w / 2 - 3), sy * (h / 2 - t_ + 3))]], 18.6, .6, 'sulco')
+
+
+@peca('grande-terracota', 320, 84, (36, 44, 36, 44))
+def g1(p, w, h): grande(p, w, h, 'aceso')
+@peca('grande-pergaminho', 320, 84, (36, 44, 36, 44))
+def g2(p, w, h): grande(p, w, h, 'papel')
+@peca('grande-escuro', 320, 84, (36, 44, 36, 44))
+def g3(p, w, h):
+    w, h = w - 8, h - 8
+    p.chapa(redondo(w, h, 9), 0, 13, 'escuro', 4.5); p.costura(redondo(w - 16, h - 16, 5), 13, 4.6, 3, .7); p.fios([redondo(w - 34, h - 32, 5)], 12.9, .8, 'sulco', fechado=True)
+    for sx in (1, -1):
+        for sy in (1, -1): p.rebite(sx * (w / 2 - 11), sy * (h / 2 - 11), 13, 3.4)
+
+
 @peca('quadro-escuro', 80, 80, (20, 20, 20, 20))
 def q1(p, w, h): botao(p, w, h, 'escuro', liso=True)
 @peca('quadro-vivo', 80, 80, (20, 20, 20, 20))
-def q2(p, w, h): botao(p, w, h, 'aceso'); p.fios([redondo(w - 25, h - 25, 4)], 13, 1.2, 'fio', fechado=True)
+def q2(p, w, h): botao(p, w, h, 'aceso', liso=True); p.fios([redondo(w - 18, h - 18, 6)], 9.5, 1.3, 'fio', fechado=True)
 @peca('quadro-pergaminho', 80, 80, (20, 20, 20, 20))
 def q3(p, w, h): botao(p, w, h, 'papel', papel=True)
 
 
 @peca('redondo', 64, 64)
 def botao_redondo(p, w, h):
-    p.chapa(circulo(28), 0, 12, 'terracota', 4)
+    p.chapa(circulo(28), 0, 12, 'escuro', 4)
     for q in (30, 21): p.chapa(circulo(q), 0, 15, 'latao', 1.4, [circulo(q - 2.6)[::-1]])
     for i in range(4): a = math.tau * i / 4 + math.pi / 2; p.rebite(25.6 * math.cos(a), 25.6 * math.sin(a), 13, 2.4)
 
@@ -392,7 +481,7 @@ def pino(p, w, h): p.chapa(circulo(13), 0, 9, 'latao', 3); p.chapa(circulo(9), 8
 
 
 def caixinha(p, w, h):
-    p.chapa(redondo(w - 6, h - 6, 4), 0, 10, 'escuro', 3); p.costura(redondo(w - 14, h - 14, 2), 10, 3.2, 2.8, .55); p.cantoneiras(w - 6, h - 6, 10, 9)
+    p.chapa(redondo(w - 6, h - 6, 4), 0, 10, 'couro', 3, [redondo(w - 15, h - 15, 2)[::-1]]); p.chapa(redondo(w - 13, h - 13, 2), 0, 5, 'fundo', 1); p.cantoneiras(w - 6, h - 6, 10, 9)
 @peca('marcar', 34, 34)
 def marcar(p, w, h): caixinha(p, w, h)
 @peca('marcado', 34, 34)
@@ -441,7 +530,7 @@ def cantoneira(p, w, h):
 
 
 @peca('contador', 34, 34)
-def contador(p, w, h): p.chapa([((15.2 + (1.1 if i % 2 else -.4)) * math.cos(math.tau * i / 40), (15.2 + (1.1 if i % 2 else -.4)) * math.sin(math.tau * i / 40)) for i in range(40)], 0, 9, 'terracota', 3); p.fios([circulo(11, 48)], 9, .9, 'latao', fechado=True)
+def contador(p, w, h): p.chapa(redondo(w - 5, h - 5, 6), 0, 8, 'ferrugem', 3); p.fios([redondo(w - 12, h - 12, 4)], 8, .7, 'latao', fechado=True)
 
 
 @peca('selo', 76, 76)
@@ -462,25 +551,99 @@ def seta(p, w, h):
     p.chapa(v(1.6), 0, 9, 'couro', 3); p.chapa([(x * .82 - .4, y * .82) for x, y in v(0)], 8, 6, 'latao', 2.2); p.rebite(3, 11, 14, 1.6); p.rebite(3, -11, 14, 1.6)
 
 
-@peca('placa', 480, 300)
-def placa(p, w, h):
-    """O letreiro do menu: a placa de couro sob o chapeu, com o nome em latao."""
-    base = [(216, 78), (150, 82), (96, 88), (-96, 88), (-150, 82), (-216, 78), (-222, 60), (-222, -56), (-212, -70), (-120, -74), (-86, -88), (-52, -116), (0, -130), (52, -116), (86, -88), (120, -74), (212, -70), (222, -56), (222, 60)]
-    p.chapa(base, 0, 16, 'couro', 6); p.chapa([(x * .965, y * .95) for x, y in base], 12, 7, 'claro', 3); p.costura([(x * .915, y * .87) for x, y in base], 19, 8, 5.5, 1.2)
-    p.cantoneiras(436, 134, 38, 18, rebites=2)
-    aba_do_chapeu = [(-104 + 208 * k / 40, 62 + 26 * math.sin(math.pi * k / 40)) for k in range(41)] + [(104 - 208 * k / 40, 74 + 68 * math.sin(math.pi * k / 40) ** .55) for k in range(41)]
-    p.chapa(aba_do_chapeu, 14, 20, 'couro', 7); p.costura([(x * .9, 78 + (y - 78) * .84) for x, y in aba_do_chapeu[41:]], 34, 7, 5, 1.1, fechado=False)
-    p.fios([[(-100 + 200 * k / 40, 66 + 27 * math.sin(math.pi * k / 40)) for k in range(41)]], 32, 3, 'latao')
-    p.sol(0, 116, 18, 33, fundo='couro')
+# ------------------------------------------------------------------ os recursos da barra: um modelo pequeno por recurso
+def solido(p, forma, x, y, z, escala, giro, mat, chanfro=0.0, semente=0):
+    """Um corpo solto, em pixels: 'cubo', 'bola' ou 'rolo'; `semente` amassa a bola em pedra."""
+    if forma == 'cubo': bpy.ops.mesh.primitive_cube_add(size=1)
+    elif forma == 'rolo': bpy.ops.mesh.primitive_cylinder_add(vertices=36, radius=.5, depth=1)
+    else: bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2 if semente else 4, radius=.5)
+    o = bpy.context.object; s = random.Random(semente)
+    if semente:
+        for v in o.data.vertices: v.co *= 1 + (s.random() - .5) * .34
+    o.scale = [e * U for e in escala]; o.rotation_euler = [math.radians(g) for g in giro]; o.location = (x * U, y * U, z * U)
+    if chanfro: m = o.modifiers.new('b', 'BEVEL'); m.width, m.segments = chanfro * U, 3
+    if forma != 'cubo' and not semente: bpy.ops.object.shade_smooth()
+    o.data.materials.append(p.m[mat]); return o
+
+
+@peca('recurso-tabua', 44, 44)
+def r_tabua(p, w, h):
+    for i, (y, g) in enumerate(((-8, 26), (0, 26), (8, 26))): solido(p, 'cubo', (i - 1) * -3, y - 1, 8 + i * 5, (38, 9, 6), (18, 0, g), 'tabua', 1)
+
+
+@peca('recurso-pedra', 44, 44)
+def r_pedra(p, w, h):
+    for i, (x, y, t_) in enumerate(((-9, -6, 23), (10, -7, 21), (1, 8, 24))): solido(p, 'bola', x, y, 10 + i * 3, (t_, t_ * .9, t_ * .8), (20, 10 * i, 40 * i), 'pedra', semente=3 + i)
+
+
+@peca('recurso-carvao', 44, 44)
+def r_carvao(p, w, h):
+    solido(p, 'bola', 0, -4, 7, (26, 18, 10), (0, 0, 0), 'brasa')
+    for i, (x, y, t_) in enumerate(((-10, -6, 20), (10, -5, 19), (0, 7, 22), (1, -10, 14))): solido(p, 'bola', x, y, 11 + i * 2, (t_, t_ * .85, t_ * .8), (15 * i, 30, 50 * i), 'carvao', semente=11 + i)
+
+
+@peca('recurso-ouro', 44, 44)
+def r_ouro(p, w, h):
+    for i, (x, y, t_) in enumerate(((-10, -7, 19), (9, -8, 19), (0, 6, 21), (-1, -5, 13))): solido(p, 'bola', x, y, 10 + i * 3, (t_, t_ * .9, t_ * .8), (15 * i, 40, 70 * i), 'pepita', semente=21 + i)
+
+
+@peca('recurso-ferro', 44, 44)
+def r_ferro(p, w, h):
+    for i, (x, y) in enumerate(((-6, -8), (8, -4), (0, 7))): solido(p, 'cubo', x, y, 8 + i * 6, (28, 11, 9), (24, 0, 24), 'aco', 2)
+
+
+@peca('recurso-comida', 44, 44)
+def r_comida(p, w, h):
+    solido(p, 'bola', 0, -5, 12, (32, 28, 26), (0, 0, 0), 'barro'); solido(p, 'rolo', 0, 7, 16, (20, 20, 10), (-62, 0, 0), 'barro', 1); solido(p, 'rolo', 0, 12, 19, (25, 25, 4), (-62, 0, 0), 'barro', 1); solido(p, 'rolo', 0, 13.4, 21, (18, 18, 4), (-62, 0, 0), 'fundo')
+    p.fios([[(-15.5 + i * 3.1, -4 - 3 * math.sin(i / 10 * math.pi)) for i in range(11)]], 25, .9, 'papel')
+
+
+@peca('recurso-armas', 44, 44)
+def r_armas(p, w, h):
     for sx in (1, -1):
-        p.chapa([(sx * 50 + (13 if i % 2 == 0 else 5.6) * math.sin(math.tau * i / 16), 108 + (13 if i % 2 == 0 else 5.6) * math.cos(math.tau * i / 16)) for i in range(16)], 34, 5, 'latao', 2)
-        p.voluta(sx * 128, 94, 14, 16, 3, 'madeira', giro=.5, sx=sx, cauda=1.6); p.voluta(sx * 166, 88, 9, 16, 2.4, 'madeira', giro=.5, sx=sx, cauda=1.4)
-        p.voluta(sx * 128, -86, 13, 10, 3, 'madeira', giro=-.5, sx=sx, cauda=-1.4); p.voluta(sx * 162, -80, 9, 10, 2.4, 'madeira', giro=-.5, sx=sx, cauda=-1.2)
-        x = sx * 187  # o mandacaru gravado dos dois lados
-        p.fios([[(x, -44), (x, 34)], [(x, -14), (x - 12, -10), (x - 12, 12)], [(x, -4), (x + 12, 0), (x + 12, 20)]], 20, 3.4, 'couro')
-    letra(p, 'PIANCÓ', 0, 4, 78, 5, 20); letra(p, 'FERRO E MANDACARU', 0, -46, 25, 2.4, 20)
-    for sx in (1, -1): p.voluta(sx * 17, -88, 10, 20, 1.9, 'couro', giro=.6, sx=sx, cauda=1.2)
-    p.rebite(0, -106, 20, 4)
+        g = lambda pts: [((x * .72 - y * .69) * sx, x * .69 + y * .72) for x, y in pts]
+        lamina = g([(-7, -3), (14, -3.6), (20, -2), (24, 3.5), (12, 4), (-7, 2.4)]); z = 8 if sx > 0 else 13
+        p.chapa(lamina if sx > 0 else lamina[::-1], z, 4, 'aco', 1.4); cabo = g([(-21, -2.6), (-8, -2.6), (-8, 2.6), (-21, 3.2)]); p.chapa(cabo if sx > 0 else cabo[::-1], z - 1, 6, 'claro', 2); guarda = g([(-9.5, -5), (-6.5, -5), (-6.5, 5), (-9.5, 5)]); p.chapa(guarda if sx > 0 else guarda[::-1], z, 6, 'latao', 1.4)
+
+
+@peca('recurso-armaduras', 44, 44)
+def r_armaduras(p, w, h):
+    meio = [(3, 17), (8, 19), (14, 15), (17, 6), (13, 3), (14, -17), (2, -19)]
+    for sx in (1, -1):
+        corpo = [(x * sx, y) for x, y in meio]; p.chapa(corpo[::-1] if sx > 0 else corpo, 4, 8, 'claro', 2.4); p.fios([[(sx * 3.6, 13), (sx * 3.6, -16)]], 12.4, .8, 'linha'); p.rebite(sx * 9, 9, 12, 2); p.fios([[(sx * 5, -8), (sx * 12, -7)]], 12.3, .9, 'escuro')
+    for y in (8, 1, -6): p.fios([[(-3.5, y), (3.5, y - 2)]], 13, 1, 'papel')
+
+
+@peca('placa', 520, 330)
+def placa(p, w, h):
+    """O letreiro do menu: a placa de couro entalhado sob o chapeu, com o nome em ouro velho."""
+    y1, y0, x1, q = 78, -84, 238, 16
+    lobo = [(x1 - q, y0), (112, y0 - 1), (96, y0 - 5), (82, y0 - 15), (68, y0 - 32), (50, y0 - 46), (26, y0 - 55), (0, y0 - 58)]
+    meia = [(0, y1), (x1 - q, y1), (x1 - q * .3, y1 - q * .3), (x1, y1 - q), (x1, y0 + q), (x1 - q * .3, y0 + q * .3)] + lobo
+    base = [(-x, y) for x, y in meia[1:-1]] + [(x, y) for x, y in meia[::-1]]
+    centro = -8
+    for sx in (1, -1):  # talha de madeira que sai por tras da placa, em cima e embaixo
+        for x, y, r_, g, s in ((150, 94, 17, .5, 1), (196, 89, 11, .5, 1), (150, -102, 17, -.5, -1), (196, -95, 11, -.5, -1)):
+            p.voluta(sx * x, y, r_, 4, r_ * .30, 'madeira', giro=g, sx=sx, cauda=1.7 * s)
+        p.folha(sx * 122, 88, 34, math.radians(24 if sx > 0 else 156), 3, 'madeira'); p.folha(sx * 120, -96, 32, math.radians(-26 if sx > 0 else 206), 3, 'madeira')
+    p.chapa(base, 6, 16, 'couro', 6); p.chapa([(x * .958, centro + (y - centro) * .925) for x, y in base], 18, 6, 'placa', 2.6); p.fios([[(x * .958, centro + (y - centro) * .925) for x, y in base]], 21.5, 1.1, 'sulco', fechado=True); p.costura([(x * .925, centro + (y - centro) * .865) for x, y in base], 24, 7, 4.6, 1.15)
+    p.cantoneiras(2 * x1, y1 - y0, 46, 22, rebites=0, folga=2)
+    for sx in (1, -1):
+        for y in (y1 - 9, y0 + 9): p.rebite(sx * (x1 - 9), y, 26, 6.5)
+        p.mandacaru(sx * 190, -6, 88, 23); p.folha(sx * 178, -50, 24, math.radians(20 if sx > 0 else 160), 23); p.folha(sx * 202, -50, 20, math.radians(150 if sx > 0 else 30), 23)
+        p.voluta(sx * 172, 48, 8, 24, 1.5, 'gravado', giro=.5, sx=sx, cauda=1.8); p.voluta(sx * 192, 52, 5, 24, 1.2, 'gravado', giro=2.2, sx=sx, cauda=1.4)
+        p.folha(0, -118, 34, math.radians(90 - sx * 38), 23); p.folha(sx * 6, -121, 24, math.radians(90 - sx * 66), 25)
+    p.folha(0, -120, 44, math.radians(90), 24, gorda=.2)
+    # o chapeu: a aba dobrada, a fita com rebites por baixo e as estrelas
+    p.chapa([(-86 + 172 * k / 30, 74 + 28 * math.sin(math.pi * k / 30)) for k in range(31)][::-1] + [(-86 + 172 * k / 30, 52) for k in range(31)], 20, 5, 'sulco', 1)  # a sombra por dentro da copa
+    fita = [(-78 + 156 * k / 30, 60 - 11 * math.sin(math.pi * k / 30)) for k in range(31)]; p.fios([fita], 27, 8, 'couro')
+    for k in range(5): p.rebite(-52 + 26 * k, 60 - 11 * math.sin(math.pi * (26 + 26 * k) / 156), 35, 2.6)
+    aba_do_chapeu = [(-112 + 224 * k / 40, 50 + 32 * math.sin(math.pi * k / 40)) for k in range(41)] + [(112 - 224 * k / 40, 66 + 86 * math.sin(math.pi * k / 40) ** .6) for k in range(41)]
+    p.chapa(aba_do_chapeu, 28, 18, 'claro', 7); p.costura([(x * .92, 92 + (y - 92) * .86) for x, y in aba_do_chapeu[41:]], 46, 6.4, 4.2, 1.05, fechado=False); p.costura([(x * .9, y + 7) for x, y in aba_do_chapeu[2:39]], 45.6, 6.4, 4.2, 1.05, fechado=False)
+    p.sol(0, 124, 21, 43, fundo='couro')
+    for sx in (1, -1):
+        p.chapa([(sx * 58 + (17 if i % 2 == 0 else 9.5) * math.sin(math.tau * i / 16), 112 + (17 if i % 2 == 0 else 9.5) * math.cos(math.tau * i / 16)) for i in range(16)], 44, 5, 'latao', 2); p.chapa(circulo(6, 32, sx * 58, 112), 48, 3, 'sulco', .8); p.rebite(sx * 58, 112, 50, 3)
+    letra(p, 'PIANCÓ', 0, -4, 98, 7, 24); letra(p, 'FERRO E MANDACARU', 0, -57, 29, 3.4, 24)
 
 
 def letra(p, texto, x, y, corpo, alto, z):
@@ -493,8 +656,8 @@ def letra(p, texto, x, y, corpo, alto, z):
 # ------------------------------------------------------------------ a mesa de luz
 def cena(w, h):
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    s = bpy.context.scene; r = s.render
-    r.engine = 'CYCLES'; s.cycles.samples, s.cycles.use_denoising, s.cycles.seed, s.cycles.max_bounces = 72, True, 7, 5
+    s = bpy.context.scene; r = s.render; ALTURA[0] = h
+    r.engine = 'CYCLES'; s.cycles.samples, s.cycles.use_denoising, s.cycles.seed, s.cycles.max_bounces = int(os.environ.get('HUD_AMOSTRAS', 48)), True, 7, 5
     r.film_transparent, r.resolution_x, r.resolution_y, r.resolution_percentage = True, w * DOBRO, h * DOBRO, 100
     s.view_settings.view_transform, s.view_settings.look = 'Standard', 'None'
     r.image_settings.file_format, r.image_settings.color_mode, r.image_settings.quality = 'WEBP', 'RGBA', 92
@@ -506,7 +669,7 @@ def cena(w, h):
     mundo = bpy.data.worlds.new('ceu'); s.world = mundo; mundo.use_nodes = True; n, liga = mundo.node_tree.nodes, mundo.node_tree.links
     g = n.new('ShaderNodeTexGradient'); mapa = n.new('ShaderNodeMapping'); mapa.inputs['Rotation'].default_value = (0, 0, math.radians(-90)); mapa.inputs['Location'].default_value = (.5, 0, 0); mapa.inputs['Scale'].default_value = (.5, .5, .5)
     liga.new(n.new('ShaderNodeTexCoord').outputs['Generated'], mapa.inputs[0]); liga.new(mapa.outputs[0], g.inputs[0])
-    rampa = n.new('ShaderNodeValToRGB'); e = rampa.color_ramp.elements; e[0].color, e[1].color = (.05, .03, .02, 1), (1.0, .82, .58, 1); e[0].position, e[1].position = .25, .8
+    rampa = n.new('ShaderNodeValToRGB'); e = rampa.color_ramp.elements; e[0].color, e[1].color = (.05, .03, .02, 1), (1.0, .88, .70, 1); e[0].position, e[1].position = .25, .8
     liga.new(g.outputs[0], rampa.inputs[0]); fundo = next(x for x in n if x.type == 'BACKGROUND'); liga.new(rampa.outputs[0], fundo.inputs[0]); fundo.inputs[1].default_value = .85
     return s
 
@@ -520,7 +683,17 @@ def main():
     for nome, (w, h, _corte, faz) in CATALOGO.items():
         if so and nome not in so: continue
         s = cena(w, h); faz(Peca(materiais()), w, h); s.render.filepath = os.path.join(pasta, f'{nome}.webp'); bpy.ops.render.render(write_still=True)
-    cortes = {n: {'largura': w, 'altura': h, **({} if c is None else {'corte': list(c)})} for n, (w, h, c, _f) in CATALOGO.items()}
+    LUZ = {}
+
+    def cor(nome):
+        """A cor do meio da peca pronta, em sRGB de 0 a 255: o teste confere o tom do couro por ela."""
+        if not os.path.exists(os.path.join(pasta, f'{nome}.webp')): return None
+        im = bpy.data.images.load(os.path.join(pasta, f'{nome}.webp')); L, A = im.size; px = im.pixels[:]
+        meio = lambda a, b: [sum(px[(y * L + x) * 4 + k] for y in range(int(A * a), int(A * b), 2) for x in range(L * 2 // 5, L * 3 // 5, 2)) for k in range(3)]
+        LUZ[nome] = [round(sum(meio(.62, .74)), 1), round(sum(meio(.26, .38)), 1)]
+        soma = [sum(px[(y * L + x) * 4 + k] for y in range(A * 2 // 5, A * 3 // 5, 2) for x in range(L * 2 // 5, L * 3 // 5, 2)) for k in range(4)]
+        return [round(255 * v / soma[3]) for v in soma[:3]] if soma[3] > 0 else None
+    cortes = {n: {'largura': w, 'altura': h, **({} if c is None else {'corte': list(c), 'cor': cor(n), 'luz': LUZ.get(n)})} for n, (w, h, c, _f) in CATALOGO.items()}
     with open(os.path.join(pasta, 'cortes.json'), 'w', encoding='utf8', newline='\n') as f: f.write(json.dumps(cortes, indent=1) + '\n')
 
 

@@ -1223,8 +1223,8 @@
    "ferramenta": "Blender 5.2",
    "script": "tools/sertao/blender/gerar_hud.py",
    "licenca": "propria do projeto",
-   "bytes": 6570,
-   "sha256": "fde45b5497e9bff236724059041c2e811ced969bd5cefebc659fd999f200eade"
+   "bytes": 5342,
+   "sha256": "bd08940b03c471b70229e64231135f2cdbb98f9f5a6cda5741fa783734c994c1"
   },
   {
    "id": "gibao/aba",
@@ -1236,8 +1236,8 @@
    "ferramenta": "Blender 5.2",
    "script": "tools/sertao/blender/gerar_hud.py",
    "licenca": "propria do projeto",
-   "bytes": 5604,
-   "sha256": "c18be5d00a457384ff7f59f1a678646d52eecfd943f7d2151a0efe4462de6912"
+   "bytes": 4066,
+   "sha256": "fd52326ce119a3a549d73449683df12a5e1ef621a2e3a139804bf59016992264"
   },
   {
    "id": "gibao/aro",
@@ -1249,8 +1249,8 @@
    "ferramenta": "Blender 5.2",
    "script": "tools/sertao/blender/gerar_hud.py",
    "licenca": "propria do projeto",
-   "bytes": 53482,
-   "sha256": "9cbe2b71df24cab91c8f8684ea6874c771c4022d1327246aa6d0b0f5459e9113"
+   "bytes": 44140,
+   "sha256": "9fd35beac9e0822b34eecc3a2b0e497c364dd5f17a452912554332ebd46829ee"
   },
   {
    "id": "gibao/barra-couro",
@@ -1262,8 +1262,8 @@
    "ferramenta": "Blender 5.2",
    "script": "tools/sertao/blender/gerar_hud.py",
    "licenca": "propria do projeto",
-   "bytes": 4494,
-   "sha256": "464edf5789b1c3b075706852cf0545eba479e4c26e7b6721db6dd3441d9cf8e3"
+   "bytes": 4042,
+   "sha256": "42e78dae7b58022fa7a451830a3a9eb5efdf70555d0a5a7c66469a234a221ce2"
   },
   {
    "id": "gibao/barra-sol",
@@ -1275,8 +1275,8 @@
    "ferramenta": "Blender 5.2",
    "script": "tools/sertao/blender/gerar_hud.py",
    "licenca": "propria do projeto",
-   "bytes": 12056,
-   "sha256": "7bd63b1b71cbb5ada7a63b7f0af1a3b0e061bdde2eabcce9aa9450daf490a568"
+   "bytes": 11710,
+   "sha256": "5fb5ebc35d82ea88bf441c19a3bc778ed09744da591517996993c1341db3873a"
   },
   {
    "id": "gibao/botao-escuro",
@@ -1288,8 +1288,8 @@
    "ferramenta": "Blender 5.2",
    "script": "tools/sertao/blender/gerar_hud.py",
    "licenca": "propria do projeto",
-   "bytes": 11346,
-   "sha256": "c6a0f38b4c809e2e666377ce518e1f5691b37c21163030d7be4871cc37cbf00c"
+   "bytes": 5496,
+   "sha256": "14e0b25ad328d084808669e9b439a0784dc3838fcbc0dc099f0f0b7f5a889921"
   },
   {
    "id": "gibao/botao-ferrugem",
@@ -1301,8 +1301,8 @@
    "ferramenta": "Blender 5.2",
    "script": "tools/sertao/blender/gerar_hud.py",
    "licenca": "propria do projeto",
-   "bytes": 9768,
-   "sha256": "d6315510c9a10fb0ff418ba085e8eaeef46150cc72a26ecf5bacd5de010f24ea"
+   "bytes": 8884,
+   "sha256": "09a139870a865594fd99a011d97582a5743cd7b69d0cf439e2d0d54b8f99fd90"
   },
   {
    "id": "gibao/botao-pergaminho",
@@ -1314,8 +1314,8 @@
    "ferramenta": "Blender 5.2",
    "script": "tools/sertao/blender/gerar_hud.py",
    "licenca": "propria do projeto",
-   "bytes": 7088,
-   "sha256": "0fa1d0b3fae4d2ea03cb8b3ca96facf5c4a1a38327dc686d948426248382081d"
+   "bytes": 6354,
+   "sha256": "268893cacf47def189724b0b6d0f0559dcedbc4a45dfa2314f400981864820fd"
   },
   {
    "id": "gibao/botao-terracota",
@@ -1327,8 +1327,8 @@
    "ferramenta": "Blender 5.2",
    "script": "tools/sertao/blender/gerar_hud.py",
    "licenca": "propria do projeto",
-   "bytes": 10438,
-   "sha256": "76b8730d8ce44aa642cbc338dc334312c5b233c779f61a65021d2bf46eadae00"
+   "bytes": 9050,
+   "sha256": "de68f7d92a79122662db54fa0d67318b4c1bbc5a35eac96f3c9b1a8bc8d4e28e"
   },
   {
    "id": "gibao/caixa",
@@ -1340,8 +1340,8 @@
    "ferramenta": "Blender 5.2",
    "script": "tools/sertao/blender/gerar_hud.py",
    "licenca": "propria do projeto",
-   "bytes": 22074,
-   "sha256": "61e4e2f6fc9bcfeb1c457c89e15be7b0288800b7b250ede62bc27acc748bac22"
+   "bytes": 14876,
+   "sha256": "63e85d893936223023f070cff2da6a858a6bda9b55f1817231189d0d32c26067"
   },
   {
    "id": "gibao/cantoneira",
@@ -1353,8 +1353,8 @@
    "ferramenta": "Blender 5.2",
    "script": "tools/sertao/blender/gerar_hud.py",
    "licenca": "propria do projeto",
-   "bytes": 2616,
-   "sha256": "3322756faf9181298cbf97babd92b8bad0e4e92c53212e66b8c2194220ec1e7f"
+   "bytes": 2578,
+   "sha256": "159ee181b1e257dee86f5eead095bca474e1eb52b8cf45cd89be43ea5f491ef2"
   },
   {
    "id": "gibao/cartao-vivo",
@@ -1366,8 +1366,8 @@
    "ferramenta": "Blender 5.2",
    "script": "tools/sertao/blender/gerar_hud.py",
    "licenca": "propria do projeto",
-   "bytes": 12188,
-   "sha256": "8a46c7a2fbec62fea0cec4f08f00b7f1ea5ef93ff8c6d75a94e7ed1cce3c9ca9"
+   "bytes": 7820,
+   "sha256": "6f34ccd0e5d267362886569b10bc869117dae6bf5c676e158a114d656407d9ce"
   },
   {
    "id": "gibao/cartao",
@@ -1379,8 +1379,8 @@
    "ferramenta": "Blender 5.2",
    "script": "tools/sertao/blender/gerar_hud.py",
    "licenca": "propria do projeto",
-   "bytes": 12478,
-   "sha256": "4143fa2caee26be2ef771b0cdc324448cc83b04c5c290d2f8b310d8b4eb68d50"
+   "bytes": 7432,
+   "sha256": "6545124ec2526fe08bc269ef9aba39a72b56e7a085c771c49e2fe587ae0c2545"
   },
   {
    "id": "gibao/chave-ligada",
@@ -1392,8 +1392,8 @@
    "ferramenta": "Blender 5.2",
    "script": "tools/sertao/blender/gerar_hud.py",
    "licenca": "propria do projeto",
-   "bytes": 2600,
-   "sha256": "835292bbafdd1b54d6ac72a57b0c599b6db848fb1f5419d8c4874ccf11b788b9"
+   "bytes": 2436,
+   "sha256": "840a4ce7b046809bbeb18226d5cf34def62f88aef24cc57c6034302e4b487612"
   },
   {
    "id": "gibao/chave",
@@ -1405,8 +1405,8 @@
    "ferramenta": "Blender 5.2",
    "script": "tools/sertao/blender/gerar_hud.py",
    "licenca": "propria do projeto",
-   "bytes": 2290,
-   "sha256": "637ca7a7111c1dfd7a708cc5b7fe1212f4bc6624e42d0f81587a745a20bc8861"
+   "bytes": 2158,
+   "sha256": "7477ea29caeb5217ef384662789e7467de310163109ecb84a70ac17ab972c4f1"
   },
   {
    "id": "gibao/cheio-ambar",
@@ -1418,8 +1418,8 @@
    "ferramenta": "Blender 5.2",
    "script": "tools/sertao/blender/gerar_hud.py",
    "licenca": "propria do projeto",
-   "bytes": 2140,
-   "sha256": "61d8c561df4e1f94e41718eea65b76ae44dbd57be7d0a6f33c4dcec8b0e0e45b"
+   "bytes": 2192,
+   "sha256": "a0bdcbc9e37a28b8f2b0f6676dc9117693c93018736fd408c79e2f2eaa1cbd92"
   },
   {
    "id": "gibao/cheio-verde",
@@ -1431,8 +1431,8 @@
    "ferramenta": "Blender 5.2",
    "script": "tools/sertao/blender/gerar_hud.py",
    "licenca": "propria do projeto",
-   "bytes": 1808,
-   "sha256": "69f1693ea2897bf95691e69ecf53b91f17a49d9648d55d1f775efeffe09ec68e"
+   "bytes": 1802,
+   "sha256": "291ec35ee4bcb308099ee3fd1d518ffeef2c4ad9394820a3f579f8887c016031"
   },
   {
    "id": "gibao/cheio-vermelho",
@@ -1444,8 +1444,8 @@
    "ferramenta": "Blender 5.2",
    "script": "tools/sertao/blender/gerar_hud.py",
    "licenca": "propria do projeto",
-   "bytes": 2052,
-   "sha256": "05efe14875ca63d03d02dab300b80dd32582c237b58a81065d3a76baefe1cbf1"
+   "bytes": 2004,
+   "sha256": "5be33ae1e65b868e13724c9be88d551d3f08ce24e0aff2a5f0686fba24df7f1a"
   },
   {
    "id": "gibao/contador",
@@ -1457,8 +1457,8 @@
    "ferramenta": "Blender 5.2",
    "script": "tools/sertao/blender/gerar_hud.py",
    "licenca": "propria do projeto",
-   "bytes": 2306,
-   "sha256": "57736de00b34bbce7c5e3aaefce994c08060412ffa066b1abfe69bc3d1cf169a"
+   "bytes": 1580,
+   "sha256": "29c0351221a5200e68ba87a017f7b56bd4fa470867828202f310d5af32c3e01b"
   },
   {
    "id": "gibao/cortes",
@@ -1470,8 +1470,8 @@
    "ferramenta": "Blender 5.2",
    "script": "tools/sertao/blender/gerar_hud.py",
    "licenca": "propria do projeto",
-   "bytes": 3113,
-   "sha256": "07ecb45889ca00eef854dd4efedff9263e81c7145782662f72e338a263707aec"
+   "bytes": 6092,
+   "sha256": "cd4122b92b75cc9f73b51d820f75eb2ca69f61f933632887f64084c11cecadd3"
   },
   {
    "id": "gibao/cursor-1x",
@@ -1483,8 +1483,8 @@
    "ferramenta": "Blender 5.2",
    "script": "tools/sertao/blender/gerar_hud.py",
    "licenca": "propria do projeto",
-   "bytes": 2605,
-   "sha256": "ee8465b3f6055e9d3f436cc166f04c2d63a561cce9a0a581a13e21edb0af2085"
+   "bytes": 2610,
+   "sha256": "5fdae1017537aed6f3e8b2150353d84a51910906a2619632d47c53e19d57fbb8"
   },
   {
    "id": "gibao/cursor",
@@ -1496,8 +1496,8 @@
    "ferramenta": "Blender 5.2",
    "script": "tools/sertao/blender/gerar_hud.py",
    "licenca": "propria do projeto",
-   "bytes": 2200,
-   "sha256": "332e7e1b753ab7578e516f5e13296db12b27e7876a78a569040c21474cd85c61"
+   "bytes": 2054,
+   "sha256": "8725914d4aef3359f799d03ec9c25a766edf6546aec93d0bdd250c96f3c5258a"
   },
   {
    "id": "gibao/divisor-sol",
@@ -1509,8 +1509,8 @@
    "ferramenta": "Blender 5.2",
    "script": "tools/sertao/blender/gerar_hud.py",
    "licenca": "propria do projeto",
-   "bytes": 18470,
-   "sha256": "eee331df4d66b2fb41b5442632fd9361b25f33450c3d0dc5c1fb3887f5a404e9"
+   "bytes": 17020,
+   "sha256": "7b82c07904c2892665375643f2c25c12df73528bb31e2ae3c1084c9e215339a8"
   },
   {
    "id": "gibao/divisor",
@@ -1522,8 +1522,8 @@
    "ferramenta": "Blender 5.2",
    "script": "tools/sertao/blender/gerar_hud.py",
    "licenca": "propria do projeto",
-   "bytes": 8120,
-   "sha256": "f187695bcb41e8869d45f72d5148d7e72665d38822fc34d38d806140fa53d371"
+   "bytes": 8006,
+   "sha256": "bc116bdb51dab45a63f5d82440f54d90e04d636baca52500ff052f4d9f759334"
   },
   {
    "id": "gibao/faixa",
@@ -1535,8 +1535,60 @@
    "ferramenta": "Blender 5.2",
    "script": "tools/sertao/blender/gerar_hud.py",
    "licenca": "propria do projeto",
-   "bytes": 6850,
-   "sha256": "1b58066bcb39e3d14e3f51de783766e6fe9b340eb16b82df59234c1618c3d583"
+   "bytes": 5774,
+   "sha256": "83732c16683ea5f426a03c336eead7df0c8bc4345cfe7ba5bbd81c8806d7dfe3"
+  },
+  {
+   "id": "gibao/folha",
+   "grupo": "gibao",
+   "nome": "folha",
+   "arquivo": "gibao/folha.webp",
+   "creditos": 0,
+   "origem": "modelo proprio, feito por script",
+   "ferramenta": "Blender 5.2",
+   "script": "tools/sertao/blender/gerar_hud.py",
+   "licenca": "propria do projeto",
+   "bytes": 11612,
+   "sha256": "d2505cfcac3fd85e883c241d1711369acdadef4c08465412947a93ac24f7b221"
+  },
+  {
+   "id": "gibao/grande-escuro",
+   "grupo": "gibao",
+   "nome": "grande-escuro",
+   "arquivo": "gibao/grande-escuro.webp",
+   "creditos": 0,
+   "origem": "modelo proprio, feito por script",
+   "ferramenta": "Blender 5.2",
+   "script": "tools/sertao/blender/gerar_hud.py",
+   "licenca": "propria do projeto",
+   "bytes": 14584,
+   "sha256": "e0c8db3ef86053b5eb260dbecde36cdda97c64d00ba4a8589830f2103afc3655"
+  },
+  {
+   "id": "gibao/grande-pergaminho",
+   "grupo": "gibao",
+   "nome": "grande-pergaminho",
+   "arquivo": "gibao/grande-pergaminho.webp",
+   "creditos": 0,
+   "origem": "modelo proprio, feito por script",
+   "ferramenta": "Blender 5.2",
+   "script": "tools/sertao/blender/gerar_hud.py",
+   "licenca": "propria do projeto",
+   "bytes": 14994,
+   "sha256": "b0eb9aed355c2322609b9a36ea286927b25514a0713f1388ad15889c32b40a12"
+  },
+  {
+   "id": "gibao/grande-terracota",
+   "grupo": "gibao",
+   "nome": "grande-terracota",
+   "arquivo": "gibao/grande-terracota.webp",
+   "creditos": 0,
+   "origem": "modelo proprio, feito por script",
+   "ferramenta": "Blender 5.2",
+   "script": "tools/sertao/blender/gerar_hud.py",
+   "licenca": "propria do projeto",
+   "bytes": 20634,
+   "sha256": "6af46cbeb8c502a7c3b59caa6c6f8aecb1438f45e093c8fff7252baf3416aca1"
   },
   {
    "id": "gibao/janela",
@@ -1548,8 +1600,8 @@
    "ferramenta": "Blender 5.2",
    "script": "tools/sertao/blender/gerar_hud.py",
    "licenca": "propria do projeto",
-   "bytes": 55782,
-   "sha256": "6888d0d9a5d6414354b65876c0188e0ce4911e69e6c99bf3ea8b29405a83680f"
+   "bytes": 50176,
+   "sha256": "cb108e1650b31ac9a698a9d2b285eccc3c5c6eddcbb0e1b705c739f656f29425"
   },
   {
    "id": "gibao/lista",
@@ -1561,8 +1613,8 @@
    "ferramenta": "Blender 5.2",
    "script": "tools/sertao/blender/gerar_hud.py",
    "licenca": "propria do projeto",
-   "bytes": 8230,
-   "sha256": "0c54415fd87fc590bbc7537b5994267c6ba4684599d709727639d80e7b9d81b9"
+   "bytes": 7144,
+   "sha256": "664ab3e94f12ba64232a18d2e088f58d0ba017330562f53ab98ce9b2e9fbbfbf"
   },
   {
    "id": "gibao/marcado",
@@ -1574,8 +1626,8 @@
    "ferramenta": "Blender 5.2",
    "script": "tools/sertao/blender/gerar_hud.py",
    "licenca": "propria do projeto",
-   "bytes": 2302,
-   "sha256": "094240e7a044c2a2d8ea237a085b17d4fe5788e69743d6eeacff3ddafb0f975f"
+   "bytes": 1998,
+   "sha256": "1fa26b1d511ae2ec069a2f35cea39fdf765822621f27276e5b1ec691827f3a76"
   },
   {
    "id": "gibao/marcar",
@@ -1587,8 +1639,8 @@
    "ferramenta": "Blender 5.2",
    "script": "tools/sertao/blender/gerar_hud.py",
    "licenca": "propria do projeto",
-   "bytes": 2118,
-   "sha256": "59baa945d9f60b3acbe5025c4c01516265e8342ee17d690fb4176b282580a52b"
+   "bytes": 1496,
+   "sha256": "ae6f11f1e792e2c6989bd59539a2a4129d50bb6f0cca2fef7f59ecd037a793ae"
   },
   {
    "id": "gibao/medalhao",
@@ -1600,8 +1652,8 @@
    "ferramenta": "Blender 5.2",
    "script": "tools/sertao/blender/gerar_hud.py",
    "licenca": "propria do projeto",
-   "bytes": 10762,
-   "sha256": "483b0a70284344b2c5a6b2c50b7e3e72c58bbaf0952e665672e51fb70ee39f1f"
+   "bytes": 10006,
+   "sha256": "3c2c2b05b8de41d8c20720b24abc698ea8e9a5f4e3774f6aadf819ebaa45a27a"
   },
   {
    "id": "gibao/mesa",
@@ -1613,8 +1665,8 @@
    "ferramenta": "Blender 5.2",
    "script": "tools/sertao/blender/gerar_hud.py",
    "licenca": "propria do projeto",
-   "bytes": 40084,
-   "sha256": "7ad34a933011c66a0e58d618fac7fcf6e8851c6b2bdc7ed264fcb881ccedbe9f"
+   "bytes": 27036,
+   "sha256": "fd2b19986598c234b143232918d54c14f5a76b30653dec38696372b46712daf1"
   },
   {
    "id": "gibao/pino",
@@ -1626,8 +1678,8 @@
    "ferramenta": "Blender 5.2",
    "script": "tools/sertao/blender/gerar_hud.py",
    "licenca": "propria do projeto",
-   "bytes": 1764,
-   "sha256": "3202a1615f1bdc05b0b2a63037dc40de60d15d4c637c3e28cdbabda1cd22317f"
+   "bytes": 1584,
+   "sha256": "bab9c76dc69ab5800b77772dba82b8e9c1b61a6f523697a519f002132072076a"
   },
   {
    "id": "gibao/placa",
@@ -1639,8 +1691,8 @@
    "ferramenta": "Blender 5.2",
    "script": "tools/sertao/blender/gerar_hud.py",
    "licenca": "propria do projeto",
-   "bytes": 92444,
-   "sha256": "0a04fac643e543a6ac255c4b083abe308f1a277aac448319356dd67f6306123a"
+   "bytes": 99250,
+   "sha256": "a805cfea9673823de0cd9a9f2bdd0742895471f82e42facd1ac050dd7544b5f7"
   },
   {
    "id": "gibao/quadro-escuro",
@@ -1652,8 +1704,8 @@
    "ferramenta": "Blender 5.2",
    "script": "tools/sertao/blender/gerar_hud.py",
    "licenca": "propria do projeto",
-   "bytes": 6220,
-   "sha256": "d3f171c5b0b284abe374188a6df367d8126e746ddccfa674ce55599fba3b6f6f"
+   "bytes": 3382,
+   "sha256": "212c6e653cedededfdc0e12f177a9f28c01725fa04a2640f036528847c8a10d3"
   },
   {
    "id": "gibao/quadro-pergaminho",
@@ -1665,8 +1717,8 @@
    "ferramenta": "Blender 5.2",
    "script": "tools/sertao/blender/gerar_hud.py",
    "licenca": "propria do projeto",
-   "bytes": 4726,
-   "sha256": "804975130a679b77cc8a9729fa79e416a06a683f99f71d46a6dc37631fefe25c"
+   "bytes": 4320,
+   "sha256": "cc07acec5b43452c9de534fd47df9f4eaecd3bd583c86b669bd98af75681deba"
   },
   {
    "id": "gibao/quadro-vivo",
@@ -1678,8 +1730,112 @@
    "ferramenta": "Blender 5.2",
    "script": "tools/sertao/blender/gerar_hud.py",
    "licenca": "propria do projeto",
-   "bytes": 6310,
-   "sha256": "e75acc0461766a1db751076f0d776e7d5d939f573df9212e08c1d7fd7a7824e4"
+   "bytes": 4774,
+   "sha256": "a6ae32f131912283ac4ca4b9a0488e45e5d20cafa5742406856d14cedb28bd64"
+  },
+  {
+   "id": "gibao/recurso-armaduras",
+   "grupo": "gibao",
+   "nome": "recurso-armaduras",
+   "arquivo": "gibao/recurso-armaduras.webp",
+   "creditos": 0,
+   "origem": "modelo proprio, feito por script",
+   "ferramenta": "Blender 5.2",
+   "script": "tools/sertao/blender/gerar_hud.py",
+   "licenca": "propria do projeto",
+   "bytes": 2940,
+   "sha256": "5f4790082e423cb347da2ef23435825321ce16f91144356f87966a012e0fc3a9"
+  },
+  {
+   "id": "gibao/recurso-armas",
+   "grupo": "gibao",
+   "nome": "recurso-armas",
+   "arquivo": "gibao/recurso-armas.webp",
+   "creditos": 0,
+   "origem": "modelo proprio, feito por script",
+   "ferramenta": "Blender 5.2",
+   "script": "tools/sertao/blender/gerar_hud.py",
+   "licenca": "propria do projeto",
+   "bytes": 2594,
+   "sha256": "0d220447bfb8680176b5929e2da03ded6f8295cd2487e4d6391b365c4b1129ca"
+  },
+  {
+   "id": "gibao/recurso-carvao",
+   "grupo": "gibao",
+   "nome": "recurso-carvao",
+   "arquivo": "gibao/recurso-carvao.webp",
+   "creditos": 0,
+   "origem": "modelo proprio, feito por script",
+   "ferramenta": "Blender 5.2",
+   "script": "tools/sertao/blender/gerar_hud.py",
+   "licenca": "propria do projeto",
+   "bytes": 1746,
+   "sha256": "6f988d1de476124e8a33ccebd3066808bb86cc45b6a2f15733455e6b33ea6b32"
+  },
+  {
+   "id": "gibao/recurso-comida",
+   "grupo": "gibao",
+   "nome": "recurso-comida",
+   "arquivo": "gibao/recurso-comida.webp",
+   "creditos": 0,
+   "origem": "modelo proprio, feito por script",
+   "ferramenta": "Blender 5.2",
+   "script": "tools/sertao/blender/gerar_hud.py",
+   "licenca": "propria do projeto",
+   "bytes": 2380,
+   "sha256": "38a5a8e285864dcdd7fc7a64b0970039b88badfbea9d530ac2d21c9a1db2c373"
+  },
+  {
+   "id": "gibao/recurso-ferro",
+   "grupo": "gibao",
+   "nome": "recurso-ferro",
+   "arquivo": "gibao/recurso-ferro.webp",
+   "creditos": 0,
+   "origem": "modelo proprio, feito por script",
+   "ferramenta": "Blender 5.2",
+   "script": "tools/sertao/blender/gerar_hud.py",
+   "licenca": "propria do projeto",
+   "bytes": 2100,
+   "sha256": "7eee435251d84b022fa1561080c6a76cf107927e472ecaf18f818e2612174979"
+  },
+  {
+   "id": "gibao/recurso-ouro",
+   "grupo": "gibao",
+   "nome": "recurso-ouro",
+   "arquivo": "gibao/recurso-ouro.webp",
+   "creditos": 0,
+   "origem": "modelo proprio, feito por script",
+   "ferramenta": "Blender 5.2",
+   "script": "tools/sertao/blender/gerar_hud.py",
+   "licenca": "propria do projeto",
+   "bytes": 2560,
+   "sha256": "e1bd11e921ff89bffe6ae1d47ccd4813f2d73e50f0e7f9b5543a39972b110115"
+  },
+  {
+   "id": "gibao/recurso-pedra",
+   "grupo": "gibao",
+   "nome": "recurso-pedra",
+   "arquivo": "gibao/recurso-pedra.webp",
+   "creditos": 0,
+   "origem": "modelo proprio, feito por script",
+   "ferramenta": "Blender 5.2",
+   "script": "tools/sertao/blender/gerar_hud.py",
+   "licenca": "propria do projeto",
+   "bytes": 2282,
+   "sha256": "0372c4bd21197150e1695fa2c8eedc294e284bbeff3d39728aa04bde457fa193"
+  },
+  {
+   "id": "gibao/recurso-tabua",
+   "grupo": "gibao",
+   "nome": "recurso-tabua",
+   "arquivo": "gibao/recurso-tabua.webp",
+   "creditos": 0,
+   "origem": "modelo proprio, feito por script",
+   "ferramenta": "Blender 5.2",
+   "script": "tools/sertao/blender/gerar_hud.py",
+   "licenca": "propria do projeto",
+   "bytes": 2544,
+   "sha256": "3d2948b38ac340e0f4dc049f1065077ff017173f680a4cbecbc23e008b94158a"
   },
   {
    "id": "gibao/recursos",
@@ -1691,8 +1847,8 @@
    "ferramenta": "Blender 5.2",
    "script": "tools/sertao/blender/gerar_hud.py",
    "licenca": "propria do projeto",
-   "bytes": 31206,
-   "sha256": "6bff27a69a63b4c08772387cd0cae5b2ffd8011d110dc4eca158121c869d5b67"
+   "bytes": 20212,
+   "sha256": "40cf27243f582fe02547fc7f99c5bb8670ff0a27a1b42d1362214e8e359ef769"
   },
   {
    "id": "gibao/redondo",
@@ -1704,8 +1860,8 @@
    "ferramenta": "Blender 5.2",
    "script": "tools/sertao/blender/gerar_hud.py",
    "licenca": "propria do projeto",
-   "bytes": 5856,
-   "sha256": "d1eb2298c67c078aa89661968863fede8f48323293a46549c333e31aeb5b2e74"
+   "bytes": 5280,
+   "sha256": "0f8de694cb92b52d249e6acfba8b2180a39c7d41cceabde70cad1c702b68de05"
   },
   {
    "id": "gibao/selo",
@@ -1717,8 +1873,8 @@
    "ferramenta": "Blender 5.2",
    "script": "tools/sertao/blender/gerar_hud.py",
    "licenca": "propria do projeto",
-   "bytes": 6826,
-   "sha256": "4b8b94e93eec6ae13572927a5749b366fcdc6b89e3b0d8a33e9d79318385dcda"
+   "bytes": 6508,
+   "sha256": "88c501849c62f1ad4d86fa79a8595b4c7d0c258ac068d3bf03c4809481add937"
   },
   {
    "id": "gibao/seta",
@@ -1730,8 +1886,21 @@
    "ferramenta": "Blender 5.2",
    "script": "tools/sertao/blender/gerar_hud.py",
    "licenca": "propria do projeto",
-   "bytes": 1632,
-   "sha256": "b2fcdf32aefba86b8ef8cea1b85ddf022559d92984dc7dc0ebfc20efc4dd35ac"
+   "bytes": 1560,
+   "sha256": "006b8bee328d0cdd3963b61eadc5410498bc6f83be9214928b5f6a74876a7521"
+  },
+  {
+   "id": "gibao/tira",
+   "grupo": "gibao",
+   "nome": "tira",
+   "arquivo": "gibao/tira.webp",
+   "creditos": 0,
+   "origem": "modelo proprio, feito por script",
+   "ferramenta": "Blender 5.2",
+   "script": "tools/sertao/blender/gerar_hud.py",
+   "licenca": "propria do projeto",
+   "bytes": 7684,
+   "sha256": "51962fd8505956cdbb8445debe93dff4536876ef428de116ce73b493e7551036"
   },
   {
    "id": "gibao/titulo",
@@ -1743,8 +1912,8 @@
    "ferramenta": "Blender 5.2",
    "script": "tools/sertao/blender/gerar_hud.py",
    "licenca": "propria do projeto",
-   "bytes": 21912,
-   "sha256": "1a1ab12b72e26e6e2168d1e64bf447410c50a70ff8e23b6b01f7e76884fe82f3"
+   "bytes": 15290,
+   "sha256": "fedd0d717abe18f99b94f91b859e7593d8977796319a3de888423cd084eb4895"
   },
   {
    "id": "gibao/trilho",
@@ -1756,8 +1925,8 @@
    "ferramenta": "Blender 5.2",
    "script": "tools/sertao/blender/gerar_hud.py",
    "licenca": "propria do projeto",
-   "bytes": 5374,
-   "sha256": "07de0d5a55b9e905fb131efe1ccc0998c98c5ec8148ac98ec4fed65e600bda92"
+   "bytes": 4724,
+   "sha256": "6895eff88ecc4f9496dc3ad29f3fbda0426c5f13d8d78f7fba53282bf05dc599"
   },
   {
    "id": "icones-mercadorias/coal",
@@ -4725,6 +4894,132 @@
    "licenca": "gerada para o projeto",
    "bytes": 154333,
    "sha256": "fa122d6a2399218ba4018bcfefbbaed56814c1760ba9c6135de5204972ded0ac"
+  },
+  {
+   "id": "ui/mascara-ferramenta-rua",
+   "grupo": "ui",
+   "nome": "mascara-ferramenta-rua",
+   "arquivo": "ui/mascaras/mascara-ferramenta-rua.webp",
+   "creditos": 0,
+   "origem": "gravura gerada para o projeto, montada com tabua, papel e quadro feitos por script",
+   "ferramenta": "Codex (imagem) + Pillow",
+   "script": "tools/sertao/hud.py",
+   "prompt": "tools/sertao/arte/hud/pedido-1.md e pedido-2.md",
+   "licenca": "gerada para o projeto",
+   "bytes": 1948,
+   "sha256": "5bb9ea26813443da751ca0c565390a6d600edf091de4f68d4eaae562627ff070"
+  },
+  {
+   "id": "ui/mascara-subaba-comer",
+   "grupo": "ui",
+   "nome": "mascara-subaba-comer",
+   "arquivo": "ui/mascaras/mascara-subaba-comer.webp",
+   "creditos": 0,
+   "origem": "gravura gerada para o projeto, montada com tabua, papel e quadro feitos por script",
+   "ferramenta": "Codex (imagem) + Pillow",
+   "script": "tools/sertao/hud.py",
+   "prompt": "tools/sertao/arte/hud/pedido-1.md e pedido-2.md",
+   "licenca": "gerada para o projeto",
+   "bytes": 1986,
+   "sha256": "e5147a6efa9580f5d3f48af7a33ef474c0a8e3ccc72de63d6e440b43f2c6783d"
+  },
+  {
+   "id": "ui/mascara-subaba-guerra",
+   "grupo": "ui",
+   "nome": "mascara-subaba-guerra",
+   "arquivo": "ui/mascaras/mascara-subaba-guerra.webp",
+   "creditos": 0,
+   "origem": "gravura gerada para o projeto, montada com tabua, papel e quadro feitos por script",
+   "ferramenta": "Codex (imagem) + Pillow",
+   "script": "tools/sertao/hud.py",
+   "prompt": "tools/sertao/arte/hud/pedido-1.md e pedido-2.md",
+   "licenca": "gerada para o projeto",
+   "bytes": 2950,
+   "sha256": "c3a2aabe8868665c2e96e1872c6127354d4054395f9b238cd25911f3969c12a7"
+  },
+  {
+   "id": "ui/mascara-subaba-materia",
+   "grupo": "ui",
+   "nome": "mascara-subaba-materia",
+   "arquivo": "ui/mascaras/mascara-subaba-materia.webp",
+   "creditos": 0,
+   "origem": "gravura gerada para o projeto, montada com tabua, papel e quadro feitos por script",
+   "ferramenta": "Codex (imagem) + Pillow",
+   "script": "tools/sertao/hud.py",
+   "prompt": "tools/sertao/arte/hud/pedido-1.md e pedido-2.md",
+   "licenca": "gerada para o projeto",
+   "bytes": 2160,
+   "sha256": "51c30b30a12a27e1338e393d051010f9d96381a68e92d6ba8906cae528674c10"
+  },
+  {
+   "id": "ui/mascara-subaba-vila",
+   "grupo": "ui",
+   "nome": "mascara-subaba-vila",
+   "arquivo": "ui/mascaras/mascara-subaba-vila.webp",
+   "creditos": 0,
+   "origem": "gravura gerada para o projeto, montada com tabua, papel e quadro feitos por script",
+   "ferramenta": "Codex (imagem) + Pillow",
+   "script": "tools/sertao/hud.py",
+   "prompt": "tools/sertao/arte/hud/pedido-1.md e pedido-2.md",
+   "licenca": "gerada para o projeto",
+   "bytes": 1960,
+   "sha256": "57e5993bc45df79ad7ce3c24f636b1f1fba2caf016a803df382840c514f16877"
+  },
+  {
+   "id": "ui/mascara-tab-construir",
+   "grupo": "ui",
+   "nome": "mascara-tab-construir",
+   "arquivo": "ui/mascaras/mascara-tab-construir.webp",
+   "creditos": 0,
+   "origem": "gravura gerada para o projeto, montada com tabua, papel e quadro feitos por script",
+   "ferramenta": "Codex (imagem) + Pillow",
+   "script": "tools/sertao/hud.py",
+   "prompt": "tools/sertao/arte/hud/pedido-1.md e pedido-2.md",
+   "licenca": "gerada para o projeto",
+   "bytes": 1648,
+   "sha256": "fb8a2d108ce5f94e2a72d32bed86bac33cb7fdac27559693c30943a6322ce61f"
+  },
+  {
+   "id": "ui/mascara-tab-distribuicao",
+   "grupo": "ui",
+   "nome": "mascara-tab-distribuicao",
+   "arquivo": "ui/mascaras/mascara-tab-distribuicao.webp",
+   "creditos": 0,
+   "origem": "gravura gerada para o projeto, montada com tabua, papel e quadro feitos por script",
+   "ferramenta": "Codex (imagem) + Pillow",
+   "script": "tools/sertao/hud.py",
+   "prompt": "tools/sertao/arte/hud/pedido-1.md e pedido-2.md",
+   "licenca": "gerada para o projeto",
+   "bytes": 1686,
+   "sha256": "526f610748f151f0a4ee6c3c6a356dacda98f6502ffeab60ba2818f82a59f8c3"
+  },
+  {
+   "id": "ui/mascara-tab-estatisticas",
+   "grupo": "ui",
+   "nome": "mascara-tab-estatisticas",
+   "arquivo": "ui/mascaras/mascara-tab-estatisticas.webp",
+   "creditos": 0,
+   "origem": "gravura gerada para o projeto, montada com tabua, papel e quadro feitos por script",
+   "ferramenta": "Codex (imagem) + Pillow",
+   "script": "tools/sertao/hud.py",
+   "prompt": "tools/sertao/arte/hud/pedido-1.md e pedido-2.md",
+   "licenca": "gerada para o projeto",
+   "bytes": 1196,
+   "sha256": "4f59132e9378538828c563957535c1f2e65e4f81922ac1b3cf7f5638fcc1e670"
+  },
+  {
+   "id": "ui/mascara-tab-opcoes",
+   "grupo": "ui",
+   "nome": "mascara-tab-opcoes",
+   "arquivo": "ui/mascaras/mascara-tab-opcoes.webp",
+   "creditos": 0,
+   "origem": "gravura gerada para o projeto, montada com tabua, papel e quadro feitos por script",
+   "ferramenta": "Codex (imagem) + Pillow",
+   "script": "tools/sertao/hud.py",
+   "prompt": "tools/sertao/arte/hud/pedido-1.md e pedido-2.md",
+   "licenca": "gerada para o projeto",
+   "bytes": 1152,
+   "sha256": "8b42f231b65d2c673c373051a86c07d7c1c3e8d9fd11a8f0b4f482b29223e938"
   },
   {
    "id": "ui/campanha",

@@ -70,7 +70,9 @@ async function roteiro({ page, capturar, afirmar }) {
   const ancoradouro = roteiro10.lugares.find((l) => l.nome === 'Ancoradouro');
   await apertar('#objetivos-da-fase [title*="Ancoradouro"]');
   const naTela = await ver((l) => window.__sertao.palco.telaDaCelula(l), ancoradouro);
-  afirmar(Math.abs(naTela.x - (260 + 1280) / 2) < 60 && Math.abs(naTela.y - 360) < 60, `o botao leva a camera ao ancoradouro: ${JSON.stringify(naTela)}`);
+  // o meio do mapa como ele esta na pagina, e o lugar a vista, sem painel por cima
+  const meio = await ver((p) => { const c = window.__sertao.palco.desenhista.domElement; const r = c.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, livre: window.document.elementFromPoint(p.x, p.y) === c }; }, naTela);
+  afirmar(Math.abs(naTela.x - meio.x) < 60 && Math.abs(naTela.y - meio.y) < 60 && meio.livre, `o botao leva a camera ao ancoradouro: ${JSON.stringify(naTela)} com o meio do mapa em ${JSON.stringify(meio)}`);
   // aceite 11: a placa do lugar, por cima da nevoa, com o jogo parado; troca de lugar e some sozinha
   const placa = () => ver(() => { const p = window.document.querySelector('[data-placa-do-lugar]'); if (p === null || p.hidden) return null; const r = p.getBoundingClientRect(); return { nome: p.textContent, x: r.left + r.width / 2, pe: r.bottom }; });
   const fincada = await placa();

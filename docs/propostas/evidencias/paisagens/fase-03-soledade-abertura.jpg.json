@@ -2,7 +2,7 @@
   "camera": {
     "pxPorCelula": 44,
     "centro": [
-      16.363636363636363,
+      19.318181818181817,
       60.5
     ]
   },
@@ -20,5 +20,5 @@
   "semModelo": [],
   "leitura": "cor",
   "nevoa": true,
-  "sha256": "f86e347d887d019e41e4f5b6e3d939f88c1e448a94c3822df88d635160051697"
+  "sha256": "0b83c68a7b9829abf7faf95c5c84a560ae834a2f4a946e46f7902ceaeee78e61"
 }

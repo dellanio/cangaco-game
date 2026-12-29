@@ -4030,3 +4030,49 @@ Verificado em 1366×768 e 1920×1080, por `telas.mjs --partes tropa` (ensaio em 
 - **Aviso de ataque.** O GDD §8 pede o alerta "sob ataque"; ele foi deixado para quando houvesse combate (`docs/planos/F22-alertas-do-hud.md:67`) e nunca entrou. O KaM tem o dele, só para luta fora da tela (`src/game/notifications/KM_Alerts.pas:218,347`).
 - **Esc com tropa na mão não larga a tropa**, só a ferramenta e a casa (`src/input/teclado.ts:53`), e a ajuda diz "Larga o que está na mão". É assim nas três páginas; não mexi no controle.
 - As outras faltas da avaliação (couro no tronco, campo aberto, beiral, marca por arma) são acabamento acima do aceite.
+
+## 2026-12-29 — a HUD de gibão, segunda rodada (K-TELA-HUD-GIBAO-REFINO)
+**Pedido do operador:** avaliar a HUD com as skills do repositório `fantastic-game-starter` e corrigir com as de direção de arte e construção. Usadas: `visual-gate`, `art-direction`, `realistic-hud` e a régua da `playtest-qa`. As skills foram carregadas só na sessão; nada entrou em `.claude/`.
+
+**As notas, como saíram (0 a 3; a skill pede 2,3 na tela inteira). Dois avaliadores diferentes, sem as notas de quem fez:**
+- Primeira rodada: tela inteira 1,2 e interface 1,2.
+- Segunda rodada: tela inteira 1,4 e interface 1,5. **Reprovada também.** Depois dela foram corrigidos os pontos abaixo, e não houve terceiro julgamento.
+- Da segunda para cá: emendas das molduras, veio de madeira no couro, preço das cartas, mesa atrás da fala, botões de Opções, recrutas do quartel e botões do menu.
+- O que puxa a tela inteira para baixo não é a HUD: luz sem direção na partida, gente facetada no menu, névoa uniforme na capa, movimento e cor do chão. Fica anotado para quem mexe no mundo.
+
+**Verificado:** nenhuma letra com menos de 14 px (teste na folha e medida na página de 1366); pior contraste 4,8:1 nas duas janelas; ilhas a 16 px da borda; armazém com 234 px em 1366; mesa da tropa com 6, 8 e 13 classes nas duas janelas; os quatro cantos do minimapa, tempo e mesa.
+**Causa das emendas:** a mesa centralizada cai em meio pixel e o mapa vazava pela fresta entre as fatias da `border-image`. Por baixo de cada peça vai a cor do miolo dela.
+**Achado no caminho:** o miolo de couro esticado virava veio de madeira; agora ele se repete (`round`).
+**Aberto:** em 1366 a interface ainda cobre 41% da tela com a construção aberta e 57% com as estatísticas; a referência cobre cerca de 25%.
+
+## 2026-12-29 — a HUD de gibão, terceira rodada (K-TELA-HUD-GIBAO-ENTALHE)
+**Pedido do operador:** "faça outra rodada no HUD", antes de seguir com as provas de tela.
+
+**Feito**
+- **Kit:** a luz vem de cima no próprio couro; placa do menu entalhada, com letra de ouro velho; botões grandes do menu com cantoneira; aviso em tira de papel; papel do objetivo que pende da placa do nome.
+- **Leitura:** número dos recursos maior, e o zerado muda de cor; no armazém o que existe fica claro e o zerado recua; insumo do quartel sem etiqueta creme; andamento do objetivo em linha própria.
+- **Minimapa:** sem serrilhado, com a mata em pé e as ruas da vila, por baixo da névoa (`interface/arte-do-minimapa.ts`; `src/ui/minimapa.ts` ganhou um parâmetro opcional que as páginas antigas não usam).
+- **Ícones:** as abas usam a gravura como máscara (`tools/sertao/mascaras.py`), pintada em bronze.
+
+**A nota, como saiu:** terceiro avaliador, sem saber das outras rodadas: interface 1,5 e tela inteira 1,4. **Reprovada de novo; não subiu da segunda para a terceira.** A skill pede 2,3. Depois dela entrou um lote de correções pedidas por ele (armazém, quartel, recursos,
+letra do menu, abas, fala, botão de recolher), sem novo julgamento. O que ele aponta e não é da HUD: sombra sem direção, gente com o mesmo corpo, chão lavado, névoa da capa.
+**Decidido não fazer:** recolher a dica por padrão (é regra de `src/ui/dicas.ts`, com aceite próprio); "Apagar" no lugar de "Apagar roça"; tirar a placa do nome.
+
+**Verificado:** letra de 14 px ou mais; contraste mínimo e cobertura medidos em 1366 (36% com a construção aberta, 41% com as estatísticas); ensaio de `telas.mjs` com menu e tropa em 1366, 63 afirmações sem falha, feito antes do último lote.
+
+## 2026-12-29 — sessão da nuvem encerrada, revisão da HUD segue por outro caminho
+**Pedido do operador:** encerrar a prova da campanha pela interface e commitar tudo; ele faz a revisão de melhorias em outra ferramenta.
+**Interrompido:** `b7-campanha-no-build` parou na fase 1, sem resultado; não é prova. As evidências anteriores da pasta foram devolvidas como estavam.
+**Corrigido depois do registro acima:** a aba acesa vazava e o título da dica saía cortado em 1366; consertados em 58701bc7. O pior contraste medido depois foi 5,1:1.
+**Onde retomar:** `docs/propostas/2026-12-29-revisao-da-hud.md` traz as notas, os dez pedidos do avaliador com a situação de cada um, as ferramentas (`tools/sertao/hud/`) e as provas que valem e as que faltam.
+## 2026-12-29 — a HUD da nuvem unida à daqui, e as branches antigas arquivadas
+
+**Decisão do operador (29/12/2026):** a reconstrução em 3D é o jogo. Arquivar as branches antigas em tags, avançar a `main`, apagar as branches e tirar o Phaser e o 3D antigo ("Executar tudo").
+
+**União (verificado):** entraram os 10 commits da nuvem (segunda e terceira rodadas da HUD de gibão). Nos conflitos do `gibao.css` ficou o desenho da nuvem, e voltaram por cima dele os consertos daqui: caixa centrada em ponto inteiro, saída da mesa à vista, botão do jornal com a folha desenhada e contorno claro nos ícones da barra.
+- `mesa-que-abre.mjs --perfil alto`: código 1 na primeira união (faltava o contorno: 14 a 46, o mínimo é 40) e 0 depois, em 1366×768 e 1920×1080. Fotos abertas.
+- O placar guarda as execuções dos dois lados, em ordem de hora.
+- **Falta:** o perfil leve, e toda prova de tela feita antes da união ficou velha.
+- **Visto na foto, sem conserto:** em 1366 o título da casa aberta ("Moinho") encosta na moldura de cima. O operador revisa a HUD por outro caminho.
+
+**Arquivo (tags no GitHub):** `arquivo/rascunho-*` (oito), `arquivo/migracao-threejs`, `arquivo/prototipo-spike`, `arquivo/pedreiro-cutout`, `arquivo/teste-spritecook` e `arquivo/codex-fase2`. As três últimas foram recusadas pela proteção de e-mail do GitHub; a cópia arquivada tem o e-mail privado no autor, e os mesmos arquivos, datas e mensagens (comparados commit a commit). O hash da ponta original está na mensagem da tag.
