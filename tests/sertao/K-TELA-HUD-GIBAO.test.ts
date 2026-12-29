@@ -2,7 +2,8 @@
 import { describe, expect, it, vi } from 'vitest';
 import type { GameState } from '../../src/sim/state';
 import { hpMaximoDoTipo } from '../../src/sim/vida';
-import { cheioDoTrilho, motivoDeTodas, ordemDoMenu } from '../../src/three/sertao/interface/arrumacao';
+import { copa, tilesDoRecurso } from '../../src/three/sertao/interface/arte-do-minimapa';
+import { cheioDoTrilho, motivoDeTodas, ordemDoMenu, partirAndamento } from '../../src/three/sertao/interface/arrumacao';
 import { cobertoPelaHud, corDaVida, tropaPorTipo } from '../../src/three/sertao/interface/hud-gibao';
 import { dentroDoMapa, INCLINACAO_INICIAL, NADA_COBERTO, projetar } from '../../src/three/sertao/visao/camera';
 import { gameData } from '../../src/sim/data';
@@ -43,6 +44,21 @@ describe('K-TELA-HUD-GIBAO', () => {
     const acoes = ['aprender', 'continuar', 'novo', 'amigos', 'carregar', 'ajuda', 'opcoes'];
     expect(ordemDoMenu(acoes, false)).toEqual(['novo', 'aprender', 'amigos', 'carregar', 'ajuda', 'opcoes', 'continuar']);
     expect(ordemDoMenu(acoes, true)).toEqual(['continuar', 'novo', 'aprender', 'amigos', 'carregar', 'ajuda', 'opcoes']);
+  });
+  it('o andamento do objetivo sai do texto; sem andamento o texto fica como esta', () => {
+    expect(partirAndamento('Derrube o acampamento do Cabo Branco (caíram 0 de 2 prédios)')).toEqual({ objetivo: 'Derrube o acampamento do Cabo Branco', andamento: 'caíram 0 de 2 prédios' });
+    expect(partirAndamento('Tome o ancoradouro')).toBeNull();
+    expect(partirAndamento('Tome o forte (o velho)')).toBeNull();
+  });
+  it('a mata do minimapa vem do estado, e a copa de um lugar e sempre a mesma', () => {
+    const recursos = { '3,4': { tipo: 'tree' }, '5,6': { tipo: 'rock' }, '10,2': { tipo: 'tree' } };
+    expect(tilesDoRecurso(recursos, 'tree')).toEqual([{ x: 3, y: 4 }, { x: 10, y: 2 }]);
+    for (const p of [{ x: 3, y: 4 }, { x: 10, y: 2 }, { x: 127, y: 127 }]) {
+      const c = copa(p);
+      expect(copa(p)).toEqual(c);
+      expect(c.raio).toBeGreaterThanOrEqual(0.75); expect(c.raio).toBeLessThanOrEqual(1.3);
+      expect(Math.max(Math.abs(c.dx), Math.abs(c.dy))).toBeLessThanOrEqual(0.5);
+    }
   });
   it('o trilho enche na proporcao do valor', () => {
     expect([cheioDoTrilho(0, 0, 1), cheioDoTrilho(0.25, 0, 1), cheioDoTrilho(7, 5, 9), cheioDoTrilho(3, 3, 3), cheioDoTrilho(9, 0, 5)]).toEqual([0, 25, 50, 0, 100]);

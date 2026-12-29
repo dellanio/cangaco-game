@@ -7,7 +7,7 @@ import type { GameState } from '../../../sim/state';
 import { hpMaximoDoTipo } from '../../../sim/vida';
 import { nomeDaTropa } from '../../../ui/painel-grupo';
 import type { Coberto } from '../visao/camera';
-import { arrumarPainelDaCasa } from './arrumacao';
+import { arrumarObjetivos, arrumarPainelDaCasa, marcarZerados } from './arrumacao';
 import { iconeDoRecurso } from './icones';
 
 const textos = temaSertao.hudGibao;
@@ -207,6 +207,7 @@ export function montarHudGibao(o: {
       // os cartoes nascem no primeiro estado, e o cartao do objetivo tambem
       if (!pronto) { pronto = true; porPrecos(o.dados); window.requestAnimationFrame(medir); }
     },
-    tempo,
+    // o cartao dos objetivos se redesenha depois da HUD: arruma-se no quadro, que tambem corre com o jogo parado
+    tempo() { tempo(); arrumarObjetivos(); marcarZerados(); },
   };
 }

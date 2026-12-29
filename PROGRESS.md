@@ -3929,3 +3929,18 @@ Verificado em 1366×768 e 1920×1080, por `telas.mjs --partes tropa` (ensaio em 
 **Causa das emendas:** a mesa centralizada cai em meio pixel e o mapa vazava pela fresta entre as fatias da `border-image`. Por baixo de cada peça vai a cor do miolo dela.
 **Achado no caminho:** o miolo de couro esticado virava veio de madeira; agora ele se repete (`round`).
 **Aberto:** em 1366 a interface ainda cobre 41% da tela com a construção aberta e 57% com as estatísticas; a referência cobre cerca de 25%.
+
+## 2026-12-29 — a HUD de gibão, terceira rodada (K-TELA-HUD-GIBAO-ENTALHE)
+**Pedido do operador:** "faça outra rodada no HUD", antes de seguir com as provas de tela.
+
+**Feito**
+- **Kit:** a luz vem de cima no próprio couro; placa do menu entalhada, com letra de ouro velho; botões grandes do menu com cantoneira; aviso em tira de papel; papel do objetivo que pende da placa do nome.
+- **Leitura:** número dos recursos maior, e o zerado muda de cor; no armazém o que existe fica claro e o zerado recua; insumo do quartel sem etiqueta creme; andamento do objetivo em linha própria.
+- **Minimapa:** sem serrilhado, com a mata em pé e as ruas da vila, por baixo da névoa (`interface/arte-do-minimapa.ts`; `src/ui/minimapa.ts` ganhou um parâmetro opcional que as páginas antigas não usam).
+- **Ícones:** as abas usam a gravura como máscara (`tools/sertao/mascaras.py`), pintada em bronze.
+
+**A nota, como saiu:** terceiro avaliador, sem saber das outras rodadas: interface 1,5 e tela inteira 1,4. **Reprovada de novo; não subiu da segunda para a terceira.** A skill pede 2,3. Depois dela entrou um lote de correções pedidas por ele (armazém, quartel, recursos,
+letra do menu, abas, fala, botão de recolher), sem novo julgamento. O que ele aponta e não é da HUD: sombra sem direção, gente com o mesmo corpo, chão lavado, névoa da capa.
+**Decidido não fazer:** recolher a dica por padrão (é regra de `src/ui/dicas.ts`, com aceite próprio); "Apagar" no lugar de "Apagar roça"; tirar a placa do nome.
+
+**Verificado:** letra de 14 px ou mais; contraste mínimo e cobertura medidos em 1366 (36% com a construção aberta, 41% com as estatísticas); ensaio de `telas.mjs` com menu e tropa em 1366, 63 afirmações sem falha, feito antes do último lote.

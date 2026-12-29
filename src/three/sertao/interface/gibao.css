@@ -14,10 +14,14 @@
   --lado: 334px; /* o aro do minimapa e a folga dele */ --abas: 162px; --bronze: #dcbb86; --ficha: #dcc79f;
   --janela: url('/sertao-novo/gibao/janela.webp') 116 216 116 216 fill / 40px 74px 40px 74px;
   --folha: url('/sertao-novo/gibao/faixa.webp') 36 52 36 52 fill / 18px 26px 18px 26px;
-  --couro: url('/sertao-novo/gibao/caixa.webp') 48 fill / 24px round;
+  --couro: url('/sertao-novo/gibao/caixa.webp') 48 fill / 24px round stretch;
   --pergaminho-de-botao: url('/sertao-novo/gibao/botao-pergaminho.webp') 44 48 44 48 fill / 13px 14px;
   --terracota-de-botao: url('/sertao-novo/gibao/botao-terracota.webp') 44 48 44 48 fill / 13px 14px;
   --escuro-de-botao: url('/sertao-novo/gibao/botao-escuro.webp') 44 48 44 48 fill / 13px 14px;
+  --grande-terracota: url('/sertao-novo/gibao/grande-terracota.webp') 72 88 72 88 fill / 33px 40px round stretch;
+  --grande-pergaminho: url('/sertao-novo/gibao/grande-pergaminho.webp') 72 88 72 88 fill / 33px 40px;
+  --grande-escuro: url('/sertao-novo/gibao/grande-escuro.webp') 72 88 72 88 fill / 33px 40px round stretch;
+  --bronze-em-luz: linear-gradient(180deg, #f3dcae 8%, #dcb87e 48%, #a67c46 96%);
   --ferrugem-de-botao: url('/sertao-novo/gibao/botao-ferrugem.webp') 44 48 44 48 fill / 13px 14px;
   /* arrastar por cima da HUD nao pinta o texto dela de azul */
   user-select: none; -webkit-user-select: none;
@@ -36,7 +40,7 @@
 #gibao button:hover:not(:disabled, [aria-disabled="true"]) { filter: brightness(1.09); background: none; }
 #gibao button:active:not(:disabled, [aria-disabled="true"]) { filter: brightness(0.88); transform: translateY(1px); }
 #gibao :is(#painel-predio, #painel-grupo, #distribuicao, #opcoes, #menu-inicial, #gavetas, body) button:is(:disabled, [aria-disabled="true"]) { border-image: var(--escuro-de-botao); background: none; color: #c4a882; opacity: 1; box-shadow: none; }
-#gibao :is(#painel-grupo, #falas, #menu-inicial, #dica, #fim-de-partida) :is([data-acao="investida"], [data-acao="pronto"], [data-acao="novo"], [data-acao="campanha"], [data-acao="continuar"], [data-acao="comecar"], [data-acao="proxima"], [data-acao="tentar-de-novo"], [data-acao="entendi"]):not(:disabled, [aria-disabled="true"], [hidden]) { border-image: var(--terracota-de-botao); color: #fff0d2; text-shadow: 0 1px 2px #4a1c08; }
+#gibao :is(#painel-grupo, #falas, #menu-inicial, #dica, #fim-de-partida) :is([data-acao="investida"], [data-acao="pronto"], [data-acao="novo"], [data-acao="campanha"], [data-acao="continuar"], [data-acao="comecar"], [data-acao="proxima"], [data-acao="tentar-de-novo"]):not(:disabled, [aria-disabled="true"], [hidden]) { border-image: var(--terracota-de-botao); color: #fff0d2; text-shadow: 0 1px 2px #4a1c08; }
 #gibao :is(#painel-predio button.demolir, #opcoes button[data-acao="desistir"], #opcoes button[data-acao="reiniciar"], #opcoes .arquivo .botoes button[data-acao="reiniciar"], #menu-inicial button[data-acao="sair-da-sala"]) { border-image: var(--ferrugem-de-botao); background: none; color: #ffe9d6; text-shadow: 0 1px 2px #300; }
 #gibao :is(input[type="text"], input:not([type]), textarea, code) { user-select: text; -webkit-user-select: text; }
 #gibao :is(input[type="text"], input:not([type]), textarea) { border: 0 solid; border-image: var(--escuro-de-botao); background: none; color: var(--creme); font: 700 14px/1.2 var(--fonte-corpo); padding: 8px 14px; }
@@ -61,30 +65,33 @@
 #gibao #marca { display: none; }
 
 /* a placa do nome e, embaixo dela, o objetivo da fase */
-#gibao #logo { left: 16px; top: 16px; width: 300px; height: 84px; padding: 0 0 1px 30px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; background: none; border: 0 solid; border-image: url('/sertao-novo/gibao/titulo.webp') 52 120 52 120 fill / 26px 60px round; }
+#gibao #logo { left: 16px; top: 16px; width: 300px; height: 84px; padding: 0 0 1px 30px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; background: none; border: 0 solid; border-image: url('/sertao-novo/gibao/titulo.webp') 52 120 52 120 fill / 26px 60px round stretch; }
 #gibao #logo .placeholder { display: none; }
 #gibao #logo .nome { font: 700 28px/1 var(--fonte-display); color: var(--ambar); text-transform: uppercase; letter-spacing: 0.03em; text-shadow: 0 1px 0 #7a4a18, 0 2px 3px #000; }
 #gibao #logo .lema { margin-top: 3px; font: 700 14px/1 var(--fonte-corpo); color: var(--creme); text-transform: uppercase; letter-spacing: 0.08em; }
-#gibao #objetivos-da-fase { position: fixed; left: 16px; top: 104px; width: 300px; margin: 0; padding: 18px 20px 16px; z-index: 7; background: none; box-shadow: none; border: 0 solid; border-image: var(--folha); color: var(--tinta); font: 15px/1.25 var(--fonte-corpo); }
+#gibao #objetivos-da-fase { position: fixed; left: 16px; top: 94px; width: 300px; margin: 0; padding: 22px 24px 24px; z-index: 7; background: none; box-shadow: none; border: 0 solid; border-image: url('/sertao-novo/gibao/folha.webp') 52 60 52 60 fill / 26px 30px; color: var(--tinta); font: 15px/1.25 var(--fonte-corpo); }
 #gibao #objetivos-da-fase li { font: 700 16px/1.2 var(--fonte-display); padding-left: 24px; }
 #gibao #objetivos-da-fase li::before { width: 11px; height: 11px; border-width: 2px; }
+/* o andamento em linha propria; os parenteses ficam para quem le a pagina */
+#gibao #objetivos-da-fase .andamento { display: block; margin-top: 3px; font: 400 15px/1.2 var(--fonte-corpo); color: var(--tinta-fraca); } #gibao #objetivos-da-fase .sinal { font-size: 0 !important; }
 #gibao #objetivos-da-fase .lugares { margin-top: 10px; gap: 6px; }
 #gibao #objetivos-da-fase .lugares button { min-height: 32px; padding: 6px 13px; font: 700 14px/1 var(--fonte-corpo); border-image: var(--escuro-de-botao); border-image-width: 11px 12px; color: var(--creme); background: none; }
 #gibao #objetivos-da-fase .prazo { font: 700 15px/1.3 var(--fonte-corpo); border: 0; }
 #gibao #objetivos-da-fase .prazo.aperta { background: #8e2a1c; color: #fff0dc; }
 
 /* os recursos, com o nome */
-#gibao #barra-rapida { position: fixed; top: 0; left: 50%; transform: translateX(-50%); margin: 0; height: 80px; padding: 15px 88px 15px; gap: 0; background: none; box-shadow: none; border: 0 solid; border-radius: 0; border-image: url('/sertao-novo/gibao/recursos.webp') 40 184 44 184 fill / 20px 92px 22px 92px round; }
+#gibao #barra-rapida { position: fixed; top: 0; left: 50%; transform: translateX(-50%); margin: 0; height: 80px; padding: 15px 88px 15px; gap: 0; background: none; box-shadow: none; border: 0 solid; border-radius: 0; border-image: url('/sertao-novo/gibao/recursos.webp') 40 184 44 184 fill / 20px 92px 22px 92px round stretch; }
 #gibao #barra-rapida .item { display: grid; grid-template-columns: 40px auto; column-gap: 8px; align-items: center; padding: 0 13px; border-right: 1px solid #d9a86640; }
 #gibao #barra-rapida .item:last-child { border: 0; }
 #gibao #barra-rapida .item img { grid-row: 1 / 3; width: 40px; height: 40px; image-rendering: auto; object-fit: contain; filter: drop-shadow(0 1px 1px #000a); }
-#gibao #barra-rapida .valor { align-self: end; font: 700 21px/1 var(--fonte-corpo); color: #fff1d4; text-shadow: 0 1px 2px #000; }
+#gibao #barra-rapida .valor { align-self: end; font: 700 24px/0.95 var(--fonte-display); color: #ffe6b3; text-shadow: 0 1px 2px #000; }
+#gibao #barra-rapida .valor[data-zerado="true"] { color: #ec9a63; }
 #gibao #barra-rapida .item::after { content: attr(title); align-self: start; font: 700 14px/1.1 var(--fonte-corpo); color: var(--bronze); text-transform: none; letter-spacing: 0; }
 
 /* os avisos: uma folha por aviso, no canto */
 #gibao #faixa-alertas { right: 16px; top: 16px; width: 286px; height: auto; padding: 0; overflow: visible; background: none; border: 0; }
 #gibao #alertas { gap: 4px; }
-#gibao #alertas .alerta { height: 44px; padding: 0 14px 0 50px; background: none; border: 0 solid; border-image: var(--folha); border-image-width: 13px 19px; font: 700 14px/1 var(--fonte-corpo); color: var(--tinta); position: relative; }
+#gibao #alertas .alerta { height: 44px; padding: 0 14px 0 50px; background: none; border: 0 solid; border-image: url('/sertao-novo/gibao/tira.webp') 28 40 28 40 fill / 13px 19px; font: 700 14px/1 var(--fonte-corpo); color: var(--tinta); position: relative; }
 #gibao #alertas :is(.contagem, .mais) { min-width: 26px; height: 26px; padding: 0; display: grid; place-items: center; background: url('/sertao-novo/gibao/contador.webp') center / contain no-repeat; color: #fff1d4; font: 700 14px/1 var(--fonte-corpo); }
 #gibao #alertas .mais { right: 46px; bottom: 9px; } #gibao #alertas .alerta::before { content: ''; position: absolute; left: 14px; top: 8px; width: 28px; height: 28px; background: url('/sertao-novo/gibao/recurso-pedra.webp') center / contain no-repeat; }
 #gibao #alertas [data-causa="sem-trabalhador"]::before { background-image: url('/sertao-novo/retratos/laborer.webp'); background-size: contain; }
@@ -97,7 +104,7 @@
 #gibao #minimapa { left: 16px; bottom: 16px; width: 300px; height: 300px; padding: 33px; display: block; background: none; border: 0; isolation: isolate; }
 #gibao #minimapa::before { content: ''; position: absolute; inset: 0; z-index: 1; background: url('/sertao-novo/gibao/aro.webp') center / 100% 100% no-repeat; pointer-events: none; transition: opacity 0.15s; }
 #gibao #minimapa::after { content: ''; position: absolute; inset: 8px; z-index: -1; background: #1d110a; border: 0 solid; border-radius: 10px; }
-#gibao #minimapa canvas.mapa { width: 234px; height: 234px; border: 0; background: #0f0905; cursor: inherit; }
+#gibao #minimapa canvas.mapa { image-rendering: auto; width: 234px; height: 234px; border: 0; background: #0f0905; cursor: inherit; }
 /* com o mouse em cima, a moldura redonda sai da frente dos quatro cantos do mapa */
 #gibao #minimapa:hover::before { opacity: 0; }
 #gibao #minimapa:hover::after { border: 0 solid; border-image: var(--couro); }
@@ -120,13 +127,17 @@
 #gibao #abas button { width: 108px; height: 88px; padding: 11px 2px 13px; display: grid; grid-template-rows: 1fr auto; gap: 3px; background: none; border: 0 solid; border-image: url('/sertao-novo/gibao/quadro-escuro.webp') 40 fill / 15px; box-shadow: none; outline: 0; color: var(--bronze); font: 700 14px/1 var(--fonte-corpo); text-transform: none; letter-spacing: -0.01em; overflow: visible; }
 #gibao #abas button[aria-pressed="true"] { border-image-source: url('/sertao-novo/gibao/quadro-vivo.webp'); color: #fff6e2; background: none; box-shadow: none; }
 #gibao #abas button[aria-pressed="true"]::after { content: none; }
-#gibao #abas button::before, #gibao #menu-build .subaba::before { width: 38px; height: 38px; filter: invert(1) sepia(0.8) saturate(1.7) hue-rotate(-8deg) brightness(0.9) drop-shadow(0 1px 1px #000); }
+/* o desenho do icone e a mascara; a tinta e um bronze que clareia em cima */
+#gibao #abas button::before, #gibao #menu-build .subaba::before { width: 40px; height: 40px; background: var(--bronze-em-luz); -webkit-mask: var(--icone) center / contain no-repeat; mask: var(--icone) center / contain no-repeat; filter: none; }
+#gibao #abas button[aria-pressed="true"]::before, #gibao #menu-build .subaba[aria-selected="true"]::before { background: linear-gradient(180deg, #fffaf0, #ffe2ad); }
+#gibao #abas [data-aba="construir"] { --icone: url('/sertao-novo/ui/mascaras/mascara-tab-construir.webp'); } #gibao #abas [data-aba="distribuicao"] { --icone: url('/sertao-novo/ui/mascaras/mascara-tab-distribuicao.webp'); } #gibao #abas [data-aba="estatisticas"] { --icone: url('/sertao-novo/ui/mascaras/mascara-tab-estatisticas.webp'); } #gibao #abas [data-aba="opcoes"] { --icone: url('/sertao-novo/ui/mascaras/mascara-tab-opcoes.webp'); }
+#gibao #menu-build .subaba[data-grupo="vila"] { --icone: url('/sertao-novo/ui/mascaras/mascara-subaba-vila.webp'); } #gibao #menu-build .subaba[data-grupo="comida"] { --icone: url('/sertao-novo/ui/mascaras/mascara-subaba-comer.webp'); } #gibao #menu-build .subaba[data-grupo="materia"] { --icone: url('/sertao-novo/ui/mascaras/mascara-subaba-materia.webp'); } #gibao #menu-build .subaba[data-grupo="guerra"] { --icone: url('/sertao-novo/ui/mascaras/mascara-subaba-guerra.webp'); }
 
 /* com uma casa ou uma tropa na mesa, a aba Construir nao e o que esta aberto */
 #gibao:is([data-corpo="painel"], [data-corpo="grupo"], [data-mesa-recolhida]) #abas button[aria-pressed="true"] { border-image-source: url('/sertao-novo/gibao/quadro-escuro.webp'); color: var(--ambar); }
 
 /* ---- a mesa: uma coisa por vez --------------------------------------------- */
-#gibao #corpo-aba { left: calc(var(--lado) + (100vw - var(--lado) - var(--abas)) / 2); bottom: 16px; transform: translateX(-50%); flex: none; width: max-content; max-width: calc(100vw - var(--lado) - var(--abas)); min-width: 460px; height: auto; max-height: calc(100vh - 110px); padding: 24px 28px; overflow: visible; scrollbar-gutter: auto; background: none; border: 0 solid; border-radius: 0; color: var(--creme); border-image: url('/sertao-novo/gibao/mesa.webp') 84 fill / 42px round; font: 15px/1.3 var(--fonte-corpo); }
+#gibao #corpo-aba { left: calc(var(--lado) + (100vw - var(--lado) - var(--abas)) / 2); bottom: 16px; transform: translateX(-50%); flex: none; width: max-content; max-width: calc(100vw - var(--lado) - var(--abas)); min-width: 460px; height: auto; max-height: calc(100vh - 110px); padding: 24px 28px; overflow: visible; scrollbar-gutter: auto; background: none; border: 0 solid; border-radius: 0; color: var(--creme); border-image: url('/sertao-novo/gibao/mesa.webp') 84 fill / 42px round stretch; font: 15px/1.3 var(--fonte-corpo); }
 #gibao #corpo-aba::after { content: none; }
 #gibao button#recolher-mesa { position: absolute; top: -17px; right: 26px; width: 40px; height: 40px; min-height: 0; padding: 0; border: 0; border-image: none; background: url('/sertao-novo/gibao/redondo.webp') center / contain no-repeat; }
 #gibao button#recolher-mesa::before { content: ''; position: absolute; left: 14px; top: 11px; width: 9px; height: 9px; border: solid var(--creme); border-width: 0 3px 3px 0; rotate: 45deg; }
@@ -140,7 +151,7 @@
 #gibao :is([data-corpo="painel"], [data-corpo="grupo"], [data-corpo="opcoes"], [data-corpo="estatisticas"], [data-corpo="distribuicao"]) #menu-build, #gibao:not([data-corpo="grade"]) #menu-build { display: none; }
 #gibao #menu-build :is(.titulo-secao, .cidade) { display: none; }
 #gibao #menu-build .subabas { position: absolute; left: 50%; bottom: calc(100% - 9px); transform: translateX(-50%); display: flex; gap: 0; margin: 0; border: 0; z-index: -1; }
-#gibao #menu-build .subaba { width: auto; min-width: 178px; height: 50px; min-height: 0; padding: 4px 34px 6px; display: flex; flex-direction: row; justify-content: center; align-items: center; gap: 8px; background: none; border: 0 solid; border-image: url('/sertao-novo/gibao/aba.webp') 32 76 28 76 fill / 16px 38px 14px 38px; box-shadow: none; color: var(--bronze); font: 700 15px/1 var(--fonte-corpo); text-transform: uppercase; white-space: nowrap; margin-right: -14px; }
+#gibao #menu-build .subaba { width: auto; min-width: 178px; height: 50px; min-height: 0; padding: 4px 34px 6px; display: flex; flex-direction: row; justify-content: center; align-items: center; gap: 8px; background: none; border: 0 solid; border-image: url('/sertao-novo/gibao/aba.webp') 32 76 28 76 fill / 16px 38px 14px 38px; box-shadow: none; color: var(--bronze); font: 700 15px/1 var(--fonte-corpo); text-transform: uppercase; white-space: nowrap; margin-right: -21px; }
 #gibao #menu-build .subaba[aria-selected="true"] { background: none; border-image-source: url('/sertao-novo/gibao/aba-viva.webp'); color: #fff6e2; box-shadow: none; z-index: 1; }
 #gibao #menu-build .subaba::before { width: 25px; height: 25px; }
 #gibao #menu-build .grade[data-grupo] { grid-column: 1; display: flex; gap: 8px; }
@@ -161,7 +172,8 @@
 #gibao #menu-build .ferramentas .icone { width: 96px; height: 56px; min-height: 0; padding: 7px 6px 8px; display: grid; grid-template-rows: 1fr auto; justify-items: center; gap: 1px; background: none; border: 0 solid; border-radius: 0; box-shadow: none; border-image: url('/sertao-novo/gibao/quadro-escuro.webp') 40 fill / 11px; }
 #gibao #menu-build .ferramentas .icone[aria-pressed="true"] { background: none; box-shadow: none; border-image-source: url('/sertao-novo/gibao/quadro-vivo.webp'); }
 #gibao #menu-build .ferramentas .icone .glifo { margin: 0; }
-#gibao #menu-build .glifo:is(.glifo-estrada, .glifo-demolir-estrada, .glifo-apagar-campo) { filter: invert(1) sepia(0.8) saturate(1.7) hue-rotate(-8deg) brightness(0.9); }
+#gibao #menu-build .icone .glifo-estrada::before { background: var(--bronze-em-luz); -webkit-mask: url('/sertao-novo/ui/mascaras/mascara-ferramenta-rua.webp') center / contain no-repeat; mask: url('/sertao-novo/ui/mascaras/mascara-ferramenta-rua.webp') center / contain no-repeat; }
+#gibao #menu-build .glifo:is(.glifo-demolir-estrada, .glifo-apagar-campo) { filter: invert(1) sepia(0.8) saturate(1.7) hue-rotate(-8deg) brightness(0.9); }
 #gibao #menu-build .ferramentas .icone .nome { margin: 0; font: 700 14px/1 var(--fonte-corpo); color: var(--bronze); white-space: nowrap; }
 #gibao #menu-build .cartao { width: 240px; max-height: 190px; padding: 16px 18px; background: none; border: 0 solid; border-radius: 0; box-shadow: none; border-image: var(--couro); color: var(--creme); font: 14px/1.3 var(--fonte-corpo); }
 #gibao #menu-build .cartao::before { content: none; }
@@ -179,7 +191,9 @@
 #gibao #painel-predio .linha { font: 14px/1.25 var(--fonte-corpo); } #gibao #painel-predio :is(.linha .rotulo, .gaveta .rotulo, .gaveta .vazia, .slot .progresso) { color: #d8bd93; }
 #gibao #painel-predio .linha[data-ocupante="vago"] .valor, #gibao #painel-predio :is(.fila-cheia, .slot .motivo, .detalhe) { color: #ffb48a; }
 #gibao #painel-predio .gaveta { align-items: center; gap: 4px; font: 14px/1.2 var(--fonte-corpo); }
-#gibao #painel-predio .gaveta .item { padding: 3px 7px; border: 1px solid #2a160b; border-radius: 4px; background: var(--ficha); color: var(--tinta); font-weight: 700; } #gibao #painel-predio .icone-da-mercadoria { width: 24px; height: 24px; }
+#gibao #painel-predio .gaveta .item { padding: 3px 7px; border: 0; border-radius: 4px; background: none; color: var(--creme); font-weight: 700; }
+#gibao #painel-predio .gaveta .item { padding: 0 9px 0 0; }
+#gibao #painel-predio .gaveta .item > img { padding: 2px; border-radius: 4px; background: var(--ficha); } #gibao #painel-predio .icone-da-mercadoria { width: 24px; height: 24px; }
 #gibao #painel-predio .gaveta.material .item[data-cheio="true"] { background: #55682f; color: #fff; }
 #gibao #painel-predio .grade-de-botoes { grid-template-columns: repeat(3, 172px); gap: 4px; }
 #gibao #painel-predio .tipos { grid-template-columns: repeat(4, 126px); gap: 3px; }
@@ -188,6 +202,7 @@
 #gibao #painel-predio .grade-de-botoes button { min-height: 50px; font-size: 14px; padding: 7px 15px 8px; line-height: 1.05; box-shadow: none; } #gibao #painel-predio .grade-de-botoes button .detalhe { font-size: 14px; font-style: normal; color: #a33a12; }
 #gibao #painel-predio .grade-de-botoes button:disabled .detalhe { color: #ffb48a; }
 #gibao #painel-predio .grade-de-aceite button.aceite { min-height: 32px; font-size: 14px; line-height: 1; padding: 3px 7px; border-image: none; border: 1px solid #2a160b; border-radius: 4px; background: var(--ficha); color: var(--tinta); font-family: var(--fonte-corpo); }
+#gibao #painel-predio .grade-de-aceite button.aceite[data-zerado="true"] { background: #a08a66; color: #24120a; } #gibao #painel-predio .grade-de-aceite button.aceite[data-zerado="false"] { box-shadow: 0 0 0 1px #ffe2ad; }
 #gibao #painel-predio .grade-de-aceite button.aceite.bloqueada { opacity: 1; border-image: none; border-image-width: 11px 12px; color: #d3b189; background: #2a160b99; }
 /* no armazem a grade ja diz quanto ha de cada mercadoria: as gavetas repetiriam os mesmos numeros */
 #gibao #painel-predio[data-tipo="storehouse"] .gaveta { display: none; }
@@ -202,7 +217,7 @@
 #gibao #painel-predio .grade-de-botoes button { display: grid; grid-template-columns: 34px 1fr; column-gap: 7px; align-items: center; justify-items: start; text-align: left; }
 #gibao #painel-predio .grade-de-botoes button > img { grid-column: 1; grid-row: 1 / 3; width: 34px; height: 38px; object-fit: cover; object-position: top; }
 #gibao #painel-predio .grade-de-botoes button > span { grid-column: 2; }
-#gibao #painel-predio .grade-de-botoes button:disabled > img { filter: saturate(0.75) brightness(1.15); }
+#gibao #painel-predio .grade-de-botoes button:disabled > img { filter: brightness(1.35); }
 #gibao #painel-predio .grade-de-botoes button > .nome:last-child, #gibao #painel-predio [data-mesmo-motivo] .nome { grid-row: 1 / 3; }
 #gibao #painel-predio .motivo-de-todos { grid-column: 1 / -1; margin: 0 0 3px; font: 700 14px/1.2 var(--fonte-corpo); color: #ffcf9f; }
 #gibao #painel-predio .grade-de-botoes[data-mesmo-motivo] .detalhe { display: none; }
@@ -274,7 +289,7 @@
 #gibao #opcoes-de-som { width: 480px; padding: 54px 52px 48px; font: 15px/1.35 var(--fonte-corpo); }
 #gibao #fim-de-partida { left: 50%; top: 42%; transform: translate(-50%, -50%); min-width: 480px; padding: 62px 64px 54px; } #gibao #fim-de-partida h2::after { content: ''; display: block; height: 44px; margin: 8px 0 0; background: url('/sertao-novo/gibao/divisor-sol.webp') center / contain no-repeat; } #gibao #fim-de-partida h2 { font: 700 40px/1.05 var(--fonte-display); letter-spacing: 0.02em; } #gibao #fim-de-partida p { font-size: 17px; } #gibao #fim-de-partida .botoes-do-fim { margin-top: 20px; } #gibao #fim-de-partida .botoes-do-fim button { min-height: 46px; padding: 8px 22px; font-size: 17px; }
 #gibao #fim-de-partida[data-fim="derrota"] h2 { color: #8e2a1c; }
-#gibao #falas .caixa { width: min(860px, 100%); padding: 48px 54px 44px; } #gibao #falas .fala p { font: 20px/1.4 var(--fonte-corpo); } #gibao #falas .fala strong { font: 700 24px/1.2 var(--fonte-display); color: #7a3413; } #gibao #falas .botoes button { min-height: 44px; padding: 8px 24px; font-size: 17px; }
+#gibao #falas .caixa { width: min(820px, 100%); padding: 40px 48px 36px; gap: 8px; } #gibao #falas .fala .retrato { width: 146px; height: 146px; } #gibao #falas .fala p { font: 20px/1.4 var(--fonte-corpo); } #gibao #falas .fala strong { font: 700 24px/1.2 var(--fonte-display); color: #7a3413; } #gibao #falas .botoes button { min-height: 44px; padding: 8px 24px; font-size: 17px; }
 /* enquanto alguem fala, a mesa e as dicas saem de tras */
 #gibao:has(#falas:not([hidden])) :is(#corpo-aba, #barra .dica-ajuda, #dica) { visibility: hidden; }
 #gibao .fala .retrato { border: 3px solid #5c3418; background: var(--papel); }
@@ -303,21 +318,23 @@
 #gibao #menu-inicial { z-index: 20; background-position: 60% 82%; place-items: center start; padding: 16px clamp(16px, 5.5vw, 120px); }
 #gibao #menu-inicial .caixa { width: 460px; padding: 0 8px; background: none; border: 0; outline: 0; box-shadow: none; color: var(--creme); gap: 10px; scrollbar-width: thin; scrollbar-color: #7a4a25 transparent; }
 #gibao #menu-inicial.saguao .caixa { width: 560px; }
-#gibao #menu-inicial .logo-do-menu { height: clamp(150px, 34vh, 300px); background: url('/sertao-novo/gibao/placa.webp') center / contain no-repeat; }
+#gibao #menu-inicial .logo-do-menu { height: clamp(150px, 34vh, 330px); margin: 0 -18px; background: url('/sertao-novo/gibao/placa.webp') center / contain no-repeat; }
 #gibao #menu-inicial .lema { display: none; }
 #gibao #menu-inicial.saguao .logo-do-menu { height: 140px; }
 #gibao #menu-inicial .saguao-vaga select { min-width: 130px; }
-#gibao #menu-inicial button { min-height: 66px; padding: 8px 20px; font: 700 21px/1.1 var(--fonte-display); border-image-width: 19px 21px; text-transform: uppercase; letter-spacing: 0.02em; }
+#gibao #menu-inicial button { min-height: 76px; padding: 8px 20px; font: 700 26px/1.05 var(--fonte-display); border-image: var(--grande-pergaminho); text-transform: uppercase; letter-spacing: 0.02em; }
 #gibao #menu-inicial [data-tela="campanha"] { gap: 2px; }
 #gibao #menu-inicial [data-tela="campanha"] button { min-height: 42px; padding: 7px 12px; font-size: 16px; text-transform: none; border-image-width: 15px 16px; }
 #gibao #menu-inicial [data-tela="campanha"] .motivo { margin: -1px 0 2px; font-size: 14px; line-height: 1; }
 #gibao #menu-inicial button[data-acao="voltar"] { min-height: 40px; font-size: 15px; padding: 6px 20px; border-image: var(--escuro-de-botao); color: var(--creme); }
-#gibao #menu-inicial button:is([data-acao="ajuda"], [data-acao="opcoes"], [data-acao="carregar"]):not([aria-disabled="true"]) { border-image: var(--couro); border-image-width: 24px; color: var(--creme); }
+#gibao #menu-inicial button:is([data-acao="ajuda"], [data-acao="opcoes"], [data-acao="carregar"]):not([aria-disabled="true"]) { border-image: var(--grande-escuro); color: var(--creme); }
 #gibao #menu-inicial button[data-acao="campanha"]::before { width: 34px; height: 34px; filter: invert(1) sepia(0.4); }
+#gibao #menu-inicial :is([data-acao="novo"], [data-acao="campanha"], [data-acao="comecar"], [data-acao="pronto"], [data-acao="continuar"]):not([aria-disabled="true"], :disabled) { border-image: var(--grande-terracota); }
 #gibao #menu-inicial [data-acao="novo"]:not([aria-disabled="true"]) { box-shadow: 0 0 16px 1px #ff8a2a8c; border-radius: 8px; }
-#gibao #menu-inicial .opcao:has([data-acao="continuar"][aria-disabled="true"]) button { min-height: 44px; font-size: 16px; }
+#gibao #menu-inicial .opcao:has([data-acao="continuar"][aria-disabled="true"]) button { min-height: 46px; font-size: 16px; border-image-width: 20px 24px; }
+#gibao #menu-inicial .opcao:has([data-acao="continuar"][aria-disabled="true"])::before { content: ''; display: block; height: 46px; margin: 2px 0 6px; background: url('/sertao-novo/gibao/divisor-sol.webp') center / contain no-repeat; }
 /* com partida guardada, a acao principal e continuar */
-#gibao #menu-inicial :has(> [data-acao="continuar"]:not([aria-disabled="true"])) > [data-acao="novo"]:not(:disabled) { border-image: var(--pergaminho-de-botao); border-image-width: 19px 21px; color: var(--tinta); text-shadow: none; box-shadow: none; }
+#gibao #menu-inicial :has(> [data-acao="continuar"]:not([aria-disabled="true"])) > [data-acao="novo"]:not(:disabled) { border-image: var(--grande-pergaminho); color: var(--tinta); text-shadow: none; box-shadow: none; }
 #gibao #menu-inicial .motivo { font: 14px/1.2 var(--fonte-corpo); color: #ffcf9f; } #gibao #menu-inicial h2 { font: 700 24px/1.15 var(--fonte-display); color: var(--ambar); }
 #gibao #menu-inicial :is(.narrativa, .desafio, .campo) { font: 16px/1.4 var(--fonte-corpo); color: var(--creme); text-shadow: 0 1px 3px #000; } #gibao #menu-inicial .desafio { font-size: 15px; }
 #gibao #menu-inicial .saguao-vaga { border: 0 solid; border-image: var(--couro); border-image-width: 14px; padding: 12px 16px; } #gibao #menu-inicial .saguao-vaga[data-pronto="true"] { background: none; border-image: var(--terracota-de-botao); } #gibao #menu-inicial .saguao-vaga .marca { color: #ffcf9f; font-size: 14px; } #gibao #menu-inicial .saguao-link code { background: #1b0e07cc; border: 0; color: var(--creme); }
@@ -325,27 +342,28 @@
 /* ---- por baixo das pecas ----------------------------------------------------- */
 /* Uma ilha centralizada cai em meio pixel, e o mapa vazava pela fresta entre as fatias da peca: por baixo vai a cor do miolo dela. */
 #gibao:not([data-mesa-recolhida]):is([data-corpo="grade"], [data-corpo="painel"], [data-corpo="grupo"]) #corpo-aba, #gibao :is(#logo, #tempo, #abas), #gibao #relogio-do-sol .legenda, #gibao #barra .dica-ajuda, #gibao #menu-inicial .saguao-vaga { background: linear-gradient(#512f1e, #512f1e) center / calc(100% - 12px) calc(100% - 12px) no-repeat; }
+#gibao #menu-build .subaba { background: linear-gradient(#512f1e, #512f1e) center / calc(100% - 60px) calc(100% - 14px) no-repeat; } #gibao #menu-build .subaba[aria-selected="true"] { background-image: linear-gradient(#a0451b, #a0451b); }
 #gibao #barra-rapida { background: linear-gradient(#512f1e, #512f1e) center / calc(100% - 144px) calc(100% - 12px) no-repeat; }
-#gibao #menu-build .grade[data-grupo] .icone, #gibao #painel-grupo .tropa-por-tipo li, #gibao :is(#dica, #partida-guiada, #objetivos-da-fase, #fala-no-canto), #gibao #alertas .alerta { background: linear-gradient(#ead6b0, #ead6b0) center / calc(100% - 18px) calc(100% - 18px) no-repeat; }
+#gibao #menu-build .grade[data-grupo] .icone, #gibao #painel-grupo .tropa-por-tipo li, #gibao :is(#dica, #partida-guiada, #fala-no-canto) { background: linear-gradient(#ead6b0, #ead6b0) center / calc(100% - 18px) calc(100% - 18px) no-repeat; }
 #gibao:not([data-mesa-recolhida]):is([data-corpo="distribuicao"], [data-corpo="estatisticas"], [data-corpo="opcoes"]) #corpo-aba, #gibao :is(#ajuda, #gavetas, #opcoes-de-som, #falas .caixa, #fim-de-partida) { background: linear-gradient(#ead6b0, #ead6b0) center / calc(100% - 60px) calc(100% - 60px) no-repeat; }
 
 /* ---- janela baixa ou estreita: 1366 x 768 ------------------------------------ */
 @media (max-width: 1500px), (max-height: 860px) {
-  #gibao { --lado: 242px; --abas: 134px; }
+  #gibao { --lado: 242px; --abas: 122px; }
   #gibao #logo { width: 222px; height: 70px; padding: 0 0 1px 24px; border-image-width: 20px 46px; } #gibao #logo .nome { font-size: 21px; } #gibao #logo .lema { font-size: 14px; letter-spacing: -0.01em; text-transform: none; }
-  #gibao #objetivos-da-fase { top: 90px; left: 16px; width: 222px; padding: 15px 16px 13px; } #gibao #objetivos-da-fase li { font-size: 14px; padding-left: 20px; }
-  #gibao #barra-rapida { height: 66px; padding: 10px 54px 12px; border-image-width: 15px 70px 17px 70px; } #gibao #barra-rapida .item { grid-template-columns: 36px auto; column-gap: 4px; padding: 0 6px; } #gibao #barra-rapida .item img { width: 36px; height: 36px; } #gibao #barra-rapida .valor { font-size: 17px; }
+  #gibao #objetivos-da-fase { top: 80px; left: 16px; width: 222px; padding: 15px 16px 13px; } #gibao #objetivos-da-fase li { font-size: 14px; padding-left: 20px; }
+  #gibao #barra-rapida { height: 66px; padding: 10px 54px 12px; border-image-width: 15px 70px 17px 70px; } #gibao #barra-rapida .item { grid-template-columns: 36px auto; column-gap: 4px; padding: 0 6px; } #gibao #barra-rapida .item img { width: 36px; height: 36px; } #gibao #barra-rapida .valor { font-size: 20px; }
   #gibao #faixa-alertas { width: 240px; } #gibao #alertas .alerta { height: 40px; font-size: 14px; }
   #gibao #minimapa { left: 16px; bottom: 16px; width: 212px; height: 212px; padding: 23px; } #gibao #minimapa canvas.mapa { width: 166px; height: 166px; }
   #gibao #tempo { left: 16px; bottom: 234px; padding: 8px 9px; } #gibao #tempo button { width: 38px; height: 36px; min-height: 36px; font-size: 14px; border-image-width: 9px; }
   #gibao #relogio-do-sol { left: 170px; bottom: 160px; } #gibao #relogio-do-sol .mostrador { width: 72px; height: 72px; background-size: contain, 50px; } #gibao #relogio-do-sol .ponteiro { inset: 11px; } #gibao #relogio-do-sol .legenda { left: 26px; bottom: 282px; font-size: 14px; padding: 7px 14px 11px; }
-  #gibao #barra .dica-ajuda { bottom: 350px; font-size: 14px; right: 16px; }
+  #gibao #barra .dica-ajuda { bottom: 316px; font-size: 14px; right: 16px; }
   #gibao button#jornal-icone { left: 196px; bottom: 240px; }
-  #gibao #abas { right: 16px; bottom: 16px; width: 112px; padding: 9px; gap: 3px; } #gibao #abas button { width: 94px; height: 74px; padding: 8px 1px 10px; font-size: 14px; letter-spacing: -0.03em; border-image-width: 11px; } #gibao #abas button::before { width: 28px; height: 28px; }
-  #gibao #corpo-aba { bottom: 16px; padding: 16px 18px; border-image-width: 32px; min-width: 380px; }
-  #gibao #menu-build { gap: 0 10px; } #gibao #menu-build .subaba { min-width: 140px; height: 42px; padding: 3px 26px 5px; font-size: 14px; border-image-width: 14px 30px 12px 30px; margin-right: -11px; } #gibao #menu-build .subaba::before { width: 20px; height: 20px; }
-  #gibao #menu-build .grade[data-grupo] { gap: 4px; } #gibao #menu-build .grade[data-grupo] .icone { flex-basis: 101px; width: 101px; height: 146px; padding: 12px 7px 10px; border-image-width: 18px; } #gibao #menu-build .grade[data-grupo] .retrato { height: 54px; } #gibao #menu-build .grade[data-grupo] .icone .nome { max-width: 88px; font-size: 14px; letter-spacing: -0.03em; line-height: 0.98; } #gibao #menu-build .preco { font-size: 14px; } #gibao #menu-build .preco img { width: 19px; height: 19px; }
-  #gibao #menu-build .grade.ferramentas { grid-template-columns: repeat(2, 88px); gap: 2px; } #gibao #menu-build .ferramentas .icone { width: 88px; height: 48px; padding: 4px 4px 7px; } #gibao #menu-build .ferramentas .icone .nome { font-size: 14px; } #gibao #menu-build .glifo { zoom: 0.52; }
+  #gibao #abas { right: 16px; bottom: 16px; width: 100px; padding: 7px; gap: 3px; } #gibao #abas button { width: 86px; height: 66px; padding: 7px 1px 8px; font-size: 14px; letter-spacing: -0.03em; border-image-width: 11px; } #gibao #abas button::before { width: 28px; height: 28px; }
+  #gibao #corpo-aba { bottom: 16px; padding: 10px 14px; border-image-width: 32px; min-width: 380px; }
+  #gibao #menu-build { gap: 0 6px; } #gibao #menu-build .subaba { min-width: 140px; height: 42px; padding: 3px 26px 5px; font-size: 14px; border-image-width: 14px 30px 12px 30px; margin-right: -17px; } #gibao #menu-build .subaba::before { width: 20px; height: 20px; }
+  #gibao #menu-build .grade[data-grupo] { gap: 4px; } #gibao #menu-build .grade[data-grupo] .icone { flex-basis: 101px; width: 101px; height: 134px; padding: 9px 7px 13px; border-image-width: 18px; } #gibao #menu-build .grade[data-grupo] .retrato { height: 42px; } #gibao #menu-build .grade[data-grupo] .icone .nome { max-width: 88px; font-size: 14px; letter-spacing: -0.03em; line-height: 0.98; } #gibao #menu-build .preco { font-size: 14px; } #gibao #menu-build .preco img { width: 19px; height: 19px; }
+  #gibao #menu-build .grade.ferramentas { grid-template-columns: repeat(2, 106px); gap: 2px; } #gibao #menu-build .ferramentas .icone { width: 106px; height: 42px; padding: 4px 6px; grid-template: 1fr / 20px 1fr; align-items: center; justify-items: center; gap: 2px; } #gibao #menu-build .ferramentas .icone .nome { font-size: 14px; } #gibao #menu-build .glifo { zoom: 0.6; }
   #gibao #painel-predio { gap: 0 12px; } #gibao #painel-predio .bloco { padding-left: 12px; } #gibao #painel-predio .bloco:first-child { width: 200px; } #gibao #painel-predio:not(:has(.grade-de-aceite)) .bloco:first-child { width: 330px; } #gibao #painel-predio:has(.bloco.escola) .bloco:first-child { width: 240px; } #gibao #painel-predio[data-tipo="barracks"] .bloco:first-child { width: 376px; } #gibao #painel-predio[data-tipo="barracks"] .gaveta .item { padding: 2px 6px; } #gibao #painel-predio .bloco.escola .slot { width: 150px; } #gibao #painel-predio .bloco.acoes:has(.grade-de-botoes) { width: 454px; } #gibao #corpo-aba:has(.grade-de-aceite) { padding: 12px 18px 11px; } #gibao #painel-predio:has(.grade-de-aceite) :is(.linha, .gaveta) { margin: 0; } #gibao #painel-predio:has(.grade-de-aceite) .bloco { gap: 3px; } #gibao #painel-predio h2 { font-size: 19px; }
   #gibao #painel-predio .grade-de-botoes { grid-template-columns: repeat(3, 150px); gap: 2px; } #gibao #painel-predio .grade-de-botoes button { min-height: 44px; padding: 5px 11px; font-size: 14px; } #gibao #painel-predio .tipos { grid-template-columns: repeat(3, 104px); gap: 2px; } #gibao #painel-predio .tipos button { padding: 4px 6px; font-size: 14px; } #gibao #painel-predio .slot { width: 200px; }
   #gibao #painel-predio .grade-de-aceite, #gibao #painel-predio .grade-de-aceite:has(.com-icone) { grid-template-columns: repeat(5, 114px); gap: 2px; } #gibao #painel-predio .grade-de-aceite button.aceite { min-height: 28px; padding: 0 5px; gap: 3px; line-height: 0.95; } #gibao #painel-predio .grade-de-aceite .icone-da-mercadoria { width: 20px; height: 20px; }
@@ -356,6 +374,16 @@
   #gibao #painel-grupo .tropa-por-tipo:has(> li:nth-child(6)) img { grid-area: 1 / 1 / 3 / 2; width: 100%; height: 100%; } #gibao #painel-grupo .tropa-por-tipo:has(> li:nth-child(6)) b { right: auto; top: auto; left: 1px; bottom: 1px; width: 21px; height: 21px; font-size: 14px; }
   #gibao #painel-grupo .tropa-por-tipo:has(> li:nth-child(6)) .nome { grid-area: 1 / 2; font-size: var(--letra); } #gibao #painel-grupo .tropa-por-tipo:has(> li:nth-child(6)) .medida { grid-area: 2 / 2; height: 9px; margin: 0; border-image-width: 3px 8px; } #gibao #painel-grupo .tropa-por-tipo:has(> li:nth-child(6)) .medida i { top: 2px; bottom: 2px; }
   #gibao :is(#distribuicao, #estatisticas, #opcoes) { max-height: calc(100vh - 200px); } #gibao:is([data-corpo="distribuicao"], [data-corpo="estatisticas"], [data-corpo="opcoes"]) #corpo-aba { padding: 42px 38px 40px; }
-  #gibao #menu-inicial .logo-do-menu { height: clamp(120px, 27vh, 210px); } #gibao #menu-inicial .caixa { width: 390px; gap: 6px; } #gibao #menu-inicial button { min-height: 50px; font-size: 17px; } #gibao #menu-inicial:has([data-tela="campanha"]:not([hidden])) .logo-do-menu { height: 92px; } #gibao #menu-inicial [data-tela="campanha"] button { min-height: 36px; font-size: 14px; padding: 5px 10px; border-image-width: 12px 13px; } #gibao #menu-inicial h2 { margin: 0; font-size: 20px; }
+  #gibao #menu-inicial .logo-do-menu { height: clamp(120px, 27vh, 210px); } #gibao #menu-inicial .caixa { width: 390px; gap: 6px; } #gibao #menu-inicial button { min-height: 56px; font-size: 20px; } #gibao #menu-inicial:has([data-tela="campanha"]:not([hidden])) .logo-do-menu { height: 92px; } #gibao #menu-inicial [data-tela="campanha"] button { min-height: 36px; font-size: 14px; padding: 5px 10px; border-image-width: 12px 13px; } #gibao #menu-inicial h2 { margin: 0; font-size: 20px; }
   #gibao #falas .fala .retrato { width: 130px; height: 130px; } #gibao #falas .fala[data-quem="narrador"] .retrato { width: auto; }
+  #gibao:is([data-corpo="distribuicao"], [data-corpo="estatisticas"], [data-corpo="opcoes"]) #corpo-aba { width: 620px; padding: 32px 32px 30px; }
+  #gibao :is(#estatisticas .lista-estatistica, #distribuicao .mercadoria-disputada) ul { grid-template-columns: repeat(3, 1fr); gap: 3px 8px; } #gibao :is(#estatisticas .lista-estatistica, #distribuicao .mercadoria-disputada) li { padding: 3px 7px; }
+  #gibao :is(#distribuicao, #estatisticas, #opcoes) { max-height: 336px; }
+  #gibao #dica:not(.recolhida) { width: 290px; padding: 9px 14px 9px; border-image-width: 14px 20px; font-size: 14px; line-height: 1.28; }
+  #gibao #dica:not(.recolhida) button:not(.titulo) { min-height: 34px; padding: 6px 12px 7px; }
+  /* janela de leitura aberta em tela pequena: a dica espera a vez */
+  #gibao:is([data-corpo="distribuicao"], [data-corpo="estatisticas"], [data-corpo="opcoes"]):not([data-mesa-recolhida]) #dica { visibility: hidden; }
+  #gibao:is([data-corpo="distribuicao"], [data-corpo="estatisticas"], [data-corpo="opcoes"]):has(#dica:not([hidden])) :is(#distribuicao, #estatisticas, #opcoes) { max-height: 336px; }
+  #gibao button#recolher-mesa { right: 6px; top: -20px; }
+  #gibao #menu-build .ferramentas .icone .nome { letter-spacing: -0.03em; }
 }

@@ -5,7 +5,7 @@ import cortes from '../../public/sertao-novo/gibao/cortes.json';
 import manifesto from '../../public/sertao-novo/manifesto.json';
 import { vestir } from '../../tools/sertao/pele.mjs';
 
-interface Peca { readonly largura: number; readonly altura: number; readonly corte?: readonly number[]; readonly cor?: readonly number[] }
+interface Peca { readonly largura: number; readonly altura: number; readonly corte?: readonly number[]; readonly cor?: readonly number[]; readonly luz?: readonly number[] }
 const pecas = cortes as Readonly<Record<string, Peca>>;
 const css = readFileSync('src/three/sertao/interface/gibao.css', 'utf8');
 /** As pecas dos dois blocos da referencia, uma a uma. */
@@ -16,6 +16,8 @@ const PEDIDAS = [
   'divisor-sol', 'divisor', 'cantoneira', 'contador', 'selo', 'cursor', 'seta',
   // K-TELA-HUD-GIBAO-REFINO: os oito recursos da barra
   'recurso-tabua', 'recurso-pedra', 'recurso-carvao', 'recurso-ouro', 'recurso-ferro', 'recurso-comida', 'recurso-armas', 'recurso-armaduras',
+  // K-TELA-HUD-GIBAO-ENTALHE
+  'grande-terracota', 'grande-pergaminho', 'grande-escuro', 'tira', 'folha',
 ];
 /** O tamanho e o alfa, do cabecalho estendido do WebP (VP8X). */
 function webp(arquivo: string): readonly [number, number, boolean] {
@@ -52,6 +54,17 @@ describe('K-ARTE-KIT-DO-GIBAO', () => {
     }
     for (const nome of ['cartao', 'cartao-vivo', 'botao-pergaminho', 'janela']) expect(Math.min(...(pecas[nome]?.cor ?? [0])), nome).toBeGreaterThan(150);
     for (const nome of ['aba-viva', 'quadro-vivo', 'botao-terracota']) { const [r = 0, , b = 255] = pecas[nome]?.cor ?? []; expect(r, nome).toBeGreaterThan(130); expect(b, nome).toBeLessThan(60); }
+  });
+  it('a luz vem de cima em toda peca de couro, e a costura repete em vez de esticar', () => {
+    for (const nome of ['mesa', 'caixa', 'recursos', 'titulo', 'aba', 'aba-viva', 'quadro-escuro', 'quadro-vivo', 'botao-escuro', 'grande-escuro', 'grande-terracota']) {
+      const [emCima = 0, embaixo = 1] = pecas[nome]?.luz ?? [];
+      expect(emCima / embaixo, nome).toBeGreaterThan(1.08);
+    }
+    for (const nome of ['mesa', 'caixa', 'titulo', 'recursos', 'grande-escuro', 'grande-terracota']) {
+      const usos = [...css.matchAll(new RegExp(`gibao/${nome}\\.webp'\\) [\\d ]+ fill / [\\dpx]+(?: [\\dpx]+)*( round stretch)?`, 'g'))];
+      expect(usos.length, nome).toBeGreaterThan(0);
+      expect(usos.every((u) => u[1] === ' round stretch'), nome).toBe(true);
+    }
   });
   it('nenhuma letra da folha tem menos de 14 px, e a folha so vale na pagina nova', () => {
     const tamanhos = [...css.matchAll(/font(?:-size)?:[^;{}]*?(\d+(?:\.\d+)?)px/g)].map((m) => Number(m[1]));

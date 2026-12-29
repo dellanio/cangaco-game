@@ -43,11 +43,35 @@ export function encherTrilhos(): void {
   encher();
 }
 
+/** O objetivo e o andamento dele: "Derrube o acampamento (cairam 0 de 2 predios)" vira duas linhas. `null` quando nao ha andamento. Pura. */
+export function partirAndamento(texto: string): { readonly objetivo: string; readonly andamento: string } | null {
+  const m = /^(.+?) \(([^()]*\d[^()]*)\)$/.exec(texto);
+  return m === null ? null : { objetivo: m[1] ?? '', andamento: m[2] ?? '' };
+}
+
+/** A barra de cima: o recurso que acabou muda de cor. */
+export function marcarZerados(): void {
+  for (const v of document.querySelectorAll<HTMLElement>('#barra-rapida .valor')) { const zero = String(v.textContent === '0'); if (v.dataset['zerado'] !== zero) v.dataset['zerado'] = zero; }
+}
+
+/** O cartao dos objetivos: o andamento em linha propria. O texto para quem le a pagina continua o mesmo. */
+export function arrumarObjetivos(): void {
+  for (const li of document.querySelectorAll<HTMLElement>('#objetivos-da-fase li:not([data-arrumado])')) {
+    li.dataset['arrumado'] = '';
+    const partes = partirAndamento(li.textContent);
+    if (partes === null) continue;
+    const pedaco = (classe: string, texto: string): HTMLSpanElement => { const e = document.createElement('span'); e.className = classe; e.textContent = texto; return e; };
+    li.replaceChildren(partes.objetivo, pedaco('sinal', ' ('), pedaco('andamento', partes.andamento), pedaco('sinal', ')'));
+  }
+}
+
 /** O painel da casa se refaz inteiro: cada vez que ele muda, a grade de soldados ganha os retratos e o motivo comum. */
 export function arrumarPainelDaCasa(retratos: Readonly<Record<string, string>>): void {
   const painel = document.getElementById('painel-predio');
   if (painel === null) throw new Error('arrumacao: a pagina nao tem #painel-predio');
   const arrumar = (): void => {
+    // o que esta zerado no armazem recua, para o que ha aparecer
+    for (const b of painel.querySelectorAll<HTMLElement>('.grade-de-aceite button.aceite:not([data-zerado])')) b.dataset['zerado'] = String(/(^|\D)0$/.test(b.textContent.trim()));
     for (const grade of painel.querySelectorAll<HTMLElement>('.grade-de-botoes:not([data-arrumada])')) {
       grade.dataset['arrumada'] = '';
       const botoes = [...grade.querySelectorAll<HTMLButtonElement>(':scope > button[data-tipo]')];

@@ -83,6 +83,7 @@ import { ligarDiagnostico } from './diagnostico';
 import { bandoDoDesfecho, CENTRO_DO_DESFECHO, PARADA_DO_BANDO } from './desfecho';
 import { iconeDoPredio, iconeDoRecurso, iconeNoPainel, retratoDoPersonagem, retratosDaTropa } from './interface/icones';
 import { montarHudGibao } from './interface/hud-gibao';
+import { arteDoMinimapa } from './interface/arte-do-minimapa';
 import { montarPalco } from './palco';
 import type { Palco } from './palco';
 import { guardarDesvio } from './sinais/luta';
@@ -337,6 +338,7 @@ export function iniciarPartida(o: OpcoesDaPartida): void {
   o.carregamento?.atualizar(1);
 
   const minimapa = montarMinimapa({
+    arte: arteDoMinimapa(),
     terreno: terrenoDeRender, tilePx: configDoMapa.tilePx, caixaDoPredio: caixaDeTipoNoMapa,
     vista: () => palco.vistaDaCamera(), centrarEm: (tile) => { palco.centrarEm(tile); }, nevoa: configDoMapa.nevoa, lado: ladoLocal,
   });
