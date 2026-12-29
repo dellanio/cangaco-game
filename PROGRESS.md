@@ -4101,3 +4101,8 @@ letra do menu, abas, fala, botão de recolher), sem novo julgamento. O que ele a
 - `node tools/sertao/placar.mjs` saiu 0. Antes do Passo 1, 5 válidas, 58 antigas, 1 reprovada e 1 sem execução. O comando de registro das 12 provas sem tela das pendências saiu 0, todas válidas (100 testes nos relatórios e mais 3 nas duas chamadas longas sem tela). Novo placar com saída 0, 17 válidas, 46 antigas, 1 reprovada e 1 sem execução. 9 de 53 aceites, 0 de 10 fases com prova vigente. Os números de antes da junção ficaram para trás.
 **Hipótese.** Nenhuma nota visual se infere desse placar.
 **Falta.** Repor granito, tirar as fotos com a mesa atualizada e revisar uma etapa por vez. Provas longas de tela aguardam congelamento. Medidas de placa e fechamento no computador do operador.
+
+### 2026-12-29 — K-ENTREGA-GRANITO (reposição dos mapas da pedreira)
+**Verificado.** Aceite separado em `b45df4d8`. As três texturas de granito WebP 1024 × 1024 e a licença MIT vieram da origem indicada em `ATTRIBUTION.md`. Comparei com a revisão pública de 27/10/2026 (`94629ead`), a data registrada na atribuição. Identificadores dos arquivos conferidos com Git e cópia byte a byte com saída 0. Albedo `28f434e7`, normal OpenGL `e889a4b5`, rugosidade `cd77d6f8`, licença `f52b087b`. Carregador e materiais sem alteração.
+**Hipótese.** A reposição deve eliminar as três requisições com erro 404 em um clone limpo. Não houve comparação com uma cópia privada do operador.
+**Falta.** A prova das páginas antigas (`b8-paginas`) continua com a reprovação anterior até a conferência após o congelamento. Não houve medida de desempenho.
