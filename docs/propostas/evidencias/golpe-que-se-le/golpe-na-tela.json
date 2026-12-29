@@ -1,5 +1,5 @@
 {
-  "commit": "e4ee1fc0c12648608e750b46b6225a326845a8b7",
+  "commit": "f5e692c194297f500d9b69a9030f640c5bf2d3e5",
   "arvoreLimpa": true,
   "rodadas": [
     {
@@ -22,23 +22,23 @@
     },
     "clarao": {
       "em44": 30.6,
-      "em22": 18.3
+      "em22": 0
     },
     "pancada": {
       "em44": 24.4,
-      "em22": 14.6
+      "em22": 0
     },
     "talho": {
       "em44": 31.8,
-      "em22": 19
+      "em22": 0
     },
     "estocada": {
       "em44": 34.3,
-      "em22": 20.6
+      "em22": 0
     },
     "pedrada": {
       "em44": 18.6,
-      "em22": 11.1
+      "em22": 0
     },
     "saidaDoTiro": {
       "em44": 19.5,
@@ -46,7 +46,7 @@
     },
     "erro": {
       "em44": 22.7,
-      "em22": 13.6
+      "em22": 0
     },
     "poeiraDaCarreira": {
       "em44": 35.9,
@@ -58,11 +58,11 @@
     },
     "lasca": {
       "em44": 6.3,
-      "em22": 3.8
+      "em22": 0
     },
     "fagulha": {
       "em44": 7,
-      "em22": 4.2
+      "em22": 0
     }
   },
   "momentos": {
@@ -160,7 +160,7 @@
       "leitura": "cor",
       "momento": "tiro",
       "comEfeitos": true,
-      "sha256": "0f85819c126237b10756054a2494658d48428b6765eeaa49a045fe99532329c7"
+      "sha256": "4e000ef896cee39f050ad769eb22cac8e40f16794d3d3f18fb8830cee0db1cc7"
     },
     {
       "arquivo": "tiro-sem-efeitos.jpg",
@@ -186,7 +186,7 @@
       "leitura": "cor",
       "momento": "tiro",
       "comEfeitos": false,
-      "sha256": "e3256e60e500049ee410a9fa441ff86ca8519d2ee9b693262df08d1b977e895d"
+      "sha256": "6ccf1a936a6a961dccf6f90f93785b36a83c34c9146282b3b559f3703c9d1ed5"
     },
     {
       "arquivo": "fumaca-com-efeitos.jpg",
@@ -212,7 +212,7 @@
       "leitura": "cor",
       "momento": "fumaca",
       "comEfeitos": true,
-      "sha256": "d4356610b3f64cdd1dbdf76afc10488dc0835d7a6e33d48f785d6c4828fd277c"
+      "sha256": "ec1ae2f6e2536240a100f2e238bd4df33b1f2c6142f78f421a62fcbac36c37de"
     },
     {
       "arquivo": "fumaca-sem-efeitos.jpg",
@@ -238,7 +238,7 @@
       "leitura": "cor",
       "momento": "fumaca",
       "comEfeitos": false,
-      "sha256": "62134f7c84c169cff9027e3778916dd7574e55e7169612640cb048832541cdbe"
+      "sha256": "23c856a28f038efc26428bcb721a5f48dc424d1b7e875a225e96afe18ca549c3"
     },
     {
       "arquivo": "pancada-com-efeitos.jpg",
@@ -264,7 +264,7 @@
       "leitura": "cor",
       "momento": "pancada",
       "comEfeitos": true,
-      "sha256": "e5b6dd512f49c1ce93ce9d73a0b6f25563f041d7c09a5957411c2aa4f497a2fc"
+      "sha256": "f0a4a73be285f3c73a8415cf4b0b6f0b0b8d70c3f1377304bc0e3375ab3e2bd1"
     },
     {
       "arquivo": "pancada-sem-efeitos.jpg",
@@ -290,7 +290,7 @@
       "leitura": "cor",
       "momento": "pancada",
       "comEfeitos": false,
-      "sha256": "cd18cd777b8bf4c388c8a0cf451ce92de439766ef137b556a7a96fb32b0081ac"
+      "sha256": "4a6e456f74664ef2ffdcac229780da656614f40f4a85099cf4e1a347ebb06b24"
     },
     {
       "arquivo": "arma-facao-com-efeitos.jpg",
@@ -316,7 +316,7 @@
       "leitura": "cor",
       "momento": "arma-facao",
       "comEfeitos": true,
-      "sha256": "204ac2588571fc4b07179b0b567ab70bb48d05bbfa11d90775e18c5846d3e277"
+      "sha256": "5131424476ac686cd1cdcad5f975420c318d1533770963fbf87bb1256df43d88"
     },
     {
       "arquivo": "arma-facao-sem-efeitos.jpg",
@@ -342,7 +342,7 @@
       "leitura": "cor",
       "momento": "arma-facao",
       "comEfeitos": false,
-      "sha256": "0fce69341410eb3028cf34c4a4dd13f3e87eff94524a3c157d5c068826f10d39"
+      "sha256": "4adfa9d7ae9e1778908e3b86c58b3e66653f09ccee1a2dfeb356379d66d7c8b1"
     },
     {
       "arquivo": "arma-ferrao-com-efeitos.jpg",
@@ -368,7 +368,7 @@
       "leitura": "cor",
       "momento": "arma-ferrao",
       "comEfeitos": true,
-      "sha256": "c120007b37f3d4ea39e2b683059d0b536d5bdb696f02669cdefb4700ebcd7b49"
+      "sha256": "ad545cfaf6d697649cb4326fe03a1c8feedef9352cc1e669f1d71d5d9a0fe724"
     },
     {
       "arquivo": "arma-ferrao-sem-efeitos.jpg",
@@ -394,7 +394,7 @@
       "leitura": "cor",
       "momento": "arma-ferrao",
       "comEfeitos": false,
-      "sha256": "5cff588ab7972257bb8ff873448a0cbc915bd257e66a42f298cbb36e0d6f6b0a"
+      "sha256": "dd2224ef4c0735d44fbc13d8f22d70b80cbaf4dcf0740b7634d242082cf9da3a"
     },
     {
       "arquivo": "arma-tiro-com-efeitos.jpg",
@@ -420,7 +420,7 @@
       "leitura": "cor",
       "momento": "arma-tiro",
       "comEfeitos": true,
-      "sha256": "28561a219512a6a947e835a34ae1d51674252a9e70ec6471a937eeac002ef04d"
+      "sha256": "6ff6cf13388ec4677a6e50fa19d223bb586992656309274ce1f5c5ddc68f5783"
     },
     {
       "arquivo": "arma-tiro-sem-efeitos.jpg",
@@ -446,7 +446,7 @@
       "leitura": "cor",
       "momento": "arma-tiro",
       "comEfeitos": false,
-      "sha256": "bcd7fbdabb83ac6adde2e1f0c2221a13fd5e632384a46bb69b17f0574460cad2"
+      "sha256": "ea6abd5874b5510fc4c138126bb4d045e25541209941503084f086e092e81381"
     },
     {
       "arquivo": "arma-bodoque-com-efeitos.jpg",
@@ -472,7 +472,7 @@
       "leitura": "cor",
       "momento": "arma-bodoque",
       "comEfeitos": true,
-      "sha256": "1520578c56b4e5d6d9ba61ec28c4b02e88976ce1fad07cbda248c3b10ac79f7a"
+      "sha256": "df643d1276576bf1e55551d4edf2f7491541244aa14fec1942f0b60c5be2f957"
     },
     {
       "arquivo": "arma-bodoque-sem-efeitos.jpg",
@@ -498,7 +498,7 @@
       "leitura": "cor",
       "momento": "arma-bodoque",
       "comEfeitos": false,
-      "sha256": "828e1694adccc8cc8a1f6a09d0f90ffcf362ebf967bfcb58f609b9fe3a9a1e6d"
+      "sha256": "d205fc983ce2a7b787547ec216d400985678d9b984243c357442d7d61073e244"
     },
     {
       "arquivo": "erro-com-efeitos.jpg",
@@ -524,7 +524,7 @@
       "leitura": "cor",
       "momento": "erro",
       "comEfeitos": true,
-      "sha256": "76d47d9dde0d03c34a73e94076d709c7a5041b45cde2744811d3f1758e829ae6"
+      "sha256": "ac4d2cce532906fea462768d344a56658a6b928a82bd56ca2e41dc5764021856"
     },
     {
       "arquivo": "erro-sem-efeitos.jpg",
@@ -550,7 +550,7 @@
       "leitura": "cor",
       "momento": "erro",
       "comEfeitos": false,
-      "sha256": "571f308c1dc2ed826ae12116c66c67b15f2307d9b8ff7857e6709a509cf50366"
+      "sha256": "be30b2534457829c1511bd4224495476c0d6872f39334907e4b10ae826955d39"
     },
     {
       "arquivo": "galope-com-efeitos.jpg",
@@ -576,7 +576,7 @@
       "leitura": "cor",
       "momento": "galope",
       "comEfeitos": true,
-      "sha256": "21aa949c90bec6ea02b5b6629c02bd3ef2466e2740744987d90c353da413b8c1"
+      "sha256": "a6853fe8b4928bd7c4a07435653f52a47d067dd851f71db40aab114eed43d1f6"
     },
     {
       "arquivo": "galope-sem-efeitos.jpg",
@@ -602,7 +602,7 @@
       "leitura": "cor",
       "momento": "galope",
       "comEfeitos": false,
-      "sha256": "a8ae77c5eeeb9f42d6a6c1a33e9f09dd63fbc6a207c16bff55e64bc1570563ab"
+      "sha256": "d200a4c8f1c4f7bcf72709f1ef768bbb0fb6790530fe9241d28bcc651f7533f2"
     },
     {
       "arquivo": "queda-com-efeitos.jpg",
@@ -628,7 +628,7 @@
       "leitura": "cor",
       "momento": "queda",
       "comEfeitos": true,
-      "sha256": "4446e9256934de505302e9268a0bce5f9902fac36a832279b7a69e3ab5224740"
+      "sha256": "a91b63983f2ef8d509920240ae75dcf39201a3b295c41acd8014d528b213cb53"
     },
     {
       "arquivo": "queda-sem-efeitos.jpg",
@@ -654,7 +654,7 @@
       "leitura": "cor",
       "momento": "queda",
       "comEfeitos": false,
-      "sha256": "0a31b1edf4f41eeefdc82f4d12b2967c61651cf9cde1a04ee54e6ddd59874a18"
+      "sha256": "387bd83187bf804dc636ca79c36b58669ad0d0ea7c6726c2a9fed1f9398ac05c"
     },
     {
       "arquivo": "caido-80-com-efeitos.jpg",
@@ -680,7 +680,7 @@
       "leitura": "cor",
       "momento": "caido-80",
       "comEfeitos": true,
-      "sha256": "aa182fa69a4322874724a10058ef41fbe0750a98af87739e427f1d4db18e9f2e"
+      "sha256": "10259ef922de448d212c683b63521b10a552b368e8f0c1932fde41f67c4c1fbc"
     },
     {
       "arquivo": "caido-80-sem-efeitos.jpg",
@@ -706,7 +706,7 @@
       "leitura": "cor",
       "momento": "caido-80",
       "comEfeitos": false,
-      "sha256": "32eca94dcef5d728d20377bac85c7bc9ffd4c1db12817919156297befae4f0d2"
+      "sha256": "3375f583b7aae01042531f366ae628e35f0f99dc9aaf3c828a0be3116eaf43c8"
     },
     {
       "arquivo": "caido-44-com-efeitos.jpg",
@@ -732,7 +732,7 @@
       "leitura": "cor",
       "momento": "caido-44",
       "comEfeitos": true,
-      "sha256": "4cefed45a3fff1e4bcfe518614cbf05fa93a056fb108381dcc0cf816d253534e"
+      "sha256": "752db4ba28cbb5bf09ce0b607f3fe3650af54d0b7b8f31a4991e0d4e446ca04c"
     },
     {
       "arquivo": "caido-44-sem-efeitos.jpg",
@@ -758,7 +758,7 @@
       "leitura": "cor",
       "momento": "caido-44",
       "comEfeitos": false,
-      "sha256": "9ea0d20baa01001e5c8e99668df20e1515d69bf3f8836066c44e884b451f7afc"
+      "sha256": "8e5a9f446ff01f6d48e70f5215b71c6f69bfb62c0098ff7f1123801134396c50"
     },
     {
       "arquivo": "tiro-com-efeitos.jpg",
@@ -784,7 +784,7 @@
       "leitura": "cor",
       "momento": "tiro",
       "comEfeitos": true,
-      "sha256": "3063f278823c915dc3e802326f36b3700413a094f637e33c0475bea5e8025924"
+      "sha256": "c0fe429e529baddd4ce421b9bac62a88b9d9554cf40e5ed22c8d3ffc3db068fe"
     },
     {
       "arquivo": "tiro-sem-efeitos.jpg",
@@ -810,7 +810,7 @@
       "leitura": "cor",
       "momento": "tiro",
       "comEfeitos": false,
-      "sha256": "68e301b5a3914c3b5bfc7982663658446b6ef5362118a03b890432ed460fb3be"
+      "sha256": "7f8c43de8d2392d6d0050d347daf1a31ccda61e77f0a40d6c5307179b2cd04a4"
     },
     {
       "arquivo": "fumaca-com-efeitos.jpg",
@@ -836,7 +836,7 @@
       "leitura": "cor",
       "momento": "fumaca",
       "comEfeitos": true,
-      "sha256": "d7c0383c24b71a230e21678b83db1fa1f8170db80db7e750f65787c1de883ebc"
+      "sha256": "78f6580c4f132d415e77d334f94f72f43d3f278d554ec640677fc003e43cfd04"
     },
     {
       "arquivo": "fumaca-sem-efeitos.jpg",
@@ -862,7 +862,7 @@
       "leitura": "cor",
       "momento": "fumaca",
       "comEfeitos": false,
-      "sha256": "d844986616540ae6e32c29f15f139298e3fa2f9d25983974bc3098e8ca33d616"
+      "sha256": "cfcb332e6af4af522375ed73e4f900f5a24b2a37d402eebbcbcf966931fd9984"
     },
     {
       "arquivo": "pancada-com-efeitos.jpg",
@@ -888,7 +888,7 @@
       "leitura": "cor",
       "momento": "pancada",
       "comEfeitos": true,
-      "sha256": "eddddb5f50b07ab0d2845b164a49a0488ef19dd00ca2ab1a904cd3a25614bff4"
+      "sha256": "2dee65312caf7bb2659430f3737b1276ab4dd4b3b3c9f59944474217d08a8b25"
     },
     {
       "arquivo": "pancada-sem-efeitos.jpg",
@@ -914,7 +914,7 @@
       "leitura": "cor",
       "momento": "pancada",
       "comEfeitos": false,
-      "sha256": "2433cdc5a6434c25249b62a0fa9587e9d12b790430ac8cae1d7499109a829911"
+      "sha256": "95c71e43bebc9b41f7989e299bca000bf09cefcdf3f138bb12907db75a9d4858"
     },
     {
       "arquivo": "arma-facao-com-efeitos.jpg",
@@ -940,7 +940,7 @@
       "leitura": "cor",
       "momento": "arma-facao",
       "comEfeitos": true,
-      "sha256": "ac349ed6f3b0fd4d51828efb56a4ec5ac0c370b5dd855aa9442c5b0d20a5ed11"
+      "sha256": "cdbfbfbe0a1db623e4265a7569c8efa5a2bb2ce02e6b243a2434912f229e6994"
     },
     {
       "arquivo": "arma-facao-sem-efeitos.jpg",
@@ -966,7 +966,7 @@
       "leitura": "cor",
       "momento": "arma-facao",
       "comEfeitos": false,
-      "sha256": "033d2b49502efa7f4bc3b496a575a1461aff0789875dac798f23e77fa864335a"
+      "sha256": "930890e685914b2b47191366f6db911a56d32ad090cda658b2016d598ad7b964"
     },
     {
       "arquivo": "arma-ferrao-com-efeitos.jpg",
@@ -992,7 +992,7 @@
       "leitura": "cor",
       "momento": "arma-ferrao",
       "comEfeitos": true,
-      "sha256": "6c8d4b5e013132a52813b36e44c4e20b29af81a4a310fe07a37e7bc2ae1a5106"
+      "sha256": "f245f5a60b0e169cc50d3c926f4eef2fd5f0742af6f01a44f8205d222398875d"
     },
     {
       "arquivo": "arma-ferrao-sem-efeitos.jpg",
@@ -1018,7 +1018,7 @@
       "leitura": "cor",
       "momento": "arma-ferrao",
       "comEfeitos": false,
-      "sha256": "ff3b6fdba44c4bdda04f421864250d0824c6ee9e11ebcb039551fce025378a5a"
+      "sha256": "4288d7568acc58e347cdd105034b02d194a1e986a2e80f0db6ed1ca820a16c30"
     },
     {
       "arquivo": "arma-tiro-com-efeitos.jpg",
@@ -1044,7 +1044,7 @@
       "leitura": "cor",
       "momento": "arma-tiro",
       "comEfeitos": true,
-      "sha256": "9b1d81b64836cffbdcf01e71fb16ebe98dc39485e1243b5e4d4b03707487fab9"
+      "sha256": "39721391479236304f8d94f0aa0ed29e7dc29be297c556d4e07a4dc7d7f5dbdc"
     },
     {
       "arquivo": "arma-tiro-sem-efeitos.jpg",
@@ -1070,7 +1070,7 @@
       "leitura": "cor",
       "momento": "arma-tiro",
       "comEfeitos": false,
-      "sha256": "bd39bfee6eb68e4972c55c33ee8ace6823d550e44d67e46cf85959ccd70ddc94"
+      "sha256": "d404e92bdd33003eca3845397be6f75a8c4cdd59ef5e58c1fa669df6e448b138"
     },
     {
       "arquivo": "arma-bodoque-com-efeitos.jpg",
@@ -1096,7 +1096,7 @@
       "leitura": "cor",
       "momento": "arma-bodoque",
       "comEfeitos": true,
-      "sha256": "8900a0c3c3c493d280dc2636f12b5ccdd19901c25711d298127e1502704b99af"
+      "sha256": "ca98ddfa59c29e345cb0c4f27cab2a25fbd29ea9efd5cabb85e8255a38251c6a"
     },
     {
       "arquivo": "arma-bodoque-sem-efeitos.jpg",
@@ -1122,7 +1122,7 @@
       "leitura": "cor",
       "momento": "arma-bodoque",
       "comEfeitos": false,
-      "sha256": "9b30621aaa35905c674e0048abd9c3d637c49d32f90d37a8071b9a3c6f69585c"
+      "sha256": "911cf2a4b872798671c148429295a834b5d9de8596360cc61e7358b51302987c"
     },
     {
       "arquivo": "erro-com-efeitos.jpg",
@@ -1148,7 +1148,7 @@
       "leitura": "cor",
       "momento": "erro",
       "comEfeitos": true,
-      "sha256": "0d18a4b3fdd03619ae8d4b3d9ee735e2f6af0ffee2a710671595d760d61808a8"
+      "sha256": "07f36493f640ed18f246e0b2c75aae92ddb14155c03805eb1d1d5354b73fa4cf"
     },
     {
       "arquivo": "erro-sem-efeitos.jpg",
@@ -1174,7 +1174,7 @@
       "leitura": "cor",
       "momento": "erro",
       "comEfeitos": false,
-      "sha256": "7b51c14a39d53cdb32acb9674af87bf59db3a195d29d1c36bcb483efe017c453"
+      "sha256": "86a594bc3cad8e6b6b3c0024a7461d87c8201a4eb04a9838360687b153db4b6b"
     },
     {
       "arquivo": "galope-com-efeitos.jpg",
@@ -1200,7 +1200,7 @@
       "leitura": "cor",
       "momento": "galope",
       "comEfeitos": true,
-      "sha256": "a7c3e74b234d52210ab7ac8ed30a174f42d0d7b4527ce23c6a643f4f046f95ad"
+      "sha256": "a8ade45e4697fe872fd247e0a250660170564aef892e095391843304ce7d3dd8"
     },
     {
       "arquivo": "galope-sem-efeitos.jpg",
@@ -1226,7 +1226,7 @@
       "leitura": "cor",
       "momento": "galope",
       "comEfeitos": false,
-      "sha256": "d29ceb5f752a33b2b804979681877bdcbcf86cfc3b75f9b0a7733c265228177d"
+      "sha256": "15c4733f5474f394c21ef6a106028c362ac0a53c253a358a9c1de0142d785fc3"
     },
     {
       "arquivo": "queda-com-efeitos.jpg",
@@ -1252,7 +1252,7 @@
       "leitura": "cor",
       "momento": "queda",
       "comEfeitos": true,
-      "sha256": "3c8d3912782a1eecb76c0401614de615615183c6ac0f04a0822683fd0d0c1f6b"
+      "sha256": "96ad566b581d3c9e24b3d3e8ab9f10561a4826e0408184193f9b7cd3c1b27b76"
     },
     {
       "arquivo": "queda-sem-efeitos.jpg",
@@ -1278,7 +1278,7 @@
       "leitura": "cor",
       "momento": "queda",
       "comEfeitos": false,
-      "sha256": "4a8ee3f52200e23b0cf958851db1df39107a6907c5c6ed8be173051861e1782c"
+      "sha256": "d8a96bd3b20452c8809a2de311fc5682bf8340e7579478f29e560678d3df4ff5"
     },
     {
       "arquivo": "caido-80-com-efeitos.jpg",
@@ -1304,7 +1304,7 @@
       "leitura": "cor",
       "momento": "caido-80",
       "comEfeitos": true,
-      "sha256": "b85931afe028ce76b0373fe2b5f287c464feb9769129783f483e2d59d5bf43d6"
+      "sha256": "5dd2f404deaee789b4f546c9430f074d9f6c67bfdabed0e05da8a2912ecae121"
     },
     {
       "arquivo": "caido-80-sem-efeitos.jpg",
@@ -1330,7 +1330,7 @@
       "leitura": "cor",
       "momento": "caido-80",
       "comEfeitos": false,
-      "sha256": "6059867996a2068f56fa0b9a7823209901cf0d3668d7c24ebb0886ee5f5710cc"
+      "sha256": "0c2722b2f8cfe3ff1e746f8be202ad46a998eade65d4d309c52f58c3de6797c7"
     },
     {
       "arquivo": "caido-44-com-efeitos.jpg",
@@ -1356,7 +1356,7 @@
       "leitura": "cor",
       "momento": "caido-44",
       "comEfeitos": true,
-      "sha256": "e1e78243f6518bacc6bd34f4ebf1f8de703bcc374e4742cfe6db2c2952743cb6"
+      "sha256": "5fa1f332f066f5387535210847611a3a9d1a841d1891e88fe761adc35613d149"
     },
     {
       "arquivo": "caido-44-sem-efeitos.jpg",
@@ -1382,7 +1382,7 @@
       "leitura": "cor",
       "momento": "caido-44",
       "comEfeitos": false,
-      "sha256": "7215da10a57b4224e5868a7601f79c7b03bbd0ddf80f93d1b21448a1d2dae5f2"
+      "sha256": "d7fc5ee05304abe59be4069b888bca0f2f52c2b272d9bbaee8f5a323dd51c10c"
     }
   ],
   "falhas": []

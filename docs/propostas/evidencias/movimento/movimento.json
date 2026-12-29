@@ -1,338 +1,362 @@
 {
-  "commit": "e4ee1fc0c12648608e750b46b6225a326845a8b7",
+  "commit": "f5e692c194297f500d9b69a9030f640c5bf2d3e5",
   "arvoreLimpa": true,
   "navegador": "153.0.8010.12",
   "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
   "filme": {
     "arquivo": "movimento.webm",
-    "segundos": 58.7,
-    "quadros": 3413,
+    "segundos": 62.6,
+    "quadros": 3755,
     "velocidade": 1
   },
   "visto": {
     "repouso": [
       {
         "clipe": "civil.parado",
-        "primeiro": 0.12,
-        "quadros": 940,
+        "primeiro": 0.11,
+        "quadros": 870,
         "quem": "serf"
       },
       {
         "clipe": "lamina.parado",
-        "primeiro": 0.12,
-        "quadros": 2359,
+        "primeiro": 0.11,
+        "quadros": 2563,
         "quem": "militia"
       },
       {
         "clipe": "bodoque.parado",
-        "primeiro": 0.12,
-        "quadros": 2377,
+        "primeiro": 0.11,
+        "quadros": 2436,
         "quem": "bowman"
       },
       {
         "clipe": "monta.parado",
-        "primeiro": 0.12,
-        "quadros": 467,
+        "primeiro": 0.11,
+        "quadros": 438,
         "quem": "knight"
       }
     ],
     "marcha": [
       {
         "clipe": "civil.marchar",
-        "primeiro": 0.22,
-        "quadros": 680,
+        "primeiro": 0.21,
+        "quadros": 901,
         "quem": "serf"
       },
       {
         "clipe": "civil.andar",
-        "primeiro": 8.44,
-        "quadros": 4,
+        "primeiro": 8.42,
+        "quadros": 6,
         "quem": "laborer"
       },
       {
         "clipe": "lamina.marchar",
-        "primeiro": 16.54,
-        "quadros": 1346,
+        "primeiro": 16.52,
+        "quadros": 1615,
         "quem": "militia"
       },
       {
         "clipe": "lamina.correr",
-        "primeiro": 19.24,
-        "quadros": 38,
+        "primeiro": 19.22,
+        "quadros": 23,
         "quem": "militia"
       },
       {
         "clipe": "monta.correr",
-        "primeiro": 23.24,
-        "quadros": 105,
+        "primeiro": 23.22,
+        "quadros": 73,
         "quem": "knight"
       },
       {
         "clipe": "bodoque.marchar",
-        "primeiro": 23.64,
-        "quadros": 660,
+        "primeiro": 23.62,
+        "quadros": 1030,
         "quem": "bowman"
       },
       {
         "clipe": "monta.andar",
-        "primeiro": 44.83,
+        "primeiro": 35.82,
         "quadros": 2,
         "quem": "knight"
+      },
+      {
+        "clipe": "lamina.andar",
+        "primeiro": 37.32,
+        "quadros": 4,
+        "quem": "militia"
       }
     ],
     "transporte": [
       {
         "clipe": "civil.segurar",
         "primeiro": 2.92,
-        "quadros": 69,
+        "quadros": 71,
         "quem": "serf"
       },
       {
         "clipe": "civil.carregar",
-        "primeiro": 3.24,
-        "quadros": 658,
+        "primeiro": 3.22,
+        "quadros": 685,
         "quem": "serf"
       }
     ],
     "trabalho": [
       {
         "clipe": "civil.cavar",
-        "primeiro": 8.64,
+        "primeiro": 8.62,
         "quadros": 3,
         "quem": "laborer"
       },
       {
         "clipe": "civil.colher",
-        "primeiro": 9.74,
-        "quadros": 67,
+        "primeiro": 9.32,
+        "quadros": 87,
         "quem": "farmer"
       },
       {
         "clipe": "civil.martelar",
-        "primeiro": 17.04,
-        "quadros": 295,
+        "primeiro": 17.02,
+        "quadros": 275,
         "quem": "laborer"
       }
     ],
     "ataque": [
       {
         "clipe": "lamina.atacar",
-        "primeiro": 40.73,
-        "quadros": 124,
+        "primeiro": 35.92,
+        "quadros": 191,
         "quem": "militia"
       },
       {
         "clipe": "monta.atacar",
-        "primeiro": 45.03,
-        "quadros": 2,
+        "primeiro": 36.02,
+        "quadros": 112,
         "quem": "knight"
       }
     ],
     "disparo": [
       {
         "clipe": "bodoque.atacar",
-        "primeiro": 33.25,
-        "quadros": 383,
+        "primeiro": 33.22,
+        "quadros": 284,
         "quem": "bowman"
       }
     ],
     "reacao": [
       {
         "clipe": "lamina.reagir",
-        "primeiro": 34.63,
-        "quadros": 760,
+        "primeiro": 34.42,
+        "quadros": 631,
         "quem": "militia"
+      },
+      {
+        "clipe": "monta.reagir",
+        "primeiro": 40.52,
+        "quadros": 9,
+        "quem": "knight"
       }
     ],
     "queda": [
       {
         "clipe": "lamina.cair",
-        "primeiro": 37.13,
-        "quadros": 837,
+        "primeiro": 37.22,
+        "quadros": 703,
         "quem": "militia"
       }
     ]
   },
-  "inicio": 3604.699999988079,
-  "quadros": 3413,
+  "inicio": 8898.5,
+  "quadros": 3755,
   "clipes": {
     "civil.parado": {
-      "primeiro": 0.12,
-      "quadros": 940,
+      "primeiro": 0.11,
+      "quadros": 870,
       "quem": "serf"
     },
     "lamina.parado": {
-      "primeiro": 0.12,
-      "quadros": 2359,
+      "primeiro": 0.11,
+      "quadros": 2563,
       "quem": "militia"
     },
     "bodoque.parado": {
-      "primeiro": 0.12,
-      "quadros": 2377,
+      "primeiro": 0.11,
+      "quadros": 2436,
       "quem": "bowman"
     },
     "monta.parado": {
-      "primeiro": 0.12,
-      "quadros": 467,
+      "primeiro": 0.11,
+      "quadros": 438,
       "quem": "knight"
     },
     "civil.marchar": {
-      "primeiro": 0.22,
-      "quadros": 680,
+      "primeiro": 0.21,
+      "quadros": 901,
       "quem": "serf"
     },
     "civil.segurar": {
       "primeiro": 2.92,
-      "quadros": 69,
+      "quadros": 71,
       "quem": "serf"
     },
     "civil.carregar": {
-      "primeiro": 3.24,
-      "quadros": 658,
+      "primeiro": 3.22,
+      "quadros": 685,
       "quem": "serf"
     },
     "civil.andar": {
-      "primeiro": 8.44,
-      "quadros": 4,
+      "primeiro": 8.42,
+      "quadros": 6,
       "quem": "laborer"
     },
     "civil.cavar": {
-      "primeiro": 8.64,
+      "primeiro": 8.62,
       "quadros": 3,
       "quem": "laborer"
     },
     "civil.colher": {
-      "primeiro": 9.74,
-      "quadros": 67,
+      "primeiro": 9.32,
+      "quadros": 87,
       "quem": "farmer"
     },
     "lamina.marchar": {
-      "primeiro": 16.54,
-      "quadros": 1346,
+      "primeiro": 16.52,
+      "quadros": 1615,
       "quem": "militia"
     },
     "civil.martelar": {
-      "primeiro": 17.04,
-      "quadros": 295,
+      "primeiro": 17.02,
+      "quadros": 275,
       "quem": "laborer"
     },
     "lamina.correr": {
-      "primeiro": 19.24,
-      "quadros": 38,
+      "primeiro": 19.22,
+      "quadros": 23,
       "quem": "militia"
     },
     "monta.correr": {
-      "primeiro": 23.24,
-      "quadros": 105,
+      "primeiro": 23.22,
+      "quadros": 73,
       "quem": "knight"
     },
     "bodoque.marchar": {
-      "primeiro": 23.64,
-      "quadros": 660,
+      "primeiro": 23.62,
+      "quadros": 1030,
       "quem": "bowman"
     },
     "bodoque.atacar": {
-      "primeiro": 33.25,
-      "quadros": 383,
+      "primeiro": 33.22,
+      "quadros": 284,
       "quem": "bowman"
     },
     "lamina.reagir": {
-      "primeiro": 34.63,
-      "quadros": 760,
-      "quem": "militia"
-    },
-    "lamina.cair": {
-      "primeiro": 37.13,
-      "quadros": 837,
-      "quem": "militia"
-    },
-    "lamina.atacar": {
-      "primeiro": 40.73,
-      "quadros": 124,
+      "primeiro": 34.42,
+      "quadros": 631,
       "quem": "militia"
     },
     "monta.andar": {
-      "primeiro": 44.83,
+      "primeiro": 35.82,
       "quadros": 2,
       "quem": "knight"
     },
+    "lamina.atacar": {
+      "primeiro": 35.92,
+      "quadros": 191,
+      "quem": "militia"
+    },
     "monta.atacar": {
-      "primeiro": 45.03,
-      "quadros": 2,
+      "primeiro": 36.02,
+      "quadros": 112,
+      "quem": "knight"
+    },
+    "lamina.cair": {
+      "primeiro": 37.22,
+      "quadros": 703,
+      "quem": "militia"
+    },
+    "lamina.andar": {
+      "primeiro": 37.32,
+      "quadros": 4,
+      "quem": "militia"
+    },
+    "monta.reagir": {
+      "primeiro": 40.52,
+      "quadros": 9,
       "quem": "knight"
     }
   },
   "niveis": [
     {
-      "t": 0,
+      "t": 0.01,
       "nivel": 0,
       "px": 80
     },
     {
-      "t": 10.2,
+      "t": 10.19,
       "nivel": 1,
       "px": 32
     },
     {
-      "t": 14.17,
+      "t": 14.16,
       "nivel": 0,
       "px": 42.4
     },
     {
-      "t": 51,
+      "t": 55.79,
       "nivel": 1,
-      "px": 33.9
+      "px": 32
     },
     {
-      "t": 55.5,
+      "t": 59.02,
       "nivel": 0,
-      "px": 42.4
+      "px": 41.5
     }
   ],
-  "viradas": 448,
+  "viradas": 437,
   "interrupcoes": {
-    "civil.parado > civil.marchar": 49,
-    "civil.marchar > civil.parado": 25,
-    "civil.marchar > civil.segurar": 11,
-    "civil.segurar > civil.carregar": 22,
-    "civil.marchar > civil.andar": 2,
+    "civil.parado > civil.marchar": 55,
+    "civil.marchar > civil.parado": 30,
+    "civil.marchar > civil.segurar": 10,
+    "civil.segurar > civil.carregar": 26,
+    "civil.marchar > civil.andar": 3,
     "civil.andar > civil.cavar": 1,
-    "civil.carregar > civil.segurar": 12,
+    "civil.carregar > civil.segurar": 14,
     "civil.cavar > civil.parado": 1,
     "civil.andar > civil.parado": 1,
     "civil.carregar > civil.parado": 14,
-    "lamina.parado > lamina.marchar": 43,
-    "civil.marchar > civil.martelar": 10,
-    "lamina.marchar > lamina.parado": 32,
-    "lamina.marchar > lamina.correr": 18,
+    "lamina.parado > lamina.marchar": 50,
+    "civil.marchar > civil.martelar": 8,
+    "lamina.marchar > lamina.parado": 44,
+    "lamina.marchar > lamina.correr": 10,
     "lamina.parado > lamina.correr": 1,
     "civil.martelar > civil.marchar": 6,
-    "lamina.correr > lamina.parado": 4,
-    "lamina.correr > lamina.marchar": 15,
-    "monta.parado > monta.correr": 9,
-    "bodoque.parado > bodoque.marchar": 25,
-    "bodoque.marchar > bodoque.parado": 19,
-    "monta.correr > monta.parado": 8,
-    "bodoque.marchar > bodoque.atacar": 6,
-    "civil.martelar > civil.parado": 2,
-    "lamina.parado > lamina.cair": 2,
-    "bodoque.atacar > bodoque.parado": 8,
-    "lamina.marchar > lamina.atacar": 8,
-    "lamina.parado > lamina.atacar": 4,
-    "lamina.atacar > lamina.parado": 8,
-    "bodoque.parado > bodoque.atacar": 2,
-    "lamina.atacar > lamina.cair": 4,
+    "lamina.correr > lamina.parado": 2,
+    "lamina.correr > lamina.marchar": 7,
+    "monta.parado > monta.correr": 2,
+    "bodoque.parado > bodoque.marchar": 27,
+    "bodoque.marchar > bodoque.parado": 27,
+    "monta.correr > monta.parado": 1,
+    "bodoque.marchar > bodoque.atacar": 4,
     "monta.correr > monta.andar": 1,
+    "lamina.parado > lamina.atacar": 1,
     "monta.andar > monta.atacar": 1,
-    "monta.atacar > monta.parado": 1,
-    "civil.parado > civil.segurar": 1
+    "bodoque.parado > bodoque.atacar": 5,
+    "lamina.marchar > lamina.atacar": 4,
+    "bodoque.atacar > bodoque.parado": 5,
+    "monta.atacar > monta.parado": 5,
+    "monta.parado > monta.atacar": 4,
+    "lamina.atacar > lamina.cair": 5,
+    "lamina.correr > lamina.andar": 2,
+    "lamina.andar > lamina.marchar": 1,
+    "lamina.andar > lamina.parado": 1,
+    "bodoque.atacar > bodoque.marchar": 4,
+    "civil.andar > civil.colher": 1
   },
   "saltos": [],
-  "maiorQuadroMs": 649.9000000000015,
-  "passosPulados": 7,
-  "segundos": 58.6935,
-  "tick": 587,
-  "hash": "267cd96b87a90aa9",
+  "maiorQuadroMs": 16.80000000000291,
+  "passosPulados": 1,
+  "segundos": 62.5805,
+  "tick": 626,
+  "hash": "81f857f78f1d418d",
   "semente": 5,
   "pausado": false,
   "falhas": [],
