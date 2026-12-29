@@ -98,6 +98,20 @@ export function ameacasDaTropa(estado: GameState, tropa: readonly string[], olho
   return lista;
 }
 
+/** Numa fileira que luta, uma marca por homem vira um muro que tapa a fileira de tras. Da mesma classe, uma vale por quem esta a menos disto
+ *  dela, em celulas. */
+export const TRECHO_DA_AMEACA = 3;
+/** Quais ameacas levam marca na tela. A lista de quem ameaca nao muda: isto e so o desenho. */
+export function marcasDaAmeaca(estado: GameState, sinais: readonly Ameaca[]): readonly Ameaca[] {
+  const postas: { readonly s: Ameaca; readonly gx: number; readonly gy: number }[] = [];
+  for (const s of sinais) {
+    const u = estado.unidades.porId[s.id];
+    if (u === undefined || postas.some((p) => p.s.classe === s.classe && Math.hypot(p.gx - u.gx, p.gy - u.gy) < TRECHO_DA_AMEACA)) continue;
+    postas.push({ s, gx: u.gx, gy: u.gy });
+  }
+  return postas.map((p) => p.s);
+}
+
 export function lutaDoBando(estado: GameState, tropa: readonly string[], olho: Olho, desvios: DesviosDaMarcha = SEM_DESVIO): LutaDoBando {
   if (tropa.length === 0) return SEM_LUTA;
   const mao = new Set(tropa);

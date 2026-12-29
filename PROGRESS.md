@@ -3981,3 +3981,9 @@ Verificado em 1366×768 e 1920×1080, por `telas.mjs --partes tropa` (ensaio em 
 - a estatística diz "1 parado" e "2 parados";
 - todos os ícones da barra de recursos ganharam contorno claro. Em carvão, ferro e armaduras a beira se separa do couro por 137 a 144 pontos de 255 (o aceite pede 40);
 - no fim da fase, a mesa, as abas, o tempo e os avisos saem, o campo escurece e os botões do quadro respondem. No jogo livre o quadro não tem botões; ali as abas ficam, senão a pessoa não teria como sair.
+## 2026-12-29 — K-TELA-AMEACA-COLADA (a marca da ameaça junto de quem a faz, sem tapar a fileira)
+
+**Verificado** (teste próprio com 60 contra 60 em 240 passos; fotos `batalha` e `batalha-perto` abertas no perfil alto):
+- a marca caiu de 0,28 para 0,20 célula de meia-medida na arma de mão e de 0,22 para 0,17 no tiro e no cavalo. O piso de nove pontos de largura em todo zoom continua;
+- ela fica sobre a beira do risco de quem ameaça, e não no peito de quem vem atrás;
+- da mesma classe, uma marca vale por quem está a menos de 3 células dela. Na foto `batalha`, a linha de choque passou de um muro de losangos para três. A lista de ameaças que a tela lê da regra é a mesma.
