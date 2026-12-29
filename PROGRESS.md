@@ -4131,3 +4131,13 @@ letra do menu, abas, fala, botão de recolher), sem novo julgamento. O que ele a
 **Hipótese.** A frase e o sinal devem reduzir o tempo para localizar a casa. Falta observação com jogador.
 
 **Falta.** Renovar as doze provas após o commit. Aguardar OK para o Quartel. Mantidas as pendências anteriores dos roteiros gerais, da avaliação independente e das provas longas após congelamento.
+
+### 2026-12-29 — K-TELA-HUD-GIBAO-QUARTEL (terceira etapa)
+**Verificado.** Aceite em a347fb59, com verify:rapido anterior de saída 0. O CSS do Quartel completo em sertao.html usa os nove retratos e as molduras que já existiam. Recrutas e quantidade ficam juntos. O motivo comum aparece uma vez. Reparo e demolição ficam separados sob os insumos. Nenhuma arte, regra da partida ou página antiga foi editada.
+- Build, ESLint do roteiro, prova curta do Quartel e capturas com saída 0. Na vila, em 1366 × 768, a mesa passou de 883 × 298 para 958 × 217 px. Em 1920 × 1080, de 1041 × 302 para 1078 × 214 px. Margem mínima de 16 px e textos medidos de pelo menos 14 px. Conferi os pares em docs/propostas/evidencias/hud-gibao/quartel-rodada-3/.
+- O menor contraste dos nove nomes, pela cor da letra contra o fundo médio sob o nome, foi de 8,43 e 8,57 para 1 sem recruta, e de 11,54 e 11,19 para 1 com recruta, respectivamente. Sem sobreposição detectada. Testei também o bloqueio individual sem facão e o foco por Tab. Só nas cópias de teste alterei o estoque e a quantidade de recrutas.
+- A primeira prova curta acusou o botão redondo de recolher, que atravessa a borda por desenho. A medição passou a conferir a margem dele na tela e a sobreposição com os demais elementos. O clique automático perdeu o botão quando a grade se refez. Com a partida rodando, um aperto de 150 ms no centro da carta consumiu um recruta e criou um Cabra nas duas resoluções.
+
+**Hipótese.** A contagem junto ao título e as cartas mais claras devem facilitar a escolha de uma unidade. O ganho de tempo para o jogador ainda não foi medido.
+
+**Falta.** Aguardar o OK do operador antes de rever abas e cartas. Permanecem pendentes a renovação das provas anteriores, a comparação das páginas antigas, a avaliação em sessão independente e as provas longas após congelamento. Sem nota própria ou medida de placa.
