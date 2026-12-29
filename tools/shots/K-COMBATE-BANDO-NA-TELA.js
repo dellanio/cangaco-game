@@ -62,14 +62,16 @@ async function roteiro({ page, capturar, afirmar }) {
   const somado = await naMao();
   afirmar(somado.length === 7 && somado.filter((t) => t === 'militia').length === 1, `com Shift entra um homem so: ${somado.join()}`);
   const caixa = await ver(() => {
-    const barra = window.document.querySelector('#barra-da-tropa'); const r = barra.getBoundingClientRect(); const dica = window.document.querySelector('#dica');
+    const barra = window.document.querySelector('#corpo-aba'); const r = barra.getBoundingClientRect(); const dica = window.document.querySelector('#dica');
     const d = dica === null || dica.hidden ? null : dica.getBoundingClientRect();
-    const botoes = [...barra.querySelectorAll('.comandos button')].filter((b) => !b.hidden).map((b) => { const q = b.getBoundingClientRect(); return { acao: b.dataset.espelha, texto: b.textContent, apagado: b.disabled, motivo: b.title, x: q.left, y: q.top, l: q.width, a: q.height, cabe: b.scrollWidth <= b.clientWidth + 1 }; });
-    return { alto: r.height, base: r.bottom, janela: window.innerHeight, dicaPorCima: d !== null && d.bottom > r.top + 1, botoes };
+    const botoes = [...window.document.querySelectorAll('#painel-grupo button[data-acao]')].filter((b) => b.checkVisibility()).map((b) => { const q = b.getBoundingClientRect(); return { acao: b.dataset.acao, texto: b.textContent, apagado: b.disabled, motivo: b.title, x: q.left, y: q.top, l: q.width, a: q.height, cabe: b.scrollWidth <= b.clientWidth + 1 }; });
+    const porCima = ['#minimapa', '#abas'].filter((q) => { const v = window.document.querySelector(q).getBoundingClientRect(); return r.left < v.right - 1 && v.left < r.right - 1 && r.top < v.bottom - 1 && v.top < r.bottom - 1; });
+    return { alto: r.height, base: r.bottom, janela: window.innerHeight, porCima, dicaPorCima: d !== null && d.bottom > r.top + 1, botoes };
   });
   relato.barra = caixa;
   const sobrepostos = caixa.botoes.some((p, i) => caixa.botoes.some((q, j) => j > i && p.x < q.x + q.l - 1 && q.x < p.x + p.l - 1 && p.y < q.y + q.a - 1 && q.y < p.y + p.a - 1));
-  afirmar(caixa.alto <= 126 && !caixa.dicaPorCima && !sobrepostos && caixa.botoes.every((b) => b.cabe), `a barra cabe no pe da tela, sem botao por cima de outro nem texto cortado: ${JSON.stringify(caixa)}`);
+  // a barra fina de 126 px virou a mesa de couro da HUD de gibao (K-TELA-ORDENS-DA-TROPA-UMA-VEZ), entre o minimapa e o menu
+  afirmar(caixa.base <= caixa.janela && caixa.alto <= caixa.janela / 3 && caixa.porCima.length === 0 && !caixa.dicaPorCima && !sobrepostos && caixa.botoes.every((b) => b.cabe), `a mesa cabe no pe da tela, sem botao por cima de outro nem texto cortado: ${JSON.stringify(caixa)}`);
   afirmar(['parar', 'dividir', 'juntar'].every((a) => caixa.botoes.some((b) => b.acao === a)), `as tres ordens do bando estao na barra: ${caixa.botoes.map((b) => b.acao).join()}`);
   await capturar('1-barra');
 
@@ -91,7 +93,7 @@ async function roteiro({ page, capturar, afirmar }) {
 
   // dividir pelo botao da barra, com o jogo andando: a mao fica com a metade
   const antesDeDividir = (await comandos()).length;
-  await apertarAndando('#barra-da-tropa [data-espelha="dividir"]');
+  await apertarAndando('#painel-grupo [data-acao="dividir"]');
   await passo(2);
   await espera(80);
   const metade = await naMao();
