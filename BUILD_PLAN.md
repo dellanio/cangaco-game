@@ -12210,3 +12210,38 @@ Em 2026-12-27 as cadeias do B5 foram refeitas às 19:39 e entraram no placar com
 2. `tools/sertao/navegador.mjs` e `tools/sertao/paginas.mjs` recusam, antes de abrir o navegador, build sem esse registro, feito de outras fontes ou trocado depois dele. A mensagem diz qual build refazer. Comparar com outra árvore (`raiz`) continua permitido, porque ali o build antigo é o que se quer.
 3. Regra pura, testada por tabela: igual passa; sem registro, fonte mudada e página trocada reprovam.
 4. O arquivo novo é entrada declarada de toda prova que abre um build.
+
+#### K-TELA-JORNAL-A-VISTA — o botão do Jornal fora de trás do rótulo da estação
+Achado da quinta avaliação visual (2026-12-29): em `sertao.html`, `#jornal-icone` fica quase todo atrás da legenda do relógio do sol.
+**Aceite (escrito antes do código):**
+1. Em 1920×1080 e 1366×768, com notícia por ler, o centro e os quatro cantos do botão (a 4 px da beira) respondem a ele, e um clique de 150 ms com o jogo andando abre a folha.
+2. O roteiro da mesa (`tools/sertao/mesa-que-abre.mjs`) confere, na vila, com casa aberta e com tropa na mão, que nenhum botão à vista tem o centro coberto por outra peça. Antes do conserto ele reprova pelo Jornal.
+
+#### K-TELA-ACABAMENTO-DA-MESA — a mesa sai à vista, o singular certo e o fim em primeiro plano
+**Aceite (escrito antes do código):**
+1. Ao recolher, a mesa sai em até 150 ms. Durante a saída ela não recebe clique nem ordem, e abrir de novo no meio da saída a deixa aberta. Com movimento reduzido, some na hora.
+2. Com um só, a estatística diz "1 parado"; com dois, "2 parados".
+3. Carvão, ferro e armaduras têm contorno claro na barra de recursos: a beira do ícone se separa do couro por 40 pontos de 255 ou mais, medidos na foto.
+4. Com o quadro do fim aberto, a mesa, as abas e os avisos saem e o mapa escurece atrás dele. Os botões do quadro respondem.
+
+#### K-TELA-AMEACA-COLADA — a marca da ameaça junto de quem a faz, sem tapar a fileira
+**Aceite (escrito antes do código):**
+1. A marca fica menor: até 0,20 célula de meia-medida na arma de mão e 0,17 nas outras, sem descer dos nove pontos de largura em nenhum zoom (K-TELA-AMEACA-POR-CIMA continua valendo).
+2. Ela encosta no risco do bando de quem ameaça: o centro fica a no máximo 0,15 célula dele.
+3. Da mesma classe, duas marcas nunca ficam a menos de 3 células; toda ameaça lida tem uma marca da classe dela a menos de 3 células. A lista de ameaças da regra não muda.
+
+#### K-ARTE-GOLPE-EM-TRES-TEMPOS — clarão, lasca no rumo e poeira que assenta
+**Aceite (escrito antes do código):**
+1. Todo acerto tem três tempos: um clarão de até 0,08 s no ponto do contato, a marca da arma com lascas no rumo do golpe, e poeira baixa que nasce depois do clarão e assenta em até 0,8 s.
+2. A média do rumo das lascas de um acerto aponta para onde o golpe foi (cosseno de 0,7 ou mais, medido em 200 acertos).
+3. O talho é um arco fino que se abre no sentido do corte, e não uma folha parada. A marca de cada arma continua diferente (K-ARTE-GOLPE-POR-ARMA e K-ARTE-IMPACTO-POR-ARMA valem).
+4. O furo do tiro perdido fica menor (até 0,18 célula) e da cor da terra escura, não preto.
+5. Com 300 em combate a 3×, o pedaço do anel do golpe continua sem encher.
+
+#### K-ARTE-LADO-NO-PANO — a cor do bando no pano do peito e das costas, sem bola no ombro
+**Aceite (escrito antes do código):**
+1. Nenhum combatente tem as duas bolas de cor nos ombros. A cor vai num pano só, que cai do pescoço sobre o ombro e termina em ponta na frente e atrás, e na faixa a tiracolo de quem não leva cartucheira nem manta.
+2. O bando continua à vista de cima: 12% ou mais da área vista em todos os níveis (K-ARTE-MODELOS), e os tetos de triângulos do §6 valem.
+3. A beira da aba do chapéu de couro é mais clara que o resto da aba.
+4. Quem cai escurece e perde a viveza da cor do bando: o olho vai para quem está de pé.
+5. A tremonha do moinho deixa de ser um quadrado amarelo liso: tábua em volta e milho com grão.
