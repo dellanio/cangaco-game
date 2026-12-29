@@ -40961,6 +40961,94 @@
           "sha256": "fd9a4f4a5692928a051a7471736e5ff327f44ea7e5741ff1cfd6bfc825216e22"
         }
       ]
+    },
+    {
+      "caso": "b8-manifesto",
+      "comando": "node tools/sertao/manifesto.mjs --conferir",
+      "saida": 0,
+      "commit": "2ee67358d035e6767a857655893579825018e892",
+      "quando": "2026-12-29T09:16:46.597Z",
+      "segundos": 3,
+      "hashDasEntradas": "cdfc885c2b52656bd8d176aa92c8b22f860641dd91959e789751c32f626ca22e",
+      "testes": [
+        {
+          "arquivo": "tests/sertao/K-ARTE-MANIFESTO-DA-ENTREGA.test.ts",
+          "passaram": 5,
+          "falharam": 0,
+          "pulados": 0
+        }
+      ],
+      "provas": []
+    },
+    {
+      "caso": "b7-regras-novas",
+      "comando": "node tools/gerar-fases.mjs --conferir",
+      "saida": 0,
+      "commit": "2ee67358d035e6767a857655893579825018e892",
+      "quando": "2026-12-29T09:16:50.123Z",
+      "segundos": 7,
+      "hashDasEntradas": "f80eb3f8a88f2049673dab59f05a3c444521387667837c9e19f7911ab475e87c",
+      "testes": [
+        {
+          "arquivo": "tests/K-COMBATE-FASE-COM-MARCOS.test.ts",
+          "passaram": 11,
+          "falharam": 0,
+          "pulados": 0
+        }
+      ],
+      "provas": [
+        {
+          "id": "fuga",
+          "caminho": "docs/propostas/evidencias/b7-regras-novas/K-COMBATE-FASE-COM-MARCOS-fuga.json",
+          "sha256": "598af31c984d8107bc1531f682e2197bcd188754c3bfae3ba9602f3d7fa581e6"
+        },
+        {
+          "id": "portao",
+          "caminho": "docs/propostas/evidencias/b7-regras-novas/K-COMBATE-FASE-COM-MARCOS-portao.json",
+          "sha256": "668f707c833dfafb18c8babd53d27ece4cc87b28d5fd852be0a031346c17781f"
+        }
+      ]
+    },
+    {
+      "caso": "b7-alvos-sem-tela",
+      "comando": "node tools/trava-de-testes.js node tools/jogar-campanha.js",
+      "saida": 0,
+      "commit": "2ee67358d035e6767a857655893579825018e892",
+      "quando": "2026-12-29T09:16:56.776Z",
+      "segundos": 139,
+      "hashDasEntradas": "e193dd7f32bd77f0a70623ac3fd207b7faa3f1539eb0f349a2e9f5cfebee24f4",
+      "testes": [
+        {
+          "arquivo": "tests/K-COMBATE-FASE-COM-MARCOS.test.ts",
+          "passaram": 11,
+          "falharam": 0,
+          "pulados": 0
+        }
+      ],
+      "provas": [
+        {
+          "id": "alvos",
+          "caminho": "docs/propostas/evidencias/b7-alvos-sem-tela/I-COMBATE-CAMPANHA-JOGADA.json",
+          "sha256": "053c946c58eab16429361b9d1c85bf595caa541ae50068e033aa441bbc5b912e"
+        }
+      ]
+    },
+    {
+      "caso": "b7-campanha-sem-tela",
+      "comando": "node tools/trava-de-testes.js npx vitest run --config vitest.longo.config.mts tests/K-ENTREGA-CAMPANHA-PELA-INTERFACE.longo.test.ts",
+      "saida": 0,
+      "commit": "2ee67358d035e6767a857655893579825018e892",
+      "quando": "2026-12-29T09:19:15.494Z",
+      "segundos": 146,
+      "hashDasEntradas": "7849386ac8f5f3e60f11a236f35ea5b7a3c8a0619c01126f91111e340fede7be",
+      "testes": [],
+      "provas": [
+        {
+          "id": "campanha",
+          "caminho": "docs/propostas/evidencias/b7-campanha-sem-tela/K-ENTREGA-CAMPANHA-SEM-TELA.json",
+          "sha256": "d6080add109d44f2116453b9117b5f46e04ccbffdebca394b92e9d4d3f2fb0ef"
+        }
+      ]
     }
   ],
   "validacaoHumana": [

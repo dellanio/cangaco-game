@@ -11928,6 +11928,20 @@ O operador escolheu a proposta B e mandou a referência (`assets/base/hud-gibao/
 2. O lado esquerdo é calmo, para o menu; nada importante some no corte de 1366 × 768, 1920 × 1080 nem 21:9. O arquivo tem no máximo 600 KB.
 3. A capa antiga sai de `public/sertao-novo` e continua nas páginas antigas.
 
+#### K-TELA-HUD-GIBAO-REFINO — a HUD de gibão passa na régua e no avaliador
+Pedido do operador em 2026-12-29: avaliar a HUD com as skills do `fantastic-game-starter` e corrigir. Direção: `docs/propostas/2026-12-29-direcao-de-arte-da-hud.md`.
+**Aceite (escrito antes do código):**
+1. Couro quente e bronze velho como na referência; costura só na moldura de fora; botão pequeno, carta e aba sem costura. Conferido na cor média do couro, por teste, e lado a lado.
+2. Nenhum texto da HUD, dos painéis e do menu com menos de 14 px, em 1366×768 e 1920×1080, por teste na folha e por medida na página.
+3. Ilhas a 16 px da borda (a barra de recursos encosta em cima). A legenda da estação não cobre o tempo; a do H não cobre a mesa; nada encosta na costura.
+4. Recursos com ícones 3D novos, de 36 px ou mais, que se distinguem um do outro.
+5. Uma peça acesa por grupo: parado, só a pausa; com casa ou tropa na mesa, a aba Construir não fica acesa.
+6. No quartel o motivo que vale para todos aparece uma vez só, e cada soldado tem retrato. No armazém, em 1366, a mesa tem no máximo 240 px de altura.
+7. No menu, a ação principal vem primeiro e é a única terracota; Continuar sem partida guardada vai para o fim.
+8. O trilho do volume mostra até onde está cheio. O canto do minimapa não tem quadrado preto, e os quatro cantos do mapa continuam clicáveis.
+9. `/` e `/three.html` não mudam. Contraste de 4,5 para 1 ou mais.
+10. Novo julgamento por avaliador que não viu a obra, com as mesmas capturas em densidade cheia. A nota é registrada como sair; o que for do mundo 3D, e não da interface, fica anotado à parte.
+
 ### Bloco B8 — acabamento, medidas e entrega
 O B8 não acrescenta conteúdo. Ele mede, corrige e prova. Tempo de relógio é evidência; o que a suíte afirma é contagem, hash e estado. As metas são as do §6 do pedido e
 não mudam para caber no resultado.
