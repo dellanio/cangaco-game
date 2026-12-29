@@ -12319,3 +12319,7 @@ Como no KaM, `src/minimap/KM_MinimapGame.pas:113-123`: a célula com unidade gan
 #### K-ENTREGA-MADEIRA — recuperar seis mapas da página antiga
 1. Recuperar de Poly Haven os originais JPEG 1k de Weathered Planks e Bark Brown 02 declarados em public/textures/wood/ATTRIBUTION.md. Conferir tamanho e soma de cada arquivo com o catálogo oficial, registrar autoria e licença CC0. Preservar todo arquivo presente e não converter nem gerar arte.
 2. Conferir as seis URLs como arquivos estáticos, com estado 200, conteúdo idêntico e imagem decodificável. Sem mudanças nos carregadores, em /, /three.html ou na arte do Sertão. A comparação das páginas e o registro de b8-paginas ficam para o congelamento visual.
+
+#### K-TELA-HUD-MOVIMENTO — entrada da medição e seis quadros da vila
+1. Em tools/sertao/hud/medir.mjs, abrir uma partida pausada para a etapa de movimento de 1920 × 1080. Usar a vila do roteiro e retomar o tempo. Manter a entrada normal pelo menu, as quatro medições, a resolução, a espera máxima, os intervalos e as regras atuais.
+2. Executar o roteiro curto no build. Abrir os seis JPEGs e confirmar a dimensão, os quadros distintos e o avanço da simulação durante a captura. Registrar cruzamentos e margens medidos sem ocultar pendências.
