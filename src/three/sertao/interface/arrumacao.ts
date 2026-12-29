@@ -70,8 +70,6 @@ export function arrumarPainelDaCasa(retratos: Readonly<Record<string, string>>):
   const painel = document.getElementById('painel-predio');
   if (painel === null) throw new Error('arrumacao: a pagina nao tem #painel-predio');
   const arrumar = (): void => {
-    // o que esta zerado no armazem recua, para o que ha aparecer
-    for (const b of painel.querySelectorAll<HTMLElement>('.grade-de-aceite button.aceite:not([data-zerado])')) b.dataset['zerado'] = String(/(^|\D)0$/.test(b.textContent.trim()));
     for (const grade of painel.querySelectorAll<HTMLElement>('.grade-de-botoes:not([data-arrumada])')) {
       grade.dataset['arrumada'] = '';
       const botoes = [...grade.querySelectorAll<HTMLButtonElement>(':scope > button[data-tipo]')];
