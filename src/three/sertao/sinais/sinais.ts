@@ -9,7 +9,8 @@ import type { CamadaDeGente } from '../gente/camada';
 import type { Corpo } from '../gente/corpo';
 import type { Ambiente } from '../materia/ambiente';
 import { MARCA, Marcas } from '../materia/marcas';
-import { recuoDoCavalo } from '../mundo/contato';
+import { RISCO_DO_CAVALO } from '../mundo/contato';
+import type { Ameaca } from './luta';
 import type { Quadro, Recibo } from '../nucleo/camada';
 import type { CamadaDePredios } from '../predios/camada';
 import type { VisaoLocal } from '../ponte/visao-local';
@@ -39,7 +40,9 @@ const RECIBO_MS = 520;
 /** Passos do clarao da conversao. */
 const CLARAO = 9;
 /** Logo ao sul do risco do bando fica o sinal da ameaca. */
-const peDoRisco = (c: Corpo): number => (c.familia === 'montado' ? recuoDoCavalo(c.g1) + 0.21 : 0.36);
+const peDoRisco = (c: Corpo): number => (c.familia === 'montado' ? RISCO_DO_CAVALO.z + 0.06 : 0.36);
+/** Meia-medida da marca da ameaca, em celulas: de longe ela nunca fica menor que nove pontos de largura. */
+export const meiaDaAmeaca = (pxPorCelula: number, classe: Ameaca['classe']): number => (classe === 'mao' ? Math.max(0.28, 6.7 / pxPorCelula) : Math.max(0.22, 5.4 / pxPorCelula));
 /** Do pe ate um fio acima do chapeu, medido no chao rumo ao norte. No pe, a barra cairia na cabeca de quem esta logo ao sul e pareceria a dele. */
 export const acimaDoChapeu = (montado: boolean): number => (montado ? 1.32 : 0.92);
 /** Quanto a camera achata o que esta deitado no chao, de norte a sul. */
@@ -111,13 +114,14 @@ export function criarSinais(cena: Scene, a: Ambiente, fracao: IUniform<number>, 
   function desenharLuta(e: GameState, mao: Quadro['mao'], agoraMs: number, pxPorCelula: number): void {
     for (const id of luta.alvos) mirar(id, COR.recusa, 1, 0);
     if (mao.mira !== null && !luta.alvos.includes(mao.mira)) mirar(mao.mira, COR.alerta, 1, 0.05 + 0.03 * Math.sin(agoraMs / 140));
+    // a marca entra no lote antes das barras: passa por cima de corpo e fumaca, e a vida por cima dela
     // o sinal da ameaca fica ao sul de quem a faz, sem anel: seta na arma de mao, alvo no atirador, divisa dupla no cavaleiro
     const bate = 0.06 * Math.abs(Math.sin(agoraMs / 190));
     for (const { id, classe } of luta.sinais) {
       const c = gente.vivos.get(id);
       if (c === undefined) continue;
-      const s = peDoRisco(c) + 0.2 + bate; const m = classe === 'mao' ? 0.26 : 0.19;
-      perto.por(classe === 'mao' ? MARCA.ferro : classe === 'tiro' ? MARCA.atirador : MARCA.cavalo, c.x0, c.z0 + s, c.x1, c.z1 + s, m, m, classe === 'mao' ? Math.PI : 0, COR_DA_AMEACA[0], COR_DA_AMEACA[1], COR_DA_AMEACA[2], 1);
+      const m = meiaDaAmeaca(pxPorCelula, classe); const s = peDoRisco(c) + 0.75 * m + bate;
+      vidas.por(classe === 'mao' ? MARCA.ferro : classe === 'tiro' ? MARCA.atirador : MARCA.cavalo, c.x0, c.z0 + s, c.x1, c.z1 + s, m, m, classe === 'mao' ? Math.PI : 0, COR_DA_AMEACA[0], COR_DA_AMEACA[1], COR_DA_AMEACA[2], 1);
     }
     for (const c of gente.vivos.values()) {
       const u = e.unidades.porId[c.id];

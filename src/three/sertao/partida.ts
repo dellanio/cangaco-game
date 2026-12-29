@@ -83,6 +83,7 @@ import { ligarDiagnostico } from './diagnostico';
 import { bandoDoDesfecho, CENTRO_DO_DESFECHO, PARADA_DO_BANDO } from './desfecho';
 import { iconeDaMercadoria, iconeDoPredio, retratoDoPersonagem, retratosDaTropa } from './interface/icones';
 import { montarHudGibao } from './interface/hud-gibao';
+import { criarLegendaDaAmeaca } from './interface/legenda-da-ameaca';
 import { montarPalco } from './palco';
 import type { Palco } from './palco';
 import { guardarDesvio } from './sinais/luta';
@@ -332,7 +333,7 @@ export function iniciarPartida(o: OpcoesDaPartida): void {
     },
   });
   const painelDaTropa = document.getElementById('painel-grupo');
-  if (painelDaTropa !== null) { criarLegendaDaVida(painelDaTropa); palco.registrar(criarLegendaDoAlcance(painelDaTropa, () => palco.mundo.sinais.alcance.celulas > 0)); }
+  if (painelDaTropa !== null) { criarLegendaDaVida(painelDaTropa); palco.registrar(criarLegendaDoAlcance(painelDaTropa, () => palco.mundo.sinais.alcance.celulas > 0)); palco.registrar(criarLegendaDaAmeaca(painelDaTropa, () => palco.mundo.sinais.luta.sinais)); }
   if (o.perfil !== undefined) o.perfil.ouvir((e, calmo) => { palco.usarPerfil(e, calmo); });
   o.carregamento?.atualizar(1);
 

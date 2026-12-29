@@ -138,10 +138,10 @@ void main() {
     cor = mix(cor, vec3(0.95, 0.86, 0.66), 1.0 - smoothstep(-0.5, 0.5, d / w));
     a = 1.0 - smoothstep(-0.5, 0.5, (r - 0.97) / w);
   } else if (tipo == 18) {
-    // quem fere de perto: a ponta virada para ele, com beira escura
+    // quem fere de perto: a ponta virada para ele, com beira de osso e um fio escuro por fora
     vec2 q = vLocal / vMeia;
     float d = max(abs(q.x) * 1.15 + q.y * 0.85 - 0.62, -q.y - 0.62 + abs(q.x) * 0.55) * vMeia.y; float w = max(fwidth(vLocal.y), 1e-5);
-    cor = mix(vec3(0.030, 0.008, 0.036), vTinta.rgb, 1.0 - smoothstep(-0.5, 0.5, d / w)); a = 1.0 - smoothstep(-0.5, 0.5, (d - 1.3 * w) / w);
+    cor = mix(vec3(0.030, 0.008, 0.036), mix(vec3(0.95, 0.86, 0.66), vTinta.rgb, 1.0 - smoothstep(-0.5, 0.5, d / w)), 1.0 - smoothstep(-0.5, 0.5, (d - 1.4 * w) / w)); a = 1.0 - smoothstep(-0.5, 0.5, (d - 2.3 * w) / w);
   } else if (tipo == 14 || tipo == 15) {
     // quem ameaca de longe leva o alvo; quem vem a cavalo, a divisa dupla de bico para ele
     vec2 q = vLocal / vMeia; float r = length(q);
@@ -149,7 +149,7 @@ void main() {
       : max(min(abs(q.y + 0.62 - abs(q.x) * 0.85), abs(q.y - 0.08 - abs(q.x) * 0.85)) - 0.21, abs(q.x) - 0.90) * 0.76;
     d *= vMeia.y;
     float w = max(fwidth(vLocal.y), 1e-5);
-    cor = mix(vec3(0.05, 0.015, 0.010), vTinta.rgb, 1.0 - smoothstep(-0.5, 0.5, d / w)); a = 1.0 - smoothstep(-0.5, 0.5, (d - 1.2 * w) / w);
+    cor = mix(vec3(0.030, 0.008, 0.036), mix(vec3(0.95, 0.86, 0.66), vTinta.rgb, 1.0 - smoothstep(-0.5, 0.5, d / w)), 1.0 - smoothstep(-0.5, 0.5, (d - 1.4 * w) / w)); a = 1.0 - smoothstep(-0.5, 0.5, (d - 2.3 * w) / w);
   } else if (tipo == 7) {
     // a planta riscada a cal no chao: a linha falha onde a mao falhou
     float d = abs(caixa(vLocal, vMeia, 0.02));

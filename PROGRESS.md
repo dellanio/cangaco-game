@@ -3930,3 +3930,9 @@ Verificado em 1366×768 e 1920×1080, por `telas.mjs --partes tropa` (ensaio em 
 - Na fase de cerco, sem nada liberado, a mesa nasce recolhida, e volta pelo botão e pela aba.
 - Abrir, trocar e recolher levam 180 ms, com a resposta já no clique. Com movimento reduzido no sistema, nada se mexe.
 - **Ainda não medido:** o perfil leve (Radeon). A prova oficial dos dois perfis sai junto com as fotos da próxima rodada.
+## 2026-12-29 — K-TELA-AMEACA-POR-CIMA (a marca da ameaça nunca some atrás de um corpo, e a mesa diz o que ela é)
+
+**Verificado** (teste próprio, `telas.mjs --partes tropa` com código 0 nas duas janelas, foto da batalha aberta):
+- a marca roxa entrou no mesmo lote da barra da vida: desenha depois dos corpos e da fumaça, e a barra passa por cima dela. Ganhou beira de osso com um fio escuro por fora, e nunca fica com menos de 9 pontos de largura;
+- a mesa da tropa mostra "Ameaça" com as formas que estão à vista: arma de mão, tiro e cavalo. Sem ameaça, a linha some. Com 6, 8 e 13 classes ela não cobre nada;
+- o disco do bando fica debaixo do cavalo nos oito rumos (0,04 célula do centro; o aceite pede até 0,12). Antes ia até 0,48 para o sul, em cima da sombra. O teste de K-ARTE-RECORTE-RODADAS que pedia o recuo antigo foi trocado por este aceite.

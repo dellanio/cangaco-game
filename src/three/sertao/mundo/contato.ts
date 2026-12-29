@@ -29,8 +29,8 @@ export interface Contato {
   descartar(): void;
 }
 
-/** O quanto a pata mais ao sul passa do centro: o corpo do cavalo e comprido, entao depende de para onde ele olha. */
-export const recuoDoCavalo = (giro: number): number => 0.18 + 0.30 * Math.abs(Math.cos(giro));
+/** Meia-medida do risco do bando debaixo do cavalo: passa das patas em qualquer rumo, e por isso nao precisa sair do lugar. */
+export const RISCO_DO_CAVALO = { x: 0.50, z: 0.46 } as const;
 
 export function criarContato(cena: Scene, a: Ambiente, fracao: IUniform<number>): Contato {
   const paradas = new Marcas(cena, a, fracao, 4000, 1, 1, false);
@@ -68,9 +68,9 @@ export function criarContato(cena: Scene, a: Ambiente, fracao: IUniform<number>)
         const m = c.familia === 'montado';
         vivas.por(MARCA.mancha, c.x0, c.z0, c.x1, c.z1, m ? 0.12 : 0.07, m ? 0.40 : 0.06, c.g1, ER, EG, EB, 0.62, m ? 0.24 : 0.19);
         if (!MILITARES.has(c.tipo)) continue;
-        // ao sul do pe, sem girar com o corpo: a forma se le sempre do mesmo jeito
+        // ao sul do pe de quem anda, e debaixo do cavalo; sem girar com o corpo, a forma se le sempre do mesmo jeito
         const cor = corDoBando(c.lado);
-        vivas.por(MARCA.lado, c.x0, c.z0 + (m ? recuoDoCavalo(c.g0) : 0.17), c.x1, c.z1 + (m ? recuoDoCavalo(c.g1) : 0.17), m ? 0.36 : 0.27, m ? 0.19 : 0.17, 0, cor.r, cor.g, cor.b, 1, c.lado);
+        vivas.por(MARCA.lado, c.x0, c.z0 + (m ? 0.04 : 0.17), c.x1, c.z1 + (m ? 0.04 : 0.17), m ? RISCO_DO_CAVALO.x : 0.27, m ? RISCO_DO_CAVALO.z : 0.17, 0, cor.r, cor.g, cor.b, 1, c.lado);
       }
       // quem caiu fica sobre terra revolvida, com a sombra dele por cima
       for (const { corpo: c } of gente.mortos) {

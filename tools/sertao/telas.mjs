@@ -313,6 +313,7 @@ for (const [largura, altura] of JANELAS) {
         cortada: visivel && (linha.scrollWidth > linha.clientWidth + 1 || r(linha).bottom > window.innerHeight || r(linha).top < r(barra).top || r(linha).left < r(barra).left), retratos: barra.querySelectorAll('.tropa-por-tipo li').length,
       };
     });
+    afirmar(await tropa.locator('.legenda-da-ameaca').isHidden(), `${largura}: sem ameaca a vista nao ha legenda dela`);
     const semAtirador = await legenda();
     const atirador = await tropa.evaluate(() => { const { palco, estado } = window.__sertao; const s = estado(); const u = s.unidades.ordem.map((id) => s.unidades.porId[id]).find((v) => v.tipo === 'bowman' && v.lado === 0); palco.centrarEm(u); return new Promise((r) => { window.requestAnimationFrame(() => { const t = palco.telaDaCelula(u); r({ x: t.x, y: t.y - 12 }); }); }); });
     await tropa.mouse.click(atirador.x, atirador.y);
@@ -338,7 +339,12 @@ for (const [largura, altura] of JANELAS) {
       const cantos = await mista.evaluate(({ tipos, n }) => {
         const { palco, estado, substituir, laco } = window.__sertao; const s = estado(); let i = 0;
         const porId = Object.fromEntries(Object.entries(s.unidades.porId).map(([id, u]) => [id, u.lado === 0 && tipos.includes(u.tipo) ? { ...u, tipo: tipos[i++ % n] } : u]));
-        substituir({ ...s, unidades: { ...s.unidades, porId } }); laco.avancar(1);
+        // K-TELA-AMEACA-POR-CIMA: um atirador, um cavalo e uma carga do outro lado, perto da fileira, para a legenda aparecer cheia
+        const modelo = Object.values(porId).find((u) => u.lado === 0 && tipos.includes(u.tipo));
+        const contra = [['ameaca-tiro', 'bowman', 34, 45, 'ocioso'], ['ameaca-cavalo', 'knight', 37, 44, 'ocioso'], ['ameaca-mao', 'militia', 40, 44, 'em_carga']];
+        for (const [id, tipo, gx, gy, fsm] of contra) porId[id] = { ...modelo, id, tipo, lado: 1, gx, gy, fsm, direcao: 0 };
+        laco.avancar(1);
+        substituir({ ...s, unidades: { ...s.unidades, porId, ordem: [...s.unidades.ordem, ...contra.map(([id]) => id)] } });
         palco.definirZoom(48); palco.centrarEm({ gx: 38, gy: 40 });
         return [palco.telaDaCelula({ gx: 32, gy: 37 }), palco.telaDaCelula({ gx: 42, gy: 40 })];
       }, { tipos: TIPOS, n: quantas });
@@ -350,10 +356,12 @@ for (const [largura, altura] of JANELAS) {
         const cruza = (a, b) => a.left < b.right - 0.5 && b.left < a.right - 0.5 && a.top < b.bottom - 0.5 && b.top < a.bottom - 0.5;
         const dentro = (a, b) => a.left >= b.left - 0.5 && a.right <= b.right + 0.5 && a.top >= b.top - 0.5 && a.bottom <= b.bottom + 0.5;
         const pecas = [...document.querySelectorAll('#corpo-aba, #painel-grupo > *, .tropa-por-tipo > *')].filter((e) => e.checkVisibility()); const vizinhos = ['#abas', '#minimapa'].map((q) => r(document.querySelector(q)));
-        const cartoes = [...document.querySelectorAll('.tropa-por-tipo li')];
-        return { classes: cartoes.length, porCima: pecas.filter((e) => vizinhos.some((v) => cruza(r(e), v))).length, fora: pecas.filter((e) => !dentro(r(e), r(document.querySelector('#corpo-aba')))).length,
+        const cartoes = [...document.querySelectorAll('.tropa-por-tipo li')]; const legenda = document.querySelector('.legenda-da-ameaca');
+        const outros = [...document.querySelectorAll('#painel-grupo :is(button, h2, .tropa-por-tipo li, .legenda-da-vida, .legenda-do-alcance)')].filter((e) => e.checkVisibility());
+        return { ameacas: [...legenda.querySelectorAll('span')].filter((e) => e.checkVisibility()).map((e) => e.dataset.classe), sinais: window.__sertao.palco.mundo.sinais.luta.sinais.map((q) => q.classe), legendaCobre: outros.filter((e) => cruza(r(legenda), r(e))).length, classes: cartoes.length, porCima: pecas.filter((e) => vizinhos.some((v) => cruza(r(e), v))).length, fora: pecas.filter((e) => !dentro(r(e), r(document.querySelector('#corpo-aba')))).length,
           apertados: cartoes.filter((c) => { const nome = texto(c.querySelector('.nome')); return !dentro(nome, r(c)) || cruza(nome, r(c.querySelector('.medida'))) || cruza(nome, r(c.querySelector('b'))) || r(c.querySelector('img')).height < 20; }).map((c) => c.querySelector('.nome').textContent) };
       });
+      afirmar(new Set(mesa.sinais).size === 3 && mesa.ameacas.length === 3 && mesa.legendaCobre === 0, `${largura}: com ${quantas} classes a legenda da ameaca mostra as tres formas sem cobrir nada ${JSON.stringify([mesa.sinais, mesa.ameacas, mesa.legendaCobre])}`);
       afirmar(mesa.classes === quantas && mesa.porCima === 0 && mesa.fora === 0 && mesa.apertados.length === 0, `${largura}: com ${quantas} classes a mesa da tropa cabe no lugar dela ${JSON.stringify(mesa)}`);
       await tela(mista, `tropa-${quantas}-classes`);
       await mista.close();

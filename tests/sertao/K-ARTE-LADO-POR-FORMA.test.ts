@@ -7,7 +7,7 @@ import { criarRecorte, naVila } from '../../src/three/sertao/recorte';
 import { abrirTela } from './apoio';
 import type { Tela } from './apoio';
 
-interface Risco { readonly x: number; readonly z: number; readonly forma: number }
+interface Risco { readonly x: number; readonly z: number; readonly forma: number; readonly meia: readonly [number, number] }
 function riscos(t: Tela): Risco[] {
   const achados: Risco[] = [];
   t.cena.traverse((o) => {
@@ -16,7 +16,7 @@ function riscos(t: Tela): Risco[] {
     const g = m.geometry as InstancedBufferGeometry;
     const forma = g.getAttribute('iForma'); const de = g.getAttribute('iDe'); const mais = g.getAttribute('iMais');
     if (forma === undefined || mais === undefined) return;
-    for (let i = 0; i < g.instanceCount; i += 1) if (forma.getW(i) === MARCA.lado) achados.push({ x: de.getZ(i), z: de.getW(i), forma: mais.getX(i) });
+    for (let i = 0; i < g.instanceCount; i += 1) if (forma.getW(i) === MARCA.lado) achados.push({ x: de.getZ(i), z: de.getW(i), forma: mais.getX(i), meia: [forma.getX(i), forma.getY(i)] });
   });
   return achados;
 }
@@ -40,17 +40,22 @@ describe('K-ARTE-RECORTE-RODADAS o lado tem forma', () => {
     expect(new Set(achados.map((r) => r.forma))).toEqual(new Set([0, 1, 2, 3]));
   });
 
-  it('o risco do cavalo encosta nas patas: longe quando ele olha para o sul, perto quando esta de perfil', () => {
-    const recuo = (direcao: number): number => {
+  // K-TELA-AMEACA-POR-CIMA: antes o risco ia para o sul da pata, e caia na sombra do cavalo. Agora o cavalo pisa nele
+  it('o risco do cavalo fica debaixo dele nos oito rumos, e passa das patas para todo lado', () => {
+    const risco = (direcao: number): { dx: number; dz: number; meia: readonly [number, number] } => {
       const t = abrirTela(0, centro.gx, centro.gy);
       const cavalo = { ...quem('x3', 'knight', 3, 2), direcao } as Unidade;
       for (let i = 0; i < 6; i += 1) t.passo({ ...com(base, cavalo), tick: i });
       t.quadro();
       const c = t.mundo.gente.vivos.get('x3')!;
-      return riscos(t).find((r) => r.forma === 3)!.z - c.z1;
+      const r = riscos(t).find((q) => q.forma === 3)!;
+      return { dx: r.x - c.x1, dz: r.z - c.z1, meia: r.meia };
     };
-    expect(recuo(4)).toBeGreaterThan(0.4);
-    for (const perfil of [2, 6]) expect(recuo(perfil), String(perfil)).toBeLessThan(0.25);
+    for (let rumo = 0; rumo < 8; rumo += 1) {
+      const { dx, dz, meia } = risco(rumo);
+      expect(Math.hypot(dx, dz), String(rumo)).toBeLessThanOrEqual(0.12);
+      expect(Math.min(...meia), String(rumo)).toBeGreaterThanOrEqual(0.4);
+    }
   });
 
   it('quem sai da vista leva o risco junto', () => {
