@@ -3996,3 +3996,15 @@ Verificado em 1366×768 e 1920×1080, por `telas.mjs --partes tropa` (ensaio em 
 - o furo do tiro perdido caiu de 0,25 para 0,17 célula e tem a cor da terra escura. O tempo dele à vista é o mesmo.
 - **O teste antigo segurou um erro:** a primeira cor do corte era quase branca e se confundia com a do erro. O acerto segue em cor quente.
 - Com 300 em combate a 3×, o pedaço do anel do golpe não enche (teste de K-ARTE-GOLPE-QUE-SE-LE). O custo no quadro sai na próxima matriz.
+## 2026-12-29 — K-ARTE-LADO-NO-PANO (a cor do bando num pano só)
+
+**Verificado** (teste próprio nos 14 combatentes, nos três níveis de detalhe; o mesmo teste reprova os modelos antigos; fotos `batalha`, `batalha-perto` e `vila` no alto e `batalha-perto` no leve, abertas):
+- as duas bolas coloridas dos ombros saíram. No lugar há um pano que vai do pescoço aos dois ombros e cai em ponta no peito e nas costas, com dobra e bainha escura. Quem não leva cartucheira nem manta ganhou uma faixa que cruza o peito;
+- a cor do bando segue em 12% ou mais do que a câmera vê, nos três níveis, e os tetos de triângulos valem;
+- a beira do chapéu de couro é mais clara que a aba;
+- quem cai acende por três passos, depois escurece e perde a cor em pouco mais de um segundo;
+- a boca da tremonha do moinho tem tábua em volta e o milho em monte, no lugar do quadrado amarelo.
+
+**Duas correções no caminho:** o primeiro pano era largo e liso e escondia o gibão; e o peitoral furava o pano em dois militares.
+
+**Fora desta rodada:** os outros pontos do item 5 da avaliação (telhados da cidade, praça vazia, céu na poça, beira da névoa e textura do minimapa). Nenhum deles baixou nota de categoria para menos de 2.

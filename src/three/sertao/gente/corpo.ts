@@ -201,7 +201,8 @@ export function cair(c: Corpo, clipes: Clipes, tickHz: number, idade: number): b
   const { nome, clipe } = clipeDe(clipes, c.jeito, 'cair');
   const t = clipe.segundos * tickHz;
   trocar(c, nome, clipe, idade / t, (idade + 1) / t);
-  c.clarao = Math.max(0, 1 - idade / 3);
+  // acende com o golpe e depois apaga: o corpo no chao nao pode puxar o olho nem contar como tropa
+  c.clarao = idade < 3 ? 1 - idade / 3 : -Math.min(1, (idade - 3) / 12);
   c.afundou = Math.max(0, (idade - NO_CHAO.fica) / NO_CHAO.afunda) * 0.32;
   c.carga = null;
   c.mostra = MOSTRA.ferramenta;

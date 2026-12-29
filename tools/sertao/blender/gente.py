@@ -211,7 +211,12 @@ def chapeu(m, tipo, r):
                 meio = (a + b) / 2
                 q = [borda(a, 0), borda(a, 1), borda(b, 1), borda(b, 0)]
                 nn = Vector((math.cos(meio) * .3, math.sin(meio) * .9, .5)).normalized()
-                m.face(q, 'couro', tom=mult(c, .85), normais=[Vector((-nn.x * .5, -nn.y * .7, 1)).normalized()] * 4)
+                cima = [Vector((-nn.x * .5, -nn.y * .7, 1)).normalized()] * 4
+                if m.nivel < 2:
+                    # a beira clara e gasta: e ela que desenha a aba contra o gibao e o chao
+                    m.face([borda(a, 0), borda(a, .84), borda(b, .84), borda(b, 0)], 'couro', tom=mult(c, .85), normais=cima)
+                    m.face([borda(a, .84), borda(a, 1), borda(b, 1), borda(b, .84)], 'couro', tom=mult(c, 1.75), normais=cima)
+                else: m.face(q, 'couro', tom=mult(c, .85), normais=cima)
                 m.face(list(reversed(q)), 'couro', tom=mult(c, 1.35), normais=[nn] * 4)
             m.torno((0, 0, .842), [(.074, 0), (.072, .055), (.054, .084), (0, .088)] if m.nivel < 2 else [(.074, 0), (0, .092)], 'couro', lados=9, tom=mult(c, 1.1))
             # a fita larga na copa: e o que a camera ve do bando, de cima e de longe
@@ -230,6 +235,54 @@ def chapeu(m, tipo, r):
             m.torno((0, 0, .846), [(.175, 0), (.175, .008), (.070, .012), (.066, .050), (0, .056)], 'pano', lados=12, tom=COR['preto_batina'])
 
 
+def manto(m, g, folga=0.0):
+    """O pano do bando: do pescoco aos dois ombros, em ponta no peito e nas costas. Um pano so, com a bainha mais escura.
+
+    `folga` afasta a frente do peitoral, que senao fura o pano."""
+    TR = P.TRONCO
+    n = 16 if m.nivel == 0 else 8
+    def p(i, k):
+        a = 2 * math.pi * (i % n) / n
+        co, se = math.cos(a), math.sin(a)
+        ponta = abs(se) ** 4
+        # k: 0 no pescoco, 1 na quina do ombro, 2 na bainha
+        rx, ry, z = ((.058, .058, .722), (.138 * g, .090 * g + folga, .708), (.176 * g, .122 * g + folga, .676 - .112 * ponta - (.026 * ponta if se > 0 else 0)))[k]
+        lado = abs(co) ** 1.5
+        braco = P.BRACO_E if co > 0 else P.BRACO_D
+        peso = (TR, braco, 1.0 if k == 0 else 1 - (.30 if k == 1 else .55) * lado)
+        return Vector((rx * co, .002 + ry * se, z)), Vector((co * (.2 if k == 0 else .5), se * (.3 if k == 0 else .8), 1 if k < 2 else .5)).normalized(), peso
+    def bainha(i, t):
+        (a, na, wa), (b, nb, wb) = p(i, 1), p(i, 2)
+        return a.lerp(b, t), na.lerp(nb, t).normalized(), wb
+    def tira(de, ate, quanto):
+        for i in range(n):
+            # a dobra do pano: uma tira sim, outra nao, pega menos luz
+            with m.bando(quanto * (.80 if i % 2 and m.nivel < 2 else 1.0)):
+                q = [de(i), de(i + 1), ate(i + 1), ate(i)] if de(i)[0] != de(i + 1)[0] else [de(i), ate(i + 1), ate(i)]
+                q.reverse()
+                m.face([v for v, _, _ in q], 'pano', tom=(.05, .05, .05), normais=[v for _, v, _ in q], pesos=[w for _, _, w in q])
+    # de longe a cabeca tapa a gola: um ponto so no lugar do anel
+    tira((lambda i: p(i, 0)) if m.nivel < 2 else lambda i: (Vector((0, .002, .722)), Vector((0, 0, 1)), (TR, TR, 1)), lambda i: p(i, 1), 1.0)
+    if m.nivel == 0:
+        tira(lambda i: p(i, 1), lambda i: bainha(i, .80), 1.0)
+        tira(lambda i: bainha(i, .80), lambda i: p(i, 2), .55)
+    else: tira(lambda i: p(i, 1), lambda i: p(i, 2), 1.0)
+
+
+def tiracolo(m, g):
+    """A faixa que cruza o peito: de quem nao leva cartucheira nem manta."""
+    n = 10 if m.nivel == 0 else 6
+    with m.bando(1.0), m.osso(P.TRONCO):
+        def pt(i):
+            a = 2 * math.pi * i / n
+            return Vector((math.cos(a) * .134 * g, math.sin(a) * .104 * g, .560 + .095 * math.cos(a)))
+        up = Vector((-.35, 0, .94)) * .024
+        for i in range(n):
+            a, b = pt(i), pt(i + 1)
+            no = [Vector((q.x, q.y * 1.6, 0)).normalized() for q in (a, b, b, a)]
+            m.face([a - up, b - up, b + up, a + up], 'pano', tom=(.5, .5, .5), normais=no)
+
+
 def vestir(m, r):
     """O que vai por cima do corpo e o que diz de que bando a pessoa e."""
     TR, Q = P.TRONCO, P.QUADRIL
@@ -239,16 +292,12 @@ def vestir(m, r):
         m.tubo([((0, .002, .672), .076 * g, .070 * g, (TR, TR, 1)), ((0, .002, .706), .054, .054, (TR, TR, 1)), ((0, .002, .722), .046, .048, (TR, TR, 1))], 'pano', (.5, .5, .5), 9)
         with m.osso(TR):
             f = -.078 * g
-            if m.nivel < 2: m.face([(-.050, f + .010, .690), (0, f - .012, .610), (.050, f + .010, .690)], 'pano', tom=(.55, .55, .55), normais=[(0, -1, .4)] * 3)
-            if r.get('lenco_grande'):
-                m.face([(.112, .062, .694), (0, .098 * g, .515), (-.112, .062, .694)], 'pano', tom=(.5, .5, .5), normais=[(0, 1, .5)] * 3)
+            if m.nivel < 2 and not r.get('lenco_grande'): m.face([(-.050, f + .010, .690), (0, f - .012, .610), (.050, f + .010, .690)], 'pano', tom=(.55, .55, .55), normais=[(0, -1, .4)] * 3)
         if r.get('faixa'):
             m.tubo([((0, 0, .448), .108 * g, .084 * g, (Q, TR, .5)), ((0, 0, .482), .106 * g, .081 * g, (TR, Q, .7))], 'pano', (.5, .5, .5), 10)
-        if r.get('ombro') or r.get('lenco_grande'):
-            # todo combatente leva o pano no ombro; o da tropa pesada e maior
-            t = 1.14 if r.get('ombro') else 1.06
-            for x, b in ((-1, P.BRACO_D), (1, P.BRACO_E)):
-                with m.osso(b, TR, .5): m.bola((.140 * g * x, 0, .674), (.058 * g * t, .062 * g * t, .044 * t), 'pano', (.5, .5, .5), 8 if m.nivel < 2 else 5, 3 if m.nivel < 2 else 2, .45, 1.0)
+    if r.get('ombro') or r.get('lenco_grande'):
+        manto(m, g * (1.06 if r.get('ombro') else 1.0), .014 if r.get('peitoral') else 0.0)
+        if not r.get('cartucheira') and not r.get('manta') and m.nivel < 2: tiracolo(m, g)
     if r.get('gibao'):
         c = COR[r.get('cor_gibao', 'couro_claro')]
         if m.nivel >= 1: m.faces = [f for f in m.faces if f['parte'] != CAMISA]  # de longe o gibao E o tronco

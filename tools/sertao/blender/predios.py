@@ -93,7 +93,16 @@ def moinho(m):
                 j = (i + 1) % 4
                 m.face([ps0[i], ps0[j], ps1[j], ps1[i]], 'tabua', tom=(1.2,) * 3, eixo_u=(0, 0, 1))
                 if h < 0.1: continue
-        m.face([(0.44, 0.32, 1.7), (1.04, 0.32, 1.7), (1.04, 0.92, 1.7), (0.44, 0.92, 1.7)], 'liso', tom=liso('#d9ae4c'))
+        # a boca: beira grossa de tabua e o milho em monte la dentro, e nao uma tampa amarela
+        quina = ((-1, -1), (1, -1), (1, 1), (-1, 1))
+        fora, dentro, fundo = ([(0.74 + sx * q, 0.62 + sy * q, z) for sx, sy in quina] for q, z in ((0.33, 1.75), (0.235, 1.75), (0.225, 1.67)))
+        for i in range(4):
+            j = (i + 1) % 4
+            m.face([fora[i], fora[j], dentro[j], dentro[i]], 'tabua', tom=(1.35 if i % 2 else 1.15,) * 3)
+            if m.nivel == 2: continue
+            m.face([dentro[i], dentro[j], fundo[j], fundo[i]], 'tabua', tom=(0.55,) * 3)
+            m.face([fundo[i], fundo[j], (0.71, 0.65, 1.765)], 'liso', tom=tuple(k * (0.62, 0.80, 0.92, 0.72)[i] for k in liso('#c99a3e')))
+        if m.nivel == 2: m.face(dentro, 'liso', tom=tuple(k * 0.75 for k in liso('#c99a3e')))
         # mancal e eixo
         m.vara((0.2, -0.44, 0.72), (0.2, 0.2, 0.72), 0.05, tom=(0.8,) * 3)
         for x in ((0.5, 1.22) if m.nivel < 2 else (0.5,)): m.caixa(x - 0.05, x + 0.05, -0.4, -0.26, 0, 0.76, 'tabua', tom=(0.75,) * 3)

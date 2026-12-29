@@ -73,7 +73,9 @@ ${GLSL_NORMAL_DA_CAMADA}
   // o tom do vertice e a cor; a foto so entra com o que varia em volta da media dela
   vec3 media = textureLod(uCor, vec3(0.5, 0.5, cam), 12.0).rgb;
   float trama = clamp(dot(foto, vec3(1.0)) / max(0.02, dot(media, vec3(1.0))), 0.35, 1.9);
-  cor = mix(vTom.rgb * 2.0, vTinta.rgb * 1.05, vPano) * mix(1.0, trama, 0.75);
+  // o pano de quem caiu perde a cor: sobra um resto dela, sujo de terra
+  vec3 tinta = mix(vTinta.rgb, mix(vec3(dot(vTinta.rgb, vec3(0.30, 0.59, 0.11))), vTinta.rgb, 0.35) * vec3(0.72, 0.64, 0.54), clamp(-vTinta.a, 0.0, 1.0));
+  cor = mix(vTom.rgb * 2.0, tinta * 1.05, vPano) * mix(1.0, trama, 0.75);
   // de longe o claro clareia e o escuro escurece: a figura destaca do chao tambem em cinza
   cor = mix(cor, 0.16 * pow(max(cor, vec3(0.002)) / 0.16, vec3(1.32)), 0.85 * deLonge());`}
   aspero = clamp(rel.b, 0.45, 1.0); metal = cam == 15.0 ? 0.5 : 0.0; oclusao = vTom.a;
@@ -85,6 +87,6 @@ ${GLSL_NORMAL_DA_CAMADA}
   cor *= 1.0 + 0.32 * smoothstep(0.55, 0.95, (vec4(normal, 0.0) * viewMatrix).y);`}
 `,
     // quem apanha acende sem perder o corpo nem a cor do bando
-    depois: 'saida = saida * (1.0 + 0.45 * vTinta.a) + vec3(0.045, 0.012, 0.004) * vTinta.a;',
+    depois: 'saida = saida * (1.0 + 0.45 * max(vTinta.a, 0.0) + 0.34 * min(vTinta.a, 0.0)) + vec3(0.045, 0.012, 0.004) * max(vTinta.a, 0.0);',
   };
 }
