@@ -12315,3 +12315,7 @@ Como no KaM, `src/minimap/KM_MinimapGame.pas:113-123`: a célula com unidade gan
 1. Só em sertao.html, aproximar as abas de categoria, unir a ativa à mesa em terracota e arrematar as pontas com volutas discretas. Destacar a carta escolhida também pela forma. Preservar retratos, custos, bloqueios, foco de teclado, ferramentas e comandos.
 2. Na vila compilada em 1366 × 768 e 1920 × 1080, conferir os grupos, alternar categoria, selecionar uma carta, verificar seleção única, leitura de nomes e custos sem cortes, letra de pelo menos 14 px e margem de tela de pelo menos 16 px. Registrar antes e depois da mesma seleção em ambas as resoluções.
 3. Preservar as artes existentes e as páginas antigas. Aguardar aprovação antes da revisão de papel e botões. Sem provas longas ou nota própria.
+
+#### K-ENTREGA-MADEIRA — recuperar seis mapas da página antiga
+1. Recuperar de Poly Haven os originais JPEG 1k de Weathered Planks e Bark Brown 02 declarados em public/textures/wood/ATTRIBUTION.md. Conferir tamanho e soma de cada arquivo com o catálogo oficial, registrar autoria e licença CC0. Preservar todo arquivo presente e não converter nem gerar arte.
+2. Conferir as seis URLs como arquivos estáticos, com estado 200, conteúdo idêntico e imagem decodificável. Sem mudanças nos carregadores, em /, /three.html ou na arte do Sertão. A comparação das páginas e o registro de b8-paginas ficam para o congelamento visual.
