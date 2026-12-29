@@ -12304,3 +12304,9 @@ Como no KaM, `src/minimap/KM_MinimapGame.pas:113-123`: a célula com unidade gan
 1. Em sertao.html, a primeira apresentação fora da luta é uma faixa de uma frase com controle de expansão por mouse e teclado. Abrir mostra o texto integral e mantém Ver onde quando houver alvo, Entendi e a opção de fechar a explicação sem dispensar a dica.
 2. Para casa sem trabalhador ou estrada, apontar a mesma casa do Ver onde. A marca acompanha a câmera sem interceptar cliques, desaparece com a dica e não revela alvos inimigos. Preservar a etiqueta de combate, a abertura ao soltar a tropa e a resolução automática da causa.
 3. Usar só opção adicional na interface compartilhada. Manter simulação e páginas antigas. No build, comparar a mesma vila em 1366 × 768 e 1920 × 1080, com letra mínima de 14 px, contraste de 4,5 para 1, margem de 16 px, sem cortes, e conferir interação e posição do alvo. A próxima etapa depende do OK do operador.
+
+#### K-TELA-HUD-GIBAO-QUARTEL — cartas de formação e mesa compacta
+1. Só no Quartel do Bando completo de sertao.html, usar nove cartas claras com os retratos existentes e nomes inteiros. Distinguir o que está disponível do que está bloqueado sem apagar o nome. Mostrar o motivo comum só uma vez e manter os motivos individuais quando diferentes.
+2. Preservar contagem de recrutas, vida, reparo, entradas e saída. Manter os insumos discretos e separar Derrubar das cartas e de Ligar reparo. Sem mudar a simulação, os comandos ou as páginas antigas.
+3. No build com a vila das fotos, em 1366 × 768 e 1920 × 1080, mesa de até 220 px de altura, margem de pelo menos 16 px, letra de pelo menos 14 px e contraste de pelo menos 4,5 para 1 nos nomes. Conferir fotos antes e depois, sem cortes nem sobreposição. Provar também foco, bloqueio e formação com recruta no jogo rodando. Se faltarem insumos distintos, o painel pode crescer para manter os motivos legíveis.
+4. Aguardar aprovação do operador antes da próxima revisão. Sem autoavaliação.
