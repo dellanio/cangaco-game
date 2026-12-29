@@ -15,7 +15,7 @@ import type { Foco } from './focos';
 import { bocaDoCano, marcaDoGolpe } from './golpes';
 import type { Golpe } from './golpes';
 import { JEITO, Particulas } from './particulas';
-import { RECEITA } from './receitas';
+import { DEPOIS_DO_CLARAO, RECEITA } from './receitas';
 import type { Receita } from './receitas';
 
 /** Segundos de jogo entre dois bafos da mesma chamine. */
@@ -28,7 +28,7 @@ const ENTRE_CHAMAS = 0.035;
 const DE_LADO = 0.40;
 /** Passos em que o entulho ainda fumega. */
 const FUMEGA = 260;
-const COR = { fumaca: [0.62, 0.57, 0.51], fuligem: [0.10, 0.085, 0.075], poeira: [0.55, 0.40, 0.26], lasca: [0.42, 0.26, 0.13], sangue: [0.30, 0.03, 0.02], fogo: [1.0, 0.24, 0.025], brasa: [1.0, 0.62, 0.20], aco: [1.0, 0.93, 0.74], luz: [0.88, 0.95, 1.0], polvora: [0.86, 0.83, 0.77], clarao: [1.0, 0.72, 0.22], po: [0.80, 0.66, 0.47], torrao: [0.34, 0.20, 0.10], monte: [0.40, 0.25, 0.135], caco: [0.95, 0.90, 0.78], pancada: [1.0, 0.80, 0.28], mortal: [0.90, 0.10, 0.04], vento: [0.80, 0.88, 0.94] } as const;
+const COR = { contato: [1.0, 0.95, 0.48], fio: [1.0, 0.87, 0.44], fumaca: [0.62, 0.57, 0.51], fuligem: [0.10, 0.085, 0.075], poeira: [0.55, 0.40, 0.26], lasca: [0.42, 0.26, 0.13], sangue: [0.30, 0.03, 0.02], fogo: [1.0, 0.24, 0.025], brasa: [1.0, 0.62, 0.20], aco: [1.0, 0.93, 0.74], luz: [0.88, 0.95, 1.0], polvora: [0.86, 0.83, 0.77], clarao: [1.0, 0.72, 0.22], po: [0.80, 0.66, 0.47], torrao: [0.34, 0.20, 0.10], monte: [0.40, 0.25, 0.135], caco: [0.95, 0.90, 0.78], pancada: [1.0, 0.80, 0.28], mortal: [0.90, 0.10, 0.04], vento: [0.80, 0.88, 0.94] } as const;
 
 export interface Efeitos {
   readonly particulas: Particulas;
@@ -69,7 +69,7 @@ export function criarEfeitos(cena: Scene, a: Ambiente, acervo: Acervo, alturas: 
   /** O giro da marca na tela: o norte do mapa e o alto dela. */
   const naTela = (dx: number, dz: number): number => Math.atan2(-dz, dx) / (Math.PI * 2);
   const respingo = (g: Golpe, y: number, quantas: number): void => {
-    for (let i = 0; i < quantas; i += 1) soltar(RECEITA.lasca, g.x + s(0.05), y + 0.6 + s(0.05), g.z + s(0.05), g.dx * 0.8 + s(0.6), 0.7 + p.acaso() * 0.8, g.dz * 0.8 + s(0.6), COR.sangue);
+    for (let i = 0; i < quantas; i += 1) soltar(RECEITA.lasca, g.x + s(0.05), y + 0.6 + s(0.05), g.z + s(0.05), g.dx * 1.5 + s(0.45), 0.6 + p.acaso() * 0.7, g.dz * 1.5 + s(0.45), COR.sangue);
   };
   /** O tiro que se perdeu: o chao salta atras de quem escapou, e o furo fica. So onde este lado ve. */
   function furar(x: number, z: number, dx: number, dz: number, visao: VisaoLocal): void {
@@ -93,10 +93,12 @@ export function criarEfeitos(cena: Scene, a: Ambiente, acervo: Acervo, alturas: 
       const giro = marca === 'talho' ? rumo + 0.25 + s(0.08) : marca === 'pedrada' ? p.acaso() : rumo;
       // o leque da bala passa do corpo: nasce onde ela entra
       const avanca = marca === 'pancada' ? 0.16 : -0.12;
-      soltar(RECEITA[marca], g.x + g.dx * avanca, y + 0.58, g.z + g.dz * avanca, 0, 0, 0, g.matou ? COR.mortal : marca === 'pedrada' ? COR.caco : COR.pancada, giro);
+      soltar(RECEITA[marca], g.x + g.dx * avanca, y + 0.58, g.z + g.dz * avanca, 0, 0, 0, g.matou ? COR.mortal : marca === 'pedrada' ? COR.caco : marca === 'pancada' ? COR.pancada : COR.fio, giro);
       if (marca === 'pedrada') for (let i = 0; i < 4; i += 1) soltar(RECEITA.estilhaco, g.x - g.dx * 0.12, y + 0.58, g.z - g.dz * 0.12, -g.dx * 0.7 + s(0.7), 0.5 + p.acaso() * 0.6, -g.dz * 0.7 + s(0.7), COR.caco);
       if (marca === 'pancada') for (let i = 0; i < 2; i += 1) soltar(RECEITA.saidaDoTiro, g.x + g.dx * 0.22, y + 0.55, g.z + g.dz * 0.22, g.dx * (0.9 + i * 0.5) + s(0.12), 0.15, g.dz * (0.9 + i * 0.5) + s(0.12), COR.po);
       respingo(g, y, g.matou ? 6 : 3);
+      soltar(RECEITA.contato, g.x - g.dx * 0.14, y + 0.60, g.z - g.dz * 0.14, 0, 0, 0, COR.contato, p.acaso());
+      for (let i = 0; i < 2; i += 1) soltar(RECEITA.poeiraDoGolpe, g.x + g.dx * (0.05 + i * 0.12) + s(0.08), y + 0.05, g.z + g.dz * (0.05 + i * 0.12) + s(0.06), g.dx * 0.35 + s(0.12), 0.10, g.dz * 0.35 + s(0.10), COR.po, null, DEPOIS_DO_CLARAO);
       // o corpo bate no chao meio segundo depois
       if (g.matou) for (let i = 0; i < 3; i += 1) soltar(RECEITA.poeiraDaQueda, g.x + g.dx * 0.25 + s(0.22), y + 0.06, g.z + g.dz * 0.25 + s(0.16), s(0.3), 0.12, s(0.22), COR.po, null, 0.5);
     } else if (g.tipo === 'erro') {

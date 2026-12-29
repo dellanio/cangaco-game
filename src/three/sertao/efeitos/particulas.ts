@@ -75,7 +75,7 @@ void main() {
     float solta = texture2D(uRuido, vQ * 1.15 + vSemente * 3.0).g - 0.5;
     float fora = 0.76 + 0.12 * vQ.x + solta * 0.55;
     if (e > fora) discard;
-    cor = mix(vec3(0.030, 0.018, 0.012), vC.rgb * (0.70 + 0.5 * smoothstep(-0.6, 0.6, vQ.y)), smoothstep(0.38, 0.50, e));
+    cor = mix(vC.rgb * 0.34, vC.rgb * (0.70 + 0.5 * smoothstep(-0.6, 0.6, vQ.y)), smoothstep(0.38, 0.50, e));
     a = mix(1.0, 0.85, step(0.5, e)) * (1.0 - smoothstep(fora - 0.10, fora, e)) * (1.0 - smoothstep(${MARCA_INTEIRA.toFixed(2)}, 1.0, vK));
   } else if (vJeito > 4.5) {
     // o talho da xilogravura: miolo claro, beira escura
@@ -103,14 +103,18 @@ void main() {
       miolo = (1.0 - smoothstep(alcance * 0.76 - 0.06, alcance * 0.76, longe)) * (1.0 - smoothstep(0.42, 0.50, abre));
     } else if (vJeito > 7.5) {
       // a estocada: ponta comprida no rumo do golpe, com um fio de haste atras
-      float g = vQ.x > 0.05 ? 0.34 * (1.0 - vQ.x) / 0.95 : 0.09 * smoothstep(-1.0, -0.5, vQ.x);
+      // a haste recolhe atras da ponta
+      float rabo = mix(-1.0, 0.1, smoothstep(0.20, 0.90, vK));
+      float g = vQ.x > 0.35 ? 0.24 * (1.0 - vQ.x) / 0.65 : 0.075 * smoothstep(rabo, rabo + 0.4, vQ.x);
       beira = 1.0 - smoothstep(g - 0.05, g, abs(vQ.y));
       miolo = 1.0 - smoothstep(g * 0.55 - 0.04, g * 0.55, abs(vQ.y));
     } else if (vJeito > 6.5) {
-      // o talho: um corte reto, gordo no meio e em ponta nos dois lados
-      float g = 0.30 * (1.0 - vQ.x * vQ.x);
-      beira = 1.0 - smoothstep(g - 0.05, g, abs(vQ.y));
-      miolo = 1.0 - smoothstep(g * 0.55 - 0.04, g * 0.55, abs(vQ.y));
+      // o talho: um arco fino que corre no sentido do corte, com a cauda sumindo atras da ponta
+      vec2 q = vQ - vec2(0.0, -1.15); float r = length(q); float t = atan(q.x, q.y) / 0.70;
+      float ponta = mix(-0.55, 1.05, smoothstep(0.0, 0.34, vK)); float cauda = mix(-1.05, 0.25, smoothstep(0.15, 0.90, vK));
+      float g = 0.155 * (1.0 - t * t) * smoothstep(cauda, cauda + 0.8, t) * (1.0 - smoothstep(ponta - 0.10, ponta, t));
+      beira = (1.0 - smoothstep(g - 0.035, g, abs(r - 1.42))) * step(0.012, g);
+      miolo = (1.0 - smoothstep(g * 0.60 - 0.03, g * 0.60, abs(r - 1.42))) * step(0.03, g);
     } else {
       // o risco do erro: uma foice fina, aberta para onde a arma foi
       float abre = 1.0 - smoothstep(0.75, 1.25, abs(ang)); float grosso = 0.23 * abre;

@@ -12,6 +12,8 @@ export const PISO_DO_MIUDO = 1.6;
 export const MIUDO_ENTRE = [30, 36] as const;
 /** Ate que parte da vida a marca fica inteira. */
 export const MARCA_INTEIRA = 0.55;
+/** Quanto a poeira do golpe espera pelo clarao, em segundos de jogo. */
+export const DEPOIS_DO_CLARAO = 0.08;
 /** A beira da nuvem e rala: da largura inteira, so esta parte se ve. */
 const MIOLO_DA_NUVEM = 0.7;
 /** Forca a partir da qual a nuvem conta como vista. */
@@ -29,7 +31,11 @@ export const RECEITA = {
   fumacaDoTiro: { jeito: JEITO.poeira, vida: 1.3, r0: 0.12, r1: 0.46, forca: 0.95 },
   clarao: { jeito: JEITO.estrela, vida: 0.14, r0: 0.17, r1: 0.23, forca: 1 },
   pancada: { jeito: JEITO.jato, vida: 0.32, r0: 0.21, r1: 0.31, forca: 0.95 },
-  talho: { jeito: JEITO.talho, vida: 0.30, r0: 0.17, r1: 0.24, forca: 0.95 },
+  /** O primeiro tempo do acerto: um clarao no ponto do contato, de poucos quadros. */
+  contato: { jeito: JEITO.estrela, vida: 0.08, r0: 0.09, r1: 0.14, forca: 1 },
+  /** O terceiro: a poeira que sobe do pe de quem apanhou, depois do clarao, e assenta. */
+  poeiraDoGolpe: { jeito: JEITO.poeira, vida: 0.58, r0: 0.08, r1: 0.27, forca: 0.75 },
+  talho: { jeito: JEITO.talho, vida: 0.26, r0: 0.27, r1: 0.31, forca: 0.95 },
   estocada: { jeito: JEITO.estocada, vida: 0.28, r0: 0.18, r1: 0.26, forca: 0.95 },
   pedrada: { jeito: JEITO.quebra, vida: 0.28, r0: 0.14, r1: 0.19, forca: 0.95 },
   saidaDoTiro: { jeito: JEITO.poeira, vida: 0.55, r0: 0.07, r1: 0.24, forca: 0.95 },
@@ -42,7 +48,7 @@ export const RECEITA = {
   /** A terra que o tiro perdido arranca. */
   torrao: { jeito: JEITO.lasca, vida: 0.7, r0: 0.05, r1: 0.035, forca: 1 },
   /** O furo no chao: a vista por dois segundos de jogo, e some. */
-  cova: { jeito: JEITO.cova, vida: 2.5, r0: 0.25, r1: 0.25, forca: 0.95 },
+  cova: { jeito: JEITO.cova, vida: 2.5, r0: 0.17, r1: 0.17, forca: 0.85 },
   fagulha: { jeito: JEITO.fagulha, vida: 0.22, r0: 0.05, r1: 0.02, forca: 1 },
 } as const satisfies Readonly<Record<string, Receita>>;
 

@@ -3987,3 +3987,12 @@ Verificado em 1366×768 e 1920×1080, por `telas.mjs --partes tropa` (ensaio em 
 - a marca caiu de 0,28 para 0,20 célula de meia-medida na arma de mão e de 0,22 para 0,17 no tiro e no cavalo. O piso de nove pontos de largura em todo zoom continua;
 - ela fica sobre a beira do risco de quem ameaça, e não no peito de quem vem atrás;
 - da mesma classe, uma marca vale por quem está a menos de 3 células dela. Na foto `batalha`, a linha de choque passou de um muro de losangos para três. A lista de ameaças que a tela lê da regra é a mesma.
+## 2026-12-29 — K-ARTE-GOLPE-EM-TRES-TEMPOS (clarão, lasca no rumo e poeira que assenta)
+
+**Verificado** (teste próprio com 60 contra 60: 223 acertos; `golpe-na-tela.mjs` com código 0 nos dois perfis, recorte do alto aberto):
+- cada acerto tem um clarão de 0,08 s no ponto do contato, a marca da arma e duas poeiras baixas que nascem depois dele e assentam em até 0,75 s;
+- as lascas vão para onde o golpe foi: cosseno médio de 0,99 em 201 acertos medidos (o aceite pede 0,7);
+- o talho virou um arco fino que corre no sentido do corte e perde a cauda; na estocada, a haste recolhe atrás da ponta;
+- o furo do tiro perdido caiu de 0,25 para 0,17 célula e tem a cor da terra escura. O tempo dele à vista é o mesmo.
+- **O teste antigo segurou um erro:** a primeira cor do corte era quase branca e se confundia com a do erro. O acerto segue em cor quente.
+- Com 300 em combate a 3×, o pedaço do anel do golpe não enche (teste de K-ARTE-GOLPE-QUE-SE-LE). O custo no quadro sai na próxima matriz.

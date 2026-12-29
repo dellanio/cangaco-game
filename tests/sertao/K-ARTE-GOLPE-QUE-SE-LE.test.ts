@@ -9,7 +9,7 @@ import { MISTURADA, tropasFrenteAFrente } from '../helpers/batalha-ate-o-fim';
 import { abrirTela } from './apoio';
 
 const PISO: Readonly<Record<keyof typeof RECEITA, number>> = {
-  fumacaDoTiro: 18, clarao: 10, pancada: 14, talho: 14, estocada: 14, pedrada: 10, saidaDoTiro: 10, erro: 12, poeiraDaCarreira: 16, poeiraDaQueda: 18, lasca: 3, fagulha: 3, estilhaco: 3, torrao: 3, cova: 10,
+  fumacaDoTiro: 18, clarao: 10, pancada: 14, talho: 14, estocada: 14, pedrada: 10, saidaDoTiro: 10, erro: 12, poeiraDaCarreira: 16, poeiraDaQueda: 18, lasca: 3, fagulha: 3, estilhaco: 3, torrao: 3, cova: 10, contato: 10, poeiraDoGolpe: 10,
 };
 
 function mandarTodos(s: GameState): GameState {
