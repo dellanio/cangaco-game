@@ -3915,3 +3915,17 @@ Verificado em 1366×768 e 1920×1080, por `telas.mjs --partes tropa` (ensaio em 
 **Conserto:** com 7 classes ou mais (6 em 1366) o cartão deita e a lista quebra em fileiras; com 9 ou mais ele encolhe. Com poucas fica como estava.
 **Prova:** `node tools/sertao/telas.mjs --partes tropa`, com a caixa do mouse e 6, 8 e 13 classes em 1366 e 1920. A mesma conferência deu código 1 na versão de antes (5 das 6 misturas reprovadas) e 0 agora.
 **Junto:** "Entra" e "Sai" do painel do prédio ficam na altura do meio da etiqueta da mercadoria.
+
+## 2026-12-29 — a HUD de gibão, segunda rodada (K-TELA-HUD-GIBAO-REFINO)
+**Pedido do operador:** avaliar a HUD com as skills do repositório `fantastic-game-starter` e corrigir com as de direção de arte e construção. Usadas: `visual-gate`, `art-direction`, `realistic-hud` e a régua da `playtest-qa`. As skills foram carregadas só na sessão; nada entrou em `.claude/`.
+
+**As notas, como saíram (0 a 3; a skill pede 2,3 na tela inteira). Dois avaliadores diferentes, sem as notas de quem fez:**
+- Primeira rodada: tela inteira 1,2 e interface 1,2.
+- Segunda rodada: tela inteira 1,4 e interface 1,5. **Reprovada também.** Depois dela foram corrigidos os pontos abaixo, e não houve terceiro julgamento.
+- Da segunda para cá: emendas das molduras, veio de madeira no couro, preço das cartas, mesa atrás da fala, botões de Opções, recrutas do quartel e botões do menu.
+- O que puxa a tela inteira para baixo não é a HUD: luz sem direção na partida, gente facetada no menu, névoa uniforme na capa, movimento e cor do chão. Fica anotado para quem mexe no mundo.
+
+**Verificado:** nenhuma letra com menos de 14 px (teste na folha e medida na página de 1366); pior contraste 4,8:1 nas duas janelas; ilhas a 16 px da borda; armazém com 234 px em 1366; mesa da tropa com 6, 8 e 13 classes nas duas janelas; os quatro cantos do minimapa, tempo e mesa.
+**Causa das emendas:** a mesa centralizada cai em meio pixel e o mapa vazava pela fresta entre as fatias da `border-image`. Por baixo de cada peça vai a cor do miolo dela.
+**Achado no caminho:** o miolo de couro esticado virava veio de madeira; agora ele se repete (`round`).
+**Aberto:** em 1366 a interface ainda cobre 41% da tela com a construção aberta e 57% com as estatísticas; a referência cobre cerca de 25%.

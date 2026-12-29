@@ -81,7 +81,7 @@ import { montarRelogioDoSol } from '../../ui/relogio-do-sol';
 import type { Acervo } from './acervo';
 import { ligarDiagnostico } from './diagnostico';
 import { bandoDoDesfecho, CENTRO_DO_DESFECHO, PARADA_DO_BANDO } from './desfecho';
-import { iconeDaMercadoria, iconeDoPredio, iconeDoRecurso, retratoDoPersonagem, retratosDaTropa } from './interface/icones';
+import { iconeDoPredio, iconeDoRecurso, iconeNoPainel, retratoDoPersonagem, retratosDaTropa } from './interface/icones';
 import { montarHudGibao } from './interface/hud-gibao';
 import { montarPalco } from './palco';
 import type { Palco } from './palco';
@@ -268,7 +268,7 @@ export function iniciarPartida(o: OpcoesDaPartida): void {
   const distribuicao = montarDistribuicao(enviar);
   const avisoDoTempo = montarAvisoDoTempo();
   const menu = montarMenuBuild(ferramenta, iconeDoPredio);
-  const painel = montarPainelPredio(selecao, enviar, gameData.economia.mercadorias, (tipo) => modosDoTipo(gameData.producao.receitas, tipo), iconeDaMercadoria);
+  const painel = montarPainelPredio(selecao, enviar, gameData.economia.mercadorias, (tipo) => modosDoTipo(gameData.producao.receitas, tipo), iconeNoPainel);
   const painelGrupo = montarPainelGrupo(selecaoMilitar, enviar, soldadosDoJogador, gameData);
   document.body.classList.add('premium');
   // predio e tropa nao ficam escolhidos ao mesmo tempo

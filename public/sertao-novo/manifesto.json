@@ -1639,8 +1639,8 @@
    "ferramenta": "Blender 5.2",
    "script": "tools/sertao/blender/gerar_hud.py",
    "licenca": "propria do projeto",
-   "bytes": 77142,
-   "sha256": "9b58eafcb3e1e25f409ab687d87359d8d25fcc30fdd1e1f98b9ec1700a413c37"
+   "bytes": 76684,
+   "sha256": "5a4562b591a13ea03ae0aa77386318fdc3c338dab9ace5eb7dc7bcc7b53a3697"
   },
   {
    "id": "gibao/quadro-escuro",
