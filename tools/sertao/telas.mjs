@@ -350,6 +350,28 @@ for (const [largura, altura] of JANELAS) {
     const depoisDaLuta = await caixa();
     afirmar(solta.visivel && !solta.recolhida && naLuta.visivel && naLuta.recolhida && naLuta.altura <= 34 && !naLuta.naBarra && naLuta.dica === solta.dica, `${largura}: com tropa na mao a dica cabe numa linha, fora da barra ${JSON.stringify({ solta, naLuta })}`);
     afirmar(reaberta.visivel && !reaberta.recolhida && reaberta.dica === solta.dica && depoisDaLuta.visivel && !depoisDaLuta.recolhida, `${largura}: o clique na etiqueta abre a caixa, e soltar a tropa tambem ${JSON.stringify({ reaberta, depoisDaLuta })}`);
+    // o nome da estacao: o claro da letra contra o tom do meio do que esta atras dela, lido na foto
+    const estacao = await comDica.evaluateHandle(() => [...document.querySelectorAll('#gibao *')].find((e) => e.children.length === 0 && /\d:\d\d$/.test((e.textContent ?? '').trim()) && e.checkVisibility()) ?? null);
+    const contraste = estacao.asElement() === null ? 0 : await comDica.evaluate(async ({ foto, cor }) => {
+      const i = new window.Image(); i.src = `data:image/png;base64,${foto}`; await i.decode();
+      const tela2 = document.createElement('canvas'); tela2.width = i.width; tela2.height = i.height; const g = tela2.getContext('2d'); g.drawImage(i, 0, 0);
+      const luz = (c) => [0.2126, 0.7152, 0.0722].reduce((n, k, j) => { const v = c[j] / 255; return n + k * (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4); }, 0);
+      const d = g.getImageData(0, 0, i.width, i.height).data; const tons = [];
+      for (let k = 0; k < d.length; k += 4) tons.push(luz([d[k], d[k + 1], d[k + 2]]));
+      tons.sort((x, y) => x - y);
+      const [a, b] = [luz(cor.match(/[\d.]+/g).map(Number)), tons[tons.length >> 1]];
+      return Math.round((100 * (Math.max(a, b) + 0.05)) / (Math.min(a, b) + 0.05)) / 100;
+    }, { foto: (await estacao.asElement().screenshot()).toString('base64'), cor: await estacao.evaluate((e) => window.getComputedStyle(e).color) });
+    afirmar(contraste >= 4.5, `${largura}: o nome da estacao se le sobre o fundo dele, ${contraste} para 1`);
+    // acabou a partida com a dica aberta: nem caixa, nem etiqueta
+    for (const fim of ['derrota', 'vitoria']) {
+      await comDica.evaluate((r) => { const j = window.__sertao; const s = j.estado(); j.substituir({ ...s, partida: { fim: r, tick: s.tick } }); }, fim);
+      const veio = await comDica.waitForSelector('#fim-de-partida:visible', { timeout: 5000 }).then(() => true, () => false);
+      const sobra = await comDica.evaluate(() => [...document.querySelectorAll('#dica, #dica *, #dica-ajuda')].filter((e) => e.checkVisibility()).length);
+      afirmar(veio && depoisDaLuta.visivel && sobra === 0, `${largura}: na tela da ${fim} nao sobra caixa nem etiqueta de dica (${sobra})`);
+      await tela(comDica, `fim-com-dica-${fim}`, { dentro: '#fim-de-partida' });
+      await comDica.evaluate(() => { const j = window.__sertao; const { partida: _p, ...s } = j.estado(); j.substituir(s); });
+    }
     await comDica.close();
     const mini = await tropa.evaluate(() => { const c = document.querySelector('#minimapa canvas'); const lado = Math.min(c.width, c.height); return { largura: c.width, altura: c.height, pxPorTile: Number(c.dataset.pxPorTile), sobra: Math.round((50 * (c.width - lado)) / c.width * 10) / 10 }; });
     if (altura >= 900) afirmar(mini.sobra <= 10, `${largura}: o minimapa enche a moldura ${JSON.stringify(mini)}`);

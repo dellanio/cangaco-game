@@ -3902,3 +3902,11 @@ Verificado:
 - 14 casos novos. Fotos abertas: batalha a 22 e a 44 px por célula, perfil alto, 60 FPS, 18 chamadas.
 - Emenda do aceite gravada antes (`4abd0d79`): a marca do golpe a 22 px por célula, pedida por dois aceites anteriores, saiu. Os dois testes agora cobram o mesmo tamanho a 36 e a 44 px, e um caso novo cobra, a 22, a fumaça e as poeiras no tamanho antigo e as marcas em zero.
 - `sertao.html` só; as regras do combate não mudaram.
+
+### K-TELA-PAPEL-ARRUMADO (os retalhos da interface, conferidos na HUD de gibão) (2026-12-29)
+Verificado em 1366×768 e 1920×1080, por `telas.mjs --partes tropa` (ensaio em `test-output`; a prova oficial é refeita no fim):
+- Na vitória e na derrota, com a dica aberta antes, não sobra caixa nem etiqueta: nem a "Dica", nem o "Aperte H para ver os controles". Sem a regra, a mesma conferência reprova.
+- O nome da estação tem 7,87 para 1 de contraste em 1366 e 8,32 para 1 em 1920.
+- O canto preto ao lado de "Dica" não existe na HUD nova.
+- **Item 3 do aceite, cumprido de outro jeito:** a HUD de gibão não tem mais o botão "+N". Ela mostra um cartão por tipo de tropa, com a contagem em cada um, então nenhuma classe fica escondida.
+- Nenhum texto cortado nas telas do ensaio, e 0 erros no console.
