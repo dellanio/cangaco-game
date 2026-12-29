@@ -40,6 +40,12 @@ export function corpoDaAba(aba: Aba, haSelecao: boolean, haGrupo = false): Corpo
   return haGrupo ? 'grupo' : 'grade';
 }
 
+/** K-TELA-MENU-DIZ-O-QUE-ESTA-ABERTO — o botao que acende e o do quadro que esta na mesa. Casa e tropa nao tem botao: nenhum. */
+export function abaAcesa(corpo: CorpoDaAba): Aba | null {
+  if (corpo === 'painel' || corpo === 'grupo') return null;
+  return corpo === 'grade' ? 'construir' : corpo;
+}
+
 /** Ha conteudo abaixo do que o corpo mostra? E o que acende a sombra no pe do
  *  corpo (decisao do operador: o jogador nao sabe que o corpo rola). A folga de
  *  1 px e do `scrollTop` fracionario do navegador com zoom, nao balanceamento. */
@@ -129,7 +135,7 @@ export function montarBarra(selecao: Selecao, abrirAjuda: () => void, selecaoMil
     // posicao da tela anterior fazia a grade voltar no meio: "A VILA" sumia e
     // "MATO E PEDRA" parecia uma secao cortada.
     if (mudouDeCorpo) corpoRolavel.scrollTop = 0;
-    for (const [id, botao] of botoes) botao.setAttribute('aria-pressed', String(id === aba));
+    for (const [id, botao] of botoes) botao.setAttribute('aria-pressed', String(id === abaAcesa(proximoCorpo)));
   }
 
   abas.addEventListener('click', (evento) => {

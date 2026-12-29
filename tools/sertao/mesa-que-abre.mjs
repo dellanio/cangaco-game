@@ -99,6 +99,13 @@ for (const [largura, altura] of [[1366, 768], [1920, 1080]].filter(([w]) => opca
     linhas.folga = folga;
     const semTampa = async (nome, qual = aba) => { const maus = await cobertos(qual); afirmar(maus.length === 0, `${largura} ${nome}: nenhum botao a vista coberto ${maus.slice(0, 4).join(' | ')}`); };
     await semTampa('construir');
+    // K-TELA-MENU-DIZ-O-QUE-ESTA-ABERTO: aceso e o botao cuja moldura e a viva, como o jogador ve
+    const acesos = (qual = aba) => qual.evaluate(() => [...document.querySelectorAll('#abas button')].filter((b) => window.getComputedStyle(b).borderImageSource.includes('quadro-vivo')).map((b) => b.dataset.aba).join());
+    const acende = async (nome, quer, qual = aba) => { const foi = await acesos(qual); afirmar(foi === quer, `${largura} ${nome}: aceso no menu "${quer}" ("${foi}")`); };
+    await acende('grade', 'construir');
+    for (const a of ['distribuicao', 'estatisticas', 'opcoes', 'construir']) { await aba.click(`#abas [data-aba="${a}"]`); await acende(a, a); }
+    await aba.click('#recolher-mesa'); await acende('recolhida', ''); await aba.click('#recolher-mesa'); await acende('aberta de novo', 'construir');
+    await aba.waitForFunction(() => !document.body.hasAttribute('data-mesa-saindo') && document.getAnimations().every((a) => a.constructor.name !== 'Animation'));
     // ---- abrir, trocar e recolher
     for (const [nome, seletor, quer] of [
       ['trocar', '#menu-build .subaba[data-grupo="guerra"]', (r) => r[1] === 'guerra'], ['recolher', '#recolher-mesa', (r) => r[0] === true],
@@ -157,8 +164,18 @@ for (const [largura, altura] of [[1366, 768], [1920, 1080]].filter(([w]) => opca
       await aba.waitForSelector('#painel-grupo:visible', { timeout: 4000 }).catch(() => {});
       await aba.waitForTimeout(260);
       afirmar(await aba.locator('#painel-grupo').isVisible(), `${largura}: a tropa escolhida abre a mesa dela`);
-      await semTampa('tropa');
-      await aba.keyboard.press('Escape');
+      await semTampa('tropa'); await acende('tropa', '');
+      await aba.click('#abas [data-aba="construir"]'); await acende('largada a tropa', 'construir');
+      // K-TELA-TROPA-NO-MINIMAPA: no canto do mapa onde a tropa esta ha a cor do bando, no ponto da propria celula
+      const mini = await aba.evaluate(() => {
+        const c = document.querySelector('canvas[data-campo="minimapa"]'); const s = window.__sertao.estado(); const g = c.getContext('2d'); const px = Number(c.dataset.pxPorTile);
+        const tropa = s.unidades.ordem.map((id) => s.unidades.porId[id]).filter((u) => u.lado === 0 && ['militia', 'axe_fighter', 'bowman', 'sword_fighter'].includes(u.tipo));
+        // a beira da vista da camera passa por cima: conta quantos, e nao todos
+        const nele = tropa.filter((u) => { const [r, v, a] = g.getImageData(Math.round(Number(c.dataset.x0) + (u.gx + 0.5) * px), Math.round(Number(c.dataset.y0) + (u.gy + 0.5) * px), 1, 1).data; return r === 0xd6 && v === 0x4b && a === 0x3f; }).length;
+        return { publicadas: Number(c.dataset.unidades), tropa: tropa.length, naCorDela: nele };
+      });
+      afirmar(mini.tropa > 0 && mini.publicadas >= mini.tropa && mini.naCorDela >= mini.tropa / 2, `${largura}: a tropa aparece no minimapa na cor do bando ${JSON.stringify(mini)}`);
+      linhas.minimapa = mini;
     }
     // ---- a casa aberta, com quem trabalha e com o lugar vago
     await aba.evaluate((s) => { window.__sertao.substituir(s); }, vila);
@@ -187,9 +204,10 @@ for (const [largura, altura] of [[1366, 768], [1920, 1080]].filter(([w]) => opca
         t.sort((a, b) => a - b); return Math.round(t[Math.floor(t.length * 0.95)] - t[Math.floor(t.length * 0.05)]);
       }, miolo);
       afirmar(visto.acimaDoNome && visto.contraste >= 40 && visto.imagem === true && visto.vago === vago && visto.cinza === vago, `${largura} ${nome}: o painel mostra o retrato do oficio ${JSON.stringify(visto)}`);
-      await semEmenda(nome); await semTampa(nome);
+      await semEmenda(nome); await semTampa(nome); await acende(nome, '');
       await fotoInteira(aba, { path: path.join(onde, `${nome}.jpg`), type: 'jpeg', quality: 88 });
     }
+    await aba.keyboard.press('Escape'); await acende('largada a casa', 'construir');
     // ---- o jornal: a noticia da estacao chega, e o botao se acha e se aperta com o jogo andando
     await aba.evaluate(async () => { const { laco } = window.__sertao; for (let i = 0; i < 3800; i += 100) { laco.avancar(100); await new Promise((r) => { window.requestAnimationFrame(r); }); } });
     await aba.waitForSelector('#jornal-icone:visible', { timeout: 5000 });
