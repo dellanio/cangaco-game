@@ -19,6 +19,8 @@
   --terracota-de-botao: url('/sertao-novo/gibao/botao-terracota.webp') 44 48 44 48 fill / 13px 14px;
   --escuro-de-botao: url('/sertao-novo/gibao/botao-escuro.webp') 44 48 44 48 fill / 13px 14px;
   --ferrugem-de-botao: url('/sertao-novo/gibao/botao-ferrugem.webp') 44 48 44 48 fill / 13px 14px;
+  /* arrastar por cima da HUD nao pinta o texto dela de azul */
+  user-select: none; -webkit-user-select: none;
   grid-template-columns: 0 1fr; cursor: url('/sertao-novo/gibao/cursor-1x.png') 3 3, auto;
 }
 #gibao[data-menu] { cursor: url('/sertao-novo/gibao/cursor-1x.png') 3 3, auto; }
@@ -31,10 +33,11 @@
 #gibao button:hover:not(:disabled, [aria-disabled="true"]) { filter: brightness(1.09); background: none; }
 #gibao button:active:not(:disabled, [aria-disabled="true"]) { filter: brightness(0.88); transform: translateY(1px); }
 #gibao :is(#painel-predio, #painel-grupo, #distribuicao, #opcoes, #menu-inicial, #gavetas, body) button:is(:disabled, [aria-disabled="true"]) { border-image: var(--escuro-de-botao); background: none; color: #c4a882; opacity: 1; box-shadow: none; }
-#gibao :is(#painel-grupo, #falas, #menu-inicial, #dica, #fim-de-partida) :is([data-acao="investida"], [data-acao="novo"], [data-acao="campanha"], [data-acao="continuar"], [data-acao="comecar"], [data-acao="proxima"], [data-acao="tentar-de-novo"], [data-acao="entendi"]):not(:disabled, [aria-disabled="true"], [hidden]) { border-image: var(--terracota-de-botao); color: #fff0d2; text-shadow: 0 1px 2px #4a1c08; }
-#gibao :is(#painel-predio button.demolir, #opcoes button[data-acao="desistir"], #opcoes button[data-acao="reiniciar"], #opcoes .arquivo .botoes button[data-acao="reiniciar"]) { border-image: var(--ferrugem-de-botao); background: none; color: #ffe9d6; text-shadow: 0 1px 2px #300; }
-#gibao :is(select, input[type="text"], input:not([type]), textarea) { border: 0 solid; border-image: var(--escuro-de-botao); background: none; color: var(--creme); font: 700 14px/1.2 var(--fonte-corpo); padding: 8px 14px; }
-#gibao select { appearance: none; min-height: 40px; padding: 8px 40px 8px 16px; border-image: url('/sertao-novo/gibao/lista.webp') 32 88 32 44 fill / 16px 44px 16px 22px; cursor: inherit; }
+#gibao :is(#painel-grupo, #falas, #menu-inicial, #dica, #fim-de-partida) :is([data-acao="investida"], [data-acao="pronto"], [data-acao="novo"], [data-acao="campanha"], [data-acao="continuar"], [data-acao="comecar"], [data-acao="proxima"], [data-acao="tentar-de-novo"], [data-acao="entendi"]):not(:disabled, [aria-disabled="true"], [hidden]) { border-image: var(--terracota-de-botao); color: #fff0d2; text-shadow: 0 1px 2px #4a1c08; }
+#gibao :is(#painel-predio button.demolir, #opcoes button[data-acao="desistir"], #opcoes button[data-acao="reiniciar"], #opcoes .arquivo .botoes button[data-acao="reiniciar"], #menu-inicial button[data-acao="sair-da-sala"]) { border-image: var(--ferrugem-de-botao); background: none; color: #ffe9d6; text-shadow: 0 1px 2px #300; }
+#gibao :is(input[type="text"], input:not([type]), textarea, code) { user-select: text; -webkit-user-select: text; }
+#gibao :is(input[type="text"], input:not([type]), textarea) { border: 0 solid; border-image: var(--escuro-de-botao); background: none; color: var(--creme); font: 700 14px/1.2 var(--fonte-corpo); padding: 8px 14px; }
+#gibao select { appearance: none; box-sizing: border-box; min-height: 42px; padding: 8px 44px 8px 18px; border: 0 solid; background: none; color: var(--creme); font: 700 14px/1.2 var(--fonte-corpo); border-image: url('/sertao-novo/gibao/lista.webp') 32 88 32 44 fill / 16px 44px 16px 22px; cursor: inherit; }
 #gibao select option { background: #3a2012; color: var(--creme); }
 #gibao input[type="checkbox"] { appearance: none; width: 28px; height: 28px; margin: 0; flex: none; background: url('/sertao-novo/gibao/marcar.webp') center / contain no-repeat; cursor: inherit; }
 #gibao input[type="checkbox"]:checked { background-image: url('/sertao-novo/gibao/marcado.webp'); }
@@ -54,6 +57,7 @@
 
 /* a placa do nome e, embaixo dela, o objetivo da fase */
 #gibao #logo { left: 12px; top: 10px; width: 300px; height: 82px; padding: 0 0 2px 32px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; background: none; border: 0 solid; border-image: url('/sertao-novo/gibao/titulo.webp') 52 120 52 120 fill / 26px 60px; }
+#gibao #logo .placeholder { display: none; }
 #gibao #logo .nome { font: 700 28px/1 var(--fonte-display); color: var(--ambar); text-transform: uppercase; letter-spacing: 0.03em; text-shadow: 0 1px 0 #7a4a18, 0 2px 3px #000; }
 #gibao #logo .lema { margin-top: 3px; font: 700 12px/1 var(--fonte-corpo); color: var(--creme); text-transform: uppercase; letter-spacing: 0.08em; }
 #gibao #objetivos-da-fase { position: fixed; left: 17px; top: 88px; width: 290px; margin: 0; padding: 18px 20px 16px; z-index: 7; background: none; box-shadow: none; border: 0 solid; border-image: var(--folha); color: var(--tinta); font: 15px/1.25 var(--fonte-corpo); }
@@ -207,7 +211,7 @@
 #gibao :is(#distribuicao, #estatisticas, #opcoes, #player-da-trilha) :is(h2, h3) { margin: 0 0 5px; font: 700 18px/1.15 var(--fonte-display); color: #7a3413; border-color: #a5834f; } #gibao :is(#distribuicao, #estatisticas) h2 { font-size: 22px; }
 #gibao :is(#estatisticas .lista-estatistica, #distribuicao .mercadoria-disputada) ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 4px 10px; }
 #gibao :is(#estatisticas .lista-estatistica, #distribuicao .mercadoria-disputada) li { padding: 5px 9px; font: 14px/1.2 var(--fonte-corpo); color: var(--tinta); background: #d9c39a80; border-left-color: #7a4a25; }
-#gibao #estatisticas .lista-estatistica li.ocioso { background: #e2a67a80; } #gibao #estatisticas .lista-estatistica .detalhe { font-size: 12px; } #gibao #estatisticas .lista-estatistica .numero, #gibao #distribuicao .valor { font: 700 15px/1.2 var(--fonte-corpo); }
+#gibao #estatisticas .lista-estatistica li.ocioso { background: #e2a67a80; } #gibao #estatisticas .lista-estatistica .detalhe { font-size: 12px; font-weight: 700; color: #7c2010; } #gibao #estatisticas .lista-estatistica .numero, #gibao #distribuicao .valor { font: 700 15px/1.2 var(--fonte-corpo); }
 #gibao #estatisticas #hud { grid-template-columns: repeat(5, 1fr); } #gibao #estatisticas #hud .campo { background: #d9c39a80; border: 0; box-shadow: none; } #gibao #hud .campo[data-recurso="populacao"] { grid-column: auto; } #gibao #estatisticas #hud .rotulo { font: 700 12px/1.1 var(--fonte-corpo); } #gibao #estatisticas #hud .valor { font: 700 22px/1 var(--fonte-corpo); }
 #gibao #distribuicao .ajuda-distribuicao { font-size: 13px; color: var(--tinta-fraca); } #gibao #distribuicao button { min-height: 28px; width: 30px; padding: 0; font-size: 16px; border-image: url('/sertao-novo/gibao/quadro-pergaminho.webp') 40 fill / 8px; }
 #gibao #player-da-trilha { padding: 0; border: 0; background: none; } #gibao #player-da-trilha .faixa { font-size: 14px; color: var(--tinta); } #gibao #player-da-trilha .campo { grid-template-columns: 80px 1fr; font-size: 14px; } #gibao #player-da-trilha .campo.mudo { grid-template-columns: auto 1fr; } #gibao #player-da-trilha .botoes button { min-width: 48px; height: 40px; }
@@ -243,6 +247,8 @@
 #gibao #menu-inicial.saguao .caixa { width: 560px; }
 #gibao #menu-inicial .logo-do-menu { height: clamp(150px, 32vh, 268px); background: url('/sertao-novo/gibao/placa.webp') center / contain no-repeat; }
 #gibao #menu-inicial .lema { display: none; }
+#gibao #menu-inicial.saguao .logo-do-menu { height: 128px; }
+#gibao #menu-inicial .saguao-vaga select { min-width: 130px; }
 #gibao #menu-inicial button { min-height: 54px; padding: 8px 20px; font: 700 20px/1.1 var(--fonte-display); border-image-width: 19px 21px; text-transform: uppercase; letter-spacing: 0.02em; }
 #gibao #menu-inicial [data-tela="campanha"] { gap: 2px; }
 #gibao #menu-inicial [data-tela="campanha"] button { min-height: 42px; padding: 7px 12px; font-size: 16px; text-transform: none; border-image-width: 15px 16px; }
@@ -260,7 +266,7 @@
   #gibao #logo { width: 228px; height: 66px; padding: 0 0 2px 25px; border-image-width: 20px 46px; } #gibao #logo .nome { font-size: 21px; } #gibao #logo .lema { font-size: 11px; letter-spacing: 0.03em; }
   #gibao #objetivos-da-fase { top: 72px; left: 15px; width: 222px; padding: 15px 16px 13px; } #gibao #objetivos-da-fase li { font-size: 14px; padding-left: 20px; }
   #gibao #barra-rapida { height: 58px; padding: 7px 62px 10px; border-image-width: 15px 70px 17px 70px; } #gibao #barra-rapida .item { grid-template-columns: 26px auto; column-gap: 5px; padding: 0 8px; } #gibao #barra-rapida .item img { width: 26px; height: 26px; } #gibao #barra-rapida .valor { font-size: 17px; }
-  #gibao #faixa-alertas { width: 222px; } #gibao #alertas .alerta { height: 34px; font-size: 13px; }
+  #gibao #faixa-alertas { width: 256px; } #gibao #alertas .alerta { height: 34px; font-size: 13px; }
   #gibao #minimapa { left: 6px; bottom: 6px; width: 212px; height: 212px; padding: 23px; } #gibao #minimapa canvas.mapa { width: 166px; height: 166px; }
   #gibao #tempo { left: 8px; bottom: 222px; padding: 7px 8px; } #gibao #tempo button { width: 34px; height: 32px; min-height: 32px; font-size: 13px; border-image-width: 9px; }
   #gibao #relogio-do-sol { left: 160px; bottom: 162px; } #gibao #relogio-do-sol .mostrador { width: 72px; height: 72px; background-size: contain, 50px; } #gibao #relogio-do-sol .ponteiro { inset: 11px; } #gibao #relogio-do-sol .legenda { left: 4px; bottom: 76px; font-size: 12px; padding: 6px 11px; }
@@ -270,7 +276,7 @@
   #gibao #corpo-aba { bottom: 6px; padding: 14px 17px; border-image-width: 32px; min-width: 380px; }
   #gibao #menu-build { gap: 0 10px; } #gibao #menu-build .subaba { min-width: 140px; height: 42px; padding: 3px 26px 5px; font-size: 13px; border-image-width: 14px 30px 12px 30px; margin-right: -11px; } #gibao #menu-build .subaba::before { width: 20px; height: 20px; }
   #gibao #menu-build .grade[data-grupo] { gap: 4px; } #gibao #menu-build .grade[data-grupo] .icone { flex-basis: 108px; width: 108px; height: 136px; padding: 11px 6px 10px; border-image-width: 18px; } #gibao #menu-build .grade[data-grupo] .retrato { height: 62px; } #gibao #menu-build .grade[data-grupo] .icone .nome { max-width: 88px; font-size: 11px; letter-spacing: -0.05em; } #gibao #menu-build .preco { font-size: 13px; } #gibao #menu-build .preco img { width: 19px; height: 19px; }
-  #gibao #menu-build .grade.ferramentas { grid-template-columns: repeat(2, 68px); gap: 2px; } #gibao #menu-build .ferramentas .icone { width: 68px; height: 46px; padding: 3px 2px 9px; } #gibao #menu-build .ferramentas .icone .nome { font-size: 11px; } #gibao #menu-build .glifo { zoom: 0.74; }
+  #gibao #menu-build .grade.ferramentas { grid-template-columns: repeat(2, 68px); gap: 2px; } #gibao #menu-build .ferramentas .icone { width: 68px; height: 46px; padding: 3px 2px 9px; } #gibao #menu-build .ferramentas .icone .nome { font-size: 11px; } #gibao #menu-build .glifo { zoom: 0.52; }
   #gibao #painel-predio { gap: 0 12px; } #gibao #painel-predio .bloco { padding-left: 12px; } #gibao #painel-predio .bloco:first-child { width: 270px; } #gibao #painel-predio h2 { font-size: 19px; }
   #gibao #painel-predio .grade-de-botoes { grid-template-columns: repeat(3, 122px); gap: 2px; } #gibao #painel-predio .grade-de-botoes button { min-height: 44px; padding: 5px 11px; font-size: 12px; } #gibao #painel-predio .tipos { grid-template-columns: repeat(4, 96px); gap: 2px; } #gibao #painel-predio .tipos button { padding: 4px 6px; font-size: 12px; } #gibao #painel-predio .slot { width: 200px; }
   #gibao #painel-predio .grade-de-aceite, #gibao #painel-predio .grade-de-aceite:has(.com-icone) { grid-template-columns: repeat(5, 122px); gap: 1px; }

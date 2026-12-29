@@ -64,7 +64,7 @@ def materiais():
     return {
         'couro': material('couro', COURO, 0.55, grao=couro), 'claro': material('claro', COURO_CLARO, 0.5, grao=couro),
         'escuro': material('escuro', COURO_ESCURO, 0.6, grao=couro), 'terracota': material('terracota', TERRACOTA, 0.42, grao=couro, mancha=0.22),
-        'aceso': material('aceso', '#b5521a', 0.4, grao=couro, brilho=0.05), 'ferrugem': material('ferrugem', FERRUGEM, 0.45, grao=couro, mancha=0.22),
+        'aceso': material('aceso', '#8c3b10', 0.45, grao=couro), 'ferrugem': material('ferrugem', FERRUGEM, 0.45, grao=couro, mancha=0.22),
         'madeira': material('madeira', MADEIRA, 0.5, grao=(('ruido', 7, 0.5),), mancha=0.3, escala_mancha=5, estica=(0.12, 1, 1)),
         'madeira_v': material('madeira_v', MADEIRA, 0.5, grao=(('ruido', 7, 0.5),), mancha=0.3, escala_mancha=5, estica=(1, 0.12, 1)),
         'latao': material('latao', LATAO, 0.34, 0.92, grao=(('ruido', 16, 0.12),), mancha=0.22, escala_mancha=4),
@@ -72,7 +72,7 @@ def materiais():
         'ferro': material('ferro', FERRO, 0.5, 0.8, grao=(('ruido', 12, 0.35),), mancha=0.35, escala_mancha=4),
         'papel': material('papel', PAPEL, 0.95, grao=(('ruido', 5, 0.12), ('ruido', 40, 0.06)), mancha=0.07, escala_mancha=2.2),
         'linha': material('linha', LINHA, 0.8, mancha=0.1), 'fundo': material('fundo', '#1a0f09', 0.9),
-        'fio': material('fio', '#f08a2c', 0.4, brilho=1.15), 'tinta': material('tinta', '#9a7a4c', 1.0),
+        'fio': material('fio', '#f08a2c', 0.4, brilho=1.3), 'tinta': material('tinta', '#9a7a4c', 1.0),
         'verde': material('verde', '#6f8f35', 0.45, grao=(('poro', 40, 0.15),), brilho=0.12), 'ambar': material('ambar', '#dd9a2c', 0.45, grao=(('poro', 40, 0.15),), brilho=0.12),
         'vermelho': material('vermelho', '#b83a26', 0.45, grao=(('poro', 40, 0.15),), brilho=0.12),
     }

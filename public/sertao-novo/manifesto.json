@@ -899,8 +899,8 @@
    "ferramenta": "Blender 5.2",
    "script": "tools/sertao/blender/gerar_hud.py",
    "licenca": "propria do projeto",
-   "bytes": 6478,
-   "sha256": "427618984d8b1a7c9f6fee50dcd7b8bc5d4561a6e05c0a01c2594339fa5f29e0"
+   "bytes": 6570,
+   "sha256": "fde45b5497e9bff236724059041c2e811ced969bd5cefebc659fd999f200eade"
   },
   {
    "id": "gibao/aba",
@@ -1042,8 +1042,8 @@
    "ferramenta": "Blender 5.2",
    "script": "tools/sertao/blender/gerar_hud.py",
    "licenca": "propria do projeto",
-   "bytes": 11952,
-   "sha256": "539998cc5ccd0290bfde3f9f1e9365d517f465397d047c2a4b04e3dd7b47e2fc"
+   "bytes": 12188,
+   "sha256": "8a46c7a2fbec62fea0cec4f08f00b7f1ea5ef93ff8c6d75a94e7ed1cce3c9ca9"
   },
   {
    "id": "gibao/cartao",
@@ -1354,8 +1354,8 @@
    "ferramenta": "Blender 5.2",
    "script": "tools/sertao/blender/gerar_hud.py",
    "licenca": "propria do projeto",
-   "bytes": 6166,
-   "sha256": "56f77d1d73ac0f3fe8c9171141b86e74970a4583b396c80af6218f0b9effc8fa"
+   "bytes": 6310,
+   "sha256": "e75acc0461766a1db751076f0d776e7d5d939f573df9212e08c1d7fd7a7824e4"
   },
   {
    "id": "gibao/recursos",
