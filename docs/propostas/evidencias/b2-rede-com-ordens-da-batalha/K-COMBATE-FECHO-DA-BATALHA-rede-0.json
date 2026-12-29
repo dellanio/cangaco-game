@@ -11,18 +11,21 @@
   },
   "hashes": 37,
   "eventos": {
-    "projectile-fired": 430,
-    "unit-struck": 1245,
-    "unit-killed": 42
+    "projectile-fired": 467,
+    "unit-struck": 1262,
+    "unit-killed": 41,
+    "command-rejected": 1
   },
-  "recusas": {},
+  "recusas": {
+    "AttackUnit unidade-inexistente": 1
+  },
   "vistos": {
-    "comAgressor": 2136,
-    "arrumando": 1285,
-    "alvoDoMesmoBando": 1583,
+    "comAgressor": 2326,
+    "arrumando": 593,
+    "alvoDoMesmoBando": 1717,
     "investindo": 57,
     "ataqueDaIA": 0,
     "golpesDaIA": 0
   },
-  "ultimoHash": "bc96203a783f9c13"
+  "ultimoHash": "a71a366593d1fb30"
 }
