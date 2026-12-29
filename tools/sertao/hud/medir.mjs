@@ -16,5 +16,23 @@ console.log(L,'vila',JSON.stringify(await mede(a),null,0));
 await a.click('#abas [data-aba="estatisticas"]');await a.waitForTimeout(200);console.log(L,'estat',JSON.stringify(await mede(a)));await a.close();
 a=await abre('?recorte&pausado',0.06);await a.evaluate(()=>{const s=window.__sertao.estado();const u=s.unidades.ordem.map(i=>s.unidades.porId[i]).filter(v=>v.lado===0&&['militia','bowman','knight'].includes(v.tipo));window.__sertao.palco.definirZoom(44);window.__sertao.palco.centrarEm({gx:u.reduce((x,v)=>x+v.gx,0)/u.length,gy:u.reduce((x,v)=>x+v.gy,0)/u.length})});await a.waitForTimeout(400);await a.mouse.move(L*.27,A*.24);await a.mouse.down();await a.mouse.move(L*.75,A*.72,{steps:5});await a.mouse.up();await a.waitForTimeout(400);console.log(L,'tropa',JSON.stringify(await mede(a)));await a.close();
 a=await abre('?campanha=fase-01-pianco&pausado',0.06);console.log(L,'fase',JSON.stringify(await mede(a)));await a.close();
-if(L===1920){a=await abre('',0.35);await a.evaluate(t=>{const {estado}=JSON.parse(t);delete estado.descoberto;window.__sertao.substituir(estado);if(window.__sertao.laco.pausado)window.__sertao.laco.retomar()},readFileSync('docs/propostas/evidencias/cadeias/vila.json','utf8'));await a.waitForTimeout(800);for(let i=0;i<6;i++){await a.screenshot({path:S+'mov'+i+'.jpg',type:'jpeg',quality:80});await a.waitForTimeout(100)}}
+if (L === 1920) {
+  // Sem parâmetros a página abre o menu. Só retomar depois de carregar a vila das medidas.
+  a = await abre('?pausado', 0.35);
+  await a.evaluate((t) => {
+    const { estado } = JSON.parse(t);
+    delete estado.descoberto;
+    window.__sertao.substituir(estado);
+    if (window.__sertao.laco.pausado) window.__sertao.laco.retomar();
+  }, readFileSync('docs/propostas/evidencias/cadeias/vila.json', 'utf8'));
+  await a.waitForTimeout(800);
+  const passos = [];
+  for (let i = 0; i < 6; i++) {
+    passos.push(await a.evaluate(() => window.__sertao.estado().tick));
+    await a.screenshot({ path: S + 'mov' + i + '.jpg', type: 'jpeg', quality: 80 });
+    await a.waitForTimeout(100);
+  }
+  console.log(L, 'movimento', passos);
+  if (!(passos.at(-1) > passos[0])) throw new Error('A partida não avançou nos seis quadros');
+}
 await N.close();

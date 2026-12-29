@@ -4163,3 +4163,10 @@ Faça um inventário em português do Brasil do Piancó 3D em dellanio/cangaco-g
 **Hipótese.** A recuperação deve remover os erros de madeira da página anterior. Só os três mapas de tábuas apareciam no log antigo. Os outros três eram pedidos pelo código do lenhador.
 
 **Falta.** Revalidar b8-paginas após congelamento, inclusive a aparência de / e /three.html. Planejar espaço para as provas longas fora do volume restrito. O Node local depende da disponibilidade do volume temporário.
+
+### 2026-12-29 — T03, seis quadros da vila em movimento
+**Verificado.** Aceite 9153f27a após verify:rapido com saída 0. O roteiro medir.mjs abre a partida pausada antes de carregar a vila e retomar o relógio. Mantidos o menu normal, as quatro medições, os 90 s de espera máxima, os intervalos e os limites. Build, ESLint e medir.mjs 1920 1080 com saída 0. Conferidos os seis JPEGs distintos de 1920 × 1080 em docs/propostas/evidencias/hud-gibao/movimento-t03, nos passos 29017, 29094, 29140, 29199, 29250 e 29299. A densidade de 0,35 do mundo segue a do roteiro, sem medição de placa.
+
+**Hipótese.** Algumas interseções de caixas são de peças encaixadas, como o relógio no mapa. A medição por retângulos não prova que um texto ficou coberto.
+
+**Falta.** Verificar com o painel estabilizado as margens de 2 px em Estatísticas e Tropa. Coberturas de Vila, Estatísticas, Tropa e fase de 28,8%, 42%, 25,1% e 29,4%. Nenhum texto medido abaixo de 14 px. A barra toca o topo. O roteiro detectou cruzamentos de tempo e legenda, mapa e relógio, mesa e subabas, placa e objetivos. Aguardar congelamento para provas longas.
