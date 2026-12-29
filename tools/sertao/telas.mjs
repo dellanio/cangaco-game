@@ -331,6 +331,33 @@ for (const [largura, altura] of JANELAS) {
       return { texto: linha?.textContent, cobertas: outros.filter((e) => cobre(r(linha), r(e))).length, dentro: r(linha).top >= r(barra).top && r(linha).bottom <= r(barra).bottom, cores: ['verde', 'ambar', 'vermelho'].map(cor), amostras: [...linha.querySelectorAll('i')].map((i) => window.getComputedStyle(i).borderImageSource) };
     });
     afirmar(vida.texto === 'Vida' && vida.cobertas === 0 && vida.dentro && new Set(vida.cores).size === 3 && JSON.stringify(vida.cores) === JSON.stringify(vida.amostras), `${largura}: a barra da tropa diz o que e a vida, em tres cores, sem cobrir nada ${JSON.stringify(vida)}`);
+    // K-TELA-TROPA-DE-MUITAS-CLASSES: a mesma fileira, com cada soldado de uma classe, escolhida com a caixa do mouse
+    const TIPOS = ['militia', 'axe_fighter', 'sword_fighter', 'bowman', 'crossbowman', 'lance_carrier', 'pikeman', 'scout', 'knight', 'rebel', 'rogue', 'vagabond', 'barbarian', 'warrior'];
+    for (const quantas of [6, 8, 13]) {
+      const mista = await jogo.abrir('?recorte&pausado');
+      const cantos = await mista.evaluate(({ tipos, n }) => {
+        const { palco, estado, substituir, laco } = window.__sertao; const s = estado(); let i = 0;
+        const porId = Object.fromEntries(Object.entries(s.unidades.porId).map(([id, u]) => [id, u.lado === 0 && tipos.includes(u.tipo) ? { ...u, tipo: tipos[i++ % n] } : u]));
+        substituir({ ...s, unidades: { ...s.unidades, porId } }); laco.avancar(1);
+        palco.definirZoom(48); palco.centrarEm({ gx: 38, gy: 40 });
+        return [palco.telaDaCelula({ gx: 32, gy: 37 }), palco.telaDaCelula({ gx: 42, gy: 40 })];
+      }, { tipos: TIPOS, n: quantas });
+      await mista.mouse.move(cantos[0].x, cantos[0].y); await mista.mouse.down(); await mista.mouse.move(cantos[1].x, cantos[1].y, { steps: 10 }); await mista.mouse.up();
+      await mista.waitForSelector('#painel-grupo:visible', { timeout: 4000 }).catch(() => {});
+      const mesa = await mista.evaluate(async () => {
+        for (let i = 0; i < 3; i += 1) await new Promise((r) => { window.requestAnimationFrame(r); });
+        const r = (e) => e.getBoundingClientRect(); const texto = (e) => { const f = document.createRange(); f.selectNodeContents(e); return f.getBoundingClientRect(); };
+        const cruza = (a, b) => a.left < b.right - 0.5 && b.left < a.right - 0.5 && a.top < b.bottom - 0.5 && b.top < a.bottom - 0.5;
+        const dentro = (a, b) => a.left >= b.left - 0.5 && a.right <= b.right + 0.5 && a.top >= b.top - 0.5 && a.bottom <= b.bottom + 0.5;
+        const pecas = [...document.querySelectorAll('#corpo-aba, #painel-grupo > *, .tropa-por-tipo > *')].filter((e) => e.checkVisibility()); const vizinhos = ['#abas', '#minimapa'].map((q) => r(document.querySelector(q)));
+        const cartoes = [...document.querySelectorAll('.tropa-por-tipo li')];
+        return { classes: cartoes.length, porCima: pecas.filter((e) => vizinhos.some((v) => cruza(r(e), v))).length, fora: pecas.filter((e) => !dentro(r(e), r(document.querySelector('#corpo-aba')))).length,
+          apertados: cartoes.filter((c) => { const nome = texto(c.querySelector('.nome')); return !dentro(nome, r(c)) || cruza(nome, r(c.querySelector('.medida'))) || cruza(nome, r(c.querySelector('b'))) || r(c.querySelector('img')).height < 20; }).map((c) => c.querySelector('.nome').textContent) };
+      });
+      afirmar(mesa.classes === quantas && mesa.porCima === 0 && mesa.fora === 0 && mesa.apertados.length === 0, `${largura}: com ${quantas} classes a mesa da tropa cabe no lugar dela ${JSON.stringify(mesa)}`);
+      await tela(mista, `tropa-${quantas}-classes`);
+      await mista.close();
+    }
     const comDica = await jogo.abrir('?recorte&pausado');
     const caixa = () => comDica.evaluate(async () => {
       for (let i = 0; i < 2; i += 1) await new Promise((r) => { window.requestAnimationFrame(r); });

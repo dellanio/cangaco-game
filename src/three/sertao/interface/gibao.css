@@ -162,7 +162,7 @@
 #gibao #painel-predio h3 { font: 700 14px/1.2 var(--fonte-display); color: var(--ambar); letter-spacing: 0; }
 #gibao #painel-predio .linha { font: 14px/1.25 var(--fonte-corpo); } #gibao #painel-predio :is(.linha .rotulo, .gaveta .rotulo, .gaveta .vazia, .slot .progresso) { color: #d8bd93; }
 #gibao #painel-predio .linha[data-ocupante="vago"] .valor, #gibao #painel-predio :is(.fila-cheia, .slot .motivo, .detalhe) { color: #ffb48a; }
-#gibao #painel-predio .gaveta { gap: 4px; font: 13px/1.2 var(--fonte-corpo); }
+#gibao #painel-predio .gaveta { align-items: center; gap: 4px; font: 13px/1.2 var(--fonte-corpo); }
 #gibao #painel-predio .gaveta .item { padding: 3px 7px; border: 1px solid #1b0e07; border-radius: 4px; background: #1b0e0799; color: var(--creme); } #gibao #painel-predio .icone-da-mercadoria { width: 24px; height: 24px; }
 #gibao #painel-predio .gaveta.material .item[data-cheio="true"] { background: #55682f; color: #fff; }
 #gibao #painel-predio .grade-de-botoes { grid-template-columns: repeat(3, 148px); gap: 3px; }
@@ -195,6 +195,15 @@
 #gibao .medida { position: relative; width: 100%; height: 15px; margin-top: 4px; border: 0 solid; border-image: url('/sertao-novo/gibao/barra-couro.webp') 20 44 20 44 fill / 5px 11px; }
 #gibao .medida i { position: absolute; left: 7px; top: 4px; bottom: 4px; width: calc((100% - 14px) * var(--cheio, 1)); border: 0 solid; }
 #gibao .medida .verde { border-image: url('/sertao-novo/gibao/cheio-verde.webp') 12 fill / 3px; } #gibao .medida .ambar { border-image: url('/sertao-novo/gibao/cheio-ambar.webp') 12 fill / 3px; } #gibao .medida .vermelho { border-image: url('/sertao-novo/gibao/cheio-vermelho.webp') 12 fill / 3px; }
+/* muitas classes na mao: o cartao deita (retrato a esquerda, nome e vida a direita) e a lista quebra em fileiras. --colunas, --cartao e --alto
+   mudam com quantas sao; a mesa nunca passa do vao entre o minimapa e o menu */
+#gibao #painel-grupo .tropa-por-tipo:has(> li:nth-child(7)) { --colunas: 4; --cartao: 194px; --alto: 73px; --letra: 13px; --rosto: 50px; }
+#gibao #painel-grupo .tropa-por-tipo:has(> li:nth-child(9)) { --colunas: 5; --cartao: 156px; --alto: 48px; --letra: 12px; --rosto: 40px; }
+#gibao #painel-grupo .tropa-por-tipo:has(> li:nth-child(7)) { display: grid; grid-template-columns: repeat(var(--colunas), var(--cartao)); grid-auto-rows: var(--alto); align-content: center; gap: 4px 6px; }
+#gibao #painel-grupo .tropa-por-tipo:has(> li:nth-child(7)) li { width: auto; height: auto; padding: 5px 9px; grid-template: 1fr auto / var(--rosto) minmax(0, 1fr); gap: 0 5px; align-items: center; justify-items: start; text-align: left; border-image: url('/sertao-novo/gibao/quadro-pergaminho.webp') 40 fill / 11px; }
+#gibao #painel-grupo .tropa-por-tipo:has(> li:nth-child(7)) img { grid-area: 1 / 1 / 3 / 2; width: 100%; height: 100%; }
+#gibao #painel-grupo .tropa-por-tipo:has(> li:nth-child(7)) b { right: auto; top: auto; left: 3px; bottom: 2px; width: 25px; height: 25px; font-size: 12px; }
+#gibao #painel-grupo .tropa-por-tipo:has(> li:nth-child(7)) .nome { grid-area: 1 / 2; font-size: var(--letra); } #gibao #painel-grupo .tropa-por-tipo:has(> li:nth-child(7)) .medida { grid-area: 2 / 2; height: 11px; margin: 0; border-image-width: 4px 9px; } #gibao #painel-grupo .tropa-por-tipo:has(> li:nth-child(7)) .medida i { top: 3px; bottom: 3px; }
 /* o que e a barra da vida e o que e o chao riscado: embaixo do nome da tropa */
 #gibao #painel-grupo :is(.legenda-da-vida, .legenda-do-alcance) { display: flex; align-items: center; gap: 4px; white-space: nowrap; font: 13px/1.1 var(--fonte-corpo); }
 #gibao #painel-grupo .legenda-da-vida { grid-area: 5 / 1; } #gibao #painel-grupo .legenda-do-alcance { grid-area: 6 / 1; gap: 8px; } #gibao #painel-grupo .legenda-do-alcance[hidden] { display: none; }
@@ -292,6 +301,11 @@
   #gibao #painel-predio .grade-de-botoes { grid-template-columns: repeat(3, 122px); gap: 2px; } #gibao #painel-predio .grade-de-botoes button { min-height: 44px; padding: 5px 11px; font-size: 12px; } #gibao #painel-predio .tipos { grid-template-columns: repeat(4, 96px); gap: 2px; } #gibao #painel-predio .tipos button { padding: 4px 6px; font-size: 12px; } #gibao #painel-predio .slot { width: 200px; }
   #gibao #painel-predio .grade-de-aceite, #gibao #painel-predio .grade-de-aceite:has(.com-icone) { grid-template-columns: repeat(5, 122px); gap: 1px; }
   #gibao #painel-grupo { grid-template-columns: auto auto repeat(3, 100px); gap: 4px; } #gibao #painel-grupo .tropa-por-tipo { gap: 3px; } #gibao #painel-grupo .tropa-por-tipo li { width: 92px; height: 126px; padding: 10px 8px; border-image-width: 17px; } #gibao #painel-grupo .tropa-por-tipo img { height: 64px; } #gibao #painel-grupo .tropa-por-tipo .nome { font-size: 12px; } #gibao #painel-grupo button { min-height: 36px; font-size: 14px; padding: 5px 8px; }
+  #gibao #painel-grupo .tropa-por-tipo:has(> li:nth-child(6)) { --colunas: 4; --cartao: 130px; --alto: 60px; --letra: 12px; --rosto: 38px; display: grid; grid-template-columns: repeat(var(--colunas), var(--cartao)); grid-auto-rows: var(--alto); align-content: center; gap: 4px; margin: 0 6px 0 2px; }
+  #gibao #painel-grupo .tropa-por-tipo:has(> li:nth-child(9)) { --colunas: 5; --cartao: 103px; --alto: 40px; --letra: 11px; --rosto: 26px; gap: 3px; }
+  #gibao #painel-grupo .tropa-por-tipo:has(> li:nth-child(6)) li { width: auto; height: auto; padding: 4px 6px; grid-template: 1fr auto / var(--rosto) minmax(0, 1fr); gap: 0 4px; align-items: center; justify-items: start; text-align: left; border-image: url('/sertao-novo/gibao/quadro-pergaminho.webp') 40 fill / 8px; }
+  #gibao #painel-grupo .tropa-por-tipo:has(> li:nth-child(6)) img { grid-area: 1 / 1 / 3 / 2; width: 100%; height: 100%; } #gibao #painel-grupo .tropa-por-tipo:has(> li:nth-child(6)) b { right: auto; top: auto; left: 1px; bottom: 1px; width: 21px; height: 21px; font-size: 11px; }
+  #gibao #painel-grupo .tropa-por-tipo:has(> li:nth-child(6)) .nome { grid-area: 1 / 2; font-size: var(--letra); } #gibao #painel-grupo .tropa-por-tipo:has(> li:nth-child(6)) .medida { grid-area: 2 / 2; height: 9px; margin: 0; border-image-width: 3px 8px; } #gibao #painel-grupo .tropa-por-tipo:has(> li:nth-child(6)) .medida i { top: 2px; bottom: 2px; }
   #gibao :is(#distribuicao, #estatisticas, #opcoes) { max-height: calc(100vh - 200px); } #gibao:is([data-corpo="distribuicao"], [data-corpo="estatisticas"], [data-corpo="opcoes"]) #corpo-aba { padding: 42px 38px 40px; }
   #gibao #menu-inicial .logo-do-menu { height: clamp(120px, 27vh, 210px); } #gibao #menu-inicial .caixa { width: 380px; gap: 6px; } #gibao #menu-inicial button { min-height: 46px; font-size: 17px; } #gibao #menu-inicial:has([data-tela="campanha"]:not([hidden])) .logo-do-menu { height: 92px; } #gibao #menu-inicial [data-tela="campanha"] button { min-height: 36px; font-size: 14px; padding: 5px 10px; border-image-width: 12px 13px; } #gibao #menu-inicial h2 { margin: 0; font-size: 20px; }
   #gibao #falas .fala .retrato { width: 130px; height: 130px; } #gibao #falas .fala[data-quem="narrador"] .retrato { width: auto; }

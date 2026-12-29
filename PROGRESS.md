@@ -3910,3 +3910,8 @@ Verificado em 1366×768 e 1920×1080, por `telas.mjs --partes tropa` (ensaio em 
 - O canto preto ao lado de "Dica" não existe na HUD nova.
 - **Item 3 do aceite, cumprido de outro jeito:** a HUD de gibão não tem mais o botão "+N". Ela mostra um cartão por tipo de tropa, com a contagem em cada um, então nenhuma classe fica escondida.
 - Nenhum texto cortado nas telas do ensaio, e 0 erros no console.
+### K-TELA-TROPA-DE-MUITAS-CLASSES — a mesa da tropa cabe com qualquer mistura (29/12)
+**Fato, visto nas fotos da régua:** com oito classes na mão, a mesa da HUD de gibão passava do lugar dela. Em 1920 "Alimentar" cobria "Estatísticas"; em 1366 "Alimentar" saía da janela.
+**Conserto:** com 7 classes ou mais (6 em 1366) o cartão deita e a lista quebra em fileiras; com 9 ou mais ele encolhe. Com poucas fica como estava.
+**Prova:** `node tools/sertao/telas.mjs --partes tropa`, com a caixa do mouse e 6, 8 e 13 classes em 1366 e 1920. A mesma conferência deu código 1 na versão de antes (5 das 6 misturas reprovadas) e 0 agora.
+**Junto:** "Entra" e "Sai" do painel do prédio ficam na altura do meio da etiqueta da mercadoria.
