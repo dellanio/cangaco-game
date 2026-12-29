@@ -4008,3 +4008,9 @@ Verificado em 1366×768 e 1920×1080, por `telas.mjs --partes tropa` (ensaio em 
 **Duas correções no caminho:** o primeiro pano era largo e liso e escondia o gibão; e o peitoral furava o pano em dois militares.
 
 **Fora desta rodada:** os outros pontos do item 5 da avaliação (telhados da cidade, praça vazia, céu na poça, beira da névoa e textura do minimapa). Nenhum deles baixou nota de categoria para menos de 2.
+## 2026-12-29 — Sexta rodada visual: fotos, filmes e matriz refeitos (commit `00b4dc3d`)
+
+**Verificado:** golpe, filme de perto, régua nos dois perfis, movimento, mesa e sequência jogada saíram com código 0; as cinco matrizes de desempenho também, e todas cumprem a meta.
+
+- **Radeon com 300 em combate: mediana 45,1 quadros por segundo (pior 38,5), contra 66,3 da rodada anterior.** A meta é 30. O passo da simulação subiu junto (p95 de 11,3 para 23,5 ms), e o código dela não mudou entre as duas.
+- Repetida uma hora depois, fora do placar (`test-output/radeon-300-de-novo`), o passo voltou para perto de 11 ms. A primeira medida pegou a máquina ocupada; o que a ocupava não foi apurado. No placar fica a primeira, a pior das duas.

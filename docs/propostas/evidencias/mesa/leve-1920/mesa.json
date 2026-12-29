@@ -1,5 +1,5 @@
 {
-  "commit": "5cab76e8073042fa431b87c3670909b1524b5432",
+  "commit": "00b4dc3dbdc9fda29dfe004e4168801c15999c3d",
   "arvoreLimpa": true,
   "navegador": "153.0.8010.12",
   "perfil": "leve",
@@ -49,7 +49,7 @@
   },
   "recolher": {
     "quantas": 1,
-    "dura": 180,
+    "dura": 130,
     "respondeu": [
       true,
       "guerra",
@@ -57,7 +57,7 @@
     ]
   },
   "abrir": {
-    "quantas": 1,
+    "quantas": 2,
     "dura": 180,
     "respondeu": [
       false,
@@ -72,6 +72,32 @@
       false,
       "guerra",
       "estatisticas"
+    ]
+  },
+  "saida": {
+    "saindo": true,
+    "dura": 130,
+    "quemRecebe": "corpo-aba",
+    "opacidade": 0.850307
+  },
+  "contorno": {
+    "Carvão": 144,
+    "Ferro": 144,
+    "Armaduras": 144
+  },
+  "jornal": [
+    true,
+    true,
+    true,
+    true,
+    true
+  ],
+  "fim": {
+    "aVista": [],
+    "sombra": true,
+    "botoes": [
+      true,
+      true
     ]
   },
   "emenda": {
