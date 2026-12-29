@@ -18,7 +18,7 @@ const TRECHOS: Trechos = {
   virado = normalize(vec3(alturaDoChao(q - vec2(0.5, 0.0)) - alturaDoChao(q + vec2(0.5, 0.0)), 1.0, alturaDoChao(q - vec2(0.0, 0.5)) - alturaDoChao(q + vec2(0.0, 0.5))));
 `,
   fragmento: /* glsl */`
-uniform sampler2D uCodigos; uniform sampler2D uSolo;
+uniform sampler2D uCodigos; uniform sampler2D uSolo; uniform sampler2D uFormas; uniform sampler2D uBeiras;
 vec2 gDx; vec2 gDy;
 vec3 fotoDa(float camada, vec2 uv, float k) { return textureGrad(uCor, vec3(uv * k, camada), gDx * k, gDy * k).rgb; }
 vec3 relevoDa(float camada, vec2 uv, float k) { return textureGrad(uRelevo, vec3(uv * k, camada), gDx * k, gDy * k).rgb; }
@@ -36,6 +36,16 @@ float pisadas(vec2 w, float quanto) {
   }
   return m;
 }
+/** Chao em pecas tortas (laje, placa de barro, seixo): a distancia ate a junta, o sorteio da peca e o vetor ate o meio dela. */
+vec4 ladrilho(vec2 q, float solto) {
+  vec2 ic = floor(q); float d1 = 9.0; float d2 = 9.0; vec3 de = vec3(0.0);
+  for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) {
+    vec4 s = textureLod(uRuido, ((ic + vec2(i, j)) * 53.0 + 0.5) / 256.0, 0.0);
+    vec2 dd = vec2(i, j) + clamp((s.xy - 0.5) * solto + 0.5, 0.05, 0.95) - fract(q); float d = dot(dd, dd);
+    if (d < d1) { d2 = d1; d1 = d; de = vec3(s.b, dd); } else if (d < d2) d2 = d;
+  }
+  return vec4(sqrt(d2) - sqrt(d1), de);
+}
 /** Mistura pela altura do grao: a pedra aparece antes da areia, e nao vira sopa. */
 float entra(float peso, float alto) { return smoothstep(0.0, 1.0, clamp(peso * 2.2 - 0.6 + (alto - 0.5) * 0.9, 0.0, 1.0)); }
 `,
@@ -45,14 +55,18 @@ float entra(float peso, float alto) { return smoothstep(0.0, 1.0, clamp(peso * 2
   vec4 r1 = texture2D(uRuido, w * 0.031); vec4 r2 = texture2D(uRuido, w * 0.17); vec4 r3 = texture2D(uRuido, w * 0.0083);
   vec2 torto = w + (r2.xy - 0.5) * 1.1 + (r1.xy - 0.5) * 0.7 - 0.5;
   ivec2 c0 = ivec2(floor(torto)); vec2 f = smoothstep(0.12, 0.88, fract(torto));
-  float areia = 0.0; float pedra = 0.0; float serra = 0.0; float lodo = 0.0; float barro = 0.0;
+  float pedra = 0.0; float serra = 0.0; float lodo = 0.0;
   for (int i = 0; i < 4; i++) {
     ivec2 d = ivec2(i & 1, i >> 1);
     float p = (d.x == 1 ? f.x : 1.0 - f.x) * (d.y == 1 ? f.y : 1.0 - f.y);
     float c = codigoEm(c0 + d);
-    if (c == 1.0) barro += p; else if (c == 2.0) areia += p; else if (c == 3.0) lodo += p; else if (c >= 4.0) { pedra += p; if (c >= 5.0) serra += p; }
+    if (c == 3.0) lodo += p; else if (c >= 4.0) { pedra += p; if (c >= 5.0) serra += p; }
   }
   float pedraDaRegra = pedra;
+  // a areia e a terra boa vem com a beira ja torta (formas.ts): a distancia, em celulas, e nao o quadrado da regra
+  vec2 beiras = (0.5 - texture2D(uBeiras, w / uMapa).rg) * 3.0;
+  float areia = 1.0 - smoothstep(-0.34, 0.34, beiras.r + (r2.r - 0.5) * 0.5);
+  float barro = 1.0 - smoothstep(-0.60, 0.50, beiras.g);
   // a terra boa de plantar nao tem quina: entra em lingua, com capim no meio
   vec4 r5 = texture2D(uRuido, w * 0.43 + 0.37); vec4 r4 = texture2D(uRuido, w * 0.61);
   barro = smoothstep(0.30, 0.88, barro + ((r2.r - 0.5) * 0.9 + (r5.g - 0.5) * 0.7) * smoothstep(0.02, 0.35, barro) - 0.06);
@@ -88,13 +102,8 @@ float entra(float peso, float alto) { return smoothstep(0.0, 1.0, clamp(peso * 2
     // o lajedo e rente ao chao: laje escura de sol e chuva, aberta em fendas com terra e capim dentro. A serra, alta, fica clara
     float laje = 1.0 - smoothstep(0.25, 0.75, serra / max(0.001, pedraDaRegra));
     if (laje > 0.01) {
-      vec2 q = w * 0.72 + (r2.zw - 0.5) * 0.9 + (r4.xy - 0.5) * 0.35; vec2 ic = floor(q); float d1 = 9.0; float d2 = 9.0; float qual = 0.0;
-      for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) {
-        vec4 s = textureLod(uRuido, ((ic + vec2(i, j)) * 53.0 + 0.5) / 256.0, 0.0);
-        vec2 dd = vec2(i, j) + clamp((s.xy - 0.5) * 2.2 + 0.5, 0.05, 0.95) - fract(q); float d = dot(dd, dd);
-        if (d < d1) { d2 = d1; d1 = d; qual = s.b; } else if (d < d2) d2 = d;
-      }
-      float beiraDaLaje = sqrt(d2) - sqrt(d1);
+      vec4 pc = ladrilho(w * 0.72 + (r2.zw - 0.5) * 0.9 + (r4.xy - 0.5) * 0.35, 2.2);
+      float beiraDaLaje = pc.x; float qual = pc.y;
       float fenda = 1.0 - smoothstep(0.02, 0.10 + 0.10 * r2.g, beiraDaLaje);
       vec3 l = a * mix(0.74, 1.02, smoothstep(0.30, 0.70, qual)) * vec3(0.96, 0.98, 1.02);
       // o liquen pinta de claro o meio da laje, e a beira dela pega luz
@@ -130,6 +139,69 @@ float entra(float peso, float alto) { return smoothstep(0.0, 1.0, clamp(peso * 2
   if (vivo > 0.01) { vec3 a = fotoDa(3.0, w, 0.41) * vec3(0.86, 1.04, 0.70); cor = mix(cor, a, vivo * 0.80); }
 
   vec4 s = texture2D(uSolo, (w + (r2.xy - 0.5) * 0.16) / uMapa);
+  vec2 leira = vec2(0.0);
+  // o que o chao aberto tem para ver. Tudo rente: muda a cor e a normal, nunca a altura, e some debaixo de rua, roca, terreiro e obra
+  float limpo = 1.0 - smoothstep(0.10, 0.40, max(max(s.r, s.g), max(s.b, s.a)));
+  vec4 forma = (0.5 - texture2D(uFormas, w / uMapa)) * 3.0;
+  float treme = (r2.r - 0.5) * 0.60 + (r4.g - 0.5) * 0.36;
+  // barro gretado: o fundo de uma poca que secou, em placas claras de beira levantada
+  float seco = (1.0 - smoothstep(-0.34, 0.16, forma.g + treme)) * limpo;
+  if (seco > 0.01) {
+    vec4 p = ladrilho(w * 1.9 + (r4.xy - 0.5) * 0.5, 1.5);
+    float risco = 0.05 + 0.9 / uPx;
+    vec3 a = fotoDa(1.0, w, 0.30) * vec3(1.88, 1.80, 1.62) * mix(0.84, 1.14, p.y);
+    a *= 1.0 + 0.20 * (1.0 - smoothstep(risco, risco + 0.22, p.x)) * smoothstep(-0.1, 0.4, p.w) - 0.10 * smoothstep(0.0, 0.4, -p.w);
+    a = mix(a, vec3(0.062, 0.041, 0.027), (1.0 - smoothstep(risco * 0.5, risco + 0.05, p.x)) * 0.86);
+    float k = seco * mix(0.94, 0.72, afasta); cor = mix(cor, a, k); rel = mix(rel, vec3(0.5, 0.5, 0.92), k);
+  }
+  // leito seco: areia lavada no fundo, barranco baixo nos dois lados e o seixo que a enxurrada largou perto da beira
+  float noLeito = forma.b + treme * 0.85;
+  float barranco = (1.0 - smoothstep(0.05, 0.34, abs(noLeito - 0.06))) * limpo;
+  if (barranco > 0.01) {
+    float desce = texture2D(uFormas, (w + vec2(0.0, 0.17)) / uMapa).b - texture2D(uFormas, (w - vec2(0.0, 0.17)) / uMapa).b;
+    leira.y += desce * 5.0 * barranco;
+    cor *= 1.0 - barranco * (0.30 - 1.5 * clamp(desce, -0.16, 0.16));
+  }
+  float leito = (1.0 - smoothstep(-0.10, 0.08, noLeito)) * limpo;
+  if (leito > 0.01) {
+    vec3 a = fotoDa(2.0, w, 0.34) * vec3(1.06, 1.02, 0.96);
+    a *= 1.0 + 0.09 * sin(noLeito * 21.0 + r2.g * 7.0 + r1.r * 9.0) * (1.0 - deLonge());
+    cor = mix(cor, a, leito * mix(0.94, 0.66, afasta)); rel = mix(rel, relevoDa(2.0, w, 0.34), leito);
+    for (int i = 0; i < 2; i++) {
+      vec4 p = ladrilho(w * (i == 0 ? 2.3 : 4.4) + float(i) * 9.7, 1.5);
+      float raio = 0.22 + 0.20 * smoothstep(0.45, 0.80, p.y);
+      float fica = step(mix(0.66, 0.50, smoothstep(-0.60, -0.15, noLeito)), p.y) * (1.0 - smoothstep(-0.10, 0.0, noLeito));
+      float longe = length(p.zw * vec2(1.0, 1.25));
+      cor *= 1.0 - 0.45 * fica * limpo * (1.0 - smoothstep(raio, raio + 0.14, length((p.zw + vec2(0.0, 0.07)) * vec2(1.0, 1.25))));
+      vec3 pedrinha = mix(vec3(0.070, 0.064, 0.058), vec3(0.165, 0.146, 0.122), smoothstep(0.50, 0.72, p.y)) * (1.0 + 1.6 * clamp(p.w, -0.3, 0.3));
+      cor = mix(cor, pedrinha, fica * limpo * (1.0 - smoothstep(raio - 0.06, raio + 0.02, longe)));
+    }
+  }
+  // lajedo rente: a pedra que aflora no plano, arredondada, com fenda, liquen e capim na junta
+  float naLaje = forma.r + treme * 0.75;
+  float emVolta = (1.0 - smoothstep(0.0, 0.26, naLaje)) * limpo;
+  if (emVolta > 0.01) {
+    cor *= 1.0 - 0.34 * emVolta;
+    float chapa = (1.0 - smoothstep(-0.07, 0.03, naLaje)) * limpo;
+    vec4 p = ladrilho(w * 0.58 + (r2.zw - 0.5) * 0.7 + (r4.xy - 0.5) * 0.25 + 31.0, 2.0);
+    vec3 a = fotoDa(4.0, w, 0.29) * mix(0.98, 1.30, smoothstep(0.30, 0.70, p.y)) * vec3(1.05, 1.0, 0.94);
+    a = mix(a, a * vec3(1.24, 1.22, 1.08), smoothstep(0.54, 0.68, r5.a * 0.6 + r2.r * 0.4) * 0.7);
+    a = mix(a, a * vec3(0.62, 0.58, 0.54), smoothstep(0.56, 0.72, r5.g * 0.5 + r4.a * 0.5) * 0.6);
+    a *= 1.0 + 0.20 * smoothstep(-0.30, -0.08, naLaje);
+    float fenda = 1.0 - smoothstep(0.02, 0.05 + 1.2 / uPx + 0.06 * r2.g, p.x);
+    a = mix(a, mix(vec3(0.075, 0.056, 0.038), vec3(0.075, 0.092, 0.036), uVerde * smoothstep(0.42, 0.58, r4.g)), fenda * 0.86);
+    cor = mix(cor, a, chapa); rel = mix(rel, relevoDa(4.0, w, 0.29), chapa);
+  }
+  // trilha de bicho: um fio de po claro no meio do capim, com a marca do casco
+  float naTrilha = forma.a + (r4.r - 0.5) * 0.20 + (r2.b - 0.5) * 0.16 - 1.0 / uPx;
+  float fio = (1.0 - smoothstep(-0.05, 0.11, naTrilha)) * limpo;
+  if (naTrilha < 0.45) cor *= 1.0 - 0.20 * limpo * (1.0 - fio) * (1.0 - smoothstep(0.12, 0.42, naTrilha));
+  if (fio > 0.01) {
+    cor = mix(cor, fotoDa(0.0, w + 3.7, 0.52) * vec3(1.36, 1.34, 1.26), fio * mix(0.84, 0.60, afasta)); rel = mix(rel, vec3(0.5, 0.5, 0.92), fio * 0.7);
+    vec4 p = ladrilho(w * 5.2, 1.4);
+    float casco = step(0.42, p.y) * (1.0 - smoothstep(0.14, 0.24, length(p.zw * vec2(1.35, 1.0)))) * fio * (1.0 - deLonge());
+    cor *= 1.0 - 0.42 * casco; leira.y -= casco * 0.12;
+  }
   float batido = smoothstep(0.12, 0.85, s.b + (r2.b - 0.5) * 0.35);
   if (batido > 0.01) { vec3 a = fotoDa(0.0, w + 3.7, 0.52) * vec3(1.16, 1.20, 1.20); cor = mix(cor, a, batido * 0.74); rel = mix(rel, vec3(0.5, 0.5, 0.92), batido * 0.6); }
   float revolto = smoothstep(0.20, 0.80, s.a + (r2.r - 0.5) * 0.3);
@@ -137,7 +209,6 @@ float entra(float peso, float alto) { return smoothstep(0.0, 1.0, clamp(peso * 2
   // a enxada vai torta: a beira da roca foge da celula ate um terco dela, e o buraco do meio perde o quadrado
   float cavado = texture2D(uSolo, (w + (r2.zw - 0.5) * 1.5 + (r5.xy - 0.5) * 0.55) / uMapa).g;
   float roca = smoothstep(0.42, 0.60, cavado + (r4.b - 0.5) * 0.42);
-  vec2 leira = vec2(0.0);
   if (roca > 0.01) {
     float faz = w.y * 18.849556 + (r2.g - 0.5) * 1.4;
     float crista = 0.5 + 0.5 * sin(faz);
@@ -194,7 +265,7 @@ float entra(float peso, float alto) { return smoothstep(0.0, 1.0, clamp(peso * 2
 
 export interface Terreno { enquadrar(v: Vista, folga: number): void; readonly setores: number; descartar(): void }
 
-export function criarTerreno(cena: Scene, a: Ambiente, codigos: Uint8Array, largura: number, altura: number, solo: DataTexture): Terreno {
+export function criarTerreno(cena: Scene, a: Ambiente, codigos: Uint8Array, largura: number, altura: number, solo: DataTexture, formas: DataTexture, beiras: DataTexture): Terreno {
   const texturaDosCodigos = new DataTexture(new Uint8Array(codigos), largura, altura, RedFormat, UnsignedByteType);
   texturaDosCodigos.magFilter = texturaDosCodigos.minFilter = NearestFilter;
   texturaDosCodigos.unpackAlignment = 1;
@@ -208,7 +279,7 @@ export function criarTerreno(cena: Scene, a: Ambiente, codigos: Uint8Array, larg
   const lugar = new InstancedBufferAttribute(new Float32Array(colunas * linhas * 2), 2);
   g.setAttribute('iSetor', lugar);
   g.instanceCount = 0;
-  const extras: Record<string, IUniform> = { uCodigos: { value: texturaDosCodigos }, uSolo: { value: solo } };
+  const extras: Record<string, IUniform> = { uCodigos: { value: texturaDosCodigos }, uSolo: { value: solo }, uFormas: { value: formas }, uBeiras: { value: beiras } };
   const material = criarMaterial('chao', a, TRECHOS, {}, extras);
   const malha = new Mesh(g, material);
   malha.frustumCulled = false;

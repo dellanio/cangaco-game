@@ -15,6 +15,7 @@ import { daCelula } from '../nucleo/sorteio';
 import { retanguloVisto } from '../visao/camera';
 import type { Alturas } from './alturas';
 import type { Contato } from './contato';
+import type { FormasDoChao } from './formas';
 import type { Paisagem } from './paisagem';
 import { penhaDaCelula } from './penhas';
 import type { Serra } from './penhas';
@@ -53,11 +54,13 @@ export interface Vegetacao {
   readonly fatias: FamiliaDePecas['fatias'];
   /** Quantos pes de cada modelo estao na janela, sem o capim nem a pedra solta. So para teste e diagnostico. */
   aVista(): Readonly<Record<string, number>>;
+  /** Onde estao os pes de capim da janela. So para teste. */
+  capins(): readonly (readonly [number, number])[];
   reiniciar(): void;
   descartar(): void;
 }
 
-export function criarVegetacao(cena: Scene, a: Ambiente, acervo: Acervo, alturas: Alturas, solo: Solo, contato: Contato['plantas'], codigos: Uint8Array, codigoDe: (terreno: string) => number, paisagem: Paisagem, escondidas: ReadonlySet<string>): Vegetacao {
+export function criarVegetacao(cena: Scene, a: Ambiente, acervo: Acervo, alturas: Alturas, solo: Solo, contato: Contato['plantas'], codigos: Uint8Array, codigoDe: (terreno: string) => number, paisagem: Paisagem, escondidas: ReadonlySet<string>, formas: FormasDoChao): Vegetacao {
   const GRAMA = codigoDe('grama'); const ROCADO = codigoDe('campoArado'); const DE_PEDRA = [codigoDe('rocha'), codigoDe('montanha')];
   const { largura, altura } = gameData.mapa;
   const familia = new FamiliaDePecas(cena, a, [...acervo.plantas].map(([nome, modelo]) => ({ nome, modelo, sombra: nome !== 'capim' })), 'plantas');
@@ -205,7 +208,7 @@ export function criarVegetacao(cena: Scene, a: Ambiente, acervo: Acervo, alturas
         const s = daCelula(gx, gz, 10 + n);
         if (s > 0.42 + mata * 0.26 + paisagem.vico * 0.34) continue;
         const x = gx + daCelula(gx, gz, 20 + n); const z = gz + daCelula(gx, gz, 30 + n);
-        if (solo.ocupado(x, z) > 0.22) continue;
+        if (solo.ocupado(x, z) > 0.22 || formas.pelado(x, z)) continue;
         const v = daCelula(gx, gz, 40 + n);
         const sombra = 0.78 + 0.30 * daCelula(gx, gz, 60 + n);
         // no brejo o capim e alto, verde fundo, e quase nao seca
@@ -295,6 +298,14 @@ export function criarVegetacao(cena: Scene, a: Ambiente, acervo: Acervo, alturas
       const n: Record<string, number> = {};
       for (let l = l0; l <= l1; l += 1) for (let c = c0; c <= c1; c += 1) for (const p of canteiros.get(l * colunas + c)?.pes.values() ?? []) n[p.modelo] = (n[p.modelo] ?? 0) + 1;
       return n;
+    },
+    capins() {
+      const onde: [number, number][] = [];
+      for (let l = l0; l <= l1; l += 1) for (let c = c0; c <= c1; c += 1) {
+        const lista = canteiros.get(l * colunas + c)?.pecas.get(CAPIM);
+        for (let i = 0; i < (lista?.n ?? 0); i += 1) onde.push([lista!.dados[i * PASSO_DA_PECA]!, lista!.dados[i * PASSO_DA_PECA + 2]!]);
+      }
+      return onde;
     },
     reiniciar() { canteiros.clear(); rocado.clear(); versao = -1; tickLido = -1; sabidas.fill(0); geracaoLida = -1; sujo = true; },
     descartar() { canteiros.clear(); familia.descartar(); },

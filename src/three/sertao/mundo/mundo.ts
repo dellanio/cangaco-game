@@ -33,11 +33,14 @@ import { criarAgua } from './agua';
 import { criarAlturas } from './alturas';
 import type { Alturas } from './alturas';
 import { criarContato } from './contato';
+import { criarBeiras, criarFormas } from './formas';
+import type { Aberto, FormasDoChao } from './formas';
 import { criarCenario, portaoDoMapa } from './cenario';
 import type { Cenario } from './cenario';
 import { criarLuz } from './luz';
 import { criarNevoa } from './nevoa';
 import { criarPaisagem } from './paisagem';
+import type { Paisagem } from './paisagem';
 import { criarSolo } from './solo';
 import { criarTerreno } from './terreno';
 import { criarVegetacao } from './vegetacao';
@@ -52,6 +55,8 @@ export interface Mundo extends Camada {
   readonly vegetacao: Vegetacao;
   readonly gente: CamadaDeGente;
   readonly sinais: Sinais;
+  /** O que o chao aberto tem para ver: funcao do mapa, sem estado. */
+  readonly formas: FormasDoChao;
   readonly planos: Planos;
   readonly placas: CamadaDePlacas;
   readonly efeitos: Efeitos;
@@ -62,6 +67,21 @@ export interface Mundo extends Camada {
   enfeitar(e: Enfeite): void;
   /** Forca o clima do desenho (0 seca, 1 inverno); `null` volta a seguir a estacao. So para prancha e diagnostico. */
   fixarClima(peso: number | null): void;
+}
+
+/** Onde o chao e so chao: capim ou areia, longe da agua, sem pedra, peca da paisagem nem largo pisado. */
+function chaoAberto(paisagem: Paisagem, alturas: Alturas): Aberto {
+  const { largura, recursos } = gameData.mapa; const { codigos, tipos } = terrenoDeRender;
+  const abertos = (['grama', 'areia'] as const).map((t) => tipos.indexOf(t));
+  const plantadas = new Set<number>(Object.values(recursos).flatMap((l) => (l ?? []).map((c) => c[1] * largura + c[0])));
+  const tomadas = new Set<number>();
+  for (const p of paisagem.pecas) for (const [x, z] of p.celulas) tomadas.add(z * largura + x);
+  for (const b of paisagem.batidos) for (let z = Math.floor(b.z0); z < b.z1; z += 1) for (let x = Math.floor(b.x0); x < b.x1; x += 1) tomadas.add(z * largura + x);
+  return (x, z) => {
+    const i = z * largura + x;
+    if (!abertos.includes(codigos[i]!) || tomadas.has(i) || alturas.daAgua(x + 0.5, z + 0.5) <= 1.6) return 0;
+    return plantadas.has(i) ? 1 : 2;
+  };
 }
 
 export function criarMundo(cena: Scene, acervo: Acervo): Mundo {
@@ -75,15 +95,17 @@ export function criarMundo(cena: Scene, acervo: Acervo): Mundo {
   ambiente.uAlturas.value = alturas.textura;
   ambiente.uNevoa.value = nevoa.textura;
   const luz = criarLuz(cena);
-  const terreno = criarTerreno(cena, ambiente, codigos, largura, altura, solo.textura);
+  const paisagem = criarPaisagem(gameData.mapa.id, (x, z) => x >= 0 && z >= 0 && x < largura && z < altura && codigos[z * largura + x] === codigoDe('rocha'));
+  const beiras = criarBeiras(codigos, largura, altura, codigoDe);
+  const formas = criarFormas(largura, altura, chaoAberto(paisagem, alturas));
+  const terreno = criarTerreno(cena, ambiente, codigos, largura, altura, solo.textura, formas.textura, beiras.textura);
   const agua = criarAgua(cena, ambiente, alturas);
   const fracao: IUniform<number> = { value: 1 };
   const contato = criarContato(cena, ambiente, fracao);
-  const paisagem = criarPaisagem(gameData.mapa.id, (x, z) => x >= 0 && z >= 0 && x < largura && z < altura && codigos[z * largura + x] === codigoDe('rocha'));
   const portao = paisagem.temPortao ? portaoDoMapa() : null;
   solo.trilhas(paisagem.trilhas, paisagem.batidos);
   ambiente.uVico.value = paisagem.vico;
-  const vegetacao = criarVegetacao(cena, ambiente, acervo, alturas, solo, contato.plantas, codigos, codigoDe, paisagem, portao?.chaves ?? new Set());
+  const vegetacao = criarVegetacao(cena, ambiente, acervo, alturas, solo, contato.plantas, codigos, codigoDe, paisagem, portao?.chaves ?? new Set(), formas);
   const casas = new FamiliaDePecas(cena, ambiente, [
     ...[...acervo.predios].map(([nome, modelo]) => ({ nome, modelo, sombra: true })),
     ...[...acervo.mercadorias].map(([nome, modelo]) => ({ nome, modelo, sombra: false })),
@@ -109,7 +131,7 @@ export function criarMundo(cena: Scene, acervo: Acervo): Mundo {
   /** O chao mudou nestas celulas: o canteiro de cada uma nasce de novo. */
   const revolver = (celulas: ReadonlySet<string>): void => { for (const c of celulas) { const [x, z] = c.split(',').map(Number) as [number, number]; vegetacao.refazer(x, z); } };
   return {
-    ambiente, alturas, predios, estoque, cenario, vegetacao, gente, sinais, planos, placas, efeitos, projeteis,
+    ambiente, alturas, predios, estoque, cenario, vegetacao, gente, sinais, formas, planos, placas, efeitos, projeteis,
     enfeitar(e) { passaros.ligar(e.passaros); efeitos.poeiraDePasso = e.poeiraDePasso; vegetacao.ralear(e.capim); luz.sombra(true, e.sombra); vento = e.vento; cenario.animar(e.bichos); },
     fixarClima(p) { clima = p; },
     chaoPintado: () => [solo.textura, alturas.textura],
@@ -167,6 +189,6 @@ export function criarMundo(cena: Scene, acervo: Acervo): Mundo {
     },
     // o relogio do jogo volta ao zero com a partida: a particula conta a idade por ele
     reiniciar() { ambiente.uTempo.value = 0; nevoa.reiniciar(); vegetacao.reiniciar(); predios.reiniciar(); estoque.reiniciar(); cenario.reiniciar(); gente.reiniciar(); sinais.reiniciar(); planos.reiniciar(); placas.reiniciar(); efeitos.reiniciar(); projeteis.reiniciar(); ruas = null; },
-    descartar() { for (const x of [luz, terreno, agua, vegetacao, predios, estoque, cenario, casas, gente, contato, sinais, planos, placas, efeitos, projeteis, passaros, chuva, solo, alturas, nevoa]) x.descartar(); },
+    descartar() { for (const x of [luz, terreno, agua, vegetacao, predios, estoque, cenario, casas, gente, contato, sinais, planos, placas, efeitos, projeteis, passaros, chuva, solo, formas, beiras, alturas, nevoa]) x.descartar(); },
   };
 }
