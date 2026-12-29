@@ -2,19 +2,19 @@
   "camera": {
     "pxPorCelula": 22,
     "centro": [
-      156.77272727272728,
-      121.49420142379554
+      145.5,
+      35.49420142379555
     ]
   },
   "lado": 0,
   "semente": 101008,
-  "tick": 11434,
-  "hash": "ed6d2f907ea7c45a",
+  "tick": 10825,
+  "hash": "1502e3378f8ef505",
   "resolucao": [
     1920,
     1080
   ],
-  "clima": "seca",
+  "clima": "transicaoSeca",
   "fase": "fase-08-santa-rita",
   "momento": "fecho"
 }

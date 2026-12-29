@@ -1,0 +1,20 @@
+{
+  "camera": {
+    "pxPorCelula": 22,
+    "centro": [
+      64.5,
+      73.49420142379554
+    ]
+  },
+  "lado": 0,
+  "semente": 101004,
+  "tick": 14392,
+  "hash": "8baae0caa6849372",
+  "resolucao": [
+    1920,
+    1080
+  ],
+  "clima": "seca",
+  "fase": "fase-04-boqueirao",
+  "momento": "derrota-sem-querer"
+}

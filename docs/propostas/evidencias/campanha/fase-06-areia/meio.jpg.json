@@ -3,13 +3,13 @@
     "pxPorCelula": 22,
     "centro": [
       35.22727272727273,
-      77.49420142379554
+      82.49420142379554
     ]
   },
   "lado": 0,
   "semente": 101006,
-  "tick": 9676,
-  "hash": "c210dd07a3b666e1",
+  "tick": 9568,
+  "hash": "9d19bffa93abfd5f",
   "resolucao": [
     1920,
     1080

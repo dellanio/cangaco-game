@@ -3648,7 +3648,19 @@ com upstream em `origin/3d/claude-igreja`; portão de envio ligado neste reposit
   - **Verificado em imagem aberta:** derrota de Piancó, meio de Boqueirão, Campina Grande e Areia, fecho de Santa Rita e o desfecho. As demais fotos foram conferidas só pelo estado declarado.
   - Jogada com o mundo desenhado a 0,125 da densidade enquanto o robô joga; as fotos saem inteiras. Prova comportamento, não desempenho.
 
-## Retomar no computador do operador (B7 e B8), escrito em 2026-12-27
+- **K-IA-INVESTIDA-FINAL (sem tropa e sem ouro, o acampamento vem até a vila), 2026-12-27, na nuvem. Decisão do operador; simulação, dado de Piancó e uma fala.** Responde à pergunta da partida que não acaba (fase 1).
+  - **A regra:** depois da última leva, se o jogador não tem militar, recruta (andando, no quartel ou em treino) nem ouro que ainda sirva, a guarda inteira larga os postos e ataca a vila, prédio a prédio. O quartel deles repõe até 12 homens. Ouro sem escola e sem obreiro para
+    levantá-la não conta. Está em `src/sim/systems/investida-final.ts`, e só Piancó a liga (`investidaFinal` no roteiro da IA).
+  - **Verificado, sem tela:** seis casos no teste novo, no mundo comum e no deslocado, com salvar e carregar no meio. Uma partida inteira em que o robô joga a tropa fora cedo: a investida sai no passo 9.156 e a derrota vem no 10.923. Com o ataque na hora certa, ela nunca
+    dispara e a fase se vence como antes.
+  - **Os dois lados sem ninguém armado (consertado em 2026-12-28, pedido do operador):** se a guarda acabou e não há quartel deles, a última leva da fase chega de novo, do mesmo lugar e com a mesma gente, e ataca a vila; se acabar, vem outra. Verificado sem tela, nos dois mundos.
+    **Continua de fora:** quem ainda tem recruta, mas não tem como fazer arma, não dispara a regra.
+  - **Consequência:** dado e simulação mudaram, e as provas da nuvem são refeitas outra vez.
+
+- **Provas refeitas com a investida final (2026-12-27 21h03 a 2026-12-28 08h43, commit `7cb3688d`): valem as onze da nuvem.** A décima primeira corrida da campanha venceu as dez fases sem interrupção: Patos na terceira tentativa, a última permitida, Boqueirão na segunda, as outras
+  oito na primeira.
+
+## Retomar no computador do operador (B7 e B8), atualizado em 2026-12-28
 **Branch:** `3d/reconstrucao-sertao`, tudo enviado em avanço direto. `git pull`, `npm ci` se o `package-lock.json` mudou, `npm run build:sertao`.
 
 **Pronto e provado na nuvem** (vale enquanto as entradas de cada caso não mudarem; confira com `node tools/sertao/placar.mjs`):
@@ -3664,7 +3676,7 @@ com upstream em `origin/3d/claude-igreja`; portão de envio ligado neste reposit
 6. **Pessoas:** escuta do som, reconhecimento em 500 ms, partida sem instruções, dificuldade e diversão.
 7. **Fechamento do B8:** `npm run verify`, `npm run test:longo`, `npm run shot:todos`, `npm run determinismo`, `npm run selo:longo` e `node tools/sertao/placar.mjs --final`. A suíte transladada inteira não foi repetida depois dos consertos do mundo deslocado.
 
-**Decisão do operador em aberto:** a partida de Piancó que não acaba (ver a pergunta em K-ENTREGA-CAMPANHA-PELA-INTERFACE, fase 1).
+**Decidido em 2026-12-27:** a partida de Piancó que não acabava (K-IA-INVESTIDA-FINAL). O caso dos dois lados sem tropa foi consertado em 2026-12-28; por isso as provas da nuvem ficaram antigas, e são refeitas de uma vez depois da HUD nova.
 **Não trazido do rascunho do B8, por falta de aceite ou de imagem:** o retrato do bando na tela e o teste dos 500 ms.
 
 ## De volta ao computador do operador (2026-12-27, a partir de `c2e02bda`)

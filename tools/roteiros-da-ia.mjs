@@ -16,7 +16,7 @@ const at = (aPartirDe_segundos, homens, intervalo_segundos) => (intervalo_segund
   ? { aPartirDe_segundos, homens } : { repetir: true, aPartirDe_segundos, homens, intervalo_segundos });
 
 export const ROTEIROS = {
-  'fase-01-pianco': { reforco: { segundos: 150, maximoDaSobra: 0, tipos: ['militia'] }, ataques: [],
+  'fase-01-pianco': { reforco: { segundos: 150, maximoDaSobra: 0, tipos: ['militia'] }, investidaFinal: { maximoDaSobra: 12 }, ataques: [],
     obras: [{ id: 'woodcutters', gx: 83, gy: 51, aPartirDe_segundos: 240 }, { id: 'farm', gx: 90, gy: 55, aPartirDe_segundos: 600 }, { id: 'watchtower', gx: 80, gy: 59, aPartirDe_segundos: 900 }] },
   'fase-02-patos': { reforco: { segundos: 180, maximoDaSobra: 5, tipos: ['militia', 'bowman'] }, ataques: [at(900, 5, 420)],
     obras: [{ id: 'watchtower', gx: 86, gy: 85, aPartirDe_segundos: 300 }, { id: 'swine_farm', gx: 81, gy: 92, aPartirDe_segundos: 600 }] },

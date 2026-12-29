@@ -68,6 +68,9 @@
         ],
         "quartel-caiu": [
           { "quem": "severino", "texto": "O quartel deles caiu. Daí não sai mais ninguém armado." }
+        ],
+        "acampamento-vem": [
+          { "quem": "esperanca", "texto": "Viram que não sobrou ninguém armado, nem ouro para chamar mais. O acampamento inteiro vem para cá." }
         ]
       },
       "fecho": [

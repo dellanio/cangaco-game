@@ -1919,6 +1919,8 @@ export interface AndamentoDaIADaFase {
   readonly ultimoAtaque: readonly number[];
   /** Por obra do roteiro: se a planta ja foi posta. */
   readonly obrasPostas: readonly boolean[];
+  /** K-IA-INVESTIDA-FINAL: o tick em que a guarda largou os postos. Ausente, ela esta em casa. */
+  readonly investidaFinal?: number;
 }
 
 function construirColecao<T extends { readonly id: string }>(itens: readonly T[]): Colecao<T> {

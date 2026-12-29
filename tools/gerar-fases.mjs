@@ -230,8 +230,9 @@ const venceu = (id, onda) => ({ id, quando: { tipo: 'onda-vencida', onda } });
 const ferido = (id, lado, predio, porcento) => ({ id, quando: { tipo: 'predio-ferido', lado, predio, porcento } });
 const naFuga = (id, momento) => ({ id, quando: { tipo: 'fuga', momento } });
 const noPortao = (id, momento) => ({ id, quando: { tipo: 'portao', momento } });
+const naInvestida = (id) => ({ id, quando: { tipo: 'investida-final', lado: 1 } });
 const MARCOS = {
-  1: [noTempo('gente-vindo', 360), venceu('primeira-vencida', 1), naArea('acampamento-a-vista', 82, 57, 14), venceu('ultima-vencida', 3), comACasa('quartel-caiu', 'barracks')],
+  1: [noTempo('gente-vindo', 360), venceu('primeira-vencida', 1), naArea('acampamento-a-vista', 82, 57, 14), venceu('ultima-vencida', 3), comACasa('quartel-caiu', 'barracks'), naInvestida('acampamento-vem')],
   2: [noTempo('proposta', 300), naArea('entreposto-a-vista', 89, 92, 16), noTempo('entardece', 1500), noTempo('quase-noite', 2100), comACasa('quartel-caiu', 'barracks')],
   3: [noTempo('poeira-na-serra', 540), venceu('vaqueiros-vencidos', 1), naArea('posto-a-vista', 60, 58, 14), comACasa('primeiro-posto', 'barracks')],
   4: [noTempo('primeira-chega', 240), venceu('metade', 3), noTempo('ultima-chega', 1440), ferido('acude-ferido', 0, 'reservoir', 60)],

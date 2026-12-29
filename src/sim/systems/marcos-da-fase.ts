@@ -85,6 +85,7 @@ function aconteceu(s: GameState, antes: EstadoDaFase, estado: EstadoDaFase, fase
     // o momento passa por aqui no tick em que comeca: dois na mesma volta (cercada e solta) contam os dois
     case 'fuga': return estado.fuga?.momento === q.momento && estado.fuga !== antes.fuga;
     case 'portao': return estado.portao === q.momento && estado.portao !== antes.portao;
+    case 'investida-final': return s.ia?.[String(q.lado)]?.campanha?.investidaFinal !== undefined;
   }
 }
 

@@ -646,6 +646,9 @@ export interface IADaFaseData {
   /** A expansao: a IA poe a planta (`PlaceBlueprint`, o mesmo do jogador) a partir de `tick`, e os
    *  trabalhadores dela constroem. Lugar ocupado: tenta de novo na proxima revisao. */
   readonly obras: readonly ObraDaFaseData[];
+  /** K-IA-INVESTIDA-FINAL: com o jogador sem tropa e sem ouro para formar mais, a guarda larga os postos e vai a vila. O teto do reforco
+   *  passa a ser este, e conta todo militar do lado. Sem o campo, ela nunca sai. */
+  readonly investidaFinal?: { readonly maximoDaSobra: number };
 }
 export interface AtaqueDaFaseData { readonly repetir: boolean; readonly aPartirDoTick: Ticks; readonly homens: number; readonly intervaloTicks: Ticks }
 export interface ObraDaFaseData { readonly id: string; readonly gx: number; readonly gy: number; readonly tick: Ticks }
@@ -682,7 +685,9 @@ export type QuandoDoMarco =
   /** Um militar do lado chegou a ate `raio_tiles` do ponto. */
   | { readonly tipo: 'area-alcancada'; readonly lado: number; readonly gx: number; readonly gy: number; readonly raio_tiles: number }
   | { readonly tipo: 'fuga'; readonly momento: MomentoDaFuga }
-  | { readonly tipo: 'portao'; readonly momento: MomentoDoPortao };
+  | { readonly tipo: 'portao'; readonly momento: MomentoDoPortao }
+  /** A guarda do lado largou os postos e vem para a vila. */
+  | { readonly tipo: 'investida-final'; readonly lado: number };
 export type MomentoDaFuga = 'preparo' | 'correndo' | 'cercada' | 'escapou';
 export type MomentoDoPortao = 'aviso' | 'aberto' | 'fechando' | 'fechado';
 export interface MarcoDaFaseData { readonly id: string; readonly quando: QuandoDoMarco }

@@ -2,14 +2,14 @@
   "camera": {
     "pxPorCelula": 22,
     "centro": [
-      57.5,
-      98.49420142379554
+      58.5,
+      96.49420142379554
     ]
   },
   "lado": 0,
   "semente": 101004,
-  "tick": 2348,
-  "hash": "822dba84601c5275",
+  "tick": 2400,
+  "hash": "af7fb27dc7c80026",
   "resolucao": [
     1920,
     1080

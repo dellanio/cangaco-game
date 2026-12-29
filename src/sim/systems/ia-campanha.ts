@@ -15,6 +15,8 @@
  *     sobra ociosa tem pelo menos `homens`; vai a sobra inteira, contra o mesmo alvo prioritario da IA
  *     (`alvoDoAtaque`). `repetir` volta depois de `intervaloTicks`; o de uma vez, nunca mais.
  *
+ *  4. INVESTIDA FINAL — `investida-final.ts`: a vila sem tropa e sem ouro e atacada por todos.
+ *
  * Tudo deterministico: tempo em ticks desde o comeco da fase (`state.fase.inicio`), ordem de `predios.ordem`
  * e `unidades.ordem`, nenhum aleatorio.
  */
@@ -31,6 +33,7 @@ import { aplicarPlaceBlueprint } from './build';
 import { ehTickDaRevisao } from '../prefeito';
 import { numerosDaIA } from '../ia';
 import { ehAlvoDeCaptura } from '../fase';
+import { andarAInvestida } from './investida-final';
 
 /** O roteiro do `lado` na fase em curso, ou null (fora da campanha, ou lado sem `ia`). */
 export function roteiroDaIA(state: GameState, lado: number, dados: GameData): IADaFaseData | null {
@@ -140,7 +143,10 @@ export function rodarRoteiroDaIA(
   let and = ia.campanha ?? andamentoInicial(roteiro);
   let atual = state;
   const events: GameEvent[] = [];
-  if (roteiro.reforco !== undefined) ({ state: atual, and } = reforcar(atual, lado, ia, roteiro.reforco, and, tick, dados));
+  const investida = andarAInvestida(atual, lado, roteiro, and, tick, dados, alvoDoAtaque);
+  atual = investida.state; and = investida.and; events.push(...investida.events);
+  const reforco = roteiro.reforco === undefined || and.investidaFinal === undefined ? roteiro.reforco : { ...roteiro.reforco, ...roteiro.investidaFinal };
+  if (reforco !== undefined) ({ state: atual, and } = reforcar(atual, lado, atual.ia?.[String(lado)] ?? ia, reforco, and, tick, dados));
   const obras = porObras(atual, lado, roteiro, and, desde, tick, dados);
   atual = obras.state; and = obras.and; events.push(...obras.events);
   if (roteiro.ataques.length > 0) ({ state: atual, and } = atacar(atual, lado, ia, roteiro, and, desde, tick, dados, alvoDoAtaque));

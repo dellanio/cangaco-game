@@ -11,10 +11,11 @@
  * O vocabulario e o da secao 2 do desenho (docs/planos/2026-10-10-campanha-dez-fases.md), do
  * `ADD_GOAL`/`ADD_LOST_GOAL` do KaM. O capturar e a regra que o operador aprovou em 2026-10-12.
  */
+import { nascerOnda } from './nascer-onda';
 import type { GameData, ObjetivoDaFaseData } from '../data/types';
 import type { EstadoDaFase, GameEvent, GameState, Unidade } from '../state';
-import { classeDaUnidade, condicaoCheiaDoTipo } from '../condicao';
-import { faseDaCampanha, tilesParaNascer } from '../fase';
+import { classeDaUnidade } from '../condicao';
+import { faseDaCampanha } from '../fase';
 import { alvoDoAtaque } from './ia';
 import { emAtaque, partirParaOAtaque } from './ataque';
 import { andarOsMarcos } from './marcos-da-fase';
@@ -78,20 +79,10 @@ export function sistemaDaFase(state: GameState, dados: GameData, tick: number): 
   while (estado.ondasDisparadas < fase.ondas.length && (fase.ondas[estado.ondasDisparadas]?.tick ?? Infinity) <= decorrido) {
     const onda = fase.ondas[estado.ondasDisparadas];
     if (onda === undefined) break;
-    const ocupado = new Set(vivas(s).map((u) => `${u.gx},${u.gy}`));
-    const nascidas: Unidade[] = [];
-    let n = s.proximoId;
-    for (const tropa of onda.tropas) {
-      for (const t of tilesParaNascer(s, onda.de.gx, onda.de.gy, tropa.quantidade, ocupado, dados)) {
-        const id = `u${n++}`;
-        nascidas.push({ id, lado: onda.lado, tipo: tropa.tipo, gx: t.gx, gy: t.gy, fsm: 'ocioso', fsmData: {}, condicao: condicaoCheiaDoTipo(tropa.tipo, dados) });
-      }
-    }
+    const { state: comAOnda, nascidas } = nascerOnda(s, onda, dados);
     const alvo = alvoDoAtaque(s, nascidas, onda.lado, dados);
     const ids = nascidas.map((u) => u.id);
-    const porId = { ...s.unidades.porId };
-    for (const u of nascidas) porId[u.id] = u;
-    s = { ...s, proximoId: n, unidades: { porId, ordem: [...s.unidades.ordem, ...ids] } };
+    s = comAOnda;
     // K-IA-ATAQUE-EM-FORMACAO: a onda se junta, avanca em formacao e so entao ataca
     if (alvo !== null) s = partirParaOAtaque(s, ids, { predio: alvo }, dados);
     estado = { ...estado, ondasDisparadas: estado.ondasDisparadas + 1, tropasDasOndas: [...estado.tropasDasOndas, ...ids] };
