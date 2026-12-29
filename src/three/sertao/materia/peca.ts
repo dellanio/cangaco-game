@@ -6,14 +6,14 @@ import { RUMO_NO_PIVO } from './rumo';
 
 /**
  * `iLugar`: x, y, z e giro. `iEstado`: obra 0..1, dano 0..1, fase do ciclo em voltas, escala. `iTinta`: a cor do bando, que so
- * pega no pano; ou, com o quarto numero de 1 a 2, planta: a cor tinge tudo e a fracao diz quanto ela seca no verao.
+ * pega no pano; ou, com o quarto numero em 0,5, muro caiado: o vermelho e a altura da capa; ou, de 1 a 2, planta: a cor tinge tudo e a fracao diz quanto ela seca no verao.
  */
 export const TRECHOS_DA_PECA: Trechos = {
   vertice: /* glsl */`
 attribute vec4 aTom; attribute vec4 aDados; attribute vec2 aMarca;
 ${GLSL_LOTE_UNICO(12)}
 vec4 iLugar; vec4 iEstado; vec4 iTinta;
-varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4 vTinta; varying float vPano; varying float vDano; varying float vPlanta;
+varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4 vTinta; varying float vPano; varying float vDano; varying float vPlanta; varying float vCasa;
 `,
   posicao: /* glsl */`
   acharCopia(); iLugar = daCopia(0); iEstado = daCopia(1); iTinta = daCopia(2);
@@ -78,7 +78,7 @@ varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4
   if (some) lugar = vec3(0.0, -900.0, 0.0);
 `,
   fragmento: /* glsl */`
-varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4 vTinta; varying float vPano; varying float vDano; varying float vPlanta;
+varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4 vTinta; varying float vPano; varying float vDano; varying float vPlanta; varying float vCasa;
 `,
   funcoes: GLSL_NORMAL_DA_CAMADA,
   recorte: /* glsl */`
@@ -95,12 +95,20 @@ varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4
     rel = vec3(rel.r, rel.b, 0.78);
   }
 `,
-  varyings: 'vUvDaCamada = uv; vTom = aTom; vCamada = aDados.x; vTinta = vec4(iTinta.rgb, iLugar.y); vPano = aMarca.y; vDano = aDados.y == 0.0 ? 0.30 : iEstado.y; vPlanta = iTinta.a;',
+  varyings: 'vUvDaCamada = uv; vTom = aTom; vCamada = aDados.x; vTinta = vec4(iTinta.rgb, iLugar.y); vPano = aMarca.y; vDano = aDados.y == 0.0 ? 0.30 : iEstado.y; vPlanta = iTinta.a; vCasa = fract(dot(floor(iLugar.xz * 2.0 + 0.25), vec2(0.381966, 0.754878)) + 0.55);',
   clara: 'vPlanta > 2.5',
   superficie: /* glsl */`
   vec3 foto = texture(uCor, vec3(vUvDaCamada, cam)).rgb;
   bool neutra = cam == 17.0 || cam == 14.0;
   cor = foto * vTom.rgb * (neutra ? 4.0 : 2.0);
+  // a conta do lugar e soma, sem seno: da o mesmo tom em toda placa de video
+  if (cam == 11.0) {
+    // cada casa tem a fornada dela: o tom do barro e a mancha de limo e chuva saem do lugar da casa, e nao mudam mais
+    vec2 q = vMundo.xz * 0.21 + vCasa * 7.0;
+    float limo = smoothstep(0.47, 0.56, texture2D(uRuido, q).r * 0.55 + texture2D(uRuido, q * 3.7).g * 0.45);
+    cor *= mix(vec3(0.60, 0.62, 0.70), vec3(1.26, 1.20, 1.06), vCasa);
+    cor = mix(cor, cor * vec3(0.42, 0.50, 0.46), limo * (0.35 + 0.55 * fract(vCasa * 5.0)));
+  }
   cor = mix(cor, vTinta.rgb * (0.45 + 1.1 * foto.r), vPano);
   // a planta na mao: o predio de verdade, vazado e tingido, para medir a altura e a porta antes de pagar
   if (vPlanta > 2.5) { if (mod(floor(gl_FragCoord.x) + floor(gl_FragCoord.y), 2.0) < 1.0) discard; cor = mix(cor, vTinta.rgb, 0.60); }
@@ -126,6 +134,17 @@ varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4
     float greta = (1.0 - smoothstep(0.004, 0.022, abs(m2.a - 0.5))) * (1.0 - caiu) * fino;
     cor *= 1.0 - 0.42 * greta;
     cor = mix(cor, mix(cor * 0.60, miolo, fino), caiu) * (1.0 - 1.2 * caiu * (1.0 - caiu) * fino);
+  }
+  // o muro caiado: o reboco que caiu mostra a pedra, e da capa desce o escorrido da chuva. Pelo lugar no mundo, nunca igual
+  if (vPlanta > 0.25 && vPlanta < 0.75 && cam == 7.0) {
+    vec2 q = vec2(vMundo.x + vMundo.z, vMundo.y); float h = vMundo.y - vTinta.a;
+    float buraco = texture2D(uRuido, q * vec2(0.13, 0.17) + 0.43).r * 0.55 + texture2D(uRuido, q * 0.61).g * 0.45;
+    float caiu = smoothstep(0.540, 0.556, buraco); float beira = smoothstep(0.500, 0.540, buraco) * (1.0 - caiu);
+    vec3 pedra = texture(uCor, vec3(q * 0.80, 8.0)).rgb * vec3(1.72, 1.62, 1.44);
+    float fio = texture2D(uRuido, vec2(q.x * 0.83, q.y * 0.045 + 0.7)).b; float desce = clamp((vTinta.r - h) / 0.62, 0.0, 1.0);
+    float escorre = smoothstep(0.44, 0.62, fio + 0.16 * (1.0 - desce)) * (1.0 - desce * desce) * step(h, vTinta.r);
+    cor = mix(cor * (1.0 + 0.10 * beira), pedra, caiu) * (1.0 - 0.52 * escorre);
+    rel = mix(rel, texture(uRelevo, vec3(q * 0.80, 8.0)).rgb, caiu);
   }
   aspero = rel.b; metal = cam == 15.0 ? 0.55 : 0.0; oclusao = vTom.a;
   normal = inclinar(normal, vUvDaCamada, rel, 0.85);

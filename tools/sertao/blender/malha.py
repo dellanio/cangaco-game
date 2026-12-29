@@ -39,6 +39,11 @@ def linear(hexa):
 DESVIOS = (Vector((9.3, -1.5, -7.9)), Vector((0, 0, 0)), Vector((6.3, 0.2, -2.7)))
 
 
+def lados_da_volta(nivel, lados, raio):
+    """K-ARTE-REDONDO-NO-ZOOM: volta de um quarto de celula para cima se le redonda no zoom de jogo; a menor fica como foi pedida."""
+    return max(lados, (14, 14, 9)[nivel]) if raio >= 0.25 - 1e-6 else lados
+
+
 class Malha:
     def __init__(self, nome, nivel=0, semente=1):
         self.nome, self.nivel = nome, nivel
@@ -244,6 +249,7 @@ class Malha:
         """Superficie de revolucao: `perfil` e a lista (raio, altura) de baixo para cima."""
         cx, cy, cz = centro
         lados = max(5, lados if self.nivel == 0 else min(lados, 8) if self.redondo else int(lados * 0.6)) if self.nivel < 2 else 5
+        lados = lados_da_volta(self.nivel, lados, max(r for r, _ in perfil))
         if self.nivel == 2 and len(perfil) > 3:
             # de longe bastam a base, o bojo e a boca
             perfil = [perfil[0], max(perfil[1:-1], key=lambda p: p[0]), perfil[-1]]

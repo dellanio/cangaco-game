@@ -5,7 +5,7 @@ from mathutils import Matrix, Vector
 
 from casa import (ESCURO, alicerce, andaime, bandeira, barril, caixote, cerca, empena, entulho, esqueleto, faixa_do_bando, fumaca,
                   liso, parede, pote, saco, telhado_duas_aguas, telhado_quatro_aguas, telhado_uma_agua, toras)
-from malha import linear
+from malha import lados_da_volta, linear
 
 PREDIOS = {}
 
@@ -101,8 +101,8 @@ def moinho(m):
     # a roda: gira so quando o ciclo anda
     c = Vector((0.84, -0.56, 0.72))
     with m.fase('objeto'), m.parte(1, c, (0, 1, 0), 'roda'):
-        lados = 14 if m.nivel == 0 else 9 if m.nivel == 1 else 6
         R, r = 0.6, 0.5
+        lados = lados_da_volta(m.nivel, 14, R)
         for i in range(lados):
             a0, a1 = 2 * math.pi * i / lados, 2 * math.pi * (i + 1) / lados
             P = lambda a, q, y: (c.x + q * math.cos(a), c.y + y, c.z + q * math.sin(a))
@@ -290,7 +290,7 @@ def serraria(m):
         if m.nivel < 2: m.torno((0.12, -0.84, 0), [(0.20, 0), (0.13, 0.05), (0.0, 0.10)], 'liso', lados=8 if m.nivel == 0 else 5, tom=liso('#d9b27a'))
     c = Vector((0.11, -0.55, 0.42))
     with m.fase('objeto'), m.parte(1, c, (0, 1, 0), 'serra'):
-        lados = 16 if m.nivel == 0 else 9 if m.nivel == 1 else 6
+        lados = lados_da_volta(m.nivel, (16, 9, 6)[m.nivel], 0.31)
         for lado in (-1, 1):
             pts = []
             for i in range(lados):

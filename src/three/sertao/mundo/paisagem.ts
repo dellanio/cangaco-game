@@ -73,6 +73,8 @@ interface PecaNoDado {
   readonly fogao?: boolean;
   /** Tem fogo que nunca apaga. */
   readonly fogo?: boolean;
+  /** Alvenaria caiada: a altura da capa que escorre por ela. O reboco cai em lugar que depende de onde a peca esta. */
+  readonly capa?: number;
   /** Tem roupa estendida. */
   readonly varal?: boolean;
 }

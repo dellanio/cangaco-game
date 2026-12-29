@@ -57,6 +57,8 @@ export function pousos(pecas: readonly PecaDaPaisagem[], alturas: Alturas): Read
   return new Map(pecas.filter((p) => !p.rasteira).map((p) => [p, p.pano >= 0 ? doPano.get(p.pano)! : PECAS[p.peca]?.boia === true ? espelhoOuChao(alturas, p.x, p.z) : alturas.em(p.x, p.z)]));
 }
 
+/** O quarto numero da tinta que diz ao material que a peca e muro caiado (`materia/peca.ts`). */
+export const MURO = 0.5;
 /** Abaixo desta altura, em celulas, a peca se le como chao. */
 const RENTE = 0.2;
 /** O nivel de detalhe da peca. Casa e barco vao pelo proprio alto; a peca miuda vai pelo tamanho da celula, porque numa fila dela o que
@@ -112,7 +114,9 @@ export function criarCenario(familia: FamiliaDePecas, acervo: Acervo, alturas: A
   const tabuado = trapiche === undefined ? 0 : pouso.get(trapiche)! + ALTO_DO_TRAPICHE;
   function por(p: PecaDaPaisagem, y = pouso.get(p) ?? alturas.em(p.x, p.z)): void {
     const x = p.assento?.x ?? p.x; const z = p.assento?.z ?? p.z; const escala = p.assento?.escala ?? 1;
-    familia.por(pecas.get(p.peca)!, x, y, z, p.giro, 1, 0, 0, escala, p.tinta[0], p.tinta[1], p.tinta[2], 0);
+    // a alvenaria nao leva tinta: no lugar do vermelho vai a altura da capa, e o meio no quarto numero diz que e muro
+    const capa = PECAS[p.peca]!.capa;
+    familia.por(pecas.get(p.peca)!, x, y, z, p.giro, 1, 0, 0, escala, capa ?? p.tinta[0], p.tinta[1], p.tinta[2], capa === undefined ? 0 : MURO);
     desenhadas += 1;
     const pe = PECAS[p.peca]!.pe;
     if (pe !== undefined) manchas.por(x, z, pe[0] * escala, pe[1] * escala, p.giro, PECAS[p.peca]!.alto < RENTE ? 0.33 : 1);

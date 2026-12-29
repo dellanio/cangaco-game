@@ -97,7 +97,7 @@ def acude(m):
     """O barreiro de pedra: um espelho d'agua redondo, o dique grosso ao sul, a comporta e os potes de quem veio buscar."""
     m.alto = 0.5
     cx, cy, a, b = 0.0, 0.24, 1.74, 1.02
-    n = lados(m, 24, 12, 8)
+    n = lados(m, 24, 14, 9)
     P = lambda i, k, z: Vector((cx + a * k * math.cos(2 * math.pi * i / n), cy + b * k * math.sin(2 * math.pi * i / n), z))
     # quanto o muro sobe em cada lado: alto no sul, quase nada no norte, onde a agua entra
     alto = lambda i: 0.18 + 0.26 * max(0.0, -math.sin(2 * math.pi * i / n)) ** 0.7

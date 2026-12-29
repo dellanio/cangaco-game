@@ -3944,3 +3944,11 @@ Verificado em 1366×768 e 1920×1080, por `telas.mjs --partes tropa` (ensaio em 
 - com 300 em combate a 3×, o pedaço do anel reservado ao golpe não enche (teste de K-ARTE-GOLPE-QUE-SE-LE).
 - **Erro pego só pela foto:** o furo passava nos testes e não aparecia, porque a face dele estava virada para baixo.
 - **Falta medir:** o desempenho de 300 em combate, junto com a matriz da próxima rodada.
+## 2026-12-29 — K-ARTE-REDONDO-NO-ZOOM (forno e guarita redondos, muro do forte gasto, telha de cada casa)
+
+**Verificado** (teste próprio com 5 casos; fotos `forte`, `chuva` e `cadeia-do-pao` abertas nos dois perfis, com o antes ao lado, em `docs/propostas/evidencias/redondo-no-zoom/`):
+- toda volta com raio de 0,25 célula ou mais sai do Blender com pelo menos 14 lados de perto e do meio e 9 de longe. A regra mora em `malha.py` (`lados_da_volta`). O monte de areia do canteiro também é uma volta dessas, então os 30 prédios foram gerados de novo. Todos seguem nos tetos do §6: o maior é a escola, com 4.979 de 5.000;
+- muro, quina e umbral têm reboco caído com pedra à vista e escorrido escuro embaixo da capa. O desenho sai do lugar no mundo, então nenhuma peça repete a outra. O "bastião" do aceite é a quina com a guarita: não há outra peça com esse nome;
+- cada casa tem o tom de telha e a mancha dela, tirados do lugar da casa. A cor do bando não mudou.
+- **Erro pego pela medida:** a primeira conta do tom usava seno e dava um resultado em cada placa (o telhado da padaria saiu 174 na RTX e 156 na Radeon, de 255). Com soma exata, os três telhados medidos (armazém, padaria e moinho) diferem no máximo 1 entre as placas.
+- Vinte modelos de cenário saíram com os mesmos números e outro cabeçalho; ficaram como estavam no commit.
