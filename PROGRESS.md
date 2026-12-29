@@ -3857,3 +3857,5 @@ Verificado:
 - Divisão combinada por mensagem com a sessão da nuvem (sem resposta até aqui): ela mexe na interface, no kit e na capa; esta mexe no mundo, nos sinais, nos materiais e nos efeitos.
 
 Aberto: do aceite K-TELA-PAPEL-ARRUMADO, a HUD nova já resolve o "+N" (a tropa aparece por tipo, com a conta). A caixa de dica sobre o fim de partida, o canto preto e o contraste da estação ainda não foram conferidos nela.
+
+- O `verify:rapido` da junção reprovou um teste (K-ARTE-MODELOS): `gibao/cortes.json` saía do Git com CRLF no Windows, e o hash do manifesto não batia. O `.gitattributes` passa a fixar LF nele, como já fazia com os outros textos com hash. No repositório o arquivo sempre esteve certo.

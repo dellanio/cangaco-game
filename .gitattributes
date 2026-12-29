@@ -5,3 +5,5 @@
 # Texto que e entrada das provas do placar e que ele nao normaliza: LF tambem no Windows, para o hash ser o mesmo da nuvem.
 *.patch text eol=lf
 *.txt text eol=lf
+# Os cortes da HUD de gibao tem hash no manifesto.
+/public/sertao-novo/gibao/*.json text eol=lf
