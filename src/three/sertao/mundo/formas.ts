@@ -5,6 +5,10 @@ import { DataTexture, LinearFilter, RGBAFormat, UnsignedByteType } from 'three';
 import { daCelula } from '../nucleo/sorteio';
 import { borrar, distanciaComSinal, suave } from './distancia';
 
+/** De que celula o sorteio conta. No jogo e o canto do mapa; quando o mundo inteiro anda, ela anda junto, e o desenho e o mesmo. */
+export interface Origem { readonly gx: number; readonly gy: number }
+const CANTO: Origem = { gx: 0, gy: 0 };
+
 export const FORMAS = ['lajedo', 'greta', 'leito', 'trilha'] as const;
 export type NomeDaForma = (typeof FORMAS)[number];
 /** Pontos da textura por celula. */
@@ -55,11 +59,11 @@ function mancha(tipo: NomeDaForma, x: number, z: number, raio: number, bx: numbe
 }
 
 /** Leito e trilha: um caminho que serpenteia para os dois lados de onde nasce, ate achar o que nao e chao livre. */
-function caminho(tipo: NomeDaForma, x: number, z: number, folga: number, metade: number, rumo: number, sal: number, livre: (x: number, z: number, folga: number) => boolean): Forma {
+function caminho(tipo: NomeDaForma, x: number, z: number, folga: number, metade: number, rumo: number, sal: number, livre: (x: number, z: number, folga: number) => boolean, o: Origem): Forma {
   const lado = (sinal: number): [number, number][] => {
     const pontos: [number, number][] = []; let px = x; let pz = z; let a = rumo + (sinal < 0 ? Math.PI : 0); let vira = 0;
     for (let k = 0; k < metade; k += 1) {
-      vira = vira * 0.55 + (daCelula(Math.round(px * 7), Math.round(pz * 7), sal + k) - 0.5) * 0.62;
+      vira = vira * 0.55 + (daCelula(Math.round((px - o.gx) * 7), Math.round((pz - o.gy) * 7), sal + k) - 0.5) * 0.62;
       a += vira; px += Math.cos(a); pz += Math.sin(a);
       if (!livre(px, pz, folga)) break;
       pontos.push([px, pz]);
@@ -72,11 +76,11 @@ function caminho(tipo: NomeDaForma, x: number, z: number, folga: number, metade:
     // nenhum caminho acaba em toco: ele afina ate sumir no capim
     const cheio = suave(0, 0.34, Math.min(i, n - i) / Math.max(1, n));
     if (tipo === 'trilha') return [ex, ez, MEIA_TRILHA - 0.22 * (1 - cheio)];
-    return [ex, ez, folga * (0.08 + 0.92 * cheio) * (0.72 + 0.56 * daCelula(Math.round(ex * 3), Math.round(ez * 3), sal + 60))];
+    return [ex, ez, folga * (0.08 + 0.92 * cheio) * (0.72 + 0.56 * daCelula(Math.round((ex - o.gx) * 3), Math.round((ez - o.gy) * 3), sal + 60))];
   }) };
 }
 
-function sortear(largura: number, altura: number, aberto: Aberto): Forma[] {
+function sortear(largura: number, altura: number, aberto: Aberto, o: Origem): Forma[] {
   const usadas = new Uint8Array(largura * altura);
   /** O chao em volta serve, com no maximo tantas plantas no caminho. */
   const serve = (x: number, z: number, folga: number, plantas = 1): boolean => {
@@ -84,7 +88,7 @@ function sortear(largura: number, altura: number, aberto: Aberto): Forma[] {
     for (let gz = Math.floor(z - folga); gz <= Math.floor(z + folga); gz += 1) for (let gx = Math.floor(x - folga); gx <= Math.floor(x + folga); gx += 1) {
       const perto = Math.hypot(Math.max(gx - x, 0, x - gx - 1), Math.max(gz - z, 0, z - gz - 1));
       if (perto > folga) continue;
-      const chao = gx < 0 || gz < 0 || gx >= largura || gz >= altura || usadas[gz * largura + gx] === 1 ? 0 : aberto(gx, gz);
+      const chao = gx < o.gx || gz < o.gy || gx >= largura || gz >= altura || usadas[gz * largura + gx] === 1 ? 0 : aberto(gx, gz);
       if (chao === 0) return false;
       if (chao === 1) { vistas += 1; if (vistas > plantas) return false; }
     }
@@ -95,11 +99,12 @@ function sortear(largura: number, altura: number, aberto: Aberto): Forma[] {
       for (let gx = Math.max(0, Math.floor(x - r - 0.6)); gx <= Math.min(largura - 1, Math.floor(x + r + 0.6)); gx += 1) usadas[gz * largura + gx] = 1;
   };
   const lista: Forma[] = [];
-  for (let bz = 0; bz * QUADRA < altura; bz += 1) for (let bx = 0; bx * QUADRA < largura; bx += 1) {
+  // o mapa comeca na origem: antes dela nao ha quadra
+  for (let bz = 0; o.gy + bz * QUADRA < altura; bz += 1) for (let bx = 0; o.gx + bx * QUADRA < largura; bx += 1) {
     // a linha anda de uma em uma forma e a linha de baixo comeca noutra: quatro vizinhas nunca repetem
     const vez = FORMAS[(bx + Math.floor(daCelula(0, bz, 300) * 4)) % 4]!;
     // onde a mata aperta e nem toda forma cabe, vem primeiro a que menos aparece por perto; no empate, a da vez
-    const perto = (tipo: NomeDaForma): number => lista.filter((f) => f.tipo === tipo && Math.abs(f.nos[0]![0] - (bx + 0.5) * QUADRA) < 22 && Math.abs(f.nos[0]![1] - (bz + 0.5) * QUADRA) < 18).length - (tipo === vez ? 0.5 : 0);
+    const perto = (tipo: NomeDaForma): number => lista.filter((f) => f.tipo === tipo && Math.abs(f.nos[0]![0] - o.gx - (bx + 0.5) * QUADRA) < 22 && Math.abs(f.nos[0]![1] - o.gy - (bz + 0.5) * QUADRA) < 18).length - (tipo === vez ? 0.5 : 0);
     let melhor: Forma | null = null;
     for (const tipo of [...FORMAS].sort((a, b) => perto(a) - perto(b))) { melhor = achar(tipo, bx, bz); if (melhor !== null) break; }
     if (melhor !== null) { lista.push(melhor); guardar(melhor); }
@@ -109,7 +114,7 @@ function sortear(largura: number, altura: number, aberto: Aberto): Forma[] {
   function achar(tipo: NomeDaForma, bx: number, bz: number): Forma | null {
     let melhor: Forma | null = null; let nota = 0;
     for (let k = 0; k < 18; k += 1) {
-      const x = (bx + 0.08 + 0.84 * daCelula(bx, bz, 301 + k)) * QUADRA; const z = (bz + 0.08 + 0.84 * daCelula(bx, bz, 320 + k)) * QUADRA;
+      const x = o.gx + (bx + 0.08 + 0.84 * daCelula(bx, bz, 301 + k)) * QUADRA; const z = o.gy + (bz + 0.08 + 0.84 * daCelula(bx, bz, 320 + k)) * QUADRA;
       let f: Forma; let vale: number;
       if (tipo === 'lajedo' || tipo === 'greta') {
         const cheio = (tipo === 'lajedo' ? 1.05 : 1.25) + 0.75 * daCelula(bx, bz, 339); const raio = cheio * (k < 7 ? 1 : k < 13 ? 0.75 : 0.55);
@@ -118,7 +123,7 @@ function sortear(largura: number, altura: number, aberto: Aberto): Forma[] {
       } else {
         const leito = tipo === 'leito'; const folga = leito ? 0.62 + 0.38 * daCelula(bx, bz, 339) : 0.4;
         if (!serve(x, z, folga)) continue;
-        f = caminho(tipo, x, z, folga, leito ? 8 : 9, daCelula(bx, bz, 360 + k) * 6.283, 380 + k, serve); vale = f.nos.length;
+        f = caminho(tipo, x, z, folga, leito ? 8 : 9, daCelula(bx, bz, 360 + k) * 6.283, 380 + k, serve, o); vale = f.nos.length;
         if (vale < 7) continue;
       }
       if (vale > nota) { nota = vale; melhor = f; }
@@ -127,10 +132,10 @@ function sortear(largura: number, altura: number, aberto: Aberto): Forma[] {
   }
 }
 
-export function criarFormas(largura: number, altura: number, aberto: Aberto): FormasDoChao {
+export function criarFormas(largura: number, altura: number, aberto: Aberto, origem: Origem = CANTO): FormasDoChao {
   const w = largura * PONTOS_DA_FORMA; const h = altura * PONTOS_DA_FORMA;
   const dados = new Uint8Array(w * h * 4);
-  const lista = sortear(largura, altura, aberto);
+  const lista = sortear(largura, altura, aberto, origem);
   for (const { tipo, nos } of lista) {
     const canal = FORMAS.indexOf(tipo);
     for (let k = 0; k + 1 < nos.length; k += 1) {
@@ -169,7 +174,7 @@ export interface Beiras {
 }
 
 /** A areia e a terra boa da regra, com a beira que o vento e a agua fizeram: a mancha e a do mapa, mas o degrau da celula nao se ve. */
-export function criarBeiras(codigos: Uint8Array, largura: number, altura: number, codigoDe: (terreno: string) => number, ruas: readonly (readonly (readonly [number, number])[])[]): Beiras {
+export function criarBeiras(codigos: Uint8Array, largura: number, altura: number, codigoDe: (terreno: string) => number, ruas: readonly (readonly (readonly [number, number])[])[], origem: Origem = CANTO): Beiras {
   const P = PONTOS_DA_BEIRA; const w = largura * P; const h = altura * P;
   const onda = (x: number, z: number, sal: number): number => {
     const x0 = Math.floor(x); const z0 = Math.floor(z); const fx = suave(0, 1, x - x0); const fz = suave(0, 1, z - z0);
@@ -190,7 +195,7 @@ export function criarBeiras(codigos: Uint8Array, largura: number, altura: number
     for (let z = 0; z < altura; z += 1) for (let x = 0; x < largura; x += 1) if (tem(x, z)) for (let j = 0; j < P; j += 1) dentro.fill(1, (z * P + j) * w + x * P, (z * P + j) * w + (x + 1) * P);
     const d = borrar(distanciaComSinal(dentro, w, h, ALCANCE * 2 * P), w, h, 2);
     for (let i = 0; i < d.length; i += 1) {
-      const x = (i % w) / P; const z = Math.floor(i / w) / P;
+      const x = (i % w) / P - origem.gx; const z = Math.floor(i / w) / P - origem.gy;
       dados[i * 4 + canal] = gravar(d[i]! / P - larga + quanto * (onda(x / 2.4, z / 2.4, sal) * 1.4 + onda(x / 1.4 + z * 0.13, z / 1.4 - x * 0.17, sal + 1) * 1.5 + onda(x / 0.7, z / 0.7 + x * 0.21, sal + 2) * 1.6));
     }
   };

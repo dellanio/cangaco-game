@@ -4076,3 +4076,10 @@ letra do menu, abas, fala, botão de recolher), sem novo julgamento. O que ele a
 - **Visto na foto, sem conserto:** em 1366 o título da casa aberta ("Moinho") encosta na moldura de cima. O operador revisa a HUD por outro caminho.
 
 **Arquivo (tags no GitHub):** `arquivo/rascunho-*` (oito), `arquivo/migracao-threejs`, `arquivo/prototipo-spike`, `arquivo/pedreiro-cutout`, `arquivo/teste-spritecook` e `arquivo/codex-fase2`. As três últimas foram recusadas pela proteção de e-mail do GitHub; a cópia arquivada tem o e-mail privado no autor, e os mesmos arquivos, datas e mensagens (comparados commit a commit). O hash da ponta original está na mensagem da tag.
+
+### 2026-12-29 — K-ARTE-CHAO-COM-DESENHO (o chão com desenho): o sorteio conta da origem do mundo
+- **Verificado:** o `npm run verify` completo do `0895e875` saiu 1. A suíte normal passou (565 arquivos, 4.289 testes); a deslocada teve 5 falhas, todas neste item. O chão entrou no `98d38f47` e só tinha passado pelo `verify:rapido`, que não roda o mundo deslocado.
+- **Causa:** `criarFormas` e `criarBeiras` sorteavam pela célula absoluta. No mundo deslocado saía outro desenho, com outros números.
+- **Conserto:** a regra do K-TERRENO-MUNDO-DESLOCADO (o mundo deslocado). O sorteio conta de `origemDoSorteio`, que no jogo é zero. No teste, a varredura das telas começa na origem, e não na célula fixa 0,0. Nenhum limite mudou.
+- **Medido:** no deslocado, 24 de 24 testes, com as mesmas telas e formas do normal (2.385/166, 1.546/142 e 6.373/348 nas fases 1, 4 e 8). Uma sonda, apagada depois, comparou as texturas com as do código anterior nos dez mapas: iguais byte a byte. A arte do jogo não mudou.
+- **Branches:** a pedido do operador, `codex/pedreiro-cutout` (GitHub e `cangaco-game`) e `3d/prototipo-spike` (GitHub) foram apagadas, depois de conferidas as tags `arquivo/pedreiro-cutout` e `arquivo/prototipo-spike`.

@@ -2,6 +2,7 @@
 import { Vector2 } from 'three';
 import type { DataTexture, IUniform, Scene } from 'three';
 import { terrenoDeRender } from '../../../render/mapa';
+import { origemDoSorteio } from '../../../sim/caatinga';
 import { gameData } from '../../../sim/data';
 import { faseNoTick, pesoDoInverno } from '../../../sim/clima';
 import type { Acervo } from '../acervo';
@@ -96,8 +97,8 @@ export function criarMundo(cena: Scene, acervo: Acervo): Mundo {
   ambiente.uNevoa.value = nevoa.textura;
   const luz = criarLuz(cena);
   const paisagem = criarPaisagem(gameData.mapa.id, (x, z) => x >= 0 && z >= 0 && x < largura && z < altura && codigos[z * largura + x] === codigoDe('rocha'));
-  const beiras = criarBeiras(codigos, largura, altura, codigoDe, paisagem.ruas);
-  const formas = criarFormas(largura, altura, chaoAberto(paisagem, alturas));
+  const beiras = criarBeiras(codigos, largura, altura, codigoDe, paisagem.ruas, origemDoSorteio('tree'));
+  const formas = criarFormas(largura, altura, chaoAberto(paisagem, alturas), origemDoSorteio('tree'));
   const terreno = criarTerreno(cena, ambiente, codigos, largura, altura, solo.textura, formas.textura, beiras.textura);
   const agua = criarAgua(cena, ambiente, alturas);
   const fracao: IUniform<number> = { value: 1 };

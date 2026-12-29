@@ -23,7 +23,8 @@ async function abrirFase(id: string) {
   const codigo = (t: string): number => (tipos as readonly string[]).indexOf(t);
   const em = (x: number, z: number): number => codigos[z * largura + x]!;
   const paisagem = criarPaisagem(id, (x, z) => x >= 0 && z >= 0 && x < largura && z < altura && em(x, z) === codigo('rocha'));
-  return { ...apoio, estado: fase.criarFase(id, sim.gameData), dados: sim.gameData, codigos, codigo, em, paisagem, largura, altura };
+  const { origemDoSorteio } = await import('../../src/sim/caatinga');
+  return { ...apoio, origem: origemDoSorteio('tree'), estado: fase.criarFase(id, sim.gameData), dados: sim.gameData, codigos, codigo, em, paisagem, largura, altura };
 }
 
 /** Soma acumulada: a area de uma janela em quatro leituras. */
@@ -50,7 +51,8 @@ describe('K-ARTE-CHAO-COM-DESENHO', () => {
     const livres = acumular(largura, altura, (x, z) => (aberta(x, z) ? 1 : 0));
     const areas = FORMAS.map((tipo) => acumular(largura, altura, (x, z) => (recurso.has(`${String(x)},${String(z)}`) ? 0 : areaNaCelula(formas, tipo, x, z))));
     let janelas = 0; let pior = 4; const pobres: string[] = [];
-    for (let z = 0; z + JANELA.z <= altura; z += 2) for (let x = 0; x + JANELA.x <= largura; x += 2) {
+    // o mapa da fase comeca na origem: no mundo deslocado, o capim que vem antes nao e de fase nenhuma
+    for (let z = t.origem.gy; z + JANELA.z <= altura; z += 2) for (let x = t.origem.gx; x + JANELA.x <= largura; x += 2) {
       if (livres(x, z) < 0.6 * JANELA.x * JANELA.z) continue;
       janelas += 1;
       const n = FORMAS.filter((tipo, i) => areas[i]!(x, z) >= MINIMO[tipo]).length;
@@ -91,7 +93,7 @@ describe('K-ARTE-CHAO-COM-DESENHO', () => {
 
   it.each(['fase-01-pianco', 'fase-02-patos', 'fase-05-campina-grande', 'fase-08-santa-rita', 'fase-10-cabedelo'])('%s: a areia e a terra boa ficam onde a regra manda, sem quina nem beira reta', async (id) => {
     const t = await abrirFase(id); const { largura, altura } = t;
-    const b = criarBeiras(t.codigos, largura, altura, t.codigo, []);
+    const b = criarBeiras(t.codigos, largura, altura, t.codigo, [], t.origem);
     for (const [qual, terreno] of [['areia', 'areia'], ['barro', 'campoArado']] as const) {
       let dentro = 0; let total = 0; let invade = 0;
       for (let z = 1; z + 1 < altura; z += 1) for (let x = 1; x + 1 < largura; x += 1) {
