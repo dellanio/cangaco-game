@@ -3950,3 +3950,7 @@ letra do menu, abas, fala, botão de recolher), sem novo julgamento. O que ele a
 **Interrompido:** `b7-campanha-no-build` parou na fase 1, sem resultado; não é prova. As evidências anteriores da pasta foram devolvidas como estavam.
 **Corrigido depois do registro acima:** a aba acesa vazava e o título da dica saía cortado em 1366; consertados em 58701bc7. O pior contraste medido depois foi 5,1:1.
 **Onde retomar:** `docs/propostas/2026-12-29-revisao-da-hud.md` traz as notas, os dez pedidos do avaliador com a situação de cada um, as ferramentas (`tools/sertao/hud/`) e as provas que valem e as que faltam.
+
+## 2026-12-29 — pendências registradas para outra ferramenta continuar
+**Pedido do operador:** registrar todo o trabalho pendente para uma sessão do ChatGPT. Está em `docs/propostas/2026-12-29-pendencias-para-continuar.md`, e o `docs/HANDOFF.md` aponta para lá.
+**Verificado no placar, em `81e1f026`:** de 65 casos, 15 valem, 48 venceram porque as entradas mudaram, `b8-paginas` está reprovado (três texturas de `/three.html` fora do Git) e `b8-sessenta-minutos` nunca rodou. O fechamento não tem registro.
