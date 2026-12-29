@@ -7,7 +7,8 @@ import type { GameState } from '../../../sim/state';
 import { hpMaximoDoTipo } from '../../../sim/vida';
 import { nomeDaTropa } from '../../../ui/painel-grupo';
 import type { Coberto } from '../visao/camera';
-import { iconeDaMercadoria } from './icones';
+import { arrumarPainelDaCasa } from './arrumacao';
+import { iconeDoRecurso } from './icones';
 
 const textos = temaSertao.hudGibao;
 const criar = <K extends keyof HTMLElementTagNameMap>(tipo: K, classe: string, texto = ''): HTMLElementTagNameMap[K] => {
@@ -142,7 +143,7 @@ function porPrecos(dados: GameData): void {
     const linha = criar('span', 'preco');
     for (const m of ['timber', 'stone'] as const) {
       const icone = criar('img', '');
-      icone.src = iconeDaMercadoria(m) ?? '';
+      icone.src = iconeDoRecurso(m) ?? '';
       icone.alt = temaSertao.mercadorias[m];
       linha.append(icone, criar('b', '', String(predio[m])));
     }
@@ -186,6 +187,7 @@ export function montarHudGibao(o: {
   cobrir(beiras: Coberto): void;
 }): HudGibao {
   montarPlaca();
+  arrumarPainelDaCasa(o.retratos);
   const tempo = montarTempo(o.relogio);
   const tropa = montarTropa(o.selecaoMilitar, (ids) => o.soldados(ids), o.dados, o.retratos);
   const retangulo = (id: string): DOMRect[] => { const e = document.getElementById(id); return e === null || !e.checkVisibility() ? [] : [e.getBoundingClientRect()]; };

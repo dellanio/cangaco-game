@@ -81,7 +81,7 @@ import { montarRelogioDoSol } from '../../ui/relogio-do-sol';
 import type { Acervo } from './acervo';
 import { ligarDiagnostico } from './diagnostico';
 import { bandoDoDesfecho, CENTRO_DO_DESFECHO, PARADA_DO_BANDO } from './desfecho';
-import { iconeDaMercadoria, iconeDoPredio, retratoDoPersonagem, retratosDaTropa } from './interface/icones';
+import { iconeDaMercadoria, iconeDoPredio, iconeDoRecurso, retratoDoPersonagem, retratosDaTropa } from './interface/icones';
 import { montarHudGibao } from './interface/hud-gibao';
 import { montarPalco } from './palco';
 import type { Palco } from './palco';
@@ -263,7 +263,7 @@ export function iniciarPartida(o: OpcoesDaPartida): void {
   const hud = montarHud();
   const relogioDoSol = montarRelogioDoSol(gameData.clima.ciclo.length, gameData.tempo.tickMs);
   const grupos = Object.fromEntries(Object.entries(gameData.economia.grupos).filter((par): par is [string, string[]] => Array.isArray(par[1])));
-  const barraRapida = montarBarraRapida(configDaBarraRapida as ConfigDaBarra, grupos, iconeDaMercadoria);
+  const barraRapida = montarBarraRapida(configDaBarraRapida as ConfigDaBarra, grupos, iconeDoRecurso);
   const estatisticas = montarEstatisticas();
   const distribuicao = montarDistribuicao(enviar);
   const avisoDoTempo = montarAvisoDoTempo();

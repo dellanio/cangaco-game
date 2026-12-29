@@ -2,11 +2,12 @@
 import { describe, expect, it, vi } from 'vitest';
 import type { GameState } from '../../src/sim/state';
 import { hpMaximoDoTipo } from '../../src/sim/vida';
+import { cheioDoTrilho, motivoDeTodas, ordemDoMenu } from '../../src/three/sertao/interface/arrumacao';
 import { cobertoPelaHud, corDaVida, tropaPorTipo } from '../../src/three/sertao/interface/hud-gibao';
 import { dentroDoMapa, INCLINACAO_INICIAL, NADA_COBERTO, projetar } from '../../src/three/sertao/visao/camera';
 import { gameData } from '../../src/sim/data';
 
-vi.mock('../../src/three/sertao/interface/icones', () => ({ iconeDaMercadoria: () => null }));
+vi.mock('../../src/three/sertao/interface/icones', () => ({ iconeDoRecurso: () => null }));
 
 const r = (left: number, top: number, right: number, bottom: number) => ({ left, top, right, bottom });
 const mapa = { largura: 128, altura: 128 };
@@ -30,6 +31,21 @@ describe('K-TELA-HUD-GIBAO', () => {
   it('sem nada coberto, a camera e a de antes', () => {
     const v = { x: 3, z: 120, pxPorCelula: 44, inclinacao: INCLINACAO_INICIAL, largura: 1500, altura: 900 };
     expect(dentroDoMapa(v, mapa, NADA_COBERTO)).toEqual(dentroDoMapa(v, mapa));
+  });
+  it('o motivo que vale para todos sai uma vez; com um diferente, cada um diz o seu', () => {
+    expect(motivoDeTodas(['sem recruta', 'sem recruta', 'sem recruta'])).toBe('sem recruta');
+    expect(motivoDeTodas(['sem recruta', 'falta Facao'])).toBeNull();
+    expect(motivoDeTodas(['sem recruta', null])).toBeNull();
+    expect(motivoDeTodas(['sem recruta'])).toBeNull();
+    expect(motivoDeTodas([])).toBeNull();
+  });
+  it('o menu abre pela acao principal, e o continuar apagado vai para o fim', () => {
+    const acoes = ['aprender', 'continuar', 'novo', 'amigos', 'carregar', 'ajuda', 'opcoes'];
+    expect(ordemDoMenu(acoes, false)).toEqual(['novo', 'aprender', 'amigos', 'carregar', 'ajuda', 'opcoes', 'continuar']);
+    expect(ordemDoMenu(acoes, true)).toEqual(['continuar', 'novo', 'aprender', 'amigos', 'carregar', 'ajuda', 'opcoes']);
+  });
+  it('o trilho enche na proporcao do valor', () => {
+    expect([cheioDoTrilho(0, 0, 1), cheioDoTrilho(0.25, 0, 1), cheioDoTrilho(7, 5, 9), cheioDoTrilho(3, 3, 3), cheioDoTrilho(9, 0, 5)]).toEqual([0, 25, 50, 0, 100]);
   });
   it('a tropa vem por tipo, com quantos e a vida media; quem morreu nao conta', () => {
     const maximo = hpMaximoDoTipo('militia', gameData) ?? 0;

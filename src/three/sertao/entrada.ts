@@ -2,6 +2,7 @@
 // depois da escolha). As regras de escolha, de sala e de save sao as mesmas das outras paginas.
 import './interface/pele.css';
 import './interface/gibao.css';
+import { arrumarMenu, encherTrilhos } from './interface/arrumacao';
 import { iniciarSeHouverWebgl } from '../../render/webgl';
 import { abreNoMenu, escolhaDaUrl, estadoDaEscolha, estadoNovo, opcoesDeNivelNaTela, opcoesDePazNaTela } from '../../escolha-da-partida';
 import type { EscolhaDaPartida } from '../../escolha-da-partida';
@@ -191,10 +192,12 @@ function abrirMenu(): Promise<void> {
       menu.fechar();
       void abrirSala(null, ajuda).then(pronto);
     });
+    arrumarMenu();
   });
 }
 
 pedirFonteDoTitulo(document, window);
+encherTrilhos();
 
 void iniciarSeHouverWebgl(document, async () => {
   // ?entrar=<CODIGO> abre direto no saguao dessa sala; ?sala=nova, no pedido de nome para criar uma
