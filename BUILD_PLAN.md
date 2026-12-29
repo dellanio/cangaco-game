@@ -12323,3 +12323,7 @@ Como no KaM, `src/minimap/KM_MinimapGame.pas:113-123`: a célula com unidade gan
 #### K-TELA-HUD-MOVIMENTO — entrada da medição e seis quadros da vila
 1. Em tools/sertao/hud/medir.mjs, abrir uma partida pausada para a etapa de movimento de 1920 × 1080. Usar a vila do roteiro e retomar o tempo. Manter a entrada normal pelo menu, as quatro medições, a resolução, a espera máxima, os intervalos e as regras atuais.
 2. Executar o roteiro curto no build. Abrir os seis JPEGs e confirmar a dimensão, os quadros distintos e o avanço da simulação durante a captura. Registrar cruzamentos e margens medidos sem ocultar pendências.
+
+#### K-TELA-HUD-TEMPO — sincronizar a indicação de pausa e velocidade
+1. Em sertao.html, ao mudar a velocidade ou alternar a pausa por clique, atualizar os indicadores no próprio evento conforme o estado real do relógio. Preservar a atualização por quadro para comandos externos, restrições de rede, layout e animação de saída.
+2. No build, em 1366 × 768 e 1920 × 1080, conferir 3×, retomada, 1× e pausa no clique e aos 300 ms. Medir separadamente o estado lógico, a saída de até 150 ms sem clique no conteúdo e a reabertura da mesa pela aba e pelo botão. Não alterar o teste geral nem seus limites.
