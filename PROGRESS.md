@@ -3936,3 +3936,11 @@ Verificado em 1366×768 e 1920×1080, por `telas.mjs --partes tropa` (ensaio em 
 - a marca roxa entrou no mesmo lote da barra da vida: desenha depois dos corpos e da fumaça, e a barra passa por cima dela. Ganhou beira de osso com um fio escuro por fora, e nunca fica com menos de 9 pontos de largura;
 - a mesa da tropa mostra "Ameaça" com as formas que estão à vista: arma de mão, tiro e cavalo. Sem ameaça, a linha some. Com 6, 8 e 13 classes ela não cobre nada;
 - o disco do bando fica debaixo do cavalo nos oito rumos (0,04 célula do centro; o aceite pede até 0,12). Antes ia até 0,48 para o sul, em cima da sombra. O teste de K-ARTE-RECORTE-RODADAS que pedia o recuo antigo foi trocado por este aceite.
+## 2026-12-29 — K-ARTE-IMPACTO-POR-ARMA (cada arma deixa a sua marca, e o erro só marca o chão)
+
+**Verificado** (teste próprio com 60 contra 60 em 400 passos: 152 acertos de bala, 120 de pedra e flecha, 548 erros de tiro e 218 no chão; `golpe-na-tela.mjs` com código 0 nos dois perfis, fotos abertas):
+- bala que acerta abre um leque no rumo do tiro; pedra e flecha quebram em três cacos, com lascas que quicam. Talho, estocada, erro e clarão continuam, e as seis formas são diferentes. Isto troca a estrela pedida em K-ARTE-GOLPE-POR-ARMA;
+- tiro perdido levanta torrões e deixa um furo no chão por 2 s de jogo, atrás de quem escapou e um pouco para o lado. Nenhuma marca quente nasce no corpo dele. O furo só nasce onde o lado vê;
+- com 300 em combate a 3×, o pedaço do anel reservado ao golpe não enche (teste de K-ARTE-GOLPE-QUE-SE-LE).
+- **Erro pego só pela foto:** o furo passava nos testes e não aparecia, porque a face dele estava virada para baixo.
+- **Falta medir:** o desempenho de 300 em combate, junto com a matriz da próxima rodada.

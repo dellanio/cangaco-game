@@ -1,6 +1,6 @@
 // O tamanho e a forca de cada resposta do golpe, e a conta que diz quanto dela se ve na tela. O shader das particulas le as mesmas
 // constantes: o que o teste mede e o que a placa desenha.
-export const JEITO = { bafo: 0, poeira: 1, lasca: 2, fagulha: 3, chama: 4, estrela: 5, arco: 6, talho: 7, estocada: 8 } as const;
+export const JEITO = { bafo: 0, poeira: 1, lasca: 2, fagulha: 3, chama: 4, estrela: 5, arco: 6, talho: 7, estocada: 8, jato: 9, quebra: 10, cova: 11 } as const;
 
 /** Vista de longe, a resposta do golpe cresce em volta do proprio lugar: ate `CRESCE` a mais, entre estes dois zooms (pontos por celula). */
 export const CRESCE = 0.9;
@@ -28,15 +28,21 @@ export interface Receita {
 export const RECEITA = {
   fumacaDoTiro: { jeito: JEITO.poeira, vida: 1.3, r0: 0.12, r1: 0.46, forca: 0.95 },
   clarao: { jeito: JEITO.estrela, vida: 0.14, r0: 0.17, r1: 0.23, forca: 1 },
-  pancada: { jeito: JEITO.estrela, vida: 0.30, r0: 0.125, r1: 0.185, forca: 0.95 },
+  pancada: { jeito: JEITO.jato, vida: 0.32, r0: 0.21, r1: 0.31, forca: 0.95 },
   talho: { jeito: JEITO.talho, vida: 0.30, r0: 0.17, r1: 0.24, forca: 0.95 },
   estocada: { jeito: JEITO.estocada, vida: 0.28, r0: 0.18, r1: 0.26, forca: 0.95 },
-  pedrada: { jeito: JEITO.estrela, vida: 0.24, r0: 0.10, r1: 0.14, forca: 0.95 },
+  pedrada: { jeito: JEITO.quebra, vida: 0.28, r0: 0.14, r1: 0.19, forca: 0.95 },
   saidaDoTiro: { jeito: JEITO.poeira, vida: 0.55, r0: 0.07, r1: 0.24, forca: 0.95 },
   erro: { jeito: JEITO.arco, vida: 0.30, r0: 0.13, r1: 0.17, forca: 0.9 },
   poeiraDaCarreira: { jeito: JEITO.poeira, vida: 0.95, r0: 0.14, r1: 0.44, forca: 0.95 },
   poeiraDaQueda: { jeito: JEITO.poeira, vida: 1.1, r0: 0.16, r1: 0.48, forca: 0.95 },
   lasca: { jeito: JEITO.lasca, vida: 0.5, r0: 0.045, r1: 0.03, forca: 1 },
+  /** O pedaco de pedra, ou de madeira da flecha, que salta de quem apanhou e quica no chao. */
+  estilhaco: { jeito: JEITO.lasca, vida: 0.9, r0: 0.045, r1: 0.035, forca: 1 },
+  /** A terra que o tiro perdido arranca. */
+  torrao: { jeito: JEITO.lasca, vida: 0.7, r0: 0.05, r1: 0.035, forca: 1 },
+  /** O furo no chao: a vista por dois segundos de jogo, e some. */
+  cova: { jeito: JEITO.cova, vida: 2.5, r0: 0.25, r1: 0.25, forca: 0.95 },
   fagulha: { jeito: JEITO.fagulha, vida: 0.22, r0: 0.05, r1: 0.02, forca: 1 },
 } as const satisfies Readonly<Record<string, Receita>>;
 

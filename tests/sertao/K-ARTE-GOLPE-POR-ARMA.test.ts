@@ -21,9 +21,10 @@ describe('K-ARTE-GOLPE-POR-ARMA a marca de cada arma', () => {
   ] as const)('%s', (_nome, arma, jeito, marca) => { expect(marcaDoGolpe(arma, jeito)).toBe(marca); });
 
   it('as formas sao diferentes entre si e da do erro, e se veem em todo zoom em que aparecem', () => {
-    const { talho, estocada, pancada, pedrada, erro } = RECEITA;
-    expect(new Set([talho, estocada, pancada, erro].map((r) => r.jeito)).size).toBe(4);
-    expect(pedrada.jeito).toBe(JEITO.estrela);
+    // K-ARTE-IMPACTO-POR-ARMA: bala e pedra deixam de repetir a estrela do clarao
+    const { talho, estocada, pancada, pedrada, erro, clarao } = RECEITA;
+    expect(new Set([talho, estocada, pancada, pedrada, erro, clarao].map((r) => r.jeito)).size).toBe(6);
+    expect([pancada.jeito, pedrada.jeito]).toEqual([JEITO.jato, JEITO.quebra]);
     for (const r of [talho, estocada, pancada, pedrada]) {
       expect(diametroNaTela(r, 44)).toBeGreaterThanOrEqual(14);
       expect(diametroNaTela(r, MIUDO_ENTRE[1])).toBeGreaterThanOrEqual(10);

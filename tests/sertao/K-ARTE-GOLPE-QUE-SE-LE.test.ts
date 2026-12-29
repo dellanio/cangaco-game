@@ -9,7 +9,7 @@ import { MISTURADA, tropasFrenteAFrente } from '../helpers/batalha-ate-o-fim';
 import { abrirTela } from './apoio';
 
 const PISO: Readonly<Record<keyof typeof RECEITA, number>> = {
-  fumacaDoTiro: 18, clarao: 10, pancada: 14, talho: 14, estocada: 14, pedrada: 10, saidaDoTiro: 10, erro: 12, poeiraDaCarreira: 16, poeiraDaQueda: 18, lasca: 3, fagulha: 3,
+  fumacaDoTiro: 18, clarao: 10, pancada: 14, talho: 14, estocada: 14, pedrada: 10, saidaDoTiro: 10, erro: 12, poeiraDaCarreira: 16, poeiraDaQueda: 18, lasca: 3, fagulha: 3, estilhaco: 3, torrao: 3, cova: 10,
 };
 
 function mandarTodos(s: GameState): GameState {
@@ -31,10 +31,11 @@ describe('K-ARTE-GOLPE-QUE-SE-LE', () => {
   });
 
   it('pancada e erro sao formas diferentes, e as marcas nao tapam a figura', () => {
-    expect(RECEITA.pancada.jeito).toBe(JEITO.estrela);
+    expect(RECEITA.pancada.jeito).toBe(JEITO.jato);
     expect(RECEITA.erro.jeito).toBe(JEITO.arco);
-    for (const [nome, r] of Object.entries(RECEITA)) {
-      if (r.jeito === JEITO.estrela || r.jeito === JEITO.arco) expect(r.vida, nome).toBeLessThanOrEqual(0.35);
+    // o furo fica no chao, embaixo dos corpos: nao tapa ninguem
+    for (const [nome, r] of Object.entries(RECEITA)) if (r.jeito !== JEITO.cova) {
+      if (r.jeito === JEITO.estrela || r.jeito === JEITO.arco || r.jeito === JEITO.jato || r.jeito === JEITO.quebra) expect(r.vida, nome).toBeLessThanOrEqual(0.35);
       else for (let t = 0.35; t < r.vida; t += 0.05) if (r.jeito !== JEITO.lasca && r.jeito !== JEITO.fagulha) expect(forcaEm(r, t / r.vida), `${nome} aos ${t.toFixed(2)} s`).toBeLessThanOrEqual(0.75);
     }
   });

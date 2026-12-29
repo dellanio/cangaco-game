@@ -24,9 +24,11 @@ const BAFO = 0.34;
 const BAFO_DO_FOGAO = 0.62;
 /** Segundos de jogo entre duas linguas de fogo da mesma casa. */
 const ENTRE_CHAMAS = 0.035;
+/** Quanto o furo do tiro perdido sai da linha do tiro, em celulas. */
+const DE_LADO = 0.40;
 /** Passos em que o entulho ainda fumega. */
 const FUMEGA = 260;
-const COR = { fumaca: [0.62, 0.57, 0.51], fuligem: [0.10, 0.085, 0.075], poeira: [0.55, 0.40, 0.26], lasca: [0.42, 0.26, 0.13], sangue: [0.30, 0.03, 0.02], fogo: [1.0, 0.24, 0.025], brasa: [1.0, 0.62, 0.20], aco: [1.0, 0.93, 0.74], luz: [0.88, 0.95, 1.0], polvora: [0.86, 0.83, 0.77], clarao: [1.0, 0.72, 0.22], po: [0.80, 0.66, 0.47], pancada: [1.0, 0.80, 0.28], mortal: [0.90, 0.10, 0.04], vento: [0.80, 0.88, 0.94] } as const;
+const COR = { fumaca: [0.62, 0.57, 0.51], fuligem: [0.10, 0.085, 0.075], poeira: [0.55, 0.40, 0.26], lasca: [0.42, 0.26, 0.13], sangue: [0.30, 0.03, 0.02], fogo: [1.0, 0.24, 0.025], brasa: [1.0, 0.62, 0.20], aco: [1.0, 0.93, 0.74], luz: [0.88, 0.95, 1.0], polvora: [0.86, 0.83, 0.77], clarao: [1.0, 0.72, 0.22], po: [0.80, 0.66, 0.47], torrao: [0.34, 0.20, 0.10], monte: [0.40, 0.25, 0.135], caco: [0.95, 0.90, 0.78], pancada: [1.0, 0.80, 0.28], mortal: [0.90, 0.10, 0.04], vento: [0.80, 0.88, 0.94] } as const;
 
 export interface Efeitos {
   readonly particulas: Particulas;
@@ -69,8 +71,15 @@ export function criarEfeitos(cena: Scene, a: Ambiente, acervo: Acervo, alturas: 
   const respingo = (g: Golpe, y: number, quantas: number): void => {
     for (let i = 0; i < quantas; i += 1) soltar(RECEITA.lasca, g.x + s(0.05), y + 0.6 + s(0.05), g.z + s(0.05), g.dx * 0.8 + s(0.6), 0.7 + p.acaso() * 0.8, g.dz * 0.8 + s(0.6), COR.sangue);
   };
+  /** O tiro que se perdeu: o chao salta atras de quem escapou, e o furo fica. So onde este lado ve. */
+  function furar(x: number, z: number, dx: number, dz: number, visao: VisaoLocal): void {
+    if (!visao.vejo(x, z)) return;
+    soltar(RECEITA.cova, x, alturas.em(x, z), z, 0, 0, 0, COR.monte);
+    for (let i = 0; i < 4; i += 1) soltar(RECEITA.torrao, x + s(0.04), alturas.em(x, z) + 0.05, z + s(0.04), dx * 0.5 + s(0.45), 1.0 + p.acaso() * 0.6, dz * 0.5 + s(0.45), COR.torrao);
+    poeira(x, z, 2, 0.06, 0.7);
+  }
   /** Um golpe, uma resposta. O acerto deixa a marca da arma no corpo; o erro, so o vento da lamina na frente de quem bateu; no chao, so terra; quem cai levanta po. */
-  function golpear(g: Golpe): void {
+  function golpear(g: Golpe, visao: VisaoLocal): void {
     const y = alturas.em(g.x, g.z);
     if (g.tipo === 'disparo') {
       if (g.arma !== 'virote') return;
@@ -80,9 +89,12 @@ export function criarEfeitos(cena: Scene, a: Ambiente, acervo: Acervo, alturas: 
       for (let i = 0; i < 3; i += 1) soltar(RECEITA.fagulha, x, alto, z, g.dx * 1.6 + s(0.7), 0.4 + p.acaso() * 0.6, g.dz * 1.6 + s(0.7), COR.brasa);
     } else if (g.tipo === 'acerto') {
       const marca = marcaDoGolpe(g.arma, gente.vivos.get(g.de)?.jeito ?? null); const rumo = naTela(g.dx, g.dz);
-      // o talho atravessa o corpo; a estocada entra no rumo do golpe; a estrela cai de qualquer jeito
-      const giro = marca === 'talho' ? rumo + 0.25 + s(0.08) : marca === 'estocada' ? rumo : p.acaso();
-      soltar(RECEITA[marca], g.x - g.dx * 0.12, y + 0.58, g.z - g.dz * 0.12, 0, 0, 0, g.matou ? COR.mortal : COR.pancada, giro);
+      // o talho atravessa o corpo; a estocada e o jato da bala vao no rumo do golpe; a pedra quebra de qualquer jeito
+      const giro = marca === 'talho' ? rumo + 0.25 + s(0.08) : marca === 'pedrada' ? p.acaso() : rumo;
+      // o leque da bala passa do corpo: nasce onde ela entra
+      const avanca = marca === 'pancada' ? 0.16 : -0.12;
+      soltar(RECEITA[marca], g.x + g.dx * avanca, y + 0.58, g.z + g.dz * avanca, 0, 0, 0, g.matou ? COR.mortal : marca === 'pedrada' ? COR.caco : COR.pancada, giro);
+      if (marca === 'pedrada') for (let i = 0; i < 4; i += 1) soltar(RECEITA.estilhaco, g.x - g.dx * 0.12, y + 0.58, g.z - g.dz * 0.12, -g.dx * 0.7 + s(0.7), 0.5 + p.acaso() * 0.6, -g.dz * 0.7 + s(0.7), COR.caco);
       if (marca === 'pancada') for (let i = 0; i < 2; i += 1) soltar(RECEITA.saidaDoTiro, g.x + g.dx * 0.22, y + 0.55, g.z + g.dz * 0.22, g.dx * (0.9 + i * 0.5) + s(0.12), 0.15, g.dz * (0.9 + i * 0.5) + s(0.12), COR.po);
       respingo(g, y, g.matou ? 6 : 3);
       // o corpo bate no chao meio segundo depois
@@ -92,8 +104,9 @@ export function criarEfeitos(cena: Scene, a: Ambiente, acervo: Acervo, alturas: 
       const quem = g.arma === 'corpo' ? gente.vivos.get(g.de) : undefined;
       const [x, z] = quem === undefined ? [g.x - g.dx * 0.75, g.z - g.dz * 0.75] : [quem.x1 + g.dx * 0.22, quem.z1 + g.dz * 0.22];
       if (g.arma === 'corpo') soltar(RECEITA.erro, x, y + 0.55, z, 0, 0, 0, COR.vento, naTela(g.dx, g.dz));
-      else poeira(g.x + g.dx * 0.42, g.z + g.dz * 0.42, 2, 0.06, 0.7);
-    } else if (g.tipo === 'chao') poeira(g.x + g.dx * 0.08, g.z + g.dz * 0.08, 3, 0.07, 0.75);
+      // atras de quem escapou e um pouco para o lado: na linha do tiro, o corpo dele taparia o furo
+      else { const lado = p.acaso() < 0.5 ? DE_LADO : -DE_LADO; furar(g.x + g.dx * 0.42 - g.dz * lado, g.z + g.dz * 0.42 + g.dx * lado, g.dx, g.dz, visao); }
+    } else if (g.tipo === 'chao') furar(g.x + g.dx * 0.08, g.z + g.dz * 0.08, g.dx, g.dz, visao);
     else if (g.tipo === 'casa') { lascas(g.x, y + 0.55, g.z, 3, COR.lasca); poeira(g.x - g.dx * 0.1, g.z - g.dz * 0.1, 1, 0.08, 0.6); }
     else for (let i = 0; i < 14; i += 1) { const v = (i / 14) * Math.PI * 2; p.nascer(agora(), JEITO.fagulha, g.x + Math.cos(v) * 0.3, y + 0.2 + p.acaso() * 0.5, g.z + Math.sin(v) * 0.3, Math.cos(v) * 0.35, 1.5 + p.acaso() * 0.6, Math.sin(v) * 0.35, 0.7 + p.acaso() * 0.4, 0.05, 0.02, ...COR.luz, 1); }
   }
@@ -119,7 +132,7 @@ export function criarEfeitos(cena: Scene, a: Ambiente, acervo: Acervo, alturas: 
         }
       }
       p.golpe = true;
-      for (const g of golpes) { contas[g.tipo] += 1; if (g.amigo) contas.amigo += 1; golpear(g); }
+      for (const g of golpes) { contas[g.tipo] += 1; if (g.amigo) contas.amigo += 1; golpear(g, visao); }
       p.golpe = false;
       casas.clear();
       for (const v of predios.naTela.values()) casas.set(v.id, { x: v.cx, z: v.cz, lado: v.lado });

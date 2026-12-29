@@ -68,9 +68,13 @@ const MOMENTOS = {
   // K-ARTE-GOLPE-POR-ARMA: a mesma vista para cada arma
   'arma-facao': acertoDe('corpo', 'militia', 'sword_fighter', 'axe_fighter'), 'arma-ferrao': acertoDe('corpo', 'pikeman'), 'arma-tiro': acertoDe('virote'), 'arma-bodoque': acertoDe('flecha'),
   erro: acharGolpe((g) => g.tipo === 'erro' && g.arma === 'corpo'),
+  // K-ARTE-IMPACTO-POR-ARMA: o erro da mesma arma, para por ao lado do acerto
+  'erro-tiro': acharGolpe((g) => g.tipo === 'erro' && g.arma === 'virote'), 'erro-bodoque': acharGolpe((g) => g.tipo === 'erro' && g.arma === 'flecha'),
   galope: galope(),
   queda: queda === null ? null : { ...queda, i: queda.i + 9 },
 };
+// tres passos depois do tiro perdido a terra ja saltou e o furo aparece
+for (const n of ['erro-tiro', 'erro-bodoque']) if (MOMENTOS[n] !== null) MOMENTOS[n].i += 3;
 // tres passos depois do disparo a fumaca ja abriu
 // K-ARTE-QUEDA-DO-CORPO: o corpo ja parado no chao, de perto e no zoom de trabalho
 MOMENTOS['caido-80'] = corpo === null ? null : { ...corpo, px: 80 }; MOMENTOS['caido-44'] = corpo;

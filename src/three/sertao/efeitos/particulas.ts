@@ -24,11 +24,18 @@ void main() {
   if (k < 0.0 || k >= 1.0) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); vMundo = vec3(0.0); return; }
   vec3 p = iOnde.xyz + iRumo.xyz * idade;
   float r = mix(iForma.x, iForma.y, iForma.z < 1.5 ? sqrt(k) : k);
-  bool marca = iForma.z > 4.5; bool chama = iForma.z > 3.5 && !marca; bool nuvem = iForma.z < 1.5;
+  bool cova = iForma.z > 10.5; bool marca = iForma.z > 4.5 && !cova; bool chama = iForma.z > 3.5 && !marca; bool nuvem = iForma.z < 1.5;
   // vista de longe, a resposta do golpe cresce: sem isto a lasca tem um ponto e a fumaca do tiro some no chapeu
-  if (iForma.z > 0.5 && !chama) r *= 1.0 + CRESCE * (1.0 - smoothstep(${CRESCE_ENTRE[0].toFixed(1)}, ${CRESCE_ENTRE[1].toFixed(1)}, uPx));
-  if (!nuvem && !chama && !marca) r = max(r, ${PISO_DO_MIUDO.toFixed(2)} / uPx);
+  if (iForma.z > 0.5 && !chama && !cova) r *= 1.0 + CRESCE * (1.0 - smoothstep(${CRESCE_ENTRE[0].toFixed(1)}, ${CRESCE_ENTRE[1].toFixed(1)}, uPx));
+  if (!nuvem && !chama && !marca && !cova) r = max(r, ${PISO_DO_MIUDO.toFixed(2)} / uPx);
   if (!nuvem && !chama) r *= smoothstep(${MIUDO_ENTRE[0].toFixed(1)}, ${MIUDO_ENTRE[1].toFixed(1)}, uPx);
+  if (cova) {
+    // o furo e do chao: deitado no relevo, embaixo de quem passa por cima. O menos vira a face para o ceu
+    float ca = cos(iForma.w * 6.28318); float sa = sin(iForma.w * 6.28318);
+    p.xz += mat2(ca, sa, -sa, ca) * (position.xy * r * vec2(1.0, -0.86));
+    p.y = alturaDoChao(p.xz) + 0.035;
+    vMundo = p; gl_Position = projectionMatrix * viewMatrix * vec4(p, 1.0); return;
+  }
   if (marca) {
     // a marca abre num estalo e fica no lugar
     r *= 0.55 + 0.45 * smoothstep(0.0, 0.22, k);
@@ -41,8 +48,10 @@ void main() {
     p.xz += uVento * idade * idade * 0.16 * leve;
     p.x += sin(idade * 1.7 + iForma.w * 40.0) * 0.05 * idade;
   } else {
-    p.y -= 2.4 * idade * idade;
-    float chao = alturaDoChao(p.xz) + 0.02;
+    // cai, bate no chao e quica uma vez, mais baixo
+    float chao = alturaDoChao(p.xz) + 0.02; float alto = max(0.0, iOnde.y - chao);
+    float bate = (iRumo.y + sqrt(iRumo.y * iRumo.y + 9.6 * alto)) / 4.8; float volta = max(0.0, idade - bate);
+    p.y = idade < bate ? iOnde.y + iRumo.y * idade - 2.4 * idade * idade : chao + max(0.0, 0.42 * (4.8 * bate - iRumo.y) * volta - 2.4 * volta * volta);
     p.y = max(p.y, chao);
   }
   vMundo = p;
@@ -59,7 +68,16 @@ varying vec2 vQ; varying vec4 vC; varying float vJeito; varying float vK; varyin
 void main() {
   float d = length(vQ); float a;
   vec3 cor = vC.rgb;
-  if (vJeito > 4.5) {
+  if (vJeito > 10.5) {
+    // o furo do tiro perdido: buraco escuro e a terra que saiu dele em volta
+    float mao = texture2D(uRuido, vQ * 0.31 + vSemente * 5.0).r - 0.5; float e = d + mao * 0.35;
+    // a terra jogada cai mais para um lado, e em torroes: beira de mao, sem desenho que se repita
+    float solta = texture2D(uRuido, vQ * 1.15 + vSemente * 3.0).g - 0.5;
+    float fora = 0.76 + 0.12 * vQ.x + solta * 0.55;
+    if (e > fora) discard;
+    cor = mix(vec3(0.030, 0.018, 0.012), vC.rgb * (0.70 + 0.5 * smoothstep(-0.6, 0.6, vQ.y)), smoothstep(0.38, 0.50, e));
+    a = mix(1.0, 0.85, step(0.5, e)) * (1.0 - smoothstep(fora - 0.10, fora, e)) * (1.0 - smoothstep(${MARCA_INTEIRA.toFixed(2)}, 1.0, vK));
+  } else if (vJeito > 4.5) {
     // o talho da xilogravura: miolo claro, beira escura
     if (d > 1.0) discard;
     float ang = atan(vQ.y, vQ.x); float beira; float miolo;
@@ -69,6 +87,20 @@ void main() {
       float alcance = 0.34 + 0.62 * ponta + 0.24 * curta;
       beira = 1.0 - smoothstep(alcance - 0.05, alcance, d);
       miolo = 1.0 - smoothstep(alcance * 0.70 - 0.05, alcance * 0.70, d);
+    } else if (vJeito > 9.5) {
+      // a pedra que quebra: tres cacos abrindo do ponto da batida
+      float gomo = (fract(ang / 2.0944 + 0.5) - 0.5) * 2.0944; float anda = d * cos(gomo); float lado = abs(d * sin(gomo));
+      float g = 0.30 * (1.0 - abs(anda - 0.52) / 0.46);
+      beira = 1.0 - smoothstep(g - 0.05, g, lado);
+      miolo = 1.0 - smoothstep(g * 0.62 - 0.05, g * 0.62, lado);
+    } else if (vJeito > 8.5) {
+      // o jato da bala: um leque de pontas que nasce onde ela entra e abre no rumo do tiro
+      vec2 q = vec2(vQ.x + 0.96, vQ.y); float longe = length(q) / 1.92; float abre = abs(atan(q.y, q.x));
+      float ponta = pow(abs(cos(abre * 9.0)), 1.6);
+      float alcance = (0.34 + 0.66 * ponta) * (1.0 - 0.75 * abre);
+      float cabe = 1.0 - smoothstep(0.52, 0.60, abre);
+      beira = (1.0 - smoothstep(alcance - 0.05, alcance, longe)) * cabe;
+      miolo = (1.0 - smoothstep(alcance * 0.76 - 0.06, alcance * 0.76, longe)) * (1.0 - smoothstep(0.42, 0.50, abre));
     } else if (vJeito > 7.5) {
       // a estocada: ponta comprida no rumo do golpe, com um fio de haste atras
       float g = vQ.x > 0.05 ? 0.34 * (1.0 - vQ.x) / 0.95 : 0.09 * smoothstep(-1.0, -0.5, vQ.x);
