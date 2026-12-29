@@ -4017,3 +4017,16 @@ Verificado em 1366×768 e 1920×1080, por `telas.mjs --partes tropa` (ensaio em 
 - **Por que a mediana pula:** a placa integrada trabalha em dois patamares por corrida, perto de 12,0 ou de 18,0 ms por quadro (66 ou 48 quadros por segundo). Nas matrizes de `2ee67358` e `de973fee` já era assim. A mediana depende de quantas das cinco corridas caem em cada um.
 - **O desenho novo não pesou:** no mesmo patamar, a placa foi de 12,0 para 12,3 ms e de 18,0 para 18,1 ms.
 - **Hipótese:** o patamar é o relógio da placa integrada. A primeira medida desta rodada foi ainda pior (processador e placa) por causa da máquina, e o que a ocupava não foi apurado.
+## 2026-12-29 — Sexta avaliação independente: 2,3 nos dois perfis; dois defeitos reais da interface consertados
+
+**Verificado:**
+- A sexta avaliação (código `00b4dc3d`) deu média 2,3 em alto e em leve, toda categoria com 2 ou mais e nenhuma reprovação automática. É o mínimo do aceite. As minhas notas, escritas antes, davam 2,8 e 2,7: ficam as menores.
+- Ela apontou Construir sempre aceso e o minimapa sem tropa. Os dois se confirmaram no código, e o segundo descumpria o GDD §8 ("Terreno, prédios, unidades, câmera"). O "Aperte H" que ela pede que suma já some no primeiro uso.
+- **K-TELA-MENU-DIZ-O-QUE-ESTA-ABERTO** (o botão da direita só acende com o quadro dele à vista): regra pura `abaAcesa`; com casa, com tropa ou com a mesa recolhida, nenhum aceso.
+- **K-TELA-TROPA-NO-MINIMAPA** (as unidades no minimapa, na cor do bando): os do lado sempre, os outros só à vista, ninguém de dentro de casa. A lista se refaz por estado novo. Na vila, as 12 da tropa têm a cor certa na célula delas.
+- O roteiro da mesa ganhou as duas conferências e passa em 1366 e 1920, perfil alto.
+
+**Fica aberto:**
+- **Aviso de ataque.** O GDD §8 pede o alerta "sob ataque"; ele foi deixado para quando houvesse combate (`docs/planos/F22-alertas-do-hud.md:67`) e nunca entrou. O KaM tem o dele, só para luta fora da tela (`src/game/notifications/KM_Alerts.pas:218,347`).
+- **Esc com tropa na mão não larga a tropa**, só a ferramenta e a casa (`src/input/teclado.ts:53`), e a ajuda diz "Larga o que está na mão". É assim nas três páginas; não mexi no controle.
+- As outras faltas da avaliação (couro no tronco, campo aberto, beiral, marca por arma) são acabamento acima do aceite.

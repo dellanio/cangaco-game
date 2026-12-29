@@ -4,6 +4,10 @@
  * `sim/data`. Quem pinta e `ui/minimapa.ts`; o terreno vem de `render/mapa.ts` pelo
  * `main.ts`.
  */
+import type { GameState } from '../sim/state';
+import { corDoBando } from './cor-do-bando';
+import { inimigosForaDaVista } from './nevoa';
+import { unidadesInvisiveis } from './visibilidade';
 
 /** O mapa enquadrado na caixa: `pxPorTile` igual nos dois eixos (proporcao mantida) e o
  *  desvio que centra o que sobrou. */
@@ -84,4 +88,32 @@ export function pixelsDoTerreno(terreno: {
     pixels.set([r ?? 0, g ?? 0, b ?? 0, 255], i * 4);
   });
   return pixels;
+}
+
+/** K-TELA-TROPA-NO-MINIMAPA — uma unidade no minimapa: a celula dela e a cor do bando. */
+export interface PontoDaUnidade {
+  readonly gx: number;
+  readonly gy: number;
+  readonly cor: string;
+}
+
+/**
+ * Quem o `lado` ve no minimapa, na ordem do estado: os dele sempre, os outros so a vista agora (GDD 6.5), e ninguem que
+ * esta dentro de casa. A cor e a do dono, como no KaM (`src/minimap/KM_MinimapGame.pas:113-123`).
+ */
+export function unidadesNoMinimapa(state: GameState, lado: number): readonly PontoDaUnidade[] {
+  const escondidos = inimigosForaDaVista(state, lado);
+  const deCasa = unidadesInvisiveis(state);
+  const pontos: PontoDaUnidade[] = [];
+  for (const id of state.unidades.ordem) {
+    const u = state.unidades.porId[id];
+    if (u === undefined || escondidos.has(id) || deCasa.has(id)) continue;
+    pontos.push({ gx: u.gx, gy: u.gy, cor: corDoBando(u.lado) });
+  }
+  return pontos;
+}
+
+/** O lado do ponto, em px de tela: a celula inteira, e nunca menos de 2 px, que num mapa grande ela sumiria. */
+export function ladoDoPonto(pxPorTile: number): number {
+  return Math.max(2, Math.ceil(pxPorTile));
 }

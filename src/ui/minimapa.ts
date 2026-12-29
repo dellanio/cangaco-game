@@ -1,4 +1,4 @@
-// D-TELA-02 — o minimapa: o terreno, os predios na cor do bando, a vista da camera, e o
+// D-TELA-02 — o minimapa: o terreno, os predios e as unidades na cor do bando, a vista da camera, e o
 // clique (ou o arrasto) que leva a camera. Um <canvas> no lugar do placeholder da moldura
 // (UI-barra-a); o carimbo de pausa e o contador da paz continuam por cima.
 //
@@ -12,8 +12,8 @@ import { LADO_DO_JOGADOR } from '../sim/state';
 import { nevoaNaTela, prediosInimigosForaDaVista, texturaDaNevoa } from '../render/nevoa';
 import type { CoresDaNevoa } from '../render/nevoa';
 import { corDoBando } from '../render/cor-do-bando';
-import { enquadrar, pixelsDoTerreno, retanguloNoMinimapa, tileDoMinimapa, vistaEmTiles } from '../render/minimapa';
-import type { Enquadro, RetanguloEmTiles } from '../render/minimapa';
+import { enquadrar, ladoDoPonto, pixelsDoTerreno, retanguloNoMinimapa, tileDoMinimapa, unidadesNoMinimapa, vistaEmTiles } from '../render/minimapa';
+import type { Enquadro, PontoDaUnidade, RetanguloEmTiles } from '../render/minimapa';
 
 export interface FonteDoMinimapa {
   readonly terreno: {
@@ -67,6 +67,7 @@ export function montarMinimapa(fonte: FonteDoMinimapa): Minimapa {
   nevoa.height = altura;
   const pixelsDaNevoa = new Uint8ClampedArray(largura * altura * 4);
   let estadoDaNevoa: GameState | null = null;
+  let pontos: readonly PontoDaUnidade[] = [];
   const comNevoa = nevoaNaTela(window.location.search);
   let enquadro: Enquadro = enquadrar(largura, altura, { largura: 1, altura: 1 });
 
@@ -90,6 +91,7 @@ export function montarMinimapa(fonte: FonteDoMinimapa): Minimapa {
       estadoDaNevoa = ultimo;
       texturaDaNevoa(ultimo, fonte.nevoa, { largura, altura }, pixelsDaNevoa, lado);
       nevoa.getContext('2d')?.putImageData(new ImageData(pixelsDaNevoa, largura, altura), 0, 0);
+      pontos = unidadesNoMinimapa(ultimo, lado);
     }
     if (comNevoa) pincel.drawImage(nevoa, e.x0, e.y0, largura * e.pxPorTile, altura * e.pxPorTile);
     let predios = 0;
@@ -110,6 +112,14 @@ export function montarMinimapa(fonte: FonteDoMinimapa): Minimapa {
       }
     }
 
+    // K-TELA-TROPA-NO-MINIMAPA: por cima das casas, que a tropa na vila tambem se ve
+    const ponto = ladoDoPonto(e.pxPorTile);
+    for (const u of pontos) {
+      const r = retanguloNoMinimapa({ x0: u.gx, y0: u.gy, x1: u.gx + 1, y1: u.gy + 1 }, e);
+      pincel.fillStyle = u.cor;
+      pincel.fillRect(Math.round(r.x + (r.largura - ponto) / 2), Math.round(r.y + (r.altura - ponto) / 2), ponto, ponto);
+    }
+
     const worldView = fonte.vista();
     if (worldView !== null) {
       const v = retanguloNoMinimapa(vistaEmTiles(worldView, fonte.tilePx), e);
@@ -122,6 +132,7 @@ export function montarMinimapa(fonte: FonteDoMinimapa): Minimapa {
     canvas.dataset.predios = String(predios);
     // F-TELA-NEVOA: quantos predios de outro lado o minimapa desenhou (so os que estao a vista)
     canvas.dataset.prediosInimigos = String(inimigos);
+    canvas.dataset.unidades = String(pontos.length);
     canvas.dataset.pxPorTile = String(e.pxPorTile);
     canvas.dataset.x0 = String(e.x0);
     canvas.dataset.y0 = String(e.y0);
