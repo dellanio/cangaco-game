@@ -4170,3 +4170,10 @@ Faça um inventário em português do Brasil do Piancó 3D em dellanio/cangaco-g
 **Hipótese.** Algumas interseções de caixas são de peças encaixadas, como o relógio no mapa. A medição por retângulos não prova que um texto ficou coberto.
 
 **Falta.** Verificar com o painel estabilizado as margens de 2 px em Estatísticas e Tropa. Coberturas de Vila, Estatísticas, Tropa e fase de 28,8%, 42%, 25,1% e 29,4%. Nenhum texto medido abaixo de 14 px. A barra toca o topo. O roteiro detectou cruzamentos de tempo e legenda, mapa e relógio, mesa e subabas, placa e objetivos. Aguardar congelamento para provas longas.
+
+### 2026-12-29 — T04, relógio da interface e diagnóstico da mesa
+**Verificado.** Aceite 649eee35 após verify:rapido com saída 0. Antes da correção, os oito cliques nas duas resoluções chegaram ao documento com a marca anterior. Em 1366, 3× ainda mostrava 1× aos 300 ms. A marca agora consulta o relógio no clique, mantendo a atualização por quadro para teclado e alterações externas. Build, ESLint e prova curta tempo.mjs com saída 0. Em 1366 × 768 e 1920 × 1080, 3×, retomada, 1× e pausa coincidiram com a simulação tanto no clique quanto aos 300 ms. A mesa marcou recolhimento e aria-expanded falso, bloqueou o ponteiro no conteúdo, saiu em 130 ms, ocultou o menu e reabriu pela aba e pelo botão.
+
+**Hipótese.** A consulta imediata de visibilidade do roteiro geral pode reprovar durante a animação mesmo com o painel inativo. A sonda anterior viu o menu ainda desenhado durante a saída, em ambas as resoluções.
+
+**Falta.** A prova curta não aprova b8-telas-e-teclado. Não alterei a regra, o teste geral ou a animação. Antes da prova longa, conciliar com o operador a consulta de visibilidade imediata e o aceite de saída animada de até 150 ms. Nenhuma prova de placa.

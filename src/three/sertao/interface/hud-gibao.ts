@@ -81,7 +81,7 @@ function montarTempo(relogio: RelogioDaHud): () => void {
   pausa.type = 'button';
   pausa.dataset.tempo = 'pausa';
   pausa.append(criar('i', 'pausa'));
-  pausa.addEventListener('click', () => { relogio.alternarPausa(); pausa.blur(); });
+  pausa.addEventListener('click', () => { relogio.alternarPausa(); atualizar(); pausa.blur(); });
   const velocidades = relogio.velocidades.map((v) => {
     const b = criar('button', 'quadro', `${String(v)}×`);
     b.type = 'button';
@@ -89,13 +89,14 @@ function montarTempo(relogio: RelogioDaHud): () => void {
     b.title = textos.velocidade.replace('{n}', String(v));
     b.setAttribute('aria-label', b.title);
     b.disabled = relogio.irPara === null;
-    b.addEventListener('click', () => { relogio.irPara?.(v); b.blur(); });
+    b.addEventListener('click', () => { relogio.irPara?.(v); atualizar(); b.blur(); });
     return { v, b };
   });
   caixa.append(pausa, ...velocidades.map((x) => x.b));
   document.getElementById('minimapa')?.before(caixa);
   let visto = '';
-  return () => {
+  // Ler o relógio no clique e também a cada quadro para mudanças pelo teclado.
+  function atualizar(): void {
     const agora = `${String(relogio.pausado())}|${String(relogio.velocidade())}`;
     if (agora === visto) return;
     visto = agora;
@@ -104,7 +105,8 @@ function montarTempo(relogio: RelogioDaHud): () => void {
     pausa.title = parado ? textos.retomar : textos.pausar;
     pausa.setAttribute('aria-label', pausa.title);
     for (const { v, b } of velocidades) b.setAttribute('aria-pressed', String(v === relogio.velocidade()));
-  };
+  }
+  return atualizar;
 }
 
 /** Quanto dura a entrada de uma peca, em ms: curta, e so por cima do que ja responde ao clique. */
