@@ -12136,6 +12136,41 @@ Visto nas fotos da régua de 29/12: com oito classes na mão, a mesa da HUD de g
 2. Cada classe continua com retrato, nome inteiro, quantos homens e a barra da vida, dentro do próprio cartão. Com muitas classes o cartão deita e a lista quebra em fileiras; com poucas ele fica como está.
 3. A prova é na tela, com a caixa do mouse, e a mesma conferência reprova a versão de antes.
 
+#### K-TELA-MESA-SEM-EMENDA — a interface sem linha de emenda, e a mesa que abre e fecha à vista
+Visto na quarta avaliação (29/12, 2,3 no alto e 2,3 no leve; com a minha nota, 2,2 no leve): linhas finas cortam o papel e os botões do cartão do fim, "Apagar roça" encosta na costura, a coluna "Quem trabalha" fica quase vazia, a mesa
+ocupa o pé da tela com todas as cartas trancadas, e nenhuma prova mostra a troca de painel.
+**Aceite (escrito antes do código):**
+1. Nenhuma caixa da interface com peça de nove cortes para em meio ponto da tela, em 1366×768 e 1920×1080: menu de construção, tropa, prédio, fim de partida e barra de recursos. A conferência lê a caixa na tela e reprova a versão de antes.
+2. "Apagar roça" tem pelo menos 5 pontos de folga até a beira do botão de cada lado, nas duas janelas.
+3. A coluna de quem trabalha mostra o retrato do ofício ao lado do nome, e o que falta quando não há ninguém.
+4. Numa fase em que nenhuma construção está liberada, a mesa começa recolhida; o botão dela e a aba "Construir" a abrem.
+5. A mesa sobe ao abrir e o conteúdo novo entra ao trocar, em até 0,2 s, sem atrasar clique: o botão responde no primeiro quadro. Com movimento reduzido no sistema, nada se mexe. A prova é uma folha de quadros por perfil, com abrir, trocar e recolher.
+
+#### K-TELA-AMEACA-POR-CIMA — a marca da ameaça nunca some atrás de um corpo, e a mesa diz o que ela é
+Na `batalha`, as marcas de quem ameaça ficam atrás de quem está logo ao sul, e a legenda da tropa só explica vida e alcance.
+**Aceite (escrito antes do código):**
+1. A marca da ameaça se desenha depois dos corpos e da fumaça, como a barra da vida, e a barra da vida fica por cima dela.
+2. Ela continua roxa, cor que nenhum bando usa, com beira de osso, e tem pelo menos 9 pontos de largura em qualquer zoom em que aparece.
+3. Com ameaça à vista, a mesa da tropa mostra uma linha com as formas presentes: arma de mão, tiro e cavalo. Sem ameaça a linha some. Ela cabe com 6, 8 e 13 classes nas duas janelas.
+4. O disco do bando do montado fica debaixo do cavalo: o centro dele dista no máximo 0,12 célula do meio dos quatro cascos, em oito rumos.
+
+#### K-ARTE-IMPACTO-POR-ARMA — cada arma deixa a sua marca, e o erro só marca o chão
+A estrela amarela serve hoje para bala e pedra, e o tiro que erra quase não se distingue do que acerta. Isto troca a estrela da pancada e da pedrada pedida em K-ARTE-GOLPE-POR-ARMA; o talho, a estocada e o clarão do cano ficam.
+**Aceite (escrito antes do código):**
+1. Bala que acerta: um jato em leque no rumo do tiro. Pedra e flecha que acertam: lascas claras que quicam, com uma marca menor. As quatro armas têm quatro formas diferentes, sem repetir a do clarão.
+2. Projétil que erra ou cai no chão levanta terra atrás do alvo e deixa no chão um furo escuro por 2 s de jogo. Nenhuma marca quente aparece no corpo de quem escapou.
+3. O furo é do chão: fica deitado nele, embaixo dos corpos, e não nasce de lugar que o lado não vê.
+4. Um evento, uma resposta: as contas continuam iguais às da simulação, e o anel de partículas do golpe não estoura com 300 em combate.
+5. A prova é o par de fotos com e sem efeitos dos dois perfis, com acerto e erro da mesma arma lado a lado. O desempenho de 300 em combate continua dentro das metas.
+
+#### K-ARTE-REDONDO-NO-ZOOM — forno, guarita e pote redondos no zoom de jogo, e o muro do forte gasto
+No zoom normal o forno e a guarita viram polígonos de cinco a oito lados, e o muro do forte é uma caixa bege lisa.
+**Aceite (escrito antes do código):**
+1. Peça redonda com raio de 0,25 célula ou mais tem pelo menos 14 lados de perto e do meio, e 9 de longe. Peça menor fica como está. Os tetos de triângulos do §6 valem para cada modelo.
+2. O muro, a quina, o umbral e o bastião têm reboco caído com pedra aparente em lugar diferente de peça para peça, e escorrido escuro embaixo da capa, nos dois perfis.
+3. A telha varia de tom e de mancha de casa para casa, sem trocar a cor do bando nem o desenho da simulação: a mesma casa tem sempre o mesmo tom.
+4. A prova é a foto de `forte`, `chuva` e `cadeia-do-pao` nos dois perfis, com o antes ao lado, e a conta de triângulos do manifesto.
+
 #### K-ENTREGA-CPU-NA-RADEON — de onde vem o processador do perfil leve
 Medido em 27/12: na Radeon a mediana do processador por quadro ficou entre 12 e 21 ms, e a cena `obra` a 39 FPS, com pior quadro de 66,5 ms.
 **Aceite (escrito antes do código):** um perfil do navegador na cena `obra` e na vila de 120, na Radeon, diz em que função o tempo é gasto e quanto dele é espera da placa. Se a causa estiver no nosso código, ela é corrigida, com o
