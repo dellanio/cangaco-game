@@ -41924,6 +41924,339 @@
           "sha256": "0296183490eeba7f0edf6497837ade7dd766aef91c58133fe8c8b636ff594584"
         }
       ]
+    },
+    {
+      "caso": "b1-busca-igual-a-varredura",
+      "comando": "",
+      "saida": 0,
+      "commit": "de973feefbcfb8641cf9f5399b77216416c93d1c",
+      "quando": "2026-12-29T07:48:28.168Z",
+      "segundos": 9,
+      "hashDasEntradas": "ebfed21780e3e31f7a4745dc6ef314994e7daaf95ddf9c70844900ca9d9fd037",
+      "testes": [
+        {
+          "arquivo": "tests/K-MOVIMENTO-INDICE-POR-TILE.test.ts",
+          "passaram": 7,
+          "falharam": 0,
+          "pulados": 0
+        }
+      ],
+      "provas": []
+    },
+    {
+      "caso": "b2-batalhas-ate-o-fim",
+      "comando": "node tools/trava-de-testes.js npx vitest run --config vitest.longo.config.mts tests/K-COMBATE-FECHO-DA-BATALHA-GRANDE",
+      "saida": 0,
+      "commit": "de973feefbcfb8641cf9f5399b77216416c93d1c",
+      "quando": "2026-12-29T07:48:37.296Z",
+      "segundos": 12,
+      "hashDasEntradas": "9433ab9951217bcbf9e76fc7df734d82f043f6321e880a97612c738e0d365ebc",
+      "testes": [
+        {
+          "arquivo": "tests/K-COMBATE-FECHO-DA-BATALHA.test.ts",
+          "passaram": 7,
+          "falharam": 0,
+          "pulados": 0
+        }
+      ],
+      "provas": [
+        {
+          "id": "cento-e-cinquenta",
+          "caminho": "docs/propostas/evidencias/b2-batalhas-ate-o-fim/K-COMBATE-FECHO-DA-BATALHA-GRANDE.json",
+          "sha256": "2a285b20d62bf7a82592a94edddc4760d2c78d07ec7ba520f1a01135ede7509b"
+        }
+      ]
+    },
+    {
+      "caso": "b2-rede-com-ordens-da-batalha",
+      "comando": "",
+      "saida": 0,
+      "commit": "de973feefbcfb8641cf9f5399b77216416c93d1c",
+      "quando": "2026-12-29T07:48:49.599Z",
+      "segundos": 19,
+      "hashDasEntradas": "af18fd7647b112434c42905435c2d9f9d55277bfb86cb38c321775343f6dd291",
+      "testes": [
+        {
+          "arquivo": "tests/K-COMBATE-FECHO-DA-BATALHA-rede.test.ts",
+          "passaram": 2,
+          "falharam": 0,
+          "pulados": 0
+        }
+      ],
+      "provas": [
+        {
+          "id": "dois-jogadores",
+          "caminho": "docs/propostas/evidencias/b2-rede-com-ordens-da-batalha/K-COMBATE-FECHO-DA-BATALHA-rede-0.json",
+          "sha256": "fe8e98e82a0574c0e05dc791d173fdcfafb109d266e1458cc9dce87f9da88e13"
+        },
+        {
+          "id": "com-ia",
+          "caminho": "docs/propostas/evidencias/b2-rede-com-ordens-da-batalha/K-COMBATE-FECHO-DA-BATALHA-rede-1.json",
+          "sha256": "5f2c485adf32d719b3324be7cef82fa95b4ef841d87e2fd52d114e713e4804e8"
+        }
+      ]
+    },
+    {
+      "caso": "b2-save-e-versao",
+      "comando": "",
+      "saida": 0,
+      "commit": "de973feefbcfb8641cf9f5399b77216416c93d1c",
+      "quando": "2026-12-29T07:49:09.568Z",
+      "segundos": 12,
+      "hashDasEntradas": "f1d4df870907657ae0e1d3c9a8c72cc21837b9858ffc99b5fd2d0f95471bf3eb",
+      "testes": [
+        {
+          "arquivo": "tests/D-SAVE-VILA-PRONTA.test.ts",
+          "passaram": 5,
+          "falharam": 0,
+          "pulados": 0
+        },
+        {
+          "arquivo": "tests/J-ENTREGA-SERVIDOR-DE-SALA-servidor.test.ts",
+          "passaram": 9,
+          "falharam": 0,
+          "pulados": 0
+        }
+      ],
+      "provas": []
+    },
+    {
+      "caso": "b2-atirar-por-ordem",
+      "comando": "",
+      "saida": 0,
+      "commit": "de973feefbcfb8641cf9f5399b77216416c93d1c",
+      "quando": "2026-12-29T07:49:22.275Z",
+      "segundos": 3,
+      "hashDasEntradas": "8e3e95e76bcb4ea31c2da6b3723adb61069723729eaff2ac433a42440b4b6115",
+      "testes": [
+        {
+          "arquivo": "tests/K-COMBATE-ATIRAR-POR-ORDEM.test.ts",
+          "passaram": 15,
+          "falharam": 0,
+          "pulados": 0
+        }
+      ],
+      "provas": []
+    },
+    {
+      "caso": "b2-grupo-permanente",
+      "comando": "",
+      "saida": 0,
+      "commit": "de973feefbcfb8641cf9f5399b77216416c93d1c",
+      "quando": "2026-12-29T07:49:26.015Z",
+      "segundos": 5,
+      "hashDasEntradas": "008bd2e2e1fb888097b0f55989351163b9d755b62c6cf637da88bd6b1dbf1624",
+      "testes": [
+        {
+          "arquivo": "tests/K-COMBATE-GRUPO-PERMANENTE.test.ts",
+          "passaram": 17,
+          "falharam": 0,
+          "pulados": 0
+        }
+      ],
+      "provas": []
+    },
+    {
+      "caso": "b2-parar-dividir-juntar",
+      "comando": "",
+      "saida": 0,
+      "commit": "de973feefbcfb8641cf9f5399b77216416c93d1c",
+      "quando": "2026-12-29T07:49:31.558Z",
+      "segundos": 4,
+      "hashDasEntradas": "1e342662a21ae6c85ef4b8e56ce1bff13360e9ecfbff687ed5f0ba00a0b15f0a",
+      "testes": [
+        {
+          "arquivo": "tests/K-COMBATE-BANDO-NA-MAO.test.ts",
+          "passaram": 8,
+          "falharam": 0,
+          "pulados": 0
+        },
+        {
+          "arquivo": "tests/K-COMBATE-PARAR-DIVIDIR-JUNTAR.test.ts",
+          "passaram": 21,
+          "falharam": 0,
+          "pulados": 0
+        }
+      ],
+      "provas": []
+    },
+    {
+      "caso": "b2-socorro",
+      "comando": "",
+      "saida": 0,
+      "commit": "de973feefbcfb8641cf9f5399b77216416c93d1c",
+      "quando": "2026-12-29T07:49:35.806Z",
+      "segundos": 3,
+      "hashDasEntradas": "862e64a73a2754df7679eb13967ff0a8feb0a58aabf7841dc0a4f5115f51a576",
+      "testes": [
+        {
+          "arquivo": "tests/K-COMBATE-SOCORRO.test.ts",
+          "passaram": 9,
+          "falharam": 0,
+          "pulados": 0
+        }
+      ],
+      "provas": []
+    },
+    {
+      "caso": "b2-perseguicao",
+      "comando": "",
+      "saida": 0,
+      "commit": "de973feefbcfb8641cf9f5399b77216416c93d1c",
+      "quando": "2026-12-29T07:49:39.527Z",
+      "segundos": 3,
+      "hashDasEntradas": "c8c59b862611496d09a349257bd44b778241431423bb6dc0293377883761914b",
+      "testes": [
+        {
+          "arquivo": "tests/K-COMBATE-PERSEGUICAO.test.ts",
+          "passaram": 8,
+          "falharam": 0,
+          "pulados": 0
+        }
+      ],
+      "provas": []
+    },
+    {
+      "caso": "b2-recomposicao",
+      "comando": "",
+      "saida": 0,
+      "commit": "de973feefbcfb8641cf9f5399b77216416c93d1c",
+      "quando": "2026-12-29T07:49:43.225Z",
+      "segundos": 4,
+      "hashDasEntradas": "a51757c3a54ea0aa4288dc9a5426f3e486ab15847071858ee15e881759713d12",
+      "testes": [
+        {
+          "arquivo": "tests/K-COMBATE-RECOMPOSICAO.test.ts",
+          "passaram": 7,
+          "falharam": 0,
+          "pulados": 0
+        }
+      ],
+      "provas": []
+    },
+    {
+      "caso": "b2-ia-em-formacao",
+      "comando": "node tools/trava-de-testes.js npx vitest run --config vitest.longo.config.mts tests/K-IA-DIFICULDADES",
+      "saida": 0,
+      "commit": "de973feefbcfb8641cf9f5399b77216416c93d1c",
+      "quando": "2026-12-29T07:49:47.893Z",
+      "segundos": 15,
+      "hashDasEntradas": "1ca14a5106060da408d674665ff449354c610f18288db90a0e0311a86782f912",
+      "testes": [
+        {
+          "arquivo": "tests/K-IA-ATAQUE-EM-FORMACAO.test.ts",
+          "passaram": 6,
+          "falharam": 0,
+          "pulados": 0
+        }
+      ],
+      "provas": []
+    },
+    {
+      "caso": "b2-investida-por-fileiras",
+      "comando": "",
+      "saida": 0,
+      "commit": "de973feefbcfb8641cf9f5399b77216416c93d1c",
+      "quando": "2026-12-29T07:50:03.367Z",
+      "segundos": 3,
+      "hashDasEntradas": "7c9f23ce8cbc6ce884c0178ea39380ae0ab1cf5f445cac487a06a253acd50383",
+      "testes": [
+        {
+          "arquivo": "tests/K-COMBATE-INVESTIDA-POR-FILEIRAS.test.ts",
+          "passaram": 4,
+          "falharam": 0,
+          "pulados": 0
+        }
+      ],
+      "provas": []
+    },
+    {
+      "caso": "b5-golpe-na-obra",
+      "comando": "",
+      "saida": 0,
+      "commit": "de973feefbcfb8641cf9f5399b77216416c93d1c",
+      "quando": "2026-12-29T07:50:07.258Z",
+      "segundos": 3,
+      "hashDasEntradas": "5bb76409655ad0eb05197e736bc339cf50b86d4465e8a3228ac63840dc987048",
+      "testes": [
+        {
+          "arquivo": "tests/K-COMBATE-GOLPE-NA-OBRA-FICA.test.ts",
+          "passaram": 4,
+          "falharam": 0,
+          "pulados": 0
+        }
+      ],
+      "provas": []
+    },
+    {
+      "caso": "b7-alvos-sem-tela",
+      "comando": "node tools/trava-de-testes.js node tools/jogar-campanha.js",
+      "saida": 0,
+      "commit": "de973feefbcfb8641cf9f5399b77216416c93d1c",
+      "quando": "2026-12-29T07:50:11.259Z",
+      "segundos": 165,
+      "hashDasEntradas": "8cbad3d96ad884d1e9b8c5fbab505d73becb04d39e9d72e09bd10aace46d4ef2",
+      "testes": [
+        {
+          "arquivo": "tests/K-COMBATE-FASE-COM-MARCOS.test.ts",
+          "passaram": 11,
+          "falharam": 0,
+          "pulados": 0
+        }
+      ],
+      "provas": [
+        {
+          "id": "alvos",
+          "caminho": "docs/propostas/evidencias/b7-alvos-sem-tela/I-COMBATE-CAMPANHA-JOGADA.json",
+          "sha256": "d2f9f6ecd2525d6d88786f691b6b5da8442ceb33c999fa8fb8b4b223b53ac62f"
+        }
+      ]
+    },
+    {
+      "caso": "b7-regras-novas",
+      "comando": "node tools/gerar-fases.mjs --conferir",
+      "saida": 0,
+      "commit": "de973feefbcfb8641cf9f5399b77216416c93d1c",
+      "quando": "2026-12-29T07:52:57.260Z",
+      "segundos": 9,
+      "hashDasEntradas": "4d31120a30a3704646fd3205341be78be658c6b20d8923e3698488920fda612c",
+      "testes": [
+        {
+          "arquivo": "tests/K-COMBATE-FASE-COM-MARCOS.test.ts",
+          "passaram": 11,
+          "falharam": 0,
+          "pulados": 0
+        }
+      ],
+      "provas": [
+        {
+          "id": "fuga",
+          "caminho": "docs/propostas/evidencias/b7-regras-novas/K-COMBATE-FASE-COM-MARCOS-fuga.json",
+          "sha256": "598af31c984d8107bc1531f682e2197bcd188754c3bfae3ba9602f3d7fa581e6"
+        },
+        {
+          "id": "portao",
+          "caminho": "docs/propostas/evidencias/b7-regras-novas/K-COMBATE-FASE-COM-MARCOS-portao.json",
+          "sha256": "668f707c833dfafb18c8babd53d27ece4cc87b28d5fd852be0a031346c17781f"
+        }
+      ]
+    },
+    {
+      "caso": "b7-campanha-sem-tela",
+      "comando": "node tools/trava-de-testes.js npx vitest run --config vitest.longo.config.mts tests/K-ENTREGA-CAMPANHA-PELA-INTERFACE.longo.test.ts",
+      "saida": 0,
+      "commit": "de973feefbcfb8641cf9f5399b77216416c93d1c",
+      "quando": "2026-12-29T07:53:06.531Z",
+      "segundos": 141,
+      "hashDasEntradas": "c6af25d01f044cc509c24653d4f366b1aa9ce8b2f785c4a502ced88320a6243d",
+      "testes": [],
+      "provas": [
+        {
+          "id": "campanha",
+          "caminho": "docs/propostas/evidencias/b7-campanha-sem-tela/K-ENTREGA-CAMPANHA-SEM-TELA.json",
+          "sha256": "d6080add109d44f2116453b9117b5f46e04ccbffdebca394b92e9d4d3f2fb0ef"
+        }
+      ]
     }
   ],
   "validacaoHumana": [

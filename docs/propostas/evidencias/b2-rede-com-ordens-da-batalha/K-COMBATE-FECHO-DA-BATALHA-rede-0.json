@@ -2,7 +2,7 @@
   "nome": "dois jogadores",
   "passos": 900,
   "mandadas": {
-    "AttackUnit": 7,
+    "AttackUnit": 9,
     "StormAttack": 2,
     "HaltGroup": 2,
     "SplitGroup": 2,
@@ -11,18 +11,18 @@
   },
   "hashes": 37,
   "eventos": {
-    "projectile-fired": 400,
-    "unit-struck": 928,
-    "unit-killed": 41
+    "projectile-fired": 430,
+    "unit-struck": 1245,
+    "unit-killed": 42
   },
   "recusas": {},
   "vistos": {
-    "comAgressor": 1771,
-    "arrumando": 992,
-    "alvoDoMesmoBando": 1000,
+    "comAgressor": 2136,
+    "arrumando": 1285,
+    "alvoDoMesmoBando": 1583,
     "investindo": 57,
     "ataqueDaIA": 0,
     "golpesDaIA": 0
   },
-  "ultimoHash": "c68a54bfb33062d8"
+  "ultimoHash": "bc96203a783f9c13"
 }

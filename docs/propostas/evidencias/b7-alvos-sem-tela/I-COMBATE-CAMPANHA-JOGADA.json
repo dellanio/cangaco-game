@@ -27,7 +27,7 @@
             "primeira-vencida": 3654,
             "ultima-vencida": 9324
           },
-          "segundosDeParede": 5.9
+          "segundosDeParede": 6.7
         },
         "ataque": {
           "fase": "fase-01-pianco",
@@ -46,7 +46,7 @@
             "acampamento-a-vista": 332,
             "gente-vindo": 2400
           },
-          "segundosDeParede": 1.5
+          "segundosDeParede": 1.8
         },
         "reforco": {
           "fase": "fase-01-pianco",
@@ -65,7 +65,7 @@
             "acampamento-a-vista": 292,
             "quartel-caiu": 1224
           },
-          "segundosDeParede": 0.8
+          "segundosDeParede": 0.7
         }
       },
       "alvos": [
@@ -115,7 +115,7 @@
             "proposta": 2000,
             "entardece": 10000
           },
-          "segundosDeParede": 4.5
+          "segundosDeParede": 4.7
         },
         "ataque": {
           "fase": "fase-02-patos",
@@ -136,7 +136,7 @@
             "entardece": 10000,
             "quase-noite": 14000
           },
-          "segundosDeParede": 3.7
+          "segundosDeParede": 5.7
         },
         "reforco": {
           "fase": "fase-02-patos",
@@ -156,7 +156,7 @@
             "proposta": 2000,
             "quartel-caiu": 2258
           },
-          "segundosDeParede": 1.4
+          "segundosDeParede": 1.7
         }
       },
       "alvos": [
@@ -205,7 +205,7 @@
           "marcos": {
             "poeira-na-serra": 3600
           },
-          "segundosDeParede": 7
+          "segundosDeParede": 7.4
         },
         "ataque": {
           "fase": "fase-03-soledade",
@@ -223,7 +223,7 @@
           "marcos": {
             "posto-a-vista": 77
           },
-          "segundosDeParede": 0.7
+          "segundosDeParede": 0.8
         },
         "reforco": {
           "fase": "fase-03-soledade",
@@ -242,7 +242,7 @@
             "posto-a-vista": 77,
             "primeiro-posto": 870
           },
-          "segundosDeParede": 1.1
+          "segundosDeParede": 1
         }
       },
       "alvos": [
@@ -287,7 +287,7 @@
             "primeira-chega": 1600,
             "acude-ferido": 6963
           },
-          "segundosDeParede": 1.5
+          "segundosDeParede": 2.1
         },
         "ataque": {
           "fase": "fase-04-boqueirao",
@@ -308,7 +308,7 @@
             "ultima-chega": 9600,
             "acude-ferido": 9672
           },
-          "segundosDeParede": 2.4
+          "segundosDeParede": 3.9
         },
         "reforco": {
           "fase": "fase-04-boqueirao",
@@ -328,7 +328,7 @@
             "metade": 5922,
             "ultima-chega": 9600
           },
-          "segundosDeParede": 7.5
+          "segundosDeParede": 5.5
         }
       },
       "alvos": [
@@ -367,7 +367,7 @@
           "marcos": {
             "primeiro-assedio": 1333
           },
-          "segundosDeParede": 1.3
+          "segundosDeParede": 1.5
         },
         "ataque": {
           "fase": "fase-05-campina-grande",
@@ -387,7 +387,7 @@
             "metade": 6000,
             "falta-pouco": 10000
           },
-          "segundosDeParede": 3.8
+          "segundosDeParede": 4.8
         },
         "reforco": {
           "fase": "fase-05-campina-grande",
@@ -446,7 +446,7 @@
           "marcos": {
             "vem-gente": 3200
           },
-          "segundosDeParede": 15.7
+          "segundosDeParede": 14.6
         },
         "ataque": {
           "fase": "fase-06-areia",
@@ -524,7 +524,7 @@
           "recusas": {},
           "motivo": "perder",
           "marcos": {},
-          "segundosDeParede": 4.4
+          "segundosDeParede": 4.3
         },
         "ataque": {
           "fase": "fase-07-itabaiana",
@@ -545,7 +545,7 @@
             "vicente-corre": 1079,
             "vicente-cercado": 1166
           },
-          "segundosDeParede": 1
+          "segundosDeParede": 0.8
         },
         "reforco": {
           "fase": "fase-07-itabaiana",
@@ -566,7 +566,7 @@
             "vicente-corre": 1079,
             "vicente-cercado": 1166
           },
-          "segundosDeParede": 1.7
+          "segundosDeParede": 1.3
         },
         "frente": {
           "fase": "fase-07-itabaiana",
@@ -585,7 +585,7 @@
             "vicente-se-assusta": 244,
             "vicente-corre": 324
           },
-          "segundosDeParede": 0.7
+          "segundosDeParede": 0.4
         }
       },
       "alvos": [
@@ -630,7 +630,7 @@
             "dois-tercos": 8000,
             "quase-no-fim": 10400
           },
-          "segundosDeParede": 12
+          "segundosDeParede": 11.7
         },
         "ataque": {
           "fase": "fase-08-santa-rita",
@@ -650,7 +650,7 @@
             "dois-tercos": 8000,
             "quase-no-fim": 10400
           },
-          "segundosDeParede": 7.9
+          "segundosDeParede": 8.6
         },
         "reforco": {
           "fase": "fase-08-santa-rita",
@@ -669,7 +669,7 @@
             "primeiro-moinho": 1004,
             "segundo-moinho": 2668
           },
-          "segundosDeParede": 5.7
+          "segundosDeParede": 6.1
         }
       },
       "alvos": [
@@ -721,7 +721,7 @@
             "portao-vai-fechar": 900,
             "portao-fecha": 1100
           },
-          "segundosDeParede": 5.2
+          "segundosDeParede": 4.6
         },
         "ataque": {
           "fase": "fase-09-joao-pessoa",
@@ -744,7 +744,7 @@
             "portao-fecha": 1100,
             "primeira-torre": 1912
           },
-          "segundosDeParede": 4
+          "segundosDeParede": 4.1
         },
         "reforco": {
           "fase": "fase-09-joao-pessoa",
@@ -767,7 +767,7 @@
             "portao-fecha": 1369,
             "primeira-torre": 1680
           },
-          "segundosDeParede": 9
+          "segundosDeParede": 7.6
         },
         "frente": {
           "fase": "fase-09-joao-pessoa",
@@ -790,7 +790,7 @@
             "portao-fecha": 1100,
             "primeira-torre": 3207
           },
-          "segundosDeParede": 5.4
+          "segundosDeParede": 4.5
         }
       },
       "alvos": [
@@ -830,7 +830,7 @@
             "embarque-comeca": 133,
             "embarque-metade": 5000
           },
-          "segundosDeParede": 4.3
+          "segundosDeParede": 3.8
         },
         "ataque": {
           "fase": "fase-10-cabedelo",
@@ -851,7 +851,7 @@
             "quartel-do-forte-caiu": 1285,
             "ancoradouro-caiu": 2381
           },
-          "segundosDeParede": 1.9
+          "segundosDeParede": 1.8
         },
         "reforco": {
           "fase": "fase-10-cabedelo",
@@ -872,7 +872,7 @@
             "quartel-do-forte-caiu": 1166,
             "ancoradouro-caiu": 2396
           },
-          "segundosDeParede": 5.4
+          "segundosDeParede": 5.5
         }
       },
       "alvos": [

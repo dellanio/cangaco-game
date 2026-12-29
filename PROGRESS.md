@@ -3960,3 +3960,10 @@ Verificado em 1366×768 e 1920×1080, por `telas.mjs --partes tropa` (ensaio em 
 - Orçamento: até 16 chamadas, 892.769 triângulos e 88,5 MiB de textura.
 
 **Em curso:** a quinta avaliação visual independente. As notas do autor foram escritas antes de pedir a do avaliador (alto 2,7, leve 2,7).
+## 2026-12-29 — Quinta avaliação visual independente: 2,3 nos dois perfis, e não aceita
+
+**Verificado** (avaliador separado, com as fotos, os filmes e os números do código `5cab76e8`, sem ver as notas do autor): média 2,3 no alto e no leve; direção, interativos e desempenho com 3, as outras sete com 2; nenhuma reprovação automática. O mínimo do §5 é 2,3 com cada nota de 2 para cima.
+
+**Por que não vale:** o avaliador apontou uma placa meio escondida em `seca.jpg`. Aberta em tamanho real, é o botão do Jornal (`#jornal-icone`), que fica atrás do rótulo da estação nos dois perfis. Botão que a pessoa não acha é defeito, e a nota passou sem folga. Os outros pedidos dele viram itens da sexta rodada: K-TELA-JORNAL-A-VISTA, K-TELA-ACABAMENTO-DA-MESA, K-TELA-AMEACA-COLADA, K-ARTE-GOLPE-EM-TRES-TEMPOS e K-ARTE-LADO-NO-PANO.
+
+**Provas sem tela refeitas** no mesmo código, todas com código 0: B1 busca, B2 (regras, rede, IA e investida), B5 golpe na obra, B7 alvos, regras novas e campanha sem tela.
