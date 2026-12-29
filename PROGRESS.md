@@ -4065,6 +4065,11 @@ letra do menu, abas, fala, botão de recolher), sem novo julgamento. O que ele a
 **Interrompido:** `b7-campanha-no-build` parou na fase 1, sem resultado; não é prova. As evidências anteriores da pasta foram devolvidas como estavam.
 **Corrigido depois do registro acima:** a aba acesa vazava e o título da dica saía cortado em 1366; consertados em 58701bc7. O pior contraste medido depois foi 5,1:1.
 **Onde retomar:** `docs/propostas/2026-12-29-revisao-da-hud.md` traz as notas, os dez pedidos do avaliador com a situação de cada um, as ferramentas (`tools/sertao/hud/`) e as provas que valem e as que faltam.
+
+## 2026-12-29 — pendências registradas para outra ferramenta continuar
+**Pedido do operador:** registrar todo o trabalho pendente para uma sessão do ChatGPT. Está em `docs/propostas/2026-12-29-pendencias-para-continuar.md`, e o `docs/HANDOFF.md` aponta para lá.
+**Verificado no placar, em `81e1f026`:** de 65 casos, 15 valem, 48 venceram porque as entradas mudaram, `b8-paginas` está reprovado (três texturas de `/three.html` fora do Git) e `b8-sessenta-minutos` nunca rodou. O fechamento não tem registro.
+
 ## 2026-12-29 — a HUD da nuvem unida à daqui, e as branches antigas arquivadas
 
 **Decisão do operador (29/12/2026):** a reconstrução em 3D é o jogo. Arquivar as branches antigas em tags, avançar a `main`, apagar as branches e tirar o Phaser e o 3D antigo ("Executar tudo").
@@ -4083,3 +4088,8 @@ letra do menu, abas, fala, botão de recolher), sem novo julgamento. O que ele a
 - **Conserto:** a regra do K-TERRENO-MUNDO-DESLOCADO (o mundo deslocado). O sorteio conta de `origemDoSorteio`, que no jogo é zero. No teste, a varredura das telas começa na origem, e não na célula fixa 0,0. Nenhum limite mudou.
 - **Medido:** no deslocado, 24 de 24 testes, com as mesmas telas e formas do normal (2.385/166, 1.546/142 e 6.373/348 nas fases 1, 4 e 8). Uma sonda, apagada depois, comparou as texturas com as do código anterior nos dez mapas: iguais byte a byte. A arte do jogo não mudou.
 - **Branches:** a pedido do operador, `codex/pedreiro-cutout` (GitHub e `cangaco-game`) e `3d/prototipo-spike` (GitHub) foram apagadas, depois de conferidas as tags `arquivo/pedreiro-cutout` e `arquivo/prototipo-spike`.
+
+### 2026-12-29 — junção com a branch do GitHub, para o Codex continuar
+- **Decisão do operador:** a obra segue numa sessão do Codex na nuvem. Os 19 commits que só existiam neste computador entram na `3d/reconstrucao-sertao` antes de ele começar. A limpeza das branches, o avanço da `main` e a retirada do Phaser ficam em pausa enquanto ele trabalha.
+- **Verificado:** `npm run verify` completo do `8cde384a` com código 0 (normal: 4.289 testes; mundo deslocado: 4.286). Do lado do GitHub só vieram documentos, e o único conflito foi neste arquivo.
+- **Falta:** as provas de tela continuam vencidas, e as três texturas de granito do Passo 2 das pendências também não estão nesta pasta.

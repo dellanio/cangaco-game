@@ -1,5 +1,8 @@
 # HANDOFF — Piancó: Ferro e Mandacaru (cangaço-game)
 
+> **Atualização de 2026-12-29.** A reconstrução em Three.js vive no ramo `3d/reconstrucao-sertao`. Para continuar esse trabalho, leia
+> `docs/propostas/2026-12-29-pendencias-para-continuar.md`: o estado, o que falta, a ordem e as regras do operador. O texto abaixo é de outubro e descreve o jogo 2D.
+
 Passagem do Claude Code para o ChatGPT/Codex, em 2026-10-17, no commit da `main` em que este arquivo entrou. Leia este
 arquivo primeiro; ele aponta para o resto. **O `CLAUDE.md` continua sendo a lei do projeto**: as três invariantes, o
 fluxo de sessão, a Definition of Done e as camadas de teste valem para qualquer agente.
