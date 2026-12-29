@@ -12287,3 +12287,15 @@ Como no KaM, `src/minimap/KM_MinimapGame.pas:113-123`: a célula com unidade gan
 2. Unidade de outro lado só aparece à vista agora. Fora da vista ela não é pintada nem contada nos números que a tela publica (GDD 6.5).
 3. O clique no minimapa continua levando a câmera à célula certa.
 4. A lista se refaz uma vez por estado novo, e não por quadro.
+
+#### K-ENTREGA-GRANITO — repor o granito da página 3D anterior
+**Aceite antes da reposição, Passo 2 das pendências de 29/12.**
+1. Em `public/textures/rock/`, versionar os mapas WebP de albedo, normal OpenGL e rugosidade e o texto integral da licença MIT citada em `ATTRIBUTION.md`. Os quatro arquivos devem coincidir byte a byte com os de Max Liebscher em `threejs-procedural-rocks-cliffs`, revisão `94629ead`, disponível na data registrada na atribuição. Os três mapas medem 1024 × 1024.
+2. Manter o carregador, os materiais e o código das páginas antigas. Conferir a identidade pelo hash Git. A prova completa das páginas antigas (`b8-paginas`) permanece para o congelamento do visual.
+
+#### K-TELA-HUD-GIBAO-ARMAZEM — distinguir o estoque e a política de recebimento
+**Aceite antes do código, etapa 1 da revisão da HUD de 29/12.**
+1. Só na mesa do Armazém de `sertao.html`, destacar com papel claro as mercadorias disponíveis. Zeros recuam no couro. Mostrar o bloqueio por um sinal independente do saldo. Conservar os 28 botões na ordem do jogo, com ícone, nome e quantidade. Usar a quantidade que o jogo fornece, inclusive quando termina em zero.
+2. Conferir no build, em 1366 × 768 e 1920 × 1080, que os nomes e números cabem, sem sobreposição, com letra de pelo menos 14 px, contraste mínimo de 4,5 para 1, margem externa de 16 px e mesa de até 240 px de altura em 1366. Abrir as fotos do mesmo estado antes e depois nas duas janelas.
+3. Conferir no jogo despausado que bloquear e liberar pelo botão muda a aceitação e mantém a leitura do estoque. Conservar o foco visível por teclado, a semântica de botão e o comando de recebimento. Cobrir por teste a distinção entre saldo e bloqueio.
+4. Não mudar a simulação, os dados, as páginas antigas ou outros painéis. A próxima etapa da revisão depende da aprovação do operador. A nota fica para uma sessão independente, sem contato com este diário ou as avaliações anteriores.
