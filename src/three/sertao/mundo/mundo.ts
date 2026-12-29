@@ -96,7 +96,7 @@ export function criarMundo(cena: Scene, acervo: Acervo): Mundo {
   ambiente.uNevoa.value = nevoa.textura;
   const luz = criarLuz(cena);
   const paisagem = criarPaisagem(gameData.mapa.id, (x, z) => x >= 0 && z >= 0 && x < largura && z < altura && codigos[z * largura + x] === codigoDe('rocha'));
-  const beiras = criarBeiras(codigos, largura, altura, codigoDe);
+  const beiras = criarBeiras(codigos, largura, altura, codigoDe, paisagem.ruas);
   const formas = criarFormas(largura, altura, chaoAberto(paisagem, alturas));
   const terreno = criarTerreno(cena, ambiente, codigos, largura, altura, solo.textura, formas.textura, beiras.textura);
   const agua = criarAgua(cena, ambiente, alturas);

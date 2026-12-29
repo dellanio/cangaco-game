@@ -3859,3 +3859,12 @@ Verificado:
 Aberto: do aceite K-TELA-PAPEL-ARRUMADO, a HUD nova já resolve o "+N" (a tropa aparece por tipo, com a conta). A caixa de dica sobre o fim de partida, o canto preto e o contraste da estação ainda não foram conferidos nela.
 
 - O `verify:rapido` da junção reprovou um teste (K-ARTE-MODELOS): `gibao/cortes.json` saía do Git com CRLF no Windows, e o hash do manifesto não batia. O `.gitattributes` passa a fixar LF nele, como já fazia com os outros textos com hash. No repositório o arquivo sempre esteve certo.
+
+### K-ARTE-MURO-SEM-VAO (o vão do muro mostra o alicerce, e a rua da capital é calçada) (2026-12-29)
+Verificado:
+- O vão entre dois panos do mesmo muro mostra o pé dele: duas fiadas quebradas e entulho, com no máximo 0,16 célula de altura, de ponta a ponta. Onde o caminho passa, a peça é a gasta. Vale para Cabedelo (6 células) e para João Pessoa (2); o teste varre as dez fases e não acha outro vão, fora o portão. Nenhuma célula mudou de regra, e o alicerce some debaixo de casa e de rua.
+- As ruas de João Pessoa saem da lista de trilhas para `ruas`: calçamento de pedra, com beira clara, calha escura e as lajes do meio, e terra por cima aqui e ali. A praça continua chão batido. O teste achou a rua da linha 67 passando por cima da praça; ela agora para nas duas beiras.
+- As quadras recuam até 0,3 célula, cada uma diferente das vizinhas, sem casa fora do lote.
+- `sertao.html` só. Duas peças novas do Blender (110 e 70 triângulos de perto). Sem crédito.
+- 7 casos que falhavam antes passam; `tests/sertao` inteira passa. Fotos abertas: forte a 44 px por célula, cidade a 60 e a 100.
+- Correção depois da foto: a sombra de contato inteira fazia o alicerce parecer uma vala; a peça com menos de 0,2 de altura leva um terço dela.

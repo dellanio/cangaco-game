@@ -64,7 +64,7 @@ float entra(float peso, float alto) { return smoothstep(0.0, 1.0, clamp(peso * 2
   }
   float pedraDaRegra = pedra;
   // a areia e a terra boa vem com a beira ja torta (formas.ts): a distancia, em celulas, e nao o quadrado da regra
-  vec2 beiras = (0.5 - texture2D(uBeiras, w / uMapa).rg) * 3.0;
+  vec4 beiras = (0.5 - texture2D(uBeiras, w / uMapa)) * 3.0;
   float areia = 1.0 - smoothstep(-0.34, 0.34, beiras.r + (r2.r - 0.5) * 0.5);
   float barro = 1.0 - smoothstep(-0.60, 0.50, beiras.g);
   // a terra boa de plantar nao tem quina: entra em lingua, com capim no meio
@@ -204,6 +204,25 @@ float entra(float peso, float alto) { return smoothstep(0.0, 1.0, clamp(peso * 2
   }
   float batido = smoothstep(0.12, 0.85, s.b + (r2.b - 0.5) * 0.35);
   if (batido > 0.01) { vec3 a = fotoDa(0.0, w + 3.7, 0.52) * vec3(1.16, 1.20, 1.20); cor = mix(cor, a, batido * 0.74); rel = mix(rel, vec3(0.5, 0.5, 0.92), batido * 0.6); }
+  // a rua da capital: pedra miuda e torta, uma fiada de laje no eixo, a sarjeta escura e o meio-fio claro junto da soleira
+  float calcada = (1.0 - smoothstep(-0.05, 0.05, beiras.b + (r4.r - 0.5) * 0.16)) * (1.0 - smoothstep(0.10, 0.40, max(max(s.r, s.g), s.a)));
+  if (calcada > 0.01) {
+    float noEixo = 1.0 - step(0.25 + (r4.g - 0.5) * 0.10, beiras.a);
+    vec4 p = ladrilho(noEixo > 0.5 ? w * 1.7 + 7.0 : w * 3.1 + (r4.xy - 0.5) * 0.3, 1.3);
+    float risco = 0.05 + 0.9 / uPx;
+    vec3 a = fotoDa(4.0, w, 0.45) * mix(0.70, 1.22, p.y) * mix(vec3(1.06, 0.98, 0.88), vec3(1.42, 1.34, 1.20), noEixo);
+    a *= 1.0 + 0.30 * clamp(p.w, -0.4, 0.4);
+    float dentro = -beiras.b;
+    float sarjeta = smoothstep(0.12, 0.17, dentro) * (1.0 - smoothstep(0.27, 0.40, dentro));
+    a *= 1.0 - 0.42 * sarjeta;
+    a = mix(a, fotoDa(4.0, w, 0.45) * vec3(1.62, 1.54, 1.40), (1.0 - smoothstep(0.10, 0.14, dentro)) * 0.8);
+    a = mix(a, vec3(0.150, 0.105, 0.066), (1.0 - smoothstep(risco * 0.5, risco + 0.06, p.x)) * mix(0.80, 0.45, afasta));
+    // onde a roda e o casco passaram demais a pedra afundou, e a terra cobriu
+    float coberta = smoothstep(0.58, 0.74, r2.r * 0.5 + r1.a * 0.5) * (1.0 - noEixo);
+    float k = calcada * (1.0 - 0.80 * coberta) * mix(0.94, 0.80, afasta);
+    cor = mix(cor, a, k); rel = mix(rel, relevoDa(4.0, w, 0.45), k * 0.6);
+    leira.y += p.w * 0.20 * k * (1.0 - afasta);
+  }
   float revolto = smoothstep(0.20, 0.80, s.a + (r2.r - 0.5) * 0.3);
   if (revolto > 0.01) { vec3 a = fotoDa(1.0, w, 0.45) * vec3(1.62, 1.40, 1.14); cor = mix(cor, a, revolto * 0.82); rel = mix(rel, relevoDa(1.0, w, 0.45), revolto); }
   // a enxada vai torta: a beira da roca foge da celula ate um terco dela, e o buraco do meio perde o quadrado
@@ -237,7 +256,7 @@ float entra(float peso, float alto) { return smoothstep(0.0, 1.0, clamp(peso * 2
     leira.y -= sulco * 0.12 * rua;
   }
   // por onde se passa todo dia fica a marca do pe
-  float gasto = max(rua, batido * 0.8) * (1.0 - deLonge());
+  float gasto = max(rua, batido * 0.8 * (1.0 - calcada)) * (1.0 - deLonge());
   if (gasto > 0.05) { float m = pisadas(w, gasto); cor *= 1.0 - 0.30 * m; leira.y -= m * 0.10; }
   cor *= 0.82 + 0.36 * mix(r1.a, r3.g, 0.65 * afasta);
   float encharca = max(uMolhado * (0.55 + 0.45 * r2.b), beira);
@@ -245,7 +264,7 @@ float entra(float peso, float alto) { return smoothstep(0.0, 1.0, clamp(peso * 2
   aspero = mix(rel.b, 0.36, encharca * 0.6);
   // a terra batida nao bebe: a agua para na rua, no terreiro e na roca, e espelha o ceu fechado
   float baixo = 1.0 - (r2.r * 0.50 + r5.b * 0.25 + r1.g * 0.13 + r4.g * 0.12) + 0.10 * (uMolhado - 0.72);
-  float junta = smoothstep(0.25, 0.60, uMolhado) * clamp(max(rua, max(batido * 0.9, roca * 0.5)), 0.0, 1.0) * (1.0 - pedra);
+  float junta = smoothstep(0.25, 0.60, uMolhado) * clamp(max(rua, max(batido * 0.9 * (1.0 - 0.6 * calcada), roca * 0.5)), 0.0, 1.0) * (1.0 - pedra);
   // primeiro o barro mole em volta, que escurece aos poucos, e so no fundo dele a lamina de agua
   float mole = smoothstep(0.47, 0.60, baixo) * junta;
   float poca = smoothstep(0.585, 0.612, baixo) * junta;

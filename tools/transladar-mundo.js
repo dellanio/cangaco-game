@@ -204,9 +204,9 @@ function transladarPaisagem(original, k) {
   const anda = (ponto) => ponto.map((v) => v + k);
   const faixa = (f) => { f.de = anda(f.de); f.ate = anda(f.ate); };
   for (const f of Object.values(p.fases)) {
-    if (f.trilhas !== undefined) f.trilhas = f.trilhas.map((linha) => linha.map(anda));
+    for (const campo of ['trilhas', 'ruas']) if (f[campo] !== undefined) f[campo] = f[campo].map((linha) => linha.map(anda));
     for (const campo of ['quinas', 'umbrais']) if (f[campo] !== undefined) f[campo] = f[campo].map(anda);
-    for (const m of [...(f.muros ?? []), ...(f.largos ?? [])]) faixa(m);
+    for (const m of [...(f.muros ?? []), ...(f.largos ?? []), ...(f.alicerces ?? [])]) faixa(m);
     for (const campo of ['casario', 'cordao', 'sacas']) if (f[campo] !== undefined) faixa(f[campo]);
     if (f.cordao !== undefined) f.cordao.vao = anda(f.cordao.vao);
     for (const s of f.soltas ?? []) { s.x += k; s.z += k; }

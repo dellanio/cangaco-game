@@ -1,7 +1,7 @@
 // O que o chao aberto tem para ver: lajedo rente, barro gretado, leito seco e trilha de bicho. Saem do lugar no mapa, e nao do
 // estado: a mesma celula mostra sempre a mesma coisa. Tudo e tinta no chao; quem pinta e o shader (`terreno.ts`), que le daqui
 // a distancia de cada ponto ate a beira da forma.
-import { DataTexture, LinearFilter, RGBAFormat, RGFormat, UnsignedByteType } from 'three';
+import { DataTexture, LinearFilter, RGBAFormat, UnsignedByteType } from 'three';
 import { daCelula } from '../nucleo/sorteio';
 import { borrar, distanciaComSinal, suave } from './distancia';
 
@@ -16,6 +16,8 @@ export const ALCANCE = 1.5;
 const QUADRA = 10;
 /** Meia largura da trilha, em celulas. */
 const MEIA_TRILHA = 0.12;
+/** Meia largura da rua calcada, em celulas: a rua tem duas, e sobra um palmo de terra ate a soleira. */
+const MEIA_RUA = 0.92;
 
 export interface Forma {
   readonly tipo: NomeDaForma;
@@ -160,14 +162,14 @@ export function criarFormas(largura: number, altura: number, aberto: Aberto): Fo
 }
 
 export interface Beiras {
-  /** R areia, G terra boa: a distancia ate a beira, no mesmo codigo das formas. */
+  /** R areia, G terra boa, B rua calcada, A eixo da rua: a distancia ate a beira (no eixo, ate ele), no mesmo codigo das formas. */
   readonly textura: DataTexture;
-  distancia(qual: 'areia' | 'barro', x: number, z: number): number;
+  distancia(qual: 'areia' | 'barro' | 'rua' | 'eixo', x: number, z: number): number;
   descartar(): void;
 }
 
 /** A areia e a terra boa da regra, com a beira que o vento e a agua fizeram: a mancha e a do mapa, mas o degrau da celula nao se ve. */
-export function criarBeiras(codigos: Uint8Array, largura: number, altura: number, codigoDe: (terreno: string) => number): Beiras {
+export function criarBeiras(codigos: Uint8Array, largura: number, altura: number, codigoDe: (terreno: string) => number, ruas: readonly (readonly (readonly [number, number])[])[]): Beiras {
   const P = PONTOS_DA_BEIRA; const w = largura * P; const h = altura * P;
   const onda = (x: number, z: number, sal: number): number => {
     const x0 = Math.floor(x); const z0 = Math.floor(z); const fx = suave(0, 1, x - x0); const fz = suave(0, 1, z - z0);
@@ -182,24 +184,32 @@ export function criarBeiras(codigos: Uint8Array, largura: number, altura: number
     for (let dz = -2; dz <= 2; dz += 1) for (let dx = -2; dx <= 2; dx += 1) if (em(x + dx, z + dz) === AREIA) return true;
     return false;
   };
-  const dados = new Uint8Array(w * h * 2);
+  const dados = new Uint8Array(w * h * 4);
   const campo = (tem: (x: number, z: number) => boolean, canal: number, sal: number, quanto: number, larga: number): void => {
     const dentro = new Uint8Array(w * h);
     for (let z = 0; z < altura; z += 1) for (let x = 0; x < largura; x += 1) if (tem(x, z)) for (let j = 0; j < P; j += 1) dentro.fill(1, (z * P + j) * w + x * P, (z * P + j) * w + (x + 1) * P);
     const d = borrar(distanciaComSinal(dentro, w, h, ALCANCE * 2 * P), w, h, 2);
     for (let i = 0; i < d.length; i += 1) {
       const x = (i % w) / P; const z = Math.floor(i / w) / P;
-      dados[i * 2 + canal] = gravar(d[i]! / P - larga + quanto * (onda(x / 2.4, z / 2.4, sal) * 1.4 + onda(x / 1.4 + z * 0.13, z / 1.4 - x * 0.17, sal + 1) * 1.5 + onda(x / 0.7, z / 0.7 + x * 0.21, sal + 2) * 1.6));
+      dados[i * 4 + canal] = gravar(d[i]! / P - larga + quanto * (onda(x / 2.4, z / 2.4, sal) * 1.4 + onda(x / 1.4 + z * 0.13, z / 1.4 - x * 0.17, sal + 1) * 1.5 + onda(x / 0.7, z / 0.7 + x * 0.21, sal + 2) * 1.6));
     }
   };
   campo(naAreia, 0, 400, 1, 0); campo((x, z) => em(x, z) === BARRO, 1, 410, 0.8, 0.1);
-  const textura = new DataTexture(dados, w, h, RGFormat, UnsignedByteType);
+  for (const rua of ruas) for (let k = 0; k + 1 < rua.length; k += 1) {
+    const [ax, az] = rua[k]!; const [bx, bz] = rua[k + 1]!; const folga = MEIA_RUA + ALCANCE; const dx = bx - ax; const dz = bz - az; const c = dx * dx + dz * dz;
+    for (let j = Math.max(0, Math.floor((Math.min(az, bz) - folga) * P)); j < Math.min(h, Math.ceil((Math.max(az, bz) + folga) * P)); j += 1) for (let i = Math.max(0, Math.floor((Math.min(ax, bx) - folga) * P)); i < Math.min(w, Math.ceil((Math.max(ax, bx) + folga) * P)); i += 1) {
+      const x = (i + 0.5) / P; const z = (j + 0.5) / P; const t = c === 0 ? 0 : Math.min(1, Math.max(0, ((x - ax) * dx + (z - az) * dz) / c));
+      // a ponta da rua e reta, como a deixa quem calca: a distancia e a da caixa, e nao a do circulo
+      const d = Math.max(Math.abs(x - ax - dx * t), Math.abs(z - az - dz * t)); const o = (j * w + i) * 4;
+      dados[o + 2] = Math.max(dados[o + 2]!, gravar(d - MEIA_RUA)); dados[o + 3] = Math.max(dados[o + 3]!, gravar(d));
+    }
+  }
+  const textura = new DataTexture(dados, w, h, RGBAFormat, UnsignedByteType);
   textura.magFilter = textura.minFilter = LinearFilter;
-  textura.unpackAlignment = 1;
   textura.needsUpdate = true;
   return {
     textura,
-    distancia: (qual, x, z) => ler(dados[(Math.min(h - 1, Math.max(0, Math.floor(z * P))) * w + Math.min(w - 1, Math.max(0, Math.floor(x * P)))) * 2 + (qual === 'areia' ? 0 : 1)]!),
+    distancia: (qual, x, z) => ler(dados[(Math.min(h - 1, Math.max(0, Math.floor(z * P))) * w + Math.min(w - 1, Math.max(0, Math.floor(x * P)))) * 4 + ['areia', 'barro', 'rua', 'eixo'].indexOf(qual)]!),
     descartar() { textura.dispose(); },
   };
 }

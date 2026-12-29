@@ -17,12 +17,17 @@ export interface PecaDaPaisagem {
   readonly pano: number;
   /** Tem o fogao aceso: sai fumaca da chamine. */
   readonly acesa?: boolean;
+  /** Onde a casa da cidade se assenta dentro do lote dela, e com que tamanho: cada quadra tem o seu recuo da rua. */
+  readonly assento?: { readonly x: number; readonly z: number; readonly escala: number };
 }
 export type Trilha = readonly (readonly [number, number])[];
 export interface Batido { readonly x0: number; readonly z0: number; readonly x1: number; readonly z1: number }
 export interface Paisagem {
   readonly pecas: readonly PecaDaPaisagem[];
+  /** Todo caminho batido, com as ruas. */
   readonly trilhas: readonly Trilha[];
+  /** As ruas da cidade, que alem de batidas sao calcadas: o eixo de cada uma. */
+  readonly ruas: readonly Trilha[];
   /** Chao pisado em volta das casas da cidade e no largo da feira. */
   readonly batidos: readonly Batido[];
   /** As sacas do ancoradouro, na ordem em que embarcam. */
@@ -39,6 +44,9 @@ interface PlantaNoDado { readonly especie: string; readonly vira: string; readon
 interface FaseNoDado {
   readonly plantas?: readonly PlantaNoDado[];
   readonly trilhas?: readonly (readonly Ponto[])[];
+  readonly ruas?: readonly (readonly Ponto[])[];
+  /** Onde o muro caiu: a faixa do alicerce dele, que se pisa. */
+  readonly alicerces?: readonly { readonly de: Ponto; readonly ate: Ponto }[];
   readonly largos?: readonly { readonly de: Ponto; readonly ate: Ponto }[];
   readonly muros?: readonly { readonly de: Ponto; readonly ate: Ponto }[];
   readonly quinas?: readonly Ponto[];
@@ -91,6 +99,10 @@ const NA_RUA = ['galinha', 'cabra', 'galinha', 'jumento', 'galinha'] as const;
 const CASA = 3;
 /** Celulas de um pano de muro: no comeco de cada um ha um gigante, e e nele que o alto muda de linha quando o chao sobe. */
 const PANO = 4;
+/** Quanto a frente de uma quadra pode recuar da rua, em celulas. A quadra encolhe em volta do proprio meio: ninguem sai do lote. */
+const RECUOS = [0, 0.1, 0.2, 0.3] as const;
+/** O alicerce esta mais gasto a esta distancia do caminho que passa por cima dele, em celulas. */
+const GASTO_DO_CAMINHO = 1.1;
 
 /** Um numero fixo da celula, de 0 a 1. */
 function sorteio(gx: number, gz: number, sal: number): number {
@@ -110,6 +122,22 @@ function modeloDaCasa(lista: readonly (readonly [string, number])[], s: number, 
   for (let resto = s; i < lista.length - 1 && resto >= lista[i]![1]; i += 1) resto -= lista[i]![1];
   while (vizinhas.has(lista[i % lista.length]![0])) i += 1;
   return lista[i % lista.length]![0];
+}
+
+/** As quadras: casas de parede com parede. Cada uma devolve as casas dela, pelo lugar na lista, e o meio. */
+function quadras(casas: readonly { readonly x: number; readonly z: number }[]): { readonly casas: readonly number[]; readonly x: number; readonly z: number; readonly meioFundo: number }[] {
+  const vista = new Set<number>();
+  return casas.flatMap((_, primeira) => {
+    if (vista.has(primeira)) return [];
+    const juntas = [primeira]; vista.add(primeira);
+    for (const i of juntas) casas.forEach((o, k) => {
+      const dx = Math.abs(o.x - casas[i]!.x); const dz = Math.abs(o.z - casas[i]!.z);
+      if (!vista.has(k) && ((dx === CASA && dz === 0) || (dx === 0 && dz === CASA))) { vista.add(k); juntas.push(k); }
+    });
+    const xs = juntas.map((k) => casas[k]!.x); const zs = juntas.map((k) => casas[k]!.z);
+    const [x0, x1, z0, z1] = [Math.min(...xs), Math.max(...xs), Math.min(...zs), Math.max(...zs)];
+    return [{ casas: juntas, x: (x0 + x1) / 2, z: (z0 + z1) / 2, meioFundo: (z1 - z0 + CASA) / 2 }];
+  });
 }
 
 /** `rocha`: a celula e de rocha no mapa da fase. */
@@ -141,10 +169,28 @@ export function criarPaisagem(idDoMapa: string, rocha: (gx: number, gz: number) 
       noPano += 1;
     }
   }
+  const ruas = (f.ruas ?? []) as readonly Trilha[]; const trilhas = [...((f.trilhas ?? []) as readonly Trilha[]), ...ruas];
+  const doCaminho = (x: number, z: number): number => Math.min(9, ...trilhas.flatMap((t) => t.slice(1).map(([bx, bz], i) => {
+    const [ax, az] = t[i]!; const c = (bx - ax) ** 2 + (bz - az) ** 2;
+    const k = c === 0 ? 0 : Math.max(0, Math.min(1, ((x - ax) * (bx - ax) + (z - az) * (bz - az)) / c));
+    return Math.hypot(ax + (bx - ax) * k - x, az + (bz - az) * k - z);
+  })));
+  for (const a of f.alicerces ?? []) {
+    const [x0, z0] = a.de as [number, number]; const [x1, z1] = a.ate as [number, number];
+    // o alicerce corre no sentido do muro: a faixa de um vao pode ser mais curta que a grossura dele
+    const deitado = rocha(x0 - 1, z0) && rocha(x1 + 1, z0);
+    for (let k = deitado ? x0 : z0; k <= (deitado ? x1 : z1); k += 1) {
+      const fatia = deitado ? retangulo(k, z0, k, z1) : retangulo(x0, k, x1, k);
+      const [cx, cz] = deitado ? [k + 0.5, (z0 + z1 + 1) / 2] : [(x0 + x1 + 1) / 2, k + 0.5];
+      // meia volta em uma sim, outra nao: a mesma pedra nao se repete lado a lado
+      por(doCaminho(cx, cz) < GASTO_DO_CAMINHO ? 'alicerce-gasto' : 'alicerce', fatia, (deitado ? 0 : Math.PI / 2) + (k % 2 === 0 ? Math.PI : 0));
+    }
+  }
   if (f.casario !== undefined) {
     const [x0, z0] = f.casario.de as [number, number]; const [x1, z1] = f.casario.ate as [number, number];
     const livreDeRocha = (x: number, z: number): boolean => !rocha(x, z);
     const livre = (x: number, z: number): boolean => x >= x0 && z >= z0 && x <= x1 && z <= z1 && rocha(x, z) && !tomadas.has(`${x},${z}`);
+    const casas: number[] = [];
     const daCasa = new Map<string, string>(); const capelas: (readonly [number, number])[] = [];
     for (let z = z0; z <= z1; z += 1) for (let x = x0; x <= x1; x += 1) {
       const lote = retangulo(x, z, x + CASA - 1, z + CASA - 1);
@@ -155,7 +201,7 @@ export function criarPaisagem(idDoMapa: string, rocha: (gx: number, gz: number) 
       const capela = !nosFundos && sorteio(x, z, 5) < CAPELA.chance && capelas.every(([a, b]) => Math.hypot(a - x, b - z) >= CAPELA.longe);
       if (capela) capelas.push([x, z]);
       const modelo = capela ? 'capela' : modeloDaCasa(nosFundos ? DE_FUNDOS : DE_FRENTE, sorteio(x, z, 2), vizinhas);
-      daCasa.set(`${x},${z}`, modelo);
+      daCasa.set(`${x},${z}`, modelo); casas.push(pecas.length);
       por(modelo, lote, 0, TINTAS[Math.floor(sorteio(x, z, 3) * TINTAS.length)]!, undefined, -1, PECAS[modelo]!.fogao === true && sorteio(x, z, 20) < FOGAO_ACESO);
       batidos.push({ x0: x, z0: z, x1: x + CASA, z1: z + CASA });
       if (nosFundos) continue;
@@ -168,6 +214,16 @@ export function criarPaisagem(idDoMapa: string, rocha: (gx: number, gz: number) 
       const naCalcada = (peca: string, dx: number, giro = 0): void => { const cx = x + CASA / 2 + dx; pecas.push({ peca, x: cx, z: z + CASA - PECAS[peca]!.pe![1] - 0.01, giro, celulas: [[Math.floor(cx), z + CASA - 1]], tinta: SEM_TINTA, rasteira: false, pano: -1 }); };
       if (sorteio(x, z, 6) < 0.5) naCalcada('lampiao', sorteio(x, z, 7) < 0.5 ? -1.42 : 1.42);
       (PECAS[modelo]!.vagas ?? []).forEach((dx, i) => { if (sorteio(x, z, 8 + i) < VAGA_CHEIA) naCalcada(DE_RUA[Math.floor(sorteio(x, z, 12 + i) * DE_RUA.length)]!, dx); });
+    }
+    // a frente de cada quadra tem o seu recuo, diferente do das quadras vizinhas
+    const recuadas: { readonly x: number; readonly z: number; readonly recuo: number }[] = [];
+    for (const q of quadras(casas.map((i) => pecas[i]!))) {
+      const perto = new Set(recuadas.filter((r) => Math.abs(r.x - q.x) < 3 * CASA && Math.abs(r.z - q.z) < 3 * CASA).map((r) => r.recuo));
+      const cabem = RECUOS.filter((r) => !perto.has(r)); const lista = cabem.length > 0 ? cabem : RECUOS;
+      const recuo = lista[Math.floor(sorteio(Math.floor(q.x), Math.floor(q.z), 25) * lista.length)]!;
+      recuadas.push({ x: q.x, z: q.z, recuo });
+      const escala = 1 - recuo / q.meioFundo;
+      for (const c of q.casas) { const p = pecas[casas[c]!]!; pecas[casas[c]!] = { ...p, assento: { x: q.x + (p.x - q.x) * escala, z: q.z + (p.z - q.z) * escala, escala } }; }
     }
   }
   if (f.cordao !== undefined) {
@@ -188,7 +244,7 @@ export function criarPaisagem(idDoMapa: string, rocha: (gx: number, gz: number) 
   }
   const plantas = f.plantas ?? [];
   return {
-    pecas, sacas, trilhas: (f.trilhas ?? []) as readonly Trilha[], batidos, temPortao: f.portao === true, vico: f.vico ?? 0,
+    pecas, sacas, trilhas, ruas, batidos, temPortao: f.portao === true, vico: f.vico ?? 0,
     planta: (especie, daAgua) => plantas.find((p) => p.especie === especie && (p.aguaAte === undefined || daAgua <= p.aguaAte))?.vira ?? especie,
   };
 }

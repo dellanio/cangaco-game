@@ -57,6 +57,8 @@ export function pousos(pecas: readonly PecaDaPaisagem[], alturas: Alturas): Read
   return new Map(pecas.filter((p) => !p.rasteira).map((p) => [p, p.pano >= 0 ? doPano.get(p.pano)! : PECAS[p.peca]?.boia === true ? espelhoOuChao(alturas, p.x, p.z) : alturas.em(p.x, p.z)]));
 }
 
+/** Abaixo desta altura, em celulas, a peca se le como chao. */
+const RENTE = 0.2;
 /** O nivel de detalhe da peca. Casa e barco vao pelo proprio alto; a peca miuda vai pelo tamanho da celula, porque numa fila dela o que
  *  se ve de longe e a fila, e a caixa do nivel mais simples apareceria no zoom de trabalho. */
 export function nivelDaPeca(peca: string, pxPorCelula: number, atual: number): number {
@@ -109,10 +111,11 @@ export function criarCenario(familia: FamiliaDePecas, acervo: Acervo, alturas: A
   const trapiche = paisagem.pecas.find((p) => p.peca === 'trapiche');
   const tabuado = trapiche === undefined ? 0 : pouso.get(trapiche)! + ALTO_DO_TRAPICHE;
   function por(p: PecaDaPaisagem, y = pouso.get(p) ?? alturas.em(p.x, p.z)): void {
-    familia.por(pecas.get(p.peca)!, p.x, y, p.z, p.giro, 1, 0, 0, 1, p.tinta[0], p.tinta[1], p.tinta[2], 0);
+    const x = p.assento?.x ?? p.x; const z = p.assento?.z ?? p.z; const escala = p.assento?.escala ?? 1;
+    familia.por(pecas.get(p.peca)!, x, y, z, p.giro, 1, 0, 0, escala, p.tinta[0], p.tinta[1], p.tinta[2], 0);
     desenhadas += 1;
     const pe = PECAS[p.peca]!.pe;
-    if (pe !== undefined) manchas.por(p.x, p.z, pe[0], pe[1], p.giro);
+    if (pe !== undefined) manchas.por(x, z, pe[0] * escala, pe[1] * escala, p.giro, PECAS[p.peca]!.alto < RENTE ? 0.33 : 1);
   }
   /** O bicho e do agora: quem so se lembra do lugar nao sabe onde ele anda. */
   function porBicho(p: PecaDaPaisagem, segundos: number): void {
@@ -128,8 +131,8 @@ export function criarCenario(familia: FamiliaDePecas, acervo: Acervo, alturas: A
   function soprar(p: PecaDaPaisagem): void {
     const boca = acervo.cenario.get(p.peca)?.ancoras['fumaca'];
     if (!animado || boca === undefined || !p.celulas.some(([x, z]) => vejo(x, z))) return;
-    const c = Math.cos(p.giro); const s = Math.sin(p.giro);
-    fumacas.push({ chave: `${p.x},${p.z}`, x: p.x + boca.x * c + boca.z * s, y: (pouso.get(p) ?? alturas.em(p.x, p.z)) + boca.y, z: p.z - boca.x * s + boca.z * c });
+    const x = p.assento?.x ?? p.x; const z = p.assento?.z ?? p.z; const escala = p.assento?.escala ?? 1; const c = Math.cos(p.giro) * escala; const s = Math.sin(p.giro) * escala;
+    fumacas.push({ chave: `${p.x},${p.z}`, x: x + boca.x * c + boca.z * s, y: (pouso.get(p) ?? alturas.em(p.x, p.z)) + boca.y * escala, z: z - boca.x * s + boca.z * c });
     aVista.push(p);
   }
   return {

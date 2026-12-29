@@ -91,7 +91,7 @@ describe('K-ARTE-CHAO-COM-DESENHO', () => {
 
   it.each(['fase-01-pianco', 'fase-02-patos', 'fase-05-campina-grande', 'fase-08-santa-rita', 'fase-10-cabedelo'])('%s: a areia e a terra boa ficam onde a regra manda, sem quina nem beira reta', async (id) => {
     const t = await abrirFase(id); const { largura, altura } = t;
-    const b = criarBeiras(t.codigos, largura, altura, t.codigo);
+    const b = criarBeiras(t.codigos, largura, altura, t.codigo, []);
     for (const [qual, terreno] of [['areia', 'areia'], ['barro', 'campoArado']] as const) {
       let dentro = 0; let total = 0; let invade = 0;
       for (let z = 1; z + 1 < altura; z += 1) for (let x = 1; x + 1 < largura; x += 1) {

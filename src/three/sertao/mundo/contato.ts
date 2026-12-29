@@ -16,7 +16,8 @@ const [CR, CG, CB] = [0.74, 0.68, 0.56] as const;
 /** Ate aqui a obra ainda e so chao: o risco de cal diz onde a casa vai ficar. Apaga quando a parede sobe. */
 const RISCO_ATE = 0.4;
 
-export interface ManchasDoCenario { limpar(): void; por(x: number, z: number, meiaX: number, meiaZ: number, giro: number): void; enviar(): void }
+/** `parte`: quanto do escuro inteiro ela leva; a peca que mal sai do chao so assenta, sem abrir um buraco no meio dela. */
+export interface ManchasDoCenario { limpar(): void; por(x: number, z: number, meiaX: number, meiaZ: number, giro: number, parte?: number): void; enviar(): void }
 
 export interface Contato {
   /** Uma mancha parada, refeita quando as plantas mudam. */
@@ -46,9 +47,9 @@ export function criarContato(cena: Scene, a: Ambiente, fracao: IUniform<number>)
     cenario: {
       limpar() { pecas.limpar(); },
       // o escuro comeca um pouco para dentro do pe e escorre para fora: a peca larga e alta escorre mais, e a miuda so encosta
-      por(x, z, meiaX, meiaZ, giro) {
+      por(x, z, meiaX, meiaZ, giro, parte = 1) {
         const fina = Math.min(meiaX, meiaZ); const s = Math.min(0.55, 0.07 + 0.5 * fina); const r = s * 0.35;
-        pecas.por(MARCA.mancha, x, z, x, z, Math.max(0.02, meiaX - r), Math.max(0.02, meiaZ - r), giro, ER, EG, EB, fina < 0.6 ? 0.46 : 0.62, s);
+        pecas.por(MARCA.mancha, x, z, x, z, Math.max(0.02, meiaX - r), Math.max(0.02, meiaZ - r), giro, ER, EG, EB, (fina < 0.6 ? 0.46 : 0.62) * parte, s);
       },
       enviar() { pecas.enviar(); },
     },

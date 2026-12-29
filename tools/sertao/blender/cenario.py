@@ -87,6 +87,32 @@ def muro_gigante(m):
 def muro_fino(m): pano_de_muro(m, -0.5, 0.5, -0.42, 0.42, 1.06)
 
 
+def alicerce_do_muro(m, fiada, miolo):
+    """O pe do muro que caiu: as duas fiadas de fora, com falha, e o entulho assentado no meio. Rente, para se ler como chao."""
+    with m.fase('objeto'):
+        if m.nivel == 2:
+            for s in (-1, 1): m.caixa(-0.5, 0.5, min(s * 0.52, s * 0.84), max(s * 0.52, s * 0.84), -0.2, 0.08, 'pedra_seca', tom=(0.92,) * 3, sem=('x-', 'x+', 'z-'))
+            return
+        for x0, x1, s, alto, tom in fiada:
+            fora, dentro = s * (0.84 + m.acaso(-0.03, 0.03)), s * (0.50 + m.acaso(-0.04, 0.04))
+            m.caixa(x0, x1, min(fora, dentro), max(fora, dentro), -0.2, alto, 'pedra_seca', tom=(tom, tom * 0.97, tom * 0.90), chanfro=0.0, sem=('z-',))
+        for x, y, r, alto, tom in miolo[:None if m.nivel == 0 else 3]:
+            m.caixa(x - r, x + r, y - r * 0.8, y + r * 0.8, -0.2, alto, 'pedra_seca' if tom < 1.05 else 'cal', tom=(tom, tom * 0.97, tom * 0.90), sem=('z-',))
+
+
+@peca('alicerce', (240, 130, 24))
+def alicerce(m):
+    alicerce_do_muro(m, [(-0.50, -0.14, -1, 0.15, 1.00), (-0.10, 0.22, -1, 0.10, 0.88), (0.26, 0.50, -1, 0.16, 1.06), (-0.50, -0.24, 1, 0.09, 0.90), (-0.20, 0.14, 1, 0.14, 1.04), (0.18, 0.50, 1, 0.07, 0.84)],
+                     [(-0.30, -0.22, 0.13, 0.07, 0.86), (0.08, 0.10, 0.15, 0.09, 0.98), (0.34, -0.12, 0.11, 0.06, 1.10), (-0.12, 0.30, 0.09, 0.05, 0.80), (0.38, 0.28, 0.08, 0.05, 1.12)])
+
+
+@peca('alicerce-gasto', (180, 110, 24))
+def alicerce_gasto(m):
+    """Onde o caminho passa por cima: a fiada afundou, e sobra pedra solta."""
+    alicerce_do_muro(m, [(-0.50, -0.26, -1, 0.05, 0.92), (0.10, 0.46, -1, 0.07, 1.00), (-0.44, -0.08, 1, 0.06, 0.98), (0.30, 0.50, 1, 0.04, 0.86)],
+                     [(-0.02, -0.30, 0.09, 0.03, 0.90), (0.24, 0.16, 0.08, 0.03, 1.10), (-0.28, 0.14, 0.07, 0.03, 0.84)])
+
+
 @peca('quina', (900, 300, 90))
 def quina(m):
     """A quina do muro com a guarita redonda de forte, coberta de cal, e a seteira olhando para fora."""

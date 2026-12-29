@@ -2660,6 +2660,12 @@ function validarPaisagemDaCampanha(dados, fases, paisagem) {
       if (especies.cortaveis.includes(t.vira) || t.vira === 'juazeiro') e(`${id}: '${t.especie}' nao pode parecer a arvore de corte`);
     }
     (p.trilhas || []).forEach((l, i) => { if (l.length < 2 || !l.every(dentro)) e(`${id}: a trilha ${i} precisa de dois pontos ou mais, dentro do mapa`); });
+    (p.ruas || []).forEach((l, i) => { if (l.length < 2 || !l.every(dentro)) e(`${id}: a rua ${i} precisa de dois pontos ou mais, dentro do mapa`); });
+    for (const a of p.alicerces || []) {
+      let naRocha = 0;
+      for (let z = a.de[1]; z <= a.ate[1]; z += 1) for (let x = a.de[0]; x <= a.ate[0]; x += 1) if (!dentro([x, z]) || fechado.has(terreno(x, z))) naRocha += 1;
+      if (naRocha > 0) e(`${id}: o alicerce de (${a.de}) fica onde se anda, e ${naRocha} celulas dele estao fechadas ou fora do mapa`);
+    }
     for (const f of [...(p.muros || []), ...(p.casario ? [p.casario] : []), ...(p.cordao ? [p.cordao] : []), ...(p.sacas ? [p.sacas] : []), ...(p.largos || [])]) if (!dentro(f.de) || !dentro(f.ate)) e(`${id}: faixa fora do mapa`);
     for (const [x, z] of [...(p.quinas || []), ...(p.umbrais || [])]) if (!fechado.has(terreno(x, z))) e(`${id}: quina ou umbral em (${x},${z}) fora da rocha`);
     for (const s of p.soltas || []) {

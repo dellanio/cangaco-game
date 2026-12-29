@@ -2,6 +2,42 @@
  "_doc": "Gerado por tools/sertao/manifesto.mjs. A pagina carrega so o que esta aqui.",
  "recursos": [
   {
+   "id": "cenario/alicerce-gasto",
+   "grupo": "cenario",
+   "nome": "alicerce-gasto",
+   "arquivo": "cenario/alicerce-gasto.glb",
+   "creditos": 0,
+   "origem": "modelo proprio, feito por script",
+   "ferramenta": "Blender 5.2",
+   "script": "tools/sertao/blender/gerar_cenario.py",
+   "licenca": "propria do projeto",
+   "triangulos": [
+    70,
+    70,
+    12
+   ],
+   "bytes": 20576,
+   "sha256": "1215e2f847d738113eab6631b213e05d109be0480b94ef4ca78fd32799210145"
+  },
+  {
+   "id": "cenario/alicerce",
+   "grupo": "cenario",
+   "nome": "alicerce",
+   "arquivo": "cenario/alicerce.glb",
+   "creditos": 0,
+   "origem": "modelo proprio, feito por script",
+   "ferramenta": "Blender 5.2",
+   "script": "tools/sertao/blender/gerar_cenario.py",
+   "licenca": "propria do projeto",
+   "triangulos": [
+    110,
+    90,
+    12
+   ],
+   "bytes": 27172,
+   "sha256": "1304ddac055781bb6013d85c36d1f8de6999157a22b9a826407484a06ac3e8ac"
+  },
+  {
    "id": "cenario/balaios",
    "grupo": "cenario",
    "nome": "balaios",
