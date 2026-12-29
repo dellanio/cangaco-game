@@ -12129,6 +12129,13 @@ No mapa de Cabedelo o muro só existe onde a regra tem rocha, e os panos ficam s
 4. O nome da estação tem contraste de pelo menos 4,5 para 1 com o fundo dele.
 5. Provado em 1366×768 e 1920×1080, sem texto cortado.
 
+#### K-TELA-TROPA-DE-MUITAS-CLASSES — a mesa da tropa cabe com qualquer mistura
+Visto nas fotos da régua de 29/12: com oito classes na mão, a mesa da HUD de gibão passa do lugar dela, e "Alimentar" cobre "Estatísticas".
+**Aceite (escrito antes do código):**
+1. Com 6, 8 e 13 classes na mão, em 1366×768 e 1920×1080, a mesa fica entre o minimapa e o menu da direita, e nenhum botão é coberto.
+2. Cada classe continua com retrato, nome inteiro, quantos homens e a barra da vida, dentro do próprio cartão. Com muitas classes o cartão deita e a lista quebra em fileiras; com poucas ele fica como está.
+3. A prova é na tela, com a caixa do mouse, e a mesma conferência reprova a versão de antes.
+
 #### K-ENTREGA-CPU-NA-RADEON — de onde vem o processador do perfil leve
 Medido em 27/12: na Radeon a mediana do processador por quadro ficou entre 12 e 21 ms, e a cena `obra` a 39 FPS, com pior quadro de 66,5 ms.
 **Aceite (escrito antes do código):** um perfil do navegador na cena `obra` e na vila de 120, na Radeon, diz em que função o tempo é gasto e quanto dele é espera da placa. Se a causa estiver no nosso código, ela é corrigida, com o
