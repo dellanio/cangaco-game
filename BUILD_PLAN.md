@@ -11942,6 +11942,20 @@ Pedido do operador em 2026-12-29: avaliar a HUD com as skills do `fantastic-game
 9. `/` e `/three.html` não mudam. Contraste de 4,5 para 1 ou mais.
 10. Novo julgamento por avaliador que não viu a obra, com as mesmas capturas em densidade cheia. A nota é registrada como sair; o que for do mundo 3D, e não da interface, fica anotado à parte.
 
+#### K-TELA-HUD-GIBAO-ENTALHE — terceira rodada: relevo, luz e hierarquia
+Pedido do operador em 2026-12-29 ("faça outra rodada no HUD"), depois de duas avaliações reprovadas (interface 1,2 e 1,5). Lado a lado com a referência: a placa e os botões do menu parecem plástico liso, os avisos têm moldura
+pesada, o minimapa é chapado e serrilhado, e há laranja demais.
+**Aceite (escrito antes do código):**
+1. Toda peça de couro clareia em cima e escurece embaixo; o teste confere pela cor das duas metades da peça pronta. A costura não estica: repete.
+2. Os botões grandes do menu são peças próprias, com cantoneira de bronze grande e costura na moldura. A placa tem letra de ouro velho, mandacaru e folha entalhados no couro.
+3. O aviso é uma tira de papel pregada, sem moldura de couro; o contador é uma plaquinha escura. O objetivo pende da placa do nome, com o andamento em linha própria e mais leve.
+4. Ícones de aba e ferramenta em bronze com degradê, e não chapados.
+5. Terracota só no que está escolhido e na ação principal de cada caixa. Aviso, contador e seta de recolher não usam terracota viva.
+6. O minimapa não mostra serrilhado e desenha a mata que já foi vista, e só ela.
+7. "Aperte H" some depois que a ajuda foi aberta uma vez. Em 1366×768, a interface cobre no máximo 36% com a construção aberta e 45% com as estatísticas.
+8. Continuam valendo os aceites 2, 3, 4, 5, 8 e 9 da rodada anterior (K-TELA-HUD-GIBAO-REFINO).
+9. Terceiro julgamento por avaliador que não viu a obra. A nota é registrada como sair.
+
 ### Bloco B8 — acabamento, medidas e entrega
 O B8 não acrescenta conteúdo. Ele mede, corrige e prova. Tempo de relógio é evidência; o que a suíte afirma é contagem, hash e estado. As metas são as do §6 do pedido e
 não mudam para caber no resultado.
