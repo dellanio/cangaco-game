@@ -12299,3 +12299,8 @@ Como no KaM, `src/minimap/KM_MinimapGame.pas:113-123`: a célula com unidade gan
 2. Conferir no build, em 1366 × 768 e 1920 × 1080, que os nomes e números cabem, sem sobreposição, com letra de pelo menos 14 px, contraste mínimo de 4,5 para 1, margem externa de 16 px e mesa de até 240 px de altura em 1366. Abrir as fotos do mesmo estado antes e depois nas duas janelas.
 3. Conferir no jogo despausado que bloquear e liberar pelo botão muda a aceitação e mantém a leitura do estoque. Conservar o foco visível por teclado, a semântica de botão e o comando de recebimento. Cobrir por teste a distinção entre saldo e bloqueio.
 4. Não mudar a simulação, os dados, as páginas antigas ou outros painéis. A próxima etapa da revisão depende da aprovação do operador. A nota fica para uma sessão independente, sem contato com este diário ou as avaliações anteriores.
+
+#### K-TELA-HUD-GIBAO-DICA — uma frase e a casa indicada
+1. Em sertao.html, a primeira apresentação fora da luta é uma faixa de uma frase com controle de expansão por mouse e teclado. Abrir mostra o texto integral e mantém Ver onde quando houver alvo, Entendi e a opção de fechar a explicação sem dispensar a dica.
+2. Para casa sem trabalhador ou estrada, apontar a mesma casa do Ver onde. A marca acompanha a câmera sem interceptar cliques, desaparece com a dica e não revela alvos inimigos. Preservar a etiqueta de combate, a abertura ao soltar a tropa e a resolução automática da causa.
+3. Usar só opção adicional na interface compartilhada. Manter simulação e páginas antigas. No build, comparar a mesma vila em 1366 × 768 e 1920 × 1080, com letra mínima de 14 px, contraste de 4,5 para 1, margem de 16 px, sem cortes, e conferir interação e posição do alvo. A próxima etapa depende do OK do operador.
