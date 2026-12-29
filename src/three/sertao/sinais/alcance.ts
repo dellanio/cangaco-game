@@ -10,8 +10,8 @@ import type { Ambiente } from '../materia/ambiente';
 
 export interface CaixaDeCelulas { readonly x0: number; readonly z0: number; readonly x1: number; readonly z1: number }
 
-/** Marca com 255 cada celula em que algum de `quem` acertaria. Devolve a caixa do que marcou, ou `null`. `celulas` vem limpa. */
-export function cobrirAlcance(quem: readonly Unidade[], largura: number, altura: number, celulas: Uint8Array): CaixaDeCelulas | null {
+/** Marca com 255 cada celula em que algum de `quem` acertaria, das que o lado `conhece`. Devolve a caixa do que marcou, ou `null`. `celulas` vem limpa. */
+export function cobrirAlcance(quem: readonly Unidade[], largura: number, altura: number, celulas: Uint8Array, conhece: (gx: number, gy: number) => boolean = () => true): CaixaDeCelulas | null {
   const raio = Math.ceil(gameData.combate.aDistancia.alcanceMaximo_tiles);
   let [x0, z0, x1, z1] = [largura, altura, -1, -1];
   const t = { gx: 0, gy: 0 };
@@ -20,7 +20,7 @@ export function cobrirAlcance(quem: readonly Unidade[], largura: number, altura:
       for (t.gx = Math.max(0, u.gx - raio); t.gx <= Math.min(largura - 1, u.gx + raio); t.gx += 1) {
         const i = t.gy * largura + t.gx;
         // o vizinho da fileira ja cobriu quase tudo: so a sobra pergunta a regra
-        if (celulas[i] !== 0 || !noAlcance(u, t) || !noArco(u, t)) continue;
+        if (celulas[i] !== 0 || !noAlcance(u, t) || !noArco(u, t) || !conhece(t.gx, t.gy)) continue;
         celulas[i] = 255;
         if (t.gx < x0) x0 = t.gx; if (t.gx > x1) x1 = t.gx;
         if (t.gy < z0) z0 = t.gy; if (t.gy > z1) z1 = t.gy;
@@ -48,8 +48,9 @@ void main() {
   float dentro = smoothstep(0.5 - w, 0.5 + w, v);
   float borda = 1.0 - smoothstep(0.9, 2.1, abs(v - 0.5) / w);
   float risco = smoothstep(0.62, 0.78, abs(fract((vMundo.x - vMundo.z) * 1.1) * 2.0 - 1.0));
-  float a = max(borda * 0.85, dentro * (0.07 + 0.13 * risco));
-  a *= smoothstep(0.22, 0.6, texture2D(uNevoa, vMundo.xz / uMapa).g);
+  // a linha para na beira do que ja se descobriu: ali ela nao contorna o escuro, so acaba
+  float sabido = texture2D(uNevoa, vMundo.xz / uMapa).g;
+  float a = max(borda * 0.85 * smoothstep(0.70, 0.92, sabido), dentro * (0.07 + 0.13 * risco) * smoothstep(0.45, 0.75, sabido));
   if (a < 0.004) discard;
   gl_FragColor = vec4(uTinta, a);
   #include <colorspace_fragment>
@@ -60,7 +61,7 @@ export interface CamadaDeAlcance {
   readonly celulas: number;
   alcanca(gx: number, gy: number): boolean;
   /** Troca a mancha pela destes atiradores, na posicao e na frente em que vierem. */
-  mostrar(quem: readonly Unidade[]): void;
+  mostrar(quem: readonly Unidade[], conhece?: (gx: number, gy: number) => boolean): void;
   reiniciar(): void;
   descartar(): void;
 }
@@ -88,10 +89,10 @@ export function criarAlcance(cena: Scene, a: Ambiente): CamadaDeAlcance {
   return {
     get celulas() { return quantas; },
     alcanca: (gx, gy) => celulas[gy * largura + gx] === 255,
-    mostrar(quem) {
+    mostrar(quem, conhece) {
       const havia = onde !== null;
       limpar();
-      if (quem.length > 0) onde = cobrirAlcance(quem, largura, altura, celulas);
+      if (quem.length > 0) onde = cobrirAlcance(quem, largura, altura, celulas, conhece);
       if (onde !== null) {
         for (let z = onde.z0; z < onde.z1; z += 1) for (let x = onde.x0; x < onde.x1; x += 1) if (celulas[z * largura + x] !== 0) quantas += 1;
         // uma celula de folga: a borda corre pela divisa de fora

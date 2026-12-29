@@ -7,6 +7,9 @@ export const CRESCE = 0.9;
 export const CRESCE_ENTRE = [20, 80] as const;
 /** Meia-largura minima da lasca e da fagulha, em pontos da tela. */
 export const PISO_DO_MIUDO = 1.6;
+/** Abaixo do primeiro zoom a lasca, a fagulha, o risco e a estrela nao se desenham, e no segundo ja estao inteiros: de longe a luta e fumaca
+ *  de tiro, poeira e queda. */
+export const MIUDO_ENTRE = [30, 36] as const;
 /** Ate que parte da vida a marca fica inteira. */
 export const MARCA_INTEIRA = 0.55;
 /** A beira da nuvem e rala: da largura inteira, so esta parte se ve. */
@@ -48,6 +51,9 @@ export function forcaEm(r: Receita, k: number): number {
 
 /** A maior largura, em pontos da tela, enquanto ela esta a vista. */
 export function diametroNaTela(r: Receita, pxPorCelula: number): number {
+  const nuvem = r.jeito < 1.5 || r.jeito === JEITO.chama;
+  const mostra = nuvem ? 1 : suave(MIUDO_ENTRE[0], MIUDO_ENTRE[1], pxPorCelula);
+  if (mostra === 0) return 0;
   const cresce = 1 + CRESCE * (1 - suave(CRESCE_ENTRE[0], CRESCE_ENTRE[1], pxPorCelula));
   let maior = 0;
   for (let k = 0; k < 1; k += 0.01) {
@@ -55,7 +61,7 @@ export function diametroNaTela(r: Receita, pxPorCelula: number): number {
     const t = r.jeito < 1.5 ? Math.sqrt(k) : k;
     let raio = (r.r0 + (r.r1 - r.r0) * t) * cresce * pxPorCelula;
     if (r.jeito === JEITO.lasca || r.jeito === JEITO.fagulha) raio = Math.max(raio, PISO_DO_MIUDO);
-    maior = Math.max(maior, raio * 2 * (r.jeito < 1.5 ? MIOLO_DA_NUVEM : 1));
+    maior = Math.max(maior, raio * mostra * 2 * (r.jeito < 1.5 ? MIOLO_DA_NUVEM : 1));
   }
   return maior;
 }

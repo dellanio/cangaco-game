@@ -3,7 +3,7 @@
 import { gameData } from '../../../sim/data';
 import type { Command } from '../../../sim/commands';
 import { FSM_EM_CARGA } from '../../../sim/carga';
-import { defDaTropa, ehADistancia, noAlcance, noArco } from '../../../sim/combate';
+import { defDaTropa, ehADistancia, naoLuta, noAlcance, noArco } from '../../../sim/combate';
 import { grupoDaUnidade } from '../../../sim/grupos';
 import { predioNoTile } from '../../../sim/selectors';
 import type { GameState, GrupoMilitar, Unidade } from '../../../sim/state';
@@ -75,7 +75,8 @@ function lugarDaMarca(g: GrupoMilitar, lugar: Tile, olho: Olho, desvios: Desvios
 
 /** A distancia, em celulas, em que o cavaleiro e quem corre em carga ja contam como ameaca. */
 const CHEGANDO = 6;
-/** Quem ameaca a tropa: quem ja briga com ela, o atirador que acerta alguem dela sem se virar, e o cavaleiro ou a carga chegando. */
+/** Quem pode ferir a tropa agora: quem esta encostado nela, o atirador que acerta alguem dela sem se virar (ou que ja atirou e ainda
+ *  alcanca), e o cavaleiro ou a carga chegando. Quem brigou e ficou para tras nao leva marca. */
 export function ameacasDaTropa(estado: GameState, tropa: readonly string[], olho: Pick<Olho, 'unidade'>, agressores: ReadonlySet<string>): Ameaca[] {
   const meus = tropa.flatMap((id) => estado.unidades.porId[id] ?? []);
   if (meus.length === 0) return [];
@@ -86,12 +87,13 @@ export function ameacasDaTropa(estado: GameState, tropa: readonly string[], olho
     const u = estado.unidades.porId[id];
     if (u === undefined || !saoInimigos(estado, u.lado, meus[0]!.lado)) continue;
     const briga = agressores.has(id);
-    if (!briga && (u.gx < x0 || u.gx > x1 || u.gy < y0 || u.gy > y1)) continue;
+    if (u.gx < x0 || u.gx > x1 || u.gy < y0 || u.gy > y1) continue;
     const def = defDaTropa(u.tipo, gameData);
     if (def === null || !olho.unidade(id)) continue;
     const classe = ehADistancia(u.tipo, gameData) ? 'tiro' : def.montado === true ? 'cavalo' : 'mao';
-    const chega = (): boolean => meus.some((m) => Math.max(Math.abs(m.gx - u.gx), Math.abs(m.gy - u.gy)) <= CHEGANDO);
-    if (briga || (classe === 'tiro' ? meus.some((m) => noAlcance(u, m, gameData) && noArco(u, m, gameData)) : (classe === 'cavalo' || u.fsm === FSM_EM_CARGA) && chega())) lista.push({ id, classe });
+    const vem = classe === 'cavalo' || u.fsm === FSM_EM_CARGA;
+    const fere = (m: Unidade): boolean => (classe === 'tiro' ? noAlcance(u, m, gameData) && (briga || noArco(u, m, gameData)) : Math.max(Math.abs(m.gx - u.gx), Math.abs(m.gy - u.gy)) <= (vem ? CHEGANDO : 1));
+    if (!naoLuta(u.tipo, gameData) && meus.some(fere)) lista.push({ id, classe });
   }
   return lista;
 }

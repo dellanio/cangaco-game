@@ -5,7 +5,7 @@ import type { GameState } from '../../src/sim/state';
 import { step } from '../../src/sim/tick';
 import { JEITO } from '../../src/three/sertao/efeitos/particulas';
 import { marcaDoGolpe } from '../../src/three/sertao/efeitos/golpes';
-import { diametroNaTela, RECEITA } from '../../src/three/sertao/efeitos/receitas';
+import { diametroNaTela, MIUDO_ENTRE, RECEITA } from '../../src/three/sertao/efeitos/receitas';
 import { andar, nascer } from '../../src/three/sertao/gente/corpo';
 import type { Gesto } from '../../src/three/sertao/gente/gesto';
 import { MARCA } from '../../src/three/sertao/materia/marcas';
@@ -20,13 +20,13 @@ describe('K-ARTE-GOLPE-POR-ARMA a marca de cada arma', () => {
     ['quem bateu ja saiu da vista', 'corpo', null, 'talho'],
   ] as const)('%s', (_nome, arma, jeito, marca) => { expect(marcaDoGolpe(arma, jeito)).toBe(marca); });
 
-  it('as formas sao diferentes entre si e da do erro, e se veem nos dois zooms', () => {
+  it('as formas sao diferentes entre si e da do erro, e se veem em todo zoom em que aparecem', () => {
     const { talho, estocada, pancada, pedrada, erro } = RECEITA;
     expect(new Set([talho, estocada, pancada, erro].map((r) => r.jeito)).size).toBe(4);
     expect(pedrada.jeito).toBe(JEITO.estrela);
     for (const r of [talho, estocada, pancada, pedrada]) {
       expect(diametroNaTela(r, 44)).toBeGreaterThanOrEqual(14);
-      expect(diametroNaTela(r, 22)).toBeGreaterThanOrEqual(10);
+      expect(diametroNaTela(r, MIUDO_ENTRE[1])).toBeGreaterThanOrEqual(10);
     }
     expect(diametroNaTela(pedrada, 44)).toBeLessThan(diametroNaTela(pancada, 44) * 0.85);
   });

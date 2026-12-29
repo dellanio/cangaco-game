@@ -5,7 +5,7 @@ import { DynamicDrawUsage, InstancedBufferAttribute, InstancedBufferGeometry, Me
 import type { Scene } from 'three';
 import { GLSL_AMBIENTE } from '../materia/ambiente';
 import type { Ambiente } from '../materia/ambiente';
-import { CRESCE, CRESCE_ENTRE, JEITO, MARCA_INTEIRA, PISO_DO_MIUDO } from './receitas';
+import { CRESCE, CRESCE_ENTRE, JEITO, MARCA_INTEIRA, MIUDO_ENTRE, PISO_DO_MIUDO } from './receitas';
 
 export { JEITO };
 
@@ -28,6 +28,7 @@ void main() {
   // vista de longe, a resposta do golpe cresce: sem isto a lasca tem um ponto e a fumaca do tiro some no chapeu
   if (iForma.z > 0.5 && !chama) r *= 1.0 + CRESCE * (1.0 - smoothstep(${CRESCE_ENTRE[0].toFixed(1)}, ${CRESCE_ENTRE[1].toFixed(1)}, uPx));
   if (!nuvem && !chama && !marca) r = max(r, ${PISO_DO_MIUDO.toFixed(2)} / uPx);
+  if (!nuvem && !chama) r *= smoothstep(${MIUDO_ENTRE[0].toFixed(1)}, ${MIUDO_ENTRE[1].toFixed(1)}, uPx);
   if (marca) {
     // a marca abre num estalo e fica no lugar
     r *= 0.55 + 0.45 * smoothstep(0.0, 0.22, k);

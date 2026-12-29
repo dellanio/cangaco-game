@@ -6,7 +6,7 @@ import { GLSL_AMBIENTE } from './ambiente';
 import type { Ambiente } from './ambiente';
 import { Lote } from './lote';
 
-export const MARCA = { mancha: 0, anel: 1, lote: 2, destino: 3, seta: 4, recusa: 5, celula: 6, cal: 7, rua: 8, sulco: 9, mira: 10, reza: 11, lado: 12, vida: 13, atirador: 14, cavalo: 15, terra: 16 } as const;
+export const MARCA = { mancha: 0, anel: 1, lote: 2, destino: 3, seta: 4, recusa: 5, celula: 6, cal: 7, rua: 8, sulco: 9, mira: 10, reza: 11, lado: 12, vida: 13, atirador: 14, cavalo: 15, terra: 16, classe: 17, ferro: 18 } as const;
 export type TipoDeMarca = keyof typeof MARCA;
 
 const VERTICE = /* glsl */`
@@ -71,8 +71,10 @@ void main() {
     a = k * k * (3.0 - 2.0 * k);
   } else if (tipo == 1) {
     float d = length(vLocal) - vMeia.x;
-    float forte = traco(d, 2.4); float fora = traco(d - fwidth(d) * 2.2, 2.0);
-    a = max(forte, fora * 0.75) + dentro(d) * 0.13;
+    // de longe quem manda e a cor do bando: o branco afina, e a faixa da cor engrossa
+    float longe = deLonge();
+    float forte = traco(d, mix(2.4, 1.0, longe)); float fora = traco(d - fwidth(d) * mix(2.2, 2.0, longe), mix(2.0, 3.2, longe));
+    a = max(forte, fora * mix(0.75, 1.0, longe)) + dentro(d) * 0.13;
     cor = mix(vTinta.rgb, vec3(0.88, 0.97, 1.0), forte);
   } else if (tipo == 2 || tipo == 5) {
     float d = caixa(vLocal, vMeia, 0.06);
@@ -123,6 +125,23 @@ void main() {
     float mao = texture2D(uRuido, vMundo.xz * 0.55).g;
     a = 1.0 - smoothstep(0.62, 0.98, length(vLocal / vMeia) + (mao - 0.5) * 0.7);
     cor = vTinta.rgb * (0.72 + 0.56 * texture2D(uRuido, vMundo.xz * 1.9).r);
+  } else if (tipo == 17) {
+    // o bando visto de longe: um disco na cor do lado, com a arma da maioria em claro
+    vec2 q = vLocal / vMeia; float r = length(q); int qual = int(vMais.x + 0.5); float d;
+    if (qual == 0) { vec2 p = mat2(0.7071, 0.7071, -0.7071, 0.7071) * q; d = min(max(abs(p.x) - 0.12 * smoothstep(-0.70, -0.42, p.y), abs(p.y + 0.18) - 0.50), min(max(abs(p.x) - 0.26, abs(p.y - 0.34) - 0.06), max(abs(p.x) - 0.08, abs(p.y - 0.52) - 0.16))); }
+    else if (qual == 1) { vec2 p = mat2(0.94, 0.34, -0.34, 0.94) * q; d = min(max(abs(p.x) - 0.055, abs(p.y - 0.10) - 0.62), max(abs(p.x) - 0.20 * (p.y + 0.80) / 0.44, p.y + 0.36)); }
+    else if (qual == 2) d = min(abs(r - 0.52) - 0.10, r - 0.20);
+    else { vec2 p = q + vec2(0.0, 0.06); d = p.y < 0.0 ? abs(length(p) - 0.42) - 0.14 : max(abs(abs(p.x) - 0.42) - 0.14, p.y - 0.54); }
+    float w = max(fwidth(q.x), 1e-5);
+    cor = mix(vec3(0.030, 0.016, 0.010), vTinta.rgb, 1.0 - smoothstep(-0.5, 0.5, (r - 0.86) / w));
+    cor = mix(cor, vec3(0.030, 0.016, 0.010), 1.0 - smoothstep(-0.5, 0.5, (d - 1.0 * w) / w));
+    cor = mix(cor, vec3(0.95, 0.86, 0.66), 1.0 - smoothstep(-0.5, 0.5, d / w));
+    a = 1.0 - smoothstep(-0.5, 0.5, (r - 0.97) / w);
+  } else if (tipo == 18) {
+    // quem fere de perto: a ponta virada para ele, com beira escura
+    vec2 q = vLocal / vMeia;
+    float d = max(abs(q.x) * 1.15 + q.y * 0.85 - 0.62, -q.y - 0.62 + abs(q.x) * 0.55) * vMeia.y; float w = max(fwidth(vLocal.y), 1e-5);
+    cor = mix(vec3(0.030, 0.008, 0.036), vTinta.rgb, 1.0 - smoothstep(-0.5, 0.5, d / w)); a = 1.0 - smoothstep(-0.5, 0.5, (d - 1.3 * w) / w);
   } else if (tipo == 14 || tipo == 15) {
     // quem ameaca de longe leva o alvo; quem vem a cavalo, a divisa dupla de bico para ele
     vec2 q = vLocal / vMeia; float r = length(q);

@@ -3877,3 +3877,13 @@ Verificado:
 - Primeira versão reprovada na foto: a cor continuava de madeira e só as varas deitadas apareciam, o que lia como tábua. A segunda clareou o barro e deu o mesmo peso às duas direções.
 - A chaminé das casas de João Pessoa passou de taipa para reboco: pequena demais para a trama, virava sujeira.
 - `sertao.html` só, sem crédito.
+
+### K-TELA-BATALHA-DE-LONGE (abaixo de 30 px por célula a batalha se lê por bando) (2026-12-29)
+Verificado:
+- Bando de quatro ou mais leva um disco na cor do lado, com lâmina, haste, alvo ou ferradura, no meio de quem está à vista e do mesmo tamanho na tela (26 px) a 16, 22 e 29 px por célula. No zoom de trabalho ele não aparece. Quem está no escuro não entra na conta.
+- De longe, o anel branco da escolha afina e a marca miúda do golpe não se desenha; ficam a fumaça, a poeira e a queda.
+- A ameaça é roxa (matiz a mais de 40 graus de qualquer bando) e só aparece em quem pode ferir agora: encostado, atirador no alcance, cavalo ou carga a até 6 células. O padre e quem ficou para trás não levam.
+- A linha do alcance para na beira do que o lado descobriu, e é repintada quando ele descobre mais.
+- 14 casos novos. Fotos abertas: batalha a 22 e a 44 px por célula, perfil alto, 60 FPS, 18 chamadas.
+- Emenda do aceite gravada antes (`4abd0d79`): a marca do golpe a 22 px por célula, pedida por dois aceites anteriores, saiu. Os dois testes agora cobram o mesmo tamanho a 36 e a 44 px, e um caso novo cobra, a 22, a fumaça e as poeiras no tamanho antigo e as marcas em zero.
+- `sertao.html` só; as regras do combate não mudaram.

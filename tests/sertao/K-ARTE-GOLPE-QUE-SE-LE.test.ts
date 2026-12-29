@@ -4,7 +4,7 @@ import type { ComandoComLado } from '../../src/sim/commands';
 import type { GameState } from '../../src/sim/state';
 import { step } from '../../src/sim/tick';
 import { DO_GOLPE, JEITO } from '../../src/three/sertao/efeitos/particulas';
-import { diametroNaTela, forcaEm, RECEITA } from '../../src/three/sertao/efeitos/receitas';
+import { diametroNaTela, forcaEm, MIUDO_ENTRE, RECEITA } from '../../src/three/sertao/efeitos/receitas';
 import { MISTURADA, tropasFrenteAFrente } from '../helpers/batalha-ate-o-fim';
 import { abrirTela } from './apoio';
 
@@ -18,9 +18,16 @@ function mandarTodos(s: GameState): GameState {
 }
 
 describe('K-ARTE-GOLPE-QUE-SE-LE', () => {
-  it.each([44, 22])('a %i pontos por celula, cada resposta do golpe tem o tamanho que se ve', (px) => {
+  it.each([44, MIUDO_ENTRE[1]])('a %i pontos por celula, cada resposta do golpe tem o tamanho que se ve', (px) => {
     const lidos = Object.fromEntries(Object.entries(RECEITA).map(([nome, r]) => [nome, diametroNaTela(r, px)]));
     for (const [nome, piso] of Object.entries(PISO)) expect(lidos[nome], nome).toBeGreaterThanOrEqual(piso);
+  });
+
+  it('a 22 pontos por celula ficam a fumaca e as poeiras, do mesmo tamanho pedido, e a marca miuda nao se desenha', () => {
+    for (const [nome, piso] of Object.entries(PISO)) {
+      const r = RECEITA[nome as keyof typeof RECEITA]; const jeito: number = r.jeito; const lido = diametroNaTela(r, 22);
+      if (jeito === JEITO.bafo || jeito === JEITO.poeira) expect(lido, nome).toBeGreaterThanOrEqual(piso); else expect(lido, nome).toBe(0);
+    }
   });
 
   it('pancada e erro sao formas diferentes, e as marcas nao tapam a figura', () => {

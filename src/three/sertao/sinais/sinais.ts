@@ -18,12 +18,16 @@ import { criarAlcance } from './alcance';
 import type { CamadaDeAlcance } from './alcance';
 import { lutaDoBando, rezas, SEM_DESVIO, SEM_LUTA, vidaPerdida } from './luta';
 import type { DesviosDaMarcha, LutaDoBando } from './luta';
+import { bandosDeLonge, CLASSES, DE_LONGE_PX, MEIO_SIMBOLO_PX } from './bandos';
+import type { BandoDeLonge } from './bandos';
 import { lerPrevia } from './previa';
 import type { Previa } from './previa';
 
 /** Cores dos sinais, em RGB linear: gelo da selecao, verde do que cabe, vermelho do que nao, ocre do alerta. */
 // a cor vai na chamada como tres numeros: espalhar o vetor cria uma lista por marca a cada quadro
 const COR = { gelo: [0.871, 0.973, 1.0], cabe: [0.184, 0.701, 0.323], recusa: [0.956, 0.162, 0.107], alerta: [1.0, 0.462, 0.069] } as const;
+/** A ameaca e roxa: nenhum bando usa essa cor, e o vermelho e a do bando coral. */
+export const COR_DA_AMEACA = [0.560, 0.070, 0.830] as const;
 /** A tinta da casa vazada na mao, mais viva que a da moldura porque so cobre metade dos pontos. */
 const PLANTA = { cabe: [0.30, 0.95, 0.50], recusa: [1.0, 0.18, 0.12], alerta: [1.0, 0.62, 0.16] } as const;
 /** A vida que resta, por faixa. */
@@ -38,6 +42,8 @@ const CLARAO = 9;
 const peDoRisco = (c: Corpo): number => (c.familia === 'montado' ? recuoDoCavalo(c.g1) + 0.21 : 0.36);
 /** Do pe ate um fio acima do chapeu, medido no chao rumo ao norte. No pe, a barra cairia na cabeca de quem esta logo ao sul e pareceria a dele. */
 export const acimaDoChapeu = (montado: boolean): number => (montado ? 1.32 : 0.92);
+/** Quanto a camera achata o que esta deitado no chao, de norte a sul. */
+const DEITADO = Math.sin((52 * Math.PI) / 180);
 const raioDe = (c: Corpo): number => (c.familia === 'montado' ? 0.52 : 0.33);
 
 export interface Sinais {
@@ -69,6 +75,9 @@ export function criarSinais(cena: Scene, a: Ambiente, fracao: IUniform<number>, 
   let desviosLidos: DesviosDaMarcha = SEM_DESVIO;
   let fileiraLida = '';
   let emReza: ReturnType<typeof rezas> = [];
+  let bandos: readonly BandoDeLonge[] = [];
+  /** Quanto o lado ja descobriu quando a mancha do alcance foi pintada: a linha dela para na beira do conhecido. */
+  let geracaoPintada = -1;
   const convertidos = new Map<string, number>();
   let relida = true;
   const mesmaTropa = (b: readonly string[]): boolean => b.length === tropaLida.length && b.every((id, i) => id === tropaLida[i]);
@@ -82,13 +91,14 @@ export function criarSinais(cena: Scene, a: Ambiente, fracao: IUniform<number>, 
     if (mao.fileira !== null) {
       const { direcao, lugares } = mao.fileira;
       const ids = new Set(luta.atiradores.map((u) => u.id));
-      alcance.mostrar(lugares.flatMap((t) => (ids.has(t.id) ? [{ ...e.unidades.porId[t.id]!, gx: t.gx, gy: t.gy, direcao }] : [])));
+      alcance.mostrar(lugares.flatMap((t) => (ids.has(t.id) ? [{ ...e.unidades.porId[t.id]!, gx: t.gx, gy: t.gy, direcao }] : [])), v.conheco);
       arrastando = true;
       return;
     }
-    const parados = !arrastando && antes.length === luta.atiradores.length && antes.every((u, i) => { const n = luta.atiradores[i]!; return u.id === n.id && u.gx === n.gx && u.gy === n.gy && u.direcao === n.direcao; });
+    const parados = !arrastando && geracaoPintada === v.geracao && antes.length === luta.atiradores.length && antes.every((u, i) => { const n = luta.atiradores[i]!; return u.id === n.id && u.gx === n.gx && u.gy === n.gy && u.direcao === n.direcao; });
     arrastando = false;
-    if (!parados) alcance.mostrar(luta.atiradores);
+    geracaoPintada = v.geracao;
+    if (!parados) alcance.mostrar(luta.atiradores, v.conheco);
   }
   let arrastando = false;
   /** A mira em volta de uma unidade ou de uma casa. */
@@ -107,7 +117,7 @@ export function criarSinais(cena: Scene, a: Ambiente, fracao: IUniform<number>, 
       const c = gente.vivos.get(id);
       if (c === undefined) continue;
       const s = peDoRisco(c) + 0.2 + bate; const m = classe === 'mao' ? 0.26 : 0.19;
-      perto.por(classe === 'mao' ? MARCA.seta : classe === 'tiro' ? MARCA.atirador : MARCA.cavalo, c.x0, c.z0 + s, c.x1, c.z1 + s, m, m, classe === 'mao' ? Math.PI : 0, COR.recusa[0], COR.recusa[1], COR.recusa[2], 1);
+      perto.por(classe === 'mao' ? MARCA.ferro : classe === 'tiro' ? MARCA.atirador : MARCA.cavalo, c.x0, c.z0 + s, c.x1, c.z1 + s, m, m, classe === 'mao' ? Math.PI : 0, COR_DA_AMEACA[0], COR_DA_AMEACA[1], COR_DA_AMEACA[2], 1);
     }
     for (const c of gente.vivos.values()) {
       const u = e.unidades.porId[c.id];
@@ -125,6 +135,18 @@ export function criarSinais(cena: Scene, a: Ambiente, fracao: IUniform<number>, 
       if (c === undefined) continue;
       const k = idade / CLARAO; const r = raioDe(c) + 0.2 + 0.7 * k;
       perto.por(MARCA.anel, c.x0, c.z0, c.x1, c.z1, r, r, 0, COR.gelo[0], COR.gelo[1], COR.gelo[2], 1 - k * k);
+    }
+  }
+  /** De longe, um simbolo por bando, no meio de quem esta a vista e do mesmo tamanho na tela em qualquer zoom. */
+  function desenharBandos(pxPorCelula: number): void {
+    if (pxPorCelula >= DE_LONGE_PX) return;
+    const m = MEIO_SIMBOLO_PX / pxPorCelula;
+    for (const b of bandos) {
+      let n = 0; let x0 = 0; let z0 = 0; let x1 = 0; let z1 = 0;
+      for (const id of b.membros) { const c = gente.vivos.get(id); if (c === undefined) continue; n += 1; x0 += c.x0; z0 += c.z0; x1 += c.x1; z1 += c.z1; }
+      if (n === 0) continue;
+      const cor = corDoBando(b.lado);
+      vidas.por(MARCA.classe, x0 / n, z0 / n, x1 / n, z1 / n, m, m / DEITADO, 0, cor.r, cor.g, cor.b, 1, CLASSES.indexOf(b.classe));
     }
   }
   /** O anel de quem recebeu a ordem fecha sobre ele; o alvo ganha a mira. A forma muda com a ordem, nao so a cor. */
@@ -168,6 +190,7 @@ export function criarSinais(cena: Scene, a: Ambiente, fracao: IUniform<number>, 
     sincronizar(agora, v, golpes) {
       estado = agora; visao = v; chaveDaPrevia = ''; relida = true;
       emReza = rezas(agora, v);
+      bandos = bandosDeLonge(agora, (id) => v.unidade(id));
       for (const [id, idade] of convertidos) if (idade >= CLARAO) convertidos.delete(id); else convertidos.set(id, idade + 1);
       for (const g of golpes) if (g.tipo === 'conversao' && g.alvo !== null) convertidos.set(g.alvo, 0);
     },
@@ -188,6 +211,7 @@ export function criarSinais(cena: Scene, a: Ambiente, fracao: IUniform<number>, 
         perto.por(MARCA.seta, c.x0 + dx, c.z0 + dz, c.x1 + dx, c.z1 + dz, 0.11, 0.11, c.g1, COR.gelo[0], COR.gelo[1], COR.gelo[2], 0.95);
       }
       desenharLuta(estado, mao, q.agoraMs, q.vista.pxPorCelula);
+      desenharBandos(q.vista.pxPorCelula);
       // o clique pisca; o destino fica ate a tropa chegar. De longe a marca cresce para nao sumir no capim
       const r = Math.max(0.4, 9 / q.vista.pxPorCelula);
       for (const d of luta.destinos) {
@@ -245,7 +269,7 @@ export function criarSinais(cena: Scene, a: Ambiente, fracao: IUniform<number>, 
       }
       perto.enviar(); largas.enviar(); vidas.enviar();
     },
-    reiniciar() { estado = null; visao = null; previa = null; chaveDaPrevia = ''; luta = SEM_LUTA; tropaLida = []; fileiraLida = ''; arrastando = false; emReza = []; convertidos.clear(); alcance.reiniciar(); perto.limpar(); largas.limpar(); vidas.limpar(); perto.enviar(); largas.enviar(); vidas.enviar(); },
+    reiniciar() { estado = null; visao = null; previa = null; chaveDaPrevia = ''; luta = SEM_LUTA; tropaLida = []; fileiraLida = ''; arrastando = false; emReza = []; bandos = []; geracaoPintada = -1; convertidos.clear(); alcance.reiniciar(); perto.limpar(); largas.limpar(); vidas.limpar(); perto.enviar(); largas.enviar(); vidas.enviar(); },
     descartar() { perto.descartar(); largas.descartar(); vidas.descartar(); alcance.descartar(); },
   };
 }
