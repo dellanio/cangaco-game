@@ -1,5 +1,5 @@
 {
-  "commit": "f5e692c194297f500d9b69a9030f640c5bf2d3e5",
+  "commit": "5cab76e8073042fa431b87c3670909b1524b5432",
   "arvoreLimpa": true,
   "navegador": "153.0.8010.12",
   "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
@@ -34,7 +34,7 @@
           "painel": "p475"
         },
         "chuva": 0,
-        "sha256": "724fd5a80ab79d81ff538c31d2241d1d0b2afa2546aa4e5e9c7f48ff25c20595"
+        "sha256": "457a025603f7c1b4a491a9a5ec0c2fd9ac23558284cae4a51cf1411d79bc859f"
       },
       "gesto": {
         "painel": "p475"
@@ -51,20 +51,20 @@
         },
         "cpuMs": {
           "p50": 0.8,
-          "p95": 6.9,
-          "p99": 8,
-          "pior": 8.3,
+          "p95": 6.3,
+          "p99": 7.4,
+          "pior": 7.5,
           "amostras": 241
         },
         "gpuMs": {
-          "p50": 4.32,
-          "p95": 6.43,
-          "p99": 7.83,
-          "pior": 8.56,
+          "p50": 4.22,
+          "p95": 6.4,
+          "p99": 7.82,
+          "pior": 8.69,
           "amostras": 241
         },
         "chamadas": 17,
-        "triangulos": 180980,
+        "triangulos": 181638,
         "texturaMiB": 78.9
       },
       "semEnfeites": {
@@ -91,7 +91,7 @@
           "semModelo": [],
           "leitura": "cor",
           "cena": "vila-sem-enfeites",
-          "sha256": "75737062c0aceaf64b0aa107e6b32c8ca1f7edc508fa27391274904c892ff10b"
+          "sha256": "7db30f51e4cbb33588cd571f45903fe54363b6e796b381322871a0fe9c86c268"
         },
         "informa": {
           "com": {
@@ -113,27 +113,27 @@
           "fps": 60,
           "quadroMs": {
             "p50": 16.7,
-            "p95": 16.8,
+            "p95": 16.7,
             "p99": 16.8,
             "pior": 16.8,
-            "amostras": 239
+            "amostras": 240
           },
           "cpuMs": {
             "p50": 0.8,
-            "p95": 6.1,
-            "p99": 7.2,
-            "pior": 7.4,
-            "amostras": 240
+            "p95": 5.6,
+            "p99": 6.8,
+            "pior": 7.2,
+            "amostras": 241
           },
           "gpuMs": {
-            "p50": 4.09,
-            "p95": 6.25,
-            "p99": 8.3,
-            "pior": 10.39,
-            "amostras": 240
+            "p50": 4.08,
+            "p95": 6.57,
+            "p99": 7.37,
+            "pior": 7.53,
+            "amostras": 242
           },
           "chamadas": 17,
-          "triangulos": 170811
+          "triangulos": 171469
         }
       },
       "filme": "vila.webm"
@@ -167,7 +167,7 @@
           "dica": false
         },
         "chuva": 0,
-        "sha256": "047b2b23f728ed9b39024b140833dbf94eaa76f4b0a09874b41d2c7f32bdec49"
+        "sha256": "b6acdc18e44e4b4f17a6efa6c330a3a8680f7196938d4a9a3ed8b2cf061e55de"
       },
       "gesto": {
         "dica": false
@@ -177,27 +177,27 @@
         "fps": 60,
         "quadroMs": {
           "p50": 16.7,
-          "p95": 16.7,
+          "p95": 16.8,
           "p99": 16.8,
           "pior": 16.8,
           "amostras": 240
         },
         "cpuMs": {
-          "p50": 0.8,
-          "p95": 2.1,
-          "p99": 2.9,
+          "p50": 0.7,
+          "p95": 2.2,
+          "p99": 2.6,
           "pior": 5.9,
           "amostras": 241
         },
         "gpuMs": {
-          "p50": 4.27,
-          "p95": 6.74,
-          "p99": 8.58,
-          "pior": 9.02,
+          "p50": 4.24,
+          "p95": 7.55,
+          "p99": 8.53,
+          "pior": 8.98,
           "amostras": 241
         },
         "chamadas": 14,
-        "triangulos": 136406,
+        "triangulos": 136806,
         "texturaMiB": 78.8
       }
     },
@@ -214,8 +214,8 @@
         },
         "lado": 0,
         "semente": 20260920,
-        "tick": 273,
-        "hash": "05463bc15a3366be",
+        "tick": 272,
+        "hash": "2e59e6fc41a19333",
         "clima": "chuva",
         "resolucao": [
           1920,
@@ -234,7 +234,7 @@
           }
         },
         "chuva": 0,
-        "sha256": "951a90ad33b953266f782f567cd9284350d51a05d0b8f5ad79288cd2c83e8560"
+        "sha256": "7148c0285dbed2a39c5bca1066b71a46b612909b90657636b3115975c5bf8ea8"
       },
       "gesto": {
         "ferramenta": "bakery",
@@ -254,21 +254,21 @@
           "amostras": 240
         },
         "cpuMs": {
-          "p50": 0.8,
+          "p50": 0.9,
           "p95": 2.2,
           "p99": 2.7,
-          "pior": 2.8,
+          "pior": 2.9,
           "amostras": 241
         },
         "gpuMs": {
-          "p50": 4.2,
-          "p95": 6.41,
-          "p99": 8.81,
-          "pior": 10.51,
+          "p50": 4.29,
+          "p95": 6.1,
+          "p99": 8.35,
+          "pior": 9.19,
           "amostras": 241
         },
         "chamadas": 17,
-        "triangulos": 111354,
+        "triangulos": 111778,
         "texturaMiB": 78.8
       }
     },
@@ -278,145 +278,6 @@
         "arquivo": "batalha.jpg",
         "camera": {
           "pxPorCelula": 44,
-          "centro": [
-            41.833333333333336,
-            50.541666666666664
-          ]
-        },
-        "lado": 0,
-        "semente": 1,
-        "tick": 112,
-        "hash": "5c01d3104c4e5903",
-        "clima": "chuva",
-        "resolucao": [
-          1920,
-          1080
-        ],
-        "perfil": "alto",
-        "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
-        "semModelo": [],
-        "leitura": "cor",
-        "cena": "batalha",
-        "gesto": {
-          "naMao": 60,
-          "comandos": [
-            "AttackUnit"
-          ]
-        },
-        "chuva": 0,
-        "sha256": "e3542cc2fdb9ed092d5ee0784c4e41ad513e7c653a8b422d916dfadc64a25557"
-      },
-      "gesto": {
-        "naMao": 60,
-        "comandos": [
-          "AttackUnit"
-        ]
-      },
-      "chuva": 0,
-      "custo": {
-        "fps": 60,
-        "quadroMs": {
-          "p50": 16.7,
-          "p95": 16.7,
-          "p99": 16.8,
-          "pior": 16.8,
-          "amostras": 240
-        },
-        "cpuMs": {
-          "p50": 0.9,
-          "p95": 4.5,
-          "p99": 5.4,
-          "pior": 5.9,
-          "amostras": 241
-        },
-        "gpuMs": {
-          "p50": 4.2,
-          "p95": 6.05,
-          "p99": 7,
-          "pior": 7.8,
-          "amostras": 241
-        },
-        "chamadas": 17,
-        "triangulos": 385555,
-        "texturaMiB": 78.9
-      },
-      "semEnfeites": {
-        "foto": {
-          "arquivo": "batalha-sem-enfeites.jpg",
-          "camera": {
-            "pxPorCelula": 44,
-            "centro": [
-              41.833333333333336,
-              50.541666666666664
-            ]
-          },
-          "lado": 0,
-          "semente": 1,
-          "tick": 112,
-          "hash": "5c01d3104c4e5903",
-          "clima": "chuva",
-          "resolucao": [
-            1920,
-            1080
-          ],
-          "perfil": "alto",
-          "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
-          "semModelo": [],
-          "leitura": "cor",
-          "cena": "batalha-sem-enfeites",
-          "sha256": "6032f48d7e8cfeb8559e44d0e130acc3f7775ed2f6c977bfe58f7e35b6b1c25d"
-        },
-        "informa": {
-          "com": {
-            "gente": 104,
-            "predios": 2,
-            "destinos": 0,
-            "ameacas": 11,
-            "alvos": 1
-          },
-          "sem": {
-            "gente": 104,
-            "predios": 2,
-            "destinos": 0,
-            "ameacas": 11,
-            "alvos": 1
-          }
-        },
-        "custo": {
-          "fps": 60,
-          "quadroMs": {
-            "p50": 16.7,
-            "p95": 16.7,
-            "p99": 16.8,
-            "pior": 16.8,
-            "amostras": 240
-          },
-          "cpuMs": {
-            "p50": 0.8,
-            "p95": 3.4,
-            "p99": 4,
-            "pior": 4.3,
-            "amostras": 241
-          },
-          "gpuMs": {
-            "p50": 4.07,
-            "p95": 6.09,
-            "p99": 7.49,
-            "pior": 9.03,
-            "amostras": 241
-          },
-          "chamadas": 16,
-          "triangulos": 365717
-        }
-      },
-      "filme": "batalha.webm"
-    },
-    {
-      "cena": "batalha-perto",
-      "foto": {
-        "arquivo": "batalha-perto.jpg",
-        "camera": {
-          "pxPorCelula": 80,
           "centro": [
             41.833333333333336,
             50.541666666666664
@@ -435,7 +296,7 @@
         "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
         "semModelo": [],
         "leitura": "cor",
-        "cena": "batalha-perto",
+        "cena": "batalha",
         "gesto": {
           "naMao": 60,
           "comandos": [
@@ -443,7 +304,7 @@
           ]
         },
         "chuva": 0,
-        "sha256": "8ae4b2205c79097047f5e36d59211bc0f10c640372d42da6d38a0dc34874f947"
+        "sha256": "947c334ce59ffe5e93890dedf6acd4930295912209ee90fff0c38e7c8cae65c1"
       },
       "gesto": {
         "naMao": 60,
@@ -462,21 +323,160 @@
           "amostras": 240
         },
         "cpuMs": {
-          "p50": 0.9,
-          "p95": 4.3,
-          "p99": 4.8,
+          "p50": 0.8,
+          "p95": 4.2,
+          "p99": 5.7,
           "pior": 7.2,
           "amostras": 241
         },
         "gpuMs": {
-          "p50": 4.44,
-          "p95": 6.27,
-          "p99": 7.32,
-          "pior": 8.8,
+          "p50": 4.54,
+          "p95": 5.56,
+          "p99": 6.26,
+          "pior": 6.67,
+          "amostras": 242
+        },
+        "chamadas": 18,
+        "triangulos": 385843,
+        "texturaMiB": 78.9
+      },
+      "semEnfeites": {
+        "foto": {
+          "arquivo": "batalha-sem-enfeites.jpg",
+          "camera": {
+            "pxPorCelula": 44,
+            "centro": [
+              41.833333333333336,
+              50.541666666666664
+            ]
+          },
+          "lado": 0,
+          "semente": 1,
+          "tick": 112,
+          "hash": "5ee858c949a9e273",
+          "clima": "chuva",
+          "resolucao": [
+            1920,
+            1080
+          ],
+          "perfil": "alto",
+          "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+          "semModelo": [],
+          "leitura": "cor",
+          "cena": "batalha-sem-enfeites",
+          "sha256": "9310447bbb25fa04504c5c39ca875fc37bbb3f45d75d3020a3bb23c66f5306c3"
+        },
+        "informa": {
+          "com": {
+            "gente": 105,
+            "predios": 2,
+            "destinos": 0,
+            "ameacas": 13,
+            "alvos": 1
+          },
+          "sem": {
+            "gente": 105,
+            "predios": 2,
+            "destinos": 0,
+            "ameacas": 13,
+            "alvos": 1
+          }
+        },
+        "custo": {
+          "fps": 60,
+          "quadroMs": {
+            "p50": 16.7,
+            "p95": 16.7,
+            "p99": 16.8,
+            "pior": 16.8,
+            "amostras": 240
+          },
+          "cpuMs": {
+            "p50": 0.8,
+            "p95": 3.5,
+            "p99": 4.3,
+            "pior": 4.6,
+            "amostras": 241
+          },
+          "gpuMs": {
+            "p50": 4.24,
+            "p95": 6.13,
+            "p99": 6.99,
+            "pior": 7.85,
+            "amostras": 241
+          },
+          "chamadas": 16,
+          "triangulos": 365699
+        }
+      },
+      "filme": "batalha.webm"
+    },
+    {
+      "cena": "batalha-perto",
+      "foto": {
+        "arquivo": "batalha-perto.jpg",
+        "camera": {
+          "pxPorCelula": 80,
+          "centro": [
+            41.833333333333336,
+            50.541666666666664
+          ]
+        },
+        "lado": 0,
+        "semente": 1,
+        "tick": 112,
+        "hash": "5c01d3104c4e5903",
+        "clima": "chuva",
+        "resolucao": [
+          1920,
+          1080
+        ],
+        "perfil": "alto",
+        "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+        "semModelo": [],
+        "leitura": "cor",
+        "cena": "batalha-perto",
+        "gesto": {
+          "naMao": 60,
+          "comandos": [
+            "AttackUnit"
+          ]
+        },
+        "chuva": 0,
+        "sha256": "7cdcece146eb15616b57102cb51034a447ffa38b6334d8ee98d389c573a4c9a8"
+      },
+      "gesto": {
+        "naMao": 60,
+        "comandos": [
+          "AttackUnit"
+        ]
+      },
+      "chuva": 0,
+      "custo": {
+        "fps": 60,
+        "quadroMs": {
+          "p50": 16.7,
+          "p95": 16.7,
+          "p99": 16.8,
+          "pior": 16.8,
+          "amostras": 240
+        },
+        "cpuMs": {
+          "p50": 0.8,
+          "p95": 4,
+          "p99": 5.2,
+          "pior": 6.7,
           "amostras": 241
         },
-        "chamadas": 17,
-        "triangulos": 352111,
+        "gpuMs": {
+          "p50": 4.46,
+          "p95": 6.25,
+          "p99": 7.21,
+          "pior": 9.25,
+          "amostras": 241
+        },
+        "chamadas": 16,
+        "triangulos": 351823,
         "texturaMiB": 79
       }
     },
@@ -512,7 +512,7 @@
           ]
         },
         "chuva": 0,
-        "sha256": "c4c41108cc4e8d8fc62074998b81c6277944111433a8bebb9b3fe5758dca9fde"
+        "sha256": "569fb5d875f37e740ed5a728d37e91735354f2de2691e72923139a9207c1e2fb"
       },
       "gesto": {
         "naMao": 60,
@@ -532,16 +532,16 @@
         },
         "cpuMs": {
           "p50": 0.9,
-          "p95": 4.7,
-          "p99": 5.4,
-          "pior": 5.9,
+          "p95": 4.3,
+          "p99": 5.6,
+          "pior": 6.1,
           "amostras": 241
         },
         "gpuMs": {
           "p50": 4.23,
-          "p95": 6.21,
-          "p99": 7.84,
-          "pior": 8.61,
+          "p95": 6.19,
+          "p99": 6.83,
+          "pior": 7.39,
           "amostras": 241
         },
         "chamadas": 17,
@@ -578,7 +578,7 @@
           "dica": false
         },
         "chuva": 0,
-        "sha256": "fa85bd453e75d03f55cc9e6ca3d315ef9b5ed879c40f4f1be2c7817b7701b353"
+        "sha256": "32ec4173db599d2628fe49bc50899f3ac25b239c848093834f42bb5498674c46"
       },
       "gesto": {
         "dica": false
@@ -595,20 +595,20 @@
         },
         "cpuMs": {
           "p50": 0.7,
-          "p95": 2.4,
-          "p99": 3.2,
+          "p95": 2.6,
+          "p99": 2.9,
           "pior": 3.5,
           "amostras": 241
         },
         "gpuMs": {
-          "p50": 4.22,
-          "p95": 5.97,
-          "p99": 6.13,
-          "pior": 6.14,
+          "p50": 3.93,
+          "p95": 6.85,
+          "p99": 8.82,
+          "pior": 10.78,
           "amostras": 241
         },
         "chamadas": 13,
-        "triangulos": 91125,
+        "triangulos": 91665,
         "texturaMiB": 78.9
       }
     },
@@ -625,8 +625,8 @@
         },
         "lado": 0,
         "semente": 101005,
-        "tick": 66,
-        "hash": "b559856f9d8d9e5e",
+        "tick": 67,
+        "hash": "365d8af00b780983",
         "clima": "chuva",
         "resolucao": [
           1920,
@@ -641,7 +641,7 @@
           "dica": false
         },
         "chuva": 0,
-        "sha256": "23e3ed4a15b79543bd5d77e208e692f902029125ea6cffb393321b1b3058eb34"
+        "sha256": "2f0395030ada4aeb49d2878fc0c33722eee4fc6d6f9380be4b26b31156bfdcc6"
       },
       "gesto": {
         "dica": false
@@ -659,15 +659,15 @@
         "cpuMs": {
           "p50": 0.7,
           "p95": 1.9,
-          "p99": 2.4,
-          "pior": 3.3,
+          "p99": 2.6,
+          "pior": 3.2,
           "amostras": 241
         },
         "gpuMs": {
-          "p50": 4.09,
-          "p95": 6.47,
-          "p99": 8.57,
-          "pior": 10.25,
+          "p50": 4.38,
+          "p95": 6.2,
+          "p99": 6.51,
+          "pior": 6.61,
           "amostras": 241
         },
         "chamadas": 13,
@@ -704,7 +704,7 @@
           "dica": false
         },
         "chuva": 0,
-        "sha256": "c601701c7b4599b86db9e4c525c8602b22ad47c6eb08e817e093471f6007531e"
+        "sha256": "7d5f460eccbc518b99cf3726d8146732dab2d89bb1196daaafecb163e6eec444"
       },
       "gesto": {
         "dica": false
@@ -720,21 +720,21 @@
           "amostras": 240
         },
         "cpuMs": {
-          "p50": 1,
+          "p50": 1.1,
           "p95": 2.8,
-          "p99": 3.4,
-          "pior": 3.5,
+          "p99": 3.1,
+          "pior": 3.3,
           "amostras": 241
         },
         "gpuMs": {
-          "p50": 4.6,
-          "p95": 6.23,
-          "p99": 6.62,
-          "pior": 8.64,
+          "p50": 4.59,
+          "p95": 6.16,
+          "p99": 6.47,
+          "pior": 6.5,
           "amostras": 241
         },
         "chamadas": 14,
-        "triangulos": 270066,
+        "triangulos": 270114,
         "texturaMiB": 78.9
       }
     },
@@ -767,7 +767,7 @@
           "dica": false
         },
         "chuva": 1,
-        "sha256": "9c3a6227ba2f096c1968d62abd3fec37fcd7b399c484133c0f2eea2ed9848a81"
+        "sha256": "2d9f9933a541e994ceb8e07ad22ec3338cf826d4b0b7de5dbefcd1e564c77ae9"
       },
       "gesto": {
         "dica": false
@@ -777,7 +777,7 @@
         "fps": 60,
         "quadroMs": {
           "p50": 16.7,
-          "p95": 16.7,
+          "p95": 16.8,
           "p99": 16.8,
           "pior": 16.8,
           "amostras": 240
@@ -790,14 +790,14 @@
           "amostras": 241
         },
         "gpuMs": {
-          "p50": 4.33,
-          "p95": 6.01,
-          "p99": 6.42,
-          "pior": 6.9,
+          "p50": 4.47,
+          "p95": 6.39,
+          "p99": 6.84,
+          "pior": 6.88,
           "amostras": 241
         },
         "chamadas": 15,
-        "triangulos": 117911,
+        "triangulos": 118169,
         "texturaMiB": 78.8
       }
     },
@@ -830,7 +830,7 @@
           "dica": false
         },
         "chuva": 0,
-        "sha256": "250435ade8bcc2b0d2c69e479ca06627ad7bfc539c10fc7923151bf30b1f377e"
+        "sha256": "530516e3eabe1ec9c8778de9a36acedd2f592e9aa27dfa18aa8605a7faf853ce"
       },
       "gesto": {
         "dica": false
@@ -848,19 +848,19 @@
         "cpuMs": {
           "p50": 0.7,
           "p95": 1.4,
-          "p99": 1.7,
-          "pior": 2.1,
+          "p99": 1.5,
+          "pior": 2,
           "amostras": 241
         },
         "gpuMs": {
-          "p50": 4.04,
-          "p95": 5.21,
-          "p99": 5.8,
-          "pior": 6.24,
+          "p50": 4.27,
+          "p95": 6.09,
+          "p99": 6.36,
+          "pior": 6.47,
           "amostras": 241
         },
         "chamadas": 15,
-        "triangulos": 113425,
+        "triangulos": 113683,
         "texturaMiB": 78.8
       }
     },
@@ -894,7 +894,7 @@
           "quadro": true
         },
         "chuva": 0,
-        "sha256": "e904c468d70d6ce5a4cfbc53904e3a17789502d0efe0bf4644e06baa4f029fc9"
+        "sha256": "5106aaff4b8c543aba266a47667d0ba3f4c2201ee68fd356e09a64eebc335499"
       },
       "gesto": {
         "fim": "derrota",
@@ -912,16 +912,16 @@
         },
         "cpuMs": {
           "p50": 0.6,
-          "p95": 0.8,
-          "p99": 0.9,
-          "pior": 1.1,
+          "p95": 0.7,
+          "p99": 0.8,
+          "pior": 0.8,
           "amostras": 241
         },
         "gpuMs": {
-          "p50": 4.15,
-          "p95": 5.3,
-          "p99": 5.96,
-          "pior": 6.04,
+          "p50": 4.4,
+          "p95": 6.2,
+          "p99": 6.31,
+          "pior": 6.33,
           "amostras": 241
         },
         "chamadas": 11,

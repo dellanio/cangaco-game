@@ -40961,6 +40961,969 @@
           "sha256": "fd9a4f4a5692928a051a7471736e5ff327f44ea7e5741ff1cfd6bfc825216e22"
         }
       ]
+    },
+    {
+      "caso": "b8-regua-cenas-alto",
+      "comando": "node tools/trava-de-testes.js node tools/sertao/regua.mjs --perfil alto",
+      "saida": 0,
+      "commit": "5cab76e8073042fa431b87c3670909b1524b5432",
+      "quando": "2026-12-29T06:49:06.506Z",
+      "segundos": 213,
+      "hashDasEntradas": "26559909a0352eabf809c2ed52d6ed078f32a022b9fda299c061a6d0e4c57d3b",
+      "testes": [],
+      "provas": [
+        {
+          "id": "regua",
+          "caminho": "docs/propostas/evidencias/b8-regua-cenas-alto/regua.json",
+          "sha256": "c6ab9977dac69ed952a8b445e78e22a31a7865cb2a772afc088b1664760559e1"
+        },
+        {
+          "id": "vila",
+          "caminho": "docs/propostas/evidencias/b8-regua-cenas-alto/vila.jpg",
+          "sha256": "457a025603f7c1b4a491a9a5ec0c2fd9ac23558284cae4a51cf1411d79bc859f",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 44,
+              "centro": [
+                33.5,
+                34.5
+              ]
+            },
+            "lado": 0,
+            "semente": 20260920,
+            "tick": 29081,
+            "hash": "09cddfb99c15de5a",
+            "clima": "seca",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "perfil": "alto",
+            "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "semModelo": [],
+            "leitura": "cor",
+            "cena": "vila",
+            "gesto": {
+              "painel": "p475"
+            },
+            "chuva": 0,
+            "sha256": "457a025603f7c1b4a491a9a5ec0c2fd9ac23558284cae4a51cf1411d79bc859f"
+          }
+        },
+        {
+          "id": "cadeia-do-pao",
+          "caminho": "docs/propostas/evidencias/b8-regua-cenas-alto/cadeia-do-pao.jpg",
+          "sha256": "b6acdc18e44e4b4f17a6efa6c330a3a8680f7196938d4a9a3ed8b2cf061e55de",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 80,
+              "centro": [
+                35.5,
+                32.5
+              ]
+            },
+            "lado": 0,
+            "semente": 20260920,
+            "tick": 186,
+            "hash": "a6ce40ea977f3650",
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "perfil": "alto",
+            "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "semModelo": [],
+            "leitura": "cor",
+            "cena": "cadeia-do-pao",
+            "gesto": {
+              "dica": false
+            },
+            "chuva": 0,
+            "sha256": "b6acdc18e44e4b4f17a6efa6c330a3a8680f7196938d4a9a3ed8b2cf061e55de"
+          }
+        },
+        {
+          "id": "obra",
+          "caminho": "docs/propostas/evidencias/b8-regua-cenas-alto/obra.jpg",
+          "sha256": "7148c0285dbed2a39c5bca1066b71a46b612909b90657636b3115975c5bf8ea8",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 60,
+              "centro": [
+                42.5,
+                34.5
+              ]
+            },
+            "lado": 0,
+            "semente": 20260920,
+            "tick": 272,
+            "hash": "2e59e6fc41a19333",
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "perfil": "alto",
+            "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "semModelo": [],
+            "leitura": "cor",
+            "cena": "obra",
+            "gesto": {
+              "ferramenta": "bakery",
+              "celula": {
+                "gx": 44,
+                "gy": 37
+              }
+            },
+            "chuva": 0,
+            "sha256": "7148c0285dbed2a39c5bca1066b71a46b612909b90657636b3115975c5bf8ea8"
+          }
+        },
+        {
+          "id": "batalha",
+          "caminho": "docs/propostas/evidencias/b8-regua-cenas-alto/batalha.jpg",
+          "sha256": "947c334ce59ffe5e93890dedf6acd4930295912209ee90fff0c38e7c8cae65c1",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 44,
+              "centro": [
+                41.833333333333336,
+                50.541666666666664
+              ]
+            },
+            "lado": 0,
+            "semente": 1,
+            "tick": 112,
+            "hash": "5ee858c949a9e273",
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "perfil": "alto",
+            "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "semModelo": [],
+            "leitura": "cor",
+            "cena": "batalha",
+            "gesto": {
+              "naMao": 60,
+              "comandos": [
+                "AttackUnit"
+              ]
+            },
+            "chuva": 0,
+            "sha256": "947c334ce59ffe5e93890dedf6acd4930295912209ee90fff0c38e7c8cae65c1"
+          }
+        },
+        {
+          "id": "batalha-perto",
+          "caminho": "docs/propostas/evidencias/b8-regua-cenas-alto/batalha-perto.jpg",
+          "sha256": "7cdcece146eb15616b57102cb51034a447ffa38b6334d8ee98d389c573a4c9a8",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 80,
+              "centro": [
+                41.833333333333336,
+                50.541666666666664
+              ]
+            },
+            "lado": 0,
+            "semente": 1,
+            "tick": 112,
+            "hash": "5c01d3104c4e5903",
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "perfil": "alto",
+            "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "semModelo": [],
+            "leitura": "cor",
+            "cena": "batalha-perto",
+            "gesto": {
+              "naMao": 60,
+              "comandos": [
+                "AttackUnit"
+              ]
+            },
+            "chuva": 0,
+            "sha256": "7cdcece146eb15616b57102cb51034a447ffa38b6334d8ee98d389c573a4c9a8"
+          }
+        },
+        {
+          "id": "batalha-longe",
+          "caminho": "docs/propostas/evidencias/b8-regua-cenas-alto/batalha-longe.jpg",
+          "sha256": "569fb5d875f37e740ed5a728d37e91735354f2de2691e72923139a9207c1e2fb",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 22,
+              "centro": [
+                41.833333333333336,
+                50.541666666666664
+              ]
+            },
+            "lado": 0,
+            "semente": 1,
+            "tick": 112,
+            "hash": "5c01d3104c4e5903",
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "perfil": "alto",
+            "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "semModelo": [],
+            "leitura": "cor",
+            "cena": "batalha-longe",
+            "gesto": {
+              "naMao": 60,
+              "comandos": [
+                "AttackUnit"
+              ]
+            },
+            "chuva": 0,
+            "sha256": "569fb5d875f37e740ed5a728d37e91735354f2de2691e72923139a9207c1e2fb"
+          }
+        },
+        {
+          "id": "forte",
+          "caminho": "docs/propostas/evidencias/b8-regua-cenas-alto/forte.jpg",
+          "sha256": "32ec4173db599d2628fe49bc50899f3ac25b239c848093834f42bb5498674c46",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 44,
+              "centro": [
+                104.5,
+                52.5
+              ]
+            },
+            "lado": 0,
+            "semente": 101010,
+            "tick": 65,
+            "hash": "0ef44dd1ce824ec4",
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "perfil": "alto",
+            "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "semModelo": [],
+            "leitura": "cor",
+            "cena": "forte",
+            "gesto": {
+              "dica": false
+            },
+            "chuva": 0,
+            "sha256": "32ec4173db599d2628fe49bc50899f3ac25b239c848093834f42bb5498674c46"
+          }
+        },
+        {
+          "id": "feira",
+          "caminho": "docs/propostas/evidencias/b8-regua-cenas-alto/feira.jpg",
+          "sha256": "2f0395030ada4aeb49d2878fc0c33722eee4fc6d6f9380be4b26b31156bfdcc6",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 60,
+              "centro": [
+                64.5,
+                63.5
+              ]
+            },
+            "lado": 0,
+            "semente": 101005,
+            "tick": 67,
+            "hash": "365d8af00b780983",
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "perfil": "alto",
+            "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "semModelo": [],
+            "leitura": "cor",
+            "cena": "feira",
+            "gesto": {
+              "dica": false
+            },
+            "chuva": 0,
+            "sha256": "2f0395030ada4aeb49d2878fc0c33722eee4fc6d6f9380be4b26b31156bfdcc6"
+          }
+        },
+        {
+          "id": "cidade",
+          "caminho": "docs/propostas/evidencias/b8-regua-cenas-alto/cidade.jpg",
+          "sha256": "7d5f460eccbc518b99cf3726d8146732dab2d89bb1196daaafecb163e6eec444",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 22,
+              "centro": [
+                78.5,
+                70.5
+              ]
+            },
+            "lado": 0,
+            "semente": 101009,
+            "tick": 65,
+            "hash": "a64f223789b5f21d",
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "perfil": "alto",
+            "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "semModelo": [],
+            "leitura": "cor",
+            "cena": "cidade",
+            "gesto": {
+              "dica": false
+            },
+            "chuva": 0,
+            "sha256": "7d5f460eccbc518b99cf3726d8146732dab2d89bb1196daaafecb163e6eec444"
+          }
+        },
+        {
+          "id": "chuva",
+          "caminho": "docs/propostas/evidencias/b8-regua-cenas-alto/chuva.jpg",
+          "sha256": "2d9f9933a541e994ceb8e07ad22ec3338cf826d4b0b7de5dbefcd1e564c77ae9",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 44,
+              "centro": [
+                33.5,
+                33.5
+              ]
+            },
+            "lado": 0,
+            "semente": 20260920,
+            "tick": 1066,
+            "hash": "51decb49cbb506e9",
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "perfil": "alto",
+            "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "semModelo": [],
+            "leitura": "cor",
+            "cena": "chuva",
+            "gesto": {
+              "dica": false
+            },
+            "chuva": 1,
+            "sha256": "2d9f9933a541e994ceb8e07ad22ec3338cf826d4b0b7de5dbefcd1e564c77ae9"
+          }
+        },
+        {
+          "id": "seca",
+          "caminho": "docs/propostas/evidencias/b8-regua-cenas-alto/seca.jpg",
+          "sha256": "530516e3eabe1ec9c8778de9a36acedd2f592e9aa27dfa18aa8605a7faf853ce",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 44,
+              "centro": [
+                33.5,
+                33.5
+              ]
+            },
+            "lado": 0,
+            "semente": 20260920,
+            "tick": 5066,
+            "hash": "ba9ad63744c681c1",
+            "clima": "seca",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "perfil": "alto",
+            "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "semModelo": [],
+            "leitura": "cor",
+            "cena": "seca",
+            "gesto": {
+              "dica": false
+            },
+            "chuva": 0,
+            "sha256": "530516e3eabe1ec9c8778de9a36acedd2f592e9aa27dfa18aa8605a7faf853ce"
+          }
+        },
+        {
+          "id": "fim",
+          "caminho": "docs/propostas/evidencias/b8-regua-cenas-alto/fim.jpg",
+          "sha256": "5106aaff4b8c543aba266a47667d0ba3f4c2201ee68fd356e09a64eebc335499",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 44,
+              "centro": [
+                24.5,
+                24.5
+              ]
+            },
+            "lado": 0,
+            "semente": 101008,
+            "tick": 1,
+            "hash": "e59a6eaa61fb3f28",
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "perfil": "alto",
+            "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "semModelo": [],
+            "leitura": "cor",
+            "cena": "fim",
+            "gesto": {
+              "fim": "derrota",
+              "quadro": true
+            },
+            "chuva": 0,
+            "sha256": "5106aaff4b8c543aba266a47667d0ba3f4c2201ee68fd356e09a64eebc335499"
+          }
+        }
+      ]
+    },
+    {
+      "caso": "b8-regua-cenas-leve",
+      "comando": "node tools/trava-de-testes.js node tools/sertao/regua.mjs --perfil leve",
+      "saida": 0,
+      "commit": "5cab76e8073042fa431b87c3670909b1524b5432",
+      "quando": "2026-12-29T06:52:40.166Z",
+      "segundos": 221,
+      "hashDasEntradas": "26559909a0352eabf809c2ed52d6ed078f32a022b9fda299c061a6d0e4c57d3b",
+      "testes": [],
+      "provas": [
+        {
+          "id": "regua",
+          "caminho": "docs/propostas/evidencias/b8-regua-cenas-leve/regua.json",
+          "sha256": "2d4fadd00c65ce90f54480ee955c0b7663256c9893f65bbdaa88a69db10e6afb"
+        },
+        {
+          "id": "vila",
+          "caminho": "docs/propostas/evidencias/b8-regua-cenas-leve/vila.jpg",
+          "sha256": "bb8c858789a746e92af8e7799f561e0f8680963353da5509ded03fd9f0e3b088",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 44,
+              "centro": [
+                33.5,
+                34.5
+              ]
+            },
+            "lado": 0,
+            "semente": 20260920,
+            "tick": 29081,
+            "hash": "09cddfb99c15de5a",
+            "clima": "seca",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "perfil": "leve",
+            "placa": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "semModelo": [],
+            "leitura": "cor",
+            "cena": "vila",
+            "gesto": {
+              "painel": "p475"
+            },
+            "chuva": 0,
+            "sha256": "bb8c858789a746e92af8e7799f561e0f8680963353da5509ded03fd9f0e3b088"
+          }
+        },
+        {
+          "id": "cadeia-do-pao",
+          "caminho": "docs/propostas/evidencias/b8-regua-cenas-leve/cadeia-do-pao.jpg",
+          "sha256": "aaf8da0f2fe692568565d465c7f5bdd8df97bfaec6bbb6e2387e7d6c7f485eb3",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 80,
+              "centro": [
+                35.5,
+                32.5
+              ]
+            },
+            "lado": 0,
+            "semente": 20260920,
+            "tick": 186,
+            "hash": "a6ce40ea977f3650",
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "perfil": "leve",
+            "placa": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "semModelo": [],
+            "leitura": "cor",
+            "cena": "cadeia-do-pao",
+            "gesto": {
+              "dica": false
+            },
+            "chuva": 0,
+            "sha256": "aaf8da0f2fe692568565d465c7f5bdd8df97bfaec6bbb6e2387e7d6c7f485eb3"
+          }
+        },
+        {
+          "id": "obra",
+          "caminho": "docs/propostas/evidencias/b8-regua-cenas-leve/obra.jpg",
+          "sha256": "03d57c9d95980c698acc3fd797e84ca25be02895e569ee70ad4672e1e08080c3",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 60,
+              "centro": [
+                42.5,
+                34.5
+              ]
+            },
+            "lado": 0,
+            "semente": 20260920,
+            "tick": 273,
+            "hash": "05463bc15a3366be",
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "perfil": "leve",
+            "placa": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "semModelo": [],
+            "leitura": "cor",
+            "cena": "obra",
+            "gesto": {
+              "ferramenta": "bakery",
+              "celula": {
+                "gx": 44,
+                "gy": 37
+              }
+            },
+            "chuva": 0,
+            "sha256": "03d57c9d95980c698acc3fd797e84ca25be02895e569ee70ad4672e1e08080c3"
+          }
+        },
+        {
+          "id": "batalha",
+          "caminho": "docs/propostas/evidencias/b8-regua-cenas-leve/batalha.jpg",
+          "sha256": "8595d9d21acee30e9e7b9f8b962e692bb1307311f0a11d96368bc09e848c6511",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 44,
+              "centro": [
+                41.833333333333336,
+                50.541666666666664
+              ]
+            },
+            "lado": 0,
+            "semente": 1,
+            "tick": 112,
+            "hash": "5c01d3104c4e5903",
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "perfil": "leve",
+            "placa": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "semModelo": [],
+            "leitura": "cor",
+            "cena": "batalha",
+            "gesto": {
+              "naMao": 60,
+              "comandos": [
+                "AttackUnit"
+              ]
+            },
+            "chuva": 0,
+            "sha256": "8595d9d21acee30e9e7b9f8b962e692bb1307311f0a11d96368bc09e848c6511"
+          }
+        },
+        {
+          "id": "batalha-perto",
+          "caminho": "docs/propostas/evidencias/b8-regua-cenas-leve/batalha-perto.jpg",
+          "sha256": "b4ab18c33c6acb96226aaa34598ac6d6221d8f7084672b286a39ceeb1384b04e",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 80,
+              "centro": [
+                41.833333333333336,
+                50.541666666666664
+              ]
+            },
+            "lado": 0,
+            "semente": 1,
+            "tick": 112,
+            "hash": "5c01d3104c4e5903",
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "perfil": "leve",
+            "placa": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "semModelo": [],
+            "leitura": "cor",
+            "cena": "batalha-perto",
+            "gesto": {
+              "naMao": 60,
+              "comandos": [
+                "AttackUnit"
+              ]
+            },
+            "chuva": 0,
+            "sha256": "b4ab18c33c6acb96226aaa34598ac6d6221d8f7084672b286a39ceeb1384b04e"
+          }
+        },
+        {
+          "id": "batalha-longe",
+          "caminho": "docs/propostas/evidencias/b8-regua-cenas-leve/batalha-longe.jpg",
+          "sha256": "73be724d71e1bcb47dbf178afd5d9ea0d17ebcd76f56437f2ede03f674f3bf5c",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 22,
+              "centro": [
+                41.833333333333336,
+                50.541666666666664
+              ]
+            },
+            "lado": 0,
+            "semente": 1,
+            "tick": 112,
+            "hash": "5c01d3104c4e5903",
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "perfil": "leve",
+            "placa": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "semModelo": [],
+            "leitura": "cor",
+            "cena": "batalha-longe",
+            "gesto": {
+              "naMao": 60,
+              "comandos": [
+                "AttackUnit"
+              ]
+            },
+            "chuva": 0,
+            "sha256": "73be724d71e1bcb47dbf178afd5d9ea0d17ebcd76f56437f2ede03f674f3bf5c"
+          }
+        },
+        {
+          "id": "forte",
+          "caminho": "docs/propostas/evidencias/b8-regua-cenas-leve/forte.jpg",
+          "sha256": "80045e3c4c382a9c5595e4492068099b549c5c9353878cddf3738e5db5f27d8b",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 44,
+              "centro": [
+                104.5,
+                52.5
+              ]
+            },
+            "lado": 0,
+            "semente": 101010,
+            "tick": 65,
+            "hash": "0ef44dd1ce824ec4",
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "perfil": "leve",
+            "placa": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "semModelo": [],
+            "leitura": "cor",
+            "cena": "forte",
+            "gesto": {
+              "dica": false
+            },
+            "chuva": 0,
+            "sha256": "80045e3c4c382a9c5595e4492068099b549c5c9353878cddf3738e5db5f27d8b"
+          }
+        },
+        {
+          "id": "feira",
+          "caminho": "docs/propostas/evidencias/b8-regua-cenas-leve/feira.jpg",
+          "sha256": "61e5571c9a292c647066961b89c558578e71e3398e55ebad445e1cfe1c1fbbe4",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 60,
+              "centro": [
+                64.5,
+                63.5
+              ]
+            },
+            "lado": 0,
+            "semente": 101005,
+            "tick": 67,
+            "hash": "365d8af00b780983",
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "perfil": "leve",
+            "placa": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "semModelo": [],
+            "leitura": "cor",
+            "cena": "feira",
+            "gesto": {
+              "dica": false
+            },
+            "chuva": 0,
+            "sha256": "61e5571c9a292c647066961b89c558578e71e3398e55ebad445e1cfe1c1fbbe4"
+          }
+        },
+        {
+          "id": "cidade",
+          "caminho": "docs/propostas/evidencias/b8-regua-cenas-leve/cidade.jpg",
+          "sha256": "403272935dd5644e61ab5ff6b2d0252d551c9fe5557cac66a82211eaea3b54cb",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 22,
+              "centro": [
+                78.5,
+                70.5
+              ]
+            },
+            "lado": 0,
+            "semente": 101009,
+            "tick": 65,
+            "hash": "a64f223789b5f21d",
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "perfil": "leve",
+            "placa": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "semModelo": [],
+            "leitura": "cor",
+            "cena": "cidade",
+            "gesto": {
+              "dica": false
+            },
+            "chuva": 0,
+            "sha256": "403272935dd5644e61ab5ff6b2d0252d551c9fe5557cac66a82211eaea3b54cb"
+          }
+        },
+        {
+          "id": "chuva",
+          "caminho": "docs/propostas/evidencias/b8-regua-cenas-leve/chuva.jpg",
+          "sha256": "02a90aa0d9000c9f8ab06910a66cde2448debc8b82bcc89ca97d42029bcf4ed3",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 44,
+              "centro": [
+                33.5,
+                33.5
+              ]
+            },
+            "lado": 0,
+            "semente": 20260920,
+            "tick": 1066,
+            "hash": "51decb49cbb506e9",
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "perfil": "leve",
+            "placa": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "semModelo": [],
+            "leitura": "cor",
+            "cena": "chuva",
+            "gesto": {
+              "dica": false
+            },
+            "chuva": 1,
+            "sha256": "02a90aa0d9000c9f8ab06910a66cde2448debc8b82bcc89ca97d42029bcf4ed3"
+          }
+        },
+        {
+          "id": "seca",
+          "caminho": "docs/propostas/evidencias/b8-regua-cenas-leve/seca.jpg",
+          "sha256": "54ee9e61fc4ec49d81099e43832e78c657d1209b1d0b62dc842d834995c28c68",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 44,
+              "centro": [
+                33.5,
+                33.5
+              ]
+            },
+            "lado": 0,
+            "semente": 20260920,
+            "tick": 5066,
+            "hash": "ba9ad63744c681c1",
+            "clima": "seca",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "perfil": "leve",
+            "placa": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "semModelo": [],
+            "leitura": "cor",
+            "cena": "seca",
+            "gesto": {
+              "dica": false
+            },
+            "chuva": 0,
+            "sha256": "54ee9e61fc4ec49d81099e43832e78c657d1209b1d0b62dc842d834995c28c68"
+          }
+        },
+        {
+          "id": "fim",
+          "caminho": "docs/propostas/evidencias/b8-regua-cenas-leve/fim.jpg",
+          "sha256": "12a82f2187c5fc5b1ebba2edc069b6ad7f47e3b3790992649f5027484ff14e77",
+          "observado": {
+            "camera": {
+              "pxPorCelula": 44,
+              "centro": [
+                24.5,
+                24.5
+              ]
+            },
+            "lado": 0,
+            "semente": 101008,
+            "tick": 1,
+            "hash": "e59a6eaa61fb3f28",
+            "clima": "chuva",
+            "resolucao": [
+              1920,
+              1080
+            ],
+            "perfil": "leve",
+            "placa": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+            "semModelo": [],
+            "leitura": "cor",
+            "cena": "fim",
+            "gesto": {
+              "fim": "derrota",
+              "quadro": true
+            },
+            "chuva": 0,
+            "sha256": "12a82f2187c5fc5b1ebba2edc069b6ad7f47e3b3790992649f5027484ff14e77"
+          }
+        }
+      ]
+    },
+    {
+      "caso": "b6-movimento-no-build",
+      "comando": "node tools/trava-de-testes.js node tools/sertao/movimento.mjs",
+      "saida": 0,
+      "commit": "5cab76e8073042fa431b87c3670909b1524b5432",
+      "quando": "2026-12-29T06:56:21.528Z",
+      "segundos": 73,
+      "hashDasEntradas": "7567ad535df0edb903f83714b483190f4ee438b4b2469f346cf133825f70d792",
+      "testes": [
+        {
+          "arquivo": "tests/sertao/K-ARTE-VINTE-E-NOVE-UNIDADES.test.ts",
+          "passaram": 6,
+          "falharam": 0,
+          "pulados": 0
+        }
+      ],
+      "provas": [
+        {
+          "id": "movimento",
+          "caminho": "docs/propostas/evidencias/b6-movimento-no-build/movimento.json",
+          "sha256": "2b90109a20d596499ca9a7489c6e6caad32fb5bc7527630f38a7c5d4132c2fa5"
+        }
+      ]
+    },
+    {
+      "caso": "b8-desempenho-rtx-120",
+      "comando": "node tools/trava-de-testes.js node tools/sertao/desempenho.mjs --placas rtx --casos vila-viva-120,vila-120 --saida docs/propostas/evidencias/desempenho/rtx-120",
+      "saida": 0,
+      "commit": "5cab76e8073042fa431b87c3670909b1524b5432",
+      "quando": "2026-12-29T07:00:32.098Z",
+      "segundos": 736,
+      "hashDasEntradas": "f58c1c9a63d6a9140042c7a4766b0e54e23504754ea8b5efe308719d09a8ace0",
+      "testes": [],
+      "provas": [
+        {
+          "id": "medida",
+          "caminho": "docs/propostas/evidencias/b8-desempenho-rtx-120/desempenho.json",
+          "sha256": "b174a1f4e9d9ad9efcae1e1f50c7f3b53e46733819c52263b93bd0683ef10aac"
+        }
+      ]
+    },
+    {
+      "caso": "b8-desempenho-rtx-300",
+      "comando": "node tools/trava-de-testes.js node tools/sertao/desempenho.mjs --placas rtx --casos combate-300 --saida docs/propostas/evidencias/desempenho/rtx-300",
+      "saida": 0,
+      "commit": "5cab76e8073042fa431b87c3670909b1524b5432",
+      "quando": "2026-12-29T07:12:49.244Z",
+      "segundos": 376,
+      "hashDasEntradas": "f58c1c9a63d6a9140042c7a4766b0e54e23504754ea8b5efe308719d09a8ace0",
+      "testes": [],
+      "provas": [
+        {
+          "id": "medida",
+          "caminho": "docs/propostas/evidencias/b8-desempenho-rtx-300/desempenho.json",
+          "sha256": "9119024a6769208ac239e51a8bcecf6ecfcdadc86050d27574b5b256e9a2ea5d"
+        }
+      ]
+    },
+    {
+      "caso": "b8-desempenho-radeon-120",
+      "comando": "node tools/trava-de-testes.js node tools/sertao/desempenho.mjs --placas radeon --casos vila-viva-120,vila-120 --saida docs/propostas/evidencias/desempenho/radeon-120",
+      "saida": 0,
+      "commit": "5cab76e8073042fa431b87c3670909b1524b5432",
+      "quando": "2026-12-29T07:19:05.593Z",
+      "segundos": 741,
+      "hashDasEntradas": "f58c1c9a63d6a9140042c7a4766b0e54e23504754ea8b5efe308719d09a8ace0",
+      "testes": [],
+      "provas": [
+        {
+          "id": "medida",
+          "caminho": "docs/propostas/evidencias/b8-desempenho-radeon-120/desempenho.json",
+          "sha256": "d4328fdb121bbc17ec3b3a99c89bb6b37339ad6d6ec91ef2e36e761bc0f4e8fd"
+        }
+      ]
+    },
+    {
+      "caso": "b8-desempenho-radeon-300",
+      "comando": "node tools/trava-de-testes.js node tools/sertao/desempenho.mjs --placas radeon --casos combate-300 --saida docs/propostas/evidencias/desempenho/radeon-300",
+      "saida": 0,
+      "commit": "5cab76e8073042fa431b87c3670909b1524b5432",
+      "quando": "2026-12-29T07:31:27.695Z",
+      "segundos": 378,
+      "hashDasEntradas": "f58c1c9a63d6a9140042c7a4766b0e54e23504754ea8b5efe308719d09a8ace0",
+      "testes": [],
+      "provas": [
+        {
+          "id": "medida",
+          "caminho": "docs/propostas/evidencias/b8-desempenho-radeon-300/desempenho.json",
+          "sha256": "2952429cccc58a0999fb4984e4c4bef7ee5304f9e77a829c124a800dd3208c2e"
+        }
+      ]
+    },
+    {
+      "caso": "b8-desempenho-rtx-600",
+      "comando": "node tools/trava-de-testes.js node tools/sertao/desempenho.mjs --placas rtx --casos combate-600 --saida docs/propostas/evidencias/desempenho/rtx-600",
+      "saida": 0,
+      "commit": "5cab76e8073042fa431b87c3670909b1524b5432",
+      "quando": "2026-12-29T07:37:46.882Z",
+      "segundos": 384,
+      "hashDasEntradas": "f58c1c9a63d6a9140042c7a4766b0e54e23504754ea8b5efe308719d09a8ace0",
+      "testes": [],
+      "provas": [
+        {
+          "id": "medida",
+          "caminho": "docs/propostas/evidencias/b8-desempenho-rtx-600/desempenho.json",
+          "sha256": "0296183490eeba7f0edf6497837ade7dd766aef91c58133fe8c8b636ff594584"
+        }
+      ]
     }
   ],
   "validacaoHumana": [

@@ -9,7 +9,7 @@
   "lado": 0,
   "semente": 1,
   "tick": 112,
-  "hash": "5c01d3104c4e5903",
+  "hash": "5ee858c949a9e273",
   "clima": "chuva",
   "resolucao": [
     1920,
@@ -20,5 +20,5 @@
   "semModelo": [],
   "leitura": "cor",
   "cena": "batalha-sem-enfeites",
-  "sha256": "6032f48d7e8cfeb8559e44d0e130acc3f7775ed2f6c977bfe58f7e35b6b1c25d"
+  "sha256": "9310447bbb25fa04504c5c39ca875fc37bbb3f45d75d3020a3bb23c66f5306c3"
 }

@@ -1,0 +1,82 @@
+{
+  "commit": "5cab76e8073042fa431b87c3670909b1524b5432",
+  "arvoreLimpa": true,
+  "navegador": "153.0.8010.12",
+  "perfil": "leve",
+  "janela": [
+    1920,
+    1080
+  ],
+  "quadrosMs": [
+    0,
+    30,
+    60,
+    90,
+    130,
+    180
+  ],
+  "placa": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "folga": [
+    {
+      "nome": "Rua",
+      "folga": 37
+    },
+    {
+      "nome": "Desfazer",
+      "folga": 24.2
+    },
+    {
+      "nome": "Milho",
+      "folga": 32
+    },
+    {
+      "nome": "Cana",
+      "folga": 34.2
+    },
+    {
+      "nome": "Apagar roça",
+      "folga": 15.7
+    }
+  ],
+  "trocar": {
+    "quantas": 1,
+    "dura": 180,
+    "respondeu": [
+      false,
+      "guerra",
+      "grade"
+    ]
+  },
+  "recolher": {
+    "quantas": 1,
+    "dura": 180,
+    "respondeu": [
+      true,
+      "guerra",
+      "grade"
+    ]
+  },
+  "abrir": {
+    "quantas": 1,
+    "dura": 180,
+    "respondeu": [
+      false,
+      "guerra",
+      "grade"
+    ]
+  },
+  "aba": {
+    "quantas": 1,
+    "dura": 180,
+    "respondeu": [
+      false,
+      "guerra",
+      "estatisticas"
+    ]
+  },
+  "emenda": {
+    "#fim-de-partida": 0.3,
+    "#fim-de-partida .botoes-do-fim button:not([hidden])": 1
+  },
+  "falhas": []
+}

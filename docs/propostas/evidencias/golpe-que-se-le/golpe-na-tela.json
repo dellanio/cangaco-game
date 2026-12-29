@@ -1,5 +1,5 @@
 {
-  "commit": "f5e692c194297f500d9b69a9030f640c5bf2d3e5",
+  "commit": "5cab76e8073042fa431b87c3670909b1524b5432",
   "arvoreLimpa": true,
   "rodadas": [
     {
@@ -25,7 +25,7 @@
       "em22": 0
     },
     "pancada": {
-      "em44": 24.4,
+      "em44": 40.8,
       "em22": 0
     },
     "talho": {
@@ -37,7 +37,7 @@
       "em22": 0
     },
     "pedrada": {
-      "em44": 18.6,
+      "em44": 25.3,
       "em22": 0
     },
     "saidaDoTiro": {
@@ -58,6 +58,18 @@
     },
     "lasca": {
       "em44": 6.3,
+      "em22": 0
+    },
+    "estilhaco": {
+      "em44": 6.3,
+      "em22": 0
+    },
+    "torrao": {
+      "em44": 7,
+      "em22": 0
+    },
+    "cova": {
+      "em44": 34.8,
       "em22": 0
     },
     "fagulha": {
@@ -105,6 +117,16 @@
       "i": 46,
       "x": 36.5,
       "z": 49.5
+    },
+    "erro-tiro": {
+      "i": 46,
+      "x": 41.611111111111114,
+      "z": 51.611111111111114
+    },
+    "erro-bodoque": {
+      "i": 44,
+      "x": 37.5,
+      "z": 51.785714285714285
     },
     "galope": {
       "d": 3.1622776601683795,
@@ -160,7 +182,7 @@
       "leitura": "cor",
       "momento": "tiro",
       "comEfeitos": true,
-      "sha256": "4e000ef896cee39f050ad769eb22cac8e40f16794d3d3f18fb8830cee0db1cc7"
+      "sha256": "5e1b094161cbf6e2cd509e6bcbd84defda5138f5ad79d7b2a08273d372e962b7"
     },
     {
       "arquivo": "tiro-sem-efeitos.jpg",
@@ -186,7 +208,7 @@
       "leitura": "cor",
       "momento": "tiro",
       "comEfeitos": false,
-      "sha256": "6ccf1a936a6a961dccf6f90f93785b36a83c34c9146282b3b559f3703c9d1ed5"
+      "sha256": "cf7694c7f4ac27e4de72226fbf4679a4db401214ad60fd5cd2dcc1864fedb998"
     },
     {
       "arquivo": "fumaca-com-efeitos.jpg",
@@ -212,7 +234,7 @@
       "leitura": "cor",
       "momento": "fumaca",
       "comEfeitos": true,
-      "sha256": "ec1ae2f6e2536240a100f2e238bd4df33b1f2c6142f78f421a62fcbac36c37de"
+      "sha256": "42ecdd6091b37348b1eba4e480307669459149ff82442f999ab26961b91ac7d2"
     },
     {
       "arquivo": "fumaca-sem-efeitos.jpg",
@@ -238,7 +260,7 @@
       "leitura": "cor",
       "momento": "fumaca",
       "comEfeitos": false,
-      "sha256": "23c856a28f038efc26428bcb721a5f48dc424d1b7e875a225e96afe18ca549c3"
+      "sha256": "b9ae2c7b133bd59508ea0c9c40d044e34e5cb78f36590fd7d6b13276b1cb895d"
     },
     {
       "arquivo": "pancada-com-efeitos.jpg",
@@ -264,7 +286,7 @@
       "leitura": "cor",
       "momento": "pancada",
       "comEfeitos": true,
-      "sha256": "f0a4a73be285f3c73a8415cf4b0b6f0b0b8d70c3f1377304bc0e3375ab3e2bd1"
+      "sha256": "ddb39864d4fa8cfc9a162442b4e2ca7c2fbda87b5690d599fa77b9b670df8272"
     },
     {
       "arquivo": "pancada-sem-efeitos.jpg",
@@ -290,7 +312,7 @@
       "leitura": "cor",
       "momento": "pancada",
       "comEfeitos": false,
-      "sha256": "4a6e456f74664ef2ffdcac229780da656614f40f4a85099cf4e1a347ebb06b24"
+      "sha256": "88a8b576a433bbb110650ecd3890de5933e0e84e6fd2267c5091eb5ca384a3c7"
     },
     {
       "arquivo": "arma-facao-com-efeitos.jpg",
@@ -316,7 +338,7 @@
       "leitura": "cor",
       "momento": "arma-facao",
       "comEfeitos": true,
-      "sha256": "5131424476ac686cd1cdcad5f975420c318d1533770963fbf87bb1256df43d88"
+      "sha256": "1e4e5f6b8c377cf0b91dfca33abfda16ae0390cd40b3295f13e3812d5c598564"
     },
     {
       "arquivo": "arma-facao-sem-efeitos.jpg",
@@ -342,7 +364,7 @@
       "leitura": "cor",
       "momento": "arma-facao",
       "comEfeitos": false,
-      "sha256": "4adfa9d7ae9e1778908e3b86c58b3e66653f09ccee1a2dfeb356379d66d7c8b1"
+      "sha256": "f460629cbeca52fe8c79fc77fb67dcebaf6d07b511ad85158567d34ab43963c6"
     },
     {
       "arquivo": "arma-ferrao-com-efeitos.jpg",
@@ -368,7 +390,7 @@
       "leitura": "cor",
       "momento": "arma-ferrao",
       "comEfeitos": true,
-      "sha256": "ad545cfaf6d697649cb4326fe03a1c8feedef9352cc1e669f1d71d5d9a0fe724"
+      "sha256": "33c32e72e54d16f0440492e4512ff70a5f20e21fd103a7e4185443ae988f8eaa"
     },
     {
       "arquivo": "arma-ferrao-sem-efeitos.jpg",
@@ -394,7 +416,7 @@
       "leitura": "cor",
       "momento": "arma-ferrao",
       "comEfeitos": false,
-      "sha256": "dd2224ef4c0735d44fbc13d8f22d70b80cbaf4dcf0740b7634d242082cf9da3a"
+      "sha256": "6787370a49688501ad9a94c6c4a93808fc21a28f4a73b004d58c7ac491885e8c"
     },
     {
       "arquivo": "arma-tiro-com-efeitos.jpg",
@@ -420,7 +442,7 @@
       "leitura": "cor",
       "momento": "arma-tiro",
       "comEfeitos": true,
-      "sha256": "6ff6cf13388ec4677a6e50fa19d223bb586992656309274ce1f5c5ddc68f5783"
+      "sha256": "9b3b6502decfeb29661441ecc490720311e15e231b58df686798c32f83fd3830"
     },
     {
       "arquivo": "arma-tiro-sem-efeitos.jpg",
@@ -446,7 +468,7 @@
       "leitura": "cor",
       "momento": "arma-tiro",
       "comEfeitos": false,
-      "sha256": "ea6abd5874b5510fc4c138126bb4d045e25541209941503084f086e092e81381"
+      "sha256": "aa358e0ee1f5822d8800cbde0a8859d915231d4e9867d1cc57775285f6264749"
     },
     {
       "arquivo": "arma-bodoque-com-efeitos.jpg",
@@ -472,7 +494,7 @@
       "leitura": "cor",
       "momento": "arma-bodoque",
       "comEfeitos": true,
-      "sha256": "df643d1276576bf1e55551d4edf2f7491541244aa14fec1942f0b60c5be2f957"
+      "sha256": "55b3d9f89809e28e9c0a07f73c77b4b1d422f51633c99dc60af8fdc3cffa43a3"
     },
     {
       "arquivo": "arma-bodoque-sem-efeitos.jpg",
@@ -498,7 +520,7 @@
       "leitura": "cor",
       "momento": "arma-bodoque",
       "comEfeitos": false,
-      "sha256": "d205fc983ce2a7b787547ec216d400985678d9b984243c357442d7d61073e244"
+      "sha256": "2b659a33ca86902a726ad95025d1186e06b9dd5725442e5ac360781072e1e095"
     },
     {
       "arquivo": "erro-com-efeitos.jpg",
@@ -524,7 +546,7 @@
       "leitura": "cor",
       "momento": "erro",
       "comEfeitos": true,
-      "sha256": "ac4d2cce532906fea462768d344a56658a6b928a82bd56ca2e41dc5764021856"
+      "sha256": "4c44be481bc229a53ae2f56129d836738e9b0c2c3c8eb53f3cf6169ed7f49aee"
     },
     {
       "arquivo": "erro-sem-efeitos.jpg",
@@ -550,7 +572,111 @@
       "leitura": "cor",
       "momento": "erro",
       "comEfeitos": false,
-      "sha256": "be30b2534457829c1511bd4224495476c0d6872f39334907e4b10ae826955d39"
+      "sha256": "88532e8023f568fd41c55662d598c9be233315bfe93d3f8064ae3f6f3a48e1b6"
+    },
+    {
+      "arquivo": "erro-tiro-com-efeitos.jpg",
+      "camera": {
+        "pxPorCelula": 44,
+        "centro": [
+          42.111111111111114,
+          52.111111111111114
+        ]
+      },
+      "lado": 0,
+      "semente": 1,
+      "tick": 48,
+      "hash": "61566d87b2ef5d05",
+      "clima": "chuva",
+      "resolucao": [
+        1920,
+        1080
+      ],
+      "perfil": "alto",
+      "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "semModelo": [],
+      "leitura": "cor",
+      "momento": "erro-tiro",
+      "comEfeitos": true,
+      "sha256": "000d6026fc72d31f9f50fba5db68275da8bb4ad0d99f499eefb79a1f77aad8c4"
+    },
+    {
+      "arquivo": "erro-tiro-sem-efeitos.jpg",
+      "camera": {
+        "pxPorCelula": 44,
+        "centro": [
+          42.111111111111114,
+          52.111111111111114
+        ]
+      },
+      "lado": 0,
+      "semente": 1,
+      "tick": 48,
+      "hash": "61566d87b2ef5d05",
+      "clima": "chuva",
+      "resolucao": [
+        1920,
+        1080
+      ],
+      "perfil": "alto",
+      "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "semModelo": [],
+      "leitura": "cor",
+      "momento": "erro-tiro",
+      "comEfeitos": false,
+      "sha256": "8f116d4fd86cfa5e87cfb1231a60b8402e0e6e2b0064b7fefe49ceaf9326a92b"
+    },
+    {
+      "arquivo": "erro-bodoque-com-efeitos.jpg",
+      "camera": {
+        "pxPorCelula": 44,
+        "centro": [
+          38,
+          52.285714285714285
+        ]
+      },
+      "lado": 0,
+      "semente": 1,
+      "tick": 46,
+      "hash": "c0ba6f2e2415164f",
+      "clima": "chuva",
+      "resolucao": [
+        1920,
+        1080
+      ],
+      "perfil": "alto",
+      "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "semModelo": [],
+      "leitura": "cor",
+      "momento": "erro-bodoque",
+      "comEfeitos": true,
+      "sha256": "7043524ad341e5f122fdbd5ab0acbb93de486594062d7d82d8a56ca8e91714ff"
+    },
+    {
+      "arquivo": "erro-bodoque-sem-efeitos.jpg",
+      "camera": {
+        "pxPorCelula": 44,
+        "centro": [
+          38,
+          52.285714285714285
+        ]
+      },
+      "lado": 0,
+      "semente": 1,
+      "tick": 46,
+      "hash": "c0ba6f2e2415164f",
+      "clima": "chuva",
+      "resolucao": [
+        1920,
+        1080
+      ],
+      "perfil": "alto",
+      "placa": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Laptop GPU (0x00002560) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "semModelo": [],
+      "leitura": "cor",
+      "momento": "erro-bodoque",
+      "comEfeitos": false,
+      "sha256": "0ebb3d2f5d5322d90b57bc4350c3f7215c637a1a49a7269fb9b14ce5f593b391"
     },
     {
       "arquivo": "galope-com-efeitos.jpg",
@@ -576,7 +702,7 @@
       "leitura": "cor",
       "momento": "galope",
       "comEfeitos": true,
-      "sha256": "a6853fe8b4928bd7c4a07435653f52a47d067dd851f71db40aab114eed43d1f6"
+      "sha256": "2791771e77e0aacc256959edcf67cb788cc69abd87436bf7f357f5e23b351653"
     },
     {
       "arquivo": "galope-sem-efeitos.jpg",
@@ -602,7 +728,7 @@
       "leitura": "cor",
       "momento": "galope",
       "comEfeitos": false,
-      "sha256": "d200a4c8f1c4f7bcf72709f1ef768bbb0fb6790530fe9241d28bcc651f7533f2"
+      "sha256": "162cead39eeb34b9c8dd273733d632850c70ad0d4353d0fa01373cb77c6799cb"
     },
     {
       "arquivo": "queda-com-efeitos.jpg",
@@ -628,7 +754,7 @@
       "leitura": "cor",
       "momento": "queda",
       "comEfeitos": true,
-      "sha256": "a91b63983f2ef8d509920240ae75dcf39201a3b295c41acd8014d528b213cb53"
+      "sha256": "034a3d998e63c3e3b894759f7510f955453b69e73bb5af777a2ddfd986972fce"
     },
     {
       "arquivo": "queda-sem-efeitos.jpg",
@@ -654,7 +780,7 @@
       "leitura": "cor",
       "momento": "queda",
       "comEfeitos": false,
-      "sha256": "387bd83187bf804dc636ca79c36b58669ad0d0ea7c6726c2a9fed1f9398ac05c"
+      "sha256": "7f1ffaa930d553e93f913afba1f92d9072142f5c98524db554ef560b6365fe17"
     },
     {
       "arquivo": "caido-80-com-efeitos.jpg",
@@ -680,7 +806,7 @@
       "leitura": "cor",
       "momento": "caido-80",
       "comEfeitos": true,
-      "sha256": "10259ef922de448d212c683b63521b10a552b368e8f0c1932fde41f67c4c1fbc"
+      "sha256": "6486dc5b14ff5e43a0f36a3922507ffc8d04be7aa33c3b627ad6f0d9349b855a"
     },
     {
       "arquivo": "caido-80-sem-efeitos.jpg",
@@ -706,7 +832,7 @@
       "leitura": "cor",
       "momento": "caido-80",
       "comEfeitos": false,
-      "sha256": "3375f583b7aae01042531f366ae628e35f0f99dc9aaf3c828a0be3116eaf43c8"
+      "sha256": "c08abb5c010ca4bf54bf37917e0e9f88f02f3a76944e7046408700a0a5901a84"
     },
     {
       "arquivo": "caido-44-com-efeitos.jpg",
@@ -732,7 +858,7 @@
       "leitura": "cor",
       "momento": "caido-44",
       "comEfeitos": true,
-      "sha256": "752db4ba28cbb5bf09ce0b607f3fe3650af54d0b7b8f31a4991e0d4e446ca04c"
+      "sha256": "c224c69b5dda237363156552c4e4cb1fed66c8244eefe09b6b3af26b67557722"
     },
     {
       "arquivo": "caido-44-sem-efeitos.jpg",
@@ -758,7 +884,7 @@
       "leitura": "cor",
       "momento": "caido-44",
       "comEfeitos": false,
-      "sha256": "8e5a9f446ff01f6d48e70f5215b71c6f69bfb62c0098ff7f1123801134396c50"
+      "sha256": "0ef722fa9d347721485f7640d6114f41a36f186e7696bfbc80076a241329367c"
     },
     {
       "arquivo": "tiro-com-efeitos.jpg",
@@ -784,7 +910,7 @@
       "leitura": "cor",
       "momento": "tiro",
       "comEfeitos": true,
-      "sha256": "c0fe429e529baddd4ce421b9bac62a88b9d9554cf40e5ed22c8d3ffc3db068fe"
+      "sha256": "91c8ce497899c4b2e866b7e91f124e55a862833940f74a0b6676829cf9011752"
     },
     {
       "arquivo": "tiro-sem-efeitos.jpg",
@@ -810,7 +936,7 @@
       "leitura": "cor",
       "momento": "tiro",
       "comEfeitos": false,
-      "sha256": "7f8c43de8d2392d6d0050d347daf1a31ccda61e77f0a40d6c5307179b2cd04a4"
+      "sha256": "67300430603b82a1880012a6599496532b419ee6928b9c3b3eefb11c23afc4e5"
     },
     {
       "arquivo": "fumaca-com-efeitos.jpg",
@@ -836,7 +962,7 @@
       "leitura": "cor",
       "momento": "fumaca",
       "comEfeitos": true,
-      "sha256": "78f6580c4f132d415e77d334f94f72f43d3f278d554ec640677fc003e43cfd04"
+      "sha256": "43a78dd7f46e69320d904024f07d1242074d30055cfae011f073012d1c4f438f"
     },
     {
       "arquivo": "fumaca-sem-efeitos.jpg",
@@ -862,7 +988,7 @@
       "leitura": "cor",
       "momento": "fumaca",
       "comEfeitos": false,
-      "sha256": "cfcb332e6af4af522375ed73e4f900f5a24b2a37d402eebbcbcf966931fd9984"
+      "sha256": "64df25c34cd807df1a86753eac3465897abf653aaa01f81f799ec87fc5baefc8"
     },
     {
       "arquivo": "pancada-com-efeitos.jpg",
@@ -888,7 +1014,7 @@
       "leitura": "cor",
       "momento": "pancada",
       "comEfeitos": true,
-      "sha256": "2dee65312caf7bb2659430f3737b1276ab4dd4b3b3c9f59944474217d08a8b25"
+      "sha256": "4f80593d011b7122b82a5f44ae40b4c5437f20f16f9f68418ce9decaef7ceaf5"
     },
     {
       "arquivo": "pancada-sem-efeitos.jpg",
@@ -914,7 +1040,7 @@
       "leitura": "cor",
       "momento": "pancada",
       "comEfeitos": false,
-      "sha256": "95c71e43bebc9b41f7989e299bca000bf09cefcdf3f138bb12907db75a9d4858"
+      "sha256": "47e29af785a3790381fbe5bc33925eb5b6a976e1a0d0c46563080eefecd2b0be"
     },
     {
       "arquivo": "arma-facao-com-efeitos.jpg",
@@ -940,7 +1066,7 @@
       "leitura": "cor",
       "momento": "arma-facao",
       "comEfeitos": true,
-      "sha256": "cdbfbfbe0a1db623e4265a7569c8efa5a2bb2ce02e6b243a2434912f229e6994"
+      "sha256": "bb31d807948af15004b79eb8f59d5834a27240cd27ecfa7aadabe5f665124e86"
     },
     {
       "arquivo": "arma-facao-sem-efeitos.jpg",
@@ -966,7 +1092,7 @@
       "leitura": "cor",
       "momento": "arma-facao",
       "comEfeitos": false,
-      "sha256": "930890e685914b2b47191366f6db911a56d32ad090cda658b2016d598ad7b964"
+      "sha256": "69bc7a67834aaa6f0e75d284699bf34a25113b790a87c0691edff961560fe6b3"
     },
     {
       "arquivo": "arma-ferrao-com-efeitos.jpg",
@@ -992,7 +1118,7 @@
       "leitura": "cor",
       "momento": "arma-ferrao",
       "comEfeitos": true,
-      "sha256": "f245f5a60b0e169cc50d3c926f4eef2fd5f0742af6f01a44f8205d222398875d"
+      "sha256": "cd1c21c1b3eae5769f58342856766662207636e48080af88f5672468b4b3fa78"
     },
     {
       "arquivo": "arma-ferrao-sem-efeitos.jpg",
@@ -1018,7 +1144,7 @@
       "leitura": "cor",
       "momento": "arma-ferrao",
       "comEfeitos": false,
-      "sha256": "4288d7568acc58e347cdd105034b02d194a1e986a2e80f0db6ed1ca820a16c30"
+      "sha256": "035468cd1c143038474e24bf1b7ba45daee979740e6a2865d4435c0645505c14"
     },
     {
       "arquivo": "arma-tiro-com-efeitos.jpg",
@@ -1044,7 +1170,7 @@
       "leitura": "cor",
       "momento": "arma-tiro",
       "comEfeitos": true,
-      "sha256": "39721391479236304f8d94f0aa0ed29e7dc29be297c556d4e07a4dc7d7f5dbdc"
+      "sha256": "871b66b189fd212eb2839c1bfc45c2b364b110491682c8a0d06139fac45f4abd"
     },
     {
       "arquivo": "arma-tiro-sem-efeitos.jpg",
@@ -1070,7 +1196,7 @@
       "leitura": "cor",
       "momento": "arma-tiro",
       "comEfeitos": false,
-      "sha256": "d404e92bdd33003eca3845397be6f75a8c4cdd59ef5e58c1fa669df6e448b138"
+      "sha256": "a061eee3429ba9f89767b2c7537129ffdc2f17baec8df1c93b71884ed4b47f2f"
     },
     {
       "arquivo": "arma-bodoque-com-efeitos.jpg",
@@ -1096,7 +1222,7 @@
       "leitura": "cor",
       "momento": "arma-bodoque",
       "comEfeitos": true,
-      "sha256": "ca98ddfa59c29e345cb0c4f27cab2a25fbd29ea9efd5cabb85e8255a38251c6a"
+      "sha256": "9b0c1f82307153f68b4f0baf0de5d2d13d9e9949a29ce7fcb286c5f7dc933de4"
     },
     {
       "arquivo": "arma-bodoque-sem-efeitos.jpg",
@@ -1122,7 +1248,7 @@
       "leitura": "cor",
       "momento": "arma-bodoque",
       "comEfeitos": false,
-      "sha256": "911cf2a4b872798671c148429295a834b5d9de8596360cc61e7358b51302987c"
+      "sha256": "8a8b5ac1a55a9695e7a6e2704f7b05f662d4f3e2d17a533a3fd6437567863f22"
     },
     {
       "arquivo": "erro-com-efeitos.jpg",
@@ -1148,7 +1274,7 @@
       "leitura": "cor",
       "momento": "erro",
       "comEfeitos": true,
-      "sha256": "07f36493f640ed18f246e0b2c75aae92ddb14155c03805eb1d1d5354b73fa4cf"
+      "sha256": "366926b9d1e48f4dd312983deebae496c1d94d5278d8a8d9a9c55350976b70ea"
     },
     {
       "arquivo": "erro-sem-efeitos.jpg",
@@ -1174,7 +1300,111 @@
       "leitura": "cor",
       "momento": "erro",
       "comEfeitos": false,
-      "sha256": "86a594bc3cad8e6b6b3c0024a7461d87c8201a4eb04a9838360687b153db4b6b"
+      "sha256": "b56e1f183a908c66f533063e3a718eb4c7bb30317c9cc6330c39d623930df8a2"
+    },
+    {
+      "arquivo": "erro-tiro-com-efeitos.jpg",
+      "camera": {
+        "pxPorCelula": 44,
+        "centro": [
+          42.111111111111114,
+          52.111111111111114
+        ]
+      },
+      "lado": 0,
+      "semente": 1,
+      "tick": 48,
+      "hash": "61566d87b2ef5d05",
+      "clima": "chuva",
+      "resolucao": [
+        1920,
+        1080
+      ],
+      "perfil": "leve",
+      "placa": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "semModelo": [],
+      "leitura": "cor",
+      "momento": "erro-tiro",
+      "comEfeitos": true,
+      "sha256": "df72c693a317f270895d164fca5d9e74e8ae1380863ea59788d912838bce1669"
+    },
+    {
+      "arquivo": "erro-tiro-sem-efeitos.jpg",
+      "camera": {
+        "pxPorCelula": 44,
+        "centro": [
+          42.111111111111114,
+          52.111111111111114
+        ]
+      },
+      "lado": 0,
+      "semente": 1,
+      "tick": 48,
+      "hash": "61566d87b2ef5d05",
+      "clima": "chuva",
+      "resolucao": [
+        1920,
+        1080
+      ],
+      "perfil": "leve",
+      "placa": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "semModelo": [],
+      "leitura": "cor",
+      "momento": "erro-tiro",
+      "comEfeitos": false,
+      "sha256": "60b7e27906da92f90638a3b89b141d428deab04b681abfeeca0a3bdb4cf389e5"
+    },
+    {
+      "arquivo": "erro-bodoque-com-efeitos.jpg",
+      "camera": {
+        "pxPorCelula": 44,
+        "centro": [
+          38,
+          52.285714285714285
+        ]
+      },
+      "lado": 0,
+      "semente": 1,
+      "tick": 46,
+      "hash": "c0ba6f2e2415164f",
+      "clima": "chuva",
+      "resolucao": [
+        1920,
+        1080
+      ],
+      "perfil": "leve",
+      "placa": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "semModelo": [],
+      "leitura": "cor",
+      "momento": "erro-bodoque",
+      "comEfeitos": true,
+      "sha256": "fe5d8023fef4c2510495e9973e5099b4e520ed1eb74d55bce87508bf79601885"
+    },
+    {
+      "arquivo": "erro-bodoque-sem-efeitos.jpg",
+      "camera": {
+        "pxPorCelula": 44,
+        "centro": [
+          38,
+          52.285714285714285
+        ]
+      },
+      "lado": 0,
+      "semente": 1,
+      "tick": 46,
+      "hash": "c0ba6f2e2415164f",
+      "clima": "chuva",
+      "resolucao": [
+        1920,
+        1080
+      ],
+      "perfil": "leve",
+      "placa": "ANGLE (AMD, AMD Radeon(TM) Graphics (0x00001638) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "semModelo": [],
+      "leitura": "cor",
+      "momento": "erro-bodoque",
+      "comEfeitos": false,
+      "sha256": "395c028e2f05a36800a71ea8aea1e892edce8c0ab14a0479730e1299b36b1af2"
     },
     {
       "arquivo": "galope-com-efeitos.jpg",
@@ -1200,7 +1430,7 @@
       "leitura": "cor",
       "momento": "galope",
       "comEfeitos": true,
-      "sha256": "a8ade45e4697fe872fd247e0a250660170564aef892e095391843304ce7d3dd8"
+      "sha256": "935f0f43563d6c7dc6f22ce1b1afc6bea28d45bc6efc33842d70cb644fbdb1ff"
     },
     {
       "arquivo": "galope-sem-efeitos.jpg",
@@ -1226,7 +1456,7 @@
       "leitura": "cor",
       "momento": "galope",
       "comEfeitos": false,
-      "sha256": "15c4733f5474f394c21ef6a106028c362ac0a53c253a358a9c1de0142d785fc3"
+      "sha256": "5ce6aabe35706fb255bd76704b6a5e19debc64f79a2e1927c9bff0f205c35d16"
     },
     {
       "arquivo": "queda-com-efeitos.jpg",
@@ -1252,7 +1482,7 @@
       "leitura": "cor",
       "momento": "queda",
       "comEfeitos": true,
-      "sha256": "96ad566b581d3c9e24b3d3e8ab9f10561a4826e0408184193f9b7cd3c1b27b76"
+      "sha256": "403316a8fbf2e533d776b87096cd4f6d6358c48f1e58f316f0cb7fec48c1dbcc"
     },
     {
       "arquivo": "queda-sem-efeitos.jpg",
@@ -1278,7 +1508,7 @@
       "leitura": "cor",
       "momento": "queda",
       "comEfeitos": false,
-      "sha256": "d8a96bd3b20452c8809a2de311fc5682bf8340e7579478f29e560678d3df4ff5"
+      "sha256": "85f47f9422459084cca1583de9376c2c793f47b1c7415c398b213c61b779dea9"
     },
     {
       "arquivo": "caido-80-com-efeitos.jpg",
@@ -1304,7 +1534,7 @@
       "leitura": "cor",
       "momento": "caido-80",
       "comEfeitos": true,
-      "sha256": "5dd2f404deaee789b4f546c9430f074d9f6c67bfdabed0e05da8a2912ecae121"
+      "sha256": "a77290009a52a5efd406a0424fb6a8992ea1aa18a8df6af8029ecf2c4d14ec8d"
     },
     {
       "arquivo": "caido-80-sem-efeitos.jpg",
@@ -1330,7 +1560,7 @@
       "leitura": "cor",
       "momento": "caido-80",
       "comEfeitos": false,
-      "sha256": "0c2722b2f8cfe3ff1e746f8be202ad46a998eade65d4d309c52f58c3de6797c7"
+      "sha256": "d586960ceed896202004bbbdcf648b023c5800c325dd43f68ae0c136c9d7193b"
     },
     {
       "arquivo": "caido-44-com-efeitos.jpg",
@@ -1356,7 +1586,7 @@
       "leitura": "cor",
       "momento": "caido-44",
       "comEfeitos": true,
-      "sha256": "5fa1f332f066f5387535210847611a3a9d1a841d1891e88fe761adc35613d149"
+      "sha256": "50f357bc36b2c89a7506415cd8259ec1b3b141aec8277268442d5391489dd7cb"
     },
     {
       "arquivo": "caido-44-sem-efeitos.jpg",
@@ -1382,7 +1612,7 @@
       "leitura": "cor",
       "momento": "caido-44",
       "comEfeitos": false,
-      "sha256": "d7fc5ee05304abe59be4069b888bca0f2f52c2b272d9bbaee8f5a323dd51c10c"
+      "sha256": "7778be38b777f8ce8d5cb707d7f91410aa4385d7a663f55a0257471dd5946ece"
     }
   ],
   "falhas": []

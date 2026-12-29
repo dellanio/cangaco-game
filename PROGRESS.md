@@ -3952,3 +3952,11 @@ Verificado em 1366×768 e 1920×1080, por `telas.mjs --partes tropa` (ensaio em 
 - cada casa tem o tom de telha e a mancha dela, tirados do lugar da casa. A cor do bando não mudou.
 - **Erro pego pela medida:** a primeira conta do tom usava seno e dava um resultado em cada placa (o telhado da padaria saiu 174 na RTX e 156 na Radeon, de 255). Com soma exata, os três telhados medidos (armazém, padaria e moinho) diferem no máximo 1 entre as placas.
 - Vinte modelos de cenário saíram com os mesmos números e outro cabeçalho; ficaram como estavam no commit.
+## 2026-12-29 — Quinta rodada de fotos e medidas (código `5cab76e8`)
+
+**Verificado** (cada saída com código 0): golpes e filmes de perto; régua das doze cenas nos dois perfis; movimento; a mesa que abre, troca e fecha nos dois perfis e nas duas larguras (`docs/propostas/evidencias/mesa/`); a sequência jogada com o mouse; e a matriz de desempenho, cinco corridas de 60 s por cenário:
+- RTX, perfil alto: 60 FPS na vila viva, na vila de 120 e com 300 em combate (processador p95 8,1 ms, meta 12); 60 FPS com 600 em combate (meta de esforço: 45).
+- Radeon, perfil leve: 79,5 FPS na vila viva e 93,5 na vila de 120 (meta 45); 66,3 com 300 em combate (meta 30). A Radeon varia de uma corrida para outra (47,8 a 68,2 com 300 em combate); a pior também cumpre a meta. A causa da variação não foi procurada.
+- Orçamento: até 16 chamadas, 892.769 triângulos e 88,5 MiB de textura.
+
+**Em curso:** a quinta avaliação visual independente. As notas do autor foram escritas antes de pedir a do avaliador (alto 2,7, leve 2,7).
