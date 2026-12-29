@@ -3967,3 +3967,10 @@ Verificado em 1366×768 e 1920×1080, por `telas.mjs --partes tropa` (ensaio em 
 **Por que não vale:** o avaliador apontou uma placa meio escondida em `seca.jpg`. Aberta em tamanho real, é o botão do Jornal (`#jornal-icone`), que fica atrás do rótulo da estação nos dois perfis. Botão que a pessoa não acha é defeito, e a nota passou sem folga. Os outros pedidos dele viram itens da sexta rodada: K-TELA-JORNAL-A-VISTA, K-TELA-ACABAMENTO-DA-MESA, K-TELA-AMEACA-COLADA, K-ARTE-GOLPE-EM-TRES-TEMPOS e K-ARTE-LADO-NO-PANO.
 
 **Provas sem tela refeitas** no mesmo código, todas com código 0: B1 busca, B2 (regras, rede, IA e investida), B5 golpe na obra, B7 alvos, regras novas e campanha sem tela.
+## 2026-12-29 — K-TELA-JORNAL-A-VISTA (o botão do Jornal fora de trás do rótulo da estação)
+
+**Verificado** (`mesa-que-abre.mjs` com código 0 em 1920×1080 e 1366×768, perfil alto; fotos abertas):
+- antes do conserto, a conferência nova reprovou com "jornal-icone sob legenda" em 1920×1080. Agora nenhum botão à vista tem o centro coberto por peça pintada: na vila, com casa aberta, com tropa na mão, com notícia por ler e no fim da partida;
+- o centro e os quatro cantos do botão respondem a ele, e o clique de 150 ms com o jogo andando abre a folha;
+- **segundo defeito, visto só na foto:** o botão era uma moldura vazia. A moldura de nove cortes pinta por cima do fundo do botão, e o desenho da folha ficava embaixo. O jornal agora é desenhado por cima dela.
+- **Falta:** a foto no perfil leve sai na próxima rodada completa.

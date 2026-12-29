@@ -45,6 +45,22 @@ const emendaNaFoto = async (aba, seletor) => {
     return Math.round(pior * 10) / 10;
   }, { png: foto, x0: Math.round(corte) });
 };
+/** Todo botao a vista que outra peca cobre no centro: quem joga ve um pedaco dele e nao o alcanca. */
+const cobertos = (aba) => aba.evaluate(() => [...document.querySelectorAll('#gibao button')].flatMap((b) => {
+  if (!b.checkVisibility({ visibilityProperty: true, opacityProperty: true }) || window.getComputedStyle(b).pointerEvents === 'none') return [];
+  const r = b.getBoundingClientRect(); const [x, y] = [r.left + r.width / 2, r.top + r.height / 2];
+  if (r.width < 4 || x < 0 || y < 0 || x > window.innerWidth || y > window.innerHeight) return [];
+  // o que rolou para fora da lista dele nao esta a vista
+  for (let p = b.parentElement; p !== null && p !== document.body; p = p.parentElement) { if (window.getComputedStyle(p).overflowY === 'visible') continue; const q = p.getBoundingClientRect(); if (y < q.top || y > q.bottom || x < q.left || x > q.right) return []; }
+  // a legenda e a placa deixam o clique passar, mas tapam do mesmo jeito: aqui toda peca conta
+  const pinta = (c) => c.borderImageSource !== 'none' || c.backgroundImage !== 'none' || !/^rgba\(.*, 0\)$|^transparent$/.test(c.backgroundColor);
+  const de = [...document.querySelectorAll('#gibao *')].filter((e) => { const c = window.getComputedStyle(e); return c.pointerEvents === 'none' && pinta(c) && e.checkVisibility({ visibilityProperty: true, opacityProperty: true }); })
+    .map((e) => [e, e.style.pointerEvents, e.style.getPropertyPriority('pointer-events')]);
+  for (const [e] of de) e.style.setProperty('pointer-events', 'auto', 'important');
+  const alvo = document.elementFromPoint(x, y);
+  for (const [e, valor, forca] of de) { e.style.removeProperty('pointer-events'); if (valor !== '') e.style.setProperty('pointer-events', valor, forca); }
+  return alvo !== null && (b.contains(alvo) || alvo.contains(b)) ? [] : [`${b.id || b.dataset.acao || b.className || b.textContent} sob ${alvo?.id || alvo?.className || alvo?.tagName}`];
+}));
 const segurar = async (aba, seletor) => {
   const b = await aba.locator(seletor).boundingBox();
   await aba.mouse.move(b.x + b.width / 2, b.y + b.height / 2); await aba.mouse.down(); await aba.waitForTimeout(150);
@@ -80,6 +96,8 @@ for (const [largura, altura] of [[1366, 768], [1920, 1080]].filter(([w]) => opca
     }));
     afirmar(folga.length > 0 && folga.every((f) => f.folga >= 5), `${largura}: o nome da ferramenta tem folga na beira ${JSON.stringify(folga)}`);
     linhas.folga = folga;
+    const semTampa = async (nome, qual = aba) => { const maus = await cobertos(qual); afirmar(maus.length === 0, `${largura} ${nome}: nenhum botao a vista coberto ${maus.slice(0, 4).join(' | ')}`); };
+    await semTampa('construir');
     // ---- abrir, trocar e recolher
     for (const [nome, seletor, quer] of [
       ['trocar', '#menu-build .subaba[data-grupo="guerra"]', (r) => r[1] === 'guerra'], ['recolher', '#recolher-mesa', (r) => r[0] === true],
@@ -97,6 +115,22 @@ for (const [largura, altura] of [[1366, 768], [1920, 1080]].filter(([w]) => opca
     afirmar(paradas === 0 && await aba.locator('#menu-build').isHidden(), `${largura}: com movimento reduzido a mesa fecha sem se mexer (${paradas})`);
     await aba.emulateMedia({ reducedMotion: 'no-preference' });
     await aba.click('#recolher-mesa');
+    // ---- com tropa na mao
+    const cabra = await aba.evaluate(() => {
+      const { palco, estado } = window.__sertao; const s = estado(); const u = s.unidades.ordem.map((id) => s.unidades.porId[id]).find((q) => q.lado === 0 && ['militia', 'axe_fighter', 'bowman', 'sword_fighter'].includes(q.tipo));
+      if (u === undefined) return null;
+      palco.centrarEm({ gx: u.gx, gy: u.gy });
+      return new Promise((r) => { window.requestAnimationFrame(() => { const t = palco.telaDaCelula({ gx: u.gx, gy: u.gy }); r({ x: t.x, y: t.y }); }); });
+    });
+    afirmar(cabra !== null, `${largura}: a vila tem tropa para por na mao`);
+    if (cabra !== null) {
+      await aba.mouse.click(cabra.x, cabra.y - 8);
+      await aba.waitForSelector('#painel-grupo:visible', { timeout: 4000 }).catch(() => {});
+      await aba.waitForTimeout(260);
+      afirmar(await aba.locator('#painel-grupo').isVisible(), `${largura}: a tropa escolhida abre a mesa dela`);
+      await semTampa('tropa');
+      await aba.keyboard.press('Escape');
+    }
     // ---- a casa aberta, com quem trabalha e com o lugar vago
     await aba.evaluate((s) => { window.__sertao.substituir(s); }, vila);
     for (const [nome, vago] of [['moinho', false], ['moinho-vago', true]]) {
@@ -124,9 +158,24 @@ for (const [largura, altura] of [[1366, 768], [1920, 1080]].filter(([w]) => opca
         t.sort((a, b) => a - b); return Math.round(t[Math.floor(t.length * 0.95)] - t[Math.floor(t.length * 0.05)]);
       }, miolo);
       afirmar(visto.acimaDoNome && visto.contraste >= 40 && visto.imagem === true && visto.vago === vago && visto.cinza === vago, `${largura} ${nome}: o painel mostra o retrato do oficio ${JSON.stringify(visto)}`);
-      await semEmenda(nome);
+      await semEmenda(nome); await semTampa(nome);
       await fotoInteira(aba, { path: path.join(onde, `${nome}.jpg`), type: 'jpeg', quality: 88 });
     }
+    // ---- o jornal: a noticia da estacao chega, e o botao se acha e se aperta com o jogo andando
+    await aba.evaluate(async () => { const { laco } = window.__sertao; for (let i = 0; i < 3800; i += 100) { laco.avancar(100); await new Promise((r) => { window.requestAnimationFrame(r); }); } });
+    await aba.waitForSelector('#jornal-icone:visible', { timeout: 5000 });
+    linhas.jornal = await aba.evaluate(() => {
+      const b = document.getElementById('jornal-icone'); const r = b.getBoundingClientRect(); const f = 4;
+      return [[r.left + r.width / 2, r.top + r.height / 2], [r.left + f, r.top + f], [r.right - f, r.top + f], [r.left + f, r.bottom - f], [r.right - f, r.bottom - f]].map(([x, y]) => b.contains(document.elementFromPoint(x, y)));
+    });
+    afirmar(linhas.jornal.every(Boolean), `${largura}: o centro e os quatro cantos do botao do jornal respondem a ele ${JSON.stringify(linhas.jornal)}`);
+    await semTampa('jornal');
+    await fotoInteira(aba, { path: path.join(onde, 'jornal.jpg'), type: 'jpeg', quality: 88 });
+    await aba.keyboard.press('p');
+    await segurar(aba, '#jornal-icone'); await aba.mouse.up();
+    const abriu = await aba.locator('#jornal .papel').isVisible();
+    await aba.keyboard.press('Escape'); await aba.keyboard.press('p');
+    afirmar(abriu, `${largura}: o clique de 150 ms com o jogo andando abre a folha do jornal`);
     await aba.close();
     // ---- a fase de cerco: a mesa comeca recolhida
     const cerco = await jogo.abrir('?campanha=fase-10-cabedelo&pausado');
@@ -139,7 +188,7 @@ for (const [largura, altura] of [[1366, 768], [1920, 1080]].filter(([w]) => opca
     // ---- o fim da partida
     await cerco.evaluate(() => { const j = window.__sertao; const s = j.estado(); j.substituir({ ...s, partida: { fim: 'derrota', tick: s.tick } }); });
     await cerco.waitForSelector('#fim-de-partida:visible', { timeout: 5000 });
-    await semEmenda('fim', cerco);
+    await semEmenda('fim', cerco); await semTampa('fim', cerco);
     linhas.emenda = {};
     for (const q of ['#fim-de-partida', '#fim-de-partida .botoes-do-fim button:not([hidden])']) {
       const v = await emendaNaFoto(cerco, `${q} >> nth=0`); linhas.emenda[q] = v;

@@ -261,7 +261,10 @@
 #gibao #dica button.titulo { width: auto; min-height: 0; margin: 0; padding: 0; border: 0; background: none; } #gibao #dica.recolhida { width: auto; padding: 0; border-image-width: 9px 13px; } #gibao #dica.recolhida button.titulo { padding: 9px 18px; }
 #gibao #partida-guiada { left: 50%; top: 84px; transform: translateX(round(-50%, 1px)); width: min(600px, 44vw); } #gibao #partida-guiada .titulo { font: 700 19px/1.2 var(--fonte-display); } #gibao #partida-guiada .contagem { font-size: 12px; } #gibao #reabrir-passos { position: fixed; left: 50%; top: 84px; transform: translateX(round(-50%, 1px)); margin: 0; }
 #gibao :is(#aviso-de-ordem, #aviso-de-espera, #objetivo-da-fase) { position: fixed; left: 50%; top: 84px; transform: translateX(round(-50%, 1px)); margin: 0; padding: 14px 26px; background: none; box-shadow: none; border: 0 solid; border-image: var(--folha); color: var(--tinta); font: 700 17px/1.2 var(--fonte-display); z-index: 12; }
-#gibao button#jornal-icone { position: fixed; left: 246px; bottom: 322px; margin: 0; width: 44px; height: 36px; min-height: 0; padding: 0; border-image: none; }
+/* por cima da legenda da estacao, e nunca atras dela */
+#gibao button#jornal-icone { position: fixed; left: 242px; bottom: 374px; margin: 0; width: 58px; height: 50px; min-height: 0; padding: 0; }
+/* a moldura pinta por cima do fundo do botao: a folha dobrada, com o titulo e as colunas, vai numa peca acima dela */
+#gibao button#jornal-icone::before { content: ''; position: absolute; left: 50%; top: 50%; width: 30px; height: 24px; margin: -12px 0 0 -15px; background: linear-gradient(#2b2116, #2b2116) 3px 3px / 24px 4px no-repeat, linear-gradient(#8e2a1c, #8e2a1c) 3px 10px / 10px 11px no-repeat, repeating-linear-gradient(#5b4a35 0 1px, transparent 1px 3px) 16px 10px / 11px 11px no-repeat, #fbf1d8; box-shadow: 0 0 0 1px #2b2116, 2px 2px 0 #2b211680; rotate: -5deg; }
 #gibao #jornal .fechar { min-height: 0; padding: 0; border-image: none; font: 700 20px/28px var(--fonte-corpo); color: #2b2116; }
 #gibao [data-placa-do-lugar] b { padding: 9px 18px; background: none; box-shadow: none; border: 0 solid; border-image: var(--couro); border-image-width: 13px; color: var(--creme); font: 700 16px/1.2 var(--fonte-display); }
 #gibao[data-desfecho] :is(#logo, #minimapa, #abas, #corpo-aba, #tempo, #faixa-alertas) { display: none; }
@@ -303,7 +306,7 @@
   #gibao #tempo { left: 8px; bottom: 222px; padding: 7px 8px; } #gibao #tempo button { width: 34px; height: 32px; min-height: 32px; font-size: 13px; border-image-width: 9px; }
   #gibao #relogio-do-sol { left: 160px; bottom: 162px; } #gibao #relogio-do-sol .mostrador { width: 72px; height: 72px; background-size: contain, 50px; } #gibao #relogio-do-sol .ponteiro { inset: 11px; } #gibao #relogio-do-sol .legenda { left: 4px; bottom: 76px; font-size: 12px; padding: 6px 11px; }
   #gibao #barra .dica-ajuda { bottom: 302px; font-size: 12px; }
-  #gibao button#jornal-icone { left: 180px; bottom: 268px; }
+  #gibao button#jornal-icone { left: 172px; bottom: 270px; }
   #gibao #abas { right: 6px; bottom: 6px; width: 94px; padding: 9px; gap: 3px; } #gibao #abas button { width: 76px; height: 64px; padding: 8px 1px 11px; font-size: 11px; letter-spacing: -0.05em; border-image-width: 11px; } #gibao #abas button::before { width: 28px; height: 28px; }
   #gibao #corpo-aba { bottom: 6px; padding: 14px 17px; border-image-width: 32px; min-width: 380px; }
   #gibao #menu-build { gap: 0 10px; } #gibao #menu-build .subaba { min-width: 140px; height: 42px; padding: 3px 26px 5px; font-size: 13px; border-image-width: 14px 30px 12px 30px; margin-right: -11px; } #gibao #menu-build .subaba::before { width: 20px; height: 20px; }
