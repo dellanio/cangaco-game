@@ -245,6 +245,9 @@
 #gibao [data-placa-do-lugar] b { padding: 9px 18px; background: none; box-shadow: none; border: 0 solid; border-image: var(--couro); border-image-width: 13px; color: var(--creme); font: 700 16px/1.2 var(--fonte-display); }
 #gibao[data-desfecho] :is(#logo, #minimapa, #abas, #corpo-aba, #tempo, #faixa-alertas) { display: none; }
 #gibao #barra .dica-ajuda { position: fixed; z-index: 7; left: auto; top: auto; right: 12px; bottom: 398px; width: auto; height: auto; margin: 0; padding: 8px 15px 9px; background: none; border: 0 solid; border-image: var(--couro); border-image-width: 12px; box-shadow: none; color: var(--creme); font: 700 13px/1 var(--fonte-corpo); pointer-events: none; }
+#gibao[data-desfecho] #barra { display: none; }
+/* acabou: a dica nao fala por cima do resultado */
+#gibao:has(#fim-de-partida:not([hidden])) #dica { display: none; }
 #gibao #sem-webgl { cursor: auto; }
 /* o que acabou de vez cala o resto */
 #gibao #carregamento .trilho { height: 26px; border: 0 solid; border-image: url('/sertao-novo/gibao/barra-couro.webp') 20 44 20 44 fill / 9px 20px; background: none; padding: 8px 14px; box-sizing: border-box; } #gibao #carregamento .barra { background: none; border: 0 solid; border-image: url('/sertao-novo/gibao/cheio-ambar.webp') 12 fill / 4px; }

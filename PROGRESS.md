@@ -3859,3 +3859,18 @@ Verificado:
 Aberto: do aceite K-TELA-PAPEL-ARRUMADO, a HUD nova já resolve o "+N" (a tropa aparece por tipo, com a conta). A caixa de dica sobre o fim de partida, o canto preto e o contraste da estação ainda não foram conferidos nela.
 
 - O `verify:rapido` da junção reprovou um teste (K-ARTE-MODELOS): `gibao/cortes.json` saía do Git com CRLF no Windows, e o hash do manifesto não batia. O `.gitattributes` passa a fixar LF nele, como já fazia com os outros textos com hash. No repositório o arquivo sempre esteve certo.
+
+## 2026-12-29 — a HUD de gibão, o kit em 3D e a capa (K-TELA-HUD-GIBAO, K-ARTE-KIT-DO-GIBAO, K-ARTE-CAPA-EM-3D)
+**Pedido do operador:** proposta B (gibão de couro), com quatro imagens de referência em `assets/base/hud-gibao/operador/`. Isto revoga a regra de deixar a HUD para o computador dele.
+
+**Feito**
+- **Kit:** 40 peças modeladas por `tools/sertao/blender/gerar_hud.py` (Blender 5.2, Cycles, luz só de cima), em `public/sertao-novo/gibao/`, com os cortes de 9 partes em `cortes.json`. Nenhum pedaço das imagens do operador, nenhum crédito. Refazer: `blender -b -P tools/sertao/blender/gerar_hud.py -- public/sertao-novo/gibao`; depois `node tools/sertao/manifesto.mjs`.
+- **HUD:** `src/three/sertao/interface/gibao.css` e `hud-gibao.ts`. O mapa ocupa a janela; ilhas com placa, objetivo, recursos, avisos, minimapa redondo com estação e tempo, mesa que se recolhe e quatro abas. Botões de pausa e velocidade, preço no cartão, tropa por tipo. Menu, falas, fim, sala, gavetas, som e ajuda usam as mesmas peças. `src/ui/` não mudou, então `/` e `/three.html` seguem iguais.
+- **Câmera:** passa da borda do mapa o tanto que a HUD cobre (`dentroDoMapa`, parâmetro `coberto`).
+- **Capa:** cena com os modelos do jogo por `gerar_capa.py` e `tools/sertao/capa.py` (2560 × 1440, 418 KB).
+- **Fontes:** PT Sans e PT Serif, OFL, com a licença junto.
+
+**Verificado nesta sessão:** `verify:rapido` verde (1.132 testes); ensaio de `telas.mjs`, sem valor de prova, sem nenhuma falha nas partes que rodaram: em 1366 o menu, as quatro abas, as gavetas e cinco painéis de casa; em 1920 a primeira fase, a tropa, o aprender e a sala. Nas duas janelas: os quatro cantos do minimapa, os botões do tempo e a mesa; contraste medido na HUD aberta, pior texto 5,1:1. Fotos em `docs/propostas/evidencias/hud-gibao/`. O robô da campanha jogou a derrota da fase 1 com 0 gestos perdidos.
+**Verificado depois:** em 1366, os vinte e quatro painéis de casa da vila, sem falha (`telas.mjs --partes partida`).
+**Não verificado:** as fases 2 a 10 com a HUD nova. As onze provas da nuvem estão antigas; a junção com o trabalho local do operador entrou em `bc1b4dee`, e elas são refeitas de uma vez quando ele disser que o lado de lá parou.
+**Decisões:** a referência trazia itens que o jogo não tem (botão Sair, outros preços, texto no medalhão); não foram copiados. O kit tem peças ainda sem uso na tela (`barra-sol`, `selo`, `chave`, `divisor`, `cantoneira`).
