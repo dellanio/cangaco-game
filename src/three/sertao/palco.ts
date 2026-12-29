@@ -25,8 +25,8 @@ import type { LugarNoMapa } from './interface/etiqueta';
 import type { DesviosDaMarcha } from './sinais/luta';
 import type { RecusaNoChao } from './sinais/previa';
 import { criarProvisorio } from './provisorio';
-import { aproximar, chaoSob, dentroDoMapa, INCLINACAO_INICIAL, noPlano, projetar, PX_POR_CELULA, retanguloVisto } from './visao/camera';
-import type { PontoDaTela, Vista } from './visao/camera';
+import { aproximar, chaoSob, dentroDoMapa, INCLINACAO_INICIAL, NADA_COBERTO, noPlano, projetar, PX_POR_CELULA, retanguloVisto } from './visao/camera';
+import type { Coberto, PontoDaTela, Vista } from './visao/camera';
 
 /** O mapa em pixels da entrada (`src/input/`), que conta em `tile_px` por celula. */
 const PX = gameData.terreno.tilePx;
@@ -63,6 +63,8 @@ export interface Palco {
   unidadesNaCaixa(a: PontoNoMundo, b: PontoNoMundo): string[];
   vistaDaCamera(): { readonly x: number; readonly y: number; readonly width: number; readonly height: number };
   centrarEm(tile: { readonly gx: number; readonly gy: number }): void;
+  /** Quanto da janela a interface cobre em cada beira: a camera ganha essa folga alem da borda do mapa. */
+  cobrir(beiras: Coberto): void;
   /** Leva a camera ao lugar e finca nele a placa com o nome, por uns segundos. */
   mostrarLugar(lugar: LugarNoMapa): void;
   definirZoom(pxPorCelula: number): void;
@@ -137,6 +139,7 @@ export function montarPalco(o: OpcoesDoPalco): Palco {
   const medidas: MedidasDoQuadro = { quadros: 0, chamadas: 0, triangulos: 0, cpuMs: [] };
 
   let vista: Vista = { x: o.centro.gx + 0.5, z: o.centro.gy + 0.5, pxPorCelula: PX_POR_CELULA.inicial, inclinacao: INCLINACAO_INICIAL, largura: 1, altura: 1 };
+  let coberto: Coberto = NADA_COBERTO;
   let estado: GameState | null = null;
   let ponteiro: { clientX: number; clientY: number } | null = null;
   let arrastoDaCamera: { x: number; y: number } | null = null;
@@ -154,7 +157,7 @@ export function montarPalco(o: OpcoesDoPalco): Palco {
   let perfil: Perfil = 'alto';
 
   function posicionarCamera(nova: Vista): void {
-    vista = dentroDoMapa(nova, mapa);
+    vista = dentroDoMapa(nova, mapa, coberto);
     const { x, z, pxPorCelula: px, largura, altura, inclinacao } = vista;
     camera.left = -largura / 2 / px; camera.right = largura / 2 / px;
     camera.top = altura / 2 / px; camera.bottom = -altura / 2 / px;
@@ -390,6 +393,7 @@ export function montarPalco(o: OpcoesDoPalco): Palco {
       const r = retanguloVisto(vista);
       return { x: r.x0 * PX, y: r.z0 * PX, width: (r.x1 - r.x0) * PX, height: (r.z1 - r.z0) * PX };
     },
+    cobrir(beiras) { coberto = beiras; posicionarCamera(vista); },
     centrarEm(tile) { posicionarCamera({ ...vista, x: tile.gx + 0.5, z: tile.gy + 0.5 }); reverPonteiro(); },
     mostrarLugar(lugar) { palco.centrarEm(lugar); placaDoLugar.fincar(lugar, performance.now()); },
     definirZoom(px) { posicionarCamera({ ...vista, pxPorCelula: Math.min(PX_POR_CELULA.max, Math.max(PX_POR_CELULA.min, px)) }); },

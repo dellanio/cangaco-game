@@ -756,6 +756,16 @@
     "dividirNao": "Escolha um bando inteiro, de dois homens ou mais", "juntarNao": "Escolha homens de dois bandos do mesmo tipo de luta",
     "investida": "Investida", "converter": "Converter", "mirandoConversao": "Clique no inimigo para converter (Esc cancela)"
   },
+  "hudGibao": {
+    "_doc": "K-TELA-HUD-GIBAO. Os textos que so a HUD de `sertao.html` tem (src/three/sertao/interface/hud-gibao.ts). `velocidade` leva {n}.",
+    "lema": "Ferro e Mandacaru",
+    "tempo": "Tempo do jogo",
+    "pausar": "Pausar (P)",
+    "retomar": "Continuar (P)",
+    "velocidade": "Velocidade {n}×",
+    "recolher": "Recolher a mesa",
+    "abrir": "Abrir a mesa"
+  },
   "barra": {
     "_doc": "UI-barra-a (docs/propostas/barra-lateral-unica.md). A barra lateral unica, a esquerda. As chaves de `abas` SAO os ids de ABAS (src/ui/barra.ts), na ida e na volta (tests/UI-barra-a.test.ts). `trancada` e o `title` da aba com cadeado; `logo` e `minimapa` sao o texto do placeholder ate a arte entrar (CLAUDE.md §9).",
     "abas": {

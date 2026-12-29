@@ -219,7 +219,7 @@ for (const [largura, altura] of JANELAS) {
         if (e === null || e.tagName === 'CANVAS' || e.closest('#jogo') !== null) continue;
         let dono = e; while (dono.parentElement !== null && dono.parentElement !== document.body) dono = dono.parentElement;
         const c = window.getComputedStyle(e);
-        const seVe = dono.checkVisibility({ opacityProperty: true, visibilityProperty: true }) && (e.textContent.trim() !== '' || c.backgroundImage !== 'none' || c.backgroundColor !== 'rgba(0, 0, 0, 0)' || c.borderTopWidth !== '0px' || e.tagName === 'IMG');
+        const seVe = dono.checkVisibility({ opacityProperty: true, visibilityProperty: true }) && (e.textContent.trim() !== '' || c.backgroundImage !== 'none' || c.backgroundColor !== 'rgba(0, 0, 0, 0)' || c.borderTopWidth !== '0px' || c.borderImageSource !== 'none' || window.getComputedStyle(e, '::before').backgroundImage !== 'none' || e.tagName === 'IMG');
         if (!seVe) maus.add(`${dono.id || dono.tagName} > ${e.tagName}.${e.className}`);
       }
       return [...maus];
@@ -247,6 +247,27 @@ for (const [largura, altura] of JANELAS) {
     const devolta = await ir(casa);
     const perto = (a, b, folga) => Math.abs(a.gx - b.gx) <= folga && Math.abs(a.gy - b.gy) <= folga;
     afirmar(perto(longe, { gx: 90, gy: 90 }, 3) && perto(devolta, casa, 3), `${largura}: minimapa de ${JSON.stringify(casa)} a ${JSON.stringify(longe)} e de volta a ${JSON.stringify(devolta)}`);
+    // K-TELA-HUD-GIBAO: os quatro cantos do mapa valem, mesmo debaixo do aro redondo
+    for (const [gx, gy] of [[2, 2], [125, 2], [2, 125], [125, 125]]) {
+      const c = await ir({ gx, gy });
+      afirmar(Math.abs(c.gx - gx) < 45 && Math.abs(c.gy - gy) < 45, `${largura}: o canto ${gx},${gy} do minimapa leva a camera a ${JSON.stringify(c)}`);
+    }
+    await ir(casa);
+
+    // ------------------------------------------------------------ o tempo e a mesa da HUD
+    const tempo = () => aba.evaluate(() => ({ pausado: window.__sertao.laco.pausado, velocidade: window.__sertao.laco.velocidade, vivos: [...document.querySelectorAll('#tempo [aria-pressed="true"]')].map((b) => b.dataset.tempo) }));
+    for (const [botao, quer] of [['3', { pausado: true, velocidade: 3, vivos: ['pausa', '3'] }], ['pausa', { pausado: false, velocidade: 3, vivos: ['3'] }], ['1', { pausado: false, velocidade: 1, vivos: ['1'] }], ['pausa', { pausado: true, velocidade: 1, vivos: ['pausa', '1'] }]]) {
+      await aba.click(`#tempo [data-tempo="${botao}"]`); await aba.waitForTimeout(300);
+      const deu = await tempo();
+      afirmar(JSON.stringify(deu) === JSON.stringify(quer), `${largura}: o botao ${botao} do tempo deixa ${JSON.stringify(deu)}`);
+    }
+    const mesa = () => aba.locator('#menu-build').isVisible();
+    await aba.click('#recolher-mesa');
+    const some = !await mesa();
+    await aba.click('#abas [data-aba="construir"]');
+    const volta = await mesa();
+    await aba.click('#recolher-mesa'); await aba.click('#recolher-mesa');
+    afirmar(some && volta && await mesa(), `${largura}: a mesa se recolhe, e volta pela aba e pelo botao`);
     await aba.close();
 
     }

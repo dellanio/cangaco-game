@@ -1,6 +1,7 @@
 // K-TELA-SERTAO-PAGINA — a porta de entrada do sertao novo: menu, URL ou sala, e so entao a partida (`partida.ts`, carregada
 // depois da escolha). As regras de escolha, de sala e de save sao as mesmas das outras paginas.
 import './interface/pele.css';
+import './interface/gibao.css';
 import { iniciarSeHouverWebgl } from '../../render/webgl';
 import { abreNoMenu, escolhaDaUrl, estadoDaEscolha, estadoNovo, opcoesDeNivelNaTela, opcoesDePazNaTela } from '../../escolha-da-partida';
 import type { EscolhaDaPartida } from '../../escolha-da-partida';
