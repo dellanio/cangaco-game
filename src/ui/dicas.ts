@@ -124,6 +124,7 @@ export interface CaixaDeDica {
 export function montarCaixaDeDica(
   dados: GameData, preferencias: DicasVivas, centrarEm: (tile: TileDeGrid) => void, lado: number = LADO_DO_JOGADOR,
   tropaNaMao: (() => boolean) | null = null,
+  faixa: { apontar: (tile: TileDeGrid | null) => void } | null = null,
 ): CaixaDeDica {
   const tema = temaSertao.dicas;
   const caixa = document.createElement('aside');
@@ -152,9 +153,22 @@ export function montarCaixaDeDica(
 
   let aberta: DicaNaTela | null = null;
   let aMao = false;
+  let haviaTropa = false;
   function arrumar(): void {
     if (tropaNaMao === null) return;
     const tropa = tropaNaMao();
+    if (faixa !== null) {
+      if (aberta === null) return;
+      if (tropa !== haviaTropa) aMao = !tropa;
+      haviaTropa = tropa;
+      const resumo = !tropa && !aMao;
+      caixa.classList.toggle('resumida', resumo);
+      caixa.classList.toggle('recolhida', tropa && !aMao);
+      const rotulo = resumo ? tema.resumos[aberta.id] : tema.titulo;
+      if (titulo.textContent !== rotulo) titulo.textContent = rotulo;
+      titulo.setAttribute('aria-expanded', String(aMao));
+      return;
+    }
     if (!tropa) aMao = false;
     const recolhida = dicaRecolhida(tropa, aMao);
     if (caixa.classList.contains('recolhida') !== recolhida) caixa.classList.toggle('recolhida', recolhida);
@@ -162,9 +176,10 @@ export function montarCaixaDeDica(
     (titulo as HTMLButtonElement).disabled = !recolhida;
     titulo.setAttribute('aria-expanded', String(!recolhida));
   }
-  titulo.addEventListener('click', () => { aMao = true; arrumar(); });
+  titulo.addEventListener('click', () => { aMao = faixa === null || !aMao; arrumar(); });
   function fechar(): void {
     aberta = null;
+    faixa?.apontar(null);
     caixa.hidden = true;
     delete caixa.dataset.dica;
   }
@@ -184,12 +199,19 @@ export function montarCaixaDeDica(
         if (aberta !== null) fechar();
         return;
       }
-      if (tropaNaMao !== null && aberta !== null && dicaResolvida(aberta.id, estado, dados, lado)) fechar();
+      // Ao resolver uma casa, a mesma dica pode passar para a próxima.
+      if (faixa !== null && (aberta?.id === 'sem-trabalhador' || aberta?.id === 'sem-estrada')) {
+        aberta = gatilhoDaDica(aberta.id, estado, dados, lado);
+        if (aberta === null) fechar();
+        else faixa.apontar(aberta.tile);
+      } else if (tropaNaMao !== null && aberta !== null && dicaResolvida(aberta.id, estado, dados, lado)) fechar();
       if (aberta !== null) { arrumar(); return; }
       const dica = dicaAMostrar(estado, preferencias.atual.vistas, true, dados, lado);
       if (dica === null) return;
       preferencias.marcar(dica.id);
       aberta = dica;
+      haviaTropa = tropaNaMao?.() ?? false;
+      if (dica.id === 'sem-trabalhador' || dica.id === 'sem-estrada') faixa?.apontar(dica.tile);
       caixa.dataset.dica = dica.id;
       texto.textContent = textoDaDica(dica);
       ver.hidden = dica.tile === null;

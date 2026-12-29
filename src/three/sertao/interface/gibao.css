@@ -429,3 +429,23 @@
   #gibao #menu-build .ferramentas .icone .nome { letter-spacing: -0.03em; }
   #gibao #alertas .mais { bottom: 7px; }
 }
+
+/* A primeira leitura é uma faixa. Na luta fica só a etiqueta de combate. */
+#gibao #dica.resumida:not(.recolhida) { width: auto; max-width: 330px; padding: 0; border-image-width: 13px 20px; }
+#gibao #dica.resumida :is(.texto, .botoes) { display: none; }
+#gibao #dica.resumida button.titulo { padding: 12px 18px; font: 700 15px/1.2 var(--fonte-corpo); color: var(--tinta); }
+#gibao #dica:not(.recolhida) button.titulo::after {
+  content: ''; display: inline-block; width: 7px; height: 7px; margin: 0 1px 3px 12px;
+  border: solid var(--terra-queimada); border-width: 0 2px 2px 0; transform: rotate(225deg);
+}
+#gibao #dica.resumida button.titulo::after { transform: rotate(45deg); }
+#gibao #marca-da-dica {
+  position: fixed; top: -37px; left: -13px; pointer-events: none;
+  width: 26px; height: 26px; border: 2px solid #ffe1a0; border-radius: 50%;
+  box-sizing: border-box; background: #842e11; box-shadow: 0 0 0 2px #45210f, 0 3px 4px #2a160ba6;
+}
+#gibao #marca-da-dica::before { content: '?'; display: block; text-align: center; font: 700 17px/22px var(--fonte-display); color: #fff3ce; }
+#gibao #marca-da-dica::after {
+  content: ''; position: absolute; left: 4px; top: 22px; border: solid transparent;
+  border-width: 11px 7px 0; border-top-color: #ffe1a0; filter: drop-shadow(0 2px 1px #381909);
+}

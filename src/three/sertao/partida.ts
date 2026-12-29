@@ -343,7 +343,15 @@ export function iniciarPartida(o: OpcoesDaPartida): void {
     terreno: terrenoDeRender, tilePx: configDoMapa.tilePx, caixaDoPredio: caixaDeTipoNoMapa,
     vista: () => palco.vistaDaCamera(), centrarEm: (tile) => { palco.centrarEm(tile); }, nevoa: configDoMapa.nevoa, lado: ladoLocal,
   });
-  const caixaDeDica = montarCaixaDeDica(gameData, o.dicas ?? criarDicasVivas(gavetaDoNavegador()), (tile) => { palco.centrarEm(tile); }, ladoLocal, () => soldadosDoJogador(selecaoMilitar.ids).length > 0);
+  const marcaDaDica = document.createElement('span');
+  marcaDaDica.id = 'marca-da-dica';
+  marcaDaDica.setAttribute('aria-hidden', 'true');
+  marcaDaDica.hidden = true;
+  let casaDaDica: { readonly gx: number; readonly gy: number } | null = null;
+  const caixaDeDica = montarCaixaDeDica(gameData, o.dicas ?? criarDicasVivas(gavetaDoNavegador()), (tile) => { palco.centrarEm(tile); }, ladoLocal, () => soldadosDoJogador(selecaoMilitar.ids).length > 0, {
+    apontar(tile) { casaDaDica = tile; if (marcaDaDica.hidden !== (tile === null)) marcaDaDica.hidden = tile === null; },
+  });
+  document.getElementById('dica')?.append(marcaDaDica);
   selecaoMilitar.aoMudar(() => { caixaDeDica.arrumar(); });
 
   function atualizar(s: GameState): void {
@@ -429,6 +437,11 @@ export function iniciarPartida(o: OpcoesDaPartida): void {
     player?.atualizar();
     avisoDoTempo.atualizar(laco.pausado, laco.velocidade);
     hudGibao.tempo();
+    if (casaDaDica !== null) {
+      const { x, y } = palco.telaDaCelula(casaDaDica);
+      const posicao = 'translate(' + String(Math.round(x)) + 'px, ' + String(Math.round(y)) + 'px)';
+      if (marcaDaDica.style.transform !== posicao) marcaDaDica.style.transform = posicao;
+    }
     falas.tique(agoraMs, laco.pausado);
     requestAnimationFrame(quadro);
   }

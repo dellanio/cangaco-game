@@ -955,6 +955,14 @@
     "ver": "Ver onde",
     "entendi": "Entendi",
     "opcao": "Mostrar dicas",
+    "resumos": {
+      "ordem-recusada": "Sua ordem foi recusada.",
+      "fim-da-paz": "A paz acabou.",
+      "inimigo-a-vista": "Há inimigos à vista.",
+      "fome": "Tem gente com fome.",
+      "sem-estrada": "Ligue a casa ao Armazém.",
+      "sem-trabalhador": "Peça um trabalhador para a casa."
+    },
     "textos": {
       "ordem-recusada": "A ordem não foi: {motivo}. O aviso no alto da tela sempre diz por quê.",
       "fim-da-paz": "A paz acabou. Daqui em diante o outro bando pode atacar a sua vila, e você pode atacar a dele.",
