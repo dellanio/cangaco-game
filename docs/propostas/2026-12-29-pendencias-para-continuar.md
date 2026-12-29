@@ -31,7 +31,7 @@ O pedido que rege a obra é `docs/propostas/prompt-goal-reconstrucao-pianco.md` 
 | Nunca rodou | 1 |
 | **Total** | **65** |
 
-Por isso o placar mostra 0 de 10 fases e 12 de 53 aceites. Não quer dizer que o jogo não foi feito: quer dizer que a prova não é da versão atual. Falta também o registro do fechamento.
+Por isso o placar mostra 0 de 10 fases e 10 de 53 aceites. Não quer dizer que o jogo não foi feito: quer dizer que a prova não é da versão atual. Falta também o registro do fechamento.
 
 **Valem hoje:** `b0-base-registrada`, `b0-verificador`, `b1-antes-e-depois`, `b2-fechamento-rodado`, `b5-pele-no-build`, `b6-fechamento-rodado`, `b7-alvos-sem-tela`, `b7-regras-novas`, `b7-campanha-sem-tela`, `b7-roteiro-na-tela`,
 `b7-paisagens-no-build`, `b8-som-da-partida`, `b8-manifesto`, `b8-hud`, `b8-desempenho-3x`.
@@ -68,7 +68,7 @@ Dez cenas nos perfis alto e leve. A meta é média 2,3 com toda nota de 2 para c
 ### Passo 5 — Provas de tela, com o visual congelado
 `npm run build:sertao` antes, árvore limpa, uma por vez. O registro escreve em `docs/propostas/`: commite os resultados em blocos, **com nenhuma prova rodando**, porque ela apaga as fotos antigas no começo.
 
-1. **B0 a B6**, cerca de 40 minutos somados: `b0-mesma-partida b0-isolamento b2-parar-dividir-juntar b2-bando-na-tela b3-percursos-na-tela b3-percurso-tropa-depois-da-batalha b3-resposta-aos-controles b3-sem-texto b3-doze-vistas-da-vila
+1. **B0 a B6**, cerca de 50 minutos somados: `b0-mesma-partida b0-isolamento b2-parar-dividir-juntar b2-bando-na-tela b3-percursos-na-tela b3-percurso-tropa-depois-da-batalha b3-resposta-aos-controles b3-sem-texto b3-doze-vistas-da-vila
    b3-duas-rodadas-comparadas b4-sem-alocacao-por-ator-no-navegador b4-ponte-sem-rastro-no-build b4-dez-mapas-e-salas-no-build b4-celula-tela-celula-no-build b4-sigilo-e-aliados-no-build b5-casas-no-build b5-ciclo-no-build b5-cadeias-no-build
    b6-elenco-no-build b6-golpes-no-build b6-batalha-no-build b6-movimento-no-build b6-lado-local b6-dois-clientes-no-build`
 2. **`b7-campanha-no-build`:** as dez fases perdidas e vencidas com mouse e teclado. Levou 9 h 13 min na última vez. Foi interrompida na fase 1 em 29/12, a pedido do operador, sem resultado.
