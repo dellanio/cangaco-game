@@ -4,43 +4,8 @@
  * veio de ferro e de ouro esta num tile de montanha (o que torna o bloco com veio o desenho certo do minerio).
  */
 import { describe, expect, it } from 'vitest';
-import { blocoDoMacico, VEIOS_NA_MONTANHA } from '../src/render/macico';
-import { LACOS_DO_MACICO } from '../src/render/manifesto-camadas';
-import mapa from '../data/maps/sertao-128.json';
 
-describe('o bloco do macico', () => {
-  it.each([
-    ['montanha', undefined, /^granito_[1-4]$/],
-    ['montanha', { tipo: 'iron_ore', quantidade: 12 }, /^ferro_[12]$/],
-    ['montanha', { tipo: 'gold_ore', quantidade: 8 }, /^ouro_[12]$/],
-    ['montanha', { tipo: 'iron_ore', quantidade: 0 }, /^granito_[1-4]$/],
-    ['montanha', { tipo: 'gold_ore', quantidade: 0 }, /^granito_[1-4]$/],
-    ['montanha', { tipo: 'coal', quantidade: 15 }, /^granito_[1-4]$/],
-  ])('%s com %j', (terreno, recurso, esperado) => {
-    expect(blocoDoMacico(terreno, 7, 9, recurso)).toMatch(esperado);
-  });
-  it.each(['grama', 'areia', 'agua'])('fora da montanha (%s), nenhum bloco', (terreno) => {
-    expect(blocoDoMacico(terreno, 7, 9, { tipo: 'iron_ore', quantidade: 12 })).toBeNull();
-  });
-  it('na rocha, so o veio tem bloco (a saia de pedra do macico); sem veio, ou esgotado, o lajedo', () => {
-    expect(blocoDoMacico('rocha', 7, 9, { tipo: 'gold_ore', quantidade: 8 })).toMatch(/^ouro_[12]$/);
-    expect(blocoDoMacico('rocha', 7, 9, { tipo: 'gold_ore', quantidade: 0 })).toBeNull();
-    expect(blocoDoMacico('rocha', 7, 9, { tipo: 'rock', quantidade: 15 })).toBeNull();
-    expect(blocoDoMacico('rocha', 7, 9, undefined)).toBeNull();
-  });
-  it('a mesma posicao da sempre a mesma variante, e as variantes todas aparecem num macico', () => {
-    const vistos = new Set<string>();
-    for (let gx = 0; gx < 20; gx++) for (let gy = 0; gy < 20; gy++) {
-      const a = blocoDoMacico('montanha', gx, gy, undefined);
-      expect(blocoDoMacico('montanha', gx, gy, undefined)).toBe(a);
-      vistos.add(a!);
-    }
-    expect(vistos.size).toBe(LACOS_DO_MACICO.granito);
-  });
-  it('o morrinho que sai do mapa e so o do ferro e o do ouro (o carvao continua no chao)', () => {
-    expect([...VEIOS_NA_MONTANHA].sort()).toEqual(['gold_ore', 'iron_ore']);
-  });
-});
+import mapa from '../data/maps/sertao-128.json';
 
 describe('no mapa do sertao', () => {
   const linhas = (mapa as unknown as { linhas: string[] }).linhas;

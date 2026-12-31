@@ -7,7 +7,7 @@ import { createInitialState, completarObra, LADO_DO_JOGADOR } from '../src/sim/s
 import { gameData } from '../src/sim/data';
 import { canPlace } from '../src/sim/placement';
 import { caixaDeTipo } from '../src/sim/footprint';
-import { revelacaoDaObra } from '../src/render/estagio-obra';
+import { revelacaoDaObra } from '../src/tela/estagio-obra';
 import { salvar } from '../src/sim/save';
 import { gravarEvidencia } from './helpers/evidence';
 const require = createRequire(import.meta.url);

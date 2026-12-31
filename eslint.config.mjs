@@ -112,6 +112,11 @@ export default tseslint.config(
     },
   },
   {
+    // K-ENTREGA-JOGO-SEM-PHASER: a dependencia saiu; ninguem a traz de volta.
+    files: ['**/*.ts', '**/*.mts', '**/*.js', '**/*.mjs'],
+    rules: { 'no-restricted-imports': ['error', { patterns: [{ group: ['phaser', 'phaser/*'], message: 'O jogo nao usa mais o Phaser.' }] }] },
+  },
+  {
     files: ['src/sim/**/*.ts'],
     rules: {
       '@typescript-eslint/no-explicit-any': 'error',

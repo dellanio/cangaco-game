@@ -33,7 +33,7 @@ import { compararComESemSave } from './helpers/determinism';
 import { gravarEvidencia } from './helpers/evidence';
 // `render/mapa.ts` e o funil (F04) e nao importa phaser: da para afirmar sobre
 // o marcador num teste headless, sem subir cena.
-import { codigoDoRecurso, recursosDeRender } from '../src/render/mapa';
+import { codigoDoRecurso, recursosDeRender } from '../src/tela/mapa';
 import temaSertao from '../data/theme-sertao.json';
 import { ruaDaPedreiraDaVila } from './helpers/producao-cenario';
 

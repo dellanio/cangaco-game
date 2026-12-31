@@ -4,9 +4,9 @@ import process from 'node:process';
 import { createHash } from 'node:crypto';
 import manifesto from '../assets/manifest.json';
 import meta from '../assets/base/tree/crescimento/derivacao.json';
-import vento from '../data/vento.json';
-import { ESTADOS_DE_CRESCIMENTO, especiesDaVegetacao, estadoDeCrescimento, temArteJuvenilDaEspecie, especieDoVentoDaVegetacao } from '../src/render/crescimento';
-import { transformacaoDoVento } from '../src/render/vento';
+
+import { ESTADOS_DE_CRESCIMENTO, estadoDeCrescimento, temArteJuvenilDaEspecie } from '../src/tela/crescimento';
+
 import { especieNoTile } from '../src/sim/caatinga';
 import { gameData as dadosDoJogo } from '../src/sim/data';
 import { step } from '../src/sim/tick';
@@ -64,20 +64,6 @@ describe('I-ARTE-ARVORE-CRESCENDO', () => {
       medidas.push({ estado, tamanho: [png.largura, png.altura], pe, altura });
     }
     gravarEvidencia('I-ARTE-ARVORE-CRESCENDO', { medidas, anchor: tree.anchor });
-  });
-  it('mantém os juvenis fora do sorteio das espécies e com vento da base', () => {
-    const especies: Readonly<Record<string, { amplitude: number; velocidade: number }>> = vento.especies;
-    const alterado = { ...vento, especies: { ...vento.especies, presente: { amplitude: 0.6, velocidade: 0.7 } } };
-    for (const estado of ESTADOS_DE_CRESCIMENTO) {
-      expect(especiesDaVegetacao(Object.keys(estados))).not.toContain(estado);
-      expect(especies[estado]).toBeUndefined();
-      expect(especieDoVentoDaVegetacao('tree', estado)).toBe('presente');
-      for (const dados of [vento, alterado]) {
-        expect(transformacaoDoVento(dados, 13, 0.4, 7, 3, 32, 64, especieDoVentoDaVegetacao('tree', estado)))
-          .toEqual(transformacaoDoVento(dados, 13, 0.4, 7, 3, 32, 64, 'presente'));
-      }
-    }
-    for (const s of ['mandacaru', 'seca:macambira', 'outono']) expect(especieDoVentoDaVegetacao('tree', s)).toBe(s);
   });
   it('a guarda acusa outono, caminho antigo trocado e estado juvenil inventado', () => {
     const presente = tree.estados.presente;

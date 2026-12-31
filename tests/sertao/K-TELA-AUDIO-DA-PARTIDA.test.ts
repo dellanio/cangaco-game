@@ -1,11 +1,11 @@
 // As vozes da batalha tem teto, o aviso passa sempre, e trocar de partida nao deixa voz presa.
 import { describe, expect, it } from 'vitest';
 import som from '../../data/som.json';
-import { criarCamadaDeSom } from '../../src/render/som';
-import type { TabelaDeSom } from '../../src/render/som';
-import { criarTocadorDeBuffers } from '../../src/render/tocador-de-som';
-import type { ContextoDeAudio } from '../../src/render/tocador-de-som';
-import { criarVozes } from '../../src/render/vozes';
+import { criarCamadaDeSom } from '../../src/tela/som';
+import type { TabelaDeSom } from '../../src/tela/som';
+import { criarTocadorDeBuffers } from '../../src/tela/tocador-de-som';
+import type { ContextoDeAudio } from '../../src/tela/tocador-de-som';
+import { criarVozes } from '../../src/tela/vozes';
 import { step } from '../../src/sim/tick';
 import { MISTURADA, tropasFrenteAFrente } from '../helpers/batalha-ate-o-fim';
 

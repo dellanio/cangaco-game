@@ -20,7 +20,7 @@ fluxo de sessão, a Definition of Done e as camadas de teste valem para qualquer
 ## 2. Arquitetura (o mínimo para não quebrar nada)
 
 ```text
-src/sim/      simulação determinística, TypeScript puro (sem phaser, window, Math.random, Date.now)
+src/sim/      simulação determinística, TypeScript puro (sem desenho, window, Math.random, Date.now)
   tick.ts       step(state, comandos) -> state: a única porta
   state.ts      o GameState inteiro, serializável em JSON
   commands.ts   os comandos do jogador (união discriminada)
@@ -28,7 +28,8 @@ src/sim/      simulação determinística, TypeScript puro (sem phaser, window, 
   jobs.ts       JobBoard: tarefa, claim atômico, reserva e release
   rng.ts        RNG semeado (mulberry32): todo sorteio sai de state.rng
   data/         carregador de data/*.json: converte segundos em ticks UMA vez, no carregamento
-src/render/   Phaser: lê o estado e desenha; nunca escreve no GameState (WorldScene.ts é a cena)
+src/three/sertao/  o desenho em Three.js: lê o estado e desenha; nunca escreve no GameState (página: index.html)
+src/tela/     o que a tela usa fora do Three.js: diagnóstico, som, minimapa, medidores
 src/ui/       HUD e painéis em HTML/CSS; emite comandos
 src/input/    mouse e teclado -> comandos (não importa sim/state)
 data/         todo número de jogo (custo, tempo, receita, alcance) e a config de tela
@@ -38,9 +39,9 @@ tools/        roteiros de tela (tools/shots), geradores, travas e portões
 ```
 
 - 10 Hz fixos; toda duração em ticks dentro da sim. Escala de tempo em `data/time.json` (economia 2,0).
-- Feature que toca `src/sim/` e `src/render/` juntos precisa de nota "feature de integração" no item do `BUILD_PLAN.md`
+- Feature que toca `src/sim/` e o desenho (`src/three/sertao/`, `src/tela/`) juntos precisa de nota "feature de integração" no item do `BUILD_PLAN.md`
   antes do código.
-- ~42 mil linhas de TypeScript em `src/`. Dependência de runtime: só `phaser`.
+- ~42 mil linhas de TypeScript em `src/`. Dependência de runtime: `three`. O 2D em Phaser saiu em 31/12/2026 (tag `arquivo/jogo-phaser`).
 
 ## 3. Como trabalhar
 

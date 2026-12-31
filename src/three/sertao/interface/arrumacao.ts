@@ -1,5 +1,5 @@
 // K-TELA-HUD-GIBAO-REFINO — o que a HUD de gibao arruma nas partes de `src/ui/`, sem mudar o que elas fazem: a ordem do menu, o trilho cheio e o
-// quartel com retrato e o motivo dito uma vez. So `sertao.html` usa.
+// quartel com retrato e o motivo dito uma vez. So `index.html` usa.
 
 /** O motivo que todas repetem, ou `null` se alguma nao tem motivo ou tem outro. Pura. */
 export function motivoDeTodas(motivos: readonly (string | null)[]): string | null {

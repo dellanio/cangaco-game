@@ -12,7 +12,7 @@ import type { GameState, Projetil, Unidade } from '../src/sim/state';
 import { tileAndavel } from '../src/sim/pathfinding';
 import { condicaoCheiaDoTipo } from '../src/sim/condicao';
 import { salvar } from '../src/sim/save';
-import { ALTURA_DO_ARCO, posicaoDoProjetil } from '../src/render/projeteis';
+import { ALTURA_DO_ARCO, posicaoDoProjetil } from '../src/tela/projeteis';
 import { naVila } from './helpers/ancoras';
 
 const flecha = (voo: number, restantes: number): Projetil => ({

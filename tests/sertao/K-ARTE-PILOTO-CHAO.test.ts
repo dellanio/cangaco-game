@@ -1,7 +1,7 @@
 // O chao do sertao novo sem emenda: o que a placa recebe para pintar a margem e a planta da obra.
 import { DataUtils } from 'three';
 import { describe, expect, it } from 'vitest';
-import { terrenoDeRender } from '../../src/render/mapa';
+import { terrenoDeRender } from '../../src/tela/mapa';
 import { gameData } from '../../src/sim/data';
 import { criarAlturas } from '../../src/three/sertao/mundo/alturas';
 

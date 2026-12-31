@@ -12,12 +12,12 @@ import { step } from '../src/sim/tick';
 import { gameData } from '../src/sim/data';
 import { canPlace } from '../src/sim/placement';
 import { salvar } from '../src/sim/save';
-import { dadosDoTrabalho } from '../src/render/predios';
-import type { Manifesto } from '../src/render/manifesto';
-import { quadroDeTrabalho, quadroOcioso } from '../src/render/trabalho';
+import { dadosDoTrabalho } from '../src/tela/predios';
+import type { Manifesto } from '../src/tela/manifesto';
+import { quadroDeTrabalho, quadroOcioso } from '../src/tela/trabalho';
 import {
   caixaDoSinalDePausado, rotuloDoBotaoDePausar, temSinalDePausado, TEXTO_DO_SINAL_DE_PAUSADO,
-} from '../src/render/sinal-de-pausado';
+} from '../src/tela/sinal-de-pausado';
 import { cenarioDeSerraria, comEntrada, comProdutorOcupado } from './helpers/producao-cenario';
 import { gravarEvidencia } from './helpers/evidence';
 

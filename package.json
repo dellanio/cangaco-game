@@ -8,7 +8,6 @@
     "build:servidor": "vite build --base=/ --manifest && node tools/conferir-dist.js",
     "preview": "vite preview",
     "publicar": "node tools/publicar.js",
-    "shot:dist": "npm run build && node tools/trava-de-testes.js node tools/shot.js E-ENTREGA-BUILD --preview",
     "test": "node tools/trava-de-testes.js vitest run",
     "test:transladado": "node tools/trava-de-testes.js vitest run -c vitest.transladado.config.mts",
     "test:longo": "node tools/trava-de-testes.js node tools/test-longo.js",
@@ -27,7 +26,6 @@
     "verify:rapido": "node tools/trava-de-testes.js node scripts/verify-rapido.js",
     "verify": "node tools/trava-de-testes.js node scripts/verify.js",
     "hooks:instalar": "git config core.hooksPath .githooks",
-    "build:three": "vite build -c vite.three.config.mts --base=./ && node tools/sertao/build-atual.mjs dist-three",
     "build:sertao": "vite build -c vite.sertao.config.mts --base=./ && node tools/sertao/conferir-build.mjs && node tools/sertao/build-atual.mjs dist-sertao",
     "assets:three": "node tools/MIG-asset-budget.cjs"
   },
@@ -35,18 +33,17 @@
     "@eslint/js": "^10.0.1",
     "@playwright/test": "1.63.0",
     "@types/node": "^26.6.2",
+    "@types/three": "0.180.0",
     "@types/ws": "^8.18.2",
     "eslint": "^10.11.0",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.70.0",
     "vite": "^8.3.0",
-    "vitest": "^5.0.1",
-    "@types/three": "0.180.0"
+    "vitest": "^5.0.1"
   },
   "dependencies": {
-    "phaser": "3.90.0",
-    "ws": "^8.22.0",
+    "meshoptimizer": "0.22.0",
     "three": "0.180.0",
-    "meshoptimizer": "0.22.0"
+    "ws": "^8.22.0"
   }
 }

@@ -17,7 +17,7 @@ async function abrirFase(id: string) {
   const fase = await import('../../src/sim/fase');
   sim.usarDadosDaFase(id, fase.dadosDaFase(id));
   const apoio = await import('./apoio');
-  const { terrenoDeRender } = await import('../../src/render/mapa');
+  const { terrenoDeRender } = await import('../../src/tela/mapa');
   const { criarPaisagem } = await import('../../src/three/sertao/mundo/paisagem');
   const { codigos, tipos } = terrenoDeRender; const { largura, altura } = sim.gameData.mapa;
   const codigo = (t: string): number => (tipos as readonly string[]).indexOf(t);

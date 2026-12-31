@@ -15,8 +15,8 @@ import { salvar } from '../src/sim/save';
 import { step } from '../src/sim/tick';
 import {
   ESTADOS_DE_CRESCIMENTO, escalaDoPlaceholder, estadoDeCrescimento, especiesDaVegetacao,
-} from '../src/render/crescimento';
-import { recursosDeRender } from '../src/render/mapa';
+} from '../src/tela/crescimento';
+import { recursosDeRender } from '../src/tela/mapa';
 import { mataCurta, semChaoLimpo } from './helpers/mata-curta';
 import { comEspacoNaSaida } from './helpers/producao-cenario';
 import { gravarEvidencia } from './helpers/evidence';

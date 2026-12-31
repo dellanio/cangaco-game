@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { canPlace } from '../../src/sim/placement';
 import { hashDoEstado } from '../../src/sim/hash-do-estado';
 import { especieNoTile } from '../../src/sim/caatinga';
-import { terrenoDeRender } from '../../src/render/mapa';
+import { terrenoDeRender } from '../../src/tela/mapa';
 import { gameData } from '../../src/sim/data';
 import type { GameState } from '../../src/sim/state';
 import { step } from '../../src/sim/tick';

@@ -28,10 +28,9 @@ import { step } from '../src/sim/tick';
 import { gameData as gameDataDoJogo } from '../src/sim/data';
 import { POSICAO_DO_ESTADO, civisNoTile, ocupaTile } from '../src/sim/colisao';
 import { salvar } from '../src/sim/save';
-import { unidadesInvisiveis } from '../src/render/visibilidade';
-import { unidadesNaCaixa, unidadesNoPonto } from '../src/render/acerto';
-import type { UnidadeDesenhada } from '../src/render/acerto';
-import { ROTULOS_DE_DENTRO } from '../src/render/trabalho';
+import { unidadesInvisiveis } from '../src/tela/visibilidade';
+
+import { ROTULOS_DE_DENTRO } from '../src/tela/trabalho';
 import { comandosDaVilaNoTick, vilaDaCalibracao } from './helpers/cal-vila';
 import { gravarEvidencia } from './helpers/evidence';
 
@@ -175,24 +174,6 @@ describe('BUG-X — quem a tela esconde', () => {
     }
     // e os rotulos em que o caso 2 anima sao `dentro` para a colisao
     for (const r of ROTULOS_DE_DENTRO) expect(POSICAO_DO_ESTADO[r], r).toBe('dentro');
-  });
-});
-
-describe('BUG-X — o acerto nao pega quem a tela escondeu', () => {
-  const tilePx = 64;
-  const base = { gxDesenhado: 10, gyDesenhado: 10, deslocamentoPx: { x: 0, y: 0 } };
-  const lista: UnidadeDesenhada[] = [
-    { ...base, id: 'dentro', visivel: false },
-    { ...base, id: 'fora', visivel: true },
-    { ...base, id: 'antigo' },
-  ];
-  it('clique e caixa sobre o tile: so o visivel e o sem campo', () => {
-    const centro = { x: 10.5 * tilePx, y: 10.5 * tilePx };
-    const noPonto = unidadesNoPonto(lista, centro, tilePx);
-    expect(noPonto).not.toContain('dentro');
-    expect(noPonto.sort()).toEqual(['antigo', 'fora']);
-    const naCaixa = unidadesNaCaixa(lista, { x: 0, y: 0 }, { x: 20 * tilePx, y: 20 * tilePx }, tilePx);
-    expect(naCaixa.sort()).toEqual(['antigo', 'fora']);
   });
 });
 

@@ -3,7 +3,7 @@
 import {mkdirSync,readFileSync} from 'node:fs';import {chromium} from 'playwright';import {NUVEM,comMenosPontos} from '../navegador.mjs';
 const S='test-output/hud/';const [L,A]=process.argv.slice(2,4).map(Number);mkdirSync('test-output/hud',{recursive:true});
 const N=await chromium.launch(NUVEM ?? { args: ['--enable-gpu', '--use-angle=d3d11'] });
-const abre=async(q,p)=>{const a=await N.newPage({viewport:{width:L,height:A}});await comMenosPontos(a,p);await a.goto('http://localhost:5499/sertao.html'+q);await a.waitForFunction(()=>window.__cangaco?.pronto===true,null,{timeout:90000});for(let i=0;i<6;i++)await a.keyboard.press('Escape');return a};
+const abre=async(q,p)=>{const a=await N.newPage({viewport:{width:L,height:A}});await comMenosPontos(a,p);await a.goto('http://localhost:5499/index.html'+q);await a.waitForFunction(()=>window.__cangaco?.pronto===true,null,{timeout:90000});for(let i=0;i<6;i++)await a.keyboard.press('Escape');return a};
 const mede=async a=>{
  await a.locator('#corpo-aba').evaluate(async m=>{
    await new Promise(r=>window.requestAnimationFrame(r));

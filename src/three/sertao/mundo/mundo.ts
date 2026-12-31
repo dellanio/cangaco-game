@@ -1,7 +1,7 @@
 // O mundo inteiro numa camada: luz, chao, agua, nevoa, plantas e predios, na ordem em que um depende do outro.
 import { Vector2 } from 'three';
 import type { DataTexture, IUniform, Scene } from 'three';
-import { terrenoDeRender } from '../../../render/mapa';
+import { terrenoDeRender } from '../../../tela/mapa';
 import { origemDoSorteio } from '../../../sim/caatinga';
 import { gameData } from '../../../sim/data';
 import { faseNoTick, pesoDoInverno } from '../../../sim/clima';

@@ -3,7 +3,7 @@
 import type { Scene } from 'three';
 import { gameData } from '../../../sim/data';
 import { especieNoTile, secaNoTick } from '../../../sim/caatinga';
-import { estadoDeCrescimento, estagioDaCultura } from '../../../render/crescimento';
+import { estadoDeCrescimento, estagioDaCultura } from '../../../tela/crescimento';
 import type { GameState, RecursoNoTile } from '../../../sim/state';
 import type { Acervo } from '../acervo';
 import type { Ambiente } from '../materia/ambiente';

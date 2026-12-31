@@ -13,8 +13,8 @@ import { describe, it, expect } from 'vitest';
 import { gameData } from '../src/sim/data';
 import {
   estagioDaObra, estaEmObra, contagemDeEstagios, ORDEM_DOS_ESTAGIOS,
-} from '../src/render/estagio-obra';
-import type { EstagioDaObra } from '../src/render/estagio-obra';
+} from '../src/tela/estagio-obra';
+import type { EstagioDaObra } from '../src/tela/estagio-obra';
 import { gravarEvidencia } from './helpers/evidence';
 
 const hpDe = (id: string): number => {

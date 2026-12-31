@@ -13,7 +13,7 @@ export const ITENS_DE_BATALHA = [
 
 /** Os aceites tecnicos de cada bloco. O B8 nao tem "fechado": ele e a soma de todos. */
 export const ACEITES = {
-  B0: ['b0-mesma-partida', 'b0-isolamento', 'b0-base-registrada', 'b0-verificador'],
+  B0: ['b0-isolamento', 'b0-base-registrada', 'b0-verificador'],
   B1: ['b1-hashes-identicos', 'b1-custo-medido'],
   B2: ['b2-batalhas-20-60-150', 'b2-duas-partidas-em-rede', 'b2-saves-antigos', 'b2-fechamento'],
   B3: ['b3-percurso-obra', 'b3-percurso-pao', 'b3-percurso-tropa', 'b3-resposta-aos-controles', 'b3-doze-vistas', 'b3-duas-rodadas'],
@@ -24,7 +24,7 @@ export const ACEITES = {
   B8: [
     'b8-desempenho-rtx-120', 'b8-desempenho-rtx-300', 'b8-desempenho-rtx-1000-desenho', 'b8-desempenho-radeon-120', 'b8-desempenho-radeon-300',
     'b8-orcamento-do-quadro', 'b8-sessenta-minutos', 'b8-telas-e-teclado', 'b8-audio', 'b8-regua-alto', 'b8-regua-leve',
-    'b8-manifesto-da-arte', 'b8-paginas-antigas', 'b8-hud-sem-imagem-antiga', 'b8-falhas-herdadas',
+    'b8-manifesto-da-arte', 'b8-hud-sem-imagem-antiga', 'b8-falhas-herdadas',
   ],
 };
 

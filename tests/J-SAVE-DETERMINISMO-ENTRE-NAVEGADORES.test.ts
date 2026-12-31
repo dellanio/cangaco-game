@@ -93,8 +93,4 @@ describe('J-SAVE-DETERMINISMO — aceite 3: a guarda do eslint acusa', { timeout
     expect(await regrasQueAcusam('export const x = 3 ** 0.5;\n')).toContain('no-restricted-syntax');
     expect(await regrasQueAcusam('export const x = (n: number, e: number) => n ** e;\n')).toContain('no-restricted-syntax');
   });
-
-  it('fora de src/sim/ a guarda nao vale (o render pode usar Math.cos)', async () => {
-    expect(await regrasQueAcusam('export const x = Math.cos(1);\n', 'src/render/zz-guarda.ts')).not.toContain('no-restricted-properties');
-  });
 });

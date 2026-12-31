@@ -1,4 +1,4 @@
-/* K-TELA-HUD-GIBAO — a HUD de gibao de couro, por cima de src/ui/estilo.css. So `sertao.html` carrega esta folha, e tudo comeca em `#gibao` (o corpo
+/* K-TELA-HUD-GIBAO — a HUD de gibao de couro, por cima de src/ui/estilo.css. So `index.html` carrega esta folha, e tudo comeca em `#gibao` (o corpo
    dela): e o que vence as regras de la sem mexer nas outras paginas. As pecas sao modelos 3D (`tools/sertao/blender/gerar_hud.py`), desenhados
    com o dobro do tamanho; os cortes sao os de `gibao/cortes.json`, conferidos por teste.
 

@@ -3,9 +3,8 @@ import {createRequire} from 'node:module';
 import {mkdirSync,readFileSync,writeFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import manifesto from '../assets/manifest.json';
-import grade from '../data/obra-revelacao.json';
-import {blocosVisiveis,revelacaoVisualDaObra} from '../src/render/obra-revelacao';
-import {aparenciaDoPredio} from '../src/render/predios';
+
+import {aparenciaDoPredio} from '../src/tela/predios';
 import {createInitialState} from '../src/sim/state';
 import {step} from '../src/sim/tick';
 import {salvar} from '../src/sim/save';
@@ -21,22 +20,6 @@ const pe=(png:ReturnType<typeof decodePng>):number=>{
   return -1;
 };
 describe('I-TELA-OBRAS-COM-ARTE-ATUAL',()=>{
-  it('cada predio com completo cresce por partes, sem retirar partes ja construidas',()=>{
-    for(const e of manifesto.assets.filter(a=>a.tipo==='predio')){
-      const a=aparenciaDoPredio(e.id);
-      if(a.hpTotal<=0)continue;
-      let anteriores=new Set<string>();
-      for(let n=0;n<=100;n++){
-        const r=revelacaoVisualDaObra(Math.floor(a.hpTotal*n/100),a.hpTotal,a.custo.timber??0,a.custo.stone??0,'madeira' in e.estados);
-        const partes=new Set(r===null?[]:[...blocosVisiveis(r.madeira,grade,`${e.id}:madeira`).map(b=>`m:${b.linha},${b.coluna}`),...blocosVisiveis(r.pedra,grade,`${e.id}:pedra`).map(b=>`p:${b.linha},${b.coluna}`)]);
-        for(const b of anteriores)expect(partes.has(b),`${e.id} perdeu ${b} em ${n}%`).toBe(true);
-        anteriores=partes;
-      }
-      expect(anteriores.size,e.id).toBe(('madeira' in e.estados?2:1)*grade.linhas*grade.colunas);
-    }
-    expect(revelacaoVisualDaObra(0,100,3,2,false)).toBeNull();
-    expect(revelacaoVisualDaObra(50,100,3,2,false)).toEqual({madeira:[0,1],pedra:[50,100]});
-  });
   it('madeira da pedreira tem arte atual, mesma dimensao e pe, com origem rastreavel',()=>{
     const e=manifesto.assets.find(a=>a.id==='quarry')!;
     const madeira=decodePng(readFileSync(`assets/${e.estados.madeira}`));

@@ -1,10 +1,10 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import config from '../data/fumaca.json';
-import { particulasDaFagulha } from '../src/render/fagulha';
-import { dadosDoTrabalho } from '../src/render/predios';
-import type { Manifesto } from '../src/render/manifesto';
-import { quadroDaFumaca } from '../src/render/trabalho';
+
+import { dadosDoTrabalho } from '../src/tela/predios';
+import type { Manifesto } from '../src/tela/manifesto';
+import { quadroDaFumaca } from '../src/tela/trabalho';
 import { gameData } from '../src/sim/data';
 import { createInitialState, type PredioCompleto } from '../src/sim/state';
 import { canPlace } from '../src/sim/placement';
@@ -13,10 +13,8 @@ import { salvar, carregar } from '../src/sim/save';
 import { validarFumaca } from '../tools/data-rules.js';
 import { comProdutorOcupado } from './helpers/producao-cenario';
 import { naVila } from './helpers/ancoras';
-import { gravarEvidencia } from './helpers/evidence';
 
 const dados = dadosDoTrabalho(JSON.parse(readFileSync('assets/manifest.json', 'utf8')) as Manifesto);
-const ponto = { x: 24, y: 36 };
 const f = config.fagulha;
 
 function cenario() {
@@ -40,45 +38,6 @@ function cenario() {
 }
 
 describe('D-TELA-FUMACA-DA-FORJA (fumaca e fagulha nas oficinas)', () => {
-  it('por tabela: deterministica, sobe rapido, curta, em pulsos e limitada pelo pool', () => {
-    let pares = 0;
-    for (const inicio of [0, 10, 37]) for (let tick = 0; tick < 120; tick += 1) for (const alfa of [0, 0.5, 0.9]) {
-      const atual = particulasDaFagulha(f, tick, alfa, ponto, inicio, null);
-      expect(particulasDaFagulha(f, tick, alfa, ponto, inicio, null)).toEqual(atual);
-      expect(atual.length).toBeLessThanOrEqual(f.maximoPorFogo);
-      const proximas = new Map(particulasDaFagulha(f, tick + 1, alfa, ponto, inicio, null).map((p) => [p.id, p]));
-      for (const p of atual) {
-        expect(p.nascimento).toBeGreaterThanOrEqual(inicio);
-        const depois = proximas.get(p.id);
-        if (depois === undefined) continue;
-        expect(p.y - depois.y).toBeGreaterThan(config.subidaTilesPorTick);
-        expect(depois.opacidade).toBeLessThan(p.opacidade);
-        pares += 1;
-      }
-    }
-    expect(pares).toBeGreaterThan(0);
-    expect(particulasDaFagulha({ ...f, semente: f.semente + 1 }, 1, 0.5, ponto, 0, null))
-      .not.toEqual(particulasDaFagulha(f, 1, 0.5, ponto, 0, null));
-    expect(f.vidaTicks).toBeLessThan(config.vidaTicks);
-    expect(particulasDaFagulha(f, 0, 0, ponto, 0, null)).toHaveLength(f.particulasPorPulso);
-    expect(particulasDaFagulha(f, f.vidaTicks, 0, ponto, 0, null)).toEqual([]);
-    expect(particulasDaFagulha(f, f.intervaloPulsosTicks, 0, ponto, 0, null)).toHaveLength(f.particulasPorPulso);
-    expect(particulasDaFagulha({ ...f, maximoPorFogo: 2 }, 0, 0, ponto, 0, null)).toHaveLength(2);
-    gravarEvidencia('D-TELA-FUMACA-DA-FORJA', { pares, vidaFagulha: f.vidaTicks, vidaFumaca: config.vidaTicks,
-      intervaloPulsos: f.intervaloPulsosTicks, forja: { tamanho: [256, 220], fumaca: [207, 48], fogo: [146, 156] },
-      fundicao: { tamanho: [192, 192], fumaca: [149, 25] } });
-  });
-
-  it('sem trabalho nao nasce; parada corta nascimentos e extingue ate parouEm + vidaTicks', () => {
-    for (const tick of [0, 10, 100]) expect(particulasDaFagulha(f, tick, 0.5, ponto, null, null)).toEqual([]);
-    expect(particulasDaFagulha(f, 9, 0.9, ponto, 10, null)).toEqual([]);
-    for (const parada of [1, 5, 12, 17, 37]) {
-      for (let tick = parada; tick <= parada + f.vidaTicks; tick += 1) {
-        expect(particulasDaFagulha(f, tick, 0.5, ponto, 0, parada).every((p) => p.nascimento < parada)).toBe(true);
-      }
-      expect(particulasDaFagulha(f, parada + f.vidaTicks, 0, ponto, 0, parada)).toEqual([]);
-    }
-  });
 
   it('pontos medidos e oficinas da sim usam o mesmo predicado, inclusive as paradas', () => {
     expect(dados.ancoras['iron_smithy']?.trabalho?.fumaca).toEqual([207 / 256, 48 / 220]);

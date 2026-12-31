@@ -1,7 +1,7 @@
 // A marcacao no chao: a rua e a roca que o jogador mandou fazer e que ninguem fez ainda. Sem ela o pedido some da tela ate o
 // obreiro chegar, e o jogador pede de novo. A rua e o risco de cal nas beiras; a roca, os sulcos, deitados no milho e em pe na cana.
 import type { IUniform, Scene } from 'three';
-import { estagiosDaRuaEmObra } from '../../../render/rua-em-obra';
+import { estagiosDaRuaEmObra } from '../../../tela/rua-em-obra';
 import { gameData } from '../../../sim/data';
 import type { GameState } from '../../../sim/state';
 import type { Ambiente } from '../materia/ambiente';

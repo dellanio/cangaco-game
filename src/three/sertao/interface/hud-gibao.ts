@@ -1,5 +1,5 @@
 // K-TELA-HUD-GIBAO — o que a HUD de gibao acrescenta as partes de `src/ui/`: a placa do nome, os botoes do tempo, a mesa que se recolhe, o preco no
-// cartao da construcao e a tropa por tipo. So le o estado e escreve DOM; o desenho de cada peca e da folha `gibao.css`. So `sertao.html` usa.
+// cartao da construcao e a tropa por tipo. So le o estado e escreve DOM; o desenho de cada peca e da folha `gibao.css`. So `index.html` usa.
 import temaSertao from '../../../../data/theme-sertao.json';
 import type { SelecaoMilitar } from '../../../input/selecao-militar';
 import type { GameData } from '../../../sim/data/types';

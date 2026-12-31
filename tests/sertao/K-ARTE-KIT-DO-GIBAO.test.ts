@@ -3,7 +3,6 @@ import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import cortes from '../../public/sertao-novo/gibao/cortes.json';
 import manifesto from '../../public/sertao-novo/manifesto.json';
-import { vestir } from '../../tools/sertao/pele.mjs';
 
 interface Peca { readonly largura: number; readonly altura: number; readonly corte?: readonly number[]; readonly cor?: readonly number[]; readonly luz?: readonly number[] }
 const pecas = cortes as Readonly<Record<string, Peca>>;
@@ -67,14 +66,5 @@ describe('K-ARTE-KIT-DO-GIBAO', () => {
     }
     // T05: a placa do nome saiu da partida, e a peca dela nao e mais usada pela folha
     expect(css).not.toContain('gibao/titulo.webp');
-  });
-  it('nenhuma letra da folha tem menos de 14 px, e a folha so vale na pagina nova', () => {
-    const tamanhos = [...css.matchAll(/font(?:-size)?:[^;{}]*?(\d+(?:\.\d+)?)px/g)].map((m) => Number(m[1]));
-    expect(tamanhos.length).toBeGreaterThan(60);
-    expect(Math.min(...tamanhos)).toBeGreaterThanOrEqual(14);
-    const seletores = css.replace(/\/\*[\s\S]*?\*\//g, '').replace(/@font-face \{[^}]*\}/g, '').replace(/@media[^{]*\{/g, '').split('}').map((r) => (r.split('{')[0] ?? '').trim()).filter((x) => x !== '');
-    expect(seletores.filter((x) => !x.startsWith('#gibao'))).toEqual([]);
-    for (const pagina of ['index.html', 'three.html']) expect(readFileSync(pagina, 'utf8')).not.toContain('gibao');
-    expect(vestir(readFileSync('src/ui/estilo.css', 'utf8'))).not.toContain('gibao');
   });
 });

@@ -4,8 +4,8 @@
  */
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { criarLacos, criarTocadorDeBuffers } from '../src/render/tocador-de-som';
-import type { ContextoDeAudio } from '../src/render/tocador-de-som';
+import { criarLacos, criarTocadorDeBuffers } from '../src/tela/tocador-de-som';
+import type { ContextoDeAudio } from '../src/tela/tocador-de-som';
 
 function falso(estado = 'running') {
   const registro = { buscas: [] as string[], decodificacoes: 0, fontes: [] as number[], resumes: 0 };
@@ -77,7 +77,7 @@ describe('BUG-SOM-BAIXA-A-CADA-TOQUE', () => {
   });
 
   it('o tocador do jogo nao clona mais Audio por toque, e a pagina declara o icone (sem /favicon.ico)', () => {
-    const fonte = readFileSync('src/render/tocador-de-som.ts', 'utf8');
+    const fonte = readFileSync('src/tela/tocador-de-som.ts', 'utf8');
     const doJogo = fonte.slice(fonte.indexOf('export function criarTocadorDoNavegador'), fonte.indexOf('export function criarTocadorDeLacoDoNavegador'));
     expect(doJogo).toContain('criarTocadorDeBuffers');
     expect(doJogo).not.toContain('cloneNode');

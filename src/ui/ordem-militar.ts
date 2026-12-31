@@ -20,7 +20,7 @@ import { predioNoTile } from '../sim/selectors';
 import { saoInimigos } from '../sim/times';
 import { tileAndavel } from '../sim/pathfinding';
 import { tilesDaPorta } from '../sim/estradas';
-import { predioClicavel } from '../render/nevoa';
+import { predioClicavel } from '../tela/nevoa';
 import { hpMaximoDoTipo } from '../sim/vida';
 import { quemAceitaOrdem } from './formacao';
 

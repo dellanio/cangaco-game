@@ -7,37 +7,16 @@ import { describe, expect, it } from 'vitest';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { gameData } from '../src/sim/data';
 import { createInitialState } from '../src/sim/state';
-import type { GameState, RecursoNoTile } from '../src/sim/state';
+import type { GameState } from '../src/sim/state';
 import { step } from '../src/sim/tick';
 import { canPlowField } from '../src/sim/campos';
 import { semearNoTile } from '../src/sim/recursos';
 import { salvar } from '../src/sim/save';
-import { CHAO_DA_CANA, CHAO_DO_MILHO, CHAOS_DA_ROCA, chaoDaRoca, indiceDoChao } from '../src/render/chao-da-roca';
-import { codigoDoRecurso, recursosDeRender } from '../src/render/mapa';
+
+import { codigoDoRecurso, recursosDeRender } from '../src/tela/mapa';
 import { gravarEvidencia } from './helpers/evidence';
 
 describe('I-TELA-CHAO-DA-ROCA-DO-MILHO', () => {
-  it.each([
-    ['milho plantado', { tipo: 'corn', quantidade: 3 }, CHAO_DO_MILHO],
-    ['milho em pousio', { tipo: 'corn', quantidade: 0 }, CHAO_DO_MILHO],
-    ['cana plantada', { tipo: 'grapes', quantidade: 3 }, CHAO_DA_CANA],
-    ['cana em pousio', { tipo: 'grapes', quantidade: 0 }, CHAO_DA_CANA],
-    ['arvore', { tipo: 'tree', quantidade: 2 }, null],
-    ['vazio', undefined, null],
-  ] as const)('(1) %s', (_c, recurso, esperado) => {
-    expect(chaoDaRoca(recurso as RecursoNoTile | undefined)).toBe(esperado);
-  });
-
-  it('(1) cada chao tem o seu bloco de 4 variantes na tira, sem encostar no outro', () => {
-    const cana = new Set<number>(), milho = new Set<number>();
-    for (let gx = 0; gx < 16; gx++) for (let gy = 0; gy < 16; gy++) {
-      cana.add(indiceDoChao(CHAO_DA_CANA, gx, gy));
-      milho.add(indiceDoChao(CHAO_DO_MILHO, gx, gy));
-    }
-    expect([...cana].sort()).toEqual([1, 2, 3, 4]);
-    expect([...milho].sort()).toEqual([5, 6, 7, 8]);
-    expect(CHAOS_DA_ROCA).toHaveLength(2);
-  });
 
   it('grava a partida do roteiro: o rocado do jogador arado pelo step (pousio), metade semeada', () => {
     let s: GameState = createInitialState(gameData.economia.estadoInicial.semente);

@@ -17,6 +17,6 @@ export default defineConfig({
       cpSync('public/sertao-novo', 'dist-sertao/sertao-novo', { recursive: true });
     },
   }],
-  build: { outDir: 'dist-sertao', copyPublicDir: false, manifest: true, chunkSizeWarningLimit: 1500, rolldownOptions: { input: 'sertao.html' } },
+  build: { outDir: 'dist-sertao', copyPublicDir: false, manifest: true, chunkSizeWarningLimit: 1500, rolldownOptions: { input: 'index.html' } },
   preview: { open: false },
 });

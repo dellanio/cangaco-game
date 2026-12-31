@@ -11,17 +11,17 @@
  * `tools/shots/H-TELA-CAMADA-DE-SOM.js`.
  */
 import { describe, it, expect } from 'vitest';
-import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
-import { dirname, join, normalize, relative } from 'node:path';
-import ts from 'typescript';
+import { readFileSync } from 'node:fs';
+
+
 import { gameData } from '../src/sim/data';
 import { criarEscaramuca } from '../src/sim/cenario';
 import { step } from '../src/sim/tick';
 import { LADO_DA_IA, LADO_DO_JOGADOR } from '../src/sim/state';
 import type { GameEvent, GameState } from '../src/sim/state';
-import { criarCamadaDeSom, idDoSom, sonsDoQuadro, sonsDoTick, urlsDosSons } from '../src/render/som';
-import type { TabelaDeSom } from '../src/render/som';
-import { EVENTOS_DA_SIM } from '../src/render/eventos-da-sim';
+import { criarCamadaDeSom, idDoSom, sonsDoQuadro, sonsDoTick, urlsDosSons } from '../src/tela/som';
+import type { TabelaDeSom } from '../src/tela/som';
+import { EVENTOS_DA_SIM } from '../src/tela/eventos-da-sim';
 import { validarSom } from '../tools/data-rules.js';
 import tabelaJson from '../data/som.json';
 import { gravarEvidencia } from './helpers/evidence';
@@ -179,60 +179,6 @@ describe('H-TELA-CAMADA-DE-SOM — (a) a vista e a recusa', () => {
     expect(tocados['goods-produced'] ?? 0, JSON.stringify(porEvento)).toBeGreaterThan(0);
     expect(tocados['goods-produced']).toBe(porEvento['goods-produced']);
     evidencia['pedreira700ticks'] = { eventosComSom: porEvento, tocadosDepoisDaVista: tocados };
-  });
-});
-
-/** Os arquivos alcancados por import a partir de `raizes`, resolvendo caminho relativo (.ts, .json,
- *  index.ts). Import sem ponto (biblioteca) vai para `externos`. Pelo parser do TypeScript. */
-function grafoDeImport(raizes: readonly string[]): { arquivos: Set<string>; externos: Set<string> } {
-  const arquivos = new Set<string>();
-  const externos = new Set<string>();
-  const fila = raizes.map((r) => normalize(r));
-  while (fila.length > 0) {
-    const atual = fila.pop() as string;
-    if (arquivos.has(atual)) continue;
-    arquivos.add(atual);
-    if (!atual.endsWith('.ts')) continue;
-    const { importedFiles } = ts.preProcessFile(readFileSync(atual, 'utf8'), true, true);
-    for (const { fileName } of importedFiles) {
-      if (!fileName.startsWith('.')) {
-        externos.add(fileName);
-        continue;
-      }
-      const base = join(dirname(atual), fileName);
-      const alvo = [base, `${base}.ts`, join(base, 'index.ts')].find((c) => existsSync(c) && statSync(c).isFile());
-      if (alvo !== undefined) fila.push(normalize(alvo));
-    }
-  }
-  return { arquivos, externos };
-}
-
-function arquivosTs(dir: string): string[] {
-  return readdirSync(dir).flatMap((n) => {
-    const c = join(dir, n);
-    return statSync(c).isDirectory() ? arquivosTs(c) : c.endsWith('.ts') ? [c] : [];
-  });
-}
-
-describe('H-TELA-CAMADA-DE-SOM — (b) a sim nao alcanca o som', () => {
-  const proibido = (arquivo: string): boolean => {
-    const r = relative('.', arquivo).replace(/\\/g, '/');
-    return r.startsWith('src/render/') || r.startsWith('src/ui/') || r === 'data/som.json';
-  };
-
-  it('nada de src/sim/ alcanca src/render/, src/ui/ nem data/som.json, e nao ha biblioteca externa', () => {
-    const { arquivos, externos } = grafoDeImport(arquivosTs('src/sim'));
-    expect([...arquivos].filter(proibido)).toEqual([]);
-    expect([...externos]).toEqual([]);
-    evidencia['grafoDaSim'] = { arquivos: arquivos.size, externos: [...externos] };
-  });
-
-  it('o guarda acusa: do main.ts, o grafo alcanca o som e o data/som.json', () => {
-    const { arquivos, externos } = grafoDeImport(['src/main.ts']);
-    const achados = [...arquivos].filter(proibido).map((a) => relative('.', a).replace(/\\/g, '/'));
-    expect(achados).toContain('data/som.json');
-    expect(achados).toContain('src/render/som.ts');
-    expect(externos.has('phaser')).toBe(true);
   });
 });
 

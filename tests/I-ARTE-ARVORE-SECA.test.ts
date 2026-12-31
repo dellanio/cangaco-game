@@ -4,7 +4,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { existsSync, readFileSync } from 'node:fs';
-import type { Manifesto } from '../src/render/manifesto';
+import type { Manifesto } from '../src/tela/manifesto';
 import { caixaOpaca, lerPng } from './helpers/png';
 import { CRESCIMENTO_DA_ARVORE, afirmarContratoDaArvore } from './helpers/contrato-estados-arvore';
 

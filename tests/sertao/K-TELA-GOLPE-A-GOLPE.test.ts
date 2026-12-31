@@ -1,8 +1,8 @@
 // K-TELA-GOLPE-A-GOLPE — o que a luta fez aparece na tela uma vez cada, no lugar certo, e so para quem ve.
 import { beforeAll, describe, expect, it } from 'vitest';
 import tabelaDeSom from '../../data/som.json';
-import { pedidosDoTick } from '../../src/render/som';
-import type { TabelaDeSom } from '../../src/render/som';
+import { pedidosDoTick } from '../../src/tela/som';
+import type { TabelaDeSom } from '../../src/tela/som';
 import type { ComandoComLado } from '../../src/sim/commands';
 import type { GameState, Projetil } from '../../src/sim/state';
 import { step } from '../../src/sim/tick';

@@ -13,6 +13,6 @@ for (const css of arquivos.filter((a) => a.endsWith('.css'))) {
     if (!existsSync(alvo.split('?')[0])) problemas.push(`${css}: ${url} nao existe no build`);
   }
 }
-if (!arquivos.includes(`${SAIDA}/sertao.html`)) problemas.push('o build nao tem sertao.html');
+if (!arquivos.includes(`${SAIDA}/index.html`)) problemas.push('o build nao tem index.html');
 if (problemas.length > 0) { console.error(`build:sertao REPROVADO\n${problemas.join('\n')}`); process.exit(1); }
 console.log(`build:sertao OK — ${arquivos.length} arquivos, ${(arquivos.reduce((s, a) => s + statSync(a).size, 0) / 1048576).toFixed(1)} MiB, nada do visual antigo.`);

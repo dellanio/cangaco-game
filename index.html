@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>cangaço</title>
+    <title>Piancó, Ferro e Mandacaru</title>
     <!-- A grade (a barra a esquerda, o canvas na celula dele) e a pele moram em
          src/ui/estilo.css: a interface e de ui/, e o index.html so pendura os
          nos que os modulos de ui/ preenchem. -->
@@ -11,9 +11,9 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <!-- BUG-SOM-BAIXA-A-CADA-TOQUE: sem icone declarado o navegador pede /favicon.ico, que da 404 -->
     <link rel="icon" href="data:," />
-    <link rel="stylesheet" href="/src/ui/estilo.css" />
+    <link rel="stylesheet" href="/src/ui/estilo.css?sertao" />
   </head>
-  <body>
+  <body id="gibao">
     <!-- UI-barra-a: a barra lateral unica, de cima para baixo. A dica do H
          (ajuda.ts) entra logo depois da logo; o carimbo de pausa (aviso-tempo.ts)
          dentro do minimapa. So o #corpo-aba rola. -->
@@ -47,6 +47,6 @@
     <div id="jornal" hidden></div>
     <aside id="aviso-de-ordem" role="status" hidden></aside>
     <aside id="ajuda" hidden></aside>
-    <script type="module" src="/src/inicio.ts"></script>
+    <script type="module" src="/src/three/sertao/entrada.ts"></script>
   </body>
 </html>

@@ -1,5 +1,5 @@
 // K-ENTREGA-BASE-DE-MEDIDAS — o desenho no navegador, servido do build, com a placa lida do contexto WebGL. Evidencia, nunca assercao.
-//   node tools/sertao/medir-tela.mjs --saida <arquivo.json> [--pagina sertao.html] [--placas rtx,radeon] [--casos vila-120,combate-300]
+//   node tools/sertao/medir-tela.mjs --saida <arquivo.json> [--pagina index.html] [--placas rtx,radeon] [--casos vila-120,combate-300]
 //                                    [--raiz <pasta>] [--segundos 30] [--corridas 2] [--velocidade 1]
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, writeFileSync } from 'node:fs';
@@ -11,7 +11,7 @@ import { criarCenarios, FASE } from './cenarios-sim.mjs';
 
 const args = process.argv.slice(2);
 const opcao = (nome, padrao) => { const i = args.indexOf(nome); return i < 0 ? padrao : args[i + 1]; };
-const pagina = opcao('--pagina', 'sertao.html');
+const pagina = opcao('--pagina', 'index.html');
 const segundos = Number(opcao('--segundos', '30'));
 const corridas = Number(opcao('--corridas', '2'));
 const raiz = path.resolve(opcao('--raiz', RAIZ));

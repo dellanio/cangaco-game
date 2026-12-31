@@ -8,8 +8,8 @@
  * `tools/shots/D-TELA-06.js`, que lê `game.renderer.type` rodando, não o fonte.
  */
 import { describe, it, expect } from 'vitest';
-import { iniciarSeHouverWebgl, MENSAGEM_SEM_WEBGL, suportaWebgl } from '../src/render/webgl';
-import type { DocumentoDoPortao } from '../src/render/webgl';
+import { iniciarSeHouverWebgl, MENSAGEM_SEM_WEBGL, suportaWebgl } from '../src/tela/webgl';
+import type { DocumentoDoPortao } from '../src/tela/webgl';
 import { gravarEvidencia } from './helpers/evidence';
 
 interface NoFalso { id: string; className: string; textContent: string | null; atributos: Record<string, string> }

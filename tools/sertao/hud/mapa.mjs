@@ -8,7 +8,7 @@ const navegador = await chromium.launch(NUVEM ?? {});
 try {
   for (const [width, height] of [[1366, 768], [1920, 1080]]) {
     const a = await navegador.newPage({ viewport: { width, height } });
-    await a.goto('http://localhost:5499/sertao.html?recorte&pausado');
+    await a.goto('http://localhost:5499/index.html?recorte&pausado');
     await a.waitForFunction(() => window.__cangaco?.pronto === true);
     for (let i = 0; i < 4; i++) await a.keyboard.press('Escape');
     const mapa = a.locator('#minimapa canvas.mapa');

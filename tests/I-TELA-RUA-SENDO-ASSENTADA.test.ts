@@ -5,8 +5,8 @@ import { describe, expect, it } from 'vitest';
 import { gameData } from '../src/sim/data';
 import { step } from '../src/sim/tick';
 import { chaveDeTile, tilesDaPorta } from '../src/sim/estradas';
-import { estagiosDaRuaEmObra } from '../src/render/rua-em-obra';
-import type { EstagioDaRua } from '../src/render/rua-em-obra';
+import { estagiosDaRuaEmObra } from '../src/tela/rua-em-obra';
+import type { EstagioDaRua } from '../src/tela/rua-em-obra';
 import { inicial, tile } from './helpers/jobs-cenario';
 import { gravarEvidencia } from './helpers/evidence';
 

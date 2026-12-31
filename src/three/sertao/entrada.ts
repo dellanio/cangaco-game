@@ -3,7 +3,7 @@
 import './interface/pele.css';
 import './interface/gibao.css';
 import { arrumarMenu, encherTrilhos } from './interface/arrumacao';
-import { iniciarSeHouverWebgl } from '../../render/webgl';
+import { iniciarSeHouverWebgl } from '../../tela/webgl';
 import { abreNoMenu, escolhaDaUrl, estadoDaEscolha, estadoNovo, opcoesDeNivelNaTela, opcoesDePazNaTela } from '../../escolha-da-partida';
 import type { EscolhaDaPartida } from '../../escolha-da-partida';
 import { lerGavetas, lerUltimoSave } from '../../arquivo-da-partida';

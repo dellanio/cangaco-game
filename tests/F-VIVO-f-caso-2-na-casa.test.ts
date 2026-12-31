@@ -14,10 +14,10 @@ import { step } from '../src/sim/tick';
 import { gameData } from '../src/sim/data';
 import { canPlace } from '../src/sim/placement';
 import { salvar } from '../src/sim/save';
-import { dadosDoTrabalho } from '../src/render/predios';
-import type { Manifesto } from '../src/render/manifesto';
-import { quadroDeTrabalho, quadroOcioso } from '../src/render/trabalho';
-import type { DadosDoTrabalho, QuadroDeTrabalho } from '../src/render/trabalho';
+import { dadosDoTrabalho } from '../src/tela/predios';
+import type { Manifesto } from '../src/tela/manifesto';
+import { quadroDeTrabalho, quadroOcioso } from '../src/tela/trabalho';
+import type { DadosDoTrabalho, QuadroDeTrabalho } from '../src/tela/trabalho';
 import { cenarioDeCanavial, cenarioDePedreira, comProdutorOcupado, pedreiraDaVila } from './helpers/producao-cenario';
 import { gravarEvidencia } from './helpers/evidence';
 

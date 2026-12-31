@@ -1,7 +1,7 @@
 // K-ARTE-RISCO-NA-LUTA — quem esta caindo e quem ameaca a tropa se veem no chao, cada um com a forma dele.
 import type { InstancedBufferGeometry, Mesh } from 'three';
 import { describe, expect, it } from 'vitest';
-import { faixaDaVida } from '../../src/render/faixa-da-vida';
+import { faixaDaVida } from '../../src/tela/faixa-da-vida';
 import { gameData } from '../../src/sim/data';
 import { FSM_EM_CARGA } from '../../src/sim/carga';
 import type { GameState, Unidade } from '../../src/sim/state';

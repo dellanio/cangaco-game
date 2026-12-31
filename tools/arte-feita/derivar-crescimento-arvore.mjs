@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto';
 import process from 'node:process';
 import { Buffer } from 'node:buffer';
 import { decodePng, encodePng } from '../skills/pianco-sprite-tools/scripts/png-rgba.mjs';
-import { ESTADOS_DE_CRESCIMENTO, escalaDoPlaceholder } from '../src/render/crescimento.ts';
+import { ESTADOS_DE_CRESCIMENTO, escalaDoPlaceholder } from '../src/tela/crescimento.ts';
 import { bleedRgba } from './png-bleed.mjs';
 
 const raiz = resolve(process.argv[2]);

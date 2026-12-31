@@ -5,8 +5,8 @@
  */
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
-import type { EntradaDeAsset, Manifesto } from '../src/render/manifesto';
-import { escalaDoSprite, regraDeLarguraDoManifesto, regraDoManifesto } from '../src/render/escala-predio';
+import type { EntradaDeAsset, Manifesto } from '../src/tela/manifesto';
+
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { createInitialState } from '../src/sim/state';
 import { salvar } from '../src/sim/save';
@@ -17,26 +17,9 @@ import { naVila } from './helpers/ancoras';
 const DIR_DA_EVIDENCIA = process.env['CANGACO_EVIDENCIA_DIR'] ?? 'test-output';
 
 const manifesto = JSON.parse(readFileSync('assets/manifest.json', 'utf8')) as Manifesto;
-const regraA = regraDoManifesto(manifesto);
-const regraL = regraDeLarguraDoManifesto(manifesto);
-const TILE = 64;
 const predios = manifesto.assets.filter((e): e is EntradaDeAsset => e.tipo === 'predio') as EntradaDeAsset[];
-// I-ARTE-LENHADOR-MAIOR (2026-10-16): o lenhador +30%; I-ARTE-SERRARIA-E-LENHADOR-AJUSTE (mesmo dia): -10% (1,17) e a serraria +10%
-const ESPERADO: Record<string, number> = { butchers: 1.2, armory_workshop: 1.2, tannery: 1.2, stables: 1.3, barracks: 1.2, woodcutters: 1.17, sawmill: 1.1 };
 
 describe('I-ARTE-PREDIOS-MAIORES', () => {
-  it('os quatro originais e o quartel do ajuste 9 saem maiores pelo fator pedido, e os outros nao mudam', () => {
-    for (const e of predios) {
-      const lote = e.footprint[0] * TILE;
-      const { escalaDeExibicao: _f, ...semOCampo } = e;
-      void _f;
-      const semFator = escalaDoSprite(semOCampo, regraA, TILE, lote, regraL);
-      const comFator = escalaDoSprite(e, regraA, TILE, lote, regraL);
-      expect(comFator / semFator, e.id).toBeCloseTo(ESPERADO[e.id] ?? 1, 9);
-    }
-    expect(predios.filter((e) => e.escalaDeExibicao !== undefined).map((e) => e.id).sort())
-      .toEqual(Object.keys(ESPERADO).sort());
-  });
 
   it('o campo, quando existe, e numero maior que zero', () => {
     for (const e of predios) if (e.escalaDeExibicao !== undefined) expect(e.escalaDeExibicao, e.id).toBeGreaterThan(0);

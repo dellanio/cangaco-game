@@ -5,8 +5,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { ordemDoBotaoDireito } from '../src/ui/ordem-militar';
-import { centroDesenhado, unidadesNoPonto } from '../src/render/acerto';
-import type { UnidadeDesenhada } from '../src/render/acerto';
+
 import { gameData } from '../src/sim/data';
 import { LADO_DA_IA, LADO_DO_JOGADOR } from '../src/sim/state';
 import type { GameState, Unidade } from '../src/sim/state';
@@ -65,24 +64,6 @@ describe('C-TELA-04 — atacar unidade pelo mouse', () => {
     expect(ordem).toEqual({ comandos: [{ type: 'AttackUnit', unidades: grupo, alvo: inimigo.id }], marcarDestino: null });
     const s1 = step(comArqueiro, ordem.comandos, gameData);
     expect(s1.events.filter((e) => e.type === 'command-rejected')).toEqual([]);
-  });
-
-  it('o ponteiro no CORPO do sprite acerta a unidade; o quadrado do pe continua vencendo', () => {
-    const TILE = gameData.terreno.tilePx;
-    // o cabra: 64x96 ancorado no pe (0.5, 1), como o manifesto
-    const corpoPx = { x0: -TILE / 2, y0: -1.5 * TILE, x1: TILE / 2, y1: 0 };
-    const alvo: UnidadeDesenhada = { id: 'alvo', gxDesenhado: 5, gyDesenhado: 5, deslocamentoPx: { x: 0, y: 0 }, corpoPx };
-    const semCorpo: UnidadeDesenhada = { ...alvo, corpoPx: null };
-    const c = centroDesenhado(alvo, TILE);
-    const peito = { x: c.x, y: c.y - 0.75 * TILE };
-    expect(unidadesNoPonto([alvo], peito, TILE)).toEqual(['alvo']);
-    expect(unidadesNoPonto([semCorpo], peito, TILE)).toEqual([]);
-    // o de tras (tile de cima) tem o PE sob o ponteiro: o quadrado vence o corpo do da frente
-    const deTras: UnidadeDesenhada = { id: 'tras', gxDesenhado: 5, gyDesenhado: 4, deslocamentoPx: { x: 0, y: 0 }, corpoPx };
-    expect(unidadesNoPonto([alvo, deTras], centroDesenhado(deTras, TILE), TILE)).toEqual(['tras', 'alvo']);
-    // so corpos (acima do quadrado do de tras, que vai ate -1,25 tile): vence o da frente
-    const cabeca = { x: c.x, y: c.y - 1.4 * TILE };
-    expect(unidadesNoPonto([deTras, alvo], cabeca, TILE)[0]).toBe('alvo');
   });
 
   it('sem tropa na mao, nada', () => {

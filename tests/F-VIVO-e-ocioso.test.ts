@@ -15,12 +15,12 @@ import { step } from '../src/sim/tick';
 import { gameData } from '../src/sim/data';
 import { canPlace } from '../src/sim/placement';
 import { salvar } from '../src/sim/save';
-import { dadosDoTrabalho } from '../src/render/predios';
-import type { Manifesto } from '../src/render/manifesto';
-import { LACOS_DO_OCIOSO, ID_DO_OCIOSO } from '../src/render/manifesto-camadas';
-import { quadroDeTrabalho, quadroOcioso, TICKS_POR_QUADRO } from '../src/render/trabalho';
-import type { DadosDoTrabalho } from '../src/render/trabalho';
-import { dentroDaCasa, unidadesInvisiveis } from '../src/render/visibilidade';
+import { dadosDoTrabalho } from '../src/tela/predios';
+import type { Manifesto } from '../src/tela/manifesto';
+import { LACOS_DO_OCIOSO, ID_DO_OCIOSO } from '../src/tela/manifesto-camadas';
+import { quadroDeTrabalho, quadroOcioso, TICKS_POR_QUADRO } from '../src/tela/trabalho';
+import type { DadosDoTrabalho } from '../src/tela/trabalho';
+import { dentroDaCasa, unidadesInvisiveis } from '../src/tela/visibilidade';
 import {
   cenarioDeFazenda, cenarioDePedreira, cenarioDeSerraria, comEntrada, comProdutorOcupado, pedreiraDaVila, semAUnidade, semOcupante,
 } from './helpers/producao-cenario';

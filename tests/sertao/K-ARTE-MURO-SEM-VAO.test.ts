@@ -96,7 +96,7 @@ describe('K-ARTE-MURO-SEM-VAO', () => {
   it('a rua da capital e calcada de quadra a quadra, com beira e meio; a praca e as outras fases nao', async () => {
     vi.resetModules();
     const sim = await import('../../src/sim/data'); sim.usarDadosDaFase(CAPITAL, dadosDaFase(CAPITAL));
-    const { terrenoDeRender } = await import('../../src/render/mapa');
+    const { terrenoDeRender } = await import('../../src/tela/mapa');
     const { codigos, tipos } = terrenoDeRender; const { largura, altura } = sim.gameData.mapa; const d = sim.gameData;
     const p = deFase(CAPITAL);
     expect(p.ruas.length).toBeGreaterThan(10);

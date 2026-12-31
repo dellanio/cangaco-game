@@ -6,10 +6,7 @@ import cfg from '../data/agua-pintada-piloto.json';
 import piloto from '../assets/depuracao/pintados/agua-manifesto.json';
 import normal from '../assets/manifest.json';
 import {decodePng} from '../skills/pianco-sprite-tools/scripts/png-rgba.mjs';
-import {texturasDaAguaPintada} from '../src/render/agua-pintada-piloto';
-import {texturasParaCarregar} from '../src/render/sprites';
-import type {Manifesto} from '../src/render/manifesto';
-import {recursoSubmerso} from '../src/render/recurso-submerso';
+
 const sha=(p:string)=>createHash('sha256').update(readFileSync('assets/'+p)).digest('hex');
 const ler=(p:string)=>decodePng(readFileSync('assets/'+p));
 const estados=['padrao','v1','v2','v3',...Array.from({length:16},(_,i)=>'borda-m'+i)];
@@ -37,12 +34,5 @@ describe('I-ARTE-AGUA-PINTADA — superficies e margem seca',()=>{
  });
  itFontes('16mascaras corretas,centro livre,m0transparente;mesma regra nos masters',()=>{
   for(let mask=0;mask<16;mask++){const v=(cfg.arquivos as Record<string,{arquivo:string;master:string}>)['borda-m'+mask]!;for(const arquivo of[v.arquivo,v.master]){const a=ler(arquivo),n=a.width,alpha=(x:number,y:number)=>a.data[(y*n+x)*4+3]!;expect(alpha(Math.floor(n/2),Math.floor(n/2))).toBe(0);for(const[bit,x,y]of[[1,Math.floor(n/2),0],[2,n-1,Math.floor(n/2)],[4,Math.floor(n/2),n-1],[8,0,Math.floor(n/2)]] as const)expect(alpha(x,y)>=128).toBe(Boolean(mask&bit));if(mask===0)for(let i=3;i<a.data.length;i+=4)expect(a.data[i]).toBe(0);}}
- });
- it('loader so substitui os20estados existentes da agua;normal e peixe preservados',()=>{
-  const old=cfg.entradaNormal,m={versao:1,assets:[old]} as unknown as Manifesto,urls=Object.fromEntries(Object.values(old.estados).map(p=>[p,'normal:'+p]));
-  expect(Object.keys(texturasDaAguaPintada).sort()).toEqual(estados.map(s=>'terreno:agua:'+s).sort());
-  const a=texturasParaCarregar(m,urls,new Set(),undefined,{}),b=texturasParaCarregar(m,urls,new Set(),undefined,{...texturasDaAguaPintada,'terreno:agua:outono':'indevido'});expect(a).toHaveLength(20);expect(b).toHaveLength(20);
-  for(const[s,v]of Object.entries(cfg.arquivos)){expect(a.find(t=>t.chave==='terreno:agua:'+s)!.url).toBe('normal:'+(old.estados as Record<string,string>)[s]);expect(b.find(t=>t.chave==='terreno:agua:'+s)!.url).toContain(v.arquivo);}
-  expect(recursoSubmerso('fish')).toBe(true);expect(recursoSubmerso('stone')).toBe(false);
  });
 });

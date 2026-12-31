@@ -12,12 +12,12 @@ import { describe, it, expect } from 'vitest';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import type { GameState, Predio } from '../src/sim/state';
 import { salvar } from '../src/sim/save';
-import type { Manifesto } from '../src/render/manifesto';
-import { dadosDasPilhas, dadosDosAnimais, dadosDoTrabalho } from '../src/render/predios';
-import { quadroDeTrabalho } from '../src/render/trabalho';
-import { pilhasDoPredio } from '../src/render/pilhas';
-import { animaisDoCurral } from '../src/render/animais';
-import { CASO_DO_PREDIO } from '../src/render/manifesto-camadas';
+import type { Manifesto } from '../src/tela/manifesto';
+import { dadosDasPilhas, dadosDosAnimais, dadosDoTrabalho } from '../src/tela/predios';
+import { quadroDeTrabalho } from '../src/tela/trabalho';
+import { pilhasDoPredio } from '../src/tela/pilhas';
+import { animaisDoCurral } from '../src/tela/animais';
+import { CASO_DO_PREDIO } from '../src/tela/manifesto-camadas';
 import {
   avancar, cenarioDaAldeiaDaSerra, cenarioDaCadeiaDaCarne, cenarioDaCadeiaDoOuro, cenarioDePedreira,
 } from './helpers/producao-cenario';

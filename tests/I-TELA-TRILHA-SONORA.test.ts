@@ -4,11 +4,11 @@
  */
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { criarFundoSonoro, passarFaixa, proximaFaixa, TRILHA_INICIAL } from '../src/render/fundo-sonoro';
-import type { DadosDoFundo, TocadorDeFaixa, TocadorDeLaco } from '../src/render/fundo-sonoro';
+import { criarFundoSonoro, passarFaixa, proximaFaixa, TRILHA_INICIAL } from '../src/tela/fundo-sonoro';
+import type { DadosDoFundo, TocadorDeFaixa, TocadorDeLaco } from '../src/tela/fundo-sonoro';
 import { createInitialState } from '../src/sim/state';
 import { validarSom } from '../tools/data-rules.js';
-import { EVENTOS_DA_SIM } from '../src/render/eventos-da-sim';
+import { EVENTOS_DA_SIM } from '../src/tela/eventos-da-sim';
 
 const som = JSON.parse(readFileSync('data/som.json', 'utf8')) as DadosDoFundo & Record<string, unknown>;
 const manifesto = JSON.parse(readFileSync('assets/manifest.json', 'utf8')) as Record<string, unknown>;

@@ -2,8 +2,8 @@
 import { describe, expect, it } from 'vitest';
 import tabelaDeSom from '../../data/som.json';
 import type { Ferramenta } from '../../src/input/ferramenta';
-import { fontesDeTrabalho } from '../../src/render/som-do-trabalho';
-import type { DadosDoTrabalho } from '../../src/render/som-do-trabalho';
+import { fontesDeTrabalho } from '../../src/tela/som-do-trabalho';
+import type { DadosDoTrabalho } from '../../src/tela/som-do-trabalho';
 import type { Command } from '../../src/sim/commands';
 import { gameData } from '../../src/sim/data';
 import { chaveDeTile } from '../../src/sim/estradas';

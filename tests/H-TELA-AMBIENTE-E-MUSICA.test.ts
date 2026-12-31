@@ -16,10 +16,10 @@ import { LADO_DA_IA, LADO_DO_JOGADOR } from '../src/sim/state';
 import type { GameEvent, GameState } from '../src/sim/state';
 import {
   SILENCIO, bodegaNaVista, criarFundoSonoro, faixaDaMusica, houveLutaPertoDaVila, misturar,
-} from '../src/render/fundo-sonoro';
-import type { DadosDoFundo, Niveis } from '../src/render/fundo-sonoro';
+} from '../src/tela/fundo-sonoro';
+import type { DadosDoFundo, Niveis } from '../src/tela/fundo-sonoro';
 import { validarSom } from '../tools/data-rules.js';
-import { EVENTOS_DA_SIM } from '../src/render/eventos-da-sim';
+import { EVENTOS_DA_SIM } from '../src/tela/eventos-da-sim';
 import tabelaJson from '../data/som.json';
 import { gravarEvidencia } from './helpers/evidence';
 

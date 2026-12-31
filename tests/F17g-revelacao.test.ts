@@ -11,11 +11,11 @@
  * o fallback decidido pelo operador. Os dois lados, como a F17f fez.
  */
 import { describe, it, expect } from 'vitest';
-import { revelacaoDaObra, chaveDaRevelacao } from '../src/render/estagio-obra';
-import type { Fracao, RevelacaoDaObra } from '../src/render/estagio-obra';
-import { aparenciaDoPredio } from '../src/render/predios';
-import { assetDoPredio, temParDeRevelacao, CHAVES_DA_REVELACAO } from '../src/render/manifesto';
-import type { EntradaDeAsset, Manifesto } from '../src/render/manifesto';
+import { revelacaoDaObra, chaveDaRevelacao } from '../src/tela/estagio-obra';
+import type { Fracao, RevelacaoDaObra } from '../src/tela/estagio-obra';
+import { aparenciaDoPredio } from '../src/tela/predios';
+import { assetDoPredio, temParDeRevelacao, CHAVES_DA_REVELACAO } from '../src/tela/manifesto';
+import type { EntradaDeAsset, Manifesto } from '../src/tela/manifesto';
 import manifestoJson from '../assets/manifest.json';
 import { gravarEvidencia } from './helpers/evidence';
 

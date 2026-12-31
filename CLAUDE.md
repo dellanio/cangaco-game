@@ -23,7 +23,7 @@ releia a seção 0 do GDD.
 Estas três regras existem para que o trabalho seja verificável sem um humano
 olhando a tela. Quebrar qualquer uma delas invalida a sessão.
 
-1. **A simulação é pura.** `src/sim/` não importa `phaser`, não toca em `window`,
+1. **A simulação é pura.** `src/sim/` não importa nada de desenho nem de interface, não toca em `window`,
    `document`, `canvas` ou `performance`. Roda em Node, num teste, sem tela.
 2. **A simulação é determinística.** Passo de tempo fixo. Todo aleatório vem de
    um RNG semeado (`sim/rng.ts`). Mesmo estado inicial + mesma lista de comandos
@@ -47,13 +47,10 @@ src/
     jobs.ts         JobBoard: criação, claim, release, reserva
     units/          FSMs por tipo de unidade
     rng.ts          RNG semeado (mulberry32 ou xorshift)
-  render/         Phaser padrão. Lê o estado, desenha. Não decide nada.
-  three/          adaptador Three.js opt-in, sem estado autoritativo; lê a mesma sim.
-                  three.html + vite.three.config.mts -> dist-three/.
-                  UI DOM/input existentes reaproveitados; testes, assets copiados
-                  e configuração auditados. src/sim e data permanecem intocados.
-    scenes/
-    grid.ts         conversão grid <-> tela, depth sorting
+  tela/           o que a tela usa e não é Three.js: diagnóstico, som, minimapa,
+                  medidores. Lê o estado; não decide nada.
+  three/sertao/   o desenho em Three.js. Lê o estado e desenha; sem estado
+                  autoritativo. A página é `index.html`.
   ui/             HUD, menus, painéis. Emite comandos, não muta estado.
   input/          mouse/teclado -> commands.ts
 data/             buildings.json, units.json, recipes.json, costs.json
@@ -71,30 +68,10 @@ Nunca o inverso. Render e UI jamais escrevem em `GameState`.
 
 - TypeScript estrito (`strict: true`, sem `any` em `sim/`).
 - Vite para build e dev server.
-- Phaser 3 **apenas** em `src/render/`. A projeção é **top-down 3/4 sobre grid
-  ortogonal**, como no jogo original: use o tilemap ortogonal da API de Tilemap.
-  Não instale plugins isométricos e não use tiles em losango. A arte é desenhada
-  em ângulo; o grid por baixo é quadrado.
-- Three.js apenas em `src/three/**`, opt-in via `three.html` e build separado
-  `vite.three.config.mts` → `dist-three/`, com câmera ortográfica sobre o mesmo
-  grid. Phaser segue padrão; testes, assets copiados e config são auditados.
-- Composição Three (D-065, MIG-002-I): `src/three/layers/contracts.ts` define
-  `FrameContext`, `RenderLayer`, `LayerDependencies` e `LayerFactory`;
-  `src/three/assets/catalog.ts` define `AssetDescriptor`, `AssetCatalog`,
-  `AssetInstance` e `AssetProvider`.
-  - `RenderLayer.sync(previous, current)` roda por notificação da sessão, uma vez
-    por estado novo; `draw(context)` só no rAF; `reset()` e `dispose()` pela
-    composição. Depois de substituição de estado (gaveta, relato, nova partida,
-    harness), mesmo com tick e IDs iguais, a camada recebe `reset()` e depois
-    `sync(null, current)`.
-  - Picking: pixels CSS → raycast no plano Y=0 → célula do grid. Nunca pelo
-    footprint artístico do modelo.
-  - Geometria e texturas compartilhadas pelo AssetProvider; skeleton e mixer por
-    unidade.
-  - Só o integrador (INT) consolida catálogo/MANIFEST/BUDGET e retira o desenho
-    monolítico substituído por camada. Detalhes: plano de migração §5.
-  - Nada disto muda as três invariantes (§2), o fluxo input → comando →
-    `sim.step()` → render (§3) nem a projeção 3/4 sobre grid ortogonal acima.
+- **Three.js em `src/three/sertao/`** é o único desenho do jogo (decisão do operador, 2026-12-29;
+  o 2D em Phaser e o 3D anterior saíram e estão na tag `arquivo/jogo-phaser`). Câmera ortográfica
+  sobre o **grid ortogonal**, em 3/4, como no jogo original: o grid é quadrado, sem tiles em losango.
+  `index.html` → `dist/` (`npm run build`) ou `dist-sertao/` (`npm run build:sertao`).
 - Vitest para testes.
 - Playwright para screenshot e verificação visual.
 - Sem framework de UI pesado. HTML/CSS sobre o canvas resolve o HUD.
@@ -211,7 +188,7 @@ Uma feature só pode ser marcada `"passes": true` em `test-results.json` quando
       evidência aberta pela ferramenta Read: log de resultado, JSON de estado ou
       screenshot em `screenshots/`.
 - [ ] `npm run validate:data` passa (dados batem com o schema).
-- [ ] Nenhum import de `phaser` em `src/sim/`.
+- [ ] Nenhum import de `phaser` (o lint recusa em qualquer lugar) nem de desenho em `src/sim/`.
 - [ ] Commit feito.
 
 "Compilou" não é pronto. "O teste unitário passou mas a tela está preta" não é
@@ -314,15 +291,15 @@ o mesmo jogo, não estilos paralelos. Elas substituem a `pianco-art-pipeline` (i
 
 ## 10. Anti-padrões (recusar, mesmo se parecer mais rápido)
 
-- Lógica de jogo dentro de `Scene.update()` ou de um `Sprite`.
-- Sprite ou objeto do Phaser guardando estado de jogo.
+- Lógica de jogo dentro do laço de desenho ou de um objeto da cena.
+- Objeto de desenho guardando estado de jogo.
 - `Math.random()` ou `Date.now()` em `sim/`.
 - Número de balanceamento hardcoded em `.ts`.
 - Unidade varrendo o mapa para escolher tarefa sem passar pelo JobBoard.
 - Prédio que nasce sem comando do jogador. A cidade não se expande sozinha.
 - Refatoração ampla não pedida. Se você acha que precisa, escreva em
   `PROGRESS.md` e pare.
-- Tocar em `src/render/` e `src/sim/` na mesma feature, salvo quando o
+- Tocar no desenho (`src/three/sertao/`, `src/tela/`) e em `src/sim/` na mesma feature, salvo quando o
   `BUILD_PLAN.md` disser explicitamente que a feature é de integração.
 - `git push --force`, reescrever histórico, mexer em `.claude/`.
 - - Desativar, ignorar ou excluir código da verificação para fazer o `npm run verify` passar. Configure a regra para o caso legítimo, ou pare e reporte. Ampliar `ignores`, usar `skip` em teste ou `eslint-disable` é mudança de escopo, não correção.

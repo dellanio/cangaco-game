@@ -1,6 +1,5 @@
-import { mascarasDoSoloPintado } from '../src/render/mistura-do-solo-pintado';
-import { mascarasDaBorda } from '../src/render/terreno-natural';
-import natural from '../data/terreno-natural.json';
+
+
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {describe,it,expect} from 'vitest';
@@ -9,9 +8,7 @@ import cfg from '../data/solo-seco-pintado-piloto.json';
 import piloto from '../assets/depuracao/pintados/solo-seco-manifesto.json';
 import normal from '../assets/manifest.json';
 import {decodePng} from '../skills/pianco-sprite-tools/scripts/png-rgba.mjs';
-import {texturasDoSoloSecoPintado} from '../src/render/solo-seco-pintado-piloto';
-import {texturasParaCarregar} from '../src/render/sprites';
-import type {Manifesto} from '../src/render/manifesto';
+
 interface Arquivo {readonly arquivo:string;readonly master:string;readonly sha256:string;readonly sha256Master:string}
 const arquivos=cfg.arquivos as Record<string,Record<string,Arquivo>>;
 const sha=(p:string)=>createHash('sha256').update(readFileSync('assets/'+p)).digest('hex');
@@ -45,22 +42,5 @@ describe('I-ARTE-SOLO-SECO-PINTADO — superficiessecas e bordas',()=>{
  });
  itFontes('bordas recortam a mesma terra castanha,sem introduzir franja verde por cor',()=>{
   for(const pasta of['arquivo','master'] as const){const solo=ler(arquivos.grama!.padrao![pasta]);for(const id of['areia','rocha'])for(let mask=0;mask<16;mask++){const a=ler(arquivos[id]!['borda-grama-m'+mask]![pasta]);let divergentes=0;for(let p=0;p<a.data.length;p+=4)for(let k=0;k<3;k++)if(a.data[p+k]!==solo.data[p+k])divergentes++;expect(divergentes,id+' m'+mask+' '+pasta).toBe(0);}}
- });
- it('loader mudasomente40URLs;rocha4normal e outrosestadosconservados',()=>{
-  const old=Object.values(cfg.entradasNormais),m={versao:1,assets:old} as unknown as Manifesto,urls=Object.fromEntries(old.flatMap(a=>Object.values(a.estados).map(p=>[p,'normal:'+p])));
-  const esperado=Object.entries(arquivos).flatMap(([id,estados])=>Object.keys(estados).map(s=>'terreno:'+id+':'+s));expect(Object.keys(texturasDoSoloSecoPintado).sort()).toEqual(esperado.sort());
-  const a=texturasParaCarregar(m,urls,new Set(),undefined,{}),b=texturasParaCarregar(m,urls,new Set(),undefined,{...texturasDoSoloSecoPintado,'terreno:grama:outono':'indevido'});expect(a).toHaveLength(44);expect(b).toHaveLength(44);
-  for(const e of old)for(const[s,p]of Object.entries(e.estados)){const chave='terreno:'+e.id+':'+s,v=arquivos[e.id]![s];expect(a.find(t=>t.chave===chave)!.url).toBe('normal:'+p);expect(b.find(t=>t.chave===chave)!.url).toBe(v?texturasDoSoloSecoPintado[chave]:'normal:'+p);}
- });
- it('mistura continua atravessa limite grama/areia;sonda antiga acusa salto e outrosdominios ficam livres',()=>{
-  const n=natural.amostrasPorTile,w=4*n,h=n,tipo=(gx:number):'grama'|'areia'|'outro'=>gx===0?'grama':gx===1?'areia':'outro';
-  const g=medidas(ler(arquivos.grama!.padrao!.arquivo)).rgb,a=medidas(ler(arquivos.areia!.padrao!.arquivo)).rgb;
-  const misturar=(base:number[],alfa:number,frente:number[])=>base.map((v,i)=>v*(1-alfa)+frente[i]!*alfa);
-  for(const f of[0,.25,.5,.75,1]){const campo={largura:w,altura:h,areia:new Float32Array(w*h).fill(f)},antes=new Float32Array(campo.areia),m=mascarasDoSoloPintado(campo,tipo,n);
-   for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=y*w+x;if(x<2*n){expect(m.grama[i]).toBe(255);expect(m.areia[i]).toBe(Math.round(f*255));}else{expect(m.grama[i]).toBe(0);expect(m.areia[i]).toBe(0);}}
-   expect(campo.areia).toEqual(antes);const esquerda=n-1,direita=n;expect(misturar(g,m.areia[esquerda]!/255,a)).toEqual(misturar(g,m.areia[direita]!/255,a));
-   const velha=mascarasDaBorda(campo,tipo,n),alphaA=(velha.areia[esquerda]!+velha.areia[direita]!)/(2*255),alphaG=(velha.grama[esquerda]!+velha.grama[direita]!)/(2*255);
-   const oldG=misturar(misturar(g,alphaA,a),alphaG,g),oldA=misturar(misturar(a,alphaA,a),alphaG,g);expect(oldG.some((v,i)=>Math.abs(v-oldA[i]!)>1)).toBe(true);
-  }
  });
 });

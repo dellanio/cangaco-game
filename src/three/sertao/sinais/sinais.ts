@@ -1,7 +1,7 @@
 // O que o jogador precisa enxergar da propria mao: quem esta escolhido, para onde vai, onde a obra cabe e por que nao cabe.
 import type { IUniform, Scene } from 'three';
-import { previaDeAlcance } from '../../../render/alcance-de-colheita';
-import { faixaDaVida } from '../../../render/faixa-da-vida';
+import { previaDeAlcance } from '../../../tela/alcance-de-colheita';
+import { faixaDaVida } from '../../../tela/faixa-da-vida';
 import { gameData } from '../../../sim/data';
 import type { GameState } from '../../../sim/state';
 import { corDoBando } from '../cores';

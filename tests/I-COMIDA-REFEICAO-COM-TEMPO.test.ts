@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { gameData } from '../src/sim/data';
 import { step } from '../src/sim/tick';
-import { unidadesInvisiveis } from '../src/render/visibilidade';
+import { unidadesInvisiveis } from '../src/tela/visibilidade';
 import { bodegaDoCenario } from './helpers/bodega-cenario';
 import { violacoesDeInvariantes } from './helpers/jobs-invariantes';
 import { gravarEvidencia } from './helpers/evidence';

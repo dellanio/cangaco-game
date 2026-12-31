@@ -13,10 +13,10 @@ import type { GameState, PredioCompleto } from '../src/sim/state';
 import { step } from '../src/sim/tick';
 import { gameData } from '../src/sim/data';
 import { salvar } from '../src/sim/save';
-import { dadosDosAnimais } from '../src/render/predios';
-import type { Manifesto } from '../src/render/manifesto';
-import { animaisDoCurral, curralDesenhado } from '../src/render/animais';
-import type { AnimalDoCurral, DadosDosAnimais } from '../src/render/animais';
+import { dadosDosAnimais } from '../src/tela/predios';
+import type { Manifesto } from '../src/tela/manifesto';
+import { animaisDoCurral, curralDesenhado } from '../src/tela/animais';
+import type { AnimalDoCurral, DadosDosAnimais } from '../src/tela/animais';
 import { cenarioDaCadeiaDaCarne } from './helpers/producao-cenario';
 import { gravarEvidencia } from './helpers/evidence';
 

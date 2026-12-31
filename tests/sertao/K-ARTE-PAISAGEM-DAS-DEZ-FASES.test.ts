@@ -7,7 +7,7 @@ import type { GameData } from '../../src/sim/data/types';
 import { dadosDaFase, faseDaCampanha } from '../../src/sim/fase';
 import { hashDoEstado } from '../../src/sim/hash-do-estado';
 import { ehTransponivel, tipoDoTile } from '../../src/sim/mapa';
-import { terrenoDeRender } from '../../src/render/mapa';
+import { terrenoDeRender } from '../../src/tela/mapa';
 import { criarAlturas, POR_CELULA, RECUO_DA_AGUA } from '../../src/three/sertao/mundo/alturas';
 import type { Alturas } from '../../src/three/sertao/mundo/alturas';
 import { criarPaisagem, PECAS } from '../../src/three/sertao/mundo/paisagem';

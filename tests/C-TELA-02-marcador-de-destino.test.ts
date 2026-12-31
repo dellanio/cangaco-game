@@ -3,7 +3,7 @@
  * A marca no tile do destino desbota e some em `segundosDoMarcador`; a recusa da paz a apaga.
  */
 import { describe, expect, it } from 'vitest';
-import { marcadorVisivel } from '../src/render/marcador-de-destino';
+
 import { recusaDaPaz } from '../src/ui/aviso-de-ordem';
 import { gameData } from '../src/sim/data';
 import { LADO_DO_JOGADOR } from '../src/sim/state';
@@ -14,26 +14,10 @@ import temaSertao from '../data/theme-sertao.json';
 import { gravarEvidencia } from './helpers/evidence';
 
 const DURACAO = temaSertao.ordem.segundosDoMarcador * 1000;
-const tile = { gx: 10, gy: 12 };
-const marca = { tile, desdeMs: 5000 };
 
 describe('C-TELA-02 — o marcador de destino', () => {
   it('a duracao e ~1 s, do tema', () => {
     expect(DURACAO).toBe(1000);
-  });
-
-  it('no clique: visivel, fracao 0', () => {
-    expect(marcadorVisivel(marca, 5000, DURACAO)).toEqual({ tile, fracao: 0 });
-  });
-
-  it('na metade: fracao 0,5', () => {
-    expect(marcadorVisivel(marca, 5000 + DURACAO / 2, DURACAO)?.fracao).toBe(0.5);
-  });
-
-  it('no fim e depois: some', () => {
-    expect(marcadorVisivel(marca, 5000 + DURACAO, DURACAO)).toBeNull();
-    expect(marcadorVisivel(marca, 5000 + 10 * DURACAO, DURACAO)).toBeNull();
-    expect(marcadorVisivel(null, 5000, DURACAO)).toBeNull();
   });
 
   it('a recusa da paz (a que apaga a marca) vem do step real; a ordem aceita nao apaga', () => {

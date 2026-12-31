@@ -25,7 +25,7 @@ import { receitaDoTipo } from '../src/sim/producao';
 import {
   colheitaAoAlcanceDaCaixa, disponivelAoAlcance, tilesDeColheita, tilesDeColheitaNaCaixa,
 } from '../src/sim/recursos';
-import { corDoRecurso, nomeDoRecurso, previaDeAlcance, rotuloDoAlcance } from '../src/render/alcance-de-colheita';
+import { corDoRecurso, nomeDoRecurso, previaDeAlcance, rotuloDoAlcance } from '../src/tela/alcance-de-colheita';
 import { comJazida } from './helpers/producao-cenario';
 import { LADO_DO_JOGADOR } from '../src/sim/state';
 

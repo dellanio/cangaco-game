@@ -17,10 +17,10 @@ import {
 } from '../src/preferencias-de-som';
 import type { PreferenciasDeSom, VolumePadrao } from '../src/preferencias-de-som';
 import type { Gaveta } from '../src/arquivo-da-partida';
-import { criarCamadaDeSom } from '../src/render/som';
-import type { TabelaDeSom } from '../src/render/som';
+import { criarCamadaDeSom } from '../src/tela/som';
+import type { TabelaDeSom } from '../src/tela/som';
 import { validarSom } from '../tools/data-rules.js';
-import { EVENTOS_DA_SIM } from '../src/render/eventos-da-sim';
+import { EVENTOS_DA_SIM } from '../src/tela/eventos-da-sim';
 import tabelaJson from '../data/som.json';
 import { gravarEvidencia } from './helpers/evidence';
 

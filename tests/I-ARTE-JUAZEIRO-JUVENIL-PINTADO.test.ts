@@ -20,7 +20,7 @@ import {salvar,carregar} from '../src/sim/save';
 import {especieNoTile} from '../src/sim/caatinga';
 import {naVila} from './helpers/ancoras';
 import {condicaoCheiaDoTipo} from '../src/sim/condicao';
-import {estadoDeCrescimento,temArteJuvenilDaEspecie} from '../src/render/crescimento';
+import {estadoDeCrescimento,temArteJuvenilDaEspecie} from '../src/tela/crescimento';
 const sha=(p:string):string=>createHash('sha256').update(readFileSync('assets/'+p)).digest('hex');
 function caixa(a:ReturnType<typeof decodePng>){let x0=a.width,y0=a.height,x1=-1,y1=-1;for(let y=0;y<a.height;y++)for(let x=0;x<a.width;x++)if(a.data[(y*a.width+x)*4+3]!>=cfg.limiar){x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);}return{x0,y0,x1,y1,w:x1-x0+1,h:y1-y0+1};}
 describe('I-ARTE-JUAZEIRO-JUVENIL-PINTADO — tres desenhos proprios no relogio real',()=>{

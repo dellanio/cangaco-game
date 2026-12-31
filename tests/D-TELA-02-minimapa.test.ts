@@ -3,8 +3,8 @@
  * aritmetica e de `render/minimapa.ts`; o desenho e o clique vao no roteiro.
  */
 import { describe, expect, it } from 'vitest';
-import { enquadrar, pixelsDoTerreno, retanguloNoMinimapa, tileDoMinimapa, vistaEmTiles } from '../src/render/minimapa';
-import { configDoMapa, terrenoDeRender } from '../src/render/mapa';
+import { enquadrar, pixelsDoTerreno, retanguloNoMinimapa, tileDoMinimapa, vistaEmTiles } from '../src/tela/minimapa';
+import { configDoMapa, terrenoDeRender } from '../src/tela/mapa';
 import { gravarEvidencia } from './helpers/evidence';
 
 const { largura, altura, tilePx } = configDoMapa;

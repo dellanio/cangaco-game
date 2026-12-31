@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { estagioDaObra, estaEmObra } from '../src/render/estagio-obra';
+import { estagioDaObra, estaEmObra } from '../src/tela/estagio-obra';
 
 // F17e: os tres estagios da F11c viraram seis (cinco em obra + completo). O que
 // a F11c fixou continua valendo e e o que este arquivo guarda — "nada martelado",
@@ -28,7 +28,7 @@ describe('F11c — estagioDaObra: aritmetica pura, sem import nenhum', () => {
   });
 
   it('nao importa nada: aritmetica pura, como grid.ts', () => {
-    const fonte = readFileSync('src/render/estagio-obra.ts', 'utf-8');
+    const fonte = readFileSync('src/tela/estagio-obra.ts', 'utf-8');
     expect(/^\s*import\b/m.test(fonte)).toBe(false);
   });
 });

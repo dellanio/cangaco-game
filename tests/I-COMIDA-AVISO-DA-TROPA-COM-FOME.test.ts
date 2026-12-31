@@ -14,8 +14,8 @@ import { condicaoCheiaDoTipo, emAlertaDeFome } from '../src/sim/condicao';
 import { ARQUIVOS, ARQUIVOS_DA_INTERFACE } from '../tools/data-schema.js';
 import { validarTudo } from '../tools/data-rules.js';
 import { gravarEvidencia } from './helpers/evidence';
-import { idDoSom } from '../src/render/som';
-import type { TabelaDeSom } from '../src/render/som';
+import { idDoSom } from '../src/tela/som';
+import type { TabelaDeSom } from '../src/tela/som';
 
 const LIMIAR = gameData.condicao.ticksNoLimiar.militar.alertaVisual;
 const LEMBRETE = gameData.condicao.ticksDoLembreteDaTropaComFome;

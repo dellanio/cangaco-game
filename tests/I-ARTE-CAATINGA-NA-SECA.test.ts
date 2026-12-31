@@ -4,9 +4,9 @@ import { createRequire } from 'node:module';
 import { createHash } from 'node:crypto';
 import pares from '../data/caatinga-arte.json';
 import manifesto from '../assets/manifest.json';
-import { especiesDaVegetacao } from '../src/render/crescimento';
+import { especiesDaVegetacao } from '../src/tela/crescimento';
 import vento from '../data/vento.json';
-import { fatoresDaArvore, transformacaoDoVento } from '../src/render/vento';
+
 import { validarVento } from '../tools/data-rules.js';
 const require = createRequire(import.meta.url);
 const { decodePng } = require('../skills/pianco-sprite-tools/scripts/png-rgba.mjs') as { decodePng: (b: Uint8Array) => { width: number; height: number; data: Uint8Array } };
@@ -15,22 +15,6 @@ function pe(p: { width: number; height: number; data: Uint8Array }): number {
   return -1;
 }
 describe('I-ARTE-CAATINGA-NA-SECA', () => {
-  it('cada estado sazonal balanca exatamente como seu inverno, sem heranca implicita', () => {
-    const entrada = manifesto.assets.find(a => a.tipo === 'vegetacao' && a.id === 'tree')!;
-    const especies: Readonly<Record<string, { amplitude: number; velocidade: number }>> = vento.especies;
-    const erros: string[] = [];
-    validarVento(vento, erros, manifesto);
-    expect(erros).toEqual([]);
-    for (const estado of Object.keys(entrada.estados).filter(e => e === 'seca' || e.startsWith('seca:'))) {
-      const inverno = estado === 'seca' ? 'presente' : estado.slice('seca:'.length);
-      expect(especies[estado]).toEqual(especies[inverno]);
-      for (const [gx, gy] of [[0, 0], [24, 37], [127, 127]]) {
-        expect(fatoresDaArvore(vento, estado, gx!, gy!)).toEqual(fatoresDaArvore(vento, inverno, gx!, gy!));
-        expect(transformacaoDoVento(vento, 123, 0.5, gx!, gy!, 100, 200, estado))
-          .toEqual(transformacaoDoVento(vento, 123, 0.5, gx!, gy!, 100, 200, inverno));
-      }
-    }
-  });
   it.each(['presente', 'mandacaru', 'seca', 'seca:mandacaru'])('configuracao ausente de %s continua reprovada', especie => {
     const incompleto = structuredClone(vento);
     Reflect.deleteProperty(incompleto.especies, especie);

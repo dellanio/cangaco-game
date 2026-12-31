@@ -1,6 +1,6 @@
 // K-ENTREGA-PROVA-NO-BUILD-ATUAL — o build guarda de que fontes saiu, e quem abre a pagina recusa build de outro codigo. O placar compara o
 // codigo-fonte com o da prova: sem isto, uma prova feita num build velho entraria como prova do codigo novo.
-//   node tools/sertao/build-atual.mjs <dist|dist-three|dist-sertao>     (o fim de cada script de build; grava em test-output/, fora do que se publica)
+//   node tools/sertao/build-atual.mjs <dist|dist-sertao>     (o fim de cada script de build; grava em test-output/, fora do que se publica)
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -9,10 +9,9 @@ import { hashDasEntradas, lerJson, sha256 } from './arquivos.mjs';
 /** De que sai cada build. `pagina`: o HTML gerado, que traz o nome com hash de tudo o que ele carrega. */
 export const FONTES = {
   dist: { pagina: 'index.html', comando: 'build', entradas: ['src', 'data', 'assets', 'public', 'index.html', 'vite.config.mts', 'tools/sertao/pele.mjs', 'package-lock.json'] },
-  'dist-three': { pagina: 'three.html', comando: 'build:three', entradas: ['src', 'data', 'assets', 'public', 'three.html', 'vite.three.config.mts', 'package-lock.json'] },
   'dist-sertao': {
-    pagina: 'sertao.html', comando: 'build:sertao',
-    entradas: ['src', 'data', 'assets/sons', 'public/sertao-novo', 'sertao.html', 'vite.sertao.config.mts', 'tools/sertao/pele.mjs', 'package-lock.json'],
+    pagina: 'index.html', comando: 'build:sertao',
+    entradas: ['src', 'data', 'assets/sons', 'public/sertao-novo', 'index.html', 'vite.sertao.config.mts', 'tools/sertao/pele.mjs', 'package-lock.json'],
   },
 };
 const registroDe = (saida) => `test-output/build-${saida}.json`;

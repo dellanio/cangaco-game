@@ -9,14 +9,14 @@
  */
 import { describe, it, expect } from 'vitest';
 import type { GameState, PredioCompleto, Unidade } from '../src/sim/state';
-import { dadosDosAnimais } from '../src/render/predios';
-import type { Manifesto } from '../src/render/manifesto';
-import { ANIMAIS_NO_CURRAL, ANIMAL_DA_CRIACAO, LACOS_DO_ANIMAL } from '../src/render/manifesto-camadas';
+import { dadosDosAnimais } from '../src/tela/predios';
+import type { Manifesto } from '../src/tela/manifesto';
+import { ANIMAIS_NO_CURRAL, ANIMAL_DA_CRIACAO, LACOS_DO_ANIMAL } from '../src/tela/manifesto-camadas';
 import {
   animaisDoCurral, idadeNaPosicao, IDADES_DO_ANIMAL, pontosPadraoDoCurral, quadroDoAnimal,
-} from '../src/render/animais';
-import type { DadosDosAnimais } from '../src/render/animais';
-import { AREA_PADRAO } from '../src/render/trabalho';
+} from '../src/tela/animais';
+import type { DadosDosAnimais } from '../src/tela/animais';
+import { AREA_PADRAO } from '../src/tela/trabalho';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { salvar } from '../src/sim/save';
 import { avancar, cenarioDaCadeiaDaCarne, cenarioDeSerraria } from './helpers/producao-cenario';

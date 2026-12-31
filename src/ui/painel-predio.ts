@@ -35,14 +35,14 @@ import type { ModosDoTipo, NomeDoModo, OpcaoDeModo } from './modo-do-predio';
 // import nenhum — nem phaser, nem `sim/data` —, entao trazer ele para ca nao
 // abre o caminho que `menu-build.ts` fechou de proposito: `ui/` continua sem
 // ler `sim/data`. Duas contas para o mesmo numero acabariam divergindo.
-import { medidorDaObra } from '../render/medidor-obra';
+import { medidorDaObra } from '../tela/medidor-obra';
 // F-TA — a MESMA frase que a planta fantasma escreve sob o cursor (F-TP). O
 // modulo le so o tema: ele saiu de `alcance-de-colheita.ts` justamente porque
 // aquele arquivo le `sim/data` pelo funil `render/mapa.ts`, e `ui/` nao le
 // `sim/data`. Dois textos para o mesmo numero sugeririam dois numeros.
-import { rotuloDoAlcance } from '../render/rotulo-de-alcance';
-import { rotuloDoBotaoDePausar } from '../render/sinal-de-pausado';
-import { canteiroDaObra } from '../render/nivelamento-obra';
+import { rotuloDoAlcance } from '../tela/rotulo-de-alcance';
+import { rotuloDoBotaoDePausar } from '../tela/sinal-de-pausado';
+import { canteiroDaObra } from '../tela/nivelamento-obra';
 import temaSertao from '../../data/theme-sertao.json';
 
 export interface PainelPredio {

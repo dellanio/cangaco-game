@@ -1,6 +1,6 @@
 // A gente toda: le o estado uma vez por passo, guarda de onde a onde cada corpo vai, e a placa anima o meio do caminho.
 import type { IUniform, Scene } from 'three';
-import { unidadesInvisiveis } from '../../../render/visibilidade';
+import { unidadesInvisiveis } from '../../../tela/visibilidade';
 import { gameData } from '../../../sim/data';
 import type { GameState } from '../../../sim/state';
 import type { Acervo } from '../acervo';

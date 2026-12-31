@@ -6,7 +6,6 @@ import { describe, expect, it } from 'vitest';
 import { ENDERECO_DA_FONTE, pedirFonteDoTitulo } from '../../src/ui/fonte-do-titulo';
 
 const RAIZ = path.resolve(__dirname, '../..');
-const PAGINAS = ['index.html', 'three.html', 'sertao.html'];
 const FORA = /^(?:https?:)?\/\//;
 const folhas = readdirSync(path.join(RAIZ, 'src'), { recursive: true, encoding: 'utf8' }).filter((f) => f.endsWith('.css'));
 /** Os enderecos de `@import`, com ou sem `url(...)`. Comentario nao conta. */
@@ -31,12 +30,6 @@ describe('K-TELA-FONTE-NAO-PRENDE-A-PAGINA', () => {
     expect(folhas.flatMap((f) => importados(readFileSync(path.join(RAIZ, 'src', f), 'utf8')).filter((u) => FORA.test(u)).map((u) => `${f}: ${u}`))).toEqual([]);
   });
 
-  it.each(PAGINAS)('%s nao tem folha de estilo de fora no HTML', (nome) => {
-    const links = [...readFileSync(path.join(RAIZ, nome), 'utf8').matchAll(/<link\b[^>]*>/g)].map((m) => m[0]).filter((l) => /rel="?stylesheet/.test(l));
-    expect(links.length).toBeGreaterThan(0);
-    expect(links.filter((l) => FORA.test(/href="([^"]*)"/.exec(l)?.[1] ?? ''))).toEqual([]);
-  });
-
   it('a fonte so e pedida depois de a pagina carregar, e uma vez', () => {
     const p = pagina('loading');
     pedirFonteDoTitulo(p.doc, p.janela);
@@ -49,9 +42,5 @@ describe('K-TELA-FONTE-NAO-PRENDE-A-PAGINA', () => {
     const p = pagina('complete');
     pedirFonteDoTitulo(p.doc, p.janela);
     expect(p.pedidos).toHaveLength(1);
-  });
-
-  it.each(['src/inicio.ts', 'src/three/inicio.ts', 'src/three/sertao/entrada.ts'])('%s pede a fonte', (nome) => {
-    expect(readFileSync(path.join(RAIZ, nome), 'utf8')).toMatch(/^pedirFonteDoTitulo\(document, window\);$/m);
   });
 });

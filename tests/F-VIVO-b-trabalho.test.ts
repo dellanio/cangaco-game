@@ -10,15 +10,15 @@
  */
 import { describe, it, expect } from 'vitest';
 import type { GameState, PredioCompleto, Unidade } from '../src/sim/state';
-import { dadosDoTrabalho, contextoDasCamadas } from '../src/render/predios';
-import type { Manifesto } from '../src/render/manifesto';
-import type { AncorasDoPredio } from '../src/render/manifesto';
-import { CASO_DO_PREDIO, LACOS_DO_CASO, violacoesDosCasos } from '../src/render/manifesto-camadas';
-import type { ContextoDasCamadas } from '../src/render/manifesto-camadas';
+import { dadosDoTrabalho, contextoDasCamadas } from '../src/tela/predios';
+import type { Manifesto } from '../src/tela/manifesto';
+import type { AncorasDoPredio } from '../src/tela/manifesto';
+import { CASO_DO_PREDIO, LACOS_DO_CASO, violacoesDosCasos } from '../src/tela/manifesto-camadas';
+import type { ContextoDasCamadas } from '../src/tela/manifesto-camadas';
 import {
   quadroDeTrabalho, quadroDaFumaca, ROTULOS_DE_DENTRO, ROTULOS_QUE_ANIMAM, TICKS_POR_QUADRO,
-} from '../src/render/trabalho';
-import type { DadosDoTrabalho, QuadroDeTrabalho } from '../src/render/trabalho';
+} from '../src/tela/trabalho';
+import type { DadosDoTrabalho, QuadroDeTrabalho } from '../src/tela/trabalho';
 import {
   avancar, cenarioDePedreira, cenarioDeSerraria, fsmDe, semOcupante,
 } from './helpers/producao-cenario';

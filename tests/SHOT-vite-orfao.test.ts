@@ -57,7 +57,7 @@ describe('o vite orfao do shot', () => {
     // Vite resolve localhost com dns.lookup, enquanto fetch pode preferir outra familia.
     const endereco = await lookup('localhost');
     const url = `http://${endereco.family === 6 ? `[${endereco.address}]` : endereco.address}:${porta}/`;
-    const shot = spawn(process.execPath, ['tools/shot.js', 'D-TELA-CAPTURA-DETERMINISTICA'], {
+    const shot = spawn(process.execPath, ['tools/shot.js', 'K-TELA-FONTE-NAO-PRENDE-A-PAGINA'], {
       cwd: process.cwd(), stdio: 'ignore', env: { ...process.env, CANGACO_SHOT_PORTA: String(porta), CANGACO_SHOT_REGISTRO_DIR: DIR },
     });
     // o registro nasce no spawn do vite, com o PID do shot como dono

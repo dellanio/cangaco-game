@@ -1,16 +1,16 @@
-// O som da pagina nova: as camadas neutras de `src/render/` (som, fundo, trabalho) com os arquivos de `assets/sons/`,
+// O som da pagina nova: as camadas neutras de `src/tela/` (som, fundo, trabalho) com os arquivos de `assets/sons/`,
 // resolvidos por um glob proprio. O nome do arquivo e o id do som.
 import { gameData } from '../../sim/data';
 import type { GameState } from '../../sim/state';
-import { criarFundoSonoro } from '../../render/fundo-sonoro';
-import type { DadosDoFundo, FundoSonoro, VistaEmTiles } from '../../render/fundo-sonoro';
-import { criarCamadaDeSom } from '../../render/som';
-import type { CamadaDeSom, TabelaDeSom } from '../../render/som';
-import { criarSomDoTrabalho } from '../../render/som-do-trabalho';
-import type { DadosDoTrabalho, SomDoTrabalho } from '../../render/som-do-trabalho';
-import { criarTocadorDeFaixasDoNavegador, criarTocadorDeLacoDoNavegador, criarTocadorDeVozesDoNavegador, criarTocadorDoNavegador } from '../../render/tocador-de-som';
-import { criarVozes } from '../../render/vozes';
-import type { Vozes } from '../../render/vozes';
+import { criarFundoSonoro } from '../../tela/fundo-sonoro';
+import type { DadosDoFundo, FundoSonoro, VistaEmTiles } from '../../tela/fundo-sonoro';
+import { criarCamadaDeSom } from '../../tela/som';
+import type { CamadaDeSom, TabelaDeSom } from '../../tela/som';
+import { criarSomDoTrabalho } from '../../tela/som-do-trabalho';
+import type { DadosDoTrabalho, SomDoTrabalho } from '../../tela/som-do-trabalho';
+import { criarTocadorDeFaixasDoNavegador, criarTocadorDeLacoDoNavegador, criarTocadorDeVozesDoNavegador, criarTocadorDoNavegador } from '../../tela/tocador-de-som';
+import { criarVozes } from '../../tela/vozes';
+import type { Vozes } from '../../tela/vozes';
 import { canalDoSom, volumeEfetivo } from '../../preferencias-de-som';
 import type { PreferenciasVivas } from '../../preferencias-de-som';
 import type { VisaoLocal } from './ponte/visao-local';

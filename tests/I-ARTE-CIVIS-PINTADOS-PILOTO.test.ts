@@ -6,9 +6,7 @@ import cfg from '../data/civis-pintados-piloto.json';
 import piloto from '../assets/depuracao/pintados/manifesto.json';
 import normal from '../assets/manifest.json';
 import registro from '../assets/base/units/pintados-piloto/derivacao.json';
-import { pilotoPintado } from '../src/render/piloto-pintado-regra';
-import { spriteDoAtlas, tiposDeDepuracao } from '../src/render/animacao-de-unidade';
-import type { Direcao, Manifesto } from '../src/render/manifesto';
+
 import { decodePng } from '../skills/pianco-sprite-tools/scripts/png-rgba.mjs';
 
 interface Quadro { frame: { x: number; y: number; w: number; h: number } }
@@ -28,14 +26,6 @@ function caixa(px: number[], w: number): { topo: number; pe: number } {
 }
 
 describe('I-ARTE-CIVIS-PINTADOS-PILOTO — previa reversivel dos dois civis', () => {
-  it('so ativa o piloto com o valor explicito e usa os ids ja aceitos da depuracao', () => {
-    for (const busca of ['', '?arte=', '?arte=pixel', '?depuracao=serf,laborer']) expect(pilotoPintado(busca)).toBe(false);
-    expect(pilotoPintado('?arte=pintada&depuracao=serf,laborer')).toBe(true);
-    expect(tiposDeDepuracao('?arte=pintada&depuracao=serf,laborer')).toEqual(['serf','laborer']);
-    const inicio = readFileSync('src/inicio.ts','utf8');
-    expect(inicio).toContain('import.meta.env.DEV && depuracaoDeUnidade(window.location.search)');
-    expect(inicio).toContain("? await import('./render/civis-pintados-piloto')");
-  });
   for (const id of ['serf','laborer'] as const) {
     const dado = cfg.unidades[id];
     const entrada = piloto.assets.find((a) => a.id === id)!;
@@ -51,23 +41,6 @@ describe('I-ARTE-CIVIS-PINTADOS-PILOTO — previa reversivel dos dois civis', ()
       const c = caixa(quadro(img,q), q.frame.w);
       expect(c.pe).toBe(cfg.pe);
       expect(c.pe-c.topo+1).toBe(dado.alturaEmPe);
-    });
-    it(`${id}: todas as poses disponiveis nas oito direcoes, sem recorte nem perda do pe`, () => {
-      for (const [anim,linhas] of Object.entries(dado.poses)) for (const dir of cfg.direcoes) for (let i=0;i<linhas.length;i++) {
-        const key = `${id}/${anim}/${dir}/${String(i).padStart(4,'0')}`;
-        const q = atlas.frames[key]!;
-        expect(q,key).toBeDefined();
-        expect([q.frame.w,q.frame.h]).toEqual(dado.tamanho);
-        expect(q.frame.x+q.frame.w).toBeLessThanOrEqual(img.width);
-        expect(q.frame.y+q.frame.h).toBeLessThanOrEqual(img.height);
-        expect(caixa(quadro(img,q), q.frame.w).pe,key).toBe(cfg.pe);
-        const resolvido = spriteDoAtlas(piloto as unknown as Manifesto,id,anim,dir as Direcao,i,(_,frame) => frame in atlas.frames);
-        expect(resolvido?.frame).toBe(key);
-        expect(resolvido?.espelhar).toBe(false);
-      }
-      // Alias sao honestos: nao ha oito passos diferentes nesta prancha.
-      expect(atlas.frames[`${id}/andar/s/0000`]).toBeDefined();
-      expect(quadro(img,atlas.frames[`${id}/andar/s/0000`]!)).toEqual(quadro(img,atlas.frames[`${id}/andar/s/0007`]!));
     });
     it(`${id}: frames ausentes preservam exatamente os pixels do atlas anterior`, () => {
       const entradaNormal = normal.assets.find((a) => a.tipo==='unidade' && a.id===id)!;

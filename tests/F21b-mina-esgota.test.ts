@@ -45,8 +45,8 @@ import {
 import { tileAlcancavelParaColheita } from '../src/sim/aproximacao';
 import { registrarTipoConstruido } from '../src/sim/desbloqueio';
 import { alertasDoEstado, painelDoPredio } from '../src/sim/selectors';
-import { criarRecursosDeRender } from '../src/render/mapa';
-import { corDoRecurso, nomeDoRecurso } from '../src/render/alcance-de-colheita';
+import { criarRecursosDeRender } from '../src/tela/mapa';
+import { corDoRecurso, nomeDoRecurso } from '../src/tela/alcance-de-colheita';
 import temaSertao from '../data/theme-sertao.json';
 import {
   cenarioDaCadeiaDoOuro, comEspacoNaSaida, comRendimentoPorTile, saidaDe,

@@ -68,7 +68,7 @@ if (tem('--rodar-roteiros')) {
   }
 } else {
   const todos = ler('test-output/shot-todos.json');
-  const mudou = git('diff', '--quiet', todos.commit, 'HEAD', '--', 'src', 'data', 'assets', 'tools/shots', 'tools/shot.js', 'index.html', 'three.html').status !== 0;
+  const mudou = git('diff', '--quiet', todos.commit, 'HEAD', '--', 'src', 'data', 'assets', 'tools/shots', 'tools/shot.js', 'index.html').status !== 0;
   afirmar(!mudou, `shot:todos de ${todos.commit.slice(0, 8)}: ${mudou ? 'o jogo ou os roteiros mudaram desde entao; rode com --rodar-roteiros' : 'o jogo e os roteiros sao os mesmos'}`);
   for (const nome of base.shotTodos.falhas) { const r = todos.roteiros.find((q) => q.nome === nome); anotar('shotTodos', nome, r === undefined ? 'nao rodou' : r.saida === 0 ? 'passou' : `codigo ${r.saida}`, [`shot:todos ${todos.commit.slice(0, 8)}`]); }
 }

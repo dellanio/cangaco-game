@@ -9,8 +9,7 @@ import { preview } from 'vite';
 export const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 /** Cada pagina com o build e a configuracao dela. */
 const PAGINAS = {
-  'sertao.html': { config: 'vite.sertao.config.mts', saida: 'dist-sertao', porta: 5443 },
-  'three.html': { config: 'vite.three.config.mts', saida: 'dist-three', porta: 5444 },
+  'index.html': { config: 'vite.sertao.config.mts', saida: 'dist-sertao', porta: 5443 },
 };
 /** `--force_high_performance_gpu` so expressa preferencia: quem diz a placa usada e o contexto WebGL, lido depois. */
 const PLACA = { rtx: ['--force_high_performance_gpu'], radeon: [] };
@@ -33,7 +32,7 @@ export const comMenosPontos = (onde, pontos) => onde.addInitScript((n) => {
 
 /** `raiz` e a arvore cujo build se quer servir (outra copia do projeto, para medir o antes). `pontos`: quantos pontos o MUNDO tem por ponto da
  *  pagina. Menos de 1 so serve a robo em maquina sem placa: a janela, a moldura e os cliques sao os mesmos, e a foto sai inteira (`fotoInteira`). */
-export async function abrirJogo({ pagina = 'sertao.html', placa = 'rtx', largura = 1920, altura = 1080, raiz = RAIZ, semLimite = false, pontos = 1 } = {}) {
+export async function abrirJogo({ pagina = 'index.html', placa = 'rtx', largura = 1920, altura = 1080, raiz = RAIZ, semLimite = false, pontos = 1 } = {}) {
   const p = PAGINAS[pagina];
   if (!existsSync(path.join(raiz, p.saida, pagina))) throw new Error(`navegador: falta ${p.saida}/${pagina}; rode o build antes`);
   if (path.resolve(raiz) === RAIZ) exigirBuildAtual(p.saida);

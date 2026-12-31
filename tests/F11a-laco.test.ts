@@ -9,8 +9,8 @@
 //   6. avancar(n) lanca se o timer nao esta pausado;
 //  10. visibilitychange e ASSIMETRICO: ocultar pausa, voltar nao retoma;
 //  11. `?pausado` na URL faz o laco nascer pausado.
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
+
+
 import { afterAll, describe, expect, it } from 'vitest';
 import {
   criarLaco,
@@ -19,7 +19,7 @@ import {
   pausarAoOcultar,
   type Laco,
 } from '../src/laco';
-import { criarMemoriaDePosicoes, interpolarPosicao } from '../src/render/interpolacao';
+
 import { criarSessao } from '../src/sessao';
 import { createInitialState } from '../src/sim/state';
 import type { Command } from '../src/sim/commands';
@@ -385,121 +385,5 @@ describe('F11a — nascer pausado e pausa por aba oculta (aceites 10 e 11)', () 
     doc.dispatchEvent(new Event('visibilitychange'));
     expect(laco.pausado).toBe(false);
     evidencia.pausaAssimetrica = { ocultarPausa: true, voltarRetoma: false };
-  });
-});
-
-const SALTO = 2;
-const a = { gx: 10, gy: 20 };
-const b = { gx: 10.2, gy: 20 };
-
-describe('F11a — interpolarPosicao', () => {
-  it('alfa 0 devolve o tick anterior, alfa 1 o atual, alfa 1/2 o meio', () => {
-    expect(interpolarPosicao(a, b, 0, SALTO)).toEqual(a);
-    expect(interpolarPosicao(a, b, 1, SALTO)).toEqual(b);
-    const meio = interpolarPosicao(a, b, 0.5, SALTO);
-    expect(meio.gx).toBeCloseTo(10.1, 12);
-    expect(meio.gy).toBe(20);
-    evidenciaInterp.alfa = { em0: a, em1: b, emMeio: meio };
-  });
-
-  it('interpola nos dois eixos, inclusive andando em diagonal', () => {
-    const p = interpolarPosicao({ gx: 0, gy: 0 }, { gx: 0.2, gy: 0.2 }, 0.25, SALTO);
-    expect(p.gx).toBeCloseTo(0.05, 12);
-    expect(p.gy).toBeCloseTo(0.05, 12);
-  });
-
-  it('e monotonica em alfa: nunca anda para tras dentro de um passo', () => {
-    let ultimo = -Infinity;
-    for (let alfa = 0; alfa <= 1; alfa += 0.05) {
-      const { gx } = interpolarPosicao(a, b, alfa, SALTO);
-      expect(gx).toBeGreaterThanOrEqual(ultimo);
-      ultimo = gx;
-    }
-  });
-
-  it('alfa fora de [0, 1] e fixado no extremo (um relogio ruim nao ejeta a unidade do mapa)', () => {
-    expect(interpolarPosicao(a, b, -3, SALTO)).toEqual(a);
-    expect(interpolarPosicao(a, b, 7, SALTO)).toEqual(b);
-    expect(interpolarPosicao(a, b, Number.NaN, SALTO)).toEqual(b);
-  });
-
-  it('um salto acima do limiar ASSENTA na posicao nova, sem deslizar pelo mapa', () => {
-    const longe = { gx: 10 + SALTO + 0.5, gy: 20 };
-    expect(interpolarPosicao(a, longe, 0, SALTO)).toEqual(longe);
-    expect(interpolarPosicao(a, longe, 0.5, SALTO)).toEqual(longe);
-    evidenciaInterp.salto = { limiar: SALTO, distancia: SALTO + 0.5, assentouNaPosicaoNova: true };
-  });
-
-  it('a distancia EXATAMENTE no limiar ainda interpola (o limiar e estrito)', () => {
-    const noLimite = { gx: 10 + SALTO, gy: 20 };
-    expect(interpolarPosicao(a, noLimite, 0.5, SALTO).gx).toBeCloseTo(11, 12);
-  });
-
-  it('a distancia e medida em 2D, nao por eixo', () => {
-    // 1.5 em cada eixo: cada eixo esta abaixo de 2, mas a diagonal (2.12) passa
-    const diag = { gx: 11.5, gy: 21.5 };
-    expect(interpolarPosicao(a, diag, 0.5, SALTO)).toEqual(diag);
-  });
-
-  it('nao muta os argumentos', () => {
-    const x = Object.freeze({ gx: 1, gy: 1 });
-    const y = Object.freeze({ gx: 1.2, gy: 1 });
-    expect(() => interpolarPosicao(x, y, 0.5, SALTO)).not.toThrow();
-  });
-});
-
-describe('F11a — memoria das posicoes do tick anterior', () => {
-  it('uma unidade nova nao tem anterior: assenta onde nasceu', () => {
-    const memoria = criarMemoriaDePosicoes();
-    expect(memoria.observar('u1', 5, a)).toEqual(a);
-  });
-
-  it('quando o tick avanca, o anterior passa a ser a posicao do tick que se viu por ultimo', () => {
-    const memoria = criarMemoriaDePosicoes();
-    memoria.observar('u1', 5, a);
-    expect(memoria.observar('u1', 6, b)).toEqual(a);
-  });
-
-  it('no MESMO tick, quadros diferentes veem o mesmo anterior (a memoria nao anda com o quadro)', () => {
-    const memoria = criarMemoriaDePosicoes();
-    memoria.observar('u1', 5, a);
-    memoria.observar('u1', 6, b);
-    for (let quadro = 0; quadro < 6; quadro++) expect(memoria.observar('u1', 6, b)).toEqual(a);
-  });
-
-  it('cada unidade tem a sua', () => {
-    const memoria = criarMemoriaDePosicoes();
-    memoria.observar('u1', 1, { gx: 0, gy: 0 });
-    memoria.observar('u2', 1, { gx: 9, gy: 9 });
-    expect(memoria.observar('u1', 2, { gx: 0.2, gy: 0 })).toEqual({ gx: 0, gy: 0 });
-    expect(memoria.observar('u2', 2, { gx: 9.2, gy: 9 })).toEqual({ gx: 9, gy: 9 });
-  });
-
-  it('o tick voltou para tras (estado carregado): assenta, sem interpolar a partir de um futuro que nao existe', () => {
-    const memoria = criarMemoriaDePosicoes();
-    memoria.observar('u1', 50, b);
-    expect(memoria.observar('u1', 10, a)).toEqual(a);
-  });
-
-  it('esquecer solta a unidade: se o id voltar, comeca de novo', () => {
-    const memoria = criarMemoriaDePosicoes();
-    memoria.observar('u1', 1, a);
-    memoria.observar('u1', 2, b);
-    memoria.esquecer('u1');
-    expect(memoria.observar('u1', 3, b)).toEqual(b);
-  });
-
-  it('um passo de varios ticks entre dois quadros (avancar(n)) guarda o ultimo tick VISTO, nao o anterior real', () => {
-    const memoria = criarMemoriaDePosicoes();
-    memoria.observar('u1', 0, { gx: 0, gy: 0 });
-    // avancar(5): o render so viu o tick 0 e agora o 5
-    expect(memoria.observar('u1', 5, { gx: 1, gy: 0 })).toEqual({ gx: 0, gy: 0 });
-  });
-});
-
-describe('F11a — guarda estrutural', () => {
-  it('interpolacao.ts nao importa nada: e aritmetica pura, como grid.ts', () => {
-    const fonte = readFileSync(join('src', 'render', 'interpolacao.ts'), 'utf8');
-    expect(fonte).not.toMatch(/^\s*import\b/m);
   });
 });

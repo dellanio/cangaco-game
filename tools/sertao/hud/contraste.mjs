@@ -3,7 +3,7 @@
 import {mkdirSync,readFileSync} from 'node:fs';import {chromium} from 'playwright';import {NUVEM,comMenosPontos} from '../navegador.mjs';
 const [L,A]=process.argv.slice(2,4).map(Number);mkdirSync('test-output/hud',{recursive:true});
 const N=await chromium.launch(NUVEM ?? { args: ['--enable-gpu', '--use-angle=d3d11'] });const aba=await N.newPage({viewport:{width:L,height:A}});await comMenosPontos(aba,0.06);
-await aba.goto('http://localhost:5499/sertao.html?pausado');await aba.waitForFunction(()=>window.__cangaco?.pronto===true);for(let i=0;i<4;i++)await aba.keyboard.press('Escape');
+await aba.goto('http://localhost:5499/index.html?pausado');await aba.waitForFunction(()=>window.__cangaco?.pronto===true);for(let i=0;i<4;i++)await aba.keyboard.press('Escape');
 await aba.evaluate((t)=>{const {estado}=JSON.parse(t);delete estado.descoberto;window.__sertao.substituir(estado)},readFileSync('docs/propostas/evidencias/cadeias/vila.json','utf8'));await aba.waitForTimeout(500);
 const largura=L;const afirmar=(ok,t)=>console.log(ok?'ok  ':'FALHA',t);
 const s=readFileSync('tools/sertao/telas.mjs','utf8').replaceAll('\r\n','\n');

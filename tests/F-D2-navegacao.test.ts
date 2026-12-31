@@ -11,7 +11,7 @@ import {
 import type { DadosDaCamera } from '../src/input/navegacao';
 import { ATALHOS, atalhoDeId } from '../src/input/atalhos';
 import { gameData } from '../src/sim/data';
-import { configDoMapa } from '../src/render/mapa';
+import { configDoMapa } from '../src/tela/mapa';
 import { gravarEvidencia } from './helpers/evidence';
 
 const dados: DadosDaCamera = gameData.terreno.camera;

@@ -9,11 +9,11 @@
 // Redesenha por QUADRO, e nao por tick: a vista anda com a camera mesmo com o jogo pausado.
 import type { GameState } from '../sim/state';
 import { LADO_DO_JOGADOR } from '../sim/state';
-import { nevoaNaTela, prediosInimigosForaDaVista, texturaDaNevoa } from '../render/nevoa';
-import type { CoresDaNevoa } from '../render/nevoa';
-import { corDoBando } from '../render/cor-do-bando';
-import { enquadrar, ladoDoPonto, pixelsDoTerreno, retanguloNoMinimapa, tileDoMinimapa, unidadesNoMinimapa, vistaEmTiles } from '../render/minimapa';
-import type { Enquadro, PontoDaUnidade, RetanguloEmTiles } from '../render/minimapa';
+import { nevoaNaTela, prediosInimigosForaDaVista, texturaDaNevoa } from '../tela/nevoa';
+import type { CoresDaNevoa } from '../tela/nevoa';
+import { corDoBando } from '../tela/cor-do-bando';
+import { enquadrar, ladoDoPonto, pixelsDoTerreno, retanguloNoMinimapa, tileDoMinimapa, unidadesNoMinimapa, vistaEmTiles } from '../tela/minimapa';
+import type { Enquadro, PontoDaUnidade, RetanguloEmTiles } from '../tela/minimapa';
 
 /** O desenho que uma pagina acrescenta: sem ele, o minimapa e o de sempre. */
 export interface ArteDoMinimapa {

@@ -20,12 +20,11 @@ describe('K-ENTREGA-PROVA-NO-BUILD-ATUAL', () => {
     else { expect(problema).toMatch(esperado); expect(problema).toContain('npm run build:sertao'); }
   });
 
-  it('os tres builds deixam o registro, e so depois de conferidos', () => {
+  it('os dois builds deixam o registro, e so depois de conferidos', () => {
     const { scripts } = JSON.parse(ler('package.json')) as { scripts: Record<string, string> };
     expect(scripts['build:sertao']).toMatch(/conferir-build\.mjs && node tools\/sertao\/build-atual\.mjs dist-sertao$/);
-    expect(scripts['build:three']).toMatch(/&& node tools\/sertao\/build-atual\.mjs dist-three$/);
     expect(scripts.build).toMatch(/conferir-dist\.js && node tools\/sertao\/build-atual\.mjs dist$/);
-    expect(Object.keys(FONTES).sort()).toEqual(['dist', 'dist-sertao', 'dist-three']);
+    expect(Object.keys(FONTES).sort()).toEqual(['dist', 'dist-sertao']);
   });
 
   it.each(['tools/sertao/navegador.mjs', 'tools/sertao/paginas.mjs'])('%s confere antes de abrir o navegador', (f) => {

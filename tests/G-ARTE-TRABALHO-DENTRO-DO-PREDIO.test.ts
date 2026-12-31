@@ -10,11 +10,11 @@
  */
 import { describe, expect, it } from 'vitest';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import type { EntradaDeAsset, EntradaDeCamada, Manifesto } from '../src/render/manifesto';
-import { ehEntradaDePredio } from '../src/render/manifesto';
-import { CASO_DO_PREDIO, LACOS_DO_CASO, violacoesDaCamadaViva } from '../src/render/manifesto-camadas';
-import { contextoDasCamadas, dadosDoTrabalho } from '../src/render/predios';
-import { quadroDeTrabalho } from '../src/render/trabalho';
+import type { EntradaDeAsset, EntradaDeCamada, Manifesto } from '../src/tela/manifesto';
+import { ehEntradaDePredio } from '../src/tela/manifesto';
+import { CASO_DO_PREDIO, LACOS_DO_CASO, violacoesDaCamadaViva } from '../src/tela/manifesto-camadas';
+import { contextoDasCamadas, dadosDoTrabalho } from '../src/tela/predios';
+import { quadroDeTrabalho } from '../src/tela/trabalho';
 import type { GameState } from '../src/sim/state';
 import { salvar } from '../src/sim/save';
 import { avancar, cenarioDaCadeiaDaCarne, cenarioDaCadeiaDoOuro } from './helpers/producao-cenario';

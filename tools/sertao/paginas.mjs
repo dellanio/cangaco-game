@@ -1,28 +1,23 @@
-// K-ENTREGA-PAGINAS-ANTIGAS — os tres builds na mesma origem, e neles o mesmo roteiro que compara as tres paginas no servidor de desenvolvimento
-// (`tools/shots/K-TELA-SERTAO-PAGINA.js`): o mesmo mouse, os mesmos comandos, o mesmo hash a cada passo. E a pagina nova com todos os paineis
-// abertos, sem pedir nada da arte antiga; e com uma peca que nao chega, dizendo qual.
-//   node tools/sertao/paginas.mjs [--saida docs/propostas/evidencias/paginas] [--placa rtx] [--so hud]
-// Precisa dos tres builds, npm run build, build:three e build:sertao.
-import { createReadStream, existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+// K-ENTREGA-PAGINAS-ANTIGAS (so a parte da HUD ficou) — a pagina nova, do build dela, com todos os paineis abertos,
+// sem pedir arte do visual antigo; e com uma peca que nao chega, dizendo qual.
+//   node tools/sertao/paginas.mjs [--saida docs/propostas/evidencias/paginas] [--placa rtx]
+// Precisa de npm run build:sertao.
+import { createReadStream, existsSync, mkdirSync, statSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
-import { createRequire } from 'node:module';
 import path from 'node:path';
 import { chromium } from 'playwright';
 import { exigirBuildAtual } from './build-atual.mjs';
 import { caderno, doCommit, opcoes } from './foto.mjs';
 import { violacoesDasRequisicoes } from './isolamento.mjs';
-import { lerPlaca, NUVEM, RAIZ } from './navegador.mjs';
+import { NUVEM, RAIZ } from './navegador.mjs';
 
 const { opcao } = opcoes();
 const pasta = path.resolve(RAIZ, opcao('--saida', 'docs/propostas/evidencias/paginas'));
-/** `hud`: so a pagina nova, que nao depende das texturas da pagina antiga. */
-const so = opcao('--so', null);
 const PORTA = 5446;
-const BUILDS = ['dist', 'dist-three', 'dist-sertao'];
+const BUILDS = ['dist-sertao'];
 const TIPOS = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.webp': 'image/webp', '.svg': 'image/svg+xml', '.mp3': 'audio/mpeg', '.glb': 'model/gltf-binary', '.woff2': 'font/woff2' };
 const { falhas, afirmar } = caderno();
-const { roteiro } = createRequire(import.meta.url)('../shots/K-TELA-SERTAO-PAGINA.js');
-for (const b of so === 'hud' ? ['dist-sertao'] : BUILDS) exigirBuildAtual(b);
+for (const b of BUILDS) exigirBuildAtual(b);
 
 /** Cada pagina do build dela; o arquivo com hash no nome so existe em um. */
 const servidor = createServer((pedido, resposta) => {
@@ -35,7 +30,7 @@ const servidor = createServer((pedido, resposta) => {
 servidor.keepAliveTimeout = 0; // ver tools/conexao-viva.mjs
 await new Promise((r) => { servidor.listen(PORTA, '127.0.0.1', r); });
 const navegador = await chromium.launch(NUVEM ?? { args: ['--enable-gpu', '--use-angle=d3d11', '--ignore-gpu-blocklist', ...(opcao('--placa', 'rtx') === 'rtx' ? ['--force_high_performance_gpu'] : [])] });
-let placa; const erros = []; const base = `http://127.0.0.1:${PORTA}`; let comparadas; let recusa; let pedidas = [];
+const erros = []; const base = `http://127.0.0.1:${PORTA}`; let recusa; let pedidas = [];
 const abrirAba = async () => {
   const aba = await navegador.newPage({ viewport: { width: 1280, height: 720 } });
   // na nuvem, a fonte de fora e o favicon viram erro alheio ao jogo: o mesmo trato de `tools/shot.js` (CLAUDE.md §13)
@@ -46,22 +41,13 @@ const abrirAba = async () => {
 };
 try {
   mkdirSync(pasta, { recursive: true });
-  if (so !== 'hud') {
-    const aba = await abrirAba();
-    await aba.goto(`${base}/`);
-    afirmar(await aba.evaluate(() => document.querySelector('script[src*="sertao"]') === null), 'a pagina padrao nao e a nova');
-    await roteiro({ page: aba, capturar: (nome) => aba.screenshot({ path: path.join(pasta, `sertao-${nome}.jpg`), type: 'jpeg', quality: 84 }), afirmar });
-    placa = await lerPlaca(aba);
-    comparadas = JSON.parse(readFileSync(path.join(RAIZ, 'test-output/K-TELA-SERTAO-PAGINA.json'), 'utf8'));
-    await aba.close();
-  }
 
   // todos os paineis da pagina nova, e nenhum pedido ao que e antigo
   const hud = await abrirAba();
   hud.on('request', (r) => { pedidas.push(r.url()); });
-  await hud.goto(`${base}/sertao.html?menu`); await hud.waitForSelector('#menu-inicial button[data-acao]');
+  await hud.goto(`${base}/index.html?menu`); await hud.waitForSelector('#menu-inicial button[data-acao]');
   for (const a of ['opcoes', 'ajuda']) { await hud.click(`#menu-inicial button[data-acao="${a}"]`); await hud.keyboard.press('Escape'); }
-  await hud.goto(`${base}/sertao.html?recorte&pausado`); await hud.waitForFunction(() => window.__cangaco?.pronto === true, null, { timeout: 90_000 });
+  await hud.goto(`${base}/index.html?recorte&pausado`); await hud.waitForFunction(() => window.__cangaco?.pronto === true, null, { timeout: 90_000 });
   await hud.keyboard.press('Escape');
   for (const a of ['construir', 'distribuicao', 'estatisticas', 'opcoes']) { await hud.click(`#abas [data-aba="${a}"]`); await hud.waitForTimeout(200); }
   for (const a of ['salvar', 'carregar']) { await hud.click(`#opcoes [data-acao="abrir-${a}"]`); await hud.waitForTimeout(200); await hud.keyboard.press('Escape'); }
@@ -84,11 +70,11 @@ try {
   // a peca que nao chega: a pagina para e diz o nome dela
   const quebrada = await navegador.newPage({ viewport: { width: 1280, height: 720 } });
   await quebrada.route('**/predios/mill.glb', (r) => r.abort());
-  await quebrada.goto(`${base}/sertao.html?pausado`);
+  await quebrada.goto(`${base}/index.html?pausado`);
   recusa = await quebrada.waitForFunction(() => { const t = document.querySelector('#carregamento .texto')?.textContent ?? ''; return t.startsWith('Não foi possível') ? t : null; }, null, { timeout: 60_000 }).then((h) => h.jsonValue(), () => null);
   afirmar(recusa !== null && recusa.includes('mill') && await quebrada.evaluate(() => window.__cangaco?.pronto !== true), `sem o moinho a partida nao abre: ${recusa}`);
   await quebrada.screenshot({ path: path.join(pasta, 'peca-que-faltou.jpg'), type: 'jpeg', quality: 84 });
   await quebrada.close();
 } finally { await navegador.close(); await new Promise((r) => { servidor.close(r); }); }
-writeFileSync(path.join(pasta, so === 'hud' ? 'hud.json' : 'paginas.json'), `${JSON.stringify({ ...doCommit(), so, placa, comparadas, pedidos: pedidas.length, recusa, falhas, erros }, null, 2)}\n`);
+writeFileSync(path.join(pasta, 'hud.json'), `${JSON.stringify({ ...doCommit(), pedidos: pedidas.length, recusa, falhas, erros }, null, 2)}\n`);
 if (falhas.length > 0) process.exitCode = 1;

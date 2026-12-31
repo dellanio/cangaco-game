@@ -10,8 +10,8 @@
  */
 import { describe, expect, it } from 'vitest';
 import { gameData } from '../src/sim/data';
-import { aparenciaDoPredio, ordemDasMercadorias } from '../src/render/predios';
-import { medidorDaObra } from '../src/render/medidor-obra';
+import { aparenciaDoPredio, ordemDasMercadorias } from '../src/tela/predios';
+import { medidorDaObra } from '../src/tela/medidor-obra';
 import { custoDoPredio } from '../src/sim/obra';
 import { gravarEvidencia } from './helpers/evidence';
 

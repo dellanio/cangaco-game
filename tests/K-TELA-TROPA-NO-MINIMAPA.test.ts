@@ -1,10 +1,10 @@
 // K-TELA-TROPA-NO-MINIMAPA — quem o minimapa pinta: os do lado sempre, os outros so a vista, ninguem de dentro de casa.
 // O desenho de fato e o clique ficam no roteiro da mesa (`tools/sertao/mesa-que-abre.mjs`).
 import { describe, expect, it } from 'vitest';
-import { corDoBando } from '../src/render/cor-do-bando';
-import { inimigosForaDaVista } from '../src/render/nevoa';
-import { ladoDoPonto, unidadesNoMinimapa } from '../src/render/minimapa';
-import { unidadesInvisiveis } from '../src/render/visibilidade';
+import { corDoBando } from '../src/tela/cor-do-bando';
+import { inimigosForaDaVista } from '../src/tela/nevoa';
+import { ladoDoPonto, unidadesNoMinimapa } from '../src/tela/minimapa';
+import { unidadesInvisiveis } from '../src/tela/visibilidade';
 import { criarEscaramuca } from '../src/sim/cenario';
 import { gameData } from '../src/sim/data';
 import { LADO_DA_IA, LADO_DO_JOGADOR } from '../src/sim/state';

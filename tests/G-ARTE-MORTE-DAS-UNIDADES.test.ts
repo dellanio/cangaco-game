@@ -6,7 +6,7 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { lerPng, type Imagem } from './helpers/png';
-import type { Manifesto } from '../src/render/manifesto';
+import type { Manifesto } from '../src/tela/manifesto';
 
 const manifesto = JSON.parse(readFileSync('assets/manifest.json', 'utf8')) as Manifesto;
 const DIRECOES = ['n', 'ne', 'l', 'se', 's'];

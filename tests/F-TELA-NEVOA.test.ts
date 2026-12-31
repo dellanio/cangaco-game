@@ -1,5 +1,5 @@
 /**
- * F-TELA-NEVOA — a parte pura da nevoa na tela (`src/render/nevoa.ts`) e o clique da `ui/`. O que
+ * F-TELA-NEVOA — a parte pura da nevoa na tela (`src/tela/nevoa.ts`) e o clique da `ui/`. O que
  * aparece de fato na tela e o roteiro `tools/shots/F-TELA-NEVOA.js` que prova.
  */
 import { describe, expect, it } from 'vitest';
@@ -11,8 +11,8 @@ import { predioNoTile } from '../src/sim/selectors';
 import { ehDescoberto, ehVisivel, visaoDe } from '../src/sim/nevoa';
 import {
   inimigosForaDaVista, predioClicavel, prediosInimigosForaDaVista, resumoDaNevoa, texturaDaNevoa,
-} from '../src/render/nevoa';
-import { configDoMapa } from '../src/render/mapa';
+} from '../src/tela/nevoa';
+import { configDoMapa } from '../src/tela/mapa';
 import { ordemDoBotaoDireito } from '../src/ui/ordem-militar';
 import { tilesDaPorta } from '../src/sim/estradas';
 import { tileAndavel } from '../src/sim/pathfinding';

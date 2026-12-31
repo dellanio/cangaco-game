@@ -1,6 +1,6 @@
 // O estoque a vista: cada predio mostra na frente o que tem e o que produziu, e a obra mostra a tabua e a pedra que ja chegaram.
-// Quem escolhe o que aparece e `src/render/pilhas.ts` (regra pura, a mesma da tela antiga); aqui so se empilha.
-import { materialNaObra, mercadoriasDoEstoque, TETO_DA_PILHA } from '../../../render/pilhas';
+// Quem escolhe o que aparece e `src/tela/pilhas.ts` (regra pura, a mesma da tela antiga); aqui so se empilha.
+import { materialNaObra, mercadoriasDoEstoque, TETO_DA_PILHA } from '../../../tela/pilhas';
 import { gameData } from '../../../sim/data';
 import { custoDoPredio } from '../../../sim/obra';
 import { ID_DA_BODEGA, ID_DO_ARMAZEM, ID_DO_QUARTEL } from '../../../sim/state';

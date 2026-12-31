@@ -530,10 +530,6 @@ describe('J-SAVE-LADO-DO-COMANDO — aceite 5: a guarda do import acusa', { time
   it('as outras proibicoes de import da sim seguem valendo nos arquivos da lista', async () => {
     expect((await acusa("import Phaser from 'phaser';\nexport const x = Phaser;\n", 'src/sim/tick.ts')).length).toBeGreaterThan(0);
   });
-
-  it('fora de src/sim/ a regra nao vale', async () => {
-    expect(await acusa("import { LADO_DO_JOGADOR } from '../sim/state';\nexport const x = LADO_DO_JOGADOR;\n", 'src/render/zz-guarda.ts')).toEqual([]);
-  });
 });
 
 // ---------- aceite 6 ----------

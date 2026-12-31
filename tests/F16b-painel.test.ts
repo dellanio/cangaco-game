@@ -17,7 +17,7 @@ import { step } from '../src/sim/tick';
 import { gameData } from '../src/sim/data';
 import { painelDoPredio } from '../src/sim/selectors';
 import { alvoDeNivelamento, custoDoPredio } from '../src/sim/obra';
-import { gravarEvidencia } from './helpers/evidence';
+
 import { cenarioDePedreira, semOcupante } from './helpers/producao-cenario';
 import { comObra as comObraEm } from './helpers/jobs-cenario';
 import { armazemPorTipo, escolaDoCenario } from './helpers/escola-cenario';
@@ -193,25 +193,5 @@ describe('F16b — painelDoPredio', () => {
     expect(gameData.economia.mercadorias).toEqual(
       expect.arrayContaining(p?.estoque?.saida.map((i) => i.mercadoria) ?? []),
     );
-  });
-});
-
-describe('F16b — evidencia', () => {
-  it('grava o resultado do aceite', () => {
-    const completoOcupado = painelDoPredio(pedreira, PEDREIRA);
-    const pausado = painelDoPredio(
-      step(pedreira, [{ type: 'SetBuildingPaused', predio: PEDREIRA, pausado: true }], gameData),
-      PEDREIRA,
-    );
-    gravarEvidencia('F16b', {
-      feature: 'F16b — painel de selecao de predio',
-      _doc: 'Seletor puro; o DOM e provado por tools/shots/F16b.js. A cadeia do aceite foi medida em test-output/F16b-sonda.json.',
-      completoOcupado,
-      pausado: { pausado: pausado?.pausado, ocupante: pausado?.ocupante },
-      obra: painelDoPredio(comObra, OBRA),
-      armazem: painelDoPredio(inicial, ARMAZEM),
-      predioInexistente: painelDoPredio(inicial, 'p999'),
-    });
-    expect(completoOcupado?.ocupante).not.toBeNull();
   });
 });

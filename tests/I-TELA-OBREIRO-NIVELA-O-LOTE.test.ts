@@ -4,10 +4,10 @@
  */
 import { describe, expect, it } from 'vitest';
 import type { GameState } from '../src/sim/state';
-import { indiceDoObreiroNoLote, ordemDeNivelamento, canteiroDaObra } from '../src/render/nivelamento-obra';
-import { animacaoDoGesto, passoNoLote, tileDoNivelamento } from '../src/render/gesto-do-trabalho';
-import type { GestoDoTrabalho } from '../src/render/gesto-do-trabalho';
-import { caixaDeTipoNoMapa } from '../src/render/predios';
+import { indiceDoObreiroNoLote, ordemDeNivelamento, canteiroDaObra } from '../src/tela/nivelamento-obra';
+import { animacaoDoGesto, passoNoLote, tileDoNivelamento } from '../src/tela/gesto-do-trabalho';
+import type { GestoDoTrabalho } from '../src/tela/gesto-do-trabalho';
+import { caixaDeTipoNoMapa } from '../src/tela/predios';
 import { alvoDeNivelamento } from '../src/sim/obra';
 import dados from '../data/gesto-do-trabalho.json';
 

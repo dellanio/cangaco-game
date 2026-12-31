@@ -1,13 +1,12 @@
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
-import {createHash} from 'node:crypto';
+
 import {describe,it,expect} from 'vitest';
-import { itFontes } from './helpers/fontes-de-arte';
+
 import cfg from '../data/bodoqueiro-pintado-base.json';
 import piloto from '../assets/depuracao/pintados/manifesto.json';
 import normal from '../assets/manifest.json';
 import {decodePng} from '../skills/pianco-sprite-tools/scripts/png-rgba.mjs';
-import {tiposDeDepuracao,spriteDoAtlas} from '../src/render/animacao-de-unidade';
-import type {Manifesto,Direcao} from '../src/render/manifesto';
+
 import {createInitialState} from '../src/sim/state';
 import type {Unidade} from '../src/sim/state';
 import {condicaoCheiaDoTipo} from '../src/sim/condicao';
@@ -17,7 +16,6 @@ import {step} from '../src/sim/tick';
 import {naVila} from './helpers/ancoras';
 interface Q {frame:{x:number;y:number;w:number;h:number}}
 interface Atlas {frames:Record<string,Q>;meta:{image:string;size:{w:number;h:number}}}
-const sha=(p:string):string=>createHash('sha256').update(readFileSync(p)).digest('hex');
 const ler=(p:string):Atlas=>JSON.parse(readFileSync(p,'utf8')) as Atlas;
 function pixels(img:ReturnType<typeof decodePng>,q:Q):Uint8Array{
  const f=q.frame,out=new Uint8Array(f.w*f.h*4);
@@ -25,38 +23,10 @@ function pixels(img:ReturnType<typeof decodePng>,q:Q):Uint8Array{
  return out;
 }
 describe('I-TELA-BODOQUEIRO-PINTADO-NO-JOGO — Bodoqueiro aprovado somente em repouso',()=>{
- it('habilita o novo id somente no piloto e preserva a vitrine normal',()=>{
-  const ids=cfg.unidades.map(u=>u.id);
-  expect(ids).toEqual(['bowman']);
-  expect(tiposDeDepuracao(`?arte=pintada&depuracao=${ids.join(',')}`)).toEqual(ids);
-  expect(tiposDeDepuracao(`?depuracao=${ids.join(',')}`)).toEqual([]);
-  expect(tiposDeDepuracao('?arte=pintada&vitrine=baker')).toEqual([]);
-  expect(tiposDeDepuracao('?vitrine=woodcutter')).toEqual(['woodcutter']);
-  expect(tiposDeDepuracao('?vitrine=bowman')).toEqual([]);
- });
  for(const u of cfg.unidades){
   const e=piloto.assets.find(a=>a.id===u.id)!;
   const a=ler(`assets/${e.atlas}`),img=decodePng(readFileSync(`assets/depuracao/pintados/bases/${u.id}.png`));
   const old=ler(`assets/${u.atlasNormal}`),antiga=decodePng(readFileSync(`assets/${u.pngNormal}`));
-  itFontes(`${u.id}: proveniencia, oito campos, oito rumos, tamanho e pes`,()=>{
-   expect(sha(`assets/${u.base}`)).toBe(u.sha256);
-   expect(sha(`assets/${u.derivado}`)).toBe(u.sha256Derivado);
-   expect(sha(`assets/${u.atlasNormal}`)).toBe(u.sha256AtlasNormal);
-   expect(sha(`assets/${u.pngNormal}`)).toBe(u.sha256PngNormal);
-   for(const campo of ['id','tipo','footprint','tamanho','anchor','estados','licenca','origem']) expect(e).toHaveProperty(campo);
-   expect(e.anchor).toEqual([0.5,1]);expect(e.tamanho).toEqual([64,96]);
-   expect([img.width,img.height]).toEqual([a.meta.size.w,a.meta.size.h]);
-   const base=decodePng(readFileSync(`assets/${u.derivado}`));
-   const b=ler(`assets/sprites/units/pintados-bases/${u.id}/base.json`);
-   for(const dir of cfg.direcoes) for(let i=0;i<e.animacoes.parado.quadros;i++){
-    const key=`${u.id}/parado/${dir}/${String(i).padStart(4,'0')}`,q=a.frames[key]!;
-    expect(q,key).toBeDefined();const px=pixels(img,q);
-    expect(Buffer.from(px).equals(Buffer.from(pixels(base,b.frames[dir]!)))).toBe(true);
-    let pe=-1;for(let j=3;j<px.length;j+=4) if(px[j]!>=cfg.limiar) pe=Math.floor(j/4/q.frame.w);
-    expect(pe,key).toBe(90);
-    expect(spriteDoAtlas(piloto as unknown as Manifesto,u.id,'parado',dir as Direcao,i,(_,f)=>f in a.frames)?.frame).toBe(key);
-   }
-  });
   it(`${u.id}: todos os quadros nao-parado e metadados anteriores intactos`,()=>{
    expect(e.animacoes).toEqual(normal.assets.find(x=>x.tipo==='unidade'&&x.id===u.id)!.animacoes);
    let n=0;for(const [key,q] of Object.entries(old.frames)) if(!key.includes('/parado/')){

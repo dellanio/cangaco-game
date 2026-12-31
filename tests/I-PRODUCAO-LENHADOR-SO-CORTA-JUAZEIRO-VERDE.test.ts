@@ -2,7 +2,7 @@
 // as da tela; o lenhador corta o juazeiro e nunca o cacto, e no pico da seca nao escolhe o juazeiro seco.
 import { describe, expect, it } from 'vitest';
 import { gameData } from '../src/sim/data';
-import { especieNoTile, especiesDoTipo, origemDoSorteio, secaNoTick } from '../src/sim/caatinga';
+import { especieNoTile } from '../src/sim/caatinga';
 import { faseNoTick, ticksDoCiclo } from '../src/sim/clima';
 import { tileDeChave } from '../src/sim/estradas';
 import { criarFase, dadosDaFase } from '../src/sim/fase';
@@ -11,14 +11,10 @@ import type { GameState, RecursoNoTile } from '../src/sim/state';
 import { step } from '../src/sim/tick';
 import { tileColhivelAgora } from '../src/sim/recursos';
 import { receitaDoTipo } from '../src/sim/producao';
-import { especieDoTile } from '../src/render/vento';
-import { degrauDaCaatinga, vegetacaoSeca } from '../src/render/caatinga';
-import { chaveDeTextura } from '../src/render/manifesto';
+
 import { cenarioOraculo } from './helpers/producao-cenario';
 import { pausarW2, tilesDeW1 } from './helpers/mata-curta';
 import { gravarEvidencia } from './helpers/evidence';
-
-const especies = especiesDoTipo('tree', gameData)!;
 const arvoresDoMapa = (s: GameState): string[] => Object.entries(s.recursos).filter(([, r]) => r.tipo === 'tree').map(([k]) => k);
 /** um tick no meio de cada fase do clima, e o pico da seca (o meio dela) */
 function tickNoMeioDe(id: string): number {
@@ -28,37 +24,9 @@ function tickNoMeioDe(id: string): number {
   }
   throw new Error(`sem a fase ${id}`);
 }
-const FASES = ['inverno', 'transicaoSeca', 'seca', 'transicaoChuva'];
 
 describe('I-PRODUCAO-LENHADOR-SO-CORTA-JUAZEIRO-VERDE', () => {
   const mapa = createInitialState(1, gameData);
-  const tiles = arvoresDoMapa(mapa);
-
-  it('aceite 1: a especie da sim e a que a tela sorteava com as seis, em todo tile de arvore; a plantada e juazeiro', () => {
-    const chaves = especies.lista.map((e) => chaveDeTextura('vegetacao', 'tree', e));
-    // o sorteio da tela contava do canto do mapa publicado; no mundo deslocado o canto andou com a mata
-    const origem = origemDoSorteio('tree');
-    expect(tiles.length).toBeGreaterThan(100);
-    for (const k of tiles) {
-      const { gx, gy } = tileDeChave(k);
-      expect(chaveDeTextura('vegetacao', 'tree', especieNoTile(gx, gy, { tipo: 'tree' }) ?? ''), k).toBe(especieDoTile(chaves, gx - origem.gx, gy - origem.gy));
-      expect(especieNoTile(gx, gy, { tipo: 'tree', semeadoEm: 5 })).toBe('presente');
-    }
-  });
-
-  it('aceite 2: a arvore seca da sim e a da tela, num tick de cada fase do clima; nenhuma no inverno, todas no pico da seca', () => {
-    for (const id of FASES) {
-      const tick = tickNoMeioDe(id);
-      const degrau = degrauDaCaatinga(faseNoTick(tick, gameData));
-      for (const k of tiles) {
-        const { gx, gy } = tileDeChave(k);
-        expect(secaNoTick(gx, gy, 'tree', tick, gameData), `${id} ${k}`).toBe(vegetacaoSeca(gx, gy, degrau));
-      }
-    }
-    const pico = tickNoMeioDe('seca');
-    expect(tiles.every((k) => { const { gx, gy } = tileDeChave(k); return secaNoTick(gx, gy, 'tree', pico, gameData); })).toBe(true);
-    expect(tiles.some((k) => { const { gx, gy } = tileDeChave(k); return secaNoTick(gx, gy, 'tree', tickNoMeioDe('inverno'), gameData); })).toBe(false);
-  });
 
   describe('aceite 3: pelo step, o lenhador e a especie', () => {
     const s0 = cenarioOraculo(gameData);

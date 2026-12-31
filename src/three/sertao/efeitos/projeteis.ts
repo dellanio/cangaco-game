@@ -1,8 +1,8 @@
 // O que voa: pelota do bodoque, pedra de funda, chumbo do bacamarte e pedra da torre. Tudo numa chamada so. A conta do voo e a
-// de `src/render/projeteis.ts`; a CPU escreve uma vez por passo e a placa anda com o projetil entre um passo e o outro.
+// de `src/tela/projeteis.ts`; a CPU escreve uma vez por passo e a placa anda com o projetil entre um passo e o outro.
 import { BufferAttribute, BufferGeometry, IcosahedronGeometry, ShaderMaterial } from 'three';
 import type { IUniform, Scene } from 'three';
-import { ALTURA_DO_ARCO } from '../../../render/projeteis';
+import { ALTURA_DO_ARCO } from '../../../tela/projeteis';
 import type { GameState } from '../../../sim/state';
 import type { Acervo } from '../acervo';
 import { GLSL_AMBIENTE } from '../materia/ambiente';

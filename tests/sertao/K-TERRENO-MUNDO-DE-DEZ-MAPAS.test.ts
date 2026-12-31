@@ -6,7 +6,7 @@ import type { GameData } from '../../src/sim/data/types';
 import { dadosDaFase } from '../../src/sim/fase';
 import { ehTransponivel, terrenoIndexado, tipoDoTile } from '../../src/sim/mapa';
 import { dadosDaSala, MAPAS_DE_SALA } from '../../src/sim/mapas-de-sala';
-import { terrenoDeRender } from '../../src/render/mapa';
+import { terrenoDeRender } from '../../src/tela/mapa';
 import { criarAlturas, POR_CELULA, RECUO_DA_AGUA } from '../../src/three/sertao/mundo/alturas';
 import type { Alturas } from '../../src/three/sertao/mundo/alturas';
 import { chaoSob, PX_POR_CELULA, projetar } from '../../src/three/sertao/visao/camera';

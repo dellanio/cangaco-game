@@ -4,9 +4,9 @@
  */
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
-import type { EntradaDeCamada, Manifesto } from '../src/render/manifesto';
-import { violacoesDaCamadaViva } from '../src/render/manifesto-camadas';
-import { contextoDasCamadas } from '../src/render/predios';
+import type { EntradaDeCamada, Manifesto } from '../src/tela/manifesto';
+import { violacoesDaCamadaViva } from '../src/tela/manifesto-camadas';
+import { contextoDasCamadas } from '../src/tela/predios';
 import { caixaOpaca, lerPng } from './helpers/png';
 
 const manifesto = JSON.parse(readFileSync('assets/manifest.json', 'utf8')) as Manifesto;

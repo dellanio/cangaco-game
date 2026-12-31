@@ -15,7 +15,7 @@ function commitDoBuild(): string {
 }
 
 export default defineConfig({
-  // K-TELA-SERTAO-PAGINA: so age no pedido `estilo.css?sertao`, que so a sertao.html faz
+  // K-TELA-SERTAO-PAGINA: so age no pedido `estilo.css?sertao`, que so a index.html faz
   plugins: [peleDoSertao(), conexaoViva()],
   define: { __COMMIT_DO_BUILD__: JSON.stringify(commitDoBuild()) },
 });

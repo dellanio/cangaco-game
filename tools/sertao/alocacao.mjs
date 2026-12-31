@@ -51,7 +51,7 @@ async function medir() {
       const aba = await navegador.newPage({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1 });
       aba.on('pageerror', (e) => erros.push(String(e)));
       aba.on('console', (m) => { if (m.type() === 'error') erros.push(m.text()); });
-      await aba.goto(`http://localhost:${PORTA}/sertao.html?recorte&pausado`, { timeout: 120_000 });
+      await aba.goto(`http://localhost:${PORTA}/index.html?recorte&pausado`, { timeout: 120_000 });
       await aba.waitForFunction(() => window.__cangaco?.pronto === true, null, { timeout: 120_000 });
       const cena = await aba.evaluate(async (quantos) => {
         const { step } = await import('/src/sim/tick.ts');

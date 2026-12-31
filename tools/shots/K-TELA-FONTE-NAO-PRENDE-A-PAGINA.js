@@ -4,7 +4,7 @@
 const { URL } = require('node:url');
 const { pontoParaApertar } = require('./_canvas');
 
-const PAGINAS = ['/', '/three.html', '/sertao.html'];
+const PAGINAS = ['/'];
 const DE_FORA = /^https:\/\/fonts\.(googleapis|gstatic)\.com\//;
 /** So para o caso de travar (CLAUDE.md §8). */
 const PRAZO_MS = 60_000;

@@ -12,10 +12,7 @@ import juvenil from '../data/vegetacao-juvenil-pintada-piloto.json';
 import novo from '../assets/depuracao/pintados/vegetacao-manifesto.json';
 import normal from '../assets/manifest.json';
 import {decodePng} from '../skills/pianco-sprite-tools/scripts/png-rgba.mjs';
-import {texturasParaCarregar} from '../src/render/sprites';
-import {texturasDaVegetacaoPintada} from '../src/render/vegetacao-pintada-piloto';
-import {copaDaArvore} from '../src/render/copa-da-arvore';
-import type {Manifesto} from '../src/render/manifesto';
+
 import {createInitialState} from '../src/sim/state';
 import type {Unidade} from '../src/sim/state';
 import {gameData} from '../src/sim/data';
@@ -45,21 +42,6 @@ describe('I-ARTE-JUAZEIRO-PINTADO — adulto sazonal no piloto, normal preservad
   expect([a.width,a.height]).toEqual(cfg.tamanho);expect(q.h).toBe(cfg.altura);expect(q.w).toBeLessThanOrEqual(cfg.larguraMax);expect(q.y1).toBe(cfg.pe);
   expect(q.x0).toBeGreaterThan(0);expect(q.x1).toBeLessThan(a.width-1);expect(q.y0).toBeGreaterThan(0);expect(q.y1).toBeLessThan(a.height-1);
   expect(a.data.some((_,i)=>i%4===3&&a.data[i]===0)).toBe(true);
- });
- it('o seletor da copa reconhece folhas e conserva o pivo dentro da imagem',()=>{
-  const a=decodePng(readFileSync('assets/'+cfg.estados.presente.arquivo)),c=copaDaArvore(a),d=copaDaArvore(decodePng(readFileSync('assets/'+cfg.estados.seca.arquivo)));
-  expect(c.pixels).toBeGreaterThan(d.pixels);expect(c.pixels).toBeGreaterThan(0);expect(c.pivo.x).toBeGreaterThanOrEqual(0);expect(c.pivo.x).toBeLessThan(a.width);expect(c.pivo.y).toBeGreaterThanOrEqual(0);expect(c.pivo.y).toBeLessThan(a.height);
- });
- it('alternativas so substituem estados declarados;sem alternativa preserva URL e semArte vence',()=>{
-  const m={versao:1,assets:[novo.assets[0]!]} as unknown as Manifesto;
-  const urls=Object.fromEntries(Object.values(novo.assets[0]!.estados).map(p=>[p,'normal:'+p]));
-  const sem=texturasParaCarregar(m,urls,new Set(),undefined,{});
-  const com=texturasParaCarregar(m,urls,new Set(),undefined,{...texturasDaVegetacaoPintada,'vegetacao:tree:outono':'proibido'});
-  expect(sem).toHaveLength(15);expect(com).toHaveLength(15);expect(com.some(e=>e.chave.endsWith(':outono'))).toBe(false);
-  for(const t of com)expect(t.url).toBe(texturasDaVegetacaoPintada[t.chave]??sem.find(e=>e.chave===t.chave)!.url);
-  expect(com.find(t=>t.chave==='vegetacao:tree:presente')!.url).toContain('/vegetation/pintados/tree/inverno.png');
-  const p={...novo.assets[0]!,id:'stone',tipo:'pilha'} as unknown as Manifesto['assets'][number];
-  expect(texturasParaCarregar({versao:1,assets:[p]},urls,new Set(['stone']),undefined,{'pilha:stone:presente':'alternativa'})).toEqual([]);
  });
  it('grava duas partidas reais com o mesmo juazeiro,duas unidades e recurso inalterado pelo step',()=>{
   const initial=createInitialState(1),candidatos=Object.entries(initial.recursos).flatMap(([key,r])=>{

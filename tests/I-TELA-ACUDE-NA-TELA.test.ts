@@ -4,53 +4,19 @@
  * raio, e a Pedreira ja construida para a planta do Acude ficar liberada).
  */
 import { describe, expect, it } from 'vitest';
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync } from 'node:fs';
 import { gameData } from '../src/sim/data';
 import { completarObra, LADO_DO_JOGADOR } from '../src/sim/state';
 import type { GameState, PredioCompleto } from '../src/sim/state';
 import { canPlace } from '../src/sim/placement';
 import { acudeDaFazenda } from '../src/sim/acude';
 import { salvar } from '../src/sim/save';
-import { estadoDoAcude } from '../src/render/acude-visual';
-import type { ConfigDoAcudeVisual } from '../src/render/acude-visual';
-import { ARQUIVOS, ARQUIVOS_DA_INTERFACE } from '../tools/data-schema.js';
-import { validarInterface } from '../tools/data-rules.js';
+
 import { cenarioDeFazendaDeUmTile } from './helpers/producao-cenario';
 import { gravarEvidencia } from './helpers/evidence';
-
-const config = JSON.parse(readFileSync('data/acude-visual.json', 'utf8')) as ConfigDoAcudeVisual;
 const CAP = gameData.acude.capacidade;
 
 describe('I-TELA-ACUDE-NA-TELA', () => {
-  it('(1) o nivel escolhe o estado do sprite, por tabela, nos cortes do dado', () => {
-    const c = config.cortes;
-    const casos: [number, string][] = [
-      [0, 'vazio'],
-      [Math.ceil(c.baixo * CAP), 'baixo'],
-      [Math.ceil(c.medio * CAP) - 1, 'baixo'],
-      [Math.ceil(c.medio * CAP), 'medio'],
-      [Math.ceil(c.cheio * CAP) - 1, 'medio'],
-      [Math.ceil(c.cheio * CAP), 'cheio'],
-      [CAP, 'cheio'],
-    ];
-    for (const [agua, esperado] of casos) expect(estadoDoAcude(agua, CAP, config), `agua ${agua}`).toBe(esperado);
-    // monotonico: mais agua nunca da estado de menos
-    const ordem = ['vazio', 'baixo', 'medio', 'cheio'];
-    let anterior = 0;
-    for (let a = 0; a <= CAP; a++) {
-      const i = ordem.indexOf(estadoDoAcude(a, CAP, config));
-      expect(i).toBeGreaterThanOrEqual(anterior);
-      anterior = i;
-    }
-  });
-
-  it('o validador recusa cortes fora de ordem', () => {
-    const ler = (nomes: readonly string[]) => Object.fromEntries(nomes.map((nome) => [nome, JSON.parse(readFileSync(`data/${nome}.json`, 'utf8'))]));
-    const dados = ler(ARQUIVOS), interfaceUi = ler(ARQUIVOS_DA_INTERFACE);
-    expect(validarInterface(dados, interfaceUi)).toEqual([]);
-    expect(validarInterface(dados, { ...interfaceUi, 'acude-visual': { ...config, cortes: { baixo: 0.5, medio: 0.3, cheio: 0.9 } } }))
-      .toContain('interface/acude-visual: cortes precisam ser 0 < baixo < medio < cheio <= 1');
-  });
 
   it('grava a partida do roteiro: a fazenda de um tile, o Acude cheio no raio dela, a Pedreira construida', () => {
     let s: GameState = cenarioDeFazendaDeUmTile();

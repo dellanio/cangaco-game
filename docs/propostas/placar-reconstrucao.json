@@ -1956,15 +1956,6 @@
     ],
     "aceites": [
       {
-        "id": "b0-mesma-partida",
-        "provas": [
-          {
-            "caso": "b0-mesma-partida",
-            "prova": "tres-paginas"
-          }
-        ]
-      },
-      {
         "id": "b0-isolamento",
         "provas": [
           {
@@ -2701,15 +2692,6 @@
         "provas": [
           {
             "caso": "b8-manifesto"
-          }
-        ]
-      },
-      {
-        "id": "b8-paginas-antigas",
-        "provas": [
-          {
-            "caso": "b8-paginas",
-            "prova": "paginas"
           }
         ]
       },

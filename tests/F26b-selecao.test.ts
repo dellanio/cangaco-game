@@ -11,9 +11,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { mkdirSync, writeFileSync } from 'node:fs';
-import { centroDesenhado, unidadesNaCaixa, unidadesNoPonto } from '../src/render/acerto';
-import type { UnidadeDesenhada } from '../src/render/acerto';
-import { deslocamentoDaUnidade, ESCALA_DO_MUNDO } from '../src/render/grid';
+
 import { criarEntradaDoMapa, LIMIAR_DA_CAIXA_PX } from '../src/input/colocar';
 import type { GestosMilitares, PontoNoMundo, TileClicado } from '../src/input/colocar';
 import { criarFerramenta } from '../src/input/ferramenta';
@@ -26,51 +24,6 @@ import { tileAndavel } from '../src/sim/pathfinding';
 import { condicaoCheiaDoTipo } from '../src/sim/condicao';
 import { salvar } from '../src/sim/save';
 import { naVila } from './helpers/ancoras';
-
-const TILE = gameData.terreno.tilePx;
-const desenhada = (id: string, gx: number, gy: number): UnidadeDesenhada => ({
-  id, gxDesenhado: gx, gyDesenhado: gy, deslocamentoPx: deslocamentoDaUnidade(id, TILE, ESCALA_DO_MUNDO),
-});
-
-describe('F26b — o acerto mira o desenho', () => {
-  // ids escolhidos com desvios DIFERENTES (o anel da F18f e funcao do id)
-  const ids = ['sold1', 'sold2', 'sold3', 'sold4', 'sold5', 'sold6'];
-  const noMesmoTile = ids.map((id) => desenhada(id, 10, 10));
-
-  it('duas unidades no mesmo tile: o clique no centro desenhado de cada uma a devolve primeiro', () => {
-    const centros = new Set(noMesmoTile.map((u) => {
-      const c = centroDesenhado(u, TILE);
-      return `${c.x.toFixed(2)},${c.y.toFixed(2)}`;
-    }));
-    expect(centros.size, 'a fixture precisa de desvios distintos').toBeGreaterThan(1);
-    for (const u of noMesmoTile) {
-      const outros = noMesmoTile.filter((o) => {
-        const a = centroDesenhado(o, TILE);
-        const b = centroDesenhado(u, TILE);
-        return o.id !== u.id && (a.x !== b.x || a.y !== b.y);
-      });
-      const [primeiro] = unidadesNoPonto([u, ...outros], centroDesenhado(u, TILE), TILE);
-      expect(primeiro).toBe(u.id);
-    }
-  });
-
-  it('longe de toda unidade, o clique nao acerta ninguem', () => {
-    expect(unidadesNoPonto(noMesmoTile, { x: 0, y: 0 }, TILE)).toEqual([]);
-  });
-
-  it('a caixa pega quem tem o tile desenhado tocado (C-TELA-03), e so esses', () => {
-    const espalhadas = [desenhada('a', 2, 2), desenhada('b', 3, 2), desenhada('c', 9, 9)];
-    const caixa = unidadesNaCaixa(espalhadas, { x: 4 * TILE, y: 3 * TILE }, { x: 2 * TILE, y: 2 * TILE }, TILE);
-    expect(caixa).toEqual(['a', 'b']);
-    // a caixa comeca um pixel DENTRO do tile 1: o centro de 'perto' (tile 1) fica fora dela,
-    // e o centro reprovava; o tile dele e tocado. 'longe' (tile 0) nao e tocado.
-    const perto = desenhada('perto', 1, 2);
-    const longe = desenhada('longe', 0, 2);
-    const borda = 2 * TILE - 1;
-    expect(centroDesenhado(perto, TILE).x).toBeLessThan(borda);
-    expect(unidadesNaCaixa([perto, longe], { x: 4 * TILE, y: 3 * TILE }, { x: borda, y: 2 * TILE }, TILE)).toEqual(['perto']);
-  });
-});
 
 describe('F26b — os gestos da mao vazia', () => {
   function montar(): { entrada: ReturnType<typeof criarEntradaDoMapa>; log: string[]; ferramenta: ReturnType<typeof criarFerramenta> } {

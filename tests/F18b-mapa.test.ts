@@ -13,7 +13,7 @@ import type { GameData } from '../src/sim/data/types';
 import { createInitialState } from '../src/sim/state';
 import { step } from '../src/sim/tick';
 import { buscarCaminho, tileAndavel } from '../src/sim/pathfinding';
-import { configDoMapa } from '../src/render/mapa';
+import { configDoMapa } from '../src/tela/mapa';
 import { gravarEvidencia } from './helpers/evidence';
 import { hashDeTexto } from '../src/sim/data/hash';
 

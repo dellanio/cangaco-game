@@ -10,11 +10,11 @@ import { gameData } from '../src/sim/data';
 import { createInitialState } from '../src/sim/state';
 import type { GameState, Predio, PredioCompleto, PredioEmObra } from '../src/sim/state';
 import { step } from '../src/sim/tick';
-import { dadosDasPilhas } from '../src/render/predios';
-import type { Manifesto } from '../src/render/manifesto';
+import { dadosDasPilhas } from '../src/tela/predios';
+import type { Manifesto } from '../src/tela/manifesto';
 import {
   materialNaObra, mercadoriasDoEstoque, pilhasDoPredio, posicoesNaPilha, TETO_DA_PILHA,
-} from '../src/render/pilhas';
+} from '../src/tela/pilhas';
 import { comandosDaVilaNoTick, vilaDaCalibracao } from './helpers/cal-vila';
 import { gravarEvidencia } from './helpers/evidence';
 import { LADO_DO_JOGADOR } from '../src/sim/state';

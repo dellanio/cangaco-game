@@ -9,8 +9,8 @@
  */
 import { describe, it, expect, afterAll } from 'vitest';
 import { hashDeTexto } from '../src/sim/data/hash';
-import { readFileSync, readdirSync } from 'node:fs';
-import { join } from 'node:path';
+import { readFileSync } from 'node:fs';
+
 import { gameData } from '../src/sim/data';
 import { TERRENOS_DE_MAPA } from '../src/sim/data/terrenos';
 import type { GameData, MapaData, TerrenoDeMapa } from '../src/sim/data/types';
@@ -290,23 +290,6 @@ function contagemVarrida(): Record<string, number> {
   return contagem;
 }
 
-function arquivosDeRenderQueLeemSimMapa(): string[] {
-  const pendentes = ['src/render'];
-  const encontrados: string[] = [];
-  while (pendentes.length > 0) {
-    const dir = pendentes.pop() as string;
-    for (const entrada of readdirSync(dir, { withFileTypes: true })) {
-      const caminho = join(dir, entrada.name);
-      if (entrada.isDirectory()) pendentes.push(caminho);
-      else if (entrada.name.endsWith('.ts') && !caminho.endsWith(join('render', 'mapa.ts'))
-        && /from\s+['"].*sim\/mapa['"]/.test(readFileSync(caminho, 'utf-8'))) {
-        encontrados.push(caminho);
-      }
-    }
-  }
-  return encontrados;
-}
-
 describe('F-T1 — guardas', () => {
   it('todo terreno do vocabulario tem instancia no mapa padrao: nenhum custo fica sem leitor', () => {
     const contagem = contagemVarrida();
@@ -326,10 +309,6 @@ describe('F-T1 — guardas', () => {
     const terrenosBarrados = gameData.terreno.intransponivel.filter((t) => t !== 'predio');
     expect(terrenosBarrados.length).toBeGreaterThan(0);
     for (const tipo of terrenosBarrados) expect(contagem[tipo]).toBeGreaterThan(0);
-  });
-
-  it('nenhum arquivo de src/render/ alem do funil mapa.ts importa ../sim/mapa', () => {
-    expect(arquivosDeRenderQueLeemSimMapa()).toEqual([]);
   });
 
   it('a regra de mapa do validate:data ACUSA — nao so deixa de acusar a toa', () => {

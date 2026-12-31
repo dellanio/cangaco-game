@@ -4,9 +4,9 @@ import { describe, expect, it } from 'vitest';
 import manifesto from '../assets/manifest.json';
 import meta from '../assets/base/corn/crescimento/derivacao.json';
 import { lerPng, type Imagem } from './helpers/png';
-import { geometriaDaCultura, texturaDoEstagioDaCultura } from '../src/render/culturas-visual';
-import { ESTAGIOS_DA_CULTURA } from '../src/render/crescimento';
-import { chaveDeTextura } from '../src/render/manifesto';
+
+import { ESTAGIOS_DA_CULTURA } from '../src/tela/crescimento';
+
 import { gravarEvidencia } from './helpers/evidence';
 
 const corn = manifesto.assets.find(a => a.id === 'corn' && a.tipo === 'recurso')!;
@@ -55,28 +55,5 @@ describe('I-ARTE-MILHO-CRESCENDO — milho nos três estágios', () => {
       medidas.push({ estado: m.estado, alturaOpaca: tamanho, pe });
     }
     gravarEvidencia('I-ARTE-MILHO-CRESCENDO', { medidas, maduraPreservada: true });
-  });
-  it('seleciona cada juvenil no seu estágio e deixa pronta/mapa na madura', () => {
-    const madura = chaveDeTextura('recurso', 'corn', 'presente');
-    for (const e of ESTAGIOS_DA_CULTURA.filter(e => e !== 'pronto')) {
-      const esperado = chaveDeTextura('recurso', 'corn', e);
-      expect(texturaDoEstagioDaCultura('corn', e, madura, k => k === esperado))
-        .toEqual({ chave: esperado, juvenil: true });
-    }
-    for (const e of ['pronto', null] as const) {
-      expect(texturaDoEstagioDaCultura('corn', e, madura, () => true)).toEqual({ chave: madura, juvenil: false });
-    }
-  });
-  it('PNG ausente conserva fallback e não muda a cana', () => {
-    for (const e of ESTAGIOS_DA_CULTURA) {
-      expect(texturaDoEstagioDaCultura('corn', e, 'madura', () => false)).toEqual({ chave: 'madura', juvenil: false });
-      expect(texturaDoEstagioDaCultura('grapes', e, 'cana', () => true)).toEqual({ chave: 'cana', juvenil: false });
-    }
-  });
-  it('juvenis mantêm altura de um tile; pronta conserva o aumento de 50%', () => {
-    for (const e of ESTAGIOS_DA_CULTURA.filter(e => e !== 'pronto')) {
-      expect(geometriaDaCultura('corn', e, 64)).toEqual({ largura: 64, altura: 64, peX: 32, peY: 64, emPe: false });
-    }
-    expect(geometriaDaCultura('corn', 'pronto', 64)).toEqual({ largura: 64, altura: 96, peX: 32, peY: 64, emPe: true });
   });
 });

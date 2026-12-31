@@ -8,7 +8,7 @@ const { pontoParaApertar } = require('./_canvas');
 
 async function roteiro({ page, capturar, afirmar }) {
   const relato = {};
-  await page.goto(`${new URL(page.url()).origin}/sertao.html?recorte&pausado`);
+  await page.goto(`${new URL(page.url()).origin}/index.html?recorte&pausado`);
   await page.waitForFunction(() => Boolean(window.__cangaco && window.__cangaco.pronto && window.__sertao), null, { timeout: 60_000 });
   await page.keyboard.press('Escape');
 

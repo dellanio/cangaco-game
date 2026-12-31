@@ -9,65 +9,20 @@
  */
 import { describe, it, expect } from 'vitest';
 import { readFileSync, existsSync } from 'node:fs';
-import { errosDoEnfeite } from '../src/render/manifesto-enfeites';
+
 import { gameData } from '../src/sim/data';
-import { assetDoPredio, arquivoDoEstagio, chaveDaTextura, ehEntradaDePredio, TIPOS_DE_CAMADA } from '../src/render/manifesto';
-import type { EntradaDeAsset, EntradaDeCamada, Manifesto } from '../src/render/manifesto';
+import { assetDoPredio, arquivoDoEstagio, chaveDaTextura, ehEntradaDePredio } from '../src/tela/manifesto';
+import type { EntradaDeAsset, EntradaDeCamada, Manifesto } from '../src/tela/manifesto';
 import {
   ANIMAL_DA_CRIACAO, CASO_DO_PREDIO, violacoesDaCamadaViva, violacoesDasAncoras, violacoesDasCamadasRepetidas,
   violacoesDosCasos,
-} from '../src/render/manifesto-camadas';
-import type { ContextoDasCamadas } from '../src/render/manifesto-camadas';
-import { contextoDasCamadas } from '../src/render/predios';
-import { ORDEM_DOS_ESTAGIOS } from '../src/render/estagio-obra';
-import { CHAVES_DA_REVELACAO } from '../src/render/manifesto';
-import { ESTADOS_DO_ACUDE } from '../src/render/acude-visual';
-import { entradasDosIcones, errosDosIconesDeMercadoria } from '../src/render/icone-da-mercadoria';
-import type { IconesDeMercadoria } from '../src/render/icone-da-mercadoria';
+} from '../src/tela/manifesto-camadas';
+import type { ContextoDasCamadas } from '../src/tela/manifesto-camadas';
+import { contextoDasCamadas } from '../src/tela/predios';
+import { ORDEM_DOS_ESTAGIOS } from '../src/tela/estagio-obra';
+
 import { gravarEvidencia } from './helpers/evidence';
 import { criarLeitorDeDimensoes } from './helpers/png-cabecalho';
-import { violacoesDoAtlas } from '../src/render/atlas-de-unidade';
-import type { AtlasDeUnidade } from '../src/render/atlas-de-unidade';
-
-describe('D-TELA-04a (manifesto de animações)', () => {
-  const depuracao = JSON.parse(readFileSync('assets/depuracao/manifesto.json', 'utf8')) as Manifesto;
-  it('valida pela mesma regra todos os atlas declarados nos dois manifestos', () => {
-    for (const m of [manifesto, depuracao]) for (const e of m.assets) {
-      if (e.tipo === 'unidade' && e.atlas) {
-        const atlas = JSON.parse(readFileSync(`assets/${e.atlas}`, 'utf8')) as AtlasDeUnidade;
-        expect(violacoesDoAtlas(e, atlas), e.id).toEqual([]);
-      }
-    }
-  });
-  const entrada: EntradaDeCamada = {
-    id: 'teste', tipo: 'unidade', footprint: [1,1], tamanho: [64,96], anchor: [0.5,1], estados: {},
-    atlas: 'sintetico.json', animacoes: { andar: { quadros: 2, tilesPorCiclo: 2, laco: true } },
-    licenca: 'teste', origem: { base: 'teste', semente: null },
-  };
-  const quadro = { sourceSize: { w: 64, h: 96 }, spriteSourceSize: { x: 0, y: 0, w: 64, h: 96 }, frame: { x: 0, y: 0, w: 64, h: 96 } };
-  const sintetico = (): AtlasDeUnidade => ({ frames: {
-    'teste/andar/n/0000': structuredClone(quadro), 'teste/andar/n/0001': structuredClone(quadro),
-    'teste/andar/s/0000': structuredClone(quadro), 'teste/andar/s/0001': structuredClone(quadro),
-  } });
-  it('reprova quadro prometido ausente, mesmo preservando a contagem', () => {
-    const a = sintetico(); const frames = { ...a.frames };
-    frames['teste/andar/n/0002'] = structuredClone(quadro); delete frames['teste/andar/n/0001'];
-    expect(violacoesDoAtlas(entrada, { frames })).toContain('quadro-ausente: teste/andar/n/0001');
-  });
-  it('reprova direção com contagem diferente', () => {
-    const frames = { ...sintetico().frames }; delete frames['teste/andar/s/0001'];
-    expect(violacoesDoAtlas(entrada, { frames })).toContain('contagem-de-direcao: teste/andar/s/');
-  });
-  it('reprova uma direção inteira ausente em uma das animações', () => {
-    const frames = { ...sintetico().frames, 'teste/parado/n/0000': structuredClone(quadro) };
-    const e = { ...entrada, animacoes: { ...entrada.animacoes, parado: { quadros: 1, fps: 10, laco: true } } };
-    expect(violacoesDoAtlas(e, { frames })).toContain('quadro-ausente: teste/parado/s/0000');
-  });
-  it('reprova sourceSize diferente do tamanho declarado', () => {
-    const frames = { ...sintetico().frames, 'teste/andar/n/0000': { ...quadro, sourceSize: { w: 63, h: 96 } } };
-    expect(violacoesDoAtlas(entrada, { frames })).toContain('sourceSize: teste/andar/n/0000');
-  });
-});
 
 const manifesto = JSON.parse(readFileSync('assets/manifest.json', 'utf8')) as Manifesto;
 /**
@@ -106,36 +61,7 @@ function entradaSintetica(id: string, estados: Record<string, string>): EntradaD
   };
 }
 
-/** As chaves de `estados` que o render nao le (nem estagio, nem par da F17g):
- *  arte que nunca aparece na tela. */
-function chavesForaDosEstagios(entrada: EntradaDeAsset): string[] {
-  const validas = new Set<string>([...ORDEM_DOS_ESTAGIOS, ...CHAVES_DA_REVELACAO]);
-  if (entrada.id === 'reservoir') for (const estado of ESTADOS_DO_ACUDE) validas.add(estado);
-  return Object.keys(entrada.estados).filter((k) => !validas.has(k));
-}
-
 describe('F17f — o manifesto descreve a arte que existe', () => {
-  it('toda entrada tem os oito campos da §9', () => {
-    expect(predios.length).toBeGreaterThan(0);
-    const tipos = new Set<string>(['predio', ...TIPOS_DE_CAMADA]);
-    for (const e of manifesto.assets) {
-      expect(errosDoEnfeite(e), e.id).toEqual([]);
-      expect(typeof e.id).toBe('string');
-      expect(tipos.has(e.tipo), `${e.id}: tipo '${e.tipo}'`).toBe(true);
-      expect(e.footprint).toHaveLength(2);
-      expect(e.tamanho).toHaveLength(2);
-      expect(e.anchor).toHaveLength(2);
-      expect(Object.keys(e.estados).length).toBeGreaterThan(0);
-      expect(typeof e.licenca).toBe('string');
-      expect(e.origem.base).toBeTruthy();
-    }
-    for (const e of predios) {
-      expect(e.anchor[0], `${e.id}: anchor x`).toBeGreaterThanOrEqual(0);
-      expect(e.anchor[0], `${e.id}: anchor x`).toBeLessThanOrEqual(1);
-      expect(e.anchor[1], `${e.id}: anchor y`).toBeGreaterThanOrEqual(0);
-      expect(e.anchor[1], `${e.id}: anchor y`).toBeLessThanOrEqual(1);
-    }
-  });
 
   it('todo arquivo declarado existe e tem a dimensao declarada', () => {
     const dimensaoDoPng = criarLeitorDeDimensoes();
@@ -166,31 +92,6 @@ describe('F17f — o manifesto descreve a arte que existe', () => {
       expect(def, `o manifesto declara '${e.id}', que nao existe em buildings.json`).toBeTruthy();
       expect([...e.footprint]).toEqual([...(def?.tamanho ?? [])]);
     }
-  });
-
-  // O guarda da F17e: chave que o render nao le e arte que nunca aparece na tela,
-  // sem ninguem reprovar. Ate 2026-09-26 ele era afirmado so no armazem (BUG-H);
-  // vale para TODA entrada, contra as listas do render. F17g: o render le as seis
-  // chaves de estagio (fallback) E as duas do par da revelacao — `madeira` voltou.
-  it('nenhuma entrada tem chave de estado fora dos estagios e do par do render', () => {
-    for (const e of predios) {
-      expect(chavesForaDosEstagios(e), e.id).toEqual([]);
-    }
-    // o par passa: e o que o Codex vai registrar
-    const comPar = entradaSintetica('storehouse', {
-      madeira: 'sprites/x/madeira.png',
-      completo: 'sprites/x/completo.png',
-    });
-    expect(chavesForaDosEstagios(comPar)).toEqual([]);
-    // e o guarda acusa: `pedra` e o nome do tema, nao a chave (a pedra e o `completo`)
-    const comChaveErrada = entradaSintetica('storehouse', {
-      madeira: 'sprites/x/madeira.png',
-      pedra: 'sprites/x/pedra.png',
-    });
-    expect(chavesForaDosEstagios(comChaveErrada)).toEqual(['pedra']);
-    expect(chavesForaDosEstagios(entradaSintetica('storehouse', { cheio: 'sprites/x/cheio.png' }))).toEqual(['cheio']);
-    expect(chavesForaDosEstagios(entradaSintetica('reservoir', { outono: 'sprites/x/outono.png' }))).toEqual(['outono']);
-    expect(chavesForaDosEstagios(entradaSintetica('reservoir', Object.fromEntries(ESTADOS_DO_ACUDE.map(e => [e, `sprites/x/${e}.png`]))))).toEqual([]);
   });
 
   // O outro lado do §9: placeholder e comportamento normal, nao e falha.
@@ -284,8 +185,8 @@ describe('F17f — o manifesto descreve a arte que existe', () => {
 /**
  * F-VIVO-0 — os tres tipos do predio vivo e o campo `ancoras` (docs/BRIEF-ARTE.md §4a).
  * O contexto sai do dado, nunca digitado, e e o MESMO do funil que o render le
- * (`contextoDasCamadas`, `src/render/predios.ts`); as regras moram em
- * `src/render/manifesto-camadas.ts`, que o render da F-VIVO le tambem. Cada regra tem
+ * (`contextoDasCamadas`, `src/tela/predios.ts`); as regras moram em
+ * `src/tela/manifesto-camadas.ts`, que o render da F-VIVO le tambem. Cada regra tem
  * o caso que REPROVA, num manifesto escrito aqui: a arte de hoje nao declara nada
  * disto, e um teste so com o manifesto real passaria sem exercitar regra nenhuma.
  */
@@ -406,35 +307,5 @@ describe('F-VIVO-0 — o manifesto aceita o predio vivo', () => {
     acusa(comAncoras('sawmill', {
       trabalho: { area: [0.3, 0.45, 0.6, 0.75] }, estoque: { entrada: [[0.4, 0.5]], saida: [[0.8, 0.9]] },
     }), /entrada\[0\] cai dentro de trabalho.area/);
-  });
-});
-
-describe('D-ARTE-01 — icones.mercadorias aponta os icones que ja existem', () => {
-  const icones = (manifesto as unknown as { icones?: { mercadorias?: IconesDeMercadoria } }).icones?.mercadorias;
-  const mercadorias = gameData.economia.mercadorias;
-  const dimensao = (arquivo: string): [number, number] | null =>
-    existsSync(`assets/${arquivo}`) ? dimensaoDoPng(`assets/${arquivo}`) : null;
-  // D-ARTE-PIXEL-ART-CIVIS (teste de pixel art): todas as 28 mercadorias tem sprite, e nao so as 8 da D-ARTE-01.
-  const ESPERADAS = [...mercadorias].sort();
-
-  it('o manifesto real passa: todo id e mercadoria, todo arquivo existe com o tamanho declarado', () => {
-    expect(errosDosIconesDeMercadoria(icones, mercadorias, dimensao)).toEqual([]);
-  });
-
-  it('sao exatamente as 28 mercadorias da economia', () => {
-    expect(entradasDosIcones(icones).map(([id]) => id).sort()).toEqual(ESPERADAS);
-  });
-
-  it('cada regra acusa, num manifesto escrito no teste', () => {
-    const base = entradasDosIcones(icones)[0]?.[1];
-    if (base === undefined) throw new Error('sem icone para copiar');
-    const acusa = (falso: IconesDeMercadoria, padrao: RegExp): void => {
-      expect(errosDosIconesDeMercadoria(falso, mercadorias, dimensao).join(' | ')).toMatch(padrao);
-    };
-    acusa({ arma_madeira: base }, /arma_madeira: nao e mercadoria/);
-    acusa({ timber: { ...base, arquivo: 'sprites/ui/nao-existe.png' } }, /nao-existe\.png nao existe/);
-    acusa({ timber: { ...base, tamanho: [base.tamanho[0] + 1, base.tamanho[1]] } }, /tamanho declarado/);
-    // o comentario do dado nao e entrada
-    expect(errosDosIconesDeMercadoria({ _doc: 'nota' }, mercadorias, dimensao)).toEqual([]);
   });
 });

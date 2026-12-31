@@ -9,7 +9,7 @@ try {
     const a = await navegador.newPage({ viewport: { width, height } });
     const erros = [];
     a.on('pageerror', e => erros.push(String(e)));
-    await a.goto('http://localhost:5499/sertao.html');
+    await a.goto('http://localhost:5499/index.html');
     await a.waitForSelector('#menu-inicial .logo-do-menu');
     async function escolher(acao) {
       const alvo = a.locator('#menu-inicial button[data-acao="' + acao + '"]:visible');

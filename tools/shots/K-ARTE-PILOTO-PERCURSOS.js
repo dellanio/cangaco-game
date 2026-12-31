@@ -12,7 +12,7 @@ async function roteiro({ page, capturar, afirmar }) {
   const passos = [];
   /** O que cada percurso provou, para o placar: so entra aqui o que foi lido do jogo. */
   const percursos = { obra: {}, pao: {}, tropa: {} };
-  await page.goto(`${new URL(page.url()).origin}/sertao.html?recorte&pausado`);
+  await page.goto(`${new URL(page.url()).origin}/index.html?recorte&pausado`);
   await page.waitForFunction(() => Boolean(window.__cangaco && window.__cangaco.pronto && window.__sertao), null, { timeout: 60_000 });
   await page.keyboard.press('Escape');
 

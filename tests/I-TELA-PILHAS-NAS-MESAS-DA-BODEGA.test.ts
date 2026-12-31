@@ -1,8 +1,8 @@
 import {describe,it,expect} from 'vitest';
 import manifesto from '../assets/manifest.json';
-import {pilhasDoPredio} from '../src/render/pilhas';
-import {dadosDasPilhas} from '../src/render/predios';
-import type {Manifesto} from '../src/render/manifesto';
+import {pilhasDoPredio} from '../src/tela/pilhas';
+import {dadosDasPilhas} from '../src/tela/predios';
+import type {Manifesto} from '../src/tela/manifesto';
 import type {PredioCompleto} from '../src/sim/state';
 
 describe('I-TELA-PILHAS-NAS-MESAS-DA-BODEGA',()=>{

@@ -4,7 +4,7 @@
  * `estagioDoPredio` e a regra da tela: completo e SEMPRE `completo`; obra segue o hp.
  */
 import { describe, expect, it } from 'vitest';
-import { estagioDaObra, estagioDoPredio } from '../src/render/estagio-obra';
+import { estagioDaObra, estagioDoPredio } from '../src/tela/estagio-obra';
 
 describe('BUG-N2 — o predio completo danificado continua completo na tela', () => {
   it('completo com qualquer hp e `completo`', () => {

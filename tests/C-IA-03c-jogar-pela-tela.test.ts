@@ -12,7 +12,7 @@ import { createInitialState, LADO_DA_IA, LADO_DO_JOGADOR } from '../src/sim/stat
 import { criarEscaramuca } from '../src/sim/cenario';
 import { segundosDePazRestantes } from '../src/sim/paz';
 import { textoDoContador } from '../src/ui/contador-de-paz';
-import { corDoBando } from '../src/render/cor-do-bando';
+import { corDoBando } from '../src/tela/cor-do-bando';
 import { textoDoRecado } from '../src/ui/arquivo';
 import temaSertao from '../data/theme-sertao.json';
 

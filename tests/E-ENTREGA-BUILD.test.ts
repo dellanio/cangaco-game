@@ -4,7 +4,7 @@
  * A regra de "o dist/ esta limpo" (`tools/conferir-dist-regra.js`), por tabela: arquivo de
  * `assets/base/` (pelo conteudo, nao pelo nome) e pagina de depuracao no manifesto do build
  * reprovam. Quem a roda contra o dist/ de verdade e o `npm run build` (`tools/conferir-dist.js`),
- * e o roteiro `tools/shots/E-ENTREGA-BUILD.js` (`npm run shot:dist`) joga o dist/ servido. Aqui
+ *. Aqui
  * tambem: o texto da tela de carregamento.
  */
 import { describe, it, expect } from 'vitest';

@@ -1,4 +1,4 @@
-// K-ENTREGA-CAMPANHA-PELA-INTERFACE — as dez fases no build de `sertao.html`, num perfil novo, do menu ao desfecho, com mouse e teclado.
+// K-ENTREGA-CAMPANHA-PELA-INTERFACE — as dez fases no build de `index.html`, num perfil novo, do menu ao desfecho, com mouse e teclado.
 // Em cada fase: uma derrota pelo jeito natural de perder, o motivo na tela, o tentar de novo, a tropa obedecendo outra vez, e a vitoria.
 // As portas de ordem do diagnostico sao trocadas por uma que conta e recusa; no fim a gravacao de cada vitoria e refeita so pela simulacao.
 //   node tools/trava-de-testes.js node tools/sertao/campanha.mjs [--saida docs/propostas/evidencias/campanha] [--placa rtx]
@@ -54,7 +54,7 @@ const PARADA = path.join(RAIZ, 'test-output/campanha-parada');
 const CASO = lerJson(CASOS).casos.find((c) => c.id === 'b7-campanha-no-build');
 const MARCA = so !== null ? null : {
   entradas: hashDasEntradas(CASO.entradas),
-  build: sha256(readFileSync(path.join(RAIZ, 'dist-sertao/sertao.html'))), navegador: jogo.versao, pontos,
+  build: sha256(readFileSync(path.join(RAIZ, 'dist-sertao/index.html'))), navegador: jogo.versao, pontos,
 };
 /** Guarda depois de cada tentativa e de cada fase. A troca do arquivo e de uma vez: cair no meio deixa o anterior inteiro. */
 async function guardarParada(aba) {
@@ -262,7 +262,7 @@ async function salvarERecarregar(aba, fase) {
   await clicar(aba, '#gavetas [data-acao="salvar"][data-gaveta="1"]');
   await aba.keyboard.press('Escape');
   await somarPortas(aba);
-  await aba.goto(`${new URL(aba.url()).origin}/sertao.html`, { timeout: 60_000 });
+  await aba.goto(`${new URL(aba.url()).origin}/index.html`, { timeout: 60_000 });
   await aba.waitForSelector('#menu-inicial [data-acao="carregar"]', { timeout: 60_000 });
   await clicar(aba, '#menu-inicial [data-acao="carregar"]');
   await clicar(aba, '#menu-inicial [data-acao="gaveta-1"]');

@@ -12,9 +12,7 @@ import juvenil from '../data/vegetacao-juvenil-pintada-piloto.json';
 import novo from '../assets/depuracao/pintados/vegetacao-manifesto.json';
 import normal from '../assets/manifest.json';
 import {decodePng} from '../skills/pianco-sprite-tools/scripts/png-rgba.mjs';
-import {texturasParaCarregar} from '../src/render/sprites';
-import {texturasDaVegetacaoPintada} from '../src/render/vegetacao-pintada-piloto';
-import type {Manifesto} from '../src/render/manifesto';
+
 import {createInitialState} from '../src/sim/state';
 import type {Unidade} from '../src/sim/state';
 import {gameData} from '../src/sim/data';
@@ -53,17 +51,6 @@ describe('I-ARTE-MACAMBIRA-PINTADA — roseta sazonal no piloto, normal preserva
  });
  it('folhas verdes no inverno e avermelhadas na seca por pixels opacos',()=>{
   for(const [estado,v]of Object.entries(cfg.estados)){const a=decodePng(readFileSync('assets/'+v.arquivo));let r=0,g=0,n=0;for(let i=0;i<a.data.length;i+=4)if(a.data[i+3]!>=cfg.limiar){r+=a.data[i]!;g+=a.data[i+1]!;n++;}expect(n).toBeGreaterThan(0);if(estado==='macambira')expect((g-r)/n).toBeGreaterThanOrEqual(cfg.invernoMinimoGMenosR);else expect((r-g)/n).toBeGreaterThanOrEqual(cfg.secaMinimoRMenosG);}
- });
- it('alternativas so substituem estados declarados;sem alternativa preserva URL e semArte vence',()=>{
-  const m={versao:1,assets:[novo.assets[0]!]} as unknown as Manifesto;
-  const urls=Object.fromEntries(Object.values(novo.assets[0]!.estados).map(p=>[p,'normal:'+p]));
-  const sem=texturasParaCarregar(m,urls,new Set(),undefined,{});
-  const com=texturasParaCarregar(m,urls,new Set(),undefined,{...texturasDaVegetacaoPintada,'vegetacao:tree:outono':'proibido'});
-  expect(sem).toHaveLength(15);expect(com).toHaveLength(15);expect(com.some(e=>e.chave.endsWith(':outono'))).toBe(false);
-  for(const t of com)expect(t.url).toBe(texturasDaVegetacaoPintada[t.chave]??sem.find(e=>e.chave===t.chave)!.url);
-  expect(com.find(t=>t.chave==='vegetacao:tree:macambira')!.url).toContain('/vegetation/pintados/macambira/inverno-2x.png');
-  const p={...novo.assets[0]!,id:'stone',tipo:'pilha'} as unknown as Manifesto['assets'][number];
-  expect(texturasParaCarregar({versao:1,assets:[p]},urls,new Set(['stone']),undefined,{'pilha:stone:presente':'alternativa'})).toEqual([]);
  });
  it('grava duas partidas reais com o mesmo macambira,duas unidades e recurso inalterado pelo step',()=>{
   const initial=createInitialState(1),candidatos=Object.entries(initial.recursos).flatMap(([key,r])=>{

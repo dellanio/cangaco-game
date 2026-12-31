@@ -15,8 +15,8 @@ import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { gameData } from '../src/sim/data';
 import { alvoDeNivelamento } from '../src/sim/obra';
-import { canteiroDaObra, chaveDoCanteiro } from '../src/render/nivelamento-obra';
-import { aparenciaDoPredio } from '../src/render/predios';
+import { canteiroDaObra, chaveDoCanteiro } from '../src/tela/nivelamento-obra';
+import { aparenciaDoPredio } from '../src/tela/predios';
 import { gravarEvidencia } from './helpers/evidence';
 
 function tilesDoTipo(tipo: string): number {
@@ -190,8 +190,8 @@ describe('F17d — o funil entrega o alvo do dado', () => {
 });
 
 describe('F17d — guarda estrutural do arquivo puro', () => {
-  it('src/render/nivelamento-obra.ts nao importa nada', () => {
-    const fonte = readFileSync('src/render/nivelamento-obra.ts', 'utf-8');
+  it('src/tela/nivelamento-obra.ts nao importa nada', () => {
+    const fonte = readFileSync('src/tela/nivelamento-obra.ts', 'utf-8');
     expect(/^\s*import\b/m.test(fonte)).toBe(false);
   });
 });

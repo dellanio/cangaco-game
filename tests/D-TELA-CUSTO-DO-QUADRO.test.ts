@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { custoZerado, somarCusto } from '../src/render/custo-do-quadro';
+import { custoZerado, somarCusto } from '../src/tela/custo-do-quadro';
 
 describe('D-TELA-CUSTO-DO-QUADRO', () => {
   it('acumula cada camada e zera sem alterar o acumulado anterior', () => {

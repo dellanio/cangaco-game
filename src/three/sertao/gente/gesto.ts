@@ -1,7 +1,7 @@
 // O que cada pessoa esta fazendo, lido do estado: que clipe, que ritmo, para onde olha, onde pisa e o que leva. Puro: nada aqui
 // decide regra nem guarda memoria.
 import gestos from '../../../../data/gesto-do-trabalho.json';
-import { colheitaNasMaos, tileDoNivelamento } from '../../../render/gesto-do-trabalho';
+import { colheitaNasMaos, tileDoNivelamento } from '../../../tela/gesto-do-trabalho';
 import { gameData } from '../../../sim/data';
 import { caixaDeTipo } from '../../../sim/footprint';
 import { ehADistancia } from '../../../sim/combate';

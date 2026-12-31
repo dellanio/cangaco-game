@@ -10,13 +10,11 @@ import { createHash } from 'node:crypto';
 import { decodePng } from '../skills/pianco-sprite-tools/scripts/png-rgba.mjs';
 import cfg from '../data/obreiro-spritecook-pintado.json';
 import sourceManifest from '../assets/sprites/units/obreiro-spritecook-pintado/manifesto.json';
-import oldManifest from '../assets/depuracao/pintados/manifesto.json';
+
 import atlas from '../assets/sprites/units/obreiro-spritecook-pintado/laborer.json';
 import record from '../assets/base/units/obreiro-spritecook-pintado/derivacao.json';
 import { medirApoio } from '../tools/medir-apoio-obreiro.mjs';
-import { spriteDoAtlas } from '../src/render/animacao-de-unidade';
-import { comObreiroSpriteCook, obreiroSpriteCookPintado } from '../src/render/obreiro-spritecook-pintado-piloto';
-import type { Manifesto, Direcao, EntradaDeCamada } from '../src/render/manifesto';
+
 const sha=(b:Uint8Array)=>createHash('sha256').update(b).digest('hex');
 const hash=(p:string)=>sha(readFileSync(p));
 const root='assets/base/units/obreiro-spritecook-pintado/',dest='assets/sprites/units/obreiro-spritecook-pintado/';
@@ -47,13 +45,6 @@ describe('I-ARTE-OBREIRO-SPRITECOOK — novo estilo com ciclos autenticos',()=>{
   const bad=medirApoio([base,shifted],cfg) as {deslocamento:number}[][];expect(bad.some(s=>Math.abs(s[1]!.deslocamento)>cfg.limiteApoioHorizontal)).toBe(true);
   const dir=process.env['CANGACO_EVIDENCIA_DIR']??'test-output';mkdirSync(dir,{recursive:true});writeFileSync(dir+'/obreiro-spritecook-apoio.json',JSON.stringify(proofs,null,2));
  });
- it('resolve as8direcoes com3espelhos e mantem os tempos e demais28entradas por identidade',()=>{
-  const original=oldManifest as unknown as Manifesto,before=JSON.stringify(original),merged=comObreiroSpriteCook(original);expect(JSON.stringify(original)).toBe(before);expect(merged.assets).toHaveLength(original.assets.length);
-  for(const old of original.assets)expect(merged.assets.find(e=>e.id===old.id&&e.tipo===old.tipo)).toBe(old.id==='laborer'?obreiroSpriteCookPintado:old);
-  const previous=original.assets.find(e=>e.tipo==='unidade'&&e.id==='laborer')! as EntradaDeCamada;for(const action of['andar','martelar','assentar','arar','trabalhar','morrer'])expect(obreiroSpriteCookPintado.animacoes?.[action]).toEqual(previous.animacoes?.[action]);
-  for(const d of['n','ne','l','se','s','so','o','no']as Direcao[])for(const action of['parado','andar',...cfg.acoes,'trabalhar']){const r=spriteDoAtlas(merged,'laborer',action,d,0,(_,key)=>key in frames);expect(r).not.toBeNull();expect(r!.espelhar).toBe(['so','o','no'].includes(d))}
- });
- it('morte permanece legado explicito,sem fingir ciclo pintado novo',()=>{const oldAtlas=JSON.parse(readFileSync('assets/depuracao/pintados/laborer.json','utf8')) as {frames:Record<string,Frame>},old=decodePng(readFileSync('assets/depuracao/pintados/laborer.png'));let n=0;for(const[key,q]of Object.entries(oldAtlas.frames))if(key.includes('/morrer/')){const p=frame(key);for(let y=0;y<q.frame.h;y++)expect(Array.from(p.data.subarray(y*p.width*4,(y+1)*p.width*4))).toEqual(Array.from(old.data.subarray(((q.frame.y+y)*old.width+q.frame.x)*4,((q.frame.y+y)*old.width+q.frame.x+q.frame.w)*4)));n++}expect(n).toBeGreaterThan(0);expect(obreiroSpriteCookPintado.origem?.nota).toContain('morte ainda legada')});
 });
 
 it('prepara fixtures de marcha,nivelamento e martelada por comandos e step reais',()=>{

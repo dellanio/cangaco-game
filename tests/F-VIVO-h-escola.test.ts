@@ -1,6 +1,6 @@
 /**
  * F-VIVO-h — a escola anima enquanto ha recruta em treino (BUILD_PLAN.md, "Aceite da
- * F-VIVO-h"). O laco `treino` sai de `quadroDaEscola` (`src/render/trabalho.ts`), que le a
+ * F-VIVO-h"). O laco `treino` sai de `quadroDaEscola` (`src/tela/trabalho.ts`), que le a
  * fila de `state.treino` sem mudar a sim.
  *
  * O cenario e o do aceite da F13a, com UM pedido e o ouro no ARMAZEM: a escola passa pela
@@ -15,10 +15,10 @@ import { step } from '../src/sim/tick';
 import { gameData } from '../src/sim/data';
 import { salvar } from '../src/sim/save';
 import { filaDaEscola } from '../src/sim/escola';
-import { quadroDaEscola } from '../src/render/trabalho';
-import { LACOS_DA_ESCOLA, LACO_DA_ESCOLA, violacoesDaCamadaViva, violacoesDasAncoras } from '../src/render/manifesto-camadas';
-import type { EntradaDeAsset, EntradaDeCamada } from '../src/render/manifesto';
-import { contextoDasCamadas } from '../src/render/predios';
+import { quadroDaEscola } from '../src/tela/trabalho';
+import { LACOS_DA_ESCOLA, LACO_DA_ESCOLA, violacoesDaCamadaViva, violacoesDasAncoras } from '../src/tela/manifesto-camadas';
+import type { EntradaDeAsset, EntradaDeCamada } from '../src/tela/manifesto';
+import { contextoDasCamadas } from '../src/tela/predios';
 import { armazemPorTipo, comOuroNoArmazem, escolaDoCenario, pedir } from './helpers/escola-cenario';
 import { comEstradas } from './helpers/jobs-cenario';
 import { linhaHDe, naVila } from './helpers/ancoras';

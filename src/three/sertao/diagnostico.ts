@@ -2,7 +2,7 @@
 import type { Ferramenta } from '../../input/ferramenta';
 import type { SelecaoMilitar } from '../../input/selecao-militar';
 import type { Laco } from '../../laco';
-import { publicarEstadoDebug } from '../../render/debug';
+import { publicarEstadoDebug } from '../../tela/debug';
 import type { Sessao } from '../../sessao';
 import type { Command } from '../../sim/commands';
 import { gameData } from '../../sim/data';

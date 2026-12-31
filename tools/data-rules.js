@@ -2108,7 +2108,7 @@ function validarRelevo(dados, relevo, erros) {
 
 /**
  * H-TELA-CAMADA-DE-SOM — `data/som.json`. Recusa: o evento que a sim nao emite (a lista vem de
- * `src/render/eventos-da-sim.ts`, que o compilador confere contra `GameEvent`); o id tocado sem
+ * `src/tela/eventos-da-sim.ts`, que o compilador confere contra `GameEvent`); o id tocado sem
  * linha em `sons`; o teto que nao e inteiro >= 1; e o som do manifesto (`assets/manifest.json`,
  * secao `sons`) cujo id nao esta em `som.json` (arquivo que nada toca). O id de `som.json` sem
  * arquivo no manifesto NAO e erro: e silencio, o estado normal antes da aprovacao.
@@ -2120,7 +2120,7 @@ function validarSom(som, erros, opcoes = {}) {
     return;
   }
   const eventosDaSim = opcoes.eventosDaSim
-    ?? require('../src/render/eventos-da-sim.ts').EVENTOS_DA_SIM;
+    ?? require('../src/tela/eventos-da-sim.ts').EVENTOS_DA_SIM;
   const manifesto = opcoes.manifesto ?? manifestoDeAssets;
   const sons = som.sons && typeof som.sons === 'object' && !Array.isArray(som.sons) ? som.sons : null;
   if (sons === null) {
