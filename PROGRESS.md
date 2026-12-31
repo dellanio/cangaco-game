@@ -4184,3 +4184,6 @@ Faça um inventário em português do Brasil do Piancó 3D em dellanio/cangaco-g
 **Hipótese.** Retirar a placa libera terreno no alto à esquerda. Apagar roça comunica o alvo da ação com mais precisão que Apagar. A cena não comprova compreensão por jogadores.
 
 **Falta.** Confirmar as duas decisões antes de prosseguir com Papel e Botões. Mantidos os limites de congelamento, avaliação independente e medições locais.
+
+### 2026-12-31 — Arquivamento das tarefas T11 a T28
+Movidas as 18 linhas da seção 12 para docs/propostas/2026-12-31-tarefas-arquivadas-t11-t28.md. Comparação literal das linhas gravadas com o trecho original passou. Adiadas, sem execução ou aceite. Sem alteração visual.
