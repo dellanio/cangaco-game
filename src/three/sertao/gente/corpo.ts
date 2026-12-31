@@ -155,7 +155,8 @@ export function andar(c: Corpo, g: Gesto, clipes: Clipes, tickHz: number, apanho
     const a = ANDADURA[c.familia];
     const acao = c.carga !== null && c.familia === 'pe' && c.jeito === 'civil' ? 'carregar' : v >= a.correr && (c.jeito !== 'civil' && c.jeito !== 'padre') ? 'correr' : v >= a.marchar ? 'marchar' : 'andar';
     const { nome, clipe } = clipeDe(clipes, c.jeito, acao);
-    const fase = nome === c.nome ? c.fase0 : (c.acaso * 3) % 1;
+    // Ao ganhar velocidade, conservar o pé de apoio mesmo com outra passada.
+    const fase = c.clipe.passada !== undefined ? c.fase0 : (c.acaso * 3) % 1;
     trocar(c, nome, clipe, fase, fase + andou / ((clipe.passada ?? 1) * c.tamanho));
   } else parar(c, clipes, tickHz);
   // a pancada entra por cima do que o corpo fazia, sem tirar o golpe do tempo dele

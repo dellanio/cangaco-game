@@ -651,6 +651,8 @@
 /* A moldura de couro fica atrás do mapa. Todos os quatro cantos são jogáveis. */
 #gibao #minimapa canvas.mapa { position: relative; z-index: 2; outline: 2px solid #b58951; box-shadow: 0 0 0 5px #321e12; }
 #gibao #minimapa .contador-de-paz { z-index: 3; }
+#gibao #alertas .alerta[data-causa="sem-estrada"] { height: 56px; }
+#gibao #alertas .alerta[data-causa="sem-estrada"]::before { top: 14px; }
 #gibao #alertas .alerta .rotulo { line-height: 1.12; white-space: normal; overflow-wrap: anywhere; }
 #gibao #ajuda { scrollbar-color: #884e24 #efdebc; }
 

@@ -32,6 +32,19 @@ describe('K-ARTE-PILOTO-RECORTE o corpo na tela', () => {
     expect(c.nome).toBe('civil.parado');
   });
 
+  it('conserva o pe de apoio ao passar de caminhada para marcha e corrida', () => {
+    const c = pessoa('lamina');
+    let z = 0;
+    for (const distancia of [0.06, 0.15, 0.30, 0.15, 0.06]) {
+      const anterior = c.fase1 % 1;
+      const clipe = c.nome;
+      andar(c, gesto(0, z += distancia), PE, HZ, false);
+      expect(c.nome).not.toBe(clipe);
+      if (z > 0.06) expect(c.fase0).toBeCloseTo(anterior, 6);
+      andar(c, gesto(0, z += distancia), PE, HZ, false);
+    }
+  });
+
   it('salto de mais de duas celulas e meia e troca de lugar, nao corrida', () => {
     const c = pessoa('civil');
     andar(c, gesto(30, 4), PE, HZ, false);

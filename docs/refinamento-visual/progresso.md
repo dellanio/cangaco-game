@@ -41,3 +41,11 @@ A segunda leitura independente permaneceu em 19/30. A nota de pessoas passou de 
 - mundo/terreno.ts e mundo/luz.ts. A variação em duas escalas distingue a terra. Declives e barrancos ganham contraste na direção do sol. Mantidos câmera, geometria e limites da sombra.
 - materia/peca.ts e mundo/agua.ts. O piso de rugosidade do metal corta o excesso de brilho da chapa da oficina. A parcela de céu se concentra nas cristas para não lavar o centro do açude.
 - Provas nas duas resoluções em fase-08-santa-rita, choque, mov0 a mov5 e pares do perfil alto. No zoom próximo parte da formação ultrapassa o quadro. O jogo continua permitindo ver o efetivo em visão geral.
+
+## RV14 · Quarta rodada
+
+Leitura cega de 22/30 e arte de 7,2. Sem P0 ou P1 observado. Reprovadas a rugosidade e a reflexão do céu. A palha e a cerâmica estavam com o mesmo limite de brilho e a faixa de cor fixa na água escondia o reflexo.
+
+- materia/peca.ts e mundo/agua.ts. Separar o brilho da telha lisa da difusão da palha. Usar as ondulações para interromper a reflexão do céu e atenuar a faixa fixa de espuma. Comparar ab3 e ab9 com ref.
+- gente/corpo.ts. O apoio voltava à fase inicial da unidade ao ganhar velocidade. Conservar a posição no ciclo quando as duas poses têm passada. Novo teste em K-ARTE-PILOTO-CORPO. Conferir mov0 a mov5.
+- interface/gibao.css. Aviso de estrada com duas linhas tocando a borda. Reservar mais altura e centralizar o ícone. Conferir Boqueirão.

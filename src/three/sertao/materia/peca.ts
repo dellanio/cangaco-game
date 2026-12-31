@@ -167,7 +167,9 @@ varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4
     // A cal e a poeira quebram a repetição das fiadas, sem clarear os escombros.
     float desgaste = smoothstep(0.35, 0.78, grao.g * 0.65 + vCasa * 0.35) * (1.0 - queima);
     cor *= mix(vec3(0.92, 0.86, 0.80), vec3(1.10, 1.17, 1.22), desgaste);
-    aspero = max(aspero, 0.79 + 0.20 * desgaste);
+    // A face lisa da telha recebe um brilho largo. Palha e argamassa espalham a luz.
+    float face = smoothstep(0.36, 0.76, grao.r * 0.45 + rel.b * 0.55);
+    aspero = cam == 11.0 ? mix(0.48, 0.88, clamp(face * 0.56 + desgaste * 0.44, 0.0, 1.0)) : max(aspero, 0.91 + 0.08 * desgaste);
   } else if (vPlanta >= 1.0 && vPlanta <= 2.5) {
     cor *= mix(vec3(1.05, 0.95, 0.81), vec3(0.82, 1.09, 0.96), vCasa * (0.6 + 0.4 * uVerde));
   }

@@ -21,7 +21,7 @@ const TRECHOS: Trechos = {
   cor = mix(vec3(0.182, 0.314, 0.246), vec3(0.029, 0.095, 0.124), fundo);
   cor = mix(cor, vec3(0.232, 0.176, 0.105), (1.0 - smoothstep(0.0, 0.16, funda)) * 0.55);
   // brilho largo do ceu nas cristas viradas para o norte
-  cor += vec3(0.10, 0.14, 0.15) * smoothstep(0.10, 0.24, crespo.y) * (0.35 + 0.65 * fundo);
+  cor += vec3(0.032, 0.045, 0.055) * smoothstep(0.10, 0.24, crespo.y) * (0.35 + 0.65 * fundo);
   // a rajada passa em manchas largas: onde ela pega a agua clareia e risca, fora dela o acude fica liso e escuro
   float rajada = texture2D(uRuido, w * 0.0137 - corre * 0.0050).g * 0.62 + texture2D(uRuido, w.yx * 0.0311 + corre * 0.0070).b * 0.38;
   float pega = smoothstep(0.42, 0.60, rajada);
@@ -30,8 +30,8 @@ const TRECHOS: Trechos = {
   // dois desenhos girados um contra o outro: num acude grande um so se repetiria a cada poucas celulas, e a grade apareceria
   vec2 g1 = vec2(w.x * 0.970 + w.y * 0.242, w.y * 0.970 - w.x * 0.242); vec2 g2 = vec2(w.x * 0.985 - w.y * 0.174, w.y * 0.985 + w.x * 0.174);
   float o3 = texture2D(uRuido, g1 * vec2(0.171, 1.13) - corre.yx * 0.034).r; float o4 = texture2D(uRuido, g2 * vec2(0.263, 1.71) - corre.yx * 0.047 + 0.37).b;
-  float risco = smoothstep(0.575, 0.66, o3 * 0.52 + o4 * 0.40 + o1.a * 0.10 + (pega - 0.5) * 0.09) * smoothstep(0.05, 0.16, funda);
-  cor = mix(cor, vec3(0.44, 0.55, 0.54), risco * 0.42);
+  float risco = smoothstep(0.53, 0.69, o3 * 0.52 + o4 * 0.40 + o1.a * 0.10 + (pega - 0.5) * 0.09) * smoothstep(0.05, 0.16, funda);
+  cor = mix(cor, vec3(0.44, 0.55, 0.54), risco * 0.20);
   float fio = funda + (o2.r - 0.5) * 0.045 + sin(uTela * 0.8 + o1.a * 9.0) * 0.010;
   float espuma = smoothstep(0.012, 0.022, fio) * (1.0 - smoothstep(0.030, 0.050, fio)) * smoothstep(0.35, 0.60, o2.g);
   cor = mix(cor, vec3(0.610, 0.672, 0.515), espuma * 0.75);
@@ -40,7 +40,10 @@ const TRECHOS: Trechos = {
   normal = normalize((viewMatrix * vec4(nm, 0.0)).xyz);
   // Parcela de céu difuso à rasante. O brilho direto continua no BRDF do material.
   float rasante = pow(1.0 - clamp(normal.z, 0.0, 1.0), 5.0);
-  cor = mix(cor, vec3(0.36, 0.58, 0.74), (0.021 + 0.979 * rasante) * fundo * (0.25 + 1.65 * smoothstep(-0.03, 0.11, crespo.y)));
+  // O céu é mais luminoso que o leito. As ondulações miúdas recortam o reflexo.
+  float ceu = (0.021 + 0.979 * rasante) * smoothstep(0.03, 0.23, funda);
+  float janela = smoothstep(-0.07, 0.16, crespo.y + (o3 - 0.5) * 0.19);
+  cor = mix(cor, vec3(0.36, 0.58, 0.74), min(0.38, ceu * (0.32 + janela * (5.3 + 6.0 * risco))));
 `,
   naBeira: true,
   depois: 'opaco = smoothstep(0.0, 0.075, funda) * mix(0.72, 0.97, smoothstep(0.05, 0.35, funda));',
