@@ -1,0 +1,148 @@
+{
+  "author": "Implementação Piancó",
+  "reviewer": "final_cega",
+  "reference": "referencia.jpg",
+  "views": [
+    "ref.png",
+    "choque.png",
+    "longe.png"
+  ],
+  "motion": [
+    "mov0.png",
+    "mov1.png",
+    "mov2.png",
+    "mov3.png",
+    "mov4.png",
+    "mov5.png"
+  ],
+  "scores": {
+    "composition": {
+      "score": 2,
+      "evidence": "A vila se organiza em torno do açude, mas a névoa ocupa boa parte de Boqueirão.",
+      "capture": "fase-04-boqueirao.png"
+    },
+    "silhouette": {
+      "score": 2,
+      "evidence": "Os edifícios são distintos. Armas desaparecem entre os marcadores à distância.",
+      "capture": "longe.png"
+    },
+    "materials": {
+      "score": 2,
+      "evidence": "Telha, palha, tijolo e madeira distintos. Reflexos de bordas duras.",
+      "capture": "ref.png"
+    },
+    "lighting": {
+      "score": 2,
+      "evidence": "Bom contato sob os beirais. A direção do sol se percebe pouco nas pessoas e plantas.",
+      "capture": "ref.png"
+    },
+    "people": {
+      "score": 2,
+      "evidence": "Cavaleiros, lanceiros e atiradores reconhecíveis, com poses semelhantes e montarias sobrepostas.",
+      "capture": "mov5.png"
+    },
+    "ground": {
+      "score": 2,
+      "evidence": "Os talos e manchas de lavoura repetidos denunciam a grade.",
+      "capture": "fase-08-santa-rita.png"
+    },
+    "depth": {
+      "score": 2,
+      "evidence": "As faixas de cascalho parecem elevadas e a altura do relevo é ambígua.",
+      "capture": "choque.png"
+    },
+    "colour": {
+      "score": 3,
+      "evidence": "Barro e palha preservados e bom contraste entre água, facções e vegetação.",
+      "capture": "ref.png"
+    },
+    "motion": {
+      "score": 2,
+      "evidence": "Cavalaria abre, posturas mudam e há disparos. Seis quadros não medem fluidez.",
+      "capture": "mov2.png"
+    },
+    "readability": {
+      "score": 3,
+      "evidence": "Marcadores de formatos distintos. Estoques e controles legíveis.",
+      "capture": "choque.png"
+    }
+  },
+  "realism": {
+    "proceduralNoise": {
+      "status": "pass",
+      "evidence": "Variações de tom quebram a uniformidade à direita da vila.",
+      "webgl2": [
+        "proceduralNoise-before.png",
+        "proceduralNoise-after.png"
+      ]
+    },
+    "normalMapping": {
+      "status": "pass",
+      "evidence": "Telhas, tijolos do forno e palha ficam mais definidos.",
+      "webgl2": [
+        "normalMapping-before.png",
+        "normalMapping-after.png"
+      ]
+    },
+    "roughnessMap": {
+      "status": "fail",
+      "evidence": "Brilho sutil demais para melhorar a identificação de materiais.",
+      "webgl2": [
+        "roughnessMap-before.png",
+        "roughnessMap-after.png"
+      ]
+    },
+    "ambientOcclusion": {
+      "status": "pass",
+      "evidence": "Reentrâncias, portas e beirais ganham contraste.",
+      "webgl2": [
+        "ambientOcclusion-before.png",
+        "ambientOcclusion-after.png"
+      ]
+    },
+    "softShadows": {
+      "status": "pass",
+      "evidence": "Sombras ajudam a distinguir a distância entre o teto e o chão.",
+      "webgl2": [
+        "softShadows-before.png",
+        "softShadows-after.png"
+      ]
+    },
+    "subsurfaceScattering": {
+      "status": "na",
+      "evidence": "No tamanho de jogo não há pele translúcida em primeiro plano. A arte da capa é estática."
+    },
+    "planarReflection": {
+      "status": "na",
+      "evidence": "A câmera ortográfica alta não mostra uma imagem especular de fachadas na água agitada. Um passe espelhado duplicaria o desenho da cena e exigiria outro recorte da visibilidade."
+    },
+    "waterCaustics": {
+      "status": "na",
+      "evidence": "Água turva com margem rasa. Não há fundo iluminado em profundidade nem cenário submerso."
+    },
+    "fresnelRim": {
+      "status": "fail",
+      "evidence": "As cristas continuam visualmente iguais na tela inteira.",
+      "webgl2": [
+        "fresnelRim-before.png",
+        "fresnelRim-after.png"
+      ]
+    },
+    "volumetricFog": {
+      "status": "na",
+      "evidence": "A câmera aponta para o terreno, sem visão do horizonte. O escuro é sigilo da partida e luz volumétrica prejudicaria a leitura tática."
+    },
+    "emissiveBloom": {
+      "status": "na",
+      "evidence": "O impacto de arma dura 80 ms e as brasas são pequenas. Espalhar brilho além do objeto prejudicaria as cores de identificação."
+    },
+    "acesToneMapping": {
+      "status": "pass",
+      "evidence": "AgX reduz o excesso de amarelo do chão e de vermelho nas telhas.",
+      "webgl2": [
+        "acesToneMapping-before.png",
+        "acesToneMapping-after.png"
+      ]
+    }
+  }
+}

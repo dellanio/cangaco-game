@@ -1,0 +1,1457 @@
+[
+ {
+  "par": "campanha",
+  "A": {
+   "arquivo": "fotos/campanha-1366.jpg",
+   "sha256": "2202c63ffb4124d24b3f4569cabca686198a4386adf31db10f536feeef874fb8",
+   "W": 1366,
+   "H": 768
+  },
+  "B": {
+   "arquivo": "depois/campanha-1366.jpg",
+   "sha256": "5e779adc26ee9daa55a2d436990e1c05e013805f5bef24f93c98f2269c6e2646",
+   "W": 1366,
+   "H": 768
+  }
+ },
+ {
+  "par": "campanha",
+  "A": {
+   "arquivo": "fotos/campanha-1920.jpg",
+   "sha256": "8b5e0b641880699298d0f2f6dc80ecdbcfaf3a04b2dac75121f8a7eb7ae5a39b",
+   "W": 1920,
+   "H": 1080
+  },
+  "B": {
+   "arquivo": "depois/campanha-1920.jpg",
+   "sha256": "673d10a6b029dd9a6c5e5a810ac5ad5c0aa5fc8878f55c270c9a5433565359bf",
+   "W": 1920,
+   "H": 1080
+  }
+ },
+ {
+  "par": "militar",
+  "A": {
+   "arquivo": "antes/militar-1366.jpg",
+   "sha256": "256d8388ab1947d8e444dad96104125d134509f2880ac1ecf22035b12a779656",
+   "mem": {
+    "geometries": 21,
+    "textures": 18
+   },
+   "render": {
+    "frame": 5,
+    "calls": 15,
+    "triangles": 142552,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 29010,
+   "seed": 20260920,
+   "cam": [
+    33.5,
+    32,
+    44
+   ],
+   "canvas": [
+    1366,
+    768
+   ],
+   "sel": 0,
+   "W": 1366,
+   "H": 768
+  },
+  "B": {
+   "arquivo": "depois/militar-1366.jpg",
+   "sha256": "3bc0e263215bb5330cfa801fd5279a30f0af3ff8b90d38aac6cde3ef2c61e86b",
+   "mem": {
+    "geometries": 21,
+    "textures": 18
+   },
+   "render": {
+    "frame": 5,
+    "calls": 15,
+    "triangles": 142552,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 29010,
+   "seed": 20260920,
+   "cam": [
+    33.5,
+    32,
+    44
+   ],
+   "canvas": [
+    1366,
+    768
+   ],
+   "sel": 0,
+   "W": 1366,
+   "H": 768
+  }
+ },
+ {
+  "par": "militar",
+  "A": {
+   "arquivo": "antes/militar-1920.jpg",
+   "sha256": "6f761ecbe4f1fd798985b44314cc0a69b95938033180f7e365a218829dd0c4ef",
+   "mem": {
+    "geometries": 21,
+    "textures": 18
+   },
+   "render": {
+    "frame": 5,
+    "calls": 15,
+    "triangles": 183976,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 29010,
+   "seed": 20260920,
+   "cam": [
+    33.5,
+    32,
+    44
+   ],
+   "canvas": [
+    1920,
+    1080
+   ],
+   "sel": 0,
+   "W": 1920,
+   "H": 1080
+  },
+  "B": {
+   "arquivo": "depois/militar-1920.jpg",
+   "sha256": "a646e343e80b959c5f92576448502ecdd63eca313735c7d9c912101915aeae7e",
+   "mem": {
+    "geometries": 21,
+    "textures": 18
+   },
+   "render": {
+    "frame": 5,
+    "calls": 15,
+    "triangles": 183976,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 29010,
+   "seed": 20260920,
+   "cam": [
+    33.5,
+    32,
+    44
+   ],
+   "canvas": [
+    1920,
+    1080
+   ],
+   "sel": 0,
+   "W": 1920,
+   "H": 1080
+  }
+ },
+ {
+  "par": "opcoes",
+  "A": {
+   "arquivo": "fotos/opcoes-1366.jpg",
+   "sha256": "fde520371942f36137f599cdf62978aa91f35181e3eade19e10f116826fe514d",
+   "tick": 29010,
+   "seed": 20260920,
+   "cam": [
+    35.5,
+    33.5,
+    44
+   ],
+   "canvas": [
+    1366,
+    768
+   ],
+   "sel": 0,
+   "W": 1366,
+   "H": 768
+  },
+  "B": {
+   "arquivo": "depois/opcoes-1366.jpg",
+   "sha256": "a393555ad3a9a2dd5c43b2bed170c3bbfa6469a7123adac74a96f3d4d0297951",
+   "mem": {
+    "geometries": 21,
+    "textures": 18
+   },
+   "render": {
+    "frame": 11,
+    "calls": 15,
+    "triangles": 151750,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 29010,
+   "seed": 20260920,
+   "cam": [
+    35.5,
+    33.5,
+    44
+   ],
+   "canvas": [
+    1366,
+    768
+   ],
+   "sel": 0,
+   "W": 1366,
+   "H": 768
+  }
+ },
+ {
+  "par": "opcoes",
+  "A": {
+   "arquivo": "fotos/opcoes-1920.jpg",
+   "sha256": "6c35e45f50948982c985c12c83aad93e92685d6107195381e6dda3f8ec195e07",
+   "perfil": "leve",
+   "tick": 29010,
+   "seed": 20260920,
+   "cam": [
+    35.5,
+    33.5,
+    44
+   ],
+   "canvas": [
+    1920,
+    1080
+   ],
+   "sel": 0,
+   "W": 1920,
+   "H": 1080
+  },
+  "B": {
+   "arquivo": "depois/opcoes-1920.jpg",
+   "sha256": "b87ed22a49185cef0cc8cee13464fa0aa921f90ddfb00283216fef81fdf946dd",
+   "mem": {
+    "geometries": 21,
+    "textures": 18
+   },
+   "render": {
+    "frame": 11,
+    "calls": 15,
+    "triangles": 183976,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 29010,
+   "seed": 20260920,
+   "cam": [
+    35.5,
+    33.5,
+    44
+   ],
+   "canvas": [
+    1920,
+    1080
+   ],
+   "sel": 0,
+   "W": 1920,
+   "H": 1080
+  }
+ },
+ {
+  "par": "distribuicao",
+  "A": {
+   "arquivo": "fotos/distribuicao-1366.jpg",
+   "sha256": "b9ef78848ad5c4a418c0adba53a8e5dbfebaf3550954beb860279e43613028e2",
+   "tick": 29010,
+   "seed": 20260920,
+   "cam": [
+    35.5,
+    33.5,
+    44
+   ],
+   "canvas": [
+    1366,
+    768
+   ],
+   "sel": 0,
+   "W": 1366,
+   "H": 768
+  },
+  "B": {
+   "arquivo": "depois/distribuicao-1366.jpg",
+   "sha256": "1000dd8172b09c85e56579a0b365c08cee77043a62450382a875158601df8ae7",
+   "mem": {
+    "geometries": 21,
+    "textures": 18
+   },
+   "render": {
+    "frame": 13,
+    "calls": 15,
+    "triangles": 151750,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 29010,
+   "seed": 20260920,
+   "cam": [
+    35.5,
+    33.5,
+    44
+   ],
+   "canvas": [
+    1366,
+    768
+   ],
+   "sel": 0,
+   "W": 1366,
+   "H": 768
+  }
+ },
+ {
+  "par": "distribuicao",
+  "A": {
+   "arquivo": "fotos/distribuicao-1920.jpg",
+   "sha256": "5fdcb1a897005f479155ec2e71a6533f8eef927d2e44e9ffd5c939a40847a58b",
+   "perfil": "leve",
+   "tick": 29010,
+   "seed": 20260920,
+   "cam": [
+    35.5,
+    33.5,
+    44
+   ],
+   "canvas": [
+    1920,
+    1080
+   ],
+   "sel": 0,
+   "W": 1920,
+   "H": 1080
+  },
+  "B": {
+   "arquivo": "depois/distribuicao-1920.jpg",
+   "sha256": "6bd9f15ad13a01dc32f625dc1117bab78cd18010d05ce929d1bf1fe98a865c03",
+   "mem": {
+    "geometries": 21,
+    "textures": 18
+   },
+   "render": {
+    "frame": 13,
+    "calls": 15,
+    "triangles": 183976,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 29010,
+   "seed": 20260920,
+   "cam": [
+    35.5,
+    33.5,
+    44
+   ],
+   "canvas": [
+    1920,
+    1080
+   ],
+   "sel": 0,
+   "W": 1920,
+   "H": 1080
+  }
+ },
+ {
+  "par": "estatisticas",
+  "A": {
+   "arquivo": "fotos/estatisticas-1366.jpg",
+   "sha256": "b7adc0c574a04b156f6dc8f0d1a52dd02b145ee8d62469692b37b1be98cf042f",
+   "tick": 29010,
+   "seed": 20260920,
+   "cam": [
+    35.5,
+    33.5,
+    44
+   ],
+   "canvas": [
+    1366,
+    768
+   ],
+   "sel": 0,
+   "W": 1366,
+   "H": 768
+  },
+  "B": {
+   "arquivo": "depois/estatisticas-1366.jpg",
+   "sha256": "b1d36ee03223ea619c8f0419d6c32b606022ac63504f748710197f4ac4295e72",
+   "mem": {
+    "geometries": 21,
+    "textures": 18
+   },
+   "render": {
+    "frame": 12,
+    "calls": 15,
+    "triangles": 151750,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 29010,
+   "seed": 20260920,
+   "cam": [
+    35.5,
+    33.5,
+    44
+   ],
+   "canvas": [
+    1366,
+    768
+   ],
+   "sel": 0,
+   "W": 1366,
+   "H": 768
+  }
+ },
+ {
+  "par": "estatisticas",
+  "A": {
+   "arquivo": "fotos/estatisticas-1920.jpg",
+   "sha256": "37df2c6207919ca472dbccf7dfbb4b4b03d7a79a735ecc914e36c6936d68557d",
+   "perfil": "leve",
+   "tick": 29010,
+   "seed": 20260920,
+   "cam": [
+    35.5,
+    33.5,
+    44
+   ],
+   "canvas": [
+    1920,
+    1080
+   ],
+   "sel": 0,
+   "W": 1920,
+   "H": 1080
+  },
+  "B": {
+   "arquivo": "depois/estatisticas-1920.jpg",
+   "sha256": "466682d5b925a0bb4a5457d05e721d6198bcf34c6a75e0642d3db14692f0f677",
+   "mem": {
+    "geometries": 21,
+    "textures": 18
+   },
+   "render": {
+    "frame": 12,
+    "calls": 15,
+    "triangles": 183976,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 29010,
+   "seed": 20260920,
+   "cam": [
+    35.5,
+    33.5,
+    44
+   ],
+   "canvas": [
+    1920,
+    1080
+   ],
+   "sel": 0,
+   "W": 1920,
+   "H": 1080
+  }
+ },
+ {
+  "par": "onda",
+  "A": {
+   "arquivo": "fotos/onda-1366.jpg",
+   "sha256": "512772e72a23ba3a61d08f979208728101d868e248b830b79fd67a7a52fec7d0",
+   "perfil": "leve",
+   "tick": 2800,
+   "seed": 101001,
+   "cam": [
+    22.5,
+    22,
+    44
+   ],
+   "canvas": [
+    1366,
+    768
+   ],
+   "sel": 0,
+   "W": 1366,
+   "H": 768
+  },
+  "B": {
+   "arquivo": "depois/onda-1366.jpg",
+   "sha256": "696d60bbd7f27b85ab67d1b1f8393c0f5a52af92c38ae52a8b8f34cb20248f1c",
+   "mem": {
+    "geometries": 20,
+    "textures": 18
+   },
+   "render": {
+    "frame": 4,
+    "calls": 11,
+    "triangles": 67678,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 2800,
+   "seed": 101001,
+   "cam": [
+    22.9375,
+    28.69666370702923,
+    32
+   ],
+   "canvas": [
+    1366,
+    768
+   ],
+   "sel": 0,
+   "W": 1366,
+   "H": 768
+  },
+  "cameraOriginal": {
+   "arquivo": "fixa5/onda-1366.jpg",
+   "sha256": "eed7153fad5b8ee4cc8b893717745c92b0d165b5b5a6c2b0fa0883920fc9ea44",
+   "mem": {
+    "geometries": 20,
+    "textures": 18
+   },
+   "render": {
+    "frame": 6,
+    "calls": 11,
+    "triangles": 80437,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 2800,
+   "seed": 101001,
+   "cam": [
+    22.5,
+    22,
+    44
+   ],
+   "canvas": [
+    1366,
+    768
+   ],
+   "sel": 0,
+   "W": 1366,
+   "H": 768
+  }
+ },
+ {
+  "par": "onda",
+  "A": {
+   "arquivo": "fotos/onda-1920.jpg",
+   "sha256": "1698ae8b07794ec115110d958d38b5a99dd7ea82ad7f9b8045f5448b5601a6f2",
+   "perfil": "leve",
+   "tick": 2800,
+   "seed": 101001,
+   "cam": [
+    22.5,
+    22,
+    44
+   ],
+   "canvas": [
+    1920,
+    1080
+   ],
+   "sel": 0,
+   "W": 1920,
+   "H": 1080
+  },
+  "B": {
+   "arquivo": "depois/onda-1920.jpg",
+   "sha256": "8c4a3e6365c12061ad571b9127c6e952df6792c8bdbd1672c23ddc0f3300abf2",
+   "mem": {
+    "geometries": 20,
+    "textures": 18
+   },
+   "render": {
+    "frame": 4,
+    "calls": 11,
+    "triangles": 87289,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 2800,
+   "seed": 101001,
+   "cam": [
+    23.5,
+    27.96120996874853,
+    44
+   ],
+   "canvas": [
+    1920,
+    1080
+   ],
+   "sel": 0,
+   "W": 1920,
+   "H": 1080
+  },
+  "cameraOriginal": {
+   "arquivo": "fixa5/onda-1920.jpg",
+   "sha256": "332aa3e75aab5ec63b1a03770d1eb708b6a7129bc6d301cac0bf695b33938c3c",
+   "mem": {
+    "geometries": 20,
+    "textures": 18
+   },
+   "render": {
+    "frame": 6,
+    "calls": 11,
+    "triangles": 87289,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 2800,
+   "seed": 101001,
+   "cam": [
+    22.5,
+    22,
+    44
+   ],
+   "canvas": [
+    1920,
+    1080
+   ],
+   "sel": 0,
+   "W": 1920,
+   "H": 1080
+  }
+ },
+ {
+  "par": "aviso",
+  "A": {
+   "arquivo": "fotos/aviso-1366.jpg",
+   "sha256": "9002e5e08adfbba79af6092f93d0e2d6e7cd9983259acf5653dabd3a9ea8307a",
+   "perfil": "leve",
+   "tick": 4200,
+   "seed": 101001,
+   "cam": [
+    22.5,
+    22,
+    44
+   ],
+   "canvas": [
+    1366,
+    768
+   ],
+   "sel": 0,
+   "W": 1366,
+   "H": 768
+  },
+  "B": {
+   "arquivo": "depois/aviso-1366.jpg",
+   "sha256": "c6f570aaa231a1f3718102509bfd5f4fc6a721ee30d939995179842f720f6af0",
+   "mem": {
+    "geometries": 20,
+    "textures": 18
+   },
+   "render": {
+    "frame": 8,
+    "calls": 12,
+    "triangles": 75381,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 4200,
+   "seed": 101001,
+   "cam": [
+    22.9375,
+    28.69666370702923,
+    32
+   ],
+   "canvas": [
+    1366,
+    768
+   ],
+   "sel": 0,
+   "W": 1366,
+   "H": 768
+  },
+  "cameraOriginal": {
+   "arquivo": "fixa5/aviso-1366.jpg",
+   "sha256": "47315d821e8c526623b6a61038aa1e8c7c40c346f3138292223e2051379c0f9e",
+   "mem": {
+    "geometries": 20,
+    "textures": 18
+   },
+   "render": {
+    "frame": 10,
+    "calls": 12,
+    "triangles": 86460,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 4200,
+   "seed": 101001,
+   "cam": [
+    22.5,
+    22,
+    44
+   ],
+   "canvas": [
+    1366,
+    768
+   ],
+   "sel": 0,
+   "W": 1366,
+   "H": 768
+  }
+ },
+ {
+  "par": "aviso",
+  "A": {
+   "arquivo": "fotos/aviso-1920.jpg",
+   "sha256": "c59e98999b76dea5e9be2aa5ff342c2a53735d24decde3e5b31befeb2f54ef87",
+   "perfil": "leve",
+   "tick": 4200,
+   "seed": 101001,
+   "cam": [
+    22.5,
+    22,
+    44
+   ],
+   "canvas": [
+    1920,
+    1080
+   ],
+   "sel": 0,
+   "W": 1920,
+   "H": 1080
+  },
+  "B": {
+   "arquivo": "depois/aviso-1920.jpg",
+   "sha256": "7d0e042c1fe3476692efbadf4ba7029a05426545c58f5cd605df3b779ecd4751",
+   "mem": {
+    "geometries": 20,
+    "textures": 18
+   },
+   "render": {
+    "frame": 8,
+    "calls": 12,
+    "triangles": 94156,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 4200,
+   "seed": 101001,
+   "cam": [
+    23.5,
+    27.96120996874853,
+    44
+   ],
+   "canvas": [
+    1920,
+    1080
+   ],
+   "sel": 0,
+   "W": 1920,
+   "H": 1080
+  },
+  "cameraOriginal": {
+   "arquivo": "fixa5/aviso-1920.jpg",
+   "sha256": "db23328df5dffe9889544c9470407e150cfcca9bc50969f60742daa6f2fcd098",
+   "mem": {
+    "geometries": 20,
+    "textures": 18
+   },
+   "render": {
+    "frame": 10,
+    "calls": 12,
+    "triangles": 94156,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 4200,
+   "seed": 101001,
+   "cam": [
+    22.5,
+    22,
+    44
+   ],
+   "canvas": [
+    1920,
+    1080
+   ],
+   "sel": 0,
+   "W": 1920,
+   "H": 1080
+  }
+ },
+ {
+  "par": "jornal",
+  "A": {
+   "arquivo": "fotos/jornal-1366.jpg",
+   "sha256": "01d1dcca94c4402298e653cf9593f8e164ce4f3ae0810716ac40b78f8c62ab8d",
+   "perfil": "leve",
+   "tick": 4200,
+   "seed": 101001,
+   "cam": [
+    22.5,
+    22,
+    44
+   ],
+   "canvas": [
+    1366,
+    768
+   ],
+   "sel": 0,
+   "W": 1366,
+   "H": 768
+  },
+  "B": {
+   "arquivo": "depois/jornal-1366.jpg",
+   "sha256": "067eee1982f2b0b70cec144636bc31afbe37eff7608145de82d1e6ccc5cf01b0",
+   "mem": {
+    "geometries": 20,
+    "textures": 18
+   },
+   "render": {
+    "frame": 13,
+    "calls": 12,
+    "triangles": 75381,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 4200,
+   "seed": 101001,
+   "cam": [
+    22.9375,
+    28.69666370702923,
+    32
+   ],
+   "canvas": [
+    1366,
+    768
+   ],
+   "sel": 0,
+   "W": 1366,
+   "H": 768
+  },
+  "cameraOriginal": {
+   "arquivo": "fixa5/jornal-1366.jpg",
+   "sha256": "d23f75e61769897f04a828bc1f2e7f927e566162e4b7692f4a3b968e1ed80a5f",
+   "mem": {
+    "geometries": 20,
+    "textures": 18
+   },
+   "render": {
+    "frame": 15,
+    "calls": 12,
+    "triangles": 86460,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 4200,
+   "seed": 101001,
+   "cam": [
+    22.5,
+    22,
+    44
+   ],
+   "canvas": [
+    1366,
+    768
+   ],
+   "sel": 0,
+   "W": 1366,
+   "H": 768
+  }
+ },
+ {
+  "par": "jornal",
+  "A": {
+   "arquivo": "fotos/jornal-1920.jpg",
+   "sha256": "752a9b75e3fcb276ff38f454b5368b0742e45b96b3504796a74e997e90ad7f15",
+   "perfil": "leve",
+   "tick": 4200,
+   "seed": 101001,
+   "cam": [
+    22.5,
+    22,
+    44
+   ],
+   "canvas": [
+    1920,
+    1080
+   ],
+   "sel": 0,
+   "W": 1920,
+   "H": 1080
+  },
+  "B": {
+   "arquivo": "depois/jornal-1920.jpg",
+   "sha256": "ebc54d68f6366584fac034e167759b9b2ef53782a6731c1223ae960582296cb7",
+   "mem": {
+    "geometries": 20,
+    "textures": 18
+   },
+   "render": {
+    "frame": 13,
+    "calls": 12,
+    "triangles": 94156,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 4200,
+   "seed": 101001,
+   "cam": [
+    23.5,
+    27.96120996874853,
+    44
+   ],
+   "canvas": [
+    1920,
+    1080
+   ],
+   "sel": 0,
+   "W": 1920,
+   "H": 1080
+  },
+  "cameraOriginal": {
+   "arquivo": "fixa5/jornal-1920.jpg",
+   "sha256": "dfe9f6ba850393aca74e88a1347548eb59a624a5fdd210bc4849c52840a91efe",
+   "mem": {
+    "geometries": 20,
+    "textures": 18
+   },
+   "render": {
+    "frame": 15,
+    "calls": 12,
+    "triangles": 94156,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 4200,
+   "seed": 101001,
+   "cam": [
+    22.5,
+    22,
+    44
+   ],
+   "canvas": [
+    1920,
+    1080
+   ],
+   "sel": 0,
+   "W": 1920,
+   "H": 1080
+  }
+ },
+ {
+  "par": "vitoria",
+  "A": {
+   "arquivo": "antes/vitoria-1366.jpg",
+   "sha256": "f580e6d4ad90ba8a2fc5177fdb20d8cd000fb761e8d4ea48f7d488c83ec1fdea",
+   "mem": {
+    "geometries": 20,
+    "textures": 18
+   },
+   "render": {
+    "frame": 5,
+    "calls": 10,
+    "triangles": 77709,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 0,
+   "seed": 101001,
+   "cam": [
+    22.5,
+    22,
+    44
+   ],
+   "canvas": [
+    1366,
+    768
+   ],
+   "sel": 0,
+   "W": 1366,
+   "H": 768
+  },
+  "B": {
+   "arquivo": "depois/vitoria-1366.jpg",
+   "sha256": "4abd9aa9caed61f258df7d26aa53ef88ddeca1d2116e5b752976b42deb21d553",
+   "mem": {
+    "geometries": 20,
+    "textures": 18
+   },
+   "render": {
+    "frame": 8,
+    "calls": 10,
+    "triangles": 64278,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 0,
+   "seed": 101001,
+   "cam": [
+    22.9375,
+    28.69666370702923,
+    32
+   ],
+   "canvas": [
+    1366,
+    768
+   ],
+   "sel": 0,
+   "W": 1366,
+   "H": 768
+  },
+  "cameraOriginal": {
+   "arquivo": "fixa5/vitoria-1366.jpg",
+   "sha256": "f82a21e1dcd2910192e3017536c77f4d1a636a10e70571d1d90592562b453586",
+   "mem": {
+    "geometries": 20,
+    "textures": 18
+   },
+   "render": {
+    "frame": 10,
+    "calls": 10,
+    "triangles": 77037,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 0,
+   "seed": 101001,
+   "cam": [
+    22.5,
+    22,
+    44
+   ],
+   "canvas": [
+    1366,
+    768
+   ],
+   "sel": 0,
+   "W": 1366,
+   "H": 768
+  }
+ },
+ {
+  "par": "vitoria",
+  "A": {
+   "arquivo": "antes/vitoria-1920.jpg",
+   "sha256": "ec81938a6b3c5f14d1d6cbc7a329bc474e5d68b5315bdb91b37128ae362da769",
+   "mem": {
+    "geometries": 20,
+    "textures": 18
+   },
+   "render": {
+    "frame": 5,
+    "calls": 10,
+    "triangles": 83889,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 0,
+   "seed": 101001,
+   "cam": [
+    22.5,
+    22,
+    44
+   ],
+   "canvas": [
+    1920,
+    1080
+   ],
+   "sel": 0,
+   "W": 1920,
+   "H": 1080
+  },
+  "B": {
+   "arquivo": "depois/vitoria-1920.jpg",
+   "sha256": "98a529bcff1f51f18156bad8980462c035a5683884e76cc47acb8b94ff74e41b",
+   "mem": {
+    "geometries": 20,
+    "textures": 18
+   },
+   "render": {
+    "frame": 8,
+    "calls": 10,
+    "triangles": 83889,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 0,
+   "seed": 101001,
+   "cam": [
+    23.5,
+    27.96120996874853,
+    44
+   ],
+   "canvas": [
+    1920,
+    1080
+   ],
+   "sel": 0,
+   "W": 1920,
+   "H": 1080
+  },
+  "cameraOriginal": {
+   "arquivo": "fixa5/vitoria-1920.jpg",
+   "sha256": "159d64aef20c8346c01ca7fb3df96ce4cd9d0ec6ee9916346cf1d34e4d2fb19b",
+   "mem": {
+    "geometries": 20,
+    "textures": 18
+   },
+   "render": {
+    "frame": 10,
+    "calls": 10,
+    "triangles": 83889,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 0,
+   "seed": 101001,
+   "cam": [
+    22.5,
+    22,
+    44
+   ],
+   "canvas": [
+    1920,
+    1080
+   ],
+   "sel": 0,
+   "W": 1920,
+   "H": 1080
+  }
+ },
+ {
+  "par": "derrota",
+  "A": {
+   "arquivo": "antes/derrota-1366.jpg",
+   "sha256": "28bd100cb06dcff71e7cc27c1b2136a71e0c211784fec70d6f3602728019ab0d",
+   "mem": {
+    "geometries": 20,
+    "textures": 18
+   },
+   "render": {
+    "frame": 4,
+    "calls": 10,
+    "triangles": 77709,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 0,
+   "seed": 101001,
+   "cam": [
+    22.5,
+    22,
+    44
+   ],
+   "canvas": [
+    1366,
+    768
+   ],
+   "sel": 0,
+   "W": 1366,
+   "H": 768
+  },
+  "B": {
+   "arquivo": "depois/derrota-1366.jpg",
+   "sha256": "aabccb6c6f1b57edaf4153af951e22108e0b22ef6de369fde75a2a8009e724e8",
+   "mem": {
+    "geometries": 20,
+    "textures": 18
+   },
+   "render": {
+    "frame": 4,
+    "calls": 10,
+    "triangles": 64278,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 0,
+   "seed": 101001,
+   "cam": [
+    22.9375,
+    28.69666370702923,
+    32
+   ],
+   "canvas": [
+    1366,
+    768
+   ],
+   "sel": 0,
+   "W": 1366,
+   "H": 768
+  },
+  "cameraOriginal": {
+   "arquivo": "fixa5/derrota-1366.jpg",
+   "sha256": "0072c3dd0803b94ee3f7faa8e9ba3e1c67c12611c985fbc7ed6ce823540e5005",
+   "mem": {
+    "geometries": 20,
+    "textures": 18
+   },
+   "render": {
+    "frame": 6,
+    "calls": 10,
+    "triangles": 77037,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 0,
+   "seed": 101001,
+   "cam": [
+    22.5,
+    22,
+    44
+   ],
+   "canvas": [
+    1366,
+    768
+   ],
+   "sel": 0,
+   "W": 1366,
+   "H": 768
+  }
+ },
+ {
+  "par": "derrota",
+  "A": {
+   "arquivo": "antes/derrota-1920.jpg",
+   "sha256": "fb54dccde882dccb1f9d1ee6ca54dae2b807ab20fe01432095bd7226d2684a47",
+   "mem": {
+    "geometries": 20,
+    "textures": 18
+   },
+   "render": {
+    "frame": 4,
+    "calls": 10,
+    "triangles": 83889,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 0,
+   "seed": 101001,
+   "cam": [
+    22.5,
+    22,
+    44
+   ],
+   "canvas": [
+    1920,
+    1080
+   ],
+   "sel": 0,
+   "W": 1920,
+   "H": 1080
+  },
+  "B": {
+   "arquivo": "depois/derrota-1920.jpg",
+   "sha256": "b6d950460d7904cef63df3db78b5f0de84c4e49eff884e20ac756bbb70a6aa0d",
+   "mem": {
+    "geometries": 20,
+    "textures": 18
+   },
+   "render": {
+    "frame": 4,
+    "calls": 10,
+    "triangles": 83889,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 0,
+   "seed": 101001,
+   "cam": [
+    23.5,
+    27.96120996874853,
+    44
+   ],
+   "canvas": [
+    1920,
+    1080
+   ],
+   "sel": 0,
+   "W": 1920,
+   "H": 1080
+  },
+  "cameraOriginal": {
+   "arquivo": "fixa5/derrota-1920.jpg",
+   "sha256": "a398302abca18bce6f2ad004cac91210d0f9992ac293031fe717b00549af188f",
+   "mem": {
+    "geometries": 20,
+    "textures": 18
+   },
+   "render": {
+    "frame": 6,
+    "calls": 10,
+    "triangles": 83889,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 0,
+   "seed": 101001,
+   "cam": [
+    22.5,
+    22,
+    44
+   ],
+   "canvas": [
+    1920,
+    1080
+   ],
+   "sel": 0,
+   "W": 1920,
+   "H": 1080
+  }
+ },
+ {
+  "par": "final",
+  "A": {
+   "arquivo": "antes/final-1366.jpg",
+   "sha256": "3d9d5bd0966ba0447e706fdccd7dc40e1e36a34eb5a4cfa1a297bc6552699a1c",
+   "mem": {
+    "geometries": 21,
+    "textures": 18
+   },
+   "render": {
+    "frame": 4,
+    "calls": 12,
+    "triangles": 84049,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 0,
+   "seed": 101001,
+   "cam": [
+    52.5,
+    64.5,
+    44
+   ],
+   "canvas": [
+    1366,
+    768
+   ],
+   "sel": 0,
+   "W": 1366,
+   "H": 768
+  },
+  "B": {
+   "arquivo": "depois/final-1366.jpg",
+   "sha256": "12fd04620e7320cdcd9e909cce1bdea87343422ea4e28d9e8fa3c5ceb6c96b9c",
+   "mem": {
+    "geometries": 21,
+    "textures": 18
+   },
+   "render": {
+    "frame": 4,
+    "calls": 12,
+    "triangles": 84049,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 0,
+   "seed": 101001,
+   "cam": [
+    52.5,
+    64.5,
+    44
+   ],
+   "canvas": [
+    1366,
+    768
+   ],
+   "sel": 0,
+   "W": 1366,
+   "H": 768
+  }
+ },
+ {
+  "par": "final",
+  "A": {
+   "arquivo": "antes/final-1920.jpg",
+   "sha256": "2303a80e9cf29a5decde7d8929bbf1aca5803f5dadf3a36ee8a083bce204a49b",
+   "mem": {
+    "geometries": 21,
+    "textures": 18
+   },
+   "render": {
+    "frame": 4,
+    "calls": 12,
+    "triangles": 142593,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 0,
+   "seed": 101001,
+   "cam": [
+    52.5,
+    64.5,
+    44
+   ],
+   "canvas": [
+    1920,
+    1080
+   ],
+   "sel": 0,
+   "W": 1920,
+   "H": 1080
+  },
+  "B": {
+   "arquivo": "depois/final-1920.jpg",
+   "sha256": "31fc3d112fd5d1b0a18ea0cef060d86d496020fc11f75c43318f0b3ee63b82e2",
+   "mem": {
+    "geometries": 21,
+    "textures": 18
+   },
+   "render": {
+    "frame": 4,
+    "calls": 12,
+    "triangles": 142593,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 0,
+   "seed": 101001,
+   "cam": [
+    52.5,
+    64.5,
+    44
+   ],
+   "canvas": [
+    1920,
+    1080
+   ],
+   "sel": 0,
+   "W": 1920,
+   "H": 1080
+  }
+ }
+]

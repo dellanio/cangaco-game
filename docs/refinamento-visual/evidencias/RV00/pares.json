@@ -1,0 +1,104 @@
+[
+ {
+  "par": "livre",
+  "A": {
+   "arquivo": "fotos/livre-1366.jpg",
+   "sha256": "1e250a4a25fd164210ef7aa3d2fff53354373ea78ba0c61d6efa4bb6803aaa65",
+   "tick": 0,
+   "seed": 20260920,
+   "cam": [
+    33.5,
+    32,
+    44
+   ],
+   "canvas": [
+    1366,
+    768
+   ],
+   "sel": 0,
+   "W": 1366,
+   "H": 768
+  },
+  "B": {
+   "arquivo": "depois/livre-1366.jpg",
+   "sha256": "e8e3f4ac04f5df8371aeaffb0542dbc705580e08324031664b39ca78f740c4e4",
+   "mem": {
+    "geometries": 21,
+    "textures": 18
+   },
+   "render": {
+    "frame": 4,
+    "calls": 11,
+    "triangles": 35527,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 0,
+   "seed": 20260920,
+   "cam": [
+    33.5,
+    32,
+    44
+   ],
+   "canvas": [
+    1366,
+    768
+   ],
+   "sel": 0,
+   "W": 1366,
+   "H": 768
+  }
+ },
+ {
+  "par": "livre",
+  "A": {
+   "arquivo": "fotos/livre-1920.jpg",
+   "sha256": "855f8ae2dcfd473c11cb86d7370dbb69a907d489263e7d85dd88c4ff840d4760",
+   "tick": 0,
+   "seed": 20260920,
+   "cam": [
+    33.5,
+    32,
+    44
+   ],
+   "canvas": [
+    1920,
+    1080
+   ],
+   "sel": 0,
+   "W": 1920,
+   "H": 1080
+  },
+  "B": {
+   "arquivo": "depois/livre-1920.jpg",
+   "sha256": "15e21b8e9097b0f1bd05ae7b156267ebc1bd21f14826c44f1354e6374fa23c54",
+   "mem": {
+    "geometries": 21,
+    "textures": 18
+   },
+   "render": {
+    "frame": 4,
+    "calls": 11,
+    "triangles": 51911,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 0,
+   "seed": 20260920,
+   "cam": [
+    33.5,
+    32,
+    44
+   ],
+   "canvas": [
+    1920,
+    1080
+   ],
+   "sel": 0,
+   "W": 1920,
+   "H": 1080
+  }
+ }
+]

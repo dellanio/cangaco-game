@@ -1,0 +1,436 @@
+[
+ {
+  "par": "obra",
+  "A": {
+   "arquivo": "antes/obra-1366.jpg",
+   "sha256": "f213d5f8432845fec5ab4ca15ef348d3e90618b0acf946d066bc2c8bff827cc8",
+   "mem": {
+    "geometries": 21,
+    "textures": 18
+   },
+   "render": {
+    "frame": 12,
+    "calls": 14,
+    "triangles": 96378,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 154,
+   "seed": 20260920,
+   "cam": [
+    33.5,
+    35.5,
+    60
+   ],
+   "canvas": [
+    1366,
+    768
+   ],
+   "sel": 0,
+   "W": 1366,
+   "H": 768
+  },
+  "B": {
+   "arquivo": "depois/obra-1366.jpg",
+   "sha256": "332490f53765cd417aaab42bc6acc88befd79eb99d0382312804e9681e3bc952",
+   "mem": {
+    "geometries": 21,
+    "textures": 19
+   },
+   "render": {
+    "frame": 13,
+    "calls": 14,
+    "triangles": 96378,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 154,
+   "seed": 20260920,
+   "cam": [
+    33.5,
+    35.5,
+    60
+   ],
+   "canvas": [
+    1366,
+    768
+   ],
+   "sel": 0,
+   "W": 1366,
+   "H": 768
+  }
+ },
+ {
+  "par": "obra",
+  "A": {
+   "arquivo": "antes/obra-1920.jpg",
+   "sha256": "5ed1fc7fcdc32aa51477f8ad1c4e47fbc0324581f826798cd3dcedda5bb18627",
+   "mem": {
+    "geometries": 21,
+    "textures": 19
+   },
+   "render": {
+    "frame": 12,
+    "calls": 14,
+    "triangles": 116098,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 154,
+   "seed": 20260920,
+   "cam": [
+    33.5,
+    35.5,
+    60
+   ],
+   "canvas": [
+    1920,
+    1080
+   ],
+   "sel": 0,
+   "W": 1920,
+   "H": 1080
+  },
+  "B": {
+   "arquivo": "depois/obra-1920.jpg",
+   "sha256": "28b635cc2d01fa688902682e826cabdcc89aa628bde1863eb73e2e1b1669dc63",
+   "mem": {
+    "geometries": 21,
+    "textures": 19
+   },
+   "render": {
+    "frame": 13,
+    "calls": 14,
+    "triangles": 116098,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 154,
+   "seed": 20260920,
+   "cam": [
+    33.5,
+    35.5,
+    60
+   ],
+   "canvas": [
+    1920,
+    1080
+   ],
+   "sel": 0,
+   "W": 1920,
+   "H": 1080
+  }
+ },
+ {
+  "par": "vila",
+  "A": {
+   "arquivo": "fotos/vila-1366.jpg",
+   "sha256": "3fe9a7e4bbc18c598d3170ab0a59e7915a73fc84523d0b77825c11f76deb23ee",
+   "tick": 29010,
+   "seed": 20260920,
+   "cam": [
+    33.5,
+    32,
+    44
+   ],
+   "canvas": [
+    1366,
+    768
+   ],
+   "sel": 0,
+   "W": 1366,
+   "H": 768
+  },
+  "B": {
+   "arquivo": "depois/vila-1366.jpg",
+   "sha256": "a67a3c2d927757c190052a2d574989eca6ed89af65399cbfdca5031a103cb5f6",
+   "mem": {
+    "geometries": 21,
+    "textures": 18
+   },
+   "render": {
+    "frame": 6,
+    "calls": 15,
+    "triangles": 142552,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 29010,
+   "seed": 20260920,
+   "cam": [
+    33.5,
+    32,
+    44
+   ],
+   "canvas": [
+    1366,
+    768
+   ],
+   "sel": 0,
+   "W": 1366,
+   "H": 768
+  }
+ },
+ {
+  "par": "vila",
+  "A": {
+   "arquivo": "fotos/vila-1920.jpg",
+   "sha256": "72396a8081254077caba4b3e15eac39c31ce96025d3c223b36cdf1ef32828a95",
+   "tick": 29010,
+   "seed": 20260920,
+   "cam": [
+    33.5,
+    32,
+    44
+   ],
+   "canvas": [
+    1920,
+    1080
+   ],
+   "sel": 0,
+   "W": 1920,
+   "H": 1080
+  },
+  "B": {
+   "arquivo": "depois/vila-1920.jpg",
+   "sha256": "7bb0dfce71505dbfe788e34910bd0177b2e63e57bfda111cda5a04f0414d477a",
+   "mem": {
+    "geometries": 21,
+    "textures": 18
+   },
+   "render": {
+    "frame": 6,
+    "calls": 15,
+    "triangles": 183976,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 29010,
+   "seed": 20260920,
+   "cam": [
+    33.5,
+    32,
+    44
+   ],
+   "canvas": [
+    1920,
+    1080
+   ],
+   "sel": 0,
+   "W": 1920,
+   "H": 1080
+  }
+ },
+ {
+  "par": "escola",
+  "A": {
+   "arquivo": "fotos/escola-1366.jpg",
+   "sha256": "f7e4db707d8a4229f3957803a1cb4004421ada30806a73dc89d125925d27bf9b",
+   "tick": 29010,
+   "seed": 20260920,
+   "cam": [
+    35.5,
+    33.5,
+    44
+   ],
+   "canvas": [
+    1366,
+    768
+   ],
+   "sel": 0,
+   "W": 1366,
+   "H": 768
+  },
+  "B": {
+   "arquivo": "depois/escola-1366.jpg",
+   "sha256": "5806336340d1fff9164f08200f5ae94f690ccfcf4a07f54ff063fef5e8765cf4",
+   "mem": {
+    "geometries": 21,
+    "textures": 18
+   },
+   "render": {
+    "frame": 10,
+    "calls": 16,
+    "triangles": 152902,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 29010,
+   "seed": 20260920,
+   "cam": [
+    35.5,
+    33.5,
+    44
+   ],
+   "canvas": [
+    1366,
+    768
+   ],
+   "sel": 0,
+   "W": 1366,
+   "H": 768
+  }
+ },
+ {
+  "par": "escola",
+  "A": {
+   "arquivo": "fotos/escola-1920.jpg",
+   "sha256": "b2e1dd32b7848de2bdda05ce0b684e1e1c58962c1240e711bd04b5fdf7d1596c",
+   "perfil": "leve",
+   "tick": 29010,
+   "seed": 20260920,
+   "cam": [
+    35.5,
+    33.5,
+    44
+   ],
+   "canvas": [
+    1920,
+    1080
+   ],
+   "sel": 0,
+   "W": 1920,
+   "H": 1080
+  },
+  "B": {
+   "arquivo": "depois/escola-1920.jpg",
+   "sha256": "adada564d316ffc9768168652d89e7501869547b5e471338d8876120c21b1f30",
+   "mem": {
+    "geometries": 21,
+    "textures": 18
+   },
+   "render": {
+    "frame": 10,
+    "calls": 16,
+    "triangles": 185128,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 29010,
+   "seed": 20260920,
+   "cam": [
+    35.5,
+    33.5,
+    44
+   ],
+   "canvas": [
+    1920,
+    1080
+   ],
+   "sel": 0,
+   "W": 1920,
+   "H": 1080
+  }
+ },
+ {
+  "par": "quartel",
+  "A": {
+   "arquivo": "fotos/quartel-1366.jpg",
+   "sha256": "0d8505d2f7f679c69c2ba74f25e90d0953df70220f11582fa420cbd3640c2dd3",
+   "tick": 29010,
+   "seed": 20260920,
+   "cam": [
+    37.5,
+    21.5,
+    44
+   ],
+   "canvas": [
+    1366,
+    768
+   ],
+   "sel": 0,
+   "W": 1366,
+   "H": 768
+  },
+  "B": {
+   "arquivo": "depois/quartel-1366.jpg",
+   "sha256": "8110336aad8062495c479b6aef7371d268175577389dbed5b9a4db63843183fd",
+   "mem": {
+    "geometries": 21,
+    "textures": 18
+   },
+   "render": {
+    "frame": 9,
+    "calls": 16,
+    "triangles": 115473,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 29010,
+   "seed": 20260920,
+   "cam": [
+    37.5,
+    21.5,
+    44
+   ],
+   "canvas": [
+    1366,
+    768
+   ],
+   "sel": 0,
+   "W": 1366,
+   "H": 768
+  }
+ },
+ {
+  "par": "quartel",
+  "A": {
+   "arquivo": "fotos/quartel-1920.jpg",
+   "sha256": "d80ebc44d1e005dda49fc1f4a250d2041b2ccd625bd51919b34e84cfcc824a3d",
+   "perfil": "leve",
+   "tick": 29010,
+   "seed": 20260920,
+   "cam": [
+    37.5,
+    21.5,
+    44
+   ],
+   "canvas": [
+    1920,
+    1080
+   ],
+   "sel": 0,
+   "W": 1920,
+   "H": 1080
+  },
+  "B": {
+   "arquivo": "depois/quartel-1920.jpg",
+   "sha256": "d3e2cbd6c861894c5246746e89a506dac03b1e9a83a3db9f989b13bda49a2fd7",
+   "mem": {
+    "geometries": 21,
+    "textures": 18
+   },
+   "render": {
+    "frame": 9,
+    "calls": 16,
+    "triangles": 165200,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 29010,
+   "seed": 20260920,
+   "cam": [
+    37.5,
+    21.5,
+    44
+   ],
+   "canvas": [
+    1920,
+    1080
+   ],
+   "sel": 0,
+   "W": 1920,
+   "H": 1080
+  }
+ }
+]

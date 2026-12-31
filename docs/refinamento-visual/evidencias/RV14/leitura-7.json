@@ -1,0 +1,148 @@
+{
+  "author": "Implementação Piancó",
+  "reviewer": "leitura_publicacao",
+  "reference": "referencia.jpg",
+  "views": [
+    "ref.png",
+    "choque.png",
+    "longe.png"
+  ],
+  "motion": [
+    "mov0.png",
+    "mov1.png",
+    "mov2.png",
+    "mov3.png",
+    "mov4.png",
+    "mov5.png"
+  ],
+  "scores": {
+    "composition": {
+      "score": 2,
+      "evidence": "Armazém e açude organizam a vila. A barra de recursos e a mesa cortam duas fileiras no recorte fixo.",
+      "capture": "ref.png"
+    },
+    "silhouette": {
+      "score": 2,
+      "evidence": "Moinho, forno e galpão distinguíveis. As classes de infantaria se confundem à distância.",
+      "capture": "obra.png"
+    },
+    "materials": {
+      "score": 2,
+      "evidence": "Palha, telha, barro e madeira reconhecíveis. O desgaste poderia marcar melhor bases e passagens.",
+      "capture": "ref.png"
+    },
+    "lighting": {
+      "score": 2,
+      "evidence": "O contato existe sob os beirais. A sombra dos trabalhadores indica pouco a direção do sol.",
+      "capture": "ref.png"
+    },
+    "people": {
+      "score": 2,
+      "evidence": "Cavaleiros viram e soldados atacam em fases distintas. Corpos e chapéus da fileira se repetem.",
+      "capture": "mov5.png"
+    },
+    "ground": {
+      "score": 2,
+      "evidence": "Estrada, terra rachada, roça e margem legíveis. Reflexos parecem riscos soltos.",
+      "capture": "ref.png"
+    },
+    "depth": {
+      "score": 2,
+      "evidence": "Relevo e sobreposição preservados. Os planos estão próximos em luminosidade.",
+      "capture": "grande.png"
+    },
+    "colour": {
+      "score": 2,
+      "evidence": "Mantidas terracota e palha. O solo tende ao oliva e perde calor em relação à referência.",
+      "capture": "ref.png"
+    },
+    "motion": {
+      "score": 2,
+      "evidence": "Projéteis, giros, impactos e golpes independentes. A amostra não comprova fluidez nem movimento secundário convincente.",
+      "capture": "mov3.png"
+    },
+    "readability": {
+      "score": 2,
+      "evidence": "Cor e formato da base separam os exércitos. A sobreposição na massa dificulta reconhecer a arma.",
+      "capture": "choque.png"
+    }
+  },
+  "realism": {
+    "proceduralNoise": {
+      "status": "pass",
+      "evidence": "Manchas irregulares variam o chão à direita da lavoura.",
+      "webgl2": [
+        "proceduralNoise-before.png",
+        "proceduralNoise-after.png"
+      ]
+    },
+    "normalMapping": {
+      "status": "fail",
+      "evidence": "A mudança de relevo de telhas e palha no recorte é difícil de distinguir na tela inteira.",
+      "webgl2": [
+        "normalMapping-before.png",
+        "normalMapping-after.png"
+      ]
+    },
+    "roughnessMap": {
+      "status": "pass",
+      "evidence": "Brilho desigual nas telhas inferiores à esquerda separa os dois planos do telhado.",
+      "webgl2": [
+        "roughnessMap-before.png",
+        "roughnessMap-after.png"
+      ]
+    },
+    "ambientOcclusion": {
+      "status": "pass",
+      "evidence": "Escurecer o vão sob a cobertura perto do açude dá espessura à fachada.",
+      "webgl2": [
+        "ambientOcclusion-before.png",
+        "ambientOcclusion-after.png"
+      ]
+    },
+    "softShadows": {
+      "status": "fail",
+      "evidence": "Pequenas sombras em beirais e bandeiras. A contribuição adicional no chão não convence.",
+      "webgl2": [
+        "softShadows-before.png",
+        "softShadows-after.png"
+      ]
+    },
+    "subsurfaceScattering": {
+      "status": "na",
+      "evidence": "No tamanho de jogo não há pele translúcida em primeiro plano. A arte da capa é estática."
+    },
+    "planarReflection": {
+      "status": "na",
+      "evidence": "A câmera ortográfica alta não mostra uma imagem especular de fachadas na água agitada. Um passe espelhado duplicaria o desenho da cena e exigiria outro recorte da visibilidade."
+    },
+    "waterCaustics": {
+      "status": "na",
+      "evidence": "Água turva com margem rasa. Não há fundo iluminado em profundidade nem cenário submerso."
+    },
+    "fresnelRim": {
+      "status": "pass",
+      "evidence": "O reflexo claro destaca a superfície da água, mas as marcas continuam duras.",
+      "webgl2": [
+        "fresnelRim-before.png",
+        "fresnelRim-after.png"
+      ]
+    },
+    "volumetricFog": {
+      "status": "na",
+      "evidence": "A câmera aponta para o terreno, sem visão do horizonte. O escuro é sigilo da partida e luz volumétrica prejudicaria a leitura tática."
+    },
+    "emissiveBloom": {
+      "status": "na",
+      "evidence": "O impacto de arma dura 80 ms e as brasas são pequenas. Espalhar brilho além do objeto prejudicaria as cores de identificação."
+    },
+    "acesToneMapping": {
+      "status": "pass",
+      "evidence": "AgX reduz o excesso de amarelo e vermelho e preserva a gradação em palha, terra e telhas.",
+      "webgl2": [
+        "acesToneMapping-before.png",
+        "acesToneMapping-after.png"
+      ]
+    }
+  }
+}

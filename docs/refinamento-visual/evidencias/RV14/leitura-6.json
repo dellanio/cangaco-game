@@ -1,0 +1,148 @@
+{
+  "author": "Implementação Piancó",
+  "reviewer": "leitura_encerramento",
+  "reference": "referencia.jpg",
+  "views": [
+    "ref.png",
+    "choque.png",
+    "longe.png"
+  ],
+  "motion": [
+    "mov0.png",
+    "mov1.png",
+    "mov2.png",
+    "mov3.png",
+    "mov4.png",
+    "mov5.png"
+  ],
+  "scores": {
+    "composition": {
+      "score": 2,
+      "evidence": "A vila se organiza em torno do lago, mas a barra corta a primeira fileira e Boqueirão tem ilhas pequenas.",
+      "capture": "ref.png"
+    },
+    "silhouette": {
+      "score": 2,
+      "evidence": "Armazém, forno e moinho se distinguem. A infantaria depende de armas finas.",
+      "capture": "obra.png"
+    },
+    "materials": {
+      "score": 2,
+      "evidence": "Telha, palha, pedra e barro separados, mas acabamentos se repetem.",
+      "capture": "ref.png"
+    },
+    "lighting": {
+      "score": 2,
+      "evidence": "Sombras de contato sob beirais e pessoas. Falta a projeção oblíqua longa da referência.",
+      "capture": "obra.png"
+    },
+    "people": {
+      "score": 2,
+      "evidence": "Montarias e homens em fases distintas. Roupa e porte da infantaria semelhantes.",
+      "capture": "mov5.png"
+    },
+    "ground": {
+      "score": 2,
+      "evidence": "Trilha, roça e barro rachado distintos. Umidade pouco marcada na margem.",
+      "capture": "ref.png"
+    },
+    "depth": {
+      "score": 1,
+      "evidence": "A leitura do relevo depende de contornos. Vegetação e tropa parecem quase no mesmo plano.",
+      "capture": "longe.png"
+    },
+    "colour": {
+      "score": 2,
+      "evidence": "Palha e terracota próximas da referência. Solo mais amarelo e menos contraste na sombra.",
+      "capture": "ref.png"
+    },
+    "motion": {
+      "score": 2,
+      "evidence": "Cavalos giram e soldados avançam em tempos distintos, com pouco movimento na paisagem.",
+      "capture": "mov0.png"
+    },
+    "readability": {
+      "score": 2,
+      "evidence": "Lados separados por cor e forma. Missão e aviso dependem da leitura dos painéis.",
+      "capture": "choque.png"
+    }
+  },
+  "realism": {
+    "proceduralNoise": {
+      "status": "pass",
+      "evidence": "Variação tonal ao redor da roça e em áreas livres.",
+      "webgl2": [
+        "proceduralNoise-before.png",
+        "proceduralNoise-after.png"
+      ]
+    },
+    "normalMapping": {
+      "status": "fail",
+      "evidence": "O relevo das telhas quase desaparece na câmera normal.",
+      "webgl2": [
+        "normalMapping-before.png",
+        "normalMapping-after.png"
+      ]
+    },
+    "roughnessMap": {
+      "status": "pass",
+      "evidence": "Telhado com brilho desigual e menos uniforme.",
+      "webgl2": [
+        "roughnessMap-before.png",
+        "roughnessMap-after.png"
+      ]
+    },
+    "ambientOcclusion": {
+      "status": "pass",
+      "evidence": "Beirais e vãos da oficina ficam mais profundos.",
+      "webgl2": [
+        "ambientOcclusion-before.png",
+        "ambientOcclusion-after.png"
+      ]
+    },
+    "softShadows": {
+      "status": "pass",
+      "evidence": "Bandeiras e apoios ajudam a localizar objetos.",
+      "webgl2": [
+        "softShadows-before.png",
+        "softShadows-after.png"
+      ]
+    },
+    "subsurfaceScattering": {
+      "status": "na",
+      "evidence": "No tamanho de jogo não há pele translúcida em primeiro plano. A arte da capa é estática."
+    },
+    "planarReflection": {
+      "status": "na",
+      "evidence": "A câmera ortográfica alta não mostra uma imagem especular de fachadas na água agitada. Um passe espelhado duplicaria o desenho da cena e exigiria outro recorte da visibilidade."
+    },
+    "waterCaustics": {
+      "status": "na",
+      "evidence": "Água turva com margem rasa. Não há fundo iluminado em profundidade nem cenário submerso."
+    },
+    "fresnelRim": {
+      "status": "pass",
+      "evidence": "Reflexos claros tornam a superfície da água legível.",
+      "webgl2": [
+        "fresnelRim-before.png",
+        "fresnelRim-after.png"
+      ]
+    },
+    "volumetricFog": {
+      "status": "na",
+      "evidence": "A câmera aponta para o terreno, sem visão do horizonte. O escuro é sigilo da partida e luz volumétrica prejudicaria a leitura tática."
+    },
+    "emissiveBloom": {
+      "status": "na",
+      "evidence": "O impacto de arma dura 80 ms e as brasas são pequenas. Espalhar brilho além do objeto prejudicaria as cores de identificação."
+    },
+    "acesToneMapping": {
+      "status": "pass",
+      "evidence": "AgX reduz o amarelo forte e o excesso de vermelho.",
+      "webgl2": [
+        "acesToneMapping-before.png",
+        "acesToneMapping-after.png"
+      ]
+    }
+  }
+}

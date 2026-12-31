@@ -1,0 +1,148 @@
+{
+  "author": "Implementação Piancó",
+  "reviewer": "tela_final",
+  "reference": "referencia.jpg",
+  "views": [
+    "ref.png",
+    "choque.png",
+    "longe.png"
+  ],
+  "motion": [
+    "mov0.png",
+    "mov1.png",
+    "mov2.png",
+    "mov3.png",
+    "mov4.png",
+    "mov5.png"
+  ],
+  "scores": {
+    "composition": {
+      "score": 2,
+      "evidence": "A patrulha enquadra a vila. Em Boqueirão e Campina Grande os núcleos parecem isolados.",
+      "capture": "fase-04-boqueirao.png"
+    },
+    "silhouette": {
+      "score": 2,
+      "evidence": "A infantaria perde a leitura de armas antes das montarias.",
+      "capture": "longe.png"
+    },
+    "materials": {
+      "score": 2,
+      "evidence": "Palha, tijolo e telha bem distintos. Chapa branca demais na oficina.",
+      "capture": "ref.png"
+    },
+    "lighting": {
+      "score": 1,
+      "evidence": "As sombras são muito curtas e difusas para dar relevo à vila.",
+      "capture": "ref.png"
+    },
+    "people": {
+      "score": 2,
+      "evidence": "Chapéus e cargas legíveis, sobreposição de cavaleiros e roupas semelhantes.",
+      "capture": "mov2.png"
+    },
+    "ground": {
+      "score": 2,
+      "evidence": "Resta repetição nas bordas da área agrícola em Santa Rita.",
+      "capture": "fase-08-santa-rita.png"
+    },
+    "depth": {
+      "score": 1,
+      "evidence": "Rochas e leitos claros parecem desenhos sobre o terreno.",
+      "capture": "fase-07-itabaiana.png"
+    },
+    "colour": {
+      "score": 3,
+      "evidence": "As cores e formas diferenciam os dois exércitos.",
+      "capture": "choque.png"
+    },
+    "motion": {
+      "score": 2,
+      "evidence": "Golpes, flancos e impactos variam. Não é possível julgar a fluidez por fotos.",
+      "capture": "mov3.png"
+    },
+    "readability": {
+      "score": 2,
+      "evidence": "Ajuda e jornal legíveis, mas o minimapa de Santa Rita perde um canto.",
+      "capture": "fase-08-santa-rita.png"
+    }
+  },
+  "realism": {
+    "proceduralNoise": {
+      "status": "fail",
+      "evidence": "Modulação insuficiente para desfazer padrões de terra.",
+      "webgl2": [
+        "proceduralNoise-before.png",
+        "proceduralNoise-after.png"
+      ]
+    },
+    "normalMapping": {
+      "status": "pass",
+      "evidence": "Fiadas do forno e fibras ganharam relevo discreto.",
+      "webgl2": [
+        "normalMapping-before.png",
+        "normalMapping-after.png"
+      ]
+    },
+    "roughnessMap": {
+      "status": "fail",
+      "evidence": "A chapa da oficina fica quase branca.",
+      "webgl2": [
+        "roughnessMap-before.png",
+        "roughnessMap-after.png"
+      ]
+    },
+    "ambientOcclusion": {
+      "status": "pass",
+      "evidence": "Beirais e juntas de fachada com contraste.",
+      "webgl2": [
+        "ambientOcclusion-before.png",
+        "ambientOcclusion-after.png"
+      ]
+    },
+    "softShadows": {
+      "status": "pass",
+      "evidence": "Reentrâncias do forno e beirais com sombra legível.",
+      "webgl2": [
+        "softShadows-before.png",
+        "softShadows-after.png"
+      ]
+    },
+    "subsurfaceScattering": {
+      "status": "na",
+      "evidence": "No tamanho de jogo não há pele translúcida em primeiro plano. A arte da capa é estática."
+    },
+    "planarReflection": {
+      "status": "na",
+      "evidence": "A câmera ortográfica alta não mostra uma imagem especular de fachadas na água agitada. Um passe espelhado duplicaria o desenho da cena e exigiria outro recorte da visibilidade."
+    },
+    "waterCaustics": {
+      "status": "na",
+      "evidence": "Água turva com margem rasa. Não há fundo iluminado em profundidade nem cenário submerso."
+    },
+    "fresnelRim": {
+      "status": "fail",
+      "evidence": "Perda de gradação com o céu no centro da água.",
+      "webgl2": [
+        "fresnelRim-before.png",
+        "fresnelRim-after.png"
+      ]
+    },
+    "volumetricFog": {
+      "status": "na",
+      "evidence": "A câmera aponta para o terreno, sem visão do horizonte. O escuro é sigilo da partida e luz volumétrica prejudicaria a leitura tática."
+    },
+    "emissiveBloom": {
+      "status": "na",
+      "evidence": "O impacto de arma dura 80 ms e as brasas são pequenas. Espalhar brilho além do objeto prejudicaria as cores de identificação."
+    },
+    "acesToneMapping": {
+      "status": "pass",
+      "evidence": "AgX preserva a gradação intermediária do solo e das telhas.",
+      "webgl2": [
+        "acesToneMapping-before.png",
+        "acesToneMapping-after.png"
+      ]
+    }
+  }
+}

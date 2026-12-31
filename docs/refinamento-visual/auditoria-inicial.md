@@ -145,4 +145,3 @@ Passo 0 · semente 101009 · lutar. Formas e superfícies no centro, luz e coes�
 Amostra da abertura. O desenrolar e as variantes de fim desta missão não entram na nota.
 
 Passo 0 · semente 101010 · lutar. Formas e superfícies no centro, luz e coesão nas bordas descobertas, integração e leitura junto às barras. Desafio da missão — Duas frentes, o forte pela terra e o ancoradouro pela areia, com tropa insuficiente para as duas. O inimigo tem todas as unidades do jogo. Sem nota de animação nesta vista estática.
-

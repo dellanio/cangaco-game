@@ -1,0 +1,230 @@
+[
+ {
+  "par": "alto",
+  "A": {
+   "arquivo": "antes/alto-1366.jpg",
+   "sha256": "570b0ab103516e519eb3ac312aa841149805b1875c5a62c12dd52f28ca496dbd",
+   "mem": {
+    "geometries": 21,
+    "textures": 18
+   },
+   "render": {
+    "frame": 6,
+    "calls": 15,
+    "triangles": 147004,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "alto",
+   "tick": 29010,
+   "seed": 20260920,
+   "cam": [
+    33.5,
+    32,
+    44
+   ],
+   "canvas": [
+    1366,
+    768
+   ],
+   "sel": 0,
+   "W": 1366,
+   "H": 768
+  },
+  "B": {
+   "arquivo": "depois/alto-1366.jpg",
+   "sha256": "b5f0ecc43d4476e2e3d06294651658786112324de39c27286aa93aa846f4d103",
+   "mem": {
+    "geometries": 21,
+    "textures": 18
+   },
+   "render": {
+    "frame": 6,
+    "calls": 15,
+    "triangles": 147004,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "alto",
+   "tick": 29010,
+   "seed": 20260920,
+   "cam": [
+    33.5,
+    32,
+    44
+   ],
+   "canvas": [
+    1366,
+    768
+   ],
+   "sel": 0,
+   "W": 1366,
+   "H": 768
+  }
+ },
+ {
+  "par": "alto",
+  "A": {
+   "arquivo": "antes/alto-1920.jpg",
+   "sha256": "eb367c3e5f56e26a5ad7b44069648ea83e8531f28ae9e6cccf95883d659e0d4c",
+   "mem": {
+    "geometries": 21,
+    "textures": 18
+   },
+   "render": {
+    "frame": 6,
+    "calls": 15,
+    "triangles": 194488,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "alto",
+   "tick": 29010,
+   "seed": 20260920,
+   "cam": [
+    33.5,
+    32,
+    44
+   ],
+   "canvas": [
+    1920,
+    1080
+   ],
+   "sel": 0,
+   "W": 1920,
+   "H": 1080
+  },
+  "B": {
+   "arquivo": "depois/alto-1920.jpg",
+   "sha256": "57c3ec1dc62e57c22f0f44ee3cf3e6399374385fac6f3dc4e729f50ce618fd25",
+   "mem": {
+    "geometries": 21,
+    "textures": 18
+   },
+   "render": {
+    "frame": 6,
+    "calls": 15,
+    "triangles": 194488,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "alto",
+   "tick": 29010,
+   "seed": 20260920,
+   "cam": [
+    33.5,
+    32,
+    44
+   ],
+   "canvas": [
+    1920,
+    1080
+   ],
+   "sel": 0,
+   "W": 1920,
+   "H": 1080
+  }
+ },
+ {
+  "par": "vila",
+  "A": {
+   "arquivo": "fotos/vila-1366.jpg",
+   "sha256": "3fe9a7e4bbc18c598d3170ab0a59e7915a73fc84523d0b77825c11f76deb23ee",
+   "tick": 29010,
+   "seed": 20260920,
+   "cam": [
+    33.5,
+    32,
+    44
+   ],
+   "canvas": [
+    1366,
+    768
+   ],
+   "sel": 0,
+   "W": 1366,
+   "H": 768
+  },
+  "B": {
+   "arquivo": "depois/vila-1366.jpg",
+   "sha256": "a67a3c2d927757c190052a2d574989eca6ed89af65399cbfdca5031a103cb5f6",
+   "mem": {
+    "geometries": 21,
+    "textures": 18
+   },
+   "render": {
+    "frame": 6,
+    "calls": 15,
+    "triangles": 142552,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 29010,
+   "seed": 20260920,
+   "cam": [
+    33.5,
+    32,
+    44
+   ],
+   "canvas": [
+    1366,
+    768
+   ],
+   "sel": 0,
+   "W": 1366,
+   "H": 768
+  }
+ },
+ {
+  "par": "vila",
+  "A": {
+   "arquivo": "fotos/vila-1920.jpg",
+   "sha256": "72396a8081254077caba4b3e15eac39c31ce96025d3c223b36cdf1ef32828a95",
+   "tick": 29010,
+   "seed": 20260920,
+   "cam": [
+    33.5,
+    32,
+    44
+   ],
+   "canvas": [
+    1920,
+    1080
+   ],
+   "sel": 0,
+   "W": 1920,
+   "H": 1080
+  },
+  "B": {
+   "arquivo": "depois/vila-1920.jpg",
+   "sha256": "7bb0dfce71505dbfe788e34910bd0177b2e63e57bfda111cda5a04f0414d477a",
+   "mem": {
+    "geometries": 21,
+    "textures": 18
+   },
+   "render": {
+    "frame": 6,
+    "calls": 15,
+    "triangles": 183976,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 29010,
+   "seed": 20260920,
+   "cam": [
+    33.5,
+    32,
+    44
+   ],
+   "canvas": [
+    1920,
+    1080
+   ],
+   "sel": 0,
+   "W": 1920,
+   "H": 1080
+  }
+ }
+]

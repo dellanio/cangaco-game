@@ -4256,3 +4256,13 @@ Quarta leitura de 18/30. Refeito o encontro da terra com a pedra, a projeção d
 ## RV14 · Espaço da formação
 
 Quinta leitura de 22/30, sete provas técnicas aprovadas. A mesa agora percebe as tropas locais debaixo das abas ao encerrar uma obra. Menor opacidade das marcas de lado.
+
+## Encerramento da série RV00–RV14
+
+RV14 reprovada. A última leitura somou 20/30 sem zero. O mínimo é 23/30. Recomendo manter em avaliação na branch e não integrar à main. A tela passou de 1,50 para 2,00/3. Leituras intermediárias de 1,90, 1,90, 2,20, 1,80, 2,20 e 1,90. 5 de 7 comparações técnicas aprovadas. Cinco técnicas sem aplicação nesta câmera.
+
+Nenhum P0 visual observado. P1 em ordem de prioridade — dar volume às sombras sobre o chão, separar os planos da vila e rever a área útil de Boqueirão, integrar margem, milho e árvores secas. P2 — conciliar a moldura com os cantos do minimapa, aumentar o contraste do estoque e variar a infantaria. O recorte técnico da vila mantém câmera fixa para comparação. O açude continua isolado pela visibilidade da fase. A direção oblíqua das sombras da referência contraria o teste de luz atual. A nova rodada deve começar por um estudo de luz e relevo antes de substituir modelos.
+
+Build de avaliação 2f14f2ab. Verificação completa aprovada. Suíte normal com 3.653 testes aprovados e 53 ignorados. Suíte transladada com 3.649 aprovados e 61 ignorados. Inclui saves, sigilo, campanha, rede com dois clientes WebSocket em servidor local e confrontos de até mil soldados na verificação de orçamento. As oito checagens de fontes também passaram. Nas capturas do jogo, arrasto pelas quatro direções, combate de 60 contra 60 e 96 contra 96, primeira onda no passo 2800 e seca no 4200.
+
+Resultados detalhados em docs/refinamento-visual/auditoria-final.md e desempenho.md. A branch principal permanece fora desta entrega.

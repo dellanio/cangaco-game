@@ -66,3 +66,22 @@ A quinta leitura alcançou 22/30 com as sete provas técnicas aceitas. Duas prio
 - partida.ts. A mesa e as abas cobriam a fileira depois da obra. Ao sair da ferramenta, se a planta de fato existe como obra do lado local, comparar a posição da tropa com o painel e as abas. Recolher se houver ao menos dois militares sob a mesa. A ação não se repete ao reabrir o painel e não cancela a colocação em série.
 - materia/marcas.ts. A espessura da borda e a opacidade máximas competiam com as armas. Reduzir a borda para 0,78 px e a opacidade de longe para 0,73, preservando as formas de cada lado. Risco de perda de contraste em terrenos afins.
 - Evidência no passo 154 com semente 20260920. Em 1366 a mesa recolhe e ambas as fileiras aparecem. Em 1920 há espaço e a mesa permanece aberta. Conferir também grande no passo 44 e choque no 56. As mudanças se limitam às marcas e ao encerramento da colocação. As provas de material com a vila parada e a série de aberturas vêm da quinta rodada. Repetidas as cenas de construção, seleção e combate.
+
+## RV14 · Sétima leitura
+
+Antes da consolidação do último commit de código, a sexta leitura deu 19/30. A sombra oblíqua longa da referência não é compatível com a incidência do sol exigida por K-ARTE-LUZ-E-TAIPA. Remover as ilhas escuras de Boqueirão revelaria o mapa além da visão do jogador.
+
+- materia/peca.ts. A resposta das normais era pouco perceptível na telha. Aumentado o relevo da cerâmica. A elevação em relação ao solo diferencia pé de parede, copa e cumeeira.
+- mundo/luz.ts e terreno.ts. Céu mais frio e sombra mais definida. A face sul recebe mais luz direta e o norte preserva mais azul. A terra baixa fica mais escura. A chuva reduz o efeito. Sem tocar na altura das células e na seleção.
+- visao/abertura.ts. Para povoados longos no eixo norte-sul, a mesa inicia recolhida e a margem é menor. A regra considera somente o patrimônio do jogador. Conferir a separação entre açude, moradias e campo em Boqueirão.
+- Repetidas as séries em ambas as larguras, incluindo as aberturas com a câmera da base. As provas de materiais e a medição da vila a seguir correspondem ao último passe. A folha de notas separa os pareceres.
+
+## Encerramento da série RV00–RV14
+
+RV14 reprovada. A última leitura somou 20/30 sem zero. O mínimo é 23/30. Recomendo manter em avaliação na branch e não integrar à main. A tela passou de 1,50 para 2,00/3. Leituras intermediárias de 1,90, 1,90, 2,20, 1,80, 2,20 e 1,90. 5 de 7 comparações técnicas aprovadas. Cinco técnicas sem aplicação nesta câmera.
+
+Nenhum P0 visual observado. P1 em ordem de prioridade — dar volume às sombras sobre o chão, separar os planos da vila e rever a área útil de Boqueirão, integrar margem, milho e árvores secas. P2 — conciliar a moldura com os cantos do minimapa, aumentar o contraste do estoque e variar a infantaria. O recorte técnico da vila mantém câmera fixa para comparação. O açude continua isolado pela visibilidade da fase. A direção oblíqua das sombras da referência contraria o teste de luz atual. A nova rodada deve começar por um estudo de luz e relevo antes de substituir modelos.
+
+Build de avaliação 2f14f2ab. Verificação completa aprovada. Suíte normal com 3.653 testes aprovados e 53 ignorados. Suíte transladada com 3.649 aprovados e 61 ignorados. Inclui saves, sigilo, campanha, rede com dois clientes WebSocket em servidor local e confrontos de até mil soldados na verificação de orçamento. As oito checagens de fontes também passaram. Nas capturas do jogo, arrasto pelas quatro direções, combate de 60 contra 60 e 96 contra 96, primeira onda no passo 2800 e seca no 4200.
+
+Resultados detalhados em docs/refinamento-visual/auditoria-final.md e desempenho.md. A branch principal permanece fora desta entrega.

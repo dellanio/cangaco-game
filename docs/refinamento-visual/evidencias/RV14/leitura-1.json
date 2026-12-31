@@ -1,0 +1,148 @@
+{
+  "author": "Implementação Piancó",
+  "reviewer": "parecer_rv",
+  "reference": "referencia.jpg",
+  "views": [
+    "ref.png",
+    "choque.png",
+    "longe.png"
+  ],
+  "motion": [
+    "mov0.png",
+    "mov1.png",
+    "mov2.png",
+    "mov3.png",
+    "mov4.png",
+    "mov5.png"
+  ],
+  "scores": {
+    "composition": {
+      "score": 2,
+      "evidence": "O menu equilibra título, vale e patrulha. Boqueirão parece fragmentada em ilhas.",
+      "capture": "ref.png"
+    },
+    "silhouette": {
+      "score": 2,
+      "evidence": "Arquitetura distinta mas os sinais de equipe dominam armas e montarias.",
+      "capture": "longe.png"
+    },
+    "materials": {
+      "score": 2,
+      "evidence": "Palha, telha e madeira separadas. Água plana e terra esfumaçada.",
+      "capture": "ref.png"
+    },
+    "lighting": {
+      "score": 1,
+      "evidence": "Faltam sombras direcionais convincentes na vila.",
+      "capture": "ref.png"
+    },
+    "people": {
+      "score": 1,
+      "evidence": "Moradores semelhantes e pouca variação corporal nas fileiras.",
+      "capture": "choque.png"
+    },
+    "ground": {
+      "score": 2,
+      "evidence": "Umidade e seca distintas mas sulcos repetidos.",
+      "capture": "ref.png"
+    },
+    "depth": {
+      "score": 2,
+      "evidence": "Relevo da capa supera a diferenciação de planos na partida.",
+      "capture": "ref.png"
+    },
+    "colour": {
+      "score": 3,
+      "evidence": "Verde, terra, chuva e cores de equipe bem separados.",
+      "capture": "ref.png"
+    },
+    "motion": {
+      "score": 2,
+      "evidence": "Há rotação, golpes e reação. Barras obstruem poses.",
+      "capture": "mov2.png"
+    },
+    "readability": {
+      "score": 2,
+      "evidence": "Ajuda clara, jornal sobre opções e avisos repetidos de bloqueio.",
+      "capture": "choque.png"
+    }
+  },
+  "realism": {
+    "proceduralNoise": {
+      "status": "pass",
+      "evidence": "Variação visível na terra aberta.",
+      "webgl2": [
+        "proceduralNoise-before.png",
+        "proceduralNoise-after.png"
+      ]
+    },
+    "normalMapping": {
+      "status": "fail",
+      "evidence": "Pouca mudança no relevo visível.",
+      "webgl2": [
+        "normalMapping-before.png",
+        "normalMapping-after.png"
+      ]
+    },
+    "roughnessMap": {
+      "status": "fail",
+      "evidence": "Rugosidade uniforme ainda distingue os materiais.",
+      "webgl2": [
+        "roughnessMap-before.png",
+        "roughnessMap-after.png"
+      ]
+    },
+    "ambientOcclusion": {
+      "status": "pass",
+      "evidence": "O contraste volta ao encontro dos telhados.",
+      "webgl2": [
+        "ambientOcclusion-before.png",
+        "ambientOcclusion-after.png"
+      ]
+    },
+    "softShadows": {
+      "status": "pass",
+      "evidence": "O abrigo sob os telhados fica legível.",
+      "webgl2": [
+        "softShadows-before.png",
+        "softShadows-after.png"
+      ]
+    },
+    "subsurfaceScattering": {
+      "status": "na",
+      "evidence": "No tamanho de jogo não há pele translúcida em primeiro plano. A arte da capa é estática."
+    },
+    "planarReflection": {
+      "status": "na",
+      "evidence": "A câmera ortográfica alta não mostra uma imagem especular de fachadas na água agitada. Um passe espelhado duplicaria o desenho da cena e exigiria outro recorte da visibilidade."
+    },
+    "waterCaustics": {
+      "status": "na",
+      "evidence": "Água turva com margem rasa. Não há fundo iluminado em profundidade nem cenário submerso."
+    },
+    "fresnelRim": {
+      "status": "fail",
+      "evidence": "O movimento da água atrapalhou a primeira comparação.",
+      "webgl2": [
+        "fresnelRim-before.png",
+        "fresnelRim-after.png"
+      ]
+    },
+    "volumetricFog": {
+      "status": "na",
+      "evidence": "A câmera aponta para o terreno, sem visão do horizonte. O escuro é sigilo da partida e luz volumétrica prejudicaria a leitura tática."
+    },
+    "emissiveBloom": {
+      "status": "na",
+      "evidence": "O impacto de arma dura 80 ms e as brasas são pequenas. Espalhar brilho além do objeto prejudicaria as cores de identificação."
+    },
+    "acesToneMapping": {
+      "status": "pass",
+      "evidence": "AgX evita saturação excessiva nos vermelhos.",
+      "webgl2": [
+        "acesToneMapping-before.png",
+        "acesToneMapping-after.png"
+      ]
+    }
+  }
+}

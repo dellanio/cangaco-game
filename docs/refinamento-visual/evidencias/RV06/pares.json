@@ -1,0 +1,380 @@
+[
+ {
+  "par": "tropa",
+  "A": {
+   "arquivo": "antes/tropa-1366.jpg",
+   "sha256": "78698252af52baf585a6cbd2d633df884e3df01ac4235dd8be5f5a5730ab41ae",
+   "mem": {
+    "geometries": 21,
+    "textures": 19
+   },
+   "render": {
+    "frame": 13,
+    "calls": 16,
+    "triangles": 92413,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 154,
+   "seed": 20260920,
+   "cam": [
+    42.5,
+    40.5,
+    48
+   ],
+   "canvas": [
+    1366,
+    768
+   ],
+   "sel": 13,
+   "W": 1366,
+   "H": 768
+  },
+  "B": {
+   "arquivo": "depois/tropa-1366.jpg",
+   "sha256": "f4771eb5425fb5c4b3aec80b70ba8616301170aa1ccefde041ae202666d56e91",
+   "mem": {
+    "geometries": 21,
+    "textures": 19
+   },
+   "render": {
+    "frame": 14,
+    "calls": 16,
+    "triangles": 92413,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 154,
+   "seed": 20260920,
+   "cam": [
+    42.5,
+    40.5,
+    48
+   ],
+   "canvas": [
+    1366,
+    768
+   ],
+   "sel": 13,
+   "W": 1366,
+   "H": 768
+  }
+ },
+ {
+  "par": "tropa",
+  "A": {
+   "arquivo": "antes/tropa-1920.jpg",
+   "sha256": "bdd51832dad24549b46cf0e3c807e17270023cf6f29afe1c6c5e93b71391f0ca",
+   "mem": {
+    "geometries": 21,
+    "textures": 19
+   },
+   "render": {
+    "frame": 13,
+    "calls": 16,
+    "triangles": 106174,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 154,
+   "seed": 20260920,
+   "cam": [
+    42.5,
+    40.5,
+    48
+   ],
+   "canvas": [
+    1920,
+    1080
+   ],
+   "sel": 13,
+   "W": 1920,
+   "H": 1080
+  },
+  "B": {
+   "arquivo": "depois/tropa-1920.jpg",
+   "sha256": "e1d1ceeb0a147a288a64a440285505fa7a0fec2a9a93958d8d4bfac0ed6fde72",
+   "mem": {
+    "geometries": 21,
+    "textures": 19
+   },
+   "render": {
+    "frame": 14,
+    "calls": 16,
+    "triangles": 106174,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 154,
+   "seed": 20260920,
+   "cam": [
+    42.5,
+    40.5,
+    48
+   ],
+   "canvas": [
+    1920,
+    1080
+   ],
+   "sel": 13,
+   "W": 1920,
+   "H": 1080
+  }
+ },
+ {
+  "par": "mov2",
+  "A": {
+   "arquivo": "antes/mov2-1366.jpg",
+   "sha256": "42dae9ff405c1a658dee117b72383a3aff7ee048a988ed5d515d3c85bc3a8296",
+   "mem": {
+    "geometries": 21,
+    "textures": 18
+   },
+   "render": {
+    "frame": 7,
+    "calls": 13,
+    "triangles": 340391,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 62,
+   "seed": 1,
+   "cam": [
+    42.3,
+    50.36,
+    56
+   ],
+   "canvas": [
+    1366,
+    768
+   ],
+   "sel": 0,
+   "W": 1366,
+   "H": 768
+  },
+  "B": {
+   "arquivo": "depois/mov2-1366.jpg",
+   "sha256": "631e76e5aa1015d95159a2dfa9b9e38895e19d1815b9fbadc807a45386703121",
+   "mem": {
+    "geometries": 21,
+    "textures": 18
+   },
+   "render": {
+    "frame": 8,
+    "calls": 13,
+    "triangles": 340391,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 62,
+   "seed": 1,
+   "cam": [
+    42.3,
+    50.36,
+    56
+   ],
+   "canvas": [
+    1366,
+    768
+   ],
+   "sel": 0,
+   "W": 1366,
+   "H": 768
+  }
+ },
+ {
+  "par": "mov2",
+  "A": {
+   "arquivo": "antes/mov2-1920.jpg",
+   "sha256": "83ac05bd90c69ba5d36181caab4fb5e1571469191f0ed5e40ec25e7af2184075",
+   "mem": {
+    "geometries": 21,
+    "textures": 18
+   },
+   "render": {
+    "frame": 7,
+    "calls": 13,
+    "triangles": 382091,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 62,
+   "seed": 1,
+   "cam": [
+    42.3,
+    50.36,
+    56
+   ],
+   "canvas": [
+    1920,
+    1080
+   ],
+   "sel": 0,
+   "W": 1920,
+   "H": 1080
+  },
+  "B": {
+   "arquivo": "depois/mov2-1920.jpg",
+   "sha256": "672428d104b203ecfef46281a8ea12a33a668389fa7cff2af7e57541564600dd",
+   "mem": {
+    "geometries": 21,
+    "textures": 18
+   },
+   "render": {
+    "frame": 8,
+    "calls": 13,
+    "triangles": 382091,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 62,
+   "seed": 1,
+   "cam": [
+    42.3,
+    50.36,
+    56
+   ],
+   "canvas": [
+    1920,
+    1080
+   ],
+   "sel": 0,
+   "W": 1920,
+   "H": 1080
+  }
+ },
+ {
+  "par": "longe",
+  "A": {
+   "arquivo": "antes/longe-1366.jpg",
+   "sha256": "f073c4ebdf777a584f07ffda482cf238dafcc4e58618ae80fef10a1773df2378",
+   "mem": {
+    "geometries": 21,
+    "textures": 18
+   },
+   "render": {
+    "frame": 11,
+    "calls": 14,
+    "triangles": 204876,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 68,
+   "seed": 1,
+   "cam": [
+    42.3,
+    50.36,
+    22
+   ],
+   "canvas": [
+    1366,
+    768
+   ],
+   "sel": 0,
+   "W": 1366,
+   "H": 768
+  },
+  "B": {
+   "arquivo": "depois/longe-1366.jpg",
+   "sha256": "b5a1c41105d9d292d1072c8a15d0a7c11972f83615b288b0bd7fd8da4c9f5aec",
+   "mem": {
+    "geometries": 21,
+    "textures": 18
+   },
+   "render": {
+    "frame": 12,
+    "calls": 14,
+    "triangles": 204876,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 68,
+   "seed": 1,
+   "cam": [
+    42.3,
+    50.36,
+    22
+   ],
+   "canvas": [
+    1366,
+    768
+   ],
+   "sel": 0,
+   "W": 1366,
+   "H": 768
+  }
+ },
+ {
+  "par": "longe",
+  "A": {
+   "arquivo": "antes/longe-1920.jpg",
+   "sha256": "cac65952caf36ac91300cb14b184e9ea6eb9f0586fd3e4521b2df4372310105f",
+   "mem": {
+    "geometries": 21,
+    "textures": 18
+   },
+   "render": {
+    "frame": 11,
+    "calls": 14,
+    "triangles": 277440,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 68,
+   "seed": 1,
+   "cam": [
+    42.3,
+    50.36,
+    22
+   ],
+   "canvas": [
+    1920,
+    1080
+   ],
+   "sel": 0,
+   "W": 1920,
+   "H": 1080
+  },
+  "B": {
+   "arquivo": "depois/longe-1920.jpg",
+   "sha256": "33e7f3fe3d657f69d04d74448fea7dce7cff667ae475e8f9996a89aaeb00845c",
+   "mem": {
+    "geometries": 21,
+    "textures": 18
+   },
+   "render": {
+    "frame": 12,
+    "calls": 14,
+    "triangles": 277440,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 68,
+   "seed": 1,
+   "cam": [
+    42.3,
+    50.36,
+    22
+   ],
+   "canvas": [
+    1920,
+    1080
+   ],
+   "sel": 0,
+   "W": 1920,
+   "H": 1080
+  }
+ }
+]

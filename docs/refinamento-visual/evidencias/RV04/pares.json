@@ -1,0 +1,32 @@
+[
+ {
+  "par": "menu",
+  "A": {
+   "arquivo": "fotos/menu-1366.jpg",
+   "sha256": "3c13fd20734f0e3ba2692cee9c203c129e4eb419de5d8db089eee47e90e79580",
+   "W": 1366,
+   "H": 768
+  },
+  "B": {
+   "arquivo": "depois/menu-1366.jpg",
+   "sha256": "68e17cce85461d93845621df65453647a3c894ef59bc602e897d3cdcf2a9419c",
+   "W": 1366,
+   "H": 768
+  }
+ },
+ {
+  "par": "menu",
+  "A": {
+   "arquivo": "fotos/menu-1920.jpg",
+   "sha256": "9ff86f4accb3669b332f45418b6efc15ee1dddec36d570d570860c08b4de7704",
+   "W": 1920,
+   "H": 1080
+  },
+  "B": {
+   "arquivo": "depois/menu-1920.jpg",
+   "sha256": "aa3bc12c886001a26728b3580e1869acb73345f05b45f54266690d5a24830779",
+   "W": 1920,
+   "H": 1080
+  }
+ }
+]

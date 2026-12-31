@@ -1,0 +1,105 @@
+[
+ {
+  "par": "armazem",
+  "A": {
+   "arquivo": "fotos/armazem-1366.jpg",
+   "sha256": "28e8332b0c92d4e272d451527c63ea6d0e342f9b38fc68aa2d0e948670cbd4b2",
+   "tick": 29010,
+   "seed": 20260920,
+   "cam": [
+    30.5,
+    33.5,
+    44
+   ],
+   "canvas": [
+    1366,
+    768
+   ],
+   "sel": 0,
+   "W": 1366,
+   "H": 768
+  },
+  "B": {
+   "arquivo": "depois/armazem-1366.jpg",
+   "sha256": "6a1075d0c5b5a5554f5ce26b656d34d378117f687da1c9107ae8fe29f7bfbd89",
+   "mem": {
+    "geometries": 21,
+    "textures": 18
+   },
+   "render": {
+    "frame": 8,
+    "calls": 16,
+    "triangles": 164868,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 29010,
+   "seed": 20260920,
+   "cam": [
+    30.5,
+    33.5,
+    44
+   ],
+   "canvas": [
+    1366,
+    768
+   ],
+   "sel": 0,
+   "W": 1366,
+   "H": 768
+  }
+ },
+ {
+  "par": "armazem",
+  "A": {
+   "arquivo": "fotos/armazem-1920.jpg",
+   "sha256": "3c802854e2e86423a40285d4007bc12dede7c5e5dd0cecf379a7015fadb4934a",
+   "perfil": "leve",
+   "tick": 29010,
+   "seed": 20260920,
+   "cam": [
+    30.5,
+    33.5,
+    44
+   ],
+   "canvas": [
+    1920,
+    1080
+   ],
+   "sel": 0,
+   "W": 1920,
+   "H": 1080
+  },
+  "B": {
+   "arquivo": "depois/armazem-1920.jpg",
+   "sha256": "b9f8021d8c23c51c4d7eecbe644bd99e1d468ee19151c0306b54d9f3e7086a18",
+   "mem": {
+    "geometries": 21,
+    "textures": 18
+   },
+   "render": {
+    "frame": 8,
+    "calls": 16,
+    "triangles": 185048,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 29010,
+   "seed": 20260920,
+   "cam": [
+    30.5,
+    33.5,
+    44
+   ],
+   "canvas": [
+    1920,
+    1080
+   ],
+   "sel": 0,
+   "W": 1920,
+   "H": 1080
+  }
+ }
+]

@@ -1,0 +1,50 @@
+{
+ "ab0": {
+  "media": 0.0,
+  "pixels2": 0,
+  "pixels6": 0,
+  "max": 0
+ },
+ "ab1": {
+  "media": 4.8328,
+  "pixels2": 1149214,
+  "pixels6": 841392,
+  "max": 26
+ },
+ "ab2": {
+  "media": 1.3218,
+  "pixels2": 391738,
+  "pixels6": 102170,
+  "max": 71
+ },
+ "ab3": {
+  "media": 0.8868,
+  "pixels2": 206786,
+  "pixels6": 62220,
+  "max": 73
+ },
+ "ab4": {
+  "media": 1.3441,
+  "pixels2": 242519,
+  "pixels6": 165930,
+  "max": 86
+ },
+ "ab5": {
+  "media": 0.5869,
+  "pixels2": 56229,
+  "pixels6": 42681,
+  "max": 167
+ },
+ "ab9": {
+  "media": 0.08,
+  "pixels2": 13543,
+  "pixels6": 8140,
+  "max": 53
+ },
+ "aces": {
+  "media": 17.7165,
+  "pixels2": 1552913,
+  "pixels6": 1545981,
+  "max": 63
+ }
+}

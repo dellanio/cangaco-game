@@ -1,0 +1,148 @@
+{
+  "author": "Implementação Piancó",
+  "reviewer": "parecer_campo_final",
+  "reference": "referencia.jpg",
+  "views": [
+    "ref.png",
+    "choque.png",
+    "longe.png"
+  ],
+  "motion": [
+    "mov0.png",
+    "mov1.png",
+    "mov2.png",
+    "mov3.png",
+    "mov4.png",
+    "mov5.png"
+  ],
+  "scores": {
+    "composition": {
+      "score": 3,
+      "evidence": "O menu equilibra a vila e a patrulha. O miolo da vila permanece livre para jogar.",
+      "capture": "ref.png"
+    },
+    "silhouette": {
+      "score": 2,
+      "evidence": "Armazém, forno e oficina distintos. Galpões de palha se confundem.",
+      "capture": "vila.png"
+    },
+    "materials": {
+      "score": 2,
+      "evidence": "Cerâmica, palha, pedra e madeira distintas. O brilho da água forma faixas largas.",
+      "capture": "ref.png"
+    },
+    "lighting": {
+      "score": 2,
+      "evidence": "Beirais sombreados e bom contato. Árvores e casas dizem pouco sobre a direção do sol.",
+      "capture": "ref.png"
+    },
+    "people": {
+      "score": 2,
+      "evidence": "Montaria e infantaria bem distintas, mas soldados a pé com poses e troncos semelhantes.",
+      "capture": "choque.png"
+    },
+    "ground": {
+      "score": 2,
+      "evidence": "Terra verde e seca distintas. Capim repetido e barrancos estreitos à distância.",
+      "capture": "longe.png"
+    },
+    "depth": {
+      "score": 2,
+      "evidence": "A vila tem volume. Árvores e tropas quase no mesmo plano do solo na batalha.",
+      "capture": "grande.png"
+    },
+    "colour": {
+      "score": 3,
+      "evidence": "Telha, terra, palha e água em harmonia. Equipes destacadas por cores e formas.",
+      "capture": "ref.png"
+    },
+    "motion": {
+      "score": 2,
+      "evidence": "Giro da cavalaria, mudanças de postura e projéteis visíveis. Frente muito uniforme.",
+      "capture": "mov3.png"
+    },
+    "readability": {
+      "score": 2,
+      "evidence": "Ajuda e armazém com boa hierarquia. As bases das tropas se destacam mais que as armas e a barra encobre a fileira em obra.",
+      "capture": "grande.png"
+    }
+  },
+  "realism": {
+    "proceduralNoise": {
+      "status": "pass",
+      "evidence": "Variação irregular na transição entre estrada e roça.",
+      "webgl2": [
+        "proceduralNoise-before.png",
+        "proceduralNoise-after.png"
+      ]
+    },
+    "normalMapping": {
+      "status": "pass",
+      "evidence": "Mais relevo nas fiadas de pedra e nas telhas.",
+      "webgl2": [
+        "normalMapping-before.png",
+        "normalMapping-after.png"
+      ]
+    },
+    "roughnessMap": {
+      "status": "pass",
+      "evidence": "O reflexo desigual quebra a uniformidade da cerâmica.",
+      "webgl2": [
+        "roughnessMap-before.png",
+        "roughnessMap-after.png"
+      ]
+    },
+    "ambientOcclusion": {
+      "status": "pass",
+      "evidence": "Sombra entre águas do telhado e sob os beirais separa planos.",
+      "webgl2": [
+        "ambientOcclusion-before.png",
+        "ambientOcclusion-after.png"
+      ]
+    },
+    "softShadows": {
+      "status": "pass",
+      "evidence": "Sombras das bandeiras e apoios mais definidos.",
+      "webgl2": [
+        "softShadows-before.png",
+        "softShadows-after.png"
+      ]
+    },
+    "subsurfaceScattering": {
+      "status": "na",
+      "evidence": "No tamanho de jogo não há pele translúcida em primeiro plano. A arte da capa é estática."
+    },
+    "planarReflection": {
+      "status": "na",
+      "evidence": "A câmera ortográfica alta não mostra uma imagem especular de fachadas na água agitada. Um passe espelhado duplicaria o desenho da cena e exigiria outro recorte da visibilidade."
+    },
+    "waterCaustics": {
+      "status": "na",
+      "evidence": "Água turva com margem rasa. Não há fundo iluminado em profundidade nem cenário submerso."
+    },
+    "fresnelRim": {
+      "status": "pass",
+      "evidence": "Os reflexos claros separam água e margem.",
+      "webgl2": [
+        "fresnelRim-before.png",
+        "fresnelRim-after.png"
+      ]
+    },
+    "volumetricFog": {
+      "status": "na",
+      "evidence": "A câmera aponta para o terreno, sem visão do horizonte. O escuro é sigilo da partida e luz volumétrica prejudicaria a leitura tática."
+    },
+    "emissiveBloom": {
+      "status": "na",
+      "evidence": "O impacto de arma dura 80 ms e as brasas são pequenas. Espalhar brilho além do objeto prejudicaria as cores de identificação."
+    },
+    "acesToneMapping": {
+      "status": "pass",
+      "evidence": "AgX preserva tons médios na palha e nas ruas e reduz excessos de amarelo e vermelho.",
+      "webgl2": [
+        "acesToneMapping-before.png",
+        "acesToneMapping-after.png"
+      ]
+    }
+  }
+}

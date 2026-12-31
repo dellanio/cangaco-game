@@ -1,0 +1,1640 @@
+[
+ {
+  "par": "fase-01-pianco",
+  "A": {
+   "arquivo": "fotos/fase-01-pianco-1366.jpg",
+   "sha256": "7949845664ae54cfe68838bd7703f3a1aacfedb9f6740bd18c0cc349a1ab1b5f",
+   "tick": 0,
+   "seed": 101001,
+   "cam": [
+    22.5,
+    22,
+    44
+   ],
+   "canvas": [
+    1366,
+    768
+   ],
+   "sel": 0,
+   "W": 1366,
+   "H": 768
+  },
+  "B": {
+   "arquivo": "depois/fase-01-pianco-1366.jpg",
+   "sha256": "53523695a478671f1c1381723485206c8e935f3f9b35f90cbb44cf66406dd391",
+   "mem": {
+    "geometries": 20,
+    "textures": 18
+   },
+   "render": {
+    "frame": 12,
+    "calls": 10,
+    "triangles": 64278,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 0,
+   "seed": 101001,
+   "cam": [
+    22.9375,
+    28.69666370702923,
+    32
+   ],
+   "canvas": [
+    1366,
+    768
+   ],
+   "sel": 0,
+   "W": 1366,
+   "H": 768
+  },
+  "cameraOriginal": {
+   "arquivo": "fixa5/fase-01-pianco-1366.jpg",
+   "sha256": "0b634af4886e87ee1b7e870b327c7aedbb357a6a014ea5ed7d2143a5eaeadfba",
+   "mem": {
+    "geometries": 20,
+    "textures": 18
+   },
+   "render": {
+    "frame": 14,
+    "calls": 10,
+    "triangles": 77037,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 0,
+   "seed": 101001,
+   "cam": [
+    22.5,
+    22,
+    44
+   ],
+   "canvas": [
+    1366,
+    768
+   ],
+   "sel": 0,
+   "W": 1366,
+   "H": 768
+  }
+ },
+ {
+  "par": "fase-01-pianco",
+  "A": {
+   "arquivo": "fotos/fase-01-pianco-1920.jpg",
+   "sha256": "10be11e4b9333f919128a19b6bd48f34fceed727d5b04a27c25c1bcf3a451870",
+   "tick": 0,
+   "seed": 101001,
+   "cam": [
+    22.5,
+    22,
+    44
+   ],
+   "canvas": [
+    1920,
+    1080
+   ],
+   "sel": 0,
+   "W": 1920,
+   "H": 1080
+  },
+  "B": {
+   "arquivo": "depois/fase-01-pianco-1920.jpg",
+   "sha256": "9d9c02f55fd639493bd8bb6c971416c8489fa8a0a674f138579222240d98db7d",
+   "mem": {
+    "geometries": 20,
+    "textures": 18
+   },
+   "render": {
+    "frame": 12,
+    "calls": 10,
+    "triangles": 83889,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 0,
+   "seed": 101001,
+   "cam": [
+    23.5,
+    27.96120996874853,
+    44
+   ],
+   "canvas": [
+    1920,
+    1080
+   ],
+   "sel": 0,
+   "W": 1920,
+   "H": 1080
+  },
+  "cameraOriginal": {
+   "arquivo": "fixa5/fase-01-pianco-1920.jpg",
+   "sha256": "648bd436a033222ad9d0819f19b0ca525ee150890e0dc32ac02bcd700263e765",
+   "mem": {
+    "geometries": 20,
+    "textures": 18
+   },
+   "render": {
+    "frame": 14,
+    "calls": 10,
+    "triangles": 83889,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 0,
+   "seed": 101001,
+   "cam": [
+    22.5,
+    22,
+    44
+   ],
+   "canvas": [
+    1920,
+    1080
+   ],
+   "sel": 0,
+   "W": 1920,
+   "H": 1080
+  }
+ },
+ {
+  "par": "fase-02-patos",
+  "A": {
+   "arquivo": "fotos/fase-02-patos-1366.jpg",
+   "sha256": "6914fa9671e893b776c67bddf96794d9e98a8613aec3338e00a32cd110d79826",
+   "perfil": "leve",
+   "tick": 0,
+   "seed": 101002,
+   "cam": [
+    23.5,
+    30,
+    44
+   ],
+   "canvas": [
+    1366,
+    768
+   ],
+   "sel": 0,
+   "W": 1366,
+   "H": 768
+  },
+  "B": {
+   "arquivo": "depois/fase-02-patos-1366.jpg",
+   "sha256": "cd764b7439f6b86707c231cf824251599948bd708cc921d15cd817a96a6a35b5",
+   "mem": {
+    "geometries": 21,
+    "textures": 18
+   },
+   "render": {
+    "frame": 4,
+    "calls": 11,
+    "triangles": 50413,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 0,
+   "seed": 101002,
+   "cam": [
+    22.555555555555557,
+    38.19604587499761,
+    27
+   ],
+   "canvas": [
+    1366,
+    768
+   ],
+   "sel": 0,
+   "W": 1366,
+   "H": 768
+  },
+  "cameraOriginal": {
+   "arquivo": "fixa5/fase-02-patos-1366.jpg",
+   "sha256": "8d7fbecbba0e39cb5e191f49beed20e1b6057c612c99be322adb9f16ac7b175e",
+   "mem": {
+    "geometries": 21,
+    "textures": 18
+   },
+   "render": {
+    "frame": 6,
+    "calls": 11,
+    "triangles": 68966,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 0,
+   "seed": 101002,
+   "cam": [
+    23.5,
+    30,
+    44
+   ],
+   "canvas": [
+    1366,
+    768
+   ],
+   "sel": 0,
+   "W": 1366,
+   "H": 768
+  }
+ },
+ {
+  "par": "fase-02-patos",
+  "A": {
+   "arquivo": "fotos/fase-02-patos-1920.jpg",
+   "sha256": "17f9d5697b697dee33bf322e07513b5478ff6dd85869af624bb812488bfbfd5b",
+   "perfil": "leve",
+   "tick": 0,
+   "seed": 101002,
+   "cam": [
+    23.5,
+    30,
+    44
+   ],
+   "canvas": [
+    1920,
+    1080
+   ],
+   "sel": 0,
+   "W": 1920,
+   "H": 1080
+  },
+  "B": {
+   "arquivo": "depois/fase-02-patos-1920.jpg",
+   "sha256": "a90e7742ddb2bc35bd9b834364ddad6ee40817f888dbb2f4cbdec300108efd83",
+   "mem": {
+    "geometries": 21,
+    "textures": 18
+   },
+   "render": {
+    "frame": 4,
+    "calls": 11,
+    "triangles": 75618,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 0,
+   "seed": 101002,
+   "cam": [
+    23.5,
+    36.961209968748534,
+    44
+   ],
+   "canvas": [
+    1920,
+    1080
+   ],
+   "sel": 0,
+   "W": 1920,
+   "H": 1080
+  },
+  "cameraOriginal": {
+   "arquivo": "fixa5/fase-02-patos-1920.jpg",
+   "sha256": "3ae5390160132718a2be20939a38db9015069b9d0026dc628b426aa515aa879d",
+   "mem": {
+    "geometries": 21,
+    "textures": 18
+   },
+   "render": {
+    "frame": 6,
+    "calls": 11,
+    "triangles": 83810,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 0,
+   "seed": 101002,
+   "cam": [
+    23.5,
+    30,
+    44
+   ],
+   "canvas": [
+    1920,
+    1080
+   ],
+   "sel": 0,
+   "W": 1920,
+   "H": 1080
+  }
+ },
+ {
+  "par": "fase-03-soledade",
+  "A": {
+   "arquivo": "fotos/fase-03-soledade-1366.jpg",
+   "sha256": "6448ae21e69546b4dc44aea9cb933e250184a9194877922a6290a5585caa30d7",
+   "perfil": "leve",
+   "tick": 0,
+   "seed": 101003,
+   "cam": [
+    13.5,
+    60.5,
+    44
+   ],
+   "canvas": [
+    1366,
+    768
+   ],
+   "sel": 0,
+   "W": 1366,
+   "H": 768
+  },
+  "B": {
+   "arquivo": "depois/fase-03-soledade-1366.jpg",
+   "sha256": "33360ba0134791d6192e937542452376ca8efb3b25ec7125180884eb6f75c1cb",
+   "mem": {
+    "geometries": 20,
+    "textures": 18
+   },
+   "render": {
+    "frame": 4,
+    "calls": 10,
+    "triangles": 72277,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 0,
+   "seed": 101003,
+   "cam": [
+    19.46153846153846,
+    68.31897071634367,
+    26
+   ],
+   "canvas": [
+    1366,
+    768
+   ],
+   "sel": 0,
+   "W": 1366,
+   "H": 768
+  },
+  "cameraOriginal": {
+   "arquivo": "fixa5/fase-03-soledade-1366.jpg",
+   "sha256": "674f3c9fe8d48707689b3952dcf10a54bedd2bc1dfd360e49422ef15c26da893",
+   "mem": {
+    "geometries": 20,
+    "textures": 18
+   },
+   "render": {
+    "frame": 6,
+    "calls": 10,
+    "triangles": 84841,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 0,
+   "seed": 101003,
+   "cam": [
+    13.5,
+    60.5,
+    44
+   ],
+   "canvas": [
+    1366,
+    768
+   ],
+   "sel": 0,
+   "W": 1366,
+   "H": 768
+  }
+ },
+ {
+  "par": "fase-03-soledade",
+  "A": {
+   "arquivo": "fotos/fase-03-soledade-1920.jpg",
+   "sha256": "413805d97d693602c9646f4708556c73ca4d17c7cfb5e0129240540fd95429fa",
+   "perfil": "leve",
+   "tick": 0,
+   "seed": 101003,
+   "cam": [
+    19.318181818181817,
+    60.5,
+    44
+   ],
+   "canvas": [
+    1920,
+    1080
+   ],
+   "sel": 0,
+   "W": 1920,
+   "H": 1080
+  },
+  "B": {
+   "arquivo": "depois/fase-03-soledade-1920.jpg",
+   "sha256": "bb35858d49532a5ac2df73ed2c570dccf64169993394d99ff2a2555b1ddfaa98",
+   "mem": {
+    "geometries": 20,
+    "textures": 18
+   },
+   "render": {
+    "frame": 4,
+    "calls": 10,
+    "triangles": 101706,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 0,
+   "seed": 101003,
+   "cam": [
+    20.46511627906977,
+    67.00681950290547,
+    43
+   ],
+   "canvas": [
+    1920,
+    1080
+   ],
+   "sel": 0,
+   "W": 1920,
+   "H": 1080
+  },
+  "cameraOriginal": {
+   "arquivo": "fixa5/fase-03-soledade-1920.jpg",
+   "sha256": "a3ff0c6abd39c67d93ad731a726ac11488c1dea2b79302bce07de3a48bdea2ec",
+   "mem": {
+    "geometries": 20,
+    "textures": 18
+   },
+   "render": {
+    "frame": 6,
+    "calls": 10,
+    "triangles": 101706,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 0,
+   "seed": 101003,
+   "cam": [
+    19.318181818181817,
+    60.5,
+    44
+   ],
+   "canvas": [
+    1920,
+    1080
+   ],
+   "sel": 0,
+   "W": 1920,
+   "H": 1080
+  }
+ },
+ {
+  "par": "fase-04-boqueirao",
+  "A": {
+   "arquivo": "fotos/fase-04-boqueirao-1366.jpg",
+   "sha256": "67dd5afce449af64188ae1eaaa008692bc76cb9389965de6429468ff5b894467",
+   "perfil": "leve",
+   "tick": 0,
+   "seed": 101004,
+   "cam": [
+    59.5,
+    77.5,
+    44
+   ],
+   "canvas": [
+    1366,
+    768
+   ],
+   "sel": 0,
+   "W": 1366,
+   "H": 768
+  },
+  "B": {
+   "arquivo": "depois/fase-04-boqueirao-1366.jpg",
+   "sha256": "d82dbeb0f06bb5c82e63ff6392a40f657e7d68973063470f739a6176355356d0",
+   "mem": {
+    "geometries": 21,
+    "textures": 18
+   },
+   "render": {
+    "frame": 4,
+    "calls": 11,
+    "triangles": 93813,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 0,
+   "seed": 101004,
+   "cam": [
+    60,
+    78.05793384650843,
+    22
+   ],
+   "canvas": [
+    1366,
+    768
+   ],
+   "sel": 0,
+   "W": 1366,
+   "H": 768
+  },
+  "cameraOriginal": {
+   "arquivo": "fixa5/fase-04-boqueirao-1366.jpg",
+   "sha256": "c336533793ec7e7d14354c66e236cf92e770af8cd71e0ca62d22bfd736d02acf",
+   "mem": {
+    "geometries": 21,
+    "textures": 18
+   },
+   "render": {
+    "frame": 6,
+    "calls": 11,
+    "triangles": 72875,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 0,
+   "seed": 101004,
+   "cam": [
+    59.5,
+    77.5,
+    44
+   ],
+   "canvas": [
+    1366,
+    768
+   ],
+   "sel": 0,
+   "W": 1366,
+   "H": 768
+  }
+ },
+ {
+  "par": "fase-04-boqueirao",
+  "A": {
+   "arquivo": "fotos/fase-04-boqueirao-1920.jpg",
+   "sha256": "a047ced11bb209fd9386df50f505dab51322e82885a54449c720d90c3cbebcd6",
+   "perfil": "leve",
+   "tick": 0,
+   "seed": 101004,
+   "cam": [
+    59.5,
+    77.5,
+    44
+   ],
+   "canvas": [
+    1920,
+    1080
+   ],
+   "sel": 0,
+   "W": 1920,
+   "H": 1080
+  },
+  "B": {
+   "arquivo": "depois/fase-04-boqueirao-1920.jpg",
+   "sha256": "cb5ff94aaa0955fdfe90890128c94865d30d0aa24fd775742e845f6dd6bf0a71",
+   "mem": {
+    "geometries": 21,
+    "textures": 18
+   },
+   "render": {
+    "frame": 4,
+    "calls": 11,
+    "triangles": 104241,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 0,
+   "seed": 101004,
+   "cam": [
+    61.05882352941177,
+    78.56689837127016,
+    34
+   ],
+   "canvas": [
+    1920,
+    1080
+   ],
+   "sel": 0,
+   "W": 1920,
+   "H": 1080
+  },
+  "cameraOriginal": {
+   "arquivo": "fixa5/fase-04-boqueirao-1920.jpg",
+   "sha256": "f1aed58879c6a7dabcaa087f610a30a2e08cff14837ab4c4ee9d6fa2ace71e65",
+   "mem": {
+    "geometries": 21,
+    "textures": 18
+   },
+   "render": {
+    "frame": 6,
+    "calls": 11,
+    "triangles": 123994,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 0,
+   "seed": 101004,
+   "cam": [
+    59.5,
+    77.5,
+    44
+   ],
+   "canvas": [
+    1920,
+    1080
+   ],
+   "sel": 0,
+   "W": 1920,
+   "H": 1080
+  }
+ },
+ {
+  "par": "fase-05-campina-grande",
+  "A": {
+   "arquivo": "fotos/fase-05-campina-grande-1366.jpg",
+   "sha256": "1483749daaebca4ef5a43662d31a8951adf990618e9e93990c49042b68c1efc9",
+   "perfil": "leve",
+   "tick": 0,
+   "seed": 101005,
+   "cam": [
+    40.5,
+    62,
+    44
+   ],
+   "canvas": [
+    1366,
+    768
+   ],
+   "sel": 0,
+   "W": 1366,
+   "H": 768
+  },
+  "B": {
+   "arquivo": "depois/fase-05-campina-grande-1366.jpg",
+   "sha256": "883fd79f6b7f5cc25502fef3750fc4506719f2c996048edcea168b585014f8fa",
+   "mem": {
+    "geometries": 20,
+    "textures": 18
+   },
+   "render": {
+    "frame": 4,
+    "calls": 11,
+    "triangles": 77293,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 0,
+   "seed": 101005,
+   "cam": [
+    37,
+    68.92241993749707,
+    22
+   ],
+   "canvas": [
+    1366,
+    768
+   ],
+   "sel": 0,
+   "W": 1366,
+   "H": 768
+  },
+  "cameraOriginal": {
+   "arquivo": "fixa5/fase-05-campina-grande-1366.jpg",
+   "sha256": "c5a2bfaefe2191bf62c834f21c9db0c6eedd5053aaae9407d8f1e787b495bf76",
+   "mem": {
+    "geometries": 20,
+    "textures": 18
+   },
+   "render": {
+    "frame": 6,
+    "calls": 10,
+    "triangles": 70974,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 0,
+   "seed": 101005,
+   "cam": [
+    40.5,
+    62,
+    44
+   ],
+   "canvas": [
+    1366,
+    768
+   ],
+   "sel": 0,
+   "W": 1366,
+   "H": 768
+  }
+ },
+ {
+  "par": "fase-05-campina-grande",
+  "A": {
+   "arquivo": "fotos/fase-05-campina-grande-1920.jpg",
+   "sha256": "3dbac53d0ad0a9c904fad50a34ee004b3937d1d8dacc938b7538da5c59a7c0c3",
+   "perfil": "leve",
+   "tick": 0,
+   "seed": 101005,
+   "cam": [
+    40.5,
+    62,
+    44
+   ],
+   "canvas": [
+    1920,
+    1080
+   ],
+   "sel": 0,
+   "W": 1920,
+   "H": 1080
+  },
+  "B": {
+   "arquivo": "depois/fase-05-campina-grande-1920.jpg",
+   "sha256": "c3622ea264366053d1b711c1f3a77567f09f402f3514f36f83e0297cb2f6d562",
+   "mem": {
+    "geometries": 21,
+    "textures": 18
+   },
+   "render": {
+    "frame": 4,
+    "calls": 12,
+    "triangles": 88807,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 0,
+   "seed": 101005,
+   "cam": [
+    37.46153846153846,
+    68.31897071634367,
+    26
+   ],
+   "canvas": [
+    1920,
+    1080
+   ],
+   "sel": 0,
+   "W": 1920,
+   "H": 1080
+  },
+  "cameraOriginal": {
+   "arquivo": "fixa5/fase-05-campina-grande-1920.jpg",
+   "sha256": "8aae9e6e3ebf513a1c1e8cdd6e9f0b7d525329700f815f23c8ff1abe8614d539",
+   "mem": {
+    "geometries": 21,
+    "textures": 18
+   },
+   "render": {
+    "frame": 6,
+    "calls": 11,
+    "triangles": 110260,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 0,
+   "seed": 101005,
+   "cam": [
+    40.5,
+    62,
+    44
+   ],
+   "canvas": [
+    1920,
+    1080
+   ],
+   "sel": 0,
+   "W": 1920,
+   "H": 1080
+  }
+ },
+ {
+  "par": "fase-06-areia",
+  "A": {
+   "arquivo": "fotos/fase-06-areia-1366.jpg",
+   "sha256": "365ee92e0beab41eb4f76698f90674ec0c72da872693b0af1134ab9a820c9bb6",
+   "perfil": "leve",
+   "tick": 0,
+   "seed": 101006,
+   "cam": [
+    20.5,
+    72.5,
+    44
+   ],
+   "canvas": [
+    1366,
+    768
+   ],
+   "sel": 0,
+   "W": 1366,
+   "H": 768
+  },
+  "B": {
+   "arquivo": "depois/fase-06-areia-1366.jpg",
+   "sha256": "c29fffcd1236e75296f55fc0b0b5e2a897233d69e98276791093bc8097da3998",
+   "mem": {
+    "geometries": 21,
+    "textures": 18
+   },
+   "render": {
+    "frame": 4,
+    "calls": 11,
+    "triangles": 97415,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 0,
+   "seed": 101006,
+   "cam": [
+    27,
+    76.38488590808944,
+    22
+   ],
+   "canvas": [
+    1366,
+    768
+   ],
+   "sel": 0,
+   "W": 1366,
+   "H": 768
+  },
+  "cameraOriginal": {
+   "arquivo": "fixa5/fase-06-areia-1366.jpg",
+   "sha256": "9e440d4132ee73a4fdb5e1465e407298782448bd318d876713db1299fe9dfad9",
+   "mem": {
+    "geometries": 21,
+    "textures": 18
+   },
+   "render": {
+    "frame": 6,
+    "calls": 11,
+    "triangles": 105756,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 0,
+   "seed": 101006,
+   "cam": [
+    20.5,
+    72.5,
+    44
+   ],
+   "canvas": [
+    1366,
+    768
+   ],
+   "sel": 0,
+   "W": 1366,
+   "H": 768
+  }
+ },
+ {
+  "par": "fase-06-areia",
+  "A": {
+   "arquivo": "fotos/fase-06-areia-1920.jpg",
+   "sha256": "e8825c5af48412e4eebfd80362dfbf384a5e9c375a3e50797b75550fa39a06e8",
+   "perfil": "leve",
+   "tick": 0,
+   "seed": 101006,
+   "cam": [
+    20.5,
+    72.5,
+    44
+   ],
+   "canvas": [
+    1920,
+    1080
+   ],
+   "sel": 0,
+   "W": 1920,
+   "H": 1080
+  },
+  "B": {
+   "arquivo": "depois/fase-06-areia-1920.jpg",
+   "sha256": "dcbab87e94e16d9778159412a723718902ef5eb58b5d98123cb513369669f876",
+   "mem": {
+    "geometries": 21,
+    "textures": 18
+   },
+   "render": {
+    "frame": 4,
+    "calls": 11,
+    "triangles": 119243,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 0,
+   "seed": 101006,
+   "cam": [
+    28.058823529411764,
+    80.53803643014516,
+    34
+   ],
+   "canvas": [
+    1920,
+    1080
+   ],
+   "sel": 0,
+   "W": 1920,
+   "H": 1080
+  },
+  "cameraOriginal": {
+   "arquivo": "fixa5/fase-06-areia-1920.jpg",
+   "sha256": "38d814a40b242fe940a48d80ee694b5f923d3ed8e0d2dd655d209cc27bd08d28",
+   "mem": {
+    "geometries": 21,
+    "textures": 18
+   },
+   "render": {
+    "frame": 6,
+    "calls": 11,
+    "triangles": 136897,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 0,
+   "seed": 101006,
+   "cam": [
+    20.5,
+    72.5,
+    44
+   ],
+   "canvas": [
+    1920,
+    1080
+   ],
+   "sel": 0,
+   "W": 1920,
+   "H": 1080
+  }
+ },
+ {
+  "par": "fase-07-itabaiana",
+  "A": {
+   "arquivo": "fotos/fase-07-itabaiana-1366.jpg",
+   "sha256": "1cac3b7f745215e9653f511beb4f5c2fc142cd7887b6b7e1677026a9c030f1d3",
+   "perfil": "leve",
+   "tick": 0,
+   "seed": 101007,
+   "cam": [
+    15.5,
+    61,
+    44
+   ],
+   "canvas": [
+    1366,
+    768
+   ],
+   "sel": 0,
+   "W": 1366,
+   "H": 768
+  },
+  "B": {
+   "arquivo": "depois/fase-07-itabaiana-1366.jpg",
+   "sha256": "deb240192354d029c3861ee7e7ed4c01ff39f22064f5c05e65b500469f07529f",
+   "mem": {
+    "geometries": 20,
+    "textures": 18
+   },
+   "render": {
+    "frame": 4,
+    "calls": 7,
+    "triangles": 62394,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 0,
+   "seed": 101007,
+   "cam": [
+    12.9375,
+    60.341372723115924,
+    32
+   ],
+   "canvas": [
+    1366,
+    768
+   ],
+   "sel": 0,
+   "W": 1366,
+   "H": 768
+  },
+  "cameraOriginal": {
+   "arquivo": "fixa5/fase-07-itabaiana-1366.jpg",
+   "sha256": "4e58a08390707fcf297b8f1f92ddb7125a1c25958a977730b1ca7dbc299e3d5b",
+   "mem": {
+    "geometries": 20,
+    "textures": 18
+   },
+   "render": {
+    "frame": 6,
+    "calls": 7,
+    "triangles": 94054,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 0,
+   "seed": 101007,
+   "cam": [
+    15.5,
+    61,
+    44
+   ],
+   "canvas": [
+    1366,
+    768
+   ],
+   "sel": 0,
+   "W": 1366,
+   "H": 768
+  }
+ },
+ {
+  "par": "fase-07-itabaiana",
+  "A": {
+   "arquivo": "fotos/fase-07-itabaiana-1920.jpg",
+   "sha256": "9ad622c5bbf84f7404bd6ed04a58e0bd69d30839a0b0247a37e49b4b006ca002",
+   "perfil": "leve",
+   "tick": 0,
+   "seed": 101007,
+   "cam": [
+    19.318181818181817,
+    61,
+    44
+   ],
+   "canvas": [
+    1920,
+    1080
+   ],
+   "sel": 0,
+   "W": 1920,
+   "H": 1080
+  },
+  "B": {
+   "arquivo": "depois/fase-07-itabaiana-1920.jpg",
+   "sha256": "b3cddbb7394645fb46500042f2521e27bf995e6717c3e16fd24e86fb3b54d591",
+   "mem": {
+    "geometries": 20,
+    "textures": 18
+   },
+   "render": {
+    "frame": 4,
+    "calls": 7,
+    "triangles": 94726,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 0,
+   "seed": 101007,
+   "cam": [
+    14.02272727272727,
+    60.38463470772067,
+    44
+   ],
+   "canvas": [
+    1920,
+    1080
+   ],
+   "sel": 0,
+   "W": 1920,
+   "H": 1080
+  },
+  "cameraOriginal": {
+   "arquivo": "fixa5/fase-07-itabaiana-1920.jpg",
+   "sha256": "112ff252c9471bcc333437152c8813be9e6d50e7d90d02f3e80f9885bf49f128",
+   "mem": {
+    "geometries": 20,
+    "textures": 18
+   },
+   "render": {
+    "frame": 6,
+    "calls": 7,
+    "triangles": 111512,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 0,
+   "seed": 101007,
+   "cam": [
+    19.318181818181817,
+    61,
+    44
+   ],
+   "canvas": [
+    1920,
+    1080
+   ],
+   "sel": 0,
+   "W": 1920,
+   "H": 1080
+  }
+ },
+ {
+  "par": "fase-08-santa-rita",
+  "A": {
+   "arquivo": "fotos/fase-08-santa-rita-1366.jpg",
+   "sha256": "3152b449c1a97d31eec2ff1951e9e00d5c617d16cc2b3870b4da29c514dd53d0",
+   "perfil": "leve",
+   "tick": 0,
+   "seed": 101008,
+   "cam": [
+    18.5,
+    10.5,
+    44
+   ],
+   "canvas": [
+    1366,
+    768
+   ],
+   "sel": 0,
+   "W": 1366,
+   "H": 768
+  },
+  "B": {
+   "arquivo": "depois/fase-08-santa-rita-1366.jpg",
+   "sha256": "8fa5abc1af745ae7bd5c5bb1416d6fcfbd2c182b565479f2592a009ccd86edea",
+   "mem": {
+    "geometries": 20,
+    "textures": 18
+   },
+   "render": {
+    "frame": 4,
+    "calls": 10,
+    "triangles": 72899,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 0,
+   "seed": 101008,
+   "cam": [
+    20.642857142857142,
+    17.581901379461975,
+    28
+   ],
+   "canvas": [
+    1366,
+    768
+   ],
+   "sel": 0,
+   "W": 1366,
+   "H": 768
+  },
+  "cameraOriginal": {
+   "arquivo": "fixa5/fase-08-santa-rita-1366.jpg",
+   "sha256": "2a8726f09baa674ebfce692a1678ff2600aae111c34211419de93fcb01819742",
+   "mem": {
+    "geometries": 20,
+    "textures": 18
+   },
+   "render": {
+    "frame": 6,
+    "calls": 10,
+    "triangles": 87578,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 0,
+   "seed": 101008,
+   "cam": [
+    18.5,
+    10.5,
+    44
+   ],
+   "canvas": [
+    1366,
+    768
+   ],
+   "sel": 0,
+   "W": 1366,
+   "H": 768
+  }
+ },
+ {
+  "par": "fase-08-santa-rita",
+  "A": {
+   "arquivo": "fotos/fase-08-santa-rita-1920.jpg",
+   "sha256": "77ce911d635106ba51354b54ec5ec708d122d4363ad47cddf8bb96470a982306",
+   "perfil": "leve",
+   "tick": 0,
+   "seed": 101008,
+   "cam": [
+    19.318181818181817,
+    13.07431445770892,
+    44
+   ],
+   "canvas": [
+    1920,
+    1080
+   ],
+   "sel": 0,
+   "W": 1920,
+   "H": 1080
+  },
+  "B": {
+   "arquivo": "depois/fase-08-santa-rita-1920.jpg",
+   "sha256": "81c4bfcbb8a187715c0e3213758c709bad0a56afbf3c19ef9537d5de7890f2e2",
+   "mem": {
+    "geometries": 20,
+    "textures": 18
+   },
+   "render": {
+    "frame": 4,
+    "calls": 10,
+    "triangles": 101420,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 0,
+   "seed": 101008,
+   "cam": [
+    21.5,
+    16.46120996874853,
+    44
+   ],
+   "canvas": [
+    1920,
+    1080
+   ],
+   "sel": 0,
+   "W": 1920,
+   "H": 1080
+  },
+  "cameraOriginal": {
+   "arquivo": "fixa5/fase-08-santa-rita-1920.jpg",
+   "sha256": "e1357870116e85fb8db39c8cf0e491cc96e7c3d2921e621b782c75e6c994283e",
+   "mem": {
+    "geometries": 20,
+    "textures": 18
+   },
+   "render": {
+    "frame": 6,
+    "calls": 10,
+    "triangles": 101420,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 0,
+   "seed": 101008,
+   "cam": [
+    19.318181818181817,
+    13.07431445770892,
+    44
+   ],
+   "canvas": [
+    1920,
+    1080
+   ],
+   "sel": 0,
+   "W": 1920,
+   "H": 1080
+  }
+ },
+ {
+  "par": "fase-09-joao-pessoa",
+  "A": {
+   "arquivo": "fotos/fase-09-joao-pessoa-1366.jpg",
+   "sha256": "5092a25d53bb626bc05c2f149c9450b36ac4f8cae0a5bdb13993ddc26d2c8356",
+   "perfil": "leve",
+   "tick": 0,
+   "seed": 101009,
+   "cam": [
+    29.5,
+    63.5,
+    44
+   ],
+   "canvas": [
+    1366,
+    768
+   ],
+   "sel": 0,
+   "W": 1366,
+   "H": 768
+  },
+  "B": {
+   "arquivo": "depois/fase-09-joao-pessoa-1366.jpg",
+   "sha256": "5ecc32bce7311e2467cd86c88314c7ef83ff4d9edae0d6f2df80d778f6820e7e",
+   "mem": {
+    "geometries": 20,
+    "textures": 18
+   },
+   "render": {
+    "frame": 4,
+    "calls": 7,
+    "triangles": 158408,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 0,
+   "seed": 101009,
+   "cam": [
+    27.216216216216218,
+    62.86280884161378,
+    37
+   ],
+   "canvas": [
+    1366,
+    768
+   ],
+   "sel": 0,
+   "W": 1366,
+   "H": 768
+  },
+  "cameraOriginal": {
+   "arquivo": "fixa5/fase-09-joao-pessoa-1366.jpg",
+   "sha256": "c4027e0dd08128f8349029105a787e2b269a24109495f407be8dea8b9d7f5636",
+   "mem": {
+    "geometries": 20,
+    "textures": 18
+   },
+   "render": {
+    "frame": 6,
+    "calls": 7,
+    "triangles": 140396,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 0,
+   "seed": 101009,
+   "cam": [
+    29.5,
+    63.5,
+    44
+   ],
+   "canvas": [
+    1366,
+    768
+   ],
+   "sel": 0,
+   "W": 1366,
+   "H": 768
+  }
+ },
+ {
+  "par": "fase-09-joao-pessoa",
+  "A": {
+   "arquivo": "fotos/fase-09-joao-pessoa-1920.jpg",
+   "sha256": "d6a57e3a57b100bd4a6cb640564a75d0cc7d6face91d9f74d9293652f3801350",
+   "perfil": "leve",
+   "tick": 0,
+   "seed": 101009,
+   "cam": [
+    29.5,
+    63.5,
+    44
+   ],
+   "canvas": [
+    1920,
+    1080
+   ],
+   "sel": 0,
+   "W": 1920,
+   "H": 1080
+  },
+  "B": {
+   "arquivo": "depois/fase-09-joao-pessoa-1920.jpg",
+   "sha256": "e910b36ff6d4d40e6ebd35a6db4924e907c6d95d545ad625a039e56f8e51ed3d",
+   "mem": {
+    "geometries": 20,
+    "textures": 18
+   },
+   "render": {
+    "frame": 4,
+    "calls": 7,
+    "triangles": 159122,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 0,
+   "seed": 101009,
+   "cam": [
+    27.5,
+    62.88463470772067,
+    44
+   ],
+   "canvas": [
+    1920,
+    1080
+   ],
+   "sel": 0,
+   "W": 1920,
+   "H": 1080
+  },
+  "cameraOriginal": {
+   "arquivo": "fixa5/fase-09-joao-pessoa-1920.jpg",
+   "sha256": "c2676cc041f4e0b68fc9c68e84a73d234fe53a3129c47d3938847b26c12263ae",
+   "mem": {
+    "geometries": 20,
+    "textures": 18
+   },
+   "render": {
+    "frame": 6,
+    "calls": 7,
+    "triangles": 159122,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 0,
+   "seed": 101009,
+   "cam": [
+    29.5,
+    63.5,
+    44
+   ],
+   "canvas": [
+    1920,
+    1080
+   ],
+   "sel": 0,
+   "W": 1920,
+   "H": 1080
+  }
+ },
+ {
+  "par": "fase-10-cabedelo",
+  "A": {
+   "arquivo": "fotos/fase-10-cabedelo-1366.jpg",
+   "sha256": "d3e0f062dbda2811f1e40828629b868c1a22d75c5dd8702227931dd0891ba38d",
+   "perfil": "leve",
+   "tick": 0,
+   "seed": 101010,
+   "cam": [
+    18,
+    82,
+    44
+   ],
+   "canvas": [
+    1366,
+    768
+   ],
+   "sel": 0,
+   "W": 1366,
+   "H": 768
+  },
+  "B": {
+   "arquivo": "depois/fase-10-cabedelo-1366.jpg",
+   "sha256": "ab494e0617dd949a7027405369b45d554435e099457f6bed76b261a02ee96a5b",
+   "mem": {
+    "geometries": 21,
+    "textures": 18
+   },
+   "render": {
+    "frame": 4,
+    "calls": 8,
+    "triangles": 112316,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 0,
+   "seed": 101010,
+   "cam": [
+    16,
+    81.38463470772068,
+    44
+   ],
+   "canvas": [
+    1366,
+    768
+   ],
+   "sel": 0,
+   "W": 1366,
+   "H": 768
+  },
+  "cameraOriginal": {
+   "arquivo": "fixa5/fase-10-cabedelo-1366.jpg",
+   "sha256": "d0ec094d57398f38c6f5ecadd7f79ae64669c65ca66e9878f63132b042ec5b7b",
+   "mem": {
+    "geometries": 21,
+    "textures": 18
+   },
+   "render": {
+    "frame": 6,
+    "calls": 8,
+    "triangles": 112316,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 0,
+   "seed": 101010,
+   "cam": [
+    18,
+    82,
+    44
+   ],
+   "canvas": [
+    1366,
+    768
+   ],
+   "sel": 0,
+   "W": 1366,
+   "H": 768
+  }
+ },
+ {
+  "par": "fase-10-cabedelo",
+  "A": {
+   "arquivo": "fotos/fase-10-cabedelo-1920.jpg",
+   "sha256": "2e5c2221f5890c6a5c1d7d53c46b48d796084188a710df27b2e326120f6b40c3",
+   "perfil": "leve",
+   "tick": 0,
+   "seed": 101010,
+   "cam": [
+    19.318181818181817,
+    82,
+    44
+   ],
+   "canvas": [
+    1920,
+    1080
+   ],
+   "sel": 0,
+   "W": 1920,
+   "H": 1080
+  },
+  "B": {
+   "arquivo": "depois/fase-10-cabedelo-1920.jpg",
+   "sha256": "5f2f9206e799639f5474dcb60f7bb0dc3b746064344d65e394adbbe49c52a90e",
+   "mem": {
+    "geometries": 21,
+    "textures": 18
+   },
+   "render": {
+    "frame": 4,
+    "calls": 8,
+    "triangles": 118460,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 0,
+   "seed": 101010,
+   "cam": [
+    16,
+    81.38463470772068,
+    44
+   ],
+   "canvas": [
+    1920,
+    1080
+   ],
+   "sel": 0,
+   "W": 1920,
+   "H": 1080
+  },
+  "cameraOriginal": {
+   "arquivo": "fixa5/fase-10-cabedelo-1920.jpg",
+   "sha256": "0744a9ff4d0c7c6f979b1bba2ed587348e8bb296e7e6b58216822d3761ad8a9a",
+   "mem": {
+    "geometries": 21,
+    "textures": 18
+   },
+   "render": {
+    "frame": 6,
+    "calls": 8,
+    "triangles": 118460,
+    "points": 0,
+    "lines": 0
+   },
+   "perfil": "leve",
+   "tick": 0,
+   "seed": 101010,
+   "cam": [
+    19.318181818181817,
+    82,
+    44
+   ],
+   "canvas": [
+    1920,
+    1080
+   ],
+   "sel": 0,
+   "W": 1920,
+   "H": 1080
+  }
+ }
+]
