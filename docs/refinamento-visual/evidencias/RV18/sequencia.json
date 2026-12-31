@@ -1,0 +1,366 @@
+[
+  {
+    "arquivo": "leitura18d/docs/game/passo0-1920.jpg",
+    "sha256": "624280817cf89f3aa8b4665360e31f27e619bd02acdeb739cac7b40061947a1a",
+    "perfil": "leve",
+    "seed": 1,
+    "tick": 57,
+    "cam": [
+      42.3,
+      50.36,
+      56
+    ],
+    "inclinacao": 52,
+    "canvas": [
+      1920,
+      1080
+    ],
+    "render": {
+      "frame": 5,
+      "calls": 13,
+      "triangles": 381797,
+      "points": 0,
+      "lines": 0
+    },
+    "hud": {
+      "m": {
+        "x": 49,
+        "y": 797,
+        "width": 234,
+        "height": 234,
+        "top": 797,
+        "right": 283,
+        "bottom": 1031,
+        "left": 49
+      },
+      "r": {
+        "x": 226,
+        "y": 686,
+        "width": 96,
+        "height": 96,
+        "top": 686,
+        "right": 322,
+        "bottom": 782,
+        "left": 226
+      },
+      "cantos": [
+        true,
+        true,
+        true,
+        true
+      ]
+    }
+  },
+  {
+    "arquivo": "leitura18d/docs/game/passo1-1920.jpg",
+    "sha256": "98fd49aa0417e1e24b26f3a5dbe6afc8a74ff2a8bdc9e923b9300116f8c0dffa",
+    "perfil": "leve",
+    "seed": 1,
+    "tick": 58,
+    "cam": [
+      42.3,
+      50.36,
+      56
+    ],
+    "inclinacao": 52,
+    "canvas": [
+      1920,
+      1080
+    ],
+    "render": {
+      "frame": 6,
+      "calls": 13,
+      "triangles": 381867,
+      "points": 0,
+      "lines": 0
+    },
+    "hud": {
+      "m": {
+        "x": 49,
+        "y": 797,
+        "width": 234,
+        "height": 234,
+        "top": 797,
+        "right": 283,
+        "bottom": 1031,
+        "left": 49
+      },
+      "r": {
+        "x": 226,
+        "y": 686,
+        "width": 96,
+        "height": 96,
+        "top": 686,
+        "right": 322,
+        "bottom": 782,
+        "left": 226
+      },
+      "cantos": [
+        true,
+        true,
+        true,
+        true
+      ]
+    }
+  },
+  {
+    "arquivo": "leitura18d/docs/game/passo2-1920.jpg",
+    "sha256": "c0ab6c4e423ba40aa18ce8a1141e9da70c9db4d19b6e900dfaf7d6878bdc3d91",
+    "perfil": "leve",
+    "seed": 1,
+    "tick": 59,
+    "cam": [
+      42.3,
+      50.36,
+      56
+    ],
+    "inclinacao": 52,
+    "canvas": [
+      1920,
+      1080
+    ],
+    "render": {
+      "frame": 7,
+      "calls": 13,
+      "triangles": 382013,
+      "points": 0,
+      "lines": 0
+    },
+    "hud": {
+      "m": {
+        "x": 49,
+        "y": 797,
+        "width": 234,
+        "height": 234,
+        "top": 797,
+        "right": 283,
+        "bottom": 1031,
+        "left": 49
+      },
+      "r": {
+        "x": 226,
+        "y": 686,
+        "width": 96,
+        "height": 96,
+        "top": 686,
+        "right": 322,
+        "bottom": 782,
+        "left": 226
+      },
+      "cantos": [
+        true,
+        true,
+        true,
+        true
+      ]
+    }
+  },
+  {
+    "arquivo": "leitura18d/docs/game/passo3-1920.jpg",
+    "sha256": "79a0646601d23e35c2ffae567bc33c00a8a7acba45e2cd5ec4d26511cecb9c6e",
+    "perfil": "leve",
+    "seed": 1,
+    "tick": 60,
+    "cam": [
+      42.3,
+      50.36,
+      56
+    ],
+    "inclinacao": 52,
+    "canvas": [
+      1920,
+      1080
+    ],
+    "render": {
+      "frame": 8,
+      "calls": 13,
+      "triangles": 381981,
+      "points": 0,
+      "lines": 0
+    },
+    "hud": {
+      "m": {
+        "x": 49,
+        "y": 797,
+        "width": 234,
+        "height": 234,
+        "top": 797,
+        "right": 283,
+        "bottom": 1031,
+        "left": 49
+      },
+      "r": {
+        "x": 226,
+        "y": 686,
+        "width": 96,
+        "height": 96,
+        "top": 686,
+        "right": 322,
+        "bottom": 782,
+        "left": 226
+      },
+      "cantos": [
+        true,
+        true,
+        true,
+        true
+      ]
+    }
+  },
+  {
+    "arquivo": "leitura18d/docs/game/passo4-1920.jpg",
+    "sha256": "f643f9d47891401fab491303f3a9c151646bb0c60ec1f4008f80171fa9052793",
+    "perfil": "leve",
+    "seed": 1,
+    "tick": 61,
+    "cam": [
+      42.3,
+      50.36,
+      56
+    ],
+    "inclinacao": 52,
+    "canvas": [
+      1920,
+      1080
+    ],
+    "render": {
+      "frame": 9,
+      "calls": 13,
+      "triangles": 382085,
+      "points": 0,
+      "lines": 0
+    },
+    "hud": {
+      "m": {
+        "x": 49,
+        "y": 797,
+        "width": 234,
+        "height": 234,
+        "top": 797,
+        "right": 283,
+        "bottom": 1031,
+        "left": 49
+      },
+      "r": {
+        "x": 226,
+        "y": 686,
+        "width": 96,
+        "height": 96,
+        "top": 686,
+        "right": 322,
+        "bottom": 782,
+        "left": 226
+      },
+      "cantos": [
+        true,
+        true,
+        true,
+        true
+      ]
+    }
+  },
+  {
+    "arquivo": "leitura18d/docs/game/passo5-1920.jpg",
+    "sha256": "43b20734b9fd2b948cf20fa12f87eb9706c71bb5850fc7bff7de38356bbeca28",
+    "perfil": "leve",
+    "seed": 1,
+    "tick": 62,
+    "cam": [
+      42.3,
+      50.36,
+      56
+    ],
+    "inclinacao": 52,
+    "canvas": [
+      1920,
+      1080
+    ],
+    "render": {
+      "frame": 10,
+      "calls": 13,
+      "triangles": 382091,
+      "points": 0,
+      "lines": 0
+    },
+    "hud": {
+      "m": {
+        "x": 49,
+        "y": 797,
+        "width": 234,
+        "height": 234,
+        "top": 797,
+        "right": 283,
+        "bottom": 1031,
+        "left": 49
+      },
+      "r": {
+        "x": 226,
+        "y": 686,
+        "width": 96,
+        "height": 96,
+        "top": 686,
+        "right": 322,
+        "bottom": 782,
+        "left": 226
+      },
+      "cantos": [
+        true,
+        true,
+        true,
+        true
+      ]
+    }
+  },
+  {
+    "arquivo": "leitura18d/docs/game/passo6-1920.jpg",
+    "sha256": "67bf7a9e8b21e7039b71a62edc701b6de6048a1c1e7b54a1ac0fd92c061b85fc",
+    "perfil": "leve",
+    "seed": 1,
+    "tick": 63,
+    "cam": [
+      42.3,
+      50.36,
+      56
+    ],
+    "inclinacao": 52,
+    "canvas": [
+      1920,
+      1080
+    ],
+    "render": {
+      "frame": 11,
+      "calls": 13,
+      "triangles": 382193,
+      "points": 0,
+      "lines": 0
+    },
+    "hud": {
+      "m": {
+        "x": 49,
+        "y": 797,
+        "width": 234,
+        "height": 234,
+        "top": 797,
+        "right": 283,
+        "bottom": 1031,
+        "left": 49
+      },
+      "r": {
+        "x": 226,
+        "y": 686,
+        "width": 96,
+        "height": 96,
+        "top": 686,
+        "right": 322,
+        "bottom": 782,
+        "left": 226
+      },
+      "cantos": [
+        true,
+        true,
+        true,
+        true
+      ]
+    }
+  }
+]

@@ -66,8 +66,8 @@ varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4
   // A marca negativa identifica o edifício. O pé permanece no chão e a
   // cobertura sobe junto com a parede nos passes de cor e profundidade.
   if (iTinta.a < 0.0 || iTinta.a > 2.5) {
-    p.y *= 1.21;
-    n.y /= 1.21;
+    p.y *= 1.12;
+    n.y /= 1.12;
     n = normalize(n);
   }
   bool ruina = aDados.y == 0.0;
@@ -166,9 +166,9 @@ varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4
   float esmalte = (0.42 + 0.58 * loteTelha) * smoothstep(0.09, 0.34, encaixe) * (1.0 - smoothstep(0.58, 0.94, encaixe));
   if (cam == 11.0) {
     // A sobreposição muda a inclinação perto do fim de cada peça.
-    rel.g = clamp(rel.g + visivel.y * (0.075 * junta - 0.026 * esmalte), 0.28, 0.72);
-    rel.r = clamp(rel.r + (0.083 + 0.054 * esmalte) * visivel.x * sin(6.283185 * fiada.x), 0.30, 0.70);
-    cor *= (1.0 + (crista - 0.5) * 0.56 * visivel.x) * (1.0 - 0.50 * junta);
+    rel.g = clamp(rel.g + visivel.y * (0.15 * junta - 0.048 * esmalte), 0.28, 0.72);
+    rel.r = clamp(rel.r + (0.12 + 0.072 * esmalte) * visivel.x * sin(6.283185 * fiada.x), 0.30, 0.70);
+    cor *= (1.0 + (crista - 0.5) * 0.59 * visivel.x) * (1.0 - 0.38 * junta);
   }
   normal = inclinar(normal, vUvDaCamada, rel, cam == 11.0 ? 1.66 : cam == 12.0 ? 1.68 : 1.32);
   // poeira que sobe do terreiro e mancha a barra; fuligem com o dano
@@ -197,7 +197,7 @@ varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4
     cor *= mix(vec3(0.72, 0.78, 0.87), vec3(1.14, 1.08, 0.98), sul);
     // Escorridos escuros nas juntas e palha dourada nas pontas expostas.
     float goteira = smoothstep(0.36, 0.73, grao.b) * (1.0 - queima);
-    cor *= 1.0 - 0.47 * junta * goteira;
+    cor *= 1.0 - 0.27 * junta * goteira;
     if (cam == 12.0) cor *= mix(vec3(0.84, 0.72, 0.62), vec3(1.34, 1.22, 1.05), grao.r);
     // A face lisa da telha recebe um brilho largo. Palha e argamassa espalham a luz.
     float face = smoothstep(0.36, 0.76, grao.r * 0.45 + rel.b * 0.55);
@@ -256,12 +256,12 @@ varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4
     // tecido da facção e os homens conservam o contraste original.
     vec4 clipPeca = projectionMatrix * vec4(-vViewPosition, 1.0);
     float poeiraDistante = smoothstep(0.04, 0.95, clipPeca.y / clipPeca.w) * deLonge();
-    saida = mix(saida, vec3(0.46, 0.34, 0.23), 0.23 * poeiraDistante * smoothstep(0.58, 0.97, deLonge()) * (1.0 - clamp(vPano, 0.0, 1.0)));
+    saida = mix(saida, vec3(0.46, 0.34, 0.23), 0.085 * poeiraDistante * smoothstep(0.58, 0.97, deLonge()) * (1.0 - clamp(vPano, 0.0, 1.0)));
     // Luz rebatida pelo terreiro. Recupera o veio das vigas sob o beiral
     // sem elevar os pretos no chão, nas janelas ou na madeira carbonizada.
-    if (vPlanta < 0.0 && cam == 9.0 && vPano < 0.01) {
+    if (vPlanta < 0.0 && (cam == 9.0 || cam == 10.0) && vPano < 0.01) {
       float vao = (1.0 - smoothstep(0.045, 0.28, saida.g)) * smoothstep(0.02, 0.26, vMundo.y - vTinta.a);
-      saida += (vec3(0.016, 0.010, 0.006) + cor * vec3(0.49, 0.42, 0.36)) * vao * (1.0 - queima);
+      saida += (vec3(0.025, 0.016, 0.009) + cor * vec3(0.62, 0.53, 0.43)) * vao * (1.0 - queima);
     }
     saida += vec3(1.25, 0.26, 0.03) * brasa;
   `,

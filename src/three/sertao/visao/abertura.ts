@@ -47,7 +47,7 @@ export function aberturaDaMesa(v: Vista, cantos: readonly Ponto[], topoDaMesa: n
   const zoom = Math.max(PX_POR_CELULA.min, Math.min(v.pxPorCelula,
     Math.floor((topoDaMesa - 16) / altura), Math.floor((v.largura - 420) / largura)));
   // Não roubar o foco para mostrar postos espalhados nem mexer na vila pequena.
-  if (zoom === v.pxPorCelula || largura * zoom > v.largura - 320 || altura * zoom > topoDaMesa + 20) return null;
+  if ((zoom === v.pxPorCelula && altura * zoom < topoDaMesa - 64) || largura * zoom > v.largura - 320 || altura * zoom > topoDaMesa + 20) return null;
   return {
     gx: (oeste + leste) / 2 - 0.5,
     gy: (norte + sul) / 2 - 0.5 + ((v.altura - topoDaMesa) / zoom - 2.35) / (2 * seno),

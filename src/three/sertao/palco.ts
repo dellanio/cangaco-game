@@ -404,7 +404,14 @@ export function montarPalco(o: OpcoesDoPalco): Palco {
       return { x: r.x0 * PX, y: r.z0 * PX, width: (r.x1 - r.x0) * PX, height: (r.z1 - r.z0) * PX };
     },
     cobrir(beiras) { coberto = beiras; posicionarCamera(vista); },
-    centrarEm(tile) { posicionarCamera({ ...vista, x: tile.gx + 0.5, z: tile.gy + 0.5 }); reverPonteiro(); },
+    centrarEm(tile) {
+      // A centralização programática não precisa da folga usada ao arrastar.
+      // Guarda também a faixa de transição entre o chão e a borda do mapa.
+      const margem = Math.min(mapa.largura / 2, vista.largura / (2 * vista.pxPorCelula) + 1);
+      const x = Math.min(mapa.largura - margem, Math.max(margem, tile.gx + 0.5));
+      posicionarCamera({ ...vista, x, z: tile.gy + 0.5 });
+      reverPonteiro();
+    },
     mostrarLugar(lugar) { palco.centrarEm(lugar); placaDoLugar.fincar(lugar, performance.now()); },
     definirZoom(px, inclinacao = vista.inclinacao) {
       posicionarCamera({ ...vista, inclinacao: Math.min(INCLINACAO.max, Math.max(INCLINACAO.min, inclinacao)),

@@ -4288,3 +4288,9 @@ A verificação completa da versão final terminou com código 0. A suíte norma
 [Estudo e medições](docs/refinamento-visual/evidencias/RV17/estudo.md). Enquadramento inicial da vila com mesa aberta, cinco modelos e ícones novos, telhas e palha, luz sob beirais e juncos do açude. Preservadas a câmera manual e a simulação. A leitura final recebeu 20/30. Aprovação visual pendente. As sete técnicas passaram, sem P0 ou P1. Restam três P2 sobre as telhas, a margem e o enquadramento.
 
 A verificação completa passou. A suíte principal teve 3.662 testes aprovados e 53 ignorados. Com mapas deslocados, foram 3.658 aprovados e 61 ignorados. Campanha verificada apenas na abertura das dez fases em duas resoluções. O ensaio usou SwiftShader, sem medição em placa física.
+
+## RV18 · Telhas e margens
+
+[Estudo e auditorias](docs/refinamento-visual/evidencias/RV18/estudo.md). Curvatura nos GLBs de 16 prédios, sombras por geometria, reflexos dos juncos e limites de enquadramento. Referência e simulação preservadas. Nota final de 20/30. Aprovação visual pendente. A revisão independente não encontrou P0 ou P1. Permanecem ajustes de prioridade P2.
+
+Verificação completa aprovada. No mundo original, 3668 testes passaram e 53 foram ignorados. No mundo transladado, 3664 passaram e 61 foram ignorados. O teste manual preservou o zoom de 50 pixels por célula e o ponteiro alcançou os 15 controles nas duas resoluções. O ensaio de navegador usou SwiftShader. A galeria avalia as aberturas das missões.

@@ -1,0 +1,290 @@
+[
+  {
+    "arquivo": "rv18d/ab0.png",
+    "sha256": "ae1377d98fe7544fa94f2bc4865972e5364e04d1cb0357c8e08c7b2a04d88e0e",
+    "perfil": "alto",
+    "seed": 20260920,
+    "tick": 29010,
+    "cam": [
+      30.5,
+      31.96102147280311,
+      39
+    ],
+    "inclinacao": 42,
+    "canvas": [
+      1920,
+      1080
+    ],
+    "render": {
+      "frame": 17,
+      "calls": 16,
+      "triangles": 197437,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "arquivo": "rv18d/ab1.png",
+    "sha256": "c2dbd9a921d49e12c337ac23917267503db4a8d27a9ba7de7e8fdd72c64b6220",
+    "perfil": "alto",
+    "seed": 20260920,
+    "tick": 29010,
+    "cam": [
+      30.5,
+      31.96102147280311,
+      39
+    ],
+    "inclinacao": 42,
+    "canvas": [
+      1920,
+      1080
+    ],
+    "render": {
+      "frame": 8,
+      "calls": 16,
+      "triangles": 197437,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "arquivo": "rv18d/ab2.png",
+    "sha256": "308323d4cfcadbdb5f93a8b39b0a9d3d49dbe46dd040ab88f32e7a92e054f889",
+    "perfil": "alto",
+    "seed": 20260920,
+    "tick": 29010,
+    "cam": [
+      30.5,
+      31.96102147280311,
+      39
+    ],
+    "inclinacao": 42,
+    "canvas": [
+      1920,
+      1080
+    ],
+    "render": {
+      "frame": 9,
+      "calls": 16,
+      "triangles": 197437,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "arquivo": "rv18d/ab3.png",
+    "sha256": "c695ae5767883e6522102d5177ddceeaa25e9a55d428457601dbeec4df77955b",
+    "perfil": "alto",
+    "seed": 20260920,
+    "tick": 29010,
+    "cam": [
+      30.5,
+      31.96102147280311,
+      39
+    ],
+    "inclinacao": 42,
+    "canvas": [
+      1920,
+      1080
+    ],
+    "render": {
+      "frame": 10,
+      "calls": 16,
+      "triangles": 197437,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "arquivo": "rv18d/ab4.png",
+    "sha256": "41675d681214455673093c734daac59a670851dcc06456d5de785f15b3de92e9",
+    "perfil": "alto",
+    "seed": 20260920,
+    "tick": 29010,
+    "cam": [
+      30.5,
+      31.96102147280311,
+      39
+    ],
+    "inclinacao": 42,
+    "canvas": [
+      1920,
+      1080
+    ],
+    "render": {
+      "frame": 11,
+      "calls": 16,
+      "triangles": 197437,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "arquivo": "rv18d/ab5.png",
+    "sha256": "b18401ec054e519c777f8f16de6477233831b3b7a1db597a8cfbad880c132d92",
+    "perfil": "alto",
+    "seed": 20260920,
+    "tick": 29010,
+    "cam": [
+      30.5,
+      31.96102147280311,
+      39
+    ],
+    "inclinacao": 42,
+    "canvas": [
+      1920,
+      1080
+    ],
+    "render": {
+      "frame": 12,
+      "calls": 16,
+      "triangles": 197437,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "arquivo": "rv18d/ab6.png",
+    "sha256": "bde7830b7d31c5cef3214af6c26897cc86dd66b0318a0f7a8a5d0fbb18027cb2",
+    "perfil": "alto",
+    "seed": 20260920,
+    "tick": 29010,
+    "cam": [
+      30.5,
+      31.96102147280311,
+      39
+    ],
+    "inclinacao": 42,
+    "canvas": [
+      1920,
+      1080
+    ],
+    "render": {
+      "frame": 13,
+      "calls": 16,
+      "triangles": 197437,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "arquivo": "rv18d/ab7.png",
+    "sha256": "d860a7134d0f6c1861ee8f17177a96b4d3ca2ff71aa961331fe59e3131cdc924",
+    "perfil": "alto",
+    "seed": 20260920,
+    "tick": 29010,
+    "cam": [
+      30.5,
+      31.96102147280311,
+      39
+    ],
+    "inclinacao": 42,
+    "canvas": [
+      1920,
+      1080
+    ],
+    "render": {
+      "frame": 14,
+      "calls": 16,
+      "triangles": 197437,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "arquivo": "rv18d/ab8.png",
+    "sha256": "f79a0b8a0c0de61f075a7f826effb94894da99714a3191beb9f30232a05164a7",
+    "perfil": "alto",
+    "seed": 20260920,
+    "tick": 29010,
+    "cam": [
+      30.5,
+      31.96102147280311,
+      39
+    ],
+    "inclinacao": 42,
+    "canvas": [
+      1920,
+      1080
+    ],
+    "render": {
+      "frame": 16,
+      "calls": 16,
+      "triangles": 197437,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "arquivo": "rv18d/ab9.png",
+    "sha256": "82ef34dcfef905e8b39a9cc3c77b2eeefc224a01b0cf681b8d7b88f43f49f060",
+    "perfil": "alto",
+    "seed": 20260920,
+    "tick": 29010,
+    "cam": [
+      30.5,
+      31.96102147280311,
+      39
+    ],
+    "inclinacao": 42,
+    "canvas": [
+      1920,
+      1080
+    ],
+    "render": {
+      "frame": 15,
+      "calls": 16,
+      "triangles": 197437,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "arquivo": "rv18d/aces.png",
+    "sha256": "b459bab5b66b3abd5877fcfc61fe2d73b8a48568764837766106e0c5c6584dec",
+    "perfil": "alto",
+    "seed": 20260920,
+    "tick": 29010,
+    "cam": [
+      30.5,
+      31.96102147280311,
+      39
+    ],
+    "inclinacao": 42,
+    "canvas": [
+      1920,
+      1080
+    ],
+    "render": {
+      "frame": 18,
+      "calls": 16,
+      "triangles": 197437,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "arquivo": "rv18d/ref.png",
+    "sha256": "ae1377d98fe7544fa94f2bc4865972e5364e04d1cb0357c8e08c7b2a04d88e0e",
+    "perfil": "alto",
+    "seed": 20260920,
+    "tick": 29010,
+    "cam": [
+      30.5,
+      31.96102147280311,
+      39
+    ],
+    "inclinacao": 42,
+    "canvas": [
+      1920,
+      1080
+    ],
+    "render": {
+      "frame": 7,
+      "calls": 16,
+      "triangles": 197437,
+      "points": 0,
+      "lines": 0
+    }
+  }
+]

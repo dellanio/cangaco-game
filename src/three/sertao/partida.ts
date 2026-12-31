@@ -383,10 +383,7 @@ export function iniciarPartida(o: OpcoesDaPartida): void {
     const alvo = aberturaDaMesa({ ...v, inclinacao: INCLINACAO.min }, cantos, topo);
     if (alvo) {
       palco.definirZoom(alvo.zoom, INCLINACAO.min);
-      // Evita mostrar a faixa vazia além do limite oeste ou leste do mapa.
-      const metade = v.largura / (2 * alvo.zoom);
-      const x = Math.max(metade, Math.min(gameData.mapa.largura - metade, alvo.gx + 0.5));
-      palco.centrarEm({ gx: x - 0.5, gy: alvo.gy });
+      palco.centrarEm(alvo);
     }
   }
 

@@ -1,5 +1,7 @@
 // A sombra de contato: o escuro onde a parede, o tronco e o pe encontram o chao. E ela que assenta as coisas.
 import type { IUniform, Scene } from 'three';
+import { sombrasDosPredios } from './sombra-de-telhado';
+import type { Acervo } from '../acervo';
 import { corDoBando } from '../cores';
 import { MILITARES } from '../gente/camada';
 import type { CamadaDeGente } from '../gente/camada';
@@ -32,11 +34,12 @@ export interface Contato {
 /** Meia-medida do risco do bando debaixo do cavalo: passa das patas em qualquer rumo, e por isso nao precisa sair do lugar. */
 export const RISCO_DO_CAVALO = { x: 0.44, z: 0.41 } as const;
 
-export function criarContato(cena: Scene, a: Ambiente, fracao: IUniform<number>): Contato {
+export function criarContato(cena: Scene, a: Ambiente, fracao: IUniform<number>, acervo: Acervo): Contato {
+  const sombras = sombrasDosPredios(acervo.predios);
   const paradas = new Marcas(cena, a, fracao, 4000, 1, 1, false);
   const vivas = new Marcas(cena, a, fracao, 1800, 1, 2, false);
   // a da casa e larga: com poucos vertices o relevo furaria a mancha numa diagonal
-  const casas = new Marcas(cena, a, fracao, 200, 10, 2, false);
+  const casas = new Marcas(cena, a, fracao, 200, 10, 2, false, false, sombras.textura);
   const pecas = new Marcas(cena, a, fracao, 700, 6, 2, false);
   return {
     plantas: {
@@ -61,12 +64,14 @@ export function criarContato(cena: Scene, a: Ambiente, fracao: IUniform<number>)
         const k = Math.min(1, p.obra * 3);
         if (p.obra < RISCO_ATE) casas.por(MARCA.cal, (x0 + x1) / 2, (z0 + z1) / 2, (x0 + x1) / 2, (z0 + z1) / 2, (x1 - x0) / 2 - 0.12, (z1 - z0) / 2 - 0.12, 0, CR, CG, CB, 0.9 * (1 - p.obra / RISCO_ATE) ** 0.5);
         // o corpo da casa ocupa o fundo do lote; a faixa da porta fica clara
-        casas.por(MARCA.mancha, (x0 + x1) / 2, (z0 + z1) / 2 - 0.34, (x0 + x1) / 2, (z0 + z1) / 2 - 0.34, (x1 - x0) / 2 - 0.26, (z1 - z0) / 2 - 0.42, 0, ER, EG, EB, (p.obra < 1 ? 0.29 : 0.49) * k, 0.18, 0.74 * p.obra);
+        const silhueta = p.obra === 1 && p.dano < 0.25 ? sombras.indices.get(p.tipo) ?? 0 : 0;
+        casas.por(MARCA.mancha, p.cx, p.cz, p.cx, p.cz, (x1 - x0) / 2 - 0.31, (z1 - z0) / 2 - 0.41,
+          0, ER, EG, EB, (silhueta ? 0.58 : 0.30) * k, 0.24, silhueta);
       }
       for (let i = 0; i < pilhas.length; i += 2) vivas.por(MARCA.mancha, pilhas[i]!, pilhas[i + 1]!, pilhas[i]!, pilhas[i + 1]!, 0.12, 0.07, 0, ER, EG, EB, 0.55, 0.2);
       for (const c of gente.vivos.values()) {
         const m = c.familia === 'montado';
-        vivas.por(MARCA.mancha, c.x0, c.z0, c.x1, c.z1, m ? 0.16 : 0.10, m ? 0.43 : 0.055, m ? c.g1 : 0, ER, EG, EB, 0.64, m ? 0.18 : 0.12, m ? 0 : 0.61 * c.tamanho);
+        vivas.por(MARCA.mancha, c.x0, c.z0, c.x1, c.z1, m ? 0.16 : 0.10, m ? 0.43 : 0.055, m ? c.g1 : 0, ER, EG, EB, 0.72, m ? 0.18 : 0.15, m ? 0 : 0.61 * c.tamanho);
         if (!MILITARES.has(c.tipo)) continue;
         // ao sul do pe de quem anda, e debaixo do cavalo; sem girar com o corpo, a forma se le sempre do mesmo jeito
         const cor = corDoBando(c.lado);
@@ -82,6 +87,6 @@ export function criarContato(cena: Scene, a: Ambiente, fracao: IUniform<number>)
       }
       vivas.enviar(); casas.enviar();
     },
-    descartar() { paradas.descartar(); vivas.descartar(); casas.descartar(); pecas.descartar(); },
+    descartar() { sombras.textura.dispose(); paradas.descartar(); vivas.descartar(); casas.descartar(); pecas.descartar(); },
   };
 }

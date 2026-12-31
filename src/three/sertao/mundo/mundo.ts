@@ -102,11 +102,11 @@ export function criarMundo(cena: Scene, acervo: Acervo): Mundo {
   const terreno = criarTerreno(cena, ambiente, codigos, largura, altura, solo.textura, formas.textura, beiras.textura);
   const agua = criarAgua(cena, ambiente, alturas);
   const fracao: IUniform<number> = { value: 1 };
-  const contato = criarContato(cena, ambiente, fracao);
+  const contato = criarContato(cena, ambiente, fracao, acervo);
   const portao = paisagem.temPortao ? portaoDoMapa() : null;
   solo.trilhas(paisagem.trilhas, paisagem.batidos);
   ambiente.uVico.value = paisagem.vico;
-  const vegetacao = criarVegetacao(cena, ambiente, acervo, alturas, solo, contato.plantas, codigos, codigoDe, paisagem, portao?.chaves ?? new Set(), formas);
+  const vegetacao = criarVegetacao(cena, ambiente, acervo, alturas, solo, contato.plantas, codigos, codigoDe, paisagem, portao?.chaves ?? new Set(), formas, agua.juncos);
   const casas = new FamiliaDePecas(cena, ambiente, [
     ...[...acervo.predios].map(([nome, modelo]) => ({ nome, modelo, sombra: true })),
     ...[...acervo.mercadorias].map(([nome, modelo]) => ({ nome, modelo, sombra: false })),

@@ -110,7 +110,10 @@ export function criarAlturas(idDoMapa: string, codigos: Uint8Array, largura: num
       const x = (i % nx) / POR_CELULA; const z = Math.floor(i / nx) / POR_CELULA;
       const d = daAgua[i]! / POR_CELULA + (onda(x / 2.3, z / 2.3) - 0.5) * 0.95 + (onda(x / 0.9 + 40, z / 0.9) - 0.5) * 0.35;
       h += (nivel - h) * (1 - suave(0.2, 3, d));
-      if (d < 0.35) h = nivel - suave(0.35, -1.6, d) * FUNDO_DA_AGUA;
+      // Um degrau raso entre o barranco e o fundo expõe a lâmina junto aos juncos.
+      if (d < 0.72) h = nivel - suave(0.72, -1.10, d) * FUNDO_DA_AGUA;
+      // A borda pode invadir a quina, mas o centro de toda célula seca fica acima da água.
+      if (d < 0.72 && !agua[i] && x % 1 === 0.5 && z % 1 === 0.5) h = Math.max(h, nivel - RECUO_DA_AGUA + 0.012);
     }
     const s = -daSerra[i]! / POR_CELULA;
     if (s > -0.6) {

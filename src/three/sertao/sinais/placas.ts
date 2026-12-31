@@ -168,7 +168,7 @@ export function criarPlacas(cena: Scene, a: Ambiente, fracao: IUniform<number>, 
   /** Sobre a casa, ou sobre a obra na altura em que ela esta. */
   const lugar = (id: string): { x: number; y: number; z: number } | null => {
     const v = predios.naTela.get(id);
-    return v === undefined ? null : { x: v.cx, y: alturas.em(v.cx, v.cz) + (altos.get(v.tipo) ?? 1.6) * 1.21 * Math.max(0.35, v.obra), z: v.cz };
+    return v === undefined ? null : { x: v.cx, y: alturas.em(v.cx, v.cz) + (altos.get(v.tipo) ?? 1.6) * 1.36 * Math.max(0.35, v.obra), z: v.cz };
   };
   return {
     noAlto, feridosPorNos, lugar,

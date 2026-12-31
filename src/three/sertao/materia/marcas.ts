@@ -1,7 +1,7 @@
 // Marcas no chao: sombra de contato, anel de selecao, planta, destino. Cada uma e um quadro deitado no relevo com a forma
 // desenhada no shader, entao a borda tem sempre a mesma espessura na tela.
 import { NormalBlending, PlaneGeometry, ShaderMaterial } from 'three';
-import type { IUniform, Scene } from 'three';
+import type { IUniform, Scene, DataTexture } from 'three';
 import { GLSL_AMBIENTE } from './ambiente';
 import type { Ambiente } from './ambiente';
 import { Lote } from './lote';
@@ -20,8 +20,12 @@ void main() {
   vec2 q = position.xz * (iForma.xy + folga);
   // A mancha sem giro pode se prolongar para o norte sem aumentar o lote.
   if (iForma.w == 0.0) {
+#ifdef SOMBRA_DE_CASA
+    if (iMais.y > 0.0) q = position.xz * 3.0 - vec2(0.0, 1.0);
+#else
     q.y -= iMais.y * (0.5 - 0.5 * position.z);
     if (iMais.y > 0.0 && iForma.x < 0.2) q.x *= 1.45;
+#endif
   }
   float c = cos(iForma.z); float s = sin(iForma.z);
   vec2 centro = mix(iDe.xy, iDe.zw, uFracao);
@@ -34,6 +38,9 @@ void main() {
 const FRAGMENTO = /* glsl */`
 ${GLSL_AMBIENTE}
 varying vec2 vLocal; varying vec2 vMeia; varying vec4 vTinta; varying float vTipo; varying vec2 vMais;
+#ifdef SOMBRA_DE_CASA
+uniform sampler2D uSilhuetas;
+#endif
 /** Traco de espessura fixa em pixels em volta de d = 0. */
 float traco(float d, float px) { float w = fwidth(d); return 1.0 - smoothstep(px * 0.5 - 0.5, px * 0.5 + 0.5, abs(d) / max(w, 1e-5)); }
 float dentro(float d) { return 1.0 - smoothstep(-0.5, 0.5, d / max(fwidth(d), 1e-5)); }
@@ -78,6 +85,17 @@ void main() {
     float k = 1.0 - clamp(d / vMais.x, 0.0, 1.0);
     a = k * k * (3.0 - 2.0 * k);
     if (vMais.y > 0.0) {
+#ifdef SOMBRA_DE_CASA
+      float modelo = floor(vMais.y - 0.5);
+      vec2 quadro = vec2(mod(modelo, 8.0), floor(modelo / 8.0));
+      vec2 pixel = 1.0 / vec2(textureSize(uSilhuetas, 0));
+      vec2 local = clamp((vLocal + vec2(3.0, 4.0)) / 6.0, 0.016, 0.984);
+      vec2 uv = (quadro + local) * 96.0 * pixel;
+      float penumbra = texture2D(uSilhuetas, uv).r * 0.44;
+      penumbra += 0.14 * (texture2D(uSilhuetas, uv + pixel).r + texture2D(uSilhuetas, uv - pixel).r
+        + texture2D(uSilhuetas, uv + vec2(pixel.x, -pixel.y)).r + texture2D(uSilhuetas, uv + vec2(-pixel.x, pixel.y)).r);
+      a = max(a * 0.26, penumbra * (1.0 - 0.82 * uChuva));
+#else
       float norte = clamp(-vLocal.y, 0.0, vMais.y);
       float curso = norte / vMais.y;
       float borda = caixa(vLocal + vec2(0.0, norte), vMeia, raio);
@@ -85,10 +103,11 @@ void main() {
       bool pessoa = vMeia.x < 0.2;
       float ombros = smoothstep(0.08, 0.55, curso) * (1.0 - smoothstep(0.66, 0.91, curso));
       float aba = smoothstep(0.82, 0.99, curso);
-      float volume = pessoa ? 0.13 * ombros + 0.092 * aba : 0.0;
+      float volume = pessoa ? 0.13 * ombros + 0.092 * aba : 0.085 * curso;
       float penumbra = 1.0 - smoothstep(-0.032, vMais.x, borda - volume);
-      float forca = pessoa ? 0.95 - 0.13 * curso : 0.72 - 0.48 * curso;
+      float forca = pessoa ? 0.95 - 0.13 * curso : 0.91 - 0.24 * curso;
       a = max(a, penumbra * forca * (1.0 - 0.82 * uChuva));
+#endif
     }
   } else if (tipo == 1) {
     float d = length(vLocal) - vMeia.x;
@@ -231,10 +250,10 @@ export class Marcas {
 
   /** `divisoes`: quantas vezes o quadro se dobra para deitar no relevo. `ordem`: quem pinta por cima.
    *  `daMao`: marca que o jogador poe, e que por isso a nevoa nao cobre. */
-  constructor(cena: Scene, a: Ambiente, fracao: IUniform<number>, teto: number, divisoes: number, ordem: number, porCima: boolean, daMao = false) {
+  constructor(cena: Scene, a: Ambiente, fracao: IUniform<number>, teto: number, divisoes: number, ordem: number, porCima: boolean, daMao = false, silhuetas?: DataTexture) {
     this.material = new ShaderMaterial({
-      defines: daMao ? { DA_MAO: 1 } : {},
-      vertexShader: VERTICE, fragmentShader: FRAGMENTO, uniforms: { ...a, uFracao: fracao },
+      defines: daMao ? { DA_MAO: 1 } : silhuetas ? { SOMBRA_DE_CASA: 1 } : {},
+      vertexShader: VERTICE, fragmentShader: FRAGMENTO, uniforms: { ...a, uFracao: fracao, ...(silhuetas ? { uSilhuetas: { value: silhuetas } } : {}) },
       transparent: true, depthWrite: false, depthTest: !porCima, blending: NormalBlending, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2,
     });
     this.plano = new PlaneGeometry(2, 2, divisoes, divisoes).rotateX(-Math.PI / 2) as PlaneGeometry;

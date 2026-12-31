@@ -1,3 +1,4 @@
+import type { criarMascaraDeJuncos } from './juncos';
 // O que nasce no chao: a caatinga, as lavouras, as pedreiras e os veios, do jeito que o lado local os viu por ultimo. O
 // capim e as pedras soltas sao so enfeite, sorteados pela celula.
 import type { Scene } from 'three';
@@ -22,7 +23,7 @@ import type { Serra } from './penhas';
 import type { Solo } from './solo';
 
 /** Altura tipica de cada planta em celulas: decide o nivel de detalhe. */
-const ALTURA: Readonly<Record<string, number>> = { capim: 0.8, macambira: 0.6, 'milho-restolho': 0.4, 'cana-restolho': 0.4, 'xique-xique': 0.7, muda: 0.7, toco: 0.6, carnauba: 2.0, coqueiro: 1.9, embauba: 1.8, bananeira: 1.0, penha: 1.6, 'penha-larga': 1.2 };
+const ALTURA: Readonly<Record<string, number>> = { capim: 1.15, macambira: 0.6, 'milho-restolho': 0.4, 'cana-restolho': 0.4, 'xique-xique': 0.7, muda: 0.7, toco: 0.6, carnauba: 2.0, coqueiro: 1.9, embauba: 1.8, bananeira: 1.0, penha: 1.6, 'penha-larga': 1.2 };
 const ESPECIE: Readonly<Record<string, string>> = { presente: 'juazeiro' };
 const CULTURA: Readonly<Record<string, Readonly<Record<string, string>>>> = {
   corn: { semeado: '', muda: 'milho-broto', verde: 'milho-verde', pronto: 'milho-maduro' },
@@ -60,7 +61,7 @@ export interface Vegetacao {
   descartar(): void;
 }
 
-export function criarVegetacao(cena: Scene, a: Ambiente, acervo: Acervo, alturas: Alturas, solo: Solo, contato: Contato['plantas'], codigos: Uint8Array, codigoDe: (terreno: string) => number, paisagem: Paisagem, escondidas: ReadonlySet<string>, formas: FormasDoChao): Vegetacao {
+export function criarVegetacao(cena: Scene, a: Ambiente, acervo: Acervo, alturas: Alturas, solo: Solo, contato: Contato['plantas'], codigos: Uint8Array, codigoDe: (terreno: string) => number, paisagem: Paisagem, escondidas: ReadonlySet<string>, formas: FormasDoChao, juncos: ReturnType<typeof criarMascaraDeJuncos>): Vegetacao {
   const GRAMA = codigoDe('grama'); const ROCADO = codigoDe('campoArado'); const DE_PEDRA = [codigoDe('rocha'), codigoDe('montanha')];
   const { largura, altura } = gameData.mapa;
   const familia = new FamiliaDePecas(cena, a, [...acervo.plantas].map(([nome, modelo]) => ({ nome, modelo, sombra: nome !== 'capim' })), 'plantas');
@@ -81,11 +82,11 @@ export function criarVegetacao(cena: Scene, a: Ambiente, acervo: Acervo, alturas
   };
   const colunas = Math.ceil(largura / CANTEIRO); const linhas = Math.ceil(altura / CANTEIRO);
   /** As plantas de um canteiro ja em numeros, uma lista por modelo, e as manchas de contato delas. */
-  interface Canteiro { readonly pecas: Map<number, { dados: Float32Array; n: number }>; readonly contato: number[]; denso: number; sujo: boolean; readonly pes: Map<string, Pe> }
+  interface Canteiro { readonly pecas: Map<number, { dados: Float32Array; n: number }>; readonly contato: number[]; readonly juncos: number[]; denso: number; sujo: boolean; readonly pes: Map<string, Pe> }
   const canteiros = new Map<number, Canteiro>();
   const canteiroEm = (c: number): Canteiro => {
     let k = canteiros.get(c);
-    if (k === undefined) { k = { pecas: new Map(), contato: [], denso: -1, sujo: true, pes: new Map() }; canteiros.set(c, k); }
+    if (k === undefined) { k = { pecas: new Map(), contato: [], juncos: [], denso: -1, sujo: true, pes: new Map() }; canteiros.set(c, k); }
     return k;
   };
   const daCelulaAoCanteiro = (gx: number, gz: number): number => Math.floor(gz / CANTEIRO) * colunas + Math.floor(gx / CANTEIRO);
@@ -149,17 +150,19 @@ export function criarVegetacao(cena: Scene, a: Ambiente, acervo: Acervo, alturas
     const d = alturas.daAgua(gx + 0.5, gz + 0.5);
     if (d < -0.8 || d > 2) return;
     const moita = 0.5 + 0.5 * Math.sin(gx * 1.7 + Math.sin(gz * 1.1) * 2);
-    for (let k = 0; k < 2 + denso * 4; k += 1) {
-      if (daCelula(gx, gz, 70 + k) > moita * 0.93) continue;
+    for (let k = 0; k < 5 + denso * 2; k += 1) {
+      if (daCelula(gx, gz, 70 + k) > moita * 0.76) continue;
       const x = gx + daCelula(gx, gz, 80 + k); const z = gz + daCelula(gx, gz, 90 + k);
       const perto = alturas.daAgua(x, z);
       if (perto < -0.25 || perto > 1.20 || solo.ocupado(x, z) > 0.22) continue;
       const v = daCelula(gx, gz, 100 + k);
       // Pés altos junto à lâmina de água e pontas de palha no barranco.
       const seca = Math.min(1, Math.max(0, perto * 0.71 + daCelula(gx, gz, 124 + k) * 0.38));
-      const porte = (0.82 + 3.65 * v * v) * (1.10 - 0.46 * seca);
+      const porte = (1.10 + 2.52 * v * v) * (1.10 - 0.46 * seca);
+      enchendo!.juncos.push(x, z, porte);
+      enchendo!.contato.push(x, z, 0.15 * porte);
       por(CAPIM, x, alturas.em(x, z) - 0.02, z, daCelula(gx, gz, 148 + k) * 6.283, porte,
-        0.18 + seca * 0.32, 0.26 + v * 0.13 + seca * 0.06, 0.19 + seca * 0.08, 1.15 + seca * 0.72);
+        0.14 + seca * 0.29, 0.19 + v * 0.08 + seca * 0.12, 0.19 + seca * 0.12, 1.15 + seca * 0.72);
     }
   }
 
@@ -184,7 +187,7 @@ export function criarVegetacao(cena: Scene, a: Ambiente, acervo: Acervo, alturas
   function plantar(numero: number, k: Canteiro, denso: number): void {
     enchendo = k;
     for (const l of k.pecas.values()) l.n = 0;
-    k.contato.length = 0; k.denso = denso; k.sujo = false; refeitos += 1;
+    k.juncos.length = 0; k.contato.length = 0; k.denso = denso; k.sujo = false; refeitos += 1;
     for (const p of k.pes.values()) {
       const lavoura = p.modelo.startsWith('milho') || p.modelo.startsWith('cana');
       const s1 = daCelula(p.gx, p.gz, 1); const s2 = daCelula(p.gx, p.gz, 2); const s3 = daCelula(p.gx, p.gz, 3);
@@ -233,6 +236,7 @@ export function criarVegetacao(cena: Scene, a: Ambiente, acervo: Acervo, alturas
   function encher(): void {
     for (let i = 0; i < nomes.length; i += 1) familia.limpar(i);
     contato.limpar();
+    juncos.limpar();
     // de longe o capim vira textura do chao
     const nivelDoCapim = familia.nivelDe(CAPIM);
     const denso = Math.round((nivelDoCapim === 0 ? 3 : nivelDoCapim === 1 ? 2 : 0) * capim);
@@ -241,10 +245,12 @@ export function criarVegetacao(cena: Scene, a: Ambiente, acervo: Acervo, alturas
       const k = canteiroEm(numero);
       if (k.sujo || k.denso !== denso) plantar(numero, k, denso);
       for (const [peca, lista] of k.pecas) familia.juntar(peca, lista.dados, lista.n);
+      for (let i = 0; i < k.juncos.length; i += 3) juncos.por(k.juncos[i]!, k.juncos[i + 1]!, k.juncos[i + 2]!);
       for (let i = 0; i < k.contato.length; i += 3) contato.por(k.contato[i]!, k.contato[i + 1]!, k.contato[i + 2]!);
     }
     familia.enviar();
     contato.enviar();
+    juncos.enviar();
     sujo = false;
   }
 

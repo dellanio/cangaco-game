@@ -3,7 +3,7 @@
 // Mundo: x = coluna do mapa (leste), z = linha (sul), y = altura; uma celula mede 1. Como a camera nao gira, o x de um
 // ponto da tela NAO depende da altura, e achar o chao sob o cursor vira uma busca de uma variavel so (a altura).
 export const INCLINACAO_INICIAL = 52;
-export const INCLINACAO = { min: 45, max: 60 } as const;
+export const INCLINACAO = { min: 42, max: 60 } as const;
 /** Pixels de tela por celula, na horizontal: afastamento maximo, abertura e aproximacao maxima. */
 export const PX_POR_CELULA = { min: 22, inicial: 44, max: 80 } as const;
 /** Quanto a vista pode passar da borda do mapa, em celulas. */

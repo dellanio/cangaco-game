@@ -1,0 +1,55 @@
+{
+  "reference": "referencia.jpg",
+  "scores": {
+    "composition": {
+      "score": 2,
+      "capture": "vila-1920.jpg",
+      "evidence": "O açude e a rua inferior ficam à vista, mas a vila se concentra no centro e a oficina encosta na fachada azul, com menos espaço entre volumes que na referência."
+    },
+    "silhouette": {
+      "score": 2,
+      "capture": "centro-1920.jpg",
+      "evidence": "Os guinchos, o forno e o armazém de telhado duplo se distinguem pelo contorno, mas as oficinas pequenas de palha se confundem entre si."
+    },
+    "materials": {
+      "score": 2,
+      "capture": "centro-1920.jpg",
+      "evidence": "A cerâmica tem canaletas e o forno mostra fiadas de barro, mas o desgaste em faixas se repete em vários telhados e os vãos sob a palha perdem detalhe."
+    },
+    "lighting": {
+      "score": 2,
+      "capture": "vila-1366.jpg",
+      "evidence": "As sombras ao norte ancoram as casas, mas o guincho da mina e o curral projetam blocos retangulares que não descrevem a estrutura vazada como na referência."
+    },
+    "people": {
+      "score": 2,
+      "capture": "passo2-1920.jpg",
+      "evidence": "Há distinção entre cavaleiros e combatentes a pé em fases diferentes do golpe, mas corpos e chapéus nas fileiras são mais uniformes que os moradores da referência."
+    },
+    "ground": {
+      "score": 2,
+      "capture": "centro-1920.jpg",
+      "evidence": "A estrada pontilhada e os sulcos de plantio têm escala convincente, mas a água repete ondas claras em toda a largura, enquanto na referência os reflexos se concentram em poucos trechos."
+    },
+    "depth": {
+      "score": 2,
+      "capture": "longe-1920.jpg",
+      "evidence": "As casas distantes perdem contraste sem sumir, mas as trilhas e os barrancos à direita da tropa ainda parecem pintados no mesmo plano."
+    },
+    "colour": {
+      "score": 2,
+      "capture": "vila-1920.jpg",
+      "evidence": "Os tons de couro, barro e terra aproximam a vila da referência, mas o açude é mais azul e saturado e os reflexos frios mais uniformes."
+    },
+    "motion": {
+      "score": 2,
+      "capture": "passo3-1920.jpg",
+      "evidence": "De passo0 a passo6, os braços recuam em momentos diferentes e os impactos mudam de alvo, enquanto o cavaleiro vermelho logo atrás quase não altera a pose."
+    },
+    "readability": {
+      "score": 2,
+      "capture": "grande-1920.jpg",
+      "evidence": "Os dois bandos se distinguem de imediato, mas os marcadores de armas cobrem combatentes e a frente esquerda mistura bases e lanças."
+    }
+  }
+}
