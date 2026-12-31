@@ -12327,3 +12327,24 @@ Como no KaM, `src/minimap/KM_MinimapGame.pas:113-123`: a célula com unidade gan
 #### K-TELA-HUD-TEMPO — sincronizar a indicação de pausa e velocidade
 1. Em sertao.html, ao mudar a velocidade ou alternar a pausa por clique, atualizar os indicadores no próprio evento conforme o estado real do relógio. Preservar a atualização por quadro para comandos externos, restrições de rede, layout e animação de saída.
 2. No build, em 1366 × 768 e 1920 × 1080, conferir 3×, retomada, 1× e pausa no clique e aos 300 ms. Medir separadamente o estado lógico, a saída de até 150 ms sem clique no conteúdo e a reabertura da mesa pela aba e pelo botão. Não alterar o teste geral nem seus limites.
+
+### Finalização da interface do Sertão — 31/12/2026
+Somente sertao.html. Para cada etapa visual, guardar e inspecionar pares do build em 1366 × 768 e 1920 × 1080 em docs/propostas/evidencias/hud-gibao/. Preservar / e /three.html, simulação, arte existente e provas gerais. Aceite humano e congelamento aguardam o operador.
+
+#### K-TELA-HUD-IDENTIDADE — T05, placa e legenda
+Na vila, nenhuma placa PIANCÓ durante a partida. Manter Apagar roça por extenso e placa visível no menu.
+
+#### K-TELA-HUD-PAPEL — T06, papel e botões
+Refinar borda, cantos e ornamento do papel de fala e opções. Unificar ações secundárias, rever armas e ícones pequenos, distinguir repouso, seleção terracota, foco e bloqueio. Conferir fala, opções e quartel nas duas resoluções.
+
+#### K-TELA-HUD-MAPA — T07, minimapa
+Distinguir estação e cantos sem inventar caminhos. Conferir ruas reais, unidades, ameaças, nevoeiro, visão do lado e cliques nos extremos. Preservar a leitura da câmera.
+
+#### K-TELA-HUD-MENU — T08, menu principal
+Hierarquizar placa, título e ações sobre a capa, refinar folha e botões. Conferir teclado, campanha, carregar, ajuda e som.
+
+#### K-TELA-HUD-ESTABILIDADE — T09, estabilização
+Medir após transições. Corrigir colisões e margens abaixo de 16 px (a moldura da barra toca o topo, texto recuado). Conferir letra ≥ 14 px, contraste ≥ 4,5:1, foco, teclado, cobertura, seis quadros em movimento, velocidade no clique e aos 300 ms, mesa no leve com saída ≤ 150 ms e reabertura. Documentar encaixes e desvios.
+
+#### K-TELA-HUD-JULGAMENTO — T10, avaliação independente
+Comparar com referências do operador em sessão nova isolada, sem histórico, apenas imagens e rubrica. Registrar separadamente tela e interface. Para a interface, média ≥ 2,3 sem zero. Reprovação exige correção e nova captura, até três julgamentos. Sem sessão, entregar pacote pendente. Sem autoavaliação ou aprovação humana presumida.
