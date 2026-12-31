@@ -12348,3 +12348,9 @@ Medir após transições. Corrigir colisões e margens abaixo de 16 px (a moldur
 
 #### K-TELA-HUD-JULGAMENTO — T10, avaliação independente
 Comparar com referências do operador em sessão nova isolada, sem histórico, apenas imagens e rubrica. Registrar separadamente tela e interface. Para a interface, média ≥ 2,3 sem zero. Reprovação exige correção e nova captura, até três julgamentos. Sem sessão, entregar pacote pendente. Sem autoavaliação ou aprovação humana presumida.
+
+#### K-ENTREGA-MAIN-VERDE — a verificação completa passa antes de a `main` receber a reconstrução
+A verificação completa de `2e4e7389` reprovou três testes. Aceite:
+1. A peça `titulo` do kit do gibão era a placa do nome, retirada da partida na T05 por decisão do operador: a folha não a usa mais. O teste passa a afirmar essa ausência; a peça continua no kit, com as regras de cor e luz; a regra da costura segue igual para as outras peças.
+2. `o risco do cavalo…` (4,5 s sozinho) e `o símbolo no chão tem o mesmo tamanho…` (3,3 s) estouram os 5 s com a suíte inteira: ganham `timeout` de 20 s, com as mesmas asserções (o `timeout` existe para travamento, CLAUDE.md §8).
+3. `npm run verify` sai com código 0, suíte normal e transladada.
