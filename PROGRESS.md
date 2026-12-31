@@ -4236,3 +4236,7 @@ Variações de porte e espera, contato, poeira, superfícies e luz. Sem novos lo
 ## RV11–12 · Abertura e leitura
 
 Enquadramento da campanha pela projeção da área local e pela mesa disponível. Testes das margens, fontes locais e de reserva. Ver docs/refinamento-visual.
+
+## RV13–14 · Segunda rodada
+
+Após parecer 19/30, aperfeiçoados luz, contatos, materiais, diferenciação das pessoas, combate, abertura e jornal. Controle de relógio fixo e decisões em docs/refinamento-visual.

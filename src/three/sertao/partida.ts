@@ -355,6 +355,24 @@ export function iniciarPartida(o: OpcoesDaPartida): void {
   document.getElementById('dica')?.append(marcaDaDica);
   selecaoMilitar.aoMudar(() => { caixaDeDica.arrumar(); });
 
+  // Só na entrada em combate numeroso. Respeita a reabertura manual, ordens e ferramentas.
+  let emBatalha = false;
+  let ultimaLeitura = -Infinity;
+  function liberarCampo(s: GameState, v: VistaEmTiles, agora: number): void {
+    if (agora - ultimaLeitura < 400) return;
+    ultimaLeitura = agora;
+    let combatentes = 0;
+    for (const id of s.unidades.ordem) {
+      const u = s.unidades.porId[id];
+      if (u?.lado !== ladoLocal || (u.fsm !== 'lutando' && u.fsm !== 'atirando')) continue;
+      if (u.gx >= v.x0 && u.gx < v.x1 && u.gy >= v.y0 && u.gy < v.y1) combatentes++;
+      if (combatentes >= 12) break;
+    }
+    if (!emBatalha && combatentes >= 12 && ferramenta.modo === 'nenhum' && document.body.dataset.corpo === 'grade') hudGibao.recolherMesa();
+    if (combatentes >= 12) emBatalha = true;
+    else if (combatentes === 0) emBatalha = false;
+  }
+
   function atualizar(s: GameState): void {
     // a vista deste passo vem ANTES de qualquer painel: predio inimigo que saiu dela fecha sem mostrar nada
     palco.atualizar(s);
@@ -434,7 +452,9 @@ export function iniciarPartida(o: OpcoesDaPartida): void {
   function quadro(agoraMs: number): void {
     laco.tique(agoraMs);
     ponteDeGravacao.tentar();
-    som.quadro(agoraMs, sessao.estado, vistaEmTiles());
+    const vistaAtual = vistaEmTiles();
+    som.quadro(agoraMs, sessao.estado, vistaAtual);
+    liberarCampo(sessao.estado, vistaAtual, agoraMs);
     player?.atualizar();
     avisoDoTempo.atualizar(laco.pausado, laco.velocidade);
     hudGibao.tempo();

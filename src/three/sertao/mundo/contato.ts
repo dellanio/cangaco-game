@@ -30,7 +30,7 @@ export interface Contato {
 }
 
 /** Meia-medida do risco do bando debaixo do cavalo: passa das patas em qualquer rumo, e por isso nao precisa sair do lugar. */
-export const RISCO_DO_CAVALO = { x: 0.50, z: 0.46 } as const;
+export const RISCO_DO_CAVALO = { x: 0.44, z: 0.41 } as const;
 
 export function criarContato(cena: Scene, a: Ambiente, fracao: IUniform<number>): Contato {
   const paradas = new Marcas(cena, a, fracao, 4000, 1, 1, false);
@@ -41,7 +41,7 @@ export function criarContato(cena: Scene, a: Ambiente, fracao: IUniform<number>)
   return {
     plantas: {
       limpar() { paradas.limpar(); },
-      por(x, z, raio) { paradas.por(MARCA.mancha, x, z, x, z, raio * 0.35, raio * 0.30, 0, ER, EG, EB, 0.62, raio * 0.75); },
+      por(x, z, raio) { paradas.por(MARCA.mancha, x, z, x, z, raio * 0.35, raio * 0.30, 0, ER, EG, EB, 0.49, raio * 0.52); },
       enviar() { paradas.enviar(); },
     },
     cenario: {
@@ -61,16 +61,16 @@ export function criarContato(cena: Scene, a: Ambiente, fracao: IUniform<number>)
         const k = Math.min(1, p.obra * 3);
         if (p.obra < RISCO_ATE) casas.por(MARCA.cal, (x0 + x1) / 2, (z0 + z1) / 2, (x0 + x1) / 2, (z0 + z1) / 2, (x1 - x0) / 2 - 0.12, (z1 - z0) / 2 - 0.12, 0, CR, CG, CB, 0.9 * (1 - p.obra / RISCO_ATE) ** 0.5);
         // o corpo da casa ocupa o fundo do lote; a faixa da porta fica clara
-        casas.por(MARCA.mancha, (x0 + x1) / 2, (z0 + z1) / 2 - 0.22, (x0 + x1) / 2, (z0 + z1) / 2 - 0.22, (x1 - x0) / 2 - 0.26, (z1 - z0) / 2 - 0.42, 0, ER, EG, EB, (p.obra < 1 ? 0.34 : 0.72) * k, 0.55);
+        casas.por(MARCA.mancha, (x0 + x1) / 2, (z0 + z1) / 2 - 0.22, (x0 + x1) / 2, (z0 + z1) / 2 - 0.22, (x1 - x0) / 2 - 0.26, (z1 - z0) / 2 - 0.42, 0, ER, EG, EB, (p.obra < 1 ? 0.29 : 0.56) * k, 0.32);
       }
       for (let i = 0; i < pilhas.length; i += 2) vivas.por(MARCA.mancha, pilhas[i]!, pilhas[i + 1]!, pilhas[i]!, pilhas[i + 1]!, 0.12, 0.07, 0, ER, EG, EB, 0.55, 0.2);
       for (const c of gente.vivos.values()) {
         const m = c.familia === 'montado';
-        vivas.por(MARCA.mancha, c.x0, c.z0, c.x1, c.z1, m ? 0.16 : 0.115, m ? 0.43 : 0.09, c.g1, ER, EG, EB, 0.74, m ? 0.24 : 0.19);
+        vivas.por(MARCA.mancha, c.x0, c.z0, c.x1, c.z1, m ? 0.16 : 0.115, m ? 0.43 : 0.09, c.g1, ER, EG, EB, 0.65, m ? 0.18 : 0.13);
         if (!MILITARES.has(c.tipo)) continue;
         // ao sul do pe de quem anda, e debaixo do cavalo; sem girar com o corpo, a forma se le sempre do mesmo jeito
         const cor = corDoBando(c.lado);
-        vivas.por(MARCA.lado, c.x0, c.z0 + (m ? 0.04 : 0.17), c.x1, c.z1 + (m ? 0.04 : 0.17), m ? RISCO_DO_CAVALO.x : 0.27, m ? RISCO_DO_CAVALO.z : 0.17, 0, cor.r, cor.g, cor.b, 1, c.lado);
+        vivas.por(MARCA.lado, c.x0, c.z0 + (m ? 0.04 : 0.17), c.x1, c.z1 + (m ? 0.04 : 0.17), m ? RISCO_DO_CAVALO.x : 0.23, m ? RISCO_DO_CAVALO.z : 0.13, 0, cor.r, cor.g, cor.b, 1, c.lado);
       }
       // quem caiu fica sobre terra revolvida, com a sombra dele por cima
       for (const { corpo: c } of gente.mortos) {

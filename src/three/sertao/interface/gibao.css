@@ -640,3 +640,10 @@
 #gibao #jornal :is(h1,h2,h3) { font-family: var(--fonte-display); line-height: 1.18; }
 #gibao #menu-inicial button[aria-disabled="true"] { color: #eed6b4; text-shadow: 0 1px 2px #301b0b; }
 #gibao #menu-inicial button:focus-visible, #gibao .grade-de-aceite button:focus-visible { outline: 2px solid #ffe2a2; outline-offset: 1px; }
+
+/* A folha deixa os comandos de baixo fora da leitura sem mudar a aba escolhida. */
+#gibao:has(#jornal:not([hidden])) #corpo-aba { visibility: hidden; }
+#gibao #jornal .papel { box-shadow: 0 12px 40px #160f0dd9, 0 0 0 120vmax #20150966; font-family: var(--fonte-corpo); }
+#gibao #menu-inicial [data-tela="campanha"] .opcao:has([aria-disabled="true"]) + .opcao:has([aria-disabled="true"]):not(:focus-within,:hover) .motivo {
+  position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden;
+}

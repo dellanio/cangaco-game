@@ -264,7 +264,7 @@ float entra(float peso, float alto) { return smoothstep(0.0, 1.0, clamp(peso * 2
   cor *= 1.0 + rua * 0.12;
   float encharca = max(uMolhado * (0.55 + 0.45 * r2.b), beira);
   cor *= mix(vec3(1.0), vec3(0.66, 0.63, 0.62), encharca * 0.8);
-  aspero = mix(rel.b, 0.36, encharca * 0.6);
+  aspero = mix(clamp(rel.b, 0.65, 1.0), 0.29, encharca * 0.75);
   // a terra batida nao bebe: a agua para na rua, no terreiro e na roca, e espelha o ceu fechado
   float baixo = 1.0 - (r2.r * 0.50 + r5.b * 0.25 + r1.g * 0.13 + r4.g * 0.12) + 0.10 * (uMolhado - 0.72);
   float junta = smoothstep(0.25, 0.60, uMolhado) * clamp(max(rua, max(batido * 0.9 * (1.0 - 0.6 * calcada), roca * 0.5)), 0.0, 1.0) * (1.0 - pedra);

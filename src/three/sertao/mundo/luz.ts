@@ -4,15 +4,15 @@ import type { Scene } from 'three';
 import type { Vista } from '../visao/camera';
 import { retanguloVisto } from '../visao/camera';
 
-/** Altura do sol sobre o horizonte, em graus: a sombra no chao tem 0,58 da altura de quem a faz. */
-export const ALTURA_DO_SOL = 60;
+/** Altura do sol sobre o horizonte, em graus: a sombra no chao tem 0,64 da altura de quem a faz. */
+export const ALTURA_DO_SOL = 57.5;
 /** Quanto da sombra a pancada de chuva apaga: a luz coada vem de todo lado. */
 const SOMBRA_COADA = 0.82;
 const LONGE = 60;
-const SOL = 3.3;
-const CEU = 1.53;
+const SOL = 3.95;
+const CEU = 1.19;
 /** A cor do sol aberto e a da luz coada pela nuvem: a pancada escurece e esfria, e nao so apaga. */
-const SOL_ABERTO = new Color('#fff3df');
+const SOL_ABERTO = new Color('#fff1d7');
 const SOL_COADO = new Color('#cfdbe9');
 const CHAO_ABERTO = new Color('#967956');
 const CHAO_COADO = new Color('#8a857e');
@@ -30,7 +30,7 @@ export function criarLuz(cena: Scene): Luz {
   sol.shadow.mapSize.set(2048, 2048);
   sol.shadow.bias = -0.0006;
   sol.shadow.normalBias = 0.018;
-  sol.shadow.radius = 2.2;
+  sol.shadow.radius = 1.55;
   sol.shadow.camera.up.set(0, 0, -1);
   cena.add(sol, sol.target, ceu);
   const centro = new Vector3();
@@ -62,7 +62,7 @@ export function criarLuz(cena: Scene): Luz {
     },
     clima(chuva) {
       sol.shadow.intensity = 1 - SOMBRA_COADA * chuva;
-      sol.intensity = SOL * (1 - 0.38 * chuva); ceu.intensity = CEU * (1 + 0.14 * chuva);
+      sol.intensity = SOL * (1 - 0.38 * chuva); ceu.intensity = CEU * (1 + 0.36 * chuva);
       sol.color.lerpColors(SOL_ABERTO, SOL_COADO, chuva); ceu.groundColor.lerpColors(CHAO_ABERTO, CHAO_COADO, chuva);
     },
     sombra(ligada, lado) {

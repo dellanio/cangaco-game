@@ -35,12 +35,12 @@ const TRECHOS: Trechos = {
   float fio = funda + (o2.r - 0.5) * 0.045 + sin(uTela * 0.8 + o1.a * 9.0) * 0.010;
   float espuma = smoothstep(0.012, 0.022, fio) * (1.0 - smoothstep(0.030, 0.050, fio)) * smoothstep(0.35, 0.60, o2.g);
   cor = mix(cor, vec3(0.610, 0.672, 0.515), espuma * 0.75);
-  aspero = mix(0.12, 0.22, pega) + espuma * 0.6;
+  aspero = mix(0.10, 0.29, pega) + espuma * 0.6;
   vec3 nm = normalize(vec3(-crespo.x, 1.0, -crespo.y));
   normal = normalize((viewMatrix * vec4(nm, 0.0)).xyz);
   // Parcela de céu difuso à rasante. O brilho direto continua no BRDF do material.
   float rasante = pow(1.0 - clamp(normal.z, 0.0, 1.0), 5.0);
-  cor = mix(cor, vec3(0.53, 0.66, 0.73), (0.035 + 0.965 * rasante) * fundo);
+  cor = mix(cor, vec3(0.53, 0.66, 0.73), (0.082 + 0.918 * rasante) * fundo);
 `,
   naBeira: true,
   depois: 'opaco = smoothstep(0.0, 0.075, funda) * mix(0.72, 0.97, smoothstep(0.05, 0.35, funda));',

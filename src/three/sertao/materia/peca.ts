@@ -146,8 +146,8 @@ varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4
     cor = mix(cor * (1.0 + 0.10 * beira), pedra, caiu) * (1.0 - 0.52 * escorre);
     rel = mix(rel, texture(uRelevo, vec3(q * 0.80, 8.0)).rgb, caiu);
   }
-  aspero = rel.b; metal = cam == 15.0 ? 0.55 : 0.0; oclusao = vTom.a;
-  normal = inclinar(normal, vUvDaCamada, rel, 0.85);
+  aspero = clamp(0.78 + (rel.b - 0.78) * 1.35, 0.32, 1.0); metal = cam == 15.0 ? 0.55 : 0.0; oclusao = vTom.a;
+  normal = inclinar(normal, vUvDaCamada, rel, 1.12);
   // poeira que sobe do terreiro e mancha a barra; fuligem com o dano
   vec3 grao = texture2D(uRuido, vMundo.xz * 0.35 + vMundo.y * 0.27).rgb;
   float barra = (vPlanta > 2.5 ? 0.0 : vPlanta >= 1.0 ? 0.35 : 1.0) * (1.0 - smoothstep(0.0, 0.34, vMundo.y - vTinta.a)) * (0.35 + 0.65 * grao.r);
@@ -165,7 +165,7 @@ varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4
     // A cal e a poeira quebram a repetição das fiadas, sem clarear os escombros.
     float desgaste = smoothstep(0.35, 0.78, grao.g * 0.65 + vCasa * 0.35) * (1.0 - queima);
     cor *= mix(vec3(0.92, 0.86, 0.80), vec3(1.10, 1.17, 1.22), desgaste);
-    aspero = max(aspero, 0.87 + 0.11 * desgaste);
+    aspero = max(aspero, 0.79 + 0.20 * desgaste);
   } else if (vPlanta >= 1.0 && vPlanta <= 2.5) {
     cor *= mix(vec3(1.05, 0.95, 0.81), vec3(0.82, 1.09, 0.96), vCasa * (0.6 + 0.4 * uVerde));
   }

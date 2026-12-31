@@ -24,3 +24,11 @@ O primeiro ensaio de porte aumentou o pior desvio da bala para 0,089 célula, ac
 - A câmera original centrava a vila sem considerar a área de cartas. partida.ts envia apenas posses locais à função aberturaDaFase na abertura da campanha fora da rede. A projeção ortográfica desconta os painéis, respeitando os limites existentes. Ensaios de ausência de posses e margens nas duas telas em abertura-da-fase.test.ts. Em mapas muito extensos prevalece o zoom mínimo.
 - gibao.css mantém a família local no jornal, reforça foco e texto indisponível. O roteiro K-TELA-FONTE-NAO-PRENDE-A-PAGINA verifica os dois tipos realmente desenhados e simula tanto fontes locais presas quanto a folha externa presa. Conservar a consulta assíncrona externa por compatibilidade com o contrato do projeto. A folha externa falha nesta rede.
 Na primeira inspeção de Boqueirão em 1366 o açude ainda tocava a barra. Se a altura útil não comportar a vila no afastamento máximo, recolher a mesa na abertura. O botão continua disponível.
+
+## RV13 e RV14 · Segundo passe
+
+O parecer independente de 19/30 reprovou o primeiro passe. Na rodada seguinte o controle de repetição ficou idêntico com o relógio visual congelado. Em 1920 os mapas de normais alteram 70.676 pixels em 6 níveis ou mais por canal máximo. A rugosidade altera 30.989 e o céu refletido na água altera 5.806. Estes números medem efeito, não gosto visual.
+
+O sol, o alcance da sombra e a variação dos tecidos mudam em mundo/luz, mundo/contato, gente/material, materia/peca, mundo/agua e mundo/terreno. A mesa se recolhe no início de um combate de pelo menos 12 combatentes locais no recorte, com grade visível e ferramenta inativa. O usuário pode reabri-la. O limiar é só de interface. A folha do jornal, os motivos das fases trancadas e a reserva da mesa em Boqueirão ganharam uma segunda revisão. Ensaios em choque, campanha, jornal e fase-04-boqueirao.
+
+Na primeira verificação completa a suíte normal passou 3.652 testes, 53 ignorados. Houve estouro de tempo na suíte transladada concorrendo com capturas por software. Repetir verificação sem alterar limites.
