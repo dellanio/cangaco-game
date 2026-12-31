@@ -60,11 +60,13 @@ describe('K-ARTE-KIT-DO-GIBAO', () => {
       const [emCima = 0, embaixo = 1] = pecas[nome]?.luz ?? [];
       expect(emCima / embaixo, nome).toBeGreaterThan(1.08);
     }
-    for (const nome of ['mesa', 'caixa', 'titulo', 'recursos', 'grande-escuro', 'grande-terracota']) {
+    for (const nome of ['mesa', 'caixa', 'recursos', 'grande-escuro', 'grande-terracota']) {
       const usos = [...css.matchAll(new RegExp(`gibao/${nome}\\.webp'\\) [\\d ]+ fill / [\\dpx]+(?: [\\dpx]+)*( round stretch)?`, 'g'))];
       expect(usos.length, nome).toBeGreaterThan(0);
       expect(usos.every((u) => u[1] === ' round stretch'), nome).toBe(true);
     }
+    // T05: a placa do nome saiu da partida, e a peca dela nao e mais usada pela folha
+    expect(css).not.toContain('gibao/titulo.webp');
   });
   it('nenhuma letra da folha tem menos de 14 px, e a folha so vale na pagina nova', () => {
     const tamanhos = [...css.matchAll(/font(?:-size)?:[^;{}]*?(\d+(?:\.\d+)?)px/g)].map((m) => Number(m[1]));

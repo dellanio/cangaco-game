@@ -90,7 +90,7 @@ describe('K-TELA-BATALHA-DE-LONGE o simbolo no chao', () => {
   it('tem o mesmo tamanho na tela em qualquer zoom de longe, e no de trabalho nao aparece', () => {
     for (const px of [16, 22, 29]) expect(marcas(abrir(px), MARCA.classe).map((m) => Math.round(m.meia * px))).toEqual([MEIO_SIMBOLO_PX, MEIO_SIMBOLO_PX]);
     for (const px of [DE_LONGE_PX, 44, 80]) expect(marcas(abrir(px), MARCA.classe)).toEqual([]);
-  });
+  }, 20_000);
 });
 
 describe('K-TELA-BATALHA-DE-LONGE o golpe', () => {

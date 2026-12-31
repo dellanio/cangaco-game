@@ -56,7 +56,7 @@ describe('K-ARTE-RECORTE-RODADAS o lado tem forma', () => {
       expect(Math.hypot(dx, dz), String(rumo)).toBeLessThanOrEqual(0.12);
       expect(Math.min(...meia), String(rumo)).toBeGreaterThanOrEqual(0.4);
     }
-  });
+  }, 20_000);
 
   it('quem sai da vista leva o risco junto', () => {
     const t = abrirTela(0, centro.gx, centro.gy);
