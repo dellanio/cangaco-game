@@ -12368,3 +12368,11 @@ A última versão com as páginas antigas está na tag `arquivo/jogo-phaser` (`f
 
 #### K-TELA-REFINAMENTO-VISUAL — RV00 a RV14 (31/12/2026)
 Aceite do ciclo autorizado pelo operador na branch 3d/refinamento-visual-pianco. O plano detalhado em docs/refinamento-visual/plano.md define os critérios de cada etapa. Registrar verificações e pendências sem reativar T11 a T28. Preservar regras, mapas, saves e rede. Só considerar aprovado após avaliação independente com média mínima 2,30 sem zero, comparações de realismo aplicáveis e ausência de P0/P1. Sem merge automático.
+
+#### K-TELA-RV15 — revisão visual após RV14
+1. Sombra com núcleo de contato e projeção coerente com o sol, sem ultrapassar o limite de K-ARTE-LUZ-E-TAIPA.
+2. Separar planos da vila pela resposta dos materiais, sem alterar a câmera de comparação.
+3. Manter o patrimônio local de Boqueirão na área útil com a mesa recolhida, respeitando zoom e sigilo.
+4. Integrar margem, milho e árvores secas ao solo sem mudar ocupação ou mapa.
+5. Melhorar leitura dos cantos do minimapa, números do estoque e variação da infantaria sem alterar cor de equipe ou alcance.
+Conferir em 1366×768 e 1920×1080. Manter o aceite artístico independente em aberto.
