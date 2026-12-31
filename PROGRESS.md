@@ -4240,3 +4240,7 @@ Enquadramento da campanha pela projeção da área local e pela mesa disponível
 ## RV13–14 · Segunda rodada
 
 Após parecer 19/30, aperfeiçoados luz, contatos, materiais, diferenciação das pessoas, combate, abertura e jornal. Controle de relógio fixo e decisões em docs/refinamento-visual.
+
+## RV14 · Leitura do campo
+
+Segunda avaliação cega 19/30. Nova rodada de ajustes de minimapa, barra de combate, avisos, brilho de metal, solo e água. Ver docs/refinamento-visual/progresso.md.

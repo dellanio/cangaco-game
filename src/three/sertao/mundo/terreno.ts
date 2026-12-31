@@ -159,8 +159,8 @@ float entra(float peso, float alto) { return smoothstep(0.0, 1.0, clamp(peso * 2
   float barranco = (1.0 - smoothstep(0.05, 0.34, abs(noLeito - 0.06))) * limpo;
   if (barranco > 0.01) {
     float desce = texture2D(uFormas, (w + vec2(0.0, 0.17)) / uMapa).b - texture2D(uFormas, (w - vec2(0.0, 0.17)) / uMapa).b;
-    leira.y += desce * 5.0 * barranco;
-    cor *= 1.0 - barranco * (0.30 - 1.5 * clamp(desce, -0.16, 0.16));
+    leira.y += desce * 7.0 * barranco;
+    cor *= 1.0 - barranco * (0.34 - 1.85 * clamp(desce, -0.16, 0.16));
   }
   float leito = (1.0 - smoothstep(-0.10, 0.08, noLeito)) * limpo;
   if (leito > 0.01) {
@@ -227,13 +227,13 @@ float entra(float peso, float alto) { return smoothstep(0.0, 1.0, clamp(peso * 2
   if (revolto > 0.01) { vec3 a = fotoDa(1.0, w, 0.45) * vec3(1.62, 1.40, 1.14); cor = mix(cor, a, revolto * 0.82); rel = mix(rel, relevoDa(1.0, w, 0.45), revolto); }
   // a enxada vai torta: a beira da roca foge da celula ate um terco dela, e o buraco do meio perde o quadrado
   float cavado = texture2D(uSolo, (w + (r2.zw - 0.5) * 1.5 + (r5.xy - 0.5) * 0.55) / uMapa).g;
-  float roca = smoothstep(0.42, 0.60, cavado + (r4.b - 0.5) * 0.42);
+  float roca = smoothstep(0.27, 0.72, cavado + (r4.b - 0.5) * 0.34);
   if (roca > 0.01) {
-    float faz = w.y * 18.849556 + (r2.g - 0.5) * 1.4;
+    float faz = w.y * 18.849556 + (r2.g - 0.5) * 2.2 + (r1.r - 0.5) * 4.0;
     float crista = 0.5 + 0.5 * sin(faz);
     vec3 a = fotoDa(1.0, w, 0.47) * mix(mix(vec3(1.05, 0.90, 0.75), vec3(1.42, 1.15, 0.92), crista), vec3(1.24, 1.02, 0.83), 0.7 * deLonge());
     cor = mix(cor, a, roca); rel = mix(rel, relevoDa(1.0, w, 0.47), roca);
-    leira.y = -cos(faz) * mix(0.34, 0.10, deLonge()) * roca;
+    leira.y = -cos(faz) * mix(0.29, 0.08, deLonge()) * roca;
   }
   // a beira se desfaz, o leito nao: rua e informacao, e o ramal de uma celula tem de se ver tanto quanto a rua larga
   float solta = 1.0 - 0.85 * smoothstep(0.55, 0.85, s.r);
@@ -258,7 +258,13 @@ float entra(float peso, float alto) { return smoothstep(0.0, 1.0, clamp(peso * 2
   // por onde se passa todo dia fica a marca do pe
   float gasto = max(rua, batido * 0.8 * (1.0 - calcada)) * (1.0 - deLonge());
   if (gasto > 0.05) { float m = pisadas(w, gasto); cor *= 1.0 - 0.30 * m; leira.y -= m * 0.10; }
-  cor *= 0.78 + 0.44 * mix(r1.a, r3.g, 0.65 * afasta);
+  // Dois comprimentos de onda quebram as manchas repetidas sem sombrear ruas.
+  float manchaDePo = smoothstep(0.24, 0.76, r1.a * 0.70 + r3.g * 0.30);
+  float poeira = smoothstep(0.38, 0.74, r2.r * 0.65 + r4.a * 0.35);
+  cor *= mix(vec3(1.0), mix(vec3(0.76, 0.72, 0.67), vec3(1.22, 1.16, 1.06), manchaDePo) * (0.91 + 0.18 * poeira), 1.0 - rua);
+  // Realça somente os declives do relevo da malha, sem mexer na altura física.
+  vec3 faceDoSolo = normalize((vec4(normal, 0.0) * viewMatrix).xyz);
+  cor *= 1.0 + clamp(faceDoSolo.z * 0.70, -0.30, 0.25) * limpo;
   // Variação de argila em escala larga, sem nova amostra e sem tingir a rua.
   cor *= mix(vec3(1.0), mix(vec3(1.06, 0.93, 0.84), vec3(0.92, 1.04, 1.08), r3.g), 1.0 - rua);
   cor *= 1.0 + rua * 0.12;

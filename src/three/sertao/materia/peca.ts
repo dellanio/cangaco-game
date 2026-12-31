@@ -146,7 +146,7 @@ varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4
     cor = mix(cor * (1.0 + 0.10 * beira), pedra, caiu) * (1.0 - 0.52 * escorre);
     rel = mix(rel, texture(uRelevo, vec3(q * 0.80, 8.0)).rgb, caiu);
   }
-  aspero = clamp(0.78 + (rel.b - 0.78) * 1.35, 0.32, 1.0); metal = cam == 15.0 ? 0.55 : 0.0; oclusao = vTom.a;
+  aspero = clamp(0.78 + (rel.b - 0.78) * 1.06, 0.60, 1.0); metal = cam == 15.0 ? 0.42 : 0.0; oclusao = vTom.a;
   normal = inclinar(normal, vUvDaCamada, rel, 1.12);
   // poeira que sobe do terreiro e mancha a barra; fuligem com o dano
   vec3 grao = texture2D(uRuido, vMundo.xz * 0.35 + vMundo.y * 0.27).rgb;
@@ -159,6 +159,8 @@ varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4
   cor = mix(cor, carvao, queima * step(0.01, vDano));
   // em chamas, a beira do queimado e brasa viva, que respira
   float brasa = vDano >= 0.5 && vDano < 0.98 ? smoothstep(0.10, 0.45, queima) * (1.0 - smoothstep(0.45, 0.95, queima)) * (0.55 + 0.45 * sin(uTempo * 5.0 + grao.g * 25.0)) : 0.0;
+  // Chapa de ferro oxidada. Contém o ponto branco do sol no telheiro da oficina.
+  if (cam == 15.0) aspero = max(aspero, 0.72 + 0.14 * grao.r);
   // a agua do telhado que olha para o sul devolve a luz direto para a camera: barro e palha ficam foscos, molhados ou nao
   bool cobertura = cam == 11.0 || cam == 12.0;
   if (cobertura) {

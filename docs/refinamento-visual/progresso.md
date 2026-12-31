@@ -32,3 +32,12 @@ O parecer independente de 19/30 reprovou o primeiro passe. Na rodada seguinte o 
 O sol, o alcance da sombra e a variação dos tecidos mudam em mundo/luz, mundo/contato, gente/material, materia/peca, mundo/agua e mundo/terreno. A mesa se recolhe no início de um combate de pelo menos 12 combatentes locais no recorte, com grade visível e ferramenta inativa. O usuário pode reabri-la. O limiar é só de interface. A folha do jornal, os motivos das fases trancadas e a reserva da mesa em Boqueirão ganharam uma segunda revisão. Ensaios em choque, campanha, jornal e fase-04-boqueirao.
 
 Na primeira verificação completa a suíte normal passou 3.652 testes, 53 ignorados. Houve estouro de tempo na suíte transladada concorrendo com capturas por software. Repetir verificação sem alterar limites.
+
+## RV14 · Terceira série de evidências
+
+A segunda leitura independente permaneceu em 19/30. A nota de pessoas passou de 1 para 2. A de profundidade caiu de 2 para 1. O recorte de Santa Rita e a obstrução de cavalaria no zoom próximo motivaram outro passe.
+
+- interface/gibao.css e partida.ts. A moldura ficava sobre os cantos jogáveis. O canvas passa à frente, mantendo a mesma área de clique. Sem objetivos que disputem a lateral, a barra de recursos ocupa duas colunas no canto durante combate com mesa recolhida. Avisos podem quebrar linha.
+- mundo/terreno.ts e mundo/luz.ts. A variação em duas escalas distingue a terra. Declives e barrancos ganham contraste na direção do sol. Mantidos câmera, geometria e limites da sombra.
+- materia/peca.ts e mundo/agua.ts. O piso de rugosidade do metal corta o excesso de brilho da chapa da oficina. A parcela de céu se concentra nas cristas para não lavar o centro do açude.
+- Provas nas duas resoluções em fase-08-santa-rita, choque, mov0 a mov5 e pares do perfil alto. No zoom próximo parte da formação ultrapassa o quadro. O jogo continua permitindo ver o efetivo em visão geral.

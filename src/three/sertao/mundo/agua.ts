@@ -40,7 +40,7 @@ const TRECHOS: Trechos = {
   normal = normalize((viewMatrix * vec4(nm, 0.0)).xyz);
   // Parcela de céu difuso à rasante. O brilho direto continua no BRDF do material.
   float rasante = pow(1.0 - clamp(normal.z, 0.0, 1.0), 5.0);
-  cor = mix(cor, vec3(0.53, 0.66, 0.73), (0.082 + 0.918 * rasante) * fundo);
+  cor = mix(cor, vec3(0.36, 0.58, 0.74), (0.021 + 0.979 * rasante) * fundo * (0.25 + 1.65 * smoothstep(-0.03, 0.11, crespo.y)));
 `,
   naBeira: true,
   depois: 'opaco = smoothstep(0.0, 0.075, funda) * mix(0.72, 0.97, smoothstep(0.05, 0.35, funda));',

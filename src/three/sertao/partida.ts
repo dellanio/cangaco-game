@@ -371,6 +371,7 @@ export function iniciarPartida(o: OpcoesDaPartida): void {
     if (!emBatalha && combatentes >= 12 && ferramenta.modo === 'nenhum' && document.body.dataset.corpo === 'grade') hudGibao.recolherMesa();
     if (combatentes >= 12) emBatalha = true;
     else if (combatentes === 0) emBatalha = false;
+    document.body.toggleAttribute('data-em-batalha', emBatalha);
   }
 
   function atualizar(s: GameState): void {
