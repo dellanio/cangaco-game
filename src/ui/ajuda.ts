@@ -192,6 +192,12 @@ export function montarAjuda(dados: GameData, marca: Marca = marcaNoNavegador()):
     controles.append(bloco);
   }
 
+  const partida = document.createElement('h3');
+  partida.textContent = 'Partida';
+  const caminho = document.createElement('p');
+  caminho.textContent = 'Feche a ajuda e abra Opções para salvar, carregar ou voltar ao menu.';
+  controles.prepend(partida, caminho);
+
   const rodape = document.createElement('p');
   rodape.className = 'rodape';
   rodape.textContent = tema.rodape;
@@ -208,11 +214,15 @@ export function montarAjuda(dados: GameData, marca: Marca = marcaNoNavegador()):
   logo.after(dica);
 
   let aberta = false;
+  let origem: HTMLElement | null = null;
+  raiz.tabIndex = -1;
 
   function mostrar(valor: boolean): void {
+    if (valor && !aberta) origem = document.activeElement as HTMLElement | null;
     aberta = valor;
     raiz!.hidden = !valor;
-    if (!valor) return;
+    if (!valor) { origem?.focus?.(); origem = null; return; }
+    raiz!.focus?.();
     if (ultimo !== null && !cadeias.hidden) atualizarCadeias(ultimo);
     // O lembrete cumpriu o que tinha a fazer no instante em que a ajuda abriu.
     dica.hidden = true;

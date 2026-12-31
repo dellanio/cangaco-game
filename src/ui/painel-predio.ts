@@ -207,11 +207,23 @@ function desenharAceiteDoArmazem(
   titulo.textContent = rotulos.armazemRecebe;
   const grade = document.createElement('div');
   grade.className = 'grade-de-aceite';
-  for (const m of armazem.mercadorias) {
+  // Ordem estável, inclusive ao zerar uma quantidade ou bloquear o recebimento.
+  const grupos = [
+    ['Obra e ofícios', 'tree_trunk', 'timber', 'stone', 'gold_ore', 'gold', 'coal', 'iron_ore', 'iron', 'skins', 'leather'],
+    ['Sustento', 'corn', 'flour', 'loaves', 'pigs', 'sausages', 'fish', 'wine'],
+    ['Tropa', 'horses', 'hand_axe', 'sword', 'lance', 'pike', 'longbow', 'crossbow', 'leather_armor', 'iron_armor', 'wooden_shield', 'iron_shield'],
+  ];
+  const grupo = (id: string): string => grupos.find((itens) => itens.includes(id))?.[0] ?? 'Outros';
+  const ordem = grupos.flat();
+  const posicao = (id: string): number => ordem.includes(id) ? ordem.indexOf(id) : ordem.length;
+  for (const m of [...armazem.mercadorias].sort((a, b) => posicao(a.mercadoria) - posicao(b.mercadoria))) {
     const botao = document.createElement('button');
     botao.type = 'button';
     botao.className = m.aceita ? 'aceite' : 'aceite bloqueada';
     botao.dataset.aceite = m.mercadoria;
+    botao.dataset.setor = grupo(m.mercadoria);
+    const status = m.aceita ? 'recebimento liberado' : 'recebimento bloqueado';
+    botao.setAttribute('aria-label', [grupo(m.mercadoria), nomeDaMercadoria(m.mercadoria), m.quantidade, status].join(', '));
     botao.dataset.aceita = String(m.aceita);
     botao.dataset.quantidade = String(m.quantidade);
     botao.setAttribute('aria-pressed', String(m.aceita));
@@ -230,6 +242,12 @@ function desenharAceiteDoArmazem(
     });
     grade.append(botao);
   }
+  const resumo = document.createElement('span');
+  resumo.className = 'resumo-estoque';
+  const vazios = armazem.mercadorias.filter((m) => m.quantidade === 0).length;
+  const bloqueios = armazem.mercadorias.filter((m) => !m.aceita).length;
+  resumo.textContent = [String(vazios) + ' sem estoque', String(bloqueios) + ' com bloqueio'].join(' · ');
+  titulo.append(resumo);
   secao.append(titulo, grade);
   gente.append(secao);
 }

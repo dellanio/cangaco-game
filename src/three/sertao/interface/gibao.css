@@ -612,3 +612,25 @@
 }
 #gibao[data-menu] #opcoes-de-som h2 { color: var(--terra-queimada); border-color: #a37c50; }
 #gibao[data-menu] #opcoes-de-som button { min-width: 124px; min-height: 42px; }
+
+/* RV02. O papel inteiro, inclusive o rodapé rolável, fica acima da mesa. */
+#gibao #ajuda:not([hidden]) { border-width: 44px 38px; position: relative; z-index: 32; overscroll-behavior: contain; }
+#gibao:has(#ajuda:not([hidden])) #barra { visibility: hidden; }
+#gibao:has(#falas[data-modo="fala"]:not([hidden])) #abas { opacity: .5; }
+
+/* RV03. Os comandos usam a coluna de identificação, liberando largura para os nomes. */
+#gibao[data-corpo="painel"] #painel-predio:has(.grade-de-aceite):not([hidden]) {
+  display: grid;
+  grid-template-columns: 172px auto;
+  grid-template-rows: auto 1fr;
+  gap: 6px 12px;
+}
+#gibao #painel-predio:has(.grade-de-aceite) .bloco.identidade { width: auto; }
+#gibao #painel-predio:has(.grade-de-aceite) .bloco.gente { grid-area: 1 / 2 / 3 / 3; padding-left: 12px; }
+#gibao #painel-predio:has(.grade-de-aceite) .bloco.acoes { grid-area: 2 / 1; padding: 0; border: 0; justify-content: end; }
+#gibao #painel-predio .grade-de-aceite:has(.com-icone) { grid-template-columns: repeat(5, clamp(132px, 9.9vw, 164px)); }
+#gibao #painel-predio .resumo-estoque { float: right; color: #ffe6b3; font-weight: 700; }
+#gibao #painel-predio .grade-de-aceite button.aceite[data-setor] { border-left: 3px solid #e3ae63; }
+#gibao #painel-predio .grade-de-aceite button.aceite[data-setor="Sustento"] { border-left-color: #abc583; }
+#gibao #painel-predio .grade-de-aceite button.aceite[data-setor="Tropa"] { border-left-color: #91b3c8; }
+#gibao #painel-predio .grade-de-aceite button.aceite.bloqueada { border: 2px dashed #e38457; }

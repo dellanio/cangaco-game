@@ -187,7 +187,9 @@ export function montarPalco(o: OpcoesDoPalco): Palco {
     return { x: e.clientX - r.left, y: e.clientY - r.top };
   }
   function alvo(e: { clientX: number; clientY: number }): { tile: { gx: number; gy: number }; ponto: PontoNoMundo } | null {
-    const p = chaoSob(vista, local(e), chao.em, chao.faixa);
+    const pos = local(e);
+    if (pos.x < 0 || pos.y < 0 || pos.x >= vista.largura || pos.y >= vista.altura) return null;
+    const p = chaoSob(vista, pos, chao.em, chao.faixa);
     if (p.x < 0 || p.z < 0 || p.x >= mapa.largura || p.z >= mapa.altura) return null;
     return { tile: { gx: Math.floor(p.x), gy: Math.floor(p.z) }, ponto: { x: p.x * PX, y: p.z * PX } };
   }
@@ -223,6 +225,8 @@ export function montarPalco(o: OpcoesDoPalco): Palco {
     }
     const a = alvo(e);
     if (a === null) return;
+    // Uma caixa iniciada no mapa termina nele, mesmo quando a mesa cobre o ponto final.
+    if (e.button === 0) canvas.setPointerCapture(e.pointerId);
     if (e.button === 2) o.entrada.aoClicarDireito(a.tile, a.ponto);
     else if (e.button === 0) o.entrada.aoClicar(a.tile, a.ponto, e.shiftKey);
     reverPonteiro();
@@ -252,6 +256,9 @@ export function montarPalco(o: OpcoesDoPalco): Palco {
   const cancelar = atalhoDeId('cancelar');
   window.addEventListener('keydown', (e) => { if (cancelar !== undefined && casa(cancelar, e)) o.entrada.aoSairDoMapa(); }, ouvir);
   canvas.addEventListener('pointerleave', largarPonteiro, ouvir);
+  canvas.addEventListener('lostpointercapture', (e) => {
+    if (e.buttons !== 0) largarPonteiro();
+  }, ouvir);
   canvas.addEventListener('pointercancel', largarPonteiro, ouvir);
   window.addEventListener('blur', largarPonteiro, ouvir);
   document.addEventListener('visibilitychange', () => { if (document.hidden) largarPonteiro(); }, ouvir);

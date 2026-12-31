@@ -4220,3 +4220,7 @@ K-ENTREGA-JOGO-SEM-PHASER: `/` é a reconstrução; 30 módulos foram para `src/
 **Falta.** A arte 2D em `assets/` continua no repositório, para o operador decidir. `tools/conferir-dist-regra.js` ainda lista três módulos de depuração que não existem mais (regra sem efeito). Revisão de qualidade visual, em prompt separado; depois a auditoria (T11 a T28).
 
 **Achados para a revisão visual (não corrigidos).** Dois roteiros do jogo novo já falhavam em `ff0c88b5`: o título não usa a Alfa Slab One (`K-TELA-FONTE-NAO-PRENDE-A-PAGINA`) e a caixa de seleção do percurso escolhe 0 soldados (`K-ARTE-PILOTO-PERCURSOS`). Nos roteiros antigos rodados na página nova, a conferir por serem hipótese de defeito: a caixa de fala cobre o clique na aba Opções; o jornal não abriu a manchete da onda; a caixa do H não tem a seção Partida.
+
+## RV00–03 · Refinamento visual
+
+Base 77ef4e86 e critérios em docs/refinamento-visual. Seleção corrigida em 1366 e 1920, 12 a pé e 13 com cavalo nos quatro sentidos. Revisadas ajuda e grade do armazém. Ver progresso.md da rodada.
