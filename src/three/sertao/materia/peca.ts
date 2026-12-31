@@ -161,7 +161,15 @@ varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4
   float brasa = vDano >= 0.5 && vDano < 0.98 ? smoothstep(0.10, 0.45, queima) * (1.0 - smoothstep(0.45, 0.95, queima)) * (0.55 + 0.45 * sin(uTempo * 5.0 + grao.g * 25.0)) : 0.0;
   // a agua do telhado que olha para o sul devolve a luz direto para a camera: barro e palha ficam foscos, molhados ou nao
   bool cobertura = cam == 11.0 || cam == 12.0;
-  if (cobertura) aspero = max(aspero, 0.90);
+  if (cobertura) {
+    // A cal e a poeira quebram a repetição das fiadas, sem clarear os escombros.
+    float desgaste = smoothstep(0.35, 0.78, grao.g * 0.65 + vCasa * 0.35) * (1.0 - queima);
+    cor *= mix(vec3(0.92, 0.86, 0.80), vec3(1.10, 1.17, 1.22), desgaste);
+    aspero = max(aspero, 0.87 + 0.11 * desgaste);
+  } else if (vPlanta >= 1.0 && vPlanta <= 2.5) {
+    cor *= mix(vec3(1.05, 0.95, 0.81), vec3(0.82, 1.09, 0.96), vCasa * (0.6 + 0.4 * uVerde));
+  }
+  oclusao *= 1.0 - 0.32 * barra;
   aspero = mix(aspero, cobertura ? 0.78 : max(0.46, aspero * 0.62), uMolhado * smoothstep(0.35, 0.9, normalize((vec4(normal, 0.0) * viewMatrix).xyz).y));
   cor *= 1.0 - 0.22 * uMolhado;
 `,

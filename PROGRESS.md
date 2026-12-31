@@ -4228,3 +4228,7 @@ Base 77ef4e86 e critérios em docs/refinamento-visual. Seleção corrigida em 13
 ## RV04–05 · Capa
 
 Três figuras repetidas e vale alaranjado na imagem anterior. A nova patrulha observa o vale sob luz lateral. Mesmo ID e menu. Origem e limites em capa.md. Manifesto conferido com 352 recursos.
+
+## RV06–10 · Cena 3D
+
+Variações de porte e espera, contato, poeira, superfícies e luz. Sem novos lotes, modelos ou regras. Ver docs/refinamento-visual/progresso.md.

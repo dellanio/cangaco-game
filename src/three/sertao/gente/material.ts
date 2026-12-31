@@ -44,6 +44,9 @@ mat3x4 ossoAgora(int osso) {
   if (aOssos.z < 0.999) m = m * aOssos.z + ossoAgora(int(aOssos.y + 0.5)) * (1.0 - aOssos.z);`}
   // de longe a pessoa cresce um pouco, com o pe no mesmo lugar: e ela que decide a partida, nao o capim
   vec3 p = (vec4(q, 1.0) * m) * iPara.w * (1.0 + 0.20 * deLonge()); vec3 n = normalize(vec4(normal, 0.0) * m);
+  // Mesma largura na roupa, arma e carga. A passada no eixo z continua ligada à distância.
+  float porte = mix(0.96, 1.07, fract(iDe.w * 31.7));
+  p.x *= porte; n.x /= porte; n = normalize(n);
   float giroDele = mix(iDe.z, iPara.z, uFracao); float cg = cos(giroDele); float sg = sin(giroDele);
   mat3 giro = mat3(cg, 0.0, -sg, 0.0, 1.0, 0.0, sg, 0.0, cg);
   vec2 pe = mix(iDe.xy, iPara.xy, uFracao);
@@ -57,9 +60,9 @@ mat3x4 ossoAgora(int osso) {
   ${carga ? '' : `
   float quem = iDe.w;
   // e a camisa toma a cor do bando: a fita do chapeu some antes de 22 px
-  if (aMarca.x > 1.5 && aMarca.x < 2.5) vPano = max(vPano, 0.62 * deLonge());
+  if (aMarca.x > 1.5 && aMarca.x < 2.5) vPano = max(vPano, 0.76 * deLonge());
   if (aMarca.x > 0.5 && aMarca.x < 1.5) vTom.rgb *= mix(vec3(0.50, 0.44, 0.40), vec3(1.22, 1.20, 1.18), fract(quem * 7.31));
-  else if (aMarca.x > 1.5) { float t = fract(quem * (aMarca.x < 2.5 ? 13.7 : 23.3)); vTom.rgb *= mix(vec3(0.80, 0.78, 0.76), vec3(1.16, 1.12, 1.02), t); }`}
+  else if (aMarca.x > 1.5) { float t = fract(quem * (aMarca.x < 2.5 ? 13.7 : 23.3)); vTom.rgb *= mix(vec3(0.70, 0.68, 0.63), vec3(1.22, 1.17, 1.10), t); }`}
 `,
     fragmento: /* glsl */`
 varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4 vTinta; varying float vPano;
@@ -78,7 +81,7 @@ ${GLSL_NORMAL_DA_CAMADA}
   cor = mix(vTom.rgb * 2.0, tinta * 1.05, vPano) * mix(1.0, trama, 0.75);
   // de longe o claro clareia e o escuro escurece: a figura destaca do chao tambem em cinza
   cor = mix(cor, 0.16 * pow(max(cor, vec3(0.002)) / 0.16, vec3(1.32)), 0.85 * deLonge());`}
-  aspero = clamp(rel.b, 0.45, 1.0); metal = cam == 15.0 ? 0.5 : 0.0; oclusao = vTom.a;
+  aspero = clamp(rel.b, cam == 15.0 ? 0.30 : 0.55, 1.0); metal = cam == 15.0 ? 0.68 : 0.0; oclusao = vTom.a;
   normal = inclinar(normal, vUvDaCamada, rel, 0.5);
   cor *= 1.0 - 0.16 * uMolhado;
   ${carga ? '' : `// a beira do corpo fecha e o alto do chapeu abre: a fileira da frente se solta da de tras tambem em cinza
@@ -87,6 +90,6 @@ ${GLSL_NORMAL_DA_CAMADA}
   cor *= 1.0 + 0.32 * smoothstep(0.55, 0.95, (vec4(normal, 0.0) * viewMatrix).y);`}
 `,
     // quem apanha acende sem perder o corpo nem a cor do bando
-    depois: 'saida = saida * (1.0 + 0.45 * max(vTinta.a, 0.0) + 0.34 * min(vTinta.a, 0.0)) + vec3(0.045, 0.012, 0.004) * max(vTinta.a, 0.0);',
+    depois: 'saida = saida * (1.0 + 0.58 * max(vTinta.a, 0.0) + 0.34 * min(vTinta.a, 0.0)) + vec3(0.045, 0.012, 0.004) * max(vTinta.a, 0.0);',
   };
 }

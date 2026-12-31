@@ -18,7 +18,7 @@ const TRECHOS: Trechos = {
   vec4 o1 = texture2D(uRuido, w * 0.090 - corre * 0.021); vec4 o2 = texture2D(uRuido, w * vec2(0.23, 0.31) - corre.yx * 0.043);
   vec2 crespo = (o1.rg - 0.5) * 0.30 + (o2.ba - 0.5) * 0.24;
   float fundo = smoothstep(0.04, 0.42, funda + (o1.b - 0.5) * 0.06);
-  cor = mix(vec3(0.182, 0.314, 0.246), vec3(0.036, 0.086, 0.098), fundo);
+  cor = mix(vec3(0.182, 0.314, 0.246), vec3(0.029, 0.095, 0.124), fundo);
   cor = mix(cor, vec3(0.232, 0.176, 0.105), (1.0 - smoothstep(0.0, 0.16, funda)) * 0.55);
   // brilho largo do ceu nas cristas viradas para o norte
   cor += vec3(0.10, 0.14, 0.15) * smoothstep(0.10, 0.24, crespo.y) * (0.35 + 0.65 * fundo);
@@ -35,9 +35,12 @@ const TRECHOS: Trechos = {
   float fio = funda + (o2.r - 0.5) * 0.045 + sin(uTela * 0.8 + o1.a * 9.0) * 0.010;
   float espuma = smoothstep(0.012, 0.022, fio) * (1.0 - smoothstep(0.030, 0.050, fio)) * smoothstep(0.35, 0.60, o2.g);
   cor = mix(cor, vec3(0.610, 0.672, 0.515), espuma * 0.75);
-  aspero = 0.16 + espuma * 0.6;
+  aspero = mix(0.12, 0.22, pega) + espuma * 0.6;
   vec3 nm = normalize(vec3(-crespo.x, 1.0, -crespo.y));
   normal = normalize((viewMatrix * vec4(nm, 0.0)).xyz);
+  // Parcela de céu difuso à rasante. O brilho direto continua no BRDF do material.
+  float rasante = pow(1.0 - clamp(normal.z, 0.0, 1.0), 5.0);
+  cor = mix(cor, vec3(0.53, 0.66, 0.73), (0.035 + 0.965 * rasante) * fundo);
 `,
   naBeira: true,
   depois: 'opaco = smoothstep(0.0, 0.075, funda) * mix(0.72, 0.97, smoothstep(0.05, 0.35, funda));',

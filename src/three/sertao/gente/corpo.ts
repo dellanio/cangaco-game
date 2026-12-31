@@ -66,7 +66,7 @@ export function nascer(id: string, tipo: string, lado: number, familia: 'pe' | '
   const acaso = acasoDe(id);
   const giro = g.giro ?? acaso * Math.PI * 2;
   return {
-    id, tipo, lado, familia, jeito, acaso, tamanho: 0.96 + 0.09 * ((acaso * 17) % 1), r: 1, g: 1, b: 1,
+    id, tipo, lado, familia, jeito, acaso, tamanho: ATIRA.has(jeito) ? 0.96 + 0.09 * ((acaso * 17) % 1) : 0.94 + 0.13 * ((acaso * 17) % 1), r: 1, g: 1, b: 1,
     x0: g.x, z0: g.z, g0: giro, x1: g.x, z1: g.z, g1: giro,
     clipe, nome, fase0: acaso, fase1: acaso, outro: clipe, outraFase0: 0, outraFase1: 0, outroRitmo: 0, peso0: 1, peso1: 1,
     mostra: 0, afundou: 0, clarao: 0, dx0: 0, dz0: 0, dx1: 0, dz1: 0, carga: g.carga, recarga: null, ciclo: 1, vez: 0, desdeOGolpe: 999, desdeAPancada: 999, desdeOSusto: 999, fuga: 1, rx: 0, rz: 0, reacao: 999, ritmo: 0,
@@ -134,7 +134,7 @@ export function andar(c: Corpo, g: Gesto, clipes: Clipes, tickHz: number, apanho
   if (escapou) { c.desdeOSusto = 0; c.fuga = -c.fuga; } else c.desdeOSusto += 1;
   const fora = (ESQUIVA[c.desdeOSusto] ?? 0) * c.fuga;
   if (apanhou) { c.rx = rumo?.dx ?? 0; c.rz = rumo?.dz ?? 0; }
-  const recuo = RECUO[c.desdeAPancada] ?? 0;
+  const recuo = (RECUO[c.desdeAPancada] ?? 0) * (0.88 + 0.12 * c.acaso);
   c.dx0 = c.dx1; c.dz0 = c.dz1; c.dx1 = Math.cos(c.g1) * fora + c.rx * recuo; c.dz1 = -Math.sin(c.g1) * fora + c.rz * recuo;
   const saiu = Math.hypot(c.dx1, c.dz1);
   // quem atira esta de pe firme: o fogo nasce onde a boca da arma esta
@@ -176,7 +176,7 @@ export function andar(c: Corpo, g: Gesto, clipes: Clipes, tickHz: number, apanho
 function parar(c: Corpo, clipes: Clipes, tickHz: number): void {
   const { nome, clipe } = clipeDe(clipes, c.jeito, c.carga !== null && c.jeito === 'civil' ? 'segurar' : 'parado');
   const fase = nome === c.nome ? c.fase0 : c.acaso;
-  trocar(c, nome, clipe, fase, fase + 1 / (clipe.segundos * tickHz));
+  trocar(c, nome, clipe, fase, fase + (0.86 + 0.28 * c.acaso) / (clipe.segundos * tickHz));
 }
 
 /** Os passos que o corpo fica no chao antes de a terra o levar, e os que ela leva. */

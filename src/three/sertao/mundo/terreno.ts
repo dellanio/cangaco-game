@@ -258,7 +258,10 @@ float entra(float peso, float alto) { return smoothstep(0.0, 1.0, clamp(peso * 2
   // por onde se passa todo dia fica a marca do pe
   float gasto = max(rua, batido * 0.8 * (1.0 - calcada)) * (1.0 - deLonge());
   if (gasto > 0.05) { float m = pisadas(w, gasto); cor *= 1.0 - 0.30 * m; leira.y -= m * 0.10; }
-  cor *= 0.82 + 0.36 * mix(r1.a, r3.g, 0.65 * afasta);
+  cor *= 0.78 + 0.44 * mix(r1.a, r3.g, 0.65 * afasta);
+  // Variação de argila em escala larga, sem nova amostra e sem tingir a rua.
+  cor *= mix(vec3(1.0), mix(vec3(1.06, 0.93, 0.84), vec3(0.92, 1.04, 1.08), r3.g), 1.0 - rua);
+  cor *= 1.0 + rua * 0.12;
   float encharca = max(uMolhado * (0.55 + 0.45 * r2.b), beira);
   cor *= mix(vec3(1.0), vec3(0.66, 0.63, 0.62), encharca * 0.8);
   aspero = mix(rel.b, 0.36, encharca * 0.6);

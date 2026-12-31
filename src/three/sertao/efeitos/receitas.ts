@@ -32,9 +32,9 @@ export const RECEITA = {
   clarao: { jeito: JEITO.estrela, vida: 0.14, r0: 0.17, r1: 0.23, forca: 1 },
   pancada: { jeito: JEITO.jato, vida: 0.32, r0: 0.21, r1: 0.31, forca: 0.95 },
   /** O primeiro tempo do acerto: um clarao no ponto do contato, de poucos quadros. */
-  contato: { jeito: JEITO.estrela, vida: 0.08, r0: 0.09, r1: 0.14, forca: 1 },
+  contato: { jeito: JEITO.estrela, vida: 0.08, r0: 0.10, r1: 0.17, forca: 1 },
   /** O terceiro: a poeira que sobe do pe de quem apanhou, depois do clarao, e assenta. */
-  poeiraDoGolpe: { jeito: JEITO.poeira, vida: 0.58, r0: 0.08, r1: 0.27, forca: 0.75 },
+  poeiraDoGolpe: { jeito: JEITO.poeira, vida: 0.46, r0: 0.06, r1: 0.24, forca: 0.62 },
   talho: { jeito: JEITO.talho, vida: 0.26, r0: 0.27, r1: 0.31, forca: 0.95 },
   estocada: { jeito: JEITO.estocada, vida: 0.28, r0: 0.18, r1: 0.26, forca: 0.95 },
   pedrada: { jeito: JEITO.quebra, vida: 0.28, r0: 0.14, r1: 0.19, forca: 0.95 },
