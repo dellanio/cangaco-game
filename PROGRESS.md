@@ -4187,3 +4187,7 @@ Faça um inventário em português do Brasil do Piancó 3D em dellanio/cangaco-g
 
 ### 2026-12-31 — Arquivamento das tarefas T11 a T28
 Movidas as 18 linhas da seção 12 para docs/propostas/2026-12-31-tarefas-arquivadas-t11-t28.md. Comparação literal das linhas gravadas com o trecho original passou. Adiadas, sem execução ou aceite. Sem alteração visual.
+
+### 2026-12-31 — T05, retira placa da partida e mantém Apagar roça
+Aceite c5f3f5ce. #logo segue como âncora da ajuda. Build e fotos.mjs passaram nas duas resoluções após corrigir no roteiro o ç corrompido pelo terminal. Oito fotos inspecionadas, placa só no menu. Chromium local agora recebe opções válidas e a saída aceita HUD_SAIDA. Sem regerar o kit.
+Evidências em docs/propostas/evidencias/hud-gibao/t05/. Aguardando OK do operador.

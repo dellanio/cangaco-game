@@ -64,11 +64,8 @@
 #gibao :is(#logo, #faixa-alertas, #barra-rapida, #relogio-do-sol, .contador-de-paz) { pointer-events: none; }
 #gibao #marca { display: none; }
 
-/* a placa do nome e, embaixo dela, o objetivo da fase */
-#gibao #logo { left: 16px; top: 16px; width: 300px; height: 84px; padding: 0 0 1px 30px; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; background: none; border: 0 solid; border-image: url('/sertao-novo/gibao/titulo.webp') 52 120 52 120 fill / 26px 60px round stretch; }
-#gibao #logo .placeholder { display: none; }
-#gibao #logo .nome { font: 700 28px/1 var(--fonte-display); color: var(--ambar); text-transform: uppercase; letter-spacing: 0.03em; text-shadow: 0 1px 0 #7a4a18, 0 2px 3px #000; }
-#gibao #logo .lema { margin-top: 3px; font: 700 14px/1 var(--fonte-corpo); color: var(--creme); text-transform: uppercase; letter-spacing: 0.08em; }
+/* Ajuda e barra usam o ponto de montagem mesmo sem placa na partida. */
+#gibao #logo { display: none; }
 #gibao #objetivos-da-fase { position: fixed; left: 16px; top: 94px; width: 300px; margin: 0; padding: 22px 24px 24px; z-index: 7; background: none; box-shadow: none; border: 0 solid; border-image: url('/sertao-novo/gibao/folha.webp') 52 60 52 60 fill / 26px 30px; color: var(--tinta); font: 15px/1.25 var(--fonte-corpo); }
 #gibao #objetivos-da-fase li { font: 700 16px/1.2 var(--fonte-display); padding-left: 24px; }
 #gibao #objetivos-da-fase li::before { width: 11px; height: 11px; border-width: 2px; }
@@ -389,7 +386,6 @@
 /* ---- janela baixa ou estreita: 1366 x 768 ------------------------------------ */
 @media (max-width: 1500px), (max-height: 860px) {
   #gibao { --lado: 242px; --abas: 122px; }
-  #gibao #logo { width: 222px; height: 70px; padding: 0 0 1px 24px; border-image-width: 20px 46px; } #gibao #logo .nome { font-size: 21px; } #gibao #logo .lema { font-size: 14px; letter-spacing: -0.01em; text-transform: none; }
   #gibao #objetivos-da-fase { top: 80px; left: 16px; width: 222px; padding: 15px 16px 13px; } #gibao #objetivos-da-fase li { font-size: 14px; padding-left: 20px; }
   #gibao #barra-rapida { height: 66px; padding: 10px 54px 12px; border-image-width: 15px 70px 17px 70px; } #gibao #barra-rapida .item { grid-template-columns: 36px auto; column-gap: 4px; padding: 0 6px; } #gibao #barra-rapida .item img { width: 36px; height: 36px; } #gibao #barra-rapida .valor { font-size: 20px; }
   #gibao #faixa-alertas { width: 240px; } #gibao #alertas .alerta { height: 40px; font-size: 14px; }
