@@ -58,3 +58,11 @@ A quarta avaliação marcou 18/30. A telha passou a se distinguir da palha, mas 
 - mundo/contato.ts e mundo/agua.ts. A mancha do tronco e a da casa avançam para o norte, no rumo da sombra. O leito mais escuro separa as cristas claras. Rever ab9, ab5 e ref.
 - sinais/bandos.ts e materia/marcas.ts. Um disco opaco de 26 px cobria corpos a 22 px por célula. O disco passa a 18 px com fundo translúcido. Conservados arma, borda e centro dos membros visíveis. Conferir longe e grande, incluindo a perda possível de leitura do emblema.
 - visao/abertura.ts e interface/gibao.css. Mais folga junto à mesa e indicação explícita de rolagem. Conferir fase 04 e ajuda. A área descoberta depende da simulação e segue inalterada.
+
+## RV14 · Sexta rodada
+
+A quinta leitura alcançou 22/30 com as sete provas técnicas aceitas. Duas prioridades altas motivaram nova rodada.
+
+- partida.ts. A mesa e as abas cobriam a fileira depois da obra. Ao sair da ferramenta, se a planta de fato existe como obra do lado local, comparar a posição da tropa com o painel e as abas. Recolher se houver ao menos dois militares sob a mesa. A ação não se repete ao reabrir o painel e não cancela a colocação em série.
+- materia/marcas.ts. A espessura da borda e a opacidade máximas competiam com as armas. Reduzir a borda para 0,78 px e a opacidade de longe para 0,73, preservando as formas de cada lado. Risco de perda de contraste em terrenos afins.
+- Evidência no passo 154 com semente 20260920. Em 1366 a mesa recolhe e ambas as fileiras aparecem. Em 1920 há espaço e a mesa permanece aberta. Conferir também grande no passo 44 e choque no 56. As mudanças se limitam às marcas e ao encerramento da colocação. As provas de material com a vila parada e a série de aberturas vêm da quinta rodada. Repetidas as cenas de construção, seleção e combate.

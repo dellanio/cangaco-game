@@ -10,7 +10,7 @@ export const ALTURA_DO_SOL = 57.5;
 const SOMBRA_COADA = 0.82;
 const LONGE = 60;
 const SOL = 4.05;
-const CEU = 1.14;
+const CEU = 1.02;
 /** A cor do sol aberto e a da luz coada pela nuvem: a pancada escurece e esfria, e nao so apaga. */
 const SOL_ABERTO = new Color('#fff1d7');
 const SOL_COADO = new Color('#cfdbe9');
@@ -21,7 +21,7 @@ export interface Luz { enquadrar(v: Vista): void; /** Ceu fechado: o sol abranda
 
 export function criarLuz(cena: Scene): Luz {
   const sol = new DirectionalLight(SOL_ABERTO, SOL);
-  const ceu = new HemisphereLight('#c3d8ea', CHAO_ABERTO, CEU);
+  const ceu = new HemisphereLight('#bad6fa', CHAO_ABERTO, CEU);
   const a = (ALTURA_DO_SOL * Math.PI) / 180;
   const rumo = new Vector3(0, Math.sin(a), Math.cos(a));
   // o norte da sombra na tela da luz
@@ -30,7 +30,7 @@ export function criarLuz(cena: Scene): Luz {
   sol.shadow.mapSize.set(2048, 2048);
   sol.shadow.bias = -0.0006;
   sol.shadow.normalBias = 0.018;
-  sol.shadow.radius = 1.25;
+  sol.shadow.radius = 1.04;
   sol.shadow.camera.up.set(0, 0, -1);
   cena.add(sol, sol.target, ceu);
   const centro = new Vector3();

@@ -218,7 +218,9 @@ export function iniciarPartida(o: OpcoesDaPartida): void {
     selecao.selecionar(id !== null && visao.predio(id) ? id : null);
   }
 
+  let plantaLocal: { gx: number; gy: number; buildingId: string } | null = null;
   const entrada = criarEntradaDoMapa(ferramenta, (comando) => {
+    if (comando.type === 'PlaceBlueprint') plantaLocal = comando;
     enviar(comando);
     // o arrasto do Desfazer tambem apaga as obras do jogador que ele toca
     if (comando.type === 'DemolishRoad') {
@@ -359,6 +361,29 @@ export function iniciarPartida(o: OpcoesDaPartida): void {
   let emBatalha = false;
   let ultimaLeitura = -Infinity;
   function liberarCampo(s: GameState, v: VistaEmTiles, agora: number): void {
+    // Ao guardar a ferramenta, revelar a formação sob a mesa uma única vez.
+    // A planta tem de existir no lado local. Nada muda ao continuar construindo.
+    if (plantaLocal !== null && ferramenta.modo !== 'predio') {
+      const planta = plantaLocal;
+      plantaLocal = null;
+      const mesa = document.getElementById('corpo-aba');
+      if (mesa && ferramenta.modo === 'nenhum' && document.body.dataset.corpo === 'grade' &&
+          !document.body.hasAttribute('data-mesa-recolhida') && s.predios.ordem.some(id => {
+            const p = s.predios.porId[id];
+            return p?.lado === ladoLocal && p.gx === planta.gx && p.gy === planta.gy && p.tipo === planta.buildingId && p.estado === 'obra';
+          })) {
+        const r = mesa.getBoundingClientRect();
+        const topo = mesa.querySelector(".subabas")?.getBoundingClientRect().top ?? r.top;
+        let sobAMesa = 0;
+        for (const id of s.unidades.ordem) {
+          const u = s.unidades.porId[id];
+          if (u?.lado !== ladoLocal || classeDaUnidade(u.tipo, gameData) !== 'militar') continue;
+          const pt = palco.telaDaCelula(u);
+          if (pt.x < r.left || pt.x > r.right || pt.y < topo - 20 || pt.y > r.bottom) continue;
+          if (++sobAMesa >= 2) { hudGibao.recolherMesa(); break; }
+        }
+      }
+    }
     if (agora - ultimaLeitura < 400) return;
     ultimaLeitura = agora;
     let combatentes = 0;

@@ -4252,3 +4252,7 @@ A terceira leitura chegou a 22/30. Outro passe separa a resposta da telha e da p
 ## RV14 · Campo de batalha
 
 Quarta leitura de 18/30. Refeito o encontro da terra com a pedra, a projeção das sombras de contato e o tamanho dos símbolos de grupo. A quinta série compara também as aberturas com a câmera original.
+
+## RV14 · Espaço da formação
+
+Quinta leitura de 22/30, sete provas técnicas aprovadas. A mesa agora percebe as tropas locais debaixo das abas ao encerrar uma obra. Menor opacidade das marcas de lado.

@@ -268,7 +268,11 @@ float entra(float peso, float alto) { return smoothstep(0.0, 1.0, clamp(peso * 2
   cor *= mix(vec3(1.0), mix(vec3(0.76, 0.72, 0.67), vec3(1.22, 1.16, 1.06), manchaDePo) * (0.91 + 0.18 * poeira), 1.0 - rua);
   // Realça somente os declives do relevo da malha, sem mexer na altura física.
   vec3 faceDoSolo = normalize((vec4(normal, 0.0) * viewMatrix).xyz);
-  cor *= 1.0 + clamp(faceDoSolo.z * 1.08, -0.39, 0.30) * limpo;
+  // A encosta ao norte recebe mais céu que luz direta. A cota baixa conserva terra escura.
+  float costa = clamp(faceDoSolo.z * 2.65, -0.50, 0.40) * limpo;
+  float cota = smoothstep(0.10, 1.10, vMundo.y);
+  cor *= mix(vec3(0.72, 0.78, 0.84), vec3(1.19, 1.15, 1.07), cota * limpo + (1.0 - limpo) * 0.57);
+  cor *= vec3(1.0) + costa * vec3(1.0, 0.89, 0.63) * (1.0 - 0.62 * uChuva);
   // Variação de argila em escala larga, sem nova amostra e sem tingir a rua.
   cor *= mix(vec3(1.0), mix(vec3(1.06, 0.93, 0.84), vec3(0.92, 1.04, 1.08), r3.g), 1.0 - rua);
   cor *= 1.0 + rua * 0.12;
@@ -289,7 +293,7 @@ float entra(float peso, float alto) { return smoothstep(0.0, 1.0, clamp(peso * 2
     aspero = mix(aspero, 0.16, poca); leira *= 1.0 - poca; rel = mix(rel, vec3(0.5, 0.5, 0.3), poca);
   }
   vec3 nm = normalize((vec4(normal, 0.0) * viewMatrix).xyz);
-  nm = normalize(nm + vec3(rel.x * 2.0 - 1.0, 0.0, leira.y - (rel.y * 2.0 - 1.0)) * 0.95);
+  nm = normalize(nm + vec3(rel.x * 2.0 - 1.0, 0.0, leira.y - (rel.y * 2.0 - 1.0)) * 1.10);
   normal = normalize((viewMatrix * vec4(nm, 0.0)).xyz);
 `,
   naBeira: true,

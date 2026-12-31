@@ -112,8 +112,8 @@ void main() {
     else d = (abs(q.x) * 0.85 + abs(q.y) - 0.92) * 0.70;
     d *= vMeia.y;
     float w = max(fwidth(vLocal.y), 1e-5);
-    float miolo = 1.0 - smoothstep(-0.5, 0.5, d / w); float borda = 1.0 - smoothstep(-0.5, 0.5, (d - 1.1 * w) / w);
-    cor = mix(vec3(0.86, 0.74, 0.52), vTinta.rgb, miolo * 0.92); a = borda * mix(0.50, 0.95, 1.0 - smoothstep(40.0, 74.0, uPx));
+    float miolo = 1.0 - smoothstep(-0.5, 0.5, d / w); float borda = 1.0 - smoothstep(-0.5, 0.5, (d - 0.78 * w) / w);
+    cor = mix(vec3(0.86, 0.74, 0.52), vTinta.rgb, miolo * 0.92); a = borda * mix(0.44, 0.73, 1.0 - smoothstep(32.0, 68.0, uPx));
   } else if (tipo == 13) {
     // a vida que resta, da esquerda para a direita, numa caixa escura
     float d = caixa(vLocal, vMeia, 0.02); float w = max(fwidth(vLocal.y), 1e-5);
