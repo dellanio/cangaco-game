@@ -12382,3 +12382,6 @@ Preservar o contrato de luz, a simulação e a visibilidade. Dar forma distinta 
 
 #### K-TELA-RV17 — vila e oficinas
 Ao abrir a construção na vista inicial, enquadrar o núcleo local acima da mesa em 1366 × 768 e 1920 × 1080, respeitando a navegação manual e o sigilo. Diferenciar os contornos das oficinas e localizar o desgaste segundo o uso. Comparar com RV16, incluir controles de renderização e revisão independente. Aceite de RV14 sem reduzir a exigência de 23/30, sem zero, sem P0/P1 e com todas as técnicas aplicáveis aprovadas. Sem alterar a simulação.
+
+#### K-TELA-RV18 — beirais, juncos e composição
+Manter a referência da RV17 e as regras da simulação. Dar relevo às fileiras e bordas das telhas, projetar juncos nas margens conforme a posição real e aproveitar a área entre a mesa e o topo sem cortar oficinas ou a rua sul. Verificar navegação manual, cenas em 1366 × 768 e 1920 × 1080 e custo da geometria. Exigir revisão independente com 23/30 ou mais, nenhum zero, nenhum P0/P1 e aprovação das sete técnicas.
