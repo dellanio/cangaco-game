@@ -12365,3 +12365,6 @@ A última versão com as páginas antigas está na tag `arquivo/jogo-phaser` (`f
 6. Roteiro de tela em `tools/shots/` que lê campo do 2D sai, listado no mesmo arquivo. Os que não leem rodam na página nova e ficam os que passam. A rodada completa (`shot:todos`) e as provas longas continuam adiadas com T11 a T28.
 7. `CLAUDE.md`, `AGENTS.md`, `docs/GDD.md` e `docs/HANDOFF.md` descrevem o que o código faz. A mudança do `CLAUDE.md` foi autorizada pelo operador nesta decisão.
 8. `npm run verify`, `npm run build` e `npm run build:sertao` com código 0; a página aberta em 1366×768 e 1920×1080 mostra o menu e uma partida, sem erro no console.
+
+#### K-TELA-REFINAMENTO-VISUAL — RV00 a RV14 (31/12/2026)
+Aceite do ciclo autorizado pelo operador na branch 3d/refinamento-visual-pianco. O plano detalhado em docs/refinamento-visual/plano.md define os critérios de cada etapa. Registrar verificações e pendências sem reativar T11 a T28. Preservar regras, mapas, saves e rede. Só considerar aprovado após avaliação independente com média mínima 2,30 sem zero, comparações de realismo aplicáveis e ausência de P0/P1. Sem merge automático.
