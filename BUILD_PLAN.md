@@ -12379,3 +12379,6 @@ Conferir em 1366×768 e 1920×1080. Manter o aceite artístico independente em a
 
 #### K-TELA-RV16 — leitura do combate, telhas e luz do sertão
 Preservar o contrato de luz, a simulação e a visibilidade. Dar forma distinta a armas e chapéus em zoom distante, destacar canais e fiadas das telhas e melhorar o contato direcional. Verificar em 1366 × 768 e 1920 × 1080, incluindo o combate e uma sequência de seis passos. Aplicar o critério de RV14 com avaliador independente e controles por técnica. Manter a revisão na branch de avaliação.
+
+#### K-TELA-RV17 — vila e oficinas
+Ao abrir a construção na vista inicial, enquadrar o núcleo local acima da mesa em 1366 × 768 e 1920 × 1080, respeitando a navegação manual e o sigilo. Diferenciar os contornos das oficinas e localizar o desgaste segundo o uso. Comparar com RV16, incluir controles de renderização e revisão independente. Aceite de RV14 sem reduzir a exigência de 23/30, sem zero, sem P0/P1 e com todas as técnicas aplicáveis aprovadas. Sem alterar a simulação.
