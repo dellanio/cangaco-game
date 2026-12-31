@@ -4224,3 +4224,7 @@ K-ENTREGA-JOGO-SEM-PHASER: `/` é a reconstrução; 30 módulos foram para `src/
 ## RV00–03 · Refinamento visual
 
 Base 77ef4e86 e critérios em docs/refinamento-visual. Seleção corrigida em 1366 e 1920, 12 a pé e 13 com cavalo nos quatro sentidos. Revisadas ajuda e grade do armazém. Ver progresso.md da rodada.
+
+## RV04–05 · Capa
+
+Três figuras repetidas e vale alaranjado na imagem anterior. A nova patrulha observa o vale sob luz lateral. Mesmo ID e menu. Origem e limites em capa.md. Manifesto conferido com 352 recursos.

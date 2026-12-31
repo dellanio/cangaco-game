@@ -5041,12 +5041,13 @@
    "nome": "capa",
    "arquivo": "ui/menu/capa.jpg",
    "creditos": 0,
-   "origem": "cena propria, feita por script com os modelos do jogo",
-   "ferramenta": "Blender 5.2 + Pillow",
-   "script": "tools/sertao/blender/gerar_capa.py e tools/sertao/capa.py",
-   "licenca": "propria do projeto",
-   "bytes": 417997,
-   "sha256": "8b2614f2934a287d657c13d57c6b607f2f69774f9b859c761252c55e7575c0fd"
+   "origem": "ilustração da patrulha gerada para o projeto",
+   "ferramenta": "Codex (imagem) + ImageMagick",
+   "script": "conversão JPEG, qualidade 90, amostragem 4:2:0",
+   "prompt": "docs/refinamento-visual/capa.md",
+   "licenca": "gerada para o projeto",
+   "bytes": 521210,
+   "sha256": "3bfbe611365206e5fe6d8ea6c9da7d0d9c8fb3064894afe96bb42a3ec61c3ba0"
   },
   {
    "id": "ui/cartao",

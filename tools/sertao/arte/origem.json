@@ -11,6 +11,6 @@
   "retratos/*": {"origem": "foto do modelo proprio da unidade", "ferramenta": "o render do proprio jogo", "script": "tools/sertao/retratos.mjs", "licenca": "propria do projeto"},
   "gibao/*": {"origem": "modelo proprio, feito por script", "ferramenta": "Blender 5.2", "script": "tools/sertao/blender/gerar_hud.py", "licenca": "propria do projeto"},
   "fontes/*": {"origem": "PT Sans e PT Serif, da ParaType, pelo Google Fonts", "ferramenta": "nenhuma", "script": "nenhum", "licenca": "SIL Open Font License 1.1"},
-  "ui/menu/capa.jpg": {"origem": "cena propria, feita por script com os modelos do jogo", "ferramenta": "Blender 5.2 + Pillow", "script": "tools/sertao/blender/gerar_capa.py e tools/sertao/capa.py", "licenca": "propria do projeto"},
+  "ui/menu/capa.jpg": {"origem": "ilustração da patrulha gerada para o projeto", "ferramenta": "Codex (imagem) + ImageMagick", "script": "conversão JPEG, qualidade 90, amostragem 4:2:0", "prompt": "docs/refinamento-visual/capa.md", "licenca": "gerada para o projeto"},
   "ui/*": {"origem": "gravura gerada para o projeto, montada com tabua, papel e quadro feitos por script", "ferramenta": "Codex (imagem) + Pillow", "script": "tools/sertao/hud.py", "prompt": "tools/sertao/arte/hud/pedido-1.md e pedido-2.md", "licenca": "gerada para o projeto"}
 }
