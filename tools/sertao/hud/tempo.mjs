@@ -11,6 +11,7 @@ async function conferir(jogo, largura) {
   for (let i = 0; i < 4; i++) await aba.keyboard.press('Escape');
   await aba.evaluate((estado) => {
     window.__sertao.substituir(estado);
+    window.__sertao.palco.usarPerfil('leve');
     window.lerTempo = () => {
       const { pausado, velocidade } = window.__sertao.laco;
       const ativos = [...document.querySelectorAll('#tempo [aria-pressed="true"]')].map((b) => b.dataset.tempo);
@@ -40,6 +41,7 @@ async function conferir(jogo, largura) {
       await Promise.all(m.getAnimations().map((a) => a.finished));
     });
     await botao.click();
+    assert.equal(await mesa.isVisible(), false, 'conteúdo deve sumir no clique');
     const fase = await aba.evaluate(() => ({
       recolhida: document.body.hasAttribute('data-mesa-recolhida'),
       saindo: document.body.hasAttribute('data-mesa-saindo'),

@@ -4203,3 +4203,8 @@ Evidências em docs/propostas/evidencias/hud-gibao/t07/. Aguardando OK do operad
 ### 2026-12-31 — T08, hierarquiza placa e ações do menu
 Placa mais larga que a coluna principal, ações de apoio em caixa normal, foco contornado, divisores na campanha e acabamento das opções de som. Conferidas doze fotos. menu.mjs e lint passaram após qualificar window.getComputedStyle. Tab e Enter chegaram à primeira fase, voltaram e abriram gavetas, ajuda e som. Escape fechou ambos os diálogos. Sem restaurar save.
 Evidências em docs/propostas/evidencias/hud-gibao/t08/. Aguardando OK do operador.
+
+### 2026-12-31 — T09, estabiliza mesa e margens da interface
+Build, tempo.mjs no leve, medir.mjs, contraste.mjs e fotos.mjs passaram. A mesa oculta conteúdo e foco de imediato, a moldura sai em 130 ms. Reabriu pelos dois caminhos. Pausa, 3×, retomada e 1× conferidos no clique e aos 300 ms. Clique longo, roda e arrasto sem vazamento. Teclado no menu e foco no quartel verificados nas etapas anteriores.
+Após animações, nenhuma letra medida abaixo de 14 px. Contraste mínimo amostrado 5,1:1 em ambas. Só a moldura superior toca a borda, valores a 18,8/21,4 px do topo. Encaixes intencionais do medalhão no aro e das subabas em 9 px da mesa. Cobertura de vila, estatísticas, tropa e fase em 1366 de 31,2/39,6/28,6/32,1%, em 1920 de 27,6/40,8/24,1/28,4%. Em 1366 o diagnóstico bruto lista linhas fora da janela, mas o último item fica visível ao rolar os 584 px em 344 px. Inspecionados os pares e seis quadros a densidade 1 (29018 a 29028). Sem renovar a prova geral.
+Evidências em docs/propostas/evidencias/hud-gibao/t09/. Aguardando OK do operador.
