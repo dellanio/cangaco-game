@@ -16,15 +16,17 @@ export function aberturaDaFase(v: Vista, pontos: readonly Ponto[], vila: boolean
   // A mesa militar inicia recolhida. Reserva adicional ao norte para telhados e relevo.
   // Em povoados estreitos e compridos, manter as duas pontas visíveis com a mesa fechada.
   const alongada = vila && pontos.length >= 4 && sul - norte > (leste - oeste) * 1.25;
-  const topo = alongada ? 124 : vila ? 152 : 104;
+  const topo = vila ? 152 : 104;
   const recolher = alongada || vila && (sul - norte + 2) * seno * 25 > v.altura - topo - 288;
-  const base = alongada ? 74 : vila && !recolher ? 288 : 96;
-  const lateral = 312;
+  // No zoom mínimo dividir a sobra entre o estoque e o botão de reabrir a mesa.
+  const base = alongada ? 68 : vila && !recolher ? 288 : 96;
+  const lateral = alongada ? (v.largura <= 1500 || v.altura <= 860 ? 228 : 316) : 312;
+  const direita = alongada ? 268 : 180;
   const zoom = Math.max(PX_POR_CELULA.min, Math.min(PX_POR_CELULA.inicial,
-    Math.floor((v.largura - lateral - 180) / (leste - oeste + 2)),
+    Math.floor((v.largura - lateral - direita) / (leste - oeste + 2)),
     Math.floor((v.altura - topo - base) / ((sul - norte + 2) * seno))));
   return {
-    gx: (oeste + leste) / 2 - (lateral - 180) / (2 * zoom),
+    gx: (oeste + leste) / 2 - (lateral - direita) / (2 * zoom),
     gy: (norte + sul) / 2 + (base - topo) / (2 * zoom * seno),
     zoom, recolher,
   };

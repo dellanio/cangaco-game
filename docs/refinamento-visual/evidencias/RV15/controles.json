@@ -1,0 +1,117 @@
+[
+  {
+    "arquivo": "rv15/ref.png",
+    "sha256": "aa0e0cbee5fd9bc6cf5a0710b29f49993dabd0f591b0a27739230a7679a15b7d",
+    "cam": [
+      33.5,
+      32,
+      44
+    ],
+    "perfil": "alto",
+    "seed": 20260920,
+    "tick": 29010,
+    "canvas": [
+      1920,
+      1080
+    ],
+    "render": {
+      "frame": 7,
+      "calls": 15,
+      "triangles": 194896,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "arquivo": "rv15/ab2.png",
+    "sha256": "5812904bfb043491c32d59c8f493bbe0b01526e291f52875c39ad585397b3301",
+    "cam": [
+      33.5,
+      32,
+      44
+    ],
+    "perfil": "alto",
+    "seed": 20260920,
+    "tick": 29010,
+    "canvas": [
+      1920,
+      1080
+    ],
+    "render": {
+      "frame": 8,
+      "calls": 15,
+      "triangles": 194896,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "arquivo": "rv15/ab5.png",
+    "sha256": "b0fc5bcf6c14bcabb6b0e8c8c7d392fdc539615c541847563b88e59dd27c73b6",
+    "cam": [
+      33.5,
+      32,
+      44
+    ],
+    "perfil": "alto",
+    "seed": 20260920,
+    "tick": 29010,
+    "canvas": [
+      1920,
+      1080
+    ],
+    "render": {
+      "frame": 9,
+      "calls": 15,
+      "triangles": 194896,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "arquivo": "rv15/ab6.png",
+    "sha256": "f729c6a2004bd380ac617662b158045d86708567b2fb67c9788e7a68eb86df23",
+    "cam": [
+      33.5,
+      32,
+      44
+    ],
+    "perfil": "alto",
+    "seed": 20260920,
+    "tick": 29010,
+    "canvas": [
+      1920,
+      1080
+    ],
+    "render": {
+      "frame": 10,
+      "calls": 15,
+      "triangles": 194896,
+      "points": 0,
+      "lines": 0
+    }
+  },
+  {
+    "arquivo": "rv15/ab0.png",
+    "sha256": "ba15a1b1a23868a50a4dc7b68822b7386163f6ea2f645eda4ac9ee57953e832c",
+    "cam": [
+      33.5,
+      32,
+      44
+    ],
+    "perfil": "alto",
+    "seed": 20260920,
+    "tick": 29010,
+    "canvas": [
+      1920,
+      1080
+    ],
+    "render": {
+      "frame": 11,
+      "calls": 15,
+      "triangles": 194896,
+      "points": 0,
+      "lines": 0
+    }
+  }
+]

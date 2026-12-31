@@ -147,7 +147,7 @@ varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4
     rel = mix(rel, texture(uRelevo, vec3(q * 0.80, 8.0)).rgb, caiu);
   }
   aspero = clamp(0.78 + (rel.b - 0.78) * 1.06, 0.60, 1.0); metal = cam == 15.0 ? 0.42 : 0.0; oclusao = vTom.a;
-  normal = inclinar(normal, vUvDaCamada, rel, cam == 11.0 ? 1.82 : 1.32);
+  normal = inclinar(normal, vUvDaCamada, rel, cam == 11.0 ? 2.15 : cam == 12.0 ? 1.68 : 1.32);
   // poeira que sobe do terreiro e mancha a barra; fuligem com o dano
   vec3 grao = texture2D(uRuido, vMundo.xz * 0.35 + vMundo.y * 0.27).rgb;
   float barra = (vPlanta > 2.5 ? 0.0 : vPlanta >= 1.0 ? 0.35 : 1.0) * (1.0 - smoothstep(0.0, 0.34, vMundo.y - vTinta.a)) * (0.35 + 0.65 * grao.r);
@@ -167,6 +167,9 @@ varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4
     // A cal e a poeira quebram a repetição das fiadas, sem clarear os escombros.
     float desgaste = smoothstep(0.35, 0.78, grao.g * 0.65 + vCasa * 0.35) * (1.0 - queima);
     cor *= mix(vec3(0.92, 0.86, 0.80), vec3(1.10, 1.17, 1.22), desgaste);
+    // A água do telhado voltada ao norte fica mais fria, mesmo longe da câmera.
+    float sul = smoothstep(-0.5, 0.5, (vec4(normal, 0.0) * viewMatrix).z);
+    cor *= mix(vec3(0.72, 0.78, 0.87), vec3(1.14, 1.08, 0.98), sul);
     // A face lisa da telha recebe um brilho largo. Palha e argamassa espalham a luz.
     float face = smoothstep(0.36, 0.76, grao.r * 0.45 + rel.b * 0.55);
     aspero = cam == 11.0 ? mix(0.48, 0.88, clamp(face * 0.56 + desgaste * 0.44, 0.0, 1.0)) : max(aspero, 0.91 + 0.08 * desgaste);
@@ -176,7 +179,7 @@ varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4
   // A luz do céu alcança a copa e a cumeeira antes do pé da parede.
   if (vPlanta <= 2.5) {
     float alturaLocal = smoothstep(0.04, 1.45, vMundo.y - vTinta.a);
-    cor *= mix(vec3(0.80, 0.84, 0.90), vec3(1.09, 1.07, 1.02), alturaLocal);
+    cor *= mix(vec3(0.66, 0.69, 0.76), vec3(1.13, 1.10, 1.03), alturaLocal);
   }
   oclusao *= 1.0 - 0.32 * barra;
   aspero = mix(aspero, cobertura ? 0.78 : max(0.46, aspero * 0.62), uMolhado * smoothstep(0.35, 0.9, normalize((vec4(normal, 0.0) * viewMatrix).xyz).y));

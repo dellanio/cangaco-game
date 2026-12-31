@@ -1,0 +1,15 @@
+{
+  "reference": "referencia.jpg",
+  "scores": {
+    "composition": {"score": 3, "capture": "ref.png", "evidence": "Mesmo com o painel de recursos à esquerda, o açude acima da rua, o armazém de duas cumeeiras e a faixa de lavoura abaixo recompõem a hierarquia e a escala da vila da referência."},
+    "silhouette": {"score": 2, "capture": "longe-1920.jpg", "evidence": "O dorso dos cavalos se destaca entre os combatentes, mas de longe os tipos de infantaria se reduzem ao mesmo chapéu sobre os ombros e as armas quase somem."},
+    "materials": {"score": 2, "capture": "ref.png", "evidence": "A palha fosca, as tábuas estriadas e o barro do forno se diferenciam, mas as telhas da oficina junto ao açude perdem os brilhos individuais e o relevo da cerâmica da referência."},
+    "lighting": {"score": 2, "capture": "ref.png", "evidence": "As sombras das bandeiras caem à direita e os beirais escurecem as fachadas, mas o forno e os trabalhadores projetam sombras curtas e difusas em comparação com o sol oblíquo da referência."},
+    "people": {"score": 2, "capture": "passo5-1920.jpg", "evidence": "Os atiradores recuados disparam enquanto a primeira fila golpeia em fases diferentes, mas os dois cavaleiros à direita se sobrepõem a ponto de fundir as montarias."},
+    "ground": {"score": 2, "capture": "ref.png", "evidence": "Sulcos, torrões e cascalho têm escala coerente com os moradores, mas a faixa escura contínua da margem inferior do açude substitui as transições entre lama, capim e água da referência."},
+    "depth": {"score": 2, "capture": "grande-1920.jpg", "evidence": "As escarpas e a sobreposição das copas delimitam o campo de batalha, mas as casas ao fundo têm pouco volume e as sombras curtas separam menos os planos que na referência."},
+    "colour": {"score": 2, "capture": "ref.png", "evidence": "O barro avermelhado, a palha dourada e a água azul-esverdeada recuperam a paleta da vila, mas os lados iluminados e sombreados da rua têm tons de areia muito próximos."},
+    "motion": {"score": 3, "capture": "passo3-1920.jpg", "evidence": "Nos seis quadros de passo0 a passo5, o cavalo branco isolado à direita alterna a passada e oscila a cauda enquanto a dupla abaixo muda de rumo e os disparos surgem em tempos distintos."},
+    "readability": {"score": 2, "capture": "fase-04-boqueirao-1920.jpg", "evidence": "O objetivo de resistir a seis investidas e a casa a ligar ao armazém são identificáveis de imediato, mas a localização da tarefa depende do marcador de interrogação e do aviso textual."}
+  }
+}

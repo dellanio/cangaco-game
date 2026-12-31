@@ -1,0 +1,15 @@
+{
+  "reference": "referencia.jpg",
+  "scores": {
+    "composition": {"score": 2, "capture": "ref.png", "evidence": "O armazém de duas águas e o riacho organizam a vila como na referência, mas a fileira superior de oficinas fica cortada e o painel inferior esconde parte da última rua."},
+    "silhouette": {"score": 2, "capture": "ref.png", "evidence": "O forno arredondado, o tripé e o armazém duplo se distinguem pelo contorno, mas as oficinas de telhado retangular dependem dos acessórios pequenos para indicar sua função."},
+    "materials": {"score": 2, "capture": "ref.png", "evidence": "A palha, a pedra e a madeira têm texturas próprias, mas nas oficinas do alto as telhas têm menos relevo e brilho nas cristas que na referência."},
+    "lighting": {"score": 1, "capture": "ref.png", "evidence": "As sombras das oficinas formam manchas largas e os moradores têm halos escuros nos pés, sem a projeção diagonal comum às casas e aos corpos na referência."},
+    "people": {"score": 1, "capture": "passo2-1920.jpg", "evidence": "Mesmo com armas e montarias distintas, a segunda fileira vermelha repete cabeça, corpo e postura quase idênticos, ao contrário da variedade de gestos dos moradores na referência."},
+    "ground": {"score": 2, "capture": "ref.png", "evidence": "Os sulcos, seixos e rachaduras dão escala ao chão, mas a margem inferior do riacho tem uma faixa escura contínua onde a referência intercala terra úmida, capim e água rasa."},
+    "depth": {"score": 2, "capture": "longe-1920.jpg", "evidence": "As copas sobrepostas à esquerda e os barrancos mais claros separam os planos, embora as casas no alto mantenham contornos tão marcados quanto as tropas centrais."},
+    "colour": {"score": 2, "capture": "ref.png", "evidence": "O barro ocre, a palha dourada e a cerâmica vermelha correspondem à paleta da referência, mas o capim junto à água é mais saturado e as estradas mais brancas."},
+    "motion": {"score": 2, "capture": "passo3-1920.jpg", "evidence": "De passo0 a passo5, com 100 ms simulados entre quadros, a cavalaria à direita muda de direção enquanto projéteis cruzam a linha e soldados recuam em momentos distintos, embora vários espadachins golpeiem juntos."},
+    "readability": {"score": 2, "capture": "fase-04-boqueirao-1920.jpg", "evidence": "O objetivo no alto à esquerda, o aviso de ligação e o marcador sobre a casa orientam a ação, mas a faixa escura entre a casa e o armazém interrompe a leitura direta do trajeto."}
+  }
+}

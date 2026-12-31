@@ -81,9 +81,9 @@
 #gibao #barra-rapida .item { display: grid; grid-template-columns: 40px auto; column-gap: 8px; align-items: center; padding: 0 13px; border-right: 1px solid #d9a86640; }
 #gibao #barra-rapida .item:last-child { border: 0; }
 #gibao #barra-rapida .item img { grid-row: 1 / 3; width: 40px; height: 40px; image-rendering: auto; object-fit: contain; filter: drop-shadow(1px 0 0 #ecd6a8) drop-shadow(-1px 0 0 #ecd6a8) drop-shadow(0 1px 0 #ecd6a8) drop-shadow(0 -1px 0 #ecd6a8); }
-#gibao #barra-rapida .valor { align-self: end; font: 700 24px/0.95 var(--fonte-display); color: #ffe6b3; text-shadow: 0 1px 2px #000; }
-#gibao #barra-rapida .valor[data-zerado="true"] { color: #ec9a63; }
-#gibao #barra-rapida .item::after { content: attr(title); align-self: start; font: 700 14px/1.1 var(--fonte-corpo); color: var(--bronze); text-transform: none; letter-spacing: 0; }
+#gibao #barra-rapida .valor { align-self: end; font: 700 24px/0.95 var(--fonte-display); color: #fff6db; text-shadow: 0 1px 2px #140900, 0 0 4px #170a02; }
+#gibao #barra-rapida .valor[data-zerado="true"] { color: #ffc090; }
+#gibao #barra-rapida .item::after { content: attr(title); align-self: start; font: 700 14px/1.1 var(--fonte-corpo); color: #ffe2af; text-shadow: 0 1px 2px #160a03; text-transform: none; letter-spacing: 0; }
 
 /* os avisos: uma folha por aviso, no canto */
 #gibao #faixa-alertas { right: 16px; top: 16px; width: 286px; height: auto; padding: 0; overflow: visible; background: none; border: 0; }
@@ -114,7 +114,7 @@
 /* parado, so a pausa fica acesa; a velocidade guardada aparece na cor da letra */
 #gibao #tempo:has([data-tempo="pausa"][aria-pressed="true"]) button[aria-pressed="true"]:not([data-tempo="pausa"]) { border-image-source: url('/sertao-novo/gibao/quadro-escuro.webp'); color: var(--ambar); }
 #gibao #tempo .pausa { width: 13px; height: 16px; background: linear-gradient(90deg, currentColor 4px, transparent 4px 9px, currentColor 9px); }
-#gibao #relogio-do-sol { position: fixed; left: 240px; top: auto; right: auto; bottom: 238px; margin: 0; z-index: 9; }
+#gibao #relogio-do-sol { position: fixed; left: 226px; top: auto; right: auto; bottom: 298px; margin: 0; z-index: 9; }
 #gibao #relogio-do-sol .mostrador { width: 96px; height: 96px; background: url('/sertao-novo/gibao/medalhao.webp') center / contain no-repeat, url('/sertao-novo/ui/clima/relogio-mostrador.png') center / 68px no-repeat; }
 #gibao #relogio-do-sol .ponteiro { inset: 14px; }
 #gibao #relogio-do-sol .legenda { position: fixed; left: 28px; bottom: 382px; padding: 9px 18px 13px; white-space: nowrap; background: none; border: 0 solid; border-radius: 0; border-image: var(--couro); border-image-width: 11px; font: 700 14px/1 var(--fonte-corpo); color: var(--bronze); z-index: -1; }
@@ -393,7 +393,7 @@
   #gibao #faixa-alertas { width: 240px; } #gibao #alertas .alerta { height: 40px; font-size: 14px; }
   #gibao #minimapa { left: 16px; bottom: 16px; width: 212px; height: 212px; padding: 23px; } #gibao #minimapa canvas.mapa { width: 166px; height: 166px; }
   #gibao #tempo { left: 16px; bottom: 234px; padding: 8px 9px; } #gibao #tempo button { width: 38px; height: 36px; min-height: 36px; font-size: 14px; border-image-width: 9px; }
-  #gibao #relogio-do-sol { left: 170px; bottom: 160px; } #gibao #relogio-do-sol .mostrador { width: 72px; height: 72px; background-size: contain, 50px; } #gibao #relogio-do-sol .ponteiro { inset: 11px; } #gibao #relogio-do-sol .legenda { left: 26px; bottom: 282px; font-size: 14px; padding: 7px 14px 11px; }
+  #gibao #relogio-do-sol { left: 199px; bottom: 219px; } #gibao #relogio-do-sol .mostrador { width: 72px; height: 72px; background-size: contain, 50px; } #gibao #relogio-do-sol .ponteiro { inset: 11px; } #gibao #relogio-do-sol .legenda { left: 26px; bottom: 282px; font-size: 14px; padding: 7px 14px 11px; }
   #gibao #barra .dica-ajuda { bottom: 316px; font-size: 14px; right: 16px; }
   #gibao button#jornal-icone { left: 196px; bottom: 240px; }
   #gibao #abas { right: 16px; bottom: 16px; width: 100px; padding: 7px; gap: 3px; } #gibao #abas button { width: 86px; height: 66px; padding: 7px 1px 8px; font-size: 14px; letter-spacing: -0.03em; border-image-width: 11px; } #gibao #abas button::before { width: 28px; height: 28px; }
@@ -574,8 +574,7 @@
 #gibao #minimapa {
   background: url('/sertao-novo/gibao/cantoneira.webp') top right / 16% auto no-repeat;
 }
-#gibao #minimapa:hover ~ #relogio-do-sol .mostrador,
-#gibao:has(#minimapa:hover) #relogio-do-sol .mostrador { opacity: 0; }
+#gibao #relogio-do-sol .mostrador { pointer-events: none; }
 @media (max-width: 1500px), (max-height: 860px) {
   #gibao #relogio-do-sol .legenda { bottom: 290px; left: 16px; }
 }
@@ -656,15 +655,15 @@
 #gibao #alertas .alerta .rotulo { line-height: 1.12; white-space: normal; overflow-wrap: anywhere; }
 #gibao #ajuda { scrollbar-color: #884e24 #efdebc; }
 
-/* Na luta, o estoque ocupa a lateral livre e mantém todos os nomes e quantidades. */
-#gibao[data-em-batalha][data-mesa-recolhida]:not(:has(#objetivos-da-fase:not([hidden]))) #barra-rapida {
+/* Na luta ou com a grade de construção aberta, o estoque ocupa a lateral livre e mantém todos os nomes e quantidades. */
+#gibao:is([data-em-batalha][data-mesa-recolhida], [data-corpo="grade"]:not([data-mesa-recolhida])):not(:has(#objetivos-da-fase:not([hidden]))) #barra-rapida {
   left: 16px; top: 15px; transform: none; display: grid; grid-template-columns: repeat(2, 1fr);
   width: 212px; height: auto; padding: 13px 8px; gap: 6px 0;
   background: #422919; border-image: none; border: 2px solid #946034; border-radius: 8px;
   box-shadow: inset 0 0 0 2px #29170c, 0 3px 10px #1f130c77;
 }
-#gibao[data-em-batalha][data-mesa-recolhida]:not(:has(#objetivos-da-fase:not([hidden]))) #barra-rapida .item { padding: 0 3px; grid-template-columns: 30px auto; column-gap: 4px; }
-#gibao[data-em-batalha][data-mesa-recolhida]:not(:has(#objetivos-da-fase:not([hidden]))) #barra-rapida img { width: 30px; height: 30px; }
-#gibao[data-em-batalha][data-mesa-recolhida]:not(:has(#objetivos-da-fase:not([hidden]))) #barra-rapida .valor { font-size: 17px; }
-#gibao[data-em-batalha][data-mesa-recolhida]:not(:has(#objetivos-da-fase:not([hidden]))) #barra-rapida .item::after { font-size: 12px; }
+#gibao:is([data-em-batalha][data-mesa-recolhida], [data-corpo="grade"]:not([data-mesa-recolhida])):not(:has(#objetivos-da-fase:not([hidden]))) #barra-rapida .item { padding: 0 3px; grid-template-columns: 30px auto; column-gap: 4px; }
+#gibao:is([data-em-batalha][data-mesa-recolhida], [data-corpo="grade"]:not([data-mesa-recolhida])):not(:has(#objetivos-da-fase:not([hidden]))) #barra-rapida img { width: 30px; height: 30px; }
+#gibao:is([data-em-batalha][data-mesa-recolhida], [data-corpo="grade"]:not([data-mesa-recolhida])):not(:has(#objetivos-da-fase:not([hidden]))) #barra-rapida .valor { font-size: 17px; }
+#gibao:is([data-em-batalha][data-mesa-recolhida], [data-corpo="grade"]:not([data-mesa-recolhida])):not(:has(#objetivos-da-fase:not([hidden]))) #barra-rapida .item::after { font-size: 12px; }
 #gibao #ajuda h2::after { content: "Role para ler ↓"; float: right; font: 700 14px/2 var(--fonte-corpo); color: #674225; }

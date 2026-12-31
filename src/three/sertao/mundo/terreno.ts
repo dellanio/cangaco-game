@@ -72,7 +72,7 @@ float entra(float peso, float alto) { return smoothstep(0.0, 1.0, clamp(peso * 2
   barro = smoothstep(0.30, 0.88, barro + ((r2.r - 0.5) * 0.9 + (r5.g - 0.5) * 0.7) * smoothstep(0.02, 0.35, barro) - 0.06);
   // a terra e o fundo de tudo; o capim entra em manchas e segue a estacao
   cor = fotoDa(0.0, w, 0.37); vec3 rel = relevoDa(0.0, w, 0.37);
-  cor *= vec3(0.90, 0.95, 1.06);
+  cor *= vec3(0.97, 0.93, 0.99);
   cor = mix(cor, cor * vec3(1.10, 0.93, 0.80), smoothstep(0.35, 0.75, r3.b));
   // o chao do sertao nao e um pano so: areia lavada nas baixas, barro gretado onde a agua secou
   float lavada = smoothstep(0.52, 0.72, r3.g * 0.7 + r1.r * 0.45 - 0.05);
@@ -128,7 +128,9 @@ float entra(float peso, float alto) { return smoothstep(0.0, 1.0, clamp(peso * 2
   // margem: a terra escurece e vira lodo perto da agua
   vec2 ha = chaoEAgua(w);
   float acima = ha.r - ha.g;
-  float beira = 1.0 - smoothstep(0.01, 0.10 + r2.g * 0.10, acima);
+  float beira = 1.0 - smoothstep(0.01, 0.08 + r2.g * 0.13, acima + (r4.b - 0.5) * 0.09);
+  // A faixa de sedimento entre o lodo e a terra seca segue a altura da água.
+  float sedimento = smoothstep(0.08, 0.18, acima) * (1.0 - smoothstep(0.20, 0.42, acima + (r2.g - 0.5) * 0.16));
   // o barro clareia em faixas conforme seca: a agua recuou aos poucos e deixou a marca de cada parada
   float faixa = 1.0 - smoothstep(0.06, 0.52, acima + (r2.a - 0.5) * 0.16);
   float parada = smoothstep(0.35, 0.65, 0.5 + 0.5 * sin(acima * 58.0 + r2.r * 5.0)) * faixa * (1.0 - beira);
@@ -276,7 +278,8 @@ float entra(float peso, float alto) { return smoothstep(0.0, 1.0, clamp(peso * 2
   // Variação de argila em escala larga, sem nova amostra e sem tingir a rua.
   cor *= mix(vec3(1.0), mix(vec3(1.06, 0.93, 0.84), vec3(0.92, 1.04, 1.08), r3.g), 1.0 - rua);
   cor *= 1.0 + rua * 0.12;
-  float encharca = max(uMolhado * (0.55 + 0.45 * r2.b), beira);
+  cor *= mix(vec3(1.0), vec3(1.24, 1.13, 0.94), sedimento * limpo * (1.0 - rua));
+  float encharca = max(uMolhado * (0.55 + 0.45 * r2.b), beira * (0.38 + 0.62 * r3.g));
   cor *= mix(vec3(1.0), vec3(0.66, 0.63, 0.62), encharca * 0.8);
   aspero = mix(clamp(rel.b, 0.65, 1.0), 0.29, encharca * 0.75);
   // a terra batida nao bebe: a agua para na rua, no terreiro e na roca, e espelha o ceu fechado

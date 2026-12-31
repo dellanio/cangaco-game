@@ -40,13 +40,22 @@ mat3x4 ossoAgora(int osso) {
   acharCopia(); iDe = daCopia(0); iPara = daCopia(1); iClipe = daCopia(2); iMescla = daCopia(3); iPeso = daCopia(4); iTinta = daCopia(5);
   ${carga ? 'vec3 q = position * uPivoDaCarga.w + uPivoDaCarga.xyz; mat3x4 m = ossoAgora(int(uOssoDaCarga + 0.5));' : `
   vec3 q = position;
+  // Osso 2 é a cabeça. A aba do chapéu começa acima da testa no modelo em repouso.
+  if (aOssos.x == 2.0 && aMarca.x == 0.0 && q.y > 0.80) {
+    float aba = smoothstep(0.07, 0.12, length(q.xz));
+    q.xz *= 1.0 + aba * (fract(iDe.w * 43.73) - 0.5) * 0.32;
+    q.y += q.x * (fract(iDe.w * 17.3) - 0.5) * 0.42;
+  }
   mat3x4 m = ossoAgora(int(aOssos.x + 0.5));
   if (aOssos.z < 0.999) m = m * aOssos.z + ossoAgora(int(aOssos.y + 0.5)) * (1.0 - aOssos.z);`}
   // de longe a pessoa cresce um pouco, com o pe no mesmo lugar: e ela que decide a partida, nao o capim
   vec3 p = (vec4(q, 1.0) * m) * iPara.w * (1.0 + 0.20 * deLonge()); vec3 n = normalize(vec4(normal, 0.0) * m);
   // Mesma largura na roupa, arma e carga. A passada no eixo z continua ligada à distância.
-  float porte = mix(0.93, 1.10, fract(iDe.w * 31.7));
-  p.x *= porte; n.x /= porte; n = normalize(n);
+  float porte = mix(0.86, 1.17, fract(iDe.w * 31.7));
+  // O eixo do tronco varia por pessoa. O apoio fica fixo no chão e a carga acompanha.
+  float apoio = (fract(iDe.w * 53.17) - 0.5) * 0.20;
+  p.x = p.x * porte + apoio * p.y;
+  n.x /= porte; n.y -= apoio * n.x; n = normalize(n);
   float giroDele = mix(iDe.z, iPara.z, uFracao); float cg = cos(giroDele); float sg = sin(giroDele);
   mat3 giro = mat3(cg, 0.0, -sg, 0.0, 1.0, 0.0, sg, 0.0, cg);
   vec2 pe = mix(iDe.xy, iPara.xy, uFracao);
@@ -59,15 +68,20 @@ mat3x4 ossoAgora(int osso) {
   vUvDaCamada = uv; vCamada = aDados.x; vTinta = iTinta; vPano = aMarca.y; vTom = aTom;
   ${carga ? '' : `
   float quem = iDe.w;
+  if (aOssos.x == 2.0 && aMarca.x == 0.0 && position.y > 0.80) {
+    float couro = fract(quem * 29.87);
+    vTom.rgb *= couro < 0.32 ? vec3(0.42, 0.35, 0.30) : couro < 0.67 ? vec3(1.0) : vec3(1.72, 1.58, 1.31);
+  }
   // Índigo desbotado, linho cru ou terra. O tingimento de equipe entra depois.
   if (aMarca.x > 1.5 && aMarca.x < 2.5) {
-    float lote = fract(quem * 27.9);
+    // Descorrelaciona fileiras consecutivas sem variar a cada passo.
+    float lote = fract(quem * 17.618034);
     vTom.rgb *= lote < 0.33 ? vec3(0.57, 0.81, 1.18) : lote < 0.66 ? vec3(1.22, 0.77, 0.54) : vec3(1.13, 1.08, 0.93);
   }
   // e a camisa toma a cor do bando: a fita do chapeu some antes de 22 px
   if (aMarca.x > 1.5 && aMarca.x < 2.5) vPano = max(vPano, 0.76 * deLonge());
   if (aMarca.x > 0.5 && aMarca.x < 1.5) vTom.rgb *= mix(vec3(0.50, 0.44, 0.40), vec3(1.22, 1.20, 1.18), fract(quem * 7.31));
-  else if (aMarca.x > 1.5) { float t = fract(quem * (aMarca.x < 2.5 ? 13.7 : 23.3)); vTom.rgb *= mix(vec3(0.54, 0.50, 0.41), vec3(1.39, 1.31, 1.20), t); }`}
+  else if (aMarca.x > 1.5) { float t = fract(quem * (aMarca.x < 2.5 ? 13.7 : 23.3)); vTom.rgb *= mix(vec3(0.42, 0.37, 0.30), vec3(1.53, 1.43, 1.26), t); }`}
 `,
     fragmento: /* glsl */`
 varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4 vTinta; varying float vPano;

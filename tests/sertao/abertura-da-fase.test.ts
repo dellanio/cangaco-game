@@ -25,3 +25,18 @@ it('recolhe a mesa somente quando a extensão da vila exige', () => {
   expect(aberturaDaFase(vista, pontos, true)?.recolher).toBe(true);
   expect(aberturaDaFase({ ...vista, altura: 1080 }, pontos, true)?.recolher).toBe(false);
 });
+
+for (const v of [vista, { ...vista, largura: 1920, altura: 1080 }]) {
+  it('enquadra a vila comprida entre o estoque e o botão da mesa em ' + String(v.largura), () => {
+    const pontos = [{ gx: 52, gy: 64 }, { gx: 54, gy: 65 }, { gx: 64, gy: 91 }, { gx: 72, gy: 93 }];
+    const a = aberturaDaFase(v, pontos, true)!;
+    expect(a.recolher).toBe(true);
+    expect(a.zoom).toBeGreaterThanOrEqual(22);
+    const camera = { ...v, x: a.gx + 0.5, z: a.gy + 0.5, pxPorCelula: a.zoom };
+    const norte = projetar(camera, 52.5, 2, 64.5);
+    const sul = projetar(camera, 72.5, 0, 93.5);
+    expect(norte.y).toBeGreaterThan(110);
+    expect(sul.y).toBeLessThan(v.altura - 68);
+    expect(Math.abs((norte.x + sul.x - v.largura) / 2)).toBeLessThan(30);
+  });
+}

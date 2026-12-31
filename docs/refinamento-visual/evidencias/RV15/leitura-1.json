@@ -1,0 +1,15 @@
+{
+  "reference": "referencia.jpg",
+  "scores": {
+    "composition": {"score":2,"capture":"ref.png","evidence":"O açude, a rua e a lavoura organizam a vila como na referência, mas a barra superior corta uma fileira de fachadas e o painel de construção encobre parte das casas do sul."},
+    "silhouette": {"score":3,"capture":"ref.png","evidence":"O forno bojudo com chaminé, o galpão de duas cumeeiras e os tripés junto às cabanas mantêm os contornos distintos da referência mesmo sem depender da cor."},
+    "materials": {"score":2,"capture":"ref.png","evidence":"As fiadas de palha, as tábuas e a cerâmica são distintas, mas as telhas do galpão central perdem o brilho alternado que dá relevo às peças na referência."},
+    "lighting": {"score":1,"capture":"ref.png","evidence":"Há sombra sob os beirais, porém os pedestres têm manchas escuras quase centradas nos pés e o galpão perde a sombra oblíqua que se projeta à direita na referência."},
+    "people": {"score":1,"capture":"choque-1920.jpg","evidence":"Na frente de combate os soldados de cada fileira repetem corpo, chapéu e postura, com menos variação individual que os moradores da referência."},
+    "ground": {"score":2,"capture":"ref.png","evidence":"A estrada clara, os sulcos e a terra rachada se distinguem na escala da vila, mas a margem do açude tem um contorno escuro contínuo e carece das touceiras da referência."},
+    "depth": {"score":2,"capture":"longe-1920.jpg","evidence":"A sobreposição das copas e a borda sombreada dos barrancos separam alturas na vista ortográfica, mas as casas junto à água parecem mais planas que na referência."},
+    "colour": {"score":2,"capture":"ref.png","evidence":"A palha dourada e o azul esverdeado do açude preservam a paleta da vila, mas na seca a terra entre as casas é mais bege e menos avermelhada que na referência."},
+    "motion": {"score":2,"capture":"passo3-1920.jpg","evidence":"De passo0 a passo5 as lanças avançam, os disparos cruzam a frente e os impactos se alternam entre alvos, embora vários espadachins vermelhos girem o tronco juntos."},
+    "readability": {"score":2,"capture":"fase-04-boqueirao-1920.jpg","evidence":"O objetivo das seis investidas e a ligação pendente com o armazém aparecem nos cantos, mas a interrogação e o texto orientam mais que o próprio caminho entre as áreas reveladas."}
+  }
+}

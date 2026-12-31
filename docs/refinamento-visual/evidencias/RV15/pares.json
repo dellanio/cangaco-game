@@ -1,0 +1,464 @@
+[
+  {
+    "cena": "vila",
+    "A": {
+      "arquivo": "depois/vila-1366.jpg",
+      "sha256": "a67a3c2d927757c190052a2d574989eca6ed89af65399cbfdca5031a103cb5f6",
+      "cam": [
+        33.5,
+        32,
+        44
+      ],
+      "perfil": "leve",
+      "seed": 20260920,
+      "tick": 29010,
+      "canvas": [
+        1366,
+        768
+      ],
+      "render": {
+        "frame": 6,
+        "calls": 15,
+        "triangles": 142552,
+        "points": 0,
+        "lines": 0
+      }
+    },
+    "B": {
+      "arquivo": "rv15/vila-1366.jpg",
+      "sha256": "fd4e65b27495e9d1fe53de2371b32f6cc25bde6251942bbdcac915718ea5c9b3",
+      "cam": [
+        33.5,
+        32,
+        44
+      ],
+      "perfil": "leve",
+      "seed": 20260920,
+      "tick": 29010,
+      "canvas": [
+        1366,
+        768
+      ],
+      "render": {
+        "frame": 5,
+        "calls": 15,
+        "triangles": 142744,
+        "points": 0,
+        "lines": 0
+      },
+      "hud": {
+        "m": {
+          "x": 39,
+          "y": 563,
+          "width": 166,
+          "height": 166,
+          "top": 563,
+          "right": 205,
+          "bottom": 729,
+          "left": 39
+        },
+        "r": {
+          "x": 199,
+          "y": 477,
+          "width": 72,
+          "height": 72,
+          "top": 477,
+          "right": 271,
+          "bottom": 549,
+          "left": 199
+        },
+        "cantos": [
+          true,
+          true,
+          true,
+          true
+        ]
+      }
+    }
+  },
+  {
+    "cena": "vila",
+    "A": {
+      "arquivo": "depois/vila-1920.jpg",
+      "sha256": "7bb0dfce71505dbfe788e34910bd0177b2e63e57bfda111cda5a04f0414d477a",
+      "cam": [
+        33.5,
+        32,
+        44
+      ],
+      "perfil": "leve",
+      "seed": 20260920,
+      "tick": 29010,
+      "canvas": [
+        1920,
+        1080
+      ],
+      "render": {
+        "frame": 6,
+        "calls": 15,
+        "triangles": 183976,
+        "points": 0,
+        "lines": 0
+      }
+    },
+    "B": {
+      "arquivo": "rv15/vila-1920.jpg",
+      "sha256": "6107690704af157567652bb6f3832ddb9ff8946f843efad90b4c04d95dfa765b",
+      "cam": [
+        33.5,
+        32,
+        44
+      ],
+      "perfil": "leve",
+      "seed": 20260920,
+      "tick": 29010,
+      "canvas": [
+        1920,
+        1080
+      ],
+      "render": {
+        "frame": 5,
+        "calls": 15,
+        "triangles": 184168,
+        "points": 0,
+        "lines": 0
+      },
+      "hud": {
+        "m": {
+          "x": 49,
+          "y": 797,
+          "width": 234,
+          "height": 234,
+          "top": 797,
+          "right": 283,
+          "bottom": 1031,
+          "left": 49
+        },
+        "r": {
+          "x": 226,
+          "y": 686,
+          "width": 96,
+          "height": 96,
+          "top": 686,
+          "right": 322,
+          "bottom": 782,
+          "left": 226
+        },
+        "cantos": [
+          true,
+          true,
+          true,
+          true
+        ]
+      }
+    }
+  },
+  {
+    "cena": "choque",
+    "A": {
+      "arquivo": "depois/choque-1366.jpg",
+      "sha256": "f90c2da76bc469acb7118faf100360f09d10246dbd47388e449fad609a975e83",
+      "cam": [
+        42.3,
+        50.36,
+        32
+      ],
+      "perfil": "leve",
+      "seed": 1,
+      "tick": 56,
+      "canvas": [
+        1366,
+        768
+      ],
+      "render": {
+        "frame": 5,
+        "calls": 12,
+        "triangles": 180460,
+        "points": 0,
+        "lines": 0
+      }
+    },
+    "B": {
+      "arquivo": "rv15/choque-1366.jpg",
+      "sha256": "383284509fda134a1c63b6cb1573fdc2ecea3efb42d7a3c1fe6f318bd0c7299a",
+      "cam": [
+        42.3,
+        50.36,
+        32
+      ],
+      "perfil": "leve",
+      "seed": 1,
+      "tick": 56,
+      "canvas": [
+        1366,
+        768
+      ],
+      "render": {
+        "frame": 5,
+        "calls": 12,
+        "triangles": 180460,
+        "points": 0,
+        "lines": 0
+      },
+      "hud": {
+        "m": {
+          "x": 39,
+          "y": 563,
+          "width": 166,
+          "height": 166,
+          "top": 563,
+          "right": 205,
+          "bottom": 729,
+          "left": 39
+        },
+        "r": {
+          "x": 199,
+          "y": 477,
+          "width": 72,
+          "height": 72,
+          "top": 477,
+          "right": 271,
+          "bottom": 549,
+          "left": 199
+        },
+        "cantos": [
+          true,
+          true,
+          true,
+          true
+        ]
+      }
+    }
+  },
+  {
+    "cena": "choque",
+    "A": {
+      "arquivo": "depois/choque-1920.jpg",
+      "sha256": "085e4ee6a3d09ad205f81060eb9489a7cb27ac2b27f9f2a97a2d5b54a46843e0",
+      "cam": [
+        42.3,
+        50.36,
+        32
+      ],
+      "perfil": "leve",
+      "seed": 1,
+      "tick": 56,
+      "canvas": [
+        1920,
+        1080
+      ],
+      "render": {
+        "frame": 5,
+        "calls": 13,
+        "triangles": 216148,
+        "points": 0,
+        "lines": 0
+      }
+    },
+    "B": {
+      "arquivo": "rv15/choque-1920.jpg",
+      "sha256": "ee5938bc28c946ea4237ae43c37cfbdcb147599c2228363a13ccff35c2038a17",
+      "cam": [
+        42.3,
+        50.36,
+        32
+      ],
+      "perfil": "leve",
+      "seed": 1,
+      "tick": 56,
+      "canvas": [
+        1920,
+        1080
+      ],
+      "render": {
+        "frame": 5,
+        "calls": 13,
+        "triangles": 216412,
+        "points": 0,
+        "lines": 0
+      },
+      "hud": {
+        "m": {
+          "x": 49,
+          "y": 797,
+          "width": 234,
+          "height": 234,
+          "top": 797,
+          "right": 283,
+          "bottom": 1031,
+          "left": 49
+        },
+        "r": {
+          "x": 226,
+          "y": 686,
+          "width": 96,
+          "height": 96,
+          "top": 686,
+          "right": 322,
+          "bottom": 782,
+          "left": 226
+        },
+        "cantos": [
+          true,
+          true,
+          true,
+          true
+        ]
+      }
+    }
+  },
+  {
+    "cena": "fase-04-boqueirao",
+    "A": {
+      "arquivo": "depois/fase-04-boqueirao-1366.jpg",
+      "sha256": "d82dbeb0f06bb5c82e63ff6392a40f657e7d68973063470f739a6176355356d0",
+      "cam": [
+        60,
+        78.05793384650843,
+        22
+      ],
+      "perfil": "leve",
+      "seed": 101004,
+      "tick": 0,
+      "canvas": [
+        1366,
+        768
+      ],
+      "render": {
+        "frame": 4,
+        "calls": 11,
+        "triangles": 93813,
+        "points": 0,
+        "lines": 0
+      }
+    },
+    "B": {
+      "arquivo": "rv15/fase-04-boqueirao-1366.jpg",
+      "sha256": "b5ccdc742e5608231669811bcc1d9ccdf543ce2a138531dd440c98b40015e847",
+      "cam": [
+        63.90909090909091,
+        77.07732886213417,
+        22
+      ],
+      "perfil": "leve",
+      "seed": 101004,
+      "tick": 0,
+      "canvas": [
+        1366,
+        768
+      ],
+      "render": {
+        "frame": 4,
+        "calls": 11,
+        "triangles": 102009,
+        "points": 0,
+        "lines": 0
+      },
+      "hud": {
+        "m": {
+          "x": 39,
+          "y": 563,
+          "width": 166,
+          "height": 166,
+          "top": 563,
+          "right": 205,
+          "bottom": 729,
+          "left": 39
+        },
+        "r": {
+          "x": 199,
+          "y": 477,
+          "width": 72,
+          "height": 72,
+          "top": 477,
+          "right": 271,
+          "bottom": 549,
+          "left": 199
+        },
+        "cantos": [
+          true,
+          true,
+          true,
+          true
+        ]
+      }
+    }
+  },
+  {
+    "cena": "fase-04-boqueirao",
+    "A": {
+      "arquivo": "depois/fase-04-boqueirao-1920.jpg",
+      "sha256": "cb5ff94aaa0955fdfe90890128c94865d30d0aa24fd775742e845f6dd6bf0a71",
+      "cam": [
+        61.05882352941177,
+        78.56689837127016,
+        34
+      ],
+      "perfil": "leve",
+      "seed": 101004,
+      "tick": 0,
+      "canvas": [
+        1920,
+        1080
+      ],
+      "render": {
+        "frame": 4,
+        "calls": 11,
+        "triangles": 104241,
+        "points": 0,
+        "lines": 0
+      }
+    },
+    "B": {
+      "arquivo": "rv15/fase-04-boqueirao-1920.jpg",
+      "sha256": "d4f26120302385a0e6c66056f88c9a942232df35d8084bd60e35ae3eb58c8237",
+      "cam": [
+        62.294117647058826,
+        77.93238926373387,
+        34
+      ],
+      "perfil": "leve",
+      "seed": 101004,
+      "tick": 0,
+      "canvas": [
+        1920,
+        1080
+      ],
+      "render": {
+        "frame": 4,
+        "calls": 11,
+        "triangles": 104289,
+        "points": 0,
+        "lines": 0
+      },
+      "hud": {
+        "m": {
+          "x": 49,
+          "y": 797,
+          "width": 234,
+          "height": 234,
+          "top": 797,
+          "right": 283,
+          "bottom": 1031,
+          "left": 49
+        },
+        "r": {
+          "x": 226,
+          "y": 686,
+          "width": 96,
+          "height": 96,
+          "top": 686,
+          "right": 322,
+          "bottom": 782,
+          "left": 226
+        },
+        "cantos": [
+          true,
+          true,
+          true,
+          true
+        ]
+      }
+    }
+  }
+]

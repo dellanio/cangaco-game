@@ -36,7 +36,7 @@ const SECA: Readonly<Record<string, number>> = { juazeiro: 0.22, umbuzeiro: 0.9,
 /** Lado do pedaco de mapa que nasce e se refaz de uma vez: um quarto de setor, porque aqui ha muita planta por celula. */
 export const CANTEIRO = 8;
 /** Raio da mancha de contato de cada planta, em celulas. */
-const CONTATO: Readonly<Record<string, number>> = { juazeiro: 0.72, umbuzeiro: 0.85, lajedo: 0.62, mandacaru: 0.4, facheiro: 0.4, 'arvore-seca': 0.4, toco: 0.26, muda: 0.2, 'xique-xique': 0.34, macambira: 0.3 };
+const CONTATO: Readonly<Record<string, number>> = { juazeiro: 0.72, umbuzeiro: 0.85, lajedo: 0.62, mandacaru: 0.4, facheiro: 0.4, 'arvore-seca': 0.58, toco: 0.26, muda: 0.2, 'xique-xique': 0.34, macambira: 0.3 };
 
 interface Pe { modelo: string; gx: number; gz: number; escala: number }
 
@@ -149,13 +149,13 @@ export function criarVegetacao(cena: Scene, a: Ambiente, acervo: Acervo, alturas
     const d = alturas.daAgua(gx + 0.5, gz + 0.5);
     if (d < -0.8 || d > 2) return;
     const moita = 0.5 + 0.5 * Math.sin(gx * 1.7 + Math.sin(gz * 1.1) * 2);
-    for (let k = 0; k < denso * 2; k += 1) {
+    for (let k = 0; k < 1 + denso * 3; k += 1) {
       if (daCelula(gx, gz, 70 + k) > moita * 0.8) continue;
       const x = gx + daCelula(gx, gz, 80 + k); const z = gz + daCelula(gx, gz, 90 + k);
       const perto = alturas.daAgua(x, z);
-      if (perto < 0.28 || perto > 1.25 || solo.ocupado(x, z) > 0.22) continue;
+      if (perto < -0.12 || perto > 1.10 || solo.ocupado(x, z) > 0.22) continue;
       const v = daCelula(gx, gz, 100 + k);
-      por(CAPIM, x, alturas.em(x, z) - 0.02, z, v * 6.283, 1.0 + v * 0.9, 0.24 + v * 0.10, 0.40 + v * 0.10, 0.20, 1.12);
+      por(CAPIM, x, alturas.em(x, z) - 0.02, z, v * 6.283, 1.25 + v * 1.15, 0.32 + v * 0.12, 0.35 + v * 0.09, 0.24, 1.12);
     }
   }
 
@@ -186,8 +186,11 @@ export function criarVegetacao(cena: Scene, a: Ambiente, acervo: Acervo, alturas
       const s1 = daCelula(p.gx, p.gz, 1); const s2 = daCelula(p.gx, p.gz, 2); const s3 = daCelula(p.gx, p.gz, 3);
       const x = p.gx + 0.5 + (lavoura ? 0 : (s1 - 0.5) * 0.24); const z = p.gz + 0.5 + (lavoura ? 0 : (s2 - 0.5) * 0.24);
       if (!lavoura) k.contato.push(x, z, (CONTATO[p.modelo] ?? 0.42) * p.escala);
-      const t = 0.44 + s3 * 0.14;
-      por(pecaDe(p.modelo), x, alturas.em(x, z) - 0.015, z, lavoura ? (s1 > 0.5 ? Math.PI : 0) : s1 * 6.283, p.escala * (lavoura ? 0.95 + s2 * 0.1 : 0.88 + s2 * 0.26), t * (0.97 + s1 * 0.1), t, t * (0.88 + s2 * 0.12), 1 + (SECA[p.modelo] ?? 0));
+      const milho = p.modelo === 'milho-verde' || p.modelo === 'milho-maduro';
+      if (milho) k.contato.push(x, z, 0.36 * p.escala);
+      const t = (0.44 + s3 * 0.14) * (p.modelo === 'arvore-seca' ? 0.76 : 1);
+      const giro = lavoura ? (s1 > 0.5 ? Math.PI : 0) + (milho ? (s3 - 0.5) * 0.24 : 0) : s1 * 6.283;
+      por(pecaDe(p.modelo), x, alturas.em(x, z) - 0.015, z, giro, p.escala * (lavoura ? 0.95 + s2 * 0.1 : 0.88 + s2 * 0.26), t * (0.97 + s1 * 0.1), t, t * (0.88 + s2 * 0.12), 1 + (SECA[p.modelo] ?? 0));
     }
     const x0 = (numero % colunas) * CANTEIRO; const z0 = Math.floor(numero / colunas) * CANTEIRO;
     const x1 = Math.min(largura, x0 + CANTEIRO); const z1 = Math.min(altura, z0 + CANTEIRO);

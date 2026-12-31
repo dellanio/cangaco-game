@@ -4266,3 +4266,11 @@ Nenhum P0 visual observado. P1 em ordem de prioridade — dar volume às sombras
 Build de avaliação 2f14f2ab. Verificação completa aprovada. Suíte normal com 3.653 testes aprovados e 53 ignorados. Suíte transladada com 3.649 aprovados e 61 ignorados. Inclui saves, sigilo, campanha, rede com dois clientes WebSocket em servidor local e confrontos de até mil soldados na verificação de orçamento. As oito checagens de fontes também passaram. Nas capturas do jogo, arrasto pelas quatro direções, combate de 60 contra 60 e 96 contra 96, primeira onda no passo 2800 e seca no 4200.
 
 Resultados detalhados em docs/refinamento-visual/auditoria-final.md e desempenho.md. A branch principal permanece fora desta entrega.
+
+## RV15 · Cinco prioridades da auditoria visual
+
+Na branch 3d/refinamento-visual-pianco, as três rodadas tiveram 19, 18 e 22 pontos de 30. Composição e movimento fecharam com 3, os demais critérios com 2. A revisão permanece em avaliação, abaixo de 23. Manter a main intacta. O diagnóstico, as notas e os índices das capturas estão em [estudo da RV15](docs/refinamento-visual/evidencias/RV15/estudo.md).
+
+Implementados contato e projeção no chão, contraste de telhados e relevo, abertura de Boqueirão, integração da margem e das plantas e ajustes de leitura do minimapa, estoque e tropas. A próxima revisão deve priorizar distinguir a infantaria distante, o relevo individual das telhas e a projeção do forno e dos trabalhadores. A sombra oblíqua da referência continua incompatível com o aceite atual de K-ARTE-LUZ-E-TAIPA. Nenhuma mudança nos tempos de ataque ou na visibilidade.
+
+Verificação completa aprovada. A suíte normal passou em 510 arquivos com 3.655 testes aprovados e 53 ignorados. A transladada passou em 510 arquivos com 3.651 aprovados e 61 ignorados. A validação de 39 arquivos e 10 fases terminou sem erros. Neste ambiente o Playwright precisou do caminho do Chromium instalado e o Node precisou resolver localhost por IPv4 para o teste de encerramento do Vite. Não foram alterados limites de tempo ou verificações.
