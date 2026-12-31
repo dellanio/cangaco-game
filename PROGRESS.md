@@ -4232,3 +4232,7 @@ Três figuras repetidas e vale alaranjado na imagem anterior. A nova patrulha ob
 ## RV06–10 · Cena 3D
 
 Variações de porte e espera, contato, poeira, superfícies e luz. Sem novos lotes, modelos ou regras. Ver docs/refinamento-visual/progresso.md.
+
+## RV11–12 · Abertura e leitura
+
+Enquadramento da campanha pela projeção da área local e pela mesa disponível. Testes das margens, fontes locais e de reserva. Ver docs/refinamento-visual.

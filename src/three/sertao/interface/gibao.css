@@ -634,3 +634,9 @@
 #gibao #painel-predio .grade-de-aceite button.aceite[data-setor="Sustento"] { border-left-color: #abc583; }
 #gibao #painel-predio .grade-de-aceite button.aceite[data-setor="Tropa"] { border-left-color: #91b3c8; }
 #gibao #painel-predio .grade-de-aceite button.aceite.bloqueada { border: 2px dashed #e38457; }
+
+/* RV12. As folhas do jornal e os comandos compartilham os tipos locais do Gibão. */
+#gibao #jornal { font-family: var(--fonte-corpo); }
+#gibao #jornal :is(h1,h2,h3) { font-family: var(--fonte-display); line-height: 1.18; }
+#gibao #menu-inicial button[aria-disabled="true"] { color: #eed6b4; text-shadow: 0 1px 2px #301b0b; }
+#gibao #menu-inicial button:focus-visible, #gibao .grade-de-aceite button:focus-visible { outline: 2px solid #ffe2a2; outline-offset: 1px; }

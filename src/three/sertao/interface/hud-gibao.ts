@@ -59,6 +59,7 @@ export interface RelogioDaHud {
 }
 
 export interface HudGibao {
+  recolherMesa(): void;
   atualizar(s: GameState): void;
   /** A cada quadro: o relogio muda sem passo da simulacao. */
   tempo(): void;
@@ -263,6 +264,7 @@ export function montarHudGibao(o: {
   const mostrarMesa = montarMesa(medir);
   window.addEventListener('resize', medir);
   return {
+    recolherMesa() { mostrarMesa(false); },
     atualizar(s) {
       tropa(s);
       oficio(s);

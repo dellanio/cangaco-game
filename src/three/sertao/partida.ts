@@ -1,3 +1,4 @@
+import { aberturaDaFase } from "./visao/abertura";
 // K-TELA-SERTAO-PAGINA — a composicao da partida na pagina nova: a mesma sessao, o mesmo laco, os mesmos comandos e a mesma
 // interface das outras paginas (`src/ui/`, `src/input/`, `src/rede/`), com o palco do sertao no lugar do desenho antigo.
 //
@@ -448,6 +449,26 @@ export function iniciarPartida(o: OpcoesDaPartida): void {
   requestAnimationFrame(quadro);
   // fase nova abre com as falas; a carregada no meio segue de onde estava
   const faseNova = estadoInicial.fase !== undefined && estadoInicial.tick === estadoInicial.fase.inicio;
+  if (faseNova && rede === null && o.desfecho !== true) {
+    const pontos = [];
+    for (const id of estadoInicial.predios.ordem) {
+      const p = estadoInicial.predios.porId[id];
+      if (p?.lado !== ladoLocal) continue;
+      const [largura = 1, altura = 1] = gameData.predios.find(tipo => tipo.id === p.tipo)?.tamanho ?? [1, 1];
+      pontos.push(p, { gx: p.gx + largura - 1, gy: p.gy + altura - 1 });
+    }
+    const vila = pontos.length > 0;
+    for (const id of estadoInicial.unidades.ordem) {
+      const u = estadoInicial.unidades.porId[id];
+      if (u?.lado === ladoLocal) pontos.push(u);
+    }
+    const abertura = aberturaDaFase(palco.vista, pontos, vila);
+    if (abertura !== null) {
+      if (abertura.recolher) hudGibao.recolherMesa();
+      palco.definirZoom(abertura.zoom);
+      palco.centrarEm(abertura);
+    }
+  }
   if (roteiro !== null && faseNova) comOJogoParado((aoFim) => { falas.abrir(roteiro.abertura, textosDoRoteiro.comecar, aoFim); });
   if (o.desfecho === true) {
     palco.mundo.fixarClima(1);

@@ -1,5 +1,5 @@
 'use strict';
-// K-TELA-FONTE-NAO-PRENDE-A-PAGINA — a fonte do titulo vem de fora, e o jogo nao pode esperar por ela. Cada pagina abre duas vezes:
+// K-TELA-FONTE-NAO-PRENDE-A-PAGINA — o Gibão usa dois tipos locais e a folha externa é assíncrona, e o jogo nao pode esperar por ela. Cada pagina abre duas vezes:
 // com a fonte respondendo (o titulo usa a fonte) e com a fonte que nunca responde (a partida abre e a barra aceita o clique).
 const { URL } = require('node:url');
 const { pontoParaApertar } = require('./_canvas');
@@ -31,9 +31,20 @@ async function plantaNaMao(page) {
 async function roteiro({ page, capturar, afirmar }) {
   for (const caminho of PAGINAS) {
     afirmar(await abriu(page, caminho), `${caminho}: abre com a fonte respondendo`);
-    const comFonte = await page.waitForFunction(() => [...window.document.fonts].some((f) => /Alfa Slab One/.test(f.family) && f.status === 'loaded'), null, { timeout: PRAZO_MS }).then(() => true, () => false);
-    afirmar(comFonte, `${caminho}: o titulo usa a Alfa Slab One quando ela chega`);
+    const comFonte = await page.waitForFunction(() => ['PT Serif', 'PT Sans'].every(nome =>
+      [...window.document.fonts].some(f => f.family.includes(nome) && f.status === 'loaded') &&
+      [...window.document.querySelectorAll('#barra *')].some(e => e.getClientRects().length && getComputedStyle(e).fontFamily.includes(nome))), null, { timeout: PRAZO_MS }).then(() => true, () => false);
+    afirmar(comFonte, `${caminho}: a barra usa PT Serif e PT Sans carregadas`);
   }
+  const locais = [];
+  const tipos = /\/sertao-novo\/fontes\/.*\.woff2/;
+  await page.route(tipos, rota => { locais.push(rota.request().url()); return new Promise(() => undefined); });
+  for (const caminho of PAGINAS) {
+    afirmar(await abriu(page, caminho), 'abre mesmo sem os tipos locais');
+    afirmar(await plantaNaMao(page) === 'true', 'a barra responde com a tipografia de reserva');
+    afirmar(locais.length > 0, 'os tipos locais ficaram retidos');
+  }
+  await page.unroute(tipos);
   const presos = [];
   await page.route(DE_FORA, (rota) => { presos.push(rota.request().url()); return new Promise(() => undefined); });
   for (const caminho of PAGINAS) {

@@ -18,3 +18,9 @@ Três figuras repetidas e vale alaranjado na imagem anterior. A nova patrulha ob
 - materia/peca.ts diferencia desgaste por posição, oclusão da base e vegetação. mundo/contato.ts amplia a ancoragem no solo. Sem trocar malhas dos ofícios.
 - mundo/terreno.ts redistribui a cor fora da rua, agua.ts varia rugosidade com o vento e acrescenta céu à rasante. luz.ts equilibra luz indireta e sol. Os novos termos reaproveitam texturas existentes. Risco de detalhes pequenos sumirem no zoom mínimo.
 O primeiro ensaio de porte aumentou o pior desvio da bala para 0,089 célula, acima de 0,08. Mantida a faixa original de altura dos atiradores. Teste K-ARTE-MIRA-NO-ALVO sem alteração.
+
+## RV11–12
+
+- A câmera original centrava a vila sem considerar a área de cartas. partida.ts envia apenas posses locais à função aberturaDaFase na abertura da campanha fora da rede. A projeção ortográfica desconta os painéis, respeitando os limites existentes. Ensaios de ausência de posses e margens nas duas telas em abertura-da-fase.test.ts. Em mapas muito extensos prevalece o zoom mínimo.
+- gibao.css mantém a família local no jornal, reforça foco e texto indisponível. O roteiro K-TELA-FONTE-NAO-PRENDE-A-PAGINA verifica os dois tipos realmente desenhados e simula tanto fontes locais presas quanto a folha externa presa. Conservar a consulta assíncrona externa por compatibilidade com o contrato do projeto. A folha externa falha nesta rede.
+Na primeira inspeção de Boqueirão em 1366 o açude ainda tocava a barra. Se a altura útil não comportar a vila no afastamento máximo, recolher a mesa na abertura. O botão continua disponível.
