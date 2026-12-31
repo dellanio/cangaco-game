@@ -78,6 +78,7 @@ varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4
   if (some) lugar = vec3(0.0, -900.0, 0.0);
 `,
   fragmento: /* glsl */`
+uniform mat4 projectionMatrix;
 varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4 vTinta; varying float vPano; varying float vDano; varying float vPlanta; varying float vCasa;
 `,
   funcoes: GLSL_NORMAL_DA_CAMADA,
@@ -147,11 +148,28 @@ varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4
     rel = mix(rel, texture(uRelevo, vec3(q * 0.80, 8.0)).rgb, caiu);
   }
   aspero = clamp(0.78 + (rel.b - 0.78) * 1.06, 0.60, 1.0); metal = cam == 15.0 ? 0.42 : 0.0; oclusao = vTom.a;
-  normal = inclinar(normal, vUvDaCamada, rel, cam == 11.0 ? 2.15 : cam == 12.0 ? 1.68 : 1.32);
+  // A coordenada U acompanha o beiral. O canal e o encaixe da fiada
+  // esmaecem antes de ocupar menos de três pixels, inclusive na face oposta.
+  vec2 fiada = vUvDaCamada * vec2(5.0, 2.1);
+  vec2 visivel = 1.0 - smoothstep(vec2(0.18), vec2(0.37), fwidth(fiada));
+  float crista = 0.5 + 0.5 * cos(6.283185 * fiada.x);
+  float encaixe = fract(fiada.y);
+  float junta = exp(-14.0 * min(encaixe, 1.0 - encaixe)) * visivel.y;
+  float loteTelha = fract(dot(floor(fiada + vec2(0.5, 0.0)), vec2(0.618, 0.413)) + vCasa);
+  float esmalte = (0.42 + 0.58 * loteTelha) * smoothstep(0.09, 0.34, encaixe) * (1.0 - smoothstep(0.58, 0.94, encaixe));
+  if (cam == 11.0) {
+    // A sobreposição muda a inclinação perto do fim de cada peça.
+    rel.g = clamp(rel.g + visivel.y * (0.075 * junta - 0.026 * esmalte), 0.28, 0.72);
+    rel.r = clamp(rel.r + (0.052 + 0.043 * esmalte) * visivel.x * sin(6.283185 * fiada.x), 0.30, 0.70);
+    cor *= (1.0 + (crista - 0.5) * 0.35 * visivel.x) * (1.0 - 0.50 * junta);
+  }
+  normal = inclinar(normal, vUvDaCamada, rel, cam == 11.0 ? 1.66 : cam == 12.0 ? 1.68 : 1.32);
   // poeira que sobe do terreiro e mancha a barra; fuligem com o dano
   vec3 grao = texture2D(uRuido, vMundo.xz * 0.35 + vMundo.y * 0.27).rgb;
   float barra = (vPlanta > 2.5 ? 0.0 : vPlanta >= 1.0 ? 0.35 : 1.0) * (1.0 - smoothstep(0.0, 0.34, vMundo.y - vTinta.a)) * (0.35 + 0.65 * grao.r);
-  cor = mix(cor, vec3(0.262, 0.165, 0.085), barra * 0.42);
+  // A poeira se acumula nos recessos junto ao chão, longe das bandeiras.
+  float deposito = barra * (1.0 - vPano) * (1.0 - uMolhado) * (1.0 - smoothstep(0.5, 0.96, vTom.a));
+  cor = mix(cor, vec3(0.30, 0.177, 0.088), barra * 0.42 + deposito * 0.35);
   cor *= 0.90 + 0.2 * grao.g;
   float queima = smoothstep(0.95 - vDano, 1.25 - vDano, grao.b * 0.7 + grao.r * 0.3 + 0.18);
   // a casa que caiu e cinza e carvao, e nao um buraco preto: o entulho tem de aparecer sobre ela
@@ -173,17 +191,41 @@ varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4
     // A face lisa da telha recebe um brilho largo. Palha e argamassa espalham a luz.
     float face = smoothstep(0.36, 0.76, grao.r * 0.45 + rel.b * 0.55);
     aspero = cam == 11.0 ? mix(0.48, 0.88, clamp(face * 0.56 + desgaste * 0.44, 0.0, 1.0)) : max(aspero, 0.91 + 0.08 * desgaste);
+    if (cam == 11.0) {
+      aspero = mix(max(aspero, 0.74), 0.48 + 0.10 * desgaste, visivel.x * crista * esmalte);
+      // Peças de fornadas distintas, com cal na borda inferior e
+      // barro exposto nas peças que perderam esmalte.
+      float lasca = (1.0 - smoothstep(0.04, 0.19, encaixe)) * smoothstep(0.4, 0.73, grao.g);
+      vec3 fornada = mix(vec3(0.68, 0.58, 0.54), vec3(1.28, 1.42, 1.51), loteTelha);
+      cor *= mix(vec3(1.0), fornada + esmalte * crista * 0.19, visivel.x * visivel.y);
+      cor = mix(cor, vec3(0.44, 0.27, 0.14), lasca * visivel.y * 0.52);
+    } else {
+      // Feixes ressecados quebram a linha uniforme dos beirais de palha.
+      float feixe = texture2D(uRuido, vUvDaCamada * vec2(1.7, 0.11) + vCasa).g;
+      cor *= mix(vec3(0.69, 0.58, 0.51), vec3(1.28, 1.25, 1.12), smoothstep(0.31, 0.72, feixe));
+    }
   } else if (vPlanta >= 1.0 && vPlanta <= 2.5) {
+    // A copa recebe mais céu nas pontas do que entre os galhos.
+    float copa = smoothstep(0.55, 1.28, vMundo.y - vTinta.a);
+    cor *= mix(1.0, 0.68 + 0.58 * grao.g + 0.18 * vCasa, copa);
     cor *= mix(vec3(1.05, 0.95, 0.81), vec3(0.82, 1.09, 0.96), vCasa * (0.6 + 0.4 * uVerde));
   }
   // A luz do céu alcança a copa e a cumeeira antes do pé da parede.
   if (vPlanta <= 2.5) {
     float alturaLocal = smoothstep(0.04, 1.45, vMundo.y - vTinta.a);
-    cor *= mix(vec3(0.66, 0.69, 0.76), vec3(1.13, 1.10, 1.03), alturaLocal);
+    cor *= mix(vec3(0.60, 0.68, 0.85), vec3(1.15, 1.10, 1.02), alturaLocal);
   }
   oclusao *= 1.0 - 0.32 * barra;
   aspero = mix(aspero, cobertura ? 0.78 : max(0.46, aspero * 0.62), uMolhado * smoothstep(0.35, 0.9, normalize((vec4(normal, 0.0) * viewMatrix).xyz).y));
   cor *= 1.0 - 0.22 * uMolhado;
 `,
-  depois: 'opaco = cobre; saida += vec3(1.25, 0.26, 0.03) * brasa;',
+  depois: /* glsl */`
+    opaco = cobre;
+    // Perspectiva atmosférica nas construções e plantas distantes. O
+    // tecido da facção e os homens conservam o contraste original.
+    vec4 clipPeca = projectionMatrix * vec4(-vViewPosition, 1.0);
+    float poeiraDistante = smoothstep(0.04, 0.95, clipPeca.y / clipPeca.w) * deLonge();
+    saida = mix(saida, vec3(0.46, 0.34, 0.23), 0.31 * poeiraDistante * smoothstep(0.58, 0.97, deLonge()) * (1.0 - clamp(vPano, 0.0, 1.0)));
+    saida += vec3(1.25, 0.26, 0.03) * brasa;
+  `,
 };

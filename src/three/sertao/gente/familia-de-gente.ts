@@ -5,8 +5,8 @@ import type { Ambiente } from '../materia/ambiente';
 import type { Modelo } from '../materia/glb';
 import { LoteUnico } from '../materia/lote-unico';
 import { criarMaterial, criarSombra } from '../materia/material';
-import { PASSO_DA_GENTE, trechosDaGente } from './material';
-import type { Corpo } from './corpo';
+import { PASSO_DA_GENTE, perfilDaInfantaria, trechosDaGente } from './material';
+import { deslocamentoDaGuarda, type Corpo } from './corpo';
 import type { Poses } from './poses';
 
 export interface PresaNoOsso { readonly osso: number; readonly escala: number }
@@ -42,9 +42,11 @@ export class FamiliaDeGente {
     const d = this.lote.fileiras.dados[m]!;
     d[i] = c.x0 + c.dx0; d[i + 1] = c.z0 + c.dz0; d[i + 2] = c.g0; d[i + 3] = c.acaso;
     d[i + 4] = c.x1 + c.dx1; d[i + 5] = c.z1 + c.dz1; d[i + 6] = c.g1; d[i + 7] = c.tamanho;
-    d[i + 8] = c.clipe.de; d[i + 9] = c.clipe.laco ? c.clipe.quadros : -c.clipe.quadros; d[i + 10] = c.fase0; d[i + 11] = c.fase1;
-    d[i + 12] = c.outro.de; d[i + 13] = c.outro.laco ? c.outro.quadros : -c.outro.quadros; d[i + 14] = c.outraFase0; d[i + 15] = c.outraFase1;
-    d[i + 16] = c.peso0; d[i + 17] = c.peso1; d[i + 18] = c.mostra; d[i + 19] = c.afundou;
+    const atual = deslocamentoDaGuarda(c, c.clipe);
+    const anterior = deslocamentoDaGuarda(c, c.outro);
+    d[i + 8] = c.clipe.de; d[i + 9] = c.clipe.laco ? c.clipe.quadros : -c.clipe.quadros; d[i + 10] = c.fase0 + atual; d[i + 11] = c.fase1 + atual;
+    d[i + 12] = c.outro.de; d[i + 13] = c.outro.laco ? c.outro.quadros : -c.outro.quadros; d[i + 14] = c.outraFase0 + anterior; d[i + 15] = c.outraFase1 + anterior;
+    d[i + 16] = c.peso0; d[i + 17] = c.peso1; d[i + 18] = c.mostra | perfilDaInfantaria(c.jeito, c.familia === 'montado'); d[i + 19] = c.afundou;
     d[i + 20] = c.r; d[i + 21] = c.g; d[i + 22] = c.b; d[i + 23] = c.clarao;
   }
   enviar(): void { this.lote.enviar(); }

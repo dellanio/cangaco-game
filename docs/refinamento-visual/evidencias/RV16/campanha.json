@@ -1,0 +1,422 @@
+[
+  {
+    "arquivo": "fase-01-pianco-1366.jpg",
+    "cam": [
+      22.9375,
+      28.69666370702923,
+      32
+    ],
+    "render": {
+      "frame": 4,
+      "calls": 10,
+      "triangles": 64278,
+      "points": 0,
+      "lines": 0
+    },
+    "mapa": [
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "arquivo": "fase-01-pianco-1920.jpg",
+    "cam": [
+      23.5,
+      27.96120996874853,
+      44
+    ],
+    "render": {
+      "frame": 4,
+      "calls": 10,
+      "triangles": 83889,
+      "points": 0,
+      "lines": 0
+    },
+    "mapa": [
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "arquivo": "fase-02-patos-1366.jpg",
+    "cam": [
+      22.555555555555557,
+      38.19604587499761,
+      27
+    ],
+    "render": {
+      "frame": 4,
+      "calls": 11,
+      "triangles": 50413,
+      "points": 0,
+      "lines": 0
+    },
+    "mapa": [
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "arquivo": "fase-02-patos-1920.jpg",
+    "cam": [
+      23.5,
+      36.961209968748534,
+      44
+    ],
+    "render": {
+      "frame": 4,
+      "calls": 11,
+      "triangles": 75618,
+      "points": 0,
+      "lines": 0
+    },
+    "mapa": [
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "arquivo": "fase-03-soledade-1366.jpg",
+    "cam": [
+      19.46153846153846,
+      68.31897071634367,
+      26
+    ],
+    "render": {
+      "frame": 4,
+      "calls": 10,
+      "triangles": 72277,
+      "points": 0,
+      "lines": 0
+    },
+    "mapa": [
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "arquivo": "fase-03-soledade-1920.jpg",
+    "cam": [
+      20.46511627906977,
+      67.00681950290547,
+      43
+    ],
+    "render": {
+      "frame": 4,
+      "calls": 10,
+      "triangles": 101706,
+      "points": 0,
+      "lines": 0
+    },
+    "mapa": [
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "arquivo": "fase-04-boqueirao-1366.jpg",
+    "cam": [
+      63.90909090909091,
+      77.07732886213417,
+      22
+    ],
+    "render": {
+      "frame": 4,
+      "calls": 11,
+      "triangles": 102009,
+      "points": 0,
+      "lines": 0
+    },
+    "mapa": [
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "arquivo": "fase-04-boqueirao-1920.jpg",
+    "cam": [
+      62.294117647058826,
+      77.93238926373387,
+      34
+    ],
+    "render": {
+      "frame": 4,
+      "calls": 11,
+      "triangles": 104373,
+      "points": 0,
+      "lines": 0
+    },
+    "mapa": [
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "arquivo": "fase-05-campina-grande-1366.jpg",
+    "cam": [
+      37,
+      68.92241993749707,
+      22
+    ],
+    "render": {
+      "frame": 4,
+      "calls": 11,
+      "triangles": 77293,
+      "points": 0,
+      "lines": 0
+    },
+    "mapa": [
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "arquivo": "fase-05-campina-grande-1920.jpg",
+    "cam": [
+      37.46153846153846,
+      68.31897071634367,
+      26
+    ],
+    "render": {
+      "frame": 4,
+      "calls": 12,
+      "triangles": 88807,
+      "points": 0,
+      "lines": 0
+    },
+    "mapa": [
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "arquivo": "fase-06-areia-1366.jpg",
+    "cam": [
+      27,
+      76.38488590808944,
+      22
+    ],
+    "render": {
+      "frame": 4,
+      "calls": 11,
+      "triangles": 97523,
+      "points": 0,
+      "lines": 0
+    },
+    "mapa": [
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "arquivo": "fase-06-areia-1920.jpg",
+    "cam": [
+      28.058823529411764,
+      80.53803643014516,
+      34
+    ],
+    "render": {
+      "frame": 4,
+      "calls": 11,
+      "triangles": 120191,
+      "points": 0,
+      "lines": 0
+    },
+    "mapa": [
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "arquivo": "fase-07-itabaiana-1366.jpg",
+    "cam": [
+      12.9375,
+      60.341372723115924,
+      32
+    ],
+    "render": {
+      "frame": 4,
+      "calls": 7,
+      "triangles": 62394,
+      "points": 0,
+      "lines": 0
+    },
+    "mapa": [
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "arquivo": "fase-07-itabaiana-1920.jpg",
+    "cam": [
+      14.02272727272727,
+      60.38463470772067,
+      44
+    ],
+    "render": {
+      "frame": 4,
+      "calls": 7,
+      "triangles": 94726,
+      "points": 0,
+      "lines": 0
+    },
+    "mapa": [
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "arquivo": "fase-08-santa-rita-1366.jpg",
+    "cam": [
+      20.642857142857142,
+      17.581901379461975,
+      28
+    ],
+    "render": {
+      "frame": 4,
+      "calls": 10,
+      "triangles": 72899,
+      "points": 0,
+      "lines": 0
+    },
+    "mapa": [
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "arquivo": "fase-08-santa-rita-1920.jpg",
+    "cam": [
+      21.5,
+      16.46120996874853,
+      44
+    ],
+    "render": {
+      "frame": 4,
+      "calls": 10,
+      "triangles": 101420,
+      "points": 0,
+      "lines": 0
+    },
+    "mapa": [
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "arquivo": "fase-09-joao-pessoa-1366.jpg",
+    "cam": [
+      27.216216216216218,
+      62.86280884161378,
+      37
+    ],
+    "render": {
+      "frame": 4,
+      "calls": 7,
+      "triangles": 158408,
+      "points": 0,
+      "lines": 0
+    },
+    "mapa": [
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "arquivo": "fase-09-joao-pessoa-1920.jpg",
+    "cam": [
+      27.5,
+      62.88463470772067,
+      44
+    ],
+    "render": {
+      "frame": 4,
+      "calls": 7,
+      "triangles": 159122,
+      "points": 0,
+      "lines": 0
+    },
+    "mapa": [
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "arquivo": "fase-10-cabedelo-1366.jpg",
+    "cam": [
+      16,
+      81.38463470772068,
+      44
+    ],
+    "render": {
+      "frame": 4,
+      "calls": 8,
+      "triangles": 112304,
+      "points": 0,
+      "lines": 0
+    },
+    "mapa": [
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  {
+    "arquivo": "fase-10-cabedelo-1920.jpg",
+    "cam": [
+      16,
+      81.38463470772068,
+      44
+    ],
+    "render": {
+      "frame": 4,
+      "calls": 8,
+      "triangles": 118448,
+      "points": 0,
+      "lines": 0
+    },
+    "mapa": [
+      true,
+      true,
+      true,
+      true
+    ]
+  }
+]

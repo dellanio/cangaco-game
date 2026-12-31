@@ -6,6 +6,8 @@ import { MOSTRA } from './material';
 
 /** Quanto o giro vence por passo, em radianos: meia-volta em quatro passos. */
 const GIRO_POR_PASSO = Math.PI / 4;
+/** A montaria faz a curva em seis passos. O golpe continua preso ao passo da regra. */
+const GIRO_MONTADO = Math.PI / 6;
 /** Quem atira ja saiu virado para o alvo: no passo do tiro o corpo termina a volta que faltava, ate um quarto de volta. */
 const GIRO_DO_TIRO = Math.PI / 2;
 const ATIRA: ReadonlySet<string> = new Set(['cano', 'bodoque', 'funda']);
@@ -59,6 +61,13 @@ export function clipeDe(clipes: Clipes, jeito: string, acao: string): { readonly
     if (clipe !== undefined) return { nome, clipe };
   }
   throw new Error(`gente: sem clipe '${acao}' para '${jeito}'`);
+}
+
+/** Desloca apenas a amostragem da pose. O contador de golpes sempre começa
+ * em zero. O segundo contato em um clipe duplo fica a meia volta do primeiro. */
+export function deslocamentoDaGuarda(c: Corpo, clipe: Clipe): number {
+  if (clipe.golpes !== 2 || (c.jeito !== 'lamina' && c.jeito !== 'haste')) return 0;
+  return (c.id.charCodeAt(c.id.length - 1) & 1) * 0.5;
 }
 
 export function nascer(id: string, tipo: string, lado: number, familia: 'pe' | 'montado', jeito: string, g: Gesto, clipes: Clipes): Corpo {
@@ -120,7 +129,8 @@ export function andar(c: Corpo, g: Gesto, clipes: Clipes, tickHz: number, apanho
   if (falta > Math.PI) falta -= Math.PI * 2; else if (falta < -Math.PI) falta += Math.PI * 2;
   const bateu = g.recarga !== null && c.recarga !== null && g.recarga > c.recarga;
   const atirou = bateu && ATIRA.has(c.jeito);
-  const vence = atirou ? GIRO_DO_TIRO : GIRO_POR_PASSO;
+  const emCurva = c.familia === 'montado' && !bateu;
+  const vence = atirou ? GIRO_DO_TIRO : emCurva ? GIRO_MONTADO : GIRO_POR_PASSO;
   const vira = Math.max(-vence, Math.min(vence, falta));
   c.g1 = c.g0 + vira;
   c.g0 = c.g1 - vira;
@@ -144,7 +154,13 @@ export function andar(c: Corpo, g: Gesto, clipes: Clipes, tickHz: number, apanho
   if (g.clipe !== null && !move) {
     const { nome, clipe } = clipeDe(clipes, c.jeito, g.clipe);
     if (g.recarga !== null) {
-      const agora = faseDoGolpe(clipe, g.recarga, c.ciclo, c.vez);
+      // O braço volta em ritmos pessoais. A curva é crescente, com extremos
+      // fixos, e o instante do golpe é preservado em clipes de dois golpes.
+      const corpoACorpo = c.jeito === 'lamina' || c.jeito === 'haste';
+      const volta = Math.min(1, g.recarga / c.ciclo);
+      const apoio = (c.acaso - 0.5) * 1.10 + ((c.vez + 2 * deslocamentoDaGuarda(c, clipe)) % 2 === 0 ? 0.33 : -0.33);
+      const desvio = corpoACorpo ? apoio * volta * (1 - volta) : 0;
+      const agora = faseDoGolpe(clipe, g.recarga + desvio * c.ciclo, c.ciclo, c.vez);
       // quem ja batia segue da pose em que estava, sempre para a frente; quem chega entra na mistura
       const falta = nome === c.nome ? (agora - c.fase0 + 2) % 1 : 1 / (c.ciclo * (clipe.golpes ?? 1));
       const anda = falta > 0.98 ? 0 : falta;

@@ -1,0 +1,15 @@
+{
+  "reference":"referencia.jpg",
+  "scores":{
+    "composition":{"score":3,"capture":"vila-1920.jpg","evidence":"O açude sobre o par de fachadas centrais, os roçados abaixo e o terreno aberto à direita reproduzem a hierarquia ortográfica da referência, mesmo com a barra de recursos deslocada."},
+    "silhouette":{"score":2,"capture":"grande-1920.jpg","evidence":"Cavalaria e infantaria se separam pelo contorno, mas os peões no centro se confundem sem as cores e as bases de cada bando."},
+    "materials":{"score":2,"capture":"controles/ref.png","evidence":"Palha fosca, madeira e cerâmica reagem de modos distintos, mas o telhado junto à bússola tem faixas brilhantes contínuas em vez dos reflexos interrompidos por telha da referência."},
+    "lighting":{"score":2,"capture":"vila-1920.jpg","evidence":"Há sombra à direita das casas e preenchimento nas fachadas, mas faltam as sombras compridas dos trabalhadores da referência, sobretudo na rua acima da água."},
+    "people":{"score":2,"capture":"passo2-1920.jpg","evidence":"Há cavaleiros, lanceiros e espadachins em fases distintas de ataque com apoio visível, embora as fileiras azuis repitam muito a mesma postura."},
+    "ground":{"score":3,"capture":"controles/ref.png","evidence":"Na escala de jogo, os grãos da estrada, sulcos com talos, crosta rachada e transição de terra escura para água com reflexos correspondem à variedade e à luz do modelo."},
+    "depth":{"score":2,"capture":"longe-1920.jpg","evidence":"A borda do platô e a sobreposição das copas dão volume, mas o contato dos soldados com o campo é mais tênue que o dos moradores com as ruas na referência."},
+    "colour":{"score":2,"capture":"vila-1920.jpg","evidence":"Terracota, palha e azul esverdeado da água seguem a referência, mas a terra é mais ocre e as sombras das construções são quase da mesma temperatura que o chão."},
+    "motion":{"score":3,"capture":"passo3-1920.jpg","evidence":"De passo0 a passo5, soldados avançam e giram em momentos diferentes, lanças baixam e projéteis e pequenas faíscas continuam a ação para além do gesto do atacante."},
+    "readability":{"score":2,"capture":"fase-04-boqueirao-1920.jpg","evidence":"Objetivo, armazém e tropas são localizáveis de imediato, mas o aviso sobre a ligação depende do marcador e a faixa escura entre os núcleos interrompe a leitura do trajeto."}
+  }
+}

@@ -18,6 +18,7 @@ const TRECHOS: Trechos = {
   virado = normalize(vec3(alturaDoChao(q - vec2(0.5, 0.0)) - alturaDoChao(q + vec2(0.5, 0.0)), 1.0, alturaDoChao(q - vec2(0.0, 0.5)) - alturaDoChao(q + vec2(0.0, 0.5))));
 `,
   fragmento: /* glsl */`
+uniform mat4 projectionMatrix;
 uniform sampler2D uCodigos; uniform sampler2D uSolo; uniform sampler2D uFormas; uniform sampler2D uBeiras;
 vec2 gDx; vec2 gDy;
 vec3 fotoDa(float camada, vec2 uv, float k) { return textureGrad(uCor, vec3(uv * k, camada), gDx * k, gDy * k).rgb; }
@@ -272,12 +273,21 @@ float entra(float peso, float alto) { return smoothstep(0.0, 1.0, clamp(peso * 2
   vec3 faceDoSolo = normalize((vec4(normal, 0.0) * viewMatrix).xyz);
   // A encosta ao norte recebe mais céu que luz direta. A cota baixa conserva terra escura.
   float costa = clamp(faceDoSolo.z * 2.65, -0.50, 0.40) * limpo;
+  // A areia exposta reflete luz no barranco, quebrando a faixa de sombra contínua.
+  costa *= 1.0 - faixa * (0.40 + 0.52 * r2.r);
   float cota = smoothstep(0.10, 1.10, vMundo.y);
   cor *= mix(vec3(0.72, 0.78, 0.84), vec3(1.19, 1.15, 1.07), cota * limpo + (1.0 - limpo) * 0.57);
   cor *= vec3(1.0) + costa * vec3(1.0, 0.89, 0.63) * (1.0 - 0.62 * uChuva);
   // Variação de argila em escala larga, sem nova amostra e sem tingir a rua.
   cor *= mix(vec3(1.0), mix(vec3(1.06, 0.93, 0.84), vec3(0.92, 1.04, 1.08), r3.g), 1.0 - rua);
-  cor *= 1.0 + rua * 0.12;
+  // No zoom distante, o pó reduz o contraste atrás da tropa. A máscara de
+  // visibilidade ainda será aplicada depois da iluminação.
+  vec4 clipSolo = projectionMatrix * vec4(-vViewPosition, 1.0);
+  float fundoDaVista = smoothstep(-0.12, 1.0, clipSolo.y / clipSolo.w) * deLonge();
+  cor = mix(cor, vec3(0.32, 0.22, 0.13), 0.19 * fundoDaVista * limpo);
+  // Argila vermelha mais visível na seca. A poeira da estrada permanece clara.
+  cor *= mix(vec3(1.11, 0.96, 0.87), vec3(1.0), uVerde);
+  cor *= 1.0 + rua * 0.085;
   cor *= mix(vec3(1.0), vec3(1.24, 1.13, 0.94), sedimento * limpo * (1.0 - rua));
   float encharca = max(uMolhado * (0.55 + 0.45 * r2.b), beira * (0.38 + 0.62 * r3.g));
   cor *= mix(vec3(1.0), vec3(0.66, 0.63, 0.62), encharca * 0.8);

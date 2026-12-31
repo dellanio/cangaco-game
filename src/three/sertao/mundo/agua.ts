@@ -29,10 +29,13 @@ const TRECHOS: Trechos = {
   // risquinho de vento, curto e deitado: e ele que diz agua, de longe e em cinza
   // dois desenhos girados um contra o outro: num acude grande um so se repetiria a cada poucas celulas, e a grade apareceria
   vec2 g1 = vec2(w.x * 0.970 + w.y * 0.242, w.y * 0.970 - w.x * 0.242); vec2 g2 = vec2(w.x * 0.985 - w.y * 0.174, w.y * 0.985 + w.x * 0.174);
-  float o3 = texture2D(uRuido, g1 * vec2(0.171, 1.13) - corre.yx * 0.034).r; float o4 = texture2D(uRuido, g2 * vec2(0.263, 1.71) - corre.yx * 0.047 + 0.37).b;
+  float o3 = texture2D(uRuido, g1 * vec2(0.422, 1.36) - corre.yx * 0.034).r; float o4 = texture2D(uRuido, g2 * vec2(0.651, 1.85) - corre.yx * 0.047 + 0.37).b;
   float risco = smoothstep(0.48, 0.66, o3 * 0.52 + o4 * 0.40 + o1.a * 0.10 + (pega - 0.5) * 0.09) * smoothstep(0.05, 0.16, funda);
   cor = mix(cor, vec3(0.44, 0.55, 0.54), risco * 0.20);
   float fio = funda + (o2.r - 0.5) * 0.045 + sin(uTela * 0.8 + o1.a * 9.0) * 0.010;
+  // O espelho raso deixa aparecer a areia entre as línguas de lodo.
+  float areia = (1.0 - smoothstep(0.025, 0.20, fio)) * smoothstep(0.32, 0.65, o2.a);
+  cor = mix(cor, vec3(0.38, 0.27, 0.14), areia * 0.72);
   float espuma = smoothstep(0.012, 0.022, fio) * (1.0 - smoothstep(0.030, 0.050, fio)) * smoothstep(0.35, 0.60, o2.g);
   cor = mix(cor, vec3(0.610, 0.672, 0.515), espuma * 0.75);
   aspero = mix(0.10, 0.29, pega) + espuma * 0.6;

@@ -6,6 +6,17 @@ import { GLSL_LOTE_UNICO } from '../materia/lote-unico';
 /** Bits de `iPeso.z`: o que esta a vista nesta pessoa agora. */
 export const MOSTRA = { ferramenta: 1, projetil: 2 } as const;
 
+/** Os dois bits inferiores continuam reservados à ferramenta e ao projétil. */
+export function perfilDaInfantaria(jeito: string, montado: boolean): number {
+  if (montado) return 0;
+  switch (jeito) {
+    case 'lamina': return 4;
+    case 'haste': return 8;
+    case 'cano': case 'bodoque': case 'funda': return 12;
+    default: return 0;
+  }
+}
+
 /**
  * `iDe` e `iPara`: x, z e giro no comeco e no fim do passo da simulacao; o quarto numero e o acaso da pessoa e o tamanho.
  * `iClipe` e `iMescla`: linha, quadros (negativo: nao da a volta), fase no comeco e no fim do passo. `iPeso`: quanto vale o
@@ -38,12 +49,33 @@ mat3x4 ossoAgora(int osso) {
 `,
     posicao: /* glsl */`
   acharCopia(); iDe = daCopia(0); iPara = daCopia(1); iClipe = daCopia(2); iMescla = daCopia(3); iPeso = daCopia(4); iTinta = daCopia(5);
+  int classe = int(iPeso.z + 0.5) >> 2;
   ${carga ? 'vec3 q = position * uPivoDaCarga.w + uPivoDaCarga.xyz; mat3x4 m = ossoAgora(int(uOssoDaCarga + 0.5));' : `
   vec3 q = position;
+  float longe = deLonge();
+  // Só reforça a espessura transversal. A arma mantém o pivô da mão e o clipe.
+  if (classe != 0 && aDados.y == 1.0) {
+    q.xz += normal.xz * (classe == 2 ? 0.021 : 0.014) * longe;
+  }
   // Osso 2 é a cabeça. A aba do chapéu começa acima da testa no modelo em repouso.
   if (aOssos.x == 2.0 && aMarca.x == 0.0 && q.y > 0.80) {
     float aba = smoothstep(0.07, 0.12, length(q.xz));
-    q.xz *= 1.0 + aba * (fract(iDe.w * 43.73) - 0.5) * 0.32;
+    q.xz *= 1.0 + aba * (fract(iDe.w * 43.73) - 0.5) * 0.42;
+    // Lâmina de aba larga, haste curta, atirador de testa alta.
+    if (classe == 1) {
+      q.x *= 1.0 + 0.37 * aba * longe;
+      q.y += 0.36 * abs(q.x) * aba * longe;
+    }
+    if (classe == 2) q.xz *= 1.0 - 0.12 * aba * longe;
+    if (classe == 3) {
+      q.z *= 1.0 + 0.48 * aba * longe;
+      q.y += (0.085 + 0.26 * q.z) * aba * longe;
+    }
+    if (classe == 1 || classe == 2) {
+      float dobra = fract(iDe.w * 73.13);
+      q.y += aba * (dobra < 0.38 ? abs(q.x) * 0.55 : -0.18 * q.z);
+      q.z *= 1.0 + aba * (dobra - 0.5) * 0.55;
+    }
     q.y += q.x * (fract(iDe.w * 17.3) - 0.5) * 0.42;
   }
   mat3x4 m = ossoAgora(int(aOssos.x + 0.5));
@@ -54,6 +86,31 @@ mat3x4 ossoAgora(int osso) {
   float porte = mix(0.86, 1.17, fract(iDe.w * 31.7));
   // O eixo do tronco varia por pessoa. O apoio fica fixo no chão e a carga acompanha.
   float apoio = (fract(iDe.w * 53.17) - 0.5) * 0.20;
+  // A respiração cessa na pausa e na queda. Um pequeno giro de ombros
+  // mantém o apoio e usa a mesma transformação na arma e na carga.
+  float vivo = step(4.0, iPeso.z) * step(0.0, iTinta.a) * (1.0 - smoothstep(0.0, 0.04, iPeso.w));
+  float pulso = sin(uTempo * (2.4 + iDe.w) + iDe.w * 41.7);
+  float tronco = smoothstep(0.26, 0.70, p.y);
+  // O peso passa de um pé ao outro. Arma e tronco acompanham a
+  // inclinação nas classes de contato, sem mover o ponto de apoio.
+  float guarda = (classe == 1 || classe == 2) ? vivo * tronco : 0.0;
+  // O ombro que leva a arma avança mais na guarda de haste. A
+  // inclinação lateral varia entre os dois apoios da guarda de lâmina.
+  float postura = fract(iDe.w * 67.41);
+  float impulso = sin(5.2 * uTempo + 87.3 * iDe.w);
+  float baixa = guarda * (0.30 + 0.40 * postura + 0.30 * impulso);
+  float largura = 1.0 + guarda * (0.52 * postura - 0.24);
+  p.x *= largura;
+  n.x /= largura;
+  p.x += guarda * (postura - 0.5) * 0.39 * p.y;
+  p.z += (classe == 2 ? 0.17 : 0.04) * guarda * p.y;
+  p.y *= 1.0 - 0.23 * baixa;
+  p.z += (0.19 * baixa - 0.045 * guarda) * p.y;
+  p.x += guarda * 0.12 * pulso * p.y;
+  float angulo = guarda * (0.31 * pulso + (classe == 2 ? -0.34 : 0.23)) + (0.22 * (fract(iDe.w * 23.1) - 0.5) + 0.055 * pulso) * tronco * vivo;
+  mat2 torcao = mat2(cos(angulo), -sin(angulo), sin(angulo), cos(angulo));
+  p.xz = torcao * p.xz;
+  n.xz = torcao * n.xz;
   p.x = p.x * porte + apoio * p.y;
   n.x /= porte; n.y -= apoio * n.x; n = normalize(n);
   float giroDele = mix(iDe.z, iPara.z, uFracao); float cg = cos(giroDele); float sg = sin(giroDele);
@@ -70,8 +127,14 @@ mat3x4 ossoAgora(int osso) {
   float quem = iDe.w;
   if (aOssos.x == 2.0 && aMarca.x == 0.0 && position.y > 0.80) {
     float couro = fract(quem * 29.87);
+    if (classe != 0) {
+      float tom = classe == 1 ? 0.12 : classe == 2 ? 0.90 : 0.50;
+      couro = mix(couro, tom, 0.40 * longe);
+    }
+    if (classe == 2) vTom.rgb *= mix(vec3(1.0), vec3(1.85, 1.79, 1.55), longe);
     vTom.rgb *= couro < 0.32 ? vec3(0.42, 0.35, 0.30) : couro < 0.67 ? vec3(1.0) : vec3(1.72, 1.58, 1.31);
   }
+  if (classe != 0 && aDados.y == 1.0) vTom.rgb *= mix(1.0, aDados.x == 10.0 ? 0.54 : 1.48, longe);
   // Índigo desbotado, linho cru ou terra. O tingimento de equipe entra depois.
   if (aMarca.x > 1.5 && aMarca.x < 2.5) {
     // Descorrelaciona fileiras consecutivas sem variar a cada passo.

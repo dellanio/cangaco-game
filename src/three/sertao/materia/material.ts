@@ -55,6 +55,9 @@ export function criarMaterial(nome: string, a: Ambiente, t: Trechos, opcoes: Mes
       .replace('#include <opaque_fragment>', `
         vec3 saida = outgoingLight; float opaco = diffuseColor.a;
         ${t.depois ?? ''}
+        // A luz difusa do céu esfria os vãos, sem tingir as áreas iluminadas.
+        float sombraFria = 1.0 - smoothstep(0.018, 0.18, dot(saida, vec3(0.21, 0.72, 0.07)));
+        saida *= mix(vec3(1.0), vec3(0.90, 0.99, 1.16), sombraFria);
         // o AgX guarda o matiz do barro e da telha, mas lava: a cor e o contraste voltam antes dele
         saida = pow(max(vec3(0.0), mix(vec3(dot(saida, vec3(0.2126, 0.7152, 0.0722))), saida, 1.30)), vec3(1.16)) * 1.10;
         outgoingLight = ${t.clara === undefined ? 'comNevoa(saida)' : `${t.clara} ? saida : comNevoa(saida)`}; diffuseColor.a = opaco;${t.naBeira === true ? ' outgoingLight = naBeira(outgoingLight);' : ''}

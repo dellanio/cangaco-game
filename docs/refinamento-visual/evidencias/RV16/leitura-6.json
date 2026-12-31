@@ -1,0 +1,14 @@
+{
+"reference":"referencia.jpg",
+"scores":{
+"composition":{"score":2,"capture":"vila-1920.jpg","evidence":"A rua e o açude organizam o núcleo de casas, mas o topo corta o pátio e o menu cobre telhados embaixo, enquanto em panorama-1920.jpg o conjunto cabe com margem."},
+"silhouette":{"score":2,"capture":"ref.png","evidence":"O forno redondo, as duas cumeeiras e o pátio em U identificam edifícios, mas as oficinas cobertas de palha repetem o mesmo contorno e dependem dos anexos."},
+"materials":{"score":2,"capture":"ref.png","evidence":"Palha com fibras, barro com brilho estreito e juntas na alvenaria distinguem as superfícies, mas as faixas verticais se repetem na palha e o couro dos moradores pouco se destaca."},
+"lighting":{"score":2,"capture":"vila-1920.jpg","evidence":"Os beirais sombreiam as fachadas e os moradores projetam contato no chão, mas a sombra ao lado da interrogação encobre a textura da mesa e as sombras longas são discretas."},
+"people":{"score":2,"capture":"passo3-1920.jpg","evidence":"Na segunda fila vermelha os troncos variam em largura, inclinação e guarda, com pés apoiados nos círculos visíveis, enquanto a primeira linha ainda repete posturas e a cavalaria se sobrepõe à direita."},
+"ground":{"score":2,"capture":"ref.png","evidence":"Rachaduras, pedras, capim e reflexos curtos têm escala coerente com as casas, mas o açude guarda uma faixa de transição mais lisa e uniforme que a margem da referência."},
+"depth":{"score":2,"capture":"longe-1920.jpg","evidence":"As casas e as árvores acima da batalha perdem contraste sem sumir, mas o primeiro plano tem menos sobreposição de vegetação e rochas do que a referência."},
+"colour":{"score":2,"capture":"vila-1920.jpg","evidence":"A telha de terracota, o açude azulado e a palha dourada reproduzem a paleta, mas a sombra conserva quase o mesmo tom quente da terra iluminada."},
+"motion":{"score":1,"capture":"passo14-1920.jpg","evidence":"Os cavaleiros viram separadamente, mas os espadachins vermelhos em x≈1085 e 1140 baixam as lâminas juntos em passo2, 8, 14 e 20, repetindo um ciclo de 600 ms."},
+"readability":{"score":2,"capture":"choque-1920.jpg","evidence":"As cores indicam de imediato os dois bandos e a frente de risco, mas o detalhe dos golpes se confunde com as barras e o aviso textual ainda contribui para localizar a ameaça."}
+}}

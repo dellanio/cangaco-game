@@ -85,3 +85,7 @@ Nenhum P0 visual observado. P1 em ordem de prioridade — dar volume às sombras
 Build de avaliação 2f14f2ab. Verificação completa aprovada. Suíte normal com 3.653 testes aprovados e 53 ignorados. Suíte transladada com 3.649 aprovados e 61 ignorados. Inclui saves, sigilo, campanha, rede com dois clientes WebSocket em servidor local e confrontos de até mil soldados na verificação de orçamento. As oito checagens de fontes também passaram. Nas capturas do jogo, arrasto pelas quatro direções, combate de 60 contra 60 e 96 contra 96, primeira onda no passo 2800 e seca no 4200.
 
 Resultados detalhados em docs/refinamento-visual/auditoria-final.md e desempenho.md. A branch principal permanece fora desta entrega.
+
+## RV15 e RV16 · Revisões após auditoria
+
+A [RV15](evidencias/RV15/estudo.md) reuniu as cinco prioridades e recebeu 22/30. A [RV16](evidencias/RV16/estudo.md) teve sete leituras. A última obteve 20/30, com 2 nos dez critérios e sem falha grave observada. As sete técnicas aplicáveis mostraram benefício no [parecer final](evidencias/RV16/tecnicas-7.md). O mínimo continua em 23/30. A integração permanece reprovada. A próxima rodada deve verificar o enquadramento com o menu aberto, o perfil das oficinas e as marcas de uso nas superfícies.

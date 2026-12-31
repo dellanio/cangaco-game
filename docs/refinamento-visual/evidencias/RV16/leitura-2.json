@@ -1,0 +1,15 @@
+{
+  "reference": "referencia.jpg",
+  "scores": {
+    "composition": {"score": 3, "capture": "vila-1920.jpg", "evidence": "Como na referência, o açude separa a fileira superior das oficinas, os caminhos enquadram o miolo e as roças fecham a vista acima do menu, mesmo com o pátio superior cortado."},
+    "silhouette": {"score": 2, "capture": "ref.png", "evidence": "O forno bojudo, o pátio em U e a cumeeira dupla se reconhecem pelo contorno, mas várias oficinas retangulares dependem da cor da cobertura e de pequenos objetos na fachada."},
+    "materials": {"score": 2, "capture": "ref.png", "evidence": "As tábuas, os couros pendurados e a palha têm acabamentos distintos, mas nas telhas do armazém as faixas corridas perdem os ressaltos de cada peça da referência."},
+    "lighting": {"score": 2, "capture": "ref.png", "evidence": "As bandeiras projetam sombras alinhadas e os beirais escurecem as fachadas, mas sob as árvores secas à direita do açude predominam manchas arredondadas que pouco descrevem os galhos ou a hora."},
+    "people": {"score": 2, "capture": "passo2-1920.jpg", "evidence": "Há cavaleiros, lanceiros e combatentes em diferentes fases de golpe, mas a repetição de corpos e chapéus na primeira linha azul reduz a individualidade vista nos trabalhadores da referência."},
+    "ground": {"score": 2, "capture": "vila-1920.jpg", "evidence": "Rachaduras, cascalho e sulcos variam com o uso do solo, mas falta à margem clara do açude a transição estreita de terra úmida e tufos que recorta a água na referência."},
+    "depth": {"score": 2, "capture": "longe-1920.jpg", "evidence": "As bordas de pedra separam patamares e a vegetação se sobrepõe, mas as copas do bosque à esquerda formam discos muito semelhantes, com menos volume entre árvores que na referência."},
+    "colour": {"score": 2, "capture": "ref.png", "evidence": "A água azul-esverdeada contrasta com telha e palha dentro da paleta da referência, embora a terra e os caminhos puxem mais para o bege acinzentado."},
+    "motion": {"score": 2, "capture": "passo3-1920.jpg", "evidence": "De passo0 a passo5, em intervalos de 100 ms, os projéteis avançam e os alvos reagem em instantes distintos, mas vários atiradores azuis à direita sustentam juntos a mesma pose de disparo."},
+    "readability": {"score": 2, "capture": "choque-1920.jpg", "evidence": "Azul e vermelho situam o confronto imediatamente e a trilha fica livre, mas a distância dificulta separar tipos de tropa e, em fase-04-boqueirao-1920.jpg, o texto e a interrogação orientam a ligação da estrada."}
+  }
+}

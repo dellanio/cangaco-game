@@ -28,9 +28,9 @@ export function criarLuz(cena: Scene): Luz {
   const cima = new Vector3(0, Math.cos(a), -Math.sin(a));
   sol.castShadow = true;
   sol.shadow.mapSize.set(2048, 2048);
-  sol.shadow.bias = -0.0006;
-  sol.shadow.normalBias = 0.018;
-  sol.shadow.radius = 1.04;
+  sol.shadow.bias = -0.00028;
+  sol.shadow.normalBias = 0.012;
+  sol.shadow.radius = 0.88;
   sol.shadow.camera.up.set(0, 0, -1);
   cena.add(sol, sol.target, ceu);
   const centro = new Vector3();

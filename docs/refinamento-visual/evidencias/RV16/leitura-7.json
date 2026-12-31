@@ -1,0 +1,55 @@
+{
+  "reference": "referencia.jpg",
+  "scores": {
+    "composition": {
+      "score": 2,
+      "capture": "vila-1920.jpg",
+      "evidence": "O açude e a rua articulam as oficinas, mas o pátio recortado acima e os telhados ocultos pelo menu embaixo só aparecem inteiros em panorama-1920.jpg."
+    },
+    "silhouette": {
+      "score": 2,
+      "capture": "ref.png",
+      "evidence": "O pátio em U, o forno redondo e a cumeeira dupla têm contornos próprios, mas a função das oficinas de palha depende de pequenos anexos."
+    },
+    "materials": {
+      "score": 2,
+      "capture": "ref.png",
+      "evidence": "A palha fibrosa, as telhas com brilho estreito e as juntas de alvenaria se distinguem, embora a palha repita faixas claras e o couro dos trabalhadores tenha pouca definição."
+    },
+    "lighting": {
+      "score": 2,
+      "capture": "vila-1920.jpg",
+      "evidence": "Beirais e moradores assentam sobre sombras coerentes, mas a mesa ao lado da interrogação fica quase preta e as projeções longas se distinguem pouco na vista ortográfica."
+    },
+    "people": {
+      "score": 2,
+      "capture": "passo3-1920.jpg",
+      "evidence": "A dupla vermelha do centro mantém inclinações e guardas distintas e os apoios visíveis coincidem com os círculos, mas os cavalos se sobrepõem na virada à direita."
+    },
+    "ground": {
+      "score": 2,
+      "capture": "ref.png",
+      "evidence": "As pedras, as rachaduras e as marcas claras no açude têm escala plausível, mas a margem ainda forma uma faixa mais lisa que a borda irregular da referência."
+    },
+    "depth": {
+      "score": 2,
+      "capture": "longe-1920.jpg",
+      "evidence": "Árvores e casas ao alto perdem contraste sem desaparecer, mas as sobreposições de pedras e vegetação em primeiro plano são menos marcadas que na referência."
+    },
+    "colour": {
+      "score": 2,
+      "capture": "vila-1920.jpg",
+      "evidence": "Terracota, palha dourada e água azulada se aproximam da referência, mas a terra à sombra mantém quase a mesma dominante quente da rua iluminada."
+    },
+    "motion": {
+      "score": 2,
+      "capture": "passo3-1920.jpg",
+      "evidence": "No recorte x=1052–1179 e y=422–504, a dupla parte de guardas opostas, converge em passo2, 8, 14 e 20 e recupera em direções distintas nas três sequências completas, com ciclo repetido a cada 600 ms."
+    },
+    "readability": {
+      "score": 2,
+      "capture": "choque-1920.jpg",
+      "evidence": "Os bandos e a frente de risco aparecem de imediato, mas barras e sinais de impacto dificultam acompanhar os golpes e o aviso textual complementa a leitura da ameaça."
+    }
+  }
+}

@@ -36,7 +36,7 @@ const SECA: Readonly<Record<string, number>> = { juazeiro: 0.22, umbuzeiro: 0.9,
 /** Lado do pedaco de mapa que nasce e se refaz de uma vez: um quarto de setor, porque aqui ha muita planta por celula. */
 export const CANTEIRO = 8;
 /** Raio da mancha de contato de cada planta, em celulas. */
-const CONTATO: Readonly<Record<string, number>> = { juazeiro: 0.72, umbuzeiro: 0.85, lajedo: 0.62, mandacaru: 0.4, facheiro: 0.4, 'arvore-seca': 0.58, toco: 0.26, muda: 0.2, 'xique-xique': 0.34, macambira: 0.3 };
+const CONTATO: Readonly<Record<string, number>> = { juazeiro: 0.72, umbuzeiro: 0.85, lajedo: 0.62, mandacaru: 0.4, facheiro: 0.4, 'arvore-seca': 0.30, toco: 0.26, muda: 0.2, 'xique-xique': 0.34, macambira: 0.3 };
 
 interface Pe { modelo: string; gx: number; gz: number; escala: number }
 
@@ -150,12 +150,12 @@ export function criarVegetacao(cena: Scene, a: Ambiente, acervo: Acervo, alturas
     if (d < -0.8 || d > 2) return;
     const moita = 0.5 + 0.5 * Math.sin(gx * 1.7 + Math.sin(gz * 1.1) * 2);
     for (let k = 0; k < 1 + denso * 3; k += 1) {
-      if (daCelula(gx, gz, 70 + k) > moita * 0.8) continue;
+      if (daCelula(gx, gz, 70 + k) > moita * 0.93) continue;
       const x = gx + daCelula(gx, gz, 80 + k); const z = gz + daCelula(gx, gz, 90 + k);
       const perto = alturas.daAgua(x, z);
-      if (perto < -0.12 || perto > 1.10 || solo.ocupado(x, z) > 0.22) continue;
+      if (perto < -0.25 || perto > 1.20 || solo.ocupado(x, z) > 0.22) continue;
       const v = daCelula(gx, gz, 100 + k);
-      por(CAPIM, x, alturas.em(x, z) - 0.02, z, v * 6.283, 1.25 + v * 1.15, 0.32 + v * 0.12, 0.35 + v * 0.09, 0.24, 1.12);
+      por(CAPIM, x, alturas.em(x, z) - 0.02, z, v * 6.283, 1.46 + v * 1.22, 0.32 + v * 0.12, 0.35 + v * 0.09, 0.24, 1.12);
     }
   }
 

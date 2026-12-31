@@ -1,0 +1,55 @@
+{
+  "reference": "referencia.jpg",
+  "scores": {
+    "composition": {
+      "score": 2,
+      "capture": "vila-1920.jpg",
+      "evidence": "A rua, o açude e as oficinas organizam a vila como na referência, mas a fileira superior corta o pátio e a borda inferior deixa só fragmentos de duas casas acima do menu."
+    },
+    "silhouette": {
+      "score": 2,
+      "capture": "ref.png",
+      "evidence": "O forno redondo, o pátio em U e o armazém de duas cumeeiras se distinguem pelo perfil, mas as pequenas oficinas retangulares dependem mais dos acessórios e da cor da cobertura."
+    },
+    "materials": {
+      "score": 3,
+      "capture": "ref.png",
+      "evidence": "As telhas variam de tom por fiada, a palha revela fibras claras e as juntas escurecem na alvenaria do forno, com detalhe comparável ao modelo mesmo onde a cerâmica brilha menos."
+    },
+    "lighting": {
+      "score": 2,
+      "capture": "ref.png",
+      "evidence": "A sombra toca os apoios da cobertura de palha e preserva detalhe nas fachadas, mas forma manchas arredondadas sob as oficinas e recorta menos os volumes que na referência."
+    },
+    "people": {
+      "score": 2,
+      "capture": "choque-1920.jpg",
+      "evidence": "Há montarias, infantaria, chapéus e posições de braços distintas, mas os espadachins da frente repetem mais o porte e o gesto que os moradores dispersos do modelo."
+    },
+    "ground": {
+      "score": 3,
+      "capture": "vila-1920.jpg",
+      "evidence": "Na escala da referência, a estrada tem margens gastas, os sulcos recebem sombra e as fendas da área seca cedem a uma faixa úmida junto aos reflexos claros da água."
+    },
+    "depth": {
+      "score": 2,
+      "capture": "grande-1920.jpg",
+      "evidence": "O barranco separa a vila da tropa e as copas se sobrepõem à esquerda, mas em longe-1920.jpg os caminhos e as manchas de rocha têm contraste muito semelhante de alto a baixo."
+    },
+    "colour": {
+      "score": 2,
+      "capture": "ref.png",
+      "evidence": "O ocre, a palha, o tijolo e o azul esverdeado do açude acompanham a referência, embora sob os beirais predomine o mesmo marrom quente da terra exposta."
+    },
+    "motion": {
+      "score": 2,
+      "capture": "passo3-1920.jpg",
+      "evidence": "De passo0 a passo5 os cavaleiros da direita giram enquanto espadas e impactos alternam na frente, mas o par vermelho muda de rumo em poucos quadros e quase se sobrepõe."
+    },
+    "readability": {
+      "score": 2,
+      "capture": "fase-04-boqueirao-1920.jpg",
+      "evidence": "A missão e o caminho do açude aparecem de imediato e os bandos se separam mesmo em longe-1920.jpg, mas a ligação pedida depende do aviso escrito e parte da passagem está encoberta pela exploração."
+    }
+  }
+}

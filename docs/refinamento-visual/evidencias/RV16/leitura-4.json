@@ -1,0 +1,15 @@
+{
+  "reference": "referencia.jpg",
+  "scores": {
+    "composition": {"score":2,"capture":"vila-1920.jpg","evidence":"A estrada clara organiza a vila em torno do açude, como na referência, mas o limite superior corta o pátio e a construção central e a faixa de casas de baixo encosta no menu."},
+    "silhouette": {"score":2,"capture":"ref.png","evidence":"O forno arredondado, o pátio em U e a cobertura dupla se distinguem pelo perfil, mas várias oficinas de palha repetem o mesmo retângulo e dependem dos acessórios para identificação."},
+    "materials": {"score":2,"capture":"ref.png","evidence":"As telhas têm sulcos brilhantes, a palha é fosca e a alvenaria do pátio tem juntas, mas a repetição das faixas nas coberturas substitui parte do desgaste irregular da referência."},
+    "lighting": {"score":2,"capture":"vila-1920.jpg","evidence":"Os beirais sombreiam as fachadas e os pés têm contato com a terra, embora a projeção atrás das casas seja bem menos legível que a sombra lateral da referência."},
+    "people": {"score":1,"capture":"passo2-1920.jpg","evidence":"A montaria se distingue do infante, mas os soldados de chapéu da fileira central repetem corpo, postura e gesto ao longo da frente, sem a diversidade de poses dos moradores na referência."},
+    "ground": {"score":2,"capture":"ref.png","evidence":"Capim ralo, pedras de tamanhos diferentes e rachaduras interrompem a terra seca na escala das casas, mas o açude exibe faixas claras longas e paralelas em vez das pequenas ondulações da referência."},
+    "depth": {"score":1,"capture":"longe-1920.jpg","evidence":"As casas ao alto e a tropa no centro conservam contornos escuros e nítidos sobre o mesmo plano, sem a separação entre vegetação próxima e vila ao fundo da referência."},
+    "colour": {"score":2,"capture":"vila-1920.jpg","evidence":"A terracota, a palha e o azul esverdeado do açude recuperam a paleta da referência, embora as ruas e as áreas de sombra compartilhem um tom de areia mais uniforme."},
+    "motion": {"score":1,"capture":"passo3-1920.jpg","evidence":"De passo0 a passo5, a cavalaria da direita manobra em ritmos diferentes, mas a linha central de infantes ergue e baixa as lâminas quase em bloco e repete os mesmos sinais de impacto."},
+    "readability": {"score":2,"capture":"choque-1920.jpg","evidence":"Os bandos azul e vermelho e a linha de encontro são imediatos, mas as barras se misturam aos chapéus no lado esquerdo da frente e a indicação de perigo também depende do aviso no canto superior direito."}
+  }
+}

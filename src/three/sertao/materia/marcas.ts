@@ -19,7 +19,10 @@ void main() {
   float folga = iForma.w == 0.0 ? iMais.x : iForma.w > 7.5 && iForma.w < 9.5 ? 0.0 : 0.12;
   vec2 q = position.xz * (iForma.xy + folga);
   // A mancha sem giro pode se prolongar para o norte sem aumentar o lote.
-  if (iForma.w == 0.0) q.y -= iMais.y * (0.5 - 0.5 * position.z);
+  if (iForma.w == 0.0) {
+    q.y -= iMais.y * (0.5 - 0.5 * position.z);
+    if (iMais.y > 0.0 && iForma.x < 0.2) q.x *= 1.45;
+  }
   float c = cos(iForma.z); float s = sin(iForma.z);
   vec2 centro = mix(iDe.xy, iDe.zw, uFracao);
   vec2 p = centro + vec2(c * q.x + s * q.y, -s * q.x + c * q.y);
@@ -68,17 +71,24 @@ void main() {
   int tipo = int(vTipo + 0.5);
   float a = 0.0; vec3 cor = vTinta.rgb;
   if (tipo == 0) {
-    float d = caixa(vLocal, vMeia, min(vMeia.x, vMeia.y));
+    // Paredes seguem os cantos do lote. Pés e troncos mantêm a base redonda.
+    float raio = min(vMeia.x, vMeia.y);
+    if (vMais.y > 0.0 && vMeia.x >= 0.2) raio = min(raio, 0.085);
+    float d = caixa(vLocal, vMeia, raio);
     float k = 1.0 - clamp(d / vMais.x, 0.0, 1.0);
     a = k * k * (3.0 - 2.0 * k);
     if (vMais.y > 0.0) {
       float norte = clamp(-vLocal.y, 0.0, vMais.y);
       float curso = norte / vMais.y;
-      float borda = caixa(vLocal + vec2(0.0, norte), vMeia, min(vMeia.x, vMeia.y));
+      float borda = caixa(vLocal + vec2(0.0, norte), vMeia, raio);
       // O volume dos ombros é mais largo do que o apoio junto às botas.
-      float ombros = (1.0 - step(0.2, vMeia.x)) * smoothstep(0.18, 0.72, curso);
-      float penumbra = 1.0 - smoothstep(-0.035, vMais.x, borda - 0.065 * ombros);
-      a = max(a, penumbra * (0.88 - 0.23 * curso) * (1.0 - 0.82 * uChuva));
+      bool pessoa = vMeia.x < 0.2;
+      float ombros = smoothstep(0.08, 0.55, curso) * (1.0 - smoothstep(0.66, 0.91, curso));
+      float aba = smoothstep(0.82, 0.99, curso);
+      float volume = pessoa ? 0.13 * ombros + 0.092 * aba : 0.0;
+      float penumbra = 1.0 - smoothstep(-0.032, vMais.x, borda - volume);
+      float forca = pessoa ? 0.95 - 0.13 * curso : 0.72 - 0.48 * curso;
+      a = max(a, penumbra * forca * (1.0 - 0.82 * uChuva));
     }
   } else if (tipo == 1) {
     float d = length(vLocal) - vMeia.x;

@@ -1,0 +1,14 @@
+{
+"reference":"referencia.jpg",
+"scores":{
+"composition":{"score":2,"capture":"vila-1920.jpg","evidence":"O açude e a rua principal dividem a vila em faixas claras, mas o enquadramento corta o pátio acima e esconde parte das últimas casas sob o menu, com menos respiro que na referência."},
+"silhouette":{"score":2,"capture":"ref.png","evidence":"O pátio em U, o telhado duplo e o forno de barro têm perfis distintos, mas as oficinas de palha retangulares dependem de pequenos acessórios para se diferenciar."},
+"materials":{"score":2,"capture":"ref.png","evidence":"A cerâmica tem reflexos em faixas e a palha difunde a luz, mas a repetição dos telhados e a pouca distinção do couro nos trabalhadores ficam aquém do desgaste da referência."},
+"lighting":{"score":2,"capture":"vila-1920.jpg","evidence":"Os beirais escurecem as fachadas e os pés tocam a terra, mas a projeção atrás das edificações é discreta e a área junto à oficina marcada perde detalhe."},
+"people":{"score":1,"capture":"passo3-1920.jpg","evidence":"Variam o diâmetro dos chapéus e a inclinação do tronco, mas a fileira vermelha acima do contato repete porte e postura da espada, sem a diversidade gestual da referência."},
+"ground":{"score":2,"capture":"ref.png","evidence":"A água tem reflexos curtos e a terra varia entre crosta rachada, pedras e capim, mas o limite do açude ainda forma uma faixa lisa sem os pequenos recortes da margem de referência."},
+"depth":{"score":2,"capture":"longe-1920.jpg","evidence":"Casas, rochas e copas acima do combate perdem contraste sem sumir, embora os telhados fiquem mais esbranquiçados que na referência, como se vê também em panorama-1920.jpg."},
+"colour":{"score":2,"capture":"vila-1920.jpg","evidence":"A palha dourada, a telha vermelha e o azul do açude se aproximam da referência, mas a luz mantém a mesma dominante terrosa na rua e nas sombras da vila."},
+"motion":{"score":1,"capture":"passo2-1920.jpg","evidence":"Em passo0–5 a cavalaria da direita vira em momentos diferentes, mas vários soldados vermelhos contíguos erguem as lâminas juntos em passo1 e baixam em passo2, com impactos simultâneos."},
+"readability":{"score":2,"capture":"fase-04-boqueirao-1920.jpg","evidence":"A missão e a casa com interrogação são legíveis de imediato, mas a ligação com as casas do alto atravessa uma área ainda escura e depende do aviso textual."}
+}}
