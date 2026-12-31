@@ -136,7 +136,9 @@ void main() {
     cor = mix(vec3(0.030, 0.016, 0.010), vTinta.rgb, 1.0 - smoothstep(-0.5, 0.5, (r - 0.86) / w));
     cor = mix(cor, vec3(0.030, 0.016, 0.010), 1.0 - smoothstep(-0.5, 0.5, (d - 1.0 * w) / w));
     cor = mix(cor, vec3(0.95, 0.86, 0.66), 1.0 - smoothstep(-0.5, 0.5, d / w));
-    a = 1.0 - smoothstep(-0.5, 0.5, (r - 0.97) / w);
+    // Deixar a silhueta aparecer no fundo do disco, preservando a arma e a borda.
+    float tinta = max(smoothstep(0.65, 0.86, r), 1.0 - smoothstep(0.0, w, d));
+    a = mix(0.42, 1.0, tinta) * (1.0 - smoothstep(-0.5, 0.5, (r - 0.97) / w));
   } else if (tipo == 18) {
     // quem fere de perto: a ponta virada para ele, com beira de osso e um fio escuro por fora
     vec2 q = vLocal / vMeia;

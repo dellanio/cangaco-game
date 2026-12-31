@@ -12,7 +12,7 @@ export const DE_LONGE_PX = 30;
 /** Bando com menos gente a vista que isto ja se le pelos corpos. */
 export const MINIMO_DO_BANDO = 4;
 /** Meio lado do simbolo, em pontos da tela: nao muda com o zoom. */
-export const MEIO_SIMBOLO_PX = 13;
+export const MEIO_SIMBOLO_PX = 9;
 
 /** Quem luta contra cavalo com vantagem e quem traz a arma comprida. */
 export function classeDaTropa(tipo: string): ClasseDoBando | null {

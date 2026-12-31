@@ -15,8 +15,8 @@ export function aberturaDaFase(v: Vista, pontos: readonly Ponto[], vila: boolean
   const seno = Math.sin(v.inclinacao * Math.PI / 180);
   // A mesa militar inicia recolhida. Reserva adicional ao norte para telhados e relevo.
   const topo = vila ? 152 : 104;
-  const recolher = vila && (sul - norte + 2) * seno * PX_POR_CELULA.min > v.altura - topo - 270;
-  const base = vila && !recolher ? 270 : 96;
+  const recolher = vila && (sul - norte + 2) * seno * 25 > v.altura - topo - 288;
+  const base = vila && !recolher ? 288 : 96;
   const lateral = 312;
   const zoom = Math.max(PX_POR_CELULA.min, Math.min(PX_POR_CELULA.inicial,
     Math.floor((v.largura - lateral - 180) / (leste - oeste + 2)),

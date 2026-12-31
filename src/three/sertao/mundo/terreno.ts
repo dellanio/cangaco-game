@@ -145,32 +145,36 @@ float entra(float peso, float alto) { return smoothstep(0.0, 1.0, clamp(peso * 2
   vec4 forma = (0.5 - texture2D(uFormas, w / uMapa)) * 3.0;
   float treme = (r2.r - 0.5) * 0.60 + (r4.g - 0.5) * 0.36;
   // barro gretado: o fundo de uma poca que secou, em placas claras de beira levantada
-  float seco = (1.0 - smoothstep(-0.34, 0.16, forma.g + treme)) * limpo;
+  float seco = (1.0 - smoothstep(-0.61, 0.38, forma.g + treme + (r1.g - 0.5) * 0.80)) * limpo;
   if (seco > 0.01) {
     vec4 p = ladrilho(w * 1.9 + (r4.xy - 0.5) * 0.5, 1.5);
     float risco = 0.05 + 0.9 / uPx;
     vec3 a = fotoDa(1.0, w, 0.30) * vec3(1.88, 1.80, 1.62) * mix(0.84, 1.14, p.y);
     a *= 1.0 + 0.20 * (1.0 - smoothstep(risco, risco + 0.22, p.x)) * smoothstep(-0.1, 0.4, p.w) - 0.10 * smoothstep(0.0, 0.4, -p.w);
     a = mix(a, vec3(0.062, 0.041, 0.027), (1.0 - smoothstep(risco * 0.5, risco + 0.05, p.x)) * 0.86);
-    float k = seco * mix(0.94, 0.72, afasta); cor = mix(cor, a, k); rel = mix(rel, vec3(0.5, 0.5, 0.92), k);
+    float k = seco * mix(0.78, 0.55, afasta); cor = mix(cor, a, k); rel = mix(rel, vec3(0.5, 0.5, 0.92), k);
   }
   // leito seco: areia lavada no fundo, barranco baixo nos dois lados e o seixo que a enxurrada largou perto da beira
-  float noLeito = forma.b + treme * 0.85;
-  float barranco = (1.0 - smoothstep(0.05, 0.34, abs(noLeito - 0.06))) * limpo;
+  // Sedimento entre capim e seixos. A enxurrada não deixa uma borda de largura constante.
+  float ravina = smoothstep(0.30, 0.69, r1.a * 0.68 + r2.b * 0.32);
+  float noLeito = forma.b + treme * 1.28 + (ravina - 0.5) * 0.48;
+  float aluviao = (1.0 - smoothstep(-0.22, 0.96, noLeito)) * limpo;
+  cor *= mix(vec3(1.0), vec3(1.17, 1.04, 0.86), aluviao);
+  float barranco = (1.0 - smoothstep(0.04, 0.52, abs(noLeito - 0.06))) * limpo;
   if (barranco > 0.01) {
     float desce = texture2D(uFormas, (w + vec2(0.0, 0.17)) / uMapa).b - texture2D(uFormas, (w - vec2(0.0, 0.17)) / uMapa).b;
     leira.y += desce * 7.0 * barranco;
-    cor *= 1.0 - barranco * (0.34 - 1.85 * clamp(desce, -0.16, 0.16));
+    cor *= 1.0 - barranco * (0.16 - 2.25 * clamp(desce, -0.13, 0.18));
   }
-  float leito = (1.0 - smoothstep(-0.10, 0.08, noLeito)) * limpo;
+  float leito = (1.0 - smoothstep(-0.44, 0.34, noLeito)) * limpo;
   if (leito > 0.01) {
     vec3 a = fotoDa(2.0, w, 0.34) * vec3(1.06, 1.02, 0.96);
     a *= 1.0 + 0.09 * sin(noLeito * 21.0 + r2.g * 7.0 + r1.r * 9.0) * (1.0 - deLonge());
-    cor = mix(cor, a, leito * mix(0.94, 0.66, afasta)); rel = mix(rel, relevoDa(2.0, w, 0.34), leito);
+    cor = mix(cor, a, leito * mix(0.77, 0.43, afasta) * (1.0 - 0.34 * ravina)); rel = mix(rel, relevoDa(2.0, w, 0.34), leito);
     for (int i = 0; i < 2; i++) {
       vec4 p = ladrilho(w * (i == 0 ? 2.3 : 4.4) + float(i) * 9.7, 1.5);
       float raio = 0.22 + 0.20 * smoothstep(0.45, 0.80, p.y);
-      float fica = step(mix(0.66, 0.50, smoothstep(-0.60, -0.15, noLeito)), p.y) * (1.0 - smoothstep(-0.10, 0.0, noLeito));
+      float fica = leito * step(mix(0.78, 0.58, smoothstep(-0.60, -0.15, noLeito)), p.y) * (1.0 - smoothstep(-0.10, 0.0, noLeito));
       float longe = length(p.zw * vec2(1.0, 1.25));
       cor *= 1.0 - 0.45 * fica * limpo * (1.0 - smoothstep(raio, raio + 0.14, length((p.zw + vec2(0.0, 0.07)) * vec2(1.0, 1.25))));
       vec3 pedrinha = mix(vec3(0.070, 0.064, 0.058), vec3(0.165, 0.146, 0.122), smoothstep(0.50, 0.72, p.y)) * (1.0 + 1.6 * clamp(p.w, -0.3, 0.3));
@@ -181,8 +185,8 @@ float entra(float peso, float alto) { return smoothstep(0.0, 1.0, clamp(peso * 2
   float naLaje = forma.r + treme * 0.75;
   float emVolta = (1.0 - smoothstep(0.0, 0.26, naLaje)) * limpo;
   if (emVolta > 0.01) {
-    cor *= 1.0 - 0.34 * emVolta;
-    float chapa = (1.0 - smoothstep(-0.07, 0.03, naLaje)) * limpo;
+    cor *= 1.0 - 0.19 * emVolta;
+    float chapa = (1.0 - smoothstep(-0.34, 0.16, naLaje)) * limpo;
     vec4 p = ladrilho(w * 0.58 + (r2.zw - 0.5) * 0.7 + (r4.xy - 0.5) * 0.25 + 31.0, 2.0);
     vec3 a = fotoDa(4.0, w, 0.29) * mix(0.98, 1.30, smoothstep(0.30, 0.70, p.y)) * vec3(1.05, 1.0, 0.94);
     a = mix(a, a * vec3(1.24, 1.22, 1.08), smoothstep(0.54, 0.68, r5.a * 0.6 + r2.r * 0.4) * 0.7);
@@ -264,7 +268,7 @@ float entra(float peso, float alto) { return smoothstep(0.0, 1.0, clamp(peso * 2
   cor *= mix(vec3(1.0), mix(vec3(0.76, 0.72, 0.67), vec3(1.22, 1.16, 1.06), manchaDePo) * (0.91 + 0.18 * poeira), 1.0 - rua);
   // Realça somente os declives do relevo da malha, sem mexer na altura física.
   vec3 faceDoSolo = normalize((vec4(normal, 0.0) * viewMatrix).xyz);
-  cor *= 1.0 + clamp(faceDoSolo.z * 0.70, -0.30, 0.25) * limpo;
+  cor *= 1.0 + clamp(faceDoSolo.z * 1.08, -0.39, 0.30) * limpo;
   // Variação de argila em escala larga, sem nova amostra e sem tingir a rua.
   cor *= mix(vec3(1.0), mix(vec3(1.06, 0.93, 0.84), vec3(0.92, 1.04, 1.08), r3.g), 1.0 - rua);
   cor *= 1.0 + rua * 0.12;

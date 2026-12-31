@@ -667,3 +667,4 @@
 #gibao[data-em-batalha][data-mesa-recolhida]:not(:has(#objetivos-da-fase:not([hidden]))) #barra-rapida img { width: 30px; height: 30px; }
 #gibao[data-em-batalha][data-mesa-recolhida]:not(:has(#objetivos-da-fase:not([hidden]))) #barra-rapida .valor { font-size: 17px; }
 #gibao[data-em-batalha][data-mesa-recolhida]:not(:has(#objetivos-da-fase:not([hidden]))) #barra-rapida .item::after { font-size: 12px; }
+#gibao #ajuda h2::after { content: "Role para ler ↓"; float: right; font: 700 14px/2 var(--fonte-corpo); color: #674225; }

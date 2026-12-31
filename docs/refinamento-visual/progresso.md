@@ -49,3 +49,12 @@ Leitura cega de 22/30 e arte de 7,2. Sem P0 ou P1 observado. Reprovadas a rugosi
 - materia/peca.ts e mundo/agua.ts. Separar o brilho da telha lisa da difusão da palha. Usar as ondulações para interromper a reflexão do céu e atenuar a faixa fixa de espuma. Comparar ab3 e ab9 com ref.
 - gente/corpo.ts. O apoio voltava à fase inicial da unidade ao ganhar velocidade. Conservar a posição no ciclo quando as duas poses têm passada. Novo teste em K-ARTE-PILOTO-CORPO. Conferir mov0 a mov5.
 - interface/gibao.css. Aviso de estrada com duas linhas tocando a borda. Reservar mais altura e centralizar o ícone. Conferir Boqueirão.
+
+## RV14 · Quinta rodada
+
+A quarta avaliação marcou 18/30. A telha passou a se distinguir da palha, mas a luz no açude ainda era discreta e apareceram três prioridades altas. Os pareceres são de avaliadores diferentes. A variação de nota não mede isoladamente a mudança do código.
+
+- mundo/terreno.ts. Os seixos e os polígonos de barro se repetiam com bordas duras. A transição agora recebe sedimento, variação de largura e densidade, com luz e sombra assimétricas nos barrancos. Sem alterar passabilidade.
+- mundo/contato.ts e mundo/agua.ts. A mancha do tronco e a da casa avançam para o norte, no rumo da sombra. O leito mais escuro separa as cristas claras. Rever ab9, ab5 e ref.
+- sinais/bandos.ts e materia/marcas.ts. Um disco opaco de 26 px cobria corpos a 22 px por célula. O disco passa a 18 px com fundo translúcido. Conservados arma, borda e centro dos membros visíveis. Conferir longe e grande, incluindo a perda possível de leitura do emblema.
+- visao/abertura.ts e interface/gibao.css. Mais folga junto à mesa e indicação explícita de rolagem. Conferir fase 04 e ajuda. A área descoberta depende da simulação e segue inalterada.

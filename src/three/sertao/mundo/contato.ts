@@ -41,7 +41,7 @@ export function criarContato(cena: Scene, a: Ambiente, fracao: IUniform<number>)
   return {
     plantas: {
       limpar() { paradas.limpar(); },
-      por(x, z, raio) { paradas.por(MARCA.mancha, x, z, x, z, raio * 0.35, raio * 0.30, 0, ER, EG, EB, 0.49, raio * 0.52); },
+      por(x, z, raio) { paradas.por(MARCA.mancha, x, z - raio * 0.30, x, z - raio * 0.30, raio * 0.39, raio * 0.53, 0, ER, EG, EB, 0.54, raio * 0.52); },
       enviar() { paradas.enviar(); },
     },
     cenario: {
@@ -61,7 +61,7 @@ export function criarContato(cena: Scene, a: Ambiente, fracao: IUniform<number>)
         const k = Math.min(1, p.obra * 3);
         if (p.obra < RISCO_ATE) casas.por(MARCA.cal, (x0 + x1) / 2, (z0 + z1) / 2, (x0 + x1) / 2, (z0 + z1) / 2, (x1 - x0) / 2 - 0.12, (z1 - z0) / 2 - 0.12, 0, CR, CG, CB, 0.9 * (1 - p.obra / RISCO_ATE) ** 0.5);
         // o corpo da casa ocupa o fundo do lote; a faixa da porta fica clara
-        casas.por(MARCA.mancha, (x0 + x1) / 2, (z0 + z1) / 2 - 0.22, (x0 + x1) / 2, (z0 + z1) / 2 - 0.22, (x1 - x0) / 2 - 0.26, (z1 - z0) / 2 - 0.42, 0, ER, EG, EB, (p.obra < 1 ? 0.29 : 0.56) * k, 0.32);
+        casas.por(MARCA.mancha, (x0 + x1) / 2, (z0 + z1) / 2 - 0.34, (x0 + x1) / 2, (z0 + z1) / 2 - 0.34, (x1 - x0) / 2 - 0.26, (z1 - z0) / 2 - 0.42, 0, ER, EG, EB, (p.obra < 1 ? 0.29 : 0.63) * k, 0.32);
       }
       for (let i = 0; i < pilhas.length; i += 2) vivas.por(MARCA.mancha, pilhas[i]!, pilhas[i + 1]!, pilhas[i]!, pilhas[i + 1]!, 0.12, 0.07, 0, ER, EG, EB, 0.55, 0.2);
       for (const c of gente.vivos.values()) {

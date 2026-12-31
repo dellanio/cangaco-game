@@ -4248,3 +4248,7 @@ Segunda avaliação cega 19/30. Nova rodada de ajustes de minimapa, barra de com
 ## RV14 · Materiais e passada
 
 A terceira leitura chegou a 22/30. Outro passe separa a resposta da telha e da palha, recorta a luz no açude, conserva a passada e amplia a tira de estrada.
+
+## RV14 · Campo de batalha
+
+Quarta leitura de 18/30. Refeito o encontro da terra com a pedra, a projeção das sombras de contato e o tamanho dos símbolos de grupo. A quinta série compara também as aberturas com a câmera original.
