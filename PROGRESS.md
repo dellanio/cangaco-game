@@ -4191,3 +4191,7 @@ Movidas as 18 linhas da seção 12 para docs/propostas/2026-12-31-tarefas-arquiv
 ### 2026-12-31 — T05, retira placa da partida e mantém Apagar roça
 Aceite c5f3f5ce. #logo segue como âncora da ajuda. Build e fotos.mjs passaram nas duas resoluções após corrigir no roteiro o ç corrompido pelo terminal. Oito fotos inspecionadas, placa só no menu. Chromium local agora recebe opções válidas e a saída aceita HUD_SAIDA. Sem regerar o kit.
 Evidências em docs/propostas/evidencias/hud-gibao/t05/. Aguardando OK do operador.
+
+### 2026-12-31 — T06, refina papel e botões da partida
+Inspecionados fala, opções e quartel nos dois tamanhos. Reuso de cantoneira e divisor, couro para ações secundárias, foco duplo e bloqueio dessaturado. Mantida a borda da folha original, sem gerar peças. Ícones de 26 px elevavam a mesa a 241/244 px. Com 20 px sem preenchimento e fundo claro, quartel.mjs passou com 217,2/214 px, margem 16, nove retratos, contraste mínimo 8,42:1, foco, bloqueio e formação em movimento.
+Evidências em docs/propostas/evidencias/hud-gibao/t06/. Aguardando OK do operador.

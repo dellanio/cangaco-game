@@ -519,3 +519,42 @@
   #gibao #menu-build .subabas { --encaixe: 22px; --ponta: 32px; }
   #gibao #menu-build .subaba[aria-selected="true"]::after { inset-inline: 12px; }
 }
+
+/* Folhas de leitura. O ornamento fica na moldura, longe da escrita. */
+#gibao #falas .caixa { position: relative; }
+#gibao #falas .caixa, #gibao[data-corpo="opcoes"]:not([data-mesa-recolhida]) #corpo-aba {
+  --remate: url('/sertao-novo/gibao/cantoneira.webp');
+  --entalhe: url('/sertao-novo/gibao/divisor.webp');
+}
+#gibao #falas .caixa::after, #gibao[data-corpo="opcoes"]:not([data-mesa-recolhida]) #corpo-aba::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: var(--remate) right top / 46px 39px no-repeat,
+    var(--entalhe) center 12px / 32% 15px no-repeat;
+  filter: drop-shadow(0 1px 1px #38190070);
+}
+#gibao #falas .caixa::before, #gibao[data-corpo="opcoes"]:not([data-mesa-recolhida]) #corpo-aba::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; transform: rotate(180deg);
+  background: var(--remate) right top / 46px 39px no-repeat,
+    var(--entalhe) center 12px / 32% 15px no-repeat;
+}
+#gibao #falas .conteudo, #gibao #opcoes {
+  background: radial-gradient(ellipse at center, #fffae553, transparent 76%);
+}
+#gibao #falas .fala .retrato { border: 1px solid #59311a; outline: 1px solid #91613e; outline-offset: 3px; }
+#gibao #falas .fala strong { letter-spacing: .02em; }
+#gibao #opcoes :is(h2,h3) { padding-bottom: 2px; border-bottom: 1px solid #915c304f; }
+#gibao #falas button[data-acao="pular"],
+#gibao :is(#opcoes, #opcoes-de-som, #ajuda, #gavetas) button:not([data-acao="reiniciar"], [data-acao="desistir"], :disabled, [aria-disabled="true"], [aria-pressed="true"]) {
+  border-image: var(--escuro-de-botao); color: var(--creme); text-shadow: 0 1px 2px #251005;
+}
+#gibao #opcoes button[aria-pressed="true"]:enabled { border-image: var(--terracota-de-botao); color: #fff4de; }
+#gibao :is(#opcoes, #falas, #gavetas, #opcoes-de-som) button:is(:disabled, [aria-disabled="true"]) {
+  cursor: not-allowed; filter: saturate(.32); color: #dac9ac;
+}
+#gibao :is(#opcoes, #falas, #gavetas, #opcoes-de-som) button:focus-visible {
+  outline: 2px solid #482110 !important; outline-offset: 2px;
+}
+#gibao #painel-predio[data-tipo="barracks"]:has(.grade-de-botoes) .gaveta .item img {
+  width: 20px; height: 20px; padding: 0; background: #f1d9ae; border-radius: 3px;
+  image-rendering: auto;
+}
