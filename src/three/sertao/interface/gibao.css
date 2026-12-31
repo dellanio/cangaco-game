@@ -558,3 +558,22 @@
   width: 20px; height: 20px; padding: 0; background: #f1d9ae; border-radius: 3px;
   image-rendering: auto;
 }
+
+/* A cor acompanha o ciclo, mas o nome e a contagem continuam explícitos. */
+#gibao #relogio-do-sol { --estacao: #edba67; }
+#gibao #relogio-do-sol[data-estacao="inverno"] { --estacao: #92daca; }
+#gibao #relogio-do-sol[data-estacao="transicaoSeca"] { --estacao: #d2cc86; }
+#gibao #relogio-do-sol[data-estacao="transicaoChuva"] { --estacao: #b1d699; }
+#gibao #relogio-do-sol .legenda { color: var(--creme); bottom: 390px; }
+#gibao #relogio-do-sol .legenda::before {
+  content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 7px;
+  background: var(--estacao); transform: rotate(45deg); box-shadow: 1px 1px 2px #170903;
+}
+#gibao #minimapa {
+  background: url('/sertao-novo/gibao/cantoneira.webp') top right / 16% auto no-repeat;
+}
+#gibao #minimapa:hover ~ #relogio-do-sol .mostrador,
+#gibao:has(#minimapa:hover) #relogio-do-sol .mostrador { opacity: 0; }
+@media (max-width: 1500px), (max-height: 860px) {
+  #gibao #relogio-do-sol .legenda { bottom: 290px; left: 16px; }
+}

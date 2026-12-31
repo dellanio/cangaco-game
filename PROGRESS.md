@@ -4195,3 +4195,7 @@ Evidências em docs/propostas/evidencias/hud-gibao/t05/. Aguardando OK do operad
 ### 2026-12-31 — T06, refina papel e botões da partida
 Inspecionados fala, opções e quartel nos dois tamanhos. Reuso de cantoneira e divisor, couro para ações secundárias, foco duplo e bloqueio dessaturado. Mantida a borda da folha original, sem gerar peças. Ícones de 26 px elevavam a mesa a 241/244 px. Com 20 px sem preenchimento e fundo claro, quartel.mjs passou com 217,2/214 px, margem 16, nove retratos, contraste mínimo 8,42:1, foco, bloqueio e formação em movimento.
 Evidências em docs/propostas/evidencias/hud-gibao/t06/. Aguardando OK do operador.
+
+### 2026-12-31 — T07, distingue estações e libera os cantos do minimapa
+Cor do terreno pelo ciclo do relógio, ruas reais mais claras, antes da névoa. Aro e medalhão cedem ao ponteiro. Vila seca e campanha no inverno inspecionadas. mapa.mjs confirmou quatro vistas diferentes nos quatro cantos por resolução, 23 unidades e nenhum prédio inimigo visível no recorte. 28 testes de seis arquivos passaram (mapa, tropas, ameaça, névoa e HUD). Sem partida em rede.
+Evidências em docs/propostas/evidencias/hud-gibao/t07/. Aguardando OK do operador.

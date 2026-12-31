@@ -1,4 +1,5 @@
 // K-TELA-HUD-GIBAO-ENTALHE — o minimapa do sertao: o terreno sem serrilhado, a mata em pe e as ruas da vila, por baixo da nevoa. So le o estado.
+import { faseNoTick } from '../../../sim/clima';
 import type { ArteDoMinimapa } from '../../../ui/minimapa';
 
 export interface Ponto { readonly x: number; readonly y: number }
@@ -28,7 +29,14 @@ export function arteDoMinimapa(): ArteDoMinimapa {
       // a mata muda devagar: conta-se de novo a cada cinco segundos de jogo, ou quando a partida troca
       if (mata === null || s.tick < mata.passo || s.tick - mata.passo >= 50) mata = { passo: s.tick, tiles: tilesDoRecurso(s.recursos, 'tree') };
       const em = (x: number, y: number): readonly [number, number] => [e.x0 + x * e.pxPorTile, e.y0 + y * e.pxPorTile];
-      pincel.fillStyle = '#c9ab7a';
+      // A lavagem cobre só o terreno. Névoa, tropas e vista são desenhadas depois.
+      const fase = faseNoTick(s.tick)?.id;
+      if (fase) {
+        pincel.fillStyle = fase === 'inverno' ? '#357d684a' : fase === 'seca' ? '#dd8b354a'
+          : fase === 'transicaoSeca' ? '#bc9a4433' : '#72995338';
+        pincel.fillRect(e.x0, e.y0, pincel.canvas.width - 2 * e.x0, pincel.canvas.height - 2 * e.y0);
+      }
+      pincel.fillStyle = '#f2d59e';
       for (const chave of Object.keys(s.estradas)) {
         const [gx = 0, gy = 0] = chave.split(',').map(Number);
         const [x, y] = em(gx, gy);
