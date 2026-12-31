@@ -12354,3 +12354,14 @@ A verificação completa de `2e4e7389` reprovou três testes. Aceite:
 1. A peça `titulo` do kit do gibão era a placa do nome, retirada da partida na T05 por decisão do operador: a folha não a usa mais. O teste passa a afirmar essa ausência; a peça continua no kit, com as regras de cor e luz; a regra da costura segue igual para as outras peças.
 2. `o risco do cavalo…` (4,5 s sozinho) e `o símbolo no chão tem o mesmo tamanho…` (3,3 s) estouram os 5 s com a suíte inteira: ganham `timeout` de 20 s, com as mesmas asserções (o `timeout` existe para travamento, CLAUDE.md §8).
 3. `npm run verify` sai com código 0, suíte normal e transladada.
+
+#### K-ENTREGA-JOGO-SEM-PHASER — a reconstrução é o jogo: saem o 2D em Phaser e o 3D antigo (decisão do operador, 29/12/2026, reafirmada em 31/12/2026)
+A última versão com as páginas antigas está na tag `arquivo/jogo-phaser` (`ff0c88b5`). Revoga, por ordem do operador, a decisão 4 do §3 do prompt da reconstrução (manter `/` e `/three.html`) e os casos do placar que comparam as três páginas. Aceite:
+1. `/` abre o jogo da reconstrução: `sertao.html` passa a ser `index.html`. `npm run build` gera `dist/` e `npm run build:sertao` continua gerando `dist-sertao/`.
+2. Nenhum `import` de `phaser`; a dependência sai do `package.json` e do `package-lock.json`; o lint a proíbe no projeto inteiro. Saem `three.html`, `vite.three.config.mts`, `src/three/` fora de `sertao/`, `src/main.ts`, `src/inicio.ts`, as ferramentas `tools/MIG-*`, `public/meshy/` e `public/textures/`. A arte em `assets/` fica até o operador decidir.
+3. Os módulos de `src/render/` que o jogo novo usa vão para `src/tela/`; `src/render/` deixa de existir. A ponte de diagnóstico (`window.__cangaco`) publica só o que a página nova preenche.
+4. `src/sim/` e `data/` não mudam, salvo comentário ou caminho.
+5. Teste só sai quando o que ele afirma saiu. Caso que afirma regra da simulação, da interface ou da rede fica, mesmo num arquivo com casos do visual antigo. Cada arquivo e cada caso retirado entra em `docs/historico/2026-12-31-testes-do-visual-antigo.md`. Nenhum `skip`, nenhum `ignores` novo.
+6. Roteiro de tela em `tools/shots/` que lê campo do 2D sai, listado no mesmo arquivo. Os que não leem rodam na página nova e ficam os que passam. A rodada completa (`shot:todos`) e as provas longas continuam adiadas com T11 a T28.
+7. `CLAUDE.md`, `AGENTS.md`, `docs/GDD.md` e `docs/HANDOFF.md` descrevem o que o código faz. A mudança do `CLAUDE.md` foi autorizada pelo operador nesta decisão.
+8. `npm run verify`, `npm run build` e `npm run build:sertao` com código 0; a página aberta em 1366×768 e 1920×1080 mostra o menu e uma partida, sem erro no console.
