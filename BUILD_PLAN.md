@@ -12376,3 +12376,6 @@ Aceite do ciclo autorizado pelo operador na branch 3d/refinamento-visual-pianco.
 4. Integrar margem, milho e árvores secas ao solo sem mudar ocupação ou mapa.
 5. Melhorar leitura dos cantos do minimapa, números do estoque e variação da infantaria sem alterar cor de equipe ou alcance.
 Conferir em 1366×768 e 1920×1080. Manter o aceite artístico independente em aberto.
+
+#### K-TELA-RV16 — leitura do combate, telhas e luz do sertão
+Preservar o contrato de luz, a simulação e a visibilidade. Dar forma distinta a armas e chapéus em zoom distante, destacar canais e fiadas das telhas e melhorar o contato direcional. Verificar em 1366 × 768 e 1920 × 1080, incluindo o combate e uma sequência de seis passos. Aplicar o critério de RV14 com avaliador independente e controles por técnica. Manter a revisão na branch de avaliação.
