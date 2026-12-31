@@ -4199,3 +4199,7 @@ Evidências em docs/propostas/evidencias/hud-gibao/t06/. Aguardando OK do operad
 ### 2026-12-31 — T07, distingue estações e libera os cantos do minimapa
 Cor do terreno pelo ciclo do relógio, ruas reais mais claras, antes da névoa. Aro e medalhão cedem ao ponteiro. Vila seca e campanha no inverno inspecionadas. mapa.mjs confirmou quatro vistas diferentes nos quatro cantos por resolução, 23 unidades e nenhum prédio inimigo visível no recorte. 28 testes de seis arquivos passaram (mapa, tropas, ameaça, névoa e HUD). Sem partida em rede.
 Evidências em docs/propostas/evidencias/hud-gibao/t07/. Aguardando OK do operador.
+
+### 2026-12-31 — T08, hierarquiza placa e ações do menu
+Placa mais larga que a coluna principal, ações de apoio em caixa normal, foco contornado, divisores na campanha e acabamento das opções de som. Conferidas doze fotos. menu.mjs e lint passaram após qualificar window.getComputedStyle. Tab e Enter chegaram à primeira fase, voltaram e abriram gavetas, ajuda e som. Escape fechou ambos os diálogos. Sem restaurar save.
+Evidências em docs/propostas/evidencias/hud-gibao/t08/. Aguardando OK do operador.

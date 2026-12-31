@@ -577,3 +577,36 @@
 @media (max-width: 1500px), (max-height: 860px) {
   #gibao #relogio-do-sol .legenda { bottom: 290px; left: 16px; }
 }
+
+/* Capa. A placa enquadra a coluna, o couro recua nas ações de apoio. */
+#gibao #menu-inicial:not(.saguao) .caixa { padding: 0 12px 6px; }
+#gibao #menu-inicial .opcoes:not([data-tela]) {
+  margin-inline: 8%; gap: clamp(5px, .83vh, 9px);
+}
+#gibao #menu-inicial:has(.opcoes:not([data-tela], [hidden])) .logo-do-menu {
+  margin-inline: 0; height: clamp(146px, 30vh, 310px);
+  filter: drop-shadow(0 6px 5px #1f0d0780);
+}
+#gibao #menu-inicial .opcoes:not([data-tela]) button:not([aria-disabled="true"]) {
+  min-height: clamp(46px, 6.8vh, 74px); font-size: clamp(18px, 2.45vh, 25px);
+  letter-spacing: .035em;
+}
+#gibao #menu-inicial .opcoes:not([data-tela]) button:is([data-acao="novo"], [data-acao="continuar"]):not([aria-disabled="true"]) {
+  min-height: clamp(52px, 8vh, 84px); font-size: clamp(21px, 2.85vh, 30px);
+}
+#gibao #menu-inicial .opcoes:not([data-tela]) button:is([data-acao="ajuda"], [data-acao="carregar"], [data-acao="opcoes"]) {
+  text-transform: none; letter-spacing: .01em;
+}
+#gibao #menu-inicial .motivo { color: #f3dfb9; text-shadow: 0 1px 2px #170904; }
+#gibao #menu-inicial [data-tela="campanha"] h2 {
+  display: flex; align-items: center; gap: 12px; color: var(--creme);
+}
+#gibao #menu-inicial [data-tela="campanha"] h2::before,
+#gibao #menu-inicial [data-tela="campanha"] h2::after {
+  content: ""; height: 14px; flex: 1; background: url('/sertao-novo/gibao/divisor.webp') center / contain no-repeat;
+}
+#gibao #menu-inicial button:focus-visible {
+  outline: 2px solid #ffe9ac !important; outline-offset: 2px;
+}
+#gibao[data-menu] #opcoes-de-som h2 { color: var(--terra-queimada); border-color: #a37c50; }
+#gibao[data-menu] #opcoes-de-som button { min-width: 124px; min-height: 42px; }
