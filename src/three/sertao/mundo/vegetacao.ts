@@ -149,13 +149,17 @@ export function criarVegetacao(cena: Scene, a: Ambiente, acervo: Acervo, alturas
     const d = alturas.daAgua(gx + 0.5, gz + 0.5);
     if (d < -0.8 || d > 2) return;
     const moita = 0.5 + 0.5 * Math.sin(gx * 1.7 + Math.sin(gz * 1.1) * 2);
-    for (let k = 0; k < 1 + denso * 3; k += 1) {
+    for (let k = 0; k < 2 + denso * 4; k += 1) {
       if (daCelula(gx, gz, 70 + k) > moita * 0.93) continue;
       const x = gx + daCelula(gx, gz, 80 + k); const z = gz + daCelula(gx, gz, 90 + k);
       const perto = alturas.daAgua(x, z);
       if (perto < -0.25 || perto > 1.20 || solo.ocupado(x, z) > 0.22) continue;
       const v = daCelula(gx, gz, 100 + k);
-      por(CAPIM, x, alturas.em(x, z) - 0.02, z, v * 6.283, 1.46 + v * 1.22, 0.32 + v * 0.12, 0.35 + v * 0.09, 0.24, 1.12);
+      // Pés altos junto à lâmina de água e pontas de palha no barranco.
+      const seca = Math.min(1, Math.max(0, perto * 0.71 + daCelula(gx, gz, 124 + k) * 0.38));
+      const porte = (0.82 + 3.65 * v * v) * (1.10 - 0.46 * seca);
+      por(CAPIM, x, alturas.em(x, z) - 0.02, z, daCelula(gx, gz, 148 + k) * 6.283, porte,
+        0.18 + seca * 0.32, 0.26 + v * 0.13 + seca * 0.06, 0.19 + seca * 0.08, 1.15 + seca * 0.72);
     }
   }
 

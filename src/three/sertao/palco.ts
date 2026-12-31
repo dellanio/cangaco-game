@@ -26,7 +26,7 @@ import type { LugarNoMapa } from './interface/etiqueta';
 import type { DesviosDaMarcha } from './sinais/luta';
 import type { RecusaNoChao } from './sinais/previa';
 import { criarProvisorio } from './provisorio';
-import { aproximar, chaoSob, dentroDoMapa, INCLINACAO_INICIAL, NADA_COBERTO, noPlano, projetar, PX_POR_CELULA, retanguloVisto } from './visao/camera';
+import { aproximar, chaoSob, dentroDoMapa, INCLINACAO, INCLINACAO_INICIAL, NADA_COBERTO, noPlano, projetar, PX_POR_CELULA, retanguloVisto } from './visao/camera';
 import type { Coberto, PontoDaTela, Vista } from './visao/camera';
 
 /** O mapa em pixels da entrada (`src/input/`), que conta em `tile_px` por celula. */
@@ -68,7 +68,7 @@ export interface Palco {
   cobrir(beiras: Coberto): void;
   /** Leva a camera ao lugar e finca nele a placa com o nome, por uns segundos. */
   mostrarLugar(lugar: LugarNoMapa): void;
-  definirZoom(pxPorCelula: number): void;
+  definirZoom(pxPorCelula: number, inclinacao?: number): void;
   /** Soma tempo de jogo ao proximo quadro com o laco parado: a foto sai com a fumaca no ar e se repete igual. So para captura. */
   tempoDeFoto(ms: number): void;
   marcarDestino(tile: { readonly gx: number; readonly gy: number }): void;
@@ -361,6 +361,7 @@ export function montarPalco(o: OpcoesDoPalco): Palco {
       for (const camada of camadas) camada.sincronizar(antes, novo, o.visao);
     },
     reiniciar() {
+      if (vista.inclinacao !== INCLINACAO_INICIAL) posicionarCamera({ ...vista, inclinacao: INCLINACAO_INICIAL });
       estado = null;
       destino = null;
       desvios = SEM_DESVIO;
@@ -405,7 +406,9 @@ export function montarPalco(o: OpcoesDoPalco): Palco {
     cobrir(beiras) { coberto = beiras; posicionarCamera(vista); },
     centrarEm(tile) { posicionarCamera({ ...vista, x: tile.gx + 0.5, z: tile.gy + 0.5 }); reverPonteiro(); },
     mostrarLugar(lugar) { palco.centrarEm(lugar); placaDoLugar.fincar(lugar, performance.now()); },
-    definirZoom(px) { posicionarCamera({ ...vista, pxPorCelula: Math.min(PX_POR_CELULA.max, Math.max(PX_POR_CELULA.min, px)) }); },
+    definirZoom(px, inclinacao = vista.inclinacao) {
+      posicionarCamera({ ...vista, inclinacao: Math.min(INCLINACAO.max, Math.max(INCLINACAO.min, inclinacao)),
+        pxPorCelula: Math.min(PX_POR_CELULA.max, Math.max(PX_POR_CELULA.min, px)) }); },
     tempoDeFoto(ms) { deFoto += ms; },
     marcarDestino(tile) { destino = { gx: tile.gx, gy: tile.gy, desdeMs: performance.now() }; },
     apagarDestino() { destino = null; },

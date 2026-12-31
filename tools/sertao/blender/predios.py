@@ -259,6 +259,15 @@ def lenhador(m):
             m.face([a, b, c] if s > 0 else [b, a, c], 'tabua', tom=(0.9,) * 3)
         m.quadro((x1, y1, 0.98), (x0, y1, 0.98), (x0, y1, 1.5), (x1, y1, 1.5), 'tabua', tom=(0.9,) * 3)
     telhado_uma_agua(m, x0, x1, y0 - 0.06, y1 + 0.08, 1.05, 1.60, 'palha', beiral=0.16, oitao=0.14, tom=0.78)
+    # Ripado saliente e duas toras de lastro sobre a cobertura do lenhador.
+    with m.fase('telhado', dano=9):
+        for x in (-1.22, 0.25):
+            m.vara((x,-0.49,1.03), (x,1.0,1.73), 0.055, mat='tronco', lados=5)
+        if m.nivel < 2:
+            for z in (0.74, 1.05, 1.36):
+                m.vara((0.57,0.12,z), (1.36,0.12,z), 0.105, mat='tronco', lados=6)
+            for x in (0.59, 1.33):
+                m.vara((x,0.22,0), (x,0.22,1.61), 0.052, lados=4)
     with m.fase('objeto'):
         m.torno((0.86, -0.42, 0), [(0.17, 0), (0.155, 0.27), (0, 0.27)], 'tronco', lados=9, tom=(1.0,) * 3)
         m.vara((0.82, -0.42, 0.26), (1.14, -0.52, 0.56), 0.017, lados=4, tom=(1.3,) * 3)

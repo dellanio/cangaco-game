@@ -1,0 +1,55 @@
+{
+  "reference": "referencia.jpg",
+  "scores": {
+    "composition": {
+      "score": 2,
+      "capture": "vila-1920.jpg",
+      "evidence": "O açude e as duas ruas principais dividem a vila em faixas claras, mas as laterais livres reduzem a escala das casas diante da referência."
+    },
+    "silhouette": {
+      "score": 2,
+      "capture": "centro-1920.jpg",
+      "evidence": "A cobertura dupla, o forno arredondado e a armação junto à água se distinguem pelo contorno, mas várias oficinas de palha dependem dos acessórios laterais, como confirma a linha inferior de perfis.png."
+    },
+    "materials": {
+      "score": 2,
+      "capture": "centro-1920.jpg",
+      "evidence": "As tábuas da oficina, o metal do equipamento e a palha diferem em brilho e textura, mas as fileiras de telha têm menos relevo que na referência."
+    },
+    "lighting": {
+      "score": 2,
+      "capture": "centro-1920.jpg",
+      "evidence": "Na oficina do açude os pilares e a bancada se distinguem contra a abertura quase preta, como na referência, mas a sombra ao norte se projeta pouco além da base do forno."
+    },
+    "people": {
+      "score": 2,
+      "capture": "passo12-1920.jpg",
+      "evidence": "Cavaleiros, lanceiros e homens de facão têm posturas e fases distintas, mas os chapéus e as bases coloridas dominam os corpos mais que na referência."
+    },
+    "ground": {
+      "score": 2,
+      "capture": "vila-1920.jpg",
+      "evidence": "Sulcos, rachaduras e estrada têm escalas distintas e a folhagem deixa intervalos de terra, mas faltam sombras e reflexos dos juncos à beira da água."
+    },
+    "depth": {
+      "score": 2,
+      "capture": "longe-1920.jpg",
+      "evidence": "As casas no alto perdem contraste diante dos bandos centrais, mas as pedras e linhas de relevo formam camadas menos graduais que a vegetação da referência."
+    },
+    "colour": {
+      "score": 2,
+      "capture": "centro-1920.jpg",
+      "evidence": "Palha bege, telhas de barro e azul esverdeado retomam a paleta da seca, mas os verdes da margem são mais intensos que na referência."
+    },
+    "motion": {
+      "score": 2,
+      "capture": "passo9-1920.jpg",
+      "evidence": "Entre passo0 e passo20 a cavalaria gira e avança enquanto a infantaria golpeia em fases diferentes, mas a sequência não mostra balanço secundário inequívoco de roupa ou equipamento."
+    },
+    "readability": {
+      "score": 2,
+      "capture": "centro-1920.jpg",
+      "evidence": "A rua sul e a roda agora ficam acima da mesa e o marcador localiza a casa que pede trabalhador, embora o ícone cubra parte da fachada."
+    }
+  }
+}

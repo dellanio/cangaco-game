@@ -667,3 +667,15 @@
 #gibao:is([data-em-batalha][data-mesa-recolhida], [data-corpo="grade"]:not([data-mesa-recolhida])):not(:has(#objetivos-da-fase:not([hidden]))) #barra-rapida .valor { font-size: 17px; }
 #gibao:is([data-em-batalha][data-mesa-recolhida], [data-corpo="grade"]:not([data-mesa-recolhida])):not(:has(#objetivos-da-fase:not([hidden]))) #barra-rapida .item::after { font-size: 12px; }
 #gibao #ajuda h2::after { content: "Role para ler ↓"; float: right; font: 700 14px/2 var(--fonte-corpo); color: #674225; }
+
+/* A mesa larga preserva o tamanho dos nomes e distribui as ferramentas de
+   lado. O espaço recuperado deixa a última rua acima das abas. */
+@media (min-width: 1501px) and (min-height: 861px) {
+  #gibao[data-corpo="grade"]:not([data-mesa-recolhida]) #corpo-aba { bottom: 9px; padding: 10px 21px; border-image-width: 32px; }
+  #gibao #menu-build .subaba { height: 42px; }
+  #gibao #menu-build .grade[data-grupo] .icone { height: 132px; padding: 11px 10px; border-image-width: 19px; gap: 1px; }
+  #gibao #menu-build .grade[data-grupo] .retrato { height: 52px; }
+  #gibao #menu-build .grade.ferramentas { grid-template-columns: repeat(2, 124px); gap: 3px; }
+  #gibao #menu-build .ferramentas .icone { width: 124px; height: 42px; padding: 4px 8px; grid-template: 1fr / 24px 1fr; align-items: center; gap: 2px; }
+  #gibao #menu-build .glifo { zoom: 0.68; }
+}

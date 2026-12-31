@@ -2406,8 +2406,8 @@
    "ferramenta": "o render do proprio jogo",
    "script": "tools/sertao/retratos.mjs",
    "licenca": "propria do projeto",
-   "bytes": 6924,
-   "sha256": "0a9a086628a569f46d13cc2a197dd2cfa823cc50194d331f81b5353ba97962b9"
+   "bytes": 7888,
+   "sha256": "b8ed1fa64b718df3e887cb4e1870dcec3adc3a51e6ffdd835a3af0a8e1ae0b1d"
   },
   {
    "id": "icones-predios/gold_mine",
@@ -2510,8 +2510,8 @@
    "ferramenta": "o render do proprio jogo",
    "script": "tools/sertao/retratos.mjs",
    "licenca": "propria do projeto",
-   "bytes": 6132,
-   "sha256": "3b9dd38659e90d58e54647639d5829f3fa8b804b7fbc18d7930a5e4ea8140147"
+   "bytes": 6366,
+   "sha256": "7b0bdf433ba978c491b029adfa432db7652db79eab54dd15ece2a9e2e32425f5"
   },
   {
    "id": "icones-predios/reservoir",
@@ -2601,8 +2601,8 @@
    "ferramenta": "o render do proprio jogo",
    "script": "tools/sertao/retratos.mjs",
    "licenca": "propria do projeto",
-   "bytes": 6574,
-   "sha256": "5fbbc639656334bc768f2db92e8a7ae7b1c77d913c37ac85df418bdf35bf58ee"
+   "bytes": 7770,
+   "sha256": "342f8fa583294159e991e23633850e7cd8404cb52577effe847336a226f35418"
   },
   {
    "id": "icones-predios/town_hall",
@@ -2653,8 +2653,8 @@
    "ferramenta": "o render do proprio jogo",
    "script": "tools/sertao/retratos.mjs",
    "licenca": "propria do projeto",
-   "bytes": 7940,
-   "sha256": "defa256e94e495794e767b81d1749c5e1df49dc5d079ba4f76e9e6b6bca09998"
+   "bytes": 9622,
+   "sha256": "9012af914f2db6fd3a80657a6f1b4200341fd899ffff8d479621531e1b890e8a"
   },
   {
    "id": "icones-predios/wineyard",
@@ -2679,8 +2679,8 @@
    "ferramenta": "o render do proprio jogo",
    "script": "tools/sertao/retratos.mjs",
    "licenca": "propria do projeto",
-   "bytes": 4866,
-   "sha256": "e26cd472bb556165a64816aece62a39716a87830cb8b9dc671173c084bfe7453"
+   "bytes": 5942,
+   "sha256": "673cd6f44a3e5fdb6595d6cfdcebe7757e6281ceb0ef19aa59011d2a7ae2a953"
   },
   {
    "id": "mercadorias/coal",
@@ -3877,16 +3877,16 @@
    "arquivo": "predios/fishermans.glb",
    "creditos": 0,
    "origem": "modelo proprio, feito por script",
-   "ferramenta": "Blender 5.2",
+   "ferramenta": "Blender 4.3.2",
    "script": "tools/sertao/blender/gerar_predios.py",
    "licenca": "propria do projeto",
    "triangulos": [
-    2615,
-    979,
-    132
+    2607,
+    1013,
+    140
    ],
-   "bytes": 419072,
-   "sha256": "9302c9fb1ebcf752744261e0b683fb4d077c3e6d99d635c15c10781217842b3b"
+   "bytes": 423380,
+   "sha256": "b4e4c18b20d91da2b00ec47966a743c04f5a166de04aca17b9e2ddab0597699a"
   },
   {
    "id": "predios/gold_mine",
@@ -4021,16 +4021,16 @@
    "arquivo": "predios/quarry.glb",
    "creditos": 0,
    "origem": "modelo proprio, feito por script",
-   "ferramenta": "Blender 5.2",
+   "ferramenta": "Blender 4.3.2",
    "script": "tools/sertao/blender/gerar_predios.py",
    "licenca": "propria do projeto",
    "triangulos": [
-    2029,
-    740,
+    2093,
+    808,
     116
    ],
-   "bytes": 328516,
-   "sha256": "eb4dc434018bbf21a6b247fb1a732165038920ff4d596f921378d631b35d7007"
+   "bytes": 342872,
+   "sha256": "8e50b049671ad2a5f6489a3bb4cd20ab881e4f4654d974db8ded498aa2cbb20a"
   },
   {
    "id": "predios/reservoir",
@@ -4147,16 +4147,16 @@
    "arquivo": "predios/tannery.glb",
    "creditos": 0,
    "origem": "modelo proprio, feito por script",
-   "ferramenta": "Blender 5.2",
+   "ferramenta": "Blender 4.3.2",
    "script": "tools/sertao/blender/gerar_predios.py",
    "licenca": "propria do projeto",
    "triangulos": [
-    1936,
-    684,
-    133
+    1730,
+    626,
+    175
    ],
-   "bytes": 309812,
-   "sha256": "fb4e8b6de61c3938911841628b61b4fd72f49595465ab45e850a93958e4f0fc1"
+   "bytes": 284820,
+   "sha256": "79e33a34c641dd0069cd1d6bf3c912c98cc9550f96eada48e1d4b55c0e5a35c6"
   },
   {
    "id": "predios/town_hall",
@@ -4219,16 +4219,16 @@
    "arquivo": "predios/weapons_workshop.glb",
    "creditos": 0,
    "origem": "modelo proprio, feito por script",
-   "ferramenta": "Blender 5.2",
+   "ferramenta": "Blender 4.3.2",
    "script": "tools/sertao/blender/gerar_predios.py",
    "licenca": "propria do projeto",
    "triangulos": [
-    2282,
-    824,
-    132
+    2350,
+    894,
+    144
    ],
-   "bytes": 363716,
-   "sha256": "887844960f992a7b739f770a5f90d9543dd43f5898b7709112877e390b662d14"
+   "bytes": 379496,
+   "sha256": "6efbe34c19506d40d59f4f9f41123d767eadf832ee5a461b83e2f15d4c42c6f1"
   },
   {
    "id": "predios/wineyard",
@@ -4255,16 +4255,16 @@
    "arquivo": "predios/woodcutters.glb",
    "creditos": 0,
    "origem": "modelo proprio, feito por script",
-   "ferramenta": "Blender 5.2",
+   "ferramenta": "Blender 4.3.2",
    "script": "tools/sertao/blender/gerar_predios.py",
    "licenca": "propria do projeto",
    "triangulos": [
-    1950,
-    612,
-    123
+    2022,
+    728,
+    145
    ],
-   "bytes": 289476,
-   "sha256": "ee9d8f752e3b45c91f2238021668f79da6331c02e710f720db67724d46b01239"
+   "bytes": 309616,
+   "sha256": "a0a3c3f8bf7ea61710d4195c0ceb040392a24c31946e08db9f72888f8b5515c9"
   },
   {
    "id": "retratos-da-campanha/antonio",

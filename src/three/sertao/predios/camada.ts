@@ -119,14 +119,14 @@ export function criarCamadaDePredios(familia: FamiliaDePecas, acervo: Acervo, al
         const i = pecas.get(v.tipo);
         if (i === undefined || fora(v.lote)) continue;
         const c = corDoBando(v.lado);
-        familia.por(i, v.cx, alturas.em(v.cx, v.cz), v.cz, 0, v.obra, v.dano, v.giro, 1, c.r, c.g, c.b, 0);
+        familia.por(i, v.cx, alturas.em(v.cx, v.cz), v.cz, 0, v.obra, v.dano, v.giro, 1, c.r, c.g, c.b, -1);
       }
       for (const v of ruinas) {
         const i = pecas.get(v.tipo);
         if (i === undefined || fora(v.lote)) continue;
         const c = corDoBando(v.lado);
         const some = Math.max(0, 1 - (RUINA.passos - v.idade) / RUINA.some);
-        familia.por(i, v.cx, alturas.em(v.cx, v.cz) - RUINA.fundo * some, v.cz, 0, 1, 1, v.giro, 1, c.r, c.g, c.b, 0);
+        familia.por(i, v.cx, alturas.em(v.cx, v.cz) - RUINA.fundo * some, v.cz, 0, 1, 1, v.giro, 1, c.r, c.g, c.b, -1);
       }
       const f = this.fantasma;
       if (f !== null) {

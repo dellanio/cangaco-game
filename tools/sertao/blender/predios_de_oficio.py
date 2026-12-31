@@ -80,8 +80,21 @@ def curtume(m):
     x0, x1, y0, y1, z0, z1 = -1.32, 0.10, 0.12, 0.88, 0.08, 1.07
     alicerce(m, x0, x1, y0, y1, z0)
     t = casa(m, x0, x1, y0, y1, z0, z1, 'taipa', tom=(1.0, 0.93, 0.85), sul=[(0.20, 0.66, 0.0, 0.84, 'porta-crua')])
-    for a, b in (((x1, y0), (x1, y1)), ((x0, y1), (x0, y0))): empena(m, a, b, z1, 1.48, 'taipa', tom=t)
-    telhado_duas_aguas(m, x0, x1, y0, y1, z1, 1.48, 'palha', beiral=0.13, oitao=0.12, tom=1.08)
+    # Telheiro aberto para ventilar o couro, com o pente de secagem lateral.
+    telhado_uma_agua(m, x0, x1, y0, y1, z1, 1.65, 'palha', beiral=0.11, oitao=0.12, tom=0.86)
+    with m.fase('parede'):
+        m.quadro((x1,y1,z1), (x0,y1,z1), (x0,y1,1.65), (x1,y1,1.65), 'tabua', tom=(0.92,)*3)
+        for x in (x0, x1):
+            m.vara((x,y1,z1), (x,y1,1.65), 0.043, lados=4)
+    with m.fase('objeto'):
+        for x in (0.40, 1.38):
+            m.vara((x,0.68,0), (x,0.68,2.12), 0.05, lados=4)
+        m.vara((0.32,0.68,1.97), (1.46,0.68,1.97), 0.048, lados=4)
+        for x in (0.62, 1.09):
+            q = [(x-0.18,0.65,1.94), (x-0.12,0.60,1.59), (x-0.19,0.63,1.29),
+                 (x+0.17,0.63,1.34), (x+0.12,0.60,1.61), (x+0.18,0.65,1.94)]
+            m.face(q, 'liso', tom=liso('#ae5934'))
+            m.face(q[::-1], 'liso', tom=liso('#854427'))
     with m.fase('objeto'):
         for x, y, r, c in ((-0.36, -0.42, 0.24, '#8a5a2c'), (0.20, -0.36, 0.24, '#5c3a22'), (-0.08, -0.80, 0.19, '#b9a27a')):
             tacho(m, x, y, 0, r, 0.26, c, 'pedra_seca', (1.05,) * 3)
@@ -181,6 +194,11 @@ def casa_de_armas(m):
     t = casa(m, x0, x1, y0, y1, z0, z1, 'tabua', tom=(1.45, 1.30, 1.12), sul=[(0.30, 0.80, 0.0, 0.90, 'porta-verde'), (1.20, 1.94, 0.34, 0.84, 'vao')])
     for a, b in (((x1, y0), (x1, y1)), ((x0, y1), (x0, y0))): empena(m, a, b, z1, 1.66, 'tabua', tom=t)
     telhado_duas_aguas(m, x0, x1, y0, y1, z1, 1.66, 'palha', beiral=0.13, oitao=0.12, tom=0.78)
+    # Cobertura curta sobre a bancada, aberta à esquerda da porta.
+    telhado_uma_agua(m, -0.56, 0.38, -0.72, y0, 0.86, 1.07, 'palha', beiral=0.05, oitao=0.08, tom=1.18)
+    with m.fase('objeto'):
+        for x in (-0.54, 0.36):
+            m.vara((x,-0.70,0), (x,-0.70,0.88), 0.035, lados=4)
     faixa_do_bando(m, -1.52, -0.94, y0 - 0.012, 1.00, 1.06)
     with m.fase('objeto'):
         # o feixe: hastes em pe, abertas em leque, na armacao quadrada
@@ -192,10 +210,10 @@ def casa_de_armas(m):
         for i in range(n):
             u = -1 + 2 * i / (n - 1)
             x, y = cx + 0.36 * u, cy + (0.09 if i % 2 else -0.07)
-            topo = Vector((cx + 0.60 * u, y + 0.06, 1.62 + 0.16 * math.cos(u * 1.4) + m.acaso(-0.05, 0.05)))
-            m.vara((x, y, 0.02), topo, 0.017, lados=lados(m, 4, 3, 3), tom=(1.5, 1.35, 1.1), pontas=False)
+            topo = Vector((cx + 0.66 * u, y + 0.06, 1.98 + 0.88 * math.cos(u * 1.4) + m.acaso(-0.05, 0.05)))
+            m.vara((x, y, 0.02), topo, 0.029, lados=lados(m, 4, 3, 3), tom=(1.5, 1.35, 1.1), pontas=False)
             d = (topo - Vector((x, y, 0.02))).normalized()
-            if m.nivel < 2: m.vara(topo, topo + d * 0.17, 0.034, 0.002, 'metal', lados=4, tom=(1.35,) * 3)
+            if m.nivel < 2: m.vara(topo, topo + d * 0.22, 0.060, 0.002, 'metal', lados=4, tom=(1.35,) * 3)
         # a bancada com o arco em obra
         mesa(m, -0.62, 0.36, -0.62, -0.34, 0.34, 1.25)
         if m.nivel < 2:

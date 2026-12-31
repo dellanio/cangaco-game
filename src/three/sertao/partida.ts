@@ -1,4 +1,5 @@
-import { aberturaDaFase } from "./visao/abertura";
+import { INCLINACAO } from './visao/camera';
+import { aberturaDaFase, aberturaDaMesa } from "./visao/abertura";
 // K-TELA-SERTAO-PAGINA — a composicao da partida na pagina nova: a mesma sessao, o mesmo laco, os mesmos comandos e a mesma
 // interface das outras paginas (`src/ui/`, `src/input/`, `src/rede/`), com o palco do sertao no lugar do desenho antigo.
 //
@@ -155,6 +156,7 @@ export function iniciarPartida(o: OpcoesDaPartida): void {
       falas.reiniciar();
       fechoDito = false;
       origem.substituir(estado);
+      vistaInicial = palco.vista;
     },
   };
 
@@ -357,6 +359,37 @@ export function iniciarPartida(o: OpcoesDaPartida): void {
   document.getElementById('dica')?.append(marcaDaDica);
   selecaoMilitar.aoMudar(() => { caixaDeDica.arrumar(); });
 
+  let vistaInicial: Palco['vista'] | null = palco.vista;
+  function enquadrarAoConstruir(s: GameState): void {
+    if (vistaInicial === null) return;
+    const v = palco.vista;
+    if (v.x !== vistaInicial.x || v.z !== vistaInicial.z || v.pxPorCelula !== vistaInicial.pxPorCelula ||
+        v.inclinacao !== vistaInicial.inclinacao || emBatalha || rede !== null || s.fase !== undefined) {
+      vistaInicial = null;
+      return;
+    }
+    if (document.body.dataset.corpo !== 'grade' || document.body.hasAttribute('data-mesa-recolhida')) return;
+    const topo = document.querySelector('#menu-build .subabas')?.getBoundingClientRect().top;
+    if (!topo) return;
+    vistaInicial = null;
+    if (ferramenta.modo !== 'nenhum' || selecaoMilitar.ids.length > 0) return;
+    const cantos = [];
+    for (const id of s.predios.ordem) {
+      const p = s.predios.porId[id];
+      if (p?.lado !== ladoLocal || p.estado === 'obra') continue;
+      const [w = 1, h = 1] = gameData.predios.find(tipo => tipo.id === p.tipo)?.tamanho ?? [];
+      cantos.push(p, { gx: p.gx + w - 1, gy: p.gy + h - 1 });
+    }
+    const alvo = aberturaDaMesa({ ...v, inclinacao: INCLINACAO.min }, cantos, topo);
+    if (alvo) {
+      palco.definirZoom(alvo.zoom, INCLINACAO.min);
+      // Evita mostrar a faixa vazia além do limite oeste ou leste do mapa.
+      const metade = v.largura / (2 * alvo.zoom);
+      const x = Math.max(metade, Math.min(gameData.mapa.largura - metade, alvo.gx + 0.5));
+      palco.centrarEm({ gx: x - 0.5, gy: alvo.gy });
+    }
+  }
+
   // Só na entrada em combate numeroso. Respeita a reabertura manual, ordens e ferramentas.
   let emBatalha = false;
   let ultimaLeitura = -Infinity;
@@ -481,6 +514,7 @@ export function iniciarPartida(o: OpcoesDaPartida): void {
     const vistaAtual = vistaEmTiles();
     som.quadro(agoraMs, sessao.estado, vistaAtual);
     liberarCampo(sessao.estado, vistaAtual, agoraMs);
+    enquadrarAoConstruir(sessao.estado);
     player?.atualizar();
     avisoDoTempo.atualizar(laco.pausado, laco.velocidade);
     hudGibao.tempo();

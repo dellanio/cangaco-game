@@ -4282,3 +4282,9 @@ Revisão exclusiva em 3d/refinamento-visual-pianco. A [análise e as evidências
 A renderização diferencia armas, chapéus, recuperação de golpes e curvas da montaria. A cerâmica, a palha, a margem, a vegetação e as sombras ganharam variações de material e contato. A guarda usa a identidade visual da unidade. Simulação, visibilidade, regras de dano e saves permanecem inalterados. Comparados seis pares, 21 quadros consecutivos e vinte aberturas de missão em Chromium com SwiftShader. O relatório interativo também passou pelo teste de navegação e exportação. As capturas não medem a fluidez em hardware físico.
 
 A verificação completa da versão final terminou com código 0. A suíte normal passou em 512 arquivos, com 3.659 testes aprovados e 53 ignorados. A transladada passou em 512 arquivos, com 3.655 aprovados e 61 ignorados. A validação dos 39 arquivos e das dez fases teve zero erros. Na sétima rodada, o teste existente de fase do primeiro golpe detectou alteração do contador inicial. O deslocamento da guarda passou para a amostragem da pose. A nova captura manteve 20/30 na conferência independente. Os testes registram tanto a fase canônica quanto a fase desenhada. Nenhum critério foi afrouxado.
+
+## RV17 · Vila e oficinas
+
+[Estudo e medições](docs/refinamento-visual/evidencias/RV17/estudo.md). Enquadramento inicial da vila com mesa aberta, cinco modelos e ícones novos, telhas e palha, luz sob beirais e juncos do açude. Preservadas a câmera manual e a simulação. A leitura final recebeu 20/30. Aprovação visual pendente. As sete técnicas passaram, sem P0 ou P1. Restam três P2 sobre as telhas, a margem e o enquadramento.
+
+A verificação completa passou. A suíte principal teve 3.662 testes aprovados e 53 ignorados. Com mapas deslocados, foram 3.658 aprovados e 61 ignorados. Campanha verificada apenas na abertura das dez fases em duas resoluções. O ensaio usou SwiftShader, sem medição em placa física.

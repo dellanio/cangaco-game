@@ -31,3 +31,26 @@ export function aberturaDaFase(v: Vista, pontos: readonly Ponto[], vila: boolean
     zoom, recolher,
   };
 }
+
+/** Enquadra o núcleo já construído entre as abas da mesa e o alto da tela.
+ * Recebe somente os cantos dos lotes do jogador, medidos em células. */
+export function aberturaDaMesa(v: Vista, cantos: readonly Ponto[], topoDaMesa: number): (Ponto & { zoom: number }) | null {
+  if (cantos.length < 4 || topoDaMesa <= 0 || topoDaMesa > v.altura) return null;
+  const xs = cantos.map(p => p.gx + 0.5);
+  const zs = cantos.map(p => p.gy + 0.5);
+  const oeste = Math.min(...xs), leste = Math.max(...xs);
+  const norte = Math.min(...zs), sul = Math.max(...zs);
+  const seno = Math.sin(v.inclinacao * Math.PI / 180);
+  // Margem para cumeeiras, bandeiras e chão sob a última fileira.
+  const altura = (sul - norte + 1) * seno + 3.1;
+  const largura = leste - oeste + 3;
+  const zoom = Math.max(PX_POR_CELULA.min, Math.min(v.pxPorCelula,
+    Math.floor((topoDaMesa - 16) / altura), Math.floor((v.largura - 420) / largura)));
+  // Não roubar o foco para mostrar postos espalhados nem mexer na vila pequena.
+  if (zoom === v.pxPorCelula || largura * zoom > v.largura - 320 || altura * zoom > topoDaMesa + 20) return null;
+  return {
+    gx: (oeste + leste) / 2 - 0.5,
+    gy: (norte + sul) / 2 - 0.5 + ((v.altura - topoDaMesa) / zoom - 2.35) / (2 * seno),
+    zoom,
+  };
+}

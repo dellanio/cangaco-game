@@ -75,12 +75,20 @@ def pedreira(m):
     for a, b in (((x1, y0), (x1, y1)), ((x0, y1), (x0, y0))): empena(m, a, b, z1, 1.58, 'pedra_seca', tom=t)
     telhado_duas_aguas(m, x0, x1, y0, y1, z1, 1.58, 'palha', beiral=0.16, oitao=0.14, tom=0.95)
     faixa_do_bando(m, -0.98, -0.48, y0 - 0.02, 0.99, 1.06)
-    topo = Vector((0.78, 0.0, 1.78))
+    # Cavalete alto, com lança em balanço e contraventamento na pedreira.
+    topo = Vector((0.78, 0.0, 2.48))
+    with m.fase('objeto'):
+        m.vara((0.04, 0.0, 2.34), (1.38, 0.0, 2.54), 0.066, lados=4, tom=(0.94, 0.71, 0.48))
+        if m.nivel < 2:
+            for x in (0.16, 1.30):
+                m.vara((0.78, 0, 2.86), (x, 0, 2.34 + x * 0.15), 0.024, lados=4)
+            m.vara((0.78, 0, 2.45), (0.78, 0, 2.90), 0.050, lados=5)
+            m.vara((0.24, -0.46, 0.62), (1.34, -0.36, 0.62), 0.032, lados=4)
     with m.fase('objeto'):
         # o tripe: tres paus roliços amarrados no alto
         for p in ((0.24, -0.46), (1.34, -0.36), (0.80, 0.74)):
             d = (topo - Vector((*p, 0))).normalized()
-            m.vara((*p, 0), topo + d * 0.16, 0.05, 0.036, lados=6 if m.nivel == 0 else 4, tom=(1.1,) * 3)
+            m.vara((*p, 0), topo + d * 0.16, 0.073, 0.051, lados=6 if m.nivel == 0 else 4, tom=(1.1,) * 3)
         if m.nivel < 2: m.vara(topo - Vector((0, 0, 0.09)), topo + Vector((0, 0, 0.02)), 0.085, 0.08, 'liso', lados=6, tom=liso('#c9b283'))
         corda(m, topo - Vector((0, 0, 0.05)), (0.78, 0.0, 0.86), 0.012 if m.nivel else 0.010)
         if m.nivel == 0:
@@ -169,19 +177,25 @@ def pescador(m):
             for y in (y0 + 0.05, y1 - 0.05): m.vara((x, y, 0), (x, y, z0), 0.05, lados=5 if m.nivel == 0 else 3)
         m.caixa(x0 - 0.06, x1 + 0.06, y0 - 0.22, y1 + 0.04, z0 - 0.05, z0, 'tabua', tom=(1.0,) * 3, eixo_u=(1, 0, 0))
     t = casa(m, x0, x1, y0, y1, z0, z1, 'tabua', tom=(1.12, 1.16, 1.14), sul=[(0.32, 0.80, 0.0, 0.76, 'porta-azul')], oeste=[(0.3, 0.6, 0.3, 0.6, 'janela-azul')])
-    for a, b in (((x1, y0), (x1, y1)), ((x0, y1), (x0, y0))): empena(m, a, b, z1, 1.54, 'tabua', tom=t)
-    telhado_duas_aguas(m, x0, x1, y0, y1, z1, 1.54, 'palha', beiral=0.13, oitao=0.13, tom=0.82)
+    # Oitão para a água, com veneziana e cumeeira alta para secar a rede.
+    for a, b in (((x0, y0), (x1, y0)), ((x1, y1), (x0, y1))):
+        empena(m, a, b, z1, 1.96, 'tabua', tom=t)
+    telhado_duas_aguas(m, x0, x1, y0, y1, z1, 1.96, 'palha', beiral=0.10, oitao=0.17, eixo='y', tom=1.12)
+    with m.fase('objeto'):
+        for i in range(3 if m.nivel < 2 else 1):
+            w = 0.23 - i * 0.043
+            m.caixa(-w, w, y0 - 0.045, y0, 1.23 + 0.09*i, 1.29 + 0.09*i, 'liso', tom=liso('#265564'))
     faixa_do_bando(m, -0.28, 0.16, y0 - 0.02, 1.0, 1.07)
     with m.fase('objeto'):
         m.face([(-0.30, -0.56, 0.005), (0.18, -0.56, 0.005), (0.18, -0.30, z0), (-0.30, -0.30, z0)], 'tabua', tom=(1.15,) * 3, eixo_u=(0, 1, 0))
         # as redes: tres varas altas e o pano de malha entre elas, em V
         pes = [(0.78, 0.86), (1.08, 0.10), (1.40, 0.82)]
-        for x, y in pes: m.vara((x, y, 0), (x, y, 1.86), 0.032, 0.024, lados=5 if m.nivel == 0 else 3, tom=(1.15,) * 3)
+        for x, y in pes: m.vara((x, y, 0), (x, y, 2.17), 0.042, 0.032, lados=5 if m.nivel == 0 else 3, tom=(1.15,) * 3)
         malha = tuple(k * 1.0 for k in linear('#a8b3a0'))
         for (ax, ay), (bx, by) in (((pes[0], pes[1])), ((pes[1], pes[2]))):
             a, b = Vector((ax, ay, 0)), Vector((bx, by, 0))
             nu, nv = (7, 6) if m.nivel == 0 else (3, 3) if m.nivel == 1 else (0, 0)
-            P = lambda u, v: a.lerp(b, u) + Vector((0, 0, 0.42 + 1.38 * v - 0.22 * math.sin(math.pi * u) * (0.35 + 0.65 * v)))
+            P = lambda u, v: a.lerp(b, u) + Vector((0, 0, 0.42 + 1.68 * v - 0.22 * math.sin(math.pi * u) * (0.35 + 0.65 * v)))
             if m.nivel == 2:
                 q = [P(0, 0), P(1, 0), P(1, 1), P(0, 1)]
                 m.face(q, 'liso', tom=malha); m.face(q[::-1], 'liso', tom=malha)
