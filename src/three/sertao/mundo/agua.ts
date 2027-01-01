@@ -64,7 +64,15 @@ const TRECHOS: Trechos = {
   aspero = mix(aspero, 0.47, folhas);
 `,
   naBeira: true,
-  depois: 'opaco = smoothstep(0.0, 0.045, funda) * mix(0.72, 0.97, smoothstep(0.05, 0.35, funda));',
+  depois: /* glsl */`
+    // A sombra corta o sol direto, mas a lâmina ainda reflete o céu.
+    // Recuperar só as baixas luzes sobre água livre, preservando os juncos.
+    float luzAgua = dot(saida, vec3(0.2126, 0.7152, 0.0722));
+    float espelho = smoothstep(0.015, 0.14, funda) * (1.0 - folhas) * (1.0 - sombraJunco * 0.7);
+    float fria = 1.0 - smoothstep(0.025, 0.205, luzAgua);
+    saida += vec3(0.047, 0.087, 0.088) * fria * espelho * (0.86 + 0.28 * o2.r + 0.22 * risco);
+    opaco = smoothstep(0.0, 0.045, funda) * mix(0.72, 0.97, smoothstep(0.05, 0.35, funda));
+  `,
 };
 
 export function criarAgua(cena: Scene, a: Ambiente, alturas: Alturas) {

@@ -4350,3 +4350,25 @@ Como tratar as insígnias que disputam o mesmo espaço das armas e das barras no
 Mundo original com 3696 testes aprovados e 53 ignorados. Mundo transladado com 3692 aprovados e 61 ignorados. Testes de ponteiro nos 15 controles da construção, zoom manual preservado, 28 quantidades no estoque normal e com seis dígitos, quatro cantos do mapa e abertura da missão Piancó nas duas resoluções. Chromium com WebGL 2 por SwiftShader, sem a fonte externa e sem teste em GPU física. As contagens de desenho não medem FPS.
 
 [Estudo e comparativo](docs/refinamento-visual/evidencias/RV30/estudo.md)
+
+## RV31 · Insígnias, açude e vegetação de Piancó
+
+Na RV31, a versão D aplica a decisão do jogador de mostrar a vida somente na seleção. A referência artística continua sendo a imagem do operador. A RV30 publicada teve 23/30 e arte 7,7.
+
+Seleção · Um militar selecionado mostra a vida atual, inclusive quando está com a saúde cheia. A seleção múltipla segue a mesma regra para cada integrante. Passar o mouse, mirar, sofrer dano ou estar na linha de frente não cria barras. Desmarcar remove a indicação no quadro seguinte, mesmo com o jogo pausado. A seleção real da partida e a visibilidade local determinam quais soldados entram no desenho.
+
+Teste de sobreposição · Com oito lanceiros feridos na mesma posição, a cena começou sem barras. A seleção por arrasto exibiu oito e deslocou sete. As 28 interseções caíram para zero nas escalas de 22, 44 e 64 pixels por célula. Ao clicar no chão, todas sumiram. Selecionar só um lanceiro exibiu uma barra. Na luta normal, o mesmo enquadramento passou por zero, uma, oito e zero barras ao selecionar, ampliar a seleção e desmarcar. As dez capturas instrumentadas do combate sem seleção mantiveram a contagem em zero.
+
+Insígnias · Cada bando conserva o centro dos membros visíveis como âncora. Um disco que encontra uma barra, um corpo ou outra insígnia procura uma posição livre em 16 direções, até 90 pixels. Uma linha afina em direção ao grupo. A busca prioriza a separação dos indicadores e escolhe a menor penalidade quando falta espaço.
+
+Água · A superfície sombreada recebe parte da luz do céu conforme a profundidade e a ondulação. O efeito diminui sobre as folhas e junto aos juncos. A direção solar foi preservada. Em detalhe-1920, o retângulo de 10 × 4 pixels a partir de (986, 287), sob a bandeira, passou de 34 para 86 na média de cinza de 0 a 255. O retângulo de controle ao lado em (1022, 287) passou de 101 para 110. A medição compara duas capturas, sujeitas à fase das ondas.
+
+Vegetação · Duas escalas de variação espacial formam moitas e claros. A altura acompanha a baixada e os tufos menores se concentram junto aos maiores. O sorteio usa as coordenadas da célula descoberta. A vila em 1920 manteve 15 chamadas de desenho e passou de 184.923 para 183.219 triângulos. Recursos, caminhos e simulação permanecem iguais.
+
+Histórico · Antes da nova regra, as rodadas A, B e C tiveram 23/30, com notas artísticas de 8,0, 7,5 e 7,8. A rodada B ampliou as reservas em torno dos soldados e acrescentou rosetas. C testou posições persistentes e barras mais curtas para unidades sem seleção. A versão D parte da direção visual da rodada A e substitui a exibição permanente pela seleção. As avaliações são independentes, feitas por agentes. O aceite do operador continua separado.
+
+Resultado da rodada D · 24/30 e arte 8,0/10. A avaliação visual básica passou sem zeros, com sete técnicas aprovadas e cinco exclusões justificadas. Ainda faltam três pontos no total e meio ponto em arte para as metas do operador. A principal pendência é a silhueta das armas atrás dos chapéus da primeira fileira. Também restam sombras largas sob apoios finos e textura regular nos campos. A próxima proposta é variar a inclinação de repouso das armas para separar suas pontas das abas dos chapéus sem alterar a simulação.
+
+Mundo original com 3700 testes aprovados e 53 ignorados. Mundo transladado com 3696 aprovados e 61 ignorados. Testes de ponteiro nos 15 controles da construção, zoom manual preservado, 28 quantidades no estoque normal e com seis dígitos, quatro cantos do mapa e abertura da missão Piancó nas duas resoluções. Chromium com WebGL 2 por SwiftShader, sem a fonte externa e sem teste em GPU física. As contagens de desenho não medem FPS.
+
+[Estudo e comparativo](docs/refinamento-visual/evidencias/RV31/estudo.md)

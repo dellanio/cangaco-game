@@ -1,0 +1,20 @@
+[
+  {
+    "n": "longe",
+    "tick": 62,
+    "px": 22,
+    "discos": 8,
+    "movidas": 8,
+    "antes": 0,
+    "depois": 0
+  },
+  {
+    "n": "grande",
+    "tick": 44,
+    "px": 23,
+    "discos": 8,
+    "movidas": 8,
+    "antes": 0,
+    "depois": 0
+  }
+]

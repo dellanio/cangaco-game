@@ -13,7 +13,7 @@ const VERTICE = /* glsl */`
 ${GLSL_AMBIENTE}
 attribute vec4 iDe; attribute vec4 iForma; attribute vec4 iCor; attribute vec2 iMais;
 uniform float uFracao;
-varying vec2 vLocal; varying vec2 vMeia; varying vec4 vTinta; varying float vTipo; varying vec2 vMais;
+varying vec2 vLigacao; varying vec2 vLocal; varying vec2 vMeia; varying vec4 vTinta; varying float vTipo; varying vec2 vMais;
 void main() {
   // a marcacao de rua e de roca encosta na da celula vizinha: nada dela passa da borda
   float folga = iForma.w == 0.0 ? iMais.x : iForma.w > 7.5 && iForma.w < 9.5 ? 0.0 : 0.12;
@@ -31,6 +31,16 @@ void main() {
   vec2 centro = mix(iDe.xy, iDe.zw, uFracao);
   vec2 p = centro + vec2(c * q.x + s * q.y, -s * q.x + c * q.y);
   vMundo = vec3(p.x, alturaDoChao(p) + 0.022 + iForma.w * 0.002, p.y);
+  vLigacao = vec2(0.0);
+  if (iForma.w == 17.0) {
+    // A âncora permanece no centro. Disco e linha usam o mesmo quadro
+    // horizontal à altura da âncora para a ladeira não deformar a arma.
+    vec2 delta = vec2(iMais.y, iForma.z);
+    q += 0.5 * (position.xz * abs(delta) - delta);
+    vec2 ponta = centro + delta + q;
+    vMundo = vec3(ponta.x, alturaDoChao(centro), ponta.y);
+    vLigacao = -delta / iForma.xy;
+  }
   if (iForma.w == 13.0) {
     // A barra não gira. iForma.z guarda a altura do pé. O mesmo quad
     // cobre a ligação até a âncora original, sem chamada extra.
@@ -44,7 +54,7 @@ void main() {
 
 const FRAGMENTO = /* glsl */`
 ${GLSL_AMBIENTE}
-varying vec2 vLocal; varying vec2 vMeia; varying vec4 vTinta; varying float vTipo; varying vec2 vMais;
+varying vec2 vLigacao; varying vec2 vLocal; varying vec2 vMeia; varying vec4 vTinta; varying float vTipo; varying vec2 vMais;
 #ifdef SOMBRA_DE_CASA
 uniform sampler2D uSilhuetas;
 #endif
@@ -203,7 +213,13 @@ void main() {
     cor = mix(cor, vec3(0.95, 0.86, 0.66), 1.0 - smoothstep(-0.5, 0.5, d / w));
     // Deixar a silhueta aparecer no fundo do disco, preservando a arma e a borda.
     float tinta = max(smoothstep(0.65, 0.86, r), 1.0 - smoothstep(0.0, w, d));
-    a = mix(0.22, 1.0, tinta) * (1.0 - smoothstep(-0.5, 0.5, (r - 0.97) / w));
+    a = mix(0.87, 1.0, tinta) * (1.0 - smoothstep(-0.5, 0.5, (r - 0.97) / w));
+    if (r > 0.98 && dot(vLigacao, vLigacao) > 1.0) {
+      float t = clamp(dot(q, vLigacao) / dot(vLigacao, vLigacao), 0.0, 1.0);
+      float fio = length(q - t * vLigacao) / w;
+      cor = mix(vec3(0.92, 0.70, 0.39), vec3(0.047, 0.022, 0.012), smoothstep(0.35, 0.82, fio));
+      a = (1.0 - smoothstep(0.63, 1.24, fio)) * (1.0 - smoothstep(0.62, 1.0, t)) * 0.84;
+    }
   } else if (tipo == 18) {
     // quem fere de perto: a ponta virada para ele, com beira de osso e um fio escuro por fora
     vec2 q = vLocal / vMeia;

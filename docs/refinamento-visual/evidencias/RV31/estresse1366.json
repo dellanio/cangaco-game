@@ -1,0 +1,56 @@
+[
+  {
+    "n": "sem",
+    "tick": 56,
+    "px": 44,
+    "barras": 0,
+    "movidas": 0,
+    "antes": 0,
+    "depois": 0
+  },
+  {
+    "n": "sintetico22",
+    "tick": 56,
+    "px": 22,
+    "barras": 8,
+    "movidas": 7,
+    "antes": 28,
+    "depois": 0
+  },
+  {
+    "n": "sintetico44",
+    "tick": 56,
+    "px": 44,
+    "barras": 8,
+    "movidas": 7,
+    "antes": 28,
+    "depois": 0
+  },
+  {
+    "n": "sintetico64",
+    "tick": 56,
+    "px": 64,
+    "barras": 8,
+    "movidas": 7,
+    "antes": 28,
+    "depois": 0
+  },
+  {
+    "n": "limpa",
+    "tick": 56,
+    "px": 64,
+    "barras": 0,
+    "movidas": 0,
+    "antes": 0,
+    "depois": 0
+  },
+  {
+    "n": "unica",
+    "tick": 56,
+    "px": 44,
+    "barras": 1,
+    "movidas": 0,
+    "antes": 0,
+    "depois": 0
+  }
+]

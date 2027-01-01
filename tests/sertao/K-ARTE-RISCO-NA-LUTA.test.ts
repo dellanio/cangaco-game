@@ -40,10 +40,18 @@ describe('K-ARTE-RISCO-NA-LUTA a vida no chao', () => {
     expect(faixaDaVida(1 / hpMaximoDoTipo('militia', gameData)!)).toBe('pouca');
   });
 
-  it('todo militar ferido leva a barra com o que resta, dos dois bandos; inteiro e civil nao', () => {
+  it('só a seleção mostra a vida, inclusive cheia, e desmarcar remove as barras sem avançar o jogo', () => {
     const s = step(com(base, ferido(homem('a', 'militia', 0, 4, 7), 0.75), ferido(homem('b', 'bowman', 1, 9, 7, OESTE), 0.5), ferido(homem('c', 'knight', 0, 4, 10), 0.25), homem('d', 'militia', 0, 6, 10), homem('e', 'serf', 0, 7, 10)), []);
     const t = abrirTela(0, canto.gx + 7, canto.gy + 8);
     t.passo(s); t.quadro();
+    expect(marcas(t, MARCA.vida)).toHaveLength(0);
+    t.quadro({ mira: 'b' });
+    expect(marcas(t, MARCA.vida)).toHaveLength(0);
+    t.quadro({ tropa: ['d'] });
+    expect(marcas(t, MARCA.vida).map((m) => m.mais)).toEqual([1]);
+    t.quadro({ tropa: ['a', 'c', 'd'] });
+    expect(marcas(t, MARCA.vida).map((m) => m.mais).sort()).toEqual([0.25, 0.75, 1]);
+    t.quadro({ tropa: ['a', 'b', 'c', 'e'] });
     const vistas = marcas(t, MARCA.vida);
     expect(vistas).toHaveLength(3);
     for (const [id, resta] of [['a', 0.75], ['b', 0.5], ['c', 0.25]] as const) {
@@ -54,6 +62,8 @@ describe('K-ARTE-RISCO-NA-LUTA a vida no chao', () => {
       expect(c.z1 - barra!.z).toBeCloseTo(acimaDoChapeu(c.familia === 'montado'), 3);
     }
     expect(new Set(vistas.map((m) => m.cor.join())).size).toBe(3);
+    t.quadro({ tropa: [] });
+    expect(marcas(t, MARCA.vida)).toHaveLength(0);
   });
 
   it('a barra tem o tamanho que se ve, a pe e montado', () => {

@@ -3,6 +3,7 @@ import type { IUniform, Scene } from 'three';
 import { previaDeAlcance } from '../../../tela/alcance-de-colheita';
 import { projetar } from '../visao/camera';
 import type { Vista } from '../visao/camera';
+import { lugarDaInsignia } from './insignias';
 import { separarBarra } from './barras';
 import type { Reserva } from './barras';
 import { faixaDaVida } from '../../../tela/faixa-da-vida';
@@ -51,8 +52,7 @@ export const meiaDaAmeaca = (pxPorCelula: number, classe: Ameaca['classe']): num
 export const COLA_DA_AMEACA = -0.04;
 /** Do pe ate um fio acima do chapeu, medido no chao rumo ao norte. No pe, a barra cairia na cabeca de quem esta logo ao sul e pareceria a dele. */
 export const acimaDoChapeu = (montado: boolean): number => (montado ? 1.32 : 0.92);
-/** Quanto a camera achata o que esta deitado no chao, de norte a sul. */
-const DEITADO = Math.sin((52 * Math.PI) / 180);
+
 const raioDe = (c: Corpo): number => (c.familia === 'montado' ? 0.52 : 0.33);
 
 export interface Sinais {
@@ -136,15 +136,16 @@ export function criarSinais(cena: Scene, a: Ambiente, fracao: IUniform<number>, 
     // pela altura do pé, sem dobrar a barra nas encostas.
     const rad = vista.inclinacao * Math.PI / 180;
     const escala = pxPorCelula * Math.sin(rad);
-    const fila: { c: Corpo; falta: number; nivel: number; b: Reserva; prioridade: boolean }[] = [];
+    const fila: { c: Corpo; falta: number; nivel: number; b: Reserva }[] = [];
     const abas: Reserva[] = [], ocupadas: Reserva[] = [];
-    for (const c of gente.vivos.values()) {
+    const selecionados = new Set(mao.tropa);
+    // Sem seleção só as insígnias distantes precisam da projeção dos corpos.
+    const medir = selecionados.size > 0 || (pxPorCelula < DE_LONGE_PX && bandos.length > 0);
+    for (const c of medir ? gente.vivos.values() : []) {
       const x = c.x0 + fracao.value * (c.x1 - c.x0), z = c.z0 + fracao.value * (c.z1 - c.z0);
       const montado = c.familia === 'montado';
       const nivel = altura(x, z);
       const p = projetar(vista, x, nivel, z - acimaDoChapeu(montado));
-      const u = e.unidades.porId[c.id];
-      const falta = u === undefined ? null : vidaPerdida(u);
       const m = meiaDaVida(pxPorCelula, montado);
       const b = { x: p.x, y: p.y, rx: m.x * pxPorCelula, ry: m.z * escala };
       // Só os corpos visíveis participam. Fora do quadro, a marca
@@ -152,10 +153,12 @@ export function criarSinais(cena: Scene, a: Ambiente, fracao: IUniform<number>, 
       if (p.x + b.rx >= 0 && p.x - b.rx <= vista.largura && p.y >= -escala * 1.4 && p.y <= vista.altura) {
         abas.push({ x: p.x, y: p.y + escala * 0.31, rx: pxPorCelula * 0.15, ry: escala * 0.12 });
       }
-      if (falta === null || falta <= 0) continue;
-      fila.push({ c, falta, nivel, b, prioridade: mao.mira === c.id || mao.tropa.includes(c.id) });
+      if (!selecionados.has(c.id)) continue;
+      const u = e.unidades.porId[c.id];
+      const falta = u === undefined ? null : vidaPerdida(u);
+      if (falta === null) continue;
+      fila.push({ c, falta, nivel, b });
     }
-    fila.sort((a, b) => Number(b.prioridade) - Number(a.prioridade));
     for (const { c, falta, nivel, b } of fila) {
       const s = -acimaDoChapeu(c.familia === 'montado');
       let desvio = 0;
@@ -168,6 +171,7 @@ export function criarSinais(cena: Scene, a: Ambiente, fracao: IUniform<number>, 
       const cor = VIDA[faixaDaVida(1 - falta)];
       vidas.por(MARCA.vida, c.x0, c.z0 + s, c.x1, c.z1 + s, b.rx / pxPorCelula, b.ry / escala, nivel, cor[0], cor[1], cor[2], 1, 1 - falta, desvio);
     }
+    desenharBandos(vista, ocupadas, abas);
     for (const r of emReza) {
       const c = gente.vivos.get(r.alvo);
       if (c !== undefined) perto.por(MARCA.reza, c.x0, c.z0, c.x1, c.z1, raioDe(c) + 0.2, raioDe(c) + 0.2, 0, COR.gelo[0], COR.gelo[1], COR.gelo[2], 1, r.fracao);
@@ -180,15 +184,29 @@ export function criarSinais(cena: Scene, a: Ambiente, fracao: IUniform<number>, 
     }
   }
   /** De longe, um simbolo por bando, no meio de quem esta a vista e do mesmo tamanho na tela em qualquer zoom. */
-  function desenharBandos(pxPorCelula: number): void {
+  function desenharBandos(vista: Vista, barras: readonly Reserva[], abas: Reserva[]): void {
+    const { pxPorCelula } = vista;
+    const discos: Reserva[] = [];
     if (pxPorCelula >= DE_LONGE_PX) return;
+    const seno = Math.sin(vista.inclinacao * Math.PI / 180);
     const m = MEIO_SIMBOLO_PX / pxPorCelula;
+    // A reserva das abas cresce até cobrir o tronco e o raio das armas.
+    for (const aba of abas) {
+      aba.rx += 0.14 * pxPorCelula;
+      aba.ry += 0.23 * pxPorCelula;
+    }
     for (const b of bandos) {
       let n = 0; let x0 = 0; let z0 = 0; let x1 = 0; let z1 = 0;
       for (const id of b.membros) { const c = gente.vivos.get(id); if (c === undefined) continue; n += 1; x0 += c.x0; z0 += c.z0; x1 += c.x1; z1 += c.z1; }
       if (n === 0) continue;
       const cor = corDoBando(b.lado);
-      vidas.por(MARCA.classe, x0 / n, z0 / n, x1 / n, z1 / n, m, m / DEITADO, 0, cor.r, cor.g, cor.b, 1, CLASSES.indexOf(b.classe));
+      const x = (x0 + (x1 - x0) * fracao.value) / n;
+      const z = (z0 + (z1 - z0) * fracao.value) / n;
+      const p = projetar(vista, x, altura(x, z), z);
+      const { dx, dy } = lugarDaInsignia(p.x, p.y, vista.largura, vista.altura, barras, abas, discos);
+      discos.push({ x: p.x + dx, y: p.y + dy, rx: MEIO_SIMBOLO_PX, ry: MEIO_SIMBOLO_PX });
+      vidas.por(MARCA.classe, x0 / n, z0 / n, x1 / n, z1 / n, m, m / seno, dy / (seno * pxPorCelula),
+        cor.r, cor.g, cor.b, 1, CLASSES.indexOf(b.classe), dx / pxPorCelula);
     }
   }
   /** O anel de quem recebeu a ordem fecha sobre ele; o alvo ganha a mira. A forma muda com a ordem, nao so a cor. */
@@ -253,7 +271,6 @@ export function criarSinais(cena: Scene, a: Ambiente, fracao: IUniform<number>, 
         perto.por(MARCA.seta, c.x0 + dx, c.z0 + dz, c.x1 + dx, c.z1 + dz, 0.11, 0.11, c.g1, COR.gelo[0], COR.gelo[1], COR.gelo[2], 0.95);
       }
       desenharLuta(estado, mao, q.agoraMs, q.vista);
-      desenharBandos(q.vista.pxPorCelula);
       // o clique pisca; o destino fica ate a tropa chegar. De longe a marca cresce para nao sumir no capim
       const r = Math.max(0.4, 9 / q.vista.pxPorCelula);
       for (const d of luta.destinos) {
