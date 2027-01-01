@@ -36,6 +36,11 @@ varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4
       // o ciclo diz quanto a cabeca baixou; em zero o bicho esta parado, e o rabo tambem
       float r = fract(pivo.w) * ${(2 * Math.PI / RUMO_NO_PIVO).toFixed(6)};
       vec3 eixo = vec3(cos(r), 0.0, sin(r)); float baixou = iEstado.z; float v;
+      // A Cocheira envia 1 + fase do criador. O focinho desce após a entrega do feixe.
+      if (baixou >= 1.0) {
+        float t = fract(baixou);
+        baixou = 0.04 + 0.43 * smoothstep(0.49, 0.76, t) * (1.0 - smoothstep(0.80, 1.0, t));
+      }
       if (andar == 8) { eixo = vec3(-eixo.z, 0.0, eixo.x); v = baixou > 0.0 ? sin(uTempo * 3.1 + iLugar.x * 7.0 + iLugar.z * 3.0) * 0.42 : 0.0; }
       else v = 1.45 * (andar == 6 || baixou == 0.0 ? baixou : 1.0 - baixou);
       float cv = cos(v); float sv = sin(v);
@@ -56,6 +61,18 @@ varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4
       float abre = clamp(sopro.z * 1.3 + sopro.x * 0.5, 0.0, 0.9) + sin(onda) * 0.16 * (0.25 + length(sopro.xz));
       q.z += solta * abre; q.x += solta * sopro.x * 0.25; q.y += solta * abre * abre * 0.35;
       n = normalize(n + vec3(-cos(onda) * 0.35, abre * 0.6, 0.0) * sign(n.z + 0.001));
+    } else if (andar == 11) {
+      // A massa se alarga sob as palmas e recupera o volume ao ser dobrada.
+      float h = 1.0 - 0.48 * iEstado.z;
+      vec3 escala = vec3(inversesqrt(h), h, 1.0);
+      q *= escala; n = normalize(n / escala);
+    } else if (andar == 12) {
+      float t = fract(iEstado.z);
+      float pega = smoothstep(0.04, 0.30, t);
+      float solta = smoothstep(0.30, 0.68, t);
+      float visivel = smoothstep(0.0, 0.10, t) * (1.0 - smoothstep(0.67, 0.76, t));
+      q *= visivel;
+      q += vec3(0.22 - 0.13 * pega - 0.09 * solta, 0.03 + 0.26 * pega - 0.30 * solta, -0.18 + 0.18 * solta);
     } else if (andar == 1) { q.xy = mat2(c, s, -s, c) * q.xy; n.xy = mat2(c, s, -s, c) * n.xy; }
     else if (andar == 2) { q.xz = mat2(c, s, -s, c) * q.xz; n.xz = mat2(c, s, -s, c) * n.xz; }
     else if (andar == 3) { q.yz = mat2(c, s, -s, c) * q.yz; n.yz = mat2(c, s, -s, c) * n.yz; }

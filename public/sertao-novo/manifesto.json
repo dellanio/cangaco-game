@@ -995,7 +995,7 @@
    "script": "tools/sertao/blender/gerar_gente.py",
    "licenca": "propria do projeto",
    "bytes": 507168,
-   "sha256": "4613501a33315d5206be2665718dcdc2ef5ae671f6b41cca71a1a2106b5fc1ba"
+   "sha256": "b8b3fc41b02da28d1d93d63b9337d826466107842233e0f9f39e0671180b38d5"
   },
   {
    "id": "gente/pikeman",
@@ -3776,12 +3776,12 @@
    "script": "tools/sertao/blender/gerar_predios.py",
    "licenca": "propria do projeto",
    "triangulos": [
-    3416,
-    884,
+    4889,
+    1187,
     135
    ],
-   "bytes": 498068,
-   "sha256": "b02a8c59e1f5ef06819f99011bd46c569994c5bb770f04cdecdbdfd7239b2592"
+   "bytes": 692460,
+   "sha256": "e978dd14cbb7ca6aed172294169bdaf7b5b2530dcebb7c6d4d761e4c42b38f09"
   },
   {
    "id": "predios/barracks",
@@ -4114,12 +4114,12 @@
    "script": "tools/sertao/blender/gerar_predios.py",
    "licenca": "propria do projeto",
    "triangulos": [
-    2645,
-    938,
-    188
+    4266,
+    998,
+    157
    ],
-   "bytes": 415688,
-   "sha256": "7fa93df2be1091b7be0dc53c81a05240c26615e74a6313b456d3d895fbd45420"
+   "bytes": 597152,
+   "sha256": "815ced16b649deb543934921edd5343a34c5f48188454053a655c6fe57e6f049"
   },
   {
    "id": "predios/storehouse",

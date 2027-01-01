@@ -1,4 +1,5 @@
 // Os predios: um lote por tipo, a obra que sobe por etapas, as partes que so andam com trabalho na casa, e o entulho da que caiu.
+import { acasoDe } from '../gente/corpo';
 import { gameData } from '../../../sim/data';
 import { caixaDoPredio } from '../../../sim/footprint';
 import type { GameState } from '../../../sim/state';
@@ -51,6 +52,11 @@ export interface CamadaDePredios {
 }
 
 export function criarCamadaDePredios(familia: FamiliaDePecas, acervo: Acervo, alturas: Alturas): CamadaDePredios {
+  const clipes = acervo.poses.pe.clipes;
+  const ciclos = new Map([
+    ['bakery', clipes['civil.amassar']!.segundos * gameData.tempo.tickHz],
+    ['stables', clipes['civil.alimentar']!.segundos * gameData.tempo.tickHz],
+  ]);
   const pecas = new Map<string, number>([...acervo.predios.keys()].map((tipo) => [tipo, familia.indice(tipo)]));
   let nivel = 0;
   const naTela = new Map<string, PredioNaTela>();
@@ -101,6 +107,10 @@ export function criarCamadaDePredios(familia: FamiliaDePecas, acervo: Acervo, al
         v.estado = estadoNaTela(p);
         const o = oficioDoPredio(estado, p);
         v.anda = o.dentro; v.progresso = o.progresso; v.causa = o.causa; v.falta = o.falta; v.cheia = o.cheia;
+        const ciclo = ciclos.get(p.tipo);
+        if (ciclo && p.estado === 'completo') {
+          v.giro = v.anda && p.ocupante && p.lado === visao.lado ? (estado.tick / ciclo + acasoDe(p.ocupante)) % 1 : -1;
+        }
         (p.estado === 'completo' ? prontos : v.estado === 'planta' ? plantas : obras).push(v.lote);
         if (!pecas.has(p.tipo)) semModelo.add(p.tipo);
       }
@@ -115,11 +125,16 @@ export function criarCamadaDePredios(familia: FamiliaDePecas, acervo: Acervo, al
       const fora = (l: LoteAplainado): boolean => l.x1 < r.x0 - 1 || l.x0 > r.x1 + 1 || l.z1 < r.z0 - 2 || l.z0 > r.z1 + 4;
       const passo = (q.deltaDoJogoMs / 1000) * VOLTAS;
       for (const v of naTela.values()) {
-        if (v.anda) v.giro = (v.giro + passo) % 1;
+        if (v.anda && !ciclos.has(v.tipo)) v.giro = (v.giro + passo) % 1;
         const i = pecas.get(v.tipo);
         if (i === undefined || fora(v.lote)) continue;
         const c = corDoBando(v.lado);
-        const movimento = v.tipo === 'stables' ? (v.anda ? 0.26 * (1 - Math.cos(2 * Math.PI * v.giro)) : 0) : v.giro;
+        const ciclo = ciclos.get(v.tipo);
+        let movimento = v.giro;
+        if (ciclo) {
+          const t = (v.giro + q.fracao / ciclo) % 1;
+          movimento = !v.anda || v.giro < 0 ? 0 : v.tipo === 'stables' ? 1 + t : Math.max(0, Math.min(1, (t - 0.16) / 0.14, (0.72 - t) / 0.25));
+        }
         familia.por(i, v.cx, alturas.em(v.cx, v.cz), v.cz, 0, v.obra, v.dano, movimento, 1, c.r, c.g, c.b, -1);
       }
       for (const v of ruinas) {

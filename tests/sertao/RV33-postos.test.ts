@@ -58,9 +58,14 @@ describe('RV33 • trabalhadores na fachada', () => {
     expect(g.vivos.has('mestre')).toBe(false);
     expect(g.postos.map(c => c.nome)).toEqual(['civil.' + gesto]);
     const fase = g.postos[0]!.fase0;
+    const casaNaTela = t.mundo.predios.naTela.get('casa')!;
+    expect(casaNaTela.giro).toBeCloseTo(fase, 6);
     t.passo({ ...s, tick: s.tick + 1 });
     expect(g.postos[0]!.fase0).not.toBe(fase);
+    expect(casaNaTela.giro).toBeCloseTo(g.postos[0]!.fase0, 6);
     t.passo(casa(tipo, { pausado: true }));
+    expect(casaNaTela.anda).toBe(false);
+    expect(casaNaTela.giro).toBe(-1);
     expect(g.postos).toHaveLength(0);
     t.passo(casa(tipo, { ocupante: null }));
     expect(g.postos).toHaveLength(0);

@@ -174,11 +174,15 @@ describe('K-ARTE-TRINTA-PREDIOS', () => {
   });
 
   it('nenhuma parte fica sem jeito de andar, e so a bandeira ondula', () => {
+    expect(casa('bakery').partes['4']?.nome).toBe('massa');
+    expect(casa('stables').partes['5']?.nome).toBe('feixe');
     expect(casa('stables').partes['6']?.nome).toBe('cabeca');
     expect(casa('stables').partes['7']?.nome).toBe('rabo');
     for (const [id, m] of acervo.predios) for (const [n, p] of Object.entries(m.partes)) {
       expect(andarDaParte(p), `${id}: ${p.nome}`).not.toBe(ANDAR.parada);
       expect(andarDaParte(p) === ANDAR.bandeira, `${id}: ${p.nome}`).toBe(p.nome === 'bandeira');
+      if (id === 'bakery' && n === '4') { expect(andarDaParte(p)).toBe(ANDAR.massa); continue; }
+      if (id === 'stables' && n === '5') { expect(andarDaParte(p)).toBe(ANDAR.feixe); continue; }
       if (id === 'stables' && (n === '6' || n === '7')) {
         expect(p.nome).toBe(n === '6' ? 'cabeca' : 'rabo');
         expect(andarDaParte(p)).toBe(n === '6' ? ANDAR.cabeca : ANDAR.rabo);

@@ -4399,3 +4399,9 @@ Mundo original com 3706 testes aprovados e 53 ignorados. Mundo transladado com 3
 - Regerei os 30 modelos em três níveis. A Padaria e a Cocheira são os pilotos de contato com massa e cocho. O lote de pessoas desenha o ocupante interno sem incluí-lo entre os alvos selecionáveis. Oito prédios de serviço usam atendimento decorativo. A simulação permanece intacta.
 - Inspecionei o motor WebGL 2 em cenário controlado. Corrigi cinco passagens, restaurei o forno, dei dano às tesouras da mina e separei a cabeça do cavalo do chapéu do criador. A prova de construção e de trabalho está na pasta do estudo. O teste RV33 cobre os postos dos 30 tipos, sigilo por lado, pausa e falta de insumos.
 - Em aberto ficam o acabamento individual das outras 28 casas, a revisão de contato e oclusão em diferentes distâncias e a aprovação visual. Esta é uma entrega de desenvolvimento sem encerramento de feature.
+
+## 2027-01-01 · RV34 · Padaria e Cocheira
+
+- Refiz os três vãos, a empena, a porteira e o curral da Cocheira. Na Padaria trabalhei a chaminé, o forno, as prateleiras, o toldo progressivo e o perfil das telhas.
+- Ajustei as poses, o contato das mãos e a distância entre focinho e chapéu. Massa, capim e cabeça usam a fase do trabalhador no mesmo lote de renderização. Sem alteração da simulação.
+- Comparei as duas etapas do ZIP com capturas de obra e trabalho em WebGL 2. Ver `docs/refinamento-visual/evidencias/RV34/estudo.md`. Permanecem diferenças de projeção e pintura. Homologação do operador em aberto.

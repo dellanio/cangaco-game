@@ -142,6 +142,7 @@ def moinho(m):
 def padaria(m):
     """Referência do operador: oitão para a rua, porta à esquerda e janela de venda sob lona."""
     m.alto = 1.65
+    m.lance = .29
     x0, x1, y0, y1 = -1.15, 1.15, -.48, 1.04
     z, topo = 1.38, 2.19
     alicerce(m, x0, x1, y0, y1, .11)
@@ -159,41 +160,89 @@ def padaria(m):
             for s in [-1,1]:
                 m.vara((s*1.14,-.57,z),(0,-.57,topo),.065,lados=4)
     with m.fase('acabamento'):
+        inicio_forno = len(m.faces)
         # Forno abobadado sob a chaminé, atrás da prateleira.
         m.caixa(.34,1.34,-.56,.44,.04,.34,'pedra_seca')
         m.torno((.84,-.07,.34),[(.50,0),(.48,.19),(.35,.40),(0,.55)] if m.nivel < 2 else [(.50,0),(0,.55)],'cal',lados=(18,16,11)[m.nivel])
         # O fundo da vitrine recua, deixando uma abertura real para o forneiro.
         m.quadro((x0,.12,.10),(x1,.12,.10),(x1,.12,1.36),(x0,.12,1.36),'liso',tom=ESCURO)
         m.caixa(.56,.93,.29,.68,1.45,2.40,'cal')
-        m.caixa(.50,.99,.23,.74,2.39,2.49,'pedra_seca')
+        m.caixa(.50,.99,.23,.74,2.39,2.45,'pedra_seca')
         if m.nivel < 2:
-            m.caixa(.62,.87,.34,.62,2.49,2.51,'liso',tom=ESCURO)
-            m.caixa(-.68,.68,-.62,-.50,1.36,1.62,'tabua')
+            for x in [.56,.85]:
+                for y in [.28,.60]: m.caixa(x,x+.085,y,y+.085,2.45,2.63,'cal')
+            for i in range(5):
+                x=.49+i*.125
+                m.vara((x,.19,2.61),(x,.79,2.67),.075,lados=6,mat='telha')
+            m.caixa(.59,.90,.33,.64,2.45,2.61,'liso',tom=ESCURO)
+        if m.nivel < 2:
+            # Moldura e soleira da boca de forno pelo vão da esquerda.
+            m.caixa(-.92,-.39,-.54,-.40,.12,.25,'terra',tom=(1.22,.76,.42))
+            m.caixa(-.91,-.41,-.51,-.39,.25,.72,'terra',tom=(1.5,.85,.58))
+            m.caixa(-.82,-.50,-.52,-.51,.26,.45,'liso',tom=ESCURO)
+            for i in range(8):
+                def arco(j,r):
+                    a=math.pi*j/8
+                    return (-.66+r*math.cos(a),-.54,.45+r*math.sin(a))
+                m.face([arco(i,0),arco(i,.16),arco(i+1,.16)],'liso',tom=ESCURO)
+                m.quadro(arco(i,.16),arco(i,.24),arco(i+.95,.24),arco(i+.95,.16),'telha')
+            m.caixa(-.78,-.53,-.55,-.52,.26,.298,'liso',tom=liso('#ed6622'))
+
+            for x in (-1.13,1.13):
+                m.caixa(x-.09,x+.09,-.62,-.36,.015,.39,'pedra_seca')
+            for x in (-.95,-.32,.99):
+                m.vara((x,-.55,1.05),(x,-.81,1.105),.026,lados=4)
+            m.caixa(-.19,1.12,-1.17,-1.12,.32,.42,'tronco')
+            m.caixa(-.68,.68,-.62,-.50,1.40,1.70,'tabua')
             m.caixa(-.16,1.09,-1.13,-.88,.34,.41,'tabua')
             for x in [-.10,1.02]: m.caixa(x-.04,x+.04,-1.09,-.97,0,.34,'tabua')
+        if not m.nivel:
+            for x in (-1.12,1.12):
+                for h in [.05,.22,.39]:
+                    m.caixa(x-.094,x+.094,-.65,-.50,h,h+.167,'pedra_seca',tom=m.tom(1.26,.18),chanfro=.012)
+            for x in (-.19,.98):
+                m.vara((x,-.55,1.34),(x,-.82,1.13),.033,lados=5)
+        for face in m.faces[inicio_forno:]:
+            face['obra'] = (.69,9)
         for i in range(11):
+            inicio_lona = len(m.faces)
             a = -.98 + i*.18
             cor = liso('#b73420' if i%2==0 else '#ffe7aa')
             m.quadro((a,-.80,1.12),(a+.18,-.80,1.12),(a+.18,-.55,1.32),(a,-.55,1.32),'pano',tom=cor)
             if m.nivel == 0:
                 m.face([(a,-.80,1.12),(a+.02,-.80,1.05),(a+.09,-.80,1.02),(a+.16,-.80,1.05),(a+.18,-.80,1.12)],'pano',tom=cor)
+            for face in m.faces[inicio_lona:]:
+                face['obra'] = (.78 + i*.017,9)
     if m.nivel < 2:
         with m.fase('objeto'):
             # Pães de barro dourado na prateleira e massa clara à altura das mãos.
-            for x,y,h,r in [(.31,-1,.41,.135),(.82,-1,.41,.10),(.97,-1,.41,.07)]:
+            with m.parte(4,(.31,-1,.41),(0,0,1),'massa'):
+                m.torno((.31,-1,.41),[(.126,0),(.122,.06),(.083,.099),(0,.11)],'liso',lados=10,tom=liso('#ffdfae'))
+            for x,y,h,r in [(.79,-1,.41,.10),(.96,-1,.41,.07)]:
                 m.torno((x,y,h),[(r,0),(r*.75,.06),(0,.082)],'liso',lados=8,tom=liso('#ffdfae' if x<.5 else '#c67028'))
             if not m.nivel:
-                for h in [.58,.82]:
-                    m.caixa(.57,1.05,-.52,-.34,h-.04,h,'tabua')
+                for h in [.50,.69,.88]:
+                    m.caixa(.54,1.05,-.68,-.54,h-.04,h,'tabua')
                     for x in [.66,.80,.94]:
-                        m.torno((x,-.45,h),[(.07,0),(.06,.07),(0,.10)],'liso',lados=7,tom=liso('#e99541'))
+                        m.torno((x,-.62,h),[(.072,0),(.071,.056),(.05,.091),(0,.104)],'liso',lados=7,tom=liso('#e58c36' if x==.8 else '#ffc570'))
+                        m.vara((x-.03,-.68,h+.053),(x+.02,-.66,h+.09),.009,mat='liso',tom=liso('#a85720'),lados=3,pontas=False)
+                for x in (.54,1.05): m.caixa(x-.022,x+.022,-.69,-.58,.42,1.09,'tabua')
+                # Folha aberta com ferragens, inclinada para fora da passagem.
+                for j in range(4):
+                    m.caixa(-1.065,-.995,-.55-j*.09,-.465-j*.09,.095,1.055,'tabua',tom=m.tom(1.23,.14))
+                for h in (.24,.9): m.caixa(-1.08,-.98,-.83,-.48,h,h+.044,'metal')
+                for x in (-.61,.61):
+                    m.vara((x,-.62,1.56),(x,-.66,1.56),.037,mat='metal',lados=6)
+                for x in (-.12,1.07):
+                    m.caixa(x-.024,x+.024,-1.17,-.88,.41,.458,'tronco')
                 for x in [-.92,-.40]: m.caixa(x-.03,x+.03,-.63,-.54,.1,1.18,'tabua')
                 # Pão inciso, legível sem palavras na tabuleta.
-                m.vara((-.27,-.64,1.49),(.27,-.64,1.49),.10,mat='liso',tom=liso('#ecaa5c'),lados=9)
-                for x in [-.14,0,.14]: m.vara((x-.035,-.743,1.43),(x+.035,-.743,1.55),.014,mat='liso',tom=ESCURO,lados=4)
+                m.vara((-.19,-.64,1.56),(.19,-.64,1.56),.115,mat='liso',tom=liso('#eaa048'),lados=9)
+                for lado in (-1,1): m.vara((lado*.19,-.64,1.56),(lado*.31,-.64,1.56),.115,.035,mat='liso',tom=liso('#eaa048'),lados=9)
+                for x in [-.14,0,.14]: m.vara((x-.035,-.76,1.54),(x+.035,-.76,1.63),.014,mat='liso',tom=ESCURO,lados=4)
     bandeira(m, -1.15, 1.04, 0, 2.48)
-    fumaca(m,.745,.48,2.52)
-    m.ancora('brasa',-.68,-.40,.49)
+    fumaca(m,.745,.48,2.76)
+    m.ancora('brasa',-.68,-.56,.29)
     andaime(m,x0,x1,y0,y1,1.36)
     entulho(m,-1.12,1.12,-.56,1)
     m.ancora('porta',-.68,-.55,0)

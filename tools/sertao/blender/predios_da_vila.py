@@ -502,54 +502,122 @@ def curral(m):
 
 @predio('stables', 4, 3)
 def cocheira(m):
-    """Baias em pente: o telhado comprido de palha, as divisorias de tora abertas para o terreiro e um cavalo na baia do meio."""
-    m.alto = 1.2
-    x0, x1, y0, y1, z1 = -1.76, 1.76, -0.16, 1.26, 1.10
-    with m.fase('alicerce'): m.caixa(x0 - 0.05, x1 + 0.05, y0 - 0.05, y1 + 0.05, 0, 0.05, 'pedra_seca')
-    baias = (x0, -0.86, 0.06, 0.94, x1)
+    """D do ZIP: três vãos a sul, piquete aberto a leste, cochos de tábua."""
+    m.alto = 1.65
+    x0, x1, y0, y1 = -1.76, .82, -.40, 1.22
+    z, topo = 1.27, 2.01
+    meio = (x0+x1)/2
+    perto = m.nivel == 0
+    com = m.nivel < 2
+    pilares = (x0, -.92, -.02, x1)
+    with m.fase('alicerce'):
+        m.caixa(x0-.06, x1+.05, y0-.06, y1+.04, 0, .055, 'terra')
     with m.fase('esqueleto'):
-        for x in baias:
-            m.vara((x, y0, 0), (x, y0, z1), 0.058, lados=lados(m, 7, 4, 3), tom=(1.05,) * 3, pontas=m.nivel < 2)
-            if m.nivel < 2: m.vara((x, y1, 0), (x, y1, z1), 0.05, lados=4, tom=(1.0,) * 3)
-        m.vara((x0 - 0.1, y0, z1), (x1 + 0.1, y0, z1), 0.050, lados=lados(m, 6, 4, 3), tom=(0.95,) * 3)
-    parede(m, (x1, y1), (x0, y1), 0.05, z1, 'tabua', tom=(1.05, 1.0, 0.94), passo_z=1.2)
+        for x in pilares:
+            m.vara((x,y0,0),(x,y0,z),.074,lados=lados(m,9,5,3),pontas=False)
+            if com:
+                m.caixa(x-.085,x+.085,y0-.085,y0+.085,0,.18,'pedra_seca')
+                m.vara((x,y1,0),(x,y1,z),.06,lados=4,pontas=False)
+                if perto:
+                    for h in (.19,.23,1.1,1.14,1.18):
+                        m.vara((x,y0,h),(x,y0,h+.031),.083,mat='palha',lados=8,pontas=False)
+        m.caixa(x0-.06,x1+.06,y0-.066,y0+.05,z-.09,z+.02,'tabua')
+        if com:
+            for x in (x0,x1):
+                m.vara((x,y0,z),(meio,y0,topo),.065,lados=5)
+            m.vara((meio,y0,z),(meio,y0,topo),.063,lados=5)
     with m.fase('parede'):
-        k = lados(m, 4, 2, 1)
-        for x in baias:
-            if m.nivel == 2:
-                m.quadro((x - 0.05, y0 + 0.02, 0.76), (x + 0.05, y0 + 0.02, 0.76), (x + 0.05, y1, 0.76), (x - 0.05, y1, 0.76), 'tronco', tom=(1.05,) * 3)
-                continue
-            for i in range(k):
-                h = 0.72 / k
-                m.vara((x, y0 + 0.02, 0.10 + h * (i + 0.5)), (x, y1 - 0.02, 0.10 + h * (i + 0.5)), h * 0.48, lados=lados(m, 6, 4, 3), tom=m.tom(1.05, 0.1))
-        # o fundo escuro de cada baia e a palha no chao
-        m.quadro((x0, y1 - 0.05, 0.06), (x1, y1 - 0.05, 0.06), (x1, y1 - 0.05, z1), (x0, y1 - 0.05, z1), 'liso', tom=tuple(q * 0.8 for q in ESCURO))
-        m.quadro((x0, y0, 0.055), (x1, y0, 0.055), (x1, y1, 0.055), (x0, y1, 0.055), 'palha', tom=(0.85,) * 3)
-    telhado_duas_aguas(m, x0, x1, y0, y1, z1 + .03, 1.78, 'palha', beiral=.12, oitao=.09, tom=.76)
-    if m.nivel < 2:
-        with m.fase('objeto'):
-            m.caixa(-.89,-.61,-.67,-.39,.0,.36,'tabua')
-            for i in range(7):
-                m.vara((-.84+i*.031,-.50,.34),(-.86+i*.034,-.47,.49+.025*(i%3)),.037,mat='palha',tom=(.55,.81,.26),lados=3,pontas=False)
+        if perto:
+            for j in range(17):
+                u=x0+.15*j
+                m.caixa(u,u+.143,.26,.33,.04,1.21,'tabua',tom=m.tom(1.12,.25))
+            for h in (.28,.85):
+                m.caixa(x0,x1,.20,.26,h,h+.072,'tronco')
+            for x in (-1.3,.38):
+                m.torno((x,-.11,.21),[(.31,0),(.29,.32),(.18,.45),(0,.46)],'palha',lados=8)
+        m.quadro((x0,y1,0),(x1,y1,0),(x1,y1,z),(x0,y1,z),'tabua',tom=(.42,)*3)
+        for x in pilares:
+            h = z if x in (x0,x1) else .61
+            if perto:
+                for j in range(5):
+                    m.caixa(x-.033,x+.033,y0,y1,.04+h*j/5,h*(j+1)/5+.033,'tabua',tom=m.tom(.82,.13))
+            elif com:
+                m.caixa(x-.03,x+.03,y0,y1,.05,h,'tabua')
+        if com:
+            empena(m,(x0,y0+.07),(x1,y0+.07),z,topo,'tabua',tom=(.74,)*3)
+        else:
+            m.face([(x0,y0,z),(x1,y0,z),(meio,y0,topo)],'tabua')
+        for a,b in ((x0,-.92),(-.02,x1)):
+            m.caixa(a+.05,b-.05,y0-.05,y0,.09,.48,'tabua')
+            if com:
+                m.caixa(a+.04,b-.04,y0-.075,y0+.02,.45,.51,'tronco')
+            if perto:
+                for j in range(7):
+                    x = a+.11+j*.1
+                    m.caixa(x,x+.091,y0-.06,y0-.048,.11,.45,'tabua',tom=m.tom(1.1,.24))
+    telhado_duas_aguas(m,x0,x1,y0,y1,z,topo,'palha',eixo='y',beiral=.135,oitao=.115,tom=.72)
+    if com:
+        with m.fase('telhado',dano=.59):
+            m.vara((meio,y0-.18,topo+.10),(meio,y1+.15,topo+.10),.084,lados=7)
+            if perto:
+                for x in (x0,x1):
+                    for i in range(38):
+                        t=i/38
+                        a=meio+(x-meio)*t
+                        h=topo+(z-topo)*t
+                        m.vara((a,y0-.124,h+.136),(a+(x-meio)*.12,y0-.14,h+.014),.021,.013,mat='palha',lados=3,tom=m.tom(.90,.25),pontas=False)
+                for y in (-.44,.10,.62,1.15):
+                    for x in (x0-.12,x1+.12):
+                        m.vara((x,y,z+.05),(meio,y,topo+.15),.034,lados=5)
+                    m.vara((meio,y,topo+.10),(meio,y+.046,topo+.10),.097,mat='palha',lados=8)
+    with m.fase('esqueleto'):
+        # Curral com porteira diagonal e travessas em três alturas.
+        for x,y in ((1.84,y0),(1.84,y1),(1.84,.39)):
+            if com or y==y0: m.vara((x,y,0),(x,y,.78),.065,lados=lados(m,8,4,3))
+        for h in ((.15,.4,.65) if perto else (.33,.66) if com else (.48,)):
+            for y in (y0,y1):
+                m.vara((x1,y,h),(1.84,y,h),.046,lados=4,pontas=False)
+            m.vara((1.84,y0,h),(1.84,y1,h),.046,lados=4,pontas=False)
+        if com: m.vara((x1,y0-.04,.13),(1.84,y0-.04,.7),.045,lados=4)
     with m.fase('objeto'):
-        # meia porta de tabua em cada baia, menos a que esta aberta
-        for i, (a, b) in enumerate(zip(baias, baias[1:])):
-            if i == 1: continue
-            m.caixa(a + 0.08, b - 0.08, y0 - 0.045, y0 - 0.01, 0.14, 0.60, 'tabua', tom=m.tom(1.3, 0.08), chanfro=0.01 if m.nivel == 0 else 0, eixo_u=(0, 0, 1))
-        # o cavalo amarrado na trave, fora da sombra da palha: de lado, e o que diz o oficio da casa de longe
-        with m.em(Matrix.Translation((-1.36, -0.46, 0)) @ Matrix.Rotation(math.pi / 2, 4, 'Z')): bicho(m, linear('#9c6a40'), linear('#33241b'), 0.80, 0.80, False, (6, 7))
-        # o cocho e a trave de amarrar
-        m.caixa(0.70, 1.62, -0.86, -0.60, 0, 0.22, 'tronco', tom=(1.1,) * 3, chanfro=0.02 if m.nivel == 0 else 0)
-        m.quadro((0.75, -0.82, 0.225), (1.57, -0.82, 0.225), (1.57, -0.64, 0.225), (0.75, -0.64, 0.225), 'liso', tom=liso('#4f7d7c'))
-        for x in (-1.62, -0.92): m.vara((x, -0.70, 0), (x, -0.70, 0.52), 0.036, lados=lados(m, 5, 4, 3), tom=(1.05,) * 3)
-        m.vara((-1.72, -0.70, 0.50), (-0.82, -0.70, 0.50), 0.030, lados=lados(m, 5, 4, 3), tom=(1.15,) * 3)
-        if m.nivel < 2: m.torno((-1.42, 0.60, 0.05), [(0.24, 0), (0.22, 0.20), (0.0, 0.28)], 'palha', lados=7, tom=(1.25,) * 3)
-        if m.nivel == 0:
-            corda(m, (-1.28, -0.70, 0.50), (-1.22, -0.72, 0.24), 0.010); corda(m, (-1.22, -0.72, 0.24), (-1.14, -0.70, 0.50), 0.010)
-    bandeira(m, x0 - 0.08, y1 + 0.02, 0.0, 2.35)
-    faixa_do_bando(m, -0.72, -0.08, y0 - 0.07, 1.06, 1.13)
-    andaime(m, x0, x1, y0, y1, 1.1)
-    entulho(m, -1.7, 1.7, -0.1, 1.2)
-    m.ancora('porta', -0.40, -0.24, 0)
-    m.ancora('entrada0', -1.36, -1.14, 0)
-    for i, (x, y) in enumerate([(0.62, -1.16), (1.14, -1.16)]): m.ancora(f'saida{i}', x, y, 0)
+        with m.em(Matrix.Translation((-1.47,-.71,0)) @ Matrix.Rotation(math.pi/2,4,'Z')):
+            bicho(m,linear('#99502b'),linear('#372216'),.78,.81,False,(6,7))
+            if perto:
+                from mercadorias import parte_do_bicho
+                with parte_do_bicho(m,6,(0,-.78*.34,.81*.72),'cabeca'):
+                    for lado in (-1,1):
+                        m.vara((lado*.04,-.46,.811),(lado*.061,-.46,.811),.016,mat='liso',tom=linear('#1a1010'),lados=6)
+                        m.vara((lado*.05,-.38,.87),(lado*.05,-.54,.74),.011,mat='tabua',lados=4)
+                    m.vara((0,-.52,.765),(0,-.585,.71),.049,.034,mat='liso',tom=linear('#462614'),lados=7)
+                    for j in range(6):
+                        m.vara((0,-.36+j*.019,.89-j*.024),(-.05,-.34+j*.019,.80-j*.024),.03,.011,mat='liso',tom=linear('#301913'),lados=5)
+                for u in (-.081,.081):
+                    for v in (-.218,.234):
+                        m.vara((u,v,0),(u,v,.073),.04,.03,mat='liso',tom=linear('#261818'),lados=6)
+
+
+        if com:
+            for x,r in ((-.83,.19),(.40,.35)):
+                m.caixa(x-r,x+r,-.99,-.66,.03,.22,'tabua')
+                m.quadro((x-r,-.98,.23),(x+r,-.98,.23),(x+r,-.67,.23),(x-r,-.67,.23),'liso',tom=liso('#442815'))
+                if perto:
+                    for u in (x-r,x+r): m.caixa(u-.024,u+.024,-1,-.65,0,.27,'tronco')
+            with m.parte(5,(-.74,-.81,.43),(0,0,1),'feixe'):
+                for j in range(4):
+                    m.vara((-.79,-.73,.41),(-.68,-.90,.43+j*.024),.024,mat='palha',tom=(.67,1.12,.25),lados=4,pontas=False)
+            for j in range(9 if perto else 4):
+                x=-.97+j*(.037 if perto else .085)
+                m.vara((x,-.8,.22),(x+.045,-.82,.38+.045*(j%3)),.038,mat='palha',tom=(.55,.85,.27),lados=4,pontas=False)
+            if perto:
+                for x in (-.92,-.02):
+                    for j in range(10):
+                        def elo(i):
+                            a=i*math.pi/5
+                            return (x+.052*math.sin(a),y0-.085,.68+.07*math.cos(a))
+                        m.vara(elo(j),elo(j+1),.014,lados=4,mat='metal',pontas=False)
+    bandeira(m,x0-.08,y1+.02,0,2.39)
+    andaime(m,x0,x1,y0,y1,1.16)
+    entulho(m,-1.7,1.7,-.1,1.2)
+    m.ancora('porta',-.4,-.4,0)
+    m.ancora('entrada0',-1.36,-1.18,0)
+    for i,x in enumerate([.62,1.14]): m.ancora(f'saida{i}',x,-1.16,0)
