@@ -12406,3 +12406,7 @@ Uma entrega visual integrada, comparada com fef4e3f. Preservar a imagem do opera
 ## K-TELA-RV29 · Luz, caatinga e mesa de Piancó
 
 Conservar a referência do operador e a simulação. Reduzir o halo nos apoios sem apagar vãos, preservar a direção solar e a leitura sob chuva. Diferenciar o porte, os galhos e o agrupamento da caatinga sem deslocar recursos ou caminhos. Aproximar o estoque, o minimapa e a hierarquia do HUD da referência, com alvos acessíveis em 1366 × 768 e 1920 × 1080. Conferir campanha e modo livre. Comparar com f2287e3, testar as regressões e registrar leitura independente de capturas reais, incluindo movimento e os doze controles. Meta de 27/30 e arte 8,5/10. Separar a nota, o parecer e o aceite humano. Publicar exclusivamente na branch 3d/refinamento-visual-pianco.
+
+## K-TELA-RV30 · Beirais, combate e cartografia de Piancó
+
+Preservar a referência do operador, o sol ao sul e a simulação. Dar espessura e projeção aos beirais, separar armas e chapéus na linha de contato e melhorar o desenho das estradas e da janela de câmera no minimapa. Manter o sigilo e o acesso aos quatro cantos. Comparar com 4f71667 nas mesmas câmeras, registrar pelo menos seis quadros consecutivos, os doze controles visuais e as verificações em 1366 × 768 e 1920 × 1080. Buscar 27/30 e 8,5 em arte com parecer independente. Separar as notas do aceite do operador. Publicar apenas em 3d/refinamento-visual-pianco.
