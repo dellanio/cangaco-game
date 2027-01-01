@@ -12385,3 +12385,20 @@ Ao abrir a construção na vista inicial, enquadrar o núcleo local acima da mes
 
 #### K-TELA-RV18 — beirais, juncos e composição
 Manter a referência da RV17 e as regras da simulação. Dar relevo às fileiras e bordas das telhas, projetar juncos nas margens conforme a posição real e aproveitar a área entre a mesa e o topo sem cortar oficinas ou a rua sul. Verificar navegação manual, cenas em 1366 × 768 e 1920 × 1080 e custo da geometria. Exigir revisão independente com 23/30 ou mais, nenhum zero, nenhum P0/P1 e aprovação das sete técnicas.
+
+## K-TELA-RV19–RV28 · Candidato visual de Piancó
+
+Uma entrega visual integrada, comparada com fef4e3f. Preservar a imagem do operador, o sol, o WebGL 2, o sigilo, a simulação e o custo por nível. Avaliar em 1366 × 768 e 1920 × 1080.
+
+| Etapa | Prova de aceite |
+|---|---|
+| RV19 | Diferenciar oficinas por contorno e desgaste. Conferir níveis, estados e orçamento. |
+| RV20 | Diferenciar pessoas e montarias sem deslocar a mira ou a carga. |
+| RV21 | Variar movimentos e ler a luta sem alterar a cadência. Comparar seis quadros ou mais. |
+| RV22 | Romper a repetição do açude e das margens sem mudar o trânsito. |
+| RV23 | Recuperar detalhe sob os beirais e nas bases. Isolar os efeitos e verificar doze técnicas. |
+| RV24 | Conferir área útil e sigilo nas dez missões, incluindo a navegação manual. |
+| RV25 | Verificar a mesa, o armazém, o jornal, a seleção e as sobreposições. |
+| RV26 | Comparar os perfis, recursos, estabilidade, rede, saves e regressões nas duas suítes. |
+| RV27 | Parecer cego sobre novas imagens. Mínimo 23/30, sem zero, P0 ou P1, com todas as técnicas aplicáveis aprovadas. Buscar 27 e arte 8,5/10. |
+| RV28 | Matriz de requisitos, relatório offline, evidências, pacote testado e conferência da branch. Separar pendências de aceite. |
