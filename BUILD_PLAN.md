@@ -12422,3 +12422,6 @@ Preservar a referência do operador e a simulação. Separar insígnias, armas e
 ## K-TELA-RV31-SELECAO · Vida somente na seleção
 
 Decisão posterior do operador para a RV31. Substitui a regra de barras sempre visíveis. Sem seleção, nenhum militar exibe vida. Na seleção individual ou múltipla, mostrar uma barra por militar selecionado, mesmo com vida cheia. Remover de imediato ao desmarcar. Apontar, ferir ou mirar por si só não exibe a barra. Conservar o sigilo, as faixas de cor e o reposicionamento de barras que colidem.
+
+## K-TELA-RV32 · Silhueta das armas
+Separar a ponta das lanças e o fio das lâminas das abas dos chapéus em formação. Preservar a empunhadura, o instante de contato, a referência artística e a vida somente na seleção. Comparar com 87468ee nos mesmos enquadramentos e verificar seleção, movimento e perfil alto. Manter a meta de 27/30 e arte 8,5.
