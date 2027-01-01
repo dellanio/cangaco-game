@@ -1,3 +1,4 @@
+import { porteDaSeca } from './caatinga';
 import type { criarMascaraDeJuncos } from './juncos';
 // O que nasce no chao: a caatinga, as lavouras, as pedreiras e os veios, do jeito que o lado local os viu por ultimo. O
 // capim e as pedras soltas sao so enfeite, sorteados pela celula.
@@ -93,13 +94,13 @@ export function criarVegetacao(cena: Scene, a: Ambiente, acervo: Acervo, alturas
   let refeitos = 0;
   let capim = 1;
   let enchendo: Canteiro | null = null;
-  function por(peca: number, x: number, y: number, z: number, giro: number, escala: number, r: number, g: number, b: number, extra: number): void {
+  function por(peca: number, x: number, y: number, z: number, giro: number, escala: number, r: number, g: number, b: number, extra: number, abertura = 0): void {
     let l = enchendo!.pecas.get(peca);
     if (l === undefined) { l = { dados: new Float32Array(16 * PASSO_DA_PECA), n: 0 }; enchendo!.pecas.set(peca, l); }
     const i = l.n * PASSO_DA_PECA;
     if (i + PASSO_DA_PECA > l.dados.length) { const maior = new Float32Array(l.dados.length * 2); maior.set(l.dados); l.dados = maior; }
     const d = l.dados;
-    d[i] = x; d[i + 1] = y; d[i + 2] = z; d[i + 3] = giro; d[i + 4] = 1; d[i + 5] = 0; d[i + 6] = 0; d[i + 7] = escala; d[i + 8] = r; d[i + 9] = g; d[i + 10] = b; d[i + 11] = extra;
+    d[i] = x; d[i + 1] = y; d[i + 2] = z; d[i + 3] = giro; d[i + 4] = 1; d[i + 5] = 0; d[i + 6] = -abertura; d[i + 7] = escala; d[i + 8] = r; d[i + 9] = g; d[i + 10] = b; d[i + 11] = extra;
     l.n += 1;
   }
   const rocado = new Set<string>();
@@ -192,10 +193,24 @@ export function criarVegetacao(cena: Scene, a: Ambiente, acervo: Acervo, alturas
       const lavoura = p.modelo.startsWith('milho') || p.modelo.startsWith('cana');
       const s1 = daCelula(p.gx, p.gz, 1); const s2 = daCelula(p.gx, p.gz, 2); const s3 = daCelula(p.gx, p.gz, 3);
       const x = p.gx + 0.5 + (lavoura ? 0 : (s1 - 0.5) * 0.24); const z = p.gz + 0.5 + (lavoura ? 0 : (s2 - 0.5) * 0.24);
+      if (p.modelo === 'arvore-seca') {
+        const forma = porteDaSeca(p.gx, p.gz);
+        const tom = 0.29 + 0.23 * s3;
+        por(pecaDe(p.modelo), x, alturas.em(x, z) - 0.015, z, s1 * 6.283, forma.escala,
+          tom * 1.08, tom, tom * (0.74 + s2 * 0.36), 1, forma.abertura);
+        k.contato.push(x, z, 0.29 * forma.escala);
+        // A roseta usa o mesmo lote das macambiras e não é um recurso.
+        const mx = x + forma.dx, mz = z + forma.dz;
+        if (forma.moita && solo.ocupado(mx, mz) <= 0.22 && !formas.pelado(mx, mz)) {
+          por(pecaDe('macambira'), mx, alturas.em(mx, mz) - 0.012, mz, s3 * 6.283,
+            0.75 + s2 * 0.42, 0.48, 0.52 + s1 * 0.12, 0.32, 1.36);
+        }
+        continue;
+      }
       if (!lavoura) k.contato.push(x, z, (CONTATO[p.modelo] ?? 0.42) * p.escala);
       const milho = p.modelo === 'milho-verde' || p.modelo === 'milho-maduro';
       if (milho) k.contato.push(x, z, 0.36 * p.escala);
-      const t = (0.44 + s3 * 0.14) * (p.modelo === 'arvore-seca' ? 0.76 : 1);
+      const t = 0.44 + s3 * 0.14;
       const giro = lavoura ? (s1 > 0.5 ? Math.PI : 0) + (milho ? (s3 - 0.5) * 0.24 : 0) : s1 * 6.283;
       por(pecaDe(p.modelo), x, alturas.em(x, z) - 0.015, z, giro, p.escala * (lavoura ? 0.95 + s2 * 0.1 : 0.88 + s2 * 0.26), t * (0.97 + s1 * 0.1), t, t * (0.88 + s2 * 0.12), 1 + (SECA[p.modelo] ?? 0));
     }

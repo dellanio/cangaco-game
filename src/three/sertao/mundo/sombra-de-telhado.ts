@@ -65,7 +65,7 @@ function projetar(predios: ReadonlyMap<string, Modelo>) {
     const inicio = base + deslocamento;
     // Duas somas deslizantes dão a fração de cobertura em uma vizinhança
     // de cerca de uma célula, sem custo por fragmento ou por quadro.
-    const raio = 7;
+    const raio = 6;
     for (let j = 0; j < LADO; j++) {
       let soma = 0;
       for (let i = -raio; i < LADO; i++) {
@@ -81,7 +81,7 @@ function projetar(predios: ReadonlyMap<string, Modelo>) {
         if (j > raio) soma -= parcial[(j - raio - 1) * LADO + i]!;
         if (j < 0) continue;
         const pos = inicio + j * largura + i;
-        const difusa = Math.round(194 * Math.sqrt(soma) / (2 * raio + 1));
+        const difusa = Math.round(177 * soma / ((2 * raio + 1) ** 2));
         pixels[pos] = Math.max(pixels[pos]!, difusa);
       }
     }
@@ -93,7 +93,7 @@ function projetar(predios: ReadonlyMap<string, Modelo>) {
           // Compensar o recuo da projeção junto ao chão.
           const d2 = dx * dx + (dz - 0.65) ** 2;
           const vizinho = apoio + dz * largura + dx;
-          const escuro = Math.round(241 * Math.max(0, 1 - d2 / 34) / (1 + 0.10 * d2));
+          const escuro = Math.round(225 * Math.max(0, 1 - d2 / 21) / (1 + 0.21 * d2));
           pixels[vizinho] = Math.max(pixels[vizinho]!, escuro);
         }
       }

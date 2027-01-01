@@ -63,6 +63,18 @@ varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4
     else if (andar == 4) q.y *= 0.62 + 0.38 * c;
     p = q + pivo.xyz;
   }
+  // Abertura do galho e inclinação do tronco. A transformação afim
+  // preserva as junções e a raiz, inclusive no passe de profundidade.
+  if (iEstado.z < 0.0 && iTinta.a == 1.0) {
+    float abre = -iEstado.z;
+    float ventoAntigo = 0.36 * sin(3.0 * iLugar.w);
+    float porteSeco = 1.4 - 0.41 * abre;
+    p.x = p.x * abre + p.y * ventoAntigo;
+    p.y *= porteSeco;
+    n.x /= abre;
+    n.y = (n.y - n.x * ventoAntigo) / porteSeco;
+    n = normalize(n);
+  }
   // A marca negativa identifica o edifício. O pé permanece no chão e a
   // cobertura sobe junto com a parede nos passes de cor e profundidade.
   if (iTinta.a < 0.0 || iTinta.a > 2.5) {
@@ -191,6 +203,10 @@ varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4
     float usoFerro = smoothstep(0.09, 0.45, vMundo.y - vTinta.a) * (1.0 - queima);
     aspero = mix(0.84, 0.24 + 0.28 * ferrugem, usoFerro);
     metal = mix(0.36, 0.78, usoFerro);
+    // Chapa exposta acumula pó na face superior, facas verticais mantêm o fio.
+    float poFerro = smoothstep(0.62, 0.92, (vec4(normal, 0.0) * viewMatrix).y);
+    aspero = mix(aspero, 0.69 + 0.16 * ferrugem, poFerro);
+    cor *= mix(vec3(1.0), vec3(0.80, 0.66, 0.53), poFerro);
   }
   // a agua do telhado que olha para o sul devolve a luz direto para a camera: barro e palha ficam foscos, molhados ou nao
   bool cobertura = cam == 11.0 || cam == 12.0;
@@ -257,7 +273,10 @@ varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4
     float parede = smoothstep(0.09, 0.48, vMundo.y - vTinta.a) * (1.0 - queima);
     oclusao = mix(oclusao, sqrt(max(0.0, oclusao)), 0.70);
     oclusao = mix(oclusao, 1.0, 0.36 * parede);
-    cor *= 1.0 + parede * rebaixo * 0.36;
+    // A lâmina de sombra debaixo do beiral respeita a oclusão da malha.
+    float sobBeiral = smoothstep(0.64, 1.23, vMundo.y - vTinta.a)
+      * (1.0 - smoothstep(0.28, 0.84, abs((vec4(normal, 0.0) * viewMatrix).y)));
+    cor *= (1.0 + parede * rebaixo * 0.18) * (1.0 - sobBeiral * (0.27 + 0.31 * rebaixo));
   }
   // A luz do céu alcança a copa e a cumeeira antes do pé da parede.
   if (vPlanta <= 2.5) {
@@ -270,11 +289,17 @@ varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4
 `,
   depois: /* glsl */`
     opaco = cobre;
+    // Comprimir só os reflexos extremos em superfícies do casario. Preserva o matiz.
+    if (vPlanta < 0.0 && vPano < 0.01) {
+      float pico = max(saida.r, max(saida.g, saida.b));
+      float excesso = max(0.0, pico - 0.78);
+      if (excesso > 0.0) saida *= (0.78 + excesso / (1.0 + 2.4 * excesso)) / pico;
+    }
     // Perspectiva atmosférica nas construções e plantas distantes. O
     // tecido da facção e os homens conservam o contraste original.
     vec4 clipPeca = projectionMatrix * vec4(-vViewPosition, 1.0);
     float poeiraDistante = smoothstep(-0.06, 1.0, clipPeca.y / clipPeca.w) * mix(0.72, 1.0, deLonge());
-    saida = mix(saida, vec3(0.46, 0.34, 0.23), 0.24 * poeiraDistante * (1.0 - clamp(vPano, 0.0, 1.0)));
+    saida = mix(saida, vec3(0.46, 0.34, 0.23), 0.16 * poeiraDistante * (1.0 - clamp(vPano, 0.0, 1.0)));
     // Luz rebatida pelo terreiro. Recupera o veio das vigas sob o beiral
     // sem elevar os pretos no chão, nas janelas ou na madeira carbonizada.
     if (vPlanta < 0.0 && (cam == 9.0 || cam == 10.0) && vPano < 0.01) {

@@ -161,7 +161,7 @@ void main() {
     float w = max(fwidth(vLocal.y), 1e-5);
     float miolo = 1.0 - smoothstep(-0.5, 0.5, d / w); float borda = 1.0 - smoothstep(-0.5, 0.5, (d - 0.78 * w) / w);
     cor = mix(vec3(0.86, 0.74, 0.52), vTinta.rgb, miolo * 0.92); // O traço no chão cede à roupa à medida que a figura cresce.
-    a = borda * mix(0.36, 0.72, 1.0 - smoothstep(22.0, 50.0, uPx));
+    a = borda * mix(0.34, 0.51, 1.0 - smoothstep(22.0, 50.0, uPx));
   } else if (tipo == 13) {
     // a vida que resta, da esquerda para a direita, numa caixa escura
     float d = caixa(vLocal, vMeia, 0.02); float w = max(fwidth(vLocal.y), 1e-5);

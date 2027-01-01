@@ -58,12 +58,15 @@ export function aberturaDaMesa(v: Vista, cantos: readonly Ponto[], topoDaMesa: n
   const altura = (sul - norte + 1) * seno + 3.1;
   const largura = leste - oeste + 3;
   const zoom = Math.max(PX_POR_CELULA.min, Math.min(v.pxPorCelula,
-    Math.floor((topoDaMesa - 16) / altura), Math.floor((v.largura - 420) / largura)));
+    Math.floor((topoDaMesa - 34) / altura), Math.floor((v.largura - 420) / largura)));
   // Não roubar o foco para mostrar postos espalhados nem mexer na vila pequena.
   if ((zoom === v.pxPorCelula && altura * zoom < topoDaMesa - 64) || largura * zoom > v.largura - 320 || altura * zoom > topoDaMesa + 20) return null;
+  // Descontar parte da faixa de estoque, sem empurrar a última porta para a mesa.
+  const folga = Math.max(0, topoDaMesa - altura * zoom);
+  const faixa = Math.min(17, folga * 0.4);
   return {
     gx: (oeste + leste) / 2 - 0.5,
-    gy: (norte + sul) / 2 - 0.5 + ((v.altura - topoDaMesa) / zoom - 2.35) / (2 * seno),
+    gy: (norte + sul) / 2 - 0.5 + ((v.altura - topoDaMesa - 2 * faixa) / zoom - 2.35) / (2 * seno),
     zoom,
   };
 }

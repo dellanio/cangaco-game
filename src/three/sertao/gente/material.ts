@@ -75,10 +75,13 @@ mat3x4 ossoAgora(int osso) {
     q.xz *= 1.0 + aba * (fract(iDe.w * 43.73) - 0.5) * 0.42;
     // Lâmina de aba larga, haste curta, atirador de testa alta.
     if (classe == 1) {
-      q.x *= 1.0 + 0.37 * aba * longe;
-      q.y += 0.36 * abs(q.x) * aba * longe;
+      q.x *= 1.0 + 0.43 * aba * (0.45 + 0.55 * longe);
+      q.y += 0.48 * abs(q.x) * aba * (0.5 + 0.5 * longe);
     }
-    if (classe == 2) q.xz *= 1.0 - 0.12 * aba * longe;
+    if (classe == 2) {
+      q.xz *= 1.0 - 0.17 * aba * (0.5 + 0.5 * longe);
+      q.y += topo * 0.38;
+    }
     if (classe == 3) {
       q.z *= 1.0 + 0.48 * aba * longe;
       q.y += (0.085 + 0.26 * q.z) * aba * longe;
@@ -109,6 +112,8 @@ mat3x4 ossoAgora(int osso) {
   // camisa e no gibão, sem deslocar a boca da arma do atirador.
   float ombro = smoothstep(0.42, 0.65, p.y) * (1.0 - smoothstep(0.70, 0.84, p.y));
   if (classe != 3) porte *= 1.0 + ombro * (fract(iDe.w * 8.61) - 0.40) * 0.32;
+  // Ombros abertos no corpo a corpo e perfil mais estreito nas fileiras de hastes.
+  if (classe == 1 || classe == 2) porte *= 1.0 + ombro * (classe == 1 ? 0.12 : -0.12);
   // O eixo do tronco varia por pessoa. O apoio fica fixo no chão e a carga acompanha.
   float apoio = (fract(iDe.w * 53.17) - 0.5) * 0.20;
   // A respiração cessa na pausa e na queda. Um pequeno giro de ombros

@@ -109,3 +109,23 @@ Verificação completa aprovada. No mundo original, 3668 testes passaram e 53 fo
 Seis malhas refeitas no Blender, variações de roupa e gesto, água e contato dos apoios, visibilidade dos objetivos e do estoque. Dez vitórias e dez derrotas por simulação, com imagens dos estados no cliente. Sem alteração da lógica. 23/30, resultado PASS na rubrica visual. Arte 7,7/10. Aceite do operador em aberto. Das doze técnicas, 7 aprovadas, 0 reprovadas e 5 sem aplicação nesta câmera.
 
 Verificação completa aprovada. Mundo original com 3682 testes aprovados e 53 ignorados. Mundo transladado com 3678 aprovados e 61 ignorados. WebGL 2 no Chromium com SwiftShader. Acesso à fonte externa indisponível no ensaio. Sem medição em GPU física ou teste humano prolongado. As estratégias percorrem a simulação e o navegador carrega os estados registrados. Os desfechos fotografados não comprovam uma partida inteira por gestos.
+
+## RV29 · Luz, caatinga e mesa de Piancó
+
+A referência do operador e a simulação permanecem iguais. O sol continua ao sul, com sombras para o norte. O enquadramento automático reserva espaço para a faixa de recursos e para a mesa de construção. A câmera manual continua livre.
+
+A rodada A recebeu 22/30 e 7,3 em arte. Reduzi o halo de contato e variei o porte, a inclinação dos galhos e a presença de macambiras no mesmo terreno. A faixa horizontal devolveu espaço ao mapa. O parecer apontou pouco volume nas oficinas, reflexo excessivo no ferro e sobreposição na luta.
+
+A rodada B recebeu 23/30 e 7,8 em arte. Atenuei o brilho do ferro, refinei o sombreado sob os beirais e destaquei ombros e chapéus. O combate, a projeção sobre a água e a leitura do minimapa ainda pediam ajustes.
+
+Na rodada C, descartada após a revisão, diferenciei as duas faces dos telhados, reduzi a mancha escura sobre o açude e clareei as estradas do minimapa onde o terreno já foi descoberto. Também testei reduzir as barras de ferimentos leves à distância. A avaliação caiu para 21/30 e 7,5. Essas mudanças experimentais ficaram fora da entrega.
+
+Também conferi o inverno com a vila de teste no passo 840, sob chuva, na mesma câmera da seca no passo 29010. O açude ganha contraste e as fachadas escurecem. Os beirais permanecem visíveis. Essa comparação altera apenas o passo no cenário de teste e não mede a evolução de uma partida.
+
+A versão escolhida é a B. Em relação à RV28, a pontuação permanece em 23/30 e a nota de arte passa de 7,7 a 7,8. As notas são opiniões de avaliadores independentes. A versão passa pelo mínimo técnico com sete técnicas aprovadas, cinco inaplicáveis e nenhum zero. A aprovação visual continua pendente. Faltam quatro pontos na rubrica e 0,7 na arte. Permanecem dois problemas P1, o volume das oficinas e a leitura do choque, além de um P2 no minimapa.
+
+Os dois problemas P1 se repetiram nas três avaliações. Para manter a referência e o sol ao sul, proponho rever a geometria dos beirais e o espaço entre armas e chapéus nas poses de combate antes de outra rodada. A mudança de técnica fica para decisão com o operador.
+
+Mundo original com 3685 testes aprovados e 53 ignorados. Mundo transladado com 3681 aprovados e 61 ignorados. Testes de ponteiro nos 15 controles da construção, zoom manual preservado, 28 quantidades no estoque normal e com seis dígitos, quatro cantos do mapa e abertura da missão Piancó nas duas resoluções. Chromium com WebGL 2 por SwiftShader, sem a fonte externa e sem teste em GPU física. As contagens de desenho não medem FPS.
+
+[Estudo e comparativo](evidencias/RV29/estudo.md)

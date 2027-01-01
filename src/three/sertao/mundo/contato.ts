@@ -66,12 +66,12 @@ export function criarContato(cena: Scene, a: Ambiente, fracao: IUniform<number>,
         // o corpo da casa ocupa o fundo do lote; a faixa da porta fica clara
         const silhueta = p.obra === 1 && p.dano < 0.25 ? sombras.indices.get(p.tipo) ?? 0 : 0;
         casas.por(MARCA.mancha, p.cx, p.cz, p.cx, p.cz, (x1 - x0) / 2 - 0.31, (z1 - z0) / 2 - 0.41,
-          0, ER, EG, EB, (silhueta ? 0.79 : 0.30) * k, 0.24, silhueta);
+          0, ER, EG, EB, (silhueta ? 0.69 : 0.30) * k, 0.24, silhueta);
       }
       for (let i = 0; i < pilhas.length; i += 2) vivas.por(MARCA.mancha, pilhas[i]!, pilhas[i + 1]!, pilhas[i]!, pilhas[i + 1]!, 0.12, 0.07, 0, ER, EG, EB, 0.55, 0.2);
       for (const c of gente.vivos.values()) {
         const m = c.familia === 'montado';
-        vivas.por(MARCA.mancha, c.x0, c.z0, c.x1, c.z1, m ? 0.16 : 0.10, m ? 0.43 : 0.055, m ? c.g1 : 0, ER, EG, EB, 0.72, m ? 0.18 : 0.15, m ? 0 : 0.61 * c.tamanho);
+        vivas.por(MARCA.mancha, c.x0, c.z0, c.x1, c.z1, m ? 0.16 : 0.10, m ? 0.43 : 0.055, m ? c.g1 : 0, ER, EG, EB, 0.62, m ? 0.16 : 0.12, m ? 0 : 0.61 * c.tamanho);
         if (!MILITARES.has(c.tipo)) continue;
         // ao sul do pe de quem anda, e debaixo do cavalo; sem girar com o corpo, a forma se le sempre do mesmo jeito
         const cor = corDoBando(c.lado);

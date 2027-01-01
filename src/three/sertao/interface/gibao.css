@@ -84,7 +84,7 @@
 #gibao #objetivos-da-fase .prazo.aperta { background: #8e2a1c; color: #fff0dc; }
 
 /* os recursos, com o nome */
-#gibao #barra-rapida { position: fixed; top: 0; left: 50%; transform: translateX(round(-50%, 1px)); margin: 0; height: 80px; padding: 17px 88px 13px; gap: 0; background: none; box-shadow: none; border: 0 solid; border-radius: 0; border-image: url('/sertao-novo/gibao/recursos.webp') 40 184 44 184 fill / 20px 92px 22px 92px round stretch; }
+#gibao #barra-rapida { position: fixed; top: 0; left: 50%; transform: translateX(round(-50%, 1px)); margin: 0; height: 72px; padding: 13px 88px 9px; gap: 0; background: none; box-shadow: none; border: 0 solid; border-radius: 0; border-image: url('/sertao-novo/gibao/recursos.webp') 40 184 44 184 fill / 20px 92px 22px 92px round stretch; }
 #gibao #barra-rapida .item { display: grid; grid-template-columns: 40px auto; column-gap: 8px; align-items: center; padding: 0 13px; border-right: 1px solid #d9a86640; }
 #gibao #barra-rapida .item:last-child { border: 0; }
 #gibao #barra-rapida .item img { grid-row: 1 / 3; width: 40px; height: 40px; image-rendering: auto; object-fit: contain; filter: drop-shadow(1px 0 0 #ecd6a8) drop-shadow(-1px 0 0 #ecd6a8) drop-shadow(0 1px 0 #ecd6a8) drop-shadow(0 -1px 0 #ecd6a8); }
@@ -108,7 +108,7 @@
 #gibao #minimapa { left: 16px; bottom: 16px; width: 300px; height: 300px; padding: 33px; display: block; background: none; border: 0; isolation: isolate; }
 /* A rosa ocupa a aba de couro acima do mapa, fora do canvas jogável. */
 #gibao #minimapa::before {
-  content: '◆  N  ◆'; position: absolute; inset: 0 0 auto; height: 11%;
+  content: '◆  N  ◆'; position: absolute; inset: 0 0 auto; height: 11%; background: none;
   color: #f1ce8a; text-shadow: 0 1px 2px #160903; letter-spacing: .14em;
   font: 700 14px/1 var(--fonte-display); display: grid; place-items: center; pointer-events: none;
 }
@@ -405,7 +405,7 @@
 @media (max-width: 1500px), (max-height: 860px) {
   #gibao { --lado: 242px; --abas: 122px; }
   #gibao #objetivos-da-fase { top: 16px; left: 16px; width: 222px; padding: 15px 16px 13px; } #gibao #objetivos-da-fase li { font-size: 14px; padding-left: 20px; }
-  #gibao #barra-rapida { height: 66px; padding: 17px 54px 8px; border-image-width: 15px 70px 17px 70px; } #gibao #barra-rapida .item { grid-template-columns: 36px auto; column-gap: 4px; padding: 0 6px; } #gibao #barra-rapida .item img { width: 36px; height: 36px; } #gibao #barra-rapida .valor { font-size: 20px; }
+  #gibao #barra-rapida { height: 58px; padding: 11px 54px 6px; border-image-width: 15px 70px 17px 70px; } #gibao #barra-rapida .item { grid-template-columns: 36px auto; column-gap: 4px; padding: 0 6px; } #gibao #barra-rapida .item img { width: 36px; height: 36px; } #gibao #barra-rapida .valor { font-size: 20px; }
   #gibao #faixa-alertas { width: 240px; } #gibao #alertas .alerta { height: 40px; font-size: 14px; }
   #gibao #minimapa { left: 16px; bottom: 16px; width: 212px; height: 212px; padding: 23px; } #gibao #minimapa canvas.mapa { width: 166px; height: 166px; }
   #gibao #tempo { left: 16px; bottom: 234px; padding: 8px 9px; } #gibao #tempo button { width: 38px; height: 36px; min-height: 36px; font-size: 14px; border-image-width: 9px; }
@@ -669,17 +669,29 @@
 #gibao #alertas .alerta .rotulo { line-height: 1.12; white-space: normal; overflow-wrap: anywhere; }
 #gibao #ajuda { scrollbar-color: #884e24 #efdebc; }
 
-/* Na luta ou com a grade de construção aberta, o estoque ocupa a lateral livre e mantém todos os nomes e quantidades. */
-#gibao:is([data-em-batalha][data-mesa-recolhida], [data-corpo="grade"]:not([data-mesa-recolhida])):not(:has(#objetivos-da-fase:not([hidden]))) #barra-rapida {
-  left: 16px; top: 15px; transform: none; display: grid; grid-template-columns: repeat(2, 1fr);
-  width: 212px; height: auto; padding: 13px 8px; gap: 6px 0;
-  background: #422919; border-image: none; border: 2px solid #946034; border-radius: 8px;
-  box-shadow: inset 0 0 0 2px #29170c, 0 3px 10px #1f130c77;
+/* A faixa central deixa o cartão da missão e os avisos em lados opostos.
+   No modo livre, o letreiro ocupa o lugar reservado à missão. */
+@media (min-width: 1250px) and (min-height: 700px) {
+  #gibao:not([data-desfecho]):not(:has(#objetivos-da-fase:not([hidden]))) #logo {
+    display: block; left: 16px; top: 10px; width: clamp(190px, 15vw, 280px);
+    height: clamp(86px, 10vh, 116px); padding: 0; border: 0;
+    background: url('/sertao-novo/gibao/placa.webp') left center / contain no-repeat;
+    filter: drop-shadow(0 3px 3px #29170980);
+  }
+  #gibao #logo > * { display: none; }
 }
-#gibao:is([data-em-batalha][data-mesa-recolhida], [data-corpo="grade"]:not([data-mesa-recolhida])):not(:has(#objetivos-da-fase:not([hidden]))) #barra-rapida .item { padding: 0 3px; grid-template-columns: 30px auto; column-gap: 4px; }
-#gibao:is([data-em-batalha][data-mesa-recolhida], [data-corpo="grade"]:not([data-mesa-recolhida])):not(:has(#objetivos-da-fase:not([hidden]))) #barra-rapida img { width: 30px; height: 30px; }
-#gibao:is([data-em-batalha][data-mesa-recolhida], [data-corpo="grade"]:not([data-mesa-recolhida])):not(:has(#objetivos-da-fase:not([hidden]))) #barra-rapida .valor { font-size: 17px; }
-#gibao:is([data-em-batalha][data-mesa-recolhida], [data-corpo="grade"]:not([data-mesa-recolhida])):not(:has(#objetivos-da-fase:not([hidden]))) #barra-rapida .item::after { font-size: 14px; }
+/* Os quatro cantos jogáveis ficam livres. As marcas medem o meio de cada lado. */
+#gibao #minimapa .rosa {
+  display: block; position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;
+  background: url('/sertao-novo/gibao/divisor-sol.webp') center bottom 2% / 54% auto no-repeat;
+}
+#gibao #minimapa .rosa::before, #gibao #minimapa .rosa::after {
+  content: ''; position: absolute; top: 48%; width: 4%; aspect-ratio: 1; transform: rotate(45deg);
+  background: linear-gradient(135deg,#ebc587,#8b5127); border: 1px solid #2f170a;
+}
+#gibao #minimapa .rosa::before { left: 3%; }
+#gibao #minimapa .rosa::after { right: 3%; }
+#gibao #barra-rapida .item { text-shadow: 0 1px 2px #1e0c03; }
 #gibao #ajuda h2::after { content: "Role para ler ↓"; float: right; font: 700 14px/2 var(--fonte-corpo); color: #674225; }
 
 /* A mesa larga preserva o tamanho dos nomes e distribui as ferramentas de
