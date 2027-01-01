@@ -1,56 +1,60 @@
-# Piancó · Parecer visual independente
+# Piancó · Parecer independente de direção de arte
 
-Autoria da cena — Equipe Piancó
-Revisão — juizo30c · rv30d
+**Autoria do jogo** — Equipe Piancó
+**Revisão** — juizo_barras
 
 ## Três problemas prioritários
 
-1. **P1 · Identificação na linha de frente.** Em longe-1920.png e passo2-1920.png, barras de vida e símbolos ficam sobre os chapéus da fileira vizinha. As cores separam os bandos, mas é difícil associar a barra a um único soldado. Priorizar os indicadores das unidades selecionadas quando houver sobreposição.
-2. **P2 · Sombras nos apoios.** Em detalhe-1920.png, manchas escuras arredondadas sob os cavaletes competem com a sombra projetada. Reduzir a largura do contato junto aos pés, preservando o sol ao sul e as sombras ao norte. O contraste diagonal da referência não justifica girar o sol.
-3. **P2 · Repetição nas roças.** Em vila-1920.png, à direita do forno, o milho repete altura e espaçamento até a borda exata do talhão. Variar levemente a inclinação das folhas e o desgaste das extremidades sem perder a grade de cultivo.
+1. **P1 · Indicadores na linha de frente.** Em `longe-1920.png`, na metade esquerda do choque, há barras verdes entre pontas de lança, chapéus e insígnias circulares. É fácil identificar os dois bandos, mas custa associar uma barra ao combatente certo. Reservar espaço para a unidade selecionada e deslocar insígnias conflitantes no zoom distante.
+2. **P2 · Sombras na margem.** Em `detalhe-1920.png`, a bandeira e a trave diante do açude deixam traços azul-escuros quase sólidos sobre a água. Atenuar o contraste dessas projeções sobre as ondas, preservando o sol ao sul e a sombra ao norte.
+3. **P2 · Vegetação dispersa.** Em `vila-1920.png`, acima do barranco à esquerda, a repetição de tufos pequenos e isolados chama mais atenção que na referência. Alternar manchas densas com claros de terra e variar a altura junto às pedras.
 
-## Julgamento artístico
+Não encontrei P0 nas imagens avaliadas.
 
-**7,7/10.** A vila tem identidade própria. O telhado duplo faz o olhar parar junto ao açude, e a estrada clara leva até o forno. Palha, barro e couro unem a paisagem ao menu de construção. O efeito de miniatura aparece sobretudo nas sombras curtas e nos padrões de plantio. No combate, as massas são mais convincentes que os indivíduos.
+## Resultado
 
-A avaliação por critérios alcança **2,30/3**, exatamente o mínimo, sem zeros. Os sete controles aplicáveis passaram. A verificação do relatório confirmou o resultado. A nota artística expressa julgamento independente.
+**Nota artística independente de 7,7/10.** O ponto forte é a vila, onde a forma dos telhados, a palha e a argila permitem reconhecer o ofício de cada conjunto antes de abrir os cartões. A perda de informação na batalha distante pesa mais na nota que as diferenças de acabamento.
 
-| Critério | Nota | Captura | Observação |
-| --- | --- | --- | --- |
-| Composição | 3 | vila-1920.png | A rua clara liga forno, oficina de telhado duplo e açude como na referência, e o recuo da câmera acomoda a fileira extra de casas sem perder o centro. |
-| Silhueta | 3 | detalhe-1920.png | Mesmo sem a cor, a dupla cumeeira, o forno afunilado, os cavaletes e os postes vazados do galpão têm perfis tão distintos quanto os do modelo. |
-| Materiais | 2 | detalhe-1920.png | Telha curva, palha em feixes e pedra lascada têm respostas distintas, mas o desgaste nas telhas junto ao açude forma linhas mais regulares que na referência. |
-| Iluminação | 2 | detalhe-1920.png | O sol ao sul recorta a sombra do cavalete para o norte sobre a água, mas a sombra junto aos pés dos postes tem um contorno mais escuro e difuso que na referência. |
-| Pessoas | 2 | passo2-1920.png | A cavalaria e os lanceiros reagem em poses distintas e mantêm os pés junto ao terreno, mas a fileira de chapéus iguais individualiza menos os combatentes que os moradores do modelo. |
-| Terreno | 2 | vila-1920.png | Rachaduras, pó claro e sulcos dão escala ao chão, mas o limite reto da lavoura e o milho em grade à direita repetem mais o desenho que no modelo. |
-| Profundidade | 2 | grande-1920.png | As tropas em primeiro plano destacam-se das duas casas mais pálidas ao fundo, mas a pouca projeção das sombras comprime os desníveis em relação à referência. |
-| Cor | 3 | vila-1920.png | A luz quente nas telhas e na palha, o azul frio da sombra na água e o marfim dos cartões reproduzem a separação de cores do modelo sem tingir os brancos. |
-| Movimento | 2 | passo3-1920.png | Do passo 0 ao 5 os golpes se alternam, os disparos cruzam a frente e os atingidos recuam, com pouca reação secundária nas montarias da retaguarda. |
-| Leitura | 2 | longe-1920.png | Os dois bandos e as rotas laterais aparecem de imediato, mas na linha de contato os distintivos competem com os chapéus e reduzem a separação entre pessoas vista no modelo. |
+**Aprovado no limite de 2,30/3**, com 23 de 30 pontos, nenhum zero, sete técnicas aprovadas e cinco exclusões justificadas. A avaliação foi feita pelas imagens, direção de arte e metadados, sem consultar o código do jogo ou notas anteriores.
 
-## Campanha e movimento
+| Critério | Nota | Captura | Comparação |
+|---|---|---|---|
+| Composição | 3 | vila-1920.png | O açude atrás do armazém de duas empenas, as roças abaixo e as oficinas nos flancos recompõem os três planos da referência em um núcleo mais compacto, sem perder as ruas. |
+| Silhueta | 2 | grande-1920.png | Os cavalos e as lanças se reconhecem pelo contorno, mas na esquerda da formação azul braços e montarias se fundem mais que os trabalhadores espaçados da referência. |
+| Materiais | 3 | detalhe-1920.png | As telhas escurecidas junto às cristas, a palha em fiadas irregulares e a argila fissurada da fornalha sustentam a distinção e o desgaste da referência mesmo de perto. |
+| Luz | 2 | detalhe-1920.png | O sol ao sul preserva o contato nos pés e projeta sombras ao norte, mas a vista frontal encurta a projeção visível atrás dos edifícios e reduz o volume lateral em relação à referência. |
+| Pessoas | 3 | passo3-1920.png | À intenção dos trabalhadores nas ruas da referência somam-se ações reconhecíveis de combate, com lanceiros firmes, atiradores na retaguarda e cavaleiros contornando a linha à direita. |
+| Chão | 2 | vila-1920.png | As ruas claras, a terra gretada e a margem úmida têm escalas convincentes, mas as touceiras isoladas no alto à esquerda parecem mais uniformes que as manchas de capim da referência. |
+| Profundidade | 2 | longe-1920.png | O casario ao alto perde contraste em relação ao embate central, mas o degrau de terra à direita parece uma faixa escura, sem a separação entre planos que as sombras laterais dão à referência. |
+| Cor | 2 | vila-1920.png | Os ocres, o azul esverdeado da água e o vermelho queimado das telhas retomam a paleta da referência, com menos contraste entre áreas ensolaradas e fachadas à sombra. |
+| Movimento | 2 | passo5-1920.png | De passo0 a passo5, os cavaleiros do flanco direito convergem enquanto os golpes e disparos se alternam no centro, sem movimento secundário de tecido claramente discernível nessa escala. |
+| Leitura | 2 | longe-1920.png | A cor e os caminhos livres situam a frente de combate de imediato, mas símbolos de classe e barras se cruzam com as armas no centro, exigindo mais atenção que as figuras isoladas da referência. |
 
-Em fases/fase-01-pianco-1366.png, o cartão à esquerda mostra o alvo Cabo Branco, o progresso de 0 de 2 prédios e os botões Acampamento e Reler. O menu inferior deixa livres o grupo e a trilha central. A névoa preserva o terreno desconhecido. A ausência do cartão na vila livre é coerente com esse modo. A imagem de 1366 × 768 é complementar e não entra no cálculo.
+## Interface e ação
 
-A sequência passo0 a passo5 cobre os passos 57 a 62 da mesma sessão. As primeiras faíscas e os deslocamentos entre as fileiras permitem distinguir ações simultâneas. O intervalo de captura inclui o tempo de renderização e não mede a fluidez em tempo real.
+Na campanha em `fases/fase-01-pianco-1366.png`, o pergaminho informa o alvo e a contagem de 0 de 2 prédios no canto superior esquerdo. Os botões Acampamento e Reler permanecem inteiros. Os cadeados distinguem as quatro cartas indisponíveis. A área já revelada permite ler a trilha entre os trabalhadores e o grupo vermelho, sem expor a posição do alvo na área escura. Esta captura complementar de 1366 × 768 fica fora da média das imagens em 1920 × 1080. O modo livre dispensa o objetivo da campanha.
 
-## Controles técnicos
+Em `choque-1920.png`, os dois lados ficam separados pela cor e pelo desenho das bases. O detalhe dos ataques fica mais claro de `passo0-1920.png` a `passo5-1920.png`. São seis instantes consecutivos da simulação, do 57 ao 62, na mesma sessão. Permitem avaliar as poses e o deslocamento, sem medir a fluidez em tempo real.
 
-A arquitetura declarada em arquitetura.json usa Three.js 0.180.0 com WebGL2 como único modo. Os registros das capturas em 1920 × 1080 confirmam WebGL 2.0 no Chromium 158 com ANGLE e SwiftShader por software. As vistas jogáveis usam o perfil leve. Os sete pares usam o perfil alto, inclinação de 42°, semente 20260920 e passo 29010. Cada controle alterou pixels na área esperada.
+## Controles gráficos
 
-| Técnica | Resultado | Evidência ou motivo |
-| --- | --- | --- |
-| proceduralNoise | Passou | O terreno junto à árvore seca à direita do forno ganha manchas de pó em duas escalas, com variação irregular ao longo da estrada. |
-| normalMapping | Passou | Os canais das telhas da serraria ganham luz e sombra alternadas, e as fibras da madeira se destacam nos cavaletes sem inversão aparente. |
-| roughnessMap | Passou | O brilho largo nas telhas junto ao açude diminui, a palha fica fosca e as três peças metálicas no canto inferior esquerdo ganham pontos de luz estreitos. |
-| ambientOcclusion | Passou | Os recessos atrás da bancada da serraria e sob os beirais escurecem localmente, sem espalhar uma borda pela estrada. |
-| softShadows | Passou | A sombra antes serrilhada junto ao cavalete e ao paiol ganha penumbra e mantém separados os vãos entre os postes, embora pese na base. |
+A arquitetura registrada indica Three.js 0.180.0 e WebGL2 como único modo previsto. As capturas registram WebGL 2.0 no Chromium 158 via ANGLE e SwiftShader em software, sem indicação de troca de backend. A vista usual usa projeção ortográfica a 42° na seca. A referência em JPEG não informa os parâmetros exatos de câmera ou hora. A direção solar exigida pelo projeto prevalece sobre a direção oblíqua da referência.
+
+As vistas de jogo usam o perfil leve. Os pares de controle usam o perfil alto, todos no instante 29010 com semente 20260920 e câmera da vila. Cada par manteve os parâmetros registrados, exceto a variante. O resultado técnico vale para esses pares. As imagens fixas não isolam a exposição numericamente nem comprovam estabilidade em órbita ou panorâmica.
+
+| Técnica | Resultado | Evidência ou motivo da exclusão |
+|---|---|---|
+| proceduralNoise | Aprovada | O terreno à direita do paiol ganha manchas de terra mais escura entre as gretas e o fim da rua, sem repetir um ladrilho no trecho visível. |
+| normalMapping | Aprovada | Na oficina inferior esquerda, os sulcos das telhas ganham alternância de luz e sombra e a madeira sob a janela ganha relevo sem emenda visível. |
+| roughnessMap | Aprovada | A chapa sobre a oficina inferior esquerda e as bordas dos três recipientes na frente ficam mais brilhantes, enquanto o barro reflete em filetes e a palha continua fosca. |
+| ambientOcclusion | Aprovada | O vão sob o telhado à beira do açude e os encontros das águas do armazém escurecem localmente, mantendo visíveis a bancada e os pilares sem halo claro. |
+| softShadows | Aprovada | No paiol à direita, o serrilhado sob a cobertura cede lugar a uma penumbra mais larga, com contato nos pés dos postes e chão ainda visível entre eles. |
 | subsurfaceScattering | Não se aplica | A câmera de estratégia não resolve pele translúcida nem folhas em contraluz. |
 | planarReflection | Não se aplica | O açude é raso e turvo, com reflexo local de juncos, sem espelho plano na referência. |
 | waterCaustics | Não se aplica | O fundo lodoso não expõe receptores submersos de luz focalizada. |
-| fresnelRim | Passou | Faixas claras surgem nas cristas das ondas entre a bandeira e os juncos do açude, sem clarear o barranco. |
+| fresnelRim | Aprovada | Aparecem brilhos descontínuos nas ondas à esquerda da bandeira e à direita do telhado, preservando a água turva e os reflexos dos juncos. |
 | volumetricFog | Não se aplica | O vale tem céu aberto sem feixes em meio volumétrico e a névoa é de sigilo. |
 | emissiveBloom | Não se aplica | A referência diurna não apresenta emissores intensos com halos. |
-| acesToneMapping | Passou | Em relação ao ACES, o AgX reduz o amarelo nas ruas e nos chapéus, preserva a trama da palha e suaviza o vermelho das telhas sem apagar as bandeiras. |
+| acesToneMapping | Aprovada | Na passagem de ACES para AgX, as telhas perdem o vermelho excessivo e a palha deixa de parecer amarela incandescente, com contornos preservados no chapéu do trabalhador junto ao açude. |
 
-Os pares constam de 07-visual-gate.md. Esta revisão cega se limita às imagens e aos metadados. A câmera fixa não demonstra estabilidade em órbita ou em panorâmica. A exposição e o vetor solar não aparecem como valores separados nos registros. As projeções do cavalete e da bandeira sobre o açude são compatíveis com a orientação exigida. Não houve teste de recuperação do contexto nem medição em GPU física nesta avaliação.
+Os pares estão identificados em `visual-gate.json`. A geração e a verificação de `07-visual-gate.md` concluíram com êxito.

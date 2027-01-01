@@ -1,6 +1,10 @@
 // O que o jogador precisa enxergar da propria mao: quem esta escolhido, para onde vai, onde a obra cabe e por que nao cabe.
 import type { IUniform, Scene } from 'three';
 import { previaDeAlcance } from '../../../tela/alcance-de-colheita';
+import { projetar } from '../visao/camera';
+import type { Vista } from '../visao/camera';
+import { separarBarra } from './barras';
+import type { Reserva } from './barras';
 import { faixaDaVida } from '../../../tela/faixa-da-vida';
 import { gameData } from '../../../sim/data';
 import type { GameState } from '../../../sim/state';
@@ -64,7 +68,7 @@ export interface Sinais {
   descartar(): void;
 }
 
-export function criarSinais(cena: Scene, a: Ambiente, fracao: IUniform<number>, predios: CamadaDePredios, gente: CamadaDeGente): Sinais {
+export function criarSinais(cena: Scene, a: Ambiente, fracao: IUniform<number>, predios: CamadaDePredios, gente: CamadaDeGente, altura: (x: number, z: number) => number): Sinais {
   const perto = new Marcas(cena, a, fracao, 1600, 1, 4, false, true);
   const largas = new Marcas(cena, a, fracao, 24, 24, 3, false, true);
   // a vida passa por cima de corpo e fumaca: na linha de choque, quem esta logo ao sul a cobriria
@@ -115,7 +119,8 @@ export function criarSinais(cena: Scene, a: Ambiente, fracao: IUniform<number>, 
     const l = predios.naTela.get(id)?.lote;
     if (l !== undefined) largas.por(MARCA.mira, (l.x0 + l.x1) / 2, (l.z0 + l.z1) / 2, (l.x0 + l.x1) / 2, (l.z0 + l.z1) / 2, (l.x1 - l.x0) / 2 + 0.08 + folga, (l.z1 - l.z0) / 2 + 0.08 + folga, 0, cor[0], cor[1], cor[2], forca);
   }
-  function desenharLuta(e: GameState, mao: Quadro['mao'], agoraMs: number, pxPorCelula: number): void {
+  function desenharLuta(e: GameState, mao: Quadro['mao'], agoraMs: number, vista: Vista): void {
+    const { pxPorCelula } = vista;
     for (const id of luta.alvos) mirar(id, COR.recusa, 1, 0);
     if (mao.mira !== null && !luta.alvos.includes(mao.mira)) mirar(mao.mira, COR.alerta, 1, 0.05 + 0.03 * Math.sin(agoraMs / 140));
     // a marca entra no lote antes das barras: passa por cima de corpo e fumaca, e a vida por cima dela
@@ -127,12 +132,41 @@ export function criarSinais(cena: Scene, a: Ambiente, fracao: IUniform<number>, 
       const m = meiaDaAmeaca(pxPorCelula, classe); const s = peDoRisco(c) + COLA_DA_AMEACA + bate;
       vidas.por(classe === 'mao' ? MARCA.ferro : classe === 'tiro' ? MARCA.atirador : MARCA.cavalo, c.x0, c.z0 + s, c.x1, c.z1 + s, m, m, classe === 'mao' ? Math.PI : 0, COR_DA_AMEACA[0], COR_DA_AMEACA[1], COR_DA_AMEACA[2], 1);
     }
+    // Medir na mesma fração de movimento que o desenho. O relevo entra
+    // pela altura do pé, sem dobrar a barra nas encostas.
+    const rad = vista.inclinacao * Math.PI / 180;
+    const escala = pxPorCelula * Math.sin(rad);
+    const fila: { c: Corpo; falta: number; nivel: number; b: Reserva; prioridade: boolean }[] = [];
+    const abas: Reserva[] = [], ocupadas: Reserva[] = [];
     for (const c of gente.vivos.values()) {
+      const x = c.x0 + fracao.value * (c.x1 - c.x0), z = c.z0 + fracao.value * (c.z1 - c.z0);
+      const montado = c.familia === 'montado';
+      const nivel = altura(x, z);
+      const p = projetar(vista, x, nivel, z - acimaDoChapeu(montado));
       const u = e.unidades.porId[c.id];
       const falta = u === undefined ? null : vidaPerdida(u);
+      const m = meiaDaVida(pxPorCelula, montado);
+      const b = { x: p.x, y: p.y, rx: m.x * pxPorCelula, ry: m.z * escala };
+      // Só os corpos visíveis participam. Fora do quadro, a marca
+      // continua na sua âncora em vez de se prender à borda da tela.
+      if (p.x + b.rx >= 0 && p.x - b.rx <= vista.largura && p.y >= -escala * 1.4 && p.y <= vista.altura) {
+        abas.push({ x: p.x, y: p.y + escala * 0.31, rx: pxPorCelula * 0.15, ry: escala * 0.12 });
+      }
       if (falta === null || falta <= 0) continue;
-      const cor = VIDA[faixaDaVida(1 - falta)]; const m = meiaDaVida(pxPorCelula, c.familia === 'montado'); const s = -acimaDoChapeu(c.familia === 'montado');
-      vidas.por(MARCA.vida, c.x0, c.z0 + s, c.x1, c.z1 + s, m.x, m.z, 0, cor[0], cor[1], cor[2], 1, 1 - falta);
+      fila.push({ c, falta, nivel, b, prioridade: mao.mira === c.id || mao.tropa.includes(c.id) });
+    }
+    fila.sort((a, b) => Number(b.prioridade) - Number(a.prioridade));
+    for (const { c, falta, nivel, b } of fila) {
+      const s = -acimaDoChapeu(c.familia === 'montado');
+      let desvio = 0;
+      if (b.x + b.rx >= 0 && b.x - b.rx <= vista.largura && b.y >= s * escala && b.y <= vista.altura) {
+        const y = separarBarra(b, ocupadas, abas, vista.altura);
+        desvio = (y - b.y) / escala;
+        b.y = y;
+        ocupadas.push(b);
+      }
+      const cor = VIDA[faixaDaVida(1 - falta)];
+      vidas.por(MARCA.vida, c.x0, c.z0 + s, c.x1, c.z1 + s, b.rx / pxPorCelula, b.ry / escala, nivel, cor[0], cor[1], cor[2], 1, 1 - falta, desvio);
     }
     for (const r of emReza) {
       const c = gente.vivos.get(r.alvo);
@@ -218,7 +252,7 @@ export function criarSinais(cena: Scene, a: Ambiente, fracao: IUniform<number>, 
         const dx = Math.sin(c.g1) * s; const dz = Math.cos(c.g1) * s;
         perto.por(MARCA.seta, c.x0 + dx, c.z0 + dz, c.x1 + dx, c.z1 + dz, 0.11, 0.11, c.g1, COR.gelo[0], COR.gelo[1], COR.gelo[2], 0.95);
       }
-      desenharLuta(estado, mao, q.agoraMs, q.vista.pxPorCelula);
+      desenharLuta(estado, mao, q.agoraMs, q.vista);
       desenharBandos(q.vista.pxPorCelula);
       // o clique pisca; o destino fica ate a tropa chegar. De longe a marca cresce para nao sumir no capim
       const r = Math.max(0.4, 9 / q.vista.pxPorCelula);

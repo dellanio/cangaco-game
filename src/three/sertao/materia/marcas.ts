@@ -31,6 +31,13 @@ void main() {
   vec2 centro = mix(iDe.xy, iDe.zw, uFracao);
   vec2 p = centro + vec2(c * q.x + s * q.y, -s * q.x + c * q.y);
   vMundo = vec3(p.x, alturaDoChao(p) + 0.022 + iForma.w * 0.002, p.y);
+  if (iForma.w == 13.0) {
+    // A barra não gira. iForma.z guarda a altura do pé. O mesmo quad
+    // cobre a ligação até a âncora original, sem chamada extra.
+    float deslocamento = iMais.y;
+    q.y += 0.5 * (position.z * abs(deslocamento) - deslocamento);
+    vMundo = vec3(centro.x + q.x, iForma.z, centro.y + deslocamento + q.y);
+  }
   vLocal = q; vMeia = iForma.xy; vTinta = iCor; vTipo = iForma.w; vMais = iMais;
   gl_Position = projectionMatrix * viewMatrix * vec4(vMundo, 1.0);
 }`;
@@ -170,6 +177,14 @@ void main() {
     float miolo = 1.0 - smoothstep(-0.5, 0.5, (d + 1.1 * w) / w);
     float cheia = step(vLocal.x / vMeia.x * 0.5 + 0.5, vMais.x);
     cor = mix(vec3(0.02, 0.012, 0.008), mix(vec3(0.075, 0.045, 0.030), vTinta.rgb, cheia), miolo); a = dentro(d) * 0.96;
+    if (abs(vMais.y) > vMeia.y && d > 0.0) {
+      float fim = -vLocal.y * sign(vMais.y);
+      if (fim > vMeia.y && fim <= abs(vMais.y)) {
+        float fio = abs(vLocal.x) / max(fwidth(vLocal.x), 0.0001);
+        cor = mix(vec3(0.98, 0.79, 0.44), vec3(0.025, 0.014, 0.008), smoothstep(0.24, 0.75, fio));
+        a = 0.88 * (1.0 - smoothstep(0.56, 1.17, fio));
+      }
+    }
   } else if (tipo == 16) {
     // a terra revolvida embaixo de quem caiu: beira torta, torrao claro
     float mao = texture2D(uRuido, vMundo.xz * 0.55).g;

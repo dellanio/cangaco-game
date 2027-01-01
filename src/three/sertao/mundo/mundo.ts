@@ -116,7 +116,7 @@ export function criarMundo(cena: Scene, acervo: Acervo): Mundo {
   const estoque = criarEstoque(casas, acervo, alturas);
   const cenario = criarCenario(casas, acervo, alturas, paisagem, portao, contato.cenario);
   const gente = criarCamadaDeGente(cena, ambiente, acervo, fracao);
-  const sinais = criarSinais(cena, ambiente, fracao, predios, gente);
+  const sinais = criarSinais(cena, ambiente, fracao, predios, gente, alturas.em);
   const planos = criarPlanos(cena, ambiente, fracao);
   const placas = criarPlacas(cena, ambiente, fracao, acervo, alturas, predios, gente);
   const efeitos = criarEfeitos(cena, ambiente, acervo, alturas, predios, gente);
