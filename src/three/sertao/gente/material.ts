@@ -32,6 +32,7 @@ ${GLSL_LOTE_UNICO(PASSO_DA_GENTE)}
 vec4 iDe; vec4 iPara; vec4 iClipe; vec4 iMescla; vec4 iPeso; vec4 iTinta;
 uniform highp sampler2D uPoses; uniform float uFracao;
 varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4 vTinta; varying float vPano;
+${carga ? '' : 'varying vec3 vGibao;'}
 vec4 fileira(int linha, int osso, int k) { return texelFetch(uPoses, ivec2(osso * 3 + k, linha), 0); }
 mat3x4 ossoNoClipe(vec4 c, int osso) {
   float n = abs(c.y); float fase = mix(c.z, c.w, uFracao);
@@ -55,7 +56,7 @@ mat3x4 ossoAgora(int osso) {
   float longe = deLonge();
   // Só reforça a espessura transversal. A arma mantém o pivô da mão e o clipe.
   if (classe != 0 && aDados.y == 1.0) {
-    q.xz += normal.xz * (classe == 2 ? 0.021 : 0.014) * longe;
+    q.xz += normal.xz * (classe == 2 ? 0.009 : 0.012) * longe;
   }
   // Lenço do bando. A ponta cai no peito ou nas costas e as abas
   // acompanham os ombros. Preserva a gola, a fita e a manta da sela.
@@ -75,12 +76,12 @@ mat3x4 ossoAgora(int osso) {
     q.xz *= 1.0 + aba * (fract(iDe.w * 43.73) - 0.5) * 0.42;
     // Lâmina de aba larga, haste curta, atirador de testa alta.
     if (classe == 1) {
-      q.x *= 1.0 + 0.43 * aba * (0.45 + 0.55 * longe);
+      q.x *= 1.0 + 0.61 * aba * (0.45 + 0.55 * longe);
       q.y += 0.48 * abs(q.x) * aba * (0.5 + 0.5 * longe);
     }
     if (classe == 2) {
-      q.xz *= 1.0 - 0.17 * aba * (0.5 + 0.5 * longe);
-      q.y += topo * 0.38;
+      q.xz *= 1.0 - 0.29 * aba * (0.5 + 0.5 * longe);
+      q.y += topo * 0.72;
     }
     if (classe == 3) {
       q.z *= 1.0 + 0.48 * aba * longe;
@@ -104,7 +105,7 @@ mat3x4 ossoAgora(int osso) {
   ${carga ? '' : `// Engrossar hastes e abas pela normal sem mexer no eixo do gesto.
   float arma = float(aDados.y == 1.0 && classe != 0);
   float aba = float(aOssos.x == 2.0 && aMarca.x == 0.0 && position.y > 0.80);
-  float espessura = arma * (classe == 2 ? 0.014 : 0.021) + aba * 0.013;
+  float espessura = arma * (classe == 2 ? 0.008 : 0.016) + aba * 0.013;
   p += n * espessura * smoothstep(0.05, 0.90, deLonge());`}
   // Mesma largura na roupa, arma e carga. A passada no eixo z continua ligada à distância.
   float porte = mix(0.86, 1.17, fract(iDe.w * 31.7));
@@ -154,14 +155,18 @@ mat3x4 ossoAgora(int osso) {
     varyings: /* glsl */`
   vUvDaCamada = uv; vCamada = aDados.x; vTinta = iTinta; vPano = aMarca.y; vTom = aTom;
   ${carga ? '' : `
+  vGibao = vec3(position.xy, aOssos.x == 1.0 && (classe == 1 || classe == 2) ? 1.0 : 0.0);
   float quem = iDe.w;
   if (aOssos.x == 2.0 && aMarca.x == 0.0 && position.y > 0.80) {
     float couro = fract(quem * 29.87);
     if (classe != 0) {
       float tom = classe == 1 ? 0.12 : classe == 2 ? 0.90 : 0.50;
-      couro = mix(couro, tom, 0.40 * longe);
+      couro = mix(couro, tom, 0.26 + 0.49 * longe);
     }
-    if (classe == 2) vTom.rgb *= mix(vec3(1.0), vec3(1.85, 1.79, 1.55), longe);
+    // A palha clara das hastes e o couro escuro das lâminas separam
+    // as funções mesmo quando a ponta da arma desaparece no zoom.
+    if (classe == 2) vTom.rgb = mix(vTom.rgb, vec3(0.39, 0.244, 0.108), 0.40 + 0.43 * longe);
+    if (classe == 1) vTom.rgb *= vec3(0.74, 0.61, 0.54);
     vTom.rgb *= couro < 0.32 ? vec3(0.42, 0.35, 0.30) : couro < 0.67 ? vec3(1.0) : vec3(1.72, 1.58, 1.31);
   }
   if (classe != 0 && aDados.y == 1.0) vTom.rgb *= mix(1.0, aDados.x == 10.0 ? 0.36 : 1.78, longe);
@@ -188,6 +193,7 @@ mat3x4 ossoAgora(int osso) {
 `,
     fragmento: /* glsl */`
 varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4 vTinta; varying float vPano;
+${carga ? '' : 'varying vec3 vGibao;'}
 ${GLSL_NORMAL_DA_CAMADA}
 `,
     superficie: /* glsl */`
@@ -201,6 +207,14 @@ ${GLSL_NORMAL_DA_CAMADA}
   // o pano de quem caiu perde a cor: sobra um resto dela, sujo de terra
   vec3 tinta = mix(vTinta.rgb, mix(vec3(dot(vTinta.rgb, vec3(0.30, 0.59, 0.11))), vTinta.rgb, 0.35) * vec3(0.72, 0.64, 0.54), clamp(-vTinta.a, 0.0, 1.0));
   cor = mix(vTom.rgb * 2.0, tinta * 1.05, vPano) * mix(1.0, trama, 0.75);
+  // Correia de couro no gibão. O risco acompanha a pose em vez de
+  // deslizar no espaço da tela. A gola e a faixa do bando ficam livres.
+  if (vGibao.z > 0.5 && vPano > 0.2) {
+    float d = abs(vGibao.x - 0.77 * (vGibao.y - 0.54));
+    float largura = max(fwidth(d), 0.004);
+    float correia = 1.0 - smoothstep(0.028 - largura * 0.5, 0.028 + largura * 0.5, d);
+    cor = mix(cor, vec3(0.092, 0.039, 0.017) * trama, correia * 0.91);
+  }
   // de longe o claro clareia e o escuro escurece: a figura destaca do chao tambem em cinza
   cor = mix(cor, 0.16 * pow(max(cor, vec3(0.002)) / 0.16, vec3(1.32)), 0.85 * deLonge());`}
   aspero = clamp(rel.b, cam == 15.0 ? 0.30 : 0.55, 1.0); metal = cam == 15.0 ? 0.68 : 0.0; oclusao = vTom.a;

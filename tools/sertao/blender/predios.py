@@ -41,6 +41,7 @@ def balanca(m):
 @predio('storehouse', 3, 3)
 def armazem(m):
     """Galpao de cumeeira dupla: dois oitoes de tabua lado a lado, porta de carroca e o estrado de carga."""
+    m.coluna = 0.21  # Reserva de triângulos para os quatro espelhos e pontas de caibro.
     m.alto = 1.35
     x0, x1, y0, y1, z0, z1 = -1.28, 1.28, -0.72, 1.28, 0.16, 1.32
     alicerce(m, x0, x1, y0, y1, z0)
@@ -306,7 +307,7 @@ def serraria(m):
         for y in (y0, y1): m.vara((x0 - 0.1, y, 1.12), (x1 + 0.1, y, 1.12), 0.045, lados=5 if m.nivel == 0 else 4, tom=(0.85,) * 3)
     parede(m, (x1, y1), (x0, y1), 0.06, 1.12, 'tabua', tom=(1.15, 1.08, 1.0))
     parede(m, (x0, y1), (x0, y0 + 0.5), 0.06, 1.12, 'tabua', tom=(1.15, 1.08, 1.0))
-    telhado_duas_aguas(m, x0, x1, y0, y1, 1.14, 1.66, 'telha', beiral=0.16, oitao=0.16, eixo='x', tom=0.92)
+    telhado_duas_aguas(m, x0, x1, y0, y1, 1.20, 1.72, 'telha', beiral=0.16, oitao=0.16, eixo='x', tom=0.92)
     with m.fase('objeto'):
         # a bancada comprida sai de baixo do telhado para a serra ficar a vista
         for y in (-0.70, -0.40): m.caixa(-1.0, 0.95, y - 0.035, y + 0.035, 0.32, 0.38, 'tabua', tom=(1.25,) * 3, eixo_u=(0, 1, 0))
@@ -334,7 +335,8 @@ def serraria(m):
                 k = 1.35 if i % 4 < 2 else 1.05
                 m.face(q if lado < 0 else q[::-1], 'metal', tom=(k,) * 3)
     bandeira(m, x0 - 0.06, y1 + 0.06, 0.0, 2.25)
-    faixa_do_bando(m, -0.55, 0.40, y0 - 0.07, 1.10, 1.18)
+    # A faixa acompanha a frente da testeira, abaixo das telhas.
+    faixa_do_bando(m, -0.55, 0.40, y0 - 0.24, 0.86, 0.94)
     andaime(m, x0, x1, y0, y1, 1.1)
     entulho(m, -1.1, 1.0, -0.2, 0.8, 11)
     m.ancora('porta', -0.1, -0.9, 0)

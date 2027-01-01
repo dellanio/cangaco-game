@@ -100,7 +100,7 @@ void main() {
       // A luz do céu alcança o chão pelo vão entre os esteios.
       // Acumular a penumbra solar só na parcela que ainda recebe luz.
       float difusa = smoothstep(0.0, 1.0, apoio) * smoothstep(0.016, 0.068, borda);
-      float direta = penumbra * (0.80 - 0.68 * uChuva);
+      float direta = penumbra * (0.91 - 0.79 * uChuva);
       a = min(1.0, difusa * (1.0 - direta) + direta);
 #else
       float norte = clamp(-vLocal.y, 0.0, vMais.y);
@@ -111,8 +111,10 @@ void main() {
       float ombros = smoothstep(0.08, 0.55, curso) * (1.0 - smoothstep(0.66, 0.91, curso));
       float aba = smoothstep(0.82, 0.99, curso);
       float volume = pessoa ? 0.13 * ombros + 0.092 * aba : 0.085 * curso;
-      float penumbra = 1.0 - smoothstep(-0.032, vMais.x, borda - volume);
-      float forca = pessoa ? 0.95 - 0.13 * curso : 0.91 - 0.24 * curso;
+      // A ponta da sombra recebe mais luz difusa que o pé.
+      float abertura = mix(0.36, 1.13, curso);
+      float penumbra = 1.0 - smoothstep(-0.022, vMais.x * abertura, borda - volume);
+      float forca = pessoa ? 1.0 - 0.26 * curso : 0.91 - 0.24 * curso;
       a = max(a, penumbra * forca * (1.0 - 0.82 * uChuva));
 #endif
     }

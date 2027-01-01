@@ -271,7 +271,7 @@ def casa_do_coronel(m):
 def bodega(m):
     """Casa ocre em L: o corpo comprido, a ala que avanca, o balcao no canto e as mesas na sombra do alpendre."""
     m.alto = 1.3
-    m.coluna, m.lance = 0.235, 0.80
+    m.coluna, m.lance = 0.27, 0.80
     x0, x1, y0, y1, z0, z1 = -1.80, 1.72, 0.10, 1.28, 0.12, 1.24
     alicerce(m, x0, x1, y0, y1, z0)
     t = casa(m, x0, x1, y0, y1, z0, z1, 'cal', tom=OCRE, sul=[(1.62, 2.10, 0.0, 0.96, 'porta-verde'), (2.60, 3.04, 0.40, 0.84, 'janela-verde')],

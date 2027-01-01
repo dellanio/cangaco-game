@@ -3776,12 +3776,12 @@
    "script": "tools/sertao/blender/gerar_predios.py",
    "licenca": "propria do projeto",
    "triangulos": [
-    3534,
-    1006,
+    3768,
+    1026,
     142
    ],
-   "bytes": 523092,
-   "sha256": "a309fa5abb3f30719d85b23b92236c476bd1f4ea2a5f8be0c826ce9ee7417ad1"
+   "bytes": 550876,
+   "sha256": "1a37e9ba1f6a19aadabcee93048dde35a708b556929408b31ac30f3b7349fe99"
   },
   {
    "id": "predios/barracks",
@@ -3870,12 +3870,12 @@
    "script": "tools/sertao/blender/gerar_predios.py",
    "licenca": "propria do projeto",
    "triangulos": [
-    3730,
-    1127,
+    3964,
+    1141,
     134
    ],
-   "bytes": 559180,
-   "sha256": "f081991df97ae8427f27a24992bae4ccb58ec541bc32ed920978fe762b2710cc"
+   "bytes": 587084,
+   "sha256": "13d2c563b443e042d7d8844865b799ad6dc6dc39b14b6120fd64cd4b4f36c56f"
   },
   {
    "id": "predios/fishermans",
@@ -3926,12 +3926,12 @@
    "script": "tools/sertao/blender/gerar_predios.py",
    "licenca": "propria do projeto",
    "triangulos": [
-    4655,
+    4963,
     1200,
     124
    ],
-   "bytes": 663196,
-   "sha256": "14b7356c0e1663ef9e95c5eb5b2976aaef5e9b556020531d66e29ae66b53c648"
+   "bytes": 696092,
+   "sha256": "04b85d21a4cb0f7039ec3921114dd4488b572cf58c30ae279f4cfc8c43914cee"
   },
   {
    "id": "predios/iron_mine",
@@ -4021,12 +4021,12 @@
    "script": "tools/sertao/blender/gerar_predios.py",
    "licenca": "propria do projeto",
    "triangulos": [
-    3704,
-    1003,
+    3998,
+    1023,
     200
    ],
-   "bytes": 544740,
-   "sha256": "8a3f0de14ff3484450cb800d21cbf6f6a7e31f088ee6e14e3d54cb5b05495884"
+   "bytes": 580828,
+   "sha256": "401390e0a75137b56cd3429a74b3fe9542e7b1de3873282ec89a1d7a905a69cb"
   },
   {
    "id": "predios/quarry",
@@ -4077,12 +4077,12 @@
    "script": "tools/sertao/blender/gerar_predios.py",
    "licenca": "propria do projeto",
    "triangulos": [
-    2427,
-    772,
+    2945,
+    792,
     144
    ],
-   "bytes": 368804,
-   "sha256": "bf10b711ca0e4379b435bbc0280222df8faaeb1ac31f016387dfca322da9f1a7"
+   "bytes": 426580,
+   "sha256": "85f4aa0afd61153e3673d0a8948b0063924a75777a8df04f01f71b26f87f7ac3"
   },
   {
    "id": "predios/schoolhouse",
@@ -4133,12 +4133,12 @@
    "script": "tools/sertao/blender/gerar_predios.py",
    "licenca": "propria do projeto",
    "triangulos": [
-    4895,
-    1113,
+    4977,
+    1145,
     94
    ],
-   "bytes": 675636,
-   "sha256": "e93d6bae3ab328747e6b068f24f57541d3e3c6d52332da318ee318dadba15e27"
+   "bytes": 687868,
+   "sha256": "9d7e360927d7dd63f0a5a3de868a34794b485c29a7f6eb6a361eadeb21f1849b"
   },
   {
    "id": "predios/swine_farm",

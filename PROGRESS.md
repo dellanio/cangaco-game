@@ -4322,3 +4322,25 @@ Os dois problemas P1 se repetiram nas três avaliações. Para manter a referên
 Mundo original com 3685 testes aprovados e 53 ignorados. Mundo transladado com 3681 aprovados e 61 ignorados. Testes de ponteiro nos 15 controles da construção, zoom manual preservado, 28 quantidades no estoque normal e com seis dígitos, quatro cantos do mapa e abertura da missão Piancó nas duas resoluções. Chromium com WebGL 2 por SwiftShader, sem a fonte externa e sem teste em GPU física. As contagens de desenho não medem FPS.
 
 [Estudo e comparativo](docs/refinamento-visual/evidencias/RV29/estudo.md)
+
+## RV30 · Beirais, combate e minimapa de Piancó
+
+A referência artística, a simulação e a direção do sol permanecem iguais. A RV30 altera as malhas de seis edifícios, as poses e o desenho do minimapa. O servidor e os dados de partidas não mudaram.
+
+Na rodada A, as testeiras e pontas de caibro passaram a integrar os modelos. O armazém de duas empenas conserva a calha entre as águas. A guarda recolhe as armas em torno da empunhadura. A estrada ganhou borda e a janela da câmera ganhou contraste. A revisão independente deu 23/30 e 7,7 em arte, com dificuldade para distinguir funções na luta à distância.
+
+Na rodada B, preservei os dois quadros que cercam cada contato das armas, acrescentei uma correia aos gibões e diferenciei as faces das coberturas. O minimapa passou a usar o relevo da geografia original e a distinguir margem de água funda. A camada de descoberta continua sobre as estradas e a vegetação. A revisão deu 23/30 e 7,8. As barras sobre as fileiras e a sombra das oficinas foram os principais problemas.
+
+A verificação detectou parte do telhado do roçado na área de passagem da porta. As rodadas A e B documentam o processo e não são candidatas à publicação. Recuar o beiral sobre a verga liberou a entrada. Também elevei a cobertura da serraria, separei a guarda das lâminas e das hastes em repouso e ajustei a penumbra em função da distância ao apoio. Os testes das 30 construções e das poses passaram após a correção.
+
+A faixa de identificação da serraria agora acompanha a face frontal da testeira. A captura ampliada confirmou que não atravessa as telhas. O teste de integridade do manifesto coincidiu com a regeneração das malhas na primeira execução. Repeti a conferência e os 30 testes focados com os arquivos finais.
+
+A rodada C, pasta rv30d nas evidências, recebeu 23/30 e 7,7 em arte. Composição, silhueta e cor receberam 3/3. Os sete controles aplicáveis passaram, cinco ficaram fora do escopo e nenhum critério recebeu zero. A nota visual é a mesma da RV29 e a nota artística ficou 0,1 abaixo. O mínimo técnico foi cumprido, mas faltam quatro pontos na rubrica e 0,8 em arte para a meta de 27/30 e 8,5. Aprovação visual pendente.
+
+### Perguntas em aberto
+
+A leitura dos combatentes continuou limitada nas três rodadas. No parecer final, a sobreposição das barras é P1. Deve-se deslocar as barras em colisão ou mostrar só selecionados, alvos e feridos graves nesses casos? A entrega conserva todas as indicações. As sombras de contato arredondadas sob os cavaletes e a repetição das roças permanecem P2.
+
+Mundo original com 3694 testes aprovados e 53 ignorados. Mundo transladado com 3690 aprovados e 61 ignorados. Testes de ponteiro nos 15 controles da construção, zoom manual preservado, 28 quantidades no estoque normal e com seis dígitos, quatro cantos do mapa e abertura da missão Piancó nas duas resoluções. Chromium com WebGL 2 por SwiftShader, sem a fonte externa e sem teste em GPU física. As contagens de desenho não medem FPS.
+
+[Estudo e comparativo](docs/refinamento-visual/evidencias/RV30/estudo.md)

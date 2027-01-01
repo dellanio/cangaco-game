@@ -20,6 +20,8 @@ export interface ArteDoMinimapa {
   /** Terreno sem serrilhado. */
   readonly suave: boolean;
   readonly tracoDaVista: number;
+  /** Relevo estático opcional, aplicado antes de qualquer unidade ou descoberta. */
+  readonly colorir?: (pixels: Uint8ClampedArray) => void;
   /** Entre o terreno e a nevoa: o que nao foi visto continua coberto. */
   pintar(pincel: CanvasRenderingContext2D, enquadro: Enquadro, estado: GameState): void;
 }
@@ -68,7 +70,9 @@ export function montarMinimapa(fonte: FonteDoMinimapa): Minimapa {
   const terreno = document.createElement('canvas');
   terreno.width = largura;
   terreno.height = altura;
-  terreno.getContext('2d')?.putImageData(new ImageData(pixelsDoTerreno(fonte.terreno), largura, altura), 0, 0);
+  const fundo = pixelsDoTerreno(fonte.terreno);
+  fonte.arte?.colorir?.(fundo);
+  terreno.getContext('2d')?.putImageData(new ImageData(fundo, largura, altura), 0, 0);
 
   const lado = fonte.lado ?? LADO_DO_JOGADOR;
   let ultimo: GameState | null = null;
@@ -135,6 +139,12 @@ export function montarMinimapa(fonte: FonteDoMinimapa): Minimapa {
     const worldView = fonte.vista();
     if (worldView !== null) {
       const v = retanguloNoMinimapa(vistaEmTiles(worldView, fonte.tilePx), e);
+      if (fonte.arte) {
+        // Contorno sob o traço marfim, sem deslocar o retângulo da câmera.
+        pincel.strokeStyle = '#2c190baa';
+        pincel.lineWidth = fonte.arte.tracoDaVista + 2;
+        pincel.strokeRect(Math.round(v.x) + 0.5, Math.round(v.y) + 0.5, Math.round(v.largura), Math.round(v.altura));
+      }
       pincel.strokeStyle = COR_DA_VISTA;
       pincel.lineWidth = fonte.arte?.tracoDaVista ?? 1;
       pincel.strokeRect(Math.round(v.x) + 0.5, Math.round(v.y) + 0.5, Math.round(v.largura), Math.round(v.altura));

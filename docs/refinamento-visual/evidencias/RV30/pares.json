@@ -1,0 +1,914 @@
+[
+  {
+    "nome": "vila-1920.png",
+    "rv29": {
+      "cam": [
+        30.5,
+        31.433595746634783,
+        39
+      ],
+      "inclinacao": 42,
+      "tick": 29010,
+      "seed": 20260920,
+      "canvas": [
+        1920,
+        1080
+      ],
+      "perfil": "leve",
+      "render": {
+        "frame": 6,
+        "calls": 15,
+        "triangles": 184683,
+        "points": 0,
+        "lines": 0
+      },
+      "mem": {
+        "geometries": 21,
+        "textures": 20
+      },
+      "sha256": "e29647957ffe4958045cedda019d7557a4c45bf0aa7df9d8209419a6770fab84"
+    },
+    "rv30": {
+      "cam": [
+        30.5,
+        31.433595746634783,
+        39
+      ],
+      "inclinacao": 42,
+      "tick": 29010,
+      "seed": 20260920,
+      "canvas": [
+        1920,
+        1080
+      ],
+      "perfil": "leve",
+      "render": {
+        "frame": 6,
+        "calls": 15,
+        "triangles": 184923,
+        "points": 0,
+        "lines": 0
+      },
+      "mem": {
+        "geometries": 21,
+        "textures": 20
+      },
+      "sha256": "7cbb51d4c0e651a7935c5569984d22d58815b297fee8e8c7e04e0ff9f0eefc0d"
+    }
+  },
+  {
+    "nome": "vila-1366.png",
+    "rv29": {
+      "cam": [
+        30.5,
+        33.544543873318545,
+        24
+      ],
+      "inclinacao": 42,
+      "tick": 29010,
+      "seed": 20260920,
+      "canvas": [
+        1366,
+        768
+      ],
+      "perfil": "leve",
+      "render": {
+        "frame": 6,
+        "calls": 15,
+        "triangles": 127689,
+        "points": 0,
+        "lines": 0
+      },
+      "mem": {
+        "geometries": 21,
+        "textures": 20
+      },
+      "sha256": "e7eef4580ce7aa3eeeb87791b0ea8c4883c5d9c9e9e36c0756554eddbfe97776"
+    },
+    "rv30": {
+      "cam": [
+        30.5,
+        33.544543873318545,
+        24
+      ],
+      "inclinacao": 42,
+      "tick": 29010,
+      "seed": 20260920,
+      "canvas": [
+        1366,
+        768
+      ],
+      "perfil": "leve",
+      "render": {
+        "frame": 6,
+        "calls": 15,
+        "triangles": 127689,
+        "points": 0,
+        "lines": 0
+      },
+      "mem": {
+        "geometries": 21,
+        "textures": 20
+      },
+      "sha256": "a12008f68d1d4ba5200a772385bdc8e2ea9c9ffecceeb2379e3e5dd1df3f4ff4"
+    }
+  },
+  {
+    "nome": "centro-1920.png",
+    "rv29": {
+      "cam": [
+        30.5,
+        34.5,
+        44
+      ],
+      "inclinacao": 45,
+      "tick": 29010,
+      "seed": 20260920,
+      "canvas": [
+        1920,
+        1080
+      ],
+      "perfil": "leve",
+      "render": {
+        "frame": 7,
+        "calls": 15,
+        "triangles": 184418,
+        "points": 0,
+        "lines": 0
+      },
+      "mem": {
+        "geometries": 21,
+        "textures": 20
+      },
+      "sha256": "f0ebd8883bfe724d9d033bfd493a8a2d7b965ae2ba6e47c658b55f2508ca78bd"
+    },
+    "rv30": {
+      "cam": [
+        30.5,
+        34.5,
+        44
+      ],
+      "inclinacao": 45,
+      "tick": 29010,
+      "seed": 20260920,
+      "canvas": [
+        1920,
+        1080
+      ],
+      "perfil": "leve",
+      "render": {
+        "frame": 7,
+        "calls": 15,
+        "triangles": 184658,
+        "points": 0,
+        "lines": 0
+      },
+      "mem": {
+        "geometries": 21,
+        "textures": 20
+      },
+      "sha256": "a4696f7356406dc94088f3bdcf0f372ccffe9ad5162135f36f0f93b309b30d42"
+    }
+  },
+  {
+    "nome": "centro-1366.png",
+    "rv29": {
+      "cam": [
+        30.5,
+        34.5,
+        44
+      ],
+      "inclinacao": 45,
+      "tick": 29010,
+      "seed": 20260920,
+      "canvas": [
+        1366,
+        768
+      ],
+      "perfil": "leve",
+      "render": {
+        "frame": 7,
+        "calls": 15,
+        "triangles": 164386,
+        "points": 0,
+        "lines": 0
+      },
+      "mem": {
+        "geometries": 21,
+        "textures": 20
+      },
+      "sha256": "d812c619a141930aa6432154d5f64b2ed3b49cf3595aec0282f94ffe7fdc4d1d"
+    },
+    "rv30": {
+      "cam": [
+        30.5,
+        34.5,
+        44
+      ],
+      "inclinacao": 45,
+      "tick": 29010,
+      "seed": 20260920,
+      "canvas": [
+        1366,
+        768
+      ],
+      "perfil": "leve",
+      "render": {
+        "frame": 7,
+        "calls": 15,
+        "triangles": 164626,
+        "points": 0,
+        "lines": 0
+      },
+      "mem": {
+        "geometries": 21,
+        "textures": 20
+      },
+      "sha256": "38e8cb7bcc64d7ed1c51775a76aaeecd2f2a8328086e26eb07ac5bd15469c44f"
+    }
+  },
+  {
+    "nome": "fixa-1920.png",
+    "rv29": {
+      "cam": [
+        33.5,
+        32,
+        44
+      ],
+      "inclinacao": 52,
+      "tick": 29010,
+      "seed": 20260920,
+      "canvas": [
+        1920,
+        1080
+      ],
+      "perfil": "leve",
+      "render": {
+        "frame": 8,
+        "calls": 15,
+        "triangles": 184498,
+        "points": 0,
+        "lines": 0
+      },
+      "mem": {
+        "geometries": 21,
+        "textures": 20
+      },
+      "sha256": "972ab2d584f2798f027252ed66adc1b68e0ef582753ec6c35dd5de92c6a1842f"
+    },
+    "rv30": {
+      "cam": [
+        33.5,
+        32,
+        44
+      ],
+      "inclinacao": 52,
+      "tick": 29010,
+      "seed": 20260920,
+      "canvas": [
+        1920,
+        1080
+      ],
+      "perfil": "leve",
+      "render": {
+        "frame": 8,
+        "calls": 15,
+        "triangles": 184738,
+        "points": 0,
+        "lines": 0
+      },
+      "mem": {
+        "geometries": 21,
+        "textures": 20
+      },
+      "sha256": "d999b41d25dd3c4329f8e4549a0ef412dc0abb5b9176a2dc8958ce8dadf4fc10"
+    }
+  },
+  {
+    "nome": "fixa-1366.png",
+    "rv29": {
+      "cam": [
+        33.5,
+        32,
+        44
+      ],
+      "inclinacao": 52,
+      "tick": 29010,
+      "seed": 20260920,
+      "canvas": [
+        1366,
+        768
+      ],
+      "perfil": "leve",
+      "render": {
+        "frame": 8,
+        "calls": 15,
+        "triangles": 143506,
+        "points": 0,
+        "lines": 0
+      },
+      "mem": {
+        "geometries": 21,
+        "textures": 20
+      },
+      "sha256": "25c63387027940f7b2da199102835f1a3b289c9167ba918da75f30e3a8aced94"
+    },
+    "rv30": {
+      "cam": [
+        33.5,
+        32,
+        44
+      ],
+      "inclinacao": 52,
+      "tick": 29010,
+      "seed": 20260920,
+      "canvas": [
+        1366,
+        768
+      ],
+      "perfil": "leve",
+      "render": {
+        "frame": 8,
+        "calls": 15,
+        "triangles": 143746,
+        "points": 0,
+        "lines": 0
+      },
+      "mem": {
+        "geometries": 21,
+        "textures": 20
+      },
+      "sha256": "92ae9038d53aec8798cd44dc5f382937a4c8ef6173f43c9c5eaed0a9469d9c51"
+    }
+  },
+  {
+    "nome": "detalhe-1920.png",
+    "rv29": {
+      "cam": [
+        32.5,
+        30.5,
+        64
+      ],
+      "inclinacao": 52,
+      "tick": 29010,
+      "seed": 20260920,
+      "canvas": [
+        1920,
+        1080
+      ],
+      "perfil": "leve",
+      "render": {
+        "frame": 9,
+        "calls": 15,
+        "triangles": 197642,
+        "points": 0,
+        "lines": 0
+      },
+      "mem": {
+        "geometries": 21,
+        "textures": 20
+      },
+      "sha256": "30cf7a615e7a13c648dd30918d2dfbd58ada901088961307a7f06dbdf3f7eead"
+    },
+    "rv30": {
+      "cam": [
+        32.5,
+        30.5,
+        64
+      ],
+      "inclinacao": 52,
+      "tick": 29010,
+      "seed": 20260920,
+      "canvas": [
+        1920,
+        1080
+      ],
+      "perfil": "leve",
+      "render": {
+        "frame": 9,
+        "calls": 15,
+        "triangles": 197882,
+        "points": 0,
+        "lines": 0
+      },
+      "mem": {
+        "geometries": 21,
+        "textures": 20
+      },
+      "sha256": "7f01c884511ce16fe83245990f92c901f8b02516367627bf12b4c6abd9d1a075"
+    }
+  },
+  {
+    "nome": "detalhe-1366.png",
+    "rv29": {
+      "cam": [
+        32.5,
+        30.5,
+        64
+      ],
+      "inclinacao": 52,
+      "tick": 29010,
+      "seed": 20260920,
+      "canvas": [
+        1366,
+        768
+      ],
+      "perfil": "leve",
+      "render": {
+        "frame": 9,
+        "calls": 15,
+        "triangles": 156586,
+        "points": 0,
+        "lines": 0
+      },
+      "mem": {
+        "geometries": 21,
+        "textures": 20
+      },
+      "sha256": "09db6aa7a6ff7a02080caf114ccfd7aa6402283fd329ff83cb1231c912e35678"
+    },
+    "rv30": {
+      "cam": [
+        32.5,
+        30.5,
+        64
+      ],
+      "inclinacao": 52,
+      "tick": 29010,
+      "seed": 20260920,
+      "canvas": [
+        1366,
+        768
+      ],
+      "perfil": "leve",
+      "render": {
+        "frame": 9,
+        "calls": 15,
+        "triangles": 156786,
+        "points": 0,
+        "lines": 0
+      },
+      "mem": {
+        "geometries": 21,
+        "textures": 20
+      },
+      "sha256": "07ab9cb46cad578ccf6c53a78d9da33e5727efd6b0d96484ba10898e176db152"
+    }
+  },
+  {
+    "nome": "panorama-1920.png",
+    "rv29": {
+      "cam": [
+        33,
+        34.5,
+        30
+      ],
+      "inclinacao": 52,
+      "tick": 29010,
+      "seed": 20260920,
+      "canvas": [
+        1920,
+        1080
+      ],
+      "perfil": "leve",
+      "render": {
+        "frame": 10,
+        "calls": 15,
+        "triangles": 178021,
+        "points": 0,
+        "lines": 0
+      },
+      "mem": {
+        "geometries": 21,
+        "textures": 20
+      },
+      "sha256": "78a22a8d014a9a50f08005d2dd089ac6200cfec595bf6634a1813ae0e2bfb06f"
+    },
+    "rv30": {
+      "cam": [
+        33,
+        34.5,
+        30
+      ],
+      "inclinacao": 52,
+      "tick": 29010,
+      "seed": 20260920,
+      "canvas": [
+        1920,
+        1080
+      ],
+      "perfil": "leve",
+      "render": {
+        "frame": 10,
+        "calls": 15,
+        "triangles": 178261,
+        "points": 0,
+        "lines": 0
+      },
+      "mem": {
+        "geometries": 21,
+        "textures": 20
+      },
+      "sha256": "7e1db932d482ca20a9f953709a761dd284079dcf1d909c59b085842ecfe1dc30"
+    }
+  },
+  {
+    "nome": "panorama-1366.png",
+    "rv29": {
+      "cam": [
+        30.5,
+        34.5,
+        30
+      ],
+      "inclinacao": 52,
+      "tick": 29010,
+      "seed": 20260920,
+      "canvas": [
+        1366,
+        768
+      ],
+      "perfil": "leve",
+      "render": {
+        "frame": 10,
+        "calls": 15,
+        "triangles": 153087,
+        "points": 0,
+        "lines": 0
+      },
+      "mem": {
+        "geometries": 21,
+        "textures": 20
+      },
+      "sha256": "10dd2eca39eb37dc44593e2f146c3ec1012f03ab7f489b4117e97c10bc9755e4"
+    },
+    "rv30": {
+      "cam": [
+        30.5,
+        34.5,
+        30
+      ],
+      "inclinacao": 52,
+      "tick": 29010,
+      "seed": 20260920,
+      "canvas": [
+        1366,
+        768
+      ],
+      "perfil": "leve",
+      "render": {
+        "frame": 10,
+        "calls": 15,
+        "triangles": 153327,
+        "points": 0,
+        "lines": 0
+      },
+      "mem": {
+        "geometries": 21,
+        "textures": 20
+      },
+      "sha256": "5482b1e049dd4855f7b0ca84d0564e441a615944f3c44c34cd6e3c88117b3959"
+    }
+  },
+  {
+    "nome": "choque-1920.png",
+    "rv29": {
+      "cam": [
+        42.3,
+        50.36,
+        32
+      ],
+      "inclinacao": 52,
+      "tick": 56,
+      "seed": 1,
+      "canvas": [
+        1920,
+        1080
+      ],
+      "perfil": "leve",
+      "render": {
+        "frame": 5,
+        "calls": 13,
+        "triangles": 217550,
+        "points": 0,
+        "lines": 0
+      },
+      "mem": {
+        "geometries": 21,
+        "textures": 20
+      },
+      "sha256": "908be508116ca03cf377d924f8a3fc61be5bcd4d8de0af156e98e51c9901e343"
+    },
+    "rv30": {
+      "cam": [
+        42.3,
+        50.36,
+        32
+      ],
+      "inclinacao": 52,
+      "tick": 56,
+      "seed": 1,
+      "canvas": [
+        1920,
+        1080
+      ],
+      "perfil": "leve",
+      "render": {
+        "frame": 5,
+        "calls": 13,
+        "triangles": 217614,
+        "points": 0,
+        "lines": 0
+      },
+      "mem": {
+        "geometries": 21,
+        "textures": 20
+      },
+      "sha256": "14b2a520441e2b8ee4c97237823bfa7ff33a5b022b3cdc77edc9a35da76e1a14"
+    }
+  },
+  {
+    "nome": "choque-1366.png",
+    "rv29": {
+      "cam": [
+        42.3,
+        50.36,
+        32
+      ],
+      "inclinacao": 52,
+      "tick": 56,
+      "seed": 1,
+      "canvas": [
+        1366,
+        768
+      ],
+      "perfil": "leve",
+      "render": {
+        "frame": 5,
+        "calls": 12,
+        "triangles": 180460,
+        "points": 0,
+        "lines": 0
+      },
+      "mem": {
+        "geometries": 21,
+        "textures": 20
+      },
+      "sha256": "886c2273397cdcb57d73f64bfec412f72f0a37be887a6717d0d62ee5c51699b6"
+    },
+    "rv30": {
+      "cam": [
+        42.3,
+        50.36,
+        32
+      ],
+      "inclinacao": 52,
+      "tick": 56,
+      "seed": 1,
+      "canvas": [
+        1366,
+        768
+      ],
+      "perfil": "leve",
+      "render": {
+        "frame": 5,
+        "calls": 12,
+        "triangles": 180460,
+        "points": 0,
+        "lines": 0
+      },
+      "mem": {
+        "geometries": 21,
+        "textures": 20
+      },
+      "sha256": "037df11b41a0581da36b56e641e244e6f43cd8c1382c41d1e754216ecff51eb8"
+    }
+  },
+  {
+    "nome": "grande-1920.png",
+    "rv29": {
+      "cam": [
+        42.73913043478261,
+        51.26923076923077,
+        23
+      ],
+      "inclinacao": 52,
+      "tick": 44,
+      "seed": 1,
+      "canvas": [
+        1920,
+        1080
+      ],
+      "perfil": "leve",
+      "render": {
+        "frame": 13,
+        "calls": 14,
+        "triangles": 360732,
+        "points": 0,
+        "lines": 0
+      },
+      "mem": {
+        "geometries": 21,
+        "textures": 20
+      },
+      "sha256": "72e45faf7d710a673e121cabe64449e05bebace4f58b4b43996ec53cc3fa9e98"
+    },
+    "rv30": {
+      "cam": [
+        42.73913043478261,
+        51.26923076923077,
+        23
+      ],
+      "inclinacao": 52,
+      "tick": 44,
+      "seed": 1,
+      "canvas": [
+        1920,
+        1080
+      ],
+      "perfil": "leve",
+      "render": {
+        "frame": 13,
+        "calls": 14,
+        "triangles": 360732,
+        "points": 0,
+        "lines": 0
+      },
+      "mem": {
+        "geometries": 21,
+        "textures": 20
+      },
+      "sha256": "8f2ca202ccf06ff36f5ec5b0915b369d3bb963ab5104f473e8fba7d8ba46be25"
+    }
+  },
+  {
+    "nome": "grande-1366.png",
+    "rv29": {
+      "cam": [
+        42.243589743589745,
+        51.26923076923077,
+        23
+      ],
+      "inclinacao": 52,
+      "tick": 44,
+      "seed": 1,
+      "canvas": [
+        1366,
+        768
+      ],
+      "perfil": "leve",
+      "render": {
+        "frame": 13,
+        "calls": 14,
+        "triangles": 290146,
+        "points": 0,
+        "lines": 0
+      },
+      "mem": {
+        "geometries": 21,
+        "textures": 20
+      },
+      "sha256": "6ec59ea65e344ed8e4e8ebdbc8c8e13be1a01135f13638a4efa51c7f25a5c032"
+    },
+    "rv30": {
+      "cam": [
+        42.243589743589745,
+        51.26923076923077,
+        23
+      ],
+      "inclinacao": 52,
+      "tick": 44,
+      "seed": 1,
+      "canvas": [
+        1366,
+        768
+      ],
+      "perfil": "leve",
+      "render": {
+        "frame": 13,
+        "calls": 14,
+        "triangles": 290146,
+        "points": 0,
+        "lines": 0
+      },
+      "mem": {
+        "geometries": 21,
+        "textures": 20
+      },
+      "sha256": "984616393ca83bed2971dea489d12b02da995ff477131baaaf0aa287c4ebdcab"
+    }
+  },
+  {
+    "nome": "longe-1920.png",
+    "rv29": {
+      "cam": [
+        44.63636363636363,
+        50.36,
+        22
+      ],
+      "inclinacao": 52,
+      "tick": 62,
+      "seed": 1,
+      "canvas": [
+        1920,
+        1080
+      ],
+      "perfil": "leve",
+      "render": {
+        "frame": 12,
+        "calls": 14,
+        "triangles": 331090,
+        "points": 0,
+        "lines": 0
+      },
+      "mem": {
+        "geometries": 21,
+        "textures": 20
+      },
+      "sha256": "f9e9537a3a90e3e972bdd946646e622cf038b52fb03536e984246c383c0f36de"
+    },
+    "rv30": {
+      "cam": [
+        44.63636363636363,
+        50.36,
+        22
+      ],
+      "inclinacao": 52,
+      "tick": 62,
+      "seed": 1,
+      "canvas": [
+        1920,
+        1080
+      ],
+      "perfil": "leve",
+      "render": {
+        "frame": 12,
+        "calls": 14,
+        "triangles": 331090,
+        "points": 0,
+        "lines": 0
+      },
+      "mem": {
+        "geometries": 21,
+        "textures": 20
+      },
+      "sha256": "b656aa833345411ee6919d24be54227b76a57a68b71036b6e5959e49e63a766f"
+    }
+  },
+  {
+    "nome": "longe-1366.png",
+    "rv29": {
+      "cam": [
+        42.3,
+        50.36,
+        22
+      ],
+      "inclinacao": 52,
+      "tick": 62,
+      "seed": 1,
+      "canvas": [
+        1366,
+        768
+      ],
+      "perfil": "leve",
+      "render": {
+        "frame": 12,
+        "calls": 14,
+        "triangles": 222490,
+        "points": 0,
+        "lines": 0
+      },
+      "mem": {
+        "geometries": 21,
+        "textures": 20
+      },
+      "sha256": "d3fd848d9d1375dfa5976878e353160c38b14f0a934121526a0ac7d18bbe33cf"
+    },
+    "rv30": {
+      "cam": [
+        42.3,
+        50.36,
+        22
+      ],
+      "inclinacao": 52,
+      "tick": 62,
+      "seed": 1,
+      "canvas": [
+        1366,
+        768
+      ],
+      "perfil": "leve",
+      "render": {
+        "frame": 12,
+        "calls": 14,
+        "triangles": 222490,
+        "points": 0,
+        "lines": 0
+      },
+      "mem": {
+        "geometries": 21,
+        "textures": 20
+      },
+      "sha256": "0e826067da8f463a656446f0439a4133bd157d6b1dabf3860fa927bcfdbab189"
+    }
+  }
+]

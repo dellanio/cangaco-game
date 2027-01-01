@@ -39,7 +39,7 @@ export function lerPoses(dados: ArrayBuffer, nome: string): Poses {
 
 /** Na textura já reunida, rodar duas linhas da matriz em torno de um
  * pivô animado. Coordenadas locais, em células. Não altera o arquivo de poses. */
-function gestoDoCavalo(dados: Uint16Array, largura: number, inicio: number, poses: Poses): void {
+function ajustarGuarda(dados: Uint16Array, largura: number, inicio: number, poses: Poses): void {
   // H_PESCOCO, H_CABECA e H_RABO em tools/sertao/blender/poses.py.
   const pescoco = 19, cabeca = 20, cauda = 21;
   const ler = (i: number) => DataUtils.fromHalfFloat(dados[i]!);
@@ -61,6 +61,40 @@ function gestoDoCavalo(dados: Uint16Array, largura: number, inicio: number, pose
       }
     }
   }
+  // No repouso, a ponta do facão desce ao lado do quadril enquanto
+  // o lanceiro leva a haste ao lado de fora do ombro. A guarda se
+  // desfaz pela própria mescla com a corrida e o início do ataque.
+  for (const nome of ['haste.parado', 'lamina.parado']) {
+    const clipe = poses.clipes[nome];
+    if (!clipe) continue;
+    for (let i = 0; i <= clipe.quadros; i++) {
+      const fase = 2 * Math.PI * (i % clipe.quadros) / clipe.quadros;
+      const quadro = (inicio + clipe.de + i) * largura * 4;
+      if (nome === 'haste.parado') {
+        girar(15, 15, quadro, 0, 1, 0.24 + 0.09 * Math.cos(fase));
+      } else {
+        girar(15, 15, quadro, 0, 1, 0.47 + 0.13 * Math.sin(fase));
+      }
+    }
+  }
+  // A haste sobe durante o recolhimento. A lâmina abre para fora da aba.
+  // O pivô da arma (15) coincide com a empunhadura. A rotação zera nos
+  // dois contatos e no quadro repetido usa exatamente a mesma fase.
+  const arma = 15;
+  for (const nome of ['haste.atacar', 'lamina.atacar']) {
+    const clipe = poses.clipes[nome];
+    if (!clipe || clipe.golpe === undefined) continue;
+    for (let i = 0; i <= clipe.quadros; i++) {
+      const fase = (i % clipe.quadros) / clipe.quadros;
+      const recuo = Math.sin(Math.PI * (fase - clipe.golpe) * (clipe.golpes ?? 1)) ** 2;
+      // Conservar também as duas amostras que interpolam um contato entre quadros.
+      const ciclos = (fase - clipe.golpe) * (clipe.golpes ?? 1);
+      if (Math.abs(ciclos - Math.round(ciclos)) * clipe.quadros < (clipe.golpes ?? 1)) continue;
+      const quadro = (inicio + clipe.de + i) * largura * 4;
+      if (nome === 'haste.atacar') girar(arma, arma, quadro, 1, 2, -0.76 * recuo);
+      girar(arma, arma, quadro, 0, 2, (nome === 'haste.atacar' ? 0.21 : 0.32) * recuo);
+    }
+  }
   // O pescoço conduz o focinho. Em luta, abaixa a cabeça a cada corte.
   // A cauda reage com atraso. Nenhum destes gestos varia com o FPS.
   for (const nome of ['monta.parado', 'monta.atacar']) {
@@ -70,8 +104,8 @@ function gestoDoCavalo(dados: Uint16Array, largura: number, inicio: number, pose
     for (let i = 0; i <= clipe.quadros; i++) {
       const t = 2 * Math.PI * (i % clipe.quadros) / clipe.quadros;
       const quadro = (inicio + clipe.de + i) * largura * 4;
-      const olhar = espera ? 0.26 - 0.32 * Math.sin(t) + 0.06 * Math.sin(3 * t) : 0.18 - 0.13 * Math.sin(t);
-      const inclinar = espera ? 0.26 * Math.pow((1 - Math.cos(t)) / 2, 5) : -0.09 * Math.cos(2 * t);
+      const olhar = espera ? 0.26 - 0.32 * Math.sin(t) + 0.06 * Math.sin(3 * t) : 0.09 - 0.24 * Math.sin(t);
+      const inclinar = espera ? 0.26 * Math.pow((1 - Math.cos(t)) / 2, 5) : -0.21 * Math.cos(2 * t - 0.34);
       girar(pescoco, cabeca, quadro, 0, 2, olhar);
       girar(pescoco, cabeca, quadro, 1, 2, inclinar);
       girar(cauda, cauda, quadro, 0, 1, 0.28 * Math.sin(t - 0.65) + (espera ? 0.14 * Math.sin(t * 3) : 0));
@@ -86,7 +120,8 @@ export function juntarPoses(pe: Poses, montado: Poses): { readonly pe: Poses; re
   const numeros = new Uint16Array(largura * (a.height + b.height) * 4);
   let linha = 0;
   for (const t of [a, b]) for (let y = 0; y < t.height; y += 1, linha += 1) numeros.set((t.data as unknown as Uint16Array).subarray(y * t.width * 4, (y + 1) * t.width * 4), linha * largura * 4);
-  gestoDoCavalo(numeros, largura, a.height, montado);
+  ajustarGuarda(numeros, largura, 0, pe);
+  ajustarGuarda(numeros, largura, a.height, montado);
   const textura = new DataTexture(numeros, largura, a.height + b.height, RGBAFormat, HalfFloatType);
   textura.minFilter = NearestFilter; textura.magFilter = NearestFilter;
   textura.generateMipmaps = false;

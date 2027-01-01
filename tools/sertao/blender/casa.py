@@ -343,6 +343,15 @@ def telhado_duas_aguas(m, x0, x1, y0, y1, z, zc, mat='telha', beiral=0.2, oitao=
             # agua virada para leste ou oeste pega o sol de raspao: o barro mais claro iguala com as outras casas
             telhado_duas_aguas(m, y0, y1, -x1, -x0, z, zc, mat, beiral, oitao, 'x', 1 - meio, tom * (1.42 if mat == 'telha' else 1.0), forro)
         return
+    # Nas empenas geminadas, alongar só na fachada para deixar a calha livre.
+    testeira = m.nome in {'storehouse', 'sawmill', 'farm', 'mill', 'inn', 'bakery'}
+    if testeira:
+        oitao += 0.085
+        if m.nome not in {'storehouse', 'farm'}:
+            beiral += 0.07
+        if m.nome == 'farm':
+            # O alpendre já protege a entrada. Recuar a ponta sobre a verga.
+            beiral = 0.065
     yc = y0 + (y1 - y0) * meio
     cai0 = (zc - z) / (yc - y0) * beiral
     cai1 = (zc - z) / (y1 - yc) * beiral
@@ -364,6 +373,25 @@ def telhado_duas_aguas(m, x0, x1, y0, y1, z, zc, mat='telha', beiral=0.2, oitao=
     subir = lambda q: tuple((p[0], p[1], p[2] + sobe) for p in q)
     pano(m, *subir(s), tom=tom)
     pano(m, *subir(nn), tom=tom)
+    if testeira and m.nivel < 2:
+        # Tábua de frente e espelhos dos oitões, encaixados sob as fiadas.
+        with m.fase('telhado', dano=9):
+            for a, b, c, d in (s, nn):
+                def borda(p, dz):
+                    return (p[0], p[1], p[2] + dz)
+                arestas = ((a, b),) if m.nivel == 1 and m.nome == 'inn' else ((a, b), (b, c), (d, a))
+                for p, q in arestas:
+                    m.face([borda(p, -0.095), borda(q, -0.095), borda(q, 0.012), borda(p, 0.012)],
+                           'tabua', tom=(0.64, 0.54, 0.43), ini=0.72)
+                if m.nivel == 0:
+                    # Pontas de caibro em balanço, com topo claro de madeira cortada.
+                    fora = -1 if a[1] < yc else 1
+                    n = max(2, round((x1 - x0) / 0.42))
+                    for i in range(n + 1):
+                        x = x0 + 0.05 + (x1 - x0 - 0.1) * i / n
+                        m.vara((x, a[1] - fora * 0.14, a[2] - 0.058),
+                               (x, a[1] + fora * 0.044, a[2] - 0.092),
+                               0.045, mat='tronco', lados=4, tom=(1.25, 1.06, 0.84))
     if m.nivel == 2: pass
     elif mat == 'telha': cumeeira_de_telha(m, (X0, yc, zc + sobe + 0.015), (X1, yc, zc + sobe + 0.015), tom)
     else: cumeeira_de_palha(m, (X0 + 0.02, yc, zc + 0.05), (X1 - 0.02, yc, zc + 0.05))

@@ -10,7 +10,7 @@ import { MARCA, Marcas } from '../materia/marcas';
 import type { CamadaDePredios } from '../predios/camada';
 
 // tres numeros, e nao um vetor espalhado na chamada: `...cor` cria uma lista por pessoa a cada quadro (550 bytes medidos)
-const [ER, EG, EB] = [0.030, 0.020, 0.014] as const;
+const [ER, EG, EB] = [0.023, 0.024, 0.038] as const;
 const [TR, TG, TB] = [0.74, 0.52, 0.29] as const;
 /** Dos pes ao meio do corpo deitado, em celulas. */
 const TOMBO = 0.34;
@@ -66,7 +66,7 @@ export function criarContato(cena: Scene, a: Ambiente, fracao: IUniform<number>,
         // o corpo da casa ocupa o fundo do lote; a faixa da porta fica clara
         const silhueta = p.obra === 1 && p.dano < 0.25 ? sombras.indices.get(p.tipo) ?? 0 : 0;
         casas.por(MARCA.mancha, p.cx, p.cz, p.cx, p.cz, (x1 - x0) / 2 - 0.31, (z1 - z0) / 2 - 0.41,
-          0, ER, EG, EB, (silhueta ? 0.69 : 0.30) * k, 0.24, silhueta);
+          0, ER, EG, EB, (silhueta ? 0.76 : 0.30) * k, 0.24, silhueta);
       }
       for (let i = 0; i < pilhas.length; i += 2) vivas.por(MARCA.mancha, pilhas[i]!, pilhas[i + 1]!, pilhas[i]!, pilhas[i + 1]!, 0.12, 0.07, 0, ER, EG, EB, 0.55, 0.2);
       for (const c of gente.vivos.values()) {

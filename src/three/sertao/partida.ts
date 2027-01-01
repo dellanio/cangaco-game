@@ -344,7 +344,7 @@ export function iniciarPartida(o: OpcoesDaPartida): void {
   o.carregamento?.atualizar(1);
 
   const minimapa = montarMinimapa({
-    arte: arteDoMinimapa(),
+    arte: arteDoMinimapa(terrenoDeRender, gameData.mapa.id),
     terreno: terrenoDeRender, tilePx: configDoMapa.tilePx, caixaDoPredio: caixaDeTipoNoMapa,
     vista: () => palco.vistaDaCamera(), centrarEm: (tile) => { palco.centrarEm(tile); }, nevoa: configDoMapa.nevoa, lado: ladoLocal,
   });

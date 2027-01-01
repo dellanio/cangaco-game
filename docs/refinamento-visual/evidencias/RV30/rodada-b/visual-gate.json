@@ -1,0 +1,150 @@
+{
+  "reference": "referencia.jpg",
+  "author": "Equipe Piancó",
+  "reviewer": "juizo30b",
+  "views": [
+    "vila-1920.png",
+    "detalhe-1920.png",
+    "longe-1920.png",
+    "grande-1920.png",
+    "choque-1920.png"
+  ],
+  "motion": [
+    "passo0-1920.png",
+    "passo1-1920.png",
+    "passo2-1920.png",
+    "passo3-1920.png",
+    "passo4-1920.png",
+    "passo5-1920.png"
+  ],
+  "scores": {
+    "composition": {
+      "score": 2,
+      "capture": "vila-1920.png",
+      "evidence": "A estrada clara liga açude, oficinas e lavouras, mas a vila se comprime no centro e a cruz do andaime se sobrepõe à fachada do armazém, com menos respiro que na referência."
+    },
+    "silhouette": {
+      "score": 3,
+      "capture": "detalhe-1920.png",
+      "evidence": "Mesmo sem as cores, a cumeeira dupla, o forno bojudo, os cavaletes e as palhoças elevadas se distinguem pelo contorno tão bem quanto na referência."
+    },
+    "materials": {
+      "score": 3,
+      "capture": "detalhe-1920.png",
+      "evidence": "As diferenças entre fiadas de telha, palha desfiada, tábuas cinzas e anéis irregulares do forno sustentam o mesmo detalhe artesanal da referência."
+    },
+    "lighting": {
+      "score": 2,
+      "capture": "vila-1920.png",
+      "evidence": "Há contato sob os pilares e luz nas fachadas, mas as sombras curtas ao norte quase somem atrás dos telhados, dando menos volume que as projeções da referência."
+    },
+    "people": {
+      "score": 2,
+      "capture": "choque-1920.png",
+      "evidence": "Cavaleiros e lanceiros assumem poses diferentes, mas os chapéus e troncos repetidos na linha vermelha individualizam menos as figuras que os moradores da referência."
+    },
+    "ground": {
+      "score": 2,
+      "capture": "longe-1920.png",
+      "evidence": "Barro, borda de barranco e trilhas são claros, mas a trama diagonal nos pastos se repete com mais regularidade que as manchas da terra na referência."
+    },
+    "depth": {
+      "score": 2,
+      "capture": "grande-1920.png",
+      "evidence": "A mata sobrepõe a encosta e as casas ao fundo perdem contraste, mas o terreno entre os grupos tem menos relevo aparente que o da referência."
+    },
+    "colour": {
+      "score": 2,
+      "capture": "vila-1920.png",
+      "evidence": "O azul esverdeado do açude separa bem os ocres e o barro vermelho, mas a terra pálida e as sombras neutras reduzem o calor da referência."
+    },
+    "motion": {
+      "score": 3,
+      "capture": "passo4-1920.png",
+      "evidence": "Na sequência de seis quadros, os cavaleiros convergem pela direita enquanto as lâminas giram em fases distintas e rastros e faíscas marcam impactos individuais, dando vida à cena estática de referência."
+    },
+    "readability": {
+      "score": 2,
+      "capture": "longe-1920.png",
+      "evidence": "As duas cores e o corredor da direita localizam o confronto de imediato, mas a sobreposição da primeira fileira dificulta seguir indivíduos, mais espaçados na referência."
+    }
+  },
+  "realism": {
+    "proceduralNoise": {
+      "status": "pass",
+      "evidence": "O chão da rua em frente ao forno ganha variações de pó em manchas curtas e longas sem modular as telhas.",
+      "webgl2": [
+        "proceduralNoise_before-1920.png",
+        "proceduralNoise_after-1920.png"
+      ]
+    },
+    "normalMapping": {
+      "status": "pass",
+      "evidence": "As ranhuras das telhas acima do balcão junto ao açude e os veios das tábuas da fachada ficam mais definidos sem inverter a luz entre fiadas.",
+      "webgl2": [
+        "normalMapping_before-1920.png",
+        "normalMapping_after-1920.png"
+      ]
+    },
+    "roughnessMap": {
+      "status": "pass",
+      "evidence": "Na oficina inferior esquerda a chapa e as bordas dos recipientes clareiam muito mais que a telha vizinha, enquanto a palha mantém brilho difuso.",
+      "webgl2": [
+        "roughnessMap_before-1920.png",
+        "roughnessMap_after-1920.png"
+      ]
+    },
+    "ambientOcclusion": {
+      "status": "pass",
+      "evidence": "Sob o balcão à beira do açude e na união das paredes com os degraus, a sombra local aprofunda os vãos sem criar uma borda clara.",
+      "webgl2": [
+        "ambientOcclusion_before-1920.png",
+        "ambientOcclusion_after-1920.png"
+      ]
+    },
+    "softShadows": {
+      "status": "pass",
+      "evidence": "A penumbra substitui o contorno serrilhado sob o paiol à direita. Os quatro apoios ainda fazem contato e deixam vãos entre si.",
+      "webgl2": [
+        "softShadows_before-1920.png",
+        "softShadows_after-1920.png"
+      ]
+    },
+    "subsurfaceScattering": {
+      "status": "na",
+      "evidence": "A câmera de estratégia não resolve pele translúcida nem folhas em contraluz."
+    },
+    "planarReflection": {
+      "status": "na",
+      "evidence": "O açude é raso e turvo, com reflexo local de juncos, sem espelho plano na referência."
+    },
+    "waterCaustics": {
+      "status": "na",
+      "evidence": "O fundo lodoso não expõe receptores submersos de luz focalizada."
+    },
+    "fresnelRim": {
+      "status": "pass",
+      "evidence": "As faixas claras aparecem nas ondulações à direita do cavalete do açude. A água entre as faixas continua turva, sem brilho na areia.",
+      "webgl2": [
+        "fresnelRim_before-1920.png",
+        "fresnelRim_after-1920.png"
+      ]
+    },
+    "volumetricFog": {
+      "status": "na",
+      "evidence": "O vale tem céu aberto sem feixes em meio volumétrico e a névoa é de sigilo."
+    },
+    "emissiveBloom": {
+      "status": "na",
+      "evidence": "A referência diurna não apresenta emissores intensos com halos."
+    },
+    "acesToneMapping": {
+      "status": "pass",
+      "evidence": "Ao passar de ACES para AgX o amarelo da estrada e os vermelhos nos telhados perdem saturação. Os chapéus deixam de parecer brancos e as fachadas preservam detalhe nas sombras.",
+      "webgl2": [
+        "acesToneMapping_before-1920.png",
+        "acesToneMapping_after-1920.png"
+      ]
+    }
+  }
+}

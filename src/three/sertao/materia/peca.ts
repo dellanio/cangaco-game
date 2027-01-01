@@ -182,6 +182,8 @@ varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4
     rel.r = clamp(rel.r + (0.12 + 0.072 * esmalte) * visivel.x * sin(6.283185 * fiada.x), 0.30, 0.70);
     cor *= (1.0 + (crista - 0.5) * 0.59 * visivel.x) * (1.0 - 0.26 * junta);
   }
+  // Guardar a orientação da água antes do relevo fino das telhas.
+  vec3 planoDoPano = (vec4(normal, 0.0) * viewMatrix).xyz;
   normal = inclinar(normal, vUvDaCamada, rel, cam == 11.0 ? 1.66 : cam == 12.0 ? 1.68 : 1.32);
   // poeira que sobe do terreiro e mancha a barra; fuligem com o dano
   vec3 grao = texture2D(uRuido, vMundo.xz * 0.35 + vMundo.y * 0.27).rgb;
@@ -221,7 +223,10 @@ varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4
     cor *= mix(vec3(1.0), vec3(0.62, 0.69, 0.72), chuvaAntiga * (1.0 - queima));
     cor *= mix(vec3(0.92, 0.86, 0.80), vec3(1.10, 1.17, 1.22), desgaste);
     // A água do telhado voltada ao norte fica mais fria, mesmo longe da câmera.
-    float sul = smoothstep(-0.5, 0.5, (vec4(normal, 0.0) * viewMatrix).z);
+    float sul = smoothstep(-0.5, 0.5, planoDoPano.z);
+    // Reflexo frio do céu e quente da terra nas águas opostas.
+    float lateral = clamp(planoDoPano.x * 1.45, -1.0, 1.0);
+    cor *= vec3(1.0) + lateral * vec3(0.34, 0.26, 0.16);
     cor *= mix(vec3(0.72, 0.78, 0.87), vec3(1.14, 1.08, 0.98), sul);
     // Escorridos escuros nas juntas e palha dourada nas pontas expostas.
     float goteira = smoothstep(0.36, 0.73, grao.b) * (1.0 - queima);
@@ -276,7 +281,7 @@ varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4
     // A lâmina de sombra debaixo do beiral respeita a oclusão da malha.
     float sobBeiral = smoothstep(0.64, 1.23, vMundo.y - vTinta.a)
       * (1.0 - smoothstep(0.28, 0.84, abs((vec4(normal, 0.0) * viewMatrix).y)));
-    cor *= (1.0 + parede * rebaixo * 0.18) * (1.0 - sobBeiral * (0.27 + 0.31 * rebaixo));
+    cor *= (1.0 + parede * rebaixo * 0.18) * (1.0 - sobBeiral * (0.38 + 0.35 * rebaixo));
   }
   // A luz do céu alcança a copa e a cumeeira antes do pé da parede.
   if (vPlanta <= 2.5) {
@@ -304,7 +309,7 @@ varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4
     // sem elevar os pretos no chão, nas janelas ou na madeira carbonizada.
     if (vPlanta < 0.0 && (cam == 9.0 || cam == 10.0) && vPano < 0.01) {
       float vao = (1.0 - smoothstep(0.045, 0.28, saida.g)) * smoothstep(0.02, 0.26, vMundo.y - vTinta.a);
-      saida += (vec3(0.031, 0.018, 0.010) + cor * vec3(0.62, 0.53, 0.43)) * vao * (1.0 - queima);
+      saida += (vec3(0.020, 0.013, 0.009) + cor * vec3(0.43, 0.39, 0.36)) * vao * (1.0 - queima);
     }
     saida += vec3(1.25, 0.26, 0.03) * brasa;
   `,
