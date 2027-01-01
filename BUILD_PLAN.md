@@ -12410,3 +12410,7 @@ Conservar a referência do operador e a simulação. Reduzir o halo nos apoios s
 ## K-TELA-RV30 · Beirais, combate e cartografia de Piancó
 
 Preservar a referência do operador, o sol ao sul e a simulação. Dar espessura e projeção aos beirais, separar armas e chapéus na linha de contato e melhorar o desenho das estradas e da janela de câmera no minimapa. Manter o sigilo e o acesso aos quatro cantos. Comparar com 4f71667 nas mesmas câmeras, registrar pelo menos seis quadros consecutivos, os doze controles visuais e as verificações em 1366 × 768 e 1920 × 1080. Buscar 27/30 e 8,5 em arte com parecer independente. Separar as notas do aceite do operador. Publicar apenas em 3d/refinamento-visual-pianco.
+
+## K-TELA-RV30-BARRAS · Separar as barras em colisão
+
+Decisão do operador na RV30. Manter todas as barras existentes, reservar primeiro o lugar das unidades selecionadas, reposicionar as que colidem sem perder a associação com o soldado e conservar o valor, a cor e o sigilo. Testar vários feridos na mesma coluna, câmera distante, movimento e enquadramento perto da borda. Repetir a avaliação com capturas novas mantendo a referência artística.
