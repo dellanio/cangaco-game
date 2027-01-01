@@ -12418,3 +12418,7 @@ Decisão do operador na RV30. Manter todas as barras existentes, reservar primei
 ## K-TELA-RV31 · Insígnias, açude e vegetação
 
 Preservar a referência do operador e a simulação. Separar insígnias, armas e barras no combate distante, mantendo todos os indicadores, a prioridade de seleção e o sigilo. Suavizar as projeções escuras sobre a água sem retirar a sombra do solo nem girar o sol. Alternar moitas, claros e alturas sem deslocar recursos nem bloquear caminhos. Comparar com 314e7ea em 1366 × 768 e 1920 × 1080, com sete passos de combate, teste de sobreposição e doze controles visuais. Buscar 27/30 e arte 8,5 com revisão independente e distinguir o aceite humano. Publicar em 3d/refinamento-visual-pianco.
+
+## K-TELA-RV31-SELECAO · Vida somente na seleção
+
+Decisão posterior do operador para a RV31. Substitui a regra de barras sempre visíveis. Sem seleção, nenhum militar exibe vida. Na seleção individual ou múltipla, mostrar uma barra por militar selecionado, mesmo com vida cheia. Remover de imediato ao desmarcar. Apontar, ferir ou mirar por si só não exibe a barra. Conservar o sigilo, as faixas de cor e o reposicionamento de barras que colidem.
