@@ -12402,3 +12402,7 @@ Uma entrega visual integrada, comparada com fef4e3f. Preservar a imagem do opera
 | RV26 | Comparar os perfis, recursos, estabilidade, rede, saves e regressões nas duas suítes. |
 | RV27 | Parecer cego sobre novas imagens. Mínimo 23/30, sem zero, P0 ou P1, com todas as técnicas aplicáveis aprovadas. Buscar 27 e arte 8,5/10. |
 | RV28 | Matriz de requisitos, relatório offline, evidências, pacote testado e conferência da branch. Separar pendências de aceite. |
+
+## K-TELA-RV29 · Luz, caatinga e mesa de Piancó
+
+Conservar a referência do operador e a simulação. Reduzir o halo nos apoios sem apagar vãos, preservar a direção solar e a leitura sob chuva. Diferenciar o porte, os galhos e o agrupamento da caatinga sem deslocar recursos ou caminhos. Aproximar o estoque, o minimapa e a hierarquia do HUD da referência, com alvos acessíveis em 1366 × 768 e 1920 × 1080. Conferir campanha e modo livre. Comparar com f2287e3, testar as regressões e registrar leitura independente de capturas reais, incluindo movimento e os doze controles. Meta de 27/30 e arte 8,5/10. Separar a nota, o parecer e o aceite humano. Publicar exclusivamente na branch 3d/refinamento-visual-pianco.
