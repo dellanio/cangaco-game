@@ -101,3 +101,11 @@ A verificação completa passou. A suíte principal teve 3.662 testes aprovados 
 [Estudo e auditorias](evidencias/RV18/estudo.md). Curvatura nos GLBs de 16 prédios, sombras por geometria, reflexos dos juncos e limites de enquadramento. Referência e simulação preservadas. Nota final de 20/30. Aprovação visual pendente. A revisão independente não encontrou P0 ou P1. Permanecem ajustes de prioridade P2.
 
 Verificação completa aprovada. No mundo original, 3668 testes passaram e 53 foram ignorados. No mundo transladado, 3664 passaram e 61 foram ignorados. O teste manual preservou o zoom de 50 pixels por célula e o ponteiro alcançou os 15 controles nas duas resoluções. O ensaio de navegador usou SwiftShader. A galeria avalia as aberturas das missões.
+
+## RV19 a RV28 · Piancó
+
+[Matriz](matriz-rv28.md) · [Avaliação](evidencias/RV27/07-visual-gate.md) · [Custos](desempenho.md)
+
+Seis malhas refeitas no Blender, variações de roupa e gesto, água e contato dos apoios, visibilidade dos objetivos e do estoque. Dez vitórias e dez derrotas por simulação, com imagens dos estados no cliente. Sem alteração da lógica. 23/30, resultado PASS na rubrica visual. Arte 7,7/10. Aceite do operador em aberto. Das doze técnicas, 7 aprovadas, 0 reprovadas e 5 sem aplicação nesta câmera.
+
+Verificação completa aprovada. Mundo original com 3682 testes aprovados e 53 ignorados. Mundo transladado com 3678 aprovados e 61 ignorados. WebGL 2 no Chromium com SwiftShader. Acesso à fonte externa indisponível no ensaio. Sem medição em GPU física ou teste humano prolongado. As estratégias percorrem a simulação e o navegador carrega os estados registrados. Os desfechos fotografados não comprovam uma partida inteira por gestos.

@@ -66,7 +66,7 @@ export function clipeDe(clipes: Clipes, jeito: string, acao: string): { readonly
 /** Desloca apenas a amostragem da pose. O contador de golpes sempre começa
  * em zero. O segundo contato em um clipe duplo fica a meia volta do primeiro. */
 export function deslocamentoDaGuarda(c: Corpo, clipe: Clipe): number {
-  if (clipe.golpes !== 2 || (c.jeito !== 'lamina' && c.jeito !== 'haste')) return 0;
+  if (clipe.golpes !== 2 || (c.jeito !== 'lamina' && c.jeito !== 'haste' && c.jeito !== 'monta')) return 0;
   return (c.id.charCodeAt(c.id.length - 1) & 1) * 0.5;
 }
 
@@ -156,7 +156,7 @@ export function andar(c: Corpo, g: Gesto, clipes: Clipes, tickHz: number, apanho
     if (g.recarga !== null) {
       // O braço volta em ritmos pessoais. A curva é crescente, com extremos
       // fixos, e o instante do golpe é preservado em clipes de dois golpes.
-      const corpoACorpo = c.jeito === 'lamina' || c.jeito === 'haste';
+      const corpoACorpo = c.jeito === 'lamina' || c.jeito === 'haste' || c.jeito === 'monta';
       const volta = Math.min(1, g.recarga / c.ciclo);
       const apoio = (c.acaso - 0.5) * 1.10 + ((c.vez + 2 * deslocamentoDaGuarda(c, clipe)) % 2 === 0 ? 0.33 : -0.33);
       const desvio = corpoACorpo ? apoio * volta * (1 - volta) : 0;

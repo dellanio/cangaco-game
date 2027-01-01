@@ -194,11 +194,16 @@ def casa_de_armas(m):
     t = casa(m, x0, x1, y0, y1, z0, z1, 'tabua', tom=(1.45, 1.30, 1.12), sul=[(0.30, 0.80, 0.0, 0.90, 'porta-verde'), (1.20, 1.94, 0.34, 0.84, 'vao')])
     for a, b in (((x1, y0), (x1, y1)), ((x0, y1), (x0, y0))): empena(m, a, b, z1, 1.66, 'tabua', tom=t)
     telhado_duas_aguas(m, x0, x1, y0, y1, z1, 1.66, 'palha', beiral=0.13, oitao=0.12, tom=0.78)
-    # Cobertura curta sobre a bancada, aberta à esquerda da porta.
-    telhado_uma_agua(m, -0.56, 0.38, -0.72, y0, 0.86, 1.07, 'palha', beiral=0.05, oitao=0.08, tom=1.18)
-    with m.fase('objeto'):
+    # Alpendre transversal. O triângulo aberto na frente deixa o torno à vista.
+    telhado_duas_aguas(m, -0.56, 0.38, -0.72, 0.20, 1.06, 1.51, 'palha',
+                       beiral=0.052, oitao=0.085, eixo='y', tom=1.08)
+    with m.fase('esqueleto'):
         for x in (-0.54, 0.36):
-            m.vara((x,-0.70,0), (x,-0.70,0.88), 0.035, lados=4)
+            m.vara((x, -0.70, 0), (x, -0.70, 1.08), 0.045, lados=4)
+            m.vara((x, -0.70, 1.05), (-0.09, -0.70, 1.51), 0.038, lados=4)
+        m.vara((-0.60, -0.70, 1.05), (0.42, -0.70, 1.05), 0.04, lados=4)
+        if m.nivel < 2:
+            m.vara((-0.09, -0.70, 1.06), (-0.09, -0.70, 1.50), 0.034, lados=4)
     faixa_do_bando(m, -1.52, -0.94, y0 - 0.012, 1.00, 1.06)
     with m.fase('objeto'):
         # o feixe: hastes em pe, abertas em leque, na armacao quadrada

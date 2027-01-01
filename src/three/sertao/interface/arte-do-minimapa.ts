@@ -36,11 +36,15 @@ export function arteDoMinimapa(): ArteDoMinimapa {
           : fase === 'transicaoSeca' ? '#bc9a4433' : '#72995338';
         pincel.fillRect(e.x0, e.y0, pincel.canvas.width - 2 * e.x0, pincel.canvas.height - 2 * e.y0);
       }
-      pincel.fillStyle = '#f2d59e';
+      // Sobrepor as bordas dos ladrilhos evita frestas no zoom fracionário.
+      // O filtro de descoberta continua sendo desenhado por último.
+      pincel.fillStyle = '#ffdfa2';
+      const trilha = Math.max(1.3, e.pxPorTile + 0.35);
+      const recuo = (trilha - e.pxPorTile) * 0.5;
       for (const chave of Object.keys(s.estradas)) {
         const [gx = 0, gy = 0] = chave.split(',').map(Number);
         const [x, y] = em(gx, gy);
-        pincel.fillRect(x, y, e.pxPorTile, e.pxPorTile);
+        pincel.fillRect(x - recuo, y - recuo, trilha, trilha);
       }
       for (const [cor, sobe, k] of [['#33452c', 0, 1], ['#4c6238', -0.25, 0.68]] as const) {
         pincel.fillStyle = cor;

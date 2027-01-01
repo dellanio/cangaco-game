@@ -1,0 +1,13 @@
+{
+  "starter": "82f2d5235a8a406ff22935407e8fe2daf6633161",
+  "base": "fef4e3ff9981afa873e958e6e02a40166fe883a0",
+  "buildCapturado": {
+    "commit": "25e274b43a235332b337300f2521a24bb71de2a6",
+    "arvoreLimpa": false,
+    "quando": "2027-01-01T14:17:44.893Z"
+  },
+  "referencia": "21c29b8e586dabba6b08d3c93eea0f823dc23c616c6466ee02930c189dd64b9d",
+  "recursos": 352,
+  "versao": "158.0.8127.0",
+  "adapter": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+}

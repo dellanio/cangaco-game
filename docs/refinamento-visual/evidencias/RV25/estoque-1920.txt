@@ -1,0 +1,2 @@
+NORMAL { total: 28, ruins: [] }
+SINTETICO { total: 28, ruins: [] }

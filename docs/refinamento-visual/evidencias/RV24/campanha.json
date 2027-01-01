@@ -1,0 +1,1452 @@
+[
+  {
+    "arquivo": "fases/fase-01-pianco-1366.png",
+    "cam": [
+      22.9375,
+      28.69666370702923,
+      32
+    ],
+    "canvas": [
+      1366,
+      768
+    ],
+    "inclinacao": 52,
+    "perfil": "leve",
+    "tick": 0,
+    "seed": 101001,
+    "mem": {
+      "geometries": 20,
+      "textures": 19
+    },
+    "render": {
+      "frame": 4,
+      "calls": 10,
+      "triangles": 64686,
+      "points": 0,
+      "lines": 0
+    },
+    "heap": 131000000,
+    "sha256": "d3d2d13ab2526027a1bdd118e6029c1b822d55fa25905baa429aff4d4e33dc52"
+  },
+  {
+    "arquivo": "fases/fase-01-pianco-1920.png",
+    "cam": [
+      23.5,
+      27.96120996874853,
+      44
+    ],
+    "canvas": [
+      1920,
+      1080
+    ],
+    "inclinacao": 52,
+    "perfil": "leve",
+    "tick": 0,
+    "seed": 101001,
+    "mem": {
+      "geometries": 20,
+      "textures": 19
+    },
+    "render": {
+      "frame": 4,
+      "calls": 10,
+      "triangles": 84297,
+      "points": 0,
+      "lines": 0
+    },
+    "heap": 86400000,
+    "sha256": "86e694f8a463f4d7f0018b703fd3465f083660314958aede843431d08f9e7e10"
+  },
+  {
+    "arquivo": "fases/fase-01-pianco-meio-1366.png",
+    "cam": [
+      22.9375,
+      28.69666370702923,
+      32
+    ],
+    "canvas": [
+      1366,
+      768
+    ],
+    "inclinacao": 52,
+    "perfil": "leve",
+    "tick": 4200,
+    "seed": 101001,
+    "mem": {
+      "geometries": 20,
+      "textures": 19
+    },
+    "render": {
+      "frame": 6,
+      "calls": 13,
+      "triangles": 88762,
+      "points": 0,
+      "lines": 0
+    },
+    "heap": 131000000,
+    "sha256": "64bb35921f95313073d3a0585d1be75b6458337d8ca73236908da63b3c57cd89"
+  },
+  {
+    "arquivo": "fases/fase-01-pianco-perder-1366.png",
+    "cam": [
+      22.9375,
+      28.69666370702923,
+      32
+    ],
+    "canvas": [
+      1366,
+      768
+    ],
+    "inclinacao": 52,
+    "perfil": "leve",
+    "tick": 21,
+    "seed": 101001,
+    "mem": {
+      "geometries": 20,
+      "textures": 19
+    },
+    "render": {
+      "frame": 8,
+      "calls": 7,
+      "triangles": 59860,
+      "points": 0,
+      "lines": 0
+    },
+    "heap": 131000000,
+    "sha256": "dc69415e1b1f58ebda7f31680654bd175e6f0af998c8837f396e197bfb1eb93b"
+  },
+  {
+    "arquivo": "fases/fase-01-pianco-vencer-1366.png",
+    "cam": [
+      22.9375,
+      28.69666370702923,
+      32
+    ],
+    "canvas": [
+      1366,
+      768
+    ],
+    "inclinacao": 52,
+    "perfil": "leve",
+    "tick": 12262,
+    "seed": 101001,
+    "mem": {
+      "geometries": 20,
+      "textures": 19
+    },
+    "render": {
+      "frame": 10,
+      "calls": 11,
+      "triangles": 84274,
+      "points": 0,
+      "lines": 0
+    },
+    "heap": 131000000,
+    "sha256": "8325248db6ca9dea58b626c883f70daddd4cd67a44c96b09d2f854703ec1c6f4"
+  },
+  {
+    "arquivo": "fases/fase-02-patos-1366.png",
+    "cam": [
+      26.296296296296298,
+      38.19604587499761,
+      27
+    ],
+    "canvas": [
+      1366,
+      768
+    ],
+    "inclinacao": 52,
+    "perfil": "leve",
+    "tick": 0,
+    "seed": 101002,
+    "mem": {
+      "geometries": 21,
+      "textures": 20
+    },
+    "render": {
+      "frame": 4,
+      "calls": 11,
+      "triangles": 52921,
+      "points": 0,
+      "lines": 0
+    },
+    "heap": 139000000,
+    "sha256": "240d306ff8f0cf5b1b18263b2f88ef01dd7dfdf17e5c4bf32b05f6d6ea54cd53"
+  },
+  {
+    "arquivo": "fases/fase-02-patos-1920.png",
+    "cam": [
+      23.5,
+      36.961209968748534,
+      44
+    ],
+    "canvas": [
+      1920,
+      1080
+    ],
+    "inclinacao": 52,
+    "perfil": "leve",
+    "tick": 0,
+    "seed": 101002,
+    "mem": {
+      "geometries": 21,
+      "textures": 20
+    },
+    "render": {
+      "frame": 4,
+      "calls": 11,
+      "triangles": 76066,
+      "points": 0,
+      "lines": 0
+    },
+    "heap": 86400000,
+    "sha256": "68d7846aab6a72996ae312856adc8e30d5bdf3e0c3a659486a57954dfe37828c"
+  },
+  {
+    "arquivo": "fases/fase-02-patos-meio-1366.png",
+    "cam": [
+      26.296296296296298,
+      38.19604587499761,
+      27
+    ],
+    "canvas": [
+      1366,
+      768
+    ],
+    "inclinacao": 52,
+    "perfil": "leve",
+    "tick": 4200,
+    "seed": 101002,
+    "mem": {
+      "geometries": 21,
+      "textures": 20
+    },
+    "render": {
+      "frame": 6,
+      "calls": 15,
+      "triangles": 77427,
+      "points": 0,
+      "lines": 0
+    },
+    "heap": 139000000,
+    "sha256": "363808568cb42ae264dfbd105a273db4cca122f54aa63e689547c4f1e5c27a05"
+  },
+  {
+    "arquivo": "fases/fase-02-patos-perder-1366.png",
+    "cam": [
+      26.296296296296298,
+      38.19604587499761,
+      27
+    ],
+    "canvas": [
+      1366,
+      768
+    ],
+    "inclinacao": 52,
+    "perfil": "leve",
+    "tick": 11118,
+    "seed": 101002,
+    "mem": {
+      "geometries": 21,
+      "textures": 20
+    },
+    "render": {
+      "frame": 8,
+      "calls": 14,
+      "triangles": 52892,
+      "points": 0,
+      "lines": 0
+    },
+    "heap": 139000000,
+    "sha256": "e733ce441617cd0e3eb331fffeac59af4d23a19867f54bc80f11c589455266a8"
+  },
+  {
+    "arquivo": "fases/fase-02-patos-vencer-1366.png",
+    "cam": [
+      26.296296296296298,
+      38.19604587499761,
+      27
+    ],
+    "canvas": [
+      1366,
+      768
+    ],
+    "inclinacao": 52,
+    "perfil": "leve",
+    "tick": 11320,
+    "seed": 101002,
+    "mem": {
+      "geometries": 21,
+      "textures": 20
+    },
+    "render": {
+      "frame": 10,
+      "calls": 13,
+      "triangles": 73943,
+      "points": 0,
+      "lines": 0
+    },
+    "heap": 139000000,
+    "sha256": "e8d38ec8a5786a302972c5ca938d6eba2e118c8ba3362b42e1ace3002a94e433"
+  },
+  {
+    "arquivo": "fases/fase-03-soledade-1366.png",
+    "cam": [
+      32.04545454545455,
+      66.09597027665359,
+      22
+    ],
+    "canvas": [
+      1366,
+      768
+    ],
+    "inclinacao": 52,
+    "perfil": "leve",
+    "tick": 0,
+    "seed": 101003,
+    "mem": {
+      "geometries": 20,
+      "textures": 19
+    },
+    "render": {
+      "frame": 4,
+      "calls": 10,
+      "triangles": 84381,
+      "points": 0,
+      "lines": 0
+    },
+    "heap": 131000000,
+    "sha256": "9aac046d2f1757b5942c95b8eb7545a56e0a1c4a8a8f9c772485f91364ef72c9"
+  },
+  {
+    "arquivo": "fases/fase-03-soledade-1920.png",
+    "cam": [
+      23.325581395348838,
+      65.560728978753,
+      43
+    ],
+    "canvas": [
+      1920,
+      1080
+    ],
+    "inclinacao": 52,
+    "perfil": "leve",
+    "tick": 0,
+    "seed": 101003,
+    "mem": {
+      "geometries": 20,
+      "textures": 19
+    },
+    "render": {
+      "frame": 4,
+      "calls": 10,
+      "triangles": 110438,
+      "points": 0,
+      "lines": 0
+    },
+    "heap": 86400000,
+    "sha256": "5699040053f0a4dca77be2617c080c918f4dfb684ddf3509f18c3da8471258e8"
+  },
+  {
+    "arquivo": "fases/fase-03-soledade-meio-1366.png",
+    "cam": [
+      32.04545454545455,
+      66.09597027665359,
+      22
+    ],
+    "canvas": [
+      1366,
+      768
+    ],
+    "inclinacao": 52,
+    "perfil": "leve",
+    "tick": 4200,
+    "seed": 101003,
+    "mem": {
+      "geometries": 20,
+      "textures": 19
+    },
+    "render": {
+      "frame": 6,
+      "calls": 14,
+      "triangles": 103931,
+      "points": 0,
+      "lines": 0
+    },
+    "heap": 131000000,
+    "sha256": "ad945831d8c188fcf042a7d34ca940283a98807375c07f9d349c33f6cfc5306b"
+  },
+  {
+    "arquivo": "fases/fase-03-soledade-perder-1366.png",
+    "cam": [
+      32.04545454545455,
+      66.09597027665359,
+      22
+    ],
+    "canvas": [
+      1366,
+      768
+    ],
+    "inclinacao": 52,
+    "perfil": "leve",
+    "tick": 11163,
+    "seed": 101003,
+    "mem": {
+      "geometries": 20,
+      "textures": 19
+    },
+    "render": {
+      "frame": 8,
+      "calls": 10,
+      "triangles": 72661,
+      "points": 0,
+      "lines": 0
+    },
+    "heap": 131000000,
+    "sha256": "f41742d15adfd3c83fc912d343fc43f5751735189da9b1319302e4fdf54ec499"
+  },
+  {
+    "arquivo": "fases/fase-03-soledade-vencer-1366.png",
+    "cam": [
+      32.04545454545455,
+      66.09597027665359,
+      22
+    ],
+    "canvas": [
+      1366,
+      768
+    ],
+    "inclinacao": 52,
+    "perfil": "leve",
+    "tick": 11736,
+    "seed": 101003,
+    "mem": {
+      "geometries": 20,
+      "textures": 19
+    },
+    "render": {
+      "frame": 10,
+      "calls": 15,
+      "triangles": 117732,
+      "points": 0,
+      "lines": 0
+    },
+    "heap": 131000000,
+    "sha256": "49a95ac4b7dc3c26e64b59fd4aa48b87e457a19d1a6f1707559ecdee02e29f5d"
+  },
+  {
+    "arquivo": "fases/fase-04-boqueirao-1366.png",
+    "cam": [
+      63.90909090909091,
+      77.07732886213417,
+      22
+    ],
+    "canvas": [
+      1366,
+      768
+    ],
+    "inclinacao": 52,
+    "perfil": "leve",
+    "tick": 0,
+    "seed": 101004,
+    "mem": {
+      "geometries": 21,
+      "textures": 20
+    },
+    "render": {
+      "frame": 4,
+      "calls": 11,
+      "triangles": 104195,
+      "points": 0,
+      "lines": 0
+    },
+    "heap": 91700000,
+    "sha256": "e399253ee92e75593c8c761000a0c4f6d41ef82802e94abfc5a344c3bc813aa9"
+  },
+  {
+    "arquivo": "fases/fase-04-boqueirao-1920.png",
+    "cam": [
+      62.294117647058826,
+      77.93238926373387,
+      34
+    ],
+    "canvas": [
+      1920,
+      1080
+    ],
+    "inclinacao": 52,
+    "perfil": "leve",
+    "tick": 0,
+    "seed": 101004,
+    "mem": {
+      "geometries": 21,
+      "textures": 20
+    },
+    "render": {
+      "frame": 4,
+      "calls": 11,
+      "triangles": 105019,
+      "points": 0,
+      "lines": 0
+    },
+    "heap": 91700000,
+    "sha256": "b2156f42416f7824e2b68e90fb6da6cc651f1a767809665cf23455215a151d9d"
+  },
+  {
+    "arquivo": "fases/fase-04-boqueirao-meio-1366.png",
+    "cam": [
+      63.90909090909091,
+      77.07732886213417,
+      22
+    ],
+    "canvas": [
+      1366,
+      768
+    ],
+    "inclinacao": 52,
+    "perfil": "leve",
+    "tick": 4200,
+    "seed": 101004,
+    "mem": {
+      "geometries": 21,
+      "textures": 20
+    },
+    "render": {
+      "frame": 6,
+      "calls": 14,
+      "triangles": 147801,
+      "points": 0,
+      "lines": 0
+    },
+    "heap": 91700000,
+    "sha256": "c79687b1a57d8f9e4bd41bdbee357bd8b2aba77c0e208a9362e9895a75e81f35"
+  },
+  {
+    "arquivo": "fases/fase-04-boqueirao-perder-1366.png",
+    "cam": [
+      63.90909090909091,
+      77.07732886213417,
+      22
+    ],
+    "canvas": [
+      1366,
+      768
+    ],
+    "inclinacao": 52,
+    "perfil": "leve",
+    "tick": 7167,
+    "seed": 101004,
+    "mem": {
+      "geometries": 21,
+      "textures": 20
+    },
+    "render": {
+      "frame": 8,
+      "calls": 10,
+      "triangles": 109992,
+      "points": 0,
+      "lines": 0
+    },
+    "heap": 91700000,
+    "sha256": "30e37a62a04f12737aa234f5bb3f215ec5a5ec20084776f11282c571a7734afe"
+  },
+  {
+    "arquivo": "fases/fase-04-boqueirao-vencer-1366.png",
+    "cam": [
+      63.90909090909091,
+      77.07732886213417,
+      22
+    ],
+    "canvas": [
+      1366,
+      768
+    ],
+    "inclinacao": 52,
+    "perfil": "leve",
+    "tick": 10773,
+    "seed": 101004,
+    "mem": {
+      "geometries": 21,
+      "textures": 20
+    },
+    "render": {
+      "frame": 10,
+      "calls": 13,
+      "triangles": 152686,
+      "points": 0,
+      "lines": 0
+    },
+    "heap": 91700000,
+    "sha256": "0efafbd20a3dfcba4ea8f9c0f5c421815c07fe69d6c19c17eda101585d9fb6e7"
+  },
+  {
+    "arquivo": "fases/fase-05-campina-grande-1366.png",
+    "cam": [
+      37,
+      68.92241993749707,
+      22
+    ],
+    "canvas": [
+      1366,
+      768
+    ],
+    "inclinacao": 52,
+    "perfil": "leve",
+    "tick": 0,
+    "seed": 101005,
+    "mem": {
+      "geometries": 20,
+      "textures": 19
+    },
+    "render": {
+      "frame": 4,
+      "calls": 11,
+      "triangles": 80749,
+      "points": 0,
+      "lines": 0
+    },
+    "heap": 91700000,
+    "sha256": "0723a8cff1762f0771b19f1c42b518b21256b59fc5c7d965425fbfe6814e7784"
+  },
+  {
+    "arquivo": "fases/fase-05-campina-grande-1920.png",
+    "cam": [
+      37.92307692307692,
+      68.31897071634367,
+      26
+    ],
+    "canvas": [
+      1920,
+      1080
+    ],
+    "inclinacao": 52,
+    "perfil": "leve",
+    "tick": 0,
+    "seed": 101005,
+    "mem": {
+      "geometries": 21,
+      "textures": 20
+    },
+    "render": {
+      "frame": 4,
+      "calls": 12,
+      "triangles": 92263,
+      "points": 0,
+      "lines": 0
+    },
+    "heap": 86400000,
+    "sha256": "f81bf68a2bf83a42273624786d37a7ec683e27175244bb821403aa54d5ec1207"
+  },
+  {
+    "arquivo": "fases/fase-05-campina-grande-meio-1366.png",
+    "cam": [
+      37,
+      68.92241993749707,
+      22
+    ],
+    "canvas": [
+      1366,
+      768
+    ],
+    "inclinacao": 52,
+    "perfil": "leve",
+    "tick": 4200,
+    "seed": 101005,
+    "mem": {
+      "geometries": 20,
+      "textures": 19
+    },
+    "render": {
+      "frame": 6,
+      "calls": 14,
+      "triangles": 92066,
+      "points": 0,
+      "lines": 0
+    },
+    "heap": 91700000,
+    "sha256": "8e4e2689f0c24b57983ce551da1bbd76f6b083ec90d4293be637976bf60cea82"
+  },
+  {
+    "arquivo": "fases/fase-05-campina-grande-perder-1366.png",
+    "cam": [
+      37,
+      68.92241993749707,
+      22
+    ],
+    "canvas": [
+      1366,
+      768
+    ],
+    "inclinacao": 52,
+    "perfil": "leve",
+    "tick": 4256,
+    "seed": 101005,
+    "mem": {
+      "geometries": 20,
+      "textures": 19
+    },
+    "render": {
+      "frame": 8,
+      "calls": 13,
+      "triangles": 84496,
+      "points": 0,
+      "lines": 0
+    },
+    "heap": 91700000,
+    "sha256": "6ce9e7f7a85554eea7030a8c2094e302bd603aa65b63a36eeaf2268209804ef8"
+  },
+  {
+    "arquivo": "fases/fase-05-campina-grande-vencer-1366.png",
+    "cam": [
+      37,
+      68.92241993749707,
+      22
+    ],
+    "canvas": [
+      1366,
+      768
+    ],
+    "inclinacao": 52,
+    "perfil": "leve",
+    "tick": 12000,
+    "seed": 101005,
+    "mem": {
+      "geometries": 20,
+      "textures": 19
+    },
+    "render": {
+      "frame": 10,
+      "calls": 16,
+      "triangles": 96245,
+      "points": 0,
+      "lines": 0
+    },
+    "heap": 91700000,
+    "sha256": "de496733c8af7cd2a34a39b95e34f37f9b0de0812c7beafad4688fa455ed1323"
+  },
+  {
+    "arquivo": "fases/fase-06-areia-1366.png",
+    "cam": [
+      32.04545454545455,
+      79.09597027665359,
+      22
+    ],
+    "canvas": [
+      1366,
+      768
+    ],
+    "inclinacao": 52,
+    "perfil": "leve",
+    "tick": 0,
+    "seed": 101006,
+    "mem": {
+      "geometries": 21,
+      "textures": 20
+    },
+    "render": {
+      "frame": 4,
+      "calls": 11,
+      "triangles": 115103,
+      "points": 0,
+      "lines": 0
+    },
+    "heap": 97400000,
+    "sha256": "e4e98be7095c5f1bd1903256555cdafa9f22eac3895f7a75d303e3870fb45333"
+  },
+  {
+    "arquivo": "fases/fase-06-areia-1920.png",
+    "cam": [
+      29.235294117647058,
+      80.53803643014516,
+      34
+    ],
+    "canvas": [
+      1920,
+      1080
+    ],
+    "inclinacao": 52,
+    "perfil": "leve",
+    "tick": 0,
+    "seed": 101006,
+    "mem": {
+      "geometries": 21,
+      "textures": 20
+    },
+    "render": {
+      "frame": 4,
+      "calls": 11,
+      "triangles": 121663,
+      "points": 0,
+      "lines": 0
+    },
+    "heap": 86400000,
+    "sha256": "7f88d8fd2d17c4e36818583144d1d394257bc0c766ee3511f71ad5e2f51f7b02"
+  },
+  {
+    "arquivo": "fases/fase-06-areia-meio-1366.png",
+    "cam": [
+      32.04545454545455,
+      79.09597027665359,
+      22
+    ],
+    "canvas": [
+      1366,
+      768
+    ],
+    "inclinacao": 52,
+    "perfil": "leve",
+    "tick": 4200,
+    "seed": 101006,
+    "mem": {
+      "geometries": 21,
+      "textures": 20
+    },
+    "render": {
+      "frame": 6,
+      "calls": 15,
+      "triangles": 164474,
+      "points": 0,
+      "lines": 0
+    },
+    "heap": 97400000,
+    "sha256": "ea50f68b543e7b8ee64e99e7164e21cd1f6b71565da07b09b689b07fd1d602f8"
+  },
+  {
+    "arquivo": "fases/fase-06-areia-perder-1366.png",
+    "cam": [
+      32.04545454545455,
+      79.09597027665359,
+      22
+    ],
+    "canvas": [
+      1366,
+      768
+    ],
+    "inclinacao": 52,
+    "perfil": "leve",
+    "tick": 807,
+    "seed": 101006,
+    "mem": {
+      "geometries": 21,
+      "textures": 20
+    },
+    "render": {
+      "frame": 8,
+      "calls": 12,
+      "triangles": 152995,
+      "points": 0,
+      "lines": 0
+    },
+    "heap": 97400000,
+    "sha256": "fa751cc63c88679c0e95d2d496b2259379f9b951eb86716fcb9c3c0c2e68c299"
+  },
+  {
+    "arquivo": "fases/fase-06-areia-vencer-1366.png",
+    "cam": [
+      32.04545454545455,
+      79.09597027665359,
+      22
+    ],
+    "canvas": [
+      1366,
+      768
+    ],
+    "inclinacao": 52,
+    "perfil": "leve",
+    "tick": 12535,
+    "seed": 101006,
+    "mem": {
+      "geometries": 21,
+      "textures": 20
+    },
+    "render": {
+      "frame": 10,
+      "calls": 13,
+      "triangles": 189127,
+      "points": 0,
+      "lines": 0
+    },
+    "heap": 97400000,
+    "sha256": "84f03fc624856992aef616fe4f3bc5557da1516a14375ba056653e963c9931f3"
+  },
+  {
+    "arquivo": "fases/fase-07-itabaiana-1366.png",
+    "cam": [
+      22.34375,
+      60.341372723115924,
+      32
+    ],
+    "canvas": [
+      1366,
+      768
+    ],
+    "inclinacao": 52,
+    "perfil": "leve",
+    "tick": 0,
+    "seed": 101007,
+    "mem": {
+      "geometries": 20,
+      "textures": 19
+    },
+    "render": {
+      "frame": 4,
+      "calls": 7,
+      "triangles": 62394,
+      "points": 0,
+      "lines": 0
+    },
+    "heap": 91700000,
+    "sha256": "5218173d6f813971d550809ba6c4e0699fa7431b8ead417a3d6e63ac29ba6503"
+  },
+  {
+    "arquivo": "fases/fase-07-itabaiana-1920.png",
+    "cam": [
+      22.818181818181817,
+      60.38463470772067,
+      44
+    ],
+    "canvas": [
+      1920,
+      1080
+    ],
+    "inclinacao": 52,
+    "perfil": "leve",
+    "tick": 0,
+    "seed": 101007,
+    "mem": {
+      "geometries": 20,
+      "textures": 19
+    },
+    "render": {
+      "frame": 4,
+      "calls": 7,
+      "triangles": 100870,
+      "points": 0,
+      "lines": 0
+    },
+    "heap": 86400000,
+    "sha256": "50fa710af111495e933361e7915fb539d16b6cef750b9fa876f8c49ebb0fd801"
+  },
+  {
+    "arquivo": "fases/fase-07-itabaiana-meio-1366.png",
+    "cam": [
+      22.34375,
+      60.341372723115924,
+      32
+    ],
+    "canvas": [
+      1366,
+      768
+    ],
+    "inclinacao": 52,
+    "perfil": "leve",
+    "tick": 600,
+    "seed": 101007,
+    "mem": {
+      "geometries": 20,
+      "textures": 19
+    },
+    "render": {
+      "frame": 6,
+      "calls": 7,
+      "triangles": 66778,
+      "points": 0,
+      "lines": 0
+    },
+    "heap": 91700000,
+    "sha256": "5962b713f76e1dcd8b8b51881cdb36c403a98a6c089517d686a0869ab7afcfee"
+  },
+  {
+    "arquivo": "fases/fase-07-itabaiana-perder-1366.png",
+    "cam": [
+      22.34375,
+      60.341372723115924,
+      32
+    ],
+    "canvas": [
+      1366,
+      768
+    ],
+    "inclinacao": 52,
+    "perfil": "leve",
+    "tick": 472,
+    "seed": 101007,
+    "mem": {
+      "geometries": 20,
+      "textures": 19
+    },
+    "render": {
+      "frame": 8,
+      "calls": 7,
+      "triangles": 51680,
+      "points": 0,
+      "lines": 0
+    },
+    "heap": 91700000,
+    "sha256": "0766fe9c24fa54ec7dab825e684db994395f9ae416d71db7b51b106e36af37f3"
+  },
+  {
+    "arquivo": "fases/fase-07-itabaiana-vencer-1366.png",
+    "cam": [
+      22.34375,
+      60.341372723115924,
+      32
+    ],
+    "canvas": [
+      1366,
+      768
+    ],
+    "inclinacao": 52,
+    "perfil": "leve",
+    "tick": 1240,
+    "seed": 101007,
+    "mem": {
+      "geometries": 20,
+      "textures": 19
+    },
+    "render": {
+      "frame": 10,
+      "calls": 9,
+      "triangles": 55380,
+      "points": 0,
+      "lines": 0
+    },
+    "heap": 91700000,
+    "sha256": "95c0db70b38c7d2f801f7a973f5e5ca879a5baeec10983815d6daae7274f2f7f"
+  },
+  {
+    "arquivo": "fases/fase-08-santa-rita-1366.png",
+    "cam": [
+      25.392857142857142,
+      9.967792089026505,
+      28
+    ],
+    "canvas": [
+      1366,
+      768
+    ],
+    "inclinacao": 52,
+    "perfil": "leve",
+    "tick": 0,
+    "seed": 101008,
+    "mem": {
+      "geometries": 20,
+      "textures": 19
+    },
+    "render": {
+      "frame": 4,
+      "calls": 10,
+      "triangles": 64467,
+      "points": 0,
+      "lines": 0
+    },
+    "heap": 109000000,
+    "sha256": "955c560e8bf1b22873fe517cfa023103e596687b09671c7bb4476236ab711fcc"
+  },
+  {
+    "arquivo": "fases/fase-08-santa-rita-1920.png",
+    "cam": [
+      22.818181818181817,
+      11.615867693016867,
+      44
+    ],
+    "canvas": [
+      1920,
+      1080
+    ],
+    "inclinacao": 52,
+    "perfil": "leve",
+    "tick": 0,
+    "seed": 101008,
+    "mem": {
+      "geometries": 20,
+      "textures": 19
+    },
+    "render": {
+      "frame": 4,
+      "calls": 10,
+      "triangles": 94824,
+      "points": 0,
+      "lines": 0
+    },
+    "heap": 148000000,
+    "sha256": "82ae5a865b038ad35eda7957bd9c40e50e0cc3e172e02fbf893a66f5dffa7da4"
+  },
+  {
+    "arquivo": "fases/fase-08-santa-rita-meio-1366.png",
+    "cam": [
+      25.392857142857142,
+      9.967792089026505,
+      28
+    ],
+    "canvas": [
+      1366,
+      768
+    ],
+    "inclinacao": 52,
+    "perfil": "leve",
+    "tick": 4200,
+    "seed": 101008,
+    "mem": {
+      "geometries": 20,
+      "textures": 19
+    },
+    "render": {
+      "frame": 6,
+      "calls": 12,
+      "triangles": 68289,
+      "points": 0,
+      "lines": 0
+    },
+    "heap": 109000000,
+    "sha256": "833155ffc448575bbcc8d2069ea912f241d009199d1947f6511063bb45ca2d86"
+  },
+  {
+    "arquivo": "fases/fase-08-santa-rita-perder-1366.png",
+    "cam": [
+      25.392857142857142,
+      9.967792089026505,
+      28
+    ],
+    "canvas": [
+      1366,
+      768
+    ],
+    "inclinacao": 52,
+    "perfil": "leve",
+    "tick": 12000,
+    "seed": 101008,
+    "mem": {
+      "geometries": 20,
+      "textures": 19
+    },
+    "render": {
+      "frame": 8,
+      "calls": 13,
+      "triangles": 59683,
+      "points": 0,
+      "lines": 0
+    },
+    "heap": 109000000,
+    "sha256": "2cba41d850236dae74b22a52a1b2fbcc4e5b8e633269ed0ca47daa2d15c90f3c"
+  },
+  {
+    "arquivo": "fases/fase-08-santa-rita-vencer-1366.png",
+    "cam": [
+      25.392857142857142,
+      9.967792089026505,
+      28
+    ],
+    "canvas": [
+      1366,
+      768
+    ],
+    "inclinacao": 52,
+    "perfil": "leve",
+    "tick": 9634,
+    "seed": 101008,
+    "mem": {
+      "geometries": 20,
+      "textures": 19
+    },
+    "render": {
+      "frame": 10,
+      "calls": 13,
+      "triangles": 73217,
+      "points": 0,
+      "lines": 0
+    },
+    "heap": 109000000,
+    "sha256": "e649c4bf50eb6dd25d529031872e0018b4c86c2811e493cfb650716d74c8986b"
+  },
+  {
+    "arquivo": "fases/fase-09-joao-pessoa-1366.png",
+    "cam": [
+      27.216216216216218,
+      62.86280884161378,
+      37
+    ],
+    "canvas": [
+      1366,
+      768
+    ],
+    "inclinacao": 52,
+    "perfil": "leve",
+    "tick": 0,
+    "seed": 101009,
+    "mem": {
+      "geometries": 20,
+      "textures": 19
+    },
+    "render": {
+      "frame": 4,
+      "calls": 7,
+      "triangles": 158408,
+      "points": 0,
+      "lines": 0
+    },
+    "heap": 91700000,
+    "sha256": "3c0b28a068f9a442f4ada81ab88e4597bf06b96e1da9c16aeecd799419f151f9"
+  },
+  {
+    "arquivo": "fases/fase-09-joao-pessoa-1920.png",
+    "cam": [
+      27.5,
+      62.88463470772067,
+      44
+    ],
+    "canvas": [
+      1920,
+      1080
+    ],
+    "inclinacao": 52,
+    "perfil": "leve",
+    "tick": 0,
+    "seed": 101009,
+    "mem": {
+      "geometries": 20,
+      "textures": 19
+    },
+    "render": {
+      "frame": 4,
+      "calls": 7,
+      "triangles": 159122,
+      "points": 0,
+      "lines": 0
+    },
+    "heap": 91700000,
+    "sha256": "5bd60dda6c82104ff0b4da80877f5dafd4b87ce88c2195e05ef15ab6d5cb9a65"
+  },
+  {
+    "arquivo": "fases/fase-09-joao-pessoa-meio-1366.png",
+    "cam": [
+      27.216216216216218,
+      62.86280884161378,
+      37
+    ],
+    "canvas": [
+      1366,
+      768
+    ],
+    "inclinacao": 52,
+    "perfil": "leve",
+    "tick": 4200,
+    "seed": 101009,
+    "mem": {
+      "geometries": 20,
+      "textures": 19
+    },
+    "render": {
+      "frame": 6,
+      "calls": 7,
+      "triangles": 82544,
+      "points": 0,
+      "lines": 0
+    },
+    "heap": 91700000,
+    "sha256": "429dfb364e1971c7224a1abf46d01bf6ee783e4daaeab2d4d960d02bb3f8f80f"
+  },
+  {
+    "arquivo": "fases/fase-09-joao-pessoa-perder-1366.png",
+    "cam": [
+      27.216216216216218,
+      62.86280884161378,
+      37
+    ],
+    "canvas": [
+      1366,
+      768
+    ],
+    "inclinacao": 52,
+    "perfil": "leve",
+    "tick": 1202,
+    "seed": 101009,
+    "mem": {
+      "geometries": 20,
+      "textures": 19
+    },
+    "render": {
+      "frame": 8,
+      "calls": 9,
+      "triangles": 98532,
+      "points": 0,
+      "lines": 0
+    },
+    "heap": 91700000,
+    "sha256": "dd900b8d5f87225a26244029fea7ca9962ed784276a46e9d7af0bba059aeb825"
+  },
+  {
+    "arquivo": "fases/fase-09-joao-pessoa-vencer-1366.png",
+    "cam": [
+      27.216216216216218,
+      62.86280884161378,
+      37
+    ],
+    "canvas": [
+      1366,
+      768
+    ],
+    "inclinacao": 52,
+    "perfil": "leve",
+    "tick": 4505,
+    "seed": 101009,
+    "mem": {
+      "geometries": 20,
+      "textures": 19
+    },
+    "render": {
+      "frame": 10,
+      "calls": 8,
+      "triangles": 82732,
+      "points": 0,
+      "lines": 0
+    },
+    "heap": 91700000,
+    "sha256": "03fce7868a5a89fa5bd955ab940d4ccba774ff4b0d1da40c43b06d959339ac6d"
+  },
+  {
+    "arquivo": "fases/fase-10-cabedelo-1366.png",
+    "cam": [
+      16.522727272727273,
+      81.38463470772068,
+      44
+    ],
+    "canvas": [
+      1366,
+      768
+    ],
+    "inclinacao": 52,
+    "perfil": "leve",
+    "tick": 0,
+    "seed": 101010,
+    "mem": {
+      "geometries": 21,
+      "textures": 20
+    },
+    "render": {
+      "frame": 4,
+      "calls": 8,
+      "triangles": 112332,
+      "points": 0,
+      "lines": 0
+    },
+    "heap": 91700000,
+    "sha256": "6bbd62577293e5257a67d628f2c01f78c8feee0ebc9443a3ebe8be078115a577"
+  },
+  {
+    "arquivo": "fases/fase-10-cabedelo-1920.png",
+    "cam": [
+      22.818181818181817,
+      81.38463470772068,
+      44
+    ],
+    "canvas": [
+      1920,
+      1080
+    ],
+    "inclinacao": 52,
+    "perfil": "leve",
+    "tick": 0,
+    "seed": 101010,
+    "mem": {
+      "geometries": 21,
+      "textures": 20
+    },
+    "render": {
+      "frame": 4,
+      "calls": 8,
+      "triangles": 126668,
+      "points": 0,
+      "lines": 0
+    },
+    "heap": 91700000,
+    "sha256": "3b75f67379d0ab01ada62555b0b1595b022e020a75399b89d02124b995b1d73a"
+  },
+  {
+    "arquivo": "fases/fase-10-cabedelo-meio-1366.png",
+    "cam": [
+      16.522727272727273,
+      81.38463470772068,
+      44
+    ],
+    "canvas": [
+      1366,
+      768
+    ],
+    "inclinacao": 52,
+    "perfil": "leve",
+    "tick": 1800,
+    "seed": 101010,
+    "mem": {
+      "geometries": 21,
+      "textures": 20
+    },
+    "render": {
+      "frame": 6,
+      "calls": 8,
+      "triangles": 56656,
+      "points": 0,
+      "lines": 0
+    },
+    "heap": 91700000,
+    "sha256": "24a77a3b07a6ef4357fbaad919261267532f2d7c721e5cfb263ebcee55d41b7f"
+  },
+  {
+    "arquivo": "fases/fase-10-cabedelo-perder-1366.png",
+    "cam": [
+      16.522727272727273,
+      81.38463470772068,
+      44
+    ],
+    "canvas": [
+      1366,
+      768
+    ],
+    "inclinacao": 52,
+    "perfil": "leve",
+    "tick": 5442,
+    "seed": 101010,
+    "mem": {
+      "geometries": 21,
+      "textures": 20
+    },
+    "render": {
+      "frame": 8,
+      "calls": 7,
+      "triangles": 58804,
+      "points": 0,
+      "lines": 0
+    },
+    "heap": 91700000,
+    "sha256": "23e0d61c2d1f0a988435e16c26f48ca49c04b8b4b0a10c6a371e7d25cfb86e5d"
+  },
+  {
+    "arquivo": "fases/fase-10-cabedelo-vencer-1366.png",
+    "cam": [
+      16.522727272727273,
+      81.38463470772068,
+      44
+    ],
+    "canvas": [
+      1366,
+      768
+    ],
+    "inclinacao": 52,
+    "perfil": "leve",
+    "tick": 3040,
+    "seed": 101010,
+    "mem": {
+      "geometries": 21,
+      "textures": 20
+    },
+    "render": {
+      "frame": 10,
+      "calls": 7,
+      "triangles": 59646,
+      "points": 0,
+      "lines": 0
+    },
+    "heap": 91700000,
+    "sha256": "033427ac50159f564f20a8cc4d08d1ddc603d706fbfc2e346c445f26a77be181"
+  }
+]

@@ -3,7 +3,7 @@ import math
 
 from mathutils import Matrix, Vector
 
-from casa import (ESCURO, alicerce, andaime, bandeira, barril, caixote, cerca, empena, entulho, esqueleto, faixa_do_bando, fumaca, liso, parede,
+from casa import (ESCURO, alicerce, andaime, bandeira, barril, caixote, cerca, empena, entulho, esqueleto, faixa_do_bando, fumaca, liso, palha_quatro_aguas, parede,
                   pote, saco, telhado_duas_aguas, telhado_quatro_aguas, telhado_uma_agua, toras)
 from malha import linear
 from oficio import bloco, corda, degraus, lados, mesa, penedo, tacho, toldo
@@ -525,7 +525,7 @@ def cocheira(m):
         # o fundo escuro de cada baia e a palha no chao
         m.quadro((x0, y1 - 0.05, 0.06), (x1, y1 - 0.05, 0.06), (x1, y1 - 0.05, z1), (x0, y1 - 0.05, z1), 'liso', tom=tuple(q * 0.8 for q in ESCURO))
         m.quadro((x0, y0, 0.055), (x1, y0, 0.055), (x1, y1, 0.055), (x0, y1, 0.055), 'palha', tom=(0.85,) * 3)
-    telhado_duas_aguas(m, x0, x1, y0 + 0.02, y1, z1 + 0.02, 1.66, 'palha', beiral=0.12, oitao=0.12, meio=0.58, tom=0.80)
+    palha_quatro_aguas(m, x0, x1, y0, y1, z1 + 0.03, 1.74, 0.12, 0.79)
     with m.fase('objeto'):
         # meia porta de tabua em cada baia, menos a que esta aberta
         for i, (a, b) in enumerate(zip(baias, baias[1:])):

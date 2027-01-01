@@ -356,3 +356,7 @@ Base 77ef4e86. Em todas as fases o mesmo catálogo fornece malhas e texturas par
 |ui/tab-estatisticas-premium|7799|5ffdcf1e0ee002c5b83a2656d63d6bf12d20af77f67e7e6a33fc531dbe6fcc03|
 |ui/tab-idle|9581|4824c25c25a4d945cfb368112ca3c4e13e40bbdcae9592def59293adcf1f9bf2|
 |ui/tab-opcoes-premium|8150|74c894de5a0f75ee4764cdc0835b2a0680067f3d9560fe240792a4a945673d43|
+
+## RV19 a RV28 · Piancó
+
+352 entradas no manifesto. Foram regeneradas as malhas farm, quarry, stables, weapons_workshop, wineyard e woodcutters em Blender 4.3.2. Preservados IDs, lotes, pontos de ligação e os ícones da mesa. [Registro](evidencias/RV19/edificios.json).

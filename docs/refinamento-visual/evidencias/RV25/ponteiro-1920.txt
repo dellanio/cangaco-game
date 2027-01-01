@@ -1,0 +1,36 @@
+ready
+{
+  antes: {
+    x: 31.5,
+    z: 31.5,
+    pxPorCelula: 50,
+    inclinacao: 52,
+    largura: 1920,
+    altura: 1080
+  },
+  depois: {
+    x: 31.5,
+    z: 31.5,
+    pxPorCelula: 50,
+    inclinacao: 52,
+    largura: 1920,
+    altura: 1080
+  },
+  itens: [
+    [ 'Vila', true ],
+    [ 'De Comer', true ],
+    [ 'Mato e Pedra', true ],
+    [ 'Guerra', true ],
+    [ 'Rua', true ],
+    [ 'Desfazer', true ],
+    [ 'Milho', true ],
+    [ 'Cana', true ],
+    [ 'Apagar roça', true ],
+    [ 'Armazém65', true ],
+    [ 'Casa do Coronel65', true ],
+    [ 'Bodega65', true ],
+    [ 'Feira65', true ],
+    [ 'Igreja55', true ],
+    [ 'Açude46', true ]
+  ]
+}

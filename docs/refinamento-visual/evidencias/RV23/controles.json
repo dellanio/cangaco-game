@@ -1,0 +1,408 @@
+[
+  {
+    "arquivo": "acesToneMapping_after-1920.png",
+    "cam": [
+      30.5,
+      31.96102147280311,
+      39
+    ],
+    "canvas": [
+      1920,
+      1080
+    ],
+    "inclinacao": 42,
+    "perfil": "alto",
+    "tick": 29010,
+    "seed": 20260920,
+    "mem": {
+      "geometries": 21,
+      "textures": 20
+    },
+    "render": {
+      "frame": 21,
+      "calls": 16,
+      "triangles": 198253,
+      "points": 0,
+      "lines": 0
+    },
+    "heap": 91700000,
+    "sha256": "e910802d165e1327f672d20cd95ccd632ca3ee35df8f20bd743356d42c05c134"
+  },
+  {
+    "arquivo": "acesToneMapping_before-1920.png",
+    "cam": [
+      30.5,
+      31.96102147280311,
+      39
+    ],
+    "canvas": [
+      1920,
+      1080
+    ],
+    "inclinacao": 42,
+    "perfil": "alto",
+    "tick": 29010,
+    "seed": 20260920,
+    "mem": {
+      "geometries": 21,
+      "textures": 20
+    },
+    "render": {
+      "frame": 20,
+      "calls": 16,
+      "triangles": 198253,
+      "points": 0,
+      "lines": 0
+    },
+    "heap": 91700000,
+    "sha256": "02b336015c62bd12c407bb7184fc76e502203336ea8168b0fad7d2b90f3af88a"
+  },
+  {
+    "arquivo": "ambientOcclusion_after-1920.png",
+    "cam": [
+      30.5,
+      31.96102147280311,
+      39
+    ],
+    "canvas": [
+      1920,
+      1080
+    ],
+    "inclinacao": 42,
+    "perfil": "alto",
+    "tick": 29010,
+    "seed": 20260920,
+    "mem": {
+      "geometries": 21,
+      "textures": 20
+    },
+    "render": {
+      "frame": 15,
+      "calls": 16,
+      "triangles": 198253,
+      "points": 0,
+      "lines": 0
+    },
+    "heap": 91700000,
+    "sha256": "e910802d165e1327f672d20cd95ccd632ca3ee35df8f20bd743356d42c05c134"
+  },
+  {
+    "arquivo": "ambientOcclusion_before-1920.png",
+    "cam": [
+      30.5,
+      31.96102147280311,
+      39
+    ],
+    "canvas": [
+      1920,
+      1080
+    ],
+    "inclinacao": 42,
+    "perfil": "alto",
+    "tick": 29010,
+    "seed": 20260920,
+    "mem": {
+      "geometries": 21,
+      "textures": 20
+    },
+    "render": {
+      "frame": 14,
+      "calls": 16,
+      "triangles": 198253,
+      "points": 0,
+      "lines": 0
+    },
+    "heap": 91700000,
+    "sha256": "555c403650d768d97a2e01a76808eaa0bb589bd94c9ae733c34c7afb70a7eea4"
+  },
+  {
+    "arquivo": "fresnelRim_after-1920.png",
+    "cam": [
+      30.5,
+      31.96102147280311,
+      39
+    ],
+    "canvas": [
+      1920,
+      1080
+    ],
+    "inclinacao": 42,
+    "perfil": "alto",
+    "tick": 29010,
+    "seed": 20260920,
+    "mem": {
+      "geometries": 21,
+      "textures": 20
+    },
+    "render": {
+      "frame": 19,
+      "calls": 16,
+      "triangles": 198253,
+      "points": 0,
+      "lines": 0
+    },
+    "heap": 91700000,
+    "sha256": "e910802d165e1327f672d20cd95ccd632ca3ee35df8f20bd743356d42c05c134"
+  },
+  {
+    "arquivo": "fresnelRim_before-1920.png",
+    "cam": [
+      30.5,
+      31.96102147280311,
+      39
+    ],
+    "canvas": [
+      1920,
+      1080
+    ],
+    "inclinacao": 42,
+    "perfil": "alto",
+    "tick": 29010,
+    "seed": 20260920,
+    "mem": {
+      "geometries": 21,
+      "textures": 20
+    },
+    "render": {
+      "frame": 18,
+      "calls": 16,
+      "triangles": 198253,
+      "points": 0,
+      "lines": 0
+    },
+    "heap": 91700000,
+    "sha256": "0f7887cb553666a894b89fcf70a8e48a060acde9e6a407566700b92e62d81794"
+  },
+  {
+    "arquivo": "normalMapping_after-1920.png",
+    "cam": [
+      30.5,
+      31.96102147280311,
+      39
+    ],
+    "canvas": [
+      1920,
+      1080
+    ],
+    "inclinacao": 42,
+    "perfil": "alto",
+    "tick": 29010,
+    "seed": 20260920,
+    "mem": {
+      "geometries": 21,
+      "textures": 20
+    },
+    "render": {
+      "frame": 11,
+      "calls": 16,
+      "triangles": 198253,
+      "points": 0,
+      "lines": 0
+    },
+    "heap": 91700000,
+    "sha256": "e910802d165e1327f672d20cd95ccd632ca3ee35df8f20bd743356d42c05c134"
+  },
+  {
+    "arquivo": "normalMapping_before-1920.png",
+    "cam": [
+      30.5,
+      31.96102147280311,
+      39
+    ],
+    "canvas": [
+      1920,
+      1080
+    ],
+    "inclinacao": 42,
+    "perfil": "alto",
+    "tick": 29010,
+    "seed": 20260920,
+    "mem": {
+      "geometries": 21,
+      "textures": 20
+    },
+    "render": {
+      "frame": 10,
+      "calls": 16,
+      "triangles": 198253,
+      "points": 0,
+      "lines": 0
+    },
+    "heap": 91700000,
+    "sha256": "033fc0afa12e7e44f93e0c382742945bb71407e8aa2767fbb11cdfe28582ec79"
+  },
+  {
+    "arquivo": "proceduralNoise_after-1920.png",
+    "cam": [
+      30.5,
+      31.96102147280311,
+      39
+    ],
+    "canvas": [
+      1920,
+      1080
+    ],
+    "inclinacao": 42,
+    "perfil": "alto",
+    "tick": 29010,
+    "seed": 20260920,
+    "mem": {
+      "geometries": 21,
+      "textures": 20
+    },
+    "render": {
+      "frame": 9,
+      "calls": 16,
+      "triangles": 198253,
+      "points": 0,
+      "lines": 0
+    },
+    "heap": 91700000,
+    "sha256": "e910802d165e1327f672d20cd95ccd632ca3ee35df8f20bd743356d42c05c134"
+  },
+  {
+    "arquivo": "proceduralNoise_before-1920.png",
+    "cam": [
+      30.5,
+      31.96102147280311,
+      39
+    ],
+    "canvas": [
+      1920,
+      1080
+    ],
+    "inclinacao": 42,
+    "perfil": "alto",
+    "tick": 29010,
+    "seed": 20260920,
+    "mem": {
+      "geometries": 21,
+      "textures": 20
+    },
+    "render": {
+      "frame": 8,
+      "calls": 16,
+      "triangles": 198253,
+      "points": 0,
+      "lines": 0
+    },
+    "heap": 91700000,
+    "sha256": "3b99b0a4b11ded160580e4516be29868ea9832b149102a988e7de527ac31026d"
+  },
+  {
+    "arquivo": "roughnessMap_after-1920.png",
+    "cam": [
+      30.5,
+      31.96102147280311,
+      39
+    ],
+    "canvas": [
+      1920,
+      1080
+    ],
+    "inclinacao": 42,
+    "perfil": "alto",
+    "tick": 29010,
+    "seed": 20260920,
+    "mem": {
+      "geometries": 21,
+      "textures": 20
+    },
+    "render": {
+      "frame": 13,
+      "calls": 16,
+      "triangles": 198253,
+      "points": 0,
+      "lines": 0
+    },
+    "heap": 91700000,
+    "sha256": "e910802d165e1327f672d20cd95ccd632ca3ee35df8f20bd743356d42c05c134"
+  },
+  {
+    "arquivo": "roughnessMap_before-1920.png",
+    "cam": [
+      30.5,
+      31.96102147280311,
+      39
+    ],
+    "canvas": [
+      1920,
+      1080
+    ],
+    "inclinacao": 42,
+    "perfil": "alto",
+    "tick": 29010,
+    "seed": 20260920,
+    "mem": {
+      "geometries": 21,
+      "textures": 20
+    },
+    "render": {
+      "frame": 12,
+      "calls": 16,
+      "triangles": 198253,
+      "points": 0,
+      "lines": 0
+    },
+    "heap": 91700000,
+    "sha256": "3bf3ece51f0eac4eed143b470982aee6ed0272b3f0da1f181229f3eb6649a2eb"
+  },
+  {
+    "arquivo": "softShadows_after-1920.png",
+    "cam": [
+      30.5,
+      31.96102147280311,
+      39
+    ],
+    "canvas": [
+      1920,
+      1080
+    ],
+    "inclinacao": 42,
+    "perfil": "alto",
+    "tick": 29010,
+    "seed": 20260920,
+    "mem": {
+      "geometries": 21,
+      "textures": 20
+    },
+    "render": {
+      "frame": 17,
+      "calls": 16,
+      "triangles": 198253,
+      "points": 0,
+      "lines": 0
+    },
+    "heap": 91700000,
+    "sha256": "e910802d165e1327f672d20cd95ccd632ca3ee35df8f20bd743356d42c05c134"
+  },
+  {
+    "arquivo": "softShadows_before-1920.png",
+    "cam": [
+      30.5,
+      31.96102147280311,
+      39
+    ],
+    "canvas": [
+      1920,
+      1080
+    ],
+    "inclinacao": 42,
+    "perfil": "alto",
+    "tick": 29010,
+    "seed": 20260920,
+    "mem": {
+      "geometries": 21,
+      "textures": 20
+    },
+    "render": {
+      "frame": 16,
+      "calls": 16,
+      "triangles": 198253,
+      "points": 0,
+      "lines": 0
+    },
+    "heap": 91700000,
+    "sha256": "4fdedd046917754ad780170024a8cbb5d4e7afd97b5f683a4cf4450a575da492"
+  }
+]

@@ -73,6 +73,13 @@
 #gibao #objetivos-da-fase .andamento { display: block; margin-top: 3px; font: 400 15px/1.2 var(--fonte-corpo); color: var(--tinta-fraca); } #gibao #objetivos-da-fase .sinal { font-size: 0 !important; }
 #gibao #objetivos-da-fase .lugares { margin-top: 10px; gap: 6px; }
 #gibao #objetivos-da-fase .lugares button { min-height: 32px; padding: 6px 13px; font: 700 14px/1 var(--fonte-corpo); border-image: var(--escuro-de-botao); border-image-width: 11px 12px; color: var(--creme); background: none; }
+/* Em Santa Rita os cinco destinos formavam uma coluna sobre a vila. */
+#gibao #objetivos-da-fase .lugares:has(button:nth-child(4)) {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px;
+}
+#gibao #objetivos-da-fase .lugares:has(button:nth-child(4)) button {
+  white-space: normal; overflow-wrap: anywhere; padding: 5px 8px;
+}
 #gibao #objetivos-da-fase .prazo { font: 700 15px/1.3 var(--fonte-corpo); border: 0; }
 #gibao #objetivos-da-fase .prazo.aperta { background: #8e2a1c; color: #fff0dc; }
 
@@ -99,12 +106,17 @@
 
 /* o minimapa no aro, a estacao no medalhao e o tempo em cima */
 #gibao #minimapa { left: 16px; bottom: 16px; width: 300px; height: 300px; padding: 33px; display: block; background: none; border: 0; isolation: isolate; }
-#gibao #minimapa::before { content: ''; position: absolute; inset: 0; z-index: 1; background: url('/sertao-novo/gibao/aro.webp') center / 100% 100% no-repeat; pointer-events: none; transition: opacity 0.15s; }
-#gibao #minimapa::after { content: ''; position: absolute; inset: 8px; z-index: -1; background: #1d110a; border: 0 solid; border-radius: 10px; }
+/* A rosa ocupa a aba de couro acima do mapa, fora do canvas jogável. */
+#gibao #minimapa::before {
+  content: '◆  N  ◆'; position: absolute; inset: 0 0 auto; height: 11%;
+  color: #f1ce8a; text-shadow: 0 1px 2px #160903; letter-spacing: .14em;
+  font: 700 14px/1 var(--fonte-display); display: grid; place-items: center; pointer-events: none;
+}
+#gibao #minimapa::after {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  border: 0 solid; border-image: var(--couro); filter: drop-shadow(0 3px 3px #30170766);
+}
 #gibao #minimapa canvas.mapa { image-rendering: auto; width: 234px; height: 234px; border: 0; background: #0f0905; cursor: inherit; }
-/* com o mouse em cima, a moldura redonda sai da frente dos quatro cantos do mapa */
-#gibao #minimapa:hover::before { opacity: 0; }
-#gibao #minimapa:hover::after { border: 0 solid; border-image: var(--couro); }
 #gibao #minimapa .rosa { display: none; }
 #gibao .aviso-tempo { display: none !important; } /* os botoes do tempo ja dizem */
 #gibao #minimapa .contador-de-paz { left: 50%; bottom: 20px; transform: translateX(round(-50%, 1px)); z-index: 2; padding: 5px 14px; border: 0 solid; border-image: var(--folha); border-image-width: 9px 13px; background: none; font: 700 14px/1.2 var(--fonte-corpo); }
@@ -218,20 +230,24 @@
   box-shadow: inset 0 1px #fff0cf, inset 0 -2px #b99a69, 0 1px 2px #1e0d08;
 }
 #gibao #painel-predio .grade-de-aceite .quantidade {
-  font-variant-numeric: tabular-nums; font-weight: 700; color: #642c0e;
+  flex: 0 0 auto; max-width: 100%; overflow-wrap: anywhere; text-align: right; margin-left: auto;
+  font-variant-numeric: tabular-nums; font-weight: 700; color: #522308;
   padding-left: 4px; border-left: 1px solid #8b5a2d66;
 }
 #gibao #painel-predio .grade-de-aceite button.aceite[data-quantidade="0"] {
   background: #402517; color: #e4cda4; border-color: #2c170d; font-weight: 400;
   box-shadow: inset 0 1px 3px #251108, 0 1px #a477454d;
 }
-#gibao #painel-predio .grade-de-aceite [data-quantidade="0"] .quantidade { color: #cfb48b; font-weight: 400; padding-left: 0; border-left: 0; }
+#gibao #painel-predio .grade-de-aceite [data-quantidade="0"] .quantidade { color: #ffe3b2; font-weight: 700; }
 #gibao #painel-predio .grade-de-aceite [data-quantidade="0"] .icone-da-mercadoria {
   filter: brightness(0) invert(83%) sepia(28%) saturate(550%); opacity: 0.8;
 }
 #gibao #painel-predio .grade-de-aceite button.aceite.bloqueada {
   opacity: 1; text-decoration: none; border-color: #c9744c; box-shadow: inset 3px 0 #b45830;
 }
+/* Para quantidades longas, o número desce inteiro antes de quebrar o nome. */
+#gibao #painel-predio .grade-de-aceite button.aceite.com-icone { flex-wrap: wrap; row-gap: 1px; }
+#gibao #painel-predio .grade-de-aceite button.aceite.com-icone .nome { flex: 1 0 70px; overflow-wrap: anywhere; }
 #gibao #painel-predio .grade-de-aceite .bloqueada .nome { text-decoration: line-through 2px; }
 #gibao #painel-predio .grade-de-aceite button.aceite:hover { border-color: #ffce83; }
 /* no armazem a grade ja diz quanto ha de cada mercadoria: as gavetas repetiriam os mesmos numeros */
@@ -571,9 +587,7 @@
   content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 7px;
   background: var(--estacao); transform: rotate(45deg); box-shadow: 1px 1px 2px #170903;
 }
-#gibao #minimapa {
-  background: url('/sertao-novo/gibao/cantoneira.webp') top right / 16% auto no-repeat;
-}
+
 #gibao #relogio-do-sol .mostrador { pointer-events: none; }
 @media (max-width: 1500px), (max-height: 860px) {
   #gibao #relogio-do-sol .legenda { bottom: 290px; left: 16px; }
@@ -648,7 +662,7 @@
 }
 
 /* A moldura de couro fica atrás do mapa. Todos os quatro cantos são jogáveis. */
-#gibao #minimapa canvas.mapa { position: relative; z-index: 2; outline: 2px solid #b58951; box-shadow: 0 0 0 5px #321e12; }
+#gibao #minimapa canvas.mapa { position: relative; z-index: 2; outline: 1px solid #d8a961; box-shadow: 0 0 0 4px #291709, 0 0 0 5px #a67339; }
 #gibao #minimapa .contador-de-paz { z-index: 3; }
 #gibao #alertas .alerta[data-causa="sem-estrada"] { height: 56px; }
 #gibao #alertas .alerta[data-causa="sem-estrada"]::before { top: 14px; }
@@ -665,7 +679,7 @@
 #gibao:is([data-em-batalha][data-mesa-recolhida], [data-corpo="grade"]:not([data-mesa-recolhida])):not(:has(#objetivos-da-fase:not([hidden]))) #barra-rapida .item { padding: 0 3px; grid-template-columns: 30px auto; column-gap: 4px; }
 #gibao:is([data-em-batalha][data-mesa-recolhida], [data-corpo="grade"]:not([data-mesa-recolhida])):not(:has(#objetivos-da-fase:not([hidden]))) #barra-rapida img { width: 30px; height: 30px; }
 #gibao:is([data-em-batalha][data-mesa-recolhida], [data-corpo="grade"]:not([data-mesa-recolhida])):not(:has(#objetivos-da-fase:not([hidden]))) #barra-rapida .valor { font-size: 17px; }
-#gibao:is([data-em-batalha][data-mesa-recolhida], [data-corpo="grade"]:not([data-mesa-recolhida])):not(:has(#objetivos-da-fase:not([hidden]))) #barra-rapida .item::after { font-size: 12px; }
+#gibao:is([data-em-batalha][data-mesa-recolhida], [data-corpo="grade"]:not([data-mesa-recolhida])):not(:has(#objetivos-da-fase:not([hidden]))) #barra-rapida .item::after { font-size: 14px; }
 #gibao #ajuda h2::after { content: "Role para ler ↓"; float: right; font: 700 14px/2 var(--fonte-corpo); color: #674225; }
 
 /* A mesa larga preserva o tamanho dos nomes e distribui as ferramentas de

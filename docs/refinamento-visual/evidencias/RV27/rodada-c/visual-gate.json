@@ -1,0 +1,150 @@
+{
+  "reference": "referencia.jpg",
+  "author": "Equipe Piancó",
+  "reviewer": "critica_c",
+  "views": [
+    "vila-1920.png",
+    "grande-1920.png",
+    "longe-1920.png",
+    "detalhe-1920.png",
+    "choque-1920.png"
+  ],
+  "motion": [
+    "passo0-1920.png",
+    "passo1-1920.png",
+    "passo2-1920.png",
+    "passo3-1920.png",
+    "passo4-1920.png",
+    "passo5-1920.png"
+  ],
+  "scores": {
+    "composition": {
+      "score": 3,
+      "capture": "vila-1920.png",
+      "evidence": "O açude por trás do miolo de barro e palha, a cruz de ruas e o catálogo na base sustentam a mesma hierarquia da referência, com o povoado mais compacto e os recursos no alto à esquerda."
+    },
+    "silhouette": {
+      "score": 2,
+      "capture": "detalhe-1920.png",
+      "evidence": "O forno arredondado à direita e o armazém de duas empenas no centro são inequívocos, mas as duas pequenas oficinas à esquerda do armazém têm contornos quase idênticos e as bandeiras perdem a haste no barro."
+    },
+    "materials": {
+      "score": 2,
+      "capture": "detalhe-1920.png",
+      "evidence": "Vê-se a fibra da palha à direita, a junta da pedra e a curvatura das telhas centrais, mas a cumeeira e as bordas das tábuas mantêm acabamento mais regular que o da referência."
+    },
+    "lighting": {
+      "score": 2,
+      "capture": "vila-1920.png",
+      "evidence": "Há contato sob os pés e os beirais e luz dentro do pátio superior direito, mas a sombra dos edifícios fica atrás deles e quase desaparece, enquanto na referência se estende pela rua à direita."
+    },
+    "people": {
+      "score": 2,
+      "capture": "choque-1920.png",
+      "evidence": "Cavaleiros e pedestres se voltam para o adversário em poses distintas, mas as fileiras azuis no centro repetem chapéu e largura de ombros com mais regularidade que os passantes da referência."
+    },
+    "ground": {
+      "score": 2,
+      "capture": "vila-1920.png",
+      "evidence": "O grão da estrada, os sulcos no terço inferior e o barro escuro junto à água distinguem usos e umidade, embora a rua termine em cortes mais retos e claros à direita do forno."
+    },
+    "depth": {
+      "score": 2,
+      "capture": "grande-1920.png",
+      "evidence": "As casas junto ao açude superior perdem contraste e a frente de batalha se destaca, mas as bordas escuras dos barrancos à direita parecem linhas sobre o campo e têm menos volume que o relevo da referência."
+    },
+    "colour": {
+      "score": 2,
+      "capture": "vila-1920.png",
+      "evidence": "A palha dourada e a telha ferrugem cercam o azul esverdeado do açude como na referência, mas há mais amarelo na terra e menos separação entre o lado iluminado e a sombra."
+    },
+    "motion": {
+      "score": 2,
+      "capture": "passo2-1920.png",
+      "evidence": "Nos passos 0 a 5 os dois cavaleiros vermelhos à direita se separam e convergem enquanto as lâminas giram e os disparos cruzam o centro em tempos distintos, sem movimento secundário claro nas roupas."
+    },
+    "readability": {
+      "score": 2,
+      "capture": "longe-1920.png",
+      "evidence": "Mesmo na vista distante a linha de choque aparece de imediato pelas duas cores e pelos marcadores de formas diferentes, mas a função dos combatentes no centro se perde na sobreposição e depende dos ícones."
+    }
+  },
+  "realism": {
+    "proceduralNoise": {
+      "status": "pass",
+      "webgl2": [
+        "proceduralNoise_before-1920.png",
+        "proceduralNoise_after-1920.png"
+      ],
+      "evidence": "À direita da rua do forno, surgem manchas avermelhadas de tamanhos diferentes entre as rachaduras e os postes, sem repetição regular perceptível no par fixo."
+    },
+    "normalMapping": {
+      "status": "pass",
+      "webgl2": [
+        "normalMapping_before-1920.png",
+        "normalMapping_after-1920.png"
+      ],
+      "evidence": "No terço inferior esquerdo, as telhas ao lado da chapa clara ganham canais mais definidos e as tábuas da fachada mostram veios, sem inversão aparente."
+    },
+    "roughnessMap": {
+      "status": "pass",
+      "webgl2": [
+        "roughnessMap_before-1920.png",
+        "roughnessMap_after-1920.png"
+      ],
+      "evidence": "Na oficina inferior esquerda os três recipientes ganham reflexos pontuais sobre o cinza e a chapa fica quase branca, em contraste com a palha fosca e os brilhos largos da telha."
+    },
+    "ambientOcclusion": {
+      "status": "pass",
+      "webgl2": [
+        "ambientOcclusion_before-1920.png",
+        "ambientOcclusion_after-1920.png"
+      ],
+      "evidence": "No centro, o fundo da varanda junto ao açude e os vãos sob a fachada clara escurecem junto aos apoios, sem halo claro na rua."
+    },
+    "softShadows": {
+      "status": "fail",
+      "webgl2": [
+        "softShadows_before-1920.png",
+        "softShadows_after-1920.png"
+      ],
+      "evidence": "A transição suaviza junto aos passantes na rua do moinho, mas os 3.222 pixels modificados concentram-se nas pessoas e seus arredores. O beiral e os vãos do paiol à direita permanecem idênticos, sem comprovar a penumbra prevista."
+    },
+    "subsurfaceScattering": {
+      "status": "na",
+      "evidence": "A câmera de estratégia não resolve pele translúcida nem folhas em contraluz."
+    },
+    "planarReflection": {
+      "status": "na",
+      "evidence": "O açude é raso e turvo, com reflexo local de juncos, sem espelho plano na referência."
+    },
+    "waterCaustics": {
+      "status": "na",
+      "evidence": "O fundo lodoso não expõe receptores submersos de luz focalizada."
+    },
+    "fresnelRim": {
+      "status": "pass",
+      "webgl2": [
+        "fresnelRim_before-1920.png",
+        "fresnelRim_after-1920.png"
+      ],
+      "evidence": "Na faixa de água entre o guincho e o telhado baixo, as cristas claras passam a recortar o verde. A margem de terra conserva a cor. O ângulo único limita a avaliação da resposta em órbita."
+    },
+    "volumetricFog": {
+      "status": "na",
+      "evidence": "O vale tem céu aberto sem feixes em meio volumétrico e a névoa é de sigilo."
+    },
+    "emissiveBloom": {
+      "status": "na",
+      "evidence": "A referência diurna não apresenta emissores intensos com halos."
+    },
+    "acesToneMapping": {
+      "status": "pass",
+      "webgl2": [
+        "acesToneMapping_before-1920.png",
+        "acesToneMapping_after-1920.png"
+      ],
+      "evidence": "Ao passar de ACES a AgX, a estrada perde o amarelo intenso e os chapéus e braços recuperam tons de palha e pele, com menor contraste nas telhas do centro."
+    }
+  }
+}

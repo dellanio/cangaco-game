@@ -277,7 +277,8 @@ def pano_de_palha(m, a, b, c, d, tom=1.0, grosso=0.13, fiadas=3):
                 m._dano = m.acaso(0.3, 1.2) if m.nivel < 2 else 9
                 t = tom * m.acaso(0.88, 1.1) * (1 + 0.05 * j)
                 (p0, q0, f0), (p1, q1, f1) = bordas[i], bordas[i + 1]
-                m.quadro(p0, p1, q1, q0, 'palha', tom=(t,) * 3, eixo_u=(b - a), uv0=uv0)
+                pano = [p0, p1, q1] if q0 == q1 else [p0, p1, q1, q0]
+                m.face(pano, 'palha', tom=(t,) * 3, eixo_u=(b - a), uv0=uv0)
                 if m.nivel < 2: m.quadro(f0, f1, p1, p0, 'palha', tom=(t * 0.62,) * 3, eixo_u=(b - a), uv0=uv0)
             if m.nivel < 2:
                 (p0, q0, f0), (p1, q1, f1) = bordas[0], bordas[-1]
@@ -307,6 +308,32 @@ def caibros(m, x0, x1, y_beiral, z_beiral, y_alto, z_alto, vao=0.42):
         for i in range(n + 1):
             x = x0 + 0.05 + (x1 - x0 - 0.1) * i / n
             m.vara((x, y_beiral, z_beiral - 0.035), (x, y_alto, z_alto - 0.045), 0.022, mat='tronco', lados=4, tom=(0.75,) * 3)
+
+
+def palha_quatro_aguas(m, x0, x1, y0, y1, altura, topo, beiral, tom):
+    """Espigões do telheiro. Os quatro panos encontram uma cumeeira curta no paiol e longa nas baias."""
+    ym = (y0 + y1) / 2
+    raio = min((y1 - y0) / 2, (x1 - x0) / 2 - 0.055)
+    baixo = altura - beiral * (topo - altura) / raio
+    a = Vector((x0 - beiral, y0 - beiral, baixo))
+    b = Vector((x1 + beiral, y0 - beiral, baixo))
+    c = Vector((x1 + beiral, y1 + beiral, baixo))
+    d = Vector((x0 - beiral, y1 + beiral, baixo))
+    e = Vector((x0 + raio, ym, topo))
+    f = Vector((x1 - raio, ym, topo))
+    for u, v, w, t in ((a, b, f, e), (b, c, f, f), (c, d, e, f), (d, a, e, e)):
+        # Forro e caibros permanecem visíveis se o vento arrancar uma fiada.
+        if m.nivel < 2:
+            forro = [u, v, w] if w == t else [u, v, w, t]
+            with m.fase('telhado', dano=9):
+                m.face(forro, 'tabua', tom=(0.36,) * 3, ini=0.70)
+                m.face(forro[::-1], 'liso', tom=ESCURO, ini=0.70)
+            with m.fase('esqueleto'):
+                m.vara(u, t, 0.033, lados=4)
+        pano_de_palha(m, u, v, w, t, tom=tom, grosso=0.105, fiadas=3 if m.nivel == 0 else 2)
+    if m.nivel < 2:
+        for u, v in ((a, e), (b, f), (c, f), (d, e), (e, f)):
+            cumeeira_de_palha(m, u + Vector((0, 0, 0.065)), v + Vector((0, 0, 0.065)), 0.09, tom)
 
 
 def telhado_duas_aguas(m, x0, x1, y0, y1, z, zc, mat='telha', beiral=0.2, oitao=0.12, eixo='x', meio=0.5, tom=1.0, forro=True):

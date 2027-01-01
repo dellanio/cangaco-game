@@ -1,0 +1,201 @@
+[
+  {
+    "id": "fase-01-pianco",
+    "quer": "vencer",
+    "fim": "vitoria",
+    "tick": 12262,
+    "ordens": 87,
+    "medio": 4200,
+    "checkpoint": 100,
+    "hash": "49ff746731eb8ece"
+  },
+  {
+    "id": "fase-01-pianco",
+    "quer": "perder",
+    "fim": "derrota",
+    "tick": 21,
+    "ordens": 2,
+    "medio": 0,
+    "hash": "7c2a4e9d3aad0ea0"
+  },
+  {
+    "id": "fase-02-patos",
+    "quer": "vencer",
+    "fim": "vitoria",
+    "tick": 11320,
+    "ordens": 112,
+    "medio": 4200,
+    "checkpoint": 100,
+    "hash": "246b172d66f4dd28"
+  },
+  {
+    "id": "fase-02-patos",
+    "quer": "perder",
+    "fim": "derrota",
+    "tick": 11118,
+    "ordens": 0,
+    "medio": 0,
+    "checkpoint": 100,
+    "hash": "2d69edcbbed03670"
+  },
+  {
+    "id": "fase-03-soledade",
+    "quer": "vencer",
+    "fim": "vitoria",
+    "tick": 11736,
+    "ordens": 136,
+    "medio": 4200,
+    "checkpoint": 100,
+    "hash": "1681f46fb54bc6c1"
+  },
+  {
+    "id": "fase-03-soledade",
+    "quer": "perder",
+    "fim": "derrota",
+    "tick": 11163,
+    "ordens": 0,
+    "medio": 0,
+    "checkpoint": 100,
+    "hash": "b6194185f676dac8"
+  },
+  {
+    "id": "fase-04-boqueirao",
+    "quer": "vencer",
+    "fim": "vitoria",
+    "tick": 10773,
+    "ordens": 105,
+    "medio": 4200,
+    "checkpoint": 100,
+    "hash": "9fbc837451a3bd69"
+  },
+  {
+    "id": "fase-04-boqueirao",
+    "quer": "perder",
+    "fim": "derrota",
+    "tick": 7167,
+    "ordens": 0,
+    "medio": 0,
+    "checkpoint": 100,
+    "hash": "bbc7c906035cfcfa"
+  },
+  {
+    "id": "fase-05-campina-grande",
+    "quer": "vencer",
+    "fim": "vitoria",
+    "tick": 12000,
+    "ordens": 57,
+    "medio": 4200,
+    "checkpoint": 100,
+    "hash": "3efecc241855f766"
+  },
+  {
+    "id": "fase-05-campina-grande",
+    "quer": "perder",
+    "fim": "derrota",
+    "tick": 4256,
+    "ordens": 0,
+    "medio": 0,
+    "checkpoint": 100,
+    "hash": "98090ed9ff3c2cb6"
+  },
+  {
+    "id": "fase-06-areia",
+    "quer": "vencer",
+    "fim": "vitoria",
+    "tick": 12535,
+    "ordens": 153,
+    "medio": 4200,
+    "checkpoint": 100,
+    "hash": "d828e9697e3afa2e"
+  },
+  {
+    "id": "fase-06-areia",
+    "quer": "perder",
+    "fim": "derrota",
+    "tick": 807,
+    "ordens": 2,
+    "medio": 0,
+    "checkpoint": 100,
+    "hash": "006d546cc76ab984"
+  },
+  {
+    "id": "fase-07-itabaiana",
+    "quer": "vencer",
+    "fim": "vitoria",
+    "tick": 1240,
+    "ordens": 10,
+    "medio": 600,
+    "checkpoint": 100,
+    "hash": "697d65212dc2e5d0"
+  },
+  {
+    "id": "fase-07-itabaiana",
+    "quer": "perder",
+    "fim": "derrota",
+    "tick": 472,
+    "ordens": 1,
+    "medio": 0,
+    "checkpoint": 100,
+    "hash": "c4c7008a5b9124bb"
+  },
+  {
+    "id": "fase-08-santa-rita",
+    "quer": "vencer",
+    "fim": "vitoria",
+    "tick": 9634,
+    "ordens": 120,
+    "medio": 4200,
+    "checkpoint": 100,
+    "hash": "2cfdc00aa929fc66"
+  },
+  {
+    "id": "fase-08-santa-rita",
+    "quer": "perder",
+    "fim": "derrota",
+    "tick": 12000,
+    "ordens": 0,
+    "medio": 0,
+    "checkpoint": 100,
+    "hash": "b3eb5fe64341886c"
+  },
+  {
+    "id": "fase-09-joao-pessoa",
+    "quer": "vencer",
+    "fim": "vitoria",
+    "tick": 4505,
+    "ordens": 181,
+    "medio": 4200,
+    "checkpoint": 100,
+    "hash": "48b42404bfab2419"
+  },
+  {
+    "id": "fase-09-joao-pessoa",
+    "quer": "perder",
+    "fim": "derrota",
+    "tick": 1202,
+    "ordens": 11,
+    "medio": 0,
+    "checkpoint": 100,
+    "hash": "c97ace9485be0ca0"
+  },
+  {
+    "id": "fase-10-cabedelo",
+    "quer": "vencer",
+    "fim": "vitoria",
+    "tick": 3040,
+    "ordens": 42,
+    "medio": 1800,
+    "checkpoint": 100,
+    "hash": "71e452449d8ffbff"
+  },
+  {
+    "id": "fase-10-cabedelo",
+    "quer": "perder",
+    "fim": "derrota",
+    "tick": 5442,
+    "ordens": 0,
+    "medio": 0,
+    "checkpoint": 100,
+    "hash": "d5407cb45efc4d0f"
+  }
+]

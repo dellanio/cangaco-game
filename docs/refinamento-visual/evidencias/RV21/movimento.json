@@ -1,0 +1,205 @@
+[
+  {
+    "arquivo": "passo0-1920.png",
+    "cam": [
+      42.3,
+      50.36,
+      56
+    ],
+    "canvas": [
+      1920,
+      1080
+    ],
+    "inclinacao": 52,
+    "perfil": "leve",
+    "tick": 57,
+    "seed": 1,
+    "mem": {
+      "geometries": 21,
+      "textures": 20
+    },
+    "render": {
+      "frame": 5,
+      "calls": 13,
+      "triangles": 381797,
+      "points": 0,
+      "lines": 0
+    },
+    "heap": 91700000,
+    "sha256": "4be8598516e3fd2ef230cb37287f48ec1db915a0643be9725437009aabd75998"
+  },
+  {
+    "arquivo": "passo1-1920.png",
+    "cam": [
+      42.3,
+      50.36,
+      56
+    ],
+    "canvas": [
+      1920,
+      1080
+    ],
+    "inclinacao": 52,
+    "perfil": "leve",
+    "tick": 58,
+    "seed": 1,
+    "mem": {
+      "geometries": 21,
+      "textures": 20
+    },
+    "render": {
+      "frame": 6,
+      "calls": 13,
+      "triangles": 381867,
+      "points": 0,
+      "lines": 0
+    },
+    "heap": 91700000,
+    "sha256": "c1a1ac4b9d6c9a98e3223e2c57f12b83344412722cb6bb04e1af85173c2f428e"
+  },
+  {
+    "arquivo": "passo2-1920.png",
+    "cam": [
+      42.3,
+      50.36,
+      56
+    ],
+    "canvas": [
+      1920,
+      1080
+    ],
+    "inclinacao": 52,
+    "perfil": "leve",
+    "tick": 59,
+    "seed": 1,
+    "mem": {
+      "geometries": 21,
+      "textures": 20
+    },
+    "render": {
+      "frame": 7,
+      "calls": 13,
+      "triangles": 382013,
+      "points": 0,
+      "lines": 0
+    },
+    "heap": 91700000,
+    "sha256": "e96e88f1f3091ed36032bf2ccc689c493e52cb27d0725ba3d380af61320d9073"
+  },
+  {
+    "arquivo": "passo3-1920.png",
+    "cam": [
+      42.3,
+      50.36,
+      56
+    ],
+    "canvas": [
+      1920,
+      1080
+    ],
+    "inclinacao": 52,
+    "perfil": "leve",
+    "tick": 60,
+    "seed": 1,
+    "mem": {
+      "geometries": 21,
+      "textures": 20
+    },
+    "render": {
+      "frame": 8,
+      "calls": 13,
+      "triangles": 381981,
+      "points": 0,
+      "lines": 0
+    },
+    "heap": 91700000,
+    "sha256": "1f1dcf9c1ae3a3744967595f345137c846726951dafadb2d8daf7d0fb9bfaf35"
+  },
+  {
+    "arquivo": "passo4-1920.png",
+    "cam": [
+      42.3,
+      50.36,
+      56
+    ],
+    "canvas": [
+      1920,
+      1080
+    ],
+    "inclinacao": 52,
+    "perfil": "leve",
+    "tick": 61,
+    "seed": 1,
+    "mem": {
+      "geometries": 21,
+      "textures": 20
+    },
+    "render": {
+      "frame": 9,
+      "calls": 13,
+      "triangles": 382085,
+      "points": 0,
+      "lines": 0
+    },
+    "heap": 91700000,
+    "sha256": "ff1ffd42a018d20bd7dde241bacf97891aa26eee5144e1f6fe48ac1b2dc6e147"
+  },
+  {
+    "arquivo": "passo5-1920.png",
+    "cam": [
+      42.3,
+      50.36,
+      56
+    ],
+    "canvas": [
+      1920,
+      1080
+    ],
+    "inclinacao": 52,
+    "perfil": "leve",
+    "tick": 62,
+    "seed": 1,
+    "mem": {
+      "geometries": 21,
+      "textures": 20
+    },
+    "render": {
+      "frame": 10,
+      "calls": 13,
+      "triangles": 382091,
+      "points": 0,
+      "lines": 0
+    },
+    "heap": 91700000,
+    "sha256": "c7e9155a9bfa14b3b266262be0645864f136539323434fbc2c79834eeabd8b4d"
+  },
+  {
+    "arquivo": "passo6-1920.png",
+    "cam": [
+      42.3,
+      50.36,
+      56
+    ],
+    "canvas": [
+      1920,
+      1080
+    ],
+    "inclinacao": 52,
+    "perfil": "leve",
+    "tick": 63,
+    "seed": 1,
+    "mem": {
+      "geometries": 21,
+      "textures": 20
+    },
+    "render": {
+      "frame": 11,
+      "calls": 13,
+      "triangles": 382193,
+      "points": 0,
+      "lines": 0
+    },
+    "heap": 91700000,
+    "sha256": "aaceda53bb8f5fb3ef2a9c6ca63771a47576d26f62a50e5caed672e06db579ab"
+  }
+]

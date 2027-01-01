@@ -1,0 +1,110 @@
+[
+  {
+    "id": "predios/farm",
+    "grupo": "predios",
+    "nome": "farm",
+    "arquivo": "predios/farm.glb",
+    "creditos": 0,
+    "origem": "modelo proprio, feito por script",
+    "ferramenta": "Blender 4.3.2",
+    "script": "tools/sertao/blender/gerar_predios.py",
+    "licenca": "propria do projeto",
+    "triangulos": [
+      3730,
+      1127,
+      134
+    ],
+    "bytes": 559180,
+    "sha256": "f081991df97ae8427f27a24992bae4ccb58ec541bc32ed920978fe762b2710cc"
+  },
+  {
+    "id": "predios/quarry",
+    "grupo": "predios",
+    "nome": "quarry",
+    "arquivo": "predios/quarry.glb",
+    "creditos": 0,
+    "origem": "modelo proprio, feito por script",
+    "ferramenta": "Blender 4.3.2",
+    "script": "tools/sertao/blender/gerar_predios.py",
+    "licenca": "propria do projeto",
+    "triangulos": [
+      2057,
+      822,
+      130
+    ],
+    "bytes": 341944,
+    "sha256": "6061c35df3b427b8b0fdcab8b5c51aa45b732c9b220f38f630f6501b8e048284"
+  },
+  {
+    "id": "predios/stables",
+    "grupo": "predios",
+    "nome": "stables",
+    "arquivo": "predios/stables.glb",
+    "creditos": 0,
+    "origem": "modelo proprio, feito por script",
+    "ferramenta": "Blender 4.3.2",
+    "script": "tools/sertao/blender/gerar_predios.py",
+    "licenca": "propria do projeto",
+    "triangulos": [
+      2761,
+      886,
+      192
+    ],
+    "bytes": 420172,
+    "sha256": "7c6a00ba289e006ebb6ad6289d3c414b267ea82a34f77a6095ed99f4c33d39aa"
+  },
+  {
+    "id": "predios/weapons_workshop",
+    "grupo": "predios",
+    "nome": "weapons_workshop",
+    "arquivo": "predios/weapons_workshop.glb",
+    "creditos": 0,
+    "origem": "modelo proprio, feito por script",
+    "ferramenta": "Blender 4.3.2",
+    "script": "tools/sertao/blender/gerar_predios.py",
+    "licenca": "propria do projeto",
+    "triangulos": [
+      2652,
+      1076,
+      172
+    ],
+    "bytes": 437272,
+    "sha256": "178714e09ce445a88b5199205ad7dcd719914e31f6e47b9ef182087263892e4f"
+  },
+  {
+    "id": "predios/wineyard",
+    "grupo": "predios",
+    "nome": "wineyard",
+    "arquivo": "predios/wineyard.glb",
+    "creditos": 0,
+    "origem": "modelo proprio, feito por script",
+    "ferramenta": "Blender 4.3.2",
+    "script": "tools/sertao/blender/gerar_predios.py",
+    "licenca": "propria do projeto",
+    "triangulos": [
+      2726,
+      880,
+      181
+    ],
+    "bytes": 422808,
+    "sha256": "6887efbe75f984655eaec75544bfc7bfcd6239b92df4b8a2b0270928cba19d16"
+  },
+  {
+    "id": "predios/woodcutters",
+    "grupo": "predios",
+    "nome": "woodcutters",
+    "arquivo": "predios/woodcutters.glb",
+    "creditos": 0,
+    "origem": "modelo proprio, feito por script",
+    "ferramenta": "Blender 4.3.2",
+    "script": "tools/sertao/blender/gerar_predios.py",
+    "licenca": "propria do projeto",
+    "triangulos": [
+      2164,
+      796,
+      193
+    ],
+    "bytes": 338880,
+    "sha256": "4b3ff5adc0cc35457f6102e49624f2eaf685b099b554f84ebdae2c6c76d08eea"
+  }
+]

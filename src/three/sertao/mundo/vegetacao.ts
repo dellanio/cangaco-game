@@ -220,10 +220,14 @@ export function criarVegetacao(cena: Scene, a: Ambiente, acervo: Acervo, alturas
         const x = gx + daCelula(gx, gz, 20 + n); const z = gz + daCelula(gx, gz, 30 + n);
         if (solo.ocupado(x, z) > 0.22 || formas.pelado(x, z)) continue;
         const v = daCelula(gx, gz, 40 + n);
-        const sombra = 0.78 + 0.30 * daCelula(gx, gz, 60 + n);
+        // As touceiras compartilham o viço da baixada. Nos ombros do
+        // barranco o capim encurta e as pontas secas recebem mais sol.
+        const h = alturas.em(x, z);
+        const baixo = Math.max(0, Math.min(1, (0.63 - h) * 1.65));
+        const sombra = 0.70 + 0.35 * daCelula(gx, gz, 60 + n);
         // no brejo o capim e alto, verde fundo, e quase nao seca
-        const b = paisagem.vico;
-        por(CAPIM, x, alturas.em(x, z) - 0.01, z, v * 6.283, (0.75 + s * 1.3) * (1 + 0.25 * b), (0.40 + v * 0.10 - 0.17 * b) * sombra, (0.43 + v * 0.07 - 0.04 * b) * sombra, (0.42 - 0.20 * b) * sombra, 2 - 0.85 * b);
+        const b = paisagem.vico + (1 - paisagem.vico) * baixo * 0.40;
+        por(CAPIM, x, h - 0.01, z, v * 6.283, (0.64 + s * 1.3) * (1 + 0.25 * b + 0.18 * baixo), (0.40 + v * 0.10 - 0.17 * b) * sombra, (0.43 + v * 0.07 - 0.04 * b) * sombra, (0.42 - 0.20 * b) * sombra, 2 - 0.85 * b);
       }
       if (daCelula(gx, gz, 50) < 0.035) {
         const x = gx + daCelula(gx, gz, 51); const z = gz + daCelula(gx, gz, 52);

@@ -3,7 +3,7 @@ import math
 
 from mathutils import Matrix, Vector
 
-from casa import (ESCURO, alicerce, andaime, bandeira, barril, caixote, cerca, empena, entulho, esqueleto, faixa_do_bando, liso, parede, pote,
+from casa import (ESCURO, alicerce, andaime, bandeira, barril, caixote, cerca, empena, entulho, esqueleto, faixa_do_bando, liso, palha_quatro_aguas, parede, pote,
                   saco, telhado_duas_aguas, telhado_uma_agua, toras)
 from malha import linear
 from oficio import bloco, corda, monte, penedo
@@ -72,8 +72,16 @@ def pedreira(m):
     x0, x1, y0, y1, z0, z1 = -1.34, -0.12, -0.2, 0.84, 0.1, 1.08
     alicerce(m, x0, x1, y0, y1, z0)
     t = casa(m, x0, x1, y0, y1, z0, z1, 'pedra_seca', tom=(1.12, 1.06, 0.98), sul=[(0.36, 0.86, 0.0, 0.84, 'porta-crua')], leste=[(0.4, 0.72, 0.36, 0.7, 'janela-crua')])
-    for a, b in (((x1, y0), (x1, y1)), ((x0, y1), (x0, y0))): empena(m, a, b, z1, 1.58, 'pedra_seca', tom=t)
-    telhado_duas_aguas(m, x0, x1, y0, y1, z1, 1.58, 'palha', beiral=0.16, oitao=0.14, tom=0.95)
+    # Oitão sul de pedra com óculo e verga de laje sobre a porta.
+    for a, b in (((x0, y0), (x1, y0)), ((x1, y1), (x0, y1))):
+        empena(m, a, b, z1, 1.80, 'pedra_seca', tom=t, furo=(0.105, 1.35))
+    telhado_duas_aguas(m, x0, x1, y0, y1, z1, 1.80, 'palha', beiral=0.11, oitao=0.095, eixo='y', tom=1.06)
+    with m.fase('parede'):
+        m.caixa(-1.09, -0.35, y0 - 0.075, y0, 0.94, 0.99, 'pedra', tom=(1.26, 1.15, 1.06))
+    if m.nivel == 1:
+        with m.fase('acabamento'):
+            m.quadro((-0.84, y0 - 0.012, 1.24), (-0.62, y0 - 0.012, 1.24),
+                     (-0.62, y0 - 0.012, 1.44), (-0.84, y0 - 0.012, 1.44), 'liso', tom=ESCURO)
     faixa_do_bando(m, -0.98, -0.48, y0 - 0.02, 0.99, 1.06)
     # Cavalete alto, com lança em balanço e contraventamento na pedreira.
     topo = Vector((0.78, 0.0, 2.48))
@@ -118,9 +126,9 @@ def canavial(m):
     m.alto = 1.15
     x0, x1, y0, y1, z0, z1 = -1.36, -0.22, -0.16, 0.84, 0.1, 1.06
     alicerce(m, x0, x1, y0, y1, z0)
-    t = casa(m, x0, x1, y0, y1, z0, z1, 'taipa', tom=(1.08, 1.0, 0.9), sul=[(0.34, 0.82, 0.0, 0.82, 'porta-verde')], leste=[(0.34, 0.66, 0.34, 0.68, 'janela-verde')])
-    for a, b in (((x1, y0), (x1, y1)), ((x0, y1), (x0, y0))): empena(m, a, b, z1, 1.56, 'taipa', tom=t)
-    telhado_duas_aguas(m, x0, x1, y0, y1, z1, 1.56, 'palha', beiral=0.15, oitao=0.14, tom=1.1)
+    casa(m, x0, x1, y0, y1, z0, z1, 'taipa', tom=(1.08, 1.0, 0.9), sul=[(0.34, 0.82, 0.0, 0.82, 'porta-verde')], leste=[(0.34, 0.66, 0.34, 0.68, 'janela-verde')])
+    # A água lateral livra a almanjarra que gira ao lado da casa.
+    palha_quatro_aguas(m, x0, x1, y0, y1, z1, 1.67, 0.095, 0.87)
     faixa_do_bando(m, -1.0, -0.52, y0 - 0.02, 0.96, 1.03)
     cx, cy = 0.62, -0.06
     with m.fase('objeto'):
@@ -160,7 +168,8 @@ def canavial(m):
         barril(m, 0.02, 0.66, 0.0, 0.13, 0.34)
     bandeira(m, x0 - 0.04, y1 + 0.06, 0.0, 1.95)
     andaime(m, x0, x1, y0, y1, 0.95)
-    entulho(m, -1.2, 0.2, -0.2, 0.8, 9)
+    # A trave caída ocupa até 0,4 de célula além do centro dos escombros.
+    entulho(m, -1.2, 0.2, -0.2, 0.66, 9)
     m.ancora('porta', -0.78, -0.16, 0)
     for i, (x, y) in enumerate([(-0.06, -0.46), (-0.02, -0.78)]): m.ancora(f'saida{i}', x, y, 0)
     m.ancora('trabalho', cx + 0.1, cy - 0.7, 0)

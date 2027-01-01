@@ -16,13 +16,26 @@ export function aberturaDaFase(v: Vista, pontos: readonly Ponto[], vila: boolean
   // A mesa militar inicia recolhida. Reserva adicional ao norte para telhados e relevo.
   // Em povoados estreitos e compridos, manter as duas pontas visíveis com a mesa fechada.
   const alongada = vila && pontos.length >= 4 && sul - norte > (leste - oeste) * 1.25;
-  const topo = vila ? 152 : 104;
-  const recolher = alongada || vila && (sul - norte + 2) * seno * 25 > v.altura - topo - 288;
+  // A câmera para uma célula antes da margem oeste. Se nem a maior
+  // ampliação que cabe entre as abas e o estoque afasta a casa do papel,
+  // reservamos altura para os objetivos e soltamos o espaço da mesa.
+  const compacto = v.largura <= 1500 || v.altura <= 860;
+  const limitePapel = compacto ? 238 : 316;
+  const escalaAberta = Math.min(PX_POR_CELULA.inicial, (v.altura - 152 - 288) / ((sul - norte + 2) * seno));
+  const sobObjetivos = vila && !alongada && (oeste - 1) * escalaAberta < limitePapel + 12;
+  // Quando a fileira sul também está à esquerda, ela precisa de espaço
+  // acima do relógio. Afaste um pouco em vez de escondê-la atrás da mesa.
+  const escalaLateral = (v.largura - 312 - 180) / (leste - oeste + 2);
+  const entreIlhas = sobObjetivos && pontos.some(p => p.gy > (norte + sul) / 2 &&
+    (p.gx - 0.5) * Math.min(escalaLateral, PX_POR_CELULA.inicial) < (compacto ? 271 : 322));
+  const topo = entreIlhas ? 250 : sobObjetivos ? 296 : vila ? 152 : 104;
+  const recolher = sobObjetivos || alongada || vila && (sul - norte + 2) * seno * 25 > v.altura - topo - 288;
   // No zoom mínimo dividir a sobra entre o estoque e o botão de reabrir a mesa.
-  const base = alongada ? 68 : vila && !recolher ? 288 : 96;
-  const lateral = alongada ? (v.largura <= 1500 || v.altura <= 860 ? 228 : 316) : 312;
+  const base = alongada ? 68 : entreIlhas || vila && !recolher ? 288 : 96;
+  const lateral = alongada ? (compacto ? 228 : 316) : 312;
   const direita = alongada ? 268 : 180;
-  const zoom = Math.max(PX_POR_CELULA.min, Math.min(PX_POR_CELULA.inicial,
+  const limiteLeste = sobObjetivos ? Math.floor((v.largura - direita) / Math.max(1, leste)) : PX_POR_CELULA.inicial;
+  const zoom = Math.max(PX_POR_CELULA.min, Math.min(PX_POR_CELULA.inicial, limiteLeste,
     Math.floor((v.largura - lateral - direita) / (leste - oeste + 2)),
     Math.floor((v.altura - topo - base) / ((sul - norte + 2) * seno))));
   return {

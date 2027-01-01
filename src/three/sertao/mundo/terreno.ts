@@ -283,10 +283,15 @@ float entra(float peso, float alto) { return smoothstep(0.0, 1.0, clamp(peso * 2
   // No zoom distante, o pó reduz o contraste atrás da tropa. A máscara de
   // visibilidade ainda será aplicada depois da iluminação.
   vec4 clipSolo = projectionMatrix * vec4(-vViewPosition, 1.0);
-  float fundoDaVista = smoothstep(-0.12, 1.0, clipSolo.y / clipSolo.w) * deLonge();
-  cor = mix(cor, vec3(0.32, 0.22, 0.13), 0.19 * fundoDaVista * limpo);
+  float fundoDaVista = smoothstep(-0.12, 1.0, clipSolo.y / clipSolo.w) * mix(0.72, 1.0, deLonge());
+  cor = mix(cor, vec3(0.36, 0.28, 0.19), 0.36 * fundoDaVista * mix(0.42, 1.0, limpo));
   // Argila vermelha mais visível na seca. A poeira da estrada permanece clara.
   cor *= mix(vec3(1.11, 0.96, 0.87), vec3(1.0), uVerde);
+  // Crosta de argila em encostas expostas. Usa o declive da malha e
+  // interrompe o veio nas áreas lavradas e nos caminhos.
+  float crostaExposta = smoothstep(0.018, 0.11, 1.0 - faceDoSolo.y) * limpo * (1.0 - max(rua, roca));
+  float veio = smoothstep(0.38, 0.70, r1.r * 0.62 + r3.a * 0.38);
+  cor *= mix(vec3(1.0), mix(vec3(0.65, 0.55, 0.49), vec3(1.26, 1.12, 0.94), veio), crostaExposta);
   cor *= 1.0 + rua * 0.085;
   cor *= mix(vec3(1.0), vec3(1.24, 1.13, 0.94), sedimento * limpo * (1.0 - rua));
   float encharca = max(uMolhado * (0.55 + 0.45 * r2.b), beira * (0.38 + 0.62 * r3.g));

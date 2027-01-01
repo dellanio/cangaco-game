@@ -4,7 +4,7 @@ import math
 from mathutils import Matrix, Vector
 
 from casa import (ESCURO, alicerce, andaime, bandeira, barril, caixote, cerca, empena, entulho, esqueleto, faixa_do_bando, fumaca,
-                  liso, parede, pote, saco, telhado_duas_aguas, telhado_quatro_aguas, telhado_uma_agua, toras)
+                  liso, palha_quatro_aguas, parede, pote, saco, telhado_duas_aguas, telhado_quatro_aguas, telhado_uma_agua, toras)
 from malha import lados_da_volta, linear
 
 PREDIOS = {}
@@ -215,7 +215,7 @@ def rocado(m):
         # o paiol: estacas, ripas espacadas e tampa de palha
         px0, px1, py0, py1 = 0.98, 1.86, 0.2, 1.2
         for x in (px0, px1):
-            for y in (py0, py1): m.vara((x, y, 0), (x, y, 1.16), 0.045, tom=(0.95,) * 3)
+            for y in (py0, py1): m.vara((x, y, 0), (x, y, 1.26), 0.045, tom=(0.95,) * 3)
         m.caixa(px0 - 0.04, px1 + 0.04, py0 - 0.04, py1 + 0.04, 0.3, 0.36, 'tabua', tom=(0.9,) * 3)
         n = 7 if m.nivel == 0 else 1
         if m.nivel == 0:
@@ -224,7 +224,7 @@ def rocado(m):
                 for a, b in (((px0, py0 - 0.03, z), (px1, py0 - 0.03, z)), ((px1 + 0.03, py0, z), (px1 + 0.03, py1, z)), ((px0 - 0.03, py0, z), (px0 - 0.03, py1, z))):
                     m.vara(a, b, 0.022, mat='tronco', lados=4, tom=m.tom(1.2, 0.1))
         m.caixa(px0 + 0.03, px1 - 0.03, py0 + 0.03, py1 - 0.03, 0.36, 0.95, 'liso', tom=liso('#c4933a', 0.72))
-    telhado_duas_aguas(m, 0.98, 1.86, 0.2, 1.2, 1.14, 1.62, 'palha', beiral=0.12, oitao=0.1, tom=1.08)
+    palha_quatro_aguas(m, 0.98, 1.86, 0.2, 1.2, 1.26, 1.91, 0.105, 0.96)
     bandeira(m, -1.9, 1.28, 0.0, 2.15)
     andaime(m, x0, x1, -0.6, y1, 1.0)
     entulho(m, -1.7, 1.7, -0.5, 1.2)
@@ -249,7 +249,9 @@ def lenhador(m):
             z = z0 + alto * (i + 0.5)
             rr = alto / 2 * 1.04
             la = 7 if m.nivel == 0 else 4
-            m.vara((x0 - 0.08, y1, z), (x1 + 0.08, y1, z), rr, mat='tronco', lados=la, tom=m.tom(1.0, 0.1))
+            # Ao longe uma tora grossa substitui seis. Recuar o eixo para caber no lote.
+            fundo = y1 - 0.06 if m.nivel == 2 else y1
+            m.vara((x0 - 0.08, fundo, z), (x1 + 0.08, fundo, z), rr, mat='tronco', lados=la, tom=m.tom(1.0, 0.1))
             for x in (x0, x1): m.vara((x, y0 - 0.08, z), (x, y1 + 0.08, z), rr, mat='tronco', lados=la, tom=m.tom(1.0, 0.1))
             m.vara((-0.42, y0, z), (x1 + 0.08, y0, z), rr, mat='tronco', lados=la, tom=m.tom(1.0, 0.1))
             m.vara((x0 - 0.08, y0, z), (-0.98, y0, z), rr, mat='tronco', lados=la, tom=m.tom(1.0, 0.1))
@@ -259,15 +261,27 @@ def lenhador(m):
             m.face([a, b, c] if s > 0 else [b, a, c], 'tabua', tom=(0.9,) * 3)
         m.quadro((x1, y1, 0.98), (x0, y1, 0.98), (x0, y1, 1.5), (x1, y1, 1.5), 'tabua', tom=(0.9,) * 3)
     telhado_uma_agua(m, x0, x1, y0 - 0.06, y1 + 0.08, 1.05, 1.60, 'palha', beiral=0.16, oitao=0.14, tom=0.78)
+    # Dois esteios sustentam a testeira superior.
+    with m.fase('esqueleto'):
+        for x in (-1.22, 0.25):
+            m.vara((x, 0.82, 0.92), (x, 0.82, 1.64), 0.055, lados=4)
+        m.vara((-1.43, 0.87, 1.55), (0.45, 0.87, 1.55), 0.071, lados=4)
+    # A madeira roliça à espera do corte fica no cavalete, com os topos visíveis.
+    with m.fase('objeto'):
+        for x in (0.59, 1.33):
+            m.vara((x, 0.06, 0), (x, 0.66, 1.30), 0.046, lados=3 if m.nivel == 2 else 4, pontas=False)
+            m.vara((x, 0.80, 0), (x, 0.20, 1.30), 0.046, lados=3 if m.nivel == 2 else 4, pontas=False)
+        cortes = ((0.43, 1.09), (0.34, 1.29), (0.52, 1.29)) if m.nivel < 2 else ((0.43, 1.16),)
+        for y, z in cortes:
+            m.vara((0.47, y, z), (1.44, y, z), 0.106, mat='tronco', lados=7 if m.nivel == 0 else 4)
     # Ripado saliente e duas toras de lastro sobre a cobertura do lenhador.
     with m.fase('telhado', dano=9):
         for x in (-1.22, 0.25):
-            m.vara((x,-0.49,1.03), (x,1.0,1.73), 0.055, mat='tronco', lados=5)
+            m.vara((x, -0.49, 1.03), (x, 0.98, 1.73), 0.055, mat='tronco', lados=5)
         if m.nivel < 2:
-            for z in (0.74, 1.05, 1.36):
-                m.vara((0.57,0.12,z), (1.36,0.12,z), 0.105, mat='tronco', lados=6)
-            for x in (0.59, 1.33):
-                m.vara((x,0.22,0), (x,0.22,1.61), 0.052, lados=4)
+            m.vara((-1.31, -0.40, 1.15), (0.34, 0.93, 1.76), 0.046, lados=5)
+            m.vara((0.34, -0.40, 1.17), (-1.31, 0.93, 1.79), 0.046, lados=5)
+            m.vara((-0.48, 0.27, 1.36), (-0.48, 0.27, 1.55), 0.082, mat='liso', tom=liso('#b28551'))
     with m.fase('objeto'):
         m.torno((0.86, -0.42, 0), [(0.17, 0), (0.155, 0.27), (0, 0.27)], 'tronco', lados=9, tom=(1.0,) * 3)
         m.vara((0.82, -0.42, 0.26), (1.14, -0.52, 0.56), 0.017, lados=4, tom=(1.3,) * 3)

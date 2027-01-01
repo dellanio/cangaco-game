@@ -1,0 +1,176 @@
+[
+  {
+    "arquivo": "choque-1366.png",
+    "cam": [
+      42.3,
+      50.36,
+      32
+    ],
+    "canvas": [
+      1366,
+      768
+    ],
+    "inclinacao": 52,
+    "perfil": "leve",
+    "tick": 56,
+    "seed": 1,
+    "mem": {
+      "geometries": 21,
+      "textures": 20
+    },
+    "render": {
+      "frame": 5,
+      "calls": 12,
+      "triangles": 180460,
+      "points": 0,
+      "lines": 0
+    },
+    "heap": 91700000,
+    "sha256": "7aacbdbc557d8f1f7a3c5854b31c86030c1ee7a1369dfe41a5e35a3c7c92a186"
+  },
+  {
+    "arquivo": "choque-1920.png",
+    "cam": [
+      42.3,
+      50.36,
+      32
+    ],
+    "canvas": [
+      1920,
+      1080
+    ],
+    "inclinacao": 52,
+    "perfil": "leve",
+    "tick": 56,
+    "seed": 1,
+    "mem": {
+      "geometries": 21,
+      "textures": 20
+    },
+    "render": {
+      "frame": 5,
+      "calls": 13,
+      "triangles": 217550,
+      "points": 0,
+      "lines": 0
+    },
+    "heap": 91700000,
+    "sha256": "7ff2ccfbcc117e9bd48588931f06e479556a0e8f98c9c0b5e78f093e5a050c56"
+  },
+  {
+    "arquivo": "grande-1366.png",
+    "cam": [
+      42.243589743589745,
+      51.26923076923077,
+      23
+    ],
+    "canvas": [
+      1366,
+      768
+    ],
+    "inclinacao": 52,
+    "perfil": "leve",
+    "tick": 44,
+    "seed": 1,
+    "mem": {
+      "geometries": 21,
+      "textures": 20
+    },
+    "render": {
+      "frame": 13,
+      "calls": 14,
+      "triangles": 290146,
+      "points": 0,
+      "lines": 0
+    },
+    "heap": 139000000,
+    "sha256": "1cb13f100560efa5435de5b923293ba7c32bd9ef68bce6dd9b849517d6ff590e"
+  },
+  {
+    "arquivo": "grande-1920.png",
+    "cam": [
+      42.73913043478261,
+      51.26923076923077,
+      23
+    ],
+    "canvas": [
+      1920,
+      1080
+    ],
+    "inclinacao": 52,
+    "perfil": "leve",
+    "tick": 44,
+    "seed": 1,
+    "mem": {
+      "geometries": 21,
+      "textures": 20
+    },
+    "render": {
+      "frame": 13,
+      "calls": 14,
+      "triangles": 360732,
+      "points": 0,
+      "lines": 0
+    },
+    "heap": 91700000,
+    "sha256": "125ec55249b5fd5eb1251a7fc916402bd95d1a9f48ad34472ffe22f5b3b2494a"
+  },
+  {
+    "arquivo": "longe-1366.png",
+    "cam": [
+      42.3,
+      50.36,
+      22
+    ],
+    "canvas": [
+      1366,
+      768
+    ],
+    "inclinacao": 52,
+    "perfil": "leve",
+    "tick": 62,
+    "seed": 1,
+    "mem": {
+      "geometries": 21,
+      "textures": 20
+    },
+    "render": {
+      "frame": 12,
+      "calls": 14,
+      "triangles": 222490,
+      "points": 0,
+      "lines": 0
+    },
+    "heap": 139000000,
+    "sha256": "8f0becc08c61b52489b33aed2417212ad3507c93565568f25221a0b4af9557ad"
+  },
+  {
+    "arquivo": "longe-1920.png",
+    "cam": [
+      44.63636363636363,
+      50.36,
+      22
+    ],
+    "canvas": [
+      1920,
+      1080
+    ],
+    "inclinacao": 52,
+    "perfil": "leve",
+    "tick": 62,
+    "seed": 1,
+    "mem": {
+      "geometries": 21,
+      "textures": 20
+    },
+    "render": {
+      "frame": 12,
+      "calls": 14,
+      "triangles": 331090,
+      "points": 0,
+      "lines": 0
+    },
+    "heap": 91700000,
+    "sha256": "1c30467b97e07b171414ceda9b79866f8949ddb927894e75b5f748ff7355297a"
+  }
+]

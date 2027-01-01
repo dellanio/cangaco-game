@@ -94,7 +94,14 @@ void main() {
       float penumbra = texture2D(uSilhuetas, uv).r * 0.44;
       penumbra += 0.14 * (texture2D(uSilhuetas, uv + pixel).r + texture2D(uSilhuetas, uv - pixel).r
         + texture2D(uSilhuetas, uv + vec2(pixel.x, -pixel.y)).r + texture2D(uSilhuetas, uv + vec2(-pixel.x, pixel.y)).r);
-      a = max(a * 0.26, penumbra * (1.0 - 0.82 * uChuva));
+      float apoio = texture2D(uSilhuetas, uv + vec2(0.0, 0.5)).r;
+      // O pé do pilar continua ancorado mesmo com o sol coberto.
+      float borda = min(min(local.x, local.y), min(1.0 - local.x, 1.0 - local.y));
+      // A luz do céu alcança o chão pelo vão entre os esteios.
+      // Acumular a penumbra solar só na parcela que ainda recebe luz.
+      float difusa = smoothstep(0.0, 1.0, apoio) * smoothstep(0.016, 0.068, borda);
+      float direta = penumbra * (0.80 - 0.68 * uChuva);
+      a = min(1.0, difusa * (1.0 - direta) + direta);
 #else
       float norte = clamp(-vLocal.y, 0.0, vMais.y);
       float curso = norte / vMais.y;
@@ -153,7 +160,8 @@ void main() {
     d *= vMeia.y;
     float w = max(fwidth(vLocal.y), 1e-5);
     float miolo = 1.0 - smoothstep(-0.5, 0.5, d / w); float borda = 1.0 - smoothstep(-0.5, 0.5, (d - 0.78 * w) / w);
-    cor = mix(vec3(0.86, 0.74, 0.52), vTinta.rgb, miolo * 0.92); a = borda * mix(0.44, 0.73, 1.0 - smoothstep(32.0, 68.0, uPx));
+    cor = mix(vec3(0.86, 0.74, 0.52), vTinta.rgb, miolo * 0.92); // O traço no chão cede à roupa à medida que a figura cresce.
+    a = borda * mix(0.36, 0.72, 1.0 - smoothstep(22.0, 50.0, uPx));
   } else if (tipo == 13) {
     // a vida que resta, da esquerda para a direita, numa caixa escura
     float d = caixa(vLocal, vMeia, 0.02); float w = max(fwidth(vLocal.y), 1e-5);
@@ -178,7 +186,7 @@ void main() {
     cor = mix(cor, vec3(0.95, 0.86, 0.66), 1.0 - smoothstep(-0.5, 0.5, d / w));
     // Deixar a silhueta aparecer no fundo do disco, preservando a arma e a borda.
     float tinta = max(smoothstep(0.65, 0.86, r), 1.0 - smoothstep(0.0, w, d));
-    a = mix(0.42, 1.0, tinta) * (1.0 - smoothstep(-0.5, 0.5, (r - 0.97) / w));
+    a = mix(0.22, 1.0, tinta) * (1.0 - smoothstep(-0.5, 0.5, (r - 0.97) / w));
   } else if (tipo == 18) {
     // quem fere de perto: a ponta virada para ele, com beira de osso e um fio escuro por fora
     vec2 q = vLocal / vMeia;

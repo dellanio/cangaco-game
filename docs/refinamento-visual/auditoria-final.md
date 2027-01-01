@@ -98,3 +98,11 @@ A câmera faz parte da alteração em RV11. A galeria permite ver a abertura atu
 ## Limites da evidência
 
 Os 352 registros de catálogo identificam os arquivos. Não equivalem a 352 aprovações de arte. As sequências usam seis amostras do passo 58 ao 68, com intervalo de dois passos entre fotos. Não representam a cadência de um monitor. O teste de apoio usa o esqueleto, não todas as interações com terreno, carga e montaria. São necessários testes humanos de leitura sob pressão, em especial em zoom distante. As fotos do comparativo e o pacote gráfico acompanham a entrega. O histórico das leituras no Git inclui os índices e os hashes, sem incorporar todos os PNG à história do repositório.
+
+## RV19 a RV28 · Piancó
+
+23/30, resultado PASS na rubrica visual. Arte 7,7/10. Aceite do operador em aberto. Das doze técnicas, 7 aprovadas, 0 reprovadas e 5 sem aplicação nesta câmera.
+
+[Leitura independente](evidencias/RV27/parecer.md) · [Complemento de campanha](evidencias/RV27/campanha.md) · [Resultado reproduzível](evidencias/RV27/07-visual-gate.md)
+
+WebGL 2 no Chromium com SwiftShader. Acesso à fonte externa indisponível no ensaio. Sem medição em GPU física ou teste humano prolongado. As estratégias percorrem a simulação e o navegador carrega os estados registrados. Os desfechos fotografados não comprovam uma partida inteira por gestos.

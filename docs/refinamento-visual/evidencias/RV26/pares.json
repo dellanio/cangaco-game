@@ -1,0 +1,612 @@
+[
+  {
+    "cena": "vila",
+    "antes": {
+      "arquivo": "rv18d/vila-1366.jpg",
+      "sha256": "19e5139c6d19e6aae8b0b8eeb72367c0c778c15ff5fef3dd59649654bbb9aae1",
+      "cam": [
+        30.5,
+        34.311564846359396,
+        25
+      ],
+      "canvas": [
+        1366,
+        768
+      ],
+      "inclinacao": 42,
+      "perfil": "leve",
+      "tick": 29010,
+      "seed": 20260920,
+      "mem": {
+        "geometries": 21,
+        "textures": 19
+      },
+      "render": {
+        "frame": 6,
+        "calls": 15,
+        "triangles": 122225,
+        "points": 0,
+        "lines": 0
+      },
+      "heap": 91700000
+    },
+    "depois": {
+      "arquivo": "vila-1366.png",
+      "cam": [
+        30.5,
+        34.311564846359396,
+        25
+      ],
+      "canvas": [
+        1366,
+        768
+      ],
+      "inclinacao": 42,
+      "perfil": "leve",
+      "tick": 29010,
+      "seed": 20260920,
+      "mem": {
+        "geometries": 21,
+        "textures": 20
+      },
+      "render": {
+        "frame": 6,
+        "calls": 15,
+        "triangles": 122549,
+        "points": 0,
+        "lines": 0
+      },
+      "heap": 91700000,
+      "sha256": "06af82482b090ae7130416c32a0b3496515549e80af109c610d5562be41ca704"
+    }
+  },
+  {
+    "cena": "vila",
+    "antes": {
+      "arquivo": "rv18d/vila-1920.jpg",
+      "sha256": "03dcb7fe8ac39103903410efce8ebb44c13c2ca87ee98b48fdf148bb179ec9c4",
+      "cam": [
+        30.5,
+        31.96102147280311,
+        39
+      ],
+      "canvas": [
+        1920,
+        1080
+      ],
+      "inclinacao": 42,
+      "perfil": "leve",
+      "tick": 29010,
+      "seed": 20260920,
+      "mem": {
+        "geometries": 21,
+        "textures": 19
+      },
+      "render": {
+        "frame": 6,
+        "calls": 15,
+        "triangles": 183147,
+        "points": 0,
+        "lines": 0
+      },
+      "heap": 86400000
+    },
+    "depois": {
+      "arquivo": "vila-1920.png",
+      "cam": [
+        30.5,
+        31.96102147280311,
+        39
+      ],
+      "canvas": [
+        1920,
+        1080
+      ],
+      "inclinacao": 42,
+      "perfil": "leve",
+      "tick": 29010,
+      "seed": 20260920,
+      "mem": {
+        "geometries": 21,
+        "textures": 20
+      },
+      "render": {
+        "frame": 6,
+        "calls": 15,
+        "triangles": 183963,
+        "points": 0,
+        "lines": 0
+      },
+      "heap": 91700000,
+      "sha256": "5997141d0058f61e818ea7292472c8d4284f1030501548ae56f450a69193cc65"
+    }
+  },
+  {
+    "cena": "fixa",
+    "antes": {
+      "arquivo": "rv18d/fixa-1366.jpg",
+      "sha256": "dfad84f956ce9c01c00c09079da89f434ab912872709dc3800a8c4e053eabf87",
+      "cam": [
+        33.5,
+        32,
+        44
+      ],
+      "canvas": [
+        1366,
+        768
+      ],
+      "inclinacao": 52,
+      "perfil": "leve",
+      "tick": 29010,
+      "seed": 20260920,
+      "mem": {
+        "geometries": 21,
+        "textures": 19
+      },
+      "render": {
+        "frame": 8,
+        "calls": 15,
+        "triangles": 142294,
+        "points": 0,
+        "lines": 0
+      },
+      "heap": 91700000
+    },
+    "depois": {
+      "arquivo": "fixa-1366.png",
+      "cam": [
+        33.5,
+        32,
+        44
+      ],
+      "canvas": [
+        1366,
+        768
+      ],
+      "inclinacao": 52,
+      "perfil": "leve",
+      "tick": 29010,
+      "seed": 20260920,
+      "mem": {
+        "geometries": 21,
+        "textures": 20
+      },
+      "render": {
+        "frame": 8,
+        "calls": 15,
+        "triangles": 143110,
+        "points": 0,
+        "lines": 0
+      },
+      "heap": 91700000,
+      "sha256": "47a323e3240a37f1e446312fa11c5d3d1835f93e6bec9b0ca255503443621d52"
+    }
+  },
+  {
+    "cena": "fixa",
+    "antes": {
+      "arquivo": "rv18d/fixa-1920.jpg",
+      "sha256": "dbdab26e4fed9aae6596ac6a98f63b5e38a613cdb60f582d73d0b9b8dd381b9a",
+      "cam": [
+        33.5,
+        32,
+        44
+      ],
+      "canvas": [
+        1920,
+        1080
+      ],
+      "inclinacao": 52,
+      "perfil": "leve",
+      "tick": 29010,
+      "seed": 20260920,
+      "mem": {
+        "geometries": 21,
+        "textures": 19
+      },
+      "render": {
+        "frame": 8,
+        "calls": 15,
+        "triangles": 182962,
+        "points": 0,
+        "lines": 0
+      },
+      "heap": 86400000
+    },
+    "depois": {
+      "arquivo": "fixa-1920.png",
+      "cam": [
+        33.5,
+        32,
+        44
+      ],
+      "canvas": [
+        1920,
+        1080
+      ],
+      "inclinacao": 52,
+      "perfil": "leve",
+      "tick": 29010,
+      "seed": 20260920,
+      "mem": {
+        "geometries": 21,
+        "textures": 20
+      },
+      "render": {
+        "frame": 8,
+        "calls": 15,
+        "triangles": 183778,
+        "points": 0,
+        "lines": 0
+      },
+      "heap": 91700000,
+      "sha256": "eb0304d0c40bb5c7bb66587e37ac9b0b7b185c9fdb5d5801d2eb00dd4aa78d88"
+    }
+  },
+  {
+    "cena": "panorama",
+    "antes": {
+      "arquivo": "rv18d/panorama-1366.jpg",
+      "sha256": "663730da8f01a3686995953b4d935e964cc80c8926b5084b3c8a8a12833dcc71",
+      "cam": [
+        30.5,
+        34.5,
+        30
+      ],
+      "canvas": [
+        1366,
+        768
+      ],
+      "inclinacao": 52,
+      "perfil": "leve",
+      "tick": 29010,
+      "seed": 20260920,
+      "mem": {
+        "geometries": 21,
+        "textures": 19
+      },
+      "render": {
+        "frame": 9,
+        "calls": 15,
+        "triangles": 151659,
+        "points": 0,
+        "lines": 0
+      },
+      "heap": 91700000
+    },
+    "depois": {
+      "arquivo": "panorama-1366.png",
+      "cam": [
+        30.5,
+        34.5,
+        30
+      ],
+      "canvas": [
+        1366,
+        768
+      ],
+      "inclinacao": 52,
+      "perfil": "leve",
+      "tick": 29010,
+      "seed": 20260920,
+      "mem": {
+        "geometries": 21,
+        "textures": 20
+      },
+      "render": {
+        "frame": 10,
+        "calls": 15,
+        "triangles": 152475,
+        "points": 0,
+        "lines": 0
+      },
+      "heap": 91700000,
+      "sha256": "51733cbb02c9d09b01daf769280695ba456b79060dafb2af90b3b90c5c4b252d"
+    }
+  },
+  {
+    "cena": "panorama",
+    "antes": {
+      "arquivo": "rv18d/panorama-1920.jpg",
+      "sha256": "a521b6d642bcfa709f2c621ea45ac280707a9b9ca50f6bc3e4485278b70ae3ff",
+      "cam": [
+        33,
+        34.5,
+        30
+      ],
+      "canvas": [
+        1920,
+        1080
+      ],
+      "inclinacao": 52,
+      "perfil": "leve",
+      "tick": 29010,
+      "seed": 20260920,
+      "mem": {
+        "geometries": 21,
+        "textures": 19
+      },
+      "render": {
+        "frame": 9,
+        "calls": 15,
+        "triangles": 176485,
+        "points": 0,
+        "lines": 0
+      },
+      "heap": 86400000
+    },
+    "depois": {
+      "arquivo": "panorama-1920.png",
+      "cam": [
+        33,
+        34.5,
+        30
+      ],
+      "canvas": [
+        1920,
+        1080
+      ],
+      "inclinacao": 52,
+      "perfil": "leve",
+      "tick": 29010,
+      "seed": 20260920,
+      "mem": {
+        "geometries": 21,
+        "textures": 20
+      },
+      "render": {
+        "frame": 10,
+        "calls": 15,
+        "triangles": 177301,
+        "points": 0,
+        "lines": 0
+      },
+      "heap": 91700000,
+      "sha256": "340fb83d5007ae7b770c6f78880b1af048003359979669cf011fcf725da6ee51"
+    }
+  },
+  {
+    "cena": "choque",
+    "antes": {
+      "arquivo": "rv18d/choque-1366.jpg",
+      "sha256": "6dc54609ef8c6ff1167e495bc61ea17955ee0856368d372013723aa88c15396e",
+      "cam": [
+        42.3,
+        50.36,
+        32
+      ],
+      "canvas": [
+        1366,
+        768
+      ],
+      "inclinacao": 52,
+      "perfil": "leve",
+      "tick": 56,
+      "seed": 1,
+      "mem": {
+        "geometries": 21,
+        "textures": 19
+      },
+      "render": {
+        "frame": 5,
+        "calls": 12,
+        "triangles": 180460,
+        "points": 0,
+        "lines": 0
+      },
+      "heap": 91700000
+    },
+    "depois": {
+      "arquivo": "choque-1366.png",
+      "cam": [
+        42.3,
+        50.36,
+        32
+      ],
+      "canvas": [
+        1366,
+        768
+      ],
+      "inclinacao": 52,
+      "perfil": "leve",
+      "tick": 56,
+      "seed": 1,
+      "mem": {
+        "geometries": 21,
+        "textures": 20
+      },
+      "render": {
+        "frame": 5,
+        "calls": 12,
+        "triangles": 180460,
+        "points": 0,
+        "lines": 0
+      },
+      "heap": 91700000,
+      "sha256": "7aacbdbc557d8f1f7a3c5854b31c86030c1ee7a1369dfe41a5e35a3c7c92a186"
+    }
+  },
+  {
+    "cena": "choque",
+    "antes": {
+      "arquivo": "rv18d/choque-1920.jpg",
+      "sha256": "00eecf9a967dd7a3231c5373ea9afcf427047c75e07bdd810578414c2502914f",
+      "cam": [
+        42.3,
+        50.36,
+        32
+      ],
+      "canvas": [
+        1920,
+        1080
+      ],
+      "inclinacao": 52,
+      "perfil": "leve",
+      "tick": 56,
+      "seed": 1,
+      "mem": {
+        "geometries": 21,
+        "textures": 19
+      },
+      "render": {
+        "frame": 5,
+        "calls": 13,
+        "triangles": 217550,
+        "points": 0,
+        "lines": 0
+      },
+      "heap": 86400000
+    },
+    "depois": {
+      "arquivo": "choque-1920.png",
+      "cam": [
+        42.3,
+        50.36,
+        32
+      ],
+      "canvas": [
+        1920,
+        1080
+      ],
+      "inclinacao": 52,
+      "perfil": "leve",
+      "tick": 56,
+      "seed": 1,
+      "mem": {
+        "geometries": 21,
+        "textures": 20
+      },
+      "render": {
+        "frame": 5,
+        "calls": 13,
+        "triangles": 217550,
+        "points": 0,
+        "lines": 0
+      },
+      "heap": 91700000,
+      "sha256": "7ff2ccfbcc117e9bd48588931f06e479556a0e8f98c9c0b5e78f093e5a050c56"
+    }
+  },
+  {
+    "cena": "fase-04-boqueirao",
+    "antes": {
+      "arquivo": "rv18d/fase-04-boqueirao-1366.jpg",
+      "sha256": "0a9d17e08f032a4d92779aa9493d4a854747461b0c4be41524477321478e7169",
+      "cam": [
+        63.90909090909091,
+        77.07732886213417,
+        22
+      ],
+      "canvas": [
+        1366,
+        768
+      ],
+      "inclinacao": 52,
+      "perfil": "leve",
+      "tick": 0,
+      "seed": 101004,
+      "mem": {
+        "geometries": 21,
+        "textures": 19
+      },
+      "render": {
+        "frame": 4,
+        "calls": 11,
+        "triangles": 104195,
+        "points": 0,
+        "lines": 0
+      },
+      "heap": 86400000
+    },
+    "depois": {
+      "arquivo": "fases/fase-04-boqueirao-1366.png",
+      "cam": [
+        63.90909090909091,
+        77.07732886213417,
+        22
+      ],
+      "canvas": [
+        1366,
+        768
+      ],
+      "inclinacao": 52,
+      "perfil": "leve",
+      "tick": 0,
+      "seed": 101004,
+      "mem": {
+        "geometries": 21,
+        "textures": 20
+      },
+      "render": {
+        "frame": 4,
+        "calls": 11,
+        "triangles": 104195,
+        "points": 0,
+        "lines": 0
+      },
+      "heap": 91700000,
+      "sha256": "e399253ee92e75593c8c761000a0c4f6d41ef82802e94abfc5a344c3bc813aa9"
+    }
+  },
+  {
+    "cena": "fase-04-boqueirao",
+    "antes": {
+      "arquivo": "rv18d/fase-04-boqueirao-1920.jpg",
+      "sha256": "212d479f5d697e75abd4f8c5cfaf88abca65e7a60ba33f9ed362851e73f8f7ff",
+      "cam": [
+        62.294117647058826,
+        77.93238926373387,
+        34
+      ],
+      "canvas": [
+        1920,
+        1080
+      ],
+      "inclinacao": 52,
+      "perfil": "leve",
+      "tick": 0,
+      "seed": 101004,
+      "mem": {
+        "geometries": 21,
+        "textures": 19
+      },
+      "render": {
+        "frame": 4,
+        "calls": 11,
+        "triangles": 105019,
+        "points": 0,
+        "lines": 0
+      },
+      "heap": 86400000
+    },
+    "depois": {
+      "arquivo": "fases/fase-04-boqueirao-1920.png",
+      "cam": [
+        62.294117647058826,
+        77.93238926373387,
+        34
+      ],
+      "canvas": [
+        1920,
+        1080
+      ],
+      "inclinacao": 52,
+      "perfil": "leve",
+      "tick": 0,
+      "seed": 101004,
+      "mem": {
+        "geometries": 21,
+        "textures": 20
+      },
+      "render": {
+        "frame": 4,
+        "calls": 11,
+        "triangles": 105019,
+        "points": 0,
+        "lines": 0
+      },
+      "heap": 91700000,
+      "sha256": "b2156f42416f7824e2b68e90fb6da6cc651f1a767809665cf23455215a151d9d"
+    }
+  }
+]

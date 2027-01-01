@@ -54,6 +54,20 @@ export function criarMaterial(nome: string, a: Ambiente, t: Trechos, opcoes: Mes
         reflectedLight.directDiffuse *= mix(1.0, oclusao, 0.35);`)
       .replace('#include <opaque_fragment>', `
         vec3 saida = outgoingLight; float opaco = diffuseColor.a;
+        // Ambiente analítico do metal na ausência de mapa de reflexão.
+        // Uma lâmina polida devolve o céu claro e a linha quente da terra.
+        // A oxidação alarga a transição e reduz a intensidade do reflexo.
+        if (metal > 0.0) {
+          vec3 olho = isOrthographic ? vec3(0.0, 0.0, 1.0) : normalize(vViewPosition);
+          vec3 reflexo = reflect(-olho, normal);
+          float acima = (vec4(reflexo, 0.0) * viewMatrix).y;
+          float largura = 0.05 + 0.85 * roughnessFactor * roughnessFactor;
+          float ceuFerro = smoothstep(-largura, largura, acima);
+          float polimento = 1.0 - roughnessFactor;
+          vec3 ambienteFerro = mix(vec3(0.29, 0.18, 0.095), vec3(0.66, 0.79, 0.96), ceuFerro);
+          float faixaFerro = 1.0 - smoothstep(0.0, largura, abs(acima - 0.55));
+          saida += (ambienteFerro + 0.52 * faixaFerro) * metal * polimento * polimento * oclusao;
+        }
         ${t.depois ?? ''}
         // A luz difusa do céu esfria os vãos, sem tingir as áreas iluminadas.
         float sombraFria = 1.0 - smoothstep(0.018, 0.18, dot(saida, vec3(0.21, 0.72, 0.07)));

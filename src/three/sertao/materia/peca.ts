@@ -127,7 +127,7 @@ varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4
   }
   // a taipa mostra de que e feita: barro claro e gretado, reboco caido e, no buraco dele, a trama de varas em pe e deitadas
   if (cam == 6.0) {
-    vec2 q = vUvDaCamada * 1.7; float fino = 1.0 - smoothstep(0.018, 0.046, max(fwidth(q.x), fwidth(q.y)));
+    vec2 q = vUvDaCamada * 1.7 + vec2(vCasa, fract(vCasa * 13.0)) * 2.8; float fino = 1.0 - smoothstep(0.018, 0.046, max(fwidth(q.x), fwidth(q.y)));
     vec4 m1 = texture2D(uRuido, q * 0.11 + 0.21); vec4 m2 = texture2D(uRuido, q * 0.47);
     // barro seco e ocre claro, sem o veio nem o vermelho da madeira
     float luz = dot(cor, vec3(0.30, 0.59, 0.11));
@@ -168,7 +168,7 @@ varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4
     // A sobreposição muda a inclinação perto do fim de cada peça.
     rel.g = clamp(rel.g + visivel.y * (0.15 * junta - 0.048 * esmalte), 0.28, 0.72);
     rel.r = clamp(rel.r + (0.12 + 0.072 * esmalte) * visivel.x * sin(6.283185 * fiada.x), 0.30, 0.70);
-    cor *= (1.0 + (crista - 0.5) * 0.59 * visivel.x) * (1.0 - 0.38 * junta);
+    cor *= (1.0 + (crista - 0.5) * 0.59 * visivel.x) * (1.0 - 0.26 * junta);
   }
   normal = inclinar(normal, vUvDaCamada, rel, cam == 11.0 ? 1.66 : cam == 12.0 ? 1.68 : 1.32);
   // poeira que sobe do terreiro e mancha a barra; fuligem com o dano
@@ -185,12 +185,24 @@ varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4
   // em chamas, a beira do queimado e brasa viva, que respira
   float brasa = vDano >= 0.5 && vDano < 0.98 ? smoothstep(0.10, 0.45, queima) * (1.0 - smoothstep(0.45, 0.95, queima)) * (0.55 + 0.45 * sin(uTempo * 5.0 + grao.g * 25.0)) : 0.0;
   // Chapa de ferro oxidada. Contém o ponto branco do sol no telheiro da oficina.
-  if (cam == 15.0) aspero = max(aspero, 0.72 + 0.14 * grao.r);
+  if (cam == 15.0) {
+    float ferrugem = smoothstep(0.30, 0.74, rel.b * 0.45 + grao.r * 0.55);
+    // O ferro escurecido junto ao chão é mais fosco que os gumes à altura da mão.
+    float usoFerro = smoothstep(0.09, 0.45, vMundo.y - vTinta.a) * (1.0 - queima);
+    aspero = mix(0.84, 0.24 + 0.28 * ferrugem, usoFerro);
+    metal = mix(0.36, 0.78, usoFerro);
+  }
   // a agua do telhado que olha para o sul devolve a luz direto para a camera: barro e palha ficam foscos, molhados ou nao
   bool cobertura = cam == 11.0 || cam == 12.0;
   if (cobertura) {
     // A cal e a poeira quebram a repetição das fiadas, sem clarear os escombros.
-    float desgaste = smoothstep(0.35, 0.78, grao.g * 0.65 + vCasa * 0.35) * (1.0 - queima);
+    // Escorrimento no sentido da telha. A mancha atravessa fiadas, mas
+    // os encaixes continuam no ponto esculpido na malha.
+    vec2 origem = vec2(fract(vCasa * 17.0), fract(vCasa * 31.0));
+    vec3 patina = texture2D(uRuido, origem + vUvDaCamada * vec2(0.43, 0.087)).rgb;
+    float desgaste = smoothstep(0.35, 0.70, patina.g * 0.5 + grao.g * 0.26 + vCasa * 0.24) * (1.0 - queima);
+    float chuvaAntiga = smoothstep(0.45, 0.68, patina.b * 0.63 + grao.r * 0.37);
+    cor *= mix(vec3(1.0), vec3(0.62, 0.69, 0.72), chuvaAntiga * (1.0 - queima));
     cor *= mix(vec3(0.92, 0.86, 0.80), vec3(1.10, 1.17, 1.22), desgaste);
     // A água do telhado voltada ao norte fica mais fria, mesmo longe da câmera.
     float sul = smoothstep(-0.5, 0.5, (vec4(normal, 0.0) * viewMatrix).z);
@@ -213,7 +225,7 @@ varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4
     } else {
       // Feixes ressecados quebram a linha uniforme dos beirais de palha.
       // Carreiras de palha sobrepostas, com sombra fina sob a amarração.
-      float borda = fract(fiada.y * 0.71 + grao.r * 0.08);
+      float borda = fract(fiada.y * (0.61 + 0.22 * vCasa) + patina.r * 0.24 + origem.y);
       cor *= 1.0 + (0.36 * borda - 0.13 - 0.48 * exp(-10.0 * borda)) * visivel.y;
       float feixe = texture2D(uRuido, vUvDaCamada * vec2(1.7, 0.11) + vCasa).g;
       cor *= mix(vec3(0.69, 0.58, 0.51), vec3(1.28, 1.25, 1.12), smoothstep(0.31, 0.72, feixe));
@@ -229,6 +241,8 @@ varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4
   if (cam == 9.0 && vPlanta < 0.25) {
     float h = vMundo.y - vTinta.a;
     float horizontal = smoothstep(0.58, 0.94, (vec4(normal, 0.0) * viewMatrix).y);
+    // Madeira escurecida pelo tempo, com a fibra superior cor de mel.
+    cor *= mix(vec3(0.54, 0.39, 0.29), vec3(1.24, 1.09, 0.82), horizontal);
     float uso = horizontal * smoothstep(0.01, 0.07, h) * (1.0 - smoothstep(0.46, 0.63, h));
     float veios = texture2D(uRuido, vUvDaCamada * vec2(0.21, 1.75)).g;
     float polido = uso * smoothstep(0.26, 0.65, veios + 0.16 * grao.g);
@@ -239,12 +253,16 @@ varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4
   if (vPlanta < 0.0 && !cobertura && vPano < 0.01) {
     float rebaixo = 1.0 - smoothstep(0.25, 0.92, oclusao);
     cor *= mix(vec3(1.06, 1.01, 0.94), vec3(0.96, 1.02, 1.14), rebaixo);
+    // A luz rebatida no terreiro alcança paredes sob o beiral.
+    float parede = smoothstep(0.09, 0.48, vMundo.y - vTinta.a) * (1.0 - queima);
     oclusao = mix(oclusao, sqrt(max(0.0, oclusao)), 0.70);
+    oclusao = mix(oclusao, 1.0, 0.36 * parede);
+    cor *= 1.0 + parede * rebaixo * 0.36;
   }
   // A luz do céu alcança a copa e a cumeeira antes do pé da parede.
   if (vPlanta <= 2.5) {
     float alturaLocal = smoothstep(0.04, 1.45, vMundo.y - vTinta.a);
-    cor *= mix(vec3(0.60, 0.68, 0.85), vec3(1.15, 1.10, 1.02), alturaLocal);
+    cor *= mix(vec3(0.69, 0.73, 0.86), vec3(1.15, 1.10, 1.02), alturaLocal);
   }
   oclusao *= 1.0 - 0.32 * barra;
   aspero = mix(aspero, cobertura ? 0.78 : max(0.46, aspero * 0.62), uMolhado * smoothstep(0.35, 0.9, normalize((vec4(normal, 0.0) * viewMatrix).xyz).y));
@@ -255,13 +273,13 @@ varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4
     // Perspectiva atmosférica nas construções e plantas distantes. O
     // tecido da facção e os homens conservam o contraste original.
     vec4 clipPeca = projectionMatrix * vec4(-vViewPosition, 1.0);
-    float poeiraDistante = smoothstep(0.04, 0.95, clipPeca.y / clipPeca.w) * deLonge();
-    saida = mix(saida, vec3(0.46, 0.34, 0.23), 0.085 * poeiraDistante * smoothstep(0.58, 0.97, deLonge()) * (1.0 - clamp(vPano, 0.0, 1.0)));
+    float poeiraDistante = smoothstep(-0.06, 1.0, clipPeca.y / clipPeca.w) * mix(0.72, 1.0, deLonge());
+    saida = mix(saida, vec3(0.46, 0.34, 0.23), 0.24 * poeiraDistante * (1.0 - clamp(vPano, 0.0, 1.0)));
     // Luz rebatida pelo terreiro. Recupera o veio das vigas sob o beiral
     // sem elevar os pretos no chão, nas janelas ou na madeira carbonizada.
     if (vPlanta < 0.0 && (cam == 9.0 || cam == 10.0) && vPano < 0.01) {
       float vao = (1.0 - smoothstep(0.045, 0.28, saida.g)) * smoothstep(0.02, 0.26, vMundo.y - vTinta.a);
-      saida += (vec3(0.025, 0.016, 0.009) + cor * vec3(0.62, 0.53, 0.43)) * vao * (1.0 - queima);
+      saida += (vec3(0.031, 0.018, 0.010) + cor * vec3(0.62, 0.53, 0.43)) * vao * (1.0 - queima);
     }
     saida += vec3(1.25, 0.26, 0.03) * brasa;
   `,

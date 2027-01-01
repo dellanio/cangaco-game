@@ -57,9 +57,21 @@ mat3x4 ossoAgora(int osso) {
   if (classe != 0 && aDados.y == 1.0) {
     q.xz += normal.xz * (classe == 2 ? 0.021 : 0.014) * longe;
   }
+  // Lenço do bando. A ponta cai no peito ou nas costas e as abas
+  // acompanham os ombros. Preserva a gola, a fita e a manta da sela.
+  if (aOssos.x == 1.0 && aMarca.y > 0.0 && q.y > 0.52) {
+    float bainha = smoothstep(0.070, 0.122, abs(q.z));
+    float corte = fract(iDe.w * 79.19);
+    q.y -= bainha * (0.080 * corte - 0.016);
+    q.z *= 1.0 + bainha * 0.16 * corte;
+  }
   // Osso 2 é a cabeça. A aba do chapéu começa acima da testa no modelo em repouso.
   if (aOssos.x == 2.0 && aMarca.x == 0.0 && q.y > 0.80) {
     float aba = smoothstep(0.07, 0.12, length(q.xz));
+    // Copa rasa, alta ou vincada. A fita e a copa usam a mesma escala.
+    float copa = fract(iDe.w * 11.43);
+    float topo = max(q.y - 0.846, 0.0) * (1.0 - aba);
+    q.y += topo * (copa < 0.33 ? -0.24 : copa < 0.66 ? 0.36 : 0.10);
     q.xz *= 1.0 + aba * (fract(iDe.w * 43.73) - 0.5) * 0.42;
     // Lâmina de aba larga, haste curta, atirador de testa alta.
     if (classe == 1) {
@@ -80,10 +92,23 @@ mat3x4 ossoAgora(int osso) {
   }
   mat3x4 m = ossoAgora(int(aOssos.x + 0.5));
   if (aOssos.z < 0.999) m = m * aOssos.z + ossoAgora(int(aOssos.y + 0.5)) * (1.0 - aOssos.z);`}
-  // de longe a pessoa cresce um pouco, com o pe no mesmo lugar: e ela que decide a partida, nao o capim
-  vec3 p = (vec4(q, 1.0) * m) * iPara.w * (1.0 + 0.20 * deLonge()); vec3 n = normalize(vec4(normal, 0.0) * m);
+  // No zoom distante, ampliar o tronco sem alongar a passada. A fase
+  // de apoio depende da distância real e do tamanho, não da câmera.
+  vec3 p = (vec4(q, 1.0) * m) * iPara.w;
+  float realce = 1.0 + 0.20 * deLonge() * smoothstep(0.10, 0.34, p.y);
+  p *= realce;
+  vec3 n = normalize(vec4(normal, 0.0) * m);
+  ${carga ? '' : `// Engrossar hastes e abas pela normal sem mexer no eixo do gesto.
+  float arma = float(aDados.y == 1.0 && classe != 0);
+  float aba = float(aOssos.x == 2.0 && aMarca.x == 0.0 && position.y > 0.80);
+  float espessura = arma * (classe == 2 ? 0.014 : 0.021) + aba * 0.013;
+  p += n * espessura * smoothstep(0.05, 0.90, deLonge());`}
   // Mesma largura na roupa, arma e carga. A passada no eixo z continua ligada à distância.
   float porte = mix(0.86, 1.17, fract(iDe.w * 31.7));
+  // Perfis de ombros retos ou afunilados. O mesmo corte vale na
+  // camisa e no gibão, sem deslocar a boca da arma do atirador.
+  float ombro = smoothstep(0.42, 0.65, p.y) * (1.0 - smoothstep(0.70, 0.84, p.y));
+  if (classe != 3) porte *= 1.0 + ombro * (fract(iDe.w * 8.61) - 0.40) * 0.32;
   // O eixo do tronco varia por pessoa. O apoio fica fixo no chão e a carga acompanha.
   float apoio = (fract(iDe.w * 53.17) - 0.5) * 0.20;
   // A respiração cessa na pausa e na queda. Um pequeno giro de ombros
@@ -134,7 +159,17 @@ mat3x4 ossoAgora(int osso) {
     if (classe == 2) vTom.rgb *= mix(vec3(1.0), vec3(1.85, 1.79, 1.55), longe);
     vTom.rgb *= couro < 0.32 ? vec3(0.42, 0.35, 0.30) : couro < 0.67 ? vec3(1.0) : vec3(1.72, 1.58, 1.31);
   }
-  if (classe != 0 && aDados.y == 1.0) vTom.rgb *= mix(1.0, aDados.x == 10.0 ? 0.54 : 1.48, longe);
+  if (classe != 0 && aDados.y == 1.0) vTom.rgb *= mix(1.0, aDados.x == 10.0 ? 0.36 : 1.78, longe);
+  // A pelagem varia no mesmo animal do focinho aos cascos. A sela e
+  // o peitoral são couro e pano, fora da camada lisa do pelo.
+  if (aOssos.x >= 18.0 && aDados.x == 17.0) {
+    float pelo = fract(quem * 59.47);
+    vTom.rgb *= mix(vec3(0.56, 0.44, 0.39), vec3(1.32, 1.23, 1.14), pelo);
+  }
+  if (aOssos.x == 1.0 && aMarca.y > 0.0) {
+    // A costura escura separa o lenço da camisa também à distância.
+    vPano *= mix(0.56, 1.0, smoothstep(0.56, 0.78, aMarca.y));
+  }
   // Índigo desbotado, linho cru ou terra. O tingimento de equipe entra depois.
   if (aMarca.x > 1.5 && aMarca.x < 2.5) {
     // Descorrelaciona fileiras consecutivas sem variar a cada passo.
@@ -164,6 +199,10 @@ ${GLSL_NORMAL_DA_CAMADA}
   // de longe o claro clareia e o escuro escurece: a figura destaca do chao tambem em cinza
   cor = mix(cor, 0.16 * pow(max(cor, vec3(0.002)) / 0.16, vec3(1.32)), 0.85 * deLonge());`}
   aspero = clamp(rel.b, cam == 15.0 ? 0.30 : 0.55, 1.0); metal = cam == 15.0 ? 0.68 : 0.0; oclusao = vTom.a;
+  // O couro polido pega a luz rente. O algodão mantém difusão alta.
+  if (cam == 15.0) aspero = mix(0.23, 0.49, rel.b);
+  if (cam == 16.0) aspero = mix(aspero, 0.46, 0.62);
+  if (cam == 14.0) aspero = max(0.86, aspero);
   normal = inclinar(normal, vUvDaCamada, rel, 0.5);
   cor *= 1.0 - 0.16 * uMolhado;
   ${carga ? '' : `// a beira do corpo fecha e o alto do chapeu abre: a fileira da frente se solta da de tras tambem em cinza

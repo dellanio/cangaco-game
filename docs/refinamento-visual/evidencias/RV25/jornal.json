@@ -1,0 +1,118 @@
+[
+  {
+    "arquivo": "jornal2800-1366.png",
+    "cam": [
+      22.9375,
+      28.69666370702923,
+      32
+    ],
+    "canvas": [
+      1366,
+      768
+    ],
+    "inclinacao": 52,
+    "perfil": "leve",
+    "tick": 2800,
+    "seed": 101001,
+    "mem": {
+      "geometries": 20,
+      "textures": 19
+    },
+    "render": {
+      "frame": 6,
+      "calls": 11,
+      "triangles": 68086,
+      "points": 0,
+      "lines": 0
+    },
+    "heap": 97400000,
+    "sha256": "b6cd564f11413be9a8fff02d791674fe29ada46aca554cc5e03928cfa160963f"
+  },
+  {
+    "arquivo": "jornal2800-1920.png",
+    "cam": [
+      23.5,
+      27.96120996874853,
+      44
+    ],
+    "canvas": [
+      1920,
+      1080
+    ],
+    "inclinacao": 52,
+    "perfil": "leve",
+    "tick": 2800,
+    "seed": 101001,
+    "mem": {
+      "geometries": 20,
+      "textures": 19
+    },
+    "render": {
+      "frame": 6,
+      "calls": 11,
+      "triangles": 87697,
+      "points": 0,
+      "lines": 0
+    },
+    "heap": 91700000,
+    "sha256": "cd801a36d58d35fe65321309f08005819b13e18ccfb39b19d07eb7075c67fbf3"
+  },
+  {
+    "arquivo": "jornal4200-1366.png",
+    "cam": [
+      22.9375,
+      28.69666370702923,
+      32
+    ],
+    "canvas": [
+      1366,
+      768
+    ],
+    "inclinacao": 52,
+    "perfil": "leve",
+    "tick": 4200,
+    "seed": 101001,
+    "mem": {
+      "geometries": 20,
+      "textures": 19
+    },
+    "render": {
+      "frame": 9,
+      "calls": 12,
+      "triangles": 75789,
+      "points": 0,
+      "lines": 0
+    },
+    "heap": 97400000,
+    "sha256": "edbcfbf1c577c295a00b76d005072fc519db43c4c8475314544adfe2d4350fe4"
+  },
+  {
+    "arquivo": "jornal4200-1920.png",
+    "cam": [
+      23.5,
+      27.96120996874853,
+      44
+    ],
+    "canvas": [
+      1920,
+      1080
+    ],
+    "inclinacao": 52,
+    "perfil": "leve",
+    "tick": 4200,
+    "seed": 101001,
+    "mem": {
+      "geometries": 20,
+      "textures": 19
+    },
+    "render": {
+      "frame": 9,
+      "calls": 12,
+      "triangles": 94564,
+      "points": 0,
+      "lines": 0
+    },
+    "heap": 91700000,
+    "sha256": "daf5e74b1f10b58971ac0144dec8d400186f066155cd5ead53d4b8cda51465f2"
+  }
+]
