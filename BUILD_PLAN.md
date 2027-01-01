@@ -12425,3 +12425,8 @@ Decisão posterior do operador para a RV31. Substitui a regra de barras sempre v
 
 ## K-TELA-RV32 · Silhueta das armas
 Separar a ponta das lanças e o fio das lâminas das abas dos chapéus em formação. Preservar a empunhadura, o instante de contato, a referência artística e a vida somente na seleção. Comparar com 87468ee nos mesmos enquadramentos e verificar seleção, movimento e perfil alto. Manter a meta de 27/30 e arte 8,5.
+
+### RV33 · Edifícios do pacote buildings.zip e trabalhadores visíveis
+- Vincular os 30 tipos às pastas recebidas, distinguindo referências finais, armações e lacunas. Nas primeiras fachadas, priorizar o balcão da Padaria e a baia da Cocheira. Respeitar os lotes, a leitura sem texto, os níveis de detalhe e o progresso real da obra.
+- Encaixar o ofício nas aberturas. Usar o ocupante durante o trabalho interno, sem uma segunda unidade, sem expor inimigos ocultos nem alterar a simulação. Nas casas sem ocupante, distinguir atendimento de produção. Testar pausa, falta de material, construção e atividade.
+- Conferir no renderizador da partida e registrar o que ainda exige refinamento de malha, pose ou contato.
