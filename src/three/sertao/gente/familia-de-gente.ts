@@ -12,12 +12,14 @@ import type { Poses } from './poses';
 export interface PresaNoOsso { readonly osso: number; readonly escala: number }
 
 export class FamiliaDeGente {
+  private readonly altas: Poses['guardaAlta'];
   private readonly lote: LoteUnico;
   private readonly material: MeshStandardMaterial;
   private readonly profundidade: MeshDepthMaterial;
   private readonly indices = new Map<string, number>();
 
   constructor(cena: Scene, a: Ambiente, fracao: IUniform<number>, modelos: ReadonlyMap<string, Modelo>, poses: Poses, presa: PresaNoOsso | null = null) {
+    this.altas = poses.guardaAlta;
     const nomes = [...modelos.keys()];
     nomes.forEach((n, i) => { this.indices.set(n, i); });
     this.lote = new LoteUnico(nomes.map((n) => ({ niveis: modelos.get(n)!.niveis, sombra: true, sombraLeve: true })), PASSO_DA_GENTE);
@@ -44,8 +46,10 @@ export class FamiliaDeGente {
     d[i + 4] = c.x1 + c.dx1; d[i + 5] = c.z1 + c.dz1; d[i + 6] = c.g1; d[i + 7] = c.tamanho;
     const atual = deslocamentoDaGuarda(c, c.clipe);
     const anterior = deslocamentoDaGuarda(c, c.outro);
-    d[i + 8] = c.clipe.de; d[i + 9] = c.clipe.laco ? c.clipe.quadros : -c.clipe.quadros; d[i + 10] = c.fase0 + atual; d[i + 11] = c.fase1 + atual;
-    d[i + 12] = c.outro.de; d[i + 13] = c.outro.laco ? c.outro.quadros : -c.outro.quadros; d[i + 14] = c.outraFase0 + anterior; d[i + 15] = c.outraFase1 + anterior;
+    // Uma escolha por pessoa, constante nos dois lados da transição.
+    const altas = (c.acaso * 37) % 1 < 0.5 ? this.altas : undefined;
+    d[i + 8] = altas?.get(c.clipe) ?? c.clipe.de; d[i + 9] = c.clipe.laco ? c.clipe.quadros : -c.clipe.quadros; d[i + 10] = c.fase0 + atual; d[i + 11] = c.fase1 + atual;
+    d[i + 12] = altas?.get(c.outro) ?? c.outro.de; d[i + 13] = c.outro.laco ? c.outro.quadros : -c.outro.quadros; d[i + 14] = c.outraFase0 + anterior; d[i + 15] = c.outraFase1 + anterior;
     d[i + 16] = c.peso0; d[i + 17] = c.peso1; d[i + 18] = c.mostra | perfilDaInfantaria(c.jeito, c.familia === 'montado'); d[i + 19] = c.afundou;
     d[i + 20] = c.r; d[i + 21] = c.g; d[i + 22] = c.b; d[i + 23] = c.clarao;
   }

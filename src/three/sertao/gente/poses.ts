@@ -19,6 +19,7 @@ export interface Clipe {
 }
 export interface Poses {
   readonly textura: DataTexture;
+  readonly guardaAlta?: ReadonlyMap<Clipe, number>;
   readonly ossos: number;
   readonly clipes: Readonly<Record<string, Clipe>>;
   readonly pivos: readonly (readonly [number, number, number])[];
@@ -39,7 +40,7 @@ export function lerPoses(dados: ArrayBuffer, nome: string): Poses {
 
 /** Na textura já reunida, rodar duas linhas da matriz em torno de um
  * pivô animado. Coordenadas locais, em células. Não altera o arquivo de poses. */
-function ajustarGuarda(dados: Uint16Array, largura: number, inicio: number, poses: Poses): void {
+function ajustarGuarda(dados: Uint16Array, largura: number, inicio: number, poses: Poses, altas?: ReadonlyMap<Clipe, number>): void {
   // H_PESCOCO, H_CABECA e H_RABO em tools/sertao/blender/poses.py.
   const pescoco = 19, cabeca = 20, cauda = 21;
   const ler = (i: number) => DataUtils.fromHalfFloat(dados[i]!);
@@ -60,6 +61,26 @@ function ajustarGuarda(dados: Uint16Array, largura: number, inicio: number, pose
         dados[b] = DataUtils.toHalfFloat(dz + u * s + v * c);
       }
     }
+  }
+  if (altas) {
+    for (const [clipe, de] of altas) {
+      const haste = clipe === poses.clipes['haste.parado'] || clipe === poses.clipes['haste.atacar'];
+      for (let i = 0; i <= clipe.quadros; i++) {
+        const fase = (i % clipe.quadros) / clipe.quadros;
+        let peso = 1;
+        if (clipe.golpe !== undefined) {
+          // Preservar os dois quadros que delimitam cada contato.
+          const golpes = clipe.golpes ?? 1;
+          const ciclo = (fase - clipe.golpe) * golpes;
+          if (Math.abs(ciclo - Math.round(ciclo)) * clipe.quadros < golpes) continue;
+          peso = Math.sin(Math.PI * ciclo) ** 2;
+        }
+        const quadro = (de + i) * largura * 4;
+        girar(15, 15, quadro, 1, 2, (haste ? -0.35 : -0.49) * peso);
+        girar(15, 15, quadro, 0, 1, (haste ? -0.38 : -0.64) * peso);
+      }
+    }
+    return;
   }
   // No repouso, a ponta do facão desce ao lado do quadril enquanto
   // o lanceiro leva a haste ao lado de fora do ombro. A guarda se
@@ -117,18 +138,32 @@ function ajustarGuarda(dados: Uint16Array, largura: number, inicio: number, pose
 export function juntarPoses(pe: Poses, montado: Poses): { readonly pe: Poses; readonly montado: Poses } {
   const [a, b] = [pe.textura.image, montado.textura.image];
   const largura = Math.max(a.width, b.width);
-  const numeros = new Uint16Array(largura * (a.height + b.height) * 4);
+  // Só quatro clipes de infantaria têm a segunda guarda. A cópia fica
+  // após os dois esqueletos, sem alterar índices, fases ou duração.
+  const guardaAlta = new Map<Clipe, number>();
+  let linhas = a.height + b.height;
+  for (const nome of ['haste.parado', 'lamina.parado', 'haste.atacar', 'lamina.atacar']) {
+    const c = pe.clipes[nome];
+    if (!c) continue;
+    guardaAlta.set(c, linhas);
+    linhas += c.quadros + 1;
+  }
+  const numeros = new Uint16Array(largura * linhas * 4);
   let linha = 0;
   for (const t of [a, b]) for (let y = 0; y < t.height; y += 1, linha += 1) numeros.set((t.data as unknown as Uint16Array).subarray(y * t.width * 4, (y + 1) * t.width * 4), linha * largura * 4);
   ajustarGuarda(numeros, largura, 0, pe);
   ajustarGuarda(numeros, largura, a.height, montado);
-  const textura = new DataTexture(numeros, largura, a.height + b.height, RGBAFormat, HalfFloatType);
+  for (const [c, de] of guardaAlta) {
+    numeros.copyWithin(de * largura * 4, c.de * largura * 4, (c.de + c.quadros + 1) * largura * 4);
+  }
+  ajustarGuarda(numeros, largura, 0, pe, guardaAlta);
+  const textura = new DataTexture(numeros, largura, linhas, RGBAFormat, HalfFloatType);
   textura.minFilter = NearestFilter; textura.magFilter = NearestFilter;
   textura.generateMipmaps = false;
   textura.needsUpdate = true;
   pe.textura.dispose(); montado.textura.dispose();
   const clipes = Object.fromEntries(Object.entries(montado.clipes).map(([nome, c]) => [nome, { ...c, de: c.de + a.height }]));
-  return { pe: { ...pe, textura }, montado: { ...montado, textura, clipes } };
+  return { pe: { ...pe, textura, guardaAlta }, montado: { ...montado, textura, clipes } };
 }
 
 export async function carregarPoses(url: string, nome: string): Promise<Poses> {

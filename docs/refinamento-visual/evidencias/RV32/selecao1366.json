@@ -1,0 +1,38 @@
+[
+  {
+    "n": "inicial",
+    "tick": 56,
+    "px": 56,
+    "barras": 0,
+    "movidas": 0,
+    "antes": 0,
+    "depois": 0
+  },
+  {
+    "n": "individual",
+    "tick": 56,
+    "px": 56,
+    "barras": 1,
+    "movidas": 0,
+    "antes": 0,
+    "depois": 0
+  },
+  {
+    "n": "bando",
+    "tick": 56,
+    "px": 56,
+    "barras": 8,
+    "movidas": 1,
+    "antes": 0,
+    "depois": 0
+  },
+  {
+    "n": "final",
+    "tick": 56,
+    "px": 56,
+    "barras": 0,
+    "movidas": 0,
+    "antes": 0,
+    "depois": 0
+  }
+]

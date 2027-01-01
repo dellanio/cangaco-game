@@ -76,7 +76,7 @@ mat3x4 ossoAgora(int osso) {
     q.xz *= 1.0 + aba * (fract(iDe.w * 43.73) - 0.5) * 0.42;
     // Lâmina de aba larga, haste curta, atirador de testa alta.
     if (classe == 1) {
-      q.x *= 1.0 + 0.61 * aba * (0.45 + 0.55 * longe);
+      q.x *= 1.0 + 0.61 * aba * (0.45 + 0.15 * longe);
       q.y += 0.48 * abs(q.x) * aba * (0.5 + 0.5 * longe);
     }
     if (classe == 2) {
@@ -169,7 +169,7 @@ mat3x4 ossoAgora(int osso) {
     if (classe == 1) vTom.rgb *= vec3(0.74, 0.61, 0.54);
     vTom.rgb *= couro < 0.32 ? vec3(0.42, 0.35, 0.30) : couro < 0.67 ? vec3(1.0) : vec3(1.72, 1.58, 1.31);
   }
-  if (classe != 0 && aDados.y == 1.0) vTom.rgb *= mix(1.0, aDados.x == 10.0 ? 0.36 : 1.78, longe);
+  if (classe != 0 && aDados.y == 1.0) vTom.rgb *= mix(1.0, aDados.x == 10.0 ? 0.36 : 2.12, longe);
   // A pelagem varia no mesmo animal do focinho aos cascos. A sela e
   // o peitoral são couro e pano, fora da camada lisa do pelo.
   if (aOssos.x >= 18.0 && aDados.x == 17.0) {

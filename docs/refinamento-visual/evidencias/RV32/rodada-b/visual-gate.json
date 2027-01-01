@@ -1,0 +1,150 @@
+{
+  "reference": "referencia.jpg",
+  "author": "Equipe Piancó",
+  "reviewer": "olhar32b",
+  "views": [
+    "vila-1920.png",
+    "grande-1920.png",
+    "longe-1920.png",
+    "detalhe-1920.png",
+    "choque-1920.png"
+  ],
+  "motion": [
+    "passo0-1920.png",
+    "passo1-1920.png",
+    "passo2-1920.png",
+    "passo3-1920.png",
+    "passo4-1920.png",
+    "passo5-1920.png"
+  ],
+  "scores": {
+    "composition": {
+      "score": 3,
+      "capture": "vila-1920.png",
+      "evidence": "Como na referência, a rua transversal une oficinas e roça em torno dos telhados duplos, com o açude acima e o catálogo inteiramente abaixo da vila."
+    },
+    "silhouette": {
+      "score": 2,
+      "capture": "grande-1920.png",
+      "evidence": "Cavaleiros e infantaria se distinguem pelo contorno, mas os chapéus e as armas da primeira fileira se sobrepõem mais que entre os moradores da referência."
+    },
+    "materials": {
+      "score": 3,
+      "capture": "detalhe-1920.png",
+      "evidence": "As fibras soltas nas beiradas da palha, as telhas de queima desigual e as juntas do forno à direita sustentam o detalhe da referência mesmo de perto."
+    },
+    "lighting": {
+      "score": 2,
+      "capture": "detalhe-1920.png",
+      "evidence": "A sombra das bandeiras cai ao norte e há luz sob os beirais, mas a sombra das bases e dos postes concentra mais preto que na referência."
+    },
+    "people": {
+      "score": 2,
+      "capture": "choque-1920.png",
+      "evidence": "Há variação de porte, postura e montaria, mas a repetição dos corpos e dos intervalos entre os azuis dá à fileira mais rigidez que ao grupo junto ao açude da referência."
+    },
+    "ground": {
+      "score": 2,
+      "capture": "longe-1920.png",
+      "evidence": "Trilhas, lajes e fendas têm escalas distintas, mas o capim entre a tropa e o açude da direita forma uma trama mais uniforme que a caatinga da referência."
+    },
+    "depth": {
+      "score": 2,
+      "capture": "vila-1920.png",
+      "evidence": "As oficinas do alto perdem contraste e os juncos separam a água da rua, mas a projeção curta ao norte das sombras dá menos volume aos prédios que na referência."
+    },
+    "colour": {
+      "score": 2,
+      "capture": "vila-1920.png",
+      "evidence": "O barro quente, a palha clara e o azul esverdeado da água recuperam a paleta de seca, mas falta a gradação luminosa entre a terra ao sol e as fachadas da referência."
+    },
+    "motion": {
+      "score": 3,
+      "capture": "passo5-1920.png",
+      "evidence": "Do passo 0 ao 5 os cavaleiros da direita viram em tempos diferentes, as caudas mudam de posição e projéteis e faíscas acompanham os golpes, acrescentando movimento secundário à cena estática de referência."
+    },
+    "readability": {
+      "score": 2,
+      "capture": "longe-1920.png",
+      "evidence": "O encontro dos bandos e a trilha de acesso se leem de imediato, mas à distância os sinais sobrepostos no centro exigem atenção extra em comparação com os avisos isolados da referência."
+    }
+  },
+  "realism": {
+    "proceduralNoise": {
+      "status": "pass",
+      "evidence": "A terra entre o paiol e o fim da estrada à direita ganha manchas irregulares de pó e barro em escala maior que as rachaduras, sem alterar a posição destas.",
+      "webgl2": [
+        "proceduralNoise_before-1920.png",
+        "proceduralNoise_after-1920.png"
+      ]
+    },
+    "normalMapping": {
+      "status": "pass",
+      "evidence": "Os canais entre telhas à esquerda do depósito de lanças ficam mais marcados e as tábuas ganham relevo sem inversão aparente nas quinas.",
+      "webgl2": [
+        "normalMapping_before-1920.png",
+        "normalMapping_after-1920.png"
+      ]
+    },
+    "roughnessMap": {
+      "status": "pass",
+      "evidence": "O tampo e as três peças metálicas da oficina inferior esquerda ganham brilho localizado, enquanto o barro mantém reflexos largos e a palha vizinha continua fosca.",
+      "webgl2": [
+        "roughnessMap_before-1920.png",
+        "roughnessMap_after-1920.png"
+      ]
+    },
+    "ambientOcclusion": {
+      "status": "pass",
+      "evidence": "Ganham sombra o encontro entre as águas do telhado e o vão da varanda a oeste do açude, sem criar borda clara. As manchas sob os postes já existiam antes.",
+      "webgl2": [
+        "ambientOcclusion_before-1920.png",
+        "ambientOcclusion_after-1920.png"
+      ]
+    },
+    "softShadows": {
+      "status": "pass",
+      "evidence": "O contorno recortado sob a cerca de lanças e o paiol se suaviza e preserva os vãos. A penumbra ainda é larga nos apoios finos.",
+      "webgl2": [
+        "softShadows_before-1920.png",
+        "softShadows_after-1920.png"
+      ]
+    },
+    "subsurfaceScattering": {
+      "status": "na",
+      "evidence": "A câmera de estratégia não resolve pele translúcida nem folhas em contraluz."
+    },
+    "planarReflection": {
+      "status": "na",
+      "evidence": "O açude é raso e turvo, com reflexo local de juncos, sem espelho plano na referência."
+    },
+    "waterCaustics": {
+      "status": "na",
+      "evidence": "O fundo lodoso não expõe receptores submersos de luz focalizada."
+    },
+    "fresnelRim": {
+      "status": "pass",
+      "evidence": "Aparecem cristas claras descontínuas entre o guincho e a bandeira do açude, sem clarear a margem nem apagar o reflexo dos juncos.",
+      "webgl2": [
+        "fresnelRim_before-1920.png",
+        "fresnelRim_after-1920.png"
+      ]
+    },
+    "volumetricFog": {
+      "status": "na",
+      "evidence": "O vale tem céu aberto sem feixes em meio volumétrico e a névoa é de sigilo."
+    },
+    "emissiveBloom": {
+      "status": "na",
+      "evidence": "A referência diurna não apresenta emissores intensos com halos."
+    },
+    "acesToneMapping": {
+      "status": "pass",
+      "evidence": "AgX reduz o amarelo intenso de ACES na estrada e nos chapéus, preservando a divisão entre os tons de barro e as faces iluminadas.",
+      "webgl2": [
+        "acesToneMapping_before-1920.png",
+        "acesToneMapping_after-1920.png"
+      ]
+    }
+  }
+}

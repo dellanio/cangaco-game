@@ -1,0 +1,92 @@
+[
+  {
+    "n": "choque",
+    "tick": 56,
+    "px": 32,
+    "barras": 0,
+    "movidas": 0,
+    "antes": 0,
+    "depois": 0
+  },
+  {
+    "n": "passo0",
+    "tick": 57,
+    "px": 56,
+    "barras": 0,
+    "movidas": 0,
+    "antes": 0,
+    "depois": 0
+  },
+  {
+    "n": "passo1",
+    "tick": 58,
+    "px": 56,
+    "barras": 0,
+    "movidas": 0,
+    "antes": 0,
+    "depois": 0
+  },
+  {
+    "n": "passo2",
+    "tick": 59,
+    "px": 56,
+    "barras": 0,
+    "movidas": 0,
+    "antes": 0,
+    "depois": 0
+  },
+  {
+    "n": "passo3",
+    "tick": 60,
+    "px": 56,
+    "barras": 0,
+    "movidas": 0,
+    "antes": 0,
+    "depois": 0
+  },
+  {
+    "n": "passo4",
+    "tick": 61,
+    "px": 56,
+    "barras": 0,
+    "movidas": 0,
+    "antes": 0,
+    "depois": 0
+  },
+  {
+    "n": "passo5",
+    "tick": 62,
+    "px": 56,
+    "barras": 0,
+    "movidas": 0,
+    "antes": 0,
+    "depois": 0
+  },
+  {
+    "n": "passo6",
+    "tick": 63,
+    "px": 56,
+    "barras": 0,
+    "movidas": 0,
+    "antes": 0,
+    "depois": 0
+  },
+  {
+    "n": "longe",
+    "tick": 62,
+    "px": 22,
+    "barras": 0,
+    "movidas": 0,
+    "antes": 0,
+    "depois": 0
+  },
+  {
+    "n": "grande",
+    "tick": 44,
+    "px": 23,
+    "barras": 0,
+    "movidas": 0,
+    "antes": 0,
+    "depois": 0
+  }
+]

@@ -137,7 +137,7 @@ export function criarSinais(cena: Scene, a: Ambiente, fracao: IUniform<number>, 
     const rad = vista.inclinacao * Math.PI / 180;
     const escala = pxPorCelula * Math.sin(rad);
     const fila: { c: Corpo; falta: number; nivel: number; b: Reserva }[] = [];
-    const abas: Reserva[] = [], ocupadas: Reserva[] = [];
+    const abas: (Reserva & { lado: number })[] = [], ocupadas: Reserva[] = [];
     const selecionados = new Set(mao.tropa);
     // Sem seleção só as insígnias distantes precisam da projeção dos corpos.
     const medir = selecionados.size > 0 || (pxPorCelula < DE_LONGE_PX && bandos.length > 0);
@@ -151,7 +151,7 @@ export function criarSinais(cena: Scene, a: Ambiente, fracao: IUniform<number>, 
       // Só os corpos visíveis participam. Fora do quadro, a marca
       // continua na sua âncora em vez de se prender à borda da tela.
       if (p.x + b.rx >= 0 && p.x - b.rx <= vista.largura && p.y >= -escala * 1.4 && p.y <= vista.altura) {
-        abas.push({ x: p.x, y: p.y + escala * 0.31, rx: pxPorCelula * 0.15, ry: escala * 0.12 });
+        abas.push({ lado: c.lado, x: p.x, y: p.y + escala * 0.31, rx: pxPorCelula * 0.15, ry: escala * 0.12 });
       }
       if (!selecionados.has(c.id)) continue;
       const u = e.unidades.porId[c.id];
@@ -192,8 +192,8 @@ export function criarSinais(cena: Scene, a: Ambiente, fracao: IUniform<number>, 
     const m = MEIO_SIMBOLO_PX / pxPorCelula;
     // A reserva das abas cresce até cobrir o tronco e o raio das armas.
     for (const aba of abas) {
-      aba.rx += 0.14 * pxPorCelula;
-      aba.ry += 0.23 * pxPorCelula;
+      aba.rx += 0.19 * pxPorCelula;
+      aba.ry += 0.28 * pxPorCelula;
     }
     for (const b of bandos) {
       let n = 0; let x0 = 0; let z0 = 0; let x1 = 0; let z1 = 0;
@@ -203,7 +203,7 @@ export function criarSinais(cena: Scene, a: Ambiente, fracao: IUniform<number>, 
       const x = (x0 + (x1 - x0) * fracao.value) / n;
       const z = (z0 + (z1 - z0) * fracao.value) / n;
       const p = projetar(vista, x, altura(x, z), z);
-      const { dx, dy } = lugarDaInsignia(p.x, p.y, vista.largura, vista.altura, barras, abas, discos);
+      const { dx, dy } = lugarDaInsignia(p.x, p.y, vista.largura, vista.altura, barras, abas, discos, b.lado);
       discos.push({ x: p.x + dx, y: p.y + dy, rx: MEIO_SIMBOLO_PX, ry: MEIO_SIMBOLO_PX });
       vidas.por(MARCA.classe, x0 / n, z0 / n, x1 / n, z1 / n, m, m / seno, dy / (seno * pxPorCelula),
         cor.r, cor.g, cor.b, 1, CLASSES.indexOf(b.classe), dx / pxPorCelula);
