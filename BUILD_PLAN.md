@@ -12414,3 +12414,7 @@ Preservar a referência do operador, o sol ao sul e a simulação. Dar espessura
 ## K-TELA-RV30-BARRAS · Separar as barras em colisão
 
 Decisão do operador na RV30. Manter todas as barras existentes, reservar primeiro o lugar das unidades selecionadas, reposicionar as que colidem sem perder a associação com o soldado e conservar o valor, a cor e o sigilo. Testar vários feridos na mesma coluna, câmera distante, movimento e enquadramento perto da borda. Repetir a avaliação com capturas novas mantendo a referência artística.
+
+## K-TELA-RV31 · Insígnias, açude e vegetação
+
+Preservar a referência do operador e a simulação. Separar insígnias, armas e barras no combate distante, mantendo todos os indicadores, a prioridade de seleção e o sigilo. Suavizar as projeções escuras sobre a água sem retirar a sombra do solo nem girar o sol. Alternar moitas, claros e alturas sem deslocar recursos nem bloquear caminhos. Comparar com 314e7ea em 1366 × 768 e 1920 × 1080, com sete passos de combate, teste de sobreposição e doze controles visuais. Buscar 27/30 e arte 8,5 com revisão independente e distinguir o aceite humano. Publicar em 3d/refinamento-visual-pianco.
