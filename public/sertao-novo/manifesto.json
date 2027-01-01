@@ -991,11 +991,11 @@
    "arquivo": "gente/pe.poses",
    "creditos": 0,
    "origem": "modelo proprio, feito por script",
-   "ferramenta": "Blender 5.2",
+   "ferramenta": "Blender 4.3.2",
    "script": "tools/sertao/blender/gerar_gente.py",
    "licenca": "propria do projeto",
-   "bytes": 481104,
-   "sha256": "52aeba075c9158baa7c6236442fb2e4009c969d65d7af519a180e9c3f0bb74e0"
+   "bytes": 507168,
+   "sha256": "4613501a33315d5206be2665718dcdc2ef5ae671f6b41cca71a1a2106b5fc1ba"
   },
   {
    "id": "gente/pikeman",
@@ -3734,16 +3734,16 @@
    "creditos": 0,
    "origem": "modelo proprio, feito por script",
    "acabamento": "tools/sertao/curvar-telhas.mjs",
-   "ferramenta": "Blender 5.2",
+   "ferramenta": "Blender 4.3.2",
    "script": "tools/sertao/blender/gerar_predios.py",
    "licenca": "propria do projeto",
    "triangulos": [
-    4246,
+    4462,
     1199,
     172
    ],
-   "bytes": 626876,
-   "sha256": "0b91a75f660d74f771ad8d8708b266707c3694346230ab719d860e7274c9dc84"
+   "bytes": 649840,
+   "sha256": "cf95daac2457722a2de1a70f8beba19cc53cf71b88811d4857dc64b05aa3c2fc"
   },
   {
    "id": "predios/armory_workshop",
@@ -3753,16 +3753,16 @@
    "creditos": 0,
    "origem": "modelo proprio, feito por script",
    "acabamento": "tools/sertao/curvar-telhas.mjs",
-   "ferramenta": "Blender 5.2",
+   "ferramenta": "Blender 4.3.2",
    "script": "tools/sertao/blender/gerar_predios.py",
    "licenca": "propria do projeto",
    "triangulos": [
-    2804,
+    2918,
     747,
     158
    ],
-   "bytes": 411100,
-   "sha256": "132e661e13b31d1e765fed0ab98acebe60b4ca224f77ed9454788874587fa4cb"
+   "bytes": 424352,
+   "sha256": "4de16dd940414407db7a1d1f08d35979ea015defe9434e1f37774e6df80174fb"
   },
   {
    "id": "predios/bakery",
@@ -3772,16 +3772,16 @@
    "creditos": 0,
    "origem": "modelo proprio, feito por script",
    "acabamento": "tools/sertao/curvar-telhas.mjs",
-   "ferramenta": "Blender 5.2",
+   "ferramenta": "Blender 4.3.2",
    "script": "tools/sertao/blender/gerar_predios.py",
    "licenca": "propria do projeto",
    "triangulos": [
-    3768,
-    1026,
-    142
+    3416,
+    884,
+    135
    ],
-   "bytes": 550876,
-   "sha256": "1a37e9ba1f6a19aadabcee93048dde35a708b556929408b31ac30f3b7349fe99"
+   "bytes": 498068,
+   "sha256": "b02a8c59e1f5ef06819f99011bd46c569994c5bb770f04cdecdbdfd7239b2592"
   },
   {
    "id": "predios/barracks",
@@ -3791,16 +3791,16 @@
    "creditos": 0,
    "origem": "modelo proprio, feito por script",
    "acabamento": "tools/sertao/curvar-telhas.mjs",
-   "ferramenta": "Blender 5.2",
+   "ferramenta": "Blender 4.3.2",
    "script": "tools/sertao/blender/gerar_predios.py",
    "licenca": "propria do projeto",
    "triangulos": [
-    4873,
+    4945,
     1200,
     134
    ],
-   "bytes": 690200,
-   "sha256": "082f33d68bae7a74caecef85f4587f159016dd395e40dfacf11d64a2bbcfd5a6"
+   "bytes": 698048,
+   "sha256": "9edfc9cadb77258035975e7fb1a625403ad8240c27e2f4d57abb959e1e11deda"
   },
   {
    "id": "predios/butchers",
@@ -3810,16 +3810,16 @@
    "creditos": 0,
    "origem": "modelo proprio, feito por script",
    "acabamento": "tools/sertao/curvar-telhas.mjs",
-   "ferramenta": "Blender 5.2",
+   "ferramenta": "Blender 4.3.2",
    "script": "tools/sertao/blender/gerar_predios.py",
    "licenca": "propria do projeto",
    "triangulos": [
-    3359,
+    3473,
     952,
     121
    ],
-   "bytes": 490748,
-   "sha256": "d3a1fea6f196b2062bf90659b842b595746bbe7ae05e41eebff81adf186b76d5"
+   "bytes": 504000,
+   "sha256": "ab9a94503564932fa365ac31a8695cb5c8752a5bfda75bde696cc881d4fae7c8"
   },
   {
    "id": "predios/church",
@@ -3829,16 +3829,16 @@
    "creditos": 0,
    "origem": "modelo proprio, feito por script",
    "acabamento": "tools/sertao/curvar-telhas.mjs",
-   "ferramenta": "Blender 5.2",
+   "ferramenta": "Blender 4.3.2",
    "script": "tools/sertao/blender/gerar_predios.py",
    "licenca": "propria do projeto",
    "triangulos": [
-    3410,
+    3856,
     1015,
     177
    ],
-   "bytes": 510588,
-   "sha256": "0771edd7079d272d86f78d1d6bceedc211e496f8b441281af70f64cae76bba8d"
+   "bytes": 559580,
+   "sha256": "6ed003dc335a221d49598bee595efda46219c388f7271d7b50b263b43b45e767"
   },
   {
    "id": "predios/coal_mine",
@@ -3848,16 +3848,16 @@
    "creditos": 0,
    "origem": "modelo proprio, feito por script",
    "acabamento": "tools/sertao/curvar-telhas.mjs",
-   "ferramenta": "Blender 5.2",
+   "ferramenta": "Blender 4.3.2",
    "script": "tools/sertao/blender/gerar_predios.py",
    "licenca": "propria do projeto",
    "triangulos": [
-    1633,
-    678,
-    157
+    1593,
+    796,
+    153
    ],
-   "bytes": 284596,
-   "sha256": "875b11eb595d7c31bfca0c9a1ef972e1e0dd51988493d2f1a05ff69557428305"
+   "bytes": 292624,
+   "sha256": "24d0896522ac1f478f307b1a4c092c4ce728dee2a1f6ffe5aa3ac04c494dd586"
   },
   {
    "id": "predios/farm",
@@ -3870,12 +3870,12 @@
    "script": "tools/sertao/blender/gerar_predios.py",
    "licenca": "propria do projeto",
    "triangulos": [
-    3964,
+    4188,
     1141,
     134
    ],
-   "bytes": 587084,
-   "sha256": "13d2c563b443e042d7d8844865b799ad6dc6dc39b14b6120fd64cd4b4f36c56f"
+   "bytes": 608384,
+   "sha256": "f32ce26ab1101f971a8bfc3bce803e64b03070aa28c1c5384f4dbede30c3011e"
   },
   {
    "id": "predios/fishermans",
@@ -3888,12 +3888,12 @@
    "script": "tools/sertao/blender/gerar_predios.py",
    "licenca": "propria do projeto",
    "triangulos": [
-    2607,
+    2669,
     1013,
     140
    ],
-   "bytes": 423380,
-   "sha256": "b4e4c18b20d91da2b00ec47966a743c04f5a166de04aca17b9e2ddab0597699a"
+   "bytes": 429772,
+   "sha256": "0507a3f7406e3aa1a9c6edec53e04d5083675b730e1b926822231388cc816158"
   },
   {
    "id": "predios/gold_mine",
@@ -3903,16 +3903,16 @@
    "creditos": 0,
    "origem": "modelo proprio, feito por script",
    "acabamento": "tools/sertao/curvar-telhas.mjs",
-   "ferramenta": "Blender 5.2",
+   "ferramenta": "Blender 4.3.2",
    "script": "tools/sertao/blender/gerar_predios.py",
    "licenca": "propria do projeto",
    "triangulos": [
-    897,
-    451,
+    1237,
+    635,
     125
    ],
-   "bytes": 170672,
-   "sha256": "c50d4e03eebfbae8f19ed1d1afc4609f9fa62286bc5337271fa40d0ca9f29182"
+   "bytes": 228776,
+   "sha256": "9c82309f9ff330b8246b0f7060651fe1db7daadb2246ef93436bcb84a7d4692e"
   },
   {
    "id": "predios/inn",
@@ -3922,7 +3922,7 @@
    "creditos": 0,
    "origem": "modelo proprio, feito por script",
    "acabamento": "tools/sertao/curvar-telhas.mjs",
-   "ferramenta": "Blender 5.2",
+   "ferramenta": "Blender 4.3.2",
    "script": "tools/sertao/blender/gerar_predios.py",
    "licenca": "propria do projeto",
    "triangulos": [
@@ -3930,8 +3930,8 @@
     1200,
     124
    ],
-   "bytes": 696092,
-   "sha256": "04b85d21a4cb0f7039ec3921114dd4488b572cf58c30ae279f4cfc8c43914cee"
+   "bytes": 696128,
+   "sha256": "f7b1f41a9b38b93501307ba8ba6ec55d358bf3800090fedee016b5c1b97e4ca9"
   },
   {
    "id": "predios/iron_mine",
@@ -3941,16 +3941,16 @@
    "creditos": 0,
    "origem": "modelo proprio, feito por script",
    "acabamento": "tools/sertao/curvar-telhas.mjs",
-   "ferramenta": "Blender 5.2",
+   "ferramenta": "Blender 4.3.2",
    "script": "tools/sertao/blender/gerar_predios.py",
    "licenca": "propria do projeto",
    "triangulos": [
-    1347,
-    531,
+    1787,
+    711,
     164
    ],
-   "bytes": 237072,
-   "sha256": "0d87ebdd0414711c9cc177d7d0c39a1089ae66549fc6c7c4dce2cab71efcee4c"
+   "bytes": 304420,
+   "sha256": "565c29e252abc5e3660bd31d596679c293f4b34d25de791aa2a4f1f648d561fe"
   },
   {
    "id": "predios/iron_smithy",
@@ -3960,16 +3960,16 @@
    "creditos": 0,
    "origem": "modelo proprio, feito por script",
    "acabamento": "tools/sertao/curvar-telhas.mjs",
-   "ferramenta": "Blender 5.2",
+   "ferramenta": "Blender 4.3.2",
    "script": "tools/sertao/blender/gerar_predios.py",
    "licenca": "propria do projeto",
    "triangulos": [
-    2801,
+    2925,
     857,
     173
    ],
-   "bytes": 430284,
-   "sha256": "231b9aed00024a73942cb704c81fd9b4e6a51f470bcc9b1a9a4bb05a088ec5fa"
+   "bytes": 444952,
+   "sha256": "575aea014e376068d559f5cbd583d864b66ab253b8afcfac5cfd720637b42160"
   },
   {
    "id": "predios/marketplace",
@@ -3979,7 +3979,7 @@
    "creditos": 0,
    "origem": "modelo proprio, feito por script",
    "acabamento": "tools/sertao/curvar-telhas.mjs",
-   "ferramenta": "Blender 5.2",
+   "ferramenta": "Blender 4.3.2",
    "script": "tools/sertao/blender/gerar_predios.py",
    "licenca": "propria do projeto",
    "triangulos": [
@@ -3987,8 +3987,8 @@
     1164,
     162
    ],
-   "bytes": 638508,
-   "sha256": "ecdb2d2f3fd659a3abc404113e0dca7016aa65fa24165060bc691beb7cf2368f"
+   "bytes": 638544,
+   "sha256": "db587b24d115c0ec63ce01a95f33eb689f4c0f64725c87450025401ec38b3ce5"
   },
   {
    "id": "predios/metallurgists",
@@ -3998,16 +3998,16 @@
    "creditos": 0,
    "origem": "modelo proprio, feito por script",
    "acabamento": "tools/sertao/curvar-telhas.mjs",
-   "ferramenta": "Blender 5.2",
+   "ferramenta": "Blender 4.3.2",
    "script": "tools/sertao/blender/gerar_predios.py",
    "licenca": "propria do projeto",
    "triangulos": [
-    2837,
+    2921,
     1068,
     189
    ],
-   "bytes": 457600,
-   "sha256": "d8a4be5a6ea63e339b673a4003d2c4dcce7e0df8c0e750e12693d4afcedb539e"
+   "bytes": 466044,
+   "sha256": "578c6bdf1ade9c89c7794ee3d5d4357689a8ad8d0b2dad2eedf5c7130ba3c11a"
   },
   {
    "id": "predios/mill",
@@ -4017,16 +4017,16 @@
    "creditos": 0,
    "origem": "modelo proprio, feito por script",
    "acabamento": "tools/sertao/curvar-telhas.mjs",
-   "ferramenta": "Blender 5.2",
+   "ferramenta": "Blender 4.3.2",
    "script": "tools/sertao/blender/gerar_predios.py",
    "licenca": "propria do projeto",
    "triangulos": [
-    3998,
+    4060,
     1023,
     200
    ],
-   "bytes": 580828,
-   "sha256": "401390e0a75137b56cd3429a74b3fe9542e7b1de3873282ec89a1d7a905a69cb"
+   "bytes": 587632,
+   "sha256": "38e2c26e4ba6765631624613ca423f65e53e29e4647bfacf30276c1baaf62807"
   },
   {
    "id": "predios/quarry",
@@ -4039,12 +4039,12 @@
    "script": "tools/sertao/blender/gerar_predios.py",
    "licenca": "propria do projeto",
    "triangulos": [
-    2057,
+    2119,
     822,
     130
    ],
-   "bytes": 341944,
-   "sha256": "6061c35df3b427b8b0fdcab8b5c51aa45b732c9b220f38f630f6501b8e048284"
+   "bytes": 348436,
+   "sha256": "53432c45f7b7de01ab25faa3586aba8e7d23ce61093c964d20d6afd761a7c3c1"
   },
   {
    "id": "predios/reservoir",
@@ -4054,7 +4054,7 @@
    "creditos": 0,
    "origem": "modelo proprio, feito por script",
    "acabamento": "tools/sertao/curvar-telhas.mjs",
-   "ferramenta": "Blender 5.2",
+   "ferramenta": "Blender 4.3.2",
    "script": "tools/sertao/blender/gerar_predios.py",
    "licenca": "propria do projeto",
    "triangulos": [
@@ -4062,8 +4062,8 @@
     712,
     196
    ],
-   "bytes": 280124,
-   "sha256": "1706d943cc5bdb5a73da7d92cdc3b5bacd058aa41682bffe8ecb1202fe8c359e"
+   "bytes": 280160,
+   "sha256": "e99ea883493325d842f5978670f57812f7fe1a44ef5be0a5e2e363f3549a2241"
   },
   {
    "id": "predios/sawmill",
@@ -4073,16 +4073,16 @@
    "creditos": 0,
    "origem": "modelo proprio, feito por script",
    "acabamento": "tools/sertao/curvar-telhas.mjs",
-   "ferramenta": "Blender 5.2",
+   "ferramenta": "Blender 4.3.2",
    "script": "tools/sertao/blender/gerar_predios.py",
    "licenca": "propria do projeto",
    "triangulos": [
-    2945,
+    3027,
     792,
     144
    ],
-   "bytes": 426580,
-   "sha256": "85f4aa0afd61153e3673d0a8948b0063924a75777a8df04f01f71b26f87f7ac3"
+   "bytes": 435896,
+   "sha256": "0992bee9b71daf411f93aa03a9870f2f7064052a9f2d905ae7badc7da1e38c3f"
   },
   {
    "id": "predios/schoolhouse",
@@ -4092,7 +4092,7 @@
    "creditos": 0,
    "origem": "modelo proprio, feito por script",
    "acabamento": "tools/sertao/curvar-telhas.mjs",
-   "ferramenta": "Blender 5.2",
+   "ferramenta": "Blender 4.3.2",
    "script": "tools/sertao/blender/gerar_predios.py",
    "licenca": "propria do projeto",
    "triangulos": [
@@ -4100,8 +4100,8 @@
     961,
     130
    ],
-   "bytes": 677888,
-   "sha256": "6392c84da101cc8b7bff2b632351a007b1979ea583919007dc18e55d9f41b290"
+   "bytes": 677924,
+   "sha256": "b8ad12dafe7537bae2aeb3be273960a00b87c455bfde3197f0658844fc827b38"
   },
   {
    "id": "predios/stables",
@@ -4114,12 +4114,12 @@
    "script": "tools/sertao/blender/gerar_predios.py",
    "licenca": "propria do projeto",
    "triangulos": [
-    2761,
-    886,
-    192
+    2645,
+    938,
+    188
    ],
-   "bytes": 420172,
-   "sha256": "7c6a00ba289e006ebb6ad6289d3c414b267ea82a34f77a6095ed99f4c33d39aa"
+   "bytes": 415688,
+   "sha256": "7fa93df2be1091b7be0dc53c81a05240c26615e74a6313b456d3d895fbd45420"
   },
   {
    "id": "predios/storehouse",
@@ -4129,7 +4129,7 @@
    "creditos": 0,
    "origem": "modelo proprio, feito por script",
    "acabamento": "tools/sertao/curvar-telhas.mjs",
-   "ferramenta": "Blender 5.2",
+   "ferramenta": "Blender 4.3.2",
    "script": "tools/sertao/blender/gerar_predios.py",
    "licenca": "propria do projeto",
    "triangulos": [
@@ -4137,8 +4137,8 @@
     1145,
     94
    ],
-   "bytes": 687868,
-   "sha256": "9d7e360927d7dd63f0a5a3de868a34794b485c29a7f6eb6a361eadeb21f1849b"
+   "bytes": 687904,
+   "sha256": "3eae5570dbeff0d8570d97a216c432c73e6a260a57882ada2d9dcfed7e99939a"
   },
   {
    "id": "predios/swine_farm",
@@ -4148,16 +4148,16 @@
    "creditos": 0,
    "origem": "modelo proprio, feito por script",
    "acabamento": "tools/sertao/curvar-telhas.mjs",
-   "ferramenta": "Blender 5.2",
+   "ferramenta": "Blender 4.3.2",
    "script": "tools/sertao/blender/gerar_predios.py",
    "licenca": "propria do projeto",
    "triangulos": [
-    2498,
+    2550,
     1164,
     200
    ],
-   "bytes": 431072,
-   "sha256": "57ee95bd45f0bd93a0afc2bce73d63fdd6d719482ce68445e649b6b19fc309e0"
+   "bytes": 436052,
+   "sha256": "7d8dbdc35a9dbf3f43042fef78a67f6a498555db97e5ad6c1313d75c0ad6a5a9"
   },
   {
    "id": "predios/tannery",
@@ -4174,8 +4174,8 @@
     626,
     175
    ],
-   "bytes": 284820,
-   "sha256": "79e33a34c641dd0069cd1d6bf3c912c98cc9550f96eada48e1d4b55c0e5a35c6"
+   "bytes": 284856,
+   "sha256": "d2ebc6f8efa45fdc1ea90989c3b2175e64777c148640ded77cc55992800e5429"
   },
   {
    "id": "predios/town_hall",
@@ -4185,16 +4185,16 @@
    "creditos": 0,
    "origem": "modelo proprio, feito por script",
    "acabamento": "tools/sertao/curvar-telhas.mjs",
-   "ferramenta": "Blender 5.2",
+   "ferramenta": "Blender 4.3.2",
    "script": "tools/sertao/blender/gerar_predios.py",
    "licenca": "propria do projeto",
    "triangulos": [
-    2867,
+    2979,
     909,
     168
    ],
-   "bytes": 439072,
-   "sha256": "bf0bf0e19b4f55f6c6be5d649aad2383be5852d44684030c972a4f9f52548786"
+   "bytes": 453248,
+   "sha256": "82942c1ffc209c95e587485a8985d8c11efea1fb675d893b5745cb203ebddf28"
   },
   {
    "id": "predios/watchtower",
@@ -4204,7 +4204,7 @@
    "creditos": 0,
    "origem": "modelo proprio, feito por script",
    "acabamento": "tools/sertao/curvar-telhas.mjs",
-   "ferramenta": "Blender 5.2",
+   "ferramenta": "Blender 4.3.2",
    "script": "tools/sertao/blender/gerar_predios.py",
    "licenca": "propria do projeto",
    "triangulos": [
@@ -4212,8 +4212,8 @@
     476,
     112
    ],
-   "bytes": 446956,
-   "sha256": "bd0d20f5abe8f67f27dc115972e0d7fa5f6064d5bb833db6b6aa34a93f26491e"
+   "bytes": 446988,
+   "sha256": "d87839e3fb6d41685996b74e79ef6395b5fccfaee35d4795031f8a278bfde823"
   },
   {
    "id": "predios/weapon_smithy",
@@ -4223,16 +4223,16 @@
    "creditos": 0,
    "origem": "modelo proprio, feito por script",
    "acabamento": "tools/sertao/curvar-telhas.mjs",
-   "ferramenta": "Blender 5.2",
+   "ferramenta": "Blender 4.3.2",
    "script": "tools/sertao/blender/gerar_predios.py",
    "licenca": "propria do projeto",
    "triangulos": [
-    2981,
+    3125,
     929,
     179
    ],
-   "bytes": 451064,
-   "sha256": "12b008a54b0783c37f9b1ed80b9026857b5b86ee52d07649c4a2b35e92b9223d"
+   "bytes": 468712,
+   "sha256": "e2f7d0ca3ee1d32c3ba2ba3c21cfb517be48e9f669e44edfcef33419c117656f"
   },
   {
    "id": "predios/weapons_workshop",
@@ -4245,12 +4245,12 @@
    "script": "tools/sertao/blender/gerar_predios.py",
    "licenca": "propria do projeto",
    "triangulos": [
-    2652,
+    2796,
     1076,
     172
    ],
-   "bytes": 437272,
-   "sha256": "178714e09ce445a88b5199205ad7dcd719914e31f6e47b9ef182087263892e4f"
+   "bytes": 452836,
+   "sha256": "480402349a8b5cccb23e3b896097747f0f0659b7bff6c0ba5f9320202c8102f2"
   },
   {
    "id": "predios/wineyard",
@@ -4267,8 +4267,8 @@
     880,
     181
    ],
-   "bytes": 422808,
-   "sha256": "6887efbe75f984655eaec75544bfc7bfcd6239b92df4b8a2b0270928cba19d16"
+   "bytes": 422840,
+   "sha256": "6786d5da4ec28a26eb4f4186ca1cd1352ded0248f387783404dbdfba995f8637"
   },
   {
    "id": "predios/woodcutters",
@@ -4281,12 +4281,12 @@
    "script": "tools/sertao/blender/gerar_predios.py",
    "licenca": "propria do projeto",
    "triangulos": [
-    2164,
-    796,
-    193
+    2338,
+    816,
+    159
    ],
-   "bytes": 338880,
-   "sha256": "4b3ff5adc0cc35457f6102e49624f2eaf685b099b554f84ebdae2c6c76d08eea"
+   "bytes": 357352,
+   "sha256": "6ff45ff2fa4c02c1079b9b0b38c62eb88b7e49cf87994f3c8d17b5e8dc060f3b"
   },
   {
    "id": "retratos-da-campanha/antonio",

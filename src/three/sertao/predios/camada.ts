@@ -119,7 +119,8 @@ export function criarCamadaDePredios(familia: FamiliaDePecas, acervo: Acervo, al
         const i = pecas.get(v.tipo);
         if (i === undefined || fora(v.lote)) continue;
         const c = corDoBando(v.lado);
-        familia.por(i, v.cx, alturas.em(v.cx, v.cz), v.cz, 0, v.obra, v.dano, v.giro, 1, c.r, c.g, c.b, -1);
+        const movimento = v.tipo === 'stables' ? (v.anda ? 0.26 * (1 - Math.cos(2 * Math.PI * v.giro)) : 0) : v.giro;
+        familia.por(i, v.cx, alturas.em(v.cx, v.cz), v.cz, 0, v.obra, v.dano, movimento, 1, c.r, c.g, c.b, -1);
       }
       for (const v of ruinas) {
         const i = pecas.get(v.tipo);

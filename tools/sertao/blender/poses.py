@@ -480,7 +480,28 @@ def _classe(nome, b, ataque, seg, golpe, bracos):
     }
 
 
+def amassar(t):
+    """Erguer, dobrar e comprimir a massa com o peso dos dois braços."""
+    a = pose(CIVIL, maoD=(-.095,-.17,.68), maoE=(.085,-.17,.68),
+             tronco=(7,0,-3), cabeca=(-7,0,0))
+    b = pose(a, maoD=(-.10,-.25,.49), maoE=(.10,-.25,.49), tronco=(27,0,0), quadril=(0,.03,-.05))
+    c = pose(b, maoD=(-.08,-.30,.46), maoE=(.08,-.30,.46), tronco=(34,0,3))
+    d = pose(a, maoD=(-.12,-.13,.52), maoE=(.10,-.14,.54), tronco=(18,0,-7))
+    return chaves(t, [(0,a),(.30,b,'golpe'),(.47,c),(.72,d),(.95,a)])
+
+
+def alimentar(t):
+    """Apanhar o feixe de um lado e soltá-lo no cocho com os dois braços."""
+    a = pose(CIVIL, maoD=(-.22,-.11,.41), maoE=(-.08,-.14,.43), tronco=(29,0,-24))
+    b = pose(a, maoD=(-.11,-.18,.68), maoE=(.08,-.20,.68), tronco=(5,0,0))
+    c = pose(b, maoD=(-.08,-.27,.49), maoE=(.10,-.26,.45), tronco=(27,0,10))
+    d = pose(c, maoD=(-.17,-.22,.40), maoE=(.18,-.22,.4), tronco=(32,0,12))
+    return chaves(t, [(0,a),(.32,b),(.55,c),(.69,d),(.84,b)])
+
+
 PE = {
+    'civil.amassar': (amassar, 26, 1.45, True, None),
+    'civil.alimentar': (alimentar, 32, 2.15, True, None),
     'civil.parado': (lambda t: respirando(t, CIVIL), 24, 3.4, True, None),
     'civil.andar': (lambda t: andando(t, CIVIL), 24, 1.0, True, None),
     'civil.marchar': (lambda t: marchando(t, CIVIL), 24, .56, True, None),

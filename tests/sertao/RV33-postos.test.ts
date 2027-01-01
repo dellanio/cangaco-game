@@ -1,0 +1,74 @@
+import { abrirTela, acervoDoDisco } from './apoio';
+import { describe, expect, it } from 'vitest';
+import { gameData } from '../../src/sim/data';
+import { completarObra } from '../../src/sim/state';
+import type { GameState, PredioCompleto, Unidade } from '../../src/sim/state';
+import { campoAberto, campoVazio, com, soldado } from '../helpers/campo-de-batalha';
+
+const base = campoVazio();
+const canto = campoAberto(base, 18, 14);
+const lugar = { gx: canto.gx + 7, gy: canto.gy + 6 };
+const oficioDe = (tipo: string): string => gameData.predios.find((p) => p.id === tipo)!.trabalhador!;
+
+/** Uma casa sozinha, com o mestre la dentro. A oficina de encomenda ja nasce com pedido de tudo. */
+function casa(tipo: string, muda: Partial<PredioCompleto> = {}): GameState {
+  const receita = gameData.producao.receitas[tipo]!;
+  const p = completarObra({ id: 'casa', lado: 0, tipo, ...lugar, estado: 'obra', hp: gameData.predios.find((q) => q.id === tipo)!.hp, obra: { faltam: {}, nivelamento: 0 } });
+  const mestre: Unidade = { ...soldado('mestre', oficioDe(tipo), 0, lugar.gx, lugar.gy), fsm: 'trabalhando' };
+  const cheia: PredioCompleto = {
+    ...p, ocupante: 'mestre',
+    estoque: { entrada: { ...p.estoque.entrada, ...Object.fromEntries(Object.keys(receita.entra).map((m) => [m, 5])) }, saida: { ...p.estoque.saida } },
+    producao: p.producao === null ? null : { ...p.producao, ...(receita.escolheSaida ? { escolha: { cota: Object.fromEntries(Object.keys(receita.sai).map((m) => [m, 9])), proxima: 0 } } : {}) },
+    ...muda,
+  };
+  return { ...com(base, mestre), predios: { porId: { casa: cheia }, ordem: ['casa'] } };
+}
+const aCasa = (s: GameState): PredioCompleto => s.predios.porId['casa'] as PredioCompleto;
+
+describe('RV33 • trabalhadores na fachada', () => {
+  it('os 30 modelos têm posto de trabalho', () => {
+    const a = acervoDoDisco();
+    expect(gameData.predios).toHaveLength(30);
+    for (const p of gameData.predios) expect(a.predios.get(p.id)?.ancoras['posto'], p.id).toBeDefined();
+  });
+  it('as 30 casas mostram o gesto no próprio lado e não revelam o ocupante adversário', () => {
+    const t = abrirTela(0, lugar.gx, lugar.gy);
+    for (const def of gameData.predios) {
+      const p = completarObra({ id: 'casa', lado: 0, tipo: def.id, ...lugar, estado: 'obra', hp: def.hp, obra: { faltam: {}, nivelamento: 0 } });
+      const trabalhador = def.trabalhador;
+      const unidade: Unidade = { ...soldado('mestre', trabalhador ?? 'laborer', 0, lugar.gx, lugar.gy), fsm: 'trabalhando' };
+      const coleta = gameData.producao.receitas[p.tipo]?.colheita;
+      const progresso = coleta ? coleta.ticksDeDescanso + coleta.ticksNoTile + 1 : 1;
+      const pronta = { ...p, ocupante: trabalhador ? unidade.id : null, producao: p.producao ? { ...p.producao, progresso } : null };
+      const s = { ...(trabalhador ? com(base, unidade) : base), predios: { porId: { casa: pronta }, ordem: ['casa'] } };
+      t.passo(s);
+      const g = t.mundo.gente;
+      expect(g.postos.map(c => c.id), def.id).toEqual([trabalhador ? 'mestre' : 'posto-casa']);
+      expect(g.vivos.size, def.id).toBe(0);
+      t.passo({ ...s, predios: { ...s.predios, porId: { casa: { ...pronta, lado: 1 } } } });
+      expect(g.postos, def.id).toHaveLength(0);
+    }
+    t.mundo.descartar();
+  });
+  it.each([['bakery', 'amassar'], ['stables', 'alimentar']] as const)('%s usa o mestre só durante produção interna', (tipo, gesto) => {
+    const s = casa(tipo);
+    const t = abrirTela(0, lugar.gx, lugar.gy);
+    const g = t.mundo.gente;
+    t.passo(s); t.quadro();
+    expect(g.vivos.has('mestre')).toBe(false);
+    expect(g.postos.map(c => c.nome)).toEqual(['civil.' + gesto]);
+    const fase = g.postos[0]!.fase0;
+    t.passo({ ...s, tick: s.tick + 1 });
+    expect(g.postos[0]!.fase0).not.toBe(fase);
+    t.passo(casa(tipo, { pausado: true }));
+    expect(g.postos).toHaveLength(0);
+    t.passo(casa(tipo, { ocupante: null }));
+    expect(g.postos).toHaveLength(0);
+    t.passo({ ...s, unidades: { ...s.unidades, porId: { mestre: { ...s.unidades.porId['mestre']!, fsm: 'esperando_insumo' } } } });
+    expect(g.postos).toHaveLength(0);
+    const obra = { ...aCasa(s), estado: 'obra' as const, hp: 30, obra: { faltam: {}, nivelamento: 0 } };
+    t.passo({ ...s, predios: { ...s.predios, porId: { casa: obra } } });
+    expect(g.postos).toHaveLength(0);
+    t.mundo.descartar();
+  });
+});

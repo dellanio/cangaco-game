@@ -1,4 +1,5 @@
 // A gente toda: le o estado uma vez por passo, guarda de onde a onde cada corpo vai, e a placa anima o meio do caminho.
+import { preencherPostos } from './postos';
 import type { IUniform, Scene } from 'three';
 import { unidadesInvisiveis } from '../../../tela/visibilidade';
 import { gameData } from '../../../sim/data';
@@ -27,6 +28,7 @@ const HZ = gameData.tempo.tickHz;
 export interface CamadaDeGente {
   /** Os corpos vivos a vista, por id: seleção, vida e sons leem daqui onde cada um esta desenhado. */
   readonly vivos: ReadonlyMap<string, Corpo>;
+  readonly postos: readonly Corpo[];
   readonly mortos: readonly { readonly corpo: Corpo; idade: number }[];
   readonly semModelo: ReadonlySet<string>;
   /** O nivel de detalhe em que a gente esta desenhada agora: 0 e o mais perto. So para diagnostico. */
@@ -44,6 +46,7 @@ export function criarCamadaDeGente(cena: Scene, a: Ambiente, acervo: Acervo, fra
   const corpos = new FamiliaDeGente(cena, a, fracao, acervo.gente, acervo.poses.pe);
   const cargas = new FamiliaDeGente(cena, a, fracao, acervo.mercadorias, acervo.poses.pe, { osso: CARGA, escala: 1 });
   const vivos = new Map<string, Corpo>();
+  const postos: Corpo[] = [];
   const mortos: { corpo: Corpo; idade: number }[] = [];
   const semModelo = new Set<string>();
   const apanharam = new Map<string, Golpe>();
@@ -60,7 +63,7 @@ export function criarCamadaDeGente(cena: Scene, a: Ambiente, acervo: Acervo, fra
   const clipesDe = (c: Corpo): Acervo['poses']['pe']['clipes'] => acervo.poses[c.familia].clipes;
 
   return {
-    vivos, mortos, semModelo,
+    vivos, postos, mortos, semModelo,
     sincronizar(antes, estado, visao, golpes) {
       apanharam.clear(); escaparam.clear(); morreram.clear();
       if (antes !== null) for (const e of estado.events) {
@@ -81,6 +84,7 @@ export function criarCamadaDeGente(cena: Scene, a: Ambiente, acervo: Acervo, fra
         if (golpe !== undefined && visao.vejo(c.x1, c.z1)) { cair(c, clipesDe(c), HZ, 0); if (golpe !== null) virarParaCair(c, golpe.dx, golpe.dz); mortos.push({ corpo: c, idade: 0 }); }
       }
       const dentro = unidadesInvisiveis(estado);
+      preencherPostos(postos, estado, visao, dentro, acervo);
       for (const id of estado.unidades.ordem) {
         const u = estado.unidades.porId[id];
         if (u === undefined) continue;
@@ -114,12 +118,13 @@ export function criarCamadaDeGente(cena: Scene, a: Ambiente, acervo: Acervo, fra
         corpos.por(c.tipo, c);
         if (c.carga !== null) { if (cargas.tem(c.carga)) cargas.por(c.carga, c); else semModelo.add(`carga:${c.carga}`); }
       }
+      for (const c of postos) if (aVista(c)) corpos.por(c.tipo, c);
       for (const m of mortos) if (aVista(m.corpo)) corpos.por(m.corpo.tipo, m.corpo);
       corpos.enviar(); cargas.enviar();
       // o proximo quadro ja escolhe o nivel com a conta certa
       multidao = ehMultidao(corpos.quantos, multidao);
     },
-    reiniciar() { vivos.clear(); mortos.length = 0; semModelo.clear(); multidao = false; sujo = true; },
+    reiniciar() { vivos.clear(); postos.length = 0; mortos.length = 0; semModelo.clear(); multidao = false; sujo = true; },
     get nivel() { return nivel; },
     get fatias() { return [corpos.fatias, cargas.fatias]; },
     descartar() { corpos.descartar(); cargas.descartar(); },

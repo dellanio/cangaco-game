@@ -12,6 +12,7 @@ sys.path.insert(0, AQUI)
 from casa import marcos  # noqa: E402
 from malha import Malha, gravar_glb  # noqa: E402
 from acervo_de_predios import PREDIOS  # noqa: E402
+from fachadas import acabamentos
 
 TETO = (5000, 1200, 200)
 RAIZ = os.path.normpath(os.path.join(AQUI, '..', '..', '..'))
@@ -29,6 +30,7 @@ def main():
         for nivel in (0, 1, 2):
             m = Malha(ident, nivel)
             desenhar(m)
+            acabamentos(m)
             marcos(m, largo, fundo)
             m.poupar()
             m.entortar()

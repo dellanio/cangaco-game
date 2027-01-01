@@ -4392,3 +4392,10 @@ Próximo experimento proposto · Aplicar um contorno fino só ao soldado selecio
 Mundo original com 3706 testes aprovados e 53 ignorados. Mundo transladado com 3702 aprovados e 61 ignorados. Testes de ponteiro nos 15 controles da construção, zoom manual preservado, 28 quantidades no estoque normal e com seis dígitos, quatro cantos do mapa e abertura da missão Piancó nas duas resoluções. Chromium com WebGL 2 por SwiftShader, sem a fonte externa e sem teste em GPU física. As contagens de desenho não medem FPS.
 
 [Estudo e comparativo](docs/refinamento-visual/evidencias/RV32/estudo.md)
+
+## 2027-01-01 · RV33 · Primeira passagem de fachadas e ofícios
+
+- Descompactei o pacote do operador e registrei as vistas escolhidas e as lacunas em `docs/refinamento-visual/evidencias/RV33/estudo.md`. Nenhuma dependência do atlas HTML.
+- Regerei os 30 modelos em três níveis. A Padaria e a Cocheira são os pilotos de contato com massa e cocho. O lote de pessoas desenha o ocupante interno sem incluí-lo entre os alvos selecionáveis. Oito prédios de serviço usam atendimento decorativo. A simulação permanece intacta.
+- Inspecionei o motor WebGL 2 em cenário controlado. Corrigi cinco passagens, restaurei o forno, dei dano às tesouras da mina e separei a cabeça do cavalo do chapéu do criador. A prova de construção e de trabalho está na pasta do estudo. O teste RV33 cobre os postos dos 30 tipos, sigilo por lado, pausa e falta de insumos.
+- Em aberto ficam o acabamento individual das outras 28 casas, a revisão de contato e oclusão em diferentes distâncias e a aprovação visual. Esta é uma entrega de desenvolvimento sem encerramento de feature.

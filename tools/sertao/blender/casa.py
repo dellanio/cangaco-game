@@ -353,6 +353,17 @@ def telhado_duas_aguas(m, x0, x1, y0, y1, z, zc, mat='telha', beiral=0.2, oitao=
             # O alpendre já protege a entrada. Recuar a ponta sobre a verga.
             beiral = 0.065
     yc = y0 + (y1 - y0) * meio
+    # Frechais e cumeeira sustentam as tesouras enquanto a taipa ainda não subiu.
+    if m.nivel == 0 and not getattr(m,'de_cenario',False) and m.nome not in ('storehouse','schoolhouse','inn','barracks'):
+        with m.fase('esqueleto'):
+            inicio = len(m.faces)
+            for y,h in ((y0,z),(yc,zc),(y1,z)):
+                m.vara((x0,y,h-.055),(x1,y,h-.055),.044,lados=4,pontas=False)
+            for x in (x0+.055,x1-.055):
+                for y in (y0+.05,y1-.05):
+                    m.vara((x,y,0),(x,y,z-.045),.055,lados=4,pontas=False)
+                m.vara((x,y0,z-.055),(x,y1,z-.055),.04,lados=4,pontas=False)
+            for f in m.faces[inicio:]: f['obra']=(f['obra'][0],.71)
     cai0 = (zc - z) / (yc - y0) * beiral
     cai1 = (zc - z) / (y1 - yc) * beiral
     X0, X1 = x0 - oitao, x1 + oitao

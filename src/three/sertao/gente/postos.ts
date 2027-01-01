@@ -1,0 +1,57 @@
+// O posto pertence ao desenho da casa. Não participa de seleção, colisão, vida ou som.
+import { gameData } from '../../../sim/data';
+import { caixaDoPredio } from '../../../sim/footprint';
+import type { GameState } from '../../../sim/state';
+import type { Acervo } from '../acervo';
+import { corDoBando } from '../cores';
+import type { VisaoLocal } from '../ponte/visao-local';
+import { oficioDoPredio } from '../predios/estado';
+import { clipeDe, nascer, type Corpo } from './corpo';
+
+// Casas sem vaga na simulação têm figurantes de atendimento, nunca produtores.
+const atendimento: Readonly<Record<string, string>> = {
+  storehouse: 'laborer', schoolhouse: 'recruit', inn: 'baker', barracks: 'recruit',
+  marketplace: 'laborer', church: 'priest', reservoir: 'laborer', town_hall: 'recruit',
+};
+const gestos: Readonly<Record<string, string>> = {
+  bakery: 'amassar', stables: 'alimentar', swine_farm: 'alimentar', mill: 'colher',
+  sawmill: 'serrar', woodcutters: 'serrar', quarry: 'martelar', farm: 'colher',
+  wineyard: 'semear', fishermans: 'pescar', gold_mine: 'cavar', iron_mine: 'cavar',
+  coal_mine: 'cavar', weapons_workshop: 'serrar', armory_workshop: 'martelar',
+  metallurgists: 'bater', iron_smithy: 'martelar', weapon_smithy: 'martelar',
+  armor_smithy: 'martelar', butchers: 'bater', tannery: 'serrar', watchtower: 'parado',
+  storehouse: 'colher', schoolhouse: 'semear', inn: 'alimentar', barracks: 'semear',
+  marketplace: 'colher', church: 'segurar', reservoir: 'colher', town_hall: 'semear',
+};
+
+export function preencherPostos(postos: Corpo[], estado: GameState, visao: VisaoLocal, dentro: ReadonlySet<string>, acervo: Acervo): void {
+  postos.length = 0;
+  const clipes = acervo.poses.pe.clipes;
+  for (const id of estado.predios.ordem) {
+    const p = estado.predios.porId[id];
+    if (p?.estado !== 'completo' || p.pausado || p.lado !== visao.lado || !visao.predio(id)) continue;
+    const u = p.ocupante === null ? undefined : estado.unidades.porId[p.ocupante];
+    if (u && (u.lado !== p.lado || !dentro.has(u.id) || u.saindo !== undefined || u.fsm === 'comendo')) continue;
+    if (u && p.tipo !== 'watchtower' && !oficioDoPredio(estado, p).dentro) continue;
+    const tipo = u?.tipo ?? atendimento[p.tipo];
+    const a = acervo.predios.get(p.tipo)?.ancoras['posto'];
+    const caixa = caixaDoPredio(p, gameData);
+    const gesto = gestos[p.tipo];
+    if (!a || !caixa || !tipo || !gesto || !acervo.gente.has(tipo)) continue;
+    const x = (caixa.x0 + caixa.x1) / 2 + a.x;
+    const z = (caixa.y0 + caixa.y1) / 2 + a.z;
+    const giro = p.tipo === 'stables' ? -1.02 : a.x > 0 ? -0.21 : 0.21;
+    const c = nascer(u?.id ?? 'posto-' + id, tipo, p.lado, 'pe', 'civil',
+      { x, z, giro, clipe: null, carga: null, ferramenta: false, recarga: null }, clipes);
+    const cor = corDoBando(p.lado);
+    c.r = cor.r; c.g = cor.g; c.b = cor.b;
+    const { nome, clipe } = clipeDe(clipes, 'civil', gesto);
+    c.nome = nome; c.clipe = c.outro = clipe;
+    const duracao = gameData.tempo.tickHz * clipe.segundos * (u ? 1 : 1.7);
+    c.fase0 = c.outraFase0 = (estado.tick / duracao + c.acaso) % 1;
+    c.fase1 = c.outraFase1 = c.fase0 + 1 / duracao;
+    c.afundou = -a.y;
+    c.mostra = ['martelar', 'bater', 'serrar', 'cavar', 'pescar'].includes(gesto) ? 1 : 0;
+    postos.push(c);
+  }
+}

@@ -525,14 +525,19 @@ def cocheira(m):
         # o fundo escuro de cada baia e a palha no chao
         m.quadro((x0, y1 - 0.05, 0.06), (x1, y1 - 0.05, 0.06), (x1, y1 - 0.05, z1), (x0, y1 - 0.05, z1), 'liso', tom=tuple(q * 0.8 for q in ESCURO))
         m.quadro((x0, y0, 0.055), (x1, y0, 0.055), (x1, y1, 0.055), (x0, y1, 0.055), 'palha', tom=(0.85,) * 3)
-    palha_quatro_aguas(m, x0, x1, y0, y1, z1 + 0.03, 1.74, 0.12, 0.79)
+    telhado_duas_aguas(m, x0, x1, y0, y1, z1 + .03, 1.78, 'palha', beiral=.12, oitao=.09, tom=.76)
+    if m.nivel < 2:
+        with m.fase('objeto'):
+            m.caixa(-.89,-.61,-.67,-.39,.0,.36,'tabua')
+            for i in range(7):
+                m.vara((-.84+i*.031,-.50,.34),(-.86+i*.034,-.47,.49+.025*(i%3)),.037,mat='palha',tom=(.55,.81,.26),lados=3,pontas=False)
     with m.fase('objeto'):
         # meia porta de tabua em cada baia, menos a que esta aberta
         for i, (a, b) in enumerate(zip(baias, baias[1:])):
             if i == 1: continue
             m.caixa(a + 0.08, b - 0.08, y0 - 0.045, y0 - 0.01, 0.14, 0.60, 'tabua', tom=m.tom(1.3, 0.08), chanfro=0.01 if m.nivel == 0 else 0, eixo_u=(0, 0, 1))
         # o cavalo amarrado na trave, fora da sombra da palha: de lado, e o que diz o oficio da casa de longe
-        with m.em(Matrix.Translation((-1.20, -0.46, 0)) @ Matrix.Rotation(math.pi / 2, 4, 'Z')): bicho(m, linear('#9c6a40'), linear('#33241b'), 0.80, 0.80, False)
+        with m.em(Matrix.Translation((-1.36, -0.46, 0)) @ Matrix.Rotation(math.pi / 2, 4, 'Z')): bicho(m, linear('#9c6a40'), linear('#33241b'), 0.80, 0.80, False, (6, 7))
         # o cocho e a trave de amarrar
         m.caixa(0.70, 1.62, -0.86, -0.60, 0, 0.22, 'tronco', tom=(1.1,) * 3, chanfro=0.02 if m.nivel == 0 else 0)
         m.quadro((0.75, -0.82, 0.225), (1.57, -0.82, 0.225), (1.57, -0.64, 0.225), (0.75, -0.64, 0.225), 'liso', tom=liso('#4f7d7c'))

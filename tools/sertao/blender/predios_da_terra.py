@@ -292,7 +292,6 @@ def carvoeira(m):
         # a coberta baixa de telha escura, so sobre o sarilho
         for x in (-1.14, 0.04):
             for y in (0.04, 0.86): m.vara((x, y, 0), (x, y, 1.02 if y > 0.5 else 0.86), 0.05, lados=5 if m.nivel == 0 else 3, tom=(0.75,) * 3)
-    telhado_uma_agua(m, -1.14, 0.04, 0.02, 0.88, 0.88, 1.16, 'telha', beiral=0.10, oitao=0.12, tom=0.62)
     with m.fase('objeto'):
         corda(m, (-0.55, 0.26, 0.60), (-0.55, 0.26, 0.12), 0.012)
         # a pilha: larga, baixa e preta

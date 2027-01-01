@@ -1,5 +1,5 @@
 {
-  "predios/*": {"origem": "modelo proprio, feito por script", "acabamento": "tools/sertao/curvar-telhas.mjs", "ferramenta": "Blender 5.2", "script": "tools/sertao/blender/gerar_predios.py", "licenca": "propria do projeto"},
+  "predios/*": {"origem": "modelo proprio, feito por script", "acabamento": "tools/sertao/curvar-telhas.mjs", "ferramenta": "Blender 4.3.2", "script": "tools/sertao/blender/gerar_predios.py", "licenca": "propria do projeto"},
   "predios/weapons_workshop.glb": {"origem": "modelo proprio, feito por script", "ferramenta": "Blender 4.3.2", "script": "tools/sertao/blender/gerar_predios.py", "licenca": "propria do projeto"},
   "predios/woodcutters.glb": {"origem": "modelo proprio, feito por script", "ferramenta": "Blender 4.3.2", "script": "tools/sertao/blender/gerar_predios.py", "licenca": "propria do projeto"},
   "predios/farm.glb": {"origem": "modelo proprio, feito por script", "ferramenta": "Blender 4.3.2", "script": "tools/sertao/blender/gerar_predios.py", "licenca": "propria do projeto"},
@@ -11,6 +11,7 @@
   "cenario/*": {"origem": "modelo proprio, feito por script", "ferramenta": "Blender 5.2", "script": "tools/sertao/blender/gerar_cenario.py", "licenca": "propria do projeto"},
   "plantas/*": {"origem": "modelo proprio, feito por script", "ferramenta": "Blender 5.2", "script": "tools/sertao/blender/gerar_plantas.py", "licenca": "propria do projeto"},
   "texturas/*": {"origem": "imagem gerada e depois normalizada", "ferramenta": "Codex (imagem) + Pillow", "script": "tools/sertao/texturas.py", "prompt": "tools/sertao/arte/texturas/pedido.md", "licenca": "gerada para o projeto"},
+  "gente/pe.poses": {"origem": "modelo proprio, feito por script", "ferramenta": "Blender 4.3.2", "script": "tools/sertao/blender/gerar_gente.py", "licenca": "propria do projeto"},
   "gente/*": {"origem": "modelo proprio, feito por script", "ferramenta": "Blender 5.2", "script": "tools/sertao/blender/gerar_gente.py", "licenca": "propria do projeto"},
   "mercadorias/*": {"origem": "modelo proprio, feito por script", "ferramenta": "Blender 5.2", "script": "tools/sertao/blender/gerar_mercadorias.py", "licenca": "propria do projeto"},
   "icones-predios/*": {"origem": "foto do modelo proprio do predio", "ferramenta": "o render do proprio jogo", "script": "tools/sertao/retratos.mjs", "licenca": "propria do projeto"},

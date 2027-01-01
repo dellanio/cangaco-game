@@ -140,51 +140,66 @@ def moinho(m):
 
 @predio('bakery', 3, 3)
 def padaria(m):
-    """Casa caiada de telhado torto e, ao lado, o forno de barro redondo com a chamine baixa e grossa."""
-    m.alto = 1.3
-    x0, x1, y0, y1, z0, z1 = -1.28, 0.28, -0.62, 1.2, 0.15, 1.28
-    alicerce(m, x0, x1, y0, y1, z0)
-    t = casa(m, x0, x1, y0, y1, z0, z1, 'cal',
-             sul=[(0.2, 0.68, 0.0, 0.97, 'porta-azul'), (0.95, 1.38, 0.4, 0.86, 'janela-azul')], oeste=[(0.6, 1.0, 0.42, 0.86, 'janela-azul')])
-    meio, zc = 0.62, 1.98
-    yc = y0 + (y1 - y0) * meio
-    for a, b, p in (((x1, y0), (x1, y1), meio), ((x0, y1), (x0, y0), 1 - meio)): empena(m, a, b, z1, zc, 'cal', tom=t, pico=p)
-    telhado_duas_aguas(m, x0, x1, y0, y1, z1, zc, 'telha', beiral=0.2, oitao=0.12, meio=meio, tom=1.05)
-    faixa_do_bando(m, -1.12, -0.56, y0 - 0.012, 1.17, 1.23)
-    ox, oy = 0.84, -0.12
+    """Referência do operador: oitão para a rua, porta à esquerda e janela de venda sob lona."""
+    m.alto = 1.65
+    x0, x1, y0, y1 = -1.15, 1.15, -.48, 1.04
+    z, topo = 1.38, 2.19
+    alicerce(m, x0, x1, y0, y1, .11)
+    t = casa(m, x0, x1, y0, y1, .11, z, 'cal',
+             sul=[(.13, .80, 0, 1.11, 'vao'), (.96, 2.15, .33, 1.1, 'vao')],
+             oeste=[(.58, .92, .46, .85, 'janela-crua')])
+    empena(m, (x0, y0), (x1, y0), z, topo, 'cal', tom=t)
+    empena(m, (x1, y1), (x0, y1), z, topo, 'cal', tom=t)
+    telhado_duas_aguas(m, x0, x1, y0, y1, z, topo, eixo='y', beiral=.11, oitao=.04, tom=1.16)
+    with m.fase('esqueleto'):
+        for x in [-1.06, -.27, 1.06]:
+            m.caixa(x-.05, x+.05, -.58, -.46, .08, z, 'tabua')
+        if m.nivel < 2:
+            m.caixa(x0, x1, -.57, -.46, 1.21, 1.33, 'tabua')
+            for s in [-1,1]:
+                m.vara((s*1.14,-.57,z),(0,-.57,topo),.065,lados=4)
     with m.fase('acabamento'):
-        # o forno, sobre a mesa de pedra
-        m.caixa(ox - 0.55, ox + 0.55, oy - 0.5, oy + 0.62, 0, 0.34, 'pedra_seca', chanfro=0.03)
-        m.torno((ox, oy + 0.05, 0.34), [(0.5, 0.0), (0.5, 0.14), (0.45, 0.33), (0.33, 0.49), (0.17, 0.575), (0.0, 0.6)] if m.nivel < 2 else [(0.5, 0.0), (0.42, 0.36), (0.0, 0.6)], 'cal', lados=(14, 9, 7)[m.nivel], tom=(1.0, 0.94, 0.86))
-        # a boca
-        for i in range((5, 3, 0)[m.nivel]):
-            k = 5 if m.nivel == 0 else 3
-            a0, a1 = math.pi * i / k, math.pi * (i + 1) / k
-            P = lambda a, r, y: (ox + r * math.cos(a), y, 0.36 + r * 1.05 * math.sin(a))
-            m.face([P(a1, 0.17, oy - 0.53), P(a0, 0.17, oy - 0.53), P(a0, 0.25, oy - 0.53), P(a1, 0.25, oy - 0.53)][::-1], 'pedra_seca', tom=(0.95, 0.8, 0.7))
-            m.face([P(a0, 0.25, oy - 0.53), P(a0, 0.25, oy - 0.3), P(a1, 0.25, oy - 0.3), P(a1, 0.25, oy - 0.53)][::-1], 'cal', tom=(0.95, 0.9, 0.82))
-        m.face([(ox - 0.18, oy - 0.515, 0.35), (ox + 0.18, oy - 0.515, 0.35), (ox + 0.17, oy - 0.515, 0.48), (ox, oy - 0.515, 0.545), (ox - 0.17, oy - 0.515, 0.48)], 'liso', tom=liso('#1c120c'))
-        # a chamine, atras
-        m.caixa(ox - 0.2, ox + 0.2, oy + 0.56, oy + 0.94, 0, 1.52, 'cal', tom=(0.98, 0.92, 0.84), chanfro=0.03)
-        m.caixa(ox - 0.25, ox + 0.25, oy + 0.51, oy + 0.99, 1.52, 1.62, 'pedra_seca', chanfro=0.02)
-        m.face([(ox - 0.13, oy + 0.62, 1.625), (ox + 0.13, oy + 0.62, 1.625), (ox + 0.13, oy + 0.88, 1.625), (ox - 0.13, oy + 0.88, 1.625)], 'liso', tom=liso('#17100b'))
-    with m.fase('objeto'):
-        # a mesa de pao e a pa encostada
-        m.caixa(-0.36, 0.3, -1.12, -0.86, 0.32, 0.36, 'tabua', tom=(1.25,) * 3, chanfro=0.01, eixo_u=(0, 1, 0))
-        for x in (-0.31, 0.25) if m.nivel < 2 else ():
-            for y in (-1.08, -0.9): m.caixa(x - 0.02, x + 0.02, y - 0.02, y + 0.02, 0, 0.32, 'tronco')
-        m.vara((1.36, -0.72, 0.02), (1.4, -0.42, 1.05), 0.016, lados=4, tom=(1.2,) * 3)
-        m.caixa(1.3, 1.46, -0.5, -0.47, 0.98, 1.2, 'tabua', tom=(1.3,) * 3)
-        toras(m, 0.86, -0.98, 0, 0.55, camadas=2, r=0.05, largura=4)
-    bandeira(m, x0 - 0.02, y1 + 0.02, 0.0, 2.55)
-    fumaca(m, ox, oy + 0.75, 1.64)
-    m.ancora('brasa', ox, -0.66, 0.44)
-    andaime(m, x0, x1, y0, y1, 1.35)
-    entulho(m, -1.2, 1.2, -0.6, 1.1)
-    m.ancora('porta', -0.84, -0.62, 0)
-    for i, (x, y) in enumerate([(-1.3, -0.95), (-1.3, -1.25)]): m.ancora(f'entrada{i}', x, y, 0)
-    for i, (x, y) in enumerate([(-0.18, -0.99), (0.12, -0.99)]): m.ancora(f'saida{i}', x, y, 0.36)
-    m.ancora('trabalho', ox, oy - 0.6, 0)
+        # Forno abobadado sob a chaminé, atrás da prateleira.
+        m.caixa(.34,1.34,-.56,.44,.04,.34,'pedra_seca')
+        m.torno((.84,-.07,.34),[(.50,0),(.48,.19),(.35,.40),(0,.55)] if m.nivel < 2 else [(.50,0),(0,.55)],'cal',lados=(18,16,11)[m.nivel])
+        # O fundo da vitrine recua, deixando uma abertura real para o forneiro.
+        m.quadro((x0,.12,.10),(x1,.12,.10),(x1,.12,1.36),(x0,.12,1.36),'liso',tom=ESCURO)
+        m.caixa(.56,.93,.29,.68,1.45,2.40,'cal')
+        m.caixa(.50,.99,.23,.74,2.39,2.49,'pedra_seca')
+        if m.nivel < 2:
+            m.caixa(.62,.87,.34,.62,2.49,2.51,'liso',tom=ESCURO)
+            m.caixa(-.68,.68,-.62,-.50,1.36,1.62,'tabua')
+            m.caixa(-.16,1.09,-1.13,-.88,.34,.41,'tabua')
+            for x in [-.10,1.02]: m.caixa(x-.04,x+.04,-1.09,-.97,0,.34,'tabua')
+        for i in range(11):
+            a = -.98 + i*.18
+            cor = liso('#b73420' if i%2==0 else '#ffe7aa')
+            m.quadro((a,-.80,1.12),(a+.18,-.80,1.12),(a+.18,-.55,1.32),(a,-.55,1.32),'pano',tom=cor)
+            if m.nivel == 0:
+                m.face([(a,-.80,1.12),(a+.02,-.80,1.05),(a+.09,-.80,1.02),(a+.16,-.80,1.05),(a+.18,-.80,1.12)],'pano',tom=cor)
+    if m.nivel < 2:
+        with m.fase('objeto'):
+            # Pães de barro dourado na prateleira e massa clara à altura das mãos.
+            for x,y,h,r in [(.31,-1,.41,.135),(.82,-1,.41,.10),(.97,-1,.41,.07)]:
+                m.torno((x,y,h),[(r,0),(r*.75,.06),(0,.082)],'liso',lados=8,tom=liso('#ffdfae' if x<.5 else '#c67028'))
+            if not m.nivel:
+                for h in [.58,.82]:
+                    m.caixa(.57,1.05,-.52,-.34,h-.04,h,'tabua')
+                    for x in [.66,.80,.94]:
+                        m.torno((x,-.45,h),[(.07,0),(.06,.07),(0,.10)],'liso',lados=7,tom=liso('#e99541'))
+                for x in [-.92,-.40]: m.caixa(x-.03,x+.03,-.63,-.54,.1,1.18,'tabua')
+                # Pão inciso, legível sem palavras na tabuleta.
+                m.vara((-.27,-.64,1.49),(.27,-.64,1.49),.10,mat='liso',tom=liso('#ecaa5c'),lados=9)
+                for x in [-.14,0,.14]: m.vara((x-.035,-.743,1.43),(x+.035,-.743,1.55),.014,mat='liso',tom=ESCURO,lados=4)
+    bandeira(m, -1.15, 1.04, 0, 2.48)
+    fumaca(m,.745,.48,2.52)
+    m.ancora('brasa',-.68,-.40,.49)
+    andaime(m,x0,x1,y0,y1,1.36)
+    entulho(m,-1.12,1.12,-.56,1)
+    m.ancora('porta',-.68,-.55,0)
+    for i,x in enumerate([-1.32,-1.04]): m.ancora(f'entrada{i}',x,-1.20,0)
+    for i,x in enumerate([.68,1.04]): m.ancora(f'saida{i}',x,-1.34,0)
+    m.ancora('trabalho',.31,-.72,0)
 
 
 @predio('farm', 4, 3)
@@ -257,16 +272,9 @@ def lenhador(m):
             m.vara((-0.42, y0, z), (x1 + 0.08, y0, z), rr, mat='tronco', lados=la, tom=m.tom(1.0, 0.1))
             m.vara((x0 - 0.08, y0, z), (-0.98, y0, z), rr, mat='tronco', lados=la, tom=m.tom(1.0, 0.1))
         m.quadro((-0.98, y0 + 0.06, z0), (-0.42, y0 + 0.06, z0), (-0.42, y0 + 0.06, 0.98), (-0.98, y0 + 0.06, 0.98), 'liso', tom=ESCURO)
-        for x, s in ((x0, -1), (x1, 1)):
-            a, b, c = (x, y0, 0.98), (x, y1, 0.98), (x, y1, 1.5)
-            m.face([a, b, c] if s > 0 else [b, a, c], 'tabua', tom=(0.9,) * 3)
-        m.quadro((x1, y1, 0.98), (x0, y1, 0.98), (x0, y1, 1.5), (x1, y1, 1.5), 'tabua', tom=(0.9,) * 3)
-    telhado_uma_agua(m, x0, x1, y0 - 0.06, y1 + 0.08, 1.05, 1.60, 'palha', beiral=0.16, oitao=0.14, tom=0.78)
-    # Dois esteios sustentam a testeira superior.
-    with m.fase('esqueleto'):
-        for x in (-1.22, 0.25):
-            m.vara((x, 0.82, 0.92), (x, 0.82, 1.64), 0.055, lados=4)
-        m.vara((-1.43, 0.87, 1.55), (0.45, 0.87, 1.55), 0.071, lados=4)
+    for a,b in [((x0,y0),(x1,y0)), ((x1,y1),(x0,y1))]:
+        empena(m, a,b,.98,1.65,'tabua')
+    telhado_duas_aguas(m,x0,x1,y0,y1,1.02,1.65,'palha',eixo='y',beiral=.105,oitao=.07,tom=.70)
     # A madeira roliça à espera do corte fica no cavalete, com os topos visíveis.
     with m.fase('objeto'):
         for x in (0.59, 1.33):
@@ -275,14 +283,6 @@ def lenhador(m):
         cortes = ((0.43, 1.09), (0.34, 1.29), (0.52, 1.29)) if m.nivel < 2 else ((0.43, 1.16),)
         for y, z in cortes:
             m.vara((0.47, y, z), (1.44, y, z), 0.106, mat='tronco', lados=7 if m.nivel == 0 else 4)
-    # Ripado saliente e duas toras de lastro sobre a cobertura do lenhador.
-    with m.fase('telhado', dano=9):
-        for x in (-1.22, 0.25):
-            m.vara((x, -0.49, 1.03), (x, 0.98, 1.73), 0.055, mat='tronco', lados=5)
-        if m.nivel < 2:
-            m.vara((-1.31, -0.40, 1.15), (0.34, 0.93, 1.76), 0.046, lados=5)
-            m.vara((0.34, -0.40, 1.17), (-1.31, 0.93, 1.79), 0.046, lados=5)
-            m.vara((-0.48, 0.27, 1.36), (-0.48, 0.27, 1.55), 0.082, mat='liso', tom=liso('#b28551'))
     with m.fase('objeto'):
         m.torno((0.86, -0.42, 0), [(0.17, 0), (0.155, 0.27), (0, 0.27)], 'tronco', lados=9, tom=(1.0,) * 3)
         m.vara((0.82, -0.42, 0.26), (1.14, -0.52, 0.56), 0.017, lados=4, tom=(1.3,) * 3)
