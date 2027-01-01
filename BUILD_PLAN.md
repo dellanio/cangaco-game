@@ -12430,3 +12430,7 @@ Separar a ponta das lanças e o fio das lâminas das abas dos chapéus em forma�
 - Vincular os 30 tipos às pastas recebidas, distinguindo referências finais, armações e lacunas. Nas primeiras fachadas, priorizar o balcão da Padaria e a baia da Cocheira. Respeitar os lotes, a leitura sem texto, os níveis de detalhe e o progresso real da obra.
 - Encaixar o ofício nas aberturas. Usar o ocupante durante o trabalho interno, sem uma segunda unidade, sem expor inimigos ocultos nem alterar a simulação. Nas casas sem ocupante, distinguir atendimento de produção. Testar pausa, falta de material, construção e atividade.
 - Conferir no renderizador da partida e registrar o que ainda exige refinamento de malha, pose ou contato.
+
+### RV34 · Padaria e Cocheira do ZIP
+- Na Padaria conferir o forno pela porta, os pães em prateleiras, a tabuleta, a chaminé vazada, a telha e o toldo. Na Cocheira conferir empena de palha, três vãos, cercado lateral, cochos e cavalo.
+- Mostrar armação e fechamento gradual. Coordenar mãos, massa, forragem e focinho no ciclo interno sem alterar a regra. Conferir as passagens, os limites de geometria, a pausa e os quadros do jogo.
