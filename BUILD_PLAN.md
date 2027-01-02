@@ -12474,3 +12474,7 @@ Separar a ponta das lanças e o fio das lâminas das abas dos chapéus em forma�
 ### RV44 · Armazém e caatinga
 - Dar relevo à cobertura do Armazém e aos vãos das fachadas, variar as silhuetas da caatinga e conservar limites de malha, leitura e simulação.
 - Avaliar capturas de campanha e movimento por revisão independente, com metas de 27/30 e 8,5 em arte. Registrar resultados e pendências reais.
+
+### RV45 · Composição da campanha
+- Enquadrar a abertura por elementos conhecidos, mudar a transição visual da névoa, a projeção das sombras, o volume das fachadas e a distribuição dos grupos de plantas sem alterar o sigilo ou a simulação.
+- Comparar aberturas e movimento de três fases com a RV44 sob a mesma referência. Registrar pareceres independentes, metas de 27/30 e 8,5 em arte, testes e limites observados.
