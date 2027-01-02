@@ -295,17 +295,25 @@ def ferragens(m,armadura):
             for x in (-1.55,-1.12):
                 m.caixa(x-.215,x+.215,-.61,-.21,0,.32,'tabua' if armadura else 'pedra_seca',tom=TIJOLO)
                 m.caixa(x-.18,x+.18,-.58,-.24,.32,.33,'liso',tom=liso('#35231c'))
-            if armadura: couraca(m,1.21,-.4,.54)
-            else:
-                for j in range(4): lamina(m,.98+.16*j,-.37,.83,.54)
             fornalha(m,.31,.74,.18,.41,.38,.67)
+        if armadura:
+            # A insígnia permanece sobre o reboco mesmo na última distância.
+            for s in (-1,1):
+                m.vara((s*.24,-.68,1.43),(-s*.21,-.68,1.88),.042,lados=4,mat='metal',pontas=False,tom=(.38,)*3)
+                m.vara((-s*.31,-.68,1.79),(-s*.11,-.68,1.97),.075,lados=4,mat='metal',tom=(.38,)*3)
+            if m.nivel<2:
+                with m.em(Matrix.Translation((1.20,-.68,.54)) @ Matrix.Scale(1.35,4)):
+                    couraca(m,0,0,0)
+        else:
+            # Travessa à frente das prateleiras, cabos acima da madeira.
+            m.caixa(.86,1.61,-.435,-.35,.84,.93,'tronco')
+            for j in range(3):
+                x=.99+.245*j
+                lamina(m,x,-.46,.87,.65,larg=.065)
+                m.caixa(x-.09,x+.09,-.49,-.44,.85,.90,'liso',tom=liso('#f4be68'))
         if not m.nivel:
             m.caixa(-.03,.66,.73,.96,.08,1.02,'pedra_seca',tom=TIJOLO)
-            if armadura:
-                for s in (-1,1):
-                    m.vara((s*.195,-.68,1.46),(-s*.19,-.68,1.88),.027,lados=6,mat='metal')
-                    m.vara((-s*.27,-.68,1.8),(-s*.10,-.68,1.96),.054,lados=5,mat='metal')
-            else:
+            if not armadura:
                 m.vara((.51,.05,.45),(.63,.05,.45),.238,lados=16,mat='pedra')
                 for x in (.49,.65): m.vara((x,.05,0),(x,.05,.45),.035,lados=5)
             for x in (-1.74,-1.31,-.91):
@@ -328,10 +336,9 @@ def ferraria(m):
 
 @predio('armor_smithy', 4, 3)
 def casa_do_ferro(m):
-    galpao(m,3.57,-.54,1.21,1.37,2.36,'telha',1.15,'pedra_seca',TIJOLO,.77)
-    if m.nivel<2:
-        with m.fase('parede'):
-            m.caixa(-.57,.57,-.61,-.54,1.39,1.96,'cal',tom=OCRE)
+    galpao(m,3.57,-.54,1.21,1.37,2.36,'telha',1.32,'pedra_seca',TIJOLO,.77)
+    with m.fase('parede'):
+        m.caixa(-.57,.57,-.61,-.54,1.39,1.96,'cal',tom=(1.55,1.32,.95))
     ferragens(m,True)
     posto(m,.14,-1,'peito')
     m.ancora('porta',-.39,-.54,0)

@@ -4435,3 +4435,9 @@ Mundo original com 3706 testes aprovados e 53 ignorados. Mundo transladado com 3
 - Recriei as guaritas e o portão do Quartel, coordenei o treino do recruta e do instrutor com o alvo e refinei a plataforma da Torre de Vigilância. A sentinela usa o ocupante do jogo.
 - Corrigi o escurecimento do piso do Quartel e do Mercado. Registrei as 30 avaliações e capturas dos três níveis de zoom em docs/refinamento-visual/evidencias/RV39.
 - A verificação rápida passou em 386 testes. A próxima prioridade artística é diferenciar as forjas à distância. A aprovação visual permanece com o operador.
+
+## 2027-01-01 · RV40 · Identificação à distância
+
+- Diferenciei o barro das duas forjas e preservei o suporte de lâminas, a insígnia de ferramentas cruzadas, os três bodes, o cocho e o azul da Escola nos três níveis de detalhe.
+- Conferi os quatro gestos do trabalho e comparei a mesma cena nos zooms 22, 44 e 80. Capturas em docs/refinamento-visual/evidencias/RV40/estudo.md.
+- Compilação e 387 testes da verificação rápida passaram. A avaliação em cena não mede o tempo de reconhecimento por jogadores.

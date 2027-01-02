@@ -3738,12 +3738,12 @@
    "script": "tools/sertao/blender/gerar_predios.py",
    "licenca": "propria do projeto",
    "triangulos": [
-    3538,
-    836,
-    63
+    3506,
+    808,
+    103
    ],
-   "bytes": 491664,
-   "sha256": "4a831ec361d10b3abc2db6252dcb20d695f2f5f2e6def9bb3f9aee5d031af706"
+   "bytes": 491864,
+   "sha256": "a42007dda6121810d580c1fbd5bec1211a6d99a119b3bcae4b6f7c74484ae6a4"
   },
   {
    "id": "predios/armory_workshop",
@@ -4096,12 +4096,12 @@
    "script": "tools/sertao/blender/gerar_predios.py",
    "licenca": "propria do projeto",
    "triangulos": [
-    4809,
-    785,
-    178
+    4811,
+    797,
+    194
    ],
-   "bytes": 634924,
-   "sha256": "5ed0a843c300eabedb36d64279d05b2c72ea1636a5374437c6b425c8941f32d3"
+   "bytes": 637756,
+   "sha256": "bf6eced75eddf7ef579c851accbbc8bee68245d503c906a00a37c3518325b23d"
   },
   {
    "id": "predios/stables",
@@ -4152,12 +4152,12 @@
    "script": "tools/sertao/blender/gerar_predios.py",
    "licenca": "propria do projeto",
    "triangulos": [
-    2967,
-    989,
-    123
+    2979,
+    1087,
+    199
    ],
-   "bytes": 453332,
-   "sha256": "ef53c6a93f28c977c2fa0848110f24066a874cc0d96fbe951b77e82b3583724b"
+   "bytes": 472496,
+   "sha256": "0dcc01399bbf6a708c4aa9234e77eef7e60a3a5dc0f9c76b6c5cc64d3544c784"
   },
   {
    "id": "predios/tannery",
@@ -4227,12 +4227,12 @@
    "script": "tools/sertao/blender/gerar_predios.py",
    "licenca": "propria do projeto",
    "triangulos": [
-    2551,
-    786,
-    65
+    2586,
+    777,
+    124
    ],
-   "bytes": 375984,
-   "sha256": "399f3d7603e40fea712ce63f7202cc514d23c404d6d9871168b039c7e3e5c23a"
+   "bytes": 386120,
+   "sha256": "0839c982c245df2539ed8ac39cb8999a0f37506447168860b7c0a719cc96c999"
   },
   {
    "id": "predios/weapons_workshop",

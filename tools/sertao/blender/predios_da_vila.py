@@ -310,13 +310,19 @@ def sacada(m, xs, y, baixo, alto):
                     m.vara((x,y,baixo),(x,y,baixo+.33),.025,lados=5)
 
 
-def veneziana(m,x,y,z):
-    if m.nivel==2: return
+def veneziana(m,x,y,z,escolar=False):
+    azul=linear('#168aa1' if escolar else '#247379')
+    if m.nivel==2:
+        if escolar:
+            with m.fase('acabamento'):
+                m.quadro((x-.32,y-.05,z),(x+.32,y-.05,z),(x+.32,y-.05,z+.39),(x-.32,y-.05,z+.39),'liso',tom=azul)
+        return
     with m.fase('acabamento'):
         m.caixa(x-.175,x+.175,y-.032,y,z,z+.34,'liso',tom=ESCURO)
         for s in (-1,1):
-            u=x+s*.235
-            m.caixa(u-.059,u+.059,y-.068,y,z,z+.34,'liso',tom=linear('#247379'))
+            larg=.086 if escolar else .059
+            u=x+s*(.176+larg)
+            m.caixa(u-larg,u+larg,y-.068,y,z,z+(.39 if escolar else .34),'liso',tom=azul)
         if not m.nivel:
             m.caixa(x-.32,x+.32,y-.078,y,z-.04,z,'tabua')
             for u in (x-.16,x,x+.16): m.vara((u,y-.05,z),(u,y-.05,z+.34),.016,lados=4)
@@ -335,10 +341,12 @@ def escola(m):
     telhado_quatro_aguas(m,a,b,-.81,f,2.04,2.68,beiral=.12)
     for h in (.15,1.15):
         sacada(m,[-1.12,-.43,.43,1.12],-.83,h,h+.91)
-        for x in (-.75,.75): veneziana(m,x,y,h+.29)
-    veneziana(m,0,y,1.44)
+        for x in (-.75,.75): veneziana(m,x,y,h+.29,True)
+    veneziana(m,0,y,1.44,True)
     with m.fase('acabamento'):
         m.caixa(a,b,-.93,y,1.06,1.15,'tabua')
+        # Testeira pintada, visível também de cima.
+        m.caixa(a,b,-.97,-.83,1.04,1.16,'liso',tom=linear('#197b91'))
         if m.nivel<2:
             m.caixa(-.46,.46,-.87,-.79,1.47,1.53,'tabua')
             degraus(m,0,-.94,.79,.15,3)
@@ -663,9 +671,27 @@ def curral(m):
         telhado_uma_agua(m,-1.81,-1.19,-.53,-.04,.64,.86,'palha',beiral=.035,oitao=.025)
     with m.fase('objeto'):
         escuro=linear('#3c2a20')
-        for x,y,g,cor in ([(.09,-.57,-1.57,'#d8b991'),(1.16,.37,3.14,'#904d25'),(1.34,-.42,-.9,'#e3dacb')] if not m.nivel else [(.09,-.57,-1.57,'#d8b991')]):
+        if m.nivel==2:
+            m.caixa(-.55,-.01,-.76,-.48,0,.22,'tabua')
+        m.caixa(-.51,-.05,-.72,-.52,.205,.24,'liso',tom=linear('#f4c365'))
+        for x,y,g,cor in ((.10,-.56,-1.57,'#f1d29b'),(1.03,.22,3.14,'#a25429'),(1.32,-.45,-.9,'#fff4dc')):
             with m.em(Matrix.Translation((x,y,0)) @ Matrix.Rotation(g,4,'Z')):
-                bicho(m,linear(cor),escuro,.38,.43,True)
+                pelo=linear(cor)
+                if not m.nivel:
+                    bicho(m,pelo,escuro,.45,.49,True)
+                elif m.nivel==1:
+                    m.vara((0,.20,.29),(0,-.17,.29),.12,.11,'liso',lados=7,tom=pelo)
+                    m.vara((0,-.12,.31),(0,-.24,.50),.081,.064,'liso',lados=5,tom=pelo)
+                    m.vara((0,-.23,.49),(0,-.37,.40),.076,.04,'liso',lados=5,tom=pelo)
+                    for v in (-.13,.13):
+                        for u in (-.065,.065):
+                            m.vara((u,v,0),(u,v,.25),.024,.04,'liso',lados=3,tom=escuro,pontas=False)
+                else:
+                    # Corpo, pescoço e dois pares de patas em volumes compactos.
+                    m.caixa(-.109,.109,-.17,.20,.17,.395,'liso',tom=pelo)
+                    m.caixa(-.074,.074,-.33,-.125,.34,.515,'liso',tom=pelo)
+                    for v in (-.13,.13):
+                        m.caixa(-.081,.081,v-.034,v+.034,0,.18,'liso',tom=escuro)
         if m.nivel<2:
             with m.parte(4,(-.30,-.61,.23),(0,0,1),'racao'):
                 for i in range(6):
