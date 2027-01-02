@@ -12502,3 +12502,7 @@ Remodelar volumes dos edifícios em todos os níveis de detalhe, com perfis por 
 ## D-TELA-CORPOS-E-ORLA · RV53
 
 Variar proporções anatômicas independentemente do traje, mantendo contato dos pés e arma. Suavizar a margem entre o território conhecido e o pergaminho sem revelar dados ocultos. Reenquadrar as vilas sem mudar os lotes nem a simulação. Comparar as missões 04, 05 e 07 com a RV52, avaliar gestos e obter pareceres independentes. Alvo de 27/30 e arte 8,5/10. Registrar lacunas e verificar antes de publicar.
+
+## D-TELA-ATMOSFERA · RV54
+
+Comparar a RV53 com uma nova composição de névoa e luz atmosférica, malhas anatômicas independentes para a milícia e correção da sobreposição do painel sobre a marcha. Preservar referências, visibilidade e simulação. Conferir 04, 05, 07 e seleção em movimento. Registrar pareceres independentes e limites. Meta de 27/30 e arte 8,5/10.
