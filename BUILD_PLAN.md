@@ -12450,3 +12450,7 @@ Separar a ponta das lanças e o fio das lâminas das abas dos chapéus em forma�
 ### RV38 · Vida civil e comércio
 - Comparar Armazém, Escola, Hospedaria, Mercado, Igreja, Prefeitura e Reservatório com as imagens do ZIP, preservando entradas, etapas de obra e leitura nos três níveis de detalhe.
 - Sincronizar gestos e objetos de atendimento sem criar trabalhadores na simulação. Testar pausa, visibilidade e obra, registrar as capturas e conferir o cliente.
+
+### RV39 · Quartel, vigilância e revisão do conjunto
+- Comparar as estruturas e os acabamentos do Quartel e da Torre de Vigilância com o ZIP. Conferir treino no pátio e vigia com ocupante, pausa, obra e visibilidade sem modificar a simulação.
+- Revisar os 30 edifícios em cena, registrar os quadros e verificar circulação, silhuetas e limites de geometria.
