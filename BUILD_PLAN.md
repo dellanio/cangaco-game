@@ -12534,3 +12534,7 @@ Distinguir lâminas, hastes e armas de tiro pela geometria e pelo acabamento, co
 ## D-TELA-FILEIRAS · RV61
 
 Separar as silhuetas na formação sem mudar ordens, ocupação ou visão, animar o tecido com atraso em relação à passada e graduar a névoa sem revelar o mapa. Comparar Campina Grande com RV59 e RV60 em guarda e marcha. Alvos independentes de 27/30 e 8,5 em arte.
+
+## D-TELA-RUMO · RV62
+
+Distinguir armas em formação, criar planos de vegetação e reforçar o contraste da régua de orientação. Preservar a referência RV61, a simulação, as empunhaduras e o sigilo. Comparar guarda, marcha, clima e retorno do posto. Meta independente de 28/30 e 9,0 em arte.
