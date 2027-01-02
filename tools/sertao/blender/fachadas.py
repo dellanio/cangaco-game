@@ -24,14 +24,14 @@ POSTOS = {
     'coal_mine': (-.26,.60,0,(.40,.48,.51)),
     'iron_mine': (-.21,.30,0,(1.08,.95,.78)),
     'gold_mine': (-.34,.27,0,(1.25,1.16,1.01)),
-    'weapons_workshop': (-.15,.50,.02,(.87,.81,.73)),
+    'weapons_workshop': (.08,.41,.015,(.87,.81,.73)),
     'butchers': (.21,.59,.07,(1.20,1.02,.93)),
-    'tannery': (-.79,.36,.01,(.96,.99,.90)),
-    'armory_workshop': (-0.1,.30,.05,(1.34,1.67,1.70)),
-    'iron_smithy': (-0.58,.38,.04,(.82,.87,.84)),
-    'weapon_smithy': (-.15,.39,0,(1.09,1.0,.81)),
-    'armor_smithy': (-.22,.56,0,(1.48,1.83,1.99)),
-    'metallurgists': (-0.20,.27,.08,(1.17,1.06,.90)),
+    'tannery': (.242,.42,.015,(.96,.99,.90)),
+    'armory_workshop': (.15,.70,.015,(1.1,1.93,1.49)),
+    'iron_smithy': (-.35,.42,.015,(.69,.71,.66)),
+    'weapon_smithy': (.18,.42,.015,(1.09,1.0,.81)),
+    'armor_smithy': (.14,.73,.015,(.92,1.95,1.99)),
+    'metallurgists': (-.24,.61,.015,(1.17,1.06,.90)),
     'marketplace': (0,.82,.04,(.95,1.06,.96)),
     'barracks': (0,.27,0,(.96,1.06,.96)),
     'town_hall': (-.60,.37,.04,(1.28,1.26,1.17)),
@@ -92,12 +92,3 @@ def acabamentos(m):
                 for j in range(3):
                     u=s*(.64+j*.24)
                     m.caixa(u-.07,u+.07,-1.37,-1.17,1.06,1.20,'pedra_seca')
-    if k in ('armory_workshop','armor_smithy','weapon_smithy','metallurgists','iron_smithy'):
-        # Bancada sob o vão, com dois pés separados, sem fechar a entrada.
-        with m.fase('objeto'):
-            y=-z-.22
-            m.caixa(x-.33,x+.33,y-.09,y+.09,.36,.425,'tabua',tom=(1.55,1.35,1.12))
-            for u in (x-.27,x+.27): m.caixa(u-.032,u+.032,y-.046,y+.046,0,.36,'tabua')
-            if k=='armor_smithy':
-                for s in (-1,1):
-                    m.vara((x-.19*s,y,.46),(x+.19*s,y,.48),.026,mat='metal',lados=6)

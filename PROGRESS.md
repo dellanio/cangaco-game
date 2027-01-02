@@ -4417,3 +4417,9 @@ Mundo original com 3706 testes aprovados e 53 ignorados. Mundo transladado com 3
 - Revisei Fazenda, Moinho, Açougue, Curral, Casa do Pescador e Engenho de Cana com as duas vistas de cada pasta do ZIP. As capturas e o estudo estão em `docs/refinamento-visual/evidencias/RV36`.
 - Acrescentei seis gestos vinculados à fase dos objetos e cobri ocupação, pausa, falta de insumo e coleta externa quando aplicável.
 - Ajustei o corredor do Moinho, a silhueta do Açougue e a leitura das fachadas azul e verde. A aprovação visual do operador segue em aberto.
+
+## 2027-01-01 · RV37 · Transformação e manufatura
+
+- Refiz o Curtume, as duas oficinas, a Metalurgia, a Fundição de Ferro e as duas forjas com base nas vistas de armação e acabamento do ZIP. Registrei a comparação em `docs/refinamento-visual/evidencias/RV37`.
+- Vinculei os sete postos a objetos animados na fase do ocupante e ampliei os testes de produção interna. Mantive a simulação intacta.
+- Liberei as passagens e diferenciei a altura da Oficina de Armas e da Forja de Armas. A homologação artística segue em aberto.

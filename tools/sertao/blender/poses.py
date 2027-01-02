@@ -574,7 +574,43 @@ def prensar(t):
     return chaves(t,[(0,a),(.54,b),(.66,b),(.81,c)])
 
 
+def raspar(t):
+    a=pose(CIVIL,maoD=(-.13,-.22,.48),maoE=(.14,-.27,.44),arma=(.20,-1,-.23),tronco=(26,0,-13))
+    b=pose(a,maoD=(.035,-.16,.46),tronco=(20,0,7))
+    c=pose(b,maoD=(-.07,-.14,.56),tronco=(13,0,-4))
+    return chaves(t,[(0,a),(.34,b),(.49,c),(.63,a),(.87,b)])
+
+
+def trancar(t):
+    a=pose(CIVIL,maoD=(-.16,-.25,.47),maoE=(.13,-.27,.47),tronco=(24,0,-7))
+    b=pose(a,maoD=(.035,-.23,.54),maoE=(-.04,-.29,.47),tronco=(21,0,6))
+    c=pose(a,maoD=(-.18,-.20,.53),maoE=(.18,-.24,.50),tronco=(9,0,0))
+    return chaves(t,[(0,a),(.32,b),(.61,c),(.73,c)])
+
+
+def verter(t):
+    a=pose(CIVIL,maoD=(-.11,-.15,.52),maoE=(.13,-.24,.49),arma=(.23,-1,-.20),tronco=(22,0,0))
+    b=pose(a,maoD=(-.11,-.15,.69),maoE=(.13,-.25,.67),tronco=(9,0,0))
+    c=pose(b,maoD=(-.04,-.19,.73),maoE=(.20,-.27,.61),arma=(.45,-1,-.51),tronco=(16,0,14))
+    return chaves(t,[(0,a),(.28,b),(.49,c),(.64,c),(.79,b)])
+
+
+def temperar(t):
+    a=pose(CIVIL,maoD=(-.13,-.14,.46),maoE=(.14,-.25,.48),arma=(.3,-1,-.12),tronco=(26,0,0))
+    b=pose(a,maoD=(-.09,-.13,.64),maoE=(.18,-.22,.56),arma=(.28,-1,-.36),tronco=(11,0,7))
+    c=pose(b,maoD=(-.2,-.14,.57),maoE=(.08,-.23,.60),tronco=(16,0,-12))
+    return chaves(t,[(0,a),(.29,b),(.61,c),(.85,a)])
+
+
 PE = {
+    'civil.raspar': (raspar, 30, 1.61, True, None),
+    'civil.trancar': (trancar, 30, 1.46, True, None),
+    'civil.serrarHaste': (serrar, 30, 1.13, True, None),
+    'civil.verter': (verter, 30, 2.07, True, None),
+    'civil.temperar': (temperar, 30, 1.73, True, None),
+    'civil.forjar': (lambda t: talhar(t,.50,.10,10,.82), 30, 1.44, True, None),
+    'civil.rebater': (lambda t: talhar(t,.55,.10,18,.91), 30, 1.83, True, None),
+
     'civil.debulhar': (debulhar, 30, 1.65, True, None),
     'civil.moer': (moer, 30, 1.9, True, None),
     'civil.fatiar': (fatiar, 30, 1.56, True, None),

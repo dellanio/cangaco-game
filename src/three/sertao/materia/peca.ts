@@ -104,6 +104,26 @@ varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4
       q.xy += vec2(0.09, 0.07) * puxa * smoothstep(0.0, 0.26, q.x) * smoothstep(0.0, 0.28, -q.y);
     } else if (andar == 20) {
       q.x -= 0.16 * (smoothstep(0.0, 0.54, iEstado.z) - smoothstep(0.66, 1.0, iEstado.z));
+    } else if (andar == 21) {
+      q.x += 0.035 * sin(2.0 * a);
+    } else if (andar == 22) {
+      float estica = smoothstep(0.32, 0.61, iEstado.z) - smoothstep(0.73, 1.0, iEstado.z);
+      q.x *= 1.0 + 0.21 * estica;
+      q.y += 0.045 * estica;
+    } else if (andar == 23) {
+      q.z += 0.018 * s;
+    } else if (andar == 24 || andar == 25) {
+      bool vaso = andar == 24;
+      float sobe = smoothstep(0.0, 0.29, iEstado.z) - smoothstep(vaso ? 0.79 : 0.61, vaso ? 1.0 : 0.85, iEstado.z);
+      float vira = smoothstep(0.29, vaso ? 0.49 : 0.61, iEstado.z) - smoothstep(vaso ? 0.64 : 0.61, vaso ? 0.79 : 0.85, iEstado.z);
+      float ang = (vaso ? -0.76 : 0.29) * vira;
+      mat2 rot = mat2(cos(ang), sin(ang), -sin(ang), cos(ang));
+      q.xy = rot * q.xy + vec2((vaso ? 0.065 : -0.095) * vira, (vaso ? 0.175 : 0.14) * sobe);
+      n.xy = rot * n.xy;
+    } else if (andar == 26 || andar == 27) {
+      float impacto = smoothstep(0.39, 0.43, iEstado.z) - smoothstep(0.43, 0.59, iEstado.z);
+      q.y *= 1.0 - 0.15 * impacto;
+      q.x += (andar == 26 ? 0.037 : -0.015) * impacto;
     } else if (andar == 1) { q.xy = mat2(c, s, -s, c) * q.xy; n.xy = mat2(c, s, -s, c) * n.xy; }
     else if (andar == 2) { q.xz = mat2(c, s, -s, c) * q.xz; n.xz = mat2(c, s, -s, c) * n.xz; }
     else if (andar == 3) { q.yz = mat2(c, s, -s, c) * q.yz; n.yz = mat2(c, s, -s, c) * n.yz; }
