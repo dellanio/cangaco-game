@@ -117,7 +117,8 @@ void main() {
       // A luz do céu alcança o chão pelo vão entre os esteios.
       // Acumular a penumbra solar só na parcela que ainda recebe luz.
       float difusa = smoothstep(0.0, 1.0, apoio) * smoothstep(0.016, 0.068, borda);
-      float direta = penumbra * (0.91 - 0.79 * uChuva);
+      // A luz rebatida suaviza a projeção do telhado sem apagar os pés dos pilares.
+      float direta = penumbra * (0.78 - 0.66 * uChuva);
       a = min(1.0, difusa * (1.0 - direta) + direta);
 #else
       float norte = clamp(-vLocal.y, 0.0, vMais.y);

@@ -22,8 +22,14 @@ export function curvarTelhas(g: BufferGeometry, nivel: number): BufferGeometry {
     }
     const d = indice.getX(i + 5);
     const u = uv.getX(a) * 10, fim = uv.getX(b) * 10;
+    // Nas quatro águas, as laterais convergem até a cumeeira. A faixa
+    // superior acompanha os mesmos cortes proporcionais, com relevo menor.
+    const razao = (uv.getX(c) - uv.getX(d)) * 10 / (fim - u);
+    const trapezio = nivel === 1 && razao > 0 && razao < 0.95 &&
+      Math.abs(uv.getY(c) - uv.getY(d)) < 0.01 && pos.getY(d) - pos.getY(a) > 0.32 &&
+      [b, c, d].every(v => dados.getX(v) === 11 && normal.getY(v) > 0.52);
     if (Math.abs(fim - u) < 1 || Math.abs(uv.getY(a) - uv.getY(b)) > 0.01 ||
-        Math.abs(uv.getX(a) - uv.getX(d)) > 0.01 || Math.abs(uv.getX(b) - uv.getX(c)) > 0.01 ||
+        (!trapezio && (Math.abs(uv.getX(a) - uv.getX(d)) > 0.01 || Math.abs(uv.getX(b) - uv.getX(c)) > 0.01)) ||
         Math.abs(pos.getY(d) - pos.getY(a)) < 0.15) {
       faces.push(a, b, c);
       continue;
@@ -38,8 +44,8 @@ export function curvarTelhas(g: BufferGeometry, nivel: number): BufferGeometry {
     let anterior = 0, topo = 0;
     for (const x of cortes) {
       const t = (x - u) / (fim - u);
-      const alto = 0.019 * (0.65 + Math.cos(Math.PI * x));
-      const baixo = ponto(a, b, t, alto), cima = ponto(d, c, t, alto);
+      const alto = trapezio && (t === 0 || t === 1) ? 0 : 0.019 * (0.65 + Math.cos(Math.PI * x));
+      const baixo = ponto(a, b, t, alto), cima = ponto(d, c, t, trapezio ? alto * razao : alto);
       if (t > 0) faces.push(anterior, baixo, cima, anterior, cima, topo);
       anterior = baixo;
       topo = cima;

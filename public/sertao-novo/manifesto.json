@@ -3739,11 +3739,11 @@
    "licenca": "propria do projeto",
    "triangulos": [
     3506,
-    808,
+    876,
     103
    ],
-   "bytes": 491864,
-   "sha256": "a42007dda6121810d580c1fbd5bec1211a6d99a119b3bcae4b6f7c74484ae6a4"
+   "bytes": 497308,
+   "sha256": "db54f56cce3d34e52931ee9eb60b1082446e93e021667ed7b68ebd2dcabebb76"
   },
   {
    "id": "predios/armory_workshop",
@@ -3837,8 +3837,8 @@
     1077,
     169
    ],
-   "bytes": 615260,
-   "sha256": "2fb9de9733ee60e425d6f60502046f2585e1925be2e9fb458ae567f772f803ba"
+   "bytes": 615276,
+   "sha256": "9b5c1b1ceb68cb0627af01a41ac53ae447612fb08a952a8045c14619a8f17e92"
   },
   {
    "id": "predios/coal_mine",
@@ -3988,7 +3988,7 @@
     104
    ],
    "bytes": 488184,
-   "sha256": "d70e420fc9b5fd1f70fb2ff68db68df3aa51a868da12d7a78e4b6dd0ff2d1471"
+   "sha256": "8b8daaf1398f5d3da4631ca5954563fce02c46ad21de14ba826a38c1959d283e"
   },
   {
    "id": "predios/metallurgists",
@@ -4097,11 +4097,11 @@
    "licenca": "propria do projeto",
    "triangulos": [
     4811,
-    797,
+    881,
     194
    ],
-   "bytes": 637756,
-   "sha256": "bf6eced75eddf7ef579c851accbbc8bee68245d503c906a00a37c3518325b23d"
+   "bytes": 644120,
+   "sha256": "677cbcb228e4991372f690ae6f2cd9db55bc157ac98a8e42fddf10592e263e1c"
   },
   {
    "id": "predios/stables",
@@ -4189,12 +4189,12 @@
    "script": "tools/sertao/blender/gerar_predios.py",
    "licenca": "propria do projeto",
    "triangulos": [
-    4602,
-    736,
-    138
+    4284,
+    888,
+    146
    ],
-   "bytes": 602836,
-   "sha256": "0c60ce1b48822b366ee397edebfe2bcf8ce73dd659cd675a3494230fa86e0b98"
+   "bytes": 581488,
+   "sha256": "3d31bc2b1364d4a27cc3b388229e60c8080472677edf5ff1dd5b4d42aa8c7cd9"
   },
   {
    "id": "predios/watchtower",
@@ -4209,11 +4209,11 @@
    "licenca": "propria do projeto",
    "triangulos": [
     4192,
-    684,
+    744,
     112
    ],
-   "bytes": 555932,
-   "sha256": "32eb1124cd5d566199c84fff2804234ef7389463536ae0f3362e78a5df03edc5"
+   "bytes": 560892,
+   "sha256": "688a5342e5e4693491c42c59a62d22e028000cec83d5317910dc884bd2fac4cb"
   },
   {
    "id": "predios/weapon_smithy",
@@ -4228,11 +4228,11 @@
    "licenca": "propria do projeto",
    "triangulos": [
     2586,
-    777,
+    821,
     124
    ],
-   "bytes": 386120,
-   "sha256": "0839c982c245df2539ed8ac39cb8999a0f37506447168860b7c0a719cc96c999"
+   "bytes": 390172,
+   "sha256": "ab77816bc6cd7eeec6c898105e40de4d615b0444a27c06d76f8f07ba0dae9d7e"
   },
   {
    "id": "predios/weapons_workshop",

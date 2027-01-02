@@ -213,8 +213,8 @@ varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4
     // cada casa tem a fornada dela: o tom do barro e a mancha de limo e chuva saem do lugar da casa, e nao mudam mais
     vec2 q = vMundo.xz * 0.21 + vCasa * 7.0;
     float limo = smoothstep(0.47, 0.56, texture2D(uRuido, q).r * 0.55 + texture2D(uRuido, q * 3.7).g * 0.45);
-    cor *= mix(vec3(0.60, 0.62, 0.70), vec3(1.26, 1.20, 1.06), vCasa);
-    cor = mix(cor, cor * vec3(0.42, 0.50, 0.46), limo * (0.35 + 0.55 * fract(vCasa * 5.0)));
+    cor *= mix(vec3(0.78, 0.77, 0.81), vec3(1.15, 1.12, 1.04), vCasa);
+    cor = mix(cor, cor * vec3(0.42, 0.50, 0.46), limo * (0.26 + 0.40 * fract(vCasa * 5.0)));
   }
   cor = mix(cor, vTinta.rgb * (0.45 + 1.1 * foto.r), vPano);
   // a planta na mao: o predio de verdade, vazado e tingido, para medir a altura e a porta antes de pagar

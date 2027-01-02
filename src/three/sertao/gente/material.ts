@@ -4,7 +4,7 @@ import type { Trechos } from '../materia/material';
 import { GLSL_LOTE_UNICO } from '../materia/lote-unico';
 
 /** Bits de `iPeso.z`: o que esta a vista nesta pessoa agora. */
-export const MOSTRA = { ferramenta: 1, projetil: 2 } as const;
+export const MOSTRA = { ferramenta: 1, projetil: 2, posto: 16 } as const;
 
 /** Os dois bits inferiores continuam reservados à ferramenta e ao projétil. */
 export function perfilDaInfantaria(jeito: string, montado: boolean): number {
@@ -50,7 +50,9 @@ mat3x4 ossoAgora(int osso) {
 `,
     posicao: /* glsl */`
   acharCopia(); iDe = daCopia(0); iPara = daCopia(1); iClipe = daCopia(2); iMescla = daCopia(3); iPeso = daCopia(4); iTinta = daCopia(5);
-  int classe = int(iPeso.z + 0.5) >> 2;
+  int flags = int(iPeso.z + 0.5);
+  int classe = (flags >> 2) & 3;
+  bool posto = (flags & ${MOSTRA.posto}) != 0;
   ${carga ? 'vec3 q = position * uPivoDaCarga.w + uPivoDaCarga.xyz; mat3x4 m = ossoAgora(int(uOssoDaCarga + 0.5));' : `
   vec3 q = position;
   float longe = deLonge();
@@ -106,6 +108,8 @@ mat3x4 ossoAgora(int osso) {
   float arma = float(aDados.y == 1.0 && classe != 0);
   float aba = float(aOssos.x == 2.0 && aMarca.x == 0.0 && position.y > 0.80);
   float espessura = arma * (classe == 2 ? 0.008 : 0.016) + aba * 0.013;
+  // Na fachada o gesto disputa poucos pixels com as vigas. Preservar pés e pivôs.
+  if (posto) espessura += aDados.y == 1.0 ? 0.012 : 0.018 * smoothstep(0.1, 0.38, p.y);
   p += n * espessura * smoothstep(0.05, 0.90, deLonge());`}
   // Mesma largura na roupa, arma e carga. A passada no eixo z continua ligada à distância.
   float porte = mix(0.86, 1.17, fract(iDe.w * 31.7));
@@ -119,7 +123,7 @@ mat3x4 ossoAgora(int osso) {
   float apoio = (fract(iDe.w * 53.17) - 0.5) * 0.20;
   // A respiração cessa na pausa e na queda. Um pequeno giro de ombros
   // mantém o apoio e usa a mesma transformação na arma e na carga.
-  float vivo = step(4.0, iPeso.z) * step(0.0, iTinta.a) * (1.0 - smoothstep(0.0, 0.04, iPeso.w));
+  float vivo = float(classe != 0) * step(0.0, iTinta.a) * (1.0 - smoothstep(0.0, 0.04, iPeso.w));
   float pulso = sin(uTempo * (2.4 + iDe.w) + iDe.w * 41.7);
   float tronco = smoothstep(0.26, 0.70, p.y);
   // O peso passa de um pé ao outro. Arma e tronco acompanham a
@@ -156,6 +160,10 @@ mat3x4 ossoAgora(int osso) {
   vUvDaCamada = uv; vCamada = aDados.x; vTinta = iTinta; vPano = aMarca.y; vTom = aTom;
   ${carga ? '' : `
   vGibao = vec3(position.xy, aOssos.x == 1.0 && (classe == 1 || classe == 2) ? 1.0 : 0.0);
+  if (posto) {
+    vTom.a = mix(vTom.a, 1.0, 0.24 + 0.26 * longe);
+    vTom.rgb *= 1.09 + 0.22 * longe;
+  }
   float quem = iDe.w;
   if (aOssos.x == 2.0 && aMarca.x == 0.0 && position.y > 0.80) {
     float couro = fract(quem * 29.87);

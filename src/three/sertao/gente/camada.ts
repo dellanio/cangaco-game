@@ -118,7 +118,7 @@ export function criarCamadaDeGente(cena: Scene, a: Ambiente, acervo: Acervo, fra
         corpos.por(c.tipo, c);
         if (c.carga !== null) { if (cargas.tem(c.carga)) cargas.por(c.carga, c); else semModelo.add(`carga:${c.carga}`); }
       }
-      for (const c of postos) if (aVista(c)) corpos.por(c.tipo, c);
+      for (const c of postos) if (aVista(c)) corpos.por(c.tipo, c, true);
       for (const m of mortos) if (aVista(m.corpo)) corpos.por(m.corpo.tipo, m.corpo);
       corpos.enviar(); cargas.enviar();
       // o proximo quadro ja escolhe o nivel com a conta certa

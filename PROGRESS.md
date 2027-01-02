@@ -4441,3 +4441,9 @@ Mundo original com 3706 testes aprovados e 53 ignorados. Mundo transladado com 3
 - Diferenciei o barro das duas forjas e preservei o suporte de lâminas, a insígnia de ferramentas cruzadas, os três bodes, o cocho e o azul da Escola nos três níveis de detalhe.
 - Conferi os quatro gestos do trabalho e comparei a mesma cena nos zooms 22, 44 e 80. Capturas em docs/refinamento-visual/evidencias/RV40/estudo.md.
 - Compilação e 387 testes da verificação rápida passaram. A avaliação em cena não mede o tempo de reconhecimento por jogadores.
+
+## 2027-01-02 · RV41 · Revisão integrada da vila
+
+- Conferi os 30 modelos simultâneos e o avanço das 31 animações de posto. Cena controlada, vista geral, praça e lagoa em docs/refinamento-visual/evidencias/RV41.
+- Reposicionei o sino, elevei o pórtico, corrigi a sombra do piso e ajustei a leitura dos postos e a vegetação das margens. O gerador de relevo agora acompanha telhados trapezoidais.
+- Após a correção de relevo, a verificação rápida passou com 416 testes em 56 arquivos. No zoom 22, ainda é preciso aproximar a câmera para distinguir ferramentas pequenas. Sem medição em aparelhos físicos.

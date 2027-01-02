@@ -1,4 +1,5 @@
 import { DataTexture, LinearFilter, RedFormat } from 'three';
+import { camadaDe } from '../materia/texturas';
 import type { Modelo } from '../materia/glb';
 import { ALTURA_DO_SOL } from './luz';
 
@@ -17,6 +18,7 @@ function projetar(predios: ReadonlyMap<string, Modelo>) {
   const deslocamento = largura * altura;
   const pixels = new Uint8Array(2 * deslocamento);
   const indices = new Map<string, number>();
+  const areia = camadaDe('areia');
   const cobertura = new Uint8Array(LADO * LADO);
   const parcial = new Float32Array(LADO * LADO);
   for (const [nome, modelo] of predios) {
@@ -32,6 +34,8 @@ function projetar(predios: ReadonlyMap<string, Modelo>) {
     for (let k = 0; k < ids.count; k += 3) {
       const a = ids.getX(k), b = ids.getX(k + 1), c = ids.getX(k + 2);
       if (dados.getY(a) === 0 || dados.getZ(a) < 1) continue;
+      // O piso de areia é o receptor. Incluí-lo carimba um retângulo opaco no largo.
+      if (dados.getX(a) === areia && Math.max(p.getY(a), p.getY(b), p.getY(c)) < 0.1) continue;
       const ax = x(a), az = z(a), bx = x(b), bz = z(b), cx = x(c), cz = z(c);
       const dx = bx - ax, dz = bz - az, ex = cx - ax, ez = cz - az;
       const area = dx * ez - dz * ex;

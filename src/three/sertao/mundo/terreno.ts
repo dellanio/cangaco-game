@@ -248,6 +248,11 @@ float entra(float peso, float alto) { return smoothstep(0.0, 1.0, clamp(peso * 2
   // o pe e o vento levam o po para fora da rua, em lingua, e o capim come a beira
   float po = smoothstep(0.02, 0.48, s.r + (r2.b - 0.5) * 0.52 + (r1.a - 0.5) * 0.30) * (1.0 - rua);
   if (po > 0.01) cor = mix(cor, fotoDa(5.0, w, 0.52) * vec3(0.84, 0.76, 0.66), po * 0.46);
+  // A transição de terra batida para capim permanece quando o detalhe 3D desaparece.
+  float pisado = max(s.r, s.b) * (0.47 + 1.32 * r4.r);
+  float franja = smoothstep(0.01, 0.13, pisado) * (1.0 - smoothstep(0.14, 0.34, pisado));
+  float tufos = smoothstep(0.49, 0.70, r2.g * 0.54 + r4.b * 0.24 + r1.r * 0.22);
+  cor *= mix(vec3(1.0), vec3(0.67, 0.84, 0.56), franja * tufos * (0.42 + 0.58 * uVerde) * (1.0 - max(rua, roca)));
   float cascalho = smoothstep(0.20, 0.46, s.r + (r2.a - 0.5) * 0.40) * (1.0 - rua) * smoothstep(0.44, 0.62, r4.b * 0.6 + r2.g * 0.4);
   if (cascalho > 0.01) cor = mix(cor, vec3(0.227, 0.168, 0.100) * (0.72 + r2.g * 0.6), cascalho * 0.70);
   if (rua > 0.01) {

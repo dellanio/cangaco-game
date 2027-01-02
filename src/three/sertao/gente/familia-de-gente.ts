@@ -5,7 +5,7 @@ import type { Ambiente } from '../materia/ambiente';
 import type { Modelo } from '../materia/glb';
 import { LoteUnico } from '../materia/lote-unico';
 import { criarMaterial, criarSombra } from '../materia/material';
-import { PASSO_DA_GENTE, perfilDaInfantaria, trechosDaGente } from './material';
+import { MOSTRA, PASSO_DA_GENTE, perfilDaInfantaria, trechosDaGente } from './material';
 import { deslocamentoDaGuarda, type Corpo } from './corpo';
 import type { Poses } from './poses';
 
@@ -37,7 +37,7 @@ export class FamiliaDeGente {
   tem(nome: string): boolean { return this.indices.has(nome); }
   usar(nivel: number): void { for (let i = 0; i < this.indices.size; i += 1) this.lote.usar(i, nivel); }
   limpar(): void { this.lote.fileiras.limpar(); }
-  por(nome: string, c: Corpo): void {
+  por(nome: string, c: Corpo, posto = false): void {
     const m = this.indices.get(nome);
     if (m === undefined) return;
     const i = this.lote.fileiras.proxima(m);
@@ -50,7 +50,7 @@ export class FamiliaDeGente {
     const altas = (c.acaso * 37) % 1 < 0.5 ? this.altas : undefined;
     d[i + 8] = altas?.get(c.clipe) ?? c.clipe.de; d[i + 9] = c.clipe.laco ? c.clipe.quadros : -c.clipe.quadros; d[i + 10] = c.fase0 + atual; d[i + 11] = c.fase1 + atual;
     d[i + 12] = altas?.get(c.outro) ?? c.outro.de; d[i + 13] = c.outro.laco ? c.outro.quadros : -c.outro.quadros; d[i + 14] = c.outraFase0 + anterior; d[i + 15] = c.outraFase1 + anterior;
-    d[i + 16] = c.peso0; d[i + 17] = c.peso1; d[i + 18] = c.mostra | perfilDaInfantaria(c.jeito, c.familia === 'montado'); d[i + 19] = c.afundou;
+    d[i + 16] = c.peso0; d[i + 17] = c.peso1; d[i + 18] = c.mostra | (posto ? MOSTRA.posto : 0) | perfilDaInfantaria(c.jeito, c.familia === 'montado'); d[i + 19] = c.afundou;
     d[i + 20] = c.r; d[i + 21] = c.g; d[i + 22] = c.b; d[i + 23] = c.clarao;
   }
   enviar(): void { this.lote.enviar(); }

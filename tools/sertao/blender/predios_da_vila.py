@@ -61,7 +61,7 @@ def igreja(m):
             for r, cor, dy in ((0.15, azul, 0.0), (0.10, ESCURO, -0.006)):
                 pts = [c + Vector((r * math.cos(2 * math.pi * i / n), dy, r * math.sin(2 * math.pi * i / n))) for i in range(n)]
                 m.face(pts, 'liso', tom=cor)
-        cruz(m, xm, y0 + 0.03, z1 + 0.90, 0.40)
+        cruz(m, xm, y0 - 0.065, z1 + 0.88, 0.49, 'cal', (1.45,1.26,.92), .054)
     # o campanario
     a0, a1, b0, b1 = .66, 1.30, -.66, -.02
     if not m.nivel:
@@ -79,9 +79,11 @@ def igreja(m):
             for y in (b0 + 0.07, b1 - 0.07): m.caixa(x - 0.07, x + 0.07, y - 0.07, y + 0.07, 1.86, 2.34, 'cal', tom=(1.06, 1.05, 1.0), sem=('z-', 'z+'))
         m.caixa(a0 - 0.05, a1 + 0.05, b0 - 0.05, b1 + 0.05, 2.34, 2.42, 'cal', tom=(1.1, 1.08, 1.04))
         cx, cy = (a0 + a1) / 2, (b0 + b1) / 2
-        with m.parte(6,(cx,cy,2.28),(0,1,0),'sino'):
-            m.torno((cx, cy, 2.02), [(0.16, 0.0), (0.13, 0.07), (0.10, 0.18), (0.05, 0.24), (0.0, 0.25)], 'metal', lados=lados(m, 10, 6, 4), tom=(1.35, 0.95, 0.42))
-        if m.nivel < 2: m.vara((a0 + 0.05, cy, 2.29), (a1 - 0.05, cy, 2.29), 0.025, lados=4)
+        # O sino fica no vão frontal para aparecer sob o beiral na câmera alta.
+        eixo = b0 + .09
+        with m.parte(6,(cx,eixo,2.28),(0,1,0),'sino'):
+            m.torno((cx, eixo, 1.93), [(0.17, 0.0), (0.14, 0.07), (0.11, 0.25), (0.05, 0.32), (0.0, 0.35)], 'metal', lados=lados(m, 10, 6, 4), tom=(1.95, 1.36, 0.55))
+        if m.nivel < 2: m.vara((a0 + 0.05, eixo, 2.29), (a1 - 0.05, eixo, 2.29), 0.025, lados=4)
     with m.fase('telhado'):
         if m.nivel==2:
             m.torno((cx,cy,2.42),[(.43,0),(.08,.42)],'telha',lados=4)
@@ -98,7 +100,7 @@ def igreja(m):
         degraus(m,xm,y0-.05,.72,z0,2)
         if m.nivel<2:
             m.vara((cx,-.71,.4),(cx,-.71,2.26),.014,lados=4,mat='tabua')
-            m.vara((cx,-.71,2.26),(cx,cy,2.26),.017,lados=4)
+            m.vara((cx,-.71,2.26),(cx,eixo,2.26),.017,lados=4)
             for x in (x0,x1):
                 m.caixa(x-.106,x+.106,-.87,-.62,0,.34,'pedra_seca')
                 m.caixa(x-.085,x+.085,-.84,-.65,.34,1.5,'cal')
@@ -416,7 +418,7 @@ def feira(m):
     """Quatro toldos de pano em volta do largo, cada banca com o que vende; no meio, o caminho de quem compra."""
     m.alto = 1.0
     with m.fase('alicerce'):
-        terreiro(m,1.92,-1.30,1.40,.035)
+        terreiro(m,1.73,-1.05,1.22,.035)
     from producao_rural import traves
     telhado_duas_aguas(m,-1.65,1.65,-.53,1.19,1.31,2.2,'palha',eixo='y',beiral=.11,oitao=.12)
     traves(m,-1.65,1.65,-.55,1.31,2.2)
@@ -478,18 +480,18 @@ def bicho(m, pelo, escuro, comp, alto, chifre, partes=(0, 0)):
 @predio('town_hall', 4, 3)
 def prefeitura(m):
     """Pórtico de cantaria, arco pleno e telhado baixo de quatro águas."""
-    m.alto=1.43
+    m.alto=1.63
     m.coluna=.31
     a,b,y,f=-1.57,1.57,-.21,1.19
     alicerce(m,a,b,-1,f,.15)
-    casa(m,a,b,y,f,.15,1.46,'cal',sul=[(1.2,1.94,0,1.11,'vao')],tom=(1.05,.95,.81))
-    tesouras(m,b,-1.01,f,1.47,2.2)
-    telhado_quatro_aguas(m,a,b,-1.01,f,1.47,2.2,beiral=.14,tom=1.19)
+    casa(m,a,b,y,f,.15,1.66,'cal',sul=[(1.2,1.94,0,1.11,'vao')],tom=(1.05,.95,.81))
+    tesouras(m,b,-1.01,f,1.67,2.31)
+    telhado_quatro_aguas(m,a,b,-1.01,f,1.67,2.31,beiral=.105,tom=1.10)
     with m.fase('esqueleto'):
         for x in (-1.44,-.61,.61,1.44):
-            m.caixa(x-.078,x+.078,-1,-.83,.10,1.48,'pedra_seca')
+            m.caixa(x-.078,x+.078,-1,-.83,.10,1.68,'cal',tom=(1.15,1.06,.89))
             if m.nivel<2:
-                for h in (.14,.30,1.32):
+                for h in (.14,.30,1.52):
                     m.caixa(x-.131,x+.131,-1.04,-.79,h,h+.12,'pedra_seca')
     with m.fase('acabamento'):
         if m.nivel<2:
@@ -498,17 +500,22 @@ def prefeitura(m):
                 m.caixa(x-.286,x+.286,-.30,-.21,.53,.98,'tabua')
                 m.caixa(x-.22,x+.22,-.32,-.30,.59,.92,'cal',tom=OCRE)
                 m.caixa(x-.35,x+.35,-.98,-.82,.15,.34,'pedra_seca')
-            if not m.nivel:
-                for i in range(13):
-                    def ponto(j,r):
-                        ang=j*math.pi/13
-                        return (r*math.cos(ang),-.35,.88+r*math.sin(ang))
-                    m.quadro(ponto(i,.35),ponto(i,.49),ponto(i+.96,.49),ponto(i+.96,.35),'pedra_seca')
-                for x in (-.5,.5):
-                    m.caixa(x-.06,x+.06,-.48,-.37,.87,1.07,'liso',tom=linear('#ffca75'))
-                    m.vara((x,-.42,1.07),(x,-.42,1.16),.12,.025,'metal',lados=4)
+        # O arco liga os dois pilares centrais, à frente da galeria.
+        n=lados(m,13,7,4)
+        for i in range(n):
+            def ponto(j,r,y=-1.015):
+                ang=j*math.pi/n
+                return (r*math.cos(ang),y,.98+r*math.sin(ang))
+            m.quadro(ponto(i,.49),ponto(i,.65),ponto(i+.97,.65),ponto(i+.97,.49),'pedra_seca',tom=(1.42,1.25,.98))
+            if m.nivel<2:
+                m.quadro(ponto(i,.65),ponto(i,.65,-.83),ponto(i+.97,.65,-.83),ponto(i+.97,.65),'pedra_seca')
+                m.quadro(ponto(i,.49),ponto(i+.97,.49),ponto(i+.97,.49,-.83),ponto(i,.49,-.83),'pedra_seca')
+        if not m.nivel:
+            for x in (-.5,.5):
+                m.caixa(x-.06,x+.06,-.48,-.37,.87,1.07,'liso',tom=linear('#ffca75'))
+                m.vara((x,-.42,1.07),(x,-.42,1.16),.12,.025,'metal',lados=4)
     bandeira(m,-1.63,f,0,2.4)
-    andaime(m,a,b,-.91,f,1.46)
+    andaime(m,a,b,-.91,f,1.66)
     entulho(m,a,b,-.77,f)
     m.ancora('porta',0,-1,0)
     m.ancora('entrada0',-1.23,-1.21,0)
