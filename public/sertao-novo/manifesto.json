@@ -762,16 +762,16 @@
    "arquivo": "gente/bowman.glb",
    "creditos": 0,
    "origem": "modelo proprio, feito por script",
-   "ferramenta": "Blender 5.2",
+   "ferramenta": "Blender 4.3.2",
    "script": "tools/sertao/blender/gerar_gente.py",
    "licenca": "propria do projeto",
    "triangulos": [
-    1552,
-    579,
+    1562,
+    589,
     297
    ],
-   "bytes": 337932,
-   "sha256": "37ca19ab1470149e8b2d6a53335c4cb2f0f6950058f2a7e517d6279cb91b9a45"
+   "bytes": 340548,
+   "sha256": "273637dfc5fd8442bd781eaa656fabbeffe77f1b22411a8382e0056d497bc044"
   },
   {
    "id": "gente/butcher",
@@ -816,16 +816,16 @@
    "arquivo": "gente/crossbowman.glb",
    "creditos": 0,
    "origem": "modelo proprio, feito por script",
-   "ferramenta": "Blender 5.2",
+   "ferramenta": "Blender 4.3.2",
    "script": "tools/sertao/blender/gerar_gente.py",
    "licenca": "propria do projeto",
    "triangulos": [
-    1710,
-    557,
+    1724,
+    571,
     287
    ],
-   "bytes": 353668,
-   "sha256": "970fcf8dac2241c6922ad7b28ff1e9f9340ad5ce35ac949e06c231e538f82ae0"
+   "bytes": 357420,
+   "sha256": "a3f00572f4f29357a6ce9554a50b66261d62344cec323ca77739f848c5b5656b"
   },
   {
    "id": "gente/farmer",
@@ -906,16 +906,16 @@
    "arquivo": "gente/lance_carrier.glb",
    "creditos": 0,
    "origem": "modelo proprio, feito por script",
-   "ferramenta": "Blender 5.2",
+   "ferramenta": "Blender 4.3.2",
    "script": "tools/sertao/blender/gerar_gente.py",
    "licenca": "propria do projeto",
    "triangulos": [
-    1377,
-    522,
-    269
+    1381,
+    526,
+    277
    ],
-   "bytes": 300476,
-   "sha256": "b2c6935d06c41f3aa555b713a9e96df8096146a22dc97929d2a771d4af137a00"
+   "bytes": 302616,
+   "sha256": "64544a7f38efaac81616d02fb9f0b104c2d06502f2c070cbe97e5a3870fbd2b2"
   },
   {
    "id": "gente/metallurgist",
@@ -942,16 +942,16 @@
    "arquivo": "gente/militia.glb",
    "creditos": 0,
    "origem": "modelo proprio, feito por script",
-   "ferramenta": "Blender 5.2",
+   "ferramenta": "Blender 4.3.2",
    "script": "tools/sertao/blender/gerar_gente.py",
    "licenca": "propria do projeto",
    "triangulos": [
-    1179,
-    526,
+    1201,
+    548,
     259
    ],
-   "bytes": 244808,
-   "sha256": "0c51e6059288b19ac6b864dfacc9d86eb9d973e875481d73501c138a8ccf57b1"
+   "bytes": 250964,
+   "sha256": "809439570a2318a1ef8d5149abff908336a5d38b5c119b10d8378865466f6e4f"
   },
   {
    "id": "gente/miner",

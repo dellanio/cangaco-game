@@ -393,20 +393,29 @@ def cabo(m, de, ate, r=.011, cor='pau'):
     m.vara((0, 0, de), (0, 0, ate), r, r * .92, 'tronco', lados=5, tom=mult(COR[cor], 1.2))
 
 
-def ferramenta(m, qual):
+def ferramenta(m, qual, unidade=None):
     if qual is None: return
     with m.grupo(FERRAMENTA):
         if qual == 'bodoque':
             with m.osso(P.ARMA2), na_mao(m, P.ARMA2):
                 n = 8 if m.nivel == 0 else 4
-                pts = [Vector((0, .130 * (1 - math.cos(math.pi * (i / n - .5))) - .0, .40 * (2 * i / n - 1))) for i in range(n + 1)]
+                flecha = .195 if unidade == 'bowman' else .130
+                pts = [Vector((0, flecha * (1 - math.cos(math.pi * (i / n - .5))) - .0, .40 * (2 * i / n - 1))) for i in range(n + 1)]
                 for a, b in zip(pts, pts[1:]): m.vara(a, b, .018, .015, 'tronco', lados=4, tom=mult(COR['pau'], 1.40), pontas=False)
                 m.vara(pts[0], pts[-1], .0035, mat='liso', lados=3, tom=COR['branco'], pontas=False)
+                if unidade == 'bowman' and m.nivel < 2:
+                    m.vara((0, .004, -.056), (0, .004, .056), .026, .026, 'couro', lados=5, tom=COR['couro_escuro'], pontas=False)
                 if m.nivel == 0: m.caixa(-.012, .012, pts[0].y - .008, pts[0].y + .008, -.022, .022, 'couro', tom=mult(COR['couro_escuro'], 1.26))
             with m.grupo(PROJETIL), m.osso(P.MAO_D), na_mao(m, P.MAO_D): m.bola((0, -.02, -.02), (.016, .016, .016), 'liso', COR['terra'], 5, 3)
             return
         with m.osso(P.ARMA), na_mao(m, P.ARMA):
-            if qual == 'facao': lamina(m, .36, .070, .026)
+            if unidade == 'militia':
+                # Facão de dorso curvo, com guarda transversal e pomo de latão.
+                lamina(m, .38, .062, .057)
+                if m.nivel < 2:
+                    m.vara((0, -.055, .04), (0, .047, .04), .012, .010, 'metal', lados=4, tom=COR['latao'])
+                    m.vara((0, 0, -.052), (0, 0, -.034), .018, .014, 'metal', lados=4, tom=COR['latao'])
+            elif qual == 'facao': lamina(m, .36, .070, .026)
             elif qual == 'peixeira': lamina(m, .46, .058, 0)
             elif qual == 'faca': lamina(m, .15, .034, 0)
             elif qual == 'machado':
@@ -447,7 +456,12 @@ def ferramenta(m, qual):
                 m.vara((0, -.06, .47), (0, -.10, .42), .010, .007, 'tronco', lados=5, tom=mult(COR['pau'], 1.20))
             elif qual == 'aguilhada':
                 m.vara((0, 0, -.42), (0, 0, .78), .018, .015, 'tronco', lados=5, tom=mult(COR['palha'], 0.79))
-                m.vara((0, 0, .77), (0, 0, .93), .028, .001, 'liso', lados=4, tom=mult(COR['aco'], 1.21))
+                if unidade == 'lance_carrier':
+                    # Ponta losangular com ombros abertos e encaixe escuro.
+                    m.vara((0, 0, .75), (0, 0, .81), .018, .048, 'metal', lados=4, tom=COR['ferro'], pontas=False)
+                    m.vara((0, 0, .81), (0, 0, .975), .048, .001, 'liso', lados=4, tom=mult(COR['aco'], 1.44), pontas=False)
+                else:
+                    m.vara((0, 0, .77), (0, 0, .93), .028, .001, 'liso', lados=4, tom=mult(COR['aco'], 1.21))
             elif qual == 'ferrao':
                 m.vara((0, 0, -.42), (0, 0, .92), .019, .016, 'tronco', lados=5, tom=mult(COR['pau'], 1.07))
                 m.vara((0, 0, .90), (0, 0, .95), .016, .044, 'liso', lados=4, tom=mult(COR['aco'], 1.00), pontas=False)
@@ -460,6 +474,8 @@ def ferramenta(m, qual):
                 m.caixa(-.018, .018, -.026, .062, -.23, -.06, 'tabua', tom=mult(COR['pau'], 1.00), chanfro=.006)
                 m.caixa(-.012, .012, -.014, .018, -.07, .16, 'tabua', tom=mult(COR['pau'], 1.00), chanfro=.004)
                 m.vara((0, -.012, -.03), (0, -.012, .40), .019, .019, 'metal', lados=6, tom=mult(COR['ferro'], 0.89))
+                if unidade == 'crossbowman' and m.nivel < 2:
+                    m.vara((0, -.012, .48), (0, -.012, .505), .057, .064, 'metal', lados=7, tom=COR['ferro'], pontas=False)
                 if boca: m.vara((0, -.012, .37), (0, -.012, .50), .021, .055, 'metal', lados=7, tom=mult(COR['latao'], 1.20))
                 if m.nivel == 0: m.caixa(-.018, .018, -.030, .002, -.045, -.010, 'metal', tom=mult(COR['latao'], 1.00))
             elif qual == 'funda':
@@ -627,5 +643,5 @@ def montar(ident, nivel):
     corpo(m, r)
     vestir(m, r)
     chapeu(m, r.get('chapeu', 'palha'), r)
-    ferramenta(m, r.get('arma'))
+    ferramenta(m, r.get('arma'), ident)
     return m, r

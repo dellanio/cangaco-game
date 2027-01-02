@@ -45,7 +45,7 @@ ${GLSL_LOTE_UNICO(PASSO_DA_GENTE)}
 vec4 iDe; vec4 iPara; vec4 iClipe; vec4 iMescla; vec4 iPeso; vec4 iTinta;
 uniform highp sampler2D uPoses; uniform float uFracao;
 varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4 vTinta; varying float vPano;
-${carga ? '' : 'varying vec4 vGibao; varying float vPele;'}
+${carga ? '' : 'varying vec4 vGibao; varying float vPele; varying float vFuncao;'}
 vec4 fileira(int linha, int osso, int k) { return texelFetch(uPoses, ivec2(osso * 3 + k, linha), 0); }
 mat3x4 ossoNoClipe(vec4 c, int osso) {
   float n = abs(c.y); float fase = mix(c.z, c.w, uFracao);
@@ -130,6 +130,9 @@ mat3x4 ossoAgora(int osso) {
     }
     // Ponta livre do lenço. O vento não desloca a gola.
     float rajada = uTempo * 3.2 + iDe.w * 37.0 + q.x * 8.0;
+    // Pala longa de haste e echarpe curta do atirador, presas à gola.
+    if (classe == 2) q.y -= 0.11 * bainha;
+    if (classe == 3) q.x += 0.055 * bainha;
     q.y += bainha * 0.042 * sin(rajada);
     q.xz += bainha * uVento * (0.042 + 0.036 * sin(rajada - 0.82));
     q.y -= bainha * (0.080 * corte - 0.016);
@@ -311,6 +314,7 @@ mat3x4 ossoAgora(int osso) {
     varyings: /* glsl */`
   vUvDaCamada = uv; vCamada = aDados.x; vTinta = iTinta; vPano = aMarca.y; vTom = aTom;
   ${carga ? '' : `
+  vFuncao = float(classe);
   vPele = float(aMarca.x == 1.0);
   vGibao = vec4(position.xy, (aOssos.x == 1.0 || aOssos.x == 3.0 || aOssos.x == 6.0) && (classe == 1 || classe == 2) ? 1.0 : 0.0, corteDoGibao);
   if (posto) {
@@ -361,6 +365,12 @@ mat3x4 ossoAgora(int osso) {
       vPano *= 1.0 - 0.84 * colete;
     }
   }
+  // Manga crua dos lanceiros e brim índigo dos atiradores. A gola
+  // e a faixa do bando mantêm a tinta de equipe.
+  if (aMarca.x > 1.5 && aMarca.x < 2.5 && aMarca.y < 0.1 && (flags & 1024) != 0) {
+    if (classe == 2) vTom.rgb = mix(vTom.rgb, vec3(0.50, 0.38, 0.21), 0.81);
+    if (classe == 3) vTom.rgb = mix(vTom.rgb, vec3(0.045, 0.085, 0.14), 0.84);
+  }
   // e a camisa toma a cor do bando: a fita do chapeu some antes de 22 px
   if (aMarca.x > 1.5 && aMarca.x < 2.5) vPano = max(vPano, (0.48 + 0.28 * fract(quem * 37.1)) * deLonge());
   if (aMarca.x > 0.5 && aMarca.x < 1.5) vTom.rgb *= mix(vec3(0.50, 0.44, 0.40), vec3(1.22, 1.20, 1.18), fract(quem * 7.31));
@@ -368,7 +378,7 @@ mat3x4 ossoAgora(int osso) {
 `,
     fragmento: /* glsl */`
 varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4 vTinta; varying float vPano;
-${carga ? '' : 'varying vec4 vGibao; varying float vPele;'}
+${carga ? '' : 'varying vec4 vGibao; varying float vPele; varying float vFuncao;'}
 ${GLSL_NORMAL_DA_CAMADA}
 `,
     superficie: /* glsl */`
@@ -419,6 +429,21 @@ ${GLSL_NORMAL_DA_CAMADA}
     float largura = max(fwidth(d), 0.004);
     float correia = 1.0 - smoothstep(0.028 - largura * 0.5, 0.028 + largura * 0.5, d);
     cor = mix(cor, vec3(0.092, 0.039, 0.017) * trama, correia * 0.91);
+    // Fivela de latão no cruzamento da correia.
+    float fivela = max(d / 0.034, abs(vGibao.y - 0.58) / 0.025);
+    cor = mix(cor, vec3(0.85, 0.49, 0.12), 1.0 - smoothstep(0.7, 1.2, fivela));
+  }
+  // Desenho na própria trama da pala, com a gola e o centro na cor
+  // do lado. O viés de linho abre em V e o de índigo cruza um ombro.
+  if (vPano > 0.35 && vFuncao > 0.5 && vGibao.y > 0.52 && vGibao.y < 0.705) {
+    float x = vGibao.x, y = vGibao.y;
+    float linha = vFuncao < 1.5 ? abs(x + 0.83 * (y - 0.56)) :
+      vFuncao < 2.5 ? abs(y - 0.585 - abs(x) * 0.53) : abs(x - 0.90 * (y - 0.58));
+    float aa = clamp(fwidth(linha), 0.005, 0.025);
+    float faixa = 1.0 - smoothstep(0.021 - aa, 0.021 + aa, linha);
+    vec3 vies = vFuncao < 1.5 ? vec3(0.084, 0.036, 0.013) :
+      vFuncao < 2.5 ? vec3(0.95, 0.77, 0.46) : vec3(0.032, 0.092, 0.18);
+    cor = mix(cor, vies * trama, faixa * smoothstep(0.35, 0.65, vPano));
   }
   // de longe o claro clareia e o escuro escurece: a figura destaca do chao tambem em cinza
   cor = mix(cor, 0.16 * pow(max(cor, vec3(0.002)) / 0.16, vec3(1.32)), 0.85 * deLonge());`}
@@ -444,7 +469,7 @@ ${GLSL_NORMAL_DA_CAMADA}
     cor = mix(cor, vec3(0.63, 0.80, 0.96), 0.42 + 0.43 * rasante);
     // A aresta oposta ao reflexo do céu fecha em azul escuro.
     float fio = dot(normal, normalize(vec3(-0.56, 0.65, 0.51)));
-    cor *= mix(0.42, 1.46, smoothstep(-0.42, 0.69, fio));
+    cor *= mix(0.24, 1.85, smoothstep(-0.23, 0.46, fio));
     aspero = 0.21;
   }
   float deLado = 1.0 - clamp(normal.z, 0.0, 1.0);

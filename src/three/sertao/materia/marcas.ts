@@ -164,13 +164,19 @@ void main() {
 #endif
     }
   } else if (tipo == 1) {
-    float d = length(vLocal) - vMeia.x;
+    // Lâmina circular, haste quadrada, tiro em losango e sela oval.
+    vec2 q = abs(vLocal);
+    float d = length(q) - vMeia.x;
+    if (vMais.x == 2.0) d = caixa(vLocal, vMeia * 0.88, vMeia.x * 0.25);
+    if (vMais.x == 3.0) d = (q.x + q.y - vMeia.x * 1.14) * 0.7071;
+    if (vMais.x == 4.0) d = length(q * vec2(1.18, 0.93)) - vMeia.x;
     // de longe quem manda e a cor do bando: o branco afina, e a faixa da cor engrossa
     float longe = deLonge();
     float forte = traco(d, mix(2.4, 1.0, longe)); float fora = traco(d - fwidth(d) * mix(2.2, 2.0, longe), mix(2.0, 3.2, longe));
     a = max(forte, fora * mix(0.75, 1.0, longe)) + dentro(d) * 0.13;
-    if (vMais.y > 0.5) a *= 1.0 - smoothstep(0.74, 0.93, abs(vLocal.x) / vMeia.x);
-    cor = mix(vTinta.rgb, vec3(0.88, 0.97, 1.0), forte);
+    if (vMais.y == 1.0) a *= 1.0 - smoothstep(0.74, 0.93, abs(vLocal.x) / vMeia.x);
+    vec3 linha = vMais.y > 1.5 ? vec3(1.0, 0.62, 0.10) : vec3(0.88, 0.97, 1.0);
+    cor = mix(vTinta.rgb, linha, forte);
   } else if (tipo == 2 || tipo == 5) {
     float d = caixa(vLocal, vMeia, 0.06);
     float tracejado = tipo == 5 ? 1.0 : 1.0;

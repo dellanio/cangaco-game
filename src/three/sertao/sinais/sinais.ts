@@ -24,7 +24,7 @@ import { criarAlcance } from './alcance';
 import type { CamadaDeAlcance } from './alcance';
 import { lutaDoBando, marcasDaAmeaca, rezas, SEM_DESVIO, SEM_LUTA, vidaPerdida } from './luta';
 import type { DesviosDaMarcha, LutaDoBando } from './luta';
-import { bandosDeLonge, CLASSES, DE_LONGE_PX, MEIO_SIMBOLO_PX } from './bandos';
+import { classeDaTropa, bandosDeLonge, CLASSES, DE_LONGE_PX, MEIO_SIMBOLO_PX } from './bandos';
 import type { BandoDeLonge } from './bandos';
 import { lerPrevia } from './previa';
 import type { Previa } from './previa';
@@ -85,6 +85,7 @@ export function criarSinais(cena: Scene, a: Ambiente, fracao: IUniform<number>, 
   let desviosLidos: DesviosDaMarcha = SEM_DESVIO;
   let fileiraLida = '';
   let emReza: ReturnType<typeof rezas> = [];
+  const lideres = new Set<string>();
   let bandos: readonly BandoDeLonge[] = [];
   /** Quanto o lado ja descobriu quando a mancha do alcance foi pintada: a linha dela para na beira do conhecido. */
   let geracaoPintada = -1;
@@ -225,7 +226,7 @@ export function criarSinais(cena: Scene, a: Ambiente, fracao: IUniform<number>, 
     // o relogio do quadro pode estar um fio atras do clique: o sinal nasce assim mesmo
     if (t >= 1) return;
     const k = Math.max(0, t);
-    const forca = (1 - k * k) * (r.tipo === 'marchar' && r.tropa.length > 1 ? 0.58 : 1);
+    const forca = (1 - k * k) * (r.tipo === 'marchar' && r.tropa.length > 1 ? 0.24 : 1);
     const ataque = r.tipo === 'atacar' || r.tipo === 'converter' || r.tipo === 'investir';
     const cor: readonly [number, number, number] = ataque ? COR.alerta : COR.gelo;
     for (const id of r.tropa) {
@@ -261,6 +262,11 @@ export function criarSinais(cena: Scene, a: Ambiente, fracao: IUniform<number>, 
     sincronizar(agora, v, golpes) {
       estado = agora; visao = v; chaveDaPrevia = ''; relida = true;
       emReza = rezas(agora, v);
+      lideres.clear();
+      for (const g of agora.grupos?.lista ?? []) {
+        const primeiro = g.membros[0];
+        if (primeiro && g.membros.length > 1 && v.unidade(primeiro)) lideres.add(primeiro);
+      }
       bandos = bandosDeLonge(agora, (id) => v.unidade(id));
       for (const [id, idade] of convertidos) if (idade >= CLARAO) convertidos.delete(id); else convertidos.set(id, idade + 1);
       for (const g of golpes) if (g.tipo === 'conversao' && g.alvo !== null) convertidos.set(g.alvo, 0);
@@ -274,8 +280,11 @@ export function criarSinais(cena: Scene, a: Ambiente, fracao: IUniform<number>, 
         const c = gente.vivos.get(id);
         if (c === undefined) continue;
         const cor = corDoBando(c.lado);
-        const r = raioDe(c) * (mao.tropa.length > 1 ? 0.81 : 1);
-        perto.por(MARCA.anel, c.x0 + c.dx0, c.z0 + c.dz0, c.x1 + c.dx1, c.z1 + c.dz1, r, r, 0, cor.r, cor.g, cor.b, mao.tropa.length > 1 ? 0.78 : 1, 0, mao.tropa.length > 1 ? 1 : 0);
+        const classe = classeDaTropa(c.tipo);
+        const forma = mao.tropa.length === 1 || classe === null ? 0 : CLASSES.indexOf(classe) + 1;
+        const lider = mao.tropa.length > 1 && lideres.has(id);
+        const r = raioDe(c) * (mao.tropa.length > 1 && !lider ? 0.73 : 1);
+        perto.por(MARCA.anel, c.x0 + c.dx0, c.z0 + c.dz0, c.x1 + c.dx1, c.z1 + c.dz1, r, r, 0, cor.r, cor.g, cor.b, mao.tropa.length > 1 ? 0.78 : 1, forma, lider ? 2 : mao.tropa.length > 1 ? 1 : 0);
         // para onde ela olha: a frente decide o combate
         const s = r + 0.13;
         const dx = Math.sin(c.g1) * s; const dz = Math.cos(c.g1) * s;

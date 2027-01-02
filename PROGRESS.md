@@ -4516,3 +4516,7 @@ Dois ciclos de guarda derivados do esqueleto, com empunhadura comum e transiçã
 ### RV59 — Leitura da fileira e orientação em Itabaiana
 
 Barras restritas à seleção com busca de espaço na vertical e nas laterais. Consulta do posto com tropa em quadro e retorno ao zoom anterior. [Comparação, vídeo e sete avaliações](docs/refinamento-visual/evidencias/RV59/estudo.md). Publicada a quarta rodada com 26/30 e 8,7 em arte. Aceite visual pendente. Priorizar silhuetas nas fileiras e orientação pela trilha explorada.
+
+### RV60 — Armamento e leitura das formações
+
+Quatro armas remodeladas, vestimentas por função, contornos por classe e destaque do primeiro membro de cada grupo na seleção coletiva. [Comparação, ensaio misto e marcha](docs/refinamento-visual/evidencias/RV60/estudo.md). Três pareceres em duas rodadas. Último parecer 20/30 e 6,7 em arte. Aceite visual pendente. Priorizar separação das silhuetas nas fileiras e transição da névoa.
