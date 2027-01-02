@@ -3926,12 +3926,12 @@
    "script": "tools/sertao/blender/gerar_predios.py",
    "licenca": "propria do projeto",
    "triangulos": [
-    4741,
-    1041,
+    4959,
+    1149,
     102
    ],
-   "bytes": 642860,
-   "sha256": "f743dc0956c4144825b3db265e0264563d24cf89a267ad615af3dd9b2ebe3ac9"
+   "bytes": 678044,
+   "sha256": "ae52d424df360a4e63997ae224946636f60e87d3342fb18724ab9a734c2ca70f"
   },
   {
    "id": "predios/iron_mine",

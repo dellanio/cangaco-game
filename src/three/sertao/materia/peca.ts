@@ -359,6 +359,12 @@ varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4
     oclusao = mix(oclusao, max(oclusao, 0.74), uso);
   }
   if (vPlanta < 0.0 && !cobertura && vPano < 0.01) {
+    // Respingo de barro sobre a cal e a taipa. A altura acompanha o embasamento local.
+    if (cam == 6.0 || cam == 7.0) {
+      float reboco = vMundo.y - vTinta.a + (grao.g - 0.5) * 0.46 + (grao.b - 0.5) * 0.23;
+      float respingo = (1.0 - smoothstep(0.13, 0.45, reboco)) * (1.0 - queima);
+      cor *= mix(vec3(1.13, 1.10, 1.04), vec3(0.84, 0.57, 0.37), respingo);
+    }
     float rebaixo = 1.0 - smoothstep(0.25, 0.92, oclusao);
     cor *= mix(vec3(1.06, 1.01, 0.94), vec3(0.96, 1.02, 1.14), rebaixo);
     // A luz rebatida no terreiro alcança paredes sob o beiral.
@@ -368,7 +374,7 @@ varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4
     // A lâmina de sombra debaixo do beiral respeita a oclusão da malha.
     float sobBeiral = smoothstep(0.64, 1.23, vMundo.y - vTinta.a)
       * (1.0 - smoothstep(0.28, 0.84, abs((vec4(normal, 0.0) * viewMatrix).y)));
-    cor *= (1.0 + parede * rebaixo * 0.18) * (1.0 - sobBeiral * (0.38 + 0.35 * rebaixo));
+    cor *= (1.0 + parede * rebaixo * 0.18) * (1.0 - sobBeiral * (0.25 + 0.28 * rebaixo));
   }
   // A luz do céu alcança a copa e a cumeeira antes do pé da parede.
   if (vPlanta <= 2.5) {
@@ -396,7 +402,7 @@ varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4
     // sem elevar os pretos no chão, nas janelas ou na madeira carbonizada.
     if (vPlanta < 0.0 && (cam == 9.0 || cam == 10.0) && vPano < 0.01) {
       float vao = (1.0 - smoothstep(0.045, 0.28, saida.g)) * smoothstep(0.02, 0.26, vMundo.y - vTinta.a);
-      saida += (vec3(0.020, 0.013, 0.009) + cor * vec3(0.43, 0.39, 0.36)) * vao * (1.0 - queima);
+      saida += (vec3(0.020, 0.013, 0.009) + cor * vec3(0.56, 0.49, 0.40)) * vao * (1.0 - queima);
     }
     saida += vec3(1.25, 0.26, 0.03) * brasa;
   `,

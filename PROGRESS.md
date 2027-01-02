@@ -4453,3 +4453,9 @@ Mundo original com 3706 testes aprovados e 53 ignorados. Mundo transladado com 3
 - Revisei a abertura da fase 5 até o passo 685. O transporte de pedra concluiu 19 trechos de rua e a primeira entrega de pão ativou a cozinha da Bodega.
 - Ajustei sulcos, cascalho, vegetação baixa, fumaça, postura dos carregadores, separação visual dos sentidos de marcha e sombra dos moradores.
 - A verificação rápida passou em 378 testes. Sete comparações com a RV41 mantiveram estado e chamadas de desenho. Evidências em docs/refinamento-visual/evidencias/RV42/estudo.md.
+
+## 2027-01-02 · RV43 · Do açude à caatinga
+
+- Modelei talhas na Bodega e refinei o reboco, a iluminação sob os beirais, a penumbra, as clareiras e a distribuição do capim.
+- Comparei Boqueirão, Campina Grande e Itabaiana com a RV42. Os quatro enquadramentos preservaram os hashes e o contador da última passagem de desenho. Verificação rápida com 407 testes em 57 arquivos.
+- [Estudo e pranchas](docs/refinamento-visual/evidencias/RV43/estudo.md). Permanecem visíveis a repetição de copas e a pouca profundidade do telhado do Armazém.

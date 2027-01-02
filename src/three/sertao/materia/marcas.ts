@@ -106,17 +106,19 @@ void main() {
       float modelo = floor(vMais.y - 0.5);
       vec2 quadro = vec2(mod(modelo, 8.0), floor(modelo / 8.0));
       vec2 pixel = 1.0 / vec2(textureSize(uSilhuetas, 0));
-      vec2 local = clamp((vLocal + vec2(3.0, 4.0)) / 6.0, 0.016, 0.984);
+      vec2 local = clamp((vLocal + vec2(3.0, 4.0)) / 6.0, 0.021, 0.979);
       vec2 uv = (quadro + local) * 96.0 * pixel;
-      float penumbra = texture2D(uSilhuetas, uv).r * 0.44;
-      penumbra += 0.14 * (texture2D(uSilhuetas, uv + pixel).r + texture2D(uSilhuetas, uv - pixel).r
-        + texture2D(uSilhuetas, uv + vec2(pixel.x, -pixel.y)).r + texture2D(uSilhuetas, uv + vec2(-pixel.x, pixel.y)).r);
+      // Espalhar a projeção longe do apoio, mantendo as cinco amostras dentro do quadro.
       float apoio = texture2D(uSilhuetas, uv + vec2(0.0, 0.5)).r;
+      pixel *= mix(1.45, 0.78, smoothstep(0.0, 0.66, apoio));
+      float penumbra = texture2D(uSilhuetas, uv).r * 0.36;
+      penumbra += 0.16 * (texture2D(uSilhuetas, uv + pixel).r + texture2D(uSilhuetas, uv - pixel).r
+        + texture2D(uSilhuetas, uv + vec2(pixel.x, -pixel.y)).r + texture2D(uSilhuetas, uv + vec2(-pixel.x, pixel.y)).r);
       // O pé do pilar continua ancorado mesmo com o sol coberto.
       float borda = min(min(local.x, local.y), min(1.0 - local.x, 1.0 - local.y));
       // A luz do céu alcança o chão pelo vão entre os esteios.
       // Acumular a penumbra solar só na parcela que ainda recebe luz.
-      float difusa = smoothstep(0.0, 1.0, apoio) * smoothstep(0.016, 0.068, borda);
+      float difusa = smoothstep(0.0, 1.0, apoio) * smoothstep(0.021, 0.068, borda);
       // A luz rebatida suaviza a projeção do telhado sem apagar os pés dos pilares.
       float direta = penumbra * (0.78 - 0.66 * uChuva);
       a = min(1.0, difusa * (1.0 - direta) + direta);

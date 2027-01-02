@@ -10,11 +10,11 @@ export const ALTURA_DO_SOL = 57.5;
 const SOMBRA_COADA = 0.82;
 const LONGE = 60;
 const SOL = 4.05;
-const CEU = 1.02;
+const CEU = 1.14;
 /** A cor do sol aberto e a da luz coada pela nuvem: a pancada escurece e esfria, e nao so apaga. */
 const SOL_ABERTO = new Color('#fff1d7');
 const SOL_COADO = new Color('#cfdbe9');
-const CHAO_ABERTO = new Color('#967956');
+const CHAO_ABERTO = new Color('#b78a60');
 const CHAO_COADO = new Color('#8a857e');
 
 export interface Luz { enquadrar(v: Vista): void; /** Ceu fechado: o sol abranda e o azul de cima sobe. */ clima(chuva: number): void; sombra(ligada: boolean, lado: number): void; descartar(): void }
@@ -30,7 +30,7 @@ export function criarLuz(cena: Scene): Luz {
   sol.shadow.mapSize.set(2048, 2048);
   sol.shadow.bias = -0.00028;
   sol.shadow.normalBias = 0.012;
-  sol.shadow.radius = 0.88;
+  sol.shadow.radius = 1.12;
   sol.shadow.camera.up.set(0, 0, -1);
   cena.add(sol, sol.target, ceu);
   const centro = new Vector3();

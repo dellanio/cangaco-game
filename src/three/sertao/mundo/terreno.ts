@@ -145,6 +145,10 @@ float entra(float peso, float alto) { return smoothstep(0.0, 1.0, clamp(peso * 2
   vec2 leira = vec2(0.0);
   // o que o chao aberto tem para ver. Tudo rente: muda a cor e a normal, nunca a altura, e some debaixo de rua, roca, terreiro e obra
   float limpo = 1.0 - smoothstep(0.10, 0.40, max(max(s.r, s.g), max(s.b, s.a)));
+  // Clareiras de barro e baixios verde-oliva. Reusar as três escalas do ruído do solo.
+  float capoeira = smoothstep(0.36, 0.66, dot(vec3(r3.g, r1.b, r2.r), vec3(0.30, 0.48, 0.22)));
+  float campo = limpo * smoothstep(0.06, 0.27, acima);
+  cor *= mix(vec3(1.0), mix(vec3(1.15, 0.95, 0.80), vec3(0.72, 0.89, 0.70), capoeira), campo);
   vec4 forma = (0.5 - texture2D(uFormas, w / uMapa)) * 3.0;
   float treme = (r2.r - 0.5) * 0.60 + (r4.g - 0.5) * 0.36;
   // barro gretado: o fundo de uma poca que secou, em placas claras de beira levantada
@@ -210,7 +214,7 @@ float entra(float peso, float alto) { return smoothstep(0.0, 1.0, clamp(peso * 2
     cor *= 1.0 - 0.42 * casco; leira.y -= casco * 0.12;
   }
   float batido = smoothstep(0.12, 0.85, s.b + (r2.b - 0.5) * 0.35);
-  if (batido > 0.01) { vec3 a = fotoDa(0.0, w + 3.7, 0.52) * vec3(1.16, 1.20, 1.20); cor = mix(cor, a, batido * 0.74); rel = mix(rel, vec3(0.5, 0.5, 0.92), batido * 0.6); }
+  if (batido > 0.01) { vec3 a = fotoDa(0.0, w + 3.7, 0.52) * vec3(1.16, 1.20, 1.20); cor = mix(cor, a, batido * (0.64 + 0.21 * r1.b)); rel = mix(rel, vec3(0.5, 0.5, 0.92), batido * 0.6); }
   // a rua da capital: pedra miuda e torta, uma fiada de laje no eixo, a sarjeta escura e o meio-fio claro junto da soleira
   float calcada = (1.0 - smoothstep(-0.05, 0.05, beiras.b + (r4.r - 0.5) * 0.16)) * (1.0 - smoothstep(0.10, 0.40, max(max(s.r, s.g), s.a)));
   if (calcada > 0.01) {

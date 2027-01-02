@@ -13,7 +13,7 @@ import { FamiliaDePecas, PASSO_DA_PECA } from '../materia/familia-de-pecas';
 import { DEGRAUS, nivelDeDetalhe } from '../nucleo/detalhe';
 import type { VisaoLocal } from '../ponte/visao-local';
 import type { Vista } from '../visao/camera';
-import { manchaDeCapim } from './touceiras';
+import { densidadeDeCapim, manchaDeCapim } from './touceiras';
 import { daCelula } from '../nucleo/sorteio';
 import { retanguloVisto } from '../visao/camera';
 import type { Alturas } from './alturas';
@@ -235,7 +235,7 @@ export function criarVegetacao(cena: Scene, a: Ambiente, acervo: Acervo, alturas
       const margem = !solto && borda < 0.8 && (borda > 0 ||
         solo.ocupado(gx + 0.1, gz + 0.1) > 0 || solo.ocupado(gx + 0.9, gz + 0.9) > 0 ||
         solo.ocupado(gx + 0.9, gz + 0.1) > 0 || solo.ocupado(gx + 0.1, gz + 0.9) > 0);
-      const densidade = 0.41 + (mata - 0.5) * 1.92 + paisagem.vico * 0.31 + (margem ? 0.37 : 0);
+      const densidade = densidadeDeCapim(mata, paisagem.vico, margem);
       // Cada núcleo e seus satélites continuam na mesma célula conhecida.
       const centroX = 0.26 + 0.48 * daCelula(gx, gz, 175);
       const centroZ = 0.26 + 0.48 * daCelula(gx, gz, 176);
@@ -261,10 +261,11 @@ export function criarVegetacao(cena: Scene, a: Ambiente, acervo: Acervo, alturas
         // barranco o capim encurta e as pontas secas recebem mais sol.
         const h = alturas.em(x, z);
         const baixo = Math.max(0, Math.min(1, (0.63 - h) * 1.65));
-        const sombra = 0.70 + 0.35 * daCelula(gx, gz, 60 + n);
+        const sombra = 0.62 + 0.45 * daCelula(gx, gz, 60 + n);
+        const palha = (1 - baixo) * (1 - mata) * (1 - paisagem.vico);
         // no brejo o capim e alto, verde fundo, e quase nao seca
         const b = paisagem.vico + (1 - paisagem.vico) * baixo * 0.40;
-        por(CAPIM, x, h - 0.01, z, v * 6.283, (margem ? 0.69 : 1) * (0.46 + 0.86 * mata + 0.65 * daCelula(gx, gz, 180 + n)) * (juntos && n > 0 ? 0.63 : 1) * (1 + 0.25 * b + 0.18 * baixo), (0.40 + v * 0.10 - 0.17 * b) * sombra, (0.43 + v * 0.07 - 0.04 * b) * sombra, (0.42 - 0.20 * b) * sombra, 2 - 0.85 * b);
+        por(CAPIM, x, h - 0.01, z, v * 6.283, (margem ? 0.69 : 1) * (0.32 + 1.04 * mata + 0.73 * daCelula(gx, gz, 180 + n)) * (juntos && n > 0 ? 0.63 : 1) * (1 + 0.25 * b + 0.18 * baixo), (0.36 + v * 0.12 - 0.16 * b + 0.31 * palha) * sombra, (0.43 + v * 0.07 - 0.04 * b) * sombra, (0.36 - 0.16 * b) * sombra, 2 - 0.85 * b);
       }
       if (daCelula(gx, gz, 50) < (margem && denso ? 0.12 : 0.035)) {
         const x = gx + daCelula(gx, gz, 51); const z = gz + daCelula(gx, gz, 52);

@@ -384,6 +384,12 @@ def bodega(m):
         chamine(m,1.31,.64,1.78,2.52,.154,tom=OCRE)
         if m.nivel<2:
             m.caixa(-.73,.73,-.99,-.914,.94,1.24,'tabua',tom=(1.65,1.42,1.21))
+            # Duas talhas à direita do balcão, fora das quatro entradas.
+            for x,y0,r,h,cor in ((1.49,-1.14,.183,.49,'#ce693a'),(1.18,-1.21,.124,.31,'#edac60')):
+                perfil=[(.56*r,0),(r,.46*h),(.64*r,.82*h),(.46*r,.89*h),(.57*r,h),(.39*r,h),(0,.76*h)]
+                m.torno((x,y0,0),perfil,'liso',lados=8 if not m.nivel else 5,tom=linear(cor))
+                if not m.nivel:
+                    m.torno((x,y0,0),[(r*1.01,.45*h),(.952*r,.52*h)],'cal',lados=8)
             for x in (-1.12,1.12):
                 mesa(m,x-.45,x+.45,-.73,-.39,.44)
                 if not m.nivel:
