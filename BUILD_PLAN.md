@@ -12438,3 +12438,7 @@ Separar a ponta das lanças e o fio das lâminas das abas dos chapéus em forma�
 ### RV35 · Madeira, pedreira e mineração
 - Conferir as seis silhuetas, o madeiramento e os materiais com as vistas do ZIP. Diferenciar carvão, ferro e ouro pela estrutura e pelo minério.
 - Encaixar trabalhadores e ferramentas nos postos, sincronizar os objetos com a ação interna e conferir pausa, saída ao campo, passagem e orçamento de geometria. Registrar quadros do jogo.
+
+### RV36 · Produção de alimentos e engenho
+- Confrontar Fazenda, Moinho, Açougue, Curral, Casa do Pescador e Engenho de Cana com as vistas finais e de obra do ZIP. Preservar passagem, três níveis de geometria e ciclo produtivo.
+- Conferir no cliente os seis gestos de trabalho com objetos sincronizados, presença do ocupante, pausa e saída ao campo. Registrar capturas de obra e partida.
