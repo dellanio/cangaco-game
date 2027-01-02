@@ -175,6 +175,7 @@ describe('K-ARTE-TRINTA-PREDIOS', () => {
 
   it('nenhuma parte fica sem jeito de andar, e so a bandeira ondula', () => {
     const civis: Readonly<Record<string, keyof typeof ANDAR>> = {
+      barracks: 'alvo',
       storehouse: 'caixa',
       schoolhouse: 'livro',
       inn: 'bandeja',

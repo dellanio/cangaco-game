@@ -138,6 +138,11 @@ varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4
       }
       if (andar == 33) q.y += 0.18 * (smoothstep(0.0, 0.33, iEstado.z) - smoothstep(0.33, 0.53, iEstado.z));
       if (andar == 34) q.yz += vec2(0.19, 0.073) * u;
+    } else if (andar == 35) {
+      float t = max(0.0, iEstado.z - 0.35);
+      float ang = -0.34 * sin(t * 21.0) * exp(-6.5 * t) * (1.0 - smoothstep(0.51, 0.65, t));
+      mat2 inclina = mat2(cos(ang), sin(ang), -sin(ang), cos(ang));
+      q.xy = inclina * q.xy; n.xy = inclina * n.xy;
     } else if (andar == 1) { q.xy = mat2(c, s, -s, c) * q.xy; n.xy = mat2(c, s, -s, c) * n.xy; }
     else if (andar == 2) { q.xz = mat2(c, s, -s, c) * q.xz; n.xz = mat2(c, s, -s, c) * n.xz; }
     else if (andar == 3) { q.yz = mat2(c, s, -s, c) * q.yz; n.yz = mat2(c, s, -s, c) * n.yz; }

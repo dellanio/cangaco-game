@@ -179,7 +179,18 @@ def torre(m):
     """Torre quadrada de pedra que afina ate a plataforma de madeira, com o vigia no alto e o monte de pedras embaixo."""
     m.alto = 1.8
     a, b, z1 = 0.70, 0.54, 1.86
-    cy = 0.14
+    cy = 0.10
+    if not m.nivel:
+        with m.fase('esqueleto'):
+            for sx in (-1,1):
+                for sy in (-1,1):
+                    m.vara((sx*.64,cy+sy*.64,.1),(sx*.50,cy+sy*.50,z1),.055,lados=4)
+                    m.vara((sx*.73,cy+sy*.73,z1+.04),(sx*.73,cy+sy*.73,2.93),.048,lados=4)
+                    m.vara((sx*.74,cy+sy*.74,2.91),(0,cy,3.36),.034,lados=4)
+                for h in (.87,1.58,1.83):
+                    m.vara((sx*.53,cy-.53,h),(sx*.53,cy+.53,h),.044,lados=4)
+                m.vara((sx*.55,cy-.55,.86),(sx*.55,cy+.55,1.79),.043,lados=4)
+        tesouras(m,.74,cy-.74,cy+.74,2.98,3.45)
     alicerce(m, -a, a, cy - a, cy + a, 0.12, 0.05)
     with m.fase('parede'):
         k = lados(m, 5, 2, 1)
@@ -189,6 +200,13 @@ def torre(m):
                     r = a + (b - a) * j / k
                     s = [(-1, -1), (1, -1), (1, 1), (-1, 1)][q % 4]
                     return (s[0] * r, cy + s[1] * r, 0.12 + (z1 - 0.12) * j / k)
+                if lado==0 and i<3 and not m.nivel:
+                    # Vão aberto no embasamento, com as duas ombreiras em relevo.
+                    for sinal in (-1,1):
+                        lo,hi=canto(0 if sinal<0 else 1,i),canto(0 if sinal<0 else 1,i+1)
+                        pts=[lo,(sinal*.244,*lo[1:]),(sinal*.244,*hi[1:]),hi]
+                        m.face(pts if sinal<0 else pts[::-1],'pedra_seca',tom=m.tom(1.12,.09))
+                    continue
                 m.quadro(canto(lado, i), canto(lado + 1, i), canto(lado + 1, i + 1), canto(lado, i + 1), 'pedra_seca', tom=m.tom(0.98 if i else 0.86, 0.05))
         # cunhais de pedra maior
         if m.nivel == 0:
@@ -199,26 +217,52 @@ def torre(m):
                     m.caixa(min(sx * r, sx * (r - c)) - 0.01, max(sx * r, sx * (r - c)) + 0.01, cy - r - 0.02, cy - r + 0.08, z, z + 0.22, 'pedra', tom=m.tom(1.12, 0.08), chanfro=0.015)
     with m.fase('acabamento'):
         f = cy - a
-        m.quadro((-0.20, f + 0.005, 0.12), (0.20, f + 0.005, 0.12), (0.20, f + 0.055, 0.86), (-0.20, f + 0.055, 0.86), 'liso', tom=ESCURO)
-        m.caixa(-0.27, 0.27, f - 0.01, f + 0.09, 0.86, 0.96, 'tabua', tom=(0.9,) * 3)
+        if m.nivel: m.quadro((-0.20, f + 0.005, 0.12), (0.20, f + 0.005, 0.12), (0.20, f + 0.055, 0.86), (-0.20, f + 0.055, 0.86), 'liso', tom=ESCURO)
+        m.caixa(-.323,.323,f-.04,f+.13,1.02,1.17, 'tabua', tom=(0.9,) * 3)
         if m.nivel < 2:
-            m.quadro((0.0, f - 0.004, 0.13), (0.19, f - 0.004, 0.13), (0.19, f + 0.045, 0.85), (0.0, f + 0.045, 0.85), 'tabua', tom=(1.1,) * 3)
-            m.quadro((-0.05, cy - 0.60, 1.18), (0.05, cy - 0.60, 1.18), (0.05, cy - 0.565, 1.46), (-0.05, cy - 0.565, 1.46), 'liso', tom=ESCURO)
+            for s in (-1,1):
+                x=s*.264
+                m.caixa(x-.035,x+.035,f-.036,f+.194,.12,1.045,'tabua')
+                m.caixa(x-.023,x+.023,f+.17,f+.44,.13,1.016,'tabua')
+                if not m.nivel:
+                    for h in (.32,.82): m.caixa(x-.035,x+.035,f+.16,f+.46,h,h+.04,'metal')
+            if not m.nivel:
+                for h in (1.22,1.56): m.caixa(-.123,.123,cy-.624,cy-.51,h,h+.049,'pedra_seca')
+            m.caixa(-.26,.26,f+.483,f+.505,.12,1.17,'liso',tom=ESCURO)
+            m.quadro((-0.05, cy - 0.632, 1.26), (0.05, cy - 0.632, 1.26), (0.05, cy - 0.612, 1.56), (-0.05, cy - 0.612, 1.56), 'liso', tom=ESCURO)
         # maos-francesas e o piso
         for s in ((-1, 1) if m.nivel < 2 else ()):
             for yy, d in ((cy - b, -1), (cy + b, 1)): m.vara((s * 0.42, yy, z1 - 0.32), (s * 0.42, yy + d * 0.22, z1 + 0.0), 0.034, lados=4, tom=(0.95,) * 3)
         c = 0.80
         m.caixa(-c, c, cy - c, cy + c, z1, z1 + 0.08, 'tabua', tom=(1.15,) * 3, chanfro=0.012 if m.nivel == 0 else 0, eixo_u=(1, 0, 0))
         for x in (-c + 0.05, c - 0.05):
-            for y in (cy - c + 0.05, cy + c - 0.05): m.vara((x, y, z1 + 0.06), (x, y, z1 + 0.96), 0.038, lados=lados(m, 5, 4, 3), tom=(1.05,) * 3)
-        for z in ((0.24, 0.42) if m.nivel == 0 else (0.38,)):
-            for p, q in (((-c + 0.05, cy - c + 0.05), (c - 0.05, cy - c + 0.05)), ((c - 0.05, cy - c + 0.05), (c - 0.05, cy + c - 0.05)), ((-c + 0.05, cy + c - 0.05), (-c + 0.05, cy - c + 0.05))):
+            for y in (cy - c + 0.05, cy + c - 0.05): m.vara((x, y, z1 + 0.06), (x, y, z1 + 1.15), 0.061, lados=lados(m, 5, 4, 3), tom=(1.05,) * 3)
+        if m.nivel<2:
+            for s in (-1,1):
+                u=s*.745
+                m.caixa(u-.044,u+.044,cy-.74,cy+.74,1.94,2.17,'tabua')
+                if s>0: m.caixa(-.75,.75,cy+u-.034,cy+u+.034,1.94,2.17,'tabua')
+                if not m.nivel:
+                    for v in (-.74,.74):
+                        m.caixa(u-.091,u+.091,cy+v-.09,cy+v+.09,1.87,2.07,'tronco')
+                    for i in range(5):
+                        x=s*(.645-.025*i)
+                        m.caixa(x-.093,x+.093,cy-.75+.027*i,cy-.527+.027*i,.12+i*.338,.442+i*.338,'pedra_seca',tom=(1.46,1.29,1.10))
+            m.caixa(-.813,.813,cy-1.03,cy-.77,1.79,1.94,'tabua')
+            m.caixa(-.79,.79,cy-1.008,cy-.948,1.94,2.20,'tabua')
+            for x in (-.74,.74):
+                m.caixa(x-.047,x+.047,cy-1.04,cy-.704,1.92,2.32,'tronco')
+                m.vara((x,cy-.72,2.31),(x,cy-.72,2.96),.073,lados=4)
+                m.vara((x*.72,cy-.545,1.48),(x*.72,cy-.982,1.83),.061,lados=4)
+            m.caixa(-.81,.81,cy-1.02,cy-.94,2.20,2.25,'tabua',tom=(1.31,1.24,1.15))
+        for z in ((0.315, 0.36) if m.nivel == 0 else (0.38,)):
+            for p, q in (((-c + 0.05, cy - .98), (c - 0.05, cy - .98)), ((c - 0.05, cy - c + 0.05), (c - 0.05, cy + c - 0.05)), ((-c + 0.05, cy + c - 0.05), (-c + 0.05, cy - c + 0.05))):
                 m.vara((*p, z1 + z), (*q, z1 + z), 0.024, lados=lados(m, 4, 3, 3), tom=(1.15,) * 3, pontas=False)
-    if m.nivel < 2: telhado_quatro_aguas(m, -0.78, 0.78, cy - 0.78, cy + 0.78, z1 + 0.96, z1 + 1.40, beiral=0.10, tom=0.86)
+    if m.nivel < 2: telhado_quatro_aguas(m, -0.78, 0.78, cy - 0.78, cy + 0.78, z1 + 1.15, z1 + 1.66, beiral=0.10, tom=0.86)
     else:
         with m.fase('telhado'):
-            t = (0, cy, z1 + 1.42); r = 0.9
-            q = [(-r, cy - r, z1 + 0.92), (r, cy - r, z1 + 0.92), (r, cy + r, z1 + 0.92), (-r, cy + r, z1 + 0.92)]
+            t = (0, cy, z1 + 1.66); r = 0.9
+            q = [(-r, cy - r, z1 + 1.12), (r, cy - r, z1 + 1.12), (r, cy + r, z1 + 1.12), (-r, cy + r, z1 + 1.12)]
             for i in range(4): m.face([q[i], q[(i + 1) % 4], t], 'telha', tom=(0.82,) * 3, ini=0.9)
     with m.fase('objeto'):
         # a escada de mao, no lado leste
@@ -231,7 +275,7 @@ def torre(m):
     entulho(m, -0.7, 0.7, -0.6, 0.8, 12)
     m.ancora('porta', 0.0, -0.58, 0)
     m.ancora('entrada0', -0.66, -0.80, 0)
-    m.ancora('vigia', 0.0, cy - 0.3, z1 + 0.08)
+    m.ancora('vigia', 0.0, cy - .826, z1 + 0.08)
 
 
 def tesouras(m,largura,frente,fundo,h,topo):
@@ -347,12 +391,24 @@ def bodega(m):
     for i,(x,v) in enumerate([(-1.02,-1.16),(-.72,-1.16),(-1.02,-1.38),(-.72,-1.38)]): m.ancora(f'entrada{i}',x,v,0)
 
 
+def terreiro(m,raio,sul,norte,h):
+    # Amostras internas de oclusão evitam estender a sombra das paredes a todo o piso.
+    n=lados(m,8,2,2)
+    for i in range(n):
+        for j in range(n):
+            x=-raio+2*raio*i/n
+            y=sul+(norte-sul)*j/n
+            u=x+2*raio/n
+            v=y+(norte-sul)/n
+            m.quadro((x,y,h),(u,y,h),(u,v,h),(x,v,h),'areia',tom=(1.03,.86,.65))
+
+
 @predio('marketplace', 4, 3)
 def feira(m):
     """Quatro toldos de pano em volta do largo, cada banca com o que vende; no meio, o caminho de quem compra."""
     m.alto = 1.0
     with m.fase('alicerce'):
-        m.caixa(-1.92, 1.92, -1.30, 1.40, 0, 0.035, 'terra', tom=(1.06, 1.0, 0.94))
+        terreiro(m,1.92,-1.30,1.40,.035)
     from producao_rural import traves
     telhado_duas_aguas(m,-1.65,1.65,-.53,1.19,1.31,2.2,'palha',eixo='y',beiral=.11,oitao=.12)
     traves(m,-1.65,1.65,-.55,1.31,2.2)
@@ -452,51 +508,120 @@ def prefeitura(m):
 
 @predio('barracks', 4, 4)
 def quartel(m):
-    """Quatro cantos fechados: duas alas de pedra e o fundo em U, o terreiro de treino no meio e o portao entre dois mastros."""
-    m.alto = 1.2
-    m.coluna, m.lance = 0.25, 0.60
-    z0, z1, zc = 0.12, 1.12, 1.56
-    y0, y1 = -1.28, 1.82
-    t = (1.02, 0.98, 0.92)
-    for s in (-1, 1):
-        a, b = sorted((s * 1.84, s * 0.96))
-        alicerce(m, a, b, y0, y1, z0, 0.04)
-        if m.nivel == 0: esqueleto(m, a + 0.02, b - 0.02, y0 + 0.02, y1 - 0.02, z0, z1, 1.4)
-        parede(m, (a, y0), (b, y0), z0, z1, 'pedra_seca', [(0.28, 0.60, 0.42, 0.80, 'janela-crua')], tom=t, passo_z=0.6)
-        parede(m, (b, y0), (b, y1), z0, z1, 'pedra_seca', [], tom=t, passo_z=0.6)
-        parede(m, (a, y1), (a, y0), z0, z1, 'pedra_seca', [], tom=t, passo_z=0.6)
-        empena(m, (a, y0), (b, y0), z1, zc, 'pedra_seca', tom=t)
-        telhado_duas_aguas(m, a, b, y0, y1, z1, zc, 'telha', beiral=0.09, oitao=0.10, eixo='y', tom=0.84, forro=False)
-    alicerce(m, -0.96, 0.96, 1.02, y1, z0, 0.0)
-    parede(m, (-0.96, 1.02), (0.96, 1.02), z0, z1, 'pedra_seca', [(0.74, 1.18, 0.0, 0.88, 'porta-crua')], tom=t, passo_z=0.6)
-    parede(m, (0.96, y1), (-0.96, y1), z0, z1, 'pedra_seca', [], tom=t, passo_z=0.9)
-    telhado_duas_aguas(m, -1.0, 1.0, 1.02, y1, z1, zc - 0.02, 'telha', beiral=0.10, oitao=0.0, tom=0.86, forro=False)
-    # o muro da frente e o portao
+    """Praça de armas entre quatro guaritas, galeria de fundo e portão em arco."""
+    m.alto=1.22
+    t=(1.18,1.07,.91)
+    m.coluna=.23
+    def guarita(x,y):
+        a,b=x-.316,x+.316
+        c,d=y-.31,y+.31
+        with m.fase('parede'):
+            m.caixa(a,b,c,d,0,1.10,'pedra_seca',tom=t)
+            if not m.nivel:
+                m.caixa(a-.028,b+.028,c-.025,d+.025,0,.35,'pedra')
+                m.caixa(a-.035,b+.035,c-.03,d+.03,1.04,1.14,'pedra_seca',tom=(1.48,)*3)
+                m.caixa(x-.029,x+.029,c-.012,c,.58,.82,'liso',tom=ESCURO)
+        if not m.nivel:
+            with m.fase('esqueleto'):
+                for u in (a+.05,b-.05):
+                    for v in (c+.04,d-.04):
+                        m.vara((u,v,1.1),(u,v,1.48),.046,lados=4,pontas=False)
+                m.caixa(a,b,c,d,1.12,1.23,'tabua')
+        else:
+            with m.fase('parede'): m.caixa(a,b,c,d,1.1,1.47,'tabua')
+        if not m.nivel:
+            with m.fase('esqueleto'):
+                for u in (a,b):
+                    m.vara((u,c,1.47),(x,c,1.73),.037,lados=4,pontas=False)
+        with m.fase('telhado'):
+            for s in (-1,1):
+                u=x+s*.385
+                p=[(u,c-.07,1.44),(u,d+.07,1.44),(x,d+.07,1.76),(x,c-.07,1.76)]
+                m.face(p if s>0 else p[::-1],'telha',tom=(1.28,1.18,1.05))
+                if not m.nivel:
+                    for j in range(6):
+                        v=c-.06+j*(.148 if not m.nivel else .72)
+                        m.vara((u,v,1.44),(x,v,1.76),.032,mat='telha',lados=5,pontas=False)
+            if not m.nivel: m.vara((x,c-.09,1.78),(x,d+.09,1.78),.052,mat='telha',lados=6)
+    with m.fase('alicerce'):
+        terreiro(m,1.78,-1.26,1.68,.055)
+    for s in (-1,1):
+        for y in (-1.06,1.49): guarita(s*1.53,y)
+        with m.fase('parede'):
+            u=1.68*s
+            m.caixa(u-.107,u+.107,-.79,1.20,.015,1.07,'pedra_seca',tom=t)
+            a,b=sorted((s*.37,s*1.28))
+            m.caixa(a,b,-1.29,-1.09,0,.86,'pedra_seca',tom=t)
+            if m.nivel<2:
+                m.caixa(a,b,-1.32,-1.067,.81,.89,'pedra_seca',tom=(1.52,)*3)
+                for j in range(4):
+                    x=s*(.45+j*.232)
+                    m.caixa(x-.064,x+.064,-1.292,-1.086,.89,1.015,'pedra_seca',tom=t)
+                for j in range(7 if not m.nivel else 0):
+                    v=-.66+j*.28
+                    m.caixa(u-.105,u+.105,v,v+.155,1.07,1.18,'pedra_seca')
+                m.caixa(.84*s-.026,.84*s+.026,-1.303,-1.29,.41,.68,'liso',tom=ESCURO)
+                m.caixa(.42*s-.089,.42*s+.089,-1.345,-1.03,0,1.071,'tronco')
+                m.caixa(.42*s-.107,.42*s+.107,-1.36,-1.01,0,.24,'pedra')
+        with m.fase('telhado'):
+            u,v=1.14*s,1.61*s
+            q=[(u,-.78,.76),(v,-.78,1.024),(v,1.21,1.024),(u,1.21,.76)]
+            m.face(q if s>0 else q[::-1],'telha')
+            if not m.nivel:
+                for j in range(15):
+                    y=-.76+.14*j
+                    m.vara((u,y,.76),(v,y,1.024),.034,mat='telha',lados=5,pontas=False)
+        if m.nivel<2:
+            with m.fase('esqueleto'):
+                for y in (-.7,.20,1.1):
+                    m.vara((s*1.21,y,0),(s*1.21,y,.81),.05,lados=4)
+                    m.vara((s*1.21,y,.742),(s*1.64,y,.984),.04,lados=4)
+            with m.fase('acabamento'):
+                x=s*.342
+                m.caixa(x-.03,x+.03,-1.23,-.93,.026,.72,'tabua')
+                for h in (.16,.57): m.caixa(x-.038,x+.038,-1.245,-.915,h,h+.04,'metal')
     with m.fase('parede'):
-        for s in (-1, 1):
-            a, b = sorted((s * 0.96, s * 0.46))
-            m.caixa(a, b, y0 + 0.02, y0 + 0.18, 0, 0.66, 'pedra_seca', tom=t, chanfro=0.02 if m.nivel == 0 else 0)
-            m.caixa(s * 0.44 - 0.11, s * 0.44 + 0.11, y0 - 0.02, y0 + 0.22, 0, 1.16, 'pedra_seca', tom=(1.12, 1.08, 1.02), chanfro=0.02 if m.nivel == 0 else 0)
-    with m.fase('acabamento'):
-        m.caixa(-0.62, 0.62, y0 + 0.03, y0 + 0.17, 1.16, 1.27, 'tabua', tom=(1.0,) * 3, chanfro=0.012 if m.nivel == 0 else 0, eixo_u=(0, 0, 1))
-        if m.nivel < 2:
-            for s in (-1, 1):
-                a, b = sorted((s * 0.33, s * 0.40))
-                m.caixa(a, b, y0 + 0.22, y0 + 0.54, 0.05, 0.98, 'tabua', tom=(1.15,) * 3)
-    faixa_do_bando(m, -0.36, 0.36, y0 + 0.02, 1.18, 1.25)
+        m.caixa(-1.27,1.27,1.61,1.77,0,1.19,'pedra_seca',tom=t)
+        m.caixa(-1.26,1.26,1.03,1.64,.76,1.21,'pedra_seca',tom=t)
+        m.caixa(-.286,.286,1.015,1.64,0,.78,'pedra_seca',tom=t)
+        m.caixa(-.42,.42,-1.29,-1.09,.865,1.01,'pedra_seca',tom=t)
+        if m.nivel<2:
+            for x in (-.78,0,.78): m.caixa(x-.033,x+.033,1.011,1.04,.88,1.08,'liso',tom=ESCURO)
+            for j in range(3):
+                x=(j-1)*.236
+                m.caixa(x-.064,x+.064,-1.29,-1.09,1.01,1.13,'pedra_seca',tom=t)
+    if m.nivel<2:
+        with m.fase('esqueleto'):
+            for x in (-1.18,-.31,.31,1.18):
+                m.caixa(x-.05,x+.05,.94,1.04,0,1.25,'tronco')
+            m.caixa(-1.21,1.21,.93,1.035,.72,.81,'tabua')
+        with m.fase('acabamento'):
+            for i in range(13):
+                def arco(j,r):
+                    a=j*math.pi/13
+                    return (r*math.cos(a),-1.36,.591+r*math.sin(a))
+                m.quadro(arco(i,.31),arco(i,.426),arco(i+.98,.426),arco(i+.98,.31),'pedra_seca',tom=m.tom(1.39,.16))
+    telhado_duas_aguas(m,-1.24,1.24,1.02,1.74,1.21,1.55,'telha',beiral=.07,oitao=.02,forro=False)
+    if not m.nivel:
+        telhado_duas_aguas(m,-.34,.34,.87,1.75,1.34,1.68,'telha',beiral=.04,oitao=.04,eixo='y')
+        with m.fase('esqueleto'):
+            for x in (-.32,.32): m.vara((x,.87,1.28),(0,.87,1.62),.041,lados=4)
     with m.fase('objeto'):
-        # terreiro: bonecos de palha e o cocho das aguilhadas
-        for x, y in ((-0.52, 0.30), (0.52, 0.10)) if m.nivel < 2 else ():
-            m.vara((x, y, 0), (x, y, 0.66), 0.03, lados=4, tom=(1.0,) * 3)
-            m.vara((x - 0.22, y, 0.50), (x + 0.22, y, 0.50), 0.024, lados=4, tom=(1.0,) * 3)
-            m.torno((x, y, 0.24), [(0.09, 0), (0.115, 0.16), (0.09, 0.30), (0.0, 0.32)], 'palha', lados=lados(m, 8, 5, 3), tom=(1.1,) * 3)
-            m.torno((x, y, 0.60), [(0.05, 0), (0.075, 0.07), (0.0, 0.14)], 'palha', lados=lados(m, 7, 5, 3), tom=(1.2,) * 3)
-        if m.nivel == 0:
-            m.vara((-0.80, -0.30, 0.42), (-0.80, 0.24, 0.42), 0.022, lados=4)
-            for i in range(5): m.vara((-0.68, -0.26 + 0.11 * i, 0), (-0.83, -0.24 + 0.11 * i, 0.86), 0.013, lados=3, tom=(1.3,) * 3); m.vara((-0.83, -0.24 + 0.11 * i, 0.86), (-0.845, -0.238 + 0.11 * i, 0.97), 0.018, 0.002, 'metal', lados=4, tom=(1.1,) * 3)
-    bandeira(m, -1.86, -1.62, 0.0, 2.45); bandeira(m, 1.42, -1.62, 0.0, 2.45, 8)
-    entulho(m, -1.7, 1.7, -1.2, 1.7, 14)
-    m.ancora('porta', 0.0, -1.40, 0)
+        if m.nivel<2:
+            x,y=.57,.19
+            for s in (-1,1):
+                m.vara((x-.152,y-.132*s,.055),(x+.152,y+.132*s,.055),.033,lados=4)
+            m.vara((x,y,.026),(x,y,.64),.036,lados=5)
+            with m.parte(6,(x,y,.19),(0,1,0),'alvo'):
+                m.vara((x,y-.198,.544),(x,y+.198,.544),.043,lados=5)
+                m.torno((x,y,.255),[(.083,0),(.102,.216),(.09,.307),(0,.33)],'palha',lados=8)
+                m.torno((x,y,.59),[(.069,0),(.081,.075),(0,.151)],'palha',lados=7)
+                if not m.nivel:
+                    for h in (.31,.48,.555): m.torno((x,y,h),[(.106,0),(.106,.028)],'couro',lados=8)
+    bandeira(m,-1.8,1.76,0,2.08)
+    entulho(m,-1.7,1.7,-1.2,1.7,14)
+    m.ancora('porta',0,-1.40,0)
+    m.ancora('instrutor',-.555,.14,.055)
     n = 0
     for x in (-1.60, -1.28, -0.96, 0.92, 1.24):
         m.ancora(f'entrada{n}', x, -1.46, 0); n += 1

@@ -994,8 +994,8 @@
    "ferramenta": "Blender 4.3.2",
    "script": "tools/sertao/blender/gerar_gente.py",
    "licenca": "propria do projeto",
-   "bytes": 858944,
-   "sha256": "08fb9e41d4dc555c231419441c25dbea8a35def66814a3b7cc10d8efe0ff9b54"
+   "bytes": 914880,
+   "sha256": "93c38a9b05d22988b478c1e0a45348b29ac8daa8341e83e5b47a58d52dc980c2"
   },
   {
    "id": "gente/pikeman",
@@ -3795,12 +3795,12 @@
    "script": "tools/sertao/blender/gerar_predios.py",
    "licenca": "propria do projeto",
    "triangulos": [
-    4945,
-    1200,
-    134
+    4154,
+    1191,
+    178
    ],
-   "bytes": 698048,
-   "sha256": "9edfc9cadb77258035975e7fb1a625403ad8240c27e2f4d57abb959e1e11deda"
+   "bytes": 605692,
+   "sha256": "dc7ce123b49fc3842eb1307b0f4e5efff671dc66a29e0ac6c31d10e74962bb89"
   },
   {
    "id": "predios/butchers",
@@ -3983,12 +3983,12 @@
    "script": "tools/sertao/blender/gerar_predios.py",
    "licenca": "propria do projeto",
    "triangulos": [
-    2945,
-    1063,
-    98
+    3073,
+    1061,
+    104
    ],
-   "bytes": 473452,
-   "sha256": "318255db8844bf11898b740a239d768e86c7f0ba6f09e0614a6f509118fe87ea"
+   "bytes": 488184,
+   "sha256": "d70e420fc9b5fd1f70fb2ff68db68df3aa51a868da12d7a78e4b6dd0ff2d1471"
   },
   {
    "id": "predios/metallurgists",
@@ -4208,12 +4208,12 @@
    "script": "tools/sertao/blender/gerar_predios.py",
    "licenca": "propria do projeto",
    "triangulos": [
-    3400,
-    476,
+    4192,
+    684,
     112
    ],
-   "bytes": 446988,
-   "sha256": "d87839e3fb6d41685996b74e79ef6395b5fccfaee35d4795031f8a278bfde823"
+   "bytes": 555932,
+   "sha256": "32eb1124cd5d566199c84fff2804234ef7389463536ae0f3362e78a5df03edc5"
   },
   {
    "id": "predios/weapon_smithy",

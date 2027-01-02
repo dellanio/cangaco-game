@@ -43,10 +43,45 @@ describe('RV33 • trabalhadores na fachada', () => {
       const s = { ...(trabalhador ? com(base, unidade) : base), predios: { porId: { casa: pronta }, ordem: ['casa'] } };
       t.passo(s);
       const g = t.mundo.gente;
-      expect(g.postos.map(c => c.id), def.id).toEqual([trabalhador ? 'mestre' : 'posto-casa']);
+      expect(g.postos.map(c => c.id), def.id).toEqual(def.id === 'barracks'
+        ? ['posto-casa', 'instrutor-casa'] : [trabalhador ? 'mestre' : 'posto-casa']);
       expect(g.vivos.size, def.id).toBe(0);
       t.passo({ ...s, predios: { ...s.predios, porId: { casa: { ...pronta, lado: 1 } } } });
       expect(g.postos, def.id).toHaveLength(0);
+    }
+    t.mundo.descartar();
+  });
+  it.each(['watchtower', 'barracks'])('%s mantém o exercício e a vigia no desenho', (tipo) => {
+    const torre = tipo === 'watchtower';
+    const t = abrirTela(0, lugar.gx, lugar.gy);
+    const p = completarObra({ id: 'casa', lado: 0, tipo, ...lugar, estado: 'obra', hp: 100, obra: { faltam: {}, nivelamento: 0 } });
+    const vigia: Unidade = { ...soldado('vigia', 'recruit', 0, lugar.gx, lugar.gy), fsm: 'trabalhando' };
+    const pronta = { ...p, ocupante: torre ? vigia.id : null };
+    const s = { ...(torre ? com(base, vigia) : base), predios: { porId: { casa: pronta }, ordem: ['casa'] } };
+    const g = t.mundo.gente;
+    for (const tick of [0, 6, 27]) {
+      t.passo({ ...s, tick });
+      expect(g.vivos.size).toBe(0);
+      expect(g.postos.map(c => c.nome)).toEqual(torre ? ['civil.vigiar'] : ['civil.exercitar', 'civil.instruir']);
+      if (torre) {
+        const sentinela = g.postos[0]!;
+        expect(sentinela.afundou).toBeCloseTo(-1.94);
+        expect(sentinela.g0).not.toBe(sentinela.g1);
+        expect(sentinela.x0).toBe(sentinela.x1);
+        expect(sentinela.z0).toBe(sentinela.z1);
+      } else {
+        expect(t.mundo.predios.naTela.get('casa')!.giro).toBeCloseTo(g.postos[0]!.fase0);
+        expect(g.postos[0]!.fase0).toBeCloseTo((2 * g.postos[1]!.fase0) % 1);
+        expect(g.postos[0]!.x0 - g.postos[1]!.x0).toBeGreaterThan(0.6);
+      }
+    }
+    t.passo({ ...s, predios: { ...s.predios, porId: { casa: { ...pronta, pausado: true } } } });
+    expect(g.postos).toHaveLength(0);
+    t.passo({ ...base, predios: { ...s.predios, porId: { casa: { ...p, estado: 'obra', obra: { faltam: {}, nivelamento: 0 } } } } });
+    expect(g.postos).toHaveLength(0);
+    if (torre) {
+      t.passo({ ...base, predios: { ...s.predios, porId: { casa: p } } });
+      expect(g.postos).toHaveLength(0);
     }
     t.mundo.descartar();
   });

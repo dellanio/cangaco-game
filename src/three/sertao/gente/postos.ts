@@ -14,6 +14,7 @@ const atendimento: Readonly<Record<string, string>> = {
   marketplace: 'laborer', church: 'priest', reservoir: 'laborer', town_hall: 'recruit',
 };
 export const servicos: Readonly<Record<string, string>> = {
+  barracks: 'exercitar',
   storehouse: 'descarregar',
   schoolhouse: 'ensinar',
   inn: 'servir',
@@ -46,8 +47,7 @@ export const frentes: Readonly<Record<string, { gesto: string; giro: number; fer
 };
 const gestos: Readonly<Record<string, string>> = {
   bakery: 'amassar', stables: 'alimentar',
-  watchtower: 'parado',
-  barracks: 'semear',
+  watchtower: 'vigiar',
 };
 
 export function preencherPostos(postos: Corpo[], estado: GameState, visao: VisaoLocal, dentro: ReadonlySet<string>, acervo: Acervo): void {
@@ -67,7 +67,7 @@ export function preencherPostos(postos: Corpo[], estado: GameState, visao: Visao
     if (!a || !caixa || !tipo || !gesto || !acervo.gente.has(tipo)) continue;
     const x = (caixa.x0 + caixa.x1) / 2 + a.x;
     const z = (caixa.y0 + caixa.y1) / 2 + a.z;
-    const giro = servicos[p.tipo] ? (p.tipo === 'church' || p.tipo === 'reservoir' ? Math.PI : 0) : frente?.giro ?? (p.tipo === 'stables' ? -1.02 : a.x > 0 ? -0.21 : 0.21);
+    const giro = p.tipo === 'barracks' ? Math.PI / 2 : servicos[p.tipo] ? (p.tipo === 'church' || p.tipo === 'reservoir' ? Math.PI : 0) : frente?.giro ?? (p.tipo === 'stables' ? -1.02 : a.x > 0 ? -0.21 : 0.21);
     const c = nascer(u?.id ?? 'posto-' + id, tipo, p.lado, 'pe', 'civil',
       { x, z, giro, clipe: null, carga: null, ferramenta: false, recarga: null }, clipes);
     const cor = corDoBando(p.lado);
@@ -79,6 +79,24 @@ export function preencherPostos(postos: Corpo[], estado: GameState, visao: Visao
     c.fase1 = c.outraFase1 = c.fase0 + 1 / duracao;
     c.afundou = -a.y;
     c.mostra = (frente?.ferramenta ?? ['martelar', 'bater', 'serrar', 'cavar', 'pescar'].includes(gesto)) ? 1 : 0;
+    if (p.tipo === 'watchtower') {
+      // Acompanha a varredura da cabeça sem deslocar os pés para fora da plataforma.
+      c.g0 = 0.63 * Math.sin(2 * Math.PI * c.fase0);
+      c.g1 = 0.63 * Math.sin(2 * Math.PI * c.fase1);
+    }
     postos.push(c);
+    if (p.tipo === 'barracks') {
+      const marca = acervo.predios.get(p.tipo)?.ancoras['instrutor'];
+      if (!marca) continue;
+      const { nome, clipe } = clipeDe(clipes, 'civil', 'instruir');
+      const duracao = gameData.tempo.tickHz * clipe.segundos * ritmoDeAtendimento;
+      // Uma demonstração a cada dois golpes, com a mesma origem de tempo.
+      const fase = (estado.tick / duracao + c.acaso / 2) % 1;
+      const fim = fase + 1 / duracao;
+      postos.push({ ...c, id: 'instrutor-' + id, nome, clipe, outro: clipe,
+        x0: x + marca.x - a.x, x1: x + marca.x - a.x,
+        z0: z + marca.z - a.z, z1: z + marca.z - a.z, afundou: -marca.y,
+        g0: 1.99, g1: 1.99, fase0: fase, outraFase0: fase, fase1: fim, outraFase1: fim });
+    }
   }
 }

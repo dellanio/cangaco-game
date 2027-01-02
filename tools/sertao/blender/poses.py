@@ -632,7 +632,36 @@ def carimbar(t):
     return chaves(t,[(0,a),(.33,b),(.53,c),(.66,c)])
 
 
+def exercitar(t):
+    """Guarda, avanço do ombro e golpe direto no espantalho."""
+    guarda=pose(CIVIL,maoD=(-.105,-.14,.656),maoE=(.115,-.184,.699),
+                peD=(-.098,.103,.056),peE=(.091,-.115,.055),tronco=(8,0,-12))
+    golpe=pose(guarda,maoD=(-.025,-.341,.51),maoE=(.113,-.147,.667),
+               quadril=(0,-.019,-.037),tronco=(21,0,17),cabeca=(-7,0,-9))
+    recuo=pose(guarda,maoD=(-.09,-.19,.598),tronco=(4,0,-7))
+    return chaves(t,[(0,guarda),(.17,guarda),(.35,golpe),(.39,golpe),(.61,recuo),(.88,guarda)])
+
+
+def instruir(t):
+    """O instrutor dá o sinal e demonstra a guarda."""
+    a=pose(CIVIL,maoD=(-.172,-.17,.49),maoE=(.16,-.10,.423),tronco=(4,0,0))
+    b=pose(a,maoD=(-.16,-.117,.923),maoE=(.135,-.12,.58),tronco=(-3,0,-8))
+    c=pose(a,maoD=(-.068,-.331,.638),maoE=(.109,-.156,.61),tronco=(11,0,9))
+    d=pose(c,maoD=(-.101,-.141,.67),maoE=(.089,-.186,.66),tronco=(4,0,-6))
+    return chaves(t,[(0,a),(.18,b),(.27,b),(.46,c),(.63,d),(.77,d)])
+
+
+def vigiar(t):
+    """Sombreia os olhos e varre o horizonte, mantendo a outra mão no parapeito."""
+    giro=math.sin(2*math.pi*t)
+    return pose(CIVIL,maoD=(-.092+.073*giro,-.138,.814),maoE=(.123,-.19,.414),
+                tronco=(8,0,16*giro),cabeca=(-4,0,31*giro),quadril=(.019*giro,0,-.012))
+
+
 PE = {
+    'civil.exercitar': (exercitar, 32, 1.05, True, None),
+    'civil.instruir': (instruir, 40, 2.10, True, None),
+    'civil.vigiar': (vigiar, 54, 3.6, True, None),
     'civil.descarregar': (lambda t: atender(t,.147,.51,-.045,.14,0), 32, 1.26, True, None),
     'civil.ensinar': (ensinar, 32, 1.47, True, None),
     'civil.servir': (lambda t: atender(t,.165,.45,0,.066,.11), 32, 1.29, True, None),
