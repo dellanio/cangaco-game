@@ -12514,3 +12514,7 @@ Aceite: diferenciar silhuetas da milícia por anatomia em todos os níveis de de
 ## D-TELA-GUARDA · RV56
 
 Dar à milícia malhas independentes no lote, preservar os três níveis de detalhe e a animação. Substituir os discos de repouso por contato com o solo e separar a formação visual sem alterar a simulação, a seleção ou o sigilo. Conferir as missões 04, 05, 07, a guarda e a marcha com as referências RV52 e RV55. Meta de avaliações independentes de 27/30 e 8,5 em arte. Registrar limites e evidências.
+
+## D-TELA-REFLEXO · RV57
+
+Variar o movimento secundário de braços e armas sem soltar a empunhadura. Refletir nas poças apenas fachadas conhecidas, graduar a perspectiva atmosférica e corrigir as quatro coberturas reprovadas em rv19 sem alterar os testes. Comparar com RV52 e RV56 nas missões 04, 05 e 07, na guarda, marcha, chuva e seca. Registrar as avaliações independentes e o que faltar para 27/30 e 8,5 em arte.
