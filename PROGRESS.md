@@ -4496,3 +4496,7 @@ Mundo original com 3706 testes aprovados e 53 ignorados. Mundo transladado com 3
 ### RV54 — Estudo de atmosfera e leitura da tropa
 
 Nova composição por distância e máscara de exploração, variações de geometria da milícia, trilha e painel que se desloca para preservar o destino da marcha. [Capturas, limites e quatro avaliações](docs/refinamento-visual/evidencias/RV54/estudo.md). Última avaliação 17/30 e 7/10 em arte. Aceite visual pendente.
+
+### RV55 — Planos da vila, milícia e Vicente
+
+Perfis anatômicos sobre malha compartilhada, roupa, luz localizada, câmera e orientação em Itabaiana. [Evidências, teste controlado e três pareceres](docs/refinamento-visual/evidencias/RV55/estudo.md). Última rodada 19/30 e 6,3/10. Aceite visual pendente. Rever contato dos pés, separação da guarda e orientação no território já explorado.

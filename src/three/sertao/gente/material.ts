@@ -81,6 +81,17 @@ mat3x4 ossoAgora(int osso) {
     normalCorpo.xz = forte ? aNormalPerfil.zw : aNormalPerfil.xy;
     normalCorpo.y = sign(normal.y) * sqrt(max(0.0, 1.0 - dot(normalCorpo.xz, normalCorpo.xz)));
   }
+  // O terceiro perfil abre os ombros e afina a cintura, o quarto
+  // concentra massa na bacia. A mesma escultura entra na sombra.
+  if ((flags & 1024) != 0 && (perfil == 2 || perfil == 3) && aOssos.x == 1.0 && aDados.y == 0.0) {
+    float cinta = 1.0 - smoothstep(0.0, 0.14, abs(q.y - 0.46));
+    float clavicula = smoothstep(0.52, 0.67, q.y);
+    vec2 talhe = perfil == 2 ? vec2(1.0 + 0.17 * clavicula - 0.15 * cinta, 1.0 - 0.08 * cinta)
+                             : vec2(1.0 + 0.18 * cinta - 0.08 * clavicula, 1.0 + 0.21 * cinta);
+    q.xz *= talhe;
+    normalCorpo.xz /= talhe;
+    normalCorpo = normalize(normalCorpo);
+  }
   // Volume em repouso antes da pele. A faixa, o cabelo e a aba
   // acompanham o crânio. Punhos, ferramenta e sola ficam intactos.
   if ((flags & 1024) != 0 && aDados.y == 0.0) {
@@ -115,6 +126,8 @@ mat3x4 ossoAgora(int osso) {
       q.y -= beira * queda;
       q.x *= 1.0 + beira * (traje == 2 ? 0.21 : 0.02);
     }
+    // Ponta livre do lenço. O vento não desloca a gola.
+    q.y += bainha * 0.027 * sin(uTempo * 3.2 + iDe.w * 37.0 + q.x * 8.0);
     q.y -= bainha * (0.080 * corte - 0.016);
     q.z *= 1.0 + bainha * 0.16 * corte;
   }
@@ -236,6 +249,10 @@ mat3x4 ossoAgora(int osso) {
     float pescoco = smoothstep(0.69, 0.78, h);
     // O abdome projeta-se à frente nos corpos robustos. Não inclinar
     // as pernas nem afastar o pescoço do tronco.
+    // Peso à frente ou no calcanhar. O eixo passa pela bacia.
+    float prumo = (corpo.x - corpo.z) * 0.26;
+    p.z += prumo * max(h - 0.42, 0.0) * iPara.w;
+    if (h > 0.42) n.y -= prumo * n.z;
     float ventre = bacia * (1.0 - peito);
     p.z += ventre * (corpo.z - 1.0) * 0.17 * iPara.w;
     float larguraLocal = mix(mix(1.0, corpo.z, bacia), corpo.w, peito);
@@ -261,7 +278,7 @@ mat3x4 ossoAgora(int osso) {
     varyings: /* glsl */`
   vUvDaCamada = uv; vCamada = aDados.x; vTinta = iTinta; vPano = aMarca.y; vTom = aTom;
   ${carga ? '' : `
-  vGibao = vec4(position.xy, aOssos.x == 1.0 && (classe == 1 || classe == 2) ? 1.0 : 0.0, corteDoGibao);
+  vGibao = vec4(position.xy, (aOssos.x == 1.0 || aOssos.x == 3.0 || aOssos.x == 6.0) && (classe == 1 || classe == 2) ? 1.0 : 0.0, corteDoGibao);
   if (posto) {
     vTom.a = mix(vTom.a, 1.0, 0.24 + 0.26 * longe);
     vTom.rgb *= 1.09 + 0.22 * longe;
@@ -301,6 +318,15 @@ mat3x4 ossoAgora(int osso) {
     float lote = fract(quem * 17.618034);
     vTom.rgb *= lote < 0.33 ? vec3(0.57, 0.81, 1.18) : lote < 0.66 ? vec3(1.22, 0.77, 0.54) : vec3(1.13, 1.08, 0.93);
   }
+  // Colete de couro aberto ou camisa de linho sob o lenço da equipe.
+  // Conserva a gola, o chapéu e a faixa de identificação.
+  if ((flags & 1024) != 0 && classe != 0 && aMarca.y > 0.1 && position.y < 0.69) {
+    float colete = smoothstep(0.41, 0.47, position.y) * (1.0 - smoothstep(0.59, 0.69, position.y));
+    if (traje == 0 || traje == 3) {
+      vTom.rgb = mix(vTom.rgb, traje == 0 ? vec3(0.47, 0.34, 0.20) : vec3(0.055, 0.024, 0.011), colete);
+      vPano *= 1.0 - 0.84 * colete;
+    }
+  }
   // e a camisa toma a cor do bando: a fita do chapeu some antes de 22 px
   if (aMarca.x > 1.5 && aMarca.x < 2.5) vPano = max(vPano, (0.48 + 0.28 * fract(quem * 37.1)) * deLonge());
   if (aMarca.x > 0.5 && aMarca.x < 1.5) vTom.rgb *= mix(vec3(0.50, 0.44, 0.40), vec3(1.22, 1.20, 1.18), fract(quem * 7.31));
@@ -327,6 +353,16 @@ ${GLSL_NORMAL_DA_CAMADA}
   if (vGibao.z > 0.5 && vPano > 0.2) {
     // Lenço de uma ponta ou cruzado sobre o gibão. Gola e ombros
     // conservam o matiz do bando em todos os cortes.
+    // Mangas de algodão cru ou de couro, mantendo o peito na cor do lado.
+    float manto = smoothstep(0.55, 0.65, vGibao.y);
+    float faixaCrua = 1.0 - smoothstep(0.008, 0.017, abs(vGibao.x + 0.048));
+    float gola = smoothstep(0.045, 0.105, abs(vGibao.x));
+    float manga = smoothstep(0.085, 0.118, abs(vGibao.x));
+    vec3 tecido = vGibao.w < 0.25 ? vec3(0.82, 0.59, 0.33) : vec3(0.065, 0.026, 0.013);
+    cor = mix(cor, tecido * trama, manga * 0.78);
+    if (vGibao.w < 0.25) cor = mix(cor, vec3(0.76, 0.55, 0.29) * trama, manto * gola);
+    else if (vGibao.w > 0.75) cor = mix(cor, vec3(0.053, 0.020, 0.008) * trama, manto * gola);
+    else cor = mix(cor, vec3(0.75, 0.52, 0.27) * trama, manto * faixaCrua);
     float diagonal = 0.87 * (vGibao.y - 0.54);
     float d = abs(vGibao.x - diagonal);
     if (vGibao.w > 0.67) d = min(d, abs(vGibao.x + diagonal));

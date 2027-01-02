@@ -753,3 +753,36 @@
   #gibao #rumos-da-campanha { top: 35%; }
   #gibao #rumos-da-campanha button { font-size: 12px; padding: 7px 10px; }
 }
+
+#gibao #rumos-da-campanha .posto-do-comandante,
+#gibao #comandante-em-vista {
+  background: #712e19;
+  color: #fff2c6;
+  border: 2px solid #f2c16c;
+  box-shadow: 0 2px 4px #251205a8;
+  font: 700 16px/1.15 var(--fonte-corpo);
+}
+#gibao #rumos-da-campanha .posto-do-comandante::before { content: "✦  "; }
+#gibao #comandante-em-vista {
+  position: fixed;
+  transform: translate(-50%, -100%);
+  padding: 4px 10px;
+  border-radius: 4px;
+  pointer-events: none;
+}
+#gibao #comandante-em-vista::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: calc(50% - 7px);
+  border: 7px solid transparent;
+  border-top-color: #f2c16c;
+}
+#gibao #rumos-da-campanha #voltar-a-tropa {
+  position: fixed;
+  left: 50%;
+  top: calc(50% + 34px);
+  transform: translateX(-50%);
+  border-radius: 16px;
+  border-color: #ecc282;
+}

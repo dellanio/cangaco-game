@@ -1,3 +1,4 @@
+import { identificarComandante, rumoDaTropa } from './visao/comandante';
 import { afastarMesa } from './visao/mesa';
 import { INCLINACAO, projetar } from './visao/camera';
 import { comporEntrada, aberturaDaMesa } from "./visao/abertura";
@@ -538,6 +539,59 @@ export function iniciarPartida(o: OpcoesDaPartida): void {
   let roteiroDosRumos: typeof roteiro = null;
   let placas: HTMLButtonElement[] = [];
   let vistaDosRumos: VistaEmTiles | undefined;
+  const nomeDoComandante = document.createElement('span');
+  nomeDoComandante.id = 'comandante-em-vista';
+  const retorno = document.createElement('button');
+  retorno.type = 'button';
+  retorno.id = 'voltar-a-tropa';
+  retorno.title = 'Centralizar na tropa mais próxima do posto';
+  let referencia: { gx: number; gy: number } | undefined;
+  retorno.addEventListener('click', () => { if (referencia) palco.centrarEm(referencia); });
+  function situarPosto(): void {
+    const s = sessao.estado, posto = roteiroDosRumos?.lugares[0];
+    const cam = palco.vista;
+    referencia = undefined;
+    if (s.fase?.id === 'fase-07-itabaiana' && posto && Math.hypot(cam.x - posto.gx - 0.5, cam.z - posto.gy - 0.5) < 6) {
+      let menor = Infinity;
+      for (const id of s.unidades.ordem) {
+        const u = s.unidades.porId[id];
+        if (!u || u.lado !== ladoLocal || classeDaUnidade(u.tipo, gameData) !== 'militar') continue;
+        const d = Math.hypot(u.gx - posto.gx, u.gy - posto.gy);
+        if (d < menor) { menor = d; referencia = u; }
+      }
+      if (referencia) {
+        const a = projetar(cam, posto.gx, 0, posto.gy);
+        const b = projetar(cam, referencia.gx, 0, referencia.gy);
+        if (b.x < 0 || b.x > cam.largura || b.y < 0 || b.y > cam.altura) {
+          const texto = rumoDaTropa(b.x - a.x, b.y - a.y, menor);
+          if (retorno.textContent !== texto) retorno.textContent = texto;
+          if (!retorno.isConnected) rumos.append(retorno);
+          return;
+        }
+      }
+    }
+    retorno.remove();
+  }
+  function marcarComandante(): void {
+    const s = sessao.estado;
+    if (s.fase?.id === 'fase-07-itabaiana') {
+      for (const id of s.unidades.ordem) {
+        const u = s.unidades.porId[id];
+        if (u?.tipo !== 'knight') continue;
+        const nome = identificarComandante(s.fase.id, u.lado, u.tipo, visao.unidade(id));
+        if (!nome) continue;
+        const p = palco.telaDaCelula(u);
+        const y = p.y - palco.vista.pxPorCelula * 1.36 - 12;
+        if (p.x < 48 || p.x > palco.vista.largura - 48 || y < 42 || p.y > palco.vista.altura) continue;
+        if (nomeDoComandante.textContent !== nome) nomeDoComandante.textContent = nome;
+        nomeDoComandante.style.left = Math.round(p.x) + 'px';
+        nomeDoComandante.style.top = Math.round(y) + 'px';
+        if (!nomeDoComandante.isConnected) rumos.append(nomeDoComandante);
+        return;
+      }
+    }
+    nomeDoComandante.remove();
+  }
   function atualizarRumos(v: VistaEmTiles): void {
     const faseAtual = sessao.estado.fase;
     const atual = faseAtual ? roteiroDaFase(faseAtual.id) : null;
@@ -548,6 +602,7 @@ export function iniciarPartida(o: OpcoesDaPartida): void {
       rumos.replaceChildren();
       placas = (atual?.lugares ?? []).map((lugar, i) => {
         const placa = document.createElement('button');
+        if (faseAtual?.id === 'fase-07-itabaiana' && i === 0) placa.classList.add('posto-do-comandante');
         placa.type = 'button';
         placa.hidden = true;
         placa.textContent = String(i + 1) + ' · ' + lugar.nome;
@@ -582,6 +637,8 @@ export function iniciarPartida(o: OpcoesDaPartida): void {
     ponteDeGravacao.tentar();
     const vistaAtual = vistaEmTiles();
     atualizarRumos(vistaAtual);
+    marcarComandante();
+    situarPosto();
     som.quadro(agoraMs, sessao.estado, vistaAtual);
     liberarCampo(sessao.estado, vistaAtual, agoraMs);
     liberarDestino();

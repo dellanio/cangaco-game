@@ -74,7 +74,7 @@ export function aberturaDaMesa(v: Vista, cantos: readonly Ponto[], topoDaMesa: n
 /** A entrada prioriza o núcleo conectado do jogador. Um posto remoto não
  * deve reduzir o casario inteiro a miniaturas. Nunca consulta o adversário. */
 export function comporEntrada(v: Vista, pontos: readonly Ponto[], vila: boolean) {
-  const inclinacao = vila ? 35 : 46;
+  const inclinacao = vila ? 35 : 39;
   const restantes = new Set(pontos);
   let nucleo: Ponto[] = [];
   for (const inicio of restantes) {
@@ -110,7 +110,7 @@ export function comporEntrada(v: Vista, pontos: readonly Ponto[], vila: boolean)
     // Uma vila comprida cabe melhor na diagonal. Reservar a fachada
     // frontal para a rua horizontal e a leitura dos letreiros.
     const comprida = sul - norte > 1.35 * (leste - oeste);
-    const azimute = comprida ? -Math.PI * 0.23 : -Math.PI / 9;
+    const azimute = comprida ? -Math.PI * 0.20 : -Math.PI / 9;
     const cam = { ...v, inclinacao, azimute };
     const c = Math.cos(azimute), s = Math.sin(azimute);
     const u = foco.map(p => c * p.gx - s * p.gy);

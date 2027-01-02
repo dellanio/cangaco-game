@@ -17,10 +17,16 @@ export function esculpirMilicia(fonte: BufferGeometry, forte: boolean): BufferGe
     const perna = osso >= 9 && osso <= 14;
     const massa = perna ? faixa((h - 0.11) / 0.15) * faixa((0.47 - h) / 0.09)
       : osso >= 3 ? faixa((h - 0.47) / 0.15) : 0;
-    const volume = massa * (forte ? 0.013 : -0.005);
-    const sx = 1 + peito * (forte ? 0.13 : -0.09) + queixo * (forte ? 0.18 : -0.11);
+    // Dois cortes distintos de perfil. O primeiro tem tórax alto e
+    // cintura escavada. O segundo projeta o ventre e a mandíbula.
+    const cintura = faixa(1 - Math.abs(h - 0.48) / 0.14);
+    const nuca = osso === 2 ? faixa((0.96 - h) / 0.12) : 0;
+    const panturrilha = perna ? faixa(1 - Math.abs(h - 0.21) / 0.08) : 0;
+    const frente = forte ? 0.044 * cintura + 0.022 * queixo : 0.024 * peito - 0.014 * cintura;
+    const volume = massa * (forte ? 0.016 : -0.005);
+    const sx = 1 + cintura * (forte ? 0.17 : -0.14) + panturrilha * (forte ? 0.09 : -0.03) + peito * (forte ? 0.17 : -0.09) + queixo * (forte ? 0.18 : -0.11);
     const sz = 1 + peito * (forte ? 0.21 : -0.13);
-    p.setXYZ(i, x * sx + n.getX(i) * volume, h, z * sz + n.getZ(i) * volume);
+    p.setXYZ(i, x * sx + n.getX(i) * volume, h, z * sz + n.getZ(i) * volume + frente + nuca * (forte ? 0.017 : -0.008));
     const nx = n.getX(i) / sx, ny = n.getY(i), nz = n.getZ(i) / sz;
     const l = Math.hypot(nx, ny, nz) || 1;
     n.setXYZ(i, nx / l, ny / l, nz / l);
