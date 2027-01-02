@@ -6,6 +6,14 @@ import { GLSL_LOTE_UNICO } from '../materia/lote-unico';
 /** Bits de `iPeso.z`: o que esta a vista nesta pessoa agora. */
 export const MOSTRA = { ferramenta: 1, projetil: 2, posto: 16, morador: 32, carregado: 64, espera: 128 } as const;
 
+/** Os bits 8 e 9 escolhem o corte do traje. A mesma unidade mantém
+ * a roupa ao mudar de clipe, grupo, nível de detalhe ou equipamento. */
+export function trajeDe(id: string): number {
+  let h = 0;
+  for (let i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) & 3;
+  return h << 8;
+}
+
 /** Os dois bits inferiores continuam reservados à ferramenta e ao projétil. */
 export function perfilDaInfantaria(jeito: string, montado: boolean): number {
   if (montado) return 0;
@@ -32,7 +40,7 @@ ${GLSL_LOTE_UNICO(PASSO_DA_GENTE)}
 vec4 iDe; vec4 iPara; vec4 iClipe; vec4 iMescla; vec4 iPeso; vec4 iTinta;
 uniform highp sampler2D uPoses; uniform float uFracao;
 varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4 vTinta; varying float vPano;
-${carga ? '' : 'varying vec3 vGibao;'}
+${carga ? '' : 'varying vec4 vGibao;'}
 vec4 fileira(int linha, int osso, int k) { return texelFetch(uPoses, ivec2(osso * 3 + k, linha), 0); }
 mat3x4 ossoNoClipe(vec4 c, int osso) {
   float n = abs(c.y); float fase = mix(c.z, c.w, uFracao);
@@ -52,6 +60,8 @@ mat3x4 ossoAgora(int osso) {
   acharCopia(); iDe = daCopia(0); iPara = daCopia(1); iClipe = daCopia(2); iMescla = daCopia(3); iPeso = daCopia(4); iTinta = daCopia(5);
   int flags = int(iPeso.z + 0.5);
   int classe = (flags >> 2) & 3;
+  int traje = (flags >> 8) & 3;
+  float corteDoGibao = (float(traje) + 0.5) * 0.25;
   bool posto = (flags & ${MOSTRA.posto}) != 0;
   ${carga ? 'vec3 q = position * uPivoDaCarga.w + uPivoDaCarga.xyz; mat3x4 m = ossoAgora(int(uOssoDaCarga + 0.5));' : `
   vec3 q = position;
@@ -64,7 +74,14 @@ mat3x4 ossoAgora(int osso) {
   // acompanham os ombros. Preserva a gola, a fita e a manta da sela.
   if (aOssos.x == 1.0 && aMarca.y > 0.0 && q.y > 0.52) {
     float bainha = smoothstep(0.070, 0.122, abs(q.z));
-    float corte = fract(iDe.w * 79.19);
+    float corte = classe == 1 ? corteDoGibao : fract(iDe.w * 79.19);
+    if (classe == 1 || classe == 2) {
+      // Poncho curto, lenço assimétrico, manta larga ou bainha comprida.
+      float beira = smoothstep(0.065, 0.145, length(q.xz));
+      float queda = traje == 0 ? 0.014 : traje == 1 ? 0.11 * smoothstep(-0.13, 0.12, q.x) : traje == 2 ? 0.045 : 0.095;
+      q.y -= beira * queda;
+      q.x *= 1.0 + beira * (traje == 2 ? 0.21 : 0.02);
+    }
     q.y -= bainha * (0.080 * corte - 0.016);
     q.z *= 1.0 + bainha * 0.16 * corte;
   }
@@ -73,6 +90,18 @@ mat3x4 ossoAgora(int osso) {
     float aba = smoothstep(0.07, 0.12, length(q.xz));
     // Copa rasa, alta ou vincada. A fita e a copa usam a mesma escala.
     float copa = fract(iDe.w * 11.43);
+    // Aba redonda, couro com laterais rebatidas ou pala projetada à frente.
+    float modelo = fract(iDe.w * 61.79);
+    if (modelo < 0.34) {
+      q.xz *= 1.0 + 0.17 * aba;
+      q.y -= 0.024 * aba;
+    } else if (modelo < 0.68) {
+      q.y += aba * max(abs(q.x) - 0.065, 0.0) * 0.84;
+      q.x *= 1.0 - 0.16 * aba;
+    } else {
+      q.z += aba * 0.038;
+      q.y -= aba * q.z * 0.19;
+    }
     float topo = max(q.y - 0.846, 0.0) * (1.0 - aba);
     q.y += topo * (copa < 0.33 ? -0.24 : copa < 0.66 ? 0.36 : 0.10);
     q.xz *= 1.0 + aba * (fract(iDe.w * 43.73) - 0.5) * 0.42;
@@ -158,10 +187,21 @@ mat3x4 ossoAgora(int osso) {
     p.y -= tronco * (0.022 * peso + 0.014 * marcha * cos(2.0 * passo));
   }
   float angulo = guarda * (0.31 * pulso + (classe == 2 ? -0.34 : 0.23)) + (0.22 * (fract(iDe.w * 23.1) - 0.5) + 0.055 * pulso) * tronco * vivo;
-  angulo += espera * tronco * (0.58 * (fract(iDe.w * 19.13) - 0.5) - 0.18 * pulso);
+  // A vigia olha para um flanco, sustenta o olhar e retorna à guarda.
+  float ronda = smoothstep(0.30, 0.92, apoioLento);
+  float flanco = postura < 0.5 ? -1.0 : 1.0;
+  angulo += espera * tronco * (0.68 * (fract(iDe.w * 19.13) - 0.5) + 0.62 * ronda * flanco - 0.18 * pulso);
   mat2 torcao = mat2(cos(angulo), -sin(angulo), sin(angulo), cos(angulo));
   p.xz = torcao * p.xz;
   n.xz = torcao * n.xz;
+  // Estatura e compleição complementares. Mesma transformação na carga e nas mãos.
+  if (!posto && (classe == 1 || classe == 2 || (flags & ${MOSTRA.morador}) != 0)) {
+    float biotipo = classe != 0 ? corteDoGibao : fract(iDe.w * 47.37);
+    float escalaY = biotipo < 0.32 ? 0.90 : biotipo < 0.68 ? 1.0 : 1.12;
+    p.y *= escalaY;
+    n.y /= escalaY;
+    porte *= 1.0 + (1.0 - escalaY) * 0.82;
+  }
   p.x = p.x * porte + apoio * p.y;
   n.x /= porte; n.y -= apoio * n.x; n = normalize(n);
   float giroDele = mix(iDe.z, iPara.z, uFracao); float cg = cos(giroDele); float sg = sin(giroDele);
@@ -175,7 +215,7 @@ mat3x4 ossoAgora(int osso) {
     varyings: /* glsl */`
   vUvDaCamada = uv; vCamada = aDados.x; vTinta = iTinta; vPano = aMarca.y; vTom = aTom;
   ${carga ? '' : `
-  vGibao = vec3(position.xy, aOssos.x == 1.0 && (classe == 1 || classe == 2) ? 1.0 : 0.0);
+  vGibao = vec4(position.xy, aOssos.x == 1.0 && (classe == 1 || classe == 2) ? 1.0 : 0.0, corteDoGibao);
   if (posto) {
     vTom.a = mix(vTom.a, 1.0, 0.24 + 0.26 * longe);
     vTom.rgb *= 1.09 + 0.22 * longe;
@@ -185,12 +225,17 @@ mat3x4 ossoAgora(int osso) {
     float couro = fract(quem * 29.87);
     if (classe != 0) {
       float tom = classe == 1 ? 0.12 : classe == 2 ? 0.90 : 0.50;
-      couro = mix(couro, tom, 0.26 + 0.49 * longe);
+      couro = mix(couro, tom, 0.16 + 0.17 * longe);
     }
     // A palha clara das hastes e o couro escuro das lâminas separam
     // as funções mesmo quando a ponta da arma desaparece no zoom.
     if (classe == 2) vTom.rgb = mix(vTom.rgb, vec3(0.39, 0.244, 0.108), 0.40 + 0.43 * longe);
-    if (classe == 1) vTom.rgb *= vec3(0.74, 0.61, 0.54);
+    if (classe == 1 && aMarca.y < 0.1) {
+      float loteCouro = corteDoGibao;
+      vec3 curtume = loteCouro < 0.34 ? vec3(0.037, 0.016, 0.008) :
+        loteCouro < 0.67 ? vec3(0.33, 0.158, 0.048) : vec3(0.14, 0.049, 0.017);
+      vTom.rgb = mix(vTom.rgb, curtume, 0.76);
+    }
     vTom.rgb *= couro < 0.32 ? vec3(0.42, 0.35, 0.30) : couro < 0.67 ? vec3(1.0) : vec3(1.72, 1.58, 1.31);
   }
   if (classe != 0 && aDados.y == 1.0) vTom.rgb *= mix(1.0, aDados.x == 10.0 ? 0.36 : 2.12, longe);
@@ -211,13 +256,13 @@ mat3x4 ossoAgora(int osso) {
     vTom.rgb *= lote < 0.33 ? vec3(0.57, 0.81, 1.18) : lote < 0.66 ? vec3(1.22, 0.77, 0.54) : vec3(1.13, 1.08, 0.93);
   }
   // e a camisa toma a cor do bando: a fita do chapeu some antes de 22 px
-  if (aMarca.x > 1.5 && aMarca.x < 2.5) vPano = max(vPano, 0.76 * deLonge());
+  if (aMarca.x > 1.5 && aMarca.x < 2.5) vPano = max(vPano, (0.48 + 0.28 * fract(quem * 37.1)) * deLonge());
   if (aMarca.x > 0.5 && aMarca.x < 1.5) vTom.rgb *= mix(vec3(0.50, 0.44, 0.40), vec3(1.22, 1.20, 1.18), fract(quem * 7.31));
   else if (aMarca.x > 1.5) { float t = fract(quem * (aMarca.x < 2.5 ? 13.7 : 23.3)); vTom.rgb *= mix(vec3(0.42, 0.37, 0.30), vec3(1.53, 1.43, 1.26), t); }`}
 `,
     fragmento: /* glsl */`
 varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4 vTinta; varying float vPano;
-${carga ? '' : 'varying vec3 vGibao;'}
+${carga ? '' : 'varying vec4 vGibao;'}
 ${GLSL_NORMAL_DA_CAMADA}
 `,
     superficie: /* glsl */`
@@ -234,7 +279,20 @@ ${GLSL_NORMAL_DA_CAMADA}
   // Correia de couro no gibão. O risco acompanha a pose em vez de
   // deslizar no espaço da tela. A gola e a faixa do bando ficam livres.
   if (vGibao.z > 0.5 && vPano > 0.2) {
-    float d = abs(vGibao.x - 0.77 * (vGibao.y - 0.54));
+    // Lenço de uma ponta ou cruzado sobre o gibão. Gola e ombros
+    // conservam o matiz do bando em todos os cortes.
+    float diagonal = 0.87 * (vGibao.y - 0.54);
+    float d = abs(vGibao.x - diagonal);
+    if (vGibao.w > 0.67) d = min(d, abs(vGibao.x + diagonal));
+    else if (vGibao.w > 0.34) d = abs(vGibao.x + diagonal);
+    float bainha = smoothstep(0.58, 0.71, vGibao.y);
+    // Bordado cru ou couro escuro sobre o pano. A parte central
+    // permanece na cor da equipe mesmo no nível distante.
+    float ombro = smoothstep(0.072, 0.151, abs(vGibao.x));
+    vec3 debrum = vGibao.w < 0.5 ? vec3(0.068, 0.032, 0.017) : vec3(0.76, 0.54, 0.29);
+    cor = mix(cor, debrum * trama, ombro * 0.89);
+    vec3 forro = vGibao.w < 0.34 ? vec3(0.37, 0.21, 0.09) : vec3(0.071, 0.046, 0.028);
+    cor = mix(forro * trama, cor, max(bainha, 0.18 + 0.6 * vGibao.w));
     float largura = max(fwidth(d), 0.004);
     float correia = 1.0 - smoothstep(0.028 - largura * 0.5, 0.028 + largura * 0.5, d);
     cor = mix(cor, vec3(0.092, 0.039, 0.017) * trama, correia * 0.91);

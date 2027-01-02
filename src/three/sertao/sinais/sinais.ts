@@ -221,7 +221,7 @@ export function criarSinais(cena: Scene, a: Ambiente, fracao: IUniform<number>, 
     for (const id of r.tropa) {
       const c = gente.vivos.get(id);
       if (c === undefined) continue;
-      const raio = raioDe(c) * (r.tipo === 'dividir' ? 1 + 0.7 * k : 1.7 - 0.7 * k);
+      const raio = raioDe(c) * (r.tipo === 'dividir' ? 1 + 0.7 * k : r.tipo === 'marchar' && r.tropa.length > 1 ? 1.08 - 0.27 * k : 1.7 - 0.7 * k);
       if (r.tipo === 'parar') perto.por(MARCA.lote, c.x0, c.z0, c.x1, c.z1, raio, raio, 0, cor[0], cor[1], cor[2], forca);
       else perto.por(MARCA.anel, c.x0, c.z0, c.x1, c.z1, raio, raio, 0, cor[0], cor[1], cor[2], forca);
     }
@@ -264,8 +264,8 @@ export function criarSinais(cena: Scene, a: Ambiente, fracao: IUniform<number>, 
         const c = gente.vivos.get(id);
         if (c === undefined) continue;
         const cor = corDoBando(c.lado);
-        const r = raioDe(c);
-        perto.por(MARCA.anel, c.x0, c.z0, c.x1, c.z1, r, r, 0, cor.r, cor.g, cor.b, mao.tropa.length > 1 ? 0.78 : 1);
+        const r = raioDe(c) * (mao.tropa.length > 1 ? 0.81 : 1);
+        perto.por(MARCA.anel, c.x0, c.z0, c.x1, c.z1, r, r, 0, cor.r, cor.g, cor.b, mao.tropa.length > 1 ? 0.78 : 1, 0, mao.tropa.length > 1 ? 1 : 0);
         // para onde ela olha: a frente decide o combate
         const s = r + 0.13;
         const dx = Math.sin(c.g1) * s; const dz = Math.cos(c.g1) * s;

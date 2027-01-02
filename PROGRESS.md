@@ -4482,3 +4482,8 @@ Mundo original com 3706 testes aprovados e 53 ignorados. Mundo transladado com 3
 
 - Câmera de vila a 35° com giro de 20° quando há espaço. Ajustes de mira, zoom, minimapa, sombras nas fachadas, postura e anéis de marcha. Sem alteração de regras ou lotes.
 - Build do Sertão e verificação rápida com 484 testes. [Capturas e quatro pareceres](docs/refinamento-visual/evidencias/RV51/estudo.md). A última versão recebeu 18/30 e arte 7/10. Aprovação pendente. Priorizar silhuetas dos soldados e profundidade na borda do terreno conhecido.
+
+## RV52 · Fachadas e personagens
+
+- Remodelagem dos 30 prédios no carregamento dos GLBs, guaritas salientes, placa da Bodega e quatro cortes de traje. Nenhuma mudança de lote, distância de marcha ou regra de exploração.
+- Build do Sertão e 414 testes rápidos. [Comparação e quatro pareceres](docs/refinamento-visual/evidencias/RV52/estudo.md). A última versão recebeu 19/30 e arte 7/10. Silhuetas 3/3. Aprovação pendente. Pessoas e profundidade ainda em 1/3. Priorizar anatomias distintas e a transição entre terreno e papel.

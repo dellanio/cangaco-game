@@ -67,7 +67,7 @@ vec3 papelDaCampanha(float grao) {
   float veio = abs(fract(banho * 9.0 + grao * 0.12) - 0.5);
   float linha = 1.0 - smoothstep(0.018, 0.068, veio);
   float trama = sin((vMundo.x + vMundo.z) * 19.0 + 6.0 * fibra.b);
-  vec3 couro = mix(vec3(0.068, 0.038, 0.025), vec3(0.23, 0.139, 0.071), banho);
+  vec3 couro = mix(vec3(0.067, 0.052, 0.046), vec3(0.25, 0.187, 0.121), banho);
   // Gravura do papel. Hachuras de duas espessuras no veio do couro,
   // calculadas sem consultar alturas, recursos ou coordenadas de postos.
   vec2 h = vMundo.xz;
@@ -96,7 +96,7 @@ vec3 comNevoa(vec3 cor) {
   vec3 papel = papelDaCampanha(grao);
   // Lavagem de aquarela além da margem. Só a máscara local contribui
   // para a cor do papel. Nenhuma amostra vem do mapa não explorado.
-  vec2 passoOrla = vec2(2.6 + grao, 0.0);
+  vec2 passoOrla = vec2(3.8 + grao, 0.0);
   float perto = texture2D(uNevoa, (vMundo.xz + passoOrla.xy) / uMapa).g
     + texture2D(uNevoa, (vMundo.xz - passoOrla.xy) / uMapa).g
     + texture2D(uNevoa, (vMundo.xz + passoOrla.yx) / uMapa).g
@@ -104,7 +104,7 @@ vec3 comNevoa(vec3 cor) {
   float orla = smoothstep(0.0, 0.78, n.g + perto * 0.28);
   // Luz de borda no lado conhecido e sombra curta sobre o papel.
   float tinta = smoothstep(0.02, 0.46, n.g) * (1.0 - smoothstep(0.46, 0.74, n.g));
-  papel = mix(papel, margem, 0.91 * orla) * (1.0 - 0.32 * tinta);
+  papel = mix(papel, margem, 0.91 * orla) * (1.0 - 0.14 * tinta);
   mapa += vec3(0.048, 0.030, 0.011) * tinta;
   return mix(papel, mapa, sabido);
 }

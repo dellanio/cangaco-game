@@ -5,7 +5,7 @@ import type { Ambiente } from '../materia/ambiente';
 import type { Modelo } from '../materia/glb';
 import { LoteUnico } from '../materia/lote-unico';
 import { criarMaterial, criarSombra } from '../materia/material';
-import { MOSTRA, PASSO_DA_GENTE, perfilDaInfantaria, trechosDaGente } from './material';
+import { MOSTRA, PASSO_DA_GENTE, perfilDaInfantaria, trajeDe, trechosDaGente } from './material';
 import { deslocamentoDaGuarda, type Corpo } from './corpo';
 import type { Poses } from './poses';
 
@@ -53,7 +53,7 @@ export class FamiliaDeGente {
     const morador = !posto && c.jeito === 'civil' && c.afundou === 0 && c.clarao >= 0;
     const movimento = morador ? MOSTRA.morador | (c.carga ? MOSTRA.carregado : 0) : 0;
     const espera = !posto && c.familia === 'pe' && c.nome.endsWith('.parado') ? MOSTRA.espera : 0;
-    d[i + 16] = c.peso0; d[i + 17] = c.peso1; d[i + 18] = c.mostra | espera | movimento | (posto ? MOSTRA.posto : 0) | perfilDaInfantaria(c.jeito, c.familia === 'montado'); d[i + 19] = c.afundou;
+    d[i + 16] = c.peso0; d[i + 17] = c.peso1; d[i + 18] = c.mostra | trajeDe(c.id) | espera | movimento | (posto ? MOSTRA.posto : 0) | perfilDaInfantaria(c.jeito, c.familia === 'montado'); d[i + 19] = c.afundou;
     d[i + 20] = c.r; d[i + 21] = c.g; d[i + 22] = c.b; d[i + 23] = c.clarao;
   }
   enviar(): void { this.lote.enviar(); }

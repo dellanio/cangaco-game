@@ -328,7 +328,7 @@ varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4
       // Barro vitrificado na crista e poroso no canal. Preserva a cor da queima.
       float barroVivo = (1.0 - queima) * (1.0 - uMolhado);
       cor *= mix(vec3(1.0), mix(vec3(0.71, 0.58, 0.48), vec3(1.23, 1.14, 1.04), crista), barroVivo * visivel.x);
-      aspero = mix(max(aspero, 0.69), 0.39 + 0.13 * desgaste, visivel.x * crista * esmalte);
+      aspero = mix(max(aspero, 0.69), 0.56 + 0.12 * desgaste, visivel.x * crista * esmalte);
       // Peças de fornadas distintas, com cal na borda inferior e
       // barro exposto nas peças que perderam esmalte.
       float lasca = (1.0 - smoothstep(0.04, 0.19, encaixe)) * smoothstep(0.4, 0.73, grao.g);
@@ -430,7 +430,28 @@ varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4
     // sem elevar os pretos no chão, nas janelas ou na madeira carbonizada.
     if (vPlanta < 0.0 && (cam == 9.0 || cam == 10.0) && vPano < 0.01) {
       float vao = (1.0 - smoothstep(0.045, 0.28, saida.g)) * smoothstep(0.02, 0.26, vMundo.y - vTinta.a);
-      saida += (vec3(0.013, 0.010, 0.008) + cor * vec3(0.47, 0.39, 0.32)) * vao * (1.0 - queima) * mix(0.52, 1.0, smoothstep(0.16, 0.75, vTom.a));
+      saida += (vec3(0.013, 0.010, 0.008) + cor * vec3(0.62, 0.51, 0.37)) * vao * (1.0 - queima) * mix(0.52, 1.0, smoothstep(0.16, 0.75, vTom.a));
+    }
+    if (vPlanta < 0.0 && cam == 8.0) {
+      // Reflexo quente na pedra seca. As juntas continuam em sombra.
+      float cal = smoothstep(0.25, 0.88, vTom.a) * (1.0 - queima);
+      saida += (vec3(0.061, 0.036, 0.017) + cor * vec3(0.63, 0.45, 0.28)) * cal;
+    }
+    if (vPlanta < 0.0 && (cam == 6.0 || cam == 7.0)) {
+      saida += vec3(0.17, 0.126, 0.085) * (0.55 + grao.r) * (1.0 - queima) * smoothstep(0.15, 0.68, vTom.a);
+    }
+    if (vPlanta < 0.0 && abs(vCamada - 9.25) < 0.001) {
+      // BODEGA em seis matrizes de 3 × 5, pintada sobre o veio da tábua.
+      vec2 grade = (vec2(vUvDaCamada.x, 1.0 - vUvDaCamada.y) - 0.5) * vec2(27.0, 7.5) + vec2(11.5, 2.5);
+      vec2 filtro = fwidth(grade);
+      ivec2 cel = ivec2(floor(grade));
+      int letras[6] = int[6](27566, 31599, 27502, 31143, 31087, 11245);
+      int bit = 14 - 3 * clamp(cel.y, 0, 4) - (cel.x & 3);
+      bool dentro = cel.x >= 0 && cel.x < 23 && cel.y >= 0 && cel.y < 5 && (cel.x & 3) < 3;
+      float tinta = dentro ? float((letras[clamp(cel.x / 4, 0, 5)] >> max(0, bit)) & 1) : 0.0;
+      float borda = max(abs(vUvDaCamada.x - 0.5), abs(vUvDaCamada.y - 0.5));
+      float ouro = max(tinta * (1.0 - smoothstep(0.85, 1.9, max(filtro.x, filtro.y))), 0.47 * smoothstep(0.42, 0.47, borda));
+      saida = mix(saida * 0.65 + vec3(0.075, 0.026, 0.007), vec3(1.0, 0.79, 0.42), ouro * (1.0 - queima));
     }
     saida += vec3(1.25, 0.26, 0.03) * brasa;
   `,

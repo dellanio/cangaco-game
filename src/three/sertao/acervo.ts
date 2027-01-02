@@ -1,3 +1,4 @@
+import { modelarPredio } from './predios/perfis';
 // O acervo: tudo o que vem de arquivo, carregado antes de a partida abrir. O manifesto manda; falta de peca e erro com o
 // nome dela, nunca caixa calada.
 import { carregarModelo } from './materia/glb';
@@ -35,6 +36,7 @@ export async function carregarAcervo(): Promise<Acervo> {
     carregarTexturas(`${PASTA}texturas/`, 4), juntar('plantas'), juntar('predios'), juntar('mercadorias'), juntar('gente'), juntar('cenario'),
     carregarPoses(`${PASTA}gente/pe.poses`, 'pe'), carregarPoses(`${PASTA}gente/montado.poses`, 'montado'), imagens('icones-mercadorias'),
   ]);
+  for (const [tipo, modelo] of predios) predios.set(tipo, modelarPredio(modelo));
   const poses = juntarPoses(pe, montado);
   return {
     texturas, plantas, predios, mercadorias, gente, cenario, icones, poses,

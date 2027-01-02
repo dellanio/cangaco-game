@@ -168,6 +168,7 @@ void main() {
     float longe = deLonge();
     float forte = traco(d, mix(2.4, 1.0, longe)); float fora = traco(d - fwidth(d) * mix(2.2, 2.0, longe), mix(2.0, 3.2, longe));
     a = max(forte, fora * mix(0.75, 1.0, longe)) + dentro(d) * 0.13;
+    if (vMais.y > 0.5) a *= 1.0 - smoothstep(0.74, 0.93, abs(vLocal.x) / vMeia.x);
     cor = mix(vTinta.rgb, vec3(0.88, 0.97, 1.0), forte);
   } else if (tipo == 2 || tipo == 5) {
     float d = caixa(vLocal, vMeia, 0.06);
