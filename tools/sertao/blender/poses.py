@@ -501,7 +501,41 @@ def alimentar(t):
     return chaves(t, [(0,a),(.32,b),(.55,c),(.69,d),(.84,observa),(.92,observa)])
 
 
+def talhar(t, altura, alcance, volta, ombro):
+    """O cabo passa pela frente na descida, com breve contato antes do recuo."""
+    base = pose(CIVIL, cotD=(-1,.2,-.1),cotE=(.3,.5,-1),peD=(-.085,.05,.055),peE=(.085,-.05,.055))
+    alto = pose(base,maoD=(-.09,-.035,ombro),maoE=(.015,-.08,ombro-.09),
+                arma=(-.10,.35,.94),tronco=(-8,0,-volta),cabeca=(6,0,volta/2))
+    meio = pose(alto,maoD=(-.055,-.22,.74),maoE=(.04,-.165,.65),arma=(0,-.87,.51),tronco=(6,0,-3))
+    bate = pose(base,maoD=(-.04,-alcance,altura),maoE=(.025,-alcance+.091,altura+.025),
+                arma=(0,-1,-.29),tronco=(29,0,6),quadril=(0,.03,-.045),cabeca=(-10,0,0))
+    tira = pose(bate,maoD=(-.065,-.21,altura+.06),maoE=(.055,-.14,altura+.085),arma=(0,-1,.04),tronco=(19,0,10))
+    return chaves(t,[(0,alto),(.14,alto),(.275,meio),(.43,bate,'corta'),(.50,bate),(.67,tira),(.82,meio)])
+
+
+def conduzir(t):
+    """O serrador guia a tora para a direita e volta sem passar a mão no disco."""
+    a=pose(CIVIL,maoD=(-.21,-.28,.408),maoE=(.025,-.285,.412),tronco=(23,0,-11),cabeca=(-7,0,4))
+    b=pose(a,maoD=(-.04,-.28,.408),maoE=(.225,-.28,.408),tronco=(26,0,12))
+    c=pose(b,maoD=(-.08,-.19,.51),maoE=(.15,-.20,.49),tronco=(13,0,6))
+    return chaves(t,[(0,a),(.51,b),(.60,b),(.74,c),(.94,a)])
+
+
+def lavar(t):
+    """Balanço da bateia e inspeção do fundo."""
+    a=2*math.pi*t
+    d=.038*math.sin(a)
+    return pose(CIVIL,maoD=(-.145+d,-.31,.435+d),maoE=(.145+d,-.31,.435-d),
+                tronco=(31+3*math.cos(a),0,6*math.sin(a)),cabeca=(-10,0,-5*math.sin(a)),quadril=(0,.02,-.042))
+
+
 PE = {
+    'civil.rachar': (lambda t: talhar(t,.48,.29,19,.89), 34, 1.78, True, .43),
+    'civil.lavrar': (lambda t: talhar(t,.505,.24,8,.745), 24, 1.12, True, .43),
+    'civil.extrair': (lambda t: talhar(t,.395,.27,14,.81), 28, 1.58, True, .43),
+    'civil.desbastar': (lambda t: talhar(t,.425,.30,22,.885), 32, 1.68, True, .43),
+    'civil.conduzir': (conduzir, 28, 1.65, True, None),
+    'civil.lavar': (lavar, 24, 1.26, True, None),
     'civil.amassar': (amassar, 26, 1.45, True, None),
     'civil.alimentar': (alimentar, 32, 2.15, True, None),
     'civil.parado': (lambda t: respirando(t, CIVIL), 24, 3.4, True, None),

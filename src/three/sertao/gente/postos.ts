@@ -13,11 +13,19 @@ const atendimento: Readonly<Record<string, string>> = {
   storehouse: 'laborer', schoolhouse: 'recruit', inn: 'baker', barracks: 'recruit',
   marketplace: 'laborer', church: 'priest', reservoir: 'laborer', town_hall: 'recruit',
 };
+export const frentes: Readonly<Record<string, { gesto: string; giro: number; ferramenta: boolean }>> = {
+  woodcutters: { gesto: 'rachar', giro: -1.04, ferramenta: true },
+  sawmill: { gesto: 'conduzir', giro: 0, ferramenta: false },
+  quarry: { gesto: 'lavrar', giro: -0.80, ferramenta: true },
+  coal_mine: { gesto: 'extrair', giro: -1.22, ferramenta: true },
+  iron_mine: { gesto: 'desbastar', giro: -1.42, ferramenta: true },
+  gold_mine: { gesto: 'lavar', giro: -1.58, ferramenta: false },
+};
 const gestos: Readonly<Record<string, string>> = {
   bakery: 'amassar', stables: 'alimentar', swine_farm: 'alimentar', mill: 'colher',
-  sawmill: 'serrar', woodcutters: 'serrar', quarry: 'martelar', farm: 'colher',
-  wineyard: 'semear', fishermans: 'pescar', gold_mine: 'cavar', iron_mine: 'cavar',
-  coal_mine: 'cavar', weapons_workshop: 'serrar', armory_workshop: 'martelar',
+  farm: 'colher',
+  wineyard: 'semear', fishermans: 'pescar',
+  weapons_workshop: 'serrar', armory_workshop: 'martelar',
   metallurgists: 'bater', iron_smithy: 'martelar', weapon_smithy: 'martelar',
   armor_smithy: 'martelar', butchers: 'bater', tannery: 'serrar', watchtower: 'parado',
   storehouse: 'colher', schoolhouse: 'semear', inn: 'alimentar', barracks: 'semear',
@@ -36,11 +44,12 @@ export function preencherPostos(postos: Corpo[], estado: GameState, visao: Visao
     const tipo = u?.tipo ?? atendimento[p.tipo];
     const a = acervo.predios.get(p.tipo)?.ancoras['posto'];
     const caixa = caixaDoPredio(p, gameData);
-    const gesto = gestos[p.tipo];
+    const frente = frentes[p.tipo];
+    const gesto = frente?.gesto ?? gestos[p.tipo];
     if (!a || !caixa || !tipo || !gesto || !acervo.gente.has(tipo)) continue;
     const x = (caixa.x0 + caixa.x1) / 2 + a.x;
     const z = (caixa.y0 + caixa.y1) / 2 + a.z;
-    const giro = p.tipo === 'stables' ? -1.02 : a.x > 0 ? -0.21 : 0.21;
+    const giro = frente?.giro ?? (p.tipo === 'stables' ? -1.02 : a.x > 0 ? -0.21 : 0.21);
     const c = nascer(u?.id ?? 'posto-' + id, tipo, p.lado, 'pe', 'civil',
       { x, z, giro, clipe: null, carga: null, ferramenta: false, recarga: null }, clipes);
     const cor = corDoBando(p.lado);
@@ -51,7 +60,7 @@ export function preencherPostos(postos: Corpo[], estado: GameState, visao: Visao
     c.fase0 = c.outraFase0 = (estado.tick / duracao + c.acaso) % 1;
     c.fase1 = c.outraFase1 = c.fase0 + 1 / duracao;
     c.afundou = -a.y;
-    c.mostra = ['martelar', 'bater', 'serrar', 'cavar', 'pescar'].includes(gesto) ? 1 : 0;
+    c.mostra = (frente?.ferramenta ?? ['martelar', 'bater', 'serrar', 'cavar', 'pescar'].includes(gesto)) ? 1 : 0;
     postos.push(c);
   }
 }

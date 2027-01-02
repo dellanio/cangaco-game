@@ -50,8 +50,13 @@ describe('RV33 • trabalhadores na fachada', () => {
     }
     t.mundo.descartar();
   });
-  it.each([['bakery', 'amassar'], ['stables', 'alimentar']] as const)('%s usa o mestre só durante produção interna', (tipo, gesto) => {
-    const s = casa(tipo);
+  it.each([
+    ['bakery', 'amassar'], ['stables', 'alimentar'], ['woodcutters', 'rachar'], ['sawmill', 'conduzir'],
+    ['quarry', 'lavrar'], ['coal_mine', 'extrair'], ['iron_mine', 'desbastar'], ['gold_mine', 'lavar'],
+  ] as const)('%s usa o mestre só durante produção interna', (tipo, gesto) => {
+    const coleta = gameData.producao.receitas[tipo]?.colheita;
+    const producao = aCasa(casa(tipo)).producao!;
+    const s = casa(tipo, { producao: { ...producao, progresso: coleta ? coleta.ticksDeDescanso + coleta.ticksNoTile + 1 : 1 } });
     const t = abrirTela(0, lugar.gx, lugar.gy);
     const g = t.mundo.gente;
     t.passo(s); t.quadro();
@@ -63,6 +68,11 @@ describe('RV33 • trabalhadores na fachada', () => {
     t.passo({ ...s, tick: s.tick + 1 });
     expect(g.postos[0]!.fase0).not.toBe(fase);
     expect(casaNaTela.giro).toBeCloseTo(g.postos[0]!.fase0, 6);
+    if (coleta && !coleta.aDistancia) {
+      t.passo({ ...s, unidades: { ...s.unidades, porId: { mestre: { ...s.unidades.porId['mestre']!, fsm: 'colhendo' } } } });
+      expect(g.postos).toHaveLength(0);
+      expect(g.vivos.has('mestre')).toBe(true);
+    }
     t.passo(casa(tipo, { pausado: true }));
     expect(casaNaTela.anda).toBe(false);
     expect(casaNaTela.giro).toBe(-1);

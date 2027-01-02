@@ -994,8 +994,8 @@
    "ferramenta": "Blender 4.3.2",
    "script": "tools/sertao/blender/gerar_gente.py",
    "licenca": "propria do projeto",
-   "bytes": 507168,
-   "sha256": "b8b3fc41b02da28d1d93d63b9337d826466107842233e0f9f39e0671180b38d5"
+   "bytes": 583664,
+   "sha256": "94a18a9377beb01e196a8626b2698fd360e9c800c7b828f96a9429fae6d69f8a"
   },
   {
    "id": "gente/pikeman",
@@ -3852,12 +3852,12 @@
    "script": "tools/sertao/blender/gerar_predios.py",
    "licenca": "propria do projeto",
    "triangulos": [
-    1593,
-    796,
+    1982,
+    902,
     153
    ],
-   "bytes": 292624,
-   "sha256": "24d0896522ac1f478f307b1a4c092c4ce728dee2a1f6ffe5aa3ac04c494dd586"
+   "bytes": 348800,
+   "sha256": "b6afd69ddb01c3bf5c9efc618b253d829a9e98f4fc8f5a4aaa1e21fb11939662"
   },
   {
    "id": "predios/farm",
@@ -3907,12 +3907,12 @@
    "script": "tools/sertao/blender/gerar_predios.py",
    "licenca": "propria do projeto",
    "triangulos": [
-    1237,
-    635,
-    125
+    1732,
+    849,
+    104
    ],
-   "bytes": 228776,
-   "sha256": "9c82309f9ff330b8246b0f7060651fe1db7daadb2246ef93436bcb84a7d4692e"
+   "bytes": 302616,
+   "sha256": "165e3be49d7b27917c548cb09fd73c30f1758af0413451afddafc532f2a6f211"
   },
   {
    "id": "predios/inn",
@@ -3945,12 +3945,12 @@
    "script": "tools/sertao/blender/gerar_predios.py",
    "licenca": "propria do projeto",
    "triangulos": [
-    1787,
-    711,
-    164
+    2351,
+    993,
+    114
    ],
-   "bytes": 304420,
-   "sha256": "565c29e252abc5e3660bd31d596679c293f4b34d25de791aa2a4f1f648d561fe"
+   "bytes": 393840,
+   "sha256": "4e0a2f15cdd89f739f03050aa44fb557d18ec6d6a72bc4998880607969888cc1"
   },
   {
    "id": "predios/iron_smithy",
@@ -4039,12 +4039,12 @@
    "script": "tools/sertao/blender/gerar_predios.py",
    "licenca": "propria do projeto",
    "triangulos": [
-    2119,
-    822,
-    130
+    2589,
+    961,
+    124
    ],
-   "bytes": 348436,
-   "sha256": "53432c45f7b7de01ab25faa3586aba8e7d23ce61093c964d20d6afd761a7c3c1"
+   "bytes": 416396,
+   "sha256": "c49253dd01fd1c503c2da21ed72de407976fed6cf50bc750e8fdff0d8587184c"
   },
   {
    "id": "predios/reservoir",
@@ -4077,12 +4077,12 @@
    "script": "tools/sertao/blender/gerar_predios.py",
    "licenca": "propria do projeto",
    "triangulos": [
-    3027,
-    792,
+    3043,
+    1010,
     144
    ],
-   "bytes": 435896,
-   "sha256": "0992bee9b71daf411f93aa03a9870f2f7064052a9f2d905ae7badc7da1e38c3f"
+   "bytes": 462996,
+   "sha256": "80684cacef211be5f089392a4df062da6d9a0a3723e52f70dac6476f7328f708"
   },
   {
    "id": "predios/schoolhouse",
@@ -4281,12 +4281,12 @@
    "script": "tools/sertao/blender/gerar_predios.py",
    "licenca": "propria do projeto",
    "triangulos": [
-    2338,
-    816,
-    159
+    3424,
+    1038,
+    117
    ],
-   "bytes": 357352,
-   "sha256": "6ff45ff2fa4c02c1079b9b0b38c62eb88b7e49cf87994f3c8d17b5e8dc060f3b"
+   "bytes": 487680,
+   "sha256": "adc3459e613772a28076fc6375207b01b8e79f917fd9477f71add9124b449b1d"
   },
   {
    "id": "retratos-da-campanha/antonio",

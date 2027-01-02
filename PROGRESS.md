@@ -4405,3 +4405,9 @@ Mundo original com 3706 testes aprovados e 53 ignorados. Mundo transladado com 3
 - Refiz os três vãos, a empena, a porteira e o curral da Cocheira. Na Padaria trabalhei a chaminé, o forno, as prateleiras, o toldo progressivo e o perfil das telhas.
 - Ajustei as poses, o contato das mãos e a distância entre focinho e chapéu. Massa, capim e cabeça usam a fase do trabalhador no mesmo lote de renderização. Sem alteração da simulação.
 - Comparei as duas etapas do ZIP com capturas de obra e trabalho em WebGL 2. Ver `docs/refinamento-visual/evidencias/RV34/estudo.md`. Permanecem diferenças de projeção e pintura. Homologação do operador em aberto.
+
+## 2027-01-01 · RV35 · Madeira, pedra e minério
+
+- Revisei a cabana, a serraria, a pedreira e as três galerias a partir do ZIP. O estudo e os quadros ficam em `docs/refinamento-visual/evidencias/RV35`.
+- Seis clipes próprios sincronizam os ofícios com lascas, tora e bateia. Os testes verificam fase, ocupação, pausa, coleta externa e acesso aos edifícios.
+- Corrigi a altura do beiral, os limites do entulho e o apoio do guincho durante a obra. A projeção e as proporções respeitam a câmera e os lotes da partida. A revisão artística pelo operador permanece aberta.

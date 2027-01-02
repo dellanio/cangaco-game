@@ -1,4 +1,5 @@
 // Os predios: um lote por tipo, a obra que sobe por etapas, as partes que so andam com trabalho na casa, e o entulho da que caiu.
+import { frentes } from '../gente/postos';
 import { acasoDe } from '../gente/corpo';
 import { gameData } from '../../../sim/data';
 import { caixaDoPredio } from '../../../sim/footprint';
@@ -57,6 +58,7 @@ export function criarCamadaDePredios(familia: FamiliaDePecas, acervo: Acervo, al
     ['bakery', clipes['civil.amassar']!.segundos * gameData.tempo.tickHz],
     ['stables', clipes['civil.alimentar']!.segundos * gameData.tempo.tickHz],
   ]);
+  for (const [tipo, f] of Object.entries(frentes)) ciclos.set(tipo, clipes[`civil.${f.gesto}`]!.segundos * gameData.tempo.tickHz);
   const pecas = new Map<string, number>([...acervo.predios.keys()].map((tipo) => [tipo, familia.indice(tipo)]));
   let nivel = 0;
   const naTela = new Map<string, PredioNaTela>();
@@ -133,7 +135,10 @@ export function criarCamadaDePredios(familia: FamiliaDePecas, acervo: Acervo, al
         let movimento = v.giro;
         if (ciclo) {
           const t = (v.giro + q.fracao / ciclo) % 1;
-          movimento = !v.anda || v.giro < 0 ? 0 : v.tipo === 'stables' ? 1 + t : Math.max(0, Math.min(1, (t - 0.16) / 0.14, (0.72 - t) / 0.25));
+          if (!v.anda || v.giro < 0) movimento = 0;
+          else if (frentes[v.tipo]) movimento = t;
+          else if (v.tipo === 'stables') movimento = 1 + t;
+          else movimento = Math.max(0, Math.min(1, (t - 0.16) / 0.14, (0.72 - t) / 0.25));
         }
         familia.por(i, v.cx, alturas.em(v.cx, v.cz), v.cz, 0, v.obra, v.dano, movimento, 1, c.r, c.g, c.b, -1);
       }

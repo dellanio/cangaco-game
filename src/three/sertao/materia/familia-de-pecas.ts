@@ -12,8 +12,8 @@ import { RUMO_NO_PIVO } from './rumo';
 export const PASSO_DA_PECA = 12;
 
 /** O jeito de andar de cada parte movel, no quarto numero do pivo. O vertice (`materia/peca.ts`) usa os mesmos numeros. */
-export const ANDAR = { parada: 0, giraDeFrente: 1, giraDeitada: 2, giraDeLado: 3, fole: 4, bandeira: 5, cabeca: 6, outraCabeca: 7, rabo: 8, toldo: 9, pendura: 10, massa: 11, feixe: 12 } as const;
-const PELO_NOME: Readonly<Record<string, number>> = { bandeira: ANDAR.bandeira, fole: ANDAR.fole, vento: ANDAR.parada, cabeca: ANDAR.cabeca, 'outra-cabeca': ANDAR.outraCabeca, rabo: ANDAR.rabo, toldo: ANDAR.toldo, pendura: ANDAR.pendura, massa: ANDAR.massa, feixe: ANDAR.feixe };
+export const ANDAR = { parada: 0, giraDeFrente: 1, giraDeitada: 2, giraDeLado: 3, fole: 4, bandeira: 5, cabeca: 6, outraCabeca: 7, rabo: 8, toldo: 9, pendura: 10, massa: 11, feixe: 12, bateia: 13, tora: 14, lasca: 15 } as const;
+const PELO_NOME: Readonly<Record<string, number>> = { bandeira: ANDAR.bandeira, fole: ANDAR.fole, vento: ANDAR.parada, cabeca: ANDAR.cabeca, 'outra-cabeca': ANDAR.outraCabeca, rabo: ANDAR.rabo, toldo: ANDAR.toldo, pendura: ANDAR.pendura, massa: ANDAR.massa, feixe: ANDAR.feixe, bateia: ANDAR.bateia, tora: ANDAR.tora, lasca: ANDAR.lasca };
 /** O eixo vem nos eixos do Blender: x leste, y norte, z para cima. */
 export function andarDaParte(p: Parte): number {
   const doNome = PELO_NOME[p.nome];

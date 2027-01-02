@@ -73,6 +73,18 @@ varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4
       float visivel = smoothstep(0.0, 0.10, t) * (1.0 - smoothstep(0.67, 0.76, t));
       q *= visivel;
       q += vec3(0.22 - 0.13 * pega - 0.09 * solta, 0.03 + 0.26 * pega - 0.30 * solta, -0.18 + 0.18 * solta);
+    } else if (andar == 13) {
+      float ang = 0.23 * s;
+      mat2 inclina = mat2(cos(ang), sin(ang), -sin(ang), cos(ang));
+      q.yz = inclina * q.yz; n.yz = inclina * n.yz;
+      q.z += 0.038 * s;
+    } else if (andar == 14) {
+      q.x += 0.18 * (smoothstep(0.0, 0.51, iEstado.z) - smoothstep(0.62, 0.98, iEstado.z));
+    } else if (andar == 15) {
+      float u = clamp((iEstado.z - 0.43) / 0.29, 0.0, 1.0);
+      float lado = sign(q.x);
+      q *= smoothstep(0.0, 0.07, u) * (1.0 - smoothstep(0.71, 1.0, u));
+      q += vec3(lado * 0.21 * u, 0.64 * u * (1.0-u) - 0.15*u, 0.13*u);
     } else if (andar == 1) { q.xy = mat2(c, s, -s, c) * q.xy; n.xy = mat2(c, s, -s, c) * n.xy; }
     else if (andar == 2) { q.xz = mat2(c, s, -s, c) * q.xz; n.xz = mat2(c, s, -s, c) * n.xz; }
     else if (andar == 3) { q.yz = mat2(c, s, -s, c) * q.yz; n.yz = mat2(c, s, -s, c) * n.yz; }

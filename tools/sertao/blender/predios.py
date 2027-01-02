@@ -301,7 +301,7 @@ def rocado(m):
 
 @predio('woodcutters', 3, 2)
 def lenhador(m):
-    """Abrigo de uma agua so, de toras, com o cepo e o machado na frente e a lenha empilhada."""
+    """Cabana de toras com palha escura amarrada, cepo frontal e estrado lateral."""
     m.alto = 1.2
     x0, x1, y0, y1, z0 = -1.3, 0.34, -0.22, 0.84, 0.08
     alicerce(m, x0, x1, y0, y1, z0)
@@ -321,22 +321,36 @@ def lenhador(m):
             m.vara((-0.42, y0, z), (x1 + 0.08, y0, z), rr, mat='tronco', lados=la, tom=m.tom(1.0, 0.1))
             m.vara((x0 - 0.08, y0, z), (-0.98, y0, z), rr, mat='tronco', lados=la, tom=m.tom(1.0, 0.1))
         m.quadro((-0.98, y0 + 0.06, z0), (-0.42, y0 + 0.06, z0), (-0.42, y0 + 0.06, 0.98), (-0.98, y0 + 0.06, 0.98), 'liso', tom=ESCURO)
-    for a,b in [((x0,y0),(x1,y0)), ((x1,y1),(x0,y1))]:
-        empena(m, a,b,.98,1.65,'tabua')
-    telhado_duas_aguas(m,x0,x1,y0,y1,1.02,1.65,'palha',eixo='y',beiral=.105,oitao=.07,tom=.70)
-    # A madeira roliça à espera do corte fica no cavalete, com os topos visíveis.
+    for a,b in [((x1,y0),(x1,y1)),((x0,y1),(x0,y0))]:
+        empena(m,a,b,.98,1.63,'tabua')
+    with m.fase('esqueleto'):
+        for y in (y0,y1): m.caixa(x0,x1,y-.055,y+.055,.97,1.13,'tronco')
+    telhado_duas_aguas(m,x0,x1,y0,y1,1.14,1.63,'palha',beiral=.105,oitao=.13,tom=.86)
+    with m.fase('acabamento',dano=.56):
+        if m.nivel < 2:
+            for x in (x0,-1.045,-.37,x1):
+                m.caixa(x-.055,x+.055,-.35,-.20,.01,.18,'pedra_seca')
+                for j in range(0 if m.nivel else 6):
+                    z=.15+.89*(j+.12)/6
+                    m.vara((x,-.30,z),(x,-.335,z),.064,mat='tabua',lados=7,tom=(1.98,1.62,1.19))
+            for y,h in ((.31,1.76),(.02,1.50),(-.23,1.27)):
+                m.vara((-1.44,y,h),(.48,y,h),.036,lados=5)
+                if not m.nivel:
+                    for x in (-1.23,-.75,-.26,.25):
+                        m.vara((x,y,h),(x+.045,y,h),.049,lados=6,mat='palha',tom=(1.98,1.7,1.36))
+            for i in range(4):
+                m.caixa(-.95+i*.126,-.83+i*.126,-.20,-.17,.08,.95,'tabua',tom=m.tom(.96,.14))
+            for z in (.23,.76): m.caixa(-.96,-.43,-.24,-.20,z,z+.044,'metal')
+            for x in (.57,1.32):
+                for y in (-.27,.68): m.vara((x,y,0),(x,y,.43),.052,lados=5)
+            for j in range(5): m.caixa(.57+j*.15,.70+j*.15,-.26,.71,.04,.14,'tabua')
+            toras(m,.95,.41,.14,.68,camadas=2,r=.078,largura=3)
     with m.fase('objeto'):
-        for x in (0.59, 1.33):
-            m.vara((x, 0.06, 0), (x, 0.66, 1.30), 0.046, lados=3 if m.nivel == 2 else 4, pontas=False)
-            m.vara((x, 0.80, 0), (x, 0.20, 1.30), 0.046, lados=3 if m.nivel == 2 else 4, pontas=False)
-        cortes = ((0.43, 1.09), (0.34, 1.29), (0.52, 1.29)) if m.nivel < 2 else ((0.43, 1.16),)
-        for y, z in cortes:
-            m.vara((0.47, y, z), (1.44, y, z), 0.106, mat='tronco', lados=7 if m.nivel == 0 else 4)
-    with m.fase('objeto'):
-        m.torno((0.86, -0.42, 0), [(0.17, 0), (0.155, 0.27), (0, 0.27)], 'tronco', lados=9, tom=(1.0,) * 3)
-        m.vara((0.82, -0.42, 0.26), (1.14, -0.52, 0.56), 0.017, lados=4, tom=(1.3,) * 3)
-        m.caixa(0.76, 0.86, -0.44, -0.4, 0.25, 0.4, 'metal', tom=(1.1,) * 3)
-        toras(m, 0.94, 0.52, 0, 0.62, camadas=2, r=0.05, largura=5)
+        m.torno((-1.10,-.69,0),[(.215,0),(.16,.286),(0,.286)],'tronco',lados=10 if m.nivel<2 else 5)
+        if m.nivel<2:
+            m.torno((-1.10,-.69,.286),[(.154,0),(0,.008)],'tabua',lados=9,tom=(2,1.8,1.34))
+            for x in (-1.159,-1.041):
+                m.vara((x,-.69,.29),(x,-.69,.404),.053,mat='tronco',lados=6)
     bandeira(m, x0 - 0.04, y1 + 0.06, 0.0, 2.1)
     andaime(m, x0, x1, y0, y1, 1.0)
     entulho(m, -1.2, 0.4, -0.3, 0.8, 9)
@@ -356,12 +370,32 @@ def serraria(m):
         for y in (y0, y1): m.vara((x0 - 0.1, y, 1.12), (x1 + 0.1, y, 1.12), 0.045, lados=5 if m.nivel == 0 else 4, tom=(0.85,) * 3)
     parede(m, (x1, y1), (x0, y1), 0.06, 1.12, 'tabua', tom=(1.15, 1.08, 1.0))
     parede(m, (x0, y1), (x0, y0 + 0.5), 0.06, 1.12, 'tabua', tom=(1.15, 1.08, 1.0))
-    telhado_duas_aguas(m, x0, x1, y0, y1, 1.20, 1.72, 'telha', beiral=0.16, oitao=0.16, eixo='x', tom=0.92)
+    telhado_duas_aguas(m, x0, x1, y0, y1, 1.20, 1.83, 'telha', beiral=.10, oitao=.09, eixo='y', tom=1.10)
+    if m.nivel<2:
+        with m.fase('esqueleto'):
+            for x in (x0,x1):
+                m.vara((x,-.235,1.19),(-.07,-.235,1.83),.057,lados=4)
+                m.vara((x,-.235,.82),(x*.62,-.235,1.12),.044,lados=4)
+            m.vara((-.07,-.235,1.11),(-.07,-.235,1.83),.049,lados=4)
+            for x in (-1.89,1.89):
+                for y in (-.39,.8): m.caixa(x-.05,x+.05,y-.05,y+.05,0,.85,'tronco')
+                m.caixa(x-.09,x+.09,-.46,-.29,0,.18,'pedra_seca')
+        for u,v in [(-1.9,x0),(x1,1.9)]:
+            telhado_uma_agua(m,u,v,-.34,.83,.82,1.20,'telha',beiral=.055,oitao=.045,tom=1.25,para='o' if u<0 else 'l')
+        if not m.nivel:
+            with m.fase('acabamento'):
+                for x in (x0,x1,-.42,.28):
+                    m.caixa(x-.072,x+.072,-.27,-.1,.01,.24,'pedra_seca')
+                for x in (-1.86,1.86):
+                    m.caixa(x-.04,x+.04,-.45,.8,.29,.34,'tabua')
+                for i in range(5):
+                    m.caixa(.34+i*.12,.448+i*.12,-.08,.01,.39,.99,'tabua',tom=m.tom(.8,.25))
     with m.fase('objeto'):
         # a bancada comprida sai de baixo do telhado para a serra ficar a vista
         for y in (-0.70, -0.40): m.caixa(-1.0, 0.95, y - 0.035, y + 0.035, 0.32, 0.38, 'tabua', tom=(1.25,) * 3, eixo_u=(0, 1, 0))
         for x in ((-0.9, -0.1, 0.8) if m.nivel < 2 else ()): m.caixa(x - 0.04, x + 0.04, -0.74, -0.36, 0, 0.33, 'tabua', tom=(0.9,) * 3)
-        m.vara((-0.95, -0.55, 0.47), (0.02, -0.55, 0.47), 0.095, 0.088, 'tronco', lados=8 if m.nivel == 0 else 5, tom=(1.05,) * 3)
+        with m.parte(4,(-.57,-.55,.47),(1,0,0),'tora'):
+            m.vara((-1.06, -0.55, 0.47), (-.12, -0.55, 0.47), 0.095, 0.088, 'tronco', lados=8 if m.nivel == 0 else 5, tom=(1.05,) * 3)
         if m.nivel < 2: m.caixa(0.20, 0.92, -0.65, -0.47, 0.385, 0.42, 'tabua', tom=(2.0, 1.75, 1.45), eixo_u=(0, 1, 0))
         # tabuas prontas, em duas pilhas com ripas entre as camadas
         for z in range(4 if m.nivel == 0 else 2 if m.nivel == 1 else 1):
@@ -385,7 +419,10 @@ def serraria(m):
                 m.face(q if lado < 0 else q[::-1], 'metal', tom=(k,) * 3)
     bandeira(m, x0 - 0.06, y1 + 0.06, 0.0, 2.25)
     # A faixa acompanha a frente da testeira, abaixo das telhas.
-    faixa_do_bando(m, -0.55, 0.40, y0 - 0.24, 0.86, 0.94)
+    faixa_do_bando(m, -.39, .28, y0 - .055, 1.08, 1.14)
+    if m.nivel<2:
+        with m.fase('parede'):
+            m.caixa(-.82,-.33,-.41,-.08,.04,.16,'tabua')
     andaime(m, x0, x1, y0, y1, 1.1)
     entulho(m, -1.1, 1.0, -0.2, 0.8, 11)
     m.ancora('porta', -0.1, -0.9, 0)
