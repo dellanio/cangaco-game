@@ -12446,3 +12446,7 @@ Separar a ponta das lanças e o fio das lâminas das abas dos chapéus em forma�
 ### RV37 · Transformação e manufatura
 - Confrontar os sete modelos do curtume, das oficinas, da fundição e das forjas com a armação e o acabamento do ZIP. Distinguir seus telhados, vãos e produtos nos três níveis de detalhe.
 - Inspecionar os sete gestos e objetos sincronizados na câmera de jogo. Testar acessos, orçamento, ocupação, falta de insumos e pausa sem alterar a simulação.
+
+### RV38 · Vida civil e comércio
+- Comparar Armazém, Escola, Hospedaria, Mercado, Igreja, Prefeitura e Reservatório com as imagens do ZIP, preservando entradas, etapas de obra e leitura nos três níveis de detalhe.
+- Sincronizar gestos e objetos de atendimento sem criar trabalhadores na simulação. Testar pausa, visibilidade e obra, registrar as capturas e conferir o cliente.
