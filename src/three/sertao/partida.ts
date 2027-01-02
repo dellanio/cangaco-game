@@ -573,9 +573,9 @@ export function iniciarPartida(o: OpcoesDaPartida): void {
     placaDaTropa.style.left = Math.round(a.x) + 'px';
     placaDaTropa.style.top = Math.round(a.y) + 'px';
     if (medida.hidden) return;
-    medida.style.left = Math.round(a.x + dx * 0.12) + 'px';
-    medida.style.top = Math.round(a.y + dy * 0.12) + 'px';
-    medida.style.width = Math.round(comprimento * 0.76) + 'px';
+    medida.style.left = Math.round(a.x + dx * (20 / comprimento)) + 'px';
+    medida.style.top = Math.round(a.y + dy * (20 / comprimento) - 6) + 'px';
+    medida.style.width = Math.round(comprimento - 34) + 'px';
     medida.style.transform = 'rotate(' + String(Math.atan2(dy, dx)) + 'rad)';
   }
   function fecharPanorama(): void {

@@ -864,11 +864,92 @@
   box-shadow: 0 1px 2px #291808;
 }
 #gibao #medida-do-posto {
+  box-sizing: border-box;
+  pointer-events: none;
   position: fixed;
   transform-origin: left center;
-  height: 9px;
-  border-inline: 2px solid #f6d69c;
-  background: repeating-linear-gradient(90deg, #ffdb95 0 1px, transparent 1px 5%) center / 100% 5px no-repeat,
-    linear-gradient(#ffe2ac99, #ffe2ac99) center / 100% 1px no-repeat;
-  filter: drop-shadow(0 1px 1px #331908);
+  height: 12px;
+  border-inline: 3px double #ffdf98;
+  background: repeating-linear-gradient(90deg, #ffdf98 0 3px, transparent 3px 25%) center / 100% 12px no-repeat,
+    repeating-linear-gradient(90deg, #ffe5ab 0 2px, transparent 2px 5%) center / 100% 7px no-repeat,
+    linear-gradient(#ffe1a0, #ffe1a0) center / 100% 2px no-repeat,
+    linear-gradient(#482712, #482712) center / 100% 5px no-repeat;
+  filter: drop-shadow(0 1px 1px #27160b) drop-shadow(0 -1px 0 #341e0f);
+}
+
+/* A luz percorre a régua uma vez a cada consulta. O selo fica no posto público. */
+#gibao #medida-do-posto::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #fff9cf;
+  box-shadow: 0 0 8px 4px #ffb648;
+  opacity: 0;
+}
+#gibao [data-placa-do-lugar][data-posto-fixo="sim"] b {
+  position: relative;
+  color: #fff2c1;
+  background: #682a11;
+  border-radius: 5px;
+  box-shadow: 0 0 0 2px #ffc975, 0 2px 7px 2px #341904a8;
+}
+#gibao [data-placa-do-lugar][data-posto-fixo="sim"] b::after {
+  content: "";
+  position: absolute;
+  left: calc(50% - 8px);
+  top: calc(100% + 23px);
+  width: 12px;
+  height: 12px;
+  background: #ffdf8a;
+  border: 2px solid #673312;
+  transform: rotate(45deg);
+  box-shadow: 0 0 0 2px #ffdc8a, 0 0 10px 5px #bb540f99;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #gibao #medida-do-posto::after { animation: medir-posto 1.45s ease-in-out; }
+}
+@keyframes medir-posto {
+  0% { opacity: 0; left: 0; }
+  12%, 87% { opacity: 1; }
+  100% { opacity: 0; left: calc(100% - 8px); }
+}
+
+/* A luz assinala o ponto público sobre a névoa sem revelar o terreno. */
+#gibao [data-placa-do-lugar][data-posto-fixo="sim"] b::before {
+  content: "";
+  position: absolute;
+  width: 128px;
+  height: 128px;
+  left: calc(50% - 64px);
+  top: calc(100% - 33px);
+  pointer-events: none;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffca57ad, #ffbc4c42 38%, transparent 70%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  #gibao [data-placa-do-lugar][data-posto-fixo="sim"] b::before {
+    animation: acender-posto 2.2s ease-out;
+  }
+}
+@keyframes acender-posto {
+  0%, 100% { transform: scale(1); }
+  65% { transform: scale(1.55); }
+}
+
+/* Luz rasante na folha do panorama. Usa apenas os dois pontos públicos.
+   Os anéis esmaecem ao redor da ponta do compasso. */
+#gibao #medida-do-posto::before {
+  content: "";
+  position: absolute;
+  inset: -22vh -12vw;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at calc(100% - 12vw + 14px) 50%,
+      transparent 0 16px, #ffda8b88 17px, transparent 18px 20px,
+      #683a1b69 21px, transparent 22px),
+    radial-gradient(ellipse 48% 46% at 53% 50%, #ffc05d45, transparent);
 }

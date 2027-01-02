@@ -281,11 +281,14 @@ export function criarVegetacao(cena: Scene, a: Ambiente, acervo: Acervo, alturas
         // barranco o capim encurta e as pontas secas recebem mais sol.
         const h = alturas.em(x, z);
         const baixo = Math.max(0, Math.min(1, (0.63 - h) * 1.65));
+        // Faixas de capim baixo entre ilhas de touceiras maduras.
+        const ilha = manchaDeCapim(x + 17.2, z - 4.6);
+        const porteLocal = 0.38 + 0.72 * Math.min(1, Math.max(0, (ilha - 0.33) * 3.2));
         const sombra = 0.62 + 0.45 * daCelula(gx, gz, 60 + n);
         const palha = (1 - baixo) * (1 - mata) * (1 - paisagem.vico);
         // no brejo o capim e alto, verde fundo, e quase nao seca
         const b = paisagem.vico + (1 - paisagem.vico) * baixo * 0.40;
-        por(CAPIM, x, h - 0.01, z, v * 6.283, vigorLocal(mata, h, margem) * (0.32 + 1.04 * mata + 0.73 * daCelula(gx, gz, 180 + n)) * (juntos && n > 0 ? 0.63 : 1) * (1 + 0.25 * b + 0.18 * baixo), (0.36 + v * 0.12 - 0.16 * b + 0.31 * palha) * sombra, (0.43 + v * 0.07 - 0.04 * b) * sombra, (0.36 - 0.16 * b) * sombra, 2 - 0.85 * b);
+        por(CAPIM, x, h - 0.01, z, v * 6.283, porteLocal * vigorLocal(mata, h, margem) * (0.32 + 1.04 * mata + 0.73 * daCelula(gx, gz, 180 + n)) * (juntos && n > 0 ? 0.63 : 1) * (1 + 0.25 * b + 0.18 * baixo), (0.36 + v * 0.12 - 0.16 * b + 0.31 * palha + 0.20 * (1 - ilha)) * sombra, (0.43 + v * 0.07 - 0.04 * b) * sombra, (0.36 - 0.16 * b) * sombra, 2 - 0.85 * b);
       }
       if (daCelula(gx, gz, 50) < (margem && denso ? 0.12 : 0.035)) {
         const x = gx + daCelula(gx, gz, 51); const z = gz + daCelula(gx, gz, 52);

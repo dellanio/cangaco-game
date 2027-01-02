@@ -155,9 +155,15 @@ varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4
   if (iEstado.z < 0.0 && iTinta.a >= 1.0 && iTinta.a < 2.0) {
     float abre = -iEstado.z;
     float ventoAntigo = (iTinta.a == 1.0 ? 0.36 : 0.21) * sin(3.0 * iLugar.w);
-    float porteVertical = 1.4 - 0.41 * abre;
+    // Porte próprio de cada planta, estável no mapa e na sombra.
+    float idade = fract(dot(floor(iLugar.xz * 2.0), vec2(0.317, 0.729)));
+    float porteVertical = (1.4 - 0.41 * abre) * mix(0.81, 1.16, idade);
     p.x = p.x * abre + p.y * ventoAntigo;
     p.y *= porteVertical;
+    // Travessia da rajada pela copa. A base do tronco fica imóvel.
+    float rajada = uTempo * 1.28 + dot(iLugar.xz, vec2(0.31, 0.54));
+    float flexao = smoothstep(0.18, 1.65, p.y);
+    p.xz += uVento * flexao * (0.058 * sin(rajada) + 0.022 * sin(rajada * 2.1 + p.y));
     n.x /= abre;
     n.y = (n.y - n.x * ventoAntigo) / porteVertical;
     n = normalize(n);
@@ -389,6 +395,27 @@ varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4
       cor = mix(cor, vec3(0.33, 0.16, 0.063) * (0.75 + 0.48 * grao.g), barro * (1.0 - queima));
       cor *= 1.0 + crosta * 0.34 * (1.0 - queima);
       aspero = mix(aspero, 0.96, barro);
+      // Demãos de cal aplicadas em passadas curtas. O tom varia de
+      // casa para casa e o escorrido estreito parte do beiral.
+      vec2 cal = texture2D(uRuido, face * vec2(0.23, 0.91) + vCasa).rg;
+      float coberturaCal = smoothstep(0.29, 0.71, cal.r * 0.63 + mancha.g * 0.37);
+      float risco = texture2D(uRuido, face * vec2(1.19, 0.13) + vCasa).b;
+      float escorrido = smoothstep(0.55, 0.68, risco) * smoothstep(0.34, 1.1, face.y + 0.4 * cal.g);
+      vec3 pigmento = mix(vec3(0.73, 0.54, 0.36), vec3(1.13, 1.10, 1.01), coberturaCal);
+      pigmento *= 1.0 - (0.26 + 0.24 * uMolhado) * escorrido;
+      cor *= mix(vec3(1.0), pigmento, (1.0 - queima) * (1.0 - barro));
+      // Barrado de terra vermelha sobre a cal. Os respingos rompem a
+      // faixa de tinta e deixam aparecer o fundo mais claro nas quinas.
+      float baseCal = face.y - 0.69 + 0.042 * (risco - 0.5);
+      float lasca = texture2D(uRuido, face * vec2(1.85, 2.76) + vCasa).r;
+      float falha = smoothstep(0.56, 0.69, 0.57 * lasca + 0.43 * mancha.g);
+      float limite = baseCal + falha * 0.17;
+      float barrado = (1.0 - smoothstep(-0.02, 0.015, limite)) * (1.0 - falha);
+      vec3 oxido = mix(vec3(0.166, 0.062, 0.024), vec3(0.49, 0.218, 0.083), coberturaCal);
+      cor = mix(cor, oxido * (0.57 + 0.59 * lasca), barrado * 0.84 * (1.0 - queima));
+      float umidade = 1.0 - smoothstep(-0.31, 0.14, marca + 0.18 * (lasca - 0.5));
+      cor *= 1.0 - umidade * (0.17 + 0.39 * uMolhado) * (1.0 - queima);
+      cor += vec3(0.25, 0.18, 0.09) * crosta * falha * (1.0 - queima);
     }
     // Relevo de fachada: quinas expostas recebem luz de céu e os
     // encaixes conservam o tom frio da oclusão gravada na malha.
@@ -431,7 +458,23 @@ varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4
       float ladoDoSol = smoothstep(-0.52, 0.58, -normal.x);
       float volume = smoothstep(0.06, 0.78, vMundo.y - vTinta.a);
       vec3 banho = mix(vec3(0.63, 0.72, 0.87), vec3(1.40, 1.21, 0.99), ladoDoSol);
-      saida *= mix(vec3(1.0), banho, volume * (1.0 - 0.64 * uChuva));
+      saida *= mix(vec3(1.0), banho, volume * (1.0 - 0.42 * uChuva));
+    }
+    if (vPlanta >= 1.0 && vPlanta <= 2.5 && cameraPosition.y > 0.0) {
+      // Perspectiva atmosférica pela distância da raiz no eixo da vista.
+      // Projetar a base mantém a mesma luz no tronco e na copa.
+      float linha = (projectionMatrix * viewMatrix * vec4(vMundo.x, vTinta.a, vMundo.z, 1.0)).y;
+      float fundo = smoothstep(-0.26, 0.94, linha);
+      float frente = 1.0 - smoothstep(-0.94, 0.15, linha);
+      vec3 ar = mix(vec3(0.36, 0.314, 0.238), vec3(0.22, 0.29, 0.34), uChuva);
+      float luma = dot(saida, vec3(0.213, 0.715, 0.072));
+      saida = mix(saida, vec3(luma), 0.29 * fundo);
+      saida = mix(saida, ar, fundo * (0.38 + 0.05 * uChuva));
+      // Folhas de primeiro plano recebem uma orla quente sobre a sombra fria.
+      float cimo = smoothstep(0.16, 1.15, vMundo.y - vTinta.a);
+      float borda = smoothstep(0.25, 0.86, -normal.x) * cimo;
+      saida *= mix(vec3(1.0), vec3(0.71, 0.81, 0.88), frente);
+      saida += vec3(0.215, 0.139, 0.048) * borda * (1.0 - fundo) * (1.0 - 0.82 * uChuva);
     }
     // Comprimir só os reflexos extremos em superfícies do casario. Preserva o matiz.
     if (vPlanta < 0.0 && vPano < 0.01) {

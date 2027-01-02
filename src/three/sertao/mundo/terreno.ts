@@ -92,6 +92,9 @@ float entra(float peso, float alto) { return smoothstep(0.0, 1.0, clamp(peso * 2
     vec3 seco = dot(capim, vec3(0.30, 0.59, 0.11)) * vec3(1.62, 1.22, 0.60);
     capim = mix(seco, capim * vec3(1.0, 1.02, 0.92), smoothstep(0.1, 0.9, uVerde + (r1.g - 0.5) * 0.5));
     capim *= mix(vec3(1.0), vec3(0.66, 0.92, 0.58), uVico);
+    // Palha nos altos e verde nas baixadas mesmo depois da primeira chuva.
+    float crista = smoothstep(0.38, 0.66, r3.r * 0.7 + r1.g * 0.3);
+    capim = mix(capim, seco, crista * uChuva * 0.48 * (1.0 - 0.62 * uVico));
     // touceira faz sombra: o miolo da mancha e fundo, a beira e palha clara
     capim *= mix(1.10, 0.62, mix(smoothstep(0.42, 0.68, r2.r * 0.6 + r1.a * 0.4), 0.45, 0.80 * afasta) * smoothstep(0.2, 0.9, cobre));
     float k = entra(cobre, dot(capim, vec3(0.9)) + 0.3) * 0.92;
@@ -361,10 +364,18 @@ float entra(float peso, float alto) { return smoothstep(0.0, 1.0, clamp(peso * 2
       // desloca o plano de reflexão para a cota de cada poça.
       vec2 uvRef = (uVistaRefletida * vec4(vMundo.x, -vMundo.y, vMundo.z, 1.0)).xy * 0.5 + 0.5;
       vec2 ondas = texture2D(uRuido, w * vec2(0.61, 2.1) + uTempo * 0.054 * uVento).rg - 0.5;
-      uvRef += ondas * vec2(0.003, 0.006) * (0.32 + uChuva);
+      uvRef += ondas * vec2(0.0016, 0.0032) * (0.32 + uChuva);
       vec4 casa = texture2D(uReflexo, uvRef);
       float dentro = float(all(greaterThan(uvRef, vec2(0.0))) && all(lessThan(uvRef, vec2(1.0))));
-      saida = mix(saida, casa.rgb * vec3(0.87, 0.91, 0.95), 0.93 * casa.a * dentro * sqrt(poca));
+      // A argila em suspensão filtra o azul do céu na lâmina rasa.
+      vec3 imagem = casa.rgb * vec3(0.97, 0.99, 1.0);
+      float azul = smoothstep(0.014, 0.12, imagem.b - imagem.r);
+      float valor = dot(imagem, vec3(0.213, 0.715, 0.072));
+      imagem = mix(imagem, vec3(1.06, 1.0, 0.90) * valor, 0.57 * azul * uChuva);
+      saida = mix(saida, imagem, 0.98 * casa.a * dentro * sqrt(poca));
+      float fundoAzul = smoothstep(0.005, 0.062, saida.b - saida.r);
+      vec3 sedimento = vec3(1.14, 1.0, 0.83) * dot(saida, vec3(0.21, 0.72, 0.07));
+      saida = mix(saida, sedimento, 0.82 * fundoAzul * sqrt(poca));
     }
 `,
   naBeira: true,

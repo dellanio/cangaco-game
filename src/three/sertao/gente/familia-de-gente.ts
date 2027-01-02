@@ -13,6 +13,22 @@ import type { Clipe, Poses } from './poses';
 
 export interface PresaNoOsso { readonly osso: number; readonly escala: number }
 
+/** A inclinação de repouso nunca entra no clipe de golpe nem no de tiro. */
+export function guardaCurta(c: Pick<Corpo, 'tipo' | 'nome' | 'afundou' | 'desdeOGolpe' | 'desdeAPancada'>): number {
+  return c.tipo === 'militia' && c.afundou === 0 && c.desdeOGolpe >= 7 && c.desdeAPancada >= 7 &&
+    /[.](parado|andar|marchar|correr)$/.test(c.nome) ? MOSTRA.guardaCurta : 0;
+}
+
+export function vigiaNaSela(c: Pick<Corpo, 'familia' | 'nome' | 'afundou' | 'desdeOGolpe' | 'desdeAPancada'>): number {
+  return c.familia === 'montado' && c.nome.endsWith('.parado') && c.afundou === 0 &&
+    c.desdeOGolpe >= 7 && c.desdeAPancada >= 7 ? MOSTRA.vigia : 0;
+}
+
+export function soltandoAsRedeas(c: Pick<Corpo, 'familia' | 'nome' | 'peso0' | 'afundou'>, emRepouso: boolean): number {
+  return c.familia === 'montado' && emRepouso && c.peso0 < 1 && c.afundou === 0 &&
+    !c.nome.endsWith('.parado') ? MOSTRA.soltando : 0;
+}
+
 export class FamiliaDeGente {
   private readonly repousos: Set<Clipe>;
   private readonly altas: Poses['guardaAlta'];
@@ -60,8 +76,8 @@ export class FamiliaDeGente {
     const espera = !posto && c.familia === 'pe' && c.nome.endsWith('.parado') ? MOSTRA.espera : 0;
     const saida = !posto && c.familia === 'pe' && !espera && c.peso0 < 1 && this.repousos.has(c.outro) ? MOSTRA.saindo : 0;
     // Bits 0–9 são ações e traje. Montarias e postos mantêm a escala original.
-    const corpo = !posto && c.familia === 'pe' ? 1024 | (anatomiaDe(c.acaso) << 11) : 0;
-    d[i + 16] = c.peso0; d[i + 17] = c.peso1; d[i + 18] = c.mostra | corpo | trajeDe(c.id) | espera | saida | movimento | (posto ? MOSTRA.posto : 0) | perfilDaInfantaria(c.jeito, c.familia === 'montado'); d[i + 19] = c.afundou;
+    const corpo = c.familia === 'montado' ? MOSTRA.naSela : !posto ? 1024 | (anatomiaDe(c.acaso) << 11) : 0;
+    d[i + 16] = c.peso0; d[i + 17] = c.peso1; d[i + 18] = c.mostra | corpo | trajeDe(c.id) | espera | saida | movimento | (posto ? MOSTRA.posto : guardaCurta(c) | vigiaNaSela(c) | soltandoAsRedeas(c, this.repousos.has(c.outro))) | perfilDaInfantaria(c.jeito, c.familia === 'montado'); d[i + 19] = c.afundou;
     d[i + 20] = c.r; d[i + 21] = c.g; d[i + 22] = c.b; d[i + 23] = c.clarao;
   }
   enviar(): void { this.lote.enviar(); }

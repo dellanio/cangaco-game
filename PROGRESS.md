@@ -4524,3 +4524,7 @@ Quatro armas remodeladas, vestimentas por função, contornos por classe e desta
 ### RV61 — Formação, tecido e névoa
 
 Abertura local das fileiras, barras alinhadas, dobras da pala em movimento e marca do destino acima do capim. Gradação junto à orla, luz e materiais de seca e chuva. Consulta ao posto de Itabaiana com régua e referência da tropa. [Vídeo, comparação com RV59 e RV60 e seis avaliações](docs/refinamento-visual/evidencias/RV61/estudo.md). Sexta rodada com 27/30 e 9,0 em arte. Restam armas sobrepostas, baixo contraste da régua e pouca separação de planos na vegetação.
+
+### RV62 — Armas, vegetação e orientação
+
+Em Campina Grande, o facão acompanha o punho e os arcos inclinam na vigília. Copas variam com a distância e o vento. Em Itabaiana, a régua iluminada chega ao selo do posto e desaparece no retorno. A rodada 25 recebeu 27/30 e 9,0 em arte. [Imagens, vídeo e avaliações](docs/refinamento-visual/evidencias/RV62/estudo.md). Verificação rápida com 442 testes, sem aceite humano.

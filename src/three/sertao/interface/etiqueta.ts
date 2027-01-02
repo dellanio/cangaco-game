@@ -68,7 +68,7 @@ export function montarPlacaDoLugar(vidro: HTMLElement): PlacaDoLugar {
   return {
     get nome() { return atual === null ? null : atual.l.nome; },
     apagar,
-    fincar(l, agoraMs, fixo) { atual = { l, ate: fixo ? Infinity : agoraMs + PLACA_DO_LUGAR_MS }; tabua.textContent = l.nome; caixa.hidden = false; },
+    fincar(l, agoraMs, fixo) { atual = { l, ate: fixo ? Infinity : agoraMs + PLACA_DO_LUGAR_MS }; tabua.textContent = l.nome; caixa.dataset.postoFixo = fixo ? 'sim' : 'nao'; caixa.hidden = false; },
     quadro(agoraMs, onde) {
       if (atual === null) return;
       if (agoraMs > atual.ate) { apagar(); return; }
