@@ -12454,3 +12454,7 @@ Separar a ponta das lanças e o fio das lâminas das abas dos chapéus em forma�
 ### RV39 · Quartel, vigilância e revisão do conjunto
 - Comparar as estruturas e os acabamentos do Quartel e da Torre de Vigilância com o ZIP. Conferir treino no pátio e vigia com ocupante, pausa, obra e visibilidade sem modificar a simulação.
 - Revisar os 30 edifícios em cena, registrar os quadros e verificar circulação, silhuetas e limites de geometria.
+
+### RV40 · Identificação à distância
+- Diferenciar as duas forjas, o Curral e a Escola nos três níveis de detalhe, com as cores e formas do ZIP e sem alterar a simulação ou os postos animados.
+- Comparar os quatro prédios na mesma câmera antes e depois, verificar a geometria exportada e registrar a evidência.
