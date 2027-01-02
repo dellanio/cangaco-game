@@ -421,11 +421,6 @@ varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4
       float excesso = max(0.0, pico - 0.78);
       if (excesso > 0.0) saida *= (0.78 + excesso / (1.0 + 2.4 * excesso)) / pico;
     }
-    // Perspectiva atmosférica nas construções e plantas distantes. O
-    // tecido da facção e os homens conservam o contraste original.
-    vec4 clipPeca = projectionMatrix * vec4(-vViewPosition, 1.0);
-    float poeiraDistante = smoothstep(-0.06, 1.0, clipPeca.y / clipPeca.w) * mix(0.72, 1.0, deLonge());
-    saida = mix(saida, vec3(0.40, 0.37, 0.32), 0.25 * poeiraDistante * (1.0 - clamp(vPano, 0.0, 1.0)));
     // Luz rebatida pelo terreiro. Recupera o veio das vigas sob o beiral
     // sem elevar os pretos no chão, nas janelas ou na madeira carbonizada.
     if (vPlanta < 0.0 && (cam == 9.0 || cam == 10.0) && vPano < 0.01) {

@@ -40,7 +40,7 @@ export const PASSO_DA_GENTE = 24;
 export function trechosDaGente(carga: boolean): Trechos {
   return {
     vertice: /* glsl */`
-attribute vec4 aTom; attribute vec4 aDados; attribute vec2 aMarca; ${carga ? 'uniform vec4 uPivoDaCarga; uniform float uOssoDaCarga;' : 'attribute vec3 aOssos;'}
+attribute vec4 aTom; attribute vec4 aDados; attribute vec2 aMarca; ${carga ? 'uniform vec4 uPivoDaCarga; uniform float uOssoDaCarga;' : 'attribute vec3 aOssos; attribute vec4 aPerfil; attribute vec4 aNormalPerfil;'}
 ${GLSL_LOTE_UNICO(PASSO_DA_GENTE)}
 vec4 iDe; vec4 iPara; vec4 iClipe; vec4 iMescla; vec4 iPeso; vec4 iTinta;
 uniform highp sampler2D uPoses; uniform float uFracao;
@@ -72,6 +72,15 @@ mat3x4 ossoAgora(int osso) {
   bool posto = (flags & ${MOSTRA.posto}) != 0;
   ${carga ? 'vec3 q = position * uPivoDaCarga.w + uPivoDaCarga.xyz; mat3x4 m = ossoAgora(int(uOssoDaCarga + 0.5));' : `
   vec3 q = position;
+  vec3 normalCorpo = normal;
+  int perfil = flags >> 11;
+  bool forte = perfil == 0 || perfil == 5;
+  vec2 delta = forte ? aPerfil.zw : aPerfil.xy;
+  if ((flags & 1024) != 0 && (forte || perfil == 1 || perfil == 4) && dot(delta, delta) > 0.0) {
+    q.xz += delta;
+    normalCorpo.xz = forte ? aNormalPerfil.zw : aNormalPerfil.xy;
+    normalCorpo.y = sign(normal.y) * sqrt(max(0.0, 1.0 - dot(normalCorpo.xz, normalCorpo.xz)));
+  }
   // Volume em repouso antes da pele. A faixa, o cabelo e a aba
   // acompanham o crânio. Punhos, ferramenta e sola ficam intactos.
   if ((flags & 1024) != 0 && aDados.y == 0.0) {
@@ -156,7 +165,7 @@ mat3x4 ossoAgora(int osso) {
   vec3 p = (vec4(q, 1.0) * m) * iPara.w;
   float realce = 1.0 + 0.20 * deLonge() * smoothstep(0.10, 0.34, p.y);
   p *= realce;
-  vec3 n = normalize(vec4(normal, 0.0) * m);
+  vec3 n = normalize(vec4(${carga ? 'normal' : 'normalCorpo'}, 0.0) * m);
   ${carga ? '' : `// Engrossar hastes e abas pela normal sem mexer no eixo do gesto.
   float arma = float(aDados.y == 1.0 && classe != 0);
   float aba = float(aOssos.x == 2.0 && aMarca.x == 0.0 && position.y > 0.80);
@@ -165,7 +174,7 @@ mat3x4 ossoAgora(int osso) {
   if (posto) espessura += aDados.y == 1.0 ? 0.012 : 0.018 * smoothstep(0.1, 0.38, p.y);
   p += n * espessura * smoothstep(0.05, 0.90, deLonge());`}
   // Mesma largura na roupa, arma e carga. A passada no eixo z continua ligada à distância.
-  float porte = (flags & 1024) != 0 ? mix(0.93, 1.07, fract(iDe.w * 31.7)) : mix(0.86, 1.17, fract(iDe.w * 31.7));
+  float porte = (flags & 1024) != 0 ? mix(0.82, 1.01, fract(iDe.w * 31.7)) : mix(0.86, 1.17, fract(iDe.w * 31.7));
   // Perfis de ombros retos ou afunilados. O mesmo corte vale na
   // camisa e no gibão, sem deslocar a boca da arma do atirador.
   float ombro = smoothstep(0.42, 0.65, p.y) * (1.0 - smoothstep(0.70, 0.84, p.y));

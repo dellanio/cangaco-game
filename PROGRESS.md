@@ -4492,3 +4492,7 @@ Mundo original com 3706 testes aprovados e 53 ignorados. Mundo transladado com 3
 
 - Seis combinações de proporções para personagens a pé fora dos postos, gesto de vigia, margem da névoa e composição das vilas sem deslocar lotes.
 - Build do Sertão, 454 testes rápidos, três missões em duas resoluções. [Comparação e três pareceres](docs/refinamento-visual/evidencias/RV53/estudo.md). Último parecer de 19/30 e arte 6,3/10. Sem aprovação visual. A névoa ainda forma uma faixa em 05 e o painel pode cobrir o destino da marcha ampliada.
+
+### RV54 — Estudo de atmosfera e leitura da tropa
+
+Nova composição por distância e máscara de exploração, variações de geometria da milícia, trilha e painel que se desloca para preservar o destino da marcha. [Capturas, limites e quatro avaliações](docs/refinamento-visual/evidencias/RV54/estudo.md). Última avaliação 17/30 e 7/10 em arte. Aceite visual pendente.

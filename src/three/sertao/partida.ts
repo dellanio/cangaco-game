@@ -1,3 +1,4 @@
+import { afastarMesa } from './visao/mesa';
 import { INCLINACAO, projetar } from './visao/camera';
 import { comporEntrada, aberturaDaMesa } from "./visao/abertura";
 // K-TELA-SERTAO-PAGINA — a composicao da partida na pagina nova: a mesma sessao, o mesmo laco, os mesmos comandos e a mesma
@@ -390,6 +391,30 @@ export function iniciarPartida(o: OpcoesDaPartida): void {
   // Só na entrada em combate numeroso. Respeita a reabertura manual, ordens e ferramentas.
   let emBatalha = false;
   let ultimaLeitura = -Infinity;
+  const mesaDaTropa = document.getElementById('corpo-aba');
+  let desvioMesa = 0, subirMesa = 0;
+  function liberarDestino(): void {
+    if (!mesaDaTropa) return;
+    const alvo = palco.mundo.sinais.luta.destinos[0];
+    let novo = 0, subir = 0;
+    if (alvo && document.body.dataset.corpo === 'grupo' && !document.body.hasAttribute('data-mesa-recolhida')) {
+      const r = mesaDaTropa.getBoundingClientRect();
+      const p = palco.telaDaCelula(alvo);
+      const centro = r.left + r.width / 2 - desvioMesa, topo = r.top + subirMesa;
+      if (p.y <= innerHeight) {
+        novo = afastarMesa(p, centro, r.width, topo, innerWidth);
+        // Se o vão lateral não comporta a mesa, liberar o alvo central por baixo.
+        if (!novo && p.y >= topo - 36 && Math.abs(p.x - centro) < r.width / 2 + 36) {
+          subir = Math.max(0, Math.min(topo - 100, Math.ceil(topo + r.height - p.y + 36)));
+        }
+      }
+    }
+    novo = Math.sign(novo) * Math.ceil(Math.abs(novo) - 0.001);
+    if (novo === desvioMesa && subir === subirMesa) return;
+    subirMesa = subir;
+    desvioMesa = novo;
+    mesaDaTropa.style.translate = novo || subir ? String(novo) + 'px ' + String(-subir) + 'px' : '';
+  }
   function liberarCampo(s: GameState, v: VistaEmTiles, agora: number): void {
     // Ao guardar a ferramenta, revelar a formação sob a mesa uma única vez.
     // A planta tem de existir no lado local. Nada muda ao continuar construindo.
@@ -559,6 +584,7 @@ export function iniciarPartida(o: OpcoesDaPartida): void {
     atualizarRumos(vistaAtual);
     som.quadro(agoraMs, sessao.estado, vistaAtual);
     liberarCampo(sessao.estado, vistaAtual, agoraMs);
+    liberarDestino();
     enquadrarAoConstruir(sessao.estado);
     player?.atualizar();
     avisoDoTempo.atualizar(laco.pausado, laco.velocidade);

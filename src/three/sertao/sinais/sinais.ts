@@ -136,6 +136,8 @@ export function criarSinais(cena: Scene, a: Ambiente, fracao: IUniform<number>, 
     // pela altura do pé, sem dobrar a barra nas encostas.
     const rad = vista.inclinacao * Math.PI / 180;
     const escala = pxPorCelula * Math.sin(rad);
+    // Na câmera baixa, a copa do chapéu sobe em relação ao plano da barra.
+    const folga = Math.max(0, 1.16 / Math.tan(rad) - 0.92);
     const fila: { c: Corpo; falta: number; nivel: number; b: Reserva }[] = [];
     const abas: (Reserva & { lado: number })[] = [], ocupadas: Reserva[] = [];
     const selecionados = new Set(mao.tropa);
@@ -147,7 +149,7 @@ export function criarSinais(cena: Scene, a: Ambiente, fracao: IUniform<number>, 
       const nivel = altura(x, z);
       const p = projetar(vista, x, nivel, z);
       const m = meiaDaVida(pxPorCelula, montado);
-      const b = { x: p.x, y: p.y - escala * acimaDoChapeu(montado), rx: m.x * pxPorCelula, ry: m.z * escala };
+      const b = { x: p.x, y: p.y - escala * (acimaDoChapeu(montado) + folga), rx: m.x * pxPorCelula, ry: m.z * escala };
       // Só os corpos visíveis participam. Fora do quadro, a marca
       // continua na sua âncora em vez de se prender à borda da tela.
       if (p.x + b.rx >= 0 && p.x - b.rx <= vista.largura && b.y >= -escala * 1.4 && b.y <= vista.altura) {
@@ -160,7 +162,7 @@ export function criarSinais(cena: Scene, a: Ambiente, fracao: IUniform<number>, 
       fila.push({ c, falta, nivel, b });
     }
     for (const { c, falta, nivel, b } of fila) {
-      const s = -acimaDoChapeu(c.familia === 'montado');
+      const s = -acimaDoChapeu(c.familia === 'montado') - folga;
       let desvio = 0;
       if (b.x + b.rx >= 0 && b.x - b.rx <= vista.largura && b.y >= s * escala && b.y <= vista.altura) {
         const y = separarBarra(b, ocupadas, abas, vista.altura);

@@ -1,3 +1,4 @@
+import { anexarPerfis } from './milicia';
 import { anatomiaDe } from './anatomia';
 // A gente toda num lote unico, e outro para o que ela leva nas costas: a mesma conta de osso, com a peca presa nele.
 import type { IUniform, MeshDepthMaterial, MeshStandardMaterial, Scene } from 'three';
@@ -33,7 +34,8 @@ export class FamiliaDeGente {
     const nome = presa === null ? 'gente' : 'carga';
     this.material = criarMaterial(nome, a, trechosDaGente(presa !== null), {}, extras);
     this.profundidade = criarSombra(nome, a, trechosDaGente(presa !== null), extras);
-    this.lote.entrar(cena, this.material, this.profundidade);
+    const malha = this.lote.entrar(cena, this.material, this.profundidade);
+    if (!presa) anexarPerfis(malha.geometry, modelos);
   }
   tem(nome: string): boolean { return this.indices.has(nome); }
   usar(nivel: number): void { for (let i = 0; i < this.indices.size; i += 1) this.lote.usar(i, nivel); }

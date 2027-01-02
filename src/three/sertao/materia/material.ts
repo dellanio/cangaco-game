@@ -74,6 +74,12 @@ export function criarMaterial(nome: string, a: Ambiente, t: Trechos, opcoes: Mes
         saida *= mix(vec3(1.0), vec3(0.90, 0.99, 1.16), sombraFria);
         // o AgX guarda o matiz do barro e da telha, mas lava: a cor e o contraste voltam antes dele
         saida = pow(max(vec3(0.0), mix(vec3(dot(saida, vec3(0.2126, 0.7152, 0.0722))), saida, 1.30)), vec3(1.16)) * 1.10;
+        // Extinção da luz pelo pó em espaço de câmera, antes da névoa
+        // de exploração. A câmera ortográfica mira o chão a 160 unidades.
+        float trajeto = max(0.0, vViewPosition.z - 158.0);
+        float ar = 1.0 - exp(-0.009 * trajeto);
+        vec3 horizonte = mix(vec3(0.45, 0.325, 0.21), vec3(0.33, 0.37, 0.39), uMolhado);
+        saida = mix(saida, horizonte, min(0.25, ar) * ${nome === 'gente' || nome === 'carga' ? '0.28' : '1.0'});
         outgoingLight = ${t.clara === undefined ? 'comNevoa(saida)' : `${t.clara} ? saida : comNevoa(saida)`}; diffuseColor.a = opaco;${t.naBeira === true ? ' outgoingLight = naBeira(outgoingLight);' : ''}
         #include <opaque_fragment>`);
   };

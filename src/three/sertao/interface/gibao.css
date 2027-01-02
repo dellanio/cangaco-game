@@ -739,6 +739,13 @@
 #gibao #rumos-da-campanha [data-lado="oeste"] { justify-self: start; }
 #gibao #rumos-da-campanha [data-lado="leste"]::after { content: "  " attr(data-rumo); }
 #gibao #rumos-da-campanha [data-lado="oeste"]::before { content: attr(data-rumo) "  "; }
+#gibao #rumos-da-campanha [data-lado="leste"]::after,
+#gibao #rumos-da-campanha [data-lado="oeste"]::before {
+  color: #ffcf73;
+  font: bold 19px/0.8 system-ui, sans-serif;
+  vertical-align: middle;
+  padding-inline: 3px;
+}
 #gibao #rumos-da-campanha button:hover { background: #78471e; }
 #gibao:has(#objetivos-da-fase[hidden], #falas:not([hidden])) #rumos-da-campanha,
 #gibao #rumos-da-campanha button[hidden] { display: none; }

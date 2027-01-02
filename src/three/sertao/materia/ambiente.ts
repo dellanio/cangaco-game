@@ -67,11 +67,11 @@ vec3 papelDaCampanha(float grao) {
   float veio = abs(fract(banho * 9.0 + grao * 0.12) - 0.5);
   float linha = 1.0 - smoothstep(0.018, 0.068, veio);
   float trama = sin((vMundo.x + vMundo.z) * 19.0 + 6.0 * fibra.b);
-  vec3 couro = mix(vec3(0.113, 0.085, 0.067), vec3(0.209, 0.166, 0.113), banho);
+  vec3 couro = mix(vec3(0.061, 0.034, 0.017), vec3(0.265, 0.159, 0.074), banho);
   // Véus de poeira em escalas diferentes quebram a faixa de cor
   // contínua sem aproveitar nenhuma forma do terreno encoberto.
   float poeira = smoothstep(0.28, 0.74, fibra.r * 0.62 + fibra.b * 0.38 + 0.12 * grao);
-  couro = mix(couro * vec3(0.74, 0.83, 0.96), vec3(0.33, 0.242, 0.159), poeira * 0.23);
+  couro = mix(couro * vec3(0.74, 0.83, 0.96), vec3(0.33, 0.242, 0.159), poeira * 0.46);
   // Gravura do papel. Hachuras de duas espessuras no veio do couro,
   // calculadas sem consultar alturas, recursos ou coordenadas de postos.
   vec2 h = vMundo.xz;
@@ -81,11 +81,11 @@ vec3 papelDaCampanha(float grao) {
   float curva = 1.0 - smoothstep(0.006, 0.035, pincel);
   float entalhe = smoothstep(0.42, 0.80, fibra.g) * smoothstep(0.13, 0.49, pincel);
   float riscos = smoothstep(0.22, 0.90, sin(h.x * 12.0 + h.y * 7.0 + onda));
-  return couro * (0.89 + 0.19 * grao - 0.10 * linha + 0.032 * trama
+  return couro * (0.89 + 0.19 * grao - 0.23 * linha + 0.032 * trama
     - 0.08 * curva - 0.11 * entalhe * riscos);
 }
 vec3 comNevoa(vec3 cor) {
-  vec2 n = texture2D(uNevoa, vMundo.xz / uMapa).rg;
+  vec4 n = texture2D(uNevoa, vMundo.xz / uMapa);
   float grao = texture2D(uRuido, vMundo.xz * 0.11).g - 0.5;
   float visto = smoothstep(0.18, 0.82, n.r + grao * 0.35);
   // a borda fica do lado de dentro do que se conhece: a celula de fora nao entrega costa nem serra
@@ -96,26 +96,18 @@ vec3 comNevoa(vec3 cor) {
   vec3 margem = vec3(0.29, 0.209, 0.117) * (0.84 + grao * 0.38);
   vec3 mapa = mix(lembranca, cor, visto);
   mapa = mix(margem, mapa, smoothstep(0.34, 0.96, n.g + grao * 0.12));
-  if (sabido >= 1.0) return mapa;
+  if (sabido >= 1.0 && n.a >= 0.999) return mapa;
   vec3 papel = papelDaCampanha(grao);
-  // Lavagem de aquarela além da margem. Só a máscara local contribui
-  // para a cor do papel. Nenhuma amostra vem do mapa não explorado.
-  // Duas coroas em direções alternadas. Cada amostra lê apenas o
-  // canal de descoberta, inclusive entre dois núcleos conhecidos.
-  vec2 raio = vec2(1.5 + grao * 0.42, 0.0);
-  vec2 diag = vec2(2.9 + grao * 0.7);
-  float perto = 0.0;
-  float longe = 0.0;
-  for (int i = 0; i < 4; i++) {
-    perto += texture2D(uNevoa, (vMundo.xz + raio) / uMapa).g;
-    longe += texture2D(uNevoa, (vMundo.xz + diag) / uMapa).g;
-    raio = vec2(-raio.y, raio.x);
-    diag = vec2(-diag.y, diag.x);
-  }
-  float lavagem = smoothstep(0.0, 1.0, 0.52 * n.g + 0.29 * perto + 0.16 * longe);
-  papel = mix(papel, margem, lavagem);
-  float borda = smoothstep(0.03, 0.42, n.g) * (1.0 - smoothstep(0.42, 0.75, n.g));
-  papel *= 1.0 - 0.09 * borda;
+  // B mede a distância ao contorno. A máscara exata no centro da
+  // célula mantém a terra desconhecida opaca mesmo numa reentrância.
+  float distancia = clamp(n.b + 0.11 * grao, 0.0, 1.0);
+  float lavagem = 1.0 - smoothstep(0.0, 0.92, distancia);
+  vec3 areia = mix(vec3(0.225, 0.155, 0.091), margem, 1.0 - smoothstep(0.0, 0.37, distancia));
+  // Curvas de tinta sobre a distância à fronteira explorada.
+  float faixa = abs(fract(4.0 * distancia + 0.12 * grao) - 0.5);
+  float tinta = (1.0 - smoothstep(0.02, 0.10, faixa)) * lavagem;
+  papel = mix(papel, areia, lavagem * 0.82) * (1.0 - 0.18 * tinta);
+  sabido *= texture2D(uNevoa, (floor(vMundo.xz) + 0.5) / uMapa).a;
   return mix(papel, mapa, sabido);
 }
 /** O mapa acaba no mesmo papel escuro, e nao num corte reto. So o chao e a agua desbotam: gente, casa e marca na ultima celula ficam inteiras. */
