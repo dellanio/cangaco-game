@@ -12458,3 +12458,7 @@ Separar a ponta das lanças e o fio das lâminas das abas dos chapéus em forma�
 ### RV40 · Identificação à distância
 - Diferenciar as duas forjas, o Curral e a Escola nos três níveis de detalhe, com as cores e formas do ZIP e sem alterar a simulação ou os postos animados.
 - Comparar os quatro prédios na mesma câmera antes e depois, verificar a geometria exportada e registrar a evidência.
+
+### RV41 · Vila completa
+- Comparar 30 tipos de prédio simultâneos numa cena reproduzível, em vista geral e aproximada. Revisar proporções, unidade dos materiais, sombras, vegetação e leitura dos trabalhadores.
+- Preservar lotes, acessos, simulação, visibilidade e postos de trabalho. Testar e documentar as mudanças na câmera do cliente.
