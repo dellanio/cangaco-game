@@ -12466,3 +12466,7 @@ Separar a ponta das lanças e o fio das lâminas das abas dos chapéus em forma�
 ### RV42 · Vila em campanha
 - Comparar a mesma partida de campanha com a RV41 e revisar vegetação, chão das ruas, fumaça e movimento dos moradores com a simulação rodando.
 - Conservar rotas, ocupação, sigilo e orçamento de desenho. Registrar a fase, o intervalo de observação, as capturas e os testes.
+
+### RV43 · Acabamento artístico em três fases
+- Trabalhar objetos de uso cotidiano, transição do terreno para a vegetação, fachadas, luz e sombras, respeitando portas, circulação, simulação e sigilo.
+- Comparar as mesmas cenas em Boqueirão, Campina Grande e Itabaiana, registrar os limites e conferir a compilação, os testes e o custo de desenho.
