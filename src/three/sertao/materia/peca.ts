@@ -370,7 +370,7 @@ varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4
     if (cam == 6.0 || cam == 7.0) {
       float reboco = vMundo.y - vTinta.a + (grao.g - 0.5) * 0.46 + (grao.b - 0.5) * 0.23;
       float respingo = (1.0 - smoothstep(0.13, 0.45, reboco)) * (1.0 - queima);
-      cor *= mix(vec3(1.46, 1.44, 1.32), vec3(0.84, 0.57, 0.37), respingo);
+      cor *= mix(vec3(1.65, 1.57, 1.39), vec3(0.84, 0.57, 0.37), respingo);
     }
     // Relevo de fachada: quinas expostas recebem luz de céu e os
     // encaixes conservam o tom frio da oclusão gravada na malha.
@@ -388,7 +388,7 @@ varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4
     float sobBeiral = smoothstep(0.64, 1.23, vMundo.y - vTinta.a)
       * (1.0 - smoothstep(0.28, 0.84, abs((vec4(normal, 0.0) * viewMatrix).y)));
     // A luz quente alcança os montantes antes do fundo das portas.
-    cor *= mix(vec3(1.15, 1.10, 1.035), vec3(0.71, 0.76, 0.84), rebaixo * parede) * (1.0 - sobBeiral * (0.34 + 0.32 * rebaixo));
+    cor *= mix(vec3(1.15, 1.10, 1.035), vec3(0.71, 0.76, 0.84), rebaixo * parede) * (1.0 - sobBeiral * (0.24 + 0.35 * rebaixo));
   }
   // A luz do céu alcança a copa e a cumeeira antes do pé da parede.
   if (vPlanta <= 2.5) {
@@ -425,7 +425,7 @@ varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4
     // tecido da facção e os homens conservam o contraste original.
     vec4 clipPeca = projectionMatrix * vec4(-vViewPosition, 1.0);
     float poeiraDistante = smoothstep(-0.06, 1.0, clipPeca.y / clipPeca.w) * mix(0.72, 1.0, deLonge());
-    saida = mix(saida, vec3(0.40, 0.37, 0.32), 0.16 * poeiraDistante * (1.0 - clamp(vPano, 0.0, 1.0)));
+    saida = mix(saida, vec3(0.40, 0.37, 0.32), 0.25 * poeiraDistante * (1.0 - clamp(vPano, 0.0, 1.0)));
     // Luz rebatida pelo terreiro. Recupera o veio das vigas sob o beiral
     // sem elevar os pretos no chão, nas janelas ou na madeira carbonizada.
     if (vPlanta < 0.0 && (cam == 9.0 || cam == 10.0) && vPano < 0.01) {

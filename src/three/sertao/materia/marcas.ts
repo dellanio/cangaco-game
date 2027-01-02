@@ -32,12 +32,16 @@ void main() {
   vec2 p = centro + vec2(c * q.x + s * q.y, -s * q.x + c * q.y);
   vMundo = vec3(p.x, alturaDoChao(p) + 0.022 + iForma.w * 0.002, p.y);
   vLigacao = vec2(0.0);
+  // Base horizontal da câmera. Barras e discos ficam paralelos à tela,
+  // sem girar a sombra de contato ou as marcas fixadas no chão.
+  vec2 direita = vec2(viewMatrix[0][0], viewMatrix[2][0]);
+  mat2 quadro = mat2(direita, vec2(-direita.y, direita.x));
   if (iForma.w == 17.0) {
     // A âncora permanece no centro. Disco e linha usam o mesmo quadro
     // horizontal à altura da âncora para a ladeira não deformar a arma.
     vec2 delta = vec2(iMais.y, iForma.z);
     q += 0.5 * (position.xz * abs(delta) - delta);
-    vec2 ponta = centro + delta + q;
+    vec2 ponta = centro + quadro * (delta + q);
     vMundo = vec3(ponta.x, alturaDoChao(centro), ponta.y);
     vLigacao = -delta / iForma.xy;
   }
@@ -46,7 +50,8 @@ void main() {
     // cobre a ligação até a âncora original, sem chamada extra.
     float deslocamento = iMais.y;
     q.y += 0.5 * (position.z * abs(deslocamento) - deslocamento);
-    vMundo = vec3(centro.x + q.x, iForma.z, centro.y + deslocamento + q.y);
+    vec2 barra = centro + quadro * (q + vec2(0.0, deslocamento));
+    vMundo = vec3(barra.x, iForma.z, barra.y);
   }
   vLocal = q; vMeia = iForma.xy; vTinta = iCor; vTipo = iForma.w; vMais = iMais;
   gl_Position = projectionMatrix * viewMatrix * vec4(vMundo, 1.0);

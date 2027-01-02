@@ -4477,3 +4477,8 @@ Mundo original com 3706 testes aprovados e 53 ignorados. Mundo transladado com 3
 - Comparei duas implantações de Campina Grande em grade livre. Mantive os lotes e os trajetos. Ajustei câmera panorâmica, chão batido, vegetação, contato, papel, luz e materiais dos prédios.
 - Verificação rápida com 415 testes em 60 arquivos. Os hashes iniciais de 04, 05 e 07 coincidem com a RV45 nas duas resoluções. Não houve teste completo da campanha.
 - [Capturas, medições e três pareceres](docs/refinamento-visual/evidencias/RV50/estudo.md). Terceiro parecer de 15/30 e arte 6,5/10. Sem aprovação visual. Faltam profundidade das fachadas, variedade das tropas e leitura dos destinos no terreno.
+
+## RV51 · Gesto e volume
+
+- Câmera de vila a 35° com giro de 20° quando há espaço. Ajustes de mira, zoom, minimapa, sombras nas fachadas, postura e anéis de marcha. Sem alteração de regras ou lotes.
+- Build do Sertão e verificação rápida com 484 testes. [Capturas e quatro pareceres](docs/refinamento-visual/evidencias/RV51/estudo.md). A última versão recebeu 18/30 e arte 7/10. Aprovação pendente. Priorizar silhuetas dos soldados e profundidade na borda do terreno conhecido.

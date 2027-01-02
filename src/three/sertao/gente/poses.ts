@@ -46,10 +46,10 @@ function ajustarGuarda(dados: Uint16Array, largura: number, inicio: number, pose
   const ler = (i: number) => DataUtils.fromHalfFloat(dados[i]!);
   const centro = (i: number, p: readonly [number, number, number]) =>
     ler(i) * p[0] + ler(i + 1) * p[1] + ler(i + 2) * p[2] + ler(i + 3);
-  function girar(raiz: number, fim: number, quadro: number, eixo: 0 | 1, segundo: 1 | 2, angulo: number) {
-    const p = poses.pivos[raiz]!;
-    const ci = quadro + raiz * 12 + eixo * 4;
-    const x = centro(ci, p), z = centro(quadro + raiz * 12 + segundo * 4, p);
+  function girar(raiz: number, fim: number, quadro: number, eixo: 0 | 1, segundo: 1 | 2, angulo: number, apoio = raiz) {
+    const p = poses.pivos[apoio]!;
+    const ci = quadro + apoio * 12 + eixo * 4;
+    const x = centro(ci, p), z = centro(quadro + apoio * 12 + segundo * 4, p);
     const c = Math.cos(angulo), s = Math.sin(angulo);
     for (let osso = raiz; osso <= fim; osso++) {
       for (let j = 0; j < 4; j++) {
@@ -61,6 +61,20 @@ function ajustarGuarda(dados: Uint16Array, largura: number, inicio: number, pose
         dados[b] = DataUtils.toHalfFloat(dz + u * s + v * c);
       }
     }
+  }
+  // Vigia e descanso. A cabeça gira no pescoço e a mão direita e a
+  // arma giram juntas em torno do ombro (ossos de poses.py).
+  function vigiar(quadro: number, fase: number, alta: boolean) {
+    const olhar = Math.sin(fase) * (0.5 + 0.5 * Math.cos(fase));
+    girar(2, 2, quadro, 0, 2, alta ? 0.39 - 0.91 * olhar : -0.16 + 0.65 * olhar);
+    // A segunda guarda já é cópia da primeira. Não aplicar duas
+    // vezes o gesto ao braço da arma nem alterar a empunhadura.
+    if (alta) return;
+    const elevar = -0.12 + 0.16 * Math.sin(fase + 0.4);
+    girar(3, 5, quadro, 1, 2, elevar);
+    girar(15, 15, quadro, 1, 2, elevar, 3);
+    girar(6, 8, quadro, 0, 1, -0.10 + 0.12 * Math.cos(fase));
+    girar(16, 16, quadro, 0, 1, -0.10 + 0.12 * Math.cos(fase), 6);
   }
   if (altas) {
     for (const [clipe, de] of altas) {
@@ -76,6 +90,7 @@ function ajustarGuarda(dados: Uint16Array, largura: number, inicio: number, pose
           peso = Math.sin(Math.PI * ciclo) ** 2;
         }
         const quadro = (de + i) * largura * 4;
+        if (clipe.golpe === undefined) vigiar(quadro, fase * 2 * Math.PI, true);
         girar(15, 15, quadro, 1, 2, (haste ? -0.35 : -0.49) * peso);
         girar(15, 15, quadro, 0, 1, (haste ? -0.38 : -0.64) * peso);
       }
@@ -85,12 +100,18 @@ function ajustarGuarda(dados: Uint16Array, largura: number, inicio: number, pose
   // No repouso, a ponta do facão desce ao lado do quadril enquanto
   // o lanceiro leva a haste ao lado de fora do ombro. A guarda se
   // desfaz pela própria mescla com a corrida e o início do ataque.
-  for (const nome of ['haste.parado', 'lamina.parado']) {
+  for (const nome of ['haste.parado', 'lamina.parado', 'bodoque.parado', 'cano.parado']) {
     const clipe = poses.clipes[nome];
     if (!clipe) continue;
     for (let i = 0; i <= clipe.quadros; i++) {
       const fase = 2 * Math.PI * (i % clipe.quadros) / clipe.quadros;
       const quadro = (inicio + clipe.de + i) * largura * 4;
+      if (nome === 'bodoque.parado' || nome === 'cano.parado') {
+        // Sem mover as duas mãos que sustentam a arma de tiro.
+        girar(2, 2, quadro, 0, 2, 0.48 * Math.sin(fase) + 0.11 * Math.sin(2 * fase));
+        continue;
+      }
+      vigiar(quadro, fase, false);
       if (nome === 'haste.parado') {
         girar(15, 15, quadro, 0, 1, 0.24 + 0.09 * Math.cos(fase));
       } else {

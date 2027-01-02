@@ -1,9 +1,8 @@
-// A camera do sertao: ortografica, norte para cima, sem giro. So conta — nada de Three aqui, para o teste rodar em Node.
+// A camera do sertao: ortografica, com azimute opcional. So conta — nada de Three aqui, para o teste rodar em Node.
 //
-// Mundo: x = coluna do mapa (leste), z = linha (sul), y = altura; uma celula mede 1. Como a camera nao gira, o x de um
-// ponto da tela NAO depende da altura, e achar o chao sob o cursor vira uma busca de uma variavel so (a altura).
+// Mundo: x = coluna do mapa (leste), z = linha (sul), y = altura; uma celula mede 1. O azimute gira os dois eixos horizontais antes da inclinação.
 export const INCLINACAO_INICIAL = 52;
-export const INCLINACAO = { min: 42, max: 60 } as const;
+export const INCLINACAO = { min: 35, max: 60 } as const;
 /** Pixels de tela por celula, na horizontal: afastamento maximo, abertura e aproximacao maxima. */
 export const PX_POR_CELULA = { min: 22, inicial: 44, max: 80 } as const;
 /** Quanto a vista pode passar da borda do mapa, em celulas. */
@@ -15,6 +14,8 @@ export interface Vista {
   readonly z: number;
   readonly pxPorCelula: number;
   readonly inclinacao: number;
+  /** Ângulo em radianos medido a partir do sul. */
+  readonly azimute?: number;
   readonly largura: number;
   readonly altura: number;
 }
@@ -26,18 +27,28 @@ export const CHAO_PLANO: AlturaDoChao = () => 0;
 const seno = (v: Vista): number => Math.sin((v.inclinacao * Math.PI) / 180);
 const cosseno = (v: Vista): number => Math.cos((v.inclinacao * Math.PI) / 180);
 
+/** Inversa da base ortogonal da câmera para deslocamentos no chão. */
+export function noEixoDaVista(v: Vista, lateral: number, fundo: number) {
+  const a = v.azimute ?? 0;
+  const c = Math.cos(a), s = Math.sin(a);
+  return { x: c * lateral + s * fundo, z: c * fundo - s * lateral };
+}
+
 /** Ponto do mundo -> pixel CSS dentro do canvas. */
 export function projetar(v: Vista, x: number, y: number, z: number): PontoDaTela {
+  const c = Math.cos(v.azimute ?? 0), s = Math.sin(v.azimute ?? 0);
+  const dx = x - v.x, dz = z - v.z;
   return {
-    x: v.largura / 2 + (x - v.x) * v.pxPorCelula,
-    y: v.altura / 2 + ((z - v.z) * seno(v) - y * cosseno(v)) * v.pxPorCelula,
+    x: v.largura / 2 + (c * dx - s * dz) * v.pxPorCelula,
+    y: v.altura / 2 + ((s * dx + c * dz) * seno(v) - y * cosseno(v)) * v.pxPorCelula,
   };
 }
 
 /** O ponto da tela sobre o plano de altura `y`. */
 export function noPlano(v: Vista, tela: PontoDaTela, y: number): PontoDoMundo {
-  const x = v.x + (tela.x - v.largura / 2) / v.pxPorCelula;
-  return { x, y, z: v.z + ((tela.y - v.altura / 2) / v.pxPorCelula + y * cosseno(v)) / seno(v) };
+  const d = noEixoDaVista(v, (tela.x - v.largura / 2) / v.pxPorCelula,
+    ((tela.y - v.altura / 2) / v.pxPorCelula + y * cosseno(v)) / seno(v));
+  return { x: v.x + d.x, y, z: v.z + d.z };
 }
 
 const PASSOS_DA_BUSCA = 24;
@@ -90,12 +101,14 @@ export function aproximar(v: Vista, tela: PontoDaTela, pxPorCelula: number, altu
   const px = Math.min(PX_POR_CELULA.max, Math.max(PX_POR_CELULA.min, pxPorCelula));
   const nova = { ...v, pxPorCelula: px };
   const onde = projetar(nova, alvo.x, alvo.y, alvo.z);
-  return { ...nova, x: nova.x + (onde.x - tela.x) / px, z: nova.z + (onde.y - tela.y) / px / seno(nova) };
+  const d = noEixoDaVista(nova, (onde.x - tela.x) / px, (onde.y - tela.y) / px / seno(nova));
+  return { ...nova, x: nova.x + d.x, z: nova.z + d.z };
 }
 
 /** O retangulo do chao plano que a tela cobre, em celulas. */
 export function retanguloVisto(v: Vista): { readonly x0: number; readonly z0: number; readonly x1: number; readonly z1: number } {
-  const meioX = v.largura / 2 / v.pxPorCelula;
-  const meioZ = v.altura / 2 / v.pxPorCelula / seno(v);
+  const c = Math.abs(Math.cos(v.azimute ?? 0)), s = Math.abs(Math.sin(v.azimute ?? 0));
+  const l = v.largura / 2 / v.pxPorCelula, h = v.altura / 2 / v.pxPorCelula / seno(v);
+  const meioX = l * c + h * s, meioZ = l * s + h * c;
   return { x0: v.x - meioX, z0: v.z - meioZ, x1: v.x + meioX, z1: v.z + meioZ };
 }

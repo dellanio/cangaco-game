@@ -26,7 +26,7 @@ import type { LugarNoMapa } from './interface/etiqueta';
 import type { DesviosDaMarcha } from './sinais/luta';
 import type { RecusaNoChao } from './sinais/previa';
 import { criarProvisorio } from './provisorio';
-import { aproximar, chaoSob, dentroDoMapa, INCLINACAO, INCLINACAO_INICIAL, NADA_COBERTO, noPlano, projetar, PX_POR_CELULA, retanguloVisto } from './visao/camera';
+import { aproximar, chaoSob, dentroDoMapa, INCLINACAO, INCLINACAO_INICIAL, NADA_COBERTO, noEixoDaVista, noPlano, projetar, PX_POR_CELULA, retanguloVisto } from './visao/camera';
 import type { Coberto, PontoDaTela, Vista } from './visao/camera';
 
 /** O mapa em pixels da entrada (`src/input/`), que conta em `tile_px` por celula. */
@@ -62,13 +62,13 @@ export interface Palco {
   registrar(camada: Camada): () => void;
   unidadesNoPonto(p: PontoNoMundo): string[];
   unidadesNaCaixa(a: PontoNoMundo, b: PontoNoMundo): string[];
-  vistaDaCamera(): { readonly x: number; readonly y: number; readonly width: number; readonly height: number };
+  vistaDaCamera(): { readonly x: number; readonly y: number; readonly width: number; readonly height: number; readonly cantos?: readonly { x: number; z: number }[] };
   centrarEm(tile: { readonly gx: number; readonly gy: number }): void;
   /** Quanto da janela a interface cobre em cada beira: a camera ganha essa folga alem da borda do mapa. */
   cobrir(beiras: Coberto): void;
   /** Leva a camera ao lugar e finca nele a placa com o nome, por uns segundos. */
   mostrarLugar(lugar: LugarNoMapa): void;
-  definirZoom(pxPorCelula: number, inclinacao?: number): void;
+  definirZoom(pxPorCelula: number, inclinacao?: number, azimute?: number): void;
   /** Soma tempo de jogo ao proximo quadro com o laco parado: a foto sai com a fumaca no ar e se repete igual. So para captura. */
   tempoDeFoto(ms: number): void;
   marcarDestino(tile: { readonly gx: number; readonly gy: number }): void;
@@ -166,7 +166,8 @@ export function montarPalco(o: OpcoesDoPalco): Palco {
     const a = (inclinacao * Math.PI) / 180;
     const longe = 160;
     camera.near = 1; camera.far = longe * 2;
-    camera.position.set(x, Math.sin(a) * longe, z + Math.cos(a) * longe);
+    const eixo = noEixoDaVista(vista, 0, Math.cos(a) * longe);
+    camera.position.set(x + eixo.x, Math.sin(a) * longe, z + eixo.z);
     camera.lookAt(x, 0, z);
     camera.updateProjectionMatrix();
     camera.updateMatrixWorld();
@@ -313,7 +314,8 @@ export function montarPalco(o: OpcoesDoPalco): Palco {
     if (andar.dx !== 0 || andar.dy !== 0) {
       // a tecla anda em celulas por segundo na abertura; perto anda menos chao, longe anda mais
       const fator = PX_POR_CELULA.inicial / vista.pxPorCelula / PX;
-      posicionarCamera({ ...vista, x: vista.x + andar.dx * fator, z: vista.z + andar.dy * fator });
+      const d = noEixoDaVista(vista, andar.dx * fator, andar.dy * fator);
+      posicionarCamera({ ...vista, x: vista.x + d.x, z: vista.z + d.z });
       reverPonteiro();
     }
     const tropa = o.visao.filtrarUnidades(o.tropa());
@@ -361,7 +363,7 @@ export function montarPalco(o: OpcoesDoPalco): Palco {
       for (const camada of camadas) camada.sincronizar(antes, novo, o.visao);
     },
     reiniciar() {
-      if (vista.inclinacao !== INCLINACAO_INICIAL) posicionarCamera({ ...vista, inclinacao: INCLINACAO_INICIAL });
+      if (vista.azimute || vista.inclinacao !== INCLINACAO_INICIAL) posicionarCamera({ ...vista, azimute: 0, inclinacao: INCLINACAO_INICIAL });
       estado = null;
       destino = null;
       desvios = SEM_DESVIO;
@@ -401,7 +403,11 @@ export function montarPalco(o: OpcoesDoPalco): Palco {
     },
     vistaDaCamera() {
       const r = retanguloVisto(vista);
-      return { x: r.x0 * PX, y: r.z0 * PX, width: (r.x1 - r.x0) * PX, height: (r.z1 - r.z0) * PX };
+      const cantos = vista.azimute ? [
+        noPlano(vista, { x: 0, y: 0 }, 0), noPlano(vista, { x: vista.largura, y: 0 }, 0),
+        noPlano(vista, { x: vista.largura, y: vista.altura }, 0), noPlano(vista, { x: 0, y: vista.altura }, 0),
+      ] : [];
+      return { cantos, x: r.x0 * PX, y: r.z0 * PX, width: (r.x1 - r.x0) * PX, height: (r.z1 - r.z0) * PX };
     },
     cobrir(beiras) { coberto = beiras; posicionarCamera(vista); },
     centrarEm(tile) {
@@ -413,8 +419,8 @@ export function montarPalco(o: OpcoesDoPalco): Palco {
       reverPonteiro();
     },
     mostrarLugar(lugar) { palco.centrarEm(lugar); placaDoLugar.fincar(lugar, performance.now()); },
-    definirZoom(px, inclinacao = vista.inclinacao) {
-      posicionarCamera({ ...vista, inclinacao: Math.min(INCLINACAO.max, Math.max(INCLINACAO.min, inclinacao)),
+    definirZoom(px, inclinacao = vista.inclinacao, azimute = vista.azimute ?? 0) {
+      posicionarCamera({ ...vista, azimute, inclinacao: Math.min(INCLINACAO.max, Math.max(INCLINACAO.min, inclinacao)),
         pxPorCelula: Math.min(PX_POR_CELULA.max, Math.max(PX_POR_CELULA.min, px)) }); },
     tempoDeFoto(ms) { deFoto += ms; },
     marcarDestino(tile) { destino = { gx: tile.gx, gy: tile.gy, desdeMs: performance.now() }; },

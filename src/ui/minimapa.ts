@@ -37,7 +37,7 @@ export interface FonteDoMinimapa {
   /** O footprint do predio em tiles, ou `null` para tipo sem tamanho. */
   caixaDoPredio(tipo: string, gx: number, gy: number): RetanguloEmTiles | null;
   /** O `worldView` da camera, ou `null` antes de a cena existir. */
-  vista(): { readonly x: number; readonly y: number; readonly width: number; readonly height: number } | null;
+  vista(): { readonly x: number; readonly y: number; readonly width: number; readonly height: number; readonly cantos?: readonly { x: number; z: number }[] } | null;
   centrarEm(tile: { readonly gx: number; readonly gy: number }): void;
   /** F-TELA-NEVOA — a cor e os alfas da nevoa (`configDoMapa.nevoa`). */
   readonly nevoa: CoresDaNevoa;
@@ -170,15 +170,26 @@ export function montarMinimapa(fonte: FonteDoMinimapa): Minimapa {
     const worldView = fonte.vista();
     if (worldView !== null) {
       const v = retanguloNoMinimapa(vistaEmTiles(worldView, fonte.tilePx), e);
+      const cantos = worldView.cantos;
+      const contorno = () => {
+        if (!cantos?.length) {
+          pincel.strokeRect(Math.round(v.x) + 0.5, Math.round(v.y) + 0.5, Math.round(v.largura), Math.round(v.altura));
+          return;
+        }
+        pincel.beginPath();
+        for (const canto of cantos) pincel.lineTo(e.x0 + canto.x * e.pxPorTile, e.y0 + canto.z * e.pxPorTile);
+        pincel.closePath();
+        pincel.stroke();
+      };
       if (fonte.arte) {
         // Contorno sob o traço marfim, sem deslocar o retângulo da câmera.
         pincel.strokeStyle = '#2c190baa';
         pincel.lineWidth = fonte.arte.tracoDaVista + 2;
-        pincel.strokeRect(Math.round(v.x) + 0.5, Math.round(v.y) + 0.5, Math.round(v.largura), Math.round(v.altura));
+        contorno();
       }
       pincel.strokeStyle = COR_DA_VISTA;
       pincel.lineWidth = fonte.arte?.tracoDaVista ?? 1;
-      pincel.strokeRect(Math.round(v.x) + 0.5, Math.round(v.y) + 0.5, Math.round(v.largura), Math.round(v.altura));
+      contorno();
       canvas.dataset.vista = [v.x, v.y, v.largura, v.altura].map((n) => n.toFixed(1)).join(',');
     }
     // para o roteiro afirmar numero, e nao pixel da captura

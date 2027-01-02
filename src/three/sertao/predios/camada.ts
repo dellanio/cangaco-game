@@ -19,6 +19,7 @@ import type { EstadoNaTela } from './estado';
 /** Voltas da roda por segundo de jogo com o ciclo andando. */
 const VOLTAS = 0.22;
 export const ALTO_TIPICO = 2.6;
+const DETALHE_OBLIQUO = { ...DEGRAUS.predio, longe: 50 };
 /** Passos em que o entulho fica no lugar; nos ultimos, ele afunda no chao. */
 export const RUINA = { passos: 900, some: 60, fundo: 0.45 } as const;
 
@@ -127,7 +128,10 @@ export function criarCamadaDePredios(familia: FamiliaDePecas, acervo: Acervo, al
       for (const r of ruinas) prontos.push(r.lote);
     },
     desenhar(q) {
-      nivel = nivelDeDetalhe(ALTO_TIPICO * q.vista.pxPorCelula, nivel, DEGRAUS.predio);
+      // Com a face lateral visível, o LOD distante fecha o arco e a
+      // armação do Armazém. Preservar a malha média nas vilas pequenas.
+      const obliqua = q.vista.azimute && naTela.size <= 12;
+      nivel = nivelDeDetalhe(ALTO_TIPICO * q.vista.pxPorCelula, nivel, obliqua ? DETALHE_OBLIQUO : DEGRAUS.predio);
       for (const i of pecas.values()) { familia.usar(i, nivel); familia.limpar(i); }
       const r = retanguloVisto(q.vista);
       // a casa ao sul da tela ainda aparece pelo telhado, e a sombra da que esta fora entra nela

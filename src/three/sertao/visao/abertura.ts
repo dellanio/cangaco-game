@@ -1,4 +1,4 @@
-import { PX_POR_CELULA } from './camera';
+import { noEixoDaVista, PX_POR_CELULA } from './camera';
 import type { Vista } from './camera';
 
 interface Ponto { readonly gx: number; readonly gy: number }
@@ -74,7 +74,7 @@ export function aberturaDaMesa(v: Vista, cantos: readonly Ponto[], topoDaMesa: n
 /** A entrada prioriza o núcleo conectado do jogador. Um posto remoto não
  * deve reduzir o casario inteiro a miniaturas. Nunca consulta o adversário. */
 export function comporEntrada(v: Vista, pontos: readonly Ponto[], vila: boolean) {
-  const inclinacao = vila ? 42 : 46;
+  const inclinacao = vila ? 35 : 46;
   const restantes = new Set(pontos);
   let nucleo: Ponto[] = [];
   for (const inicio of restantes) {
@@ -104,10 +104,28 @@ export function comporEntrada(v: Vista, pontos: readonly Ponto[], vila: boolean)
   const recuo = panorama ? (v.largura > 1500 ? 320 : 260) : 560;
   const zoom = Math.floor(Math.min(72, (v.largura - recuo) / (leste - oeste + 3),
     (v.altura - faixa - 106) / ((sul - norte + 2) * seno + (vila ? 2.3 : 0.6))));
-  if (zoom < base.zoom || zoom < PX_POR_CELULA.min) return { ...base, inclinacao };
+  // A câmera gira em torno do núcleo. Os lotes, as portas, os estoques
+  // e os volumes de sombra continuam na mesma base do mundo.
+  if (vila && foco.length >= 4) {
+    const azimute = -Math.PI / 9;
+    const cam = { ...v, inclinacao, azimute };
+    const c = Math.cos(azimute), s = Math.sin(azimute);
+    const u = foco.map(p => c * p.gx - s * p.gy);
+    const t = foco.map(p => s * p.gx + c * p.gy);
+    const u0 = Math.min(...u), u1 = Math.max(...u);
+    const t0 = Math.min(...t), t1 = Math.max(...t);
+    const escala = Math.floor(Math.min(72, (v.largura - (panorama ? 236 : 310)) / (u1 - u0 + 3),
+      (v.altura - faixa - 100) / ((t1 - t0 + 2) * seno + 2.4)));
+    if (escala >= PX_POR_CELULA.min && escala >= zoom * 0.84) {
+      const centro = noEixoDaVista(cam, (u0 + u1) / 2 - 18 / escala,
+        (t0 + t1) / 2 - ((faixa - 100 - (panorama ? v.altura * 0.095 : 0)) / escala + 2.4) / (2 * seno));
+      return { gx: centro.x, gy: centro.z, zoom: escala, inclinacao, azimute, recolher: true };
+    }
+  }
+  if (zoom < base.zoom || zoom < PX_POR_CELULA.min) return { ...base, inclinacao, azimute: 0 };
   return {
     gx: (oeste + leste) / 2 - (panorama ? 18 : 46) / zoom,
     gy: (norte + sul) / 2 - ((faixa - 106 - (panorama ? 0.08 * v.altura : 0)) / zoom + (vila ? 2.3 : 0.6)) / (2 * seno),
-    zoom, inclinacao, recolher: true,
+    zoom, inclinacao, azimute: 0, recolher: true,
   };
 }

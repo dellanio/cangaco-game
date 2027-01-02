@@ -52,7 +52,8 @@ export class FamiliaDeGente {
     d[i + 12] = altas?.get(c.outro) ?? c.outro.de; d[i + 13] = c.outro.laco ? c.outro.quadros : -c.outro.quadros; d[i + 14] = c.outraFase0 + anterior; d[i + 15] = c.outraFase1 + anterior;
     const morador = !posto && c.jeito === 'civil' && c.afundou === 0 && c.clarao >= 0;
     const movimento = morador ? MOSTRA.morador | (c.carga ? MOSTRA.carregado : 0) : 0;
-    d[i + 16] = c.peso0; d[i + 17] = c.peso1; d[i + 18] = c.mostra | movimento | (posto ? MOSTRA.posto : 0) | perfilDaInfantaria(c.jeito, c.familia === 'montado'); d[i + 19] = c.afundou;
+    const espera = !posto && c.familia === 'pe' && c.nome.endsWith('.parado') ? MOSTRA.espera : 0;
+    d[i + 16] = c.peso0; d[i + 17] = c.peso1; d[i + 18] = c.mostra | espera | movimento | (posto ? MOSTRA.posto : 0) | perfilDaInfantaria(c.jeito, c.familia === 'montado'); d[i + 19] = c.afundou;
     d[i + 20] = c.r; d[i + 21] = c.g; d[i + 22] = c.b; d[i + 23] = c.clarao;
   }
   enviar(): void { this.lote.enviar(); }

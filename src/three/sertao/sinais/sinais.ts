@@ -1,7 +1,7 @@
 // O que o jogador precisa enxergar da propria mao: quem esta escolhido, para onde vai, onde a obra cabe e por que nao cabe.
 import type { IUniform, Scene } from 'three';
 import { previaDeAlcance } from '../../../tela/alcance-de-colheita';
-import { projetar } from '../visao/camera';
+import { noEixoDaVista, projetar } from '../visao/camera';
 import type { Vista } from '../visao/camera';
 import { lugarDaInsignia } from './insignias';
 import { separarBarra } from './barras';
@@ -145,13 +145,13 @@ export function criarSinais(cena: Scene, a: Ambiente, fracao: IUniform<number>, 
       const x = c.x0 + fracao.value * (c.x1 - c.x0), z = c.z0 + fracao.value * (c.z1 - c.z0);
       const montado = c.familia === 'montado';
       const nivel = altura(x, z);
-      const p = projetar(vista, x, nivel, z - acimaDoChapeu(montado));
+      const p = projetar(vista, x, nivel, z);
       const m = meiaDaVida(pxPorCelula, montado);
-      const b = { x: p.x, y: p.y, rx: m.x * pxPorCelula, ry: m.z * escala };
+      const b = { x: p.x, y: p.y - escala * acimaDoChapeu(montado), rx: m.x * pxPorCelula, ry: m.z * escala };
       // Só os corpos visíveis participam. Fora do quadro, a marca
       // continua na sua âncora em vez de se prender à borda da tela.
-      if (p.x + b.rx >= 0 && p.x - b.rx <= vista.largura && p.y >= -escala * 1.4 && p.y <= vista.altura) {
-        abas.push({ lado: c.lado, x: p.x, y: p.y + escala * 0.31, rx: pxPorCelula * 0.15, ry: escala * 0.12 });
+      if (p.x + b.rx >= 0 && p.x - b.rx <= vista.largura && b.y >= -escala * 1.4 && b.y <= vista.altura) {
+        abas.push({ lado: c.lado, x: p.x, y: b.y + escala * 0.31, rx: pxPorCelula * 0.15, ry: escala * 0.12 });
       }
       if (!selecionados.has(c.id)) continue;
       const u = e.unidades.porId[c.id];
@@ -169,7 +169,8 @@ export function criarSinais(cena: Scene, a: Ambiente, fracao: IUniform<number>, 
         ocupadas.push(b);
       }
       const cor = VIDA[faixaDaVida(1 - falta)];
-      vidas.por(MARCA.vida, c.x0, c.z0 + s, c.x1, c.z1 + s, b.rx / pxPorCelula, b.ry / escala, nivel, cor[0], cor[1], cor[2], 1, 1 - falta, desvio);
+      const acima = noEixoDaVista(vista, 0, s);
+      vidas.por(MARCA.vida, c.x0 + acima.x, c.z0 + acima.z, c.x1 + acima.x, c.z1 + acima.z, b.rx / pxPorCelula, b.ry / escala, nivel, cor[0], cor[1], cor[2], 1, 1 - falta, desvio);
     }
     desenharBandos(vista, ocupadas, abas);
     for (const r of emReza) {
@@ -214,7 +215,7 @@ export function criarSinais(cena: Scene, a: Ambiente, fracao: IUniform<number>, 
     // o relogio do quadro pode estar um fio atras do clique: o sinal nasce assim mesmo
     if (t >= 1) return;
     const k = Math.max(0, t);
-    const forca = 1 - k * k;
+    const forca = (1 - k * k) * (r.tipo === 'marchar' && r.tropa.length > 1 ? 0.58 : 1);
     const ataque = r.tipo === 'atacar' || r.tipo === 'converter' || r.tipo === 'investir';
     const cor: readonly [number, number, number] = ataque ? COR.alerta : COR.gelo;
     for (const id of r.tropa) {
@@ -264,7 +265,7 @@ export function criarSinais(cena: Scene, a: Ambiente, fracao: IUniform<number>, 
         if (c === undefined) continue;
         const cor = corDoBando(c.lado);
         const r = raioDe(c);
-        perto.por(MARCA.anel, c.x0, c.z0, c.x1, c.z1, r, r, 0, cor.r, cor.g, cor.b, 1);
+        perto.por(MARCA.anel, c.x0, c.z0, c.x1, c.z1, r, r, 0, cor.r, cor.g, cor.b, mao.tropa.length > 1 ? 0.78 : 1);
         // para onde ela olha: a frente decide o combate
         const s = r + 0.13;
         const dx = Math.sin(c.g1) * s; const dz = Math.cos(c.g1) * s;

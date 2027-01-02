@@ -347,7 +347,7 @@ float entra(float peso, float alto) { return smoothstep(0.0, 1.0, clamp(peso * 2
     // desbotar os personagens, as placas e as marcas de seleção.
     float distancia = smoothstep(-0.36, 0.95, clipSolo.y / clipSolo.w);
     saida *= mix(vec3(1.08, 0.94, 0.82), vec3(0.86, 0.96, 1.12), distancia);
-    saida = mix(saida, vec3(0.47, 0.38, 0.26), 0.24 * distancia * limpo);
+    saida = mix(saida, vec3(0.44, 0.39, 0.32), 0.32 * distancia * limpo);
   `,
   naBeira: true,
 };

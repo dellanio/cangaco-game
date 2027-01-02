@@ -4,7 +4,7 @@ import type { Trechos } from '../materia/material';
 import { GLSL_LOTE_UNICO } from '../materia/lote-unico';
 
 /** Bits de `iPeso.z`: o que esta a vista nesta pessoa agora. */
-export const MOSTRA = { ferramenta: 1, projetil: 2, posto: 16, morador: 32, carregado: 64 } as const;
+export const MOSTRA = { ferramenta: 1, projetil: 2, posto: 16, morador: 32, carregado: 64, espera: 128 } as const;
 
 /** Os dois bits inferiores continuam reservados à ferramenta e ao projétil. */
 export function perfilDaInfantaria(jeito: string, montado: boolean): number {
@@ -132,8 +132,12 @@ mat3x4 ossoAgora(int osso) {
   // O ombro que leva a arma avança mais na guarda de haste. A
   // inclinação lateral varia entre os dois apoios da guarda de lâmina.
   float postura = fract(iDe.w * 67.41);
-  float impulso = sin(5.2 * uTempo + 87.3 * iDe.w);
-  float baixa = guarda * (0.30 + 0.40 * postura + 0.30 * impulso);
+  // Na espera o peso alterna devagar e a coluna fica sobre a base dos pés.
+  // O clipe de combate mantém a amplitude e o instante originais.
+  float espera = (flags & ${MOSTRA.espera}) != 0 ? vivo * mix(iPeso.x, iPeso.y, uFracao) : 0.0;
+  float apoioLento = sin(6.2831853 * mix(iClipe.z, iClipe.w, uFracao) + 18.0 * iDe.w);
+  float impulso = mix(sin(5.2 * uTempo + 87.3 * iDe.w), apoioLento, espera);
+  float baixa = guarda * (0.30 + 0.40 * postura + 0.30 * impulso) * (1.0 - 0.80 * espera);
   float largura = 1.0 + guarda * (0.52 * postura - 0.24);
   p.x *= largura;
   n.x /= largura;
@@ -142,6 +146,8 @@ mat3x4 ossoAgora(int osso) {
   p.y *= 1.0 - 0.23 * baixa;
   p.z += (0.19 * baixa - 0.045 * guarda) * p.y;
   p.x += guarda * 0.12 * pulso * p.y;
+  p.x += espera * tronco * (0.064 * apoioLento - 0.28 * (postura - 0.5) * p.y);
+  p.z -= espera * tronco * (classe == 2 ? 0.11 : 0.036) * p.y;
   // A carga e o corpo usam a mesma fase, com os pés presos ao clipe original.
   if ((flags & ${MOSTRA.morador}) != 0) {
     float marcha = smoothstep(0.01, 0.12, length(iPara.xy - iDe.xy));
@@ -152,6 +158,7 @@ mat3x4 ossoAgora(int osso) {
     p.y -= tronco * (0.022 * peso + 0.014 * marcha * cos(2.0 * passo));
   }
   float angulo = guarda * (0.31 * pulso + (classe == 2 ? -0.34 : 0.23)) + (0.22 * (fract(iDe.w * 23.1) - 0.5) + 0.055 * pulso) * tronco * vivo;
+  angulo += espera * tronco * (0.58 * (fract(iDe.w * 19.13) - 0.5) - 0.18 * pulso);
   mat2 torcao = mat2(cos(angulo), -sin(angulo), sin(angulo), cos(angulo));
   p.xz = torcao * p.xz;
   n.xz = torcao * n.xz;

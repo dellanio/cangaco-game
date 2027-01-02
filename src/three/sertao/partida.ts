@@ -1,4 +1,4 @@
-import { INCLINACAO } from './visao/camera';
+import { INCLINACAO, projetar } from './visao/camera';
 import { comporEntrada, aberturaDaMesa } from "./visao/abertura";
 // K-TELA-SERTAO-PAGINA — a composicao da partida na pagina nova: a mesma sessao, o mesmo laco, os mesmos comandos e a mesma
 // interface das outras paginas (`src/ui/`, `src/input/`, `src/rede/`), com o palco do sertao no lugar do desenho antigo.
@@ -539,9 +539,11 @@ export function iniciarPartida(o: OpcoesDaPartida): void {
     document.querySelectorAll<HTMLElement>('#objetivos-da-fase [data-acao="ver-lugar"]').forEach((b, i) => {
       const l = atual.lugares[i];
       if (!l) return;
-      const dx = l.gx - (v.x0 + v.x1) / 2, dy = l.gy - (v.y0 + v.y1) / 2;
+      const camera = palco.vista;
+      const p = projetar(camera, l.gx + 0.5, 0, l.gy + 0.5);
+      const dx = p.x - camera.largura / 2, dy = p.y - camera.altura / 2;
       const setor = (Math.round(Math.atan2(dy, dx) * 4 / Math.PI) + 8) % 8;
-      const rumo = l.gx >= v.x0 && l.gx < v.x1 && l.gy >= v.y0 && l.gy < v.y1
+      const rumo = p.x >= 0 && p.x < camera.largura && p.y >= 0 && p.y < camera.altura
         ? '' : '→↘↓↙←↖↑↗'.charAt(setor);
       const placa = placas[i]!;
       placa.hidden = rumo === '' || Math.abs(dx) < Math.abs(dy) || placas.length > 2;
@@ -588,7 +590,7 @@ export function iniciarPartida(o: OpcoesDaPartida): void {
     const abertura = comporEntrada(palco.vista, pontos, vila);
     if (abertura !== null) {
       if (abertura.recolher) hudGibao.recolherMesa();
-      palco.definirZoom(abertura.zoom, abertura.inclinacao);
+      palco.definirZoom(abertura.zoom, abertura.inclinacao, abertura.azimute);
       palco.centrarEm(abertura);
     }
   }
