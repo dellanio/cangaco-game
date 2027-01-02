@@ -19,6 +19,9 @@ const TRECHOS: Trechos = {
 `,
   fragmento: /* glsl */`
 uniform mat4 projectionMatrix;
+uniform mat4 uVistaRefletida;
+uniform sampler2D uReflexo;
+uniform float uTemReflexo;
 uniform sampler2D uCodigos; uniform sampler2D uSolo; uniform sampler2D uFormas; uniform sampler2D uBeiras;
 vec2 gDx; vec2 gDy;
 vec3 fotoDa(float camada, vec2 uv, float k) { return textureGrad(uCor, vec3(uv * k, camada), gDx * k, gDy * k).rgb; }
@@ -337,17 +340,29 @@ float entra(float peso, float alto) { return smoothstep(0.0, 1.0, clamp(peso * 2
   baixo += 0.085 * remanso;
   // primeiro o barro mole em volta, que escurece aos poucos, e so no fundo dele a lamina de agua
   float mole = smoothstep(0.47, 0.60, baixo) * junta;
-  float poca = smoothstep(0.554, 0.586, baixo) * junta;
+  float poca = smoothstep(0.50, 0.602, baixo) * junta;
   cor *= mix(vec3(1.0), vec3(0.60, 0.52, 0.44), mole); aspero = mix(aspero, 0.42, mole);
   if (poca > 0.01) {
     // agua de barro: a cor e a da terra, e o ceu aparece em lingua, tremido pela chuva
     float ceu = smoothstep(0.50, 0.66, texture2D(uRuido, vec2(w.x * 0.55, w.y * 1.9) + uVento * uTempo * 0.012).g + 0.10 * uChuva * (texture2D(uRuido, w * 2.3 + uTempo * 0.21).r - 0.5));
-    cor = mix(cor, mix(vec3(0.105, 0.078, 0.052), vec3(0.32, 0.34, 0.35), 0.18 + ceu * 0.63), poca * 0.86);
-    aspero = mix(aspero, 0.29, poca); leira *= 1.0 - poca; rel = mix(rel, vec3(0.5, 0.5, 0.3), poca);
+    cor = mix(cor, mix(vec3(0.105, 0.078, 0.052), vec3(0.27, 0.235, 0.19), 0.18 + ceu * 0.63), poca * 0.72);
+    aspero = mix(aspero, 0.37, poca); leira *= 1.0 - poca; rel = mix(rel, vec3(0.5, 0.5, 0.3), poca);
   }
   vec3 nm = normalize((vec4(normal, 0.0) * viewMatrix).xyz);
   nm = normalize(nm + vec3(rel.x * 2.0 - 1.0, 0.0, leira.y - (rel.y * 2.0 - 1.0)) * 1.10);
   normal = normalize((viewMatrix * vec4(nm, 0.0)).xyz);
+`,
+  depois: /* glsl */`
+    if (poca > 0.01 && uTemReflexo > 0.5) {
+      // A câmera está espelhada em y=0. A altura invertida da amostra
+      // desloca o plano de reflexão para a cota de cada poça.
+      vec2 uvRef = (uVistaRefletida * vec4(vMundo.x, -vMundo.y, vMundo.z, 1.0)).xy * 0.5 + 0.5;
+      vec2 ondas = texture2D(uRuido, w * vec2(0.61, 2.1) + uTempo * 0.054 * uVento).rg - 0.5;
+      uvRef += ondas * vec2(0.005, 0.011) * (0.32 + uChuva);
+      vec4 casa = texture2D(uReflexo, uvRef);
+      float dentro = float(all(greaterThan(uvRef, vec2(0.0))) && all(lessThan(uvRef, vec2(1.0))));
+      saida = mix(saida, casa.rgb * vec3(0.87, 0.91, 0.95), 0.84 * casa.a * dentro * poca);
+    }
 `,
   naBeira: true,
 };

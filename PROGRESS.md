@@ -4504,3 +4504,7 @@ Perfis anatômicos sobre malha compartilhada, roupa, luz localizada, câmera e o
 ### RV56 — Guarda da feira
 
 A milícia usa três malhas independentes de tronco no GLB, com lenço comum, sombras de contato e guarda alternada. Ajustados materiais, clima e rumo da marcha. [Comparações e cinco pareceres](docs/refinamento-visual/evidencias/RV56/estudo.md). Última rodada 23/30 e 7,7/10 em arte. Meta pendente. Aprofundar poses das armas, reflexos e movimento secundário.
+
+### RV57 — Coberturas, guarda e reflexos
+
+Corrigidas as quatro coberturas da rv19. A guarda ganhou articulação do antebraço e os reflexos usam o lote visível da vila. [Galeria e quatro avaliações](docs/refinamento-visual/evidencias/RV57/estudo.md). Última rodada 24/30 e 8,0 em arte. Aceite pendente. Próximo foco recomendado em clipes distintos de guarda e saída para marcha, com comparação em vídeo.

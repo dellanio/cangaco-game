@@ -129,8 +129,7 @@ def canavial(m):
     x0,x1,y0,y1=-1.28,1.19,-.12,.78
     alicerce(m,x0,x1,y0,y1,.065)
     t=casa(m,x0,x1,y0,y1,.065,1.17,'cal',sul=[(.12,.92,0,.93,'vao'),(1.05,1.57,0,.92,'vao')],leste=[(.27,.62,.38,.74,'janela-crua')])
-    for a,b in (((x1,y0),(x1,y1)),((x0,y1),(x0,y0))): empena(m,a,b,1.17,1.83,'cal',tom=t)
-    telhado_duas_aguas(m,x0,x1,y0,y1,1.17,1.83,'palha',beiral=.12,oitao=.11,tom=1.05)
+    palha_quatro_aguas(m,x0,x1,y0,y1,1.25,1.83,.105,1.05)
     estrado(m,.44,1.26,-.76,-.15,.275)
     cx,cy=-.84,-.32
     with m.fase('esqueleto'):
@@ -164,13 +163,10 @@ def canavial(m):
                     m.vara((x,y,h-.18),(x+lado*.17,y-.12,h+.15),.042,.003,mat='liso',tom=liso('#7c9633'),lados=4)
     if not m.nivel:
         with m.fase('telhado',dano=.57):
-            m.vara((-1.42,.33,1.934),(1.33,.33,1.934),.056,lados=7)
-            for x in (-1.24,-.67,-.05,.56,1.12):
-                m.vara((x,-.26,1.13),(x,.33,1.96),.036,lados=5)
-                m.vara((x,.33,1.96),(x,.91,1.13),.036,lados=5)
-            for j in range(30):
-                x=-1.33+j*.087
-                m.vara((x,-.26,1.13),(x,.32,1.95),.027,mat='liso',tom=liso('#69803a' if j%2 else '#94a552'),lados=3,pontas=False)
+            # Esteiras de cana presas apenas ao pano frontal.
+            for j in range(18):
+                x=-.76+j*.083
+                m.vara((x,-.26,1.18),(x,.32,1.93),.027,mat='liso',tom=liso('#69803a' if j%2 else '#94a552'),lados=3,pontas=False)
     bandeira(m,-1.32,.78,0,2.09)
     andaime(m,x0,x1,y0,y1,1.13)
     entulho(m,-1.02,.96,-.17,.44,9)

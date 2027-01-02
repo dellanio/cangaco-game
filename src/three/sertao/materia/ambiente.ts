@@ -1,11 +1,14 @@
 // O que todo material do sertao enxerga: o tempo, o vento, a chuva, a altura do chao e o que o lado local ja viu.
-import { Color, Vector2 } from 'three';
-import type { DataTexture, IUniform } from 'three';
+import { Color, Matrix4, Vector2 } from 'three';
+import type { DataTexture, Texture, IUniform } from 'three';
 import type { Texturas } from './texturas';
 
 export interface Ambiente {
   readonly uCor: IUniform; readonly uRelevo: IUniform; readonly uRuido: IUniform;
   readonly uAlturas: IUniform<DataTexture | null>; readonly uNevoa: IUniform<DataTexture | null>;
+  readonly uReflexo: IUniform<Texture | null>;
+  readonly uVistaRefletida: IUniform<Matrix4>;
+  readonly uTemReflexo: IUniform<number>;
   readonly uMapa: IUniform<Vector2>;
   /** Segundos de jogo e o tempo de tela, em segundos. */
   readonly uTempo: IUniform<number>; readonly uTela: IUniform<number>;
@@ -27,6 +30,7 @@ export interface Ambiente {
 export function criarAmbiente(t: Texturas, largura: number, altura: number): Ambiente {
   return {
     uCor: { value: t.cor }, uRelevo: { value: t.relevo }, uRuido: { value: t.ruido },
+    uReflexo: { value: null }, uVistaRefletida: { value: new Matrix4() }, uTemReflexo: { value: 0 },
     uAlturas: { value: null }, uNevoa: { value: null }, uMapa: { value: new Vector2(largura, altura) },
     uTempo: { value: 0 }, uTela: { value: 0 }, uVento: { value: new Vector2(0.82, 0.35) },
     uVerde: { value: 0.6 }, uVico: { value: 0 }, uMolhado: { value: 0 }, uChuva: { value: 0 }, uCorDaNevoa: { value: new Color('#2a221b') }, uPx: { value: 44 },
@@ -81,32 +85,32 @@ vec3 papelDaCampanha(float grao) {
   float curva = 1.0 - smoothstep(0.006, 0.035, pincel);
   float entalhe = smoothstep(0.42, 0.80, fibra.g) * smoothstep(0.13, 0.49, pincel);
   float riscos = smoothstep(0.22, 0.90, sin(h.x * 12.0 + h.y * 7.0 + onda));
-  return couro * (0.89 + 0.19 * grao - 0.23 * linha + 0.032 * trama
-    - 0.08 * curva - 0.11 * entalhe * riscos);
+  return couro * (0.89 + 0.19 * grao - 0.115 * linha + 0.007 * trama
+    - 0.08 * curva - 0.019 * entalhe * riscos);
 }
 vec3 comNevoa(vec3 cor) {
   vec4 n = texture2D(uNevoa, vMundo.xz / uMapa);
   float grao = texture2D(uRuido, vMundo.xz * 0.11).g - 0.5;
   float visto = smoothstep(0.18, 0.82, n.r + grao * 0.35);
   // a borda fica do lado de dentro do que se conhece: a celula de fora nao entrega costa nem serra
-  float sabido = smoothstep(0.51, 0.97, n.g + grao * 0.095);
+  float sabido = smoothstep(0.48, 1.0, n.g + grao * 0.045);
   float cinza = dot(cor, vec3(0.2126, 0.7152, 0.0722));
   vec3 lembranca = mix(vec3(cinza), cor, 0.45) * vec3(0.50, 0.47, 0.44);
   // Transição de pigmento na margem interna. O lado desconhecido continua opaco.
   vec3 margem = vec3(0.29, 0.209, 0.117) * (0.84 + grao * 0.38);
   vec3 mapa = mix(lembranca, cor, visto);
-  mapa = mix(margem, mapa, smoothstep(0.46, 0.98, n.g + grao * 0.08));
+  mapa = mix(margem, mapa, smoothstep(0.54, 1.0, n.g + grao * 0.036));
   if (sabido >= 1.0 && n.a >= 0.999) return mapa;
   vec3 papel = papelDaCampanha(grao);
   // B mede a distância ao contorno. A máscara exata no centro da
   // célula mantém a terra desconhecida opaca mesmo numa reentrância.
   float distancia = clamp(n.b + 0.11 * grao, 0.0, 1.0);
   float lavagem = 1.0 - smoothstep(0.0, 0.92, distancia);
-  vec3 areia = mix(vec3(0.225, 0.155, 0.091), margem, 1.0 - smoothstep(0.0, 0.37, distancia));
+  vec3 areia = mix(vec3(0.225, 0.155, 0.091), margem, 1.0 - smoothstep(0.0, 0.57, distancia));
   // Curvas de tinta sobre a distância à fronteira explorada.
   float faixa = abs(fract(4.0 * distancia + 0.12 * grao) - 0.5);
   float tinta = (1.0 - smoothstep(0.02, 0.10, faixa)) * lavagem;
-  papel = mix(papel, areia, lavagem * 0.95) * (1.0 - 0.095 * tinta);
+  papel = mix(papel, areia, lavagem * 0.95) * (1.0 - 0.032 * tinta);
   sabido *= texture2D(uNevoa, (floor(vMundo.xz) + 0.5) / uMapa).a;
   return mix(papel, mapa, sabido);
 }

@@ -1,3 +1,4 @@
+import { reflexoDaVila } from './mundo/reflexo';
 // O palco: o canvas, a camera, o ponteiro e a ordem do quadro. Le a sessao e devolve intencoes (celula, unidade, caixa);
 // quem transforma intencao em comando e `partida.ts`.
 import { AgXToneMapping, Color, OrthographicCamera, PCFSoftShadowMap, Scene, WebGLRenderer } from 'three';
@@ -135,6 +136,7 @@ export function montarPalco(o: OpcoesDoPalco): Palco {
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = PCFSoftShadowMap;
   const mundo = criarMundo(cena, o.acervo);
+  const reflexo = reflexoDaVila(cena, mundo.ambiente);
   const chao = mundo.alturas;
   const camera = new OrthographicCamera();
   const camadas = new Set<Camada>();
@@ -347,6 +349,7 @@ export function montarPalco(o: OpcoesDoPalco): Palco {
     placaDoLugar.quadro(agora, noChao);
     if (medidas.quadros === 0) aquecer();
     renderer.info.reset();
+    reflexo.desenhar(renderer, camera);
     renderer.render(cena, camera);
     medidas.quadros += 1;
     medidas.chamadas = renderer.info.render.calls;
@@ -469,6 +472,7 @@ export function montarPalco(o: OpcoesDoPalco): Palco {
       observador.disconnect();
       for (const camada of camadas) camada.descartar();
       camadas.clear();
+      reflexo.descartar();
       renderer.dispose();
       moldura.remove();
     },

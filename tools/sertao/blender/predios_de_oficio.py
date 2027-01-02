@@ -2,7 +2,7 @@
 
 from mathutils import Matrix
 
-from casa import (alicerce, andaime, bandeira, barril, caixote, empena, entulho, fumaca, liso, parede,
+from casa import (palha_quatro_aguas, alicerce, andaime, bandeira, barril, caixote, empena, entulho, fumaca, liso, parede,
                   telhado_duas_aguas, telhado_uma_agua)
 from oficio import (bigorna, chamine, couraca, couro_na_armacao, fole, fornalha, gibao_no_cabide, lados, mesa, monte, tacho)
 from predios import predio
@@ -91,9 +91,10 @@ def galpao(m, largura, frente, fundo, altura, topo, telha, tom, parede_mat, cor,
     if m.nivel<2: alicerce(m,a,b,frente,fundo,.07)
     for p,q in [((a,frente),(a,fundo)),((a,fundo),(b,fundo)),((b,fundo),(b,frente))]:
         parede(m,p,q,.07,altura,parede_mat,tom=cor)
-    empena(m,(a,frente),(b,frente),altura,topo,parede_mat,tom=cor)
-    if not m.nivel: empena(m,(b,fundo),(a,fundo),altura,topo,parede_mat,tom=cor)
-    traves(m,a,b,frente-.053,altura,topo)
+    if m.nome != 'weapons_workshop':
+        empena(m,(a,frente),(b,frente),altura,topo,parede_mat,tom=cor)
+        if not m.nivel: empena(m,(b,fundo),(a,fundo),altura,topo,parede_mat,tom=cor)
+        traves(m,a,b,frente-.053,altura,topo)
     with m.fase('esqueleto'):
         for x in (a,centro-vao,centro+vao,b):
             m.caixa(x-.059,x+.059,frente-.06,frente+.06,0,altura+.015,'tronco')
@@ -112,8 +113,10 @@ def galpao(m, largura, frente, fundo, altura, topo, telha, tom, parede_mat, cor,
             m.caixa(centro-vao,centro+vao,frente-.105,frente-.022,altura-.064,altura+.029,'tabua')
             for x in (centro-vao,centro+vao):
                 m.vara((x,frente-.128,altura),(x,frente-.093,altura),.031,lados=6,mat='metal')
-                m.vara((x,frente-.065,altura),(x,frente-.065,topo-vao*(topo-altura)/(largura/2)),.038,lados=4)
-    telhado_duas_aguas(m,a,b,frente,fundo,altura,topo,telha,beiral=.12,oitao=.12,eixo='y',tom=tom)
+                if m.nome != 'weapons_workshop': m.vara((x,frente-.065,altura),(x,frente-.065,topo-vao*(topo-altura)/(largura/2)),.038,lados=4)
+    if m.nome == 'weapons_workshop':
+        palha_quatro_aguas(m,a,b,frente,fundo,altura+.10,topo,.09,tom)
+    else: telhado_duas_aguas(m,a,b,frente,fundo,altura,topo,telha,beiral=.12,oitao=.12,eixo='y',tom=tom)
     bandeira(m,a-.045,fundo+.03,0,topo+.16)
     andaime(m,a,b,frente,fundo,altura)
     entulho(m,a+.12,b-.12,frente,fundo,9)

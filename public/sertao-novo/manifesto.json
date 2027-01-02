@@ -4114,12 +4114,12 @@
    "script": "tools/sertao/blender/gerar_predios.py",
    "licenca": "propria do projeto",
    "triangulos": [
-    4266,
-    998,
-    157
+    3931,
+    993,
+    158
    ],
-   "bytes": 597152,
-   "sha256": "815ced16b649deb543934921edd5343a34c5f48188454053a655c6fe57e6f049"
+   "bytes": 561164,
+   "sha256": "7463ea63f0e285bba0149a41a01bb61ff2890af562a75beab3db6c34b8cc758e"
   },
   {
    "id": "predios/storehouse",
@@ -4245,12 +4245,12 @@
    "script": "tools/sertao/blender/gerar_predios.py",
    "licenca": "propria do projeto",
    "triangulos": [
-    2225,
-    756,
-    67
+    2685,
+    721,
+    66
    ],
-   "bytes": 340168,
-   "sha256": "c16d7379907068a0db52f3541f0288fb5a9e22547820bd62ad8a3a32892f0f97"
+   "bytes": 380940,
+   "sha256": "f094b61e2e9a9fa5961b2fd34f22b893b176b1a2fc13f160264a86f7674612c9"
   },
   {
    "id": "predios/wineyard",
@@ -4263,12 +4263,12 @@
    "script": "tools/sertao/blender/gerar_predios.py",
    "licenca": "propria do projeto",
    "triangulos": [
-    2973,
-    975,
+    2847,
+    1001,
     100
    ],
-   "bytes": 449308,
-   "sha256": "766640ba445618e190ffb634786617fbc29e7821011042fab4b59f6133997276"
+   "bytes": 437844,
+   "sha256": "98482c7ef29b14f788f9e96381a272c4c0cf7ab6d8b0088b5899fb91728fcc39"
   },
   {
    "id": "predios/woodcutters",
@@ -4281,12 +4281,12 @@
    "script": "tools/sertao/blender/gerar_predios.py",
    "licenca": "propria do projeto",
    "triangulos": [
-    3424,
-    1038,
-    117
+    3114,
+    974,
+    169
    ],
-   "bytes": 487680,
-   "sha256": "adc3459e613772a28076fc6375207b01b8e79f917fd9477f71add9124b449b1d"
+   "bytes": 452988,
+   "sha256": "2d8393839b2af84e65e906b789df085f7e2f4d6df84cb9f0d502d3703011eee0"
   },
   {
    "id": "retratos-da-campanha/antonio",

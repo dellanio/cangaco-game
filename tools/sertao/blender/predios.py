@@ -380,11 +380,16 @@ def lenhador(m):
             m.vara((-0.42, y0, z), (x1 + 0.08, y0, z), rr, mat='tronco', lados=la, tom=m.tom(1.0, 0.1))
             m.vara((x0 - 0.08, y0, z), (-0.98, y0, z), rr, mat='tronco', lados=la, tom=m.tom(1.0, 0.1))
         m.quadro((-0.98, y0 + 0.06, z0), (-0.42, y0 + 0.06, z0), (-0.42, y0 + 0.06, 0.98), (-0.98, y0 + 0.06, 0.98), 'liso', tom=ESCURO)
-    for a,b in [((x1,y0),(x1,y1)),((x0,y1),(x0,y0))]:
-        empena(m,a,b,.98,1.63,'tabua')
     with m.fase('esqueleto'):
-        for y in (y0,y1): m.caixa(x0,x1,y-.055,y+.055,.97,1.13,'tronco')
-    telhado_duas_aguas(m,x0,x1,y0,y1,1.14,1.63,'palha',beiral=.105,oitao=.13,tom=.86)
+        for x in (x0,x1):
+            m.vara((x,y1,.94),(x,y1,1.68),.057,mat='tronco',lados=4)
+            m.vara((x,y0,1.09),(x,y1,1.68),.057,mat='tronco',lados=4)
+        # Cavalete de corte à direita com tora inclinada.
+        for x in (.72,1.21):
+            for s in (-1,1):
+                m.vara((x,.14+s*.29,.01),(x,.14-s*.10,.91),.052,mat='tronco',lados=4,pontas=False)
+        m.vara((.54,.14,.83),(1.37,.14,1.13),.118,mat='tronco',lados=7 if not m.nivel else 4)
+    telhado_uma_agua(m,x0,x1,y0,y1,1.17,1.72,'palha',beiral=.105,oitao=.13,tom=.86)
     with m.fase('acabamento',dano=.56):
         if m.nivel < 2:
             for x in (x0,-1.045,-.37,x1):
@@ -392,7 +397,7 @@ def lenhador(m):
                 for j in range(0 if m.nivel else 6):
                     z=.15+.89*(j+.12)/6
                     m.vara((x,-.30,z),(x,-.335,z),.064,mat='tabua',lados=7,tom=(1.98,1.62,1.19))
-            for y,h in ((.31,1.76),(.02,1.50),(-.23,1.27)):
+            for y,h in ((.61,1.69),(.22,1.49),(-.23,1.26)):
                 m.vara((-1.44,y,h),(.48,y,h),.036,lados=5)
                 if not m.nivel:
                     for x in (-1.23,-.75,-.26,.25):

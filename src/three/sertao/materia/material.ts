@@ -70,8 +70,8 @@ export function criarMaterial(nome: string, a: Ambiente, t: Trechos, opcoes: Mes
         }
         ${t.depois ?? ''}
         // A luz difusa do céu esfria os vãos, sem tingir as áreas iluminadas.
-        float sombraFria = 1.0 - smoothstep(0.018, 0.18, dot(saida, vec3(0.21, 0.72, 0.07)));
-        saida *= mix(vec3(1.0), vec3(0.90, 0.99, 1.16), sombraFria);
+        float sombraFria = 1.0 - smoothstep(0.024, 0.28, dot(saida, vec3(0.21, 0.72, 0.07)));
+        saida *= mix(vec3(1.0), vec3(0.80, 0.98, 1.34), sombraFria);
         // o AgX guarda o matiz do barro e da telha, mas lava: a cor e o contraste voltam antes dele
         saida = pow(max(vec3(0.0), mix(vec3(dot(saida, vec3(0.2126, 0.7152, 0.0722))), saida, 1.30)), vec3(1.16)) * 1.10;
         // Clarões entre nuvens, ancorados no mundo. O plano próximo
@@ -80,13 +80,16 @@ export function criarMaterial(nome: string, a: Ambiente, t: Trechos, opcoes: Mes
         float abertura = sin(campoSolar.x * 5.3 + campoSolar.y * 2.6) + 0.53 * sin(campoSolar.y * 7.7 - campoSolar.x * 3.1);
         float sol = smoothstep(-0.95, 0.78, abertura);
         vec3 luzLocal = mix(vec3(0.66, 0.76, 0.90), vec3(1.32, 1.18, 1.02), sol);
+        luzLocal = mix(luzLocal, vec3(0.62, 0.85, 1.15), 0.65 * uChuva);
         saida *= mix(vec3(1.0), luzLocal, (1.0 - 0.55 * uChuva) * ${nome === 'gente' || nome === 'carga' ? '0.24' : '1.0'});
         // Extinção da luz pelo pó em espaço de câmera, antes da névoa
         // de exploração. A câmera ortográfica mira o chão a 160 unidades.
         float trajeto = max(0.0, vViewPosition.z - 158.0);
-        float ar = 1.0 - exp(-0.018 * trajeto);
+        // O ar úmido reduz o contraste progressivamente nas fachadas distantes.
+        float coluna = trajeto * (0.012 + 0.012 * uMolhado) + 0.068 * smoothstep(1.5, 11.0, trajeto);
+        float ar = 1.0 - exp(-coluna);
         vec3 horizonte = mix(vec3(0.40, 0.32, 0.24), vec3(0.24, 0.34, 0.43), uMolhado);
-        saida = mix(saida, horizonte, min(0.33, ar) * ${nome === 'gente' || nome === 'carga' ? '0.28' : '1.0'});
+        saida = mix(saida, horizonte, min(0.42, ar) * ${nome === 'gente' || nome === 'carga' ? '0.28' : '1.0'});
         outgoingLight = ${t.clara === undefined ? 'comNevoa(saida)' : `${t.clara} ? saida : comNevoa(saida)`}; diffuseColor.a = opaco;${t.naBeira === true ? ' outgoingLight = naBeira(outgoingLight);' : ''}
         #include <opaque_fragment>`);
   };

@@ -127,7 +127,9 @@ mat3x4 ossoAgora(int osso) {
       q.x *= 1.0 + beira * (traje == 2 ? 0.21 : 0.02);
     }
     // Ponta livre do lenço. O vento não desloca a gola.
-    q.y += bainha * 0.041 * sin(uTempo * 3.2 + iDe.w * 37.0 + q.x * 8.0);
+    float rajada = uTempo * 3.2 + iDe.w * 37.0 + q.x * 8.0;
+    q.y += bainha * 0.054 * sin(rajada);
+    q.xz += bainha * uVento * (0.042 + 0.036 * sin(rajada - 0.82));
     q.y -= bainha * (0.080 * corte - 0.016);
     q.z *= 1.0 + bainha * 0.16 * corte;
   }
@@ -211,6 +213,29 @@ mat3x4 ossoAgora(int osso) {
   // O clipe de combate mantém a amplitude e o instante originais.
   float espera = (flags & ${MOSTRA.espera}) != 0 ? vivo * mix(iPeso.x, iPeso.y, uFracao) : 0.0;
   float apoioLento = sin(6.2831853 * mix(iClipe.z, iClipe.w, uFracao) + 18.0 * iDe.w);
+  ${carga ? '' : `// Guarda de lâmina. Antebraço, mão e arma giram juntos no
+  // cotovelo animado. O braço livre responde com atraso e menor arco.
+  if (classe == 1 && espera > 0.0) {
+    int osso = int(aOssos.x + 0.5);
+    bool direita = osso == 4 || osso == 5 || osso == 15;
+    bool esquerda = osso == 7 || osso == 8 || osso == 16;
+    if (direita || esquerda) {
+      vec4 junta = vec4(direita ? -0.168 : 0.168, 0.528, -0.004, 1.0);
+      vec3 eixo = (junta * ossoAgora(direita ? 4 : 7)) * iPara.w;
+      eixo *= 1.0 + 0.20 * deLonge() * smoothstep(0.10, 0.34, eixo.y);
+      float fase = uTempo * (1.65 + 0.48 * postura) + 31.0 * iDe.w;
+      float erguer = smoothstep(0.08, 0.94, sin(fase));
+      float arco = espera * (direita ? 0.08 + 0.46 * erguer : -0.18 * sin(fase - 0.73));
+      mat2 dobrar = mat2(cos(arco), -sin(arco), sin(arco), cos(arco));
+      p.yz = eixo.yz + dobrar * (p.yz - eixo.yz);
+      // Abre a guarda para fora do tronco com a mão solidária ao punho.
+      float lateral = (direita ? -1.0 : 1.0) * espera * (0.19 + 0.16 * postura);
+      mat2 abrir = mat2(cos(lateral), sin(lateral), -sin(lateral), cos(lateral));
+      p.xz = eixo.xz + abrir * (p.xz - eixo.xz);
+      n.yz = dobrar * n.yz;
+      n.xz = abrir * n.xz;
+    }
+  }`}
   float impulso = mix(sin(5.2 * uTempo + 87.3 * iDe.w), apoioLento, espera);
   float baixa = guarda * (0.30 + 0.40 * postura + 0.30 * impulso) * (1.0 - 0.80 * espera);
   float largura = 1.0 + guarda * (0.52 * postura - 0.24);
@@ -412,8 +437,8 @@ ${GLSL_NORMAL_DA_CAMADA}
     aspero = mix(0.38, 0.63, rel.b);
     cor *= mix(vec3(0.83, 0.74, 0.66), vec3(1.31, 1.22, 1.12), rel.r);
   } else if (cam == 15.0) {
-    cor = mix(cor, vec3(0.61, 0.75, 0.86), 0.42 + 0.43 * rasante);
-    aspero = 0.26;
+    cor = mix(cor, vec3(0.74, 0.85, 0.97), 0.42 + 0.43 * rasante);
+    aspero = 0.21;
   }
   float deLado = 1.0 - clamp(normal.z, 0.0, 1.0);
   cor *= mix(1.0, cam == 15.0 ? 0.78 : 0.34, smoothstep(0.50, 0.92, deLado) * (0.75 + 0.25 * deLonge()));

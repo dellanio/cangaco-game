@@ -282,6 +282,9 @@ export function criarSinais(cena: Scene, a: Ambiente, fracao: IUniform<number>, 
         // Duas pontas indicam o rumo, sem traçar um caminho fictício
         // nem consultar obstáculos escondidos no mapa.
         if (luta.destinos.length === 1 && mao.tropa.length > 1) {
+          // O claro pulsa no ponto de chegada sem consultar o terreno oculto.
+          const pulso = 0.5 + 0.5 * Math.sin(q.agoraMs * 0.005);
+          perto.por(MARCA.mancha, x, z, x, z, r, r, 0, 1, 0.62, 0.12, 0.14 + 0.18 * pulso, r * (1.8 + pulso));
           let sx = 0, sz = 0, n = 0;
           for (const id of mao.tropa) {
             const c = gente.vivos.get(id);

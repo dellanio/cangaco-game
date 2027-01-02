@@ -741,8 +741,8 @@ def cocheira(m):
         m.caixa(x0-.06,x1+.06,y0-.066,y0+.05,z-.09,z+.02,'tabua')
         if com:
             for x in (x0,x1):
-                m.vara((x,y0,z),(meio,y0,topo),.065,lados=5)
-            m.vara((meio,y0,z),(meio,y0,topo),.063,lados=5)
+                m.vara((x,0.41,z),(meio,0.41,topo),.065,lados=5)
+            m.vara((meio,0.41,z),(meio,0.41,topo),.063,lados=5)
     with m.fase('parede'):
         if perto:
             for j in range(17):
@@ -760,10 +760,6 @@ def cocheira(m):
                     m.caixa(x-.033,x+.033,y0,y1,.04+h*j/5,h*(j+1)/5+.033,'tabua',tom=m.tom(.82,.13))
             elif com:
                 m.caixa(x-.03,x+.03,y0,y1,.05,h,'tabua')
-        if com:
-            empena(m,(x0,y0+.07),(x1,y0+.07),z,topo,'tabua',tom=(.74,)*3)
-        else:
-            m.face([(x0,y0,z),(x1,y0,z),(meio,y0,topo)],'tabua')
         for a,b in ((x0,-.92),(-.02,x1)):
             m.caixa(a+.05,b-.05,y0-.05,y0,.09,.48,'tabua')
             if com:
@@ -772,21 +768,7 @@ def cocheira(m):
                 for j in range(7):
                     x = a+.11+j*.1
                     m.caixa(x,x+.091,y0-.06,y0-.048,.11,.45,'tabua',tom=m.tom(1.1,.24))
-    telhado_duas_aguas(m,x0,x1,y0,y1,z,topo,'palha',eixo='y',beiral=.135,oitao=.115,tom=.72)
-    if com:
-        with m.fase('telhado',dano=.59):
-            m.vara((meio,y0-.18,topo+.10),(meio,y1+.15,topo+.10),.084,lados=7)
-            if perto:
-                for x in (x0,x1):
-                    for i in range(38):
-                        t=i/38
-                        a=meio+(x-meio)*t
-                        h=topo+(z-topo)*t
-                        m.vara((a,y0-.124,h+.136),(a+(x-meio)*.12,y0-.14,h+.014),.021,.013,mat='palha',lados=3,tom=m.tom(.90,.25),pontas=False)
-                for y in (-.44,.10,.62,1.15):
-                    for x in (x0-.12,x1+.12):
-                        m.vara((x,y,z+.05),(meio,y,topo+.15),.034,lados=5)
-                    m.vara((meio,y,topo+.10),(meio,y+.046,topo+.10),.097,mat='palha',lados=8)
+    palha_quatro_aguas(m,x0,x1,y0,y1,z+.055,topo,.12,.72)
     with m.fase('esqueleto'):
         # Curral com porteira diagonal e travessas em três alturas.
         for x,y in ((1.84,y0),(1.84,y1),(1.84,.39)):

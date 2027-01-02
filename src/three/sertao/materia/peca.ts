@@ -210,6 +210,7 @@ varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4
   cor = foto * vTom.rgb * (neutra ? 4.0 : 2.0);
   // a conta do lugar e soma, sem seno: da o mesmo tom em toda placa de video
   if (cam == 11.0) {
+    cor = mix(cor, vec3(dot(cor, vec3(0.30, 0.59, 0.11))), 0.09);
     // cada casa tem a fornada dela: o tom do barro e a mancha de limo e chuva saem do lugar da casa, e nao mudam mais
     vec2 q = vMundo.xz * 0.21 + vCasa * 7.0;
     float limo = smoothstep(0.47, 0.56, texture2D(uRuido, q).r * 0.55 + texture2D(uRuido, q * 3.7).g * 0.45);
@@ -218,7 +219,7 @@ varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4
   }
   cor = mix(cor, vTinta.rgb * (0.45 + 1.1 * foto.r), vPano);
   // a planta na mao: o predio de verdade, vazado e tingido, para medir a altura e a porta antes de pagar
-  if (vPlanta > 2.5) { if (mod(floor(gl_FragCoord.x) + floor(gl_FragCoord.y), 2.0) < 1.0) discard; cor = mix(cor, vTinta.rgb, 0.60); }
+  if (vPlanta > 2.5) { if (cameraPosition.y < 0.0) discard; if (mod(floor(gl_FragCoord.x) + floor(gl_FragCoord.y), 2.0) < 1.0) discard; cor = mix(cor, vTinta.rgb, 0.60); }
   else if (vPlanta >= 1.0) {
     cor *= vTinta.rgb * 2.0;
     float murcha = (vPlanta - 1.0) * (1.0 - uVerde);
@@ -250,6 +251,9 @@ varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4
     vec3 pedra = texture(uCor, vec3(q * 0.80, 8.0)).rgb * vec3(1.72, 1.62, 1.44);
     float fio = texture2D(uRuido, vec2(q.x * 0.83, q.y * 0.045 + 0.7)).b; float desce = clamp((vTinta.r - h) / 0.62, 0.0, 1.0);
     float escorre = smoothstep(0.44, 0.62, fio + 0.16 * (1.0 - desce)) * (1.0 - desce * desce) * step(h, vTinta.r);
+    // A cal absorve umidade junto ao chão em alturas irregulares.
+    float rodape = 1.0 - smoothstep(0.02, 0.22 + 0.48 * buraco, h);
+    cor *= mix(vec3(1.0), vec3(0.68, 0.56, 0.46), rodape * (0.46 + 0.54 * uMolhado));
     cor = mix(cor * (1.0 + 0.10 * beira), pedra, caiu) * (1.0 - 0.52 * escorre);
     rel = mix(rel, texture(uRelevo, vec3(q * 0.80, 8.0)).rgb, caiu);
   }
