@@ -12442,3 +12442,7 @@ Separar a ponta das lanças e o fio das lâminas das abas dos chapéus em forma�
 ### RV36 · Produção de alimentos e engenho
 - Confrontar Fazenda, Moinho, Açougue, Curral, Casa do Pescador e Engenho de Cana com as vistas finais e de obra do ZIP. Preservar passagem, três níveis de geometria e ciclo produtivo.
 - Conferir no cliente os seis gestos de trabalho com objetos sincronizados, presença do ocupante, pausa e saída ao campo. Registrar capturas de obra e partida.
+
+### RV37 · Transformação e manufatura
+- Confrontar os sete modelos do curtume, das oficinas, da fundição e das forjas com a armação e o acabamento do ZIP. Distinguir seus telhados, vãos e produtos nos três níveis de detalhe.
+- Inspecionar os sete gestos e objetos sincronizados na câmera de jogo. Testar acessos, orçamento, ocupação, falta de insumos e pausa sem alterar a simulação.
