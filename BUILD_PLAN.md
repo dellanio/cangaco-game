@@ -12470,3 +12470,7 @@ Separar a ponta das lanças e o fio das lâminas das abas dos chapéus em forma�
 ### RV43 · Acabamento artístico em três fases
 - Trabalhar objetos de uso cotidiano, transição do terreno para a vegetação, fachadas, luz e sombras, respeitando portas, circulação, simulação e sigilo.
 - Comparar as mesmas cenas em Boqueirão, Campina Grande e Itabaiana, registrar os limites e conferir a compilação, os testes e o custo de desenho.
+
+### RV44 · Armazém e caatinga
+- Dar relevo à cobertura do Armazém e aos vãos das fachadas, variar as silhuetas da caatinga e conservar limites de malha, leitura e simulação.
+- Avaliar capturas de campanha e movimento por revisão independente, com metas de 27/30 e 8,5 em arte. Registrar resultados e pendências reais.
