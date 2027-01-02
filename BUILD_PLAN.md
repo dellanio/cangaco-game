@@ -12498,3 +12498,7 @@ Manter a identidade de barro, pedra, couro e madeira. Diferenciar a espera dos c
 ## D-TELA-PERFIS · RV52
 
 Remodelar volumes dos edifícios em todos os níveis de detalhe, com perfis por ofício, sem deslocar lotes, portas no chão ou mecanismos. Variar silhuetas e vestuário por indivíduo preservando facção e contato dos pés. Comparar com as referências e a RV51 nas missões 04, 05 e 07. Registrar avaliação independente e limitações. Alvo de 27/30 e arte 8,5/10. Conferir build e verificação rápida.
+
+## D-TELA-CORPOS-E-ORLA · RV53
+
+Variar proporções anatômicas independentemente do traje, mantendo contato dos pés e arma. Suavizar a margem entre o território conhecido e o pergaminho sem revelar dados ocultos. Reenquadrar as vilas sem mudar os lotes nem a simulação. Comparar as missões 04, 05 e 07 com a RV52, avaliar gestos e obter pareceres independentes. Alvo de 27/30 e arte 8,5/10. Registrar lacunas e verificar antes de publicar.
