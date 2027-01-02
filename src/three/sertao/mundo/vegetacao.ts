@@ -232,13 +232,24 @@ export function criarVegetacao(cena: Scene, a: Ambiente, acervo: Acervo, alturas
       const mata = manchaDeCapim(gx, gz);
       // A franja dos terreiros recebe tufos baixos. A máscara final mantém a rua livre.
       const borda = solo.ocupado(gx + 0.5, gz + 0.5);
-      const margem = !solto && borda > 0 && borda < 0.8;
+      const margem = !solto && borda < 0.8 && (borda > 0 ||
+        solo.ocupado(gx + 0.1, gz + 0.1) > 0 || solo.ocupado(gx + 0.9, gz + 0.9) > 0 ||
+        solo.ocupado(gx + 0.9, gz + 0.1) > 0 || solo.ocupado(gx + 0.1, gz + 0.9) > 0);
       const densidade = 0.41 + (mata - 0.5) * 1.92 + paisagem.vico * 0.31 + (margem ? 0.37 : 0);
       // Cada núcleo e seus satélites continuam na mesma célula conhecida.
       const centroX = 0.26 + 0.48 * daCelula(gx, gz, 175);
       const centroZ = 0.26 + 0.48 * daCelula(gx, gz, 176);
-      const juntos = !solto && mata > 0.56;
+      const juntos = !solto && (mata > 0.56 || margem);
       const limite = solto ? Math.min(1, denso) : denso;
+      // Um grupo de folhas baixas alterna com solo exposto, sem ocupar a passagem.
+      if (margem && denso > 0 && mata > 0.33 && daCelula(gx, gz, 191) < 0.49) {
+        const x = gx + centroX, z = gz + centroZ;
+        if (solo.ocupado(x, z) < 0.08 && !formas.pelado(x, z)) {
+          const porte = 0.54 + 0.31 * daCelula(gx, gz, 192);
+          por(pecaDe('macambira'), x, alturas.em(x, z) - 0.015, z, 6.28 * mata, porte, 0.44, 0.51, 0.34, 1.36);
+          k.contato.push(x, z, 0.23 * porte);
+        }
+      }
       for (let n = 0; n < limite; n += 1) {
         const s = daCelula(gx, gz, 10 + n);
         if (s > densidade) continue;
@@ -255,7 +266,7 @@ export function criarVegetacao(cena: Scene, a: Ambiente, acervo: Acervo, alturas
         const b = paisagem.vico + (1 - paisagem.vico) * baixo * 0.40;
         por(CAPIM, x, h - 0.01, z, v * 6.283, (margem ? 0.69 : 1) * (0.46 + 0.86 * mata + 0.65 * daCelula(gx, gz, 180 + n)) * (juntos && n > 0 ? 0.63 : 1) * (1 + 0.25 * b + 0.18 * baixo), (0.40 + v * 0.10 - 0.17 * b) * sombra, (0.43 + v * 0.07 - 0.04 * b) * sombra, (0.42 - 0.20 * b) * sombra, 2 - 0.85 * b);
       }
-      if (daCelula(gx, gz, 50) < 0.035) {
+      if (daCelula(gx, gz, 50) < (margem && denso ? 0.12 : 0.035)) {
         const x = gx + daCelula(gx, gz, 51); const z = gz + daCelula(gx, gz, 52);
         if (solo.ocupado(x, z) < 0.1) por(PEDRAS, x, alturas.em(x, z) - 0.03, z, daCelula(gx, gz, 53) * 6.283, 0.35 + daCelula(gx, gz, 54) * 0.6, 0.5, 0.5, 0.5, 1);
       }

@@ -4447,3 +4447,9 @@ Mundo original com 3706 testes aprovados e 53 ignorados. Mundo transladado com 3
 - Conferi os 30 modelos simultâneos e o avanço das 31 animações de posto. Cena controlada, vista geral, praça e lagoa em docs/refinamento-visual/evidencias/RV41.
 - Reposicionei o sino, elevei o pórtico, corrigi a sombra do piso e ajustei a leitura dos postos e a vegetação das margens. O gerador de relevo agora acompanha telhados trapezoidais.
 - Após a correção de relevo, a verificação rápida passou com 416 testes em 56 arquivos. No zoom 22, ainda é preciso aproximar a câmera para distinguir ferramentas pequenas. Sem medição em aparelhos físicos.
+
+## 2027-01-02 · RV42 · A feira de Campina Grande
+
+- Revisei a abertura da fase 5 até o passo 685. O transporte de pedra concluiu 19 trechos de rua e a primeira entrega de pão ativou a cozinha da Bodega.
+- Ajustei sulcos, cascalho, vegetação baixa, fumaça, postura dos carregadores, separação visual dos sentidos de marcha e sombra dos moradores.
+- A verificação rápida passou em 378 testes. Sete comparações com a RV41 mantiveram estado e chamadas de desenho. Evidências em docs/refinamento-visual/evidencias/RV42/estudo.md.

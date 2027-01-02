@@ -1,6 +1,7 @@
 // Os predios: um lote por tipo, a obra que sobe por etapas, as partes que so andam com trabalho na casa, e o entulho da que caiu.
 import { frentes, ritmoDeAtendimento, servicos } from '../gente/postos';
 import { acasoDe } from '../gente/corpo';
+import { comidasNaBodega, ehBodegaCompleta } from '../../../sim/bodega';
 import { gameData } from '../../../sim/data';
 import { caixaDoPredio } from '../../../sim/footprint';
 import type { GameState } from '../../../sim/state';
@@ -112,6 +113,8 @@ export function criarCamadaDePredios(familia: FamiliaDePecas, acervo: Acervo, al
         v.anda = o.dentro; v.progresso = o.progresso; v.causa = o.causa; v.falta = o.falta; v.cheia = o.cheia;
         const ciclo = ciclos.get(p.tipo);
         if (ciclo && p.estado === 'completo') {
+          // O atendimento civil também existe com a despensa vazia. Só o fogão exige comida.
+          if (ehBodegaCompleta(p)) v.anda = p.lado === visao.lado && !p.pausado && comidasNaBodega(estado, id).length > 0;
           const civil = servicos[p.tipo];
           const pessoa = civil ? 'posto-' + id : p.ocupante;
           const ativo = civil ? !p.pausado : v.anda;

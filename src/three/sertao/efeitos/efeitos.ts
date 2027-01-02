@@ -174,14 +174,14 @@ export function criarEfeitos(cena: Scene, a: Ambiente, acervo: Acervo, alturas: 
           if (p.acaso() < 0.27) p.nascer(agora(), JEITO.bafo, x, alto + 0.5, z, s(0.1), 0.75, 0, 2.6, 0.16, 0.80, ...COR.fuligem, 0.62);
           if (p.acaso() < 0.07) p.nascer(agora(), JEITO.fagulha, x, alto + 0.3, z, s(0.5), 1.4 + p.acaso(), s(0.3), 0.9, 0.028, 0.012, ...COR.fogo, 1);
         } else if (ancora !== undefined) {
-          p.nascer(agora(), JEITO.bafo, v.cx + ancora.x + s(0.03), y + ancora.y, v.cz + ancora.z + s(0.03), s(0.04), 0.46 + p.acaso() * 0.12, 0, 3.2 + p.acaso(), 0.09, 0.46, ...COR.fumaca, 0.58);
+          p.nascer(agora(), JEITO.chamine, v.cx + ancora.x + s(0.03), y + ancora.y, v.cz + ancora.z + s(0.03), s(0.04), 0.46 + p.acaso() * 0.12, 0, 3.8 + p.acaso(), 0.115, 0.62, ...COR.fumaca, 0.76);
         }
       }
       if (dt > 0) for (const f of fogoes) {
         const t = (relogio.get(f.chave) ?? p.acaso() * BAFO_DO_FOGAO) - dt;
         if (t > 0) { relogio.set(f.chave, t); continue; }
         relogio.set(f.chave, BAFO_DO_FOGAO * (0.8 + p.acaso() * 0.4));
-        p.nascer(agora(), JEITO.bafo, f.x + s(0.03), f.y, f.z + s(0.03), s(0.04), 0.40 + p.acaso() * 0.12, 0, 3.6 + p.acaso(), 0.10, 0.58, ...COR.fumaca, 0.78);
+        p.nascer(agora(), JEITO.chamine, f.x + s(0.03), f.y, f.z + s(0.03), s(0.04), 0.40 + p.acaso() * 0.12, 0, 3.6 + p.acaso(), 0.10, 0.58, ...COR.fumaca, 0.78);
       }
       if (dt > 0) for (const r of predios.ruinas) {
         if (r.idade > FUMEGA) { relogio.delete(r.id); continue; }

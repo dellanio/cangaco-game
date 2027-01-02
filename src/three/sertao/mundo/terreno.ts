@@ -259,11 +259,14 @@ float entra(float peso, float alto) { return smoothstep(0.0, 1.0, clamp(peso * 2
     vec3 a = fotoDa(5.0, w, 0.52);
     a *= mix(vec3(0.74, 0.69, 0.62), vec3(1.00, 0.97, 0.91), smoothstep(0.46, 0.95, s.r + (r4.g - 0.5) * 0.3)) * (0.80 + r1.g * 0.38);
     // dois sulcos de roda de carro de boi, falhados, e o meio com terra e capim pisado
-    float falha = smoothstep(0.46, 0.68, r2.r * 0.45 + r1.a * 0.62);
-    float sulco = (1.0 - smoothstep(0.03, 0.17, abs(s.r - 0.90 + (r2.g - 0.5) * 0.22))) * falha * (1.0 - 0.85 * deLonge());
-    a = mix(a, a * vec3(0.62, 0.55, 0.47), sulco * 0.72);
+    float falha = smoothstep(0.21, 0.53, r2.r * 0.45 + r1.a * 0.62);
+    // A máscara mede a distância ao eixo inclusive nos cotovelos da rua.
+    float trilho = abs(s.r - 0.83 + (r2.g - 0.5) * 0.14);
+    float sulco = (1.0 - smoothstep(0.045, 0.23 + 0.06 * deLonge(), trilho)) * falha * (1.0 - 0.47 * deLonge());
+    a *= mix(vec3(0.73, 0.60, 0.48), vec3(1.04, 0.98, 0.90), smoothstep(0.38, 0.92, s.r));
+    a *= mix(vec3(1.0), vec3(0.39, 0.32, 0.24), sulco * (0.81 + uMolhado * 0.14));
     float sujo = smoothstep(0.52, 0.80, r2.b * 0.55 + r1.r * 0.55);
-    a = mix(a, fotoDa(0.0, w, 0.52) * vec3(1.12, 1.10, 1.06), sujo * 0.42);
+    a = mix(a, fotoDa(0.0, w, 0.52) * vec3(1.12, 1.10, 1.06), sujo * 0.57);
     cor = mix(cor, a, rua); rel = mix(rel, relevoDa(5.0, w, 0.52), rua * (1.0 - sujo * 0.5));
     leira.y -= sulco * 0.12 * rua;
   }

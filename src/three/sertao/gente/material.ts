@@ -4,7 +4,7 @@ import type { Trechos } from '../materia/material';
 import { GLSL_LOTE_UNICO } from '../materia/lote-unico';
 
 /** Bits de `iPeso.z`: o que esta a vista nesta pessoa agora. */
-export const MOSTRA = { ferramenta: 1, projetil: 2, posto: 16 } as const;
+export const MOSTRA = { ferramenta: 1, projetil: 2, posto: 16, morador: 32, carregado: 64 } as const;
 
 /** Os dois bits inferiores continuam reservados à ferramenta e ao projétil. */
 export function perfilDaInfantaria(jeito: string, montado: boolean): number {
@@ -142,6 +142,15 @@ mat3x4 ossoAgora(int osso) {
   p.y *= 1.0 - 0.23 * baixa;
   p.z += (0.19 * baixa - 0.045 * guarda) * p.y;
   p.x += guarda * 0.12 * pulso * p.y;
+  // A carga e o corpo usam a mesma fase, com os pés presos ao clipe original.
+  if ((flags & ${MOSTRA.morador}) != 0) {
+    float marcha = smoothstep(0.01, 0.12, length(iPara.xy - iDe.xy));
+    float peso = float((flags & ${MOSTRA.carregado}) != 0);
+    float passo = 6.2831853 * mix(iClipe.z, iClipe.w, uFracao);
+    p.x += tronco * mix(0.012 * pulso, (0.033 - 0.009 * peso) * sin(passo), marcha);
+    p.z += tronco * (0.028 * marcha + 0.049 * peso);
+    p.y -= tronco * (0.022 * peso + 0.014 * marcha * cos(2.0 * passo));
+  }
   float angulo = guarda * (0.31 * pulso + (classe == 2 ? -0.34 : 0.23)) + (0.22 * (fract(iDe.w * 23.1) - 0.5) + 0.055 * pulso) * tronco * vivo;
   mat2 torcao = mat2(cos(angulo), -sin(angulo), sin(angulo), cos(angulo));
   p.xz = torcao * p.xz;

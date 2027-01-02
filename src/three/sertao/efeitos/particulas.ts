@@ -44,9 +44,19 @@ void main() {
     r = iForma.x * (1.0 - 0.45 * k); p.xz += uVento * idade * 0.22;
   } else if (nuvem) {
     // o bafo larga o rumo da chamine e vai com o vento, devagar
-    float leve = iForma.z < 0.5 ? 1.0 : 0.35;
-    p.xz += uVento * idade * idade * 0.16 * leve;
-    p.x += sin(idade * 1.7 + iForma.w * 40.0) * 0.05 * idade;
+    if (iForma.z == ${JEITO.chamine}) {
+      // O jato sobe estreito. Ao esfriar, perde impulso e se dobra com a brisa.
+      float mistura = smoothstep(0.0, 0.75, k);
+      float redemoinho = sin(uTempo * 1.8 - idade * 2.6 + iOnde.x * 0.73 + iOnde.z);
+      p.y -= idade * 0.12 * mistura;
+      p.xz += uVento * idade * (0.08 + 0.38 * mistura)
+        + vec2(-uVento.y, uVento.x) * redemoinho * mistura * 0.16;
+      r = mix(iForma.x, iForma.y, smoothstep(0.0, 0.86, k)) * (1.0 + 0.10 * redemoinho);
+    } else {
+      float leve = iForma.z < 0.5 ? 1.0 : 0.35;
+      p.xz += uVento * idade * idade * 0.16 * leve;
+      p.x += sin(idade * 1.7 + iForma.w * 40.0) * 0.05 * idade;
+    }
   } else {
     // cai, bate no chao e quica uma vez, mais baixo
     float chao = alturaDoChao(p.xz) + 0.02; float alto = max(0.0, iOnde.y - chao);
@@ -134,7 +144,11 @@ void main() {
   } else if (vJeito < 1.5) {
     if (d > 1.0) discard;
     float nuvem = texture2D(uRuido, vQ * 0.21 + vSemente * 7.0 + vK * 0.05).r * 0.65 + texture2D(uRuido, vQ * 0.55 + vSemente * 3.0).g * 0.35;
-    a = smoothstep(1.0, 0.15, d + (nuvem - 0.5) * 0.9);
+    a = 1.0 - smoothstep(0.15, 1.0, d + (nuvem - 0.5) * 0.9);
+    if (vJeito == ${JEITO.chamine}) {
+      cor *= mix(vec3(0.65, 0.61, 0.59), vec3(1.21, 1.22, 1.26), smoothstep(0.0, 0.52, vK));
+      a *= 1.0 - 0.28 * uChuva;
+    }
     a *= smoothstep(0.0, 0.12, vK) * (1.0 - vK) * (1.0 - vK * 0.4);
     // o alto do bafo pega sol
     cor *= 0.86 + 0.30 * smoothstep(-0.7, 0.8, vQ.y + (nuvem - 0.5));

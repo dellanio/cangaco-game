@@ -1,6 +1,6 @@
 // O tamanho e a forca de cada resposta do golpe, e a conta que diz quanto dela se ve na tela. O shader das particulas le as mesmas
 // constantes: o que o teste mede e o que a placa desenha.
-export const JEITO = { bafo: 0, poeira: 1, lasca: 2, fagulha: 3, chama: 4, estrela: 5, arco: 6, talho: 7, estocada: 8, jato: 9, quebra: 10, cova: 11 } as const;
+export const JEITO = { bafo: 0, chamine: 0.25, poeira: 1, lasca: 2, fagulha: 3, chama: 4, estrela: 5, arco: 6, talho: 7, estocada: 8, jato: 9, quebra: 10, cova: 11 } as const;
 
 /** Vista de longe, a resposta do golpe cresce em volta do proprio lugar: ate `CRESCE` a mais, entre estes dois zooms (pontos por celula). */
 export const CRESCE = 0.9;

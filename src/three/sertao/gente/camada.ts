@@ -101,6 +101,9 @@ export function criarCamadaDeGente(cena: Scene, a: Ambiente, acervo: Acervo, fra
           vivos.set(id, c);
         }
         andar(c, g, clipesDe(c), HZ, apanharam.has(id), escaparam.has(id), apanharam.get(id) ?? null);
+        if (c.jeito === 'civil' && g.clipe === null && c.desdeAPancada > 6 && c.desdeOSusto > 6) {
+          acompanharRua(c, visao.estradas);
+        }
       }
       sujo = true;
     },
@@ -129,4 +132,15 @@ export function criarCamadaDeGente(cena: Scene, a: Ambiente, acervo: Acervo, fra
     get fatias() { return [corpos.fatias, cargas.fatias]; },
     descartar() { corpos.descartar(); cargas.descartar(); },
   };
+}
+
+/** Duas mãos de circulação no desenho. O centro da célula continua sendo o destino da regra. */
+export function acompanharRua(c: Pick<Corpo, 'x0' | 'z0' | 'x1' | 'z1' | 'dx0' | 'dz0' | 'dx1' | 'dz1'>, ruas: VisaoLocal['estradas']): void {
+  const x = c.x1 - c.x0, z = c.z1 - c.z0;
+  const passo = Math.hypot(x, z);
+  const naRua = passo > 0.012 && ruas[`${Math.floor(c.x1)},${Math.floor(c.z1)}`];
+  const lado = naRua ? 0.185 / passo : 0;
+  // A mão direita da marcha muda aos poucos nas curvas e cede ao parar.
+  c.dx1 = 0.56 * c.dx0 - 0.44 * z * lado;
+  c.dz1 = 0.56 * c.dz0 + 0.44 * x * lado;
 }
