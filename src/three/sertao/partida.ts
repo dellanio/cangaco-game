@@ -1,4 +1,4 @@
-import { identificarComandante, rumoDaTropa } from './visao/comandante';
+import { enquadrarPosto, identificarComandante, rumoDaTropa } from './visao/comandante';
 import { afastarMesa } from './visao/mesa';
 import { INCLINACAO, projetar } from './visao/camera';
 import { comporEntrada, aberturaDaMesa } from "./visao/abertura";
@@ -148,6 +148,7 @@ export function iniciarPartida(o: OpcoesDaPartida): void {
     gravador: () => origem.gravador(),
     aoMudar: (ouvinte) => origem.aoMudar(ouvinte),
     substituir(estado) {
+      fecharPanorama();
       palco.reiniciar();
       entrada.aoSairDoMapa();
       ferramenta.cancelar();
@@ -306,7 +307,7 @@ export function iniciarPartida(o: OpcoesDaPartida): void {
     abrir(() => { if (andava) laco.retomar(); });
   }
   const objetivos = montarObjetivos(textosDoRoteiro, {
-    aoVerLugar(lugar) { palco.mostrarLugar(lugar); },
+    aoVerLugar(lugar) { verLugar(lugar); },
     aoReler() { comOJogoParado((aoFim) => { falas.reler(falasJaDitas(sessao.estado), aoFim); }); },
   });
   const faixaDePassos = o.guiada === true ? montarFaixaDePassos(gameData, ladoLocal) : null;
@@ -546,31 +547,52 @@ export function iniciarPartida(o: OpcoesDaPartida): void {
   retorno.id = 'voltar-a-tropa';
   retorno.title = 'Centralizar na tropa mais próxima do posto';
   let referencia: { gx: number; gy: number } | undefined;
-  retorno.addEventListener('click', () => { if (referencia) palco.centrarEm(referencia); });
-  function situarPosto(): void {
+  let idReferencia = '';
+  let anterior: typeof palco.vista | undefined;
+  let zoomPanorama = 0;
+  const bussola = document.createElement('div');
+  bussola.id = 'bussola-do-posto';
+  bussola.setAttribute('aria-hidden', 'true');
+  bussola.textContent = 'N';
+  function fecharPanorama(): void {
+    if (!anterior) return;
+    if (palco.vista.pxPorCelula === zoomPanorama) palco.definirZoom(anterior.pxPorCelula, anterior.inclinacao, anterior.azimute ?? 0);
+    palco.apagarLugar();
+    anterior = undefined;
+    bussola.remove();
+    rumos.classList.remove('panorama');
+    vistaDosRumos = undefined;
+    retorno.remove();
+  }
+  retorno.addEventListener('click', () => {
+    fecharPanorama();
+    if (referencia) palco.centrarEm(referencia);
+  });
+  function verLugar(lugar: { nome: string; gx: number; gy: number }): void {
+    fecharPanorama();
     const s = sessao.estado, posto = roteiroDosRumos?.lugares[0];
-    const cam = palco.vista;
     referencia = undefined;
-    if (s.fase?.id === 'fase-07-itabaiana' && posto && Math.hypot(cam.x - posto.gx - 0.5, cam.z - posto.gy - 0.5) < 6) {
+    if (s.fase?.id === 'fase-07-itabaiana' && posto && lugar.gx === posto.gx && lugar.gy === posto.gy) {
       let menor = Infinity;
       for (const id of s.unidades.ordem) {
         const u = s.unidades.porId[id];
         if (!u || u.lado !== ladoLocal || classeDaUnidade(u.tipo, gameData) !== 'militar') continue;
         const d = Math.hypot(u.gx - posto.gx, u.gy - posto.gy);
-        if (d < menor) { menor = d; referencia = u; }
+        if (d < menor) { menor = d; referencia = u; idReferencia = id; }
       }
-      if (referencia) {
-        const a = projetar(cam, posto.gx, 0, posto.gy);
-        const b = projetar(cam, referencia.gx, 0, referencia.gy);
-        if (b.x < 0 || b.x > cam.largura || b.y < 0 || b.y > cam.altura) {
-          const texto = rumoDaTropa(b.x - a.x, b.y - a.y, menor);
-          if (retorno.textContent !== texto) retorno.textContent = texto;
-          if (!retorno.isConnected) rumos.append(retorno);
-          return;
-        }
+      if (referencia && menor > 10) {
+        anterior = palco.vista;
+        const dx = referencia.gx - posto.gx, dz = referencia.gy - posto.gy;
+        const px = enquadrarPosto(anterior.largura, anterior.altura, dx, dz);
+        palco.mostrarLugar(lugar, { x: posto.gx + dx / 2 + 0.5, z: posto.gy + dz / 2 + 0.5, px });
+        zoomPanorama = px;
+        rumos.classList.add('panorama');
+        retorno.textContent = rumoDaTropa(dx, dz, menor) + ' · Voltar';
+        rumos.append(bussola, retorno);
+        return;
       }
     }
-    retorno.remove();
+    palco.mostrarLugar(lugar);
   }
   function marcarComandante(): void {
     const s = sessao.estado;
@@ -606,7 +628,12 @@ export function iniciarPartida(o: OpcoesDaPartida): void {
         placa.type = 'button';
         placa.hidden = true;
         placa.textContent = String(i + 1) + ' · ' + lugar.nome;
-        placa.addEventListener('click', () => { palco.mostrarLugar(lugar); });
+        if (placa.classList.contains('posto-do-comandante')) {
+          const acao = document.createElement('small');
+          acao.textContent = 'Ver posto no mapa';
+          placa.append(acao);
+        }
+        placa.addEventListener('click', () => { verLugar(lugar); });
         rumos.append(placa);
         return placa;
       });
@@ -638,7 +665,17 @@ export function iniciarPartida(o: OpcoesDaPartida): void {
     const vistaAtual = vistaEmTiles();
     atualizarRumos(vistaAtual);
     marcarComandante();
-    situarPosto();
+    if (anterior) {
+      const u = sessao.estado.unidades.porId[idReferencia];
+      const posto = roteiroDosRumos?.lugares[0];
+      if (!u || u.lado !== ladoLocal || !posto || palco.vista.pxPorCelula !== zoomPanorama) fecharPanorama();
+      else {
+        referencia = u;
+        const dx = u.gx - posto.gx, dz = u.gy - posto.gy;
+        const texto = rumoDaTropa(dx, dz, Math.hypot(dx, dz)) + ' · Voltar';
+        if (texto !== retorno.textContent) retorno.textContent = texto;
+      }
+    }
     som.quadro(agoraMs, sessao.estado, vistaAtual);
     liberarCampo(sessao.estado, vistaAtual, agoraMs);
     liberarDestino();

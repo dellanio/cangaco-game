@@ -11,7 +11,7 @@ export type TipoDeMarca = keyof typeof MARCA;
 
 const VERTICE = /* glsl */`
 ${GLSL_AMBIENTE}
-attribute vec4 iDe; attribute vec4 iForma; attribute vec4 iCor; attribute vec2 iMais;
+attribute vec4 iDe; attribute vec4 iForma; attribute vec4 iCor; attribute vec3 iMais;
 uniform float uFracao;
 varying vec2 vLigacao; varying vec2 vLocal; varying vec2 vMeia; varying vec4 vTinta; varying float vTipo; varying vec2 vMais;
 void main() {
@@ -48,12 +48,13 @@ void main() {
   if (iForma.w == 13.0) {
     // A barra não gira. iForma.z guarda a altura do pé. O mesmo quad
     // cobre a ligação até a âncora original, sem chamada extra.
-    float deslocamento = iMais.y;
-    q.y += 0.5 * (position.z * abs(deslocamento) - deslocamento);
-    vec2 barra = centro + quadro * (q + vec2(0.0, deslocamento));
+    vec2 delta = iMais.zy;
+    q += 0.5 * (position.xz * abs(delta) - delta);
+    vec2 barra = centro + quadro * (q + delta);
+    vLigacao = -delta;
     vMundo = vec3(barra.x, iForma.z, barra.y);
   }
-  vLocal = q; vMeia = iForma.xy; vTinta = iCor; vTipo = iForma.w; vMais = iMais;
+  vLocal = q; vMeia = iForma.xy; vTinta = iCor; vTipo = iForma.w; vMais = iMais.xy;
   gl_Position = projectionMatrix * viewMatrix * vec4(vMundo, 1.0);
 }`;
 
@@ -222,13 +223,13 @@ void main() {
     float miolo = 1.0 - smoothstep(-0.5, 0.5, (d + 1.1 * w) / w);
     float cheia = step(vLocal.x / vMeia.x * 0.5 + 0.5, vMais.x);
     cor = mix(vec3(0.02, 0.012, 0.008), mix(vec3(0.075, 0.045, 0.030), vTinta.rgb, cheia), miolo); a = dentro(d) * 0.96;
-    if (abs(vMais.y) > vMeia.y && d > 0.0) {
-      float fim = -vLocal.y * sign(vMais.y);
-      if (fim > vMeia.y && fim <= abs(vMais.y)) {
-        float fio = abs(vLocal.x) / max(fwidth(vLocal.x), 0.0001);
-        cor = mix(vec3(0.98, 0.79, 0.44), vec3(0.025, 0.014, 0.008), smoothstep(0.24, 0.75, fio));
-        a = 0.88 * (1.0 - smoothstep(0.56, 1.17, fio));
-      }
+    if (d > 0.0 && dot(vLigacao, vLigacao) > 0.00001) {
+      vec2 pixel = max(fwidth(vLocal), vec2(0.00001));
+      vec2 ponto = vLocal / pixel, alvo = vLigacao / pixel;
+      float t = clamp(dot(ponto, alvo) / dot(alvo, alvo), 0.0, 1.0);
+      float fio = length(ponto - t * alvo);
+      cor = mix(vec3(0.98, 0.79, 0.44), vec3(0.025, 0.014, 0.008), smoothstep(0.24, 0.75, fio));
+      a = 0.78 * (1.0 - smoothstep(0.56, 1.17, fio));
     }
   } else if (tipo == 16) {
     // a terra revolvida embaixo de quem caiu: beira torta, torrao claro
@@ -317,7 +318,7 @@ void main() {
   #include <colorspace_fragment>
 }`;
 
-const ATRIBUTOS = { iDe: 4, iForma: 4, iCor: 4, iMais: 2 } as const;
+const ATRIBUTOS = { iDe: 4, iForma: 4, iCor: 4, iMais: 3 } as const;
 
 export class Marcas {
   private readonly material: ShaderMaterial;
@@ -339,14 +340,14 @@ export class Marcas {
   }
   get quantos(): number { return this.lote.quantos; }
   limpar(): void { this.lote.limpar(); }
-  por(tipo: number, x0: number, z0: number, x1: number, z1: number, meiaX: number, meiaZ: number, giro: number, r: number, g: number, b: number, forca: number, mais = 0, jeito = 0): void {
+  por(tipo: number, x0: number, z0: number, x1: number, z1: number, meiaX: number, meiaZ: number, giro: number, r: number, g: number, b: number, forca: number, mais = 0, jeito = 0, lateral = 0): void {
     const n = this.lote.proximo();
     if (n < 0) return;
     const i = n * 4; const { iDe, iForma, iCor, iMais } = this.lote.dados as Record<keyof typeof ATRIBUTOS, Float32Array>;
     iDe[i] = x0; iDe[i + 1] = z0; iDe[i + 2] = x1; iDe[i + 3] = z1;
     iForma[i] = meiaX; iForma[i + 1] = meiaZ; iForma[i + 2] = giro; iForma[i + 3] = tipo;
     iCor[i] = r; iCor[i + 1] = g; iCor[i + 2] = b; iCor[i + 3] = forca;
-    iMais[n * 2] = mais; iMais[n * 2 + 1] = jeito;
+    iMais[n * 3] = mais; iMais[n * 3 + 1] = jeito; iMais[n * 3 + 2] = lateral;
   }
   enviar(): void { this.lote.enviar(); }
   descartar(): void { this.lote.descartar(); this.plano.dispose(); this.material.dispose(); }

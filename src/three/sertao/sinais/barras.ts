@@ -4,7 +4,7 @@ export interface Reserva { x: number; y: number; rx: number; ry: number }
 /** Procurar o vão mais próximo na vertical, mantendo o alinhamento do
  * soldado. Entre duas opções iguais, preferir o lado de cima do chapéu.
  * As reservas de outras barras são obrigatórias, as abas são secundárias. */
-export function separarBarra(b: Reserva, ocupadas: readonly Reserva[], abas: readonly Reserva[], altura: number): number {
+export function separarBarra(b: Reserva, ocupadas: readonly Reserva[], abas: readonly Reserva[], altura: number, limite = b.ry * 4 + 4): number {
   const min = b.ry + 1, max = altura - min;
   const origem = Math.max(min, Math.min(max, b.y));
   function vaga(sentido: number, respeitarAbas: boolean): number {
@@ -31,8 +31,27 @@ export function separarBarra(b: Reserva, ocupadas: readonly Reserva[], abas: rea
     const cima = vaga(-1, respeitar), baixo = vaga(1, respeitar);
     const melhor = Math.abs(cima - origem) <= Math.abs(baixo - origem) ? cima : baixo;
     // Não atravessar uma fileira inteira só para desviar de uma aba.
-    if (Number.isFinite(melhor) && (!respeitar || Math.abs(melhor - origem) <= b.ry * 4 + 4)) return melhor;
+    if (Number.isFinite(melhor) && (!respeitar || Math.abs(melhor - origem) <= limite)) return melhor;
   }
   // Uma coluna completamente cheia ainda recebe todas as indicações.
   return origem;
+}
+
+/** Avalia a coluna do soldado e três pares de vãos laterais. O traço
+ * volta à âncora real. Uma barra nunca cede sua vaga a outra. */
+export function encaixarVida(b: Reserva, ocupadas: readonly Reserva[], corpos: readonly Reserva[], largura: number, altura: number): Reserva {
+  let melhor = { ...b, y: separarBarra(b, ocupadas, corpos, altura) };
+  let custo = Infinity;
+  for (const lado of [0, -1, 1, -2, 2, -3, 3]) {
+    const x = Math.max(b.rx + 1, Math.min(largura - b.rx - 1, b.x + lado * (b.rx + 2)));
+    const y = separarBarra({ ...b, x }, ocupadas, corpos, altura, 3 * b.rx);
+    const distancia = Math.abs(x - b.x) * 1.05 + Math.abs(y - b.y);
+    if (distancia >= custo) continue;
+    const cruza = (o: Reserva) => Math.abs(o.x - x) < o.rx + b.rx && Math.abs(o.y - y) < o.ry + b.ry;
+    if (ocupadas.some(cruza)) continue;
+    const valor = distancia + (corpos.some(cruza) ? 5 * b.rx : 0);
+    if (valor < custo) { melhor = { ...b, x, y }; custo = valor; }
+    if (custo === 0) break;
+  }
+  return melhor;
 }

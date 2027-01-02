@@ -68,7 +68,8 @@ export interface Palco {
   /** Quanto da janela a interface cobre em cada beira: a camera ganha essa folga alem da borda do mapa. */
   cobrir(beiras: Coberto): void;
   /** Leva a camera ao lugar e finca nele a placa com o nome, por uns segundos. */
-  mostrarLugar(lugar: LugarNoMapa): void;
+  mostrarLugar(lugar: LugarNoMapa, panorama?: { x: number; z: number; px: number }): void;
+  apagarLugar(): void;
   definirZoom(pxPorCelula: number, inclinacao?: number, azimute?: number): void;
   /** Soma tempo de jogo ao proximo quadro com o laco parado: a foto sai com a fumaca no ar e se repete igual. So para captura. */
   tempoDeFoto(ms: number): void;
@@ -425,7 +426,14 @@ export function montarPalco(o: OpcoesDoPalco): Palco {
       posicionarCamera({ ...vista, x, z: tile.gy + 0.5 });
       reverPonteiro();
     },
-    mostrarLugar(lugar) { palco.centrarEm(lugar); placaDoLugar.fincar(lugar, performance.now()); },
+    mostrarLugar(lugar, panorama) {
+      if (panorama) {
+        posicionarCamera({ ...vista, x: panorama.x, z: panorama.z, pxPorCelula: panorama.px, azimute: 0, inclinacao: 52 });
+        reverPonteiro();
+      } else palco.centrarEm(lugar);
+      placaDoLugar.fincar(lugar, performance.now(), !!panorama);
+    },
+    apagarLugar() { placaDoLugar.apagar(); },
     definirZoom(px, inclinacao = vista.inclinacao, azimute = vista.azimute ?? 0) {
       posicionarCamera({ ...vista, azimute, inclinacao: Math.min(INCLINACAO.max, Math.max(INCLINACAO.min, inclinacao)),
         pxPorCelula: Math.min(PX_POR_CELULA.max, Math.max(PX_POR_CELULA.min, px)) }); },

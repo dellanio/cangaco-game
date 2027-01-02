@@ -53,7 +53,7 @@ export function montarAvisoNoChao(vidro: HTMLElement): AvisoNoChao {
 
 export const PLACA_DO_LUGAR_MS = 6000;
 export interface LugarNoMapa { readonly nome: string; readonly gx: number; readonly gy: number }
-export interface PlacaDoLugar { fincar(l: LugarNoMapa, agoraMs: number): void; quadro(agoraMs: number, onde: (x: number, z: number) => { readonly x: number; readonly y: number }): void; apagar(): void; readonly nome: string | null }
+export interface PlacaDoLugar { fincar(l: LugarNoMapa, agoraMs: number, fixo?: boolean): void; quadro(agoraMs: number, onde: (x: number, z: number) => { readonly x: number; readonly y: number }): void; apagar(): void; readonly nome: string | null }
 
 /** K-TELA-ROTEIRO-DA-CAMPANHA — a placa que o botao do lugar finca no ponto dele: no escuro da nevoa, e ela que diz onde se chegou. So o nome. */
 export function montarPlacaDoLugar(vidro: HTMLElement): PlacaDoLugar {
@@ -68,7 +68,7 @@ export function montarPlacaDoLugar(vidro: HTMLElement): PlacaDoLugar {
   return {
     get nome() { return atual === null ? null : atual.l.nome; },
     apagar,
-    fincar(l, agoraMs) { atual = { l, ate: agoraMs + PLACA_DO_LUGAR_MS }; tabua.textContent = l.nome; caixa.hidden = false; },
+    fincar(l, agoraMs, fixo) { atual = { l, ate: fixo ? Infinity : agoraMs + PLACA_DO_LUGAR_MS }; tabua.textContent = l.nome; caixa.hidden = false; },
     quadro(agoraMs, onde) {
       if (atual === null) return;
       if (agoraMs > atual.ate) { apagar(); return; }

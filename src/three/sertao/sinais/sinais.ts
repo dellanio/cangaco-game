@@ -4,7 +4,7 @@ import { previaDeAlcance } from '../../../tela/alcance-de-colheita';
 import { noEixoDaVista, projetar } from '../visao/camera';
 import type { Vista } from '../visao/camera';
 import { lugarDaInsignia } from './insignias';
-import { separarBarra } from './barras';
+import { encaixarVida } from './barras';
 import type { Reserva } from './barras';
 import { faixaDaVida } from '../../../tela/faixa-da-vida';
 import { gameData } from '../../../sim/data';
@@ -140,6 +140,7 @@ export function criarSinais(cena: Scene, a: Ambiente, fracao: IUniform<number>, 
     const folga = Math.max(0, 1.16 / Math.tan(rad) - 0.92);
     const fila: { c: Corpo; falta: number; nivel: number; b: Reserva }[] = [];
     const abas: (Reserva & { lado: number })[] = [], ocupadas: Reserva[] = [];
+    const corpos: Reserva[] = [];
     const selecionados = new Set(mao.tropa);
     // Sem seleção só as insígnias distantes precisam da projeção dos corpos.
     const medir = selecionados.size > 0 || (pxPorCelula < DE_LONGE_PX && bandos.length > 0);
@@ -149,10 +150,15 @@ export function criarSinais(cena: Scene, a: Ambiente, fracao: IUniform<number>, 
       const nivel = altura(x, z);
       const p = projetar(vista, x, nivel, z);
       const m = meiaDaVida(pxPorCelula, montado);
-      const b = { x: p.x, y: p.y - escala * (acimaDoChapeu(montado) + folga), rx: m.x * pxPorCelula, ry: m.z * escala };
+      const b = { x: p.x, y: p.y - escala * (acimaDoChapeu(montado) + folga), rx: Math.min(m.x * pxPorCelula, montado ? 15 : 11), ry: Math.min(m.z * escala, 2.2) };
       // Só os corpos visíveis participam. Fora do quadro, a marca
       // continua na sua âncora em vez de se prender à borda da tela.
       if (p.x + b.rx >= 0 && p.x - b.rx <= vista.largura && b.y >= -escala * 1.4 && b.y <= vista.altura) {
+        if (selecionados.size) {
+          const topo = b.y + escala * 0.12;
+          const base = p.y - escala * 0.06;
+          corpos.push({ x: p.x, y: (topo + base) / 2, rx: pxPorCelula * 0.265, ry: (base - topo) / 2 });
+        }
         abas.push({ lado: c.lado, x: p.x, y: b.y + escala * 0.31, rx: pxPorCelula * 0.15, ry: escala * 0.12 });
       }
       if (!selecionados.has(c.id)) continue;
@@ -163,16 +169,18 @@ export function criarSinais(cena: Scene, a: Ambiente, fracao: IUniform<number>, 
     }
     for (const { c, falta, nivel, b } of fila) {
       const s = -acimaDoChapeu(c.familia === 'montado') - folga;
-      let desvio = 0;
+      let desvio = 0, lateral = 0;
       if (b.x + b.rx >= 0 && b.x - b.rx <= vista.largura && b.y >= s * escala && b.y <= vista.altura) {
-        const y = separarBarra(b, ocupadas, abas, vista.altura);
+        const { x, y } = encaixarVida(b, ocupadas, corpos, vista.largura, vista.altura);
+        lateral = (x - b.x) / pxPorCelula;
+        b.x = x;
         desvio = (y - b.y) / escala;
         b.y = y;
         ocupadas.push(b);
       }
       const cor = VIDA[faixaDaVida(1 - falta)];
       const acima = noEixoDaVista(vista, 0, s);
-      vidas.por(MARCA.vida, c.x0 + acima.x, c.z0 + acima.z, c.x1 + acima.x, c.z1 + acima.z, b.rx / pxPorCelula, b.ry / escala, nivel, cor[0], cor[1], cor[2], 1, 1 - falta, desvio);
+      vidas.por(MARCA.vida, c.x0 + acima.x, c.z0 + acima.z, c.x1 + acima.x, c.z1 + acima.z, b.rx / pxPorCelula, b.ry / escala, nivel, cor[0], cor[1], cor[2], 1, 1 - falta, desvio, lateral);
     }
     desenharBandos(vista, ocupadas, abas);
     for (const r of emReza) {

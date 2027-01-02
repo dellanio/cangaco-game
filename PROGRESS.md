@@ -4512,3 +4512,7 @@ Corrigidas as quatro coberturas da rv19. A guarda ganhou articulação do antebr
 ### RV58 — Vigia e saída para marcha
 
 Dois ciclos de guarda derivados do esqueleto, com empunhadura comum e transição de tronco e tecido. [Vídeo, capturas e cinco pareceres](docs/refinamento-visual/evidencias/RV58/estudo.md). Publicada a quarta rodada, 25/30 e 8,3 em arte. A quinta tentativa recebeu 23/30 e 7,7 e foi descartada. Aceite visual pendente. Priorizar sobreposição de barras e armas em grupos selecionados.
+
+### RV59 — Leitura da fileira e orientação em Itabaiana
+
+Barras restritas à seleção com busca de espaço na vertical e nas laterais. Consulta do posto com tropa em quadro e retorno ao zoom anterior. [Comparação, vídeo e sete avaliações](docs/refinamento-visual/evidencias/RV59/estudo.md). Publicada a quarta rodada com 26/30 e 8,7 em arte. Aceite visual pendente. Priorizar silhuetas nas fileiras e orientação pela trilha explorada.

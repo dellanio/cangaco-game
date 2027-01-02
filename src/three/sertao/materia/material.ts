@@ -86,9 +86,9 @@ export function criarMaterial(nome: string, a: Ambiente, t: Trechos, opcoes: Mes
         // de exploração. A câmera ortográfica mira o chão a 160 unidades.
         float trajeto = max(0.0, vViewPosition.z - 158.0);
         // O ar úmido reduz o contraste progressivamente nas fachadas distantes.
-        float coluna = trajeto * (0.012 + 0.012 * uMolhado) + 0.068 * smoothstep(1.5, 11.0, trajeto);
+        float coluna = trajeto * (0.012 + 0.012 * uMolhado) + 0.165 * smoothstep(0.5, 16.0, trajeto);
         float ar = 1.0 - exp(-coluna);
-        vec3 horizonte = mix(vec3(0.40, 0.32, 0.24), vec3(0.24, 0.34, 0.43), uMolhado);
+        vec3 horizonte = mix(vec3(0.345, 0.306, 0.261), vec3(0.24, 0.34, 0.43), uMolhado);
         saida = mix(saida, horizonte, min(0.42, ar) * ${nome === 'gente' || nome === 'carga' ? '0.28' : '1.0'});
         outgoingLight = ${t.clara === undefined ? 'comNevoa(saida)' : `${t.clara} ? saida : comNevoa(saida)`}; diffuseColor.a = opaco;${t.naBeira === true ? ' outgoingLight = naBeira(outgoingLight);' : ''}
         #include <opaque_fragment>`);

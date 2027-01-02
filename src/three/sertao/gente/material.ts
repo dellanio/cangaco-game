@@ -201,12 +201,12 @@ mat3x4 ossoAgora(int osso) {
   ${carga ? '' : `// Engrossar hastes e abas pela normal sem mexer no eixo do gesto.
   float arma = float(aDados.y == 1.0 && classe != 0);
   float aba = float(aOssos.x == 2.0 && aMarca.x == 0.0 && position.y > 0.80);
-  float espessura = arma * (classe == 2 ? 0.008 : 0.016) + aba * 0.013;
+  float espessura = arma * (classe == 2 ? 0.008 : 0.010) + aba * 0.013;
   // Na fachada o gesto disputa poucos pixels com as vigas. Preservar pés e pivôs.
   if (posto) espessura += aDados.y == 1.0 ? 0.012 : 0.018 * smoothstep(0.1, 0.38, p.y);
   p += n * espessura * smoothstep(0.05, 0.90, deLonge());`}
   // Mesma largura na roupa, arma e carga. A passada no eixo z continua ligada à distância.
-  float porte = (flags & 1024) != 0 ? mix(0.82, 1.01, fract(iDe.w * 31.7)) : mix(0.86, 1.17, fract(iDe.w * 31.7));
+  float porte = (flags & 1024) != 0 ? mix(0.80, 0.97, fract(iDe.w * 31.7)) : mix(0.86, 1.17, fract(iDe.w * 31.7));
   // Perfis de ombros retos ou afunilados. O mesmo corte vale na
   // camisa e no gibão, sem deslocar a boca da arma do atirador.
   float ombro = smoothstep(0.42, 0.65, p.y) * (1.0 - smoothstep(0.70, 0.84, p.y));

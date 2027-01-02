@@ -781,8 +781,63 @@
 #gibao #rumos-da-campanha #voltar-a-tropa {
   position: fixed;
   left: 50%;
-  top: calc(50% + 34px);
+  top: 76%;
   transform: translateX(-50%);
   border-radius: 16px;
   border-color: #ecc282;
 }
+
+/* A placa identifica o lugar público. O nome sobre o cavaleiro só
+   aparece quando ele está no campo de visão. */
+#gibao #rumos-da-campanha button.posto-do-comandante {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 3px 9px;
+  text-align: left;
+  background: linear-gradient(105deg, #512216, #893913);
+  border-left: 4px solid #efbd64;
+}
+#gibao #rumos-da-campanha button.posto-do-comandante[hidden] { display: none; }
+#gibao #rumos-da-campanha .posto-do-comandante small {
+  grid-column: 2;
+  grid-row: 2;
+  font: 13px/1.15 var(--fonte-corpo);
+  color: #ffdfa0;
+}
+#gibao #rumos-da-campanha .posto-do-comandante::before,
+#gibao #rumos-da-campanha .posto-do-comandante::after {
+  grid-row: 1 / 3;
+  align-self: center;
+  color: #ffd27c;
+  font-size: 21px;
+}
+#gibao #rumos-da-campanha .posto-do-comandante::after { grid-column: 3; }
+#gibao #rumos-da-campanha .posto-do-comandante[data-lado="oeste"]::before { content: attr(data-rumo); }
+
+/* A consulta usa o norte para cima. Os outros destinos continuam
+   acessíveis na folha de objetivos, fora da placa do posto. */
+#gibao #rumos-da-campanha.panorama button[data-lado] { display: none; }
+#gibao #bussola-do-posto {
+  position: fixed;
+  left: 50%;
+  top: 46%;
+  transform: translate(-50%, -50%);
+  width: 114px;
+  height: 114px;
+  border: 4px double #593011a8;
+  border-radius: 50%;
+  color: #411f0f;
+  font: 700 17px/1.25 var(--fonte-display);
+  text-align: center;
+  text-shadow: 0 1px #ffdb96;
+  background: radial-gradient(circle, #f3d99a80 0 46%, transparent 47% 61%, #f3ce8c85 62%);
+  box-shadow: 0 0 0 1px #ffdb9680, inset 0 0 0 1px #ffdb9680;
+}
+#gibao #bussola-do-posto::before, #gibao #bussola-do-posto::after {
+  content: "";
+  position: absolute;
+  inset: 19%;
+  clip-path: polygon(50% 0, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0 50%, 42% 42%);
+  background: conic-gradient(#a44521 0deg 45deg, #f4cc80 45deg 90deg, #492611 90deg 180deg, #dbaa65 180deg 270deg, #492611 270deg);
+}
+#gibao #bussola-do-posto::before { transform: rotate(45deg) scale(0.72); }

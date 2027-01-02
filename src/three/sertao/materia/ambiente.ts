@@ -99,14 +99,14 @@ vec3 comNevoa(vec3 cor) {
   // Transição de pigmento na margem interna. O lado desconhecido continua opaco.
   vec3 margem = vec3(0.29, 0.209, 0.117) * (0.84 + grao * 0.38);
   vec3 mapa = mix(lembranca, cor, visto);
-  mapa = mix(margem, mapa, smoothstep(0.54, 1.0, n.g + grao * 0.036));
+  mapa = mix(margem, mapa, smoothstep(0.44, 1.0, n.g + grao * 0.036));
   if (sabido >= 1.0 && n.a >= 0.999) return mapa;
   vec3 papel = papelDaCampanha(grao);
   // B mede a distância ao contorno. A máscara exata no centro da
   // célula mantém a terra desconhecida opaca mesmo numa reentrância.
   float distancia = clamp(n.b + 0.11 * grao, 0.0, 1.0);
   float lavagem = 1.0 - smoothstep(0.0, 0.92, distancia);
-  vec3 areia = mix(vec3(0.225, 0.155, 0.091), margem, 1.0 - smoothstep(0.0, 0.57, distancia));
+  vec3 areia = mix(vec3(0.252, 0.182, 0.109), margem, 1.0 - smoothstep(0.0, 0.72, distancia));
   // Curvas de tinta sobre a distância à fronteira explorada.
   float faixa = abs(fract(4.0 * distancia + 0.12 * grao) - 0.5);
   float tinta = (1.0 - smoothstep(0.02, 0.10, faixa)) * lavagem;
