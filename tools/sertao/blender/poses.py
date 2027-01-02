@@ -236,6 +236,7 @@ CANO = pose(maoD=(-.12, -.13, .47), maoE=(.07, -.20, .57), cotE=(.8, .1, -.5), a
 BODOQUE = pose(maoE=(.18, -.12, .50), maoD=(-.17, -.05, .43), arma2=(.05, -.35, 1), peD=(-.075, .03, .055), peE=(.07, -.03, .055))
 # parado, cada papel tem o porte dele: e isso, com o chapeu e a arma, que se le de longe (K-ARTE-SILHUETA-POR-ARMA)
 DE_PE = {
+
     'lamina': pose(LAMINA, quadril=(0, 0, -.035), maoD=(-.27, -.13, .50), maoE=(.26, -.06, .50), cotE=(1, .4, 0), arma=(-.80, -.55, .35), peD=(-.125, .05, .055), peE=(.12, -.06, .055), tronco=(7, 0, 0)),
     'haste': pose(HASTE, maoD=(-.22, -.10, .56), arma=(-.24, -.06, 1), maoE=(.15, -.02, .42), peD=(-.055, .0, .055), peE=(.055, -.01, .055), tronco=(-2, 0, 0)),
     'cano': pose(CANO, maoD=(-.16, -.15, .50), maoE=(.12, -.17, .52), arma=(1, -.10, .10), peD=(-.09, .04, .055), peE=(.09, -.04, .055)),
@@ -529,7 +530,57 @@ def lavar(t):
                 tronco=(31+3*math.cos(a),0,6*math.sin(a)),cabeca=(-10,0,-5*math.sin(a)),quadril=(0,.02,-.042))
 
 
+def debulhar(t):
+    a=pose(CIVIL,maoD=(-.11,-.24,.38),maoE=(.07,-.24,.39),tronco=(34,0,0))
+    b=pose(a,maoD=(-.09,-.20,.65),maoE=(.08,-.20,.62),tronco=(8,0,-6))
+    c=pose(b,maoD=(-.04,-.23,.47),maoE=(.07,-.20,.60),tronco=(18,0,7))
+    return chaves(t,[(0,a),(.28,b),(.42,c),(.51,b),(.68,c),(.88,a)])
+
+
+def moer(t):
+    a=2*math.pi*t
+    x=.12*math.sin(a-.39)
+    y=-.34+.12*math.cos(a-.39)
+    return pose(CIVIL,maoD=(x-.035,y,.495),maoE=(x+.035,y,.50),
+                tronco=(26-12*math.cos(a-.39),0,20*x/.12),cabeca=(-8,0,0))
+
+
+def fatiar(t):
+    a=pose(CIVIL,maoD=(-.10,-.15,.72),maoE=(.12,-.24,.50),arma=(0,-1,.52),tronco=(9,0,-8))
+    b=pose(a,maoD=(-.055,-.22,.49),arma=(0,-1,-.22),tronco=(23,0,3))
+    c=pose(b,maoD=(-.06,-.14,.50),maoE=(.16,-.22,.53),tronco=(19,0,7))
+    return chaves(t,[(0,a),(.09,a),(.41,b,'golpe'),(.49,b),(.67,c),(.92,a)])
+
+
+def distribuir(t):
+    a=pose(CIVIL,maoD=(-.18,-.15,.42),maoE=(.015,-.17,.42),tronco=(29,0,-18))
+    b=pose(a,maoD=(-.07,-.23,.61),maoE=(.07,-.23,.61),tronco=(12,0,0))
+    c=pose(b,maoD=(-.14,-.34,.39),maoE=(.14,-.34,.40),tronco=(34,0,0))
+    d=pose(c,maoD=(-.19,-.20,.42),maoE=(.18,-.18,.45),tronco=(16,0,12))
+    return chaves(t,[(0,a),(.32,b),(.55,c),(.69,d),(.79,d)])
+
+
+def remendar(t):
+    a=pose(CIVIL,maoD=(-.09,-.29,.55),maoE=(.08,-.28,.60),tronco=(16,0,0))
+    b=pose(a,maoD=(.02,-.29,.62),maoE=(.07,-.27,.57),tronco=(21,0,7))
+    c=pose(b,maoD=(-.18,-.14,.73),maoE=(.10,-.19,.64),tronco=(3,0,-14))
+    return chaves(t,[(0,a),(.22,b),(.34,a),(.49,b),(.72,c),(.8,c)])
+
+
+def prensar(t):
+    a=pose(CIVIL,maoD=(-.10,-.14,.49),maoE=(.07,-.24,.52),tronco=(13,0,0))
+    b=pose(a,maoD=(-.10,-.30,.49),maoE=(.07,-.39,.52),tronco=(32,0,5))
+    c=pose(b,maoD=(-.14,-.21,.60),maoE=(.13,-.25,.64),tronco=(18,0,-4))
+    return chaves(t,[(0,a),(.54,b),(.66,b),(.81,c)])
+
+
 PE = {
+    'civil.debulhar': (debulhar, 30, 1.65, True, None),
+    'civil.moer': (moer, 30, 1.9, True, None),
+    'civil.fatiar': (fatiar, 30, 1.56, True, None),
+    'civil.distribuir': (distribuir, 30, 1.92, True, None),
+    'civil.remendar': (remendar, 30, 1.45, True, None),
+    'civil.prensar': (prensar, 30, 1.78, True, None),
     'civil.rachar': (lambda t: talhar(t,.48,.29,19,.89), 34, 1.78, True, .43),
     'civil.lavrar': (lambda t: talhar(t,.505,.24,8,.745), 24, 1.12, True, .43),
     'civil.extrair': (lambda t: talhar(t,.395,.27,14,.81), 28, 1.58, True, .43),

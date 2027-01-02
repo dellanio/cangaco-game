@@ -174,6 +174,15 @@ describe('K-ARTE-TRINTA-PREDIOS', () => {
   });
 
   it('nenhuma parte fica sem jeito de andar, e so a bandeira ondula', () => {
+    const rural: Readonly<Record<string, readonly [string, number]>> = {
+      farm: ['espiga', ANDAR.espiga], mill: ['mo', ANDAR.giraDeitada], butchers: ['corte', ANDAR.corte],
+      swine_farm: ['racao', ANDAR.racao], fishermans: ['rede', ANDAR.rede], wineyard: ['cana', ANDAR.cana],
+    };
+    for (const [id, [nome, andar]] of Object.entries(rural)) {
+      const parte = casa(id).partes['4']!;
+      expect(parte?.nome, id).toBe(nome);
+      expect(andarDaParte(parte), id).toBe(andar);
+    }
     expect(casa('bakery').partes['4']?.nome).toBe('massa');
     expect(casa('stables').partes['5']?.nome).toBe('feixe');
     expect(casa('stables').partes['6']?.nome).toBe('cabeca');
@@ -181,6 +190,7 @@ describe('K-ARTE-TRINTA-PREDIOS', () => {
     for (const [id, m] of acervo.predios) for (const [n, p] of Object.entries(m.partes)) {
       expect(andarDaParte(p), `${id}: ${p.nome}`).not.toBe(ANDAR.parada);
       expect(andarDaParte(p) === ANDAR.bandeira, `${id}: ${p.nome}`).toBe(p.nome === 'bandeira');
+      if (n === '4' && rural[id]) continue;
       if (n === '4' && ['woodcutters', 'sawmill', 'quarry', 'coal_mine', 'iron_mine', 'gold_mine'].includes(id)) {
         const nome = id === 'sawmill' ? 'tora' : id === 'gold_mine' ? 'bateia' : 'lasca';
         expect(p.nome).toBe(nome);

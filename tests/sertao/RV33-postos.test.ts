@@ -53,6 +53,12 @@ describe('RV33 • trabalhadores na fachada', () => {
   it.each([
     ['bakery', 'amassar'], ['stables', 'alimentar'], ['woodcutters', 'rachar'], ['sawmill', 'conduzir'],
     ['quarry', 'lavrar'], ['coal_mine', 'extrair'], ['iron_mine', 'desbastar'], ['gold_mine', 'lavar'],
+    ['farm', 'debulhar'],
+    ['mill', 'moer'],
+    ['butchers', 'fatiar'],
+    ['swine_farm', 'distribuir'],
+    ['fishermans', 'remendar'],
+    ['wineyard', 'prensar'],
   ] as const)('%s usa o mestre só durante produção interna', (tipo, gesto) => {
     const coleta = gameData.producao.receitas[tipo]?.colheita;
     const producao = aCasa(casa(tipo)).producao!;

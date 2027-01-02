@@ -477,21 +477,43 @@ def quartel(m):
 @predio('swine_farm', 4, 3)
 def curral(m):
     """O curral dos bodes: cerca de varas em volta, o chiqueiro baixo de palha no fundo, o cocho e tres bodes soltos."""
-    m.alto = 0.9
-    x0, x1, y0, y1, z0, z1 = -1.74, 0.02, 0.32, 1.28, 0.08, 0.86
-    alicerce(m, x0, x1, y0, y1, z0)
-    casa(m, x0, x1, y0, y1, z0, z1, 'taipa', sul=[(0.60, 1.16, 0.0, 0.66, 'vao')], tom=(0.98, 0.90, 0.82))
-    for a, b in (((x1, y0), (x1, y1)), ((x0, y1), (x0, y0))): empena(m, a, b, z1, 1.34, 'taipa', tom=(0.98, 0.90, 0.82))
-    telhado_duas_aguas(m, x0, x1, y0, y1, z1, 1.34, 'palha', beiral=0.15, oitao=0.14, tom=0.80)
+    from producao_rural import cocho, traves
+    m.alto=1.35
+    x0,x1,y0,y1=-1.76,.24,-.07,1.25
+    if m.nivel<2: alicerce(m,x0,x1,y0,y1,.08)
+    t=casa(m,x0,x1,y0,y1,.08,1.12,'taipa',sul=[(.62,1.43,0,.90,'vao')],tom=(1.14,1.02,.85))
+    empena(m,(x0,y0),(x1,y0),1.12,1.85,'taipa',tom=t)
+    traves(m,x0,x1,-.12,1.12,1.85)
+    telhado_duas_aguas(m,x0,x1,y0,y1,1.12,1.85,'palha',eixo='y',beiral=.12,oitao=.08,tom=.85)
+    if m.nivel<2:
+        telhado_uma_agua(m,.26,1.79,.49,1.23,.91,1.07,'palha',beiral=.06,oitao=.06,tom=.88)
+        with m.fase('esqueleto'):
+            for x in (.34,1.72):
+                m.vara((x,.5,0),(x,.5,.95),.057,lados=5)
+                m.vara((x,1.18,0),(x,1.18,1.1),.054,lados=5)
+            for x in (-1.16,-.33): m.caixa(x-.054,x+.054,-.17,-.04,.02,1.14,'tronco')
+    with m.fase('parede'):
+        cerca(m,[(.35,1.22),(1.82,1.22),(1.82,-.97),(.32,-.97)],.53,3,.63)
+        if not m.nivel:
+            cerca(m,[(-.35,-.97),(-1.81,-.97),(-1.81,.07)],.52,3,.54)
+            for x in (-1.46,-.035):
+                m.caixa(x-.13,x+.13,-.13,-.06,.54,.81,'liso',tom=ESCURO)
+                for i in range(3): m.vara((x-.09+.09*i,-.14,.52),(x-.09+.09*i,-.14,.84),.018,lados=5)
+            m.vara((.32,-.27,0),(.32,-.27,.67),.049,lados=6)
+    cocho(m,-.28,-.62,.51)
+    if not m.nivel:
+        cocho(m,-1.51,-.44,.42)
+        cocho(m,1.19,.75,.71)
+        telhado_uma_agua(m,-1.81,-1.19,-.53,-.04,.64,.86,'palha',beiral=.035,oitao=.025)
     with m.fase('objeto'):
-        cerca(m, [(0.10, 1.26), (1.82, 1.26), (1.82, -0.82), (0.34, -0.82)], 0.50, 3, 0.40)
-        cerca(m, [(-0.34, -0.82), (-1.82, -0.82), (-1.82, 0.30)], 0.50, 3, 0.40)
-        # o cocho cheio de milho
-        m.caixa(0.54, 1.42, 0.62, 0.86, 0, 0.18, 'tronco', tom=(1.1,) * 3, chanfro=0.02 if m.nivel == 0 else 0)
-        m.quadro((0.58, 0.65, 0.185), (1.38, 0.65, 0.185), (1.38, 0.83, 0.185), (0.58, 0.83, 0.185), 'liso', tom=liso('#d9ae4c'))
-        claro, malhado, escuro = linear('#cdb48c'), linear('#8a5a3a'), linear('#3c2a20')
-        for x, y, g, pelo in ((1.02, 0.36, math.pi, claro), (-0.98, -0.28, 0.7, malhado), (1.30, -0.30, -0.9, linear('#e2d6bd'))) if m.nivel < 2 else ((1.02, 0.36, math.pi, claro), (-0.98, -0.28, 0.7, malhado)):
-            with m.em(Matrix.Translation((x, y, 0)) @ Matrix.Rotation(g, 4, 'Z')): bicho(m, pelo, escuro, 0.36, 0.42, True)
+        escuro=linear('#3c2a20')
+        for x,y,g,cor in ([(.09,-.57,-1.57,'#d8b991'),(1.16,.37,3.14,'#904d25'),(1.34,-.42,-.9,'#e3dacb')] if not m.nivel else [(.09,-.57,-1.57,'#d8b991')]):
+            with m.em(Matrix.Translation((x,y,0)) @ Matrix.Rotation(g,4,'Z')):
+                bicho(m,linear(cor),escuro,.38,.43,True)
+        if m.nivel<2:
+            with m.parte(4,(-.30,-.61,.23),(0,0,1),'racao'):
+                for i in range(6):
+                    m.vara((-.42+i*.04,-.62,.22),(-.40+i*.04,-.60,.28+.018*(i%2)),.028,mat='palha',lados=4,pontas=False)
     bandeira(m, x0 - 0.08, y1 + 0.02, 0.0, 1.95)
     andaime(m, x0, x1, y0, y1, 0.9)
     entulho(m, -1.6, 0.0, 0.3, 1.2, 10)

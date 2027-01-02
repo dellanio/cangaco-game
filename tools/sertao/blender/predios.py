@@ -5,6 +5,7 @@ from mathutils import Matrix, Vector
 
 from casa import (ESCURO, alicerce, andaime, bandeira, barril, caixote, cerca, empena, entulho, esqueleto, faixa_do_bando, fumaca,
                   liso, palha_quatro_aguas, parede, pote, saco, telhado_duas_aguas, telhado_quatro_aguas, telhado_uma_agua, toras)
+from producao_rural import estrado, traves
 from malha import lados_da_volta, linear
 
 PREDIOS = {}
@@ -71,43 +72,50 @@ def armazem(m):
 
 @predio('mill', 3, 3)
 def moinho(m):
-    """Casa de moagem alta e estreita, com a roda de transmissao de frente para o terreiro e a tremonha no telheiro."""
-    m.alto = 1.6
-    x0, x1, y0, y1, z0, z1 = -1.26, 0.22, -0.62, 1.24, 0.2, 1.58
-    alicerce(m, x0, x1, y0, y1, z0)
-    t = casa(m, x0, x1, y0, y1, z0, z1, 'taipa', tom=(0.94, 0.94, 0.97),
-             sul=[(0.46, 0.98, 0.0, 1.0, 'porta-azul')], oeste=[(0.7, 1.1, 0.55, 1.0, 'janela-azul')], leste=[(1.2, 1.5, 0.75, 1.1, 'janela-azul')])
-    empena(m, (x0, y0), (x1, y0), z1, 2.36, 'taipa', tom=t, furo=(0.13, -0.42))
-    empena(m, (x1, y1), (x0, y1), z1, 2.36, 'taipa', tom=t)
-    telhado_duas_aguas(m, x0, x1, y0, y1, z1, 2.36, 'telha', beiral=0.17, oitao=0.16, eixo='y')
-    faixa_do_bando(m, -0.86, -0.2, y0 - 0.012, 1.3, 1.37)
-    # telheiro da transmissao
-    for x, y in ((1.3, -0.02), (1.3, 1.2)):
-        with m.fase('esqueleto'): m.vara((x, y, 0), (x, y, 1.12), 0.045, tom=(0.9,) * 3)
-    telhado_uma_agua(m, x1, 1.32, 0.0, 1.22, 1.06, 1.42, 'telha', beiral=0.1, oitao=0.1, para='l')
-    with m.fase('objeto'):
-        # tremonha: o funil de tabua que recebe o milho
-        for z, r0, r1, h in ((1.3, 0.11, 0.3, 0.36), (1.66, 0.3, 0.31, 0.08)):
-            ps0 = [(0.74 + sx * r0, 0.62 + sy * r0, z) for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
-            ps1 = [(0.74 + sx * r1, 0.62 + sy * r1, z + h) for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
-            for i in range(4):
-                j = (i + 1) % 4
-                m.face([ps0[i], ps0[j], ps1[j], ps1[i]], 'tabua', tom=(1.2,) * 3, eixo_u=(0, 0, 1))
-                if h < 0.1: continue
-        # a boca: beira grossa de tabua e o milho em monte la dentro, e nao uma tampa amarela
-        quina = ((-1, -1), (1, -1), (1, 1), (-1, 1))
-        fora, dentro, fundo = ([(0.74 + sx * q, 0.62 + sy * q, z) for sx, sy in quina] for q, z in ((0.33, 1.75), (0.235, 1.75), (0.225, 1.67)))
-        for i in range(4):
-            j = (i + 1) % 4
-            m.face([fora[i], fora[j], dentro[j], dentro[i]], 'tabua', tom=(1.35 if i % 2 else 1.15,) * 3)
-            if m.nivel == 2: continue
-            m.face([dentro[i], dentro[j], fundo[j], fundo[i]], 'tabua', tom=(0.55,) * 3)
-            m.face([fundo[i], fundo[j], (0.71, 0.65, 1.765)], 'liso', tom=tuple(k * (0.62, 0.80, 0.92, 0.72)[i] for k in liso('#c99a3e')))
-        if m.nivel == 2: m.face(dentro, 'liso', tom=tuple(k * 0.75 for k in liso('#c99a3e')))
-        # mancal e eixo
-        m.vara((0.2, -0.44, 0.72), (0.2, 0.2, 0.72), 0.05, tom=(0.8,) * 3)
-        for x in ((0.5, 1.22) if m.nivel < 2 else (0.5,)): m.caixa(x - 0.05, x + 0.05, -0.4, -0.26, 0, 0.76, 'tabua', tom=(0.75,) * 3)
-        m.caixa(0.42, 1.3, -0.42, -0.24, 0.0, 0.12, 'pedra_seca', chanfro=0.02)
+    """Casa de moagem alta e estreita, com torre, roda de transmissão e mó pela porta."""
+    m.alto = 2.2
+    x0,x1,y0,y1 = -1.24,.18,-.51,.44
+    if m.nivel < 2: alicerce(m,x0,x1,y0,y1,.10)
+    t = casa(m,x0,x1,y0,y1,.10,1.17,'cal',sul=[(.22,1.20,0,.94,'vao')])
+    empena(m,(x0,y0),(x1,y0),1.17,1.71,'cal',tom=t)
+    telhado_duas_aguas(m,x0,x1,y0,y1,1.17,1.71,'telha',eixo='y',beiral=.105,oitao=.035)
+    traves(m,x0,x1,-.61,1.17,1.71)
+    # Torre caiada atrás da loja de moagem e eixo de transmissão lateral.
+    with m.fase('esqueleto'):
+        if m.nivel<2:
+            for x in (-.52,.59):
+                for y in (.15,1.18):
+                    m.vara((x,y,0),(x,y,2.31),.054,lados=4,pontas=False)
+            for x in (-1.10,.03):
+                m.caixa(x-.06,x+.06,-.67,-.51,.02,1.17,'tronco')
+    with m.fase('parede'):
+        m.caixa(-.54,.61,.12,1.2,.01,2.31,'taipa',tom=(1.38,1.32,1.21))
+        if m.nivel < 2: m.caixa(.33,1.29,-.28,.37,.02,.22,'pedra_seca')
+        if m.nivel < 2: m.caixa(.70,.98,-.26,.14,.20,.84,'tabua')
+    telhado_quatro_aguas(m,-.54,.61,.12,1.2,2.31,2.82,.12,1.18)
+    if m.nivel<2:
+        with m.fase('acabamento'):
+            m.caixa(-.15,.19,.055,.13,1.76,2.1,'tabua')
+            m.caixa(-.10,.14,.04,.06,1.81,2.05,'liso',tom=ESCURO)
+            for h in (1.74,2.09): m.caixa(-.20,.24,.01,.14,h,h+.054,'tronco')
+            for x in (-.47,.54): m.caixa(x-.05,x+.05,.035,.13,2.01,2.31,'tronco')
+            for x in (-1.02,-.07):
+                m.caixa(x-.047,x+.047,-.93,-.61,.10,.96,'tabua')
+                if not m.nivel:
+                    for h in (.21,.77): m.caixa(x-.061,x+.061,-.94,-.60,h,h+.048,'metal')
+            m.torno((-.11,-1.06,.02),[(.214,0),(.212,.33),(0,.33)],'pedra',lados=12)
+        with m.fase('objeto'), m.parte(4,(-.11,-1.06,.36),(0,0,1),'mo'):
+            m.torno((-.11,-1.06,.36),[(.216,0),(.214,.10),(.078,.12),(.052,.04)],'pedra_seca',lados=14)
+            m.vara((-.23,-1.06,.46),(-.23,-1.06,.56),.021,lados=5)
+    if not m.nivel:
+        with m.fase('acabamento'):
+            for j in range(9):
+                x=-.46+j*.118
+                h=.93+(j%4)*.161
+                m.caixa(x,x+.085,.104,.137,h,h+.11,'pedra_seca')
+            for j in range(6):
+                m.caixa(-1.44,-1.16,-.54+j*.142,-.414+j*.142,.22,.29,'tabua')
+            caixote(m,-1.3,-.16,.29,.26,.28)
     # a roda: gira so quando o ciclo anda
     c = Vector((0.84, -0.56, 0.72))
     with m.fase('objeto'), m.parte(1, c, (0, 1, 0), 'roda'):
@@ -123,7 +131,9 @@ def moinho(m):
             if m.nivel == 0:
                 am = (a0 + a1) / 2
                 d = Vector((math.cos(am), 0, math.sin(am)))
-                m.vara(c + d * (R - 0.01), c + d * (R + 0.055), 0.022, mat='tronco', lados=4)
+                with m.em(Matrix.Translation(c) @ Matrix.Rotation(-am,4,'Y')):
+                    m.caixa(.574,.683,-.124,.124,-.031,.031,'tabua',tom=m.tom(1.4,.12))
+                m.vara(c+d*.55-Vector((0,.067,0)),c+d*.55-Vector((0,.092,0)),.024,mat='metal',lados=5)
         for i in range(4 if m.nivel < 2 else 2):
             a = math.pi * i / (4 if m.nivel < 2 else 2)
             d = Vector((math.cos(a), 0, math.sin(a)))
@@ -135,7 +145,7 @@ def moinho(m):
     m.ancora('porta', -0.54, -0.62, 0)
     for i, (x, y) in enumerate([(-1.18, -0.98), (-1.18, -1.28)]): m.ancora(f'entrada{i}', x, y, 0)
     for i, (x, y) in enumerate([(0.12, -1.0), (0.12, -1.28)]): m.ancora(f'saida{i}', x, y, 0)
-    m.ancora('trabalho', 0.74, 0.62, 1.8)
+    m.ancora('trabalho', -.11,-1.06,.46)
 
 
 @predio('bakery', 3, 3)
@@ -266,37 +276,49 @@ def rocado(m):
     with m.fase('esqueleto'):
         for x in (-1.72, -0.84, -0.14, 0.54) if m.nivel < 2 else (-1.72, 0.54): m.vara((x, -0.6, 0), (x, -0.6, 0.98), 0.042, tom=(0.95,) * 3)
         m.vara((-1.86, -0.6, 0.94), (0.68, -0.6, 0.94), 0.034, tom=(0.9,) * 3)
-    with m.fase('objeto'):
-        # espigas penduradas na trave
-        if m.nivel < 2:
-            for i in range(13 if m.nivel == 0 else 5):
-                x = -1.62 + 2.05 * i / (12 if m.nivel == 0 else 4)
-                h = m.acaso(0.13, 0.19)
-                if abs(x + 1.14) < 0.22: continue  # na frente da porta passa gente
-                m.torno((x, -0.67, 0.91 - h), [(0.0, 0.0), (0.03, 0.035), (0.034, h * 0.6), (0.012, h)], 'liso', lados=5, tom=tuple(k * m.acaso(0.9, 1.15) for k in linear('#e0b040')))
-        # enxada e cocho
-        m.vara((0.66, -0.5, 0.0), (0.72, 0.06, 0.92), 0.015, lados=4, tom=(1.2,) * 3)
-        m.caixa(0.6, 0.76, -0.58, -0.5, 0.0, 0.03, 'metal')
-        # o paiol: estacas, ripas espacadas e tampa de palha
-        px0, px1, py0, py1 = 0.98, 1.86, 0.2, 1.2
-        for x in (px0, px1):
-            for y in (py0, py1): m.vara((x, y, 0), (x, y, 1.26), 0.045, tom=(0.95,) * 3)
-        m.caixa(px0 - 0.04, px1 + 0.04, py0 - 0.04, py1 + 0.04, 0.3, 0.36, 'tabua', tom=(0.9,) * 3)
-        n = 7 if m.nivel == 0 else 1
-        if m.nivel == 0:
-            for i in range(n):
-                z = 0.41 + 0.095 * i
-                for a, b in (((px0, py0 - 0.03, z), (px1, py0 - 0.03, z)), ((px1 + 0.03, py0, z), (px1 + 0.03, py1, z)), ((px0 - 0.03, py0, z), (px0 - 0.03, py1, z))):
-                    m.vara(a, b, 0.022, mat='tronco', lados=4, tom=m.tom(1.2, 0.1))
-        m.caixa(px0 + 0.03, px1 - 0.03, py0 + 0.03, py1 - 0.03, 0.36, 0.95, 'liso', tom=liso('#c4933a', 0.72))
-    palha_quatro_aguas(m, 0.98, 1.86, 0.2, 1.2, 1.26, 1.91, 0.105, 0.96)
-    bandeira(m, -1.9, 1.28, 0.0, 2.15)
-    andaime(m, x0, x1, -0.6, y1, 1.0)
-    entulho(m, -1.7, 1.7, -0.5, 1.2)
-    with m.fase('objeto'):
-        if m.nivel < 2: cerca(m, [(1.02, -0.36), (1.9, -0.36), (1.9, 0.06)], alto=0.36)
-    m.ancora('porta', -1.14, 0.12, 0)
-    for i, (x, y) in enumerate([(1.24, -0.12), (1.62, -0.12)]): m.ancora(f'saida{i}', x, y, 0)
+    # Paiol sobre estacas com passarela e degraus.
+    with m.fase('esqueleto'):
+        for x in (.95,1.76):
+            for y in (.12,1.12):
+                m.vara((x,y,0),(x,y,1.34),.058,lados=5,pontas=False)
+    with m.fase('parede'):
+        m.caixa(.95,1.76,.12,1.12,.48,1.32,'tabua')
+        m.face([(.95,.12,1.32),(1.76,.12,1.32),(1.355,.12,1.77)],'tabua')
+    telhado_duas_aguas(m,.95,1.76,.12,1.12,1.32,1.77,'palha',eixo='y',beiral=.073,oitao=.07)
+    estrado(m,.18,1.32,-1.08,.025,.30)
+    if m.nivel<2:
+        with m.fase('acabamento'):
+            for x in (1.13,1.58):
+                m.vara((x,-.45,0),(x,.1,.58),.031,lados=4,pontas=False)
+            for j in range(4):
+                m.vara((1.1,-.34+j*.115,.115+j*.12),(1.61,-.34+j*.115,.115+j*.12),.024,lados=4,pontas=False)
+            m.caixa(1.06,1.65,.067,.127,.56,1.22,'tronco')
+            m.torno((-.68,-.91,0),[(.152,0),(.211,.32),(.183,.36),(.15,.25),(0,.24)],'palha',lados=8)
+        with m.fase('objeto'), m.parte(4,(-.68,-.91,.36),(0,0,1),'espiga'):
+            m.vara((-.79,-.91,.36),(-.57,-.91,.36),.046,.036,mat='liso',tom=liso('#ffc135'),lados=7)
+    if not m.nivel:
+        with m.fase('acabamento'):
+            for y,h in ((.69,1.75),(.34,1.44)):
+                m.vara((-1.94,y,h),(.76,y,h),.038,lados=6)
+                for x in (-1.72,-.96,-.17,.54):
+                    m.vara((x,y,h),(x+.045,y,h),.05,mat='palha',lados=6)
+            for x in (-1.72,-.84,-.14,.54):
+                m.caixa(x-.084,x+.084,-.68,-.51,0,.18,'pedra_seca')
+            for j in range(6):
+                x=-1.94+.078*j
+                y=-.87+.107*(j%3)
+                h=.61+.092*(j%3)
+                m.vara((x,y,0),(x,y,h),.023,mat='liso',tom=linear('#658239'),lados=4)
+                for lado in (-1,1):
+                    m.vara((x,y,h*.45),(x+lado*.15,y,h*.85),.047,.004,mat='liso',tom=linear('#719736'),lados=4)
+                m.vara((x,y-.023,h*.48),(x+.026,y-.025,h*.72),.04,mat='liso',tom=linear('#ffba28'),lados=6)
+            cerca(m,[(-1.96,-1),(-1.49,-1),(-1.49,-.64)],.29,2,.5)
+            for h in (.62,1.11): m.caixa(1.03,1.67,.03,.07,h,h+.06,'tabua')
+    bandeira(m,-1.9,1.28,0,2.15)
+    andaime(m,x0,x1,-.6,y1,1)
+    entulho(m,-1.7,1.7,-.5,1.2)
+    m.ancora('porta',-1.14,.12,0)
+    for i,x in enumerate([.48,.93]): m.ancora(f'saida{i}',x,-.48,.30)
 
 
 @predio('woodcutters', 3, 2)

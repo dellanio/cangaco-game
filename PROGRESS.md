@@ -4411,3 +4411,9 @@ Mundo original com 3706 testes aprovados e 53 ignorados. Mundo transladado com 3
 - Revisei a cabana, a serraria, a pedreira e as três galerias a partir do ZIP. O estudo e os quadros ficam em `docs/refinamento-visual/evidencias/RV35`.
 - Seis clipes próprios sincronizam os ofícios com lascas, tora e bateia. Os testes verificam fase, ocupação, pausa, coleta externa e acesso aos edifícios.
 - Corrigi a altura do beiral, os limites do entulho e o apoio do guincho durante a obra. A projeção e as proporções respeitam a câmera e os lotes da partida. A revisão artística pelo operador permanece aberta.
+
+## 2027-01-01 · RV36 · Produção rural
+
+- Revisei Fazenda, Moinho, Açougue, Curral, Casa do Pescador e Engenho de Cana com as duas vistas de cada pasta do ZIP. As capturas e o estudo estão em `docs/refinamento-visual/evidencias/RV36`.
+- Acrescentei seis gestos vinculados à fase dos objetos e cobri ocupação, pausa, falta de insumo e coleta externa quando aplicável.
+- Ajustei o corredor do Moinho, a silhueta do Açougue e a leitura das fachadas azul e verde. A aprovação visual do operador segue em aberto.

@@ -14,6 +14,12 @@ const atendimento: Readonly<Record<string, string>> = {
   marketplace: 'laborer', church: 'priest', reservoir: 'laborer', town_hall: 'recruit',
 };
 export const frentes: Readonly<Record<string, { gesto: string; giro: number; ferramenta: boolean }>> = {
+  farm: { gesto: 'debulhar', giro: 0, ferramenta: false },
+  mill: { gesto: 'moer', giro: 1.18, ferramenta: false },
+  butchers: { gesto: 'fatiar', giro: 0.38, ferramenta: true },
+  swine_farm: { gesto: 'distribuir', giro: 0.8, ferramenta: false },
+  fishermans: { gesto: 'remendar', giro: -1.31, ferramenta: false },
+  wineyard: { gesto: 'prensar', giro: -1.85, ferramenta: false },
   woodcutters: { gesto: 'rachar', giro: -1.04, ferramenta: true },
   sawmill: { gesto: 'conduzir', giro: 0, ferramenta: false },
   quarry: { gesto: 'lavrar', giro: -0.80, ferramenta: true },
@@ -22,12 +28,10 @@ export const frentes: Readonly<Record<string, { gesto: string; giro: number; fer
   gold_mine: { gesto: 'lavar', giro: -1.58, ferramenta: false },
 };
 const gestos: Readonly<Record<string, string>> = {
-  bakery: 'amassar', stables: 'alimentar', swine_farm: 'alimentar', mill: 'colher',
-  farm: 'colher',
-  wineyard: 'semear', fishermans: 'pescar',
+  bakery: 'amassar', stables: 'alimentar',
   weapons_workshop: 'serrar', armory_workshop: 'martelar',
   metallurgists: 'bater', iron_smithy: 'martelar', weapon_smithy: 'martelar',
-  armor_smithy: 'martelar', butchers: 'bater', tannery: 'serrar', watchtower: 'parado',
+  armor_smithy: 'martelar', tannery: 'serrar', watchtower: 'parado',
   storehouse: 'colher', schoolhouse: 'semear', inn: 'alimentar', barracks: 'semear',
   marketplace: 'colher', church: 'segurar', reservoir: 'colher', town_hall: 'semear',
 };

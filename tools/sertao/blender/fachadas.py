@@ -12,20 +12,20 @@ POSTOS = {
     'schoolhouse': (0,1.19,.12,(1.19,1.24,1.12)),
     'inn': (.11,1.01,.06,(1.14,1.11,.85)),
     'storehouse': (-.61,.92,.10,(.74,.95,.93)),
-    'mill': (-.54,.86,.07,(1.2,1.21,1.04)),
+    'mill': (-.465,.91,.055,(1.2,1.21,1.04)),
     'watchtower': (0,.40,1.94,(1.21,1.27,1.04)),
-    'farm': (-1.12,.61,.08,(1.1,1.18,1.14)),
+    'farm': (-.68,.66,.01,(1.1,1.18,1.14)),
     'sawmill': (-.605,.27,.16,(.88,1.02,1.19)),
-    'wineyard': (.4,.56,0,(.77,1.02,.75)),
-    'fishermans': (-.05,.43,.05,(1.05,1.22,1.34)),
+    'wineyard': (-.31,.66,.01,(.62,1.08,.66)),
+    'fishermans': (-.32,.58,.04,(1.05,1.22,1.34)),
     'stables': (-.384,.64,.015,(.59,.51,.45)),
-    'swine_farm': (-.49,.63,.02,(.72,.74,.64)),
+    'swine_farm': (-.58,.35,.015,(.72,.74,.64)),
     'church': (.18,.94,.12,(1.4,1.23,1.01)),
     'coal_mine': (-.26,.60,0,(.40,.48,.51)),
     'iron_mine': (-.21,.30,0,(1.08,.95,.78)),
     'gold_mine': (-.34,.27,0,(1.25,1.16,1.01)),
     'weapons_workshop': (-.15,.50,.02,(.87,.81,.73)),
-    'butchers': (-0.17,.42,.04,(1.20,1.02,.93)),
+    'butchers': (.21,.59,.07,(1.20,1.02,.93)),
     'tannery': (-.79,.36,.01,(.96,.99,.90)),
     'armory_workshop': (-0.1,.30,.05,(1.34,1.67,1.70)),
     'iron_smithy': (-0.58,.38,.04,(.82,.87,.84)),
@@ -53,12 +53,12 @@ def acabamentos(m):
         if k=='reservoir' and f['mat'] in (CAMADA['pedra_seca'],CAMADA['pedra']):
             f['mat']=CAMADA['terra']
             f['tom']=tuple(c*1.18 for c in f['tom'])
-        if k=='fishermans' and f['mat']==CAMADA['tabua']:
-            f['tom']=tuple(u*v for u,v in zip(f['tom'],(.42,1.37,2.90)))
+        if k=='fishermans' and f['mat']==CAMADA['cal']:
+            f['tom']=tuple(u*v for u,v in zip(f['tom'],(.23,.53,1.36)))
         if k=='farm' and f['mat'] in (CAMADA['taipa'],CAMADA['cal']):
             f['tom']=tuple(u*v for u,v in zip(f['tom'],(1.36,1.08,.53)))
-        if k=='wineyard' and f['mat'] in (CAMADA['taipa'],CAMADA['cal'],CAMADA['tabua']):
-            f['tom']=tuple(u*v for u,v in zip(f['tom'],(.77,1.72,.63)))
+        if k=='wineyard' and f['mat'] in (CAMADA['taipa'],CAMADA['cal']):
+            f['tom']=tuple(u*v for u,v in zip(f['tom'],(.38,1.25,.39)))
     contatos = {'woodcutters':(-1.10,-.69,.40), 'quarry':(-.29,-.76,.415),
                 'coal_mine':(-.72,-.76,.31), 'iron_mine':(-.70,-.37,.34)}
     if k in contatos and m.nivel < 2:
@@ -92,7 +92,7 @@ def acabamentos(m):
                 for j in range(3):
                     u=s*(.64+j*.24)
                     m.caixa(u-.07,u+.07,-1.37,-1.17,1.06,1.20,'pedra_seca')
-    if k in ('armory_workshop','butchers','armor_smithy','weapon_smithy','metallurgists','iron_smithy'):
+    if k in ('armory_workshop','armor_smithy','weapon_smithy','metallurgists','iron_smithy'):
         # Bancada sob o vão, com dois pés separados, sem fechar a entrada.
         with m.fase('objeto'):
             y=-z-.22
@@ -101,9 +101,3 @@ def acabamentos(m):
             if k=='armor_smithy':
                 for s in (-1,1):
                     m.vara((x-.19*s,y,.46),(x+.19*s,y,.48),.026,mat='metal',lados=6)
-    if k=='farm':
-        with m.fase('objeto'):
-            for j in range(6):
-                u=.85+.157*j
-                m.vara((u,-.57,.05),(u,-.61,.65+.085*(j%3)),.022,mat='liso',tom=linear('#889132'),lados=4)
-                m.vara((u,-.61,.34),(u+.045,-.62,.49),.041,mat='liso',tom=linear('#efbf43'),lados=6)

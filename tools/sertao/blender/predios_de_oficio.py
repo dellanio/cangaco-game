@@ -30,47 +30,59 @@ def lamina(m, x, y, z, comp, giro=0.0, larg=0.028):
 
 @predio('butchers', 3, 3)
 def casa_de_carne(m):
-    """Casa ocre com o jirau de carne de sol na frente: as mantas vermelhas em duas varas, sob a tampa de palha."""
-    m.alto = 1.3
-    x0, x1, y0, y1, z0, z1 = -1.28, 0.62, 0.02, 1.28, 0.14, 1.26
-    alicerce(m, x0, x1, y0, y1, z0)
-    t = casa(m, x0, x1, y0, y1, z0, z1, 'cal', tom=OCRE, sul=[(0.26, 0.74, 0.0, 0.96, 'porta-crua'), (1.16, 1.60, 0.40, 0.84, 'janela-crua')])
-    for a, b in (((x1, y0), (x1, y1)), ((x0, y1), (x0, y0))): empena(m, a, b, z1, 1.84, 'cal', tom=t)
-    telhado_duas_aguas(m, x0, x1, y0, y1, z1, 1.84, 'telha', beiral=0.16, oitao=0.10, tom=1.0)
-    faixa_do_bando(m, -1.08, -0.48, y0 - 0.012, 1.10, 1.16)
-    # o jirau
-    jx0, jx1, jy0, jy1 = 0.10, 1.34, -1.02, -0.44
-    with m.fase('objeto'):
-        for x in (jx0, jx1):
-            for y in (jy0, jy1): m.vara((x, y, 0), (x, y, 1.06), 0.034, lados=lados(m, 5, 4, 3), tom=(1.1,) * 3)
-        for y in (jy0, jy1): m.vara((jx0 - 0.06, y, 0.94), (jx1 + 0.06, y, 0.94), 0.022, lados=lados(m, 4, 3, 3), tom=(1.15,) * 3)
-        n = lados(m, 6, 4, 2)
-        for j, y in enumerate((jy0, jy1)):
-            for i in range(n):
-                x = jx0 + 0.12 + (jx1 - jx0 - 0.24) * i / (n - 1)
-                w, h = m.acaso(0.07, 0.095) * (6 / n) ** 0.7, m.acaso(0.42, 0.60)
-                c = liso(CARNE, m.acaso(0.8, 1.35))
-                p = [(x - w, y - 0.03, 0.95), (x - w * 0.9, y - 0.035, 0.95 - h), (x + w * 0.8, y - 0.035, 0.97 - h), (x + w, y - 0.03, 0.95)]
-                m.face(p, 'liso', tom=c)
-                if m.nivel == 0:
-                    m.face([(q[0], q[1] + 0.025, q[2]) for q in reversed(p)], 'liso', tom=tuple(k * 0.7 for k in c))
-                    m.face([(x - w * 0.95, y - 0.037, 0.90), (x - w * 0.92, y - 0.038, 0.86), (x + w * 0.9, y - 0.038, 0.87), (x + w * 0.95, y - 0.037, 0.91)], 'liso', tom=liso('#dcb794'))
-    telhado_uma_agua(m, jx0, jx1, jy1 - 0.16, jy1 + 0.18, 1.06, 1.20, 'palha', beiral=0.04, oitao=0.08, tom=0.95)
-    with m.fase('objeto'):
-        # o cepo do corte, com a machadinha
-        m.torno((-0.30, -0.86, 0), [(0.17, 0), (0.18, 0.32), (0, 0.32)], 'tronco', lados=lados(m, 10, 6, 5), tom=(1.2,) * 3)
-        if m.nivel < 2:
-            m.caixa(-0.38, -0.24, -0.92, -0.80, 0.32, 0.37, 'liso', tom=liso(CARNE, 1.2), chanfro=0.015 if m.nivel == 0 else 0)
-            m.caixa(-0.22, -0.20, -0.96, -0.84, 0.30, 0.42, 'metal', tom=(1.2,) * 3); m.vara((-0.21, -0.84, 0.39), (-0.18, -0.66, 0.46), 0.014, lados=4, tom=(1.3,) * 3)
-            barril(m, 0.98, 0.30, 0, 0.13, 0.32); pote(m, 1.28, 0.40, 0, 0.10, 0.20)
-            toras(m, 1.06, 0.96, 0, 0.55, camadas=2, r=0.05, largura=4)
-    bandeira(m, x0 - 0.06, y1 + 0.02, 0.0, 2.45)
-    andaime(m, x0, x1, y0, y1, 1.3)
-    entulho(m, -1.2, 0.6, 0.0, 1.2)
-    m.ancora('porta', -0.78, -0.02, 0)
-    m.ancora('entrada0', -1.26, -0.86, 0)
-    m.ancora('saida0', 0.70, -1.26, 0)
-    m.ancora('trabalho', -0.30, -1.14, 0)
+    """Casa de Carne com três vãos, balcões de taipa e mesa sob a empena."""
+    from producao_rural import traves
+    m.alto=1.52
+    x0,x1,y0,y1=-1.28,1.28,-.44,.84
+    alicerce(m,x0,x1,y0,y1,.09)
+    for a,b in [((x0,y0),(x0,y1)),((x1,y1),(x1,y0)),((x1,y1),(x0,y1))]:
+        parede(m,a,b,.09,1.31,'cal',tom=OCRE)
+    with m.fase('esqueleto'):
+        for x in (x0,-.46,.46,x1):
+            m.caixa(x-.058,x+.058,y0-.065,y0+.06,0,1.34,'tronco')
+            if m.nivel<2:
+                m.caixa(x-.09,x+.09,y0-.095,y0+.087,.02,.25,'pedra_seca')
+                m.vara((x,y1,.06),(x,y1,1.31),.05,lados=4,pontas=False)
+        if m.nivel<2:
+            for x in (x0,x1): m.vara((x,y0,1.29),(x,y1,1.29),.06,lados=4)
+    traves(m,x0,x1,y0-.10,1.31,1.98)
+    empena(m,(x0,y0),(x1,y0),1.31,1.98,'cal',tom=OCRE)
+    telhado_duas_aguas(m,x0,x1,y0,y1,1.31,1.98,'telha',beiral=.14,oitao=.15,eixo='y',tom=1.09)
+    with m.fase('parede'):
+        for a,b in [(x0,-.46),(.46,x1)]:
+            m.caixa(a,b,y0-.038,y0+.08,.06,.42,'taipa')
+            if m.nivel<2: m.caixa(a,b,y0-.095,y0+.19,.41,.47,'tabua')
+    if m.nivel<2:
+        with m.fase('acabamento'):
+            m.caixa(-.6,.6,-.635,-.56,1.085,1.37,'tabua',tom=(1.7,1.49,1.23))
+            for x in (-.52,.52): m.vara((x,-.63,1.34),(x,-.63,1.47),.016,lados=4)
+            m.vara((-.15,-.66,1.19),(.15,-.66,1.28),.066,.038,lados=5,mat='metal')
+            m.vara((-.24,-.66,1.18),(-.11,-.66,1.21),.031,lados=5)
+            for x in (.13,.62):
+                m.caixa(x-.04,x+.04,-.89,-.77,0,.43,'tronco')
+            m.caixa(.036,.72,-.985,-.695,.40,.475,'tabua',tom=(1.44,1.33,1.08))
+            m.torno((.32,-.86,.475),[(.138,0),(.134,.04),(0,.043)],'tabua',lados=9)
+        with m.fase('objeto'),m.parte(4,(.32,-.86,.52),(1,0,0),'corte'):
+            m.torno((.32,-.86,.52),[(.095,0),(.085,.056),(0,.063)],'liso',lados=8,tom=liso(CARNE))
+        if not m.nivel:
+            with m.fase('objeto'):
+                for i in range(5):
+                    x=-1.11+i*.126
+                    m.vara((x,-.30,1.21),(x,-.30,.99),.011,mat='metal',lados=5)
+                    m.vara((x,-.30,.99),(x,-.32,.71+.045*(i%2)),.035,.062,mat='liso',lados=7,tom=liso(CARNE))
+                for h in (.59,.86):
+                    m.caixa(.52,1.21,-.29,.04,h,h+.045,'tabua')
+                for x in (-.7,.71): caixote(m,x,.56,.10,.47,.28)
+                for x in (x0,x1):
+                    for y in (.04,.65):
+                        m.caixa(x-.06,x+.06,y-.031,y+.031,.13,1.29,'tabua')
+    bandeira(m,-1.3,.84,0,2.15)
+    andaime(m,x0,x1,y0,y1,1.3)
+    entulho(m,-1.18,1.18,-.44,.84)
+    m.ancora('porta',-.21,-.49,0)
+    m.ancora('entrada0',-1.1,-.91,0)
+    m.ancora('saida0',.92,-1.11,0)
+    m.ancora('trabalho',.32,-.86,.52)
 
 
 @predio('tannery', 3, 2)

@@ -85,6 +85,25 @@ varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4
       float lado = sign(q.x);
       q *= smoothstep(0.0, 0.07, u) * (1.0 - smoothstep(0.71, 1.0, u));
       q += vec3(lado * 0.21 * u, 0.64 * u * (1.0-u) - 0.15*u, 0.13*u);
+    } else if (andar == 16) {
+      float levanta = smoothstep(0.0, 0.28, iEstado.z) - smoothstep(0.68, 0.88, iEstado.z);
+      q.y += levanta * (0.22 - 0.045 * cos(a * 4.0));
+      q.z -= 0.04 * levanta;
+    } else if (andar == 17) {
+      float golpe = smoothstep(0.09, 0.41, iEstado.z) - smoothstep(0.49, 0.70, iEstado.z);
+      q.y *= 1.0 - 0.35 * golpe;
+      q.x += 0.045 * golpe;
+    } else if (andar == 18) {
+      float pega = smoothstep(0.0, 0.32, iEstado.z);
+      float solta = smoothstep(0.32, 0.64, iEstado.z);
+      q *= smoothstep(0.0, 0.12, iEstado.z) * (1.0 - smoothstep(0.65, 0.76, iEstado.z));
+      q += vec3(-0.22 + 0.10 * pega + 0.12 * solta, 0.20 + 0.20 * pega - 0.40 * solta, -0.09 + 0.09 * solta);
+    } else if (andar == 19) {
+      // A borda superior fica presa à trave enquanto o pescador repuxa a malha.
+      float puxa = smoothstep(0.49, 0.72, iEstado.z) - smoothstep(0.80, 1.0, iEstado.z);
+      q.xy += vec2(0.09, 0.07) * puxa * smoothstep(0.0, 0.26, q.x) * smoothstep(0.0, 0.28, -q.y);
+    } else if (andar == 20) {
+      q.x -= 0.16 * (smoothstep(0.0, 0.54, iEstado.z) - smoothstep(0.66, 1.0, iEstado.z));
     } else if (andar == 1) { q.xy = mat2(c, s, -s, c) * q.xy; n.xy = mat2(c, s, -s, c) * n.xy; }
     else if (andar == 2) { q.xz = mat2(c, s, -s, c) * q.xz; n.xz = mat2(c, s, -s, c) * n.xz; }
     else if (andar == 3) { q.yz = mat2(c, s, -s, c) * q.yz; n.yz = mat2(c, s, -s, c) * n.yz; }
