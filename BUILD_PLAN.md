@@ -12510,3 +12510,7 @@ Comparar a RV53 com uma nova composição de névoa e luz atmosférica, malhas a
 ### D-TELA-PLANOS — RV55
 
 Aceite: diferenciar silhuetas da milícia por anatomia em todos os níveis de detalhe, separar planos com luz localizada na vila e facilitar a localização de Vicente sem revelar terreno ou unidades ocultas. Preservar a referência de fachadas e a simulação. Comparar 04, 05, 07, marcha e aproximação com RV54 em capturas reais, exigir avaliações independentes de 27/30 e 8,5 em arte e registrar desvios.
+
+## D-TELA-GUARDA · RV56
+
+Dar à milícia malhas independentes no lote, preservar os três níveis de detalhe e a animação. Substituir os discos de repouso por contato com o solo e separar a formação visual sem alterar a simulação, a seleção ou o sigilo. Conferir as missões 04, 05, 07, a guarda e a marcha com as referências RV52 e RV55. Meta de avaliações independentes de 27/30 e 8,5 em arte. Registrar limites e evidências.
