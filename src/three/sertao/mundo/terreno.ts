@@ -274,6 +274,20 @@ float entra(float peso, float alto) { return smoothstep(0.0, 1.0, clamp(peso * 2
     cor = mix(cor, a, rua); rel = mix(rel, relevoDa(5.0, w, 0.52), rua * (1.0 - sujo * 0.5));
     leira.y -= sulco * 0.12 * rua;
   }
+  // Fio de drenagem e lombada clara. A faixa acompanha o campo de
+  // distância da rua, inclusive nas curvas. Some no terreiro e na roça.
+  float passagem = (1.0 - max(roca, calcada)) * (1.0 - batido);
+  float eixo = s.r + (r4.g - 0.5) * 0.11;
+  float valeta = smoothstep(0.08, 0.28, eixo) * (1.0 - smoothstep(0.28, 0.46, eixo));
+  float lombada = smoothstep(0.56, 0.91, eixo);
+  cor *= vec3(1.0) + passagem * (vec3(0.28, 0.22, 0.13) * lombada
+    - vec3(0.38, 0.42, 0.44) * valeta * (0.55 + 0.60 * r2.g));
+  // Faixa de saibro avermelhado ao redor das fundações. A textura
+  // continua entre as soleiras e se rompe nas bordas com o cascalho.
+  float patio = smoothstep(0.04, 0.48, s.b) * (1.0 - max(max(roca, rua), calcada));
+  float terra = smoothstep(0.31, 0.74, r2.g * 0.68 + r1.b * 0.32);
+  cor *= mix(vec3(1.0), mix(vec3(0.71, 0.48, 0.34), vec3(1.26, 1.04, 0.77), terra), patio);
+  leira.y -= valeta * passagem * 0.14;
   // por onde se passa todo dia fica a marca do pe
   float gasto = max(rua, batido * 0.8 * (1.0 - calcada)) * (1.0 - deLonge());
   if (gasto > 0.05) { float m = pisadas(w, gasto); cor *= 1.0 - 0.30 * m; leira.y -= m * 0.10; }
@@ -296,7 +310,7 @@ float entra(float peso, float alto) { return smoothstep(0.0, 1.0, clamp(peso * 2
   // visibilidade ainda será aplicada depois da iluminação.
   vec4 clipSolo = projectionMatrix * vec4(-vViewPosition, 1.0);
   float fundoDaVista = smoothstep(-0.12, 1.0, clipSolo.y / clipSolo.w) * mix(0.72, 1.0, deLonge());
-  cor = mix(cor, vec3(0.37, 0.32, 0.26), 0.58 * fundoDaVista * mix(0.42, 1.0, limpo));
+  cor = mix(cor, vec3(0.37, 0.32, 0.26), 0.42 * fundoDaVista * mix(0.42, 1.0, limpo));
   // Argila vermelha mais visível na seca. A poeira da estrada permanece clara.
   cor *= mix(vec3(1.11, 0.96, 0.87), vec3(1.0), uVerde);
   // Crosta de argila em encostas expostas. Usa o declive da malha e

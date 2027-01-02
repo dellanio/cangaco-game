@@ -291,7 +291,9 @@ varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4
     // O ferro escurecido junto ao chão é mais fosco que os gumes à altura da mão.
     float usoFerro = smoothstep(0.09, 0.45, vMundo.y - vTinta.a) * (1.0 - queima);
     aspero = mix(0.84, 0.24 + 0.28 * ferrugem, usoFerro);
-    metal = mix(0.36, 0.78, usoFerro);
+    // A pátina cobre o metal sem apagar o brilho do gume recém-usado.
+    metal = mix(0.22, 0.84, usoFerro * (1.0 - 0.72 * ferrugem));
+    cor *= mix(vec3(0.93, 1.02, 1.11), vec3(1.03, 0.64, 0.43), ferrugem);
     // Chapa exposta acumula pó na face superior, facas verticais mantêm o fio.
     float poFerro = smoothstep(0.62, 0.92, (vec4(normal, 0.0) * viewMatrix).y);
     aspero = mix(aspero, 0.69 + 0.16 * ferrugem, poFerro);
@@ -323,6 +325,9 @@ varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4
     float face = smoothstep(0.36, 0.76, grao.r * 0.45 + rel.b * 0.55);
     aspero = cam == 11.0 ? mix(0.48, 0.88, clamp(face * 0.56 + desgaste * 0.44, 0.0, 1.0)) : max(aspero, 0.91 + 0.08 * desgaste);
     if (cam == 11.0) {
+      // Barro vitrificado na crista e poroso no canal. Preserva a cor da queima.
+      float barroVivo = (1.0 - queima) * (1.0 - uMolhado);
+      cor *= mix(vec3(1.0), mix(vec3(0.71, 0.58, 0.48), vec3(1.23, 1.14, 1.04), crista), barroVivo * visivel.x);
       aspero = mix(max(aspero, 0.69), 0.39 + 0.13 * desgaste, visivel.x * crista * esmalte);
       // Peças de fornadas distintas, com cal na borda inferior e
       // barro exposto nas peças que perderam esmalte.
@@ -350,12 +355,14 @@ varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4
     float h = vMundo.y - vTinta.a;
     float horizontal = smoothstep(0.58, 0.94, (vec4(normal, 0.0) * viewMatrix).y);
     // Madeira escurecida pelo tempo, com a fibra superior cor de mel.
-    cor *= mix(vec3(0.54, 0.39, 0.29), vec3(1.24, 1.09, 0.82), horizontal);
+    cor *= mix(vec3(0.78, 0.54, 0.36), vec3(1.24, 1.09, 0.82), horizontal);
     float uso = horizontal * smoothstep(0.01, 0.07, h) * (1.0 - smoothstep(0.46, 0.63, h));
     float veios = texture2D(uRuido, vUvDaCamada * vec2(0.21, 1.75)).g;
     float polido = uso * smoothstep(0.26, 0.65, veios + 0.16 * grao.g);
     cor = mix(cor, vec3(0.51, 0.29, 0.13), polido * 0.62 * (1.0 - queima));
-    aspero = mix(aspero, 0.42, polido);
+    float fibra = smoothstep(0.25, 0.72, veios);
+    cor *= mix(vec3(0.70, 0.60, 0.51), vec3(1.27, 1.21, 1.14), fibra);
+    aspero = mix(0.94 - 0.21 * fibra, 0.42, polido);
     oclusao = mix(oclusao, max(oclusao, 0.74), uso);
   }
   if (vPlanta < 0.0 && !cobertura && vPano < 0.01) {
@@ -363,7 +370,7 @@ varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4
     if (cam == 6.0 || cam == 7.0) {
       float reboco = vMundo.y - vTinta.a + (grao.g - 0.5) * 0.46 + (grao.b - 0.5) * 0.23;
       float respingo = (1.0 - smoothstep(0.13, 0.45, reboco)) * (1.0 - queima);
-      cor *= mix(vec3(1.13, 1.10, 1.04), vec3(0.84, 0.57, 0.37), respingo);
+      cor *= mix(vec3(1.46, 1.44, 1.32), vec3(0.84, 0.57, 0.37), respingo);
     }
     // Relevo de fachada: quinas expostas recebem luz de céu e os
     // encaixes conservam o tom frio da oclusão gravada na malha.
@@ -381,12 +388,18 @@ varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4
     float sobBeiral = smoothstep(0.64, 1.23, vMundo.y - vTinta.a)
       * (1.0 - smoothstep(0.28, 0.84, abs((vec4(normal, 0.0) * viewMatrix).y)));
     // A luz quente alcança os montantes antes do fundo das portas.
-    cor *= mix(vec3(1.15, 1.10, 1.035), vec3(0.71, 0.76, 0.84), rebaixo * parede) * (1.0 - sobBeiral * (0.25 + 0.28 * rebaixo));
+    cor *= mix(vec3(1.15, 1.10, 1.035), vec3(0.71, 0.76, 0.84), rebaixo * parede) * (1.0 - sobBeiral * (0.34 + 0.32 * rebaixo));
   }
   // A luz do céu alcança a copa e a cumeeira antes do pé da parede.
   if (vPlanta <= 2.5) {
     float alturaLocal = smoothstep(0.04, 1.45, vMundo.y - vTinta.a);
     cor *= mix(vec3(0.69, 0.73, 0.86), vec3(1.15, 1.10, 1.02), alturaLocal);
+  }
+  // O interior recebe menos luz rebatida nos encontros de vigas e no rodapé.
+  if (vPlanta < 0.0 && vPano < 0.01) {
+    float base = 1.0 - smoothstep(0.0, 0.38, vMundo.y - vTinta.a);
+    float abrigo = (1.0 - clamp(vTom.a, 0.0, 1.0)) * 0.52 + 0.26 * base;
+    cor *= mix(vec3(1.0), vec3(0.47, 0.55, 0.69), abrigo);
   }
   oclusao *= 1.0 - 0.32 * barra;
   aspero = mix(aspero, cobertura ? 0.78 : max(0.46, aspero * 0.62), uMolhado * smoothstep(0.35, 0.9, normalize((vec4(normal, 0.0) * viewMatrix).xyz).y));
@@ -412,7 +425,7 @@ varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4
     // tecido da facção e os homens conservam o contraste original.
     vec4 clipPeca = projectionMatrix * vec4(-vViewPosition, 1.0);
     float poeiraDistante = smoothstep(-0.06, 1.0, clipPeca.y / clipPeca.w) * mix(0.72, 1.0, deLonge());
-    saida = mix(saida, vec3(0.46, 0.34, 0.23), 0.24 * poeiraDistante * (1.0 - clamp(vPano, 0.0, 1.0)));
+    saida = mix(saida, vec3(0.40, 0.37, 0.32), 0.16 * poeiraDistante * (1.0 - clamp(vPano, 0.0, 1.0)));
     // Luz rebatida pelo terreiro. Recupera o veio das vigas sob o beiral
     // sem elevar os pretos no chão, nas janelas ou na madeira carbonizada.
     if (vPlanta < 0.0 && (cam == 9.0 || cam == 10.0) && vPano < 0.01) {

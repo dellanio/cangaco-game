@@ -104,14 +104,16 @@ void main() {
     if (vMais.y < 0.0) {
       vec2 folha = (vLocal - vec2(0.0, vMais.y)) / vMeia;
       float ruido = texture2D(uRuido, vMundo.xz * 0.54).g;
-      float dist = length(folha * vec2(1.07, 1.28)) + 0.34 * (ruido - 0.5);
+      // As pontas dos galhos deixam pequenas janelas de luz na sombra.
+      float dossel = texture2D(uRuido, vMundo.xz * 1.61).r;
+      float dist = length(folha * vec2(1.01, 1.08)) + 0.55 * (ruido - 0.5) + 0.22 * (dossel - 0.5);
       float sol = (1.0 - smoothstep(0.47, 0.99, dist)) * (0.84 - 0.67 * uChuva);
       float raiz = 1.0 - smoothstep(0.05, 0.51, length(vLocal / vMeia));
       // A projeção do caule liga o contato à copa e afina com a altura.
       float curso = clamp(vLocal.y / vMais.y, 0.0, 1.0);
       float caule = length(vLocal - vec2(0.0, curso * vMais.y)) / vMeia.x;
       float ramo = (1.0 - smoothstep(0.08, 0.34 - 0.12 * curso, caule)) * (0.75 - 0.55 * uChuva);
-      a = max(max(raiz, ramo), sol * (0.69 + ruido * 0.31));
+      a = max(max(raiz, ramo), sol * (1.0 - 0.36 * smoothstep(0.57, 0.87, dossel)));
     }
     if (vMais.y > 0.0) {
 #ifdef SOMBRA_DE_CASA

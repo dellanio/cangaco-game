@@ -4471,3 +4471,9 @@ Mundo original com 3706 testes aprovados e 53 ignorados. Mundo transladado com 3
 - Alterei abertura, papel da névoa, sombreamento de vegetação e fachadas, capim, perspectiva atmosférica e indicação dos lugares públicos da campanha.
 - [Estudo e pranchas](docs/refinamento-visual/evidencias/RV45/estudo.md). Oito estados comparados com a RV44, três entradas em duas resoluções e 410 testes rápidos aprovados. A última avaliação independente ficou em 16/30 e 6,5 em arte. Sem aprovação visual.
 - Antes de alterar a implantação dos edifícios, medir o impacto dos novos trajetos no transporte e na defesa.
+
+## 2027-01-02 · RV46–RV50 · Terreiros e leitura da campanha
+
+- Comparei duas implantações de Campina Grande em grade livre. Mantive os lotes e os trajetos. Ajustei câmera panorâmica, chão batido, vegetação, contato, papel, luz e materiais dos prédios.
+- Verificação rápida com 415 testes em 60 arquivos. Os hashes iniciais de 04, 05 e 07 coincidem com a RV45 nas duas resoluções. Não houve teste completo da campanha.
+- [Capturas, medições e três pareceres](docs/refinamento-visual/evidencias/RV50/estudo.md). Terceiro parecer de 15/30 e arte 6,5/10. Sem aprovação visual. Faltam profundidade das fachadas, variedade das tropas e leitura dos destinos no terreno.

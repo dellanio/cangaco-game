@@ -1,5 +1,6 @@
 // A sombra de contato: o escuro onde a parede, o tronco e o pe encontram o chao. E ela que assenta as coisas.
 import type { IUniform, Scene } from 'three';
+import { ALTURA_DO_SOL } from './luz';
 import { sombrasDosPredios } from './sombra-de-telhado';
 import type { Acervo } from '../acervo';
 import { corDoBando } from '../cores';
@@ -12,6 +13,8 @@ import type { CamadaDePredios } from '../predios/camada';
 // tres numeros, e nao um vetor espalhado na chamada: `...cor` cria uma lista por pessoa a cada quadro (550 bytes medidos)
 const [ER, EG, EB] = [0.023, 0.024, 0.038] as const;
 const [TR, TG, TB] = [0.74, 0.52, 0.29] as const;
+const SOMBRA_EM_PE = 0.96 / Math.tan(ALTURA_DO_SOL * Math.PI / 180);
+
 /** Dos pes ao meio do corpo deitado, em celulas. */
 const TOMBO = 0.34;
 const [CR, CG, CB] = [0.74, 0.68, 0.56] as const;
@@ -73,14 +76,14 @@ export function criarContato(cena: Scene, a: Ambiente, fracao: IUniform<number>,
         // o corpo da casa ocupa o fundo do lote; a faixa da porta fica clara
         const silhueta = p.obra === 1 && p.dano < 0.25 ? sombras.indices.get(p.tipo) ?? 0 : 0;
         casas.por(MARCA.mancha, p.cx, p.cz, p.cx, p.cz, (x1 - x0) / 2 - 0.31, (z1 - z0) / 2 - 0.41,
-          0, ER, EG, EB, (silhueta ? 0.76 : 0.30) * k, 0.24, silhueta);
+          0, ER, EG, EB, (silhueta ? 0.89 : 0.30) * k, 0.24, silhueta);
       }
       for (let i = 0; i < pilhas.length; i += 2) vivas.por(MARCA.mancha, pilhas[i]!, pilhas[i + 1]!, pilhas[i]!, pilhas[i + 1]!, 0.12, 0.07, 0, ER, EG, EB, 0.55, 0.2);
       for (const c of gente.vivos.values()) {
         const m = c.familia === 'montado';
         const civil = c.jeito === 'civil';
         vivas.por(MARCA.mancha, c.x0 + (civil ? c.dx0 : 0), c.z0 + (civil ? c.dz0 : 0),
-          c.x1 + (civil ? c.dx1 : 0), c.z1 + (civil ? c.dz1 : 0), m ? 0.16 : 0.10, m ? 0.43 : 0.055, m ? c.g1 : 0, ER, EG, EB, 0.48, m ? 0.16 : 0.085, m ? 0 : 0.61 * c.tamanho);
+          c.x1 + (civil ? c.dx1 : 0), c.z1 + (civil ? c.dz1 : 0), m ? 0.16 : 0.10, m ? 0.43 : 0.055, m ? c.g1 : 0, ER, EG, EB, 0.48, m ? 0.16 : 0.085, m ? 0 : SOMBRA_EM_PE * c.tamanho);
         if (!MILITARES.has(c.tipo)) continue;
         // ao sul do pe de quem anda, e debaixo do cavalo; sem girar com o corpo, a forma se le sempre do mesmo jeito
         const cor = corDoBando(c.lado);

@@ -9,7 +9,7 @@ export const ALTURA_DO_SOL = 57.5;
 /** Quanto da sombra a pancada de chuva apaga: a luz coada vem de todo lado. */
 const SOMBRA_COADA = 0.82;
 const LONGE = 60;
-const SOL = 4.05;
+const SOL = 4.16;
 const CEU = 1.14;
 /** A cor do sol aberto e a da luz coada pela nuvem: a pancada escurece e esfria, e nao so apaga. */
 const SOL_ABERTO = new Color('#fff1d7');

@@ -68,7 +68,17 @@ vec3 papelDaCampanha(float grao) {
   float linha = 1.0 - smoothstep(0.018, 0.068, veio);
   float trama = sin((vMundo.x + vMundo.z) * 19.0 + 6.0 * fibra.b);
   vec3 couro = mix(vec3(0.068, 0.038, 0.025), vec3(0.23, 0.139, 0.071), banho);
-  return couro * (0.94 + 0.32 * grao - 0.14 * linha + 0.032 * trama);
+  // Gravura do papel. Hachuras de duas espessuras no veio do couro,
+  // calculadas sem consultar alturas, recursos ou coordenadas de postos.
+  vec2 h = vMundo.xz;
+  float onda = sin(h.x * 0.38 + 1.8 * fibra.b) + 0.42 * sin(h.x * 0.86 + fibra.r);
+  float veioLargo = h.y * 0.31 + onda * 0.42 + 0.42 * fibra.r;
+  float pincel = abs(fract(veioLargo) - 0.5);
+  float curva = 1.0 - smoothstep(0.006, 0.035, pincel);
+  float entalhe = smoothstep(0.42, 0.80, fibra.g) * smoothstep(0.13, 0.49, pincel);
+  float riscos = smoothstep(0.22, 0.90, sin(h.x * 12.0 + h.y * 7.0 + onda));
+  return couro * (0.89 + 0.32 * grao - 0.14 * linha + 0.032 * trama
+    - 0.13 * curva - 0.18 * entalhe * riscos);
 }
 vec3 comNevoa(vec3 cor) {
   vec2 n = texture2D(uNevoa, vMundo.xz / uMapa).rg;
@@ -92,7 +102,10 @@ vec3 comNevoa(vec3 cor) {
     + texture2D(uNevoa, (vMundo.xz + passoOrla.yx) / uMapa).g
     + texture2D(uNevoa, (vMundo.xz - passoOrla.yx) / uMapa).g;
   float orla = smoothstep(0.0, 0.78, n.g + perto * 0.28);
-  papel = mix(papel, margem, 0.82 * orla);
+  // Luz de borda no lado conhecido e sombra curta sobre o papel.
+  float tinta = smoothstep(0.02, 0.46, n.g) * (1.0 - smoothstep(0.46, 0.74, n.g));
+  papel = mix(papel, margem, 0.91 * orla) * (1.0 - 0.32 * tinta);
+  mapa += vec3(0.048, 0.030, 0.011) * tinta;
   return mix(papel, mapa, sabido);
 }
 /** O mapa acaba no mesmo papel escuro, e nao num corte reto. So o chao e a agua desbotam: gente, casa e marca na ultima celula ficam inteiras. */

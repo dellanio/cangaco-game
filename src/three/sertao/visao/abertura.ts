@@ -98,12 +98,16 @@ export function comporEntrada(v: Vista, pontos: readonly Ponto[], vila: boolean)
   const seno = Math.sin(inclinacao * Math.PI / 180);
   // O teto precisa de três células de respiro. Reserva também a faixa do HUD.
   const faixa = v.altura > 860 ? 150 : 119;
-  const zoom = Math.floor(Math.min(66, (v.largura - 560) / (leste - oeste + 3),
+  // Em panoramas a fileira de casas ocupa o terço superior e as
+  // unidades ficam acima do relógio. Reservar as laterais por altura.
+  const panorama = vila && leste - oeste > 1.75 * (sul - norte) && sul - norte >= 6;
+  const recuo = panorama ? (v.largura > 1500 ? 320 : 260) : 560;
+  const zoom = Math.floor(Math.min(72, (v.largura - recuo) / (leste - oeste + 3),
     (v.altura - faixa - 106) / ((sul - norte + 2) * seno + (vila ? 2.3 : 0.6))));
   if (zoom < base.zoom || zoom < PX_POR_CELULA.min) return { ...base, inclinacao };
   return {
-    gx: (oeste + leste) / 2 - 46 / zoom,
-    gy: (norte + sul) / 2 - ((faixa - 106) / zoom + (vila ? 2.3 : 0.6)) / (2 * seno),
+    gx: (oeste + leste) / 2 - (panorama ? 18 : 46) / zoom,
+    gy: (norte + sul) / 2 - ((faixa - 106 - (panorama ? 0.08 * v.altura : 0)) / zoom + (vila ? 2.3 : 0.6)) / (2 * seno),
     zoom, inclinacao, recolher: true,
   };
 }

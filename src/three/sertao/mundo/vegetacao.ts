@@ -14,7 +14,7 @@ import { FamiliaDePecas, PASSO_DA_PECA } from '../materia/familia-de-pecas';
 import { DEGRAUS, nivelDeDetalhe } from '../nucleo/detalhe';
 import type { VisaoLocal } from '../ponte/visao-local';
 import type { Vista } from '../visao/camera';
-import { densidadeDeCapim, manchaDeCapim } from './touceiras';
+import { densidadeDeCapim, manchaDeCapim, vigorLocal } from './touceiras';
 import { daCelula } from '../nucleo/sorteio';
 import { retanguloVisto } from '../visao/camera';
 import type { Alturas } from './alturas';
@@ -220,10 +220,11 @@ export function criarVegetacao(cena: Scene, a: Ambiente, acervo: Acervo, alturas
       }
       const copa = porteDaCopa(p.gx, p.gz, p.modelo);
       if (copa) {
-        const escala = p.escala * copa.escala;
+        const vigor = vigorLocal(manchaDeCapim(p.gx, p.gz), alturas.em(x, z), false);
+        const escala = p.escala * copa.escala * (0.82 + 0.21 * vigor);
         const luz = 0.41 + 0.16 * s3;
         por(pecaDe(p.modelo), x, alturas.em(x, z) - 0.015, z, s1 * 6.283, escala,
-          luz * (0.81 + copa.ocre), luz, luz * (0.97 - copa.ocre), 1 + SECA[p.modelo]!, copa.abertura);
+          luz * (1.25 + copa.ocre - 0.42 * vigor), luz * (0.78 + 0.19 * vigor), luz * (0.66 - copa.ocre + 0.21 * vigor), 1 + SECA[p.modelo]!, copa.abertura);
         k.contato.push(x, z, (CONTATO[p.modelo] ?? 0.42) * escala * Math.sqrt(copa.abertura), escala * (p.modelo === 'umbuzeiro' ? 0.85 : 1.24) * PROJECAO);
         continue;
       }
@@ -284,7 +285,7 @@ export function criarVegetacao(cena: Scene, a: Ambiente, acervo: Acervo, alturas
         const palha = (1 - baixo) * (1 - mata) * (1 - paisagem.vico);
         // no brejo o capim e alto, verde fundo, e quase nao seca
         const b = paisagem.vico + (1 - paisagem.vico) * baixo * 0.40;
-        por(CAPIM, x, h - 0.01, z, v * 6.283, (margem ? 0.69 : 1) * (0.32 + 1.04 * mata + 0.73 * daCelula(gx, gz, 180 + n)) * (juntos && n > 0 ? 0.63 : 1) * (1 + 0.25 * b + 0.18 * baixo), (0.36 + v * 0.12 - 0.16 * b + 0.31 * palha) * sombra, (0.43 + v * 0.07 - 0.04 * b) * sombra, (0.36 - 0.16 * b) * sombra, 2 - 0.85 * b);
+        por(CAPIM, x, h - 0.01, z, v * 6.283, vigorLocal(mata, h, margem) * (0.32 + 1.04 * mata + 0.73 * daCelula(gx, gz, 180 + n)) * (juntos && n > 0 ? 0.63 : 1) * (1 + 0.25 * b + 0.18 * baixo), (0.36 + v * 0.12 - 0.16 * b + 0.31 * palha) * sombra, (0.43 + v * 0.07 - 0.04 * b) * sombra, (0.36 - 0.16 * b) * sombra, 2 - 0.85 * b);
       }
       if (daCelula(gx, gz, 50) < (margem && denso ? 0.12 : 0.035)) {
         const x = gx + daCelula(gx, gz, 51); const z = gz + daCelula(gx, gz, 52);

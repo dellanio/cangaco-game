@@ -17,3 +17,10 @@ export function densidadeDeCapim(mata: number, vico: number, margem: boolean): n
   const faixa = Math.min(1, Math.max(0, (mata - 0.37) / 0.36));
   return Math.min(1, faixa * faixa * (3 - 2 * faixa) * (0.88 + 0.32 * vico) + (margem ? 0.31 : 0));
 }
+
+/** A baixada retém o verde enquanto a crista seca. A vegetação
+ * rente à passagem não cresce sobre a rua. Sem instâncias adicionais. */
+export function vigorLocal(mata: number, altura: number, margem: boolean): number {
+  const umidade = Math.min(1, Math.max(0, 1.38 * mata - 0.27 * Math.max(0, altura)));
+  return (margem ? 0.72 : 1) * (0.76 + 0.72 * umidade);
+}
