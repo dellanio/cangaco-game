@@ -12494,3 +12494,7 @@ Exigir verificação rápida, registro de imagens reais, relatório de arte e re
 ## D-TELA-GESTO-E-VOLUME · RV51
 
 Manter a identidade de barro, pedra, couro e madeira. Diferenciar a espera dos combatentes por indivíduo, sem alterar a simulação, o golpe ou o sinal de facção. Testar perspectiva oblíqua real dos edifícios, mantendo alinhamento de lotes, estoque, portas e sombras. Conferir a câmera e seleção. Comparar 04, 05 e 07 e movimento com a RV50, obter pareceres independentes e registrar as limitações. Meta de 27/30 e arte de 8,5/10, sem zero ou P0/P1. Exigir verificação rápida antes de publicar.
+
+## D-TELA-PERFIS · RV52
+
+Remodelar volumes dos edifícios em todos os níveis de detalhe, com perfis por ofício, sem deslocar lotes, portas no chão ou mecanismos. Variar silhuetas e vestuário por indivíduo preservando facção e contato dos pés. Comparar com as referências e a RV51 nas missões 04, 05 e 07. Registrar avaliação independente e limitações. Alvo de 27/30 e arte 8,5/10. Conferir build e verificação rápida.
