@@ -1,3 +1,4 @@
+import { tabelaAnatomica, proporcoes } from './anatomia';
 // A familia "gente": corpo com ossos, animado na placa. A mesma conta serve a carga nas costas, que e uma peca presa num osso.
 import { GLSL_NORMAL_DA_CAMADA } from '../materia/material';
 import type { Trechos } from '../materia/material';
@@ -10,7 +11,11 @@ export const MOSTRA = { ferramenta: 1, projetil: 2, posto: 16, morador: 32, carr
  * a roupa ao mudar de clipe, grupo, nível de detalhe ou equipamento. */
 export function trajeDe(id: string): number {
   let h = 0;
-  for (let i = 0; i < id.length; i++) h = (h * 31 + id.charCodeAt(i)) & 3;
+  // O sufixo decimal continua a sequência na passagem de u19 para u20.
+  for (let i = 0; i < id.length; i++) {
+    const c = id.charCodeAt(i);
+    h = (h * (c >= 48 && c <= 57 ? 10 : 31) + c) & 3;
+  }
   return h << 8;
 }
 
@@ -62,9 +67,28 @@ mat3x4 ossoAgora(int osso) {
   int classe = (flags >> 2) & 3;
   int traje = (flags >> 8) & 3;
   float corteDoGibao = (float(traje) + 0.5) * 0.25;
+  const vec4 corpos[${proporcoes.length}] = vec4[${proporcoes.length}](${tabelaAnatomica});
+  vec4 corpo = corpos[(flags >> 11) % ${proporcoes.length}];
   bool posto = (flags & ${MOSTRA.posto}) != 0;
   ${carga ? 'vec3 q = position * uPivoDaCarga.w + uPivoDaCarga.xyz; mat3x4 m = ossoAgora(int(uOssoDaCarga + 0.5));' : `
   vec3 q = position;
+  // Volume em repouso antes da pele. A faixa, o cabelo e a aba
+  // acompanham o crânio. Punhos, ferramenta e sola ficam intactos.
+  if ((flags & 1024) != 0 && aDados.y == 0.0) {
+    if (aOssos.x == 2.0) {
+      float maxilar = 1.0 - smoothstep(0.74, 0.84, q.y);
+      q.x *= 1.0 + (corpo.z - 1.0) * (0.54 + maxilar * 0.55);
+      q.z *= 1.0 + (corpo.y - 1.0) * 0.70;
+      q.y += (q.y - 0.71) * (corpo.x - 1.0) * 0.45;
+    }
+    bool coxa = aOssos.x == 9.0 || aOssos.x == 12.0;
+    bool braco = aOssos.x == 3.0 || aOssos.x == 6.0;
+    if (coxa || braco) {
+      float massa = (coxa ? corpo.z : corpo.w) - 1.0;
+      float faixa = coxa ? smoothstep(0.18, 0.32, q.y) : smoothstep(0.47, 0.59, q.y);
+      q.xz += normal.xz * (0.072 * massa * faixa);
+    }
+  }
   float longe = deLonge();
   // Só reforça a espessura transversal. A arma mantém o pivô da mão e o clipe.
   if (classe != 0 && aDados.y == 1.0) {
@@ -91,7 +115,7 @@ mat3x4 ossoAgora(int osso) {
     // Copa rasa, alta ou vincada. A fita e a copa usam a mesma escala.
     float copa = fract(iDe.w * 11.43);
     // Aba redonda, couro com laterais rebatidas ou pala projetada à frente.
-    float modelo = fract(iDe.w * 61.79);
+    float modelo = classe == 1 ? corteDoGibao : fract(iDe.w * 61.79);
     if (modelo < 0.34) {
       q.xz *= 1.0 + 0.17 * aba;
       q.y -= 0.024 * aba;
@@ -141,7 +165,7 @@ mat3x4 ossoAgora(int osso) {
   if (posto) espessura += aDados.y == 1.0 ? 0.012 : 0.018 * smoothstep(0.1, 0.38, p.y);
   p += n * espessura * smoothstep(0.05, 0.90, deLonge());`}
   // Mesma largura na roupa, arma e carga. A passada no eixo z continua ligada à distância.
-  float porte = mix(0.86, 1.17, fract(iDe.w * 31.7));
+  float porte = (flags & 1024) != 0 ? mix(0.93, 1.07, fract(iDe.w * 31.7)) : mix(0.86, 1.17, fract(iDe.w * 31.7));
   // Perfis de ombros retos ou afunilados. O mesmo corte vale na
   // camisa e no gibão, sem deslocar a boca da arma do atirador.
   float ombro = smoothstep(0.42, 0.65, p.y) * (1.0 - smoothstep(0.70, 0.84, p.y));
@@ -190,17 +214,30 @@ mat3x4 ossoAgora(int osso) {
   // A vigia olha para um flanco, sustenta o olhar e retorna à guarda.
   float ronda = smoothstep(0.30, 0.92, apoioLento);
   float flanco = postura < 0.5 ? -1.0 : 1.0;
-  angulo += espera * tronco * (0.68 * (fract(iDe.w * 19.13) - 0.5) + 0.62 * ronda * flanco - 0.18 * pulso);
+  angulo += espera * tronco * (0.68 * (fract(iDe.w * 19.13) - 0.5) + 0.81 * ronda * flanco - 0.18 * pulso);
   mat2 torcao = mat2(cos(angulo), -sin(angulo), sin(angulo), cos(angulo));
   p.xz = torcao * p.xz;
   n.xz = torcao * n.xz;
-  // Estatura e compleição complementares. Mesma transformação na carga e nas mãos.
-  if (!posto && (classe == 1 || classe == 2 || (flags & ${MOSTRA.morador}) != 0)) {
-    float biotipo = classe != 0 ? corteDoGibao : fract(iDe.w * 47.37);
-    float escalaY = biotipo < 0.32 ? 0.90 : biotipo < 0.68 ? 1.0 : 1.12;
-    p.y *= escalaY;
-    n.y /= escalaY;
-    porte *= 1.0 + (1.0 - escalaY) * 0.82;
+  // Mapeamento contínuo após a pose, comum a pele, arma e carga.
+  // A sola não muda e a cabeça sobe inteira com o fim da coluna.
+  if (!posto && (flags & 1024) != 0) {
+    float h = p.y / iPara.w;
+    float bacia = smoothstep(0.17, 0.43, h);
+    float peito = smoothstep(0.46, 0.65, h);
+    float pescoco = smoothstep(0.69, 0.78, h);
+    // O abdome projeta-se à frente nos corpos robustos. Não inclinar
+    // as pernas nem afastar o pescoço do tronco.
+    float ventre = bacia * (1.0 - peito);
+    p.z += ventre * (corpo.z - 1.0) * 0.17 * iPara.w;
+    float larguraLocal = mix(mix(1.0, corpo.z, bacia), corpo.w, peito);
+    larguraLocal = mix(larguraLocal, 1.0, pescoco);
+    porte *= larguraLocal;
+    float espessuraLocal = mix(1.0, larguraLocal, 0.72);
+    p.z *= espessuraLocal;
+    n.z /= espessuraLocal;
+    p.y += iPara.w * ((corpo.x - 1.0) * clamp(h - 0.10, 0.0, 0.35)
+      + (corpo.y - 1.0) * clamp(h - 0.45, 0.0, 0.28));
+    n.y /= h < 0.10 || h > 0.73 ? 1.0 : h < 0.45 ? corpo.x : corpo.y;
   }
   p.x = p.x * porte + apoio * p.y;
   n.x /= porte; n.y -= apoio * n.x; n = normalize(n);

@@ -69,7 +69,14 @@ function ajustarGuarda(dados: Uint16Array, largura: number, inicio: number, pose
     girar(2, 2, quadro, 0, 2, alta ? 0.39 - 0.91 * olhar : -0.16 + 0.65 * olhar);
     // A segunda guarda já é cópia da primeira. Não aplicar duas
     // vezes o gesto ao braço da arma nem alterar a empunhadura.
-    if (alta) return;
+    if (alta) {
+      // Na guarda alta, o braço livre se dobra no cotovelo enquanto
+      // o soldado olha de lado. O escudo roda junto com o antebraço.
+      const flexao = 0.32 + 0.68 * (0.5 + 0.5 * Math.cos(fase)) ** 3;
+      girar(7, 8, quadro, 1, 2, -flexao);
+      girar(16, 16, quadro, 1, 2, -flexao, 7);
+      return;
+    }
     const elevar = -0.12 + 0.16 * Math.sin(fase + 0.4);
     girar(3, 5, quadro, 1, 2, elevar);
     girar(15, 15, quadro, 1, 2, elevar, 3);

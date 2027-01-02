@@ -4487,3 +4487,8 @@ Mundo original com 3706 testes aprovados e 53 ignorados. Mundo transladado com 3
 
 - Remodelagem dos 30 prédios no carregamento dos GLBs, guaritas salientes, placa da Bodega e quatro cortes de traje. Nenhuma mudança de lote, distância de marcha ou regra de exploração.
 - Build do Sertão e 414 testes rápidos. [Comparação e quatro pareceres](docs/refinamento-visual/evidencias/RV52/estudo.md). A última versão recebeu 19/30 e arte 7/10. Silhuetas 3/3. Aprovação pendente. Pessoas e profundidade ainda em 1/3. Priorizar anatomias distintas e a transição entre terreno e papel.
+
+## RV53 · Corpos, névoa e vilas
+
+- Seis combinações de proporções para personagens a pé fora dos postos, gesto de vigia, margem da névoa e composição das vilas sem deslocar lotes.
+- Build do Sertão, 454 testes rápidos, três missões em duas resoluções. [Comparação e três pareceres](docs/refinamento-visual/evidencias/RV53/estudo.md). Último parecer de 19/30 e arte 6,3/10. Sem aprovação visual. A névoa ainda forma uma faixa em 05 e o painel pode cobrir o destino da marcha ampliada.

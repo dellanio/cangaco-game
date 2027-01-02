@@ -1,3 +1,4 @@
+import { anatomiaDe } from './anatomia';
 // A gente toda num lote unico, e outro para o que ela leva nas costas: a mesma conta de osso, com a peca presa nele.
 import type { IUniform, MeshDepthMaterial, MeshStandardMaterial, Scene } from 'three';
 import { Vector4 } from 'three';
@@ -53,7 +54,9 @@ export class FamiliaDeGente {
     const morador = !posto && c.jeito === 'civil' && c.afundou === 0 && c.clarao >= 0;
     const movimento = morador ? MOSTRA.morador | (c.carga ? MOSTRA.carregado : 0) : 0;
     const espera = !posto && c.familia === 'pe' && c.nome.endsWith('.parado') ? MOSTRA.espera : 0;
-    d[i + 16] = c.peso0; d[i + 17] = c.peso1; d[i + 18] = c.mostra | trajeDe(c.id) | espera | movimento | (posto ? MOSTRA.posto : 0) | perfilDaInfantaria(c.jeito, c.familia === 'montado'); d[i + 19] = c.afundou;
+    // Bits 0–9 são ações e traje. Montarias e postos mantêm a escala original.
+    const corpo = !posto && c.familia === 'pe' ? 1024 | (anatomiaDe(c.acaso) << 11) : 0;
+    d[i + 16] = c.peso0; d[i + 17] = c.peso1; d[i + 18] = c.mostra | corpo | trajeDe(c.id) | espera | movimento | (posto ? MOSTRA.posto : 0) | perfilDaInfantaria(c.jeito, c.familia === 'montado'); d[i + 19] = c.afundou;
     d[i + 20] = c.r; d[i + 21] = c.g; d[i + 22] = c.b; d[i + 23] = c.clarao;
   }
   enviar(): void { this.lote.enviar(); }

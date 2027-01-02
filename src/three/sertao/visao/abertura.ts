@@ -107,18 +107,21 @@ export function comporEntrada(v: Vista, pontos: readonly Ponto[], vila: boolean)
   // A câmera gira em torno do núcleo. Os lotes, as portas, os estoques
   // e os volumes de sombra continuam na mesma base do mundo.
   if (vila && foco.length >= 4) {
-    const azimute = -Math.PI / 9;
+    // Uma vila comprida cabe melhor na diagonal. Reservar a fachada
+    // frontal para a rua horizontal e a leitura dos letreiros.
+    const comprida = sul - norte > 1.35 * (leste - oeste);
+    const azimute = comprida ? -Math.PI * 0.23 : -Math.PI / 9;
     const cam = { ...v, inclinacao, azimute };
     const c = Math.cos(azimute), s = Math.sin(azimute);
     const u = foco.map(p => c * p.gx - s * p.gy);
     const t = foco.map(p => s * p.gx + c * p.gy);
     const u0 = Math.min(...u), u1 = Math.max(...u);
     const t0 = Math.min(...t), t1 = Math.max(...t);
-    const escala = Math.floor(Math.min(72, (v.largura - (panorama ? 236 : 310)) / (u1 - u0 + 3),
+    const escala = Math.floor(Math.min(72, (v.largura - (panorama ? 190 : 290)) / (u1 - u0 + 3),
       (v.altura - faixa - 100) / ((t1 - t0 + 2) * seno + 2.4)));
     if (escala >= PX_POR_CELULA.min && escala >= zoom * 0.84) {
       const centro = noEixoDaVista(cam, (u0 + u1) / 2 - 18 / escala,
-        (t0 + t1) / 2 - ((faixa - 100 - (panorama ? v.altura * 0.095 : 0)) / escala + 2.4) / (2 * seno));
+        (t0 + t1) / 2 - ((faixa - 100 - (panorama ? v.altura * 0.045 : 0)) / escala + 2.4) / (2 * seno));
       return { gx: centro.x, gy: centro.z, zoom: escala, inclinacao, azimute, recolher: true };
     }
   }
