@@ -12462,3 +12462,7 @@ Separar a ponta das lanças e o fio das lâminas das abas dos chapéus em forma�
 ### RV41 · Vila completa
 - Comparar 30 tipos de prédio simultâneos numa cena reproduzível, em vista geral e aproximada. Revisar proporções, unidade dos materiais, sombras, vegetação e leitura dos trabalhadores.
 - Preservar lotes, acessos, simulação, visibilidade e postos de trabalho. Testar e documentar as mudanças na câmera do cliente.
+
+### RV42 · Vila em campanha
+- Comparar a mesma partida de campanha com a RV41 e revisar vegetação, chão das ruas, fumaça e movimento dos moradores com a simulação rodando.
+- Conservar rotas, ocupação, sigilo e orçamento de desenho. Registrar a fase, o intervalo de observação, as capturas e os testes.
