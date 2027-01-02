@@ -12522,3 +12522,7 @@ Variar o movimento secundário de braços e armas sem soltar a empunhadura. Refl
 ## D-TELA-VIGIA · RV58
 
 Distinguir vigia e descanso por poses do esqueleto. Fazer a saída para marcha acompanhar a mistura de clipes sem salto de empunhadura, sem mudar apoio, seleção, simulação ou instante do golpe. Comparar com RV52 e RV57 em 04, 05 e 07 e registrar a tropa agrupada em vídeo. Publicar os pareceres independentes e o estado real da meta 27/30 e 8,5 em arte.
+
+## D-TELA-FILEIRA · RV59
+
+Separar os combatentes e proteger a silhueta das barras dos selecionados. Tornar o objetivo mais reconhecível e graduar a profundidade sem expor o terreno oculto. Comparar missões 04, 05, 07, seleção e marcha com RV58 e fachadas RV52. Registrar pareceres independentes e a situação da meta de 27/30 e 8,5 em arte.
