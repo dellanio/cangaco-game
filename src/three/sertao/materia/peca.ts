@@ -334,7 +334,11 @@ varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4
       float lasca = (1.0 - smoothstep(0.04, 0.19, encaixe)) * smoothstep(0.4, 0.73, grao.g);
       vec3 fornada = mix(vec3(0.68, 0.58, 0.54), vec3(1.28, 1.42, 1.51), loteTelha);
       cor *= mix(vec3(1.0), fornada + esmalte * crista * 0.32, visivel.x * visivel.y);
-      cor = mix(cor, vec3(0.44, 0.27, 0.14), lasca * visivel.y * 0.52);
+      cor = mix(cor, vec3(0.44, 0.27, 0.14), lasca * visivel.y * 0.68);
+      // As cristas esmaltadas recebem o céu. Nas juntas o barro escurece.
+      float aguaTelha = smoothstep(0.12, 0.66, uMolhado) * (1.0 - queima);
+      cor *= mix(vec3(1.0), vec3(0.68, 0.58, 0.50), aguaTelha * (1.0 - crista * 0.6));
+      aspero = mix(aspero, 0.31, aguaTelha * crista * esmalte);
     } else {
       // Feixes ressecados quebram a linha uniforme dos beirais de palha.
       // Carreiras de palha sobrepostas, com sombra fina sob a amarração.

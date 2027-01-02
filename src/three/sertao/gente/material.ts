@@ -45,7 +45,7 @@ ${GLSL_LOTE_UNICO(PASSO_DA_GENTE)}
 vec4 iDe; vec4 iPara; vec4 iClipe; vec4 iMescla; vec4 iPeso; vec4 iTinta;
 uniform highp sampler2D uPoses; uniform float uFracao;
 varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4 vTinta; varying float vPano;
-${carga ? '' : 'varying vec4 vGibao;'}
+${carga ? '' : 'varying vec4 vGibao; varying float vPele;'}
 vec4 fileira(int linha, int osso, int k) { return texelFetch(uPoses, ivec2(osso * 3 + k, linha), 0); }
 mat3x4 ossoNoClipe(vec4 c, int osso) {
   float n = abs(c.y); float fase = mix(c.z, c.w, uFracao);
@@ -106,7 +106,7 @@ mat3x4 ossoAgora(int osso) {
     if (coxa || braco) {
       float massa = (coxa ? corpo.z : corpo.w) - 1.0;
       float faixa = coxa ? smoothstep(0.18, 0.32, q.y) : smoothstep(0.47, 0.59, q.y);
-      q.xz += normal.xz * (0.072 * massa * faixa);
+      q.xz += normal.xz * (0.032 * massa * faixa);
     }
   }
   float longe = deLonge();
@@ -127,7 +127,7 @@ mat3x4 ossoAgora(int osso) {
       q.x *= 1.0 + beira * (traje == 2 ? 0.21 : 0.02);
     }
     // Ponta livre do lenço. O vento não desloca a gola.
-    q.y += bainha * 0.027 * sin(uTempo * 3.2 + iDe.w * 37.0 + q.x * 8.0);
+    q.y += bainha * 0.041 * sin(uTempo * 3.2 + iDe.w * 37.0 + q.x * 8.0);
     q.y -= bainha * (0.080 * corte - 0.016);
     q.z *= 1.0 + bainha * 0.16 * corte;
   }
@@ -153,12 +153,12 @@ mat3x4 ossoAgora(int osso) {
     q.xz *= 1.0 + aba * (fract(iDe.w * 43.73) - 0.5) * 0.42;
     // Lâmina de aba larga, haste curta, atirador de testa alta.
     if (classe == 1) {
-      q.x *= 1.0 + 0.61 * aba * (0.45 + 0.15 * longe);
+      q.x *= 1.0 + 0.61 * aba * (0.45 + 0.51 * longe);
       q.y += 0.48 * abs(q.x) * aba * (0.5 + 0.5 * longe);
     }
     if (classe == 2) {
       q.xz *= 1.0 - 0.29 * aba * (0.5 + 0.5 * longe);
-      q.y += topo * 0.72;
+      q.y += topo * (0.72 + 0.48 * longe);
     }
     if (classe == 3) {
       q.z *= 1.0 + 0.48 * aba * longe;
@@ -237,6 +237,7 @@ mat3x4 ossoAgora(int osso) {
   float ronda = smoothstep(0.30, 0.92, apoioLento);
   float flanco = postura < 0.5 ? -1.0 : 1.0;
   angulo += espera * tronco * (0.68 * (fract(iDe.w * 19.13) - 0.5) + 0.81 * ronda * flanco - 0.18 * pulso);
+  if (classe == 1) angulo += espera * tronco * (0.38 * flanco + 0.21 * apoioLento);
   mat2 torcao = mat2(cos(angulo), -sin(angulo), sin(angulo), cos(angulo));
   p.xz = torcao * p.xz;
   n.xz = torcao * n.xz;
@@ -267,17 +268,29 @@ mat3x4 ossoAgora(int osso) {
   }
   p.x = p.x * porte + apoio * p.y;
   n.x /= porte; n.y -= apoio * n.x; n = normalize(n);
+  // Durante a ronda o olhar antecipa o giro do ombro. Só a cabeça
+  // gira no eixo do pescoço, sem deslocar os pés nem a arma.
+  ${carga ? '' : `if (classe == 1 && aOssos.x == 2.0 && espera > 0.0) {
+    float olhar = espera * flanco * 0.51 * smoothstep(0.12, 0.78, apoioLento);
+    mat2 orientar = mat2(cos(olhar), -sin(olhar), sin(olhar), cos(olhar));
+    n.xz = orientar * n.xz;
+    vec2 eixo = vec2(apoio * p.y, 0.0);
+    p.xz = eixo + orientar * (p.xz - eixo);
+  }`}
   float giroDele = mix(iDe.z, iPara.z, uFracao); float cg = cos(giroDele); float sg = sin(giroDele);
   mat3 giro = mat3(cg, 0.0, -sg, 0.0, 1.0, 0.0, sg, 0.0, cg);
   vec2 pe = mix(iDe.xy, iPara.xy, uFracao);
   lugar = giro * p + vec3(pe.x, alturaDoChao(pe) - iPeso.w, pe.y);
   virado = giro * n;
   ${carga ? '' : `int grupo = int(aDados.y + 0.5); int mostra = int(iPeso.z + 0.5);
+  int molde = perfil == 0 || perfil == 5 ? 0 : perfil == 1 || perfil == 4 ? 1 : 2;
+  if (aDados.w < 0.0 && aDados.w != -1.0 - float(molde)) lugar = vec3(0.0, -900.0, 0.0);
   if (grupo > 0 && (mostra & grupo) == 0) lugar = vec3(0.0, -900.0, 0.0);`}
 `,
     varyings: /* glsl */`
   vUvDaCamada = uv; vCamada = aDados.x; vTinta = iTinta; vPano = aMarca.y; vTom = aTom;
   ${carga ? '' : `
+  vPele = float(aMarca.x == 1.0);
   vGibao = vec4(position.xy, (aOssos.x == 1.0 || aOssos.x == 3.0 || aOssos.x == 6.0) && (classe == 1 || classe == 2) ? 1.0 : 0.0, corteDoGibao);
   if (posto) {
     vTom.a = mix(vTom.a, 1.0, 0.24 + 0.26 * longe);
@@ -334,7 +347,7 @@ mat3x4 ossoAgora(int osso) {
 `,
     fragmento: /* glsl */`
 varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4 vTinta; varying float vPano;
-${carga ? '' : 'varying vec4 vGibao;'}
+${carga ? '' : 'varying vec4 vGibao; varying float vPele;'}
 ${GLSL_NORMAL_DA_CAMADA}
 `,
     superficie: /* glsl */`
@@ -389,8 +402,21 @@ ${GLSL_NORMAL_DA_CAMADA}
   normal = inclinar(normal, vUvDaCamada, rel, 0.5);
   cor *= 1.0 - 0.16 * uMolhado;
   ${carga ? '' : `// a beira do corpo fecha e o alto do chapeu abre: a fileira da frente se solta da de tras tambem em cinza
+  // A pele recebe luz quente nas bordas. O couro conserva um reflexo
+  // largo, o pano permanece fosco e o aço recebe um gume frio.
+  float rasante = 1.0 - clamp(normal.z, 0.0, 1.0);
+  if (cam == 14.0 && vPele > 0.5) {
+    aspero = 0.62;
+    cor += vec3(0.103, 0.041, 0.019) * rasante * rasante;
+  } else if (cam == 16.0) {
+    aspero = mix(0.38, 0.63, rel.b);
+    cor *= mix(vec3(0.83, 0.74, 0.66), vec3(1.31, 1.22, 1.12), rel.r);
+  } else if (cam == 15.0) {
+    cor = mix(cor, vec3(0.61, 0.75, 0.86), 0.42 + 0.43 * rasante);
+    aspero = 0.26;
+  }
   float deLado = 1.0 - clamp(normal.z, 0.0, 1.0);
-  cor *= mix(1.0, 0.34, smoothstep(0.50, 0.92, deLado) * (0.75 + 0.25 * deLonge()));
+  cor *= mix(1.0, cam == 15.0 ? 0.78 : 0.34, smoothstep(0.50, 0.92, deLado) * (0.75 + 0.25 * deLonge()));
   cor *= 1.0 + 0.32 * smoothstep(0.55, 0.95, (vec4(normal, 0.0) * viewMatrix).y);`}
 `,
     // quem apanha acende sem perder o corpo nem a cor do bando

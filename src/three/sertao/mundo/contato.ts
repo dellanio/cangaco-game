@@ -81,10 +81,12 @@ export function criarContato(cena: Scene, a: Ambiente, fracao: IUniform<number>,
       for (let i = 0; i < pilhas.length; i += 2) vivas.por(MARCA.mancha, pilhas[i]!, pilhas[i + 1]!, pilhas[i]!, pilhas[i + 1]!, 0.12, 0.07, 0, ER, EG, EB, 0.55, 0.2);
       for (const c of gente.vivos.values()) {
         const m = c.familia === 'montado';
-        const civil = c.jeito === 'civil';
-        vivas.por(MARCA.mancha, c.x0 + (civil ? c.dx0 : 0), c.z0 + (civil ? c.dz0 : 0),
-          c.x1 + (civil ? c.dx1 : 0), c.z1 + (civil ? c.dz1 : 0), m ? 0.16 : 0.10, m ? 0.43 : 0.055, m ? c.g1 : 0, ER, EG, EB, 0.48, m ? 0.16 : 0.085, m ? 0 : SOMBRA_EM_PE * c.tamanho);
+
+        vivas.por(MARCA.mancha, c.x0 + c.dx0, c.z0 + c.dz0,
+          c.x1 + c.dx1, c.z1 + c.dz1, m ? 0.16 : 0.10, m ? 0.43 : 0.055, m ? c.g1 : 0, ER, EG, EB, 0.48, m ? 0.16 : 0.085, m ? 0 : SOMBRA_EM_PE * c.tamanho);
         if (!MILITARES.has(c.tipo)) continue;
+        if (!m) vivas.por(MARCA.mancha, c.x0 + c.dx0, c.z0 + c.dz0, c.x1 + c.dx1, c.z1 + c.dz1,
+          0.145, 0.061, c.g1, ER, EG, EB, 0.78, 0.11);
         // ao sul do pe de quem anda, e debaixo do cavalo; sem girar com o corpo, a forma se le sempre do mesmo jeito
         const cor = corDoBando(c.lado);
         vivas.por(MARCA.lado, c.x0, c.z0 + (m ? 0.04 : 0.17), c.x1, c.z1 + (m ? 0.04 : 0.17), m ? RISCO_DO_CAVALO.x : 0.23, m ? RISCO_DO_CAVALO.z : 0.13, 0, cor.r, cor.g, cor.b, 1, c.lado);

@@ -280,7 +280,11 @@ export function montarPalco(o: OpcoesDoPalco): Palco {
       const u = estado.unidades.porId[id];
       if (u === undefined || !o.visao.unidade(id)) continue;
       const q = posicaoDaUnidade(estado, u);
-      lista.push({ id, pe: noChao(q.gx + 0.5, q.gy + 0.5) });
+      const c = mundo.gente.vivos.get(id);
+      const a = o.laco.alfa();
+      const dx = c?.tipo === 'militia' ? c.dx0 + a * (c.dx1 - c.dx0) : 0;
+      const dz = c?.tipo === 'militia' ? c.dz0 + a * (c.dz1 - c.dz0) : 0;
+      lista.push({ id, pe: noChao(q.gx + 0.5 + dx, q.gy + 0.5 + dz) });
     }
     return lista;
   }

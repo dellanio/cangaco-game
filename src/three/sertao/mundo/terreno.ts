@@ -307,7 +307,9 @@ float entra(float peso, float alto) { return smoothstep(0.0, 1.0, clamp(peso * 2
   // Variação de argila em escala larga, sem nova amostra e sem tingir a rua.
   cor *= mix(vec3(1.0), mix(vec3(1.06, 0.93, 0.84), vec3(0.92, 1.04, 1.08), r3.g), 1.0 - rua);
   // Argila vermelha mais visível na seca. A poeira da estrada permanece clara.
-  cor *= mix(vec3(1.11, 0.96, 0.87), vec3(1.0), uVerde);
+  float palhaSeca = smoothstep(0.31, 0.71, r1.b * 0.62 + r3.r * 0.38);
+  vec3 tonsSecos = mix(vec3(0.82, 0.93, 1.04), vec3(1.06, 1.10, 0.79), palhaSeca);
+  cor *= mix(tonsSecos, vec3(1.0), uVerde);
   // Crosta de argila em encostas expostas. Usa o declive da malha e
   // interrompe o veio nas áreas lavradas e nos caminhos.
   float crostaExposta = smoothstep(0.018, 0.11, 1.0 - faceDoSolo.y) * limpo * (1.0 - max(rua, roca));
@@ -327,15 +329,21 @@ float entra(float peso, float alto) { return smoothstep(0.0, 1.0, clamp(peso * 2
   // a terra batida nao bebe: a agua para na rua, no terreiro e na roca, e espelha o ceu fechado
   float baixo = 1.0 - (r2.r * 0.50 + r5.b * 0.25 + r1.g * 0.13 + r4.g * 0.12) + 0.10 * (uMolhado - 0.72);
   float junta = smoothstep(0.25, 0.60, uMolhado) * clamp(max(rua, max(batido * 0.9 * (1.0 - 0.6 * calcada), roca * 0.5)), 0.0, 1.0) * (1.0 - pedra);
+  // Depressões de argila conservam umidade mesmo quando o sol voltou.
+  // Nas cotas altas ou na estiagem o efeito some.
+  float baixio = smoothstep(0.64, 0.96, uVerde) * (1.0 - smoothstep(0.25, 0.72, cota));
+  float remanso = baixio * max(rua, batido * 0.62) * (1.0 - pedra);
+  junta = max(junta, remanso * 0.78);
+  baixo += 0.085 * remanso;
   // primeiro o barro mole em volta, que escurece aos poucos, e so no fundo dele a lamina de agua
   float mole = smoothstep(0.47, 0.60, baixo) * junta;
-  float poca = smoothstep(0.585, 0.612, baixo) * junta;
+  float poca = smoothstep(0.554, 0.586, baixo) * junta;
   cor *= mix(vec3(1.0), vec3(0.60, 0.52, 0.44), mole); aspero = mix(aspero, 0.42, mole);
   if (poca > 0.01) {
     // agua de barro: a cor e a da terra, e o ceu aparece em lingua, tremido pela chuva
     float ceu = smoothstep(0.50, 0.66, texture2D(uRuido, vec2(w.x * 0.55, w.y * 1.9) + uVento * uTempo * 0.012).g + 0.10 * uChuva * (texture2D(uRuido, w * 2.3 + uTempo * 0.21).r - 0.5));
-    cor = mix(cor, mix(vec3(0.105, 0.078, 0.052), vec3(0.270, 0.275, 0.262), ceu * 0.75), poca * 0.86);
-    aspero = mix(aspero, 0.16, poca); leira *= 1.0 - poca; rel = mix(rel, vec3(0.5, 0.5, 0.3), poca);
+    cor = mix(cor, mix(vec3(0.105, 0.078, 0.052), vec3(0.32, 0.34, 0.35), 0.18 + ceu * 0.63), poca * 0.86);
+    aspero = mix(aspero, 0.29, poca); leira *= 1.0 - poca; rel = mix(rel, vec3(0.5, 0.5, 0.3), poca);
   }
   vec3 nm = normalize((vec4(normal, 0.0) * viewMatrix).xyz);
   nm = normalize(nm + vec3(rel.x * 2.0 - 1.0, 0.0, leira.y - (rel.y * 2.0 - 1.0)) * 1.10);

@@ -35,6 +35,9 @@ def main():
             if contas[-1] > teto[nivel]: ruim.append(f'{ident} nivel{nivel}: {contas[-1]} > {teto[nivel]}')
         jeito = JEITO.get(r.get('arma'), 'civil') if ident not in CIVIS else 'civil'
         malha.gravar_glb(os.path.join(SAIDA, f'{ident}.glb'), niveis, {'id': ident, 'familia': 'montado' if r.get('cavalo') else 'pe', 'jeito': jeito})
+        if ident == "militia":
+            import troncos
+            troncos.gravar(os.path.join(SAIDA, "militia.glb"))
         print('GENTE', json.dumps({'id': ident, 'triangulos': contas, 'jeito': jeito}))
     if ruim:
         print('ESTOURO', '; '.join(ruim))

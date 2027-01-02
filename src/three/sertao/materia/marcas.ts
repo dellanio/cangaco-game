@@ -179,9 +179,16 @@ void main() {
   } else if (tipo == 3) {
     float t = vMais.x; float r = length(vLocal);
     float d = r - vMeia.x * mix(1.0, 0.45, clamp(t * 2.5, 0.0, 1.0));
-    a = traco(d, 3.0);
-    vec2 q = abs(vLocal); float pino = max(q.x, q.y) - vMeia.x * 0.16;
-    a = max(a, dentro(pino)) * (1.0 - smoothstep(0.65, 1.0, t));
+    // Rosa de quatro pontas no destino. A orla escura a destaca
+    // também em areia clara, sem depender só da cor do marcador.
+    vec2 q = abs(vLocal);
+    float pino = max(q.x, q.y) + 2.3 * min(q.x, q.y) - vMeia.x * 0.65;
+    float orla = traco(d, 5.5);
+    float risco = traco(d, 2.3);
+    float estrela = dentro(pino);
+    cor = mix(vec3(0.085, 0.033, 0.012), cor, risco);
+    cor = mix(cor, vec3(1.0, 0.63, 0.16), estrela);
+    a = max(orla, max(estrela, dentro(d) * 0.47)) * (1.0 - smoothstep(0.65, 1.0, t));
   } else if (tipo == 4) {
     // a ponta aponta para +z local
     vec2 q = vLocal / vMeia;
@@ -200,7 +207,7 @@ void main() {
     // o risco do bando: redondo, divisa em V, faixa dupla e losango. Barra reta nao serve: no pe do homem ela se le como barra de
     // vida. A borda clara mostra a forma tambem em cinza
     vec2 q = vLocal / vMeia; int qual = int(vMais.x + 0.5); float d;
-    if (qual == 0) d = (length(q) - 0.92) * 0.80;
+    if (qual == 0) d = max(abs(q.y - 0.38 + abs(q.x) * 0.62) - 0.25, abs(q.x) - 0.92);
     else if (qual == 1) d = max(abs(q.y - 0.52 + abs(q.x) * 1.25) - 0.42, abs(q.x) - 0.94) * 0.62;
     else if (qual == 2) d = caixa(vec2(q.x, abs(q.y) - 0.60), vec2(0.94, 0.27), 0.10);
     else d = (abs(q.x) * 0.85 + abs(q.y) - 0.92) * 0.70;
@@ -208,7 +215,7 @@ void main() {
     float w = max(fwidth(vLocal.y), 1e-5);
     float miolo = 1.0 - smoothstep(-0.5, 0.5, d / w); float borda = 1.0 - smoothstep(-0.5, 0.5, (d - 0.78 * w) / w);
     cor = mix(vec3(0.86, 0.74, 0.52), vTinta.rgb, miolo * 0.92); // O traço no chão cede à roupa à medida que a figura cresce.
-    a = borda * mix(0.34, 0.51, 1.0 - smoothstep(22.0, 50.0, uPx));
+    a = borda * 0.55 * (1.0 - smoothstep(22.0, 38.0, uPx));
   } else if (tipo == 13) {
     // a vida que resta, da esquerda para a direita, numa caixa escura
     float d = caixa(vLocal, vMeia, 0.02); float w = max(fwidth(vLocal.y), 1e-5);

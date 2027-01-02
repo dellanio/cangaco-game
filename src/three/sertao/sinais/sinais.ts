@@ -183,7 +183,7 @@ export function criarSinais(cena: Scene, a: Ambiente, fracao: IUniform<number>, 
       const c = gente.vivos.get(id);
       if (c === undefined) continue;
       const k = idade / CLARAO; const r = raioDe(c) + 0.2 + 0.7 * k;
-      perto.por(MARCA.anel, c.x0, c.z0, c.x1, c.z1, r, r, 0, COR.gelo[0], COR.gelo[1], COR.gelo[2], 1 - k * k);
+      perto.por(MARCA.anel, c.x0 + c.dx0, c.z0 + c.dz0, c.x1 + c.dx1, c.z1 + c.dz1, r, r, 0, COR.gelo[0], COR.gelo[1], COR.gelo[2], 1 - k * k);
     }
   }
   /** De longe, um simbolo por bando, no meio de quem esta a vista e do mesmo tamanho na tela em qualquer zoom. */
@@ -267,11 +267,11 @@ export function criarSinais(cena: Scene, a: Ambiente, fracao: IUniform<number>, 
         if (c === undefined) continue;
         const cor = corDoBando(c.lado);
         const r = raioDe(c) * (mao.tropa.length > 1 ? 0.81 : 1);
-        perto.por(MARCA.anel, c.x0, c.z0, c.x1, c.z1, r, r, 0, cor.r, cor.g, cor.b, mao.tropa.length > 1 ? 0.78 : 1, 0, mao.tropa.length > 1 ? 1 : 0);
+        perto.por(MARCA.anel, c.x0 + c.dx0, c.z0 + c.dz0, c.x1 + c.dx1, c.z1 + c.dz1, r, r, 0, cor.r, cor.g, cor.b, mao.tropa.length > 1 ? 0.78 : 1, 0, mao.tropa.length > 1 ? 1 : 0);
         // para onde ela olha: a frente decide o combate
         const s = r + 0.13;
         const dx = Math.sin(c.g1) * s; const dz = Math.cos(c.g1) * s;
-        perto.por(MARCA.seta, c.x0 + dx, c.z0 + dz, c.x1 + dx, c.z1 + dz, 0.11, 0.11, c.g1, COR.gelo[0], COR.gelo[1], COR.gelo[2], 0.95);
+        perto.por(MARCA.seta, c.x0 + c.dx0 + dx, c.z0 + c.dz0 + dz, c.x1 + c.dx1 + dx, c.z1 + c.dz1 + dz, 0.11, 0.11, c.g1, COR.gelo[0], COR.gelo[1], COR.gelo[2], 0.95);
       }
       desenharLuta(estado, mao, q.agoraMs, q.vista);
       // o clique pisca; o destino fica ate a tropa chegar. De longe a marca cresce para nao sumir no capim
@@ -279,6 +279,27 @@ export function criarSinais(cena: Scene, a: Ambiente, fracao: IUniform<number>, 
       for (const d of luta.destinos) {
         const [x, z, giro] = [d.gx + 0.5, d.gy + 0.5, Math.PI - d.direcao * (Math.PI / 4)];
         const [dx, dz] = [Math.sin(giro) * r * 1.55, Math.cos(giro) * r * 1.55];
+        // Duas pontas indicam o rumo, sem traçar um caminho fictício
+        // nem consultar obstáculos escondidos no mapa.
+        if (luta.destinos.length === 1 && mao.tropa.length > 1) {
+          let sx = 0, sz = 0, n = 0;
+          for (const id of mao.tropa) {
+            const c = gente.vivos.get(id);
+            if (!c) continue;
+            sx += c.x0 + fracao.value * (c.x1 - c.x0);
+            sz += c.z0 + fracao.value * (c.z1 - c.z0);
+            n++;
+          }
+          if (n > 0) {
+            const ux = x - sx / n, uz = z - sz / n;
+            const dist = Math.hypot(ux, uz);
+            if (dist > 6 * r) for (let i = 0; i < 2; i++) {
+              const recuo = (2.05 + i * 1.14) * r / dist;
+              const px = x - ux * recuo, pz = z - uz * recuo;
+              perto.por(MARCA.seta, px, pz, px, pz, r * 0.53, r * 0.53, Math.atan2(ux, uz), 1, 0.65, 0.15, 0.94 - i * 0.26);
+            }
+          }
+        }
         perto.por(MARCA.destino, x, z, x, z, r, r, 0, COR.gelo[0], COR.gelo[1], COR.gelo[2], 1, 0);
         perto.por(MARCA.seta, x + dx, z + dz, x + dx, z + dz, r * 0.6, r * 0.6, giro, COR.gelo[0], COR.gelo[1], COR.gelo[2], 1);
       }

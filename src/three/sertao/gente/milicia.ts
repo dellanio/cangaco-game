@@ -10,6 +10,7 @@ export function esculpirMilicia(fonte: BufferGeometry, forte: boolean): BufferGe
   const faixa = (x: number) => Math.min(1, Math.max(0, x));
   for (let i = 0; i < p.count; i++) {
     const osso = ossos.getX(i), h = p.getY(i);
+    if (dados.getW(i) < 0) continue;
     if (dados.getY(i) !== 0 || h < 0.11 || osso === 5 || osso === 8 || osso >= 15) continue;
     const x = p.getX(i), z = p.getZ(i);
     const peito = faixa((h - 0.43) / 0.17) * faixa((0.74 - h) / 0.07);

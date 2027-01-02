@@ -91,6 +91,7 @@ export function criarCamadaDeGente(cena: Scene, a: Ambiente, acervo: Acervo, fra
         if (dentro.has(id) || !visao.unidade(id)) { vivos.delete(id); continue; }
         const g = gestoDaUnidade(estado, u, MILITARES.has(u.tipo), (quem) => visao.unidade(quem));
         let c = vivos.get(id);
+        const nasceu = !c || c.tipo !== u.tipo || c.lado !== u.lado;
         if (c === undefined || c.tipo !== u.tipo || c.lado !== u.lado) {
           const m = acervo.gente.get(u.tipo);
           if (m === undefined) { semModelo.add(u.tipo); continue; }
@@ -103,6 +104,12 @@ export function criarCamadaDeGente(cena: Scene, a: Ambiente, acervo: Acervo, fra
         andar(c, g, clipesDe(c), HZ, apanharam.has(id), escaparam.has(id), apanharam.get(id) ?? null);
         if (c.jeito === 'civil' && g.clipe === null && c.desdeAPancada > 6 && c.desdeOSusto > 6) {
           acompanharRua(c, visao.estradas);
+        }
+        // Fileiras alternadas, sem sair da célula ou alterar um golpe.
+        if (c.tipo === 'militia' && c.nome.endsWith('.parado') && c.desdeAPancada >= 7 && c.desdeOGolpe >= 7) {
+          c.dx1 = (Math.floor(c.z1) % 2 ? 1 : -1) * 0.18;
+          c.dz1 = (Math.floor(c.x1) % 2 ? 1 : -1) * 0.09;
+          if (nasceu) { c.dx0 = c.dx1; c.dz0 = c.dz1; }
         }
       }
       sujo = true;

@@ -4500,3 +4500,7 @@ Nova composição por distância e máscara de exploração, variações de geom
 ### RV55 — Planos da vila, milícia e Vicente
 
 Perfis anatômicos sobre malha compartilhada, roupa, luz localizada, câmera e orientação em Itabaiana. [Evidências, teste controlado e três pareceres](docs/refinamento-visual/evidencias/RV55/estudo.md). Última rodada 19/30 e 6,3/10. Aceite visual pendente. Rever contato dos pés, separação da guarda e orientação no território já explorado.
+
+### RV56 — Guarda da feira
+
+A milícia usa três malhas independentes de tronco no GLB, com lenço comum, sombras de contato e guarda alternada. Ajustados materiais, clima e rumo da marcha. [Comparações e cinco pareceres](docs/refinamento-visual/evidencias/RV56/estudo.md). Última rodada 23/30 e 7,7/10 em arte. Meta pendente. Aprofundar poses das armas, reflexos e movimento secundário.

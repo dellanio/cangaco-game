@@ -89,13 +89,13 @@ vec3 comNevoa(vec3 cor) {
   float grao = texture2D(uRuido, vMundo.xz * 0.11).g - 0.5;
   float visto = smoothstep(0.18, 0.82, n.r + grao * 0.35);
   // a borda fica do lado de dentro do que se conhece: a celula de fora nao entrega costa nem serra
-  float sabido = smoothstep(0.42, 0.76, n.g + grao * 0.16);
+  float sabido = smoothstep(0.51, 0.97, n.g + grao * 0.095);
   float cinza = dot(cor, vec3(0.2126, 0.7152, 0.0722));
   vec3 lembranca = mix(vec3(cinza), cor, 0.45) * vec3(0.50, 0.47, 0.44);
   // Transição de pigmento na margem interna. O lado desconhecido continua opaco.
   vec3 margem = vec3(0.29, 0.209, 0.117) * (0.84 + grao * 0.38);
   vec3 mapa = mix(lembranca, cor, visto);
-  mapa = mix(margem, mapa, smoothstep(0.34, 0.96, n.g + grao * 0.12));
+  mapa = mix(margem, mapa, smoothstep(0.46, 0.98, n.g + grao * 0.08));
   if (sabido >= 1.0 && n.a >= 0.999) return mapa;
   vec3 papel = papelDaCampanha(grao);
   // B mede a distância ao contorno. A máscara exata no centro da
@@ -106,7 +106,7 @@ vec3 comNevoa(vec3 cor) {
   // Curvas de tinta sobre a distância à fronteira explorada.
   float faixa = abs(fract(4.0 * distancia + 0.12 * grao) - 0.5);
   float tinta = (1.0 - smoothstep(0.02, 0.10, faixa)) * lavagem;
-  papel = mix(papel, areia, lavagem * 0.82) * (1.0 - 0.18 * tinta);
+  papel = mix(papel, areia, lavagem * 0.95) * (1.0 - 0.095 * tinta);
   sabido *= texture2D(uNevoa, (floor(vMundo.xz) + 0.5) / uMapa).a;
   return mix(papel, mapa, sabido);
 }
