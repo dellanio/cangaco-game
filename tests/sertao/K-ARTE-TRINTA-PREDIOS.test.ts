@@ -174,6 +174,20 @@ describe('K-ARTE-TRINTA-PREDIOS', () => {
   });
 
   it('nenhuma parte fica sem jeito de andar, e so a bandeira ondula', () => {
+    const civis: Readonly<Record<string, keyof typeof ANDAR>> = {
+      storehouse: 'caixa',
+      schoolhouse: 'livro',
+      inn: 'bandeja',
+      marketplace: 'cesto',
+      church: 'sino',
+      town_hall: 'selo',
+      reservoir: 'balde',
+    };
+    for (const [id, nome] of Object.entries(civis)) {
+      const parte = casa(id).partes['6']!;
+      expect(parte?.nome, id).toBe(nome);
+      expect(andarDaParte(parte), id).toBe(ANDAR[nome]);
+    }
     const postos: Readonly<Record<string, readonly [string, number]>> = {
       tannery: ['pele', ANDAR.pele],
       armory_workshop: ['tira', ANDAR.tira],
@@ -197,6 +211,7 @@ describe('K-ARTE-TRINTA-PREDIOS', () => {
     for (const [id, m] of acervo.predios) for (const [n, p] of Object.entries(m.partes)) {
       expect(andarDaParte(p), `${id}: ${p.nome}`).not.toBe(ANDAR.parada);
       expect(andarDaParte(p) === ANDAR.bandeira, `${id}: ${p.nome}`).toBe(p.nome === 'bandeira');
+      if (n === '6' && civis[id]) continue;
       if (n === '4' && postos[id]) continue;
       if (n === '4' && ['woodcutters', 'sawmill', 'quarry', 'coal_mine', 'iron_mine', 'gold_mine'].includes(id)) {
         const nome = id === 'sawmill' ? 'tora' : id === 'gold_mine' ? 'bateia' : 'lasca';

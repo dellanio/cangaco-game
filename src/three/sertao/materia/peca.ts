@@ -124,6 +124,20 @@ varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4
       float impacto = smoothstep(0.39, 0.43, iEstado.z) - smoothstep(0.43, 0.59, iEstado.z);
       q.y *= 1.0 - 0.15 * impacto;
       q.x += (andar == 26 ? 0.037 : -0.015) * impacto;
+    } else if (andar >= 28 && andar <= 34) {
+      // Atendimento civil. Fase zero é o repouso sem atendente.
+      float u = 0.5 * (1.0 - c);
+      if (andar == 28) q.xy += vec2(-0.045, 0.14) * u;
+      if (andar == 29) q.y += 0.04 * u;
+      if (andar == 30) q.yz += vec2(0.066, 0.11) * u;
+      if (andar == 31) q.xyz += vec3(-0.1, 0.093, 0.04) * u;
+      if (andar == 32) {
+        float ang = 0.66 * s;
+        mat2 oscila = mat2(cos(ang), sin(ang), -sin(ang), cos(ang));
+        q.xy = oscila * q.xy; n.xy = oscila * n.xy;
+      }
+      if (andar == 33) q.y += 0.18 * (smoothstep(0.0, 0.33, iEstado.z) - smoothstep(0.33, 0.53, iEstado.z));
+      if (andar == 34) q.yz += vec2(0.19, 0.073) * u;
     } else if (andar == 1) { q.xy = mat2(c, s, -s, c) * q.xy; n.xy = mat2(c, s, -s, c) * n.xy; }
     else if (andar == 2) { q.xz = mat2(c, s, -s, c) * q.xz; n.xz = mat2(c, s, -s, c) * n.xz; }
     else if (andar == 3) { q.yz = mat2(c, s, -s, c) * q.yz; n.yz = mat2(c, s, -s, c) * n.yz; }

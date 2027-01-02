@@ -4423,3 +4423,9 @@ Mundo original com 3706 testes aprovados e 53 ignorados. Mundo transladado com 3
 - Refiz o Curtume, as duas oficinas, a Metalurgia, a Fundição de Ferro e as duas forjas com base nas vistas de armação e acabamento do ZIP. Registrei a comparação em `docs/refinamento-visual/evidencias/RV37`.
 - Vinculei os sete postos a objetos animados na fase do ocupante e ampliei os testes de produção interna. Mantive a simulação intacta.
 - Liberei as passagens e diferenciei a altura da Oficina de Armas e da Forja de Armas. A homologação artística segue em aberto.
+
+## 2027-01-01 · RV38 · Vida civil e comércio
+
+- Refinei Armazém, Escola, Hospedaria, Mercado, Igreja, Prefeitura e Reservatório com base no ZIP. A Escola usa o ícone como referência. Registrei as três vistas em `docs/refinamento-visual/evidencias/RV38`.
+- Vinculei sete gestos aos objetos dos postos civis sem alterar a simulação. Testei sincronização, pausa, obra, visibilidade, circulação e volumes de estoque.
+- Ajustei quatro entradas, o estrado de carga e o madeiramento das coberturas. A homologação artística segue em aberto.

@@ -41,33 +41,49 @@ def balanca(m):
 
 @predio('storehouse', 3, 3)
 def armazem(m):
-    """Galpao de cumeeira dupla: dois oitoes de tabua lado a lado, porta de carroca e o estrado de carga."""
-    m.coluna = 0.21  # Reserva de triângulos para os quatro espelhos e pontas de caibro.
-    m.alto = 1.35
-    x0, x1, y0, y1, z0, z1 = -1.28, 1.28, -0.72, 1.28, 0.16, 1.32
-    alicerce(m, x0, x1, y0, y1, z0)
-    t = casa(m, x0, x1, y0, y1, z0, z1, 'tabua', tom=(1.50, 1.38, 1.24),
-             sul=[(0.32, 1.0, 0.0, 0.98, 'porta-crua'), (1.62, 2.2, 0.42, 0.92, 'janela-verde')],
-             leste=[(0.75, 1.15, 0.45, 0.88, 'janela-verde')], oeste=[(0.8, 1.2, 0.45, 0.88, 'janela-verde')])
-    for a, b in ((x0, 0.0), (0.0, x1)):
-        empena(m, (a, y0), (b, y0), z1, 2.02, 'tabua', tom=t, furo=(0.1, -0.42))
-        empena(m, (b, y1), (a, y1), z1, 2.02, 'tabua', tom=t)
-        telhado_duas_aguas(m, a, b, y0, y1, z1, 2.02, 'telha', beiral=0.0 if False else 0.1, oitao=0.17, eixo='y', tom=0.92)
-    with m.fase('telhado'):
-        m.caixa(-0.05, 0.05, y0 - 0.16, y1 + 0.16, z1 - 0.12, z1 + 0.0, 'tabua', tom=(0.6,) * 3, eixo_u=(1, 0, 0))
-    faixa_do_bando(m, -0.98, -0.26, y0 - 0.012, 1.17, 1.24)
+    """Sobrado de tábuas, portão de duas folhas e roldana no mezanino."""
+    m.alto=1.95
+    a,b,y,f=-1.12,1.12,-.57,1.03
+    alicerce(m,a,b,y,f,.14)
+    t=casa(m,a,b,y,f,.14,1.96,'tabua',sul=[(.49,1.75,0,.99,'vao')],tom=(1.45,1.28,1.04))
+    for x,u,v in ((a,f,y),(b,y,f)): empena(m,(x,u),(x,v),1.96,2.57,'tabua',tom=t)
+    telhado_duas_aguas(m,a,b,y,f,1.96,2.57,'tabua',beiral=.17,oitao=.13)
+    with m.fase('esqueleto'):
+        for x in (a,b,-.61,.61):
+            m.vara((x,y-.064,0),(x,y-.064,1.99),.072,lados=4,pontas=False)
+            if not m.nivel:
+                for h in (.18,1.13,1.84):
+                    for j in range(3):
+                        m.torno((x,y-.064,h+.029*j),[(.077,0),(.077,.023)],'tabua',tom=(1.76,1.54,1.18),lados=7)
+    with m.fase('acabamento'):
+        m.caixa(a-.04,b+.04,-.82,y,1.07,1.16,'tabua')
+        if m.nivel<2:
+            for s in (-1,1):
+                x=s*.59
+                m.caixa(x-.038,x+.038,-1.045,y,.14,1.07,'tabua')
+                for h in (.25,.86): m.caixa(x-.046,x+.046,-1.05,y,h,h+.05,'metal')
+                m.vara((s*1.11,y-.11,.76),(s*.74,y-.11,1.10),.045,lados=4)
+            m.vara((0,-.59,1.94),(0,-.96,1.94),.05,lados=5)
+            m.vara((-.06,-.86,1.81),(.06,-.86,1.81),.114,lados=10)
+            m.vara((0,-.95,1.81),(0,-.95,1.44),.018,lados=4)
+        if not m.nivel:
+            for i in range(4):
+                yy=-.74+i*.24
+                h=1.914+i*.182
+                m.vara((-1.25,yy,h),(1.25,yy,h),.034,lados=4)
+                for j in range(12):
+                    x=-1.2+.202*j
+                    m.vara((x,yy,h),(x,yy+.235,h+.182),.017,lados=3,pontas=False)
+            for j in range(10):
+                u=j*.48
+                m.vara((.066*math.cos(u),-.95,1.41+.068*math.sin(u)),(.066*math.cos(u+.48),-.95,1.41+.068*math.sin(u+.48)),.014,lados=4)
     with m.fase('objeto'):
-        # estrado de carga e a rampa: a mercadoria do jogo pousa aqui
-        m.caixa(0.06, 1.36, -1.32, -0.76, 0.1, 0.16, 'tabua', tom=(1.2,) * 3, chanfro=0.012, eixo_u=(1, 0, 0))
-        for x in (0.14, 0.7, 1.26) if m.nivel < 2 else (): m.caixa(x - 0.04, x + 0.04, -1.28, -0.8, 0, 0.1, 'tronco')
-        m.face([(-0.98, -1.12, 0.005), (-0.26, -1.12, 0.005), (-0.26, -0.76, 0.17), (-0.98, -0.76, 0.17)], 'tabua', tom=(1.1,) * 3, eixo_u=(0, 1, 0))
-        if m.nivel == 2: m.vara((-1.2, -0.98, 0), (-1.2, -0.98, 0.72), 0.03, tom=(0.8,) * 3)
-        else: balanca(m)
-    bandeira(m, 1.34, y1 + 0.02, 0.0, 2.72)
-    andaime(m, x0, x1, y0, y1, 1.4)
-    entulho(m, -1.2, 1.2, -0.7, 1.2, 11)
-    m.ancora('porta', -0.62, -0.72, 0)
-    for i, (x, y) in enumerate([(0.40, -1.19), (1.0, -1.19), (0.40, -0.88), (1.0, -0.88)]): m.ancora(f'estoque{i}', x, y, 0.16)
+        m.caixa(.25,1.36,-1.32,-.74,0,.16,'tabua')
+    bandeira(m,1.25,1.1,0,2.68)
+    andaime(m,a,b,y,f,1.94)
+    entulho(m,a,b,y,f,10)
+    m.ancora('porta',0,y,0)
+    for i,(x,v) in enumerate([(.58,-1.19),(1.08,-1.19),(.58,-.88),(1.08,-.88)]): m.ancora(f'estoque{i}',x,v,.16)
 
 
 @predio('mill', 3, 3)

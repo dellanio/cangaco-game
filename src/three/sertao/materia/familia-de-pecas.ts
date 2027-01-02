@@ -13,9 +13,11 @@ export const PASSO_DA_PECA = 12;
 
 /** O jeito de andar de cada parte movel, no quarto numero do pivo. O vertice (`materia/peca.ts`) usa os mesmos numeros. */
 export const ANDAR = { parada: 0, giraDeFrente: 1, giraDeitada: 2, giraDeLado: 3, fole: 4, bandeira: 5, cabeca: 6, outraCabeca: 7, rabo: 8, toldo: 9, pendura: 10, massa: 11, feixe: 12, bateia: 13, tora: 14, lasca: 15, espiga: 16, corte: 17, racao: 18, rede: 19, cana: 20,
-  pele: 21, tira: 22, haste: 23, cadinho: 24, barra: 25, gume: 26, peito: 27 } as const;
+  pele: 21, tira: 22, haste: 23, cadinho: 24, barra: 25, gume: 26, peito: 27,
+  caixa: 28, livro: 29, bandeja: 30, cesto: 31, sino: 32, selo: 33, balde: 34 } as const;
 const PELO_NOME: Readonly<Record<string, number>> = { bandeira: ANDAR.bandeira, fole: ANDAR.fole, vento: ANDAR.parada, cabeca: ANDAR.cabeca, 'outra-cabeca': ANDAR.outraCabeca, rabo: ANDAR.rabo, toldo: ANDAR.toldo, pendura: ANDAR.pendura, massa: ANDAR.massa, feixe: ANDAR.feixe, bateia: ANDAR.bateia, tora: ANDAR.tora, lasca: ANDAR.lasca, mo: ANDAR.giraDeitada, espiga: ANDAR.espiga, corte: ANDAR.corte, racao: ANDAR.racao, rede: ANDAR.rede, cana: ANDAR.cana,
-  pele: ANDAR.pele, tira: ANDAR.tira, haste: ANDAR.haste, cadinho: ANDAR.cadinho, barra: ANDAR.barra, gume: ANDAR.gume, peito: ANDAR.peito };
+  pele: ANDAR.pele, tira: ANDAR.tira, haste: ANDAR.haste, cadinho: ANDAR.cadinho, barra: ANDAR.barra, gume: ANDAR.gume, peito: ANDAR.peito,
+  caixa: ANDAR.caixa, livro: ANDAR.livro, bandeja: ANDAR.bandeja, cesto: ANDAR.cesto, sino: ANDAR.sino, selo: ANDAR.selo, balde: ANDAR.balde };
 /** O eixo vem nos eixos do Blender: x leste, y norte, z para cima. */
 export function andarDaParte(p: Parte): number {
   const doNome = PELO_NOME[p.nome];

@@ -1,5 +1,5 @@
 // Os predios: um lote por tipo, a obra que sobe por etapas, as partes que so andam com trabalho na casa, e o entulho da que caiu.
-import { frentes } from '../gente/postos';
+import { frentes, ritmoDeAtendimento, servicos } from '../gente/postos';
 import { acasoDe } from '../gente/corpo';
 import { gameData } from '../../../sim/data';
 import { caixaDoPredio } from '../../../sim/footprint';
@@ -59,6 +59,7 @@ export function criarCamadaDePredios(familia: FamiliaDePecas, acervo: Acervo, al
     ['stables', clipes['civil.alimentar']!.segundos * gameData.tempo.tickHz],
   ]);
   for (const [tipo, f] of Object.entries(frentes)) ciclos.set(tipo, clipes[`civil.${f.gesto}`]!.segundos * gameData.tempo.tickHz);
+  for (const [tipo, gesto] of Object.entries(servicos)) ciclos.set(tipo, clipes[`civil.${gesto}`]!.segundos * gameData.tempo.tickHz * ritmoDeAtendimento);
   const pecas = new Map<string, number>([...acervo.predios.keys()].map((tipo) => [tipo, familia.indice(tipo)]));
   let nivel = 0;
   const naTela = new Map<string, PredioNaTela>();
@@ -111,7 +112,10 @@ export function criarCamadaDePredios(familia: FamiliaDePecas, acervo: Acervo, al
         v.anda = o.dentro; v.progresso = o.progresso; v.causa = o.causa; v.falta = o.falta; v.cheia = o.cheia;
         const ciclo = ciclos.get(p.tipo);
         if (ciclo && p.estado === 'completo') {
-          v.giro = v.anda && p.ocupante && p.lado === visao.lado ? (estado.tick / ciclo + acasoDe(p.ocupante)) % 1 : -1;
+          const civil = servicos[p.tipo];
+          const pessoa = civil ? 'posto-' + id : p.ocupante;
+          const ativo = civil ? !p.pausado : v.anda;
+          v.giro = ativo && pessoa && p.lado === visao.lado ? (estado.tick / ciclo + acasoDe(pessoa)) % 1 : -1;
         }
         (p.estado === 'completo' ? prontos : v.estado === 'planta' ? plantas : obras).push(v.lote);
         if (!pecas.has(p.tipo)) semModelo.add(p.tipo);
@@ -135,7 +139,8 @@ export function criarCamadaDePredios(familia: FamiliaDePecas, acervo: Acervo, al
         let movimento = v.giro;
         if (ciclo) {
           const t = (v.giro + q.fracao / ciclo) % 1;
-          if (!v.anda || v.giro < 0) movimento = 0;
+          if (v.obra < 1 || v.giro < 0 || (!servicos[v.tipo] && !v.anda)) movimento = 0;
+          else if (servicos[v.tipo]) movimento = t;
           else if (frentes[v.tipo]) movimento = t;
           else if (v.tipo === 'stables') movimento = 1 + t;
           else movimento = Math.max(0, Math.min(1, (t - 0.16) / 0.14, (0.72 - t) / 0.25));

@@ -602,7 +602,45 @@ def temperar(t):
     return chaves(t,[(0,a),(.29,b),(.61,c),(.85,a)])
 
 
+def atender(t, largura, altura, desloca, sobe, avanca):
+    """As duas mãos acompanham a caixa, bandeja, cesto ou balde."""
+    u=(1-math.cos(t*2*math.pi))*.5
+    x=desloca*u
+    y=-.246-avanca*u
+    z=altura+sobe*u
+    return pose(CIVIL,maoD=(x-largura,y,z),maoE=(x+largura,y,z),
+                tronco=(21+avanca*80*u-sobe*57*u,0,desloca*105*u),cabeca=(-9,0,-x*43))
+
+
+def ensinar(t):
+    a=pose(CIVIL,maoD=(-.134,-.24,.55),maoE=(.134,-.25,.55),tronco=(14,0,0),cabeca=(-15,0,0))
+    b=pose(a,maoD=(-.12,-.26,.78),maoE=(.14,-.25,.59),tronco=(7,0,-8),cabeca=(1,0,12))
+    c=pose(b,maoD=(.04,-.30,.64),tronco=(12,0,5),cabeca=(-12,0,5))
+    return chaves(t,[(0,a),(.33,b),(.51,b),(.76,c)])
+
+
+def repicar(t):
+    a=pose(CIVIL,maoD=(-.035,-.26,.86),maoE=(.035,-.26,.73),tronco=(4,0,0),cabeca=(16,0,0))
+    b=pose(a,maoD=(-.035,-.26,.59),maoE=(.035,-.26,.475),tronco=(24,0,0),quadril=(0,.035,-.055))
+    return chaves(t,[(0,a),(.32,b),(.43,b),(.78,a)])
+
+
+def carimbar(t):
+    a=pose(CIVIL,maoD=(0,-.24,.56),maoE=(.145,-.26,.45),tronco=(19,0,7))
+    b=pose(a,maoD=(0,-.24,.74),tronco=(7,0,-6))
+    c=pose(a,maoD=(0,-.24,.54),tronco=(28,0,8))
+    return chaves(t,[(0,a),(.33,b),(.53,c),(.66,c)])
+
+
 PE = {
+    'civil.descarregar': (lambda t: atender(t,.147,.51,-.045,.14,0), 32, 1.26, True, None),
+    'civil.ensinar': (ensinar, 32, 1.47, True, None),
+    'civil.servir': (lambda t: atender(t,.165,.45,0,.066,.11), 32, 1.29, True, None),
+    'civil.oferecer': (lambda t: atender(t,.15,.52,-.1,.093,.04), 32, 1.31, True, None),
+    'civil.repicar': (repicar, 32, 1.32, True, None),
+    'civil.carimbar': (carimbar, 32, 1.12, True, None),
+    'civil.abastecer': (lambda t: atender(t,.112,.47,0,.19,-.073), 32, 1.41, True, None),
+
     'civil.raspar': (raspar, 30, 1.61, True, None),
     'civil.trancar': (trancar, 30, 1.46, True, None),
     'civil.serrarHaste': (serrar, 30, 1.13, True, None),

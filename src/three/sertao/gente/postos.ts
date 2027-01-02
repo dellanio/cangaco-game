@@ -13,6 +13,16 @@ const atendimento: Readonly<Record<string, string>> = {
   storehouse: 'laborer', schoolhouse: 'recruit', inn: 'baker', barracks: 'recruit',
   marketplace: 'laborer', church: 'priest', reservoir: 'laborer', town_hall: 'recruit',
 };
+export const servicos: Readonly<Record<string, string>> = {
+  storehouse: 'descarregar',
+  schoolhouse: 'ensinar',
+  inn: 'servir',
+  marketplace: 'oferecer',
+  church: 'repicar',
+  town_hall: 'carimbar',
+  reservoir: 'abastecer',
+};
+export const ritmoDeAtendimento = 1.7;
 export const frentes: Readonly<Record<string, { gesto: string; giro: number; ferramenta: boolean }>> = {
   tannery: { gesto: 'raspar', giro: 0, ferramenta: true },
   armory_workshop: { gesto: 'trancar', giro: 0, ferramenta: false },
@@ -37,8 +47,7 @@ export const frentes: Readonly<Record<string, { gesto: string; giro: number; fer
 const gestos: Readonly<Record<string, string>> = {
   bakery: 'amassar', stables: 'alimentar',
   watchtower: 'parado',
-  storehouse: 'colher', schoolhouse: 'semear', inn: 'alimentar', barracks: 'semear',
-  marketplace: 'colher', church: 'segurar', reservoir: 'colher', town_hall: 'semear',
+  barracks: 'semear',
 };
 
 export function preencherPostos(postos: Corpo[], estado: GameState, visao: VisaoLocal, dentro: ReadonlySet<string>, acervo: Acervo): void {
@@ -54,18 +63,18 @@ export function preencherPostos(postos: Corpo[], estado: GameState, visao: Visao
     const a = acervo.predios.get(p.tipo)?.ancoras['posto'];
     const caixa = caixaDoPredio(p, gameData);
     const frente = frentes[p.tipo];
-    const gesto = frente?.gesto ?? gestos[p.tipo];
+    const gesto = frente?.gesto ?? servicos[p.tipo] ?? gestos[p.tipo];
     if (!a || !caixa || !tipo || !gesto || !acervo.gente.has(tipo)) continue;
     const x = (caixa.x0 + caixa.x1) / 2 + a.x;
     const z = (caixa.y0 + caixa.y1) / 2 + a.z;
-    const giro = frente?.giro ?? (p.tipo === 'stables' ? -1.02 : a.x > 0 ? -0.21 : 0.21);
+    const giro = servicos[p.tipo] ? (p.tipo === 'church' || p.tipo === 'reservoir' ? Math.PI : 0) : frente?.giro ?? (p.tipo === 'stables' ? -1.02 : a.x > 0 ? -0.21 : 0.21);
     const c = nascer(u?.id ?? 'posto-' + id, tipo, p.lado, 'pe', 'civil',
       { x, z, giro, clipe: null, carga: null, ferramenta: false, recarga: null }, clipes);
     const cor = corDoBando(p.lado);
     c.r = cor.r; c.g = cor.g; c.b = cor.b;
     const { nome, clipe } = clipeDe(clipes, 'civil', gesto);
     c.nome = nome; c.clipe = c.outro = clipe;
-    const duracao = gameData.tempo.tickHz * clipe.segundos * (u ? 1 : 1.7);
+    const duracao = gameData.tempo.tickHz * clipe.segundos * (u ? 1 : ritmoDeAtendimento);
     c.fase0 = c.outraFase0 = (estado.tick / duracao + c.acaso) % 1;
     c.fase1 = c.outraFase1 = c.fase0 + 1 / duracao;
     c.afundou = -a.y;

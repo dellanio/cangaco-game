@@ -51,6 +51,31 @@ describe('RV33 • trabalhadores na fachada', () => {
     t.mundo.descartar();
   });
   it.each([
+    ['storehouse', 'descarregar'],
+    ['schoolhouse', 'ensinar'],
+    ['inn', 'servir'],
+    ['marketplace', 'oferecer'],
+    ['church', 'repicar'],
+    ['town_hall', 'carimbar'],
+    ['reservoir', 'abastecer'],
+  ] as const)('%s sincroniza o atendimento sem criar unidade ou produção', (tipo, gesto) => {
+    const t = abrirTela(0, lugar.gx, lugar.gy);
+    const p = completarObra({ id: 'casa', lado: 0, tipo, ...lugar, estado: 'obra', hp: 100, obra: { faltam: {}, nivelamento: 0 } });
+    const s = { ...base, predios: { porId: { casa: p }, ordem: ['casa'] } };
+    for (const tick of [0, 7, 35]) {
+      t.passo({ ...s, tick });
+      expect(t.mundo.gente.postos.map(c => c.nome)).toEqual(['civil.' + gesto]);
+      expect(t.mundo.gente.vivos.size).toBe(0);
+      expect(t.mundo.predios.naTela.get('casa')!.giro).toBeCloseTo(t.mundo.gente.postos[0]!.fase0, 6);
+    }
+    t.passo({ ...s, predios: { ...s.predios, porId: { casa: { ...p, pausado: true } } } });
+    expect(t.mundo.gente.postos).toHaveLength(0);
+    expect(t.mundo.predios.naTela.get('casa')!.giro).toBe(-1);
+    t.passo({ ...s, predios: { ...s.predios, porId: { casa: { ...p, estado: 'obra', obra: { faltam: {}, nivelamento: 0 } } } } });
+    expect(t.mundo.gente.postos).toHaveLength(0);
+    t.mundo.descartar();
+  });
+  it.each([
     ['bakery', 'amassar'], ['stables', 'alimentar'], ['woodcutters', 'rachar'], ['sawmill', 'conduzir'],
     ['quarry', 'lavrar'], ['coal_mine', 'extrair'], ['iron_mine', 'desbastar'], ['gold_mine', 'lavar'],
     ['farm', 'debulhar'],
