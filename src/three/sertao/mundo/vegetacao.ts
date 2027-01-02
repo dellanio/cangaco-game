@@ -1,3 +1,4 @@
+import { ALTURA_DO_SOL } from './luz';
 import { porteDaCopa, porteDaSeca } from './caatinga';
 import type { criarMascaraDeJuncos } from './juncos';
 // O que nasce no chao: a caatinga, as lavouras, as pedreiras e os veios, do jeito que o lado local os viu por ultimo. O
@@ -26,6 +27,7 @@ import type { Solo } from './solo';
 
 /** Altura tipica de cada planta em celulas: decide o nivel de detalhe. */
 const ALTURA: Readonly<Record<string, number>> = { capim: 1.15, macambira: 0.6, 'milho-restolho': 0.4, 'cana-restolho': 0.4, 'xique-xique': 0.7, muda: 0.7, toco: 0.6, carnauba: 2.0, coqueiro: 1.9, embauba: 1.8, bananeira: 1.0, penha: 1.6, 'penha-larga': 1.2 };
+const PROJECAO = 1 / Math.tan(ALTURA_DO_SOL * Math.PI / 180);
 const ESPECIE: Readonly<Record<string, string>> = { presente: 'juazeiro' };
 const CULTURA: Readonly<Record<string, Readonly<Record<string, string>>>> = {
   corn: { semeado: '', muda: 'milho-broto', verde: 'milho-verde', pronto: 'milho-maduro' },
@@ -162,7 +164,7 @@ export function criarVegetacao(cena: Scene, a: Ambiente, acervo: Acervo, alturas
       const seca = Math.min(1, Math.max(0, perto * 0.71 + daCelula(gx, gz, 124 + k) * 0.38));
       const porte = (1.10 + 2.52 * v * v) * (1.10 - 0.46 * seca);
       enchendo!.juncos.push(x, z, porte);
-      enchendo!.contato.push(x, z, 0.15 * porte);
+      enchendo!.contato.push(x, z, 0.15 * porte, 0);
       por(CAPIM, x, alturas.em(x, z) - 0.02, z, daCelula(gx, gz, 148 + k) * 6.283, porte,
         0.14 + seca * 0.29, 0.19 + v * 0.08 + seca * 0.12, 0.19 + seca * 0.12, 1.15 + seca * 0.72);
     }
@@ -199,7 +201,7 @@ export function criarVegetacao(cena: Scene, a: Ambiente, acervo: Acervo, alturas
         const tom = 0.38 + 0.23 * s3;
         por(pecaDe(p.modelo), x, alturas.em(x, z) - 0.015, z, s1 * 6.283, porte,
           tom * 0.87, tom, tom * (0.81 + 0.25 * s2), 1, 0.81 + 0.47 * daCelula(p.gx, p.gz, 196));
-        k.contato.push(x, z, 0.4 * porte);
+        k.contato.push(x, z, 0.4 * porte, 1.22 * porte * PROJECAO);
         continue;
       }
       if (p.modelo === 'arvore-seca') {
@@ -207,7 +209,7 @@ export function criarVegetacao(cena: Scene, a: Ambiente, acervo: Acervo, alturas
         const tom = 0.29 + 0.23 * s3;
         por(pecaDe(p.modelo), x, alturas.em(x, z) - 0.015, z, s1 * 6.283, forma.escala,
           tom * 1.08, tom, tom * (0.74 + s2 * 0.36), 1, forma.abertura);
-        k.contato.push(x, z, 0.29 * forma.escala);
+        k.contato.push(x, z, 0.29 * forma.escala, 0);
         // A roseta usa o mesmo lote das macambiras e não é um recurso.
         const mx = x + forma.dx, mz = z + forma.dz;
         if (forma.moita && solo.ocupado(mx, mz) <= 0.22 && !formas.pelado(mx, mz)) {
@@ -222,12 +224,12 @@ export function criarVegetacao(cena: Scene, a: Ambiente, acervo: Acervo, alturas
         const luz = 0.41 + 0.16 * s3;
         por(pecaDe(p.modelo), x, alturas.em(x, z) - 0.015, z, s1 * 6.283, escala,
           luz * (0.81 + copa.ocre), luz, luz * (0.97 - copa.ocre), 1 + SECA[p.modelo]!, copa.abertura);
-        k.contato.push(x, z, (CONTATO[p.modelo] ?? 0.42) * escala * Math.sqrt(copa.abertura));
+        k.contato.push(x, z, (CONTATO[p.modelo] ?? 0.42) * escala * Math.sqrt(copa.abertura), escala * (p.modelo === 'umbuzeiro' ? 0.85 : 1.24) * PROJECAO);
         continue;
       }
-      if (!lavoura) k.contato.push(x, z, (CONTATO[p.modelo] ?? 0.42) * p.escala);
+      if (!lavoura) k.contato.push(x, z, (CONTATO[p.modelo] ?? 0.42) * p.escala, 0);
       const milho = p.modelo === 'milho-verde' || p.modelo === 'milho-maduro';
-      if (milho) k.contato.push(x, z, 0.36 * p.escala);
+      if (milho) k.contato.push(x, z, 0.36 * p.escala, 0);
       const t = 0.44 + s3 * 0.14;
       const giro = lavoura ? (s1 > 0.5 ? Math.PI : 0) + (milho ? (s3 - 0.5) * 0.24 : 0) : s1 * 6.283;
       por(pecaDe(p.modelo), x, alturas.em(x, z) - 0.015, z, giro, p.escala * (lavoura ? 0.95 + s2 * 0.1 : 0.88 + s2 * 0.26), t * (0.97 + s1 * 0.1), t, t * (0.88 + s2 * 0.12), 1 + (SECA[p.modelo] ?? 0));
@@ -242,7 +244,7 @@ export function criarVegetacao(cena: Scene, a: Ambiente, acervo: Acervo, alturas
       if (penha !== null) {
         const t = 0.44 + daCelula(gx, gz, 120) * 0.10;
         por(pecaDe(penha.modelo), penha.x, alturas.em(penha.x, penha.z) - 0.10, penha.z, penha.giro, penha.escala, t * 1.04, t, t * 0.94, 1);
-        k.contato.push(penha.x, penha.z, 0.85 * penha.escala);
+        k.contato.push(penha.x, penha.z, 0.85 * penha.escala, 0);
       }
       const solto = codigos[gz * largura + gx] === ROCADO;
       if (!solto && codigos[gz * largura + gx] !== GRAMA) continue;
@@ -256,7 +258,7 @@ export function criarVegetacao(cena: Scene, a: Ambiente, acervo: Acervo, alturas
       // Cada núcleo e seus satélites continuam na mesma célula conhecida.
       const centroX = 0.26 + 0.48 * daCelula(gx, gz, 175);
       const centroZ = 0.26 + 0.48 * daCelula(gx, gz, 176);
-      const juntos = !solto && (mata > 0.56 || margem);
+      const juntos = !solto && (mata > 0.41 || margem);
       const limite = solto ? Math.min(1, denso) : denso;
       // Um grupo de folhas baixas alterna com solo exposto, sem ocupar a passagem.
       if (margem && denso > 0 && mata > 0.33 && daCelula(gx, gz, 191) < 0.49) {
@@ -264,14 +266,14 @@ export function criarVegetacao(cena: Scene, a: Ambiente, acervo: Acervo, alturas
         if (solo.ocupado(x, z) < 0.08 && !formas.pelado(x, z)) {
           const porte = 0.54 + 0.31 * daCelula(gx, gz, 192);
           por(pecaDe('macambira'), x, alturas.em(x, z) - 0.015, z, 6.28 * mata, porte, 0.44, 0.51, 0.34, 1.36);
-          k.contato.push(x, z, 0.23 * porte);
+          k.contato.push(x, z, 0.23 * porte, 0);
         }
       }
       for (let n = 0; n < limite; n += 1) {
         const s = daCelula(gx, gz, 10 + n);
         if (s > densidade) continue;
-        const x = gx + (juntos ? centroX + 0.49 * (daCelula(gx, gz, 20 + n) - 0.5) : daCelula(gx, gz, 20 + n));
-        const z = gz + (juntos ? centroZ + 0.49 * (daCelula(gx, gz, 30 + n) - 0.5) : daCelula(gx, gz, 30 + n));
+        const x = gx + (juntos ? centroX + 0.44 * (daCelula(gx, gz, 20 + n) - 0.5) : daCelula(gx, gz, 20 + n));
+        const z = gz + (juntos ? centroZ + 0.33 * (daCelula(gx, gz, 30 + n) - 0.5) : daCelula(gx, gz, 30 + n));
         if (solo.ocupado(x, z) > 0.22 || formas.pelado(x, z)) continue;
         const v = daCelula(gx, gz, 40 + n);
         // As touceiras compartilham o viço da baixada. Nos ombros do
@@ -305,7 +307,7 @@ export function criarVegetacao(cena: Scene, a: Ambiente, acervo: Acervo, alturas
       if (k.sujo || k.denso !== denso) plantar(numero, k, denso);
       for (const [peca, lista] of k.pecas) familia.juntar(peca, lista.dados, lista.n);
       for (let i = 0; i < k.juncos.length; i += 3) juncos.por(k.juncos[i]!, k.juncos[i + 1]!, k.juncos[i + 2]!);
-      for (let i = 0; i < k.contato.length; i += 3) contato.por(k.contato[i]!, k.contato[i + 1]!, k.contato[i + 2]!);
+      for (let i = 0; i < k.contato.length; i += 4) contato.por(k.contato[i]!, k.contato[i + 1]!, k.contato[i + 2]!, k.contato[i + 3]!);
     }
     familia.enviar();
     contato.enviar();

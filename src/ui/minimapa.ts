@@ -134,7 +134,7 @@ export function montarMinimapa(fonte: FonteDoMinimapa): Minimapa {
     if (fonte.arte && ultimo?.fase) {
       const lugares = roteiroDaFase(ultimo.fase.id)?.lugares ?? [];
       pincel.save();
-      pincel.font = 'bold 12px sans-serif';
+      pincel.font = 'bold 13px sans-serif';
       pincel.textAlign = 'center';
       pincel.textBaseline = 'middle';
       pincel.lineWidth = 3;
@@ -143,8 +143,18 @@ export function montarMinimapa(fonte: FonteDoMinimapa): Minimapa {
       lugares.forEach((l, i) => {
         const x = Math.round(e.x0 + (l.gx + 0.5) * e.pxPorTile);
         const y = Math.round(e.y0 + (l.gy + 0.5) * e.pxPorTile);
-        pincel.strokeText(String(i + 1), x, y);
-        pincel.fillText(String(i + 1), x, y);
+        // Selo do roteiro sobre o papel. A borda clara se lê no breu e na areia.
+        const raio = lugares.some((outro, j) => i !== j &&
+          Math.hypot(outro.gx - l.gx, outro.gy - l.gy) * e.pxPorTile < 21) ? 6 : 9;
+        pincel.beginPath();
+        pincel.arc(x, y, raio, 0, Math.PI * 2);
+        pincel.fillStyle = '#782e16';
+        pincel.fill();
+        pincel.lineWidth = 1.5;
+        pincel.strokeStyle = '#ffda84';
+        pincel.stroke();
+        pincel.fillStyle = '#fff3cf';
+        pincel.fillText(String(i + 1), x, y + 0.5);
       });
       pincel.restore();
     }

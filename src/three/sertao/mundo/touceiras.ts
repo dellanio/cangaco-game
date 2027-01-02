@@ -14,6 +14,6 @@ export function manchaDeCapim(x: number, z: number): number {
 
 /** Clareiras entre touceiras, com transição contínua e uma franja mais cheia nos terreiros. */
 export function densidadeDeCapim(mata: number, vico: number, margem: boolean): number {
-  const faixa = Math.min(1, Math.max(0, (mata - 0.29) / 0.44));
+  const faixa = Math.min(1, Math.max(0, (mata - 0.37) / 0.36));
   return Math.min(1, faixa * faixa * (3 - 2 * faixa) * (0.88 + 0.32 * vico) + (margem ? 0.31 : 0));
 }

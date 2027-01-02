@@ -70,3 +70,40 @@ export function aberturaDaMesa(v: Vista, cantos: readonly Ponto[], topoDaMesa: n
     zoom,
   };
 }
+
+/** A entrada prioriza o núcleo conectado do jogador. Um posto remoto não
+ * deve reduzir o casario inteiro a miniaturas. Nunca consulta o adversário. */
+export function comporEntrada(v: Vista, pontos: readonly Ponto[], vila: boolean) {
+  const inclinacao = vila ? 42 : 46;
+  const restantes = new Set(pontos);
+  let nucleo: Ponto[] = [];
+  for (const inicio of restantes) {
+    const grupo = [inicio];
+    restantes.delete(inicio);
+    for (const p of grupo) {
+      for (const q of restantes) {
+        if (Math.hypot(p.gx - q.gx, p.gy - q.gy) > 16) continue;
+        grupo.push(q);
+        restantes.delete(q);
+      }
+    }
+    if (grupo.length > nucleo.length) nucleo = grupo;
+  }
+  const foco = vila && nucleo.length >= 0.8 * pontos.length ? nucleo : pontos;
+  const base = aberturaDaFase({ ...v, inclinacao }, foco, vila);
+  if (base === null) return null;
+  const xs = foco.map(p => p.gx), zs = foco.map(p => p.gy);
+  const oeste = Math.min(...xs), leste = Math.max(...xs);
+  const norte = Math.min(...zs), sul = Math.max(...zs);
+  const seno = Math.sin(inclinacao * Math.PI / 180);
+  // O teto precisa de três células de respiro. Reserva também a faixa do HUD.
+  const faixa = v.altura > 860 ? 150 : 119;
+  const zoom = Math.floor(Math.min(66, (v.largura - 560) / (leste - oeste + 3),
+    (v.altura - faixa - 106) / ((sul - norte + 2) * seno + (vila ? 2.3 : 0.6))));
+  if (zoom < base.zoom || zoom < PX_POR_CELULA.min) return { ...base, inclinacao };
+  return {
+    gx: (oeste + leste) / 2 - 46 / zoom,
+    gy: (norte + sul) / 2 - ((faixa - 106) / zoom + (vila ? 2.3 : 0.6)) / (2 * seno),
+    zoom, inclinacao, recolher: true,
+  };
+}

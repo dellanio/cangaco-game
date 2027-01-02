@@ -1,5 +1,5 @@
 import { INCLINACAO } from './visao/camera';
-import { aberturaDaFase, aberturaDaMesa } from "./visao/abertura";
+import { comporEntrada, aberturaDaMesa } from "./visao/abertura";
 // K-TELA-SERTAO-PAGINA — a composicao da partida na pagina nova: a mesma sessao, o mesmo laco, os mesmos comandos e a mesma
 // interface das outras paginas (`src/ui/`, `src/input/`, `src/rede/`), com o palco do sertao no lugar do desenho antigo.
 //
@@ -505,10 +505,56 @@ export function iniciarPartida(o: OpcoesDaPartida): void {
     const t = configDoMapa.tilePx;
     return { x0: Math.floor(v.x / t), y0: Math.floor(v.y / t), x1: Math.floor((v.x + v.width) / t), y1: Math.floor((v.y + v.height) / t) };
   }
+  // Os rumos usam só as coordenadas públicas do roteiro e a câmera.
+  // Uma placa lateral aponta para cada destino fora do quadro sem
+  // traçar uma rota fictícia por terreno ainda desconhecido.
+  const rumos = document.createElement('div');
+  rumos.id = 'rumos-da-campanha';
+  let roteiroDosRumos: typeof roteiro = null;
+  let placas: HTMLButtonElement[] = [];
+  let vistaDosRumos: VistaEmTiles | undefined;
+  function atualizarRumos(v: VistaEmTiles): void {
+    const faseAtual = sessao.estado.fase;
+    const atual = faseAtual ? roteiroDaFase(faseAtual.id) : null;
+    if (atual !== roteiroDosRumos) {
+      roteiroDosRumos = atual;
+      vistaDosRumos = undefined;
+      rumos.remove();
+      rumos.replaceChildren();
+      placas = (atual?.lugares ?? []).map((lugar, i) => {
+        const placa = document.createElement('button');
+        placa.type = 'button';
+        placa.hidden = true;
+        placa.textContent = String(i + 1) + ' · ' + lugar.nome;
+        placa.addEventListener('click', () => { palco.mostrarLugar(lugar); });
+        rumos.append(placa);
+        return placa;
+      });
+      if (placas.length) document.body.append(rumos);
+    }
+    if (!atual) return;
+    if (vistaDosRumos && vistaDosRumos.x0 === v.x0 && vistaDosRumos.x1 === v.x1 &&
+      vistaDosRumos.y0 === v.y0 && vistaDosRumos.y1 === v.y1) return;
+    vistaDosRumos = v;
+    document.querySelectorAll<HTMLElement>('#objetivos-da-fase [data-acao="ver-lugar"]').forEach((b, i) => {
+      const l = atual.lugares[i];
+      if (!l) return;
+      const dx = l.gx - (v.x0 + v.x1) / 2, dy = l.gy - (v.y0 + v.y1) / 2;
+      const setor = (Math.round(Math.atan2(dy, dx) * 4 / Math.PI) + 8) % 8;
+      const rumo = l.gx >= v.x0 && l.gx < v.x1 && l.gy >= v.y0 && l.gy < v.y1
+        ? '' : '→↘↓↙←↖↑↗'.charAt(setor);
+      const placa = placas[i]!;
+      placa.hidden = rumo === '' || Math.abs(dx) < Math.abs(dy) || placas.length > 2;
+      placa.dataset.lado = dx > 0 ? 'leste' : 'oeste';
+      placa.dataset.rumo = rumo;
+      b.dataset.rumo = placa.hidden ? rumo : '';
+    });
+  }
   function quadro(agoraMs: number): void {
     laco.tique(agoraMs);
     ponteDeGravacao.tentar();
     const vistaAtual = vistaEmTiles();
+    atualizarRumos(vistaAtual);
     som.quadro(agoraMs, sessao.estado, vistaAtual);
     liberarCampo(sessao.estado, vistaAtual, agoraMs);
     enquadrarAoConstruir(sessao.estado);
@@ -539,10 +585,10 @@ export function iniciarPartida(o: OpcoesDaPartida): void {
       const u = estadoInicial.unidades.porId[id];
       if (u?.lado === ladoLocal) pontos.push(u);
     }
-    const abertura = aberturaDaFase(palco.vista, pontos, vila);
+    const abertura = comporEntrada(palco.vista, pontos, vila);
     if (abertura !== null) {
       if (abertura.recolher) hudGibao.recolherMesa();
-      palco.definirZoom(abertura.zoom);
+      palco.definirZoom(abertura.zoom, abertura.inclinacao);
       palco.centrarEm(abertura);
     }
   }

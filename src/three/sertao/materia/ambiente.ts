@@ -58,6 +58,18 @@ vec3 balanco(vec3 mundo, float quanto) {
 
 /** A nevoa: o que ninguem viu e papel escuro; o que ja se viu fica palido e sem sombra viva. */
 export const GLSL_NEVOA = /* glsl */`
+// Mancha de tinta no verso do mapa. As linhas nascem apenas do ruído,
+// nunca da elevação, das estradas ou de outros dados do território oculto.
+vec3 papelDaCampanha(float grao) {
+  vec2 uv = vMundo.xz * vec2(0.016, 0.021);
+  vec3 fibra = texture2D(uRuido, uv).rgb;
+  float banho = dot(fibra, vec3(0.50, 0.32, 0.18));
+  float veio = abs(fract(banho * 9.0 + grao * 0.12) - 0.5);
+  float linha = 1.0 - smoothstep(0.018, 0.068, veio);
+  float trama = sin((vMundo.x + vMundo.z) * 19.0 + 6.0 * fibra.b);
+  vec3 couro = mix(vec3(0.068, 0.038, 0.025), vec3(0.23, 0.139, 0.071), banho);
+  return couro * (0.94 + 0.32 * grao - 0.14 * linha + 0.032 * trama);
+}
 vec3 comNevoa(vec3 cor) {
   vec2 n = texture2D(uNevoa, vMundo.xz / uMapa).rg;
   float grao = texture2D(uRuido, vMundo.xz * 0.11).g - 0.5;
@@ -67,10 +79,21 @@ vec3 comNevoa(vec3 cor) {
   float cinza = dot(cor, vec3(0.2126, 0.7152, 0.0722));
   vec3 lembranca = mix(vec3(cinza), cor, 0.45) * vec3(0.50, 0.47, 0.44);
   // Transição de pigmento na margem interna. O lado desconhecido continua opaco.
-  vec3 margem = mix(uCorDaNevoa, vec3(0.19, 0.128, 0.076), 0.40 + 0.18 * grao);
+  vec3 margem = vec3(0.26, 0.174, 0.088) * (0.84 + grao * 0.38);
   vec3 mapa = mix(lembranca, cor, visto);
   mapa = mix(margem, mapa, smoothstep(0.34, 0.96, n.g + grao * 0.12));
-  return mix(uCorDaNevoa * (0.85 + grao * 0.35), mapa, sabido);
+  if (sabido >= 1.0) return mapa;
+  vec3 papel = papelDaCampanha(grao);
+  // Lavagem de aquarela além da margem. Só a máscara local contribui
+  // para a cor do papel. Nenhuma amostra vem do mapa não explorado.
+  vec2 passoOrla = vec2(2.6 + grao, 0.0);
+  float perto = texture2D(uNevoa, (vMundo.xz + passoOrla.xy) / uMapa).g
+    + texture2D(uNevoa, (vMundo.xz - passoOrla.xy) / uMapa).g
+    + texture2D(uNevoa, (vMundo.xz + passoOrla.yx) / uMapa).g
+    + texture2D(uNevoa, (vMundo.xz - passoOrla.yx) / uMapa).g;
+  float orla = smoothstep(0.0, 0.78, n.g + perto * 0.28);
+  papel = mix(papel, margem, 0.82 * orla);
+  return mix(papel, mapa, sabido);
 }
 /** O mapa acaba no mesmo papel escuro, e nao num corte reto. So o chao e a agua desbotam: gente, casa e marca na ultima celula ficam inteiras. */
 vec3 naBeira(vec3 cor) {

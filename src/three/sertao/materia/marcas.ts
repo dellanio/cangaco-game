@@ -23,7 +23,7 @@ void main() {
 #ifdef SOMBRA_DE_CASA
     if (iMais.y > 0.0) q = position.xz * 3.0 - vec2(0.0, 1.0);
 #else
-    q.y -= iMais.y * (0.5 - 0.5 * position.z);
+    q.y -= abs(iMais.y) * (0.5 - 0.5 * position.z);
     if (iMais.y > 0.0 && iForma.x < 0.2) q.x *= 1.45;
 #endif
   }
@@ -101,6 +101,18 @@ void main() {
     float d = caixa(vLocal, vMeia, raio);
     float k = 1.0 - clamp(d / vMais.x, 0.0, 1.0);
     a = k * k * (3.0 - 2.0 * k);
+    if (vMais.y < 0.0) {
+      vec2 folha = (vLocal - vec2(0.0, vMais.y)) / vMeia;
+      float ruido = texture2D(uRuido, vMundo.xz * 0.54).g;
+      float dist = length(folha * vec2(1.07, 1.28)) + 0.34 * (ruido - 0.5);
+      float sol = (1.0 - smoothstep(0.47, 0.99, dist)) * (0.84 - 0.67 * uChuva);
+      float raiz = 1.0 - smoothstep(0.05, 0.51, length(vLocal / vMeia));
+      // A projeção do caule liga o contato à copa e afina com a altura.
+      float curso = clamp(vLocal.y / vMais.y, 0.0, 1.0);
+      float caule = length(vLocal - vec2(0.0, curso * vMais.y)) / vMeia.x;
+      float ramo = (1.0 - smoothstep(0.08, 0.34 - 0.12 * curso, caule)) * (0.75 - 0.55 * uChuva);
+      a = max(max(raiz, ramo), sol * (0.69 + ruido * 0.31));
+    }
     if (vMais.y > 0.0) {
 #ifdef SOMBRA_DE_CASA
       float modelo = floor(vMais.y - 0.5);
@@ -120,7 +132,12 @@ void main() {
       // Acumular a penumbra solar só na parcela que ainda recebe luz.
       float difusa = smoothstep(0.0, 1.0, apoio) * smoothstep(0.021, 0.068, borda);
       // A luz rebatida suaviza a projeção do telhado sem apagar os pés dos pilares.
-      float direta = penumbra * (0.78 - 0.66 * uChuva);
+      float direta = penumbra * (0.86 - 0.73 * uChuva);
+      // A oclusão da luz rebatida vem da silhueta da base, com alcance
+      // menor que o do sol. Limitar a leitura ao mesmo quadro do atlas.
+      vec2 lado = clamp(local - vec2(0.053, -0.015), 0.021, 0.979);
+      float abrigo = texture2D(uSilhuetas, (quadro + lado) * 96.0 / vec2(textureSize(uSilhuetas, 0)) + vec2(0.0, 0.5)).r;
+      difusa = max(difusa, 0.46 * abrigo * smoothstep(0.021, 0.085, borda));
       a = min(1.0, difusa * (1.0 - direta) + direta);
 #else
       float norte = clamp(-vLocal.y, 0.0, vMais.y);

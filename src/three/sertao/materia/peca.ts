@@ -365,6 +365,12 @@ varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4
       float respingo = (1.0 - smoothstep(0.13, 0.45, reboco)) * (1.0 - queima);
       cor *= mix(vec3(1.13, 1.10, 1.04), vec3(0.84, 0.57, 0.37), respingo);
     }
+    // Relevo de fachada: quinas expostas recebem luz de céu e os
+    // encaixes conservam o tom frio da oclusão gravada na malha.
+    float junta = 1.0 - smoothstep(0.28, 0.90, vTom.a);
+    float aresta = clamp(length(fwidth(normal)) - 0.24, 0.0, 1.0);
+    cor *= mix(vec3(1.15, 1.09, 1.02), vec3(0.58, 0.64, 0.72), junta);
+    cor += vec3(0.064, 0.041, 0.019) * aresta * (1.0 - junta) * (1.0 - queima);
     float rebaixo = 1.0 - smoothstep(0.25, 0.92, oclusao);
     cor *= mix(vec3(1.06, 1.01, 0.94), vec3(0.96, 1.02, 1.14), rebaixo);
     // A luz rebatida no terreiro alcança paredes sob o beiral.
@@ -388,6 +394,14 @@ varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4
 `,
   depois: /* glsl */`
     opaco = cobre;
+    // Luz refletida pela terra do poente. Modela o lado dos esteios e da
+    // copa sem deslocar a sombra solar que a simulação mantém ao norte.
+    if (vPlanta < 2.5 && vPano < 0.01) {
+      float ladoDoSol = smoothstep(-0.52, 0.58, -normal.x);
+      float volume = smoothstep(0.06, 0.78, vMundo.y - vTinta.a);
+      vec3 banho = mix(vec3(0.63, 0.72, 0.87), vec3(1.40, 1.21, 0.99), ladoDoSol);
+      saida *= mix(vec3(1.0), banho, volume * (1.0 - 0.64 * uChuva));
+    }
     // Comprimir só os reflexos extremos em superfícies do casario. Preserva o matiz.
     if (vPlanta < 0.0 && vPano < 0.01) {
       float pico = max(saida.r, max(saida.g, saida.b));
@@ -403,7 +417,7 @@ varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4
     // sem elevar os pretos no chão, nas janelas ou na madeira carbonizada.
     if (vPlanta < 0.0 && (cam == 9.0 || cam == 10.0) && vPano < 0.01) {
       float vao = (1.0 - smoothstep(0.045, 0.28, saida.g)) * smoothstep(0.02, 0.26, vMundo.y - vTinta.a);
-      saida += (vec3(0.020, 0.013, 0.009) + cor * vec3(0.56, 0.49, 0.40)) * vao * (1.0 - queima) * mix(0.52, 1.0, smoothstep(0.16, 0.75, vTom.a));
+      saida += (vec3(0.013, 0.010, 0.008) + cor * vec3(0.47, 0.39, 0.32)) * vao * (1.0 - queima) * mix(0.52, 1.0, smoothstep(0.16, 0.75, vTom.a));
     }
     saida += vec3(1.25, 0.26, 0.03) * brasa;
   `,

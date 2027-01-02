@@ -4465,3 +4465,9 @@ Mundo original com 3706 testes aprovados e 53 ignorados. Mundo transladado com 3
 - Remodelei o Armazém, o juazeiro e o umbuzeiro. Ajustei a leitura dos vãos, a variação dos cactos, o contato com o solo e a indicação dos lugares públicos da campanha.
 - A primeira revisão falhou no incêndio e no reparo. Corrigi os limiares das tábuas. A verificação rápida final passou em 413 testes de 56 arquivos. Os quatro estados comparados mantiveram os hashes e as chamadas da última passagem da RV43.
 - [Capturas e três pareceres independentes](docs/refinamento-visual/evidencias/RV44/estudo.md). Resultado da terceira rodada de 16/30 e 6,0 em arte. Sem aprovação visual. Composição, profundidade e leitura de objetivos pedem outra abordagem.
+
+## 2027-01-02 · RV45 · Composição da campanha
+
+- Alterei abertura, papel da névoa, sombreamento de vegetação e fachadas, capim, perspectiva atmosférica e indicação dos lugares públicos da campanha.
+- [Estudo e pranchas](docs/refinamento-visual/evidencias/RV45/estudo.md). Oito estados comparados com a RV44, três entradas em duas resoluções e 410 testes rápidos aprovados. A última avaliação independente ficou em 16/30 e 6,5 em arte. Sem aprovação visual.
+- Antes de alterar a implantação dos edifícios, medir o impacto dos novos trajetos no transporte e na defesa.

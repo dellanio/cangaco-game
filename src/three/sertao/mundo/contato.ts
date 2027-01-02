@@ -23,7 +23,7 @@ export interface ManchasDoCenario { limpar(): void; por(x: number, z: number, me
 
 export interface Contato {
   /** Uma mancha parada, refeita quando as plantas mudam. */
-  readonly plantas: { limpar(): void; por(x: number, z: number, raio: number): void; enviar(): void };
+  readonly plantas: { limpar(): void; por(x: number, z: number, raio: number, projecao?: number): void; enviar(): void };
   /** A mancha das pecas do cenario, refeita a cada quadro so com as que estao na tela. */
   readonly cenario: ManchasDoCenario;
   /** `pilhas`: x e z alternados do pe de cada pilha de mercadoria. */
@@ -44,7 +44,14 @@ export function criarContato(cena: Scene, a: Ambiente, fracao: IUniform<number>,
   return {
     plantas: {
       limpar() { paradas.limpar(); },
-      por(x, z, raio) { paradas.por(MARCA.mancha, x, z - raio * 0.38, x, z - raio * 0.38, raio * 0.48, raio * 0.62, 0, ER, EG, EB, 0.61, raio * 0.47); },
+      por(x, z, raio, projecao = 0) {
+        if (projecao > 0) {
+          // O mesmo quad recebe o pé do tronco e o recorte da copa ao norte.
+          paradas.por(MARCA.mancha, x, z, x, z, raio, raio, 0, ER, EG, EB, 0.64, 0.12 * raio, -projecao);
+          return;
+        }
+        paradas.por(MARCA.mancha, x, z - raio * 0.38, x, z - raio * 0.38, raio * 0.48, raio * 0.62, 0, ER, EG, EB, 0.61, raio * 0.47);
+      },
       enviar() { paradas.enviar(); },
     },
     cenario: {
@@ -73,7 +80,7 @@ export function criarContato(cena: Scene, a: Ambiente, fracao: IUniform<number>,
         const m = c.familia === 'montado';
         const civil = c.jeito === 'civil';
         vivas.por(MARCA.mancha, c.x0 + (civil ? c.dx0 : 0), c.z0 + (civil ? c.dz0 : 0),
-          c.x1 + (civil ? c.dx1 : 0), c.z1 + (civil ? c.dz1 : 0), m ? 0.16 : 0.10, m ? 0.43 : 0.055, m ? c.g1 : 0, ER, EG, EB, 0.62, m ? 0.16 : 0.12, m ? 0 : 0.61 * c.tamanho);
+          c.x1 + (civil ? c.dx1 : 0), c.z1 + (civil ? c.dz1 : 0), m ? 0.16 : 0.10, m ? 0.43 : 0.055, m ? c.g1 : 0, ER, EG, EB, 0.48, m ? 0.16 : 0.085, m ? 0 : 0.61 * c.tamanho);
         if (!MILITARES.has(c.tipo)) continue;
         // ao sul do pe de quem anda, e debaixo do cavalo; sem girar com o corpo, a forma se le sempre do mesmo jeito
         const cor = corDoBando(c.lado);

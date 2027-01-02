@@ -72,6 +72,11 @@
 /* o andamento em linha propria; os parenteses ficam para quem le a pagina */
 #gibao #objetivos-da-fase .andamento { display: block; margin-top: 3px; font: 400 15px/1.2 var(--fonte-corpo); color: var(--tinta-fraca); } #gibao #objetivos-da-fase .sinal { font-size: 0 !important; }
 #gibao #objetivos-da-fase .lugares { margin-top: 10px; gap: 6px; counter-reset: destino; }
+#gibao #objetivos-da-fase [data-rumo]:not([data-rumo=""])::after {
+  content: " " attr(data-rumo);
+  color: #ffdc86;
+  font: bold 16px/1 sans-serif;
+}
 #gibao #objetivos-da-fase [data-acao="ver-lugar"]::before {
   counter-increment: destino;
   content: counter(destino) " · ";
@@ -709,4 +714,35 @@
   #gibao #menu-build .grade.ferramentas { grid-template-columns: repeat(2, 124px); gap: 3px; }
   #gibao #menu-build .ferramentas .icone { width: 124px; height: 42px; padding: 4px 8px; grid-template: 1fr / 24px 1fr; align-items: center; gap: 2px; }
   #gibao #menu-build .glifo { zoom: 0.68; }
+}
+
+/* Os destinos partilham a numeração do minimapa. Libera o centro para a tropa. */
+#gibao #rumos-da-campanha {
+  position: fixed;
+  inset: 39% 14px auto;
+  display: grid;
+  gap: 5px;
+  z-index: 5;
+  pointer-events: none;
+}
+#gibao #rumos-da-campanha button {
+  justify-self: end;
+  pointer-events: auto;
+  padding: 9px 15px;
+  font: 700 14px/1.1 var(--fonte-corpo);
+  background: #402510eb;
+  border: 1px solid #d3a461;
+  border-radius: 4px;
+  color: #ffedc1;
+  box-shadow: 0 2px 5px #1c100980;
+}
+#gibao #rumos-da-campanha [data-lado="oeste"] { justify-self: start; }
+#gibao #rumos-da-campanha [data-lado="leste"]::after { content: "  " attr(data-rumo); }
+#gibao #rumos-da-campanha [data-lado="oeste"]::before { content: attr(data-rumo) "  "; }
+#gibao #rumos-da-campanha button:hover { background: #78471e; }
+#gibao:has(#objetivos-da-fase[hidden], #falas:not([hidden])) #rumos-da-campanha,
+#gibao #rumos-da-campanha button[hidden] { display: none; }
+@media (max-width: 1500px), (max-height: 860px) {
+  #gibao #rumos-da-campanha { top: 35%; }
+  #gibao #rumos-da-campanha button { font-size: 12px; padding: 7px 10px; }
 }
