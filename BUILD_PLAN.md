@@ -12478,3 +12478,15 @@ Separar a ponta das lanças e o fio das lâminas das abas dos chapéus em forma�
 ### RV45 · Composição da campanha
 - Enquadrar a abertura por elementos conhecidos, mudar a transição visual da névoa, a projeção das sombras, o volume das fachadas e a distribuição dos grupos de plantas sem alterar o sigilo ou a simulação.
 - Comparar aberturas e movimento de três fases com a RV44 sob a mesma referência. Registrar pareceres independentes, metas de 27/30 e 8,5 em arte, testes e limites observados.
+
+## D-TELA-TERREIROS — composição e matéria da campanha (RV46 a RV50)
+
+Aceite do conjunto visual em cinco passagens, na ordem abaixo. Preservar a vila de barro e madeira, telha quente, caatinga de verdes secos e papel da campanha. Sem mudar dados, visão, combate ou simulação.
+
+1. RV46. Comparar implantação em linha e escalonada fora da campanha. Medir percursos até os acessos e a linha de defesa. Conservar a malha se houver regressão. Enquadrar casario e formações em duas resoluções.
+2. RV47. Unir visualmente terreiro e caminho com transições de chão batido. Preservar legibilidade da rua e dos campos.
+3. RV48. Variar porte e cor da vegetação em grupos contínuos, respeitando passagem, obra, água e orçamento de instâncias.
+4. RV49. Distinguir luz e sombra de contato e planos distantes sem revelar terreno desconhecido.
+5. RV50. Diferenciar resposta de telha, madeira e ferragens. Comparar entradas 04, 05 e 07 em 1366×768 e 1920×1080 e conferir hashes em passos iguais.
+
+Exigir verificação rápida, registro de imagens reais, relatório de arte e revisão independente. Aprovação visual requer 27/30, arte 8,5/10, sem zero nem P0/P1. Registrar pendências explicitamente.
