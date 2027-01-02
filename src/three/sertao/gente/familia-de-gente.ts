@@ -9,11 +9,12 @@ import { LoteUnico } from '../materia/lote-unico';
 import { criarMaterial, criarSombra } from '../materia/material';
 import { MOSTRA, PASSO_DA_GENTE, perfilDaInfantaria, trajeDe, trechosDaGente } from './material';
 import { deslocamentoDaGuarda, type Corpo } from './corpo';
-import type { Poses } from './poses';
+import type { Clipe, Poses } from './poses';
 
 export interface PresaNoOsso { readonly osso: number; readonly escala: number }
 
 export class FamiliaDeGente {
+  private readonly repousos: Set<Clipe>;
   private readonly altas: Poses['guardaAlta'];
   private readonly lote: LoteUnico;
   private readonly material: MeshStandardMaterial;
@@ -21,6 +22,7 @@ export class FamiliaDeGente {
   private readonly indices = new Map<string, number>();
 
   constructor(cena: Scene, a: Ambiente, fracao: IUniform<number>, modelos: ReadonlyMap<string, Modelo>, poses: Poses, presa: PresaNoOsso | null = null) {
+    this.repousos = new Set(Object.entries(poses.clipes).filter(([nome]) => nome.endsWith('.parado')).map(([, c]) => c));
     this.altas = poses.guardaAlta;
     const nomes = [...modelos.keys()];
     nomes.forEach((n, i) => { this.indices.set(n, i); });
@@ -56,9 +58,10 @@ export class FamiliaDeGente {
     const morador = !posto && c.jeito === 'civil' && c.afundou === 0 && c.clarao >= 0;
     const movimento = morador ? MOSTRA.morador | (c.carga ? MOSTRA.carregado : 0) : 0;
     const espera = !posto && c.familia === 'pe' && c.nome.endsWith('.parado') ? MOSTRA.espera : 0;
+    const saida = !posto && c.familia === 'pe' && !espera && c.peso0 < 1 && this.repousos.has(c.outro) ? MOSTRA.saindo : 0;
     // Bits 0–9 são ações e traje. Montarias e postos mantêm a escala original.
     const corpo = !posto && c.familia === 'pe' ? 1024 | (anatomiaDe(c.acaso) << 11) : 0;
-    d[i + 16] = c.peso0; d[i + 17] = c.peso1; d[i + 18] = c.mostra | corpo | trajeDe(c.id) | espera | movimento | (posto ? MOSTRA.posto : 0) | perfilDaInfantaria(c.jeito, c.familia === 'montado'); d[i + 19] = c.afundou;
+    d[i + 16] = c.peso0; d[i + 17] = c.peso1; d[i + 18] = c.mostra | corpo | trajeDe(c.id) | espera | saida | movimento | (posto ? MOSTRA.posto : 0) | perfilDaInfantaria(c.jeito, c.familia === 'montado'); d[i + 19] = c.afundou;
     d[i + 20] = c.r; d[i + 21] = c.g; d[i + 22] = c.b; d[i + 23] = c.clarao;
   }
   enviar(): void { this.lote.enviar(); }

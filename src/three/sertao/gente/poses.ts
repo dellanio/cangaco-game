@@ -83,6 +83,32 @@ function ajustarGuarda(dados: Uint16Array, largura: number, inicio: number, pose
     girar(6, 8, quadro, 0, 1, -0.10 + 0.12 * Math.cos(fase));
     girar(16, 16, quadro, 0, 1, -0.10 + 0.12 * Math.cos(fase), 6);
   }
+  // A lâmina tem dois ciclos próprios. A mão leva o ferro pelo mesmo
+  // arco do braço. O clipe anterior continua inteiro durante a saída.
+  function sentinela(quadro: number, fase: number, alerta: boolean) {
+    const pulso = (atraso: number) => (0.5 - 0.5 * Math.cos(fase - atraso)) ** 3;
+    const busca = pulso(-0.54), sinal = pulso(0.08), volta = pulso(0.49);
+    const cabeca = alerta ? -0.48 + 1.16 * busca : 0.28 - 0.82 * pulso(0.8);
+    girar(2, 2, quadro, 0, 2, cabeca);
+    girar(2, 2, quadro, 1, 2, alerta ? 0.10 * busca : -0.24 * sinal);
+    function braco(raiz: 3 | 6, eixo: 0 | 1, segundo: 1 | 2, angulo: number, cotovelo = false) {
+      const arma = raiz === 3 ? 15 : 16;
+      const apoio = cotovelo ? raiz + 1 : raiz;
+      girar(arma, arma, quadro, eixo, segundo, angulo, apoio);
+      girar(apoio, raiz + 2, quadro, eixo, segundo, angulo);
+    }
+    // O punho segue a mesma curva nas duas guardas. O que distingue
+    // a vigia é o sinal do braço livre, o olhar e a inclinação do aço.
+    braco(3, 0, 1, -0.16 - 0.09 * sinal);
+    braco(3, 1, 2, 0.19 - 0.38 * sinal);
+    braco(3, 1, 2, -0.10 - 0.58 * volta, true);
+    braco(6, 1, 2, alerta ? -0.76 * sinal : 0.20);
+    braco(6, 0, 1, alerta ? 0.09 : 0.28 - 0.11 * sinal);
+    braco(6, 1, 2, alerta ? -0.41 - 0.94 * sinal : -0.45, true);
+    braco(6, 0, 1, alerta ? -0.17 : -0.96 + 0.19 * volta, true);
+    girar(15, 15, quadro, 1, 2, alerta ? -0.64 : 0.13);
+    girar(15, 15, quadro, 0, 1, alerta ? -0.12 + 0.24 * volta : 0.54 + 0.16 * volta);
+  }
   if (altas) {
     for (const [clipe, de] of altas) {
       const haste = clipe === poses.clipes['haste.parado'] || clipe === poses.clipes['haste.atacar'];
@@ -97,6 +123,10 @@ function ajustarGuarda(dados: Uint16Array, largura: number, inicio: number, pose
           peso = Math.sin(Math.PI * ciclo) ** 2;
         }
         const quadro = (de + i) * largura * 4;
+        if (clipe === poses.clipes['lamina.parado']) {
+          sentinela(quadro, fase * 2 * Math.PI, true);
+          continue;
+        }
         if (clipe.golpe === undefined) vigiar(quadro, fase * 2 * Math.PI, true);
         girar(15, 15, quadro, 1, 2, (haste ? -0.35 : -0.49) * peso);
         girar(15, 15, quadro, 0, 1, (haste ? -0.38 : -0.64) * peso);
@@ -118,12 +148,12 @@ function ajustarGuarda(dados: Uint16Array, largura: number, inicio: number, pose
         girar(2, 2, quadro, 0, 2, 0.48 * Math.sin(fase) + 0.11 * Math.sin(2 * fase));
         continue;
       }
-      vigiar(quadro, fase, false);
-      if (nome === 'haste.parado') {
-        girar(15, 15, quadro, 0, 1, 0.24 + 0.09 * Math.cos(fase));
-      } else {
-        girar(15, 15, quadro, 0, 1, 0.47 + 0.13 * Math.sin(fase));
+      if (nome === 'lamina.parado') {
+        sentinela(quadro, fase, false);
+        continue;
       }
+      vigiar(quadro, fase, false);
+      girar(15, 15, quadro, 0, 1, 0.24 + 0.09 * Math.cos(fase));
     }
   }
   // A haste sobe durante o recolhimento. A lâmina abre para fora da aba.
@@ -179,10 +209,18 @@ export function juntarPoses(pe: Poses, montado: Poses): { readonly pe: Poses; re
   const numeros = new Uint16Array(largura * linhas * 4);
   let linha = 0;
   for (const t of [a, b]) for (let y = 0; y < t.height; y += 1, linha += 1) numeros.set((t.data as unknown as Uint16Array).subarray(y * t.width * 4, (y + 1) * t.width * 4), linha * largura * 4);
+
   ajustarGuarda(numeros, largura, 0, pe);
   ajustarGuarda(numeros, largura, a.height, montado);
   for (const [c, de] of guardaAlta) {
-    numeros.copyWithin(de * largura * 4, c.de * largura * 4, (c.de + c.quadros + 1) * largura * 4);
+    // A segunda sentinela parte do esqueleto original, sem herdar o descanso.
+    const original = c === pe.clipes['lamina.parado'];
+    const fonte = original ? a.data as unknown as Uint16Array : numeros;
+    const passo = (original ? a.width : largura) * 4;
+    for (let i = 0; i <= c.quadros; i++) {
+      const base = (c.de + i) * passo;
+      numeros.set(fonte.subarray(base, base + passo), (de + i) * largura * 4);
+    }
   }
   ajustarGuarda(numeros, largura, 0, pe, guardaAlta);
   const textura = new DataTexture(numeros, largura, linhas, RGBAFormat, HalfFloatType);

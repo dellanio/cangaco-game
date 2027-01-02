@@ -4508,3 +4508,7 @@ A milícia usa três malhas independentes de tronco no GLB, com lenço comum, so
 ### RV57 — Coberturas, guarda e reflexos
 
 Corrigidas as quatro coberturas da rv19. A guarda ganhou articulação do antebraço e os reflexos usam o lote visível da vila. [Galeria e quatro avaliações](docs/refinamento-visual/evidencias/RV57/estudo.md). Última rodada 24/30 e 8,0 em arte. Aceite pendente. Próximo foco recomendado em clipes distintos de guarda e saída para marcha, com comparação em vídeo.
+
+### RV58 — Vigia e saída para marcha
+
+Dois ciclos de guarda derivados do esqueleto, com empunhadura comum e transição de tronco e tecido. [Vídeo, capturas e cinco pareceres](docs/refinamento-visual/evidencias/RV58/estudo.md). Publicada a quarta rodada, 25/30 e 8,3 em arte. A quinta tentativa recebeu 23/30 e 7,7 e foi descartada. Aceite visual pendente. Priorizar sobreposição de barras e armas em grupos selecionados.

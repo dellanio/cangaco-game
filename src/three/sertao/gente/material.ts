@@ -5,7 +5,7 @@ import type { Trechos } from '../materia/material';
 import { GLSL_LOTE_UNICO } from '../materia/lote-unico';
 
 /** Bits de `iPeso.z`: o que esta a vista nesta pessoa agora. */
-export const MOSTRA = { ferramenta: 1, projetil: 2, posto: 16, morador: 32, carregado: 64, espera: 128 } as const;
+export const MOSTRA = { ferramenta: 1, projetil: 2, posto: 16, morador: 32, carregado: 64, espera: 128, saindo: 32768 } as const;
 
 /** Os bits 8 e 9 escolhem o corte do traje. A mesma unidade mantém
  * a roupa ao mudar de clipe, grupo, nível de detalhe ou equipamento. */
@@ -64,6 +64,8 @@ mat3x4 ossoAgora(int osso) {
     posicao: /* glsl */`
   acharCopia(); iDe = daCopia(0); iPara = daCopia(1); iClipe = daCopia(2); iMescla = daCopia(3); iPeso = daCopia(4); iTinta = daCopia(5);
   int flags = int(iPeso.z + 0.5);
+  bool saindo = (flags & ${MOSTRA.saindo}) != 0;
+  flags &= 32767;
   int classe = (flags >> 2) & 3;
   int traje = (flags >> 8) & 3;
   float corteDoGibao = (float(traje) + 0.5) * 0.25;
@@ -117,7 +119,7 @@ mat3x4 ossoAgora(int osso) {
   // Lenço do bando. A ponta cai no peito ou nas costas e as abas
   // acompanham os ombros. Preserva a gola, a fita e a manta da sela.
   if (aOssos.x == 1.0 && aMarca.y > 0.0 && q.y > 0.52) {
-    float bainha = smoothstep(0.070, 0.122, abs(q.z));
+    float bainha = smoothstep(0.056, 0.119, abs(q.z));
     float corte = classe == 1 ? corteDoGibao : fract(iDe.w * 79.19);
     if (classe == 1 || classe == 2) {
       // Poncho curto, lenço assimétrico, manta larga ou bainha comprida.
@@ -128,9 +130,24 @@ mat3x4 ossoAgora(int osso) {
     }
     // Ponta livre do lenço. O vento não desloca a gola.
     float rajada = uTempo * 3.2 + iDe.w * 37.0 + q.x * 8.0;
-    q.y += bainha * 0.054 * sin(rajada);
+    q.y += bainha * 0.042 * sin(rajada);
     q.xz += bainha * uVento * (0.042 + 0.036 * sin(rajada - 0.82));
     q.y -= bainha * (0.080 * corte - 0.016);
+    if (classe == 1) {
+      // A ponta de trás arrasta e volta depois que o ombro avança.
+      float cauda = smoothstep(0.066, 0.127, -position.z);
+      // Misturar as ondas, nunca os ângulos na emenda de duas voltas.
+      float atraso = 1.22 - 4.0 * position.x;
+      float antes = sin(6.2831853 * mix(iMescla.z, iMescla.w, uFracao) - atraso);
+      float agora = sin(6.2831853 * mix(iClipe.z, iClipe.w, uFracao) - atraso);
+      float embalo = mix(antes, agora, mix(iPeso.x, iPeso.y, uFracao));
+      float marcha = smoothstep(0.005, 0.12, length(iPara.xy - iDe.xy));
+      q.z -= cauda * marcha * (0.072 + 0.047 * sin(rajada));
+      q.y += cauda * marcha * (0.055 + 0.051 * embalo);
+      q.z -= cauda * (0.075 + 0.060 * embalo);
+      q.y -= cauda * (0.062 - 0.034 * sin(rajada - 1.0));
+      q.x += cauda * 0.072 * embalo;
+    }
     q.z *= 1.0 + bainha * 0.16 * corte;
   }
   // Osso 2 é a cabeça. A aba do chapéu começa acima da testa no modelo em repouso.
@@ -195,7 +212,7 @@ mat3x4 ossoAgora(int osso) {
   float ombro = smoothstep(0.42, 0.65, p.y) * (1.0 - smoothstep(0.70, 0.84, p.y));
   if (classe != 3) porte *= 1.0 + ombro * (fract(iDe.w * 8.61) - 0.40) * 0.32;
   // Ombros abertos no corpo a corpo e perfil mais estreito nas fileiras de hastes.
-  if (classe == 1 || classe == 2) porte *= 1.0 + ombro * (classe == 1 ? 0.12 : -0.12);
+  if (classe == 1 || classe == 2) porte *= 1.0 + ombro * (classe == 1 ? -0.035 : -0.12);
   // O eixo do tronco varia por pessoa. O apoio fica fixo no chão e a carga acompanha.
   float apoio = (fract(iDe.w * 53.17) - 0.5) * 0.20;
   // A respiração cessa na pausa e na queda. Um pequeno giro de ombros
@@ -211,31 +228,10 @@ mat3x4 ossoAgora(int osso) {
   float postura = fract(iDe.w * 67.41);
   // Na espera o peso alterna devagar e a coluna fica sobre a base dos pés.
   // O clipe de combate mantém a amplitude e o instante originais.
-  float espera = (flags & ${MOSTRA.espera}) != 0 ? vivo * mix(iPeso.x, iPeso.y, uFracao) : 0.0;
-  float apoioLento = sin(6.2831853 * mix(iClipe.z, iClipe.w, uFracao) + 18.0 * iDe.w);
-  ${carga ? '' : `// Guarda de lâmina. Antebraço, mão e arma giram juntos no
-  // cotovelo animado. O braço livre responde com atraso e menor arco.
-  if (classe == 1 && espera > 0.0) {
-    int osso = int(aOssos.x + 0.5);
-    bool direita = osso == 4 || osso == 5 || osso == 15;
-    bool esquerda = osso == 7 || osso == 8 || osso == 16;
-    if (direita || esquerda) {
-      vec4 junta = vec4(direita ? -0.168 : 0.168, 0.528, -0.004, 1.0);
-      vec3 eixo = (junta * ossoAgora(direita ? 4 : 7)) * iPara.w;
-      eixo *= 1.0 + 0.20 * deLonge() * smoothstep(0.10, 0.34, eixo.y);
-      float fase = uTempo * (1.65 + 0.48 * postura) + 31.0 * iDe.w;
-      float erguer = smoothstep(0.08, 0.94, sin(fase));
-      float arco = espera * (direita ? 0.08 + 0.46 * erguer : -0.18 * sin(fase - 0.73));
-      mat2 dobrar = mat2(cos(arco), -sin(arco), sin(arco), cos(arco));
-      p.yz = eixo.yz + dobrar * (p.yz - eixo.yz);
-      // Abre a guarda para fora do tronco com a mão solidária ao punho.
-      float lateral = (direita ? -1.0 : 1.0) * espera * (0.19 + 0.16 * postura);
-      mat2 abrir = mat2(cos(lateral), sin(lateral), -sin(lateral), cos(lateral));
-      p.xz = eixo.xz + abrir * (p.xz - eixo.xz);
-      n.yz = dobrar * n.yz;
-      n.xz = abrir * n.xz;
-    }
-  }`}
+  float mescla = mix(iPeso.x, iPeso.y, uFracao);
+  float espera = vivo * (saindo ? 1.0 - mescla : (flags & ${MOSTRA.espera}) != 0 ? mescla : 0.0);
+  vec2 ciclo = saindo ? iMescla.zw : iClipe.zw;
+  float apoioLento = sin(6.2831853 * mix(ciclo.x, ciclo.y, uFracao) + 18.0 * iDe.w);
   float impulso = mix(sin(5.2 * uTempo + 87.3 * iDe.w), apoioLento, espera);
   float baixa = guarda * (0.30 + 0.40 * postura + 0.30 * impulso) * (1.0 - 0.80 * espera);
   float largura = 1.0 + guarda * (0.52 * postura - 0.24);
@@ -261,8 +257,8 @@ mat3x4 ossoAgora(int osso) {
   // A vigia olha para um flanco, sustenta o olhar e retorna à guarda.
   float ronda = smoothstep(0.30, 0.92, apoioLento);
   float flanco = postura < 0.5 ? -1.0 : 1.0;
-  angulo += espera * tronco * (0.68 * (fract(iDe.w * 19.13) - 0.5) + 0.81 * ronda * flanco - 0.18 * pulso);
-  if (classe == 1) angulo += espera * tronco * (0.38 * flanco + 0.21 * apoioLento);
+  angulo += espera * tronco * (0.68 * (fract(iDe.w * 19.13) - 0.5) + 0.42 * ronda * flanco - 0.18 * pulso);
+  if (classe == 1) angulo += espera * tronco * (0.23 * flanco + 0.13 * apoioLento);
   mat2 torcao = mat2(cos(angulo), -sin(angulo), sin(angulo), cos(angulo));
   p.xz = torcao * p.xz;
   n.xz = torcao * n.xz;
@@ -296,7 +292,7 @@ mat3x4 ossoAgora(int osso) {
   // Durante a ronda o olhar antecipa o giro do ombro. Só a cabeça
   // gira no eixo do pescoço, sem deslocar os pés nem a arma.
   ${carga ? '' : `if (classe == 1 && aOssos.x == 2.0 && espera > 0.0) {
-    float olhar = espera * flanco * 0.51 * smoothstep(0.12, 0.78, apoioLento);
+    float olhar = espera * flanco * 0.20 * smoothstep(0.12, 0.78, apoioLento);
     mat2 orientar = mat2(cos(olhar), -sin(olhar), sin(olhar), cos(olhar));
     n.xz = orientar * n.xz;
     vec2 eixo = vec2(apoio * p.y, 0.0);
@@ -413,6 +409,13 @@ ${GLSL_NORMAL_DA_CAMADA}
     cor = mix(cor, debrum * trama, ombro * 0.89);
     vec3 forro = vGibao.w < 0.34 ? vec3(0.37, 0.21, 0.09) : vec3(0.071, 0.046, 0.028);
     cor = mix(forro * trama, cor, max(bainha, 0.18 + 0.6 * vGibao.w));
+    // Vincos do tecido em coordenadas de repouso. O debrum claro
+    // acompanha a ponta do lenço mesmo quando a capa abre.
+    float prega = vGibao.x * 84.0 + 12.0 * vGibao.y;
+    float tramaVisivel = 1.0 - smoothstep(1.2, 3.1, fwidth(prega));
+    cor *= 1.0 + 0.24 * cos(prega) * tramaVisivel * vPano;
+    float costura = abs(vGibao.y - 0.575 - abs(vGibao.x) * 0.56);
+    cor = mix(cor, vec3(0.83, 0.60, 0.32) * trama, (1.0 - smoothstep(0.005, 0.016, costura)) * vPano);
     float largura = max(fwidth(d), 0.004);
     float correia = 1.0 - smoothstep(0.028 - largura * 0.5, 0.028 + largura * 0.5, d);
     cor = mix(cor, vec3(0.092, 0.039, 0.017) * trama, correia * 0.91);
@@ -434,10 +437,14 @@ ${GLSL_NORMAL_DA_CAMADA}
     aspero = 0.62;
     cor += vec3(0.103, 0.041, 0.019) * rasante * rasante;
   } else if (cam == 16.0) {
-    aspero = mix(0.38, 0.63, rel.b);
+    aspero = mix(0.29, 0.52, rel.b);
+    cor += vec3(0.17, 0.091, 0.042) * rasante * rasante * vTom.a;
     cor *= mix(vec3(0.83, 0.74, 0.66), vec3(1.31, 1.22, 1.12), rel.r);
   } else if (cam == 15.0) {
-    cor = mix(cor, vec3(0.74, 0.85, 0.97), 0.42 + 0.43 * rasante);
+    cor = mix(cor, vec3(0.63, 0.80, 0.96), 0.42 + 0.43 * rasante);
+    // A aresta oposta ao reflexo do céu fecha em azul escuro.
+    float fio = dot(normal, normalize(vec3(-0.56, 0.65, 0.51)));
+    cor *= mix(0.42, 1.46, smoothstep(-0.42, 0.69, fio));
     aspero = 0.21;
   }
   float deLado = 1.0 - clamp(normal.z, 0.0, 1.0);
