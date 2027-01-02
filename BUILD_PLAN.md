@@ -12506,3 +12506,7 @@ Variar proporções anatômicas independentemente do traje, mantendo contato dos
 ## D-TELA-ATMOSFERA · RV54
 
 Comparar a RV53 com uma nova composição de névoa e luz atmosférica, malhas anatômicas independentes para a milícia e correção da sobreposição do painel sobre a marcha. Preservar referências, visibilidade e simulação. Conferir 04, 05, 07 e seleção em movimento. Registrar pareceres independentes e limites. Meta de 27/30 e arte 8,5/10.
+
+### D-TELA-PLANOS — RV55
+
+Aceite: diferenciar silhuetas da milícia por anatomia em todos os níveis de detalhe, separar planos com luz localizada na vila e facilitar a localização de Vicente sem revelar terreno ou unidades ocultas. Preservar a referência de fachadas e a simulação. Comparar 04, 05, 07, marcha e aproximação com RV54 em capturas reais, exigir avaliações independentes de 27/30 e 8,5 em arte e registrar desvios.
