@@ -12526,3 +12526,7 @@ Distinguir vigia e descanso por poses do esqueleto. Fazer a saída para marcha a
 ## D-TELA-FILEIRA · RV59
 
 Separar os combatentes e proteger a silhueta das barras dos selecionados. Tornar o objetivo mais reconhecível e graduar a profundidade sem expor o terreno oculto. Comparar missões 04, 05, 07, seleção e marcha com RV58 e fachadas RV52. Registrar pareceres independentes e a situação da meta de 27/30 e 8,5 em arte.
+
+## D-TELA-ARMAMENTO · RV60
+
+Distinguir lâminas, hastes e armas de tiro pela geometria e pelo acabamento, com vestimentas legíveis por função e identificação das formações na escala do jogo. Preservar os apoios, a cor do bando, a seleção e as regras da simulação. Comparar a guarda e a marcha com a RV59.
