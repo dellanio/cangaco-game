@@ -12434,3 +12434,7 @@ Separar a ponta das lanças e o fio das lâminas das abas dos chapéus em forma�
 ### RV34 · Padaria e Cocheira do ZIP
 - Na Padaria conferir o forno pela porta, os pães em prateleiras, a tabuleta, a chaminé vazada, a telha e o toldo. Na Cocheira conferir empena de palha, três vãos, cercado lateral, cochos e cavalo.
 - Mostrar armação e fechamento gradual. Coordenar mãos, massa, forragem e focinho no ciclo interno sem alterar a regra. Conferir as passagens, os limites de geometria, a pausa e os quadros do jogo.
+
+### RV35 · Madeira, pedreira e mineração
+- Conferir as seis silhuetas, o madeiramento e os materiais com as vistas do ZIP. Diferenciar carvão, ferro e ouro pela estrutura e pelo minério.
+- Encaixar trabalhadores e ferramentas nos postos, sincronizar os objetos com a ação interna e conferir pausa, saída ao campo, passagem e orçamento de geometria. Registrar quadros do jogo.
