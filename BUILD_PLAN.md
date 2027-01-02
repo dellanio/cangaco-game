@@ -12490,3 +12490,7 @@ Aceite do conjunto visual em cinco passagens, na ordem abaixo. Preservar a vila 
 5. RV50. Diferenciar resposta de telha, madeira e ferragens. Comparar entradas 04, 05 e 07 em 1366×768 e 1920×1080 e conferir hashes em passos iguais.
 
 Exigir verificação rápida, registro de imagens reais, relatório de arte e revisão independente. Aprovação visual requer 27/30, arte 8,5/10, sem zero nem P0/P1. Registrar pendências explicitamente.
+
+## D-TELA-GESTO-E-VOLUME · RV51
+
+Manter a identidade de barro, pedra, couro e madeira. Diferenciar a espera dos combatentes por indivíduo, sem alterar a simulação, o golpe ou o sinal de facção. Testar perspectiva oblíqua real dos edifícios, mantendo alinhamento de lotes, estoque, portas e sombras. Conferir a câmera e seleção. Comparar 04, 05 e 07 e movimento com a RV50, obter pareceres independentes e registrar as limitações. Meta de 27/30 e arte de 8,5/10, sem zero ou P0/P1. Exigir verificação rápida antes de publicar.
