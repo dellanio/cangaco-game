@@ -71,7 +71,12 @@
 #gibao #objetivos-da-fase li::before { width: 11px; height: 11px; border-width: 2px; }
 /* o andamento em linha propria; os parenteses ficam para quem le a pagina */
 #gibao #objetivos-da-fase .andamento { display: block; margin-top: 3px; font: 400 15px/1.2 var(--fonte-corpo); color: var(--tinta-fraca); } #gibao #objetivos-da-fase .sinal { font-size: 0 !important; }
-#gibao #objetivos-da-fase .lugares { margin-top: 10px; gap: 6px; }
+#gibao #objetivos-da-fase .lugares { margin-top: 10px; gap: 6px; counter-reset: destino; }
+#gibao #objetivos-da-fase [data-acao="ver-lugar"]::before {
+  counter-increment: destino;
+  content: counter(destino) " · ";
+  color: #ffdb87;
+}
 #gibao #objetivos-da-fase .lugares button { min-height: 32px; padding: 6px 13px; font: 700 14px/1 var(--fonte-corpo); border-image: var(--escuro-de-botao); border-image-width: 11px 12px; color: var(--creme); background: none; }
 /* Em Santa Rita os cinco destinos formavam uma coluna sobre a vila. */
 #gibao #objetivos-da-fase .lugares:has(button:nth-child(4)) {

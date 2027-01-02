@@ -7,6 +7,7 @@
 // a raiz de composicao, como a lista de mercadorias do painel (C-TELA-05).
 //
 // Redesenha por QUADRO, e nao por tick: a vista anda com a camera mesmo com o jogo pausado.
+import { roteiroDaFase } from '../roteiro-da-campanha';
 import type { GameState } from '../sim/state';
 import { LADO_DO_JOGADOR } from '../sim/state';
 import { nevoaNaTela, prediosInimigosForaDaVista, texturaDaNevoa } from '../tela/nevoa';
@@ -126,6 +127,26 @@ export function montarMinimapa(fonte: FonteDoMinimapa): Minimapa {
         pincel.fillRect(Math.round(r.x + (r.largura - lw) / 2), Math.round(r.y + (r.altura - lh) / 2), Math.round(lw), Math.round(lh));
         predios += 1;
       }
+    }
+
+    // Mesma ordem do cartão de objetivos. Só os locais públicos do roteiro,
+    // nunca a posição atual do adversário. Tropas ficam por cima dos números.
+    if (fonte.arte && ultimo?.fase) {
+      const lugares = roteiroDaFase(ultimo.fase.id)?.lugares ?? [];
+      pincel.save();
+      pincel.font = 'bold 12px sans-serif';
+      pincel.textAlign = 'center';
+      pincel.textBaseline = 'middle';
+      pincel.lineWidth = 3;
+      pincel.strokeStyle = '#2b160a';
+      pincel.fillStyle = '#ffdb87';
+      lugares.forEach((l, i) => {
+        const x = Math.round(e.x0 + (l.gx + 0.5) * e.pxPorTile);
+        const y = Math.round(e.y0 + (l.gy + 0.5) * e.pxPorTile);
+        pincel.strokeText(String(i + 1), x, y);
+        pincel.fillText(String(i + 1), x, y);
+      });
+      pincel.restore();
     }
 
     // K-TELA-TROPA-NO-MINIMAPA: por cima das casas, que a tropa na vila tambem se ve

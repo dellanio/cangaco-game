@@ -152,14 +152,14 @@ varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4
   }
   // Abertura do galho e inclinação do tronco. A transformação afim
   // preserva as junções e a raiz, inclusive no passe de profundidade.
-  if (iEstado.z < 0.0 && iTinta.a == 1.0) {
+  if (iEstado.z < 0.0 && iTinta.a >= 1.0 && iTinta.a < 2.0) {
     float abre = -iEstado.z;
-    float ventoAntigo = 0.36 * sin(3.0 * iLugar.w);
-    float porteSeco = 1.4 - 0.41 * abre;
+    float ventoAntigo = (iTinta.a == 1.0 ? 0.36 : 0.21) * sin(3.0 * iLugar.w);
+    float porteVertical = 1.4 - 0.41 * abre;
     p.x = p.x * abre + p.y * ventoAntigo;
-    p.y *= porteSeco;
+    p.y *= porteVertical;
     n.x /= abre;
-    n.y = (n.y - n.x * ventoAntigo) / porteSeco;
+    n.y = (n.y - n.x * ventoAntigo) / porteVertical;
     n = normalize(n);
   }
   // A marca negativa identifica o edifício. O pé permanece no chão e a
@@ -341,7 +341,7 @@ varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4
   } else if (vPlanta >= 1.0 && vPlanta <= 2.5) {
     // A copa recebe mais céu nas pontas do que entre os galhos.
     float copa = smoothstep(0.55, 1.28, vMundo.y - vTinta.a);
-    cor *= mix(1.0, 0.68 + 0.58 * grao.g + 0.18 * vCasa, copa);
+    cor *= mix(1.0, 0.52 + 0.84 * grao.g + 0.21 * vCasa, copa);
     cor *= mix(vec3(1.05, 0.95, 0.81), vec3(0.82, 1.09, 0.96), vCasa * (0.6 + 0.4 * uVerde));
   }
   // Madeira polida pelo uso nos planos horizontais. Lascas e terra nas
@@ -370,11 +370,12 @@ varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4
     // A luz rebatida no terreiro alcança paredes sob o beiral.
     float parede = smoothstep(0.09, 0.48, vMundo.y - vTinta.a) * (1.0 - queima);
     oclusao = mix(oclusao, sqrt(max(0.0, oclusao)), 0.70);
-    oclusao = mix(oclusao, 1.0, 0.36 * parede);
+    oclusao = mix(oclusao, 1.0, 0.36 * parede * (1.0 - rebaixo));
     // A lâmina de sombra debaixo do beiral respeita a oclusão da malha.
     float sobBeiral = smoothstep(0.64, 1.23, vMundo.y - vTinta.a)
       * (1.0 - smoothstep(0.28, 0.84, abs((vec4(normal, 0.0) * viewMatrix).y)));
-    cor *= (1.0 + parede * rebaixo * 0.18) * (1.0 - sobBeiral * (0.25 + 0.28 * rebaixo));
+    // A luz quente alcança os montantes antes do fundo das portas.
+    cor *= mix(vec3(1.15, 1.10, 1.035), vec3(0.71, 0.76, 0.84), rebaixo * parede) * (1.0 - sobBeiral * (0.25 + 0.28 * rebaixo));
   }
   // A luz do céu alcança a copa e a cumeeira antes do pé da parede.
   if (vPlanta <= 2.5) {
@@ -397,12 +398,12 @@ varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4
     // tecido da facção e os homens conservam o contraste original.
     vec4 clipPeca = projectionMatrix * vec4(-vViewPosition, 1.0);
     float poeiraDistante = smoothstep(-0.06, 1.0, clipPeca.y / clipPeca.w) * mix(0.72, 1.0, deLonge());
-    saida = mix(saida, vec3(0.46, 0.34, 0.23), 0.16 * poeiraDistante * (1.0 - clamp(vPano, 0.0, 1.0)));
+    saida = mix(saida, vec3(0.46, 0.34, 0.23), 0.24 * poeiraDistante * (1.0 - clamp(vPano, 0.0, 1.0)));
     // Luz rebatida pelo terreiro. Recupera o veio das vigas sob o beiral
     // sem elevar os pretos no chão, nas janelas ou na madeira carbonizada.
     if (vPlanta < 0.0 && (cam == 9.0 || cam == 10.0) && vPano < 0.01) {
       float vao = (1.0 - smoothstep(0.045, 0.28, saida.g)) * smoothstep(0.02, 0.26, vMundo.y - vTinta.a);
-      saida += (vec3(0.020, 0.013, 0.009) + cor * vec3(0.56, 0.49, 0.40)) * vao * (1.0 - queima);
+      saida += (vec3(0.020, 0.013, 0.009) + cor * vec3(0.56, 0.49, 0.40)) * vao * (1.0 - queima) * mix(0.52, 1.0, smoothstep(0.16, 0.75, vTom.a));
     }
     saida += vec3(1.25, 0.26, 0.03) * brasa;
   `,

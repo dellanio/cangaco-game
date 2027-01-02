@@ -44,7 +44,7 @@ export function criarContato(cena: Scene, a: Ambiente, fracao: IUniform<number>,
   return {
     plantas: {
       limpar() { paradas.limpar(); },
-      por(x, z, raio) { paradas.por(MARCA.mancha, x, z - raio * 0.30, x, z - raio * 0.30, raio * 0.39, raio * 0.53, 0, ER, EG, EB, 0.54, raio * 0.52); },
+      por(x, z, raio) { paradas.por(MARCA.mancha, x, z - raio * 0.38, x, z - raio * 0.38, raio * 0.48, raio * 0.62, 0, ER, EG, EB, 0.61, raio * 0.47); },
       enviar() { paradas.enviar(); },
     },
     cenario: {

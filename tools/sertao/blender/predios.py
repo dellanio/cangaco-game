@@ -65,15 +65,36 @@ def armazem(m):
                 m.vara((s*1.11,y-.11,.76),(s*.74,y-.11,1.10),.045,lados=4)
             m.vara((0,-.59,1.94),(0,-.96,1.94),.05,lados=5)
             m.vara((-.06,-.86,1.81),(.06,-.86,1.81),.114,lados=10)
-            m.vara((0,-.95,1.81),(0,-.95,1.44),.018,lados=4)
+            m.vara((0,-.95,1.81),(0,-.95,1.44),.024,mat='liso',lados=5,tom=linear('#e0ab65'))
         if not m.nivel:
-            for i in range(4):
-                yy=-.74+i*.24
-                h=1.914+i*.182
-                m.vara((-1.25,yy,h),(1.25,yy,h),.034,lados=4)
-                for j in range(12):
-                    x=-1.2+.202*j
-                    m.vara((x,yy,h),(x,yy+.235,h+.182),.017,lados=3,pontas=False)
+            # Esteios avançados, sapatas, ferros e travamento por baixo da sacada.
+            for lado in (-1,1):
+                u=lado*1.105
+                m.caixa(u-.124,u+.124,-.902,-.62,0,.226,'pedra_seca',tom=(1.85,1.61,1.33))
+                m.vara((u,-.78,.21),(u,-.78,1.834),.084,lados=8,tom=(2.15,1.82,1.37))
+                m.vara((u,-.78,.64),(lado*.697,-.78,1.046),.062,lados=4,tom=(1.86,1.42,1.18))
+                for h in (.22,.93,1.57):
+                    for j in range(3):
+                        m.torno((u,-.78,h+.027*j),[(.091,0),(.091,.021)],'liso',lados=8,tom=linear('#d9a566'))
+                for h in (.26,.88):
+                    m.vara((lado*.59,-1.058,h),(lado*.59,-1.087,h),.029,mat='metal',lados=6)
+                for h in (.25,.86):
+                    m.caixa(lado*.59-.056,lado*.59+.056,-1.065,-1.045,h-.01,h+.06,'metal')
+            # Vãos recuados e balaustrada do mezanino sob a roldana.
+            for lado in (-1,1):
+                x=lado*.862
+                m.caixa(x-.178,x+.178,-.595,y,1.22,1.69,'liso',tom=linear('#312217'))
+                for h in (1.18,1.68):
+                    m.caixa(x-.218,x+.218,-.725,y,h,h+.052,'tabua',tom=(2.1,1.7,1.24))
+                for dx in (-.18,0,.18):
+                    m.caixa(x+dx-.021,x+dx+.021,-.667,-.599,1.22,1.69,'tabua')
+                m.caixa(x-.224,x+.224,-.758,-.597,0,.205,'pedra_seca')
+                m.vara((lado*.61,-.8,1.11),(lado*.61,-.8,1.54),.048,lados=6)
+                m.vara((lado*.61,-.8,1.51),(lado*.10,-.8,1.51),.04,lados=5)
+                for i in range(3):
+                    u=lado*(.13+.153*i)
+                    m.vara((u,-.8,1.14),(u,-.8,1.5),.026,lados=4)
+            m.caixa(-1.18,1.18,-.855,-.81,1.043,1.116,'tronco',tom=(1.72,1.35,1.02))
             for j in range(10):
                 u=j*.48
                 m.vara((.066*math.cos(u),-.95,1.41+.068*math.sin(u)),(.066*math.cos(u+.48),-.95,1.41+.068*math.sin(u+.48)),.014,lados=4)

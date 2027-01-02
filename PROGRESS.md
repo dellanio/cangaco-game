@@ -4459,3 +4459,9 @@ Mundo original com 3706 testes aprovados e 53 ignorados. Mundo transladado com 3
 - Modelei talhas na Bodega e refinei o reboco, a iluminação sob os beirais, a penumbra, as clareiras e a distribuição do capim.
 - Comparei Boqueirão, Campina Grande e Itabaiana com a RV42. Os quatro enquadramentos preservaram os hashes e o contador da última passagem de desenho. Verificação rápida com 407 testes em 57 arquivos.
 - [Estudo e pranchas](docs/refinamento-visual/evidencias/RV43/estudo.md). Permanecem visíveis a repetição de copas e a pouca profundidade do telhado do Armazém.
+
+## 2027-01-02 · RV44 · Armazém e caatinga
+
+- Remodelei o Armazém, o juazeiro e o umbuzeiro. Ajustei a leitura dos vãos, a variação dos cactos, o contato com o solo e a indicação dos lugares públicos da campanha.
+- A primeira revisão falhou no incêndio e no reparo. Corrigi os limiares das tábuas. A verificação rápida final passou em 413 testes de 56 arquivos. Os quatro estados comparados mantiveram os hashes e as chamadas da última passagem da RV43.
+- [Capturas e três pareceres independentes](docs/refinamento-visual/evidencias/RV44/estudo.md). Resultado da terceira rodada de 16/30 e 6,0 em arte. Sem aprovação visual. Composição, profundidade e leitura de objetivos pedem outra abordagem.

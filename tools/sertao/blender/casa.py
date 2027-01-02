@@ -336,6 +336,44 @@ def palha_quatro_aguas(m, x0, x1, y0, y1, altura, topo, beiral, tom):
             cumeeira_de_palha(m, u + Vector((0, 0, 0.065)), v + Vector((0, 0, 0.065)), 0.09, tom)
 
 
+def pano_de_tabua(m, a, b, c, d, tom=1.0):
+    """Pranchas com junta escura, espelho cortado e mata-juntas sobre o forro."""
+    a,b,c,d=map(Vector,(a,b,c,d))
+    n=(b-a).cross(d-a).normalized()
+    with m.fase('telhado'):
+        m.quadro(a,b,c,d,'tabua',tom=(.061,.042,.026) if m.nivel<2 else (1.32,1.05,.81))
+        if m.nivel==2: return
+        for i in range(14):
+            # Cada prancha queima inteira, mas em um limiar diferente das vizinhas.
+            m._dano=.28+.066*((i*9)%14)
+            u,v=(i+.044)/14,(i+.956)/14
+            h=.041+.009*((i*7)%5)
+            pe=a.lerp(b,u)+n*h
+            fim=a.lerp(b,v)+n*h
+            alto=d.lerp(c,u)+n*h
+            topo=d.lerp(c,v)+n*h
+            # O madeiramento fica à vista entre as tábuas mais curtas.
+            fracao=(1,.93,.46,.82,.49,1,.26,.81,.52,1,.76,.44,.94,1)[i]
+            alto=pe.lerp(alto,fracao)
+            topo=fim.lerp(topo,fracao)
+            k=(1.07,1.95,1.44,2.13,1.31)[i%5]*tom
+            m.quadro(pe,fim,topo,alto,'tabua',tom=(k,k*.89,k*.76),eixo_u=alto-pe)
+            m.quadro(pe-n*h,fim-n*h,fim,pe,'tabua',tom=(1.92,1.50,1.04))
+            if not m.nivel:
+                m.quadro(pe,alto,alto-n*h,pe-n*h,'tabua',tom=(.51,.38,.28))
+                m.quadro(fim-n*h,topo-n*h,topo,fim,'tabua',tom=(.51,.38,.28))
+            if not m.nivel and i in (0,2,3,6,9,12):
+                l,r=(.12,.48) if i%3 else (.61,.95)
+                m.quadro(pe.lerp(alto,l)+n*.024,fim.lerp(topo,l)+n*.024,
+                         fim.lerp(topo,r)+n*.024,pe.lerp(alto,r)+n*.024,'tabua',tom=(2.33,1.95,1.40))
+        m._dano=.85
+        for i in range(0,15,2):
+            m.vara(a.lerp(b,i/14)+n*.084,d.lerp(c,i/14)+n*.084,.043,lados=5 if not m.nivel else 3,tom=(1.32,1.04,.79),pontas=not m.nivel)
+        if not m.nivel:
+            for v in (.09,.56,.88):
+                m.vara(a.lerp(d,v)+n*.113,b.lerp(c,v)+n*.113,.035,lados=5,tom=(1.78,1.42,1.13))
+
+
 def telhado_duas_aguas(m, x0, x1, y0, y1, z, zc, mat='telha', beiral=0.2, oitao=0.12, eixo='x', meio=0.5, tom=1.0, forro=True):
     """Cumeeira ao longo de `eixo`. `z` e a altura do frechal (topo da parede) e `zc` a da cumeeira."""
     if eixo == 'y':
@@ -369,7 +407,7 @@ def telhado_duas_aguas(m, x0, x1, y0, y1, z, zc, mat='telha', beiral=0.2, oitao=
     X0, X1 = x0 - oitao, x1 + oitao
     s = ((X0, y0 - beiral, z - cai0), (X1, y0 - beiral, z - cai0), (X1, yc, zc), (X0, yc, zc))
     nn = ((X1, y1 + beiral, z - cai1), (X0, y1 + beiral, z - cai1), (X0, yc, zc), (X1, yc, zc))
-    pano = pano_de_telha if mat == 'telha' else pano_de_palha
+    pano = pano_de_telha if mat == 'telha' else pano_de_tabua if mat == 'tabua' else pano_de_palha
     if forro and m.nivel < 2:
         with m.fase('telhado', dano=9):
             # por baixo: o escuro que se ve quando a cobertura abre
@@ -405,6 +443,9 @@ def telhado_duas_aguas(m, x0, x1, y0, y1, z, zc, mat='telha', beiral=0.2, oitao=
                                0.045, mat='tronco', lados=4, tom=(1.25, 1.06, 0.84))
     if m.nivel == 2: pass
     elif mat == 'telha': cumeeira_de_telha(m, (X0, yc, zc + sobe + 0.015), (X1, yc, zc + sobe + 0.015), tom)
+    elif mat == 'tabua':
+        with m.fase('telhado'):
+            m.vara((X0,yc,zc+.086),(X1,yc,zc+.086),.109,lados=8,tom=(1.67,1.35,1.02))
     else: cumeeira_de_palha(m, (X0 + 0.02, yc, zc + 0.05), (X1 - 0.02, yc, zc + 0.05))
     if m.nivel < 2:
         # testeira do oitao

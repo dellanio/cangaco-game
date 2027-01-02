@@ -1,4 +1,4 @@
-import { porteDaSeca } from './caatinga';
+import { porteDaCopa, porteDaSeca } from './caatinga';
 import type { criarMascaraDeJuncos } from './juncos';
 // O que nasce no chao: a caatinga, as lavouras, as pedreiras e os veios, do jeito que o lado local os viu por ultimo. O
 // capim e as pedras soltas sao so enfeite, sorteados pela celula.
@@ -194,6 +194,14 @@ export function criarVegetacao(cena: Scene, a: Ambiente, acervo: Acervo, alturas
       const lavoura = p.modelo.startsWith('milho') || p.modelo.startsWith('cana');
       const s1 = daCelula(p.gx, p.gz, 1); const s2 = daCelula(p.gx, p.gz, 2); const s3 = daCelula(p.gx, p.gz, 3);
       const x = p.gx + 0.5 + (lavoura ? 0 : (s1 - 0.5) * 0.24); const z = p.gz + 0.5 + (lavoura ? 0 : (s2 - 0.5) * 0.24);
+      if (p.modelo === 'mandacaru' || p.modelo === 'facheiro') {
+        const porte = p.escala * (0.67 + 0.52 * s2);
+        const tom = 0.38 + 0.23 * s3;
+        por(pecaDe(p.modelo), x, alturas.em(x, z) - 0.015, z, s1 * 6.283, porte,
+          tom * 0.87, tom, tom * (0.81 + 0.25 * s2), 1, 0.81 + 0.47 * daCelula(p.gx, p.gz, 196));
+        k.contato.push(x, z, 0.4 * porte);
+        continue;
+      }
       if (p.modelo === 'arvore-seca') {
         const forma = porteDaSeca(p.gx, p.gz);
         const tom = 0.29 + 0.23 * s3;
@@ -206,6 +214,15 @@ export function criarVegetacao(cena: Scene, a: Ambiente, acervo: Acervo, alturas
           por(pecaDe('macambira'), mx, alturas.em(mx, mz) - 0.012, mz, s3 * 6.283,
             0.75 + s2 * 0.42, 0.48, 0.52 + s1 * 0.12, 0.32, 1.36);
         }
+        continue;
+      }
+      const copa = porteDaCopa(p.gx, p.gz, p.modelo);
+      if (copa) {
+        const escala = p.escala * copa.escala;
+        const luz = 0.41 + 0.16 * s3;
+        por(pecaDe(p.modelo), x, alturas.em(x, z) - 0.015, z, s1 * 6.283, escala,
+          luz * (0.81 + copa.ocre), luz, luz * (0.97 - copa.ocre), 1 + SECA[p.modelo]!, copa.abertura);
+        k.contato.push(x, z, (CONTATO[p.modelo] ?? 0.42) * escala * Math.sqrt(copa.abertura));
         continue;
       }
       if (!lavoura) k.contato.push(x, z, (CONTATO[p.modelo] ?? 0.42) * p.escala);

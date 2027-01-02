@@ -3445,16 +3445,16 @@
    "arquivo": "plantas/juazeiro.glb",
    "creditos": 0,
    "origem": "modelo proprio, feito por script",
-   "ferramenta": "Blender 5.2",
+   "ferramenta": "Blender 4.3.2",
    "script": "tools/sertao/blender/gerar_plantas.py",
    "licenca": "propria do projeto",
    "triangulos": [
     520,
     160,
-    40
+    32
    ],
-   "bytes": 88704,
-   "sha256": "5fb5aed31a266c56cd4a07bebf3648752eb4e536bbd2c42634481799c47305cc"
+   "bytes": 87612,
+   "sha256": "0ef660fffc7d346c3336da29145b7901fd86cad32f6e25d97c11429b9af4378f"
   },
   {
    "id": "plantas/lajedo",
@@ -3697,16 +3697,16 @@
    "arquivo": "plantas/umbuzeiro.glb",
    "creditos": 0,
    "origem": "modelo proprio, feito por script",
-   "ferramenta": "Blender 5.2",
+   "ferramenta": "Blender 4.3.2",
    "script": "tools/sertao/blender/gerar_plantas.py",
    "licenca": "propria do projeto",
    "triangulos": [
-    516,
+    504,
     148,
     40
    ],
-   "bytes": 87568,
-   "sha256": "3bb3fe6487a97f3e54ac4c94f1277046936eb719be425f79b6238d4830307e55"
+   "bytes": 86252,
+   "sha256": "28fd2c7592d85481830fc8fcb47a9a3f0e04832b52a812e1f283d3759d53e2d0"
   },
   {
    "id": "plantas/xique-xique",
@@ -4133,12 +4133,12 @@
    "script": "tools/sertao/blender/gerar_predios.py",
    "licenca": "propria do projeto",
    "triangulos": [
-    2901,
-    703,
+    3703,
+    893,
     80
    ],
-   "bytes": 408224,
-   "sha256": "5b0dd65b37f494c179983ad84d4be19897ba378d34ced7bdc967a904db361647"
+   "bytes": 512716,
+   "sha256": "c2195035fd28079c9b9ddc6ecd76dbf035b5443caf4c98c90f6664eb2c6d7e95"
   },
   {
    "id": "predios/swine_farm",

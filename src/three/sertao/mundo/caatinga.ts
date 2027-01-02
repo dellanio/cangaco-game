@@ -14,3 +14,14 @@ export function porteDaSeca(x: number, z: number) {
     dx: 0.31 * Math.cos(angulo), dz: 0.31 * Math.sin(angulo),
   };
 }
+
+/** A forma independe da câmera e da estação. O umbuzeiro abre mais que o juazeiro. */
+export function porteDaCopa(x: number, z: number, modelo: string) {
+  if (modelo !== 'juazeiro' && modelo !== 'umbuzeiro' && modelo !== 'embauba') return null;
+  const vigor = daCelula(x, z, 193);
+  return {
+    abertura: (modelo === 'umbuzeiro' ? 0.92 : 0.73) + 0.55 * daCelula(x, z, 194),
+    escala: 0.81 + 0.36 * vigor,
+    ocre: daCelula(x, z, 195) * 0.34,
+  };
+}

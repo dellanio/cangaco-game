@@ -109,7 +109,7 @@ def juazeiro(m):
         f = galho(m, (0, 0, 0), (0.05, 0.02, 0.48), 0.085, 0.065, passos=2, tom=(0.95,) * 3)
         if m.nivel == 0:
             for a in (0.4, 2.5, 4.5): galho(m, f, (0.3 * math.cos(a), 0.3 * math.sin(a), 0.86), 0.045, 0.02, passos=1)
-        bolas = [(0.0, 0.03, 1.16, 0.46)] + [(r * math.cos(a), r * math.sin(a), z, k) for a, r, z, k in ((0.3, 0.38, 0.96, 0.31), (2.0, 0.36, 1.0, 0.30), (3.6, 0.40, 0.94, 0.32), (5.1, 0.37, 0.90, 0.33))]
+        bolas = [(0.075, 0.02, 1.22, 0.445)] + [(r * math.cos(a), r * math.sin(a), z, k) for a, r, z, k in ((0.3, 0.45, 1.06, 0.31), (2.0, 0.42, 0.93, 0.30), (3.6, 0.46, 0.83, 0.32), (5.1, 0.34, 1.04, 0.33))]
         copa(m, bolas if m.nivel == 0 else bolas[:1] + bolas[1::2] if m.nivel == 1 else bolas[:1], (146, 40, 5)[m.nivel], (0.41, 0.58, 1.05)[m.nivel])
 
 
@@ -122,9 +122,11 @@ def umbuzeiro(m):
         bolas = [(0, 0, 0.90, 0.44 if m.nivel < 2 else 0.72)]
         for i in range(n):
             a = 6.283 * i / n + 0.4
-            p = galho(m, f, (0.44 * math.cos(a), 0.44 * math.sin(a), 0.68), 0.05, 0.022, 0.16, passos=2, tom=(1.12,) * 3)
-            bolas.append((p.x * 1.2, p.y * 1.2, p.z + 0.08, 0.34))
-        copa(m, bolas, (72, 26, 5)[m.nivel], (0.45, 0.68, 1.10)[m.nivel], 1, 1.12, 0.46, 0.62)
+            # Ramos desencontrados deixam a forquilha visível entre as ilhas de folhas.
+            r=(.48,.36,.52,.42,.46)[i]
+            p = galho(m, f, (r * math.cos(a), r * math.sin(a), (.72,.80,.61,.71,.57)[i]), 0.05, 0.022, 0.16, passos=2, tom=(1.12,) * 3)
+            bolas.append((p.x * 1.2, p.y * 1.2, p.z + 0.08, (.34,.38,.30,.36,.32)[i]))
+        copa(m, bolas, (72, 26, 5)[m.nivel], (0.45, 0.68, 1.10)[m.nivel], 1, 1.08, 0.57, 0.71)
 
 
 def coluna(m, base, topo, r, gomos=7, tom=None):

@@ -66,7 +66,11 @@ vec3 comNevoa(vec3 cor) {
   float sabido = smoothstep(0.42, 0.76, n.g + grao * 0.16);
   float cinza = dot(cor, vec3(0.2126, 0.7152, 0.0722));
   vec3 lembranca = mix(vec3(cinza), cor, 0.45) * vec3(0.50, 0.47, 0.44);
-  return mix(uCorDaNevoa * (0.85 + grao * 0.35), mix(lembranca, cor, visto), sabido);
+  // Transição de pigmento na margem interna. O lado desconhecido continua opaco.
+  vec3 margem = mix(uCorDaNevoa, vec3(0.19, 0.128, 0.076), 0.40 + 0.18 * grao);
+  vec3 mapa = mix(lembranca, cor, visto);
+  mapa = mix(margem, mapa, smoothstep(0.34, 0.96, n.g + grao * 0.12));
+  return mix(uCorDaNevoa * (0.85 + grao * 0.35), mapa, sabido);
 }
 /** O mapa acaba no mesmo papel escuro, e nao num corte reto. So o chao e a agua desbotam: gente, casa e marca na ultima celula ficam inteiras. */
 vec3 naBeira(vec3 cor) {
