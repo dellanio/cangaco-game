@@ -820,14 +820,14 @@
 #gibao #bussola-do-posto {
   position: fixed;
   left: 50%;
-  top: 46%;
+  top: 23%;
   transform: translate(-50%, -50%);
-  width: 114px;
-  height: 114px;
+  width: 58px;
+  height: 58px;
   border: 4px double #593011a8;
   border-radius: 50%;
   color: #411f0f;
-  font: 700 17px/1.25 var(--fonte-display);
+  font: 700 12px/1.1 var(--fonte-display);
   text-align: center;
   text-shadow: 0 1px #ffdb96;
   background: radial-gradient(circle, #f3d99a80 0 46%, transparent 47% 61%, #f3ce8c85 62%);
@@ -841,3 +841,34 @@
   background: conic-gradient(#a44521 0deg 45deg, #f4cc80 45deg 90deg, #492611 90deg 180deg, #dbaa65 180deg 270deg, #492611 270deg);
 }
 #gibao #bussola-do-posto::before { transform: rotate(45deg) scale(0.72); }
+
+#gibao #origem-da-tropa {
+  position: fixed;
+  transform: translate(-50%, calc(-100% - 42px));
+  padding: 6px 13px;
+  font: 700 15px/1.1 var(--fonte-corpo);
+  color: #fff2cb;
+  background: #402510f2;
+  border: 1px solid #f2be68;
+  border-radius: 5px;
+  box-shadow: 0 2px 5px #30160080;
+}
+#gibao #origem-da-tropa::after {
+  content: "";
+  position: absolute;
+  left: calc(50% - 1px);
+  top: 100%;
+  width: 2px;
+  height: 27px;
+  background: #ffd57e;
+  box-shadow: 0 1px 2px #291808;
+}
+#gibao #medida-do-posto {
+  position: fixed;
+  transform-origin: left center;
+  height: 9px;
+  border-inline: 2px solid #f6d69c;
+  background: repeating-linear-gradient(90deg, #ffdb95 0 1px, transparent 1px 5%) center / 100% 5px no-repeat,
+    linear-gradient(#ffe2ac99, #ffe2ac99) center / 100% 1px no-repeat;
+  filter: drop-shadow(0 1px 1px #331908);
+}

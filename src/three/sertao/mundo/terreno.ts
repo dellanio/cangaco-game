@@ -340,7 +340,7 @@ float entra(float peso, float alto) { return smoothstep(0.0, 1.0, clamp(peso * 2
   baixo += 0.085 * remanso;
   // primeiro o barro mole em volta, que escurece aos poucos, e so no fundo dele a lamina de agua
   float mole = smoothstep(0.47, 0.60, baixo) * junta;
-  float poca = smoothstep(0.50, 0.602, baixo) * junta;
+  float poca = smoothstep(0.50, 0.602, baixo + 0.036 * remanso) * junta;
   cor *= mix(vec3(1.0), vec3(0.60, 0.52, 0.44), mole); aspero = mix(aspero, 0.42, mole);
   if (poca > 0.01) {
     // agua de barro: a cor e a da terra, e o ceu aparece em lingua, tremido pela chuva
@@ -353,15 +353,18 @@ float entra(float peso, float alto) { return smoothstep(0.0, 1.0, clamp(peso * 2
   normal = normalize((viewMatrix * vec4(nm, 0.0)).xyz);
 `,
   depois: /* glsl */`
+    // O sedimento aquece o reflexo difuso do céu. O reflexo da
+    // fachada chega depois e conserva o matiz original das telhas.
+    saida *= mix(vec3(1.0), vec3(1.12, 0.98, 0.72), poca);
     if (poca > 0.01 && uTemReflexo > 0.5) {
       // A câmera está espelhada em y=0. A altura invertida da amostra
       // desloca o plano de reflexão para a cota de cada poça.
       vec2 uvRef = (uVistaRefletida * vec4(vMundo.x, -vMundo.y, vMundo.z, 1.0)).xy * 0.5 + 0.5;
       vec2 ondas = texture2D(uRuido, w * vec2(0.61, 2.1) + uTempo * 0.054 * uVento).rg - 0.5;
-      uvRef += ondas * vec2(0.005, 0.011) * (0.32 + uChuva);
+      uvRef += ondas * vec2(0.003, 0.006) * (0.32 + uChuva);
       vec4 casa = texture2D(uReflexo, uvRef);
       float dentro = float(all(greaterThan(uvRef, vec2(0.0))) && all(lessThan(uvRef, vec2(1.0))));
-      saida = mix(saida, casa.rgb * vec3(0.87, 0.91, 0.95), 0.84 * casa.a * dentro * poca);
+      saida = mix(saida, casa.rgb * vec3(0.87, 0.91, 0.95), 0.93 * casa.a * dentro * sqrt(poca));
     }
 `,
   naBeira: true,

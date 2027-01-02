@@ -72,7 +72,8 @@ export function criarSinais(cena: Scene, a: Ambiente, fracao: IUniform<number>, 
   const perto = new Marcas(cena, a, fracao, 1600, 1, 4, false, true);
   const largas = new Marcas(cena, a, fracao, 24, 24, 3, false, true);
   // a vida passa por cima de corpo e fumaca: na linha de choque, quem esta logo ao sul a cobriria
-  const vidas = new Marcas(cena, a, fracao, 1200, 1, 9, true, true);
+  // O destino compartilha a camada superior para não sumir no capim.
+  const vidas = new Marcas(cena, a, fracao, 1600, 1, 9, true, true);
   let estado: GameState | null = null;
   let visao: VisaoLocal | null = null;
   let previa: Previa | null = null;
@@ -146,7 +147,7 @@ export function criarSinais(cena: Scene, a: Ambiente, fracao: IUniform<number>, 
     // Sem seleção só as insígnias distantes precisam da projeção dos corpos.
     const medir = selecionados.size > 0 || (pxPorCelula < DE_LONGE_PX && bandos.length > 0);
     for (const c of medir ? gente.vivos.values() : []) {
-      const x = c.x0 + fracao.value * (c.x1 - c.x0), z = c.z0 + fracao.value * (c.z1 - c.z0);
+      const x = c.x0 + c.dx0 + fracao.value * (c.x1 + c.dx1 - c.x0 - c.dx0), z = c.z0 + c.dz0 + fracao.value * (c.z1 + c.dz1 - c.z0 - c.dz0);
       const montado = c.familia === 'montado';
       const nivel = altura(x, z);
       const p = projetar(vista, x, nivel, z);
@@ -181,7 +182,7 @@ export function criarSinais(cena: Scene, a: Ambiente, fracao: IUniform<number>, 
       }
       const cor = VIDA[faixaDaVida(1 - falta)];
       const acima = noEixoDaVista(vista, 0, s);
-      vidas.por(MARCA.vida, c.x0 + acima.x, c.z0 + acima.z, c.x1 + acima.x, c.z1 + acima.z, b.rx / pxPorCelula, b.ry / escala, nivel, cor[0], cor[1], cor[2], 1, 1 - falta, desvio, lateral);
+      vidas.por(MARCA.vida, c.x0 + c.dx0 + acima.x, c.z0 + c.dz0 + acima.z, c.x1 + c.dx1 + acima.x, c.z1 + c.dz1 + acima.z, b.rx / pxPorCelula, b.ry / escala, nivel, cor[0], cor[1], cor[2], 1, 1 - falta, desvio, lateral);
     }
     desenharBandos(vista, ocupadas, abas);
     for (const r of emReza) {
@@ -226,7 +227,7 @@ export function criarSinais(cena: Scene, a: Ambiente, fracao: IUniform<number>, 
     // o relogio do quadro pode estar um fio atras do clique: o sinal nasce assim mesmo
     if (t >= 1) return;
     const k = Math.max(0, t);
-    const forca = (1 - k * k) * (r.tipo === 'marchar' && r.tropa.length > 1 ? 0.24 : 1);
+    const forca = (1 - k * k) * (r.tipo === 'marchar' && r.tropa.length > 1 ? 0.12 : 1);
     const ataque = r.tipo === 'atacar' || r.tipo === 'converter' || r.tipo === 'investir';
     const cor: readonly [number, number, number] = ataque ? COR.alerta : COR.gelo;
     for (const id of r.tropa) {
@@ -234,7 +235,7 @@ export function criarSinais(cena: Scene, a: Ambiente, fracao: IUniform<number>, 
       if (c === undefined) continue;
       const raio = raioDe(c) * (r.tipo === 'dividir' ? 1 + 0.7 * k : r.tipo === 'marchar' && r.tropa.length > 1 ? 1.08 - 0.27 * k : 1.7 - 0.7 * k);
       if (r.tipo === 'parar') perto.por(MARCA.lote, c.x0, c.z0, c.x1, c.z1, raio, raio, 0, cor[0], cor[1], cor[2], forca);
-      else perto.por(MARCA.anel, c.x0, c.z0, c.x1, c.z1, raio, raio, 0, cor[0], cor[1], cor[2], forca);
+      else perto.por(MARCA.anel, c.x0 + c.dx0, c.z0 + c.dz0, c.x1 + c.dx1, c.z1 + c.dz1, raio, raio, 0, cor[0], cor[1], cor[2], forca);
     }
     if (r.lote !== null) {
       // a planta bate no chao: o contorno do lote chega de fora e assenta
@@ -306,8 +307,8 @@ export function criarSinais(cena: Scene, a: Ambiente, fracao: IUniform<number>, 
           for (const id of mao.tropa) {
             const c = gente.vivos.get(id);
             if (!c) continue;
-            sx += c.x0 + fracao.value * (c.x1 - c.x0);
-            sz += c.z0 + fracao.value * (c.z1 - c.z0);
+            sx += c.x0 + c.dx0 + fracao.value * (c.x1 + c.dx1 - c.x0 - c.dx0);
+            sz += c.z0 + c.dz0 + fracao.value * (c.z1 + c.dz1 - c.z0 - c.dz0);
             n++;
           }
           if (n > 0) {
@@ -320,12 +321,12 @@ export function criarSinais(cena: Scene, a: Ambiente, fracao: IUniform<number>, 
             }
           }
         }
-        perto.por(MARCA.destino, x, z, x, z, r, r, 0, COR.gelo[0], COR.gelo[1], COR.gelo[2], 1, 0);
+        vidas.por(MARCA.destino, x, z, x, z, r, r, 0, COR.gelo[0], COR.gelo[1], COR.gelo[2], 1, 0);
         perto.por(MARCA.seta, x + dx, z + dz, x + dx, z + dz, r * 0.6, r * 0.6, giro, COR.gelo[0], COR.gelo[1], COR.gelo[2], 1);
       }
       if (mao.destino !== null) {
         const t = (q.agoraMs - mao.destino.desdeMs) / DESTINO_MS;
-        if (t >= 0 && t < 1) { const x = mao.destino.gx + 0.5; const z = mao.destino.gy + 0.5; perto.por(MARCA.destino, x, z, x, z, 0.46, 0.46, 0, COR.gelo[0], COR.gelo[1], COR.gelo[2], 1, t); }
+        if (t >= 0 && t < 1) { const x = mao.destino.gx + 0.5; const z = mao.destino.gy + 0.5; vidas.por(MARCA.destino, x, z, x, z, 0.46, 0.46, 0, COR.gelo[0], COR.gelo[1], COR.gelo[2], 1, t); }
       }
       if (mao.fileira !== null) {
         // um pe de cada homem no chao, e a seta da frente so na primeira fileira

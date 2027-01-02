@@ -4520,3 +4520,7 @@ Barras restritas à seleção com busca de espaço na vertical e nas laterais. C
 ### RV60 — Armamento e leitura das formações
 
 Quatro armas remodeladas, vestimentas por função, contornos por classe e destaque do primeiro membro de cada grupo na seleção coletiva. [Comparação, ensaio misto e marcha](docs/refinamento-visual/evidencias/RV60/estudo.md). Três pareceres em duas rodadas. Último parecer 20/30 e 6,7 em arte. Aceite visual pendente. Priorizar separação das silhuetas nas fileiras e transição da névoa.
+
+### RV61 — Formação, tecido e névoa
+
+Abertura local das fileiras, barras alinhadas, dobras da pala em movimento e marca do destino acima do capim. Gradação junto à orla, luz e materiais de seca e chuva. Consulta ao posto de Itabaiana com régua e referência da tropa. [Vídeo, comparação com RV59 e RV60 e seis avaliações](docs/refinamento-visual/evidencias/RV61/estudo.md). Sexta rodada com 27/30 e 9,0 em arte. Restam armas sobrepostas, baixo contraste da régua e pouca separação de planos na vegetação.

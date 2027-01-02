@@ -554,12 +554,36 @@ export function iniciarPartida(o: OpcoesDaPartida): void {
   bussola.id = 'bussola-do-posto';
   bussola.setAttribute('aria-hidden', 'true');
   bussola.textContent = 'N';
+  const placaDaTropa = document.createElement('span');
+  placaDaTropa.id = 'origem-da-tropa';
+  placaDaTropa.textContent = 'Sua tropa';
+  const medida = document.createElement('div');
+  medida.id = 'medida-do-posto';
+  medida.setAttribute('aria-hidden', 'true');
+  // Régua em linha reta entre a tropa local e o marco público.
+  // Sem consultar o relevo desconhecido nem sugerir um caminho livre.
+  function situarTropa(u: { gx: number; gy: number }, posto: { gx: number; gy: number }): void {
+    const v = palco.vista;
+    const a = palco.telaDaCelula(u);
+    const b = projetar(v, posto.gx + 0.5, 0, posto.gy + 0.5);
+    const dx = b.x - a.x, dy = b.y - a.y;
+    const comprimento = Math.hypot(dx, dy);
+    placaDaTropa.hidden = a.x < 58 || a.x > v.largura - 58 || a.y < 122 || a.y > v.altura - 80;
+    medida.hidden = placaDaTropa.hidden || comprimento < 245 || b.x < 0 || b.x > v.largura || b.y < 0 || b.y > v.altura;
+    placaDaTropa.style.left = Math.round(a.x) + 'px';
+    placaDaTropa.style.top = Math.round(a.y) + 'px';
+    if (medida.hidden) return;
+    medida.style.left = Math.round(a.x + dx * 0.12) + 'px';
+    medida.style.top = Math.round(a.y + dy * 0.12) + 'px';
+    medida.style.width = Math.round(comprimento * 0.76) + 'px';
+    medida.style.transform = 'rotate(' + String(Math.atan2(dy, dx)) + 'rad)';
+  }
   function fecharPanorama(): void {
     if (!anterior) return;
     if (palco.vista.pxPorCelula === zoomPanorama) palco.definirZoom(anterior.pxPorCelula, anterior.inclinacao, anterior.azimute ?? 0);
     palco.apagarLugar();
     anterior = undefined;
-    bussola.remove();
+    bussola.remove(); placaDaTropa.remove(); medida.remove();
     rumos.classList.remove('panorama');
     vistaDosRumos = undefined;
     retorno.remove();
@@ -588,7 +612,8 @@ export function iniciarPartida(o: OpcoesDaPartida): void {
         zoomPanorama = px;
         rumos.classList.add('panorama');
         retorno.textContent = rumoDaTropa(dx, dz, menor) + ' · Voltar';
-        rumos.append(bussola, retorno);
+        situarTropa(referencia, posto);
+        rumos.append(medida, placaDaTropa, bussola, retorno);
         return;
       }
     }
@@ -671,6 +696,7 @@ export function iniciarPartida(o: OpcoesDaPartida): void {
       if (!u || u.lado !== ladoLocal || !posto || palco.vista.pxPorCelula !== zoomPanorama) fecharPanorama();
       else {
         referencia = u;
+        situarTropa(u, posto);
         const dx = u.gx - posto.gx, dz = u.gy - posto.gy;
         const texto = rumoDaTropa(dx, dz, Math.hypot(dx, dz)) + ' · Voltar';
         if (texto !== retorno.textContent) retorno.textContent = texto;

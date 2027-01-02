@@ -9,10 +9,10 @@ export const ALTURA_DO_SOL = 57.5;
 /** Quanto da sombra a pancada de chuva apaga: a luz coada vem de todo lado. */
 const SOMBRA_COADA = 0.82;
 const LONGE = 60;
-const SOL = 4.16;
+const SOL = 4.34;
 const CEU = 1.14;
 /** A cor do sol aberto e a da luz coada pela nuvem: a pancada escurece e esfria, e nao so apaga. */
-const SOL_ABERTO = new Color('#fff1d7');
+const SOL_ABERTO = new Color('#ffebc8');
 const SOL_COADO = new Color('#cfdbe9');
 const CHAO_ABERTO = new Color('#b78a60');
 const CHAO_COADO = new Color('#8a857e');
@@ -21,7 +21,7 @@ export interface Luz { enquadrar(v: Vista): void; /** Ceu fechado: o sol abranda
 
 export function criarLuz(cena: Scene): Luz {
   const sol = new DirectionalLight(SOL_ABERTO, SOL);
-  const ceu = new HemisphereLight('#bad6fa', CHAO_ABERTO, CEU);
+  const ceu = new HemisphereLight('#a9d2ff', CHAO_ABERTO, CEU);
   const a = (ALTURA_DO_SOL * Math.PI) / 180;
   const rumo = new Vector3(0, Math.sin(a), Math.cos(a));
   // o norte da sombra na tela da luz

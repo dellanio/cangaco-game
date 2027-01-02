@@ -100,7 +100,18 @@ vec3 comNevoa(vec3 cor) {
   vec3 margem = vec3(0.29, 0.209, 0.117) * (0.84 + grao * 0.38);
   vec3 mapa = mix(lembranca, cor, visto);
   mapa = mix(margem, mapa, smoothstep(0.44, 1.0, n.g + grao * 0.036));
-  if (sabido >= 1.0 && n.a >= 0.999) return mapa;
+  // A luz espalhada sobre o lado conhecido usa apenas a máscara de
+  // descoberta. A amostra central continua decidindo a ocultação.
+  if (n.a > 0.0) {
+    vec2 passo = vec2(1.9, 1.45) / uMapa;
+    vec2 uv = vMundo.xz / uMapa;
+    float aberto = texture2D(uNevoa, uv + passo).g + texture2D(uNevoa, uv - passo).g
+      + texture2D(uNevoa, uv + vec2(passo.x, -passo.y)).g
+      + texture2D(uNevoa, uv + vec2(-passo.x, passo.y)).g;
+    float ar = (1.0 - aberto * 0.25) * (0.10 + 0.07 * grao);
+    mapa = mix(mapa, vec3(0.39, 0.292, 0.158), ar);
+    if (sabido >= 1.0 && n.a >= 0.999) return mapa;
+  }
   vec3 papel = papelDaCampanha(grao);
   // B mede a distância ao contorno. A máscara exata no centro da
   // célula mantém a terra desconhecida opaca mesmo numa reentrância.
@@ -110,7 +121,19 @@ vec3 comNevoa(vec3 cor) {
   // Curvas de tinta sobre a distância à fronteira explorada.
   float faixa = abs(fract(4.0 * distancia + 0.12 * grao) - 0.5);
   float tinta = (1.0 - smoothstep(0.02, 0.10, faixa)) * lavagem;
-  papel = mix(papel, areia, lavagem * 0.95) * (1.0 - 0.032 * tinta);
+  // Poeira dourada baixa, sombra de nuvem fria ao longe. As duas
+  // escalas são contínuas no mundo e independem da topografia.
+  vec2 veus = texture2D(uRuido, vMundo.xz * vec2(0.034, 0.079)).rg;
+  float banco = smoothstep(0.04, 0.94, distancia + 0.64 * (veus.x - 0.5));
+  vec3 sombra = papel * mix(vec3(0.92, 0.94, 1.02), vec3(0.69, 0.86, 1.19), uChuva) + vec3(0.010, 0.012, 0.016);
+  // Grão de terra e manchas de aguada em torno de ilhas pequenas
+  // de visibilidade. A margem exterior é sempre papel, sem relevo.
+  float margemBaixa = 1.0 - smoothstep(0.0, 0.54, distancia);
+  float fibra = texture2D(uRuido, vMundo.xz * vec2(0.325, 0.49)).r;
+  areia = mix(areia, vec3(0.243, 0.17, 0.076), margemBaixa * (0.44 + 0.36 * grao));
+  areia *= 1.0 + margemBaixa * (0.32 * (fibra - 0.5) + 0.19 * grao);
+  vec3 luz = areia * mix(vec3(1.06, 1.08, 1.02), vec3(0.92, 1.05, 1.28), uChuva) * (0.88 + 0.24 * veus.y);
+  papel = mix(luz, sombra, banco) * (1.0 - 0.018 * tinta);
   sabido *= texture2D(uNevoa, (floor(vMundo.xz) + 0.5) / uMapa).a;
   return mix(papel, mapa, sabido);
 }

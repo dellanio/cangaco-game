@@ -379,6 +379,16 @@ varying vec2 vUvDaCamada; varying vec4 vTom; varying float vCamada; varying vec4
       float reboco = vMundo.y - vTinta.a + (grao.g - 0.5) * 0.46 + (grao.b - 0.5) * 0.23;
       float respingo = (1.0 - smoothstep(0.13, 0.45, reboco)) * (1.0 - queima);
       cor *= mix(vec3(1.65, 1.57, 1.39), vec3(0.84, 0.57, 0.37), respingo);
+      // A cal descasca acima do rodapé em manchas interrompidas.
+      // A faixa mineral clara acompanha a altura local da umidade.
+      vec2 face = vec2(vMundo.x + vMundo.z, vMundo.y - vTinta.a);
+      vec2 mancha = texture2D(uRuido, face * vec2(0.46, 0.83)).rg;
+      float marca = face.y - 0.38 - 0.16 * uMolhado + (mancha.r - 0.5) * 0.49 + (grao.g - 0.5) * 0.21;
+      float crosta = 1.0 - smoothstep(0.015, 0.056, abs(marca));
+      float barro = smoothstep(0.52, 0.63, mancha.g * 0.6 + grao.r * 0.4) * (1.0 - smoothstep(-0.10, 0.52, marca));
+      cor = mix(cor, vec3(0.33, 0.16, 0.063) * (0.75 + 0.48 * grao.g), barro * (1.0 - queima));
+      cor *= 1.0 + crosta * 0.34 * (1.0 - queima);
+      aspero = mix(aspero, 0.96, barro);
     }
     // Relevo de fachada: quinas expostas recebem luz de céu e os
     // encaixes conservam o tom frio da oclusão gravada na malha.

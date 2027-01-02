@@ -172,9 +172,9 @@ void main() {
     if (vMais.x == 4.0) d = length(q * vec2(1.18, 0.93)) - vMeia.x;
     // de longe quem manda e a cor do bando: o branco afina, e a faixa da cor engrossa
     float longe = deLonge();
-    float forte = traco(d, mix(2.4, 1.0, longe)); float fora = traco(d - fwidth(d) * mix(2.2, 2.0, longe), mix(2.0, 3.2, longe));
+    float forte = traco(d, mix(vMais.y == 1.0 ? 1.35 : 2.4, 1.0, longe)); float fora = traco(d - fwidth(d) * mix(2.2, 2.0, longe), mix(2.0, 3.2, longe));
     a = max(forte, fora * mix(0.75, 1.0, longe)) + dentro(d) * 0.13;
-    if (vMais.y == 1.0) a *= 1.0 - smoothstep(0.74, 0.93, abs(vLocal.x) / vMeia.x);
+    if (vMais.y == 1.0) a *= 1.0 - smoothstep(0.64, 0.88, abs(vLocal.x) / vMeia.x);
     vec3 linha = vMais.y > 1.5 ? vec3(1.0, 0.62, 0.10) : vec3(0.88, 0.97, 1.0);
     cor = mix(vTinta.rgb, linha, forte);
   } else if (tipo == 2 || tipo == 5) {
@@ -228,7 +228,7 @@ void main() {
     float d = caixa(vLocal, vMeia, 0.02); float w = max(fwidth(vLocal.y), 1e-5);
     float miolo = 1.0 - smoothstep(-0.5, 0.5, (d + 1.1 * w) / w);
     float cheia = step(vLocal.x / vMeia.x * 0.5 + 0.5, vMais.x);
-    cor = mix(vec3(0.02, 0.012, 0.008), mix(vec3(0.075, 0.045, 0.030), vTinta.rgb, cheia), miolo); a = dentro(d) * 0.96;
+    cor = mix(vec3(0.02, 0.012, 0.008), mix(vec3(0.075, 0.045, 0.030), vTinta.rgb, cheia), miolo); a = dentro(d) * (cheia * vMais.x > 0.99 ? 0.79 : 0.96);
     if (d > 0.0 && dot(vLigacao, vLigacao) > 0.00001) {
       vec2 pixel = max(fwidth(vLocal), vec2(0.00001));
       vec2 ponto = vLocal / pixel, alvo = vLigacao / pixel;

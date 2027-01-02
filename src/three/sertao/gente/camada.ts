@@ -83,6 +83,7 @@ export function criarCamadaDeGente(cena: Scene, a: Ambiente, acervo: Acervo, fra
         const golpe = morreram.get(id);
         if (golpe !== undefined && visao.vejo(c.x1, c.z1)) { cair(c, clipesDe(c), HZ, 0); if (golpe !== null) virarParaCair(c, golpe.dx, golpe.dz); mortos.push({ corpo: c, idade: 0 }); }
       }
+      const novos = new Set<string>();
       const dentro = unidadesInvisiveis(estado);
       preencherPostos(postos, estado, visao, dentro, acervo);
       for (const id of estado.unidades.ordem) {
@@ -105,12 +106,16 @@ export function criarCamadaDeGente(cena: Scene, a: Ambiente, acervo: Acervo, fra
         if (c.jeito === 'civil' && g.clipe === null && c.desdeAPancada > 6 && c.desdeOSusto > 6) {
           acompanharRua(c, visao.estradas);
         }
-        // Fileiras alternadas, sem sair da célula ou alterar um golpe.
-        if (c.tipo === 'militia' && c.nome.endsWith('.parado') && c.desdeAPancada >= 7 && c.desdeOGolpe >= 7) {
-          c.dx1 = (Math.floor(c.z1) % 2 ? 1 : -1) * 0.18;
-          c.dz1 = (Math.floor(c.x1) % 2 ? 1 : -1) * 0.09;
-          if (nasceu) { c.dx0 = c.dx1; c.dz0 = c.dz1; }
+        if (nasceu) novos.add(id);
+      }
+      for (const grupo of estado.grupos?.lista ?? []) {
+        const fila: Corpo[] = [];
+        for (const id of grupo.membros) {
+          const c = vivos.get(id);
+          if (c && c.desdeAPancada >= 7 && c.desdeOGolpe >= 7 && c.desdeOSusto >= 7 &&
+            (c.nome.endsWith('.parado') || c.clipe.passada !== undefined)) fila.push(c);
         }
+        abrirFileira(fila, novos);
       }
       sujo = true;
     },
@@ -150,4 +155,37 @@ export function acompanharRua(c: Pick<Corpo, 'x0' | 'z0' | 'x1' | 'z1' | 'dx0' |
   // A mão direita da marcha muda aos poucos nas curvas e cede ao parar.
   c.dx1 = 0.56 * c.dx0 - 0.44 * z * lado;
   c.dz1 = 0.56 * c.dz0 + 0.44 * x * lado;
+}
+
+// Só os corpos visíveis dão a extensão da fileira. Abrir as pontas e
+// escalonar as linhas pelo centro evita a troca de lado a cada célula.
+export function abrirFileira(fila: Corpo[], novos: ReadonlySet<string>): void {
+  if (fila.length < 2) return;
+  // Vizinho distante ou separado por uma rua não puxa a formação.
+  // O índice local limita cada consulta a nove células, mesmo em multidões.
+  const porCasa = new Map<string, Corpo[]>();
+  for (const c of fila) {
+    const chave = String(Math.floor(c.x1)) + ',' + String(Math.floor(c.z1));
+    const casa = porCasa.get(chave);
+    if (casa) casa.push(c); else porCasa.set(chave, [c]);
+  }
+  for (const c of fila) {
+    let x = 0, z = 0, n = 0;
+    for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) {
+      const casa = porCasa.get(String(Math.floor(c.x1) + i) + ',' + String(Math.floor(c.z1) + j));
+      if (casa) for (const v of casa) {
+        if (c === v || Math.hypot(v.x1 - c.x1, v.z1 - c.z1) > 1.65) continue;
+        x += v.x1; z += v.z1; n++;
+      }
+    }
+    if (!n) continue;
+    x /= n; z /= n;
+    const lateral = Math.tanh(2.1 * (c.x1 - x));
+    const fundo = Math.tanh(2.2 * (c.z1 - z));
+    const dx = 0.15 * lateral + 0.15 * fundo, dz = 0.26 * fundo;
+    const k = novos.has(c.id) ? 1 : 0.34;
+    c.dx1 = c.dx0 + k * (dx - c.dx0);
+    c.dz1 = c.dz0 + k * (dz - c.dz0);
+    if (k === 1) { c.dx0 = c.dx1; c.dz0 = c.dz1; }
+  }
 }

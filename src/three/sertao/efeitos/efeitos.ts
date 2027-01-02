@@ -143,13 +143,13 @@ export function criarEfeitos(cena: Scene, a: Ambiente, acervo: Acervo, alturas: 
         const corre = c.nome.endsWith('.correr') || c.nome.endsWith('.marchar');
         const passou = Math.floor(c.fase0 * 2) !== Math.floor(c.fase1 * 2);
         // a investida corre dentro da propria poeira, em qualquer perfil: e o que a separa da marcha
-        if (corre && estado.unidades.porId[c.id]?.fsm === FSM_EM_CARGA) carreira(c.x1, c.z1, c.g1, 2, 0.12);
+        if (corre && estado.unidades.porId[c.id]?.fsm === FSM_EM_CARGA) carreira(c.x1 + c.dx1, c.z1 + c.dz1, c.g1, 2, 0.12);
         // o cavalo a galope tambem: e por ela que se ve de longe de onde vem a cavalaria
         // um bafo por passo, e mais dois quando o casco bate: a trilha nao abre buraco
-        else if (corre && c.familia === 'montado' && c.nome.endsWith('.correr')) carreira(c.x1, c.z1, c.g1, passou ? 3 : 1, 0.08);
+        else if (corre && c.familia === 'montado' && c.nome.endsWith('.correr')) carreira(c.x1 + c.dx1, c.z1 + c.dz1, c.g1, passou ? 3 : 1, 0.08);
         else if (!poeiraDePasso && corre) continue;
-        else if (corre && passou && c.familia === 'montado') poeira(c.x1, c.z1, 2, 0.12, 0.42);
-        else if (corre && passou && gente.vivos.size < 200) poeira(c.x1, c.z1, 1, 0.05, 0.22);
+        else if (corre && passou && c.familia === 'montado') poeira(c.x1 + c.dx1, c.z1 + c.dz1, 2, 0.12, 0.42);
+        else if (corre && passou && gente.vivos.size < 200) poeira(c.x1 + c.dx1, c.z1 + c.dz1, 1, 0.05, 0.22);
         else if (c.nome === 'civil.martelar' && passou) lascas(c.x1 + Math.sin(c.g1) * 0.3, alturas.em(c.x1, c.z1) + 0.42, c.z1 + Math.cos(c.g1) * 0.3, 2, COR.lasca);
       }
     },

@@ -109,6 +109,11 @@ mat3x4 ossoAgora(int osso) {
       float massa = (coxa ? corpo.z : corpo.w) - 1.0;
       float faixa = coxa ? smoothstep(0.18, 0.32, q.y) : smoothstep(0.47, 0.59, q.y);
       q.xz += normal.xz * (0.032 * massa * faixa);
+      // Manga enrolada. O punho e a mão seguem os ossos originais.
+      if (braco && classe != 0 && aMarca.y > 0.1) {
+        float rolo = 1.0 - smoothstep(0.015, 0.08, abs(q.y - 0.54));
+        q.xz += normal.xz * (0.018 * rolo);
+      }
     }
   }
   float longe = deLonge();
@@ -136,7 +141,7 @@ mat3x4 ossoAgora(int osso) {
     q.y += bainha * 0.042 * sin(rajada);
     q.xz += bainha * uVento * (0.042 + 0.036 * sin(rajada - 0.82));
     q.y -= bainha * (0.080 * corte - 0.016);
-    if (classe == 1) {
+    if (classe >= 1 && classe <= 3) {
       // A ponta de trás arrasta e volta depois que o ombro avança.
       float cauda = smoothstep(0.066, 0.127, -position.z);
       // Misturar as ondas, nunca os ângulos na emenda de duas voltas.
@@ -145,12 +150,21 @@ mat3x4 ossoAgora(int osso) {
       float agora = sin(6.2831853 * mix(iClipe.z, iClipe.w, uFracao) - atraso);
       float embalo = mix(antes, agora, mix(iPeso.x, iPeso.y, uFracao));
       float marcha = smoothstep(0.005, 0.12, length(iPara.xy - iDe.xy));
-      q.z -= cauda * marcha * (0.072 + 0.047 * sin(rajada));
-      q.y += cauda * marcha * (0.055 + 0.051 * embalo);
-      q.z -= cauda * (0.075 + 0.060 * embalo);
-      q.y -= cauda * (0.062 - 0.034 * sin(rajada - 1.0));
-      q.x += cauda * 0.072 * embalo;
+      // A bainha gira ao redor da costura em vez de esticar a ponta.
+      // Um segundo arco, defasado, dobra o forro no sentido contrário.
+      float livre = smoothstep(0.0, 0.15, 0.70 - position.y);
+      float dobra = sin(rajada - 2.7 * livre + embalo * 1.8);
+      float arco = 0.42 + marcha * 0.58 + 0.35 * embalo + 0.21 * dobra;
+      float retorno = arco - 0.62 + 0.49 * sin(rajada - 3.5 * livre);
+      float ponta = 0.26 * cauda * livre;
+      q.z -= ponta * (0.57 * sin(arco) + 0.43 * sin(retorno));
+      q.y += ponta * (0.42 - 0.57 * cos(arco) - 0.43 * cos(retorno));
+      q.x += ponta * (0.32 * embalo + 0.16 * dobra);
+      // O viés acompanha a torção e muda a luz de um lado da dobra.
+      normalCorpo = normalize(normalCorpo + cauda * vec3(0.32 * dobra, 0.42 * sin(arco), -0.17));
     }
+    // Recorte junto à cava deixa a manga à vista.
+    if (classe > 0) q.x *= 1.0 - 0.27 * smoothstep(0.058, 0.15, abs(q.x)) * smoothstep(0.0, 0.065, 0.72 - position.y);
     q.z *= 1.0 + bainha * 0.16 * corte;
   }
   // Osso 2 é a cabeça. A aba do chapéu começa acima da testa no modelo em repouso.
@@ -371,6 +385,10 @@ mat3x4 ossoAgora(int osso) {
     if (classe == 2) vTom.rgb = mix(vTom.rgb, vec3(0.50, 0.38, 0.21), 0.81);
     if (classe == 3) vTom.rgb = mix(vTom.rgb, vec3(0.045, 0.085, 0.14), 0.84);
   }
+  if (classe > 0 && (aOssos.x == 3.0 || aOssos.x == 6.0) && aMarca.y > 0.1) {
+    vTom.rgb = mix(vTom.rgb, traje < 2 ? vec3(0.42, 0.28, 0.14) : vec3(0.056, 0.075, 0.10), 0.86);
+    vPano *= 0.12;
+  }
   // e a camisa toma a cor do bando: a fita do chapeu some antes de 22 px
   if (aMarca.x > 1.5 && aMarca.x < 2.5) vPano = max(vPano, (0.48 + 0.28 * fract(quem * 37.1)) * deLonge());
   if (aMarca.x > 0.5 && aMarca.x < 1.5) vTom.rgb *= mix(vec3(0.50, 0.44, 0.40), vec3(1.22, 1.20, 1.18), fract(quem * 7.31));
@@ -443,10 +461,24 @@ ${GLSL_NORMAL_DA_CAMADA}
     float faixa = 1.0 - smoothstep(0.021 - aa, 0.021 + aa, linha);
     vec3 vies = vFuncao < 1.5 ? vec3(0.084, 0.036, 0.013) :
       vFuncao < 2.5 ? vec3(0.95, 0.77, 0.46) : vec3(0.032, 0.092, 0.18);
+    // Debrum escuro no limite da pala, entre o ombro e a manga.
+    float orla = smoothstep(0.081, 0.114, abs(x)) * (1.0 - smoothstep(0.65, 0.702, y));
+    cor *= 1.0 - 0.51 * orla;
     cor = mix(cor, vies * trama, faixa * smoothstep(0.35, 0.65, vPano));
   }
   // de longe o claro clareia e o escuro escurece: a figura destaca do chao tambem em cinza
   cor = mix(cor, 0.16 * pow(max(cor, vec3(0.002)) / 0.16, vec3(1.32)), 0.85 * deLonge());`}
+  ${carga ? '' : `
+  // O pó se acumula nas perneiras. Na chuva o couro escurece e a
+  // sujeira se concentra mais perto do solo, sem atingir a arma.
+  if (vFuncao > 0.5 && cam != 15.0 && vPele < 0.5) {
+    float altura = vGibao.y + 0.10 * (trama - 1.0);
+    float po = 1.0 - smoothstep(0.04, 0.34 - 0.11 * uMolhado, altura);
+    vec3 barro = mix(vec3(0.45, 0.24, 0.096), vec3(0.105, 0.052, 0.021), uMolhado);
+    cor = mix(cor, barro * trama, po * (0.31 + 0.33 * rel.r));
+    float gasto = smoothstep(0.98, 1.4, trama) * smoothstep(0.072, 0.15, abs(vGibao.x));
+    cor = mix(cor, vec3(0.69, 0.44, 0.20), gasto * vPano * 0.54);
+  }`}
   aspero = clamp(rel.b, cam == 15.0 ? 0.30 : 0.55, 1.0); metal = cam == 15.0 ? 0.68 : 0.0; oclusao = vTom.a;
   // O couro polido pega a luz rente. O algodão mantém difusão alta.
   if (cam == 15.0) aspero = mix(0.23, 0.49, rel.b);

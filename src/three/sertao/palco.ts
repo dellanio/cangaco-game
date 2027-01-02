@@ -285,8 +285,8 @@ export function montarPalco(o: OpcoesDoPalco): Palco {
       const q = posicaoDaUnidade(estado, u);
       const c = mundo.gente.vivos.get(id);
       const a = o.laco.alfa();
-      const dx = c?.tipo === 'militia' ? c.dx0 + a * (c.dx1 - c.dx0) : 0;
-      const dz = c?.tipo === 'militia' ? c.dz0 + a * (c.dz1 - c.dz0) : 0;
+      const dx = c && c.jeito !== 'civil' ? c.dx0 + a * (c.dx1 - c.dx0) : 0;
+      const dz = c && c.jeito !== 'civil' ? c.dz0 + a * (c.dz1 - c.dz0) : 0;
       lista.push({ id, pe: noChao(q.gx + 0.5 + dx, q.gy + 0.5 + dz) });
     }
     return lista;
