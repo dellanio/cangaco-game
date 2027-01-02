@@ -12518,3 +12518,7 @@ Dar à milícia malhas independentes no lote, preservar os três níveis de deta
 ## D-TELA-REFLEXO · RV57
 
 Variar o movimento secundário de braços e armas sem soltar a empunhadura. Refletir nas poças apenas fachadas conhecidas, graduar a perspectiva atmosférica e corrigir as quatro coberturas reprovadas em rv19 sem alterar os testes. Comparar com RV52 e RV56 nas missões 04, 05 e 07, na guarda, marcha, chuva e seca. Registrar as avaliações independentes e o que faltar para 27/30 e 8,5 em arte.
+
+## D-TELA-VIGIA · RV58
+
+Distinguir vigia e descanso por poses do esqueleto. Fazer a saída para marcha acompanhar a mistura de clipes sem salto de empunhadura, sem mudar apoio, seleção, simulação ou instante do golpe. Comparar com RV52 e RV57 em 04, 05 e 07 e registrar a tropa agrupada em vídeo. Publicar os pareceres independentes e o estado real da meta 27/30 e 8,5 em arte.
